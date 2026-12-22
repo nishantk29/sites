@@ -1,8 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'node:fs';
-import { decodeTrips, mergeTrains, MAX_STOPS } from '../../src/lib/trips.js';
-import { segmentIndex, pointAlong, hopAt, trainAt, easeGap, bulletOf, statusText, unpack } from '../../public/trains.js';
-import { cutBetween } from '../../scripts/segments-lib.mjs';
+import { PbfWriter } from 'pbf';
+import { compactTrips, decodeTrips, mergeTrains, MAX_STOPS } from '../../src/lib/trips.js';
+import { segmentIndex, legOf, bulletOf, statusText, unpack } from '../../public/trains.js';
+import { planOf, targetAt, pointAt } from '../../public/motion.js';
+import { cutBetween, lineLength } from '../../scripts/segments-lib.mjs';
 import worker from '../../src/worker.js';
 
 const nqrw = new Uint8Array(fs.readFileSync(new URL('../fixtures/nqrw.pbf', import.meta.url)));
@@ -29,7 +31,7 @@ describe('decodeTrips (live map)', () => {
     const missing = new Set(feed.trains.flatMap((t) => t[3]).filter((s) => !segments.stops[s]));
     expect(missing.size).toBeLessThanOrEqual(2); // R60, R65: track points in the feed that are not passenger stops
     const seg = segmentIndex(segments);
-    const placed = feed.trains.map((t) => trainAt(t, feed.ts, seg)).filter(Boolean);
+    const placed = feed.trains.map((t) => planOf(t, seg, feed.ts)).filter(Boolean).map((p) => pointAt(p, targetAt(p, feed.ts).s));
     expect(placed.length).toBeGreaterThan(110);
     for (const p of placed) { expect(p.lon).toBeGreaterThan(-74.3); expect(p.lon).toBeLessThan(-73.7); expect(p.lat).toBeGreaterThan(40.5); expect(p.lat).toBeLessThan(40.95); }
   });
@@ -39,43 +41,51 @@ describe('decodeTrips (live map)', () => {
   });
 });
 
-describe('placing a train', () => {
+describe('what the feeds mean', () => {
+  const stop = (id, t) => ({ stop: id, arr: t, dep: 0 });
+  const one = (stops, v, ts = 1000) => compactTrips([{ id: 'x', route: 'R', stops }], new Map([['x', { id: 'x', status: 2, ts: 0, ...v }]]), ts)[0];
+  it('"stopped at" a stop that is no longer listed is the stop it left', () => {
+    expect(one([stop('R16S', 1060)], { status: 1, stop: 'R15S', ts: 970 }).slice(6)).toEqual([0, 30, 'R15']);
+  });
+  it('a stop already passed is dropped', () => {
+    const t = one([stop('R15S', 980), stop('R16S', 990), stop('R17S', 1100)], { status: 1, stop: 'R16S', ts: 990 });
+    expect(t[3]).toEqual(['R16', 'R17']);
+    expect(t.slice(6)).toEqual([1, 10, '']);
+  });
+  it('a train whose movement time is still to come is waiting at its first stop', () => {
+    expect(one([stop('R16S', 1300)], { stop: 'R16S', ts: 1300 }).slice(6)).toEqual([1, -300, '']);
+  });
+  it('two trains running under one trip id stay two trains', () => {
+    const w = new PbfWriter();
+    const trip = (train) => (_, p) => { p.writeStringField(1, '042450_7..S'); p.writeStringField(5, '7'); p.writeMessage(1001, (__, q) => q.writeStringField(1, train), null); };
+    w.writeMessage(1, (_, p) => p.writeVarintField(3, 1000), null);
+    for (const [train, at] of [['07 0704+ 111/34H', '725S'], ['07 0704+ MST/34H', '723S']]) {
+      w.writeMessage(2, (_, p) => p.writeMessage(3, (__, q) => { q.writeMessage(1, trip(train), null); q.writeMessage(2, (___, u) => { u.writeMessage(2, (____, e) => e.writeVarintField(2, 1050), null); u.writeStringField(4, at); }, null); }, null), null);
+      w.writeMessage(2, (_, p) => p.writeMessage(4, (__, q) => { q.writeMessage(1, trip(train), null); q.writeVarintField(5, 990); q.writeStringField(7, at); }, null), null);
+    }
+    const { trains } = decodeTrips(w.finish());
+    expect(new Set(trains.map((t) => t[0])).size).toBe(2);
+    expect(trains.map((t) => t[3][0])).toEqual(['725', '723']);
+  });
+});
+
+describe('the track', () => {
   const seg = segmentIndex(segments);
   const line = [[0, 0], [0, 0.001], [0.001, 0.001]];
-  it('pointAlong walks the line by distance and reports the heading', () => {
-    expect(pointAlong(line, 0)).toMatchObject({ lon: 0, lat: 0, bearing: 0 });
-    const mid = pointAlong([[0, 0], [0, 0.002]], 0.5);
-    expect(mid.lat).toBeCloseTo(0.001, 9);
-    const end = pointAlong(line, 1);
-    expect(end.lon).toBeCloseTo(0.001, 9);
-    expect(end.bearing).toBeCloseTo(90, 5);
-    expect(pointAlong(line, 2).lon).toBeCloseTo(0.001, 9); // clamped
-  });
-  it('a train between two listed stops is the share of the hop already run', () => {
-    const t = ['x', 'R', 'S', ['R16', 'R17'], [1000, 1100], 'R45', 0];
-    expect(hopAt(t, 1050, seg)).toEqual({ from: 'R16', to: 'R17', f: 0.5, next: 1 });
-    expect(hopAt(t, 900, seg)).toMatchObject({ to: 'R16', next: 0 }); // before R16's departure it is still heading for R16
-    expect(hopAt(t, 2000, seg)).toMatchObject({ from: null, to: 'R17' });
-  });
-  it('heading for its first listed stop, it comes from the stop before on its line, by the timetable running time', () => {
-    const t = ['x', 'R', 'S', ['R17'], [1000], 'R45', 0];
-    const from = segments.pred.R['R17S'];
-    expect(from).toBe('R16');
-    const run = segments.run[`${from}>R17`];
-    expect(hopAt(t, 1000 - run, seg).f).toBe(0);
-    expect(hopAt(t, 1000 - run / 2, seg).f).toBeCloseTo(0.5, 5);
-  });
-  it('a train standing at a stop stays on it until it leaves', () => {
-    const t = ['x', 'R', 'S', ['R17', 'R18'], [1000, 1100], 'R45', 1];
-    const p = trainAt(t, 990, seg);
-    expect([p.lon, p.lat]).toEqual(segments.stops.R17);
+  it('a leg gives the place and heading a distance along the track', () => {
+    const leg = legOf(line);
+    expect(leg.point(0)).toMatchObject({ lon: 0, lat: 0, bearing: 0 });
+    expect(legOf([[0, 0], [0, 0.002]]).point(111.32).lat).toBeCloseTo(0.001, 9);
+    expect(leg.point(leg.len).lon).toBeCloseTo(0.001, 9);
+    expect(leg.point(leg.len).bearing).toBeCloseTo(90, 5);
+    expect(leg.point(leg.len + 500).lon).toBeCloseTo(0.001, 9); // clamped
   });
   it('follows the track: a point on the hop lies near the drawn track, not only the straight line', () => {
-    const pts = seg.path('R16', 'R17');
+    const { pts } = seg.leg('R16', 'R17');
     expect(pts[0]).toEqual(segments.stops.R16);
     expect(pts[pts.length - 1]).toEqual(segments.stops.R17);
-    const back = seg.path('R17', 'R16');
-    expect(back[0]).toEqual(segments.stops.R17);
+    const back = seg.leg('R17', 'R16');
+    expect(back.pts[0]).toEqual(segments.stops.R17);
   });
   it('cutBetween keeps the shape between two stops in running order', () => {
     const shape = [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4]];
@@ -84,11 +94,17 @@ describe('placing a train', () => {
   it('unpack reverses the delta packing', () => {
     expect(unpack([-7400000, 4070000, 10, -5])).toEqual([[-74, 40.7], [-73.9999, 40.69995]]);
   });
-  it('easeGap closes a small gap smoothly and snaps a big one', () => {
-    expect(easeGap([0.001, 0], 0)).toEqual([0.001, 0]);
-    expect(easeGap([0.001, 0], 600)[0]).toBeCloseTo(0.000125, 9);
-    expect(easeGap([0.001, 0], 1200)).toEqual([0, 0]);
-    expect(easeGap([0.01, 0], 0)).toEqual([0, 0]); // 843 m: snap
+  it('no stretch of track folds back on itself', () => {
+    const folded = Object.keys(segments.geo).filter((key) => {
+      const { pts } = seg.leg(...key.split('|'));
+      return pts.some((p, i) => {
+        if (!i || i === pts.length - 1) return false;
+        const u = [p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]], v = [pts[i + 1][0] - p[0], pts[i + 1][1] - p[1]];
+        return u[0] * v[0] + u[1] * v[1] < -0.5 * Math.hypot(...u) * Math.hypot(...v);
+      });
+    });
+    expect(folded).toEqual([]);
+    expect(lineLength([[0, 0], [0, 1], [0, 3]])).toBeCloseTo(3, 9);
   });
   it('bullets and status text', () => {
     expect(['6X', '7X', 'FX', 'GS', 'FS', 'H', 'A'].map(bulletOf)).toEqual(['6', '7', 'F', 'S', 'S', 'S', 'A']);
