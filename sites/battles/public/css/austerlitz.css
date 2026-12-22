@@ -8,10 +8,10 @@
 .tag--austria { border-left-color: var(--austrian); }
 .flat-note { color: var(--ink-brown); }
 /* The hour, written on the picture. */
-#hour { position: absolute; top: var(--s4); right: var(--s4); margin: 0; font-family: var(--battle-font); font-size: 22px; line-height: 1; color: var(--ink-brown); background: rgb(247 240 224 / 0.9); padding: var(--s2) var(--s3); }
+#hour { position: absolute; top: var(--s4); left: var(--s4); margin: 0; font-family: var(--battle-font); font-size: 22px; line-height: 1; color: var(--ink-brown); background: rgb(247 240 224 / 0.9); padding: var(--s2) var(--s3); }
 .is-flat #hour { display: none; }
 @media (min-width: 900px) and (min-height: 560px) {
-  #hour { font-size: 28px; }
+  #hour { left: auto; right: var(--s4); font-size: 28px; }
   .is-flat .flat-note { position: absolute; top: 0; right: 0; width: 50%; }
   .prose__side td, .prose__side th { white-space: normal; }
   .theatre .title { background: rgb(247 240 224 / 0.93); color: var(--ink-brown); }
