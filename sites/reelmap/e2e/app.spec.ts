@@ -444,7 +444,7 @@ test.describe('settings', () => {
 
 test.describe('not found', () => {
   // Chrome logs the document's own 404 status; that line is expected here only.
-  test.use({ allowConsole: /status of 404|interest-cohort/ });
+  test.use({ allowConsole: /status of 404/ });
   test('unknown path renders the not found page with 404', async ({ page }) => {
     const res = await page.goto('/nowhere');
     expect(res?.status()).toBe(404);
