@@ -1,4 +1,8 @@
 {
+  "host": {
+    "canonical": "battles.hatethespurs.com",
+    "old": []
+  },
   "credits": {
     "title": "Battles",
     "attribution": "Each battle page lists its historical sources. The art on each battle page is drawn by the site's own code. The home page map uses Natural Earth's public-domain coastlines.",

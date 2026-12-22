@@ -1,16 +1,16 @@
 # Battles
 
-Famous battles as moving pictures, each drawn in the art of its own place and time. Working name; the name and address are not decided.
+Famous battles as moving pictures, each drawn in the art of its own place and time. Live at https://battles.hatethespurs.com (the owner chose the name and address on 2026-12-22).
 
-Not live. There is no `wrangler.jsonc`, so a merge cannot deploy it, and it is not listed on sites.hatethespurs.com.
+A merge to `main` that changes this folder deploys it (`.github/workflows/deploy-on-merge.yml`, which then checks the live address). `wrangler.jsonc` holds the Worker's name and address, and `src/worker.js` puts the security headers on every answer.
 
-Built so far:
+What is here:
 
 - **Cannae, 216 BC** (`/cannae/`): a Roman floor mosaic that plays the battle in six chapters. Play, pause, speed, a slider to any moment, Back and Next between chapters, drag to turn, pinch or Ctrl and wheel to zoom, name tags on or off, and a button that hands the camera back. Below the picture: how to read it, the numbers, what happened next, where historians disagree, a note on the art, and the sources.
 - **Home** (`/`): the Cannae mosaic, live, as the picture; then all ten battles on a world map and in a list, with filters by age and by place. A battle that is not ready shows as planned and has no link.
 - **Help** (`/help/`) and a 404 page.
 
-The other nine battles (Red Cliffs, Agincourt, First Panipat, Siege of Malta, Austerlitz, Ayacucho, Gettysburg, Adwa, Midway) are built on their own branches on top of this one. `NOTES.md` says how a battle plugs in and who owns which file.
+The other nine battles (Red Cliffs, Agincourt, First Panipat, Siege of Malta, Austerlitz, Ayacucho, Gettysburg, Adwa, Midway) each have their own page, art file and tests here, built the same way. `NOTES.md` says how a battle plugs in and who owns which file.
 
 ## How it is made
 
@@ -33,12 +33,13 @@ npm test                                     # node --test test/*.test.mjs
 
 ## Tests
 
-- `npm test`: the timeline and Cannae's history (`test/battle.test.mjs`), and the home page (`test/home.test.mjs`: all ten battles listed, only ready ones linked, every map position inside its place's box).
+- `npm test`: the Worker's headers, policy and address (`test/worker.test.mjs`), the timeline and Cannae's history (`test/battle.test.mjs`), each other battle's own test, and the home page (`test/home.test.mjs`: all ten battles listed, only ready ones linked, every map position inside its place's box).
 - `test/e2e/play.mjs`: plays the whole battle in Chromium at laptop and phone size with every control and saves screenshots of the opening, the encirclement and the end. It serves `public/` itself. Run it as `PW_DIR=<folder that holds node_modules/playwright> node test/e2e/play.mjs <screenshot folder> [light|dark]`; `QUICK=1` skips the full play. It takes about twelve minutes without a graphics card.
 - `test/e2e/hero.mjs`: remakes `public/cannae.jpg`, the still shown before the live picture starts and under reduced motion.
 - `test/e2e/stills.mjs`: takes one still of each ready battle (`public/stills/<slug>.webp`) for its row on the home page. Run it after a battle's art changes, then `node pages.mjs`. A ready battle without a still is listed in words only.
 
 ## Not done
 
-- No Worker config, service worker, security headers or hub listing. Those come with the decision on its name and address.
+- No service worker, so it does not work offline. Sites are not required to (`scripts/check-basics.mjs`), and the pictures are drawn live.
+- The security policy in `src/worker.js` lets a page load only this site's own files. A page that needs a file from elsewhere, an inline style or a second inline script fails `test/worker.test.mjs` first.
 - Not checked in Safari or on a real phone.

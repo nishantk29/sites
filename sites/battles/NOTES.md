@@ -1,6 +1,6 @@
 # Battles: working notes (first handoff 2026-12-21; carried on in the cloud from 2026-12-22)
 
-Working name "Battles". One battle built (Cannae); nothing is deployed and there is no wrangler config, so a merge cannot deploy it.
+Named "Battles" and served at battles.hatethespurs.com (owner, 2026-12-22). All ten battles are built. A merge to main that changes this folder deploys it.
 
 ## What the owner asked for
 - Famous battles brought to life with simulations; educational, fun, beautiful. Art leads the design.
@@ -104,8 +104,8 @@ Done on this branch: the shared player, Cannae's page with its history rechecked
 page, README and DESIGN.md, the repo's quick checks, and a play-through script that uses every control.
 
 Still open:
-- No `wrangler.jsonc`, service worker, security headers, hub listing or hosts entry. All wait on the owner choosing a
-  name and address. Until then a merge deploys nothing.
+- No service worker (no offline use). The Worker config, security headers and hosts entry came with the owner's
+  choice of name and address on 2026-12-22.
 - Not checked: Safari, a real phone, frame rate on real hardware (the cloud has no graphics card).
 - The two "how it worked" pieces (legion, trebuchet) are listed on the home page as planned; neither is built.
 - Livy 22.52 (his count of the dead) was read through secondary sources that quote it, not directly.
