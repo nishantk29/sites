@@ -1056,6 +1056,15 @@
     },
     {
       "id": "R-119",
+      "rule": "Hearts can be played by up to four people on their own phones: the server deals and checks every move, no phone is ever sent another hand or the seed, computers play empty seats, and someone who drops out keeps their seat while a computer plays for them after 20 seconds",
+      "source": "owner decision 2026-12-21",
+      "scope": "games/hearts",
+      "check": "games/hearts/test/room.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-120",
       "rule": "Manuals indexes free archives and links to them; it does not host their files",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1064,7 +1073,7 @@
       "note": ""
     },
     {
-      "id": "R-120",
+      "id": "R-121",
       "rule": "Manuals: links to other manual archives are easy to find at any time, carrying the search where the site allows",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1073,7 +1082,7 @@
       "note": ""
     },
     {
-      "id": "R-121",
+      "id": "R-122",
       "rule": "Manuals: a PDF is quick to open and read on a phone, one tap from a result",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1082,7 +1091,7 @@
       "note": ""
     },
     {
-      "id": "R-122",
+      "id": "R-123",
       "rule": "Manuals: AI search is free, has a hard daily limit and falls back to plain search",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1091,7 +1100,7 @@
       "note": ""
     },
     {
-      "id": "R-123",
+      "id": "R-124",
       "rule": "Manuals keeps tech and furniture on the site; other fields lead to the best outside archive or the maker's page",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1100,7 +1109,7 @@
       "note": ""
     },
     {
-      "id": "R-124",
+      "id": "R-125",
       "rule": "Manuals covers a brand's recent models fully (first test: LG washers from 2016 on)",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1109,7 +1118,7 @@
       "note": ""
     },
     {
-      "id": "R-125",
+      "id": "R-126",
       "rule": "Manuals search leads to the actual PDF or its page where one is really found, never a link made up by AI",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1118,7 +1127,7 @@
       "note": ""
     },
     {
-      "id": "R-126",
+      "id": "R-127",
       "rule": "Manuals: IKEA searches link to other archives that hold IKEA instructions; IKEA's own site is linked at its front page only",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1127,7 +1136,7 @@
       "note": ""
     },
     {
-      "id": "R-127",
+      "id": "R-128",
       "rule": "Manuals: the list of other places includes one plain link to FMHY, described as a general link directory, never offered for a search that found nothing",
       "source": "owner ask 2026-12-22",
       "scope": "all",

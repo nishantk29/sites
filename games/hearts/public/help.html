@@ -43,7 +43,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <section class="f-textpage__section">
     <h2>The rules</h2>
     <ol class="f-rules">
-      <li>Four players, one 52-card deck, 13 cards each. You play against three computers, or pass the phone between four people.</li>
+      <li>Four players, one 52-card deck, 13 cards each. Play against three computers, pass one phone between four people, or play on your own phones.</li>
       <li>Before play, each player passes three cards face down: to the left on hand one, to the right on hand two, across on hand three, and no pass on hand four. Then it repeats.</li>
       <li>Whoever holds the 2 of clubs leads it. After that, the winner of each trick leads the next.</li>
       <li>Play one card per trick, clockwise. You must follow the suit led if you can. If you cannot, play any card.</li>
@@ -56,14 +56,27 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     </ol>
   </section>
   <section class="f-textpage__section">
+    <h2>On your own phones</h2>
+    <ol class="f-rules">
+      <li>One person taps <strong>Host a game</strong> and types a name. Their phone shows a room code and a QR code.</li>
+      <li>Everyone else scans the QR code, opens the link, or taps <strong>Join a game</strong> and types the code.</li>
+      <li>The Host taps <strong>Start game</strong>. Computers play any empty seats, so two or three people can play too.</li>
+      <li>Everyone chooses their three cards at the same time. After that, your phone says when it is your turn.</li>
+      <li>After each hand, everyone taps <strong>Next hand</strong>.</li>
+    </ol>
+  </section>
+  <section class="f-textpage__section">
     <h2>Computer levels</h2>
-    <p>Pick Easy, Medium or Hard on the setup screen; the choice is remembered. Easy plays simply and sometimes slips. Medium thinks a little ahead. Hard plays out the rest of the hand many times before each card, and weighs its pass. It works fully offline.</p>
+    <p>Pick Easy, Medium or Hard on the setup screen, or in the room before the game starts. Easy plays simply and sometimes slips. Medium thinks a little ahead. Hard plays out the rest of the hand many times before each card, and weighs its pass. On one phone it all works offline.</p>
     <p>Method: information-set Monte Carlo tree search (Cowling, Powley and Whitehouse, 2012), our own implementation.</p>
 
     <h2>Questions</h2>
     <div class="f-faq">
       <details><summary>Which cards can I play?</summary><p>On your turn the cards you can play are tinted. Tap one, then press Play. Cards that are faded would break a rule.</p></details>
       <details><summary>What is shooting the moon?</summary><p>It is taking all 13 hearts and the Queen of Spades in one hand. Pull it off and you add nothing while everyone else adds 26. Fail by even one heart and you simply keep the points you took.</p></details>
+      <details><summary>What if someone’s phone drops out?</summary><p>Their seat is kept. If they are away for 20 seconds when it is their turn, a computer plays for them. They open Hearts again on the same phone to take their seat back.</p></details>
+      <details><summary>Can someone join late?</summary><p>Yes, if a computer has a seat. They take over its cards and its score.</p></details>
+      <details><summary>What if the Host leaves?</summary><p>The game goes on, and someone else in the room becomes the Host.</p></details>
       <details><summary>Who holds the phone?</summary><p>In pass the phone, a curtain comes up before each turn. Lift it only when you are the player named on it.</p></details>
       <details><summary>Why can I not play a heart on the first trick?</summary><p>The first trick carries no points. You can only play a heart or the Queen of Spades there if every card in your hand is one of them.</p></details>
     </div>
