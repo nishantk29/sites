@@ -190,7 +190,7 @@ export function create(canvas, army) {
     for (const u of army) {
       const span = u.show ? u.show.find(([a, b]) => t >= a && t <= b) : [-1, 1e3];
       if (!span) continue;
-      const grow = Math.min(ease((t - span[0]) / 0.9), ease((span[1] - t) / 0.9));
+      const grow = Math.min(span[0] ? ease((t - span[0]) / 0.9) : 1, ease((span[1] - t) / 0.9));
       const back = Math.max(span[0], t - 0.2), on = Math.min(span[1], t + 0.2), gap = Math.max(0.05, on - back);
       const pose = poseAt(u.keys, t), was = poseAt(u.keys, back), next = poseAt(u.keys, on);
       const ship = u.kind === 'galley', craft = u.kind === 'boat', sea = ship, coats = COATS[u.id] || COATS.order, second = SECOND[u.kind] || SECOND.foot;

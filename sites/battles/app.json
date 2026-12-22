@@ -14,6 +14,15 @@
         ]
       },
       {
+        "name": "Della Respira (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/google/fonts/tree/main/ofl/dellarespira",
+        "files": [
+          "public/fonts/della-respira-latin-400-normal.woff2",
+          "public/fonts/della-respira-OFL.txt"
+        ]
+      },
+      {
         "name": "Literata (typeface)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/googlefonts/literata",

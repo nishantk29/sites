@@ -28,17 +28,18 @@ export function dateAt(t) {
   return `${d} ${months[m][0]}`;
 }
 
+// focus: the units whose names show during the chapter.
 export const CHAPTERS = [
-  { t: 0, title: 'The fleet arrives', text: 'About 190 Ottoman ships are sighted on 18 May. The army lands in the south-east, out of this picture, and camps on the Marsa, the flat ground at the head of the harbour. Grand Master Jean de Valette has perhaps 500 knights and 6,000 to 8,000 soldiers and Maltese militia. Farm families crowd inside the walls.' },
-  { t: 17, title: 'St Elmo first', text: 'The fleet needs a sheltered harbour, and the small star fort of St Elmo guards the way into it. Mustafa Pasha’s men drag heavy guns over bare rock and open fire in the last week of May. They expect the fort to fall within days.' },
-  { t: 35, title: 'Boats in the dark', text: 'The corsair Dragut, governor of Tripoli, arrives and sets guns on both headlands, so St Elmo is hit from three sides. On 3 June the janissaries take its outwork. Each night boats from Birgu bring fresh men across and carry the wounded back.' },
-  { t: 51, title: 'St Elmo falls', text: 'A great assault fails on 16 June. Two days later Dragut is fatally hurt beside his guns. The boats can no longer get through, and at dawn on 23 June the fort is stormed. Nearly all of about 1,500 men who fought there are dead, and several thousand Ottoman soldiers.' },
-  { t: 69, title: 'The ring closes', text: 'The Ottoman fleet moves into Marsamxett. Guns now face Birgu and Senglea from every height. In early July about 700 men from Sicily slip through the lines at night into Birgu. To avoid the guns of St Angelo, the besiegers haul about 100 boats overland into the Grand Harbour.' },
-  { t: 87, title: 'Senglea, by land and water', text: 'On 15 July Hasan of Algiers attacks Fort St Michael while boats strike the far shore, where stakes in the water hold them off. Ten more boats, packed with soldiers, round the point and meet a hidden battery at the waterline. By the defenders’ accounts nine are sunk and about 800 men drown.' },
-  { t: 103, title: 'The seventh of August', text: 'After weeks of shelling, both towns are attacked at once and the walls are breached. Then the attackers fall back. About 100 riders from Mdina, the old capital, have burned the camp on the Marsa and killed the sick and wounded there. The besiegers think a relief army has come.' },
-  { t: 119, title: 'The breach at Castile', text: 'Around 18 August part of Birgu’s wall comes down, by a mine in most accounts. De Valette, about 70, goes to the breach himself and is wounded in the leg. A siege tower is brought up and shot to pieces. Both sides are worn out by heat, hunger and disease.' },
-  { t: 134, title: 'Relief', text: 'On 7 September about 8,000 soldiers from Sicily land in the north of the island. The Ottoman army burns its camps, pulls its guns off the hills and falls back to the ships in Marsamxett.' },
-  { t: 149, title: 'The fleet leaves', text: 'Hearing how small the relief army is, Mustafa turns to fight it inland and is driven back to the shore at St Paul’s Bay. The fleet sails around 12 September. A third of the knights are dead, thousands of Maltese, and at least 10,000 of the besiegers. In March 1566 de Valette founds a new city, Valletta, on the hill where the guns had stood.' },
+  { t: 0, focus: ['fleet', 'janissaries', 'elmo', 'birgu', 'senglea'], title: 'The fleet arrives', text: 'About 190 Ottoman ships are sighted on 18 May. The army lands in the south-east, out of this picture, and camps on the Marsa, the flat ground at the head of the harbour. Grand Master Jean de Valette has perhaps 500 knights and 6,000 to 8,000 soldiers and Maltese militia. Farm families crowd inside the walls.' },
+  { t: 17, focus: ['janissaries', 'sipahis', 'elmo', 'birgu'], title: 'St Elmo first', text: 'The fleet needs a sheltered harbour, and the small star fort of St Elmo guards the way into it. Mustafa Pasha’s men drag heavy guns over bare rock and open fire in the last week of May. They expect the fort to fall within days.' },
+  { t: 35, focus: ['dragut', 'janissaries', 'elmo', 'birgu'], title: 'Boats in the dark', text: 'The corsair Dragut, governor of Tripoli, arrives and sets guns on both headlands, so St Elmo is hit from three sides. On 3 June the janissaries take its outwork. Each night boats from Birgu bring fresh men across and carry the wounded back.' },
+  { t: 51, focus: ['janissaries', 'sipahis', 'dragut', 'elmo'], title: 'St Elmo falls', text: 'A great assault fails on 16 June. Two days later Dragut is fatally hurt beside his guns. The boats can no longer get through, and at dawn on 23 June the fort is stormed. Nearly all of about 1,500 men who fought there are dead, and several thousand Ottoman soldiers.' },
+  { t: 69, focus: ['fleet', 'boats', 'littleRelief', 'birgu', 'senglea'], title: 'The ring closes', text: 'The Ottoman fleet moves into Marsamxett. Guns now face Birgu and Senglea from every height. In early July about 700 men from Sicily slip through the lines at night into Birgu. To avoid the guns of St Angelo, the besiegers haul about 100 boats overland into the Grand Harbour.' },
+  { t: 87, focus: ['hasan', 'boats', 'tenBoats', 'shore', 'birgu'], title: 'Senglea, by land and water', text: 'On 15 July Hasan of Algiers attacks Fort St Michael while boats strike the far shore, where stakes in the water hold them off. Ten more boats, packed with soldiers, round the point and meet a hidden battery at the waterline. By the defenders’ accounts nine are sunk and about 800 men drown.' },
+  { t: 103, focus: ['janissaries', 'sick', 'mdina', 'birgu', 'senglea'], title: 'The seventh of August', text: 'After weeks of shelling, both towns are attacked at once and the walls are breached. Then the attackers fall back. About 100 riders from Mdina, the old capital, have burned the camp on the Marsa and killed the sick and wounded there. The besiegers think a relief army has come.' },
+  { t: 119, focus: ['janissaries', 'volunteers', 'birgu', 'senglea'], title: 'The breach at Castile', text: 'Around 18 August part of Birgu’s wall comes down, by a mine in most accounts. De Valette, about 70, goes to the breach himself and is wounded in the leg. A siege tower is brought up and shot to pieces. Both sides are worn out by heat, hunger and disease.' },
+  { t: 134, focus: ['fleet', 'janissaries', 'sipahis', 'birgu'], title: 'Relief', text: 'On 7 September about 8,000 soldiers from Sicily land in the north of the island. The Ottoman army burns its camps, pulls its guns off the hills and falls back to the ships in Marsamxett.' },
+  { t: 149, focus: ['fleet', 'janissaries', 'sortie', 'birgu', 'senglea'], title: 'The fleet leaves', text: 'Hearing how small the relief army is, Mustafa turns to fight it inland and is driven back to the shore at St Paul’s Bay. The fleet sails around 12 September. A third of the knights are dead, thousands of Maltese, and at least 10,000 of the besiegers. In March 1566 de Valette founds a new city, Valletta, on the hill where the guns had stood.' },
 ];
 
 // side: ottoman | order. kind picks how a figure is drawn. show: when the unit is on the picture (default: always).
@@ -46,9 +47,9 @@ export const CHAPTERS = [
 const MUSTER = [
   { id: 'fleet', side: 'ottoman', kind: 'galley', figures: 34, label: 'The Ottoman fleet', who: 'Piyale Pasha', tag: [0, -5], afloat: true, show: [[0, 14], [66, 164]], keys: [
     { t: 0, x: 44, z: -62, w: 18, d: 46, a: 112 }, { t: 14, x: 106, z: -36 },
-    { t: 15, x: 48, z: -60, w: 14, d: 46, a: -70 }, { t: 67 }, { t: 71, x: 14, z: -54, w: 7, d: 50, a: -80 },
-    { t: 76, x: -13, z: -43, w: 9, d: 46, a: -122 }, { t: 151 }, { t: 157, x: 16, z: -54, w: 7, d: 50, a: 78 },
-    { t: 164, x: 64, z: -58, w: 18, d: 46, a: 80 } ] },
+    { t: 15, x: 48, z: -60, w: 14, d: 46, a: -70 }, { t: 67 }, { t: 71, x: 14, z: -55, w: 6, d: 50, a: -95 },
+    { t: 76, x: -13, z: -43, w: 9, d: 46, a: -122 }, { t: 151 }, { t: 157, x: 16, z: -54, w: 7, d: 50, a: -98 },
+    { t: 164, x: 64, z: -58, w: 18, d: 46, a: -100 } ] },
   { id: 'janissaries', side: 'ottoman', kind: 'janissary', figures: 110, label: 'Janissaries', who: 'Mustafa Pasha', tag: [0, 6], show: [[3, 154]], keys: [
     { t: 0, x: 24, z: 70, w: 8, d: 14, a: -80 }, { t: 3 }, { t: 9, x: -8, z: 58, w: 7, d: 17 }, { t: 14, x: -36, z: 48, w: 18, d: 7, a: 0 },
     { t: 18 }, { t: 22, x: -38, z: 8, w: 7, d: 17, a: 35 }, { t: 27, x: 2, z: -27, w: 15, d: 8, a: 55 },
@@ -111,7 +112,7 @@ const MUSTER = [
     { t: 0, x: 74, z: -2, w: 2.5, d: 8, a: -80 }, { t: 73 }, { t: 77.5, x: 54, z: -3 }, { t: 80, x: 43, z: 3.5 }, { t: 82.5, x: 37, z: 9, w: 5, d: 3 }, { t: 90 } ] },
   { id: 'mdina', side: 'order', kind: 'rider', figures: 8, label: 'Riders from Mdina', tag: [-4, -5], show: [[109, 121]], keys: [
     { t: 0, x: -74, z: 38, w: 4, d: 6, a: 100 }, { t: 109 }, { t: 113.5, x: -56, z: 47, wild: 0.6 }, { t: 116, x: -46, z: 51, w: 8, wild: 1 }, { t: 121, x: -73, z: 34, w: 4, a: -80, wild: 0 } ] },
-  { id: 'sortie', side: 'order', kind: 'garrison', figures: 8, label: 'St Elmo again', tag: [3, -5], ferry: true, show: [[153, 170]], keys: [
+  { id: 'sortie', side: 'order', kind: 'garrison', figures: 8, label: 'Men return to St Elmo', tag: [3, -5], ferry: true, show: [[153, 170]], keys: [
     { t: 0, x: 28.5, z: -4, w: 2, d: 5, a: 0 }, { t: 154 }, { t: 159, x: 28.6, z: -33 }, { t: 162, x: 23.5, z: -42, w: 5, d: 3 } ] },
 ];
 
@@ -145,7 +146,7 @@ export const BATTERIES = [
 
 // Tented camps: middle, spread, number of tents, when they stand. burn: when some of them burn.
 export const CAMPS = [
-  { x: -46, z: 52, rx: 24, rz: 9, tents: 44, from: 8, until: 141, burn: [114, 122], share: 0.4, grand: true },
+  { x: -46, z: 52, rx: 24, rz: 9, tents: 44, from: 8, until: 141, burn: [113.8, 122], share: 0.6, grand: true },
   { x: -14, z: -13, rx: 13, rz: 6, tents: 12, from: 22, until: 140 },
   { x: 32, z: 49, rx: 17, rz: 5, tents: 18, from: 74, until: 141, burn: [140, 148], share: 1 },
   { x: 66, z: 22, rx: 7, rz: 7, tents: 10, from: 78, until: 140, burn: [139, 147], share: 1 },

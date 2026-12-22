@@ -10,10 +10,11 @@
 .is-flat .flat-note { position: absolute; inset: auto 0 0; margin: 0; background: var(--plaster); color: var(--umber); }
 
 /* The date and the whole island: a plate in the picture's corner, or a strip under it on a phone. */
-.siege { order: 3; display: grid; grid-template-columns: 6.5em 1fr; gap: 0 var(--s4); align-items: center; padding: 0 var(--s4); }
-.siege svg { grid-row: span 3; display: block; width: 100%; height: auto; border: 1px solid var(--umber); background: #a9bbaf; }
+.siege { order: 3; display: grid; grid-template-columns: 5em 1fr; gap: 0 var(--s4); align-items: center; padding: var(--s2) var(--s4) 0; }
+.siege svg { grid-row: span 2; display: block; width: 100%; height: auto; border: 1px solid var(--umber); background: #a9bbaf; }
 .siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; }
 .siege #date { align-self: end; font-family: var(--battle-font); font-size: 22px; line-height: 1.2; }
+.siege #day { display: none; }
 .siege #news { align-self: start; }
 #island .land { fill: #e2c48d; stroke: #5d3a28; stroke-width: 2.5; stroke-linejoin: round; }
 #island .window { fill: none; stroke: var(--chalk); stroke-width: 3; }
@@ -22,9 +23,12 @@
 .mark { stroke: #fbf3df; stroke-width: 2; }
 .mark--ottoman { fill: #2f566e; } .mark--order { fill: #a6301d; }
 @media (min-width: 900px) and (min-height: 560px) {
-  .theatre .title { background: rgb(43 26 19 / 0.82); color: #f6ecd4; max-width: 25em; }
+  .stage { --picture-shift: 0.15; } /* words on the left, the island on the right */
+  .theatre .title { background: rgb(43 26 19 / 0.82); color: #f6ecd4; max-width: 23em; }
   .theatre .title h1 { font-size: 44px; letter-spacing: 0; }
-  .theatre .chapter { background: var(--plaster); color: var(--umber); border-top-color: var(--chalk); width: 25em; }
-  .siege { grid-area: 1 / 1; z-index: 1; justify-self: end; align-self: start; display: block; width: 13em; margin: var(--s4); padding: var(--s3); background: var(--plaster); color: var(--umber); border-top: 4px solid var(--chalk); pointer-events: none; }
-  .siege #date { margin-top: var(--s2); }
+  .theatre .chapter { background: var(--plaster); color: var(--umber); border-top-color: var(--chalk); width: 23em; }
+  .is-flat .flat-note { padding-left: calc(23em + var(--s6)); }
+  .siege { grid-area: 1 / 1; z-index: 1; justify-self: end; align-self: start; display: block; width: 11em; margin: var(--s4); padding: var(--s3); background: var(--plaster); color: var(--umber); border-top: 4px solid var(--chalk); pointer-events: none; }
+  .siege #day { display: block; }
+  .siege #date { margin-top: var(--s2); font-size: 20px; letter-spacing: -0.01em; }
 }

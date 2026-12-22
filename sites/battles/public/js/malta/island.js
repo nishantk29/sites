@@ -19,9 +19,9 @@ export function tokenAt({ path }, t) {
   return [x + (p - x) * u, y + (q - y) * u];
 }
 const NEWS = [
-  [0, 'The fleet rounds the island'], [8, 'The army lands at Marsaxlokk'], [14, 'The besiegers camp on the Marsa'], [68, 'The fleet moves into Marsamxett'],
-  [73, 'About 700 men slip in from Mdina'], [83, 'Boats are hauled overland'], [109, 'Riders leave Mdina for the camp'], [121, 'The harbour towns hold out'],
-  [135, 'The relief fleet nears from Sicily'], [140, '8,000 men land in the north'], [148, 'The relief army is at Mdina'], [153, 'The last fight, near Naxxar'], [160, 'The fleet sails away'],
+  [0, 'The fleet rounds the island'], [8, 'The army lands at Marsaxlokk'], [14, 'The besiegers camp on the Marsa'], [36, 'Dragut arrives from Tripoli'], [64, 'St Elmo is taken'], [68, 'The fleet moves into Marsamxett'],
+  [73, 'About 700 men slip in from Mdina'], [83, 'Boats are hauled overland'], [88, 'Attack by land and water'], [103, 'Weeks of shelling'], [109, 'Riders leave Mdina for the camp'], [114.5, 'The riders burn the camp'], [121, 'The harbour towns hold out'],
+  [135, 'The relief fleet nears from Sicily'], [140, '8,000 men land in the north'], [148, 'The relief army is at Mdina'], [155.5, 'The last fight, near Naxxar'], [160, 'The fleet sails away'],
 ];
 
 export function mountIsland(battle) {

@@ -37,10 +37,10 @@ page({
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
-    <button type="button" class="nk-btn nk-btn--primary" id="play">Play the siege</button>
+    <button type="button" class="nk-btn nk-btn--primary" id="play">Play the battle</button>
     <button type="button" class="nk-btn" id="next">Next</button>
   </div>
-  <label class="scrub"><span class="vh">Moment in the siege</span><input type="range" id="scrub" min="0" max="166" step="0.1" value="0"></label>
+  <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="166" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
     <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
@@ -84,7 +84,7 @@ page({
   <li><strong>Places.</strong> The shoreline and hills come from modern height data, with later causeways removed. The walls are simplified, and where each body of men stood is an estimate.</li>
 </ul>
 <h2>About the art</h2>
-<p>Between 1576 and 1581, about 12 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta. This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes. At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</p>
+<p>Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta. This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes. At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</p>
 <p>His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.</p>
 <h2>Sources</h2>
 <ul>

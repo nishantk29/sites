@@ -12,7 +12,7 @@ const shots = [
   { x: 19, z: -38, dist: 66, yaw: -0.42, pitch: 0.55 },
   { x: 4, z: 4, dist: 168, yaw: 0.05, pitch: 0.86 },
   { x: 17, z: 13, dist: 76, yaw: -0.55, pitch: 0.58 },
-  { x: 14, z: 24, dist: 122, yaw: 0.18, pitch: 0.62 },
+  { x: -3, z: 27, dist: 154, yaw: 0.04, pitch: 0.7 },
   { x: 42, z: 15, dist: 66, yaw: 0.36, pitch: 0.6 },
   { x: -4, z: 14, dist: 176, yaw: 0.3, pitch: 0.72 },
   { x: 6, z: -8, dist: 206, yaw: -0.25, pitch: 0.78 },
