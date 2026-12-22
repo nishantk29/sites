@@ -1137,6 +1137,33 @@
     },
     {
       "id": "R-128",
+      "rule": "Reelmap pages open on a full band of its teal with its own picture leading, with no boxes, rules or paper ground",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-129",
+      "rule": "NYC Trains: close in, each train is drawn car by car as its line's usual subway car, and the train card shows that car, saying so when the line runs more than one",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/cars.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-130",
+      "rule": "NYC Trains redesign: full areas of colour, the live map and subway cars as the art, no boxes, thin rules or paper grounds; Barlow and smooth movement kept",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-131",
       "rule": "Sites get better headers, footers and pages of their own, with fewer boxes; a site listed in scripts/site-identity.json draws its own top bar and footer",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1145,7 +1172,7 @@
       "note": ""
     },
     {
-      "id": "R-129",
+      "id": "R-132",
       "rule": "Games stay one family with a new shared look that is not boxy: the table look (packages/game-kit/table.css) is opt-in per game until approved",
       "source": "owner ask 2026-12-22",
       "scope": "all",
