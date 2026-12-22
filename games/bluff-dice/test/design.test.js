@@ -41,7 +41,7 @@ test('dark: the brown fill itself stands off the dark paper at 3:1 (light relies
   assert.ok(ratio(dark['f-accent'], dark['f-bg']) >= 3);
 });
 
-test('the hub paper and ink are used, and the accent is the hub tile's brown', () => {
+test('the hub paper and ink are used, and the accent is the brown of the hub tile', () => {
   assert.equal(light['f-bg'], '#F4EFE6');
   assert.equal(light['f-ink'], '#1B1A17');
   assert.equal(dark['f-bg'], '#171613');

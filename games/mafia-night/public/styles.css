@@ -957,7 +957,7 @@ html[data-phase="night"] .pane-game .phase-head{background:#8DB6E8}
 .action-dock{background:var(--f-bg);border-top:var(--f-border) solid var(--f-ink);padding-top:var(--f-s3)}
 .tabbar button{isolation:isolate}
 .tabbar button[aria-current="page"]{color:var(--f-on-accent)}
-.tabbar button[aria-current="page"]::before{inset:8px 16%;height:auto;top:8px;bottom:8px;border-radius:var(--f-r-inset);background:var(--f-accent-text);z-index:-1}
+.tabbar button[aria-current="page"]::before{inset:8px 16%;height:auto;top:8px;bottom:8px;border-radius:var(--f-r-inset);background:var(--f-accent);z-index:-1}
 .anim-toggle{margin-left:var(--f-s1);border-radius:var(--f-r-inset);color:var(--f-muted)}
 .anim-toggle[aria-checked="true"]{color:var(--f-on-accent);background:var(--f-accent)}
 .reveal-rows .arow{animation:fx-row var(--f-dur-fast) var(--f-ease) both}
@@ -1163,7 +1163,7 @@ html[data-fx="off"] .block,html[data-fx="off"] .whisper,html[data-fx="off"] .gui
 .coin3d.is-flipping{animation:coinflip 400ms var(--f-ease) both}
 .coin-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:var(--f-r-round);border:3px solid var(--f-accent);background:var(--f-accent);color:var(--f-on-accent);
   font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.coin-tails{transform:rotateY(180deg);background:var(--f-accent-text)}
+.coin-tails{transform:rotateY(180deg);background:var(--f-accent)}
 .coin-label{margin:0;font-weight:800;color:var(--f-accent-text)}
 .cue-after{grid-column:1/-1;min-width:0;display:grid;gap:var(--f-s2)}
 .coin-after.is-waiting,.coin-label.is-waiting{opacity:0;animation:coinfade 400ms var(--f-ease) forwards}

@@ -36,7 +36,7 @@ for (const game of games) {
   await make('icon-192.png', 192, {});
   await make('icon-512.png', 512, {});
   await make('icon-maskable-512.png', 512, { bg: tile, scale: 0.62 });
-  await make('favicon-32.png', 32, {});
+  if (fs.existsSync(path.join(dir, 'favicon-32.png'))) await make('favicon-32.png', 32, {}); // only games whose pages use it
   console.log(game, tile);
 }
 await browser.close();
