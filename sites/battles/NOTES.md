@@ -57,6 +57,8 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    A phone on its side gets two panes: the picture on the left, the words and buttons in a column on the right.
    The canvas is `touch-action: pan-y`, so a swipe up or down the picture scrolls the page and a swipe across turns it;
    a renderer of your own on the same canvas gets this for free, so do not set `touch-action: none`.
+   Inside `.prose`, write the key to the picture and the numbers (`.prose__side`) before the rest (`.prose__main`):
+   on a phone the key then sits right under the controls. `site.css` also puts it first there if a page writes them the other way round.
    `public/css/<slug>.css` declares the headline `@font-face` and sets `:root { --battle-font: ...; }`; it may also
    restyle `.stage`, `.tag` and `.k` swatches for the battle. Literata stays the reading font everywhere.
    Font files go in `public/fonts/` with their licence text, and a credit in `app.json`.

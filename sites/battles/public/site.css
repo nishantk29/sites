@@ -10,6 +10,8 @@
 .prose p + p, .prose ul + p, .prose .table-wrap + p { margin-top: var(--s3); }
 .prose li + li { margin-top: var(--s2); }
 .prose h2:first-child { margin-top: 0; }
+/* On a narrow screen the key to the picture comes first, whichever way round a page writes its two parts. */
+.prose__side { order: -1; }
 @media (min-width: 900px) {
   .prose { grid-template-columns: minmax(0, 1fr) minmax(0, 21em); align-items: start; }
   .prose__side { order: 2; padding: var(--s4); border: 2px solid var(--ink); background: var(--surface); }
