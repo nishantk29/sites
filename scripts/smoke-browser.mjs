@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { sameness } from './design-scope.mjs';
 
 const require = createRequire((process.env.PW_DIR || process.cwd()) + '/');
 const { chromium } = require('playwright');
@@ -81,13 +82,16 @@ for (const app of process.argv.slice(2)) {
       return out;
     });
     const dz = [];
-    if (!/Geist/i.test(d.font)) dz.push(`font is ${d.font.slice(0, 40)}, not Geist`);
+    // Sameness rules (Geist, warm paper ground, 2px ink outline, no resting shadow) bind only the Game Night family
+    // (scripts/design-scope.json, 2026-12-21); the rest are quality floors for every app.
+    const fam = sameness(app);
+    if (fam && !/Geist/i.test(d.font)) dz.push(`font is ${d.font.slice(0, 40)}, not Geist`);
     if (d.pill.length) dz.push(`pill-shaped buttons: ${d.pill.slice(0, 3).join(' | ')}`);
     if (d.caps.length) dz.push(`all-caps labels (use sentence case): ${d.caps.slice(0, 3).join(' | ')}`);
     if (d.emoji.length) dz.push(`emoji used as UI: ${d.emoji.slice(0, 3).join(' | ')}`);
-    if (label === 'light' && d.groundLum < 0.7) dz.push('the page ground is dark in the light scheme (the family is warm paper)');
-    if (!d.outlined) dz.push('no button has the 2px ink outline');
-    if (d.restShadow) dz.push('a surface has a shadow at rest (the offset shadow is for hover and press only)');
+    if (fam && label === 'light' && d.groundLum < 0.7) dz.push('the page ground is dark in the light scheme (the family is warm paper)');
+    if (fam && !d.outlined) dz.push('no button has the 2px ink outline');
+    if (fam && d.restShadow) dz.push('a surface has a shadow at rest (the offset shadow is for hover and press only)');
     if (d.gradient) dz.push(`${d.gradient} gradient(s) on content`);
     if (label === 'light' && d.tap) dz.push(`${d.tap} control(s) under 44px`);
     const ax = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze().catch(() => ({ violations: [] }));
