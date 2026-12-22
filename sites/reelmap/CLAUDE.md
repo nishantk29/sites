@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Reelmap: watch any show with the subscriptions and VPN you already have. It has its own look (Figtree, cool neutrals, hairlines; token overrides at the top of `src/client/styles.css`), not the family paper-and-ink one. Read `FEATURES.md` first: it maps each feature to its files and lists the test commands. Open only what the task needs.
+Reelmap: watch any show with the subscriptions and VPN you already have. It has its own look (Instrument Sans text, Big Shoulders headings, cool neutrals, hairlines; token overrides at the top of `src/client/styles.css`), not the family paper-and-ink one. Read `FEATURES.md` first: it maps each feature to its files and lists the test commands. Open only what the task needs.
 
 ## Default: verify first
 - Start every run with a review pass: `npm run test:quick` and `npm run check`, then read the files `FEATURES.md` names for the task. Report what you found before you edit.

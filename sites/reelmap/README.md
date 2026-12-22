@@ -23,10 +23,10 @@ Regenerate them with `npm run screenshots` (WebKit, 390 and 1280 px, light and d
 - **Every service and country.** Behind one disclosure: each service with its countries as flag chips, split into stream, free, with ads, rent and buy, with type chips, "Only my services" and a country filter.
 - **Settings.** Appearance (Automatic, Light, Dark), my services, my VPN.
 - **Preview mode.** With no TMDB token the API returns `503 {"error":"not_configured"}` and the app says so, then serves fictional sample titles with generated posters. Every feature works in preview.
-- **Its own look.** A streaming guide: Figtree, cool neutral grounds, 12 px corners, hairlines, no offset shadows, posters carry the colour, brick red only on the watch button. It is built as token overrides on the shared nk design system (`packages/nk-design-system`, served under `/ds`), so the shared top bar and footer stay shared.
+- **Its own look.** A streaming guide: Instrument Sans for text, Big Shoulders for page headings and poster titles, cool neutral grounds, 12 px corners, hairlines, no offset shadows, posters carry the colour, brick red only on the watch button. It is built as token overrides on the shared nk design system (`packages/nk-design-system`, served under `/ds`), so the shared top bar and footer stay shared.
 - **Motion.** Sheets slide up in 240 ms, results settle with a 30 ms stagger, steps tick. Under reduced motion everything is a short cross-fade.
 - **Themes.** Light and dark follow the device. The manual choice is on Settings, not in the header, and uses the family's shared `theme` cookie so it applies to the other sites too.
-- **Small.** Vanilla TypeScript and esbuild, no framework. About 57 kB of JS and 21 kB of app CSS before compression, plus the design system's CSS and 30 kB of Figtree.
+- **Small.** Vanilla TypeScript and esbuild, no framework. About 57 kB of JS and 21 kB of app CSS before compression, plus the design system's CSS and 66 kB of fonts (Instrument Sans and Big Shoulders, latin).
 
 ## Stack
 
@@ -115,7 +115,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Streaming availability data is provided by [JustWatch](https://www.justwatch.com).
 
-The typeface is Figtree, under the SIL Open Font License (see `public/fonts/figtree-OFL.txt`).
+The typefaces are Instrument Sans and Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
 
 ## License
 

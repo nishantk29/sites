@@ -461,7 +461,8 @@ test('security headers and input validation', async ({ request }) => {
   expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect((await request.get('/api/title/movie/abc')).status()).toBe(400);
   expect((await request.get('/settings')).status()).toBe(200);
-  expect((await request.get('/fonts/figtree-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
+  expect((await request.get('/fonts/instrument-sans-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
+  expect((await request.get('/fonts/big-shoulders-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
 });
 
 test.describe('look and layout', () => {
@@ -473,7 +474,7 @@ test.describe('look and layout', () => {
   const pages = ['/', '/search?q=the', TITLE, '/settings', '/about', '/nowhere'];
   const widths = [320, 360, 390, 430, 768, 1024, 1280, 1920];
 
-  test('its own look: Figtree, soft corners, hairlines, no offset shadows', async ({ page }) => {
+  test('its own look: Instrument Sans text under Big Shoulders headings, soft corners, hairlines, no offset shadows', async ({ page }) => {
     await setUp(page, [NETFLIX]);
     await page.goto(TITLE);
     await expect(page.getByTestId('watch-primary')).toBeVisible();
@@ -482,13 +483,14 @@ test.describe('look and layout', () => {
       const cs = (sel: string) => getComputedStyle(document.querySelector(sel)!);
       return {
         font: cs('body').fontFamily.split(',')[0]!.replace(/["']/g, ''),
-        loaded: document.fonts.check('16px Figtree'),
+        heading: cs('[data-testid="title-heading"]').fontFamily.split(',')[0]!.replace(/["']/g, ''),
+        loaded: document.fonts.check('16px "Instrument Sans"') && document.fonts.check('700 40px "Big Shoulders"'),
         cta: { radius: cs('[data-testid="watch-primary"]').borderRadius, shadow: cs('[data-testid="watch-primary"]').boxShadow },
         card: { radius: cs('.watch-card').borderRadius, border: cs('.watch-card').borderTopWidth, shadow: cs('.watch-card').boxShadow },
         poster: cs('.title-art .poster').boxShadow,
       };
     });
-    expect(look).toEqual({ font: 'Figtree', loaded: true, cta: { radius: '12px', shadow: 'none' }, card: { radius: '16px', border: '1px', shadow: 'none' }, poster: 'none' });
+    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '12px', shadow: 'none' }, card: { radius: '16px', border: '1px', shadow: 'none' }, poster: 'none' });
   });
 
   test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {
