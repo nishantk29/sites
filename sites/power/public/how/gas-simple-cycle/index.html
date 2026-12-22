@@ -26,7 +26,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How a gas peaker works - Power</title>
-<meta name="description" content="A short film through a simple cycle gas turbine: air in, squeeze, burn, spin, power out, hot exhaust up the stack. With its efficiency, fuel cost and build cost.">
+<meta name="description" content="A 3D gas turbine you can take apart and turn: air in, squeeze, burn, spin, power out, hot exhaust up the stack. With its efficiency, fuel cost and build cost.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f8f7f3">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
@@ -41,56 +41,78 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/how/gas-simple-cycle/anim.css">
 <link rel="stylesheet" href="/how/explainer.css">
-<script src="/how/gas-simple-cycle/anim.js" defer></script>
+<script type="module" src="/how/gas-simple-cycle/scene.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"theme":false} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
 <div class="page">
-<main id="main" class="dash sc">
+<main id="main" class="dash sc gtp">
 <div class="dash__head">
   <p class="sc-crumb"><a href="/how/">Plant types</a></p>
   <h1 class="dash__title">How a gas peaker works</h1>
   <p class="dash__lede">A simple cycle gas turbine is a jet engine bolted to a generator: it squeezes air, burns gas in it, and lets the hot gas spin a turbine, then throws the leftover heat out of the stack.</p>
 </div>
 
-<section class="sc-stage" aria-labelledby="sc-diagram-title">
-  <h2 id="sc-diagram-title" class="sc-vh">Film of the machine at work</h2>
-  <figure class="sc-fig">
-    <div class="sc-film" id="sc-film">
-      <video id="sc-video" class="sc-media" muted playsinline controls preload="none" poster="/how/gas-simple-cycle/film/wide-6.jpg" aria-labelledby="sc-diagram-title" aria-describedby="sc-film-d" width="1440" height="810">
-        <source src="/how/gas-simple-cycle/film/tall.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="/how/gas-simple-cycle/film/wide.mp4" type="video/mp4">
-      </video>
-      <img id="sc-still" class="sc-media sc-still" alt="" width="1440" height="810" hidden>
-      <div class="sc-labels" id="sc-labels" aria-hidden="true"></div>
+<div class="gt" id="gt">
+    <figure class="gt-stage">
+      <div class="gt-view">
+        <canvas id="gt-canvas" tabindex="0" role="img" aria-label="A 3D gas turbine you can turn with a drag or the arrow keys. A filter house and duct feed air to a compressor, a ring of combustors, a turbine and a stack, all on one shaft with a generator and transformer at the other end."></canvas>
+        <svg class="gt-lines" id="gt-lines" aria-hidden="true" focusable="false"></svg>
+        <div class="gt-labels" id="gt-labels" aria-hidden="true"></div>
+        <p class="gt-flat">This picture needs a browser with 3D graphics. The steps below describe the whole machine.</p>
+      </div>
+      <figcaption class="gt-bar">
+        <button type="button" class="gt-btn" id="gt-play" aria-label="Pause the machine">Pause</button>
+        <label class="gt-speed">Speed <input type="range" id="gt-speed" min="20" max="200" step="10" value="100"></label>
+        <button type="button" class="gt-btn" id="gt-reset" aria-label="Reset the view">Reset view</button>
+        <span class="gt-note">Shown in slow motion. A real shaft turns 60 times a second.</span>
+      </figcaption>
+    </figure>
+    <div class="gt-story">
+      <section class="gt-step" data-shot="whole" aria-labelledby="gt-whole">
+        <p class="gt-step__n">The whole machine</p>
+        <h2 id="gt-whole">About 30 metres, one shaft</h2>
+        <p>Air comes in through the <button type="button" class="gt-term" data-part="inlet">filter house</button> on the left. The long <button type="button" class="gt-term" data-part="turb">casing</button> holds the parts that make the power, the <button type="button" class="gt-term" data-part="gen">generator</button> turns it into electricity, and what is left goes up the <button type="button" class="gt-term" data-part="exhaust">stack</button>.</p>
+        <p class="gt-hint">Scroll to take it apart. Drag the picture to turn it.</p>
+      </section>
+      <section class="gt-step" data-shot="apart" aria-labelledby="gt-apart">
+        <p class="gt-step__n">Taken apart</p>
+        <h2 id="gt-apart">Five sections in a row</h2>
+        <p>With the cover off, the order is plain: <button type="button" class="gt-term" data-part="comp">compressor</button>, <button type="button" class="gt-term" data-part="comb">combustors</button>, <button type="button" class="gt-term" data-part="turb">turbine</button>. The <button type="button" class="gt-term" data-part="gen">generator</button> sits at one end of the shaft and the <button type="button" class="gt-term" data-part="exhaust">exhaust</button> at the other.</p>
+      </section>
+      <section class="gt-step" data-shot="air" aria-labelledby="gt-air">
+        <p class="gt-step__n">Step 1 of 6</p>
+        <h2 id="gt-air">Air in</h2>
+        <p>Outside air is pulled through <button type="button" class="gt-term" data-part="inlet">filters</button> high above the ground, then down a duct into the mouth of the <button type="button" class="gt-term" data-part="comp">compressor</button>.</p>
+      </section>
+      <section class="gt-step" data-shot="squeeze" aria-labelledby="gt-squeeze">
+        <p class="gt-step__n">Step 2 of 6</p>
+        <h2 id="gt-squeeze">Squeeze</h2>
+        <p>The <button type="button" class="gt-term" data-part="comp">compressor</button>, row after row of spinning blades with fixed vanes between them, squeezes the air into a smaller and smaller space. Squeezed air is hot and dense.</p>
+      </section>
+      <section class="gt-step" data-shot="burn" aria-labelledby="gt-burn">
+        <p class="gt-step__n">Step 3 of 6</p>
+        <h2 id="gt-burn">Burn</h2>
+        <p>Natural gas comes down the yellow <button type="button" class="gt-term" data-part="fuel">fuel pipe</button> and sprays into a ring of <button type="button" class="gt-term" data-part="comb">combustors</button>. It burns in the squeezed air and makes a very hot gas under high pressure.</p>
+      </section>
+      <section class="gt-step" data-shot="spin" aria-labelledby="gt-spin">
+        <p class="gt-step__n">Step 4 of 6</p>
+        <h2 id="gt-spin">Spin</h2>
+        <p>The hot gas rushes through the <button type="button" class="gt-term" data-part="turb">turbine blades</button> and spins them. They sit on the same shaft as the <button type="button" class="gt-term" data-part="comp">compressor</button>, so a large share of the work goes straight back into squeezing more air.</p>
+      </section>
+      <section class="gt-step" data-shot="power" aria-labelledby="gt-power">
+        <p class="gt-step__n">Step 5 of 6</p>
+        <h2 id="gt-power">Make power</h2>
+        <p>The rest of the work turns the <button type="button" class="gt-term" data-part="gen">generator</button>. A spinning magnet inside copper coils makes electricity, which goes through a <button type="button" class="gt-term" data-part="grid">transformer</button> to the grid.</p>
+      </section>
+      <section class="gt-step" data-shot="exhaust" aria-labelledby="gt-exhaust">
+        <p class="gt-step__n">Step 6 of 6</p>
+        <h2 id="gt-exhaust">Hot exhaust out</h2>
+        <p>The gas leaves the <button type="button" class="gt-term" data-part="exhaust">stack</button> still very hot. That lost heat is why a peaker turns only about 37 percent of the fuel's energy into electricity.</p>
+      </section>
     </div>
-    <figcaption class="sc-cap">Drawn in slow motion. In a US plant the real shaft turns 60 times a second.</figcaption>
-    <p class="sc-vh" id="sc-film-d">A gas turbine about 30 metres long, standing outdoors at dusk with its cover lifted off. On the left is the generator, with three copper bars running to a transformer and a power line. Air comes in through a filter house above it and down a duct into the compressor, whose rows of blades get shorter as the air is squeezed. A ring of combustors in the middle burns gas from a yellow pipe. The hot gas spins the turbine blades, which get longer as the gas expands, and leaves up a stack on the right. One shaft runs through the generator, compressor and turbine, and they all turn together.</p>
-  </figure>
-
-  <div class="sc-side">
-    <div class="sc-now" id="sc-now" aria-live="polite">
-      <p class="sc-now__n" id="sc-now-n">Step 6 of 6</p>
-      <p class="sc-now__t" id="sc-now-t">Hot exhaust out</p>
-      <p class="sc-now__c" id="sc-now-c">The gas leaves the stack still very hot. That lost heat is why a peaker turns only about 37 percent of the fuel's energy into electricity.</p>
-    </div>
-    <div class="sc-ctrl" id="sc-ctrl" hidden>
-      <button type="button" class="nk-btn nk-btn--secondary sc-ib" id="sc-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="nk-btn nk-btn--primary sc-play" id="sc-play" aria-label="Pause the film">Pause</button>
-      <button type="button" class="nk-btn nk-btn--secondary sc-ib" id="sc-next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button type="button" class="nk-btn nk-btn--secondary" id="sc-replay" aria-label="Replay from the start">Replay</button>
-    </div>
-    <ol class="sc-steps" id="sc-steps" aria-label="Steps">
-      <li data-parts="inlet"><button type="button" class="sc-step" disabled><span class="sc-step__t">Air in</span><span class="sc-step__c">Filtered outside air is pulled in through the inlet at the top.</span></button></li>
-      <li data-parts="comp shaft"><button type="button" class="sc-step" disabled><span class="sc-step__t">Squeeze</span><span class="sc-step__c">The compressor, row after row of spinning blades, squeezes the air into a smaller and smaller space. Squeezed air is hot and dense.</span></button></li>
-      <li data-parts="comb fuel"><button type="button" class="sc-step" disabled><span class="sc-step__t">Burn</span><span class="sc-step__c">Natural gas sprays into the combustor and burns in the squeezed air, making a very hot gas under high pressure.</span></button></li>
-      <li data-parts="turb shaft"><button type="button" class="sc-step" disabled><span class="sc-step__t">Spin</span><span class="sc-step__c">The hot gas rushes out through the turbine blades and spins them. The turbine sits on the same shaft as the compressor, so a large share of its work goes straight back into squeezing more air.</span></button></li>
-      <li data-parts="gen grid"><button type="button" class="sc-step" disabled><span class="sc-step__t">Make power</span><span class="sc-step__c">The rest of the work turns the generator at the other end of the shaft. A spinning magnet inside copper coils makes electricity, which goes out to the grid.</span></button></li>
-      <li data-parts="stack"><button type="button" class="sc-step" disabled><span class="sc-step__t">Hot exhaust out</span><span class="sc-step__c">The gas leaves the stack still very hot. That lost heat is why a peaker turns only about 37 percent of the fuel's energy into electricity.</span></button></li>
-    </ol>
   </div>
-</section>
 
 <section class="block" aria-labelledby="sc-why">
   <h2 id="sc-why">Why it is a peaker</h2>
