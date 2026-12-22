@@ -139,4 +139,4 @@ button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-r
 .role-screen .scores{gap:var(--f-s3)}
 .role-screen .score-val{font-size:var(--f-fs-xl)}
 .pwa-bar{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
-:root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
+body{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
