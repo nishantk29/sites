@@ -331,7 +331,7 @@ function build(gl, canvas, army, img, redraw) {
     list.sort((a, b) => (b[0] - a[0]) * forward[0] + (b[2] - a[2]) * forward[2]);
     smoke.n = 0; for (const s of list) smoke.add(...s); smoke.send();
   }
-  // Where the player's name tags stand, so place names can keep clear of them and of the hour.
+  // Where the player's name tags stand, so place names can keep clear of them, of the hour and of the words laid over the picture.
   const hourPlate = document.getElementById('hour');
   function tagBoxes() {
     const boxes = [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => {
@@ -339,6 +339,8 @@ function build(gl, canvas, army, img, redraw) {
       return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7];
     });
     boxes.push([hourPlate.offsetLeft, hourPlate.offsetTop, hourPlate.offsetWidth, hourPlate.offsetHeight / 0.7]);
+    const at0 = canvas.getBoundingClientRect();
+    for (const el of canvas.closest('.theatre').querySelectorAll('.title, .chapter')) { const r = el.getBoundingClientRect(); boxes.push([r.left - at0.left, r.top - at0.top, r.width, r.height / 0.7]); }
     return boxes.map((b) => b.map((v) => v * nameRatio));
   }
   function letter(m) {

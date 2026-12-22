@@ -1,4 +1,4 @@
-# Austerlitz: work in progress (paused 2026-12-21, about 11 PM ET)
+# Austerlitz: how it is made, and the sources
 
 ## Decided
 - Style: a French army surveyor's battle watercolour (Dépôt de la Guerre), not Gérard's oil. Napoleon had Bagetti paint such views for his
@@ -9,26 +9,18 @@
   Soult's men start under it at Puntowitz and climb out of it.
 - Headline font: Prata (OFL, in `public/fonts`), one weight. Literata for reading.
 
-## Done
-- `tools/austerlitz-ground.py` makes `public/austerlitz/ground.webp` (heights, ponds) and `js/austerlitz/land.js` (dyke, streams). Checked: the
-  Pratzeberg comes out at 322 m (published: 324 m). Pond shores and stream lines are reconstructions.
-- `js/austerlitz/battle.js`: 8 chapters, all units by hour, firing, ice holes, places. A quick check found keys in order and everyone inside the field. Losses at
-  the end: French 8,550 of 70,150; Allied 24,900 of 65,650 (artillery crews are not counted in either).
-- `js/austerlitz/figures.js`: the sheet of painted figures. It ran without errors, but **nobody has looked at it yet**.
+## How it fits together
+- `tools/austerlitz-ground.py` makes `public/austerlitz/ground.webp` (heights, ponds) and `js/austerlitz/land.js` (dyke, streams). The Pratzeberg comes
+  out at 322 m (published: 324 m). Pond shores and stream lines are reconstructions.
+- `js/austerlitz/battle.js`: chapters, units by the hour, firing, ice holes, places. `figures.js`: the sheet of painted figures.
+- `shaders.js`: all the paint (washes, mist, ice, smoke, paper). `watercolour.js`: sets it up and draws a frame. Light and mist by the hour are the two
+  tables at the top. Everything but the drifting mist and the marching step depends only on `t`.
+- On slow devices the hidden sheet shrinks to half size (`pace`); the paper stays sharp.
+- Browser check: `PW_DIR=<folder with playwright> node test/e2e/austerlitz.mjs <out> <laptop|phone> <light|dark>`. Without a graphics chip it runs at
+  2 to 4 frames a second, so allow about six minutes.
 
-## Next step
-1. Look at the figure sheet (`paintSheet()`), fix the drawing.
-2. Write `js/austerlitz/watercolour.js` (`create(canvas, army, ground)`), own WebGL2 renderer:
-   - bake the ground painting once (field strips, roads, streams, woods, brush strokes down the slope), mesh about 256 x 256;
-     y = (metres - 225) * 0.05, squeezed above 330 m, so the engine's label height of 3 roughly fits;
-   - low winter sun moving with the hour, terrain shadows in a small pass; mist worked out per point from depth below its top;
-   - figures as instanced upright cut-outs with long shadows; smoke puffs that depend only on `t`; small houses, trees;
-   - ice that cracks and opens at `HOLES`; guns that fall on water sink; `taken` units leave prisoners, not fallen;
-   - last pass: paper grain, pigment edges, ragged unpainted margin, dimmer in dark mode; place names kept a steady size.
-3. `js/austerlitz/main.js`: load `ground.webp` first, then `mountPlayer`; under reduced motion redraw once loaded. Show the hour on the picture.
-4. `pages/austerlitz.mjs`, `css/austerlitz.css`, registry line, `app.json` credits (Prata; Terrain Tiles by Mapzen, EU-DEM Copernicus, SRTM USGS),
-   `test/austerlitz.test.mjs`.
-5. Play it all in Chromium at phone and laptop size, light and dark; then a draft pull request against the battles branch.
+## Not checked yet
+A real phone, Safari, Firefox, and the frame rate on a real graphics chip.
 
 ## Sources and what they disagree on
 - Stutterheim, an Austrian general who fought there (1807, English 1808): https://www.gutenberg.org/cache/epub/66641/pg66641-images.html .
