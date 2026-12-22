@@ -553,7 +553,9 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 @media (max-width: 479.98px) { .nk-top .nk-family-link__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .nk-foot { border: 0; background: var(--sky-deep); color: var(--sky-ink); }
 .nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
+/* Credits stays on the page's left edge and the sign-off on its right edge (scripts/header-align.e2e.mjs). */
 .nk-foot__in { flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) 0; }
-.nk-foot .nk-foot__made { order: -1; font: 700 var(--fs-title1)/var(--lh-title1) var(--font-display); }
+.nk-foot .nk-foot__made { order: -1; align-self: flex-end; text-align: right; font: 700 var(--fs-title1)/var(--lh-title1) var(--font-display); }
+@media (min-width: 640px) { .nk-foot__in { flex-direction: row; align-items: baseline; justify-content: space-between; } .nk-foot .nk-foot__made { order: 0; } }
 .nk-foot .nk-foot__credit-link { color: var(--sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .nk-foot a:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }
