@@ -1,8 +1,9 @@
 /** The help page behind the top bar's help icon. It uses the shared text page. */
 import { h, type Child } from '../dom';
+import { hero } from './hero';
 
 function section(id: string, title: string, ...body: Child[]): HTMLElement {
-  return h('section', { class: 'nk-textpage__section', 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h` }, title), body);
+  return h('section', { class: 'nk-textpage__section', 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h`, class: 'section-h' }, title), body);
 }
 
 const howItWorks = () =>
@@ -51,14 +52,16 @@ const attribution = () =>
   );
 
 export function renderAbout(main: HTMLElement): void {
-  main.className = 'nk-textpage';
   main.append(
-    h('h1', { tabindex: -1 }, 'How Reelmap works'),
-    h('p', { class: 'nk-textpage__lede' }, 'Reelmap finds a country where a streaming service you already pay for has the show you want, then gives you the steps to watch it there with your VPN.'),
-    howItWorks(),
-    tips(),
-    about(),
-    attribution(),
-    h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search for a show')),
+    h(
+      'div',
+      { class: 'page-band' },
+      hero(
+        true,
+        h('h1', { class: 'page-h', tabindex: -1 }, 'How Reelmap works'),
+        h('p', { class: 'lede' }, 'Reelmap finds a country where a streaming service you already pay for has the show you want, then gives you the steps to watch it there with your VPN.'),
+      ),
+    ),
+    h('div', { class: 'nk-textpage' }, howItWorks(), tips(), about(), attribution(), h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search for a show'))),
   );
 }

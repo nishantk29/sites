@@ -378,7 +378,7 @@ test.describe('title page', () => {
 });
 
 test.describe('settings', () => {
-  const GROUND = { light: 'rgb(245, 246, 248)', dark: 'rgb(13, 15, 19)' } as const;
+  const GROUND = { light: 'rgb(255, 255, 255)', dark: 'rgb(12, 17, 19)' } as const;
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
   test('no header switch: the page follows the device until you choose on Settings', async ({ page }) => {
@@ -474,7 +474,7 @@ test.describe('look and layout', () => {
   const pages = ['/', '/search?q=the', TITLE, '/settings', '/about', '/nowhere'];
   const widths = [320, 360, 390, 430, 768, 1024, 1280, 1920];
 
-  test('its own look: Instrument Sans text under Big Shoulders headings, soft corners, hairlines, no offset shadows', async ({ page }) => {
+  test('its own look: Instrument Sans text under Big Shoulders headings, colour bands, no boxes or rules, no offset shadows', async ({ page }) => {
     await setUp(page, [NETFLIX]);
     await page.goto(TITLE);
     await expect(page.getByTestId('watch-primary')).toBeVisible();
@@ -486,11 +486,13 @@ test.describe('look and layout', () => {
         heading: cs('[data-testid="title-heading"]').fontFamily.split(',')[0]!.replace(/["']/g, ''),
         loaded: document.fonts.check('16px "Instrument Sans"') && document.fonts.check('700 40px "Big Shoulders"'),
         cta: { radius: cs('[data-testid="watch-primary"]').borderRadius, shadow: cs('[data-testid="watch-primary"]').boxShadow },
-        card: { radius: cs('.watch-card').borderRadius, border: cs('.watch-card').borderTopWidth, shadow: cs('.watch-card').boxShadow },
+        card: { border: cs('.watch-card').borderTopWidth, fill: cs('.watch-card').backgroundColor, shadow: cs('.watch-card').boxShadow },
+        band: cs('.title-band').backgroundColor !== cs('html').backgroundColor,
+        rules: [cs('.nk-top').borderBottomWidth, cs('.nk-foot').borderTopWidth],
         poster: cs('.title-art .poster').boxShadow,
       };
     });
-    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '12px', shadow: 'none' }, card: { radius: '16px', border: '1px', shadow: 'none' }, poster: 'none' });
+    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '16px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
   });
 
   test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {

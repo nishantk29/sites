@@ -1134,6 +1134,15 @@
       "check": "sites/battles/test/worker.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-128",
+      "rule": "Reelmap pages open on a full band of its teal with its own picture leading, with no boxes, rules or paper ground",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

@@ -1,7 +1,7 @@
-/* Reelmap's own look: a streaming guide. Cool neutral ground, Instrument Sans for text and
-   Big Shoulders (a tall marquee face) for page headings and poster titles, soft corners, hairlines, posters carry the colour.
-   It loads after the shared design system (/ds) and re-values its tokens, so the shared top bar, footer, buttons and
-   search field take this look without being forked. Spacing and type sizes stay on the shared scale. */
+/* Reelmap's own look: full areas of colour with a picture leading (the globe wrapped in film), no boxes, rules or
+   paper. Teal is Reelmap's colour, the same as on the sites front page. Instrument Sans for text, Big Shoulders (a tall
+   marquee face) for page headings and poster titles. It loads after the shared design system (/ds) and re-values its
+   tokens. Spacing and type sizes stay on the shared scale. */
 
 @font-face {
   font-family: 'Instrument Sans';
@@ -40,25 +40,28 @@
 :root {
   --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
   --font-display: 'Big Shoulders', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
-  --bg: #f5f6f8;
-  --bg-alt: #eceef2;
+  --bg: #ffffff;
+  --bg-alt: #f0f5f5;
+  --tint: #dbeaea;
   --surface: #ffffff;
-  --fill: #e6e9ee;
-  --ink: #14171c;
-  --ink-2: #3a404a;
-  --ink-3: #5a6270;
-  --rule: #dde1e7;
-  --hairline: #c5cad3;
-  --accent: #c8102e;
+  --fill: #e8f0f0;
+  --ink: #0b1b1e;
+  --ink-2: #2c3f43;
+  --ink-3: #4a5d61;
+  --rule: #dbeaea;
+  --hairline: #9fbcbc;
+  --accent: #0b6b72;
   --accent-ink: #ffffff;
-  --accent-tint: #fbe9ec;
-  --link: #a80d27;
-  --glass: #f5f6f8;
-  --glass-line: #dde1e7;
+  --accent-tint: #dbeaea;
+  --link: #0a5c62;
+  --glass: #ffffff;
+  --glass-line: #ffffff;
+  --solid: #0b2b2e;
+  --solid-ink: #ffffff;
   --chevron: url('/img/chevron.svg');
   /* shape and motion */
-  --nk-radius: 12px;
-  --nk-border-w: 1px;
+  --nk-radius: 16px;
+  --nk-border-w: 0px;
   --nk-logo-ring: 0px;
   --nk-card-shadow: 0 0 0 transparent;
   --nk-ix-hover-move: none;
@@ -71,40 +74,46 @@
 /* ---------- tokens: dark (the device's setting, or the choice on the Settings page) ---------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0d0f13;
-    --bg-alt: #14171c;
-    --surface: #181b21;
-    --fill: #23272f;
-    --ink: #eef0f3;
-    --ink-2: #c5cad3;
-    --ink-3: #9ca3af;
-    --rule: #252a32;
-    --hairline: #3a404a;
-    --accent: #ff6a5e;
-    --accent-ink: #14171c;
-    --accent-tint: #2b1614;
-    --link: #ff8f85;
-    --glass: #0d0f13;
-    --glass-line: #252a32;
+    --bg: #0c1113;
+    --bg-alt: #131b1d;
+    --tint: #0d2529;
+    --surface: #19282b;
+    --fill: #1c2b2e;
+    --ink: #edf4f4;
+    --ink-2: #c3d4d5;
+    --ink-3: #9db2b4;
+    --rule: #1c2b2e;
+    --hairline: #47666a;
+    --accent: #74d4da;
+    --accent-ink: #06181a;
+    --accent-tint: #123a3f;
+    --link: #8fdfe4;
+    --glass: #0c1113;
+    --glass-line: #0c1113;
+    --solid: #edf4f4;
+    --solid-ink: #06181a;
     --chevron: url('/img/chevron-light.svg');
   }
 }
 :root[data-theme='dark'] {
-  --bg: #0d0f13;
-  --bg-alt: #14171c;
-  --surface: #181b21;
-  --fill: #23272f;
-  --ink: #eef0f3;
-  --ink-2: #c5cad3;
-  --ink-3: #9ca3af;
-  --rule: #252a32;
-  --hairline: #3a404a;
-  --accent: #ff6a5e;
-  --accent-ink: #14171c;
-  --accent-tint: #2b1614;
-  --link: #ff8f85;
-  --glass: #0d0f13;
-  --glass-line: #252a32;
+  --bg: #0c1113;
+  --bg-alt: #131b1d;
+  --tint: #0d2529;
+  --surface: #19282b;
+  --fill: #1c2b2e;
+  --ink: #edf4f4;
+  --ink-2: #c3d4d5;
+  --ink-3: #9db2b4;
+  --rule: #1c2b2e;
+  --hairline: #47666a;
+  --accent: #74d4da;
+  --accent-ink: #06181a;
+  --accent-tint: #123a3f;
+  --link: #8fdfe4;
+  --glass: #0c1113;
+  --glass-line: #0c1113;
+  --solid: #edf4f4;
+  --solid-ink: #06181a;
   --chevron: url('/img/chevron-light.svg');
 }
 
@@ -173,16 +182,16 @@ a {
 
 /* ---------- shared chrome, in Reelmap's look ---------- */
 .nk-top {
-  border-bottom: 1px solid var(--rule);
+  border: 0;
 }
 .nk-top__brand {
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
 }
 .nk-top__icon {
   border-radius: 8px;
 }
 .nk-foot {
-  border-top: 1px solid var(--rule);
+  border: 0;
 }
 /* The settings link stands where other sites have the light/dark button, at that button's size. */
 .nk-top__settings {
@@ -197,20 +206,31 @@ a {
 
 /* ---------- buttons ---------- */
 .nk-btn {
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  border-color: var(--hairline);
+  border: 0;
   transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .nk-btn--primary {
-  border-color: transparent;
+  background: var(--solid);
+  color: var(--solid-ink);
+}
+.nk-btn--secondary {
+  background: var(--fill);
+  color: var(--ink);
+}
+.title-band .nk-btn--secondary,
+.page-band .nk-btn--secondary,
+.band .nk-btn--secondary {
+  background: var(--surface);
 }
 @media (hover: hover) {
   .nk-btn--primary:hover {
-    background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+    background: color-mix(in srgb, var(--solid) 86%, var(--accent));
+    color: var(--solid-ink);
   }
   .nk-btn--secondary:hover {
-    background: var(--fill);
+    background: var(--tint);
   }
 }
 .nk-btn .icon {
@@ -260,8 +280,9 @@ a {
 /* ---------- fields ---------- */
 .nk-search__input,
 .select {
-  border: 1px solid var(--hairline);
+  border: 0;
   background-color: var(--surface);
+  color: var(--ink);
 }
 .nk-search__input:focus-visible,
 .select:focus-visible {
@@ -298,6 +319,13 @@ a {
   gap: var(--s1);
   min-width: 0;
 }
+.toolbar .nk-search__input,
+.settings-section .select,
+.setup-vpn-q .select,
+.sheet .nk-search__input,
+.sheet .select {
+  background-color: var(--fill);
+}
 .field-label {
   font-size: var(--fs-sub);
   font-weight: 600;
@@ -314,8 +342,7 @@ a {
   color: var(--ink-2);
 }
 #banner {
-  background: var(--bg-alt);
-  border-bottom: 1px solid var(--rule);
+  background: var(--tint);
 }
 .page-h {
   font-size: var(--nk-fs-h1);
@@ -348,21 +375,74 @@ a {
   }
 }
 
-/* ---------- home ---------- */
-.home {
-  display: grid;
-  gap: var(--s7);
-  padding-top: var(--s6);
+/* ---------- bands: a full width of colour, with the picture leading ---------- */
+.band {
+  background: var(--tint);
+  padding-bottom: var(--s7);
 }
-.home-lead {
+/* the top bar sits on the colour of a page that opens with a band */
+body:has(main > :is(.home, .setup, .title-page) > .band) .nk-top,
+body:has(main .title-band) .nk-top {
+  background: var(--tint);
+}
+.hero {
+  display: grid;
+  gap: var(--s5);
+  justify-items: center;
+  padding-top: var(--s4);
+}
+.hero-art {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+}
+.hero-words {
   display: grid;
   gap: var(--s4);
   width: 100%;
-  max-width: 42rem;
+  max-width: 34rem;
   min-width: 0;
 }
-.home-results {
-  gap: var(--s5);
+.hero .page-h {
+  font-size: var(--nk-fs-display);
+  line-height: var(--nk-lh-display);
+}
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s7);
+    padding-block: var(--s6);
+  }
+  .hero-art {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 34rem;
+  }
+  .hero-words {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* ---------- home ---------- */
+.below {
+  display: grid;
+  gap: var(--s7);
+  padding-top: var(--s7);
+}
+.below:empty {
+  display: none;
+}
+.home-results .band {
+  padding-bottom: var(--s5);
+}
+.home-results .hero {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+.home-results .below {
   padding-top: var(--s5);
 }
 .your-setup {
@@ -392,15 +472,6 @@ a {
   content: 'VPN: ';
   color: var(--ink-3);
 }
-@media (min-width: 48rem) {
-  .home {
-    padding-top: var(--s8);
-  }
-  .home > .home-lead {
-    margin-inline: auto;
-  }
-}
-
 /* ---------- search ---------- */
 .search {
   display: grid;
@@ -426,7 +497,6 @@ a {
 }
 kbd {
   padding: 0 var(--s1);
-  border: 1px solid var(--hairline);
   border-radius: 4px;
   font: inherit;
   background: var(--surface);
@@ -439,9 +509,9 @@ kbd {
   right: 0;
   max-height: min(26rem, 60vh);
   overflow: auto;
-  border: 1px solid var(--hairline);
   border-radius: var(--r-panel);
   background: var(--surface);
+  box-shadow: 0 0 0 1px var(--hairline);
   animation: settle 160ms var(--ease-out) both;
 }
 .results {
@@ -694,11 +764,13 @@ kbd {
   height: 100%;
   min-height: var(--control-h);
   padding: var(--s2) var(--s3);
-  border: 1px solid var(--hairline);
   border-radius: var(--r-control);
-  background: var(--surface);
+  background: var(--fill);
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.band .tile {
+  background: var(--surface);
 }
 .tile-input {
   position: absolute;
@@ -723,14 +795,17 @@ kbd {
   color: var(--ink-3);
 }
 .tile-check {
-  color: var(--link);
+  color: inherit;
   opacity: 0;
   transform: scale(0.6);
   transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .tile:has(.tile-input:checked) {
-  border-color: var(--accent);
-  background: var(--accent-tint);
+  background: var(--solid);
+  color: var(--solid-ink);
+}
+.tile:has(.tile-input:checked) .tile-note {
+  color: inherit;
 }
 .tile:has(.tile-input:checked) .tile-check {
   opacity: 1;
@@ -742,17 +817,12 @@ kbd {
 }
 @media (hover: hover) {
   .tile:hover {
-    border-color: var(--ink-3);
+    box-shadow: 0 0 0 2px var(--hairline) inset;
   }
 }
 @media (min-width: 48rem) {
   .tiles {
     grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-  }
-  .setup > *,
-  .settings > * {
-    width: 100%;
-    margin-inline: auto;
   }
 }
 @media (min-width: 30rem) {
@@ -762,21 +832,22 @@ kbd {
 }
 
 /* ---------- first run ---------- */
-.setup {
+.setup-rest {
   display: grid;
   gap: var(--s6);
-  padding-top: var(--s5);
-}
-.setup > * {
-  max-width: 46rem;
+  padding-top: var(--s7);
 }
 .setup-intro {
   color: var(--ink-2);
+  font-size: var(--nk-fs-lead);
 }
 .setup-q {
   display: grid;
   gap: var(--s4);
   min-width: 0;
+}
+.setup-services-q {
+  padding-top: var(--s7);
 }
 .setup-actions {
   display: flex;
@@ -786,11 +857,6 @@ kbd {
 @media (max-width: 29.99rem) {
   .setup-actions > * {
     flex: 1 1 100%;
-  }
-}
-@media (min-width: 48rem) {
-  .setup {
-    padding-top: var(--s7);
   }
 }
 
@@ -821,9 +887,8 @@ kbd {
   align-items: center;
   gap: var(--s2);
   padding: var(--s1) var(--s3) var(--s1) var(--s1);
-  border: 1px solid var(--rule);
   border-radius: var(--r-control);
-  background: var(--surface);
+  background: var(--fill);
   font-size: var(--fs-sub);
   font-weight: 600;
 }
@@ -853,14 +918,24 @@ kbd {
     background: var(--fill);
   }
 }
+.title-top-band {
+  background: var(--tint);
+}
+.title-band {
+  background: var(--tint);
+  padding-bottom: var(--s6);
+}
+.title-more {
+  display: grid;
+  gap: var(--s6);
+  padding-top: var(--s6);
+}
 .title-layout {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   grid-template-areas:
     'art head'
-    'watch watch'
-    'about about'
-    'all all';
+    'watch watch';
   gap: var(--s5) var(--s4);
   align-items: start;
   padding-top: var(--s4);
@@ -881,13 +956,12 @@ kbd {
   grid-area: watch;
 }
 .title-about {
-  grid-area: about;
   display: grid;
   gap: var(--s3);
   justify-items: start;
 }
 .title-all {
-  grid-column: 1 / -1;
+  min-width: 0;
 }
 .title-h {
   overflow-wrap: anywhere;
@@ -910,28 +984,13 @@ kbd {
 }
 @media (min-width: 48rem) {
   .title-layout {
-    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 36rem);
     grid-template-areas:
       'art head'
-      'art watch'
-      'art about'
-      'all all';
-    gap: var(--s5) var(--s6);
+      'art watch';
+    grid-template-rows: auto 1fr;
+    gap: var(--s5) var(--s7);
     padding-top: var(--s5);
-  }
-  .title-layout > .title-watch,
-  .title-layout > .title-about {
-    max-width: 38rem;
-  }
-}
-@media (min-width: 72rem) {
-  .title-layout {
-    grid-template-columns: 15rem minmax(0, 30rem) minmax(0, 1fr);
-    grid-template-areas:
-      'art head head'
-      'art watch about'
-      'all all all';
-    grid-template-rows: auto 1fr auto;
   }
 }
 
@@ -939,10 +998,6 @@ kbd {
 .watch-card {
   display: grid;
   gap: var(--s4);
-  padding: var(--s4);
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  background: var(--surface);
   animation: settle 240ms var(--ease-out) both;
 }
 .watch-where {
@@ -1004,8 +1059,8 @@ kbd {
   width: var(--s5);
   height: var(--s5);
   border-radius: 50%;
-  background: var(--fill);
-  color: var(--ink);
+  background: var(--solid);
+  color: var(--solid-ink);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -1013,7 +1068,6 @@ kbd {
   display: grid;
   gap: var(--s2);
   padding-top: var(--s4);
-  border-top: 1px solid var(--rule);
 }
 .alts-h {
   font-size: var(--fs-sub);
@@ -1048,9 +1102,6 @@ kbd {
 }
 
 /* Everything else: every service and country, closed until asked for. */
-.everything {
-  border-top: 1px solid var(--rule);
-}
 .everything-sum {
   display: flex;
   flex-wrap: wrap;
@@ -1107,9 +1158,9 @@ kbd {
   gap: var(--s2);
   min-height: var(--control-h);
   padding: 0 var(--s3);
-  border: 1px solid var(--hairline);
+  border: 0;
   border-radius: var(--r-control);
-  background: var(--surface);
+  background: var(--fill);
   color: var(--ink);
   font-size: var(--fs-sub);
   font-weight: 600;
@@ -1121,9 +1172,8 @@ kbd {
   height: 16px;
 }
 .chip[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--solid);
+  color: var(--solid-ink);
 }
 .chip[aria-pressed='true'] .chip-check {
   display: block;
@@ -1137,7 +1187,7 @@ kbd {
 }
 .services {
   display: grid;
-  gap: var(--s3);
+  gap: var(--s7) var(--s6);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1152,10 +1202,7 @@ kbd {
 .empty-card {
   display: grid;
   gap: var(--s3);
-  padding: var(--s4);
-  border: 1px solid var(--rule);
-  border-radius: var(--r-panel);
-  background: var(--surface);
+  align-content: start;
 }
 .empty-card {
   grid-column: 1 / -1;
@@ -1222,9 +1269,9 @@ kbd {
   width: 100%;
   min-height: var(--control-h);
   padding: 0 var(--s1);
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 8px;
-  background: var(--bg);
+  background: var(--fill);
   color: var(--ink);
   font-size: var(--fs-sub);
   font-weight: 600;
@@ -1232,7 +1279,7 @@ kbd {
 }
 @media (hover: hover) {
   .cc:hover {
-    border-color: var(--ink-3);
+    background: var(--tint);
   }
 }
 .cc-more {
@@ -1279,7 +1326,6 @@ dialog.sheet::backdrop {
   gap: var(--s3);
   padding: var(--s3) var(--s3) var(--s3) var(--s4);
   background: var(--surface);
-  border-bottom: 1px solid var(--rule);
 }
 .sheet-title {
   flex: 1;
@@ -1332,7 +1378,7 @@ dialog.sheet::backdrop {
   gap: var(--s2);
   padding: var(--s3);
   border-radius: var(--r-control);
-  background: var(--bg-alt);
+  background: var(--fill);
   font-size: var(--fs-sub);
   color: var(--ink-2);
 }
@@ -1368,7 +1414,8 @@ dialog.sheet::backdrop {
   place-items: center;
   width: 28px;
   height: 28px;
-  border: 1.5px solid var(--hairline);
+  background: var(--fill);
+  box-shadow: 0 0 0 1.5px var(--hairline) inset;
   border-radius: 8px;
   color: var(--accent-ink);
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
@@ -1386,7 +1433,7 @@ dialog.sheet::backdrop {
   transition: color 160ms var(--ease-out);
 }
 .tick-input:checked + .tick-box {
-  border-color: var(--accent);
+  box-shadow: none;
   background: var(--accent);
 }
 .tick-input:checked + .tick-box .icon {
@@ -1403,9 +1450,6 @@ dialog.sheet::backdrop {
 .watch-open {
   display: grid;
   gap: var(--s2);
-}
-.recipe {
-  border-top: 1px solid var(--rule);
 }
 .recipe > summary {
   display: flex;
@@ -1436,7 +1480,34 @@ dialog.sheet::backdrop {
   color: var(--ink);
 }
 
-/* ---------- about ---------- */
+/* ---------- settings, how it works, not found ---------- */
+.settings {
+  gap: var(--s7);
+}
+.page-band {
+  background: var(--tint);
+  padding-bottom: var(--s6);
+}
+body:has(main .page-band) .nk-top {
+  background: var(--tint);
+}
+.page-band .hero {
+  padding-block: var(--s3) 0;
+}
+.page-band .hero-art {
+  width: min(70%, 14rem);
+}
+@media (min-width: 56rem) {
+  .page-band .hero-art {
+    max-width: 22rem;
+    justify-self: center;
+    width: 100%;
+  }
+}
+.nk-textpage,
+.nk-textpage .nk-textpage__section {
+  border: 0;
+}
 .steps h3 {
   font-size: var(--nk-fs-body);
 }
