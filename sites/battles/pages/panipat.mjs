@@ -54,13 +54,14 @@ page({
 <div class="table-wrap"><table>
   <thead><tr><th scope="col"></th><th scope="col">Babur</th><th scope="col">Sultan Ibrahim</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Men, by Babur’s account</th><td>12,000, counted four months earlier, “good and bad”</td><td>100,000</td></tr>
-    <tr><th scope="row">Men, by modern estimates</th><td>12,000 to 25,000 with allies</td><td>30,000 to 50,000 who fought</td></tr>
-    <tr><th scope="row">Elephants</th><td>None mentioned</td><td>About 1,000 by Babur’s account. Some modern writers say a few hundred</td></tr>
-    <tr><th scope="row">Guns</th><td>A few cannon and an unknown number of matchlocks</td><td>None recorded</td></tr>
-    <tr><th scope="row">Dead</th><td>Not recorded</td><td>15,000 to 16,000 by Babur’s count. He later heard 40,000 to 50,000</td></tr>
+    <tr><th scope="row">Men, as Babur tells it</th><td>12,000</td><td>100,000</td></tr>
+    <tr><th scope="row">Men, modern estimates</th><td>12,000 to 25,000</td><td>30,000 to 50,000</td></tr>
+    <tr><th scope="row">Elephants</th><td>None</td><td>About 1,000, as Babur tells it</td></tr>
+    <tr><th scope="row">Cannon</th><td>A few</td><td>None recorded</td></tr>
+    <tr><th scope="row">Dead</th><td>Not recorded</td><td>15,000 to 16,000 by Babur’s count</td></tr>
   </tbody>
 </table></div>
+<p>Babur’s 12,000 were counted four months before the battle, “good and bad”. The higher modern figure adds allies who joined him on the march. Some modern writers put the elephants at a few hundred. He does not say how many matchlocks he had. In Agra he later heard that 40,000 to 50,000 had died.</p>
 <p>The picture shows about 13,000 men for Babur and about 43,000 for the Sultan, and nearly 20,000 of the Sultan’s men dead.</p>
 </aside>
 <div class="prose__main">

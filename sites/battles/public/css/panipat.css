@@ -6,3 +6,5 @@
 .tag { background: #f5ebd1; border-left: 0; border-bottom: 3px solid #b5342a; outline: 1px solid #35251a; }
 .tag--lodi { border-bottom-color: #2a4f8f; }
 .k--warm { background: #c8402a; } .k--cool { background: #2a4f8f; } .k--grey { background: #6f7680; } .k--fallen { background: #a89c8c; }
+/* This battle's numbers come with a few words each, so its table cells wrap instead of running out of the side panel. */
+.prose td { white-space: normal; }
