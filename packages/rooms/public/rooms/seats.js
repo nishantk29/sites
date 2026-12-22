@@ -27,7 +27,7 @@
 //     pace: (state) => 900,              // ms a computer waits before it plays
 //   })
 // Copied from packages/rooms; edit it there and run `npm run sync-kit`.
-import { makeRoom, cleanName, TAKEOVER_MS } from './core.js';
+import { makeRoom, TAKEOVER_MS } from './core.js';
 
 export const GRACE_MS = 20000;  // away this long and a computer plays for them
 export const READY_MS = 20000;  // after the first "next hand" tap, the hand is dealt even if someone has not tapped
@@ -238,20 +238,5 @@ export function seatsRoom(spec) {
     return changed;
   }
 
-  // Changing your name is the one extra thing a player may do in the lobby (the Host is in the room before typing one).
-  function reduce(r, actor, msg, now, rng) {
-    if (msg.type === 'rename') {
-      const me = r.players.find((p) => p.id === actor.playerId);
-      const name = cleanName(msg.name);
-      if (!me) return err('Join the game first.');
-      if (!name) return err('Type a name.');
-      if (r.players.some((p) => p !== me && p.name.toLowerCase() === name.toLowerCase())) return err('Someone already has that name. Add a letter.');
-      me.name = name;
-      if (r.game) { const seat = r.game.seats.indexOf(me.id); if (seat >= 0) r.game = seatPerson(r.game, seat, me.id, name); }
-      return { ok: true, data: {} };
-    }
-    return room.reduce(r, actor, msg, now, rng);
-  }
-
-  return { ...room, reduce, wake, tick, presence };
+  return { ...room, wake, tick, presence };
 }

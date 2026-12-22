@@ -105,6 +105,10 @@
   .ht-slot{--ht-pw:96px}
   .ht-layout{padding-top:var(--f-s5)}
 }
+/* on a phone the hand is often taller than the screen, so Play and Pass stay in reach at the bottom edge */
+@media (max-width:47.99rem){
+  .ht-mine .ht-actions{position:sticky;bottom:0;z-index:20;padding:var(--f-s2) 0 calc(var(--f-s2) + env(safe-area-inset-bottom));background:var(--f-bg)}
+}
 @media (prefers-reduced-motion:reduce){
   .ht-btn{transition:none}
 }
@@ -115,7 +119,7 @@
 .ht-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .ht-level__row .ht-btn{padding:0 var(--f-s2)}
 
-/* Play together: a slot says who a computer is playing for, so the four name boxes share one height */
+/* Rooms: a slot says who a computer is playing for, so the four name boxes share one height */
 .ht-bar{align-items:center;gap:var(--f-s3)}
 .ht-trick{align-items:stretch}
 .ht-slot{grid-template-rows:auto 1fr}

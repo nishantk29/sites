@@ -16,6 +16,11 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 Cards come from `packages/card-table` (synced to `public/js/card-table/` and `public/card-table.css`). The game draws its own
 faces with the kit's `.ct-card` classes, placed by `fanLayout`. The curtain draws no cards. The trick is four slots in seat order; the hand is a `fanLayout` fan, with playable cards tinted.
 
+## Rooms
+
+The same table, with you always in the first slot. "Your turn" is a filled accent band; anyone else's turn is a plain heading. A slot
+says "computer" or "away" when nobody is holding a phone for that seat. On a phone, Play and Pass stick to the bottom edge.
+
 ## Exceptions
 
 None yet. Record any deliberate difference from the family look here.

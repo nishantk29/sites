@@ -1,5 +1,5 @@
 // Hearts screens: home, setup (pass the phone or play the computer), the pass, the table, the curtain and the hand result.
-// Play together (everyone on their own phone) draws on the same screens as mode 'room': the server has the real game and
+// A room (everyone on their own phone) draws on the same screens as mode 'room': the server has the real game and
 // sends this phone its own view of it. That code (online.js and /rooms/) loads only when it is asked for.
 // Rules live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no card id or face from a
 // hand is on screen while the phone is passed.
@@ -162,26 +162,27 @@ const screens = {
     const room = savedRoom();
     const rec = resume && saved.load();
     const at = rec && rec.game && rec.names ? `Hand ${rec.game.round}: ${rec.names.map((n, i) => `${esc(n)} ${rec.game.scores[i]}`).join(', ')}.` : 'Pick up where you left off.';
+    const starts = [
+      resume ? { label: 'Resume game', act: 'resume', detail: at } : null,
+      room ? { label: `Rejoin room ${room}`, act: 'rejoin', note: 'Back to your seat at the table.' } : null,
+      { label: 'Host a game', act: 'host', note: 'Everyone plays on their own phone. Needs an internet connection.' },
+      { label: 'Join a game', act: 'join' },
+      { label: 'Play on one phone', act: 'setup', note: 'Against the computer, or pass the phone. Works offline.' },
+    ].filter(Boolean);
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Hearts',
       tagline: 'Four players try to take as few hearts as they can, and nobody wants the queen of spades.',
       emblem: emblem('hearts'),
-      facts: ['1 to 4 people', 'One phone or your own', `Ends at ${TARGET}`],
+      facts: ['1 to 4 players', 'One phone or your own', `Ends at ${TARGET}`],
       steps: [{ icon: 'steal', text: 'Pass three cards' }, { icon: 'trick', text: 'Follow suit, win tricks' }, { icon: 'avoid', text: 'Fewest points wins' }],
-      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Play on this phone', act: 'setup' },
-      secondary: [
-        resume ? { label: 'Play on this phone', act: 'setup' } : null,
-        room ? { label: `Back to room ${room}`, act: 'rejoin' } : null,
-        { label: 'Play together', act: 'together', note: 'Everyone on their own phone. Needs an internet connection.' },
-        room ? null : { label: 'Join a game', act: 'join' },
-        resume ? null : { label: 'How to play', href: '/help' },
-      ].filter(Boolean),
+      // What this phone can go back to comes first, then the standard order (docs/design-standard.md).
+      primary: starts[0], secondary: starts.slice(1),
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
-    main.querySelector('[data-act="together"]').addEventListener('click', () => playTogether((t) => t.host()));
-    main.querySelector('[data-act="join"]')?.addEventListener('click', () => playTogether((t) => t.join()));
-    main.querySelector('[data-act="rejoin"]')?.addEventListener('click', () => playTogether((t) => t.resume()));
+    main.querySelector('[data-act="host"]').addEventListener('click', () => openRoom((t) => t.host()));
+    main.querySelector('[data-act="join"]').addEventListener('click', () => openRoom((t) => t.join()));
+    main.querySelector('[data-act="rejoin"]')?.addEventListener('click', () => openRoom((t) => t.resume()));
     if (homeNote) main.querySelector('.f-home__actions').prepend(h('p', { class: 'ht-message', role: 'alert' }, homeNote));
     homeNote = '';
     return main;
@@ -366,6 +367,8 @@ function menuBar() {
   return bar;
 }
 
+const handTitle = (seat) => `${session.mode === 'pass' ? `${nameOf(seat)}, your` : 'Your'} hand (${session.game.hands[seat].length})`;
+
 function tableScreen() {
   const g = session.game;
   const room = session.mode === 'room';
@@ -377,7 +380,7 @@ function tableScreen() {
   const legal = resting ? [] : legalPlays(g, seat);
   const picked = session.selected[0];
   const canPlay = !resting && picked && legal.some((c) => c.id === picked);
-  const hint = resting ? (room ? (g.turn ? `Waiting for ${nameOf(g.turn)}.` : 'Playing your card.') : `${nameOf(g.turn)} is thinking.`)
+  const hint = resting ? (room ? (g.turn ? waitingFor(g.turn) : 'Playing your card.') : `${nameOf(g.turn)} is thinking.`)
     : canPlay ? 'Press Play, or tap another card.'
     : g.trickNo === 0 && !g.trick.length ? 'Tap the 2 of clubs to lead.'
     : 'Tap a highlighted card. Follow the suit led if you can.';
@@ -392,7 +395,7 @@ function tableScreen() {
         session.lastMove ? h('p', { class: 'ht-last', role: 'status' }, session.lastMove) : null,
         board()),
       h('section', { class: 'ht-mine' },
-        h('h2', { class: 'ht-h2' }, `${nameOf(seat)}, your hand (${g.hands[seat].length})`),
+        h('h2', { class: 'ht-h2' }, handTitle(seat)),
         handFan(seat, { resting, pick: 1, legal }),
         session.message ? h('p', { class: 'ht-message', role: 'alert' }, session.message) : h('p', { class: 'ht-hint', role: 'status' }, hint),
         actions)));
@@ -419,7 +422,7 @@ function passScreen(seat, resting) {
         session.lastMove ? h('p', { class: 'ht-last', role: 'status' }, session.lastMove) : null,
         h('p', { class: 'ht-facts' }, `Scores: ${session.names.map((n, i) => `${n} ${g.scores[i]}`).join(', ')}.`)),
       h('section', { class: 'ht-mine' },
-        h('h2', { class: 'ht-h2' }, `${nameOf(seat)}, your hand (${g.hands[seat].length})`),
+        h('h2', { class: 'ht-h2' }, handTitle(seat)),
         handFan(seat, { resting, pick: 3, legal: g.hands[seat] }),
         session.message ? h('p', { class: 'ht-message', role: 'alert' }, session.message) : h('p', { class: 'ht-hint', role: 'status' }, hint),
         h('div', { class: 'ht-actions' }, btn(`Pass to ${target}`, () => dispatch({ type: 'passCards', ids: session.selected.slice() }), 'primary', { disabled: ready ? null : true })))));
@@ -456,7 +459,7 @@ function resultScreen() {
       : btn('Next hand', () => dispatch({ type: 'nextRound' })));
 }
 
-// ---------- play together ----------
+// ---------- rooms ----------
 // The room this phone still has a seat in, or null. Read here, so asking costs nothing (rooms/client.js writes it).
 function savedRoom() {
   try { const s = JSON.parse(localStorage.getItem('hearts:room')); return s?.playerId ? s.code : null; } catch { return null; }
@@ -464,11 +467,9 @@ function savedRoom() {
 
 // start(table) opens a room, joins one or goes back into one.
 let opening = false;
-async function playTogether(start) {
+async function openRoom(start) {
   if (opening || online) return;
   opening = true;
-  const busy = app.querySelector('[data-act="together"]');
-  if (busy) busy.textContent = 'Opening';
   try {
     const mod = await import('./online.js');
     const table = mod.seatTable({
@@ -486,7 +487,7 @@ async function playTogether(start) {
     await start(table);
   } catch (err) {
     console.error(err);
-    homeNote = 'Playing together needs an internet connection. Try again in a moment.';
+    homeNote = 'Rooms need an internet connection. Try again in a moment.';
     show('home');
   } finally { opening = false; }
 }
@@ -545,6 +546,9 @@ const waitingLine = (what) => {
   return names.length ? `Waiting for ${listNames(names)} ${what}.` : '';
 };
 
+// Who the table is waiting for, and what happens if their phone is away.
+const waitingFor = (seat) => (session.tags[seat] === 'away' ? `${nameOf(seat)}’s phone is away. A computer plays for them if they are not back soon.` : `Waiting for ${nameOf(seat)}.`);
+
 // "Your turn" is a filled band; anyone else's turn is a plain heading.
 const roomHeading = (text, mine) => h('h1', { class: `ht-h1${mine ? ` st-turn${session.newTurn ? ' st-turn--new' : ''}` : ''}`, 'aria-live': 'polite' }, text);
 
@@ -601,6 +605,6 @@ show('home');
   const link = /[?&]room=|#join/.test(location.href);
   let paused = false;
   try { paused = !!sessionStorage.getItem('hearts:room-paused'); } catch { /* storage blocked */ }
-  if (link || (savedRoom() && !paused)) playTogether((t) => { const code = link && online.codeFromLink(); return code ? t.join(code) : savedRoom() ? t.resume() : t.join(); });
+  if (link || (savedRoom() && !paused)) openRoom((t) => { const code = link && online.codeFromLink(); return code ? t.join(code) : savedRoom() ? t.resume() : t.join(); });
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

@@ -1,6 +1,5 @@
-// The phone's side of a seats game (seats.js): opening a room at once, joining from a link, the lobby with its seats, the
-// connection line, sending moves that survive a dropped connection, and the "your turn" cue. The game draws its own
-// table; this hands it each new view. Load it only when Play together is used (import() from the game's app.js), so a
+// The phone's side of a seats game (seats.js): the host and join steps, the lobby with its seats, the connection line, sending moves that survive a dropped connection, and the "your turn" cue. The game draws its own
+// table; this hands it each new view. Load it only when a room is used (import() from the game's app.js), so a
 // game on one phone never pays for it.
 //
 //   const table = seatTable({
@@ -13,7 +12,7 @@
 //   table.send('play', { id })      // resent by itself after a reconnect; the server ignores a repeat
 // Copied from packages/rooms; edit it there and run `npm run sync-kit`.
 import { roomClient, joinUrl } from './client.js';
-import { h, btn, ask, errorLine, codeCard, playerRows, joinStep, startNote, field, plural, MSG } from './views.js';
+import { h, btn, ask, errorLine, codeCard, playerRows, hostStep, joinStep, startNote, plural } from './views.js';
 import { awake, buzz } from './device.js';
 
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
@@ -28,17 +27,15 @@ const loadStyles = () => Promise.all(styles.map((href) => new Promise((resolve) 
 })));
 
 export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, askFn = ask }) {
-  const NKEY = `${key}:name`, PAUSED = `${key}:room-paused`;
+  const PAUSED = `${key}:room-paused`;
   const paused = (on) => { try { if (on) sessionStorage.setItem(PAUSED, '1'); else sessionStorage.removeItem(PAUSED); } catch { /* storage blocked */ } };
-  const forgetName = () => { try { localStorage.removeItem(NKEY); } catch { /* storage blocked */ } };
-  const saveName = (n) => { try { localStorage.setItem(NKEY, JSON.stringify(n)); } catch { /* storage blocked */ } };
 
-  let joining = null;     // { code } while the join form is up
+  let entry = null;       // while a form is up: { host: true }, or { code } from a link, or { typed } once one was tried
   let refused = '';       // the server's reason for turning a move down, shown once
   let sent = null;        // the move on its way: { msg, step, online }
   let online = 0;         // counts connections, so a move sent on an old one is sent again
   let shown = '';         // what the last drawn screen was made of
-  let renaming = false, named = true, wasTurn = false, held = false, late = null, closed = false;
+  let wasTurn = false, held = false, late = null, closed = false;
   const title = document.title;
 
   // One line for the connection, moved into whichever screen is up. Empty when all is well.
@@ -57,8 +54,9 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
   for (const e of ['pointerup', 'pointercancel']) addEventListener(e, up, true);
   const whenFree = (f) => { if (held) late = f; else f(); };
 
-  // Tell the room when this page is off screen (another app, a locked phone), so nobody waits on a dark screen.
-  const seen = () => { if (client.S.view?.me) client.send({ type: 'away', away: document.hidden }); };
+  // Tell the room when this page is off screen (another app, a locked phone), so nobody waits on a dark screen. With no
+  // connection there is nobody to tell, and trying would count as a refusal and drop a card that is waiting to go out.
+  const seen = () => { if (client.S.view?.me && client.S.net === 'online') client.send({ type: 'away', away: document.hidden }); };
   document.addEventListener('visibilitychange', seen);
 
   const client = roomClient({ key, onChange: changed });
@@ -69,7 +67,7 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
     S.was = S.net === 'online';
     showNet(S.net);
     if (S.view) {
-      joining = null;
+      entry = null;
       if (S.error) { refused = S.error; S.error = ''; sent = null; shown = ''; }
       const g = S.view.game;
       // A move the room has not answered: gone once the table has moved on, sent again after a new connection.
@@ -79,7 +77,7 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
     }
     if (S.busy || S.net === 'connecting' || S.net === 'offline') return whenFree(draw);
     if (S.error) {
-      if (joining) return whenFree(draw);
+      if (entry) return whenFree(draw);
       const m = S.error; S.error = '';
       return end(m);
     }
@@ -88,8 +86,8 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
   function draw() {
     if (closed) return;
     const S = client.S, v = S.view;
-    if (!v) return paint(['wait', joining, S.busy, S.error, S.net], () => (joining ? joinForm() : waiting()));
-    if (v.phase === 'lobby') { cue(false); awake(true); return paint(['lobby', v.lobby, v.me, renaming, refused, named], lobby); }
+    if (!v) return paint(['wait', entry, S.busy, S.error, S.net], () => (entry ? entryForm() : waiting()));
+    if (v.phase === 'lobby') { cue(false); awake(true); return paint(['lobby', v.lobby, v.me, refused], lobby); }
     awake(!v.over);
     const mine = v.game.seat !== null && !v.over && v.game.waiting.includes(v.game.seat) && !sent;
     const key = JSON.stringify(['table', v.game, v.over, v.me, v.lobby.players, refused, !!sent]);
@@ -128,10 +126,11 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
   // ---- screens ----
   const waiting = () => h('div', { class: 'rm rm-entry' }, h('p', { class: 'rm-status', role: 'status' }, 'Opening the room.'), h('div', { class: 'f-btn-row' }, btn('Back', () => end(''))));
 
-  const joinForm = () => joinStep({
-    code: joining.code, name: client.savedName(), busy: client.S.busy, error: client.S.error,
-    onSubmit: (code, name) => { named = true; client.join(code, name); }, onBack: () => end(''),
-  });
+  function entryForm() {
+    const same = { name: client.savedName(), busy: client.S.busy, error: client.S.error, onBack: () => end('') };
+    if (entry.host) return hostStep({ ...same, onSubmit: (name) => client.host(name) });
+    return joinStep({ ...same, code: entry.code, codeValue: entry.typed, onSubmit: (code, name) => { if (!entry.code) entry.typed = code; client.join(code, name); } });
+  }
 
   const people = (v) => v.lobby.players.map((p) => ({ ...p, me: p.id === v.me?.id, away: !p.connected }));
 
@@ -144,24 +143,8 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
         btn(LEVEL_WORD[l], () => client.send({ type: 'settings', settings: { level: l } }), 'secondary', { class: 'f-btn f-btn--secondary st-level', 'aria-pressed': String(l === now) }))));
   }
 
-  function nameForm(v) {
-    const input = () => form.querySelector('input');
-    const form = h('form', { class: 'st-name', onsubmit: (e) => {
-      e.preventDefault();
-      const name = input().value.trim();
-      if (!name) return input().focus();
-      renaming = false; named = true; saveName(name);
-      if (name === v.me.name) { shown = ''; draw(); } else client.send({ type: 'rename', name });
-    } },
-    field('Your name', { id: 'st-name', type: 'text', maxlength: 16, autocomplete: 'nickname', autocapitalize: 'words', enterkeyhint: 'done', value: named ? v.me.name : '', placeholder: named ? null : v.me.name }),
-    h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Save'));
-    return form;
-  }
-
   function seatRows(v) {
-    const rename = btn('Change name', () => { renaming = true; draw(); document.getElementById('st-name')?.focus(); }, 'secondary', { class: 'f-btn f-btn--secondary st-rename' });
-    const list = playerRows(people(v).map((p) => (p.me && v.phase === 'lobby' && named && !renaming ? { ...p, node: rename } : p)),
-      { onRemove: v.me?.host ? (p) => client.send({ type: 'kick', id: p.id }) : null, roundWord: 'game', askFn });
+    const list = playerRows(people(v), { onRemove: v.me?.host ? (p) => client.send({ type: 'kick', id: p.id }) : null, roundWord: 'game', askFn });
     if (v.phase === 'lobby') for (let i = v.lobby.players.length; i < seats; i += 1) list.append(h('li', { class: 'rm-player st-open' }, h('span', { class: 'rm-dot', 'aria-hidden': 'true' }), h('span', { class: 'rm-name' }, 'Open seat'), h('span', { class: 'rm-tag' }, 'a computer plays it')));
     return list;
   }
@@ -174,7 +157,6 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
       h('div', { class: 'rm-lead' }, code(v)),
       h('div', { class: 'rm-side' },
         h('h1', { class: 'rm-title' }, `${plural(n, 'player')} in the room`),
-        renaming || !named ? nameForm(v) : null,
         seatRows(v),
         n < seats ? levelPicker(v) : null,
         h('p', { class: 'rm-status', role: 'status' }, startNote({ count: n, min: 1, max: seats, isHost: host })),
@@ -213,18 +195,12 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
     get isHost() { return !!client.S.view?.me?.host; },
     roomPanel,
     leave,
-    // Open a room straight away. The name can wait: it is asked for in the lobby, next to the code.
-    async host() {
-      paused(false);
-      named = !!client.savedName();
-      const making = client.host(client.savedName() || 'Player 1');
-      if (!named) forgetName();
-      await making;
-    },
+    // Ask for a name, then make the room.
+    host() { paused(false); entry = { host: true }; draw(); },
     // Join with a code from a link, or type one. A phone that has given its name before is not asked again.
     join(c = null) {
       paused(false);
-      joining = { code: c };
+      entry = { code: c };
       if (c && client.savedName()) client.join(c, client.savedName()); else draw();
     },
     async resume() {

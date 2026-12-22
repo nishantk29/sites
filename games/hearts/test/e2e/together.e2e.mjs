@@ -2,6 +2,7 @@
 // play, reload in the middle of a trick, lose the network and get it back, a phone that goes away, and a whole game.
 //   cd games/hearts && npx wrangler dev --port 8787     (another terminal)
 //   BROWSER=webkit node test/e2e/together.e2e.mjs        SHOTS=<folder> also saves a picture of every screen
+//   GAMES=3 plays three whole games in the same room; in each, someone else drops out and comes back
 import { launch, tap, assert, BASE } from '../../../../scripts/e2e-lib.mjs';
 
 const SHOTS = process.env.SHOTS;
@@ -14,6 +15,8 @@ const LOOKS = [
   { tag: '1280-dark', width: 1280, height: 800, scheme: 'dark' },
 ];
 
+const NAMES = ['Nia', 'Ben', 'Cleo', 'Dev'];
+
 async function phone(look, url = BASE) {
   const ctx = await browser.newContext({ viewport: { width: look.width, height: look.height }, colorScheme: look.scheme, serviceWorkers: 'block' });
   const page = await ctx.newPage();
@@ -22,7 +25,7 @@ async function phone(look, url = BASE) {
   await page.goto(url);
   return page;
 }
-const shot = async (page, name) => { if (SHOTS) { await page.waitForTimeout(350); await page.screenshot({ path: `${SHOTS}/${name}-${page.look.tag}.png`, fullPage: true }); } };
+const shot = async (page, name) => { if (SHOTS) { await page.waitForTimeout(700); await page.screenshot({ path: `${SHOTS}/${name}-${page.look.tag}.png`, fullPage: false }); } };
 const h1 = (page) => page.locator('h1:visible').first().innerText();
 const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 const until = async (fn, what, ms = 20000) => { const end = Date.now() + ms; for (;;) { if (await fn()) return; if (Date.now() > end) throw new Error(`waited too long: ${what}`); await new Promise((r) => setTimeout(r, 60)); } };
@@ -58,26 +61,27 @@ for (const look of LOOKS) {
   await p.context().close();
 }
 
-step('the host opens a room with one tap and is in it before typing a name');
+step('the host types a name and is in the room');
 let host = null;
 for (const look of [LOOKS[1], LOOKS[2], LOOKS[3], LOOKS[0]]) {
   const p = await phone(look);
-  await tap(p, 'Play together');
+  await tap(p, 'Host a game');
+  await p.locator('#rm-host-name').waitFor();
+  await shot(p, '02-host-name');
+  await p.locator('#rm-host-name').fill('Nia');
+  await p.keyboard.press('Enter');
   await p.locator('.rm-big').waitFor();
   assert.equal(await p.locator('.rm-qr svg').count(), 1);
   await shot(p, '02-lobby-host-alone');
   if (host) await host.context().close();
   host = p;
 }
-await host.locator('#st-name').fill('Nia');
-await tap(host, 'Save');
-await host.getByText('Change name').waitFor();
 const code = await host.locator('.rm-big').innerText();
 assert.match(code, /^[A-Z]{6}$/);
 
 step('guests open the link and are asked only for a name');
 const guests = [];
-for (const [i, name] of ['Ben', 'Cleo', 'Dev'].entries()) {
+for (const [i, name] of NAMES.slice(1).entries()) {
   const p = await phone(LOOKS[i + 1], `${BASE}/?room=${code}`);
   await p.locator('#rm-join-name').waitFor();
   assert.equal(await p.locator('input:visible').count(), 1);
@@ -107,7 +111,7 @@ for (const p of all.slice(0, 2)) await shot(p, '08-pass-waiting');
 await act(all[2]); await act(all[3]);
 for (const p of all) await until(async () => !/pass/i.test(await h1(p)), 'the first trick');
 
-const turn = async () => { for (const p of all) if ((await h1(p)) === 'Your turn') return p; return null; };
+const turn = async () => { for (const p of all) if (!p.isClosed() && (await h1(p)) === 'Your turn') return p; return null; };
 step('exactly one page has the turn, and it says so');
 await until(turn, 'someone’s turn');
 await act(await turn());
@@ -126,7 +130,7 @@ await act(up);
 const seen = new Set();
 for (let i = 0; i < 60 && seen.size < 4; i += 1) {
   const p = await turn();
-  if (p && !seen.has(p)) { seen.add(p); await shot(p, '09-your-turn'); const q = all.find((x) => x !== p); for (const o of all) if (o !== p && !o.waited) { o.waited = true; await shot(o, '10-not-your-turn'); } void q; }
+  if (p && !seen.has(p)) { seen.add(p); await shot(p, '09-your-turn'); for (const o of all) if (o !== p && !o.waited) { o.waited = true; await shot(o, '10-not-your-turn'); } }
   if (p) await act(p);
   await host.waitForTimeout(80);
 }
@@ -146,41 +150,72 @@ await until(async () => (await turn()) && (await turn()) !== up || (await h1(up)
 assert.equal((await handIds(up)).length, left - 1, 'played once');
 
 step('someone drops: they are marked away, a computer plays for them, and they get their seat back');
-const ben = guests[0];
-await until(turn, 'a turn');
-for (let i = 0; i < 6 && (await turn()) !== ben; i += 1) { const p = await turn(); if (p) await act(p); await host.waitForTimeout(200); await until(turn, 'a turn'); }
-const benState = await ben.context().storageState();
-await ben.close();
-await until(async () => (await host.getByText('away', { exact: true }).count()) > 0, 'Ben is marked away');
-for (const p of [host, guests[1], guests[2]]) await shot(p, '11-someone-away');
-await until(async () => (await turn()) !== null, 'a computer plays Ben’s card after the grace period', 40000);
-const back = await (await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'dark', serviceWorkers: 'block', storageState: benState })).newPage();
-back.look = LOOKS[1]; back.errors = [];
-back.on('pageerror', (e) => back.errors.push(String(e)));
-await back.goto(BASE);
-await until(async () => (await back.locator('.ht-hand [data-id]').count()) > 0, 'Ben is back at the table');
-await until(async () => (await host.getByText('away', { exact: true }).count()) === 0, 'and no longer away');
-guests[0] = back; all[1] = back;
-
-step('the rest of the game, to the final scores');
-let shotHand = false;
-const end = Date.now() + Number(process.env.GAME_MS || 420000);
-for (;;) {
-  const did = [];
-  for (const p of all) {
-    const at = await p.evaluate(() => ([...document.querySelectorAll('button')].some((b) => b.textContent === 'Next hand') ? 'scores' : ''));
-    if (at && !shotHand) {
-      shotHand = true;
-      for (const q of all) { await until(async () => (await q.getByText('Scores so far').count()) > 0, 'hand scores'); await shot(q, '12-hand-scores'); }
-      await tap(all[2], 'Next hand'); await shot(all[2], '13-hand-scores-waiting');
-    }
-    did.push(await act(p));
-  }
-  if (did.every((d) => d === 'over')) break;
-  if (Date.now() > end) throw new Error('the game did not finish');
-  await host.waitForTimeout(20);
+// Closing the page is what a flat battery or a closed tab looks like; the phone keeps what it had stored.
+async function leaveAndLater(i) {
+  const old = all[i], kept = await old.context().storageState();
+  const errors = old.errors;
+  await old.context().close();
+  return async () => {
+    const ctx = await browser.newContext({ viewport: { width: old.look.width, height: old.look.height }, colorScheme: old.look.scheme, serviceWorkers: 'block', storageState: kept });
+    const p = await ctx.newPage();
+    p.look = old.look; p.errors = errors;
+    p.on('pageerror', (e) => p.errors.push(String(e)));
+    await p.goto(BASE);
+    await until(async () => (await p.locator('.ht-hand [data-id], .ht-scores').count()) > 0, `${NAMES[i]} is back at the table`);
+    all[i] = p;
+    return p;
+  };
 }
-for (const p of all) { await shot(p, '14-final-scores'); assert.ok(await wide(p) <= 0, 'nothing sticks out sideways'); }
+await until(turn, 'a turn');
+for (let i = 0; i < 6 && (await turn()) !== all[1]; i += 1) { const p = await turn(); if (p) await act(p); await host.waitForTimeout(200); await until(turn, 'a turn'); }
+const benBack = await leaveAndLater(1);
+await until(async () => (await host.getByText('away', { exact: true }).count()) > 0, 'Ben is marked away');
+await host.getByText('Ben’s phone is away.', { exact: false }).waitFor();
+for (const p of [all[0], all[2], all[3]]) await shot(p, '11-someone-away');
+await until(async () => (await turn()) !== null, 'a computer plays Ben’s card after the grace period', 40000);
+await benBack();
+await until(async () => (await host.getByText('away', { exact: true }).count()) === 0, 'and no longer away');
+
+// Everyone's final scores by name, so four phones can be compared.
+const finals = (page, me) => page.locator('.ht-score').evaluateAll((rows, name) => rows.map((r) => `${r.querySelector('.ht-score__name').textContent.replace(/^You$/, name)}: ${r.querySelector('.ht-score__total').textContent}`).sort().join(', '), me);
+
+let shotHand = false;
+async function playOut(game) {
+  // In each game one guest vanishes in the second hand and comes back while the others play on.
+  const goer = 1 + (game % 3);
+  let comeBack = null, left = false, away = 0;
+  const end = Date.now() + Number(process.env.GAME_MS || 480000);
+  for (;;) {
+    const did = [];
+    for (const [i, p] of all.entries()) {
+      if (p.isClosed()) { did.push('gone'); continue; }
+      const what = await p.evaluate(() => ([...document.querySelectorAll('button')].some((b) => b.textContent === 'Next hand') ? 'scores' : ''));
+      if (what && !shotHand) {
+        shotHand = true;
+        for (const q of all) { await until(async () => (await q.getByText('Scores so far').count()) > 0, 'hand scores'); await shot(q, '12-hand-scores'); }
+        await tap(all[2], 'Next hand'); await shot(all[2], '13-hand-scores-waiting');
+      }
+      did.push(await act(all[i]));
+    }
+    if (!left && (await host.getByText(/Hand 2, pass/).count())) { left = true; away = Date.now(); comeBack = await leaveAndLater(goer); }
+    if (comeBack && Date.now() - away > 25000) { await comeBack(); comeBack = null; }
+    if (did.every((d) => d === 'over')) break;
+    if (Date.now() > end) throw new Error('the game did not finish');
+    await host.waitForTimeout(20);
+  }
+  assert.ok(left && !comeBack, 'someone really did leave and come back');
+  const cards = await Promise.all(all.map((p, i) => finals(p, NAMES[i])));
+  assert.equal(new Set(cards).size, 1, `every phone shows the same scores: ${cards.join(' | ')}`);
+  for (const p of all) { if (!game) await shot(p, '14-final-scores'); assert.ok(await wide(p) <= 0, 'nothing sticks out sideways'); }
+  console.log(`  game ${game + 1}, ${NAMES[goer]} left and came back: ${cards[0]}`);
+}
+
+const GAMES = Number(process.env.GAMES || 1);
+for (let game = 0; game < GAMES; game += 1) {
+  step(`game ${game + 1} of ${GAMES}, to the final scores`);
+  await playOut(game);
+  if (game + 1 < GAMES) { await tap(host, 'Play again'); for (const p of all) await until(async () => /^Pass three/.test(await h1(p)), 'a new game'); }
+}
 
 step('the host starts another with the same people');
 await tap(host, 'Play again');
@@ -191,9 +226,10 @@ await host.getByRole('button', { name: 'Menu' }).click();
 await tap(host, /^Leave game/);
 await tap(host, 'Leave game', { within: 'dialog[open].f-confirm' }).catch(() => {});
 await tap(host, 'Leave', { within: 'dialog[open]' }).catch(() => {});
-await host.getByText('Play together').waitFor();
-for (const p of guests) await act(p);
-await until(async () => { for (const p of guests) if (!/pass/i.test(await h1(p))) return true; return false; }, 'the pass goes through without the host');
+await host.getByText('Host a game').waitFor();
+const others = all.slice(1);
+for (const p of others) await act(p);
+await until(async () => { for (const p of others) if (!/pass/i.test(await h1(p))) return true; return false; }, 'the pass goes through without the host');
 for (const p of all) assert.deepEqual(p.errors, []);
 await browser.close();
 console.log('ok');

@@ -1,4 +1,4 @@
-/* Seats (seats-ui.js): what a turn-based table needs on top of rooms.css. Loaded only when Play together is used.
+/* Seats (seats-ui.js): what a turn-based table needs on top of rooms.css. Loaded only when a room is used.
    Copied from packages/rooms; edit it there and run `npm run sync-kit`. */
 .st-levels{display:grid;gap:var(--f-s2)}
 .st-levels__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
@@ -7,9 +7,6 @@
 .rm-player.st-open{border-style:dashed}
 .rm-player.st-open .rm-dot{background:transparent;border:2px solid var(--f-ink)}
 .rm-player.st-open .rm-name{font-weight:600}
-.rm .st-rename{width:auto;min-height:var(--f-btn-h-sm);margin-left:auto;padding:0 var(--f-s3)}
-.st-name{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:end}
-.rm .st-name .f-btn{width:auto}
 .rm-field input{height:var(--f-btn-h)}
 
 /* the connection line: it takes no room until there is something to say */

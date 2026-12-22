@@ -1,5 +1,5 @@
 // Hearts played together: turns what the room sends into the state the table already draws. Loaded only when someone
-// taps Play together (or opens a room link), so the game on one phone never pays for it.
+// hosts or joins a game (or opens a room link), so the game on one phone never pays for it.
 // The table always has "you" in seat 0, so the seats are turned round to put this phone's player there.
 export { seatTable } from '../rooms/seats-ui.js';
 export { codeFromLink } from '../rooms/client.js';
