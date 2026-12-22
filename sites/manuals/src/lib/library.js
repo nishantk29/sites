@@ -21,7 +21,8 @@ export function parseQuery(q) {
     if (i > 0 && /^[a-z]{1,4}$/.test(words[i - 1])) keys.add(normalize(words[i - 1] + w));
     keys.add(normalize(w));
   });
-  return { brand, keys: [...keys].filter((k) => k.length >= 3) };
+  // Two characters ("A7") are only a search worth running when the brand narrows it.
+  return { brand, keys: [...keys].filter((k) => k.length >= (brand ? 2 : 3)) };
 }
 
 export async function findInLibrary(db, q) {
