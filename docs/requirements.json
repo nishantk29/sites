@@ -921,6 +921,15 @@
     },
     {
       "id": "R-104",
+      "rule": "NYC Trains map shows every subway train live, moving along the track, 2D by default with a remembered 3D option (tilt, buildings from zoom 14), a line picker, and last-known trains with an 'as of' time when offline",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/e2e/live-map.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-105",
       "rule": "Card games animate every move (deal, draw, play, discard, trick sweep, score tally) through packages/card-table/motion.js: 150-250ms flights, transform and opacity only, a computer's play leaves its seat, nothing moves under reduced motion",
       "source": "owner ask 2026-12-21",
       "scope": "all",
@@ -929,7 +938,7 @@
       "note": ""
     },
     {
-      "id": "R-105",
+      "id": "R-106",
       "rule": "Game homes are not boring: a drawn emblem, fact chips, a three-step How a round goes strip and a Continue card with the saved game's state, through the kit's homeHtml()",
       "source": "owner ask 2026-12-21",
       "scope": "all",
@@ -938,7 +947,7 @@
       "note": ""
     },
     {
-      "id": "R-106",
+      "id": "R-107",
       "rule": "Setup is one screen that opens as last time (Start, Deal: two taps), seats as chips, optional fields tucked away, Enter starts, Deal visible at 390x700",
       "source": "owner ask 2026-12-21",
       "scope": "all",
@@ -947,7 +956,7 @@
       "note": "The helpers are unit tested; Deal on screen at 390x700 was measured by hand for Gin Rummy, Hearts and Property Deal (the other games are not migrated yet)."
     },
     {
-      "id": "R-107",
+      "id": "R-108",
       "rule": "Every game with an engine plays seeded full games with bots in its own npm test (50 a run; npm run playthrough -- --games=500 for deep runs): the game ends, a winner or score comes out, no exception, the state stays plain JSON, a save resumes to the same finish, and the game's own invariants hold",
       "source": "owner ask 2026-12-21",
       "scope": "games",
@@ -956,7 +965,7 @@
       "note": "Adapters in games/<game>/test/playthrough.adapter.js; Quest Night, Council Night, Mafia Night and Brass Wallet keep their own seeded sim-invariants suites"
     },
     {
-      "id": "R-108",
+      "id": "R-109",
       "rule": "Manuals has its own utility look: device fonts with no web font loaded, one plain brand list (no letter grid or accordions), whole-row results, an ink primary button",
       "source": "owner ask 2026-12-21",
       "scope": "all",
@@ -965,7 +974,7 @@
       "note": ""
     },
     {
-      "id": "R-109",
+      "id": "R-110",
       "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
       "source": "owner ask 2026-12-21",
       "scope": "all",
@@ -974,7 +983,7 @@
       "note": ""
     },
     {
-      "id": "R-110",
+      "id": "R-111",
       "rule": "Manuals dead links are pruned by a weekly GitHub Action (no model) that opens a pull request; only 404 or 410 links are removed",
       "source": "owner ask 2026-12-21",
       "scope": "all",

@@ -40,6 +40,11 @@ function mtaCard(st, src, now, nameOf, lonOf) {
   };
 }
 
+/** YYYYMMDD in New York for epoch seconds. */
+export function ymdNY(now) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now * 1000)).replaceAll('-', '');
+}
+
 function pathCard(st, src, now) {
   const live = src.pathLive;
   const row = live && live.ok && live.data ? live.data[st.code] : undefined;
@@ -49,7 +54,8 @@ function pathCard(st, src, now) {
     return { id: st.id, status: 'ok', source: 'live', updated: row.updated, fresh, groups: row.groups };
   }
   const sched = src.pathSchedule && src.pathSchedule[st.code];
-  if (sched) {
+  // An expired timetable is never shown: wrong times are worse than none.
+  if (sched && !(sched.validTo < ymdNY(now))) {
     return {
       id: st.id, status: 'ok', source: 'scheduled', updated: 0,
       fresh: { ageS: -1, state: 'scheduled', label: 'Scheduled times' },

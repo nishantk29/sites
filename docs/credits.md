@@ -479,7 +479,7 @@ Reused code, fonts and data:
 - [pbf (protobuf decoder)](https://github.com/mapbox/pbf), BSD-3-Clause. Files: `src/lib/gtfs-realtime.gen.js`
 - [GTFS-realtime protocol (google/transit)](https://github.com/google/transit), Apache License 2.0. Files: `src/lib/gtfs-realtime.gen.js`
 - [MTA subway and LIRR GTFS and GTFS-realtime feeds (data)](https://api.mta.info), MTA data terms; redistributed as obtained, no MTA endorsement. Files: `public/data/routes.json`
-- [MTA subway and LIRR static GTFS, and the Port Authority PATH GTFS (RAPID/NationalRTAP, Mobility Database mdb-3696): station order for the line pages (data)](https://rrgtfsfeeds.s3.amazonaws.com), MTA and Port Authority open data terms; redistributed as obtained, no MTA or PANYNJ endorsement. Files: `public/data/lines.json`, `public/data/shapes.json`
+- [MTA subway and LIRR static GTFS, and the Port Authority PATH GTFS (RAPID/NationalRTAP, Mobility Database mdb-3696): station order for the line pages (data)](https://rrgtfsfeeds.s3.amazonaws.com), MTA and Port Authority open data terms; redistributed as obtained, no MTA or PANYNJ endorsement. Files: `public/data/lines.json`, `public/data/shapes.json`, `public/data/segments.json`
 - [PATH GTFS schedule via Mobility Database feed mdb-517 (data)](https://database.mobilitydata.org), To confirm against the feed's own licence. Files: `public/data/path-schedule/`
 - [MapLibre GL JS (map library, shipped from this site's own files)](https://github.com/maplibre/maplibre-gl-js), BSD-3-Clause. Files: `public/vendor/maplibre-gl/`
 - [OpenFreeMap (map style, tiles, fonts and sprites for the network map; free, no key)](https://openfreemap.org), Free service; attribution required (see the OpenFreeMap terms). Files: `public/map-view.js`, `public/mapgeo.js`

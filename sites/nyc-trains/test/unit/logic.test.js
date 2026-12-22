@@ -169,6 +169,13 @@ describe('buildBoard: partial failure + PATH fallback', () => {
       expect(b[0]).toMatchObject({ source: 'scheduled', status: 'ok', fresh: { label: 'Scheduled times' }, timetable: { validTo: '20260601' } });
     }
   });
+  it('never shows an expired timetable: PATH is unavailable instead', () => {
+    const dec21 = Date.UTC(2026, 11, 21, 15) / 1000;
+    const b = buildBoard([hob], { feeds: {}, pathLive: { ok: false }, pathSchedule: sched }, dec21, nameOf);
+    expect(b[0]).toMatchObject({ status: 'unavailable', reason: 'path', groups: [] });
+    const lastDay = Date.UTC(2026, 5, 1, 20) / 1000; // still valid on its last day, New York time
+    expect(buildBoard([hob], { feeds: {}, pathLive: { ok: false }, pathSchedule: sched }, lastDay, nameOf)[0].source).toBe('scheduled');
+  });
   it('says unavailable when PATH has neither live nor schedule', () => {
     expect(buildBoard([hob], { feeds: {}, pathLive: { ok: false } }, now, nameOf)[0].status).toBe('unavailable');
   });
