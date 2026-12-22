@@ -4,6 +4,7 @@
 //   node scripts/header-align.e2e.mjs [games/two-truths sites/reelmap ...]     default: every app
 // Fails (exit 1) when, by more than 1px:
 //   - the header logo's left, the footer's "Credits" left, or the content's leftmost edge differs from the header container's left
+//     (a site may put its own link before "Credits" in that row, as Manuals does with Settings: then that link must sit on the edge)
 //   - the header's last icon (help), the footer's "Made by hatethespurs" right, or the content's rightmost edge differs from its right
 //     (a text page is one reading column: only its left edge and "never wider than the container" are checked)
 //   - the logo is not 32x32 with the 2px ring and 7px corners, or its gap to the title, or the title face, differs between apps
@@ -26,7 +27,7 @@ const SHOTS = process.env.SHOTS;
 // Runs in the page: every x we compare, as the browser laid it out.
 export function measure() {
   const q = (s) => document.querySelector(s);
-  const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, w: r.width, h: r.height }; };
+  const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, w: r.width, h: r.height }; };
   const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
   const logo = q('.f-header-logo, .nk-top__icon'); const title = q('.f-header .f-header-title, .nk-top__name');
   const ls = logo && getComputedStyle(logo); const ts = title && getComputedStyle(title);
@@ -42,9 +43,13 @@ export function measure() {
     if (r.left <= 0.5 && r.right >= vw - 0.5) continue; // a full-bleed band: its content is measured instead
     minL = Math.min(minL, r.left); maxR = Math.max(maxR, r.right);
   }
-  const cred = q('.f-footer-credits, .nk-foot__credit-link'); const made = q('.f-footer-made, .nk-foot__made');
+  const cred = q('.f-footer-credits, .nk-foot__credit-link'); const cr = rect(cred);
+  // the first item of the footer row "Credits" is in: whatever sits left of it on the same line, else "Credits" itself
+  const row = cred ? [...cred.parentElement.children].filter((e) => vis(e) && e.getBoundingClientRect().top < cr.t + cr.h && e.getBoundingClientRect().bottom > cr.t) : [];
+  const first = row.map(rect).sort((a, b) => a.l - b.l)[0];
+  const made = q('.f-footer-made, .nk-foot__made');
   return {
-    hin: rect(q('.f-header__in, .nk-top__in')), logo: rect(logo), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: rect(cred), made: rect(made),
+    hin: rect(q('.f-header__in, .nk-top__in')), logo: rect(logo), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
     ring: ls && `${ls.outlineWidth} ${ls.outlineStyle}`, radius: ls && ls.borderRadius,
     gap: logo && title ? title.getBoundingClientRect().left - logo.getBoundingClientRect().right : null,
@@ -61,7 +66,9 @@ export function problems(m, tol = TOL, { family = true } = {}) {
   if (off(m.logo.l, L)) out.push(`logo left ${m.logo.l} is not the header container's ${L}`);
   if (m.help && off(m.help.r, R)) out.push(`help icon right ${m.help.r} is not the container's ${R}`);
   if (m.fin && (off(m.fin.l, L) || off(m.fin.r, R))) out.push(`footer container ${m.fin.l}..${m.fin.r} is not ${L}..${R}`);
-  if (m.cred && off(m.cred.l, L)) out.push(`"Credits" left ${m.cred.l} is not ${L}`);
+  // Sameness: a game's footer always starts with "Credits". A site may put its own link first; the row still starts on the edge.
+  const start = family ? m.cred : m.footFirst ?? m.cred;
+  if (start && off(start.l, L)) out.push(start.l === m.cred.l ? `"Credits" left ${start.l} is not ${L}` : `footer row left ${start.l} is not ${L}`);
   if (m.made && off(m.made.r, R)) out.push(`"Made by hatethespurs" right ${m.made.r} is not ${R}`);
   if (m.content && Number.isFinite(m.content.l)) {
     if (off(m.content.l, L)) out.push(`content left ${m.content.l} is not ${L}`);
@@ -71,6 +78,15 @@ export function problems(m, tol = TOL, { family = true } = {}) {
   // Sameness (Game Night only, scripts/design-scope.json): one logo tile size across the family.
   if (family && (Math.abs(m.logo.w - 32) > 0.5 || Math.abs(m.logo.h - 32) > 0.5)) out.push(`logo is ${m.logo.w}x${m.logo.h}, not 32x32`);
   return out;
+}
+
+// Reelmap's policy says upgrade-insecure-requests, which WebKit applies to 127.0.0.1 too: its stylesheet then fails with a TLS
+// error and the page is measured unstyled. Drop that one directive from the page itself (as scripts/theme-toggle.test.mjs does).
+async function allowHttp(route) {
+  if (route.request().resourceType() !== 'document') return route.continue();
+  const res = await route.fetch(); const headers = res.headers(); const csp = headers['content-security-policy'];
+  if (csp) headers['content-security-policy'] = csp.replace(/;?\s*upgrade-insecure-requests/, '');
+  return route.fulfill({ response: res, headers });
 }
 
 const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
@@ -98,9 +114,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     let server;
     try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
     try {
-      const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
+      const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', allowHttp); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
-      // an app whose client is built (Reelmap) serves no styled page from public/ under wrangler dev: nothing to measure here
+      // no header, or a game whose kit stylesheet did not load: nothing to measure here
       if (!m0.logo || (sameness(app) && m0.ring !== '2px solid')) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
       const pages = { home: '/' }; if (m0.helpHref && !/^https?:/.test(m0.helpHref)) pages.help = m0.helpHref; if (m0.credHref && !/^https?:/.test(m0.credHref)) pages.credits = m0.credHref.split('#')[0];
       for (const [name, route] of Object.entries(pages)) for (const w of WIDTHS) {
@@ -109,10 +125,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         await ctx.close();
         for (const p of problems(m, TOL, { family: sameness(app) })) { failures++; rep.fail(`${app} ${name} (${route}) at ${w}px`, p, cmd(app)); }
         // Cross-app agreement (one container, one logo treatment) is a sameness rule: only the Game Night family is compared.
-        if (!m.hin || !sameness(app)) continue;
+        if (!m.hin) continue;
+        rows.push(`${app} ${name} ${w}`);
+        if (!sameness(app)) continue;
         (seen[w] ??= {})[`${app} ${name}`] = `${m.hin.l.toFixed(1)}..${m.hin.r.toFixed(1)}`;
         if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = [m.ring, m.radius, m.gap?.toFixed(1), m.titleFace].join(' | ');
-        rows.push(`${app} ${name} ${w}`);
       }
     } finally { server.stop(); }
   }

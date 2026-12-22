@@ -100,23 +100,48 @@ function mergeSw(f) {
   return stamp ? r.stdout.replace(/^const VERSION = 'dev';$/m, stamp) : r.stdout;
 }
 
-// docs/requirements.json: both sides append entries. Keep main's list and add the branch's new entries after it,
-// renumbering any id main already used.
+// docs/requirements.json: both sides append entries, and sometimes edit an old one. Start from main's list, carry over this
+// branch's edits to the entries both sides had, and add the branch's new entries after it, renumbering any id main already
+// used. text is null when both sides changed the same field of one entry differently: `clashes` names it, a person decides.
 export function mergeRequirements(base, ours, theirs) {
   const [b, o, t] = [base, ours, theirs].map((s) => JSON.parse(s || '{"entries":[]}'));
-  const known = new Set(b.entries.map((e) => e.rule));
+  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  const old = new Map(b.entries.map((e) => [e.id, e]));
+  const mine = new Map(o.entries.map((e) => [e.id, e]));
+  const clashes = [];
+  const merged = [];
+  for (const e of t.entries) {
+    const was = old.get(e.id);
+    if (!was) { merged.push(e); continue; }
+    const my = mine.get(e.id);
+    if (!my) { if (!same(e, was)) clashes.push(`${e.id} (removed here, edited on main)`); continue; }
+    const out = { ...e };
+    for (const k of new Set([...Object.keys(my), ...Object.keys(was)])) {
+      if (same(my[k], was[k]) || same(my[k], e[k])) continue; // not edited here, or main made the same edit
+      if (!same(e[k], was[k])) clashes.push(`${e.id} ${k}`);
+      else if (k in my) out[k] = my[k];
+      else delete out[k];
+    }
+    merged.push(out);
+  }
+  const theirIds = new Set(t.entries.map((e) => e.id));
+  for (const [id, was] of old) if (!theirIds.has(id) && mine.has(id) && !same(mine.get(id), was)) clashes.push(`${id} (edited here, removed on main)`);
+  // Numbers of entries main removed stay retired, so an id never changes meaning.
+  const ids = new Set([...old.keys(), ...theirIds]);
   const theirsRules = new Set(t.entries.map((e) => e.rule));
-  const ids = new Set(t.entries.map((e) => e.id));
-  let next = Math.max(0, ...t.entries.map((e) => Number(e.id.slice(2)))) + 1;
+  const added = o.entries.filter((e) => !old.has(e.id) && !theirsRules.has(e.rule));
+  let next = Math.max(0, ...[...ids].map((id) => Number(id.slice(2)))) + 1;
   const renumbered = [];
-  const added = o.entries.filter((e) => !known.has(e.rule) && !theirsRules.has(e.rule)).map((e) => {
-    if (!ids.has(e.id)) { ids.add(e.id); return e; }
-    const id = 'R-' + String(next++).padStart(3, '0');
-    renumbered.push(`${e.id} -> ${id}`);
+  for (const e of added) {
+    let id = e.id;
+    if (ids.has(id)) {
+      while (ids.has(id = 'R-' + String(next).padStart(3, '0'))) next++;
+      renumbered.push(`${e.id} -> ${id}`);
+    }
     ids.add(id);
-    return { ...e, id };
-  });
-  return { text: JSON.stringify({ ...t, entries: [...t.entries, ...added] }, null, 2) + '\n', renumbered };
+    merged.push({ ...e, id });
+  }
+  return { text: clashes.length ? null : JSON.stringify({ ...t, entries: merged }, null, 2) + '\n', renumbered, clashes };
 }
 
 async function resolveConflicts() {
@@ -131,7 +156,8 @@ async function resolveConflicts() {
     else if (f === 'docs/requirements.json') {
       const m = mergeRequirements(stage(1, f), stage(2, f), stage(3, f));
       text = m.text;
-      if (m.renumbered.length) console.log(`requirements: renumbered this branch's entries ${m.renumbered.join(', ')} (update any reference to them)`);
+      if (m.clashes.length) console.log(`requirements: both sides changed ${m.clashes.join(', ')}; settle docs/requirements.json by hand`);
+      else if (m.renumbered.length) console.log(`requirements: renumbered this branch's entries ${m.renumbered.join(', ')} (update any reference to them)`);
     }
     if (text === null) { left.push(f); continue; }
     writeFileSync(join(root, f), text);
@@ -146,12 +172,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (args.includes('--resolve')) {
     const { settled, left } = await resolveConflicts();
     if (left.length) {
-      console.log(`\n${left.length} conflict(s) are real source edits; fix them by hand, then run npm run regen -- --resolve again:`);
+      console.log(`\n${left.length} conflict(s) are real source edits; fix them by hand and git add them, then run npm run regen -- --resolve again:`);
       for (const f of left) console.log('  ' + f);
       console.log(`(${settled.length} generated file(s) settled and left unstaged until the sources are fixed.)`);
       process.exit(1);
     }
-    await regen();
+    const failed = await regen();
+    if (failed.length) { console.log(`\n${failed.length} generator(s) failed: ${failed.join(', ')}. Nothing was staged; fix the source each names, then run this again.`); process.exit(1); }
     if (settled.length) git('add', '--', ...settled);
     // Everything regen rewrote is tracked, so stage it too: the merge commit must carry the regenerated files.
     git('add', '-u');
