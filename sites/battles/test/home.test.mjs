@@ -37,6 +37,16 @@ test('the home page lists every battle, links only the ready ones, and a ready b
   for (const { name } of PIECES) assert.ok(home.includes(name), name);
 });
 
+test('a still on the home page is a file that exists, belongs to a ready battle, and loads only when it is reached', () => {
+  const stills = [...home.matchAll(/<img class="line__still" src="\/stills\/([a-z-]+)\.webp" alt="" width="640" height="400" loading="lazy" decoding="async">/g)];
+  assert.equal(stills.length, (home.match(/line__still/g) || []).length, 'every still is written the same way');
+  for (const [, slug] of stills) {
+    assert.ok(existsSync(new URL(`../public/stills/${slug}.webp`, import.meta.url)), `${slug} has its picture`);
+    assert.ok(BATTLES.find((b) => b.slug === slug)?.ready, `${slug} is ready`);
+  }
+  assert.ok(stills.some(([, slug]) => slug === 'cannae'), 'Cannae has a still');
+});
+
 test('the map is drawn and is the size the page expects', () => {
   assert.ok(LAND.startsWith('M') && LAND.length > 10000);
   assert.ok(home.includes(`viewBox="0 0 ${MAP.width} ${MAP.height}"`));

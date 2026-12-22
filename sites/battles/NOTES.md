@@ -54,6 +54,11 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    `.controls`) and then `<div class="prose">`. `site.css` lays the theatre out: the picture fills the first screen
    edge to edge; from 900px wide the title and the telling sit over its left side on plates and the picture slides
    right from under them (`--picture-shift` on `.stage`, read by the player); on a phone they sit above and below.
+   A phone on its side gets two panes: the picture on the left, the words and buttons in a column on the right.
+   The canvas is `touch-action: pan-y`, so a swipe up or down the picture scrolls the page and a swipe across turns it;
+   a renderer of your own on the same canvas gets this for free, so do not set `touch-action: none`.
+   Inside `.prose`, write the key to the picture and the numbers (`.prose__side`) before the rest (`.prose__main`):
+   on a phone the key then sits right under the controls. `site.css` also puts it first there if a page writes them the other way round.
    `public/css/<slug>.css` declares the headline `@font-face` and sets `:root { --battle-font: ...; }`; it may also
    restyle `.stage`, `.tag` and `.k` swatches for the battle. Literata stays the reading font everywhere.
    Font files go in `public/fonts/` with their licence text, and a credit in `app.json`.
@@ -88,6 +93,8 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
 - The live picture is Cannae's mosaic at the opening moment, drawn by the same engine and art file as the battle page.
   `public/cannae.jpg` is the still under it (shown first, and alone under reduced motion or without WebGL2).
   Remake it with `test/e2e/hero.mjs` after the mosaic changes.
+  Each ready battle's row in the list shows `public/stills/<slug>.webp` when that file exists. `test/e2e/stills.mjs` takes
+  them (640 by 400, at the moment `STILL_AT` in `battles.mjs` names, 0.6 of the way through without a line there).
 - The map: `scripts/build-map.mjs` turns Natural Earth's 110m land file into one SVG path in `map-data.mjs`
   (cut at 30 degrees west, 72 north to 58 south, 1000 by 361). Rerun it only to change the cut or the detail.
 - `test/home.test.mjs` checks the tables against each other and the built page.
