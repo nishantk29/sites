@@ -1143,6 +1143,15 @@
       "check": "sites/nyc-trains/test/unit/cars.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-129",
+      "rule": "NYC Trains redesign: full areas of colour, the live map and subway cars as the art, no boxes, thin rules or paper grounds; Barlow and smooth movement kept",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
