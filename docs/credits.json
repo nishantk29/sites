@@ -729,6 +729,24 @@
    "inspiredBy": [],
    "reusedCode": [
     {
+     "name": "Besley (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/indestructible-type/Besley",
+     "files": [
+      "public/fonts/besley-latin-700-normal.woff2",
+      "public/fonts/besley-latin-600-italic.woff2",
+      "public/fonts/besley-OFL.txt"
+     ]
+    },
+    {
+     "name": "OpenStreetMap roads and streams round Gettysburg, simplified",
+     "licence": "Open Database License 1.0",
+     "url": "https://www.openstreetmap.org/copyright",
+     "files": [
+      "public/js/gettysburg/ways.js"
+     ]
+    },
+    {
      "name": "Cinzel (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/NDISCOVER/Cinzel",
