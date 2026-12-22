@@ -241,8 +241,9 @@ float shadowAt(vec3 w, float facing){
   vec4 p=lightVp*vec4(w,1.); vec3 q=p.xyz*.5+.5;
   if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.;
   float bias=mix(.0042,.0014,clamp(facing,0.,1.)), s=0.;
-  for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) s+=texture(shade, vec3(q.xy+vec2(i,j)*(1.25/2048.), q.z-bias));
-  return s/9.;
+  // Four soft taps (each already blends four texels) are enough and keep phones quick.
+  for(int i=0;i<2;i++) for(int j=0;j<2;j++) s+=texture(shade, vec3(q.xy+(vec2(i,j)-.5)*(1.7/2048.), q.z-bias));
+  return s/4.;
 }
 // stone: 1 for bare alabaster, 0 for paint or wood. gold: 1 for gold leaf.
 vec3 lightStone(vec3 colour, vec3 N, vec3 w, float stone, float gold, float hollow){

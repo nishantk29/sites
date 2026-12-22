@@ -1,25 +1,17 @@
-# Ayacucho: working notes (paused 2026-12-21 about 11 PM ET, at the coordinator's request)
+# Ayacucho: working notes
 
-## Done and pushed
-- `public/js/ayacucho/ground.js`: the land as one height function (plain, two ravines, the gully, Condorcunca).
-- `public/js/ayacucho/battle.js`: chapters, units with keyframes, smoke zones. 295 patriot and 340 royalist figures at
-  20 men each. Checked by script: every figure stays on the field; 85% of patriots and 65% of royalists still stand at the end.
-- Headline font files and licence: Ibarra Real Nova 700 and 600 italic (OFL), in `public/fonts/`.
+## State (2026-12-22)
+Built and linked from the home page (`ready: true`). Files: `public/js/ayacucho/` (`ground.js` the land, `battle.js` the
+history, `huamanga.js` the carved-stone renderer, `main.js` the camera shots), `pages/ayacucho.mjs`, `public/css/ayacucho.css`,
+`test/ayacucho.test.mjs`, `test/e2e/ayacucho.mjs` (the play-through; run it like `play.mjs`).
 
-## Next steps, in order
-1. `public/js/ayacucho/huamanga.js` exporting `create(canvas, army)`. Not started. Plan:
-   - Style: the field as one carved block of Huamanga stone (Ayacucho alabaster) on a dark wooden board. Figures are small
-     carved soldiers, bare stone with painted coats, black shakos and gold touches. A fallen figure tips over and loses its paint.
-   - Own WebGL2 renderer (engine/gl.js only draws tiles): height-field mesh from `ground.js` with side walls, a shadow
-     map, wrap lighting with a warm glow in shadow for the stone, place names in gold from a 2D canvas texture set in the
-     headline font, instanced figure meshes (foot, lancer, horse, general, gun) built from turned and boxed forms,
-     one flag per battalion (`flag`: colombia, peru, burgundy), soft smoke puffs from `VOLLEYS`.
-   - Figures face `a` (east is 90, west is -90), or their direction of travel when moving fast or routed. y comes from `height()`.
-   - Colours: patriots blue, royalists carmine. Both sides really wore mostly blue and grey; say so on the page.
-2. `main.js` with one camera shot per chapter (7). Look east from behind Sucre's line: yaw about -1.57, pitch about 0.6.
-3. `pages/ayacucho.mjs`, `public/css/ayacucho.css` (`--battle-font: 'Ibarra Real Nova'`, `.tag--patriot`, `.tag--royalist`),
-   `ready: true` and the art name in `battles.mjs`, font credit in `app.json`, `test/ayacucho.test.mjs`.
-4. Play it through in Chromium with every control; screenshots of opening, turning point and end at phone and laptop size.
+How the art works: the field is one height function drawn as a carved block of Huamanga stone on a wooden board. Its own
+WebGL2 renderer has a shadow map, wrap lighting for the stone, gold place names from a 2D canvas in the headline face,
+figure meshes built from turned and cut forms and drawn many at a time, one cloth flag per battalion and soft smoke puffs.
+A fallen figure tips over and loses its paint. The light is a lamp from the north-west, not the real sun, so the
+mountain's face is lit. Coat colours (blue and red) are for telling the sides apart; the page says so.
+
+Ideas not done: a second light scheme for the stage in light mode, a still picture for the home page, sound.
 
 ## History, with sources (checked 2026-12-21)
 - Ground: plain about 1.2 to 1.7 km east to west and 600 m wide; Condorcunca closes the east end; a ravine on the north,

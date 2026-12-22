@@ -24,6 +24,7 @@ const base = `http://localhost:${server.address().port}`;
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phone', { width: 390, height: 844 }]]) {
+  if (process.env.ONLY && process.env.ONLY !== size) continue;
   const page = await browser.newPage({ viewport, colorScheme: scheme, hasTouch: size === 'phone' });
   const errors = [];
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -79,6 +80,7 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   await page.waitForFunction(() => document.querySelector('.tag:not([hidden])'), null, { timeout: 20000 });
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');
+  await page.evaluate(() => scrollTo(0, 0)); // the picture redraws only while it is on screen
   await page.waitForFunction(() => !document.querySelector('.tag:not([hidden])'), null, { timeout: 20000 });
   assert.equal(await page.locator('.tag:visible').count(), 0, 'names hide');
   await page.check('#names');
@@ -107,6 +109,7 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   if (size === 'phone') {
     // Two fingers moving apart come closer; this is how a phone zooms.
     await page.click('#farther'); await page.click('#farther');
+    await page.evaluate(() => scrollTo(0, 0)); // the buttons sit below the picture on a phone
     const wide = await cam();
     const touch = await page.context().newCDPSession(page);
     const fingers = (gap) => [{ x: cx - gap, y: cy, id: 1 }, { x: cx + gap, y: cy, id: 2 }];
