@@ -137,7 +137,7 @@ function start(m) {
       if (c.layer === 'cover') mat.transparent = true;
       if (m.clear && m.clear[id] !== undefined) { mat.transparent = true; mat.opacity = m.clear[id]; mat.depthWrite = false; }
       if (!small) uneven(mat);
-      mats.push(mat); chunks.push({ mat, base: new Color(hex), heat: m.heat[id] || 0, glow: m.glow && m.glow[id] !== undefined ? new Color(m.glow[id]) : null, always: !!(m.glows && m.glows.has(id)) });
+      mats.push(mat); chunks.push({ id, mat, base: new Color(hex), heat: m.heat[id] || 0, glow: m.glow && m.glow[id] !== undefined ? new Color(m.glow[id]) : null, always: !!(m.glows && m.glows.has(id)) });
       at += n;
     }
     g.setAttribute('position', new BufferAttribute(pos, 3));
@@ -211,7 +211,7 @@ function start(m) {
   composer.addPass(finish);
 
   // ---- state
-  const now = { target: new Vector3(), az: 0, el: 0, hw: 1, hh: 1, cover: 0, apart: 0, flow: 0, plume: 0 };
+  const now = { target: new Vector3(), az: 0, el: 0, hw: 1, hh: 1, cover: 0, apart: 0, flow: 0, plume: 0, fill: 0, city: 0, day: 0, charge: 0, send: 0 };
   let shot = null, name = '', hover = null, pointed = null, dark = true, playing = !reducedQ.matches, angle = 0, flowT = 3.2;
   let speed = 1, yaw = 0, pitch = 0, last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
   let first = true, lightUp = reducedQ.matches ? 1 : 0, leftInset = 0, bottomInset = 0, lookX = 0, lookY = 0, wantX = 0, wantY = 0;
@@ -363,7 +363,7 @@ function start(m) {
     const inside = hover && m.opens(hover);
     // a shot may frame itself differently for an upright picture
     const view = shot.tall && w < h * 1.15 ? shot.tall : shot;
-    const goal = { cover: inside ? Math.max(1, shot.cover) : shot.cover, apart: shot.apart, flow: shot.flow, plume: shot.plume || 0, az: view.az, el: view.el, hw: view.box[0], hh: view.box[1] };
+    const goal = { cover: inside ? Math.max(1, shot.cover) : shot.cover, apart: shot.apart, flow: shot.flow, plume: shot.plume || 0, fill: shot.fill || 0, city: shot.city || 0, day: shot.day || 0, charge: shot.charge || 0, send: shot.send || 0, az: view.az, el: view.el, hw: view.box[0], hh: view.box[1] };
     v.fromArray(view.target);
     if (first) {
       // the first frame: everything in place, except that the camera starts a little wide and to one side and settles
@@ -386,7 +386,8 @@ function start(m) {
     const burning = now.cover * (1 - now.apart);
     const heat = m.heatOf(focus), running = 1 - now.apart;
     if (sunDisc) {
-      const s = m.sun(flowT);
+      const s = m.sun(flowT, now.day);
+      if (s.power !== undefined) key.intensity = 2.45 * s.power;
       sunDisc.position.set(...s.at);
       key.position.set(...s.lamp);
       if (Math.abs(s.tilt - sunTilt) > 0.008) { sunTilt = s.tilt; renderer.shadowMap.needsUpdate = true; }
@@ -400,6 +401,7 @@ function start(m) {
         c.mat.color.copy(c.base).lerp(ground, p.dim);
         c.mat.envMapIntensity = 1 - p.dim * 0.85;
         c.mat.emissive.copy(accent).multiplyScalar(mark);
+        if (m.lit && m.lit[c.id] && c.glow) c.mat.emissive.add(tint.copy(c.glow).multiplyScalar(m.lit[c.id](now) * (1 - p.dim * 0.6)));
         if (c.heat) c.mat.emissive.add(tint.copy(c.glow || hotMetal).multiplyScalar(c.heat * (c.always ? running * 0.8 : burning * heat) * burnGain * (1 - p.dim * 0.6)));
       }
       const e = now.apart;
@@ -446,9 +448,10 @@ function start(m) {
     const scale = h * ratio / (2 * tanV);
     const flowOn = now.flow * (1 - now.apart);
     for (const f of flows) {
-      f.material.opacity = flowOn * (dark ? 0.9 : 0.85);
-      f.heads.material.uniforms.opacity.value = flowOn * (dark ? 1 : 0.6);
-      f.mesh.visible = f.heads.mesh.visible = flowOn > 0.02;
+      const on = f.when ? flowOn * now[f.when] : flowOn;
+      f.material.opacity = on * (dark ? 0.9 : 0.85);
+      f.heads.material.uniforms.opacity.value = on * (dark ? 1 : 0.6);
+      f.mesh.visible = f.heads.mesh.visible = on > 0.02;
       if (f.mesh.visible) { f.update(flowT, ground, focus, dark ? 1.35 : 1, dark); f.heads.material.uniforms.scale.value = scale; }
     }
     if (plume) {

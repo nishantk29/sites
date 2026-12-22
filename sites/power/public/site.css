@@ -195,7 +195,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 }
 
 /* Folds: plain rows with a rule above, not boxes. The title is body-sized so it never outweighs the data. */
-.folds{display:grid;gap:0;border-bottom:1px solid var(--rule)}
+.folds{display:grid;gap:0;padding-bottom:var(--s2);border-bottom:1px solid var(--rule)}
 .fold{border-top:1px solid var(--rule)}
 .fold>summary{list-style:none;cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
 .fold>summary::-webkit-details-marker{display:none}
