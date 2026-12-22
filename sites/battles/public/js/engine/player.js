@@ -3,7 +3,9 @@
 import { view, project } from './camera.js';
 import { buildArmy, poseAt, chapterAt } from './timeline.js';
 
-export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
+// closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
+// A battle whose own shots go nearer or lower than the defaults passes its own limits.
+export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5 }) {
   const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE } = battle;
   const SHOTS = shots, WHOLE = whole;
   const $ = (id) => document.getElementById(id);
@@ -108,7 +110,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
     const fingers = new Map();
     let spread = 0;
     const own = () => { auto = false; follow.setAttribute('aria-pressed', 'false'); dirty = true; };
-    const zoom = (by) => { own(); cam.dist = Math.min(290, Math.max(45, cam.dist * by)); };
+    const zoom = (by) => { own(); cam.dist = Math.min(farthest, Math.max(closest, cam.dist * by)); };
     canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]); spread = 0; });
     for (const type of ['pointerup', 'pointercancel']) canvas.addEventListener(type, (e) => { fingers.delete(e.pointerId); spread = 0; });
     canvas.addEventListener('pointermove', (e) => {
@@ -124,13 +126,13 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed }) {
       } else {
         own();
         cam.yaw -= dx * 0.006;
-        cam.pitch = Math.min(1.5, Math.max(0.4, cam.pitch + dy * 0.005));
+        cam.pitch = Math.min(highest, Math.max(lowest, cam.pitch + dy * 0.005));
       }
     });
     canvas.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * 0.01)); }, { passive: false });
     canvas.addEventListener('keydown', (e) => {
       const turn = { ArrowLeft: [0.12, 0], ArrowRight: [-0.12, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[e.key];
-      if (turn) { own(); cam.yaw += turn[0]; cam.pitch = Math.min(1.5, Math.max(0.4, cam.pitch + turn[1])); }
+      if (turn) { own(); cam.yaw += turn[0]; cam.pitch = Math.min(highest, Math.max(lowest, cam.pitch + turn[1])); }
       else if (e.key === '+' || e.key === '=') zoom(0.88);
       else if (e.key === '-') zoom(1.14);
       else if (e.key === ' ') setPlaying(!playing);
