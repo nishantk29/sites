@@ -138,3 +138,14 @@ test('every plant picture sits on a colour of its own, in light and dark', () =>
   }
   assert.equal([...read('index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'home');
 });
+
+test('the old Prices address goes to the home page, where the prices are now', async () => {
+  const { default: worker } = await import('../src/worker.js');
+  const env = { ASSETS: { fetch: async () => new Response('page') } };
+  for (const p of ['/prices', '/prices/', '/prices/index.html']) {
+    const res = await worker.fetch(new Request(`https://power.hatethespurs.com${p}`), env);
+    assert.equal(res.status, 302, p);
+    assert.equal(res.headers.get('location'), 'https://power.hatethespurs.com/', p);
+  }
+  assert.equal((await worker.fetch(new Request('https://power.hatethespurs.com/pricesx'), env)).status, 200);
+});
