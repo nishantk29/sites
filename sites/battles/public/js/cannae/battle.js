@@ -1,4 +1,4 @@
-// Cannae, 2 August 216 BC (Roman calendar). North is -z (up the screen), east is +x. One unit is about 10 m, but the
+// Cannae, 216 BC (2 August by the Roman calendar of the day, which ran ahead of the seasons). North is -z (up the screen), east is +x. One unit is about 10 m, but the
 // field is a schematic: Polybius gives the order of the lines, not measured positions, and the site is disputed.
 // Sources are listed on the page. One figure stands for about 200 soldiers.
 
@@ -11,7 +11,7 @@ export const CHAPTERS = [
   { t: 31, focus: ['legions', 'centre'], title: 'The centre gives way', text: 'The legions drive into the Spaniards and Gauls. The forward curve flattens, then bends back, and the Romans crowd inwards after it.' },
   { t: 48, focus: ['legions', 'africaWest', 'africaEast'], title: 'The jaws close', text: 'The Africans, carrying Roman arms taken in earlier victories, turn inwards from both sides onto the flanks of the crowded Roman mass.' },
   { t: 63, focus: ['legions', 'heavyHorse', 'alliedHorse', 'numidians'], title: 'Encircled', text: 'Hasdrubal rides behind the Roman army. The allied cavalry breaks, and he brings his horsemen down on the rear of the legions. There is no way out.' },
-  { t: 82, focus: ['legions', 'heavyHorse', 'centre', 'africaWest', 'africaEast'], title: 'The end', text: 'Polybius says about 70,000 Roman and allied infantry died; Livy’s figure is nearer 48,000. The consul Paullus was among them. The other consul, Varro, escaped.' },
+  { t: 82, focus: ['legions', 'heavyHorse', 'centre', 'africaWest', 'africaEast'], title: 'The end', text: 'Polybius says about 70,000 Roman and allied soldiers died; Livy counts about 48,000. The consul Paullus was among them. The other consul, Varro, got away with a few dozen horsemen.' },
 ];
 
 // A chapter's `focus` lists the units whose names show during it (all of them when it is left out).
