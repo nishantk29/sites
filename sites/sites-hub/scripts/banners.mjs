@@ -101,6 +101,20 @@ function power() {
   return frame(`${btn(20, 112, 'Cost to build')}${btn(140, 112, 'How it works')}${btn(260, 120, 'Prices')}<rect class="b-teal" x="20" y="74" width="360" height="156" rx="4"/>${t(40, 116, 'Power', 'b-t b-big b-on-teal')}${t(40, 148, 'What new power plants cost to build,', 'b-t b-strong b-on-teal')}${t(40, 170, 'with a source for every number.', 'b-t b-strong b-on-teal')}${t(40, 206, `${n} plant types, checked ${day}`, 'b-t b-on-teal')}`);
 }
 
+// Battles: the opening of its home page, Cannae as a floor mosaic laid tile by tile, with the button that plays it.
+async function battles() {
+  const { BATTLES } = await import('../../battles/battles.mjs');
+  const first = BATTLES.find((b) => b.ready);
+  const tiles = (colour, at) => `<path fill="${colour}" d="${at.map(([x, y]) => `M${x} ${y}h8v8h-8z`).join('')}"/>`;
+  const rows = (x, y, across, down) => Array.from({ length: across * down }, (_, i) => [x + (i % across) * 11, y + Math.floor(i / across) * 11]);
+  // Rome stands in a deep block; Carthage faces it in a crescent that bulges forward.
+  const crescent = Array.from({ length: 19 }, (_, i) => [96 + i * 14, Math.round(150 - 30 * Math.sin((Math.PI * i) / 18))]);
+  const border = Array.from({ length: 26 }, (_, i) => [22 + i * 14, 22]);
+  // The ground is rows of laid stones: one dashed line each, so the whole floor costs a few hundred bytes.
+  const floor = Array.from({ length: 19 }, (_, i) => `M${i % 2 ? 10 : 16} ${32 + i * 11}H384`).join('');
+  return frame(`<rect fill="#a8966c" x="16" y="16" width="368" height="218" rx="4"/><path fill="none" stroke="#cfbd93" stroke-width="9" stroke-dasharray="9 2" d="${floor}"/><rect fill="#a8966c" x="10" y="16" width="6" height="218"/>${tiles('#3b2f26', border)}<path fill="none" stroke="#2f6f78" stroke-width="24" d="M50 34C92 90 30 150 66 232"/><path fill="none" stroke="#cfbd93" stroke-width="24" stroke-dasharray="2 9" opacity=".35" d="M50 34C92 90 30 150 66 232"/>${tiles('#9e3b2a', rows(153, 62, 9, 4))}${tiles('#4a3760', crescent)}${tiles('#4a3760', [...rows(100, 160, 3, 2), ...rows(300, 160, 3, 2)])}<rect class="b-red" x="196" y="188" width="176" height="34" rx="4"/>${t(284, 210, `Watch ${first.name}, ${first.year}`, 'b-t b-small b-strong b-on-red', 'middle')}`);
+}
+
 export async function banners({ listedGame = () => true } = {}) {
   const out = {};
   const safe = async (k, f) => { try { out[k] = await f(); } catch (e) { if (process.env.BANNER_DEBUG) console.error(k, e); out[k] = frame(""); } };
@@ -110,6 +124,7 @@ export async function banners({ listedGame = () => true } = {}) {
   await safe('manuals', manuals);
   await safe('gamenight', () => gamenight(listedGame));
   await safe('power', power);
+  await safe('battles', battles);
   return out;
 }
 export { frame, t as text };

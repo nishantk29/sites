@@ -79,9 +79,9 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
 
 test('home: every card shows its banner, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
-  await expect(page.locator('.card__desc')).toHaveCount(6);
+  await expect(page.locator('.card__desc')).toHaveCount(7);
   await expect(page.locator('.card__fact')).toHaveCount(JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).filter((s) => s.fact).length);
-  await expect(page.locator('.card__banner svg')).toHaveCount(6);
+  await expect(page.locator('.card__banner svg')).toHaveCount(7);
   // the banners follow the theme button on every press, not only the first
   const frame = page.locator('.card__banner').first();
   const ink = () => frame.evaluate((el) => getComputedStyle(el).getPropertyValue('--b-ink').trim());
