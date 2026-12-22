@@ -32,24 +32,17 @@ test('each technology sits under its group heading', () => {
   }
 });
 
-test('every card has a title, a summary and a decorative animated miniature', () => {
+test('every card has a title, a summary and a picture of the plant in light and dark', () => {
   const cards = html.match(/<a class="card card--how"[\s\S]*?<\/a>/g);
   assert.equal(cards.length, 7);
   for (const c of cards) {
-    assert.match(c, /<svg class="how-th"[^>]*aria-hidden="true"/);
+    const slug = c.match(/data-slug="([^"]+)"/)[1];
+    assert.ok(c.includes(`<source media="(prefers-color-scheme: dark)" srcset="/plates/${slug}-dark.webp">`), `${slug} dark`);
+    assert.match(c, new RegExp(`<img class="card__pic" src="/plates/${slug}-light\\.webp" alt="" width="\\d+" height="\\d+"`), 'decorative, the name says what it is');
+    for (const scheme of ['light', 'dark']) assert.ok(fs.existsSync(path.join(PUBLIC, `plates/${slug}-${scheme}.webp`)), `${slug}-${scheme}.webp`);
     assert.match(c, /<h3 class="card__name">[^<]+<\/h3>/);
     assert.match(c, /<span class="card__desc">[^<]{20,}<\/span>/);
-    assert.match(c, /class="[^"]*\bspin\b|flow-|puff|level|pulse/, 'something in it moves');
   }
-});
-
-test('the miniatures only move when the device allows motion', () => {
-  const motion = css.match(/@media \(prefers-reduced-motion:no-preference\)\{\n  \.how-th[\s\S]*?\n\}/);
-  assert.ok(motion, 'the loops live in a no-preference block');
-  const outside = css.replace(motion[0], '');
-  assert.ok(!/\.how-th[^{]*\{[^}]*animation:/.test(outside), 'no .how-th animation outside the motion block');
-  assert.ok(!/infinite/.test(motion[0]), 'nothing loops forever (AGENTS.md)');
-  assert.match(read('how/index.html'), /<script type="module" src="\/js\/how\.js"><\/script>/);
 });
 
 test('the landing page has a key sources note with https links', () => {

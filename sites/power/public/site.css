@@ -247,87 +247,20 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .radio-list input[type="radio"]{width:var(--s5);height:var(--s5);margin:0;accent-color:var(--ink)}
 .radio-list .sub{grid-column:2}
 
-/* How it works: a list of plant types, each with a small drawing that plays once when it scrolls into view. */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--ink)}
-.cards--how>li{display:grid}
+/* Plant types: the pictures are the page. Two across once there is room, separated by space. */
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s8) var(--s7)}
+@media (min-width:740px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards>li{display:grid;min-width:0}
 .card{color:var(--ink);text-decoration:none}
-.card--how{display:grid;grid-template-columns:7.5rem minmax(0,1fr);grid-template-areas:"thumb name" "thumb desc";column-gap:var(--s4);row-gap:var(--s1);align-content:center;padding:var(--s4) 0;border-bottom:1px solid var(--rule)}
-.card--how .how-th{grid-area:thumb}
-.card__name{grid-area:name;align-self:end;font-size:var(--fs-title3);line-height:var(--lh-title3)}
-.card__desc{grid-area:desc;align-self:start;font-size:var(--fs-sub);color:var(--ink-2);text-wrap:pretty}
+.card--how{display:grid;gap:var(--s2);align-content:start}
+.card__pic{display:block;width:100%;height:clamp(11rem,28vw,20rem);object-fit:contain}
+.card__name{font-size:var(--fs-title3);line-height:var(--lh-title3)}
+.card__desc{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);text-wrap:pretty}
 .card--how:hover .card__name{text-decoration:underline;text-underline-offset:3px}
-.card--how:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media (min-width:740px){.card--how{grid-template-columns:11rem minmax(0,1fr);column-gap:var(--s5)}}
-@media (min-width:1100px){.how-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s7);align-items:start}
-  .how-groups .card--how{grid-template-columns:7.5rem minmax(0,1fr)}}
-.how-th{--how-hot:#f08c00;--how-sun:#f2b705;--how-water:#3b82c4}
-.how-th{display:block;width:100%;height:auto;aspect-ratio:5/3;background:var(--bg-alt);border-radius:var(--r-control);box-sizing:border-box;
-  --how-hot:#f08c00;--how-sun:#f2b705;--how-water:#3b82c4}
-/* The miniatures are drawn with the anatomy kit: solids filled in the surface colour and shaded by facing with flat ink tints. */
-.how-th path,.how-th circle,.how-th rect{vector-effect:non-scaling-stroke}
-.how-th .iso-fill,.how-th .iso-top{fill:var(--surface);stroke:none}
-.how-th .iso-shade{stroke:none}
-.how-th .iso-shade[data-shade="0"]{fill:color-mix(in srgb,var(--ink) 26%,var(--surface))}
-.how-th .iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--ink) 18%,var(--surface))}
-.how-th .iso-shade[data-shade="2"]{fill:color-mix(in srgb,var(--ink) 11%,var(--surface))}
-.how-th .iso-shade[data-shade="3"]{fill:color-mix(in srgb,var(--ink) 5%,var(--surface))}
-.how-th .iso-solid[data-lit]>.iso-fill,.how-th .iso-solid[data-lit]>.iso-top{fill:var(--accent)}
-.how-th .iso-solid[data-lit]>.iso-shade{fill:color-mix(in srgb,#000 22%,var(--accent))}
-.how-th .water-solid>.iso-fill,.how-th .water-solid>.iso-top{fill:var(--how-water)}
-.how-th .water-solid>.iso-shade{fill:color-mix(in srgb,#000 20%,var(--how-water))}
-.how-th .iso-line{fill:none;stroke:var(--ink);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}
-.how-th .iso-line[data-tone="lo"],.how-th .iso-crease{stroke-width:1px;opacity:.55}
-.how-th .iso-dots circle{fill:var(--ink)}
-.how-th .fan-disc,.how-th .rotor-box{fill:var(--surface);stroke:var(--ink);stroke-width:1.5px}
-.how-th .rotor-box{fill:none;stroke:none}
-.how-th .fan-blade{stroke:var(--ink);stroke-width:1.5px;stroke-linecap:round}
-.how-th .fan-hub{fill:var(--accent);stroke:var(--ink);stroke-width:1.5px}
-.how-th .blade{fill:var(--surface);stroke:var(--ink);stroke-width:1.5px;stroke-linejoin:round}
-.how-th .window,.how-th .gauge{fill:var(--bg-alt);stroke:var(--ink);stroke-width:1px}
-.how-th .flame{fill:var(--how-hot)}
-.how-th .level{fill:var(--how-sun)}
-.how-th .panel{fill:var(--accent);stroke:var(--ink);stroke-width:1.5px;stroke-linejoin:round}
-.how-th .panel-grid{fill:none;stroke:var(--accent-ink);stroke-width:1px;opacity:.7}
-.how-th .sun{fill:var(--how-sun);stroke:var(--ink);stroke-width:1.5px}
-.how-th .ray{fill:none;stroke:var(--ink);stroke-width:1.5px;stroke-linecap:round}
-.how-th .tower-in{fill:color-mix(in srgb,var(--ink) 30%,var(--surface));stroke:var(--ink);stroke-width:1.5px}
-.how-th .core{fill:var(--how-hot);stroke:var(--ink);stroke-width:1px}
-.how-th .iso-line.flow-e{stroke:var(--how-sun);stroke-width:2.5px;stroke-dasharray:3 4}
-.how-th .iso-line.flow-s{stroke:var(--ink);stroke-width:1.5px;stroke-dasharray:3 4;opacity:.7}
-.how-th .iso-line.flow-w{stroke:var(--ink);stroke-width:1.5px;stroke-dasharray:8 6;opacity:.6}
-.how-th .iso-line.flow-water{stroke:color-mix(in srgb,#fff 55%,var(--how-water));stroke-width:1.5px;stroke-dasharray:4 3}
-.how-th .puff{fill:var(--surface);stroke:var(--ink);stroke-width:1px;opacity:0}
-.how-th .puff:not(.d1):not(.d2){opacity:.8}
-.how-th .spin,.how-th .pulse,.how-th .flicker,.how-th .level,.how-th .puff{transform-box:fill-box;transform-origin:center}
-.how-th .level{transform-origin:left center}
+.card--how:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .how-sources{gap:var(--s3)}
 .how-src{margin:0;padding-left:var(--s5);display:grid;gap:var(--s1)}
 
-/* No endless loops (AGENTS.md): each miniature plays for about ten seconds when its card comes into view (js/how.js adds .is-on)
-   and plays again the next time it scrolls in. Every loop ends on its resting frame. */
-@media (prefers-reduced-motion:no-preference){
-  .how-th.is-on .spin{animation:how-spin 2.4s linear 4}
-  .how-th.is-on .spin.slow{animation-duration:3.6s;animation-iteration-count:3}
-  .how-th.is-on .spin.wind{animation-duration:5s;animation-iteration-count:2}
-  .how-th.is-on .spin.slower{animation-duration:10s;animation-iteration-count:1}
-  .how-th.is-on .iso-line.flow-e,.how-th.is-on .iso-line.flow-s{animation:how-flow .8s linear 12}
-  .how-th.is-on .iso-line.flow-w{animation:how-flow 1.4s linear 7}
-  .how-th.is-on .iso-line.flow-water{animation:how-flow 1.1s linear 9}
-  .how-th.is-on .puff{animation:how-rise 3s ease-out 3}
-  .how-th.is-on .d1{animation-delay:-1s}
-  .how-th.is-on .d2{animation-delay:-2s}
-  .how-th.is-on .level.d1{animation-delay:-1.7s}
-  .how-th.is-on .level.d2{animation-delay:-3.4s}
-  .how-th.is-on .flicker{animation:how-flicker .5s ease-in-out 20 alternate}
-  .how-th.is-on .pulse{animation:how-pulse 2s ease-in-out 4 alternate}
-  .how-th.is-on .level{animation:how-level 5s ease-in-out 2 alternate}
-}
-@keyframes how-spin{to{transform:rotate(360deg)}}
-@keyframes how-flow{to{stroke-dashoffset:-14}}
-@keyframes how-rise{0%{opacity:.9;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-20px) scale(1.5)}}
-@keyframes how-flicker{from{opacity:.75}to{opacity:1}}
-@keyframes how-pulse{from{transform:scale(1)}to{transform:scale(1.2)}}
-@keyframes how-level{0%{transform:scaleX(1)}100%{transform:scaleX(.1)}}
 /* The stacked phone table names each unit once, above it; the wide table has them in its column headings. */
 @media (min-width:900px){.units-note{display:none}}
 .radio-list label{clear:both}
