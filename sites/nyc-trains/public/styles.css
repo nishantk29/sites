@@ -404,6 +404,14 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .train-dest { margin: 0; display: grid; }
 .train-dest span, .train-note { color: var(--ink-2); font-size: var(--fs-sub); }
 .train-note { margin: 0; }
+.train-car { margin: 0; display: grid; gap: var(--s1); }
+.train-car figcaption { color: var(--ink-2); font-size: var(--fs-sub); }
+.car-side { width: 100%; max-width: 15rem; height: auto; }
+.car-body { fill: #C9CDD2; stroke: #22262B; stroke-width: 0.6; }
+.car-glass, .car-end { fill: #22262B; }
+.car-wheel { fill: var(--ink-2); }
+.car-door { fill: none; stroke: #22262B; stroke-width: 0.5; }
+.car-rib { stroke: #7C848D; stroke-width: 0.5; }
 .train-next { list-style: none; margin: 0; padding: 0; display: grid; }
 .train-next li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s1) 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .train-next li:first-child { border-top: 0; font-weight: var(--w-medium); }
@@ -460,3 +468,94 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="map"] .maplegend { grid-row: 3; justify-content: flex-start; }
   .views[data-tab="map"] .line-pick { grid-row: 4; }
 }
+
+/* ---------- The look (redesign, 2026-12-22): full areas of colour, a picture leading, no boxes, no paper ---------- */
+:root {
+  --bg: #ffffff; --bg-alt: #eef1f6; --surface: #ffffff; --ink: #101318; --ink-2: #353b45; --ink-3: #555d6b; --fill: #eef1f6; --rule: #eef1f6;
+  --sky: #0039a6; --sky-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d1016; --bg-alt: #181d27; --surface: #0d1016; --ink: #f2f4f8; --ink-2: #cdd3de; --ink-3: #9ea7b6; --fill: #1b212c; --rule: #1b212c; --sky: #0a2a6b; }
+}
+:root[data-theme="dark"] { --bg: #0d1016; --bg-alt: #181d27; --surface: #0d1016; --ink: #f2f4f8; --ink-2: #cdd3de; --ink-3: #9ea7b6; --fill: #1b212c; --rule: #1b212c; --sky: #0a2a6b; }
+
+/* The picture: a train pulling in across a band of subway blue, the full width of the screen. */
+main { padding-top: 0; }
+.hero { background: var(--sky); color: var(--sky-ink); overflow: hidden; }
+.hero-line { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin: 0 auto; padding: var(--s4) 0 var(--s2); font: 700 var(--fs-title1)/var(--lh-title1) var(--font-display); }
+.hero-train { height: clamp(56px, 16vw, 112px); background: url("/art/train.svg") right bottom / auto 100% repeat-x; animation: pull-in .9s var(--ease) both; }
+@keyframes pull-in { from { transform: translateX(-40%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-train { animation: none; } }
+body:has(#tab-map[aria-selected="true"]) .hero { display: none; }
+body:has(#tab-map[aria-selected="true"]) main { padding-top: var(--s2); }
+
+/* Tabs are words; the one you are on is a solid block. */
+.tabbar { border: 0; gap: var(--s1); margin: var(--s2) 0 var(--s3); }
+.tab, .tab:hover { border: 0; border-radius: var(--r-control); background: transparent; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); margin: 0; }
+.tab:hover:not([aria-selected="true"]) { background: var(--fill); }
+
+/* Buttons are solid colour, not outlines. */
+main .nk-btn { border-color: transparent; }
+main .nk-btn--secondary, main .nk-btn--danger { background: var(--fill); }
+
+/* A station is a colour, a name and its times. No box around it. */
+.card { border: 0; border-radius: 0; padding: 0; background: transparent; }
+.card-head { background: var(--bg-c, var(--sky)); color: var(--fg-c, var(--sky-ink)); margin: 0 calc(-1 * var(--margin)); padding: var(--s3) var(--margin); flex-wrap: wrap; }
+.card-head h2 { font-size: var(--fs-title2); line-height: var(--lh-title2); margin: 0; align-self: center; }
+.card-head .nk-btn { background: transparent; color: inherit; }
+.card .meta, .card .sub, .card .source { color: var(--ink-3); border: 0; padding: 0; }
+.card > .meta, .card > .sub { margin-top: var(--s2); }
+.row + .row { border: 0; }
+.row { min-height: 56px; }
+.times .first { font-size: var(--fs-title2); }
+.dir { color: var(--ink-2); font-size: var(--fs-sub); }
+.cards { gap: var(--s5); }
+.cards > .col { gap: var(--s5); }
+@media (min-width: 640px) { .card-head { margin: 0; border-radius: var(--r-panel); padding: var(--s3) var(--s4); } }
+.banner { border: 0; background: var(--fill); }
+.callout { border: 0; background: var(--fill); }
+
+/* Lists and tiles: soft colour in place of rules and outlines. */
+.stlist, .stns { border: 0; border-radius: 0; background: transparent; }
+.stlist > li + li, .stns li + li { border: 0; }
+.stlist > li:nth-child(odd), .stns li:nth-child(odd) { background: var(--fill); border-radius: var(--r-control); }
+.stlist > li:nth-child(odd) .nk-btn--secondary { background: var(--surface); }
+.linepick, .linepick:hover { border: 0; background-color: var(--fill); }
+.detail-empty { border: 0; background: var(--fill); }
+
+/* The map is the picture on its tab: edge to edge on a phone, no frame. */
+.mapstage { border: 0; }
+@media (max-width: 767px) { .mapstage { margin: 0 calc(-1 * var(--margin)); border-radius: 0; height: clamp(360px, 66dvh, 720px); } }
+.map-live { border: 0; }
+.mapzoom .nk-btn { background: var(--surface); }
+.mapzoom #map-3d[aria-pressed="true"] { background: var(--ink); }
+.map-card { padding: 0; }
+.train-next li { border: 0; }
+.train-next li:nth-child(odd) { background: var(--fill); }
+.train-next li { padding: var(--s2) var(--s3); border-radius: var(--r-control); }
+.line-pick { border: 0; background: var(--fill); }
+main .nk-search__field, main .nk-search__input { border-color: transparent; background: var(--fill); }
+main .nk-search__input:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+main .nk-filters button, main .nk-filters button:hover { border-color: transparent; }
+main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: var(--fill); }
+.views[data-tab="map"] .maplegend { border: 0; }
+
+/* Header and footer in the same look (docs/redesign-direction.md): the header is the colour of the field under it, the footer closes on a train. */
+:root { --sky-deep: #00266b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky-deep: #061a45; } }
+:root[data-theme="dark"] { --sky-deep: #061a45; }
+.nk-top { border-bottom-color: transparent; background: var(--bg); }
+.nk-top__name { font: 700 var(--fs-title1)/1.1 var(--font-display); }
+body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: var(--sky); color: var(--sky-ink); }
+body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: var(--sky-ink); }
+.nk-top .nk-theme-toggle:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+@media (max-width: 479.98px) { .nk-top .nk-family-link__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.nk-foot { border: 0; background: var(--sky-deep); color: var(--sky-ink); }
+.nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
+/* Credits stays on the page's left edge and the sign-off on its right edge (scripts/header-align.e2e.mjs). */
+.nk-foot__in { flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) 0; }
+.nk-foot .nk-foot__made { order: -1; align-self: flex-end; text-align: right; font: 700 var(--fs-title1)/var(--lh-title1) var(--font-display); }
+@media (min-width: 640px) { .nk-foot__in { flex-direction: row; align-items: baseline; justify-content: space-between; } .nk-foot .nk-foot__made { order: 0; } }
+.nk-foot .nk-foot__credit-link { color: var(--sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.nk-foot a:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }

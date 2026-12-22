@@ -45,6 +45,28 @@ test('every train is on the map in 2D, moving along the track; tap one for its s
   }
 });
 
+test('close in, a train is drawn car by car and its card shows the car the line runs', async ({ page }, info) => {
+  await page.goto('/#map');
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 13 }));
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(5);
+  // Put one train in the middle, close in, and tap it.
+  const centre = () => page.evaluate(() => { const { map, trains } = document.getElementById('net-map'); const p = trains.points()[0]; map.jumpTo({ center: map.unproject([p.x, p.y]), zoom: 15.5 }); return p.id; });
+  const id = await centre();
+  await expect.poll(() => page.evaluate((i) => document.getElementById('net-map').trains.points().some((p) => p.id === i), id)).toBe(true);
+  if (SHOTS) await page.screenshot({ path: `${SHOTS}/${info.project.name}-cars.png` });
+  const car = page.getByTestId('train-card').getByTestId('train-car');
+  // The train keeps moving, so on a busy machine a tap can land behind it: look again and tap again.
+  await expect(async () => {
+    const p = await page.evaluate((i) => document.getElementById('net-map').trains.points().find((q) => q.id === i), id);
+    const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
+    await page.mouse.click(box.x + p.x, box.y + p.y);
+    await expect(car).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
+  await expect(car.getByRole('img', { name: /Side view of an R\d+A? car/ })).toBeVisible();
+  await expect(car).toContainText(/cars/);
+});
+
 test('a new answer never sends a train back or makes it jump, even when it says every train is running late', async ({ page }) => {
   test.setTimeout(60_000);
   let answers = 0;
