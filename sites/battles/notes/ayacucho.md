@@ -41,3 +41,8 @@ Ideas not done: a second light scheme for the stage in light mode, a still pictu
   Ministerio de Cultura del Perú, 2019 declaration on the tallado en piedra de Huamanga (gob.pe noticia 27802);
   "Alabastro andino" catalogue, Universidad Católica de Chile, 2025; Quipu Virtual no. 217.
 - Considered and set aside: the retablo ayacuchano (its present form dates from the 1940s) and the tablas de Sarhua.
+
+
+## Art pass, 2026-12-22 (second)
+
+Asked for more depth of colour next to the other nine battles. The ground now carries full painted washes (set per corner in `layGround`, worn unevenly in the ground shader), a carmine and gold border in the shader, less room light and a stronger lamp, and a `night` uniform that gives the dark theme lamplight. The opening shot is closer and figures are a fifth larger.

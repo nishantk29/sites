@@ -156,7 +156,7 @@ function flagCloth() {
 function layGround() {
   const S = 0.7, nx = Math.round((SLAB.x1 - SLAB.x0) / S), nz = Math.round((SLAB.z1 - SLAB.z0) / S);
   const verts = [], index = [];
-  const GRASS = rgb('#8f9d72'), WATER = rgb('#4f879c'), ROCK = rgb('#8a7c86'), EARTH = rgb('#b98f5e');
+  const GRASS = rgb('#5e7a2c'), WATER = rgb('#1c6d8c'), ROCK = rgb('#7a5a6e'), EARTH = rgb('#b5762f');
   const rand = rng(1824);
   for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
     const x = SLAB.x0 + (i / nx) * (SLAB.x1 - SLAB.x0), z = SLAB.z0 + (j / nz) * (SLAB.z1 - SLAB.z0);
@@ -171,10 +171,10 @@ function layGround() {
     const m = mountain(x, z), grow = x < 72 ? 1 : 0;
     const dn = Math.abs(z - northZ(x)), ds = Math.abs(z - southZ(x));
     let wash = GRASS, amount = 0;
-    if (grow && (dn < 1.3 || ds < 1.5)) { wash = WATER; amount = 0.72 * (1 - Math.min(dn, ds) / 1.5) + 0.1; }
-    else if (onPlain(x, z)) { amount = 0.2 + 0.1 * rand(); if (gullyReach(z) > 0.5 && Math.abs(x - gullyX(z)) < 2.2) { wash = EARTH; amount = 0.3; } }
-    else if (m > 0.02) { wash = ROCK; amount = Math.min(0.3, 0.06 + m * 0.34) * (0.6 + 0.4 * rand()); }
-    else { wash = EARTH; amount = 0.16; }
+    if (grow && (dn < 1.9 || ds < 2.1)) { wash = WATER; amount = Math.min(0.95, 1.5 * (1 - Math.min(dn, ds) / 2.1) + 0.15); }
+    else if (onPlain(x, z)) { amount = 0.78 + 0.12 * rand(); if (gullyReach(z) > 0.5 && Math.abs(x - gullyX(z)) < 2.2) { wash = EARTH; amount = 0.85; } }
+    else if (m > 0.02) { wash = ROCK; amount = Math.min(0.6, 0.5 - m * 0.42 + 0.12) * (0.7 + 0.3 * rand()); }
+    else { wash = EARTH; amount = 0.62; }
     verts.push(x, h, z, n[0] / l, n[1] / l, n[2] / l, wash[0], wash[1], wash[2], amount, 0, hollow);
   }
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
@@ -233,7 +233,7 @@ function writeNames(c2d) {
 // ---------------------------------------------------------------------------------------------------------------
 // Shaders. LIGHT is shared: sun, shadow and the look of the stone.
 const LIGHT = `
-uniform vec3 sun; uniform vec3 eye; uniform mat4 lightVp; uniform highp sampler2DShadow shade;
+uniform vec3 sun; uniform vec3 eye; uniform mat4 lightVp; uniform float night; uniform highp sampler2DShadow shade;
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
@@ -251,8 +251,9 @@ vec3 lightStone(vec3 colour, vec3 N, vec3 w, float stone, float gold, float holl
   // Light bleeds a little way round an alabaster form, and where it is blocked the stone glows warm from inside.
   float lit=mix(clamp(facing,0.,1.), clamp((facing+.32)/1.32,0.,1.), .75*stone)*sh;
   vec3 sky=mix(vec3(.50,.44,.40), vec3(.62,.65,.72), N.y*.5+.5)*(1.-hollow);
-  vec3 c=colour*(sky*.46+vec3(1.,.95,.87)*1.25*lit);
-  c+=colour*vec3(.95,.55,.32)*stone*(1.-lit)*.15;
+  // In the dark theme the carving is seen by lamplight: less light from the room, and a warmer lamp.
+  vec3 c=colour*(sky*mix(.34,.17,night)+mix(vec3(1.,.93,.82),vec3(1.,.80,.56),night)*1.5*lit);
+  c+=colour*vec3(.95,.5,.26)*stone*(1.-lit)*.2;
   float sp=pow(max(dot(N,normalize(sun+V)),0.), mix(64.,22.,gold))*sh;
   c+=mix(vec3(.9,.88,.84)*.16*stone, vec3(1.,.8,.4)*.85, gold)*sp;
   c+=colour*pow(1.-max(dot(N,V),0.),3.)*.09*stone;
@@ -295,12 +296,19 @@ void main(){
     // Chisel marks: short strokes that follow the fall of the ground.
     float steep=1.-N.y, tool=noise(vec2(vW.x*2.6+vW.y*3., vW.z*.9))-.5;
     N=normalize(N+vec3(tool,0.,noise(vW.xz*2.2)-.5)*(.14+steep*.9));
-    c=mix(c, vWash.rgb*(.9+.2*noise(vW.xz*.6)), vWash.a);
+    // The paint is laid on by hand: uneven, and rubbed thin in places so the stone shows through.
+    float wear=smoothstep(.25,.8,noise(vW.xz*.3)*.7+noise(vW.xz*1.6)*.5);
+    c=mix(c, vWash.rgb*(.78+.34*noise(vW.xz*.6)+.12*noise(vW.xz*4.)), vWash.a*(.7+.3*wear));
     vec2 uv=vec2((vW.z-slab.x)/(slab.y-slab.x), (slab.w-vW.x)/(slab.w-slab.z));
     float a=texture(names,uv).r;
     float cut=a*(1.-a)*4.;
     c=mix(c*(1.-.45*cut), vec3(.80,.60,.22), smoothstep(.45,.75,a)*.93);
     gold=smoothstep(.45,.75,a); stone=1.-gold;
+    // A painted border round the edge of the block: carmine between two lines of gold leaf.
+    float edge=min(min(vW.x-slab.z, slab.w-vW.x), min(vW.z-slab.x, slab.y-vW.z));
+    float band=1.-smoothstep(3.3,3.4,edge), line=(smoothstep(.5,.6,edge)-smoothstep(.95,1.05,edge))+(smoothstep(2.75,2.85,edge)-smoothstep(3.2,3.3,edge));
+    c=mix(c, vec3(.50,.10,.09)*(.9+.2*noise(vW.xz*.8)), band*.94);
+    c=mix(c, vec3(.80,.60,.22), line); gold=max(gold,line); stone=min(stone,1.-band);
   }
   o=vec4(lightStone(c,N,vW,stone,gold,vMore.y),1.);
 }`;
@@ -402,7 +410,7 @@ export function create(canvas, army) {
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     return { prog, loc: Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(prog, n)])) };
   };
-  const LIT = ['vp', 'sun', 'eye', 'lightVp', 'shade'];
+  const LIT = ['vp', 'sun', 'eye', 'lightVp', 'shade', 'night'];
   let P;
   try {
     P = {
@@ -629,7 +637,7 @@ export function create(canvas, army) {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, names);
     const lit = ({ prog, loc }) => {
       gl.useProgram(prog); gl.uniformMatrix4fv(loc.vp, false, viewProj); gl.uniformMatrix4fv(loc.lightVp, false, lightVp);
-      gl.uniform3fv(loc.sun, sun); gl.uniform3fv(loc.eye, eye); gl.uniform1i(loc.shade, 0);
+      gl.uniform3fv(loc.sun, sun); gl.uniform3fv(loc.eye, eye); gl.uniform1i(loc.shade, 0); gl.uniform1f(loc.night, dark ? 1 : 0);
     };
     lit(P.ground); gl.uniform1i(P.ground.loc.names, 1); gl.uniform3fv(P.ground.loc.fog, fog);
     gl.uniform4f(P.ground.loc.slab, SLAB.z0, SLAB.z1, SLAB.x0, SLAB.x1);

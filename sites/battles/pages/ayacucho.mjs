@@ -77,6 +77,7 @@ page({
 </ul>
 <h2>About the art</h2>
 <p>The carving is our own design in the manner of <em>piedra de Huamanga</em>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield. Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.</p>
+<p>The ground is painted the way the figures are: green for the pampa, ochre for the bare slopes, blue in the two ravines, and a carmine and gold border round the block. The mountain is left closer to bare stone. In the dark theme the block is lit as if by a lamp.</p>
 <p>So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied. The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.</p>
 <p>The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.</p>
 <h2>Sources</h2>
