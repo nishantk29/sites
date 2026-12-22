@@ -839,7 +839,18 @@
      ]
     },
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Barlow and Barlow Semi Condensed (typefaces for the text and the headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/jpt/barlow",
+     "files": [
+      "public/fonts/barlow-400.woff2",
+      "public/fonts/barlow-700.woff2",
+      "public/fonts/barlow-semi-condensed-700.woff2",
+      "public/fonts/barlow-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface bundled with the nk design system; the site's own pages no longer use it)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -983,7 +994,25 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Young Serif (typeface for the headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/noirblancrouge/YoungSerif",
+     "files": [
+      "public/fonts/young-serif-400.woff2",
+      "public/fonts/young-serif-OFL.txt"
+     ]
+    },
+    {
+     "name": "Familjen Grotesk (typeface for the text)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+     "files": [
+      "public/fonts/familjen-grotesk-var.woff2",
+      "public/fonts/familjen-grotesk-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [

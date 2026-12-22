@@ -19,6 +19,6 @@ Read this before a change, then open only the files listed for the feature.
 | Fact line (read at build time from each site's data in this repo; falls back to `fact` in `data/sites.json`) | `FACTS` in `scripts/build.mjs` | `test/build.test.js` |
 | Pick one for me | `public/pick.js` | `test/e2e/layout.spec.js` |
 | 404 (same hero and cards, so every site is one tap away) | `scripts/build.mjs` → `public/404.html` | `test/build.test.js` |
-| Look and fonts (the hub sets its own neutral ground and ink in `site.css`; type and controls come from the design system) | `public/site.css`, `public/ds/` (pinned design-system copy, don't edit) | n/a |
+| Look and fonts (the hub sets its own neutral ground, ink and typefaces in `site.css`: Young Serif headings, Familjen Grotesk text; the type scale and controls come from the design system) | `public/site.css`, `public/fonts/`, `public/ds/` (pinned design-system copy, don't edit) | `test/build.test.js` |
 | robots, favicon | `public/robots.txt`, `public/favicon.svg` | n/a |
 | Security headers (strict CSP) | `src/worker.js` | n/a |

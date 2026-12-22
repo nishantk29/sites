@@ -117,7 +117,7 @@ export function initTrainLayer(opts) {
     const ink = css('--ink'), paper = css('--surface'), accent = css('--accent');
     const mapBearing = map.getBearing();
     S.pts = [];
-    g.font = `700 ${r + 2}px Geist, system-ui, sans-serif`;
+    g.font = `700 ${r + 2}px Barlow, system-ui, sans-serif`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     let selPt = null;
     for (const t of S.data.trains) {
