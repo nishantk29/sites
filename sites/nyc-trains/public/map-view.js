@@ -204,10 +204,10 @@ export function initMapView(ctx) {
     m.on('click', (e) => {
       const t = S.trains?.hit(e.point);
       if (t) { pickTrain(t[0]); reveal(); return; }
-      if (S.bikes?.on() && m.getLayer('bike-docks')) {
-        const b = m.queryRenderedFeatures([[e.point.x - 14, e.point.y - 14], [e.point.x + 14, e.point.y + 14]], { layers: ['bike-docks'] });
-        const near = nearestPx(b.map((f) => ({ id: f.properties.id, ...m.project(f.geometry.coordinates) })), e.point.x, e.point.y, 18);
-        if (near) { pickDock(near.id); reveal(); return; }
+      // Looked up in the dock data, not in what is painted, so a dock can be tapped while the map is still drawing.
+      if (S.bikes?.on() && m.getZoom() >= 12) {
+        const d = S.bikes.nearest({ lat: e.lngLat.lat, lon: e.lngLat.lng }, 1).map(({ id }) => S.bikes.dock(id))[0];
+        if (d && nearestPx([{ id: d.id, ...m.project([d.lon, d.lat]) }], e.point.x, e.point.y, 18)) { pickDock(d.id); reveal(); return; }
       }
       const r = 22; // a finger is wider than a dot
       const hits = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: dotLayers() });

@@ -86,11 +86,10 @@ test('with Bikes on, Near me opens the nearest dock that has a bike, and search 
   await expect(page.locator('[data-find-dock]')).toHaveText(/Sample Dock & E 17 St/);
 });
 
-test('the dock card sits in the details panel: whole, never over the map, ringed on the map', async ({ page }) => {
-  for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]) {
+for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800], [1920, 1080]]) {
+  test(`the dock card sits in the details panel at ${width}: whole, never over the map, ringed on the map`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/#map');
-    await page.reload();
     await ready(page);
     await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9893, 40.7350], zoom: 16 }));
     if ((await page.getByTestId('map-bikes').getAttribute('aria-pressed')) !== 'true') await page.getByTestId('map-bikes').click();
@@ -113,5 +112,5 @@ test('the dock card sits in the details panel: whole, never over the map, ringed
     await card.getByRole('button', { name: 'Close dock details' }).click();
     await expect(card).toHaveCount(0);
     await expect(page.getByText('Tap a station on the map')).toBeVisible();
-  }
-});
+  });
+}
