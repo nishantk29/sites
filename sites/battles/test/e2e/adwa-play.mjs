@@ -79,7 +79,9 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   await page.waitForTimeout(400);
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');
-  await page.waitForTimeout(1500);
+  // On a phone the checkbox is below the picture, and the picture only redraws while it is on screen.
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(800);
   assert.equal(await page.locator('.tag:visible').count(), 0, 'names hide');
   await page.check('#names');
 
@@ -108,6 +110,7 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
     // Two fingers moving apart come closer; this is how a phone zooms.
     await page.click('#farther');
     const wide = await cam();
+    await page.evaluate(() => scrollTo(0, 0));
     const touch = await page.context().newCDPSession(page);
     const fingers = (gap) => [{ x: cx - gap, y: cy, id: 1 }, { x: cx + gap, y: cy, id: 2 }];
     await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(30) });

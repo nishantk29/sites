@@ -33,7 +33,7 @@ void main(){
     vec3 g=mix(vec3(.25,.55,.31), vec3(.36,.64,.36), mod(band,2.));
     g*=0.94+0.1*noise(q*vec2(1.6,.5))+(dot(normalize(vN),normalize(vec3(-.5,.7,.5)))>.62?.05:-.04);
     float edge=min(f,1.-f)*3.1;
-    c=mix(INK,g,smoothstep(.7,1.7,edge/w));
+    c=mix(vec3(.1,.27,.16),g,smoothstep(.4,1.2,edge/w));
   }
   c=mix(c,INK,(1.-smoothstep(1.4,2.6,abs(h-1.1)/w))*step(.5,h));
   // The stream.
@@ -53,7 +53,7 @@ void main(){
   }
   // Cloth weave, then the hour: blue before dawn, warm towards evening.
   c*=0.965+0.035*sin(q.x*9.)*sin(q.y*9.);
-  c=mix(c,c*vec3(.56,.66,.92),night*.7); c=mix(c,c*vec3(1.,.84,.68),dusk*.55);
+  c=mix(c,c*vec3(.66,.74,.95),night*.6); c=mix(c,c*vec3(1.,.84,.68),dusk*.55);
   o=vec4(c,1.);
 }`;
 
@@ -85,7 +85,7 @@ void main(){
   vec4 t=texture(sheet,vUV);
   if(t.a<.02) discard;
   vec3 c=mix(t.rgb, vec3(.72,.57,.3)*t.a, vFade);
-  c=mix(c,c*vec3(.56,.66,.92),night*.7); c=mix(c,c*vec3(1.,.84,.68),dusk*.55);
+  c=mix(c,c*vec3(.66,.74,.95),night*.6); c=mix(c,c*vec3(1.,.84,.68),dusk*.55);
   o=vec4(c,t.a)*vAlpha;
 }`;
 
