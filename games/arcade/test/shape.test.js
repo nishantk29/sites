@@ -38,7 +38,7 @@ test('deploy is blocked until the tests pass', () => {
 });
 
 test('every registered game has a module with meta and create, and the service worker will precache it', () => {
-  assert.equal(ids.length, 5);
+  assert.equal(ids.length, 9);
   const sw = read('public/sw.js');
   for (const id of ids) assert.ok(sw.includes(`'/js/games/${id}.js'`), `${id} is not in the service worker's precache list`);
   for (const id of ids) { assert.ok(existsSync(`public/js/games/${id}.js`), id); assert.match(read(`public/js/games/${id}.js`), /export function create/); }

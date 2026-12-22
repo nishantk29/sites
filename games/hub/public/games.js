@@ -226,9 +226,9 @@ window.GAMES = [
     name: "Hearts",
     href: "https://hearts.hatethespurs.com",
     players: "1-4 players", min: 1, max: 4,
-    situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
+    situations: ["living-room", "road-trip"], styles: ["one-phone", "own-phones", "no-setup"],
     tag: "Dodge the hearts. Dump the Queen of Spades.",
-    about: "Four-player Hearts. Play three computers, or pass one phone. Standard rules, original look.",
+    about: "Four-player Hearts. Play three computers, pass one phone, or play on everyone's own phone. Standard rules, original look.",
     color: "#FFBE98", ink: "#1B1A17",
     mark: '<path d="M24 40C8 28 8 14 17 11c5-1.5 7 1.5 7 4 0-2.5 2-5.500 7-4 9 3 9 17-7 29z"/>'
   },

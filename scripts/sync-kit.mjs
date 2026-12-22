@@ -1,5 +1,6 @@
 // Copies the shared game kit into every game that links /family.css, and the shared rooms (packages/rooms) into
-// every game that has a public/rooms/ folder (a game opts in by creating it, or with `--rooms <game folder>`).
+// every game that has a public/rooms/ folder (a game opts in by creating it, or with `--rooms <game folder>`; a turn-based
+// game with computers uses `--seats <game folder>`, which adds the seat layer).
 // `node scripts/sync-kit.mjs`          write the copies
 // `node scripts/sync-kit.mjs --check`  exit 1 if any copy has drifted
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -16,6 +17,10 @@ const kit = join(root, 'packages/game-kit');
 const rooms = join(root, 'packages/rooms');
 export const ROOM_FILES = ['public/rooms/core.js', 'public/rooms/net.js', 'public/rooms/client.js', 'public/rooms/lobby.js', 'public/rooms/views.js',
   'public/rooms/device.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'src/rooms/worker.js'];
+// Turn-based games with computers in the empty seats (packages/rooms, "Seats") also get these. Opt-in per game, so the other
+// room games' files and offline lists do not change: a game that has public/rooms/seats.js gets them kept in step
+// (`--seats <game folder>` creates it).
+export const SEAT_FILES = ['public/rooms/seats.js', 'public/rooms/seats-ui.js', 'public/rooms/seats.css', 'src/rooms/seats-worker.js'];
 // Games with their own room and Durable Object (no packages/rooms core) that draw the shared host, join and lobby screens:
 // they get only the views and what the views need, never core.js, worker.js or the client.
 export const VIEW_FILES = ['public/rooms/views.js', 'public/rooms/qr.js', 'public/rooms/rooms.css', 'public/rooms/device.js'];
@@ -51,6 +56,7 @@ export function plan(pub) {
   const game = dirname(pub);
   if (roomKitOf(game) === 'views' || VIEWS_ONLY.includes(game.split('/').at(-1))) for (const f of ROOM_VIEW_FILES) out.push([join(rooms, f), join(game, f)]);
   else if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
+  if (existsSync(join(pub, 'rooms/seats.js'))) for (const f of SEAT_FILES) out.push([join(rooms, f), join(game, f)]);
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
     // The home emblem drawings (packages/game-kit/emblem.js) are opt-in, so no other game's offline file list changes.
@@ -204,6 +210,12 @@ export async function run({ write }) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const opt = process.argv.indexOf('--rooms');
   if (opt > 0 && process.argv[opt + 1]) mkdirSync(join(root, process.argv[opt + 1], 'public/rooms'), { recursive: true });
+  const seats = process.argv.indexOf('--seats');
+  if (seats > 0 && process.argv[seats + 1]) {
+    const dir = join(root, process.argv[seats + 1], 'public/rooms');
+    mkdirSync(dir, { recursive: true });
+    if (!existsSync(join(dir, 'seats.js'))) writeFileSync(join(dir, 'seats.js'), '');
+  }
   const drift = await run({ write: !check });
   if (check && drift.length) {
     console.error('Game kit copies are out of date. Run `npm run sync-kit`:\n' + drift.map((f) => '  ' + f).join('\n'));

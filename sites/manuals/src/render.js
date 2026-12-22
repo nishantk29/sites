@@ -146,7 +146,7 @@ export function fileNameFor(entry, doc) {
 }
 
 // Where a file comes from, said on every row.
-export const sourceLabel = (entry) => (entry.docs.some((d) => d.source === 'archive') ? 'Internet Archive scan' : "Maker's own");
+export const sourceLabel = (entry) => (entry.docs.some((d) => d.source === 'internet-archive') ? 'Internet Archive scan' : "Maker's own");
 
 // One model as a row. The whole row opens the model's page, where the files are.
 function modelRow(entry) {
