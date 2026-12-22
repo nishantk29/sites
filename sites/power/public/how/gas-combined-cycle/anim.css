@@ -6,14 +6,14 @@
 .cc-meter{display:grid;gap:var(--s2);max-width:var(--measure)}
 .cc-meter__row{display:grid;gap:var(--s1)}
 .cc-meter__name{font-size:var(--fs-sub);font-weight:var(--w-heavy)}
-.cc-meter__bar{height:var(--s6);background:var(--bg-alt);border:var(--line) solid var(--ink);border-radius:var(--r-control);overflow:hidden}
-.cc-meter__fill{display:block;height:100%;background:var(--ink);border-right:var(--line) solid var(--ink)}
+.cc-meter__bar{height:var(--s6);background:var(--bg-alt);border:var(--line) solid var(--rule);border-radius:var(--r-control);overflow:hidden}
+.cc-meter__fill{display:block;height:100%;background:var(--ink);border-right:var(--line) solid var(--rule)}
 .cc-meter__k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
 .cc-meter__k strong{color:var(--ink);font-size:var(--fs-body)}
 
 /* key numbers: a list of rows, value on the left, what it is and where it came from on the right */
-.cc-kn{list-style:none;margin:0;padding:0;display:grid;border-top:var(--line) solid var(--ink)}
-.cc-kn__row{display:grid;gap:var(--s2) var(--s5);padding:var(--s4) 0;border-bottom:var(--line) solid var(--ink)}
+.cc-kn{list-style:none;margin:0;padding:0;display:grid;border-top:var(--line) solid var(--rule)}
+.cc-kn__row{display:grid;gap:var(--s2) var(--s5);padding:var(--s4) 0;border-bottom:var(--line) solid var(--rule)}
 .cc-kn__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy);font-variant-numeric:tabular-nums}
 .cc-kn__u{font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
 .cc-kn__l{font-weight:var(--w-heavy)}

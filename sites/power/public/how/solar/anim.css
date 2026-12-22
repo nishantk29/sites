@@ -4,14 +4,14 @@
 
 .sol{--sol-sun:var(--c-variable);--sol-panel:var(--c-capital)}
 .sol-day .nk-btn:focus-visible,.sol-day input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.sol-svg{display:block;width:100%;height:auto;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-svg{display:block;width:100%;height:auto;background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
 .sol-svg text{font-family:var(--font)}
 .sol-day .sol-svg text{fill:var(--ink)}
 .sol-day .sol-svg .sun{fill:var(--sol-sun)}
 .sol-day .sol-svg .ink{stroke:var(--ink);stroke-width:3}
 
 /* the day curve */
-.sol-day{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-day{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
 .sol-day .sol-svg .axis{stroke:var(--ink);stroke-width:3;fill:none}
 .sol-day .sol-svg .grid{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 6}
 .sol-day .sol-svg .clear{fill:none;stroke:var(--ink-3);stroke-width:3;stroke-dasharray:8 8}
@@ -31,9 +31,9 @@
 
 /* key numbers */
 /* one panel with a row per number (not a grid of equal cards) */
-.sol-nums{display:grid;margin:0;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.sol-nums{display:grid;margin:0;background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
 .sol-num{display:grid;align-content:start;gap:var(--s2);padding:var(--card-pad)}
-.sol-num+.sol-num{border-top:var(--line) solid var(--ink)}
+.sol-num+.sol-num{border-top:var(--line) solid var(--rule)}
 @media (min-width:740px){
   .sol-num{grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);column-gap:var(--s6);align-items:start}
   .sol-num dt{grid-column:1}
@@ -45,5 +45,5 @@
 .sol-num__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
 .sol-num__d{font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
 .sol-num__d a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.sol-bar{display:block;height:16px;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
-.sol-bar__fill{display:block;height:100%;width:24%;background:var(--sol-sun);border-right:var(--line) solid var(--ink)}
+.sol-bar{display:block;height:16px;border:var(--line) solid var(--rule);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
+.sol-bar__fill{display:block;height:100%;width:24%;background:var(--sol-sun);border-right:var(--line) solid var(--rule)}

@@ -29,7 +29,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <meta name="description" content="How each kind of power plant makes electricity, step by step.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="#ffffff">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -52,23 +52,23 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <section class="block" aria-labelledby="how-gas">
   <h2 id="how-gas">Gas</h2>
   <ul class="cards cards--how">
-    <li><a class="card card--how" href="/how/gas-simple-cycle/" data-slug="gas-simple-cycle"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-simple-cycle-dark.webp"><img class="card__pic" src="/plates/gas-simple-cycle-light.webp" alt="" width="1120" height="544" loading="lazy"></picture><h3 class="card__name">Simple-cycle gas turbine</h3><span class="card__desc">Burns gas to spin a turbine directly. Quick to start, so it runs mostly at the busiest hours.</span></a></li>
-    <li><a class="card card--how" href="/how/gas-combined-cycle/" data-slug="gas-combined-cycle"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img class="card__pic" src="/plates/gas-combined-cycle-light.webp" alt="" width="941" height="513" loading="lazy"></picture><h3 class="card__name">Combined-cycle gas plant</h3><span class="card__desc">Uses the hot exhaust of a gas turbine to raise steam for a second turbine, so the same fuel makes more power.</span></a></li>
+    <li><a class="card card--how" href="/how/gas-simple-cycle/" data-slug="gas-simple-cycle" data-tint="ct"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-simple-cycle-dark.webp"><img class="card__pic" src="/plates/gas-simple-cycle-light.webp" alt="" width="1120" height="544" loading="lazy"></picture><h3 class="card__name">Simple-cycle gas turbine</h3><span class="card__desc">Burns gas to spin a turbine directly. Quick to start, so it runs mostly at the busiest hours.</span></a></li>
+    <li><a class="card card--how" href="/how/gas-combined-cycle/" data-slug="gas-combined-cycle" data-tint="ccgt"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img class="card__pic" src="/plates/gas-combined-cycle-light.webp" alt="" width="941" height="513" loading="lazy"></picture><h3 class="card__name">Combined-cycle gas plant</h3><span class="card__desc">Uses the hot exhaust of a gas turbine to raise steam for a second turbine, so the same fuel makes more power.</span></a></li>
   </ul>
 </section>
 <section class="block" aria-labelledby="how-ren">
   <h2 id="how-ren">Renewables</h2>
   <ul class="cards cards--how">
-    <li><a class="card card--how" href="/how/solar/" data-slug="solar"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img class="card__pic" src="/plates/solar-light.webp" alt="" width="1115" height="667" loading="lazy"></picture><h3 class="card__name">Solar</h3><span class="card__desc">Sunlight frees electrons in silicon cells; an inverter turns their direct current into grid power.</span></a></li>
-    <li><a class="card card--how" href="/how/wind/" data-slug="wind"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img class="card__pic" src="/plates/wind-light.webp" alt="" width="779" height="537" loading="lazy"></picture><h3 class="card__name">Wind</h3><span class="card__desc">Moving air turns the blades, and the rotor spins a generator at the top of the tower.</span></a></li>
+    <li><a class="card card--how" href="/how/solar/" data-slug="solar" data-tint="solar"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img class="card__pic" src="/plates/solar-light.webp" alt="" width="1115" height="667" loading="lazy"></picture><h3 class="card__name">Solar</h3><span class="card__desc">Sunlight frees electrons in silicon cells; an inverter turns their direct current into grid power.</span></a></li>
+    <li><a class="card card--how" href="/how/wind/" data-slug="wind" data-tint="wind"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img class="card__pic" src="/plates/wind-light.webp" alt="" width="779" height="537" loading="lazy"></picture><h3 class="card__name">Wind</h3><span class="card__desc">Moving air turns the blades, and the rotor spins a generator at the top of the tower.</span></a></li>
   </ul>
 </section>
 <section class="block" aria-labelledby="how-firm">
   <h2 id="how-firm">Storage and firm power</h2>
   <ul class="cards cards--how">
-    <li><a class="card card--how" href="/how/battery/" data-slug="battery"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/battery-dark.webp"><img class="card__pic" src="/plates/battery-light.webp" alt="" width="1120" height="399" loading="lazy"></picture><h3 class="card__name">Battery storage</h3><span class="card__desc">Charges from the grid when power is plentiful and sends it back when it is needed, over a few hours.</span></a></li>
-    <li><a class="card card--how" href="/how/nuclear/" data-slug="nuclear"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img class="card__pic" src="/plates/nuclear-light.webp" alt="" width="735" height="381" loading="lazy"></picture><h3 class="card__name">Nuclear</h3><span class="card__desc">Splitting uranium atoms heats water into steam that spins a turbine, day and night.</span></a></li>
-    <li><a class="card card--how" href="/how/hydro/" data-slug="hydro"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/hydro-dark.webp"><img class="card__pic" src="/plates/hydro-light.webp" alt="" width="1120" height="361" loading="lazy"></picture><h3 class="card__name">Hydro</h3><span class="card__desc">Water from a reservoir falls through a turbine; the operator chooses when to let it run.</span></a></li>
+    <li><a class="card card--how" href="/how/battery/" data-slug="battery" data-tint="bess"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/battery-dark.webp"><img class="card__pic" src="/plates/battery-light.webp" alt="" width="1120" height="399" loading="lazy"></picture><h3 class="card__name">Battery storage</h3><span class="card__desc">Charges from the grid when power is plentiful and sends it back when it is needed, over a few hours.</span></a></li>
+    <li><a class="card card--how" href="/how/nuclear/" data-slug="nuclear" data-tint="nuclear"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img class="card__pic" src="/plates/nuclear-light.webp" alt="" width="735" height="381" loading="lazy"></picture><h3 class="card__name">Nuclear</h3><span class="card__desc">Splitting uranium atoms heats water into steam that spins a turbine, day and night.</span></a></li>
+    <li><a class="card card--how" href="/how/hydro/" data-slug="hydro" data-tint="hydro"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/hydro-dark.webp"><img class="card__pic" src="/plates/hydro-light.webp" alt="" width="1120" height="361" loading="lazy"></picture><h3 class="card__name">Hydro</h3><span class="card__desc">Water from a reservoir falls through a turbine; the operator chooses when to let it run.</span></a></li>
   </ul>
 </section>
 <section class="block how-sources" aria-labelledby="how-src">

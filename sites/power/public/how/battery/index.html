@@ -28,7 +28,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <title>How a grid battery works - Power</title>
 <meta name="description" content="A grid battery site in 3D through one day: charging at midday, holding, discharging at the evening peak, and the round trip, with key numbers.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="#ffffff">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -48,7 +48,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"theme":false} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span class="nk-family-link__label">All sites</span></a><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg></a></div></header><!-- /nk-header -->
-<main id="main" class="gtp">
+<main id="main" class="gtp" data-tint="bess">
 <div class="gt" id="gt">
     <figure class="gt-stage">
       <div class="gt-view">
@@ -139,7 +139,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 </dl>
 <p class="how__note">The price curve shows the usual shape of a day, not real prices. The 100 MWh in and 82 out are a scale for the efficiency above. The cost figures are the same ones the <a href="/cost/">calculator</a> uses, from <a href="/data/inputs.json">/data/inputs.json</a>.</p>
 </section>
-<a class="next" href="/how/nuclear/"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img src="/plates/nuclear-light.webp" alt="" width="735" height="381" loading="lazy"></picture><span class="next__k">Next</span><span class="next__t">Nuclear</span></a>
+<a class="next" data-tint="nuclear" href="/how/nuclear/"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img src="/plates/nuclear-light.webp" alt="" width="735" height="381" loading="lazy"></picture><span class="next__k">Next</span><span class="next__t">Nuclear</span></a>
 <p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </div>
 </div>

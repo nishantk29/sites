@@ -5,8 +5,8 @@
 .wnd{--wnd-air:var(--c-capital)}
 .wnd-curve input:focus-visible,.wnd-curve .nk-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* the power curve */
-.wnd-curve{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
-.wnd-chart{display:block;width:100%;height:auto;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface)}
+.wnd-curve{margin:0;display:grid;gap:var(--s4);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
+.wnd-chart{display:block;width:100%;height:auto;border:var(--line) solid var(--rule);border-radius:var(--r-control);background:var(--surface)}
 .wnd-chart text{font-family:var(--font);fill:var(--ink)}
 .wnd-chart .axis{stroke:var(--ink);stroke-width:3;fill:none}
 .wnd-chart .grid{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:4 6}
@@ -25,9 +25,9 @@
 
 /* key numbers */
 /* one panel with a row per number (not a grid of equal cards) */
-.wnd-nums{display:grid;margin:0;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.wnd-nums{display:grid;margin:0;background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
 .wnd-num{display:grid;align-content:start;gap:var(--s2);padding:var(--card-pad)}
-.wnd-num+.wnd-num{border-top:var(--line) solid var(--ink)}
+.wnd-num+.wnd-num{border-top:var(--line) solid var(--rule)}
 @media (min-width:740px){
   .wnd-num{grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);column-gap:var(--s6);align-items:start}
   .wnd-num dt{grid-column:1}
@@ -39,5 +39,7 @@
 .wnd-num__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
 .wnd-num__d{font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
 .wnd-num__d a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.wnd-bar{display:block;height:16px;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
-.wnd-bar__fill{display:block;height:100%;width:44%;background:var(--wnd-air);border-left:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink)}
+.wnd-bar{display:block;height:16px;border:var(--line) solid var(--rule);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
+.wnd-bar__fill{display:block;height:100%;width:44%;background:var(--wnd-air);border-left:var(--line) solid var(--rule);border-right:var(--line) solid var(--rule)}
+/* the browser's own side margin pushed the slider past the edge */
+.wnd-curve__range input{margin-inline:0}

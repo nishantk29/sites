@@ -3,8 +3,8 @@
 .nu-crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:var(--tap)}
 .how__nums{display:grid;gap:var(--s4)}
 .how__nums h2{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
-.nums{margin:0;display:grid;background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
-.nums__row{display:grid;gap:var(--s1) var(--s5);padding:var(--s4);border-top:var(--line) solid var(--ink)}
+.nums{margin:0;display:grid;background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
+.nums__row{display:grid;gap:var(--s1) var(--s5);padding:var(--s4);border-top:var(--line) solid var(--rule)}
 .nums__row:first-child{border-top:0}
 .nums dt{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy);font-variant-numeric:tabular-nums}
 .nums dt small{font-size:var(--fs-body);font-weight:var(--w-heavy)}
@@ -18,7 +18,7 @@
 }
 
 /* one day of prices */
-.price{margin:0;display:grid;gap:var(--s4);padding:var(--s4);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
+.price{margin:0;display:grid;gap:var(--s4);padding:var(--s4);background:var(--surface);border:var(--line) solid var(--rule);border-radius:var(--r-control)}
 .price__svg{display:block;width:100%;height:auto}
 .price__svg text{font-family:var(--font);font-size:var(--fs-title2);font-weight:var(--w-heavy);fill:var(--ink)}
 .ch-axis{stroke:var(--ink);stroke-width:3;fill:none}

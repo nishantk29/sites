@@ -9,7 +9,6 @@ import {
   WebGLRenderTarget, WebGLRenderer, Group } from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { makeDust, makePlume, makeSky } from './air.js';
@@ -17,7 +16,7 @@ import { makeDust, makePlume, makeSky } from './air.js';
 const accent = new Color(0xffa63d), hotMetal = new Color(0xff4a12);
 const STAGE = {
   dark: { ground: 0x0b0e14, top: 0x020305, haze: 0x10151f, glow: 0x0a1424, floor: 0x08090b, dot: 0x4a5c7a },
-  light: { ground: 0xeeebe3, top: 0xdcd7ca, haze: 0xf4f1ea, glow: 0x000000, floor: 0xe7e3d9, dot: 0xb0aa9a },
+  light: { ground: 0xeef1f5, top: 0xdfe4ec, haze: 0xf7f9fb, glow: 0x000000, floor: 0xe9edf2, dot: 0xa9b1bf },
 };
 // Real surfaces are never perfectly even. This gives each one slow, soft changes in sheen and shade, fixed to the part
 // (so they turn with the rotor), which keeps wide flat faces from looking like plastic.
@@ -79,7 +78,7 @@ function start(m) {
   const lit0 = m.light || {};
   const small = window.matchMedia('(max-width: 759px)').matches;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: !!plate, powerPreference: 'high-performance' });
-  if (plate) renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(0x000000, 0);
   let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
   renderer.setPixelRatio(ratio);
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -93,7 +92,7 @@ function start(m) {
   scene.add(sky.mesh);
   scene.fog = new Fog(STAGE.dark.haze, 60, 220);
   const pmrem = new PMREMGenerator(renderer);
-  const rooms = { dark: pmrem.fromScene(studio(0x05070a), 0.03).texture, light: pmrem.fromScene(studio(0x8f8d88), 0.03).texture };
+  const rooms = { dark: pmrem.fromScene(studio(0x05070a), 0.03).texture, light: pmrem.fromScene(studio(0x8b8e93), 0.03).texture };
   scene.environment = rooms.dark;
 
   const camera = new PerspectiveCamera(30, 1, 0.5, 900);
@@ -193,8 +192,6 @@ function start(m) {
   const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: small ? 2 : 4 }));
   composer.setPixelRatio(ratio);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new Vector2(256, 256), 0.34, 0.55, 0.97);
-  composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const finish = new ShaderPass({
     uniforms: { tDiffuse: { value: null }, vignette: { value: 0.3 }, grain: { value: 0.03 }, shade: { value: 0 }, paper: { value: new Color() }, cut: { value: plate ? 1 : 0 } },
@@ -204,6 +201,8 @@ function start(m) {
       varying vec2 vUv;
       void main() {
         vec4 c = texture2D(tDiffuse, vUv);
+        // the machine is drawn on nothing, then laid over the page's colour (a still keeps it clear instead)
+        c.rgb += paper * (1.0 - clamp(c.a, 0.0, 1.0)) * (1.0 - cut);
         // where the story lies over the picture, the picture sinks into the stage so the words stay easy to read
         c.rgb = mix(c.rgb, paper, 0.9 * (1.0 - smoothstep(shade * 0.78, shade * 1.25, vUv.x)) * step(0.001, shade));
         float edge = smoothstep(0.35, 0.95, length((vUv - 0.5) * vec2(1.25, 1.5)));
@@ -225,12 +224,15 @@ function start(m) {
     const t = document.documentElement.getAttribute('data-theme');
     dark = t ? t === 'dark' : darkQ.matches;
     const c = dark ? STAGE.dark : STAGE.light;
-    ground.set(c.ground);
-    finish.uniforms.paper.value.set(c.ground).convertLinearToSRGB();
-    sky.material.uniforms.top.value.set(c.top); sky.material.uniforms.haze.value.set(c.haze); sky.material.uniforms.glow.value.set(c.glow);
-    scene.fog.color.set(c.haze);
-    floor.material.color.set(c.floor);
-    dotMat.color.set(c.dot);
+    // the page gives each machine its colour; the picture is laid over exactly that colour, so the two never differ
+    const tint = getComputedStyle(root).getPropertyValue('--tint').trim() || c.ground;
+    ground.set(tint);
+    finish.uniforms.paper.value.set(tint).convertLinearToSRGB();
+    scene.fog.color.set(tint);
+    // no sky, floor or dots: only the shadow the machine casts on the colour
+    sky.mesh.visible = dotGrid.visible = false;
+    if (!floor.material.isShadowMaterial) floor.material = new ShadowMaterial();
+    floor.material.opacity = dark ? 0.5 : 0.16;
     scene.environment = dark ? rooms.dark : rooms.light;
     scene.environmentIntensity = dark ? 0.85 : 0.9;
     hemi.intensity = dark ? 0.32 : 1.25;
@@ -238,9 +240,8 @@ function start(m) {
     rim.intensity = dark ? 1.5 : 0.6;
     exposure = dark ? 1.05 : 1;
     burnGain = dark ? 1 : 0.55;
-    bloom.enabled = dark && !lean.bloom;
-    finish.uniforms.vignette.value = dark ? 0.42 : 0.07;
-    finish.uniforms.grain.value = dark ? 0.035 : 0.012;
+    finish.uniforms.vignette.value = 0;
+    finish.uniforms.grain.value = 0;
     for (const f of flows) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; f.heads.glow(dark); }
     dust.glow(dark);
     if (plume) plume.glow(dark);
@@ -340,8 +341,8 @@ function start(m) {
     window.scrollTo({ top, behavior: reducedQ.matches ? 'auto' : 'smooth' });
   }
 
-  // If the frames come slowly, draw less: fewer pixels first, then no glow, then fewer streaks and no dust.
-  const lean = { bloom: false, air: false };
+  // If the frames come slowly, draw less: fewer pixels first, then fewer streaks and no dust.
+  const lean = { air: false };
   let slowT = 0, slowN = 0;
   function pace(sec) {
     if (steady || sec > 0.25) return;
@@ -350,7 +351,6 @@ function start(m) {
     const avg = slowT / slowN; slowT = 0; slowN = 0;
     if (avg < 0.034) return;
     if (ratio > 1) { ratio = Math.max(1, ratio - 0.3); renderer.setPixelRatio(ratio); composer.setPixelRatio(ratio); }
-    else if (!lean.bloom) { lean.bloom = true; bloom.enabled = false; }
     else if (!lean.air) { lean.air = true; dust.mesh.visible = false; for (const f of flows) { const half = Math.floor(f.heads.n / 2); f.mesh.geometry.setDrawRange(0, half * 2); f.heads.mesh.geometry.setDrawRange(0, half); } }
   }
 
@@ -469,9 +469,8 @@ function start(m) {
 
     if (plate) {
       // nothing behind or around the machine: no sky, floor, dots, fog, glow or moving air, only the shadow it casts
-      sky.mesh.visible = dotGrid.visible = dust.mesh.visible = false; bloom.enabled = false; scene.fog.near = 1e5; scene.fog.far = 2e5;
-      finish.uniforms.vignette.value = finish.uniforms.grain.value = finish.uniforms.shade.value = 0;
-      if (!floor.material.isShadowMaterial) floor.material = new ShadowMaterial({ opacity: dark ? 0.5 : 0.16 });
+      dust.mesh.visible = false; scene.fog.near = 1e5; scene.fog.far = 2e5;
+      finish.uniforms.shade.value = 0;
       for (const f of flows) f.mesh.visible = f.heads.mesh.visible = false;
       if (plume) plume.mesh.visible = false;
       if (sunDisc) sunDisc.visible = false;

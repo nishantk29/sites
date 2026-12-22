@@ -28,7 +28,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <title>Calculator - Power</title>
 <meta name="description" content="Change the build cost, gas price or cost of capital and see the price a new power plant needs to break even in eight US power markets.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="#ffffff">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -50,7 +50,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <div class="dash__head"><h1 class="dash__title">Breakeven calculator</h1>
 <p class="dash__lede">Pick a plant, then change any number. The price updates as you type.</p></div>
 <noscript><p class="note">This page needs JavaScript to calculate. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
-<section class="calc" aria-labelledby="inputs-title">
+<section class="calc" data-tint="ccgt" aria-labelledby="inputs-title">
   <h2 class="visually-hidden" id="inputs-title">Inputs and result</h2>
   <fieldset class="picker" id="picker"></fieldset>
   <div class="shown"><div class="shown__pic" id="plate"></div>

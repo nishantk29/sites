@@ -1,7 +1,6 @@
 /* The 3D machine pages: the machine stays in view while the story scrolls past it. Shared by every machine page. */
-.gtp{--stage:#eeebe3;--stage-line:#d6d3c9;--top:57px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gtp{--stage:#0b0e14;--stage-line:#262c37}}
-:root[data-theme="dark"] .gtp{--stage:#0b0e14;--stage-line:#262c37}
+.gtp{--stage:var(--tint);--stage-line:transparent;--top:57px;background:var(--tint)}
+.gtp .note,.gtp .how__note,.gtp .gt-step p{color:var(--ink-2)}
 .gt{display:grid;min-width:0}
 .gt-stage{margin:0;min-width:0;position:sticky;top:var(--top);z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;height:56svh;background:var(--stage);border-bottom:1px solid var(--stage-line)}
 .gt-view{position:relative;min-height:0;overflow:hidden}

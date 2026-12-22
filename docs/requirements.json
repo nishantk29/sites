@@ -1224,6 +1224,15 @@
       "check": "sites/power/test/how-index.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-138",
+      "rule": "Power has no paper look: each kind of plant has a full area of colour that its picture fills, with no ruled lines on off-white, and headers and footers at the same level",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

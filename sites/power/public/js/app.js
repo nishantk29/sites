@@ -42,6 +42,8 @@ function buildPicker() {
   followChoice($('picker'));
 }
 function renderPlate() {
+  // the chosen plant's colour fills the top of the page
+  document.querySelector('.calc').dataset.tint = { bess: 'bess', wind_on: 'wind', wind_off: 'wind' }[state.plant] ?? state.plant;
   const name = PLATES[state.plant][0];
   if ($('plate').dataset.name === name) return;
   $('plate').dataset.name = name;

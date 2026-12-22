@@ -127,3 +127,14 @@ test('the current step keeps the page ink on its quiet background, so it can be 
   assert.match(rule[1], /color:var\(--ink\)/, 'solar and wind set a light-on-accent colour of their own, which this must undo');
 });
 
+
+// Full areas of colour, one per kind of plant, in place of white cards and ruled lines (owner direction).
+test('every plant picture sits on a colour of its own, in light and dark', () => {
+  const tintOf = { 'gas-simple-cycle': 'ct', 'gas-combined-cycle': 'ccgt', solar: 'solar', wind: 'wind', battery: 'bess', nuclear: 'nuclear', hydro: 'hydro' };
+  for (const [slug, tint] of Object.entries(tintOf)) {
+    assert.match(html, new RegExp(`data-slug="${slug}" data-tint="${tint}"`), `${slug} card`);
+    assert.ok(read(`how/${slug}/index.html`).includes(`<main id="main" class="gtp" data-tint="${tint}">`), `${slug} page`);
+    assert.equal([...css.matchAll(new RegExp(`\\[data-tint="${tint}"\\]\\{--tint:`, 'g'))].length, 3, `${tint}: light, device dark, chosen dark`);
+  }
+  assert.equal([...read('index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'home');
+});

@@ -28,7 +28,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <title>Power</title>
 <meta name="description" content="What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="#ffffff">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
@@ -51,12 +51,12 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <h1 class="dash__title">What a new power plant has to charge</h1>
 <p class="dash__lede">What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.</p>
 <p class="dash__meta">Cheapest first. PJM runs the grid across the mid-Atlantic and part of the Midwest; ERCOT runs most of the grid in Texas.</p>
+<p class="legend"><span><i class="key key--capital"></i>Build cost</span><span><i class="key key--fixed"></i>Fixed running cost</span><span><i class="key key--variable"></i>Variable running cost</span><span><i class="key key--fuel"></i>Fuel</span></p>
 </div>
 <noscript><p class="note">The prices need JavaScript. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
 <div class="run">
-<p class="legend"><span><i class="key key--capital"></i>Build cost</span><span><i class="key key--fixed"></i>Fixed running cost</span><span><i class="key key--variable"></i>Variable running cost</span><span><i class="key key--fuel"></i>Fuel</span></p>
 <ol class="plants bars" id="bars">
-<li class="plant" data-plant="ccgt">
+<li class="plant" data-plant="ccgt" data-tint="ccgt">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img src="/plates/gas-combined-cycle-light.webp" alt="A gas turbine joined to a heat recovery boiler, a steam turbine and two generators" width="941" height="513"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Combined-cycle gas</h2>
@@ -65,7 +65,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <p class="plant__go"><a href="/how/gas-combined-cycle/">See how it works</a><a href="/cost/?plant=ccgt">Change the numbers</a></p>
 </div>
 </li>
-<li class="plant" data-plant="wind_on">
+<li class="plant" data-plant="wind_on" data-tint="wind">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img src="/plates/wind-light.webp" alt="Wind turbines and a power pylon" width="779" height="537" loading="lazy"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Wind</h2>
@@ -75,7 +75,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <p class="plant__go"><a href="/how/wind/">See how it works</a><a href="/cost/?plant=wind_on">Change the numbers</a></p>
 </div>
 </li>
-<li class="plant" data-plant="solar">
+<li class="plant" data-plant="solar" data-tint="solar">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img src="/plates/solar-light.webp" alt="Rows of solar panels, an inverter and a power pylon" width="1115" height="667" loading="lazy"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Solar</h2>
@@ -84,7 +84,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <p class="plant__go"><a href="/how/solar/">See how it works</a><a href="/cost/?plant=solar">Change the numbers</a></p>
 </div>
 </li>
-<li class="plant" data-plant="nuclear">
+<li class="plant" data-plant="nuclear" data-tint="nuclear">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img src="/plates/nuclear-light.webp" alt="A reactor building cut open, a steam turbine and a cooling tower" width="735" height="381" loading="lazy"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Nuclear</h2>
@@ -93,7 +93,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <p class="plant__go"><a href="/how/nuclear/">See how it works</a><a href="/cost/?plant=nuclear">Change the numbers</a></p>
 </div>
 </li>
-<li class="plant" data-plant="ct">
+<li class="plant" data-plant="ct" data-tint="ct">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-simple-cycle-dark.webp"><img src="/plates/gas-simple-cycle-light.webp" alt="A gas turbine cut open beside its generator, air inlet and stack" width="1120" height="544" loading="lazy"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Gas peaker</h2>
@@ -102,7 +102,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <p class="plant__go"><a href="/how/gas-simple-cycle/">See how it works</a><a href="/cost/?plant=ct">Change the numbers</a></p>
 </div>
 </li>
-<li class="plant" data-plant="bess">
+<li class="plant" data-plant="bess" data-tint="bess">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/battery-dark.webp"><img src="/plates/battery-light.webp" alt="Rows of battery containers fed by solar panels, with a city behind" width="1120" height="399" loading="lazy"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Battery storage</h2>
@@ -111,7 +111,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <p class="plant__go"><a href="/how/battery/">See how it works</a><a href="/cost/?plant=bess">Change the numbers</a></p>
 </div>
 </li>
-<li class="plant">
+<li class="plant" data-tint="hydro">
 <div class="plant__pic"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/hydro-dark.webp"><img src="/plates/hydro-light.webp" alt="A dam cut open, with water falling through a turbine" width="1120" height="361" loading="lazy"></picture></div>
 <div class="plant__words">
 <h2 class="plant__name">Hydro</h2>
@@ -136,11 +136,11 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <li>Differences inside a market. Only the build cost is specific to PJM or ERCOT; running costs and capacity factors are US figures.</li>
 </ul>
 </section>
-<nav aria-label="More on this site"><ul class="onward">
-<li><a href="/cost/"><span class="onward__t">Calculator</span><span class="onward__d">Change the build cost, gas price or cost of capital and watch the price move. Every input links to its source.</span></a></li>
-<li><a href="/how/"><span class="onward__t">Plant types</span><span class="onward__d">How each kind of plant makes electricity, step by step.</span></a></li>
-</ul></nav>
 </div>
+<nav class="more" aria-label="More on this site"><ul class="onward">
+<li data-tint="solar"><a href="/cost/"><span class="onward__t">Calculator</span><span class="onward__d">Change the build cost, gas price or cost of capital and watch the price move. Every input links to its source.</span><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img src="/plates/solar-light.webp" alt="" width="1115" height="667" loading="lazy"></picture></a></li>
+<li data-tint="wind"><a href="/how/"><span class="onward__t">Plant types</span><span class="onward__d">How each kind of plant makes electricity, step by step.</span><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img src="/plates/wind-light.webp" alt="" width="779" height="537" loading="lazy"></picture></a></li>
+</ul></nav>
 <div class="folds"><details class="fold"><summary><h2 id="sources-title">Sources</h2></summary><div id="sources"></div></details></div>
 <p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </main>
