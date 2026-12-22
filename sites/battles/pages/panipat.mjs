@@ -11,12 +11,18 @@ page({
   css: '/css/panipat.css',
   preload: '/fonts/aref-ruqaa-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
+<div class="theatre">
 <div class="title"><h1>First Panipat</h1><p>April 1526, on the plain north of Delhi. Babur, ruler of Kabul, against Ibrahim Lodi, Sultan of Delhi.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A painted manuscript page showing the battlefield from above. Two armies of small painted horsemen, foot soldiers and elephants move across it. The same events are told in words under the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A painted manuscript page showing the battlefield from above. Two armies of small painted horsemen, foot soldiers and elephants move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving painting. The battle is still told below, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
 </div>
+<section class="chapter" aria-live="polite">
+  <p class="chapter__count" id="phase">1 of 7</p>
+  <h2 id="title">A wall of carts</h2>
+  <p id="text">Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes.</p>
+</section>
 <div class="controls">
   <div class="controls__row">
     <button type="button" class="nk-btn" id="prev">Back</button>
@@ -32,11 +38,7 @@ page({
     <button type="button" class="nk-btn" id="farther">Farther</button>
   </div>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 7</p>
-  <h2 id="title">A wall of carts</h2>
-  <p id="text">Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes.</p>
-</section>
+</div>
 <div class="prose">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">100</span> soldiers. North is at the top of the page, so Babur starts above, behind his carts, and the Sultan comes up from below. A pale figure lying on its side has fallen. The fallen stay where they fell.</p>
@@ -46,7 +48,7 @@ page({
   <li><i class="k k--grey"></i> Elephants: the Sultan’s. He rides the one with the gold canopy</li>
   <li><i class="k k--fallen"></i> Pale and lying down: the dead</li>
 </ul>
-<p>Some things are drawn far fewer than they were. The 16 elephants stand for hundreds, and the dozen carts for about 700. Babur rides under the red parasol.</p>
+<p>Some things are drawn far fewer than they were. The 16 elephants stand for hundreds, and the 11 carts for about 700. Babur rides under the red parasol.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col"></th><th scope="col">Babur</th><th scope="col">Sultan Ibrahim</th></tr></thead>
@@ -69,7 +71,7 @@ page({
   <li><strong>Which side the Sultan leaned to.</strong> One English translation says the Sultan’s army first leaned towards Babur’s right, and another says his left. The picture follows the first.</li>
   <li><strong>How the Sultan’s army was drawn up.</strong> Babur mentions its centre, its right and left, and its elephants. The rest of its order here is a guess. That the elephants led is the usual reading, not his words.</li>
   <li><strong>What the guns did.</strong> Many retellings say the noise of the cannon made the elephants turn and trample their own side. Babur does not say so. He says his gunners “made good shots”, and that arrows from every side crowded the enemy together. Several historians think the horse archers decided the day, and the few slow guns added to it. How much the matchlock men fired is not recorded either.</li>
-  <li><strong>The dead.</strong> Translators differ on whether Babur’s 15,000 to 16,000 includes the five or six thousand who died around the Sultan. The picture shows a number in between.</li>
+  <li><strong>The dead.</strong> Translators differ on whether Babur’s 15,000 to 16,000 includes the five or six thousand who died around the Sultan. The picture shows a number in between. It also shows a few of Babur’s men fallen, though no count of his losses survives.</li>
 </ul>
 <h2>About the art</h2>
 <p>The painting is our own work in the manner of the Mughal court. It is <em>not</em> a picture from 1526, and no picture of the battle survives from that time. Mughal painting did not exist yet. Babur’s son Humayun brought two master painters from Persia in 1555, and it was Babur’s grandson Akbar who built the great workshop where Persian and Indian artists worked side by side.</p>

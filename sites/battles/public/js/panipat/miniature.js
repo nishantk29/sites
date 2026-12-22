@@ -4,7 +4,7 @@
 import { rng, place, poseAt, smooth } from '../engine/timeline.js';
 import { project } from '../engine/camera.js';
 import { paintSheet } from './sprites.js';
-import { paintGround, SPAN, PAGE, PICTURE } from './ground.js';
+import { paintGround, cartLine, SPAN, PAGE, PICTURE } from './ground.js';
 import { CARTS, TOWN, DITCH, SHOTS } from './battle.js';
 
 const GROUND_VS = `#version 300 es
@@ -21,7 +21,7 @@ void main(){
   // Beyond the page: a mount of dark blue paper sprinkled with gold.
   vec2 d=abs(w)-edge; float past=max(d.x,d.y);
   vec3 mount=vec3(.105,.135,.26);
-  mount=mix(mount,vec3(.79,.63,.23),step(.992,hash(floor(w*1.6)))*clamp(.9/fw,0.,1.)*.8);
+  mount=mix(mount,vec3(.79,.63,.23),step(.996,hash(floor(w*1.6)))*clamp(.9/fw,0.,1.)*.45);
   mount*=1.-.45*smoothstep(4.,0.,past);
   mount=mix(mount,vec3(.075,.095,.19),smoothstep(230.,400.,length(w)));
   o=vec4(mix(c,mount,clamp(past/fw+.5,0.,1.)),1.);
@@ -78,11 +78,7 @@ function texture(gl, source, premultiplied) {
 // Things that never move: the cart line, the town, trees, rocks and the Sultan's camp. [sprite, x, z, scale, flip]
 function scenery(rand) {
   const out = [];
-  const pitch = 5.4; // one cart and its ropes
-  for (let x = CARTS.from + pitch / 2; x < CARTS.to; x += pitch) {
-    if (!CARTS.gaps.some((g) => Math.abs(x - g) < 3.1)) out.push(['cart', x, CARTS.z, 1, 1]);
-    if (!CARTS.gaps.some((g) => Math.abs(x + pitch / 2 - g) < 2.6) && x + pitch / 2 < CARTS.to) out.push(['mantlet', x + pitch / 2, CARTS.z - 1.1, 1, 1]);
-  }
+  for (const spot of cartLine(CARTS)) out.push([spot.kind, spot.x, spot.z, spot.kind === 'cart' ? 1.5 : 1.25, 1]);
   out.push(['town', TOWN.x, TOWN.z, 1, 1]);
   for (const [dx, dz, kind] of [[-17, 3, 0], [16, 2.4, 1], [-9, 5, 2], [19, -5, 0], [-20, -8, 1], [8, 6, 0], [-3, -12, 2], [12, -14, 0], [-14, -15, 1]]) out.push([`tree${kind}`, TOWN.x + dx, TOWN.z + dz, 0.8 + rand() * 0.3, rand() < 0.5 ? 1 : -1]);
   for (let i = 0; i < 16; i++) {
@@ -158,20 +154,20 @@ export function create(canvas, army) {
     order[n] = n; n++;
   }
 
-  function look(u, fi, f, gait, clock, marching) {
+  // Which painting each figure wears, worked out once: [standing, moving]. Elephants swap between two steps.
+  const looks = army.map((u) => u.figures.map((f, fi) => {
+    const pair = (name) => [sprite[`${name}stand`], sprite[`${name}gallop`]];
     switch (u.kind) {
-      case 'archer': return fi % 11 === 5 ? sprite[`archerFlag${gait}`] : sprite[`archer${(fi * 5 + u.figures.length) % 6}${gait}`];
-      case 'afghan': return fi % 13 === 6 ? sprite[`afghanFlag${gait}`] : sprite[`afghan${(fi * 7 + u.figures.length) % 6}${gait}`];
-      case 'babur': return sprite[`babur${gait}`];
-      case 'matchlock': return sprite[`matchlock${fi % 3}`];
-      case 'foot': return sprite[`foot${fi % 3}`];
-      case 'gun': return sprite.gun;
-      default: {
-        const step = marching > 0.2 ? (Math.sin(clock * 3.2 + f.phase) > 0 ? 1 : -1) : fi % 2 ? 1 : -1;
-        return u.kind === 'sultan' ? sprite[`sultan${step}`] : sprite[`elephant${fi % 3}${step}`];
-      }
+      case 'archer': return pair(fi % 11 === 5 ? 'archerFlag' : `archer${(fi * 5 + u.figures.length) % 6}`);
+      case 'afghan': return pair(fi % 13 === 6 ? 'afghanFlag' : `afghan${(fi * 7 + u.figures.length) % 6}`);
+      case 'babur': return pair('babur');
+      case 'matchlock': return [sprite[`matchlock${fi % 3}`], sprite[`matchlock${fi % 3}`]];
+      case 'foot': return [sprite[`foot${fi % 3}`], sprite[`foot${fi % 3}`]];
+      case 'gun': return [sprite.gun, sprite.gun];
+      case 'sultan': return [sprite['sultan-1'], sprite.sultan1];
+      default: return [sprite[`elephant${fi % 3}-1`], sprite[`elephant${fi % 3}1`]];
     }
-  }
+  }));
 
   function fill(t, clock, viewProj, aspect) {
     n = 0;
@@ -195,7 +191,7 @@ export function create(canvas, army) {
           let lie = fell[ui][fi];
           if (!lie) { const p = poseAt(u.keys, f.falls); place(p, f.u, f.v, at); lie = fell[ui][fi] = [at[0] + f.jx * (0.5 + p.wild * 2.2), at[1] + f.jz * (0.5 + p.wild * 2.2)]; }
           const k = smooth(Math.min(1, (t - f.falls) / 1.6)), flip = f.jx > 0 ? 1 : -1;
-          put(look(u, fi, f, 'stand', 0, 0), lie[0], 0.2, lie[1], size, flip * 1.5 * k, flip, 1 - 0.55 * k, 0.75 * k, 5);
+          put(looks[ui][fi][0], lie[0], 0.2, lie[1], size, flip * 1.5 * k, flip, 1 - 0.3 * k, 0.6 * k, 5);
           return;
         }
         place(pose, f.u, f.v, at);
@@ -203,18 +199,20 @@ export function create(canvas, army) {
         const x = at[0] + f.jx * loose + Math.sin(clock * 3.1 + f.phase) * stir;
         const z = at[1] + f.jz * loose + Math.cos(clock * 2.7 + f.phase * 2) * stir;
         const flip = across + pose.wild * (1 - marching) * f.jx * 2.6 >= 0 ? 1 : -1;
-        const gait = marching > 0.3 + f.luck * 0.25 ? 'gallop' : 'stand';
+        // Horses stand or gallop; an elephant on the move swaps between its two steps.
+        const moving = big ? (marching > 0.2 ? Math.sin(clock * 3.2 + f.phase) > 0 : fi % 2 === 0) : marching > 0.3 + f.luck * 0.25;
         const rock = big ? Math.sin(clock * 3.2 + f.phase) * 0.025 * marching : Math.sin(clock * 8.5 + f.phase) * 0.075 * marching + Math.sin(clock * 2.6 + f.phase) * 0.035 * pose.wild;
         const hop = big ? 0 : Math.abs(Math.sin(clock * 8.5 + f.phase)) * 0.3 * marching;
-        put(look(u, fi, f, gait, clock, marching), x, hop, z, size, rock * flip, flip, 1, 0);
+        put(looks[ui][fi][moving ? 1 : 0], x, hop, z, size, rock * flip, flip, 1, 0);
       });
     });
 
     // Gun smoke: a curled cloud that swells, drifts and thins. Each gun fires at the moments set in battle.js.
     const puff = (x, z, age, size, life) => {
       if (age < 0 || age > life) return;
-      const grow = smooth(Math.min(1, age / (life * 0.3)));
-      put(sprite.smoke, x + age * 0.5, 1 + age * 0.8, z + 1.6 + age * 0.25, size * (0.45 + grow * 0.75 + age * 0.04), Math.sin(clock * 0.7 + x) * 0.06, x % 2 > 1 ? 1 : -1, Math.min(1, age / 0.25) * (1 - smooth(Math.max(0, (age - life * 0.4) / (life * 0.6)))) * 0.92, 0);
+      const grow = smooth(Math.min(1, age / (life * 0.35)));
+      const thin = 1 - smooth(Math.max(0, (age - life * 0.55) / (life * 0.45)));
+      put(sprite.smoke, x + age * 0.45, 1.2 + age * 1.1, z + 1.6 + age * 0.2, size * (0.3 + grow * 0.5 + age * 0.03), Math.sin(clock * 0.7 + x) * 0.06, x % 2 > 1 ? 1 : -1, Math.min(1, age / 0.2) * thin, 0, -3);
     };
     for (const id in SHOTS) {
       const pose = poseAt(unit[id].keys, t);
@@ -222,7 +220,7 @@ export function create(canvas, army) {
         place(pose, f.u, f.v, at);
         for (const shot of SHOTS[id]) {
           const age = t - shot - fi * 0.7;
-          puff(at[0], at[1], age, 1, 7);
+          puff(at[0], at[1], age, 1, 5);
           if (age >= 0 && age < 0.4) put(sprite.flash, at[0] + 0.3, 1.6, at[1] + 1.4, 1.1, -0.5, -1, 1 - age / 0.4, 0, -2);
         }
       });
@@ -230,7 +228,7 @@ export function create(canvas, army) {
     // The matchlocks behind the screens, in ones and twos while the enemy is close.
     if (t > 33 && t < 78) {
       const pose = poseAt(unit.matchlocks.keys, t);
-      unit.matchlocks.figures.forEach((f, fi) => { place(pose, f.u, f.v, at); puff(at[0], at[1] + 1.5, frac((t - 33) / 5.5 + fi * 0.37) * 5.5, 0.26, 2.4); });
+      unit.matchlocks.figures.forEach((f, fi) => { place(pose, f.u, f.v, at); puff(at[0], at[1] + 1.5, frac((t - 33) / 5.5 + fi * 0.37) * 5.5, 0.3, 2); });
     }
     // Arrows from the wings and the flanking parties into the crowded army.
     for (let i = 0; i < 96; i++) {
@@ -261,7 +259,7 @@ export function create(canvas, army) {
     fill(t, clock, viewProj, canvas.width / canvas.height);
     // Far things first, so near ones are painted over them.
     const sorted = order.subarray(0, n).sort((p, q) => depth[q] - depth[p]);
-    for (let i = 0; i < n; i++) data.set(raw.subarray(sorted[i] * STRIDE, sorted[i] * STRIDE + STRIDE), i * STRIDE);
+    for (let i = 0, o = 0; i < n; i++) for (let k = 0, from = sorted[i] * STRIDE; k < STRIDE; k++) data[o++] = raw[from + k];
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);

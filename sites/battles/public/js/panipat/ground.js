@@ -9,6 +9,18 @@ export const PAGE = { x: 88, z: 86 };
 export const PICTURE = { x: 78, z: 76 };
 const SKY = -67; // north of this line the picture is hills and a gold sky
 
+// Where the carts and the wooden screens stand: about 700 carts, drawn as far fewer. Gaps are left for the guns
+// and for horsemen to ride out.
+export function cartLine({ from, to, z, gaps }, pitch = 4.4) {
+  const out = [];
+  for (let x = from + pitch / 2; x < to; x += pitch) {
+    const open = gaps.some((g) => Math.abs(x - g) < 2.9);
+    if (!open) out.push({ kind: 'cart', x, z });
+    if (!open && x + pitch < to && !gaps.some((g) => Math.abs(x + pitch - g) < 2.9)) out.push({ kind: 'mantlet', x: x + pitch / 2, z: z - 1.2, tied: true });
+  }
+  return out;
+}
+
 export function paintGround(rand, { CARTS, DITCH }, lettering, size = 2048) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
@@ -85,10 +97,15 @@ export function paintGround(rand, { CARTS, DITCH }, lettering, size = 2048) {
     line(`M${x} ${z} c0.1 -0.5 -0.1 -0.9 0.1 -1.3 M${x} ${z - 0.4} l-0.45 -0.35 M${x} ${z - 0.6} l0.45 -0.35`, 'rgba(63,94,58,0.9)', 0.09);
     for (const [dx, dz] of [[0.1, -1.4], [-0.5, -0.85], [0.5, -1.05]]) { disc(x + dx, z + dz, 0.2, 'rgba(53,37,26,0.6)'); disc(x + dx, z + dz, 0.15, bloom); }
   }
-  for (let i = 0; i < 120; i++) {
-    const x = (rand() - 0.5) * 2 * PICTURE.x, z = SKY + 7 + rand() * (PICTURE.z - SKY - 8), rx = 0.45 + rand() * 0.7;
-    c.beginPath(); c.ellipse(x, z, rx, rx * 0.55, 0, 0, 7); c.fillStyle = pick(['#c5b8cf', '#d8c3b4', '#b7c0c4', '#d5c79c']); c.fill(); c.lineWidth = 0.08; c.strokeStyle = 'rgba(53,37,26,0.7)'; c.stroke();
-    line(`M${x - rx * 0.5} ${z - 0.05} c${rx * 0.3} -0.25 ${rx * 0.7} -0.25 ${rx} 0`, 'rgba(53,37,26,0.3)', 0.06);
+  for (let i = 0; i < 90; i++) {
+    const x = (rand() - 0.5) * 2 * PICTURE.x, z = SKY + 7 + rand() * (PICTURE.z - SKY - 8), rx = 0.28 + rand() * 0.4;
+    c.beginPath(); c.ellipse(x, z, rx, rx * 0.55, 0, 0, 7); c.fillStyle = pick(['#c9c2c4', '#d3c6b4', '#bfc4c0', '#d2c8a6']); c.fill(); c.lineWidth = 0.07; c.strokeStyle = 'rgba(53,37,26,0.6)'; c.stroke();
+  }
+
+  // The rawhide ropes that tie each cart to the next.
+  for (const spot of cartLine(CARTS)) if (spot.tied) {
+    const d = `M${spot.x - 2.2} ${CARTS.z + 0.2} Q${spot.x} ${CARTS.z + 1.1} ${spot.x + 2.2} ${CARTS.z + 0.2}`;
+    line(d, INK, 0.3); line(d, P.rope, 0.17);
   }
 
   // The ditch on Babur's left, and the cut branches heaped along it.

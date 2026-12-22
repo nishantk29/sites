@@ -226,10 +226,9 @@ function wheel(c, x, y, r) {
   for (let a = 0; a < 8; a++) stroke(c, `M${x} ${y} L${x + Math.cos(a * 0.785) * r} ${y + Math.sin(a * 0.785) * r}`, P.wood, 1);
   dot(c, x, y, 2.4, P.woodPale, 0.6);
 }
-// 150 by 70, ground at 66. The rawhide ropes run off both sides to meet the next cart.
+// 150 by 70, ground at 66. The rawhide ropes that tie cart to cart are painted on the ground, so they join up
+// from any side.
 function cart(c) {
-  stroke(c, 'M0 34 C10 44 20 44 31 31', INK, 1.7); stroke(c, 'M0 34 C10 44 20 44 31 31', P.rope, 0.9);
-  stroke(c, 'M96 31 C112 46 132 44 150 34', INK, 1.7); stroke(c, 'M96 31 C112 46 132 44 150 34', P.rope, 0.9);
   stroke(c, 'M96 38 L128 62', INK, 3); stroke(c, 'M96 38 L128 62', P.wood, 1.8);
   shape(c, 'M30 22 L96 22 L98 39 L28 39 Z', P.woodPale, 0.9);
   for (let x = 37; x < 96; x += 7) stroke(c, `M${x} 22.6 L${x} 38.6`, P.wood, 0.7);

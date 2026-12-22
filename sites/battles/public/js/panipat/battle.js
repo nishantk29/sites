@@ -8,19 +8,19 @@ export const MEN_PER_FIGURE = 100;
 export const DURATION = 100;
 
 export const CHAPTERS = [
-  { t: 0, title: 'A wall of carts', text: 'Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes, with wooden screens between them for the men with matchlock guns, and gaps wide enough for a hundred horsemen to ride out. A ditch and cut branches guard his left.' },
-  { t: 12, title: 'The Sultan comes on', text: 'At first light Sultan Ibrahim’s army is seen advancing fast, elephants with it, leaning towards Babur’s right. Babur sends his reserve to strengthen that side.' },
-  { t: 28, title: 'The halt', text: 'Close to the carts the front of the Sultan’s army pulls up. Babur writes that it seemed unsure whether to stand or go on. The ranks behind keep coming, and the army begins to crowd together.' },
-  { t: 42, title: 'Round both ends', text: 'Babur’s two flanking parties ride round the ends of the Sultan’s army and shoot arrows into its rear. His wings move out and attack. On the left, a troop with an elephant is driven back by arrows.' },
-  { t: 58, title: 'Guns and arrows', text: 'Master Ali Quli fires from in front of the centre and Mustafa from the carts on its left. Arrows come from every side. The Sultan’s wings are pushed in on his centre until, Babur says, his men can neither go forward nor get away.' },
-  { t: 76, title: 'Noon', text: 'By midday the Sultan’s army is broken. Ibrahim does not run. He is killed in the thick of it, and Babur says five or six thousand men died in one place around him.' },
-  { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Within days he held Delhi and Agra.' },
+  { t: 0, title: 'A wall of carts', text: 'Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes, with wooden screens between them for the men with matchlock guns, and gaps wide enough for a hundred horsemen to ride out. A ditch and cut branches guard his left.', focus: ['matchlocks', 'centre', 'right', 'left', 'flankRight', 'flankLeft'] },
+  { t: 12, title: 'The Sultan comes on', text: 'At first light Sultan Ibrahim’s army is seen advancing fast, elephants with it, leaning towards Babur’s right. Babur sends his reserve to strengthen that side.', focus: ['elephants', 'lodiCentre', 'lodiLeft', 'lodiRight', 'lodiFoot', 'reserve'] },
+  { t: 28, title: 'The halt', text: 'Close to the carts the front of the Sultan’s army pulls up. Babur writes that it seemed unsure whether to stand or go on. The ranks behind keep coming, and the army begins to crowd together.', focus: ['elephants', 'lodiCentre', 'matchlocks', 'aliQuli', 'mustafa'] },
+  { t: 42, title: 'Round both ends', text: 'Babur’s two flanking parties ride round the ends of the Sultan’s army and shoot arrows into its rear. His wings move out and attack. On the left, a troop with an elephant is driven back by arrows.', focus: ['flankRight', 'flankLeft', 'right', 'left', 'elephants'] },
+  { t: 58, title: 'Guns and arrows', text: 'Master Ali Quli fires from in front of the centre and Mustafa from the carts on its left. Arrows come from every side. The Sultan’s wings are pushed in on his centre until, Babur says, his men can neither go forward nor get away.', focus: ['aliQuli', 'mustafa', 'flankRight', 'flankLeft', 'lodiCentre'] },
+  { t: 76, title: 'Noon', text: 'By midday the Sultan’s army is broken. Ibrahim does not run. He is killed in the thick of it, and Babur says five or six thousand men died in one place around him.', focus: ['lodiCentre', 'centre'] },
+  { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Within days he held Delhi and Agra.', focus: ['centre', 'elephants'] },
 ];
 
 // side: babur | lodi. kind picks how a figure is painted.
 export const UNITS = [
   // --- Babur -------------------------------------------------------------------------------------------------
-  { id: 'matchlocks', side: 'babur', kind: 'matchlock', figures: 14, label: 'Matchlock men', who: 'behind the carts', tag: [-20, -5], keys: [
+  { id: 'matchlocks', side: 'babur', kind: 'matchlock', figures: 14, label: 'Matchlock men', tag: [-20, -5], keys: [
     { t: 0, x: 0, z: -14.6, w: 62, d: 1.2 }, { t: 100, alive: 0.97 } ] },
   { id: 'aliQuli', side: 'babur', kind: 'gun', figures: 2, label: 'Ali Quli’s guns', tag: [0, -1], keys: [
     { t: 0, x: 0, z: -12.5, w: 5, d: 1 }, { t: 100 } ] },
@@ -43,10 +43,10 @@ export const UNITS = [
     { t: 74, x: -36, z: -4 }, { t: 100 } ] },
   { id: 'flankRight', side: 'babur', kind: 'archer', figures: 12, label: 'Flanking party', tag: [-5, -5], keys: [
     { t: 0, x: -38, z: -22, w: 5, d: 9 }, { t: 40 }, { t: 46, x: -39, z: -4, wild: 0.3 }, { t: 52, x: -50, z: 14 }, { t: 58, x: -46, z: 34 },
-    { t: 65, x: -24, z: 45, w: 16, d: 4 }, { t: 76, x: -18, z: 44, alive: 0.96 }, { t: 88, x: -30, z: 40, w: 8, d: 10 }, { t: 100 } ] },
+    { t: 65, x: -24, z: 45, w: 16, d: 4 }, { t: 76, x: -18, z: 44, alive: 0.96 }, { t: 88, x: -14, z: 48, w: 12, d: 5 }, { t: 100, z: 50 } ] },
   { id: 'flankLeft', side: 'babur', kind: 'archer', figures: 12, label: 'Flanking party', tag: [5, -5], keys: [
     { t: 0, x: 39, z: -22, w: 5, d: 9 }, { t: 40 }, { t: 46, x: 39, z: -4, wild: 0.3 }, { t: 52, x: 50, z: 14 }, { t: 58, x: 46, z: 34 },
-    { t: 65, x: 24, z: 45, w: 16, d: 4 }, { t: 76, x: 18, z: 44, alive: 0.96 }, { t: 88, x: 30, z: 40, w: 8, d: 10 }, { t: 100 } ] },
+    { t: 65, x: 24, z: 45, w: 16, d: 4 }, { t: 76, x: 18, z: 44, alive: 0.96 }, { t: 88, x: 14, z: 48, w: 12, d: 5 }, { t: 100, z: 50 } ] },
 
   // --- Sultan Ibrahim ----------------------------------------------------------------------------------------
   // Babur says elephants came with the army; that they led it is the usual reading, not his words.
@@ -56,21 +56,21 @@ export const UNITS = [
   { id: 'lodiVan', side: 'lodi', kind: 'afghan', figures: 110, keys: [
     { t: 0, x: 0, z: 47, w: 58, d: 8 }, { t: 12 }, { t: 28, x: -6, z: 8, w: 52 }, { t: 42, z: 9, w: 48, d: 9, wild: 0.4 },
     { t: 58, x: -3, z: 12, w: 38, d: 10, wild: 0.8, alive: 0.9 }, { t: 76, z: 14, w: 28, d: 11, wild: 1, alive: 0.66 },
-    { t: 88, x: -2, z: 17, w: 30, alive: 0.57 }, { t: 100, alive: 0.55 } ] },
-  { id: 'lodiCentre', side: 'lodi', kind: 'afghan', figures: 130, label: 'Sultan Ibrahim', who: 'centre', tag: [0, 9], keys: [
+    { t: 88, x: -2, z: 17, w: 30, alive: 0.57 }, { t: 100, x: -44, z: 34, w: 16, d: 16, alive: 0.55 } ] },
+  { id: 'lodiCentre', side: 'lodi', kind: 'afghan', figures: 130, label: 'Sultan Ibrahim', tag: [0, 9], keys: [
     { t: 0, x: 0, z: 58, w: 50, d: 10 }, { t: 12 }, { t: 28, x: -6, z: 20, w: 46 }, { t: 42, wild: 0.3 },
     { t: 58, x: -3, z: 23, w: 34, d: 12, wild: 0.8, alive: 0.92 }, { t: 76, z: 24, w: 24, wild: 1, alive: 0.62 },
-    { t: 88, alive: 0.51 }, { t: 100, alive: 0.5 } ] },
+    { t: 88, alive: 0.51 }, { t: 100, x: 42, z: 36, w: 18, d: 16, alive: 0.5 } ] },
   { id: 'sultan', side: 'lodi', kind: 'sultan', figures: 1, keys: [
     { t: 0, x: 0, z: 60, w: 1, d: 1 }, { t: 12 }, { t: 28, x: -6, z: 22 }, { t: 58, x: -3, z: 24 }, { t: 79 }, { t: 82, alive: 0 }, { t: 100 } ] },
   { id: 'lodiRight', side: 'lodi', kind: 'afghan', figures: 60, label: 'Right wing', tag: [8, 8], keys: [
     { t: 0, x: 38, z: 50, w: 16, d: 12 }, { t: 12 }, { t: 28, x: 30, z: 10 }, { t: 44, x: 30, z: 9, wild: 0.3 }, { t: 50, x: 32, z: 2, wild: 0.6 },
     { t: 58, x: 22, z: 12, wild: 0.8, alive: 0.9 }, { t: 76, x: 12, z: 17, w: 13, wild: 1, alive: 0.64 },
-    { t: 88, x: 30, z: 38, w: 22, d: 14, alive: 0.57 }, { t: 100, x: 50, z: 58, alive: 0.55 } ] },
+    { t: 88, x: 40, z: 36, w: 20, d: 14, alive: 0.57 }, { t: 100, x: 56, z: 54, w: 18, alive: 0.55 } ] },
   { id: 'lodiLeft', side: 'lodi', kind: 'afghan', figures: 60, label: 'Left wing', tag: [-8, 8], keys: [
     { t: 0, x: -38, z: 50, w: 16, d: 12 }, { t: 12 }, { t: 28, x: -39, z: 8 }, { t: 46, x: -39, z: 7, wild: 0.3 }, { t: 52, x: -40, z: 1, wild: 0.6 },
     { t: 60, x: -28, z: 12, wild: 0.8, alive: 0.9 }, { t: 76, x: -18, z: 17, w: 13, wild: 1, alive: 0.64 },
-    { t: 88, x: -34, z: 38, w: 22, d: 14, alive: 0.57 }, { t: 100, x: -52, z: 58, alive: 0.55 } ] },
+    { t: 88, x: -42, z: 36, w: 20, d: 14, alive: 0.57 }, { t: 100, x: -58, z: 56, w: 18, alive: 0.55 } ] },
   { id: 'lodiFoot', side: 'lodi', kind: 'foot', figures: 70, label: 'Foot soldiers', tag: [0, 6], keys: [
     { t: 0, x: 0, z: 66, w: 54, d: 6 }, { t: 12 }, { t: 28, x: -6, z: 32, w: 50 }, { t: 58, x: -3, z: 33, w: 44, wild: 0.5 },
     { t: 66, z: 33, w: 40, wild: 1, alive: 0.9 }, { t: 76, z: 33, w: 34, d: 7, alive: 0.7 },
