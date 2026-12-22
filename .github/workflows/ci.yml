@@ -32,6 +32,11 @@ on:
 permissions:
   contents: read
 
+# One pinned Playwright for every browser job, so the cached browsers (keyed on this version) are reused across runs
+# instead of being downloaded again whenever Playwright publishes a release. Bump it on purpose, with the root lockfile.
+env:
+  PW_VERSION: 1.65.2
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -156,7 +161,7 @@ jobs:
         if: ${{ steps.part.outputs.list != '' }}
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright @axe-core/playwright >/dev/null
+          npm i "playwright@$PW_VERSION" @axe-core/playwright >/dev/null
           echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
       - name: Cache the browser
         if: ${{ steps.part.outputs.list != '' }}
@@ -243,7 +248,7 @@ jobs:
         id: pw
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
           echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
       - name: Cache the browsers
         uses: actions/cache@v4
@@ -293,7 +298,7 @@ jobs:
         id: pw
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
           echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
       - name: Cache the browsers
         uses: actions/cache@v4
@@ -340,7 +345,7 @@ jobs:
         id: pw
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
-          npm i playwright >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
           echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
       - name: Cache the browser
         uses: actions/cache@v4
@@ -379,8 +384,27 @@ jobs:
       - name: Every check passed
         env:
           RESULTS: ${{ toJSON(needs) }}
+          TOUCHED: ${{ needs.plan.outputs.touched }}
+          LIST: ${{ needs.plan.outputs.list }}
+          SHADOW: ${{ needs.plan.outputs.shadow_apps }}
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
-          bad=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled")] | length')
-          [ "$bad" = 0 ] || { echo "::error::$bad check job(s) failed or were cancelled"; exit 1; }
+          # One table on the run's front page: each job, its result, and the command that runs the same check locally.
+          # The failing app, page and viewport are in that job's own summary below (scripts/ci-report.mjs).
+          apps=$(echo $LIST | tr '\n' ' '); shadow=${SHADOW:-<apps>}
+          {
+            echo "### CI result"; echo; echo "| Job | Result | Run it locally |"; echo "| --- | --- | --- |"
+            echo "$RESULTS" | jq -r --arg apps "$apps" --arg shadow "$shadow" '
+              def cmd: {
+                plan: "-",
+                quick: "npm run precheck   (generated files: npm run regen)",
+                checks: "npm run ready   (or: npm test; node scripts/check-basics.mjs \($apps); PW_DIR=<dir> node scripts/smoke-browser.mjs \($apps))",
+                rendered: "node scripts/check-impeccable.mjs --rendered <sites>",
+                "browser-states": "npm run ready -- --browser   (or: node --test scripts/interaction-states.test.mjs scripts/dark-mode.test.mjs; node scripts/no-resting-shadow.e2e.mjs \($shadow); node scripts/header-align.e2e.mjs \($shadow))",
+                "no-resting-shadow": "node scripts/no-resting-shadow.e2e.mjs; node scripts/header-align.e2e.mjs"
+              }[.key] // "-";
+              to_entries[] | "| \(.key) | \(if .value.result == "success" then "passed" elif .value.result == "skipped" then "skipped (not needed)" else "**" + .value.result + "**" end) | `\(cmd)` |"'
+          } >> "$GITHUB_STEP_SUMMARY"
+          bad=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled")] | map(.key) | join(", ")')
+          [ -z "$bad" ] || { echo "::error title=CI::failed or cancelled: $bad. Open that job's summary for the app, page and fix; run npm run ready locally."; exit 1; }
           for j in plan quick; do [ "$(echo "$RESULTS" | jq -r ".$j.result")" = success ] || { echo "::error::$j did not pass, so the other checks did not run"; exit 1; }; done

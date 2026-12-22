@@ -1,0 +1,9 @@
+{
+  "about": "Which design rules apply where. QUALITY FLOORS (accessibility: 44px taps, focus ring, contrast; light and dark both work; no sideways scroll or clipping; no console errors; perf budgets; offline where the app claims it; header, content and footer aligned WITHIN an app) apply to every app. SAMENESS rules (shared container edges across apps, one logo tile size, ring and corners, one title face, the warm paper ground, Geist and the 2px ink outline, no resting shadow) apply only to the apps whose folder starts with a prefix in `sameness`: the Game Night family. Read by scripts/design-scope.mjs; documented in docs/design-standard.md, 'Where the rules apply'.",
+  "decision": {
+    "by": "Nishant",
+    "date": "2026-12-21",
+    "quote": "We dont need every site to have the same design language cause it looks weird / And might be an impediment"
+  },
+  "sameness": ["games/"]
+}

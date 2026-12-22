@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
 import { join, relative, dirname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { sameness } from './design-scope.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -31,6 +32,11 @@ export const RULES = {
   'template-restyle': 'A template game\'s own CSS restyles the kit template (.f-home, .f-header, .f-footer or .f-mascot), so placement would drift.',
   'raw-spacing': 'A template game sets margin, padding or gap to a raw length instead of a kit spacing token (var(--f-s1) to var(--f-s8), --f-margin, --f-page-top, --f-section-gap, --f-card-gap, --f-card-pad).',
 };
+
+// Sameness rules hold for the Game Night family only (scripts/design-scope.json). A site may ship its own font files and
+// set its own root variables; loading fonts from Google's servers stays banned everywhere (own-font still counts it).
+export const SAMENESS_RULES = ['own-font', 'forbidden-root-var'];
+export const remoteFonts = (text) => countOf(/<link\b[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/gi, text) + countOf(/@import[^;]*fonts\.(googleapis|gstatic)\.com/gi, text);
 
 export const TEMPLATE_RULES = ['template-shell', 'all-games-link', 'home-template', 'template-restyle', 'raw-spacing'];
 
@@ -126,11 +132,11 @@ export function forbiddenRootVar(file, text) {
   if (!file.endsWith('.css') && !file.endsWith('.html')) return 0;
   const css = styleText(file, text);
   let n = 0;
-  for (const m of css.matchAll(/(^|\})\s*([^{}]*)\{([^{}]*)\}/g)) {
-    const selectors = m[2].split(',').map((s) => s.trim());
+  for (const m of css.matchAll(/(?<=^|[{}])\s*([^{}]*)\{([^{}]*)\}/g)) { // look back at the brace, don't consume it: adjacent rules must all be seen
+    const selectors = m[1].split(',').map((s) => s.trim());
     if (!selectors.some((s) => /^(:root|html)\b/.test(s))) continue;
     if (selectors.some((s) => /data-theme/.test(s))) continue; // the light/dark override blocks repeat the app's own dark values
-    for (const d of m[3].matchAll(/(--[\w-]+)\s*:/g)) {
+    for (const d of m[2].matchAll(/(--[\w-]+)\s*:/g)) {
       if (!ALLOWED_ROOT_VARS.includes(d[1])) n++;
     }
   }
@@ -261,7 +267,7 @@ export function scanApp(app, pub, { template = false } = {}) {
     if (template && !kitCopy && rel.endsWith('.js') && /homeHtml\(/.test(text) && /from\s+['"](\.\/|\/js\/)home\.js['"]/.test(text)) home = true;
     for (const [rule, check] of Object.entries(checks)) {
       if (kitCopy && TEMPLATE_RULES.includes(rule)) continue;
-      const count = check(rel, text);
+      const count = SAMENESS_RULES.includes(rule) && !sameness(app) ? (rule === 'own-font' ? remoteFonts(text) : 0) : check(rel, text);
       if (count > 0) out.push({ app, rule, note: rel, count });
     }
     if (app.startsWith('sites/')) {
