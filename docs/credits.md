@@ -467,6 +467,7 @@ Reused code, fonts and data:
 - [Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)](https://github.com/googlefonts/mashanzheng), SIL Open Font License 1.1. Files: `public/fonts/ma-shan-zheng-red-cliffs.woff2`, `public/fonts/ma-shan-zheng-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Natural Earth 1:110m land (home page map)](https://www.naturalearthdata.com/), Public domain. Files: `map-data.mjs`, `scripts/build-map.mjs`
 
 Historical figures are from the ancient and modern sources linked on each battle page. The mosaic and movements are the site's own work.
 

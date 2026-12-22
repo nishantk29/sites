@@ -32,23 +32,24 @@ page({
 </section>
 <div class="controls">
   <div class="controls__row">
-    <button type="button" class="nk-btn" id="prev">Back</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="prev">Back</button>
     <button type="button" class="nk-btn nk-btn--primary" id="play">Play the battle</button>
-    <button type="button" class="nk-btn" id="next">Next</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="next">Next</button>
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
     <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
-    <button type="button" class="nk-btn" id="follow" aria-pressed="true">Follow the action</button>
-    <button type="button" class="nk-btn" id="closer">Closer</button>
-    <button type="button" class="nk-btn" id="farther">Farther</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
+    <button type="button" class="nk-btn nk-btn--secondary" id="farther">Farther</button>
   </div>
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>You are looking north-west across the river. Cao Cao’s bank, Wulin, is at the top. The Red Cliffs and the allied fleet are at the bottom. The river runs from left to right, and the south-east wind blows up the picture, from the allies towards Cao Cao. The first clash was by the cliffs. The fire was across the river at Wulin, and some writers in China call this the battle of Wulin for that reason.</p>
+<p>You are looking north-west across the river. Cao Cao’s bank, Wulin, is at the top. The Red Cliffs and the allied fleet are at the bottom. The river runs from left to right, and the south-east wind blows up the picture, from the allies towards Cao Cao.</p>
 <p>Each ship or knot of soldiers stands for roughly <span id="scale">1000</span> men, going by Zhou Yu’s own estimate of his enemy. Nobody recorded how many ships there were. The ten fire ships are the exception: they are drawn one for one. A ship that burns down to a few dry strokes is lost, and so is a group of soldiers that fades to grey marks on the ground.</p>
 <ul class="key">
   <li><i class="k k--indigo"></i> Indigo banners: Cao Cao</li>
@@ -62,13 +63,16 @@ page({
   <tbody>
     <tr><th scope="row">His own claim</th><td>800,000</td><td></td></tr>
     <tr><th scope="row">Zhou Yu’s estimate</th><td>220,000 to 240,000</td><td></td></tr>
-    <tr><th scope="row">In the histories</th><td></td><td>30,000 under Zhou Yu, and up to 20,000 with Liu Bei and Liu Qi</td></tr>
+    <tr><th scope="row">In the histories</th><td></td><td>30,000 with Zhou Yu, up to 20,000 with Liu Bei</td></tr>
     <tr><th scope="row">Fire ships</th><td></td><td>ten, or “several tens”</td></tr>
-    <tr><th scope="row">Dead</th><td>not recorded; “more than half”, says the winning side</td><td>not recorded</td></tr>
+    <tr><th scope="row">Dead</th><td>“more than half”, says the other side</td><td>not recorded</td></tr>
   </tbody>
 </table></div>
-<p>Cao Cao’s 800,000 comes from a letter meant to frighten Sun Quan into giving up. Zhou Yu told Sun Quan the real figure was 150,000 to 160,000 tired northerners and 70,000 to 80,000 men from Jing province who had just changed masters and could not be trusted. The picture follows Zhou Yu.</p>
-<p>The allied numbers are no firmer. The 30,000 is what Sun Quan is said to have promised Zhou Yu, in an account written on his own side. Sun Quan’s biography in the <cite>Records</cite> says only that Zhou Yu and Cheng Pu led 10,000 men each.</p>
+</aside>
+<div class="prose__main">
+<h2>What happened next</h2>
+<p>Cao Cao went back north and left his cousin Cao Ren to hold Jiangling. Zhou Yu besieged it for about a year and took it. Liu Bei used the time to take the south of Jing province for himself. Cao Cao and his heirs never again had a fleet on the Yangzi to match the one lost here.</p>
+<p>The river became a border. By the early 220s there were three states: Wei in the north under Cao Cao’s son, Shu in the west under Liu Bei, and Wu in the south-east under Sun Quan. China was not one country again until 280.</p>
 <h2>History and the novel</h2>
 <p>Most people know this battle from <cite>Romance of the Three Kingdoms</cite>, a novel written more than 1,100 years later. The history is much shorter: a few lines in the <cite>Records of the Three Kingdoms</cite>, finished about 80 years after the battle, and the notes added to it in 429. The picture shows only what those say.</p>
 <ul>
@@ -78,7 +82,8 @@ page({
 </ul>
 <h2>What is uncertain</h2>
 <ul>
-  <li><strong>Where it happened.</strong> Several places on the Yangzi claim the name. Most historians look south-west of Wuhan, near today’s Chibi City or Jiayu, with Wulin on the opposite bank. The cliff that the poet Su Shi made famous, at Huangzhou, is a different place. The river has also shifted since, so the banks drawn here are a sketch.</li>
+  <li><strong>The numbers.</strong> Cao Cao’s 800,000 comes from a letter meant to frighten Sun Quan into giving up. Zhou Yu told Sun Quan the real figure was 150,000 to 160,000 tired northerners and 70,000 to 80,000 men from Jing province who had just changed masters and could not be trusted. The picture follows Zhou Yu. The allied numbers are no firmer. The 30,000 is what Sun Quan is said to have promised Zhou Yu, in an account written on his own side. Sun Quan’s biography in the <cite>Records</cite> says only that Zhou Yu and Cheng Pu led 10,000 men each.</li>
+  <li><strong>Where it happened.</strong> The first clash was by the cliffs on the south bank. The fire was across the river at Wulin, and some writers in China call this the battle of Wulin for that reason. Several places on the Yangzi claim the name. Most historians look south-west of Wuhan, near today’s Chibi City or Jiayu, with Wulin on the opposite bank. The cliff that the poet Su Shi made famous, at Huangzhou, is a different place. The river has also shifted since, so the banks drawn here are a sketch.</li>
   <li><strong>What decided it.</strong> Cao Cao wrote afterwards that sickness forced him back and that he burned his own ships. His official biography says he fought Liu Bei, did badly, and then lost many men to an epidemic. Sun Quan’s side gave the credit to Zhou Yu and the fire. Both the fire and the sickness were real. How much each counted is still argued. Rafe de Crespigny, whose study is the first source below, thinks Cao Cao was probably telling the truth: sickness did more than the fire, and the fighting itself may have been smaller than its fame.</li>
   <li><strong>The wind and the distance.</strong> The main history says only that the wind was fierce. The south-east direction, and the detail that the ships were lit about two <i lang="zh-Latn">li</i> from the north bank (under a kilometre), come from a later account written on Sun Quan’s side. In winter the wind on this stretch of the river usually blows from the north-west, which would have suited Cao Cao. A south-east wind was the exception, and Huang Gai’s plan needed it.</li>
   <li><strong>How many fire ships.</strong> The <cite>Records</cite> says “several tens”. The account from Sun Quan’s side that is quoted in its notes says ten, and Sima Guang’s chronicle of 1084 follows it. The picture shows ten.</li>
@@ -100,6 +105,7 @@ page({
   <li><a href="${WU}">National Palace Museum, Taipei: Wu Yuanzhi, The Red Cliff</a>.</li>
   <li><a href="${SCRIPT}">Smithsonian National Museum of Asian Art, clerical script</a>.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });
