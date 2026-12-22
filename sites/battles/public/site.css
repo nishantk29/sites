@@ -1,0 +1,53 @@
+/* Battles: the pages stay quiet so the art can lead. Shared tokens; Cinzel for battle names, Literata for reading. */
+@font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Literata; src: url(/fonts/literata-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Literata; src: url(/fonts/literata-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Literata; src: url(/fonts/literata-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+.battle, .home { max-width: 1100px; margin: 0 auto; padding: var(--s4); }
+.battle h1, .home h1 { font-family: Cinzel, serif; font-size: 40px; margin: var(--s3) 0 0; line-height: 1.15; }
+.title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; max-width: 68ch; }
+.title p { margin-top: var(--s2); }
+.stage { position: relative; height: clamp(360px, 68svh, 720px); border: 2px solid var(--ink); background: #33281f; overflow: hidden; }
+@media (max-height: 500px) { .stage { height: 82svh; min-height: 260px; } }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.stage canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.tag { position: absolute; left: 0; top: 0; padding: 2px 6px; background: #f1e8d2; color: #1b1a17; border-left: 4px solid #8e2a1d; line-height: 1.2; white-space: nowrap; }
+.tag--carthage { border-left-color: #17474a; }
+.tag b { display: block; font-family: Literata, serif; font-weight: 600; font-size: 15px; }
+.tag span { display: block; font-size: 15px; }
+.tag[hidden] { display: none; }
+@media (max-width: 600px) { .tag span { display: none; } }
+.flat-note { display: none; }
+.is-flat canvas { display: none; }
+.is-flat .flat-note { display: block; color: #f1e8d2; padding: var(--s4); }
+.controls { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.controls__row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.controls__row .nk-btn { height: 52px; box-shadow: none; }
+#play { min-width: 11em; }
+.controls [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.scrub input { width: 100%; height: 52px; accent-color: var(--accent); box-shadow: none; }
+.pick { display: flex; align-items: center; gap: var(--s2); min-height: 52px; }
+.pick select { height: 52px; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); }
+.pick input { width: 24px; height: 24px; accent-color: var(--accent); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.chapter { margin-top: var(--s4); border-top: 2px solid var(--ink); padding-top: var(--s3); min-height: 11em; }
+.chapter h2, .prose h2, .home h2 { font-family: Cinzel, serif; font-size: 22px; margin: var(--s2) 0; }
+.chapter__count { margin: 0; color: var(--ink-3); }
+.prose h2 { margin-top: var(--s6); }
+.prose a { color: var(--link); }
+.key { list-style: none; padding: 0; }
+.k { display: inline-block; width: 14px; height: 14px; margin-right: var(--s2); border: 1px solid var(--ink); }
+.k--red { background: #9e2b1e; } .k--purple { background: #6d2c55; } .k--teal { background: #1d6a68; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; max-width: 560px; }
+th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
+.hero { display: block; margin-top: var(--s4); color: var(--ink); }
+.hero img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+.hero span { display: block; padding: var(--s3) 0; font-family: Cinzel, serif; font-size: 22px; min-height: 44px; }
+.line { list-style: none; padding: 0; font-family: Literata, serif; font-size: 17px; }
+.line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+.line__year { grid-row: span 2; font-family: Cinzel, serif; }
+.line__name, .line li a { font-size: 20px; }
+.line li a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
+.line__place { color: var(--ink-3); }

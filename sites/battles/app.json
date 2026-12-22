@@ -1,0 +1,13 @@
+{
+  "credits": {
+    "title": "Battles",
+    "attribution": "Each battle page lists its historical sources. The mosaic art is drawn by the site's own code.",
+    "inspiredBy": [],
+    "reusedCode": [
+      { "name": "Cinzel (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/NDISCOVER/Cinzel", "files": ["public/fonts/cinzel-latin-700-normal.woff2", "public/fonts/cinzel-OFL.txt"] },
+      { "name": "Literata (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/googlefonts/literata", "files": ["public/fonts/literata-latin-400-normal.woff2", "public/fonts/literata-latin-400-italic.woff2", "public/fonts/literata-latin-600-normal.woff2", "public/fonts/literata-OFL.txt"] },
+      { "name": "Geist (typeface, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/vercel/geist-font", "files": ["public/ds/fonts/geist-var.woff2", "public/ds/fonts/geist-OFL.txt"] },
+      { "name": "Instrument Serif (footer sign-off, via the nk design system)", "licence": "SIL Open Font License 1.1", "url": "https://github.com/Instrument/instrument-serif", "files": ["public/ds/fonts/instrument-serif-400.woff2", "public/ds/fonts/instrument-serif-OFL.txt"] }
+    ]
+  }
+}
