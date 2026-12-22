@@ -79,6 +79,24 @@
           "public/fonts/ibarra-real-nova-latin-600-italic.woff2",
           "public/fonts/ibarra-real-nova-OFL.txt"
         ]
+      },
+      {
+        "name": "Aref Ruqaa (typeface, First Panipat's headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/alif-type/aref-ruqaa",
+        "files": [
+          "public/fonts/aref-ruqaa-latin-700-normal.woff2",
+          "public/fonts/aref-ruqaa-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/nastaliq",
+        "files": [
+          "public/fonts/noto-nastaliq-urdu-panipat.woff2",
+          "public/fonts/noto-nastaliq-urdu-OFL.txt"
+        ]
       }
     ],
     "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
