@@ -75,7 +75,7 @@ const usEscorts = [
 export const SHIPS = [
   ship('akagi', 'japan', 'akagi', shift([...KIDO, ...HURT], 6, 7), { label: 'Akagi 赤城', who: 'Nagumo', fire: [[90.4, 0], [93, 0.75], [120, 0.9], [DURATION, 0.8]] }),
   ship('kaga', 'japan', 'kaga', shift([...KIDO, ...HURT], -6, 6, [{ t: 161, alive: 1 }, { t: 161.1, alive: 0 }].map((k) => ({ ...k, x: -6, z: -1.2 }))),
-    { label: 'Kaga 加賀', tag: [0, 1.5], fire: [[84.6, 0], [87, 1], [150, 1], [161, 0.7], [164, 0]] }),
+    { label: 'Kaga 加賀', tag: [-3.5, 5], fire: [[84.6, 0], [87, 1], [150, 1], [161, 0.7], [164, 0]] }),
   ship('soryu', 'japan', 'soryu', shift([...KIDO, ...HURT], -6, -7, [{ t: 157, alive: 1 }, { t: 157.1, alive: 0 }].map((k) => ({ ...k, x: -6, z: -14.4 }))),
     { label: 'Sōryū 蒼龍', fire: [[88.6, 0], [91, 1], [148, 0.9], [157, 0.7], [160, 0]] }),
   ship('hiryu', 'japan', 'hiryu', shift(NORTH, 6, -6), { label: 'Hiryū 飛龍', who: 'Yamaguchi', fire: [[142.6, 0], [145, 1], [DURATION, 0.85]] }),
