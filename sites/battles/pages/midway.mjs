@@ -61,16 +61,16 @@ page({
 </table></div>
 <p>The dead aboard the Japanese carriers were 811 in Kaga, 711 in Sōryū, 392 in Hiryū and 267 in Akagi. Another 700 or so died when the cruiser Mikuma was sunk on 6 June. Three American airmen were pulled from the sea by Japanese destroyers, questioned and then killed: Wesley Osmus, Frank O’Flaherty and Bruno Gaido.</p>
 <h2>What older accounts got wrong</h2>
-<p>For fifty years most books said the Japanese carriers were caught with their decks full of planes, five minutes from launching. That came from a memoir by Fuchida Mitsuo, who was aboard Akagi. Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So the only strike you see lined up on the decks here is the one before sunrise.</p>
+<p>For decades most books said the Japanese carriers were caught with their decks full of planes, five minutes from launching. That came from a memoir by Fuchida Mitsuo, who was aboard Akagi. Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So the only strike you see lined up on the decks here is the one before sunrise.</p>
 <p>The battle is also often told as a few Americans beating a far larger fleet. Japan’s whole fleet was larger, but most of it was hundreds of miles away. The forces that met on 4 June were close to even.</p>
 <h2>What is uncertain</h2>
 <ul>
   <li><strong>Where the ships were.</strong> The early positions come from a US Naval War College study made in 1948 with Japanese records. After about 9:17 the tracks here are estimates between a few reported fixes, and the places of ships within a fleet are arranged for clarity.</li>
   <li><strong>How close Nagumo was to launching.</strong> Historians now agree the strike was not on deck. They still differ on how far the rearming had got, and on whether he should have sent a smaller strike at once.</li>
-  <li><strong>What the torpedo squadrons achieved.</strong> They were long said to have drawn the Japanese fighters down to sea level and so cleared the way for the dive bombers. Jonathan Parshall argues that this holds poorly for the first two attacks, which ended well before 10:20. All three did help to keep the decks busy.</li>
+  <li><strong>What the torpedo squadrons achieved.</strong> They were long said to have drawn the Japanese fighters down to sea level and so cleared the way for the dive bombers. Jonathan Parshall argues that this holds poorly for the first two attacks, which ended well before 10:20. All three did help to keep the decks busy. Of their 41 planes the usual count is 35 lost and six back. Some lists add two of Yorktown’s that came through the attack but never landed on a carrier, and the picture counts those as lost.</li>
   <li><strong>Where Hornet’s bombers went.</strong> They never found the enemy. Their report says they flew south-west, but many historians think they flew nearly due west. The picture shows the western course.</li>
   <li><strong>Who hit Akagi.</strong> The bomb is usually credited to Lieutenant Richard Best, though some accounts give it to one of his two wingmen.</li>
-  <li><strong>Midway’s fighters.</strong> Sources give between 24 and 28 in the air. The picture shows 25.</li>
+  <li><strong>Midway’s fighters.</strong> Sources give between 24 and 28 in the air and 14 to 16 lost. The picture shows 25, with 15 lost.</li>
 </ul>
 <p>The picture leaves out Enterprise’s fighters, which followed the wrong squadron, Hornet’s afternoon strike, the later raids by B-17s and most scouting flights. It ends on the night of 4 June.</p>
 <h2>About the art</h2>
@@ -79,6 +79,7 @@ page({
 <p>The headings are set in Zen Antique, a modern typeface based on old Japanese printing types. The carriers’ names mean Red Castle (Akagi), Blue Dragon (Sōryū) and Flying Dragon (Hiryū). Kaga is an old province.</p>
 <h2>Sources</h2>
 <ul>
+  <li><a href="https://www.usni.org/magazines/naval-history/2024/june/marine-airs-dark-day-midway">Marine Air’s Dark Day at Midway</a>. Naval History, 2024, on the island’s fighters and dive bombers.</li>
   <li><a href="https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=2464&amp;context=nwc-review">Parshall, Dickson and Tully, Doctrine Matters: Why the Japanese Lost at Midway</a>. Naval War College Review, 2001, on what was on the Japanese decks.</li>
   <li><a href="https://www.usni.org/magazines/naval-history/2022/june/timeless-battle-evolving-interpretations">Jonathan Parshall, Timeless Battle, Evolving Interpretations</a>. Naval History, 2022, on how the story has changed, with the totals used above.</li>
   <li><a href="https://digital-commons.usnwc.edu/cgi/viewcontent.cgi?article=1601&amp;context=nwc-review">Jonathan Parshall, Reflecting on Fuchida</a>. Naval War College Review, on the memoir’s errors.</li>

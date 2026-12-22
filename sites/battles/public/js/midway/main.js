@@ -38,9 +38,13 @@ const art = {
       const m = Math.round((battle.hourAt(frame.t) * 60) / 5) * 5, h = Math.floor(m / 60);
       const text = `${((h + 11) % 12) + 1}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
       if (clockEl.textContent !== text) clockEl.textContent = text;
+      // Both admirals left their burning flagships: Nagumo at 10:46 for Nagara, Fletcher at about 1:15 pm for Astoria.
+      for (const [ship, left] of [['Akagi', 10.77], ['Yorktown', 13.25]]) {
+        for (const tag of document.querySelectorAll('.tag')) if (tag.firstChild.textContent.split(' ')[0] === ship) tag.lastChild.hidden = battle.hourAt(frame.t) > left;
+      }
       draw(frame);
     } };
   },
 };
 
-player = window.battle = mountPlayer({ battle, art, shots, whole });
+player = window.battle = mountPlayer({ battle, art, shots, whole, closest: 26, lowest: 0.14 });

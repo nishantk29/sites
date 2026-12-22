@@ -10,5 +10,5 @@ export const BATTLES = [
   { slug: 'ayacucho', name: 'Ayacucho', year: '1824', place: 'Peru' },
   { slug: 'gettysburg', name: 'Gettysburg', year: '1863', place: 'United States' },
   { slug: 'adwa', name: 'Adwa', year: '1896', place: 'Ethiopia' },
-  { slug: 'midway', name: 'Midway', year: '1942', place: 'Pacific Ocean' },
+  { slug: 'midway', name: 'Midway', year: '1942', place: 'Pacific Ocean', art: 'Japanese colour woodblock', ready: true },
 ];

@@ -21,10 +21,10 @@ export function hourAt(t) {
 
 export const CHAPTERS = [
   { t: 0, title: 'Launch before sunrise', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'kateSoryu'], text: 'At 4:30 in the morning, 240 nautical miles north-west of Midway, Vice Admiral Nagumo’s four carriers launch 108 aircraft to bomb the American base. He believes no American carrier is near. In fact three are waiting to the east, because US codebreakers had worked out much of the plan.' },
-  { t: 17, title: 'Bombs on Midway', focus: ['kateSoryu', 'marines'], text: 'Radar warns the island and every plane that can fly takes off. About 25 Marine fighters meet the raid, and 16 of them are shot down. The bombs wreck buildings but leave the runways usable. The strike’s leader, Lieutenant Tomonaga, radios that a second attack is needed.' },
+  { t: 17, title: 'Bombs on Midway', focus: ['kateSoryu', 'marines'], text: 'Radar warns the island and every plane that can fly takes off. About 25 Marine fighters meet the raid, and 15 of them are shot down. The bombs wreck buildings but leave the runways usable. The strike’s leader, Lieutenant Tomonaga, radios that a second attack is needed.' },
   { t: 32, title: 'Midway hits back', focus: ['hiryu', 'akagi', 'avengers', 'henderson', 'fortresses'], text: 'Bombers from the island find the Japanese fleet and attack in separate groups. None scores a hit, and many are shot down. At 7:15 Nagumo orders his reserve planes rearmed with bombs for a second raid. To the east, Enterprise and Hornet have already begun launching.' },
   { t: 50, title: 'A carrier is sighted', focus: ['akagi', 'hiryu', 'kateSoryu', 'toneScout', 'enterprise', 'hornet', 'yorktown'], text: 'A search plane from the cruiser Tone reports what looks like an American carrier. Nagumo wants torpedoes put back on his planes, but first he must land the Midway strike before it runs out of fuel. He then turns north-east, towards the Americans. The rearming goes on below, in closed hangars.' },
-  { t: 64, title: 'The torpedo squadrons', focus: ['soryu', 'kaga', 'hiryu', 'vt8', 'vt6', 'vt3'], text: 'Three American torpedo squadrons arrive one after another, low and slow. Of 41 planes, 35 are lost, and no torpedo hits. The attacks keep the Japanese carriers turning and their decks busy with fighters, so no counterstrike can be brought up.' },
+  { t: 64, title: 'The torpedo squadrons', focus: ['soryu', 'kaga', 'hiryu', 'vt8', 'vt6', 'vt3'], text: 'Three American torpedo squadrons arrive one after another, low and slow. Of 41 planes, 35 are lost in the attacks, and no torpedo hits. The attacks keep the Japanese carriers turning and their decks busy with fighters, so no counterstrike can be brought up.' },
   { t: 81, title: 'Three carriers in minutes', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'mcclusky', 'leslie', 'best'], text: 'Just after 10:20, dive bombers from Enterprise and Yorktown arrive high overhead from two directions, at the same moment by luck. Kaga, Sōryū and Akagi are hit. Their attack planes are not on deck. They are in the hangars, fuelled and partly armed, and the fires there cannot be stopped.' },
   { t: 98, title: 'Hiryū strikes back', focus: ['hiryu', 'yorktown', 'hiryuVals', 'yorktownPatrol'], text: 'Only Hiryū is untouched. Rear Admiral Yamaguchi sends 18 dive bombers and 6 fighters after the Americans. Wildcats shoot down most of the bombers, but seven get through to Yorktown and three bombs hit. She stops, burning.' },
   { t: 114, title: 'Yorktown is hit again', focus: ['yorktown', 'hiryu', 'tomonaga'], text: 'Yorktown’s crew put out the fires and get her moving. Tomonaga leads ten torpedo planes from Hiryū in an aircraft with a damaged fuel tank, knowing he cannot return. They take her for a different, undamaged carrier. Two torpedoes hit. Listing badly, she is abandoned.' },
@@ -75,7 +75,7 @@ const usEscorts = [
 export const SHIPS = [
   ship('akagi', 'japan', 'akagi', shift([...KIDO, ...HURT], 6, 7), { label: 'Akagi 赤城', who: 'Nagumo', fire: [[90.4, 0], [93, 0.75], [120, 0.9], [DURATION, 0.8]] }),
   ship('kaga', 'japan', 'kaga', shift([...KIDO, ...HURT], -6, 6, [{ t: 161, alive: 1 }, { t: 161.1, alive: 0 }].map((k) => ({ ...k, x: -6, z: -1.2 }))),
-    { label: 'Kaga 加賀', fire: [[84.6, 0], [87, 1], [150, 1], [161, 0.7], [164, 0]] }),
+    { label: 'Kaga 加賀', tag: [0, 1.5], fire: [[84.6, 0], [87, 1], [150, 1], [161, 0.7], [164, 0]] }),
   ship('soryu', 'japan', 'soryu', shift([...KIDO, ...HURT], -6, -7, [{ t: 157, alive: 1 }, { t: 157.1, alive: 0 }].map((k) => ({ ...k, x: -6, z: -14.4 }))),
     { label: 'Sōryū 蒼龍', fire: [[88.6, 0], [91, 1], [148, 0.9], [157, 0.7], [160, 0]] }),
   ship('hiryu', 'japan', 'hiryu', shift(NORTH, 6, -6), { label: 'Hiryū 飛龍', who: 'Yamaguchi', fire: [[142.6, 0], [145, 1], [DURATION, 0.85]] }),
@@ -132,8 +132,8 @@ export const PLANES = [
   // From Midway itself.
   air('patrolBoat', 'america', 'pby', 1, { from: ['midway', 0, 1], label: 'Flying boat', keys: [
     { t: 0, x: 26, z: 48, w: 1, d: 1, h: 6 }, { t: 9, x: -22, z: 0 }, { t: 14, x: -26, z: 2 }, { t: 22, x: -14, z: 14 }, { t: 30, x: 24, z: 46 } ], to: ['midway', 30, 31] }),
-  air('marines', 'america', 'wildcat', 25, { from: ['midway', 13, 16], to: ['midway', 28, 31], lost: 16, label: 'Marine fighters', keys: [
-    { t: 12, x: 30, z: 52, w: 10, d: 5, h: 9.5, alive: 1 }, { t: 18, x: 25, z: 46, gone: 0 }, { t: 21, x: 28, z: 49, w: 18, d: 14, h: 8, gone: 9 }, { t: 25, x: 31, z: 52, gone: 16 }, { t: 30, x: 34, z: 55, w: 8, d: 5, h: 4 } ] }),
+  air('marines', 'america', 'wildcat', 25, { from: ['midway', 13, 16], to: ['midway', 28, 31], lost: 15, label: 'Marine fighters', keys: [
+    { t: 12, x: 30, z: 52, w: 10, d: 5, h: 9.5, alive: 1 }, { t: 18, x: 25, z: 46, gone: 0 }, { t: 21, x: 28, z: 49, w: 18, d: 14, h: 8, gone: 9 }, { t: 25, x: 31, z: 52, gone: 15 }, { t: 30, x: 34, z: 55, w: 8, d: 5, h: 4 } ] }),
   air('avengers', 'america', 'avenger', 6, { from: ['midway', 15, 16.5], to: ['midway', 44, 46], lost: 5, label: 'Avengers and Marauders', keys: [
     { t: 14, x: 30, z: 48, w: 5, d: 2, h: 5, alive: 1 }, { t: 18, x: 20, z: 40 }, { t: 32, x: -14, z: 6, h: 3, gone: 0 }, { t: 35.5, x: -24, z: -8, h: 1.2, gone: 3 }, { t: 37.5, x: -30, z: -16, gone: 5 }, { t: 40, x: -20, z: 2, h: 2 }, { t: 45, x: 24, z: 44 } ] }),
   air('marauders', 'america', 'b26', 4, { from: ['midway', 15.5, 17], to: ['midway', 44, 46], lost: 2, keys: [
