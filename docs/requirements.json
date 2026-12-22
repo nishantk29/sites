@@ -1137,6 +1137,15 @@
     },
     {
       "id": "R-128",
+      "rule": "Reelmap pages open on a full band of its teal with its own picture leading, with no boxes, rules or paper ground",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-129",
       "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1145,7 +1154,7 @@
       "note": ""
     },
     {
-      "id": "R-129",
+      "id": "R-130",
       "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1154,7 +1163,7 @@
       "note": ""
     },
     {
-      "id": "R-130",
+      "id": "R-131",
       "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1163,7 +1172,7 @@
       "note": ""
     },
     {
-      "id": "R-131",
+      "id": "R-132",
       "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1172,7 +1181,7 @@
       "note": ""
     },
     {
-      "id": "R-132",
+      "id": "R-133",
       "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1181,7 +1190,7 @@
       "note": ""
     },
     {
-      "id": "R-133",
+      "id": "R-134",
       "rule": "Power's gas turbine page is a live 3D machine, not an isometric drawing: scrolling takes it apart, dragging turns it, a word lights its part, pointing at a part names it; it rests by itself, honours Reduce Motion, and shows a still picture where 3D graphics or scripts are missing",
       "source": "owner ask 2026-12-22",
       "scope": "sites/power",
@@ -1190,7 +1199,7 @@
       "note": ""
     },
     {
-      "id": "R-134",
+      "id": "R-135",
       "rule": "Power's 3D pages are judged by eye for composition, lighting, materials, particles and atmosphere, on a phone and a laptop, in light and dark; the gas turbine is shown to the owner before the other six machines are built",
       "source": "owner ask 2026-12-22",
       "scope": "sites/power",
@@ -1199,7 +1208,7 @@
       "note": "A person looks at fresh screenshots of the assembled, exploded and close-up views. No test can judge this."
     },
     {
-      "id": "R-135",
+      "id": "R-136",
       "rule": "Power's calculator covers eight markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1208,7 +1217,7 @@
       "note": ""
     },
     {
-      "id": "R-136",
+      "id": "R-137",
       "rule": "All seven Power machine pages (gas turbine, combined cycle, nuclear, hydro, wind, solar, battery) are live 3D scenes to the turbine's standard, built as drafts that are not live until the owner approves",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1217,7 +1226,7 @@
       "note": ""
     },
     {
-      "id": "R-137",
+      "id": "R-138",
       "rule": "Power is pictures first and not boxy: the home page, plant types and calculator show each plant by a picture of its 3D model, and machine pages hand on to the next plant by its picture",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1226,7 +1235,7 @@
       "note": ""
     },
     {
-      "id": "R-138",
+      "id": "R-139",
       "rule": "Power has no paper look: each kind of plant has a full area of colour that its picture fills, with no ruled lines on off-white, and headers and footers at the same level",
       "source": "owner ask 2026-12-22",
       "scope": "all",

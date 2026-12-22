@@ -5,6 +5,7 @@ import { icon } from '../icons';
 import { vpnPicker } from '../pickers';
 import { providerLogo } from '../poster';
 import { openServicesSheet } from '../services-sheet';
+import { hero } from './hero';
 import { onChange, prefs } from '../store';
 import { setTheme, themeChoice, type ThemeChoice } from '../theme';
 import { mergeProviders } from '../../shared/normalize';
@@ -69,10 +70,10 @@ function services(): { el: HTMLElement; refresh(): void } {
 export function renderSettings(main: HTMLElement): () => void {
   const mine = services();
   main.append(
+    h('div', { class: 'page-band' }, hero(true, h('h1', { class: 'page-h', tabindex: -1 }, 'Settings'), h('p', { class: 'lede' }, 'Your services, your VPN and how Reelmap looks.'))),
     h(
       'div',
       { class: 'wrap settings' },
-      h('h1', { class: 'page-h', tabindex: -1 }, 'Settings'),
       appearance(),
       mine.el,
       section('vpn', 'My VPN', vpnPicker(prefs.vpn(), (id) => prefs.setVpn(id)), h('p', { class: 'small' }, 'The watch steps name this VPN.')),

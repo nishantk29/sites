@@ -572,6 +572,7 @@ Reused code, fonts and data:
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
 - [Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)](https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1. Files: `public/fonts/instrument-sans-latin-var.woff2`, `public/fonts/instrument-sans-latin-ext-var.woff2`, `public/fonts/instrument-sans-OFL.txt`
 - [Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
+- [Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film](https://github.com/topojson/world-atlas), Public domain (Natural Earth); world-atlas ISC, three.js MIT. Files: `public/img/globe-film.webp`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
 Uses TMDB data and image.tmdb.org images through a validated proxy.
