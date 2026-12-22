@@ -140,7 +140,8 @@ function layScenery(cells) {
   for (const g of groves) for (let i = 0; i < 3 + Math.floor(g.r * 0.9); i++) {
     const a = rand() * 6.283, d = Math.sqrt(rand()) * g.r, x = g.x + Math.cos(a) * d * 1.5, z = g.z + Math.sin(a) * d;
     if (z > -35 && z < -18.5 && Math.abs(x) < 51) continue;
-    if (z > -14.5 || (x > 54 && z < -30 && z > -52) || (x < -62 && z < -46)) continue;
+    // No trees on the written names, or just in front of them where a trunk would stand across a character.
+    if (z > -14.5 || (x > 54 && x < 70 && z < -19 && z > -44) || (x < -62 && z < -46)) continue;
     tree(x, z, [0, 0, 1, 1, 2, 2, 3, 5]);
   }
   for (let i = 0; i < 16; i++) { const x = -76 + rand() * 152; if (clear(x)) continue; tree(x, 16 + rand() * 3, [3, 4, 4, 5, 1], 0.9); }
@@ -217,18 +218,19 @@ export function create(canvas, army) {
     const strength = Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.6;
     const tick = Math.floor(clockNow * 7 + f.phase * 3);
     const tall = size * (0.85 + 0.3 * Math.sin(clockNow * 9 + f.phase * 5)) * (0.5 + strength * 0.6);
-    put(pick('flame', tick + i), x + Math.sin(clockNow * 5 + f.phase) * 0.15, 1.2, z + 0.05, tall * 0.8, tall, 0.95 * Math.min(1, strength * 1.6), 0, (tick + i) % 2 === 0);
-    if (i % 2) put(pick('flame', tick + i + 1), x + 1.1, 1.4, z + 0.04, tall * 0.55, tall * 0.7, 0.9 * strength, 0, tick % 2 === 1);
+    put(pick('flame', tick + i), x + Math.sin(clockNow * 5 + f.phase) * 0.15, 1.2, z + 0.05, tall * 0.8, tall, 0.95 * Math.min(1, strength * 1.6), 0, (tick + i) % 2 === 0, glow);
+    if (i % 2) put(pick('flame', tick + i + 1), x + 1.1, 1.4, z + 0.04, tall * 0.55, tall * 0.7, 0.9 * strength, 0, tick % 2 === 1, glow);
     if (!smoky) return;
     for (let k = 0; k < 2; k++) {
       const age = (since * 0.16 + clockNow * 0.07 + f.luck + k * 0.5) % 1, reach = age * (20 + f.luck * 12);
       put(pick('smoke', i + k), x + WIND[0] * reach + Math.sin(f.phase + age * 5) * 1.6, 3 + age * 9, z + WIND[1] * reach, 7 + age * 17, 7 + age * 17, (1 - age) ** 1.2 * 0.85 * strength, f.phase + age * 0.8, false, 1, 1);
     }
     const spark = (since * 0.5 + clockNow * 0.5 + f.phase) % 1;
-    put(cells.ember[0], x + WIND[0] * spark * 9 + Math.sin(f.phase * 9 + spark * 9), 3 + spark * 8, z + WIND[1] * spark * 9, 0.5, 0.5, (1 - spark) * strength);
+    put(cells.ember[0], x + WIND[0] * spark * 9 + Math.sin(f.phase * 9 + spark * 9), 3 + spark * 8, z + WIND[1] * spark * 9, 0.5, 0.5, (1 - spark) * strength, 0, false, glow);
   }
 
-  let clockNow = 0;
+  // By lamplight everything on the sheet is dimmer except the fire, which keeps its own light.
+  let clockNow = 0, glow = 1;
   const SHIPS = { caoShip: [6.7, 5.45], caoBoat: [4.7, 2.9], alliedShip: [5, 5.2], alliedBoat: [4.3, 2.75], fireShip: [5.1, 4.95], fireShipSail: [5.1, 4.95] };
   // Which ship a figure of a fleet is: a few tall warships among many small covered boats.
   function shipOf(unit, f, i, t) {
@@ -349,6 +351,7 @@ export function create(canvas, army) {
     gl.bindVertexArray(quad);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
+    glow = night ? 1.28 : 1;
     compose(t, clock);
     const forward = [cam.x - eye[0], -eye[1], cam.z - eye[2]], l = Math.hypot(...forward);
     forward.forEach((v, i) => { forward[i] = v / l; });

@@ -6,7 +6,11 @@
 :root { --battle-font: "ZCOOL XiaoWei", Literata, serif; }
 .han { font-family: "Ma Shan Zheng", serif; }
 .battle h1, .chapter h2, .prose h2 { font-weight: 400; }
-.battle h1 .han { margin-left: var(--s2); color: #b2371d; }
+/* Cinnabar for the name in Chinese. On a phone the title sits on the page, so the dark theme needs a lighter red to stay readable. */
+:root { --cinnabar-ink: #b2371d; }
+[data-theme="dark"] { --cinnabar-ink: #e2694b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cinnabar-ink: #e2694b; } }
+.battle h1 .han { margin-left: var(--s2); color: var(--cinnabar-ink); }
 /* The picture is an old sheet of paper; it keeps its own colour in both themes, a little dimmer in the dark one. */
 .stage { background: #e9dfc5; }
 .is-flat.stage { background: #1c1713; }
@@ -17,5 +21,6 @@
   /* The title sits on the painting like the slip of paper pasted on a scroll; the telling like a colophon. */
   .theatre .title { background: rgb(239 230 205 / 0.9); color: #1a1714; border-left: 4px solid #b2371d; }
   .theatre .title h1 { letter-spacing: 0; }
+  .theatre .title h1 .han { color: #b2371d; }
   .theatre .chapter { background: rgb(239 230 205 / 0.94); border-top-color: #1a1714; }
 }

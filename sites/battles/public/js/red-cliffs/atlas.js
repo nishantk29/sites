@@ -426,9 +426,9 @@ export function paintNames(font, rect, size = 2048) {
     c.font = `${tall * k}px ${font}`; c.fillStyle = INK; c.globalAlpha = alpha;
     [...text].forEach((ch, i) => c.fillText(ch, (x - rect.x) * k, (z - rect.z + i * tall * 1.04) * k));
   };
-  put('赤壁', 52, 22, 9, 0.9);
+  put('赤壁', 52, 24, 8.4, 0.9);
   put('乌林', 62, -36, 7, 0.82);
-  put('长江', 68, -3.4, 6.4, 0.5);
+  put('长江', -2, -3.2, 6, 0.5);
   put('华容道', -71, -54, 4.6, 0.62);
   // The seal under the title: the two characters again, cut in red.
   const sx = (52 - rect.x) * k, sz = (40.5 - rect.z) * k, s = 5.2 * k;
