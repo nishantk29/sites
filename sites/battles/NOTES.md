@@ -6,7 +6,7 @@ Named "Battles" and served at battles.hatethespurs.com (owner, 2026-12-22). All 
 - Famous battles brought to life with simulations; educational, fun, beautiful. Art leads the design.
 - Ten battles, all agreed: Cannae 216 BC, Red Cliffs 208, Agincourt 1415, First Panipat 1526, Siege of Malta 1565,
   Austerlitz 1805, Ayacucho 1824, Gettysburg 1863, Adwa 1896, Midway 1942. Also short "how it worked" pieces (trebuchet, legion).
-- Art of each place: Cannae as a Roman mosaic, Red Cliffs as a Chinese ink scroll, Panipat as a Mughal miniature; others open.
+- Art of each place: Cannae as a Roman mosaic, Red Cliffs as the river at night in the colours of Han lacquer, Panipat as a Mughal miniature; others open.
   Check the art really belongs to the place and period, and say on the page when a style is later than its battle.
 - A headline font per battle that matches its art, plus one reading font shared by all. Body 16 to 18px, line height about 1.5,
   lines under 75 characters, contrast 4.5:1, real italics only. Avoid Inter, Roboto, Open Sans, Lato, Poppins, Montserrat,

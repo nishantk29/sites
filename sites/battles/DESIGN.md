@@ -2,6 +2,15 @@
 
 The owner's words: bring history to life, make it fun to learn from, make it beautiful, and let the art be the focus of the design. Each battle is drawn in the art of its own place and time. Sophisticated, not whimsical. These are the choices made on purpose; read them before changing the look.
 
+## Redesign (2026-12-22, being tried on Red Cliffs first)
+
+The rules below this section describe the older pages, which the other nine battles still use. The new direction:
+
+- No paper look. A battle fills the screen at its own hour and light; the words lie on the picture, with no plates or panels.
+- Armies and fleets move as living formations: they follow one another, turn, scatter, burn and sink. The camera moves with the action. All of it stops under reduced motion.
+- Teach the strategy over the scene in short lines: what each side wanted, why it worked, and one sentence to take away. Any "what if" is marked as a teaching aid, not history.
+- One filled button. The other ways to move are underlined words.
+
 ## The picture leads
 
 - The picture fills the first screen, edge to edge. From 900px wide the title and the telling sit over its left side on two plates, and the picture slides right from under them (`--picture-shift` on the stage, read by the player). On a phone the title sits above the picture and the buttons, slider and telling below it, all on the first screen. On a phone held sideways the picture takes the left of the screen at full height and stays put, and the title, buttons and telling sit in a column beside it.
