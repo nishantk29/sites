@@ -86,7 +86,7 @@ html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
 /* a short phone: the gaps close up so the playfield keeps the height */
 @media (orientation:portrait) and (max-height:42rem){.ar-game{gap:var(--f-s1);padding-block:var(--f-s1) max(var(--f-s1),env(safe-area-inset-bottom))}.ar-pad{row-gap:var(--f-s1)}}
 @media (orientation:landscape) and (max-height:32rem){
-  .ar-game{max-width:none;display:grid;grid-template-columns:1fr minmax(10rem,14rem);grid-template-rows:auto 1fr auto;gap:var(--f-s2) var(--f-s3)}
+  .ar-game{max-width:none;display:grid;grid-template-columns:1fr minmax(10rem,18rem);grid-template-rows:auto 1fr auto;gap:var(--f-s2) var(--f-s3)}
   .ar-stage{grid-column:1;grid-row:1 / 4}.ar-stats{grid-column:2;grid-row:1}.ar-pad{grid-column:2;grid-row:2;align-self:end}.ar-bar{grid-column:2;grid-row:3}
 }
 @media (prefers-reduced-motion:reduce){.ar-tile .f-btn{transition:none}.ar-tile .f-btn:active{transform:none}}

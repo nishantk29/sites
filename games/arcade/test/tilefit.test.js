@@ -68,8 +68,23 @@ test('tilefit: a greedy bot clears sampled levels', () => {
       // place through the pointer path: pick from the tray, drop over the target cell
       const sh = tray[sel], w = Math.max(...sh.map((q) => q[0])) + 1, h = Math.max(...sh.map((q) => q[1])) + 1;
       const px = t.OX + (best.x + w / 2) * t.CELL, py = t.OY + (best.y + h / 2) * t.CELL + 90;
-      g.pointer(60 + sel * 120, t.TRAY_Y + 60, 'down'); g.pointer(px, py, 'move'); g.pointer(px, py, 'up');
+      g.pointer(60 + sel * 120, t.TRAY_Y + 60, 'down'); g.pointer(px, py - 60, 'move'); g.pointer(px, py, 'move'); g.pointer(px, py, 'up');
     }
     assert.ok(g.cleared, `tilefit level ${n}: lines ${g.lines} gems ${g.gems} over ${g.over} trays ${g.trays}`);
   }
+});
+
+test('tilefit: a tap on the tray only picks a shape; tapping the board and Place puts it there', () => {
+  const g = t.create({ level: 1 }), cells = () => g.debug().b.flat().filter(Boolean).length;
+  for (const i of [1, 2, 0]) { g.pointer(60 + i * 120, t.TRAY_Y + 30, 'down'); g.pointer(62 + i * 120, t.TRAY_Y + 32, 'move'); g.pointer(62 + i * 120, t.TRAY_Y + 32, 'up'); }
+  assert.equal(cells(), 0);
+  const size = g.debug().tray[0].length;
+  g.pointer(t.OX + 150, t.OY + 150, 'down'); g.pointer(t.OX + 150, t.OY + 150, 'up');
+  g.act('place', true);
+  assert.equal(cells(), size); assert.equal(g.debug().tray[0], null);
+});
+test('tilefit: a drag cut short by a pause goes back to the tray', () => {
+  const g = t.create({ level: 1 });
+  g.pointer(60, t.TRAY_Y + 60, 'down'); g.pointer(180, 300, 'move'); g.pointer(180, 300, 'cancel'); g.pointer(180, 300, 'up');
+  assert.ok(g.debug().tray[0] && g.debug().b.flat().every((c) => !c));
 });

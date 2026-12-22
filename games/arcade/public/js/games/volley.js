@@ -24,7 +24,9 @@ export function levelSpec(n) {
     const row = Array(COLS).fill(null);
     const bricks = 2 + Math.floor(r() * Math.min(4, 2 + n / 40));
     const cap = Math.max(2, Math.min(balls * 1.6, 2 + n / 4 + i * 0.6));
-    for (let k = 0; k < bricks; k++) row[Math.floor(r() * COLS)] = { hp: Math.min(Math.floor(cap), 1 + Math.floor(r() * cap)) };
+    // bricks start anywhere from one hit up; later levels lift the weakest ones, so there are fewer easy gaps
+    const low = Math.min(0.6, n / 100);
+    for (let k = 0; k < bricks; k++) row[Math.floor(r() * COLS)] = { hp: Math.min(Math.floor(cap), 1 + Math.floor((low + (1 - low) * r()) * cap)) };
     const free = row.map((c, x) => (c ? -1 : x)).filter((x) => x >= 0);
     const kinds = [BALL, ...(n >= 4 ? [LINE] : []), ...(n >= 10 ? [SWERVE] : [])];
     if (free.length && (i % 2 === 0 || r() < 0.3)) row[free[Math.floor(r() * free.length)]] = { power: i % 2 === 0 ? BALL : kinds[Math.floor(r() * kinds.length)] };
@@ -36,7 +38,8 @@ export function levelSpec(n) {
 export const starsFor = (turns, par) => (turns <= par ? 3 : turns <= par + 4 ? 2 : 1);
 
 // Aim: angle in radians from straight up, kept away from flat shots.
-export const MAX_AIM = (80 * Math.PI) / 180;
+// No flatter than this: near-level shots zigzag down the whole wall, and at 80 degrees holding one won every level.
+export const MAX_AIM = (65 * Math.PI) / 180;
 export const aimVec = (a) => ({ vx: Math.sin(a) * SPEED, vy: -Math.cos(a) * SPEED });
 
 // The playfield model, separate from drawing so tests and the aim guide can run it.
@@ -137,6 +140,7 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
   };
   g.pointer = (x, y, phase) => {
     if (phase === 'down' && vol) { fast = true; return; }
+    if (phase === 'cancel') { aiming = false; return; }
     if (vol) return;
     if (phase === 'down') aiming = true;
     if (!aiming) return;

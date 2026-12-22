@@ -5,7 +5,7 @@ import { W, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'tilefit', name: 'Tilefit', accent: '#D9A3C7',
-  how: ['Drag a shape from the tray onto the board. Fill a whole row or column to clear it.', 'Each level asks for a number of cleared lines, or for every gem freed (a gem goes when its row or column clears).', 'Use all three shapes to get a new tray. If none of them fits anywhere, the level is over. Keys: arrows move, N picks the next shape, Space places.'],
+  how: ['Drag a shape from the tray onto the board. Or tap a shape, tap the board to line it up, and press Place. Fill a whole row or column to clear it.', 'Each level asks for a number of cleared lines, or for every gem freed (a gem goes when its row or column clears).', 'Use all three shapes to get a new tray. If none of them fits anywhere, the level is over. Keys: arrows move, N picks the next shape, Space places.'],
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], up: ['ArrowUp', 'w'], down: ['ArrowDown', 's'], next: ['n', 'Tab'], place: [' ', 'Enter'] },
   buttons: [{ act: 'next', label: 'Next shape' }, { act: 'place', label: 'Place' }],
@@ -103,6 +103,13 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
   const shapeSize = (sh) => [Math.max(...sh.map((c) => c[0])) + 1, Math.max(...sh.map((c) => c[1])) + 1];
   // Board cell under a dragged shape, with the shape drawn above the finger so the finger does not hide it.
   const dropCell = (px, py, sh) => { const [w, h] = shapeSize(sh); return { x: Math.round((px - OX) / CELL - w / 2), y: Math.round((py - 90 - OY) / CELL - h / 2) }; };
+  // A touch on the board itself lines the picked shape up there, ready for Place.
+  const aim = (x, y) => {
+    const sh = tray[sel];
+    if (!sh) return;
+    const [w, h] = shapeSize(sh), at = (v, size) => Math.max(0, Math.min(N - size, Math.round(v - size / 2)));
+    cur = { x: at((x - OX) / CELL, w), y: at((y - OY) / CELL, h) };
+  };
   g.act = (name, down) => {
     if (!down || g.over) return;
     if (name === 'next') { for (let k = 1; k <= 3; k++) if (tray[(sel + k) % 3]) { sel = (sel + k) % 3; break; } }
@@ -111,9 +118,17 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
   };
   g.pointer = (x, y, phase) => {
     if (phase === 'down') {
-      if (y > TRAY_Y - 10) { const i = Math.max(0, Math.min(2, Math.floor(x / 120))); if (tray[i]) { sel = i; drag = { i, x, y }; } }
-    } else if (phase === 'move' && drag) { drag.x = x; drag.y = y; cur = dropCell(x, y, tray[drag.i]); }
-    else if (phase === 'up' && drag) { const c = dropCell(x, y, tray[drag.i]); doPlace(drag.i, c.x, c.y); drag = null; }
+      if (y > TRAY_Y - 10) { const i = Math.max(0, Math.min(2, Math.floor(x / 120))); if (tray[i]) { sel = i; drag = { i, x, y, x0: x, y0: y, moved: false }; } } else aim(x, y);
+    } else if (phase === 'move' && drag) {
+      drag.x = x; drag.y = y;
+      if (Math.hypot(x - drag.x0, y - drag.y0) > 12) drag.moved = true;
+      if (drag.moved) cur = dropCell(x, y, tray[drag.i]);
+    } else if (phase === 'move' && y <= TRAY_Y - 10) aim(x, y);
+    else if (phase === 'up' && drag) {
+      // a tap only picks the shape; it takes a drag to place it
+      if (drag.moved) { const c = dropCell(x, y, tray[drag.i]); doPlace(drag.i, c.x, c.y); }
+      drag = null;
+    } else if (phase === 'cancel') drag = null;
   };
   g.step = () => { if (flashT > 0) flashT--; };
   const tile = (c, x, y, s, v) => {

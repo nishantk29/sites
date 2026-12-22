@@ -185,6 +185,7 @@ function begin() {
     document.getElementById('ar-best').textContent = `Best ${fmt(Math.max(g.best, g.score))}`;
     paintInfo(g.info ? g.info() : '');
   };
+  run.hud = hud;
   let lastScore = -1, n = 0;
   run.loop = createLoop({
     step: () => g.step(),
@@ -194,7 +195,7 @@ function begin() {
 }
 
 function finish() {
-  run.state = 'over'; run.loop.stop();
+  run.state = 'over'; run.loop.stop(); run.hud();
   const g = run.g, key = keyFor(run);
   g.draw(run.ctx);
   if (run.prog) {
@@ -204,7 +205,7 @@ function finish() {
     const next = () => { run.level = Math.min(n + 1, LEVELS); ready(); };
     setOverlay(panel(h('h2', { class: 'ar-panel__title' }, g.cleared ? `Level ${n} cleared` : `Level ${n} failed`),
       g.cleared ? h('p', { class: 'ar-panel__stars', 'aria-label': `${g.stars} of 3 stars` }, stars) : null,
-      h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : `Level best ${fmt(Math.max(was, g.score))}`),
+      h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : was ? `Level best ${fmt(was)}` : 'Not cleared yet'),
       g.cleared && n < LEVELS ? h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-next', onclick: next }, `Next level ${n + 1}`) : null,
       h('button', { type: 'button', class: `f-btn f-btn--${g.cleared ? 'secondary' : 'primary'}`, id: 'ar-again', onclick: begin }, g.cleared ? 'Replay' : 'Try again'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'),
@@ -225,7 +226,7 @@ function levelSelect(page = 0) {
   page = Math.max(0, Math.min(pages - 1, page));
   const cells = [];
   for (let n = page * 30 + 1; n <= Math.min(LEVELS, page * 30 + 30); n++) {
-    const locked = n > open, st = p.stars[n] || 0;
+    const locked = n > open, st = Math.min(3, p.stars[n] || 0);
     const b = h('button', { type: 'button', class: 'ar-lv', 'data-level': n, disabled: locked, 'aria-label': locked ? `Level ${n}, locked` : `Level ${n}${st ? `, ${st} stars` : ''}`, 'data-state': locked ? 'locked' : st ? 'done' : 'open' },
       h('span', { class: 'ar-lv__n' }, String(n)), h('span', { class: 'ar-lv__s', 'aria-hidden': 'true' }, locked ? '·' : '★'.repeat(st) || '–'));
     b.addEventListener('click', () => { run.level = n; ready(); });
@@ -242,6 +243,7 @@ function levelSelect(page = 0) {
 
 function pause() {
   if (!run || run.state !== 'playing') return;
+  run.release(); // a button or finger held now is let go, as its release will not reach a paused game
   run.state = 'paused'; run.loop.stop(); run.g.draw(run.ctx);
   setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Paused'), howList(),
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-resume', onclick: resume }, 'Resume'),
@@ -265,15 +267,19 @@ function bindInput(canvas) {
   run.onKeyUp = (e) => { const act = map[e.key.toLowerCase()]; if (act && run?.state === 'playing') run.g.act(act, false); };
   addEventListener('keydown', run.onKey); addEventListener('keyup', run.onKeyUp);
   const pos = (e) => { const r = canvas.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H]; };
-  let down = false;
+  let down = false, at = [0, 0];
+  run.release = () => {
+    for (const act of new Set([...Object.keys(run.mod.meta.keys), ...run.mod.meta.buttons.map((b) => b.act)])) run.g.act(act, false);
+    if (down) { down = false; run.g.pointer?.(at[0], at[1], 'cancel'); }
+  };
   const send = (phase) => (e) => {
     if (!run || run.state !== 'playing') return;
     if (phase === 'down') { down = true; canvas.setPointerCapture?.(e.pointerId); } else if (!down) return;
-    if (phase === 'up') down = false;
-    const [x, y] = pos(e); run.g.pointer?.(x, y, phase);
+    if (phase === 'up' || phase === 'cancel') down = false;
+    at = pos(e); run.g.pointer?.(at[0], at[1], phase);
   };
   canvas.addEventListener('pointerdown', send('down')); canvas.addEventListener('pointermove', send('move'));
-  canvas.addEventListener('pointerup', send('up')); canvas.addEventListener('pointercancel', send('up'));
+  canvas.addEventListener('pointerup', send('up')); canvas.addEventListener('pointercancel', send('cancel'));
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 

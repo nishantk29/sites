@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LEVELS } from '../public/js/engine.js';
 import * as st from '../public/js/games/stackfall.js';
-import { COLS, ROWS } from '../public/js/games/dropline.js';
+import * as dl from '../public/js/games/dropline.js';
+const { COLS, ROWS } = dl;
 
 test('stackfall 1-300: every rock row has exactly one gap, the top 10 rows start empty, jobs cycle, speed and rise are bounded', () => {
   const jobs = new Set();
@@ -57,5 +58,13 @@ test('stackfall: a simple bot clears sampled levels of every job', () => {
     const g = st.create({ level: n });
     play(g);
     assert.ok(g.cleared && g.stars >= 1, `stackfall level ${n} (${g.job}): rows ${g.lines}, rock ${st.rockLeft(g.board)}, over ${g.over}, pieces ${g.pieces}`);
+  }
+});
+// Dropline shares the board and pieces, so the same bot plays it.
+test('dropline: a simple bot clears sampled levels', () => {
+  for (const n of [1, 8, 43, 75, 150, 300]) {
+    const g = dl.create({ level: n });
+    play(g);
+    assert.ok(g.cleared && g.stars >= 1, `dropline level ${n}: rows ${g.lines}/${g.goal}, over ${g.over}`);
   }
 });

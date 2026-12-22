@@ -51,7 +51,7 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
   g.info = () => `Level ${level}  ${Math.min(100, Math.round((p.x / spec.end) * 100))}%  Seeds ${g.seeds}`;
   const jump = () => { if (p.ground && !p.loop) { p.vy = -JUMP; p.ground = false; sfx.blip(420, 0.05, 'triangle'); } };
   g.act = (name, down) => { if (name !== 'jump') return; if (down && !held) jump(); held = down; };
-  g.pointer = (x, y, phase) => { if (phase === 'down') g.act('jump', true); else if (phase === 'up') g.act('jump', false); };
+  g.pointer = (x, y, phase) => { if (phase === 'down') g.act('jump', true); else if (phase === 'up' || phase === 'cancel') g.act('jump', false); };
   const fail = () => { g.over = true; sfx.blip(120, 0.3, 'sawtooth'); };
   g.step = () => {
     if (g.over) return;

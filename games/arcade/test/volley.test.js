@@ -53,3 +53,14 @@ test('volley: create plays a turn from aim to landing', () => {
   for (let i = 0; i < 4000 && g.debug().vol; i++) g.step();
   assert.ok(!g.debug().vol && g.score > 0);
 });
+
+test('volley: holding the flattest angle every turn is no way through the late levels', () => {
+  let won = 0, tried = 0;
+  for (let n = 200; n <= 300; n += 5) for (const a of [v.MAX_AIM, -v.MAX_AIM]) {
+    const f = v.newField(v.levelSpec(n));
+    let r;
+    do r = v.runVolley(f, a); while (!r.clear && !r.lost);
+    tried++; if (r.clear) won++;
+  }
+  assert.ok(won / tried < 0.6, `the flattest shot cleared ${won} of ${tried} late levels`);
+});

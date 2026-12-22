@@ -5,7 +5,7 @@ import { W, H, PAL, clamp, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'rally', name: 'Rally', accent: PAL.barley,
-  how: ['Slide your finger or use the arrow keys to move the bottom paddle.', 'Send the ball past the computer at the top. Reach the level\'s target first to clear it; win by more for more stars.', 'The ball gets faster with every return. Hit it near the edge of the paddle to change its angle. Later levels add a post in mid-court.'],
+  how: ['Slide your finger or use the arrow keys to move the bottom paddle.', 'Send the ball past the computer at the top. Reach the level\'s target first to clear it; win by more for more stars.', 'The ball gets faster with every return, and the computer tires in a long rally. Hit it near the edge of the paddle to change its angle. Later levels add a post in mid-court.'],
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'right', label: 'Right', hold: true }],
@@ -46,6 +46,9 @@ export function aiMove(level, x, aim) {
   const L = typeof level === 'object' ? level : LEVELS[level] || LEVELS.hard;
   return clamp(x + clamp(aim - x, -L.speed, L.speed), PW / 2, W - PW / 2);
 }
+// The computer tires in a long rally: after TIRE returns its aim is off to one side by more each time, so a rally always ends.
+export const TIRE = 12;
+export const tiredness = (returns) => Math.max(0, returns - TIRE) * 6;
 export function aiAim(level, ball, rand) {
   const L = typeof level === 'object' ? level : LEVELS[level] || LEVELS.hard;
   const base = ball.vy < 0 ? (L.predict ? predictX(ball, PY_CPU + PH) : ball.x) : W / 2 + (ball.x - W / 2) * 0.3;
@@ -62,8 +65,8 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
   const level = aiFor(n, LEVELS[opts.level] ? opts.level : 'hard'), spec = levelSpec(n), TGT = spec.target;
   const g = { score: 0, over: false, best, me: 0, cpu: 0, won: false, cleared: false, stars: 0, target: TGT };
   const me = { x: W / 2 }, cpu = { x: W / 2 }, post = spec.post ? { ...spec.post, y: H / 2 - 5, h: 10, dir: 1 } : null;
-  let ball, serveT = 60, aim = W / 2, tick = 0, held = {}, flash = 0, toward = 1, trail = [];
-  const serve = (dir) => { toward = dir; ball = { x: W / 2, y: H / 2 + (post ? dir * -40 : 0), vx: (rand() - 0.5) * 2, vy: dir * spec.serve, r: 7 }; serveT = 50; trail = []; };
+  let ball, serveT = 60, aim = W / 2, tick = 0, held = {}, flash = 0, toward = 1, trail = [], returns = 0, drift = 0;
+  const serve = (dir) => { toward = dir; ball = { x: W / 2, y: H / 2 + (post ? dir * -40 : 0), vx: (rand() - 0.5) * 2, vy: dir * spec.serve, r: 7 }; serveT = 50; trail = []; returns = 0; drift = 0; };
   serve(-1);
   g.info = () => `Level ${n}  You ${g.me}/${TGT}  Computer ${g.cpu}/${TGT}`;
   g.act = (name, down) => { held[name] = down; };
@@ -80,7 +83,7 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
     if (held.left) me.x -= 6; if (held.right) me.x += 6;
     me.x = clamp(me.x, PW / 2, W - PW / 2);
     tick++;
-    if (tick % level.react === 0) aim = aiAim(level, ball, rand);
+    if (tick % level.react === 0) aim = aiAim(level, ball, rand) + drift;
     if (post && post.slide) { post.x += post.dir * post.slide; if (post.x < 20 || post.x + post.w > W - 20) post.dir *= -1; }
     cpu.x = aiMove(level, cpu.x, aim);
     if (serveT > 0) { serveT--; return; }
@@ -89,7 +92,7 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
     if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); sfx.blip(260, 0.02); }
     if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx); sfx.blip(260, 0.02); }
     if (ball.vy > 0 && ball.y + ball.r >= PY_ME && ball.y - ball.r <= PY_ME + PH && Math.abs(ball.x - me.x) <= PW / 2 + ball.r) {
-      const v = bounce(ball, me, -1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_ME - ball.r; sfx.blip(330, 0.04);
+      const v = bounce(ball, me, -1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_ME - ball.r; drift = tiredness(++returns) * (rand() < 0.5 ? -1 : 1); sfx.blip(330, 0.04);
     }
     if (ball.vy < 0 && ball.y - ball.r <= PY_CPU + PH && ball.y + ball.r >= PY_CPU && Math.abs(ball.x - cpu.x) <= PW / 2 + ball.r) {
       const v = bounce(ball, cpu, 1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_CPU + PH + ball.r; sfx.blip(400, 0.04);

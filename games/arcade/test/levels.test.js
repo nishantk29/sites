@@ -110,6 +110,7 @@ test('coil 1-300: free cells all join up, no one-wide dead ends, the start lane 
       }
       assert.ok(open >= 2, `level ${n}: dead end at ${x},${y}`);
     }
+    assert.equal(co.pocketCells(s.blocks, s.wrap).size, 0, `level ${n}: a pocket the line can enter but not leave`);
     for (let x = 2; x < co.COLS; x++) assert.ok(!s.blocks.has(k(x, 14)), `level ${n}: start lane`);
     assert.ok(free.length >= 300, `level ${n}: room to grow (${free.length})`);
     assert.ok(s.goal >= 6 && s.goal <= 30 && s.slow >= 5 && s.slow <= 10);
@@ -163,4 +164,28 @@ test('rally: a tracking paddle wins sampled levels on Hard', () => {
     for (let i = 0; i < 200000 && !g.over; i++) { const { ball: b, cpu } = g.debug(); g.pointer(b.x + (cpu.x > 180 ? 22 : -22), 500, 'move'); g.step(); }
     assert.ok(g.over && g.cleared, `rally level ${n}: ${g.me}-${g.cpu}`);
   }
+});
+test('coil: a pocket behind a one-wide neck is found', () => {
+  // row 2 and the wall below it shut off the top two rows but for one gap at 5,2
+  const blocks = new Set(Array.from({ length: co.COLS }, (_, x) => x + ',2').filter((c) => c !== '5,2'));
+  assert.equal(co.pocketCells(blocks, false).size, 2 * co.COLS + 1); // the gap itself has one way in too
+  blocks.delete('9,2');
+  assert.equal(co.pocketCells(blocks, false).size, 0);
+});
+test('rally: no rally goes on for ever, even at the top level on Hard', () => {
+  const g = ry.create({ opts: { level: 'hard' }, level: 300, rand: rng(7) });
+  let i = 0;
+  for (; i < 60 * 60 * 8 && !g.over; i++) { const { ball: b, cpu } = g.debug(); g.pointer(b.x + (cpu.x > 180 ? 22 : -22), 500, 'move'); g.step(); }
+  assert.ok(g.cleared, `still ${g.me}-${g.cpu} after ${Math.round(i / 3600)} minutes`);
+  assert.equal(ry.tiredness(ry.TIRE), 0); assert.ok(ry.tiredness(ry.TIRE + 1) > 0);
+});
+test('breakwall: a win with extra lives still gives 1 to 3 stars', () => {
+  let extra = false;
+  for (let seed = 1; seed <= 12; seed++) {
+    const g = bw.create({ level: 1, rand: rng(seed) });
+    g.act('launch', true);
+    for (let i = 0; i < 40000 && !g.over; i++) { const b = g.debug().ball; g.pointer((b ? b.x : 180) + Math.sin(i / 23) * 26, 500, 'move'); if (b?.stuck) g.act('launch', true); g.step(); }
+    if (g.cleared) { extra ||= g.lives > 3; assert.ok(g.stars >= 1 && g.stars <= 3, `seed ${seed}: ${g.stars} stars with ${g.lives} lives`); }
+  }
+  assert.ok(extra, 'no sample won with extra lives');
 });

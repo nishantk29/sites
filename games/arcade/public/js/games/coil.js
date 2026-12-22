@@ -35,8 +35,26 @@ export function reachable(blocks, wrap) {
   }
   return seen;
 }
+// Free cells the line could enter but not leave: every way back to the spawn head passes one same cell.
+const RING = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+export function pocketCells(blocks, wrap) {
+  const all = reachable(blocks, wrap), shut = new Set();
+  // a cell can only be a neck if the free cells around it fall into two or more separate runs
+  const neckLike = (at) => {
+    const [x, y] = at.split(',').map(Number);
+    const free = RING.map(([dx, dy]) => all.has(wrap ? key((x + dx + COLS) % COLS, (y + dy + ROWS) % ROWS) : key(x + dx, y + dy)));
+    return free.filter((f, i) => f && !free[(i + 7) % 8]).length > 1;
+  };
+  for (const neck of all) {
+    if (neck === key(8, 14) || shut.has(neck) || !neckLike(neck)) continue;
+    const live = reachable(new Set([...blocks, neck]), wrap);
+    if (live.size < all.size - 1) for (const c of all) if (c !== neck && !live.has(c)) shut.add(c);
+  }
+  return shut;
+}
 // Level n. Blocks come as short seeded bars; then every dead end (a free cell with one way out) and every pocket the
-// line cannot reach is filled in, so all free cells join up and no pellet can sit at the end of a one-wide corridor.
+// line cannot reach is filled in, so all free cells join up and no pellet can sit at the end of a one-wide corridor. So is
+// every pocket behind a one-wide neck: a long line that goes in fills the neck behind it and cannot get out.
 export function levelSpec(n) {
   const r = rng(levelSeed('coil', n));
   const wrap = n >= 12 && n % 3 === 0;
@@ -54,9 +72,12 @@ export function levelSpec(n) {
       const open = around(x, y, wrap).filter((c) => c && !blocks.has(key(c[0], c[1]))).length;
       if (open <= 1) { blocks.add(key(x, y)); changed = true; }
     }
+    if (changed) continue;
+    const live = reachable(blocks, wrap);
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!live.has(key(x, y))) blocks.add(key(x, y));
+    // filling a pocket can leave its neck a dead end, so go round again
+    for (const c of pocketCells(blocks, wrap)) { blocks.add(c); changed = true; }
   }
-  const live = reachable(blocks, wrap);
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!live.has(key(x, y))) blocks.add(key(x, y));
   return { wrap, blocks, goal: Math.min(30, 6 + Math.floor(n / 6)), slow: Math.max(5, 10 - Math.floor(n / 30)), gold: n >= 5, seed: levelSeed('coil', n) };
 }
 // Moves per pellet for three stars; slower is two, any clear is one.
