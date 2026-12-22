@@ -431,7 +431,7 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="map"] { grid-template-columns: minmax(0, 1fr) 21rem; }
 }
 @media (min-width: 1440px) {
-  .views[data-tab="map"] { margin-inline: min(0px, (100% - min(100vw - 2 * var(--margin), 110rem)) / 2); }
+  .views[data-tab="map"] { --map-w: min(100vw - 2 * var(--margin), 110rem); margin-inline: calc((100% - var(--map-w)) / 2); }
 }
 /* Tablets: the key gets its own row, since the buttons leave it no room. */
 @media (min-width: 768px) and (max-width: 999px) {
