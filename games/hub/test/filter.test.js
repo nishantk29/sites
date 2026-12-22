@@ -63,7 +63,8 @@ test("Tonight's pick: the same game all day, a different one the next, only game
 test('labels: players read the same on every tile, from the numbers', () => {
   assert.deepEqual(['mafia', 'hearts', 'fourgroups', 'propertydeal'].map((id) => S.playersShort(byId(id))), ['5+ players', '1-4 players', '1 player', '2-5 players']);
   assert.equal(S.howPlayed(byId('imposter')), "One phone or everyone's own");
-  assert.equal(S.howPlayed(byId('hearts')), 'One phone');
+  assert.equal(S.howPlayed(byId('hearts')), "One phone or everyone's own");
+  assert.equal(S.howPlayed(byId('spades')), 'One phone');
   assert.equal(S.note(byId('wordladder')), "Today's puzzle");
 });
 test('works offline: every visible game; only the room-only games need a connection, and they are hidden', () => {
