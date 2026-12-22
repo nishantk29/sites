@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { buildArmy, poseAt, place, chapterAt } from '../public/js/engine/timeline.js';
 import { UNITS, CHAPTERS, DURATION, RIVER, MEN_PER_FIGURE } from '../public/js/red-cliffs/battle.js';
 
@@ -98,3 +99,38 @@ test('the retreat ends in the north-west, towards Huarong, with the allies behin
 test('the same moment always looks the same', () => {
   assert.deepEqual(buildArmy(UNITS, 208), buildArmy(UNITS, 208));
 });
+
+// The page itself: what it must say, whatever else changes. It is built by `node pages.mjs`.
+const html = readFileSync(new URL('../public/red-cliffs/index.html', import.meta.url), 'utf8');
+const prose = html.slice(html.indexOf('<div class="prose">'), html.indexOf('</main>'));
+const section = (title) => { const from = prose.indexOf(`<h2>${title}</h2>`); assert.ok(from >= 0, `the page has "${title}"`); const to = prose.indexOf('<h2>', from + 4); return prose.slice(from, to < 0 ? undefined : to); };
+
+test('the page keeps the history apart from the novel', () => {
+  const part = section('History and the novel');
+  assert.match(part, /Only in the novel/);
+  for (const scene of ['east wind', 'boats of straw', 'chaining his ships', 'Guan Yu']) assert.ok(part.includes(scene), `names the novel's ${scene}`);
+  // None of the novel's scenes is told as fact in the chapters.
+  for (const c of CHAPTERS) assert.doesNotMatch(c.text, /Zhuge Liang|altar|straw|chain|Guan Yu/, c.title);
+});
+
+test('the page says the ink style is far later than the battle', () => {
+  const part = section('About the art');
+  assert.match(part, /not<\/em> how anyone in 208 would have painted/);
+  assert.match(part, /about 900 years younger/);
+});
+
+test('the page says what is uncertain, marks its guess, and links its sources', () => {
+  const doubt = section('What is uncertain');
+  for (const point of ['Where it happened', 'What decided it', 'How many fire ships', 'The dead']) assert.ok(doubt.includes(point), point);
+  assert.match(doubt, /is a guess/);
+  const links = section('Sources').match(/<a href="https:\/\/[^"]+"/g) || [];
+  assert.ok(links.length >= 8, `eight sources are linked, found ${links.length}`);
+  assert.ok(links.some((l) => l.includes('wikisource.org')), 'the Chinese text itself is one of them');
+});
+
+test('the page gives the numbers the picture is drawn from, in plain text', () => {
+  assert.match(section('The numbers'), /220,000 to 240,000/);
+  assert.match(section('Reading the picture'), /roughly <span id="scale">1000<\/span> men/);
+  assert.doesNotMatch(prose.replace(/<[^>]+>/g, ''), /\u2014|NaN|undefined/, 'no em dash or stray value in the text');
+});
+
