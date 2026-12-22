@@ -2,6 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt, place, chapterAt } from '../public/js/engine/timeline.js';
 import { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, CARTS, DITCH, SHOTS } from '../public/js/panipat/battle.js';
+import { readFileSync } from 'node:fs';
+import { cartLine } from '../public/js/panipat/ground.js';
+
+// The page as it ships, and its words without the markup.
+const html = readFileSync(new URL('../public/panipat/index.html', import.meta.url), 'utf8');
+const words = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 const army = buildArmy(UNITS, 1526);
 const unit = (id) => army.find((u) => u.id === id);
@@ -90,4 +96,41 @@ test('losses: between Babur’s count and the later reports for the Sultan, few 
 
 test('the same moment always looks the same', () => {
   assert.deepEqual(buildArmy(UNITS, 1526), buildArmy(UNITS, 1526));
+});
+
+test('the page says the painting style is later than the battle', () => {
+  assert.match(words, /not a picture from 1526/);
+  assert.match(words, /no picture of the battle survives from that time/);
+  assert.match(words, /about 65 years later/);
+});
+
+test('the page says the main account is the winner’s own, and that the other side left none', () => {
+  assert.match(words, /it is still the winner’s account/);
+  assert.match(words, /Nothing written at the time survives from the Sultan’s side/);
+  assert.match(words, /The main source, and one side’s/);
+});
+
+test('the page says what is uncertain and links its sources', () => {
+  for (const doubt of ['The date.', 'Which way they faced.', 'Which side the Sultan leaned to.', 'What the guns did.', 'The dead.']) assert.ok(words.includes(doubt), doubt);
+  const sources = html.slice(html.indexOf('<h2>Sources</h2>'));
+  const links = [...sources.matchAll(/<a href="(https:\/\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length >= 6, `sources are linked, found ${links.length}`);
+  assert.ok(links.some((l) => l.includes('gutenberg.org')), 'the memoir itself is linked');
+});
+
+test('the numbers the page gives for the picture are the numbers drawn', () => {
+  const thousands = (n) => Math.round(n / 1000).toLocaleString('en') + ',000';
+  assert.ok(words.includes(`about ${thousands(men(side('babur')))} men for Babur`), thousands(men(side('babur'))));
+  assert.ok(words.includes(`about ${thousands(men(side('lodi')))} for the Sultan`), thousands(men(side('lodi'))));
+  const dead = men(side('lodi')) - men(side('lodi'), DURATION);
+  assert.ok(dead > 19000 && dead < 20000 && words.includes('nearly 20,000 of the Sultan’s men dead'), `${dead} dead drawn`);
+  assert.ok(words.includes(`The ${unit('elephants').figures.length} elephants stand for hundreds`));
+  assert.ok(words.includes(`the ${cartLine(CARTS).filter((spot) => spot.kind === 'cart').length} carts for about 700`));
+  assert.ok(words.includes(`One figure stands for about ${MEN_PER_FIGURE} soldiers`));
+});
+
+test('the page loads its fonts from its own folder', () => {
+  const css = readFileSync(new URL('../public/css/panipat.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(html + css, /fonts\.googleapis|fonts\.gstatic/);
+  for (const [, file] of css.matchAll(/url\("?(\/fonts\/[^")]+)"?\)/g)) readFileSync(new URL(`../public${file}`, import.meta.url));
 });

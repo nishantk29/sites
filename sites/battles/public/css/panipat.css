@@ -5,4 +5,6 @@
 .stage { background: #131830; }
 .tag { background: #f5ebd1; border-left: 0; border-bottom: 3px solid #b5342a; outline: 1px solid #35251a; }
 .tag--lodi { border-bottom-color: #2a4f8f; }
-.k--warm { background: #c8402a; } .k--cool { background: #2a4f8f; } .k--grey { background: #6f7680; } .k--fallen { background: #c9c4a8; }
+.k--warm { background: #c8402a; } .k--cool { background: #2a4f8f; } .k--grey { background: #6f7680; } .k--fallen { background: #a89c8c; }
+/* This page has sections of two and three paragraphs; give them air between. */
+.prose p + p, .prose .table-wrap + p { margin-top: var(--s3); }
