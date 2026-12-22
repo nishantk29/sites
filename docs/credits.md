@@ -463,6 +463,8 @@ Reused code, fonts and data:
 
 - [Cinzel (typeface)](https://github.com/NDISCOVER/Cinzel), SIL Open Font License 1.1. Files: `public/fonts/cinzel-latin-700-normal.woff2`, `public/fonts/cinzel-OFL.txt`
 - [Literata (typeface)](https://github.com/googlefonts/literata), SIL Open Font License 1.1. Files: `public/fonts/literata-latin-400-normal.woff2`, `public/fonts/literata-latin-400-italic.woff2`, `public/fonts/literata-latin-600-normal.woff2`, `public/fonts/literata-OFL.txt`
+- [ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)](https://github.com/googlefonts/zcool-xiaowei), SIL Open Font License 1.1. Files: `public/fonts/zcool-xiaowei-latin.woff2`, `public/fonts/zcool-xiaowei-OFL.txt`
+- [Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)](https://github.com/googlefonts/mashanzheng), SIL Open Font License 1.1. Files: `public/fonts/ma-shan-zheng-red-cliffs.woff2`, `public/fonts/ma-shan-zheng-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
