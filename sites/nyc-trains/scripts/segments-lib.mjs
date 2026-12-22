@@ -16,6 +16,9 @@ export function cutBetween(line, a, b, from = 0) {
   return { pts: [a, ...line.slice(i + 1, j), b], end: j };
 }
 
+/** How long a line is, in degrees of latitude: enough to compare two cuts of the same track. */
+export const lineLength = (line) => line.slice(1).reduce((sum, p, i) => sum + Math.sqrt(d2(line[i], p)), 0);
+
 export function median(a) {
   const s = [...a].sort((x, y) => x - y);
   return s.length ? s[Math.floor(s.length / 2)] : 0;

@@ -1047,6 +1047,15 @@
     },
     {
       "id": "R-118",
+      "rule": "NYC Trains: trains glide along the track between feed updates: a refresh never jumps a train or rolls it back, and a held train or a quiet feed eases to a stop",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/unit/motion.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-119",
       "rule": "First Panipat (battles site) is drawn as a Mughal miniature come to life; its page says the painting style is later than the battle and that Babur's memoir, the main source, is one side's account",
       "source": "owner ask 2026-12-21",
       "scope": "sites/battles",
@@ -1055,7 +1064,7 @@
       "note": ""
     },
     {
-      "id": "R-119",
+      "id": "R-120",
       "rule": "Battles: art is the focus of the design. Each battle is drawn by the site's own code in the art of its own place and time (Cannae as a Roman floor mosaic) with a headline face to match, and the page says so when a style is later than its battle",
       "source": "owner ask 2026-12-21",
       "scope": "sites/battles",
@@ -1064,7 +1073,7 @@
       "note": "A person looks at the screenshots the play-through saves; sites/battles/DESIGN.md records the choices"
     },
     {
-      "id": "R-120",
+      "id": "R-121",
       "rule": "Battles: the home page lets a visitor move between ages and places for all ten battles, and links only the battles that are ready",
       "source": "owner ask 2026-12-21",
       "scope": "sites/battles",
@@ -1073,7 +1082,7 @@
       "note": ""
     },
     {
-      "id": "R-121",
+      "id": "R-122",
       "rule": "Battles: a battle's history is checked against its cited sources, and the page says where the sources or historians disagree",
       "source": "owner ask 2026-12-21",
       "scope": "sites/battles",
@@ -1082,7 +1091,7 @@
       "note": "The test holds the numbers and turns of the battle; reading the sources is a person's job, recorded in sites/battles/NOTES.md"
     },
     {
-      "id": "R-122",
+      "id": "R-123",
       "rule": "Battles is one site with all ten battles at battles.hatethespurs.com: every answer carries the security headers, and a page loads only the site's own files",
       "source": "owner ask 2026-12-22",
       "scope": "sites/battles",
