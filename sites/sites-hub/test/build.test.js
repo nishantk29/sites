@@ -101,3 +101,20 @@ test('each card has an index number and the family tap states, and the page has 
   assert.match(html, /<button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>/);
   assert.ok(fs.statSync('public/pick.js').size < 2000);
 });
+
+test('the hub serves its own typefaces: both files exist with their licences, every page preloads them, and nothing loads from another host', () => {
+  const css = fs.readFileSync('public/site.css', 'utf8');
+  const faces = [...css.matchAll(/@font-face\{[^}]*url\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.deepEqual(faces, ['/fonts/young-serif-400.woff2', '/fonts/familjen-grotesk-var.woff2']);
+  for (const f of [...faces, '/fonts/young-serif-OFL.txt', '/fonts/familjen-grotesk-OFL.txt']) assert.ok(fs.statSync(`public${f}`).size > 1000, f);
+  assert.match(css, /--font:"Familjen Grotesk"/);
+  assert.match(css, /--font-display:"Young Serif"/);
+  for (const p of ['index.html', '404.html', 'help/index.html', 'credits/index.html']) {
+    const page = fs.readFileSync(`public/${p}`, 'utf8');
+    const preloads = [...page.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1]).sort();
+    assert.deepEqual(preloads, [...faces].sort(), p);
+    assert.doesNotMatch(page, /fonts\.(googleapis|gstatic)\.com/, p);
+  }
+  const credited = JSON.parse(fs.readFileSync('app.json', 'utf8')).credits.reusedCode.flatMap((c) => c.files);
+  for (const f of faces) assert.ok(credited.includes(`public${f}`), `${f} is credited in app.json`);
+});
