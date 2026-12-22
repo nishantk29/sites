@@ -392,8 +392,8 @@ function start(m) {
       const e = now.apart;
       p.mesh.position.set(p.at[0] + p.move[0] * e, p.at[1] + p.move[1] * e, p.at[2] + p.move[2] * e);
       if (p.layer === 'cover') {
-        p.mesh.position.y += m.lift * now.cover;
-        const o = clamp(1 - now.cover * (1 - e) * 1.25, 0, 1);
+        if (!p.fades) p.mesh.position.y += m.lift * now.cover; // a front that only fades away, such as a tower's
+        const o = clamp(1 - now.cover * (p.fades ? 1 : 1 - e) * 1.25, 0, 1);
         for (const c of p.chunks) { c.mat.opacity = o; c.mat.depthWrite = o > 0.98; }
         p.mesh.visible = o > 0.02; p.mesh.castShadow = o > 0.6;
       } else if (p.layer === 'rotor') p.mesh.rotation[p.axis || 'x'] = angle * (p.spin || 1);
