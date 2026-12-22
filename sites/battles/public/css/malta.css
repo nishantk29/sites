@@ -28,7 +28,7 @@
   .theatre .title { background: rgb(43 26 19 / 0.82); color: #f6ecd4; max-width: 23em; }
   .theatre .title h1 { font-size: 44px; letter-spacing: 0; }
   .theatre .chapter { background: var(--plaster); color: var(--umber); border-top-color: var(--chalk); width: 23em; }
-  .is-flat .flat-note { padding-left: calc(23em + var(--s6)); }
+  .is-flat .flat-note { left: auto; width: calc(100% - 25em); }
   .siege { grid-area: 1 / 1; z-index: 1; justify-self: end; align-self: start; display: block; width: 11em; margin: var(--s4); padding: var(--s3); background: var(--plaster); color: var(--umber); border-top: 4px solid var(--chalk); pointer-events: none; }
   .siege #day { display: block; }
   .siege #date { margin-top: var(--s2); font-size: 20px; letter-spacing: -0.01em; }
