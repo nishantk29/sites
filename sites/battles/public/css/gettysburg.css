@@ -1,0 +1,10 @@
+/* Gettysburg: Besley, a revival of the Clarendon type of 1845 that printers in the United States were using in the 1860s. */
+@font-face { font-family: Besley; src: url(/fonts/besley-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Besley; src: url(/fonts/besley-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+:root { --battle-font: Besley, serif; }
+.stage { background: #332b25; }
+.tag { background: #f3ead3; border-left-color: #2f5788; }
+.tag--confederate { border-left-color: #a8382a; }
+.hour { position: absolute; left: 8px; bottom: 8px; margin: 0; padding: 2px 8px; background: #f3ead3; color: #1f1914; font-family: Besley, serif; font-weight: 700; font-size: 16px; pointer-events: none; }
+.is-flat .hour { display: none; }
+.k--union { background: #2f5788; } .k--confederate { background: #a8382a; } .k--down { background: #8d8778; }
