@@ -144,8 +144,29 @@ export function mergeRequirements(base, ours, theirs) {
   return { text: clashes.length ? null : JSON.stringify({ ...t, entries: merged }, null, 2) + '\n', renumbered, clashes };
 }
 
+// Git often merges docs/requirements.json without a conflict and still leaves two rules with one number (each side added its
+// rule at a different spot). Settle that from the merge's own three versions; returns false when a person has to.
+const LEDGER = 'docs/requirements.json';
+function settleQuietLedger() {
+  const ids = JSON.parse(readFileSync(join(root, LEDGER), 'utf8')).entries.map((e) => e.id);
+  if (new Set(ids).size === ids.length) return true;
+  const rev = (r) => { const x = spawnSync('git', ['rev-parse', '-q', '--verify', `${r}^{commit}`], { cwd: root, encoding: 'utf8' }); return x.status === 0 ? x.stdout.trim() : null; };
+  // The merge is still open (MERGE_HEAD), or git already committed it because nothing conflicted.
+  const [ours, theirs] = rev('MERGE_HEAD') ? [rev('HEAD'), rev('MERGE_HEAD')] : [rev('HEAD^1'), rev('HEAD^2')];
+  if (!ours || !theirs) return true; // not a merge: requirements.mjs names the repeated number
+  const at = (r) => git('show', `${r}:${LEDGER}`);
+  return applyLedger(mergeRequirements(at(git('merge-base', ours, theirs).trim()), at(ours), at(theirs)));
+}
+function applyLedger(m) {
+  if (m.clashes.length) { console.log(`requirements: both sides changed ${m.clashes.join(', ')}; settle ${LEDGER} by hand`); return false; }
+  if (m.renumbered.length) console.log(`requirements: renumbered this branch's entries ${m.renumbered.join(', ')} (update any reference to them)`);
+  writeFileSync(join(root, LEDGER), m.text);
+  return true;
+}
+
 async function resolveConflicts() {
   const conflicted = git('diff', '--name-only', '--diff-filter=U').split('\n').filter(Boolean);
+  if (!conflicted.includes(LEDGER) && !settleQuietLedger()) return { settled: [], left: [LEDGER] };
   if (!conflicted.length) { console.log('No conflicted files. Running a plain regen.'); return { settled: [], left: [] }; }
   const pure = await pureOutputs();
   const settled = [], left = [];
@@ -153,11 +174,9 @@ async function resolveConflicts() {
     let text = null;
     if (pure.has(f) || isDsCopy(f) || f === 'games/README.md') text = stage(3, f) ?? stage(2, f);
     else if (isSw(f)) text = mergeSw(f);
-    else if (f === 'docs/requirements.json') {
-      const m = mergeRequirements(stage(1, f), stage(2, f), stage(3, f));
-      text = m.text;
-      if (m.clashes.length) console.log(`requirements: both sides changed ${m.clashes.join(', ')}; settle docs/requirements.json by hand`);
-      else if (m.renumbered.length) console.log(`requirements: renumbered this branch's entries ${m.renumbered.join(', ')} (update any reference to them)`);
+    else if (f === LEDGER) {
+      (applyLedger(mergeRequirements(stage(1, f), stage(2, f), stage(3, f))) ? settled : left).push(f);
+      continue;
     }
     if (text === null) { left.push(f); continue; }
     writeFileSync(join(root, f), text);

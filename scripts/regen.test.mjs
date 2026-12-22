@@ -47,15 +47,21 @@ test('an edit to an old entry survives from either side; the same field changed 
   assert.deepEqual([both.text, both.clashes], [null, ['R-001 rule']]);
 });
 
-test('regen --resolve settles a real merge: both branches added the same rule number and changed the same stamp', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'regen-merge-'));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  // Only the tracked files, as they are in the working tree, in a repo of their own.
+// A repo of its own holding this one's tracked files, as they are in the working tree, on a branch called start.
+function repoCopy(dir) {
   const files = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).stdout.split('\0').filter((f) => f && existsSync(join(ROOT, f)));
   for (const f of files) cpSync(join(ROOT, f), join(dir, f));
   const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...a], { cwd: dir, encoding: 'utf8', maxBuffer: 1 << 26 }); return { ...r, ok: r.status === 0 }; };
   const node = (...a) => spawnSync(process.execPath, a, { cwd: dir, encoding: 'utf8' });
   const ledger = () => JSON.parse(readFileSync(join(dir, 'docs/requirements.json'), 'utf8')).entries;
+  git('init', '-q', '-b', 'start'); git('add', '-A', '-f'); git('commit', '-qm', 'start');
+  return { git, node, ledger };
+}
+
+test('regen --resolve settles a real merge: both branches added the same rule number and changed the same stamp', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'regen-merge-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const { git, node, ledger } = repoCopy(dir);
   const change = (branch, rule) => {
     git('checkout', '-q', '-b', branch, 'start');
     assert.equal(node('scripts/requirements.mjs', '--add', rule, '--source', 'test').status, 0);
@@ -65,7 +71,6 @@ test('regen --resolve settles a real merge: both branches added the same rule nu
     assert.equal(r.status, 0, r.stdout + r.stderr);
     git('commit', '-qam', rule);
   };
-  git('init', '-q', '-b', 'start'); git('add', '-A', '-f'); git('commit', '-qm', 'start');
   const before = ledger().length;
   change('theirs', 'rule from main'); change('ours', 'rule from the branch');
   assert.ok(!git('merge', 'theirs').ok, 'the merge conflicts');
@@ -80,4 +85,25 @@ test('regen --resolve settles a real merge: both branches added the same rule nu
   assert.equal(new Set(ledger().map((e) => e.id)).size, before + 2, 'every number is used once');
   const check = node('scripts/regen.mjs', '--check');
   assert.equal(check.status, 0, check.stdout + check.stderr);
+});
+
+test('regen --resolve also renumbers when git merged the ledger without a conflict and left one number twice', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'regen-quiet-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const { git, node, ledger } = repoCopy(dir);
+  const file = join(dir, 'docs/requirements.json');
+  const before = ledger();
+  const add = (branch, rule, at) => {
+    git('checkout', '-q', '-b', branch, 'start');
+    const doc = JSON.parse(readFileSync(file, 'utf8'));
+    doc.entries.splice(at, 0, { ...before[0], id: 'R-900', rule });
+    writeFileSync(file, JSON.stringify(doc, null, 2) + '\n');
+    git('commit', '-qam', rule); // the .md view is left alone, so nothing conflicts
+  };
+  add('theirs', 'rule from main', before.length); add('ours', 'rule from the branch', 40);
+  assert.ok(git('merge', '-q', '--no-edit', 'theirs').ok, 'git sees no conflict');
+  assert.equal(ledger().filter((e) => e.id === 'R-900').length, 2, 'and leaves the number twice');
+  const r = node('scripts/regen.mjs', '--resolve');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.deepEqual(ledger().slice(before.length).map((e) => `${e.id} ${e.rule}`), ['R-900 rule from main', 'R-901 rule from the branch']);
 });
