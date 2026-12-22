@@ -73,6 +73,16 @@ describe('what is shown (owner decision 2026-12-21)', () => {
     expect(counts.kept).toBeLessThan(promises.length / 2);
   });
 
+  it('no news never counts as Stuck or Not started: those rules ask for a record, and an Unknown promise still cites what was read', () => {
+    const all = mamdani.items.filter((i) => i.section !== 'action');
+    for (const item of all) {
+      expect(item.rule.stalled, item.id).not.toMatch(/nothing further|has not moved for|no (official )?record|not voted on it within/i);
+      expect(item.rule.not_started, item.id).not.toMatch(/has been (published|introduced|announced)\.$/);
+      expect(item.sources.length, item.id).toBeGreaterThan(0);
+    }
+    expect(all.some((i) => i.status === 'unknown')).toBe(true);
+  });
+
   it('a rule that needs the State says so', () => {
     for (const id of ['fare-free-buses', 'millionaire-tax-2-percent', 'corporate-tax-11-5', 'end-mayoral-control', 'universal-free-childcare']) {
       expect(mamdani.items.find((i) => i.id === id).rule.needsState, id).toMatch(/State|state/);
