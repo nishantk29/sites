@@ -507,6 +507,26 @@
   :root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__sun{display:block}}
 @media print{.f-theme-toggle{display:none}}
 
+/* the one menu (owner, 2026-12-22): one button at the end of the top bar; the rows are full-width controls */
+.f-nav-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--f-btn-h);height:var(--f-btn-h);margin:0 0 0 auto;padding:0;
+  border:0;border-radius:var(--f-r-inset);background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.f-nav-btn:hover{background:var(--f-wash)}
+.f-nav-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.f-nav-btn svg{width:24px;height:24px}
+.f-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--f-btn-h) + var(--f-s4)) max(var(--f-margin),calc((100% - var(--f-maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--f-margin));margin:0;padding:var(--f-s2);
+  border:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
+.f-nav:popover-open{display:grid;gap:var(--f-s1)}
+.f-nav[popover] > a,.f-nav[popover] > .f-theme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:var(--f-s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--f-btn-h);margin:0;padding:0 var(--f-s3);
+  border-radius:var(--f-r-inset);color:inherit;font:inherit;font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.2;text-align:left;text-decoration:none}
+.f-nav > a:hover{background:var(--f-wash)}
+.f-nav > a:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
+.f-nav svg{flex:none;width:24px;height:24px}
+.f-nav .f-family-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.f-nav > .f-theme-toggle::after{content:"Dark mode"}
+.f-nav > .f-theme-toggle[aria-pressed="true"]::after{content:"Light mode"}
+@supports not selector(:popover-open){.f-nav-btn{display:none}.f-nav{display:flex;margin-left:auto}}
+@media print{.f-nav-btn{display:none}}
+
 /* search field: icon inside with real left padding (text starts 48px in, clear of the 20px icon at 16px), the optional
    button outside at the same 52px. No shadow on either. */
 .f-search{display:grid;gap:var(--f-s2);min-width:0}

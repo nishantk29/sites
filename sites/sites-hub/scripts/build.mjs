@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { themeButton } from '../../../packages/foundation/theme.mjs';
-import { helpIcon } from '../../../packages/foundation/components.mjs';
+import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -61,8 +61,13 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
 // The hub has its own top and bottom (scripts/site-identity.json): the name set as a masthead, no bar, and a large sign-off.
 // The class names, the theme button and the help link are the shared ones, so the family's checks still read them.
 const top = ({ h1 = false, current = '' } = {}) => {
-  const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
-  return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}<span class="mast__tools">${themeButton('nk-')}<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a></span></div></header>`;
+  const brand = `<a class="nk-top__brand" href="/"><img class="nk-top__icon" src="/favicon-dark.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs</span></a>`;
+  const rows = [
+    `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
+    themeButton('nk-'),
+    `<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}<span>Help</span></a>`,
+  ];
+  return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
 };
 const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer>` + EGG_SCRIPT;
 

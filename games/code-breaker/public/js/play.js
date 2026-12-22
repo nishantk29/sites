@@ -182,9 +182,9 @@ export function guardLeave({ inProgress = () => false, isHost = () => false, goH
     ? confirm({ title: 'End the game for everyone?', body: 'Everyone playing is taken out of the game. This can’t be undone.', ok: 'End game', cancel: 'Resume', danger: true })
     : confirm({ title: 'Leave this game?', body: saves ? 'Your game is saved. Open it again to pick up where you left off.' : 'You will lose this game if you leave.', ok: 'Leave', cancel: 'Resume' }));
   doc.addEventListener('click', async (e) => {
-    const a = e.target.closest?.('.f-header-home, .f-header-gn');
+    const a = e.target.closest?.('.f-header-home, .f-header-gn, .f-nav__home');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    const logo = a.classList.contains('f-header-home');
+    const logo = !a.classList.contains('f-header-gn');
     const playing = inProgress();
     if (!logo && !playing) return; // the Game Night link is a plain link when nothing is in progress
     e.preventDefault();

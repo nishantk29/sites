@@ -1,4 +1,4 @@
-/* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): the name as a masthead, six full screens, one per site,
+/* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, six full screens, one per site,
    each with its own tint and one thing drawn for it, and a large sign-off. No boxes: type, space and colour do the sorting.
    Young Serif for names and headings, Familjen Grotesk for everything else, both SIL OFL 1.1 and served from /fonts/. */
 @font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/young-serif-400.woff2") format("woff2")}
@@ -39,19 +39,19 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .site{box-sizing:border-box}
 
-/* The masthead: the name, large, with the two tools at its right. No bar and no rule. */
-.nk-top{position:static;border:0;background:transparent}
-.nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s4) 0 0}
-.nk-top__brand{display:inline-flex;align-items:center;min-height:var(--control-h);min-width:0;font-family:var(--font-display)}
-.nk-top__name{font-size:var(--fs-title2);line-height:var(--lh-title2);min-width:0;overflow-wrap:anywhere}
-.mast{margin:0;min-width:0}
-.home .nk-top__name{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-weight:var(--w-regular)}
-.mast__tools{display:flex;align-items:center;gap:var(--s2);flex:none}
-.home .nk-top__in{align-items:flex-start}
+/* The top and the foot are one deep shade, light ink on it in both modes: the logo and name, and one menu button. */
+.nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
+:root[data-theme="dark"] :is(.nk-top,.nk-foot){--band:#220812}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nk-top,.nk-foot){--band:#220812}}
+.nk-top{position:static;border:0}
+.nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s2) 0}
+.nk-top__brand{display:inline-flex;align-items:center;gap:var(--s3);min-height:var(--control-h);min-width:0;font-family:var(--font-display);color:inherit;text-decoration:none}
+.nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
+.mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
 
 /* The first words: the six sites in one sentence, each name a way down to it. */
 .intro{display:grid;gap:var(--s5);justify-items:start;padding:var(--s5) 0 var(--s6)}
-.intro__line{margin:0;max-width:30em;font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-lead);color:var(--ink-2)}
+.intro__line{margin:0;max-width:30em;font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-lead);color:var(--ink)}
 .jump{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.14em;text-underline-offset:.2em;padding-block:var(--s2)}
 .jump:hover{text-decoration-thickness:.26em}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
@@ -98,13 +98,15 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 }
 @media (prefers-reduced-motion:reduce){.walk{transition:none}}
 
-/* The name, the first words and the first picture are one field of colour, with no bar above it. */
-.home .nk-top{background:var(--t-receipts)}
-.home .intro{width:100%;padding-inline:max(var(--margin),calc((100% - var(--maxw)) / 2));background:var(--t-receipts)}
+/* The first words and the first picture are one field of colour under the bar. */
+.home .intro{width:100%;padding:var(--s7) max(var(--margin),calc((100% - var(--maxw)) / 2)) var(--s6);background:var(--t-receipts)}
 
-/* The end: one calm band, a small sign-off and Credits. */
-.nk-foot{border:0;margin-top:0;background:var(--bg-alt)}
-.nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s5) 0}
-.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-body);min-height:var(--control-h);display:inline-flex;align-items:center}
+/* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. The one fine detail is a
+   thin rule in the seven sites' colours. */
+.nk-foot{border:0;margin-top:0}
+.nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
+.nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 1' preserveAspectRatio='none'%3E%3Cpath fill='%23ff6b7f' d='M0 0h1v1H0z'/%3E%3Cpath fill='%236ea0ff' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233fd0d6' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e0b13f' d='M3 0h1v1H3z'/%3E%3Cpath fill='%234fd29a' d='M4 0h1v1H4z'/%3E%3Cpath fill='%23c08bff' d='M5 0h1v1H5z'/%3E%3Cpath fill='%23ffab73' d='M6 0h1v1H6z'/%3E%3C/svg%3E") 0 0 / 100% 100%}
+.nk-foot a{color:inherit}
+.nk-foot .nk-foot__made{font-family:var(--font-display);font-size:var(--fs-body);font-weight:var(--w-regular);min-height:var(--control-h);display:inline-flex;align-items:center}
 body.home{--page-bottom:0px}
 .home main{padding-bottom:0}
