@@ -1215,6 +1215,15 @@
       "check": "sites/power/test/how-battery.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-137",
+      "rule": "Power is pictures first and not boxy: the home page, plant types and calculator show each plant by a picture of its 3D model, and machine pages hand on to the next plant by its picture",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

@@ -40,8 +40,9 @@ Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for h
 | `tools/web/src/parts.js` | sorts the gas turbine's triangles into the pieces that move on their own |
 | `tools/web/build.mjs` | builds one small `public/how/<page>/scene.js` per page, with what they share in `public/3d/` |
 | `tools/web/poster.mjs` | makes a page's four still pictures (`poster-*.jpg`) |
+| `tools/web/plates.mjs`, `plates.py` | draw each machine alone on a clear background (`public/plates/`), for the home page, plant types, the calculator and the "Next" links |
 
-Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.mjs`. If the look changed, serve `public/` and run `node tools/web/poster.mjs <page> http://localhost:<port>` so the still pictures match. To add a machine, write its entry, geometry and views, and add it to `PAGES` in `build.mjs`.
+Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.mjs`. If the look changed, serve `public/` and run `node tools/web/poster.mjs <page> http://localhost:<port>` so the still pictures match, then `node tools/web/plates.mjs http://localhost:<port>` and `python3 tools/web/plates.py` for the pictures the other pages use. To add a machine, write its entry, geometry and views, and add it to `PAGES` in `build.mjs`.
 
 How it behaves:
 
