@@ -2,8 +2,8 @@
    the hub's warm paper and ink with the game's gold as its one accent. --f-line is ink (the family default is white on black).
    The page follows the system colour scheme; there is no switch. Every pair here is checked at 4.5:1 or better in test/design.test.js. */
 :root{
-  --f-accent:#9A5A2B;
-  --f-on-accent:#FFFFFF;
+  --f-accent:#D18C5E;
+  --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;

@@ -23,8 +23,8 @@ test('contrast: every text pair is at least 4.5:1 in light and dark, outlines at
 });
 
 test('the primary button label passes on the yellow accent in both modes, and the accent stays the same yellow', () => {
-  assert.equal(light['--f-accent'], '#FFC20E');
-  assert.equal(dark['--f-accent'], '#FFC20E');
+  assert.equal(light['--f-accent'], '#D7B261');
+  assert.equal(dark['--f-accent'], '#D7B261');
   assert.ok(ratio(dark['--f-on-accent'], dark['--f-accent']) >= 4.5);
 });
 

@@ -3,8 +3,8 @@
    cards, the seating table, the team inks and the low-opacity night scenery behind the page. */
 
 :root{
-  --f-accent:#A3101D;
-  --f-on-accent:#FFF4E6;
+  --f-accent:#DA827C;
+  --f-on-accent:#1B1A17;
   --f-bg:#1B1410;
   --f-ink:#F1E6D2;
   --f-display-font:var(--f-ui-font);

@@ -6,7 +6,7 @@
    Motion: transform and opacity only, 400ms or less, one ease, fully off under prefers-reduced-motion and when data-fx is off.
    The one exception that loops is the Dial mascot's blink and needle sway (the page's one animated hero, AGENTS.md). */
 :root{
-  --f-accent:#FFC20E;
+  --f-accent:#D7B261;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F4EFE6;

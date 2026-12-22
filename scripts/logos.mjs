@@ -4,8 +4,8 @@
 // static favicon-dark.svg next to it (this script writes it) that pages pick with <picture><source media> and <link rel="icon" media>.
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { contrast } from '../packages/nk-design-system/scripts/palettes.mjs';
 
 export const DARK_GROUND = '#1b1a17'; // the dark page ground (--bg in the dark scheme)
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -83,54 +83,54 @@ export function plan(root = ROOT) {
 }
 
 // ---- The hub tile is the source of truth (owner, 2026-12-21: "The logos and colors on the games night page should be synced
-// with the games"). Each games/<game>/app.json holds hub.color, hub.ink and hub.mark (flat paths on a 48 grid); everything a game
-// shows of its own logo or accent is written from those three fields: favicon.svg, favicon-dark.svg, the app-icon SVG copies where a
-// game keeps them, and --f-accent / --f-on-accent in styles.css. The PNG icons are drawn from favicon.svg by
-// scripts/make-app-icons.mjs (it needs a browser); scripts/logo-sync.test.mjs reads their pixels and fails on a drift.
-export const INK = '#1b1a17', CREAM = '#fbf6ec';
-export const MIN_DARK_STANDOFF = 1.4; // the tile against the dark page ground (docs/design-standard.md, "Game colours")
+// with the games"). Each games/<game>/app.json holds hub.color, hub.ink and hub.mark (flat paths on a 48 grid), but the hub does not
+// draw hub.color as it is: games/hub/public/shelf.js moves every cover into one lightness band, with one pair for light and one for
+// dark. So the colours here come from that same code (gnShelf.paint), never from hub.color. Everything a game shows of its own logo
+// or accent is written from the painted tile: favicon.svg, favicon-dark.svg, the app-icon SVG copies where a game keeps them, and
+// --f-accent / --f-on-accent in styles.css. The PNG icons are drawn from favicon.svg by scripts/make-app-icons.mjs (it needs a
+// browser); scripts/logo-sync.test.mjs reads their pixels and fails on a drift.
 const SKIP = ['hub']; // the hub's own row (id "aces") is not a game logo
 
-// A mark the way the hub draws it: ink on the tile, but where the hub ink would fall under 3:1 (the graphics minimum), whichever of
-// ink or cream reads better. Same rule for every game.
-export function glyphOn(tile, wanted) {
-  if (contrast(wanted, tile) >= 3) return hex(wanted);
-  return contrast(INK, tile) >= contrast(CREAM, tile) ? INK : CREAM;
-}
-const mixWhite = (c, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, '0')).join('');
-// The one lift rule: a tile too dark to stand off the dark ground is mixed toward white, in the smallest step that gets it to MIN_DARK_STANDOFF.
-export function darkTile(color) {
-  let c = hex(color);
-  for (let t = 0; contrast(c, DARK_GROUND) < MIN_DARK_STANDOFF && t < 1; t += 0.02) c = mixWhite(hex(color), t + 0.02);
-  return c;
-}
+const shelf = (() => {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'games/hub/public/shelf.js'), 'utf8'), { window });
+  return window.gnShelf;
+})();
+// The tile as the hub paints it: { light: { tile, glyph }, dark: { tile, glyph } }.
 export function brand(h) {
-  const lt = hex(h.color), dt = darkTile(h.color);
-  return { light: { tile: lt, glyph: glyphOn(lt, h.ink) }, dark: { tile: dt, glyph: glyphOn(dt, h.ink) } };
+  const p = Object.fromEntries(shelf.paint(h).split(';').map((d) => d.split(':')));
+  return { light: { tile: hex(p['--cl']), glyph: hex(p['--tl']) }, dark: { tile: hex(p['--cd']), glyph: hex(p['--td']) } };
+}
+// The game's one accent, the same in light and dark: the light tile and its ink. The dark tile is not used for buttons because
+// neither white nor ink reaches 4.5:1 on it in most games. A tile with no hue of its own (Brass Wallet's grey) would make every
+// button look disabled, so there the accent is the colour its mark carries (the gold coin).
+export function accentOf(h) {
+  const b = brand(h).light, own = /fill:(#[0-9a-fA-F]{6})/.exec(h.mark);
+  const rgb = [1, 3, 5].map((i) => parseInt(b.tile.slice(i, i + 2), 16));
+  return { accent: own && Math.max(...rgb) - Math.min(...rgb) < 24 ? hex(own[1]) : b.tile, on: b.glyph };
 }
 // A hub mark may cut out in the cover colour with var(--c) (dice pips, a stroke). In a logo that colour is the tile's, written as the
 // classes k (fill) and s (stroke) so the dark variant can change it with the tile.
 export const usesCut = (h) => h.mark.includes('var(--c)');
 export const markFor = (h) => h.mark.replace(/style="fill:var\(--c\)"/g, 'class="k"')
   .replace(/<(\w+) ([^>]*?)style="([^"]*?)stroke:var\(--c\);?([^"]*)"/g, '<$1 $2class="s" style="$3$4"');
-export const markSvg = (h, fill) => `<g class="g" fill="${fill}" transform="translate(6.4 6.4) scale(.8)">${markFor(h)}</g>`;
+// Centred: (64 - 48 * 1.05) / 2 = 6.8, the same proportions as the app-icon copies below.
+const markSvg = (h) => `<g class="g" transform="translate(6.8 6.8) scale(1.05)">${markFor(h)}</g>`;
 
 export function faviconSvg(h) {
-  const b = brand(h), cut = usesCut(h), same = !cut && b.light.tile === b.dark.tile && b.light.glyph === b.dark.glyph;
-  const k = (m) => (cut ? `.k{fill:${b[m].tile}}.s{stroke:${b[m].tile}}` : '');
-  const style = same ? '' : `<style>.t{fill:${b.light.tile}}.g{fill:${b.light.glyph}}${k('light')}@media (prefers-color-scheme:dark){.t{fill:${b.dark.tile}}.g{fill:${b.dark.glyph}}${k('dark')}}</style>`;
-  const tile = same ? `<rect width="64" height="64" rx="14" fill="${b.light.tile}"/>` : '<rect class="t" width="64" height="64" rx="14"/>';
-  const g = same ? markSvg(h, b.light.glyph).replace(' class="g"', '') : markSvg(h, b.light.glyph).replace(/ fill="[^"]*"/, '');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${style}${tile}${g}</svg>\n`;
+  const b = brand(h), cut = usesCut(h);
+  const css = (m) => `.t{fill:${b[m].tile}}.g{fill:${b[m].glyph}}` + (cut ? `.k{fill:${b[m].tile}}.s{stroke:${b[m].tile}}` : '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>${css('light')}@media (prefers-color-scheme:dark){${css('dark')}}</style>` +
+    `<rect class="t" width="64" height="64" rx="14"/>${markSvg(h)}</svg>\n`;
 }
 // App-icon SVG copies some games keep (Mafia Night): the purpose-any tile, the maskable full bleed and the bare mark for the PWA tool.
-const big = (h, size, scale, pad) => `<g fill="${brand(h).light.glyph}" transform="translate(${pad} ${pad}) scale(${scale})">${h.mark.replaceAll('var(--c)', brand(h).light.tile)}</g>`;
+const big = (h, scale, pad) => `<g fill="${brand(h).light.glyph}" transform="translate(${pad} ${pad}) scale(${scale})">${h.mark.replaceAll('var(--c)', brand(h).light.tile)}</g>`;
 export function iconSvgs(h) {
   const t = brand(h).light.tile;
   return {
-    'public/icons/icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${t}"/>${big(h, 512, 8.4, 54.4)}</svg>\n`,
-    'public/icons/icon-maskable.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${t}"/>${big(h, 512, 6.4, 102.4)}</svg>\n`,
-    'pwa/logo.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${big(h, 512, 8.4, 54.4)}</svg>\n`,
+    'public/icons/icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${t}"/>${big(h, 8.4, 54.4)}</svg>\n`,
+    'public/icons/icon-maskable.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${t}"/>${big(h, 6.4, 102.4)}</svg>\n`,
+    'pwa/logo.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${big(h, 8.4, 54.4)}</svg>\n`,
   };
 }
 
@@ -152,7 +152,7 @@ const ACCENT = /(--f-accent:\s*)#[0-9a-fA-F]{3,6}/, ON_ACCENT = /(--f-on-accent:
 // styles.css and print.css set the two accent variables in their first :root block; print.css repeats them for paper.
 export const accentFiles = (g) => ['styles.css', 'print.css'].map((f) => path.join(g.dir, 'public', f)).filter((f) => fs.existsSync(f) && ACCENT.test(fs.readFileSync(f, 'utf8')));
 export function accentWant(text, h) {
-  return text.replace(ACCENT, `$1${h.color.toUpperCase()}`).replace(ON_ACCENT, `$1${h.ink.toUpperCase()}`);
+  return text.replace(ACCENT, `$1${accentOf(h).accent.toUpperCase()}`).replace(ON_ACCENT, `$1${accentOf(h).on.toUpperCase()}`);
 }
 
 // Everything written from the hub tiles: [{ file, want }] for each file that is missing or differs.
@@ -164,7 +164,7 @@ export function syncPlan(root = ROOT) {
     for (const [rel, want] of Object.entries(iconSvgs(g.hub))) if (fs.existsSync(path.join(g.dir, rel))) out.push({ file: path.join(g.dir, rel), want });
     if (!syncKnown[g.name]?.accent) for (const f of accentFiles(g)) out.push({ file: f, want: accentWant(fs.readFileSync(f, 'utf8'), g.hub) });
     const pj = path.join(g.dir, 'pwa/pwa.json');
-    if (fs.existsSync(pj)) out.push({ file: pj, want: fs.readFileSync(pj, 'utf8').replace(/("icon_bg":\s*")#[0-9a-fA-F]{6}/, `$1${g.hub.color.toUpperCase()}`) });
+    if (fs.existsSync(pj)) out.push({ file: pj, want: fs.readFileSync(pj, 'utf8').replace(/("icon_bg":\s*")#[0-9a-fA-F]{6}/, `$1${brand(g.hub).light.tile.toUpperCase()}`) });
   }
   return out.filter(({ file, want }) => !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== want);
 }

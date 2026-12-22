@@ -317,7 +317,7 @@ body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
 .banner.takeover .f-btn{flex:none}
 /* Quest home on a laptop: the hero starts at the top and is as tall as its content (no empty band above the crest); the sample-game
    caption and helper lines are at least 15px at full ink contrast. */
-.home-hero.f-pane--lead .f-hero{min-height:0;align-content:start}
+.home-hero.f-pane--lead .f-hero{min-height:0;align-content:start;margin-right:0}
 .hq-cap{font-size:max(var(--f-fs-sm),.9375rem);line-height:1.45}
 .home-paths .f-muted,.home-links .f-row__meta{font-size:max(var(--f-fs-sm),.9375rem);color:var(--f-ink-soft,var(--f-ink))}
 /* Host dashboard player rows: the name on its own line, then the row of small buttons wrapping inside the row (never past the right edge). */

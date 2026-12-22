@@ -4,7 +4,7 @@
    with a 3px ink outline. --f-line is ink (the family default is white at 36%). Dark follows the system scheme.
    Every text pair is at 4.5:1 or better and every outline at 3:1 in both modes (test/design.test.js computes them). */
 :root{
-  --f-accent:#3CC8E6;
+  --f-accent:#52C6E1;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F4EFE6;

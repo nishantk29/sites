@@ -4,7 +4,7 @@
    --f-line is the family outline colour for outlined buttons; it is ink here. Dark follows the system. Every text pair
    stays at 4.5:1 or better and every outline at 3:1 (test/design.test.js computes them). */
 :root{
-  --f-accent:#8A9A2A;
+  --f-accent:#99A755;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
   --f-bg:#F4EFE6;

@@ -1,3 +1,3 @@
 {
-  "games/quest-night": { "accent": "Quest Night's page ground (--f-bg) is its hub colour #17317E, so a navy --f-accent would vanish on it; the gold action colour stays until the game gets its own ground. Logo, icons and tile colour are synced." }
+  "games/quest-night": { "accent": "Quest Night's page ground (--f-bg) in dark is its own navy and the whole game is drawn around the gold action colour. It is hidden from the hub, so the gold stays until the game is redesigned. Logo, icons and tile colour are synced." }
 }

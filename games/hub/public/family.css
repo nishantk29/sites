@@ -400,7 +400,7 @@
 .f-home:focus{outline:none}
 .f-home__hero{box-sizing:border-box;display:grid;justify-items:start;gap:var(--f-s3);min-width:0;padding:var(--f-card-pad);
   border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);
-  margin:0 var(--f-shadow-x) var(--f-shadow-x) 0;background:var(--f-accent);color:var(--f-on-accent)}
+  margin:0;background:var(--f-accent);color:var(--f-on-accent)}
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
 .f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
 .f-std .f-home__title{line-height:1}

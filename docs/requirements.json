@@ -981,6 +981,15 @@
       "check": "sites/manuals/test/verify.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-111",
+      "rule": "Every game's logo, app icons and accent come from its Game Night tile as the hub paints it, light and dark (npm run sync-logos)",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "scripts/logo-sync.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

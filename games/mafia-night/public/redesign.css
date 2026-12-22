@@ -352,11 +352,11 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .role-tile.a-mafia{border-left:4px double #F26B66}
 .role-tile.a-third{border-left:3px dashed #B996F0}
 
-/* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the one red accent box */
+/* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the hub tile (the accent and its ink) */
 .mafia-mark{display:block;fill:currentColor}
-.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:#B3121F;
+.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:var(--f-accent);
   border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
-.mark-box .mafia-mark{width:38px;height:38px;color:var(--f-ink)}
+.mark-box .mafia-mark{width:38px;height:38px;color:var(--f-on-accent)}
 .wordmark{display:flex;align-items:center;gap:var(--f-s4);width:auto;margin:0 0 var(--f-s3);font-size:clamp(2.5rem,1.6rem + 4vw,4.5rem)}
 .wordmark-text{display:block}
 
@@ -400,7 +400,7 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .f-sheet__close .ui-ico{width:20px;height:20px}
 
 /* home: the masthead and the one primary in the lead pane; the ways in and How to play in the side pane */
-.home .home-hero{position:relative;padding:var(--f-s5)}
+.home .home-hero{position:relative;padding:var(--f-s5);margin-right:0}
 .home .home-hero .card-fan{position:absolute;top:var(--f-s4);right:var(--f-s4)}
 .home .home-hero .card-fan .rcard-back{display:block;width:4rem;transform:rotate(7deg)}
 .home .home-hero .wordmark{padding-right:5rem;margin:0}

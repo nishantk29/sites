@@ -16,13 +16,13 @@ const block = (css, start) => { const i = css.indexOf(start); return css.slice(i
 const vars = (b) => Object.fromEntries([...b.matchAll(/(--[\w-]+):\s*([^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
 const light = vars(block(CSS, ':root{'));
 const dark = { ...light, ...vars(block(CSS, ':root:not([data-theme="light"]){')) };
-const MINE = '#D81E78';
+const MINE = '#D81E78'; // the hub colour in app.json; the hub paints it as #D6819D, and so does the accent
 
 test('the kit is linked first and the game sets the five hooks on :root', () => {
   const html = read('index.html');
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
-  assert.equal(light['--f-accent'], MINE);
+  assert.equal(light['--f-accent'], '#D6819D');
   assert.match(light['--f-display-font'], /^"Geist"/);
   assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
   assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);

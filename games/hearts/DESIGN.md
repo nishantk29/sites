@@ -6,8 +6,8 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#FFBE98` (the one primary action colour; white text on it) |
-| `--f-on-accent` | `#FFFFFF` |
+| `--f-accent` | `#E7A782` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) |
+| `--f-on-accent` | `#1B1A17` (8.5:1 on the accent) |
 | `--f-display-font` | `var(--f-ui-font)` (Geist) |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 

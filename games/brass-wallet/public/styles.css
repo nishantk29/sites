@@ -6,7 +6,7 @@
 :root{
   --f-bg:oklch(96% 0.014 85);
   --f-ink:oklch(24% 0.012 70);
-  --f-accent:oklch(80% 0.125 82);
+  --f-accent:oklch(75.1% 0.130 80); /* the gold coin on the game's hub tile, in both themes (scripts/logo-sync.test.mjs) */
   --f-on-accent:oklch(24% 0.012 70);
   --f-line:oklch(24% 0.012 70 / .5);
   --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;

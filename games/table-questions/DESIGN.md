@@ -6,8 +6,8 @@ Wears the Game Night hub look: warm paper, ink outlines, hard offset shadows, Ge
 
 | Variable | Light | Dark |
 | --- | --- | --- |
-| `--f-accent` | `#A77BF0` (lavender, the game's identity) | same |
-| `--f-on-accent` | `#1B1A17` (5.6:1 on the lavender) | same |
+| `--f-accent` | `#A88FD9` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) | same |
+| `--f-on-accent` | `#1B1A17` (6.3:1 on the accent) | same |
 | `--f-display-font` | `"Geist"` | same |
 | `--f-bg` | `#F4EFE6` | `#171613` |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` |

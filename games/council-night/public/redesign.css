@@ -169,3 +169,6 @@ html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infi
 /* The help link under the table-screen button is a 52px target, one per line */
 .linkrow{display:grid;gap:var(--f-s1);margin:0}
 .linkrow a{display:flex;align-items:center;min-height:var(--f-btn-h);color:var(--f-ink);font-size:var(--f-fs-md);text-decoration:underline;text-underline-offset:.2em}
+
+/* the home card is as wide as the buttons beside it (it has no resting shadow to make room for) */
+.home-hero.f-hero{margin-right:0}

@@ -3,8 +3,8 @@
    own card colours (felt, gold, teal, red, spy), which stay the same in both modes. */
 :root{
   /* the five per-site hooks (game-kit README). Light is the default; dark follows the phone (blocks below). */
-  --f-accent:#0E7C7B;           /* the primary: fills only, never text (3.7:1 on black) */
-  --f-on-accent:#FFF7E6;
+  --f-accent:#53B0AE;           /* the primary: fills only, never text (3.7:1 on black) */
+  --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-bg:#F4EFE6;
   --f-ink:#111114;

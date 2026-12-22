@@ -2,7 +2,7 @@
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
   --f-accent:#8CC084;
-  --f-on-accent:#111113;
+  --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;

@@ -21,7 +21,7 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   const html = read('index.html');
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
-  assert.equal(light['--f-accent'], '#4F6D8F');
+  assert.equal(light['--f-accent'], '#82A1C6');
   assert.match(light['--f-display-font'], /^"Geist"/);
   assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
   assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);

@@ -8,8 +8,8 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras. Dark fo
 
 | Variable | Light | Dark | Notes |
 | --- | --- | --- | --- |
-| `--f-accent` | `#3CC8E6` | same | The game's colour. Fill of the one primary button and the one hero surface, always with a 3px ink outline. |
-| `--f-on-accent` | `#1B1A17` | same | Text on the accent. About 9.6:1 on the teal; the accent itself never changes. |
+| `--f-accent` | `#52C6E1` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) | same | The game's colour. Fill of the one primary button and the one hero surface, always with a 3px ink outline. |
+| `--f-on-accent` | `#1B1A17` (8.7:1 on the accent) | same | Text on the accent. About 9.6:1 on the teal; the accent itself never changes. |
 | `--f-display-font` | `"Geist"` | same | Geist for display and UI. No other face. |
 | `--f-bg` | `#F4EFE6` | `#171613` | Paper. |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` | Text, outlines, shadows, focus ring. |

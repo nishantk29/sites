@@ -28,7 +28,7 @@ test('the kit is linked first, and the page is paper in light and dark', () => {
 
 test('the accent is set once, on :root, and nowhere else in the web CSS', () => {
   const all = WEB_CSS.map((f) => strip(read(f))).join('\n');
-  assert.equal((all.match(/#E39A01/gi) || []).length, 1);
+  assert.equal((all.match(/#D68B5E/gi) || []).length, 1);
   assert.equal((all.match(/--f-accent:/g) || []).length, 1);
 });
 

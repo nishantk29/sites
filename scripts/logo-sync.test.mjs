@@ -9,9 +9,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { contrast } from '../packages/nk-design-system/scripts/palettes.mjs';
-import { ROOT, DARK_GROUND, MIN_DARK_STANDOFF, hex, resolve, hubGames, brand, markFor, faviconSvg, iconSvgs, accentFiles, syncKnown, darkSvg, darkFile } from './logos.mjs';
+import { ROOT, DARK_GROUND, hex, resolve, hubGames, brand, accentOf, markFor, faviconSvg, iconSvgs, accentFiles, syncKnown, darkSvg, darkFile } from './logos.mjs';
 
 const rd = (f) => fs.readFileSync(f, 'utf8');
+const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+function oklch(L, C, H) {
+  const a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]
+    .map((v) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055))));
+}
 const mix = (a, b, p) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * p + parseInt(b.slice(i, i + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('');
 
 // The first pixel row of a PNG at x (RGBA/RGB, 8 bit): enough to read a tile colour without a browser.
@@ -41,10 +48,12 @@ export function pixel(file, x, y) {
 
 for (const g of hubGames()) {
   const h = g.hub, pub = path.join(g.dir, 'public');
-  test(`${g.name}: the logo is the hub tile's (colour ${h.color}, ink ${h.ink}, mark)`, () => {
+  test(`${g.name}: the logo is the hub tile`, () => {
     const fav = rd(path.join(pub, 'icons/favicon.svg'));
     assert.equal(fav, faviconSvg(h), `${g.name}: favicon.svg differs from the hub tile (npm run sync-logos)`);
     assert.ok(fav.includes(markFor(h)), `${g.name}: favicon.svg does not carry hub.mark`);
+    const [, x, y, k] = /translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/.exec(fav);
+    assert.ok(Math.abs(+x + 24 * k - 32) < 0.01 && Math.abs(+y + 24 * k - 32) < 0.01, `${g.name}: the mark's 48 grid is centred on the 64 tile`);
     const b = brand(h);
     for (const mode of ['light', 'dark']) {
       const s = resolve(fav, mode);
@@ -52,8 +61,7 @@ for (const g of hubGames()) {
       assert.ok(s.slice(1).some((x) => hex(x.fill) === b[mode].glyph), `${g.name} (${mode}): mark colour is ${b[mode].glyph}`);
       assert.ok(contrast(b[mode].glyph, b[mode].tile) >= 3, `${g.name} (${mode}): the mark keeps 3:1 on the tile`);
     }
-    assert.equal(b.light.tile, hex(h.color), `${g.name}: the light tile is hub.color`);
-    assert.ok(contrast(b.dark.tile, DARK_GROUND) >= MIN_DARK_STANDOFF, `${g.name}: the dark tile stands off the dark ground`);
+    assert.ok(contrast(b.dark.tile, DARK_GROUND) >= 1.4, `${g.name}: the dark tile stands off the dark ground`);
     const dark = path.join(pub, 'icons/favicon-dark.svg');
     assert.equal(rd(dark), darkSvg(fav), `${g.name}: favicon-dark.svg is current`);
     assert.equal(darkFile(path.join(pub, 'icons/favicon.svg')), dark);
@@ -65,19 +73,28 @@ for (const g of hubGames()) {
       const f = path.join(pub, 'icons', file);
       if (!fs.existsSync(f)) continue;
       const p = pixel(f, x, y);
-      assert.equal(p.hex, hex(h.color), `${g.name}/${file} at ${x},${y} is ${p.hex}, hub.color is ${hex(h.color)} (node scripts/make-app-icons.mjs ${path.basename(g.dir)})`);
+      assert.equal(p.hex, brand(h).light.tile, `${g.name}/${file} at ${x},${y} is ${p.hex}, the hub tile is ${brand(h).light.tile} (node scripts/make-app-icons.mjs ${path.basename(g.dir)})`);
     }
   });
 
   const files = accentFiles(g);
   if (files.length) test(`${g.name}: --f-accent and --f-on-accent are the hub tile's`, (t) => {
     if (syncKnown[g.name]?.accent) return t.skip(syncKnown[g.name].accent);
+    const want = accentOf(h);
     for (const f of files) {
       const css = rd(f), acc = hex(/--f-accent:\s*(#[0-9a-fA-F]{3,6})/.exec(css)[1]), on = hex(/--f-on-accent:\s*(#[0-9a-fA-F]{3,6})/.exec(css)[1]);
-      assert.equal(acc, hex(h.color), `${path.relative(ROOT, f)}: --f-accent is ${acc}, hub.color is ${hex(h.color)}`);
-      assert.equal(on, hex(h.ink), `${path.relative(ROOT, f)}: --f-on-accent is ${on}, hub.ink is ${hex(h.ink)}`);
+      assert.equal(acc, want.accent, `${path.relative(ROOT, f)}: --f-accent is ${acc}, the hub tile gives ${want.accent}`);
+      assert.equal(on, want.on, `${path.relative(ROOT, f)}: --f-on-accent is ${on}, the hub tile gives ${want.on}`);
       assert.ok(contrast(acc, on) >= 4.5, `${path.relative(ROOT, f)}: ${on} on ${acc} is ${contrast(acc, on).toFixed(2)}:1, under 4.5:1`);
     }
+  });
+
+  // No game escapes the check because of how it writes its colours: Brass Wallet uses oklch(), so its accent is read as a colour here.
+  if (!files.length) test(`${g.name}: every --f-accent is the hub tile's, whatever notation it uses`, () => {
+    const all = [...rd(path.join(pub, 'styles.css')).matchAll(/--f-accent:\s*oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)/g)];
+    assert.ok(all.length, `${g.name}: styles.css sets no --f-accent this test can read`);
+    const want = rgb(accentOf(h).accent);
+    for (const m of all) oklch(m[1] / 100, +m[2], +m[3]).forEach((v, i) => assert.ok(Math.abs(v - want[i]) <= 3, `${g.name}: ${m[0]} is rgb ${oklch(m[1] / 100, +m[2], +m[3])}, the hub tile gives ${want}`));
   });
 
   // A game that draws its accent as text, icons or lines uses the kit's --f-accent-text (packages/game-kit/family.css: the accent
@@ -89,7 +106,7 @@ for (const g of hubGames()) {
     const base = { '--f-bg': '#0b0b0d', '--f-ink': '#f1e6d2', ...vars(/:root\s*\{([^}]*)\}/) };
     const light = { ...base, '--f-bg': '#f4efe6', '--f-ink': '#1b1a17', ...vars(/:root\[data-theme="light"\]\s*\{([^}]*)\}/) };
     for (const [mode, v] of [['base', base], ['light', light]]) {
-      const text = mix(hex(h.color), v['--f-ink'], 0.55);
+      const text = mix(accentOf(h).accent, v['--f-ink'], 0.55);
       assert.ok(contrast(text, v['--f-bg']) >= 4.5, `${g.name} (${mode}): accent text ${text} on ${v['--f-bg']} is ${contrast(text, v['--f-bg']).toFixed(2)}:1`);
     }
   });
