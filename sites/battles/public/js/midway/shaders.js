@@ -78,7 +78,7 @@ void main(){
     c=mix(c,uSunCol,uGlow*.5*exp(-d*5.)); c=mix(c,uSunCol*1.12,uGlow*smoothstep(.052,.05,d));
     // Long bars of cloud low in the sky, sharp above and wiped away below.
     for(int i=0;i<4;i++){ float y=.022+.034*float(i)+.012*noise(vec2(az*2.+float(i)*9.,1.)); float n=fbm(vec2(az*(5.-float(i)*.7)+float(i)*13.+uClock*.003,2.));
-      float w=max(0.,n-.47)*.13; float k=smoothstep(y+w+.0012,y+w-.0012,e)*smoothstep(y-.022,y+.004,e)*step(.001,w); c=mix(c,mix(uHor,uFoam,.45),k*.8); }
+      float w=max(0.,n-.47)*.13; float k=smoothstep(y+w+.0012,y+w-.0012,e)*smoothstep(y-.022*min(1.,w*40.),y+.004,e)*smoothstep(.0,.012,w); c=mix(c,mix(uHor,uFoam,.45),k*.8); }
     if(uNight>0.){ vec2 g=vec2(az*34.,e*46.), id=floor(g); vec2 f=fract(g)-.5; float h=hash(id); c+=uNight*.7*smoothstep(.09,.03,length(f-.6*(vec2(h,hash(id+9.))-.5)))*step(.82,h)*smoothstep(.05,.2,e); }
   }
   o=vec4(sheet(c),1.);
@@ -96,7 +96,7 @@ out vec3 vN; out vec3 vC; out vec3 vW; out float vY; ${POSE}
 void main(){ mat3 m=turn(ang); vec3 w=m*(p*size)+at; vN=m*n; vC=col; vW=w; vY=w.y;
   if(uFlat>.5) w=vec3(w.x-w.y*.32,.03,w.z+w.y*.22);
   gl_Position=uVP*vec4(w,1.);
-  if(uLine>0.){ vec4 q=uVP*vec4(w+m*r*.02,1.); vec2 d=(q.xy/q.w-gl_Position.xy/gl_Position.w)*uView; float l=length(d); if(l>1e-5) gl_Position.xy+=d/l*uLine/uView*2.*gl_Position.w; }
+  if(uLine>0.){ vec4 q=uVP*vec4(w+m*r*.02,1.); vec2 d=(q.xy/q.w-gl_Position.xy/gl_Position.w)*uView; float l=length(d); if(l>1e-5) gl_Position.xy+=d/l*uLine*clamp(60./gl_Position.w,.4,1.)/uView*2.*gl_Position.w; }
 }`;
 export const SOLID_FS = `${HEAD}
 in vec3 vN; in vec3 vC; in vec3 vW; in float vY; uniform float uLine, uFlat, uWarm; uniform vec4 uFires[5]; out vec4 o;
@@ -105,7 +105,7 @@ void main(){
   if(vY<-.02) discard;
   if(uLine>0.){ o=vec4(uInk,1.); return; }
   float d=dot(normalize(vN),normalize(uSun+vec3(0.,.55,0.)));
-  vec3 tone=mix(uShade,mix(uShade,uLight,.55),smoothstep(-.06,-.02,d)); tone=mix(tone,uLight,smoothstep(.36,.4,d));
+  vec3 low=mix(uShade,uLight,.14); vec3 tone=mix(low,mix(uShade,uLight,.62),smoothstep(-.06,-.02,d)); tone=mix(tone,uLight,smoothstep(.36,.4,d));
   vec3 c=vC*tone;
   for(int i=0;i<5;i++){ float q=uFires[i].z*exp(-length(vW.xz-uFires[i].xy)*.42); c+=vC*vec3(1.1,.4,.1)*q*uWarm; }
   o=vec4(sheet(c),1.);
@@ -156,5 +156,7 @@ void main(){
   else if(kind<2.5){ c=mix(uFoam*mix(vec3(1.),uLight,.7),uShade,.22*step(s,-.05)); a*=1.-smoothstep(.55,1.,age); ink=mix(uShade,uInk,.6); }
   else if(kind<3.5){ c=mix(vec3(.83,.18,.09),vec3(.97,.55,.16),smoothstep(-.1,-.16,d)); c=mix(c,vec3(1.,.88,.55),smoothstep(-.34,-.4,d)); a*=1.-smoothstep(.5,1.,age); ink=vec3(.35,.06,.05); }
   else { c=mix(vec3(.2,.19,.21),vec3(.5,.47,.46)*uLight,smoothstep(.0,.06,s)); a*=1.-smoothstep(.4,1.,age); }
-  c=mix(c,ink,max(edge*.85,curl*.5)); o=vec4(sheet(c),a);
+  // Smoke is one mass: its lobes are printed tone on tone, and only the young smoke by the fire keeps a firm line.
+  float firm=kind<.5?mix(.55,.16,smoothstep(.05,.4,age)):1.;
+  c=mix(c,ink,max(edge*.85,curl*.5)*firm); o=vec4(sheet(c),a);
 }`;

@@ -219,7 +219,7 @@ export function create(canvas, army) {
   const tagged = fleet.planes.filter((u) => u.label).map((u) => ({ u, home: [...u.tag] }));
   function tags(t) {
     for (const { u, home } of tagged) {
-      const away = t < u.from[1] + 1.5 || (u.to && t > u.to[1]) || (u.dive && u.lost === u.figures.length);
+      const away = t < u.from[1] + 1.5 || (u.to && t > u.to[1]) || (u.dive && t > u.dive[1] + 0.6) || (u.id === 'best' && t < 87);
       u.tag[0] = away ? 1e5 : home[0]; u.tag[1] = home[1];
     }
   }

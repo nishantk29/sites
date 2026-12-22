@@ -59,7 +59,7 @@ function bake({ tris }) {
 // --- aircraft -----------------------------------------------------------------------------------------------------
 const C = Object.fromEntries(Object.entries({
   zero: '#d9d3bd', kate: '#55704c', val: '#c9c4ae', cowl: '#26262b', glass: '#7fa3ad', sun: '#c22a22', us: '#54789a', usLow: '#54789a', olive: '#6b6b46',
-  star: '#f6f1e2', blue: '#17305c', dark: '#2b2f36', wood: '#cfa468', woodDark: '#b98a50', steel: '#6d7a80', steelJ: '#5c676a', deckUs: '#5f7d90', white: '#f3ecd9',
+  star: '#f6f1e2', blue: '#17305c', dark: '#2b2f36', wood: '#cfa468', woodDark: '#b98a50', steel: '#93a3ab', steelJ: '#8a9692', deckUs: '#6f91a6', white: '#f3ecd9',
 }).map(([k, v]) => [k, rgb(v)]));
 
 const mirror = (points) => [...points, ...points.slice(0).reverse().filter(([x]) => x > 1e-6).map(([x, z]) => [-x, z])];
@@ -102,7 +102,7 @@ function carrier({ l = 11, w = 1.7, side, island = 1, islandZ = 0.12, big = fals
   const m = shape(), jp = side === 'japan', grey = jp ? C.steelJ : C.steel;
   m.loft(hullLine(l * 0.95, w * 0.72), 0, hullLine(l * 0.98, w * 0.86), 0.62, grey);
   // The hangar walls, set in from the deck edge.
-  m.box(0, 0.62, -l * 0.03, w * 0.8, 0.42, l * 0.74, jp ? rgb('#77807d') : rgb('#4f6272'));
+  m.box(0, 0.62, -l * 0.03, w * 0.8, 0.42, l * 0.74, jp ? rgb('#98a29c') : rgb('#7d929f'));
   const f = l * 0.485, a = -l * 0.485, half = square ? [[0, f], [w * 0.4, f], [w * 0.5, l * 0.34], [w * 0.5, a + 0.5], [w * 0.42, a], [0, a]] : [[0, f], [w * 0.3, f], [w * 0.5, l * 0.3], [w * 0.5, a + 0.7], [w * 0.4, a], [0, a]];
   const deck = whole(half).reverse(), y = 1.16;
   m.loft(deck, 1.02, deck, y, grey, jp ? C.wood : C.deckUs);
