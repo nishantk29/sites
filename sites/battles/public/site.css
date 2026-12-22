@@ -88,9 +88,6 @@
 table { border-collapse: collapse; width: 100%; max-width: 560px; }
 td { white-space: nowrap; }
 th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
-.hero { display: block; margin-top: var(--s4); color: var(--ink); }
-.hero img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
-.hero span { display: block; padding: var(--s3) 0; font-family: var(--battle-font, Literata, serif); font-size: 22px; min-height: 44px; }
 .line { list-style: none; padding: 0; font-family: Literata, serif; font-size: 17px; }
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
 .line__year { grid-row: span 2; font-family: var(--battle-font, Literata, serif); }
