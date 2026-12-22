@@ -29,8 +29,8 @@ function stillPart(m, x, y) {
 const sector = (y, z) => Math.floor((((Math.atan2(z, y) % TAU) + TAU) % TAU) / TAU * NCAN);
 
 // Returns [{ part, layer: 'rotor' | 'case' | 'cover' | 'core' | 'can', sector, groups: Map(material -> [floats]) }]
-export function buildParts() {
-  const scene = buildScene(), chunks = new Map();
+export function buildParts(opt) {
+  const scene = buildScene(opt), chunks = new Map();
   const put = (part, layer, sec, m, data, i) => {
     const key = part + '|' + layer + '|' + sec;
     let c = chunks.get(key);

@@ -30,7 +30,8 @@ export const HOUSE = { x0: -9.9, x1: -2.7, y0: 6.3, y1: 10.5, z: 2.3 };
 export const DUCT = { x0: -5.0, x1: -2.8, z: 1.75 };
 export const FLOOR = -2.8;
 
-export function buildScene() {
+// opt.stack: false leaves the exhaust stack off, for a plant that sends the exhaust somewhere else
+export function buildScene(opt = {}) {
   const fix = new Mesh(), rot = new Mesh(), cov = new Mesh();
 
   // a casing ring: the part inside the cut sector belongs to the cover
@@ -258,7 +259,7 @@ export function buildScene() {
     rail(fix, [[H.x0, H.y1 + t, H.z - 0.08], [H.x1, H.y1 + t, H.z - 0.08]]); rail(fix, [[H.x0, H.y1 + t, -H.z + 0.08], [H.x1, H.y1 + t, -H.z + 0.08]]);
   }
   // ---- exhaust stack, cut open on our side
-  {
+  if (opt.stack !== false) {
     const S = STACK, t = 0.1, open = 8.2;
     fix.bb(S.x1, S.x1 + t, S.y0, S.y1, -S.z, S.z, M.CLAD, 0.02); fix.bb(S.x0 - t, S.x0, 2.2, S.y1, -S.z, S.z, M.CLAD, 0.02); fix.bb(S.x0 - t, S.x0, S.y0, -2.1, -S.z, S.z, M.CLAD, 0.02);
     fix.bb(S.x0 - t, S.x1 + t, S.y0, S.y1, -S.z - t, -S.z, M.CLAD, 0.02); fix.bb(S.x0 - t, S.x1 + t, open, S.y1, S.z, S.z + t, M.CLAD, 0.02); fix.bb(S.x0 - t, S.x1 + t, S.y0 - t, S.y0, -S.z - t, S.z + t, M.CLAD, 0.02);

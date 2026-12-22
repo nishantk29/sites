@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, '../public/how/gas-simple-cycle');
 const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(dir, 'anim.css'), 'utf8');
+const css = fs.readFileSync(path.join(dir, 'anim.css'), 'utf8') + fs.readFileSync(path.join(dir, '../machine.css'), 'utf8');
 const js = ['main.js', 'stage.js', 'gas.js', 'flow.js', 'air.js', 'shots.js', 'parts.js'].map((f) => fs.readFileSync(path.join(here, '../tools/web/src', f), 'utf8')).join('\n');
 const built = fs.readFileSync(path.join(dir, 'scene.js'), 'utf8');
 const data = JSON.parse(fs.readFileSync(path.join(here, '../public/data/inputs.json'), 'utf8'));
@@ -19,6 +19,7 @@ test('the page has the shared chrome, its own script and styles', () => {
   assert.match(html, /<footer class="nk-foot"/);
   assert.match(html, /<script type="module" src="\/how\/gas-simple-cycle\/scene\.js">/);
   assert.match(html, /href="\/how\/gas-simple-cycle\/anim\.css"/);
+  assert.match(html, /href="\/how\/machine\.css"/);
   assert.ok(built.startsWith('/* Built from sites/power/tools/web. Includes three.js, MIT'), 'the built script says where it came from');
   assert.ok(!/from\s*"three/.test(built), 'nothing left to fetch from elsewhere');
   assert.match(fs.readFileSync(path.join(dir, 'three-LICENSE.txt'), 'utf8'), /MIT License[\s\S]*three\.js authors/, 'three.js ships with its licence');
