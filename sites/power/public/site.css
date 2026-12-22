@@ -110,13 +110,13 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .plant__what,.plant__also{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);text-wrap:pretty}
 .plant__also{font-size:var(--fs-sub);color:var(--ink-3)}
 .prices{display:grid;gap:var(--s3);margin:0}
-.price{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:baseline;column-gap:var(--s3);row-gap:var(--s1)}
-.price dt{font-size:var(--fs-sub);color:var(--ink-3)}
-.price dd{margin:0}
-.price .num{font-family:var(--font-display);font-size:var(--fs-title1);line-height:var(--lh-title1);font-weight:700;letter-spacing:var(--tr-title1)}
-.price__unit{font-size:var(--fs-sub);color:var(--ink-3)}
-.price .est{margin-left:var(--s2)}
-.price__bar{grid-column:1/-1}
+.quote{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:baseline;column-gap:var(--s3);row-gap:var(--s1)}
+.quote dt{font-size:var(--fs-sub);color:var(--ink-3)}
+.quote dd{margin:0}
+.quote .num{font-family:var(--font-display);font-size:var(--fs-title1);line-height:var(--lh-title1);font-weight:700;letter-spacing:var(--tr-title1)}
+.quote__unit{font-size:var(--fs-sub);color:var(--ink-3)}
+.quote .est{margin-left:var(--s2)}
+.quote__bar{grid-column:1/-1}
 .plant__go{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin:0}
 .plant__go a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media (min-width:900px){
@@ -261,6 +261,18 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .how-sources{gap:var(--s3)}
 .how-src{margin:0;padding-left:var(--s5);display:grid;gap:var(--s1)}
 
+/* No boxes on the machine pages either: figures and charts sit on the page, divided by space and a thin rule. */
+main .nums,main .wnd-nums,main .sol-nums,main .wnd-curve,main .sol-day,main figure.price{background:none;border:0;border-radius:0;padding-inline:0}
+main .nums__row,main .wnd-num,main .sol-num{padding-inline:0}
+main .wnd-chart,main .sol-svg{background:none;border:0;border-radius:0}
+
+/* The end of a machine page hands on to the next one by its picture. */
+.next{display:grid;justify-items:center;gap:var(--s1);margin-top:var(--s8);color:var(--ink);text-decoration:none;text-align:center}
+.next img{display:block;width:100%;max-width:40rem;height:clamp(11rem,32vw,20rem);object-fit:contain}
+.next__k{font-size:var(--fs-sub);color:var(--ink-3)}
+.next__t{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:700}
+.next:hover .next__t{text-decoration:underline;text-underline-offset:4px}
+.next:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 /* The stacked phone table names each unit once, above it; the wide table has them in its column headings. */
 @media (min-width:900px){.units-note{display:none}}
 .radio-list label{clear:both}

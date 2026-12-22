@@ -141,7 +141,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <li class="sc-kn__row">
       <p class="sc-kn__v" data-key="fuel">$26.60 <span class="sc-kn__u">per MWh</span></p>
       <div><p class="sc-kn__l">Fuel cost for each MWh, at this site's default gas price</p>
-      <p class="sc-kn__s">Calculated by this site: 9.142 MMBtu per MWh x $<span data-key="gas">2.91</span> per MMBtu. Gas price: Henry Hub, 2027 projected, <a href="https://www.eia.gov/outlooks/steo/report/natgas.php" rel="noopener">EIA, Short-Term Energy Outlook</a>, December 2026. Change it on <a href="/cost/">Cost to build</a>.</p></div>
+      <p class="sc-kn__s">Calculated by this site: 9.142 MMBtu per MWh x $<span data-key="gas">2.91</span> per MMBtu. Gas price: Henry Hub, 2027 projected, <a href="https://www.eia.gov/outlooks/steo/report/natgas.php" rel="noopener">EIA, Short-Term Energy Outlook</a>, December 2026. Change it in the <a href="/cost/">calculator</a>.</p></div>
     </li>
     <li class="sc-kn__row">
       <p class="sc-kn__v" data-key="cf">13.6 <span class="sc-kn__u">percent</span></p>
@@ -154,7 +154,8 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
       <p class="sc-kn__s">Industrial frame turbine, lowest to highest of the EIA regions this site shows (Texas to PJM ComEd), with a lead time of <span data-key="lead">2</span> years. <a href="https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf" rel="noopener">EIA, Assumptions to the Annual Energy Outlook 2026</a>, April 2026.</p></div>
     </li>
   </ul>
-  <p class="note">Every figure here is in <a class="sc-a" href="/data/inputs.json">/data/inputs.json</a>, the same file <a class="sc-a" href="/cost/">calculator</a> uses. Next: <a class="sc-a" href="/how/gas-combined-cycle/">how a combined cycle plant reuses the exhaust heat</a>.</p>
+  <p class="note">Every figure here is in <a class="sc-a" href="/data/inputs.json">/data/inputs.json</a>, the same file <a class="sc-a" href="/cost/">calculator</a> uses.</p>
+<a class="next" href="/how/gas-combined-cycle/"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img src="/plates/gas-combined-cycle-light.webp" alt="" width="941" height="513" loading="lazy"></picture><span class="next__k">Next</span><span class="next__t">Combined-cycle gas</span></a>
 </section>
 <p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </div>

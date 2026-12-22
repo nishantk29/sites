@@ -17,7 +17,7 @@ for (const li of rows) {
     const parts = m.parts(plant, mk);
     row.querySelector('.num').textContent = parts ? fmt(total(parts), 0) : 'no figure';
     row.querySelector('.est').hidden = !(parts && m.estimated(plant, mk));
-    row.querySelector('.price__bar').innerHTML = track();
+    row.querySelector('.quote__bar').innerHTML = track();
     sizeTrack(row, parts, scale);
   }
 }

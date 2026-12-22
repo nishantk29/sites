@@ -141,7 +141,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <li class="cc-kn__row">
       <p class="cc-kn__v" data-key="fuel">$18.12 <span class="cc-kn__u">per MWh</span></p>
       <div><p class="cc-kn__l">Fuel cost for each MWh, at this site's default gas price</p>
-      <p class="cc-kn__s">Calculated by this site: 6.226 MMBtu per MWh x $<span data-key="gas">2.91</span> per MMBtu, against $26.60 for a peaker. Gas price: Henry Hub, 2027 projected, <a href="https://www.eia.gov/outlooks/steo/report/natgas.php" rel="noopener">EIA, Short-Term Energy Outlook</a>, December 2026. Change it on <a href="/cost/">Cost to build</a>.</p></div>
+      <p class="cc-kn__s">Calculated by this site: 6.226 MMBtu per MWh x $<span data-key="gas">2.91</span> per MMBtu, against $26.60 for a peaker. Gas price: Henry Hub, 2027 projected, <a href="https://www.eia.gov/outlooks/steo/report/natgas.php" rel="noopener">EIA, Short-Term Energy Outlook</a>, December 2026. Change it in the <a href="/cost/">calculator</a>.</p></div>
     </li>
     <li class="cc-kn__row">
       <p class="cc-kn__v" data-key="cf">58.7 <span class="cc-kn__u">percent</span></p>
@@ -154,7 +154,8 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
       <p class="cc-kn__s">Multi-shaft combined cycle, lowest to highest of the EIA regions this site shows (Texas to PJM ComEd), with a lead time of <span data-key="lead">3</span> years. <a href="https://www.eia.gov/outlooks/aeo/assumptions/pdf/EMM_Assumptions.pdf" rel="noopener">EIA, Assumptions to the Annual Energy Outlook 2026</a>, April 2026.</p></div>
     </li>
   </ul>
-  <p class="note">Every figure here is in <a class="cc-a" href="/data/inputs.json">/data/inputs.json</a>, the same file <a class="cc-a" href="/cost/">calculator</a> uses. Before this: <a class="cc-a" href="/how/gas-simple-cycle/">how a gas peaker works</a>.</p>
+  <p class="note">Every figure here is in <a class="cc-a" href="/data/inputs.json">/data/inputs.json</a>, the same file <a class="cc-a" href="/cost/">calculator</a> uses.</p>
+<a class="next" href="/how/solar/"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img src="/plates/solar-light.webp" alt="" width="1115" height="667" loading="lazy"></picture><span class="next__k">Next</span><span class="next__t">Solar</span></a>
 </section>
 <p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </div>
