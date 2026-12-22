@@ -1,34 +1,38 @@
-# First Panipat, 1526: working notes (paused 2026-12-22, about 11 PM ET, at the coordinator's request)
+# First Panipat, 1526: working notes
 
-Nothing here has been run or looked at in a browser yet. The page is not built and `battles.mjs` still says not ready.
+The battle plays from start to end on the shared player (draft PR 358 against `battles`). This file keeps what a later
+change would need: how the picture is made, why the choices were made, how to check it, and the research with sources.
 
-## Done so far
-- `public/js/panipat/battle.js`: chapters (7), units and keyframes, plus `CARTS`, `TOWN`, `DITCH` and gun `SHOTS` for the art. Untested.
-- `public/js/panipat/sprites.js`: `paintSheet(rand)` paints every figure onto one 2048px canvas (horse archers, Afghan
-  horsemen, foot, elephants, Babur under a parasol, the Sultan's elephant, carts, screens, guns, trees, town, tents,
-  rocks, smoke, arrows). Written blind: view the sheet and fix the drawing before anything else.
+## How it is made
+- `public/js/panipat/battle.js`: 7 chapters, the units and their movements, and the fixed things the art paints
+  (`CARTS`, `TOWN`, `DITCH`) and when the guns fire (`SHOTS`). One figure is 100 men.
+- `public/js/panipat/sprites.js`: `paintSheet(rand)` paints every figure with Canvas 2D onto one 2048px sheet.
+- `public/js/panipat/ground.js`: `paintGround(...)` paints the manuscript page (paper, ruled borders, plain, hills,
+  gold sky, ditch, ropes, and the Persian lettering once its font has loaded).
+- `public/js/panipat/miniature.js`: its own small WebGL2 renderer. One ground sheet, then every figure as a flat
+  painting that faces the viewer, sorted far to near. Figures stay in profile however the page is tilted, which is the
+  stacked view of the 1590s battle scenes. The fallen tip over, lose their colour and keep their ink line; they stay.
+  Any failure to set up drawing returns null, and the shared player then tells the battle in words.
+- `public/js/panipat/main.js`: two sets of camera shots. A wide picture (laptop, phone on its side) uses `wide`; a
+  nearly square one (phone, tablet upright) uses `tall`, which swings further round so the cart line fits corner to
+  corner. They swap in place when the picture changes shape.
+- Fonts: Aref Ruqaa 700 for headings (OFL, from npm `@fontsource/aref-ruqaa`). Chosen over Mirza, Rozha One, Eczar and
+  Gulzar after a side-by-side look: it reads as pen-written. Its Arabic is the Ottoman ruqaa hand, not Mughal
+  nastaliq, so the page calls it only a pen-drawn face. The lettering in the picture is Noto Nastaliq Urdu (OFL),
+  cut down with `pyftsubset` to the few words used (17.6 KB).
 
-## Next steps, in order
-1. `public/js/panipat/ground.js`: paint the page on a 2048px canvas covering the field plus margin (world ±92).
-   Buff burnished paper, picture inside x ±78, z ±76 with ruled gold, blue and red lines (plain margins, as in the
-   1590s Baburnama copies; floral borders are later). Sage and buff ground with tufts, flowers and stones, hills and a
-   gold sky strip along the north edge, the ditch and cut branches on the east (from `DITCH`), a silver-grey stream
-   across the south-east corner (Babur dismounted by "standing water" after the battle), a cream text panel top right
-   with پانی پت and ۹۳۲, and red captions بابر and ابراهیم.
-2. `public/js/panipat/miniature.js`: `create(canvas, army)`. Own WebGL2 renderer: one textured ground quad, then
-   camera-facing sprites sorted far to near (no depth test), 13 floats each (pos 3, size 2, uv 4, turn, flip, alpha,
-   wash). Figures stay in profile whatever the tilt, which is the miniature's stacked view. Flip by which way the unit
-   heads across the screen; fallen figures tip over, fade and stay. Smoke at `SHOTS`, arrows from t 47 to 86.
-   Return null without WebGL2.
-3. `main.js` (keep every camera yaw between 0.3 and 0.9 so the armies face each other across the screen),
-   `pages/panipat.mjs`, `css/panipat.css`, `test/panipat.test.mjs`, the line in `battles.mjs`, font credit in `app.json`.
-4. Fonts. Headline: Aref Ruqaa 700 (OFL), from npm `@fontsource/aref-ruqaa` (`aref-ruqaa-latin-700-normal.woff2`).
-   Chosen over Mirza, Rozha One, Eczar and Gulzar after a side-by-side look: it reads as pen-written. Its Arabic is the
-   Ottoman ruqaa hand, not Mughal nastaliq, so say only that it is a pen-drawn face. For the nastaliq in the picture:
-   Noto Nastaliq Urdu (OFL, `@fontsource/noto-nastaliq-urdu`, 159 KB), subset to the letters used, loaded with the
-   FontFace API before the ground is painted; skip the lettering if it fails.
-5. The check: play it through in Chromium with every control; screenshots of the opening, the turn and the end at
-   phone and laptop size.
+## How to check it
+- `npm test` in `sites/battles` (the Panipat file checks positions, phases, numbers, and what the page must say).
+- `PW_DIR=<folder with playwright> node test/e2e/panipat.mjs <folder> light` (then `dark`): plays the whole battle in
+  Chromium with every control at laptop and phone size, then checks reduced motion and a browser without WebGL2.
+  Passed in both schemes on 22 December 2026.
+- After changing `pages/panipat.mjs`: `node pages.mjs` here, then `npm run sync-ds` at the repo root, or the shared
+  header and footer come out empty.
+- After changing `app.json`: `npm run build-registry` at the repo root.
+
+## Not done or not checked
+- Not seen on a real phone, in Safari or Firefox, or with a screen reader. Frame rate was not measured on a device.
+- Ideas: a short sound of the guns (off by default), the night raid as an extra chapter, more varied horse poses.
 
 ## History (checked 2026-12-22)
 - Babur's memoir is nearly the only detailed account, and it is the winner's. Beveridge translation:
@@ -69,21 +73,3 @@ Nothing here has been run or looked at in a browser yet. The page is not built a
   https://asia.si.edu/explore-art-culture/collections/collections-areas/southasian-himalayan/discovering-babur/writing-my-truth-the-mughal-emperor-babur/making-the-baburnama ,
   https://smarthistory.org/the-mughal-painting-tradition-an-introduction
 - Side colours (warm coats for Babur, cool for the Sultan) are ours, for telling the sides apart.
-
-## Where this stands (22 December 2026, paused for the usage window)
-
-Built and pushed: the battle plays from start to end on the shared player (draft PR 358). Unit tests pass (18 of 18).
-
-Browser play-through, `test/e2e/panipat.mjs` (run: `PW_DIR=/opt/node-tools node test/e2e/panipat.mjs <folder> light`):
-- Laptop 1280 x 800, light: every control passed and the battle played start to finish.
-- Phone 390 x 844, light: passed up to the Ctrl and wheel zoom, which failed because the script used the picture's old
-  position after the page scrolled. The script now finds the picture again. Not yet re-run.
-
-Since that run: the fallen are drawn as uncoloured ink figures (clear from far away), and the line under the title is shorter.
-
-Next steps, in order:
-1. Re-run the play-through, light then dark, and open the phone screenshots (opening, turning point, end).
-2. Check reduced motion and the no-WebGL fallback (`#stage.is-flat`).
-3. Run the root checks touched (design-standard, logo-tiles, foundation-check, check-requirements) and see CI on PR 358.
-4. Update the PR text (tests run, what was viewed, what was not), copy the proof screenshots to
-   `/mnt/project-files/battles/panipat/` and report.

@@ -81,7 +81,6 @@ export const UNITS = [
 export const CARTS = { z: -11.5, from: -35, to: 35, gaps: [-18, 0, 17] };
 export const TOWN = { x: -57, z: -22 };
 export const DITCH = { from: 44, to: 66, z: -11.5, back: -44 };
-export const WATER = { z: 77 };
 // When the guns fire (battle time). Babur says both made good shots; he does not say how many. They were slow to load.
 export const SHOTS = {
   aliQuli: [59, 63.5, 68, 72.5],

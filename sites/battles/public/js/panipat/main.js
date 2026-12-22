@@ -7,7 +7,7 @@ import * as art from './miniature.js';
 // across the page and the Sultan's the other, as two armies do across a painted opening.
 // A wide screen lays the words over the left of a broad picture, and the camera looks at the lines fairly squarely.
 const wide = [
-  { x: -6, z: -14, dist: 118, yaw: 0.5, pitch: 0.72 },
+  { x: -10, z: -10, dist: 128, yaw: 0.66, pitch: 0.74 },
   { x: -3, z: 16, dist: 172, yaw: 0.42, pitch: 0.86 },
   { x: -6, z: 2, dist: 112, yaw: 0.62, pitch: 0.7 },
   { x: 0, z: 14, dist: 176, yaw: 0.4, pitch: 0.96 },
