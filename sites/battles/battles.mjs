@@ -9,7 +9,7 @@ export const BATTLES = [
   { slug: 'austerlitz', name: 'Austerlitz', year: '1805', place: 'Moravia' },
   { slug: 'ayacucho', name: 'Ayacucho', year: '1824', place: 'Peru', art: 'Carved Huamanga stone', ready: true },
   { slug: 'gettysburg', name: 'Gettysburg', year: '1863', place: 'United States', art: 'Hand-coloured lithograph', ready: true },
-  { slug: 'adwa', name: 'Adwa', year: '1896', place: 'Ethiopia' },
+  { slug: 'adwa', name: 'Adwa', year: '1896', place: 'Ethiopia', art: 'Ethiopian painting', ready: true },
   { slug: 'midway', name: 'Midway', year: '1942', place: 'Pacific Ocean', art: 'Japanese colour woodblock', ready: true },
 ];
 
