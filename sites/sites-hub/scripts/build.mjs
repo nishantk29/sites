@@ -69,7 +69,7 @@ const top = ({ h1 = false, current = '' } = {}) => {
   ];
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
 };
-const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer>` + EGG_SCRIPT;
+const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_SCRIPT;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
