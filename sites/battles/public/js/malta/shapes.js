@@ -273,13 +273,14 @@ function tower() { // the siege tower, hung with wet hides
   m.style(DARK).bar([-0.5, 0.15, -0.5], [-0.5, 0.15, 0.5], 0.12, 0.3).bar([0.5, 0.15, -0.5], [0.5, 0.15, 0.5], 0.12, 0.3);
   return m;
 }
+const mound = () => new Mesh().style(hex('#c59f68')).bar([-0.36, 0.02, 0], [0.36, 0.02, 0], 0.55, 0.42).style(hex('#6d4d36')).bar([-0.36, 0.0, 0.42], [0.36, 0.0, 0.42], 0.36, 0.14);
 const stake = () => new Mesh().style(WOOD).bar([0, -0.4, 0], [0.05, 0.62, 0], 0.09, 0.09, 0.5);
 
 export const KIT = {
   janissary: janissary(), foot: foot(), volunteer: volunteer(), garrison: garrison(), militia: militia(), rider: rider(),
   galley: galley(), boat: boat(true), skiff: boat(false), gun: gun(), gabion: gabion(), tent: tent(), tree: tree(),
   orderFlag: orderFlag(), sultanFlag: pole([hex('#4f6b4a'), hex('#567351')], 0.35), redFlag: pole([RED, RED, GOLD], 0.6),
-  ball: ball(), tower: tower(), stake: stake(),
+  ball: ball(), tower: tower(), stake: stake(), mound: mound(),
 };
 
 // ---- The walls and towns of 1565 ----

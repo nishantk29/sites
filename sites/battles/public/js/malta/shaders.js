@@ -37,6 +37,8 @@ out vec3 vP;
 void main() {
   float g = texture(uGround, (aAt + uEdge) / (2.0 * uEdge)).r;
   float y = g <= 0.0 ? 0.0 : 0.3 * min(1.0, g / 1.5) + g * 0.085;
+  vec2 far = abs(aAt) - vec2(82.0, 78.0);
+  y *= 1.0 - smoothstep(0.0, 12.0, max(far.x, far.y)); // the bare plaster past the edge is flat
   vP = vec3(aAt.x, y, aAt.y);
   gl_Position = uView * vec4(vP, 1.0);
 }`;
@@ -91,13 +93,13 @@ void main() {
   vec2 q = abs(p) - vec2(76.0, 73.0);
   float edge = max(q.x, q.y) + (fbm(p * 0.16) - 0.5) * 9.0 + (noise(vec2(p.x * 0.4, p.y * 2.6)) - 0.5) * 3.4;
   float bare = smoothstep(-0.7, 0.9, edge);
-  vec3 plaster = vec3(0.885, 0.835, 0.725) * (0.95 + 0.08 * fbm(p * 0.35));
+  vec3 plaster = vec3(0.885, 0.835, 0.725) * mix(0.95 + 0.08 * fbm(p * 0.35), 1.0, smoothstep(20.0, 30.0, edge));
   vec2 w = fwidth(p);
   vec2 sq = abs(fract(p / 20.0) - 0.5) * 20.0;
   float lines = max(smoothstep(0.10 + w.x, 0.05, 10.0 - sq.x), smoothstep(0.10 + w.y, 0.05, 10.0 - sq.y)) * 0.35;
   float coast = smoothstep(0.28, 0.08, abs(g + 0.1) / max(0.6, length(slope)) * 0.7);
   float hill = smoothstep(0.16, 0.03, abs(fract(g / 11.0) - 0.5) * 11.0 / max(0.5, length(slope)) * 0.6) * step(3.0, g) * 0.55;
-  float chalk = max(max(lines, coast * 0.95), hill) * (0.45 + 0.7 * noise(p * 1.7)) * smoothstep(46.0, 12.0, edge);
+  float chalk = max(max(lines, coast * 0.95), hill) * (0.45 + 0.7 * noise(p * 1.7)) * smoothstep(28.0, 6.0, edge);
   plaster = mix(plaster, vec3(0.62, 0.27, 0.18), clamp(chalk, 0.0, 0.85));
   c = lit(c, vP);
   c = mix(c, plaster * mix(1.0, 0.62, uNight * 0.6), bare);
@@ -124,9 +126,9 @@ void main() {
   else if (move > 3.5) { // sail: iB.a is how far it is set
     float row = floor(aux + 0.001), belly = (aux - row) * 2.0, set = iB.a;
     p.y += row / 3.0 * 0.27 * (1.0 - set) * step(0.5, row) ; p.x += belly * 0.16 * set + 0.004 * row;
-  } else if (move > 2.5) { float s = sin(iHow.z + uClock * 6.0 * step(0.01, iHow.w)) * iHow.w * aux; p.z += s * 0.13 * (1.0 - clamp(p.y / 0.5, 0.0, 1.0)); }
+  } else if (move > 2.5) { float s = sin(iHow.z) * iHow.w * aux; p.z += s * 0.13 * (1.0 - clamp(p.y / 0.5, 0.0, 1.0)); }
   else if (move > 1.5) { float a = aux * 5.0 - uClock * 2.6 + iHow.z; p.z += sin(a) * 0.12 * aux; p.y -= aux * aux * 0.06; n.x += cos(a) * 0.5; }
-  else if (move > 0.5) { float a = uClock * 2.4 + iHow.z; p.z += sin(a) * 0.05 * aux * iHow.w; p.y += (0.5 + 0.5 * cos(a)) * 0.055 * aux * iHow.w; }
+  else if (move > 0.5) { float a = iHow.z; p.z += sin(a) * 0.05 * aux * iHow.w; p.y += (0.5 + 0.5 * cos(a)) * 0.055 * aux * iHow.w; }
   p.y *= iA.a;
   float t = iHow.y, ct = cos(t), st = sin(t);
   p.yz = vec2(ct * p.y - st * p.z, st * p.y + ct * p.z); n.yz = vec2(ct * n.y - st * n.z, st * n.y + ct * n.z);
@@ -134,7 +136,7 @@ void main() {
   p.xz = vec2(c * p.x - s * p.z, s * p.x + c * p.z); n.xz = vec2(c * n.x - s * n.z, s * n.x + c * n.z);
   vP = p * iHow.x + iAt.xyz; vN = n;
   // The cast shadow: the same shape pressed onto the ground, away from the light.
-  if (uFlat > 0.5) { float h = max(0.0, vP.y - iAt.y); vP = vec3(vP.x + h * 0.75, iAt.y + 0.05 + 0.02 * iHow.x, vP.z + h * 0.42); }
+  if (uFlat > 0.5) { float foot = move > 9.5 ? aux : iAt.y, h = max(0.0, vP.y - foot); vP = vec3(vP.x + h * 0.75, foot + 0.09, vP.z + h * 0.42); }
   vC = aM.x < 0.5 ? aC : aM.x < 1.5 ? iA.rgb : iB.rgb;
   vInk = vec2(iHow.x, move > 1.5 && move < 2.5 ? 0.4 : 1.0);
   gl_Position = uView * vec4(vP, 1.0);

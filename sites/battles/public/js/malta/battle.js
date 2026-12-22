@@ -3,6 +3,8 @@
 // are squeezed into under three minutes (DAYS below says which day each moment stands for). Dates are in the old Julian
 // calendar the sources use. Sources are listed on the page.
 
+import { fillKeys, poseAt } from '../engine/timeline.js';
+
 export const MEN_PER_FIGURE = 50;
 export const SHIPS_PER_GALLEY = 5;
 export const DURATION = 166;
@@ -41,12 +43,12 @@ export const CHAPTERS = [
 
 // side: ottoman | order. kind picks how a figure is drawn. show: when the unit is on the picture (default: always).
 // afloat: keep to the water. ferry: may cross water in small boats. Otherwise men keep to dry land.
-export const UNITS = [
+const MUSTER = [
   { id: 'fleet', side: 'ottoman', kind: 'galley', figures: 34, label: 'The Ottoman fleet', who: 'Piyale Pasha', tag: [0, -5], afloat: true, show: [[0, 14], [66, 164]], keys: [
-    { t: 0, x: 48, z: -60, w: 44, d: 20, a: 118 }, { t: 14, x: 104, z: -34, w: 40 },
-    { t: 15, x: 46, z: -62, w: 30, d: 16, a: -70 }, { t: 67 }, { t: 71, x: 14, z: -54, w: 7, d: 34, a: -80 },
-    { t: 76, x: -13, z: -44, w: 9, d: 44, a: -122 }, { t: 151 }, { t: 157, x: 16, z: -54, w: 7, d: 38, a: 78 },
-    { t: 164, x: 62, z: -60, w: 22, d: 30, a: 70 } ] },
+    { t: 0, x: 44, z: -62, w: 18, d: 46, a: 112 }, { t: 14, x: 106, z: -36 },
+    { t: 15, x: 48, z: -60, w: 14, d: 46, a: -70 }, { t: 67 }, { t: 71, x: 14, z: -54, w: 7, d: 50, a: -80 },
+    { t: 76, x: -13, z: -43, w: 9, d: 46, a: -122 }, { t: 151 }, { t: 157, x: 16, z: -54, w: 7, d: 50, a: 78 },
+    { t: 164, x: 64, z: -58, w: 18, d: 46, a: 80 } ] },
   { id: 'janissaries', side: 'ottoman', kind: 'janissary', figures: 110, label: 'Janissaries', who: 'Mustafa Pasha', tag: [0, 6], show: [[3, 154]], keys: [
     { t: 0, x: 24, z: 70, w: 8, d: 14, a: -80 }, { t: 3 }, { t: 9, x: -8, z: 58, w: 7, d: 17 }, { t: 14, x: -36, z: 48, w: 18, d: 7, a: 0 },
     { t: 18 }, { t: 22, x: -38, z: 8, w: 7, d: 17, a: 35 }, { t: 27, x: 2, z: -27, w: 15, d: 8, a: 55 },
@@ -113,6 +115,18 @@ export const UNITS = [
     { t: 0, x: 28.5, z: -4, w: 2, d: 5, a: 0 }, { t: 154 }, { t: 159, x: 28.6, z: -33 }, { t: 162, x: 23.5, z: -42, w: 5, d: 3 } ] },
 ];
 
+// A unit that is only sometimes on the picture is parked far away the rest of the time, so its name tag goes too.
+const AWAY = 1e4;
+export const UNITS = MUSTER.map((unit) => {
+  if (!unit.show) return unit;
+  const track = fillKeys(unit.keys), keys = [{ ...track[0], t: -1, z: AWAY }];
+  for (const [a, b] of unit.show) {
+    keys.push({ ...poseAt(track, a), z: AWAY, t: a - 0.002 }, { ...poseAt(track, a), t: a });
+    keys.push(...track.filter((k) => k.t > a && k.t < b), { ...poseAt(track, b), t: b }, { ...poseAt(track, b), z: AWAY, t: b + 0.002 });
+  }
+  return { ...unit, keys };
+});
+
 // Gun batteries: where they stand (x, z), what they fire at (to), how many guns, and when. fire: spans of firing.
 export const BATTERIES = [
   { id: 'sciberras', side: 'ottoman', x: 11, z: -35, to: [21.5, -41.5], guns: 5, from: 21, until: 72, fire: [[25, 52.5], [56, 62.5]] },
@@ -122,11 +136,11 @@ export const BATTERIES = [
   { id: 'corradino', side: 'ottoman', x: 7, z: 25, to: [19, 19], guns: 4, from: 73, until: 139, fire: [[76, 91], [103, 110], [118, 135]] },
   { id: 'margherita', side: 'ottoman', x: 26, z: 36, to: [24, 24.5], guns: 5, from: 75, until: 139, fire: [[78, 89], [103, 109.5], [118, 135]] },
   { id: 'salvatore', side: 'ottoman', x: 58, z: 11, to: [48, 12], guns: 5, from: 78, until: 139, fire: [[81, 91], [103, 110], [118, 123], [131, 136]] },
-  { id: 'elmoGuns', side: 'order', x: 20.4, z: -40.4, to: [9, -34], guns: 2, from: -1, until: 57, bare: true, fire: [[24, 50]] },
-  { id: 'angelo', side: 'order', x: 26, z: -0.5, to: [12, -31], guns: 3, from: -1, until: 999, bare: true, fire: [[24, 62], [74, 90], [104, 134]] },
+  { id: 'elmoGuns', side: 'order', up: 0.9, x: 20.8, z: -40.6, to: [9, -34], guns: 2, from: -1, until: 57, bare: true, fire: [[24, 50]] },
+  { id: 'angelo', side: 'order', up: 1, x: 26.6, z: -0.2, to: [12, -31], guns: 3, from: -1, until: 999, bare: true, fire: [[24, 62], [74, 90], [104, 134]] },
   { id: 'guiral', side: 'order', x: 28.4, z: 4.8, to: [21, 1.2], guns: 5, from: 85, until: 999, bare: true, fire: [[95.6, 98.2]], quick: true },
-  { id: 'castile', side: 'order', x: 46, z: 13, to: [57, 14], guns: 2, from: -1, until: 999, bare: true, fire: [[80, 114], [120, 134]] },
-  { id: 'michael', side: 'order', x: 24, z: 24, to: [25, 35], guns: 2, from: -1, until: 999, bare: true, fire: [[78, 114], [120, 134]] },
+  { id: 'castile', side: 'order', up: 0.6, x: 46, z: 13, to: [57, 14], guns: 2, from: -1, until: 999, bare: true, fire: [[80, 114], [120, 134]] },
+  { id: 'michael', side: 'order', up: 1.7, x: 24, z: 24, to: [25, 35], guns: 2, from: -1, until: 999, bare: true, fire: [[78, 114], [120, 134]] },
 ];
 
 // Tented camps: middle, spread, number of tents, when they stand. burn: when some of them burn.
