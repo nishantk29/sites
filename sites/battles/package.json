@@ -1,0 +1,8 @@
+{
+  "name": "battles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Famous battles as moving works of art. Preview: Cannae, 216 BC.",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
