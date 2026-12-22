@@ -44,7 +44,7 @@ void main(){
   vec2 q=mat2(cos(turn),-sin(turn),sin(turn),cos(turn))*w;
   vec2 size=vec2(1.5+hash(parish+3.)*1.6,7.+hash(parish+7.)*6.);
   vec2 id=floor(q/size), f=fract(q/size); float k=hash(id+parish*13.), k2=hash(id*1.7+parish);
-  vec3 stubble=vec3(.87,.77,.55), plough=vec3(.66,.52,.40), winter=vec3(.66,.70,.50), fallow=vec3(.80,.74,.60), frost=vec3(.90,.89,.83);
+  vec3 stubble=vec3(.87,.80,.66), plough=vec3(.68,.57,.46), winter=vec3(.63,.69,.52), fallow=vec3(.77,.74,.62), frost=vec3(.90,.89,.83);
   vec3 c=k<.30?stubble:k<.52?plough:k<.72?winter:fallow;
   c=mix(c,frost,.18+.42*k2*k2);
   float furrow=sin(q.x*14.+noise(q*2.)*2.); c*=1.+(k<.52?.055:.02)*furrow;
@@ -55,7 +55,7 @@ void main(){
   for(int i=-7;i<8;i++){ vec2 a=p+dir*float(i)*.26; s+=noise(a*2.6); s2+=noise(a*5.5+40.); }
   s/=15.; s2/=15.;
   float steep=smoothstep(.03,.30,length(slope));
-  vec3 bank=mix(vec3(.70,.66,.47),vec3(.60,.56,.44),noise(p*.2));
+  vec3 bank=mix(vec3(.69,.68,.52),vec3(.61,.58,.48),noise(p*.2));
   c=mix(c,bank,steep*.62);
   c*=.80+.42*s+.10*s2*(1.+steep);
   // Low wet ground is cooler; high ground carries more frost, put on with a dry brush.
@@ -110,8 +110,8 @@ void main(){
     float streak=noise(vec2(w.x*.35+w.z*.12,w.z*1.5))*.6+noise(w.xz*3.)*.25;
     vec3 ice=mix(vec3(.66,.74,.77),vec3(.92,.92,.90),streak)*mix(shadeTint,sunTint,.55+.35*sheen)*mix(.75,1.,day);
     float near=exp(-pow(length((w.xz-vec2(-30.,51.))*vec2(.085,.13)),2.))*crack;
-    vec2 cp=w.xz*.95+vec2(noise(w.xz*2.),noise(w.xz*2.+7.))*.3;
-    ice=mix(ice,vec3(.25,.32,.36),near*(1.-smoothstep(.0,.07,cracks(cp))));
+    vec2 cp=w.xz*.42+vec2(noise(w.xz*.7),noise(w.xz*.7+7.))*1.1;
+    ice=mix(ice,vec3(.25,.32,.36),near*smoothstep(.25,.6,noise(w.xz*.35+2.))*(1.-smoothstep(.0,.035,cracks(cp))));
     for(int i=0;i<7;i++){ vec2 r=(w.xz-holes[i].xy); float R=holes[i].z; if(R>.01){
       float e=length(r)+(noise(r*2.2+float(i)*5.)-.5)*.9; ice=mix(ice,vec3(.95,.96,.95),smoothstep(R+.5,R+.1,e)*.8); ice=mix(ice,vec3(.13,.19,.23)+.10*noise(r*4.+drift*6.),smoothstep(R+.05,R-.15,e)); } }
     c=mix(c,ice,smoothstep(.4,.6,g.a)); c=mix(c,vec3(.33,.33,.30),shore*.55);
@@ -127,14 +127,16 @@ void main(){
 }`;
 
 export const SKY_FS = `#version 300 es
-precision highp float; in vec2 uv; out vec4 o; uniform vec3 paper; uniform vec3 haze; uniform vec3 skyTop; uniform float horizon; uniform float yaw; uniform float aspect;
+precision highp float; in vec2 uv; out vec4 o; uniform vec3 paper; uniform vec3 haze; uniform vec3 skyTop; uniform float horizon; uniform float yaw; uniform float aspect; uniform float pitch; uniform vec3 eye;
 ${NOISE}
 void main(){
   float up=uv.y*2.-1.-horizon; vec2 p=vec2((uv.x*2.-1.)*aspect-yaw*3.4,up);
   float cloud=fbm(p*vec2(1.1,3.2)+4.); float band=fbm(p*vec2(2.6,9.)+11.);
   vec3 c=mix(haze,skyTop,smoothstep(-1.1,.1,up)*.9);
   c=mix(c,paper*1.02,smoothstep(.42,.72,cloud*.75+band*.3)*.75);
-  o=vec4(c,1.);
+  // Beyond the painted ground but nearer than the haze there is only bare paper.
+  float down=sin(pitch)-(uv.y*2.-1.)*.2875*cos(pitch); float len=down>.002?eye.y/down:9999.;
+  c=mix(paper,c,smoothstep(150.,230.,len)); o=vec4(c,1.);
 }`;
 
 // Figures and trees: upright cut-outs from the painted sheet that turn to face the eye. The same data draws their shadows.
@@ -213,7 +215,7 @@ void main(){
   float edge=clamp(dot(soft-c,Y),-.2,.2); c=mix(c,soft,.12); c*=1.-clamp(edge,0.,.2)*1.15;
   float tone=dot(c,Y); float grain=(noise(px*.9)-.5)*.6+(noise(px*.42+5.)-.5)*.5+(hash(floor(px*1.6))-.5)*.25;
   c+=grain*(.028+.085*(1.-tone)); 
-  c=mix(c,c*c*(3.-2.*c),.22); c=mix(vec3(dot(c,Y)),c,1.10);
+  c=mix(c,c*c*(3.-2.*c),.22); c=mix(vec3(dot(c,Y)),c,.80);
   vec2 e=min(px,size/ratio-px); float m=min(e.x,e.y); float rag=(fbm(px*.03)-.5)*15.+(noise(px*.3)-.5)*3.;
   vec3 bare=paper*(1.+grain*.05); float in_=smoothstep(8.,10.,m+rag); c*=1.-.16*smoothstep(14.,9.5,m+rag)*in_; c=mix(bare,c,in_);
   o=vec4(c*dim,1.);

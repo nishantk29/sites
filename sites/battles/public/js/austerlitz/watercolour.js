@@ -14,14 +14,14 @@ export const lift = (m) => ((m < 330 ? m : 330 + (m - 330) * 0.4) - 225) * 0.05;
 
 // The light through the day: hour, sunlit tint, shade tint, haze, upper sky, how much direct sun.
 const LIGHT = [
-  [7, [0.80, 0.78, 0.86], [0.56, 0.58, 0.72], [0.80, 0.78, 0.82], [0.60, 0.66, 0.78], 0.25],
-  [7.7, [1.10, 0.94, 0.80], [0.58, 0.58, 0.74], [0.95, 0.85, 0.77], [0.66, 0.74, 0.84], 0.75],
-  [8.8, [1.16, 1.03, 0.86], [0.60, 0.61, 0.76], [0.95, 0.89, 0.80], [0.64, 0.75, 0.86], 1],
-  [11, [1.14, 1.08, 0.95], [0.64, 0.66, 0.78], [0.90, 0.90, 0.88], [0.60, 0.74, 0.86], 1],
-  [14, [1.13, 1.04, 0.89], [0.62, 0.63, 0.75], [0.91, 0.88, 0.83], [0.62, 0.73, 0.83], 1],
+  [7, [0.98, 0.90, 0.88], [0.66, 0.67, 0.80], [0.93, 0.87, 0.85], [0.70, 0.76, 0.86], 0.45],
+  [7.7, [1.10, 0.96, 0.85], [0.61, 0.61, 0.76], [0.95, 0.85, 0.77], [0.66, 0.74, 0.84], 0.75],
+  [8.8, [1.13, 1.04, 0.96], [0.60, 0.61, 0.76], [0.95, 0.89, 0.80], [0.64, 0.75, 0.86], 1],
+  [11, [1.11, 1.07, 1.02], [0.64, 0.66, 0.78], [0.90, 0.90, 0.88], [0.60, 0.74, 0.86], 1],
+  [14, [1.12, 1.04, 0.95], [0.62, 0.63, 0.75], [0.91, 0.88, 0.83], [0.62, 0.73, 0.83], 1],
   [15.2, [1.10, 0.92, 0.74], [0.56, 0.55, 0.69], [0.93, 0.80, 0.70], [0.62, 0.66, 0.76], 0.9],
-  [16, [0.94, 0.72, 0.62], [0.48, 0.48, 0.63], [0.80, 0.66, 0.64], [0.50, 0.53, 0.66], 0.6],
-  [16.6, [0.56, 0.56, 0.68], [0.40, 0.42, 0.57], [0.52, 0.53, 0.64], [0.36, 0.41, 0.55], 0.15],
+  [16, [1.02, 0.80, 0.68], [0.55, 0.54, 0.69], [0.88, 0.72, 0.68], [0.50, 0.53, 0.66], 0.6],
+  [16.6, [0.84, 0.76, 0.82], [0.60, 0.61, 0.76], [0.90, 0.72, 0.68], [0.50, 0.55, 0.70], 0.15],
 ];
 // The top of the mist in metres, and its thickness. It fills the valleys at dawn and is gone by eleven.
 const MIST = [[7, 246, 0.8], [8.6, 244, 0.85], [9.05, 238, 0.8], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
@@ -250,10 +250,12 @@ function build(gl, canvas, army, img, redraw) {
   const P = { sky: program(S.QUAD_VS, S.SKY_FS), land: program(S.LAND_VS, S.LAND_FS), shade: program(S.QUAD_VS, S.SHADE_FS), figure: program(S.FIGURE_VS, S.FIGURE_FS), house: program(S.HOUSE_VS, S.HOUSE_FS), smoke: program(S.SMOKE_VS, S.SMOKE_FS), paper: program(S.QUAD_VS, S.PAPER_FS), name: program(S.NAME_VS, S.NAME_FS) };
 
   // The picture is drawn on a hidden sheet with smoothed edges, then washed onto the paper.
-  let W = 0, H = 0, sheet = null, sheetTo = null, rough = null, colourBuf = null, depthBuf = null;
+  // Where frames come slowly the hidden sheet is made smaller; the paper itself always stays sharp.
+  let W = 0, H = 0, FW = 0, FH = 0, scale = 1, sheet = null, sheetTo = null, rough = null, colourBuf = null, depthBuf = null;
   function resize() {
-    if (W === canvas.width && H === canvas.height) return;
-    W = canvas.width; H = canvas.height; nameRatio = Math.max(1, W / canvas.clientWidth || 1);
+    const w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
+    if (W === w && H === h && FW === canvas.width) return;
+    W = w; H = h; FW = canvas.width; FH = canvas.height; nameRatio = Math.max(1, FW / canvas.clientWidth || 1);
     for (const t of [sheet]) if (t) gl.deleteTexture(t);
     for (const f of [sheetTo, rough]) if (f) gl.deleteFramebuffer(f);
     for (const r of [colourBuf, depthBuf]) if (r) gl.deleteRenderbuffer(r);
@@ -267,7 +269,7 @@ function build(gl, canvas, army, img, redraw) {
   // Where each man fell or was taken, worked out once. `out` is what became of him.
   const TALL = { foot: 1.5, light: 1.5, guardFoot: 1.6, horse: 1.95, heavy: 2, guardHorse: 2, gun: 1.7, staff: 2.3 };
   const spot = (u, f, pose, out) => {
-    const loose = 0.28 + pose.wild * 2.1;
+    const loose = 0.4 + pose.wild * 2.1;
     place(pose, f.u, f.v, out); out[0] += f.jx * loose; out[1] += f.jz * loose;
     return out;
   };
@@ -286,6 +288,7 @@ function build(gl, canvas, army, img, redraw) {
   const xy = [0, 0];
   function muster(t, clock, right) {
     people.n = 0;
+    const open = HOLES.filter(([h]) => t > at(h)).map(([h, x, z, r]) => [x, z, r * Math.min(1, (t - at(h)) / 2) + 0.9]);
     for (const u of army) {
       const pose = poseAt(u.keys, t), soon = poseAt(u.keys, Math.min(DURATION, t + 0.6));
       const goes = Math.hypot(soon.x - pose.x, soon.z - pose.z) > 0.05;
@@ -300,6 +303,11 @@ function build(gl, canvas, army, img, redraw) {
           continue;
         }
         spot(u, f, pose, xy);
+        // Nobody stands on open water: the living keep to the edge of a hole.
+        if (isWet(xy[0], xy[1])) for (const [hx, hz, r] of open) {
+          const dx = xy[0] - hx, dz = xy[1] - hz, d = Math.hypot(dx, dz) || 1;
+          if (d < r) { xy[0] = hx + (dx / d) * r; xy[1] = hz + (dz / d) * r; }
+        }
         const beat = Math.floor(clock * 2.6 + f.phase) % 2;
         const shoots = firing && f.v < 0.55 && Math.sin(clock * 0.9 + f.phase * 3) > -0.3;
         const y = heightAt(xy[0], xy[1]) + (goes ? Math.abs(Math.sin(clock * 5 + f.phase)) * 0.05 : 0);
@@ -314,30 +322,40 @@ function build(gl, canvas, army, img, redraw) {
       const age = t - p.born;
       if (age < 0 || age > p.life) continue;
       const k = age / p.life, x = p.x + age * 0.42, z = p.z - age * 0.16;
-      list.push([x, heightAt(p.x, p.z) + 0.3 + k * 1.6, z, (0.7 + Math.sqrt(k) * 2.5) * p.big, p.seed, Math.min(1, age * 3) * (1 - k) ** 1.4 * 0.62, k, age < 0.22 ? 1 - age / 0.22 : 0]);
+      list.push([x, heightAt(p.x, p.z) + 0.3 + k * 1.6, z, (0.7 + Math.sqrt(k) * 2.5) * p.big, p.seed, Math.min(1, age * 3) * (1 - k) ** 1.3 * 0.8, k, age < 0.22 ? 1 - age / 0.22 : 0]);
     }
     list.sort((a, b) => (b[0] - a[0]) * forward[0] + (b[2] - a[2]) * forward[2]);
     smoke.n = 0; for (const s of list) smoke.add(...s); smoke.send();
   }
+  // Where the player's name tags stand, so place names can keep clear of them.
+  const tagBoxes = () => [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => { const [x, y] = el.style.transform.match(/[\d.]+/g).map(Number); return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7].map((v) => v * nameRatio); });
   function letter(m) {
-    // Names keep one size on the screen. Where two would touch, the later one in the list waits.
-    words.n = 0; const kept = [], size = (canvas.clientWidth < 600 ? 0.46 : 0.54) * nameRatio;
+    // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
+    words.n = 0; const kept = tagBoxes(), size = (canvas.clientWidth < 600 ? 0.46 : 0.54) * nameRatio;
     for (const l of labels) {
       const p = project(m, l.x, l.y, l.z); if (!p) continue;
-      const w = l.w * size, h = 56 * size, x = p[0] * W - w / 2, y = p[1] * H - h;
-      if (x < 12 * nameRatio || x + w > W - 12 * nameRatio || y < 12 * nameRatio || y + h > H - 12 * nameRatio) continue;
+      const w = l.w * size, h = 56 * size, x = p[0] * FW - w / 2, y = p[1] * FH - h;
+      if (x < 12 * nameRatio || x + w > FW - 12 * nameRatio || y < 12 * nameRatio || y + h > FH - 12 * nameRatio) continue;
       if (kept.some((k) => x < k[0] + k[2] && x + w > k[0] && y < k[1] + k[3] * 0.7 && y + h * 0.7 > k[1])) continue;
-      kept.push([x, y, w, h]); words.add((x / W) * 2 - 1, 1 - ((y + h) / H) * 2, (w / W) * 2, (h / H) * 2, ...l.part);
+      kept.push([x, y, w, h]); words.add((x / FW) * 2 - 1, 1 - ((y + h) / FH) * 2, (w / FW) * 2, (h / FH) * 2, ...l.part);
     }
     words.send();
   }
 
   if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Literata')]).then(() => { writeNames(); redraw(); }, () => {});
   const night = matchMedia('(prefers-color-scheme: dark)');
-  let shadeHour = -1;
+  let shadeHour = -1, tagsWere = '', lastClock = -1, lastNow = 0, slow = 0, frames = 0;
+  function pace(clock) {
+    const now = performance.now(), ms = now - lastNow; lastNow = now;
+    if (clock === lastClock) return;
+    lastClock = clock; slow += Math.min(ms, 500); frames++;
+    if (frames < 45 && (slow < 2500 || frames < 5)) return;
+    if (slow / frames > 26 && scale > 0.5) scale = Math.max(0.5, scale - (slow / frames > 60 ? 0.25 : 0.15));
+    slow = frames = 0;
+  }
 
   function draw({ t, clock, viewProj, eye, cam }) {
-    resize();
+    pace(clock); resize();
     const hour = hourAt(t), sun = sunAt(hour), [sunTint, shadeTint, haze, skyTop, day] = mixAt(LIGHT, hour), [top, mistThick] = mixAt(MIST, hour);
     const f = [viewProj[3], viewProj[7], viewProj[11]], fl = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= fl;
     const rl = Math.hypot(f[0], f[2]) || 1, right = [-f[2] / rl, 0, f[0] / rl], up = [-right[2] * f[1], right[2] * f[0] - right[0] * f[2], right[0] * f[1]];
@@ -345,8 +363,8 @@ function build(gl, canvas, army, img, redraw) {
     const holes = new Float32Array(28); HOLES.forEach(([h, x, z, r], i) => holes.set([x, z, r * Math.min(1, Math.max(0, (hour - h) / 0.12)), 0], i * 4));
     const patchy = Math.max(0, 1 - Math.abs(hour - 9.02) / 0.22);
     const all = { vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
-      mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), horizon: Math.tan(cam.pitch) / Math.tan(0.28), yaw: cam.yaw, aspect: W / H, casts: 0,
-      sunSide: [sun[0] * right[0] + sun[2] * right[2], 0.75], scene: sheet, size: [W, H], ratio: nameRatio, dim, words: nameSheet };
+      mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), horizon: Math.tan(cam.pitch) / Math.tan(0.28), yaw: cam.yaw, pitch: cam.pitch, aspect: W / H, casts: 0,
+      sunSide: [sun[0] * right[0] + sun[2] * right[2], 0.75], scene: sheet, size: [FW, FH], ratio: nameRatio, dim, words: nameSheet };
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
     muster(t, clock, right); fill(t, f); letter(viewProj);
@@ -365,9 +383,11 @@ function build(gl, canvas, army, img, redraw) {
     P.smoke.set(all); smoke.draw();
     gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, rough); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, sheetTo); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, FW, FH);
     P.paper.set(all); cover();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); P.name.set(all); words.draw(); gl.disable(gl.BLEND);
+    // When the tags have moved since, one more drawing lets the place names step aside (this matters when nothing else moves).
+    requestAnimationFrame(() => { const now = tagBoxes().join(); if (now !== tagsWere) { tagsWere = now; redraw(); } });
   }
   return draw;
 }

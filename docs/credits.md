@@ -463,10 +463,12 @@ Reused code, fonts and data:
 
 - [Cinzel (typeface)](https://github.com/NDISCOVER/Cinzel), SIL Open Font License 1.1. Files: `public/fonts/cinzel-latin-700-normal.woff2`, `public/fonts/cinzel-OFL.txt`
 - [Literata (typeface)](https://github.com/googlefonts/literata), SIL Open Font License 1.1. Files: `public/fonts/literata-latin-400-normal.woff2`, `public/fonts/literata-latin-400-italic.woff2`, `public/fonts/literata-latin-600-normal.woff2`, `public/fonts/literata-OFL.txt`
+- [Prata (typeface)](https://github.com/cyrealtype/Prata), SIL Open Font License 1.1. Files: `public/fonts/prata-latin-400-normal.woff2`, `public/fonts/prata-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), Open data, attribution required. Files: `public/austerlitz/ground.webp`
 
-Historical figures are from the ancient and modern sources linked on each battle page. The mosaic and movements are the site's own work.
+Historical figures are from the ancient and modern sources linked on each battle page. The pictures and movements are the site's own work.
 
 ## Manuals
 

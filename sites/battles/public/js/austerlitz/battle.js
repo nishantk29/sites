@@ -18,7 +18,7 @@ export const at = (hour) => between(CLOCK, 0, 1, hour);
 export const hourAt = (t) => between(CLOCK, 1, 0, t);
 
 export const CHAPTERS = [
-  { t: 0, title: 'Seven in the morning: down from the heights', text: 'Mist fills the valleys. The Russians and Austrians, sure that Napoleon is weak, march down from the Pratzen heights to turn his right and cut the road to Vienna. Napoleon has left the heights to them, and waits. Two of his divisions are hidden in the mist below.', focus: ['telnitz', 'kienFoot', 'dokhturov', 'langeron', 'przy', 'milo', 'napoleon', 'vandamme', 'hilaire'] },
+  { t: 0, title: 'Seven in the morning: down from the heights', text: 'Mist fills the valleys. The Russians and Austrians, sure that Napoleon is weak, march down from the Pratzen heights to turn his right and cut the road to Vienna. Napoleon has left the heights to them, and waits. Two of his divisions are hidden in the mist below.', focus: ['kienFoot', 'dokhturov', 'langeron', 'przy', 'milo', 'napoleon', 'vandamme', 'hilaire'] },
   { t: at(8), title: 'Eight o’clock: the fight for the villages', text: 'Telnitz falls, and Langeron’s guns open on Sokolnitz. A few thousand French hold up three whole columns. Friant’s men, who marched about 110 km from Vienna in some 48 hours, come in from the west and win Telnitz back for a few minutes in thick fog.', focus: ['friant', 'kienFoot', 'dokhturov', 'langeron', 'przy'] },
   { t: at(8.8), title: 'Nine o’clock: out of the mist', text: 'With the Allied left gone from the plateau, Napoleon sends Soult. The divisions of Saint-Hilaire and Vandamme climb out of the mist and meet the last Allied column, which was only now setting off.', focus: ['hilaire', 'vandamme', 'milo', 'kolowrat', 'kamensky'] },
   { t: at(9.5), title: 'Eleven o’clock: the heights are lost', text: 'Kutuzov turns his men round to save the plateau. Kamensky’s brigade comes back up the slope, and the Austrians attack beside it. The two sides fight for about two hours with muskets and bayonets. By eleven the French hold both summits.', focus: ['hilaire', 'vandamme', 'milo', 'kolowrat', 'kamensky'] },
@@ -59,8 +59,8 @@ export const UNITS = [
   { id: 'vandamme', side: 'france', kind: 'foot', figures: 160, label: 'Vandamme', who: 'Soult’s corps', tag: [-5, -5], keys: [
     k(7, { x: -13, z: -22, w: 10, d: 10, a: 130 }), k(8.65, {}), k(9.2, { x: -7, z: -13 }), k(9.7, { x: -3, z: -9, w: 14, d: 6.5, a: 105, alive: 0.97, wild: 0.2 }),
     k(10.5, { x: 1, z: -10, alive: 0.92, wild: 0.5 }), k(11, { x: 5, z: -10, a: 95, alive: 0.89, wild: 0.1 }), k(12.5, { a: 80 }), k(13.1, { x: 5, z: -10, alive: 0.84, wild: 0.6 }),
-    k(13.6, { x: 3, z: -6, wild: 0.1, a: 170 }), k(14.2, { x: -1, z: 20, w: 12, d: 7, a: 185 }), k(14.6, { x: -8, z: 32, a: 200 }), k(15, { x: -13, z: 39, w: 14, d: 5, a: 215, alive: 0.8, wild: 0.3 }),
-    k(15.8, { x: -17, z: 42 }), k(16.6, { wild: 0, alive: 0.79 }) ] },
+    k(13.6, { x: 3, z: -6, wild: 0.1, a: 170 }), k(14.2, { x: -1, z: 20, w: 12, d: 7, a: 185 }), k(14.6, { x: -8, z: 32, a: 200 }), k(15, { x: -14, z: 37, w: 14, d: 5, a: 215, alive: 0.8, wild: 0.3 }),
+    k(15.8, { x: -15, z: 38 }), k(16.6, { wild: 0, alive: 0.79 }) ] },
   { id: 'rivaud', side: 'france', kind: 'foot', figures: 108, label: 'Bernadotte', tag: [0, -5], keys: [
     k(7, { x: -19, z: -36, w: 8, d: 7, a: 110 }), k(9, {}), k(10.5, { x: -4, z: -25, w: 12, d: 4.6, a: 100 }), k(11.5, { x: 3, z: -21, alive: 0.97 }),
     k(13, { x: 7, z: -19, alive: 0.94 }), k(14.2, { x: 16, z: -14, a: 105 }), k(16.6, { x: 21, z: -10 }) ] },

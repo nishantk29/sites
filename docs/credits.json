@@ -725,7 +725,7 @@
   {
    "app": "sites/battles",
    "title": "Battles",
-   "attribution": "Each battle page lists its historical sources. The mosaic art is drawn by the site's own code.",
+   "attribution": "Each battle page lists its historical sources. The art of each battle is drawn by the site's own code.",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -749,6 +749,15 @@
      ]
     },
     {
+     "name": "Prata (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/cyrealtype/Prata",
+     "files": [
+      "public/fonts/prata-latin-400-normal.woff2",
+      "public/fonts/prata-OFL.txt"
+     ]
+    },
+    {
      "name": "Geist (typeface, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
@@ -765,9 +774,17 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)",
+     "licence": "Open data, attribution required",
+     "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+     "files": [
+      "public/austerlitz/ground.webp"
+     ]
     }
    ],
-   "note": "Historical figures are from the ancient and modern sources linked on each battle page. The mosaic and movements are the site's own work."
+   "note": "Historical figures are from the ancient and modern sources linked on each battle page. The pictures and movements are the site's own work."
   },
   {
    "app": "sites/manuals",
