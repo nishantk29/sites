@@ -1,13 +1,13 @@
 /* Power. Its own look (owner direction, 2026-12-21; DESIGN.md): a data-journalism piece. A near-white ground, thin rules
-   instead of boxes, Source Serif 4 for headings and prose, IBM Plex Sans for tables, labels and inputs, tabular numerals,
+   instead of boxes, Archivo for headings, IBM Plex Sans for everything else, tabular numerals,
    and charts that build one cost at a time. Light and dark follow the system; the manual choice is on /settings/.
    Sizes stay on the shared type scale and spacing on the shared tokens. */
-@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("/fonts/source-serif-4-latin-wght.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 800;font-display:swap;src:url("/fonts/archivo-latin-wght.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
 
 :root{
   --font:"IBM Plex Sans",system-ui,sans-serif;
-  --font-display:"Source Serif 4",serif;
+  --font-display:"Archivo",system-ui,sans-serif;
   --bg:#f8f7f3;--bg-alt:#efede6;--surface:#fff;--ink:#16181d;--ink-2:#3a3f47;--ink-3:#5b616b;--hairline:#16181d;--rule:#d6d3c9;--fill:#e6e3da;
   --glass:#f8f7f3;--glass-line:#d6d3c9;--nk-ground:#f8f7f3;--nk-ground-ink:#16181d;
   --accent:#23406e;--accent-ink:#fff;--link:#16181d;
@@ -36,7 +36,7 @@
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--s4);padding-bottom:var(--page-bottom)}
 .page>main{display:grid;gap:var(--section-gap);min-width:0}
 .page>main>*{min-width:0}
-h1,h2,h3{font-family:var(--font-display);font-weight:600}
+h1,h2,h3{font-family:var(--font-display);font-weight:650}
 .num,table,input,select,.bars,.answer{font-variant-numeric:tabular-nums lining-nums}
 
 /* Section links: one plain row under the top bar, the same on every page. */
@@ -53,7 +53,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600}
 .dash{display:grid;gap:var(--section-gap)}
 .dash__head{display:grid;gap:var(--s3);max-width:46rem}
 .dash__title{font-size:var(--fs-title2);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
-.dash__lede{font-family:var(--font-display);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);text-wrap:pretty}
+.dash__lede{font-family:var(--font);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);text-wrap:pretty}
 .dash__meta{font-size:var(--fs-sub);color:var(--ink-3)}
 @media (min-width:740px){.dash__title{font-size:var(--fs-title1)}}
 .block{display:grid;gap:var(--s4);min-width:0}
@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600}
 .sub-h{font-size:var(--fs-title3);line-height:var(--lh-title3);margin-top:var(--s4)}
 .note,.method p,.method li{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
 .prose{display:grid;gap:var(--s4);max-width:var(--measure)}
-.prose p,.prose li{font-family:var(--font-display);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+.prose p,.prose li{font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
 .prose ul,.method ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
 .prose a,.note a,.method a,.src,.det a,.fig a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-3)}
 a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
@@ -83,7 +83,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .fig__title{font-size:var(--fs-title3);line-height:var(--lh-title3)}
 .fig__read{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
 .fig__src{font-size:var(--fs-sub);color:var(--ink-3)}
-.fig__step{font-family:var(--font-display);font-size:var(--fs-body);color:var(--ink);max-width:var(--measure);min-height:calc(2 * var(--lh-body) * 1em)}
+.fig__step{font-family:var(--font);font-size:var(--fs-body);color:var(--ink);max-width:var(--measure);min-height:calc(2 * var(--lh-body) * 1em)}
 
 /* The legend is also the stepper: each key shows the price built up to that cost. */
 .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
@@ -213,8 +213,8 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 
 /* Settings and other text pages */
 .nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.nk-textpage h1,.nk-textpage h2{font-family:var(--font-display);font-weight:600}
-.nk-textpage p{font-family:var(--font-display)}
+.nk-textpage h1,.nk-textpage h2{font-family:var(--font-display);font-weight:650}
+.nk-textpage p{font-family:var(--font)}
 .radio-list{display:block;margin:0;padding:0;border:0;max-width:var(--measure)}
 .radio-list legend{float:left;width:100%;box-sizing:border-box;border-bottom:1px solid var(--ink);padding:0 0 var(--s3);font-family:var(--font-display);font-size:var(--fs-title3);font-weight:600}
 .radio-list label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--s3);align-items:center;min-height:var(--control-h);padding:var(--s2) 0;border-bottom:1px solid var(--rule);cursor:pointer}
