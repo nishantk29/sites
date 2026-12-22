@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { parseQuery, findInLibrary, titleFor } from '../src/lib/library.js';
 import { libraryResults, readPage } from '../src/library-pages.js';
+import { toSql } from '../import/sync.mjs';
 
 // D1's shape over Node's own SQLite.
 function d1() {
@@ -44,4 +45,14 @@ test('the reading page shows page one first, and only shows manuals', async () =
   assert.match(res.headers.get('content-security-policy'), /frame-src https:\/\/archive\.org/);
   assert.equal(await readPage('abc', { db: null, theme: null, fetchFn: meta(['movies']) }), null);
   assert.equal(await readPage('../x', { db: null, theme: null, fetchFn: meta(['manuals']) }), null);
+});
+
+test('the sync adds only new rows, within the day and the total, and the database takes them', async () => {
+  const products = [{ key: 'sony/x1', brand: 'Sony', model: 'X-1', type: 'Cameras', docs: ['user-manual', 'service-manual', 'quick-start'].map((kind) => ({ kind, source: 'internet-archive', title: "Sony's X-1", url: `https://archive.org/details/${kind}` })) }];
+  const lines = toSql(products, new Set(['sony/x1|user-manual|internet-archive']), { perRun: 1 });
+  assert.equal(lines.length, 1);
+  assert.equal(toSql(products, new Set(['a', 'b']), { total: 2 }).length, 0);
+  const d = d1();
+  d.db.exec(lines.join('\n'));
+  assert.equal((await findInLibrary(d, 'sony x1'))[0].title, "Sony's X-1");
 });

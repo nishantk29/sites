@@ -55,3 +55,10 @@ Not done: the Internet Archive adapter has not run against the live API, accurac
 ## Misses
 
 When a search finds nothing, the Worker asks Notice Facile (free API, no key) and links out to its pages for exact model matches only, labelled as not checked by us. Nothing from Notice Facile is fetched or served. Results are cached at the edge for a day because the API takes about 4 seconds.
+
+### Switching the library on (not done; needs the owner)
+1. Create the D1 database: `npx wrangler d1 create manuals-library`.
+2. Add it to `wrangler.jsonc`: `"d1_databases": [{ "binding": "DB", "database_name": "manuals-library", "database_id": "<the id printed>" }]`. Without this the site works as before and no library pages are offered for ordinary searches.
+3. Give `CLOUDFLARE_API_TOKEN` permission to edit D1, set the repository variable `MANUALS_SYNC` to `on`, and run "Sync the Manuals library" once a day until it adds nothing.
+
+Car searches use the carmaker's own page and, at search time, whatever the Internet Archive really returns. The NHTSA make and model list is not used.
