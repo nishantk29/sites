@@ -16,7 +16,8 @@ export const ST = { at: [5, 1.5, 7.6], inlet: pol(19.0, 1.05, -50 * DEG), hp: [1
 const stw = (p) => add(p, ST.at);
 export const CROSS = [pol(20.3, 1.1, -35 * DEG), pol(20.3, 1.9, -35 * DEG), pol(20.75, 2.4, -35 * DEG), pol(22.3, 2.45, -35 * DEG), pol(22.8, 2.3, -35 * DEG), pol(22.8, 1.74, -35 * DEG)];
 export const STEAM_PIPE = spline([[14.9, 9.98, 2.4], [14.9, 10.3, 3.3], [15.3, 9.0, 3.75], [16.5, 8.4, 3.75], [22.4, 8.4, 3.75], [23.5, 7.7, 4.2], [24.0, 4.6, 5.6], [24.0, 3.2, 6.25], stw(ST.inlet)], 6);
-export const WATER_PIPE = spline([[26.6, -2.45, 6.1], [26.6, -2.45, 5.2], [26.2, -2.45, 4.9], [25.4, -2.45, 4.9], [24.4, -2.45, 4.6], [23.9, -2.3, 3.7], [23.9, -1.85, 2.9]], 6);
+export const PUMP = [25.4, 10.0];
+export const WATER_PIPE = spline([[26.9, -2.5, 9.15], [26.6, -2.45, 9.8], [PUMP[0], -2.45, PUMP[1]], [25.0, -2.45, 9.4], [25.0, -2.45, 5.0], [24.5, -2.45, 4.3], [23.9, -2.3, 3.6], [23.9, -1.85, 2.9]], 6);
 const FL = FLOOR - ST.at[1]; // the floor, seen from the steam turbine's shaft
 
 const inCut = (th) => { const t = ((th - C0) % TAU + TAU) % TAU; return t < C1 - C0; };
@@ -194,7 +195,7 @@ export function buildPlant() {
   {
     const p = make('water');
     p.tube(WATER_PIPE, 0.13, N.WATER, 12);
-    const f = (h, r, a) => [25.4 + r * Math.cos(a), h, 4.9 + r * Math.sin(a)];
+    const f = (h, r, a) => [PUMP[0] + r * Math.cos(a), h, PUMP[1] + r * Math.sin(a)];
     p.lathe([[-2.6, 0], [-2.6, 0.42], [-2.2, 0.42], [-2.15, 0.26], [-1.95, 0.26], [-1.95, 0.34], [-1.0, 0.34], [-0.95, 0.24], [-0.85, 0.24], [-0.85, 0]], 0, TAU, [M.STEEL, N.WATER, N.WATER, M.STEEL, M.STEEL, M.GENPAINT, M.GENPAINT, M.GENPAINT, M.GENPAINT, M.GENPAINT], -1, 40, f);
   }
   return out;

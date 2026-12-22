@@ -22,6 +22,7 @@ test('the page has the shared chrome, its own script and styles', () => {
   assert.match(html, /href="\/how\/machine\.css"/);
   assert.ok(built.startsWith('/* Built from sites/power/tools/web. Includes three.js, MIT'), 'the built script says where it came from');
   assert.ok(!/from\s*"three/.test(built), 'nothing left to fetch from elsewhere');
+  for (const [, file] of built.matchAll(/from"(\.\.\/\.\.\/3d\/[\w-]+\.js)"/g)) assert.ok(fs.existsSync(path.join(dir, file)), `${file}, the part shared with the other machine pages, is there`);
   assert.match(fs.readFileSync(path.join(dir, 'three-LICENSE.txt'), 'utf8'), /MIT License[\s\S]*three\.js authors/, 'three.js ships with its licence');
 });
 
