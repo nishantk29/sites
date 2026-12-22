@@ -1011,6 +1011,15 @@
     },
     {
       "id": "R-114",
+      "rule": "NYC Trains shows bike share docks with live bikes, e-bikes and free docks (layer toggle, nearest dock, saved docks on Your stops, 'as of' when stale) and hands any station or dock trip to Citymapper, Transit, Google Maps, Apple Maps and Moovit with no tracking parameters",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/e2e/bikes.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-115",
       "rule": "The sites hub has its own typefaces, served from the site: Young Serif for headings and Familjen Grotesk for text",
       "source": "owner ask 2026-12-21",
       "scope": "all",
