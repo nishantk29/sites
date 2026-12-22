@@ -58,7 +58,10 @@ export function hashSeed(seed) {
 }
 
 // mulberry32: a small generator with a fixed sequence for a fixed seed. Returns floats in [0, 1).
+// A seed that starts with '~' (rooms deal with one, packages/rooms/public/rooms/seats.js) is 128 random bits and keeps
+// all of them, so nobody can work out the deal by trying seeds against their own hand.
 export function createRng(seed) {
+  if (typeof seed === 'string' && seed[0] === '~') return wideRng(seed);
   let a = hashSeed(seed);
   return function next() {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -67,6 +70,31 @@ export function createRng(seed) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+// sfc32 with its 128-bit state filled by four independent hashes of the text.
+function wideRng(text) {
+  const mix = (k) => {
+    let h = k >>> 0;
+    for (let i = 0; i < text.length; i += 1) {
+      h = Math.imul(h ^ text.charCodeAt(i), 0x9e3779b1);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+    return (h ^ (h >>> 13)) >>> 0;
+  };
+  let [a, b, c, d] = [0x243f6a88, 0x85a308d3, 0x13198a2e, 0x03707344].map(mix);
+  const next = () => {
+    const t = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0;
+    a = b ^ (b >>> 9);
+    b = (c + (c << 3)) | 0;
+    c = (c << 21) | (c >>> 11);
+    c = (c + t) | 0;
+    return (t >>> 0) / 4294967296;
+  };
+  for (let i = 0; i < 12; i += 1) next();
+  return next;
 }
 
 // Fisher-Yates over a copy. The same cards and seed always give the same order.
