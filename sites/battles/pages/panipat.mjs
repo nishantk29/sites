@@ -12,7 +12,7 @@ page({
   preload: '/fonts/aref-ruqaa-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>First Panipat</h1><p>April 1526, on the plain north of Delhi. Babur, ruler of Kabul, against Ibrahim Lodi, Sultan of Delhi.</p></div>
+<div class="title"><h1>First Panipat</h1><p>April 1526, north of Delhi. Babur of Kabul against Ibrahim Lodi, Sultan of Delhi.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A painted manuscript page showing the battlefield from above. Two armies of small painted horsemen, foot soldiers and elephants move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>

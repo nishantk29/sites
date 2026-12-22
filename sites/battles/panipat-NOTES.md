@@ -69,3 +69,21 @@ Nothing here has been run or looked at in a browser yet. The page is not built a
   https://asia.si.edu/explore-art-culture/collections/collections-areas/southasian-himalayan/discovering-babur/writing-my-truth-the-mughal-emperor-babur/making-the-baburnama ,
   https://smarthistory.org/the-mughal-painting-tradition-an-introduction
 - Side colours (warm coats for Babur, cool for the Sultan) are ours, for telling the sides apart.
+
+## Where this stands (22 December 2026, paused for the usage window)
+
+Built and pushed: the battle plays from start to end on the shared player (draft PR 358). Unit tests pass (18 of 18).
+
+Browser play-through, `test/e2e/panipat.mjs` (run: `PW_DIR=/opt/node-tools node test/e2e/panipat.mjs <folder> light`):
+- Laptop 1280 x 800, light: every control passed and the battle played start to finish.
+- Phone 390 x 844, light: passed up to the Ctrl and wheel zoom, which failed because the script used the picture's old
+  position after the page scrolled. The script now finds the picture again. Not yet re-run.
+
+Since that run: the fallen are drawn as uncoloured ink figures (clear from far away), and the line under the title is shorter.
+
+Next steps, in order:
+1. Re-run the play-through, light then dark, and open the phone screenshots (opening, turning point, end).
+2. Check reduced motion and the no-WebGL fallback (`#stage.is-flat`).
+3. Run the root checks touched (design-standard, logo-tiles, foundation-check, check-requirements) and see CI on PR 358.
+4. Update the PR text (tests run, what was viewed, what was not), copy the proof screenshots to
+   `/mnt/project-files/battles/panipat/` and report.

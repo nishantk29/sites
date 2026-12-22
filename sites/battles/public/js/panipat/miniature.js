@@ -44,7 +44,9 @@ precision mediump float;
 in vec2 vUV; in vec2 vFade; uniform sampler2D sheet; out vec4 o;
 void main(){
   vec4 c=texture(sheet,vUV);
-  c.rgb=mix(c.rgb, vec3(.79,.77,.66)*c.a, vFade.y);
+  // The fallen lose their colour and keep their ink line, like a drawing left unpainted.
+  float l=dot(c.rgb,vec3(.3,.59,.11))/max(c.a,.001);
+  c.rgb=mix(c.rgb, mix(vec3(.3,.25,.22),vec3(.9,.86,.74),l)*c.a, vFade.y);
   o=c*vFade.x;
 }`;
 const STRIDE = 13;
@@ -187,11 +189,11 @@ export function create(canvas, army) {
       u.figures.forEach((f, fi) => {
         const size = 0.95 + f.luck * 0.1;
         if (t >= f.falls) {
-          // The fallen lie where they fell, laid on their side and faded into the page. They are not cleared away.
+          // The fallen lie where they fell, laid on their side and drained of colour. They are not cleared away.
           let lie = fell[ui][fi];
           if (!lie) { const p = poseAt(u.keys, f.falls); place(p, f.u, f.v, at); lie = fell[ui][fi] = [at[0] + f.jx * (0.5 + p.wild * 2.2), at[1] + f.jz * (0.5 + p.wild * 2.2)]; }
           const k = smooth(Math.min(1, (t - f.falls) / 1.6)), flip = f.jx > 0 ? 1 : -1;
-          put(looks[ui][fi][0], lie[0], 0.2, lie[1], size, flip * 1.5 * k, flip, 1 - 0.3 * k, 0.6 * k, 5);
+          put(looks[ui][fi][0], lie[0], 0.2, lie[1], size, flip * 1.5 * k, flip, 1 - 0.12 * k, 0.9 * k, 5);
           return;
         }
         place(pose, f.u, f.v, at);
