@@ -16,8 +16,8 @@ const row = ({ slug, name, year, place, art, ready }) => {
   return `  <li class="${ready ? 'is-open' : ''}" data-slug="${slug}" data-era="${era}" data-region="${region}"><span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
 };
 const chips = (group, label, all, items) => `<div class="chips" role="group" aria-label="${label}" data-filter="${group}">
-    <button type="button" class="nk-btn" aria-pressed="true" data-value="">${all}</button>
-    ${items.map(([value, text, box]) => `<button type="button" class="nk-btn" aria-pressed="false" data-value="${value}"${box ? ` data-box="${boxOf(box)}"` : ''}>${text}</button>`).join('\n    ')}
+    <button type="button" class="nk-btn nk-btn--secondary" aria-pressed="true" data-value="">${all}</button>
+    ${items.map(([value, text, box]) => `<button type="button" class="nk-btn nk-btn--secondary" aria-pressed="false" data-value="${value}"${box ? ` data-box="${boxOf(box)}"` : ''}>${text}</button>`).join('\n    ')}
   </div>`;
 const open = BATTLES.filter((b) => b.ready), first = open[0];
 const sayOpen = open.length === BATTLES.length ? 'All ten are ready.'
