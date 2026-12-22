@@ -2,7 +2,8 @@
 // result. Rules live in engine.js; this file only draws the state and sends moves. The curtain renders with no cards,
 // names of plots or card ids in it, so a hand is never on screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
-import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
+import { emblem } from './emblem.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
@@ -10,6 +11,8 @@ import { COLOURS, ACTION_NAMES, HAND_LIMIT, PLAYS_PER_TURN, PLOT_VALUE } from '.
 import { SKIN_CHOICES, DEFAULT_SKIN, isSkin, loadSkin, saveSkin, cardName, setName } from './skins.js';
 
 const app = document.getElementById('app');
+// Player-typed names go into the home's HTML, so they are escaped.
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const saved = savedGame({ key: 'property-deal', version: 1 });
 
 // The game in progress: { game, mode, humans, shownFor, message }. game is the engine state; null on the home screen.
@@ -123,11 +126,15 @@ function skinBox() {
 const screens = {
   home: () => {
     const resume = resumeAction(saved);
+    const rec = resume && saved.load();
+    const at = rec && rec.game && rec.names ? `Turn ${rec.game.turns}, ${esc(rec.names[rec.game.turn] ?? 'next player')} to play.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Property Deal',
-      tagline: 'Collect sets, pay rent, steal a set, win with three.',
-      players: 'For 2 to 5 players, or you and the computer',
-      primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
+      tagline: 'A property card game for two to five players: bank money, charge rent and be the first to finish three sets.',
+      emblem: emblem('property-deal'),
+      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to three sets'],
+      steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank money and charge rent' }, { icon: 'house', text: 'Complete three sets to win' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
@@ -136,22 +143,32 @@ const screens = {
   },
 
   setup: () => {
-    let mode = 'pass';
+    // Opens as last time (mode, seats, names). Seats are four chips, not a select; names and skin are optional and tucked
+    // away, so a returning player goes Start, Deal: two taps, and Deal is on screen without scrolling.
+    const setups = lastSetup('property-deal');
+    const last = setups.load();
+    let mode = last && (last.mode === 'bot' || last.mode === 'pass') ? last.mode : 'pass';
+    let seats = last && [2, 3, 4, 5].includes(last.seats) ? last.seats : 3;
     const names = h('div', { class: 'pd-names' });
-    const count = h('select', { id: 'pd-count', class: 'pd-select', 'aria-label': 'Number of players' },
-      ...[2, 3, 4, 5].map((n) => h('option', { value: n, selected: n === 3 ? true : null }, `${n} players`)));
+    const count = h('div', { class: 'pd-modes pd-seats', role: 'group', 'aria-labelledby': 'pd-seats-label' });
+    const paintSeats = () => count.replaceChildren(...[2, 3, 4, 5].map((n) => btn(String(n), () => { seats = n; paintSeats(); drawNames(); }, n === seats ? 'primary' : 'secondary', { 'aria-pressed': String(n === seats), 'aria-label': `${n} players` })));
     const inputs = [];
     const drawNames = () => {
       names.replaceChildren();
       inputs.length = 0;
-      const n = Number(count.value);
-      const howMany = mode === 'bot' ? n - 1 : n;
+      const howMany = mode === 'bot' ? seats - 1 : seats;
       for (let i = 0; i < howMany; i += 1) {
         const label = mode === 'bot' ? `Computer ${i + 1}` : `Player ${i + 1}`;
-        const input = h('input', { class: 'pd-input', type: 'text', maxlength: 20, value: label, 'aria-label': `Name for player ${i + 1}`, autocomplete: 'off' });
+        const input = h('input', { class: 'pd-input', type: 'text', maxlength: 20, value: (last?.mode === mode && last.names?.[i]) || label, 'aria-label': `Name for player ${i + 1}`, autocomplete: 'off', enterkeyhint: 'go' });
         inputs.push(input);
         names.append(h('label', { class: 'pd-field' }, h('span', { class: 'f-text' }, mode === 'bot' ? `Opponent ${i + 1}` : `Name ${i + 1}`), input));
       }
+      enterStarts(inputs, deal);
+    };
+    const deal = () => {
+      const clean = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
+      setups.save({ mode, seats, names: clean });
+      startGame(mode, clean, loadSkin());
     };
     const modeButtons = h('div', { class: 'pd-modes', role: 'group', 'aria-label': 'How to play' });
     const paintModes = () => {
@@ -161,20 +178,16 @@ const screens = {
       );
     };
     paintModes();
-    count.addEventListener('change', drawNames);
+    paintSeats();
     drawNames();
     return h('main', { class: 'screen', id: 'main' },
       h('h1', { class: 'pd-h1' }, 'Set up the game'),
-      h('p', { class: 'f-text' }, 'Pass the phone between players, or play one seat against the computer.'),
+      last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
       modeButtons,
-      h('label', { class: 'pd-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
-      names,
-      skinBox(),
+      h('div', { class: 'pd-field' }, h('span', { class: 'f-text', id: 'pd-seats-label' }, 'How many seats'), count),
       levelBox(),
-      btn('Deal the cards', () => {
-        const clean = inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`);
-        startGame(mode, clean, loadSkin());
-      }));
+      btn('Deal the cards', deal),
+      h('details', { class: 'f-more' }, h('summary', {}, 'Names and skin (optional)'), names, skinBox()));
   },
 
   play: () => {

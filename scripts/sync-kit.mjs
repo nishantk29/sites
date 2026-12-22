@@ -51,7 +51,11 @@ export function plan(pub) {
   else if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);
   if (usesTemplate(pub)) {
     for (const [from, to] of TEMPLATE_FILES) out.push([join(kit, from), join(pub, to)]);
+    // The home emblem drawings (packages/game-kit/emblem.js) are opt-in, so no other game's offline file list changes.
+    if (EMBLEM_GAMES.includes(game.split('/').at(-1))) out.push([join(kit, 'emblem.js'), join(pub, 'js/emblem.js')]);
   }
+  // Card motion (packages/card-table/motion.js, DOM only, so not in the Worker-safe logic list) is opt-in per game.
+  if (CARD_MOTION_GAMES.includes(dirname(pub).split('/').at(-1))) out.push([join(root, 'packages/card-table/motion.js'), join(pub, 'js/card-table/motion.js')]);
   // The card-table logic (packages/card-table) is opt-in: a game with public/js/card-table/ gets its modules, under the same names.
   if (existsSync(join(pub, 'js/card-table'))) {
     for (const f of CARD_TABLE_LOGIC) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
@@ -73,6 +77,10 @@ export const CARD_TABLE_LOGIC = ['cards.js', 'piles.js', 'machine.js', 'curtain.
 
 export const CARD_DRAG_GAMES = ['hearts'];
 export const AI_FULL_GAMES = ['gin-rummy', 'cribbage'];
+// Games that animate their cards with packages/card-table/motion.js (deal, draw, play, trick sweep, score tally).
+export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts', 'spades', 'eights-wild', 'cribbage'];
+// Games whose home hero shows a drawn emblem (packages/game-kit/emblem.js).
+export const EMBLEM_GAMES = ['property-deal', 'gin-rummy', 'hearts', 'spades', 'eights-wild', 'cribbage'];
 export const CARD_TABLE_AI_FULL = ['ismcts.js', 'levels.js', 'arena.js', 'index.js'];
 
 // A game uses the template (packages/game-kit/chrome.mjs and home.js) once its index.html holds the top-bar marker.
