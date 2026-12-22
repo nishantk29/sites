@@ -1,0 +1,21 @@
+/* Agincourt: Grenze Gotisch, a modern face between gothic book hand and roman, for the battle's name and headings. */
+@font-face { font-family: "Grenze Gotisch"; src: url(/fonts/grenze-gotisch-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { --battle-font: "Grenze Gotisch", serif; }
+.battle h1 { font-size: 52px; }
+.battle .chapter h2, .battle .prose h2 { font-size: 28px; line-height: 1.15; }
+.stage { background: #17110f; }
+/* Name tags look like slips of vellum with a painted edge. */
+.tag { background: #efe5cb; color: #2b1a14; border-left-color: #b8301f; }
+.tag--france { border-left-color: #2447a0; }
+.k--england { background: #f0e7d3; border: 4px solid #c4341f; }
+.k--france { background: #2447a0; }
+.k--fallen { background: #e6d8b8; }
+.readings { border: 0; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s2); }
+.readings legend { font-weight: 600; padding: 0; margin-bottom: var(--s2); }
+.readings label { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding: var(--s2) var(--s3); border: 2px solid var(--rule); cursor: pointer; }
+.readings label:has(:checked) { border-color: var(--ink); }
+.readings label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.readings input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+.readings b, .readings span span { display: block; }
+.readings span span { color: var(--ink-2, var(--ink-3)); }
+@media (min-width: 800px) { .readings { grid-template-columns: repeat(3, 1fr); } .readings legend { grid-column: 1 / -1; } }

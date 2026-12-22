@@ -3,7 +3,7 @@
 export const BATTLES = [
   { slug: 'cannae', name: 'Cannae', year: '216 BC', place: 'Italy', art: 'Roman floor mosaic', ready: true },
   { slug: 'red-cliffs', name: 'Red Cliffs', year: '208', place: 'China', art: 'Ink scroll' },
-  { slug: 'agincourt', name: 'Agincourt', year: '1415', place: 'France' },
+  { slug: 'agincourt', name: 'Agincourt', year: '1415', place: 'France', art: 'Illuminated manuscript', ready: true },
   { slug: 'panipat', name: 'First Panipat', year: '1526', place: 'India', art: 'Mughal miniature' },
   { slug: 'malta', name: 'Siege of Malta', year: '1565', place: 'Malta' },
   { slug: 'austerlitz', name: 'Austerlitz', year: '1805', place: 'Moravia' },
