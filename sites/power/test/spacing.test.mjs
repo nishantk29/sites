@@ -81,11 +81,11 @@ for (const w of [320, 390, 768, 1280, 1920]) {
           assert.match(m.font, /^"?Archivo"?.*\| "?IBM Plex Sans/, `${url} typefaces`);
           if (url !== '/cost/') continue;
           assert.equal(m.tables, 1, 'one sources table');
-          assert.deepEqual(m.tabs, ['PJM:true', 'ERCOT:false']);
+          assert.deepEqual(m.tabs, ['PJM:true', 'ERCOT:false', 'MISO:false', 'CAISO:false', 'NYISO:false', 'ISO-NE:false', 'SPP:false', 'Southeast (SERC):false']);
           assert.ok(m.heads.filter((h) => /\$\/kW|\$\/MWh|%/.test(h)).length >= 5, `units are in the column headings: ${m.heads}`);
           assert.ok(!/\$|MWh|kW|percent/.test(m.cells), `no unit repeated in a cell: ${m.cells.slice(0, 120)}`);
           await page.click('#tabs button[data-mk="ercot"]');
-          assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#tabs button')].map((b) => b.getAttribute('aria-pressed'))), ['false', 'true']);
+          assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#tabs button')].map((b) => b.getAttribute('aria-pressed'))), ['false', 'true', 'false', 'false', 'false', 'false', 'false', 'false']);
           assert.equal(await page.evaluate(() => document.querySelectorAll('#market-table table').length), 1);
         }
       } finally { await browser.close(); }

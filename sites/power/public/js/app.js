@@ -90,17 +90,17 @@ function renderAnswer() {
   $('answer-note').textContent = `Uses fixed O&M of ${fmt(d.fom.mid, 2)} $/kW-year and variable O&M of ${fmt(d.vom, 2)} $/MWh, the midpoint of the sources in the table below.${state.plant === 'bess' ? ' Battery breakeven is per MWh discharged and leaves out the cost of charging.' : ''}`;
 }
 
-// The short answer: breakeven by plant type in both markets, the unit once in the caption.
+// The short answer: breakeven by plant type in every market, the unit once in the caption.
 function summaryTable() {
   const cell = (plant, mk) => {
     const v = total(m.parts(plant, mk, state));
     return v === null ? NF : `${fmt(v, 2)}${m.estimated(plant, mk) ? ' <span class="est">est.</span>' : ''}`;
   };
   const rows = Object.entries(data.cases).map(([plant, pc]) => `<tr><th scope="row">${esc(pc.name)}</th>${Object.keys(MARKETS).map((mk) => `<td class="n be">${cell(plant, mk)}</td>`).join('')}</tr>`).join('');
-  return `<div class="tw"><table class="dt"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${DASH_NOTE}`;
+  return `<div class="tw"><table class="dt dt--sum"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${DASH_NOTE}`;
 }
 
-// One sources table, switched between the two markets. Units sit in the column headings only.
+// One sources table, switched between the markets. Units sit in the column headings only.
 function marketTable(mk) {
   const rows = Object.entries(data.cases).map(([plant, pc]) => {
     const d = defaults(plant, mk);
@@ -110,8 +110,10 @@ function marketTable(mk) {
     const mid = (r, dec) => (r.mid === null || r.lo === r.hi ? '' : `<span class="sub">midpoint ${fmt(r.mid, dec)}</span>`);
     const cfFig = fig(c.cf);
     const lead = fig(c.lead);
-    const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.lead].filter(Boolean);
-    return `<tr><th scope="row">${esc(pc.name)}${lead && lead.value !== null ? `<span class="sub">${lead.value} years to build</span>` : ''}</th>
+    // A local cost of connecting to the grid, where one is published. It is shown, not added to the breakeven.
+    const adder = fig(data.adders?.[mk]?.[plant]);
+    const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.lead, adder?.id].filter(Boolean);
+    return `<tr><th scope="row">${esc(pc.name)}${lead && lead.value !== null ? `<span class="sub">${lead.value} years to build</span>` : ''}${adder && adder.value !== null ? `<span class="sub">Grid connection, not in breakeven: ${fmt(adder.value, 0)} $/kW ${link(adder)}</span>` : ''}</th>
 <td class="n" data-label="Build cost">${range(d.capex, 0)}${mid(d.capex, 0)}<span class="sub">${links(c.capex)}</span></td>
 <td class="n" data-label="Fixed O&amp;M">${range(d.fom, 2)}${mid(d.fom, 2)}<span class="sub">${links(c.fom)}</span></td>
 <td class="n" data-label="Variable O&amp;M"><span class="v">${fmt(d.vom, 2)}</span><span class="sub">${links([c.vom])}</span></td>
@@ -138,7 +140,8 @@ function figureTable(ids, extraRows = '') {
 
 function coneSection() {
   const rows = [];
-  for (const mk of Object.keys(MARKETS)) for (const [plant, pc] of Object.entries(data.cases)) {
+  // Only PJM and ERCOT have published cost of new entry studies to set beside the calculation.
+  for (const mk of ['pjm', 'ercot']) for (const [plant, pc] of Object.entries(data.cases)) {
     const d = defaults(plant, mk);
     const g = grossConePerMwDay(revenueRequirement({ capex: d.capex.mid, fom: d.fom.mid, r: pct(state.rate), n: state.life }));
     const net = fig(d.c.net);

@@ -1,4 +1,5 @@
-// The overview page: one chart of the breakeven price for every plant type in both markets, built up one cost at a time.
+// The overview page: one chart of the breakeven price for every plant type in PJM and ERCOT, built up one cost at a time.
+// The calculator covers six more markets; the chart keeps to these two so the bars stay readable on a phone.
 import { loadModel, total, fmt, longDate, sourcesHtml } from './data.js';
 import { barsFigure, stepper } from './chart.js';
 
@@ -6,7 +7,7 @@ const m = await loadModel();
 const { data } = m;
 const s = m.base();
 const order = Object.keys(data.cases).sort((a, b) => (total(m.parts(a, 'pjm')) ?? 1e9) - (total(m.parts(b, 'pjm')) ?? 1e9));
-const panels = Object.entries(m.markets).map(([mk, name]) => ({
+const panels = ['pjm', 'ercot'].map((mk) => [mk, m.markets[mk]]).map(([mk, name]) => ({
   name, rows: order.map((plant) => ({ name: data.cases[plant].name, parts: m.parts(plant, mk), est: m.estimated(plant, mk) })),
 }));
 

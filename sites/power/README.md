@@ -9,7 +9,7 @@ The site has no price data, so it cannot say what power goes for today. The empt
 ## Pages
 
 - `/` is the overview: one chart of the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).
-- `/cost/` is the calculator: inputs, the answer with its four parts, a summary table, one sources table switched between the two markets, and folds for net CONE, reported deals and the method (`public/js/app.js`).
+- `/cost/` is the calculator: inputs, the answer with its four parts, a summary table, one sources table switched between the eight markets (PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast), and folds for net CONE, reported deals and the method (`public/js/app.js`).
 - `/how/gas-simple-cycle/` is a live 3D gas turbine (see "The 3D gas turbine" below). The other six plant pages have not been rebuilt this way yet.
 - `/how/` lists the plant types. Each one lives in `public/how/<slug>/` with its own `index.html`, `anim.js` and `anim.css`. The drawings are static SVG made with the anatomy isometric kit (MIT, https://github.com/wheresryan22/anatomy); the scripts only move parts of them, once, and not at all under Reduce Motion.
 - `/settings/` holds the light or dark choice (`public/js/settings.js`). This site has no theme button in its header; `scripts/site-identity.json` at the repo root records that, and the shared theme test checks the settings page instead.
@@ -64,7 +64,7 @@ The yearly job is `.github/workflows/power-data-refresh.yml`. On 15 August, or w
 
 `node scripts/refresh-data.mjs --check` reports what would change without writing. `--atb-file` and `--steo-file` use files already on disk.
 
-The hand-copied Lazard figures and the six markets other than PJM and ERCOT were removed on 2026-12-21.
+The hand-copied Lazard figures were removed on 2026-12-21. The six markets other than PJM and ERCOT were removed with them and put back on 2026-12-22 with their EIA regional build costs; where the live site used a Lazard fixed running cost for them, they now use the same EIA and ATB national figures as PJM and ERCOT. The home page chart keeps to PJM and ERCOT.
 
 ## Tests
 

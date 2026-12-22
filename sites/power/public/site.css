@@ -169,9 +169,12 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .det>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2);font-size:var(--fs-sub);color:var(--ink-2);text-align:left;max-width:var(--measure)}
 .dt tr:has(+.det-row)>*{border-bottom:0}
+/* Eight markets are wider than a phone: the table scrolls sideways and the plant names stay put. */
+.dt--sum th:first-child{position:sticky;left:0;background:var(--bg);min-width:9rem}
+.dt--sum caption{position:sticky;left:0}
 
-/* Market switcher: two tabs over one sources table. */
-.tabs{display:flex;gap:var(--s2)}
+/* Market switcher: one tab per market over one sources table. */
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2)}
 .tabs button{min-height:var(--control-h);padding:0 var(--s4);background:none;border:1px solid var(--rule);border-radius:var(--r-control);font-size:var(--fs-sub);color:var(--ink-3);cursor:pointer}
 .tabs button[aria-pressed="true"]{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:600}
 /* Below 900px a wide table becomes one block per plant: the label on the left, the figure on the right. */
