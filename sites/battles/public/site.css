@@ -12,8 +12,10 @@
 .prose h2:first-child { margin-top: 0; }
 @media (min-width: 900px) {
   .prose { grid-template-columns: minmax(0, 1fr) minmax(0, 21em); align-items: start; }
-  .prose__side { order: 2; position: sticky; top: var(--s4); padding: var(--s4); border: 2px solid var(--ink); background: var(--surface); }
+  .prose__side { order: 2; padding: var(--s4); border: 2px solid var(--ink); background: var(--surface); }
 }
+/* The side panel stays in view only on a screen tall enough to show all of it. */
+@media (min-width: 900px) and (min-height: 760px) { .prose__side { position: sticky; top: var(--s4); } }
 .battle h1, .home h1 { font-family: var(--battle-font, Literata, serif); font-size: 40px; margin: 0; line-height: 1.1; }
 .title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; }
 .title p, .chapter p { max-width: 68ch; }
@@ -34,9 +36,11 @@
 .tag span { display: block; font-family: Literata, serif; font-style: italic; font-size: 15px; }
 .tag[hidden] { display: none; }
 @media (max-width: 600px) { .tag span { display: none; } }
-.flat-note { display: none; }
+/* Shown only when the browser cannot draw the picture. Its colour and inset are set here, not only when shown, so the
+   note is right on the dark stage however it comes to be displayed. */
+.flat-note { display: none; margin: 0; padding: var(--s4); color: #f1e8d2; }
 .is-flat canvas { display: none; }
-.is-flat .flat-note { display: block; color: #f1e8d2; padding: var(--s4); }
+.is-flat .flat-note { display: block; }
 /* On a phone the telling sits between the main buttons and the view buttons, so it stays on the first screen. */
 .controls { display: contents; }
 .controls > * { margin-inline: var(--s4); }
@@ -74,6 +78,7 @@
   .controls__row:first-child #play { min-width: 9.5em; }
   .stage { --picture-shift: 0.24; }
 }
+@media (min-width: 900px) and (min-height: 560px) and (max-height: 699px) { .theatre .title h1 { font-size: 40px; } }
 @media (max-height: 559px) { .stage { height: 86svh; min-height: 240px; } }
 /* A phone on its side: the picture on the left, as tall as the screen and staying put; the title, the buttons and
    the telling in a column beside it, which scrolls with the page. */
@@ -101,6 +106,7 @@
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; max-width: 560px; }
 td { white-space: nowrap; }
+.prose__side td:first-child { white-space: normal; }
 th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
 .line { list-style: none; padding: 0; font-family: Literata, serif; font-size: 17px; }
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
