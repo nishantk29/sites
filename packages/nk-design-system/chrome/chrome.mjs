@@ -25,7 +25,9 @@ const FAMILY = {
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
 // family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
 // current: the path of the page shown.
-export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '' }) {
+// theme: false leaves the sun/moon button out, for a site that follows the system and keeps the choice on its own
+// Settings page (Manuals; owner ask 2026-12-21). Every other site keeps the default.
+export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', theme = true }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];
   if (fam === undefined) throw new Error(`unknown family "${family}"`);
@@ -33,7 +35,7 @@ export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\
   return `<header class="nk-top"><div class="nk-top__in">`
     + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkIcon)}"><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"></picture><span class="nk-top__name">${esc(name)}</span></a>`
     + (fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${homeIcon('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '')
-    + themeButton('nk-')
+    + (theme ? themeButton('nk-') : '')
     + `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a>`
     + `</div></header>`;
 }

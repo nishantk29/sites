@@ -2,7 +2,7 @@
 // in-memory storage and history stand in for the browser's.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu, lastSetup, enterStarts } from './play.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
@@ -219,4 +219,29 @@ test('guardLeave: a modified click (new tab) passes, and a game without a home h
   r = leaveRig({ goHome: false });
   await r.click('f-header-home');
   assert.equal(r.log.reloaded, 1);
+});
+
+test('lastSetup: setup opens as last time; bad or blocked storage starts fresh (owner ask 2026-12-21)', () => {
+  const storage = memory();
+  const a = lastSetup('hearts', storage);
+  assert.equal(a.load(), null);
+  a.save({ mode: 'pass', names: ['Ann', 'Bo', 'Cy', 'Di'] });
+  assert.deepEqual(lastSetup('hearts', storage).load(), { mode: 'pass', names: ['Ann', 'Bo', 'Cy', 'Di'] });
+  assert.equal(lastSetup('spades', storage).load(), null, 'one game never reads another game\'s setup');
+  storage.setItem('hearts:last-setup', '{not json');
+  assert.equal(lastSetup('hearts', storage).load(), null);
+  const blocked = lastSetup('hearts', null);
+  assert.equal(blocked.load(), null);
+  blocked.save({ mode: 'bot' }); // no throw
+});
+
+test('enterStarts: Enter in a setup field starts the game, other keys do not', () => {
+  const handlers = [];
+  const input = { addEventListener: (type, fn) => handlers.push([type, fn]) };
+  let started = 0;
+  enterStarts([input], () => { started += 1; });
+  const fire = (key, extra = {}) => handlers.forEach(([t, fn]) => t === 'keydown' && fn({ key, preventDefault() {}, ...extra }));
+  fire('a'); assert.equal(started, 0);
+  fire('Enter', { isComposing: true }); assert.equal(started, 0, 'not while an IME is composing');
+  fire('Enter'); assert.equal(started, 1);
 });

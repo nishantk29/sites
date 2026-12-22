@@ -94,6 +94,8 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
   g.info = () => `Level ${level}  Lines ${g.lines}/${g.goal}`;
   const move = (dx) => { const q = { ...cur, x: cur.x + dx }; if (!collides(board, q)) { cur = q; lock = 0; sfx.blip(200, 0.02); return true; } return false; };
   const settle = () => {
+    // a piece that locks partly above the well ends the run (its hidden cells would otherwise just vanish)
+    if (cellsOf(cur.id, cur.rot).some(([, dy]) => cur.y + dy < 0)) { lockPiece(board, cur); g.over = true; sfx.blip(120, 0.3, 'sawtooth'); return; }
     lockPiece(board, cur);
     const full = board.map((r, i) => (r.every(Boolean) ? i : -1)).filter((i) => i >= 0);
     const n = clearLines(board);
