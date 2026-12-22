@@ -92,7 +92,7 @@ const c3 = await cam();
 assert.ok(c3.dist > c1.dist, 'Farther steps back');
 await page.evaluate(() => scrollTo(0, 0));
 await page.mouse.move(x, y);
-await page.keyboard.down('Control'); await page.mouse.wheel(0, -40); await page.keyboard.up('Control');
+await page.keyboard.down('Control'); await page.mouse.wheel(0, -15); await page.keyboard.up('Control');
 const c4 = await cam();
 assert.ok(c4.dist < c3.dist, 'Ctrl and wheel zooms');
 if (size === 'phone') {
