@@ -1047,6 +1047,15 @@
     },
     {
       "id": "R-118",
+      "rule": "NYC Trains: trains glide along the track between feed updates: a refresh never jumps a train or rolls it back, and a held train or a quiet feed eases to a stop",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/unit/motion.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-119",
       "rule": "Hearts can be played by up to four people on their own phones: the server deals and checks every move, no phone is ever sent another hand or the seed, computers play empty seats, and someone who drops out keeps their seat while a computer plays for them after 20 seconds",
       "source": "owner decision 2026-12-21",
       "scope": "games/hearts",

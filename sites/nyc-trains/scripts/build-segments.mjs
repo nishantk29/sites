@@ -7,7 +7,7 @@ import path from 'node:path';
 import { csvFrom, getZip } from './gtfs-lib.mjs';
 import { SOURCES } from './build-lines.mjs';
 import { simplify, pack } from './shapes-lib.mjs';
-import { cutBetween, median } from './segments-lib.mjs';
+import { cutBetween, lineLength, median } from './segments-lib.mjs';
 
 const root = process.cwd();
 const cacheDir = process.argv[2] || path.join(root, '.gtfs-cache');
@@ -32,6 +32,7 @@ for (const st of csvFrom(z, 'stop_times.txt')) {
 }
 
 const geo = {};       // 'A|B' (A < B) -> packed track from A to B
+const geoLength = {};
 const runs = new Map(); // 'A>B' -> [seconds]
 const preds = new Map(); // route -> stopWithDir -> Map(prevParent -> count)
 const shapeDone = new Set();
@@ -58,7 +59,10 @@ for (const [tid, a] of byTrip) {
     const key = A < B ? `${A}|${B}` : `${B}|${A}`;
     const cut = cutBetween(line, stops[A], stops[B], from);
     from = cut.end;
-    if (geo[key] || cut.pts.length < 2) continue;
+    // A few trips run on another line's shape, which wanders off and back between two stops: the shortest cut is the track.
+    const length = lineLength(cut.pts);
+    if (cut.pts.length < 2 || length >= (geoLength[key] ?? Infinity) * 0.9) continue;
+    geoLength[key] = length;
     const pts = simplify(cut.pts, 6);
     geo[key] = pack(A < B ? pts : pts.slice().reverse());
   }
