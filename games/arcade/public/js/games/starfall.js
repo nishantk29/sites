@@ -35,7 +35,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
   startWave();
   g.info = () => `Wave ${g.wave}  ${'♥'.repeat(Math.max(0, g.lives))}`;
   g.act = (name, down) => { held[name] = down; };
-  g.pointer = (x, y, phase) => { target = phase === 'up' ? null : { x, y: clamp(y - 50, 300, H - 40) }; };
+  g.pointer = (x, y, phase) => { target = phase === 'up' || phase === 'cancel' ? null : { x, y: clamp(y - 50, 300, H - 40) }; };
   const hurt = () => {
     if (invuln > 0) return;
     if (shield > 0) { shield = 0; invuln = 60; sfx.blip(200, 0.1); return; }

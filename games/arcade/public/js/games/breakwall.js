@@ -141,7 +141,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
       }
     }
     caps = caps.filter((c) => !c.dead && c.y < H + 10);
-    if (bricks.every((b) => b.steel)) { g.cleared = true; g.over = true; g.stars = Math.max(1, g.lives); sfx.blip(990, 0.15, 'triangle'); return; }
+    if (bricks.every((b) => b.steel)) { g.cleared = true; g.over = true; g.stars = clamp(g.lives, 1, 3); /* caught lives can take it to 5 */ sfx.blip(990, 0.15, 'triangle'); return; }
   };
   g.draw = (c) => {
     c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);

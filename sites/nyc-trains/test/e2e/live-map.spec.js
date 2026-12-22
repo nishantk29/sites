@@ -45,6 +45,38 @@ test('every train is on the map in 2D, moving along the track; tap one for its s
   }
 });
 
+test('a new answer never sends a train back or makes it jump, even when it says every train is running late', async ({ page }) => {
+  test.setTimeout(60_000);
+  let answers = 0;
+  await page.unroute('**/api/trains**');
+  await page.route('**/api/trains**', (r) => {
+    const a = trainsNow(), late = answers++ ? 40 : 0;
+    // The second answer comes from a cache (made 15 s ago) and puts every arrival 40 s later.
+    r.fulfill({ json: { ...a, now: a.now - (late ? 15 : 0), trains: a.trains.map((t) => [...t.slice(0, 4), t[4].map((x) => x + late), ...t.slice(5)]) } });
+  });
+  await page.goto('/#map');
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 13 }));
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(5);
+  const worst = await page.evaluate(async () => {
+    const { trains } = document.getElementById('net-map');
+    let last = new Map(), far = 0;
+    const t0 = performance.now();
+    let before = t0;
+    while (performance.now() - t0 < 20000) {
+      await new Promise((ok) => requestAnimationFrame(ok));
+      const at = performance.now(), here = new Map(trains.points().map((p) => [p.id, p]));
+      // The most a train may cross in one frame: 45 m/s at this zoom (7.3 m to a pixel), and one missed redraw.
+      const most = (45 / 7.3) * Math.max(0.05, (at - before) / 1000 + 0.02);
+      for (const [id, p] of here) { const q = last.get(id); if (q) far = Math.max(far, Math.hypot(p.x - q.x, p.y - q.y) / most); }
+      last = here; before = at;
+    }
+    return far;
+  });
+  expect(answers).toBeGreaterThan(1);
+  expect(worst).toBeLessThanOrEqual(1);
+});
+
 test('3D tilts the map, raises buildings from zoom 14 and keeps the trains; the choice is remembered', async ({ page }, info) => {
   await page.goto('/#map');
   await ready(page);

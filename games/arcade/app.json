@@ -31,7 +31,7 @@
     "title": "Arcade",
     "inspiredBy": [
       {
-        "name": "Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel",
+        "name": "Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel, ball-volley brick shooter, grid block puzzle, momentum side-scroller",
         "kind": "game"
       }
     ],
@@ -41,7 +41,7 @@
   "template": {
     "kind": "game"
   },
-  "readme": "Built, not live yet (five offline arcade games; hub entry hidden until approved)",
+  "readme": "Built, not live yet (nine offline arcade games, 300 levels each; hub entry hidden until approved)",
   "e2e": {
     "logoHome": true
   }

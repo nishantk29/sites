@@ -164,5 +164,6 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     label(c, 'Goal', px, 430, { size: 15, color: PAL.iron }); label(c, `${g.lines}/${g.goal}`, px, 454, { size: 22 });
   };
   g.board = board;
+  g.debug = () => ({ cur, board, queue });
   return g;
 }
