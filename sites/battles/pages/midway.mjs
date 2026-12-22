@@ -64,10 +64,13 @@ page({
 <p>The dead aboard the Japanese carriers were 811 in Kaga, 711 in Sōryū, 392 in Hiryū and 267 in Akagi. Another 700 or so died when the cruiser Mikuma was sunk on 6 June. Three American airmen were pulled from the sea by Japanese destroyers, questioned and then killed: Wesley Osmus, Frank O’Flaherty and Bruno Gaido.</p>
 </aside>
 <div class="prose__main">
+<h2>What happened next</h2>
+<p>Early on 5 June Admiral Yamamoto called off the landing on Midway and his fleet turned for home. American crews went back aboard Yorktown to save her. On 6 June a Japanese submarine, I-168, torpedoed her and sank the destroyer Hammann alongside. Yorktown went down at dawn on 7 June.</p>
+<p>Two months later the United States began its own advance, with a landing on Guadalcanal. The airfield there was named after Major Lofton Henderson, who died leading Midway’s Marine dive bombers against Hiryū.</p>
 <h2>What older accounts got wrong</h2>
 <p>For decades most books said the Japanese carriers were caught with their decks full of planes, five minutes from launching. That came from a memoir by Fuchida Mitsuo, who was aboard Akagi. Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So the only strike you see lined up on the decks here is the one before sunrise.</p>
 <p>The battle is also often told as a few Americans beating a far larger fleet. Japan’s whole fleet was larger, but most of it was hundreds of miles away. The forces that met on 4 June were close to even.</p>
-<h2>What is uncertain</h2>
+<h2>What historians disagree about</h2>
 <ul>
   <li><strong>Where the ships were.</strong> The early positions come from a US Naval War College study made in 1948 with Japanese records. After about 9:17 the tracks here are estimates between a few reported fixes, and the places of ships within a fleet are arranged for clarity.</li>
   <li><strong>How close Nagumo was to launching.</strong> Historians now agree the strike was not on deck. They still differ on how far the rearming had got, and on whether he should have sent a smaller strike at once.</li>
@@ -92,6 +95,8 @@ page({
   <li><a href="https://www.history.navy.mil/content/dam/nhhc/about-us/leadership/hgram_pdfs/H-Gram_006.pdf">Samuel Cox, H-Gram 006</a>. US Naval History and Heritage Command, for the order of events and squadron losses.</li>
   <li><a href="http://midway1942.ru/docs/usn_doc_25.shtml">Richard Bates, The Battle of Midway: Strategical and Tactical Analysis</a>. US Naval War College, 1948, for positions and courses.</li>
   <li><a href="https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-068/h-068-2.html">Naval History and Heritage Command, Bruno Gaido</a>, on the captured airmen.</li>
+  <li><a href="https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/midway.html">Battle of Midway</a>. Naval History and Heritage Command, on the days after 4 June.</li>
+  <li><a href="https://www.nationalww2museum.org/war/articles/solomon-islands-campaign-guadalcanal">The Solomon Islands Campaign: Guadalcanal</a>. National WWII Museum.</li>
   <li><a href="http://mercury.lcs.mit.edu/~jnc/prints/process.html">Production of Japanese Woodblock Prints</a>, on blocks, key lines and bokashi.</li>
   <li><a href="https://www.history.navy.mil/browse-by-topic/exploration-and-innovation/steam-navy/sino-japanese-war/sino-japanese-prints.html">Sino-Japanese War Woodblock Prints</a>. US Navy Art Collection, for Kiyochika’s naval prints.</li>
 </ul>
