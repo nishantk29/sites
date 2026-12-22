@@ -1,6 +1,8 @@
 /* Wind explainer: the flow diagram, the power curve and the key numbers. Self-contained for this page only.
    Flat colours, 3px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js and stops after one pass. */
-.wnd{--wnd-air:var(--c-capital);--wnd-gear:var(--c-variable);--wnd-gear-side:color-mix(in srgb,var(--c-variable) 65%,var(--ink));--wnd-gen:var(--c-fuel);--wnd-ac:var(--c-fixed);--wnd-hv:var(--ink);--wnd-dim:.28}
+.wnd{--wnd-air:#0284c7;--wnd-gear:#f2b705;--wnd-gear-side:#b45309;--wnd-gen:#c2410c;--wnd-ac:#0f766e;--wnd-hv:#7c3aed;--wnd-dim:.28}
+:root[data-theme="dark"] .wnd{--wnd-air:#38bdf8;--wnd-gear:#facc15;--wnd-gear-side:#b45309;--wnd-gen:#fb923c;--wnd-ac:#2dd4bf;--wnd-hv:#c4b5fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wnd{--wnd-air:#38bdf8;--wnd-gear:#facc15;--wnd-gear-side:#b45309;--wnd-gen:#fb923c;--wnd-ac:#2dd4bf;--wnd-hv:#c4b5fd}}
 
 .wnd__crumb{font-size:var(--fs-sub);color:var(--ink-2)}
 .wnd__crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:var(--tap)}
@@ -117,7 +119,7 @@
 .wnd-num__d{font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
 .wnd-num__d a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .wnd-bar{display:block;height:16px;border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--bg-alt);overflow:hidden}
-.wnd-bar__fill{display:block;height:100%;width:44%;background:var(--wnd-air);border-left:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink)}
+.wnd-bar__fill{display:block;height:100%;width:25%;margin-left:30%;background:var(--wnd-air);border-left:var(--line) solid var(--ink);border-right:var(--line) solid var(--ink)}
 
 @media (prefers-reduced-motion:reduce){.wnd .part{transition:none}}
 

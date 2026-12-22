@@ -24,15 +24,6 @@ export function breakeven({ capex, fom, vom, heatRate = 0, gas = 0, cf, r, n }) 
   return rr / (8.76 * cf) + vom + heatRate * gas;
 }
 
-// The same breakeven split into its four parts, each in $/MWh: paying back the build cost, fixed O&M, variable O&M and fuel.
-// The parts add up to breakeven(). Charts stack them one at a time.
-export function breakevenParts({ capex, fom, vom, heatRate = 0, gas = 0, cf, r, n }) {
-  const f = crf(r, n);
-  if (f === null || !ok(capex, fom, vom, heatRate, gas, cf) || cf <= 0) return null;
-  const hours = 8.76 * cf;
-  return { capital: (f * capex) / hours, fixed: fom / hours, variable: vom, fuel: heatRate * gas };
-}
-
 // Gross CONE in $/MW-day on a nameplate (ICAP) basis: revenue requirement $/kW-year x 1000 / 365.
 export const grossConePerMwDay = (rr) => (ok(rr) ? (rr * 1000) / 365 : null);
 

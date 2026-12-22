@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.",
+  "description": "What it costs to build new power plants in PJM and ERCOT, with a source for every number.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "dev": "wrangler dev --port 8790"

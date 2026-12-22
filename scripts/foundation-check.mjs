@@ -140,7 +140,7 @@ export function isSharedChrome(el) {
       const home = attr(el, /<a class="nk-top__brand" href="([^"]*)"/);
       const current = /nk-top__brand" href="[^"]*" aria-current/.test(el) ? home : /aria-current="page">/.test(el) ? help.href : '';
       const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current,
-        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', theme: el.includes('data-theme-toggle') };
+        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none' };
       return sites.header(args) === el;
     }
     if (el.startsWith('<footer class="nk-foot">')) {

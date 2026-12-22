@@ -182,19 +182,8 @@ function lakes(up, low) {
   lakeLow[2].setAttribute('d', poly([[LOW.x0, Y0, low], [LOW.x1, Y0, low], [LOW.x1, Y1, low], [LOW.x0, Y1, low]]));
 }
 let drained = 0;
-// Rotors keep their own angle and speed, so they ease up and wind down instead of jumping between steps.
-const turning = {};
-let lastS = 0, stepDt = 0;
-function tickClock(s) { stepDt = Math.min(0.05, Math.abs(s - lastS)); lastS = s; }
-function spinAt(name, want, k = 2.2) {
-  const o = turning[name] || (turning[name] = { a: 0, v: 0 });
-  o.v += (want - o.v) * Math.min(1, stepDt * k);
-  o.a += o.v * stepDt;
-  setSpin(name, o.a);
-}
 function draw(time, i, p) {
   const s = time / 1000;
-  tickClock(s);
   // how far the upper lake has run down: 0 full, 1 at its low point
   const d = i === 0 ? 0 : i <= 3 ? (i - 1 + p) / 3 : 1 - ease(p);
   lakes(92 - d * 14, 12 + d * 14);
@@ -202,7 +191,7 @@ function draw(time, i, p) {
   setFlow('pen', i >= 1, s * 0.5, back);
   setFlow('tail', i >= 3 || back, s * 0.4, back);
   setFlow('grid', i >= 2, s * 0.4, back);
-  spinAt('runner', i >= 2 ? (back ? -6 : 6) : 0, 1.6);
+  setSpin('runner', i >= 2 ? (back ? -s * 6 : s * 6) : 0);
   night.style.opacity = back ? Math.min(0.5, p * 2).toFixed(2) : '0';
   moon.style.opacity = back ? Math.min(1, p * 4).toFixed(2) : '0';
   rUp.textContent = d < 0.02 ? 'full' : back ? 'refilling' : 'falling';

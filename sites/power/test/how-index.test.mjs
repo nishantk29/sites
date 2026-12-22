@@ -61,66 +61,23 @@ test('the landing page has a key sources note with https links', () => {
   for (const h of links) assert.match(h, /^https:\/\//);
 });
 
-const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/' };
+const PAGES = { 'index.html': null, 'cost/index.html': '/cost/', 'prices/index.html': '/prices/', 'help/index.html': null, 'how/index.html': '/how/' };
 test('every page carries the same section links, marking the current one', () => {
   for (const [file, cur] of Object.entries(PAGES)) {
     const page = read(file);
     const nav = page.match(/<nav class="pw-sections" aria-label="Power sections">([\s\S]*?)<\/nav>/);
     assert.ok(nav, `${file} has the section links`);
-    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/cost/', '/how/'], file);
+    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/cost/', '/how/', '/prices/'], file);
     const current = [...nav[1].matchAll(/href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
     assert.deepEqual(current, cur ? [cur] : [], `${file} current`);
   }
 });
 
-const walk = (dir) => fs.readdirSync(path.join(PUBLIC, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
-test('the empty prices page is gone and nothing links to it', () => {
-  assert.ok(!fs.existsSync(path.join(PUBLIC, 'prices')), 'public/prices/ is removed');
-  for (const f of walk('.').filter((x) => /\.(html|js|txt|json)$/.test(x) && !x.startsWith('ds'))) assert.ok(!/(href="|Disallow: |['"`])\/prices\//.test(read(f)), `${f} links /prices/`);
-});
-
-test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone', () => {
-  for (const f of walk('.').filter((x) => /\.(html|js|json)$/.test(x) && !x.startsWith('ds'))) {
-    assert.ok(!read(f).includes('atb.nrel.gov'), `${f} links the address that no longer resolves`);
-    assert.ok(!/lazard/i.test(read(f)), `${f} still cites Lazard`);
-  }
-});
-
-test('the home page points to the calculator and the plant types', () => {
-  const home = read('index.html');
-  assert.match(home, /<a href="\/cost\/"><span class="onward__t">Calculator<\/span>/);
-  assert.match(home, /<a href="\/how\/"><span class="onward__t">Plant types<\/span>/);
-});
-
-// One statement of what the site covers, used word for word wherever the site describes itself.
-test('the scope statement is the same on the home page, in its description, on the help page and in the package files', () => {
-  const scope = read('scope.txt').trim();
-  const home = read('index.html');
-  assert.ok(home.includes(`<meta name="description" content="${scope}">`), 'home description');
-  assert.ok(home.includes(`<p class="dash__lede">${scope}</p>`), 'home standfirst');
-  assert.ok(read('help/index.html').includes(`<p>${scope}</p>`), 'help page');
-  for (const f of ['../package.json', '../app.json']) assert.ok(JSON.parse(read(f)).description === scope, f);
-  assert.ok(read('../README.md').includes(scope), 'README');
-  assert.ok(!/sells? for\.|source for every number/.test(home + read('../README.md')), 'no promise of price data the site does not have');
-});
-
-test('the manual light or dark choice is on the settings page, and no page has a header theme button', () => {
-  const st = read('settings/index.html');
-  assert.deepEqual([...st.matchAll(/<input type="radio" name="theme" value="([a-z]+)"/g)].map((m) => m[1]), ['auto', 'light', 'dark']);
-  assert.match(st, /<script type="module" src="\/js\/settings\.js"><\/script>/);
-  for (const f of walk('.').filter((x) => x.endsWith('.html'))) {
-    assert.ok(!/<button[^>]*data-theme-toggle/.test(read(f)), `${f} has a theme button`);
-    if (f !== '404.html') assert.match(read(f), /href="\/settings\/"/, `${f} links to Settings`);
-  }
+test('the home page points to How it works', () => {
+  assert.match(read('index.html'), /<a class="card" href="\/how\/"><h3 class="card__name">How it works<\/h3>/);
 });
 
 test('no em dashes in the new or changed pages', () => {
   for (const file of Object.keys(PAGES)) assert.ok(!read(file).includes('—'), file);
   assert.ok(!css.includes('—'));
-});
-
-test('no page carries an inline style attribute, which the content policy would refuse', () => {
-  const pages = ['index.html', 'cost/index.html', 'help/index.html', 'settings/index.html', 'how/index.html', '404.html',
-    ...fs.readdirSync(path.join(PUBLIC, 'how'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `how/${d.name}/index.html`)];
-  for (const p of pages) assert.equal((read(p).match(/\sstyle="/g) || []).length, 0, `${p} has an inline style attribute`);
 });

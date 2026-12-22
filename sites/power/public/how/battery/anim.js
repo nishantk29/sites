@@ -181,16 +181,6 @@ const rTime = root.querySelector('[data-r-time]'), rSoc = root.querySelector('[d
 const priceAt = (h) => { const a = Math.min(23, Math.floor(h)); return lerp(V[a], V[a + 1], h - a); };
 const clockName = (h) => { const x = Math.floor(h) % 24; return x === 0 ? 'midnight' : x === 12 ? 'noon' : `${x % 12} ${x < 12 ? 'am' : 'pm'}`; };
 
-// Rotors keep their own angle and speed, so they ease up and wind down instead of jumping between steps.
-const turning = {};
-let lastS = 0, stepDt = 0;
-function tickClock(s) { stepDt = Math.min(0.05, Math.abs(s - lastS)); lastS = s; }
-function spinAt(name, want, k = 2.2) {
-  const o = turning[name] || (turning[name] = { a: 0, v: 0 });
-  o.v += (want - o.v) * Math.min(1, stepDt * k);
-  o.a += o.v * stepDt;
-  setSpin(name, o.a);
-}
 function draw(time, i, p) {
   const h = lerp(STEPS[i].h[0], STEPS[i].h[1], p);
   const soc = [0, ease(p), 1, 1 - ease(p), 0][i];
@@ -199,10 +189,9 @@ function draw(time, i, p) {
   const lit = Math.round(soc * mods.length);
   mods.forEach((m, k) => m.classList.toggle('on', k < lit));
   const s = time / 1000;
-  tickClock(s);
   setFlow('solar', i === 1, s * 0.5);
   setFlow('out', i === 3, s * 0.45);
-  spinAt('fan', i === 1 || i === 3 ? 5 : 0.5);
+  setSpin('fan', s * 5);
   setPuffs(i === 1 || i === 3 ? 1 : i === 4 ? 0.5 : 0, s * 0.6);
   const x = CX(h);
   cursor.setAttribute('x1', f1(x)); cursor.setAttribute('x2', f1(x));

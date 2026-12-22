@@ -54,16 +54,6 @@ test('Manuals has no header button: its Worker reads the family cookie and carri
 });
 
 const PAGE_DIRS = ['games', 'sites'];
-// Sites whose light/dark choice lives on their own settings page, not in the header (owner direction, 2026-12-21).
-const SETTINGS = Object.fromEntries(Object.entries(JSON.parse(read('scripts/site-identity.json')).sites).filter(([, v]) => v.themeOn).map(([k, v]) => [k, v.themeOn]));
-test('a site with a settings page offers Automatic, Light and Dark there, and its header has no theme button', () => {
-  for (const [app, at] of Object.entries(SETTINGS)) {
-    const html = read(`${app}/public${at}index.html`);
-    assert.deepEqual([...html.matchAll(/<input type="radio" name="theme" value="([a-z]+)"/g)].map((m) => m[1]), ['auto', 'light', 'dark'], `${app}${at}`);
-    assert.ok(html.includes(THEME_HEAD), `${app}${at}: head script`);
-    assert.doesNotMatch(html, /<button[^>]*data-theme-toggle/, `${app}${at}: no header button`);
-  }
-});
 function pages(dir) {
   const out = [];
   const walk = (d) => { for (const n of fs.readdirSync(d)) { if (['node_modules', 'ds', 'dist', '.wrangler'].includes(n)) continue; const p = path.join(d, n); if (fs.statSync(p).isDirectory()) walk(p); else if (n.endsWith('.html')) out.push(p); } };
@@ -79,8 +69,7 @@ test('every page with the shared top bar also has the head script before any sty
       const rel = path.relative(ROOT, file);
       assert.ok(html.includes(THEME_HEAD), `${rel}: head script`);
       assert.ok(html.indexOf(THEME_HEAD) < (html.search(/<link[^>]+rel="stylesheet"/) + 1 || Infinity), `${rel}: script before the first stylesheet`);
-      // A site that keeps the choice on a settings page (scripts/site-identity.json) has no header button.
-      assert.equal((html.match(/<button[^>]*data-theme-toggle/g) || []).length, SETTINGS[`${group}/${app}`] ? 0 : 1, `${rel}: ${SETTINGS[`${group}/${app}`] ? 'no header button' : 'one button'}`);
+      assert.equal((html.match(/<button[^>]*data-theme-toggle/g) || []).length, 1, `${rel}: one button`);
       n++;
     }
   }
@@ -148,33 +137,6 @@ const HEADER = () => {
   out.height = hdr.getBoundingClientRect().height;
   return out;
 };
-
-// A site with a settings page: no header button; Dark on the settings page sets data-theme and the shared cookie, the
-// choice survives a reload with no flash, and Automatic clears it so the system setting decides again.
-async function settingsFlow(ctx, page, app, where, s0) {
-  assert.equal(s0.has, false, `${where}: no header button`);
-  assert.equal(s0.dataTheme, null, `${where}: no choice yet, nothing forced`);
-  await page.goto(app.base + SETTINGS[app.id], { waitUntil: 'load' });
-  assert.equal(await page.locator('input[name=theme]:checked').getAttribute('value'), 'auto', `${where}: Automatic at rest`);
-  await page.locator('input[name=theme][value=dark]').check();
-  await page.waitForTimeout(300);
-  const s1 = await page.evaluate(INSPECT);
-  assert.equal(s1.dataTheme, 'dark', `${where}: Dark sets data-theme`);
-  assert.ok(lum(s0.bg) > 0.6 && lum(s1.bg) < 0.08, `${where}: ground ${s0.bg} -> ${s1.bg}`);
-  const ck = (await ctx.cookies()).find((c) => c.name === 'theme');
-  assert.equal(ck?.value, 'dark', `${where}: cookie written`);
-  await page.reload({ waitUntil: 'load' });
-  const s2 = await page.evaluate(INSPECT);
-  assert.equal(s2.dataTheme, 'dark', `${where}: survives a reload`);
-  assert.equal(s2.seen, 'dark', `${where}: set before the body was parsed (no flash)`);
-  assert.equal(await page.locator('input[name=theme]:checked').getAttribute('value'), 'dark', `${where}: the page shows the saved choice`);
-  await page.locator('input[name=theme][value=auto]').check();
-  await page.waitForTimeout(300);
-  const s3 = await page.evaluate(INSPECT);
-  assert.equal(s3.dataTheme, null, `${where}: Automatic clears the choice`);
-  assert.ok(!(await ctx.cookies()).some((c) => c.name === 'theme'), `${where}: cookie removed`);
-  assert.ok(lum(s3.bg) > 0.6, `${where}: back to the system (light) ground`);
-}
 
 let pw = null;
 try { pw = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright'); } catch { /* no playwright */ }
@@ -253,7 +215,6 @@ for (const [engine, browser] of launched) {
         const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
         await page.goto(app.base + pagePath, { waitUntil: 'load' });
         const s0 = await page.evaluate(INSPECT);
-        if (SETTINGS[app.id]) { await settingsFlow(ctx, page, app, where, s0); await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close(); continue; }
         assert.ok(s0.has, `${where}: the button exists`);
         assert.ok(s0.w >= 51.5 && s0.h >= 51.5, `${where}: 52px target, got ${s0.w}x${s0.h}`);
         assert.equal(s0.text, '', `${where}: icon only`);

@@ -1,8 +1,0 @@
-{
-  "name": "power-film",
-  "private": true,
-  "type": "module",
-  "description": "Offline renderer for the plant films on the Power site. Development only: nothing here is served.",
-  "scripts": { "render": "node render.mjs" },
-  "devDependencies": { "three": "0.180.0", "three-mesh-bvh": "0.9.1" }
-}

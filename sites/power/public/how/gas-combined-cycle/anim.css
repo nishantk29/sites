@@ -1,11 +1,11 @@
 /* How a combined cycle plant works: the diagram, its controls and the key numbers. Self-contained: nothing here is shared with
    another technology's page. Flat colour, 3px ink strokes (non-scaling, so they stay 3px at any size), no resting shadow. */
 .cc{
-  --cc-air:var(--c-capital); --cc-hot:var(--c-fuel); --cc-flame:var(--c-variable); --cc-fuel:var(--c-fixed); --cc-power:var(--ink);
+  --cc-air:#2f6fe0; --cc-hot:#e8590c; --cc-flame:#f59f00; --cc-fuel:#7c4dde; --cc-power:#f2c200;
   --cc-hl:color-mix(in srgb,var(--accent) 24%,var(--surface));
 }
-:root[data-theme="dark"] .cc{--cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc{--cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
+:root[data-theme="dark"] .cc{--cc-air:#6ea2ff; --cc-hot:#ff8a3d; --cc-fuel:#a98bff; --cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cc{--cc-air:#6ea2ff; --cc-hot:#ff8a3d; --cc-fuel:#a98bff; --cc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
 
 .cc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cc-crumb{font-size:var(--fs-sub)}
@@ -106,7 +106,7 @@
 @media (min-width:740px){.cc-kn__row{grid-template-columns:16rem minmax(0,1fr)}}
 
 /* combined cycle only: the boiler's inspection opening, its tube banks, and the steam and water loop */
-.cc{--cc-steam:var(--ink-3);--cc-water:color-mix(in srgb,var(--c-capital) 60%,var(--surface))}
+.cc{--cc-steam:#8c96a8;--cc-water:#1f8fd6}
 .cc-svg .gx-recess{fill:color-mix(in srgb,var(--gx-ink) 32%,var(--gx-base))}
 .cc-svg .gx-tubes{fill:none;stroke:var(--cc-hot);stroke-width:3px;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .cc-svg .iso-line.gx-pipe--water{stroke:var(--cc-water)}

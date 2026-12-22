@@ -752,9 +752,17 @@
   {
    "app": "sites/nyc-trains",
    "title": "NYC Trains",
-   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Your location is worked out on your device and never sent to us or anyone else.",
+   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Bike share dock counts come from the NYC bike share system's public GBFS feed, operated by Lyft Bikes and Scooters, LLC, used under its data licence; not affiliated with or endorsed by the operator or its sponsor. \"Open in\" links open other apps' own directions pages. Your location is worked out on your device and never sent to us or anyone else.",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "NYC bike share system data (GBFS station information and status)",
+     "licence": "NYC Bike Share Data License Agreement (citibikenyc.com/data-sharing-policy): in-product use; not redistributed as a dataset",
+     "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+     "files": [
+      "src/lib/bikes.js"
+     ]
+    },
     {
      "name": "pbf (protobuf decoder)",
      "licence": "BSD-3-Clause",
@@ -854,11 +862,11 @@
   {
    "app": "sites/power",
    "title": "Power",
-   "attribution": "Each figure links to its public source.",
+   "attribution": "Every figure links to its public source.",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface of the shared footer, via the nk design system)",
+     "name": "Geist (typeface, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -874,46 +882,9 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
-    },
-    {
-     "name": "Source Serif 4 (typeface for headings and prose)",
-     "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/adobe-fonts/source-serif",
-     "files": [
-      "public/fonts/source-serif-4-latin-wght.woff2",
-      "public/fonts/source-serif-4-OFL.txt"
-     ]
-    },
-    {
-     "name": "IBM Plex Sans (typeface for tables, labels and inputs)",
-     "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/IBM/plex",
-     "files": [
-      "public/fonts/ibm-plex-sans-latin-wght.woff2",
-      "public/fonts/ibm-plex-sans-OFL.txt"
-     ]
-    },
-    {
-     "name": "three.js (3D drawing library; built into the gas turbine page's script)",
-     "licence": "MIT",
-     "url": "https://github.com/mrdoob/three.js",
-     "files": [
-      "public/how/gas-simple-cycle/scene.js",
-      "public/how/gas-simple-cycle/three-LICENSE.txt"
-     ]
-    },
-    {
-     "name": "Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)",
-     "licence": "MIT",
-     "url": "https://github.com/wheresryan22/anatomy",
-     "files": [
-      "public/how/*/anim.css",
-      "public/how/*/anim.js",
-      "public/how/*/index.html"
-     ]
     }
    ],
-   "note": "Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted."
+   "note": "Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted."
   },
   {
    "app": "sites/promise-tracker",

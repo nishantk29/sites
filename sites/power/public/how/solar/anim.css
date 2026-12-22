@@ -1,6 +1,8 @@
 /* Solar explainer: the flow diagram, the day curve and the key numbers. Self-contained for this page only.
    Flat colours, 3px ink outlines, no resting shadows, no gradients. Motion is driven by anim.js and stops after one pass. */
-.sol{--sol-sun:var(--c-variable);--sol-panel:var(--c-capital);--sol-dc:var(--c-fuel);--sol-ac:var(--c-fixed);--sol-hv:var(--ink);--sol-panel-side:color-mix(in srgb,var(--c-capital) 70%,var(--ink));--sol-cell:color-mix(in srgb,var(--c-capital) 35%,var(--surface));--sol-dim:.28}
+.sol{--sol-sun:#f2b705;--sol-panel:#1d4ed8;--sol-dc:#c2410c;--sol-ac:#0f766e;--sol-hv:#7c3aed;--sol-panel-side:#1e3a8a;--sol-cell:#93c5fd;--sol-dim:.28}
+:root[data-theme="dark"] .sol{--sol-sun:#facc15;--sol-panel:#60a5fa;--sol-dc:#fb923c;--sol-ac:#2dd4bf;--sol-hv:#c4b5fd;--sol-panel-side:#1e40af;--sol-cell:#1e3a8a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sol{--sol-sun:#facc15;--sol-panel:#60a5fa;--sol-dc:#fb923c;--sol-ac:#2dd4bf;--sol-hv:#c4b5fd;--sol-panel-side:#1e40af;--sol-cell:#1e3a8a}}
 
 .sol__crumb{font-size:var(--fs-sub);color:var(--ink-2)}
 .sol__crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:var(--tap)}

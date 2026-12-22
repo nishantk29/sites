@@ -68,6 +68,7 @@ jobs:
           mkdir -p "$APP/$INTO" && cp "$RUNNER_TEMP"/screens/*.png "$APP/$INTO/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "claude/screens-$RUN"
           git add "$APP/$INTO"
           git commit -m "Screens for $APP in light and dark (Capture screens run $RUN)"
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          git push origin "claude/screens-$RUN"
