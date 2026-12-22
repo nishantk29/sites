@@ -1,0 +1,57 @@
+# Battles: handoff notes (stopped 2026-12-21, about 10:45 PM ET)
+
+Working name "Battles". One battle built (Cannae); nothing is deployed and there is no wrangler config, so a merge cannot deploy it.
+
+## What the owner asked for
+- Famous battles brought to life with simulations; educational, fun, beautiful. Art leads the design.
+- Ten battles, all agreed: Cannae 216 BC, Red Cliffs 208, Agincourt 1415, First Panipat 1526, Siege of Malta 1565,
+  Austerlitz 1805, Ayacucho 1824, Gettysburg 1863, Adwa 1896, Midway 1942. Also short "how it worked" pieces (trebuchet, legion).
+- Art of each place: Cannae as a Roman mosaic, Red Cliffs as a Chinese ink scroll, Panipat as a Mughal miniature; others open.
+  Check the art really belongs to the place and period, and say on the page when a style is later than its battle.
+- A headline font per battle that matches its art, plus one reading font shared by all. Body 16 to 18px, line height about 1.5,
+  lines under 75 characters, contrast 4.5:1, real italics only. Avoid Inter, Roboto, Open Sans, Lato, Poppins, Montserrat,
+  Fraunces, Space Grotesk, Bricolage Grotesque.
+- Finish Cannae and show it to him before building any other battle.
+
+## Layout: how to add a battle
+- public/js/engine/timeline.js: style-free. A battle is UNITS (keyframes: x, z, w, d, a turn, b bow, alive, wild) and
+  CHAPTERS. stateAt is pure, so scrubbing works. `tag` is where a unit's name label sits.
+- public/js/engine/gl.js: draws instanced bevelled tiles (11 floats each). camera.js: orbit camera and projection.
+- public/js/cannae/battle.js: Cannae's data. mosaic.js: all of the mosaic style (floor and figures). main.js: the player.
+- main.js is still Cannae-specific (imports, camera SHOTS). For battle two, move it to engine/player.js and pass in
+  {battle, art, shots}. A non-tile style (ink scroll) will need its own renderer beside gl.js.
+- pages.mjs + build.mjs write the four HTML pages; then `npm run sync-ds` at the root fills header and footer.
+  build.mjs copies the theme script from sites/power/public/help/index.html.
+
+## Half done
+- Root `npm test`: 472 tests, 458 passed, 5 failed on the last full run. After that run I added the credits note and
+  favicon-dark.svg (not re-run). Still expected to fail:
+  - design-standard: own-font and site-spacing in site.css (Cinzel and Literata break the one-font rule; the owner's
+    newer "own fonts per site" answer needs that rule and its check updated, with a ledger entry. Don't just list it as known).
+  - footer-pin: not diagnosed; probably the same page layout on short pages.
+- `npm run precheck`, CI, Impeccable and the site checklist have not been run. No DESIGN.md, README, service worker,
+  security headers, hub listing or hosts entry yet. docs/requirements.json not updated.
+- Browser: only stepped through with Next in headless Brave on the Mac, no console errors. Not yet done: a full play from
+  start to end, the slider, speed, drag, zoom and keyboard, phone widths, dark mode, reduced motion, the home and help pages
+  (public/cannae.jpg has not been looked at), frame rate, Safari, a real phone.
+- No private preview published yet.
+
+## Ideas for polish
+- At the encirclement the rotated African lines read as separate bars; the AUFIDUS lettering sits under the river bank in
+  some views; names can cover figures on narrow screens.
+
+## Research (checked 2026-12-21)
+- Polybius 3.107-118: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html
+  80,000 foot, ~6,000 horse against 40,000 and 10,000. Romans face south, Paullus on the right by the river, Varro on the
+  left, Atilius and Servilius centre; Hasdrubal left, Hanno right, Hannibal and Mago centre. About 70,000 foot dead,
+  10,000 prisoners, 3,000 escaped; Hannibal lost about 5,700.
+- Livy 22 (excerpted): https://www.johndclare.net/AncientHistory/Hannibal_Sources6.html  48,200 dead; Hannibal about 8,000.
+  "Maharbal on the right" is from memory of Livy 22.46: verify it.
+- https://www.britannica.com/event/Battle-of-Cannae and https://warhistory.org/article/cannae-216-bc (site disputed;
+  Connolly and Goldsworthy put the fight on the right bank). Also https://qart-hadasht.org/sourcecomparisons/cannae/
+- Mosaic dating: https://www.getty.edu/publications/romanmosaics/catalogue/italy/ and
+  https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii (Alexander Mosaic about 100 BC).
+  The page says laid-stone floors were only beginning to appear in Italy around 216 BC; sources give late 3rd to 2nd century BC.
+
+## Only on the Mac
+Nothing. The screenshots used the Mac's Brave; a cloud session can use its own Chromium.

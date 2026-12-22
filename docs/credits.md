@@ -451,6 +451,23 @@ Reused code, fonts and data:
 
 An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces.
 
+## Battles
+
+`sites/battles`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Cinzel (typeface)](https://github.com/NDISCOVER/Cinzel), SIL Open Font License 1.1. Files: `public/fonts/cinzel-latin-700-normal.woff2`, `public/fonts/cinzel-OFL.txt`
+- [Literata (typeface)](https://github.com/googlefonts/literata), SIL Open Font License 1.1. Files: `public/fonts/literata-latin-400-normal.woff2`, `public/fonts/literata-latin-400-italic.woff2`, `public/fonts/literata-latin-600-normal.woff2`, `public/fonts/literata-OFL.txt`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+Historical figures are from the ancient and modern sources linked on each battle page. The mosaic and movements are the site's own work.
+
 ## Manuals
 
 `sites/manuals`
