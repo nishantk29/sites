@@ -4,7 +4,7 @@
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Literata; src: url(/fonts/literata-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 .home, .prose { max-width: 1100px; margin: 0 auto; padding: var(--s4); }
-.battle h1, .home h1 { font-family: var(--battle-font, Literata, serif); font-size: 36px; margin: 0; line-height: 1.1; }
+.battle h1, .home h1 { font-family: var(--battle-font, Literata, serif); font-size: 40px; margin: 0; line-height: 1.1; }
 .title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; max-width: 68ch; }
 .title p { margin: var(--s2) 0 0; }
 
@@ -52,7 +52,7 @@
   .stage { height: auto; border-top: 0; }
   .theatre .title, .theatre .chapter { z-index: 1; justify-self: start; margin: var(--s4); pointer-events: none; }
   .theatre .title { align-self: start; padding: var(--s3) var(--s4); background: rgb(24 19 15 / 0.78); color: #f4ead2; max-width: 30em; }
-  .theatre .title h1 { font-size: 56px; letter-spacing: 0.04em; }
+  .theatre .title h1 { font-size: 64px; letter-spacing: 0.04em; }
   .theatre .chapter { align-self: end; width: 26em; min-height: 0; padding: var(--s3) var(--s4) var(--s4); background: #f1e8d2; color: #1b1a17; border-top: 4px solid #8e2a1d; }
   .theatre .chapter .chapter__count { color: #54483c; }
   .controls { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; padding: var(--s3) var(--s4); border-bottom: 2px solid var(--ink); }
