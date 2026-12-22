@@ -1,18 +1,10 @@
-/**
- * The page frame shared by every view: a lead pane (what the page is about)
- * and a side pane (what you act on next). They stack on phones and sit side by
- * side on laptops and on a phone held sideways.
- */
-import { h, type Child } from '../dom';
+/** Poster grids shared by the home, search and title views. */
+import { h } from '../dom';
 import { poster } from '../poster';
 import { prefs } from '../store';
 import type { SearchItem } from '../../shared/types';
 
 export const titleHref = (it: { type: string; id: number }) => `/title/${it.type}/${it.id}`;
-
-export function panes(lead: Child[], side: Child[], cls?: string): HTMLElement {
-  return h('div', { class: ['wrap', 'panes', cls] }, h('div', { class: 'pane lead' }, lead), h('div', { class: 'pane side' }, side));
-}
 
 export function titleGrid(items: SearchItem[], testid: string): HTMLElement {
   return h(
@@ -25,7 +17,7 @@ export function titleGrid(items: SearchItem[], testid: string): HTMLElement {
         h(
           'a',
           { class: 'card-title', href: titleHref(it) },
-          poster({ title: it.title, year: it.year, type: it.type, path: it.poster, sizes: '(min-width: 60rem) 150px, (min-width: 600px) 22vw, 45vw', decorative: true }),
+          poster({ title: it.title, year: it.year, type: it.type, path: it.poster, sizes: '(min-width: 60rem) 150px, (min-width: 600px) 22vw, 30vw', decorative: true }),
           h('span', { class: 'card-name' }, it.title),
           h('span', { class: 'card-meta' }, [it.type === 'tv' ? 'Series' : 'Movie', it.year].filter(Boolean).join(' · ')),
         ),

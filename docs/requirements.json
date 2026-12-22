@@ -1062,6 +1062,33 @@
       "check": "games/hearts/test/room.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-120",
+      "rule": "Reelmap has no light/dark button in its header: it follows the device, and the manual choice (Automatic, Light, Dark) is on its Settings page, using the shared theme cookie. A settings link sits in the header where the button would be.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-121",
+      "rule": "Reelmap shows no VPN command-line commands, and its service search links are checked weekly by a GitHub Action (no AI) that opens a pull request dropping dead ones.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/test/service-links.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-122",
+      "rule": "Reelmap sets page headings and poster titles in Big Shoulders and everything else in Instrument Sans, chosen for the site's own character; no narrow text is set small",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it."
     }
   ]
 }
