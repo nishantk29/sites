@@ -22,7 +22,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 
 Inspired by:
 
-- Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel (game)
+- Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel, ball-volley brick shooter, grid block puzzle, momentum side-scroller (game)
 
 Reused code, fonts and data:
 
