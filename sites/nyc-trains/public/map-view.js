@@ -53,7 +53,10 @@ export function initMapView(ctx) {
 
   const stationsNow = () => ctx.stations();
   const bounds = () => (S.mode === 'city' ? cityBounds(stationsNow()) : openBounds(stationsNow(), stationsNow().filter((s) => ctx.saved(s.id)).map((s) => s.id)));
-  const fitOptions = () => ({ padding: PAD, maxZoom: 15, animate: false });
+  // In the Map tab on a laptop, Lines, Bikes and the key sit on the map's bottom edge, so keep stations clear of them.
+  const overlaid = matchMedia('(min-width: 1000px)');
+  const pad = () => (overlaid.matches && $('views').dataset.tab === 'map' ? { ...PAD, bottom: 84 } : PAD);
+  const fitOptions = () => ({ padding: pad(), maxZoom: 15, animate: false });
   const refit = () => { const b = bounds(); if (b && S.map) S.map.fitBounds(b, fitOptions()); };
 
   function youFeatures() {
