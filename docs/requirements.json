@@ -408,21 +408,21 @@
     },
     {
       "id": "R-047",
-      "rule": "Apps set only five :root variables and use no own header, button classes or fonts",
+      "rule": "Games set only five :root variables and use no own header, button classes or fonts",
       "source": "design standard (Apps may set only)",
-      "scope": "all",
+      "scope": "games",
       "check": "scripts/design-standard.test.mjs",
       "status": "enforced",
-      "note": "Known violations are listed in design-standard-known.json and can only shrink."
+      "note": "Sites are exempt from the variables and fonts part (R-111). Known violations are listed in design-standard-known.json and can only shrink."
     },
     {
       "id": "R-048",
       "rule": "Geist is the only face besides the footer sign-off",
       "source": "AGENTS.md (Design rules)",
-      "scope": "all",
+      "scope": "games",
       "check": "scripts/design-standard.test.mjs",
       "status": "enforced",
-      "note": "own-font rule."
+      "note": "own-font rule. Sites may ship their own faces (R-111)."
     },
     {
       "id": "R-049",
