@@ -1065,6 +1065,78 @@
     },
     {
       "id": "R-120",
+      "rule": "Reelmap has no light/dark button in its header: it follows the device, and the manual choice (Automatic, Light, Dark) is on its Settings page, using the shared theme cookie. A settings link sits in the header where the button would be.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-121",
+      "rule": "Reelmap shows no VPN command-line commands, and its service search links are checked weekly by a GitHub Action (no AI) that opens a pull request dropping dead ones.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/test/service-links.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-122",
+      "rule": "Reelmap sets page headings and poster titles in Big Shoulders and everything else in Instrument Sans, chosen for the site's own character; no narrow text is set small",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it."
+    },
+    {
+      "id": "R-123",
+      "rule": "First Panipat (battles site) is drawn as a Mughal miniature come to life; its page says the painting style is later than the battle and that Babur's memoir, the main source, is one side's account",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/panipat.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-124",
+      "rule": "Battles: art is the focus of the design. Each battle is drawn by the site's own code in the art of its own place and time (Cannae as a Roman floor mosaic) with a headline face to match, and the page says so when a style is later than its battle",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/e2e/play.mjs",
+      "status": "manual",
+      "note": "A person looks at the screenshots the play-through saves; sites/battles/DESIGN.md records the choices"
+    },
+    {
+      "id": "R-125",
+      "rule": "Battles: the home page lets a visitor move between ages and places for all ten battles, and links only the battles that are ready",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/home.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-126",
+      "rule": "Battles: a battle's history is checked against its cited sources, and the page says where the sources or historians disagree",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/battle.test.mjs",
+      "status": "manual",
+      "note": "The test holds the numbers and turns of the battle; reading the sources is a person's job, recorded in sites/battles/NOTES.md"
+    },
+    {
+      "id": "R-127",
+      "rule": "Battles is one site with all ten battles at battles.hatethespurs.com: every answer carries the security headers, and a page loads only the site's own files",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-128",
       "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1073,7 +1145,7 @@
       "note": ""
     },
     {
-      "id": "R-121",
+      "id": "R-129",
       "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1082,7 +1154,7 @@
       "note": ""
     },
     {
-      "id": "R-122",
+      "id": "R-130",
       "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1091,7 +1163,7 @@
       "note": ""
     },
     {
-      "id": "R-123",
+      "id": "R-131",
       "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1100,7 +1172,7 @@
       "note": ""
     },
     {
-      "id": "R-124",
+      "id": "R-132",
       "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1109,7 +1181,7 @@
       "note": ""
     },
     {
-      "id": "R-125",
+      "id": "R-133",
       "rule": "Power's gas turbine page is a live 3D machine, not an isometric drawing: scrolling takes it apart, dragging turns it, a word lights its part, pointing at a part names it; it rests by itself, honours Reduce Motion, and shows a still picture where 3D graphics or scripts are missing",
       "source": "owner ask 2026-12-22",
       "scope": "sites/power",
@@ -1118,7 +1190,7 @@
       "note": ""
     },
     {
-      "id": "R-126",
+      "id": "R-134",
       "rule": "Power's 3D pages are judged by eye for composition, lighting, materials, particles and atmosphere, on a phone and a laptop, in light and dark; the gas turbine is shown to the owner before the other six machines are built",
       "source": "owner ask 2026-12-22",
       "scope": "sites/power",
@@ -1127,7 +1199,7 @@
       "note": "A person looks at fresh screenshots of the assembled, exploded and close-up views. No test can judge this."
     },
     {
-      "id": "R-127",
+      "id": "R-135",
       "rule": "Power's calculator covers eight markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1136,7 +1208,7 @@
       "note": ""
     },
     {
-      "id": "R-128",
+      "id": "R-136",
       "rule": "All seven Power machine pages (gas turbine, combined cycle, nuclear, hydro, wind, solar, battery) are live 3D scenes to the turbine's standard, built as drafts that are not live until the owner approves",
       "source": "owner ask 2026-12-22",
       "scope": "all",

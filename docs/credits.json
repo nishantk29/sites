@@ -723,6 +723,181 @@
    "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces."
   },
   {
+   "app": "sites/battles",
+   "title": "Battles",
+   "attribution": "Each battle page lists its historical sources. The art on each battle page is drawn by the site's own code. The home page map uses Natural Earth's public-domain coastlines.",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Besley (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/indestructible-type/Besley",
+     "files": [
+      "public/fonts/besley-latin-700-normal.woff2",
+      "public/fonts/besley-latin-600-italic.woff2",
+      "public/fonts/besley-OFL.txt"
+     ]
+    },
+    {
+     "name": "OpenStreetMap roads and streams round Gettysburg, simplified",
+     "licence": "Open Database License 1.0",
+     "url": "https://www.openstreetmap.org/copyright",
+     "files": [
+      "public/js/gettysburg/ways.js"
+     ]
+    },
+    {
+     "name": "Cinzel (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/NDISCOVER/Cinzel",
+     "files": [
+      "public/fonts/cinzel-latin-700-normal.woff2",
+      "public/fonts/cinzel-OFL.txt"
+     ]
+    },
+    {
+     "name": "Grenze Gotisch (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Omnibus-Type/Grenze-Gotisch",
+     "files": [
+      "public/fonts/grenze-gotisch-latin-700-normal.woff2",
+      "public/fonts/grenze-gotisch-OFL.txt"
+     ]
+    },
+    {
+     "name": "Literata (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/literata",
+     "files": [
+      "public/fonts/literata-latin-400-normal.woff2",
+      "public/fonts/literata-latin-400-italic.woff2",
+      "public/fonts/literata-latin-600-normal.woff2",
+      "public/fonts/literata-macron-400-normal.woff2",
+      "public/fonts/literata-OFL.txt"
+     ]
+    },
+    {
+     "name": "Zen Antique (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/zen-antique",
+     "files": [
+      "public/fonts/zen-antique-subset-400-normal.woff2",
+      "public/fonts/zen-antique-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/ds/fonts/geist-var.woff2",
+      "public/ds/fonts/geist-OFL.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (footer sign-off, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/ds/fonts/instrument-serif-400.woff2",
+      "public/ds/fonts/instrument-serif-OFL.txt"
+     ]
+    },
+    {
+     "name": "Natural Earth 1:110m land (home page map)",
+     "licence": "Public domain",
+     "url": "https://www.naturalearthdata.com/",
+     "files": [
+      "map-data.mjs",
+      "scripts/build-map.mjs"
+     ]
+    },
+    {
+     "name": "Ibarra Real Nova (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/ibarrareal",
+     "files": [
+      "public/fonts/ibarra-real-nova-latin-700-normal.woff2",
+      "public/fonts/ibarra-real-nova-latin-600-italic.woff2",
+      "public/fonts/ibarra-real-nova-OFL.txt"
+     ]
+    },
+    {
+     "name": "Aref Ruqaa (typeface, First Panipat's headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/alif-type/aref-ruqaa",
+     "files": [
+      "public/fonts/aref-ruqaa-latin-700-normal.woff2",
+      "public/fonts/aref-ruqaa-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/nastaliq",
+     "files": [
+      "public/fonts/noto-nastaliq-urdu-panipat.woff2",
+      "public/fonts/noto-nastaliq-urdu-OFL.txt"
+     ]
+    },
+    {
+     "name": "Abyssinica SIL (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://software.sil.org/abyssinica/",
+     "files": [
+      "public/fonts/abyssinica-sil-latin-400-normal.woff2",
+      "public/fonts/abyssinica-sil-ethiopic-400-normal.woff2",
+      "public/fonts/abyssinica-sil-OFL.txt"
+     ]
+    },
+    {
+     "name": "Della Respira (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/google/fonts/tree/main/ofl/dellarespira",
+     "files": [
+      "public/fonts/della-respira-latin-400-normal.woff2",
+      "public/fonts/della-respira-OFL.txt"
+     ]
+    },
+    {
+     "name": "Prata (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/cyrealtype/Prata",
+     "files": [
+      "public/fonts/prata-latin-400-normal.woff2",
+      "public/fonts/prata-OFL.txt"
+     ]
+    },
+    {
+     "name": "Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)",
+     "licence": "Open data, attribution required",
+     "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+     "files": [
+      "public/austerlitz/ground.webp"
+     ]
+    },
+    {
+     "name": "ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/zcool-xiaowei",
+     "files": [
+      "public/fonts/zcool-xiaowei-latin.woff2",
+      "public/fonts/zcool-xiaowei-OFL.txt"
+     ]
+    },
+    {
+     "name": "Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/mashanzheng",
+     "files": [
+      "public/fonts/ma-shan-zheng-red-cliffs.woff2",
+      "public/fonts/ma-shan-zheng-OFL.txt"
+     ]
+    }
+   ],
+   "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
+  },
+  {
    "app": "sites/manuals",
    "title": "Manuals",
    "attribution": "Every file is the maker's own, fetched from the maker's site when you ask for it.",
@@ -994,6 +1169,26 @@
      ]
     },
     {
+     "name": "Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-sans",
+     "files": [
+      "public/fonts/instrument-sans-latin-var.woff2",
+      "public/fonts/instrument-sans-latin-ext-var.woff2",
+      "public/fonts/instrument-sans-OFL.txt"
+     ]
+    },
+    {
+     "name": "Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/xotypeco/big_shoulders",
+     "files": [
+      "public/fonts/big-shoulders-latin-var.woff2",
+      "public/fonts/big-shoulders-latin-ext-var.woff2",
+      "public/fonts/big-shoulders-OFL.txt"
+     ]
+    },
+    {
      "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/Instrument/instrument-serif",
@@ -1003,7 +1198,7 @@
      ]
     }
    ],
-   "note": "Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed."
+   "note": "Uses TMDB data and image.tmdb.org images through a validated proxy."
   },
   {
    "app": "sites/sites-hub",

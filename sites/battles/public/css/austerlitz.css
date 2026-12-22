@@ -1,0 +1,20 @@
+/* Austerlitz: Prata, a high-contrast face of the Didot kind, the lettering of French printing under Napoleon. It has one weight. */
+@font-face { font-family: Prata; src: url(/fonts/prata-latin-400-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+:root { --battle-font: Prata, serif; --sheet: #f1e8d4; --ink-brown: #33271f; --french: #28426f; --russian: #3f5a35; --austrian: #7b6d58; }
+.theatre .title h1 { letter-spacing: 0; }
+.stage { background: var(--sheet); }
+.tag { background: rgb(247 240 224 / 0.94); color: var(--ink-brown); border-left-color: var(--french); }
+.tag--russia { border-left-color: var(--russian); }
+.tag--austria { border-left-color: var(--austrian); }
+.flat-note { color: var(--ink-brown); }
+/* The hour, written on the picture. */
+#hour { position: absolute; top: var(--s4); left: var(--s4); margin: 0; font-family: var(--battle-font); font-size: 22px; line-height: 1; color: var(--ink-brown); background: rgb(247 240 224 / 0.9); padding: var(--s2) var(--s3); }
+.is-flat #hour { display: none; }
+@media (min-width: 900px) and (min-height: 560px) {
+  #hour { left: auto; right: var(--s4); font-size: 28px; }
+  .is-flat .flat-note { position: absolute; top: 0; right: 0; width: 50%; }
+  .prose__side td, .prose__side th { white-space: normal; }
+  .theatre .title { background: rgb(247 240 224 / 0.93); color: var(--ink-brown); }
+  .theatre .chapter { background: rgb(247 240 224 / 0.96); color: var(--ink-brown); border-top: 2px solid var(--ink-brown); }
+}
+.k--french { background: var(--french); } .k--russian { background: var(--russian); } .k--austrian { background: #ece6d8; }

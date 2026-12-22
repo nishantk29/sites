@@ -30,6 +30,7 @@ export const APPS = {
   'games/waystone': { canonical: 'waystone.hatethespurs.com', old: [] },
   'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },
   'games/word-ladder': { canonical: 'wordladder.hatethespurs.com', old: [] },
+  'sites/battles': { canonical: 'battles.hatethespurs.com', old: [] },
   'sites/nyc-trains': { canonical: 'nyctrains.hatethespurs.com', old: ['trains.hatethespurs.com'] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
   'sites/promise-tracker': { canonical: 'receipts.hatethespurs.com', old: ['promises.hatethespurs.com'] },

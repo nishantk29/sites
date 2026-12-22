@@ -1,0 +1,3 @@
+/* Cannae: Cinzel, capitals drawn from Roman inscriptions, for the battle's name and headings. */
+@font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root { --battle-font: Cinzel, serif; }

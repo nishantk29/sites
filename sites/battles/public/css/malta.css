@@ -1,0 +1,35 @@
+/* Siege of Malta: Della Respira, letterforms after Florentine Renaissance inscriptions, for the name and headings. */
+@font-face { font-family: "Della Respira"; src: url(/fonts/della-respira-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root { --battle-font: "Della Respira", serif; --plaster: #efe5cd; --umber: #2b1a13; --chalk: #98402b; }
+.battle h1, .battle h2 { font-weight: 400; }
+.prose td { white-space: normal; }
+.tag { background: var(--plaster); color: var(--umber); border-left-color: #a6402c; }
+.tag--ottoman { border-left-color: #3f667e; }
+.k--red { background: #ad3d2b; } .k--blue { background: #5b7c93; } .k--gold { background: #cf9b41; } .k--plum { background: #7d4b56; } .k--linen { background: #e2d3b0; }
+.is-flat { background: #d9ccae url(/malta.jpg) center / cover; }
+.is-flat .flat-note { position: absolute; inset: auto 0 0; margin: 0; background: var(--plaster); color: var(--umber); }
+
+/* The date and the whole island: a plate in the picture's corner, or a strip under it on a phone. */
+.siege { order: 3; display: grid; grid-template-columns: 5em 1fr; gap: 0 var(--s4); align-items: center; padding: var(--s2) var(--s4) 0; }
+.siege svg { grid-row: span 2; display: block; width: 100%; height: auto; }
+#island .sea { fill: #a9bbaf; stroke: var(--umber); stroke-width: 4; }
+.siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; }
+.siege #date { align-self: end; font-family: var(--battle-font); font-size: 22px; line-height: 1.2; }
+.siege #day { display: none; }
+.siege #news { align-self: start; }
+#island .land { fill: #e2c48d; stroke: #5d3a28; stroke-width: 2.5; stroke-linejoin: round; }
+#island .window { fill: none; stroke: var(--chalk); stroke-width: 3; }
+#island text { font-family: Literata, serif; font-size: 22px; fill: #2b1a13; }
+#island .dot { fill: #5d3a28; }
+.mark { stroke: #fbf3df; stroke-width: 2; }
+.mark--ottoman { fill: #2f566e; } .mark--order { fill: #a6301d; }
+@media (min-width: 900px) and (min-height: 560px) {
+  .stage { --picture-shift: 0.15; } /* words on the left, the island on the right */
+  .theatre .title { background: rgb(43 26 19 / 0.82); color: #f6ecd4; max-width: 23em; }
+  .theatre .title h1 { font-size: 44px; letter-spacing: 0; }
+  .theatre .chapter { background: var(--plaster); color: var(--umber); border-top-color: var(--chalk); width: 23em; }
+  .is-flat .flat-note { left: auto; width: calc(100% - 25em); }
+  .siege { grid-area: 1 / 1; z-index: 1; justify-self: end; align-self: start; display: block; width: 11em; margin: var(--s4); padding: var(--s3); background: var(--plaster); color: var(--umber); border-top: 4px solid var(--chalk); pointer-events: none; }
+  .siege #day { display: block; }
+  .siege #date { margin-top: var(--s2); font-size: 20px; letter-spacing: -0.01em; }
+}

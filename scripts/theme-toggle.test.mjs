@@ -52,6 +52,11 @@ test('Manuals has no header button: its Worker reads the family cookie and carri
   assert.match(render, /theme: false/, 'asks the shared header for no button');
   assert.doesNotMatch(render, /THEME_HEAD/);
 });
+// Reelmap also keeps the choice off the header (owner, 2026-12-21: it follows the device, and the manual choice lives on its
+// Settings page). Unlike Manuals its pages are static, so the head script stays and a settings link takes the button's place.
+// It still honours the shared cookie and the system setting, and writes the same cookie from its settings page.
+// Every check below still runs for it, with the settings page standing in for the tap. Add an app here only on an owner decision.
+const CHOICE_ON_SETTINGS_PAGE = { 'sites/reelmap': { path: '/settings', dark: '[data-testid="theme-options"] input[value="dark"]', auto: '[data-testid="theme-options"] input[value="auto"]' } };
 
 const PAGE_DIRS = ['games', 'sites'];
 // Sites whose light/dark choice lives on their own settings page, not in the header (owner direction, 2026-12-21).
@@ -79,8 +84,13 @@ test('every page with the shared top bar also has the head script before any sty
       const rel = path.relative(ROOT, file);
       assert.ok(html.includes(THEME_HEAD), `${rel}: head script`);
       assert.ok(html.indexOf(THEME_HEAD) < (html.search(/<link[^>]+rel="stylesheet"/) + 1 || Infinity), `${rel}: script before the first stylesheet`);
-      // A site that keeps the choice on a settings page (scripts/site-identity.json) has no header button.
-      assert.equal((html.match(/<button[^>]*data-theme-toggle/g) || []).length, SETTINGS[`${group}/${app}`] ? 0 : 1, `${rel}: ${SETTINGS[`${group}/${app}`] ? 'no header button' : 'one button'}`);
+      const onSettings = CHOICE_ON_SETTINGS_PAGE[`${group}/${app}`];
+      // A site listed with "themeOn" in scripts/site-identity.json keeps the choice on a settings page and has no header button.
+      const bare = SETTINGS[`${group}/${app}`];
+      if (onSettings) {
+        assert.equal((html.match(/<[a-z]+[^>]*\sdata-theme-toggle/g) || []).length, 0, `${rel}: no header button, the choice is on ${onSettings.path}`);
+        assert.equal((html.match(new RegExp(`<a class="nk-top__icon-link nk-top__settings" href="${onSettings.path}"`, 'g')) || []).length, 1, `${rel}: one settings link`);
+      } else assert.equal((html.match(/<button[^>]*data-theme-toggle/g) || []).length, bare ? 0 : 1, `${rel}: ${bare ? 'no header button' : 'one button'}`);
       n++;
     }
   }
@@ -204,6 +214,67 @@ async function newCtx(browser, opts) {
 }
 const OPTS = (colorScheme, width = 390, height = 844) => ({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });
 
+// An app in CHOICE_ON_SETTINGS_PAGE: the same promises as the button, made through its settings page.
+async function choiceOnSettingsPage(browser, engine, app, pagePath, rule) {
+  const where = `${engine} ${app.id}${pagePath}`;
+  const ctx = await newCtx(browser, OPTS('light'));
+  await ctx.addInitScript(FLASH);
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(app.base + pagePath, { waitUntil: 'load' });
+  const s0 = await page.evaluate(INSPECT);
+  assert.equal(s0.has, false, `${where}: no header button`);
+  assert.equal(s0.dataTheme, null, `${where}: no choice yet, nothing forced`);
+  const link = await page.evaluate(() => { const a = document.querySelector('.nk-top__settings'), r = a?.getBoundingClientRect(); return a ? { href: a.getAttribute('href'), w: r.width, h: r.height, label: a.getAttribute('aria-label') } : null; });
+  assert.ok(link, `${where}: a settings link in the header`);
+  assert.equal(link.href, rule.path);
+  assert.ok(link.w >= 51.5 && link.h >= 51.5 && link.label, `${where}: settings link is a labelled 52px target, got ${link.w}x${link.h}`);
+  // choose Dark on the settings page
+  await page.goto(app.base + rule.path, { waitUntil: 'load' });
+  await page.locator(rule.dark).check({ force: true });
+  await page.waitForTimeout(500);
+  await page.goto(app.base + pagePath, { waitUntil: 'load' });
+  const s1 = await page.evaluate(INSPECT);
+  assert.equal(s1.dataTheme, 'dark', `${where}: the settings page sets data-theme`);
+  assert.equal(s1.seen, 'dark', `${where}: data-theme was set before the body was parsed (no flash)`);
+  assert.ok(lum(s0.bg) > 0.6 && lum(s1.bg) < 0.08, `${where}: ground ${s0.bg} -> ${s1.bg}`);
+  assert.ok(Math.abs(lum(s0.ink) - lum(s1.ink)) > 0.3, `${where}: ink changes with the ground`);
+  sameAccents(s0.accents, s1.accents, where);
+  const ck = (await ctx.cookies()).find((c) => c.name === 'theme');
+  assert.ok(ck, `${where}: cookie written`);
+  assert.equal(ck.value, 'dark'); assert.equal(ck.path, '/'); assert.equal(ck.sameSite, 'Lax');
+  assert.ok(ck.expires > Date.now() / 1000 + 150 * 86400, `${where}: cookie lasts months, got ${ck.expires}`);
+  // the same choice reaches a second app through the cookie
+  const other = apps.find((a) => a.id !== app.id && a.id !== 'games/mafia-night');
+  if (other) { const p2 = await ctx.newPage(); await p2.goto(other.base + '/', { waitUntil: 'load' }); assert.equal(await p2.evaluate(() => document.documentElement.dataset.theme), 'dark', `${where}: ${other.id} follows the same choice`); await p2.close(); }
+  // Automatic forgets the choice everywhere: no cookie, no stored value, nothing forced after a reload
+  await page.goto(app.base + rule.path, { waitUntil: 'load' });
+  assert.equal(await page.locator(rule.dark).isChecked(), true, `${where}: the settings page shows the saved choice`);
+  await page.locator(rule.auto).check({ force: true });
+  await page.reload({ waitUntil: 'load' });
+  assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), null, `${where}: Automatic clears data-theme`);
+  assert.equal((await ctx.cookies()).find((c) => c.name === 'theme' && c.value), undefined, `${where}: Automatic clears the cookie`);
+  assert.equal(await page.evaluate(() => localStorage.getItem('theme')), null, `${where}: Automatic clears the stored value`);
+  assert.deepEqual(errors, [], `${where}: no script errors`);
+  await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close();
+  // no choice: the system setting decides; a cookie set by another app's button is honoured
+  const sys = {};
+  for (const scheme of ['light', 'dark']) {
+    const c = await newCtx(browser, OPTS(scheme)); const p = await c.newPage(); await p.goto(app.base + pagePath, { waitUntil: 'load' });
+    sys[scheme] = await p.evaluate(INSPECT); await c.close();
+    assert.equal(sys[scheme].dataTheme, null, `${where}: ${scheme} system, no data-theme`);
+  }
+  assert.ok(lum(sys.light.bg) > 0.6 && lum(sys.dark.bg) < 0.08, `${where}: system light ${sys.light.bg} dark ${sys.dark.bg}`);
+  near(sys.dark.bg, s1.bg, `${where}: explicit dark ground = system dark ground`);
+  near(sys.dark.ink, s1.ink, `${where}: explicit dark ink = system dark ink`);
+  sameAccents(sys.dark.accents, sys.light.accents, where);
+  const c = await newCtx(browser, OPTS('dark')); await c.addCookies([{ name: 'theme', value: 'light', url: app.base + '/' }]);
+  const p = await c.newPage(); await p.goto(app.base + pagePath, { waitUntil: 'load' });
+  const forced = await p.evaluate(INSPECT); await c.close();
+  assert.equal(forced.dataTheme, 'light', `${where}: a light cookie wins over a dark system`);
+  assert.ok(lum(forced.bg) > 0.6, `${where}: light cookie, light ground ${forced.bg}`);
+}
+
 // A site with no header button (Manuals): the system decides until Settings saves a choice; the saved choice is on <html>
 // before the body exists, survives a reload, matches the system look, and Automatic hands control back to the system.
 async function settingsChoice(browser, app, pagePath, where) {
@@ -247,6 +318,7 @@ for (const [engine, browser] of launched) {
       for (const pagePath of app.pages) {
         const where = `${engine} ${app.id}${pagePath}`;
         if (NO_BUTTON.has(app.id)) { await settingsChoice(browser, app, pagePath, where); continue; }
+        if (CHOICE_ON_SETTINGS_PAGE[app.id]) { await choiceOnSettingsPage(browser, engine, app, pagePath, CHOICE_ON_SETTINGS_PAGE[app.id]); continue; }
         const ctx = await newCtx(browser, OPTS('light'));
         await ctx.addInitScript(FLASH);
         const page = await ctx.newPage();

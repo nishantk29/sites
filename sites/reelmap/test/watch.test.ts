@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  cliCopyText,
-  cliPlan,
   DEFAULT_VPN,
   manualSteps,
   REOPEN_STEP,
+  SERVICE_SEARCH,
   serviceLink,
   shortcutInput,
   shortcutRecipe,
@@ -28,43 +27,13 @@ describe('shortcut URL', () => {
 });
 
 describe('VPN data', () => {
-  it('defaults to ExpressVPN', () => {
-    expect(DEFAULT_VPN).toBe('expressvpn');
-    expect(vpnById('nope').id).toBe('expressvpn');
-    expect(vpnById(null).name).toBe('ExpressVPN');
+  it('names no VPN until you pick one', () => {
+    expect(DEFAULT_VPN).toBe('other');
+    expect(vpnById('nope').id).toBe('other');
+    expect(vpnById('expressvpn').name).toBe('ExpressVPN');
   });
-});
-
-describe('CLI commands', () => {
-  it('ExpressVPN lists regions, then connects by exact location name', () => {
-    const p = cliPlan('expressvpn', 'de', 'Germany')!;
-    expect(p.os).toBe('Linux');
-    expect(p.lines).toEqual([
-      'expressvpnctl background enable',
-      'expressvpnctl get regions',
-      'expressvpnctl connect "<a Germany location from the list>"',
-    ]);
-  });
-  it('NordVPN uses uk for GB and underscores in names', () => {
-    const p = cliPlan('nordvpn', 'GB', 'United Kingdom')!;
-    expect(p.lines).toEqual(['nordvpn countries', 'nordvpn cities united_kingdom', 'nordvpn connect uk<server number>']);
-  });
-  it('Proton VPN connects by country code', () => {
-    expect(cliPlan('protonvpn', 'jp', 'Japan')!.lines).toEqual(['protonvpn connect --country JP']);
-  });
-  it('Mullvad sets a lowercase location then connects', () => {
-    const p = cliPlan('mullvad', 'SE', 'Sweden')!;
-    expect(cliCopyText(p)).toBe('mullvad relay set location se\nmullvad connect');
-    expect(p.os).toContain('Windows');
-  });
-  it('returns null where no scriptable official CLI exists', () => {
-    expect(cliPlan('surfshark', 'DE', 'Germany')).toBeNull();
-    expect(cliPlan('norton', 'DE', 'Germany')).toBeNull();
-    expect(cliPlan('other', 'DE', 'Germany')).toBeNull();
-  });
-  it('strips shell metacharacters from names', () => {
-    const p = cliPlan('expressvpn', 'XX', 'Bad"$(rm)`')!;
-    expect(p.lines.join('\n')).not.toMatch(/[$`]/);
+  it('carries no command-line claims', () => {
+    expect(JSON.stringify(VPNS)).not.toMatch(/cli|linux/i);
   });
 });
 
@@ -76,6 +45,9 @@ describe('manual steps', () => {
       expect(steps[0]).toContain('France');
     }
     expect(manualSteps('other', 'France', 'Netflix')[0]).toContain('your VPN app');
+  });
+  it('is one step when the title is in the country you are in', () => {
+    expect(manualSteps('nordvpn', 'France', 'Netflix', false)).toEqual(['Open Netflix and search for the title.']);
   });
 });
 
@@ -100,6 +72,15 @@ describe('service links', () => {
     expect(l.kind).toBe('search');
     expect(l.url).toBe('https://www.netflix.com/search?q=Paper%20Moons%20%26%20Co');
     expect(l.label).toBe('Opens Netflix search for this title');
+  });
+  it('one id maps to one entry, and every entry is an https URL with one {q}', () => {
+    const ids = SERVICE_SEARCH.flatMap((e) => e.ids);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const e of SERVICE_SEARCH) {
+      expect(e.url).toMatch(/^https:\/\//);
+      expect(e.url.split('{q}')).toHaveLength(2);
+    }
+    expect(serviceLink(119, 'Amazon Prime Video', 'X', null).url).toBe('https://www.primevideo.com/search/?phrase=X');
   });
   it('falls back to the TMDB watch link, then to none', () => {
     const tmdb = 'https://www.themoviedb.org/movie/1/watch?locale=DE';

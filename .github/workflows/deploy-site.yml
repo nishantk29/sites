@@ -15,6 +15,7 @@ on:
         type: choice
         required: true
         options:
+          - battles
           - manuals
           - nyc-trains
           - power
