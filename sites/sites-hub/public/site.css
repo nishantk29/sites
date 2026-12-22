@@ -1,6 +1,16 @@
 /* Sites hub: a quiet personal index with its own ground, not the games' warm paper. Neutral greys, one accent (the brand red,
-   on the index numbers only), strong type, and the live previews as the one visual. Light and dark follow the system or the
+   on the index numbers only), its own type, and the live previews as the one visual. Light and dark follow the system or the
    header toggle with the same selectors as tokens.css. Cards keep the family's raised hover and press (.nk-tap). */
+/* Type: Young Serif for the page title, site names and text-page headings; Familjen Grotesk for everything else. Both are
+   SIL OFL 1.1 and served from /fonts/ (Latin subset). Young Serif has one weight, so those headings are 400 and carry no
+   negative tracking; Familjen Grotesk runs 400 to 700. The footer sign-off stays in the design system's Instrument Serif. */
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/young-serif-400.woff2") format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/familjen-grotesk-var.woff2") format("woff2")}
+:root{--font:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --tr-display:-0.015em;--tr-title1:-0.01em;--tr-title2:-0.005em;--tr-title3:0;--tr-lead:0;--tr-body:0}
+h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
+h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 :root{--bg:#fafaf9;--bg-alt:#f0efed;--surface:#ffffff;--ink:#141414;--ink-2:#3d3d3b;--ink-3:#5f5e5b;--rule:#dedcd8;--link:#141414}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}}
 :root[data-theme="dark"]{--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}
@@ -9,7 +19,7 @@
 .page>main{display:grid;gap:var(--s7)}
 
 .hero{display:grid;gap:var(--s4);justify-items:start;margin:0;padding:0}
-.hero__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy)}
+.hero__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-regular)}
 .hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);color:var(--ink-2)}
 .pick{display:grid;gap:var(--s2);justify-items:start}
 .pick__go[hidden]{display:none}
@@ -23,7 +33,7 @@
   column-gap:var(--s3);align-content:start;padding:var(--s4);background:var(--surface);color:var(--ink);
   border:1px solid var(--rule);border-radius:var(--r-control);box-shadow:none}
 .card__no{grid-area:no;align-self:baseline;font-size:var(--fs-sub);font-weight:var(--w-heavy);color:var(--accent);font-variant-numeric:tabular-nums}
-.card__name{grid-area:name;align-self:baseline;font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy)}
+.card__name{grid-area:name;align-self:baseline;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-regular)}
 .card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2)}
 .card__fact{grid-area:fact;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--rule);font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink);font-variant-numeric:tabular-nums}
 .card__host{grid-area:host;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}

@@ -1011,6 +1011,33 @@
     },
     {
       "id": "R-114",
+      "rule": "NYC Trains shows bike share docks with live bikes, e-bikes and free docks (layer toggle, nearest dock, saved docks on Your stops, 'as of' when stale) and hands any station or dock trip to Citymapper, Transit, Google Maps, Apple Maps and Moovit with no tracking parameters",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/e2e/bikes.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-115",
+      "rule": "NYC Trains uses its own typefaces, Barlow Semi Condensed for headings and Barlow for text, served from the site; on a laptop the map fills the height with its buttons and key on the map",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/fonts.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-116",
+      "rule": "The sites hub has its own typefaces, served from the site: Young Serif for headings and Familjen Grotesk for text",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-117",
       "rule": "Power has its own look (Source Serif 4 and IBM Plex Sans, thin rules, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1019,7 +1046,7 @@
       "note": ""
     },
     {
-      "id": "R-115",
+      "id": "R-118",
       "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1028,7 +1055,7 @@
       "note": ""
     },
     {
-      "id": "R-116",
+      "id": "R-119",
       "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1037,7 +1064,7 @@
       "note": ""
     },
     {
-      "id": "R-117",
+      "id": "R-120",
       "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1046,7 +1073,7 @@
       "note": ""
     },
     {
-      "id": "R-118",
+      "id": "R-121",
       "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
       "source": "owner ask 2026-12-21",
       "scope": "sites/power",
@@ -1055,7 +1082,7 @@
       "note": ""
     },
     {
-      "id": "R-119",
+      "id": "R-122",
       "rule": "Power's gas turbine page is a live 3D machine, not an isometric drawing: scrolling takes it apart, dragging turns it, a word lights its part, pointing at a part names it; it rests by itself, honours Reduce Motion, and shows a still picture where 3D graphics or scripts are missing",
       "source": "owner ask 2026-12-22",
       "scope": "sites/power",
@@ -1064,7 +1091,7 @@
       "note": ""
     },
     {
-      "id": "R-120",
+      "id": "R-123",
       "rule": "Power's 3D pages are judged by eye for composition, lighting, materials, particles and atmosphere, on a phone and a laptop, in light and dark; the gas turbine is shown to the owner before the other six machines are built",
       "source": "owner ask 2026-12-22",
       "scope": "sites/power",
@@ -1073,7 +1100,7 @@
       "note": "A person looks at fresh screenshots of the assembled, exploded and close-up views. No test can judge this."
     },
     {
-      "id": "R-121",
+      "id": "R-124",
       "rule": "Power's calculator covers eight markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast",
       "source": "owner ask 2026-12-22",
       "scope": "all",

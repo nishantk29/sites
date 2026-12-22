@@ -4,6 +4,9 @@
 import { loadJson, esc } from './shared.js';
 import { loadShapes } from './map.js';
 import { initTrainLayer, LINES } from './train-layer.js';
+import { initBikeLayer, dockLine } from './bike-layer.js';
+import { tripBlock, setTripFrom } from './handoff.js';
+import { readDocks, writeDocks, MAX_DOCKS } from './docks.js';
 import { bulletOf } from './trains.js';
 import { readableOn } from './contrast.js';
 import { STYLES, RANKS, stationFeatures, shapeFeatures, openBounds, cityBounds, matchStations, nearestPx, isDark } from './mapgeo.js';
@@ -12,7 +15,7 @@ const VENDOR = '/vendor/maplibre-gl/';
 const PAD = { top: 36, left: 36, bottom: 36, right: 100 }; // wider on the right, where the zoom buttons sit
 const FONT = ['Noto Sans Bold'];
 const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
-const THREE_KEY = 'nyc-trains:map3d', LINES_KEY = 'nyc-trains:lines';
+const THREE_KEY = 'nyc-trains:map3d', LINES_KEY = 'nyc-trains:lines', BIKES_KEY = 'nyc-trains:bikes-on';
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let lib = null;
 const loadLib = () => lib ??= Promise.all([
@@ -41,7 +44,7 @@ function shapeImage(kind) {
 export function initMapView(ctx) {
   const $ = (id) => document.getElementById(id);
   const stage = $('map-stage'), status = $('map-status'), find = $('map-search'), found = $('map-found'), box = $('net-map'), tiles = $('map-tiles');
-  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) === '1', train: null };
+  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) === '1', train: null, bikes: null, dock: null };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const say = (t) => { status.textContent = t; status.hidden = !t; };
   const theme = () => isDark(document.documentElement.dataset.theme, matchMedia('(prefers-color-scheme: dark)').matches);
@@ -50,7 +53,10 @@ export function initMapView(ctx) {
 
   const stationsNow = () => ctx.stations();
   const bounds = () => (S.mode === 'city' ? cityBounds(stationsNow()) : openBounds(stationsNow(), stationsNow().filter((s) => ctx.saved(s.id)).map((s) => s.id)));
-  const fitOptions = () => ({ padding: PAD, maxZoom: 15, animate: false });
+  // In the Map tab on a laptop, Lines, Bikes and the key sit on the map's bottom edge, so keep stations clear of them.
+  const overlaid = matchMedia('(min-width: 1000px)');
+  const pad = () => (overlaid.matches && $('views').dataset.tab === 'map' ? { ...PAD, bottom: 84 } : PAD);
+  const fitOptions = () => ({ padding: pad(), maxZoom: 15, animate: false });
   const refit = () => { const b = bounds(); if (b && S.map) S.map.fitBounds(b, fitOptions()); };
 
   function youFeatures() {
@@ -92,6 +98,7 @@ export function initMapView(ctx) {
       const icon = ['match', ['get', 'sys'], 'lirr', 'dot-lirr', 'path', 'dot-path', 'dot-subway'];
       m.addLayer({ id: `block-${rank}`, type: 'symbol', source: 'stations', minzoom, filter: ['==', ['get', 'rank'], rank], layout: { 'icon-image': icon, 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.5, 12, 0.8, 16, 1.1], 'icon-allow-overlap': false, 'icon-ignore-placement': false, 'icon-padding': 2 }, paint: { 'icon-opacity': 0 } });
     }
+    S.bikes?.restyle();
     m.addLayer({ id: 'you-ring', type: 'circle', source: 'you', paint: { 'circle-radius': 20, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': accent, 'circle-stroke-width': 3, 'circle-stroke-opacity': 0.5 } });
     m.addLayer({ id: 'you', type: 'circle', source: 'you', paint: { 'circle-radius': 7, 'circle-color': accent, 'circle-stroke-color': ink, 'circle-stroke-width': 2.5 } });
   }
@@ -174,6 +181,8 @@ export function initMapView(ctx) {
       map: m, stage, loadJson, reduce,
       onStatus: (text, state) => { live.textContent = text; live.dataset.state = state; },
     });
+    box.bikes = S.bikes = initBikeLayer({ map: m, onChange: () => { if (S.dock) renderDock(); } });
+    if (store.get(BIKES_KEY) === '1') setBikes(true);
     m.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
     // MapLibre opens the compact credit until the first drag; start it closed so it never covers station names (the credit stays one tap away).
     const closeCredit = () => { const c = box.querySelector('.maplibregl-ctrl-attrib'); if (c) { c.classList.remove('maplibregl-compact-show'); c.removeAttribute('open'); } };
@@ -197,16 +206,21 @@ export function initMapView(ctx) {
     m.on('movestart', (e) => { if (e.originalEvent) S.mode = null; });
     m.on('click', (e) => {
       const t = S.trains?.hit(e.point);
-      if (t) { pickTrain(t[0]); return; }
+      if (t) { pickTrain(t[0]); reveal(); return; }
+      // Looked up in the dock data, not in what is painted, so a dock can be tapped while the map is still drawing.
+      if (S.bikes?.on() && m.getZoom() >= 12) {
+        const d = S.bikes.nearest({ lat: e.lngLat.lat, lon: e.lngLat.lng }, 1).map(({ id }) => S.bikes.dock(id))[0];
+        if (d && nearestPx([{ id: d.id, ...m.project([d.lon, d.lat]) }], e.point.x, e.point.y, 18)) { pickDock(d.id); reveal(); return; }
+      }
       const r = 22; // a finger is wider than a dot
       const hits = m.queryRenderedFeatures([[e.point.x - r, e.point.y - r], [e.point.x + r, e.point.y + r]], { layers: dotLayers() });
       const pts = hits.map((f) => ({ id: f.properties.id, ...m.project(f.geometry.coordinates), rank: f.properties.rank }));
       const best = nearestPx(pts, e.point.x, e.point.y, r + 4);
-      if (!best) { ctx.select(null); say(''); return; }
+      if (!best) { closeCard(); ctx.select(null); say(''); return; }
       choose(best.id);
     });
     cv.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') { ctx.select(null); say(''); ev.preventDefault(); }
+      if (ev.key === 'Escape') { closeCard(); ctx.select(null); say(''); ev.preventDefault(); }
       else if (ev.key === '0') { fit(); ev.preventDefault(); }
       else if (ev.key === 'Enter' || ev.key === ' ') {
         const c = m.project(m.getCenter());
@@ -225,32 +239,76 @@ export function initMapView(ctx) {
   function restyle() { if (S.map && theme() !== S.styleDark) loadStyle(S.blank); else if (S.map && S.blank) loadStyle(true); }
 
   // ---------- a train's card: line, where it is going, its next stops ----------
-  const sheet = $('train-sheet'), live = $('map-live');
+  const live = $('map-live');
   const stopNames = () => S.stopNames ??= new Map(stationsNow().filter((s) => s.sys === 'subway').flatMap((s) => (s.stopIds || []).map((id) => [id, s.name])));
   const mins = (t, now) => { const m = Math.round((t - now) / 60); return m <= 0 ? 'Now' : `${m} min`; };
   function pickTrain(id) {
+    if (id) setDock(null);
     S.train = id; S.trains.select(id);
     if (id) { ctx.select(null); say(''); }
     renderTrain();
   }
   function renderTrain() {
     const t = S.train && S.trains?.train(S.train);
-    if (!t) { sheet.hidden = true; sheet.innerHTML = ''; S.trains?.select(null); S.train = null; return; }
+    if (!t) { S.trains?.select(null); S.train = null; if (!S.dock) ctx.card(null); return; }
     const [, route, , stops, times, dest] = t;
     const now = S.trains.now(), names = stopNames();
     const color = ctx.routeColorOf(route);
     const fg = readableOn(color.bg, color.fg);
     const ahead = stops.map((s, i) => [s, times[i]]).filter(([, tt]) => tt >= now - 30).slice(0, 4);
     const info = S.trains.info();
-    sheet.hidden = false;
-    sheet.innerHTML = `<div class="train-head"><span class="bullet tb" style="background:#${esc(color.bg)};color:#${esc(fg)}">${esc(bulletOf(route))}</span>`
-      + `<p class="train-dest"><strong>To ${esc(names.get(dest) || dest)}</strong><span>${esc(lineWord(route))}</span></p>`
-      + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-train-close aria-label="Close train details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+    ctx.card(`<section class="card map-card" data-testid="train-card"><div class="train-head"><span class="bullet tb" style="background:#${esc(color.bg)};color:#${esc(fg)}">${esc(bulletOf(route))}</span>`
+      + `<div class="train-dest"><h2>To ${esc(names.get(dest) || dest)}</h2><span>${esc(lineWord(route))}</span></div>`
+      + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-card-close aria-label="Close train details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
       + (ahead.length ? `<ol class="train-next">${ahead.map(([s, tt]) => `<li><span>${esc(names.get(s) || s)}</span><span>${mins(tt, now)}</span></li>`).join('')}</ol>` : '<p class="train-note">At the end of its run.</p>')
-      + `<p class="train-note">${info.offline ? 'Offline: times as of the last update.' : 'Place estimated from the next arrival times.'}</p>`;
+      + `<p class="train-note">${info.offline ? 'Offline: times as of the last update.' : 'Place estimated from the next arrival times.'}</p></section>`);
   }
   const lineWord = (route) => (route.endsWith('X') ? `${bulletOf(route)} express` : bulletOf(route) === 'S' ? 'Shuttle' : `${route} train`);
-  sheet.addEventListener('click', (e) => { if (e.target.closest('[data-train-close]')) pickTrain(null); });
+  function closeCard() { if (S.train) pickTrain(null); if (S.dock) pickDock(null); }
+  $('map-detail').addEventListener('click', (e) => {
+    if (e.target.closest('[data-card-close]')) { closeCard(); return; }
+    const from = e.target.closest('[data-trip-from]');
+    if (from && S.dock) { const d = S.bikes.dock(S.dock); setTripFrom(from.dataset.tripFrom === 'set' && d ? { lat: d.lat, lon: d.lon, name: d.name } : null); renderDock(); return; }
+    const save = e.target.closest('[data-dock-save]');
+    if (save && S.dock) {
+      const mine = readDocks();
+      if (mine.includes(S.dock)) writeDocks(mine.filter((x) => x !== S.dock));
+      else if (mine.length < MAX_DOCKS) writeDocks([...mine, S.dock]);
+      renderDock(); ctx.docksChanged?.();
+    }
+  });
+
+  // ---------- bike share ----------
+  function setBikes(on) {
+    store.set(BIKES_KEY, on ? '1' : '0');
+    const b = $('map-bikes');
+    b.setAttribute('aria-pressed', String(on));
+    S.bikes?.set(on);
+    if (!on && S.dock) pickDock(null);
+  }
+  $('map-bikes').addEventListener('click', () => setBikes(!(S.bikes?.on())));
+  function setDock(id) { S.dock = id; S.bikes?.select(id); }
+  function pickDock(id) {
+    if (id) { S.train = null; S.trains?.select(null); ctx.select(null); say(''); }
+    setDock(id);
+    renderDock();
+  }
+  function renderDock() {
+    const d = S.dock && S.bikes?.dock(S.dock);
+    if (!d) { setDock(null); if (!S.train) ctx.card(null); return; }
+    const info = S.bikes.info();
+    const saved = readDocks().includes(d.id);
+    const full = !saved && readDocks().length >= MAX_DOCKS;
+    const when = info.at ? new Date(info.at * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) : '';
+    const old = info.at && Date.now() / 1000 - info.at > 180;
+    ctx.card(`<section class="card map-card" data-testid="dock-detail"><div class="train-head"><span class="bullet tb dock-mark" aria-hidden="true">${d.b === null ? '' : d.b + d.e}</span>`
+      + `<div class="train-dest"><h2>${esc(d.name)}</h2><span>Bike share dock ${esc(d.id)}</span></div>`
+      + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-card-close aria-label="Close dock details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+      + `<p class="dock-line" data-testid="dock-line">${d.b === null ? (info.failed ? 'Bike counts could not load.' : 'Loading bike counts…') : esc(dockLine(d.b, d.e, d.free, d.open))}</p>`
+      + (d.b !== null && (old || info.failed) ? `<p class="train-note">As of ${esc(when)}${info.failed ? ', the latest update failed' : ''}.</p>` : '')
+      + `<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--secondary'}" data-dock-save ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove dock' : 'Save dock'}</button></div>`
+      + `${tripBlock({ lat: d.lat, lon: d.lon, name: d.name }, esc)}</section>`);
+  }
   setInterval(() => { if (S.train && !document.hidden) renderTrain(); }, 15000);
 
   // ---------- 3D and the line picker ----------
@@ -282,9 +340,12 @@ export function initMapView(ctx) {
 
   function choose(id) {
     if (id && S.train) pickTrain(null);
+    if (id && S.dock) pickDock(null);
     ctx.select(id);
-    if (innerWidth < 900) $('map-detail').scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
+    reveal();
   }
+  // On a phone the details sit under the map, so bring them into view; from 768px they are beside it.
+  function reveal() { if (innerWidth < 768) $('map-detail').scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' }); }
   const fit = () => { S.mode = 'city'; refit(); };
   const zoomBy = (d) => S.map?.easeTo({ zoom: S.map.getZoom() + d, duration: reduce.matches ? 0 : 200 });
   $('zoom-in').addEventListener('click', () => zoomBy(1));
@@ -304,27 +365,42 @@ export function initMapView(ctx) {
   function renderFound() {
     if (!find.value.trim()) { found.hidden = true; found.innerHTML = ''; return; }
     const hits = matchStations(stationsNow(), find.value);
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const docks = S.bikes?.on() ? S.bikes.search(words) : [];
     found.hidden = false;
-    found.innerHTML = hits.length
+    found.innerHTML = hits.length || docks.length
       ? hits.map((s) => `<li><button type="button" class="found-row" data-find="${esc(s.id)}">${esc(s.name)} <span class="pick-sys">${{ subway: 'Subway', lirr: 'LIRR', path: 'PATH' }[s.sys]}${(s.routes || []).length && s.sys === 'subway' ? `, ${s.routes.join(' ')}` : ''}</span></button></li>`).join('')
+        + docks.map((d) => `<li><button type="button" class="found-row" data-find-dock="${esc(d.id)}">${esc(d.name)} <span class="pick-sys">Bike dock</span></button></li>`).join('')
       : '<li class="none" role="status">No stations match.</li>';
   }
   find.addEventListener('input', renderFound);
   find.addEventListener('keydown', (e) => { if (e.key === 'Enter') found.querySelector('[data-find]')?.click(); });
   found.addEventListener('click', (e) => {
+    const dk = e.target.closest('[data-find-dock]');
+    if (dk) { find.value = ''; renderFound(); focusDock(dk.dataset.findDock); return; }
     const b = e.target.closest('[data-find]');
     if (!b) return;
     find.value = ''; renderFound();
     focusOn(b.dataset.find);
   });
 
+  function focusDock(id) {
+    const d = S.bikes?.dock(id);
+    if (!d || !S.map) return;
+    S.mode = null;
+    S.map.easeTo({ center: [d.lon, d.lat], zoom: Math.max(S.map.getZoom(), 15.5), duration: reduce.matches ? 0 : 400 });
+    pickDock(id);
+    reveal();
+  }
   $('map-near').addEventListener('click', async () => {
     const b = $('map-near');
     b.disabled = true; b.setAttribute('aria-busy', 'true'); say('Finding your location…');
     const r = await ctx.locate();
     b.disabled = false; b.removeAttribute('aria-busy');
     if (r.error) { say(r.error); return; }
-    say('Your location is on the map.');
+    const dock = S.bikes?.on() ? S.bikes.nearest(r.here, 1, true)[0] : null;
+    if (dock) pickDock(dock.id); // before say(): opening a dock clears the status line
+    say(dock ? `Your location is on the map. Nearest bikes: ${S.bikes.dock(dock.id).name}, ${Math.round(dock.m / 10) * 10} m.` : 'Your location is on the map.');
     paintData();
     S.mode = null;
     S.map?.easeTo({ center: [r.here.lon, r.here.lat], zoom: Math.max(S.map.getZoom(), 13.5), duration: reduce.matches ? 0 : 400 });
