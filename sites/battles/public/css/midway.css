@@ -1,0 +1,13 @@
+/* Midway: Zen Antique, a Japanese face with the uneven, cut edges of old wood and metal type, for headings and the
+   carriers' names. The picture is mounted like a print, with a paper margin inside an ink line. */
+@font-face { font-family: 'Zen Antique'; src: url(/fonts/zen-antique-subset-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root { --battle-font: 'Zen Antique', Literata, serif; }
+.battle h1, .chapter h2, .prose h2 { font-weight: 400; }
+.stage { background: #14365a; border: 10px solid #efe6d1; outline: 2px solid var(--ink); }
+.tag { background: #f3ead6; border-left-color: #b32821; }
+.tag--america { border-left-color: #1f3f73; }
+.tag b { font-family: 'Zen Antique', Literata, serif; font-weight: 400; }
+.hour { position: absolute; right: 0; top: 0; margin: 0; padding: var(--s1) var(--s3); background: #efe6d1; color: #1b1a17; font-family: var(--battle-font); font-size: 22px; line-height: 1.3; pointer-events: none; font-variant-numeric: tabular-nums; }
+.is-flat .hour { display: none; }
+.k--red { background: #c22a22; border-radius: 50%; } .k--blue { background: #1f3f73; } .k--foam { background: #f3ead6; }
+@media (max-width: 600px) { .stage { border-width: 6px; } .hour { font-size: 20px; } }
