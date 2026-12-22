@@ -92,10 +92,12 @@ const c3 = await cam();
 assert.ok(c3.dist > c1.dist, 'Farther steps back');
 await page.evaluate(() => scrollTo(0, 0));
 await page.mouse.move(x, y);
-await page.keyboard.down('Control'); await page.mouse.wheel(0, -120); await page.keyboard.up('Control');
+await page.keyboard.down('Control'); await page.mouse.wheel(0, -40); await page.keyboard.up('Control');
 const c4 = await cam();
 assert.ok(c4.dist < c3.dist, 'Ctrl and wheel zooms');
 if (size === 'phone') {
+  // The nearest view is 45 units away; the wheel must leave room to come closer.
+  assert.ok(c4.dist > 46);
   const touch = await page.context().newCDPSession(page);
   const fingers = (gap) => [{ x: x - gap, y, id: 1 }, { x: x + gap, y, id: 2 }];
   await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: fingers(30) });
