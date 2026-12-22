@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Find a device's official manual and download the PDF under a clean file name. No ads, no sign-up, no AI.",
+  "description": "Type a brand or model, get the maker's own manual as a PDF with a clear file name.",
   "scripts": {
     "build": "node scripts/build-catalog.mjs",
     "dev": "npm run build && wrangler dev --port 8788",
