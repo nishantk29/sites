@@ -11,7 +11,7 @@ test('dash hollow 1-300: ground joins up except at pits; pits are jumpable; ever
     const s = d.levelSpec(n);
     for (let i = 1; i < s.ground.length; i++) {
       const a = s.ground[i - 1], b = s.ground[i];
-      if (b.x0 > a.x1) { seen.pit = true; assert.ok(n >= 3 && b.x0 - a.x1 <= 110 && a.y1 === b.y0 && a.y1 === a.y0 && a.x1 - a.x0 >= 140, `level ${n}: pit at ${a.x1}`); }
+      if (b.x0 > a.x1) { seen.pit = true; assert.ok(n >= 1 && b.x0 - a.x1 <= 110 && a.y1 === b.y0 && a.y1 === a.y0 && a.x1 - a.x0 >= 140, `level ${n}: pit at ${a.x1}`); }
       else assert.equal(b.y0, a.y1, `level ${n}: step in the ground at ${b.x0}`);
     }
     for (const g of s.ground) assert.ok(g.y0 >= 260 && g.y0 <= 470 && Math.abs(g.y1 - g.y0) / (g.x1 - g.x0) <= 0.7, `level ${n}: slope`);

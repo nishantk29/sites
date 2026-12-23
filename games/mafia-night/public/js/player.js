@@ -33,14 +33,26 @@ export function playerScreen(v) {
   const dead = !me.alive && v.phase !== 'lobby';
   const handHtml = `<section class="hand${dead ? ' is-ghost' : ''}" aria-label="Your role">${hand}</section>`;
   const gy = !me.alive && S.graveyard ? graveyardPanel(me.id) : '';
+  const now = dead ? '' : nowLine(v);
   // The dead see the Graveyard first; the living get exactly the old layout with no graveyard markup at all.
   const top = dead && v.phase !== 'over' ? `<div class="gy-hero"><h1 class="gy-hero-title">You’re in the Graveyard</h1><p class="muted">You’re out of the game. You can still watch and talk with the other dead.</p></div>${gy}${handHtml}` : `${handHtml}${gy}`;
   return `${appbar(esc(me.name), `${phaseBadge(picon, plabel, v.phase === 'night' ? v.night : v.phase === 'day' ? v.day : '')}${toolsButton()}${v.phase === 'lobby' ? '' : rolesChip(rolesModel(v))}`)}
   <main id="main" class="wrap seat-view">
-    ${top}
+    ${now}${top}
     <section class="table-side" aria-label="The table">${tableSide(v)}</section>
     <p class="leave-row"><button type="button" class="linkish" data-a="leaveGame">${ui('back')} Leave game</button></p>
   </main>${S.ui.tools ? toolsPanel(v, false) : ''}${rolesLayer(v)}`;
+}
+
+// What to do right now, in words anyone at the table may read over your shoulder: nothing here depends on your role.
+const NOW = {
+  dealt: ['Look at your card', 'Hold it, remember it, then put your phone down.'],
+  night: ['Close your eyes', 'Open them only when the Host calls you.'],
+  day: ['Talk it out', 'Who is lying? When the Host asks, point at who you want out.'],
+};
+function nowLine(v) {
+  const [head, line] = NOW[v.phase] || [];
+  return head ? `<div class="now now-${v.phase}" role="status"><h1 class="now-head">${head}</h1><p class="now-line">${line}</p></div>` : '';
 }
 
 function playing(v) {

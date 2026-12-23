@@ -164,3 +164,83 @@ html[data-fx="off"] .setup-track{transition:none}
 .f-wrap.rm-lobbypage .rm-lobby{width:100%;max-width:60rem;margin-inline:auto}
 @media (max-width:59.99rem){.f-wrap.rm-lobbypage .rm-lobby{max-width:34rem}}
 @media (min-width:60rem){.setup .rm-lobby{grid-template-columns:17rem minmax(0,1fr);align-items:start}.setup .rm-code{padding:var(--f-s4) var(--f-s3)}.setup .rm-big{font-size:var(--f-fs-xl)}}
+
+/* ---- host setup, decided 2026-12-23: one scale (--f-s*), nothing before it is needed ---- */
+/* a game in progress never offers to install the app, even if the offer was already up */
+html[data-pwa-quiet="1"] .pwa-bar{display:none!important}
+/* content lines up with the header: the same width and side margin */
+html[data-shell="host"] .console{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));padding-inline:0}
+html[data-shell="host"] .f-playbar{width:min(var(--f-maxw),100% - 2 * var(--f-margin));padding-inline:0}
+.f-playbar .hh-link{margin-right:auto;min-height:var(--f-tap)}
+.setup .setup-h{font-weight:900!important;letter-spacing:-.03em!important;margin:var(--f-s4) 0 var(--f-s5)}
+/* the table comes in once people are seated, the log once night 1 starts */
+html[data-phase="lobby"] .console .pane-log,html[data-phase="dealt"] .console .pane-log,
+html[data-phase="lobby"] .side-switch,html[data-phase="dealt"] .side-switch,
+html[data-phase="lobby"] .tabbar [data-v="log"],html[data-phase="dealt"] .tabbar [data-v="log"],
+html:has(.setup[data-step="0"]) .side,html:has(.setup[data-step="0"]) .tabbar{display:none!important}
+html:has(.setup[data-step="0"]) .console{display:block;padding-top:var(--f-s3)}
+html:has(.setup[data-step="0"]) .pane-game{display:flex;flex-direction:column;min-height:0}
+html:has(.setup[data-step="0"]) .setup{max-width:56rem;width:100%}
+html:has(.setup[data-step="0"]) .action-dock{max-width:56rem;width:100%;margin-inline:auto}
+.setup .rm-code{margin:0;gap:var(--f-s2)}
+.setup .rm-qr{width:min(100%,11rem)}
+.setup .rm-code .rm-link{font-size:var(--f-fs-sm)}
+.setup .rm-title{font-size:var(--f-fs-lg);letter-spacing:-.02em}
+.setup .rm-side{align-content:start;gap:var(--f-s3)}
+.setup .rm-players{max-height:min(16rem,32dvh);overflow:auto;gap:var(--f-s2);align-content:start}
+.setup .rm-player{flex-wrap:nowrap;gap:var(--f-s2);padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s3);border:0;background:var(--f-surface)}
+.setup .rm-player .rm-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+.setup .rm-player .rm-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:auto}
+.setup .rm-player .f-btn{width:auto;flex:none;margin:0;min-height:var(--f-tap);padding:0 var(--f-s3)}
+.setup .rm-player .rm-seat{margin-left:auto}
+.setup .add-name{margin:0}
+@media (min-width:60rem){.setup .rm-lobby{grid-template-columns:22rem minmax(0,1fr);gap:var(--f-s6)}}
+@media (min-width:768px){html:has(.setup[data-step="0"]) .action-dock{margin-top:var(--f-s4)}}
+@media (min-width:1440px){
+  html[data-phase="lobby"] .console,html[data-phase="dealt"] .console{grid-template-columns:minmax(0,1.3fr) minmax(400px,1fr);grid-template-areas:"game table";grid-template-rows:auto}
+  html[data-phase="lobby"] .pane-roster{display:none}}
+
+/* host and join forms: the fields, the button and Back share one edge */
+.rm-entrypage .rm-card{padding-inline:0;margin-inline:0;border:0}
+
+/* "Roles in this game": one row per role (the button had no style of its own, so it drew as a grey browser box) */
+.rs-toggle{display:flex;align-items:center;gap:var(--f-s3);width:100%;min-height:56px;padding:var(--f-s3) 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rs-toggle .rs-ico{flex:none}
+.rs-toggle .rs-main{flex:1}
+.rs-toggle .rs-n{flex:none;min-width:2ch;text-align:right}
+.roles-gate>*{max-width:44rem;margin-inline:auto}
+.roles-gate .rs-act{max-width:none;display:flex;justify-content:center}
+.roles-gate .rs-act .f-btn{width:min(100%,44rem)}
+html[data-phase="lobby"] .f-playbar .phase-badge{display:none}
+@media (max-width:767px){
+  /* no tab bar on step 1, so the button sits at the foot of the screen */
+  html:has(.setup[data-step="0"]) .action-dock{bottom:0;padding-bottom:calc(var(--f-s3) + env(safe-area-inset-bottom));max-width:none}
+  html:has(.setup[data-step="0"]) .console{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  html[data-phase="lobby"] .f-playbar{flex-wrap:nowrap;gap:var(--f-s2)}
+  .f-playbar .hh-link,html[data-phase="lobby"] .f-playbar .f-btn{font-size:var(--f-fs-sm);white-space:nowrap}
+  html[data-phase="lobby"] .f-playbar .appbar-code .ui-ico{display:none}
+}
+@media (orientation:landscape) and (min-width:40rem){.setup .rm-lobby{grid-template-columns:15rem minmax(0,1fr);gap:var(--f-s5)}}
+/* a phone on its side: nothing sticks over the little height there is */
+@media (max-height:500px){
+  html[data-phase="lobby"] .f-playbar{position:static;padding-block:var(--f-s1)}
+  html[data-phase="lobby"] .action-dock,html:has(.setup[data-step="0"]) .action-dock{position:static;padding-block:var(--f-s2)}
+  html[data-phase="lobby"] .console,html:has(.setup[data-step="0"]) .console{padding-top:var(--f-s2);padding-bottom:var(--f-s5)}
+  .setup .setup-h{font-size:var(--f-fs-lg);margin:var(--f-s2) 0 var(--f-s3)}
+  .setup .rm-qr{width:min(100%,9rem)}
+}
+/* sheets sit over the page, so their ground is solid (--f-surface is see-through here and the page showed through) */
+.sheet,.overlay-in.tools{background:color-mix(in srgb,var(--f-ink) 3%,var(--f-bg))!important}
+@media (max-height:500px){.wrap.seat-view .hand-top,.wrap.seat-view .rcard{max-height:calc(100dvh - var(--f-header-h) - var(--f-s7))}}
+/* the night's progress line stays in the flow; stuck to the top it crossed the words of the step */
+html[data-shell="host"] .night-progress{position:static!important;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto}
+@media (max-height:500px){html[data-shell="host"] .f-playbar,html[data-shell="host"] .action-dock{position:static}
+  html[data-shell="host"] .console{padding-top:var(--f-s2)}}
+.setup .local-note{background:none;padding:0;color:var(--f-muted);font-size:var(--f-fs-sm)}
+@media (max-width:26rem){.setup .rm-player .rm-tag{font-size:.8125rem}.setup .rm-player .f-btn{padding:0 var(--f-s2)}}
+/* the player's phone leads with what to do now, across both columns */
+.seat-view > .now{grid-column:1 / -1;margin:0;padding:var(--f-s3) 0 0}
+.now-head{margin:0;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em}
+.now-line{margin:var(--f-s2) 0 0;color:var(--f-muted);font-size:var(--f-fs-md);line-height:1.45}
+/* a narrow phone keeps the join link on one line */
+@media (max-width:26rem){.setup .rm-code .rm-link{font-size:.75rem}}
