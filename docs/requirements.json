@@ -1290,6 +1290,15 @@
     },
     {
       "id": "R-145",
+      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-146",
       "rule": "Battles: no paper look. Each battle fills the screen in its own colours, light and place, with armies and fleets that move as living formations.",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1298,7 +1307,7 @@
       "note": ""
     },
     {
-      "id": "R-146",
+      "id": "R-147",
       "rule": "Battles teach the strategy that decided each fight, in short lines over the scene, and any what-if is marked as not history.",
       "source": "owner ask 2026-12-22",
       "scope": "all",
