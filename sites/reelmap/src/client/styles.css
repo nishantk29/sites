@@ -122,8 +122,15 @@ html {
   background: var(--bg);
   scroll-padding-top: calc(var(--bar-h) + var(--s4));
 }
+/* The page is at least one screen tall, so the footer waits at the bottom while the content is drawn instead of jumping down. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
 main {
   display: block;
+  flex: 1 0 auto;
   outline: none;
 }
 /* Headings are text-face by default; the marquee face is for the few big ones named below, where its narrow letters have room. */
@@ -213,6 +220,16 @@ a {
 }
 .nk-foot {
   margin-top: var(--s8);
+}
+/* Until the page's content is drawn the foot would sit at the top of the screen and then be pushed down, which is a layout shift;
+   it appears with the content. Without JavaScript the page is just the notice, so the foot stays. */
+@media (scripting: enabled) {
+  .nk-foot {
+    visibility: hidden;
+  }
+  body:has(#main > :not(noscript)) .nk-foot {
+    visibility: visible;
+  }
 }
 .nk-foot a {
   color: inherit;
@@ -1617,5 +1634,42 @@ dialog.sheet::backdrop {
   .title-top,
   #banner {
     display: none;
+  }
+}
+
+/* ---------- laptop: Settings and How it works use the width in two columns (like the other sites' text pages) ---------- */
+@media (min-width: 64rem) {
+  .settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s8);
+    align-items: start;
+  }
+  .settings > * {
+    max-width: none;
+  }
+  .settings > :nth-child(1),
+  .settings > :nth-child(2) {
+    grid-column: 1;
+  }
+  .settings > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .settings > :nth-child(4) {
+    grid-column: 1 / -1;
+  }
+  .nk-textpage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s8);
+    align-items: start;
+    row-gap: var(--s7);
+    width: min(var(--maxw), 100% - 2 * var(--margin));
+  }
+  .nk-textpage > * + * {
+    margin-top: 0;
+  }
+  .nk-textpage > :last-child {
+    grid-column: 1 / -1;
   }
 }

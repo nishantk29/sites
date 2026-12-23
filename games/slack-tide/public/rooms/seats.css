@@ -1,0 +1,21 @@
+/* Seats (seats-ui.js): what a turn-based table needs on top of rooms.css. Loaded only when a room is used.
+   Copied from packages/rooms; edit it there and run `npm run sync-kit`. */
+.st-levels{display:grid;gap:var(--f-s2)}
+.st-levels__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
+.rm .st-level{padding:0 var(--f-s2)}
+.rm .st-level[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
+.rm-player.st-open{border-style:dashed}
+.rm-player.st-open .rm-dot{background:transparent;border:2px solid var(--f-ink)}
+.rm-player.st-open .rm-name{font-weight:600}
+.rm-field input{height:var(--f-btn-h)}
+
+/* the connection line: it takes no room until there is something to say */
+.st-net{margin:0;font-size:var(--f-fs-sm);line-height:1.35;font-weight:600}
+.st-net:empty{display:none}
+
+/* your turn: a filled band behind the heading, and one short settle when the turn arrives */
+.st-turn{justify-self:start;padding:var(--f-s1) var(--f-s3);background:var(--f-accent);color:var(--f-on-accent);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
+.st-turn--new{animation:st-settle .22s ease-out 1}
+@keyframes st-settle{from{transform:translateY(-6px);opacity:.4}}
+[data-fx="off"] .st-turn--new{animation:none}
+@media (prefers-reduced-motion:reduce){.st-turn--new{animation:none}}
