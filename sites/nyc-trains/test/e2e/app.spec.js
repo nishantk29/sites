@@ -7,7 +7,7 @@ const DEFAULTS = [
 ];
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); localStorage.setItem('nyc-tab', 'stops'); localStorage.setItem('nyc-trains:map3d', '0'); sessionStorage.setItem('seeded', '1'); } });
 });
 
 test('shows real arrivals for the default stops', async ({ page }) => {
@@ -213,3 +213,11 @@ for (const count of [3, 4, 6]) {
     expect(r).toMatchObject({ stray: [], outside: [], cards: count, nonCol: 0, overlap: false, inBox: true });
   });
 }
+
+test('a first visit opens on the 3D city with your stops under it', async ({ page }) => {
+  await page.addInitScript(() => localStorage.clear()); // a person who has chosen nothing yet
+  await page.goto('/');
+  await expect(page).toHaveURL(/#map$/);
+  await expect(page.locator('#net-map')).toHaveAttribute('data-view', '3d');
+  await expect(page.getByTestId('net-map')).toBeVisible();
+});

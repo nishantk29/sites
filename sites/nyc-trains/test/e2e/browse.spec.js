@@ -9,7 +9,7 @@ const board = (ids, n = 6) => ({ now: now(), stations: ids.map((id) => ({
 })) });
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); localStorage.setItem('nyc-tab', 'stops'); localStorage.setItem('nyc-trains:map3d', '0'); sessionStorage.setItem('seeded', '1'); } });
   await page.route('**/api/board**', (route) => {
     const ids = new URL(route.request().url()).searchParams.get('ids').split(',');
     route.fulfill({ json: board(ids) });
