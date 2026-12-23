@@ -434,7 +434,7 @@ Reused code, fonts and data:
 
 An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit.
 
-## Whodunit grid
+## False Alibi
 
 `games/whodunit-grid`
 
@@ -447,7 +447,7 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original game. The puzzle generator, the solver, the clues and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
+An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
 
 ## Word ladder
 

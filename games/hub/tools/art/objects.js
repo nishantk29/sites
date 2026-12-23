@@ -207,9 +207,13 @@ export const OBJECTS = {
   propertydeal(c) { return { g: group(at(house(WHITE, c), -0.75, 0, 0.2, 0, 0.3), at(house(c, INK), 0.95, 0, -0.45, 0, -0.15), at(coin(), 0.55, 0.12, 1.0)), view: [0.3, 0.55, 1.55] }; },
   fourgroups(c) { return { g: group(at(box(1.1, 1.1, 0.6, c, 0.16), -0.6, 0.6), at(box(1.1, 1.1, 0.6, GOLD, 0.16), 0.6, 0.6), at(box(1.1, 1.1, 0.6, '#3aa6a0', 0.16), -0.6, -0.6), at(box(1.1, 1.1, 0.6, WHITE, 0.16), 0.6, -0.6)), view: [0.45, 0.35, 1.6] }; },
   whodunit(c) {
-    const glass = mat('#bfe3ff', { transparent: true, opacity: 0.45, roughness: 0.05 });
-    const g = group(mesh(new THREE.TorusGeometry(1.05, 0.17, 32, 128), c), at(cyl(1.02, 0.08, glass, 0.03), 0, 0, 0, HALF), at(cyl(0.14, 0.35, STEEL, 0.04), 0, -1.32), at(cyl(0.23, 1.15, INK, 0.1), 0, -2.02));
-    return { g: group(at(g, 0, 0, 0, 0, -0.35, 0.7)), view: [0.1, 0.2, 1.7] };
+    // False Alibi: five people who agree, and one in red who does not.
+    const g = group();
+    [[-1.7, WHITE], [-0.85, c], [0, '#e2543f'], [0.85, c], [1.7, WHITE]].forEach(([x, tone], i) => {
+      const odd = i === 2;
+      g.add(at(group(at(cyl(0.34, 0.9, tone, 0.16), 0, 0), at(ball(0.3, tone), 0, 0.78)), x, odd ? 0.45 : 0, odd ? 0.5 : 0, 0, 0, odd ? -0.18 : 0));
+    });
+    return { g: group(at(g, 0, 0, 0, 0, -0.25)), view: [0.25, 0.4, 1.7] };
   },
   numberpath(c) {
     // Threestep: a circle, a triangle and a square joined by one ribbon.

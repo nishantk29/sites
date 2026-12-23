@@ -668,7 +668,7 @@
   },
   {
    "app": "games/whodunit-grid",
-   "title": "Whodunit grid",
+   "title": "False Alibi",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -690,7 +690,7 @@
      ]
     }
    ],
-   "note": "An original game. The puzzle generator, the solver, the clues and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces."
   },
   {
    "app": "games/word-ladder",

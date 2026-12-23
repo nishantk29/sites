@@ -143,7 +143,7 @@ Each game has one signature colour, picked like a transit map's line colours: bo
 | Imposter Night | `#D81E78` magenta | white | |
 | Property Deal | `#FF6B4A` coral | `#1B1A17` | |
 | Eights Wild | `#3F36A8` indigo | white |  |
-| Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
+| False Alibi (whodunit-grid) | `#8CC63F` lime | `#1B1A17` | |
 | Word ladder | `#1FA2E1` sky | `#1B1A17` | |
 | Threestep (number-path) | `#BFA600` deep lemon | `#1B1A17` | |
 | Rare answer | `#F37BB0` pink | `#1B1A17` | |
