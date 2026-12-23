@@ -22,7 +22,7 @@ ${preload ? `<link rel="preload" href="${preload}" as="font" type="font/woff2" c
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>`;
-const chrome = (current) => `<!-- nk-header {"name":"Battles","home":"/","help":{"href":"/help/","label":"Help and FAQ"}${current ? `,"current":"${current}"` : ''}} --><!-- /nk-header -->`;
+const chrome = (current) => `<!-- nk-header {"name":"Battles","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"menu":true${current ? `,"current":"${current}"` : ''}} --><!-- /nk-header -->`;
 const foot = `<!-- nk-footer {"credits":"battles"} --><!-- /nk-footer -->
 </body>
 </html>
