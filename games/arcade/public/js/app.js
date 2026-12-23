@@ -30,9 +30,10 @@ guardLeave({ inProgress: () => !!run && (run.state === 'playing' || run.state ==
 const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { home: 'Arcade home', newRound: 'Restart', end: 'Quit game' } };
 
 function leaveRun() {
-  if (run) { run.loop?.stop(); removeEventListener('keydown', run.onKey); removeEventListener('keyup', run.onKeyUp); }
+  if (run) { run.navAbort?.abort(); run.loop?.stop(); removeEventListener('keydown', run.onKey); removeEventListener('keyup', run.onKeyUp); }
   run = null;
   document.documentElement.classList.remove('is-playing');
+  document.querySelector('.f-footer--game')?.style.removeProperty('display');
 }
 
 function home() {
@@ -46,27 +47,23 @@ function home() {
       h('div', { class: 'ar-tile__top' }, h('span', { class: 'ar-emblem', 'aria-hidden': 'true' }, svg(d.emblem)),
         h('div', {}, h('h2', { class: 'ar-tile__name' }, d.name), h('p', { class: 'ar-tile__tag' }, d.tag))),
       h('p', { class: 'ar-tile__best' }, lp ? (stars ? `Level ${lp.unlocked()} of ${LEVELS} · ${stars} stars` : `${LEVELS} levels`) : best ? `Best ${fmt(best)}` : 'No score yet', last === d.id ? ' · Last played' : ''),
-      h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`),
-      h('details', { class: 'ar-how' }, h('summary', {}, 'How to play'), h('div', { 'data-how': d.id })));
+      h('div', { class: 'ar-tile__acts' },
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`)));
   }));
-  const lastDef = byId(last) || GAMES[0];
+  // The one filled button: back to the game played last, or a game picked for a new player (the tiles below each have their own
+  // Play, so a button for the first tile would only repeat it).
+  const lastDef = byId(last);
+  const pick = () => openGame(GAMES[Math.floor(Math.random() * GAMES.length)].id);
   const hero = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Arcade',
-    tagline: 'Original arcade games. Saved on this device, so they play with no signal.',
-    players: '',
-    primary: { label: `${last ? 'Continue with' : 'Play'} ${lastDef.name}`, act: 'continue' },
+    tagline: 'Nine original games. They save to your phone and play with no signal.',
+    emblem: '<span class="ar-art"></span>',
+    facts: [`${GAMES.length} games`, `${LEVELS} levels each`],
+    primary: lastDef ? { label: `Continue with ${lastDef.name}`, act: 'continue' } : { label: 'Pick a game for me', act: 'continue' },
   }), 'text/html').body.firstElementChild);
-  hero.classList.add('ar-hero');
-  hero.querySelector('[data-act="continue"]').addEventListener('click', () => openGame(lastDef.id));
+  hero.querySelector('[data-act="continue"]').addEventListener('click', () => (lastDef ? openGame(lastDef.id) : pick()));
   hero.querySelector('.f-home__actions').after(status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
-  const main = h('div', { class: 'ar-home' }, hero, grid);
-  main.querySelectorAll('details.ar-how').forEach((d) => d.addEventListener('toggle', async () => {
-    const box = d.querySelector('[data-how]');
-    if (!d.open || box.childElementCount) return;
-    const mod = await byId(box.dataset.how).load();
-    box.append(h('ol', { class: 'f-rules' }, ...mod.meta.how.map((t) => h('li', {}, t))));
-  }));
-  return main;
+  return h('div', { class: 'ar-home' }, hero, grid);
 }
 
 async function openGame(id) {
@@ -77,7 +74,7 @@ async function openGame(id) {
   leaveRun();
   const opts = {};
   for (const o of mod.meta.options || []) opts[o.key] = db.get(`opt:${id}:${o.key}`, o.def);
-  run = { def, mod, opts, state: 'ready', g: null, loop: null };
+  run = { def, mod, opts, state: 'ready', g: null, loop: null, navAbort: new AbortController() };
   if (mod.meta.levels) { run.prog = levelProgress(db, id); run.level = run.prog.last(); }
   stack.push('game');
   saved.save({ last: id });
@@ -90,6 +87,8 @@ const bestAny = (d) => db.best(d.id);
 function draw() {
   const { def, mod } = run;
   document.documentElement.classList.add('is-playing');
+  // mid-game the foot gives its height to the playfield
+  document.querySelector('.f-footer--game')?.style.setProperty('display', 'none');
   const stats = h('p', { class: 'ar-stats' }, h('span', { id: 'ar-score' }, 'Score 0'), h('span', { id: 'ar-best' }, ''), h('span', { id: 'ar-info' }, ''));
   const canvas = h('canvas', { class: 'ar-canvas', width: W, height: H, 'aria-label': `${def.name} playfield` });
   const overlay = h('div', { class: 'ar-overlay' });
@@ -111,7 +110,10 @@ function draw() {
   app.replaceChildren(h('main', { class: 'ar-game', id: 'main', style: `--tile:${def.accent}` }, stats, stage, pad, bar));
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: run?.state === 'playing' || run?.state === 'paused', roundOver: true }),
     on: { home: toHome, newRound: () => begin(), help: () => pause(), end: toHome } });
-  bar.querySelector('.f-menu-btn')?.addEventListener('click', () => pause());
+  // Opening the menu pauses a game in progress (the header button is the only menu; its game choices come first).
+  const nav = document.getElementById('f-nav');
+  if (nav) nav.addEventListener('beforetoggle', (e) => { if (e.newState === 'open' && run?.state === 'playing') pause(); }, { signal: run.navAbort.signal });
+  else bar.querySelector('.f-menu-btn')?.addEventListener('click', () => pause());
   Object.assign(run, { canvas, ctx: canvas.getContext('2d'), overlay });
   fit();
   bindInput(canvas);
@@ -132,9 +134,13 @@ function fit() {
 addEventListener('resize', fit);
 addEventListener('orientationchange', () => setTimeout(fit, 150));
 
-function paintOnce() { if (run?.g) run.g.draw(run.ctx); else if (run) { run.ctx.fillStyle = '#1B1A17'; run.ctx.fillRect(0, 0, W, H); } }
+function paintOnce() { if (run?.g) run.g.draw(run.ctx); else if (run) { run.ctx.fillStyle = '#10122E'; run.ctx.fillRect(0, 0, W, H); } }
 const panel = (...kids) => h('div', { class: 'ar-panel' }, ...kids);
-function setOverlay(...kids) { run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0; }
+function setOverlay(...kids) {
+  run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0;
+  // The game's keys wait while a card is up, so Play is the only live thing on screen.
+  document.querySelector('.ar-game')?.toggleAttribute('data-card', kids.length > 0);
+}
 const howList = () => h('ol', { class: 'f-rules ar-rules' }, ...run.mod.meta.how.map((t) => h('li', {}, t)));
 
 function ready() {
