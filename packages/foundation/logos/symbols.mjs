@@ -27,14 +27,18 @@ export const SYMBOLS = {
   bluff: () => [rrect(14, 14, 36, 36, 9), dot(23, 23), dot(32, 32), dot(41, 41)],
   feint: () => [path('M16 15H48V29C48 41 41 49 32 51C23 49 16 41 16 29Z'), dot(25, 28), dot(39, 28)],
   brass: () => [rrect(13, 19, 38, 30, 7), path('M51 30H40a5 5 0 0 0 0 10h11')],
-  clue: () => [path('M17 39C17 27 24 21 32 21C40 21 47 27 47 39'), rrect(13, 39, 38, 12, 4), line(32, 13, 32, 15)],
-  breaker: () => [rrect(16, 29, 32, 22, 6), path('M23 29V23a9 9 0 0 1 18 0V29'), dot(32, 40)],
+  // Top Rung: a stack of rungs, the top one crowned by a dot
+  clue: () => [line(13, 49, 51, 49), line(19, 37, 45, 37), line(25, 25, 39, 25), dot(32, 13.5, 4)],
+  // Running Order: two cars swap places
+  breaker: () => [path('M15 24H49M41 16L49 24L41 32'), path('M49 42H15M23 34L15 42L23 50')],
   duel: () => [poly([[13, 20], [25, 32], [13, 44]]), poly([[51, 20], [39, 32], [51, 44]])],
   deduce: () => [circle(27, 27, 13), line(37, 37, 50, 50)],
-  whodunit: () => [dot(32, 21, BIG), path('M16 51C16 41 23 35 32 35C41 35 48 41 48 51')],
+  // False Alibi: a floor plan of rooms with one dot, the liar
+  whodunit: () => [rrect(13, 13, 38, 38, 5), line(13, 32, 32, 32), line(32, 13, 32, 51), dot(42, 41.5, 3.5)],
   // Threestep: three steps up, one ribbon; the dot is the circle that starts it
   numberpath: () => [path('M15 50H27V38H39V26H49'), dot(49, 14, 5)],
-  fourgroups: () => [dot(21, 21, 7), dot(43, 21, 7), dot(21, 43, 7), dot(43, 43, 7)],
+  // Gather: five dots drawn into one bunch
+  fourgroups: () => [dot(32, 17, 6.5), dot(47, 28, 6.5), dot(41, 46, 6.5), dot(23, 46, 6.5), dot(17, 28, 6.5)],
   wordladder: () => [line(20, 13, 20, 51), line(44, 13, 44, 51), line(20, 20, 44, 20), line(20, 32, 44, 32), line(20, 44, 44, 44)],
   lastletter: () => [rrect(13, 22, 26, 20, 10), rrect(25, 22, 26, 20, 10)],
   oddoneout: () => [circle(21, 23, 8), circle(43, 23, 8), dot(32, 44, 7)],
@@ -45,7 +49,8 @@ export const SYMBOLS = {
   cribbage: () => [rrect(13, 19, 38, 26, 7), dot(23, 27), dot(32, 27), dot(41, 27), dot(23, 37), dot(32, 37), dot(41, 37)],
   eightswild: () => [rrect(15, 13, 34, 38, 6), line(32, 24, 32, 40), line(25.1, 28, 38.9, 36), line(25.1, 36, 38.9, 28)],
   odd: () => [rrect(13, 21, 19, 28, 5)].concat(turn([solid('M34 19H48V41H34Z')], 14, 41, 30)),
-  property: () => [poly([[32, 13], [51, 30], [51, 51], [13, 51], [13, 30]], true)],
+  // Rooftops: two roofs, one raised above the other
+  property: () => [poly([[13, 33], [32, 15], [51, 33]]), poly([[18, 50], [32, 37], [46, 50]])],
   rentday: () => [circle(24, 24, 9), line(31, 31, 49, 49), line(42, 42, 48, 36)],
   tablequestions: () => [rrect(13, 15, 38, 26, 8), path('M23 41L21 51L32 41')],
   twotruths: () => [dot(18, 32, 6.5), dot(32, 32, 6.5), circle(45.5, 32, 5.5)],
