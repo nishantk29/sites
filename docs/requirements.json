@@ -1416,6 +1416,15 @@
     },
     {
       "id": "R-159",
+      "rule": "Mafia Night hosting step 1 shows only the room code with QR and link, who joined and Next; no Install app offer during setup or play",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/mafia-night/test/host-step1.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-160",
       "rule": "Card games play on one screen: your hand, the table and your buttons are visible together, and Spades bidding happens with your hand in view (packages/card-table/felt.css)",
       "source": "owner ask 2026-12-23",
       "scope": "all",
