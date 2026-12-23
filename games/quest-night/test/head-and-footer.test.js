@@ -39,7 +39,7 @@ test('share preview: og:title, og:description and og:image (the 512 icon, absolu
 });
 
 test('footer shows only Credits: no list of games; the licences are on the kit credits page', () => {
-  const footer = /<!-- gk-footer \{\} -->([\s\S]*?)<!-- \/gk-footer -->/.exec(html)[1];
+  const footer = /<!-- gk-footer \{"sites":true\} -->([\s\S]*?)<!-- \/gk-footer -->/.exec(html)[1];
   assert.doesNotMatch(footer, /<nav/, 'no game list in the footer');
   for (const href of ['https://mafianight.hatethespurs.com', 'https://gildedchamber.hatethespurs.com', 'https://brasswallet.hatethespurs.com', 'https://oddcard.hatethespurs.com']) assert.ok(!footer.includes(href), href);
   assert.match(footer, /class="f-footer-credits" href="\/credits"/);

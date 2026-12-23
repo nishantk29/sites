@@ -44,8 +44,8 @@ test('the kit top bar and footer are on every page, home is the kit template, an
   for (const page of ['public/index.html', 'public/help.html', 'public/404.html', 'public/credits.html']) {
     const html = read(page);
     assert.match(html, /<body class="f-std">/, page);
-    assert.match(html, /<!-- gk-header \{"name":"Imposter Night"\} --><header class="f-header f-header--game">[\s\S]*f-header-gn[\s\S]*f-header-help[\s\S]*<!-- \/gk-header -->/, page);
-    assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">[\s\S]*href="\/credits"[\s\S]*Made by hatethespurs/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Imposter Night","menu":true\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-nav-btn"[\s\S]*href="\/help"/, page);
+    assert.match(html, /<!-- gk-footer \{"sites":true\} --><footer class="f-footer f-footer--game">[\s\S]*href="\/credits"[\s\S]*Made by hatethespurs/, page);
     assert.doesNotMatch(html, /All games/, page);
   }
   assert.match(read('public/index.html'), /<body class="f-std">\s*<a class="f-skip" href="#main">/);

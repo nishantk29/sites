@@ -54,3 +54,15 @@ export const UNITS = [
     { t: 0, x: 40, z: 13, w: 14, d: 12, wild: 0.3 }, { t: 18 }, { t: 30, x: 42, z: -1, wild: 1 }, { t: 44, x: 45, z: 1 },
     { t: 62, x: 41, z: -3 }, { t: 74, x: 49, z: -30, alive: 0.95 }, { t: 88, x: 56, z: -52 }, { t: 100, x: 57, z: -60 } ] },
 ];
+
+// The strategy this battle teaches, one short line a side for each chapter. Written for someone new to military history.
+export const STRATEGY = 'Surround them';
+export const LESSONS = [
+  { hannibal: 'Look weak in the middle, so Rome attacks there.', rome: 'Break the thin middle with a deep block of men.', why: 'Hannibal had fewer men. He needed the Romans packed tight, so they could not use their numbers.' },
+  { hannibal: 'Clear the Roman horsemen off the field.', rome: 'Hold the wings and keep the line together.', why: 'His horsemen were better. Winning the wings freed them to ride round behind the Romans later.' },
+  { hannibal: 'Give ground slowly, and keep the line.', rome: 'Push on. The enemy is breaking.', why: 'Each step back pulled the legions deeper into a pocket. Each step forward packed them tighter.' },
+  { hannibal: 'Turn the Africans in from both sides.', rome: 'Keep pushing the middle.', why: 'The Romans were so crowded that the men in the middle could hardly turn or lift their arms.' },
+  { hannibal: 'Close the ring from behind.', rome: 'Break out.', why: 'Once Hannibal’s horsemen were behind them, there was nowhere left to run.' },
+  { hannibal: 'Finish it.', rome: 'Survive.', why: 'Most of the Roman army died in one afternoon.' },
+];
+export const IDEA = 'Let the enemy push into the middle of you, then close in from the sides and from behind.';

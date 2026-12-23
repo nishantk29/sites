@@ -104,10 +104,15 @@
     return `--cl:${cl};--tl:${inkOn(cl)};--cd:${cd};--td:${inkOn(cd, 'dark')}`;
   }
 
-  const cover = (g, cls = '') => `<span class="cover${cls}" aria-hidden="true"><svg class="mark" viewBox="0 0 48 48" focusable="false">${g.mark}</svg></span>`;
+  // Games with a picture of their own (tools/art). A game without one yet shows its flat mark in its colour.
+  const ART = ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter', 'gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal', 'fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker', 'brass'];
+  const picture = (g) => (ART.includes(g.id)
+    ? `<img class="art" src="/art/${esc(g.id)}.webp" alt="" width="400" height="320" decoding="async">`
+    : `<svg class="mark" viewBox="0 0 48 48" focusable="false">${g.mark}</svg>`);
+  const cover = (g, cls = '') => `<span class="cover${cls}${ART.includes(g.id) ? '' : ' cover--mark'}" aria-hidden="true">${picture(g)}</span>`;
 
   // One tile, for every game and helper tool: a link to the game (so the page works without JavaScript; app.js opens the
-  // details sheet instead), a colour cover with the game's mark, the name, one note and "Works offline".
+  // details sheet instead), the game's picture, the name, one note and "Works offline".
   function tile(g, row = false) {
     const off = worksOffline(g) ? '<span class="off">Works offline</span>' : '';
     return `<li class="item"><a class="box${row ? ' box--row' : ''}" href="${esc(g.href)}" data-id="${esc(g.id)}" style="${paint(g)}">` +
@@ -160,6 +165,6 @@
       `<a class="f-btn f-btn--secondary" href="${esc(g.href)}/help">How to play</a></div>`;
   }
 
-  const api = { LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, note, tone, inkOn, ratio, paint, tile, shelf, tonight, facts, hero, details, esc };
+  const api = { ART, LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, note, tone, inkOn, ratio, paint, tile, shelf, tonight, facts, hero, details, esc };
   if (typeof window !== 'undefined') window.gnShelf = api;
 })();

@@ -82,7 +82,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .pgbody .grp{margin-top:var(--f-s2)}
 /* sheet: an opaque panel; its buttons use the sheet's light colours */
 .scrim2{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
-.su-sheet{--ink:#FFF7E6;--tint:#E6DFCC;--f-ink:#FFF7E6;--f-line:rgba(255,247,230,.6);--f-danger:#FFB0AA;--well:rgba(255,247,230,.1);--divider:color-mix(in oklab,#FFF7E6 16%,var(--sheet));--divider-strong:color-mix(in oklab,#FFF7E6 35%,var(--sheet));
+.su-sheet{--ink:#F0FCFA;--tint:#E6DFCC;--f-ink:#F0FCFA;--f-line:rgba(255,247,230,.6);--f-danger:#FFB0AA;--well:rgba(255,247,230,.1);--divider:color-mix(in oklab,#F0FCFA 16%,var(--sheet));--divider-strong:color-mix(in oklab,#F0FCFA 35%,var(--sheet));
   position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:var(--page-max);margin:0 auto;border-radius:var(--f-r-card) var(--f-r-card) 0 0;background:var(--sheet);color:var(--ink);padding:var(--f-s5) calc(var(--f-s4) + var(--inset-r)) max(var(--f-s4),env(safe-area-inset-bottom)) calc(var(--f-s4) + var(--inset-l));display:grid;gap:var(--f-s3);max-height:88dvh;overflow:auto;animation:sheetin 180ms var(--ease) both}
 .su-sheet h2{font-size:var(--f-fs-h2)}
 .su-sheet .vibe{color:var(--tint);font-size:var(--f-fs-small)}.su-sheet .meta{display:flex;flex-wrap:wrap;gap:var(--f-s3);font-size:var(--f-fs-small);color:var(--tint)}
@@ -117,7 +117,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .note2{margin:0;font-size:var(--f-fs-small);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.su-sheet{animation:none}}
 /* the small playing-card mark in presets (letters on an ivory card) */
-.pc{display:inline-grid;place-items:center;width:30px;height:42px;border-radius:var(--f-r-inset);background:#FFF7E6;color:#111114;font:600 var(--f-fs-small)/1 var(--f-ui-font);box-shadow:none}
+.pc{display:inline-grid;place-items:center;width:30px;height:42px;border-radius:var(--f-r-inset);background:#F0FCFA;color:#05292A;font:600 var(--f-fs-small)/1 var(--f-ui-font);box-shadow:none}
 .pc.r{color:#B42318}
 .pc i{font-style:normal;display:block}
 .pre .mix{align-items:center}

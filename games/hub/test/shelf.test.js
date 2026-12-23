@@ -1,3 +1,4 @@
+import fsForArt from 'node:fs';
 // The launcher page (owner, 2026-12-21: "more like a game hub"): one tile template for every game, shelves that scroll
 // sideways on a phone and lie flat on a laptop, one border and one ink for every cover, and a details sheet on a native dialog.
 import { test } from 'node:test';
@@ -9,14 +10,14 @@ const win = loadPage();
 
 test('every tile comes from one template: the same markup, colour arrives only as custom properties', () => {
   const html = visibleGames().map((g) => win.gnShelf.tile(g)).join('');
-  for (const part of ['class="item"', 'class="box"', 'class="cover"', 'class="mark"', 'class="name"', 'class="note"', 'class="off"']) assert.ok(html.includes(part), part);
+  for (const part of ['class="item"', 'class="box"', 'class="cover"', 'class="art"', 'class="name"', 'class="note"', 'class="off"']) assert.ok(html.includes(part), part);
   assert.equal((html.match(/<li class="item">/g) || []).length, visibleGames().length);
   for (const g of visibleGames()) assert.match(html, new RegExp(`data-id="${g.id}" style="--cl:#[0-9A-F]{6};--tl:#[0-9A-F]{6};--cd:#[0-9A-F]{6};--td:#[0-9A-F]{6}"`), g.name);
   assert.deepEqual(rulesFor(css, /\.g-|\.mafia|\.quest|\.gilded|\.brass|\.odd/).map((r) => r.sel), [], 'no per-game rules');
 });
-test('one border and no pills: every tile, the pick and the sheet cover have a 2px ink border in both themes (no per-game outline)', () => {
-  assert.match(rulesFor(css, /^\.box$/)[0].body, /border:2px solid var\(--f-ink\)/);
-  assert.match(rulesFor(css, /^\.pick$/)[0].body, /border:2px solid var\(--f-ink\)/);
+test('nothing boxed and no pills: tiles and the pick have no border in either theme (redesign, owner 2026-12-22)', () => {
+  assert.match(rulesFor(css, /^\.box$/)[0].body, /border:0/);
+  assert.doesNotMatch(rulesFor(css, /^\.pick$/)[0].body, /border/);
   assert.doesNotMatch(css, /border-color:var\(--c\)/, 'the old dark-mode outline swap is gone');
   assert.doesNotMatch(css, /\.chip/, 'no filled tag pills on the tiles');
   // the page picks one colour pair for the theme: light --cl/--tl, dark --cd/--td
@@ -75,4 +76,13 @@ test('Settings (owner, 2026-12-21): a page-level entry opens a sheet with Theme 
   assert.match(app, /Domain=\.hatethespurs\.com/);
   assert.match(css, /:root\[data-motion="reduce"\] \.sheet\[open\]\{animation:none\}/);
   assert.match(css, /:root\[data-motion="reduce"\] :is\(\.box,\.f-btn\)\{transition:none\}/);
+});
+
+test('every game on the page has its own picture, and it is in the offline cache', () => {
+  const fs = fsForArt, sw = fs.readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+  for (const g of [...visibleGames(), ...win.GAMES.filter((x) => x.visible && x.kind === 'helper')]) {
+    assert.ok(win.gnShelf.ART.includes(g.id), `${g.name}: add it to tools/art/objects.js and ART`);
+    assert.ok(fs.existsSync(new URL(`../public/art/${g.id}.webp`, import.meta.url)), g.id);
+    assert.ok(sw.includes(`/art/${g.id}.webp`), `${g.id} precached`);
+  }
 });

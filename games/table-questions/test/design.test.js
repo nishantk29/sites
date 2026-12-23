@@ -35,8 +35,8 @@ test(':root sets the five per-game variables, plus only the hub extras', () => {
   for (const k of Object.keys(light)) assert.ok(allowed.has(k), `unexpected ${k}`);
   assert.equal(light['--f-line'], light['--f-ink'], 'outline colour is the ink');
   assert.match(light['--f-display-font'], /^"Geist"/);
-  assert.equal(light['--f-bg'], '#F4EFE6');
-  assert.equal(dark['--f-bg'], '#171613');
+  assert.equal(light['--f-bg'], '#EFE9F9');
+  assert.equal(dark['--f-bg'], '#140B20');
 });
 
 test('Geist only: no other face named, controls inherit the font', () => {
@@ -82,7 +82,7 @@ test('no gradients, no blur, shadows are hard ink offsets', () => {
   for (const s of shadows) assert.match(s, /^(\d+px \d+px 0 var\(--f-ink\)|none)$/, s);
   // The 404 and help pages take their card shadow from the kit, which is the same hard ink offset.
   assert.match(read('public/family.css'), /--f-shadow:var\(--f-shadow-x\) var\(--f-shadow-x\) 0 var\(--f-ink\)/);
-  assert.match(css, /\.hero,\.qcard,\.saved-item\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:none\}/);
+  assert.match(css, /\.hero,\.qcard,\.saved-item\{border:0;border-radius:var\(--f-r-inset\);box-shadow:none\}/);
 });
 
 test('text contrast is at least 4.5:1 in light and dark; outlines 3:1', () => {
@@ -136,8 +136,8 @@ test('404 uses the standard shell: the game tokens, the top bar, the shared not-
 });
 
 test('theme-color and manifest use the paper colours', () => {
-  assert.match(read('public/index.html'), /theme-color" content="#F4EFE6"/);
-  assert.match(read('public/manifest.webmanifest'), /"background_color": "#F4EFE6"/);
+  assert.match(read('public/index.html'), /theme-color" content="#2E194D"/);
+  assert.match(read('public/manifest.webmanifest'), /"background_color": "#EFE9F9"/);
 });
 
 test('sw.js keeps the build-time placeholder (stamped on deploy) and names the Geist font', () => {

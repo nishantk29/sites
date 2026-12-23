@@ -1,5 +1,6 @@
 // Adwa's page: hands the shared player this battle's history, its art and its camera shots.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './painting.js';
 
@@ -16,4 +17,7 @@ const shots = [
 ];
 const whole = { x: 0, z: -4, dist: 240, yaw: 0, pitch: 1.05 };
 
-window.battle = mountPlayer({ battle, art, shots, whole, seed: 1896 });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole, seed: 1896 });
+window.battle = player;
+mountLessons({ player, battle, sides: ['ethiopia', 'italy'], again: 12 });

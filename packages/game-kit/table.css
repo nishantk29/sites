@@ -6,7 +6,7 @@
 .f-std .f-header,.f-std .f-footer--game,.f-std .f-home__hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5}
 .f-std .f-header{background:var(--f-band);border-bottom:0}
 .f-std .f-header-logo{outline:0}
-.f-std .f-nav-btn{border-radius:50%;background:color-mix(in srgb,#F1F9F5 14%,transparent)}
+.f-std .f-nav-btn{border-radius:var(--f-r-round);background:color-mix(in srgb,#F1F9F5 14%,transparent)}
 
 /* the end: one calm band in the deep shade, the sign-off in the game's heading face, two quiet links, and one fine rail of the accent */
 .f-std .f-footer--game{border-top:0;margin-top:var(--f-s7);background:var(--f-band)}
@@ -16,6 +16,12 @@
 .f-std .f-footer-made,.f-std .f-footer-credits{color:#F1F9F5}
 .f-std .f-footer--game a:focus-visible{outline-color:#F1F9F5}
 .f-std details{border:0;background:none}
+
+/* In play every action looks like something to press; the underlined words are for the front page. */
+.f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
+
+/* no outline round the room forms */
+.f-std .rm-card{border:0;box-shadow:none;background:none;padding-inline:0}
 
 /* one solid button, the rest are words */
 .f-std .f-btn{border:0;border-radius:var(--f-r-card);font-weight:var(--f-w-bold)}
@@ -28,8 +34,8 @@
 /* the front of a game: the top bar runs straight into its picture and name, on one deep field the width of the screen */
 .f-std .f-home{gap:var(--f-s6);padding-top:0}
 .f-std .f-home__hero{background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
-.f-std .f-home__emblem{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
-.f-std .f-home__emblem > *{display:none}
+.f-std .f-home__mascot{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
+.f-std .f-home__mascot > *{display:none}
 .f-std .f-home__tagline{font-weight:var(--f-w-regular);max-width:34ch}
 .f-std .f-home__facts{justify-content:center;gap:var(--f-s1) var(--f-s5)}
 .f-std .f-home__fact{border:0;background:none;padding:0;color:var(--f-ink);font-weight:var(--f-w-regular)}
@@ -47,11 +53,17 @@
   .f-std .f-home__hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:start;align-content:center;align-items:center;text-align:left;column-gap:var(--f-s7)}
   .f-std .f-home__hero{grid-template-rows:1fr auto auto auto 1fr}
   .f-std .f-home__facts{justify-content:flex-start}
-  .f-std .f-home__emblem{grid-column:1;grid-row:1 / -1;justify-self:center}
-  .f-std .f-home__hero > :not(.f-home__emblem){grid-column:2}
+  .f-std .f-home__mascot{grid-column:1;grid-row:1 / -1;justify-self:center}
+  .f-std .f-home__hero > :not(.f-home__mascot){grid-column:2}
   .f-std .f-home__hero > :nth-child(2){grid-row:2}
   .f-std .f-home__hero > :nth-child(3){grid-row:3}
   .f-std .f-home__hero > :nth-child(4){grid-row:4}
   .f-std .f-home__panel{width:min(100%,32rem)}
 }
 @media (prefers-reduced-motion:reduce){.f-std .f-btn--primary:hover{transform:none}}
+
+/* Code Breaker draws its own front hero; it gets the same band. */
+.f-std main.cb-main .hero{background:var(--f-band);color:#F1F9F5;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center;padding-top:0}
+.f-std main.cb-main:has(.hero){padding-top:0}
+.f-std main.cb-main .hero .hero-top{width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;background:url(/art/table.webp) center / contain no-repeat}
+.f-std main.cb-main .hero .hero-top > *{display:none}

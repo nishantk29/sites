@@ -5,34 +5,34 @@
   --f-accent:#9A5A2B;
   --f-on-accent:#FFFFFF;
   --f-display-font:"Geist",system-ui,sans-serif;
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
-  --f-line:#1B1A17;
-  --muted:#4D4A42;
-  --paper-2:#EAE4D7;
-  --wash:rgba(27,26,23,.08);
+  --f-bg:#F9EBE9;
+  --f-ink:#37110C;
+  --f-line:#37110C;
+  --muted:#593A36;
+  --paper-2:#ECDCDA;
+  --wash:rgba(55,17,12,.08);
   --f-danger:#B3261E;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
-    --f-bg:#171613;
-    --f-ink:#F1EBDF;
-    --f-line:#F1EBDF;
-    --muted:#B9B2A4;
-    --paper-2:#24221D;
-    --wash:rgba(241,235,223,.1);
+    --f-bg:#1F0F0C;
+    --f-ink:#F9F6F5;
+    --f-line:#F9F6F5;
+    --muted:#C9B3B0;
+    --paper-2:#331D1A;
+    --wash:rgba(249,246,245,.1);
     --f-danger:#F26B66;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-    --f-bg:#171613;
-    --f-ink:#F1EBDF;
-    --f-line:#F1EBDF;
-    --muted:#B9B2A4;
-    --paper-2:#24221D;
-    --wash:rgba(241,235,223,.1);
+    --f-bg:#1F0F0C;
+    --f-ink:#F9F6F5;
+    --f-line:#F9F6F5;
+    --muted:#C9B3B0;
+    --paper-2:#331D1A;
+    --wash:rgba(249,246,245,.1);
     --f-danger:#F26B66;
     color-scheme:dark;
   }
@@ -50,7 +50,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
 .f-btn--danger{border-color:var(--f-danger);color:var(--f-danger)}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-.f-btn[disabled],.f-btn[aria-disabled="true"]{border:3px solid var(--f-ink);color:var(--f-ink)}
+.f-btn[disabled],.f-btn[aria-disabled="true"]{border:2px solid transparent;color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 /* a pressed choice takes the primary look, so a selected face reads without a fourth button style */
 .f-btn[aria-pressed="true"].face{background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent)}
 
@@ -81,25 +81,24 @@ button,input,select,textarea,summary{font-family:inherit}
 .host-toggle{width:100%}
 
 .field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700}
-.field input{font:inherit;font-weight:500;font-size:var(--f-fs-md);color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);min-height:var(--f-btn-h);padding:0 var(--f-s4);width:100%;-webkit-appearance:none;appearance:none}
+.field input{font:inherit;font-weight:500;font-size:var(--f-fs-md);color:var(--f-ink);background:var(--f-bg);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);min-height:var(--f-btn-h);padding:0 var(--f-s4);width:100%;-webkit-appearance:none;appearance:none}
 .add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:end}
 .grow{min-width:0}
 
 .seats,.cups{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:2px solid var(--f-ink)}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .seat.pair{grid-template-columns:minmax(0,1fr) auto}
 .seat-name{min-width:0;overflow-wrap:anywhere}
 .seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs);font-weight:600}
 .mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
 
 .counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;padding:0}
-.counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
+.counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
 .counts .now{background:var(--paper-2);font-weight:900}
 
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */
 .dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
-.die{width:52px;height:52px;border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:3px solid var(--f-ink);box-shadow:none}
+.die{background:color-mix(in srgb,var(--f-ink) 12%,transparent);width:52px;height:52px;border-radius:var(--f-r-inset);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:0;box-shadow:none}
 .pips{display:grid;grid-template-columns:repeat(3,1fr);padding:var(--f-s1);height:100%}
 .pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
 .pips i.on{background:var(--f-ink)}
@@ -111,7 +110,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .cup-page .die{width:72px;height:72px}
 .cup-page .pips{padding:var(--f-s2)}
 .cup-page .pips i{width:10px;height:10px}
-.cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:2px solid var(--f-ink);font-weight:700}
+.cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);font-weight:700}
 .out{color:var(--muted);font-weight:600}
 
 .bidder{display:grid;gap:var(--f-s3)}
@@ -122,7 +121,7 @@ button,input,select,textarea,summary{font-family:inherit}
 
 .qr-wrap{display:grid;justify-items:center;gap:var(--f-s3)}
 /* the code stays black on white so scanners read it; the ink outline and shadow match the other surfaces */
-.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.qr{width:min(100%,220px);height:auto;padding:var(--f-s2);background:#fff;border:0;border-radius:var(--f-r-inset);box-shadow:none}
 .qr-wrap .f-btn{width:min(100%,20rem)}
 
 /* the menu is a kit .f-box on the second paper */
@@ -154,7 +153,7 @@ button,input,select,textarea,summary{font-family:inherit}
 
 /* Pip, the home-screen mascot (js/mascot.js). It stands on the gold hero in both schemes, so its colours are fixed:
    a paper die, ink outline and pips. */
-.bd-face{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4}
+.bd-face{fill:#F9EBE9;stroke:#1B1A17;stroke-width:4}
 .bd-pip,.bd-leg{fill:#1B1A17}
 
 /* a palifico round: the line under the bid, in the hero */
@@ -163,3 +162,6 @@ button,input,select,textarea,summary{font-family:inherit}
 /* Call liar and Call exact sit side by side, so the dock stays short on a phone */
 .calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .dock .calls .f-btn{width:100%}
+
+/* The table look: Bluff Dice wears an oxblood red at the top and the foot (table.css). */
+body.f-std{--f-band:#4B221B}

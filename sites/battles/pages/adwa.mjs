@@ -14,11 +14,11 @@ page({
   title: 'Adwa, 1896 - Battles',
   description: 'Watch Menelik’s army defeat an Italian invasion at Adwa, as a moving Ethiopian painting you can play, pause and turn.',
   script: '/js/adwa/main.js',
-  css: '/css/adwa.css',
+  css: ['/css/theatre.css', '/css/adwa.css'],
   preload: '/fonts/abyssinica-sil-latin-400-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Adwa <span lang="am">ዓድዋ</span></h1><p>1 March 1896, northern Ethiopia. Emperor Menelik II and Empress Taytu against the Italian army of General Baratieri.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>Adwa <span lang="am">ዓድዋ</span></h1><p>1 March 1896, northern Ethiopia. The strategy: catch them divided.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A painted cloth of the hills east of Adwa seen from above, in the manner of Ethiopian painting. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -27,7 +27,16 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 8</p>
   <h2 id="title">A night march</h2>
-  <p id="text">General Baratieri moves his army forward by moonlight to a line of passes east of Adwa.</p>
+  <dl class="lesson">
+    <div><dt>Menelik wants</dt><dd id="ethiopia">Fight before the food runs out.</dd></div><div><dt>Baratieri wants</dt><dd id="italy">Take the passes before dawn, and strike first.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">Neither army could wait. The Italians went forward at night over ground they knew only from a sketch map.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: beat an army one piece at a time, before the pieces can help each other.</p>
+    <p class="lesson__where">The same idea as <a href="/austerlitz/">Austerlitz</a>, 1805: Napoleon took the heights between the two halves of the Allied army.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the brigades come apart again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">General Baratieri moves his army forward by moonlight to a line of passes east of Adwa.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -46,6 +55,7 @@ page({
 </div>
 </div>
 <div class="prose">
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">100</span> soldiers, and one painted gun for a battery of about five. A figure lying on the cloth has been killed. North is at the top. Adwa and the Ethiopian camps are on the left, and the Italian army comes in from the right.</p>
 <ul class="key">
@@ -66,6 +76,11 @@ page({
   </tbody>
 </table></div>
 <p>Baratieri’s army was about half Italian and half Eritrean. Menelik’s came from every part of the empire, each lord bringing his own men.</p>
+</aside>
+<div class="prose__main">
+<h2>The strategy: catch them divided</h2>
+<p>Baratieri marched in four brigades, each a few kilometres from the next, over hills where nobody could see across. The sketch map was wrong. One brigade went much further than ordered and another took the wrong valley, and the gaps between them decided the day.</p>
+<p>Menelik had many more men and held some back as a reserve. He sent them against one brigade at a time, with enough on the spot to win before any help could arrive. No Italian brigade fought beside another.</p>
 <h2>Who was there</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Name</th><th scope="col">In Amharic</th><th scope="col">Part</th></tr></thead>
@@ -115,6 +130,7 @@ page({
   <li><a href="${SOHIER}">Estelle Sohier, “The Battle of Adwa (1896)”</a>, and <a href="https://smarthistory.org/battle-of-adwa">Smarthistory, Battle of Adwa</a>, on the paintings and their rules.</li>
   <li><a href="https://www.habeshahistory.com/encyclopedia/elyas-haylu-p0303-a-y3834-v2">Encyclopaedia Aethiopica, “Elyas Haylu”</a>, on the first painters of the battle.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });

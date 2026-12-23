@@ -66,9 +66,9 @@ test('404 copy and shell: plain sentence-case title in the kit error template (d
   assert.match(h, /There’s nothing at this address\. It may have moved\./);
   assert.match(h, /<body class="f-std">\n<a class="f-skip" href="#main">/);
   // The kit's top bar and footer, as marker blocks (sync-kit fills them; the bytes are the kit's own).
-  assert.match(h, /<!-- gk-header \{"name":"Quest Night"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-help" href="\/help"[\s\S]*<!-- \/gk-header -->/);
+  assert.match(h, /<!-- gk-header \{"name":"Quest Night","menu":true\} --><header class="f-header f-header--game">[\s\S]*class="f-nav-btn"[\s\S]*<!-- \/gk-header -->/);
   assert.match(h, /<!-- gk-notfound \{"name":"Quest Night"\} -->/);
-  assert.match(h, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">[\s\S]*<!-- \/gk-footer -->/);
+  assert.match(h, /<!-- gk-footer \{"sites":true\} --><footer class="f-footer f-footer--game">[\s\S]*<!-- \/gk-footer -->/);
   assert.doesNotMatch(h, /f-header--std|f-box f-card/);
   assert.ok(h.indexOf('href="/family.css"') > -1 && h.indexOf('href="/family.css"') < h.indexOf('href="/styles.css"'), 'the kit loads first');
 });

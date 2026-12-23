@@ -1,24 +1,30 @@
-/* Agincourt: Grenze Gotisch, a modern face between gothic book hand and roman, for the battle's name and headings. */
+/* Agincourt: Grenze Gotisch, a modern face between gothic book hand and roman, for the battle's name and headings. The reading
+   section is a deep forest green in the light theme and near black in the dark one. */
 @font-face { font-family: "Grenze Gotisch"; src: url(/fonts/grenze-gotisch-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-:root { --battle-font: "Grenze Gotisch", serif; }
-.battle h1 { font-size: 44px; }
-.battle .chapter h2, .battle .prose h2 { font-size: 28px; line-height: 1.15; }
-.theatre .title h1 { letter-spacing: 0; }
-.stage { background: #17110f; }
-/* Name tags look like slips of vellum with a painted edge. */
-.tag { background: #efe5cb; color: #2b1a14; border-left-color: #b8301f; }
-.tag--france { border-left-color: #2447a0; }
+:root:root { --battle-font: "Grenze Gotisch", serif; }
+:root:root { --deep: #17110f; --gold: #e8c872;
+  --bg: #2f4a3c; --surface: #27402f; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #6f9680; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #b8301f; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #0f1411; --surface: #18201b; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #3a2432; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #0f1411; --surface: #18201b; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #3a2432; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
+.battle h1, .chapter h2, .prose h2 { font-weight: 700; }
+.theatre .lesson dt { color: #ffa08a; }
+.theatre .lesson div:first-child dt { color: #f2d98a; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
+.tag { border-bottom-color: #ff7a60; }
+.tag--france { border-bottom-color: #8fb0ff; }
 .k--england { background: #f0e7d3; border: 4px solid #c4341f; }
 .k--france { background: #2447a0; }
 .k--fallen { background: #e6d8b8; }
 .readings { border: 0; margin: 0 0 var(--s5); padding: 0; min-width: 0; display: grid; gap: var(--s2); }
 .readings legend { font-weight: 600; padding: 0; margin-bottom: var(--s2); }
-.readings label { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding: var(--s2) var(--s3); border: 2px solid var(--rule); cursor: pointer; }
-.readings label:has(:checked) { border-color: var(--ink); }
-.readings label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-.readings input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+.readings label { display: flex; align-items: center; gap: var(--s3); min-height: 52px; padding: var(--s2) 0; cursor: pointer; }
+.readings label:has(:checked) { color: var(--link); font-weight: 600; }
+.readings label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+.readings input { width: 24px; height: 24px; flex: none; accent-color: var(--link); }
 .readings b, .readings span span { display: block; }
 .readings span span { color: var(--ink-3); }
-@media (min-width: 900px) and (min-height: 560px) { .theatre .chapter { background: #efe5cb; color: #2b1a14; border-top-color: #2447a0; } }
 /* The table of the dead holds sentences, so its cells wrap. */
 .battle td { white-space: normal; }

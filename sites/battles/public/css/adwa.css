@@ -1,13 +1,22 @@
 /* Adwa: Abyssinica SIL, drawn from the hand of Ethiopian manuscript scribes, for the battle's name, its headings
-   and every word in Amharic. It has one weight, so headings are not made bold. */
+   and every word in Amharic. It has one weight, so headings are not made bold. The reading section is deep green in the
+   light theme and near black green in the dark one. */
 @font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2010-2027; }
 @font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-ethiopic-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
-:root { --battle-font: 'Abyssinica SIL', Literata, serif; }
+:root:root { --battle-font: 'Abyssinica SIL', Literata, serif; }
+:root:root { --deep: #16110c; --gold: #f2c14e;
+  --bg: #1d5a38; --surface: #174a2e; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5a9a72; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #b8291f; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #0c1810; --surface: #142318; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #2b4a36; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #0c1810; --surface: #142318; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #2b4a36; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .battle h2 { font-weight: 400; word-spacing: -0.14em; }
 .battle h1 span, .am { font-family: 'Abyssinica SIL', serif; }
 .battle h1 span { margin-left: var(--s3); font-size: 28px; letter-spacing: 0; }
-.stage { background: #1c1713; }
-.tag { border-left-color: #2f7a45; }
-.tag--italy { border-left-color: #27508f; }
+.theatre .lesson dt { color: #b4cdff; }
+.theatre .lesson div:first-child dt { color: #b8e6a0; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
+.tag { border-bottom-color: #8fd68f; }
+.tag--italy { border-bottom-color: #8fb0ff; }
 .k--shamma { background: #f4ecd8; } .k--khaki { background: #cdb98a; } .k--tarbush { background: #b8291f; }
-@media (min-width: 900px) and (min-height: 560px) { .theatre .chapter { border-top-color: #2f7a45; } }

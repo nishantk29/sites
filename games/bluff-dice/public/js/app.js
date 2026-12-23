@@ -298,7 +298,7 @@ function render(focus) {
   const key = focusKey(document.activeElement);
   const before = shownPage;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta && !document.documentElement.dataset.theme) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#171613' : '#F4EFE6';
+  if (meta && !document.documentElement.dataset.theme) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#1F0F0C' : '#F9EBE9';
   if (!cupOnly && online.showing && view.screen !== 'how') {
     online.draw(root);
     shownPage = 'online';
