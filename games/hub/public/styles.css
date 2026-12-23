@@ -157,9 +157,10 @@ button:disabled{opacity:.5;cursor:default}
 :root[data-motion="reduce"] :is(.box,.f-btn):is(:hover,:active){transform:none}
 
 /* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
-.box{--f-ix-rest:5px 5px 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
-@media (hover:hover){.box:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
-.box:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) var(--f-ink);transition-duration:var(--f-press)}
+.box{--tile-lift:0 10px 22px -8px rgb(0 0 0 / .32);--tile-press:0 3px 8px -4px rgb(0 0 0 / .3);transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
+/* Tiles lift gently with a soft shadow, the same for every tile; the kit's hard offset edge is for buttons, not the grid. */
+@media (hover:hover){.box:hover{transform:translateY(-3px);box-shadow:var(--tile-lift)}}
+.box:active{transform:scale(var(--f-press-scale));box-shadow:var(--tile-press);transition-duration:var(--f-press)}
 @media (prefers-reduced-motion:reduce){.box{transition:none}.box:active{transform:none}}
 
 .noscript{margin:var(--f-s4) 0 0;color:var(--muted);font-size:var(--f-fs-sm)}
