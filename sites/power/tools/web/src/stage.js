@@ -79,7 +79,7 @@ function start(m) {
   const small = window.matchMedia('(max-width: 759px)').matches;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: !!plate, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
-  let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+  let ratio = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(ratio);
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -102,7 +102,7 @@ function start(m) {
   key.position.set(...(lit0.at || [-17, 31, 23]));
   key.target.position.set(...(lit0.to || [-2.5, 0, 0]));
   key.castShadow = true;
-  key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.near = 8; key.shadow.camera.far = lit0.far || 95;
   key.shadow.bias = -0.0003; key.shadow.normalBias = 0.035;
   const rim = new DirectionalLight(0x8db4ff, 2.2);
@@ -189,7 +189,7 @@ function start(m) {
   if (plume) scene.add(plume.mesh);
 
   // the picture is drawn into a smoothed buffer, then given its glow, its tone, and a soft vignette with a little grain
-  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: small ? 2 : 4 }));
+  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }));
   composer.setPixelRatio(ratio);
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new OutputPass());
@@ -232,7 +232,7 @@ function start(m) {
     // no sky, floor or dots: only the shadow the machine casts on the colour
     sky.mesh.visible = dotGrid.visible = false;
     if (!floor.material.isShadowMaterial) floor.material = new ShadowMaterial();
-    floor.material.opacity = dark ? 0.5 : 0.16;
+    floor.material.opacity = dark ? 0.55 : 0.28;
     scene.environment = dark ? rooms.dark : rooms.light;
     scene.environmentIntensity = dark ? 0.85 : 0.9;
     hemi.intensity = dark ? 0.32 : 1.25;
