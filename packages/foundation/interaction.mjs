@@ -5,8 +5,8 @@
 // Three tiers, so an element never has to guess:
 //   raised  stands alone: buttons, chips, tappable cards and tiles, option pickers, switches, icon buttons.
 //           rest: NO shadow, ever (boxes and cards are flat; the 3px ink border is the box). The offset shadow is the hover/press state only.
-//           hover (hover:hover only): lift up-left 2px and a 6px hard shadow in the element's own ink.
-//           press: sink and scale .97; a tappable card/tile shows its 5px shadow, a control (button, chip, icon) shows none. Focus: one 3px ring.
+//           hover (hover:hover only): lift 2px straight up on one soft shadow in the element's own ink (40%). Nothing slides sideways.
+//           press: sink and scale .97; a tappable card/tile shows a small soft shadow, a control (button, chip, icon) shows none. Focus: one 3px ring.
 //   display-only boxes (cards, heroes, sheets, modals, code/score/result/QR boxes) have no shadow and no animation in any state.
 //   quiet   sits inside a shared outline or on the bar, so it cannot lift: list rows, menu items, tabs, segmented options,
 //           stepper halves, icon links. hover: an 8% ink wash; press: 14%. Never moves.
@@ -43,8 +43,8 @@ export function interactionCss(p) {
   const live = ':not(:disabled):not([aria-disabled="true"])';
   const dead = ':is(:disabled,[aria-disabled="true"])';
   const raised = is(L.raised), quiet = is(L.quiet), field = is(L.field);
-  return `/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
-${is(L.rest)}{--${p}ix-rest:5px 5px 0}
+  return `/* interaction states (docs/design-standard.md): raised = lift and soft shadow, quiet = ink wash, field = ring only */
+${is(L.rest)}{--${p}ix-rest:0 2px 6px -2px}
 ${is(L.flat)}{--${p}ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 ${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
@@ -52,8 +52,8 @@ ${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
 :is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 ${raised}{cursor:pointer;transition:transform ${t('hover-ms')} ${t('ease')}}
 .${p}tap{text-decoration:none;color:inherit}
-@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} ${L.ink}}}
-${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) ${L.ink};transition-duration:${L.pressMs}}
+@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} rgb(0 0 0 / .36)}}
+${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) rgb(0 0 0 / .36);transition-duration:${L.pressMs}}
 ${quiet}{cursor:pointer}
 @media (hover:hover){${quiet}${live}:not(:has(input:checked)):hover{background-color:color-mix(in srgb,${L.ink} ${t('wash-hover')},transparent)}}
 ${quiet}${live}:not(:has(input:checked)):active{background-color:color-mix(in srgb,${L.ink} ${t('wash-press')},transparent)}

@@ -19,8 +19,8 @@ test('app.js starts no Web Animation and runs no timers for motion (the page is 
 });
 test('the box motion is a short lift on hover and a press, both behind reduced motion', () => {
   const s = stripCss(rd('public/styles.css'));
-  assert.match(s, /\.box\{--f-ix-rest:5px 5px 0;transition:transform var\(--f-ix-hover-ms\) var\(--f-ix-ease\)\}/);
-  assert.match(s, /@media \(hover:hover\)\{\.box:hover\{transform:var\(--f-ix-hover-move\);box-shadow:var\(--f-ix-hover-offset\) var\(--f-ink\)\}\}/);
+  assert.match(s, /\.box\{--tile-lift:0 10px 22px -8px rgb\(0 0 0 \/ \.32\);--tile-press:0 3px 8px -4px rgb\(0 0 0 \/ \.3\);transition:transform var\(--f-ix-hover-ms\) var\(--f-ix-ease\)\}/);
+  assert.match(s, /@media \(hover:hover\)\{\.box:hover\{transform:translateY\(-3px\);box-shadow:var\(--tile-lift\)\}\}/);
   assert.match(s, /@media \(prefers-reduced-motion:reduce\)\{\.box\{transition:none\}/);
 });
 test('reduced motion: styles.css carries a prefers-reduced-motion block; family turns button motion off', () => {
