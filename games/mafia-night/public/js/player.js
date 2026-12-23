@@ -33,7 +33,7 @@ export function playerScreen(v) {
   const dead = !me.alive && v.phase !== 'lobby';
   const handHtml = `<section class="hand${dead ? ' is-ghost' : ''}" aria-label="Your role">${hand}</section>`;
   const gy = !me.alive && S.graveyard ? graveyardPanel(me.id) : '';
-  const now = dead ? '' : nowLine(v);
+  const now = dead ? '' : v.ballot ? ballot(v) : nowLine(v);
   // The dead see the Graveyard first; the living get exactly the old layout with no graveyard markup at all.
   const top = dead && v.phase !== 'over' ? `<div class="gy-hero"><h1 class="gy-hero-title">You’re in the Graveyard</h1><p class="muted">You’re out of the game. You can still watch and talk with the other dead.</p></div>${gy}${handHtml}` : `${handHtml}${gy}`;
   return `${appbar(esc(me.name), `${phaseBadge(picon, plabel, v.phase === 'night' ? v.night : v.phase === 'day' ? v.day : '')}${toolsButton()}${v.phase === 'lobby' ? '' : rolesChip(rolesModel(v))}`)}
@@ -53,6 +53,24 @@ const NOW = {
 function nowLine(v) {
   const [head, line] = NOW[v.phase] || [];
   return head ? `<div class="now now-${v.phase}" role="status"><h1 class="now-head">${head}</h1><p class="now-line">${line}</p></div>` : '';
+}
+
+// The day vote, on this phone. Picks stay hidden until everyone is in, so nobody follows the crowd.
+function ballot(v) {
+  const b = v.ballot; const name = (id) => (id === 'none' ? 'No one' : v.players.find((p) => p.id === id)?.name || '');
+  if (b.shown) return `<div class="now"><h1 class="now-head">The votes</h1>${tally(b, name)}<p class="now-line">The Host says who is out.</p></div>`;
+  const choice = (id) => `<button type="button" class="f-btn f-btn--secondary" data-a="voteFor" data-id="${id}" aria-pressed="${b.mine === id}">${esc(name(id))}</button>`;
+  const count = `<p class="now-line" role="status">${b.cast} of ${b.total} have voted.${b.canVote ? ' You can change yours until everyone is in.' : ''}</p>`;
+  const picks = b.canVote ? `<div class="now-picks" role="group" aria-label="Who do you want out?">${v.players.filter((p) => p.alive && p.id !== v.me.id).map((p) => choice(p.id)).join('')}${choice('none')}</div>` : '';
+  return `<div class="now"><h1 class="now-head">${b.canVote ? 'Who do you want out?' : 'The table is voting'}</h1>${picks}${count}</div>`;
+}
+
+export function tally(b, name) {
+  const by = new Map();
+  for (const [from, to] of Object.entries(b.picks || {})) by.set(to, [...(by.get(to) || []), from]);
+  const rows = [...by].sort((x, y) => y[1].length - x[1].length)
+    .map(([to, from]) => `<li><b>${esc(name(to))}</b> <span class="now-count">${from.length}</span> <span class="muted">${from.map((id) => esc(name(id))).join(', ')}</span></li>`).join('');
+  return rows ? `<ol class="now-tally">${rows}</ol>` : '<p class="now-line">Nobody has voted.</p>';
 }
 
 function playing(v) {
