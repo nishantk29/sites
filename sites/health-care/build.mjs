@@ -1,0 +1,54 @@
+// Writes the static pages from pages/*.mjs with one shared head. Run `node build.mjs`, then `npm run sync-ds` at the
+// root (it fills the shared header and footer).
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import home from './pages/home.mjs';
+import training from './pages/training.mjs';
+import fields from './pages/fields.mjs';
+import words from './pages/words.mjs';
+import help from './pages/help.mjs';
+
+const theme = readFileSync(new URL('../battles/public/help/index.html', import.meta.url), 'utf8')
+  .match(/<!-- nk-theme \{\} -->[\s\S]*?<!-- \/nk-theme -->/)[0];
+
+const SECTIONS = [['/', 'System'], ['/training/', 'Training'], ['/fields/', 'Fields'], ['/words/', 'Words']];
+
+const nav = (current) => `<nav class="hc-sections" aria-label="Pages"><ul>${SECTIONS
+  .map(([href, name]) => `<li><a href="${href}"${href === current ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>`;
+
+function page({ file, path, title, description, main, script }) {
+  const header = { name: 'Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
+  if (path === '/help/') header.current = '/help/';
+  const out = new URL(`public/${file}`, import.meta.url);
+  mkdirSync(new URL('.', out), { recursive: true });
+  writeFileSync(out, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+${theme}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c1a5a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nk-header ${JSON.stringify(header)} --><!-- /nk-header -->
+${path && path !== '/help/' ? nav(path) : ''}
+${main}
+${script ? `<script type="module" src="${script}"></script>\n` : ''}<!-- nk-footer {"credits":"health-care"} --><!-- /nk-footer -->
+</body>
+</html>
+`);
+}
+
+for (const p of [home, training, fields, words, help]) page(p);
+page({ file: '404.html', title: 'Page not found - Health Care', description: 'This page is not here.', main: '<main id="main" class="nk-textpage"><h1>Page not found</h1><p>There is nothing at this address. <a href="/">See how the system works</a>.</p></main>' });

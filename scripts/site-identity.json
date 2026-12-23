@@ -1,6 +1,12 @@
 {
   "about": "Sites that keep their own identity instead of the family look (owner direction: sites do not share one design language; fonts and animations match the site). A site listed here may load its own typefaces (\"fonts\"), and may move the light/dark choice from the header button to a settings page (\"themeOn\", the path of that page; the header is rendered with \"theme\": false). A site with \"chrome\": \"own\" (owner ask 2026-12-22) draws its own top bar and footer: they stay <header class=\"nk-top\"> and <footer class=\"nk-foot\">, and keep the theme button (or a link to the themeOn page), the help link, the Credits link and the Made by hatethespurs link. Everything else still applies: the type scale, 52px controls, contrast, reduced motion. Add a site only on an owner ask.",
   "sites": {
+    "sites/health-care": {
+      "fonts": [
+        "Bricolage Grotesque",
+        "Source Sans 3"
+      ]
+    },
     "sites/power": {
       "fonts": [
         "Archivo",
