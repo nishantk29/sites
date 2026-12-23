@@ -1407,6 +1407,15 @@
     },
     {
       "id": "R-158",
+      "rule": "Word ladder: a step is two taps on the game's own letters (no phone keyboard); Hint points at the letter, then takes the step, and every press is counted",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/word-ladder/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-159",
       "rule": "A tile drafting and pattern building game for several players on several screens, phones and TV included, as an original (no published game's name, boards, rules or scoring)",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1415,7 +1424,7 @@
       "note": ""
     },
     {
-      "id": "R-159",
+      "id": "R-160",
       "rule": "All games should match the overarching aesthetic of the owner's other games",
       "source": "owner ask 2026-12-23",
       "scope": "all",
