@@ -38,4 +38,4 @@ jobs:
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || true
       - name: Hunt the hang
-        run: VARIANT=${{ matrix.variant }} N=250 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs
+        run: VARIANT=${{ matrix.variant }} N=300 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs

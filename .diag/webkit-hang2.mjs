@@ -1,8 +1,7 @@
 // TEMPORARY: hub's page sequence in WebKit, many times, against a served copy of the page (no request interception), one variant per job.
 import fs from 'node:fs'; import net from 'node:net'; import path from 'node:path'; import { spawn, execSync } from 'node:child_process'; import { createRequire } from 'node:module';
 const ROOT = process.cwd(); const pw = createRequire(process.env.PW_DIR + '/')('playwright');
-const variant = process.env.VARIANT || 'base'; const N = +(process.env.N || 400); const src = 'games/hub'; const dst = 'games/_hubx';
-execSync(`rm -rf ${dst} && mkdir ${dst} && cp -r ${src}/public ${src}/src ${src}/wrangler.jsonc ${dst}/ && cp ${src}/package.json ${dst}/ 2>/dev/null || true`, { cwd: ROOT });
+const variant = process.env.VARIANT || 'base'; const N = +(process.env.N || 400); const src = 'games/hub'; const dst = 'games/hub';
 const idx = path.join(ROOT, dst, 'public/index.html'); let html = fs.readFileSync(idx, 'utf8');
 const fixes = {
   base: (h) => h,
