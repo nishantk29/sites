@@ -2,16 +2,16 @@
 // The deck is 100 cards: 20 money, 30 plots (in 10 colour sets), 8 wilds, 10 toll cards, 32 action and building cards.
 
 export const COLOURS = {
-  brick: { name: 'Brick', size: 2 },
-  sky: { name: 'Sky', size: 3 },
-  moss: { name: 'Moss', size: 3 },
-  plum: { name: 'Plum', size: 3 },
-  sand: { name: 'Sand', size: 4 },
-  ink: { name: 'Ink', size: 2 },
-  rose: { name: 'Rose', size: 3 },
-  teal: { name: 'Teal', size: 3 },
-  ember: { name: 'Ember', size: 3 },
-  frost: { name: 'Frost', size: 4 },
+  brick: { name: 'Kiln', size: 2 },
+  sky: { name: 'Skyline', size: 3 },
+  moss: { name: 'Orchard', size: 3 },
+  plum: { name: 'Theatre', size: 3 },
+  sand: { name: 'Bazaar', size: 4 },
+  ink: { name: 'Exchange', size: 2 },
+  rose: { name: 'Terrace', size: 3 },
+  teal: { name: 'Harbour', size: 3 },
+  ember: { name: 'Foundry', size: 3 },
+  frost: { name: 'Atrium', size: 4 },
 };
 export const ALL_COLOURS = Object.keys(COLOURS);
 
@@ -33,15 +33,15 @@ export const MAX_TURNS = 300;
 
 export const ACTION_NAMES = {
   pocket: 'Pocket Two',
-  switch: 'Switchboard',
+  switch: 'Swap',
   takeover: 'Takeover',
-  pickpocket: 'Pickpocket',
+  pickpocket: 'Swipe',
   party: 'Block Party',
   gift: 'Gift Round',
   veto: 'Veto',
   twice: 'Twice Over',
   shed: 'Garden Shed',
-  tower: 'Lookout Tower',
+  tower: 'Lookout',
 };
 
 // Action text shown on the card and in help. Short, our own wording.

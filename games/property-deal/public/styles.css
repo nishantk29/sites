@@ -22,7 +22,7 @@
 }
 
 /* Game tokens. Text on the disabled state keeps 4.5:1 against the background in both schemes. */
-.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:104px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
+.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:78px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
 }
@@ -32,6 +32,8 @@
 .pd-eyebrow{font-size:15px;font-weight:700;margin:0}
 .pd-error{font-size:17px;font-weight:700;margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card)}
 .pd-modes,.pd-options{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.pd-setup > .pd-modes[aria-label]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pd-setup > .pd-modes[aria-label] .pd-btn{padding:0 var(--f-s2)}
 .pd-names{display:grid;gap:var(--f-s3)}
 .pd-field{display:grid;gap:var(--f-s1);font-size:15px}
 .pd-input,.pd-select{font:inherit;font-size:17px;min-height:52px;height:52px;padding:0 var(--f-s3);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:var(--f-bg);color:var(--f-ink);box-sizing:border-box;width:100%}
@@ -47,78 +49,85 @@
 .pd-btn:not(:disabled):active{transform:translate(1px,1px)}
 .pd-counter{margin:0;font-size:17px;font-weight:700}
 
+.screen.pd-curtain,.screen.pd-result{max-width:40rem}
 .pd-curtain{justify-content:center;align-items:flex-start;min-height:70svh}
-.pd-pass{margin:0}
 
-/* Card faces. A colour is shown by its letter and pattern as well as its colour. */
-.pd-fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pd-w),1fr));gap:var(--f-s5) var(--f-s3);padding:var(--f-s3) 0 var(--f-s2)}
-.pd-face{position:relative;min-width:0;min-height:calc(var(--pd-w) * 1.45);display:flex;flex-direction:column;align-items:stretch;gap:var(--f-s1);padding:0 0 var(--f-s2);margin:0;background:var(--pd-paper);color:var(--f-ink);border:2px solid transparent;border-radius:var(--f-r-card);text-align:left;font:inherit;font-size:15px;line-height:1.2;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
-.pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-14px);outline:3px solid var(--f-ink);outline-offset:2px}
-.pd-face:not(:disabled):hover{box-shadow:none}
-.pd-face__kind{padding:0 var(--f-s2);font-size:15px;font-weight:700}
-.pd-face__name{padding:0 var(--f-s2);font-weight:700;overflow-wrap:break-word;hyphens:auto}
-.pd-face__amount{padding:0 var(--f-s2);font-size:15px}
-.pd-face__note{padding:0 var(--f-s2);font-size:15px;color:var(--pd-muted)}
-.pd-band{display:flex;justify-content:center;align-items:center;gap:var(--f-s1);min-height:34px;padding:0 var(--f-s2);background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);color:var(--fg);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
-.pd-letter{font-family:var(--f-display-font);font-weight:900;font-size:20px;line-height:1}
-.pd-kind{font-size:15px;font-weight:700}
-.pd-pat-stripes{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.22) 0 4px,transparent 4px 9px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
-.pd-pat-dots{background-image:radial-gradient(rgba(0,0,0,.28) 1.6px,transparent 1.8px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%);background-size:8px 8px,auto}
-.pd-pat-grid{background-image:linear-gradient(rgba(0,0,0,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.2) 1px,transparent 1px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%);background-size:7px 7px,7px 7px,auto}
+/* Card faces: the picture on a full field of the card's colour, then its name. A set is told by its building as well as
+   its colour. */
+.pd-fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pd-w),1fr));gap:var(--f-s3) var(--f-s2);padding:var(--f-s2) 0 var(--f-s1)}
+.pd-face{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 var(--f-s1);margin:0;background:var(--pd-paper);color:var(--f-ink);border:0;border-radius:var(--f-r-card);text-align:left;font:inherit;font-size:15px;line-height:1.15;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
+.pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-8px);outline:3px solid var(--f-ink);outline-offset:2px}
+.pd-face{scroll-margin:var(--f-s2) 0 calc(var(--f-s8) * 4)}
+.pd-face--idle .pd-pic{filter:saturate(.35) brightness(.8)}
+.pd-pic{--pd-hole:var(--a);display:flex;justify-content:center;align-items:center;gap:var(--f-s1);height:56px;margin-bottom:var(--f-s1);padding:0 var(--f-s1);background:linear-gradient(105deg,var(--a) 50%,var(--b) 50%);color:#fff}
+.pd-pic .pd-art{width:44px;height:36px;min-width:0;flex:0 1 auto}
+.pd-pic .pd-art + .pd-art{--pd-hole:var(--b)}
+.pd-sum{font-family:var(--f-display-font);font-weight:900;font-size:28px;line-height:1}
+.pd-face__name{padding:0 var(--f-s1);font-weight:800;overflow-wrap:anywhere}
+.pd-face__line{padding:0 var(--f-s1);color:var(--pd-muted);overflow-wrap:anywhere}
+.pd-face__new{position:absolute;top:0;left:0;padding:0 var(--f-s1);background:var(--f-accent);color:var(--f-on-accent);font-weight:800;border-bottom-right-radius:var(--f-r-card)}
 
-/* Table layout. Phone: stacked. Wider: opponents across the top, the table centre, the prompt docked beside it, the hand below. */
-.pd-table{display:flex;flex-direction:column;gap:var(--f-s4)}
-.pd-opps{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.pd-opp{border:0;border-radius:var(--f-r-card);padding:var(--f-s2) var(--f-s3);display:grid;gap:var(--f-s1);min-width:0}
-.pd-opp--turn{background:var(--f-accent);color:var(--f-on-accent)}
-.pd-opp p{margin:0}
-.pd-opp__name{font-size:17px}
-.pd-opp__meta{font-size:15px}
-.pd-none{font-size:15px;margin:0}
-.pd-centre{display:grid;gap:var(--f-s3)}
-.pd-pile{display:flex;align-items:flex-start;gap:var(--f-s3)}
-.pd-pile__stock,.pd-pile__none{margin:0;font-size:15px}
-.pd-pile .pd-face{margin:0;transform:none;width:var(--pd-w)}
-.pd-status{font-size:17px;margin:0}
-.pd-own{display:grid;gap:var(--f-s1)}
-.pd-own__title{margin:0;font-weight:700}
-.pd-tracker{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.pd-mini{display:inline-flex;align-items:center;gap:var(--f-s1);font-size:15px;border:0;border-radius:var(--f-r-card);padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s1);background:var(--pd-paper)}
-.pd-mini--full{font-weight:800}
-.pd-mini__name{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pd-mini__letter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:2px;background:var(--band);color:var(--fg);font-weight:900;font-size:15px}
-.pd-dots{display:inline-flex;gap:var(--f-s1)}
-.pd-dot{width:8px;height:8px;border:1.5px solid var(--f-ink);border-radius:1px}
-.pd-dot--on{background:var(--f-ink)}
-.pd-panel{display:grid;gap:var(--f-s3);border:0;border-radius:var(--f-r-card);padding:var(--f-s3) 0}
+/* The table. Phone: rivals, what just happened, your town, your hand, then a bar that stays at the foot of the screen.
+   Wide: the table on the left and your hand on the right. */
+.screen.pd-table{display:flex;flex-direction:column;gap:var(--f-s3);padding-block:var(--f-s2) 0}
+.pd-side{display:flex;flex-direction:column;gap:var(--f-s3);min-width:0}
+.pd-opps{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s1)}
+.pd-opp{border-radius:var(--f-r-card);padding:var(--f-s1) var(--f-s2);display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s2);min-width:0}
+.pd-opp--turn{background:color-mix(in srgb,var(--f-accent) 30%,transparent)}
+.pd-opp p,.pd-own__title{margin:0}
+.pd-opp__head,.pd-own__title{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap}
+.pd-opp__meta{font-size:15px;font-weight:400}
+.pd-own__title .pd-opp__meta{margin-left:auto}
+.pd-result .pd-opp__head{flex:1 0 100%}
+.pd-goal{display:inline-flex;gap:var(--f-s1)}
+.pd-goal__mark{width:12px;height:12px;border:2px solid var(--f-ink);border-radius:2px}
+.pd-goal__mark--on{background:var(--f-ink)}
+.pd-none{font-size:15px;margin:0;color:var(--pd-muted)}
+.pd-ticker{list-style:none;margin:0;padding:var(--f-s2) var(--f-s3);border-left:4px solid var(--f-accent);font-size:15px;line-height:1.35;display:grid;gap:var(--f-s1);color:var(--pd-muted)}
+.pd-ticker li:last-child{color:var(--f-ink);font-weight:700;font-size:17px}
+.pd-own{display:grid;gap:var(--f-s2)}
+.pd-town{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.pd-lot{--pd-hole:var(--a);display:grid;justify-items:center;min-width:72px;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-card);background:var(--a);color:#fff;font-size:15px;line-height:1.2}
+.pd-lot .pd-art{width:36px;height:30px}
+.pd-lot__name,.pd-lot__count{font-weight:800}
+.pd-lot--full{outline:3px solid var(--f-ink);outline-offset:1px}
+.pd-town--small{gap:var(--f-s1)}
+.pd-town--small .pd-lot{display:flex;align-items:center;gap:var(--f-s1);min-width:0;padding:0 var(--f-s2)}
+.pd-town--small .pd-art{width:22px;height:18px}
+.pd-dock{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.pd-dock__title{margin:0;font-weight:800;display:flex;align-items:center;gap:var(--f-s3)}
+.pd-dock__hint{margin:0;font-size:15px}
+/* The bar stays at the foot only where there is room for it and the cards: never on a short screen. */
+@media (min-height:700px){.pd-dock{position:sticky;bottom:0;z-index:2}}
+.pd-pips{display:inline-flex;gap:var(--f-s1)}
+.pd-pip{width:14px;height:14px;border-radius:50%;border:2px solid var(--f-ink)}
+.pd-pip--on{background:var(--f-ink)}
+.pd-options--moves{max-height:30svh;overflow:auto;padding:var(--f-s1)}
+@media (max-width:899px){.pd-ticker li:nth-last-child(n+3){display:none}}
+.pd-panel{display:grid;gap:var(--f-s2)}
 .pd-panel p{margin:0}
 .pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
-.pd-bar{display:grid;gap:var(--f-s2)}
-.pd-bar__hint{margin:0;font-size:17px}
-.pd-bar__global{margin-top:var(--f-s1)}
-.pd-hand{display:grid;gap:var(--f-s2)}
+.pd-result .pd-opps{width:100%;max-width:40rem}
 
-@media (min-width:768px){
-  .screen{--pd-w:100px;max-width:960px}
-  .pd-opps{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pd-table--prompt .pd-panel{align-self:start}
-}
-@media (min-width:1100px){
-  .screen{--pd-w:112px;max-width:1280px}
-  .pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-areas:"bar bar" "opps opps" "centre centre" "hand hand";gap:var(--f-s4) var(--f-s5);align-items:start}
-  .pd-table--prompt{grid-template-areas:"bar bar" "opps opps" "centre prompt" "hand hand"}
-  .pd-opps{grid-area:opps;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pd-centre{grid-area:centre}
-  .pd-table > .pd-prompt,.pd-table > .pd-panel{grid-area:prompt}
-  .pd-hand{grid-area:hand}
-  .pd-table > .f-playbar{grid-area:bar}
-  .pd-table > .pd-error,.pd-table > .pd-pass{grid-column:1 / -1}
+@media (min-width:900px),(orientation:landscape) and (min-width:700px){
+  .screen.pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--f-s5);align-items:start;max-width:1180px;padding-top:var(--f-s4)}
+  .pd-table > .f-playbar{grid-column:1 / -1}
+  .pd-fan{--pd-w:96px}
 }
 @media (min-width:1600px){
-  .screen{--pd-w:128px;max-width:1600px;font-size:20px}
+  .screen.pd-table{max-width:1600px;gap:var(--f-s8);font-size:22px}
+  .screen.pd-curtain,.screen.pd-result{max-width:56rem}
+  .pd-fan{--pd-w:160px}
+  .pd-pic{height:104px}
+  .pd-pic .pd-art{width:72px;height:60px}
+  .pd-sum{font-size:44px}
+  .pd-table .pd-face{font-size:20px}
+  .pd-table .pd-opp__meta,.pd-table .pd-ticker,.pd-table .pd-dock__hint,.pd-table .pd-lot,.pd-table .pd-none{font-size:20px}
+  .pd-table .pd-ticker li:last-child{font-size:22px}
+  .pd-table .pd-lot{min-width:104px}
+  .pd-table .pd-own .pd-art{width:56px;height:46px}
   .pd-h1{font-size:64px}
   .pd-h2{font-size:28px}
-  .pd-face__name{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
   .pd-face,.pd-btn{transition:none}
