@@ -46,3 +46,34 @@ test('Read along holds the picture only when the clock runs into the next step',
   const css = theatre.match(/@media \(prefers-reduced-motion: reduce\) \{ \.theatre \.hold\.on \{ animation: none; \} \}/);
   assert.ok(css, 'the running line is still under reduced motion');
 });
+
+test('on a phone the buttons are a bar pinned to the foot of the screen, with the words scrolling between it and the picture', () => {
+  assert.match(theatre, /\.theatre > \.controls \{ display: contents; \}/, 'the three parts of the controls are laid out one by one');
+  assert.match(theatre, /\.theatre \.controls__row:first-child \{[^}]*position: sticky; bottom: 0[^}]*background: var\(--deep\)/, 'Back, Play and Next stay under the thumb');
+  assert.match(theatre, /\.theatre \.stage \{[^}]*height: clamp\(220px, calc\(100svh - 500px\), 46svh\)/, 'the picture leaves room for the words and the bar on a 844px screen');
+  const wide = theatre.slice(theatre.indexOf('@media (min-width: 900px) and (min-height: 560px), (min-width: 600px)'));
+  assert.match(wide, /\.controls__row:first-child \{[^}]*position: relative; bottom: auto/, 'beside the picture the buttons are plain again');
+  const js = read('../public/js/engine/lessons.js');
+  assert.match(js, /closest\('\.controls__row'\)\.append\(bar\)/, 'the line that runs down the hold sits on the pinned bar');
+});
+
+test('the clock goes to a line of its own, lined up with the name, when the two do not fit side by side', () => {
+  assert.match(theatre, /\.theatre > \.title \{[^}]*justify-content: space-between[^}]*row-gap/);
+  assert.match(theatre, /\.theatre \.title \.hour, \.theatre \.title \.siege \{[^}]*margin: 0; text-align: left/);
+});
+
+test('every table has a name on each of its header cells, and a link in the reading section is more than a colour', () => {
+  for (const slug of slugs) {
+    const page = read(`../public/${slug}/index.html`);
+    assert.doesNotMatch(page, /<th[^>]*><\/th>/, `${slug}: an empty header cell tells a screen reader nothing`);
+  }
+  assert.match(read('../public/site.css'), /\.prose a \{[^}]*text-decoration: underline/);
+  assert.match(read('../public/css/home.css'), /\.chips \.nk-btn \{[^}]*min-width: 44px/, 'every filter word is as wide as a finger');
+});
+
+test('Red Cliffs opens lit enough to see, with both fleets in the picture', () => {
+  const night = read('../public/js/red-cliffs/night.js');
+  assert.doesNotMatch(night, /smoothstep\(\.68,\.34,v\.x\)/, 'the old shade that kept the left side dark for words laid over it is gone');
+  const shot = read('../public/js/red-cliffs/main.js').match(/const WIDE = \[\s*\{ x: [-\d.]+, z: [-\d.]+, dist: (\d+)/)?.[1];
+  assert.ok(Number(shot) >= 180, 'the first wide shot stands back far enough to hold both fleets');
+});

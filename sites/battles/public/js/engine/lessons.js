@@ -34,7 +34,7 @@ export function readAlong({ player, chapters }) {
   const speed = $('speed'), play = $('play');
   const bar = Object.assign(document.createElement('span'), { className: 'hold' });
   bar.setAttribute('aria-hidden', 'true');
-  $('play').closest('.controls').append(bar);
+  $('play').closest('.controls__row').append(bar);
   let at = chapterAt(chapters, player.t), last = player.t, holding = false, heldAt = 0, timer = 0;
 
   function release(resume) {

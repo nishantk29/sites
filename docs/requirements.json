@@ -1341,6 +1341,15 @@
       "check": "sites/battles/test/panel.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-151",
+      "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see with both fleets in the picture; the clock goes to its own line, left aligned, when it does not fit beside the name.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/panel.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
