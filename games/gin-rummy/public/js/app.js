@@ -290,7 +290,9 @@ function placeFan(box, nodes) {
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
-    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+    const row = layout.positions.filter((q) => q.y === p.y);
+    const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
+    Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
 }
 

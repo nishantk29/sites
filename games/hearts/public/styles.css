@@ -124,3 +124,8 @@ body.f-std{--f-band:#56101F}
 .f-std .ht-btn.f-btn:disabled{background:transparent}
 .ct-card.ht-card:hover,.ct-card.ht-card:active{box-shadow:none}
 .f-std .ht-btn.f-btn:hover,.f-std .ht-btn.f-btn:active{box-shadow:none;transform:none}
+
+/* points taken this hand: beside the score above and below the table, under it at the narrow sides */
+.ht-board [data-count]:not(:empty)::before{content:", "}
+.ht-board :is(.ft-place--w,.ft-place--e) [data-count]{display:block}
+.ht-board :is(.ft-place--w,.ft-place--e) [data-count]::before{content:none}
