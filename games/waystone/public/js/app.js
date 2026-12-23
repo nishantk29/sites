@@ -1,23 +1,27 @@
-// Waystone screens: home, setup (pass the phone or play the computers), the table, the curtain and the result.
-// Rules live in engine.js; this file draws the state and sends moves. The curtain shows no hand, so nothing private is on
-// screen while the phone is passed.
+// Waystone screens: home, setup, the road and the result. Rules live in engine.js; this file draws the state and sends
+// moves. Everything is face up, so one phone can go round the table with nothing to hide.
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
-import { computerMove, computerMoveAsync } from './ai.js';
+import { computerMove } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import {
-  newGame, apply, legalMoves, currentSeat, buildOptions, points, handSize, handLimit, bankRate, canPay, InvalidMove,
-  RESOURCES, COSTS, TARGET, MIN_PLAYERS, MAX_PLAYERS,
+  newGame, apply, standing, totalWeight, weightOf, InvalidMove, MIN_PLAYERS, MAX_PLAYERS, RAISE_TO_END, CAP_POINT,
 } from './engine.js';
-import { ICONS, RESOURCE_WORD, BUILD_WORD, BUILD_NOTE, EVENT_TEXT } from './art.js';
+import { KIND_WORD, SIZE_WORD, stoneName } from './art.js';
 
 const app = document.getElementById('app');
-const saved = savedGame({ key: 'waystone', version: 1 });
 const KEY = 'waystone';
+// Version 2: the stones game. An older save belongs to other rules and is not read.
+const saved = savedGame({ key: KEY, version: 2 });
+const BOTS = ['Ada', 'Bram', 'Cora'];
+const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+const BOT_WAIT = 1100;
 
-// The game in progress: { game, mode, shownFor, message, sheet }. null on the home screen.
+// The game in progress: { game, mode, log, pick }. null on the home screen.
 let session = null;
 let botTimer = null;
+// What the setup screen starts with, kept so "Play again" deals the same table.
+let table = { mode: 'bot', seats: 2, names: [] };
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -25,27 +29,30 @@ const h = (tag, attrs = {}, ...kids) => {
     if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
   }
-  el.append(...kids.flat().filter((x) => x != null));
+  el.append(...kids.flat().filter((x) => x != null && x !== false));
   return el;
 };
-const icon = (name, cls = '') => { const s = h('span', { class: `ws-icon ws-icon--${name} ${cls}`, 'aria-hidden': 'true' }); s.innerHTML = ICONS[name]; return s; };
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
-const level = () => loadLevel(KEY);
-const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} ws-btn`, onclick, ...extra }, label);
-const costText = (cost) => Object.entries(cost).map(([r, k]) => `${k} ${RESOURCE_WORD[r].toLowerCase()}`).join(', ');
+const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind}`, onclick, ...extra }, label);
+const points = (n) => `${n} point${n === 1 ? '' : 's'}`;
 
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
 guardLeave({ inProgress: () => session !== null && session.game.phase === 'play' });
 const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
 
+const isBot = (seat) => session.mode === 'bot' && seat > 0;
+const isYou = (seat) => session.mode === 'bot' && seat === 0;
+const who = (seat) => (isYou(seat) ? 'You' : session.game.names[seat]);
+
 function persist() {
-  if (session) saved.save({ game: session.game, mode: session.mode });
+  if (session) saved.save({ game: session.game, mode: session.mode, log: session.log });
 }
 
-function startGame(mode, names) {
+function startGame() {
+  const names = Array.from({ length: table.seats }, (_, i) => (table.mode === 'bot'
+    ? (i === 0 ? 'You' : BOTS[i - 1])
+    : (table.names[i] || '').trim() || `Player ${i + 1}`));
   saved.clear();
-  session = { game: newGame({ names, seed: `${Date.now()}` }), mode, shownFor: null, message: '', sheet: null };
+  session = { game: newGame({ names, seed: `${Date.now()}` }), mode: table.mode, log: [], pick: null };
   persist();
   go('table');
 }
@@ -53,39 +60,47 @@ function startGame(mode, names) {
 function resumeGame() {
   const rec = saved.load();
   if (!rec || !rec.game) return go('home');
-  session = { game: rec.game, mode: rec.mode, shownFor: null, message: '', sheet: null };
+  session = { game: rec.game, mode: rec.mode, log: rec.log || [], pick: null };
+  table = { mode: rec.mode, seats: rec.game.names.length, names: rec.game.names.slice() };
   go('table');
 }
 
-// Human seats: every seat when the phone is passed, only seat 0 against the computers.
-const isHuman = (seat) => session.mode === 'pass' || seat === 0;
-const actor = () => currentSeat(session.game);
-const isBotTurn = () => session.game.phase === 'play' && !isHuman(actor());
-const needsCurtain = () => session.mode === 'pass' && session.game.phase === 'play' && actor() !== session.shownFor;
-const viewer = () => (session.mode === 'pass' ? (session.shownFor ?? actor()) : 0);
+// One plain sentence for a move that has just been made; a second when it raised a waystone.
+function tell(game, move) {
+  const { last } = game;
+  const name = who(last.seat);
+  if (last.type === 'keep') return [`${name} pocketed ${stoneName(last.stone)}.`];
+  // The road has already moved on when a waystone was raised, so read its name from the record.
+  const w = last.raised || game.road[move.at];
+  const lines = [`${name}: ${stoneName(last.stone)} on ${w.size} ${w.kind}.`];
+  if (last.raised) {
+    const gains = last.raised.gains.map((g, seat) => (g ? `${who(seat)} +${g}` : null)).filter(Boolean).join(', ');
+    lines.push(`${SIZE_WORD[w.size]} ${w.kind} raised! ${gains}.`);
+  }
+  return lines;
+}
 
 function dispatch(move) {
   if (!session) return;
   try {
     session.game = apply(session.game, move);
-    session.message = '';
-    session.sheet = null;
   } catch (err) {
     if (!(err instanceof InvalidMove)) throw err;
-    session.message = err.message;
+    return;
   }
+  session.pick = null;
+  session.log = [...session.log, ...tell(session.game, move)].slice(-8);
   persist();
-  draw();
+  show('table');
 }
 
-// ---------- setup ----------
+// ---------- screens ----------
 
-function paintLevels(box) {
-  const now = level();
-  box.replaceChildren(
-    h('p', { class: 'f-text ws-label', id: 'level-label' }, 'Computer level'),
-    h('div', { class: 'ws-row3', role: 'group', 'aria-labelledby': 'level-label' },
-      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel(KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+function choices(label, options, current, set) {
+  const id = `ws-${label.toLowerCase().replace(/\W+/g, '-')}`;
+  return h('div', { class: 'ws-choice' }, h('p', { class: 'ws-label', id }, label),
+    h('div', { class: 'ws-choice__row', role: 'group', 'aria-labelledby': id },
+      options.map(([value, word]) => h('button', { type: 'button', class: 'ws-chip', 'aria-pressed': String(value === current), 'data-value': value, onclick: () => set(value) }, word))));
 }
 
 const screens = {
@@ -93,10 +108,11 @@ const screens = {
     const resume = resumeAction(saved);
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
       title: 'Waystone',
-      tagline: 'Trade, build and race to seven.',
-      players: `For ${MIN_PLAYERS} or ${MAX_PLAYERS} players, or you and the computers`,
+      tagline: 'Lay stones. Take the waystones.',
+      players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players, or you and the computers`,
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
+      steps: [{ icon: 'draw', text: 'Pick a stone' }, { icon: 'play', text: 'Lay it on a waystone' }, { icon: 'crown', text: 'Heaviest share wins it' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
@@ -104,293 +120,172 @@ const screens = {
   },
 
   setup: () => {
-    let mode = 'bot';
-    let seats = 3;
-    const names = h('div', { class: 'ws-names' });
-    const inputs = [];
-    const levelBox = h('div', { class: 'ws-level' });
-    const drawNames = () => {
-      names.replaceChildren();
-      inputs.length = 0;
-      for (let i = 0; i < seats; i += 1) {
-        const bot = mode === 'bot' && i > 0;
-        const value = mode === 'bot' ? (i === 0 ? 'You' : ['Ada', 'Bram', 'Cora'][i - 1]) : `Player ${i + 1}`;
-        const input = h('input', { class: 'ws-input', type: 'text', maxlength: 16, value, 'aria-label': `Name for seat ${i + 1}`, autocomplete: 'off' });
-        inputs.push(input);
-        names.append(h('label', { class: 'ws-field' }, h('span', { class: 'f-text' }, bot ? `Computer ${i}` : mode === 'bot' ? 'Your name' : `Player ${i + 1}`), input));
-      }
-      levelBox.hidden = mode !== 'bot';
+    const main = h('main', { class: 'screen ws-setup', id: 'main' });
+    const paint = (focus) => {
+      const set = (key) => (value) => {
+        if (key === 'level') saveLevel(KEY, value); else table[key] = value;
+        paint(`[data-value="${value}"]`);
+      };
+      const names = h('div', { class: 'ws-names' }, Array.from({ length: table.seats }, (_, i) => h('label', { class: 'ws-field' }, h('span', {}, `Player ${i + 1}`),
+        h('input', { class: 'ws-input', type: 'text', maxlength: 16, autocomplete: 'off', placeholder: `Player ${i + 1}`, value: table.names[i] || '', oninput: (e) => { table.names[i] = e.target.value; } }))));
+      main.replaceChildren(
+        h('h1', { class: 'ws-h1' }, 'Set up the game'),
+        choices('Who is playing', [['bot', 'You and computers'], ['pass', 'One phone, passed round']], table.mode, set('mode')),
+        choices('Players', [[2, '2'], [3, '3'], [4, '4']], table.seats, set('seats')),
+        table.mode === 'bot' ? choices('Computers', LEVELS.map((l) => [l, LEVEL_WORD[l]]), loadLevel(KEY), set('level')) : names,
+        btn('Start', startGame));
+      if (focus) main.querySelector(focus)?.focus();
     };
-    const modeRow = h('div', { class: 'ws-row2', role: 'group', 'aria-label': 'How to play' });
-    const paintModes = () => modeRow.replaceChildren(
-      btn('Play the computers', () => { mode = 'bot'; paintModes(); drawNames(); }, mode === 'bot' ? 'primary' : 'secondary', { 'aria-pressed': String(mode === 'bot') }),
-      btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, mode === 'pass' ? 'primary' : 'secondary', { 'aria-pressed': String(mode === 'pass') }));
-    const seatRow = h('div', { class: 'ws-row2', role: 'group', 'aria-label': 'Players' });
-    const paintSeats = () => seatRow.replaceChildren(...[3, 4].map((n) => btn(`${n} players`, () => { seats = n; paintSeats(); drawNames(); }, n === seats ? 'primary' : 'secondary', { 'aria-pressed': String(n === seats) })));
-    paintModes(); paintSeats(); paintLevels(levelBox); drawNames();
-    return h('main', { class: 'screen ws-setup', id: 'main' },
-      h('h1', { class: 'ws-h1' }, 'Set up the game'),
-      h('p', { class: 'f-text' }, 'Play against two or three computers, or pass one phone around the table.'),
-      modeRow, seatRow, names, levelBox,
-      btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
+    paint();
+    return main;
   },
 
-  table: () => {
-    const g = session.game;
-    if (g.phase !== 'play') return resultScreen();
-    if (needsCurtain()) return curtainScreen(actor());
-    return tableScreen();
-  },
+  table: () => (session.game.phase === 'play' ? tableScreen() : resultScreen()),
 };
 
-// ---------- curtain ----------
-
-function whyTurn(seat) {
-  const g = session.game;
-  if (g.pending.length) return g.pending[0].kind === 'discard' ? 'Bandits: choose cards to discard.' : 'Alms: choose a card to give.';
-  if (g.offer) return `${g.names[g.offer.from]} offers you a swap.`;
-  return seat === g.turn ? 'Your turn.' : '';
-}
-
-function curtainScreen(seat) {
-  const g = session.game;
-  return h('main', { class: 'screen ws-curtain', id: 'main' },
-    h('div', { class: 'ws-curtain__panel' },
-      h('p', { class: 'ws-eyebrow' }, 'Pass the phone'),
-      h('h1', { class: 'ws-h1' }, `Hand to ${g.names[seat]}`),
-      h('p', { class: 'f-text' }, `${whyTurn(seat)} Everyone else look away.`),
-      g.log.length ? h('p', { class: 'ws-last', role: 'status' }, g.log[g.log.length - 1]) : null,
-      btn(`I am ${g.names[seat]}, show my cards`, () => { session.shownFor = seat; draw(); })));
-}
-
-// ---------- the table ----------
+// ---------- the road ----------
 
 function scheduleBot() {
   if (botTimer) clearTimeout(botTimer);
+  const game = session.game;
   botTimer = setTimeout(() => {
     botTimer = null;
-    if (!session || !isBotTurn()) return;
-    const game = session.game;
-    const quick = game.pending.length || game.offer;
-    const pick = quick ? Promise.resolve(computerMove(game, 'easy')) : computerMoveAsync(game, level());
-    pick.then((move) => { if (session && session.game === game && isBotTurn()) dispatch(move); });
-  }, 700);
+    if (session && session.game === game) dispatch(computerMove(game, loadLevel(KEY)));
+  }, BOT_WAIT);
 }
 
-function resourceTile(r, n, extra = null) {
-  return h('li', { class: `ws-res ws-res--${r}` }, icon(r),
-    h('span', { class: 'ws-res__name' }, RESOURCE_WORD[r]),
-    h('span', { class: 'ws-res__n', 'aria-label': `${n} ${RESOURCE_WORD[r]}` }, String(n)), extra);
-}
-
-function costPips(cost) {
-  return h('span', { class: 'ws-cost', 'aria-label': `Costs ${costText(cost)}` },
-    ...Object.entries(cost).flatMap(([r, k]) => Array.from({ length: k }, () => icon(r, 'ws-pip'))));
-}
-
-// The market: five building cards face up, plus the Capital pile. A card you can afford now is a button.
-function market(seat, live) {
+const picked = () => {
   const g = session.game;
-  const can = live && seat === g.turn && !g.pending.length && !g.offer ? buildOptions(g) : [];
-  const card = (kind, at, left = null) => {
-    const ok = can.some((m) => m.kind === kind);
-    const body = [icon(kind, 'ws-bicon'), h('span', { class: 'ws-bname' }, BUILD_WORD[kind]), h('span', { class: 'ws-bnote' }, BUILD_NOTE[kind]), costPips(COSTS[kind]),
-      left !== null ? h('span', { class: 'ws-bnote' }, `${left} left`) : null];
-    return ok
-      ? h('button', { type: 'button', class: `ws-bcard ws-bcard--ok ws-bcard--${kind}`, onclick: () => dispatch({ type: 'build', kind, at }), 'aria-label': `Build ${BUILD_WORD[kind]}, costs ${costText(COSTS[kind])}` }, ...body)
-      : h('div', { class: `ws-bcard ws-bcard--${kind}`, role: 'img', 'aria-label': `${BUILD_WORD[kind]}, costs ${costText(COSTS[kind])}` }, ...body);
-  };
-  return h('section', { class: 'ws-market', 'aria-label': 'Market' },
-    h('h2', { class: 'ws-h2' }, 'Market', h('span', { class: 'ws-sub' }, ` ${plural(g.buildDeck.length, 'card')} in the deck`)),
-    h('div', { class: 'ws-market__row' }, ...g.market.map((k, i) => card(k, i)), card('capital', undefined, g.capitals)));
-}
+  const { pick } = session;
+  if (!pick) return null;
+  return pick.from === 'pocket' ? g.pocket[g.turn] : g.quarry[pick.i];
+};
 
-function playerList() {
-  const g = session.game;
-  const turn = g.turn;
-  const stat = (name, n) => (n ? h('span', { class: 'ws-stat', title: `${BUILD_WORD[name]}: ${n}` }, icon(name, 'ws-sicon'), h('span', {}, String(n))) : null);
-  return h('ul', { class: 'ws-players', 'aria-label': 'Players' },
-    ...g.players.map((p, seat) => h('li', { class: `ws-player${seat === turn ? ' ws-player--turn' : ''}`, 'aria-current': seat === turn ? 'true' : null },
-      h('div', { class: 'ws-player__top' },
-        h('span', { class: 'ws-player__name' }, g.names[seat]),
-        h('span', { class: 'ws-player__vp' }, `${points(g, seat)} of ${TARGET}`)),
-      h('div', { class: 'ws-player__stats', 'aria-label': `${plural(handSize(p.hand), 'card')}, ${plural(p.hamlets, 'hamlet')}, ${plural(p.towns, 'town')}, ${plural(p.capitals, 'capital')}, ${plural(p.trails, 'trail')}, ${plural(p.guards, 'guard')}` },
-        h('span', { class: 'ws-stat ws-stat--cards' }, plural(handSize(p.hand), 'card')),
-        stat('hamlet', p.hamlets), stat('town', p.towns), stat('capital', p.capitals), stat('trail', p.trails), stat('guard', p.guards)),
-      (g.trailBanner === seat || g.guardBanner === seat) ? h('div', { class: 'ws-banners' },
-        g.trailBanner === seat ? h('span', { class: 'ws-banner' }, icon('banner', 'ws-sicon'), 'Longest trail, 2 points') : null,
-        g.guardBanner === seat ? h('span', { class: 'ws-banner' }, icon('banner', 'ws-sicon'), 'Strongest watch, 2 points') : null) : null)));
-}
-
-// A stepper grid for choosing cards (discard, give, swap, bank). Returns the box and a getter.
-function picker(hand, total, onChange) {
-  const pick = Object.fromEntries(RESOURCES.map((r) => [r, 0]));
-  const box = h('ul', { class: 'ws-hand ws-hand--pick' });
-  const paint = () => {
-    const sum = RESOURCES.reduce((t, r) => t + pick[r], 0);
-    box.replaceChildren(...RESOURCES.map((r) => resourceTile(r, hand[r], h('span', { class: 'ws-step' },
-      h('button', { type: 'button', class: 'ws-stepbtn', 'aria-label': `One fewer ${RESOURCE_WORD[r]}`, disabled: pick[r] ? null : true, onclick: () => { pick[r] -= 1; paint(); } }, '−'),
-      h('span', { class: 'ws-step__n', 'aria-live': 'polite' }, String(pick[r])),
-      h('button', { type: 'button', class: 'ws-stepbtn', 'aria-label': `One more ${RESOURCE_WORD[r]}`, disabled: pick[r] < hand[r] && sum < total ? null : true, onclick: () => { pick[r] += 1; paint(); } }, '+')))));
-    onChange(sum);
-  };
-  paint();
-  return { box, value: () => ({ ...pick }) };
-}
-
-function choiceRow(label, options, current, set, word = (x) => RESOURCE_WORD[x]) {
-  return h('div', { class: 'ws-choice' }, h('p', { class: 'ws-label' }, label),
-    h('div', { class: 'ws-choice__row', role: 'group', 'aria-label': label },
-      ...options.map((x) => h('button', { type: 'button', class: `ws-chip${x === current ? ' ws-chip--on' : ''}`, 'aria-pressed': String(x === current), onclick: () => set(x) },
-        RESOURCES.includes(x) ? icon(x, 'ws-sicon') : null, word(x)))));
-}
-
-// The action panel changes with what the seat must decide.
-function actionPanel(seat) {
-  const g = session.game;
-  const p = g.players[seat];
-  if (g.pending.length && g.pending[0].seat === seat) {
-    const job = g.pending[0];
-    const send = btn(job.kind === 'discard' ? `Discard ${job.count}` : 'Give 1 card', () => dispatch({ type: job.kind, cards: chooser.value() }), 'primary', { disabled: true });
-    const chooser = picker(p.hand, job.count, (sum) => { send.disabled = sum !== job.count; });
-    const title = job.kind === 'discard' ? `Bandits! Discard ${job.count} of your ${handSize(p.hand)} cards` : `Alms: give 1 card to ${g.names[job.to]}`;
-    return h('section', { class: 'ws-panel', 'aria-label': 'Your answer' }, h('h2', { class: 'ws-h2' }, title), chooser.box, send);
+// What laying the picked stone on this waystone would do, in a few words.
+function foresee(w, stone, seat) {
+  const weight = weightOf(stone, w);
+  const after = { ...w, stones: [...w.stones, { seat, w: weight }] };
+  const rows = standing(after);
+  const place = rows.findIndex((r) => r.seat === seat);
+  if (totalWeight(after) >= w.height) {
+    const gain = CAP_POINT + (place === 0 ? w.first : place === 1 ? w.second : 0);
+    return { weight, text: `Raises it: ${points(gain)}` };
   }
-  if (g.offer && g.offer.to === seat) {
-    const o = g.offer;
-    const have = p.hand[o.take] > 0;
-    return h('section', { class: 'ws-panel', 'aria-label': 'Swap offer' },
-      h('h2', { class: 'ws-h2' }, `${g.names[o.from]} offers 1 ${RESOURCE_WORD[o.give].toLowerCase()} for 1 ${RESOURCE_WORD[o.take].toLowerCase()}`),
-      h('p', { class: 'f-text' }, have ? 'If you accept you also draw a bonus card.' : `You have no ${RESOURCE_WORD[o.take].toLowerCase()} to give.`),
-      h('div', { class: 'ws-row2' }, btn('Accept', () => dispatch({ type: 'accept' }), 'primary', { disabled: have ? null : true }), btn('Decline', () => dispatch({ type: 'decline' }), 'secondary')));
-  }
-  if (seat !== g.turn || g.pending.length || g.offer) {
-    const who = g.names[currentSeat(g)];
-    return h('section', { class: 'ws-panel ws-panel--wait', 'aria-label': 'Waiting' }, h('p', { class: 'ws-hint', role: 'status' }, `${who} is ${g.offer ? 'answering a swap' : g.pending.length ? 'answering an event' : 'playing'}. Computers: ${LEVEL_WORD[level()]}.`));
-  }
-  const legal = legalMoves(g);
-  const canBank = legal.some((m) => m.type === 'bank');
-  const canSwap = legal.some((m) => m.type === 'offer');
-  const rate = bankRate(p);
-  const builds = buildOptions(g).length;
-  return h('section', { class: 'ws-panel', 'aria-label': 'Your turn' },
-    h('p', { class: 'ws-hint', role: 'status' }, builds ? 'Tap a lit card in the market to build it.' : 'Nothing to build yet. Swap or trade with the bank, then end your turn.'),
-    h('div', { class: 'ws-row2' },
-      btn(g.traded ? 'Swapped this turn' : 'Swap a card', () => { session.sheet = 'swap'; draw(); }, 'secondary', { disabled: canSwap ? null : true }),
-      btn(g.banked ? 'Banked this turn' : rate ? `Bank trade ${rate} for 1` : 'Bank trade (needs a Trail)', () => { session.sheet = 'bank'; draw(); }, 'secondary', { disabled: canBank ? null : true })),
-    btn('End turn', () => dispatch({ type: 'end' })));
+  return { weight, text: place === 0 ? 'You lead' : place === 1 ? 'You’re 2nd' : `You’re ${place + 1}${place === 2 ? 'rd' : 'th'}` };
 }
 
-function swapSheet(seat) {
-  const g = session.game;
-  const p = g.players[seat];
-  const others = g.players.map((_, i) => i).filter((i) => i !== seat && handSize(g.players[i].hand) > 0);
-  const st = session.swap || (session.swap = { to: others[0], give: RESOURCES.find((r) => p.hand[r] > 0), take: null });
-  const set = (k) => (v) => { st[k] = v; draw(); };
-  const ok = st.to !== undefined && st.give && st.take && st.give !== st.take && p.hand[st.give] > 0;
-  return h('section', { class: 'ws-panel', 'aria-label': 'Swap with a player' },
-    h('h2', { class: 'ws-h2' }, 'Swap one card for one card'),
-    h('p', { class: 'f-text' }, 'Once a turn. If they accept, they also draw a bonus card.'),
-    choiceRow('With', others, st.to, set('to'), (i) => g.names[i]),
-    choiceRow('You give', RESOURCES.filter((r) => p.hand[r] > 0), st.give, set('give')),
-    choiceRow('You ask for', RESOURCES.filter((r) => r !== st.give), st.take, set('take')),
-    h('div', { class: 'ws-row2' },
-      btn('Send the offer', () => { session.swap = null; dispatch({ type: 'offer', to: st.to, give: st.give, take: st.take }); }, 'primary', { disabled: ok ? null : true }),
-      btn('Cancel', () => { session.swap = null; session.sheet = null; draw(); }, 'secondary')));
+function initials(seat) {
+  if (isYou(seat)) return 'You';
+  const name = session.game.names[seat];
+  return /^Player \d$/.test(name) ? `P${name.slice(-1)}` : name.slice(0, 4);
 }
 
-function bankSheet(seat) {
+function column(w, at, live) {
   const g = session.game;
-  const p = g.players[seat];
-  const rate = bankRate(p);
-  const st = session.bank || (session.bank = { give: RESOURCES.find((r) => p.hand[r] >= rate), take: null });
-  const set = (k) => (v) => { st[k] = v; draw(); };
-  const legal = legalMoves(g).filter((m) => m.type === 'bank');
-  const ok = legal.some((m) => m.give === st.give && m.take === st.take);
-  return h('section', { class: 'ws-panel', 'aria-label': 'Bank trade' },
-    h('h2', { class: 'ws-h2' }, `Bank trade: ${rate} for 1`),
-    h('p', { class: 'f-text' }, `Once a turn. Your ${plural(p.trails, 'trail')} set the rate: 1 trail 4 for 1, 2 trails 3 for 1, 3 trails 2 for 1, 4 or more 1 for 1.`),
-    choiceRow(`You give ${rate}`, RESOURCES.filter((r) => p.hand[r] >= rate), st.give, set('give')),
-    choiceRow('You take 1', RESOURCES.filter((r) => r !== st.give), st.take, set('take')),
-    h('div', { class: 'ws-row2' },
-      btn('Trade', () => { session.bank = null; dispatch({ type: 'bank', give: st.give, take: st.take }); }, 'primary', { disabled: ok ? null : true }),
-      btn('Cancel', () => { session.bank = null; session.sheet = null; draw(); }, 'secondary')));
+  if (!w) return h('div', { class: 'ws-way ws-way--gone' }, h('p', {}, 'No more waystones here'));
+  const stone = live ? picked() : null;
+  const see = stone ? foresee(w, stone, g.turn) : null;
+  const share = (n) => `flex:0 0 ${(n / w.height) * 100}%`;
+  const fresh = g.last?.type === 'lay' && g.last.at === at && !g.last.raised ? w.stones.length - 1 : -1;
+  const lead = standing(w)[0];
+  const state = `${SIZE_WORD[w.size]} ${w.kind} waystone, ${totalWeight(w)} of ${w.height}. ${w.first} points to the heaviest share, ${w.second} to the next.${lead ? ` ${who(lead.seat)} ${isYou(lead.seat) ? 'lead' : 'leads'} with ${lead.weight}.` : ''}${see ? ` Lay here: adds ${see.weight}. ${see.text}.` : ''}`;
+  return h('button', { type: 'button', class: `ws-way ws-way--${w.kind}${see ? ' ws-way--aim' : ''}`, 'aria-label': state, 'aria-disabled': see ? null : 'true',
+    onclick: () => { if (see) dispatch({ type: 'lay', ...session.pick, at }); } },
+  h('span', { class: 'ws-way__name' }, h('strong', {}, KIND_WORD[w.kind]), h('span', {}, SIZE_WORD[w.size])),
+  h('span', { class: 'ws-way__prize' }, h('strong', {}, `${w.first} pts`), h('span', {}, `2nd ${w.second}`)),
+  h('span', { class: 'ws-way__stack' },
+    w.stones.map((x, i) => h('span', { class: `ws-block ws-seat${x.seat}${i === fresh ? ' ws-block--new' : ''}`, style: share(x.w) }, h('span', {}, `${initials(x.seat)} ${x.w}`))),
+    see ? h('span', { class: `ws-block ws-block--ghost ws-seat${g.turn}`, style: share(Math.min(see.weight, w.height - totalWeight(w))) }, h('span', {}, `+${see.weight}`)) : null),
+  h('span', { class: 'ws-way__foot' }, see ? see.text : `${totalWeight(w)} of ${w.height}`));
 }
 
-function eventNote() {
+function stoneButton(stone, pick, label, live) {
+  const chosen = live && session.pick && session.pick.from === pick.from && session.pick.i === pick.i;
+  if (!stone) return h('div', { class: 'ws-stone ws-stone--empty' }, h('span', { class: 'ws-stone__kind' }, label), h('span', { class: 'ws-stone__none' }, 'Empty'));
+  return h('button', { type: 'button', class: `ws-stone ws-stone--${stone.kind}`, 'aria-pressed': String(!!chosen), disabled: live ? null : true,
+    'aria-label': `${label}: ${KIND_WORD[stone.kind]} stone, weight ${stone.n}`, 'data-pick': `${pick.from}${pick.i ?? ''}`,
+    onclick: () => { session.pick = chosen ? null : pick; show('table'); app.querySelector(`[data-pick="${pick.from}${pick.i ?? ''}"]`)?.focus(); } },
+  h('span', { class: 'ws-stone__n', 'aria-hidden': 'true' }, String(stone.n)),
+  h('span', { class: 'ws-stone__kind', 'aria-hidden': 'true' }, KIND_WORD[stone.kind]));
+}
+
+function scores() {
   const g = session.game;
-  if (!g.lastEvent) return null;
-  const [name, text] = EVENT_TEXT[g.lastEvent];
-  return h('p', { class: 'ws-event', role: 'status' }, h('strong', {}, `Event: ${name}. `), text);
+  return h('ul', { class: `ws-scores ws-scores--${g.names.length}`, 'aria-label': 'Scores' },
+    g.names.map((_, seat) => h('li', { class: `ws-score ws-seat${seat}`, 'aria-current': g.phase === 'play' && seat === g.turn ? 'true' : null },
+      h('span', { class: 'ws-score__name' }, who(seat)),
+      h('strong', {}, String(g.scores[seat])))));
+}
+
+function hint(live) {
+  const g = session.game;
+  if (!live) return `${g.names[g.turn]} is choosing.`;
+  const stone = picked();
+  if (stone) return `Now tap a waystone. A ${stone.kind} stone weighs 1 more on ${KIND_WORD[stone.kind]}.`;
+  return 'Tap a stone, then the waystone to lay it on.';
 }
 
 function tableScreen() {
   const g = session.game;
-  const seat = viewer();
-  const live = isHuman(actor()) && (session.mode !== 'pass' || session.shownFor === actor());
-  if (isBotTurn()) scheduleBot();
-  const p = g.players[seat];
+  const seat = g.turn;
+  const live = !isBot(seat);
+  if (!live) scheduleBot();
   const bar = h('div', { class: 'ws-bar' });
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: true }), on: {
     home: () => { session = null; show('home'); stack.reset(); },
     newRound: () => go('setup'),
     end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
   } });
-  const panel = live && seat === actor() && session.sheet === 'swap' ? swapSheet(seat)
-    : live && seat === actor() && session.sheet === 'bank' ? bankSheet(seat)
-    : actionPanel(live ? actor() : seat);
-  const heading = g.turn === seat ? `${g.names[seat]}, your turn` : `${g.names[g.turn]}'s turn`;
+  const heading = isYou(seat) ? 'Your turn' : `${g.names[seat]}’s turn`;
+  const news = session.log.slice(live && session.mode === 'bot' ? -g.names.length : -2);
+  const canKeep = live && session.pick?.from === 'quarry' && !g.pocket[seat];
   return h('main', { class: 'screen ws-table', id: 'main' },
-    bar,
-    h('div', { class: 'ws-layout' },
-      h('div', { class: 'ws-centre' },
-        h('h1', { class: 'ws-h1 ws-turn' }, heading),
-        g.log.length ? h('p', { class: 'ws-last', role: 'status' }, g.log[g.log.length - 1]) : null,
-        eventNote(),
-        market(seat, live),
-        playerList()),
-      h('div', { class: 'ws-mine' },
-        h('h2', { class: 'ws-h2' }, session.mode === 'bot' ? 'Your hand' : `${g.names[seat]}'s hand`, h('span', { class: 'ws-sub' }, ` ${handSize(p.hand)} cards, limit ${handLimit(p)}`)),
-        h('ul', { class: 'ws-hand', 'aria-label': 'Your cards' }, ...RESOURCES.map((r) => resourceTile(r, p.hand[r]))),
-        session.message ? h('p', { class: 'ws-message', role: 'alert' }, session.message) : null,
-        panel)));
+    h('div', { class: 'ws-top' },
+      h('div', { class: 'ws-headline' }, h('h1', { class: 'ws-h1' }, heading), bar),
+      scores(),
+      h('p', { class: 'ws-news', role: 'status' }, news.length ? news.join(' ') : `${RAISE_TO_END} waystones to raise. Most points wins.`)),
+    h('section', { class: 'ws-road', 'aria-label': `The road, ${g.raised.length} of ${RAISE_TO_END} waystones raised` }, g.road.map((w, at) => column(w, at, live))),
+    h('section', { class: 'ws-hand', 'aria-label': 'Your stones' },
+      h('p', { class: 'ws-hint' }, hint(live)),
+      h('div', { class: 'ws-stones' },
+        g.quarry.map((stone, i) => stoneButton(stone, { from: 'quarry', i }, 'Quarry', live)),
+        h('div', { class: 'ws-pocket' }, stoneButton(g.pocket[seat], { from: 'pocket' }, 'Pocket', live))),
+      h('div', { class: 'ws-after' },
+        canKeep ? btn('Keep it in your pocket', () => dispatch({ type: 'keep', i: session.pick.i }), 'secondary') : null),
+      h('p', { class: 'ws-left' }, `${g.raised.length} of ${RAISE_TO_END} waystones raised. Laying the last stone on one scores 1 more.`)));
 }
 
 function resultScreen() {
   const g = session.game;
-  const order = g.players.map((_, i) => i).sort((a, b) => points(g, b) - points(g, a));
+  const order = g.names.map((_, i) => i).sort((a, b) => g.scores[b] - g.scores[a]);
+  const winners = g.winners.map((s) => who(s));
+  const title = winners.length > 1 ? `${winners.join(' and ')} share it` : isYou(g.winners[0]) ? 'You win' : `${winners[0]} wins`;
   return h('main', { class: 'screen ws-result', id: 'main' },
-    h('p', { class: 'ws-eyebrow' }, `Game over after ${plural(g.turns + 1, 'turn')}`),
-    h('h1', { class: 'ws-h1' }, session.mode === 'bot' && g.winner === 0 ? 'You win' : `${g.names[g.winner]} wins`),
-    h('p', { class: 'f-text' }, session.mode === 'bot' && g.winner === 0 ? `You reached ${points(g, 0)} points on your own turn.` : `${g.names[g.winner]} reached ${points(g, g.winner)} points on their own turn.`),
-    h('ul', { class: 'ws-scores' }, ...order.map((seat) => {
-      const p = g.players[seat];
-      return h('li', { class: `ws-score${seat === g.winner ? ' ws-score--win' : ''}` },
-        h('span', { class: 'ws-score__name' }, g.names[seat]),
-        h('span', { class: 'ws-score__left' }, [plural(p.hamlets, 'hamlet'), plural(p.towns, 'town'), plural(p.capitals, 'capital'), g.trailBanner === seat ? 'longest trail' : '', g.guardBanner === seat ? 'strongest watch' : ''].filter(Boolean).join(', ')),
-        h('span', { class: 'ws-score__total' }, plural(points(g, seat), 'point')));
+    h('h1', { class: 'ws-h1' }, title),
+    h('p', { class: 'f-text' }, session.log.slice(-1)[0] || ''),
+    h('ul', { class: 'ws-final', 'aria-label': 'Final scores' }, order.map((seat) => {
+      const taken = g.raised.filter((r) => r.first === seat).length;
+      return h('li', { class: `ws-final__row ws-seat${seat}` },
+        h('span', { class: 'ws-final__name' }, who(seat)),
+        h('span', {}, `${taken} waystone${taken === 1 ? '' : 's'} taken`),
+        h('strong', {}, points(g.scores[seat])));
     })),
-    btn('New game', () => { saved.clear(); session = null; go('setup'); }));
+    btn('Play again', () => { table = { mode: session.mode, seats: g.names.length, names: g.names.slice() }; startGame(); }),
+    btn('Change players', () => { saved.clear(); session = null; go('setup'); }, 'secondary'));
 }
 
 // ---------- routing ----------
 
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
-  const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
+  const build = name === 'table' && !session ? screens.home : screens[name] ?? screens.home;
   app.replaceChildren(build());
-  const main = app.querySelector('main');
-  if (main) main.setAttribute('tabindex', '-1');
+  app.querySelector('main')?.setAttribute('tabindex', '-1');
 }
 function go(name) {
   show(name);
+  window.scrollTo(0, 0);
   if (name !== 'home') stack.push(name);
-}
-function draw() {
-  if (!session) return show('home');
-  // In pass the phone, a new decision-maker gets the curtain again.
-  if (session.mode === 'pass' && session.shownFor !== null && session.shownFor !== actor()) session.shownFor = null;
-  show('table');
 }
 
 show('home');

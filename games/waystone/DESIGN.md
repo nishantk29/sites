@@ -19,3 +19,9 @@ None yet. Record any deliberate difference from the family look here.
 
 Waystone wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a moss green: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+
+## The stones
+
+Three waystones stand as tall blocks in the stone's own colour (slate blue, flint clay, chalk), and fill from the foot
+with the players' deep colours, block height to scale. Those colours stay the same by day and night so a kind is always
+recognised. The stone you pick shows, on each waystone, the weight it would add and where it would leave you.
