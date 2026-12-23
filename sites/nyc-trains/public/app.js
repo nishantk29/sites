@@ -5,7 +5,7 @@ import { initBrowse } from './browse.js';
 import { tripBlock, setTripFrom, wireHandoff } from './handoff.js';
 import { initDockCards } from './docks.js';
 import { orderStops, orderNote } from './order.js';
-import { esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
+import { bulletHtml, esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
 const FETCH_MS = 20000;
 const TIMEOUT_MS = 10000;
@@ -166,7 +166,7 @@ function cardInner(id, o) {
   // The station's head is a full area of its first line's colour.
   const line = routeFor(sys, station?.routes?.[0]);
   const head = (extra = '') => `<div class="card-head" data-bg="${esc(line?.color || '0039A6')}" data-fg="${esc(line?.text || 'FFFFFF')}"><h2>${esc(name)}</h2>
-      ${o.actions ?? removeBtn}<div class="sign-lines">${sys === 'path' || sys === 'lirr' ? '' : (station?.routes || []).map((r) => lineBullet(sys, r)).join('')}</div></div>${extra}`;
+      ${o.actions ?? removeBtn}<div class="sign-lines">${sys === 'path' || sys === 'lirr' ? '' : (station?.routes || []).map((r) => bulletHtml(sys, r, routeFor(sys, r))).join('')}</div></div>${extra}`;
   const open = (status, source) => `<section class="card" data-testid="${o.testid || 'card'}" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
@@ -232,6 +232,7 @@ function render() {
   if (expandKey) els.cards.querySelector(`[data-expand="${CSS.escape(expandKey)}"]`)?.focus({ preventScroll: true });
   else if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
   else if (link?.id) els.cards.querySelector(`[data-station-id="${CSS.escape(link.id)}"] a[href="${CSS.escape(link.href)}"]`)?.focus({ preventScroll: true });
+  if (!detail.id) renderDetail(); // the map's front page lists the same stops
 }
 
 // ---------- fetching ----------
@@ -492,7 +493,13 @@ function renderDetail() {
   if (!box) return;
   $('views').dataset.picked = detail.id || detail.card ? '1' : '';
   if (!detail.id && detail.card) { paintCard(box, detail.card); return; }
-  if (!detail.id) { box.innerHTML = '<p class="detail-empty">Tap a station on the map to see its next trains.</p>'; return; }
+  if (!detail.id) {
+    // The city is the front page: under it, your saved stops, a short scroll away.
+    const mine = state.stops.map((id) => cardHtml(id, { scope: 'map-stop', testid: 'map-stop-card', actions: '' }).replace(' data-station-id=', ' data-map-station=').replace(/ data-testid="/g, ' data-map-copy="')).join('');
+    box.innerHTML = '<p class="detail-empty">Tap a station on the map to see its next trains, or a train to ride along.</p>' + (mine ? `<h2 class="mine">Your stops</h2>${mine}` : '');
+    if (mine) paint(box);
+    return;
+  }
   const saved = state.stops.includes(detail.id);
   const full = !saved && state.stops.length >= MAX_STOPS;
   const name = state.stations.get(detail.id)?.name || detail.id;
@@ -671,7 +678,7 @@ async function init() {
   wire();
   renderDetail();
   render();
-  tab = tabFromHash() || (TABS.includes(rememberedTab()) ? rememberedTab() : 'stops');
+  tab = tabFromHash() || (TABS.includes(rememberedTab()) ? rememberedTab() : 'map');
   history.replaceState(null, '', '#' + tab);
   showView(false, true);
   schedule();

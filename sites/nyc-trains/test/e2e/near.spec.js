@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const BROOKLYN = { latitude: 40.6906, longitude: -73.9818 }; // outside DeKalb Av (B D N Q R W)
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); localStorage.setItem('nyc-tab', 'stops'); localStorage.setItem('nyc-trains:map3d', '0'); sessionStorage.setItem('seeded', '1'); } });
 });
 
 const openPicker = async (page) => {

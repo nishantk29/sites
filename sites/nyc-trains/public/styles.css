@@ -581,3 +581,8 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 .ride[aria-pressed="true"] { text-decoration-color: var(--accent); }
 .train-next li { border-top: 0; }
 .train-next li:nth-child(even) { background: var(--fill); }
+/* The line bullets on a station's sign stay on one row; a long list scrolls sideways. */
+.card-head .sign-lines { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--s1); }
+.card-head .sign-lines::-webkit-scrollbar { display: none; }
+.card-head .sign-lines .bullet { flex: none; }
+@media (max-width: 479.98px) { .card-head .sign-lines .bullet { width: 28px; height: 28px; font-size: var(--fs-sub); } }

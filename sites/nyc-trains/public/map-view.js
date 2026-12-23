@@ -46,7 +46,7 @@ function shapeImage(kind) {
 export function initMapView(ctx) {
   const $ = (id) => document.getElementById(id);
   const stage = $('map-stage'), status = $('map-status'), find = $('map-search'), found = $('map-found'), box = $('net-map'), tiles = $('map-tiles');
-  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) === '1', train: null, bikes: null, dock: null };
+  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) !== '0', train: null, bikes: null, dock: null };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const say = (t) => { status.textContent = t; status.hidden = !t; };
   const theme = () => isDark(document.documentElement.dataset.theme, matchMedia('(prefers-color-scheme: dark)').matches);
