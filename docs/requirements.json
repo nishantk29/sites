@@ -1439,7 +1439,7 @@
       "scope": "sites/promise-tracker",
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
+      "note": "Run by hand with npm run check:records. The script's own behaviour is in check-records.test.js."
     },
     {
       "id": "R-162",
@@ -1497,6 +1497,15 @@
     },
     {
       "id": "R-168",
+      "rule": "The Arcade on a laptop gives the board the screen's height with the numbers and keys at its sides; on a phone on its side every setup card keeps Play on screen",
+      "source": "coordinator ask 2026-12-23 (review of the Arcade redesign)",
+      "scope": "all",
+      "check": "games/arcade/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-169",
       "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
       "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
       "scope": "all",
