@@ -597,12 +597,12 @@
     },
     {
       "id": "R-068",
-      "rule": "Policy Receipts shows one status per promise and no numeric score",
+      "rule": "Policy Receipts shows one status per item, and a score for the sitting mayor only by the plain formula over promises with a written rule (Done 1, Working on it 0.5, others 0, Unknown left out), withheld below 40 ruled promises",
       "source": "PRODUCT.md",
       "scope": "sites/promise-tracker",
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": "Charts and pages tests; ended-term rule is in second-politician.test.js."
+      "note": "Updated 2026-12-21 (owner: write rules, then publish). pages.test.js checks the formula, the methods page text and the threshold."
     },
     {
       "id": "R-069",
@@ -660,12 +660,12 @@
     },
     {
       "id": "R-075",
-      "rule": "Policy Receipts covers earlier NYC mayors (Koch to Adams) with sourced items, seat history and comparison, via data files only",
+      "rule": "Policy Receipts keeps the data files for earlier NYC mayors (Koch to Adams) in the repo; none of them is shown on the site",
       "source": "owner ask 2026-12-13",
       "scope": "all",
-      "check": "sites/promise-tracker/test/seats-og.test.js",
+      "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": ""
+      "note": "Updated 2026-12-21 (owner: drop past mayors). pages.test.js: their pages and share cards answer 404 and the files are still in the registry."
     },
     {
       "id": "R-076",
@@ -1425,6 +1425,51 @@
     },
     {
       "id": "R-160",
+      "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-161",
+      "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by AI on with its own date and never Last checked",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
+    },
+    {
+      "id": "R-162",
+      "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
+    },
+    {
+      "id": "R-163",
+      "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-164",
+      "rule": "Policy Receipts says an AI, not a person, set the statuses that no program checks, on every page that mentions who set them",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-165",
       "rule": "The homepage (sites.hatethespurs.com) scrolls smoothly: setup does not freeze the page, and speed work keeps its look and layout unchanged",
       "source": "owner ask 2026-12-23",
       "scope": "all",
