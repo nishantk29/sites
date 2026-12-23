@@ -1,5 +1,7 @@
 # Auto-rating
 
+The same rules and sources also decide what the public site shows: `npm run check:records` (`scripts/check-records.mjs`) runs every item's `criteria` once, with no Worker and no key, and writes the result to `data/checks.json`. An item is public only while that file says its source agrees with its status. See the README, "Updating the record". The rest of this page covers the rule format, the sources and the daily suggestion on `/review`.
+
 A daily check reads official data for the items that say how they can be measured, and suggests a status. A person approves almost every change. The check never edits a data file.
 
 ## What it does
@@ -25,18 +27,19 @@ An item opts in with a `criteria` block. The schema (`schema/politician.schema.j
 ```
 
 - `kind` is `exists` (an order, law or rule is on the official record) or `threshold` (a number reaches a target).
+- `whenFound` (optional, `exists` only) is the status the phrase stands for when it is not Done. `in_progress` is used for a rules page that still says the rule is proposed. Only a Done result can ever publish without a person.
 - A `threshold` entry also needs `threshold` and `comparator` (`gte` or `lte`), and can have `baseline` and `direction`.
 - `deadline` is optional. Without one, an item is never suggested as broken.
 - `cadence` sets how old the data may be before it counts as stale: daily 7 days, weekly 21, monthly 75, yearly 400. `maxAgeDays` overrides it.
 - `evidenceUrl` must be on an official host and may use `{param}` placeholders. The tests also require it to be one of the item's own cited sources.
 
-Eight Mamdani executive order items have criteria today. Each one cites an nyc.gov page that is in `data/sources-log.json` with HTTP 200 (fetched 2026-11-22). All eight are already Done, so a live run should change nothing on the public pages.
+Fourteen Mamdani items have criteria today: eight executive orders and six promises (the rent freeze, the deed theft and LGBTQIA+ offices, the Mom-and-Pop Czar, the POWER Act bill and the all-in pricing rule). Each cites a page that is in `data/sources-log.json` with HTTP 200. The other 77 shown items are set by hand from the record their `rule` names; see the README.
 
 ## Sources
 
 | source | kind | what it reads | key | state |
 |---|---|---|---|---|
-| `nycgov-page` | exists | the order's own nyc.gov page; the title must appear in the visible text | none | on |
+| `nycgov-page` | exists | a page on one of the City's own sites (nyc.gov, the Rent Guidelines Board, NYC Rules, the Council's legislation pages); the phrase must appear in the visible text | none | on |
 | `nyc-open-data` | threshold | a Socrata SODA query on data.cityofnewyork.us, plus the dataset's `rowsUpdatedAt` | optional `SOCRATA_APP_TOKEN` | on, no item uses it yet |
 | `ny-open-data` | threshold | the same, on data.ny.gov | optional `SOCRATA_APP_TOKEN` | on, no item uses it yet |
 | `checkbook-nyc` | threshold | a Checkbook NYC XML API query, summed | none | on, no item uses it yet |

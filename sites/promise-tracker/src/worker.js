@@ -1,13 +1,11 @@
-// Cloudflare Worker entry. Politician promise files come from the generated
-// registry. The NYC official roster is generated alongside (`npm run build`).
-import { politicians, seats } from './generated/registry.js';
-import { rosterPeople } from './generated/roster-people.js';
-import { rosterSeats } from './generated/roster-seats.js';
-import zips from '../data/geo/nyc-zips.json';
+// Cloudflare Worker entry. Politician files come from the generated registry; data/checks.json holds the result of the
+// last record check (scripts/check-records.mjs) and decides what the public pages show.
+import { politicians } from './generated/registry.js';
+import checks from '../data/checks.json';
 import { createApp } from './app.js';
 import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
-const app = createApp(politicians, { seats, zips, rosterPeople, rosterSeats });
+const app = createApp(politicians, { checks });
 
 export default {
   // A page load on an old address goes to the new name-matching address (packages/hosts).

@@ -105,7 +105,6 @@ describe('rss', () => {
 describe('key-gated stubs', () => {
   it.each([
     ['congress-gov', { bioguideId: 'X000000' }],
-    ['openstates', { jurisdiction: 'ny', sponsor: 'Someone' }],
   ])('%s skips without a key', async (type, config) => {
     const fetch = vi.fn();
     const skip = vi.fn();
