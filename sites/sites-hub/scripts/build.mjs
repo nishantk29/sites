@@ -72,7 +72,7 @@ const top = ({ h1 = false, current = '' } = {}) => {
 const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_SCRIPT;
 const FOOT = foot();
 // The home page alone says where the name comes from.
-const WHY = `<p class="why"><strong>Why the name?</strong> I’m an Arsenal fan. The Spurs here are Tottenham, not San Antonio.</p>`;
+const WHY = `<p class="why"><strong>Why the name?</strong> I’m an Arsenal fan.</p>`;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">

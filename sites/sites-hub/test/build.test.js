@@ -125,3 +125,7 @@ test('the 3D keeps scrolling light: it starts after the page, and shadows are re
   assert.match(scene, /shadowMap\.autoUpdate = false/);
   assert.match(scene, /compileAsync/);
 });
+
+test('the homepage foot says why the site is called Hate the Spurs, in the short wording', () => {
+  assert.match(html, /<p class="why"><strong>Why the name\?<\/strong> I’m an Arsenal fan\.<\/p>/);
+});
