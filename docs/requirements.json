@@ -1470,6 +1470,15 @@
     },
     {
       "id": "R-165",
+      "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
+      "source": "coordinator ask 2026-12-23 (navigation score)",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-166",
       "rule": "Last Letter: a good word is ruled with one tap on its last letter, the letter pad is always on the turn screen, and the last ruling can be undone",
       "source": "owner ask 2026-12-23",
       "scope": "all",
