@@ -284,7 +284,7 @@ function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
 
 // Place the fan from the box's real width, on load and on every resize, so each card's exposed strip stays 44px or more
 // (wrapping onto more rows rather than squeezing). A lifted (selected) card must clear the row above it.
-const ROW_GAP = 24;
+const ROW_GAP = 16;
 function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
@@ -307,6 +307,8 @@ function handFan(seat, { resting, pick, legal }) {
     state: resting ? '' : ok.has(card.id) ? 'ok' : 'rest',
     onTap: resting ? null : (id) => {
       const on = session.selected.includes(id);
+      // One tap lifts a card, a second tap on the same card plays it.
+      if (pick === 1 && on && ok.has(id)) return dispatch({ type: 'play', id });
       if (pick === 1) session.selected = on ? [] : [id];
       else session.selected = on ? session.selected.filter((x) => x !== id) : session.selected.length < pick ? [...session.selected, id] : session.selected;
       session.message = '';
@@ -327,28 +329,33 @@ function handFan(seat, { resting, pick, legal }) {
   return box;
 }
 
-// The trick on the table: one slot per seat, in seat order. Between tricks the last trick stays up, dimmed, with who took it.
-function board() {
+// The table: each player's card lies where they sit, you at the bottom and play passing to your left. Between tricks the last
+// trick stays up with who took it. Names, scores and this hand's points live at each place, so there is no second score list.
+const PLACES = ['s', 'w', 'n', 'e'];
+function felt(viewer, { passing = false, note = null } = {}) {
   const g = session.game;
   const taken = g.points || publicView(g).taken; // a room sends the totals, never who took which card
   const showLast = !g.trick.length && g.lastTrick && g.phase === 'play';
   const plays = showLast ? g.lastTrick.plays : g.trick;
   const bySeat = new Map(plays.map((p) => [p.seat, p.card]));
-  const slots = session.names.map((name, seat) => {
+  const places = [0, 1, 2, 3].map((k) => {
+    const seat = (viewer + k) % 4;
     const c = bySeat.get(seat);
-    return h('div', { class: `ht-slot${showLast && g.lastTrick.winner === seat ? ' ht-slot--won' : ''}` },
-      c ? cardNode(c) : h('div', { class: 'ht-slot__empty', 'aria-hidden': 'true' }, ''),
-      h('span', { class: `ht-slot__who${seat === g.turn && g.phase === 'play' ? ' ht-slot__who--turn' : ''}`, 'data-zone': seatZone(seat) },
-        h('strong', {}, name), h('span', {}, `${g.scores[seat]} pts`), h('span', { 'data-count': `taken-${seat}` }, `+${taken[seat]} now`),
-        session.tags?.[seat] === 'away' ? h('span', {}, 'away') : null));
+    const turn = !passing && seat === g.turn && g.phase === 'play';
+    const won = showLast && g.lastTrick.winner === seat;
+    const away = session.tags?.[seat] === 'away';
+    return h('div', { class: `ft-place ft-place--${PLACES[k]}${turn ? ' ft-place--turn' : ''}${won ? ' ht-slot--won' : ''}`, role: 'listitem', 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
+      h('div', { class: 'ft-who' },
+        h('span', { class: 'ft-who__name' }, nameOf(seat)),
+        h('span', { class: 'ft-who__meta' }, away ? 'away' : h('span', {}, plural(g.scores[seat], 'point'), passing ? null : h('span', { 'data-count': `taken-${seat}` }, taken[seat] ? `, +${taken[seat]} now` : '')))),
+      h('div', { class: 'ft-slot' }, c ? cardNode(c) : h('span', { class: 'ft-slot__empty', 'aria-hidden': 'true' })));
   });
-  const caption = showLast
-    ? `Last trick: ${nameOf(g.lastTrick.winner)} took it${g.lastTrick.points ? `, ${plural(g.lastTrick.points, 'point')}` : ''}.`
-    : g.trickNo === 0 && !g.trick.length ? 'The 2 of clubs leads the first trick.' : `Trick ${g.trickNo + 1} of 13.`;
-  const broken = g.broken ? 'Hearts are broken.' : 'Hearts are not broken yet.';
-  return h('div', { class: `ht-board${showLast ? ' ht-board--done' : ''}`, 'aria-label': 'The trick' },
-    h('div', { class: 'ht-trick', 'data-zone': 'deck' }, ...slots),
-    h('p', { class: 'ht-facts', 'aria-live': 'polite' }, `${caption} ${broken} Hand ${g.round}, pass: ${DIRECTION_WORD[g.direction]}.${computersLine()}`));
+  const caption = note ?? (showLast
+    ? `${nameOf(g.lastTrick.winner)} took it${g.lastTrick.points ? `, ${plural(g.lastTrick.points, 'point')}` : ''}.`
+    : g.trickNo === 0 ? `Hand ${g.round}, pass: ${DIRECTION_WORD[g.direction]}. The 2 of clubs leads.` : `Trick ${g.trickNo + 1} of 13${g.broken ? ', hearts are broken' : ''}.`);
+  return h('section', { class: `ft-felt ht-board${passing ? ' ft-felt--bare' : ''}${showLast ? ' ht-board--done' : ''}`, 'aria-label': 'The table', 'data-zone': 'deck' },
+    h('div', { class: 'ft-places ht-trick', role: 'list', 'aria-label': 'Players' }, ...places),
+    h('p', { class: `ft-note${showLast ? ' ft-note--big' : ''}`, 'aria-live': 'polite' }, `${caption}${session.mode === 'room' ? computersLine() : ''}`));
 }
 
 const computersLine = () => {
@@ -369,7 +376,21 @@ function menuBar() {
   return bar;
 }
 
-const handTitle = (seat) => `${session.mode === 'pass' ? `${nameOf(seat)}, your` : 'Your'} hand (${session.game.hands[seat].length})`;
+// One screen: the table, then your status, hand and button under your thumb.
+function playScreen(table, status, hand, action) {
+  return h('main', { class: 'screen ht-table ft-screen', id: 'main' },
+    menuBar(),
+    h('div', { class: 'ft-grid ft-grid--solo' },
+      table,
+      h('div', { class: 'ft-dock' },
+        h('div', { class: 'ft-status' }, ...status),
+        hand,
+        h('div', { class: 'ht-actions' }, action))));
+}
+
+const statusLine = (hint) => (session.message
+  ? h('p', { class: 'ht-message', role: 'alert' }, session.message)
+  : h('p', { class: 'ht-hint', role: 'status' }, hint));
 
 function tableScreen() {
   const g = session.game;
@@ -382,25 +403,15 @@ function tableScreen() {
   const legal = resting ? [] : legalPlays(g, seat);
   const picked = session.selected[0];
   const canPlay = !resting && picked && legal.some((c) => c.id === picked);
-  const hint = resting ? (room ? (g.turn ? waitingFor(g.turn) : 'Playing your card.') : `${nameOf(g.turn)} is thinking.`)
-    : canPlay ? 'Press Play, or tap another card.'
+  const hint = resting ? (room ? (g.turn ? waitingFor(g.turn) : 'Playing your card.') : session.lastMove || `${nameOf(g.turn)} is thinking.`)
+    : canPlay ? 'Tap it again to play it.'
     : g.trickNo === 0 && !g.trick.length ? 'Tap the 2 of clubs to lead.'
-    : 'Tap a highlighted card. Follow the suit led if you can.';
-  const actions = h('div', { class: 'ht-actions' }, btn('Play', () => dispatch({ type: 'play', id: picked }), 'primary', { disabled: canPlay ? null : true }));
-
-  return h('main', { class: 'screen ht-table', id: 'main' },
-    menuBar(),
-    h('div', { class: 'ht-layout' },
-      h('section', { class: 'ht-centre', 'aria-label': 'The table' },
-        room ? roomHeading(resting ? (g.turn ? `${nameOf(g.turn)} is playing` : 'You played') : 'Your turn', !resting)
-          : h('h1', { class: 'ht-h1' }, resting ? `${nameOf(g.turn)} is playing` : `${nameOf(g.turn)} to play`),
-        session.lastMove ? h('p', { class: 'ht-last', role: 'status' }, session.lastMove) : null,
-        board()),
-      h('section', { class: 'ht-mine' },
-        h('h2', { class: 'ht-h2' }, handTitle(seat)),
-        handFan(seat, { resting, pick: 1, legal }),
-        session.message ? h('p', { class: 'ht-message', role: 'alert' }, session.message) : h('p', { class: 'ht-hint', role: 'status' }, hint),
-        actions)));
+    : 'Follow the suit led if you can.';
+  const title = room ? roomHeading(resting ? (g.turn ? `${nameOf(g.turn)} is playing` : 'You played') : 'Your turn', !resting)
+    : h('h1', { class: 'ht-h2 ht-turn' }, resting ? `${nameOf(g.turn)} is playing` : session.mode === 'pass' ? `${nameOf(g.turn)}, your turn` : 'Your turn');
+  return playScreen(felt(seat), [title, statusLine(hint)],
+    handFan(seat, { resting, pick: 1, legal }),
+    btn('Play', () => dispatch({ type: 'play', id: picked }), 'primary', { disabled: canPlay ? null : true }));
 }
 
 // The pass: choose three cards for the player in the pass direction. Computers choose as soon as it is their turn.
@@ -411,23 +422,14 @@ function passScreen(seat, resting) {
   const left = 3 - session.selected.length;
   const room = session.mode === 'room';
   const hint = resting ? (room ? `Your cards are on their way to ${target}. ${waitingLine('to pass')}` : `${nameOf(g.turn)} is choosing three cards.`)
-    : ready ? `Press Pass to give these three to ${target}.`
-    : `Choose ${plural(left, 'more card')} to pass. Tap a card again to take it back.`;
-  return h('main', { class: 'screen ht-table', id: 'main' },
-    menuBar(),
-    h('div', { class: 'ht-layout' },
-      h('section', { class: 'ht-centre', 'aria-label': 'The pass' },
-        h('p', { class: 'ht-eyebrow', 'data-zone': 'deck' }, `Hand ${g.round}`),
-        room ? roomHeading(resting ? 'Cards passed' : `Pass three cards ${DIRECTION_WORD[g.direction]}`, !resting)
-          : h('h1', { class: 'ht-h1' }, resting ? `${nameOf(g.turn)} is passing` : `Pass three cards ${DIRECTION_WORD[g.direction]}`),
-        h('p', { class: 'f-text' }, `${session.mode !== 'pass' ? 'You pass' : `${nameOf(seat)} passes`} to ${target}. Keep the low cards and send away the Queen of Spades, high spades and high hearts.`),
-        session.lastMove ? h('p', { class: 'ht-last', role: 'status' }, session.lastMove) : null,
-        h('p', { class: 'ht-facts' }, `Scores: ${session.names.map((n, i) => `${n} ${g.scores[i]}`).join(', ')}.`)),
-      h('section', { class: 'ht-mine' },
-        h('h2', { class: 'ht-h2' }, handTitle(seat)),
-        handFan(seat, { resting, pick: 3, legal: g.hands[seat] }),
-        session.message ? h('p', { class: 'ht-message', role: 'alert' }, session.message) : h('p', { class: 'ht-hint', role: 'status' }, hint),
-        h('div', { class: 'ht-actions' }, btn(`Pass to ${target}`, () => dispatch({ type: 'passCards', ids: session.selected.slice() }), 'primary', { disabled: ready ? null : true })))));
+    : ready ? 'Ready. Press the button to pass them.'
+    : `Choose ${plural(left, 'more card')}. High hearts and spades are good ones to lose.`;
+  const title = room ? roomHeading(resting ? 'Cards passed' : `Pass three cards ${DIRECTION_WORD[g.direction]}`, !resting)
+    : h('h1', { class: 'ht-h2 ht-turn' }, resting ? `${nameOf(g.turn)} is passing` : `Pass three cards ${DIRECTION_WORD[g.direction]}`);
+  const note = `Hand ${g.round}, pass: ${DIRECTION_WORD[g.direction]}. ${session.mode === 'pass' ? `${nameOf(seat)} passes` : 'You pass'} to ${target}.`;
+  return playScreen(felt(seat, { passing: true, note }), [title, statusLine(hint)],
+    handFan(seat, { resting, pick: 3, legal: g.hands[seat] }),
+    btn(`Pass to ${target}`, () => dispatch({ type: 'passCards', ids: session.selected.slice() }), 'primary', { disabled: ready ? null : true }));
 }
 
 function resultScreen() {

@@ -45,29 +45,28 @@ body.f-std{--f-band:#571046}
 .ew-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
 .ew-modes .ew-btn{padding:0 var(--f-s3)}
 .ew-names{display:grid;gap:var(--f-s3)}
-.ew-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s3)}
 .ew-hint,.ew-last,.ew-message{margin:0;font-size:17px;line-height:1.35}
 .ew-message{font-weight:700;color:var(--f-danger-ink)}
 .ew-last{font-weight:700}
 .ew-bar{display:flex}
 
-/* players: a name, the cards in hand and the points; whose turn it is gets the accent with ink text */
-.ew-players{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--f-s2)}
-.ew-player{display:grid;gap:0;min-height:44px;padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-card)}
+/* the players across the top of the table; whose turn it is gets the accent with ink text */
+.ew-players{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s1) var(--f-s2);width:100%}
+.ew-player{display:grid;justify-items:center;align-content:start;min-width:5rem;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-field)}
 .ew-player--turn{background:var(--f-accent);color:var(--f-on-accent)}
-.ew-player__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.ew-player__name{font-size:17px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
 .ew-player__meta{font-size:15px;line-height:1.25}
 
-/* the board: stock, top card and the suit in play on one panel */
-.ew-board{display:grid;grid-template-columns:auto auto 1fr;gap:var(--f-s4);align-items:start;padding:var(--f-s4) 0}
-.ew-pile{display:grid;gap:var(--f-s2);justify-items:center;--ew-pw:72px}
+/* the middle of the table: stock, top card and the suit in play */
+.ew-board{display:flex;justify-content:center;align-items:flex-start;gap:var(--f-s5);--ew-pw:var(--ft-tw)}
+.ew-pile{display:grid;gap:var(--f-s1);justify-items:center}
 .ew-pile .ct-card{position:relative;width:var(--ew-pw);height:calc(var(--ew-pw) * 1.5)}
-.ew-back{align-items:center;justify-content:center;background:var(--f-wash)}
+.ew-pile .ew-cap{margin:0;font-size:15px}
+.ew-back{align-items:center;justify-content:center;background:color-mix(in srgb,var(--f-ink) 14%,transparent)}
 .ew-back__n{font-size:28px;font-weight:700}
-.ew-suitbadge{display:grid;gap:var(--f-s1);justify-items:center;align-self:stretch;align-content:center;text-align:center;min-width:0}
+.ew-suitbadge{display:grid;gap:var(--f-s1);justify-items:center;align-content:center;text-align:center;min-width:5rem;align-self:stretch}
 .ew-suitbadge__glyph{font-size:64px;line-height:1}
-.ew-suitbadge--red .ew-suitbadge__glyph{color:var(--f-danger-ink)}
-.ew-suitbadge__text{display:grid;gap:0;font-size:17px}
+.ew-suitbadge__text{display:grid;gap:0;font-size:15px}
 .ew-suitbadge__text strong{font-size:20px}
 
 /* cards: the index (rank and suit) sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card
@@ -86,11 +85,9 @@ body.f-std{--f-band:#571046}
 .ct-card.ew-card.ct-card--red{color:#B3161F}
 .ew-hand .ct-card.ew-card--ok{--ct-face:#F1EFFF}
 .ct-card.ew-card.ct-card--selected{border:3px solid var(--f-accent);border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
-.ew-hand{position:relative;width:100%;margin-top:var(--f-s4);--ew-cw:72px}
+.ew-hand{position:relative;width:100%;margin-top:var(--f-s2);--ew-cw:56px}
 .ew-hand .ct-card{position:absolute}
-.ew-mine,.ew-centre{display:grid;gap:var(--f-s3);align-content:start}
-.ew-layout{display:grid;gap:var(--f-s5)}
-.ew-table{max-width:var(--f-col)}
+.ew-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--f-s2)}
 
 /* scores */
 .ew-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
@@ -114,26 +111,29 @@ body.f-std{--f-band:#571046}
 .ew-curtain__panel .ew-btn{width:100%}
 .ew-result .ew-btn{margin-top:var(--f-s2)}
 
+@media (min-width:25rem){
+  .ew-hand{--ew-cw:64px}
+}
 @media (min-width:48rem){
-  .ew-table{max-width:64rem}
-  .ew-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--f-s7);align-items:start}
-  .ew-hand{--ew-cw:88px}
-  .ew-pile{--ew-pw:88px}
   .ew-h1{font-size:40px}
-  .ew-players{grid-template-columns:1fr 1fr}
   .ew-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
   .ew-result{max-width:44rem}
 }
-/* a tablet's left column is narrow: the suit in play drops under the two piles, glyph beside its label */
-@media (min-width:48rem) and (max-width:63.99rem){
-  .ew-board{grid-template-columns:auto auto;justify-content:space-around}
-  .ew-suitbadge{grid-column:1 / -1;grid-auto-flow:column;justify-content:center;align-items:center;gap:var(--f-s4)}
+@media (min-width:48rem) and (min-height:44rem){
+  .ew-hand{--ew-cw:88px}
 }
-@media (min-width:64rem){
-  .ew-table{max-width:76rem}
-  .ew-hand{--ew-cw:112px}
-  .ew-pile{--ew-pw:112px}
-  .ew-layout{padding-top:var(--f-s5)}
+@media (min-width:100rem) and (min-height:56rem){
+  .ew-hand{--ew-cw:120px}
+}
+/* short screens: smaller cards, so the table, your hand and the buttons are all in view */
+@media (max-height:44rem){
+  .ew-hand{--ew-cw:48px;margin-top:var(--f-s1)}
+  .ew-player{min-width:4rem}
+  .ew-pile .ew-cap{display:none}
+  .ew-suitbadge__glyph{font-size:40px}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
+  .ew-hand{--ew-cw:46px}
 }
 @media (prefers-reduced-motion:reduce){
   .ew-btn{transition:none}
