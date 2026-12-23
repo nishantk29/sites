@@ -13,7 +13,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .battle h2 { font-weight: 400; word-spacing: -0.14em; }
 .battle h1 span, .am { font-family: 'Abyssinica SIL', serif; }
 .battle h1 span { margin-left: var(--s3); font-size: 28px; letter-spacing: 0; }
-.theatre .lesson dt { color: #9fc0ff; }
+.theatre .lesson dt { color: #b4cdff; }
 .theatre .lesson div:first-child dt { color: #b8e6a0; }
 .theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
