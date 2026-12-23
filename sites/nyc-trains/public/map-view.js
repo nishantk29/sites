@@ -274,6 +274,7 @@ export function initMapView(ctx) {
     const m = S.map;
     if (!on || !m || !S.train) { stopRide(); renderTrain(); return; }
     S.ride = S.train; S.mode = null;
+    if (innerWidth < 768) stage.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' }); // map on top, the next stops just under it
     m.easeTo({ zoom: Math.max(m.getZoom(), 15.2), pitch: S.three ? 62 : 0, duration: reduce.matches ? 0 : 700 });
     let anchor = null;
     const step = () => {
