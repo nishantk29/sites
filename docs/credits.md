@@ -497,7 +497,7 @@ Reused code, fonts and data:
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
-
+Figures and rules come from the public sources linked on each page. The site explains the system and gives no medical, legal or insurance advice.
 
 ## Manuals
 

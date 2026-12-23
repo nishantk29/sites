@@ -902,6 +902,7 @@
    "title": "Health Care",
    "attribution": "Each page links its sources. The diagrams are drawn by the site's own code from US government and published survey figures.",
    "inspiredBy": [],
+   "note": "Figures and rules come from the public sources linked on each page. The site explains the system and gives no medical, legal or insurance advice.",
    "reusedCode": [
     {
      "name": "Bricolage Grotesque (typeface)",
