@@ -112,3 +112,14 @@ test('no sideways scroll, and every mark at the foot is a full tap target', asyn
     expect(box.height).toBeGreaterThanOrEqual(44);
   }
 });
+
+// A screen taller than the window can be scrolled inside, and then one swipe no longer means one site. The heights are what is
+// left of real phones once the browser's own bars are up.
+for (const [width, height] of [[390, 664], [360, 560], [844, 390], [768, 1024], [1280, 720]]) {
+  test.describe(`a ${width}x${height} screen`, () => {
+    test.use({ viewport: { width, height } });
+    test('holds the whole of every site', async ({ page }) => {
+      for (const [i, h] of (await page.locator('.site').evaluateAll((els) => els.map((e) => e.offsetHeight))).entries()) expect(h, SITES[i].name).toBeLessThanOrEqual(height);
+    });
+  });
+}
