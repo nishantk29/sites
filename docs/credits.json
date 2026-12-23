@@ -120,15 +120,8 @@
   },
   {
    "app": "games/code-breaker",
-   "title": "Code Breaker",
-   "inspiredBy": [
-    {
-     "name": "Mastermind (board game)",
-     "by": "Mordecai Meirowitz",
-     "url": "https://en.wikipedia.org/wiki/Mastermind_(board_game)",
-     "kind": "game"
-    }
-   ],
+   "title": "Running Order",
+   "inspiredBy": [],
    "reusedCode": [
     {
      "name": "Geist (typeface)",
@@ -140,7 +133,7 @@
      ]
     }
    ],
-   "note": "The solo code-breaking puzzle follows the Mastermind peg-guessing mechanic. Its ranks, hints and case file are original."
+   "note": "An original puzzle: the rules, the cars and their art were made for this game."
   },
   {
    "app": "games/code-duel",

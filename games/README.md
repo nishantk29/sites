@@ -12,7 +12,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `bluff-dice` | Live |
 | `brass-wallet` | Live |
 | `clue-board` | Live |
-| `code-breaker` | Live (solo Mastermind) |
+| `code-breaker` | Live (freight yard puzzle, was Code Breaker) |
 | `code-duel` | Placeholder (README only) |
 | `council-night` | Live (The Gilded Chamber) |
 | `cribbage` | Built, not live yet (you against the computer, or pass the phone; rooms later; hub entry hidden until approved) |

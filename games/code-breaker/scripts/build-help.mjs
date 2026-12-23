@@ -13,8 +13,8 @@ const SHELL_TOP = `<!doctype html>
 <meta charset="utf-8">
 <!-- gk-theme {} --><!-- /gk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How to play | Code Breaker</title>
-<meta name="description" content="How to play Code Breaker, a puzzle for one player.">
+<title>How to play | Running Order</title>
+<meta name="description" content="How to play Running Order, a freight yard puzzle for one player.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#272C3F" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#272C3F" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@ const SHELL_TOP = `<!doctype html>
 </head>
 <body class="f-std">
 <a class="f-skip" href="#main">Skip to content</a>
-<!-- gk-header {"name":"Code Breaker","menu":true} --><!-- /gk-header -->
+<!-- gk-header {"name":"Running Order","menu":true} --><!-- /gk-header -->
 <main id="main" class="f-textpage">
 `;
 const SHELL_BOTTOM = `
