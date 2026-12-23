@@ -154,7 +154,7 @@ body.f-std{--f-band:#16225E}
 .sp-level__row .sp-btn{padding:0 var(--f-s2)}
 
 /* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of the front page. */
-.f-std .sp-btn.f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
+.f-std .sp-btn.f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
 .f-std .sp-btn.f-btn:disabled{background:transparent}
 .ct-card.sp-card:hover,.ct-card.sp-card:active{box-shadow:none}
 .f-std .sp-btn.f-btn:hover,.f-std .sp-btn.f-btn:active{box-shadow:none;transform:none}

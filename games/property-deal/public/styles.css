@@ -133,3 +133,6 @@
 
 /* The table look: Property Deal wears a brick coral at the top and the foot (table.css). */
 body.f-std{--f-band:#561E10}
+
+/* set-up is a short form: keep it one comfortable column on wide screens, not the width of the table */
+.screen.pd-setup{max-width:40rem}

@@ -18,7 +18,7 @@
 .f-std details{border:0;background:none}
 
 /* In play every action looks like something to press; the underlined words are for the front page. */
-.f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
+.f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
 
 /* no outline round the room forms */
 .f-std .rm-card{border:0;box-shadow:none;background:none;padding-inline:0}
