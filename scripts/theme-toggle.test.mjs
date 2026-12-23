@@ -290,7 +290,7 @@ async function settingsChoice(browser, app, pagePath, where) {
   const ctx = await browser.newContext(OPTS('light'));
   await ctx.addInitScript(FLASH);
   const page = await ctx.newPage();
-  const pick = async (label) => { await page.goto(app.base + '/settings', { waitUntil: 'load' }); await page.getByLabel(label, { exact: false }).first().check(); await page.getByRole('button', { name: 'Save' }).click(); await page.waitForURL(/\/settings\?saved=1/); };
+  const pick = async (label) => { await page.goto(app.base + '/settings', { waitUntil: 'load' }); await page.getByRole('radio', { name: label }).first().check(); await page.getByRole('button', { name: 'Save' }).click(); await page.waitForURL(/\/settings\?saved=1/); };
   await pick('Dark');
   const ck = (await ctx.cookies()).find((c) => c.name === 'theme');
   assert.equal(ck?.value, 'dark', `${where}: Settings writes the cookie`);
@@ -395,7 +395,9 @@ for (const [engine, browser] of launched) {
     if (hub) {
       const game = apps.find((a) => a.id === 'games/two-truths') || apps.find((a) => a.kind === 'game' && a !== hub);
       const ctx = await newCtx(browser, OPTS('light')); const p = await ctx.newPage();
-      await p.goto(hub.base + '/'); await p.locator('[data-theme-toggle]').first().click();
+      await p.goto(hub.base + '/');
+      if (await p.locator('[popover] [data-theme-toggle]').count()) await p.locator('[popovertarget]').first().click();
+      await p.locator('[data-theme-toggle]').first().click();
       await p.goto(game.base + '/'); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark', `${engine}: game follows the hub`);
       await p.goBack(); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark', `${engine}: back at the hub, still dark`);
       await p.goto(game.base + '/help'); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark');

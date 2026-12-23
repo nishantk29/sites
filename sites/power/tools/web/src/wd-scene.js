@@ -103,7 +103,7 @@ export function buildWind() {
     tower(w, x, z, FLOOR, y - 2 * k, 1.3 * k, 0.8 * k, 0, TAU, WD.TOWER, WD.TOWER);
     w.bb(x - 2 * k, x + 3.6 * k, y - 1.8 * k, y + 1.6 * k, z - 1.3 * k, z + 1.3 * k, WD.SHELL, 0.7 * k);
     const hub = make('farm', 'rotor', { at: [x - 2.9 * k, y, z], spin: SPIN });
-    rotorBlades(hub, BLADE * k, ph, 7, 6);
+    rotorBlades(hub, BLADE * k, ph, 10, 9);
     hub.lathe([[-1.3 * k, 0], [-0.8 * k, 0.8 * k], [0.9 * k, 0.95 * k], [0.9 * k, 0]], 0, TAU, WD.SHELL, -1, 24);
   }
   return out;

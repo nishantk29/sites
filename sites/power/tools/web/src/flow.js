@@ -70,6 +70,8 @@ export function makeFlow(count, path = gasPath, seed = 7) {
   const mesh = new LineSegments(g, mat);
   mesh.frustumCulled = false;
   const heads = specks(count, 46);
+  // a path may ask for specks along the streak's tail too, so a moving gust reads as one soft comet, not a dash
+  const T = path.trail || 0, trail = T ? specks(count * T, 46) : null;
 
   const c = new Color(), a = [0, 0, 0], b = [0, 0, 0];
   // t: seconds of flow so far; bg: the stage colour (streaks fade into it); focus: Set of parts to keep bright, or null
@@ -79,6 +81,7 @@ export function makeFlow(count, path = gasPath, seed = 7) {
       const s = seeds[i], u = (((s.u + t * path.speed * s.v) % 1) + 1) % 1;
       path.place(u, s, a, t); path.place(Math.max(0, u - path.tail), s, b, t);
       if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > (path.reach || 1.5)) { b[0] = a[0]; b[1] = a[1]; b[2] = a[2]; } // a streak never spans a jump in the path
+      if (path.skip && u < path.skip) { b[0] = a[0]; b[1] = a[1]; b[2] = a[2]; } // a streak has no tail until it has left the source
       const o = i * 6;
       pos[o] = a[0]; pos[o + 1] = a[1]; pos[o + 2] = a[2]; pos[o + 3] = b[0]; pos[o + 4] = b[1]; pos[o + 5] = b[2];
       path.tint(u, c, dark);
@@ -89,6 +92,20 @@ export function makeFlow(count, path = gasPath, seed = 7) {
       ht[hi] = c.r * boost; ht[hi + 1] = c.g * boost; ht[hi + 2] = c.b * boost;
       heads.size[i] = path.size(u) * (0.7 + s.j * 0.6) * (dark ? 1 : path.day || 1); // a path may want bigger specks by day
       heads.alpha[i] = Math.min(1, k * path.alpha(u) * (dark ? 1 : path.day || 1));
+      if (trail) {
+        const ha = heads.alpha[i], hs = heads.size[i];
+        for (let j = 1; j <= T; j++) {
+          const f = j / (T + 1), ti = i * T + j - 1, p3 = ti * 3;
+          path.place(Math.max(0, u - path.tail * f), s, b, t);
+          const jump = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > (path.reach || 1.5);
+          trail.pos[p3] = b[0]; trail.pos[p3 + 1] = b[1]; trail.pos[p3 + 2] = b[2];
+          trail.tint[p3] = ht[hi]; trail.tint[p3 + 1] = ht[hi + 1]; trail.tint[p3 + 2] = ht[hi + 2];
+          trail.size[ti] = hs * (1 - f * 0.45);
+          trail.alpha[ti] = jump ? 0 : ha * (1 - f) * 0.85;
+        }
+        path.place(Math.max(0, u - path.tail), s, b, t);
+        if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > (path.reach || 1.5)) { b[0] = a[0]; b[1] = a[1]; b[2] = a[2]; }
+      }
       c.lerp(bg, 1 - k);
       col[o] = c.r * boost; col[o + 1] = c.g * boost; col[o + 2] = c.b * boost;
       col[o + 3] = c.r * 0.55 + bg.r * 0.45; col[o + 4] = c.g * 0.55 + bg.g * 0.45; col[o + 5] = c.b * 0.55 + bg.b * 0.45;
@@ -96,6 +113,7 @@ export function makeFlow(count, path = gasPath, seed = 7) {
     g.attributes.position.needsUpdate = true;
     g.attributes.color.needsUpdate = true;
     heads.changed();
+    if (trail) trail.changed();
   }
-  return { mesh, material: mat, heads, update };
+  return { mesh, material: mat, heads, trail, update };
 }

@@ -47,8 +47,8 @@ test('every page wears the kit top bar and footer, and Help has a page of its ow
     const html = read(page);
     assert.match(html, /<body class="f-std">/, page);
     assert.match(html, /<a class="f-skip" href="#main">/, page);
-    assert.match(html, /<!-- gk-header \{"name":"Table Questions"\} --><header class="f-header f-header--game">/, page);
-    assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Table Questions","menu":true\} --><header class="f-header f-header--game">/, page);
+    assert.match(html, /<!-- gk-footer \{"sites":true\} --><footer class="f-footer f-footer--game">/, page);
     assert.doesNotMatch(html, /All games/, page);
   }
   for (const page of ['public/help.html', 'public/404.html']) {

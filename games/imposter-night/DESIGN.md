@@ -41,3 +41,8 @@ Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at l
 
 - The canvas is paper-coloured in dark mode on purpose: stroke colours are chosen for light paper.
 - Settings show their help text under the field, always visible.
+
+## The table look
+
+Imposter Night wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a deep rose: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

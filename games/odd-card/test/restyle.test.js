@@ -57,15 +57,15 @@ test('the kit is linked first, and the game sets exactly the five per-site hooks
   const root = vars(rootBlock(CSS));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(root[k], k);
   assert.equal(root['--f-accent'], '#0E7C7B');
-  assert.equal(root['--f-on-accent'], '#FFF7E6');
+  assert.equal(root['--f-on-accent'], '#F0FCFA');
 });
 
 test('dark mode follows the phone: prefers-color-scheme with the kit guard, and an explicit dark override', () => {
   const dark = vars(darkBlock(CSS));
-  assert.equal(dark['--f-bg'], '#0B0B0D');
-  assert.equal(dark['--f-ink'], '#FFF7E6');
+  assert.equal(dark['--f-bg'], '#061C1C');
+  assert.equal(dark['--f-ink'], '#F0FCFA');
   assert.match(CSS, /@media \(prefers-color-scheme: dark\)\{:root:not\(\[data-theme="light"\]\)\{/);
-  assert.match(CSS, /:root\[data-theme="dark"\]\{--f-bg:#0B0B0D/);
+  assert.match(CSS, /:root\[data-theme="dark"\]\{--f-bg:#061C1C/);
   assert.match(read('index.html'), /<meta name="color-scheme" content="light dark">/);
 });
 
@@ -87,8 +87,8 @@ test('text pairs are 4.5:1 or better in light and dark; the accent is a fill onl
     assert.ok(ratio(rgb(v['--f-ink']), rgb(v['--f-line'].length === 7 ? v['--f-line'] : '#808080')) >= 1, 'line parses');
   }
   // the accent as text on the dark page is below 4.5:1, so it is only ever a fill or a border
-  assert.ok(ratio(rgb('#0E7A4B'), rgb('#0B0B0D')) < 4.5);
-  assert.ok(ratio(rgb('#0E7A4B'), rgb('#0B0B0D')) >= 3, 'the accent border still reads as a non-text 3:1 edge');
+  assert.ok(ratio(rgb('#0E7A4B'), rgb('#061C1C')) < 4.5);
+  assert.ok(ratio(rgb('#0E7A4B'), rgb('#061C1C')) >= 3, 'the accent border still reads as a non-text 3:1 edge');
   // the danger text on the sheet and the cards
   assert.ok(ratio(rgb('#FFB0AA'), rgb('#0A5A38')) >= 4.5, 'danger on a sheet');
 });
