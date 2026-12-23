@@ -1,5 +1,5 @@
 // Property Deal computer opponent: Easy / Medium / Hard. Pure (no DOM, no Math.random); every choice is seeded from the game.
-// Easy   = the engine's simple computer with about one move in four replaced by a random legal move.
+// Easy   = the engine's simple computer with about one move in three replaced by a random legal move.
 // Medium = a short determinized search (information-set Monte Carlo tree search, Cowling, Powley and Whitehouse 2012).
 // Hard   = a longer search. Both play the next few turns with the hand-written heuristic below, then stop and read a
 //          position score (sets, progress, bank, hand) instead of playing to the end of the game, which would be too slow.
@@ -11,7 +11,7 @@ import { createRng } from './card-table/cards.js';
 import { COLOURS, ALL_COLOURS, HAND_LIMIT, roofsToWin, PLAYS_PER_TURN } from './cards-data.js';
 import { apply, legalMoves, botMove, actorOf, rentFor, fullColours, assetValue, roofsOf, surveyCount, loosePlots } from './engine.js';
 
-export const EASY_NOISE = 0.25;
+export const EASY_NOISE = 0.35;
 const HORIZON = 36; // moves a rollout plays before the position is scored
 
 // Hard's 280 ms cap binds first on a phone; the iteration count is the ceiling on a fast machine.
