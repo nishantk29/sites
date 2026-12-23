@@ -65,13 +65,13 @@ export function pairsFor(from, to, stations, entrances) {
     for (const b of B) {
       if (a.s.id === b.s.id) continue;
       const between = distM(a.s, b.s);
-      const routes = (a.s.routes || []).filter((r) => (b.s.routes || []).includes(r));
+      const routes = served(a.s).filter((r) => served(b.s).includes(r));
       if (routes.length) { pairs.push({ a, b, routes, between, via: null }); continue; }
       const cand = [];
       for (const t of subway) {
         if (t.id === a.s.id || t.id === b.s.id) continue;
-        const r1 = (t.routes || []).filter((r) => (a.s.routes || []).includes(r));
-        const r2 = (t.routes || []).filter((r) => (b.s.routes || []).includes(r));
+        const r1 = served(t).filter((r) => served(a.s).includes(r));
+        const r2 = served(t).filter((r) => served(b.s).includes(r));
         if (!r1.length || !r2.length) continue;
         const detour = distM(a.s, t) + distM(t, b.s);
         if (detour > between * 1.5 + 600) continue; // not on the way
@@ -88,8 +88,11 @@ export function pairsFor(from, to, stations, entrances) {
 function terminals(stations) {
   const by = new Map();
   for (const s of stations) if (s.sys === 'subway') { const a = by.get(s.name); if (a) a.push(s); else by.set(s.name, [s]); }
-  return (name, route) => { const c = by.get(name) || []; return c.find((s) => (s.routes || []).includes(route)) || c[0]; };
+  return (name, route) => { const c = by.get(name) || []; return c.find((s) => served(s).includes(route)) || c[0]; };
 }
+
+// Every route the schedule has stopping at a station: its regular ones and the `also` ones (nights, weekends). Whether one is coming now is the live board's job.
+export const served = (s) => [...(s.routes || []), ...(s.also || [])];
 
 const rideMin = (m) => (m * 1.2) / RIDE_M_PER_MIN + DWELL_MIN;
 
