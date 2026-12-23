@@ -140,7 +140,8 @@
   .gr-table .gr-actions .gr-btn{padding:0 var(--f-s2)}
 }
 @media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
-  .gr-hand{--gr-cw:42px}
+  .gr-hand{--gr-cw:42px;margin-top:0}
+  .gr-table .ft-dock,.gr-table .ft-status{gap:var(--f-s1)}
 }
 @media (prefers-reduced-motion:reduce){
   .gr-btn{transition:none}
