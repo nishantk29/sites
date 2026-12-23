@@ -155,7 +155,6 @@
 .f-btn--primary{min-height:var(--f-btn-h);background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 .f-btn--secondary{background:transparent;border-color:var(--f-line);color:var(--f-ink)}
 .f-btn--danger{background:transparent;border-color:var(--f-danger);color:var(--f-danger)}
-.f-btn[disabled],.f-btn[aria-disabled="true"]{background:transparent;border:2px solid var(--f-line);color:var(--f-ink)}
 .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);container-type:inline-size}
 .f-btn-row > .f-btn{flex:1 1 auto}
 @container (max-width:30rem){.f-btn-row > .f-btn{flex-basis:100%}}
@@ -257,7 +256,6 @@
 .f-std .f-btn--primary,.f-std .f-btn--secondary{border-color:var(--f-ink)}
 .f-std .f-btn--secondary{color:var(--f-ink)}
 .f-std .f-btn--danger{color:var(--f-danger-ink);border-color:var(--f-danger-ink)}
-.f-std .f-btn[disabled],.f-std .f-btn[aria-disabled="true"]{border-width:var(--f-border);border-style:dashed;border-color:var(--f-ink)}
 .f-std .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
 
 /* card: a box (.f-box) or the page's one hero (.f-hero) with standard padding and spacing inside: class="f-box f-card". */
@@ -590,7 +588,12 @@
 :is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):active{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-press),transparent)}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):focus-visible{outline:var(--f-ix-ring) var(--f-ink);outline-offset:var(--f-ix-ring-offset)}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):is(:disabled,[aria-disabled="true"]){opacity:var(--f-ix-disabled);cursor:not-allowed;transform:none;box-shadow:none}
+/* loading: aria-busy on a button keeps its label, ignores taps and adds a small ring after it. The ring turns a finite 75 times at 400ms (30 s), never forever (AGENTS.md: no endless motion). */
+.f-btn[aria-busy="true"]{pointer-events:none;cursor:progress}
+.f-btn[aria-busy="true"]::after{content:"";flex:none;width:18px;height:18px;margin-left:var(--f-space-s2);border:2px solid currentColor;border-right-color:transparent;border-radius:var(--f-r-round);animation:f-btn-spin .4s linear 75}
+@keyframes f-btn-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){transition:none}:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:none}}
+@media (prefers-reduced-motion:reduce){.f-btn[aria-busy="true"]::after{animation:none}}
 /* Cross-document view transitions: a short cross-fade between pages, one ease, off under reduced motion (AGENTS.md, Motion). */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--f-ix-hover-ms);animation-timing-function:var(--f-ix-ease)}
