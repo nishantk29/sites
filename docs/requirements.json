@@ -1161,6 +1161,15 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-131",
+      "rule": "NYC Trains gains ride along (tap a train and follow it with its next stops), door-to-door directions and a 3D city as the main page, in the site's own look; smooth on a phone, nothing paid, no visitor location stored",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
