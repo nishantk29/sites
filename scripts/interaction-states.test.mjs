@@ -28,10 +28,11 @@ const skip = !pw && !REQUIRED ? 'playwright is not installed here; CI runs this 
 
 // ---- the spec, as the tests read it --------------------------------------------------------------------------------------------
 export const SPEC = {
-  hoverMove: 'matrix(1, 0, 0, 1, -2, -2)', // lift 2px up and left
-  hoverShadow: [6, 6, 0],                  // 6px hard shadow, no blur
+  hoverMove: 'matrix(1, 0, 0, 1, 0, -2)',   // lift 2px straight up (nothing slides sideways)
+  softMove: 'matrix(1, 0, 0, 1, 0, -3)',    // a game tile lifts 3px straight up (Nishant, 2026-12-23: no hard edge on tiles)
+  hoverShadow: [0, 6, 14],                 // one soft shadow, 6px down, 14px blur
   press: 'matrix(0.97, 0, 0, 0.97, 0, 0)',  // sink and scale .97
-  pressCardShadow: [5, 5, 0],              // a tappable card or tile shows its 5px offset shadow on press; a control shows none
+  pressCardShadow: [0, 2, 6],              // a tappable card or tile shows a small soft shadow on press; a control shows none
   hoverMs: '0.16s', pressMs: '0.12s',
   wash: { hover: 0.08, press: 0.14 },
   ring: { width: '3px', style: 'solid', offset: '3px' },
@@ -85,7 +86,7 @@ body{background:var(--bg);color:var(--ink)}body>main{display:grid;gap:20px;paddi
 <span id="probe" style="color:var(--ink)">ink</span>
 </main><script>document.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})</script></body></html>`;
 
-// id -> tier. raised lifts and casts a hard shadow, quiet takes an ink wash, field only shows the ring, display never moves.
+// id -> tier. raised lifts and casts a soft shadow, quiet takes an ink wash, field only shows the ring, display never moves.
 const KINDS = {
   primary: 'raised', secondary: 'raised', danger: 'raised', chip: 'raised', linkbtn: 'raised', icon: 'raised', toggle: 'raised', card: 'raised',
   row: 'quiet', seg: 'quiet', step: 'quiet', field: 'field', disabled: 'disabled', display: 'display',
@@ -111,7 +112,8 @@ function shadow(v) {
   const m = /^(.*?)\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/.exec(v.trim());
   if (!m) throw new Error(`unparsed box-shadow: ${v}`);
   if (!+m[2] && !+m[3] && !+m[4]) return null; // a 0 0 0 shadow draws nothing
-  return { color: colour(m[1]).key, x: +m[2], y: +m[3], blur: +m[4] };
+  const c = colour(m[1]);
+  return { color: c.key, alpha: c.alpha, x: +m[2], y: +m[3], blur: +m[4] };
 }
 
 // wait for the transitions only: an ambient background may loop forever and would never finish
@@ -154,7 +156,7 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
       assert.ok(parseFloat(hov.tdur) <= 0.001, `${at}: reduced motion: no transition (${hov.tdur})`);
       assert.equal(prs.transform, 'none', `${at}: reduced motion: no press movement`);
     } else {
-      assert.equal(hov.transform, SPEC.hoverMove, `${at}: hover lifts 2px up and left`);
+      assert.equal(hov.transform, SPEC.hoverMove, `${at}: hover lifts 2px straight up`);
       assert.equal(prs.transform, SPEC.press, `${at}: press sinks (scale .97)`);
       // Odd Card turns its own animations off on low-end devices (html.flat), which is its documented choice
       const flat = await page.evaluate(() => document.documentElement.classList.contains('flat'));
@@ -162,17 +164,34 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
       if (!flat) assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
     }
     const hs = shadow(hov.shadow);
-    assert.ok(hs, `${at}: hover has a hard shadow`);
-    assert.deepEqual([hs.x, hs.y, hs.blur], SPEC.hoverShadow, `${at}: hover shadow 6px 6px 0`);
-    assert.equal(hs.color, ink, `${at}: hover shadow is the page ink (light on dark)`);
+    assert.ok(hs, `${at}: hover has a soft shadow`);
+    assert.deepEqual([hs.x, hs.y, hs.blur], SPEC.hoverShadow, `${at}: hover shadow 0 6px 14px`);
+    assert.ok(Math.abs(hs.alpha - 0.36) < 0.011, `${at}: hover shadow is neutral black at 36% (${hov.shadow})`);
+    assert.equal(hs.color, '0,0,0', `${at}: hover shadow is neutral black, never a coloured glow`);
     // no box or control has a shadow at rest: the offset shadow is the hover / press state only
     assert.equal(restShadow, null, `${at}: no shadow at rest (${rest.shadow})`);
     if (/(#(card|tile)|\s\.(box|card|official|fcard))$/.test(label)) {
       const ps = shadow(prs.shadow);
       assert.ok(ps, `${at}: a tappable card shows its shadow on press`);
-      assert.deepEqual([ps.x, ps.y, ps.blur], SPEC.pressCardShadow, `${at}: press shadow 5px 5px 0`);
-      assert.equal(ps.color, ink, `${at}: press shadow is the page ink`);
+      assert.deepEqual([ps.x, ps.y, ps.blur], SPEC.pressCardShadow, `${at}: press shadow 0 2px 6px`);
+      assert.equal(ps.color, '0,0,0', `${at}: press shadow is neutral black`);
     } else assert.equal(shadow(prs.shadow), null, `${at}: a control shows no shadow on press`);
+  } else if (tier === 'soft') {
+    // a tile: lifts straight up on one soft shadow, no hard edge, never a shadow at rest
+    if (reduced) {
+      assert.equal(hov.transform, 'none', `${at}: reduced motion: no lift`);
+      assert.equal(prs.transform, 'none', `${at}: reduced motion: no press movement`);
+    } else {
+      assert.equal(hov.transform, SPEC.softMove, `${at}: hover lifts 3px straight up`);
+      assert.equal(prs.transform, SPEC.press, `${at}: press sinks (scale .97)`);
+      const flat = await page.evaluate(() => document.documentElement.classList.contains('flat'));
+      if (!flat) assert.equal(hov.tdur, SPEC.hoverMs, `${at}: hover transition ${SPEC.hoverMs}`);
+      if (!flat) assert.equal(prs.tdur, SPEC.pressMs, `${at}: press transition ${SPEC.pressMs}`);
+    }
+    const hs = shadow(hov.shadow), ps = shadow(prs.shadow);
+    assert.ok(hs && hs.blur > 0 && hs.x === 0, `${at}: hover has a soft shadow, with no sideways edge (${hov.shadow})`);
+    assert.ok(ps && ps.blur > 0 && ps.x === 0, `${at}: press keeps a soft shadow (${prs.shadow})`);
+    assert.equal(restShadow, null, `${at}: no shadow at rest (${rest.shadow})`);
   } else if (tier === 'quiet') {
     assert.equal(hov.transform, 'none', `${at}: a quiet element never moves`);
     assert.equal(prs.transform, 'none', `${at}: a quiet element never sinks`);
@@ -247,7 +266,7 @@ async function inkOf(page) {
 // loads the same shared CSS; their own one-off cards are checked by their app tests.
 const APP_PAGES = [
   // the buttons in the hub's violet band take the band's ink, so the page-ink rule is read on the pick's
-  ['games/hub', [['.box', 'raised'], ['.tonight .f-btn--secondary:not([disabled])', 'raised']]],
+  ['games/hub', [['.box', 'soft'], ['.tonight .f-btn--secondary:not([disabled])', 'raised']]],
   ['sites/sites-hub', [['.nk-btn--primary', 'raised']]], // the front page has no cards; its one button is what it owns
 ];
 const appsWithPrimary = () => fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`).filter((g) => g !== 'games/hub' && fs.existsSync(path.join(ROOT, g, 'public/index.html')));
