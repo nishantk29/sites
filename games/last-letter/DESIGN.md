@@ -23,7 +23,7 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras. Dark fo
 
 ## Look
 
-- Surfaces (the hero, the letter card, the lives panel) have a 3px ink border, 4px corners (`--f-r-inset`) and a hard `5px 5px 0` ink shadow. No blur anywhere. No gradients, no glows.
+- The letter band and the lives panel are full areas of colour with no outline (redesign 2026-12-23; the warm paper look is gone). No blur anywhere. No gradients, no glows.
 - Headings are Geist 900 with tight tracking. The home and game-over screens put the headline on one teal hero card.
 - Buttons are the family's three looks only: filled primary (one per screen, at the bottom, 52px), outlined secondary, red-outlined danger. 3px outline, 4px corners, weight 700, never a pill. Letter keys on the pad are secondary at 44px.
 - Fields (names, selects) have a 3px ink border, 4px corners and a 52px height. Controls inherit the page font.
@@ -37,6 +37,10 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras. Dark fo
 ## The one standout moment: the letter change
 
 The current letter is huge (Geist 900) on the teal card. When it changes, the new letter rises 12px and fades in over 280ms on the kit's ease, once per change. Under `prefers-reduced-motion` it is instant, as are button presses. Nothing else animates apart from the timer bar, a plain width change written every 100ms (a value readout, not decoration). Nothing loops and there is no ambient background.
+
+## The referee's turn
+
+One tap rules a turn: the word's last letter (good word), Not a word, or Already said, with Undo for a slip. The band holds whose turn, the letter, the category and the clock, and the pad sits directly under it, so nothing needs scrolling at 360 by 640.
 
 ## Accessibility
 
