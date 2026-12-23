@@ -14,6 +14,8 @@ const count = (page) => page.evaluate(() => Number(document.getElementById('map-
 const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
 
 test.beforeEach(async ({ page }) => {
+  // These specs predate the 3D front page: start them in 2D unless a test chooses 3D.
+  await page.addInitScript(() => { if (localStorage.getItem('nyc-trains:map3d') === null) localStorage.setItem('nyc-trains:map3d', '0'); });
   await page.route('**/api/board**', (r) => r.fulfill({ json: { now: Math.floor(Date.now() / 1000), stations: [] } }));
   await page.route('**/api/trains**', (r) => r.fulfill({ json: trainsNow() }));
 });
@@ -155,4 +157,34 @@ test('a basemap that never answers does not hold the map up: lines, stations and
   await expect(page.locator('#net-map')).toHaveAttribute('data-basemap', 'none');
   await expect(page.locator('#map-tiles')).toBeVisible();
   await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
+});
+
+test('ride along keeps the camera on one train and lets go when the person drags', async ({ page }) => {
+  await page.goto('/#map');
+  await ready(page);
+  await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 13 }));
+  await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(5);
+  // A train that is moving: the one that travelled furthest on screen in three seconds.
+  const id = await page.evaluate(async () => {
+    const { map, trains } = document.getElementById('net-map');
+    const a = trains.points(); await new Promise((r) => setTimeout(r, 3000)); const b = trains.points();
+    let best = b[0], far = 0;
+    for (const p of a) { const q = b.find((x) => x.id === p.id); const d = q ? Math.hypot(q.x - p.x, q.y - p.y) : 0; if (d > far) { far = d; best = q; } }
+    map.jumpTo({ center: map.unproject([best.x, best.y]), zoom: 15.5 });
+    return best.id;
+  });
+  const ride = page.locator('[data-ride]');
+  await expect(async () => {
+    const p = await page.evaluate((i) => document.getElementById('net-map').trains.points().find((q) => q.id === i), id);
+    const box = await page.locator('#net-map canvas.maplibregl-canvas').boundingBox();
+    await page.mouse.click(box.x + p.x, box.y + p.y);
+    await expect(ride).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
+  await ride.click();
+  await expect(ride).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(4000);
+  const off = await page.evaluate((i) => { const b = document.getElementById('net-map'); const p = b.trains.points().find((q) => q.id === i); const r = b.getBoundingClientRect(); return p ? Math.hypot(p.x - r.width / 2, p.y - r.height / 2) : 9999; }, id);
+  expect(off).toBeLessThan(40);
+  await page.evaluate(() => document.getElementById('net-map').map.fire('movestart', { originalEvent: { type: 'touchmove' } }));
+  await expect(ride).toHaveAttribute('aria-pressed', 'false');
 });
