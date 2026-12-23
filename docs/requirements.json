@@ -1439,7 +1439,7 @@
       "scope": "sites/promise-tracker",
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
+      "note": "Run by hand with npm run check:records. The script's own behaviour is in check-records.test.js."
     },
     {
       "id": "R-162",
@@ -1483,6 +1483,24 @@
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "games/last-letter/test/e2e/onephone.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-167",
+      "rule": "The homepage (sites.hatethespurs.com) scrolls smoothly: setup does not freeze the page, and speed work keeps its look and layout unchanged",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-168",
+      "rule": "The Arcade on a laptop gives the board the screen's height with the numbers and keys at its sides; on a phone on its side every setup card keeps Play on screen",
+      "source": "coordinator ask 2026-12-23 (review of the Arcade redesign)",
+      "scope": "all",
+      "check": "games/arcade/test/layout.test.js",
       "status": "enforced",
       "note": ""
     }
