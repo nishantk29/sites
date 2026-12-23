@@ -6,7 +6,7 @@ Named "Battles" and served at battles.hatethespurs.com (owner, 2026-12-22). All 
 - Famous battles brought to life with simulations; educational, fun, beautiful. Art leads the design.
 - Ten battles, all agreed: Cannae 216 BC, Red Cliffs 208, Agincourt 1415, First Panipat 1526, Siege of Malta 1565,
   Austerlitz 1805, Ayacucho 1824, Gettysburg 1863, Adwa 1896, Midway 1942. Also short "how it worked" pieces (trebuchet, legion).
-- Art of each place: Cannae as a Roman mosaic, Red Cliffs as a Chinese ink scroll, Panipat as a Mughal miniature; others open.
+- Art of each place: Cannae as a Roman mosaic, Red Cliffs as the river at night in the colours of Han lacquer, Panipat as a Mughal miniature; others open.
   Check the art really belongs to the place and period, and say on the page when a style is later than its battle.
 - A headline font per battle that matches its art, plus one reading font shared by all. Body 16 to 18px, line height about 1.5,
   lines under 75 characters, contrast 4.5:1, real italics only. Avoid Inter, Roboto, Open Sans, Lato, Poppins, Montserrat,
@@ -90,9 +90,8 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
   age, place, longitude and latitude, and which side of its dot the name sits) and `PIECES` (the short "how it worked" pieces).
 - `pages/site.mjs` builds the home page, the help page and the 404 from those tables. `public/js/home.js` runs the filters,
   moves the map and starts the live picture; `public/css/home.css` styles it.
-- The live picture is Cannae's mosaic at the opening moment, drawn by the same engine and art file as the battle page.
-  `public/cannae.jpg` is the still under it (shown first, and alone under reduced motion or without WebGL2).
-  Remake it with `test/e2e/hero.mjs` after the mosaic changes.
+- Each full screen is painted on a canvas by `public/js/scenes.js`: the land and armies once, then only what moves, for the
+  screen in view. Nothing moves under reduced motion. Strategies (`PLANS`, `PLAN`) are in `battles.mjs`.
   Each ready battle's row in the list shows `public/stills/<slug>.webp` when that file exists. `test/e2e/stills.mjs` takes
   them (640 by 400, at the moment `STILL_AT` in `battles.mjs` names, 0.6 of the way through without a line there).
 - The map: `scripts/build-map.mjs` turns Natural Earth's 110m land file into one SVG path in `map-data.mjs`

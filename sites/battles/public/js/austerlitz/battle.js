@@ -169,3 +169,17 @@ export const PLACES = [
   ['', 14, 5, 12, 'village'], ['', 6, 36, 12, 'village'], ['', 20, -36, 9, 'village'], ['', 42, 25, 14, 'village'], ['', -52, -8, 14, 'village'], ['', -66, 22, 14, 'village'], ['', 47, -22, 16, 'village'], ['', 60, 30, 14, 'village'],
   ['Pratzeberg', -9, 13, 0, 'hill'], ['Staré Vinohrady', 6, -11, 0, 'hill'], ['Žuráň', -27, -52, 0, 'hill'], ['Santon', -9, -54, 0, 'hill'],
 ];
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Set a trap";
+export const LESSONS = [
+  { napoleon: "Look weak, and wait.", allies: "Go round his right and cut the road to Vienna.", why: "Napoleon left the heights to them on purpose. His right looked thin, and they went for it." },
+  { napoleon: "Hold the villages as long as he can.", allies: "Push through the villages on the French right.", why: "A few thousand French held up three columns. Every Allied soldier stuck in a village was one fewer on the heights." },
+  { napoleon: "Strike the middle, now that it is empty.", allies: "Finish the march south.", why: "With the Allied left gone from the plateau, Soult climbed out of the mist and met a column that was only now setting off." },
+  { napoleon: "Keep the heights.", allies: "Take back the plateau.", why: "Kutuzov turned his men round, but too late. By eleven the French held both summits." },
+  { napoleon: "Keep the plateau, and beat the north.", allies: "Win the plateau back with the Guard.", why: "The Russian Guard took a French eagle, but Napoleon’s own Guard cavalry drove it back." },
+  { napoleon: "Turn south, behind the columns in the valley.", allies: "Get the columns out of the valley.", why: "From the heights Soult came down behind three Allied columns. Przybyszewski’s column was surrounded and surrendered." },
+  { napoleon: "Shoot them as they leave.", allies: "Get away along the dyke.", why: "The only way out was a narrow dyke between two frozen ponds, under French guns." },
+  { napoleon: "End the war.", allies: "Save what is left.", why: "The French lost about 9,000 men and the Allies about 27,000. Two days later Austria asked for peace." },
+];
+export const IDEA = "Look weak in one place, and strike where the enemy has left himself thin.";

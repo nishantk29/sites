@@ -126,3 +126,16 @@ export const UNITS = [
   { id: 'viceroy', side: 'royalist', kind: 'general', figures: 1, label: 'The viceroy', tag: [5, 0], keys: [
     { t: 0, x: 61, z: 1, w: 1, d: 1, a: -90 }, { t: 58 }, { t: 65, x: 45, z: 3 }, { t: 68, wild: 0.4 }, { t: 100 } ] },
 ];
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Use the ground";
+export const LESSONS = [
+  { patriots: "Hold the plain, and let them come down to him.", royalists: "Attack the smaller army before it can slip away.", why: "Sucre stood on a small plain with a slope and a gully in front of the royal army. They had to come to him." },
+  { patriots: "Hold the line, and keep a reserve ready.", royalists: "Push the patriot left back across the gully.", why: "Valdés won his part of the field. But the royal army came down one piece at a time, not all together." },
+  { patriots: "Hit each piece while it is alone.", royalists: "Bring the whole left forward together.", why: "Rubín de Celis went onto the plain before the rest of the line was ready. Córdova’s Colombians met his battalion alone." },
+  { patriots: "Break the middle with Córdova’s columns and horse.", royalists: "Throw the horsemen at them.", why: "The royal horse charged and the Colombian lancers stood and threw them back." },
+  { patriots: "Keep going.", royalists: "Cross the gully and help the centre.", why: "Monet’s battalions were caught inside the gully, out of order. The ground did the damage." },
+  { patriots: "Send the reserve to the one place the line is giving way.", royalists: "Keep Valdés winning on the north side.", why: "Sucre had kept Lara’s reserve back for this moment. It broke Valdés’s division." },
+  { patriots: "Offer terms.", royalists: "Save what is left.", why: "No royal army was left in the field. Under the terms signed that evening it gave up Peru." },
+];
+export const IDEA = "Stand on good ground, and let the enemy come at you in pieces.";

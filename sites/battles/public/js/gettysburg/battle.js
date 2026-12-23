@@ -158,3 +158,19 @@ export const FIRES = [
   { from: 142, to: 150, x: 1.4, z: 9.5, w: 16, a: 270, n: 13 }, { from: 145, to: 150, x: -3.2, z: 15.5, w: 5, a: 355, n: 6 }, { from: 145, to: 150, x: -1.6, z: 8, w: 13, a: 90, n: 5 },
   { from: 152, to: 156, x: -12, z: 55, w: 8, a: 180, n: 6 },
 ];
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Use the ground";
+export const LESSONS = [
+  { union: "Meet Lee’s army before it goes deeper into the North.", confederacy: "Take the war north, and win on Northern ground.", why: "Lee had marched into Pennsylvania. Neither side had picked this town for a battle." },
+  { union: "Hold the ridges until help comes.", confederacy: "Push in along the Chambersburg road.", why: "Buford’s cavalry got down from their horses and held the ground long enough for infantry to arrive." },
+  { union: "Hold on.", confederacy: "Hit both ends of the line.", why: "Outnumbered on two sides, the Union troops fell back through the town to the hills behind it." },
+  { union: "Take the hills, and form a fishhook.", confederacy: "Attack both ends of it.", why: "Culp’s Hill, Cemetery Hill and Cemetery Ridge made a line of high ground, with every part of it close to the rest." },
+  { union: "Hold the line.", confederacy: "Hit the Union left.", why: "Sickles moved forward without orders, off the high ground, and left a gap behind him." },
+  { union: "Hold the hill at the end of the line.", confederacy: "Climb it and turn the flank.", why: "Whoever held the end of the line could not be turned. Vincent’s brigade got there first." },
+  { union: "Hold the barb behind log walls.", confederacy: "Take it in the dark.", why: "About 1,400 men behind log walls held off a whole division." },
+  { union: "Retake the trenches, then wait.", confederacy: "Break the Union line with guns first.", why: "The guns were meant to break the line before the infantry crossed the open ground." },
+  { union: "Wait behind the wall.", confederacy: "Cross the open fields and break the middle.", why: "About 12,500 men walked nearly a mile under fire. A few hundred got over the wall." },
+  { union: "Hold the field.", confederacy: "Retreat.", why: "Lee left on the night of 4 July and never led another invasion of the North." },
+];
+export const IDEA = "Take the high ground, and make the enemy cross open fields to reach you.";

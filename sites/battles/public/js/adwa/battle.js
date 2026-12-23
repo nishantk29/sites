@@ -123,3 +123,17 @@ export const UNITS = [
     { t: 0, x: -41, z: -49, w: 6, d: 6 }, { t: 30 }, { t: 56, x: -24, z: -52 }, { t: 84, x: -12, z: -50, w: 9, d: 4, wild: 0.5 },
     { t: 94, x: -4, z: -47, wild: 1, alive: 0.95 }, { t: 106, x: 10, z: -51, wild: 0.4 } ] },
 ];
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Catch them divided";
+export const LESSONS = [
+  { ethiopia: "Fight before the food runs out.", italy: "Take the passes before dawn, and strike first.", why: "Neither army could wait. The Italians went forward at night over ground they knew only from a sketch map." },
+  { ethiopia: "Catch the nearest brigade on its own.", italy: "Stop at the pass marked on the map.", why: "The map was wrong. Albertone’s brigade went on another six kilometres, far in front of the rest." },
+  { ethiopia: "Charge the guns again and again.", italy: "Hold the slope with mountain guns.", why: "The guns broke every charge, but Albertone was alone and no other brigade was near enough to help." },
+  { ethiopia: "Bring in fresh men, and go round the side.", italy: "Hold on until help comes.", why: "Menelik’s reserve hit the front and the south side together. The brigade was surrounded." },
+  { ethiopia: "Get between the brigades.", italy: "Move left and join Albertone.", why: "Dabormida took the wrong valley. A gap of about three kilometres opened, and Ethiopian columns poured into it." },
+  { ethiopia: "Hit the middle while it stands alone.", italy: "Hold the middle with the reserve.", why: "Arimondi’s brigade was attacked from three sides. Its reserve was fed in a piece at a time and swept away." },
+  { ethiopia: "Finish the last brigade.", italy: "Fall back to the pass.", why: "Dabormida did not know the rest of the army was gone. The winners of the centre came up behind him." },
+  { ethiopia: "Hold the field.", italy: "Get away.", why: "No Italian brigade had ever fought beside another. Seven months later Italy recognised Ethiopia as independent." },
+];
+export const IDEA = "Beat an army one piece at a time, before the pieces can help each other.";

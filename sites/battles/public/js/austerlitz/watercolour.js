@@ -337,10 +337,12 @@ function build(gl, canvas, army, img, redraw) {
   // Where the player's name tags stand, so place names can keep clear of them, of the hour and of the words laid over the picture.
   const hourPlate = document.getElementById('hour');
   function tagBoxes() {
+    // A tag that has not been placed yet has no transform, so it is skipped for this frame.
     const boxes = [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => {
-      const [x, y] = el.style.transform.match(/[\d.]+/g).map(Number);
+      const at = el.style.transform.match(/[\d.]+/g); if (!at) return null;
+      const [x, y] = at.map(Number);
       return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7];
-    });
+    }).filter(Boolean);
     boxes.push([hourPlate.offsetLeft, hourPlate.offsetTop, hourPlate.offsetWidth, hourPlate.offsetHeight / 0.7]);
     const at0 = canvas.getBoundingClientRect();
     for (const el of canvas.closest('.theatre').querySelectorAll('.title, .chapter')) { const r = el.getBoundingClientRect(); boxes.push([r.left - at0.left, r.top - at0.top, r.width, r.height / 0.7]); }
