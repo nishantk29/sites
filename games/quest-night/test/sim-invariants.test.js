@@ -232,7 +232,7 @@ function step(st, room) {
       if (rng() < 0.04 && outsiders.length) return void send(st, room, { playerId: pick(rng, outsiders) }, { type: 'play', sabotage: false }, false);
       const who = pick(rng, g.team.filter((id) => !(id in g.cards)));
       if (rng() < 0.05) return void send(st, room, H, { type: 'skip', id: who }, true); // the host plays Success for them
-      // A Loyal Servant's sabotage is not refused: it silently counts as Success. Only Evil sabotage (or any, with no roles dealt) counts.
+      // A Companion's sabotage is not refused: it silently counts as Success. Only Evil sabotage (or any, with no roles dealt) counts.
       const counts = !g.roles || EVIL.has(g.roles[who]);
       const sab = counts ? rng() < st.sabP : rng() < 0.3;
       send(st, room, { playerId: who }, { type: 'play', sabotage: sab }, true);
@@ -256,7 +256,7 @@ function step(st, room) {
       const asn = Object.keys(g.roles).find((k) => g.roles[k] === 'assassin');
       const r = rng();
       if (r < 0.1) return void send(st, room, { playerId: pick(rng, seats.filter((x) => x !== asn)) }, { type: 'strike', id: asn }, false);
-      // An absent Assassin is struck at random from v2 on; a room still on version 1 keeps the old behaviour (refused).
+      // An absent the Hunter is struck at random from v2 on; a room still on version 1 keeps the old behaviour (refused).
       if (r < 0.2) return void send(st, room, H, { type: 'skip', id: asn }, (room.rulesVersion || 1) >= 2);
       return void send(st, room, { playerId: asn }, { type: 'strike', id: pick(rng, seats.filter((x) => x !== asn)) }, true);
     }
@@ -285,7 +285,7 @@ function checkState(st, room) {
   if ((room.phase === 'vote' || room.phase === 'quest') && g.team.length !== size) bad(`team of ${g.team.length} for a quest of ${size}`);
   if (room.phase === 'propose' && g.team.length > size) bad(`team of ${g.team.length} for a quest of ${size}`);
   if (g.team.some((id) => !seats.includes(id))) bad('a team member is not at the table');
-  for (const [id, sab] of Object.entries(g.cards)) if (sab && g.roles && !EVIL.has(g.roles[id])) bad('a Loyal Servant’s sabotage was counted');
+  for (const [id, sab] of Object.entries(g.cards)) if (sab && g.roles && !EVIL.has(g.roles[id])) bad('a Companion’s sabotage was counted');
   if (room.phase === 'over') { if (!g.winner || !REASONS.includes(g.reason)) bad('game over without a winner'); }
   else if (g.winner || g.reason) bad('a winner before game over');
   if (g.lantern) {
@@ -309,7 +309,7 @@ function resolvedChecks(st, room) {
   }
 }
 
-// The winner, worked out from the quest results, the streak of rejected parties and the Assassin's pick.
+// The winner, worked out from the quest results, the streak of rejected parties and the Hunter's pick.
 function checkWinner(st, room) {
   const g = room.game;
   const oks = g.results.filter((r) => r === 'success').length;
@@ -358,7 +358,7 @@ function checkViews(st, room) {
     if (v.game.evil) {
       const evilKnows = room.phase === 'assassin' && role && EVIL.has(role) && role !== 'oberon';
       if (!evilKnows || v.game.evil.some((id) => id !== p.id && !known.has(id))) bad(`${p.name} is shown the Evil team beyond their card`);
-      if (v.game.assassin && v.game.assassin !== p.id && !known.has(v.game.assassin)) bad(`${p.name} is shown the Assassin beyond their card`);
+      if (v.game.assassin && v.game.assassin !== p.id && !known.has(v.game.assassin)) bad(`${p.name} is shown the Hunter beyond their card`);
     }
     for (const e of v.me?.lanternSeen || []) if (side(g.roles[e.id]) !== e.side) bad(`${p.name} has the Lantern wrong`);
   }
@@ -395,7 +395,7 @@ function playGame(index, rng, rec) {
     step(st, room);
     if (room.game) resolvedChecks(st, room);
     checkState(st, room);
-    // Views change most when roles can show: at the reveal, the Assassin's turn, the Lantern and the end.
+    // Views change most when roles can show: at the reveal, the Hunter's turn, the Lantern and the end.
     const reveals = room.phase !== st.lastPhase && ['reveal', 'assassin', 'lantern', 'over'].includes(room.phase);
     if (reveals || rng() < 0.03) checkViews(st, room);
     st.lastPhase = room.phase;
@@ -431,7 +431,7 @@ test('sim: knowledge correct', () => {
   const rec = simulate();
   assert.deepEqual(rec.knowledge.slice(0, 10), [], `${rec.knowledge.length} problems`);
   const { merlin, morgana } = rec.stats.percivalFirst;
-  assert.ok(merlin > 50 && morgana > 50, `Percival's two candidates should come up in both orders (${merlin} Merlin first, ${morgana} Morgana first)`);
+  assert.ok(merlin > 50 && morgana > 50, `The Guard's two candidates should come up in both orders (${merlin} the Watcher first, ${morgana} the Mimic first)`);
 });
 
 test('sim: no leaks', () => {

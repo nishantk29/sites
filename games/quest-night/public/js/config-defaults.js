@@ -1,5 +1,5 @@
 // Open-question defaults for the setup carousel, presets and roles panel. One place, so each is easy to change.
-export const DEFAULT_PRESET_ID = 'round-table';       // preselected on step 2 (item 3: The Round Table is the recommended preset)
+export const DEFAULT_PRESET_ID = 'round-table';       // preselected on step 2 (item 3: The Open Road is the recommended preset)
 export const SETUP_KEY = 'quest.setup.v1';            // localStorage: { code, step, presetId, seating, seatingChosen, advancedOpen }
 export const SAVED_PRESETS_KEY = 'quest.presets.v1';  // localStorage: the host's own presets, on this phone only
 export const SAVED_PRESETS_MAX = 12;                  // more than this and the oldest is dropped, so the list stays short

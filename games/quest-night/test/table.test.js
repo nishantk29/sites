@@ -101,7 +101,7 @@ test('hybrid: phoneless seats are refused while any piece is in the app', () => 
   must(act(t.room, t.host, { type: 'start' }, t.rng));
 });
 
-test('physical roles: the Assassin phase takes the host’s entry', () => {
+test('physical roles: the Hunter phase takes the host’s entry', () => {
   const t = started(5, { mode: { play: 'physical' } });
   for (let q = 0; q < 3; q++) { must(act(t.room, t.host, { type: 'propose', team: t.ids.slice(0, QUEST_SIZES[5][q]) })); must(act(t.room, t.host, { type: 'tally', approve: t.ids })); must(act(t.room, t.host, { type: 'questResult', fails: 0 })); }
   assert.equal(t.room.phase, 'assassin');

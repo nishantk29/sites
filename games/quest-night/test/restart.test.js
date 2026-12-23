@@ -107,7 +107,7 @@ test('a restart that cannot deal returns the roleList error and changes nothing'
   room.settings = { merlin: false, percival: true, morgana: false, mordred: false, oberon: false };
   const gameNo = room.gameNo; const game = JSON.stringify(room.game);
   const r = act(room, ids[0], { type: 'restart' }, rng);
-  assert.match(r.error, /Percival needs Merlin/);
+  assert.match(r.error, /The Guard needs the Watcher/);
   assert.equal(room.gameNo, gameNo); assert.equal(JSON.stringify(room.game), game);
 });
 

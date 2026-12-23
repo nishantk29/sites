@@ -30,14 +30,14 @@ export const KEY = [
 // Role cards in the order the guide lists them. `cards` comes from cards.js (ROLE_CARD), so they can't drift.
 // `sees` is the app's own rule (FAQ, "What each role sees").
 export const ROLE_ROWS = [
-  { role: 'merlin', sees: 'Every Evil player except Mordred. Oberon is seen.' },
-  { role: 'percival', sees: 'Merlin and Morgana, without knowing which is which. Without Morgana, Merlin alone.' },
+  { role: 'merlin', sees: 'Every Evil player except the Shade. The Stray is seen.' },
+  { role: 'percival', sees: 'The Watcher and the Mimic, without knowing which is which. Without the Mimic, the Watcher alone.' },
   { role: 'servant', sees: 'Nothing. Watch the votes and the quests.', more: ' Any other red face card.' },
-  { role: 'morgana', sees: 'The other Evil players, except Oberon. To Percival, looks like Merlin.' },
-  { role: 'mordred', sees: 'The other Evil players, except Oberon. Hidden from Merlin.' },
-  { role: 'oberon', sees: 'Nobody. Nobody sees Oberon, and Oberon knows no one.' },
-  { role: 'assassin', sees: 'The other Evil players, except Oberon. If Merlin is in play and three quests succeed, one last strike at a Loyal player.' },
-  { role: 'minion', sees: 'The other Evil players, except Oberon.', more: ' Any other black face card.' },
+  { role: 'morgana', sees: 'The other Evil players, except the Stray. To the Guard, looks like the Watcher.' },
+  { role: 'mordred', sees: 'The other Evil players, except the Stray. Hidden from the Watcher.' },
+  { role: 'oberon', sees: 'Nobody. Nobody sees the Stray, and the Stray knows no one.' },
+  { role: 'assassin', sees: 'The other Evil players, except the Stray. If the Watcher is in play and three quests succeed, one last strike at a Loyal player.' },
+  { role: 'minion', sees: 'The other Evil players, except the Stray.', more: ' Any other black face card.' },
 ].map((row) => ({ ...row, name: ROLES[row.role].name, side: ROLES[row.role].side === 'good' ? 'Loyal' : 'Evil', cards: ROLE_CARD[row.role] }));
 
 // Party sizes and the vote and card counts for each table size (5 to 10 players), from rules.js.
@@ -50,19 +50,19 @@ export function tableRows() {
   }));
 }
 
-// The role cards to pull for a table, the recommended mix from cards.js (Merlin and the Assassin always in).
-export const RECOMMENDED_NOTE = 'Merlin and the Assassin are always in. From 7 players, add Percival and Morgana; from 9, Mordred; at 10, Oberon. With only Merlin on, the app’s default, pull the same cards for Merlin and the Loyal Servants, and the Minions for the rest.';
+// The role cards to pull for a table, the recommended mix from cards.js (the Watcher and the Hunter always in).
+export const RECOMMENDED_NOTE = 'The Watcher and the Hunter are always in. From 7 players, add the Guard and the Mimic; from 9, the Shade; at 10, the Stray. With only the Watcher on, the app’s default, pull the same cards for the Watcher and the Companions, and the Turncoats for the rest.';
 
 // The eyes-closed opening script, line for line the app’s own (app.js openingScript). `roles` is the role ids on the table.
 export function openingScript(roles) {
   const has = (r) => roles.includes(r);
   const lines = ['Everyone, close your eyes and put your hand in a fist on the table.',
-    `Evil${has('oberon') ? ', except Oberon,' : ''} open your eyes and look around. These are your allies.`,
+    `Evil${has('oberon') ? ', except the Stray,' : ''} open your eyes and look around. These are your allies.`,
     '(Pause.) Evil, close your eyes.'];
-  if (has('merlin')) lines.push(`Evil${has('mordred') ? ', except Mordred,' : ''} raise your thumb.`,
-    'Merlin, open your eyes. These players serve Evil.', '(Pause.) Merlin, close your eyes. Evil, lower your thumbs.');
-  if (has('percival')) lines.push(`Merlin${has('morgana') ? ' and Morgana' : ''}, raise your thumb.`,
-    `Percival, open your eyes. ${has('morgana') ? 'One of these is Merlin.' : 'This is Merlin.'}`, '(Pause.) Percival, close your eyes. Thumbs down.');
+  if (has('merlin')) lines.push(`Evil${has('mordred') ? ', except the Shade,' : ''} raise your thumb.`,
+    'Watcher, open your eyes. These players serve Evil.', '(Pause.) Watcher, close your eyes. Evil, lower your thumbs.');
+  if (has('percival')) lines.push(`The Watcher${has('morgana') ? ' and the Mimic' : ''}, raise your thumb.`,
+    `Guard, open your eyes. ${has('morgana') ? 'One of these is the Watcher.' : 'This is the Watcher.'}`, '(Pause.) Guard, close your eyes. Thumbs down.');
   lines.push('Everyone, open your eyes.');
   return lines;
 }

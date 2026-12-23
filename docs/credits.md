@@ -346,7 +346,7 @@ Reused code, fonts and data:
 - [Phosphor Icons and game-icons.net brand icons](https://phosphoricons.com), MIT (Phosphor); CC BY 3.0 (game-icons.net). Files: `public/js/ui_icons.js`
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 
-RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
+The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
 
 ## Slack Tide
 

@@ -28,7 +28,7 @@ test('FAQ rejection limit and quest-4 rule match rules.js', () => {
   assert.ok(find(/quest 4/).startsWith(`At ${from} or more players`));
 });
 
-test('FAQ: the Assassin may name any other player (room refuses only themselves)', () => {
-  assert.match(find(/Assassin strike/), /names one player/);
-  assert.doesNotMatch(find(/Assassin strike/), /one Loyal player/);
+test('FAQ: the Hunter may name any other player (room refuses only themselves)', () => {
+  assert.match(find(/the Hunter strike/), /names one player/);
+  assert.doesNotMatch(find(/the Hunter strike/), /one Loyal player/);
 });
