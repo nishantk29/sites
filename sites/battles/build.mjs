@@ -18,7 +18,7 @@ ${preload ? `<link rel="preload" href="${preload}" as="font" type="font/woff2" c
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
-<link rel="stylesheet" href="/site.css">${css ? `\n<link rel="stylesheet" href="${css}">` : ''}
+<link rel="stylesheet" href="/site.css">${[css].flat().filter(Boolean).map((c) => `\n<link rel="stylesheet" href="${c}">`).join('')}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>`;

@@ -17,7 +17,7 @@ page({
   title: 'Red Cliffs, 208 - Battles',
   description: 'Watch fire ships cross the Yangzi and burn Cao Cao’s fleet, on the river at night. Play it, pause it and turn it.',
   script: '/js/red-cliffs/main.js',
-  css: '/css/red-cliffs.css',
+  css: ['/css/theatre.css', '/css/red-cliffs.css'],
   preload: '/fonts/zcool-xiaowei-latin.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
