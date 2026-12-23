@@ -11,6 +11,7 @@ import { bulletOf } from './trains.js';
 import { readableOn } from './contrast.js';
 import { consistOf, carSvg } from './cars.js';
 import { STYLES, RANKS, stationFeatures, shapeFeatures, openBounds, cityBounds, matchStations, nearestPx, isDark } from './mapgeo.js';
+import { applyScene } from './scene.js';
 
 const VENDOR = '/vendor/maplibre-gl/';
 const PAD = { top: 36, left: 36, bottom: 36, right: 100 }; // wider on the right, where the zoom buttons sit
@@ -110,17 +111,7 @@ export function initMapView(ctx) {
     if (S.blank || m.getLayer('buildings-3d')) return;
     const src = Object.entries(m.getStyle().sources || {}).find(([, v]) => v.type === 'vector')?.[0];
     if (!src) return;
-    const dark = theme();
-    m.addLayer({
-      id: 'buildings-3d', type: 'fill-extrusion', source: src, 'source-layer': 'building', minzoom: 14,
-      filter: ['!=', ['get', 'hide_3d'], true],
-      paint: {
-        'fill-extrusion-color': dark ? '#34312b' : '#e2d9c8',
-        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['coalesce', ['get', 'render_height'], 8]],
-        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-        'fill-extrusion-opacity': 0.85,
-      },
-    }, m.getLayer('tracks-casing') ? 'tracks-casing' : undefined); // under our lines, stations and names
+    applyScene(m, { dark: theme(), source: src, before: m.getLayer('tracks-casing') ? 'tracks-casing' : undefined });
   }
 
   function set3d(on, animate = true) {
@@ -141,7 +132,7 @@ export function initMapView(ctx) {
       m.easeTo({ pitch: 55, bearing: -17, zoom: Math.max(m.getZoom(), 14.2), duration: d });
     } else {
       m.dragRotate.disable(); m.touchPitch.disable(); m.touchZoomRotate.disableRotation();
-      if (m.getLayer('buildings-3d')) m.removeLayer('buildings-3d');
+      if (m.getLayer('buildings-3d')) { m.removeLayer('buildings-3d'); loadStyle(false); } // the scene recoloured the basemap: draw it fresh
       m.easeTo({ pitch: 0, bearing: 0, duration: d });
     }
   }
@@ -173,7 +164,7 @@ export function initMapView(ctx) {
   function create(maplibregl) {
     const m = S.map = new maplibregl.Map({
       container: box, style: STYLES[theme() ? 'dark' : 'light'], bounds: bounds() || undefined, fitBoundsOptions: fitOptions(),
-      attributionControl: false, dragRotate: false, pitchWithRotate: true, touchPitch: false, maxZoom: 17, minZoom: 6, fadeDuration: 0, maxPitch: 65,
+      attributionControl: false, dragRotate: false, pitchWithRotate: true, touchPitch: false, maxZoom: 17, minZoom: 6, fadeDuration: 0, maxPitch: 72,
       pixelRatio: Math.min(devicePixelRatio || 1, S.three ? 1.5 : 2),
       maxBounds: [[-75.6, 39.7], [-71.5, 41.8]], cooperativeGestures: false,
     });
