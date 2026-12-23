@@ -14,7 +14,7 @@ Players take turns in the order they were entered. The current letter is shown l
 
 On a turn, the current player says a word out loud that starts with the current letter and fits the category. The referee listens and judges it.
 
-If the word is good, the referee taps Good word. The turn timer stops, and the referee taps the last letter of the word on the A to Z pad. That letter becomes the next letter, and the turn passes to the next player who still has lives.
+If the word is good, the referee taps the last letter of the word on the A to Z pad, which is on screen throughout. That letter becomes the next letter, and the turn passes to the next player who still has lives. Undo takes back the last ruling (a letter or a lost life) and gives that turn again with a full clock.
 
 The phone keeps a short chain of the most recent letters that were used, shown on screen. It does not check whether a word has been said before. The referee does that by judging the word.
 
@@ -22,7 +22,7 @@ The phone keeps a short chain of the most recent letters that were used, shown o
 
 A player loses one life when any of these happens:
 
-- Time runs out before the referee taps Good word (a timeout).
+- Time runs out before the referee taps a last letter (a timeout).
 - The referee taps Not a word.
 - The referee taps Already said, because the word was already used in this game.
 
@@ -30,7 +30,7 @@ When a player loses a life, the letter stays the same, and the turn passes to th
 
 ## The timer
 
-Each turn has a countdown set in Setup, shown as a bar and as numbers. The timer runs while the player is speaking. It stops when the referee taps Good word, and it starts again if the referee taps Back. It also stops while the Menu or a sheet is open, so opening the menu never costs a life. The timer does not make a sound.
+Each turn has a countdown set in Setup, shown as a bar and as numbers. The timer runs while the player is speaking. A new one starts with each ruling. It stops while the Menu or a sheet is open, so opening the menu never costs a life. The timer does not make a sound.
 
 ## Read aloud
 
