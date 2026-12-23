@@ -105,6 +105,16 @@ try {
           await page.goBack();
           assert(new URL(page.url()).pathname === '/', `back went to ${page.url()}`);
         });
+        await check(`a filter keeps each group's count equal to what it lists, and clearing restores it (${tag})`, async () => {
+          await page.goto(BASE + `/${person.id}/`, { waitUntil: 'networkidle' });
+          const counts = () => page.$$eval('.rc-group:not([hidden])', (els) => els.map((g) => [Number(g.querySelector('.rc-count').textContent), g.querySelectorAll('.rc-entry:not([hidden])').length]));
+          const before = await counts();
+          await page.locator('#find-q').fill('bus');
+          const found = await counts();
+          assert(found.length > 0 && found.every(([said, listed]) => said === listed), `filtered counts ${JSON.stringify(found)}`);
+          await page.locator('#find-q').fill('');
+          assert(JSON.stringify(await counts()) === JSON.stringify(before), 'counts did not come back');
+        });
         await check(`Settings: Dark, Light and Automatic work, with no header button (${tag})`, async () => {
           await page.goto(BASE + '/settings/', { waitUntil: 'networkidle' });
           assert((await page.locator('[data-theme-toggle]').count()) === 0, 'header has a theme button');
