@@ -293,7 +293,9 @@ function placeFan(box, nodes) {
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
-    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+    const row = layout.positions.filter((q) => q.y === p.y);
+    const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
+    Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
 }
 
@@ -347,7 +349,7 @@ function felt(viewer, { passing = false, note = null } = {}) {
     return h('div', { class: `ft-place ft-place--${PLACES[k]}${turn ? ' ft-place--turn' : ''}${won ? ' ht-slot--won' : ''}`, role: 'listitem', 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
       h('div', { class: 'ft-who' },
         h('span', { class: 'ft-who__name' }, nameOf(seat)),
-        h('span', { class: 'ft-who__meta' }, away ? 'away' : h('span', {}, plural(g.scores[seat], 'point'), passing ? null : h('span', { 'data-count': `taken-${seat}` }, taken[seat] ? `, +${taken[seat]} now` : '')))),
+        h('span', { class: 'ft-who__meta' }, away ? 'away' : h('span', {}, plural(g.scores[seat], 'point'), passing ? null : h('span', { 'data-count': `taken-${seat}` }, taken[seat] ? `+${taken[seat]} now` : '')))),
       h('div', { class: 'ft-slot' }, c ? cardNode(c) : h('span', { class: 'ft-slot__empty', 'aria-hidden': 'true' })));
   });
   const caption = note ?? (showLast

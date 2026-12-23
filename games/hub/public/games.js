@@ -89,13 +89,13 @@ window.GAMES = [
   },
   {
     id: "breaker", visible: true, kind: "game",
-    name: "Code Breaker",
+    name: "Running Order",
     href: "https://codebreaker.hatethespurs.com",
     players: "1 player", min: 1, max: 1,
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
-    tag: "Crack the secret code before you run out of guesses.",
-    about: "A puzzle for one player. Guess the secret row of pegs. After each guess you see how many pegs are in the right place, and how many are right but in the wrong place. Pick a rank from Rookie to Mastermind, and ask for up to 3 hints if you get stuck. There's no account and no timer, and it works offline.",
-    alt: ["Mastermind", "Puzzle", "Solo", "Code", "Logic"],
+    tag: "Put the freight cars in their secret order.",
+    about: "A puzzle for one player. A train of freight cars has to leave in one secret order. Send it down and you learn how many cars are in place, how many belong nearer the engine and how many nearer the tail. Three levels, two tips if you're stuck, no account, no timer, and it works offline.",
+    alt: ["Puzzle", "Solo", "Order", "Trains", "Logic"],
     color: "#FFC20E", ink: "#1B1A17",
     mark: '<circle cx="12" cy="13" r="7"/><rect x="26" y="6" width="14" height="14" rx="3" opacity=".55"/><path d="M12 28L21 43H3Z"/><circle cx="33" cy="35" r="8" opacity=".55"/><circle cx="33" cy="35" r="3" style="fill:var(--c)"/>'
   },
