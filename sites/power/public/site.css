@@ -356,6 +356,10 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 @media (min-width:740px){.dash__head .dash__title{font-size:var(--fs-display);line-height:var(--lh-display)}}
 .dash__head .dash__lede,.dash__head .dash__meta{color:var(--on-brand-2)}
 .dash__head .legend{color:var(--on-brand-2)}
+.plant .legend{margin:0 0 var(--s3)}
+/* The key sits under the machine on a phone and under the heading on a wide screen: one copy shows at a time. */
+.legend--wide{display:none}
+@media (min-width:900px){.legend--wide{display:flex}.legend--narrow{display:none}}
 .dash__head .key{outline:2px solid #fff}
 .dash>.block,.dash>.story,.dash>.folds,.dash>noscript{padding-block:var(--s7) 0}
 .dash>.radio-list{margin-top:var(--s6)}

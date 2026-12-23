@@ -105,7 +105,7 @@ function followCue() {
 // the screen opens at the top, where the face-down card is, instead of keeping the old screen's scroll position.
 // The Host's screen does the same when the phase changes (Deal roles, Start night, dawn), since its button sits at the bottom.
 const handKey = (mode, v) => (mode === 'play' ? `${v ? `${v.kind}|${v.gameNo}|${v.phase}|${v.me?.role?.id || ''}|${v.me?.card ? 1 : 0}|${v.me?.alive}` : 'join'}`
-  : (mode === 'host' || mode === 'local') && v ? `host|${v.gameNo}|${v.phase}|${v.night || 0}` : null);
+  : (mode === 'host' || mode === 'local') && v ? `host|${v.gameNo}|${v.phase}|${v.night || 0}|${v.phase === 'lobby' ? S.ui.setup?.step || 0 : ''}` : null);
 function paintScreen() {
   const a = document.activeElement;
   const sel = a && a !== document.body && $app.contains(a) ? focusSelector(a) : null;
@@ -116,6 +116,8 @@ function paintScreen() {
   const { phase, shell } = shellAttrs();
   $html.dataset.phase = phase;
   $html.dataset.shell = shell;
+  // No "Install app" pop-up while anyone is setting up, joining or playing (public/pwa-install.js reads this).
+  $html.dataset.pwaQuiet = S.mode === 'home' || S.mode === 'faq' ? '0' : '1';
   $html.dataset.world = shell === 'player' ? worldOf(phase) : 'neutral'; // follows the broadcast phase, dead players included
   const opened = S.ui.anim;
   const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (the hub handoff keeps playing)

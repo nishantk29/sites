@@ -1416,6 +1416,15 @@
     },
     {
       "id": "R-159",
+      "rule": "Mafia Night hosting step 1 shows only the room code with QR and link, who joined and Next; no Install app offer during setup or play",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/mafia-night/test/host-step1.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-160",
       "rule": "Power is a place to learn about the grid, power and everything related, with new policies and how things work placed within the content rather than as separate sections; every fact has a source link and date",
       "source": "owner ask 2026-12-23",
       "scope": "all",
