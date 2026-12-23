@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: ['sites/sites-hub sites/power', 'sites/nyc-trains sites/battles']
+        app: ['sites/power sites/battles', 'sites/nyc-trains']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,7 +40,7 @@ jobs:
       - name: Hunt the hang
         run: |
           for a in ${{ matrix.app }}; do
-            APP=$a VARIANT=base N=100 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs > /tmp/o.log || true
+            APP=$a VARIANT=no-preload N=100 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs > /tmp/o.log || true
             grep -E '^RESULT|^hang #' /tmp/o.log | head -8
             grep -c 'differs' /tmp/o.log > /dev/null || true
           done
