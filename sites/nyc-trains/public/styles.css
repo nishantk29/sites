@@ -504,7 +504,7 @@ body:has(#tab-map[aria-selected="true"]) main { padding-top: var(--s2); }
 
 /* Buttons are solid colour, not outlines. */
 main .nk-btn { border-color: transparent; }
-main .nk-btn--secondary:not(.expand), main .nk-btn--danger:not(#clear-all) { background: var(--fill); }
+main .nk-btn--secondary:not(.expand), main .nk-btn--danger:not(#clear-all):not(.remove) { background: var(--fill); }
 
 /* A station is a colour, a name and its times. No box around it. */
 .card { border: 0; border-radius: 0; padding: 0; background: transparent; }
@@ -559,7 +559,6 @@ main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) {
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky-deep: #061a45; } }
 :root[data-theme="dark"] { --sky-deep: #061a45; }
 .nk-top { border-bottom-color: transparent; background: var(--bg); }
-.nk-top__name { font: 700 var(--fs-title1)/1.1 var(--font-display); }
 body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: var(--sky); color: var(--sky-ink); }
 body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: var(--sky-ink); }
 .nk-top .nk-theme-toggle:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
@@ -576,7 +575,11 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 /* New York character: black platform signs with a white stripe, a mosaic band in the line's colour, the elevated line up top. */
 .nk-top, body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: #101010; color: #fff; }
 .nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: #fff; }
-.nk-top__name { font: 700 var(--fs-title2)/1.1 var(--font-display); }
+/* Same title size and round menu button as the family bar (Gin Rummy is the reference: 17px, 15px under 440px), in this site's own face and colours. */
+.nk-top__name { font: 700 var(--fs-body)/1.15 var(--font-display); }
+@media (max-width: 27.49rem) { .nk-top__name { font-size: var(--fs-sub); } }
+.nk-top .nk-nav-btn { border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); }
+.nk-top .nk-nav-btn:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
 .hero { background: #8ecbf0; }
 .hero-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-train { height: clamp(150px, 48vw, 230px); background: url("/art/elevated.svg") 40% bottom / auto 100% repeat-x; animation: none; }
@@ -605,3 +608,9 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 .browse-views button { flex: 0 0 auto; justify-content: flex-start; }
 #sort-near { background: transparent; justify-content: flex-start; padding-inline: 0; }
 main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: transparent; }
+
+
+/* Plain-word tabs and toggles keep a 44px-wide tap target even for a short word like Map. */
+.tab, .browse-views button { min-width: 44px; justify-content: center; }
+.browse-views button { justify-content: flex-start; }
+.tab { padding-inline: 0; }

@@ -602,4 +602,10 @@ body.f-std{--f-band:#103F27}
 .f-std .home .home-hero::before{content:"";display:block;width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;margin:0 auto;background:url(/art/table.webp) center / contain no-repeat}
 .f-std .home .home-actions,.f-std .home .home-paths .f-box,.f-std .home-links > *{background:none;border:0;box-shadow:none;padding-inline:0}
 .f-std .home .home-hero .gc-mask{display:none}
+/* the band's colour spreads sideways, so the ways in go under the hero: beside it they were painted over */
+.f-std main.f-wrap.home{grid-template-columns:minmax(0,1fr);justify-items:center}
+.f-std .home .f-pane--lead{position:static;width:100%}
+.f-std .home .f-pane--lead .f-hero{min-height:0}
+.f-std .home .home-paths{width:min(100%,32rem)}
+@media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh)}}
 .f-std main.home{padding-top:0}
