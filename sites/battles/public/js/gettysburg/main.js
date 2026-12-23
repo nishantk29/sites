@@ -1,5 +1,6 @@
 // Gettysburg's page: the shared player with this battle's history, its lithograph, its camera shots and a caption for the hour.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './lithograph.js';
 
@@ -17,7 +18,10 @@ const shots = [
 ];
 const whole = { x: 0, z: 2, dist: 250, yaw: 0, pitch: 1.12 };
 
-window.battle = mountPlayer({ battle, art, shots, whole });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole });
+window.battle = player;
+mountLessons({ player, battle, sides: ['union', 'confederacy'], again: 0 });
 
 // The hour in the corner of the picture. The player has no hook for this, so follow its slider.
 const caption = document.getElementById('hour'), scrub = document.getElementById('scrub');
