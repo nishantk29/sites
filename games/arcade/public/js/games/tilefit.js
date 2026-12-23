@@ -158,7 +158,6 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
       if (i === sel && !drag) { c.strokeStyle = PAL.iron; c.lineWidth = 2; c.strokeRect(slotX(i) - 56, TRAY_Y + 4, 112, 112); }
     });
     if (drag) { const t = tray[drag.i], [w, h] = shapeSize(t); for (const [dx, dy] of t) tile(c, drag.x - (w * CELL) / 2 + dx * CELL, drag.y - 90 - (h * CELL) / 2 + dy * CELL, CELL, 1); }
-    label(c, spec.job === 'gems' ? `Gems ${g.gems} of ${spec.goal}` : `Lines ${g.lines} of ${spec.goal}`, W / 2, 18, { size: 15, color: PAL.iron, align: 'center' });
   };
   g.board = b;
   g.debug = () => ({ b, tray });

@@ -97,3 +97,24 @@ describe('walking and addresses', () => {
     expect(geocodeUrl('350 5th Ave')).toBe('https://geosearch.planninglabs.nyc/v2/search?text=350%205th%20Ave&size=5');
   });
 });
+
+describe('trains that are not regular service (nights, weekends) are still offered when one is really coming', () => {
+  const dekalb = stations.find((s) => s.id === 'sub:R30'), union = stations.find((s) => s.id === 'sub:R32');
+  it('keeps the D out of the page list at DeKalb Av, but knows it stops there', () => {
+    expect(dekalb.routes).toEqual(expect.arrayContaining(['B', 'Q', 'R']));
+    expect(dekalb.routes).not.toContain('D');
+    expect(dekalb.also).toContain('D');
+  });
+  it('plans a 1 AM trip on the D (a synthetic board: the D stops at DeKalb Av only at night)', () => {
+    const pairs1 = pairsFor({ lat: dekalb.lat, lon: dekalb.lon }, { lat: union.lat, lon: union.lon }, stations, entrances);
+    const boards = { [dekalb.id]: [{ route: 'D', headsign: 'Coney Island-Stillwell Av', times: [240, 1500] }] };
+    const trips = rank(pairs1, boards, stations);
+    expect(trips.length).toBeGreaterThan(0);
+    expect(trips[0].legs[0].route).toBe('D');
+    expect(trips[0].legs[0].headsign).toBe('Coney Island-Stillwell Av');
+  });
+  it('plans nothing on a night train when none is coming', () => {
+    const pairs1 = pairsFor({ lat: dekalb.lat, lon: dekalb.lon }, { lat: union.lat, lon: union.lon }, stations, entrances);
+    expect(rank(pairs1, { [dekalb.id]: [] }, stations)).toEqual([]);
+  });
+});
