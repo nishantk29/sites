@@ -28,7 +28,7 @@ export function validateApproval(input, { person, candidate, today }) {
   if (!candidate || candidate.politicianId !== person.id) return fail('candidate does not belong to this politician');
   const item = (person.items || []).find((i) => i.id === input.itemId);
   if (!item) return fail('unknown item');
-  if (!STATUS_ORDER.includes(input.status)) return fail('Pick one of the five statuses.');
+  if (!STATUS_ORDER.includes(input.status)) return fail('Pick one of the listed statuses.');
   const stage = input.stage || inferredStage(input.status);
   if (!STAGE_ORDER.includes(stage)) return fail('Pick one of the five stages.');
   // Round-trip check: Date quietly rolls 2026-02-31 over to March, so the date must read back unchanged.
