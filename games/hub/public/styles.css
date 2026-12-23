@@ -1,30 +1,35 @@
-/* family.css is linked first and brings the Geist face; these are the hub's per-site values: warm paper ground, ink type,
-   one ink primary. --f-line is the family outline colour for outlined buttons; it is ink here (the family default is white on black).
+/* family.css is linked first and brings the Geist face; these are the hub's own values: a deep violet band for the header, the
+   front picture and the footer, a clean violet tint under the games, deep shades of the same violet in dark. Nothing is boxed:
+   each game is its own glossy object (tools/art) on open ground, with its name under it.
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
-   Every pair stays at 4.5:1 or better (text on paper: ink 15:1, muted 7.7:1 light and 8.6:1 dark). */
-:root{--f-accent:#1B1A17;--f-on-accent:#F4EFE6;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;--f-line:#1B1A17;
-  --paper-2:#EAE4D7;--muted:#4D4A42;--line-soft:rgba(27,26,23,.28);--wash:rgba(27,26,23,.08);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
+   Every pair stays at 4.5:1 or better. */
+:root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#EFECFF;--f-ink:#17123A;--f-line:#17123A;
+  --band:#2A1F6E;--band-ink:#F6F4FF;--muted:#4A4570;--line-soft:rgba(23,18,58,.2);--wash:rgba(23,18,58,.08);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--f-accent:#F1EBDF;--f-on-accent:#171613;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;
-    --paper-2:#24221D;--muted:#B9B2A4;--line-soft:rgba(241,235,223,.3);--wash:rgba(241,235,223,.1);color-scheme:dark}
+  :root:not([data-theme="light"]){--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
+    --band:#1F1757;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
 }
-:root[data-theme="dark"]{--f-accent:#F1EBDF;--f-on-accent:#171613;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;
-  --paper-2:#24221D;--muted:#B9B2A4;--line-soft:rgba(241,235,223,.3);--wash:rgba(241,235,223,.1);color-scheme:dark}
+:root[data-theme="dark"]{--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
+  --band:#1F1757;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,input,select,textarea,summary{font-family:inherit}
 html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+body{overflow-x:clip;min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* buttons: the three family looks (filled primary, outlined secondary, red danger), with the paper theme's 2px ink outline and 4px corners.
-   Every button and field is the kit's 52px control height. */
-.f-btn{min-height:var(--f-btn-h);border-width:2px;border-radius:var(--f-r-inset);font-weight:700}
-.f-btn--primary{border-color:var(--f-ink)}
-.f-btn--secondary{border-color:var(--f-ink);color:var(--f-ink)}
+/* the top and the foot are the band; inside them the ink is light in both modes */
+.f-std .f-header,.f-std .f-footer--game,.f-std .top{--f-ink:var(--band-ink);--f-bg:var(--band);--muted:#CFC9F2;color:var(--band-ink)}
+.f-std .f-header{background:var(--band);border-bottom:0}
+.f-std .f-header-logo{outline:0}
+.f-std .f-footer--game{border-top:0;background:var(--band)}
+.f-std .f-footer--game a{color:var(--band-ink)}
+.f-std .f-footer--game a:focus-visible,.f-std .f-header a:focus-visible,.f-std .f-header button:focus-visible{outline-color:var(--band-ink)}
+
+/* buttons: one solid button, the rest are words. 4px corners, the kit's 52px control height. */
+.f-btn{min-height:var(--f-btn-h);border:0;border-radius:var(--f-r-inset);font-weight:700}
+.f-btn--secondary{background:transparent;color:var(--f-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .f-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-/* a pressed filter chip reads as selected: the same look as the primary, so it never shows a second outline style */
-.f-btn[aria-pressed="true"]{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 button:disabled{opacity:.5;cursor:default}
 
 /* page: one column, phone first. The top (question, players chips, count), Tonight's pick, then shelves. On a laptop the pick
@@ -32,59 +37,69 @@ button:disabled{opacity:.5;cursor:default}
 /* width:100% matters: the kit makes the body a flex column (.f-std:has(> .f-footer--game)), which would shrink the page to its content */
 /* the container is the kit's --f-maxw, as every other app's header, content and footer (scripts/header-align.e2e.mjs) */
 .wrap{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0}
-.page{display:grid;gap:var(--f-s6);padding-top:var(--f-page-top);padding-bottom:var(--f-s7);min-width:0}
+.page{display:grid;gap:var(--f-s6);padding-top:0;padding-bottom:var(--f-s7);min-width:0}
 .page>*{min-width:0}
 
-.top h1{font-weight:800;font-size:var(--f-fs-h2);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
-@media (min-width:48rem){.top h1{font-size:var(--f-fs-h1)}}
-/* players: the one quick filter, as a row of chips (the family secondary button; pressed takes the primary look) */
-.players{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);margin-top:var(--f-s4)}
+/* the front: the band runs the width of the screen, straight on from the top bar, with the pieces of a game night */
+.top{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;position:relative;isolation:isolate;background:var(--band);margin-inline:calc(-1 * var(--f-margin));padding:0 var(--f-margin) var(--f-s6)}
+.lead-art{display:block;width:100%;height:auto;max-height:34svh;object-fit:contain}
+.top h1{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin-top:var(--f-s2)}
+@media (min-width:60rem){
+  .top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);grid-template-rows:1fr auto auto auto 1fr;padding:var(--f-s6) var(--f-margin) var(--f-s7)}
+  .top>*{grid-column:1}
+  .top>h1{grid-row:2}.top>.players{grid-row:3}.top>.top-row{grid-row:4}
+  .top>.lead-art{grid-column:2;grid-row:1 / -1;align-self:center;max-height:26rem}
+}
+/* players: the one quick filter. The chosen one is filled, the rest are plain words. */
+.players{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1);margin-top:var(--f-s4)}
 .players-label{flex-basis:100%;font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
-@media (min-width:40rem){.players-label{flex-basis:auto;margin-right:var(--f-s1)}}
-.players .f-btn{min-height:var(--f-btn-h);min-width:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small)}
+@media (min-width:40rem){.players-label{flex-basis:auto;margin-right:var(--f-s2)}}
+.players .f-btn{min-height:var(--f-btn-h);min-width:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small);text-decoration:none}
+.f-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent)}
+.top .f-btn[aria-pressed="true"]{background:var(--band-ink);color:var(--band)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);margin-top:var(--f-s3)}
-.settings-entry{padding:0 var(--f-s4);font-size:var(--f-fs-small)}
+.settings-entry{padding:0 var(--f-s2);font-size:var(--f-fs-small)}
 .count{font-size:var(--f-fs-small);font-weight:600;color:var(--muted);line-height:1.4;min-height:1.4em}
-.empty{padding:var(--f-s4);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:700}
+.empty{font-weight:700}
 
-/* colour: each cover carries two pairs (light --cl/--tl, dark --cd/--td) from shelf.js, both inside one lightness band, so
-   no game shouts and none sinks. The page picks one pair here; nothing else on the page is per-game. */
+/* colour: each game carries two pairs (light --cl/--tl, dark --cd/--td) from shelf.js, both inside one lightness band. */
 .box,.pick,.sheet-cover{--c:var(--cl);--t:var(--tl)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.box,.pick,.sheet-cover){--c:var(--cd);--t:var(--td)}}
 :root[data-theme="dark"] :is(.box,.pick,.sheet-cover){--c:var(--cd);--t:var(--td)}
-.cover{display:grid;place-items:center;background:var(--c);color:var(--t);overflow:hidden}
+.cover{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
+.cover .art{display:block;width:100%;height:100%;object-fit:contain}
+/* a game without a picture yet: its flat mark on its colour */
+.cover--mark{background:var(--c);color:var(--t);border-radius:var(--f-r-field)}
 .cover .mark{width:46%;height:auto;fill:currentColor;display:block}
 
-/* Tonight's pick: one bordered card, cover on top on a phone, cover beside the text from 48rem */
-.pick{display:grid;border:2px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
-.cover--hero{aspect-ratio:3/1;border-bottom:2px solid var(--f-ink)}
-.cover--hero .mark{width:auto;height:62%}
-.pick-body{padding:var(--f-card-pad);display:flex;flex-direction:column;gap:var(--f-s2);min-width:0}
+/* Tonight's pick: a wide wash of the game's colour, its object large beside the words */
+.pick{display:grid;position:relative;isolation:isolate;padding:var(--f-s5) 0 var(--f-s6)}
+.top::before,.pick::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--band)}
+.pick::before{background:color-mix(in srgb,var(--c) 24%,var(--f-bg))}
+.cover--hero{height:11rem}
+.pick-body{display:flex;flex-direction:column;gap:var(--f-s2);min-width:0}
 .pick-top{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2)}
-.pick-kicker{font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
-.pick-top .f-btn{min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-small)}
-.pick-name{font-weight:800;font-size:var(--f-fs-h2);line-height:1.05;letter-spacing:-.03em}
+.pick-kicker{font-size:var(--f-fs-small);font-weight:700}
+.pick-top .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-small)}
+.pick-name{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em}
 .pick-tag{font-size:var(--f-fs-body);line-height:1.4}
-.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.facts li{font-size:var(--f-fs-small);font-weight:600;line-height:1.3;padding:2px var(--f-s2);border:2px solid var(--line-soft);border-radius:var(--f-r-inset)}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s5)}
+.facts li{font-size:var(--f-fs-small);line-height:1.3}
 .pick-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s3)}
-.pick-actions .f-btn{flex:1 1 auto;text-decoration:none}
+.pick-actions .f-btn--primary{flex:1 1 auto;text-decoration:none}
+.tonight{margin-top:calc(-1 * var(--f-s6))}
 @media (min-width:48rem){
-  .pick{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-  .cover--hero{aspect-ratio:auto;min-height:15rem;border-bottom:0;border-right:2px solid var(--f-ink)}
-  .cover--hero .mark{height:auto;width:30%}
-  .pick-body{justify-content:center;padding:var(--f-s6)}
-  .pick-name{font-size:var(--f-fs-h1)}
-  .pick-actions .f-btn{flex:0 0 auto}
+  .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--f-s7);align-items:center;padding:var(--f-s6) 0}
+  .cover--hero{height:18rem}
+  .pick-actions .f-btn--primary{flex:0 0 14rem}
 }
 
-/* shelves: a heading, then a row of tiles. On a phone the row scrolls sideways under the thumb, bleeds to the screen edge and
-   snaps tile by tile, with the next tile peeking in; its 8px of inner room keeps a tile's hover lift, shadow and focus ring
-   unclipped. From 64rem the row lays out flat with overflow visible, aligned to the page edges (scripts/header-align.e2e.mjs). */
+/* shelves: a heading, then the games on open ground. On a phone the row scrolls sideways under the thumb, bleeds to the screen
+   edge and snaps game by game, with the next one peeking in. From 64rem the row lays out flat, six across. */
 .shelves{display:grid;gap:var(--f-s6)}
 .shelves:empty{display:none}
 .shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--f-s3);margin-bottom:var(--f-s2)}
-.shelf-title{font-weight:800;font-size:var(--f-fs-h3);line-height:var(--f-lh-heading);letter-spacing:-.02em}
+.shelf-title{font-weight:800;font-size:var(--f-fs-h2);line-height:var(--f-lh-heading);letter-spacing:-.02em}
 .shelf-blurb{font-size:var(--f-fs-small);color:var(--muted)}
 .shelf{list-style:none;margin:0 calc(-1 * var(--f-margin));padding:var(--f-s2) var(--f-margin) var(--f-s3);display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:var(--f-s3);
   overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--f-margin);scrollbar-width:thin}
@@ -97,18 +112,17 @@ button:disabled{opacity:.5;cursor:default}
 @media (min-width:40rem){.shelf--rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:64rem){.shelf--rows{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* a tile: one border (2px ink, both themes), a square colour cover with the game's mark, then the name and two quiet lines on
-   the page colour. No pills, no per-game outline. */
-.box{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--f-bg);color:var(--f-ink);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);
-  overflow:hidden;text-decoration:none;touch-action:manipulation;box-shadow:none}
-.box .cover{aspect-ratio:5/4;border-bottom:2px solid var(--f-ink)}
-.box .cap{display:flex;flex-direction:column;gap:2px;padding:var(--f-s3)}
-.box .name{font-weight:700;font-size:var(--f-fs-body);line-height:1.2;letter-spacing:-.01em;overflow-wrap:break-word}
+/* a game: its object, its name and two quiet lines. No border and no box; the lift and shadow are the hover and press only. */
+.box{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--f-bg);color:var(--f-ink);border:0;border-radius:var(--f-r-inset);
+  text-decoration:none;touch-action:manipulation;box-shadow:none}
+.box .cover{aspect-ratio:5/4}
+.box .cap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:var(--f-s2) var(--f-s1)}
+.box .name{font-weight:800;font-size:var(--f-fs-body);line-height:1.2;letter-spacing:-.01em;overflow-wrap:break-word}
 .box .note,.box .off{font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
-.box--row{flex-direction:row;align-items:stretch}
-.box--row .cover{aspect-ratio:auto;flex:none;width:4.5rem;border-bottom:0;border-right:2px solid var(--f-ink)}
+.box--row{flex-direction:row;align-items:center}
+.box--row .cover{aspect-ratio:5/4;flex:none;width:6rem}
 .box--row .cover .mark{width:58%}
-.box--row .cap{justify-content:center;padding:var(--f-s3)}
+.box--row .cap{align-items:flex-start;text-align:left;justify-content:center;padding:var(--f-s2) var(--f-s3)}
 .box:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 /* the details sheet: the kit's <dialog class="f-sheet">, with the game's cover, the about line, the facts and Play */
@@ -116,19 +130,20 @@ button:disabled{opacity:.5;cursor:default}
 .sheet-bar{display:flex;justify-content:flex-end;margin-bottom:var(--f-s3)}
 .sheet-bar .f-sheet__close{padding:0 var(--f-s3);font-size:var(--f-fs-small)}
 .sheet-bar--title{justify-content:space-between;align-items:center;gap:var(--f-s3)}
-.setting{padding:var(--f-s4) 0;border-top:2px solid var(--line-soft)}
+.setting{padding:var(--f-s4) 0}
 .setting-label{font-size:var(--f-fs-body);font-weight:700;margin-bottom:var(--f-s2)}
 .choices{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .choices .f-btn{padding:0 var(--f-s4);font-size:var(--f-fs-small)}
 .setting-note{margin-top:var(--f-s2);font-size:var(--f-fs-small);color:var(--muted);line-height:1.4}
 .sheet-bar .f-sheet__close:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-.sheet-cover{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;margin-bottom:var(--f-s4)}
+.sheet-cover{margin-bottom:var(--f-s4)}
 .cover--sheet{height:7.5rem}
 .cover--sheet .mark{width:auto;height:64%}
+.choices .f-btn{text-decoration:none}
 .sheet .f-sheet__title{font-size:var(--f-fs-h2);font-weight:800;letter-spacing:-.03em}
 .sheet-kicker{margin-top:var(--f-s1);font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
 .sheet-about{margin-top:var(--f-s3);font-size:var(--f-fs-body);line-height:1.45}
-.sheet-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);margin-top:var(--f-s4);padding-top:var(--f-s4);border-top:2px solid var(--line-soft)}
+.sheet-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);margin-top:var(--f-s4)}
 .sheet-facts dt{font-size:var(--f-fs-small);color:var(--muted)}
 .sheet-facts dd{margin:0;font-size:var(--f-fs-small);font-weight:700;line-height:1.3}
 .sheet-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s5)}
@@ -149,14 +164,13 @@ button:disabled{opacity:.5;cursor:default}
 
 .noscript{margin:var(--f-s4) 0 0;color:var(--muted);font-size:var(--f-fs-sm)}
 
-/* install banner (pwa-install.js injects its own style; these win on specificity): paper card, ink outline and
-   hard shadow like the boxes; the primary is ink, the secondary outlined */
+/* install banner (pwa-install.js injects its own style; these win on specificity): one card, the primary filled */
 :root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
 .pwa-bar{flex-wrap:wrap;border:2px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
 .pwa-bar span{flex:1 1 12rem}
 .pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;white-space:nowrap;border-radius:var(--f-r-inset);min-height:var(--f-btn-h)}
 .pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:2px solid var(--f-accent)}
-.pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:2px solid var(--f-ink)}
+.pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:0;text-decoration:underline;text-underline-offset:5px}
 
 /* reduced motion: the boxes and buttons do not move or ease at all (their hover and press lifts are only set with motion allowed) */
 @media (prefers-reduced-motion:reduce){.box,.f-btn{transition:none}}

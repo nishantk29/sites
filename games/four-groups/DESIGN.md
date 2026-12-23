@@ -21,3 +21,8 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 ## Exceptions
 
 - The four level colours are fixed tints, not the accent colour.
+
+## The table look
+
+Four groups wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a mulberry: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

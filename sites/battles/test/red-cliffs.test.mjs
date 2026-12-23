@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildArmy, poseAt, place, chapterAt } from '../public/js/engine/timeline.js';
-import { UNITS, CHAPTERS, DURATION, RIVER, MEN_PER_FIGURE } from '../public/js/red-cliffs/battle.js';
+import { UNITS, CHAPTERS, DURATION, RIVER, MEN_PER_FIGURE, LESSONS, WHAT_IF } from '../public/js/red-cliffs/battle.js';
 
 const army = buildArmy(UNITS, 208);
 const unit = (id) => army.find((u) => u.id === id);
@@ -120,10 +120,11 @@ test('the page keeps the history apart from the novel', () => {
   for (const c of CHAPTERS) assert.doesNotMatch(c.text, /Zhuge Liang|altar|straw|chain|Guan Yu/, c.title);
 });
 
-test('the page says the ink style is far later than the battle', () => {
+test('the page says what the art borrows from the time, and what it does not', () => {
   const part = section('About the art');
   assert.match(part, /not<\/em> how anyone in 208 would have painted/);
-  assert.match(part, /about 900 years younger/);
+  assert.match(part, /lacquer ware of the Han dynasty/);
+  assert.match(part, /do not say when in the day/);
 });
 
 test('the page says what is uncertain, marks its guess, and links its sources', () => {
@@ -141,3 +142,11 @@ test('the page gives the numbers the picture is drawn from, in plain text', () =
   assert.doesNotMatch(prose.replace(/<[^>]+>/g, ''), /\u2014|NaN|undefined/, 'no em dash or stray value in the text');
 });
 
+
+test('each chapter teaches what both sides wanted and why it went as it did, and "what if" is marked as not history', () => {
+  assert.equal(LESSONS.length, CHAPTERS.length);
+  for (const line of [...LESSONS, ...Object.values(WHAT_IF)]) for (const key of ['cao', 'allies', 'why']) assert.ok(line[key].length > 5 && line[key].length < 110, line[key]);
+  for (const line of LESSONS) assert.doesNotMatch(Object.values(line).join(' '), /Zhuge Liang|altar|straw|chain|Guan Yu/);
+  assert.match(html, /What if\. A teaching aid, not history\./);
+  assert.match(html, /The strategy: attack with fire/);
+});

@@ -1,5 +1,6 @@
 // Midway's page: hands the shared player this battle's history, its art and its camera, and keeps the clock.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as print from './print.js';
 import { levelAt } from './flight.js';
@@ -47,4 +48,6 @@ const art = {
   },
 };
 
+quietNames();
 player = window.battle = mountPlayer({ battle, art, shots, whole, closest: 26, lowest: 0.14 });
+mountLessons({ player, battle, sides: ['america', 'japan'], again: 17 });

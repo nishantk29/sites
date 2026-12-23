@@ -26,7 +26,7 @@ const dcs = DC.map(track), onAc = track(AC);
 const gold = new Color(0xffc24d), white = new Color(0xfff4d6), blue = new Color(0x4fc8ff), amber = new Color(0xff9d3c);
 // sunlight: streaks falling along the sun's direction onto the rows and the standing panel
 const light = {
-  speed: 0.34, tail: 0.05, reach: 3, day: 2,
+  speed: 0.34, tail: 0.05, reach: 3, day: 2, trail: 2, skip: 0.1,
   place(u, s, out, t) {
     const d = sunAt(t).dir, far = (1 - u) * 17;
     let p;

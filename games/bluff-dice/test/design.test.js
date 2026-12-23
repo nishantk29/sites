@@ -42,10 +42,10 @@ test('dark: the brown fill itself stands off the dark paper at 3:1 (light relies
 });
 
 test('the hub paper and ink are used, and the game keeps its own brown accent', () => {
-  assert.equal(light['f-bg'], '#F4EFE6');
-  assert.equal(light['f-ink'], '#1B1A17');
-  assert.equal(dark['f-bg'], '#171613');
-  assert.equal(dark['f-ink'], '#F1EBDF');
+  assert.equal(light['f-bg'], '#F9EBE9');
+  assert.equal(light['f-ink'], '#37110C');
+  assert.equal(dark['f-bg'], '#1F0F0C');
+  assert.equal(dark['f-ink'], '#F9F6F5');
   assert.equal(light['f-accent'], '#9A5A2B');
   assert.equal(light['f-line'], light['f-ink']);
 });
@@ -116,7 +116,7 @@ test('surfaces use a 2px ink outline and no shadow at rest', () => {
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);/);
   assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
   const qr = css.match(/\.qr\{[^}]*\}/)[0];
-  assert.match(qr, /border:var\(--f-border\) solid var\(--f-ink\)/);
+  assert.match(qr, /border:0/);
   assert.match(qr, /box-shadow:none/);
   assert.match(app, /class="f-hero"/);
   assert.match(readFileSync('public/js/online.js', 'utf8'), /class="f-box sheet"/);
@@ -133,8 +133,8 @@ test('44px taps, 52px primary, visible focus ring in ink, reduced motion switche
 });
 
 test('the page follows the system scheme and the theme-color matches the paper', () => {
-  assert.match(html, /theme-color" content="#F4EFE6"/);
-  assert.match(app, /'#171613' : '#F4EFE6'/);
+  assert.match(html, /theme-color" content="#4B221B"/);
+  assert.match(app, /'#1F0F0C' : '#F9EBE9'/);
   assert.match(notFound, /color-scheme" content="light dark"/);
 });
 
@@ -143,7 +143,7 @@ test('manifest is present, paper-coloured and linked; the service worker is regi
   const m = JSON.parse(read('public/manifest.webmanifest'));
   assert.equal(m.name, 'Bluff Dice');
   assert.equal(m.display, 'standalone');
-  assert.equal(m.background_color, '#F4EFE6');
+  assert.equal(m.background_color, '#F9EBE9');
   assert.match(html, /rel="manifest" href="\/manifest\.webmanifest"/);
   assert.match(app, /serviceWorker\.register\('\/sw\.js'\)/);
 });

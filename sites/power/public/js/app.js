@@ -107,6 +107,8 @@ function renderAnswer() {
   if (be === null) { $('be').textContent = 'no figure'; delete $('be').dataset.v; } else tally($('be'), be, 2);
   const cfFig = fig(d.c.cf);
   $('be-est').innerHTML = cfFig.kind === 'estimate' && scenario.cf === round(d.cf * 100, 1) ? ` <span class="est" title="${esc(cfFig.basis)}">est.</span>` : '';
+  // a slim copy of the price that stays under the top bar while the inputs scroll past (the full answer is read aloud, this is not)
+  $('live').innerHTML = `<span>${esc(data.cases[state.plant].name)}, ${esc(MARKETS[state.market])}</span><b>${be === null ? 'no figure' : fmt(be, 2)} <small>$ per MWh</small></b>`;
   sizeTrack($('answer'), parts, be || 1);
   for (const part of PARTS) $(`part-${part.key}`).textContent = parts ? fmt(parts[part.key], 2) : '';
   $('rr').textContent = fmt(rr, 0) ?? '';
@@ -121,7 +123,7 @@ function summaryTable() {
     return v === null ? NF : `${fmt(v, 2)}${m.estimated(plant, mk) ? ' <span class="est">est.</span>' : ''}`;
   };
   const rows = Object.entries(data.cases).map(([plant, pc]) => `<tr><th scope="row">${esc(pc.name)}</th>${Object.keys(MARKETS).map((mk) => `<td class="n be">${cell(plant, mk)}</td>`).join('')}</tr>`).join('');
-  return `<div class="tw"><table class="dt dt--sum"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>${DASH_NOTE}`;
+  return `<div class="tw"><table class="dt dt--sum"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="note scroll-hint">Scroll sideways to see all eight markets.</p>${DASH_NOTE}`;
 }
 
 // One sources table, switched between the markets. Units sit in the column headings only.

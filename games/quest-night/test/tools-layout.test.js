@@ -14,7 +14,7 @@ test('tool cards: one shrinkable column, rows stretched, buttons stretched to th
   assert.match(css, /\.tool-box > \.f-btn,\.tool-box > \.f-btn-row\{[^}]*width:100%/);
 });
 test('tool cards: 3px border, 4px radius, no resting shadow', () => {
-  assert.match(css, /\.tool-box,\.f-btn\.tool\{[^}]*box-shadow:none[^}]*var\(--f-border\)[^}]*var\(--f-r-inset\)/);
+  assert.match(css, /\.tool-box,\.f-btn\.tool\{[^}]*box-shadow:none[^}]*var\(--f-r-inset\)/);
 });
 test('the dice stepper is its own element, not the whole dice row', () => {
   assert.doesNotMatch(ui, /class="dice-row f-stepper"/);

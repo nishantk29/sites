@@ -32,7 +32,7 @@ const FAMILY = {
 // itself (Manuals; owner ask 2026-12-21). Every other site keeps the default.
 const GEAR = '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/>';
 const gearIcon = (cls) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${GEAR}</svg>`;
-export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', settings = null, theme = true, menu = false }) {
+export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', settings = null, theme = true, menu = true }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];
   if (fam === undefined) throw new Error(`unknown family "${family}"`);

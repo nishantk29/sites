@@ -1,10 +1,10 @@
 // The nuclear page's camera, one entry per section of the story, in page order. Same form as shots.js.
 // label: [words, part, point on the assembled plant]
 export const SHOTS = {
-  intro: { target: [13.5, 6.5, -2], az: -0.62, el: 0.14, box: [42, 18], cover: 0, apart: 0, flow: 1, plume: 1, focus: null, label: [],
-    tall: { target: [12, 7, -2], az: -1.12, el: 0.18, box: [28, 22] } },
-  whole: { target: [15, 5.5, -2], az: -0.34, el: 0.3, box: [41, 15], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
-    tall: { target: [12, 6, -2], az: -1.1, el: 0.34, box: [30, 22] },
+  intro: { target: [13.5, 6.5, -2], az: -0.62, el: 0.14, box: [33, 15], cover: 0, apart: 0, flow: 1, plume: 1, focus: null, label: [],
+    tall: { target: [12, 7, -2], az: -1.12, el: 0.18, box: [22, 18] } },
+  whole: { target: [15, 5.5, -2], az: -0.34, el: 0.3, box: [34, 13], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
+    tall: { target: [12, 6, -2], az: -1.1, el: 0.34, box: [24, 19] },
     label: [['Containment building', 'contain', [-2, 14.4, 0]], ['Steam turbine', 'st', [22.8, 3.4, 0.6]], ['Power lines', 'grid', [17.2, 9.4, -15.2]], ['Cooling tower', 'tower', [38, 15, -5]]] },
   apart: { target: [-2, 8.6, 0], az: -0.3, el: 0.22, box: [21, 22], cover: 0, apart: 1, flow: 0, focus: null,
     tall: { target: [-2.2, 8.8, 0], az: -0.3, el: 0.22, box: [14.5, 23] },

@@ -33,10 +33,10 @@ test('the five game variables are on :root, plus only the hub extras', () => {
   const allowed = ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-line', '--f-danger', '--paper-2', '--muted', '--wash'];
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
   assert.deepEqual(Object.keys(light).filter((k) => !allowed.includes(k)), []);
-  assert.equal(light['--f-bg'], '#F4EFE6');
-  assert.equal(light['--f-ink'], '#1B1A17');
-  assert.equal(dark['--f-bg'], '#171613');
-  assert.equal(dark['--f-ink'], '#F1EBDF');
+  assert.equal(light['--f-bg'], '#E7F8FB');
+  assert.equal(light['--f-ink'], '#07333C');
+  assert.equal(dark['--f-bg'], '#0A1E22');
+  assert.equal(dark['--f-ink'], '#F5F9FA');
   assert.equal(light['--f-line'], light['--f-ink']);
   assert.match(light['--f-display-font'], /^"Geist"/);
 });
@@ -175,8 +175,8 @@ test('service worker: stamped at build time, FILES lists every served file, mani
   for (const f of served.filter((x) => !skip.has(x))) assert.ok(files.includes(f === '/index.html' ? '/' : f), `${f} missing from sw FILES`);
   for (const f of files) assert.ok(f === '/' || existsSync('public' + f), `${f} listed but not served`);
   const man = JSON.parse(read('public/manifest.webmanifest'));
-  assert.equal(man.background_color, '#F4EFE6');
-  assert.equal(man.theme_color, '#F4EFE6');
+  assert.equal(man.background_color, '#E7F8FB');
+  assert.equal(man.theme_color, '#E7F8FB');
 });
 
 test('404 uses the same stylesheet, the shared not-found block and the two button looks', () => {

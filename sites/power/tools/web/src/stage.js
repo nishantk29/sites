@@ -79,7 +79,7 @@ function start(m) {
   const small = window.matchMedia('(max-width: 759px)').matches;
   const renderer = new WebGLRenderer({ canvas, antialias: false, alpha: !!plate, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
-  let ratio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+  let ratio = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(ratio);
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -102,7 +102,7 @@ function start(m) {
   key.position.set(...(lit0.at || [-17, 31, 23]));
   key.target.position.set(...(lit0.to || [-2.5, 0, 0]));
   key.castShadow = true;
-  key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.near = 8; key.shadow.camera.far = lit0.far || 95;
   key.shadow.bias = -0.0003; key.shadow.normalBias = 0.035;
   const rim = new DirectionalLight(0x8db4ff, 2.2);
@@ -166,6 +166,8 @@ function start(m) {
     const ball = (color, size) => { const s = new Sprite(new SpriteMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false })); s.scale.setScalar(size); return s; };
     sunDisc = new Group(); // a hot middle in a wide warm halo
     sunDisc.add(ball(0xffa63d, 20), ball(0xffe7b0, 7), ball(0xffffff, 4));
+    // same spot, so draw order must be fixed: big halo first, hot middle last
+    sunDisc.children.forEach((c, i) => { c.renderOrder = i; });
     scene.add(sunDisc);
   }
   const flames = (m.flames || []).map((f) => {
@@ -184,12 +186,12 @@ function start(m) {
 
   const flows = m.flows ? m.flows(small) : [];
   const dust = makeDust(small ? 110 : 280, m.span || [-27, 19], m.floor), plume = m.plume ? makePlume(small ? 36 : 80, m.plume) : null;
-  for (const f of flows) scene.add(f.mesh, f.heads.mesh);
+  for (const f of flows) { scene.add(f.mesh, f.heads.mesh); if (f.trail) scene.add(f.trail.mesh); }
   scene.add(dust.mesh);
   if (plume) scene.add(plume.mesh);
 
   // the picture is drawn into a smoothed buffer, then given its glow, its tone, and a soft vignette with a little grain
-  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: small ? 2 : 4 }));
+  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }));
   composer.setPixelRatio(ratio);
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new OutputPass());
@@ -216,7 +218,7 @@ function start(m) {
   // ---- state
   const now = { target: new Vector3(), az: 0, el: 0, hw: 1, hh: 1, cover: 0, apart: 0, flow: 0, plume: 0, fill: 0, city: 0, day: 0, charge: 0, send: 0 };
   let shot = null, name = '', hover = null, pointed = null, dark = true, playing = !reducedQ.matches, angle = 0, flowT = 3.2;
-  let speed = 1, yaw = 0, pitch = 0, last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
+  let speed = 1, yaw = 0, pitch = 0, yawG = 0, pitchG = 0, vYaw = 0, vPitch = 0, track = [], last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
   let first = true, lightUp = reducedQ.matches ? 1 : 0, leftInset = 0, bottomInset = 0, lookX = 0, lookY = 0, wantX = 0, wantY = 0;
   let exposure = 1, burnGain = 1;
 
@@ -232,7 +234,7 @@ function start(m) {
     // no sky, floor or dots: only the shadow the machine casts on the colour
     sky.mesh.visible = dotGrid.visible = false;
     if (!floor.material.isShadowMaterial) floor.material = new ShadowMaterial();
-    floor.material.opacity = dark ? 0.5 : 0.16;
+    floor.material.opacity = dark ? 0.55 : 0.28;
     scene.environment = dark ? rooms.dark : rooms.light;
     scene.environmentIntensity = dark ? 0.85 : 0.9;
     hemi.intensity = dark ? 0.32 : 1.25;
@@ -242,12 +244,12 @@ function start(m) {
     burnGain = dark ? 1 : 0.55;
     finish.uniforms.vignette.value = 0;
     finish.uniforms.grain.value = 0;
-    for (const f of flows) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; f.heads.glow(dark); }
+    for (const f of flows) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; f.heads.glow(dark); if (f.trail) f.trail.glow(dark); }
     dust.glow(dark);
     if (plume) plume.glow(dark);
     for (const f of flames) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; }
     // light added to a pale sky does not show, so by day the sun is painted on instead
-    if (sunDisc) for (const [i, s] of sunDisc.children.entries()) { s.material.blending = dark ? AdditiveBlending : NormalBlending; s.material.color.set((dark ? [0xffa63d, 0xffe7b0, 0xffffff] : [0xf2a21c, 0xee8c00, 0xf59b00])[i]); s.scale.setScalar((dark ? [20, 7, 4] : [18, 9, 6])[i]); s.material.needsUpdate = true; }
+    if (sunDisc) for (const [i, s] of sunDisc.children.entries()) { s.material.blending = dark ? AdditiveBlending : NormalBlending; s.material.color.set((dark ? [0xffa63d, 0xffe7b0, 0xffffff] : [0xf8c35c, 0xffd98a, 0xfffbe8])[i]); if (!dark) s.material.color.multiplyScalar([1, 1.5, 2.6][i]); /* over 1 so the output curve still leaves it bright */ s.scale.setScalar((dark ? [20, 7, 4] : [18, 9, 6])[i]); s.material.needsUpdate = true; }
     renderer.shadowMap.needsUpdate = true;
     wake();
   }
@@ -269,7 +271,7 @@ function start(m) {
     if (best.dataset.shot === name) return;
     name = plate || best.dataset.shot; shot = SHOTS[name];
     for (const s of sections) s.classList.toggle('is-on', s === best);
-    yaw = 0; pitch = 0;
+    yawG = 0; pitchG = 0; vYaw = 0; vPitch = 0;
     buildLabels();
   }
 
@@ -351,7 +353,7 @@ function start(m) {
     const avg = slowT / slowN; slowT = 0; slowN = 0;
     if (avg < 0.034) return;
     if (ratio > 1) { ratio = Math.max(1, ratio - 0.3); renderer.setPixelRatio(ratio); composer.setPixelRatio(ratio); }
-    else if (!lean.air) { lean.air = true; dust.mesh.visible = false; for (const f of flows) { const half = Math.floor(f.heads.n / 2); f.mesh.geometry.setDrawRange(0, half * 2); f.heads.mesh.geometry.setDrawRange(0, half); } }
+    else if (!lean.air) { lean.air = true; dust.mesh.visible = false; for (const f of flows) { const half = Math.floor(f.heads.n / 2); f.mesh.geometry.setDrawRange(0, half * 2); f.heads.mesh.geometry.setDrawRange(0, half); if (f.trail) f.trail.mesh.geometry.setDrawRange(0, half * (f.trail.n / f.heads.n)); } }
   }
 
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -439,6 +441,18 @@ function start(m) {
     const fov = camera.fov * Math.PI / 180, tanV = Math.tan(fov / 2);
     const freeW = (w - leftInset) / w, freeH = (h - bottomInset) / h;
     const dist = (Math.max(now.hh / (tanV * freeH), now.hw / (tanV * camera.aspect * freeW)) * 1.02 + 2.5) * (plate ? plateFar : 1); // a still needs the whole plant in frame
+    // the view follows the finger a touch behind it, and keeps turning a little after a flick, slowing to a stop
+    if (!drag && (vYaw || vPitch)) {
+      yawG += vYaw * dt; pitchG = clamp(pitchG + vPitch * dt, -0.6, 0.9);
+      const slow = Math.exp(-dt * 3.2); vYaw *= slow; vPitch *= slow;
+      if (Math.abs(vYaw) < 0.02) vYaw = 0;
+      if (Math.abs(vPitch) < 0.02) vPitch = 0;
+      if (pitchG <= -0.6 || pitchG >= 0.9) vPitch = 0;
+      delta += Math.abs(vYaw) + Math.abs(vPitch);
+    }
+    const kd = still ? 1 : 1 - Math.exp(-dt * 16);
+    delta += Math.abs(yawG - yaw) + Math.abs(pitchG - pitch);
+    yaw += (yawG - yaw) * kd; pitch += (pitchG - pitch) * kd;
     lookX += (wantX - lookX) * k; lookY += (wantY - lookY) * k;
     delta += Math.abs(wantX - lookX) + Math.abs(wantY - lookY);
     const sway = moving ? Math.sin(flowT * 0.21) * 0.022 : 0;
@@ -458,6 +472,7 @@ function start(m) {
       f.material.opacity = on * (dark ? 0.9 : 0.85);
       f.heads.material.uniforms.opacity.value = on * (dark || m.solid ? 1 : 0.6); // thin streaks need their full strength on a pale sky
       f.mesh.visible = f.heads.mesh.visible = on > 0.02;
+      if (f.trail) { f.trail.mesh.visible = f.mesh.visible; f.trail.material.uniforms.opacity.value = f.heads.material.uniforms.opacity.value; f.trail.material.uniforms.scale.value = scale; }
       if (f.mesh.visible) { f.update(flowT, ground, focus, dark ? 1.35 : 1, dark); f.heads.material.uniforms.scale.value = scale; }
     }
     if (plume) {
@@ -471,14 +486,14 @@ function start(m) {
       // nothing behind or around the machine: no sky, floor, dots, fog, glow or moving air, only the shadow it casts
       dust.mesh.visible = false; scene.fog.near = 1e5; scene.fog.far = 2e5;
       finish.uniforms.shade.value = 0;
-      for (const f of flows) f.mesh.visible = f.heads.mesh.visible = false;
+      for (const f of flows) { f.mesh.visible = f.heads.mesh.visible = false; if (f.trail) f.trail.mesh.visible = false; }
       if (plume) plume.mesh.visible = false;
       if (sunDisc) sunDisc.visible = false;
     }
     composer.render();
     placeLabels();
     root.dataset.moving = moving ? 'yes' : 'no';
-    if (visible && (moving || delta > 0.002 || drag)) raf = requestAnimationFrame(frame);
+    if (visible && (moving || delta > 0.002 || drag || vYaw || vPitch)) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && visible) raf = requestAnimationFrame((ms) => { last = ms - 16; frame(ms); }); }
   function touched() { lastInput = performance.now(); wake(); }
@@ -499,7 +514,7 @@ function start(m) {
 
   // ---- input
   let drag = null;
-  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, far: 0 }; canvas.setPointerCapture(e.pointerId); touched(); });
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw: yawG, pitch: pitchG, far: 0 }; vYaw = vPitch = 0; track = [[e.timeStamp, e.clientX, e.clientY]]; canvas.setPointerCapture(e.pointerId); touched(); });
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
     if (!drag) {
@@ -510,8 +525,9 @@ function start(m) {
       return;
     }
     drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y));
-    yaw = drag.yaw - (e.clientX - drag.x) * 0.0045;
-    pitch = clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.6, 0.9);
+    yawG = drag.yaw - (e.clientX - drag.x) * 0.0045;
+    pitchG = clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.6, 0.9);
+    track.push([e.timeStamp, e.clientX, e.clientY]); if (track.length > 8) track.shift();
     touched();
   });
   canvas.addEventListener('pointerup', (e) => {
@@ -522,6 +538,17 @@ function start(m) {
       if (pointed) jump(pointed);
       if (e.pointerType !== 'mouse') { pointed = null; tip.classList.remove('is-on'); }
     }
+    // a flick carries on a little: speed over the last 90 ms of the drag
+    if (drag && drag.far >= 6 && !reducedQ.matches && track.length > 1) {
+      const t1 = e.timeStamp, end = track[track.length - 1][0], recent = track.filter((t) => end - t[0] < 90);
+      // a slow phone sends few moves: always use at least the last two
+      if (recent.length < 2) recent.splice(0, recent.length, ...track.slice(-2));
+      // a finger that stopped before it lifted leaves the picture where it is
+      if (recent.length > 1 && t1 - end < 150) {
+        const a = recent[0], b = recent[recent.length - 1], dtm = Math.max(16, b[0] - a[0]) / 1000;
+        vYaw = clamp(-((b[1] - a[1]) / dtm) * 0.0045, -3, 3); vPitch = clamp(((b[2] - a[2]) / dtm) * 0.004, -1.5, 1.5);
+      }
+    }
     drag = null; wake();
   });
   canvas.addEventListener('pointercancel', () => { drag = null; });
@@ -529,7 +556,7 @@ function start(m) {
   canvas.addEventListener('keydown', (e) => {
     const turn = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
     if (!turn) return;
-    e.preventDefault(); yaw += turn[0]; pitch = clamp(pitch + turn[1], -0.6, 0.9); touched();
+    e.preventDefault(); yawG += turn[0]; pitchG = clamp(pitchG + turn[1], -0.6, 0.9); touched();
   });
   // the button says what pressing it will do, including after the machine has come to rest by itself
   let shown = null;
@@ -544,7 +571,7 @@ function start(m) {
     label(playing); touched();
   });
   speedIn.addEventListener('input', () => { speed = Number(speedIn.value) / 100; touched(); });
-  resetBtn.addEventListener('click', () => { yaw = 0; pitch = 0; touched(); });
+  resetBtn.addEventListener('click', () => { yawG = 0; pitchG = 0; vYaw = 0; vPitch = 0; touched(); });
   for (const t of document.querySelectorAll('.gt-term')) {
     const on = () => { hover = t.dataset.part; touched(); }, off = () => { hover = null; touched(); };
     t.addEventListener('pointerenter', on); t.addEventListener('pointerleave', off);
@@ -566,7 +593,7 @@ function start(m) {
   root.classList.add('is-live');
   pick(); theme(); resize();
   // for the browser checks
-  root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, quality: () => ({ ratio, ...lean }), shots: SHOTS, wake };
+  root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, coast: () => [vYaw, vPitch], quality: () => ({ ratio, ...lean }), shots: SHOTS, wake };
 }
 
 export function run(machine) {

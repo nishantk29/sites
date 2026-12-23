@@ -46,3 +46,8 @@ Motion is feedback only: a peg pops in when placed, a scored guess row drops in,
 ## Build
 
 After any change in `public/`: `node scripts/stamp-sw.mjs` (or `npm run sw`). The embedded build (`npm run build`, `scripts/build-embedded.mjs`) reads `public/` at build time, so rerun it before an embedded deploy; `dist-embedded/` is not committed.
+
+## The table look
+
+Code Breaker wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a graphite blue: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

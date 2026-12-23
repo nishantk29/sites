@@ -1,34 +1,20 @@
-/* Red Cliffs: ZCOOL XiaoWei, a light flared serif from the Chinese printed-book tradition, for the battle's name
-   and headings. The brush hand, Ma Shan Zheng, is kept for the Chinese characters, on the page and on the painting.
-   Both files hold only the letters and characters used. */
+/* Red Cliffs: the river at night fills the screen, and the whole page takes its colours from the lacquer of the age:
+   black, vermilion and gold. Nothing sits in a box; the words lie on the picture, where the night is deepest.
+   ZCOOL XiaoWei sets the battle's name and headings, Ma Shan Zheng the Chinese characters. Both files hold only the
+   letters and characters used. */
 @font-face { font-family: "ZCOOL XiaoWei"; src: url(/fonts/zcool-xiaowei-latin.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-:root { --battle-font: "ZCOOL XiaoWei", Literata, serif; }
+
+/* Below the picture: vermilion lacquer in the light theme, black lacquer in the dark one. */
+:root:root { --battle-font: "ZCOOL XiaoWei", Literata, serif;
+  --bg: #7f170e; --surface: #6d120b; --ink: #fff3e0; --ink-2: #ffe3c2; --ink-3: #f4caa2; --rule: #b4493a; --hairline: #fff3e0; --link: #ffdc92;
+  --accent: #c22f16; --accent-ink: #fff6ea; --gold: #f0bd62; }
+:root:root[data-theme="dark"] { --bg: #07050a; --surface: #130d13; --ink: #f4e7d2; --ink-2: #dbc9b0; --ink-3: #b5a18c; --rule: #33232a; --hairline: #f4e7d2; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #07050a; --surface: #130d13; --ink: #f4e7d2; --ink-2: #dbc9b0; --ink-3: #b5a18c; --rule: #33232a; --hairline: #f4e7d2; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
 .han { font-family: "Ma Shan Zheng", serif; }
 .battle h1, .chapter h2, .prose h2 { font-weight: 400; }
-/* Cinnabar for the name in Chinese. On a phone the title sits on the page, so the dark theme needs a lighter red to stay readable. */
-:root { --cinnabar-ink: #b2371d; }
-[data-theme="dark"] { --cinnabar-ink: #e2694b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cinnabar-ink: #e2694b; } }
-.battle h1 .han { margin-left: var(--s2); color: var(--cinnabar-ink); }
-/* The picture is an old sheet of paper; it keeps its own colour in both themes, a little dimmer in the dark one. */
-.stage { background: #e9dfc5; }
-.is-flat.stage { background: #1c1713; }
-/* The note for a browser that cannot draw the painting shows only on that dark ground, so it is light only there. */
-.flat-note { color: #1a1714; }
-.is-flat .flat-note { color: #f1e8d2; }
-.tag { background: #efe6cd; color: #1a1714; border-left: 0; border-top: 3px solid #2c4860; }
-.tag--allies { border-top-color: #a26f38; }
-.k--indigo { background: #2c4860; } .k--ochre { background: #a26f38; } .k--cinnabar { background: #b2371d; }
-@media (min-width: 900px) and (min-height: 560px) {
-  /* The title sits on the painting like the slip of paper pasted on a scroll; the telling like a colophon. */
-  .theatre .title { background: rgb(239 230 205 / 0.9); color: #1a1714; border-left: 4px solid #b2371d; }
-  .theatre .title h1 { letter-spacing: 0; }
-  .theatre .title h1 .han { color: #b2371d; }
-  .theatre .chapter { background: rgb(239 230 205 / 0.94); border-top-color: #1a1714; }
-}
-/* The notes beside the reading are taller than most screens here, so they scroll with the page instead of staying put. */
-@media (min-width: 900px) { .prose__side { position: static; } }
-/* The numbers here are two columns of words, not figures, so both columns may wrap and share the width. */
-.prose__side td { white-space: normal; }
-.prose__side tbody th { width: 52%; }
+:root:root { --deep: #07050a; }
+.battle h1 .han { margin-left: var(--s3); color: #ff6a45; }
+.k--indigo { background: #8f9cf0; } .k--ochre { background: #ff9d47; } .k--cinnabar { background: #ff5232; }
+.tag--allies { border-bottom-color: #ff8a55; }

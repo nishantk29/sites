@@ -25,7 +25,7 @@ test('nothing loops (confetti falls once)', () => {
 test('partitions use the opaque divider token, resolved per surface (page ink in light and dark)', () => {
   const s = read('setup.css');
   assert.match(s, /--divider:color-mix\(in oklab,var\(--f-ink\) 16%,var\(--bg\)\)/);
-  assert.match(s, /\.su-sheet\{--ink:#FFF7E6;[^}]*--divider:color-mix\(in oklab,#FFF7E6 16%,var\(--sheet\)\)/);
+  assert.match(s, /\.su-sheet\{--ink:#F0FCFA;[^}]*--divider:color-mix\(in oklab,#F0FCFA 16%,var\(--sheet\)\)/);
   assert.doesNotMatch(s, /border[\w-]*:[^;}]*var\(--hair\)/);
 });
 
