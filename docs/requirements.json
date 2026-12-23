@@ -1439,7 +1439,7 @@
       "scope": "sites/promise-tracker",
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
+      "note": "Run by hand with npm run check:records. The script's own behaviour is in check-records.test.js."
     },
     {
       "id": "R-162",
