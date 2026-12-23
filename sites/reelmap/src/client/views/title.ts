@@ -79,7 +79,7 @@ function message(heading: string, text: string, action: Child): HTMLElement {
   return h(
     'div',
     { class: 'home' },
-    h('div', { class: 'band', role: 'alert' }, hero(true, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))),
+    h('div', { class: 'band', role: 'alert' }, hero(false, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))),
     h('div', { class: 'wrap below' }, recentSection()),
   );
 }

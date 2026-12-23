@@ -14,9 +14,14 @@ import { clamp, smooth } from './kit.js';
 const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
 const GAP = 14;
 
-export async function mount(canvas, sections, { still = false, only = null } = {}) {
+// Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
+const pause = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(() => done(), { timeout: 100 }) : setTimeout(done, 0)));
+
+// show() puts the canvas on the page; it is called only when there is something ready to draw on it.
+export async function mount(canvas, sections, { still = false, only = null, show = () => {} } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: still });
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false; // shadows are the dearest part of a frame, so they are redrawn only when they would change
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
   const scene = new THREE.Scene();
@@ -33,13 +38,15 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   // the canvas faces the sites' own type, so wait for it before drawing on canvases
   await Promise.allSettled([document.fonts.load('400 40px "Young Serif"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('700 40px "Familjen Grotesk"')]);
 
-  const items = sections.map((el, i) => {
+  const items = [];
+  for (const [i, el] of sections.entries()) {
+    if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
     const thing = MAKE[el.dataset.site](data);
     const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
     turn.visible = !only || only === el.dataset.site;
-    return { el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) };
-  });
+    items.push({ el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) });
+  }
   for (const it of items) { it.thing.act(1); it.box.setFromObject(it.thing.group); it.box.getSize(it.size); }
 
   const theme = () => {
@@ -50,11 +57,13 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     floor.material.opacity = dark ? 0.55 : 0.17;
   };
 
-  let W = 0, H = 0, wide = false;
+  let W = 0, H = 0, wide = false, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
     // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
-    renderer.setPixelRatio(still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H))));
+    sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H)));
+    quick = sharp;
+    renderer.setPixelRatio(sharp);
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
   };
@@ -75,6 +84,8 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
+  let stale = true, fresh = false, lit = null; // stale: the shadows are out of date; fresh: the last frame redrew them
+  const relight = () => { stale = true; fresh = false; };
   const aim = (at) => {
     const i = Math.floor(clamp(at, 0, items.length - 1)), j = Math.min(items.length - 1, i + 1), k = smooth((at - i - 0.12) / 0.76);
     const a = frame(i), b = frame(j), m = (p) => a[p] + (b[p] - a[p]) * k;
@@ -83,18 +94,24 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     camera.position.set(look.x, look.y + d * 0.2, look.z + d * 0.98);
     camera.lookAt(look);
     camera.updateProjectionMatrix();
-    const near = i * GAP + (j - i) * GAP * k;
+    // the light stands over whichever thing is nearer, so its shadows stay put while the camera walks
+    const near = (k < 0.5 ? i : j) * GAP;
+    if (near !== lit) { lit = near; stale = true; }
     sun.target.position.set(near, 0, 0); sun.position.set(near - 3.5, 7, 4.5); rim.position.set(4, 3, -5);
   };
 
   const draw = (at) => {
-    aim(at); renderer.render(scene, camera);
+    aim(at);
+    // while something is moving, every other frame is enough for its shadow
+    const now = stale && !fresh;
+    renderer.shadowMap.needsUpdate = now; fresh = now; if (now) stale = false;
+    renderer.render(scene, camera);
   };
 
   // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
   if (still) {
     resize(); theme();
-    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.dataset.site === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); draw(i); return canvas.toDataURL('image/png'); } };
+    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.dataset.site === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
   }
 
   // how far along the page we are, in sections: 0 is the first, 1.5 is half way from the second to the third
@@ -108,24 +125,47 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   };
 
   let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
-  let drag = null, vel = 0, dirty = true;
+  let drag = null, vel = 0, dirty = true, slow = 0, moved = 0;
+  // A machine that cannot keep up draws fewer pixels while things move, and goes sharp again once they stop.
+  const pace = (gap, moving, now) => {
+    if (!moving) {
+      slow = 0;
+      if (renderer.getPixelRatio() !== sharp && now - moved > 250) { renderer.setPixelRatio(sharp); draw(at); }
+      return;
+    }
+    slow = gap > 25 && gap < 1000 && now - moved < gap + 50 ? slow + 1 : 0; // only a run of late frames counts, not the first one after a rest
+    moved = now;
+    if (slow >= 6) { slow = 0; quick = Math.max(Math.min(1, sharp), quick * 0.75); }
+    if (renderer.getPixelRatio() !== quick) renderer.setPixelRatio(quick);
+  };
   const tick = (now) => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const gap = now - last, dt = Math.min(0.05, gap / 1000); last = now;
     if (seen && !lost && !document.hidden) {
       const target = where();
       let moving = dirty;
       if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
-      if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = true; }
-      if (!drag && Math.abs(vel) > 0.0004) { it.turn.rotation.y += vel; vel *= 0.92; moving = true; }
+      if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = stale = true; }
+      if (!drag && Math.abs(vel) > 0.0004) { it.turn.rotation.y += vel; vel *= 0.92; moving = stale = true; }
       // things left behind settle back to their good side and replay when you return
-      items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { o.turn.rotation.y = 0; o.age = 0; } });
+      items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { if (o.turn.rotation.y) stale = true; o.turn.rotation.y = 0; o.age = 0; } });
+      if (stale) moving = true;
+      pace(gap, moving, now);
       if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; } }
     }
     requestAnimationFrame(tick);
   };
 
-  resize(); theme(); at = where();
+  // the slow parts of a first drawing, done ahead: pictures sent to the graphics chip one at a time, then the shaders
+  theme();
+  const pictures = new Set();
+  scene.traverse((o) => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'alphaMap', 'emissiveMap']) if (m?.[k]) pictures.add(m[k]); });
+  for (const picture of pictures) { await pause(); renderer.initTexture(picture); }
+  for (const it of items) { await pause(); await renderer.compileAsync(it.turn, camera, scene); } // one thing at a time, for browsers that cannot compile in the background
+  await pause();
+  show();
+
+  resize(); at = where();
   addEventListener('resize', () => { resize(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
@@ -133,10 +173,21 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; document.documentElement.classList.remove('has-stage'); });
   // drag sideways to turn the thing in front of you; up and down still scrolls the page
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; vel = 0; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; items[Math.round(at)].turn.rotation.y += vel; dirty = true; });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; items[Math.round(at)].turn.rotation.y += vel; dirty = stale = true; });
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
   draw(at);
   requestAnimationFrame(tick);
   document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site;
+
+  // Draw each of the others once, into a single pixel, so none of them stops the page the first time it is scrolled to.
+  // The real view is drawn again in the same task, so the pixel is never seen.
+  const warm = (k) => {
+    items.forEach((o, n) => { o.turn.visible = n === k; });
+    renderer.setViewport(0, 0, 1, 1); relight(); draw(k);
+    items.forEach((o) => { o.turn.visible = true; });
+    renderer.setViewport(0, 0, W, H); relight(); draw(at);
+  };
+  const near = items.map((_, n) => n).filter((n) => n !== Math.round(at)).sort((a, b) => Math.abs(a - at) - Math.abs(b - at));
+  (async () => { for (const k of near) { await pause(); if (lost) return; warm(k); } })();
   return { draw: () => draw(at) };
 }

@@ -5,7 +5,8 @@ import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'dashhollow', name: 'Dash Hollow', accent: '#A7C47A',
-  how: ['Burr runs by itself. Press anywhere (or Space) to jump; hold for a higher jump.', 'Downhill builds speed and uphill spends it. A loop needs a fast run-up; too slow and Burr rolls back to try again.', 'Clear pits and thorns, reach the flag. Seeds along the way add to the score; a quick run earns more stars.'],
+  how: ['Burr runs by itself. Press anywhere to jump; hold for a higher jump.', 'Downhill builds speed and uphill spends it. A loop needs a fast run-up; too slow and Burr rolls back to try again.', 'Clear pits and thorns, reach the flag. Seeds along the way add to the score; a quick run earns more stars.'],
+  keyHelp: 'Keys: Space jumps.',
   levels: true,
   keys: { jump: [' ', 'ArrowUp', 'w', 'Enter'] },
   buttons: [{ act: 'jump', label: 'Jump', hold: true }],

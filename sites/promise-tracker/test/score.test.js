@@ -64,7 +64,8 @@ describe('promiseScore', () => {
   });
 
   it('reproduces the published Mamdani numbers (4.7 on day 327 of 1,461); actions still do not count', () => {
-    const s = promiseScore(mamdani);
+    // As published on 2026-11-23, rebuilt from the status history; later readings must not rewrite it.
+    const s = promiseScore(mamdani, { asOf: '2026-11-23' });
     expect(s.counts).toEqual({ kept: 4, in_progress: 55, stalled: 2, broken: 1, not_started: 21 });
     expect(s.day).toBe(327);
     expect(s.full).toBe(1461);
@@ -157,7 +158,7 @@ describe('stagedScore', () => {
   });
 
   it('uses the same rules for every politician and keeps the old Mamdani score computable', () => {
-    expect(promiseScore(mamdani).score).toBe(4.7);
+    expect(promiseScore(mamdani, { asOf: '2026-11-23' }).score).toBe(4.7);
     const a = stagedScore(mamdani);
     const clone = { ...mamdani, id: 'someone-else', name: 'Other Official' };
     expect(stagedScore(clone).score).toBe(a.score);

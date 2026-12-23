@@ -3,7 +3,8 @@ import { W, H, PAL, clamp, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'breakwall', name: 'Breakwall', accent: PAL.clay,
-  how: ['Slide your finger or use the arrow keys to move the paddle.', 'Tap, press Space or use Launch to send the ball.', 'Catch falling capsules: W widens, M splits the ball, S slows it, L adds a life.'],
+  how: ['Slide your finger to move the paddle.', 'Tap to send the ball.', 'Catch falling capsules: W widens, M splits the ball, S slows it, L adds a life.'],
+  keyHelp: 'Keys: arrows move the paddle, Space sends the ball.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], launch: [' ', 'ArrowUp', 'Enter'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'launch', label: 'Launch' }, { act: 'right', label: 'Right', hold: true }],
