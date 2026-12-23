@@ -17,7 +17,7 @@ const VENDOR = '/vendor/maplibre-gl/';
 const PAD = { top: 36, left: 36, bottom: 36, right: 100 }; // wider on the right, where the zoom buttons sit
 const FONT = ['Noto Sans Bold'];
 const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
-const THREE_KEY = 'nyc-trains:map3d', LINES_KEY = 'nyc-trains:lines', BIKES_KEY = 'nyc-trains:bikes-on';
+const THREE_KEY = 'nyc-trains:map3d', SLOW_KEY = 'nyc-trains:map3d-slow', LINES_KEY = 'nyc-trains:lines', BIKES_KEY = 'nyc-trains:bikes-on';
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let lib = null;
 const loadLib = () => lib ??= Promise.all([
@@ -46,7 +46,7 @@ function shapeImage(kind) {
 export function initMapView(ctx) {
   const $ = (id) => document.getElementById(id);
   const stage = $('map-stage'), status = $('map-status'), find = $('map-search'), found = $('map-found'), box = $('net-map'), tiles = $('map-tiles');
-  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) !== '0', train: null, bikes: null, dock: null };
+  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: ((v) => (v === null ? store.get(SLOW_KEY) !== '1' : v !== '0'))(store.get(THREE_KEY)), train: null, bikes: null, dock: null };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const say = (t) => { status.textContent = t; status.hidden = !t; };
   const theme = () => isDark(document.documentElement.dataset.theme, matchMedia('(prefers-color-scheme: dark)').matches);
@@ -114,9 +114,26 @@ export function initMapView(ctx) {
     applyScene(m, { dark: theme(), source: src, before: m.getLayer('tracks-casing') ? 'tracks-casing' : undefined });
   }
 
-  function set3d(on, animate = true) {
+  // A phone that cannot draw the 3D city at a steady pace gets the flat map instead, unless the person chose 3D themselves.
+  // Judged once, over about three seconds a little after the map has settled; the verdict is remembered for next time.
+  function watchSpeed() {
+    if (S.watched || store.get(THREE_KEY) !== null || !S.three) return;
+    S.watched = true;
+    setTimeout(() => {
+      const t0 = performance.now(); let n = 0;
+      const tick = (now) => {
+        if (!S.three || store.get(THREE_KEY) !== null || document.hidden || !box.offsetParent) return; // chosen, left or hidden: no verdict
+        n++;
+        if (now - t0 < 3000) { requestAnimationFrame(tick); return; }
+        if ((now - t0) / n > 36) { store.set(SLOW_KEY, '1'); box.dataset.flat = 'slow'; set3d(false, false, false); }
+      };
+      requestAnimationFrame(tick);
+    }, 3000);
+  }
+
+  function set3d(on, animate = true, remember = true) {
     S.three = on;
-    store.set(THREE_KEY, on ? '1' : '0');
+    if (remember) store.set(THREE_KEY, on ? '1' : '0');
     const b = $('map-3d');
     b.setAttribute('aria-pressed', String(on));
     box.dataset.view = on ? '3d' : '2d';
@@ -193,6 +210,7 @@ export function initMapView(ctx) {
       const failedTile = S.ready && !S.blank && e.sourceId === 'openmaptiles';
       if (failedStyle) { warn(true); loadStyle(true); } else if (failedTile) { S.tilesFailed = true; warn(true); }
     });
+    m.once('idle', () => { if (S.three) watchSpeed(); });
     m.on('idle', () => { if (S.ready && !S.blank && !S.tilesFailed) warn(false); S.tilesFailed = false; box.dataset.zoom = m.getZoom().toFixed(2); });
     m.on('zoomend', () => { box.dataset.zoom = m.getZoom().toFixed(2); });
     m.on('movestart', (e) => { if (e.originalEvent) { S.mode = null; if (S.ride) { stopRide(); renderTrain(); } } });
@@ -450,7 +468,7 @@ export function initMapView(ctx) {
     show() {
       if (!S.map && !starting) {
         starting = Promise.all([loadLib(), loadShapes(loadJson)]).then(([maplibregl, shapes]) => { S.shapes = shapes; create(maplibregl); if (S.pending) { S.map.jumpTo({ center: S.pending, zoom: 14 }); S.pending = null; } })
-          .then(() => { S.trains.setLines(lines); set3d(S.three, false); })
+          .then(() => { S.trains.setLines(lines); set3d(S.three, false, false); })
           .catch(() => { starting = null; say('The map could not start. Check your connection and reopen the map.'); });
       }
       starting?.then(() => S.trains?.show());

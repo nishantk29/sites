@@ -1,8 +1,8 @@
 // The 3D city: sky, haze, light and buildings that suit the hour in New York. Colours only; no data is fetched here.
 const PAL = {
-  day: { sky: ['#4a96e0', '#a9d3f2', '#e3f0fa'], land: '#e3e9ec', water: '#7fb6dc', park: '#bcd9b2', bld: ['#8aa3bd', '#b7c4d1', '#eef0f2'], light: ['#ffffff', 0.4, [1.5, 210, 55]] },
-  dusk: { sky: ['#16224a', '#f0935f', '#ffcf9a'], land: '#2f3350', water: '#101b3a', park: '#2a4140', bld: ['#2f3452', '#7d5f78', '#e08f6b'], light: ['#ffb07a', 0.5, [1.5, 250, 50]] },
-  night: { sky: ['#070c20', '#1f2a58', '#3b467c'], land: '#1b2033', water: '#0a1226', park: '#1b302e', bld: ['#232a4a', '#4a4667', '#b98a62'], light: ['#9fb4ff', 0.3, [1.5, 210, 55]] },
+  day: { sky: ['#4a96e0', '#a9d3f2', '#e3f0fa'], land: '#e3e9ec', water: '#7fb6dc', park: '#bcd9b2', bld: ['#8aa3bd', '#b7c4d1', '#eef0f2'], light: ['#ffffff', 0.4, [1.5, 210, 55]], bridge: ['#c9d2da', '#5b6b7b'] },
+  dusk: { sky: ['#16224a', '#f0935f', '#ffcf9a'], land: '#2f3350', water: '#101b3a', park: '#2a4140', bld: ['#2f3452', '#7d5f78', '#e08f6b'], light: ['#ffb07a', 0.5, [1.5, 250, 50]], bridge: ['#b58a7a', '#2a2438'] },
+  night: { sky: ['#070c20', '#1f2a58', '#3b467c'], land: '#1b2033', water: '#0a1226', park: '#1b302e', bld: ['#232a4a', '#4a4667', '#b98a62'], light: ['#9fb4ff', 0.3, [1.5, 210, 55]], bridge: ['#7e86b0', '#0f1328'] },
 };
 
 /** Which look to use: the dark theme is night; otherwise dusk near sunrise and sunset in New York, else day. */
@@ -36,6 +36,12 @@ export function applyScene(m, { dark, source, before }) {
       'fill-extrusion-vertical-gradient': true, 'fill-extrusion-opacity': 1,
     },
   }, before);
+  // Bridges: the openfreemap tiles mark them, so draw them as bold steel bands with a dark edge above the water.
+  for (const id of ['bridges-edge', 'bridges-deck']) if (m.getLayer(id)) m.removeLayer(id);
+  const br = ['all', ['==', ['get', 'brunnel'], 'bridge'], ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'rail', 'transit']]]];
+  const w = (a, b) => ['interpolate', ['exponential', 1.5], ['zoom'], 11, a, 15, b];
+  m.addLayer({ id: 'bridges-edge', type: 'line', source, 'source-layer': 'transportation', minzoom: 10, filter: br, layout: { 'line-cap': 'butt' }, paint: { 'line-color': p.bridge[1], 'line-width': w(2.6, 10) } }, before);
+  m.addLayer({ id: 'bridges-deck', type: 'line', source, 'source-layer': 'transportation', minzoom: 10, filter: br, layout: { 'line-cap': 'butt' }, paint: { 'line-color': p.bridge[0], 'line-width': w(1.4, 6) } }, before);
   m.setSky({ 'sky-color': p.sky[0], 'horizon-color': p.sky[1], 'fog-color': p.sky[2], 'sky-horizon-blend': 0.7, 'horizon-fog-blend': 0.8, 'fog-ground-blend': 0.6 });
   m.setLight({ anchor: 'viewport', color: p.light[0], intensity: p.light[1], position: p.light[2] });
 }
