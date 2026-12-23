@@ -48,33 +48,37 @@ test('hostile content is cleaned: extra fields are dropped and invalid categorie
   assert.ok(!JSON.stringify(t.room.game).includes('evil'));
 });
 
-test('control and buzzing: only the player in control (or the host) picks; the host cannot buzz; first socket to buzz wins', () => {
+test('turns and stealing: only the climber (or the Host) picks and banks; the host cannot buzz; first socket to buzz wins', () => {
   const s = setup(3); start(s);
   const ctl = s.room.game.control; const other = s.ps.find((p) => p !== ctl); const third = s.ps.find((p) => p !== ctl && p !== other);
-  assert.match(reduce(s.room, { playerId: other }, { type: 'pick', col: 0, row: 0 }, rng).error, /in control/);
-  assert.ok(reduce(s.room, { playerId: ctl }, { type: 'pick', col: 0, row: 0 }, rng).ok);
-  assert.match(reduce(s.room, { playerId: other }, { type: 'buzz' }, rng).error, /closed/);
-  assert.match(reduce(s.room, { playerId: other }, { type: 'open' }, rng).error, /Only the Host/);
-  H(s.room, s.host, { type: 'open' });
-  assert.match(H(s.room, s.host, { type: 'buzz' }).error, /does not buzz/);
-  assert.ok(reduce(s.room, { playerId: third }, { type: 'buzz' }, rng).ok);
-  assert.ok(reduce(s.room, { playerId: other }, { type: 'buzz' }, rng).error);
-  assert.equal(s.room.game.cur.buzzed, third);
-  assert.match(reduce(s.room, { playerId: third }, { type: 'judge', correct: true }, rng).error, /Only the Host/);
+  const as = (id, m) => reduce(s.room, { playerId: id }, m, rng);
+  assert.match(as(other, { type: 'pick', col: 0 }).error, /your turn/);
+  assert.ok(as(ctl, { type: 'pick', col: 0 }).ok);
+  assert.match(as(other, { type: 'buzz' }).error, /closed/);
+  assert.match(as(other, { type: 'judge', correct: true }).error, /Only the Host/);
+  H(s.room, s.host, { type: 'judge', correct: true });
+  assert.match(as(other, { type: 'bank' }).error, /your turn/);
+  assert.ok(as(ctl, { type: 'climb' }).ok);
   H(s.room, s.host, { type: 'judge', correct: false });
-  assert.ok(reduce(s.room, { playerId: third }, { type: 'buzz' }, rng).error, 'locked out');
-  assert.ok(reduce(s.room, { playerId: other }, { type: 'buzz' }, rng).ok, 'others can still buzz');
+  assert.match(H(s.room, s.host, { type: 'buzz' }).error, /does not buzz/);
+  assert.ok(as(ctl, { type: 'buzz' }).error, 'the climber cannot steal from themselves');
+  assert.ok(as(third, { type: 'buzz' }).ok);
+  assert.ok(as(other, { type: 'buzz' }).error);
+  assert.equal(s.room.game.cur.buzzed, third);
+  H(s.room, s.host, { type: 'judge', correct: false });
+  assert.ok(as(third, { type: 'buzz' }).error, 'locked out');
+  assert.ok(as(other, { type: 'buzz' }).ok, 'others can still buzz');
 });
-test('teams: players buzz for their team, a team is locked out together, and teammates share control', () => {
+test('teams: a team shares a turn and a pot, and a missed team cannot buzz', () => {
   const s = setup(4, { teams: 2 });
-  H(s.room, s.host, { type: 'settings', mode: 'teams', teams: 2 });
   assert.ok(start(s).ok);
   assert.deepEqual(s.room.game.units.map((u) => u.id), ['t1', 't2']);
   const ctl = s.room.game.control; const mine = s.ps.filter((p, i) => `t${(i % 2) + 1}` === ctl); const theirs = s.ps.filter((p) => !mine.includes(p));
-  assert.ok(reduce(s.room, { playerId: mine[1] }, { type: 'pick', col: 1, row: 1 }, rng).ok || true);
-  if (s.room.game.phase === 'dd-wager') H(s.room, s.host, { type: 'dd_wager', wager: 5 });
-  else { H(s.room, s.host, { type: 'open' }); reduce(s.room, { playerId: theirs[0] }, { type: 'buzz' }, rng); H(s.room, s.host, { type: 'judge', correct: false });
-    assert.ok(reduce(s.room, { playerId: theirs[1] }, { type: 'buzz' }, rng).error, 'the whole team is locked out'); }
+  const as = (id, m) => reduce(s.room, { playerId: id }, m, rng);
+  assert.ok(as(mine[1], { type: 'pick', col: 1 }).ok, 'a teammate can pick');
+  H(s.room, s.host, { type: 'judge', correct: false });
+  assert.ok(as(mine[0], { type: 'buzz' }).error, 'the whole team missed');
+  assert.ok(as(theirs[1], { type: 'buzz' }).ok);
 });
 test('teams need players on two teams; the team picker is bounded', () => {
   const s = setup(2); H(s.room, s.host, { type: 'settings', mode: 'teams', teams: 2 });
@@ -87,7 +91,7 @@ test('teams need players on two teams; the team picker is bounded', () => {
 test('the host fixes things: undo, adjust, end, then play again; players cannot', () => {
   const s = setup(2); start(s);
   const ctl = s.room.game.control;
-  reduce(s.room, { playerId: ctl }, { type: 'pick', col: 0, row: 0 }, rng);
+  reduce(s.room, { playerId: ctl }, { type: 'pick', col: 0 }, rng);
   for (const m of [{ type: 'undo' }, { type: 'adjust', unit: ctl, delta: 5 }, { type: 'end' }, { type: 'again' }]) assert.ok(reduce(s.room, { playerId: s.ps[0] }, m, rng).error, m.type);
   assert.ok(H(s.room, s.host, { type: 'undo' }).ok);
   H(s.room, s.host, { type: 'end' }); assert.equal(s.room.game.phase, 'over');
@@ -106,18 +110,16 @@ test('the host can rejoin with the key and gets a fresh token', () => {
   assert.equal(again.playerId, s.host); assert.notEqual(again.token, old);
 });
 
-test('a whole room game over the reducer: wagers are per player, the final is judged by the host', () => {
+test('a whole room game over the reducer ends with a result', () => {
   const s = setup(2); start(s);
   const g = () => s.room.game;
-  for (let i = 0; i < 400 && g().phase !== 'over'; i++) {
+  for (let i = 0; i < 600 && g().phase !== 'over'; i++) {
     const ph = g().phase;
-    if (ph === 'board') { const [c, r] = g().boards[0].flatMap((col, ci) => col.cells.map((x, ri) => (x.used ? null : [ci, ri]))).find(Boolean); H(s.room, s.host, { type: 'pick', col: c, row: r }); }
-    else if (ph === 'dd-wager') H(s.room, s.host, { type: 'dd_wager', wager: 5 });
-    else if (ph === 'clue') { if (g().cur.buzzed) H(s.room, s.host, { type: 'judge', correct: true }); else if (g().cur.open) reduce(s.room, { playerId: s.ps[0] }, { type: 'buzz' }, rng); else H(s.room, s.host, { type: 'open' }); }
+    if (ph === 'board') H(s.room, s.host, { type: 'pick', col: g().boards[0].findIndex((c) => c.cells.some((x) => !x.used)) });
+    else if (ph === 'clue') H(s.room, s.host, { type: 'judge', correct: true });
+    else if (ph === 'choice') H(s.room, s.host, { type: 'bank' });
     else if (ph === 'reveal') H(s.room, s.host, { type: 'next' });
-    else if (ph === 'final-wager') { for (const p of s.ps) reduce(s.room, { playerId: p }, { type: 'final_wager', wager: 1 }, rng); }
-    else if (ph === 'final-clue') H(s.room, s.host, { type: 'final_judging' });
-    else if (ph === 'final-judge') H(s.room, s.host, { type: 'final_judge', correct: true });
+    else if (ph === 'tie') H(s.room, s.host, { type: 'reveal' });
   }
   assert.equal(g().phase, 'over');
 });
@@ -128,21 +130,19 @@ test('secrecy: no player or TV payload carries an unrevealed answer, host payloa
   const check = () => {
     const plan = broadcastPlan(s.room, sockets, new Set());
     assert.equal(plan.length, 5, 'unjoined sockets get nothing');
-    const cur = s.room.game.cur; const live = cur && !cur.revealed ? s.room.game.boards[s.room.game.round][cur.col].cells[cur.row].a : null;
+    const cur = s.room.game.cur; const live = cur ? s.room.game.boards[s.room.game.round][cur.col].cells[cur.row].a : null;
     for (const { ws, msgs } of plan) {
       const text = JSON.stringify(msgs);
       const hits = answers.filter((a) => text.includes(`"${a}"`));
       if (ws === 'h') assert.ok(hits.every((a) => a === live), `host got ${hits}`);
-      else assert.deepEqual(hits.filter((a) => a !== live || (cur && cur.revealed)), [], `${ws} got an answer`);
+      else assert.deepEqual(hits.filter((a) => a !== live || !cur.revealed), [], `${ws} got an answer`);
       assert.ok(!text.includes('hostKey') && !text.includes('token'), 'no secrets in the payload');
     }
   };
   check();
-  const ctl = s.room.game.control;
-  H(s.room, s.host, { type: 'pick', col: 2, row: 2 }); check();
-  if (s.room.game.phase === 'dd-wager') { H(s.room, s.host, { type: 'dd_wager', wager: 5 }); check(); }
-  else { H(s.room, s.host, { type: 'open' }); check(); }
-  void ctl;
+  H(s.room, s.host, { type: 'pick', col: 2 }); check();
+  H(s.room, s.host, { type: 'judge', correct: false }); check();
+  H(s.room, s.host, { type: 'reveal' }); check();
 });
 test('views: roles and the unit a player belongs to', () => {
   const s = setup(2); start(s);
@@ -162,8 +162,9 @@ test('a late joiner watches the game, cannot buzz or pick, and plays from the ne
   const v = viewFor(s.room, { playerId: late });
   assert.equal(v.me.waiting, true); assert.equal(v.me.unit, null); assert.ok(v.game, 'they see the board');
   assert.equal(v.lobby.roundWord, 'game');
-  H(s.room, s.host, { type: 'pick', col: 0, row: 0 });
-  if (s.room.game.phase === 'clue') { H(s.room, s.host, { type: 'open' }); assert.match(reduce(s.room, { playerId: late }, { type: 'buzz' }, rng).error, /next game/); }
+  H(s.room, s.host, { type: 'pick', col: 0 });
+  H(s.room, s.host, { type: 'judge', correct: false });
+  assert.match(reduce(s.room, { playerId: late }, { type: 'buzz' }, rng).error, /next game/);
   assert.ok(!s.room.game.units.some((u) => u.id === late));
   H(s.room, s.host, { type: 'end' }); H(s.room, s.host, { type: 'again' });
   assert.equal(viewFor(s.room, { playerId: late }).me.waiting, false);
@@ -191,7 +192,7 @@ test('take over as Host: only once the Host’s phone has been away a while; the
   assert.ok(at(s.ps[0], 17000, { type: 'claimHost' }).ok);
   const nowHost = viewFor(s.room, { playerId: s.ps[0] });
   assert.equal(nowHost.role, 'host'); assert.equal(nowHost.me.unit, null);
-  assert.ok(at(s.ps[0], 17000, { type: 'open' }).ok || true, 'the new Host runs the game');
+  assert.ok(at(s.ps[0], 17000, { type: 'pick', col: 0 }).ok, 'the new Host runs the game');
   const back = join(s.room, 'Host', 'hk');
   assert.equal(back.playerId, s.host, 'same seat'); assert.equal(back.host, false);
   assert.equal(viewFor(s.room, { playerId: s.host }).me.waiting, true, 'the old Host watches until the next game');
@@ -220,24 +221,17 @@ test('after the final scores, a player can leave (RULES: a player can leave once
   assert.deepEqual(reduce(s.room, { playerId: s.ps[0] }, { type: 'leave' }, rng).data, { removed: s.ps[0] });
   assert.ok(viewFor(s.room, { playerId: s.ps[1] }).game.units.some((u) => u.id === s.ps[0]), 'their score stays on the final board');
 });
-test('after a mid-game takeover, the clue reveals itself once everyone who can still buzz has missed', () => {
+test('after a mid-game takeover, the question reveals itself once everyone who can still buzz has missed', () => {
   const s = setup(3); start(s);
   s.room.seen[s.host] = 0;
   const now = TAKEOVER + 1;
   const as = (id, m) => reduce(s.room, { playerId: id, connected: new Set(s.ps), now }, m, rng);
+  s.room.game.control = s.ps[1];
   assert.ok(as(s.ps[0], { type: 'claimHost' }).ok);
-  let picked = false;
-  for (let col = 0; col < 6 && !picked; col++) for (let row = 0; row < 5 && !picked; row++) {
-    if (!as(s.ps[0], { type: 'pick', col, row }).ok) continue;
-    if (s.room.game.cur.dd) { as(s.ps[0], { type: 'undo' }); continue; }
-    picked = true;
-  }
-  assert.ok(picked);
-  for (const p of [s.ps[1], s.ps[2]]) {
-    assert.ok(as(s.ps[0], { type: 'open' }).ok || s.room.game.cur.open);
-    assert.ok(as(p, { type: 'buzz' }).ok);
-    assert.ok(as(s.ps[0], { type: 'judge', correct: false }).ok);
-  }
+  assert.ok(as(s.ps[0], { type: 'pick', col: 0 }).ok);
+  assert.ok(as(s.ps[0], { type: 'judge', correct: false }).ok);
+  assert.ok(as(s.ps[2], { type: 'buzz' }).ok);
+  assert.ok(as(s.ps[0], { type: 'judge', correct: false }).ok);
   assert.equal(s.room.game.cur.revealed, true, 'nobody is left to buzz, so the answer shows');
 });
 test('the Host keeps Undo and Fix score on the final scores, where the last judgement decides the winner', () => {
@@ -248,28 +242,12 @@ test('the Host keeps Undo and Fix score on the final scores, where the last judg
   assert.ok(H(s.room, s.host, { type: 'undo' }).ok, 'the engine can still undo from the final scores');
 });
 
-test('a final wager the Host sets in a room is an override every phone sees; on one phone it stays secret', () => {
+test('a room saved in the middle of a game under the old rules opens in the lobby with the same seats', () => {
   const s = setup(2); start(s);
-  const g = s.room.game;
-  g.boards[0].forEach((c) => c.cells.forEach((x) => { x.used = true; }));
-  g.units.forEach((u) => { u.score = 500; });
-  g.phase = 'reveal'; g.cur = { col: 0, row: 0, value: 0, dd: false, wager: null, open: false, buzzed: null, locked: [], revealed: true, history: [] };
-  H(s.room, s.host, { type: 'next' });
-  assert.equal(s.room.game.phase, 'final-wager');
-  const unit = s.room.game.fin.eligible[0];
-  assert.ok(reduce(s.room, { playerId: s.ps[0] }, { type: 'final_wager', wager: 100 }, rng).ok);
-  assert.ok(H(s.room, s.host, { type: 'final_wager', unit, wager: 250 }).ok);
-  const seen = viewFor(s.room, { playerId: s.ps[1] }, new Set([s.host, ...s.ps]));
-  assert.deepEqual(seen.game.final.overrides, [{ unit, wager: 250 }]);
-  // One phone: the phone is the Host and players type their own wagers on it, so nothing is marked as an override.
-  const l = newRoom('LOCAL', 'local'); const lh = join(l, 'Host', 'local'); join(l, 'A'); join(l, 'B');
-  reduce(l, { playerId: lh.playerId }, { type: 'start', rounds: 1, content: starter }, rng);
-  const lg = l.game;
-  lg.boards[0].forEach((c) => c.cells.forEach((x) => { x.used = true; }));
-  lg.units.forEach((u) => { u.score = 500; });
-  lg.phase = 'reveal'; lg.cur = { col: 0, row: 0, value: 0, dd: false, wager: null, open: false, buzzed: null, locked: [], revealed: true, history: [] };
-  reduce(l, { playerId: lh.playerId }, { type: 'next' }, rng);
-  assert.ok(reduce(l, { playerId: lh.playerId }, { type: 'final_wager', unit: lg.units[0].id, wager: 100 }, rng).ok);
-  assert.deepEqual(l.game.fin.overrides || [], []);
-  assert.match(reduce(l, { playerId: lh.playerId }, { type: 'final_wager', unit: lg.units[0].id, wager: 200 }, rng).error, /locked in/);
+  s.room.game = { v: 1, phase: 'clue' };
+  const v = viewFor(s.room, { playerId: s.ps[0] });
+  assert.equal(v.phase, 'lobby');
+  assert.equal(v.game, null);
+  assert.equal(v.lobby.players.length, 3);
+  assert.ok(start(s).ok);
 });

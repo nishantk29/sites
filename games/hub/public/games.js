@@ -77,13 +77,13 @@ window.GAMES = [
   },
   {
     id: "clue", visible: true, kind: "game",
-    name: "Clue Board",
+    name: "Top Rung",
     href: "https://clueboard.hatethespurs.com",
     players: "2-10 players plus a Host", min: 2, max: 10,
     situations: ["big-group", "living-room"], styles: ["one-phone", "own-phones"],
-    tag: "Buzz in from your phone and answer the clues.",
-    about: "A trivia game with a board of six categories and five clues each. Pick a clue, buzz in on your phone, and the Host judges your answer. There are wager clues, a second round worth double and a final clue with secret wagers. Play alone or in teams, with a room code or on one phone, and put the board on a TV if you like.",
-    alt: ["Trivia", "Quiz", "Quiz show", "Trivia board", "Buzzer"],
+    tag: "Climb the ladders, bank your points, steal the misses.",
+    about: "A trivia game for a group. Six ladders of five questions each. On your turn, climb a ladder and bank your points or risk them on the next rung. Miss, and anyone else can buzz in and take the pot. The Host reads and judges. Play alone or in teams, with a room code or on one phone, and put the board on a TV if you like.",
+    alt: ["Trivia", "Quiz", "Buzzer", "Party", "Ladders"],
     color: "#4F6D8F", ink: "#FFFFFF",
     mark: '<rect x="4" y="6" width="12" height="10" rx="2"/><rect x="18" y="6" width="12" height="10" rx="2"/><rect x="32" y="6" width="12" height="10" rx="2"/><rect x="4" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="18" y="19" width="12" height="10" rx="2"/><rect x="32" y="19" width="12" height="10" rx="2" opacity=".55"/><rect x="4" y="32" width="12" height="10" rx="2"/><rect x="18" y="32" width="12" height="10" rx="2" opacity=".55"/><rect x="32" y="32" width="12" height="10" rx="2"/>'
   },

@@ -1,7 +1,7 @@
 {
-  "name": "Clue Board",
-  "short_name": "Clue Board",
-  "description": "A trivia game for a group. One person hosts and reads the clues, and everyone buzzes in from their own phone.",
+  "name": "Top Rung",
+  "short_name": "Top Rung",
+  "description": "A trivia game for a group. One person hosts and reads the questions, and everyone buzzes in from their own phone.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#EBF1F7",
