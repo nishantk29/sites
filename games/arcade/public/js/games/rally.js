@@ -9,8 +9,8 @@ export const meta = {
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'right', label: 'Right', hold: true }],
-  options: [{ key: 'level', label: 'Computer', def: 'hard', choices: [{ v: 'easy', label: 'Easy' }, { v: 'medium', label: 'Medium' }, { v: 'hard', label: 'Hard' }] }],
-  scoreKey: (o) => `rally-${o.level || 'hard'}`,
+  options: [{ key: 'level', label: 'Computer', def: 'medium', choices: [{ v: 'easy', label: 'Easy' }, { v: 'medium', label: 'Medium' }, { v: 'hard', label: 'Hard' }] }],
+  scoreKey: (o) => `rally-${o.level || 'medium'}`,
 };
 
 export const TARGET = 7, PW = 64, PH = 10, PY_ME = 500, PY_CPU = 40;
