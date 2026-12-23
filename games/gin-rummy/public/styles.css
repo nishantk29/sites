@@ -142,6 +142,6 @@
 .gr-level__row .gr-btn{padding:0 var(--f-s2)}
 
 /* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of a game's front page. */
-.f-std .gr-btn.f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
+.f-std .gr-btn.f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
 .f-std .gr-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);text-decoration:none}
 .f-std .gr-btn.f-btn:disabled{background:transparent}

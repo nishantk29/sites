@@ -19,12 +19,14 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .k--red { background: #ad3d2b; } .k--blue { background: #5b7c93; } .k--gold { background: #cf9b41; } .k--plum { background: #7d4b56; } .k--linen { background: #e2d3b0; }
 .is-flat { background: #d9ccae url(/malta.jpg) center / cover; }
 
-/* The date and the whole island. On a laptop they sit in the picture's top corner, the map and then the date, with no plate
-   behind them. On a phone there is no room beside the title, so the date is one line under it and the map waits. */
-.theatre > .siege { order: 0; text-align: left; }
-.siege svg { display: none; width: 100%; height: auto; margin-bottom: var(--s2); }
+/* The date and the whole island sit in the title band, never on the picture. A phone: the date, to the right of the name. A
+   laptop: under the title, the map beside the date, the day and the news. */
+.siege svg { display: none; width: 100%; height: auto; }
+.siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; color: #f6e9d4; }
+.siege #date { font-family: var(--battle-font); font-size: 20px; line-height: 1.2; }
+.siege #day, .siege #news { display: none; }
 #island .sea { fill: #a9bbaf; stroke: var(--umber); stroke-width: 4; }
-.siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; color: #f6e9d4; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; color: #f6e9d4; }
 .siege #date { font-family: var(--battle-font); font-size: 20px; line-height: 1.2; }
 .siege #day, .siege #news { display: none; }
 #island .land { fill: #e2c48d; stroke: #5d3a28; stroke-width: 2.5; stroke-linejoin: round; }
@@ -33,14 +35,14 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 #island .dot { fill: #5d3a28; }
 .mark { stroke: #fbf3df; stroke-width: 2; }
 .mark--ottoman { fill: #2f566e; } .mark--order { fill: #a6301d; }
-@media (min-width: 600px) {
-  .theatre > .siege { position: absolute; top: calc(var(--s8) + var(--s2)); right: var(--s4); left: auto; width: 8em; margin: 0; pointer-events: none; text-align: right; }
-  .siege svg { display: block; }
-}
-/* A phone on its side has no room for the map as well. */
-@media (max-height: 520px) { .siege svg { display: none; } }
+/* A laptop: the date, then the day and the news under the title. Taller than 900px there is room for the map beside them. */
 @media (min-width: 900px) and (min-height: 560px) {
-  .theatre > .siege { width: 11em; }
+  .theatre .title .siege { order: 4; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 var(--s3); align-items: baseline; margin-top: var(--s2); text-align: left; font-family: Literata, serif; }
+  .siege #date { flex: 1 0 100%; }
   .siege #day, .siege #news { display: block; }
-  .is-flat .flat-note { left: auto; width: calc(100% - 25em); }
+}
+@media (min-width: 900px) and (min-height: 900px) {
+  .theatre .title .siege { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0 var(--s3); align-items: start; margin-top: var(--s3); }
+  .siege #date { flex: none; }
+  .siege svg { display: block; grid-row: 1 / span 3; }
 }

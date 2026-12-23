@@ -2,8 +2,9 @@
 
 A one-page directory of small sites by Hate the Spurs, served at https://sites.hatethespurs.com by a Cloudflare Worker with static assets.
 
-- `data/sites.json`: the sites, in order. Every site gets the same card, in this order.
-- Layout: one long page with no cards or boxes. A large masthead, one sentence naming the six sites, a Pick one for me button, then one screen per site: a 3D object made from that site's subject, the name, what it does, one fact line read from the site's own data, and a link. Its own footer signs the page. This site draws its own top bar and footer (`scripts/site-identity.json`).
+- `data/sites.json`: the sites, in order. The first screen and the screens after it follow this order.
+- Layout: a first screen that says how many sites there are and lists them all, each a band of its own colour with its picture, then one full screen per site: a 3D object made from that site's subject, the name, what it does, one fact line read from the site's own data, and a link. A row of marks at the foot says which one you are on ("2 of 7") and jumps to any. No cards or boxes. This site draws its own top bar and footer (`scripts/site-identity.json`).
+- Scrolling settles one screen at a time (CSS scroll snap, no script taking the scroll over). `test/e2e/scroll.spec.js` scrolls all the way down and back with finger, wheel and page keys.
 - Type: Young Serif for the page title, site names and text-page headings, Familjen Grotesk for everything else (owner approved 2026-12-21). Both are SIL OFL 1.1, served from `public/fonts/` and set at the top of `public/site.css`. Young Serif has one weight, so those headings are 400. The footer sign-off stays in the design system's Instrument Serif.
 - 3D scene: `tools/stage/src` holds one file per object. `node tools/stage/build.mjs` (after `npm i` in `tools/stage`) writes `public/stage-3d.js`, and `node tools/stage/stills.mjs` renders the pictures in `public/art`. The pictures are what you see without JavaScript, without WebGL or with reduced motion; `public/stage.js` fetches the scene only otherwise.
 - `npm run build`: writes `public/index.html` from the data. `npm test` builds first, then runs the checks.

@@ -1,0 +1,125 @@
+// The front page settles one screen at a time: the list, each site in turn, the foot. This scrolls all the way down and back up with
+// a wheel (laptop) or a finger (phone), gently and hard, and checks every stop. Run `npm run build`, then `npm run e2e`.
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve('public');
+const ORIGIN = 'http://hub.test';
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
+const SITES = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+
+test.beforeEach(async ({ page }) => {
+  await page.route(`${ORIGIN}/**`, (route) => {
+    let p = decodeURIComponent(new URL(route.request().url()).pathname);
+    if (p.endsWith('/')) p += 'index.html';
+    const file = path.join(ROOT, p);
+    const ok = fs.existsSync(file) && fs.statSync(file).isFile();
+    return route.fulfill({ status: ok ? 200 : 404, contentType: TYPES[path.extname(file)] || 'text/plain', body: ok ? fs.readFileSync(file) : '' });
+  });
+  // Scrolling is what is under test, so the 3D scene stays off and the still pictures are used.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${ORIGIN}/`);
+  // a finger put down in the very first frames is ignored by the browser
+  await rest(page);
+  await page.waitForTimeout(500);
+});
+
+// Waits for the page to stop moving and returns where it stopped.
+async function rest(page) {
+  let last = -1, same = 0;
+  await expect.poll(async () => {
+    const y = await page.evaluate(() => Math.round(scrollY));
+    same = y === last ? same + 1 : 0;
+    last = y;
+    return same;
+  }, { intervals: [100] }).toBeGreaterThanOrEqual(4);
+  return last;
+}
+
+// One gesture, positive for down the page. A finger is real touch events: down, a few moves, up, so a quick one flings.
+async function swipe(page, hasTouch, by, ms) {
+  const { width, height } = page.viewportSize();
+  if (!hasTouch) {
+    await page.mouse.move(width / 2, height / 2);
+    await page.mouse.wheel(0, by);
+    return;
+  }
+  await page.waitForTimeout(600); // as a person would: the last scroll has finished before the next starts
+  const cdp = await page.context().newCDPSession(page);
+  const x = width / 2, y = by > 0 ? height * 0.8 : height * 0.2;
+  const touch = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at === undefined ? [] : [{ x, y: at }] });
+  await touch('touchStart', y);
+  for (let i = 1; i <= 8; i++) { await touch('touchMove', y - (by * i) / 8); await page.waitForTimeout(ms); }
+  await touch('touchEnd');
+  await cdp.detach();
+}
+
+// Every stop, top to bottom: the list, then each site. The sign-off shares the last site's screen.
+const stops = (page) => page.evaluate(() => [0, ...[...document.querySelectorAll('.site')].map((s) => Math.round(s.getBoundingClientRect().top + scrollY))]);
+
+// Down every stop and back up, one call of `move` each, checking where the page came to rest and what it says.
+async function walk(page, move) {
+  const at = await stops(page);
+  expect(at).toHaveLength(SITES.length + 1);
+  // the last site is at the very end of the page, so there is no extra step for the foot
+  expect(Math.abs(at.at(-1) - await page.evaluate(() => document.documentElement.scrollHeight - innerHeight))).toBeLessThanOrEqual(2);
+  const check = async (i) => {
+    await expect.poll(async () => Math.abs((await rest(page)) - at[i]), { message: `stop ${i} at ${at[i]}` }).toBeLessThanOrEqual(2);
+    if (i >= 1) {
+      await expect(page.locator('.where__count')).toHaveText(`${i} of ${SITES.length}`);
+      await expect(page.locator('.tick[aria-current]')).toHaveAttribute('aria-label', SITES[i - 1].name);
+      await expect(page.locator('.go').nth(i - 1)).toBeInViewport({ ratio: 1 });
+    }
+  };
+  for (let i = 1; i < at.length; i++) { await move(1); await check(i); }
+  await expect(page.locator('footer.nk-foot')).toBeInViewport({ ratio: 1 });
+  for (let i = at.length - 2; i >= 0; i--) { await move(-1); await check(i); }
+}
+
+// A finger on a phone: a small flick must still reach the next screen, and a hard fling must not skip one.
+for (const [how, share, ms] of [['a short flick', 0.25, 16], ['a hard fling', 0.6, 8]]) {
+  test(`${how} moves exactly one screen, down to the foot and back up`, async ({ page, hasTouch }) => {
+    test.skip(!hasTouch, 'touch screens only');
+    test.setTimeout(90_000);
+    await walk(page, (way) => swipe(page, true, way * share * page.viewportSize().height, ms));
+  });
+}
+
+test('a wheel turn moves one screen, down to the foot and back up', async ({ page, hasTouch }) => {
+  test.skip(hasTouch, 'mouse only');
+  test.setTimeout(90_000);
+  await walk(page, (way) => swipe(page, false, way * 0.7 * page.viewportSize().height));
+});
+
+test('the page keys move one screen, down to the foot and back up', async ({ page }) => {
+  test.setTimeout(90_000);
+  await walk(page, (way) => page.keyboard.press(way > 0 ? 'PageDown' : 'PageUp'));
+});
+
+test('the first screen names all the sites, and each name goes to its site', async ({ page }) => {
+  await expect(page.locator('.intro__line')).toContainText(/^Seven small websites/);
+  for (const s of SITES) await expect(page.locator('.jump', { hasText: s.name })).toBeInViewport({ ratio: 1 });
+  await page.locator('.jump', { hasText: 'Power' }).click();
+  await rest(page);
+  await expect(page.locator('.where__count')).toHaveText(`5 of ${SITES.length}`);
+});
+
+test('no sideways scroll, and every mark at the foot is a full tap target', async ({ page }) => {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  for (const box of await page.locator('.tick').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()))) {
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+// A screen taller than the window can be scrolled inside, and then one swipe no longer means one site. The heights are what is
+// left of real phones once the browser's own bars are up.
+for (const [width, height] of [[390, 664], [360, 560], [844, 390], [768, 1024], [1280, 720]]) {
+  test.describe(`a ${width}x${height} screen`, () => {
+    test.use({ viewport: { width, height } });
+    test('holds the whole of every site', async ({ page }) => {
+      for (const [i, h] of (await page.locator('.site').evaluateAll((els) => els.map((e) => e.offsetHeight))).entries()) expect(h, SITES[i].name).toBeLessThanOrEqual(height);
+    });
+  });
+}

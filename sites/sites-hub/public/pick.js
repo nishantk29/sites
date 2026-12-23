@@ -14,3 +14,19 @@ button.addEventListener('click', () => {
   link.closest('.site').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   link.focus({ preventScroll: true });
 });
+
+// Marks the site crossing the middle of the screen in the row at the foot, and says which of how many it is.
+const sites = [...document.querySelectorAll('.site')];
+const where = document.querySelector('.where');
+const ticks = [...where.querySelectorAll('.tick')];
+const count = where.querySelector('.where__count');
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    const i = sites.indexOf(e.target);
+    ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    where.className = `where jump--${e.target.dataset.site}`;
+    count.textContent = `${i + 1} of ${sites.length}`;
+  }
+}, { rootMargin: '-50% 0px -50% 0px' });
+for (const s of sites) seen.observe(s);

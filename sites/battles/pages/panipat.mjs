@@ -11,7 +11,7 @@ page({
   css: ['/css/theatre.css', '/css/panipat.css'],
   preload: '/fonts/aref-ruqaa-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre scrim">
+<div class="theatre">
 <div class="title"><h1>First Panipat</h1><p>April 1526, north of Delhi. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A painted manuscript page showing the battlefield from above. Two armies of small painted horsemen, foot soldiers and elephants move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
@@ -40,7 +40,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
@@ -61,7 +61,7 @@ page({
 <p>Some things are drawn far fewer than they were. The 16 elephants stand for hundreds, and the 11 carts for about 700. Babur rides under the red parasol.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Babur</th><th scope="col">Sultan Ibrahim</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Babur</th><th scope="col">Sultan Ibrahim</th></tr></thead>
   <tbody>
     <tr><th scope="row">Men, as Babur tells it</th><td>12,000</td><td>100,000</td></tr>
     <tr><th scope="row">Men, modern estimates</th><td>12,000 to 25,000</td><td>30,000 to 50,000</td></tr>
