@@ -38,4 +38,8 @@ jobs:
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || true
       - name: Hunt the hang
-        run: for a in ${{ matrix.app }}; do APP=$a VARIANT=base N=100 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs | grep -E '^RESULT|^hang #' | head -8 | sed "s|^|$a |"; done
+        run: |
+          for a in ${{ matrix.app }}; do
+            APP=$a VARIANT=base N=100 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs > /tmp/o.log || true
+            grep -E '^RESULT|^hang #' /tmp/o.log | head -6
+          done
