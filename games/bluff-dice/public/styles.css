@@ -165,3 +165,11 @@ button,input,select,textarea,summary{font-family:inherit}
 
 /* The table look: Bluff Dice wears an oxblood red at the top and the foot (table.css). */
 body.f-std{--f-band:#4B221B}
+
+/* the card on the host and join screens is only a heading, so it takes its own height */
+.f-pane--lead .f-hero:has(.screen-title){min-height:0}
+
+/* the Host's Start stays in reach while the players scroll (only once it can be pressed) */
+.rm-side > .rm-actions:has(.f-btn--primary){display:contents}
+.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:sticky;bottom:var(--f-s3);z-index:5}
+@media (max-height:500px){.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:static}}

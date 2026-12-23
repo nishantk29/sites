@@ -1,20 +1,20 @@
-# Four groups rules
+# Gather rules
 
-A puzzle is sixteen words. They split into four groups of four, and the words in a group share a category (for example "Types of pasta", "Words before BALL" or "Hidden body parts"). You find the groups by choosing four words at a time.
+Gather is the name shown to players; the folder and the address (fourgroups.hatethespurs.com) keep their old names.
 
-Each group has a level: Easy, Medium, Hard or Tricky. The level is shown by a colour, its name and a shape (circle, square, triangle, diamond), never by colour alone. Every puzzle has one group of each level.
+A puzzle is eighteen words in four sets. The words in a set share something ("Types of pasta", "Words before BALL", "Hidden body parts"). A set holds three to six words, and the player is not told how many.
 
-Tap words to pick them (at most four). Try these four checks the pick:
+- Pick two or more words and link them. Each try is judged at once.
+- All in one set, and that is the whole set: it is named. This counts as a link.
+- All in one set, with more still loose: they stay together as one bunch. This counts as a link. A later try can add loose words to that bunch.
+- Not all in one set: a miss, and nothing moves. Four misses end the game. If all but one of three or more belong together, the game says so. Trying the same pick again costs nothing.
+- When three sets are named, the fourth is shown without another try.
+- Score: links used (par 4, one per set) and misses. Fewer is better.
 
-- All four share a group: the group is revealed with its level and its category name, and moves to the top.
-- Otherwise it is a mistake. You are allowed four mistakes. If three of the four belong to one group the game says "One away". Trying the exact same four again is not a mistake; the game says you already tried them.
-- When three groups are found, the last four words are shown as the last group without a guess.
-- Four mistakes end the game: the groups you missed are revealed in level order.
+Shuffle mixes the loose words. Clear empties the pick. Neither costs anything.
 
-Shuffle mixes the order of the words left. Clear picks empties your pick. Neither costs a mistake.
+Every puzzle is built from four categories in the bank (`public/js/bank.js`), in the order listed in `public/js/puzzles.js`. The seed chooses the four set sizes and the words. A word is never chosen if it also fits another category of the same puzzle, so there is exactly one right answer. The bank has more than 150 categories and the puzzle list more than 100 puzzles, all written by hand for this game.
 
-Every puzzle is built from four categories in the bank (`public/js/bank.js`), one per level, in the order listed in `public/js/puzzles.js`. The game chooses four words from each category. A word is never chosen if it also fits another group of the same puzzle, using the category lists, the per-word tags and the hidden-word rules, and a solver checks each puzzle has exactly one way to split the sixteen words. The bank has more than 150 categories and the puzzle list more than 100 puzzles, all written by hand for this game.
+The daily puzzle is picked from the UTC date: puzzle number 1 is 2026-12-13 and the list repeats after it runs out, with different words each time round. Practice picks a puzzle at random. Your game is saved on this device after every try. A game saved on the earlier four-by-four board still opens with its own words and keeps its score.
 
-The daily puzzle is picked from the UTC date: puzzle number 1 is 2026-12-13 and the list repeats after it runs out, with different words each time round. Practice picks a puzzle at random. Your game is saved on this device after every move.
-
-A solved daily adds to the local streak (days in a row). A lost daily does not, and practice never changes it. Share text gives the puzzle number, the mistakes and one row of tier letters (E, M, H, T) per guess. It never shows a word or a category.
+A solved daily adds to the local streak (days in a row). A lost daily does not, and practice never changes it. Share text gives the puzzle number, links, misses and one letter per try. It never shows a word or a category.
