@@ -1404,6 +1404,15 @@
       "check": "games/arcade/test/layout.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-158",
+      "rule": "Card games play on one screen: your hand, the table and your buttons are visible together, and Spades bidding happens with your hand in view (packages/card-table/felt.css)",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/spades/test/shape.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

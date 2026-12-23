@@ -48,25 +48,8 @@ body.f-std{--f-band:#16225E}
 .sp-bar{display:flex}
 .sp-setup{max-width:40rem}
 
-/* the four players: name, role, bid and tricks won; whose turn it is gets the accent with ink text */
-.sp-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.sp-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2);border-radius:var(--f-r-card);min-width:0}
-.sp-seat--mine{background:var(--f-wash)}
-.sp-seat--turn{background:var(--f-accent);color:var(--f-on-accent)}
-.sp-seat__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sp-seat__meta{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* the trick: one card per player in seat order, starting with the player whose cards are shown. --sp-tw is the card width. */
-.sp-trick{display:grid;gap:var(--f-s3);justify-items:center;padding:var(--f-s4) 0 0;--sp-tw:64px}
-.sp-trick__cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2);width:100%;max-width:40rem}
-.sp-slot{display:grid;gap:var(--f-s1);justify-items:center;align-content:start;min-width:0}
-.sp-slot .ct-card{position:relative;width:var(--sp-tw);height:calc(var(--sp-tw) * 1.5)}
-.sp-slot__empty{display:block;width:var(--sp-tw);height:calc(var(--sp-tw) * 1.5);border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:var(--f-r-card);box-sizing:border-box}
-.sp-slot__name{font-size:15px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* a finished trick: the winner's card is ringed until the next lead */
 .sp-slot--win .ct-card{outline:4px solid var(--f-accent);outline-offset:2px}
-.sp-slot--win .sp-slot__name{font-weight:700}
-.sp-trick--done .sp-trick__caption{font-weight:700;font-size:17px}
-.sp-trick__caption{text-align:center;min-height:1.3em}
 
 /* cards: the index sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card that is fully visible */
 .sp-card .ct-card__corner--bottom{display:none}
@@ -83,28 +66,26 @@ body.f-std{--f-band:#16225E}
 .ct-card.sp-card.ct-card--red{color:#B3161F}
 .sp-hand .ct-card.sp-card--ok{--ct-face:#EEF1FF}
 .ct-card.sp-card.ct-card--selected{border:3px solid var(--f-accent);border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
-.sp-hand{position:relative;width:100%;margin-top:var(--f-s4);--sp-cw:72px}
+.sp-hand{position:relative;width:100%;margin-top:var(--f-s2);--sp-cw:56px}
 .sp-hand .ct-card{position:absolute}
-.sp-mine,.sp-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
-.sp-layout{display:grid;gap:var(--f-s5)}
 .sp-actions{display:grid}
 
-/* the bid: Nil and 1 to 13 as big buttons */
-.sp-bidpanel{display:grid;gap:var(--f-s3);padding:var(--f-s4) 0}
-.sp-bids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2)}
-.sp-bidbtn{padding:0 var(--f-s1)}
+/* the bid: Nil and 1 to 13 */
+.sp-bidpanel{display:grid;gap:var(--f-s2);width:100%;max-width:28rem}
+.sp-bids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s1)}
+.sp-bidbtn,.sp-bidgo{padding:0;min-width:0}
 
-/* the score side panel */
-.sp-board{display:grid;gap:var(--f-s3);padding:var(--f-s4) 0}
-.sp-teams{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.sp-team{display:grid;grid-template-columns:1fr auto;gap:0 var(--f-s3);padding:var(--f-s3);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
-.sp-team--mine{background:var(--f-wash)}
-.sp-team__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
-.sp-team__score{font-size:28px;font-weight:700;grid-row:span 3;align-self:center}
-.sp-team__meta{font-size:15px;line-height:1.3}
+/* the score: two sides, one line each */
+.sp-board{display:grid;gap:var(--f-s2);align-content:start}
+.sp-teams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s4)}
+.sp-team{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--f-s2);align-items:center}
+.sp-team__name{font-size:15px;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.sp-team__score{font-size:28px;font-weight:700;grid-column:2;grid-row:1 / span 2}
+.sp-team__meta{font-size:15px;line-height:1.2}
+.sp-board__rule{display:none}
 
 /* the hand score and game over */
-.sp-results{display:grid;gap:var(--f-s3)}
+.sp-results{display:grid;gap:var(--f-s5)}
 .sp-result{display:grid;gap:var(--f-s2);padding:var(--f-s4) 0}
 .sp-result--win{background:var(--f-accent);color:var(--f-on-accent)}
 .sp-dl{display:grid;grid-template-columns:1fr auto;gap:var(--f-s1) var(--f-s3);margin:0;font-size:15px}
@@ -119,29 +100,41 @@ body.f-std{--f-band:#16225E}
 .sp-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .sp-curtain__panel .sp-btn{width:100%}
 
+@media (min-width:25rem){
+  .sp-bids{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .sp-bidgo{grid-column:1 / -1}
+  .sp-hand{--sp-cw:64px}
+}
 @media (min-width:30rem){
-  .sp-trick{--sp-tw:72px}
-  .sp-seat{padding:var(--f-s2) var(--f-s3)}
   .sp-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media (min-width:40rem){
-  .sp-seats{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 @media (min-width:48rem){
-  .sp-table,.sp-result-screen{max-width:64rem}
-  .sp-hand{--sp-cw:88px}
-  .sp-trick{--sp-tw:88px}
-  .sp-bids{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .sp-result-screen{max-width:64rem}
   .sp-h1{font-size:40px}
   .sp-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
   .sp-results{grid-template-columns:1fr 1fr}
 }
-@media (min-width:64rem){
-  .sp-table,.sp-result-screen{max-width:76rem}
-  .sp-layout{grid-template-columns:minmax(0,1fr) 22rem;gap:var(--f-s7);align-items:start;padding-top:var(--f-s4)}
-  .sp-hand{--sp-cw:104px}
-  .sp-trick{--sp-tw:104px}
-  .sp-side{position:sticky;top:calc(var(--f-header-h) + var(--f-s4))}
+@media (min-width:48rem) and (min-height:44rem){
+  .sp-hand{--sp-cw:80px}
+}
+@media (min-width:64rem) and (min-height:40rem){
+  .sp-teams{grid-template-columns:minmax(0,1fr)}
+  .sp-board__rule{display:block}
+}
+@media (min-width:100rem) and (min-height:56rem){
+  .sp-hand{--sp-cw:120px}
+}
+/* short screens: smaller cards, so the table, your hand and the button are all in view */
+@media (max-height:44rem){
+  .sp-setup{gap:var(--f-s3)}
+  .sp-setup > .f-text:not(.sp-note){display:none}
+  .sp-hand{--sp-cw:52px}
+  .sp-table .ft-dock .sp-h2{font-size:17px}
+  /* the table already says whose bid it is, so the heading is read out but takes no room */
+  .sp-table .ft-grid:has(.ft-felt--bare) .sp-turn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
+  .sp-hand{--sp-cw:48px}
 }
 @media (prefers-reduced-motion:reduce){
   .sp-btn{transition:none}
