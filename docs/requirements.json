@@ -1404,6 +1404,15 @@
       "check": "games/arcade/test/layout.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-158",
+      "rule": "Word ladder: a step is two taps on the game's own letters (no phone keyboard); Hint points at the letter, then takes the step, and every press is counted",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/word-ladder/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
