@@ -3,19 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Non-partisan tracker of a politician's campaign platform, promises in office and actions taken, with cited sources.",
+  "description": "A public record of what New York City's mayor has done, shown only where a written rule and a public source agree.",
   "scripts": {
-    "build": "node scripts/build-registry.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs && node scripts/build-member-assets.mjs",
+    "build": "node scripts/build-registry.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs",
     "test": "npm run build && vitest run",
     "dev": "npm run build && wrangler dev --port 8787",
     "e2e": "node e2e/run.mjs",
-    "build:roster": "node scripts/roster/build-roster.mjs",
-    "ingest:post": "node scripts/ingest/post-ingest.mjs",
-    "check:cpu": "node scripts/check-cpu.mjs",
     "test:quick": "npm run build && vitest run",
     "test:e2e": "node e2e/run.mjs",
     "check": "node scripts/guard.mjs",
-    "fuzz": "npm run build && vitest run --sequence.shuffle"
+    "fuzz": "npm run build && vitest run --sequence.shuffle",
+    "check:records": "node scripts/check-records.mjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

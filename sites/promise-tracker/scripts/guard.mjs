@@ -46,7 +46,8 @@ const SECRETS = [
   [/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, 'JWT'],
   [/\b(api[_-]?key|secret|token|password)["']?\s*[:=]\s*["'][A-Za-z0-9_\-]{24,}["']/i, 'hard-coded credential'],
 ];
-// Theme is automatic (prefers-color-scheme) unless the visitor taps the family's one shared sun/moon button. Any other Light/Dark switch keeps getting re-added.
+// Theme is automatic (prefers-color-scheme). The one manual choice is the Settings page (renderSettings in src/render.js, owner decision 2026-12-21);
+// its options come from a template, so a literal Light/Dark switch anywhere else still trips this. Any other switch keeps getting re-added.
 const DARK_TOGGLE = [
   />\s*Dark(\s+mode)?\s*</,
   /\b(value|data-theme|data-set-theme)\s*=\s*["']dark["']/i,
@@ -99,7 +100,7 @@ for (const f of files) {
     if (!strict) return;
     if (LOCAL_PATH.test(ln)) fail(f, n, 'machine-local path', 'Use a repo-relative path.');
     if (isData(f)) return;
-    if (shipped(f) && !/\.(css)$/.test(f)) for (const re of DARK_TOGGLE) if (re.test(ln)) { fail(f, n, 'light/dark toggle', 'Use the shared sun/moon button (packages/foundation/theme.mjs); no switch of your own.'); break; }
+    if (shipped(f) && !/\.(css)$/.test(f)) for (const re of DARK_TOGGLE) if (re.test(ln)) { fail(f, n, 'light/dark toggle', 'The light/dark choice lives on /settings/ only (renderSettings); no other switch.'); break; }
     for (const w of ln.match(/[A-Za-z][A-Za-z]+/g) ?? []) {
       if (NAME.has(h(w.toLowerCase()))) fail(f, n, 'owner real name', 'Use "Hate the Spurs".');
       else if (BOTS.has(h(w))) fail(f, n, 'internal helper name', 'Say "the maintainer" or drop it.');

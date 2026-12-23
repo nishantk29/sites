@@ -71,6 +71,7 @@ const cmd = (app) => `PW_DIR=<playwright dir> node scripts/no-resting-shadow.e2e
 const launched = {};
 for (const e of ENGINES) launched[e] = await pw[e].launch(e === 'chromium' && process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 for (const app of todo) {
+  console.log(`# ${app}`);
   let server;
   try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
   const routes = PAGES[app] || GAME_PAGES; const fails = []; let pagesScanned = 0, clicked = 0;
@@ -85,7 +86,7 @@ for (const app of todo) {
           await scan(page, `${engine} ${w} ${scheme} ${route}`, fails); pagesScanned++;
         }
         // open the app's own controls on its home page and scan what they render
-        const n = Math.min(CLICKS, await (async () => { await page.goto(server.base + routes[0], { waitUntil: 'load' }); return page.locator('button:visible, summary:visible, [role=button]:visible').count(); })());
+        const n = Math.min(CLICKS, await (async () => { await page.goto(server.base + routes[0], { waitUntil: 'load' }).catch((e) => fails.push(`${engine} ${w} ${scheme} ${routes[0]}: the home page did not finish loading (${String(e.message).split('\n')[0]})`)); return page.locator('button:visible, summary:visible, [role=button]:visible').count(); })());
         for (let i = 0; i < n; i++) {
           await page.goto(server.base + routes[0], { waitUntil: 'load' }).catch(() => {});
           const btn = page.locator('button:visible, summary:visible, [role=button]:visible').nth(i);

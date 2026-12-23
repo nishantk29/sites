@@ -50,9 +50,9 @@ function stepPlayers(st, ctx) {
       <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
       <div class="rm-slot" data-slot="players"></div>
       <p class="rm-status" id="gs-why" role="status">${esc(ctx.status)}</p>
+      <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="addSeat">Add</button></div>
+      <p class="gs-callout">${ui('info')}Names are only kept for this room.</p>
     </div>
-    <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="addSeat">Add</button></div>
-    <p class="gs-callout">${ui('info')}Names are only kept for this room.</p>
     <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
 }
 

@@ -57,7 +57,7 @@ export function renderAbout(main: HTMLElement): void {
       'div',
       { class: 'page-band' },
       hero(
-        true,
+        false,
         h('h1', { class: 'page-h', tabindex: -1 }, 'How Reelmap works'),
         h('p', { class: 'lede' }, 'Reelmap finds a country where a streaming service you already pay for has the show you want, then gives you the steps to watch it there with your VPN.'),
       ),
