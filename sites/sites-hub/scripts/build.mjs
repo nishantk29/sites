@@ -1,10 +1,10 @@
-// Builds public/index.html, 404, help and credits from data/sites.json: a masthead, then one full screen per site, in the order
-// of the file. Each site has a thing of its own on one floor (public/stage-3d.js draws it in 3D; public/art/ holds the same
+// Builds public/index.html, 404, help and credits from data/sites.json: a masthead, a first screen listing every site, then one
+// full screen per site, in the order of the file. Each site has a thing of its own on one floor (public/stage-3d.js draws it in 3D; public/art/ holds the same
 // things as still pictures for browsers that don't), its name, what it does, one fact read from its data and a link.
 import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { themeButton } from '../../../packages/foundation/theme.mjs';
-import { helpIcon } from '../../../packages/foundation/components.mjs';
+import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -61,10 +61,15 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
 // The hub has its own top and bottom (scripts/site-identity.json): the name set as a masthead, no bar, and a large sign-off.
 // The class names, the theme button and the help link are the shared ones, so the family's checks still read them.
 const top = ({ h1 = false, current = '' } = {}) => {
-  const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
-  return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}<span class="mast__tools">${themeButton('nk-')}<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}</a></span></div></header>`;
+  const brand = `<a class="nk-top__brand" href="/"><img class="nk-top__icon" src="/favicon-dark.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs</span></a>`;
+  const rows = [
+    `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
+    themeButton('nk-'),
+    `<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}<span>Help</span></a>`,
+  ];
+  return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
 };
-const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a></div></footer>` + EGG_SCRIPT;
+const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_SCRIPT;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
@@ -111,7 +116,11 @@ const section = (s, i) => {
   </div>
 </section>`;
 };
-const jumps = sites.map((s) => `<a class="jump jump--${s.host}" href="#${s.host}">${esc(s.name)}</a>`);
+// The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
+const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}"><img class="jump__art" src="/art/${s.host}.webp" width="1200" height="900" alt=""><span>${esc(s.name)}</span></a></li>`);
+// Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
+const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 
 fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
 <body class="home">
@@ -119,7 +128,10 @@ fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', descrip
 ${top({ h1: true })}
 <main id="main">
 <div class="intro">
-  <p class="intro__line">Small websites I built: ${jumps.slice(0, -1).join(', ')} and ${jumps.at(-1)}.</p>
+  <p class="intro__line">${COUNT} small websites I built.</p>
+  <ol class="index">
+${jumps.join('\n')}
+  </ol>
   <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
 <div class="walk" id="sites">
@@ -127,6 +139,10 @@ ${top({ h1: true })}
 <div class="walk__sites">
 ${sites.map(section).join('\n')}
 </div>
+<nav class="where" aria-label="Sites">
+<ol>${ticks.join('')}</ol>
+<p class="where__count">${sites.length} sites</p>
+</nav>
 </div>
 </main>
 ${FOOT}

@@ -46,3 +46,22 @@ export const UNITS = [
     { t: 80, x: 40, z: 3, w: 20, d: 7 }, { t: 86, x: 26, z: -18, w: 22, d: 7 }, { t: 93, x: -4, z: -30, w: 26, d: 8, alive: 0.97 },
     { t: 100, x: -23, z: -37.5, w: 20, d: 6, a: 30 } ] },
 ];
+
+// The strategy, chapter by chapter, in short lines for someone new to military history: what each commander wanted,
+// and why the move worked or failed. It explains the story above and adds nothing to it.
+export const STRATEGY = 'Attack with fire';
+export const LESSONS = [
+  { cao: 'Cross the river and end the war.', allies: 'Stop him on the water, where his northern troops are weak.', why: 'His men are tired, sick and not used to boats.' },
+  { cao: 'Sweep the allied fleet aside.', allies: 'Test him, and hold the river.', why: 'He comes off worse and pulls back to the far bank.' },
+  { cao: 'Keep the fleet safe while the army rests.', allies: 'Find a way to get close.', why: 'Packed bow to stern, his ships cannot get out of each other’s way.' },
+  { cao: 'Welcome an officer who says he is changing sides.', allies: 'Reach the fleet before anyone doubts him.', why: 'The trick wins the last stretch of water. The wind will do the rest.' },
+  { cao: 'Save the fleet.', allies: 'One fire, carried from ship to ship.', why: 'Wind behind, ships crowded ahead: the fire has nowhere to stop.' },
+  { cao: 'Save the army.', allies: 'Strike while there is panic.', why: 'The fire breaks the army. The attack makes sure it cannot re-form.' },
+  { cao: 'Get his men home.', allies: 'Keep him running.', why: 'Mud, hunger and sickness finish what the fire began.' },
+];
+
+// Two things changed, one at a time, to show what the plan depended on. A teaching aid, not history.
+export const WHAT_IF = {
+  wind: { ask: 'What if the wind turned?', cao: 'His fleet is never touched.', allies: 'The fire ships burn short of their target.', why: 'The usual winter wind, from the north-west, blows the fire back. The plan needed the south-east wind.' },
+  spread: { ask: 'What if the ships lay apart?', cao: 'Most of his ships slip away.', allies: 'The fire takes only what it touches.', why: 'With water between them, ships can move. The plan needed a crowded target.' },
+};

@@ -26,23 +26,23 @@ for (const page of ['index.html', '404.html', 'error.html']) {
   test(`${page}: the background colour is inlined in <head> before any stylesheet loads`, () => {
     const html = rd('public/' + page);
     const first = html.search(/<link[^>]+rel="stylesheet"/);
-    assert.match(html.slice(0, first), /<style>html\{background:#F4EFE6/);
+    assert.match(html.slice(0, first), /<style>html\{background:#EFECFF/);
   });
 }
-test('per-site variables are set on :root: paper ground, ink, one ink accent, display font', () => {
+test('per-site variables are set on :root: violet ground, ink, one ink accent, display font', () => {
   for (const file of ['public/styles.css']) {
     const root = rulesFor(rd(file), /^:root$/).map((r) => r.body).join(';');
-    assert.match(root, /--f-accent:#1B1A17/i, file);
-    assert.match(root, /--f-on-accent:#F4EFE6/i, file);
+    assert.match(root, /--f-accent:#17123A/i, file);
+    assert.match(root, /--f-on-accent:#EFECFF/i, file);
     assert.match(root, /--f-display-font:"Geist"/, file);
-    assert.match(root, /--f-bg:#F4EFE6/i, file);
-    assert.match(root, /--f-ink:#1B1A17/i, file);
+    assert.match(root, /--f-bg:#EFECFF/i, file);
+    assert.match(root, /--f-ink:#17123A/i, file);
   }
 });
 test('the page opens on its question under the kit top bar, which names Game Night', () => {
   const idx = rd('public/index.html');
-  assert.match(idx, /<main class="page" id="main">\s*<div class="top">\s*<h1>What are we playing\?<\/h1>/);
-  assert.match(idx, /<!-- gk-header \{"name":"Game Night","family":"sites"\} -->/);
+  assert.match(idx, /<main class="page" id="main">\s*<div class="top">\s*<img class="lead-art"[^>]*>\s*<h1>What are we playing\?<\/h1>/);
+  assert.match(idx, /<!-- gk-header \{"name":"Game Night","family":"sites","menu":true\} -->/);
 });
 test('hub spacing and type use family tokens (notes, tile text, the pick)', () => {
   const css = stripCss(rd('public/styles.css'));

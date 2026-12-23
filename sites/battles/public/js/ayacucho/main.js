@@ -1,5 +1,6 @@
 // Ayacucho's page: hands the shared player this battle's history, its art and its camera shots.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './huamanga.js';
 
@@ -16,4 +17,7 @@ const shots = [
 ];
 const whole = { x: 10, z: 0, dist: 270, yaw: -1.57, pitch: 0.62 };
 
-window.battle = mountPlayer({ battle, art, shots, whole, seed: 1824 });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole, seed: 1824 });
+window.battle = player;
+mountLessons({ player, battle, sides: ['patriots', 'royalists'], again: 30 });

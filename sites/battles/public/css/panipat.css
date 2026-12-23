@@ -1,10 +1,18 @@
-/* First Panipat: Aref Ruqaa, a pen-drawn face, for the battle's name and headings. The picture sits on a mount of
-   dark blue paper, and the name tags are small cream panels ruled in red or blue, like a scribe's captions. */
+/* First Panipat: Aref Ruqaa, a pen-drawn face, for the battle's name and headings. The reading section below the picture is
+   deep rose in the light theme and a deep plum in the dark one. */
 @font-face { font-family: "Aref Ruqaa"; src: url(/fonts/aref-ruqaa-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-:root { --battle-font: "Aref Ruqaa", serif; }
-.stage { background: #131830; }
-.tag { background: #f5ebd1; border-left: 0; border-bottom: 3px solid #b5342a; outline: 1px solid #35251a; }
-.tag--lodi { border-bottom-color: #2a4f8f; }
+:root:root { --battle-font: "Aref Ruqaa", serif; }
+:root:root { --deep: #0e1330; --gold: #ffd27c;
+  --bg: #7a2147; --surface: #681a3c; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #a65a6c; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #b5342a; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #12091a; --surface: #1d1026; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #3a2432; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #12091a; --surface: #1d1026; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #3a2432; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
+.battle h1, .chapter h2, .prose h2 { font-weight: 700; }
+.theatre .lesson dt { color: #ffb08a; }
+.theatre .lesson div:first-child dt { color: #9fc0ff; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
 .k--warm { background: #c8402a; } .k--cool { background: #2a4f8f; } .k--grey { background: #6f7680; } .k--fallen { background: #a89c8c; }
 /* This battle's numbers come with a few words each, so its table cells wrap instead of running out of the side panel. */
 .prose td { white-space: normal; }

@@ -14,3 +14,8 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 ## Exceptions
 
 None yet. Record any deliberate difference from the family look here.
+
+## The table look
+
+Number path wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an olive green: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

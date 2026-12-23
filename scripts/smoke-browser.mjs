@@ -34,8 +34,25 @@ function serve(root) {
   });
 }
 
+// Front-page controls that paint nothing: hiding them changes no pixel, so something is drawn over them. A shadow
+// spread across the screen once hid every start button on wide layouts, and hit testing does not see shadows.
+async function unpainted(page) {
+  const hidden = [];
+  for (const el of await page.$$('main button:visible, main a[href]:visible')) {
+    await el.scrollIntoViewIfNeeded();
+    const clip = await el.boundingBox();
+    if (!clip || clip.width < 10 || clip.height < 10) continue;
+    const shot = () => page.screenshot({ clip, animations: 'disabled' });
+    const before = await shot();
+    await el.evaluate((e) => { e.style.visibility = 'hidden'; });
+    if (before.equals(await shot())) hidden.push((await el.textContent()).trim().slice(0, 30));
+    await el.evaluate((e) => { e.style.visibility = ''; });
+  }
+  return hidden;
+}
+
 const problems = [];
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 for (const app of process.argv.slice(2)) {
   const pub = path.resolve(app, 'public');
   if (!fs.existsSync(path.join(pub, 'index.html'))) continue;
@@ -90,7 +107,8 @@ for (const app of process.argv.slice(2)) {
     if (d.caps.length) dz.push(`all-caps labels (use sentence case): ${d.caps.slice(0, 3).join(' | ')}`);
     if (d.emoji.length) dz.push(`emoji used as UI: ${d.emoji.slice(0, 3).join(' | ')}`);
     if (fam && label === 'light' && d.groundLum < 0.7) dz.push('the page ground is dark in the light scheme (the family is warm paper)');
-    if (fam && !d.outlined) dz.push('no button has the 2px ink outline');
+    // Games on the table look (their own colour, nothing boxed; docs/redesign-direction.md) have no outlines.
+    if (fam && !d.outlined && !fs.existsSync(path.join(pub, 'table.css'))) dz.push('no button has the 2px ink outline');
     if (fam && d.restShadow) dz.push('a surface has a shadow at rest (the offset shadow is for hover and press only)');
     if (d.gradient) dz.push(`${d.gradient} gradient(s) on content`);
     if (label === 'light' && d.tap) dz.push(`${d.tap} control(s) under 44px`);
@@ -114,6 +132,9 @@ for (const app of process.argv.slice(2)) {
       if (STRICT.has(app)) bad(f); else console.log(`::warning title=${app} (${label})::${f}`);
     }
     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${path.basename(app)}-${label}.png`), fullPage: false }).catch(() => {});
+    if (app.startsWith('games/')) {
+      for (const f of await unpainted(page)) bad(`at ${width}x${height} "${f}" is on the page but painted over`);
+    }
     await ctx.close();
   }
   srv.close();

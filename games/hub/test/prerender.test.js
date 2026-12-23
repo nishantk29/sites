@@ -34,7 +34,7 @@ test("with JavaScript off, Tonight's pick is there with its Play link (the one f
   assert.match(pick, /<a class="f-btn f-btn--primary" id="pick-play" href="https:\/\/[a-z]+\.hatethespurs\.com">Play<\/a>/);
 });
 test('the header and footer are kit blocks (filled by sync-kit), not written by this generator', () => {
-  assert.ok(html.includes('<!-- gk-header {"name":"Game Night","family":"sites"} -->'));
+  assert.ok(html.includes('<!-- gk-header {"name":"Game Night","family":"sites","menu":true} -->'));
   assert.ok(html.includes('<!-- gk-footer {} -->'));
   assert.doesNotMatch(html, /foot:start|foot-credits/);
 });

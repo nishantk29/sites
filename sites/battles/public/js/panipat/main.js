@@ -1,5 +1,6 @@
 // Panipat's page: hands the shared player this battle's history, its art and its camera shots.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './miniature.js';
 
@@ -35,4 +36,7 @@ const choose = () => (stage.clientWidth > stage.clientHeight * 1.5 ? wide : tall
 choose();
 new ResizeObserver(choose).observe(stage);
 
-window.battle = mountPlayer({ battle, art, shots, whole, seed: 1526 });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole, seed: 1526 });
+window.battle = player;
+mountLessons({ player, battle, sides: ['babur', 'ibrahim'], again: 42 });

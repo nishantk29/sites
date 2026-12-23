@@ -113,13 +113,12 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
   font:500 var(--f-fs-sm)/1.3 var(--f-ui-font);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media (hover:hover){.link:hover{color:var(--f-ink)}}
 
-.mini{display:inline-flex;align-items:center;gap:var(--f-s1);min-height:44px;padding:0 var(--f-s3);border-radius:var(--f-r-inset);
-  border:2px solid var(--f-ink);background:transparent;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);font-variant-numeric:tabular-nums}
+.mini{display:inline-flex;align-items:center;gap:var(--f-s1);min-height:44px;padding:0 var(--f-s3);border-radius:var(--f-r-inset);border:0;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);font-variant-numeric:tabular-nums}
 .mini[aria-pressed="true"],.mini.spent{border-style:dashed;border-color:var(--f-muted);color:var(--f-muted)}
 
 /* ================================================================== inputs */
 .code-input{display:block;width:100%;min-height:48px;padding:10px 14px;
-  border-radius:var(--f-r-inset);border:2px solid var(--f-ink);background:var(--f-wash);color:var(--f-ink);
+  border-radius:var(--f-r-inset);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);background:var(--f-wash);color:var(--f-ink);
   font:400 max(16px, var(--f-fs-md))/1.35 var(--f-ui-font)}
 ::placeholder{color:var(--f-muted);opacity:1}
 .code-input:focus{border-color:var(--f-accent)}
@@ -280,7 +279,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .two-fail{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:var(--f-r-round);background:var(--mafia);color:var(--f-on-accent);font-weight:800;font-size:.8rem}
 .seals-legend{display:flex;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap;margin-top:var(--f-s4);color:var(--f-muted);font-size:var(--f-fs-sm)}
 .rejects{display:inline-flex;align-items:center;gap:6px}
-.rejects i{width:14px;height:14px;border-radius:var(--f-r-round);border:2px solid var(--f-ink)}
+.rejects i{width:14px;height:14px;border-radius:var(--f-r-round);border:0}
 .rejects i.on{background:var(--mafia);border-color:var(--mafia)}
 .rejects i.last{border-style:dashed;border-color:var(--mafia)}
 
@@ -293,7 +292,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .round-felt p{position:relative;font-family:var(--f-ui-font);font-style:italic;color:var(--felt-muted);font-size:var(--f-fs-sm);line-height:1.35}
 .round-felt p b{font-family:var(--f-ui-font);font-style:normal;color:var(--f-ink)}
 .servant{position:absolute;width:min(23%,104px);transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;padding:0;border:0;background:none;color:var(--f-ink);text-align:center}
-.servant-disc{position:relative;display:grid;place-items:center;width:min(62px,15vw);aspect-ratio:1;border-radius:var(--f-r-round);background:var(--f-wash);border:2px solid var(--f-ink);
+.servant-disc{position:relative;display:grid;place-items:center;width:min(62px,15vw);aspect-ratio:1;border-radius:var(--f-r-round);background:var(--f-wash);border:0;
   font-family:var(--f-display-font);font-weight:800;font-size:clamp(1.2rem,5vw,1.6rem);transition:transform var(--f-release)}
 .servant-name{max-width:100%;font-weight:700;font-size:var(--f-fs-xs);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .servant.is-me .servant-name{color:var(--f-ink)}
@@ -305,7 +304,7 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .servant.can-pick:focus-visible .servant-disc{outline:3px solid var(--f-ink);outline-offset:2px}
 .servant-crown{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:26px;height:26px;color:var(--f-ink);filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
 .servant-crown .ico{width:100%;height:100%}
-.servant-mark{position:absolute;bottom:-6px;right:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:var(--f-r-round);background:var(--f-bg);border:2px solid var(--f-ink)}
+.servant-mark{position:absolute;bottom:-6px;right:-6px;display:grid;place-items:center;width:24px;height:24px;border-radius:var(--f-r-round);border:0}
 .servant-mark .ui-ico,.servant-mark .ico{width:14px;height:14px;vertical-align:0}
 .servant-mark.is-evil{border:3px double var(--mafia);color:var(--mafia)}
 .servant-mark.is-merlin{border-color:var(--town);color:var(--town)}
@@ -317,8 +316,8 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
 .stage{display:grid;gap:var(--f-s4)}
 .stage .say{max-width:36ch}
 .choice-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
-.choice{display:grid;justify-items:center;gap:var(--f-s2);padding:var(--f-s5) var(--f-s3);border-radius:var(--f-r-inset);border:2px solid var(--f-ink);
-  background:var(--f-surface);color:var(--f-ink);font-family:var(--f-display-font);font-weight:800;font-size:var(--f-fs-xl);line-height:1}
+.choice{display:grid;justify-items:center;gap:var(--f-s2);padding:var(--f-s5) var(--f-s3);border-radius:var(--f-r-inset);border:2px solid transparent;
+  background:var(--f-surface);color:var(--f-ink);font-family:var(--f-display-font);font-weight:800;font-size:var(--f-fs-xl);line-height:1;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .choice .ico{width:56px;height:56px}
 .choice.yes{border-color:var(--town);color:var(--town)}
 .choice.no{border-color:var(--mafia);border-style:double;border-width:4px;color:var(--mafia)}
@@ -407,8 +406,8 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
   .layout > .col-main{grid-area:main;max-width:none;padding-bottom:var(--f-s7)}
   .layout > .col-log{grid-area:log} .layout > .col-side{grid-area:side}
   /* the two side rails are kit boxes (3px ink edge, hard shadow) of one fixed height, so log and chat line up with each other */
-  .col-log,.col-side{box-sizing:border-box;position:sticky;top:calc(var(--f-header-h) + var(--f-s5));height:calc(100dvh - var(--f-header-h) - var(--f-s5) * 2 - var(--f-shadow-x));overflow:auto;padding:var(--f-s4);
-    background:var(--f-surface);border:var(--f-border) solid var(--f-ink);box-shadow:none;border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
+  .col-log,.col-side{box-sizing:border-box;position:sticky;top:calc(var(--f-header-h) + var(--f-s5));height:calc(100dvh - var(--f-header-h) - var(--f-s5) * 2 - var(--f-shadow-x));overflow:auto;padding:var(--f-s4) 0;
+    background:var(--f-surface);border:0;box-shadow:none;border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
   .tabbar{display:none!important}
   .side-seg{margin-bottom:var(--f-s4)}}
 @media (min-width:1500px){.layout.is-screen{grid-template-columns:minmax(300px,1fr) minmax(0,56rem) minmax(320px,1fr)}}
@@ -452,13 +451,13 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 .link.tiny{min-height:44px;font-size:var(--f-fs-xs)}
 .chat-form{display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));padding:var(--f-s2) 0;background:var(--f-bg)}
 @media (min-width:1100px){.chat-form{bottom:0;background:var(--f-surface)}}
-.chat-form input{flex:1 1 10rem;min-width:0;min-height:48px;padding:10px 14px;border-radius:var(--f-r-inset);border:2px solid var(--f-ink);background:var(--f-wash);color:var(--f-ink);font:400 max(16px,var(--f-fs-md))/1.3 var(--f-ui-font)}
+.chat-form input{flex:1 1 10rem;min-width:0;min-height:48px;padding:10px 14px;border-radius:var(--f-r-inset);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);background:var(--f-wash);color:var(--f-ink);font:400 max(16px,var(--f-fs-md))/1.3 var(--f-ui-font)}
 
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--f-s2)}
 .dice-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
 .dice-row b{min-width:1.5em;text-align:center;font-size:var(--f-fs-lg)}
 .priv-out{font-weight:800;color:var(--f-ink)}
-.timer-big{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s3);padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-wash);border:2px solid var(--f-ink)}
+.timer-big{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s3);padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-wash);border:0}
 .timer-big span{flex:1 1 10ch;font-weight:700}
 .timer-big b{font-family:var(--f-display-font);font-size:var(--f-fs-2xl);line-height:1;font-variant-numeric:tabular-nums}
 .timer-big.is-out{border-color:var(--mafia)} .timer-big.is-out b{color:var(--mafia)}
@@ -483,7 +482,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 .piece{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2);padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-inset);background:var(--f-surface);border:1px solid var(--f-muted)}
 .piece > span:first-child{font-weight:700}
 .toggle.radio input{border-radius:var(--f-r-round)}
-.toggle select{margin-left:auto;min-height:44px;padding:0 12px;border-radius:var(--f-r-inset);border:2px solid var(--f-ink);background:var(--f-wash);color:var(--f-ink);font-weight:700}
+.toggle select{margin-left:auto;min-height:44px;padding:0 12px;border-radius:var(--f-r-inset);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);background:var(--f-wash);color:var(--f-ink);font-weight:700}
 .toggle:has(select){align-items:center}
 .add-seat{display:flex;gap:var(--f-s2);align-items:flex-end}
 .screen-lobby{text-align:center;display:grid;gap:var(--f-s4);justify-items:center;padding-top:var(--f-s7)}
@@ -532,3 +531,21 @@ html,body{overflow-x:clip}
    (playtest feedback, 2026-10-28). The card stays hidden; only its size changes. */
 .reveal-stage .rcard{width:min(100%, 360px, calc((100svh - var(--reveal-reserve, 17rem)) * 63 / 88))}
 @media (max-height:700px){.reveal-stage{gap:var(--f-s2)}.reveal-stage .phase-title{font-size:var(--f-fs-xl)}.reveal-stage>.say{display:none}}
+
+/* The table look: Quest Night wears a royal blue at the top and the foot (table.css). */
+body.f-std{--f-band:#17317E}
+
+/* The front page leads with the game's own picture on the band, with nothing boxed round it. */
+.f-std .home .home-hero .f-hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center}
+.f-std .home .home-hero .f-hero::before{content:"";display:block;width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;margin:0 auto;background:url(/art/table.webp) center / contain no-repeat}
+.f-std .home .home-actions,.f-std .home .home-paths .f-box,.f-std .home-links > *{background:none;border:0;box-shadow:none;padding-inline:0}
+.f-std .home .home-hero .home-brand{display:none}
+.f-std .home .home-hero .f-hero *:not(.hq-list *){color:#F1F9F5}
+.f-std main.home{padding-top:0}
+.f-std .home .home-hero .hq-list,.f-std .home .home-hero .hq-list *{color:#F1F9F5;border-color:#F1F9F5}
+/* the band's colour spreads sideways, so the ways in go under the hero: beside it they were painted over */
+.f-std main.f-wrap.home{grid-template-columns:minmax(0,1fr);justify-items:center}
+.f-std .home .f-pane--lead{position:static;width:100%}
+.f-std .home .f-pane--lead .f-hero{min-height:0}
+.f-std .home .home-paths{width:min(100%,32rem)}
+@media (min-width:40rem){.f-std .home .home-hero .f-hero::before{max-width:min(24rem,60vh)}}

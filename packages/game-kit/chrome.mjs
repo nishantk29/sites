@@ -4,7 +4,7 @@
 // The pattern is the sites' chrome (packages/nk-design-system/chrome/chrome.mjs): brand on the left, the family link on the
 // right, credits and the maker in the footer, so games and sites read as one family.
 
-import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, searchField, notFoundMain } from '../foundation/components.mjs';
+import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, allIcon, menu as navMenu, searchField, notFoundMain } from '../foundation/components.mjs';
 import { themeButton, THEME_HEAD } from '../foundation/theme.mjs';
 
 export { GAMES_URL, SITES_URL, THEME_HEAD };
@@ -19,22 +19,29 @@ export const HELP_ICON = helpIcon('f-help-link__icon');
 // family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
 // 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
-export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true }) {
+// menu: the one-row bar, with the family link, light/dark and help behind one button (games move to it one at a time).
+export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true, menu = true }) {
   const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
+  const famIcon = menu ? allIcon('f-family-link__icon') : GN_ICON;
+  const famLink = family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${famIcon}<span class="f-family-link__label">${fam.label}</span></a>` : '';
+  const help = `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}${menu ? '<span>How to play</span>' : ''}</a>`;
+  const rest = menu
+    ? navMenu({ p: 'f-', items: [`<a class="f-nav__home" href="/">${homeIcon('f-nav__icon')}<span>Home</span></a>`, famLink, themeButton('f-'), help] })
+    : famLink + themeButton('f-') + help;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkLogo)}"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"></picture><span class="f-header-title">${esc(name)}</span></a>`
-    + (family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${GN_ICON}<span class="f-family-link__label">${fam.label}</span></a>` : '')
-    + themeButton('f-')
-    + `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}</a>`
+    + rest
     + `</div></header>`;
 }
 
 // Credits on the left (the game's own /credits page, built from docs/credits.json), the maker on the right, in one
 // compact row. note: an optional one-line attribution (plain text, 15px) under the row; longer notes go on /credits.
-export function footer({ note = '' } = {}) {
+// sites: adds a quiet "All sites" link beside Credits.
+export function footer({ note = '', sites = false } = {}) {
   return `<footer class="f-footer f-footer--game"><link rel="stylesheet" href="/signature.css"><div class="f-footer__in">`
     + `<a class="f-footer-credits" href="/credits">Credits</a>`
     + `<a class="f-footer-made" href="${SITES_URL}">Made by hatethespurs</a>`
+    + (sites ? `<a class="f-footer-credits f-footer-sites" href="${SITES_URL}">All sites</a>` : '')
     + (note ? `<p class="f-footer-note">${esc(note)}</p>` : '')
     + `</div></footer>`;
 }
@@ -69,13 +76,14 @@ export const KIT_FONTS = [
   { name: 'Instrument Serif (typeface)', licence: 'SIL Open Font License 1.1', url: 'https://github.com/Instrument/instrument-serif' },
 ];
 
-export function creditsPage({ name, entry, logo, themeAuto = '' }) {
+// table: the game wears the table look (public/table.css), so its credits page wears it too, with the one menu and the short footer.
+export function creditsPage({ name, entry, logo, themeAuto = '', table = false }) {
   const link = (n, href) => (href ? `<a href="${esc(href)}">${esc(n)}</a>` : esc(n));
   const inspired = (entry?.inspiredBy || []).map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
   const used = [...(entry?.reusedCode || [])];
   for (const f of KIT_FONTS) if (!used.some((u) => u.name.split(' ')[0] === f.name.split(' ')[0])) used.push(f);
   const reused = used.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
-  const hj = JSON.stringify({ name, ...(logo ? { logo } : {}) });
+  const hj = JSON.stringify({ name, ...(logo ? { logo } : {}), ...(table ? { menu: true } : {}) });
   return `<!doctype html>
 <html lang="en"${themeAuto ? ` data-theme-auto="${themeAuto}"` : ''}>
 <head>
@@ -88,7 +96,7 @@ export function creditsPage({ name, entry, logo, themeAuto = '' }) {
 <link rel="icon" href="${esc(logo || '/icons/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${esc((logo || '/icons/favicon.svg').replace(/\.svg$/, '-dark.svg'))}" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css">${table ? '\n<link rel="stylesheet" href="/table.css">' : ''}
 </head>
 <body class="f-std">
 <!-- generated by packages/game-kit/chrome.mjs from docs/credits.json: run npm run sync-kit, do not edit -->
@@ -99,7 +107,7 @@ ${fill(`<!-- gk-header ${hj} --><!-- /gk-header -->`)}
   ${inspired ? `<section class="f-textpage__section"><h2>Inspired by</h2><ul>${inspired}</ul></section>` : ''}
   <section class="f-textpage__section"><h2>Code and fonts used</h2><ul>${reused}</ul></section>
 </main>
-${fill('<!-- gk-footer {} --><!-- /gk-footer -->')}
+${fill(`<!-- gk-footer ${table ? '{"sites":true}' : '{}'} --><!-- /gk-footer -->`)}
 </body>
 </html>
 `;

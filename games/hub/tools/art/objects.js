@@ -1,0 +1,242 @@
+// One glossy object per game, built from rounded solids, painted in the game's own colour (games.js) with white and ink.
+// draw.js photographs them. A new game gets an entry here; until it has a picture its tile shows the flat mark.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const HALF = Math.PI / 2;
+const WHITE = '#f6f5f2', INK = '#1d1b26', RED = '#d3202f', GOLD = '#e8b23c', STEEL = '#c9ced8';
+
+const gloss = new Map();
+export function mat(color, o = {}) {
+  const key = color + JSON.stringify(o);
+  if (!gloss.has(key)) gloss.set(key, new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2, ...o }));
+  return gloss.get(key);
+}
+const group = (...kids) => { const g = new THREE.Group(); g.add(...kids); return g; };
+function at(obj, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { obj.position.set(x, y, z); obj.rotation.set(rx, ry, rz); return obj; }
+const mesh = (geo, c) => new THREE.Mesh(geo, typeof c === 'string' ? mat(c) : c);
+const box = (w, h, d, c, r = 0.08) => mesh(new RoundedBoxGeometry(w, h, d, 8, Math.min(r, w / 2, h / 2, d / 2)), c);
+const ball = (r, c) => mesh(new THREE.SphereGeometry(r, 64, 48), c);
+const turned = (pts, c) => mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 96), c);
+const cyl = (r, h, c, e = 0.05) => turned([[0, -h / 2], [r - e, -h / 2], [r - e * 0.3, -h / 2 + e * 0.3], [r, -h / 2 + e], [r, h / 2 - e], [r - e * 0.3, h / 2 - e * 0.3], [r - e, h / 2], [0, h / 2]], c);
+function solid(shape, depth, c, bevel = 0.1) {
+  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: bevel, bevelOffset: -bevel, bevelThickness: bevel, bevelSegments: 8, curveSegments: 48 });
+  geo.translate(0, 0, -depth / 2);
+  return mesh(geo, c);
+}
+
+// A pillow shape from a flat outline: smooth all over, where an extruded bevel creases and knots at a heart's two points.
+function puffy(shape, depth, c) {
+  const outline = shape.getSpacedPoints(240).slice(0, -1);
+  const n = outline.length, rings = 48, pos = [], index = [];
+  for (let r = 0; r <= rings; r++) {
+    const t = (r / rings - 0.5) * Math.PI;
+    const s = Math.cos(t) ** 0.55, z = (depth / 2) * Math.sin(t);
+    for (const p of outline) pos.push(p.x * s, p.y * s, z);
+  }
+  for (let r = 0; r < rings; r++) for (let i = 0; i < n; i++) {
+    const a = r * n + i, b = r * n + ((i + 1) % n);
+    index.push(a, b, b + n, a, b + n, a + n);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(index);
+  geo.computeVertexNormals();
+  return mesh(geo, c);
+}
+
+// A spade is a heart turned over on a flared stem: two smooth pieces.
+function spade3d(c, s = 1) {
+  const head = puffy(heartShape(s), 0.85 * s, c);
+  head.rotation.z = Math.PI;
+  const stem = turned([[0, 0], [0.5, 0], [0.52, 0.04], [0.47, 0.09], [0.3, 0.2], [0.18, 0.4], [0.12, 0.7], [0.1, 1], [0, 1]], c);
+  stem.scale.set(s, s, 0.7 * s);
+  stem.position.y = -1.45 * s;
+  head.position.y = 0.15 * s;
+  return group(head, stem);
+}
+
+const pawn = (c) => {
+  const body = turned([[0, 0], [0.55, 0], [0.6, 0.08], [0.54, 0.2], [0.36, 0.55], [0.22, 0.95], [0.2, 1.15], [0.36, 1.22], [0.34, 1.3], [0.2, 1.34], [0.2, 1.45], [0, 1.45]], c);
+  const head = ball(0.37, c);
+  head.position.y = 1.65;
+  return group(body, head);
+};
+
+function heartShape(s = 1) {
+  const p = new THREE.Shape();
+  p.moveTo(0, -1.15 * s);
+  p.bezierCurveTo(-0.5 * s, -0.75 * s, -1.35 * s, -0.2 * s, -1.3 * s, 0.45 * s);
+  p.bezierCurveTo(-1.25 * s, 1.15 * s, -0.3 * s, 1.25 * s, 0, 0.6 * s);
+  p.bezierCurveTo(0.3 * s, 1.25 * s, 1.25 * s, 1.15 * s, 1.3 * s, 0.45 * s);
+  p.bezierCurveTo(1.35 * s, -0.2 * s, 0.5 * s, -0.75 * s, 0, -1.15 * s);
+  return p;
+}
+function spadeShape() {
+  const p = new THREE.Shape();
+  p.moveTo(0, 1.3);
+  p.bezierCurveTo(0.5, 0.75, 1.3, 0.3, 1.27, -0.3);
+  p.bezierCurveTo(1.24, -0.95, 0.4, -1.0, 0.1, -0.55);
+  p.bezierCurveTo(0.15, -0.95, 0.25, -1.15, 0.5, -1.35);
+  p.lineTo(-0.5, -1.35);
+  p.bezierCurveTo(-0.25, -1.15, -0.15, -0.95, -0.1, -0.55);
+  p.bezierCurveTo(-0.4, -1.0, -1.24, -0.95, -1.27, -0.3);
+  p.bezierCurveTo(-1.3, 0.3, -0.5, 0.75, 0, 1.3);
+  return p;
+}
+
+// Flat pictures for card faces and block faces.
+function paint(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+  return t;
+}
+function suit(x, ctx, cx, cy, s) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s / 2.5, -s / 2.5); ctx.beginPath();
+  if (x === 'd') { ctx.moveTo(0, 1.35); ctx.lineTo(1, 0); ctx.lineTo(0, -1.35); ctx.lineTo(-1, 0); ctx.closePath(); } else {
+    const curves = (x === 'h' ? heartShape() : spadeShape()).getPoints(24);
+    curves.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+  }
+  ctx.fill(); ctx.restore();
+}
+const face = (texture) => new THREE.MeshPhysicalMaterial({ map: texture, roughness: 0.35, clearcoat: 0.4 });
+// A playing card: a thin rounded slab with the picture on its front.
+function card(rank, s, { ground = WHITE, ink } = {}) {
+  const colour = ink || (s === 'h' || s === 'd' ? RED : INK);
+  const tex = paint(500, 700, (ctx) => {
+    ctx.fillStyle = ground; ctx.fillRect(0, 0, 500, 700); ctx.fillStyle = colour;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 130px system-ui, Arial';
+    ctx.fillText(rank, 92, 96); suit(s, ctx, 92, 210, 80);
+    suit(s, ctx, 280, 420, 260);
+  });
+  const shape = new THREE.Shape(), w = 1.6, h = 2.24, r = 0.14, x = -w / 2, y = -h / 2;
+  shape.moveTo(x + r, y); shape.lineTo(x + w - r, y); shape.absarc(x + w - r, y + r, r, -HALF, 0); shape.lineTo(x + w, y + h - r);
+  shape.absarc(x + w - r, y + h - r, r, 0, HALF); shape.lineTo(x + r, y + h); shape.absarc(x + r, y + h - r, r, HALF, Math.PI); shape.lineTo(x, y + r); shape.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  const front = new THREE.ShapeGeometry(shape, 24), uv = front.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - x) / w, (uv.getY(i) - y) / h);
+  return group(solid(shape, 0.03, ground, 0.015), at(mesh(front, face(tex)), 0, 0, 0.032));
+}
+// Cards held as a fan, turned about a point below them.
+const fan = (cards, spread = 0.26) => group(...cards.map((c, i) => {
+  const a = (i - (cards.length - 1) / 2) * spread;
+  return at(c, -Math.sin(a) * -2.4, Math.cos(a) * 2.4 - 2.4, i * 0.09, 0, 0, -a);
+}));
+// A cube with a character on the front.
+function block(text, c, ink = WHITE, size = 1) {
+  const tex = paint(256, 256, (ctx) => { ctx.fillStyle = c; ctx.fillRect(0, 0, 256, 256); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 170px system-ui, Arial'; ctx.fillText(text, 128, 140); });
+  return group(box(size, size, size, c, size * 0.14), at(mesh(new THREE.PlaneGeometry(size * 0.7, size * 0.7), face(tex)), 0, 0, size / 2 + 0.003));
+}
+function die(c, dots, pips = WHITE) {
+  const g = group(box(1.3, 1.3, 1.3, c, 0.26));
+  const spots = { 1: [[0, 0]], 2: [[-1, 1], [1, -1]], 3: [[-1, 1], [0, 0], [1, -1]], 4: [[-1, 1], [1, 1], [-1, -1], [1, -1]], 5: [[-1, 1], [1, 1], [0, 0], [-1, -1], [1, -1]], 6: [[-1, 1], [1, 1], [-1, 0], [1, 0], [-1, -1], [1, -1]] };
+  const sides = [(x, y) => [x, y, 0.62], (x, y) => [x, 0.62, -y], (x, y) => [0.62, y, -x]];
+  const turn = [[HALF, 0, 0], [0, 0, 0], [0, 0, HALF]];
+  dots.forEach((n, i) => spots[n].forEach(([x, y]) => { const d = cyl(0.12, 0.08, pips, 0.02); d.position.set(...sides[i](x * 0.32, y * 0.32)); d.rotation.set(...turn[i]); g.add(d); }));
+  return g;
+}
+const coin = (c = GOLD) => group(cyl(0.8, 0.22, c, 0.06), at(mesh(new THREE.TorusGeometry(0.55, 0.045, 16, 96), c), 0, 0.115, 0, HALF));
+const house = (c, roof) => {
+  const p = new THREE.Shape(); p.moveTo(-0.75, 0); p.lineTo(0.75, 0); p.lineTo(0.75, 0.9); p.lineTo(0, 1.6); p.lineTo(-0.75, 0.9); p.closePath();
+  const r = new THREE.Shape(); r.moveTo(-0.98, 0.82); r.lineTo(0, 1.74); r.lineTo(0.98, 0.82); r.lineTo(0.84, 0.68); r.lineTo(0, 1.46); r.lineTo(-0.84, 0.68); r.closePath();
+  return group(solid(p, 1.1, c, 0.06), solid(r, 1.34, roof, 0.05), at(box(0.34, 0.52, 0.06, INK, 0.03), 0, 0.27, 0.57));
+};
+
+// id: (colour) => { g, view }
+export const OBJECTS = {
+  mafia(c) {
+    const blade = new THREE.Shape(); blade.moveTo(0, 2.6); blade.quadraticCurveTo(0.34, 1.9, 0.3, 0); blade.lineTo(-0.3, 0); blade.quadraticCurveTo(-0.34, 1.9, 0, 2.6);
+    const g = group(solid(blade, 0.1, mat(STEEL, { metalness: 0.85, roughness: 0.22 }), 0.06), at(box(1.35, 0.24, 0.36, GOLD, 0.12), 0, -0.05), at(cyl(0.19, 0.95, c, 0.08), 0, -0.64), at(ball(0.25, GOLD), 0, -1.24));
+    return { g: group(at(g, 0, 0, 0, 0, -0.3, -0.62)), view: [0.1, 0.25, 1.7] };
+  },
+  imposter(c) { return { g: group(at(pawn(WHITE), -1.25, 0, -0.2), at(pawn(c), 0, 0, 0.7), at(pawn(WHITE), 1.25, 0, -0.2)), view: [0.15, 0.5, 1.6] }; },
+  odd(c) { return { g: fan([card('A', 's'), card('A', 's'), card('?', 'd', { ground: c, ink: WHITE })], 0.36), view: [0.15, 0.2, 1.7] }; },
+  clue(c) {
+    const dome = mesh(new THREE.SphereGeometry(0.98, 96, 48, 0, Math.PI * 2, 0, Math.PI / 2), c);
+    dome.scale.y = 0.87;
+    return { g: group(at(cyl(1.6, 0.5, INK, 0.16), 0, 0), at(cyl(1.15, 0.22, WHITE, 0.08), 0, 0.34), at(dome, 0, 0.42)), view: [0.35, 0.6, 1.5] };
+  },
+  bluff(c) { return { g: group(at(die(c, [5, 1, 3]), -0.7, 0, 0.2, 0, 0.35), at(die(WHITE, [3, 6, 2], INK), 0.85, 0.02, -0.35, 0, -0.45)), view: [0.3, 0.75, 1.4] }; },
+  lastletter(c) { return { g: group(at(block('A', WHITE, INK, 1.2), -0.75, 0, 0.1, 0, 0.3), at(block('Z', c, WHITE, 1.2), 0.65, 0, 0, 0, -0.2), at(block('E', INK, WHITE, 1.2), -0.05, 1.21, 0, 0, 0.12)), view: [0.3, 0.35, 1.7] }; },
+  'gin-rummy'(c) { return { g: group(fan([card('5', 'h'), card('6', 'h'), card('7', 'h')], 0.3), at(card('K', 'd', { ground: c, ink: WHITE }), 1.75, -0.1, -0.5, 0, -0.2, -0.45)), view: [0.1, 0.25, 1.7] }; },
+  hearts(c) { return { g: group(at(card('Q', 's'), -0.95, 0.05, -0.55, 0, 0.15, 0.22), at(puffy(heartShape(), 0.82, c), 0.35, -0.25, 0.45, 0, -0.25, -0.1)), view: [0.2, 0.25, 1.7] }; },
+  spades(c) { return { g: group(at(card('K', 'h'), 0.95, 0.05, -0.55, 0, -0.15, -0.22), at(spade3d(c), -0.35, -0.15, 0.45, 0, 0.25, 0.1)), view: [-0.15, 0.25, 1.7] }; },
+  cribbage(c) {
+    const g = group(box(3.8, 0.4, 1.6, c, 0.18));
+    for (let i = 0; i < 12; i++) for (const z of [-0.45, 0, 0.45]) g.add(at(cyl(0.065, 0.02, INK, 0.005), -1.55 + i * 0.282, 0.205, z));
+    for (const [x, z, p] of [[-0.14, -0.45, WHITE], [0.7, 0, RED], [1.27, 0.45, INK]]) g.add(at(cyl(0.09, 0.55, p, 0.04), x, 0.45, z), at(ball(0.15, p), x, 0.78, z));
+    return { g, view: [0.55, 0.85, 1.3] };
+  },
+  eightswild(c) { return { g: fan([card('8', 'h'), card('8', 'd', { ground: c, ink: WHITE }), card('8', 's')], 0.42), view: [-0.15, 0.2, 1.7] }; },
+  propertydeal(c) { return { g: group(at(house(WHITE, c), -0.75, 0, 0.2, 0, 0.3), at(house(c, INK), 0.95, 0, -0.45, 0, -0.15), at(coin(), 0.55, 0.12, 1.0)), view: [0.3, 0.55, 1.55] }; },
+  fourgroups(c) { return { g: group(at(box(1.1, 1.1, 0.6, c, 0.16), -0.6, 0.6), at(box(1.1, 1.1, 0.6, GOLD, 0.16), 0.6, 0.6), at(box(1.1, 1.1, 0.6, '#3aa6a0', 0.16), -0.6, -0.6), at(box(1.1, 1.1, 0.6, WHITE, 0.16), 0.6, -0.6)), view: [0.45, 0.35, 1.6] }; },
+  whodunit(c) {
+    const glass = mat('#bfe3ff', { transparent: true, opacity: 0.45, roughness: 0.05 });
+    const g = group(mesh(new THREE.TorusGeometry(1.05, 0.17, 32, 128), c), at(cyl(1.02, 0.08, glass, 0.03), 0, 0, 0, HALF), at(cyl(0.14, 0.35, STEEL, 0.04), 0, -1.32), at(cyl(0.23, 1.15, INK, 0.1), 0, -2.02));
+    return { g: group(at(g, 0, 0, 0, 0, -0.35, 0.7)), view: [0.1, 0.2, 1.7] };
+  },
+  numberpath(c) { return { g: group(at(block('1', WHITE, INK), -1.05, 0, 0.75), at(block('2', c, WHITE), 0, 0, 0.75), at(block('3', WHITE, INK), 0, 1.01, 0.75), at(block('4', c, WHITE), 1.05, 1.01, 0.75)), view: [0.35, 0.45, 1.6] }; },
+  wordladder(c) {
+    const g = group(at(box(0.28, 3.4, 0.28, c, 0.13), -0.8, 0), at(box(0.28, 3.4, 0.28, c, 0.13), 0.8, 0));
+    for (let i = 0; i < 4; i++) g.add(at(cyl(0.11, 1.5, WHITE, 0.03), 0, -1.2 + i * 0.8, 0, 0, 0, HALF));
+    return { g: group(at(g, 0, 0, 0, -0.18, 0.45, -0.08)), view: [0.1, 0.25, 1.7] };
+  },
+  breaker(c) {
+    const g = group(box(3.7, 0.36, 1.4, INK, 0.16));
+    [c, RED, '#3aa6a0', WHITE].forEach((p, i) => g.add(at(ball(0.36, p), -1.26 + i * 0.84, 0.44, 0)));
+    return { g, view: [0.4, 0.75, 1.4] };
+  },
+  brass() {
+    const g = group();
+    for (let i = 0; i < 5; i++) g.add(at(coin('#b98a42'), -0.55 + Math.sin(i * 2.1) * 0.05, i * 0.23, Math.cos(i * 1.7) * 0.05));
+    for (let i = 0; i < 3; i++) g.add(at(coin(STEEL), 0.95 + Math.cos(i * 2) * 0.05, i * 0.23, 0.45));
+    g.add(at(coin(GOLD), 0.35, 0.55, 1.15, HALF - 0.25, 0, 0));
+    return { g, view: [0.3, 0.7, 1.45] };
+  },
+  // The council's seal: a stack of gold coins with a gavel lying across them.
+  gilded(c) {
+    const stack = group(...[0, 1, 2, 3].map((i) => at(coin(c), -0.3 + (i % 2) * 0.06, i * 0.23, 0)));
+    const gavel = group(at(cyl(0.34, 1.2, INK, 0.1), 0, 0, 0, 0, 0, HALF), at(cyl(0.11, 1.8, WHITE, 0.05), 0, -0.9));
+    return { g: group(at(stack, -0.4, -0.6, 0.2), at(gavel, 0.7, 0.75, 0, 0, -0.3, -0.7)), view: [0.3, 0.5, 1.6] };
+  },
+  quest(c) {
+    const shield = new THREE.Shape();
+    shield.moveTo(-1.15, 1.1); shield.lineTo(1.15, 1.1); shield.bezierCurveTo(1.15, -0.2, 0.75, -0.9, 0, -1.4); shield.bezierCurveTo(-0.75, -0.9, -1.15, -0.2, -1.15, 1.1);
+    return { g: group(at(solid(shield, 0.28, c, 0.2), 0, 0), at(ball(0.34, WHITE), 0, 0.15, 0.3)), view: [0.3, 0.25, 1.7] };
+  },
+  // Hidden games: their front pictures only.
+  truths(c) { return { g: group(at(block('1', WHITE, INK, 1.1), -1.3, 0, 0, 0, 0.35), at(block('2', WHITE, INK, 1.1), 0, 0, 0.35, 0, -0.1), at(block('?', c, WHITE, 1.1), 1.3, 0, 0, 0, -0.35)), view: [0.25, 0.45, 1.7] }; },
+  table(c) { return { g: group(at(block('?', c, WHITE, 1.5), -0.85, 0, 0.1, 0, 0.35), at(block('!', WHITE, INK, 1.2), 0.85, -0.15, 0.2, 0, -0.3), at(block('?', INK, WHITE, 0.8), 0.2, 1.05, -0.3, 0, 0.2, 0.2)), view: [0.25, 0.4, 1.7] }; },
+  waystone(c) {
+    const stone = (r, y, x, p) => { const m = ball(r, p); m.scale.set(1.45, 0.62, 1.2); m.position.set(x, y, 0); return m; };
+    return { g: group(stone(0.95, -0.9, 0, c), stone(0.7, 0.05, 0.12, WHITE), stone(0.5, 0.75, -0.05, c), stone(0.3, 1.22, 0.06, GOLD)), view: [0.2, 0.3, 1.7] };
+  },
+  // Hearts' own front picture (games/hearts/tools/art.mjs): a fanned hand with the Queen of Spades, and one big heart.
+  heartsTable(c) {
+    const hand = fan([card('10', 'h'), card('J', 'h'), card('Q', 's'), card('K', 'h'), card('A', 'h')], 0.24);
+    const g = group(at(hand, 0, 0.3, -0.4), at(puffy(heartShape(), 0.9, c), 1.25, -0.95, 0.9, 0, -0.3, -0.12), at(puffy(heartShape(0.42), 0.4, c), -1.7, -1.35, 0.75, 0, 0.3, 0.2));
+    return { g, view: [0.05, 0.3, 1.7] };
+  },
+  spadesTable(c) {
+    const hand = fan([card('10', 's'), card('J', 's'), card('Q', 's'), card('K', 's'), card('A', 's')], 0.24);
+    return { g: group(at(hand, 0, 0.35, -0.4), at(spade3d(c), 1.3, -0.85, 0.9, 0, -0.3, -0.1), at(spade3d(c, 0.42), -1.7, -1.3, 0.75, 0, 0.35, 0.2)), view: [0.05, 0.3, 1.7] };
+  },
+  cribbageTable(c) {
+    const board = group(box(4.4, 0.42, 1.7, c, 0.2));
+    for (let i = 0; i < 14; i++) for (const z of [-0.48, 0, 0.48]) board.add(at(cyl(0.065, 0.02, INK, 0.005), -1.84 + i * 0.283, 0.215, z));
+    for (const [x, z, p] of [[-0.42, -0.48, WHITE], [0.71, 0, RED], [1.28, 0.48, INK]]) board.add(at(cyl(0.1, 0.6, p, 0.04), x, 0.47, z), at(ball(0.17, p), x, 0.83, z));
+    const hand = fan([card('5', 'h'), card('5', 's'), card('5', 'd'), card('J', 'c')], 0.3);
+    return { g: group(at(hand, 0, 0.75, -1.3), at(board, 0, -1.0, 0.5, 0, 0.18)), view: [0.3, 0.75, 1.5] };
+  },
+  eightswildTable(c) {
+    const hand = fan([card('8', 'h'), card('8', 's'), card('8', 'd', { ground: c, ink: WHITE }), card('8', 'c')], 0.4);
+    return { g: group(at(hand, 0, 0.1, 0)), view: [-0.1, 0.25, 1.7] };
+  },
+  // The front page's lead picture: the pieces of a game night, together.
+  hero() {
+    const cards = fan([card('A', 's'), card('K', 'h'), card('Q', 'd', { ground: '#2fb187', ink: WHITE })], 0.34);
+    const g = group(at(cards, 0.1, 0.55, -0.9), at(die('#e5484d', [5, 1, 3]), -1.55, -0.35, 0.55, 0, 0.45), at(die(WHITE, [3, 6, 2], INK), -2.75, -0.35, -0.3, 0, -0.2),
+      at(pawn('#f5b82e'), 1.75, -1.0, 0.35), at(pawn('#4f7df5'), 2.75, -1.0, -0.35), at(coin(), 0.35, -0.89, 1.15), at(coin('#e5484d'), 0.45, -0.66, 1.1));
+    return { g, view: [0.08, 0.42, 1.6] };
+  },
+};

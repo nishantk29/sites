@@ -24,3 +24,7 @@ says "away" when that phone has dropped out, and the line under the trick names 
 ## Exceptions
 
 None yet. Record any deliberate difference from the family look here.
+
+## The table look
+
+Hearts wears the games' table look (`public/table.css`, the kit's copy) in its own deep wine: a wine top and foot, a pale rose table by day and a dark wine one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Nothing is boxed: buttons are filled or plain, seats are names with a line under the one whose turn it is, and the only white things are the cards.

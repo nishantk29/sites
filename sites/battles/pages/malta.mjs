@@ -9,17 +9,11 @@ page({
   title: 'Siege of Malta, 1565 - Battles',
   description: 'Watch the four-month siege of Malta in 1565, as a moving wall painting you can play, pause and turn.',
   script: '/js/malta/main.js',
-  css: '/css/malta.css',
+  css: ['/css/theatre.css', '/css/malta.css'],
   preload: '/fonts/della-respira-latin-400-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Siege of Malta</h1><p>18 May to 13 September 1565. An Ottoman army and fleet against the Knights of St John and the people of Malta.</p></div>
-<div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
-  <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving picture. The siege is still told here, step by step.</p>
-</div>
-<div class="siege">
+<div class="title"><h1>Siege of Malta</h1><p>18 May to 13 September 1565. The strategy: hold out.</p><div class="siege">
   <svg id="island" viewBox="0 0 320 303" role="img" aria-label="Map of the whole island of Malta. A red frame marks the harbour shown in the picture.">
     <rect class="sea" width="320" height="303"/>
     <path class="land" d="${ISLAND}"/>
@@ -29,11 +23,25 @@ page({
   <p id="date">18 May 1565</p>
   <p id="day">Day 1 of 119</p>
   <p id="news">The fleet rounds the island</p>
+</div></div>
+<div class="stage" id="stage">
+  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <p class="flat-note">This browser cannot draw the moving picture. The siege is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">The fleet arrives</h2>
   <p class="chapter__count" id="phase">1 of 10</p>
-  <p id="text">About 190 Ottoman ships are sighted on 18 May.</p>
+  <h2 id="title">The fleet arrives</h2>
+  <dl class="lesson">
+    <div><dt>The Knights want</dt><dd id="knights">Draw everyone inside the walls.</dd></div><div><dt>Mustafa wants</dt><dd id="ottomans">Land, and take the harbour.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">De Valette had perhaps 500 knights and 6,000 to 8,000 soldiers and Maltese militia. He drew them and the farm families inside the forts.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: hold your strongest points as long as you can, until help arrives.</p>
+    <p class="lesson__where">The same idea, in small, at <a href="/gettysburg/">Gettysburg</a>: Buford’s cavalry held the ridges on the first morning until help came.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch St Elmo hold out again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">About 190 Ottoman ships are sighted on 18 May.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -43,7 +51,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="166" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
@@ -65,7 +73,7 @@ page({
 <p>The siege took nearly four months and the picture takes under three minutes, so time does not run evenly. The assaults get longer than the weeks of digging and shelling between them. The date beside the picture tells you where you are.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Besiegers</th><th scope="col">Defenders</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Besiegers</th><th scope="col">Defenders</th></tr></thead>
   <tbody>
     <tr><th scope="row">Usual range</th><td>22,000 to 40,000</td><td>6,000 to 8,500</td></tr>
     <tr><th scope="row">By Balbi, who was there</th><td>about 28,500, and more with the corsairs</td><td>6,100, with 500 knights</td></tr>
@@ -76,6 +84,9 @@ page({
 <p>The picture shows about 23,000 besiegers, of whom about 11,000 fall, and about 8,500 defenders. Many of the dead on both sides died of disease, which it cannot show. The townspeople, who carried stone, powder and the wounded all summer, are not shown either.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: hold out</h2>
+<p>The Knights could not beat the Ottoman army in the open, so they did not try. They held the forts and the walled towns of Birgu and Senglea, and made every step cost the besiegers time, men and food.</p>
+<p>St Elmo was meant to fall in days and held for about four weeks. Boats brought in fresh men by night. All summer the garrison only had to last until help came, and on 7 September about 8,000 soldiers landed from Sicily.</p>
 <h2>Why it was fought</h2>
 <p>The Knights of St John had held Malta since 1530. Their galleys raided Ottoman shipping, and took Muslim captives as slaves, just as corsairs such as Dragut raided Christian coasts and took slaves there. Malta also sits in the narrow part of the Mediterranean between Sicily and Africa. Sultan Suleiman, who had driven the Order out of Rhodes in 1522, sent his army and fleet to take it.</p>
 <h2>What happened next</h2>

@@ -3,20 +3,20 @@
   --f-accent:#BFA600;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#F5F9E9;
+  --f-ink:#2B370C;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#1A1F0C;
+    --f-ink:#F8F9F5;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#1A1F0C;
+  --f-ink:#F8F9F5;
   color-scheme:dark;
 }
 
@@ -31,8 +31,8 @@
 .np-bar .f-text{font-size:17px;margin:0}
 .np-timer{font-variant-numeric:tabular-nums;font-weight:700}
 .np-status{font-size:20px;font-weight:700;margin:0}
-.np-board{position:relative;display:grid;grid-template-columns:repeat(var(--np-size),1fr);width:min(100%,40rem);aspect-ratio:1;margin:0 auto;border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box;background:var(--f-bg)}
-.np-cell{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-right:1px solid var(--f-wash,rgba(128,128,128,.25));border-bottom:1px solid var(--f-wash,rgba(128,128,128,.25));background:transparent;color:var(--f-ink);font:700 17px/1 var(--f-ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.np-board{position:relative;display:grid;grid-template-columns:repeat(var(--np-size),1fr);width:min(100%,40rem);aspect-ratio:1;margin:0 auto;border:0;border-radius:var(--f-r-card);box-sizing:border-box}
+.np-cell{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-right:1px solid color-mix(in srgb,var(--f-ink) 35%,transparent);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 35%,transparent);background:transparent;color:var(--f-ink);font:700 17px/1 var(--f-ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .np-cell:nth-child(5n){border-right:0}
 .np-cell:nth-last-child(-n+5){border-bottom:0}
 .np-cell:focus-visible{outline:3px solid var(--f-ink);outline-offset:-6px}
@@ -53,3 +53,6 @@
   .np-bar .f-text{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){ .np-cell{transition:none} }
+
+/* The table look: Number path wears an olive green at the top and the foot (table.css). */
+body.f-std{--f-band:#3E4B1B}

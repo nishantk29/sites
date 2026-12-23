@@ -52,8 +52,9 @@ export async function mount(canvas, sections, { still = false, only = null } = {
 
   let W = 0, H = 0, wide = false;
   const resize = () => {
-    W = canvas.clientWidth; H = canvas.clientHeight; wide = W > H * 1.15;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, still ? 2 : 1.75));
+    W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
+    // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
+    renderer.setPixelRatio(still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H))));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
   };
@@ -61,14 +62,16 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
   const frame = (i) => {
     const it = items[i], c = it.box.getCenter(new THREE.Vector3());
-    // wide screens: the words are on the left, so the thing stands to the right; phones: the words are below, so it stands above
-    const room = still ? 0.94 : wide ? 0.56 : 0.94, tall = still ? 0.9 : wide ? 0.66 : 0.46;
+    // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
+    // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
+    const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
-    const shift = wide && !still ? -half * camera.aspect * 0.38 : 0;
-    const lift = still ? 0.04 : wide ? -0.12 : -0.44;
+    const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
+    const lift = still ? 0.04 : wide ? -0.12 : -0.02;
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
@@ -84,12 +87,7 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     sun.target.position.set(near, 0, 0); sun.position.set(near - 3.5, 7, 4.5); rim.position.set(4, 3, -5);
   };
 
-  // On the first screen of a wide window the words above push the canvas down, so its foot is below the fold. Draw the
-  // thing higher by half that, which centres it in the part you can see.
-  const hidden = () => (wide && !still ? Math.round(Math.max(0, canvas.getBoundingClientRect().top) / 2) : 0);
   const draw = (at) => {
-    const off = hidden();
-    if (off) camera.setViewOffset(W, H, 0, off, W, H); else camera.clearViewOffset();
     aim(at); renderer.render(scene, camera);
   };
 
@@ -109,15 +107,13 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     return c.length - 1;
   };
 
-  let lastOff = -1, at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
+  let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
   let drag = null, vel = 0, dirty = true;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (seen && !lost && !document.hidden) {
       const target = where();
       let moving = dirty;
-      const off = hidden();
-      if (off !== lastOff) { lastOff = off; moving = true; }
       if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
       if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = true; }
@@ -129,10 +125,8 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     requestAnimationFrame(tick);
   };
 
-  // the first section is only as tall as the room left under the words (site.css)
-  const room = () => document.documentElement.style.setProperty('--above', `${Math.round(sections[0].getBoundingClientRect().top + scrollY)}px`);
-  resize(); theme(); room(); at = where();
-  addEventListener('resize', () => { resize(); room(); dirty = true; });
+  resize(); theme(); at = where();
+  addEventListener('resize', () => { resize(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(canvas);

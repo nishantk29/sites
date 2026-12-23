@@ -1164,15 +1164,240 @@
     },
     {
       "id": "R-131",
-      "rule": "Every site gets a navigation score for clutter and ease of use, by the rules in docs/navigation-score.md",
+      "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/spacing.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-132",
+      "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-133",
+      "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-134",
+      "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-135",
+      "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/refresh-data.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-136",
+      "rule": "Power's gas turbine page is a live 3D machine, not an isometric drawing: scrolling takes it apart, dragging turns it, a word lights its part, pointing at a part names it; it rests by itself, honours Reduce Motion, and shows a still picture where 3D graphics or scripts are missing",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/power",
+      "check": "sites/power/test/how-gas-simple-cycle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-137",
+      "rule": "Power's 3D pages are judged by eye for composition, lighting, materials, particles and atmosphere, on a phone and a laptop, in light and dark; the gas turbine is shown to the owner before the other six machines are built",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/power",
+      "check": null,
+      "status": "manual",
+      "note": "A person looks at fresh screenshots of the assembled, exploded and close-up views. No test can judge this."
+    },
+    {
+      "id": "R-138",
+      "rule": "Power's calculator covers eight markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/data.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-139",
+      "rule": "All seven Power machine pages (gas turbine, combined cycle, nuclear, hydro, wind, solar, battery) are live 3D scenes to the turbine's standard, built as drafts that are not live until the owner approves",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-battery.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-140",
+      "rule": "Power is pictures first and not boxy: the home page, plant types and calculator show each plant by a picture of its 3D model, and machine pages hand on to the next plant by its picture",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-141",
+      "rule": "Power has no paper look: each kind of plant has a full area of colour that its picture fills, with no ruled lines on off-white, and headers and footers at the same level",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-142",
+      "rule": "Power's footer sign-off, Made by hatethespurs, stays in Power's heading font rather than Instrument Serif",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-143",
+      "rule": "Sites get better headers, footers and pages of their own, with fewer boxes; a site listed in scripts/site-identity.json draws its own top bar and footer",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-144",
+      "rule": "Games stay one family with a new shared look that is not boxy: the table look (packages/game-kit/table.css) is opt-in per game until approved",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "packages/game-kit/table.css",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-145",
+      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-146",
+      "rule": "Battles: no paper look. Each battle fills the screen in its own colours, light and place, with armies and fleets that move as living formations.",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/battles/test/lessons.test.mjs",
+      "status": "manual",
+      "note": "The test checks every battle page uses the shared full-screen theatre. A person checks the look and the movement of the formations."
+    },
+    {
+      "id": "R-147",
+      "rule": "Battles teach the strategy that decided each fight, in short lines over the scene, and any what-if is marked as not history.",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/battles/test/lessons.test.mjs",
+      "status": "enforced",
+      "note": "Covers all ten battle pages: a lesson per chapter, the idea in one sentence, where else it was used. Red Cliffs also has its own what-if test."
+    },
+    {
+      "id": "R-148",
+      "rule": "Power's 3D machines look smooth: round pipes and blades, crisp thin parts, clear shadows, sharp on a phone, with the slow-frame fallback kept; judged by eye on a phone and a laptop",
       "source": "owner ask 2026-12-22",
       "scope": "all",
       "check": null,
       "status": "manual",
-      "note": "scripts/nav-score.mjs does the counting"
+      "note": "Judged by looking at close-ups before and after; smoothness of motion on a real phone is not measured"
     },
     {
-      "id": "R-132",
+      "id": "R-149",
+      "rule": "NYC Trains gains ride along (tap a train and follow it with its next stops), door-to-door directions and a 3D city as the main page, in the site's own look; smooth on a phone, nothing paid, no visitor location stored",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-150",
+      "rule": "Battles: the words (title, telling, buttons, clock and date) sit on a solid panel of their own and never lie over the moving picture: under it on a phone like a caption bar, beside it on a laptop. The picture holds still at each step for as long as the words take to read (Read along).",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/panel.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-151",
+      "rule": "Every button on a game's front page is painted where players can see it, at every screen size",
+      "source": "design review 2026-12-23",
+      "scope": "all",
+      "check": "scripts/smoke-browser.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-152",
+      "rule": "Every app, game and site wears one header: a 56px bar, the same logo tile and menu button in the same place, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "scripts/header-consistency.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-153",
+      "rule": "The sites front page says how many sites there are and which one you are on, settles one screen per scroll or swipe without skipping, and breaks its lines naturally",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/e2e/scroll.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-154",
+      "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see with both fleets in the picture; the clock goes to its own line, left aligned, when it does not fit beside the name.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/panel.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-155",
+      "rule": "Power's footer is one quiet row (Credits left, small sign-off right) with no picture strip, no large type and no extra link row",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-156",
+      "rule": "On a phone the calculator's price stays in view under the top bar while the inputs change, and the all-plants table keeps its plant names while the markets scroll",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "checked by script and by eye at 390 wide; not on a real phone"
+    },
+    {
+      "id": "R-157",
       "rule": "Every site gets a navigation score for clutter and ease of use, by the rules in docs/navigation-score.md",
       "source": "owner ask 2026-12-22",
       "scope": "all",
