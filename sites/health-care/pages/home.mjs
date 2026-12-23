@@ -25,7 +25,7 @@ export default {
   description: 'Who pays, who provides care, how a bill gets paid, who makes the rules, and what is changing: the whole US medical system on one path.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<div class="hc-lead"><div class="hc-words"><h1>How American health care works</h1>
+<div class="hc-lead"><div class="hc-words"><h1>How American <span class="hc-keep">health care</span> works</h1>
 <p class="hc-lede">In 2025 the United States spent $5.7 trillion on health, 18.5% of the economy, or $16,667 for each person. Follow that money and you have followed the system. The picture shows 2024, the latest year for which this site has the split by both payer and service.</p></div>
 ${moneyPicture()}</div>
 ${src(CMS_NHE, HL, MACPAC)}

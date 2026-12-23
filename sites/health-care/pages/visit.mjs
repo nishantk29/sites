@@ -67,7 +67,7 @@ ${band('sky', 'emergency', 'If this is you', `${defs([
 ${src(['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS surprise billing', 'https://www.cms.gov/files/document/nsa-keyprotections.pdf'], ['CMS No Surprises overview', 'https://www.cms.gov/nosurprises/Policies-and-Resources/Overview-of-rules-fact-sheets'])}
 <p>This site explains the system. It is not medical, legal or insurance advice.</p>`)}
 
-${band('plain', 'who', 'Who you meet', `${defs([
+${band('plain', 'who', 'Who Maya met', `${defs([
   ['Emergency room', 'Emergency physician, nurses, imaging technologist, registration staff.'],
   ['Orthopedist', 'Orthopedic surgeon, sometimes a physician assistant or nurse practitioner, cast technician, billing staff.'],
 ])}

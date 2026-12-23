@@ -2,9 +2,9 @@ import { src, band, defs, opens, bars, deep } from './kit.mjs';
 
 // From the lightest care to the most intensive; each step down is wider.
 const LADDER = [
-  ['Primary care', 'Checkups, chronic conditions and referrals', 'Family doctors, internists, pediatricians, nurse practitioners and physician assistants. A primary care provider is often where a referral to a specialist starts.'],
-  ['Specialists and outpatient centers', 'Visits, scans, dialysis, day surgery', 'Office visits, imaging, labs, dialysis and ambulatory surgery centers, where many operations need no overnight stay.'],
-  ['Urgent care', 'Minor problems that cannot wait', 'Walk-in care for things that are pressing but not life-threatening. In an emergency, call 911 or go to an emergency department.'],
+  ['Primary care', 'Checkups, chronic conditions and referrals', 'The person you see first for checkups and health problems: a doctor in family medicine, internal medicine or pediatrics, an OB/GYN, a nurse practitioner or a physician assistant. They may refer you to specialists.'],
+  ['Specialists and outpatient centers', 'Specialist visits and day surgery', 'Specialists such as cardiologists, dermatologists and orthopedists, and ambulatory surgery centers for operations that need no hospital stay.'],
+  ['Urgent care', 'Minor problems that cannot wait', 'For problems that are not life-threatening when your own provider cannot see you soon enough: colds, earaches, sprains, minor cuts and minor broken bones. If someone could die or be permanently disabled, call 911.'],
   ['Emergency department', 'Anyone who arrives', 'Hospitals in Medicare must screen anyone who asks and stabilize or transfer them, under a 1986 law called EMTALA. Trauma centers range from Level I, the most complete, to Level V, which stabilizes and transfers.'],
   ['Hospital', 'A night or more', 'About 6,100 hospitals in 2024, with 907,000 staffed beds and 35.7 million admissions. Of the 5,121 community hospitals, 2,984 were nonprofit, 1,224 for-profit and 913 state or local government. A critical access hospital is a small rural one with 25 or fewer inpatient beds.'],
   ['After the hospital', 'Recovery and long-term help', 'Skilled nursing facilities, inpatient rehabilitation, long-term acute care, home health and hospice. Medicare covers limited skilled care, not open-ended help with daily living.'],
@@ -20,15 +20,15 @@ export default {
 <h1>Where care happens</h1>
 <p class="hc-lede">Six steps, from the lightest care to the heaviest. Open one.</p>
 ${ladder}
-${src(['AHA Fast Facts on US Hospitals, 2026', 'https://www.aha.org/statistics/fast-facts-us-hospitals'], ['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS critical access hospitals', 'https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals'], ['American Trauma Society levels', 'https://www.amtrauma.org/page/TraumaLevels'])}
+${src(['AHA Fast Facts on US Hospitals, 2026', 'https://www.aha.org/statistics/fast-facts-us-hospitals'], ['MedlinePlus on care providers', 'https://medlineplus.gov/ency/article/001933.htm'], ['MedlinePlus on urgent and emergency care', 'https://medlineplus.gov/ency/patientinstructions/000593.htm'], ['CMS surgery center rule', 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-416/subpart-A/section-416.2'], ['Medicare Part A settings', 'https://www.medicare.gov/providers-services/original-medicare/part-a'], ['Medicare inpatient rehabilitation', 'https://www.medicare.gov/coverage/inpatient-rehabilitation-care'], ['Medicare long-term care hospitals', 'https://www.medicare.gov/coverage/long-term-care-hospital-services'], ['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS critical access hospitals', 'https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals'], ['American Trauma Society levels', 'https://www.amtrauma.org/page/TraumaLevels'])}
 </div></section>
 
 ${band('plain', 'inside', 'Inside a hospital', `<p class="hc-intro">The people around one bed.</p>
 ${defs([
   ['Attending physician', 'The one physician ultimately responsible for your care. Residents and fellows train under attendings at teaching hospitals.'],
   ['Hospitalist', 'A physician who specializes in looking after hospital inpatients.'],
-  ['Nurses', 'Give and coordinate care around the clock, under their own nursing leadership.'],
-  ['Everyone else', 'Pharmacists, therapists, technologists and case managers. Planning for discharge starts early.'],
+  ['Nurses', 'Licensed practical nurses, registered nurses and advanced practice nurses.'],
+  ['Everyone else', 'Pharmacists, therapists, technologists and case managers.'],
 ])}
 <p>Doctors often are not employees of the hospital. The medical staff checks their credentials and the hospital grants privileges.</p>
 ${deep('Inpatient or only observed?', `<p>You are an inpatient only once a doctor orders admission. Observation is outpatient care, even overnight, and Medicare Part B pays for it instead of Part A, which changes what you owe. If observation lasts more than 24 hours, the hospital must give you a written notice.</p>${src(['Medicare on hospital status', 'https://medicare.gov/coverage/inpatient-hospital-care/inpatient-outpatient-status'])}`)}

@@ -1,7 +1,7 @@
 const GROUPS = [
   ['Paying and insurance', `Allowed amount|The most a plan counts as the price of a covered service
 Balance billing|A provider billing you for the gap between its charge and what the plan allowed
-Capitation|A fixed payment per person per month
+Capitation|A fixed monthly payment for each enrolled patient, whatever care is used
 Claim|The request to a payer to be paid for a service
 COBRA|A way to keep a job's health plan for a while after leaving, usually at full price
 Coinsurance|Your percentage of the allowed amount
@@ -52,7 +52,7 @@ PCP|Primary care provider
 Privileges|A hospital's permission for a clinician to do particular things there
 Resident|A doctor enrolled in a residency program
 SNF|Skilled nursing facility
-Telehealth|Care by video or phone
+Telehealth|Seeing a provider without going to the office, by computer, tablet or phone
 Trauma center level|Level I is the most complete; Level V stabilizes and transfers. States designate them`],
   ['Rules, records and safety', `Advance directive|Written wishes for care if you cannot speak for yourself
 EHR|Electronic health record

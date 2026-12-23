@@ -20,26 +20,25 @@ ${src(['Peterson-KFF Health System Tracker', 'https://www.healthsystemtracker.or
 ${band('amber', 'cost', 'Why it costs so much', `<p class="hc-intro">Higher prices are the best-supported explanation: the US generally uses less care than its peers, but pays more for it. Open each part.</p>
 ${opens([
   ['Higher prices', '<p>The same kinds of visits, procedures and drugs cost more than in other wealthy countries.</p>'],
-  ['Administration', '<p>Many payers with different rules mean a lot of billing, approval and appeal work on both sides.</p>'],
-  ['Market power', '<p>Large hospital systems, insurers and PBMs can bargain prices their way.</p>'],
-  ['More intensive care', '<p>Fee for service pays for each thing done.</p>'],
+  ['Administration', '<p>In 2021 the US spent $925 a person running its health system, against $245 in comparable countries</p>'],
+  ['Market power', '<p>Consolidation among providers, insurers and drug makers has raised prices</p>'],
   ['Chronic disease and aging', '<p>In 2022 the 5% of people with the highest spending accounted for about half of it.</p>'],
 ])}
 <p>In 2025 spending grew 7.6%. CMS says growth from 2023 to 2025 was driven mainly by things other than price: demand and the mix of goods and services used.</p>
-${src(HL, ['KFF on prices and use', 'https://www.kff.org/health-costs/how-do-healthcare-prices-and-use-in-the-u-s-compare-to-other-countries/'], ['AHRQ on who accounts for spending', 'https://meps.ahrq.gov/data_files/publications/st560/stat560.shtml'])}`)}
+${src(['KFF on cost drivers', 'https://www.kff.org/health-costs/health-policy-101-health-care-costs-and-affordability/'], ['Health System Tracker on what drives spending', 'https://www.healthsystemtracker.org/spending/what-drives-health-spending-in-the-u-s-compared-to-other-countries/'], HL, ['KFF on prices and use', 'https://www.kff.org/health-costs/how-do-healthcare-prices-and-use-in-the-u-s-compare-to-other-countries/'], ['AHRQ on who accounts for spending', 'https://meps.ahrq.gov/data_files/publications/st560/stat560.shtml'])}`)}
 
 ${band('plain', 'rules', 'Who makes the rules', `${opens([
   ['CMS (in HHS)', '<p>Medicare, federal Medicaid rules, Marketplaces, conditions hospitals must meet to be paid.</p>'],
   ['FDA', '<p>Drugs, biologics, medical devices.</p>'],
-  ['CDC and state or local health departments', '<p>Outbreaks, vaccination, disease tracking, public health.</p>'],
-  ['NIH', '<p>Funds much of the country\'s biomedical research.</p>'],
+  ['CDC and state or local health departments', '<p>Protecting against infectious and other diseases. States hold the main responsibility for public health</p>'],
+  ['NIH', '<p>The largest public funder of biomedical research in the world</p>'],
   ['DEA', '<p>Prescribing and handling of controlled drugs.</p>'],
   ['State licensing boards', '<p>Who may practice medicine, nursing, dentistry and pharmacy, and what each may do.</p>'],
-  ['State insurance departments', '<p>Insured health plans. Self-funded employer plans fall mainly under federal law (ERISA) and the Labor Department.</p>'],
+  ['State insurance departments', '<p>Insurers and the plans they sell. Self-funded employer plans are generally exempt and fall under federal law (ERISA), enforced by the Labor Department</p>'],
   ['The Joint Commission and other accreditors', '<p>Private quality and safety surveys that can stand in for government inspection.</p>'],
-  ['Courts', '<p>Malpractice claims, which run on state law, and challenges to federal rules.</p>'],
+  ['Courts', '<p>Malpractice claims, and challenges to federal rules</p>'],
 ])}
-${src(['CMS on accreditation', 'https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/accreditation'])}`)}
+${src(['CDC', 'https://www.cdc.gov/about/cdc/index.html'], ['NIH funding', 'https://www.nih.gov/grants-funding'], ['NAIC on ERISA', 'https://content.naic.org/insurance-topics/employee-retirement-income-security-act'], ['CMS on accreditation', 'https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/accreditation'])}`)}
 
 ${band('mint', 'laws', 'Laws clinicians work under', `${opens([
   ['HIPAA', '<p>Privacy and security of health information, and a patient\'s right to see their records.</p>'],

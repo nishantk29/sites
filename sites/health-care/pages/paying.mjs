@@ -52,7 +52,7 @@ ${src(['Medicare: parts', 'https://www.medicare.gov/basics/get-started-with-medi
 ${band('plain', 'players', 'Five players', `<p class="hc-intro">There is no single American system. There are several, sharing the same hospitals and doctors.</p>
 ${opens([
   ['Patients', '<p>Receive care and pay part of it: premiums, deductibles, copays and taxes.</p>'],
-  ['Providers', '<p>Clinicians and the places they work: practices, hospitals, pharmacies, labs, nursing homes. Most are private businesses, many of them nonprofit.</p>'],
+  ['Providers', '<p>Clinicians and the places they work: practices, hospitals, pharmacies, labs, nursing homes. More than half of community hospitals are nonprofit.</p>'],
   ['Payers', '<p>Whoever pays the provider: a private insurer, Medicare, a state Medicaid program, or the patient.</p>'],
   ['Sponsors', '<p>Whoever funds the coverage: employers, households, the federal government and states.</p>'],
   ['Rule makers', '<p>Congress, federal agencies, state boards and insurance departments, and private accreditors.</p>'],

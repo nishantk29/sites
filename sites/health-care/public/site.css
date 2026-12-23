@@ -88,12 +88,13 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-money figcaption{color:var(--on-deep-2);font-size:var(--fs-sub);max-width:46rem}
 .hc-wide{display:none!important}
 .hc-lead{display:grid;gap:var(--s5)}
+.hc-keep{white-space:nowrap}
 .hc-words{display:grid;gap:var(--s4);align-content:start}
 .hc-words>*{margin:0}
 @media (min-width:700px){.hc-wide{display:block!important}.hc-narrow{display:none!important}}
 /* On a laptop the words sit beside the picture, so the whole picture is on the first screen. */
 @media (min-width:1000px){
-  .hc-lead{grid-template-columns:minmax(0,21rem) minmax(0,1fr);column-gap:var(--s6)}
+  .hc-lead{grid-template-columns:minmax(0,24rem) minmax(0,1fr);column-gap:var(--s6)}
   .hc-money{grid-template-columns:minmax(0,1fr)}
   /* no row gap: the heading spans many rows, and each empty row would add a gap below the text */
   .hc-band .hc-in{grid-template-columns:18rem minmax(0,1fr);column-gap:var(--s7);row-gap:0}

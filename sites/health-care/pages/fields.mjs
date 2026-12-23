@@ -29,25 +29,26 @@ ${band('plain', 'school', 'What students study first', `${opens([
   ['Dental school', '<p>One school (University of Washington) lists nine areas of competence: critical thinking; ethics and professionalism; the science of health and disease; prevention; practice management; medical management; care for diverse patients; dental and maxillofacial surgery; and restoring form and function.</p>'],
   ['Nursing school', '<p>The RN licensing exam shows what must be mastered: managing care; safety and infection control; health promotion; psychosocial care; basic care and comfort; medicines; reducing risk; and how the body adapts to illness.</p>'],
 ])}
-${src(['LCME accreditation standards', 'https://lcme.org/2028-29_functions-and-structure_2026-07-22/'], ['UW dental competencies', 'https://dental.washington.edu/course-catalog/predoctoral-competencies'], ['NCLEX-RN 2026 categories (UWorld summary)', 'https://nursing.uworld.com/?p=47365'])}`)}
+${src(['LCME accreditation standards', 'https://lcme.org/2028-29_functions-and-structure_2026-07-22/'], ['UW dental competencies', 'https://dental.washington.edu/course-catalog/predoctoral-competencies'], ['NCSBN NCLEX-RN test plan, 2026', 'https://www.ncsbn.org/public-files/2026_RN_Test%20Plan_English-F.pdf'])}`)}
 
 ${band('amber', 'sub', 'Subspecialties (fellowships)', `<p class="hc-intro">Open a field to see where it leads, with the usual added years.</p>
 ${opens([
   ['After internal medicine', '<p>Cardiology (3), gastroenterology (3), pulmonary and critical care (3), hematology and oncology (3), nephrology (2), infectious disease (2), endocrinology (2), rheumatology (2), geriatrics (1)</p>'],
   ['After pediatrics', '<p>Cardiology, critical care, hematology and oncology, gastroenterology (3 each), neonatology, emergency medicine (2 to 3)</p>'],
-  ['After general surgery', '<p>Vascular, pediatric (2), cardiothoracic, surgical oncology, transplant, colon and rectal, critical care</p>'],
-  ['After psychiatry', '<p>Child and adolescent (2), addiction (1), forensic, geriatric</p>'],
-  ['After radiology and anesthesiology', '<p>Interventional radiology, neuroradiology, pain medicine (1), cardiac anesthesia, critical care</p>'],
+  ['After general surgery', '<p>Complex general surgical oncology, pediatric surgery (2), surgical critical care. Thoracic surgery and colon and rectal surgery have their own boards</p>'],
+  ['After psychiatry', '<p>Child and adolescent (2), addiction (1), consultation-liaison, forensic, geriatric, sleep</p>'],
+  ['After radiology and anesthesiology', '<p>Neuroradiology, pediatric radiology, nuclear radiology, pain medicine (1), adult cardiac and pediatric anesthesiology, critical care</p>'],
 ])}
-${src(['ABIM certification policies', 'https://www.abim.org/media/gfln3swg/policies-and-procedures.pdf'], ['ABMS subspecialty requirements', 'https://www.abms.org/wp-content/uploads/2025/06/Requirements-for-Initial-Certification-Subspecialty_V2_20250613.pdf'])}`)}
+${src(['ABMS certificates', 'https://abms.org/member-boards/specialty-subspecialty-certificates/'], ['ABIM certification policies', 'https://www.abim.org/media/gfln3swg/policies-and-procedures.pdf'], ['ABMS subspecialty requirements', 'https://www.abms.org/wp-content/uploads/2025/06/Requirements-for-Initial-Certification-Subspecialty_V2_20250613.pdf'])}`)}
 
 ${band('mint', 'dental', 'The 12 dental specialties', `${defs([
   ['Dental anesthesiology', 'Sedation and anesthesia for dental care'], ['Dental public health', 'Preventing disease across communities'], ['Endodontics', 'Pulp and roots, including root canals'], ['Oral and maxillofacial pathology', 'Diagnosing disease of the mouth and jaws'], ['Oral and maxillofacial radiology', 'Imaging of the head and jaws'], ['Oral and maxillofacial surgery', 'Extractions, implants, jaw surgery, trauma (4 years or more)'], ['Oral medicine', 'Mouth conditions in medically complex patients'], ['Orofacial pain', 'Pain of the jaw, face and head'], ['Orthodontics', 'Straightening teeth and jaws'], ['Pediatric dentistry', 'Children, including those with special needs'], ['Periodontics', 'Gums, bone and implants'], ['Prosthodontics', 'Replacing and restoring teeth'],
 ])}
 ${src(['National Commission on dental specialties', 'https://ncrdscb.ada.org/recognized-dental-specialties'])}`)}
 
-${band('plain', 'nursing', 'Nursing specialties', `<p>Registered nurses move into areas by experience and certification: critical care, emergency, operating room, labor and delivery, oncology, pediatrics, psychiatric, home health, hospice, public health, school nursing, informatics, case management, education and management.</p>
-<p>Nurse practitioners train for a patient group: family, adult and older adult (primary or acute care), pediatric, neonatal, women's health, or psychiatric and mental health.</p>`)}
+${band('plain', 'nursing', 'Nursing specialties', `<p>Registered nurses can work in areas such as addiction, heart care, critical care, genetics, newborn care, kidney care, public health, rehabilitation, cancer care and care of older people.</p>
+<p>Nurse practitioners can serve as primary care providers in family, pediatric, adult or older-adult care.</p>
+${src(['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['MedlinePlus on care providers', 'https://medlineplus.gov/ency/article/001933.htm'])}`)}
 
 ${band('coral', 'others', 'The other health professions', `<p class="hc-intro">Doctors, dentists and nurses are only part of the workforce. Open any of the rest.</p>
 ${opens([
