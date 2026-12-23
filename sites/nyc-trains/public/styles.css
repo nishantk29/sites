@@ -460,7 +460,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="map"] .maplibregl-ctrl-bottom-left { bottom: calc(var(--control-h) + var(--s4)); }
 }
 @media (min-width: 1440px) {
-  .views[data-tab="map"] { --map-w: min(100vw - 2 * var(--margin), 110rem); margin-inline: calc((100% - var(--map-w)) / 2); }
+  /* The map is the front page: header, map and footer share one wider frame so their edges line up. */
+  body:has(.views[data-tab="map"]) { --maxw: 110rem; }
 }
 /* Tablets: the key gets its own row, since the buttons leave it no room. */
 @media (min-width: 768px) and (max-width: 999px) {
@@ -489,15 +490,21 @@ main { padding-top: 0; }
 body:has(#tab-map[aria-selected="true"]) .hero { display: none; }
 body:has(#tab-map[aria-selected="true"]) main { padding-top: var(--s2); }
 
-/* Tabs are words; the one you are on is a solid block. */
-.tabbar { border: 0; gap: var(--s1); margin: var(--s2) 0 var(--s3); }
-.tab, .tab:hover { border: 0; border-radius: var(--r-control); background: transparent; }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); margin: 0; }
-.tab:hover:not([aria-selected="true"]) { background: var(--fill); }
+/* Tabs are plain words; the one you are on is underlined. No blocks. */
+.tabbar { border: 0; gap: var(--s5); margin: var(--s2) 0 var(--s2); justify-content: flex-start; }
+.tab, .tab:hover { flex: 0 0 auto; border: 0; border-radius: 0; background: transparent; padding: 0; box-shadow: inset 0 -3px 0 transparent; }
+.tab[aria-selected="true"] { background: transparent; color: var(--ink); margin: 0; box-shadow: inset 0 -3px 0 var(--ink); }
+.tab:hover:not([aria-selected="true"]) { background: transparent; color: var(--ink); }
+/* Add stop, Show all and Clear all are words in the page, not slabs of colour. */
+#add-btn, .expand, #clear-all { background: transparent; border-color: transparent; box-shadow: none; padding-inline: 0; min-width: 0; }
+#add-btn { color: var(--ink); }
+#add-btn .icon { color: var(--accent); }
+.expand { justify-content: flex-start; color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+.toolbar--end { justify-content: flex-start; margin-bottom: var(--s2); }
 
 /* Buttons are solid colour, not outlines. */
 main .nk-btn { border-color: transparent; }
-main .nk-btn--secondary, main .nk-btn--danger { background: var(--fill); }
+main .nk-btn--secondary:not(.expand), main .nk-btn--danger:not(#clear-all) { background: var(--fill); }
 
 /* A station is a colour, a name and its times. No box around it. */
 .card { border: 0; border-radius: 0; padding: 0; background: transparent; }
@@ -519,8 +526,14 @@ main .nk-btn--secondary, main .nk-btn--danger { background: var(--fill); }
 /* Lists and tiles: soft colour in place of rules and outlines. */
 .stlist, .stns { border: 0; border-radius: 0; background: transparent; }
 .stlist > li + li, .stns li + li { border: 0; }
-.stlist > li:nth-child(odd), .stns li:nth-child(odd) { background: var(--fill); border-radius: var(--r-control); }
-.stlist > li:nth-child(odd) .nk-btn--secondary { background: var(--surface); }
+.stlist > li:nth-child(odd), .stns li:nth-child(odd) { background: transparent; }
+.stlist .nk-btn--secondary:not(.expand), .stlist .nk-btn--danger { background: transparent; box-shadow: none; padding-inline: var(--s2); color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+/* Browse toggles and Show more are words, like the tabs. */
+.browse-views, .browse-order { background: transparent; border: 0; padding: 0; gap: var(--s5); }
+.browse-views button, .browse-order .nk-btn { background: transparent; border: 0; border-radius: 0; padding: 0; min-width: 0; box-shadow: inset 0 -3px 0 transparent; }
+.browse-views button[aria-pressed="true"] { background: transparent; color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+.browse-views button[aria-pressed="false"] { background: transparent; color: var(--ink-2); }
+#more-stations { background: transparent; text-decoration: underline; text-underline-offset: .25em; }
 .linepick, .linepick:hover { border: 0; background-color: var(--fill); }
 .detail-empty { border: 0; background: var(--fill); }
 
@@ -559,3 +572,36 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 @media (min-width: 640px) { .nk-foot__in { flex-direction: row; align-items: baseline; justify-content: space-between; } .nk-foot .nk-foot__made { order: 0; } }
 .nk-foot .nk-foot__credit-link { color: var(--sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .nk-foot a:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }
+
+/* New York character: black platform signs with a white stripe, a mosaic band in the line's colour, the elevated line up top. */
+.nk-top, body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: #101010; color: #fff; }
+.nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: #fff; }
+.nk-top__name { font: 700 var(--fs-title2)/1.1 var(--font-display); }
+.hero { background: #8ecbf0; }
+.hero-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero-train { height: clamp(150px, 48vw, 230px); background: url("/art/elevated.svg") 40% bottom / auto 100% repeat-x; animation: none; }
+.card-head { background: #101010; color: #fff; }
+.card-head::before { content: ""; flex-basis: 100%; height: 3px; background: #fff; }
+.card-head .sign-lines { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--s1); }
+.card-head::after { content: ""; flex-basis: 100%; height: 16px; background: var(--bg-c, var(--sky)); -webkit-mask: url("/art/mosaic.svg") left / auto 100% repeat-x; mask: url("/art/mosaic.svg") left / auto 100% repeat-x; }
+.card-head .remove { color: #fff; }
+.nk-foot::before { content: none; }
+.nk-foot__in { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: var(--s3) 0; }
+.nk-foot .nk-foot__made { order: 0; align-self: center; font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* Ride along: bold words with an underline, not a box. */
+.ride { font: inherit; font-weight: 700; background: none; border: 0; padding: var(--s3) 0; min-height: var(--control-h); color: var(--ink); text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .2em; cursor: pointer; justify-self: start; }
+.ride[aria-pressed="true"] { text-decoration-color: var(--accent); }
+.train-next li { border-top: 0; }
+.train-next li:nth-child(even) { background: var(--fill); }
+/* The line bullets on a station's sign stay on one row; a long list scrolls sideways. */
+.card-head .sign-lines { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--s1); }
+.card-head .sign-lines::-webkit-scrollbar { display: none; }
+.card-head .sign-lines .bullet { flex: none; }
+@media (max-width: 479.98px) { .card-head .sign-lines .bullet { width: 28px; height: 28px; font-size: var(--fs-sub); } }
+
+/* The unselected browse toggle and the sort button carry no fill either; the underline marks the choice. */
+.nk-filters.browse-views button, .nk-filters.browse-views button:hover { background: transparent; }
+.browse-views button { flex: 0 0 auto; justify-content: flex-start; }
+#sort-near { background: transparent; justify-content: flex-start; padding-inline: 0; }
+main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: transparent; }
