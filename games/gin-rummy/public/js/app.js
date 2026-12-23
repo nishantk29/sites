@@ -281,7 +281,7 @@ function cardNode(card, { selected = false, tint = false, onTap = null, extra = 
 
 const backNode = (extra = '', attrs = {}) => h('div', { class: `ct-card ct-card--back ct-card--static gr-card gr-back${extra}`, role: 'img', 'aria-label': 'Face-down card', ...attrs });
 
-const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
+const ROW_GAP = 16; // a lifted (selected) card must clear the row above it
 function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
@@ -308,7 +308,12 @@ function handFan(seat, pickable) {
   const nodes = order.map((card) => cardNode(card, {
     selected: session.selected === card.id,
     tint: meldIds.has(card.id),
-    onTap: pickable && card.id !== g.from ? (id) => { session.selected = session.selected === id ? null : id; session.message = ''; draw(); } : null,
+    onTap: pickable && card.id !== g.from ? (id) => {
+      if (session.selected === id) return dispatch({ type: 'discard', id });
+      session.selected = id;
+      session.message = '';
+      draw();
+    } : null,
   }));
   box.append(...nodes);
   new ResizeObserver(() => placeFan(box, nodes)).observe(box);
@@ -324,28 +329,24 @@ const miniRow = (cards, { tint = false, pickable = false } = {}) => cards.map((c
 
 // ---------- the table ----------
 
-function seatStrip() {
+// A player at the table: name, cards and points. Whose turn it is gets the accent.
+function who(seat, shown) {
   const g = session.game;
-  return h('ul', { class: 'gr-seats', 'aria-label': 'Players' },
-    ...[0, 1].map((seat) => {
-      const turn = live() && seat === g.turn;
-      return h('li', { class: `gr-seat${turn ? ' gr-seat--turn' : ''}`, 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
-        h('span', { class: 'gr-seat__name' }, session.names[seat]),
-        h('span', { class: 'gr-seat__meta' }, `${plural(g.hands[seat].length, 'card')}, ${g.scores[seat]} points`),
-        h('span', { class: 'gr-seat__meta' }, g.dealer === seat ? 'Dealer' : 'Non-dealer'));
-    }));
+  const turn = live() && seat === g.turn;
+  return h('div', { class: `ft-place${turn ? ' ft-place--turn' : ''}`, 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
+    h('div', { class: 'ft-who' },
+      h('span', { class: 'ft-who__name' }, youName(seat)),
+      h('span', { class: 'ft-who__meta' }, `${shown ? '' : `${plural(g.hands[seat].length, 'card')}, `}${plural(g.scores[seat], 'point')}${g.dealer === seat ? ', deals' : ''}`)));
 }
 
 function scoreboard() {
   const g = session.game;
-  return h('section', { class: 'gr-board', 'aria-label': 'Score' },
-    h('h2', { class: 'gr-h2' }, `Deal ${g.deals}`),
+  return h('section', { class: 'gr-board ft-score', 'aria-label': 'Score' },
+    h('p', { class: 'gr-cap' }, `Deal ${g.deals}. First to ${TARGET} points. Knock with ${KNOCK_MAX} or less deadwood.`),
     h('ul', { class: 'gr-teams' }, ...[0, 1].map((s) => h('li', { class: 'gr-team' },
       h('span', { class: 'gr-team__name' }, session.names[s]),
       h('span', { class: 'gr-team__score', 'data-count': `score-${s}` }, String(g.scores[s])),
-      h('span', { class: 'gr-team__meta' }, `${plural(g.handsWon[s], 'hand')} won`)))),
-    h('p', { class: 'gr-cap' }, `First to ${TARGET} points wins. Knock with ${KNOCK_MAX} or less deadwood.`),
-    h('p', { class: 'gr-cap' }, `The stock has ${plural(g.stock.length, 'card')}. At 2 cards the deal is a draw.`));
+      h('span', { class: 'gr-team__meta' }, `${plural(g.handsWon[s], 'hand')} won`)))));
 }
 
 function pileArea(mine) {
@@ -396,10 +397,10 @@ function tableScreen() {
     const { m } = arranged(g.hands[seat]);
     const choices = g.phase === 'discard' && mine ? discardChoices(g, seat) : [];
     const pick = session.selected ? choices.find((c) => c.card.id === session.selected) : null;
-    const hasHand = g.hands[seat].length === 11;
+    const hasHand = g.hands[seat].length === 11 && mine;
     info = pick
       ? `Discard the ${cardName(pick.card)} and you keep ${pick.deadwood} deadwood.${pick.deadwood <= KNOCK_MAX ? (pick.deadwood === 0 ? ' That is gin.' : ' You can knock.') : ''}`
-      : hasHand ? `Tinted cards are in melds. Deadwood now: ${m.total} (best discard leaves less). Tap a card to discard it.` : `Tinted cards are in melds. Deadwood: ${m.total}.`;
+      : hasHand ? `Tap a card to throw away, then tap it again. Tinted cards are melds.` : `Deadwood ${m.total}. Tinted cards are melds.`;
     if (mine && g.phase === 'discard') {
       const canKnock = pick && pick.deadwood <= KNOCK_MAX;
       actions = h('div', { class: 'gr-actions' },
@@ -414,22 +415,24 @@ function tableScreen() {
     }
   }
 
-  return h('main', { class: 'screen gr-table', id: 'main' },
+  // Your own place is at the bottom of the table; the other player sits across.
+  const near = showHand ? seat : g.turn;
+  return h('main', { class: 'screen gr-table ft-screen', id: 'main' },
     bar,
-    h('div', { class: 'gr-layout' },
-      h('section', { class: 'gr-main', 'aria-label': 'The table' },
-        h('h1', { class: 'gr-h1 gr-turn' }, turnText),
-        solo() ? h('p', { class: 'f-text', role: 'status' }, `Computer level: ${LEVEL_NAMES[loadLevel(GAME_KEY)]}`) : null,
-        session.lastMove ? h('p', { class: 'gr-last', role: 'status' }, session.lastMove) : null,
-        seatStrip(),
+    h('div', { class: 'ft-grid' },
+      scoreboard(),
+      h('section', { class: 'ft-felt', 'aria-label': 'The table' },
+        who(1 - near, false),
         pileArea(mine),
-        showHand ? h('div', { class: 'gr-mine' },
-          h('h2', { class: 'gr-h2' }, `${solo() ? 'Your' : `${session.names[seat]}, your`} hand (${g.hands[seat].length})`),
-          handFan(seat, mine && g.phase === 'discard'),
-          session.message ? h('p', { class: 'gr-message', role: 'status' }, session.message) : null,
-          session.message ? null : h('p', { class: 'gr-hint', role: 'status' }, info),
-          actions) : null),
-      h('aside', { class: 'gr-side' }, scoreboard())));
+        h('p', { class: 'ft-note', role: 'status' }, session.lastMove || (solo() ? `Computer level: ${LEVEL_NAMES[loadLevel(GAME_KEY)]}` : '')),
+        who(near, showHand)),
+      h('div', { class: 'ft-dock' },
+        h('div', { class: 'ft-status' },
+          h('h1', { class: 'gr-h2 gr-turn' }, turnText),
+          showHand && session.message ? h('p', { class: 'gr-message', role: 'status' }, session.message) : null,
+          showHand && !session.message ? h('p', { class: 'gr-cap', role: 'status' }, info) : null),
+        showHand ? handFan(seat, mine && g.phase === 'discard') : null,
+        actions)));
 }
 
 // ---------- the showdown: knock, layoff, and the score ----------
