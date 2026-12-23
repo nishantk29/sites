@@ -1416,6 +1416,15 @@
     },
     {
       "id": "R-159",
+      "rule": "Mafia Night hosting step 1 shows only the room code with QR and link, who joined and Next; no Install app offer during setup or play",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/mafia-night/test/host-step1.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-160",
       "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1424,7 +1433,7 @@
       "note": ""
     },
     {
-      "id": "R-160",
+      "id": "R-161",
       "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by AI on with its own date and never Last checked",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1433,7 +1442,7 @@
       "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
     },
     {
-      "id": "R-161",
+      "id": "R-162",
       "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1442,7 +1451,7 @@
       "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
     },
     {
-      "id": "R-162",
+      "id": "R-163",
       "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
       "source": "owner ask 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1451,7 +1460,7 @@
       "note": ""
     },
     {
-      "id": "R-163",
+      "id": "R-164",
       "rule": "Policy Receipts says an AI, not a person, set the statuses that no program checks, on every page that mentions who set them",
       "source": "owner ask 2026-12-23",
       "scope": "all",
