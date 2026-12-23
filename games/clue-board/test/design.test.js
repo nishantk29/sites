@@ -24,7 +24,8 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   assert.equal(light['--f-accent'], '#4F6D8F');
   assert.match(light['--f-display-font'], /^"Geist"/);
   assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
-  assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
+  // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
+  assert.doesNotMatch(html, /<link[^>]+rel="preload"[^>]*as="font"/);
 });
 test('the accent is distinct from every game already on the shelf', () => {
   const games = readFileSync(join(ROOT, '../hub/public/games.js'), 'utf8');
