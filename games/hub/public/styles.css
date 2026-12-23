@@ -102,6 +102,11 @@ button:disabled{opacity:.5;cursor:default}
   .pick-actions{margin-top:var(--f-s2)}
   .pick .facts{display:none}
 }
+/* A short phone (360x640): drop the pick's cover and shrink the lead picture further so Play still shows. */
+@media (max-width:47.99rem) and (max-height:44rem){
+  .lead-art{max-height:7svh}
+  .cover--hero{display:none}
+}
 
 /* shelves: a heading, then the games on open ground. On a phone the row scrolls sideways under the thumb, bleeds to the screen
    edge and snaps game by game, with the next one peeking in. From 64rem the row lays out flat, six across. */
