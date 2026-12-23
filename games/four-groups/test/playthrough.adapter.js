@@ -1,14 +1,8 @@
-// Four Groups for the seeded playthrough harness (packages/playthrough). Each seed builds a puzzle from the bank; the
-// checks prove it splits into its four groups exactly one way, and a bot plays it: often a right group, otherwise four
-// random words it has not tried, until it wins or runs out of mistakes.
-import { buildPuzzle, countSolutions, newGame, guess, isOver, isWon, hashString, MAX_MISTAKES } from '../public/js/engine.js';
+// Gather for the seeded playthrough harness (packages/playthrough). Each seed builds a puzzle from the bank; the checks
+// prove it splits into its four sets exactly one way, and a bot plays it: whole sets, part links added to later, and
+// mixed guesses, until it wins or runs out of misses.
+import { buildPuzzle, countSolutions, newGame, link, isOver, isWon, hashString, MAX_MISTAKES, TOTAL_WORDS } from '../public/js/engine.js';
 
-const pickFour = (list, rng) => {
-  const pool = list.slice();
-  const out = [];
-  while (out.length < 4) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
-  return out;
-};
 const keyOf = (ids) => ids.slice().sort((a, b) => a - b).join(',');
 
 export default {
@@ -21,35 +15,37 @@ export default {
   },
   isOver: (s) => isOver(s.game),
   apply(s, m) {
-    const r = guess(s.puzzle, s.game, m.ids);
-    if (r.kind === 'invalid' || r.kind === 'repeat') throw new Error(`guess refused: ${r.kind}`);
+    const r = link(s.puzzle, s.game, m.ids);
+    if (r.kind === 'invalid' || r.kind === 'repeat') throw new Error(`link refused: ${r.kind}`);
     return { ...s, game: r.game, last: r.kind };
   },
   pick(s, rng) {
-    const left = s.game.order;
-    if (rng() < 0.55) {
-      const tier = [0, 1, 2, 3].find((t) => !s.game.solved.includes(t));
-      return { ids: left.filter((id) => s.puzzle.tiles[id].tier === tier) };
+    const { order, held, solved, tried } = s.game;
+    const tier = [0, 1, 2, 3].find((t) => !solved.includes(t));
+    const loose = order.filter((id) => s.puzzle.tiles[id].tier === tier);
+    const want = [...held[tier], ...loose];
+    if (rng() < 0.3) return { ids: want };
+    if (rng() < 0.4 && loose.length > 2) return { ids: [...held[tier], ...loose.slice(0, held[tier].length ? 1 : 2)] };
+    for (let tries = 0; tries < 50; tries++) {
+      const a = order[Math.floor(rng() * order.length)];
+      const b = order[Math.floor(rng() * order.length)];
+      if (s.puzzle.tiles[a].tier !== s.puzzle.tiles[b].tier && !tried.includes(keyOf([a, b]))) return { ids: [a, b] };
     }
-    for (;;) {
-      const ids = pickFour(left, rng);
-      if (!s.game.tried.includes(keyOf(ids))) return { ids };
-    }
+    return { ids: want };
   },
-  result: (s) => ({ won: isWon(s.game), mistakes: s.game.mistakes }),
-  check(s, { prev, move }) {
+  result: (s) => ({ won: isWon(s.game), links: s.game.links, misses: s.game.misses }),
+  check(s, { prev }) {
     const { puzzle, game } = s;
     if (!prev) {
-      if (puzzle.tiles.length !== 16 || new Set(puzzle.tiles.map((t) => t.text)).size !== 16) return 'the board does not hold sixteen different words';
-      if ([0, 1, 2, 3].some((t) => puzzle.tiles.filter((x) => x.tier === t).length !== 4)) return 'a group does not have four words';
+      if (puzzle.tiles.length !== TOTAL_WORDS || new Set(puzzle.tiles.map((t) => t.text)).size !== TOTAL_WORDS) return 'the board does not hold eighteen different words';
       const ways = countSolutions(puzzle);
-      if (ways !== 1) return `the words split into groups ${ways} ways`;
+      if (ways !== 1) return `the words split into sets ${ways} ways`;
     }
-    if (game.mistakes > MAX_MISTAKES) return `${game.mistakes} mistakes`;
-    if (new Set(game.solved).size !== game.solved.length) return 'a group was solved twice';
-    if (game.order.length !== (game.solved.length === 4 ? 0 : 16 - 4 * game.solved.length)) return 'the board does not match the solved groups';
-    if (prev && move.ids.every((id) => puzzle.tiles[id].tier === puzzle.tiles[move.ids[0]].tier) && s.last !== 'solved') return 'a right group was not accepted';
-    if (prev && s.last === 'away' && Math.max(...[0, 1, 2, 3].map((t) => move.ids.filter((id) => puzzle.tiles[id].tier === t).length)) !== 3) return '"one away" was shown for a guess not one away';
+    if (game.misses > MAX_MISTAKES) return `${game.misses} misses`;
+    if (new Set(game.solved).size !== game.solved.length) return 'a set was named twice';
+    const named = game.solved.reduce((n, t) => n + puzzle.groups[t].words.length, 0);
+    if (game.order.length + game.held.flat().length + named !== TOTAL_WORDS) return 'a word was lost or doubled';
+    if (game.held.some((bunch, t) => bunch.some((id) => puzzle.tiles[id].tier !== t))) return 'a bunch holds a stranger';
     return null;
   },
 };

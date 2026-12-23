@@ -1407,10 +1407,10 @@
     },
     {
       "id": "R-158",
-      "rule": "Word ladder: a step is two taps on the game's own letters (no phone keyboard); Hint points at the letter, then takes the step, and every press is counted",
+      "rule": "Four groups is now Gather, an original game: eighteen words in four sets of unknown size (3 to 6), built by linking; games saved on the old board still open",
       "source": "owner ask 2026-12-23",
       "scope": "all",
-      "check": "games/word-ladder/test/layout.test.js",
+      "check": "games/four-groups/test/engine.test.js",
       "status": "enforced",
       "note": ""
     },
@@ -1470,10 +1470,10 @@
     },
     {
       "id": "R-165",
-      "rule": "The Arcade on a laptop gives the board the screen's height with the numbers and keys at its sides; on a phone on its side every setup card keeps Play on screen",
-      "source": "coordinator ask 2026-12-23 (review of the Arcade redesign)",
+      "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
+      "source": "coordinator ask 2026-12-23 (navigation score)",
       "scope": "all",
-      "check": "games/arcade/test/layout.test.js",
+      "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
       "note": ""
     }
