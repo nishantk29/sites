@@ -29,7 +29,7 @@
   touch-action: manipulation;
 }
 .ct-card--red { color: var(--ct-red); }
-.ct-card:focus-visible { outline: 3px solid var(--f-accent-text, var(--f-accent)); outline-offset: 2px; }
+.ct-card:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 2px; }
 .ct-card:hover, .ct-card:active { box-shadow: 4px 4px 0 var(--ct-ink); }
 .ct-card:active { transform: scale(0.97); }
 .ct-card--selected { transform: translateY(-12px); }
@@ -70,7 +70,7 @@
   cursor: pointer; touch-action: manipulation;
 }
 .ct-curtain__go:hover, .ct-curtain__go:active { box-shadow: 4px 4px 0 var(--f-ink); }
-.ct-curtain__go:focus-visible { outline: 3px solid var(--f-accent-text, var(--f-accent)); outline-offset: 2px; }
+.ct-curtain__go:focus-visible { outline: 3px solid var(--f-accent); outline-offset: 2px; }
 
 /* drag to play (drag.js, opt-in): a card that can be grabbed owns its touches, so a drag never scrolls the page;
    while held it takes the selected lift, and only while the pointer is down it gets the 4px offset shadow */

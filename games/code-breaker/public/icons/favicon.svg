@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.t{fill:#d7b261}.g{fill:#1b1a17}.k{fill:#d7b261}.s{stroke:#d7b261}@media (prefers-color-scheme:dark){.t{fill:#927227}.g{fill:#fbf6ec}.k{fill:#927227}.s{stroke:#927227}}</style><rect class="t" width="64" height="64" rx="14"/><g class="g" transform="translate(6.8 6.8) scale(1.05)"><circle cx="12" cy="13" r="7"/><rect x="26" y="6" width="14" height="14" rx="3" opacity=".55"/><path d="M12 28L21 43H3Z"/><circle cx="33" cy="35" r="8" opacity=".55"/><circle cx="33" cy="35" r="3" class="k"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+<!-- Code Breaker mark: four pegs (circle, square, triangle, ring) on a walnut tile (lifted in dark). Same art as scripts/make-icons.mjs. -->
+<style>.t{fill:#1B1410}@media (prefers-color-scheme:dark){.t{fill:#3a2e25}}</style>
+<rect class="t" width="32" height="32" rx="7"/>
+<circle cx="10" cy="10" r="4.4" fill="#F2605F"/>
+<rect x="17.6" y="5.6" width="8.8" height="8.8" rx="2" fill="#5B97FF"/>
+<path d="M10 17.4 14.6 26H5.4z" fill="#43C783"/>
+<circle cx="22" cy="22" r="4.4" fill="none" stroke="#FFC20E" stroke-width="2.4"/>
+</svg>

@@ -14,7 +14,7 @@ test('public/help.html is current (run: node scripts/build-help.mjs)', () => {
 test('the help page uses the kit shell: brand and Help icon in the header, credits in the footer, one primary button', () => {
   assert.match(page, /<body class="f-std">/);
   assert.match(page, /<a class="f-skip" href="#main">/);
-  assert.match(page, /<!-- gk-header \{"name":"Code Breaker"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-header-help" href="\/help"/);
+  assert.match(page, /<!-- gk-header \{"name":"Code Breaker","menu":true\} --><header class="f-header f-header--game">[\s\S]*class="f-header-home" href="\/"[\s\S]*class="f-nav-btn"[\s\S]*href="\/help"/);
   assert.match(page, /<footer class="f-footer f-footer--game">[\s\S]*href="\/credits"/);
   assert.match(page, /<main id="main" class="f-textpage">/);
   assert.equal((page.match(/f-btn--primary/g) || []).length, 1);

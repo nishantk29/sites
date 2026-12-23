@@ -41,7 +41,7 @@ test('done is filled, upcoming is an outlined ring, both the kit muted ink and r
 
 test('current is the accent with a ring', () => {
   const r = rule('.st-card .st-dot.is-now');
-  assert.match(r, /background:var\(--f-accent-text\)/); assert.match(r, /0 0 0 6px var\(--f-accent-text\)/);
+  assert.match(r, /background:var\(--f-accent\)/); assert.match(r, /0 0 0 6px var\(--f-accent\)/);
   assert.ok(ratio(tok('accent'), tok('bg')) >= 3);
 });
 

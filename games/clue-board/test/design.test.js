@@ -21,7 +21,7 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   const html = read('index.html');
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
-  assert.equal(light['--f-accent'], '#82A1C6');
+  assert.equal(light['--f-accent'], '#4F6D8F');
   assert.match(light['--f-display-font'], /^"Geist"/);
   assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
   assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
@@ -69,7 +69,7 @@ test('flat paper look: no gradients, shadows, emoji, pills or all-caps; ink outl
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/);
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
   for (const f of walk(PUB).filter((p) => /\.(js|html|css|json)$/.test(p))) assert.doesNotMatch(readFileSync(f, 'utf8'), emoji, f);
-  assert.match(css, /\.tile\{[^}]*border:var\(--f-border\) solid var\(--f-ink\)[^}]*--f-ix-rest:5px 5px 0;box-shadow:none/);
+  assert.match(css, /\.tile\{[^}]*--f-ix-rest:5px 5px 0;box-shadow:none/);
   assert.match(css, /\.clue\{[^}]*box-shadow:none/);
   assert.match(css, /\.f-btn\{border-width:var\(--f-border\);border-radius:var\(--f-r-inset\)/);
 });

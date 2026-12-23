@@ -32,24 +32,17 @@ test('each technology sits under its group heading', () => {
   }
 });
 
-test('every card has a title, a summary and a decorative animated miniature', () => {
+test('every card has a title, a summary and a picture of the plant in light and dark', () => {
   const cards = html.match(/<a class="card card--how"[\s\S]*?<\/a>/g);
   assert.equal(cards.length, 7);
   for (const c of cards) {
-    assert.match(c, /<svg class="how-th"[^>]*aria-hidden="true"/);
+    const slug = c.match(/data-slug="([^"]+)"/)[1];
+    assert.ok(c.includes(`<source media="(prefers-color-scheme: dark)" srcset="/plates/${slug}-dark.webp">`), `${slug} dark`);
+    assert.match(c, new RegExp(`<img class="card__pic" src="/plates/${slug}-light\\.webp" alt="" width="\\d+" height="\\d+"`), 'decorative, the name says what it is');
+    for (const scheme of ['light', 'dark']) assert.ok(fs.existsSync(path.join(PUBLIC, `plates/${slug}-${scheme}.webp`)), `${slug}-${scheme}.webp`);
     assert.match(c, /<h3 class="card__name">[^<]+<\/h3>/);
     assert.match(c, /<span class="card__desc">[^<]{20,}<\/span>/);
-    assert.match(c, /class="[^"]*\bspin\b|flow-|puff|level|pulse/, 'something in it moves');
   }
-});
-
-test('the miniatures only move when the device allows motion', () => {
-  const motion = css.match(/@media \(prefers-reduced-motion:no-preference\)\{\n  \.how-th[\s\S]*?\n\}/);
-  assert.ok(motion, 'the loops live in a no-preference block');
-  const outside = css.replace(motion[0], '');
-  assert.ok(!/\.how-th[^{]*\{[^}]*animation:/.test(outside), 'no .how-th animation outside the motion block');
-  assert.ok(!/infinite/.test(motion[0]), 'nothing loops forever (AGENTS.md)');
-  assert.match(read('how/index.html'), /<script type="module" src="\/js\/how\.js"><\/script>/);
 });
 
 test('the landing page has a key sources note with https links', () => {
@@ -61,23 +54,109 @@ test('the landing page has a key sources note with https links', () => {
   for (const h of links) assert.match(h, /^https:\/\//);
 });
 
-const PAGES = { 'index.html': null, 'cost/index.html': '/cost/', 'prices/index.html': '/prices/', 'help/index.html': null, 'how/index.html': '/how/' };
+const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/' };
 test('every page carries the same section links, marking the current one', () => {
   for (const [file, cur] of Object.entries(PAGES)) {
     const page = read(file);
     const nav = page.match(/<nav class="pw-sections" aria-label="Power sections">([\s\S]*?)<\/nav>/);
     assert.ok(nav, `${file} has the section links`);
-    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/cost/', '/how/', '/prices/'], file);
+    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/cost/', '/how/'], file);
     const current = [...nav[1].matchAll(/href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
     assert.deepEqual(current, cur ? [cur] : [], `${file} current`);
   }
 });
 
-test('the home page points to How it works', () => {
-  assert.match(read('index.html'), /<a class="card" href="\/how\/"><h3 class="card__name">How it works<\/h3>/);
+const walk = (dir) => fs.readdirSync(path.join(PUBLIC, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+test('the empty prices page is gone and nothing links to it', () => {
+  assert.ok(!fs.existsSync(path.join(PUBLIC, 'prices')), 'public/prices/ is removed');
+  for (const f of walk('.').filter((x) => /\.(html|js|txt|json)$/.test(x) && !x.startsWith('ds'))) assert.ok(!/(href="|Disallow: |['"`])\/prices\//.test(read(f)), `${f} links /prices/`);
+});
+
+test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone', () => {
+  for (const f of walk('.').filter((x) => /\.(html|js|json)$/.test(x) && !x.startsWith('ds'))) {
+    assert.ok(!read(f).includes('atb.nrel.gov'), `${f} links the address that no longer resolves`);
+    assert.ok(!/lazard/i.test(read(f)), `${f} still cites Lazard`);
+  }
+});
+
+test('the home page points to the calculator and the plant types', () => {
+  const home = read('index.html');
+  assert.match(home, /<a href="\/cost\/"><span class="onward__t">Calculator<\/span>/);
+  assert.match(home, /<a href="\/how\/"><span class="onward__t">Plant types<\/span>/);
+});
+
+// One statement of what the site covers, used word for word wherever the site describes itself.
+test('the scope statement is the same on the home page, in its description, on the help page and in the package files', () => {
+  const scope = read('scope.txt').trim();
+  const home = read('index.html');
+  assert.ok(home.includes(`<meta name="description" content="${scope}">`), 'home description');
+  assert.ok(home.includes(`<p class="dash__lede">${scope}</p>`), 'home standfirst');
+  assert.ok(read('help/index.html').includes(`<p>${scope}</p>`), 'help page');
+  for (const f of ['../package.json', '../app.json']) assert.ok(JSON.parse(read(f)).description === scope, f);
+  assert.ok(read('../README.md').includes(scope), 'README');
+  assert.ok(!/sells? for\.|source for every number/.test(home + read('../README.md')), 'no promise of price data the site does not have');
+});
+
+test('the manual light or dark choice is on the settings page, and no page has a header theme button', () => {
+  const st = read('settings/index.html');
+  assert.deepEqual([...st.matchAll(/<input type="radio" name="theme" value="([a-z]+)"/g)].map((m) => m[1]), ['auto', 'light', 'dark']);
+  assert.match(st, /<script type="module" src="\/js\/settings\.js"><\/script>/);
+  for (const f of walk('.').filter((x) => x.endsWith('.html'))) {
+    assert.ok(!/<button[^>]*data-theme-toggle/.test(read(f)), `${f} has a theme button`);
+    if (f !== '404.html') assert.match(read(f), /href="\/settings\/"/, `${f} links to Settings`);
+  }
 });
 
 test('no em dashes in the new or changed pages', () => {
   for (const file of Object.keys(PAGES)) assert.ok(!read(file).includes('—'), file);
   assert.ok(!css.includes('—'));
+});
+
+test('no page carries an inline style attribute, which the content policy would refuse', () => {
+  const pages = ['index.html', 'cost/index.html', 'help/index.html', 'settings/index.html', 'how/index.html', '404.html',
+    ...fs.readdirSync(path.join(PUBLIC, 'how'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `how/${d.name}/index.html`)];
+  for (const p of pages) assert.equal((read(p).match(/\sstyle="/g) || []).length, 0, `${p} has an inline style attribute`);
+});
+
+test('the current step keeps the page ink on its quiet background, so it can be read', () => {
+  const shared = fs.readFileSync(path.join(PUBLIC, 'how/explainer.css'), 'utf8');
+  const rule = shared.match(/\.sol-steps button\[aria-current\][^{]*\{([^}]*)\}/);
+  assert.ok(rule, 'the shared rule for the current step is there');
+  assert.match(rule[0], /\.wnd-steps button\[aria-current\]/);
+  assert.match(rule[1], /background:var\(--bg-alt\)/);
+  assert.match(rule[1], /color:var\(--ink\)/, 'solar and wind set a light-on-accent colour of their own, which this must undo');
+});
+
+
+// Full areas of colour, one per kind of plant, in place of white cards and ruled lines (owner direction).
+test('every plant picture sits on a colour of its own, in light and dark', () => {
+  const tintOf = { 'gas-simple-cycle': 'ct', 'gas-combined-cycle': 'ccgt', solar: 'solar', wind: 'wind', battery: 'bess', nuclear: 'nuclear', hydro: 'hydro' };
+  for (const [slug, tint] of Object.entries(tintOf)) {
+    assert.match(html, new RegExp(`data-slug="${slug}" data-tint="${tint}"`), `${slug} card`);
+    assert.ok(read(`how/${slug}/index.html`).includes(`<main id="main" class="gtp" data-tint="${tint}">`), `${slug} page`);
+    assert.equal([...css.matchAll(new RegExp(`\\[data-tint="${tint}"\\]\\{--tint:`, 'g'))].length, 3, `${tint}: light, device dark, chosen dark`);
+  }
+  assert.equal([...read('index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'home');
+});
+
+test('the old Prices address goes to the home page, where the prices are now', async () => {
+  const { default: worker } = await import('../src/worker.js');
+  const env = { ASSETS: { fetch: async () => new Response('page') } };
+  for (const p of ['/prices', '/prices/', '/prices/index.html']) {
+    const res = await worker.fetch(new Request(`https://power.hatethespurs.com${p}`), env);
+    assert.equal(res.status, 302, p);
+    assert.equal(res.headers.get('location'), 'https://power.hatethespurs.com/', p);
+  }
+  assert.equal((await worker.fetch(new Request('https://power.hatethespurs.com/pricesx'), env)).status, 200);
+});
+
+// The sign-off is set in Power's heading face here, not the serif the other footers use (owner's choice).
+test('the footer signature uses the heading font', () => {
+  assert.match(css, /\.nk-foot \.nk-foot__made\{[^}]*font-family:var\(--font-display\)/);
+});
+
+test('the footer is one quiet row: no picture strip, no large sign-off, no extra link row', () => {
+  assert.ok(!/shelf-/.test(css), 'site.css still draws the plant strip');
+  assert.ok(!/nk-foot__made\{[^}]*fs-display/.test(css), 'the sign-off is large again');
+  for (const f of walk('.').filter((x) => x.endsWith('.html'))) assert.ok(!/class="pw-end"/.test(read(f)), `${f} has an extra footer row`);
 });

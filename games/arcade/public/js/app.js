@@ -30,9 +30,10 @@ guardLeave({ inProgress: () => !!run && (run.state === 'playing' || run.state ==
 const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { home: 'Arcade home', newRound: 'Restart', end: 'Quit game' } };
 
 function leaveRun() {
-  if (run) { run.loop?.stop(); removeEventListener('keydown', run.onKey); removeEventListener('keyup', run.onKeyUp); }
+  if (run) { run.navAbort?.abort(); run.loop?.stop(); removeEventListener('keydown', run.onKey); removeEventListener('keyup', run.onKeyUp); }
   run = null;
   document.documentElement.classList.remove('is-playing');
+  document.querySelector('.f-footer--game')?.style.removeProperty('display');
 }
 
 function home() {
@@ -46,26 +47,23 @@ function home() {
       h('div', { class: 'ar-tile__top' }, h('span', { class: 'ar-emblem', 'aria-hidden': 'true' }, svg(d.emblem)),
         h('div', {}, h('h2', { class: 'ar-tile__name' }, d.name), h('p', { class: 'ar-tile__tag' }, d.tag))),
       h('p', { class: 'ar-tile__best' }, lp ? (stars ? `Level ${lp.unlocked()} of ${LEVELS} · ${stars} stars` : `${LEVELS} levels`) : best ? `Best ${fmt(best)}` : 'No score yet', last === d.id ? ' · Last played' : ''),
-      h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`),
-      h('details', { class: 'ar-how' }, h('summary', {}, 'How to play'), h('div', { 'data-how': d.id })));
+      h('div', { class: 'ar-tile__acts' },
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`)));
   }));
-  const lastDef = byId(last) || GAMES[0];
+  // The one filled button: back to the game played last, or a game picked for a new player (the tiles below each have their own
+  // Play, so a button for the first tile would only repeat it).
+  const lastDef = byId(last);
+  const pick = () => openGame(GAMES[Math.floor(Math.random() * GAMES.length)].id);
   const hero = document.adoptNode(new DOMParser().parseFromString(homeHtml({
     title: 'Arcade',
-    tagline: 'Original arcade games. Saved on this device, so they play with no signal.',
-    players: '',
-    primary: { label: `${last ? 'Continue with' : 'Play'} ${lastDef.name}`, act: 'continue' },
+    tagline: 'Nine original games. They save to your phone and play with no signal.',
+    emblem: '<span class="ar-art"></span>',
+    facts: [`${GAMES.length} games`, `${LEVELS} levels each`],
+    primary: lastDef ? { label: `Continue with ${lastDef.name}`, act: 'continue' } : { label: 'Pick a game for me', act: 'continue' },
   }), 'text/html').body.firstElementChild);
-  hero.querySelector('[data-act="continue"]').addEventListener('click', () => openGame(lastDef.id));
+  hero.querySelector('[data-act="continue"]').addEventListener('click', () => (lastDef ? openGame(lastDef.id) : pick()));
   hero.querySelector('.f-home__actions').after(status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
-  const main = h('div', { class: 'ar-home' }, hero, grid);
-  main.querySelectorAll('details.ar-how').forEach((d) => d.addEventListener('toggle', async () => {
-    const box = d.querySelector('[data-how]');
-    if (!d.open || box.childElementCount) return;
-    const mod = await byId(box.dataset.how).load();
-    box.append(h('ol', { class: 'f-rules' }, ...mod.meta.how.map((t) => h('li', {}, t))));
-  }));
-  return main;
+  return h('div', { class: 'ar-home' }, hero, grid);
 }
 
 async function openGame(id) {
@@ -76,7 +74,7 @@ async function openGame(id) {
   leaveRun();
   const opts = {};
   for (const o of mod.meta.options || []) opts[o.key] = db.get(`opt:${id}:${o.key}`, o.def);
-  run = { def, mod, opts, state: 'ready', g: null, loop: null };
+  run = { def, mod, opts, state: 'ready', g: null, loop: null, navAbort: new AbortController() };
   if (mod.meta.levels) { run.prog = levelProgress(db, id); run.level = run.prog.last(); }
   stack.push('game');
   saved.save({ last: id });
@@ -89,6 +87,8 @@ const bestAny = (d) => db.best(d.id);
 function draw() {
   const { def, mod } = run;
   document.documentElement.classList.add('is-playing');
+  // mid-game the foot gives its height to the playfield
+  document.querySelector('.f-footer--game')?.style.setProperty('display', 'none');
   const stats = h('p', { class: 'ar-stats' }, h('span', { id: 'ar-score' }, 'Score 0'), h('span', { id: 'ar-best' }, ''), h('span', { id: 'ar-info' }, ''));
   const canvas = h('canvas', { class: 'ar-canvas', width: W, height: H, 'aria-label': `${def.name} playfield` });
   const overlay = h('div', { class: 'ar-overlay' });
@@ -96,7 +96,9 @@ function draw() {
   const bar = h('div', { class: 'ar-bar f-playbar' },
     h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-mini', id: 'ar-pause', onclick: () => pause() }, 'Pause'),
     h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-mini', id: 'ar-sound', 'aria-pressed': String(audio.on), onclick: (e) => { const on = audio.toggle(); e.currentTarget.setAttribute('aria-pressed', String(on)); e.currentTarget.textContent = on ? 'Sound on' : 'Sound off'; } }, audio.on ? 'Sound on' : 'Sound off'));
-  const pad = h('div', { class: 'ar-pad', style: `--n:${(mod.meta.buttons.length > 4 ? 3 : mod.meta.buttons.length)}` },
+  // Four directions are laid out as a pad (up above; left, down, right below); any other set is a row, or rows of three.
+  const dirs = ['left', 'up', 'down', 'right'].every((a) => mod.meta.buttons.some((b) => b.act === a));
+  const pad = h('div', { class: dirs ? 'ar-pad ar-pad--dirs' : 'ar-pad', style: `--n:${Math.min(3, mod.meta.buttons.length)}` },
     ...mod.meta.buttons.map((b) => {
       const el = h('button', { type: 'button', class: 'f-btn f-btn--secondary ar-key', 'data-act': b.act }, b.label);
       const press = (down) => (e) => { e.preventDefault(); if (run?.state === 'playing') run.g.act(b.act, down); };
@@ -108,7 +110,10 @@ function draw() {
   app.replaceChildren(h('main', { class: 'ar-game', id: 'main', style: `--tile:${def.accent}` }, stats, stage, pad, bar));
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: run?.state === 'playing' || run?.state === 'paused', roundOver: true }),
     on: { home: toHome, newRound: () => begin(), help: () => pause(), end: toHome } });
-  bar.querySelector('.f-menu-btn')?.addEventListener('click', () => pause());
+  // Opening the menu pauses a game in progress (the header button is the only menu; its game choices come first).
+  const nav = document.getElementById('f-nav');
+  if (nav) nav.addEventListener('beforetoggle', (e) => { if (e.newState === 'open' && run?.state === 'playing') pause(); }, { signal: run.navAbort.signal });
+  else bar.querySelector('.f-menu-btn')?.addEventListener('click', () => pause());
   Object.assign(run, { canvas, ctx: canvas.getContext('2d'), overlay });
   fit();
   bindInput(canvas);
@@ -129,9 +134,13 @@ function fit() {
 addEventListener('resize', fit);
 addEventListener('orientationchange', () => setTimeout(fit, 150));
 
-function paintOnce() { if (run?.g) run.g.draw(run.ctx); else if (run) { run.ctx.fillStyle = '#1B1A17'; run.ctx.fillRect(0, 0, W, H); } }
+function paintOnce() { if (run?.g) run.g.draw(run.ctx); else if (run) { run.ctx.fillStyle = '#10122E'; run.ctx.fillRect(0, 0, W, H); } }
 const panel = (...kids) => h('div', { class: 'ar-panel' }, ...kids);
-function setOverlay(...kids) { run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0; }
+function setOverlay(...kids) {
+  run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0;
+  // The game's keys wait while a card is up, so Play is the only live thing on screen.
+  document.querySelector('.ar-game')?.toggleAttribute('data-card', kids.length > 0);
+}
 const howList = () => h('ol', { class: 'f-rules ar-rules' }, ...run.mod.meta.how.map((t) => h('li', {}, t)));
 
 function ready() {
@@ -155,8 +164,17 @@ function ready() {
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-start', onclick: begin }, lv ? (lv.get().stars[1] || run.level > 1 ? `Continue: level ${run.level}` : 'Play level 1') : 'Play'),
     lv ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-levels', onclick: () => levelSelect(Math.ceil(run.level / 30) - 1) }, 'Choose level') : null));
   document.getElementById('ar-score').textContent = 'Score 0';
-  document.getElementById('ar-best').textContent = ''; document.getElementById('ar-info').textContent = '';
+  document.getElementById('ar-best').textContent = ''; paintInfo('');
   run.g = null; paintOnce();
+}
+
+// A game's info() parts are separated by two spaces; each part gets its own box so they read apart.
+let infoText = null;
+function paintInfo(text) {
+  const el = document.getElementById('ar-info');
+  if (text === infoText && el.childElementCount) return;
+  infoText = text;
+  el.replaceChildren(...text.split(/ {2,}/).filter(Boolean).map((part) => h('span', {}, part)));
 }
 
 function begin() {
@@ -171,8 +189,9 @@ function begin() {
   const hud = () => {
     document.getElementById('ar-score').textContent = `Score ${fmt(g.score)}`;
     document.getElementById('ar-best').textContent = `Best ${fmt(Math.max(g.best, g.score))}`;
-    document.getElementById('ar-info').textContent = g.info ? g.info() : '';
+    paintInfo(g.info ? g.info() : '');
   };
+  run.hud = hud;
   let lastScore = -1, n = 0;
   run.loop = createLoop({
     step: () => g.step(),
@@ -182,7 +201,7 @@ function begin() {
 }
 
 function finish() {
-  run.state = 'over'; run.loop.stop();
+  run.state = 'over'; run.loop.stop(); run.hud();
   const g = run.g, key = keyFor(run);
   g.draw(run.ctx);
   if (run.prog) {
@@ -192,7 +211,7 @@ function finish() {
     const next = () => { run.level = Math.min(n + 1, LEVELS); ready(); };
     setOverlay(panel(h('h2', { class: 'ar-panel__title' }, g.cleared ? `Level ${n} cleared` : `Level ${n} failed`),
       g.cleared ? h('p', { class: 'ar-panel__stars', 'aria-label': `${g.stars} of 3 stars` }, stars) : null,
-      h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : `Level best ${fmt(Math.max(was, g.score))}`),
+      h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : was ? `Level best ${fmt(was)}` : 'Not cleared yet'),
       g.cleared && n < LEVELS ? h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-next', onclick: next }, `Next level ${n + 1}`) : null,
       h('button', { type: 'button', class: `f-btn f-btn--${g.cleared ? 'secondary' : 'primary'}`, id: 'ar-again', onclick: begin }, g.cleared ? 'Replay' : 'Try again'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'),
@@ -213,7 +232,7 @@ function levelSelect(page = 0) {
   page = Math.max(0, Math.min(pages - 1, page));
   const cells = [];
   for (let n = page * 30 + 1; n <= Math.min(LEVELS, page * 30 + 30); n++) {
-    const locked = n > open, st = p.stars[n] || 0;
+    const locked = n > open, st = Math.min(3, p.stars[n] || 0);
     const b = h('button', { type: 'button', class: 'ar-lv', 'data-level': n, disabled: locked, 'aria-label': locked ? `Level ${n}, locked` : `Level ${n}${st ? `, ${st} stars` : ''}`, 'data-state': locked ? 'locked' : st ? 'done' : 'open' },
       h('span', { class: 'ar-lv__n' }, String(n)), h('span', { class: 'ar-lv__s', 'aria-hidden': 'true' }, locked ? '·' : '★'.repeat(st) || '–'));
     b.addEventListener('click', () => { run.level = n; ready(); });
@@ -230,6 +249,7 @@ function levelSelect(page = 0) {
 
 function pause() {
   if (!run || run.state !== 'playing') return;
+  run.release(); // a button or finger held now is let go, as its release will not reach a paused game
   run.state = 'paused'; run.loop.stop(); run.g.draw(run.ctx);
   setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Paused'), howList(),
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-resume', onclick: resume }, 'Resume'),
@@ -253,15 +273,19 @@ function bindInput(canvas) {
   run.onKeyUp = (e) => { const act = map[e.key.toLowerCase()]; if (act && run?.state === 'playing') run.g.act(act, false); };
   addEventListener('keydown', run.onKey); addEventListener('keyup', run.onKeyUp);
   const pos = (e) => { const r = canvas.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H]; };
-  let down = false;
+  let down = false, at = [0, 0];
+  run.release = () => {
+    for (const act of new Set([...Object.keys(run.mod.meta.keys), ...run.mod.meta.buttons.map((b) => b.act)])) run.g.act(act, false);
+    if (down) { down = false; run.g.pointer?.(at[0], at[1], 'cancel'); }
+  };
   const send = (phase) => (e) => {
     if (!run || run.state !== 'playing') return;
     if (phase === 'down') { down = true; canvas.setPointerCapture?.(e.pointerId); } else if (!down) return;
-    if (phase === 'up') down = false;
-    const [x, y] = pos(e); run.g.pointer?.(x, y, phase);
+    if (phase === 'up' || phase === 'cancel') down = false;
+    at = pos(e); run.g.pointer?.(at[0], at[1], phase);
   };
   canvas.addEventListener('pointerdown', send('down')); canvas.addEventListener('pointermove', send('move'));
-  canvas.addEventListener('pointerup', send('up')); canvas.addEventListener('pointercancel', send('up'));
+  canvas.addEventListener('pointerup', send('up')); canvas.addEventListener('pointercancel', send('cancel'));
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 

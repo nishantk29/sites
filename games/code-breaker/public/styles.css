@@ -6,22 +6,22 @@
    Motion: transform and opacity only, 400ms or less, one ease, fully off under prefers-reduced-motion and when data-fx is off.
    The one exception that loops is the Dial mascot's blink and needle sway (the page's one animated hero, AGENTS.md). */
 :root{
-  --f-accent:#D7B261;
+  --f-accent:#FFC20E;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
-  --f-line:#1B1A17;
+  --f-bg:#EDEFF5;
+  --f-ink:#151A2E;
+  --f-line:#151A2E;
   --f-danger:#A3201A;
-  --paper-2:#EAE4D7;
-  --muted:#4D4A42;
-  --wash:rgba(27,26,23,.08);
+  --paper-2:#DEE0E8;
+  --muted:#3E4250;
+  --wash:rgba(21,26,46,.08);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]){--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--f-danger:#FF8F88;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+:root:not([data-theme="light"]){--f-bg:#11131B;--f-ink:#F6F7F8;--f-line:#F6F7F8;--f-danger:#FF8F88;--paper-2:#20222D;--muted:#B6B9C3;--wash:rgba(246,247,248,.1);color-scheme:dark}
 }
-:root[data-theme="dark"]{--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--f-danger:#FF8F88;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+:root[data-theme="dark"]{--f-bg:#11131B;--f-ink:#F6F7F8;--f-line:#F6F7F8;--f-danger:#FF8F88;--paper-2:#20222D;--muted:#B6B9C3;--wash:rgba(246,247,248,.1);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%;hyphens:none}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--f-bg);color:var(--f-ink);font:400 var(--f-fs-md)/1.45 var(--f-ui-font);overflow-x:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
@@ -53,7 +53,7 @@ b{font-weight:700}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
 /* ---- surfaces: 3px ink outline, 4px corners, hard offset shadow (no blur anywhere) ---- */
-.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:0;border-radius:var(--f-r-inset);box-shadow:none}
 .hero,.case-head,.result-hero{background:var(--f-accent);color:var(--f-on-accent)}
 
 /* ---- home ---- */
@@ -71,7 +71,7 @@ b{font-weight:700}
 .hero .lede{max-width:56ch}
 .levels{border:0;margin:0;padding:0;display:grid;gap:var(--f-s3)}
 .levels legend{padding:0;margin-bottom:var(--f-s3);font-weight:700;font-size:var(--f-fs-md)}
-.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);cursor:pointer;touch-action:manipulation}
+.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);border:2px solid transparent;border-radius:var(--f-r-inset);cursor:pointer;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .level:active{transform:scale(var(--f-press-scale))}
 .level input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .level .level-dot{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:3px solid var(--f-ink);border-radius:var(--f-r-round);background:var(--f-bg)}
@@ -96,12 +96,12 @@ b{font-weight:700}
 .case-stats{display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s4);margin-top:var(--f-s1);font-size:var(--f-fs-sm);font-weight:600}
 .board{background:var(--f-bg);overflow:hidden}
 .row{display:flex;align-items:center;gap:var(--f-s2);padding:var(--f-s2)}
-.row+.row{border-top:2px solid var(--f-ink)}
+.row+.row{border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .row-n{flex:none;width:22px;text-align:center;font-size:var(--f-fs-xs);font-weight:700}
 .row-pegs,.row-slots{display:flex;gap:4px;flex:1 1 auto;min-width:0}
 .rpeg{display:block;width:36px;height:36px}
 .row--active{background:var(--paper-2)}
-.slot{position:relative;flex:none;width:44px;height:44px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--muted);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.slot{position:relative;flex:none;width:44px;height:44px;padding:0;border:2px solid transparent;border-radius:var(--f-r-inset);color:var(--muted);cursor:pointer;display:grid;place-items:center;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .slot:active{transform:scale(var(--f-press-scale))}
 .slot .peg-art{width:32px;height:32px}
 .slot.is-sel{background:var(--wash);box-shadow:none}
@@ -132,14 +132,14 @@ b{font-weight:700}
 .tray-end{margin-top:var(--f-s2)}
 .tray-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--f-s2)}
 .tray-row .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-sm)}
-@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}}
+@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:0;border-radius:var(--f-r-inset);box-shadow:none}}
 @media (max-height:640px){.tray{position:static}}
 
 /* ---- case file ---- */
 .casefile{display:grid;gap:var(--f-s3);padding:var(--f-s4);background:var(--f-bg)}
 .casefile h2{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.03em}
 .log{display:grid;gap:var(--f-s3)}
-.log-item{display:grid;gap:var(--f-s1);padding-top:var(--f-s3);border-top:2px solid var(--f-ink)}
+.log-item{display:grid;gap:var(--f-s1);padding-top:var(--f-s3);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .log-item:first-child{padding-top:0;border-top:0}
 .log-item p,.log-notes li{font-size:var(--f-fs-sm);color:var(--muted)}
 .log-tag{font-size:var(--f-fs-xs);font-weight:700}
@@ -165,7 +165,7 @@ b{font-weight:700}
 .f-textpage .f-table th,.f-textpage .f-table td{padding:var(--f-s2) var(--f-s3)}
 
 /* ---- toast ---- */
-.cb-toast{position:fixed;left:50%;top:calc(var(--f-header-h) + var(--f-s3) + env(safe-area-inset-top));z-index:30;max-width:min(22rem,calc(100vw - 32px));padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:var(--f-fs-sm);font-weight:700;opacity:0;transform:translate(-50%,-8px);pointer-events:none}
+.cb-toast{position:fixed;left:50%;top:calc(var(--f-header-h) + var(--f-s3) + env(safe-area-inset-top));z-index:30;max-width:min(22rem,calc(100vw - 32px));padding:var(--f-s3) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:var(--f-fs-sm);font-weight:700;opacity:0;transform:translate(-50%,-8px);pointer-events:none}
 .cb-toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---- Dial, the safe mascot. Flat art in ink, paper and the gold accent. --m-line is the outline colour for the surface it sits on. ---- */
@@ -216,3 +216,8 @@ b{font-weight:700}
 }
 html[data-fx="off"] *,html[data-fx="off"] *::before,html[data-fx="off"] *::after{animation:none!important;transition:none!important}
 html[data-fx="off"] .cb-toast{transform:translate(-50%,0)}
+
+/* The table look: Code Breaker wears a graphite blue at the top and the foot (table.css). */
+body.f-std{--f-band:#272C3F}
+
+/* The front page leads with the game's own picture, on the band, like the other games. */

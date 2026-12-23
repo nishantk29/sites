@@ -18,7 +18,7 @@ function rowHtml(entry, l, stations) {
   const saved = stops.includes(id);
   const full = stops.length >= MAX_STOPS && !saved;
   const note = noteFor(entry, stations, l.sys);
-  const others = l.sys === 'subway' ? (s.routes || []).filter((r) => r !== l.key).map((r) => bulletHtml('subway', r, data.routes.get(`subway:${r}`))).join('') : '';
+  const others = l.sys === 'subway' ? (s.routes || []).filter((r) => r.replace(/X$/, '') !== l.key).map((r) => bulletHtml('subway', r, data.routes.get(`subway:${r}`))).join('') : '';
   return `<li><button type="button" class="stn" data-add="${esc(id)}" aria-disabled="${saved || full}">
     <span><span class="stn-name">${esc(s.name)}</span>${note ? `<span class="stn-note">${esc(note)}</span>` : ''}${others ? `<span class="stn-lines" aria-hidden="true">${others}</span>` : ''}</span>
     <span class="stn-state">${saved ? 'Saved' : 'Add'}</span>

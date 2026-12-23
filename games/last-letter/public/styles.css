@@ -4,38 +4,38 @@
    with a 3px ink outline. --f-line is ink (the family default is white at 36%). Dark follows the system scheme.
    Every text pair is at 4.5:1 or better and every outline at 3:1 in both modes (test/design.test.js computes them). */
 :root{
-  --f-accent:#52C6E1;
+  --f-accent:#3CC8E6;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
-  --f-line:#1B1A17;
+  --f-bg:#E7F8FB;
+  --f-ink:#07333C;
+  --f-line:#07333C;
   --f-danger:#B42318;
-  --paper-2:#EAE4D7;
-  --muted:#4D4A42;
-  --wash:rgba(27,26,23,.08);
+  --paper-2:#D7EBEF;
+  --muted:#31565E;
+  --wash:rgba(7,51,60,.08);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
-    --f-bg:#171613;
-    --f-ink:#F1EBDF;
-    --f-line:#F1EBDF;
-    --f-danger:#F26B66;
-    --paper-2:#24221D;
-    --muted:#B9B2A4;
-    --wash:rgba(241,235,223,.1);
+    --f-bg:#0A1E22;
+    --f-ink:#F5F9FA;
+    --f-line:#F5F9FA;
+    --f-danger:#FF8F88;
+    --paper-2:#163136;
+    --muted:#ACC8CD;
+    --wash:rgba(245,249,250,.1);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-    --f-bg:#171613;
-    --f-ink:#F1EBDF;
-    --f-line:#F1EBDF;
-    --f-danger:#F26B66;
-    --paper-2:#24221D;
-    --muted:#B9B2A4;
-    --wash:rgba(241,235,223,.1);
+    --f-bg:#0A1E22;
+    --f-ink:#F5F9FA;
+    --f-line:#F5F9FA;
+    --f-danger:#FF8F88;
+    --paper-2:#163136;
+    --muted:#ACC8CD;
+    --wash:rgba(245,249,250,.1);
     color-scheme:dark;
   }
 
@@ -70,8 +70,7 @@ a{color:inherit;text-underline-offset:3px}
 /* ---- setup ---- */
 .field-label{font-size:var(--f-fs-sm);font-weight:700;margin:0}
 .name-row{display:flex;gap:var(--f-s2);align-items:center}
-.field{display:block;width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);
+.field{display:block;width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);
   font:500 var(--f-fs-md)/1.2 var(--f-ui-font)}
 .field::placeholder{color:var(--muted);opacity:1}
 .name-row .field{flex:1 1 auto}
@@ -91,7 +90,7 @@ a{color:inherit;text-underline-offset:3px}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--f-s3))}to{opacity:1;transform:none}}
 
 .timer-wrap{display:grid;gap:var(--f-s2)}
-.timer{height:var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
+.timer{background:color-mix(in srgb,var(--f-ink) 12%,transparent);height:var(--f-s4);border:0;border-radius:var(--f-r-inset);overflow:hidden}
 .timer-fill{height:100%;background:var(--f-ink);transform-origin:left center;transform:scaleX(1)}
 .timer-num{font-weight:900;font-size:var(--f-fs-lg);font-variant-numeric:tabular-nums;margin:0;text-align:right}
 
@@ -106,7 +105,7 @@ a{color:inherit;text-underline-offset:3px}
 .life-row.is-out .life-name{color:var(--muted);text-decoration:line-through}
 .pips{display:flex;gap:var(--f-s2);flex:0 0 auto}
 /* true dots: the only place a round shape is used */
-.pip{width:var(--f-s3);height:var(--f-s3);border-radius:var(--f-r-round);border:2px solid var(--f-ink)}
+.pip{width:var(--f-s3);height:var(--f-s3);border-radius:var(--f-r-round);border:0}
 .pip.on{background:var(--f-ink)}
 
 .actions{display:grid;gap:var(--f-s2)}
@@ -143,3 +142,6 @@ a{color:inherit;text-underline-offset:3px}
 
 /* the Settings sheet body: groups a section gap apart, like the setup step */
 .f-settings__body{display:grid;gap:var(--f-s4);margin:var(--f-s4) 0}
+
+/* The table look: Last Letter wears a deep cyan at the top and the foot (table.css). */
+body.f-std{--f-band:#154751}

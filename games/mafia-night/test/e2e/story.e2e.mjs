@@ -164,10 +164,10 @@ try {
       const done = cs(document.querySelector('.st-line.is-done .st-dot')); const next = cs(document.querySelector('.st-line.is-next .st-dot'));
       const nextTxt = cs(document.querySelector('.st-line.is-next .st-text')); const now = cs(document.querySelector('.st-dot.is-now'));
       const dock = cs(document.querySelector('.action-dock'));
-      // the kit tokens as the browser resolves them (design standard: the timeline uses --f-ink / --f-muted / --f-accent-text / --f-bg)
+      // the kit tokens as the browser resolves them (design standard: the timeline uses --f-ink / --f-muted / --f-accent / --f-bg)
       const probe = document.createElement('i'); document.body.append(probe);
       const tok = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
-      const want = { ink: tok('--f-ink'), muted: tok('--f-muted'), accent: tok('--f-accent-text'), bg: tok('--f-bg') }; probe.remove();
+      const want = { ink: tok('--f-ink'), muted: tok('--f-muted'), accent: tok('--f-accent'), bg: tok('--f-bg') }; probe.remove();
       return { want, dockBg: dock && dock.backgroundColor, spine: sp && [sp.width, sp.backgroundColor], done: done && done.backgroundColor, next: next && [next.borderTopWidth, next.borderTopColor, next.backgroundColor], nextTxt: nextTxt && nextTxt.color,
         nextOp: document.querySelector('.st-line.is-next') ? getComputedStyle(document.querySelector('.st-line.is-next')).opacity : '1', now: now && now.backgroundColor, dock: dock && dock.backgroundImage };
     });

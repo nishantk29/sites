@@ -97,12 +97,9 @@ test('no emoji or symbols used as UI, no gradients, only hard ink shadows', () =
   assert.doesNotMatch(css, /blur\(|text-shadow|filter:/);
 });
 
-test('surfaces use a 3px ink outline; no 1px or 2px control borders', () => {
-  for (const sel of ['\\.field', '\\.choice,\\.chip', '\\.hero', '\\.prompt-card', '\\.track', '\\.mark']) {
-    const body = css.match(new RegExp(`(?:^|\\n)${sel}\\{([^}]*)\\}`))?.[1] ?? '';
-    assert.match(body, /border:3px solid var\(--f-ink\)/, sel);
-  }
-  assert.doesNotMatch(css, /border(?:-\w+)?:\s*1px/);
+test('surfaces carry no ink outline (the table look); no 1px borders', () => {
+  assert.doesNotMatch(css, /border:3px solid var\(--f-ink\)/);
+  assert.doesNotMatch(css, /border(?:-\w+)?:\s*1px solid var\(--f-ink\)/);
 });
 
 test('contrast: text 4.5:1 and outlines 3:1 in light and dark, computed from the CSS', () => {
@@ -168,5 +165,5 @@ test('the service worker lists every file served, and the 404 and manifest follo
   const [index, notFound] = pages;
   assert.match(notFound, /href="\/styles\.css"/);
   assert.match(notFound, /prefers-color-scheme: dark/);
-  assert.match(index, /theme-color" content="#171613" media="\(prefers-color-scheme: dark\)"/);
+  assert.match(index, /theme-color" content="#224434" media="\(prefers-color-scheme: dark\)"/);
 });

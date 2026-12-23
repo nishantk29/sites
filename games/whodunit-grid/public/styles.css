@@ -1,23 +1,23 @@
 /* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
-  --f-accent:#9ABF74;
+  --f-accent:#8CC63F;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#F0F7EB;
+  --f-ink:#1E330F;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#141D0E;
+    --f-ink:#F7F9F6;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#141D0E;
+  --f-ink:#F7F9F6;
   color-scheme:dark;
 }
 
@@ -55,7 +55,7 @@
 .wd-cols span,.wd-rownums span{display:grid;place-items:center;opacity:.65;transition:opacity .15s}
 .wd-cols span.wd-hl,.wd-rownums span.wd-hl{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .wd-gridwrap{position:relative;grid-column:2;grid-row:2}
-.wd-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;aspect-ratio:1;border:2px solid var(--f-ink);border-radius:4px;overflow:hidden;box-sizing:border-box;position:relative;background:var(--f-bg)}
+.wd-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:100%;aspect-ratio:1;border:0;border-radius:var(--f-r-card);overflow:hidden;box-sizing:border-box;position:relative}
 .wd-cell{position:relative;min-height:44px;min-width:44px;margin:0;padding:0;border:0;border-radius:0;background-color:var(--wd-r0);color:var(--f-ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--wd-line);display:grid;place-items:end center;padding-bottom:var(--f-s1);box-sizing:border-box;touch-action:manipulation}
 .wd-cell[data-room="1"]{background-color:var(--wd-r1);background-image:radial-gradient(var(--wd-line) 1.2px,transparent 1.3px);background-size:10px 10px}
 .wd-cell[data-room="2"]{background-color:var(--wd-r2);background-image:repeating-linear-gradient(45deg,var(--wd-line) 0 1px,transparent 1px 9px)}
@@ -80,7 +80,7 @@
 .wd-cell.wd-hl::after{border-width:2px;background:color-mix(in srgb,var(--f-ink) 11%,transparent)}
 .wd-cell.wd-sus::after{border-width:4px}
 .wd-cell.wd-conf::after{border:3px solid var(--wd-warn);background:color-mix(in srgb,var(--wd-warn) 12%,transparent)}
-.wd-cell.wd-force::after{border:3px dashed var(--f-ink);background:color-mix(in srgb,var(--f-accent) 38%,transparent);animation:wd-in .22s ease-out}
+.wd-cell.wd-force::after{border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);background:color-mix(in srgb,var(--f-accent) 38%,transparent);animation:wd-in .22s ease-out}
 .wd-cell.wd-force--bad::after{border:3px solid var(--wd-warn);background:color-mix(in srgb,var(--wd-warn) 14%,transparent)}
 .wd-cell.wd-ruled .wd-notes,.wd-cell.wd-ruled .wd-mark{opacity:.3}
 .wd-cell.wd-ruled{filter:saturate(.35);transition:filter .22s}
@@ -97,10 +97,10 @@
 .wd-won .wd-cell::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--f-ink) 12%,transparent);transform:translateX(-101%);animation:wd-sweep .3s ease-out forwards;animation-delay:calc(var(--rw,0) * 90ms);pointer-events:none;z-index:0}
 .wd-won .wd-row-0{--rw:0}.wd-won .wd-row-1{--rw:1}.wd-won .wd-row-2{--rw:2}.wd-won .wd-row-3{--rw:3}.wd-won .wd-row-4{--rw:4}
 /* Placement popover */
-.wd-pop{position:absolute;z-index:6;width:min(284px,100%);box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s1);padding:var(--f-s2);background:var(--f-bg);border:2px solid var(--f-ink);border-radius:4px;left:clamp(0px,calc((var(--c) + .5) * 100% / var(--n) - 142px),calc(100% - min(284px,100%)));animation:wd-in .14s ease-out}
+.wd-pop{background:color-mix(in srgb,var(--f-ink) 12%,var(--f-bg));position:absolute;z-index:6;width:min(284px,100%);box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s1);padding:var(--f-s2) 0;border:0;border-radius:var(--f-r-card);left:clamp(0px,calc((var(--c) + .5) * 100% / var(--n) - 142px),calc(100% - min(284px,100%)));animation:wd-in .14s ease-out}
 .wd-pop[data-side="below"]{top:calc((var(--r) + 1) * 100% / var(--n) + 4px)}
 .wd-pop[data-side="above"]{bottom:calc((var(--n) - var(--r)) * 100% / var(--n) + 4px)}
-.wd-pop-btn{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;padding:var(--f-s1) var(--f-s2);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:600 15px/1.1 var(--f-ui-font);cursor:pointer;text-align:left}
+.wd-pop-btn{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;padding:var(--f-s1) var(--f-s2);border:2px solid transparent;border-radius:var(--f-r-card);color:var(--f-ink);font:600 15px/1.1 var(--f-ui-font);cursor:pointer;text-align:left;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .wd-pop-btn:hover{background:var(--f-ink);color:var(--f-bg)}
 .wd-pop-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .wd-pop-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
@@ -117,7 +117,7 @@
 .wd-conflict{color:var(--wd-warn);font-weight:600}
 /* Clues: a state icon, the suspects as portraits, and the reason when one is broken. */
 .wd-clues{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.wd-clue{width:100%;display:grid;grid-template-columns:28px 1fr;gap:var(--f-s3);align-items:start;min-height:44px;padding:var(--f-s2) var(--f-s3);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer;box-sizing:border-box}
+.wd-clue{width:100%;display:grid;grid-template-columns:28px 1fr;gap:var(--f-s3);align-items:start;min-height:44px;padding:var(--f-s2) var(--f-s3);border:2px solid transparent;border-radius:var(--f-r-card);color:var(--f-ink);font:inherit;font-size:17px;line-height:1.35;text-align:left;cursor:pointer;box-sizing:border-box;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .wd-clue:hover,.wd-clue.is-on,.wd-clue[aria-pressed="true"]{background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
 .wd-clue[aria-pressed="true"]{border-color:var(--f-ink)}
 .wd-clue:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
@@ -134,24 +134,24 @@
 .wd-nm{display:inline-flex;align-items:center;gap:var(--f-s1);font-weight:700;white-space:nowrap;vertical-align:bottom;margin-inline:var(--f-s1)}
 .wd-avwrap--s{vertical-align:middle}
 .wd-cluetext{word-spacing:0}
-.wd-tag{display:inline-block;margin-left:var(--f-s2);padding:0 var(--f-s2);border:1.5px solid currentColor;border-radius:4px;font-size:15px;font-weight:700}
+.wd-tag{display:inline-block;margin-left:var(--f-s2);padding:0 var(--f-s2);border:1.5px solid currentColor;border-radius:var(--f-r-card);font-size:15px;font-weight:700}
 .wd-why{display:block;margin-top:var(--f-s1);font-size:15px;font-weight:600;color:var(--wd-warn)}
-.wd-hint{padding:var(--f-s3);border:2px dashed var(--f-ink);border-radius:4px;font-size:17px}
+.wd-hint{padding:var(--f-s3);border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:var(--f-r-card);font-size:17px}
 .wd-hint--wrong{border-color:var(--wd-warn);border-style:solid}
 .wd-feedback{min-height:1.4em;margin:0}
 .wd-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .wd-actions .f-btn{min-height:52px;flex:1 1 auto}
 .wd-actions .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
-.wd-coach{padding:var(--f-s3) var(--f-s4);border:2px solid var(--f-ink);border-radius:4px;display:grid;gap:var(--f-s2);justify-items:start}
+.wd-coach{padding:var(--f-s3) var(--f-s4);border:0;border-radius:var(--f-r-card);display:grid;gap:var(--f-s2);justify-items:start}
 .wd-coach p{margin:0}
 .wd-coach-h{font-size:20px;font-weight:700}
-.wd-share{margin:0;padding:var(--f-s3);border:2px solid currentColor;border-radius:4px;white-space:pre-wrap;font:inherit;font-size:15px}
-.wd-done{display:grid;gap:var(--f-s3);padding:var(--f-s3);border:2px solid var(--f-ink);border-radius:4px;box-sizing:border-box;background:var(--f-bg)}
+.wd-share{margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card);white-space:pre-wrap;font:inherit;font-size:15px}
+.wd-done{display:grid;gap:var(--f-s3);padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card);box-sizing:border-box}
 .wd-result{font-size:20px;font-weight:700;margin:0}
 /* Setup */
 .wd-setup{display:grid;gap:var(--f-s4)}
 .wd-levels{display:grid;gap:var(--f-s2)}
-.wd-level{display:grid;gap:var(--f-s1);text-align:left;min-height:52px;padding:var(--f-s3) var(--f-s4);border:2px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;cursor:pointer}
+.wd-level{display:grid;gap:var(--f-s1);text-align:left;min-height:52px;padding:var(--f-s3) var(--f-s4);border:2px solid transparent;border-radius:var(--f-r-card);color:var(--f-ink);font:inherit;cursor:pointer;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .wd-level:hover{background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
 .wd-level:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .wd-level[aria-checked="true"]{background:var(--f-ink);color:var(--f-bg)}
@@ -167,3 +167,6 @@
   .wd-won .wd-cell::before{animation:wd-in .2s linear forwards;transform:none;animation-delay:0s}
   .wd-cell.wd-ruled{transition:none}
 }
+
+/* The table look: Whodunit grid wears a leaf green at the top and the foot (table.css). */
+body.f-std{--f-band:#2F471F}

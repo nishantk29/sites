@@ -1,6 +1,6 @@
 # Bluff Dice design
 
-Looks like the Game Night hub (`games/hub/DESIGN.md`): warm paper, ink type, Geist 900 headings, 3px ink outlines, 4px corners, hard offset shadows. The game takes its one accent from its hub tile. Uses the family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Looks like the Game Night hub (`games/hub/DESIGN.md`): warm paper, ink type, Geist 900 headings, 3px ink outlines, 4px corners, hard offset shadows. The game keeps its own gold as its one accent. Uses the family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,8 +8,8 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras:
 
 | Variable | Light | Dark (system) |
 | --- | --- | --- |
-| `--f-accent` | `#D18C5E` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) | same |
-| `--f-on-accent` | `#1B1A17` (6.3:1 on the accent) | same |
+| `--f-accent` | `#9A5A2B` (brown, with white text: the primary button fill and the one hero surface) | same |
+| `--f-on-accent` | `#FFFFFF` (about 5.4:1 on the brown) | same |
 | `--f-display-font` | `"Geist"` | same |
 | `--f-bg` | `#F4EFE6` | `#171613` |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` |
@@ -26,7 +26,7 @@ The page follows the system colour scheme. There is no toggle.
 - Buttons: the three family looks. Filled brown primary (52px), outlined secondary, red-outlined danger; 3px ink border, 4px corner, weight 700, sentence case. Small controls (Remove, Up, Down, Fewer, More, Menu, the six faces) are secondary buttons at 44px. A chosen face takes the primary fill, as the hub's pressed filters do. Each face button shows a small die (22px, hidden from screen readers) beside the word.
 - The raise button names the bid it places ("Bid 4 fives"). When the pick is not a legal raise it stays in place, marked `aria-disabled`, and a polite live line under it says "Go higher than the current bid."
 - "I'm playing too" is a toggle button with `aria-pressed` and a fixed label; an ink-filled box beside the label shows it is on.
-- One accent surface per screen: the kit's `.f-hero` card (brown, 3px ink outline, `5px 5px 0` ink shadow, ink text). Home, winner, cup and 404 pages use it for the title; the play screen uses it for the line of play (an `h1`) and the current bid.
+- One accent surface per screen: the kit's `.f-hero` card (brown, 3px ink outline, `5px 5px 0` ink shadow, white text). Home, winner, cup and 404 pages use it for the title; the play screen uses it for the line of play (an `h1`) and the current bid.
 - No kicker labels above headings, and no footer. Home and game over each have one "All games" link to the Game Night hub.
 - Other surfaces (`.sheet`, `.qr`, dice) use the same outline and a hard shadow. No blur, no gradients anywhere.
 - Focus ring: 3px ink, offset 3px. Taps 44px minimum.
@@ -54,6 +54,7 @@ Each page follows the shared design standard (`docs/design-standard.md`): a lead
 
 - Dice keep a paper face and ink pips in both schemes (they use `--f-bg` and `--f-ink`, so the dark die is cream-outlined on dark paper).
 - The QR code stays black on white so scanners can read it; it carries the ink outline and shadow.
+- In dark mode the cream outline against the brown fill is about 2:1; the brown fill against the dark paper is above it, so the shape still reads.
 
 ## Offline
 
@@ -69,3 +70,8 @@ Each page follows the shared design standard (`docs/design-standard.md`): a lead
 - Room screens use the shared look in `public/rooms/rooms.css` (from `packages/rooms`) inside this game's two panes: the code card with the QR on the lead pane, players and actions on the side pane. The make-or-join forms stack in one column in the side pane.
 - The table on a phone in a room is the pass-the-phone play screen with this phone's own dice shown under "Your dice". Raise and Call liar appear only on the phone whose turn it is. After a call every phone shows every cup, and any seated player can press Next round.
 - The phone settings in a room are animations, vibration and keep the screen on. There is no timer, so there is no sound setting.
+
+## The table look
+
+Bluff Dice wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an oxblood red: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

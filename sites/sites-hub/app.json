@@ -8,7 +8,25 @@
     "inspiredBy": [],
     "reusedCode": [
       {
-        "name": "Geist (typeface, via the nk design system)",
+        "name": "Young Serif (typeface for the headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/noirblancrouge/YoungSerif",
+        "files": [
+          "public/fonts/young-serif-400.woff2",
+          "public/fonts/young-serif-OFL.txt"
+        ]
+      },
+      {
+        "name": "Familjen Grotesk (typeface for the text)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+        "files": [
+          "public/fonts/familjen-grotesk-var.woff2",
+          "public/fonts/familjen-grotesk-OFL.txt"
+        ]
+      },
+      {
+        "name": "Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/vercel/geist-font",
         "files": [
@@ -17,15 +35,40 @@
         ]
       },
       {
-        "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
+        "name": "Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/Instrument/instrument-serif",
         "files": [
           "public/ds/fonts/instrument-serif-400.woff2",
           "public/ds/fonts/instrument-serif-OFL.txt"
         ]
+      },
+      {
+        "name": "three.js (draws the 3D scene on the front page)",
+        "licence": "MIT",
+        "url": "https://github.com/mrdoob/three.js",
+        "files": [
+          "public/stage-3d.js",
+          "public/stage-LICENSES.txt"
+        ]
+      },
+      {
+        "name": "topojson-client (reads the map on the globe)",
+        "licence": "ISC",
+        "url": "https://github.com/topojson/topojson-client",
+        "files": [
+          "public/stage-3d.js"
+        ]
+      },
+      {
+        "name": "world-atlas, from Natural Earth (the land shapes on the globe)",
+        "licence": "ISC; Natural Earth data is public domain",
+        "url": "https://github.com/topojson/world-atlas",
+        "files": [
+          "public/stage-3d.js"
+        ]
       }
     ],
-    "note": "The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party."
+    "note": "The 3D objects and their pictures are modelled for this site (tools/stage). The design-system copy in public/ds is first-party."
   }
 }

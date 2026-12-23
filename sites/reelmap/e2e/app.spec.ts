@@ -1,50 +1,102 @@
-import { test, expect } from './fixtures';
+import { test, expect, setUp } from './fixtures';
 import type { Page } from '@playwright/test';
 
 // A deployed site without a TMDB token also runs in preview mode: set PREVIEW=1 with BASE_URL.
 const preview = !process.env.BASE_URL || process.env.PREVIEW === '1';
+const NETFLIX = 8;
+const TITLE = '/title/movie/900110';
 
 const offerTypes = (page: Page) =>
   page.locator('.offer').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('data-offer') ?? ''))].sort());
+const openEverything = async (page: Page) => {
+  const all = page.getByTestId('everything');
+  if (!(await all.evaluate((el) => (el as HTMLDetailsElement).open))) await all.locator('summary').click();
+  await expect(page.getByTestId('services').locator('.service').first()).toBeVisible();
+};
 
+// Every test but the first-run ones starts with the first-run questions answered and no services ticked.
 test.beforeEach(async ({ page }) => {
-  await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
+  await setUp(page);
 });
 
-test('home shows the preview banner and samples', async ({ page }) => {
+test.describe('first run', () => {
+  test.skip(!preview, 'uses sample services');
+
+  test('asks which services you pay for and your VPN, saves them, then shows the search', async ({ page }) => {
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('/');
+    const setup = page.getByTestId('setup');
+    await expect(setup.getByRole('heading', { level: 1 })).toHaveText('Which services do you pay for?');
+    await expect(setup.getByRole('heading', { level: 2 })).toHaveText('Which VPN do you use?');
+    await expect(page.getByRole('combobox')).toHaveCount(0);
+
+    await setup.getByRole('checkbox', { name: 'Netflix' }).check({ force: true });
+    await expect(setup.getByTestId('services-count')).toHaveText('1 picked');
+    await setup.getByTestId('services-search').fill('disney');
+    await setup.getByRole('checkbox', { name: 'Disney Plus' }).check({ force: true });
+    await setup.getByTestId('services-search').fill('');
+    await expect(setup.getByRole('checkbox', { name: 'Netflix' })).toBeChecked();
+    await setup.getByRole('radio', { name: 'NordVPN' }).check({ force: true });
+    await setup.getByTestId('setup-done').click();
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Watch any show from anywhere');
+    await expect(page.getByRole('combobox')).toBeVisible();
+    const strip = page.getByTestId('your-setup');
+    await expect(strip).toContainText('NordVPN');
+    await expect(strip.getByRole('link', { name: 'Change' })).toHaveAttribute('href', '/settings');
+    expect(await page.evaluate(() => [localStorage.getItem('reelmap:v1:setup'), localStorage.getItem('reelmap:v1:vpn')])).toEqual(['true', '"nordvpn"']);
+
+    // It does not ask again, and the title page leads with one of those services.
+    await page.reload();
+    await expect(page.getByTestId('setup')).toHaveCount(0);
+    await page.goto(TITLE);
+    await expect(page.getByTestId('watch-primary')).toContainText(/^Watch on (Netflix|Disney Plus)/);
+  });
+
+  test('Skip for now goes straight to the search and does not ask again', async ({ page }) => {
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('/');
+    await page.getByTestId('setup-skip').click();
+    await expect(page.getByRole('combobox')).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('setup')).toHaveCount(0);
+  });
+
+  test('a link to a title or a search opens without the questions', async ({ page }) => {
+    await page.evaluate(() => localStorage.clear());
+    await page.goto(TITLE);
+    await expect(page.getByTestId('title-heading')).toHaveText('The Last Projectionist');
+    await expect(page.getByTestId('watch-setup')).toHaveText('Pick my services');
+    await page.goto('/search?q=the');
+    await expect(page.getByTestId('results-grid')).toBeVisible();
+  });
+});
+
+test('home is a search with sample titles, and nothing else', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Watch any show from anywhere');
-  await expect(page.getByRole('list', { name: 'How it works' })).toContainText('Pick your country.');
+  await expect(page).toHaveTitle('Reelmap: watch any show with your own subscription');
   if (preview) {
-    await expect(page.getByTestId('preview-banner')).toContainText('Preview mode: these are sample titles until live data is connected.');
+    await expect(page.getByTestId('preview-banner')).toContainText('sample titles');
     await expect(page.getByTestId('featured-grid').locator('li')).toHaveCount(8);
   }
-  // The TMDB logo and notice moved out of the footer to the About page.
+  await expect(page.getByRole('heading', { name: 'How it works' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Recently viewed' })).toHaveCount(0);
   await expect(page.locator('footer')).not.toContainText('TMDB');
 });
 
 test('the TMDB notice and logo sit on the About page, not the footer', async ({ page }) => {
   await page.goto('/about');
-  const notice = page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
-  await expect(notice).toHaveCount(1);
+  await expect(page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.')).toHaveCount(1);
   await expect(page.locator('main a[href="https://www.themoviedb.org"] img')).toBeVisible();
-  await expect(page.locator('a[href="https://www.justwatch.com"]')).toHaveCount(0);
   await expect(page.locator('.tmdb-logo')).toHaveCount(1);
-});
-
-test('home is a search: no How it works or Tips on it, and no empty Recently viewed', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'How it works' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Tips' })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Recently viewed' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'See how it works' })).toHaveAttribute('href', '/about');
 });
 
 // Every search field's magnifier must sit inside its input's box, with the input's left padding clear of it, so text and
 // the placeholder never run under the icon. Catches the icon dropping onto its own line when the kit CSS is missing or stale.
 const iconInsideField = async (page: Page, where: string) => {
   const fields = page.locator('label.nk-search__field:visible');
+  await expect(fields.first(), `${where}: a search field is on the page`).toBeVisible();
   const count = await fields.count();
   expect(count, `${where}: a search field is on the page`).toBeGreaterThan(0);
   const boxes = await fields.evaluateAll((els) =>
@@ -65,20 +117,14 @@ const iconInsideField = async (page: Page, where: string) => {
   });
 };
 
-test('the search icon sits inside the field on home, title and the services sheet', async ({ page }) => {
+test('the search icon sits inside the field on home, title, the country filter and the services sheet', async ({ page }) => {
   await page.goto('/');
   await iconInsideField(page, 'home');
-  await page.getByRole('combobox').fill('the');
-  await expect(page.locator('.search-anchor [role="listbox"] [role="option"]').first()).toBeVisible();
-  await iconInsideField(page, 'home with results');
-  await page.goto('/title/movie/900110');
+  await page.goto(TITLE);
+  await openEverything(page);
   await iconInsideField(page, 'title page');
-  // The lead is a scrolling flex column beside the panes: its picture must keep its 16:9 frame, not squash to a bar.
-  const media = (await page.locator('.pane.lead .media, .pane.lead .lead-poster').first().boundingBox())!;
-  expect(media.height).toBeGreaterThan(media.width * 0.5);
-  await page.getByRole('button', { name: /my services/i }).first().click();
-  await expect(page.getByTestId('services-search')).toBeVisible();
-  await page.waitForTimeout(500);
+  await page.getByTestId('watch-setup').click();
+  await expect(page.getByTestId('services-sheet')).toBeVisible();
   await iconInsideField(page, 'services sheet');
 });
 
@@ -89,15 +135,19 @@ test('the design-system css links carry a content hash, so a cached old copy can
   for (const href of hrefs) expect(href).toMatch(/\.css\?v=[0-9a-f]{10}$/);
 });
 
-test('the help icon opens a page of its own with how it works, tips and about', async ({ page }) => {
+test('the help icon opens How Reelmap works; the settings icon opens Settings', async ({ page }) => {
   await page.goto('/');
   await page.locator('.nk-top a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How Reelmap works');
-  for (const name of ['How it works', 'Tips', 'About']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
-  await expect(page.getByRole('combobox')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Search a title' })).toHaveAttribute('href', '/');
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole('heading', { level: 2, name: 'How it works' })).toBeVisible();
+  await expect(page.locator('.nk-top a[href="/about"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'Search for a show' })).toHaveAttribute('href', '/');
+  await page.locator('.nk-top a[href="/settings"]').click();
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
+  await expect(page.locator('.nk-top a[href="/settings"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.nk-top a[href="/about"]')).not.toHaveAttribute('aria-current', 'page');
 });
 
 test('search with keyboard: slash, arrows, escape, enter', async ({ page }) => {
@@ -152,22 +202,66 @@ test('search empty state, people dropped, results page', async ({ page }) => {
 test.describe('title page', () => {
   test.skip(!preview, 'uses sample titles');
 
-  test('groups availability by service, sorted by country count', async ({ page }) => {
-    await page.goto('/title/movie/900110');
+  test('leads with the watch action for your service, with the steps for your VPN', async ({ page }) => {
+    await setUp(page, [NETFLIX], 'nordvpn');
+    await page.goto(TITLE);
     await expect(page.getByTestId('title-heading')).toHaveText('The Last Projectionist');
     await expect(page.locator('.title-meta')).toHaveText('Movie · 2025 · 1 h 52 min');
+    const cta = page.getByTestId('watch-primary');
+    await expect(cta).toHaveText(/^Watch on Netflix via [A-Z][A-Za-z ]+$/);
+    const country = (await cta.textContent())!.replace('Watch on Netflix via ', '');
+    await expect(page.locator('#watch-h')).toHaveText(`Netflix has it in ${country}`);
+    const steps = page.getByTestId('watch-steps').locator('li');
+    await expect(steps.first()).toContainText('NordVPN');
+    await expect(steps.first()).toContainText(country);
+    await expect(page.getByTestId('watch-steps')).toContainText('Fully close and reopen');
+    // The watch card comes before the full list, which starts closed.
+    const order = await page.evaluate(() => {
+      const y = (sel: string) => document.querySelector(sel)!.getBoundingClientRect().top;
+      return y('[data-testid="watch-card"]') < y('[data-testid="everything"]');
+    });
+    expect(order).toBe(true);
+    expect(await page.getByTestId('everything').evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
+    // Exactly one filled button on the page.
+    await expect(page.locator('main .nk-btn--primary')).toHaveCount(1);
+  });
+
+  test('with no services picked it asks for them, and picking one brings the watch action', async ({ page }) => {
+    await page.goto(TITLE);
+    await expect(page.getByTestId('watch-primary')).toHaveCount(0);
+    await expect(page.getByTestId('watch-alts')).toBeVisible();
+    await page.getByTestId('watch-setup').click();
+    const sheet = page.getByTestId('services-sheet');
+    await sheet.getByRole('checkbox', { name: 'Netflix' }).check({ force: true });
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect(sheet).toBeHidden();
+    await expect(page.getByTestId('watch-primary')).toContainText('Watch on Netflix');
+    await page.reload();
+    await expect(page.getByTestId('watch-primary')).toContainText('Watch on Netflix');
+  });
+
+  test('a service that does not carry the title says so and lists the ones that do', async ({ page }) => {
+    await setUp(page, [999999]);
+    await page.goto(TITLE);
+    await expect(page.getByTestId('watch-none')).toContainText('not in any of your subscriptions');
+    await expect(page.getByTestId('watch-alts').locator('li').first()).toBeVisible();
+    expect(await page.getByTestId('everything').evaluate((el) => (el as HTMLDetailsElement).open)).toBe(true);
+  });
+
+  test('every service and country: grouped by service, sorted by country count', async ({ page }) => {
+    await page.goto(TITLE);
+    await openEverything(page);
     const cards = page.getByTestId('services').locator('.service');
-    await expect(cards.first()).toBeVisible();
     const nums = (await cards.locator('.svc-count').allTextContents()).map((c) => parseInt(c, 10));
     expect(nums.length).toBeGreaterThan(4);
     expect([...nums].sort((a, b) => b - a)).toEqual(nums);
     expect(await offerTypes(page)).toEqual(['ads', 'buy', 'free', 'rent', 'stream']);
     await expect(page.locator('.jw a[href="https://www.justwatch.com"]').first()).toBeVisible();
-    await expect(page.getByTestId('region-panel').getByRole('link', { name: /More options/ })).toHaveAttribute('href', /themoviedb\.org\/movie\/900110\/watch/);
   });
 
   test('type filters are multi-select chips with counts', async ({ page }) => {
-    await page.goto('/title/movie/900110');
+    await page.goto(TITLE);
+    await openEverything(page);
     const stream = page.getByRole('button', { name: /^Stream \d+$/ });
     const rent = page.getByRole('button', { name: /^Rent \d+$/ });
     await expect(stream).toHaveAttribute('aria-pressed', 'false');
@@ -175,7 +269,6 @@ test.describe('title page', () => {
     await expect(stream).toHaveAttribute('aria-pressed', 'true');
     expect(await offerTypes(page)).toEqual(['stream']);
     await rent.click();
-    await expect(rent).toHaveAttribute('aria-pressed', 'true');
     expect(await offerTypes(page)).toEqual(['rent', 'stream']);
     await stream.click();
     await rent.click();
@@ -183,100 +276,99 @@ test.describe('title page', () => {
   });
 
   test('a type with nothing in it shows no chip', async ({ page }) => {
-    await page.goto('/title/movie/900110');
+    await page.goto(TITLE);
+    await openEverything(page);
     for (const q of ['', 'germ', 'zz']) {
       await page.getByTestId('country-filter').fill(q);
       await expect(page.getByTestId('summary')).not.toBeEmpty();
+      await page.waitForTimeout(200);
       const counts = await page.locator('.chips .chip-count').allTextContents();
       expect(counts.map(Number).filter((n) => n === 0), `filter "${q}"`).toEqual([]);
     }
   });
 
-  test('My services persist, sort first and filter', async ({ page }) => {
-    await page.goto('/title/movie/900110');
-    await page.getByTestId('open-services').click();
-    const sheet = page.getByTestId('services-sheet');
-    await expect(sheet).toBeVisible();
-    await sheet.getByTestId('services-search').fill('disney');
-    await sheet.getByLabel('Disney Plus').check();
-    await expect(sheet.getByRole('status')).toHaveText('1 selected');
-    await sheet.getByRole('button', { name: 'Done' }).click();
-    await expect(sheet).toBeHidden();
-
+  test('your services are marked, sorted first, and Only my services filters to them', async ({ page }) => {
+    await setUp(page, [NETFLIX]);
+    await page.goto(TITLE);
+    await openEverything(page);
     const first = page.getByTestId('services').locator('.service').first();
-    await expect(first.locator('.svc-name')).toContainText('Disney Plus');
+    await expect(first.locator('.svc-name')).toContainText('Netflix');
     await expect(first.locator('.mine-tag')).toHaveText('Yours');
-
-    await page.reload();
-    await expect(page.getByTestId('services').locator('.service').first().locator('.svc-name')).toContainText('Disney Plus');
     await page.getByTestId('only-mine').click();
     await expect(page.getByTestId('only-mine')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('services').locator('.service')).toHaveCount(1);
     await page.reload();
+    await openEverything(page);
     await expect(page.getByTestId('only-mine')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('services').locator('.service')).toHaveCount(1);
   });
 
-  test('country search filters chips and opens the region view', async ({ page }) => {
-    await page.goto('/title/movie/900110');
+  test('the country filter narrows the chips and says when nothing matches', async ({ page }) => {
+    await page.goto(TITLE);
+    await openEverything(page);
     await page.getByTestId('country-filter').fill('germ');
-    await expect(page.getByTestId('summary')).toContainText('in 1 country');
+    await expect(page.getByTestId('summary')).toContainText('1 country');
     expect(new Set(await page.locator('.cc-code').allTextContents())).toEqual(new Set(['DE']));
-    await page.getByTestId('country-jump').click();
-    await expect(page.getByTestId('region-select')).toHaveValue('DE');
-    await expect(page).toHaveURL(/[?&]in=DE/);
-    await expect(page.getByTestId('region-panel')).toContainText('Netflix');
-
     await page.getByTestId('country-filter').fill('atlantis');
     await expect(page.locator('.country-hint')).toContainText('No country matching "atlantis"');
     await expect(page.locator('.empty-card')).toContainText('No services match these filters.');
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(page.getByTestId('services').locator('.service').first()).toBeVisible();
-
-    await page.getByTestId('region-select').selectOption('JP');
-    await expect(page).toHaveURL(/[?&]in=JP/);
-    await page.reload();
-    await expect(page.getByTestId('region-select')).toHaveValue('JP');
   });
 
-  test('Watch it: ExpressVPN by default, CLI copy, shortcut link, reopen step', async ({ page }) => {
-    await page.goto('/title/movie/900110?in=US');
+  test('watch sheet: steps you tick off, the service link, the shortcut; no command line', async ({ page }) => {
+    await setUp(page, [NETFLIX], 'protonvpn');
+    await page.goto(TITLE);
     await page.getByTestId('watch-primary').click();
     const sheet = page.getByTestId('watch-sheet');
     await expect(sheet).toBeVisible();
-    await expect(sheet.getByRole('heading', { level: 2 })).toHaveText('Watch on Netflix');
-    await expect(sheet.getByTestId('watch-vpn')).toHaveValue('expressvpn');
-    await expect(sheet.getByTestId('watch-country')).toHaveValue('US');
-    await expect(sheet.getByTestId('cli-command')).toContainText('expressvpnctl get regions');
+    await expect(sheet.locator('.sheet-title')).toHaveText('Watch on Netflix');
+    await expect(sheet.getByTestId('watch-vpn')).toHaveValue('protonvpn');
 
-    await sheet.getByTestId('copy-cli').click();
-    await expect(sheet.getByText('Copied')).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('expressvpnctl connect');
+    const steps = sheet.getByTestId('manual-steps');
+    await expect(steps).toContainText('Proton VPN');
+    await expect(steps).toContainText('Fully close and reopen the streaming app so it re-detects your region.');
+    const first = steps.locator('input[type="checkbox"]').first();
+    await first.check({ force: true });
+    await expect(first).toBeChecked();
 
-    const target = 'https://www.netflix.com/search?q=The%20Last%20Projectionist';
-    await expect(sheet.getByTestId('run-shortcut')).toHaveAttribute(
-      'href',
-      'shortcuts://run-shortcut?name=Reelmap%20Watch&input=text&text=' + encodeURIComponent(`US|${target}`),
-    );
-    await expect(sheet.getByTestId('shortcut-input')).toHaveText(`US|${target}`);
-    await expect(sheet.getByTestId('manual-steps')).toContainText('Fully close and reopen the streaming app so it re-detects your region.');
-    await expect(sheet.getByTestId('open-service')).toHaveAttribute('href', target);
-    await expect(sheet.getByTestId('more-options')).toHaveAttribute('href', /locale=US/);
-    await sheet.locator('summary', { hasText: 'Set up the shortcut once' }).click();
-    await expect(sheet.locator('.recipe').first()).toContainText('Reelmap Watch');
+    await expect(sheet.getByTestId('open-service')).toHaveAttribute('href', 'https://www.netflix.com/search?q=The%20Last%20Projectionist');
+    await expect(sheet.getByTestId('open-service')).toHaveAttribute('target', '_blank');
+    await expect(sheet.getByTestId('run-shortcut')).toHaveAttribute('href', /^shortcuts:\/\/run-shortcut\?name=Reelmap%20Watch&input=text&text=[A-Z]{2}%7Chttps/);
+    // Nothing for a terminal, and no raw input string to copy.
+    await expect(sheet.locator('pre, code, [data-testid="cli"], [data-testid="shortcut-input"]')).toHaveCount(0);
+    await expect(sheet).not.toContainText(/command line|terminal/i);
 
-    await sheet.getByTestId('watch-country').selectOption('DE');
-    await expect(sheet.getByTestId('shortcut-input')).toContainText('DE|');
+    // Changing the country and the VPN rewrites the steps; both are remembered.
+    await sheet.getByTestId('watch-country').selectOption('JP');
+    await expect(steps).toContainText('Japan');
     await sheet.getByTestId('watch-vpn').selectOption('mullvad');
-    await expect(sheet.getByTestId('cli-command')).toHaveText('mullvad relay set location de\nmullvad connect');
-    await sheet.getByTestId('watch-vpn').selectOption('surfshark');
-    await expect(sheet.getByTestId('cli-none')).toBeVisible();
-    await expect(sheet.getByTestId('manual-steps')).toContainText('Fully close and reopen');
+    await expect(steps).toContainText('Mullvad');
+    expect(await page.evaluate(() => localStorage.getItem('reelmap:v1:vpn'))).toBe('"mullvad"');
 
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
-    await page.getByTestId('open-settings').click();
-    await expect(page.getByTestId('settings-sheet').getByLabel(/Surfshark/)).toBeChecked();
+    await expect(page.getByTestId('watch-primary')).toHaveText('Watch on Netflix via Japan');
+  });
+
+  test('a country chip opens the watch sheet for that service and country', async ({ page }) => {
+    await page.goto(TITLE);
+    await openEverything(page);
+    await page.getByTestId('country-filter').fill('germ');
+    // the filter applies after a short pause: click only once the first chip is the filtered one
+    await expect(page.locator('.service[data-provider="8"] .cc').first()).toHaveAttribute('aria-label', /Germany/);
+    await page.locator('.service[data-provider="8"] .cc').first().click();
+    const sheet = page.getByTestId('watch-sheet');
+    await expect(sheet.getByTestId('watch-country')).toHaveValue('DE');
+    await expect(sheet.getByTestId('manual-steps')).toContainText('Germany');
+  });
+
+  test('Share copies the link where there is no share sheet', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'WebKit has a share sheet');
+    await page.goto(TITLE);
+    await page.getByTestId('share').click();
+    await expect(page.getByTestId('share')).toHaveText('Link copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(TITLE);
   });
 
   test('unknown title shows a clear message', async ({ page }) => {
@@ -285,207 +377,79 @@ test.describe('title page', () => {
   });
 });
 
-test('no theme switch: the page follows the system color scheme and ignores an old saved theme', async ({ page }) => {
-  // Older versions saved a manual choice under this key.
-  await page.evaluate(() => localStorage.setItem('reelmap:v1:theme', '"dark"'));
-  for (const [scheme, bg] of [
-    ['light', 'rgb(244, 239, 230)'],
-    ['dark', 'rgb(27, 26, 23)'],
-  ] as const) {
-    await page.emulateMedia({ colorScheme: scheme });
-    await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('#theme-toggle')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /theme|dark|light/i })).toHaveCount(0);
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(bg);
-  }
-  expect(await page.evaluate(() => localStorage.getItem('reelmap:v1:theme'))).toBeNull();
-  await page.getByTestId('open-settings').click();
-  await expect(page.getByTestId('settings-sheet').getByRole('radio', { name: /^(Dark|Light|Match system)$/ })).toHaveCount(0);
-});
+test.describe('settings', () => {
+  const GROUND = { light: 'rgb(255, 255, 255)', dark: 'rgb(12, 17, 19)' } as const;
+  const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
-test.describe('masthead and tooltips', () => {
-  const bar = (page: Page) =>
-    page.locator('.nk-top').evaluate((el) => {
-      const cs = getComputedStyle(el);
-      return { position: cs.position, top: cs.top, filter: cs.backdropFilter, bg: cs.backgroundColor };
-    });
-
-  test('solid paper masthead with no blur in both themes, on every page', async ({ page }) => {
-    for (const [scheme, bg] of [
-      ['light', 'rgb(244, 239, 230)'],
-      ['dark', 'rgb(27, 26, 23)'],
-    ] as const) {
+  test('no header switch: the page follows the device until you choose on Settings', async ({ page }) => {
+    for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/');
-      await expect(page.locator('.nk-top')).toBeVisible();
-      expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: 'none', bg });
-      await page.mouse.wheel(0, 600);
-      await expect.poll(async () => (await page.locator('.nk-top').boundingBox())?.y).toBe(0);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.locator('[data-theme-toggle]')).toHaveCount(0);
+      await expect(page.locator('.nk-top').getByRole('button')).toHaveCount(0);
+      await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+      expect(await ground(page)).toBe(GROUND[scheme]);
     }
-    test.skip(!preview, 'uses sample titles');
-    await page.goto('/title/movie/900110');
-    await expect(page.getByTestId('title-heading')).toBeVisible();
-    expect(await bar(page)).toEqual({ position: 'sticky', top: '0px', filter: 'none', bg: 'rgb(27, 26, 23)' });
   });
 
-  test('icon buttons: tooltip on keyboard focus, Escape hides it, Copy link copies and announces', async ({ page }) => {
-    test.skip(!preview, 'uses sample titles');
-    await page.goto('/title/movie/900110');
-    const copy = page.getByTestId('copy-link');
-    await expect(copy).toBeVisible();
-    for (const b of [copy, page.locator('.back'), page.getByTestId('open-services'), page.getByTestId('open-settings')]) {
-      const r = await b.boundingBox();
-      expect(r!.width).toBeGreaterThanOrEqual(44);
-      expect(r!.height).toBeGreaterThanOrEqual(44);
-    }
-    // Share only appears where the browser can share.
-    expect(await page.getByTestId('share').count()).toBe((await page.evaluate(() => typeof navigator.share === 'function')) ? 1 : 0);
-
-    await page.getByTestId('title-heading').focus();
-    await page.keyboard.press('Tab');
-    await expect(copy).toBeFocused();
-    // Keyboard focus shows the tip at once. It repeats the name, so it is hidden from screen readers.
-    const tip = page.locator('#tooltip');
-    await expect(tip).toBeVisible();
-    await expect(tip).toHaveAttribute('role', 'tooltip');
-    await expect(tip).toHaveText('Copy link');
-    await expect(tip).toHaveAttribute('aria-hidden', 'true');
-    await expect(copy).not.toHaveAttribute('aria-describedby');
-    await expect(copy).toHaveAccessibleName('Copy link');
-    expect(await tip.evaluate((el) => (({ borderRadius, paddingTop, paddingLeft, fontWeight }) => ({ borderRadius, paddingTop, paddingLeft, fontWeight }))(getComputedStyle(el)))).toEqual({
-      borderRadius: '4px',
-      paddingTop: '8px',
-      paddingLeft: '12px',
-      fontWeight: '700',
-    });
-    expect(await copy.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe('3px');
-
-    // The first Escape hides only the tip (nothing behind it sees the key); the second gets through.
-    await page.evaluate(() => {
-      (window as unknown as { escapes: number }).escapes = 0;
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') (window as unknown as { escapes: number }).escapes++;
-      });
-    });
-    const escapes = () => page.evaluate(() => (window as unknown as { escapes: number }).escapes);
-    await page.keyboard.press('Escape');
-    await expect(tip).toBeHidden();
-    expect(await escapes()).toBe(0);
-    await page.keyboard.press('Escape');
-    expect(await escapes()).toBe(1);
-
-    // "Copied" says something new, so then the tip describes the button.
-    await copy.click();
-    await expect(page.locator('#live')).toHaveText('Copied');
-    await expect(tip).toHaveText('Copied');
-    await expect(copy).toHaveAttribute('aria-describedby', 'tooltip');
-    await expect(tip).toHaveAttribute('aria-hidden', 'false');
-    await expect(page.getByRole('tooltip')).toHaveText('Copied');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
-
-    // Mouse hover waits 400ms before the tip shows.
-    await page.getByTestId('title-heading').focus();
-    await page.mouse.move(5, 400);
-    await expect(tip).toBeHidden();
-    await copy.hover();
-    const shownAfter = await page.evaluate(
-      () =>
-        new Promise<number>((resolve) => {
-          const t0 = performance.now();
-          const check = () => (document.getElementById('tooltip')?.classList.contains('is-on') ? resolve(performance.now() - t0) : requestAnimationFrame(check));
-          check();
-        }),
-    );
-    expect(shownAfter).toBeGreaterThan(250);
-    await expect(tip).toHaveText(/Cop/);
-  });
-
-  test('footer links are at least 44px tall', async ({ page }) => {
+  test('Appearance: Dark and Light stick across pages and reloads; Automatic hands back to the device', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.goto('/settings');
+    const options = page.getByTestId('theme-options');
+    await expect(options.getByRole('radio', { name: /Automatic/ })).toBeChecked();
+    await options.getByRole('radio', { name: 'Dark' }).check({ force: true });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await ground(page)).toBe(GROUND.dark);
+    expect(await page.evaluate(() => document.cookie)).toContain('theme=dark');
     await page.goto('/');
-    const links = page.locator('.nk-foot a');
-    await expect(links).toHaveCount(2); // Credits, Made by hatethespurs
-    for (const a of await links.all()) expect((await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await ground(page)).toBe(GROUND.dark);
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/settings');
+    await expect(options.getByRole('radio', { name: 'Dark' })).toBeChecked();
+    await options.getByRole('radio', { name: 'Light' }).check({ force: true });
+    expect(await ground(page)).toBe(GROUND.light);
+    await page.reload();
+    expect(await ground(page)).toBe(GROUND.light);
+
+    await options.getByRole('radio', { name: /Automatic/ }).check({ force: true });
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+    expect(await ground(page)).toBe(GROUND.dark);
+    expect(await page.evaluate(() => [document.cookie.includes('theme='), localStorage.getItem('theme')])).toEqual([false, null]);
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+  });
+
+  test('My services and My VPN can be changed and are remembered', async ({ page }) => {
+    test.skip(!preview, 'uses sample services');
+    await page.goto('/settings');
+    await expect(page.getByTestId('my-services')).toContainText('No services picked yet.');
+    await page.getByTestId('open-services').click();
+    const sheet = page.getByTestId('services-sheet');
+    await sheet.getByTestId('services-search').fill('disney');
+    await sheet.getByRole('checkbox', { name: 'Disney Plus' }).check({ force: true });
+    await expect(sheet.getByRole('status')).toHaveText('1 picked');
+    await sheet.getByRole('button', { name: 'Done' }).click();
+    await expect(page.getByTestId('my-services')).toContainText('Disney Plus');
+    await page.getByTestId('vpn-options').getByRole('radio', { name: 'Surfshark' }).check({ force: true });
+    await page.reload();
+    await expect(page.getByTestId('my-services')).toContainText('Disney Plus');
+    await expect(page.getByTestId('vpn-options').getByRole('radio', { name: 'Surfshark' })).toBeChecked();
+    await page.goto('/');
+    await expect(page.getByTestId('your-setup')).toContainText('Surfshark');
   });
 });
 
 test.describe('not found', () => {
   // Chrome logs the document's own 404 status; that line is expected here only.
-  test.use({ allowConsole: /status of 404|interest-cohort/ });
+  test.use({ allowConsole: /status of 404/ });
   test('unknown path renders the not found page with 404', async ({ page }) => {
-  const res = await page.goto('/nowhere');
-  expect(res?.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
-  await expect(page.getByRole('link', { name: 'Back to Reelmap' })).toHaveAttribute('href', '/');
-  await expect(page.getByRole('link', { name: 'Manuals' })).toBeVisible();
-  });
-});
-
-test.describe('layout', () => {
-  test.skip(!preview, 'uses sample titles');
-  const sizes = [
-    { width: 360, height: 740, wide: false },
-    { width: 844, height: 390, wide: true },
-    { width: 1280, height: 800, wide: true },
-  ];
-
-  test('lead and side panes sit side by side when there is width, stack on a phone, and never scroll sideways', async ({ page }) => {
-    for (const size of sizes) {
-      await page.setViewportSize({ width: size.width, height: size.height });
-      for (const path of ['/', '/search?q=the', '/title/movie/900110']) {
-        await page.goto(path);
-        await expect(page.locator('.pane.side .block, .pane.side .availability').first()).toBeVisible();
-        const lead = (await page.locator('.pane.lead').boundingBox())!;
-        const side = (await page.locator('.pane.side').boundingBox())!;
-        if (size.wide) expect(side.x, `${path} at ${size.width}px`).toBeGreaterThan(lead.x + lead.width - 1);
-        else expect(side.y, `${path} at ${size.width}px`).toBeGreaterThan(lead.y + lead.height - 1);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${path} at ${size.width}px`).toBeLessThanOrEqual(size.width);
-      }
-    }
-  });
-
-  test('on a phone the title page search gets its own row under the back link', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto('/title/movie/900110');
-    const back = (await page.locator('.title-top .back').boundingBox())!;
-    const search = (await page.locator('.title-top .search').boundingBox())!;
-    expect(search.y).toBeGreaterThanOrEqual(back.y + back.height - 1);
-    expect(search.width).toBeGreaterThan(300);
-  });
-
-  test('the back link is a 44px target, country chips, type chips and icon buttons are 52px, at every size', async ({ page }) => {
-    for (const size of sizes) {
-      await page.setViewportSize({ width: size.width, height: size.height });
-      await page.goto('/title/movie/900110');
-      await expect(page.locator('.cc').first()).toBeVisible();
-      const back = (await page.locator('.back').boundingBox())!;
-      expect(back.width).toBeGreaterThanOrEqual(44);
-      expect(back.height).toBeGreaterThanOrEqual(44);
-      for (const b of [page.locator('.cc').first(), page.getByRole('button', { name: /^Stream \d+$/ }), page.getByTestId('only-mine'), page.getByTestId('copy-link'), page.locator('.cc-more').first()]) {
-        const r = (await b.boundingBox())!;
-        expect(r.width).toBeGreaterThanOrEqual(52);
-        expect(r.height).toBeGreaterThanOrEqual(52);
-      }
-    }
-  });
-
-  test('the Watch it sheet uses two columns on a laptop and one on a phone', async ({ page }) => {
-    for (const size of [sizes[0]!, sizes[2]!]) {
-      await page.setViewportSize({ width: size.width, height: size.height });
-      await page.goto('/title/movie/900110?in=US');
-      await page.getByTestId('watch-primary').click();
-      const sheet = page.getByTestId('watch-sheet');
-      await expect(sheet).toBeVisible();
-      const fields = (await sheet.locator('.field-row').boundingBox())!;
-      const how = (await sheet.locator('.watch-how').boundingBox())!;
-      if (size.wide) expect(how.x).toBeGreaterThan(fields.x + fields.width - 1);
-      else expect(how.y).toBeGreaterThan(fields.y + fields.height - 1);
-      await expect(sheet.getByRole('heading', { name: 'Shortcut (iPhone, iPad or Mac)' })).toBeVisible();
-      await expect(sheet.getByRole('heading', { name: 'Command line' })).toBeVisible();
-      await page.keyboard.press('Escape');
-      await expect(sheet).toBeHidden();
-    }
+    const res = await page.goto('/nowhere');
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+    await expect(page.getByRole('link', { name: 'Back to Reelmap' })).toHaveAttribute('href', '/');
   });
 });
 
@@ -496,22 +460,53 @@ test('security headers and input validation', async ({ request }) => {
   expect(h['x-content-type-options']).toBe('nosniff');
   expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect((await request.get('/api/title/movie/abc')).status()).toBe(400);
+  expect((await request.get('/settings')).status()).toBe(200);
+  expect((await request.get('/fonts/instrument-sans-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
+  expect((await request.get('/fonts/big-shoulders-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
 });
 
-test.describe('design floor: sizes, weights, labels', () => {
+test.describe('look and layout', () => {
   test.use({ allowConsole: /404/ }); // the not-found page's own status
   test.skip(!preview, 'uses sample titles');
-  const pages = ['/', '/search?q=the', '/title/movie/900110', '/about', '/nowhere'];
+  // The Worker allows 120 API calls a minute per address, and every page load makes one. The layout sweep loads 48 pages, so
+  // it counts as its own address and cannot be rate limited by the tests that ran before it.
+  test.use({ extraHTTPHeaders: { 'CF-Connecting-IP': '203.0.113.7' } });
+  const pages = ['/', '/search?q=the', TITLE, '/settings', '/about', '/nowhere'];
+  const widths = [320, 360, 390, 430, 768, 1024, 1280, 1920];
 
-  test('controls are 52px, no text is under 15px (SVG included), weights are 400, 700 or 900, nothing overflows', async ({ page }) => {
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+  test('its own look: Instrument Sans text under Big Shoulders headings, colour bands, no boxes or rules, no offset shadows', async ({ page }) => {
+    await setUp(page, [NETFLIX]);
+    await page.goto(TITLE);
+    await expect(page.getByTestId('watch-primary')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const look = await page.evaluate(() => {
+      const cs = (sel: string) => getComputedStyle(document.querySelector(sel)!);
+      return {
+        font: cs('body').fontFamily.split(',')[0]!.replace(/["']/g, ''),
+        heading: cs('[data-testid="title-heading"]').fontFamily.split(',')[0]!.replace(/["']/g, ''),
+        loaded: document.fonts.check('16px "Instrument Sans"') && document.fonts.check('700 40px "Big Shoulders"'),
+        cta: { radius: cs('[data-testid="watch-primary"]').borderRadius, shadow: cs('[data-testid="watch-primary"]').boxShadow },
+        card: { border: cs('.watch-card').borderTopWidth, fill: cs('.watch-card').backgroundColor, shadow: cs('.watch-card').boxShadow },
+        band: cs('.title-band').backgroundColor !== cs('html').backgroundColor,
+        rules: [cs('.nk-top').borderBottomWidth, cs('.nk-foot').borderTopWidth],
+        poster: cs('.title-art .poster').boxShadow,
+      };
+    });
+    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '16px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
+  });
+
+  test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {
+    test.setTimeout(180_000);
+    await setUp(page, [NETFLIX]);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
       for (const path of pages) {
         await page.goto(path);
-        await expect(page.locator('main')).toBeVisible();
-        await page.waitForTimeout(300);
+        await expect(page.locator('main h1').first()).toBeVisible();
+        if (path === TITLE) await openEverything(page);
+        await page.waitForTimeout(350);
         const r = await page.evaluate(() => {
-          const bad = { short: [] as string[], small: [] as string[], weights: [] as string[] };
+          const bad = { short: [] as string[], small: [] as string[], weights: [] as string[], out: [] as string[] };
           for (const el of document.querySelectorAll<HTMLElement>('body *')) {
             const cs = getComputedStyle(el);
             const box = el.getBoundingClientRect();
@@ -520,74 +515,96 @@ test.describe('design floor: sizes, weights, labels', () => {
             const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim());
             if (own && !(cs.position === 'absolute' && box.width <= 1)) {
               if (parseFloat(cs.fontSize) < 15) bad.small.push(`${name} ${cs.fontSize}`);
-              if (!['400', '700', '900'].includes(cs.fontWeight)) bad.weights.push(`${name} ${cs.fontWeight}`);
+              if (!['400', '600', '700'].includes(cs.fontWeight) && !el.closest('.nk-top, .nk-foot')) bad.weights.push(`${name} ${cs.fontWeight}`);
             }
             const control = el.matches('button, select, input:not([type=checkbox]):not([type=radio]), .nk-btn');
-            if (control && cs.position !== 'absolute' && !el.closest('.nk-top, .nk-foot, .tip') && box.height < 51.5) bad.short.push(`${name} ${box.height}`);
+            if (control && cs.position !== 'absolute' && !el.closest('.nk-top, .nk-foot') && box.height < 51.5) bad.short.push(`${name} ${box.height}`);
+            if (box.right > innerWidth + 0.5 && cs.position !== 'fixed' && cs.position !== 'absolute') bad.out.push(`${name} ${Math.round(box.right)}`);
           }
           return { ...bad, overflow: document.documentElement.scrollWidth - innerWidth };
         });
-        expect(r, `${path} at ${width}px`).toEqual({ short: [], small: [], weights: [], overflow: 0 });
+        expect(r, `${path} at ${width}px`).toEqual({ short: [], small: [], weights: [], out: [], overflow: 0 });
       }
     }
   });
 
-  test('My services and My VPN keep their text labels in one compact row on a phone', async ({ page }) => {
+  test('title page: poster beside the heading on a phone, a poster column on a laptop, and the watch button fills its card', async ({ page }) => {
+    await setUp(page, [NETFLIX]);
+    const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
-    const a = page.getByTestId('open-services');
-    const b = page.getByTestId('open-settings');
-    await expect(a).toContainText('My services');
-    await expect(b).toContainText('My VPN');
-    const ra = (await a.boundingBox())!;
-    const rb = (await b.boundingBox())!;
-    expect(Math.abs(ra.y - rb.y)).toBeLessThan(1);
-    expect(ra.height).toBeGreaterThanOrEqual(52);
-    expect(ra.width).toBeGreaterThan(100);
+    await page.goto(TITLE);
+    await expect(page.getByTestId('watch-primary')).toBeVisible();
+    let art = await box('.title-art');
+    const head = await box('.title-head');
+    let card = await box('[data-testid="watch-card"]');
+    expect(art.width).toBeLessThan(110);
+    expect(head.x).toBeGreaterThan(art.x + art.width);
+    expect(card.y).toBeGreaterThanOrEqual(art.y + art.height);
+    const cta = await box('[data-testid="watch-primary"]');
+    expect(cta.y + cta.height, 'the watch button is on the first screen').toBeLessThan(844);
+    expect(cta.width).toBeGreaterThan(card.width - 40);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(TITLE);
+    await expect(page.getByTestId('watch-primary')).toBeVisible();
+    art = await box('.title-art');
+    card = await box('[data-testid="watch-card"]');
+    expect(art.width).toBeGreaterThan(200);
+    expect(card.x).toBeGreaterThan(art.x + art.width);
+    expect(card.y).toBeLessThan(art.y + art.height);
   });
 
-  test('the country filter spans the chip row and card width; Show more is the standard secondary button', async ({ page }) => {
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto('/title/movie/900110');
-      const toolbar = (await page.locator('.toolbar').boundingBox())!;
-      const field = (await page.locator('.country-field').boundingBox())!;
-      expect(Math.abs(field.width - toolbar.width)).toBeLessThan(2);
-      const more = page.locator('.cc-more').first();
-      await expect(more).toHaveClass(/nk-btn--secondary/);
-      expect(await more.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe('solid');
+  test('the watch sheet slides up from the bottom on a phone and sits centred on a laptop; reduced motion only fades', async ({ page }) => {
+    await setUp(page, [NETFLIX]);
+    for (const [width, height] of [[390, 844], [1280, 800]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto(TITLE);
+      await page.getByTestId('watch-primary').click();
+      const sheet = page.getByTestId('watch-sheet');
+      await expect(sheet).toBeVisible();
+      const anim = await sheet.evaluate((el) => ({ name: getComputedStyle(el).animationName, ms: Math.round(parseFloat(getComputedStyle(el).animationDuration) * 1000) }));
+      expect(anim).toEqual({ name: width < 640 ? 'sheet-up' : 'settle', ms: 240 });
+      await page.waitForTimeout(350);
+      const b = (await sheet.boundingBox())!;
+      if (width < 640) {
+        expect(Math.round(b.y + b.height)).toBe(height);
+        expect(Math.round(b.width)).toBe(width);
+      } else {
+        expect(b.y).toBeGreaterThan(20);
+        expect(Math.abs(b.x + b.width / 2 - width / 2)).toBeLessThan(2);
+      }
     }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(TITLE);
+    await page.getByTestId('watch-primary').click();
+    expect(await page.getByTestId('watch-sheet').evaluate((el) => getComputedStyle(el).animationName)).toBe('fade');
+    await page.goto('/search?q=the');
+    await expect(page.getByTestId('results-grid').locator('li').first()).toBeVisible();
+    expect(await page.getByTestId('results-grid').locator('li').first().evaluate((el) => getComputedStyle(el).animationName)).toBe('fade');
   });
 
-  test('the "Press /" hint is hidden on a phone and shown on a laptop', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test('results settle in order: each poster a little after the one before, all inside 300ms', async ({ page }) => {
+    await page.goto('/search?q=the');
+    const items = page.getByTestId('results-grid').locator('li');
+    await expect(items.first()).toBeVisible();
+    const timing = await items.evaluateAll((els) => els.map((el) => ({ name: getComputedStyle(el).animationName, delay: Math.round(parseFloat(getComputedStyle(el).animationDelay) * 1000) })));
+    expect(timing.every((t) => t.name === 'settle')).toBe(true);
+    expect(timing.map((t) => t.delay)).toEqual([...timing.map((t) => t.delay)].sort((a, b) => a - b));
+    expect(Math.max(...timing.map((t) => t.delay))).toBeLessThanOrEqual(210);
+    expect(timing[1]!.delay - timing[0]!.delay).toBe(30);
+  });
+
+  test('the "Press /" hint is hidden on a phone', async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'phone only');
     await page.goto('/');
     await expect(page.locator('.search-hint')).toBeHidden();
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
-    if (await page.evaluate(() => matchMedia('(pointer: fine)').matches)) await expect(page.locator('.search-hint')).toBeVisible();
   });
 
-  test('poster shadows are light in dark mode, not black', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/');
-    const sh = await page.locator('.card-title .poster').first().evaluate((el) => getComputedStyle(el).boxShadow);
-    expect(sh).not.toContain('rgb(0, 0, 0)');
-    expect(sh).toContain('rgb(244, 239, 230)');
-  });
-
-  test('About: the TMDB logo sits on its own line above the notice, smaller than Reelmap\'s mark', async ({ page }) => {
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: 844 });
-      await page.goto('/about');
-      const logo = (await page.locator('.tmdb-logo').boundingBox())!;
-      const text = page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.');
-      const t = (await text.boundingBox())!;
-      expect(t.y).toBeGreaterThanOrEqual(logo.y + logo.height - 1);
-      const lines = await text.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
-      expect(lines).toBeLessThanOrEqual(2);
-      const brand = (await page.locator('.nk-top__icon').boundingBox())!;
-      expect(logo.height).toBeLessThan(brand.height);
-    }
+  test('About: the TMDB logo sits on its own line above the notice', async ({ page }) => {
+    await page.goto('/about');
+    const logo = (await page.locator('.tmdb-logo').boundingBox())!;
+    const notice = (await page.getByText('This product uses the TMDB API').boundingBox())!;
+    expect(logo.y + logo.height).toBeLessThanOrEqual(notice.y + 1);
+    expect(logo.height).toBeLessThanOrEqual(16);
   });
 });

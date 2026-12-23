@@ -1,0 +1,14 @@
+/* Cannae: Cinzel, capitals drawn from Roman inscriptions, for the battle's name and headings. The reading section below the
+   picture is burnt sienna in the light theme and deep umber in the dark one. */
+@font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+:root:root { --battle-font: Cinzel, serif; --deep: #150c06; --gold: #f2c25e;
+  --bg: #7d3416; --surface: #6b2b11; --ink: #fff1e0; --ink-2: #ffe0c0; --ink-3: #f0c3a0; --rule: #b06640; --hairline: #fff1e0; --link: #ffd98a;
+  --accent: #b3392a; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #150c06; --surface: #21140a; --ink: #f6e7d2; --ink-2: #dcc7aa; --ink-3: #b5a089; --rule: #3a2616; --hairline: #f6e7d2; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #150c06; --surface: #21140a; --ink: #f6e7d2; --ink-2: #dcc7aa; --ink-3: #b5a089; --rule: #3a2616; --hairline: #f6e7d2; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
+.battle h1, .chapter h2, .prose h2 { font-weight: 700; }
+.theatre .title h1 { letter-spacing: 0.06em; }
+.theatre .lesson dt { color: #ffd27c; }
+.theatre .lesson div:first-child dt { color: #7fe0d4; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }

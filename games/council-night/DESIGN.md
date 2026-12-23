@@ -8,8 +8,8 @@ The game sets the kit's five variables on `:root` in the theme block at the end 
 
 | Variable | Light | Dark |
 | --- | --- | --- |
-| `--f-accent` | `#D68B5E` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) | same |
-| `--f-on-accent` | `#1B1A17` (6.4:1 on the accent) | same |
+| `--f-accent` | `#E39A01` | same |
+| `--f-on-accent` | `#1B1A17` | same |
 | `--f-display-font` | `"Geist"` | same |
 | `--f-bg` | `#F4EFE6` | `#171613` |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` |
@@ -18,7 +18,7 @@ Everything else is the kit's: `--f-muted`, `--f-surface`, `--f-wash`, `--f-dange
 
 ## Look
 
-- Every page is the kit's: the standard header, `f-wrap` with a lead pane (the accent `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer with Credits and the maker. The header and footer are static markup in `public/index.html` (kit marker blocks, filled by `npm run sync-kit`), outside `#app`.
+- Every page is the kit's: the standard header, `f-wrap` with a lead pane (the gold `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer with Credits and the maker. The header and footer are static markup in `public/index.html` (kit marker blocks, filled by `npm run sync-kit`), outside `#app`.
 - Buttons are `f-btn` with one of the three looks: primary (one per screen), secondary, danger. Old hook classes (`gs-pri`, `roles-chip`, `err-link`) stay only as hooks for behaviour and tests; they never restyle the button.
 - Fields are `f-field`, `f-label`, `f-input`; steppers are `f-stepper`; sheets are `f-sheet`; the FAQ is `f-faq`; the rules are `f-rules`; tables are `f-table`.
 - In a game, the play bar (`.f-playbar.play-bar`, at the top of the page) holds the room code, the timer, the Roles chip and the phase. It wraps on a phone.

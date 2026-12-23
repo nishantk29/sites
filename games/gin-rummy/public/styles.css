@@ -1,41 +1,41 @@
 /* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
-  --f-accent:#5ABA93;
+  --f-accent:#2DC08D;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#DCEBE2;
+  --f-ink:#0E3527;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#0A2A20;
+    --f-ink:#F1F9F5;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#0A2A20;
+  --f-ink:#F1F9F5;
   color-scheme:dark;
 }
 
 /* game-only layout, using kit tokens */
 .screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
 
-/* Gin Rummy: the table, the hand, the showdown and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay
-   44px or more. Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. Every pane and button sits inside the screen's 16px inset. */
-.gr-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
-.gr-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.gr-btn:hover,.gr-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
-.gr-btn[aria-pressed="true"],.gr-btn[aria-pressed="true"]:hover{background:var(--f-accent);color:var(--f-on-accent);outline:3px solid var(--f-ink);outline-offset:-6px}
-.gr-btn.f-btn:disabled,.gr-btn.f-btn--primary:disabled,.gr-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+/* Gin Rummy: the table, the hand, the showdown and the curtain. Everything lies on the felt: no panels. Controls are 52px,
+   taps 44px or more. Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. */
+.gr-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
+.gr-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
+.gr-btn:hover,.gr-btn:active{border-color:var(--f-ink)}
+.gr-btn[aria-pressed="true"],.gr-btn[aria-pressed="true"]:hover{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
+.gr-btn.f-btn:disabled,.gr-btn.f-btn--primary:disabled,.gr-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .gr-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .gr-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .gr-cap{margin:0;font-size:15px;line-height:1.3}
 .gr-field{display:grid;gap:var(--f-s2);font-size:15px}
-.gr-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.gr-input{min-height:52px;height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .gr-modes{display:grid;gap:var(--f-s3)}
 .gr-names{display:grid;gap:var(--f-s3)}
 .gr-note{margin:0}
@@ -47,30 +47,33 @@
 
 /* the two players: name, cards and points; whose turn it is gets the accent with ink text */
 .gr-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.gr-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;min-width:0}
-.gr-seat--turn{background:var(--f-accent);color:var(--f-on-accent)}
+.gr-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2) 0;border-bottom:4px solid transparent;min-width:0}
+.gr-seat--turn{border-bottom-color:var(--f-ink)}
 .gr-seat__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gr-seat__meta{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* the stock and the discard pile */
-.gr-piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);padding:var(--f-s4) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);--gr-tw:72px}
+.gr-piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);padding:var(--f-s3) 0;--gr-tw:72px}
 .gr-piles--one{grid-template-columns:minmax(0,1fr)}
 .gr-pile{display:grid;gap:var(--f-s2);justify-items:center;align-content:start;min-width:0}
 .gr-pile .gr-btn{width:100%}
 .gr-pile .ct-card{position:relative;width:var(--gr-tw);height:calc(var(--gr-tw) * 1.5)}
 .gr-pile .gr-pip{display:block;position:absolute;right:var(--f-s1);bottom:var(--f-s1);font-size:22px}
-.gr-slot__empty{display:block;width:var(--gr-tw);height:calc(var(--gr-tw) * 1.5);border:3px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:4px;box-sizing:border-box}
-.gr-back{background:var(--f-wash)}
+.gr-slot__empty{display:block;width:var(--gr-tw);height:calc(var(--gr-tw) * 1.5);border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:var(--f-r-card);box-sizing:border-box}
+.ct-card.gr-card.gr-back{background:#12684E;border:5px solid #FFFFFF;outline:1px solid #BCCEC4}
 
 /* cards: the index sits in the top-left strip that stays exposed in the fan; the centre pip shows on a card that is fully visible */
 .gr-card .ct-card__corner--bottom{display:none}
 .gr-card{overflow:hidden}
 .ct-card .ct-card__rank{font-size:22px;line-height:1}
+/* cards are cards: white face and dark ink on the felt, in both shades */
+.ct-card.gr-card{--ct-face:#FFFFFF;--ct-ink:#1B1A17;--ct-red:#B3161F;border:1px solid #BCCEC4;border-radius:6px}
+.ct-card.gr-card:hover,.ct-card.gr-card:active{box-shadow:none;border-color:var(--f-accent)}
 .ct-card .ct-card__suit{font-size:22px;line-height:1.1}
 .gr-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
 .gr-hand .gr-card:last-child .gr-pip{display:block}
-.gr-hand .gr-card--meld,.gr-mini.gr-card--meld{--ct-face:color-mix(in srgb,var(--f-accent) 32%,var(--f-surface))}
-.gr-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+.gr-hand .ct-card.gr-card--meld,.ct-card.gr-mini.gr-card--meld{--ct-face:#CDEBDA}
+.ct-card.gr-card.ct-card--selected{border:3px solid var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
 .gr-hand{position:relative;width:100%;margin-top:var(--f-s4);--gr-cw:72px}
 .gr-hand .ct-card{position:absolute}
 .gr-mine,.gr-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
@@ -78,16 +81,16 @@
 .gr-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s3)}
 
 /* the score side panel */
-.gr-board{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px}
+.gr-board{display:grid;gap:var(--f-s3);align-content:start;padding:var(--f-s4) 0}
 .gr-teams{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.gr-team{display:grid;grid-template-columns:1fr auto;gap:0 var(--f-s3);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.gr-team{display:grid;grid-template-columns:1fr auto;gap:0 var(--f-s3);padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .gr-team__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .gr-team__score{font-size:28px;font-weight:700;grid-row:span 2;align-self:center}
 .gr-team__meta{font-size:15px;line-height:1.3}
 
 /* the showdown: both hands with melds and loose cards, then the score */
 .gr-panes{display:grid;gap:var(--f-s4)}
-.gr-pane{display:grid;gap:var(--f-s3);align-content:start;padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;min-width:0}
+.gr-pane{display:grid;gap:var(--f-s3);align-content:start;padding:var(--f-s4) 0;min-width:0}
 .gr-melds{display:grid;gap:var(--f-s3)}
 .gr-meld{display:grid;gap:var(--f-s2);justify-items:start}
 .gr-dead{display:grid;gap:var(--f-s2)}
@@ -96,8 +99,8 @@
 .gr-mini .ct-card__rank,.gr-mini .ct-card__suit{font-size:17px}
 .gr-add{width:100%}
 .gr-result-screen .gr-btn,.gr-show .gr-btn{margin-top:0}
-.gr-result{display:grid;gap:var(--f-s2);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px}
-.gr-result--win{background:var(--f-accent);color:var(--f-on-accent)}
+.gr-result{display:grid;gap:var(--f-s2);padding:var(--f-s4) 0}
+.gr-result--win{padding:var(--f-s4);border-radius:var(--f-r-card);background:var(--f-accent);color:var(--f-on-accent)}
 .gr-dl{display:grid;grid-template-columns:1fr auto;gap:var(--f-s1) var(--f-s3);margin:0;font-size:15px}
 .gr-dl dt{margin:0}
 .gr-dl dd{margin:0;text-align:right;font-weight:700}
@@ -105,7 +108,7 @@
 
 /* the curtain: one panel in the middle of the screen */
 .gr-curtain{justify-content:center}
-.gr-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.gr-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .gr-curtain__panel .gr-btn{width:100%}
 
 @media (min-width:30rem){
@@ -137,3 +140,8 @@
 .gr-level__label{margin:0;font-weight:600}
 .gr-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .gr-level__row .gr-btn{padding:0 var(--f-s2)}
+
+/* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of a game's front page. */
+.f-std .gr-btn.f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
+.f-std .gr-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);text-decoration:none}
+.f-std .gr-btn.f-btn:disabled{background:transparent}

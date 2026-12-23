@@ -6,8 +6,8 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#C983B9` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) |
-| `--f-on-accent` | `#1B1A17` (6.2:1 on the accent) |
+| `--f-accent` | `#7A2A6B` (the one primary action colour) |
+| `--f-on-accent` | `#111113` |
 | `--f-display-font` | `var(--f-ui-font)` |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme and the kit's light and dark button |
 
@@ -21,3 +21,8 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 ## Exceptions
 
 - The four level colours are fixed tints, not the accent colour.
+
+## The table look
+
+Four groups wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a mulberry: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

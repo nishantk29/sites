@@ -1,13 +1,13 @@
 # Code Breaker design
 
-Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Geist for everything with 900-weight tight headings. The game takes its yellow from its hub tile. It uses the family kit (`packages/game-kit`); do not edit `public/family.css` or `public/fonts/geist-var.woff2` here, run `npm run sync-kit` from the repo root. The old noir look (Limelight, Rubik, dark only, blood red, theme toggle, ambient vault scene) is gone.
+Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Geist for everything with 900-weight tight headings. The game keeps its own gold as its identity. It uses the family kit (`packages/game-kit`); do not edit `public/family.css` or `public/fonts/geist-var.woff2` here, run `npm run sync-kit` from the repo root. The old noir look (Limelight, Rubik, dark only, blood red, theme toggle, ambient vault scene) is gone.
 
 ## Tokens (`public/styles.css`, `:root`)
 
 | Variable | Light | Dark |
 | --- | --- | --- |
-| `--f-accent` | `#D7B261` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) | same |
-| `--f-on-accent` | `#1B1A17` (8.6:1 on the accent) | same |
+| `--f-accent` | `#FFC20E` yellow | same |
+| `--f-on-accent` | `#1B1A17` | same |
 | `--f-display-font` | `"Geist"` | same |
 | `--f-bg` | `#F4EFE6` paper | `#171613` |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` |
@@ -46,3 +46,8 @@ Motion is feedback only: a peg pops in when placed, a scored guess row drops in,
 ## Build
 
 After any change in `public/`: `node scripts/stamp-sw.mjs` (or `npm run sw`). The embedded build (`npm run build`, `scripts/build-embedded.mjs`) reads `public/` at build time, so rerun it before an embedded deploy; `dist-embedded/` is not committed.
+
+## The table look
+
+Code Breaker wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a graphite blue: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

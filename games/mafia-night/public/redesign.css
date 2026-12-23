@@ -51,7 +51,7 @@ html{background:var(--f-bg);hyphens:manual}
 @media (min-width:900px){.log-head{top:0}}
 .log{gap:0;padding-top:var(--f-s2)}
 .log-round{display:flex;align-items:center;gap:8px;padding:14px var(--f-s3) 6px;font-weight:800;font-size:1.25rem;letter-spacing:0;text-transform:none;color:#FFF4E6}
-.log-round .ui-ico{width:20px;height:20px;color:var(--f-accent-text)}
+.log-round .ui-ico{width:20px;height:20px;color:var(--f-accent)}
 .log-round.is-night .ui-ico{color:#8DB6E8}
 .logl{display:grid;grid-template-columns:2rem 1fr;gap:var(--f-s2);align-items:start;padding:10px var(--f-s3);border-bottom:1px solid var(--f-line);font-size:.95rem;line-height:1.45}
 .logl.plain{display:flex;flex-wrap:wrap;column-gap:var(--f-s2);align-items:baseline}
@@ -174,13 +174,13 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.log-round,.sheet-su
 .hw-line{margin:.4em 0;line-height:1.45}
 .hw-dots{display:flex;justify-content:center;gap:8px;margin:var(--f-s3) 0}
 .hw-dots i{width:8px;height:8px;border-radius:var(--f-r-round);background:currentColor;opacity:.3;transition:opacity 320ms,transform 320ms}
-.hw-dots i.on{opacity:1;transform:scale(1.25);background:var(--f-accent-text,currentColor)}
+.hw-dots i.on{opacity:1;transform:scale(1.25);background:var(--f-accent,currentColor)}
 @keyframes hw-in{from{opacity:0;transform:translateX(var(--hw-from,12px))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.hw-card{animation:none}.hw-dots i{transition:none}}
 /* host v2 */
 /* Top bar: icon-only home mark, the room code as its own chip, phase badge, one menu button. */
 .night-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--f-line);overflow:hidden;pointer-events:none}
-.night-progress i{position:absolute;inset:0;background:var(--f-accent-text);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 400ms cubic-bezier(.2,.8,.2,1)}
+.night-progress i{position:absolute;inset:0;background:var(--f-accent);transform-origin:0 50%;transform:scaleX(var(--p,0));transition:transform 400ms cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.night-progress i{transition:none}}
 html[data-fx="off"] .night-progress i{transition:none}
 .menu-list{display:grid;gap:var(--f-s2);margin-bottom:var(--f-s4)}
@@ -200,11 +200,11 @@ html[data-fx="off"] .night-progress i{transition:none}
 .cue-body .story-then q{font-size:clamp(1.3rem,1.1rem + 1.4vw,1.6rem)}
 .cue-body .tell-say b{display:block}
 .cue-body .tell-say{display:block}
-.story-tag{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;color:var(--f-accent-text)}
+.story-tag{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;color:var(--f-accent)}
 .story-notes,.story-prep,.cue-body .note.is-private{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);color:var(--f-muted)}
 .private-tag{margin-left:var(--f-s2);padding:1px var(--f-s2);border:1px solid var(--f-ink);border-radius:var(--f-r-inset);font-size:var(--f-fs-xs);font-weight:600;color:var(--f-muted)}
 .next-line{display:flex;align-items:center;gap:var(--f-s2);width:100%;min-height:44px;padding:0 var(--f-s3);margin:0 0 var(--f-s3);background:none;border:1px dashed var(--f-ink);border-radius:var(--f-r-inset);color:var(--f-muted);font-family:var(--f-ui-font);font-size:var(--f-fs-sm);text-align:left}
-.next-line .next-tag{font-weight:700;color:var(--f-accent-text)}
+.next-line .next-tag{font-weight:700;color:var(--f-accent)}
 .earlier{margin:0 0 var(--f-s4);border:1px solid var(--f-line);border-radius:var(--f-r-inset);background:var(--f-surface)}
 .earlier summary{display:flex;align-items:center;gap:var(--f-s2);min-height:48px;padding:0 var(--f-s4);cursor:pointer;list-style:none;font-weight:600;color:var(--f-muted)}
 .earlier summary::-webkit-details-marker{display:none}
@@ -219,7 +219,7 @@ html[data-fx="off"] .night-progress i{transition:none}
 .call-badge[data-num="3"]{--badge:#E5484D;border-radius:50% 50% 7px 7px}
 .call-badge[data-num="4"]{--badge:#7BD88F;border-radius:7px 50% 7px 50%}
 .call-badge[data-num="5"]{--badge:#C79BFF;border-radius:50% 7px 50% 7px}
-.call-badge[data-num="6"]{--badge:#FF9F5A;border-radius:4px}
+.call-badge[data-num="6"]{--badge:#FF9F5A;border-radius:var(--f-r-card)}
 .check-caption{display:flex;align-items:center;justify-content:center;gap:var(--f-s3);margin:0 0 var(--f-s5);font-family:var(--f-ui-font);font-size:var(--f-fs-md);font-weight:500;color:var(--f-muted)}
 .check-caption .call-badge{width:34px;height:34px;font-size:1.1rem}
 .check-card{animation:check-fade var(--f-dur-fast) cubic-bezier(.2,.8,.2,1) both}
@@ -285,9 +285,9 @@ html[data-fx="off"] .check-card{animation:none}
 .callout{display:flex;align-items:flex-start;gap:var(--f-s2);margin:0 0 var(--f-s3);padding:var(--f-s2) var(--f-s3);max-width:66ch;
   border-radius:var(--f-r-inset);background:var(--f-surface);
   font:400 .875rem/1.4 var(--f-ui-font);color:var(--f-muted);letter-spacing:0;text-transform:none}
-.callout > .ui-ico{flex:none;width:16px;height:16px;margin-top:.15em;color:var(--f-accent-text)}
+.callout > .ui-ico{flex:none;width:16px;height:16px;margin-top:.15em;color:var(--f-accent)}
 .callout.is-warn{border-color:rgba(224,174,82,.55);background:rgba(224,174,82,.08);color:var(--f-ink)}
-.callout.is-warn > .ui-ico{color:var(--f-accent-text)}
+.callout.is-warn > .ui-ico{color:var(--f-accent)}
 
 /* Polish sweep (Oct 28) */
 /* FAQ section labels: #E0606A was 4.3:1 on the raised panel; this red passes 4.5:1 on every surface. */
@@ -325,7 +325,7 @@ html[data-shell="host"]{scroll-padding-bottom:calc(64px + 104px + env(safe-area-
 /* Check result stamp: Geist, MAFIA in the Mafia red, NOT MAFIA in card cream. */
 .check-card.is-mafia .check-text{color:oklch(70% 0.15 25)}
 .check-card .check-text{color:oklch(94% 0.03 80)}
-.check-card.is-role .check-text{color:var(--f-accent-text)}
+.check-card.is-role .check-text{color:var(--f-accent)}
 
 /* ---- flat Geist pass (2026-12-03): header player count; footer is Credits only ---- */
 
@@ -348,15 +348,14 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 
 /* boxes: the kit box (3px ink outline, inset corners, the hard offset shadow) */
 .whisper,.guide,.role-tile,.role-group,.followup,.note.is-private,.sheet,.callout{
-  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+  border:0;border-radius:var(--f-r-inset);box-shadow:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .role-tile.a-mafia{border-left:4px double #F26B66}
 .role-tile.a-third{border-left:3px dashed #B996F0}
 
-/* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the hub tile (the accent and its ink) */
+/* header: the app bar is the hub's header (ink rule under a solid band); the home mark is the one red accent box */
 .mafia-mark{display:block;fill:currentColor}
-.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:var(--f-accent);
-  border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
-.mark-box .mafia-mark{width:38px;height:38px;color:var(--f-on-accent)}
+.mark-box{display:inline-grid;place-items:center;flex:none;width:64px;height:64px;background:#B3121F;border:0;border-radius:var(--f-r-inset);box-shadow:none}
+.mark-box .mafia-mark{width:38px;height:38px;color:var(--f-ink)}
 .wordmark{display:flex;align-items:center;gap:var(--f-s4);width:auto;margin:0 0 var(--f-s3);font-size:clamp(2.5rem,1.6rem + 4vw,4.5rem)}
 .wordmark-text{display:block}
 
@@ -366,15 +365,15 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .action-dock{background:var(--f-bg)}
 .gy{background:var(--f-surface)}
 .roles-gate{background:var(--f-bg)}
-.role-tile.is-picked,.role-group.is-picked{background:var(--f-surface);border:3px solid var(--f-ink)}
+.role-tile.is-picked,.role-group.is-picked{border:2px solid transparent;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 
 /* ---- hub components on the home, Rules, Host and Join pages (follow-up 2): one flat box per block, one per action.
    Dark palette kept; no solid red panels; the primary action sits in the page flow, not over the text. ---- */
 .block,.whisper,.guide{
-  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+  background:var(--f-surface);color:var(--f-ink);border:0;border-radius:var(--f-r-inset);box-shadow:none}
 /* the primary action is in the page flow: never a sticky band over the text */
 /* the sticky dock on other screens: solid room colour, no fade over the content */
-.action-dock{background:var(--f-bg);border-top:3px solid var(--f-ink)}
+.action-dock{background:var(--f-bg);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 /* the three ways to play on the home screen: one flat box each (the home scope beats the older path rules) */
 
 /* ---- home spacing (Dec 2026 follow-up): one column at every width, one left edge, the hub's spacing tokens only ----
@@ -400,7 +399,7 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .f-sheet__close .ui-ico{width:20px;height:20px}
 
 /* home: the masthead and the one primary in the lead pane; the ways in and How to play in the side pane */
-.home .home-hero{position:relative;padding:var(--f-s5);margin-right:0}
+.home .home-hero{position:relative;padding:var(--f-s5)}
 .home .home-hero .card-fan{position:absolute;top:var(--f-s4);right:var(--f-s4)}
 .home .home-hero .card-fan .rcard-back{display:block;width:4rem;transform:rotate(7deg)}
 .home .home-hero .wordmark{padding-right:5rem;margin:0}
@@ -433,5 +432,5 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 .faq-group > .f-h3{margin:var(--f-s6) 0 var(--f-s3)}
 
 /* the first-time hosting tip: one line in the page flow above the console, never over the add-player form */
-.hh-hint{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin:var(--f-s3) var(--f-s4) 0;padding:var(--f-s3) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-size:var(--f-fs-sm);color:var(--f-ink)}
+.hh-hint{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin:var(--f-s3) var(--f-s4) 0;padding:var(--f-s3) var(--f-s4);border:0;border-radius:var(--f-r-inset);font-size:var(--f-fs-sm);color:var(--f-ink)}
 .hh-hint span{font-weight:700;margin-right:auto}

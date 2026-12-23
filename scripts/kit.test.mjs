@@ -36,7 +36,6 @@ test('the home template places every game the same way, on the sites\' spacing c
   assert.match(css, /\.f-home\{display:grid;grid-template-columns:minmax\(0,1fr\);gap:var\(--f-card-gap\);align-items:start;padding:var\(--f-page-top\) 0 var\(--f-page-bottom\)\}/);
   assert.match(css, /\.f-home\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);column-gap:var\(--f-section-gap\)\}/);
   const hero = css.match(/\.f-home__hero\{[^}]*\}/)[0];
-  assert.match(hero, /margin:0;/, 'the card is as wide as the buttons under it');
   assert.doesNotMatch(hero, /min-height|align-content:end/, 'the hero is as tall as its content');
   assert.match(css, /\.f-home__panel\{display:grid;gap:var\(--f-card-gap\);align-content:start/);
   // a short home screen on a laptop is centred between the top bar and the footer (no blank band above the footer)

@@ -15,3 +15,8 @@ Choices made on purpose (read before changing the UI):
 - Every pane and button sits inside the screen's 16px side inset on phones.
 - Controls 52px, taps 44px, type 15/17/20/22/28/40/64, no resting shadow, one primary button per screen.
 - Muggins is deliberately left out.
+
+## The table look
+
+Cribbage wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a deep harbour teal: a deep top and foot, a clear pale table by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Nothing is boxed: buttons are filled or plain, and the only white things are the cards.
+

@@ -24,13 +24,6 @@ function write(name: string, value: unknown): void {
   listeners.forEach((fn) => fn(name));
 }
 
-// Older versions saved a light or dark choice. The page now follows the system setting only, so drop it.
-try {
-  localStorage.removeItem(KEY + 'theme');
-} catch {
-  /* storage blocked: nothing saved to drop */
-}
-
 const listeners = new Set<(name: string) => void>();
 export function onChange(fn: (name: string) => void): () => void {
   listeners.add(fn);
@@ -56,6 +49,9 @@ export const prefs = {
     prefs.setMyServices(set);
     return on;
   },
+  /** True once the first-run questions were answered or skipped. Someone who saved services before the questions existed has answered. */
+  setupDone: (): boolean => read('setup', false, (v): v is boolean => typeof v === 'boolean') || prefs.myServices().size > 0,
+  setSetupDone: () => write('setup', true),
   vpn: (): VpnId => read('vpn', DEFAULT_VPN, isVpn),
   setVpn: (id: VpnId) => write('vpn', id),
   region: (): string | null => read<string | null>('region', null, (v): v is string | null => v === null || isCc(v)),

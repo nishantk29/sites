@@ -10,8 +10,8 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 
 ## What Mafia keeps
 
-- **Colour.** Only the five kit variables, set once on `:root` in `styles.css`: `--f-accent` `#DA827C` (from the hub tile),
-  `--f-on-accent` `#1B1A17`, `--f-bg` `#1B1410`, `--f-ink` `#F1E6D2`, `--f-display-font: var(--f-ui-font)`. Night deepens the
+- **Colour.** Only the five kit variables, set once on `:root` in `styles.css`: `--f-accent` gold `#E0AE52`,
+  `--f-on-accent` and `--f-bg` `#1B1410`, `--f-ink` `#F1E6D2`, `--f-display-font: var(--f-ui-font)`. Night deepens the
   ground (`html[data-phase="night"]{--f-bg:#150F0C}`). The printed guide (`print.css`) sets the same five on cream paper.
 - **Art.** The low-opacity night and day scenery behind the page (`.bg-scene`, the only place an endless animation is
   allowed), the role cards and card art, the seating table, the Mafia mark, and the team inks: town `#8DB6E8`, mafia
@@ -19,7 +19,7 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 
 ## Rules on top of the standard
 
-1. **One filled primary per screen** (`.f-btn--primary`); everything else is `.f-btn--secondary`, and `.f-btn--danger` is
+1. **One gold primary per screen** (`.f-btn--primary`); everything else is `.f-btn--secondary`, and `.f-btn--danger` is
    only for ending a game. `test/one-gold.test.js` checks it on the host screens.
 2. **Play screens put their tools in a play bar** (`div.f-playbar` above the console, sticky under the top bar): room code, Undo / Redo,
    roles, menu. On a phone the title gives way and the chips show icons only.

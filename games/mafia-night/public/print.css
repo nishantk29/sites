@@ -1,6 +1,6 @@
 /* Printable card guide. The page shell, type and buttons are the kit's (family.css, docs/design-standard.md): light paper,
    Geist, sentence case. Only the role card art below is Mafia's own. */
-:root{--f-accent:#DA827C;--f-on-accent:#1B1A17;--f-bg:#F4E9D3;--f-ink:#1B1410;--f-display-font:var(--f-ui-font)}
+:root{--f-accent:#E0AE52;--f-on-accent:#1B1410;--f-bg:#F4E9D3;--f-ink:#1B1410;--f-display-font:var(--f-ui-font)}
 
 *{box-sizing:border-box}
 html{color-scheme:light}

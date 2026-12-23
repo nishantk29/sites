@@ -2,22 +2,22 @@
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
   --f-accent:#8CC084;
-  --f-on-accent:#1B1A17;
+  --f-on-accent:#111113;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#ECF6ED;
+  --f-ink:#123016;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#101C11;
+    --f-ink:#F6F9F6;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#101C11;
+  --f-ink:#F6F9F6;
   color-scheme:dark;
 }
 
@@ -30,16 +30,16 @@
 /* Waystone: market, hands, players and panels. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
    Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. Resource and building art sits on fixed light tints with
    dark line work, so the icons read the same in light and dark. */
-.ws-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
+.ws-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .ws-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.ws-btn:hover:not(:disabled){box-shadow:4px 4px 0 var(--f-ink)}
-.ws-btn.f-btn:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.ws-btn:hover:not(:disabled){box-shadow:none}
+.ws-btn.f-btn:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .ws-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .ws-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .ws-sub{font-size:15px;font-weight:400}
 .ws-eyebrow,.ws-label{margin:0;font-size:15px;line-height:1.3;font-weight:600}
 .ws-field{display:grid;gap:var(--f-s2);font-size:15px}
-.ws-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ws-input{min-height:52px;height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .ws-row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
 .ws-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .ws-row2 .ws-btn,.ws-row3 .ws-btn{padding:0 var(--f-s2)}
@@ -47,7 +47,7 @@
 .ws-hint,.ws-last,.ws-message,.ws-event{margin:0;font-size:17px;line-height:1.35}
 .ws-last{font-weight:700}
 .ws-message{font-weight:700;color:var(--f-danger-ink)}
-.ws-event{padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-wash)}
+.ws-event{padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-card);background:var(--f-wash)}
 .ws-bar{display:flex}
 
 .ws-icon{display:inline-grid;place-items:center;flex:none}
@@ -56,14 +56,14 @@
 
 /* resource tiles: tint square with the icon, the name and the count */
 .ws-hand{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2)}
-.ws-res{display:grid;justify-items:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);min-width:0}
-.ws-res .ws-icon{width:44px;height:44px;padding:var(--f-s1);border-radius:4px;color:#1B1A17;box-sizing:border-box}
+.ws-res{display:grid;justify-items:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);border:0;border-radius:var(--f-r-card);min-width:0}
+.ws-res .ws-icon{width:44px;height:44px;padding:var(--f-s1);border-radius:var(--f-r-card);color:#1B1A17;box-sizing:border-box}
 .ws-res__name{font-size:15px;line-height:1.2;overflow-wrap:anywhere;text-align:center}
 .ws-res__n{font-size:28px;font-weight:700;line-height:1}
 .ws-icon--clay{background:#E39A78}.ws-icon--pine{background:#9CCB8F}.ws-icon--fleece{background:#ECE6D6}.ws-icon--barley{background:#EFCB6A}.ws-icon--iron{background:#B9C2CC}
 .ws-pip{width:20px;height:20px;padding:0;border-radius:3px;color:#1B1A17;box-sizing:border-box}
 .ws-step{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:var(--f-s1);justify-items:center}
-.ws-stepbtn{min-width:44px;min-height:44px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer;padding:0}
+.ws-stepbtn{min-width:44px;min-height:44px;border:2px solid transparent;border-radius:var(--f-r-card);color:var(--f-ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer;padding:0;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .ws-stepbtn:disabled{border-style:dashed;cursor:not-allowed}
 .ws-step__n{font-size:17px;font-weight:700;min-width:1ch}
 .ws-hand--pick{grid-template-columns:repeat(auto-fit,minmax(8rem,1fr))}
@@ -71,10 +71,10 @@
 /* the market: building cards; one you can afford is a lit button */
 .ws-market{display:grid;gap:var(--f-s3)}
 .ws-market__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
-.ws-bcard{display:grid;justify-items:center;align-content:start;gap:var(--f-s1);padding:var(--f-s3) var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface);color:var(--f-ink);font:inherit;text-align:center;min-width:0;min-height:44px}
+.ws-bcard{display:grid;justify-items:center;align-content:start;gap:var(--f-s1);padding:var(--f-s3) var(--f-s2);border:0;border-radius:var(--f-r-card);color:var(--f-ink);font:inherit;text-align:center;min-width:0;min-height:44px}
 .ws-bcard--capital{border-style:double;border-width:5px}
 button.ws-bcard{cursor:pointer;background:var(--f-accent);color:var(--f-on-accent)}
-button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
+button.ws-bcard:hover{box-shadow:none}
 .ws-bicon{width:40px;height:40px}
 .ws-bname{font-size:17px;font-weight:700}
 .ws-bnote{font-size:15px;line-height:1.25}
@@ -82,7 +82,7 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 
 /* players */
 .ws-players{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.ws-player{display:grid;gap:var(--f-s1);padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ws-player{display:grid;gap:var(--f-s1);padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-card)}
 .ws-player--turn{background:var(--f-accent);color:var(--f-on-accent)}
 .ws-player__top{display:flex;justify-content:space-between;gap:var(--f-s3);align-items:baseline}
 .ws-player__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
@@ -92,12 +92,12 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 .ws-banner{font-weight:700}
 
 /* panels: what the seat must decide now */
-.ws-panel{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ws-panel{display:grid;gap:var(--f-s3);padding:var(--f-s4) 0;border:0;border-radius:var(--f-r-card)}
 .ws-panel p{margin:0}
 .ws-panel--wait{background:transparent;border-style:dashed}
 .ws-choice{display:grid;gap:var(--f-s2)}
 .ws-choice__row{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.ws-chip{display:inline-flex;align-items:center;gap:var(--f-s1);min-height:44px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ws-chip{display:inline-flex;align-items:center;gap:var(--f-s1);min-height:44px;padding:0 var(--f-s3);border:2px solid transparent;border-radius:var(--f-r-card);color:var(--f-ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .ws-chip .ws-icon{border-radius:3px;color:#1B1A17}
 .ws-chip--on{background:var(--f-accent);color:var(--f-on-accent)}
 
@@ -106,7 +106,7 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 
 /* scores */
 .ws-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.ws-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ws-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card)}
 .ws-score--win{background:var(--f-accent);color:var(--f-on-accent)}
 .ws-score__name{grid-area:name;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .ws-score__left{grid-area:left;font-size:15px}
@@ -114,7 +114,7 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 
 /* the curtain */
 .ws-curtain{justify-content:center}
-.ws-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ws-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:0;border-radius:var(--f-r-card)}
 .ws-curtain__panel .ws-btn{width:100%}
 
 @media (max-width:25rem){
@@ -143,3 +143,6 @@ button.ws-bcard:hover{box-shadow:4px 4px 0 var(--f-ink)}
 @media (prefers-reduced-motion:reduce){
   .ws-btn,.ws-bcard{transition:none}
 }
+
+/* The table look: Waystone wears a moss green at the top and the foot (table.css). */
+body.f-std{--f-band:#244228}

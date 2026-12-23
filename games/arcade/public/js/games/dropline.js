@@ -160,9 +160,8 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     queue.slice(0, 3).forEach((id, i) => mini(c, id, px + 36, 80 + i * 52));
     label(c, 'Hold', px, 250, { size: 15, color: canHold ? PAL.iron : '#6b675e' });
     if (holdId >= 0) mini(c, holdId, px + 36, 292);
-    label(c, 'Level', px, 360, { size: 15, color: PAL.iron }); label(c, String(level), px, 384, { size: 28 });
-    label(c, 'Goal', px, 430, { size: 15, color: PAL.iron }); label(c, `${g.lines}/${g.goal}`, px, 454, { size: 22 });
   };
   g.board = board;
+  g.debug = () => ({ cur, board, queue });
   return g;
 }

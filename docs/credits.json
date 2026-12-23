@@ -19,7 +19,7 @@
    "title": "Arcade",
    "inspiredBy": [
     {
-     "name": "Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel",
+     "name": "Classic arcade genres: brick breaker, snake-like, falling-block stacker, vertical shooter, paddle duel, ball-volley brick shooter, grid block puzzle, momentum side-scroller",
      "kind": "game"
     }
    ],
@@ -723,6 +723,181 @@
    "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces."
   },
   {
+   "app": "sites/battles",
+   "title": "Battles",
+   "attribution": "Each battle page lists its historical sources. The art on each battle page is drawn by the site's own code. The home page map uses Natural Earth's public-domain coastlines.",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Besley (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/indestructible-type/Besley",
+     "files": [
+      "public/fonts/besley-latin-700-normal.woff2",
+      "public/fonts/besley-latin-600-italic.woff2",
+      "public/fonts/besley-OFL.txt"
+     ]
+    },
+    {
+     "name": "OpenStreetMap roads and streams round Gettysburg, simplified",
+     "licence": "Open Database License 1.0",
+     "url": "https://www.openstreetmap.org/copyright",
+     "files": [
+      "public/js/gettysburg/ways.js"
+     ]
+    },
+    {
+     "name": "Cinzel (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/NDISCOVER/Cinzel",
+     "files": [
+      "public/fonts/cinzel-latin-700-normal.woff2",
+      "public/fonts/cinzel-OFL.txt"
+     ]
+    },
+    {
+     "name": "Grenze Gotisch (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Omnibus-Type/Grenze-Gotisch",
+     "files": [
+      "public/fonts/grenze-gotisch-latin-700-normal.woff2",
+      "public/fonts/grenze-gotisch-OFL.txt"
+     ]
+    },
+    {
+     "name": "Literata (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/literata",
+     "files": [
+      "public/fonts/literata-latin-400-normal.woff2",
+      "public/fonts/literata-latin-400-italic.woff2",
+      "public/fonts/literata-latin-600-normal.woff2",
+      "public/fonts/literata-macron-400-normal.woff2",
+      "public/fonts/literata-OFL.txt"
+     ]
+    },
+    {
+     "name": "Zen Antique (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/zen-antique",
+     "files": [
+      "public/fonts/zen-antique-subset-400-normal.woff2",
+      "public/fonts/zen-antique-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/ds/fonts/geist-var.woff2",
+      "public/ds/fonts/geist-OFL.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (footer sign-off, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/ds/fonts/instrument-serif-400.woff2",
+      "public/ds/fonts/instrument-serif-OFL.txt"
+     ]
+    },
+    {
+     "name": "Natural Earth 1:110m land (home page map)",
+     "licence": "Public domain",
+     "url": "https://www.naturalearthdata.com/",
+     "files": [
+      "map-data.mjs",
+      "scripts/build-map.mjs"
+     ]
+    },
+    {
+     "name": "Ibarra Real Nova (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/ibarrareal",
+     "files": [
+      "public/fonts/ibarra-real-nova-latin-700-normal.woff2",
+      "public/fonts/ibarra-real-nova-latin-600-italic.woff2",
+      "public/fonts/ibarra-real-nova-OFL.txt"
+     ]
+    },
+    {
+     "name": "Aref Ruqaa (typeface, First Panipat's headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/alif-type/aref-ruqaa",
+     "files": [
+      "public/fonts/aref-ruqaa-latin-700-normal.woff2",
+      "public/fonts/aref-ruqaa-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/nastaliq",
+     "files": [
+      "public/fonts/noto-nastaliq-urdu-panipat.woff2",
+      "public/fonts/noto-nastaliq-urdu-OFL.txt"
+     ]
+    },
+    {
+     "name": "Abyssinica SIL (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://software.sil.org/abyssinica/",
+     "files": [
+      "public/fonts/abyssinica-sil-latin-400-normal.woff2",
+      "public/fonts/abyssinica-sil-ethiopic-400-normal.woff2",
+      "public/fonts/abyssinica-sil-OFL.txt"
+     ]
+    },
+    {
+     "name": "Della Respira (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/google/fonts/tree/main/ofl/dellarespira",
+     "files": [
+      "public/fonts/della-respira-latin-400-normal.woff2",
+      "public/fonts/della-respira-OFL.txt"
+     ]
+    },
+    {
+     "name": "Prata (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/cyrealtype/Prata",
+     "files": [
+      "public/fonts/prata-latin-400-normal.woff2",
+      "public/fonts/prata-OFL.txt"
+     ]
+    },
+    {
+     "name": "Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)",
+     "licence": "Open data, attribution required",
+     "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+     "files": [
+      "public/austerlitz/ground.webp"
+     ]
+    },
+    {
+     "name": "ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/zcool-xiaowei",
+     "files": [
+      "public/fonts/zcool-xiaowei-latin.woff2",
+      "public/fonts/zcool-xiaowei-OFL.txt"
+     ]
+    },
+    {
+     "name": "Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/mashanzheng",
+     "files": [
+      "public/fonts/ma-shan-zheng-red-cliffs.woff2",
+      "public/fonts/ma-shan-zheng-OFL.txt"
+     ]
+    }
+   ],
+   "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
+  },
+  {
    "app": "sites/manuals",
    "title": "Manuals",
    "attribution": "Every file is the maker's own, fetched from the maker's site when you ask for it.",
@@ -752,9 +927,17 @@
   {
    "app": "sites/nyc-trains",
    "title": "NYC Trains",
-   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Your location is worked out on your device and never sent to us or anyone else.",
+   "attribution": "Subway and LIRR times come from the MTA. PATH times come from the Port Authority of NY & NJ through an unofficial live feed, or from the PATH timetable when that feed is down. Data is redistributed as obtained and may not be accurate or real time. Not affiliated with or endorsed by MTA or PANYNJ. The nearby map is drawn from the same MTA and PANYNJ line data with no map tiles. The network map draws those lines and stations over map tiles from OpenFreeMap, with every subway train placed along the track from the MTA's arrival times (an estimate, not a GPS position). Bike share dock counts come from the NYC bike share system's public GBFS feed, operated by Lyft Bikes and Scooters, LLC, used under its data licence; not affiliated with or endorsed by the operator or its sponsor. \"Open in\" links open other apps' own directions pages. Your location is worked out on your device and never sent to us or anyone else.",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "NYC bike share system data (GBFS station information and status)",
+     "licence": "NYC Bike Share Data License Agreement (citibikenyc.com/data-sharing-policy): in-product use; not redistributed as a dataset",
+     "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+     "files": [
+      "src/lib/bikes.js"
+     ]
+    },
     {
      "name": "pbf (protobuf decoder)",
      "licence": "BSD-3-Clause",
@@ -831,7 +1014,18 @@
      ]
     },
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Barlow and Barlow Semi Condensed (typefaces for the text and the headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/jpt/barlow",
+     "files": [
+      "public/fonts/barlow-400.woff2",
+      "public/fonts/barlow-700.woff2",
+      "public/fonts/barlow-semi-condensed-700.woff2",
+      "public/fonts/barlow-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface bundled with the nk design system; the site's own pages no longer use it)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -854,11 +1048,11 @@
   {
    "app": "sites/power",
    "title": "Power",
-   "attribution": "Every figure links to its public source.",
+   "attribution": "Each figure links to its public source.",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Geist (typeface of the shared footer, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -874,9 +1068,46 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Archivo (typeface for headings; cut down to one width and the weights 500 to 800)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Omnibus-Type/Archivo",
+     "files": [
+      "public/fonts/archivo-latin-wdth112-wght.woff2",
+      "public/fonts/archivo-OFL.txt"
+     ]
+    },
+    {
+     "name": "IBM Plex Sans (typeface for text, tables, labels and inputs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/IBM/plex",
+     "files": [
+      "public/fonts/ibm-plex-sans-latin-wght.woff2",
+      "public/fonts/ibm-plex-sans-OFL.txt"
+     ]
+    },
+    {
+     "name": "three.js (3D drawing library; built into the gas turbine page's script)",
+     "licence": "MIT",
+     "url": "https://github.com/mrdoob/three.js",
+     "files": [
+      "public/how/gas-simple-cycle/scene.js",
+      "public/how/gas-simple-cycle/three-LICENSE.txt"
+     ]
+    },
+    {
+     "name": "Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)",
+     "licence": "MIT",
+     "url": "https://github.com/wheresryan22/anatomy",
+     "files": [
+      "public/how/*/anim.css",
+      "public/how/*/anim.js",
+      "public/how/*/index.html"
+     ]
     }
    ],
-   "note": "Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted."
+   "note": "Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted."
   },
   {
    "app": "sites/promise-tracker",
@@ -938,6 +1169,34 @@
      ]
     },
     {
+     "name": "Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-sans",
+     "files": [
+      "public/fonts/instrument-sans-latin-var.woff2",
+      "public/fonts/instrument-sans-latin-ext-var.woff2",
+      "public/fonts/instrument-sans-OFL.txt"
+     ]
+    },
+    {
+     "name": "Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/xotypeco/big_shoulders",
+     "files": [
+      "public/fonts/big-shoulders-latin-var.woff2",
+      "public/fonts/big-shoulders-latin-ext-var.woff2",
+      "public/fonts/big-shoulders-OFL.txt"
+     ]
+    },
+    {
+     "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
+     "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
+     "url": "https://github.com/topojson/world-atlas",
+     "files": [
+      "public/img/globe-film.webp"
+     ]
+    },
+    {
      "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/Instrument/instrument-serif",
@@ -947,7 +1206,7 @@
      ]
     }
    ],
-   "note": "Uses TMDB data and image.tmdb.org images through a validated proxy. The README says the typeface is Geist, but no font file is found in public/, so none is listed."
+   "note": "Uses TMDB data and image.tmdb.org images through a validated proxy."
   },
   {
    "app": "sites/sites-hub",
@@ -955,7 +1214,25 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Young Serif (typeface for the headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/noirblancrouge/YoungSerif",
+     "files": [
+      "public/fonts/young-serif-400.woff2",
+      "public/fonts/young-serif-OFL.txt"
+     ]
+    },
+    {
+     "name": "Familjen Grotesk (typeface for the text)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+     "files": [
+      "public/fonts/familjen-grotesk-var.woff2",
+      "public/fonts/familjen-grotesk-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -964,16 +1241,41 @@
      ]
     },
     {
-     "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
+     "name": "Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/Instrument/instrument-serif",
      "files": [
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "three.js (draws the 3D scene on the front page)",
+     "licence": "MIT",
+     "url": "https://github.com/mrdoob/three.js",
+     "files": [
+      "public/stage-3d.js",
+      "public/stage-LICENSES.txt"
+     ]
+    },
+    {
+     "name": "topojson-client (reads the map on the globe)",
+     "licence": "ISC",
+     "url": "https://github.com/topojson/topojson-client",
+     "files": [
+      "public/stage-3d.js"
+     ]
+    },
+    {
+     "name": "world-atlas, from Natural Earth (the land shapes on the globe)",
+     "licence": "ISC; Natural Earth data is public domain",
+     "url": "https://github.com/topojson/world-atlas",
+     "files": [
+      "public/stage-3d.js"
+     ]
     }
    ],
-   "note": "The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party."
+   "note": "The 3D objects and their pictures are modelled for this site (tools/stage). The design-system copy in public/ds is first-party."
   }
  ]
 }

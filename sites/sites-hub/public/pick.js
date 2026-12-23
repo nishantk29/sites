@@ -1,19 +1,32 @@
-// "Pick one for me" chooses a site at random, marks its card and moves focus there. Without this script the button stays hidden.
+// "Pick one for me" chooses a site at random, goes to it and moves focus to its link. Without this script the button stays hidden.
 const button = document.getElementById('pick');
 const out = document.getElementById('pick-out');
-const cards = [...document.querySelectorAll('.card')];
+const links = [...document.querySelectorAll('.go')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let last = -1;
 button.hidden = false;
 button.addEventListener('click', () => {
   let i;
-  do i = Math.floor(Math.random() * cards.length); while (cards.length > 1 && i === last);
+  do i = Math.floor(Math.random() * links.length); while (links.length > 1 && i === last);
   last = i;
-  const card = cards[i];
-  for (const c of cards) c.classList.remove('is-pick');
-  card.classList.add('is-pick');
-  out.textContent = `How about ${card.dataset.name}? ${card.dataset.desc}`;
-  card.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
-  card.focus({ preventScroll: true });
+  const link = links[i];
+  out.textContent = `How about ${link.dataset.name}? ${link.dataset.desc}`;
+  link.closest('.site').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  link.focus({ preventScroll: true });
 });
 
+// Marks the site crossing the middle of the screen in the row at the foot, and says which of how many it is.
+const sites = [...document.querySelectorAll('.site')];
+const where = document.querySelector('.where');
+const ticks = [...where.querySelectorAll('.tick')];
+const count = where.querySelector('.where__count');
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    const i = sites.indexOf(e.target);
+    ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    where.className = `where jump--${e.target.dataset.site}`;
+    count.textContent = `${i + 1} of ${sites.length}`;
+  }
+}, { rootMargin: '-50% 0px -50% 0px' });
+for (const s of sites) seen.observe(s);

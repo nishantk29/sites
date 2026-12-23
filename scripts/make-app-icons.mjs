@@ -3,7 +3,7 @@
 // A site (sites/<name>) gets only apple-touch-icon.png at its root: iOS fetches /apple-touch-icon.png on its own, so no page needs a link.
 // Writes apple-touch-icon.png (180, full-bleed tile, iOS rounds it), icon-192.png and icon-512.png (the rounded tile on
 // transparent), icon-maskable-512.png (full-bleed tile colour, glyph at 62% so it stays inside the 80% safe circle) and
-// favicon-32.png. The browser draws the SVG at each target size, so edges are crisp.
+// favicon-32.png. WebKit draws the SVG at each target size, so edges are crisp.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -15,8 +15,7 @@ if (!pw) throw new Error('Set PW_DIR to a folder that has playwright installed.'
 
 const games = process.argv.slice(2);
 if (!games.length) { console.error('usage: node scripts/make-app-icons.mjs <game> ...'); process.exit(1); }
-// WebKit where it is installed, else Chromium (cloud machines only have that one); both draw these flat marks the same.
-const browser = await pw.webkit.launch().catch(() => pw.chromium.launch());
+const browser = await pw.webkit.launch();
 for (const game of games) {
   const site = game.startsWith('sites/');
   const dir = site ? path.join(ROOT, game, 'public') : path.join(ROOT, 'games', game, 'public/icons');
@@ -36,7 +35,7 @@ for (const game of games) {
   await make('icon-192.png', 192, {});
   await make('icon-512.png', 512, {});
   await make('icon-maskable-512.png', 512, { bg: tile, scale: 0.62 });
-  if (fs.existsSync(path.join(dir, 'favicon-32.png'))) await make('favicon-32.png', 32, {}); // only games whose pages use it
+  await make('favicon-32.png', 32, {});
   console.log(game, tile);
 }
 await browser.close();

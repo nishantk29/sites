@@ -3,12 +3,14 @@ export type Route =
   | { name: 'search'; q: string }
   | { name: 'title'; type: 'movie' | 'tv'; id: number }
   | { name: 'about' }
+  | { name: 'settings' }
   | { name: 'notfound' };
 
 export function parse(loc: { pathname: string; search: string }): Route {
   const p = loc.pathname.replace(/\/+$/, '') || '/';
   if (p === '/' || p === '/index.html') return { name: 'home' };
   if (p === '/about') return { name: 'about' };
+  if (p === '/settings') return { name: 'settings' };
   if (p === '/search') {
     const q = (new URLSearchParams(loc.search).get('q') ?? '').trim().slice(0, 100);
     return q ? { name: 'search', q } : { name: 'home' };

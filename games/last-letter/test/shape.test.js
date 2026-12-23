@@ -45,8 +45,8 @@ test('deploy is blocked until the tests pass', () => {
 test('the kit top bar and footer are on every page, and How to play is off the home screen', () => {
   for (const page of ['index.html', 'help.html', '404.html', 'credits.html']) {
     const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
-    assert.match(html, /<!-- gk-header \{"name":"Last Letter"\} --><header class="f-header f-header--game">/, page);
-    assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Last Letter","menu":true\} --><header class="f-header f-header--game">/, page);
+    assert.match(html, /<!-- gk-footer \{"sites":true\} --><footer class="f-footer f-footer--game">/, page);
     assert.doesNotMatch(html, /All games/, page);
   }
   const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');

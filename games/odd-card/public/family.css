@@ -28,7 +28,6 @@
   --f-wash:color-mix(in srgb,var(--f-ink) 8%,transparent);
   --f-surface:color-mix(in srgb,var(--f-ink) 5%,var(--f-bg));
   --f-danger-ink:color-mix(in srgb,var(--f-danger) 62%,var(--f-ink));
-  --f-accent-text:color-mix(in srgb,var(--f-accent) 55%,var(--f-ink)); /* the accent as text, an icon or a 2px line on the page ground: pulled toward the ink so a dark accent on a dark page (or a pale one on paper) keeps 4.5:1; fills keep --f-accent with --f-on-accent on top */
 
   /* spacing, 4px base */
   --f-s1:4px; --f-s2:8px; --f-s3:12px; --f-s4:16px; --f-s5:24px; --f-s6:32px; --f-s7:48px; --f-s8:64px; /* = the foundation's --f-space-s1 to s8 */
@@ -166,7 +165,7 @@
    Put buttons and links on the right in .f-header-actions. ---- */
 .f-header{display:flex;align-items:center;gap:var(--f-s3);box-sizing:border-box;min-height:var(--f-header-h);
   padding:0 max(var(--f-frame-pad),env(safe-area-inset-right)) 0 max(var(--f-frame-pad),env(safe-area-inset-left));
-  border-bottom:var(--f-border) solid var(--f-ink);background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
+  border-bottom:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 .f-header a,.f-header button{min-height:var(--f-tap);min-width:var(--f-tap);display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
 .f-header-title{font-family:var(--f-display-font);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);letter-spacing:-.01em;margin:0}
 .f-header-actions{display:flex;align-items:center;gap:var(--f-s2);margin-left:auto}
@@ -400,7 +399,7 @@
 .f-home:focus{outline:none}
 .f-home__hero{box-sizing:border-box;display:grid;justify-items:start;gap:var(--f-s3);min-width:0;padding:var(--f-card-pad);
   border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);
-  margin:0;background:var(--f-accent);color:var(--f-on-accent)}
+  margin:0 var(--f-shadow-x) var(--f-shadow-x) 0;background:var(--f-accent);color:var(--f-on-accent)}
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
 .f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
 .f-std .f-home__title{line-height:1}
@@ -507,6 +506,33 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__moon{display:none}
   :root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__sun{display:block}}
 @media print{.f-theme-toggle{display:none}}
+
+/* the one menu (owner, 2026-12-22): one button at the end of the top bar; the rows are full-width controls */
+.f-nav-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--f-btn-h);height:var(--f-btn-h);margin:0 0 0 auto;padding:0;
+  border:0;border-radius:var(--f-r-inset);background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.f-nav-btn:hover{background:var(--f-wash)}
+.f-nav-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.f-nav-btn svg{width:24px;height:24px}
+.f-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--f-btn-h) + var(--f-s4)) max(var(--f-margin),calc((100% - var(--f-maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--f-margin));margin:0;padding:var(--f-s2);
+  border:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
+.f-nav:popover-open{display:grid;gap:var(--f-s1)}
+.f-nav[popover] > a,.f-nav[popover] > .f-theme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:var(--f-s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--f-btn-h);margin:0;padding:0 var(--f-s3);
+  border-radius:var(--f-r-inset);color:inherit;font:inherit;font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.2;text-align:left;text-decoration:none}
+.f-nav .f-nav__game{display:grid;gap:var(--f-s1);margin-bottom:var(--f-s1);padding-bottom:var(--f-s2);border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg))}
+.f-nav .f-nav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:var(--f-btn-h);margin:0;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-inset);background:none;color:inherit;
+  font:inherit;font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.2;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.f-nav .f-nav__item:hover{background:var(--f-wash)}
+.f-nav .f-nav__item:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
+.f-nav .f-nav__item--danger{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.f-nav .f-nav__item span + span{font-size:var(--f-fs-small);font-weight:var(--f-w-regular);color:inherit;opacity:.8}
+.f-nav > a:hover{background:var(--f-wash)}
+.f-nav > a:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
+.f-nav svg{flex:none;width:24px;height:24px}
+.f-nav .f-family-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.f-nav > .f-theme-toggle::after{content:"Dark mode"}
+.f-nav > .f-theme-toggle[aria-pressed="true"]::after{content:"Light mode"}
+@supports not selector(:popover-open){.f-nav-btn{display:none}.f-nav{display:flex;margin-left:auto}}
+@media print{.f-nav-btn{display:none}}
 
 /* search field: icon inside with real left padding (text starts 48px in, clear of the 20px icon at 16px), the optional
    button outside at the same 52px. No shadow on either. */

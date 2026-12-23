@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); localStorage.setItem('nyc-tab', 'stops'); localStorage.setItem('nyc-trains:map3d', '0'); sessionStorage.setItem('seeded', '1'); } });
 });
 
 const rows = (page) => page.locator('.stn .stn-name');
@@ -19,6 +19,16 @@ test('the F line lists every station from Jamaica-179 St to Coney Island and add
   await expect(page.getByRole('button', { name: /^Parsons Blvd/ })).toHaveAttribute('aria-disabled', 'true');
   await page.getByRole('link', { name: 'See your stops' }).click();
   await expect(page.locator('[data-station-id="sub:F03"]')).toBeVisible();
+});
+
+test('the 7 line page does not list its own express (7X) as another line at its stations', async ({ page }) => {
+  await page.goto('/line/7');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('7 train');
+  await expect(rows(page).first()).toBeVisible();
+  // the little line badges under a station name are decorative (aria-hidden): none of them may be the 7 or its express
+  const badges = await page.locator('.stn-lines .bullet').allTextContents();
+  expect(badges.length).toBeGreaterThan(0); // transfers still show
+  expect(badges.filter((t) => t.trim() === '7' || t.trim() === '7X')).toEqual([]);
 });
 
 for (const [path, heading, section] of [

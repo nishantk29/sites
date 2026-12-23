@@ -4,7 +4,6 @@
 // static favicon-dark.svg next to it (this script writes it) that pages pick with <picture><source media> and <link rel="icon" media>.
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 export const DARK_GROUND = '#1b1a17'; // the dark page ground (--bg in the dark scheme)
@@ -82,99 +81,9 @@ export function plan(root = ROOT) {
     .filter(({ file, want }) => !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== want);
 }
 
-// ---- The hub tile is the source of truth (owner, 2026-12-21: "The logos and colors on the games night page should be synced
-// with the games"). Each games/<game>/app.json holds hub.color, hub.ink and hub.mark (flat paths on a 48 grid), but the hub does not
-// draw hub.color as it is: games/hub/public/shelf.js moves every cover into one lightness band, with one pair for light and one for
-// dark. So the colours here come from that same code (gnShelf.paint), never from hub.color. Everything a game shows of its own logo
-// or accent is written from the painted tile: favicon.svg, favicon-dark.svg, the app-icon SVG copies where a game keeps them, and
-// --f-accent / --f-on-accent in styles.css. The PNG icons are drawn from favicon.svg by scripts/make-app-icons.mjs (it needs a
-// browser); scripts/logo-sync.test.mjs reads their pixels and fails on a drift.
-const SKIP = ['hub']; // the hub's own row (id "aces") is not a game logo
-
-const shelf = (() => {
-  const window = {};
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'games/hub/public/shelf.js'), 'utf8'), { window });
-  return window.gnShelf;
-})();
-// The tile as the hub paints it: { light: { tile, glyph }, dark: { tile, glyph } }.
-export function brand(h) {
-  const p = Object.fromEntries(shelf.paint(h).split(';').map((d) => d.split(':')));
-  return { light: { tile: hex(p['--cl']), glyph: hex(p['--tl']) }, dark: { tile: hex(p['--cd']), glyph: hex(p['--td']) } };
-}
-// The game's one accent, the same in light and dark: the light tile and its ink. The dark tile is not used for buttons because
-// neither white nor ink reaches 4.5:1 on it in most games. A tile with no hue of its own (Brass Wallet's grey) would make every
-// button look disabled, so there the accent is the colour its mark carries (the gold coin).
-export function accentOf(h) {
-  const b = brand(h).light, own = /fill:(#[0-9a-fA-F]{6})/.exec(h.mark);
-  const rgb = [1, 3, 5].map((i) => parseInt(b.tile.slice(i, i + 2), 16));
-  return { accent: own && Math.max(...rgb) - Math.min(...rgb) < 24 ? hex(own[1]) : b.tile, on: b.glyph };
-}
-// A hub mark may cut out in the cover colour with var(--c) (dice pips, a stroke). In a logo that colour is the tile's, written as the
-// classes k (fill) and s (stroke) so the dark variant can change it with the tile.
-export const usesCut = (h) => h.mark.includes('var(--c)');
-export const markFor = (h) => h.mark.replace(/style="fill:var\(--c\)"/g, 'class="k"')
-  .replace(/<(\w+) ([^>]*?)style="([^"]*?)stroke:var\(--c\);?([^"]*)"/g, '<$1 $2class="s" style="$3$4"');
-// Centred: (64 - 48 * 1.05) / 2 = 6.8, the same proportions as the app-icon copies below.
-const markSvg = (h) => `<g class="g" transform="translate(6.8 6.8) scale(1.05)">${markFor(h)}</g>`;
-
-export function faviconSvg(h) {
-  const b = brand(h), cut = usesCut(h);
-  const css = (m) => `.t{fill:${b[m].tile}}.g{fill:${b[m].glyph}}` + (cut ? `.k{fill:${b[m].tile}}.s{stroke:${b[m].tile}}` : '');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>${css('light')}@media (prefers-color-scheme:dark){${css('dark')}}</style>` +
-    `<rect class="t" width="64" height="64" rx="14"/>${markSvg(h)}</svg>\n`;
-}
-// App-icon SVG copies some games keep (Mafia Night): the purpose-any tile, the maskable full bleed and the bare mark for the PWA tool.
-const big = (h, scale, pad) => `<g fill="${brand(h).light.glyph}" transform="translate(${pad} ${pad}) scale(${scale})">${h.mark.replaceAll('var(--c)', brand(h).light.tile)}</g>`;
-export function iconSvgs(h) {
-  const t = brand(h).light.tile;
-  return {
-    'public/icons/icon.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${t}"/>${big(h, 8.4, 54.4)}</svg>\n`,
-    'public/icons/icon-maskable.svg': `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${t}"/>${big(h, 6.4, 102.4)}</svg>\n`,
-    'pwa/logo.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${big(h, 8.4, 54.4)}</svg>\n`,
-  };
-}
-
-// Games whose hub tile is not yet fully mirrored, and why. The list only shrinks. { "games/<game>": { "accent": "<reason>" } }
-export const syncKnown = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/logo-sync-known.json'), 'utf8'));
-
-export function hubGames(root = ROOT) {
-  const out = [];
-  for (const n of fs.readdirSync(path.join(root, 'games')).sort()) {
-    const f = path.join(root, 'games', n, 'app.json');
-    if (SKIP.includes(n) || !fs.existsSync(f) || !fs.existsSync(path.join(root, 'games', n, 'public/icons/favicon.svg'))) continue;
-    const h = JSON.parse(fs.readFileSync(f, 'utf8')).hub?.[0];
-    if (h?.color && h.ink && h.mark) out.push({ name: `games/${n}`, dir: path.join(root, 'games', n), hub: h });
-  }
-  return out;
-}
-
-const ACCENT = /(--f-accent:\s*)#[0-9a-fA-F]{3,6}/, ON_ACCENT = /(--f-on-accent:\s*)#[0-9a-fA-F]{3,6}/;
-// styles.css and print.css set the two accent variables in their first :root block; print.css repeats them for paper.
-export const accentFiles = (g) => ['styles.css', 'print.css'].map((f) => path.join(g.dir, 'public', f)).filter((f) => fs.existsSync(f) && ACCENT.test(fs.readFileSync(f, 'utf8')));
-export function accentWant(text, h) {
-  return text.replace(ACCENT, `$1${accentOf(h).accent.toUpperCase()}`).replace(ON_ACCENT, `$1${accentOf(h).on.toUpperCase()}`);
-}
-
-// Everything written from the hub tiles: [{ file, want }] for each file that is missing or differs.
-export function syncPlan(root = ROOT) {
-  const out = [];
-  for (const g of hubGames(root)) {
-    const fav = path.join(g.dir, 'public/icons/favicon.svg');
-    out.push({ file: fav, want: faviconSvg(g.hub) });
-    for (const [rel, want] of Object.entries(iconSvgs(g.hub))) if (fs.existsSync(path.join(g.dir, rel))) out.push({ file: path.join(g.dir, rel), want });
-    if (!syncKnown[g.name]?.accent) for (const f of accentFiles(g)) out.push({ file: f, want: accentWant(fs.readFileSync(f, 'utf8'), g.hub) });
-    const pj = path.join(g.dir, 'pwa/pwa.json');
-    if (fs.existsSync(pj)) out.push({ file: pj, want: fs.readFileSync(pj, 'utf8').replace(/("icon_bg":\s*")#[0-9a-fA-F]{6}/, `$1${brand(g.hub).light.tile.toUpperCase()}`) });
-  }
-  return out.filter(({ file, want }) => !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== want);
-}
-
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
-  // pass 1: favicons, icon SVGs and accents from the hub; pass 2: each favicon-dark.svg from the new favicon.svg
-  const todo = syncPlan();
+  const todo = plan();
   for (const p of todo) { if (!check) fs.writeFileSync(p.file, p.want); console.log(`${check ? 'differs' : 'wrote'} ${path.relative(ROOT, p.file)}`); }
-  const more = plan();
-  for (const p of more) { if (!check) fs.writeFileSync(p.file, p.want); console.log(`${check ? 'differs' : 'wrote'} ${path.relative(ROOT, p.file)}`); }
-  if (check && (todo.length || more.length)) process.exit(1);
+  if (check && todo.length) process.exit(1);
 }

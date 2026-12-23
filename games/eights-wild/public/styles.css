@@ -1,25 +1,28 @@
 /* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
-  --f-accent:#9097E2;
-  --f-on-accent:#1B1A17;
+  --f-accent:#3F36A8;
+  --f-on-accent:#FFFFFF;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#FCE9F6;
+  --f-ink:#3D0A33;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#260820;
+    --f-ink:#FFF0FA;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#260820;
+  --f-ink:#FFF0FA;
   color-scheme:dark;
 }
+
+/* Eights Wild wears a deep plum at the top and the foot (table.css). */
+body.f-std{--f-band:#571046}
 
 /* game-only layout, using kit tokens */
 .screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
@@ -27,18 +30,18 @@
 .spacer{flex:1}
 .big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
 
-/* Eights Wild: the table, the fan and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
+/* Eights Wild: the table, the fan and the curtain. Everything lies on the table: no panels. Controls are 52px; taps stay 44px or more.
    Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. */
-.ew-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none}
-.ew-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.ew-btn:hover,.ew-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
+.ew-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
+.ew-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
+.ew-btn:hover,.ew-btn:active{border-color:var(--f-ink)}
 /* resting buttons: a dashed outline in ink on the page colour, full-strength text, no fade (the family's disabled look) */
-.ew-btn.f-btn:disabled,.ew-btn.f-btn--primary:disabled,.ew-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.ew-btn.f-btn:disabled,.ew-btn.f-btn--primary:disabled,.ew-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .ew-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .ew-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .ew-eyebrow,.ew-cap{margin:0;font-size:15px;line-height:1.3}
 .ew-field{display:grid;gap:var(--f-s2);font-size:15px}
-.ew-input,.ew-select{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ew-input,.ew-select{min-height:52px;height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .ew-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
 .ew-modes .ew-btn{padding:0 var(--f-s3)}
 .ew-names{display:grid;gap:var(--f-s3)}
@@ -50,13 +53,13 @@
 
 /* players: a name, the cards in hand and the points; whose turn it is gets the accent with ink text */
 .ew-players{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:var(--f-s2)}
-.ew-player{display:grid;gap:0;min-height:44px;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ew-player{display:grid;gap:0;min-height:44px;padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-card)}
 .ew-player--turn{background:var(--f-accent);color:var(--f-on-accent)}
 .ew-player__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .ew-player__meta{font-size:15px;line-height:1.25}
 
 /* the board: stock, top card and the suit in play on one panel */
-.ew-board{display:grid;grid-template-columns:auto auto 1fr;gap:var(--f-s4);align-items:start;padding:var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ew-board{display:grid;grid-template-columns:auto auto 1fr;gap:var(--f-s4);align-items:start;padding:var(--f-s4) 0}
 .ew-pile{display:grid;gap:var(--f-s2);justify-items:center;--ew-pw:72px}
 .ew-pile .ct-card{position:relative;width:var(--ew-pw);height:calc(var(--ew-pw) * 1.5)}
 .ew-back{align-items:center;justify-content:center;background:var(--f-wash)}
@@ -75,11 +78,14 @@
 .ct-card .ct-card__suit{font-size:22px;line-height:1.1}
 .ew-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
 .ew-pile .ew-card .ew-pip,.ew-hand .ew-card:last-child .ew-pip{display:block}
-.ew-hand .ew-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
-.ew-hand .ew-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
+.ew-hand .ct-card.ew-card--rest{--ct-face:#E3E1E6;--ct-ink:#55515C;color:#45414C}
+.ew-hand .ct-card.ew-card--rest.ct-card--red{color:#8E2A30}
 /* a card you can play is tinted with the accent (ink type stays 4.5:1 or better on it); cards that do not match sit back on the page colour */
-.ew-hand .ew-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 32%,var(--f-bg))}
-.ew-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+/* cards are cards: white face and dark ink on the table, in both shades */
+.ct-card.ew-card{--ct-face:#FFFFFF;--ct-ink:#1B1A17;--ct-red:#B3161F;color:#1B1A17;border:1px solid #C9C5CF;border-radius:6px}
+.ct-card.ew-card.ct-card--red{color:#B3161F}
+.ew-hand .ct-card.ew-card--ok{--ct-face:#F1EFFF}
+.ct-card.ew-card.ct-card--selected{border:3px solid var(--f-accent);border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
 .ew-hand{position:relative;width:100%;margin-top:var(--f-s4);--ew-cw:72px}
 .ew-hand .ct-card{position:absolute}
 .ew-mine,.ew-centre{display:grid;gap:var(--f-s3);align-content:start}
@@ -88,7 +94,7 @@
 
 /* scores */
 .ew-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.ew-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px}
+.ew-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
 .ew-score--win{background:var(--f-accent);color:var(--f-on-accent)}
 .ew-score__name{grid-area:name;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .ew-score__left{grid-area:left;font-size:15px}
@@ -104,7 +110,7 @@
 
 /* the curtain: one panel in the middle of the screen */
 .ew-curtain{justify-content:center}
-.ew-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ew-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .ew-curtain__panel .ew-btn{width:100%}
 .ew-result .ew-btn{margin-top:var(--f-s2)}
 
@@ -138,3 +144,10 @@
 .ew-level__label{margin:0;font-weight:600}
 .ew-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .ew-level__row .ew-btn{padding:0 var(--f-s2)}
+
+/* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of the front page. */
+.f-std .ew-btn.f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
+.f-std .ew-btn.f-btn:disabled{background:transparent}
+.ct-card.ew-card:hover,.ct-card.ew-card:active{box-shadow:none}
+.f-std .ew-btn.f-btn:hover,.f-std .ew-btn.f-btn:active{box-shadow:none;transform:none}
+.ct-card.ew-card.ew-back,.ct-card.ew-back{color:var(--f-ink);border-color:color-mix(in srgb,var(--f-ink) 30%,transparent)}

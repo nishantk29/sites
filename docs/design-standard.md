@@ -50,6 +50,8 @@ Every page has `<body class="f-std">`, a skip link, then the kit's top bar, the 
 
 Other screens use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens `.f-wrap--play` with `.f-pane--lead` and `.f-pane--side`.
 
+**The one-row bar (owner, 2026-12-22).** A header marker with `"menu": true` draws the logo, the name and one menu button; Home, the family link, light/dark and help are rows in that menu (`menu()` in `packages/foundation/components.mjs`, opened by the browser's popover). In a game, `mountMenu()` puts the game's own choices (New game, End game, Settings) at the top of that same menu and adds no second Menu button; Home and How to play are the header's rows. A footer marker with `"sites": true` adds a quiet All sites link. Games and sites move to it one at a time; `docs/redesign-direction.md` has the look.
+
 ## Page grid (shared with the sites)
 
 The games use the sites' spacing contract (`packages/nk-design-system/css/tokens.css`), name for name with the kit's `f-` prefix and value for value, so a game and a site line up. `scripts/kit.test.mjs` fails if the two drift.
@@ -99,6 +101,9 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 - **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. 56px row, 2px ink rule, sticky. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
 - **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). One row at every width (Credits left, the sign-off right), about 47px with its rule, spanning the container like the top bar. A long attribution or disclaimer note moves to the app's Credits page; a short one may stay as one 15px line under the row.
 - **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
+- **A site with its own look (`scripts/site-identity.json`, owner direction 2026-12-21).** Sites do not have to share one design language; sameness is a rule inside Game Night only. A site listed there may name its own typefaces (`fonts`, self-hosted with their licence texts and credited in its `app.json`) and may move the light or dark choice to a settings page (`themeOn`). For such a site `header({ theme: false })` leaves the sun/moon button out of the top bar, the settings page holds three radios (`name="theme"`, values `auto`, `light`, `dark`) that write the same cookie, and `scripts/theme-toggle.test.mjs` checks that page instead of the button. Type sizes, spacing tokens, 52px controls, contrast and the shared top bar and footer still apply. Power is the first site listed; its palette and type are in `sites/power/public/site.css`, with the matching entries in `scripts/design-standard-exceptions.json`.
+
+- **A site's own chrome (2026-12-22).** A site listed with `"chrome": "own"` in `scripts/site-identity.json` draws its own top bar and footer, so sites need not look alike. It keeps the two elements and their classes (`header.nk-top`, `footer.nk-foot`), the theme button (or, with `"themeOn"`, a link to that settings page), the help link, the Credits link and the "Made by hatethespurs" link. `scripts/foundation-check.mjs` checks those. Add a site only on an owner ask.
 
 ## Light and dark
 
@@ -121,42 +126,33 @@ Every app's logo is a full-bleed tile in the app's own colour (the app's `favico
 
 ## Game colours (transit palette, 2026-12-15)
 
-Each game has one signature colour, picked like a transit map's line colours: easy to tell from its neighbours on the hub at one, two and three columns (no two games within four places of each other in hub order share a hue family). The set is our own, not any agency's. It is `color` in the game's `app.json`.
+Each game has one signature colour, picked like a transit map's line colours: bold, flat, saturated, and easy to tell from its neighbours on the hub at one, two and three columns (no two games within four places of each other in hub order share a hue family). The set is our own, not any agency's. One colour sets the hub card (`color` in `app.json`), the logo tile (`favicon.svg`, its `favicon-dark.svg` and PNGs) and `--f-accent` in the game's `styles.css`; change them together, then run `npm run build-registry`, `node scripts/prerender-games.mjs` (in `games/hub`), `npm run sync-logos` and `scripts/make-app-icons.mjs`. The text colour on it (`ink` in `app.json`, `--f-on-accent`) is white or near-black, whichever passes WCAG AA (4.5:1). The colour stays the same in dark mode; every colour stands off the dark ground #1B1A17 by 1.4:1 or more, and on the paper ground the 3px ink outline carries the edge.
 
-The hub does not draw that colour as it is: `paint()` in `games/hub/public/shelf.js` moves every cover into one lightness band, with one shade for light and one for dark (owner, 2026-12-21). **The tile as the hub paints it is the source of truth for the game** (owner, 2026-12-21: "The logos and colors on the games night page should be synced with the games"). `npm run sync-logos` runs the same `paint()` and writes:
-
-- the logo: `favicon.svg` with the light tile and ink mark, and `favicon-dark.svg` with the dark tile and cream mark;
-- the accent: `--f-accent` is the light tile and `--f-on-accent` its ink, in both themes. Buttons do not take the dark tile, because in most games no text colour reaches 4.5:1 on it;
-- the app-icon SVG copies and `icon_bg`, where a game keeps them.
-
-To change a colour or a mark, edit `color` or `mark` in `app.json`, then run `npm run build-registry`, `node scripts/prerender-games.mjs` (in `games/hub`), `npm run sync-logos` and `scripts/make-app-icons.mjs`. Never set them in the game. `scripts/logo-sync.test.mjs` fails on a drift. The accent as text, an icon or a thin line on the page uses `--f-accent-text` (the accent mixed toward the ink), because the accent itself is too pale on paper.
-
-| Game | `color` | Light tile and accent | Dark tile | Notes |
-|---|---|---|---|---|
-| Mafia Night | `#A3101D` | `#DA827C` | `#944A46` | dark-by-design page |
-| Quest Night (hidden) | `#17317E` | `#7D9DE3` | `#48619C` | logo synced; in-game gold accent kept (`scripts/logo-sync-known.json`) |
-| The Gilded Chamber (hidden) | `#F07A22` | `#D68B5E` | `#A6653E` |  |
-| Brass Wallet | `#2A2620` | `#A39E96` | `#67625C` | grey tile, so the accent is the gold coin in its mark |
-| The Odd Card | `#0E7C7B` | `#53B0AE` | `#0E7C7B` | table felt keeps its green |
-| Clue Board | `#4F6D8F` | `#82A1C6` | `#4F6D8F` |  |
-| Code Breaker | `#FFC20E` | `#D7B261` | `#927227` |  |
-| Bluff Dice | `#9A5A2B` | `#D18C5E` | `#985B2F` |  |
-| Last Letter | `#3CC8E6` | `#52C6E1` | `#06869D` |  |
-| Two Truths (hidden) | `#8A9A2A` | `#99A755` | `#737F35` |  |
-| Table Questions (hidden) | `#A77BF0` | `#A88FD9` | `#8069AA` |  |
-| Imposter Night | `#D81E78` | `#D6819D` | `#A65D76` |  |
-| Property Deal | `#FF6B4A` | `#DC8673` | `#AA604F` |  |
-| Eights Wild | `#3F36A8` | `#9097E2` | `#585C9B` |  |
-| Whodunit grid | `#8CC63F` | `#9ABF74` | `#648341` |  |
-| Word ladder | `#1FA2E1` | `#53A8DA` | `#3280AB` |  |
-| Number path | `#BFA600` | `#B8A750` | `#877829` |  |
-| Four groups | `#7A2A6B` | `#C983B9` | `#864C79` |  |
-| Hearts | `#FFBE98` | `#E7A782` | `#A26744` |  |
-| Spades | `#8B9CF5` | `#8F9EE8` | `#6672B2` |  |
-| Gin Rummy | `#2DC08D` | `#5ABA93` | `#318A68` |  |
-| Cribbage | `#D8C48A` | `#CAB67D` | `#89763E` |  |
-| Waystone (hidden) | `#8CC084` | `#8CC084` | `#55864E` |  |
-| Arcade (hidden) | `#EFCB6A` | `#D3B460` | `#8F7427` |  |
+| Game | Colour | Text on it | Notes |
+|---|---|---|---|
+| Mafia Night | `#A3101D` crimson | white | unchanged; dark-by-design page keeps its gold accent |
+| Quest Night | `#17317E` navy | white | unchanged; in-game gold accent kept |
+| The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
+| The Odd Card | `#0E7C7B` teal | `#FFF7E6` | accent only; table felt keeps its green |
+| Clue Board | `#4F6D8F` steel blue | white |  |
+| Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
+| Bluff Dice | `#9A5A2B` brown | white | |
+| Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
+| Two Truths | `#8A9A2A` olive | `#1B1A17` |  |
+| Table Questions | `#A77BF0` lavender | `#1B1A17` | dark logo tile; the card on it takes the colour |
+| Imposter Night | `#D81E78` magenta | white | |
+| Property Deal | `#FF6B4A` coral | `#1B1A17` | |
+| Eights Wild | `#3F36A8` indigo | white |  |
+| Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
+| Word ladder | `#1FA2E1` sky | `#1B1A17` | |
+| Number path | `#BFA600` deep lemon | `#1B1A17` | |
+| Rare answer | `#F37BB0` pink | `#1B1A17` | |
+| Four groups | `#7A2A6B` plum | white | cream glyph on the tile |
+| Hearts | `#FFBE98` peach | `#1B1A17` |  |
+| Spades | `#8B9CF5` periwinkle | `#1B1A17` | dark spade on the tile |
+| Gin Rummy | `#2DC08D` mint | `#1B1A17` | |
+| Cribbage | `#D8C48A` sand | `#1B1A17` |  |
+| Black Aces (hidden) | `#00A79D` teal | `#1B1A17` | hub card only |
 
 A new game takes an unused colour from the same flat, saturated family, or a clearly different shade of a used hue placed far from its twin in hub order.
 
@@ -203,6 +199,7 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 |---|---|---|---|---|---|---|
 | Two Truths and a Lie | x | x | Play again | x | x | |
 | Imposter Night | x | x (target score) | Play again | x | x | |
+| Clue Board | `#4F6D8F` steel blue | white |  |
 | Bluff Dice | x | | Play again | x | x | (no game settings; online adds Room and players) |
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |

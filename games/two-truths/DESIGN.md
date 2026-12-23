@@ -6,8 +6,8 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#99A755` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) |
-| `--f-on-accent` | `#1B1A17` (6.6:1 on the accent) |
+| `--f-accent` | `#8A9A2A` (the game's green: the one primary button, the hero/prompt surface, a picked name; never text) |
+| `--f-on-accent` | light `#1B1A17`; dark `#171613` (text on the green) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`; follows the system colour scheme, no toggle |
 | `--f-line` | the ink (the family outlined button uses it) |
@@ -53,3 +53,8 @@ Play on everyone’s phones uses the shared room screens from `packages/rooms` (
 - Each game screen has the same shape as on one phone: the play bar, the title, the prompt card or the statements, then the room bar, choices and bottom bar with at most one primary. The play bar's Menu opens the steps, the players, Leave game, End this game (Host) and this phone's settings, with Back to the game as its one primary.
 - The storyteller's screen holds three optional statement fields and the lie picker; Start the timer stays disabled until a lie is marked. The vote uses the same radio choices as the setup screen.
 - Phone settings are animations, vibration, sound and keep the screen on. The storyteller's phone buzzes when their turn starts, and every phone buzzes and beeps once when the time is up.
+
+## The table look
+
+Two Truths wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a pine green: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

@@ -1,0 +1,22 @@
+/* Austerlitz: Prata, a high-contrast face of the Didot kind, the lettering of French printing under Napoleon. It has one weight.
+   The reading section is French blue in the light theme and near black in the dark one. */
+@font-face { font-family: Prata; src: url(/fonts/prata-latin-400-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+:root:root { --battle-font: Prata, serif; --french: #28426f; --russian: #3f5a35; --austrian: #7b6d58; }
+:root:root { --deep: #10182b; --gold: #e8c25a;
+  --bg: #28426f; --surface: #213863; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5f7bb0; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #9c2b2b; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #0e1526; --surface: #151d33; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #27324f; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #0e1526; --surface: #151d33; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #27324f; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
+.theatre .title h1 { letter-spacing: 0; }
+.theatre .lesson dt { color: #f0d9a0; }
+.theatre .lesson div:first-child dt { color: #b4cdff; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
+.tag { border-bottom-color: #8fb0ff; }
+.tag--russia { border-bottom-color: #8fd68f; }
+.tag--austria { border-bottom-color: #e6dcc6; }
+
+.is-flat .flat-note { position: absolute; top: 0; right: 0; width: 50%; }
+.prose__side td, .prose__side th { white-space: normal; }
+.k--french { background: var(--french); } .k--russian { background: var(--russian); } .k--austrian { background: #ece6d8; }

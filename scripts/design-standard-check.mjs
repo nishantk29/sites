@@ -90,7 +90,7 @@ export function headerLinks(file, text) {
 export function ownHeaderLink(file, text) {
   if (!file.endsWith('.html')) return 0;
   let n = 0;
-  const slot = /\bf-header-(home|help|gn|title|actions)\b|\bf-theme-toggle\b/;
+  const slot = /\bf-header-(home|help|gn|title|actions)\b|\bf-theme-toggle\b|\bf-nav(-btn|__home)\b/; // the menu button and its Home row (owner, 2026-12-22)
   for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
     for (const a of m[1].matchAll(/<(a|button)\b([^>]*)>/gi)) {
       const cls = /class\s*=\s*["']([^"']*)["']/i.exec(a[2]);
@@ -256,7 +256,7 @@ export function scanApp(app, pub, { template = false } = {}) {
   const checks = template ? { ...CHECKS, ...TEMPLATE_CHECKS } : CHECKS;
   let home = false;
   // public/vendor/ holds third-party libraries shipped as they are (MapLibre); their own styles are not ours to restyle.
-  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && f !== join(pub, 'family.css') && f !== join(pub, 'signature.css') && !f.includes(`${sep}fonts${sep}`) && !f.includes(`${sep}vendor${sep}`)
+  const files = walk(pub).filter((f) => /\.(html|js|css)$/.test(f) && f !== join(pub, 'family.css') && f !== join(pub, 'signature.css') && f !== join(pub, 'table.css') && !f.includes(`${sep}fonts${sep}`) && !f.includes(`${sep}vendor${sep}`)
     // A site's public/ds/ is the pinned copy of packages/nk-design-system (checked by sync-ds), not the site's own code.
     && !(app.startsWith('sites/') && f.startsWith(join(pub, 'ds') + sep)));
   for (const f of files) {

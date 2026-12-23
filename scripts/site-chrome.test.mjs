@@ -12,8 +12,21 @@ test('every site copy of the design system and every static chrome block is in s
 
 const H = { href: '/help', label: 'Help and FAQ' };
 
-test('the top bar: the app icon and name (its home) on the left, then the family link (house and "All sites") and help', () => {
+test('the default top bar is the one family header: icon and name on the left, one menu button on the right (Home, All sites, light/dark, help)', () => {
   const html = header({ name: 'NYC Trains', help: H });
+  assert.match(html, /^<header class="nk-top">/);
+  assert.match(html, /<button[^>]*class="nk-nav-btn"[^>]*popovertarget="nk-nav"/, 'one menu button');
+  const items = [...html.match(/<nav class="nk-nav" id="nk-nav" popover[^>]*>([\s\S]*?)<\/nav>/)[1].replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/<(?:a|button)\b[^>]*>([\s\S]*?)<\/(?:a|button)>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+  assert.equal(items[0], 'Home');
+  assert.equal(items[1], 'All sites');
+  assert.equal(items.at(-1), 'Help');
+  assert.equal(items.length, 4);
+  assert.match(html, /data-theme-toggle/, 'light/dark is in the menu');
+});
+
+// The bar without the menu (header({ menu: false })) is kept only so old markup still re-renders; nothing ships it.
+test('the plain top bar: the app icon and name (its home) on the left, then the family link (house and "All sites") and help', () => {
+  const html = header({ name: 'NYC Trains', help: H, menu: false });
   assert.match(html, /^<header class="nk-top">/);
   assert.match(html, /<a class="nk-top__brand" href="\/"><picture><source media="\(prefers-color-scheme: dark\)" srcset="\/favicon-dark.svg"><img class="nk-top__icon" src="\/favicon.svg" alt="" width="32" height="32"><\/picture><span class="nk-top__name">NYC Trains<\/span><\/a>/);
   // Nishant, 2026-12-10: the red "H" did not read as home. The family link is an outlined house with a visible label,
@@ -25,7 +38,16 @@ test('the top bar: the app icon and name (its home) on the left, then the family
   assert.match(html, /<a class="nk-top__icon-link" href="\/help" aria-label="Help and FAQ"/);
   assert.doesNotMatch(html.replace(/<svg[\s\S]*?<\/svg>/g, ''), /All games|<nav|<details/);
   assert.throws(() => header({ name: 'x' }), /help/);
-  assert.doesNotMatch(header({ name: 'Hub', help: H, family: 'none' }), /nk-family-link/);
+  assert.doesNotMatch(header({ name: 'Hub', help: H, family: 'none', menu: false }), /nk-family-link/);
+});
+
+test('a site that keeps light/dark on its own settings page gets a settings link where the button would be', () => {
+  const html = header({ name: 'Reelmap', help: H, settings: { href: '/settings', label: 'Settings' } });
+  assert.doesNotMatch(html, /data-theme-toggle/);
+  assert.match(html, /<a class="nk-top__icon-link nk-top__settings" href="\/settings" aria-label="Settings" title="Settings">/);
+  assert.ok(html.indexOf('nk-top__settings') < html.indexOf('href="/help"'), 'settings sits before help, where the button sits');
+  assert.match(header({ name: 'Reelmap', help: H, settings: { href: '/settings' }, current: '/settings' }), /nk-top__settings" href="\/settings"[^>]*aria-current="page"/);
+  assert.match(header({ name: 'X', help: H }), /data-theme-toggle/, 'every other site keeps the button');
 });
 
 test('games get the Game Night link, drawn like the sites\' one, and a How to play help link', () => {

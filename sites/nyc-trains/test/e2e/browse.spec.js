@@ -9,7 +9,7 @@ const board = (ids, n = 6) => ({ now: now(), stations: ids.map((id) => ({
 })) });
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); sessionStorage.setItem('seeded', '1'); } });
+  await page.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.clear(); localStorage.setItem('nyc-tab', 'stops'); localStorage.setItem('nyc-trains:map3d', '0'); sessionStorage.setItem('seeded', '1'); } });
   await page.route('**/api/board**', (route) => {
     const ids = new URL(route.request().url()).searchParams.get('ids').split(',');
     route.fulfill({ json: board(ids) });
@@ -285,12 +285,13 @@ test.describe('map', () => {
     expect(await zoom(page)).toBeCloseTo(city, 1);
   });
 
-  test('dots and labels are on the map, and the key sits under it', async ({ page }) => {
+  test('dots and labels are on the map, and the key sits under it (on a laptop, on its bottom edge)', async ({ page }) => {
     await page.goto('/#map');
     await ready(page);
     expect(await page.evaluate(() => { const m = document.getElementById('net-map').map; return ['dot-0', 'dot-4', 'tracks', 'label-4'].every((id) => !!m.getLayer(id)); })).toBe(true);
     const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('#map-view .maplegend').boundingBox();
-    expect(key.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
+    if (page.viewportSize().width < 1000) expect(key.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
+    else { expect(key.y + key.height).toBeLessThanOrEqual(stage.y + stage.height); expect(key.y).toBeGreaterThan(stage.y + stage.height - 80); expect(key.x + key.width).toBeLessThanOrEqual(stage.x + stage.width); }
     await expect(page.locator('#map-view .maplegend')).toContainText('Subway');
     await expect(page.locator('#map-view .maplegend')).toContainText('LIRR');
     await expect(page.locator('#map-view .maplegend')).toContainText('PATH');

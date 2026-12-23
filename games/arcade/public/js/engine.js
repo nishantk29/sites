@@ -2,7 +2,7 @@
 // Nothing here touches the network. Everything a player earns (best scores, settings, last played) lives in localStorage only.
 export const W = 360;
 export const H = 540;
-export const PAL = { ink: '#1B1A17', paper: '#F4EFE6', clay: '#E39A78', pine: '#9CCB8F', sky: '#8FB5E0', lilac: '#B9A6E0', barley: '#EFCB6A', iron: '#B9C2CC' };
+export const PAL = { ink: '#10122E', paper: '#ECEEFF', clay: '#E39A78', pine: '#9CCB8F', sky: '#8FB5E0', lilac: '#B9A6E0', barley: '#EFCB6A', iron: '#B9C2CC' };
 
 export function rng(seed = 1) {
   let s = (seed >>> 0) || 1;

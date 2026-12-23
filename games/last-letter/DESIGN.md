@@ -8,8 +8,8 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras. Dark fo
 
 | Variable | Light | Dark | Notes |
 | --- | --- | --- | --- |
-| `--f-accent` | `#52C6E1` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) | same | The game's colour. Fill of the one primary button and the one hero surface, always with a 3px ink outline. |
-| `--f-on-accent` | `#1B1A17` (8.7:1 on the accent) | same | Text on the accent. About 9.6:1 on the teal; the accent itself never changes. |
+| `--f-accent` | `#3CC8E6` | same | The game's colour. Fill of the one primary button and the one hero surface, always with a 3px ink outline. |
+| `--f-on-accent` | `#1B1A17` | same | Text on the accent. About 9.6:1 on the teal; the accent itself never changes. |
 | `--f-display-font` | `"Geist"` | same | Geist for display and UI. No other face. |
 | `--f-bg` | `#F4EFE6` | `#171613` | Paper. |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` | Text, outlines, shadows, focus ring. |
@@ -56,3 +56,8 @@ The room screens (make, join, lobby, room bar, phone settings) come from `packag
 
 - The accent stays teal in dark mode (the hub itself switches its ink accent to cream) because teal is this game's identity.
 - Light-mode `--f-danger` is darker than the kit default.
+
+## The table look
+
+Last Letter wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a deep cyan: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

@@ -4,8 +4,8 @@
   "description": "Liar’s dice for 2 to 6 players. Pass one phone around, or play on everyone’s phones.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4EFE6",
-  "theme_color": "#F4EFE6",
+  "background_color": "#F9EBE9",
+  "theme_color": "#F9EBE9",
   "icons": [
     {
       "src": "/icons/favicon.svg",

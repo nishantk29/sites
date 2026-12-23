@@ -1,11 +1,9 @@
-/**
- * The help page behind the top bar's help icon: how Reelmap works, tips, and
- * what it is. A page of its own, so the home page stays a search. It uses the shared text page.
- */
+/** The help page behind the top bar's help icon. It uses the shared text page. */
 import { h, type Child } from '../dom';
+import { hero } from './hero';
 
 function section(id: string, title: string, ...body: Child[]): HTMLElement {
-  return h('section', { class: 'nk-textpage__section', 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h` }, title), body);
+  return h('section', { class: 'nk-textpage__section', 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h`, class: 'section-h' }, title), body);
 }
 
 const howItWorks = () =>
@@ -15,23 +13,24 @@ const howItWorks = () =>
     h(
       'ol',
       { class: 'steps' },
-      h('li', null, h('h3', null, 'Search a title'), h('p', null, 'Type a movie or show and pick it from the list.')),
-      h('li', null, h('h3', null, 'See every country'), h('p', null, 'Each service lists the countries that carry the title, grouped by stream, free, with ads, rent and buy.')),
-      h('li', null, h('h3', null, 'Pick a country and watch'), h('p', null, 'Pick the country to watch from, then tap ', h('strong', null, 'Watch it'), ' next to a service. You get the steps to switch your VPN to that country first.')),
+      h('li', null, h('h3', null, 'Tell Reelmap what you have'), h('p', null, 'Tick the streaming services you pay for and pick your VPN. You do this once.')),
+      h('li', null, h('h3', null, 'Search for a show or movie'), h('p', null, 'Reelmap checks every country and finds one where a service of yours has it.')),
+      h('li', null, h('h3', null, 'Switch your VPN and watch'), h('p', null, 'Tap ', h('strong', null, 'Watch'), ' for the steps: connect your VPN to that country, then close and reopen the streaming app.')),
     ),
   );
 
 const tips = () =>
   section(
     'tips',
-    'Tips',
+    'Good to know',
     h(
       'ul',
       { class: 'tips' },
-      h('li', null, 'Catalogs change monthly and listings can be wrong. Check the service before movie night.'),
-      h('li', null, 'After switching your VPN, fully close and reopen the streaming app so it re-detects your region.'),
-      h('li', null, "Some services block VPNs or limit them in their terms. Reelmap can't change that."),
-      h('li', null, 'Save your services with ', h('strong', null, 'My services'), ' and your VPN with ', h('strong', null, 'My VPN'), '. They stay in this browser. Nothing is sent to a server.'),
+      h('li', null, 'Catalogs change every month and a listing can be out of date. Check the service before movie night.'),
+      h('li', null, 'After you switch your VPN, fully close the streaming app and open it again. It only checks your country when it starts.'),
+      h('li', null, 'Some services block VPNs or forbid them in their terms. Read the terms of the services you use.'),
+      h('li', null, 'A web page has no way to switch your VPN, so you do that step yourself. On an iPhone, iPad or Mac you can set up a shortcut that does it in one tap.'),
+      h('li', null, 'Your services and VPN are saved in this browser. Change them in ', h('a', { href: '/settings' }, 'Settings'), '.'),
     ),
   );
 
@@ -39,12 +38,11 @@ const about = () =>
   section(
     'about',
     'About',
-    h('p', null, 'Reelmap is a small, independent tool for travellers and VPN users. It has no ads, no accounts and no affiliate links.'),
-    h('p', null, "It can't switch your VPN for you, because a web page has no access to that. ", h('strong', null, 'Watch it'), ' shows you how to do it yourself.'),
+    h('p', null, 'Reelmap is free and makes no money from the services it links to.'),
     h('p', null, 'Streaming data comes from JustWatch through TMDB. The credits page lists everything else Reelmap uses.'),
   );
 
-// The TMDB logo and notice its terms ask for, in the About section (they used to sit in every page's footer).
+// The TMDB logo and notice its terms ask for.
 const attribution = () =>
   section(
     'data',
@@ -54,14 +52,16 @@ const attribution = () =>
   );
 
 export function renderAbout(main: HTMLElement): void {
-  main.className = 'nk-textpage';
   main.append(
-    h('h1', { tabindex: -1 }, 'How Reelmap works'),
-    h('p', { class: 'nk-textpage__lede' }, 'Find which countries and services carry a movie or show, then get the steps to watch it from there.'),
-    howItWorks(),
-    tips(),
-    about(),
-    attribution(),
-    h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search a title')),
+    h(
+      'div',
+      { class: 'page-band' },
+      hero(
+        true,
+        h('h1', { class: 'page-h', tabindex: -1 }, 'How Reelmap works'),
+        h('p', { class: 'lede' }, 'Reelmap finds a country where a streaming service you already pay for has the show you want, then gives you the steps to watch it there with your VPN.'),
+      ),
+    ),
+    h('div', { class: 'nk-textpage' }, howItWorks(), tips(), about(), attribution(), h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search for a show'))),
   );
 }

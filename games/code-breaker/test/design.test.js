@@ -23,8 +23,8 @@ test('contrast: every text pair is at least 4.5:1 in light and dark, outlines at
 });
 
 test('the primary button label passes on the yellow accent in both modes, and the accent stays the same yellow', () => {
-  assert.equal(light['--f-accent'], '#D7B261');
-  assert.equal(dark['--f-accent'], '#D7B261');
+  assert.equal(light['--f-accent'], '#FFC20E');
+  assert.equal(dark['--f-accent'], '#FFC20E');
   assert.ok(ratio(dark['--f-on-accent'], dark['--f-accent']) >= 4.5);
 });
 
@@ -37,10 +37,10 @@ test('peg colours stay readable: letters on every peg >= 4.5:1, and every peg is
 });
 
 test('paper and ink are the approved hub colours; the five hooks are on :root with hub extras only', () => {
-  assert.equal(light['--f-bg'], '#F4EFE6');
-  assert.equal(light['--f-ink'], '#1B1A17');
-  assert.equal(dark['--f-bg'], '#171613');
-  assert.equal(dark['--f-ink'], '#F1EBDF');
+  assert.equal(light['--f-bg'], '#EDEFF5');
+  assert.equal(light['--f-ink'], '#151A2E');
+  assert.equal(dark['--f-bg'], '#11131B');
+  assert.equal(dark['--f-ink'], '#F6F7F8');
   assert.equal(light['--f-line'], light['--f-ink']);
   assert.equal(dark['--f-line'], dark['--f-ink']);
   const names = [...(/:root\{([^}]*)\}/.exec(css)[1]).matchAll(/(--[\w-]+):/g)].map((m) => m[1]);
@@ -78,7 +78,7 @@ test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case l
 });
 
 test('surfaces: 3px ink outline, 4px corners, no shadow at rest', () => {
-  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:3px solid var\(--f-ink\);border-radius:var\(--f-r-inset\);box-shadow:none\}/);
+  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:0;border-radius:var\(--f-r-inset\);box-shadow:none\}/);
   assert.match(css, /\.hero,\.case-head,\.result-hero\{background:var\(--f-accent\);color:var\(--f-on-accent\)\}/);
 });
 

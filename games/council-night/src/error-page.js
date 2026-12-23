@@ -6,8 +6,8 @@ import { header, footer, notFound, THEME_HEAD } from '../../../packages/game-kit
 import { errorBody, CRASH } from '../public/js/error-screen.js';
 import { SECURITY_HEADERS } from './embedded-assets.js';
 
-const HEADER = `<!-- gk-header {"name":"Gilded Chamber"} -->${header({ name: 'Gilded Chamber' })}<!-- /gk-header -->`;
-const FOOTER = `<!-- gk-footer {} -->${footer()}<!-- /gk-footer -->`;
+const HEADER = `<!-- gk-header {"name":"Gilded Chamber","menu":true} -->${header({ name: 'Gilded Chamber', menu: true })}<!-- /gk-header -->`;
+const FOOTER = `<!-- gk-footer {"sites":true} -->${footer({ sites: true })}<!-- /gk-footer -->`;
 const NOTFOUND = `<!-- gk-notfound {"name":"The Gilded Chamber"} -->${notFound({ name: 'The Gilded Chamber' })}<!-- /gk-notfound -->`;
 
 const CSS = `@media (prefers-reduced-motion:no-preference){.err-page .f-card{animation:err-rise 280ms var(--f-ease) both}}
@@ -31,15 +31,16 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <title>${title || d.title} | The Gilded Chamber</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
-<style>html{background:#F4EFE6;color-scheme:light dark}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#171613}}html[data-theme="dark"]{background:#171613}</style>
+<meta name="theme-color" content="#E6F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08190F" media="(prefers-color-scheme: dark)">
+<style>html{background:#E6F4EC;color-scheme:light dark}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#08190F}}html[data-theme="dark"]{background:#08190F}</style>
 <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/table.css">
 <style>${CSS}</style>
 </head>
 <body class="f-std">

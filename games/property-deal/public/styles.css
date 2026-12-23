@@ -1,23 +1,23 @@
 /* The five per-game variables. Everything else (fonts, buttons, shell, forms) comes from family.css:
    do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
 :root{
-  --f-accent:#DC8673;
+  --f-accent:#FF6B4A;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#FCEAE6;
+  --f-ink:#3C1107;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#240D08;
+    --f-ink:#FAF6F4;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#240D08;
+  --f-ink:#FAF6F4;
   color-scheme:dark;
 }
 
@@ -30,20 +30,20 @@
 .pd-h1{font-family:var(--f-display-font);font-weight:900;font-size:40px;line-height:1.1;margin:0}
 .pd-h2{font-family:var(--f-display-font);font-weight:800;font-size:22px;line-height:1.2;margin:0}
 .pd-eyebrow{font-size:15px;font-weight:700;margin:0}
-.pd-error{font-size:17px;font-weight:700;margin:0;padding:var(--f-s3);border:3px solid currentColor;border-radius:4px}
+.pd-error{font-size:17px;font-weight:700;margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card)}
 .pd-modes,.pd-options{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .pd-names{display:grid;gap:var(--f-s3)}
 .pd-field{display:grid;gap:var(--f-s1);font-size:15px}
-.pd-input,.pd-select{font:inherit;font-size:17px;min-height:52px;height:52px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);box-sizing:border-box;width:100%}
+.pd-input,.pd-select{font:inherit;font-size:17px;min-height:52px;height:52px;padding:0 var(--f-s3);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:var(--f-bg);color:var(--f-ink);box-sizing:border-box;width:100%}
 
 /* Buttons: 52px, 3px border, 4px radius. Disabled is a grey outline with grey text, never a tinted block. */
-.pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;box-sizing:border-box;background:var(--f-bg);color:var(--f-ink)}
+.pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;box-sizing:border-box;color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .pd-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
 .pd-btn.f-btn--secondary{background:var(--f-bg);color:var(--f-ink)}
 .pd-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
 .pd-btn:disabled,.pd-btn.f-btn--primary:disabled{background:var(--f-bg);color:var(--pd-muted);border:3px solid var(--pd-muted);border-style:solid;cursor:not-allowed;opacity:1}
 .pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible,.pd-face:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
-.pd-btn:not(:disabled):hover{box-shadow:3px 3px 0 currentColor}
+.pd-btn:not(:disabled):hover{box-shadow:none}
 .pd-btn:not(:disabled):active{transform:translate(1px,1px)}
 .pd-counter{margin:0;font-size:17px;font-weight:700}
 
@@ -52,14 +52,14 @@
 
 /* Card faces. A colour is shown by its letter and pattern as well as its colour. */
 .pd-fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pd-w),1fr));gap:var(--f-s5) var(--f-s3);padding:var(--f-s3) 0 var(--f-s2)}
-.pd-face{position:relative;min-width:0;min-height:calc(var(--pd-w) * 1.45);display:flex;flex-direction:column;align-items:stretch;gap:var(--f-s1);padding:0 0 var(--f-s2);margin:0;background:var(--pd-paper);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:4px;text-align:left;font:inherit;font-size:15px;line-height:1.2;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
+.pd-face{position:relative;min-width:0;min-height:calc(var(--pd-w) * 1.45);display:flex;flex-direction:column;align-items:stretch;gap:var(--f-s1);padding:0 0 var(--f-s2);margin:0;background:var(--pd-paper);color:var(--f-ink);border:2px solid transparent;border-radius:var(--f-r-card);text-align:left;font:inherit;font-size:15px;line-height:1.2;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
 .pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-14px);outline:3px solid var(--f-ink);outline-offset:2px}
-.pd-face:not(:disabled):hover{box-shadow:3px 3px 0 currentColor}
+.pd-face:not(:disabled):hover{box-shadow:none}
 .pd-face__kind{padding:0 var(--f-s2);font-size:15px;font-weight:700}
 .pd-face__name{padding:0 var(--f-s2);font-weight:700;overflow-wrap:break-word;hyphens:auto}
 .pd-face__amount{padding:0 var(--f-s2);font-size:15px}
 .pd-face__note{padding:0 var(--f-s2);font-size:15px;color:var(--pd-muted)}
-.pd-band{display:flex;justify-content:center;align-items:center;gap:var(--f-s1);min-height:34px;padding:0 var(--f-s2);background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);color:var(--fg);border-bottom:3px solid var(--f-ink)}
+.pd-band{display:flex;justify-content:center;align-items:center;gap:var(--f-s1);min-height:34px;padding:0 var(--f-s2);background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);color:var(--fg);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .pd-letter{font-family:var(--f-display-font);font-weight:900;font-size:20px;line-height:1}
 .pd-kind{font-size:15px;font-weight:700}
 .pd-pat-stripes{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.22) 0 4px,transparent 4px 9px),linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
@@ -69,7 +69,7 @@
 /* Table layout. Phone: stacked. Wider: opponents across the top, the table centre, the prompt docked beside it, the hand below. */
 .pd-table{display:flex;flex-direction:column;gap:var(--f-s4)}
 .pd-opps{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.pd-opp{border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s2) var(--f-s3);display:grid;gap:var(--f-s1);min-width:0}
+.pd-opp{border:0;border-radius:var(--f-r-card);padding:var(--f-s2) var(--f-s3);display:grid;gap:var(--f-s1);min-width:0}
 .pd-opp--turn{background:var(--f-accent);color:var(--f-on-accent)}
 .pd-opp p{margin:0}
 .pd-opp__name{font-size:17px}
@@ -83,14 +83,14 @@
 .pd-own{display:grid;gap:var(--f-s1)}
 .pd-own__title{margin:0;font-weight:700}
 .pd-tracker{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.pd-mini{display:inline-flex;align-items:center;gap:var(--f-s1);font-size:15px;border:2px solid var(--f-ink);border-radius:4px;padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s1);background:var(--pd-paper)}
+.pd-mini{display:inline-flex;align-items:center;gap:var(--f-s1);font-size:15px;border:0;border-radius:var(--f-r-card);padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s1);background:var(--pd-paper)}
 .pd-mini--full{font-weight:800}
 .pd-mini__name{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd-mini__letter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:2px;background:var(--band);color:var(--fg);font-weight:900;font-size:15px}
 .pd-dots{display:inline-flex;gap:var(--f-s1)}
 .pd-dot{width:8px;height:8px;border:1.5px solid var(--f-ink);border-radius:1px}
 .pd-dot--on{background:var(--f-ink)}
-.pd-panel{display:grid;gap:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3)}
+.pd-panel{display:grid;gap:var(--f-s3);border:0;border-radius:var(--f-r-card);padding:var(--f-s3) 0}
 .pd-panel p{margin:0}
 .pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
 .pd-bar{display:grid;gap:var(--f-s2)}
@@ -130,3 +130,9 @@
 .pd-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .pd-level__row .pd-btn{padding:0 var(--f-s2)}
 .pd-skin__preview{margin:0;color:var(--f-ink)}
+
+/* The table look: Property Deal wears a brick coral at the top and the foot (table.css). */
+body.f-std{--f-band:#561E10}
+
+/* set-up is a short form: keep it one comfortable column on wide screens, not the width of the table */
+.screen.pd-setup{max-width:40rem}

@@ -6,8 +6,8 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 
 | Variable | Value |
 | --- | --- |
-| `--f-accent` | `#D6819D` (the light colour of the game's hub tile, written by `npm run sync-logos`; fills only) |
-| `--f-on-accent` | `#1B1A17` (6.2:1 on the accent) |
+| `--f-accent` | `#D81E78` (magenta, with white text; a fill only: the imposter card, the room code card, the timer bar, a picked option) |
+| `--f-on-accent` | `#1B1A17` (ink on the accent, 5.6:1) |
 | `--f-display-font` | `"Geist"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |
 
@@ -41,3 +41,8 @@ Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at l
 
 - The canvas is paper-coloured in dark mode on purpose: stroke colours are chosen for light paper.
 - Settings show their help text under the field, always visible.
+
+## The table look
+
+Imposter Night wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a deep rose: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

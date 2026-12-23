@@ -16,13 +16,13 @@ const block = (css, start) => { const i = css.indexOf(start); return css.slice(i
 const vars = (b) => Object.fromEntries([...b.matchAll(/(--[\w-]+):\s*([^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
 const light = vars(block(CSS, ':root{'));
 const dark = { ...light, ...vars(block(CSS, ':root:not([data-theme="light"]){')) };
-const MINE = '#D81E78'; // the hub colour in app.json; the hub paints it as #D6819D, and so does the accent
+const MINE = '#D81E78';
 
 test('the kit is linked first and the game sets the five hooks on :root', () => {
   const html = read('index.html');
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
-  assert.equal(light['--f-accent'], '#D6819D');
+  assert.equal(light['--f-accent'], MINE);
   assert.match(light['--f-display-font'], /^"Geist"/);
   assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
   assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
@@ -78,7 +78,7 @@ test('flat paper look: no gradients, shadows, emoji, pills or all-caps; ink outl
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/);
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
   for (const f of walk(PUB).filter((p) => /\.(js|html|css|json)$/.test(p))) assert.doesNotMatch(readFileSync(f, 'utf8'), emoji, f);
-  assert.match(css, /\.canvas\{[^}]*border:3px solid var\(--f-ink\)[^}]*box-shadow:none/);
+  assert.match(css, /\.canvas\{[^}]*border:0[^}]*box-shadow:none/);
   assert.match(css, /\.card\{[^}]*box-shadow:none/);
   assert.match(css, /\.f-btn\{border-width:3px;border-radius:var\(--f-r-inset\)/);
 });
