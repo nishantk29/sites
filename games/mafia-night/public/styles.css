@@ -1366,3 +1366,12 @@ button.f-btn,button.linkish{min-width:var(--f-tap)}
 
 /* The table look: Mafia Night wears a deep oxblood at the top and the foot (table.css). */
 body.f-std{--f-band:#46101A}
+
+/* The front page leads with the game's own picture on the band, with nothing boxed round it. */
+.f-std .home .home-hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center}
+.f-std .home .home-hero::before{content:"";display:block;width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;margin:0 auto;background:url(/art/table.webp) center / contain no-repeat}
+.f-std .home .home-actions,.f-std .home .home-paths .f-box,.f-std .home-links > *{background:none;border:0;box-shadow:none;padding-inline:0}
+.f-std .home .home-hero .card-fan{display:none}
+.f-std .home .home-hero .wordmark{padding:0;justify-content:center}
+.f-std .home .home-hero .wordmark > :first-child{display:none}
+.f-std main.home{padding-top:0}

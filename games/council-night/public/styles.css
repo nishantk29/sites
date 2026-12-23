@@ -596,3 +596,10 @@ html.fx-off .dc.flip,html[data-fxlite] .dc.flip{animation:none}
 
 /* The table look: Gilded Chamber wears an emerald green at the top and the foot (table.css). */
 body.f-std{--f-band:#103F27}
+
+/* The front page leads with the game's own picture on the band, with nothing boxed round it. */
+.f-std .home .home-hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center}
+.f-std .home .home-hero::before{content:"";display:block;width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;margin:0 auto;background:url(/art/table.webp) center / contain no-repeat}
+.f-std .home .home-actions,.f-std .home .home-paths .f-box,.f-std .home-links > *{background:none;border:0;box-shadow:none;padding-inline:0}
+.f-std .home .home-hero .gc-mask{display:none}
+.f-std main.home{padding-top:0}
