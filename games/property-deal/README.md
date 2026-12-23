@@ -1,6 +1,6 @@
-# Property Deal
+# Rooftops
 
-Collect sets, pay rent, steal a set, win with three.
+Build a town from cards, charge rent, and raise your roofs first. The folder and address keep the earlier name, property-deal.
 
 Play at [propertydeal.hatethespurs.com](https://propertydeal.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 

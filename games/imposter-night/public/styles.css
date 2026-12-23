@@ -126,11 +126,30 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 
 /* two panes (the kit's breakpoint, written out): the drawing stays square and fits the screen's height */
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .f-wrap--play .canvas{width:min(100%,max(16rem,calc(100svh - 12rem)));margin-inline:auto}
+  .f-wrap--play .canvas{width:min(100%,max(12rem,calc(100svh - 20rem)));margin-inline:auto}
   .f-pane--lead .wordmark{font-size:var(--f-fs-display)}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .f-pane--lead .wordmark{font-size:40px}
+}
+
+/* the role card has nothing to sit beside, so it and its buttons stay together in one column */
+.f-wrap--play:has(.card.role){display:flex;flex-direction:column;width:min(34rem,100% - 2 * var(--f-margin));min-height:0}
+.f-wrap--play:has(.card.role) .spacer{display:none}
+.f-wrap--play:has(.card.role) .f-pane--side{flex:0 0 auto;min-height:0}
+
+/* the Host's Start stays in reach while the players and settings scroll (only once it can be pressed) */
+.rm-side > .rm-actions:has(.f-btn--primary){display:contents}
+.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:sticky;bottom:var(--f-s3);z-index:5}
+@media (max-height:500px){.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:static}}
+
+/* a phone on its side: the turn and the clock share one line, so the drawing fits */
+@media (orientation:landscape) and (max-height:500px){
+  .f-wrap--play:has(.canvas){padding-block:var(--f-s2);gap:var(--f-s2)}
+  .f-wrap--play:has(.canvas) .play-top,.f-wrap--play:has(.canvas) .turnhead{gap:var(--f-s1)}
+  .f-wrap--play:has(.canvas) .turnhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s3)}
+  .f-wrap--play:has(.canvas) .screen-title{font-size:var(--f-fs-lg)}
+  .f-wrap--play .canvas{width:min(100%,max(11rem,calc(100svh - 14rem)))}
 }
 
 /* Smudge, the home-screen mascot (js/mascot.js) */

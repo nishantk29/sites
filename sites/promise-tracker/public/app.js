@@ -29,6 +29,9 @@
           if (hit) left += 1;
         });
         group.hidden = !left;
+        // The number beside the heading follows the filter, so it matches the list under it.
+        var num = group.querySelector('.rc-count');
+        if (num) num.textContent = left;
         shown += left;
       });
       count.textContent = words.length || topic.value ? (shown ? shown + ' found' : 'Nothing matches. Try another word or topic.') : '';
