@@ -12,14 +12,8 @@ page({
   css: ['/css/theatre.css', '/css/malta.css'],
   preload: '/fonts/della-respira-latin-400-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre scrim">
-<div class="title"><h1>Siege of Malta</h1><p>18 May to 13 September 1565. The strategy: hold out.</p></div>
-<div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
-  <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving picture. The siege is still told here, step by step.</p>
-</div>
-<div class="siege">
+<div class="theatre">
+<div class="title"><h1>Siege of Malta</h1><p>18 May to 13 September 1565. The strategy: hold out.</p><div class="siege">
   <svg id="island" viewBox="0 0 320 303" role="img" aria-label="Map of the whole island of Malta. A red frame marks the harbour shown in the picture.">
     <rect class="sea" width="320" height="303"/>
     <path class="land" d="${ISLAND}"/>
@@ -29,6 +23,11 @@ page({
   <p id="date">18 May 1565</p>
   <p id="day">Day 1 of 119</p>
   <p id="news">The fleet rounds the island</p>
+</div></div>
+<div class="stage" id="stage">
+  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <p class="flat-note">This browser cannot draw the moving picture. The siege is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 10</p>
@@ -52,7 +51,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="166" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>

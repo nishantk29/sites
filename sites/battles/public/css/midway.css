@@ -17,10 +17,6 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .tag { border-bottom-color: #ff7a70; }
 .tag--america { border-bottom-color: #8fb0ff; }
 .tag b { font-family: var(--battle-font); font-weight: 400; }
-/* The hour, written on the picture. */
-.hour { position: absolute; right: var(--s4); top: calc(var(--s8) + var(--s2)); margin: 0; color: #f6e9d4; font-family: var(--battle-font); font-size: 28px; line-height: 1; text-shadow: 0 1px 3px #000, 0 0 12px #000; pointer-events: none; }
-.is-flat .hour { display: none; }
-@media (max-width: 599px) { .hour { font-size: 22px; } }
 /* Without WebGL the frame holds a still of the turning point, printed from the scene itself. */
 .stage.is-flat { background: #14365a url(/midway/still.jpg) 60% 50% / cover; }
 .prose__side td { white-space: normal; }
