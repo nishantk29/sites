@@ -41,11 +41,11 @@ button:disabled{opacity:.5;cursor:default}
 .page>*{min-width:0}
 
 /* the front: the band runs the width of the screen, straight on from the top bar, with the pieces of a game night */
-.top{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;position:relative;isolation:isolate;background:var(--band);padding:0 0 var(--f-s6)}
+.top{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;position:relative;isolation:isolate;background:var(--band);margin-inline:calc(-1 * var(--f-margin));padding:0 var(--f-margin) var(--f-s6)}
 .lead-art{display:block;width:100%;height:auto;max-height:34svh;object-fit:contain}
 .top h1{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin-top:var(--f-s2)}
 @media (min-width:60rem){
-  .top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);grid-template-rows:1fr auto auto auto 1fr;padding:var(--f-s6) 0 var(--f-s7)}
+  .top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);grid-template-rows:1fr auto auto auto 1fr;padding:var(--f-s6) var(--f-margin) var(--f-s7)}
   .top>*{grid-column:1}
   .top>h1{grid-row:2}.top>.players{grid-row:3}.top>.top-row{grid-row:4}
   .top>.lead-art{grid-column:2;grid-row:1 / -1;align-self:center;max-height:26rem}
