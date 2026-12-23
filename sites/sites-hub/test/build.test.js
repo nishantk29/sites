@@ -121,6 +121,7 @@ test('the hub serves its own typefaces: both files exist with their licences, ev
 test('the 3D keeps scrolling light: it starts after the page, and shadows are redrawn only when they would change', () => {
   const loader = fs.readFileSync('public/stage.js', 'utf8'), scene = fs.readFileSync('tools/stage/src/stage.js', 'utf8');
   assert.match(loader, /addEventListener\('load'/);
+  assert.match(loader, /setTimeout\(later, 4000\)/, 'starts even if the page never finishes loading');
   assert.match(scene, /shadowMap\.autoUpdate = false/);
   assert.match(scene, /compileAsync/);
 });
