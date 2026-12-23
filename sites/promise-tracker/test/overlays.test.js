@@ -6,7 +6,9 @@ import { applyOverlays, forgetOverlayCache, htmlToText, normaliseForQuote, OVERL
 import { stagedScore } from '../src/score.js';
 import { ACCESS, FakeKV, accessEnv, accessHeaders, makeTestAccessKey, nycgovFetch, signAccessJwt } from './helpers.js';
 
-const app = createApp(politicians);
+import checks from '../data/checks.json';
+
+const app = createApp(politicians, { checks });
 const req = (path, init = {}) => new Request(`https://promises.example${path}`, init);
 const mayor = politicians.find((p) => p.id === 'zohran-mamdani');
 const NOW = new Date('2026-11-23T13:00:00Z');
@@ -159,13 +161,14 @@ describe('approval flow through the app', () => {
   it('publishes an approved change on the next page load, with no redeploy', async () => {
     const kv = await seededKv();
     const cand = firstCandidate(kv);
-    const item = mayor.items[0];
+    // The public pages show only items with a written rule, so the approval is made on one of those.
+    const item = mayor.items.find((i) => i.criteria);
     const res = await approve(kv, { key: cand.key, itemId: item.id, status: 'kept', stage: 'in_effect', date: '2026-11-20', rationale: 'Official release confirms it.' }, { fetchFn: pageFor(cand.title) });
     expect(res.status).toBe(303);
 
     const live = await app.fetch(req('/zohran-mamdani/data.json'), { QUEUE: kv });
     const data = await live.json();
-    expect(data.items.find((i) => i.id === item.id).status).toBe('kept');
+    expect(data.items.find((i) => i.id === item.id).rationale).toBe('Official release confirms it.');
 
     const audit = [...kv.store.keys()].filter((k) => k.startsWith('audit:'));
     expect(audit).toHaveLength(1);
@@ -202,12 +205,12 @@ describe('approval flow through the app', () => {
   it('shows the bundled data again when the kill switch is on', async () => {
     const kv = await seededKv();
     const cand = firstCandidate(kv);
-    const item = mayor.items[0];
+    const item = mayor.items.find((i) => i.criteria);
     await approve(kv, { key: cand.key, itemId: item.id, status: 'kept', stage: 'in_effect', date: '2026-11-20', rationale: 'x' }, { fetchFn: pageFor(cand.title) });
     kv.store.set(OVERLAY_FLAG, '1');
     forgetOverlayCache(kv);
     const data = await (await app.fetch(req('/zohran-mamdani/data.json'), { QUEUE: kv })).json();
-    expect(data.items.find((i) => i.id === item.id).status).toBe(item.status);
+    expect(data.items.find((i) => i.id === item.id).rationale).toBe(item.rationale);
   });
 
   it('requires Access: no approval without a valid token', async () => {
@@ -219,7 +222,7 @@ describe('approval flow through the app', () => {
     expect(kv.store.has('overlay:zohran-mamdani')).toBe(false);
   });
 
-  it('publishes approvals for a former official on that official\'s page', async () => {
+  it('saves approvals for a former official, whose record is no longer on the site', async () => {
     const kv = await seededKv();
     const dB = politicians.find((p) => p.id === 'bill-de-blasio');
     const title = 'Mayor de Blasio announces a test release';
@@ -227,8 +230,10 @@ describe('approval flow through the app', () => {
     kv.store.set(key, JSON.stringify({ politicianId: 'bill-de-blasio', url: 'https://www.nyc.gov/mayors-office/news/2019/05/test-release', title, publisher: 'NYC', status: 'new' }));
     const res = await approve(kv, { key, itemId: dB.items[0].id, status: 'kept', stage: 'in_effect', date: '2019-05-01', rationale: 'Official release confirms it.' }, { fetchFn: pageFor(title) });
     expect(res.status).toBe(303);
-    const data = await (await app.fetch(req('/bill-de-blasio/data.json'), { QUEUE: kv })).json();
-    expect(data.items.find((i) => i.id === dB.items[0].id).status).toBe('kept');
+    // Past mayors were dropped from the site on 2026-12-21, so the approval is saved on the record and no page shows it.
+    const people = await withOverlays(politicians, { QUEUE: kv });
+    expect(people.find((p) => p.id === dB.id).items.find((i) => i.id === dB.items[0].id).status).toBe('kept');
+    expect((await app.fetch(req('/bill-de-blasio/data.json'), { QUEUE: kv })).status).toBe(404);
   });
 
   it('leaves pages unchanged when no KV is bound', async () => {

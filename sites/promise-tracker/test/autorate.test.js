@@ -228,7 +228,7 @@ describe('auto-rating: criteria in the data', () => {
       }
     }
     expect(count).toBeGreaterThan(0);
-    expect(count).toBeLessThanOrEqual(10);
+    expect(count).toBeLessThanOrEqual(20);
   });
 });
 

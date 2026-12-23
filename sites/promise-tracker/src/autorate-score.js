@@ -48,6 +48,7 @@ export function criteriaErrors(criteria) {
   }
   const filled = fillTemplate(criteria.evidenceUrl || '', criteria.params);
   if (/\{[a-zA-Z0-9_]+\}/.test(filled)) errors.push(`criteria: evidenceUrl has a placeholder with no matching param`);
+  if (criteria.whenFound && criteria.kind !== 'exists') errors.push('criteria: whenFound only applies to kind exists');
   if (criteria.deadline && !isRealDate(criteria.deadline)) errors.push(`criteria: invalid deadline ${criteria.deadline}`);
   if (criteria.kind === 'threshold' && criteria.baseline !== undefined) {
     const dir = criteria.direction || (criteria.comparator === 'lte' ? 'down' : 'up');
@@ -96,7 +97,9 @@ export function scoreItem({ criteria, observation: obs, today }) {
   if (criteria.kind === 'exists') {
     if (typeof obs.exists !== 'boolean') return unrated('ambiguous: source did not say whether it exists');
     if (obs.exists) {
-      return proposal('kept', 0.95, `Found on the official record (${criteria.metric}), checked ${today}.`, obs, today, { autoPublishEligible: true });
+      // whenFound: the status the phrase stands for when it is not Done, e.g. a rule page that still says "Proposed".
+      const found = criteria.whenFound || 'kept';
+      return proposal(found, 0.95, `Found on the official record (${criteria.metric}), checked ${today}.`, obs, today, { autoPublishEligible: found === 'kept' });
     }
     if (deadlinePassed) {
       return proposal('broken', 0.4, `Not on the official record after the ${criteria.deadline} deadline (${criteria.metric}). Broken needs a reversal on record; check before approving.`, obs, today, { needsHuman: true });
