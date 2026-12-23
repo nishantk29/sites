@@ -393,6 +393,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .tabs button{min-width:var(--tap);padding-inline:var(--s1)}
 .tabs{gap:0 var(--s3)}
 /* lines of words stay readable on a wide screen */
-.det-row td>*,.srcs,.fig__src,.fold p,.fold li{max-width:var(--measure)}
+.det-row td>*,.srcs,.fold p,.fold li{max-width:var(--measure)}
+.dash>.fig__src{padding-right:max(var(--side),calc(100% - var(--side) - var(--measure)))}
 /* a link inside a sentence is underlined, so it does not rely on colour */
 .fig__src a,.note a,.foot a,.srcs__meta a{text-decoration:underline;text-underline-offset:3px}

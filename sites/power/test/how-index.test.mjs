@@ -103,10 +103,8 @@ test('the manual light or dark choice is on the settings page, and no page has a
   assert.match(st, /<script type="module" src="\/js\/settings\.js"><\/script>/);
   for (const f of walk('.').filter((x) => x.endsWith('.html'))) {
     assert.ok(!/<button[^>]*data-theme-toggle/.test(read(f)), `${f} has a theme button`);
-    // the footer carries no extra links (owner, 2026-12-22): every page has the shared menu with Help, and Help links to Settings
-    if (f !== '404.html') assert.match(read(f), /href="\/help\/"/, `${f} links to Help`);
+    if (f !== '404.html') assert.match(read(f), /href="\/settings\/"/, `${f} links to Settings`);
   }
-  assert.match(read('help/index.html'), /href="\/settings\/"/, 'Help links to Settings');
 });
 
 test('no em dashes in the new or changed pages', () => {
