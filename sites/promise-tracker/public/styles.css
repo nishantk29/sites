@@ -23,10 +23,12 @@ body.rc { --page-bottom: 0px; }
 /* The first screen: a rose field, the wall of blocks and its counts, then the words. Side by side on a laptop. */
 .rc-hero, .rc-mast { background: var(--tint); padding: var(--s5) 0 var(--s7); }
 .rc-hero__in { display: grid; gap: var(--s6); }
-.rc-hero__art, .rc-hero__words { min-width: 0; display: grid; gap: var(--s4); align-content: start; }
+.rc-hero__art, .rc-hero__words, .rc-hero__tally { min-width: 0; display: grid; gap: var(--s4); align-content: start; }
 .rc-hero--person .rc-hero__words { order: -1; }
+.rc-404 { padding-block: var(--s7); }
 .rc-wall { display: block; width: 100%; height: auto; }
-.rc-wall a { pointer-events: none; }
+.rc-caption { font-size: var(--fs-sub); color: var(--ink-2); }
+body.rc h1, body.rc h2, body.rc p, body.rc dd { text-wrap: pretty; }
 .rc-wall__shine { fill: var(--band-ink); opacity: .28; }
 .rc-wall [data-s="kept"] .rc-wall__face { fill: var(--b-kept); }
 .rc-wall [data-s="kept"] .rc-wall__lip { fill: var(--l-kept); }
@@ -40,11 +42,6 @@ body.rc { --page-bottom: 0px; }
 .rc-wall [data-s="not_started"] .rc-wall__lip { fill: var(--l-not_started); }
 .rc-wall [data-s="unknown"] .rc-wall__face { fill: var(--b-unknown); }
 .rc-wall [data-s="unknown"] .rc-wall__lip { fill: var(--l-unknown); }
-@media (hover: hover) and (pointer: fine) {
-  .rc-wall a { pointer-events: auto; cursor: pointer; }
-  .rc-wall a .rc-wall__face, .rc-wall a .rc-wall__shine { transition: transform var(--dur-press) var(--ease); }
-  .rc-wall a:hover .rc-wall__face, .rc-wall a:hover .rc-wall__shine { transform: translateY(-4px); }
-}
 
 /* Counts by status: the way into each list, with the block's colour beside each word. */
 .rc-tally ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s5); }
@@ -119,6 +116,15 @@ h1.rc-who__name { font-size: var(--fs-title1); line-height: var(--lh-title1); le
 .rc-rulelist .is-now dd { color: var(--ink); font-size: var(--fs-body); }
 .rc-now { font-size: var(--fs-sub); color: var(--ink-3); }
 
+/* What happened and the rule fold away under each promise so the long list stays short. */
+.rc-entry__more summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); width: max-content; max-width: 100%; font-size: var(--fs-sub); font-weight: var(--w-label); color: var(--link); cursor: pointer; }
+.rc-entry__more[open] { display: grid; gap: var(--s2); }
+.rc-find { display: grid; gap: var(--s3); margin-bottom: var(--s5); }
+.rc-find[hidden] { display: none; }
+.rc-find input, .rc-find select { width: 100%; color: var(--ink); font-family: var(--font); }
+.rc-entry[hidden], .rc-group[hidden] { display: none; }
+@media (min-width: 740px) { .rc-find { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rc-find p { grid-column: 1 / -1; } }
+
 /* Status: a glyph and a word */
 .rc-status { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--fs-sub); font-weight: var(--w-label); white-space: nowrap; }
 .rc-status svg { width: 14px; height: 14px; flex: none; }
@@ -138,7 +144,7 @@ body.rc .rc-row__link:hover .rc-row__title { text-decoration: underline; text-un
 .rc-row__date { color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 /* Entries: the full row on a person page. Each status list opens under a short bar of its block colour. */
-.rc-entries { gap: var(--s6); }
+.rc-entries { gap: var(--s4); }
 .rc-group { display: grid; gap: var(--s5); }
 .rc-group::before { content: ""; width: var(--s8); height: var(--s2); border-radius: var(--s1); background: var(--b-unknown); }
 .rc-group + .rc-group { margin-top: var(--s7); }
@@ -186,13 +192,13 @@ body.rc .rc-entry__title a:hover { text-decoration-color: currentColor; }
   .rc-who__photo { width: 80px; height: 100px; }
 }
 @media (min-width: 960px), (orientation: landscape) and (min-width: 700px) {
-  .rc-hero__in { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s8); align-items: start; }
-  .rc-hero__words, .rc-hero--person .rc-hero__words { order: -1; }
+  .rc-hero__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5) var(--s8); align-items: start; }
+  .rc-hero__words, .rc-hero--person .rc-hero__words { order: 0; grid-column: 1; grid-row: 1 / span 2; }
+  .rc-hero__art { grid-column: 2; grid-row: 1; }
+  .rc-hero__tally { grid-column: 2; grid-row: 2; }
 }
 @media (min-width: 960px) {
-  .rc-hero__in { align-items: center; }
   .rc-split { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--s8); align-items: start; }
   .rc-split--item { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
-  .rc-h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tr-display); }
-  .rc-h1--item { font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); }
+    .rc-h1--item { font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); }
 }

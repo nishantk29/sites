@@ -9,6 +9,37 @@
     else img.addEventListener('error', gone);
   });
 
+  // Find a promise: by words in its title and text, and by topic. Groups with nothing left are hidden.
+  var find = document.querySelector('[data-find]');
+  if (find) {
+    var q = find.querySelector('input');
+    var topic = find.querySelector('select');
+    var count = find.querySelector('[data-find-count]');
+    var groups = document.querySelectorAll('.rc-group');
+    var apply = function () {
+      var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      Array.prototype.forEach.call(groups, function (group) {
+        var left = 0;
+        Array.prototype.forEach.call(group.querySelectorAll('.rc-entry'), function (entry) {
+          var text = entry.textContent.toLowerCase();
+          var hit = words.every(function (w) { return text.indexOf(w) >= 0; })
+            && (!topic.value || (' ' + entry.getAttribute('data-topics') + ' ').indexOf(' ' + topic.value + ' ') >= 0);
+          entry.hidden = !hit;
+          if (hit) left += 1;
+        });
+        group.hidden = !left;
+        shown += left;
+      });
+      count.textContent = words.length || topic.value ? (shown ? shown + ' found' : 'Nothing matches. Try another word or topic.') : '';
+    };
+    find.hidden = false;
+    find.addEventListener('submit', function (e) { e.preventDefault(); });
+    q.addEventListener('input', apply);
+    topic.addEventListener('change', apply);
+    apply();
+  }
+
   // Settings: Automatic, Light or Dark. The saved choice is the family's (a cookie on the family domain, with
   // localStorage as the fallback), read before first paint by the shared head script. Automatic clears it.
   var form = document.querySelector('[data-appearance-form]');

@@ -187,12 +187,23 @@ function shortRow(p, item) {
 /** The full row on a person page: title, status, what it means, the rule and the date. */
 function fullRow(p, item) {
   const line = item.forYou || item.summary;
-  return `<li class="rc-entry" id="${esc(item.id)}">
+  const rule = p.closed ? '' : item.rule ? `<p class="rc-entry__rule"><b>Counts as done.</b> ${esc(item.rule.kept)}</p>${item.rule.needsState ? `<p class="rc-entry__rule">${esc(item.rule.needsState)}</p>` : ''}` : item.criteria ? `<p class="rc-entry__rule"><b>Rule.</b> ${esc(ruleText(item.criteria))}</p>` : '';
+  return `<li class="rc-entry" id="${esc(item.id)}" data-topics="${esc(item.topics.join(' '))}">
   <h3 class="rc-entry__title"><a href="${itemHref(p, item)}">${esc(headline(item))}</a></h3>
   <p class="rc-entry__meta">${statusMark(item.status)}<span class="rc-row__date">${checkedLine(p, item)}</span></p>
-  <p class="rc-entry__text">${esc(line)}</p>
-  ${p.closed ? '' : item.rule ? `<p class="rc-entry__rule"><b>Counts as done.</b> ${esc(item.rule.kept)}</p>${item.rule.needsState ? `<p class="rc-entry__rule">${esc(item.rule.needsState)}</p>` : ''}` : item.criteria ? `<p class="rc-entry__rule"><b>Rule.</b> ${esc(ruleText(item.criteria))}</p>` : ''}
+  <details class="rc-entry__more"><summary>Details</summary><p class="rc-entry__text">${esc(line)}</p>${rule}</details>
 </li>`;
+}
+
+/** Find a promise by word or topic. public/app.js shows it and filters the list; without JavaScript it stays hidden. */
+function finder(p) {
+  const used = new Set(p.items.flatMap((i) => i.topics));
+  const topics = (p.topics || []).filter((t) => used.has(t.id));
+  return `<form class="rc-find" data-find hidden role="search">
+    <div class="nk-field"><label for="find-q">Find by word</label><input id="find-q" type="search" autocomplete="off"></div>
+    <div class="nk-field"><label for="find-topic">Topic</label><select id="find-topic"><option value="">All topics</option>${topics.map((t) => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('')}</select></div>
+    <p class="rc-fine" data-find-count role="status"></p>
+  </form>`;
 }
 
 function facts(rows) {
@@ -241,8 +252,8 @@ function tally(p) {
 const WALL_COLS = 12;
 const CELL = 40;
 
-/** One block per promise, coloured by where it stands. The status list beside it says the same thing in words, so the
-    blocks stay out of the keyboard order; with a mouse, each one opens its promise. */
+/** One block per promise, coloured by where it stands. A picture only: the status list beside it says the same thing in
+    words and opens each list. */
 function wall(p) {
   const promises = STATUS_ORDER.flatMap((st) => byStatus(p.items, st));
   if (!promises.length) return '';
@@ -251,9 +262,9 @@ function wall(p) {
   const block = (i, n) => {
     const x = (n % WALL_COLS) * CELL + 2;
     const y = Math.floor(n / WALL_COLS) * CELL + 2;
-    return `<a href="${itemHref(p, i)}" tabindex="-1" data-s="${esc(i.status)}"><title>${esc(headline(i))}: ${esc(statusLabel(i.status))}</title><rect class="rc-wall__lip" x="${x}" y="${y + 6}" width="35" height="30" rx="8"/><rect class="rc-wall__face" x="${x}" y="${y}" width="35" height="30" rx="8"/><rect class="rc-wall__shine" x="${x + 5}" y="${y + 4}" width="25" height="5" rx="2.5"/></a>`;
+    return `<g data-s="${esc(i.status)}"><rect class="rc-wall__lip" x="${x}" y="${y + 6}" width="35" height="30" rx="8"/><rect class="rc-wall__face" x="${x}" y="${y}" width="35" height="30" rx="8"/><rect class="rc-wall__shine" x="${x + 5}" y="${y + 4}" width="25" height="5" rx="2.5"/></g>`;
   };
-  return `<svg class="rc-wall" viewBox="0 0 ${WALL_COLS * CELL} ${rows * CELL + 2}" width="${WALL_COLS * CELL}" height="${rows * CELL + 2}" role="img" aria-label="${esc(label)}">${promises.map(block).join('')}</svg>`;
+  return `<svg class="rc-wall" viewBox="0 0 ${WALL_COLS * CELL} ${rows * CELL + 2}" width="${WALL_COLS * CELL}" height="${rows * CELL + 2}" role="img" aria-label="${esc(label)}">${promises.map(block).join('')}</svg><p class="rc-caption">${plural(promises.length, 'promise', 'promises')}, one block each</p>`;
 }
 
 function identity(p, { tag = 'h2', link = false } = {}) {
@@ -264,7 +275,7 @@ function identity(p, { tag = 'h2', link = false } = {}) {
 
 // ---------- home ----------
 
-function openRecord(p) {
+function openRecord(p, how = '') {
   const byId = new Map(p.items.map((i) => [i.id, i]));
   const big = (p.featured || []).map((id) => byId.get(id)).filter(Boolean);
   const rows = (big.length ? big : p.items).map((i) => shortRow(p, i)).join('');
@@ -273,7 +284,7 @@ function openRecord(p) {
     ${identity(p, { link: true }).replace('class="rc-who__name"', `class="rc-who__name" id="rec-${esc(p.id)}"`)}
     <p class="rc-note">${esc(termLine(p))}</p>
     ${personFacts(p)}
-    ${ruleScore(p.items).score == null ? '' : '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>'}
+    ${how ? `<p class="rc-note">${esc(how)}</p>` : ''}
   </div>
   <div class="rc-split__main">
     ${big.length ? `<h2 class="rc-h2" id="big-${esc(p.id)}">The biggest campaign promises</h2>
@@ -282,18 +293,22 @@ function openRecord(p) {
 </div></section>`;
 }
 
+const scoreBlock = (score) => `<p class="rc-score"><b class="num">${score.toFixed(1)}</b> out of 10</p>
+    <p class="rc-fine">A done promise counts 1, one being worked on half. <a href="/methodology/#score">How the score works</a></p>`;
+
 /** The first screen: the picture of the record, what it is, and the way into all of it. */
 function hero(p, h1, lede) {
   const score = ruleScore(p.items).score;
   const promises = p.items.filter(isPromise);
   return `<section class="rc-hero"><div class="wrap rc-hero__in">
-  <div class="rc-hero__art">${wall(p)}${promises.length ? tally(p) : ''}</div>
+  <div class="rc-hero__art">${wall(p)}</div>
   <div class="rc-hero__words">
     <h1 class="rc-h1">${esc(h1)}</h1>
-    ${score == null ? '' : `<p class="rc-score"><b class="num">${score.toFixed(1)}</b> out of 10</p>`}
+    ${score == null ? '' : scoreBlock(score)}
     <p class="rc-lede">${esc(lede)}</p>
-    <p class="rc-hero__go"><a class="nk-btn nk-btn--primary" href="/${esc(p.id)}/">Read all ${esc(countPhrase(p.items))}</a></p>
+    <p class="rc-hero__go"><a class="nk-btn nk-btn--primary" href="/${esc(p.id)}/">Read all ${esc(plural(promises.length, 'promise', 'promises'))}</a></p>
   </div>
+  <div class="rc-hero__tally">${promises.length ? tally(p) : ''}</div>
 </div></section>`;
 }
 
@@ -315,7 +330,7 @@ export function renderIndex(people) {
   const closed = people.filter((p) => p.closed);
   const lead = open[0];
   const role = lead ? `${(lead.office || '').split(' of ')[0]} ${lead.name.split(' ').pop()}` : '';
-  const h1 = lead ? `${role}’s ${listNoun(lead.items)}, checked against the record` : 'Public promises, checked against the record';
+  const h1 = lead ? `${role}’s promises, checked against the record` : 'Public promises, checked against the record';
   const checked = lead ? lead.items.filter((i) => i.basis === 'checked').length : 0;
   const hand = lead ? lead.items.length - checked : 0;
   const how = lead ? [
@@ -323,7 +338,7 @@ export function renderIndex(people) {
     hand ? `An AI set the status of the other ${num(hand)} from the record each rule names, and each page gives the date.` : '',
   ].filter(Boolean).join(' ') : '';
   const lede = lead
-    ? `${countPhrase(lead.items)} by ${lead.name} ${lead.items.length === 1 ? 'is' : 'are'} listed here, each with a written rule. ${hand ? how : `Last checked ${formatDate(lead.lastChecked)}.`}`
+    ? `${countPhrase(lead.items)} by ${lead.name}, each with a written rule and its sources.`
     : 'Nothing is listed right now. An item appears here once it has a written rule.';
   const held = open.reduce((n, p) => n + p.heldBack, 0);
   const top = lead ? hero(lead, h1, lede) : `<section class="rc-mast"><div class="wrap">
@@ -331,7 +346,7 @@ export function renderIndex(people) {
   <p class="rc-lede">${esc(lede)}</p>
 </div></section>`;
   const body = `${top}
-${open.map(openRecord).join('\n')}
+${open.map((p) => openRecord(p, p === lead ? how : '')).join('\n')}
 ${held ? `<section class="rc-section" aria-labelledby="held-h"><div class="wrap rc-split">
   <div class="rc-split__side"><h2 class="rc-h2" id="held-h">What is held back</h2></div>
   <div class="rc-split__main rc-prose"><p>${num(held)} more items are on file, mostly announcements and smaller actions. They are not shown because nobody has written a rule for them yet. Each one comes back when it has a rule.</p><p><a href="/methodology/">How items are checked</a></p></div>
@@ -367,24 +382,24 @@ export function renderPerson(p) {
   const promisesShown = !p.closed && p.items.some(isPromise);
   const score = p.closed ? null : ruleScore(p.items).score;
   const body = `<section class="rc-hero rc-hero--person"><div class="wrap rc-hero__in">
-  <div class="rc-hero__art">${promisesShown ? `${wall(p)}${tally(p)}` : ''}</div>
+  <div class="rc-hero__art">${promisesShown ? wall(p) : ''}</div>
   <div class="rc-hero__words">
-    <p class="rc-back"><a href="/">All records</a></p>
+    <p class="rc-back"><a href="/">Home</a></p>
     ${identity(p, { tag: 'h1' })}
-    ${score == null ? '' : `<p class="rc-score"><b class="num">${score.toFixed(1)}</b> out of 10</p>`}
+    ${score == null ? '' : scoreBlock(score)}
     <p class="rc-note">${esc(termLine(p))}</p>
   </div>
+  <div class="rc-hero__tally">${promisesShown ? tally(p) : ''}</div>
 </div></section>
 <section class="rc-section"><div class="wrap rc-split">
   <div class="rc-split__side">
     ${personFacts(p)}
-    ${score != null ? '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>' : ''}
     ${notice}
     <p class="rc-fine"><a href="/${esc(p.id)}/data.json">This page as data (JSON)</a></p>
     ${p.termStartSource ? `<p class="rc-fine">Term dates: <a href="${esc(p.termStartSource)}" rel="noopener">${esc(sourceLabel(p.termStartSource))}</a></p>` : ''}
     ${ph && (ph.credit || ph.sourceUrl) ? `<p class="rc-fine">Photo: ${ph.sourceUrl ? `<a href="${esc(ph.sourceUrl)}" rel="noopener">${esc(ph.credit || 'source')}</a>` : esc(ph.credit)}</p>` : ''}
   </div>
-  <div class="rc-split__main">${groups}</div>
+  <div class="rc-split__main">${finder(p)}<div class="rc-groups">${groups}</div></div>
 </div></section>`;
   const description = personDescription(p);
   return layout({
@@ -562,7 +577,7 @@ export function renderCredits(people) {
 // ---------- 404 ----------
 
 export function renderNotFound() {
-  return layout({ title: `Page not found | ${SITE_NAME}`, body: siteNotFound({ name: SITE_NAME }).replace(/^<main\b[^>]*>/, '<div class="rc-404">').replace(/<\/main>$/, '</div>'), noindex: true });
+  return layout({ title: `Page not found | ${SITE_NAME}`, body: siteNotFound({ name: SITE_NAME }).replace(/^<main\b[^>]*class="([^"]*)">/, '<div class="$1 rc-404 rc-text">').replace(/<\/main>$/, '</div>'), noindex: true });
 }
 
 export { STATUS_ORDER };
