@@ -1314,6 +1314,15 @@
       "check": "sites/battles/test/lessons.test.mjs",
       "status": "enforced",
       "note": "Covers all ten battle pages: a lesson per chapter, the idea in one sentence, where else it was used. Red Cliffs also has its own what-if test."
+    },
+    {
+      "id": "R-148",
+      "rule": "The sites front page says how many sites there are and which one you are on, settles one screen per scroll or swipe without skipping, and breaks its lines naturally",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/e2e/scroll.spec.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
