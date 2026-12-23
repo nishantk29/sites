@@ -126,7 +126,7 @@ void main(){
   float burn=vF.x;
   base=mix(base,vec3(.012,.008,.008),burn*.85);
   float moon=max(dot(N,MOON),0.), rim=pow(1.-max(dot(N,V),0.),3.);
-  vec3 c=base*(vec3(.55,.6,.95)*(.55+.5*max(N.y,0.))+vec3(1.1,.95,.8)*moon*1.3)+vec3(.12,.13,.22)*rim*.6+trim*gild*.22;
+  vec3 c=base*(vec3(.6,.66,1.)*(1.05+.7*max(N.y,0.))+vec3(1.1,.95,.8)*moon*1.9)+vec3(.16,.18,.3)*rim*1.1+trim*gild*.3;
   for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
     vec3 l=lights[i].xyz-vW; float d2=dot(l,l); l*=inversesqrt(d2+.01);
     c+=(base*1.6+.012)*FIRE*pw*max(dot(N,l)*.8+.2,0.)*7./(1.+d2*.02); }
