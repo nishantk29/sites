@@ -183,3 +183,44 @@ dialog.gs-sheet .gs-tok{--rim:var(--town);background:var(--f-surface);color:var(
 @media (prefers-reduced-motion:no-preference){
   :is(.choice,.tabbar button):active,.knight.can-pick:active .knight-disc,.tile-pick:active :is(.tile,.dc){transition-duration:var(--f-press)}
 }
+
+/* ---- setup and lobby, decided 2026-12-23: nothing before it is needed ---- */
+html[data-pwa-quiet="1"] .pwa-bar{display:none!important}
+/* the log, the chat and the tabs come in when the game starts */
+html[data-phase="lobby"] .layout .col-log,html[data-phase="lobby"] .layout .col-side,html[data-phase="lobby"] .tabbar{display:none!important}
+html[data-phase="lobby"] .layout{display:block}
+html[data-phase="lobby"] .layout .col-main{display:block;width:min(56rem,100% - 2 * var(--f-margin));max-width:none;margin-inline:auto;padding-inline:0;padding-bottom:var(--f-s6)}
+/* the room code is on its card here, so the bar does not say it again */
+html[data-phase="lobby"] .play-bar .play-room,html[data-phase="lobby"] .play-bar .phase-badge{display:none}
+html[data-phase="lobby"] .play-bar{justify-content:flex-end;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto;padding-inline:0}
+html[data-phase="lobby"] .gs-h{margin:var(--f-s2) 0 var(--f-s3)}
+html[data-phase="lobby"] .gs-stepof{white-space:nowrap}
+html[data-phase="lobby"] .rm-code{margin:0;gap:var(--f-s2)}
+html[data-phase="lobby"] .rm-qr{width:min(100%,11rem)}
+html[data-phase="lobby"] .rm-code .rm-link{font-size:var(--f-fs-sm)}
+html[data-phase="lobby"] .rm-title{font-size:var(--f-fs-lg);letter-spacing:-.02em}
+html[data-phase="lobby"] .rm-side{align-content:start;gap:var(--f-s3)}
+html[data-phase="lobby"] .rm-players{gap:var(--f-s2);align-content:start}
+html[data-phase="lobby"] .rm-player{flex-wrap:nowrap;gap:var(--f-s2);padding:var(--f-s1) var(--f-s1) var(--f-s1) var(--f-s3);border:0;background:var(--f-surface);min-height:52px}
+html[data-phase="lobby"] .rm-player .rm-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+html[data-phase="lobby"] .rm-player .rm-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-phase="lobby"] .rm-player .rm-remove{width:auto;flex:none;margin-left:auto}
+@media (max-width:26rem){html[data-phase="lobby"] .gs-stepof{display:none}}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem){
+  html[data-phase="lobby"] .rm-lobby{grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:var(--f-s5);align-items:start}
+  html[data-phase="lobby"] .rm-lobby .rm-lead{position:static}}
+/* a phone on its side: nothing sticks over the little height there is */
+@media (max-height:500px){
+  html[data-phase="lobby"] .gs-dock{position:static}
+  html[data-phase="lobby"] .rm-qr{width:min(100%,9rem)}
+}
+/* sheets sit over the page, so their ground is solid */
+.sheet{background:color-mix(in srgb,var(--f-ink) 3%,var(--f-bg))!important}
+@media (min-width:60rem),(orientation:landscape) and (min-width:48rem){
+  html[data-phase="lobby"] .gs[data-step="0"] .gs-slide{display:block}
+  html[data-phase="lobby"] .gs[data-step="0"] .rm-step:has([data-slot="code"]){grid-template-columns:minmax(14rem,20rem) minmax(0,1fr);column-gap:var(--f-s5);grid-template-rows:auto auto auto auto 1fr}
+  html[data-phase="lobby"] .rm-step [data-slot="code"]{grid-column:1;grid-row:1/span 5}
+  html[data-phase="lobby"] .rm-step:has([data-slot="code"]) > :not([data-slot="code"]){grid-column:2}}
+@media (max-height:500px){.reveal-stage .rcard{width:min(100%,14rem)}}
+@media (max-width:63.99rem){html[data-phase="lobby"] .gs-dock{bottom:0;padding-bottom:calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}}
+@media (max-width:63.99rem) and (max-height:500px){html[data-phase="lobby"] .gs-dock{position:static}}
