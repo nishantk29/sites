@@ -32,8 +32,8 @@ function half(me, path, rad, side, m, inner) {
   for (let i = 0; i < path.length - 1; i++) {
     const a = path[i], b = path[i + 1], t = norm(sub(b, a)), z = norm(sub([0, 0, side], mul(t, t[2] * side))), y = norm(cross(z, t));
     const at = (p, r, k) => add(p, add(mul(y, r * Math.cos(k)), mul(z, r * Math.sin(k))));
-    for (let j = 0; j < 10; j++) {
-      const k0 = j / 10 * Math.PI, k1 = (j + 1) / 10 * Math.PI, ra = rad(i / path.length), rb = rad((i + 1) / path.length);
+    for (let j = 0; j < 22; j++) {
+      const k0 = j / 22 * Math.PI, k1 = (j + 1) / 22 * Math.PI, ra = rad(i / path.length), rb = rad((i + 1) / path.length);
       for (const [o, s, mm] of [[0.1, 1, m], [0, -1, inner]]) me.quad(at(a, ra + o, k0), at(b, rb + o, k0), at(b, rb + o, k1), at(a, ra + o, k1), mul(norm(sub(at(a, 1, (k0 + k1) / 2), a)), s), mm);
     }
   }
@@ -42,17 +42,17 @@ function half(me, path, rad, side, m, inner) {
 export function buildHydro() {
   const out = [], make = (part, layer = 'core', more = {}) => { const mesh = new Mesh(); out.push({ part, layer, sector: -1, mesh, ...more }); return mesh; };
   // ---- bedrock under everything
-  make('river').bb(-30, 34, FLOOR - 2.4, FLOOR - 0.02, -17, 2.4, HY.ROCK, 0.1);
+  make('river').bb(-30, 34, FLOOR - 2.4, FLOOR - 0.02, -17, 2.4, HY.ROCK, 0.45);
   // ---- the dam: the body behind the water's plane, and the slice in front that lifts away, with piers along the crest
   prism(make('dam'), DAM, -16, 0, HY.DAM, HY.DAMCUT);
   prism(make('dam', 'cover'), DAM, 0.02, 2.3, HY.DAM, HY.DAM);
   const crest = make('dam');
-  for (let z = -15; z <= -0.5; z += 2.9) { crest.bb(-5.3, -1.3, 12, 12.9, z - 0.25, z + 0.25, HY.DAM, 0.08); crest.cyl([-1.45, 12, z + 1.45], [-1.45, 13.1, z + 1.45], 0.04, M.STEEL, 6); }
+  for (let z = -15; z <= -0.5; z += 2.9) { crest.bb(-5.3, -1.3, 12, 12.9, z - 0.25, z + 0.25, HY.DAM, 0.2); crest.cyl([-1.45, 12, z + 1.45], [-1.45, 13.1, z + 1.45], 0.04, M.STEEL, 6); }
   crest.tube([[-1.45, 13.1, -15], [-1.45, 13.1, 0]], 0.05, M.STEEL, 6);
   // ---- the lake and the river: see-through water, so their depth shows on the cut side
   const lake = make('lake'), river = make('river');
-  lake.bb(-30, -5.02, FLOOR, 10.4, -16, 2.3, HY.LAKE, 0.01);
-  river.bb(15.6, 34, FLOOR, -0.9, -16, 2.3, HY.LAKE, 0.01);
+  lake.bb(-30, -5.02, FLOOR, 10.4, -16, 2.3, HY.LAKE, 0.3);
+  river.bb(15.6, 34, FLOOR, -0.9, -16, 2.3, HY.LAKE, 0.3);
   // ---- the intake: a steel gate frame and the bars that keep branches out
   const g = make('gate');
   for (let z = -0.1; z < 2.3; z += 0.3) g.cyl([GATE.x - 0.3, GATE.y - 1.4, z], [GATE.x - 0.3, GATE.y + 1.4, z], 0.05, M.STEEL, 6);
@@ -97,7 +97,7 @@ export function buildHydro() {
   h.bb(15.2, 15.6, -0.4, 7.2, -3.6, 2.3, HY.HOUSE, 0.05);
   for (const x of [7, 9.6, 12.2, 14.8]) { h.bb(x - 0.12, x + 0.12, 6.7, 7.0, -3.2, 2.3, M.STEEL, 0.02); h.bb(x - 0.15, x + 0.15, FLOOR, 6.7, -3.2, -2.9, HY.HOUSE, 0.02); }
   h.bb(6.0, 15.2, 5.9, 6.15, -1.6, -1.35, M.YELLOW, 0.03); h.bb(8.2, 9.0, 5.6, 5.9, -1.8, -1.15, M.YELLOW, 0.05); h.cyl([8.6, 5.6, -1.47], [8.6, 4.7, -1.47], 0.035, M.STEEL, 6);
-  hc.bb(5.4, 15.6, -0.4, 7.2, 2.32, 2.6, HY.HOUSE, 0.05); hc.bb(5.4, 15.6, 7.2, 7.5, -3.6, 2.6, HY.DAM, 0.08);
+  hc.bb(5.4, 15.6, -0.4, 7.2, 2.32, 2.6, HY.HOUSE, 0.05); hc.bb(5.2, 15.8, 7.2, 7.5, -3.8, 2.8, HY.DAM, 0.14); hc.bb(6.4, 14.6, 7.5, 7.85, -2.6, 1.6, HY.HOUSE, 0.14);
   for (const x of [7.6, 9.8, 12, 14.2]) hc.bb(x - 0.6, x + 0.6, 2.2, 5.6, 2.6, 2.62, M.INNER, 0.005);
   // ---- the transformer behind the powerhouse and the line out
   lineOut(make, 13, -8.5, [[RUN[0], RUN[1] + 5.45, PZ], [RUN[0], 6.3, -2.6], [11.5, 6.4, -5], [13, -1.0, -7.8]]);

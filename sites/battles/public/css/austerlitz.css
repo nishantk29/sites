@@ -16,14 +16,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .tag { border-bottom-color: #8fb0ff; }
 .tag--russia { border-bottom-color: #8fd68f; }
 .tag--austria { border-bottom-color: #e6dcc6; }
-/* The hour, written on the picture. */
-#hour { position: absolute; right: var(--s4); top: calc(var(--s8) + var(--s2)); margin: 0; font-family: var(--battle-font); font-size: 28px; line-height: 1; color: #f6e9d4; text-shadow: 0 0 3px #10182b, 0 0 8px #10182b, 0 0 16px #10182b; }
-.is-flat #hour { display: none; }
-@media (max-width: 599px) { #hour { font-size: 22px; } }
+
 .is-flat .flat-note { position: absolute; top: 0; right: 0; width: 50%; }
 .prose__side td, .prose__side th { white-space: normal; }
 .k--french { background: var(--french); } .k--russian { background: var(--russian); } .k--austrian { background: #ece6d8; }
-/* The picture is pale paper, so on a phone, where the words sit over the middle of it, the dark has to reach higher. */
-@media (max-width: 599px) {
-  .theatre.scrim .stage::after { background: linear-gradient(0deg, color-mix(in srgb, var(--deep) 94%, transparent), color-mix(in srgb, var(--deep) 84%, transparent) 38%, color-mix(in srgb, var(--deep) 30%, transparent) 62%, transparent 78%); }
-}
