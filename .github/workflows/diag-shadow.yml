@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: ['games/hub', 'games/arcade']
+        variant: ['base', 'no-preload', 'no-sw-listener']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,4 +38,4 @@ jobs:
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || true
       - name: Hunt the hang
-        run: APP=${{ matrix.app }} N=40 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang.mjs
+        run: VARIANT=${{ matrix.variant }} N=250 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs
