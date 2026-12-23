@@ -55,7 +55,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>

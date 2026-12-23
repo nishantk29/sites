@@ -1,6 +1,7 @@
 // Red Cliffs' page: hands the shared player this battle's history, its art and its camera shots, and moves the camera
 // through each chapter so that it goes with the action.
 import { mountPlayer } from '../engine/player.js';
+import { readAlong } from '../engine/lessons.js';
 import { poseAt, chapterAt, smooth } from '../engine/timeline.js';
 import * as battle from './battle.js';
 import * as art from './night.js';
@@ -31,8 +32,9 @@ const field = document.getElementById('field');
 const tall = () => field.clientWidth < field.clientHeight * 0.9;
 const shots = (tall() ? TALL : WIDE).map(({ x, z, dist, yaw, pitch }) => ({ x, z, dist, yaw, pitch }));
 // Names would crowd a narrow picture, so a phone starts without them.
-if (tall()) document.getElementById('names').checked = false;
+if (innerWidth < 600 || tall()) document.getElementById('names').checked = false;
 const player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.12, closest: 24 });
+readAlong({ player, chapters: battle.CHAPTERS });
 
 // The strategy lines beside the picture, and the two "what if" versions.
 const { LESSONS, WHAT_IF } = battle;
