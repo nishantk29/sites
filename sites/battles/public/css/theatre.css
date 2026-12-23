@@ -131,3 +131,6 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 @media (max-height: 559px) { .lesson, .lesson__why, .lesson__try, .lesson__end, .lesson__more { display: none !important; } }
 /* The words keep the header's left edge and take only the width they need, so names on the picture can stay clear of them. */
 .theatre > .title, .theatre > .chapter { width: min(34em, calc(100% - 2 * var(--margin))) !important; margin-left: max(var(--margin), calc((100% - var(--maxw)) / 2)) !important; margin-right: auto !important; }
+/* A page with a busy picture (class "scrim" on the theatre) darkens it behind the words so they stay readable. */
+.theatre.scrim .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--deep) 82%, transparent), color-mix(in srgb, var(--deep) 35%, transparent) 42%, transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--deep) 85%, transparent), transparent 45%); }

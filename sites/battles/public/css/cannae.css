@@ -12,5 +12,3 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .theatre .lesson dt { color: #ffd27c; }
 .theatre .lesson div:first-child dt { color: #7fe0d4; }
 .theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
-/* A scrim keeps the words readable over the busy floor. */
-.theatre .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(21 12 6 / 0.82), rgb(21 12 6 / 0.35) 42%, transparent 70%), linear-gradient(0deg, rgb(21 12 6 / 0.85), transparent 45%); }

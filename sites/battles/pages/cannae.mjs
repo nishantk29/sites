@@ -12,7 +12,7 @@ page({
   css: ['/css/theatre.css', '/css/cannae.css'],
   preload: '/fonts/cinzel-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
+<div class="theatre scrim">
 <div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>

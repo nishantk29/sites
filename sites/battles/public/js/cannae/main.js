@@ -2,7 +2,7 @@
 import { mountPlayer } from '../engine/player.js';
 import * as battle from './battle.js';
 import * as art from './mosaic.js';
-import { chapterAt } from '../engine/timeline.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
@@ -15,23 +15,8 @@ const shots = [
 ];
 const whole = { x: 0, z: 0, dist: 235, yaw: 0, pitch: 1.05 };
 
-// Names would crowd a narrow picture, so a phone starts without them.
-if (document.getElementById('field').clientWidth < document.getElementById('field').clientHeight * 0.9) document.getElementById('names').checked = false;
+quietNames();
 const player = mountPlayer({ battle, art, shots, whole });
 window.battle = player;
 
-// The strategy lines beside the picture change with the chapter; the last chapter ends on the idea to take away.
-const { CHAPTERS, LESSONS } = battle;
-const $ = (id) => document.getElementById(id);
-let shown = -1;
-function teach() {
-  const i = chapterAt(CHAPTERS, player.t);
-  if (i === shown) return;
-  shown = i;
-  const line = LESSONS[i];
-  $('hannibal').textContent = line.hannibal; $('rome').textContent = line.rome; $('why').textContent = line.why;
-  $('end').hidden = i !== LESSONS.length - 1;
-}
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-$('again').addEventListener('click', () => { player.seek(48); if (!still.matches) player.setPlaying(true); });
-(function watch() { requestAnimationFrame(watch); teach(); })();
+mountLessons({ player, battle, sides: ['hannibal', 'rome'], again: 48 });
