@@ -34,13 +34,16 @@ function hostLobby() {
   // The Host runs the night and does not play, so the Host is not listed: the heading counts exactly the rows below it.
   const rows = v.players.map((p) => ({ id: p.id, name: p.name, away: whereOf(p) === 'dropped', tag: seatTag(p), node: seatNode(p) }));
   const status = h('p', { class: 'rm-status', role: 'status', id: 'setup-why' }, startNote({ count: n, min: v.limits.min, max: v.limits.max, isHost: true, reason: 'Everyone in? Tap Next to pick the roles.' }));
+  // Players without a phone are added here. The field's text lives in S.ui.draft, so a repaint keeps it.
+  const add = h('form', { class: 'add-name', 'data-a-submit': 'addNames' },
+    h('input', { class: 'f-input add-input', 'data-i': 'names', id: 'add-name', placeholder: 'Add a name', 'aria-label': 'Add a name for a player without a phone', autocomplete: 'off', enterkeyhint: 'done', value: S.ui.draft.names || '' }),
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-a': 'addNames' }, 'Seat on this phone'));
   return h('div', { class: 'rm rm-lobby rm-lobby--setup' },
     h('div', { class: 'rm-lead' }, cardFor(v.code)),
     h('div', { class: 'rm-side' },
       h('h3', { class: 'rm-title' }, `Players (${n} of ${v.limits.max})`),
-      playerRows(rows, { onRemove: (p) => S.send({ type: 'removePlayer', playerId: p.id }) }),
-      h('p', { class: 'rm-note' }, 'You run the night and don’t play, so you aren’t in the count.'),
-      status));
+      rows.length ? playerRows(rows, { onRemove: (p) => S.send({ type: 'removePlayer', playerId: p.id }) }) : null,
+      status, add));
 }
 
 // ---- a player's lobby: the shared lobby, before the deal -------------------------------------------------------------------
