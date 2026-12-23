@@ -79,9 +79,8 @@
 .pd-opp__meta{font-size:15px;font-weight:400}
 .pd-own__title .pd-opp__meta{margin-left:auto}
 .pd-result .pd-opp__head{flex:1 0 100%}
-.pd-goal{display:inline-flex;gap:var(--f-s1)}
-.pd-goal__mark{width:12px;height:12px;border:2px solid var(--f-ink);border-radius:2px}
-.pd-goal__mark--on{background:var(--f-ink)}
+.pd-goal{display:inline-flex;align-items:center;gap:var(--f-s2);font-size:15px;font-weight:700}
+.pd-goal__bar{width:56px;height:8px;border-radius:var(--f-s1);background:linear-gradient(90deg,var(--f-ink) calc(var(--done) * 100%),color-mix(in srgb,var(--f-ink) 18%,transparent) 0)}
 .pd-none{font-size:15px;margin:0;color:var(--pd-muted)}
 .pd-ticker{list-style:none;margin:0;padding:var(--f-s2) var(--f-s3);border-left:4px solid var(--f-accent);font-size:15px;line-height:1.35;display:grid;gap:var(--f-s1);color:var(--pd-muted)}
 .pd-ticker li:last-child{color:var(--f-ink);font-weight:700;font-size:17px}
@@ -122,7 +121,7 @@
   .pd-pic .pd-art{width:72px;height:60px}
   .pd-sum{font-size:44px}
   .pd-table .pd-face{font-size:20px}
-  .pd-table .pd-opp__meta,.pd-table .pd-ticker,.pd-table .pd-dock__hint,.pd-table .pd-lot,.pd-table .pd-none{font-size:20px}
+  .pd-table .pd-goal,.pd-table .pd-opp__meta,.pd-table .pd-ticker,.pd-table .pd-dock__hint,.pd-table .pd-lot,.pd-table .pd-none{font-size:20px}
   .pd-table .pd-ticker li:last-child{font-size:22px}
   .pd-table .pd-lot{min-width:104px}
   .pd-table .pd-own .pd-art{width:56px;height:46px}

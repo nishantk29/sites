@@ -8,8 +8,8 @@
 import { search } from './card-table/ai/ismcts.js';
 import { levelConfig } from './card-table/ai/levels.js';
 import { createRng } from './card-table/cards.js';
-import { COLOURS, ALL_COLOURS, HAND_LIMIT, SETS_TO_WIN, PLAYS_PER_TURN } from './cards-data.js';
-import { apply, legalMoves, botMove, actorOf, rentFor, fullColours, assetValue } from './engine.js';
+import { COLOURS, ALL_COLOURS, HAND_LIMIT, roofsToWin, PLAYS_PER_TURN } from './cards-data.js';
+import { apply, legalMoves, botMove, actorOf, rentFor, fullColours, assetValue, roofsOf, surveyCount, loosePlots } from './engine.js';
 
 export const EASY_NOISE = 0.25;
 const HORIZON = 36; // moves a rollout plays before the position is scored
@@ -29,21 +29,22 @@ const countPlots = (p) => {
   for (const x of p.pieces) if (x.card.kind !== 'building') cnt[x.colour] = (cnt[x.colour] || 0) + 1;
   return cnt;
 };
-const wealth = (p) => assetValue(p);
+const wealth = (p) => p.bank.reduce((t, c) => t + c.value, 0); // only coins can be taken
 
 // How good a position is for one player, in rough "card points".
 function positionScore(s, p) {
   const cnt = countPlots(p);
-  let sets = 0, v = 0;
+  let v = 0;
   for (const c of Object.keys(cnt)) {
     const size = COLOURS[c].size;
-    if (cnt[c] >= size) { sets += 1; v += 2; continue; }
+    if (cnt[c] >= size) { v += 2; continue; }
     const prog = cnt[c] / size;
     v += prog * prog * 6 + (cnt[c] === size - 1 ? 2 : 0);
   }
   let hand = 0;
   for (const c of p.hand) hand += c.action === 'veto' ? 1.6 : 0.6;
-  return sets * 14 + (sets >= SETS_TO_WIN - 1 ? 8 : 0) + v + p.bank.reduce((t, c) => t + c.value, 0) * 0.35 + hand;
+  const roofs = roofsOf(p);
+  return roofs * 5 + (roofs >= roofsToWin(s.players.length) - 3 ? 8 : 0) + v + p.bank.reduce((t, c) => t + c.value, 0) * 0.35 + hand;
 }
 
 // Reward in [0, 1] for `seat`: 1 / 0 when the game is over, otherwise a squashed lead over the other players.
@@ -92,22 +93,21 @@ function discardMove(s) {
   return { type: 'discard', ids };
 }
 
-// The cheapest way to pay `amount`: spend money first, then plots that do not help a set, and never a full set unless forced.
+// The cheapest way to pay `amount` from the bank: smallest coins first, then drop any that turn out not to be needed.
 function smartPay(p, amount) {
-  const cnt = countPlots(p);
-  const assets = [
-    ...p.bank.map((c) => ({ id: c.id, value: c.value, keep: c.value * 0.35 })),
-    ...p.pieces.filter((x) => x.card.kind !== 'building').map((x) => {
-      const size = COLOURS[x.colour].size, n = cnt[x.colour];
-      return { id: x.card.id, value: x.card.value, keep: n >= size ? 60 : 3 + (n / size) * 8 + (n === size - 1 ? 3 : 0) };
-    }),
-  ].sort((a, b) => a.keep - b.keep || (a.id < b.id ? -1 : 1));
-  const need = Math.min(amount, assets.reduce((t, a) => t + a.value, 0));
+  const coins = p.bank.map((c) => ({ id: c.id, value: c.value })).sort((a, b) => a.value - b.value || (a.id < b.id ? -1 : 1));
+  const total = coins.reduce((t, a) => t + a.value, 0);
+  if (total < amount) {
+    // short: every coin, and the plot that helps a quarter least
+    const cnt = countPlots(p);
+    const worst = loosePlots(p).map((x) => ({ id: x.card.id, keep: cnt[x.colour] / COLOURS[x.colour].size })).sort((a, b) => a.keep - b.keep || (a.id < b.id ? -1 : 1))[0];
+    return [...coins.map((c) => c.id), ...(worst ? [worst.id] : [])];
+  }
+  const need = amount;
   const pick = [];
   let sum = 0;
-  for (const a of assets) { if (sum >= need) break; pick.push(a); sum += a.value; }
-  // drop anything the payment no longer needs, most valuable to keep first
-  for (const a of [...pick].sort((x, y) => y.keep - x.keep)) {
+  for (const a of coins) { if (sum >= need) break; pick.push(a); sum += a.value; }
+  for (const a of [...pick].sort((x, y) => y.value - x.value)) {
     if (sum - a.value >= need) { pick.splice(pick.indexOf(a), 1); sum -= a.value; }
   }
   return pick.map((a) => a.id);
@@ -166,19 +166,18 @@ function scoreMove(s, p, m, ctx) {
       const card = cardIn(p, m.id);
       if (card.kind === 'toll') {
         const amount = rentFor(p, m.arg.colour) * (s.double ? 2 : 1);
-        let collect = 0;
-        for (const o of opps) collect += Math.min(amount, o.wealth);
-        return amount >= 2 ? 4 + collect * 0.9 : 0.8 + collect * 0.3;
+        const coins = s.players[m.arg.seat].bank.reduce((t, c) => t + c.value, 0);
+        const collect = Math.min(amount, coins) + (coins < amount ? (loosePlots(s.players[m.arg.seat]).length ? 3 : 1) : 0);
+        return amount >= 2 ? 4 + collect * 1.2 : 0.8 + collect * 0.4;
       }
       switch (card.action) {
-        case 'pocket': return 8 + (ctx.handLen < 5 ? 3 : 0);
+        case 'pocket': return 6 + surveyCount(p) + (ctx.handLen < 5 ? 3 : 0);
         case 'twice': return ctx.tollAmount >= 3 && !s.double ? 7 : -3;
         case 'party': return 3 + opps.reduce((t, o) => t + Math.min(2, o.wealth), 0) * 1.4;
         case 'gift': return 3.5 + Math.min(3, s.players[m.arg.seat] ? wealth(s.players[m.arg.seat]) : 0) * 1.2;
         case 'takeover': {
           const victim = s.players[m.arg.seat];
-          const win = fullColours(p).length + 1 >= SETS_TO_WIN;
-          return (win ? 100 : 14) + COLOURS[m.arg.colour].size * 2 + (fullColours(victim).length >= 2 ? 6 : 0);
+          return 8 + COLOURS[m.arg.colour].size * 2 + (roofsOf(victim) >= roofsToWin(s.players.length) - 3 ? 8 : 0);
         }
         case 'pickpocket': {
           const c = cnt[m.arg.colour] || 0, size = COLOURS[m.arg.colour].size;
@@ -197,7 +196,7 @@ function respondChoice(s, list, rng) {
   const pd = s.pending;
   const t = s.players[pd.targets[pd.idx]];
   if (veto) {
-    const owed = Math.min(pd.amount, wealth(t));
+    const owed = wealth(t) < pd.amount && loosePlots(t).length ? pd.amount : Math.min(pd.amount, wealth(t));
     const spare = t.hand.filter((c) => c.action === 'veto').length;
     let use = false;
     if (pd.kind === 'takeover') use = true;

@@ -157,12 +157,12 @@ window.GAMES = [
   },
   {
     id: "propertydeal", visible: true, kind: "game",
-    name: "Property Deal",
+    name: "Rooftops",
     href: "https://propertydeal.hatethespurs.com",
     players: "2 to 5", min: 2, max: 5,
     situations: ["living-room", "dinner"], styles: ["one-phone", "no-setup"],
-    tag: "Collect three full sets of colour before anyone else.",
-    about: "A card game of plots, rent and takeovers. Pass one phone, or play the computer. Original rules and cards.",
+    tag: "Finish quarters of your town and be first to raise your roofs.",
+    about: "A town-building card game of plots, rent and landslides. Pass one phone, or play the computer. Original rules and cards.",
     color: "#FF6B4A", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><rect x="12" y="12" width="10" height="14" rx="2" style="fill:var(--c)"/><rect x="26" y="22" width="10" height="14" rx="2" style="fill:var(--c)"/>'
   },

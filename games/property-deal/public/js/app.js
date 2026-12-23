@@ -6,10 +6,10 @@ import { emblem } from './emblem.js';
 import { buildingArt, cardArt } from './art.js';
 import { tell } from './story.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
-import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, InvalidMove } from './engine.js';
+import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
-import { COLOURS, ACTION_NAMES, ACTION_TEXT, HAND_LIMIT, PLAYS_PER_TURN, PLOT_VALUE, SETS_TO_WIN } from './cards-data.js';
+import { COLOURS, ACTION_NAMES, ACTION_TEXT, HAND_LIMIT, PLAYS_PER_TURN, roofsToWin } from './cards-data.js';
 import { SKIN_CHOICES, DEFAULT_SKIN, isSkin, loadSkin, saveSkin, cardName, setName } from './skins.js';
 
 const app = document.getElementById('app');
@@ -148,11 +148,11 @@ const screens = {
     const rec = resume && saved.load();
     const at = rec && rec.game && rec.names ? `Turn ${rec.game.turns}, ${esc(rec.names[rec.game.turn] ?? 'next player')} to play.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-      title: 'Property Deal',
-      tagline: 'A property card game for two to five players: bank money, charge rent and be the first to finish three sets.',
+      title: 'Rooftops',
+      tagline: 'Build a town from cards, charge your neighbours rent, and be first to raise your roofs.',
       emblem: emblem('property-deal'),
-      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to three sets'],
-      steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank money and charge rent' }, { icon: 'house', text: 'Complete three sets to win' }],
+      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
+      steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank coins and charge rent' }, { icon: 'house', text: 'Finish quarters for roofs' }],
       primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
@@ -250,9 +250,9 @@ function face(card, { selected = false, pressed = null, onclick = null, note = n
     art = any ? cardArt('switch') : buildingArt(colours[0]) + buildingArt(colours[1]);
     title = any ? 'Any colour' : `${sn(colours[0])} or ${sn(colours[1])}`; line = 'Wild plot';
   } else if (card.kind === 'money') {
-    a = '#1D5C45'; b = a; art = `<span class="pd-sum">${card.value}M</span>`; title = 'Money'; line = 'Bank it';
+    a = '#1D5C45'; b = a; art = `<span class="pd-sum">${card.value}</span>`; title = card.value === 1 ? 'Coin' : 'Coins'; line = 'Bank it';
   } else if (card.kind === 'toll') {
-    a = HEX[colours[0]]; b = HEX[colours[1]]; art = cardArt('toll'); title = 'Toll'; line = `${sn(colours[0])} or ${sn(colours[1])} rent`;
+    a = HEX[colours[0]]; b = HEX[colours[1]]; art = cardArt('toll'); title = 'Rent'; line = `${sn(colours[0])} or ${sn(colours[1])}`;
   } else {
     a = card.kind === 'building' ? '#5B4A3A' : '#561E10'; b = a; art = cardArt(card.action);
     title = ACTION_NAMES[card.action]; line = card.kind === 'building' ? `+${card.action === 'shed' ? 3 : 4} rent` : 'Action';
@@ -272,13 +272,14 @@ function face(card, { selected = false, pressed = null, onclick = null, note = n
 function ticker(count) {
   const lines = session.log.slice(-count);
   return h('div', { role: 'log', 'aria-label': 'What just happened' }, h('ol', { class: 'pd-ticker' },
-    ...(lines.length ? lines : ['Cards are dealt. First to three full sets wins.']).map((t) => h('li', {}, t))));
+    ...(lines.length ? lines : [`Cards are dealt. First to ${roofsToWin(session.game.players.length)} roofs wins.`]).map((t) => h('li', {}, t))));
 }
 
-// Three marks, one filled for each finished set: the whole game at a glance.
+// How far to the goal: the number, and a thin bar that fills as roofs are raised.
 function goal(n) {
-  return h('span', { class: 'pd-goal', role: 'img', 'aria-label': `${n} of ${SETS_TO_WIN} sets finished` },
-    ...Array.from({ length: SETS_TO_WIN }, (_, i) => h('span', { class: `pd-goal__mark${i < n ? ' pd-goal__mark--on' : ''}` })));
+  const need = roofsToWin(session.game.players.length);
+  const got = Math.min(n, need);
+  return h('span', { class: 'pd-goal' }, h('span', { class: 'pd-goal__bar', style: `--done:${got / need}`, 'aria-hidden': 'true' }), `${got}/${need} roofs`);
 }
 
 // The sets a player has on the table. Each one shows its building, how many plots it needs and what rent it charges.
@@ -291,15 +292,16 @@ function town(seat, { detail = true } = {}) {
     const built = player.pieces.filter((x) => x.colour === c && x.card.kind === 'building').length;
     const size = COLOURS[c].size;
     const full = plots >= size;
-    const label = `${sn(c)}: ${plots} of ${size}${full ? ', full set' : ''}${built ? ', built on' : ''}, rent ${rentFor(player, c)}M`;
+    const label = `${sn(c)}: ${plots} of ${size}${full ? ', full set' : ''}${built ? ', built on' : ''}, rent ${rentFor(player, c)}`;
     return h('li', { class: `pd-lot${full ? ' pd-lot--full' : ''}`, style: `--a:${HEX[c]}`, 'aria-label': label },
       picture(buildingArt(c)),
       detail ? h('span', { class: 'pd-lot__name' }, sn(c)) : null,
       h('span', { class: 'pd-lot__count' }, `${Math.min(plots, size)}/${size}`),
-      detail ? h('span', { class: 'pd-lot__rent' }, `Rent ${rentFor(player, c)}M`) : null);
+      detail ? h('span', { class: 'pd-lot__rent' }, `Rent ${rentFor(player, c)}`) : null);
   }));
 }
 
+const coins = (n) => `${n} ${n === 1 ? 'coin' : 'coins'}`;
 const bankOf = (p) => p.bank.reduce((n, c) => n + c.value, 0);
 
 function rival(seat) {
@@ -307,8 +309,8 @@ function rival(seat) {
   const p = g.players[seat];
   const acting = actorOf(g) === seat;
   return h('li', { class: `pd-opp${acting ? ' pd-opp--turn' : ''}` },
-    h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(fullColours(p).length),
-      h('span', { class: 'pd-opp__meta' }, `${bankOf(p)}M · ${pluralCards(p.hand.length)}`)),
+    h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)),
+      h('span', { class: 'pd-opp__meta' }, `${coins(bankOf(p))} · ${pluralCards(p.hand.length)}`)),
     town(seat, { detail: false }));
 }
 
@@ -324,8 +326,8 @@ function tableScreen() {
     h('ul', { class: 'pd-opps', 'aria-label': 'Other players' }, ...g.players.map((_, i) => i).filter((i) => i !== seat).map(rival)),
     ticker(3),
     h('section', { class: 'pd-own', 'aria-label': 'Your sets' },
-      h('p', { class: 'pd-own__title' }, h('strong', {}, me.name === 'You' ? 'Your town' : `${me.name}'s town`), goal(fullColours(me).length),
-        h('span', { class: 'pd-opp__meta' }, `Bank ${bankOf(me)}M · ${g.stock.length} in the deck`)),
+      h('p', { class: 'pd-own__title' }, h('strong', {}, me.name === 'You' ? 'Your town' : `${me.name}'s town`), goal(roofsOf(me)),
+        h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(me))} · ${g.stock.length} in the deck`)),
       town(seat)));
   const hand = h('div', { class: 'pd-side pd-side--hand' },
     h('section', { class: 'pd-hand', 'aria-label': 'Your hand' }, handFan(seat)),
@@ -361,15 +363,18 @@ function whyNot(card) {
   if (session.game.plays >= PLAYS_PER_TURN) return 'You have used your three plays. End your turn.';
   if (card.action === 'veto') return 'Keep it: it stops a card played against you.';
   if (card.kind === 'toll') return 'You need a plot in one of its colours before you can charge rent.';
-  if (card.kind === 'building') return 'Buildings go on a full set you own.';
+  if (card.kind === 'building') return 'Buildings go on a finished quarter you own.';
   return 'Nothing to use it on yet.';
 }
 
 function explain(card) {
-  if (card.kind === 'money') return 'Bank it to have money for paying rent.';
-  if (card.kind === 'plot') return `${COLOURS[card.colours[0]].size} of these colours make a ${sn(card.colours[0])} set.`.replace('of these colours', `${sn(card.colours[0])} plots`);
+  if (card.kind === 'money') return 'Bank it. Only coins in the bank can pay what you owe.';
+  if (card.kind === 'plot') {
+    const { size } = COLOURS[card.colours[0]];
+    return `${size} ${sn(card.colours[0])} plots finish the quarter, worth ${size} roofs.`;
+  }
   if (card.kind === 'wild') return 'Counts as a plot in the colour you choose.';
-  if (card.kind === 'toll') return 'Every other player pays you the rent for one of these colours.';
+  if (card.kind === 'toll') return 'Charge one player the rent for one of these colours. Finished quarters charge double.';
   return ACTION_TEXT[card.action];
 }
 
@@ -434,20 +439,23 @@ function responsePanel(seat) {
   const wrap = h('div', { class: 'pd-panel' });
   wrap.append(h('h2', { class: 'pd-h2' }, `${from} played ${cardLabel(pd.card)}`));
   const veto = t.hand.find((c) => c.action === 'veto');
-  const holds = veto ? [btn('Use my Veto', () => dispatch({ type: 'veto', id: veto.id }), 'secondary')] : [];
+  const holds = veto ? [btn('Refuse', () => dispatch({ type: 'veto', id: veto.id }), 'secondary')] : [];
   if (pd.kind === 'toll' || pd.kind === 'party' || pd.kind === 'gift') {
-    const assets = [...t.bank.map((c) => ({ id: c.id, value: c.value, card: c })), ...t.pieces.filter((x) => x.card.kind !== 'building').map((x) => ({ id: x.card.id, value: PLOT_VALUE, card: x.card }))];
+    const assets = t.bank.map((c) => ({ id: c.id, value: c.value }));
     const total = assets.reduce((n, a) => n + a.value, 0);
     const need = Math.min(pd.amount, total);
+    const loose = total < pd.amount ? loosePlots(t) : [];
+    let plot = null;
     const picked = new Set();
     const counter = h('p', { class: 'f-text pd-counter', role: 'status' });
-    const pay = btn('Pay', () => dispatch({ type: 'pay', ids: [...picked] }), 'primary', { disabled: true });
+    const pay = btn('Pay', () => dispatch({ type: 'pay', ids: [...picked, ...(plot ? [plot] : [])] }), 'primary', { disabled: true });
     const sync = () => {
       const sum = assets.filter((a) => picked.has(a.id)).reduce((n, a) => n + a.value, 0);
-      counter.textContent = need ? `Picked ${sum}M of ${need}M.` : 'You have nothing to pay with.';
-      pay.textContent = need ? 'Pay' : 'Carry on';
-      pay.disabled = sum < need;
-      pay.toggleAttribute('disabled', sum < need);
+      const ready = sum >= need && (!loose.length || plot);
+      counter.textContent = `${need ? `Picked ${sum} of ${need} coins.` : 'You have no coins.'}${loose.length ? ` ${plot ? 'Plot picked.' : 'Now pick one plot.'}` : ''}`;
+      pay.textContent = need || loose.length ? 'Pay' : 'Carry on';
+      pay.disabled = !ready;
+      pay.toggleAttribute('disabled', !ready);
     };
     const list = h('div', { class: 'pd-options pd-options--moves' });
     for (const a of assets) {
@@ -455,15 +463,21 @@ function responsePanel(seat) {
         if (picked.has(a.id)) picked.delete(a.id); else picked.add(a.id);
         b.setAttribute('aria-pressed', String(picked.has(a.id)));
         sync();
-      } }, a.card.kind === 'money' ? `${a.card.value}M` : `${nm(a.card)} (2M)`);
+      } }, coins(a.value));
       list.append(b);
     }
+    const plotButtons = loose.map((x) => h('button', { type: 'button', class: 'f-btn f-btn--secondary pd-btn pd-pick', 'aria-pressed': 'false', onclick: (e) => {
+      plot = plot === x.card.id ? null : x.card.id;
+      for (const other of plotButtons) other.setAttribute('aria-pressed', String(other === e.currentTarget && plot !== null));
+      sync();
+    } }, nm(x.card)));
+    list.append(...plotButtons);
     sync();
-    const why = total < pd.amount && total > 0 ? ` You only hold ${total}M, so you give it all.` : '';
-    wrap.append(h('p', { class: 'f-text' }, `Pay ${pd.amount}M to ${from}.${why}${need ? ' Tap what to hand over. No change is given.' : ''}`), list, counter, h('div', { class: 'pd-options' }, pay, ...holds));
+    const why = total < pd.amount ? ` You hold ${total}, so you give it all, ${loose.length ? `and hand ${from} one plot` : `and ${from} draws a card`}.` : ' Tap what to hand over. No change is given.';
+    wrap.append(h('p', { class: 'f-text' }, `Pay ${coins(pd.amount)} to ${from}.${why}`), list, counter, h('div', { class: 'pd-options' }, pay, ...holds));
   } else {
-    const taken = pd.kind === 'takeover' ? `your whole ${sn(pd.arg.colour)} set` : nm(t.pieces.find((x) => x.card.id === pd.arg.piece)?.card);
-    wrap.append(h('p', { class: 'f-text' }, `${from} wants to take ${taken || 'a plot'}.`));
+    const taken = pd.kind === 'takeover' ? `a plot slide out of your finished ${sn(pd.arg.colour)} quarter, back into your hand` : nm(t.pieces.find((x) => x.card.id === pd.arg.piece)?.card);
+    wrap.append(h('p', { class: 'f-text' }, pd.kind === 'takeover' ? `${from} wants to make ${taken}.` : `${from} wants to take ${taken || 'a plot'}.`));
     wrap.append(h('div', { class: 'pd-options' }, btn('Let it happen', () => dispatch({ type: 'accept' }), 'primary'), ...holds));
   }
   return wrap;
@@ -479,17 +493,17 @@ function moveLabel(m, g) {
   const card = me.hand.find((c) => c.id === m.id);
   const name = (seat) => g.players[seat].name;
   switch (m.type) {
-    case 'bank': return `Bank ${card.value}M`;
+    case 'bank': return `Bank ${coins(card.value)}`;
     case 'play':
       return card.kind === 'building' ? `Build on ${sn(m.colour)}` : `Add to ${sn(m.colour)}`;
     case 'act': {
-      if (card.kind === 'toll') return `Charge ${rentFor(me, m.arg.colour) * (g.double ? 2 : 1)}M for ${sn(m.arg.colour)}`;
+      if (card.kind === 'toll') return `Charge ${name(m.arg.seat)} ${rentFor(me, m.arg.colour) * (g.double ? 2 : 1)} for ${sn(m.arg.colour)}`;
       switch (card.action) {
-        case 'pocket': return 'Draw two';
-        case 'twice': return 'Double my next toll';
-        case 'party': return 'Everyone pays me 2M';
-        case 'gift': return `${name(m.arg.seat)} pays 3M`;
-        case 'takeover': return `Take ${sn(m.arg.colour)} from ${name(m.arg.seat)}`;
+        case 'pocket': return `Draw ${surveyCount(me)}`;
+        case 'twice': return 'Double my next rent';
+        case 'party': return 'Everyone pays me 2';
+        case 'gift': return `${name(m.arg.seat)} pays 3`;
+        case 'takeover': return `Slide ${name(m.arg.seat)}'s ${sn(m.arg.colour)}`;
         case 'pickpocket': {
           const piece = g.players[m.arg.seat].pieces.find((x) => x.card.id === m.arg.piece);
           return `Take ${piece ? nm(piece.card) : 'a plot'} from ${name(m.arg.seat)}`;
@@ -509,14 +523,14 @@ function resultScreen() {
   const g = session.game;
   const w = g.players[g.winner];
   const you = w.name === 'You';
-  const why = g.endReason === 'sets' ? `${you ? 'You' : w.name} finished three full sets.` : 'The turn limit was reached. Most full sets, then the most value, wins.';
+  const why = g.endReason === 'turn-cap' ? 'The turn limit was reached. Most roofs, then the most value, wins.' : `${you ? 'You' : w.name} raised ${roofsOf(w)} roofs.`;
   const again = () => startGame(session.mode, session.mode === 'bot' ? session.names.slice(1) : session.names, session.skin);
   return h('main', { class: 'screen pd-result', id: 'main' },
     h('p', { class: 'f-text pd-eyebrow' }, `Game over after ${g.turns} turns`),
     h('h1', { class: 'pd-h1' }, you ? 'You win' : `${w.name} wins`),
     h('p', { class: 'f-text' }, why),
     h('ul', { class: 'pd-opps', 'aria-label': 'Final sets' }, ...g.players.map((p, i) => h('li', { class: `pd-opp${i === g.winner ? ' pd-opp--turn' : ''}` },
-      h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(Math.min(fullColours(p).length, SETS_TO_WIN)), h('span', { class: 'pd-opp__meta' }, `Bank ${bankOf(p)}M`)),
+      h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)), h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(p))}`)),
       town(i, { detail: false })))),
     h('div', { class: 'pd-options' },
       btn('Play again', again),
