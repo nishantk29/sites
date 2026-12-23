@@ -347,8 +347,7 @@ h3,h4,.guide-title,.balance-title,.group-title,.role-name,.rrow-role,.faq-roles 
 /* buttons: the hub's three looks. Filled gold is the one primary; outlined is secondary; red-outlined is danger. */
 
 /* boxes: the kit box (3px ink outline, inset corners, the hard offset shadow) */
-.whisper,.guide,.role-tile,.role-group,.followup,.note.is-private,.sheet,.callout{
-  border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.whisper,.guide,.role-tile,.role-group,.followup,.note.is-private,.sheet,.callout{border:2px solid transparent;border-radius:var(--f-r-inset);box-shadow:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .role-tile.a-mafia{border-left:4px double #F26B66}
 .role-tile.a-third{border-left:3px dashed #B996F0}
 

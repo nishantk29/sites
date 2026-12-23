@@ -131,7 +131,7 @@ a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-
 .history li::before{content:"";flex:none;width:10px;height:10px;margin-top:.5em;border-radius:0;box-sizing:border-box}
 .history li.ok::before{background:var(--town)} .history li.bad::before{border:2px solid var(--mafia)}
 /* fields and the buttons beside or under them share the kit's one height (--f-btn-h, 52) and the kit field look */
-.chat-form input,.code-input{box-sizing:border-box;height:var(--f-btn-h);min-height:var(--f-btn-h);padding-block:0;padding-inline:var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
+.chat-form input,.code-input{box-sizing:border-box;height:var(--f-btn-h);min-height:var(--f-btn-h);padding-block:0;padding-inline:var(--f-s4);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
 .chat-form .f-btn{flex:1 1 0;min-height:var(--f-btn-h)}
 .toggle select{border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-wash);color:var(--f-ink)}
 .t-good{color:var(--town)} .t-evil{color:var(--mafia)}

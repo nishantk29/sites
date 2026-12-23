@@ -116,7 +116,7 @@ test('surfaces use a 2px ink outline and no shadow at rest', () => {
   assert.match(kit, /\.f-box,\.f-hero\{border:var\(--f-border\) solid var\(--f-ink\);/);
   assert.doesNotMatch(kit.match(/\.f-box,\.f-hero\{[^}]*\}/)[0], /box-shadow/); // no shadow at rest
   const qr = css.match(/\.qr\{[^}]*\}/)[0];
-  assert.match(qr, /border:var\(--f-border\) solid var\(--f-ink\)/);
+  assert.match(qr, /border:0/);
   assert.match(qr, /box-shadow:none/);
   assert.match(app, /class="f-hero"/);
   assert.match(readFileSync('public/js/online.js', 'utf8'), /class="f-box sheet"/);

@@ -131,7 +131,7 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
 .pl small{font-size:var(--f-fs-sm);color:var(--tint);margin-top:-4px}
 .pl .x{font-size:var(--f-fs-sm);color:var(--tint)}
 
-.well{width:100%;min-height:var(--f-btn-h);border:var(--f-border) solid var(--f-ink);border-radius:var(--r-btn);background:var(--bg);padding:0 var(--s4);font-size:var(--f-fs-md);color:var(--ink)}
+.well{width:100%;min-height:var(--f-btn-h);border:0;border-radius:var(--r-btn);background:var(--bg);padding:0 var(--s4);font-size:var(--f-fs-md);color:var(--ink)}
 .well::placeholder{color:var(--tint2)}
 
 /* compact callout */

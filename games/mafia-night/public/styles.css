@@ -936,7 +936,7 @@ html.is-seat-dragging,html.is-seat-dragging *{cursor:grabbing!important}
 .rule{border-radius:var(--f-r-inset)}
 
 /* colour blocks: the phase says what it is at a glance */
-.pane-game .phase-head{padding:var(--f-s5);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;background:var(--f-accent);color:var(--f-on-accent)}
+.pane-game .phase-head{padding:var(--f-s5);border:0;border-radius:var(--f-r-inset);box-shadow:none;background:var(--f-accent);color:var(--f-on-accent)}
 html[data-phase="night"] .pane-game .phase-head{background:#8DB6E8}
 .pane-game .phase-head .muted,.pane-game .phase-head .note,.pane-game .phase-head .note > .ui-ico{color:var(--f-on-accent)}
 .win{padding:var(--f-s6) var(--f-s5);border-radius:var(--f-r-inset);background:var(--team,var(--f-accent));color:var(--f-on-accent)}
@@ -974,7 +974,7 @@ html[data-phase="night"] .pane-game .phase-head{background:#8DB6E8}
 
 /* ---------------------------------------------------------------- glass */
 /* chips, sheets and the tools panel are kit boxes: solid, 3px ink outline, hard shadow */
-.glass,.sheet,.overlay-in.tools{border:var(--f-border) solid var(--f-ink);box-shadow:none}
+.glass,.sheet,.overlay-in.tools{border:0;box-shadow:none}
 .glass{color:var(--f-ink);background:var(--f-surface)}
 .sheet,.overlay-in.tools{color:var(--f-ink);background:var(--f-surface);border-color:var(--f-line)}
 /* soft specular highlight: an oversized sheen that slides with the tilt (transform only) */

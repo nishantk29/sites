@@ -406,8 +406,8 @@ html[data-phase="night"] .phase-badge .ui-ico{color:var(--town)}
   .layout > .col-main{grid-area:main;max-width:none;padding-bottom:var(--f-s7)}
   .layout > .col-log{grid-area:log} .layout > .col-side{grid-area:side}
   /* the two side rails are kit boxes (3px ink edge, hard shadow) of one fixed height, so log and chat line up with each other */
-  .col-log,.col-side{box-sizing:border-box;position:sticky;top:calc(var(--f-header-h) + var(--f-s5));height:calc(100dvh - var(--f-header-h) - var(--f-s5) * 2 - var(--f-shadow-x));overflow:auto;padding:var(--f-s4);
-    background:var(--f-surface);border:var(--f-border) solid var(--f-ink);box-shadow:none;border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
+  .col-log,.col-side{box-sizing:border-box;position:sticky;top:calc(var(--f-header-h) + var(--f-s5));height:calc(100dvh - var(--f-header-h) - var(--f-s5) * 2 - var(--f-shadow-x));overflow:auto;padding:var(--f-s4) 0;
+    background:var(--f-surface);border:0;box-shadow:none;border-radius:var(--f-r-inset);margin-top:var(--f-s5)}
   .tabbar{display:none!important}
   .side-seg{margin-bottom:var(--f-s4)}}
 @media (min-width:1500px){.layout.is-screen{grid-template-columns:minmax(300px,1fr) minmax(0,56rem) minmax(320px,1fr)}}
