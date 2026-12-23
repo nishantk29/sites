@@ -18,4 +18,4 @@ export const metricSources = {
 };
 
 /** Hosts an auto-rating evidence link may point to (an approval refuses any other). */
-export const EVIDENCE_HOSTS = ['www.nyc.gov', 'nyc.gov', 'data.cityofnewyork.us', 'data.ny.gov', 'www.checkbooknyc.com', 'checkbooknyc.com', 'www.congress.gov', 'congress.gov'];
+export const EVIDENCE_HOSTS = ['www.nyc.gov', 'nyc.gov', 'rentguidelinesboard.cityofnewyork.us', 'rules.cityofnewyork.us', 'legistar.council.nyc.gov', 'data.cityofnewyork.us', 'data.ny.gov', 'www.checkbooknyc.com', 'checkbooknyc.com', 'www.congress.gov', 'congress.gov'];
