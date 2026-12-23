@@ -460,7 +460,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="map"] .maplibregl-ctrl-bottom-left { bottom: calc(var(--control-h) + var(--s4)); }
 }
 @media (min-width: 1440px) {
-  .views[data-tab="map"] { --map-w: min(100vw - 2 * var(--margin), 110rem); margin-inline: calc((100% - var(--map-w)) / 2); }
+  /* The map is the front page: header, map and footer share one wider frame so their edges line up. */
+  body:has(.views[data-tab="map"]) { --maxw: 110rem; }
 }
 /* Tablets: the key gets its own row, since the buttons leave it no room. */
 @media (min-width: 768px) and (max-width: 999px) {
