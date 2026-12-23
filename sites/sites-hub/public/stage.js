@@ -6,5 +6,9 @@ const can = () => { try { return !!document.createElement('canvas').getContext('
 
 if (canvas && sections.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && can()) {
   const off = () => document.documentElement.classList.remove('has-stage');
-  import('./stage-3d.js').then((m) => { document.documentElement.classList.add('has-stage'); return m.mount(canvas, sections); }).catch(off);
+  const show = () => document.documentElement.classList.add('has-stage');
+  const start = () => import('./stage-3d.js').then((m) => m.mount(canvas, sections, { show })).catch(off);
+  // the first screen is all words and pictures, so the 3D waits for them and for the page to be idle
+  const later = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 }
