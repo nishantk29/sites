@@ -9,10 +9,10 @@ export const PRESETS = [
   { id: 'opening-hand', name: 'Opening Hand', vibe: 'The standard game. First to 6 points.', min: 4, max: 12, difficulty: 'Beginner', settings: { mode: 'classic', target: 6 } },
   { id: 'quick-hand', name: 'Quick Hand', vibe: 'A quick game. First to 4.', min: 4, max: 12, difficulty: 'Beginner', settings: { mode: 'classic', target: 4 } },
   { id: 'quick-lap', name: 'Quick Lap', vibe: 'One lap of clues. First to 4.', min: 4, max: 12, difficulty: 'Beginner', settings: { mode: 'classic', target: 4, laps: 1 } },
-  { id: 'the-grid', name: 'The Grid', vibe: 'The Odd Card guesses from 16 words on screen.', min: 4, max: 12, difficulty: 'Classic', settings: { mode: 'grid', target: 6 } },
+  { id: 'the-grid', name: 'Six to Pick', vibe: 'A caught Odd Card picks the word from six.', min: 4, max: 12, difficulty: 'Classic', settings: { mode: 'grid', target: 6 } },
   { id: 'long-game', name: 'Long Game', vibe: 'A full evening. First to 10.', min: 4, max: 12, difficulty: 'Classic', settings: { mode: 'classic', target: 10 } },
   { id: 'crowded-table', name: 'Crowded Table', vibe: 'Two Odd Cards, for a big group.', min: 8, max: 12, difficulty: 'Classic', settings: { mode: 'classic', target: 8 } },
-  { id: 'full-grid', name: 'Full Grid', vibe: 'Grid mode, a long game. First to 10.', min: 4, max: 12, difficulty: 'Veteran', settings: { mode: 'grid', target: 10 } },
+  { id: 'full-grid', name: 'Long Pick', vibe: 'Six to pick, a long game. First to 10.', min: 4, max: 12, difficulty: 'Veteran', settings: { mode: 'grid', target: 10 } },
 ];
 
 export const fits = (p, n) => n >= p.min && n <= p.max;
@@ -20,9 +20,9 @@ export const settingsValid = (s) => !!s && E.MODES.includes(s.mode) && Number.is
   && (s.laps === undefined || E.validLaps(s.laps)) && (s.play === undefined || E.PLAYS.includes(s.play));
 // Settings with the newer fields filled in, so older saved setups and presets read as two laps, full game.
 export const norm = (s) => ({ mode: s.mode, target: s.target, laps: s.laps ?? E.DEFAULT_LAPS, play: s.play ?? 'full' });
-// One line for a set of settings: "Classic, first to 4, one lap." or "Grid, deal only."
+// One line for a set of settings: "Classic, first to 4, one lap." or "Six to pick, deal only."
 export const describe = (s) => {
-  const n = norm(s), mode = n.mode === 'grid' ? 'Grid' : 'Classic';
+  const n = norm(s), mode = E.modeName(n.mode);
   if (n.play === 'deal') return `${mode}, deal only`;
   return `${mode}, first to ${n.target}${n.laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(n.laps)}`}`;
 };

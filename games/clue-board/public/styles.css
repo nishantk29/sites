@@ -91,7 +91,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .cat-name{font-size:var(--f-fs-sm);line-height:1.15;letter-spacing:-.01em;text-transform:none}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2)}
 .tile{display:flex;align-items:center;justify-content:center;min-height:var(--f-tap);padding:0;border:2px solid transparent;border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);
-  --f-ix-rest:5px 5px 0;box-shadow:none;font:900 var(--f-fs-sm)/1 var(--f-ui-font);touch-action:manipulation;cursor:pointer}
+  --f-ix-rest:0 2px 6px -2px;box-shadow:none;font:900 var(--f-fs-sm)/1 var(--f-ui-font);touch-action:manipulation;cursor:pointer}
 div.tile{cursor:default}
 .tile.used{background:transparent;border-style:dashed;box-shadow:none;cursor:default}
 @media (min-width:48rem){
@@ -128,8 +128,8 @@ div.tile{cursor:default}
 
 /* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
 button.tile{transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
-@media (hover:hover){button.tile:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
-button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) var(--f-ink);transition-duration:var(--f-press)}
+@media (hover:hover){button.tile:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) rgb(0 0 0 / .36)}}
+button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) rgb(0 0 0 / .36);transition-duration:var(--f-press)}
 @media (prefers-reduced-motion:reduce){button.tile{transition:none}button.tile:active{transform:none}}
 /* Animations off on this phone (Phone settings) */
 [data-fx="off"] button.tile{transition:none}

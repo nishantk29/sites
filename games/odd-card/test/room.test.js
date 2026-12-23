@@ -53,7 +53,7 @@ test('start needs 4 players and the host; settings are validated', () => {
   assert.match(act(t.room, t.host, { type: 'start' }).error, /at least 4/);
   must(reduce(t.room, {}, { type: 'join', name: 'P3' }));
   assert.match(act(t.room, t.ids[1], { type: 'start' }).error, /Host/);
-  assert.match(act(t.room, t.host, { type: 'settings', mode: 'weird' }).error, /Classic or Grid/);
+  assert.match(act(t.room, t.host, { type: 'settings', mode: 'weird' }).error, /Classic or Six to pick/);
   assert.match(act(t.room, t.host, { type: 'settings', target: 11 }).error, /4 to 10/);
   assert.match(act(t.room, t.ids[1], { type: 'settings', target: 5 }).error, /Host/);
   must(act(t.room, t.host, { type: 'settings', mode: 'grid', target: 8 }));
@@ -204,23 +204,24 @@ test('classic guess: the accused Odd Card types, the host judges, scoring follow
     assert.equal(t.room.phase, 'flip');
     const res = viewForPlayer(t.room, holder).game.result;
     assert.equal(res.outcome, right ? 'spyRight' : 'spyWrong');
-    if (right) assert.equal(res.delta[odd], 1); else assert.equal(res.delta[holder], 2);
+    if (right) assert.equal(res.delta[odd], 2); else assert.equal(res.delta[holder], 2);
   }
 });
 
-test('grid mode: every phone gets the same 16-word grid; the accused taps a word and it is auto-checked', () => {
+test('six to pick: every phone gets the same six words once someone is caught; the accused taps a word and it is auto-checked', () => {
   const t = started(5, 'grid', 10);
   const odd = oddIds(t)[0], word = rd(t).word, holder = t.ids.find(id => id !== odd);
-  const grids = t.ids.map(id => viewForPlayer(t.room, id).game.grid);
-  assert.equal(grids[0].length, 16);
-  assert.ok(grids[0].includes(word));
-  grids.forEach(x => assert.deepEqual(x, grids[0]));
+  t.ids.forEach(id => assert.equal(viewForPlayer(t.room, id).game.grid, null, 'the shortlist is hidden until someone is caught'));
   assert.equal(viewForPlayer(t.room, odd).secret.word, undefined);
   toVote(t);
   voteAll(t, odd, holder);
   must(act(t.room, t.host, { type: 'next' }));
   assert.equal(t.room.phase, 'guess');
-  assert.match(act(t.room, odd, { type: 'guess', word: 'not in the grid' }).error, /16 words/);
+  const grids = t.ids.map(id => viewForPlayer(t.room, id).game.grid);
+  assert.equal(grids[0].length, 6);
+  assert.ok(grids[0].includes(word));
+  grids.forEach(x => assert.deepEqual(x, grids[0]));
+  assert.match(act(t.room, odd, { type: 'guess', word: 'not in the grid' }).error, /six words/);
   const wrong = grids[0].find(w => w !== word);
   must(act(t.room, odd, { type: 'guess', word: wrong }));
   assert.equal(t.room.phase, 'flip');
@@ -236,10 +237,10 @@ test('scores, next round (new word, new cards) and the winner screen are synced 
   for (let round = 1; round <= 12 && t.room.phase !== 'over'; round++) {
     toVote(t);
     const odd = oddIds(t)[0], holder = t.ids.find(id => id !== odd);
-    voteAll(t, holder, odd); // a Word Holder is accused: the Odd Card scores 2
+    voteAll(t, holder, odd); // a Word Holder is accused: the Odd Card scores 3
     must(act(t.room, t.host, { type: 'next' })); // flip
     const v = viewForPlayer(t.room, t.ids[1]);
-    assert.equal(v.game.result.delta[odd], 2);
+    assert.equal(v.game.result.delta[odd], 3);
     must(act(t.room, t.host, { type: 'next' })); // scores
     for (const id of t.ids) assert.deepEqual(viewForPlayer(t.room, id).game.scores, viewForPlayer(t.room, t.host).game.scores);
     const before = t.room.phase;
@@ -468,7 +469,7 @@ test('room: deal-only secrecy — each phone sees only its own card until the Ho
     const v = viewForPlayer(t.room, id), raw = JSON.stringify(v);
     assert.equal(v.phase, 'table'); assert.equal(v.game.target, null); assert.equal(v.game.play, 'deal');
     assert.equal(v.game.tableRevealed, false); assert.equal(v.game.revealed, undefined);
-    assert.equal(v.game.grid.length, 16);
+    assert.equal(v.game.grid.length, 6);
     if (odd.includes(id)) { assert.equal(v.secret.odd, true); assert.equal(v.secret.word, undefined); assert.ok(!raw.includes(`"word":"${word}"`)); }
     else { assert.equal(v.secret.word, word); assert.equal(v.secret.odd, false); }
     assert.ok(!raw.includes('"spies"') && !raw.includes('"odd":['), 'no Odd Card list before the reveal');
