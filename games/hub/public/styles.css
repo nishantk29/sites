@@ -93,6 +93,15 @@ button:disabled{opacity:.5;cursor:default}
   .cover--hero{height:18rem}
   .pick-actions .f-btn--primary{flex:0 0 14rem}
 }
+/* On a phone the picture and the pick's cover shrink so Play is on the first screen (navigation score, 2026-12-23). */
+@media (max-width:47.99rem){
+  .lead-art{max-height:18svh}
+  .cover--hero{height:6rem}
+  .top{padding-bottom:var(--f-s4)}
+  .pick{padding:var(--f-s4) 0 var(--f-s5)}
+  .pick-actions{margin-top:var(--f-s2)}
+  .pick .facts{display:none}
+}
 
 /* shelves: a heading, then the games on open ground. On a phone the row scrolls sideways under the thumb, bleeds to the screen
    edge and snaps game by game, with the next one peeking in. From 64rem the row lays out flat, six across. */
