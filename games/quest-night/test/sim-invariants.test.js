@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newRoom, reduce, viewForPlayer, viewForScreen, LATEST_RULES_VERSION } from '../public/js/room.js';
-import { roleList, knowledgeFor, shuffle, OPTIONAL, MIN_PLAYERS, MAX_PLAYERS, EVIL_COUNT, QUEST_SIZES, MAX_REJECTS } from '../public/js/rules.js';
+import { roleList, knowledgeFor, shuffle, OPTIONAL, MIN_PLAYERS, MAX_PLAYERS, EVIL_COUNT, QUEST_SIZES, MAX_REJECTS, DAYS } from '../public/js/rules.js';
 
 const GAMES = Number(process.env.SIM_GAMES) || 2000;
 const SEED = 20261025;
@@ -19,7 +19,7 @@ const MAX_STEPS = 3000; // per room, a guard against a table that never finishes
 const MAX_DEALS = 3;
 const PHASES = ['lobby', 'reveal', 'propose', 'vote', 'quest', 'lantern', 'assassin', 'over'];
 const REASONS = ['rejects', 'quests', 'assassin', 'survived', 'unstruck'];
-const GAME_KEYS = new Set(['n', 'sizes', 'needs', 'results', 'questFails', 'quest', 'rejects', 'maxRejects', 'leader', 'team',
+const GAME_KEYS = new Set(['n', 'sizes', 'needs', 'results', 'questFails', 'quest', 'days', 'rejects', 'maxRejects', 'leader', 'team',
   'voted', 'played', 'ready', 'history', 'lastVote', 'lastQuest', 'roleSet', 'appRoles', 'lantern', 'winner', 'reason', 'target',
   'evil', 'assassin', 'roles']); // every field a view may carry; anything else is a leak
 // The classic sides, written out here rather than imported from rules.js.
@@ -280,7 +280,7 @@ function checkState(st, room) {
   if (g.roleSet.join() !== st.roleSetKey) bad('roleSet does not match the deal');
   if (g.results.length > 5 || g.results.some((r) => r !== 'success' && r !== 'fail')) bad('quest results are not success or fail');
   if (g.results.length !== g.quest || g.questFails.length !== g.results.length) bad('quest counter out of step with results');
-  if (g.rejects < 0 || g.rejects > MAX_REJECTS) bad(`reject counter ${g.rejects}`);
+  if (g.rejects < 0 || g.rejects > (room.rulesVersion >= 3 ? DAYS : MAX_REJECTS)) bad(`reject counter ${g.rejects}`);
   const size = g.quest < 5 ? QUEST_SIZES[g.n][g.quest] : 0;
   if ((room.phase === 'vote' || room.phase === 'quest') && g.team.length !== size) bad(`team of ${g.team.length} for a quest of ${size}`);
   if (room.phase === 'propose' && g.team.length > size) bad(`team of ${g.team.length} for a quest of ${size}`);
@@ -317,7 +317,8 @@ function checkWinner(st, room) {
   let streak = 0;
   for (let i = g.history.length - 1; i >= 0 && !g.history[i].passed; i--) streak++;
   let winner; let reason;
-  if (streak >= MAX_REJECTS) [winner, reason] = ['evil', 'rejects'];
+  const lost = g.history.filter((h) => !h.passed).length; // from version 3 every rejected party costs a day for good
+  if (room.rulesVersion >= 3 ? lost >= DAYS : streak >= MAX_REJECTS) [winner, reason] = ['evil', 'rejects'];
   else if (fails >= 3) [winner, reason] = ['evil', 'quests'];
   else if (oks >= 3 && !st.hasAssassin) [winner, reason] = ['good', 'quests'];
   else if (oks >= 3) {

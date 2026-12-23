@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FAQ } from '../public/js/faq.js';
-import { EVIL_COUNT, MIN_PLAYERS, MAX_PLAYERS, MAX_REJECTS, failsNeeded, proposalPasses } from '../public/js/rules.js';
+import { EVIL_COUNT, MIN_PLAYERS, MAX_PLAYERS, DAYS, failsNeeded, proposalPasses } from '../public/js/rules.js';
 
 const qa = Object.fromEntries(FAQ.flatMap(([, qs]) => qs).map(([q, a]) => [q, a.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()]));
 const find = (re) => Object.entries(qa).find(([q]) => re.test(q))?.[1] || '';
@@ -22,8 +22,7 @@ test('FAQ Evil seats per table size match EVIL_COUNT', () => {
 });
 
 test('FAQ rejection limit and quest-4 rule match rules.js', () => {
-  const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six'];
-  assert.ok(find(/rejected parties/).toLowerCase().startsWith(`${words[MAX_REJECTS]} rejected parties`));
+  assert.ok(find(/party is rejected/).includes(`${DAYS} days`));
   const from = [5, 6, 7, 8, 9, 10].find((n) => failsNeeded(n, 3) === 2);
   assert.ok(find(/quest 4/).startsWith(`At ${from} or more players`));
 });

@@ -259,13 +259,13 @@ function rulesPage() {
         <li>Tap <b>See my role</b>, then hold your card to read it. Keep your screen hidden. Tap <b>I’m ready</b> when you’re done.</li>
         <li>The leader wears the crown. They tap players to pick a party for this quest, then tap <b>Start vote</b>. The board shows how many go on each quest, and the leader can pick themselves.</li>
         <li>Everyone taps <b>Approve</b> or <b>Reject</b>. The party goes if more than half the table approves. A tie is a rejection.</li>
-        <li>If the party is rejected, the crown passes to the next player, who picks a new party.</li>
+        <li>If the party is rejected, the Company loses a day and the crown passes to the next player, who picks a new party. There are eight days for the whole game.</li>
         <li>If it goes, each party member secretly taps <b>Success</b> or <b>Sabotage</b>. Loyal players can only play Success.</li>
         <li>One Sabotage fails the quest. On quest 4 with 7 or more players, it takes two. Then the crown passes to the next player for the next quest.</li>
       </ol>
       <div class="f-box f-box--flat f-card"><h3 class="f-card__title">An example</h3><p class="f-text">Ana, Ben, Cal, Dev and Eli are playing. Quest 1 needs 2 players. Ana wears the crown and picks Ben and Cal. Ana, Ben and Dev approve, so the party goes. One Sabotage turns up, so the quest fails. Now the table knows Ben or Cal is Evil, and Ben wears the crown for quest 2.</p></div></section>
     <section class="rules-sec"><h2 class="f-h2">How it ends</h2>
-      <p class="f-text">Three successful quests win for the Loyal side, unless the Hunter can find the Watcher. The Hunter gets one guess, and naming the Watcher wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p></section>
+      <p class="f-text">Three successful quests win for the Loyal side, unless the Hunter can find the Watcher. The Hunter gets one guess, and naming the Watcher wins it for Evil. Three failed quests, or losing all eight days to rejected parties, win for Evil.</p></section>
     <section class="rules-sec"><h2 class="f-h2">Table sizes</h2>
       <div class="f-table-wrap"><table class="f-table sizes"><thead><tr><th class="f-num">Players</th><th class="f-num">Loyal / Evil</th><th>Party sizes</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="f-muted">* Quest 4 needs two Sabotage cards to fail.</p></section>
@@ -598,7 +598,7 @@ function track(v) {
   const pips = Array.from({ length: g.maxRejects }, (_, i) => `<i class="${i < g.rejects ? 'on' : ''} ${i === g.maxRejects - 1 ? 'last' : ''}"></i>`).join('');
   return `<section class="track" aria-label="Quests"><div class="seals">${seals}</div>
     <div class="seals-legend"><span><b data-roll="ok">${g.results.filter((r) => r === 'success').length}</b> succeeded, <b data-roll="bad">${g.results.filter((r) => r === 'fail').length}</b> failed</span>
-    <span class="rejects" title="Rejected parties this quest">Rejected ${pips}</span></div></section>`;
+    <span class="rejects" title="${g.days ? 'Every rejected party costs a day' : 'Rejected parties this quest'}">${g.days ? `Days left ${g.maxRejects - g.rejects}` : 'Rejected'} ${pips}</span></div></section>`;
 }
 
 function marksFor(v) {
@@ -688,14 +688,14 @@ function stage(v) {
     const leadP = v.players.find((p) => p.id === g.leader);
     const forLeader = host && g.leader !== me.id && (leadP?.phoneless || v.mode.play === 'physical');
     if (g.leader !== me.id && !forLeader) return `<section class="stage"><h1 class="phase-title">${esc(nameOf(v, g.leader))} is picking</h1>
-      ${say(`A party of ${size} for quest ${g.quest + 1}. Talk it over out loud.`)}${g.rejects === g.maxRejects - 1 ? hammer() : ''}${D}</section>`;
+      ${say(`A party of ${size} for quest ${g.quest + 1}. Talk it over out loud.`)}${g.rejects === g.maxRejects - 1 ? hammer(g) : ''}${D}</section>`;
     return `<section class="stage"><h1 class="phase-title">${forLeader ? `Enter ${esc(nameOf(v, g.leader))}’s party` : 'You wear the crown'}</h1>
       ${say(forLeader ? `Tap the ${size} players ${esc(nameOf(v, g.leader))} names for quest ${g.quest + 1}.` : `Tap ${size} players at the table for quest ${g.quest + 1}. You can pick yourself.`)}
-      ${g.rejects === g.maxRejects - 1 ? hammer() : ''}
+      ${g.rejects === g.maxRejects - 1 ? hammer(g) : ''}
       ${D}</section>`;
   }
   if (v.phase === 'vote') {
-    const head = `<h1 class="phase-title">Send this party?</h1>${say(`${names(v, g.team)} for quest ${g.quest + 1}, chosen by ${esc(nameOf(v, g.leader))}.`)}${g.rejects === g.maxRejects - 1 ? hammer() : ''}`;
+    const head = `<h1 class="phase-title">Send this party?</h1>${say(`${names(v, g.team)} for quest ${g.quest + 1}, chosen by ${esc(nameOf(v, g.leader))}.`)}${g.rejects === g.maxRejects - 1 ? hammer(g) : ''}`;
     if (v.mode.votes === 'physical') {
       if (!host) return `<section class="stage">${head}<p class="note">${ui('hand')} Vote with your cards at the table. On three, everyone turns theirs over.</p></section>`;
       return `<section class="stage">${head}<p class="note">${ui('hand')} <span>Tap everyone who showed <b>Approve</b> on the table above, then tap <b>Record</b>.</span></p>${D}</section>`;
@@ -736,12 +736,13 @@ function stage(v) {
   if (v.phase === 'over') return over(v);
   return '';
 }
-const hammer = () => `<p class="note is-out">${ui('warning')} Fifth party this quest. If it is rejected, the Turncoats win.</p>`;
+const lastChance = (g) => (g.days ? 'The last day.' : 'Fifth party this quest.');
+const hammer = (g) => `<p class="note is-out">${ui('warning')} ${lastChance(g)} If this party is rejected, the Turncoats win.</p>`;
 
 function over(v) {
   const g = v.game; const me = v.me;
   const side = g.winner;
-  const why = { rejects: 'Five parties in a row were rejected.', quests: side === 'good' ? 'Three quests succeeded.' : 'Three quests were sabotaged.',
+  const why = { rejects: g.days ? 'The Company ran out of days.' : 'Five parties in a row were rejected.', quests: side === 'good' ? 'Three quests succeeded.' : 'Three quests were sabotaged.',
     assassin: `The Hunter named ${esc(nameOf(v, g.target))}, the Watcher.`, survived: `The Hunter named ${esc(nameOf(v, g.target))}, who was not the Watcher.`, unstruck: 'The Hunter made no strike.' }[g.reason];
   const won = me?.role ? (me.role.side === side ? '<p><b>You won.</b></p>' : '<p><b>You lost.</b></p>') : '';
   const roles = g.roles ? v.players.filter((p) => g.roles[p.id]).map((p) => { const r = g.roles[p.id]; return `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>`; }).join('') : '';
@@ -846,7 +847,7 @@ function phaseScript(v) {
   const lead = nameOf(v, g.leader); const size = g.sizes[g.quest];
   switch (v.phase) {
     case 'reveal': return openingScript(g.roleSet, !!g.lantern);
-    case 'propose': return [`${lead} wears the crown.`, `${lead}, choose ${size} players for quest ${g.quest + 1}.${g.needs[g.quest] === 2 ? ' This quest needs two sabotage cards to fail.' : ''}`, ...(g.rejects === g.maxRejects - 1 ? ['This is the fifth party. If it is rejected, the Turncoats win.'] : [])];
+    case 'propose': return [`${lead} wears the crown.`, `${lead}, choose ${size} players for quest ${g.quest + 1}.${g.needs[g.quest] === 2 ? ' This quest needs two sabotage cards to fail.' : ''}`, ...(g.rejects === g.maxRejects - 1 ? [g.days ? 'This is the last day. If this party is rejected, the Turncoats win.' : 'This is the fifth party. If it is rejected, the Turncoats win.'] : [])];
     case 'vote': return ['Everyone, choose approve or reject.', v.mode.votes === 'physical' ? 'On three, turn your vote card over. One, two, three.' : 'Vote on your phones. The votes appear together.'];
     case 'quest': return [`${names(v, g.team)}, you ride out.`, v.mode.cards === 'physical' ? 'Each of you, play one card face down and hand back the other. Leader, shuffle them and turn them over one at a time.' : 'Play your card on your phone.'];
     case 'lantern': return [`${nameOf(v, g.lantern.holder)}, raise the Lantern.`, 'Choose one player who has not held it.', v.game.appRoles ? 'Their side appears on your phone only.' : 'They pass you their loyalty card face down. Look, and hand it back.', 'The Lantern now passes to them.'];

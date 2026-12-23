@@ -50,7 +50,7 @@ function guide() {
   <table><tr><th>Role</th><th>Card</th><th>Side</th><th>Sees</th></tr>${roles}</table>
   <h2>Party sizes and cards by table size</h2>
   <table><tr><th>Players</th><th>Loyal cards</th><th>Evil cards</th><th>Votes</th><th>Party sizes, quests 1 to 5</th></tr>${rows}</table>
-  <p class="note">* Quest 4 at 7 or more players needs two Sabotage cards to fail. Five rejected parties in a row on one quest and the Turncoats win.</p>
+  <p class="note">* Quest 4 at 7 or more players needs two Sabotage cards to fail. Every rejected party costs a day. Lose all eight days and the Turncoats win.</p>
   <p class="note">${RECOMMENDED_NOTE} The app’s lobby lists the exact cards for any mix.</p>
   <h2>Setup</h2><p>With Mixed or One phone, set up the parts you set to Physical.</p><ol>
   <li>If the role cards are physical, pull them for your table (see the table above). Shuffle them face down and deal one to each player. Look at your own card in secret.</li>

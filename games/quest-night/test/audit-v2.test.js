@@ -181,7 +181,7 @@ test('good-never-sabotages: a Loyal phone that sends Sabotage counts as Success,
 });
 
 test('five-rejections: the fifth rejection in a row ends the game for Evil; a tie is a rejection', () => {
-  const t = started(6);
+  const t = started(6); t.room.rulesVersion = 2; // rooms made before the eight-days rule
   for (let i = 0; i < 5; i++) { propose(t); voteAll(t, (id) => t.ids.indexOf(id) < 3); } // 3-3 every time
   assert.equal(t.room.phase, 'over');
   assert.equal(t.room.game.winner, 'evil'); assert.equal(t.room.game.reason, 'rejects');
