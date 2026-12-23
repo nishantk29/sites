@@ -238,3 +238,9 @@ html[data-shell="host"] .night-progress{position:static!important;width:min(var(
   html[data-shell="host"] .console{padding-top:var(--f-s2)}}
 .setup .local-note{background:none;padding:0;color:var(--f-muted);font-size:var(--f-fs-sm)}
 @media (max-width:26rem){.setup .rm-player .rm-tag{font-size:.8125rem}.setup .rm-player .f-btn{padding:0 var(--f-s2)}}
+/* the player's phone leads with what to do now, across both columns */
+.seat-view > .now{grid-column:1 / -1;margin:0;padding:var(--f-s3) 0 0}
+.now-head{margin:0;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em}
+.now-line{margin:var(--f-s2) 0 0;color:var(--f-muted);font-size:var(--f-fs-md);line-height:1.45}
+/* a narrow phone keeps the join link on one line */
+@media (max-width:26rem){.setup .rm-code .rm-link{font-size:.75rem}}

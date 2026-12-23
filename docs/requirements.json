@@ -1506,7 +1506,25 @@
     },
     {
       "id": "R-169",
+      "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
+      "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-170",
       "rule": "A site explaining how the whole US medical system works, for insiders and outsiders, including how to become a doctor, dentist or nurse, the areas of study and the terms; not live until approved.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-171",
+      "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "sites/health-care/test/pages.test.mjs",

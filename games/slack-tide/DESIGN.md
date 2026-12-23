@@ -1,0 +1,20 @@
+# Slack Tide design
+
+Uses the Game Night family kit (`packages/game-kit`) and the games' table look (`public/table.css`): a deep petrol band for
+the top, the foot and the front picture, a pale water ground by day and a deep one by night, no boxes, one filled button.
+Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit`.
+
+| Variable | Value |
+| --- | --- |
+| `--f-accent` | `#1FA6B8` |
+| `--f-on-accent` | `#111113` |
+| `--f-display-font` | Geist |
+| `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
+
+## Pieces
+Five full-colour square tiles, each with one creature in a second colour and a shape that reads without colour. Each lands
+its own way (kelp sways, mussel closes, starfish turns, urchin bristles, crab sidesteps), once, under 500ms, and not at all
+under reduced motion. No ambient background.
+
+## TV
+No footer. Type is sized from the screen height so it reads from a sofa and nothing scrolls. Nothing is typed on the TV.

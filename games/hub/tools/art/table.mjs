@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { chromium } = createRequire(path.join(process.env.PW_DIR || here, 'x.js'))('playwright');
 // game folder: [scene in objects.js, the piece's colour]
-const TABLES = { hearts: ['heartsTable', '#d3202f'], spades: ['spadesTable', '#3346c9'], cribbage: ['cribbageTable', '#c9973f'], 'eights-wild': ['eightswildTable', '#3f36a8'],
+const TABLES = { 'slack-tide': ['slacktideTable', '#1fa6b8'], hearts: ['heartsTable', '#d3202f'], spades: ['spadesTable', '#3346c9'], cribbage: ['cribbageTable', '#c9973f'], 'eights-wild': ['eightswildTable', '#3f36a8'],
   'property-deal': ['propertydeal', '#ff6b4a'],
   'imposter-night': ['imposter', '#d81e78'],
   'clue-board': ['clue', '#4f6d8f'],
