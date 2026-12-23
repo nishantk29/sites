@@ -1317,6 +1317,15 @@
     },
     {
       "id": "R-148",
+      "rule": "Power's 3D machines look smooth: round pipes and blades, crisp thin parts, clear shadows, sharp on a phone, with the slow-frame fallback kept; judged by eye on a phone and a laptop",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Judged by looking at close-ups before and after; smoothness of motion on a real phone is not measured"
+    },
+    {
+      "id": "R-149",
       "rule": "Battles: the words (title, telling, buttons, clock and date) sit on a solid panel of their own and never lie over the moving picture: under it on a phone like a caption bar, beside it on a laptop. The picture holds still at each step for as long as the words take to read (Read along).",
       "source": "owner ask 2026-12-23",
       "scope": "all",
