@@ -609,3 +609,8 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 #sort-near { background: transparent; justify-content: flex-start; padding-inline: 0; }
 main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: transparent; }
 
+
+/* Plain-word tabs and toggles keep a 44px-wide tap target even for a short word like Map. */
+.tab, .browse-views button { min-width: 44px; justify-content: center; }
+.browse-views button { justify-content: flex-start; }
+.tab { padding-inline: 0; }
