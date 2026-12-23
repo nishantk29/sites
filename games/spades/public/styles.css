@@ -128,13 +128,11 @@ body.f-std{--f-band:#16225E}
 @media (max-height:44rem){
   .sp-setup{gap:var(--f-s3)}
   .sp-setup > .f-text:not(.sp-note){display:none}
-  .sp-hand{--sp-cw:52px}
+  .sp-hand{--sp-cw:48px;margin-top:var(--f-s1)}
   .sp-table .ft-dock .sp-h2{font-size:17px}
-  /* the table already says whose bid it is, so the heading is read out but takes no room */
-  .sp-table .ft-grid:has(.ft-felt--bare) .sp-turn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
-  .sp-hand{--sp-cw:48px}
+  .sp-hand{--sp-cw:46px}
 }
 @media (prefers-reduced-motion:reduce){
   .sp-btn{transition:none}

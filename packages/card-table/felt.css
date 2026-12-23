@@ -4,6 +4,8 @@
 .screen.ft-screen{gap:var(--f-s3);padding:var(--f-s3) var(--f-s4) var(--f-s6);min-height:calc(100svh - var(--f-header-h));--ft-tw:52px}
 .ft-grid{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"score" "felt" "dock";gap:var(--f-s3)}
 .ft-score{grid-area:score;min-width:0}
+/* a game that shows the scores at each player's place has no score panel */
+.ft-grid--solo{grid-template-rows:1fr auto;grid-template-areas:"felt" "dock"}
 
 /* the table: full width, and each player's card lies where they sit */
 .ft-felt{grid-area:felt;--ft-ink:#F4F7FF;--ft-felt:color-mix(in srgb,var(--f-accent) 26%,var(--f-band));background:var(--ft-felt);color:var(--ft-ink);box-shadow:0 0 0 100vmax var(--ft-felt);clip-path:inset(0 -100vmax);display:grid;align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s3) 0;min-width:0}
@@ -21,6 +23,7 @@
 .ft-slot .ct-card{position:relative;width:var(--ft-tw);height:calc(var(--ft-tw) * 1.5)}
 .ft-slot__empty{width:100%;height:100%;border-radius:var(--f-r-inset);background:color-mix(in srgb,var(--ft-ink) 9%,transparent)}
 .ft-felt--bare .ft-slot{display:none}
+.ft-felt--bare .ft-places{row-gap:var(--f-s4)}
 /* a short screen: while bidding, the four players stand in one row */
 @media (max-height:44rem) and (orientation:portrait){
   .ft-felt--bare .ft-places{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"w n e s";column-gap:var(--f-s1)}
@@ -50,6 +53,7 @@
   .ft-grid{grid-template-columns:minmax(0,1fr) 18rem;grid-template-rows:1fr auto;grid-template-areas:"felt score" "dock score";column-gap:var(--f-s6)}
   /* the felt stays inside its column once the score sits beside it */
   .ft-felt{box-shadow:none;clip-path:none;border-radius:var(--f-r-sheet)}
+  .ft-grid--solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"felt" "dock"}
 }
 @media (min-width:100rem) and (min-height:56rem){
   .screen.ft-screen{--ft-tw:128px;max-width:104rem}
@@ -57,10 +61,22 @@
   .ft-who__name{font-size:22px}
   .ft-who__meta,.ft-note{font-size:20px}
   .ft-grid{grid-template-columns:minmax(0,1fr) 22rem}
+  .ft-grid--solo{grid-template-columns:minmax(0,1fr)}
+}
+/* a small phone held upright: smaller table cards and tighter rows, so it all stays on one screen */
+@media (max-height:44rem) and (orientation:portrait){
+  .screen.ft-screen{--ft-tw:40px;gap:var(--f-s2);padding:var(--f-s2) var(--f-s4)}
+  .ft-grid{gap:var(--f-s2)}
+  .ft-felt{padding:var(--f-s2) 0;gap:var(--f-s1)}
+  .ft-places{row-gap:var(--f-s1)}
+  .ft-dock{gap:var(--f-s1)}
+  .ft-who{padding:0 var(--f-s2)}
+  .ft-status h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 /* a phone on its side: the table on the left, your hand beside it */
 @media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
-  .screen.ft-screen{max-width:none;--ft-tw:44px;padding-block:var(--f-s2)}
+  .screen.ft-screen{max-width:none;--ft-tw:44px;padding-block:var(--f-s1)}
   .ft-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;grid-template-areas:"felt score" "felt dock";column-gap:var(--f-s4)}
   .ft-felt{box-shadow:none;clip-path:none;border-radius:var(--f-r-card);padding:var(--f-s2)}
+  .ft-grid--solo{grid-template-rows:1fr;grid-template-areas:"felt dock"}
 }
