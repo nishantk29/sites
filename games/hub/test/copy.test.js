@@ -11,10 +11,10 @@ test('copy lint: every hub card name, tag and about line has no AI wording', () 
   assert.ok(strings.length >= 8);
   assert.deepEqual(strings.flatMap((s) => lintCopy(s).map((i) => `${i} in "${s.slice(0, 50)}"`)), []);
 });
-test('Quest card describes the real game: traitors (plural) sabotage quests, three successes, then the Assassin may name Merlin', () => {
+test('Quest card describes the real game: traitors (plural) sabotage quests, three successes, then the Hunter may name the Watcher', () => {
   const about = field('quest', 'about'), tag = field('quest', 'tag');
   assert.doesNotMatch(about + tag, /\bthe saboteur\b/i, 'there is no single saboteur: any traitor on the party can sabotage');
   assert.match(about, /leader picks a party/); assert.match(about, /votes/); assert.match(about, /sabotage/);
-  assert.match(about, /Three clean quests/); assert.match(about, /Assassin/); assert.match(about, /Merlin/);
+  assert.match(about, /Three clean quests/); assert.match(about, /Hunter/); assert.match(about, /Watcher/);
 });
 test('copy lint catches a planted phrase (the gate is live)', () => { assert.ok(lintCopy('Embark on a seamless night').length >= 2); });

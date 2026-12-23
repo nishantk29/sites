@@ -30,7 +30,7 @@ const appRoles = (room) => room.mode.roles === 'app';
 
 function finish(room, winner, reason, now) {
   room.game.winner = winner; room.game.reason = reason; room.phase = 'over';
-  log(room, 'game', winner === 'good' ? 'The Loyal Servants of Arthur win.' : 'The Minions of Mordred win.', null, now);
+  log(room, 'game', winner === 'good' ? 'The Company wins.' : 'The Turncoats win.', null, now);
 }
 
 function startGame(room, rng, now, restart = false) {
@@ -191,7 +191,7 @@ function gameReduce(room, actor, msg, rng, now) {
       if (room.mode.cards !== 'app') return err('Quest cards are played at the table in this game.');
       if (!me || !g.team.includes(me.id)) return err('Only the party plays quest cards.');
       if (me.id in g.cards) return err('You have already played your card.');
-      // A Loyal Servant's Sabotage silently counts as Success: no error, so their phone moves on exactly like everyone's.
+      // A Companion's Sabotage silently counts as Success: no error, so their phone moves on exactly like everyone's.
       const sabotage = !!msg.sabotage && !(g.roles && sideOf(g.roles[me.id]) === 'good');
       g.cards[me.id] = sabotage;
       if (Object.keys(g.cards).length >= g.team.length) resolveQuest(room, Object.values(g.cards).filter(Boolean).length, now);
@@ -222,21 +222,21 @@ function gameReduce(room, actor, msg, rng, now) {
     case 'strike': {
       if (room.phase !== 'assassin') return err('There’s no strike to make now.');
       if (!g.roles) return err('With real role cards, the host enters the strike.');
-      if (!me || g.roles[me.id] !== 'assassin') return err('Only the Assassin strikes.');
+      if (!me || g.roles[me.id] !== 'assassin') return err('Only the Hunter strikes.');
       const t = byId(room, msg.id);
-      // Any other player may be named: a refusal would tell the Assassin a side (Oberon is Evil but unknown to them).
+      // Any other player may be named: a refusal would tell the Hunter a side (the Stray is Evil but unknown to them).
       if (!t || !seat(room).includes(t.id) || t.id === me.id) return err('Choose another player.');
       g.target = t.id;
-      log(room, 'game', `The Assassin struck ${t.name}.`, null, now);
+      log(room, 'game', `The Hunter struck ${t.name}.`, null, now);
       if (g.roles[t.id] === 'merlin') finish(room, 'evil', 'assassin', now); else finish(room, 'good', 'survived', now);
       return ok();
     }
-    case 'strikeResult': { // physical roles: the host enters who was named and whether they were Merlin
+    case 'strikeResult': { // physical roles: the host enters who was named and whether they were the Watcher
       if (!isHost || room.phase !== 'assassin') return err('There’s no strike to enter now.');
-      if (g.roles) return err('The Assassin strikes on their own phone.');
-      if (!seat(room).includes(msg.id)) return err('Choose who the Assassin named.');
+      if (g.roles) return err('The Hunter strikes on their own phone.');
+      if (!seat(room).includes(msg.id)) return err('Choose who the Hunter named.');
       g.target = msg.id;
-      log(room, 'game', `The Assassin named ${nm(room, msg.id)}, who ${msg.hit ? 'was' : 'was not'} Merlin.`, null, now);
+      log(room, 'game', `The Hunter named ${nm(room, msg.id)}, who ${msg.hit ? 'was' : 'was not'} the Watcher.`, null, now);
       if (msg.hit) finish(room, 'evil', 'assassin', now); else finish(room, 'good', 'survived', now);
       return ok();
     }
@@ -255,17 +255,17 @@ function gameReduce(room, actor, msg, rng, now) {
         if (Object.keys(g.cards).length >= g.team.length) resolveQuest(room, Object.values(g.cards).filter(Boolean).length, now); return ok();
       }
       if (room.phase === 'propose') { log(room, 'host', `The host passed the crown on from ${nm(room, leaderId(room))}.`, null, now); g.team = []; nextLeader(room); return ok(); }
-      if (room.phase === 'assassin' && rulesVersion(room) >= 2) { // an absent Assassin: a random strike at someone else, in the open
-        if (!g.roles) { // physical roles: the app cannot know Merlin, so the Assassin simply does not strike and the Servants survive
+      if (room.phase === 'assassin' && rulesVersion(room) >= 2) { // an absent Hunter: a random strike at someone else, in the open
+        if (!g.roles) { // physical roles: the app cannot know the Watcher, so the Hunter simply does not strike and the Company survives
           g.target = null;
-          log(room, 'host', 'The host skipped the Assassin: no strike was made.', null, now);
+          log(room, 'host', 'The host skipped the Hunter: no strike was made.', null, now);
           finish(room, 'good', 'unstruck', now);
           return ok();
         }
         const pool = seat(room).filter((id) => g.roles[id] !== 'assassin');
         const t = byId(room, pool[Math.floor(rng() * pool.length)]);
         g.target = t.id;
-        log(room, 'host', `The host skipped the Assassin: the strike falls on ${t.name} at random.`, null, now);
+        log(room, 'host', `The host skipped the Hunter: the strike falls on ${t.name} at random.`, null, now);
         if (g.roles[t.id] === 'merlin') finish(room, 'evil', 'assassin', now); else finish(room, 'good', 'survived', now);
         return ok();
       }
@@ -329,7 +329,7 @@ function publicGame(room) {
 function endReveal(room, view, viewerId = null) {
   const g = room.game;
   // Before the strike only Evil players may see the Evil team, and only as far as their own card knows it:
-  // nobody learns who Oberon is, and Oberon learns no one. Good players and the table screen see nothing.
+  // nobody learns who the Stray is, and the Stray learns no one. Good players and the table screen see nothing.
   if (g && room.phase === 'assassin' && g.roles && viewerId && g.roles[viewerId] && sideOf(g.roles[viewerId]) === 'evil' && g.roles[viewerId] !== 'oberon') {
     const known = new Set([viewerId, ...knowledgeFor(viewerId, g.roles, g.order).map((k) => k.id)]);
     view.game.evil = seat(room).filter((id) => known.has(id));
@@ -361,12 +361,12 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
 export function gameOverEvent(room, playerId = null) {
   const g = room.game;
   if (!g || room.phase !== 'over') return null;
-  const nm = (id) => room.players.find((p) => p.id === id)?.name || 'Merlin';
+  const nm = (id) => room.players.find((p) => p.id === id)?.name || 'The Watcher';
   const text = { rejects: 'Five parties in a row were rejected', quests: g.winner === 'good' ? 'Three quests succeeded' : 'Three quests were sabotaged',
-    assassin: `The Assassin named ${nm(g.target)}, Merlin`, survived: `The Assassin named ${nm(g.target)}, who was not Merlin`, unstruck: 'The Assassin made no strike' }[g.reason] || '';
+    assassin: `The Hunter named ${nm(g.target)}, the Watcher`, survived: `The Hunter named ${nm(g.target)}, who was not the Watcher`, unstruck: 'The Hunter made no strike' }[g.reason] || '';
   const me = playerId && g.roles ? byId(room, playerId) : null;
   const mine = me && !me.watch && g.roles[me.id] ? sideOf(g.roles[me.id]) : null;
-  return { type: 'gameover', winner: g.winner, winnerName: g.winner === 'good' ? 'The Loyal Servants of Arthur' : 'The Minions of Mordred', reason: g.reason, text, won: mine ? mine === g.winner : null };
+  return { type: 'gameover', winner: g.winner, winnerName: g.winner === 'good' ? 'The Company' : 'The Turncoats', reason: g.reason, text, won: mine ? mine === g.winner : null };
 }
 
 // The shared table screen (TV or laptop): public information only, always.

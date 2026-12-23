@@ -1,0 +1,104 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { clean } from '../import/clean.mjs';
+import { group } from '../import/group.mjs';
+import { items, query } from '../import/adapters/internet-archive.mjs';
+import { BRANDS } from '../import/brands.mjs';
+import { elsewhere, bestPlace } from '../src/lib/elsewhere.js';
+
+const read = (title) => {
+  const c = clean({ title });
+  return c && [c.brand, c.model, c.type, c.kind];
+};
+
+// Titles seen in the Internet Archive's Manual Library on 2026-12-22.
+test('real titles give brand, model, device type and kind', () => {
+  const cases = {
+    'Roland Drums TR-808 user manual': ['Roland', 'TR-808', 'Audio and DJ', 'user-manual'],
+    'Roland: Roland TR 808 Service Manual': ['Roland', 'TR 808', 'Audio and DJ', 'service-manual'],
+    'Cisco Systems Switch SFS 3012 User Guide': ['Cisco', 'SFS 3012', 'Computers and printers', 'user-manual'],
+    'Radio Shack PDAs & Smartphones 96K User Guide': ['RadioShack', '96K', 'Phones and tablets', 'user-manual'],
+    'Lenoxx Electronics Clock Radio CR-776 User Guide': ['Lenoxx', 'CR-776', 'Audio and DJ', 'user-manual'],
+    'Yamaha Corporation Yamaha XMAX 400 User Manual': ['Yamaha', 'XMAX 400', 'Everything else', 'user-manual'],
+    'Sony Radio Cassette Corder CFS W 404 User Manual': null,
+    'Samsung DV330AEW Tech Sheet': ['Samsung', 'DV330AEW', 'Everything else', 'service-manual'],
+    'LG WD-S8010(0~9)/N8010(0~9)/T8010(0~9)washing machine Manual': ['LG', 'WD-S8010', 'Kitchen and laundry', 'user-manual'],
+    'LG washing machineWD-A1226ED Manual': ['LG', 'WD-A1226ED', 'Kitchen and laundry', 'user-manual'],
+    'LG Electronics LG Washing Machine WD(M)-10220(5)FD user manual': ['LG', 'WD-10220FD', 'Kitchen and laundry', 'user-manual'],
+    'LG Electronics WM2688H*MA user manual': ['LG', 'WM2688H', 'Everything else', 'user-manual'],
+    'LG Electronics Washer 3828ER3052K User Guide': null,
+    'HONDA HS521 OWNER\'S MANUAL': null,
+    'Husqvarna Viking Optima 600 Series - Spare parts list': null,
+    'Shure SM58 Microphone User Guide': ['Shure', 'SM58', 'Audio and DJ', 'user-manual'],
+  };
+  for (const [title, want] of Object.entries(cases)) assert.deepEqual(read(title), want, title);
+});
+
+test('a manual that names several models is listed under each', () => {
+  const { products } = group([{ source: 'internet-archive', title: 'LG washing machine XQB50-W3MT XQB60-W3TT XQB70-W3TT Manual', url: 'https://a/1' }]);
+  assert.deepEqual(products.map((p) => p.model), ['XQB50-W3MT', 'XQB60-W3TT', 'XQB70-W3TT']);
+});
+
+test('junk and titles we cannot place are dropped', () => {
+  for (const title of ['How To Get The Women You Desire In To Bed', 'How to use', "1950 Chevrolet Cars Owner's Manual (English)", 'kohler_108799-2-A', 'Anche le formiche nel loro piccolo si incazzano'])
+    assert.equal(clean({ title }), null, title);
+});
+
+test('one entry per product, its manuals together, without copies', () => {
+  const doc = (title, url) => ({ source: 'internet-archive', title, url });
+  const { products, dropped } = group([
+    doc('Roland TR-808 Service Notes', 'https://a/1'),
+    doc("Roland TR-808 Owner's Manual", 'https://a/2'),
+    doc('Roland Drums TR-808 User Guide', 'https://a/3'),
+    doc('How to use', 'https://a/4'),
+  ]);
+  assert.equal(dropped, 1);
+  assert.equal(products.length, 1);
+  assert.equal(products[0].type, 'Audio and DJ');
+  assert.deepEqual(products[0].docs.map((d) => d.url), ['https://a/2', 'https://a/1']);
+});
+
+test('the Internet Archive adapter pages through the results and stops at the limit', async () => {
+  const doc = (i) => ({ identifier: i === 0 ? 'a b' : `d${i}`, title: `Sony X${i} manual` });
+  const asked = [];
+  const fetchFn = async (url) => {
+    asked.push(new URL(url));
+    const start = (asked.length - 1) * 1000;
+    return { ok: true, json: async () => ({ response: { docs: Array.from({ length: 1000 }, (_, i) => doc(start + i)) } }) };
+  };
+  const out = [];
+  for await (const item of items(BRANDS[2], { limit: 1001, fetchFn })) out.push(item);
+  assert.equal(out.length, 1001);
+  assert.equal(out[0].embed, 'https://archive.org/embed/a%20b');
+  assert.deepEqual(asked.map((u) => u.searchParams.get('page')), ['1', '2']);
+  assert.match(query(BRANDS[2]), /-subject:manualzilla/);
+});
+
+test('links to other archives are always there, and carry the search where they can', () => {
+  assert.ok(elsewhere().length >= 6);
+  assert.ok(elsewhere().every((s) => !s.carriesSearch));
+  assert.equal(elsewhere().at(-1).url, 'https://fmhy.net/');
+  assert.ok(!elsewhere('sony wh-1000xm5').some((s) => s.url.includes('fmhy')), 'not offered for a search');
+  const ia = elsewhere('sony wh-1000xm5 & co')[0];
+  assert.equal(ia.url, 'https://archive.org/search?query=sony%20wh-1000xm5%20%26%20co');
+});
+
+test('a field we do not index is sent to the best place for it', () => {
+  assert.equal(bestPlace('2019 chevrolet cobalt').url, 'https://www.chevrolet.com/support/vehicle/manuals-guides');
+  assert.equal(bestPlace('lego 42100').name, 'LEGO building instructions');
+  assert.equal(bestPlace('ikea kallax').url, 'https://www.manualslib.com/brand/ikea/');
+  assert.equal(bestPlace('IKEA Billy bookcase').url, 'https://www.manualslib.com/products/Ikea-Billy-8705628.html');
+  assert.equal(bestPlace('sony wh-1000xm5'), null);
+});
+
+test('toSql shares a day between brands and skips rows already there', async () => {
+  const { toSql } = await import('../import/sync.mjs');
+  const doc = (n) => ({ kind: 'Manual', source: 'internet-archive', title: n, url: `https://archive.org/details/${n}` });
+  const product = (brand, model, key) => ({ key, brand, model, type: 'Everything else', docs: [doc(`${key}x`)] });
+  const products = [product('A', 'm1', 'a1'), product('A', 'm2', 'a2'), product('A', 'm3', 'a3'), product('B', 'n1', 'b1'), product('B', 'n2', 'b2')];
+  const lines = toSql(products, new Set(), { perRun: 4 });
+  assert.equal(lines.length, 4);
+  assert.equal(lines.filter((l) => l.includes("'B'")).length, 2);
+  const have = new Set(['a1|Manual|internet-archive']);
+  assert.equal(toSql(products, have, { perRun: 10 }).length, 4);
+});

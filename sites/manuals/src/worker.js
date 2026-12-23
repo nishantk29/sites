@@ -7,6 +7,8 @@ import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
+import { libraryResults, readPage } from './library-pages.js';
+import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
 
@@ -129,11 +131,17 @@ export default {
       const named = matchBrands(brands, q);
       if (named.length === 1 && named[0].exact) return redirect(`/b/${named[0].slug}`);
       const hits = search(prepared, q);
+      // No catalog model: the imported library (once its database is bound), or the right place for a car and the like.
+      if (q && !hits.length && (env.DB || bestPlace(q))) return secure(await libraryResults(q, { db: env.DB, theme }));
       const found = hits.length || named.length;
       const elsewhere = found ? [] : await findElsewhere(q);
       const list = narrow(hits, url.searchParams);
       const filtered = list.chosen.type || list.chosen.brand;
       return html(pages.results({ q, ...list, brands: filtered ? [] : named, suggestions: found ? [] : suggest(prepared, q), elsewhere }));
+    }
+    if (a === 'read' && b && parts.length === 2) {
+      const res = await readPage(b, { db: env.DB, theme });
+      return res ? secure(res) : html(pages.notFound(), 404);
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));

@@ -13,15 +13,15 @@ function cites(file, ...names) {
   test(`covered by ${file}`, () => { for (const n of names) assert.ok(has(file, n), `${file} has no test named "${n}"`); });
 }
 
-describe('house rule: Merlin sees Evil but not Mordred', () => {
+describe('house rule: the Watcher sees Evil but not the Shade', () => {
   cites('rules.test.js', "exactly what each Avalon role knows", "who sees whom");
   cites('audit-v2.test.js', 'knowledge-order:');
 });
-describe('house rule: Percival sees Merlin and Morgana in random order', () => {
+describe('house rule: the Guard sees the Watcher and the Mimic in random order', () => {
   cites('audit-v2.test.js', 'percival-order: the two candidates come in a per-game random order', 'old-game-order:');
-  cites('roles-sheet.test.js', 'Percival and Morgana say Percival sees two candidates');
+  cites('roles-sheet.test.js', 'The Guard and the Mimic say the Guard sees two candidates');
 });
-describe('house rule: Evil see each other but not Oberon, and Oberon is alone', () => {
+describe('house rule: Evil see each other but not the Stray, and the Stray is alone', () => {
   cites('rules.test.js', 'exactly what each Avalon role knows');
   cites('audit-v2.test.js', 'assassin-phase-oberon:', 'strike-no-oracle:');
 });
@@ -38,8 +38,8 @@ describe('house rule: the fifth rejection in a row is an Evil win', () => {
   cites('room.test.js', 'five rejects hand Evil the game');
   cites('audit-v2.test.js', 'five-rejections:');
 });
-describe('house rule: the Assassin strikes after three successes, only when an Assassin exists', () => {
-  cites('room.test.js', 'assassin: naming Merlin wins for Evil', 'without Merlin, three successes end the game');
+describe('house rule: the Hunter strikes after three successes, only when a Hunter exists', () => {
+  cites('room.test.js', 'assassin: naming the Watcher wins for Evil', 'without the Watcher, three successes end the game');
   cites('audit-v2.test.js', 'no-assassin:', 'assassin-skip:');
 });
 describe('house rule: Lantern', () => {

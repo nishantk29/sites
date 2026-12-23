@@ -253,7 +253,7 @@ function rulesPage() {
     <h1 class="f-h1">How to play</h1>
     <p class="f-lede"><b>Win three quests if you are Loyal. Make three quests fail if you are Evil.</b></p>
     <p class="f-text">Play with 5 to 10 people in the same room. One person taps <b>Host</b> and gets a 6-letter code. Everyone else types the code on their own phone and taps <b>Join</b>. The Host can play too, or sit out and run the game.</p>
-    <p class="f-text">Everyone gets a secret card. Most players are <b class="t-good">Loyal Servants of Arthur</b>. A few are <b class="t-evil">Minions of Mordred</b>, and they know each other. Merlin is Loyal and can see the Evil players, but must stay hidden.</p>
+    <p class="f-text">Everyone gets a secret card. Most players are <b class="t-good">Companions</b>. A few are <b class="t-evil">Turncoats</b>, and they know each other. The Watcher is Loyal and can see the Evil players, but must stay hidden.</p>
     <section class="rules-sec"><h2 class="f-h2">A round</h2>
       <ol class="f-rules">
         <li>Tap <b>See my role</b>, then hold your card to read it. Keep your screen hidden. Tap <b>I’m ready</b> when you’re done.</li>
@@ -265,15 +265,15 @@ function rulesPage() {
       </ol>
       <div class="f-box f-box--flat f-card"><h3 class="f-card__title">An example</h3><p class="f-text">Ana, Ben, Cal, Dev and Eli are playing. Quest 1 needs 2 players. Ana wears the crown and picks Ben and Cal. Ana, Ben and Dev approve, so the party goes. One Sabotage turns up, so the quest fails. Now the table knows Ben or Cal is Evil, and Ben wears the crown for quest 2.</p></div></section>
     <section class="rules-sec"><h2 class="f-h2">How it ends</h2>
-      <p class="f-text">Three successful quests win for the Loyal side, unless the Assassin can find Merlin. The Assassin gets one guess, and naming Merlin wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p></section>
+      <p class="f-text">Three successful quests win for the Loyal side, unless the Hunter can find the Watcher. The Hunter gets one guess, and naming the Watcher wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p></section>
     <section class="rules-sec"><h2 class="f-h2">Table sizes</h2>
       <div class="f-table-wrap"><table class="f-table sizes"><thead><tr><th class="f-num">Players</th><th class="f-num">Loyal / Evil</th><th>Party sizes</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="f-muted">* Quest 4 needs two Sabotage cards to fail.</p></section>
     <section class="rules-sec"><h2 class="f-h2">Roles</h2>
       <ul class="f-list roles-list">
-      ${role('servant', 'No special knowledge')}${role('merlin', 'Sees Evil (not Mordred)')}${role('percival', 'Sees Merlin and Morgana, not which is which')}
-      ${role('minion', 'Knows Evil')}${role('assassin', 'Last strike at Merlin')}${role('morgana', 'Looks like Merlin to Percival')}
-      ${role('mordred', 'Hidden from Merlin')}${role('oberon', 'Evil, but alone and unknown')}</ul></section>
+      ${role('servant', 'No special knowledge')}${role('merlin', 'Sees Evil (not the Shade)')}${role('percival', 'Sees the Watcher and the Mimic, not which is which')}
+      ${role('minion', 'Knows Evil')}${role('assassin', 'Last strike at the Watcher')}${role('morgana', 'Looks like the Watcher to the Guard')}
+      ${role('mordred', 'Hidden from the Watcher')}${role('oberon', 'Evil, but alone and unknown')}</ul></section>
     <section class="rules-sec"><h2 class="f-h2">Real cards and house rules</h2>
       <p class="f-text"><b>Real cards.</b> When the Host sets up, they can pick <b>One phone</b> or <b>Mixed</b>. The Host’s phone keeps the board, and the Host enters the votes and quest cards the table turns over.</p>
       <p class="f-text"><b>The Lantern</b> is an optional house rule. After quests 2, 3 and 4, whoever holds it secretly learns one player’s side, then hands the Lantern to that player. Nobody who has held the Lantern can be checked.</p>
@@ -346,7 +346,7 @@ function lobbyPlain(v) {
   const list = roleList(Math.max(5, Math.min(10, n)), v.settings);
   const special = (list.roles || []).filter((id) => id !== 'servant' && id !== 'minion').map((id) => ROLES[id].name);
   const modeName = (MODES.find(([k]) => k === v.mode.play) || MODES[0])[1];
-  const rolesText = special.length ? special.join(', ') : 'None, only Loyal Servants and Minions';
+  const rolesText = special.length ? special.join(', ') : 'None, only Companions and Turncoats';
   return `<div class="rm rm-step"><div class="rm-slot" data-slot="players"></div></div>
     <section class="stage"><h1 class="phase-title">Waiting for the Host</h1>
       <p class="say">The Host is setting up the game. Your card comes when it starts.</p>
@@ -568,11 +568,11 @@ function steppersHtml(n, settings, host) {
 
 function balanceTips(n, s) {
   const tips = [];
-  if (!s.merlin) tips.push('Without Merlin, the Loyal Servants have no information, and Evil usually does well.');
-  if (s.percival && !s.morgana) tips.push('Percival without Morgana finds Merlin for sure, which helps the Loyal Servants a lot.');
-  if (s.morgana && !s.percival) tips.push('Morgana only matters if Percival is in play.');
-  if (n <= 6 && (s.mordred || s.oberon)) tips.push('Mordred and Oberon are strong at small tables.');
-  if (n >= 7 && s.merlin && !s.percival) tips.push('At 7 or more players, the classic setup adds Percival and Morgana.');
+  if (!s.merlin) tips.push('Without the Watcher, the Companions have no information, and Evil usually does well.');
+  if (s.percival && !s.morgana) tips.push('The Guard without the Mimic finds the Watcher for sure, which helps the Companions a lot.');
+  if (s.morgana && !s.percival) tips.push('The Mimic only matters if the Guard is in play.');
+  if (n <= 6 && (s.mordred || s.oberon)) tips.push('The Shade and the Stray are strong at small tables.');
+  if (n >= 7 && s.merlin && !s.percival) tips.push('At 7 or more players, the classic setup adds the Guard and the Mimic.');
   return tips.length ? `<ul class="tips">${tips.map((t) => `<li>${ui('info')} ${esc(t)}</li>`).join('')}</ul>` : '';
 }
 
@@ -604,13 +604,13 @@ function track(v) {
 function marksFor(v) {
   const g = v.game; const m = {};
   // what you know about others is private: it shows on the table only while your card is revealed
-  if (S.ui.showCard) for (const k of v.me?.sees || []) m[k.id] = k.tag === 'evil' ? ['is-evil', art('evil'), 'Known Evil'] : ['is-merlin', glyph('merlin'), 'Merlin or Morgana'];
+  if (S.ui.showCard) for (const k of v.me?.sees || []) m[k.id] = k.tag === 'evil' ? ['is-evil', art('evil'), 'Known Evil'] : ['is-merlin', glyph('merlin'), 'The Watcher or the Mimic'];
   if (S.ui.showCard) for (const k of v.me?.lanternSeen || []) m[k.id] = k.side === 'evil' ? ['is-evil', art('evil'), 'Lantern: Evil'] : ['is-good', art('good'), 'Lantern: Loyal'];
   if (v.moderator) for (const [id, r] of Object.entries(v.moderator.roles)) m[id] = [r.side === 'evil' ? 'is-evil' : 'is-good', glyph(r.icon), r.name];
   if (v.phase === 'vote') for (const id of g.voted) m[id] = ['is-done', ui('check'), 'Has voted'];
   if (v.phase === 'quest') for (const id of g.played) m[id] = ['is-done', ui('check'), 'Has played'];
   if (v.phase === 'reveal') for (const id of g.ready) m[id] = ['is-done', ui('check'), 'Ready'];
-  if (v.phase === 'assassin' && g.evil) { for (const id of g.evil) m[id] = ['is-evil', art('evil'), 'Evil']; m[g.assassin] = ['is-evil', glyph('assassin'), 'Assassin']; }
+  if (v.phase === 'assassin' && g.evil) { for (const id of g.evil) m[id] = ['is-evil', art('evil'), 'Evil']; m[g.assassin] = ['is-evil', glyph('assassin'), 'The Hunter']; }
   if (v.phase === 'over' && g.roles) for (const [id, r] of Object.entries(g.roles)) m[id] = [r.side === 'evil' ? 'is-evil' : 'is-good', glyph(r.icon), r.name];
   return m;
 }
@@ -659,7 +659,7 @@ function roundTable(v) {
   else if (v.phase === 'reveal') felt = g.appRoles ? `${g.ready.length} of ${n} have read their card` : 'Look at your card';
   else if (v.phase === 'lantern') felt = `<b>${esc(nameOf(v, g.lantern.holder))}</b> raises the Lantern`;
   else if (v.phase === 'assassin') felt = 'Evil is revealed.';
-  else if (v.phase === 'over') felt = g.winner === 'good' ? 'Arthur’s side holds.' : 'Mordred’s side wins.';
+  else if (v.phase === 'over') felt = g.winner === 'good' ? 'The Company holds.' : 'The Turncoats win.';
   return `<section class="round" aria-label="The table"><div class="round-felt">${art('table')}<p>${felt}</p></div>${seatEls}</section>`;
 }
 
@@ -718,7 +718,7 @@ function stage(v) {
     if (me.played) return `<section class="stage"><h1 class="phase-title">Card played</h1>${say('Your card is face down and shuffled in. Waiting for the rest of the party.')}${D}</section>`;
     // Every player gets the same words and the same two buttons, so a glance at your phone shows nothing about your side.
     return `<section class="stage"><h1 class="phase-title">Play your card</h1>
-      ${say(`Choose in secret. Loyal Servants can only play Success.${g.needs[g.quest] === 2 ? ' This quest needs two Sabotage cards to fail.' : ''}`)}
+      ${say(`Choose in secret. Companions can only play Success.${g.needs[g.quest] === 2 ? ' This quest needs two Sabotage cards to fail.' : ''}`)}
       <div class="choice-pair"><button class="choice success" data-a="play" data-v="0">${art('chalice')}Success</button>
       <button class="choice sabotage" data-a="play" data-v="1">${art('broken')}Sabotage</button></div>${D}</section>`;
   }
@@ -729,23 +729,23 @@ function stage(v) {
     return `<section class="stage"><h1 class="phase-title">The Lantern</h1>${say(`${esc(nameOf(v, L.holder))} will check one player’s side.`)}${D}</section>`;
   }
   if (v.phase === 'assassin') {
-    if (!g.appRoles) return `<section class="stage"><h1 class="phase-title">The Assassin takes aim</h1>${say('Evil, show your cards. The Assassin names one player.')}${host ? `<p class="note">Tap who the Assassin named, then say if they were Merlin.</p>${S.ui.strike ? `<div class="choice-pair"><button class="choice no" data-a="strikeHit" data-v="1" aria-pressed="${S.ui.hit === true}">It was Merlin</button><button class="choice yes" data-a="strikeHit" data-v="0" aria-pressed="${S.ui.hit === false}">Not Merlin</button></div>` : ''}${D}` : ''}</section>`;
-    if (g.assassin === me.id) return `<section class="stage"><h1 class="phase-title">Name Merlin</h1>${say('Three quests succeeded. Talk it over with Evil, then tap the one you believe is Merlin. You get one strike.')}${D}</section>`;
-    return `<section class="stage"><h1 class="phase-title">The Assassin takes aim</h1>${say(`${g.assassin ? esc(nameOf(v, g.assassin)) : 'The Assassin'} will name one player. If it is Merlin, the Minions of Mordred win.`)}${D}</section>`;
+    if (!g.appRoles) return `<section class="stage"><h1 class="phase-title">The Hunter takes aim</h1>${say('Evil, show your cards. The Hunter names one player.')}${host ? `<p class="note">Tap who the Hunter named, then say if they were the Watcher.</p>${S.ui.strike ? `<div class="choice-pair"><button class="choice no" data-a="strikeHit" data-v="1" aria-pressed="${S.ui.hit === true}">It was the Watcher</button><button class="choice yes" data-a="strikeHit" data-v="0" aria-pressed="${S.ui.hit === false}">Not the Watcher</button></div>` : ''}${D}` : ''}</section>`;
+    if (g.assassin === me.id) return `<section class="stage"><h1 class="phase-title">Name the Watcher</h1>${say('Three quests succeeded. Talk it over with Evil, then tap the one you believe is the Watcher. You get one strike.')}${D}</section>`;
+    return `<section class="stage"><h1 class="phase-title">The Hunter takes aim</h1>${say(`${g.assassin ? esc(nameOf(v, g.assassin)) : 'The Hunter'} will name one player. If it is the Watcher, the Turncoats win.`)}${D}</section>`;
   }
   if (v.phase === 'over') return over(v);
   return '';
 }
-const hammer = () => `<p class="note is-out">${ui('warning')} Fifth party this quest. If it is rejected, the Minions of Mordred win.</p>`;
+const hammer = () => `<p class="note is-out">${ui('warning')} Fifth party this quest. If it is rejected, the Turncoats win.</p>`;
 
 function over(v) {
   const g = v.game; const me = v.me;
   const side = g.winner;
   const why = { rejects: 'Five parties in a row were rejected.', quests: side === 'good' ? 'Three quests succeeded.' : 'Three quests were sabotaged.',
-    assassin: `The Assassin named ${esc(nameOf(v, g.target))}, Merlin.`, survived: `The Assassin named ${esc(nameOf(v, g.target))}, who was not Merlin.`, unstruck: 'The Assassin made no strike.' }[g.reason];
+    assassin: `The Hunter named ${esc(nameOf(v, g.target))}, the Watcher.`, survived: `The Hunter named ${esc(nameOf(v, g.target))}, who was not the Watcher.`, unstruck: 'The Hunter made no strike.' }[g.reason];
   const won = me?.role ? (me.role.side === side ? '<p><b>You won.</b></p>' : '<p><b>You lost.</b></p>') : '';
   const roles = g.roles ? v.players.filter((p) => g.roles[p.id]).map((p) => { const r = g.roles[p.id]; return `<li class="a-${r.side}">${glyph(r.icon)}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>`; }).join('') : '';
-  return `<section class="winner a-${side}">${art(side === 'good' ? 'chalice' : 'evil')}<h1>${side === 'good' ? 'The Loyal Servants of Arthur win' : 'The Minions of Mordred win'}</h1>
+  return `<section class="winner a-${side}">${art(side === 'good' ? 'chalice' : 'evil')}<h1>${side === 'good' ? 'The Company wins' : 'The Turncoats win'}</h1>
       <p class="say">${why}</p>${won}</section>
     ${roles ? `<section class="stage"><h2 class="block-title">Who was who</h2><ul class="roles-list">${roles}</ul></section>` : '<section class="stage"><p class="say">Everyone, turn your cards over.</p></section>'}
     ${me?.host ? '<div class="sticky-act"><button class="f-btn f-btn--primary" data-a="restart">Play again</button><button class="f-btn f-btn--secondary" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">The Host can start another game.</p>'}`;
@@ -799,9 +799,9 @@ const GHOST_ROWS = 3;
 function cardView(v) {
   const r = v.me.role; const shown = S.ui.showCard;
   const unveil = shown && S.ui.unveil && fx.enabled(); S.ui.unveil = false; // the fade-in plays for the press that showed the card, never for re-renders while it is held
-  const sees = (v.me.sees || []).map((k) => `<li class="${k.tag === 'evil' ? 'is-evil' : 'is-merlin'}">${k.tag === 'evil' ? art('evil') : glyph('merlin')}<span><b>${esc(nameOf(v, k.id))}</b> ${k.tag === 'evil' ? 'serves Evil' : 'is Merlin or Morgana'}</span></li>`).join('');
+  const sees = (v.me.sees || []).map((k) => `<li class="${k.tag === 'evil' ? 'is-evil' : 'is-merlin'}">${k.tag === 'evil' ? art('evil') : glyph('merlin')}<span><b>${esc(nameOf(v, k.id))}</b> ${k.tag === 'evil' ? 'serves Evil' : 'is the Watcher or the Mimic'}</span></li>`).join('');
   const lan = (v.me.lanternSeen || []).map((k) => `<li class="${k.side === 'evil' ? 'is-evil' : 'is-good'}">${art('lantern')}<span>Lantern: <b>${esc(nameOf(v, k.id))}</b> is ${k.side === 'evil' ? 'Evil' : 'Loyal'}</span></li>`).join('');
-  const hint = { merlin: 'Mordred, if dealt, is hidden from you.', percival: 'One of these is Merlin. The other may be Morgana.', oberon: 'You know none of Evil.' }[r.id] || '';
+  const hint = { merlin: 'The Shade, if dealt, is hidden from you.', percival: 'One of these is the Watcher. The other may be the Mimic.', oberon: 'You know none of Evil.' }[r.id] || '';
   const face = shown
     ? `<div class="cardart a-${r.side}">${art(r.side, 'crest')}${glyph(r.icon, 'big')}</div>
         <div class="rcard-body"><h2 class="rcard-name">${esc(r.name)}</h2><span class="side-tag a-${r.side}">${esc(r.sideName)}</span><p class="rcard-blurb">${esc(r.blurb)}</p></div>`
@@ -834,9 +834,9 @@ function chronicle(v) {
 function openingScript(roleSet, lantern) {
   const has = (r) => roleSet.includes(r);
   const L = ['Everyone, close your eyes and put your hand in a fist on the table.'];
-  L.push(`Evil${has('oberon') ? ', except Oberon,' : ''} open your eyes and look around. These are your allies.`, '(Pause.) Evil, close your eyes.');
-  if (has('merlin')) L.push(`Evil${has('mordred') ? ', except Mordred,' : ''} raise your thumb.`, 'Merlin, open your eyes. These players serve Evil.', '(Pause.) Merlin, close your eyes. Evil, lower your thumbs.');
-  if (has('percival')) L.push(`Merlin${has('morgana') ? ' and Morgana' : ''}, raise your thumb.`, `Percival, open your eyes. ${has('morgana') ? 'One of these is Merlin.' : 'This is Merlin.'}`, '(Pause.) Percival, close your eyes. Thumbs down.');
+  L.push(`Evil${has('oberon') ? ', except the Stray,' : ''} open your eyes and look around. These are your allies.`, '(Pause.) Evil, close your eyes.');
+  if (has('merlin')) L.push(`Evil${has('mordred') ? ', except the Shade,' : ''} raise your thumb.`, 'Watcher, open your eyes. These players serve Evil.', '(Pause.) Watcher, close your eyes. Evil, lower your thumbs.');
+  if (has('percival')) L.push(`The Watcher${has('morgana') ? ' and the Mimic' : ''}, raise your thumb.`, `Guard, open your eyes. ${has('morgana') ? 'One of these is the Watcher.' : 'This is the Watcher.'}`, '(Pause.) Guard, close your eyes. Thumbs down.');
   L.push('Everyone, open your eyes.');
   if (lantern) L.push('The player to the right of the first leader takes the Lantern.');
   return L;
@@ -846,11 +846,11 @@ function phaseScript(v) {
   const lead = nameOf(v, g.leader); const size = g.sizes[g.quest];
   switch (v.phase) {
     case 'reveal': return openingScript(g.roleSet, !!g.lantern);
-    case 'propose': return [`${lead} wears the crown.`, `${lead}, choose ${size} players for quest ${g.quest + 1}.${g.needs[g.quest] === 2 ? ' This quest needs two sabotage cards to fail.' : ''}`, ...(g.rejects === g.maxRejects - 1 ? ['This is the fifth party. If it is rejected, the Minions of Mordred win.'] : [])];
+    case 'propose': return [`${lead} wears the crown.`, `${lead}, choose ${size} players for quest ${g.quest + 1}.${g.needs[g.quest] === 2 ? ' This quest needs two sabotage cards to fail.' : ''}`, ...(g.rejects === g.maxRejects - 1 ? ['This is the fifth party. If it is rejected, the Turncoats win.'] : [])];
     case 'vote': return ['Everyone, choose approve or reject.', v.mode.votes === 'physical' ? 'On three, turn your vote card over. One, two, three.' : 'Vote on your phones. The votes appear together.'];
     case 'quest': return [`${names(v, g.team)}, you ride out.`, v.mode.cards === 'physical' ? 'Each of you, play one card face down and hand back the other. Leader, shuffle them and turn them over one at a time.' : 'Play your card on your phone.'];
     case 'lantern': return [`${nameOf(v, g.lantern.holder)}, raise the Lantern.`, 'Choose one player who has not held it.', v.game.appRoles ? 'Their side appears on your phone only.' : 'They pass you their loyalty card face down. Look, and hand it back.', 'The Lantern now passes to them.'];
-    case 'assassin': return ['Three quests have succeeded.', 'Evil, reveal yourselves.', 'Assassin, talk with your allies, then name the one you believe is Merlin.'];
+    case 'assassin': return ['Three quests have succeeded.', 'Evil, reveal yourselves.', 'Hunter, talk with your allies, then name the one you believe is the Watcher.'];
     case 'over': return ['The game is over. Everyone, turn your cards over.'];
     default: return [];
   }
@@ -1041,7 +1041,7 @@ $app.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]');
   if (el) fieldDown = false;
   if (!el || ['set', 'houseSet', 'houseSel', 'modeSet', 'fxSet'].includes(el.dataset.a)) return;
-  if (el.getAttribute('aria-disabled') === 'true') { if (el.dataset.a === 'play') toast('The Loyal Servants can only play Success.'); return; }
+  if (el.getAttribute('aria-disabled') === 'true') { if (el.dataset.a === 'play') toast('The Companions can only play Success.'); return; }
   if (el.dataset.a === 'flip') { if (e.detail === 0) { rv.press(); rv.release(); } return; } // keyboard; touch and mouse use pointer events
   if (T.handle(el.dataset.a, el)) return;
   act(el.dataset.a, el);
@@ -1110,7 +1110,7 @@ async function act(a, el) {
     case 'start': if (el.getAttribute("aria-disabled") === "true") { toast('Add players or change the roles before you start.'); return; } send({ type: 'start' }); return;
     case 'vote': haptic(15); send({ type: 'vote', approve: d.v === '1' }); return;
     case 'play':
-      // Same buzz and same next screen for both buttons; a Loyal Servant's Sabotage counts as Success (the room enforces it too).
+      // Same buzz and same next screen for both buttons; a Companion's Sabotage counts as Success (the room enforces it too).
       haptic(15); send({ type: 'play', sabotage: d.v === '1' && S.view?.me?.role?.side !== 'good' }); return;
     case 'piece': send({ type: 'mode', mode: { play: 'hybrid', [d.k]: d.v } }); return;
     case 'tallyToggle': S.ui.tally[d.id] = !S.ui.tally[d.id]; render(); return;

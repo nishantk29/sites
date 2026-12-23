@@ -453,7 +453,7 @@
   },
   {
    "app": "games/number-path",
-   "title": "Number path",
+   "title": "Threestep",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -572,7 +572,7 @@
      ]
     }
    ],
-   "note": "RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
+   "note": "The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
   },
   {
    "app": "games/slack-tide",

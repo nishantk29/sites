@@ -24,7 +24,7 @@ window.GAMES = [
     players: "5-10 players", min: 5, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles", "own-phones"],
     tag: "Pick quest parties and catch the traitors.",
-    about: "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Assassin then names Merlin. Everyone plays on their own phone.",
+    about: "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Hunter then names the Watcher. Everyone plays on their own phone.",
     alt: ["Avalon", "The Resistance"],
     color: "#17317E", ink: "#FFFFFF",
     mark: '<rect x="9" y="5" width="4" height="38" rx="2"/><path d="M13 7H38L31 16L38 25H13Z"/>'
@@ -201,12 +201,12 @@ window.GAMES = [
   },
   {
     id: "numberpath", visible: true, kind: "game",
-    name: "Number path",
+    name: "Threestep",
     href: "https://numberpath.hatethespurs.com",
     players: "Solo", min: 1, max: 1,
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
-    tag: "Draw one path through every number, in order.",
-    about: "Draw one path from 1 to the last number, visiting every cell once. A daily puzzle and unlimited practice.",
+    tag: "Draw one path over every square: circle, triangle, square, and round again.",
+    about: "Draw one path that covers the board, stepping circle, triangle, square, without crossing a wall. A daily puzzle, and practice in three sizes.",
     color: "#BFA600", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M12 36V12h24v24H24V24" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/><circle cx="12" cy="36" r="3"/>'
   },

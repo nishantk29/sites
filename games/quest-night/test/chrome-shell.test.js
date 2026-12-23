@@ -29,7 +29,7 @@ test('the Help icon goes to /help, and help.html exists as a text page with the 
   assert.match(help, /<h1>How to play<\/h1>/);
   for (const h of ['Setup', 'A round', 'How it ends', 'Table sizes', 'Roles', 'Real cards and house rules']) assert.match(help, new RegExp(`<h2>${h}</h2>`));
   assert.match(help, /<tr><td class="f-num">5<\/td><td class="f-num">3 \/ 2<\/td><td>2, 3, 2, 3, 3<\/td><\/tr>/);
-  assert.match(help, /<b>Merlin<\/b>: Sees Evil \(not Mordred\)/);
+  assert.match(help, /<b>The Watcher<\/b>: Sees Evil \(not the Shade\)/);
 });
 
 test('the home screen carries no rules: the How to play section is gone, the link to the page stays', () => {

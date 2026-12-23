@@ -24,32 +24,32 @@ export const MAX_REJECTS = 5; // the fifth turned-down proposal in a row hands t
 export const failsNeeded = (players, questIndex) => (players >= 7 && questIndex === 3 ? 2 : 1);
 
 export const SIDES = {
-  good: { name: 'the Loyal Servants of Arthur', short: 'Loyal' },
-  evil: { name: 'the Minions of Mordred', short: 'Evil' },
+  good: { name: 'the Company', short: 'Loyal' },
+  evil: { name: 'the Turncoats', short: 'Evil' },
 };
 
 // Original names and lines. Mechanics follow the classic hidden-minion quest game.
 export const ROLES = {
-  servant: { id: 'servant', name: 'Loyal Servant of Arthur', side: 'good', icon: 'servant',
-    blurb: 'You see no one. Watch how people vote to find the Minions.' },
-  merlin: { id: 'merlin', name: 'Merlin', side: 'good', icon: 'merlin',
-    blurb: 'You see Evil. Steer the table quietly: if the Assassin names you at the end, Evil wins.' },
-  percival: { id: 'percival', name: 'Percival', side: 'good', icon: 'percival',
-    blurb: 'You know who might be Merlin. Protect them, and don’t trust Morgana.' },
-  minion: { id: 'minion', name: 'Minion of Mordred', side: 'evil', icon: 'minion',
-    blurb: 'You know the other Minions. Get onto parties and sabotage when it counts.' },
-  assassin: { id: 'assassin', name: 'The Assassin', side: 'evil', icon: 'assassin',
-    blurb: 'If three quests succeed, you get one strike. Name Merlin and Evil still wins.' },
-  morgana: { id: 'morgana', name: 'Morgana', side: 'evil', icon: 'morgana',
-    blurb: 'To Percival you look exactly like Merlin. Play the part.' },
-  mordred: { id: 'mordred', name: 'Mordred', side: 'evil', icon: 'mordred',
-    blurb: 'Even Merlin cannot see you. Hide in plain sight.' },
-  oberon: { id: 'oberon', name: 'Oberon', side: 'evil', icon: 'oberon',
+  servant: { id: 'servant', name: 'Companion', side: 'good', icon: 'servant',
+    blurb: 'You see no one. Watch how people vote to find the Turncoats.' },
+  merlin: { id: 'merlin', name: 'The Watcher', side: 'good', icon: 'merlin',
+    blurb: 'You see Evil. Steer the table quietly: if the Hunter names you at the end, Evil wins.' },
+  percival: { id: 'percival', name: 'The Guard', side: 'good', icon: 'percival',
+    blurb: 'You know who might be the Watcher. Protect them, and don’t trust the Mimic.' },
+  minion: { id: 'minion', name: 'Turncoat', side: 'evil', icon: 'minion',
+    blurb: 'You know the other Turncoats. Get onto parties and sabotage when it counts.' },
+  assassin: { id: 'assassin', name: 'The Hunter', side: 'evil', icon: 'assassin',
+    blurb: 'If three quests succeed, you get one strike. Name the Watcher and Evil still wins.' },
+  morgana: { id: 'morgana', name: 'The Mimic', side: 'evil', icon: 'morgana',
+    blurb: 'To the Guard you look exactly like the Watcher. Play the part.' },
+  mordred: { id: 'mordred', name: 'The Shade', side: 'evil', icon: 'mordred',
+    blurb: 'Even the Watcher cannot see you. Hide in plain sight.' },
+  oberon: { id: 'oberon', name: 'The Stray', side: 'evil', icon: 'oberon',
     blurb: 'You serve Evil, but alone: you do not know the other minions and they do not know you.' },
 };
 
-// Host settings. Merlin and the Assassin come as a pair: the Assassin's last strike is what keeps
-// Merlin from simply naming everyone.
+// Host settings. The Watcher and the Hunter come as a pair: the Hunter's last strike is what keeps
+// the Watcher from simply naming everyone.
 export const DEFAULT_SETTINGS = { merlin: true, percival: false, morgana: false, mordred: false, oberon: false };
 export const OPTIONAL = ['merlin', 'percival', 'morgana', 'mordred', 'oberon'];
 
@@ -65,7 +65,7 @@ export function roleList(players, settings) {
   if (!Number.isInteger(n) || n < MIN_PLAYERS) return { error: `You need at least ${MIN_PLAYERS} players.` };
   if (n > MAX_PLAYERS) return { error: `At most ${MAX_PLAYERS} players can play.` };
   const s = cleanSettings(settings);
-  if (s.percival && !s.merlin) return { error: 'Percival needs Merlin. Turn Merlin on, or turn Percival off.' };
+  if (s.percival && !s.merlin) return { error: 'The Guard needs the Watcher. Turn the Watcher on, or turn the Guard off.' };
   const evilN = EVIL_COUNT[n];
   const loyalN = n - evilN;
   const evil = [];
@@ -89,9 +89,9 @@ export function shuffle(arr, rng = Math.random) {
 }
 
 // What one player learns at the start. `roles` maps playerId -> roleId.
-// Returns [{ id, tag }] where tag is 'evil' (known minion) or 'merlin?' (Merlin or Morgana).
+// Returns [{ id, tag }] where tag is 'evil' (known minion) or 'merlin?' (the Watcher or the Mimic).
 // `order` is the game's own random order of player ids: lists follow it, never seat or role order, so a list
-// says nothing about who is who (Percival's two candidates in particular). Games dealt before it existed use seat order.
+// says nothing about who is who (the Guard's two candidates in particular). Games dealt before it existed use seat order.
 export function knowledgeFor(playerId, roles, order = null) {
   const mine = roles[playerId];
   const ids = order ? order.filter((id) => id in roles) : Object.keys(roles);
@@ -105,7 +105,7 @@ export function knowledgeFor(playerId, roles, order = null) {
 // A proposal passes on a strict majority of everyone at the table.
 export const proposalPasses = (approvals, players) => approvals * 2 > players;
 
-// Who has won, from the quest results so far. 'good' means three quests succeeded (the Assassin may
+// Who has won, from the quest results so far. 'good' means three quests succeeded (the Hunter may
 // still strike); 'evil' means three failed.
 export function questWinner(results) {
   const ok = results.filter((r) => r === 'success').length;
