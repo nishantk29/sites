@@ -160,7 +160,18 @@ function brandRow(b) {
 
 const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 
-export function home({ entries, brands }) {
+// The imported library by brand. Each link lists that brand's manuals, from the Internet Archive.
+function libraryBrands(library) {
+  if (!library) return '';
+  const items = library.brands.map((b) => `<li><a href="/library/${esc(b.slug)}">${esc(b.brand)} <span class="count">${b.n.toLocaleString('en-US')}</span></a></li>`);
+  return `<section class="block" aria-labelledby="lib-h">
+  <h2 id="lib-h">More from the Internet Archive</h2>
+  <p class="sub">${library.total.toLocaleString('en-US')} more manuals, by brand.</p>
+  <ul class="links links--cols">${items.join('')}</ul>
+</section>`;
+}
+
+export function home({ entries, brands, library = null }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
   <img class="hero__art" src="/art/hero.webp" alt="" width="1280" height="800" fetchpriority="high">
@@ -168,7 +179,7 @@ export function home({ entries, brands }) {
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="hero__count">${entries.length} models from ${brands.length} brands.</p>
+  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${new Set([...library.brands.map((b) => b.slug), ...brands.map((b) => b.slug)]).size} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
 </div></div>`;
   const body = `<section class="block" aria-labelledby="types-h">
@@ -179,6 +190,7 @@ export function home({ entries, brands }) {
   <h2 id="brands-h">Who made it?</h2>
   ${letters(brands)}
 </section>
+${libraryBrands(library)}
 ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
@@ -209,7 +221,7 @@ function filterRow(label, key, options, chosen, params) {
   return `<div class="filter"><span class="filter__label">${label}</span><ul>${items.join('')}</ul></div>`;
 }
 
-export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null }) {
+export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null, library = [] }) {
   let list;
   const params = new URLSearchParams({ q, ...(chosen.type ? { type: chosen.type } : {}), ...(chosen.brand ? { brand: chosen.brand } : {}) });
   const narrow = filterRow('Type', 'type', filters.types ?? [], chosen.type, params) + filterRow('Brand', 'brand', filters.brands ?? [], chosen.brand, params);
@@ -217,7 +229,7 @@ export function results({ q, hits, brands = [], suggestions, elsewhere = [], fil
   const pager = pages > 1 ? `<nav class="pager" aria-label="Pages">${at > 1 ? step(at - 1, 'Previous') : ''}<span>Page ${at} of ${pages}</span>${at < pages ? step(at + 1, 'Next') : ''}</nav>` : '';
   if (hits.length || brands.length) {
     const found = [brands.length ? plural(brands.length, 'brand') : '', total ? plural(total, 'model') : ''].filter(Boolean).join(' and ');
-    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}`;
+    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}${library.length ? `<section class="block"><h2>More at the Internet Archive</h2><ul class="links">${library.map((r) => `<li><a href="/read/${esc(r.url.split('/details/')[1])}">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}`;
   } else {
     const enc = encodeURIComponent(q);
     const sug = suggestions.length
