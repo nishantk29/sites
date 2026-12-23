@@ -145,7 +145,7 @@ Each game has one signature colour, picked like a transit map's line colours: bo
 | Eights Wild | `#3F36A8` indigo | white |  |
 | Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
 | Word ladder | `#1FA2E1` sky | `#1B1A17` | |
-| Number path | `#BFA600` deep lemon | `#1B1A17` | |
+| Threestep (number-path) | `#BFA600` deep lemon | `#1B1A17` | |
 | Rare answer | `#F37BB0` pink | `#1B1A17` | |
 | Four groups | `#7A2A6B` plum | white | cream glyph on the tile |
 | Hearts | `#FFBE98` peach | `#1B1A17` |  |
