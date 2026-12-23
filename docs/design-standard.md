@@ -73,8 +73,6 @@ The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always o
 
 ## Home screen
 
-One exception, approved 2026-12-22: the Arcade home is a shelf of games, so it opens with a compact head (title, one line, offline badge) and then the game cards, with no hero card.
-
 One template for every game, built by `homeHtml()` from `packages/game-kit/home.js` (synced to each game's `public/js/home.js`):
 
 ```js
