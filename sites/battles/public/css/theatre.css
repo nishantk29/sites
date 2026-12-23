@@ -1,0 +1,136 @@
+/* The theatre every battle page shares: the picture fills the screen, the words lie on it, one filled button, one-row header,
+   short footer. A battle sets --deep (its darkest colour), --gold, --accent and --battle-font in its own stylesheet. */
+/* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
+body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
+body .nk-top a, body .nk-top button { color: #f6e9d4; }
+body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
+body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6e9d4; }
+
+main.battle { padding: 0; }
+.theatre { position: relative; display: flex; flex-direction: column; min-height: max(640px, 100svh); color: #f6e9d4;
+  --ink: #f6e9d4; --ink-3: #cbb59c; --bg: var(--deep); --surface: #140e15; --hairline: #f6e9d4; }
+.theatre .stage { position: absolute; inset: 0; height: auto; min-height: 0; border: 0; background: var(--deep); --picture-lift: 0.08; --picture-shift: 0; }
+.theatre > :not(.stage) { position: relative; z-index: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; text-shadow: 0 1px 3px #000, 0 0 14px #000; }
+.theatre .title { padding: calc(var(--s8) + var(--s3)) 0 0; pointer-events: none; }
+.theatre .title h1 { font-size: 44px; letter-spacing: 0.02em; }
+.theatre .title p { font-size: 15px; color: #e8d5bb; max-width: 30em; }
+.theatre .chapter { margin-top: auto; padding: 0; min-height: 0; order: 0; pointer-events: none; }
+.theatre .chapter h2 { font-size: 28px; color: var(--gold); }
+.theatre .chapter p { max-width: 36em; }
+.theatre .chapter .chapter__count { margin: 0 auto var(--s1) 0; color: #d7c2a8; font-size: 15px; }
+
+.theatre .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); padding: var(--s2) 0 var(--s3); border: 0; text-shadow: none; }
+.theatre .controls > * { margin: 0; }
+.controls__row:first-child { display: grid; grid-template-columns: 1fr 1.8fr 1fr; width: 100%; gap: var(--s2); }
+/* One filled button. The other ways to move are words with a line under them, as on the front page. */
+.theatre .nk-btn { border-color: transparent; background: transparent; color: #f6e9d4; border-radius: 999px; box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.theatre .nk-btn:hover { text-decoration-color: var(--gold); }
+.theatre .nk-btn--primary { background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.theatre .nk-btn:disabled { opacity: 0.4; }
+.theatre .controls [aria-pressed="true"] { color: #ffd27c; text-decoration-color: var(--gold); }
+.theatre .scrub { flex: 1 1 260px; order: 1; }
+.theatre .scrub input { accent-color: var(--gold); }
+.theatre .controls__row--small { order: 2; margin: 0; width: 100%; }
+.theatre .pick { color: #e8d5bb; }
+.theatre .pick select { background: #140e15; color: #f6e9d4; border: 0; border-bottom: 2px solid var(--gold); }
+.theatre .pick input { accent-color: var(--gold); }
+.theatre .nk-btn:focus-visible, .theatre select:focus-visible, .theatre input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.stage canvas:focus-visible { outline-color: var(--gold); }
+
+/* Names ride the picture as plain lettering with a stroke of colour under them. */
+.tag { background: transparent; border: 0; border-bottom: 2px solid #8f9cf0; padding: 0; color: #fff4e2; text-shadow: 0 1px 2px #000, 0 0 6px #000, 0 0 12px #000; }
+.flat-note { color: #f6e9d4; margin: auto; padding-top: var(--s8); text-align: center; }
+
+/* The reading keeps to plain columns: no panel behind the key or the numbers. */
+.prose { padding-top: var(--s7); }
+.prose h2 { color: var(--gold); font-size: 28px; }
+.prose__side { position: static; }
+@media (min-width: 900px) { .prose__side { border: 0; background: transparent; padding: 0; position: static; } }
+.prose__side td { white-space: normal; }
+.prose__side tbody th { width: 52%; }
+.k { border: 0; border-radius: 999px; }
+
+/* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
+   rule in the battle's colour. No art. */
+body .nk-foot { border: 0; border-top: 2px solid var(--accent); background: var(--deep); color: #f6e9d4; margin-top: 0; padding-block: var(--s5); }
+body .nk-foot a { color: #f6e9d4; }
+body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px; }
+body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
+
+@media (max-width: 899px) {
+  .theatre .title p { display: none; }
+  .theatre .controls__row--small { justify-content: space-between; }
+  .theatre .controls__row--small #follow { display: none; }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .theatre { height: 100svh; }
+  body .theatre > .title, body .theatre > .chapter { background: transparent; color: #f6e9d4; border: 0; margin: 0 auto; width: min(var(--maxw), calc(100% - 2 * var(--margin))); max-width: none; }
+  body .theatre > .title { padding: calc(var(--s8) + var(--s3)) 0 0; }
+  body .theatre > .chapter { margin-top: auto; padding: 0; }
+  body .theatre > .chapter .chapter__count { color: #d7c2a8; }
+  .theatre .chapter h2, .theatre .chapter p, .theatre .chapter dl { max-width: 30em; }
+  .theatre .title h1 { font-size: 64px; }
+  .theatre .title p { font-size: 17px; }
+  .theatre .chapter p { max-width: 30em; }
+  .theatre .controls { flex-wrap: nowrap; padding-bottom: var(--s4); }
+  .theatre .controls > .controls__row:first-child { display: flex; flex-wrap: nowrap; flex: 0 0 auto; width: auto; order: 0; }
+  .controls__row:first-child .nk-btn { min-width: 5em; padding-inline: var(--s4); }
+  .controls__row:first-child #play { min-width: 10em; }
+  .theatre .scrub { order: 0; }
+  .theatre .controls__row--small { order: 0; width: auto; flex-wrap: nowrap; }
+}
+/* A phone on its side: the words and buttons take less, so the river keeps the screen. */
+@media (max-height: 559px) {
+  .theatre { min-height: 100svh; }
+  .theatre .title { padding-top: var(--s8); }
+  .theatre .title h1 { font-size: 28px; }
+  .theatre .title p { display: none; }
+  .theatre .chapter { max-width: var(--maxw); }
+  .theatre .chapter p#text, .theatre .chapter__count { display: none; }
+  .theatre .controls__row--small { display: none; }
+}
+
+/* The lesson: short lines over the scene. What each side wants, side by side where there is room. */
+.theatre .lesson { display: grid; gap: var(--s2) var(--s5); margin: var(--s2) 0 0; font-family: Literata, serif; }
+.theatre .lesson div { display: grid; grid-template-columns: 1fr; }
+.theatre .lesson dt { font-family: var(--battle-font); font-size: 17px; color: #ff9a6a; }
+.theatre .lesson div:first-child dt { color: #aab4ff; }
+.theatre .lesson dd { margin: 0; font-size: 17px; line-height: 1.4; }
+.theatre .chapter .lesson__why { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; }
+.theatre .chapter .lesson__note { font-size: 15px; color: #07050a; background: var(--gold); text-shadow: none; display: table; padding: 0 var(--s2); margin-top: var(--s1); }
+.lesson__note[hidden], .lesson__try[hidden], .lesson__end[hidden] { display: none; }
+.lesson__try { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+.lesson__end { margin-top: var(--s3); }
+.theatre .chapter .lesson__end p { font-family: var(--battle-font); font-size: 22px; line-height: 1.3; margin-bottom: var(--s2); color: #fff4e2; }
+.theatre .chapter button, .theatre .chapter details { pointer-events: auto; }
+.theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { text-shadow: none; font-size: 15px; }
+.theatre .lesson__try .nk-btn[aria-pressed="true"] { background: var(--gold); color: #07050a; text-decoration: none; }
+.theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { color: #ffd27c; padding-inline: 0; text-align: left; justify-content: flex-start; }
+.theatre .lesson__try .nk-btn[aria-pressed="true"] { padding-inline: var(--s3); }
+.lesson__try { column-gap: var(--s5); }
+.lesson__more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 15px; color: #e8d5bb; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
+.theatre .chapter #text { min-height: 0; font-size: 15px; }
+@media (max-width: 899px) { .theatre .lesson div { grid-template-columns: 1fr; } .theatre .lesson dd, .theatre .chapter .lesson__why { font-size: 15px; } .theatre .chapter h2 { font-size: 22px; } }
+/* A phone keeps the words short and low, so the river has the middle of the screen. */
+@media (max-width: 599px) and (min-height: 560px) {
+  .theatre .stage { --picture-lift: -0.2; }
+  .theatre .chapter .chapter__count { display: none; }
+  .theatre .lesson { gap: var(--s1); margin-top: var(--s1); }
+  .theatre .lesson div { display: block; }
+  .theatre .lesson dt, .theatre .lesson dd { display: inline; font-size: 15px; }
+  .theatre .lesson dt { margin-right: var(--s2); }
+  .theatre .chapter .lesson__why { margin-top: var(--s1); }
+  .lesson__try { flex-wrap: nowrap; margin-top: var(--s2); }
+  .theatre .lesson__try .nk-btn { flex: 1 1 0; min-width: 0; height: auto; min-height: 52px; padding-inline: var(--s2); white-space: normal; line-height: 1.2; }
+  .theatre .chapter .lesson__end p { font-size: 20px; }
+  .theatre .controls__row--small { flex-wrap: nowrap; gap: var(--s2); }
+  .theatre .controls__row--small .nk-btn { min-width: 0; padding-inline: var(--s3); font-size: 15px; }
+  .theatre .controls__row--small .pick { font-size: 15px; }
+  .theatre .pick__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-height: 559px) { .lesson, .lesson__why, .lesson__try, .lesson__end, .lesson__more { display: none !important; } }
+/* The words keep the header's left edge and take only the width they need, so names on the picture can stay clear of them. */
+.theatre > .title, .theatre > .chapter { width: min(34em, calc(100% - 2 * var(--margin))) !important; margin-left: max(var(--margin), calc((100% - var(--maxw)) / 2)) !important; margin-right: auto !important; }
+/* A page with a busy picture (class "scrim" on the theatre) darkens it behind the words so they stay readable. */
+.theatre.scrim .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--deep) 82%, transparent), color-mix(in srgb, var(--deep) 35%, transparent) 42%, transparent 70%), linear-gradient(0deg, color-mix(in srgb, var(--deep) 85%, transparent), transparent 45%); }

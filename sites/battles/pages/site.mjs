@@ -1,7 +1,7 @@
 // The pages every battle shares: home, help and not found.
 import { existsSync } from 'node:fs';
 import { page } from '../build.mjs';
-import { BATTLES, ERAS, REGIONS, WHERE, PIECES } from '../battles.mjs';
+import { BATTLES, ERAS, REGIONS, WHERE, PIECES, PLANS, PLAN } from '../battles.mjs';
 import { MAP, LAND } from '../map-data.mjs';
 
 // The map: land from map-data.mjs, one dot and one name per battle. Longitudes west of the cut wrap to the right.
@@ -17,7 +17,7 @@ const dots = BATTLES.map(({ slug, name, year, ready }) => {
 const pictured = (slug) => existsSync(new URL(`../public/stills/${slug}.webp`, import.meta.url));
 const row = ({ slug, name, year, place, art, ready }) => {
   const { era, region } = WHERE[slug], still = ready && pictured(slug);
-  return `  <li class="${[ready && 'is-open', still && 'has-still'].filter(Boolean).join(' ')}" data-slug="${slug}" data-era="${era}" data-region="${region}">${still ? `<img class="line__still" src="/stills/${slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}<span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
+  return `  <li class="${[ready && 'is-open', still && 'has-still'].filter(Boolean).join(' ')}" data-slug="${slug}" data-era="${era}" data-region="${region}" data-plan="${PLAN[slug][0]}">${still ? `<img class="line__still" src="/stills/${slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}<span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
 };
 const chips = (group, label, all, items) => `<div class="chips" role="group" aria-label="${label}" data-filter="${group}">
     <button type="button" class="nk-btn nk-btn--secondary" aria-pressed="true" data-value="">${all}</button>
@@ -27,25 +27,45 @@ const open = BATTLES.filter((b) => b.ready), first = open[0];
 const sayOpen = open.length === BATTLES.length ? 'All ten are ready.'
   : `${open.map((b) => b.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${open.length === 1 ? 'is' : 'are'} ready; the others are being built.`;
 
+const planName = Object.fromEntries(PLANS);
+// One full screen to a battle: its picture, painted by js/scenes.js, with its name, strategy and way in laid on it.
+// The name is set in the battle's own typeface.
+const panel = ({ slug, name, year, place }) => `<section class="scene scene--${slug}" id="${slug}" data-plan="${PLAN[slug][0]}">
+  <canvas data-paint="${slug}" aria-hidden="true"></canvas>
+  <div class="scene__words">
+    <p class="scene__when">${year}, ${place}</p>
+    <h2>${name}</h2>
+    <p class="scene__plan">Strategy: ${planName[PLAN[slug][0]].toLowerCase()}</p>
+    <p>${PLAN[slug][1]}</p>
+    <p><a class="scene__go" href="/${slug}/">Watch ${name}</a></p>
+  </div>
+</section>`;
+
 page({
   file: 'index.html',
   title: 'Battles',
   description: 'Famous battles from different ages and continents, shown in the art of their place.',
   css: '/css/home.css',
-  preload: '/fonts/literata-latin-600-normal.woff2',
+  preload: '/fonts/zcool-xiaowei-latin.woff2',
   script: '/js/home.js',
   main: `<main id="main" class="home">
-<div class="hero">
-  <div class="hero__title"><h1>Battles</h1><p>Ten battles from different ages and continents, each drawn in the art of its own place. Play one, stop it, turn it round. ${sayOpen}</p></div>
-  <div class="hero__picture">
-    <img src="/cannae.jpg" alt="The armies of Rome and Carthage drawn up on a Roman floor mosaic, beside a blue river" width="1280" height="640">
-    <canvas id="hero" aria-hidden="true"></canvas>
+<section class="scene scene--open">
+  <canvas data-paint="open" aria-hidden="true"></canvas>
+  <div class="scene__words">
+    <h1>Battles</h1>
+    <p class="scene__plan">Ten famous fights, and the move that won each one.</p>
+    <p><a class="nk-btn nk-btn--primary" href="/red-cliffs/">Watch Red Cliffs</a></p>
+    <nav aria-label="Battles by strategy"><ul class="plans">
+      ${PLANS.map(([id, text]) => `<li><a href="#find" data-pick="${id}">${text}</a></li>`).join('\n      ')}
+    </ul></nav>
   </div>
-  <p class="hero__go"><a class="nk-btn nk-btn--primary" href="/${first.slug}/">Watch ${first.name}, ${first.year}</a></p>
-</div>
+</section>
+${BATTLES.filter((x) => x.ready).map(panel).join('\n')}
+<div class="find" id="find">
 <section class="atlas" aria-labelledby="atlas-h">
-  <h2 id="atlas-h">Ten battles</h2>
+  <h2 id="atlas-h">Find a battle</h2>
   <div class="atlas__filters" id="filters" hidden>
+  ${chips('plan', 'Strategy', 'All strategies', PLANS)}
   ${chips('era', 'Age', 'All ages', ERAS)}
   ${chips('region', 'Place', 'All places', REGIONS)}
   </div>
@@ -58,7 +78,7 @@ page({
   <ol class="line" id="battles">
 ${BATTLES.map(row).join('\n')}
   </ol>
-  <p class="atlas__none" id="none" hidden>No battle here from that age. Pick another age or place.</p>
+  <p class="atlas__none" id="none" hidden>No battle matches all three. Change one of them.</p>
   </div>
   </div>
 </section>
@@ -69,6 +89,7 @@ ${BATTLES.map(row).join('\n')}
 ${PIECES.map(({ slug, name, ready }) => `  <li class="${ready ? 'is-open' : ''}">${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span> <span class="line__place">Planned</span>`}</li>`).join('\n')}
   </ul>
 </section>
+</div>
 </main>`,
 });
 

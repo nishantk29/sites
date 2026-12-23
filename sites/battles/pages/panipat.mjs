@@ -8,20 +8,29 @@ page({
   title: 'First Panipat, 1526 - Battles',
   description: 'Watch Babur’s small army surround the Sultan of Delhi’s, as a moving page from a Mughal manuscript you can play, pause and turn.',
   script: '/js/panipat/main.js',
-  css: '/css/panipat.css',
+  css: ['/css/theatre.css', '/css/panipat.css'],
   preload: '/fonts/aref-ruqaa-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>First Panipat</h1><p>April 1526, north of Delhi. Babur of Kabul against Ibrahim Lodi, Sultan of Delhi.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>First Panipat</h1><p>April 1526, north of Delhi. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A painted manuscript page showing the battlefield from above. Two armies of small painted horsemen, foot soldiers and elephants move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">A wall of carts</h2>
   <p class="chapter__count" id="phase">1 of 7</p>
-  <p id="text">Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes.</p>
+  <h2 id="title">A wall of carts</h2>
+  <dl class="lesson">
+    <div><dt>Babur wants</dt><dd id="babur">Make the enemy come to a wall.</dd></div><div><dt>Ibrahim wants</dt><dd id="ibrahim">Charge the small army in front of him.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">Babur had fewer men. Carts tied together held his middle, with gaps for his own horsemen.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: hold the front with a wall, and send fast horsemen round both ends.</p>
+    <p class="lesson__where">The same shape as <a href="/cannae/">Cannae</a>, 1,700 years earlier.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the horsemen ride round again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -65,6 +74,9 @@ page({
 <p>The picture shows about 13,000 men for Babur and about 43,000 for the Sultan, and nearly 20,000 of the Sultan’s men dead.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: surround them</h2>
+<p>Babur had a smaller army, but he had guns and he had time to build. His carts made a wall that horsemen and elephants could not ride through, and the gaps let his own riders out. When the Sultan’s army stopped at the wall and crowded together, Babur sent his flanking parties round both ends. The Sultan’s men could not turn in time.</p>
+<p>It is the same shape as <a href="/cannae/">Cannae</a>: hold the middle, bring both ends round. The difference is the wall of carts and guns, which held the middle without needing to give ground.</p>
 <h2>What happened next</h2>
 <p>Babur was in Delhi three days later and in Agra within two weeks. He did not treat the campaign as a raid and go home to Kabul. He stayed, and the kingdom he founded is the one now called the Mughal Empire.</p>
 <p>It was not yet safe. In 1527 he beat a league of Rajput rulers led by Rana Sanga of Mewar at Khanua, and in 1529 the Afghans and the Sultan of Bengal on the river Ghaghara. He died in 1530. His son Humayun lost the kingdom to the Afghan leader Sher Shah in 1540 and won it back in 1555. Under Babur’s grandson Akbar it became one of the great states of its age, and it lasted, at least in name, until 1857.</p>

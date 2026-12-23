@@ -2,7 +2,7 @@
 // `art` is the style the owner chose or that is proposed.
 export const BATTLES = [
   { slug: 'cannae', name: 'Cannae', year: '216 BC', place: 'Italy', art: 'Roman floor mosaic', ready: true },
-  { slug: 'red-cliffs', name: 'Red Cliffs', year: '208', place: 'China', art: 'Ink scroll', ready: true },
+  { slug: 'red-cliffs', name: 'Red Cliffs', year: '208', place: 'China', art: 'Night fire in lacquer colours', ready: true },
   { slug: 'agincourt', name: 'Agincourt', year: '1415', place: 'France', art: 'Illuminated manuscript', ready: true },
   { slug: 'panipat', name: 'First Panipat', year: '1526', place: 'India', art: 'Mughal miniature', ready: true },
   { slug: 'malta', name: 'Siege of Malta', year: '1565', place: 'Malta', art: 'Painted siege frescoes', ready: true },
@@ -15,6 +15,22 @@ export const BATTLES = [
 
 // Where and when, for the home page's map and its filters. Kept apart from the list above so that a battle's thread
 // and the home page never edit the same line. label: which side of its dot a battle's name sits on the map.
+// The move that decided each battle, so that the home page can be searched by strategy as well as by name. Each line
+// is written for someone new to military history.
+export const PLANS = [['surround', 'Surround them'], ['fire', 'Attack with fire'], ['ground', 'Use the ground'], ['hold', 'Hold out'], ['trap', 'Set a trap'], ['divide', 'Catch them divided']];
+export const PLAN = {
+  cannae: ['surround', 'Hannibal let his middle fall back, then closed both wings around the Romans.'],
+  'red-cliffs': ['fire', 'Burning ships, sent on the wind into a fleet packed close.'],
+  agincourt: ['ground', 'A narrow, muddy field where a bigger army could not use its numbers.'],
+  panipat: ['surround', 'Carts and guns held the front while horsemen rode round both ends.'],
+  malta: ['hold', 'A small garrison behind walls held on until help arrived.'],
+  austerlitz: ['trap', 'Napoleon looked weak on one side, then struck the middle his enemy had left thin.'],
+  ayacucho: ['ground', 'An army coming down a slope was struck before it could form up.'],
+  gettysburg: ['ground', 'One side held the hills and made the other attack across open fields.'],
+  adwa: ['divide', 'Columns that lost touch were each met by far more men.'],
+  midway: ['trap', 'Broken codes told the Americans where to lie in wait.'],
+};
+
 export const ERAS = [['ancient', 'Ancient world'], ['early', '1400 to 1600'], ['c19', 'The 1800s'], ['c20', 'The 1900s']];
 export const REGIONS = [
   // box: west, north, east, south (degrees; east of 180 keeps counting up, so the Pacific is one piece)
@@ -39,7 +55,7 @@ export const WHERE = {
 
 // The moment each battle's still picture is taken at for the home page, as a share of its length (test/e2e/stills.mjs).
 // A battle without a line here is taken at 0.6.
-export const STILL_AT = { cannae: 0.62, ayacucho: 0.4, midway: 0.52 };
+export const STILL_AT = { cannae: 0.62, 'red-cliffs': 0.66, ayacucho: 0.4, midway: 0.52 };
 
 // Short pieces on how things worked. `ready` opens one on the home page, as for a battle.
 export const PIECES = [

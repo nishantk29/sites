@@ -1,35 +1,46 @@
-/* Siege of Malta: Della Respira, letterforms after Florentine Renaissance inscriptions, for the name and headings. */
+/* Siege of Malta: Della Respira, letterforms after Florentine Renaissance inscriptions, for the name and headings.
+   The reading section is deep sea green in the light theme and near black in the dark one. */
 @font-face { font-family: "Della Respira"; src: url(/fonts/della-respira-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-:root { --battle-font: "Della Respira", serif; --plaster: #efe5cd; --umber: #2b1a13; --chalk: #98402b; }
+:root:root { --battle-font: "Della Respira", serif; --umber: #2b1a13; --chalk: #98402b; }
+:root:root { --deep: #1b110c; --gold: #e8b95a;
+  --bg: #1f4f5c; --surface: #194250; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5a95a3; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #a6301d; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #0b1a20; --surface: #12252d; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #27424a; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #0b1a20; --surface: #12252d; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #27424a; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .battle h2 { font-weight: 400; }
+.theatre .lesson dt { color: #a9d3ea; }
+.theatre .lesson div:first-child dt { color: #ffb4a3; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
 .prose td { white-space: normal; }
-.tag { background: var(--plaster); color: var(--umber); border-left-color: #a6402c; }
-.tag--ottoman { border-left-color: #3f667e; }
+.tag { border-bottom-color: #ff8f78; }
+.tag--ottoman { border-bottom-color: #8fc4e0; }
 .k--red { background: #ad3d2b; } .k--blue { background: #5b7c93; } .k--gold { background: #cf9b41; } .k--plum { background: #7d4b56; } .k--linen { background: #e2d3b0; }
 .is-flat { background: #d9ccae url(/malta.jpg) center / cover; }
-.is-flat .flat-note { position: absolute; inset: auto 0 0; margin: 0; background: var(--plaster); color: var(--umber); }
 
-/* The date and the whole island: a plate in the picture's corner, or a strip under it on a phone. */
-.siege { order: 3; display: grid; grid-template-columns: 5em 1fr; gap: 0 var(--s4); align-items: center; padding: var(--s2) var(--s4) 0; }
-.siege svg { grid-row: span 2; display: block; width: 100%; height: auto; }
+/* The date and the whole island. On a laptop they sit in the picture's top corner, the map and then the date, with no plate
+   behind them. On a phone there is no room beside the title, so the date is one line under it and the map waits. */
+.theatre > .siege { order: 0; text-align: left; }
+.siege svg { display: none; width: 100%; height: auto; margin-bottom: var(--s2); }
 #island .sea { fill: #a9bbaf; stroke: var(--umber); stroke-width: 4; }
-.siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; }
-.siege #date { align-self: end; font-family: var(--battle-font); font-size: 22px; line-height: 1.2; }
-.siege #day { display: none; }
-.siege #news { align-self: start; }
+.siege p { margin: 0; font-family: Literata, serif; font-size: 15px; line-height: 1.4; color: #f6e9d4; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
+.siege #date { font-family: var(--battle-font); font-size: 20px; line-height: 1.2; }
+.siege #day, .siege #news { display: none; }
 #island .land { fill: #e2c48d; stroke: #5d3a28; stroke-width: 2.5; stroke-linejoin: round; }
 #island .window { fill: none; stroke: var(--chalk); stroke-width: 3; }
 #island text { font-family: Literata, serif; font-size: 22px; fill: #2b1a13; }
 #island .dot { fill: #5d3a28; }
 .mark { stroke: #fbf3df; stroke-width: 2; }
 .mark--ottoman { fill: #2f566e; } .mark--order { fill: #a6301d; }
+@media (min-width: 600px) {
+  .theatre > .siege { position: absolute; top: calc(var(--s8) + var(--s2)); right: var(--s4); left: auto; width: 8em; margin: 0; pointer-events: none; text-align: right; }
+  .siege svg { display: block; }
+}
+/* A phone on its side has no room for the map as well. */
+@media (max-height: 520px) { .siege svg { display: none; } }
 @media (min-width: 900px) and (min-height: 560px) {
-  .stage { --picture-shift: 0.15; } /* words on the left, the island on the right */
-  .theatre .title { background: rgb(43 26 19 / 0.82); color: #f6ecd4; max-width: 23em; }
-  .theatre .title h1 { font-size: 44px; letter-spacing: 0; }
-  .theatre .chapter { background: var(--plaster); color: var(--umber); border-top-color: var(--chalk); width: 23em; }
+  .theatre > .siege { width: 11em; }
+  .siege #day, .siege #news { display: block; }
   .is-flat .flat-note { left: auto; width: calc(100% - 25em); }
-  .siege { grid-area: 1 / 1; z-index: 1; justify-self: end; align-self: start; display: block; width: 11em; margin: var(--s4); padding: var(--s3); background: var(--plaster); color: var(--umber); border-top: 4px solid var(--chalk); pointer-events: none; }
-  .siege #day { display: block; }
-  .siege #date { margin-top: var(--s2); font-size: 20px; letter-spacing: -0.01em; }
 }

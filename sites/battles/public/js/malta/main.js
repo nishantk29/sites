@@ -1,5 +1,6 @@
 // The Siege of Malta's page: the shared player, plus the day counter and the small map of the whole island.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './fresco.js';
 import { mountIsland } from './island.js';
@@ -21,5 +22,8 @@ const whole = { x: 0, z: 2, dist: 262, yaw: 0, pitch: 1.0 };
 
 // The names on the picture are painted once, so wait a moment for their typeface.
 await Promise.race([document.fonts.load('40px "Della Respira"'), new Promise((done) => setTimeout(done, 2500))]).catch(() => {});
-window.battle = mountPlayer({ battle, art, shots, whole });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole });
+window.battle = player;
+mountLessons({ player, battle, sides: ['knights', 'ottomans'], again: 17 });
 mountIsland(window.battle);

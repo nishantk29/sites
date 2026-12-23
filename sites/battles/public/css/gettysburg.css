@@ -1,12 +1,24 @@
-/* Gettysburg: Besley, a revival of the Clarendon type of 1845 that printers in the United States were using in the 1860s. */
+/* Gettysburg: Besley, a revival of the Clarendon type of 1845 that printers in the United States were using in the 1860s. The
+   reading section is a deep brick red in the light theme and near black in the dark one. */
 @font-face { font-family: Besley; src: url(/fonts/besley-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: Besley; src: url(/fonts/besley-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
-:root { --battle-font: Besley, serif; }
-.stage { background: #332b25; }
-.tag { background: #f3ead3; border-left-color: #2f5788; }
-.tag--confederate { border-left-color: #a8382a; }
-.hour { position: absolute; right: var(--s2); bottom: var(--s2); margin: 0; padding: 0 var(--s2); background: #f3ead3; color: #1f1914; font-family: Besley, serif; font-weight: 700; font-size: 17px; pointer-events: none; }
+:root:root { --battle-font: Besley, serif; }
+:root:root { --deep: #1d1612; --gold: #f2c14e;
+  --bg: #6b2820; --surface: #5a211a; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #b06a5c; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #a8382a; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #14090a; --surface: #1f1112; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #3a2432; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #14090a; --surface: #1f1112; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #3a2432; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
+.battle h1, .chapter h2, .prose h2 { font-weight: 700; }
+.theatre .lesson dt { color: #ffa08a; }
+.theatre .lesson div:first-child dt { color: #9fc0ff; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
+.tag { border-bottom-color: #8fb0ff; }
+.tag--confederate { border-bottom-color: #ff7a60; }
+.hour { position: absolute; right: var(--s4); top: calc(var(--s8) + var(--s2)); margin: 0; color: #f6e9d4; font-family: Besley, serif; font-weight: 700; font-size: 22px; text-shadow: 0 1px 3px #000, 0 0 12px #000; }
 .is-flat .hour { display: none; }
+@media (max-width: 599px) { .hour { right: auto; left: max(var(--margin), calc((100% - var(--maxw)) / 2)); top: calc(var(--s8) + var(--s9)); } }
 .k--union { background: #2f5788; } .k--confederate { background: #a8382a; } .k--down { background: #8d8778; }
 /* Three columns of ranges have to fit a phone and the side panel, so they may wrap. */
 .prose td, .prose th { white-space: normal; padding-inline: 0 var(--s2); }

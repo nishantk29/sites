@@ -12,13 +12,12 @@ The two worked examples are the sites front page (`sites/sites-hub`) and Gin Rum
 - The picture sits directly on the colour, with no frame. It must be fully visible on the first screen of a laptop and not cut off on a phone.
 
 ## Header
-- One quiet row, the same colour as the field under it, so it reads as part of the picture.
-- Coming next, after the first release: on phones the name at a modest size on the left and one menu button on the right (home, light or dark, help), with generous space around it.
-- One headline per page. Never repeat the name as a second title. Leave clear room before the picture, and put only what is needed on the first screen.
+
+One row, one solid band in the site's own deep colour: the logo and name, modest, on the left; one menu button on the right; nothing else (Nishant, 2026-12-22: "I like the header tho", on the NYC Trains mock-up). The menu holds Home, the family link (games: Game Night), light or dark, and help. It is built once: `menu()` in `packages/foundation/components.mjs`, turned on with `"menu": true` in a kit or design-system header marker. A page has one headline and never repeats the name as a second title. Leave clear room before the first picture.
 
 ## Footer
-- Short and calm: one band with a small "Made by hatethespurs" in the site's own type, Credits, and one link to the other sites.
-- No picture grids, no art strips, no oversized lines, no thin rules or boxes.
+
+Short and elegant (Nishant, 2026-12-22: "And the footer can be elegant"): one band in the same deep colour with generous space; "Made by hatethespurs" set small in the site's heading face; Credits and All sites as quiet links. At most one fine detail that belongs to the site (the front page: a thin rule in the seven sites' colours; Gin Rummy: a thin rule in its green). No pictures, grids, art strips or big type. Games turn on All sites with `"sites": true` in the footer marker.
 
 ## Type
 - The site's own display face for names and headings (games: Geist). The same face signs the footer.

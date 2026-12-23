@@ -182,9 +182,9 @@ export function guardLeave({ inProgress = () => false, isHost = () => false, goH
     ? confirm({ title: 'End the game for everyone?', body: 'Everyone playing is taken out of the game. This can’t be undone.', ok: 'End game', cancel: 'Resume', danger: true })
     : confirm({ title: 'Leave this game?', body: saves ? 'Your game is saved. Open it again to pick up where you left off.' : 'You will lose this game if you leave.', ok: 'Leave', cancel: 'Resume' }));
   doc.addEventListener('click', async (e) => {
-    const a = e.target.closest?.('.f-header-home, .f-header-gn');
+    const a = e.target.closest?.('.f-header-home, .f-header-gn, .f-nav__home');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    const logo = a.classList.contains('f-header-home');
+    const logo = !a.classList.contains('f-header-gn');
     const playing = inProgress();
     if (!logo && !playing) return; // the Game Night link is a plain link when nothing is in progress
     e.preventDefault();
@@ -280,9 +280,12 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
   }
   rec.ac = new AbortController();
   const { d } = rec, { signal } = rec.ac;
-  const button = menuButton(doc);
+  // With the one-row header (its button opens #f-nav), the game's own choices go at the top of that menu and there is no
+  // second Menu button (owner ask 2026-12-22). Without it, the play bar keeps its own Menu button and sheet.
+  const nav = doc.getElementById?.('f-nav') ?? null;
+  const button = nav ? doc.querySelector('.f-nav-btn') : menuButton(doc);
   rec.button = button;
-  mount.append(button);
+  if (!nav) mount.append(button);
   const run = {
     home: () => { win.location.href = '/'; },
     help: () => { win.location.href = '/help'; },
@@ -291,19 +294,32 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
   // The menu holds one history entry from open until its action is settled, so Back closes the menu, or cancels the
   // confirm step that follows it, and never leaves the game.
   const letGo = async () => { const r = rec.release; rec.release = null; if (r) await r(); };
+  // The header menu already has Home, the family link, light/dark and help, so the game adds only what is its own.
+  const own = () => menuItems(config, ctx()).filter((i) => !nav || (i.id !== 'home' && i.id !== 'help'));
+  const fillNav = () => {
+    nav.querySelector('.f-nav__game')?.remove();
+    const list = mount.isConnected ? own() : []; // a screen without a play bar (the game's home) has no game choices
+    if (!list.length) return;
+    const row = (i) => node(doc, 'button', { class: `f-nav__item${i.danger ? ' f-nav__item--danger' : ''}`, type: 'button', 'data-menu': i.id },
+      node(doc, 'span', { class: 'f-menu__label' }, i.label), i.hint ? node(doc, 'span', { class: 'f-menu__hint' }, i.hint) : null);
+    nav.prepend(node(doc, 'div', { class: 'f-nav__game' }, ...list.map(row)));
+  };
   const open = () => {
+    if (nav) { nav.showPopover(); return; }
     d.replaceChildren(...menuView(menuItems(config, ctx()), { doc }));
     d.showModal();
     if (stack) rec.release = stack.layer(() => { rec.release = null; if (d.open) d.close(); rec.asking?.abort(); rec.button.focus(); });
   };
-  const close = async () => { if (d.open) d.close(); await letGo(); rec.button.focus(); };
-  button.addEventListener('click', open, { signal });
+  const close = async () => { if (nav?.matches(':popover-open')) nav.hidePopover(); if (d.open) d.close(); await letGo(); rec.button.focus(); };
+  if (nav) { nav.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fillNav(); }, { signal }); if (nav.matches(':popover-open')) fillNav(); }
+  else button.addEventListener('click', open, { signal });
   d.addEventListener('cancel', (e) => { e.preventDefault(); close(); }, { signal });
-  d.addEventListener('click', async (e) => {
+  (nav || d).addEventListener('click', async (e) => {
     if (e.target.closest('[data-menu-close]')) return close();
     const pick = e.target.closest('[data-menu]');
     if (!pick) return;
     const item = menuItems(config, ctx()).find((i) => i.id === pick.dataset.menu);
+    if (nav?.matches(':popover-open')) nav.hidePopover();
     if (d.open) d.close();
     let go = !!(item && run[item.id]);
     if (go && item.confirm) {

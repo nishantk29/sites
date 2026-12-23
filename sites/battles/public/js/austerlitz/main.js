@@ -1,5 +1,6 @@
 // Austerlitz's page: hands the shared player this battle's history, its art and its camera shots, and shows the hour.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import { create } from './watercolour.js';
 
@@ -30,4 +31,7 @@ const shots = [
 ];
 const whole = { x: -4, z: 0, dist: 180, yaw: 0, pitch: 0.6 };
 
-window.battle = mountPlayer({ battle, art, shots, whole, closest: 30, lowest: 0.17 });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole, closest: 30, lowest: 0.17 });
+window.battle = player;
+mountLessons({ player, battle, sides: ['napoleon', 'allies'], again: 0 });

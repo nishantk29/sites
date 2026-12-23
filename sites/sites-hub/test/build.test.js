@@ -71,7 +71,7 @@ test('the page is up to date with data/sites.json and credits the alias', () => 
 });
 
 test('the masthead holds the brand, and each site name is a heading', () => {
-  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
+  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><img class="nk-top__icon" src="\/favicon-dark\.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
   assert.equal((html.match(/<h2 class="site__name"/g) || []).length, sites.length);
 });
 
