@@ -45,10 +45,12 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <h2>The rules</h2>
     <ol class="f-rules">
       <li>Each word has four letters. The ladder starts on the first word and ends on the last.</li>
-      <li>Each new word must differ from the one before it by exactly one letter. Keep the other three letters in place.</li>
+      <li>To take a step, tap the letter you want to change, then tap its new letter. The other three stay where they are. A letter that already matches the word you are reaching for is filled in.</li>
       <li>Every word must be in the word list. The game rejects anything else.</li>
       <li>You cannot repeat a word on the same ladder.</li>
-      <li>Undo takes back your last word. There are no hints.</li>
+      <li>Undo takes back your last word. Restart clears the ladder.</li>
+      <li>Stuck? Hint points at the letter to change. Press it again and it takes the step for you. Every press is counted.</li>
+      <li>With a keyboard: the left and right arrows choose a letter, any letter key changes it, and Backspace undoes.</li>
     </ol>
   </section>
   <section class="f-textpage__section">
