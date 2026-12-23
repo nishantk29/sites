@@ -216,7 +216,7 @@ function start(m) {
   // ---- state
   const now = { target: new Vector3(), az: 0, el: 0, hw: 1, hh: 1, cover: 0, apart: 0, flow: 0, plume: 0, fill: 0, city: 0, day: 0, charge: 0, send: 0 };
   let shot = null, name = '', hover = null, pointed = null, dark = true, playing = !reducedQ.matches, angle = 0, flowT = 3.2;
-  let speed = 1, yaw = 0, pitch = 0, last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
+  let speed = 1, yaw = 0, pitch = 0, yawG = 0, pitchG = 0, vYaw = 0, vPitch = 0, track = [], last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
   let first = true, lightUp = reducedQ.matches ? 1 : 0, leftInset = 0, bottomInset = 0, lookX = 0, lookY = 0, wantX = 0, wantY = 0;
   let exposure = 1, burnGain = 1;
 
@@ -269,7 +269,7 @@ function start(m) {
     if (best.dataset.shot === name) return;
     name = plate || best.dataset.shot; shot = SHOTS[name];
     for (const s of sections) s.classList.toggle('is-on', s === best);
-    yaw = 0; pitch = 0;
+    yawG = 0; pitchG = 0; vYaw = 0; vPitch = 0;
     buildLabels();
   }
 
@@ -439,6 +439,18 @@ function start(m) {
     const fov = camera.fov * Math.PI / 180, tanV = Math.tan(fov / 2);
     const freeW = (w - leftInset) / w, freeH = (h - bottomInset) / h;
     const dist = (Math.max(now.hh / (tanV * freeH), now.hw / (tanV * camera.aspect * freeW)) * 1.02 + 2.5) * (plate ? plateFar : 1); // a still needs the whole plant in frame
+    // the view follows the finger a touch behind it, and keeps turning a little after a flick, slowing to a stop
+    if (!drag && (vYaw || vPitch)) {
+      yawG += vYaw * dt; pitchG = clamp(pitchG + vPitch * dt, -0.6, 0.9);
+      const slow = Math.exp(-dt * 3.2); vYaw *= slow; vPitch *= slow;
+      if (Math.abs(vYaw) < 0.02) vYaw = 0;
+      if (Math.abs(vPitch) < 0.02) vPitch = 0;
+      if (pitchG <= -0.6 || pitchG >= 0.9) vPitch = 0;
+      delta += Math.abs(vYaw) + Math.abs(vPitch);
+    }
+    const kd = still ? 1 : 1 - Math.exp(-dt * 16);
+    delta += Math.abs(yawG - yaw) + Math.abs(pitchG - pitch);
+    yaw += (yawG - yaw) * kd; pitch += (pitchG - pitch) * kd;
     lookX += (wantX - lookX) * k; lookY += (wantY - lookY) * k;
     delta += Math.abs(wantX - lookX) + Math.abs(wantY - lookY);
     const sway = moving ? Math.sin(flowT * 0.21) * 0.022 : 0;
@@ -478,7 +490,7 @@ function start(m) {
     composer.render();
     placeLabels();
     root.dataset.moving = moving ? 'yes' : 'no';
-    if (visible && (moving || delta > 0.002 || drag)) raf = requestAnimationFrame(frame);
+    if (visible && (moving || delta > 0.002 || drag || vYaw || vPitch)) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && visible) raf = requestAnimationFrame((ms) => { last = ms - 16; frame(ms); }); }
   function touched() { lastInput = performance.now(); wake(); }
@@ -499,7 +511,7 @@ function start(m) {
 
   // ---- input
   let drag = null;
-  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, far: 0 }; canvas.setPointerCapture(e.pointerId); touched(); });
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, yaw: yawG, pitch: pitchG, far: 0 }; vYaw = vPitch = 0; track = [[e.timeStamp, e.clientX, e.clientY]]; canvas.setPointerCapture(e.pointerId); touched(); });
   canvas.addEventListener('pointermove', (e) => {
     const r = canvas.getBoundingClientRect();
     if (!drag) {
@@ -510,8 +522,9 @@ function start(m) {
       return;
     }
     drag.far = Math.max(drag.far, Math.hypot(e.clientX - drag.x, e.clientY - drag.y));
-    yaw = drag.yaw - (e.clientX - drag.x) * 0.0045;
-    pitch = clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.6, 0.9);
+    yawG = drag.yaw - (e.clientX - drag.x) * 0.0045;
+    pitchG = clamp(drag.pitch + (e.clientY - drag.y) * 0.004, -0.6, 0.9);
+    track.push([e.timeStamp, e.clientX, e.clientY]); if (track.length > 8) track.shift();
     touched();
   });
   canvas.addEventListener('pointerup', (e) => {
@@ -522,6 +535,17 @@ function start(m) {
       if (pointed) jump(pointed);
       if (e.pointerType !== 'mouse') { pointed = null; tip.classList.remove('is-on'); }
     }
+    // a flick carries on a little: speed over the last 90 ms of the drag
+    if (drag && drag.far >= 6 && !reducedQ.matches && track.length > 1) {
+      const t1 = e.timeStamp, end = track[track.length - 1][0], recent = track.filter((t) => end - t[0] < 90);
+      // a slow phone sends few moves: always use at least the last two
+      if (recent.length < 2) recent.splice(0, recent.length, ...track.slice(-2));
+      // a finger that stopped before it lifted leaves the picture where it is
+      if (recent.length > 1 && t1 - end < 150) {
+        const a = recent[0], b = recent[recent.length - 1], dtm = Math.max(16, b[0] - a[0]) / 1000;
+        vYaw = clamp(-((b[1] - a[1]) / dtm) * 0.0045, -3, 3); vPitch = clamp(((b[2] - a[2]) / dtm) * 0.004, -1.5, 1.5);
+      }
+    }
     drag = null; wake();
   });
   canvas.addEventListener('pointercancel', () => { drag = null; });
@@ -529,7 +553,7 @@ function start(m) {
   canvas.addEventListener('keydown', (e) => {
     const turn = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
     if (!turn) return;
-    e.preventDefault(); yaw += turn[0]; pitch = clamp(pitch + turn[1], -0.6, 0.9); touched();
+    e.preventDefault(); yawG += turn[0]; pitchG = clamp(pitchG + turn[1], -0.6, 0.9); touched();
   });
   // the button says what pressing it will do, including after the machine has come to rest by itself
   let shown = null;
@@ -544,7 +568,7 @@ function start(m) {
     label(playing); touched();
   });
   speedIn.addEventListener('input', () => { speed = Number(speedIn.value) / 100; touched(); });
-  resetBtn.addEventListener('click', () => { yaw = 0; pitch = 0; touched(); });
+  resetBtn.addEventListener('click', () => { yawG = 0; pitchG = 0; vYaw = 0; vPitch = 0; touched(); });
   for (const t of document.querySelectorAll('.gt-term')) {
     const on = () => { hover = t.dataset.part; touched(); }, off = () => { hover = null; touched(); };
     t.addEventListener('pointerenter', on); t.addEventListener('pointerleave', off);
@@ -566,7 +590,7 @@ function start(m) {
   root.classList.add('is-live');
   pick(); theme(); resize();
   // for the browser checks
-  root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, quality: () => ({ ratio, ...lean }), shots: SHOTS, wake };
+  root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, coast: () => [vYaw, vPitch], quality: () => ({ ratio, ...lean }), shots: SHOTS, wake };
 }
 
 export function run(machine) {
