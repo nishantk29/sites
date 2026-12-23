@@ -45,7 +45,7 @@ test('home is always reachable: the kit brand link in the header on every screen
     assert.match(header, /class="f-header-help" href="\/help"/, `${name}: help icon goes to /help`);
     assert.match(header, /class="f-header f-header--game"/, `${name}: uses the kit header`);
   }
-  assert.match(index, /<!-- gk-header \{"name":"Code Breaker"\} --><header class="f-header f-header--game">/);
+  assert.match(index, /<!-- gk-header \{"name":"Code Breaker","menu":true\} --><header class="f-header f-header--game">/);
   assert.ok(index.indexOf('<header') < index.indexOf('<main'), 'header sits above every screen');
   assert.match(app, /guardLeave\(\{[^}]*goHome \}\)/); // the kit's logo handler, with this game's goHome
   assert.match(app, /function goHome\(\)/);
@@ -66,7 +66,7 @@ test('dark mode follows the system unless the shared light/dark choice is set; n
   assert.match(css, /:root\[data-theme="dark"\]\{[^}]*--f-bg:/, 'the shared choice can force dark');
   assert.ok(!/data-theme|theme-toggle|cb:theme/.test((index + notFound + app).replace(SHARED, '').replace(/<style>[\s\S]*?<\/style>/g, '')), 'no theme code of its own');
   assert.match(index, /<meta name="color-scheme" content="light dark">/);
-  assert.match(index, /<style>html\{background:#F4EFE6\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme="light"\]\)\{background:#171613\}\}html\[data-theme="dark"\]\{background:#171613\}<\/style>/);
+  assert.match(index, /<style>html\{background:#EDEFF5\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme="light"\]\)\{background:#11131B\}\}html\[data-theme="dark"\]\{background:#11131B\}<\/style>/);
   assert.match(notFound, /prefers-color-scheme:dark/);
 });
 

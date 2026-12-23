@@ -121,7 +121,7 @@ export function generated(pub) {
   const credits = JSON.parse(readFileSync(join(root, 'docs/credits.json'), 'utf8'));
   const entry = credits.apps.find((a) => a.app === folder);
   const themeAuto = /<html[^>]*data-theme-auto="(\w+)"/.exec(readFileSync(join(pub, 'index.html'), 'utf8'))?.[1] || '';
-  out.push([creditsPage({ name: args.name, logo: args.logo, entry, themeAuto }), join(pub, 'credits.html')]);
+  out.push([creditsPage({ name: args.name, logo: args.logo, entry, themeAuto, table: existsSync(join(pub, 'table.css')) }), join(pub, 'credits.html')]);
   return out;
 }
 

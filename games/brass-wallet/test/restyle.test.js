@@ -17,8 +17,8 @@ const startScreen = app.slice(app.indexOf('function startScreen()'), app.indexOf
 test('top bar and footer: the kit blocks on every page, and home is the kit template (2026-12-10)', () => {
   for (const page of ['index.html', 'help.html', '404.html', 'credits.html']) {
     const html = fs.readFileSync(`public/${page}`, 'utf8');
-    assert.match(html, /<!-- gk-header \{"name":"Brass Wallet"\} --><header class="f-header f-header--game">[\s\S]*f-header-gn[\s\S]*f-header-help/, page);
-    assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">[\s\S]*href="\/credits">Credits<\/a>[\s\S]*Made by hatethespurs/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Brass Wallet","menu":true\} --><header class="f-header f-header--game">[\s\S]*f-nav-btn/, page);
+    assert.match(html, /<!-- gk-footer \{"sites":true\} --><footer class="f-footer f-footer--game">[\s\S]*href="\/credits">Credits<\/a>[\s\S]*Made by hatethespurs/, page);
     assert.doesNotMatch(html, /All games/, page);
   }
   assert.ok(!/<nav class="top"|<header class="bar"|f-header--std|<footer/.test(app), 'no header or footer of its own');
@@ -69,8 +69,8 @@ test('colour: paper by default, the brown and gold palette in dark mode, guarded
   assert.match(css, /@media \(prefers-color-scheme:\s*dark\)\{\s*:root:not\(\[data-theme="light"\]\)\{/);
   assert.match(css, /:root\[data-theme="dark"\]\{/, 'the shared light/dark choice can force dark');
   assert.match(html, /<meta name="color-scheme" content="light dark">/);
-  assert.match(html, /<meta name="theme-color" content="#F6F1E7" media="\(prefers-color-scheme: light\)">/);
-  assert.match(html, /<meta name="theme-color" content="#1C1A17" media="\(prefers-color-scheme: dark\)">/);
+  assert.match(html, /<meta name="theme-color" content="#222C45" media="\(prefers-color-scheme: light\)">/);
+  assert.match(html, /<meta name="theme-color" content="#222C45" media="\(prefers-color-scheme: dark\)">/);
 });
 
 test('flat: no gradients, noise, rivets, ledger texture or radial coins in the shipped CSS and script', () => {

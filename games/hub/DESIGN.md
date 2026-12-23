@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. Warm paper, 2px ink borders, no resting shadows, Geist for everything. The games keep their own colour as each tile's cover; the hub's own action colour is ink.
+The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. A deep violet band carries the top bar, the lead picture (the pieces of a game night) and the footer; the games sit on a clean violet tint (a deeper violet in dark). Nothing is boxed: each game is its own glossy object in its own colour (`tools/art`), on open ground with its name under it. No resting shadows, Geist for everything (redesign, owner 2026-12-22).
 
 ## Patterns borrowed (2026-12-21)
 
@@ -20,13 +20,13 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 | Variable | Hub value |
 | --- | --- |
-| `--f-accent` | `#1B1A17` (ink: the primary button, a pressed filter, the install banner's primary) |
-| `--f-on-accent` | `#F4EFE6` |
+| `--f-accent` | `#17123A` (ink: the primary button, a pressed filter, the install banner's primary) |
+| `--f-on-accent` | `#EFECFF` |
 | `--f-display-font` | `"Geist"` |
-| `--f-bg` | `#F4EFE6` (warm paper) |
-| `--f-ink` | `#1B1A17` |
+| `--f-bg` | `#EFECFF` (violet tint) |
+| `--f-ink` | `#17123A` |
 
-`--f-line` is also set to the ink, because the family's outlined button uses it (the family default is white on black). Spacing `--f-s1..s8`, type `--f-fs-*`, the radius tokens and `--f-tap` come from the family file. The page's own muted text is `#4D4A42` (7.7:1 on the paper).
+`--f-line` is also set to the ink, because the family's outlined button uses it (the family default is white on black). Spacing `--f-s1..s8`, type `--f-fs-*`, the radius tokens and `--f-tap` come from the family file. The page's own muted text is `#4A4570`; the band is `#2A1F6E`.
 
 ## Fonts
 
@@ -36,13 +36,13 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 ## Buttons
 
-Exactly the family's three looks (the hub has no danger action), 4px corners, never a pill. **Play** on Tonight's pick is the one filled primary in the page; the sheet has its own Play primary (it is a separate screen). Players chips are secondary buttons with `aria-pressed`; a pressed chip takes the primary look. Labels are sentence case.
+One filled button per view and the rest are words (underlined), 4px corners, never a pill, no outlines. **Play** on Tonight's pick is the filled primary in the page; the sheet has its own (it is a separate screen). The chosen Players chip is filled. Labels are sentence case.
 
 ## Tiles and shelves
 
-- One template, `tile()` in `public/shelf.js`, for every game and helper tool: a link (`a.box`, so the page works without JavaScript) holding a colour cover with the game's mark, the name, one note ("2-6 players", "Today's puzzle") and "Works offline". No pills.
-- One border: 2px ink on every tile, the pick card and the sheet cover, in both themes. No per-game outline.
-- Even covers: `tone()` in `shelf.js` moves each game's colour into one OKLab lightness band per theme (light 0.70 to 0.78, dark 0.50 to 0.57) and caps the loudest chroma, keeping the hue. The mark is ink on every light cover and cream on every dark one (3:1 or better, `test/filter.test.js`). The tile carries both pairs (`--cl/--tl`, `--cd/--td`) and `styles.css` picks one as `--c/--t`.
+- One template, `tile()` in `public/shelf.js`, for every game and helper tool: a link (`a.box`, so the page works without JavaScript) holding the game's picture, the name, one note ("2-6 players", "Today's puzzle") and "Works offline". No pills, no borders. The lift and hard shadow appear only on hover and press.
+- Pictures are one set made by `tools/art` from rounded solids (`npm i` there, then `node tools/art/build.mjs`); each takes its colour from `games.js`. A new game needs an entry in `tools/art/objects.js`, in `ART` in `shelf.js` and in the `sw.js` precache list (`test/shelf.test.js` checks all three); until then it can only show its flat mark.
+- Colour: `tone()` in `shelf.js` moves each game's colour into one OKLab lightness band per theme, keeping the hue. It tints Tonight's pick. The tile carries both pairs (`--cl/--tl`, `--cd/--td`).
 - A shelf on a phone scrolls sideways under the thumb: it bleeds to the screen edge, snaps tile by tile (`scroll-snap-type:x mandatory`) and shows 42% wide tiles so the next one peeks in. From 64rem it lies flat, six across. The Daily puzzles and Helpers shelves are compact rows (`box--row`): stacked on a phone, two across from 40rem, five across from 64rem.
 - Collections are an id list in `shelf.js` (`COLLECTIONS`), not a games.js field. A visible game that no collection names lands on "More games", so unlocking a game never loses it.
 - Players chips: Any, 1, 2, 3-4, 5+. A game fits when its player range overlaps the choice. They filter every shelf and the pick; an emptied shelf hides; the choice is remembered on the device.
@@ -54,7 +54,7 @@ The kit's `<dialog class="f-sheet">`, opened with `showModal()`, so the browser 
 ## Accessibility and motion
 
 - Keyboard and focus: every control is a real button, link or input. Focus rings are 3px ink and sit 2-3px outside their control.
-- Text contrast is at least 4.5:1 on the paper and on every box colour.
+- Text contrast is at least 4.5:1 on the tint and on the band.
 - Taps are at least 44px.
 - Motion: a tile lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms); the sheet rises 12px and fades in over 160ms. One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
 - Shadows are hard offsets with no blur, and the box moves on transform only, so the shadow stays put.
@@ -77,7 +77,7 @@ Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from 
 
 ## 404 and error pages
 
-`public/404.html` and `public/error.html`, styled by `public/error.css`: paper ground (inlined before the stylesheet), the three-card mark, a heading, one short Geist sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
+`public/404.html` and `public/error.html`, styled by `public/error.css`: violet ground (inlined before the stylesheet), the three-card mark, a heading, one short Geist sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
 
 ## Build and tests
 

@@ -34,7 +34,7 @@ test('the error page fits the budget too (it has no CSS of its own; the scanned 
   assert.doesNotMatch(h, /<style|style="/);
   const links = [...h.matchAll(/<link rel="stylesheet" href="\/([^"]+)"/g)].map((m) => m[1]);
   // signature.css is the kit footer's own face (copied by sync-kit); the game's stylesheets are the two above.
-  assert.deepEqual(links.filter((l) => l !== 'signature.css'), ['family.css', 'styles.css']);
+  assert.deepEqual(links.filter((l) => l !== 'signature.css'), ['family.css', 'styles.css', 'table.css']);
   const scanned = new Set(mb.cssSources(pub).map((s) => s.file));
   for (const l of links.filter((x) => x !== 'signature.css')) assert.ok(scanned.has(l), l + ' is in the budget scan');
 });

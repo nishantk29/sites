@@ -68,7 +68,7 @@
 .vc-crest .ico{width:88px;height:88px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 .vc-tilt h2{font:800 clamp(2rem,9vw,2.75rem)/1.05 var(--f-display-font);color:#F6D98A;}
 .vc-text{color:#F3EAD3;font:500 var(--f-fs-md)/1.35 var(--f-ui-font)}
-.vc-status{padding:.15em .8em;border-radius:var(--f-r-inset);background:#E4B94E;color:#0C1626;font:800 var(--f-fs-xl)/1.2 var(--f-display-font);}
+.vc-status{padding:.15em .8em;border-radius:var(--f-r-inset);background:#E4B94E;color:#0C1626;font:800 var(--f-fs-xl)/1.2 var(--f-display-font)}
 .vc-roles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-height:30dvh;overflow:auto;padding:0;margin:0;text-align:left}
 .vc-roles li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--f-r-inset);background:rgba(8,14,26,.55);border:1px solid var(--f-muted)}
 .vc-roles li.a-good{border-color:#8EBAF3} .vc-roles li.a-evil{border-color:#F46E62}

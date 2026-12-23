@@ -90,7 +90,8 @@ for (const app of process.argv.slice(2)) {
     if (d.caps.length) dz.push(`all-caps labels (use sentence case): ${d.caps.slice(0, 3).join(' | ')}`);
     if (d.emoji.length) dz.push(`emoji used as UI: ${d.emoji.slice(0, 3).join(' | ')}`);
     if (fam && label === 'light' && d.groundLum < 0.7) dz.push('the page ground is dark in the light scheme (the family is warm paper)');
-    if (fam && !d.outlined) dz.push('no button has the 2px ink outline');
+    // Games on the table look (their own colour, nothing boxed; docs/redesign-direction.md) have no outlines.
+    if (fam && !d.outlined && !fs.existsSync(path.join(pub, 'table.css'))) dz.push('no button has the 2px ink outline');
     if (fam && d.restShadow) dz.push('a surface has a shadow at rest (the offset shadow is for hover and press only)');
     if (d.gradient) dz.push(`${d.gradient} gradient(s) on content`);
     if (label === 'light' && d.tap) dz.push(`${d.tap} control(s) under 44px`);

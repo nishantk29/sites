@@ -246,7 +246,8 @@ async function inkOf(page) {
 // match at least one. Worker-rendered sites (Reelmap, Policy Receipts, Manuals) are covered through the family specimen, which
 // loads the same shared CSS; their own one-off cards are checked by their app tests.
 const APP_PAGES = [
-  ['games/hub', [['.box', 'raised'], ['.f-btn--secondary:not([disabled])', 'raised']]],
+  // the buttons in the hub's violet band take the band's ink, so the page-ink rule is read on the pick's
+  ['games/hub', [['.box', 'raised'], ['.tonight .f-btn--secondary:not([disabled])', 'raised']]],
   ['sites/sites-hub', [['.nk-btn--primary', 'raised']]], // the front page has no cards; its one button is what it owns
 ];
 const appsWithPrimary = () => fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`).filter((g) => g !== 'games/hub' && fs.existsSync(path.join(ROOT, g, 'public/index.html')));

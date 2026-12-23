@@ -4,8 +4,8 @@
   "description": "A drawing game for 4 to 10 players. Everyone knows the secret word except the imposter. Take turns adding to one drawing, then vote on who was faking it.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4EFE6",
-  "theme_color": "#F4EFE6",
+  "background_color": "#FBE6F0",
+  "theme_color": "#FBE6F0",
   "icons": [
     {
       "src": "/icons/favicon.svg",
