@@ -20,6 +20,19 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('first run', () => {
+  test('"Start searching" is on the first screen of a small phone and of a laptop', async ({ page }) => {
+    test.skip(!preview, 'uses sample services');
+    await page.evaluate(() => localStorage.clear());
+    for (const [width, height] of [[360, 640], [390, 844], [1280, 800]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const done = page.getByTestId('setup-done');
+      await expect(done).toBeVisible();
+      const b = (await done.boundingBox())!;
+      expect(b.y + b.height, `${width}px`).toBeLessThanOrEqual(height);
+    }
+  });
+
   test.skip(!preview, 'uses sample services');
 
   test('asks which services you pay for and your VPN, saves them, then shows the search', async ({ page }) => {

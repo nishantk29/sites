@@ -200,12 +200,11 @@ a {
 .nk-top__icon {
   border-radius: 8px;
 }
-/* The closing scene: a length of film across a deep field of Reelmap's teal, signed large in the marquee face. */
+/* The closing field: Reelmap's deep teal, the sign-off in the marquee face, nothing else. */
 .nk-foot {
   border: 0;
   margin-top: var(--s8);
-  padding-top: var(--s9);
-  background: #0b2b2e url('/img/film-strip.svg') repeat-x center top / auto var(--s9);
+  background: #0b2b2e;
   color: #fff;
 }
 .nk-foot a {
@@ -216,22 +215,15 @@ a {
 }
 .nk-foot__in {
   flex-wrap: wrap;
-  padding-block: var(--s7) var(--s6);
+  padding-block: var(--s6);
 }
 .nk-foot .nk-foot__made {
   order: -1;
-  width: 100%;
   font-family: var(--font-display);
-  font-size: var(--nk-fs-h1);
+  font-size: var(--nk-fs-h2);
   line-height: var(--nk-lh-heading);
   font-weight: 700;
   white-space: normal;
-}
-@media (min-width: 48rem) {
-  .nk-foot .nk-foot__made {
-    font-size: var(--nk-fs-display-px);
-    line-height: var(--nk-lh-display);
-  }
 }
 /* The settings link stands where other sites have the light/dark button, at that button's size. */
 .nk-top__settings {
@@ -889,14 +881,34 @@ kbd {
 .setup-services-q {
   padding-top: var(--s7);
 }
+/* The way on stays at the foot of the screen, so "Start searching" is on the first screen however long the lists are. */
+.setup-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg);
+}
 .setup-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s3);
+  padding-block: var(--s3);
+}
+.setup-actions > .nk-btn--primary {
+  flex: 1 1 auto;
+}
+.setup-actions > .nk-btn--secondary {
+  background: var(--fill);
 }
 @media (max-width: 29.99rem) {
-  .setup-actions > * {
-    flex: 1 1 100%;
+  .setup-actions {
+    flex-wrap: nowrap;
+    gap: var(--s2);
+  }
+  .setup-actions > .nk-btn {
+    padding-inline: var(--s3);
+    white-space: nowrap;
   }
 }
 
