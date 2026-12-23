@@ -3,7 +3,8 @@ import { W, H, PAL, clamp, rng, rectsOverlap, label } from '../engine.js';
 
 export const meta = {
   id: 'starfall', name: 'Starfall', accent: PAL.lilac,
-  how: ['Drag to steer your ship, or use the arrow keys or Left and Right. It fires by itself.', 'Clear each wave. Every fifth wave is a boss with a lot of armour.', 'Pick up what the enemies drop: P adds shots, R fires faster, S gives a shield.'],
+  how: ['Drag to steer your ship. It fires by itself.', 'Clear each wave. Every fifth wave is a boss with a lot of armour.', 'Pick up what the enemies drop: P adds shots, R fires faster, S gives a shield.'],
+  keyHelp: 'Keys: the arrow keys steer.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], up: ['ArrowUp', 'w'], down: ['ArrowDown', 's'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'up', label: 'Up', hold: true }, { act: 'down', label: 'Down', hold: true }, { act: 'right', label: 'Right', hold: true }],

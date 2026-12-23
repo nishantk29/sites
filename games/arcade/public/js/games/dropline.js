@@ -3,7 +3,8 @@ import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'dropline', name: 'Dropline', accent: PAL.sky,
-  how: ['Drag sideways to move, tap to turn, flick down to drop. Or use the buttons or arrow keys.', 'Fill a row with no gaps to clear it. Clear more rows at once for more points.', 'Hold (C or the Hold button) saves a piece for later. The faint outline shows where it will land.'],
+  how: ['Drag sideways to move, tap to turn, flick down to drop. The buttons do the same.', 'Fill a row with no gaps to clear it. Clear more rows at once for more points.', 'Hold saves a piece for later. The faint outline shows where it will land.'],
+  keyHelp: 'Keys: arrows move and turn, Space drops, C holds.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], down: ['ArrowDown', 's'], rotate: ['ArrowUp', 'w', 'x'], drop: [' '], hold: ['c', 'Shift'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'right', label: 'Right', hold: true }, { act: 'rotate', label: 'Turn' }, { act: 'down', label: 'Down', hold: true }, { act: 'drop', label: 'Drop' }, { act: 'hold', label: 'Hold' }],
