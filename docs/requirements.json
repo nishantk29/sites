@@ -1287,6 +1287,15 @@
       "check": "packages/game-kit/table.css",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-145",
+      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
