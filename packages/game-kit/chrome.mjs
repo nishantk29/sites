@@ -20,7 +20,7 @@ export const HELP_ICON = helpIcon('f-help-link__icon');
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
 // 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
 // menu: the one-row bar, with the family link, light/dark and help behind one button (games move to it one at a time).
-export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true, menu = false }) {
+export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true, menu = true }) {
   const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   const famIcon = menu ? allIcon('f-family-link__icon') : GN_ICON;
   const famLink = family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${famIcon}<span class="f-family-link__label">${fam.label}</span></a>` : '';

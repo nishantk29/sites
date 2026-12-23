@@ -61,7 +61,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       const moving = !still.matches;
       if (moving) clock += dt;
       if (playing) {
-        t = Math.min(DURATION, t + dt * Number(speed.value));
+        t = Math.min(DURATION, t + dt * (Number(speed.value) || 1)); // "Read along" plays at normal speed; the lessons helper holds it at each step
         if (t >= DURATION) setPlaying(false);
         sync();
       }
@@ -86,13 +86,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
     function label(m) {
       const w = stage.clientWidth, h = stage.clientHeight;
       const placed = [];
-      // Words laid over the picture (the title and the telling) are obstacles: a name slides out from under them.
-      const box = stage.getBoundingClientRect();
-      const plates = [...stage.parentNode.querySelectorAll('.title, .chapter')].map((el) => el.getBoundingClientRect())
-        .filter((r) => r.bottom > box.top && r.top < box.bottom && r.width < box.width * 0.7)
-        .map((r) => ({ x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }));
       const focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
-    for (const { u, el } of tags) {
+      for (const { u, el } of tags) {
         const pose = poseAt(u.keys, t);
         const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
         const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
@@ -102,7 +97,6 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
         const bw = el.offsetWidth, bh = el.offsetHeight;
         let x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
         let y = p[1] * h - bh;
-        for (const q of plates) if (x < q.x + q.w + 6 && x + bw > q.x && y < q.y + q.h && y + bh > q.y) x = Math.min(w - bw - 4, q.x + q.w + 6);
         // Step a label down past any it would sit on.
         for (const q of placed) if (x < q.x + q.w && x + bw > q.x && y < q.y + q.h && y + bh > q.y) y = q.y + q.h + 2;
         placed.push({ x, y, w: bw, h: bh });
@@ -200,5 +194,5 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
   scrub.addEventListener('input', () => { setPlaying(false); seek(Number(scrub.value)); });
   $('scale').textContent = String(MEN_PER_FIGURE);
   sync();
-  return { seek, setPlaying, get t() { return t; }, get cam() { return cam; }, army };
+  return { seek, setPlaying, get t() { return t; }, get playing() { return playing; }, get cam() { return cam; }, army };
 }

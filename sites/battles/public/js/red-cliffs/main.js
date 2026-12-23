@@ -1,13 +1,14 @@
 // Red Cliffs' page: hands the shared player this battle's history, its art and its camera shots, and moves the camera
 // through each chapter so that it goes with the action.
 import { mountPlayer } from '../engine/player.js';
+import { readAlong } from '../engine/lessons.js';
 import { poseAt, chapterAt, smooth } from '../engine/timeline.js';
 import * as battle from './battle.js';
 import * as art from './night.js';
 
 // One shot per chapter: where the camera starts, how it moves by the chapter's end (`to`), and which unit it rides with.
 const WIDE = [
-  { x: 2, z: -5, dist: 124, yaw: 0.3, pitch: 0.29, to: { yaw: 0.02, dist: 108 } },
+  { x: 0, z: -3, dist: 190, yaw: 0.14, pitch: 0.32, to: { yaw: 0.02, dist: 162 } },
   { x: 8, z: 0, dist: 70, yaw: 0.55, pitch: 0.22, to: { yaw: 0.2, x: -4 } },
   { x: 0, z: -9, dist: 96, yaw: -0.55, pitch: 0.24, to: { yaw: -0.2, dist: 78 } },
   { x: 0, z: 2, dist: 52, yaw: 0.7, pitch: 0.19, ride: 'fireShips', to: { yaw: 0.35, dist: 46 } },
@@ -31,8 +32,9 @@ const field = document.getElementById('field');
 const tall = () => field.clientWidth < field.clientHeight * 0.9;
 const shots = (tall() ? TALL : WIDE).map(({ x, z, dist, yaw, pitch }) => ({ x, z, dist, yaw, pitch }));
 // Names would crowd a narrow picture, so a phone starts without them.
-if (tall()) document.getElementById('names').checked = false;
+if (innerWidth < 600 || tall()) document.getElementById('names').checked = false;
 const player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.12, closest: 24 });
+readAlong({ player, chapters: battle.CHAPTERS });
 
 // The strategy lines beside the picture, and the two "what if" versions.
 const { LESSONS, WHAT_IF } = battle;

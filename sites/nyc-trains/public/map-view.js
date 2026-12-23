@@ -11,12 +11,13 @@ import { bulletOf } from './trains.js';
 import { readableOn } from './contrast.js';
 import { consistOf, carSvg } from './cars.js';
 import { STYLES, RANKS, stationFeatures, shapeFeatures, openBounds, cityBounds, matchStations, nearestPx, isDark } from './mapgeo.js';
+import { applyScene } from './scene.js';
 
 const VENDOR = '/vendor/maplibre-gl/';
 const PAD = { top: 36, left: 36, bottom: 36, right: 100 }; // wider on the right, where the zoom buttons sit
 const FONT = ['Noto Sans Bold'];
 const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
-const THREE_KEY = 'nyc-trains:map3d', LINES_KEY = 'nyc-trains:lines', BIKES_KEY = 'nyc-trains:bikes-on';
+const THREE_KEY = 'nyc-trains:map3d', SLOW_KEY = 'nyc-trains:map3d-slow', LINES_KEY = 'nyc-trains:lines', BIKES_KEY = 'nyc-trains:bikes-on';
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let lib = null;
 const loadLib = () => lib ??= Promise.all([
@@ -45,7 +46,7 @@ function shapeImage(kind) {
 export function initMapView(ctx) {
   const $ = (id) => document.getElementById(id);
   const stage = $('map-stage'), status = $('map-status'), find = $('map-search'), found = $('map-found'), box = $('net-map'), tiles = $('map-tiles');
-  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: store.get(THREE_KEY) === '1', train: null, bikes: null, dock: null };
+  const S = { map: null, shapes: null, ready: false, styleDark: null, mode: 'open', tilesFailed: false, blank: false, trains: null, three: ((v) => (v === null ? store.get(SLOW_KEY) !== '1' : v !== '0'))(store.get(THREE_KEY)), train: null, bikes: null, dock: null };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const say = (t) => { status.textContent = t; status.hidden = !t; };
   const theme = () => isDark(document.documentElement.dataset.theme, matchMedia('(prefers-color-scheme: dark)').matches);
@@ -110,22 +111,29 @@ export function initMapView(ctx) {
     if (S.blank || m.getLayer('buildings-3d')) return;
     const src = Object.entries(m.getStyle().sources || {}).find(([, v]) => v.type === 'vector')?.[0];
     if (!src) return;
-    const dark = theme();
-    m.addLayer({
-      id: 'buildings-3d', type: 'fill-extrusion', source: src, 'source-layer': 'building', minzoom: 14,
-      filter: ['!=', ['get', 'hide_3d'], true],
-      paint: {
-        'fill-extrusion-color': dark ? '#34312b' : '#e2d9c8',
-        'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15, ['coalesce', ['get', 'render_height'], 8]],
-        'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-        'fill-extrusion-opacity': 0.85,
-      },
-    }, m.getLayer('tracks-casing') ? 'tracks-casing' : undefined); // under our lines, stations and names
+    applyScene(m, { dark: theme(), source: src, before: m.getLayer('tracks-casing') ? 'tracks-casing' : undefined });
   }
 
-  function set3d(on, animate = true) {
+  // A phone that cannot draw the 3D city at a steady pace gets the flat map instead, unless the person chose 3D themselves.
+  // Judged once, over about three seconds a little after the map has settled; the verdict is remembered for next time.
+  function watchSpeed() {
+    if (S.watched || store.get(THREE_KEY) !== null || !S.three) return;
+    S.watched = true;
+    setTimeout(() => {
+      const t0 = performance.now(); let n = 0;
+      const tick = (now) => {
+        if (!S.three || store.get(THREE_KEY) !== null || document.hidden || !box.offsetParent) return; // chosen, left or hidden: no verdict
+        n++;
+        if (now - t0 < 3000) { requestAnimationFrame(tick); return; }
+        if ((now - t0) / n > 36) { store.set(SLOW_KEY, '1'); box.dataset.flat = 'slow'; set3d(false, false, false); }
+      };
+      requestAnimationFrame(tick);
+    }, 3000);
+  }
+
+  function set3d(on, animate = true, remember = true) {
     S.three = on;
-    store.set(THREE_KEY, on ? '1' : '0');
+    if (remember) store.set(THREE_KEY, on ? '1' : '0');
     const b = $('map-3d');
     b.setAttribute('aria-pressed', String(on));
     box.dataset.view = on ? '3d' : '2d';
@@ -141,7 +149,7 @@ export function initMapView(ctx) {
       m.easeTo({ pitch: 55, bearing: -17, zoom: Math.max(m.getZoom(), 14.2), duration: d });
     } else {
       m.dragRotate.disable(); m.touchPitch.disable(); m.touchZoomRotate.disableRotation();
-      if (m.getLayer('buildings-3d')) m.removeLayer('buildings-3d');
+      if (m.getLayer('buildings-3d')) { m.removeLayer('buildings-3d'); loadStyle(false); } // the scene recoloured the basemap: draw it fresh
       m.easeTo({ pitch: 0, bearing: 0, duration: d });
     }
   }
@@ -173,7 +181,7 @@ export function initMapView(ctx) {
   function create(maplibregl) {
     const m = S.map = new maplibregl.Map({
       container: box, style: STYLES[theme() ? 'dark' : 'light'], bounds: bounds() || undefined, fitBoundsOptions: fitOptions(),
-      attributionControl: false, dragRotate: false, pitchWithRotate: true, touchPitch: false, maxZoom: 17, minZoom: 6, fadeDuration: 0, maxPitch: 65,
+      attributionControl: false, dragRotate: false, pitchWithRotate: true, touchPitch: false, maxZoom: 17, minZoom: 6, fadeDuration: 0, maxPitch: 72,
       pixelRatio: Math.min(devicePixelRatio || 1, S.three ? 1.5 : 2),
       maxBounds: [[-75.6, 39.7], [-71.5, 41.8]], cooperativeGestures: false,
     });
@@ -202,9 +210,10 @@ export function initMapView(ctx) {
       const failedTile = S.ready && !S.blank && e.sourceId === 'openmaptiles';
       if (failedStyle) { warn(true); loadStyle(true); } else if (failedTile) { S.tilesFailed = true; warn(true); }
     });
+    m.once('idle', () => { if (S.three) watchSpeed(); });
     m.on('idle', () => { if (S.ready && !S.blank && !S.tilesFailed) warn(false); S.tilesFailed = false; box.dataset.zoom = m.getZoom().toFixed(2); });
     m.on('zoomend', () => { box.dataset.zoom = m.getZoom().toFixed(2); });
-    m.on('movestart', (e) => { if (e.originalEvent) S.mode = null; });
+    m.on('movestart', (e) => { if (e.originalEvent) { S.mode = null; if (S.ride) { stopRide(); renderTrain(); } } });
     m.on('click', (e) => {
       const t = S.trains?.hit(e.point);
       if (t) { pickTrain(t[0]); reveal(); return; }
@@ -244,6 +253,7 @@ export function initMapView(ctx) {
   const stopNames = () => S.stopNames ??= new Map(stationsNow().filter((s) => s.sys === 'subway').flatMap((s) => (s.stopIds || []).map((id) => [id, s.name])));
   const mins = (t, now) => { const m = Math.round((t - now) / 60); return m <= 0 ? 'Now' : `${m} min`; };
   function pickTrain(id) {
+    if (S.ride && S.ride !== id) stopRide();
     if (id) setDock(null);
     S.train = id; S.trains.select(id);
     if (id) { ctx.select(null); say(''); }
@@ -256,12 +266,13 @@ export function initMapView(ctx) {
     const now = S.trains.now(), names = stopNames();
     const color = ctx.routeColorOf(route);
     const fg = readableOn(color.bg, color.fg);
-    const ahead = stops.map((s, i) => [s, times[i]]).filter(([, tt]) => tt >= now - 30).slice(0, 4);
+    const ahead = stops.map((s, i) => [s, times[i]]).filter(([, tt]) => tt >= now - 30).slice(0, S.ride === S.train ? 12 : 4);
     const info = S.trains.info();
     ctx.card(`<section class="card map-card" data-testid="train-card"><div class="train-head"><span class="bullet tb" style="background:#${esc(color.bg)};color:#${esc(fg)}">${esc(bulletOf(route))}</span>`
       + `<div class="train-dest"><h2>To ${esc(names.get(dest) || dest)}</h2><span>${esc(lineWord(route))}</span></div>`
       + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-card-close aria-label="Close train details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
       + (ahead.length ? `<ol class="train-next">${ahead.map(([s, tt]) => `<li><span>${esc(names.get(s) || s)}</span><span>${mins(tt, now)}</span></li>`).join('')}</ol>` : '<p class="train-note">At the end of its run.</p>')
+      + `<button type="button" class="ride" data-ride aria-pressed="${S.ride === S.train}">${S.ride === S.train ? 'Stop riding' : 'Ride along'}</button>`
       + carBlock(route)
       + `<p class="train-note">${info.offline ? 'Offline: times as of the last update.' : 'Place estimated from the next arrival times.'}</p></section>`);
   }
@@ -275,8 +286,38 @@ export function initMapView(ctx) {
       : `Usually ${esc(names)} cars, ${c.cars} to a train.`}</figcaption></figure>`;
   }
   const lineWord = (route) => (route.endsWith('X') ? `${bulletOf(route)} express` : bulletOf(route) === 'S' ? 'Shuttle' : `${route} train`);
-  function closeCard() { if (S.train) pickTrain(null); if (S.dock) pickDock(null); }
+  // Ride along: the camera stays on one train and turns to face the way it goes (in 3D). Dragging the map lets go.
+  function stopRide() { S.ride = null; cancelAnimationFrame(S.rideRaf); }
+  function ride(on) {
+    const m = S.map;
+    if (!on || !m || !S.train) { stopRide(); renderTrain(); return; }
+    S.ride = S.train; S.mode = null;
+    if (innerWidth < 768) stage.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' }); // map on top, the next stops just under it
+    m.easeTo({ zoom: Math.max(m.getZoom(), 15.2), pitch: S.three ? 62 : 0, duration: reduce.matches ? 0 : 700 });
+    let anchor = null;
+    const step = () => {
+      if (!S.ride) return;
+      const p = S.trains.points().find((q) => q.id === S.ride);
+      if (!p) { stopRide(); renderTrain(); return; }
+      const c = m.unproject([p.x, p.y]), at = m.getCenter();
+      const opts = { center: [at.lng + (c.lng - at.lng) * 0.25, at.lat + (c.lat - at.lat) * 0.25] };
+      if (S.three && !reduce.matches) {
+        anchor ??= c;
+        const dx = (c.lng - anchor.lng) * Math.cos(c.lat * Math.PI / 180), dy = c.lat - anchor.lat;
+        if (Math.hypot(dx, dy) > 5e-5) { // about 5 m of travel: a steady heading
+          const want = Math.atan2(dx, dy) * 180 / Math.PI, b = m.getBearing();
+          opts.bearing = b + ((want - b + 540) % 360 - 180) * 0.35; anchor = c;
+        }
+      }
+      m.jumpTo(opts);
+      S.rideRaf = requestAnimationFrame(step);
+    };
+    S.rideRaf = requestAnimationFrame(step);
+    renderTrain();
+  }
+  function closeCard() { stopRide(); if (S.train) pickTrain(null); if (S.dock) pickDock(null); }
   $('map-detail').addEventListener('click', (e) => {
+    if (e.target.closest('[data-ride]')) { ride(S.ride !== S.train); return; }
     if (e.target.closest('[data-card-close]')) { closeCard(); return; }
     const from = e.target.closest('[data-trip-from]');
     if (from && S.dock) { const d = S.bikes.dock(S.dock); setTripFrom(from.dataset.tripFrom === 'set' && d ? { lat: d.lat, lon: d.lon, name: d.name } : null); renderDock(); return; }
@@ -427,7 +468,7 @@ export function initMapView(ctx) {
     show() {
       if (!S.map && !starting) {
         starting = Promise.all([loadLib(), loadShapes(loadJson)]).then(([maplibregl, shapes]) => { S.shapes = shapes; create(maplibregl); if (S.pending) { S.map.jumpTo({ center: S.pending, zoom: 14 }); S.pending = null; } })
-          .then(() => { S.trains.setLines(lines); set3d(S.three, false); })
+          .then(() => { S.trains.setLines(lines); set3d(S.three, false, false); })
           .catch(() => { starting = null; say('The map could not start. Check your connection and reopen the map.'); });
       }
       starting?.then(() => S.trains?.show());

@@ -12,7 +12,7 @@ page({
   css: ['/css/theatre.css', '/css/cannae.css'],
   preload: '/fonts/cinzel-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre scrim">
+<div class="theatre">
 <div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
@@ -42,7 +42,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
@@ -62,7 +62,7 @@ page({
 <p>The floor spells the river AVFIDVS because Roman stonecutters wrote U as V.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Rome</th><th scope="col">Hannibal</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Rome</th><th scope="col">Hannibal</th></tr></thead>
   <tbody>
     <tr><th scope="row">Infantry</th><td>about 80,000</td><td>about 40,000</td></tr>
     <tr><th scope="row">Cavalry</th><td>about 6,000</td><td>about 10,000</td></tr>

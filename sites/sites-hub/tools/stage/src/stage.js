@@ -87,12 +87,7 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     sun.target.position.set(near, 0, 0); sun.position.set(near - 3.5, 7, 4.5); rim.position.set(4, 3, -5);
   };
 
-  // On the first screen of a wide window the words above push the canvas down, so its foot is below the fold. Draw the
-  // thing higher by half that, which centres it in the part you can see.
-  const hidden = () => (wide && !still ? Math.round(Math.max(0, canvas.getBoundingClientRect().top) / 2) : 0);
   const draw = (at) => {
-    const off = hidden();
-    if (off) camera.setViewOffset(W, H, 0, off, W, H); else camera.clearViewOffset();
     aim(at); renderer.render(scene, camera);
   };
 
@@ -112,15 +107,13 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     return c.length - 1;
   };
 
-  let lastOff = -1, at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
+  let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
   let drag = null, vel = 0, dirty = true;
   const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (seen && !lost && !document.hidden) {
       const target = where();
       let moving = dirty;
-      const off = hidden();
-      if (off !== lastOff) { lastOff = off; moving = true; }
       if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
       if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = true; }
@@ -132,10 +125,8 @@ export async function mount(canvas, sections, { still = false, only = null } = {
     requestAnimationFrame(tick);
   };
 
-  // the first section is only as tall as the room left under the words (site.css)
-  const room = () => document.documentElement.style.setProperty('--above', `${Math.round(sections[0].getBoundingClientRect().top + scrollY)}px`);
-  resize(); theme(); room(); at = where();
-  addEventListener('resize', () => { resize(); room(); dirty = true; });
+  resize(); theme(); at = where();
+  addEventListener('resize', () => { resize(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(canvas);

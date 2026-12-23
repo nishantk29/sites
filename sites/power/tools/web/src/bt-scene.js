@@ -69,10 +69,19 @@ export function buildBattery() {
   // ---- the town that draws on it in the evening
   const t = make('town'), lights = make('town');
   let h = 5; const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 26; i++) {
-    const x = 6 + (i % 13) * 3.3 + rnd() * 1.4, z = -30 - Math.floor(i / 13) * 7 - rnd() * 3, w = 1.1 + rnd() * 0.7, ht = 2.5 + rnd() * (i % 3 ? 4 : 9);
-    t.bb(x - w, x + w, FLOOR, FLOOR + ht, z - w, z + w, BT.TOWN, 0.08);
-    for (let y = FLOOR + 0.7; y < FLOOR + ht - 0.4; y += 0.85) for (let c = -w + 0.35; c < w - 0.2; c += 0.62) if (rnd() < 0.6) lights.bb(x + c - 0.14, x + c + 0.14, y, y + 0.36, z + w, z + w + 0.03, BT.WINDOW, 0.004);
+  // each building steps in as it rises, has a roof unit, and some carry a mast; windows on the front of every tier
+  for (let i = 0; i < 30; i++) {
+    const x = 6 + (i % 15) * 3 + rnd() * 1.4, z = -30 - Math.floor(i / 15) * 7 - rnd() * 3;
+    let w = 1.1 + rnd() * 0.8, d = 1.0 + rnd() * 0.8, y0 = FLOOR;
+    const tiers = 1 + Math.floor(rnd() * 2.6), total = 2.5 + rnd() * (i % 3 ? 4 : 9);
+    for (let k = 0; k < tiers; k++) {
+      const ht = k === tiers - 1 ? total - (total / tiers) * k : total / tiers;
+      t.bb(x - w, x + w, y0, y0 + ht, z - d, z + d, BT.TOWN, 0.16);
+      for (let y = y0 + 0.7; y < y0 + ht - 0.4; y += 0.85) for (let c = -w + 0.35; c < w - 0.2; c += 0.62) if (rnd() < 0.6) lights.bb(x + c - 0.14, x + c + 0.14, y, y + 0.36, z + d, z + d + 0.03, BT.WINDOW, 0.004);
+      y0 += ht; w *= 0.78; d *= 0.78;
+    }
+    t.bb(x - w * 0.6, x + w * 0.6, y0, y0 + 0.35, z - d * 0.6, z + d * 0.6, BT.TOWN, 0.08);
+    if (rnd() < 0.4) t.cyl([x, y0, z], [x, y0 + 1.6 + rnd() * 1.2, z], 0.045, M.GALV, 8);
   }
   const g = make('ground');
   g.bb(-14, 23, FLOOR - 0.3, FLOOR - 0.01, -14, 8.5, BT.SAND, 0.1);
