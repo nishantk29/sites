@@ -333,6 +333,11 @@ body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink
 .nk-foot .nk-foot__in::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgb(255 255 255 / .28)}
 .nk-foot a{color:var(--on-brand)}
 .nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700;font-size:var(--fs-body)}
+/* Settings sits in the same row, after Credits; the shared footer's note line is moved up beside it */
+.nk-foot .nk-foot__note{flex:0 0 auto;order:1;margin:0 auto 0 var(--s5);font-size:var(--nk-fs-small)}
+.nk-foot .nk-foot__made{order:2}
+@media (max-width:739px){.nk-foot .nk-foot__made{font-size:var(--fs-sub)}.nk-foot .nk-foot__note{margin-left:var(--s4)}}
+.nk-foot .nk-foot__note a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--on-brand);font-weight:var(--nk-w-bold);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* pages run edge to edge, so colour can; words keep to the measure */

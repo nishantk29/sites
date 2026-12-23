@@ -127,7 +127,7 @@ const attr = (html, re) => { const m = re.exec(html); return m ? unesc(m[1]) : u
 // The one app whose top bar may carry a settings link where the sun/moon button would be (owner, 2026-12-21: Reelmap follows the
 // device and keeps the manual light/dark choice on its Settings page). Every other app's header must still be exactly the
 // default one, button included. Add an app here only on an owner decision.
-const SETTINGS_LINK_APPS = new Set(['sites/reelmap', 'sites/power']);
+const SETTINGS_LINK_APPS = new Set(['sites/reelmap']);
 
 // Re-renders a header or footer from the arguments it shows; shared markup is exactly what chrome.mjs writes for them.
 export function isSharedChrome(el, app = '') {
