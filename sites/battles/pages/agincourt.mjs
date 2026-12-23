@@ -38,7 +38,7 @@ page({
     <p class="lesson__where">Used again at <a href="/gettysburg/">Gettysburg</a>, 1863, where one side held the hills.</p>
     <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the French cross the mud again</button>
   </div>
-  <details class="lesson__more"><summary>What happened</summary><p id="text">It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.</p></details>
+  <details class="lesson__more"><summary>More about this step</summary><p id="text">It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -59,45 +59,62 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <fieldset class="readings">
-  <legend>How big were the armies? Historians disagree. Pick an estimate to see it on the page.</legend>
-  <label><input type="radio" name="reading" value="curry"><span><b>12,000 French</b><span>against 9,000 English. Anne Curry</span></span></label>
-  <label><input type="radio" name="reading" value="mortimer" checked><span><b>15,000 French</b><span>against 8,000 English. Ian Mortimer</span></span></label>
-  <label><input type="radio" name="reading" value="rogers"><span><b>24,000 French</b><span>against 6,000 English. Clifford Rogers</span></span></label>
+  <legend>How big were the armies? <small>Historians disagree. Pick an estimate to see it on the page.</small></legend>
+  <label><input type="radio" name="reading" value="curry"><span class="estimate"><span class="estimate__who">Anne Curry</span><span class="estimate__sides"><span><i>French</i><b>12,000</b></span><span><i>English</i><b>9,000</b></span></span></span></label>
+  <label><input type="radio" name="reading" value="mortimer" checked><span class="estimate"><span class="estimate__who">Ian Mortimer</span><span class="estimate__sides"><span><i>French</i><b>15,000</b></span><span><i>English</i><b>8,000</b></span></span></span></label>
+  <label><input type="radio" name="reading" value="rogers"><span class="estimate"><span class="estimate__who">Clifford Rogers</span><span class="estimate__sides"><span><i>French</i><b>24,000</b></span><span><i>English</i><b>6,000</b></span></span></span></label>
 </fieldset>
 <h2>Reading the picture</h2>
-<p>One figure stands for about <span id="scale">40</span> soldiers. North is at the top, so the French start above and the English below. A figure that falls loses its paint and stays on the page as a pen drawing.</p>
+<p>One figure stands for about <span id="scale">40</span> soldiers. North is at the top, so the French start above and the English below.</p>
+<p>A figure that falls loses its paint and stays on the page as a pen drawing.</p>
 <ul class="key">
-  <li><i class="k k--england"></i> White with a red cross: Henry’s army, mostly English and Welsh archers</li>
-  <li><i class="k k--france"></i> Blue, rose and green over steel: the French</li>
-  <li><i class="k k--fallen"></i> Bare vellum: the dead</li>
+  <li><i class="k k--england"></i><span>White with a red cross: Henry’s army, mostly English and Welsh archers</span></li>
+  <li><i class="k k--france"></i><span>Blue, rose and green over steel: the French</span></li>
+  <li><i class="k k--fallen"></i><span>Bare vellum: the dead</span></li>
 </ul>
 </aside>
 <div class="prose__main">
 <h2>The strategy: use the ground</h2>
-<p>The English army was smaller, tired and mostly archers. The French had far more men, and most of them were knights who needed room to charge. The field was narrow, with woods on both sides, and soaked by a night of rain. Numbers meant little there.</p>
-<p>The English archers stood at the sides and shot across the field. The French horsemen were turned back by arrows and stakes. The men on foot crossed the mud in heavy armour, arrived tired, and were squeezed together until they could hardly fight. A bigger army lost to the ground it had to cross.</p>
-<h2>What happened next</h2>
-<p>Henry marched on to Calais and sailed home. He came back, took Normandy, and in 1420 the Treaty of Troyes made him heir to the French throne and husband of Charles VI’s daughter Catherine. The king’s own son was cut out.</p>
-<p>Henry never wore that crown. He died in August 1422, seven weeks before Charles. The war went on for another thirty years, and by 1453 the English had lost everything in France except Calais.</p>
+<ul class="points">
+  <li><strong>The armies.</strong> The English army was smaller, tired and mostly archers. The French had far more men, and most of them were knights who needed room to charge.</li>
+  <li><strong>The ground.</strong> The field was narrow, with woods on both sides, and soaked by a night of rain. Numbers meant little there.</li>
+  <li><strong>The archers.</strong> The English archers stood at the sides and shot across the field. The French horsemen were turned back by arrows and stakes.</li>
+  <li><strong>The men on foot.</strong> The men on foot crossed the mud in heavy armour, arrived tired, and were squeezed together until they could hardly fight.</li>
+</ul>
+<p class="takeaway">A bigger army lost to the ground it had to cross.</p>
 <h2>Why the numbers differ</h2>
 <p>The English priest who watched from the baggage counted more than 60,000 French against 6,000 English. No modern historian accepts the first figure. The argument now is about which records to trust.</p>
-<ul>
-  <li><strong>About 12,000.</strong> Anne Curry works from pay and tax records. They show a plan to raise 9,000 men, and she allows for others who joined. She also finds more English than the chronicles do, about 9,000.</li>
-  <li><strong>14,000 to 15,000.</strong> Ian Mortimer starts from the Duke of Berry’s herald, who lists 10,000 men-at-arms, and adds 4,000 to 5,000 archers and crossbowmen. He calls 15,000 against 8,000 or 9,000 the widest gap that is credible.</li>
-  <li><strong>About 24,000.</strong> Clifford Rogers accepts the same 10,000 men-at-arms, then counts the armed servant who came with each of them. He puts the English at about 6,000.</li>
-</ul>
-<p>French pay records for the battle do not survive in full, so nobody can settle it. The picture opens on the middle estimate. How each total splits between the parts of the army is our own estimate.</p>
-<h2>The dead</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th scope="col">Source</th><th scope="col">French</th><th scope="col">English</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">The English priest</th><td>three dukes, five counts, more than 90 other lords, over 1,500 knights and 4,000 to 5,000 other nobles</td><td>the Duke of York, the Earl of Suffolk, two new knights and nine or ten others</td></tr>
-    <tr><th scope="row">Monstrelet</th><td>no total in the chapters used here</td><td>about 1,600</td></tr>
-    <tr><th scope="row">English records</th><td>no count</td><td>at least 112</td></tr>
+<div class="table-wrap"><table class="compare compare--cards" role="table">
+  <caption class="vh">Three modern estimates of the two armies</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Historian</th><th scope="col" role="columnheader">French</th><th scope="col" role="columnheader">English</th><th scope="col" role="columnheader">How they get there</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Anne Curry</th><td role="cell" class="num" data-label="French">About 12,000</td><td role="cell" class="num" data-label="English">About 9,000</td><td role="cell" class="wide" data-label="How she gets there">Works from pay and tax records. They show a plan to raise 9,000 men, and she allows for others who joined. She also finds more English than the chronicles do.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Ian Mortimer</th><td role="cell" class="num" data-label="French">14,000 to 15,000</td><td role="cell" class="num" data-label="English">8,000 or 9,000</td><td role="cell" class="wide" data-label="How he gets there">Starts from the Duke of Berry’s herald, who lists 10,000 men-at-arms, and adds 4,000 to 5,000 archers and crossbowmen. He calls 15,000 against 8,000 or 9,000 the widest gap that is credible.</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Clifford Rogers</th><td role="cell" class="num" data-label="French">About 24,000</td><td role="cell" class="num" data-label="English">About 6,000</td><td role="cell" class="wide" data-label="How he gets there">Accepts the same 10,000 men-at-arms, then counts the armed servant who came with each of them. He puts the English at about 6,000.</td></tr>
   </tbody>
 </table></div>
+<p class="note">French pay records for the battle do not survive in full, so nobody can settle it. The picture opens on the middle estimate. How each total splits between the parts of the army is our own estimate.</p>
+<h2>The dead</h2>
+<div class="table-wrap"><table class="compare compare--stack" role="table">
+  <caption class="vh">The dead on each side, by who counted</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Who counted</th><th scope="col" role="columnheader">French dead</th><th scope="col" role="columnheader">English dead</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">The English priest</th>
+      <td role="cell" data-label="French dead"><ul><li>Three dukes</li><li>Five counts</li><li>More than 90 other lords</li><li>Over 1,500 knights</li><li>4,000 to 5,000 other nobles</li></ul></td>
+      <td role="cell" data-label="English dead"><ul><li>The Duke of York</li><li>The Earl of Suffolk</li><li>Two new knights</li><li>Nine or ten others</li></ul></td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Monstrelet</th>
+      <td role="cell" class="none" data-label="French dead">No total in the chapters used here</td>
+      <td role="cell" class="num" data-label="English dead">About 1,600</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">English records</th>
+      <td role="cell" class="none" data-label="French dead">No count</td>
+      <td role="cell" class="num" data-label="English dead">At least 112</td></tr>
+  </tbody>
+</table></div>
+<h2>After the battle</h2>
+<p>Henry marched on to Calais and sailed home. He came back, took Normandy, and in 1420 the Treaty of Troyes made him heir to the French throne and husband of Charles VI’s daughter Catherine. The king’s own son was cut out.</p>
+<p>Henry never wore that crown. He died in August 1422, seven weeks before Charles. The war went on for another thirty years, and by 1453 the English had lost everything in France except Calais.</p>
 <h2>What is uncertain</h2>
-<ul>
+<ul class="points">
   <li><strong>Where it happened.</strong> The picture uses the traditional site between Azincourt and Tramecourt. Archaeologists have searched there and found no trace of the battle, and some historians now look elsewhere nearby.</li>
   <li><strong>Where the archers stood.</strong> The English priest says there were archers between the three groups of men-at-arms as well as on the wings. Not every historian agrees. The picture follows the priest.</li>
   <li><strong>The stakes.</strong> The accounts say each archer had one. That they were pulled up and planted again after the advance is a sensible guess, not something a witness wrote down.</li>
@@ -105,21 +122,37 @@ page({
   <li><strong>Distances and timing.</strong> No one measured them. Every position here is an estimate.</li>
 </ul>
 <h2>About the art</h2>
-<p>The page is our own work in the manner of books painted in Paris around 1410, when workshops there set blue-hilled landscapes under deep blue skies and filled the margins with gold ivy leaves. The style belongs to the exact years of the battle. The painter known today as the <a href="https://www.oxfordreference.com/display/10.1093/oi/authority.20110803095520471">Boucicaut Master</a> is named after a prayer book made for Marshal Boucicaut, who helped lead the French vanguard, was captured here and died a prisoner in England.</p>
-<p>So this is the losing side’s art. It is not a copy of any one picture, and it is not evidence of what the field looked like. The banners follow the arms of the commanders, simplified. Clothing colours are chosen so the sides are easy to tell apart.</p>
+<ul class="points">
+  <li><strong>The style.</strong> The page is our own work in the manner of books painted in Paris around 1410, when workshops there set blue-hilled landscapes under deep blue skies and filled the margins with gold ivy leaves. The style belongs to the exact years of the battle.</li>
+  <li><strong>The painter.</strong> The painter known today as the <a href="https://www.oxfordreference.com/display/10.1093/oi/authority.20110803095520471">Boucicaut Master</a> is named after a prayer book made for Marshal Boucicaut, who helped lead the French vanguard, was captured here and died a prisoner in England.</li>
+  <li><strong>How to read it.</strong> So this is the losing side’s art. It is not a copy of any one picture, and it is not evidence of what the field looked like.</li>
+  <li><strong>Banners and colours.</strong> The banners follow the arms of the commanders, simplified. Clothing colours are chosen so the sides are easy to tell apart.</li>
+</ul>
 <h2>Sources</h2>
-<ul>
-  <li><a href="${GESTA}">The Deeds of Henry the Fifth</a>, by a priest who sat with the English baggage during the battle. New translation, University of Southampton (PDF).</li>
-  <li><a href="${MONSTRELET}">Enguerrand de Monstrelet, Chronicles</a>. A French writer of the next generation.</li>
-  <li><a href="${WAVRIN}">Jehan de Wavrin</a>, who says he was with the French army, aged fifteen. He wrote at least thirty years later and leaned on Monstrelet.</li>
-  <li><a href="${CURRY}">Anne Curry on the records of both armies</a>.</li>
-  <li><a href="${MORTIMER}">Ian Mortimer, 1415: Henry V’s Year of Glory, on the numbers</a>.</li>
-  <li><a href="${ROGERS}">Clifford Rogers’s estimate, in a 2009 report on the debate</a>.</li>
-  <li><a href="${HERITAGE}">British Heritage, Battle of Agincourt</a>, on the French order of battle and the English dead.</li>
-  <li><a href="${ARCHAEOLOGY}">The Agincourt Battlefield Archaeology Project</a>, and two papers that question the traditional site: <a href="https://www.tandfonline.com/doi/abs/10.1163/157407705774928935">an alternative location</a> (2005) and <a href="https://www.cambridge.org/core/books/abs/journal-of-medieval-military-history-xxi/battle-is-its-ground-conflict-analysis-and-a-case-study-of-agincourt-1415/441B4B7113BEA8923B97A6D097899E5F">A Battle is Its Ground</a> (2023).</li>
-  <li><a href="https://www.britannica.com/event/Hundred-Years-War/From-the-Treaty-of-Bretigny-to-the-accession-of-Henry-V-1360-1413">Britannica, Hundred Years’ War</a>, on the treaty and what followed.</li>
-  <li><a href="${CROWD}">A mathematical model of the crowd at Agincourt</a>, on why the front broke into heaps.</li>
-  <li><a href="http://employees.oneonta.edu/farberas/arth/marginal_matters/boucicaut_hours.html">Notes on the Boucicaut Hours</a>, for the borders and the marshal’s later life.</li>
+<h3>Chroniclers</h3>
+<ul class="sources">
+  <li><a href="${GESTA}">The Deeds of Henry the Fifth</a><span class="note">By a priest who sat with the English baggage during the battle. New translation, University of Southampton (PDF).</span></li>
+  <li><a href="${MONSTRELET}">Enguerrand de Monstrelet, Chronicles</a><span class="note">A French writer of the next generation.</span></li>
+  <li><a href="${WAVRIN}">Jehan de Wavrin</a><span class="note">He says he was with the French army, aged fifteen. He wrote at least thirty years later and leaned on Monstrelet.</span></li>
+</ul>
+<h3>Modern historians and writers</h3>
+<ul class="sources">
+  <li><a href="${CURRY}">Anne Curry</a><span class="note">On the records of both armies.</span></li>
+  <li><a href="${MORTIMER}">Ian Mortimer, 1415: Henry V’s Year of Glory</a><span class="note">On the numbers.</span></li>
+  <li><a href="${ROGERS}">Clifford Rogers</a><span class="note">His estimate, in a 2009 report on the debate.</span></li>
+  <li><a href="${HERITAGE}">British Heritage, Battle of Agincourt</a><span class="note">On the French order of battle and the English dead.</span></li>
+</ul>
+<h3>The battlefield</h3>
+<ul class="sources">
+  <li><a href="${ARCHAEOLOGY}">The Agincourt Battlefield Archaeology Project</a></li>
+  <li><a href="https://www.tandfonline.com/doi/abs/10.1163/157407705774928935">An alternative location</a> (2005)<span class="note">A paper that questions the traditional site.</span></li>
+  <li><a href="https://www.cambridge.org/core/books/abs/journal-of-medieval-military-history-xxi/battle-is-its-ground-conflict-analysis-and-a-case-study-of-agincourt-1415/441B4B7113BEA8923B97A6D097899E5F">A Battle is Its Ground</a> (2023)<span class="note">A paper that questions the traditional site.</span></li>
+</ul>
+<h3>Background</h3>
+<ul class="sources">
+  <li><a href="https://www.britannica.com/event/Hundred-Years-War/From-the-Treaty-of-Bretigny-to-the-accession-of-Henry-V-1360-1413">Britannica, Hundred Years’ War</a><span class="note">On the treaty and what followed.</span></li>
+  <li><a href="${CROWD}">A mathematical model of the crowd at Agincourt</a><span class="note">On why the front broke into heaps.</span></li>
+  <li><a href="http://employees.oneonta.edu/farberas/arth/marginal_matters/boucicaut_hours.html">Notes on the Boucicaut Hours</a><span class="note">For the borders and the marshal’s later life.</span></li>
 </ul>
 </div>
 </div>
