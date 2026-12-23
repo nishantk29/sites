@@ -1,0 +1,42 @@
+# TEMPORARY (removed before the fix is merged): runs the no-resting-shadow start-up many times side by side to catch the slow page.
+name: Diag shadow timing
+on:
+  pull_request:
+    paths: ['.diag/**', '.github/workflows/diag-shadow.yml']
+permissions:
+  contents: read
+env:
+  PW_VERSION: 1.65.2
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ['0/2', '1/2']
+        rep: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - run: npm ci
+      - name: Install Playwright
+        id: pw
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
+      - run: |
+          cd "$RUNNER_TEMP/pw"
+          npx playwright install chromium webkit >/dev/null
+          npx playwright install-deps chromium webkit >/dev/null 2>&1 || true
+      - name: Timing
+        run: SHARD=${{ matrix.shard }} APPS=5 PW_DIR="$RUNNER_TEMP/pw" node .diag/shadow-timing.mjs
