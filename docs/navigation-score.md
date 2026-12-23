@@ -48,48 +48,50 @@ A games front page's main task is starting a game. A site's is the one thing it 
 
 ## Scores
 
-Taken 2026-12-23 on the live pages. Phone is judged (counts plus a screenshot). Laptop is counted only, not viewed, so its by-eye marks copy the phone's and the main-action cap is not applied to it.
+Taken 2026-12-23 after the redesigns, against the live pages unless a row says otherwise. Phone is judged from the counts plus a screenshot of the first screen. Laptop is counted only (its by-eye marks copy the phone's; the main-action cap is applied only where I measured it). Inner screens were not re-checked, so "where you are" keeps its full mark everywhere. The 2026-12-22 scores (before the redesigns) are in the git history.
 
-| Site | Phone | Laptop | Cap hit (phone) | One fix |
+| Site | Phone | Laptop | Cap hit (phone) | The one change that raises it most |
 | --- | --- | --- | --- | --- |
-| Sites front page (hatethespurs) | 7 (clutter 4.5/6, ease 5/5) | 7 | text over animation | Keep text from scrolling over the cube animation (make the art stay behind its own band). |
-| Game Night | 7 (clutter 3.5/6, ease 5/5) | 8 | header | Drop the boxed card stack: one headline, one Play button, players filter behind a link. |
-| NYC Trains | 7 (clutter 4/6, ease 4.5/5) | 7.5 | header | Header to name + one menu button; "All sites" tap target is under 44px. |
-| Reelmap | 5 (clutter 5.5/6, ease 4.5/5) | 7 | header + main action below first screen + footer picture | Bring "Start searching" onto the first screen and drop the film-strip picture from the footer. |
-| Power | 8.5 (clutter 4.5/6, ease 5/5) | 8 | none | Move the cost key below the machine so words and picture stop competing (3D motion not scrolled). |
-| Manuals | 8 (clutter 4/6, ease 5/5) | 7.5 | none | Show about 8 brands, then "All brands"; 22 (phone) and 45 (laptop) choices lead the first screen. |
-| Policy Receipts | 7 (clutter 4/6, ease 5/5) | 8 | header | One search on the first screen (name or ZIP, not both) and header to one menu button. |
-| Battles | 7 (clutter 4.5/6, ease 5/5) | 9 | header | Header to one menu button and drop the second "Battles" title. |
-| Arcade | 7 (clutter 4.5/6, ease 4.5/5) | 7.5 | header | Remove the box around each game (box in box); one Play per game; explain "Saving... 0 of 9". |
-| Hearts | 7 (clutter 4/6, ease 5/5) | 8 | header | Take the grey "How a round goes" box off the first screen. |
+| Sites front page | 9.5 (clutter 5.5/6, ease 5/5) | 9.5 | none | Nothing material (the "Pick one for me" button repeats the six rows). I did not scroll it for text over the cube art, which was reported on the old version. |
+| Game Night | 7 (clutter 5.5/6, ease 4.5/5) | 9 | main action below first screen | Shrink the picture so "Play" is on the first phone screen (it sits about 125px below). |
+| NYC Trains | 7.5 (clutter 4/6, ease 4.5/5) | 7.5 | none | Fold the map buttons (3D, zoom, full screen, Lines, Bikes, key) into one layers button; give the map credit link a 44px target. |
+| Reelmap (live) | 5 (clutter 6/6, ease 4.5/5) | 5 | main action below first screen + footer picture | Ship PR 381 (Start searching on the first screen, plain footer). |
+| Power | 8.5 (clutter 4.5/6, ease 5/5) | 8.5 | none | Move the cost key below the machine; I did not scroll the 3D machine. |
+| Manuals | 10 (clutter 6/6, ease 5/5) | 9.5 | none | Nothing material on the first screen. |
+| Policy Receipts | 9.5 (clutter 5.5/6, ease 5/5) | 8.5 | none | Offer one search (name or ZIP, not both side by side) on the first screen. |
+| Battles | 7 (clutter 4.5/6, ease 5/5) | 7 | text over animation | Put the headline and button on a still band, or keep the moving scene away from the text. |
+| Arcade (live) | 8.5 (clutter 5/6, ease 4.5/5) | 7.5 | none | Ship PR 373; the live page still boxes each game inside a box. |
+| Hearts | 9.5 (clutter 5.5/6, ease 5/5) | 9.5 | none | Trim the first screen by one word (61, limit 60); nothing else material. |
+| Reelmap, PR 381 (not live) | 9.5 (clutter 6/6, ease 5/5) | 9.5 | none | Nothing material; the services list did not load in my test build, so the real first screen was not seen. |
+| Arcade, PR 373 (not live) | 9.5 (clutter 6/6, ease 5/5) | 9.5 | none | Nothing material; I did not check whether the brick picture moves. |
 
-Sites front page: the text-over-animation cap is Nishant's report from 2026-12-22; I did not reproduce it at two scroll stops (350 and 700px).
+Test notes: the draft rows are built from their branches and served from the repo, so they are not live. Text over animation is judged from whether the page moves (two shots 1.5s apart) and where its text sits; I did not scroll each page. Game addresses other than Arcade and Hearts can't be opened from this review setup, so the other games were served from `games/<name>/public` on current main.
 
-### Games (phone, front page)
+### Games (front page)
 
-The games' own addresses can't be opened from this review setup, so their front pages were served from `games/<name>/public` and counted. Every one is capped at 7 by the header (home, Game Night, light or dark, help). That one change moves all 22: header to the game name plus one menu button.
+All 22 now share one look: a lead picture, one primary button, a header of the name plus one menu button. None hits a cap except Council Night, whose Host button sits at the very edge of the first phone screen.
 
-| Game | Phone | Clutter | Layout |
+| Game | Phone | Laptop | Clutter |
 | --- | --- | --- | --- |
-| bluff-dice | 7 | 4/6 | not viewed, .5 assumed |
-| brass-wallet | 7 | 3.5/6 | viewed |
-| clue-board | 7 | 3.5/6 | viewed |
-| code-breaker | 7 | 5/6 | viewed |
-| council-night | 7 | 5/6 | not viewed, .5 assumed |
-| cribbage | 7 | 4.5/6 | not viewed, .5 assumed |
-| eights-wild | 7 | 4/6 | not viewed, .5 assumed |
-| four-groups | 7 | 4.5/6 | not viewed, .5 assumed |
-| gin-rummy | 7 | 5/6 | viewed |
-| imposter-night | 7 | 4/6 | not viewed, .5 assumed |
-| last-letter | 7 | 4.5/6 | not viewed, .5 assumed |
-| mafia-night | 7 | 4/6 | viewed |
-| number-path | 7 | 4.5/6 | viewed |
-| odd-card | 7 | 4/6 | not viewed, .5 assumed |
-| property-deal | 7 | 4/6 | not viewed, .5 assumed |
-| quest-night | 7 | 4.5/6 | not viewed, .5 assumed |
-| spades | 7 | 4/6 | viewed |
-| table-questions | 7 | 4.5/6 | not viewed, .5 assumed |
-| two-truths | 7 | 4/6 | not viewed, .5 assumed |
-| waystone | 7 | 4.5/6 | viewed |
-| whodunit-grid | 7 | 4.5/6 | not viewed, .5 assumed |
-| word-ladder | 7 | 4.5/6 | not viewed, .5 assumed |
+| bluff-dice | 10 | 10 | 6/6 |
+| brass-wallet | 9.5 | 9.5 | 5.5/6 |
+| clue-board | 9.5 | 9.5 | 5.5/6 |
+| code-breaker | 10 | 10 | 6/6 |
+| council-night | 7 | 10 | 6/6 |
+| cribbage | 10 | 10 | 6/6 |
+| eights-wild | 9.5 | 10 | 5.5/6 |
+| four-groups | 10 | 10 | 6/6 |
+| gin-rummy | 10 | 10 | 6/6 |
+| imposter-night | 9.5 | 9.5 | 5.5/6 |
+| last-letter | 10 | 10 | 6/6 |
+| mafia-night | 10 | 10 | 6/6 |
+| number-path | 10 | 10 | 6/6 |
+| odd-card | 9.5 | 10 | 5.5/6 |
+| property-deal | 9.5 | 10 | 5.5/6 |
+| quest-night | 10 | 10 | 6/6 |
+| spades | 10 | 10 | 6/6 |
+| table-questions | 10 | 10 | 6/6 |
+| two-truths | 10 | 10 | 6/6 |
+| waystone | 10 | 10 | 6/6 |
+| whodunit-grid | 10 | 10 | 6/6 |
+| word-ladder | 10 | 10 | 6/6 |
