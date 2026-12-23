@@ -40,6 +40,8 @@ export function start(fn: Listener): void {
 }
 
 export function navigate(path: string, replace = false): void {
+  // The menu is a popover: a link inside it does not close it, and this page changes without a reload.
+  document.querySelector<HTMLElement>('.nk-nav:popover-open')?.hidePopover();
   if (replace) history.replaceState(null, '', path);
   else history.pushState(null, '', path);
   listener();

@@ -39,13 +39,17 @@ export function renderSetup(main: HTMLElement, done: () => void): void {
           h('h2', { id: 'setup-vpn-h', class: 'section-h' }, 'Which VPN do you use?'),
           vpnPicker(null, (id) => (vpn = id)),
         ),
+        h('p', { class: 'small' }, 'Your answers stay in this browser. Change them any time in ', h('a', { href: '/settings' }, 'Settings'), '.'),
+      ),
+      h(
+        'div',
+        { class: 'setup-bar' },
         h(
           'div',
-          { class: 'setup-actions' },
+          { class: 'wrap setup-actions' },
           h('button', { class: 'nk-btn nk-btn--primary', type: 'button', 'data-testid': 'setup-done', onclick: () => finish(true) }, 'Start searching'),
           h('button', { class: 'nk-btn nk-btn--secondary', type: 'button', 'data-testid': 'setup-skip', onclick: () => finish(false) }, 'Skip for now'),
         ),
-        h('p', { class: 'small' }, 'Your answers stay in this browser. Change them any time in ', h('a', { href: '/settings' }, 'Settings'), '.'),
       ),
     ),
   );

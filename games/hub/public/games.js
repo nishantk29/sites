@@ -157,12 +157,12 @@ window.GAMES = [
   },
   {
     id: "propertydeal", visible: true, kind: "game",
-    name: "Property Deal",
+    name: "Rooftops",
     href: "https://propertydeal.hatethespurs.com",
     players: "2 to 5", min: 2, max: 5,
     situations: ["living-room", "dinner"], styles: ["one-phone", "no-setup"],
-    tag: "Collect three full sets of colour before anyone else.",
-    about: "A card game of plots, rent and takeovers. Pass one phone, or play the computer. Original rules and cards.",
+    tag: "Finish quarters of your town and be first to raise your roofs.",
+    about: "A town-building card game of plots, rent and landslides. Pass one phone, or play the computer. Original rules and cards.",
     color: "#FF6B4A", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><rect x="12" y="12" width="10" height="14" rx="2" style="fill:var(--c)"/><rect x="26" y="22" width="10" height="14" rx="2" style="fill:var(--c)"/>'
   },
@@ -212,12 +212,12 @@ window.GAMES = [
   },
   {
     id: "fourgroups", visible: true, kind: "game",
-    name: "Four groups",
+    name: "Gather",
     href: "https://fourgroups.hatethespurs.com",
     players: "Solo", min: 1, max: 1,
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
-    tag: "Sixteen words, four hidden groups. Four mistakes allowed.",
-    about: "Sort sixteen words into four groups of four. Each group has a difficulty, shown by colour, name and shape. A daily puzzle, unlimited practice, and a shareable result with no spoilers.",
+    tag: "Eighteen words hide four sets. How big is each one?",
+    about: "Link words that belong together and find four hidden sets of three to six. Fewer links scores better. A daily puzzle, unlimited practice, and a result you can share without spoilers.",
     color: "#7A2A6B", ink: "#FFFFFF",
     mark: '<rect x="6" y="7" width="8" height="8" rx="2"/><rect x="16" y="7" width="8" height="8" rx="2"/><rect x="26" y="7" width="8" height="8" rx="2"/><rect x="36" y="7" width="8" height="8" rx="2"/><g style="fill:none;stroke:var(--c);stroke-width:2.5"><rect x="7.5" y="20" width="5" height="5" rx="1"/><rect x="17.5" y="20" width="5" height="5" rx="1"/><rect x="27.5" y="20" width="5" height="5" rx="1"/><rect x="37.5" y="20" width="5" height="5" rx="1"/><rect x="7.5" y="33" width="5" height="5" rx="1"/><rect x="17.5" y="33" width="5" height="5" rx="1"/><rect x="27.5" y="33" width="5" height="5" rx="1"/><rect x="37.5" y="33" width="5" height="5" rx="1"/></g>'
   },

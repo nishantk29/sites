@@ -2,8 +2,8 @@
 // is never changed) or throws InvalidMove. The shuffle is seeded, so the same names and seed always play the same game.
 import { shuffle } from './card-table/cards.js';
 import {
-  COLOURS, ALL_COLOURS, RENT, SHED_BONUS, TOWER_BONUS, PLOT_VALUE, BLOCK_PARTY_AMOUNT, GIFT_AMOUNT, HAND_LIMIT,
-  START_HAND, DRAW_PER_TURN, DRAW_EMPTY_HAND, PLAYS_PER_TURN, SETS_TO_WIN, MAX_TURNS, buildDeck,
+  COLOURS, ALL_COLOURS, RENT, SHED_BONUS, TOWER_BONUS, PLOT_VALUE, SURVEY_MIN, SURVEY_MAX, BLOCK_PARTY_AMOUNT, GIFT_AMOUNT, HAND_LIMIT,
+  START_HAND, DRAW_PER_TURN, DRAW_EMPTY_HAND, PLAYS_PER_TURN, roofsToWin, MAX_TURNS, buildDeck,
 } from './cards-data.js';
 
 export class InvalidMove extends Error {
@@ -63,10 +63,14 @@ function draw(s, n) {
 // When the stock runs out, the discard (except its top card) is shuffled into a new stock.
 function recycle(s) {
   if (s.discard.length <= 1) return;
-  const top = s.discard.pop();
+  const top = s.discard[s.discard.length - 1];
+  // A card still being answered stays where it is: it is on show, so it must not be dealt into a hand.
+  const held = s.discard.filter((c) => c === top || c.id === s.pending?.card);
+  const rest = s.discard.filter((c) => !held.includes(c));
+  if (!rest.length) return;
   s.recycles += 1;
-  s.stock = shuffle(s.discard, `${s.seed}:${s.recycles}`);
-  s.discard = [top];
+  s.stock = shuffle(rest, `${s.seed}:${s.recycles}`);
+  s.discard = held;
 }
 
 function drawForTurn(s) {
@@ -84,12 +88,16 @@ export function rentFor(p, colour) {
   const n = Math.min(plotsIn(p, colour).length, 4);
   let amount = RENT[n];
   if (isFull(p, colour)) {
+    amount *= 2; // a finished quarter charges double
     for (const b of buildingsIn(p, colour)) amount += b.card.action === 'shed' ? SHED_BONUS : TOWER_BONUS;
   }
   return amount;
 }
 
 const valueOf = (card) => (card.kind === 'money' ? card.value : PLOT_VALUE);
+
+// The score: each finished quarter is worth its set size in roofs, and each building on it is one more.
+export const roofsOf = (p) => fullColours(p).reduce((t, c) => t + COLOURS[c].size + buildingsIn(p, c).length, 0);
 
 export function assetValue(p) {
   return p.bank.reduce((t, c) => t + c.value, 0) + p.pieces.filter((x) => x.card.kind !== 'building').reduce((t, x) => t + valueOf(x.card), 0);
@@ -116,13 +124,13 @@ function other(s, seat) {
 function checkEnd(s) {
   if (s.over) return;
   for (const [seat, p] of s.players.entries()) {
-    if (fullColours(p).length >= SETS_TO_WIN) {
-      s.over = true; s.winner = seat; s.endReason = 'sets';
+    if (roofsOf(p) >= roofsToWin(s.players.length)) {
+      s.over = true; s.winner = seat; s.endReason = 'roofs';
       return;
     }
   }
   if (s.turns >= MAX_TURNS) {
-    const score = (p) => [fullColours(p).length, assetValue(p)];
+    const score = (p) => [roofsOf(p), assetValue(p)];
     let best = 0;
     s.players.forEach((p, seat) => {
       const a = score(p);
@@ -191,7 +199,7 @@ function turnMove(s, a) {
       return;
     }
     if (card.kind === 'building') {
-      if (!isFull(p, a.colour) || !fullColours(p).includes(a.colour)) bad('buildings go on a full set you own');
+      if (!isFull(p, a.colour) || !fullColours(p).includes(a.colour)) bad('buildings go on a finished quarter you own');
       if (buildingsIn(p, a.colour).some((x) => x.card.action === card.action)) bad('only one of each building per set');
       p.pieces.push({ card, colour: a.colour });
       s.plays += 1;
@@ -219,23 +227,29 @@ function playToll(s, card, arg) {
   const colour = arg.colour;
   if (!card.colours.includes(colour)) bad('that toll card is not for that colour');
   if (plotsIn(me, colour).length === 0) bad('you need a plot in that colour to collect');
+  other(s, arg.seat);
   let amount = rentFor(me, colour);
   if (s.double) amount *= 2;
   s.double = false;
   s.plays += 1;
   s.discard.push(card);
-  openPending(s, { kind: 'toll', card, arg: { colour }, amount, targets: others(s) });
+  openPending(s, { kind: 'toll', card, arg: { colour }, amount, targets: [arg.seat] });
 }
 
 function others(s) {
   return s.players.map((_, seat) => seat).filter((seat) => seat !== s.turn);
 }
 
+export function surveyCount(p) {
+  const started = new Set(p.pieces.map((x) => x.colour)).size;
+  return Math.min(SURVEY_MAX, Math.max(SURVEY_MIN, started));
+}
+
 function playAction(s, card, arg) {
   const me = s.players[s.turn];
   switch (card.action) {
     case 'pocket':
-      me.hand.push(...draw(s, 2));
+      me.hand.push(...draw(s, surveyCount(me)));
       return;
     case 'twice':
       if (s.double) bad('Twice Over is already on');
@@ -247,7 +261,7 @@ function playAction(s, card, arg) {
       const theirs = them.pieces.find((x) => x.card.id === arg.theirs);
       if (!mine || !theirs) bad('pick a plot from each side');
       if (mine.card.kind === 'building' || theirs.card.kind === 'building') bad('buildings cannot be swapped');
-      if (isFull(me, mine.colour) || isFull(them, theirs.colour)) bad('full sets cannot be swapped');
+      if (isFull(me, mine.colour) || isFull(them, theirs.colour)) bad('finished quarters cannot be swapped');
       if (!mine.card.colours.includes(theirs.colour) || !theirs.card.colours.includes(mine.colour)) bad('those plots do not fit each other\'s set');
       const a = takeFromPieces(me, mine.card.id);
       const b = takeFromPieces(them, theirs.card.id);
@@ -260,14 +274,14 @@ function playAction(s, card, arg) {
     }
     case 'takeover': {
       const them = other(s, arg.seat);
-      if (!ALL_COLOURS.includes(arg.colour) || !isFull(them, arg.colour)) bad('pick a full set to take');
+      if (!ALL_COLOURS.includes(arg.colour) || !isFull(them, arg.colour)) bad('pick a finished quarter');
       return openPending(s, { kind: 'takeover', card, arg: { colour: arg.colour }, amount: 0, targets: [arg.seat] });
     }
     case 'pickpocket': {
       const them = other(s, arg.seat);
       const piece = them.pieces.find((x) => x.card.id === arg.piece);
       if (!piece || piece.card.kind === 'building') bad('pick a plot to take');
-      if (isFull(them, piece.colour)) bad('plots in full sets cannot be taken one at a time');
+      if (isFull(them, piece.colour)) bad('plots in finished quarters cannot be taken');
       if (!piece.card.colours.includes(arg.colour)) bad('that plot does not fit that set');
       return openPending(s, { kind: 'pickpocket', card, arg: { piece: arg.piece, colour: arg.colour }, amount: 0, targets: [arg.seat] });
     }
@@ -277,7 +291,7 @@ function playAction(s, card, arg) {
       other(s, arg.seat);
       return openPending(s, { kind: 'gift', card, arg: {}, amount: GIFT_AMOUNT, targets: [arg.seat] });
     case 'veto':
-      bad('Veto answers a card aimed at you');
+      bad('Refusal answers a card aimed at you');
       return undefined;
     default:
       bad('that card cannot be played this way');
@@ -301,36 +315,33 @@ function discardMove(s, a) {
   advanceTurn(s);
 }
 
-// Pays `amount` (or everything, if you hold less) from one player to another. Overpaying is fine; no change is given.
-function payment(s, from, to, ids) {
-  const assets = [
-    ...from.bank.map((card) => ({ id: card.id, value: card.value, bank: true, card })),
-    ...from.pieces.filter((x) => x.card.kind !== 'building').map((x) => ({ id: x.card.id, value: valueOf(x.card), bank: false, piece: x })),
-  ];
-  const total = assets.reduce((t, a) => t + a.value, 0);
-  return { assets, total };
-}
+// The plots that can be handed over when coins run out: any plot in a quarter that is not finished.
+export const loosePlots = (p) => p.pieces.filter((x) => x.card.kind !== 'building' && !isFull(p, x.colour));
 
+// Debts are paid in coins from the bank. Overpaying is fine and no change is given. If you hold fewer coins than you owe,
+// you pay them all and also hand one plot from an unfinished quarter into the collector's hand; with no such plot, the
+// collector draws one card instead.
 function settle(s, payer, receiver, amount, ids) {
-  const { assets, total } = payment(s, payer, receiver, ids);
-  const need = Math.min(amount, total);
+  const total = payer.bank.reduce((t, c) => t + c.value, 0);
+  const short = total < amount;
   if (new Set(ids).size !== ids.length) bad('pick each card once');
-  const picked = ids.map((id) => {
-    const a = assets.find((x) => x.id === id);
-    if (!a) bad('pick cards you hold to pay with');
-    return a;
+  const loose = loosePlots(payer);
+  const plots = ids.filter((id) => loose.some((x) => x.card.id === id));
+  const coins = ids.filter((id) => !plots.includes(id)).map((id) => {
+    const c = payer.bank.find((x) => x.id === id);
+    if (!c) bad('pay with coins from your bank');
+    return c;
   });
-  const sum = picked.reduce((t, a) => t + a.value, 0);
-  if (sum < need) bad(`pay at least ${need}`);
-  for (const a of picked) {
-    if (a.bank) {
-      payer.bank.splice(payer.bank.findIndex((c) => c.id === a.id), 1);
-      receiver.bank.push(a.card);
-    } else {
-      const piece = takeFromPieces(payer, a.id);
-      receiver.pieces.push(piece);
-    }
+  if (plots.length > (short && loose.length ? 1 : 0)) bad('plots are only handed over when your coins run short, and only one');
+  const sum = coins.reduce((t, c) => t + c.value, 0);
+  if (sum < Math.min(amount, total)) bad(`pay at least ${Math.min(amount, total)}`);
+  if (short && loose.length && !plots.length) bad('your coins are short: hand over one plot too');
+  for (const c of coins) {
+    payer.bank.splice(payer.bank.findIndex((x) => x.id === c.id), 1);
+    receiver.bank.push(c);
   }
+  if (plots.length) receiver.hand.push(takeFromPieces(payer, plots[0]).card);
+  else if (short) receiver.hand.push(...draw(s, 1));
 }
 
 function applyEffect(s, pd, seat) {
@@ -339,9 +350,12 @@ function applyEffect(s, pd, seat) {
   if (pd.kind === 'takeover') {
     const colour = pd.arg.colour;
     if (!isFull(them, colour)) return;
-    const moved = them.pieces.filter((x) => x.colour === colour);
-    them.pieces = them.pieces.filter((x) => x.colour !== colour);
-    me.pieces.push(...moved);
+    // Landslide: one plot (a wild first, else the newest) and every building on the quarter go back to their owner's hand.
+    const plots = plotsIn(them, colour);
+    const slid = plots.find((x) => x.card.kind === 'wild') ?? plots[plots.length - 1];
+    const gone = [slid, ...buildingsIn(them, colour)];
+    them.pieces = them.pieces.filter((x) => !gone.includes(x));
+    them.hand.push(...gone.map((x) => x.card));
   } else if (pd.kind === 'pickpocket') {
     const piece = them.pieces.find((x) => x.card.id === pd.arg.piece);
     if (!piece || isFull(them, piece.colour)) return;
@@ -361,11 +375,11 @@ function respondMove(s, a) {
     const card = takeFromHand(t, a.id);
     if (card.action !== 'veto') {
       t.hand.push(card);
-      bad('only Veto answers a card');
+      bad('only a Refusal answers a card');
     }
     s.discard.push(card);
   } else if (a.type === 'accept') {
-    if (PAYABLE.has(pd.kind)) bad('pay the amount, or Veto');
+    if (PAYABLE.has(pd.kind)) bad('pay the amount, or refuse');
     applyEffect(s, pd, seat);
   } else if (a.type === 'pay') {
     if (!PAYABLE.has(pd.kind)) bad('nothing to pay here');
@@ -409,34 +423,26 @@ export function legalMoves(state) {
 }
 
 function paymentOptions(t, amount) {
-  const assets = [
-    ...t.bank.map((c) => ({ id: c.id, value: c.value, money: true })),
-    ...t.pieces.filter((x) => x.card.kind !== 'building').map((x) => ({ id: x.card.id, value: valueOf(x.card), money: false })),
-  ];
-  const total = assets.reduce((n, a) => n + a.value, 0);
-  const need = Math.min(amount, total);
+  const coins = t.bank.map((c) => ({ id: c.id, value: c.value }));
+  const total = coins.reduce((n, a) => n + a.value, 0);
+  if (total < amount) {
+    const all = coins.map((c) => c.id);
+    const loose = loosePlots(t);
+    return loose.length ? loose.map((x) => [...all, x.card.id]) : [all];
+  }
   const pick = (order) => {
     const ids = [];
     let sum = 0;
     for (const a of order) {
-      if (sum >= need) break;
+      if (sum >= amount) break;
       ids.push(a.id);
       sum += a.value;
     }
     return ids;
   };
-  const cheapFirst = [...assets].sort((x, y) => (x.money === y.money ? x.value - y.value : x.money ? -1 : 1));
-  const bigFirst = [...assets].sort((x, y) => y.value - x.value);
-  const seen = new Set();
-  const out = [];
-  for (const ids of [pick(cheapFirst), pick(bigFirst)]) {
-    const key = ids.join('|');
-    if (!seen.has(key) && (need === 0 || ids.length)) {
-      seen.add(key);
-      out.push(ids);
-    }
-  }
-  if (!out.length) out.push([]);
+  const out = [pick([...coins].sort((x, y) => x.value - y.value))];
+  const big = pick([...coins].sort((x, y) => y.value - x.value));
+  if (big.join('|') !== out[0].join('|')) out.push(big);
   return out;
 }
 
@@ -456,7 +462,7 @@ function turnMoves(s) {
       }
     }
     if (card.kind === 'toll') {
-      for (const c of card.colours) if (plotsIn(p, c).length) moves.push({ type: 'act', id: card.id, arg: { colour: c } });
+      for (const c of card.colours) if (plotsIn(p, c).length) for (const seat of seats) moves.push({ type: 'act', id: card.id, arg: { colour: c, seat } });
     }
     if (card.kind === 'action') {
       switch (card.action) {
@@ -526,7 +532,7 @@ export function botMove(state) {
     }
     if (m.type === 'act') {
       const card = p.hand.find((c) => c.id === m.id);
-      if (card.kind === 'toll') return 6 + rentFor(p, m.arg.colour);
+      if (card.kind === 'toll') return 6 + rentFor(p, m.arg.colour) + Math.min(4, state.players[m.arg.seat].bank.reduce((t, c) => t + c.value, 0)) * 0.1;
       switch (card.action) {
         case 'takeover': return 9;
         case 'pocket': return 7;
@@ -581,4 +587,4 @@ export function actorOf(state) {
   return state.turn;
 }
 
-export const RULES = { HAND_LIMIT, PLAYS_PER_TURN, SETS_TO_WIN, MAX_TURNS, START_HAND };
+export const RULES = { HAND_LIMIT, PLAYS_PER_TURN, roofsToWin, MAX_TURNS, START_HAND };
