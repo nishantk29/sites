@@ -51,8 +51,8 @@ export function buildHydro() {
   crest.tube([[-1.45, 13.1, -15], [-1.45, 13.1, 0]], 0.05, M.STEEL, 6);
   // ---- the lake and the river: see-through water, so their depth shows on the cut side
   const lake = make('lake'), river = make('river');
-  lake.bb(-30, -5.02, FLOOR, 10.4, -16, 2.3, HY.LAKE, 0.01);
-  river.bb(15.6, 34, FLOOR, -0.9, -16, 2.3, HY.LAKE, 0.01);
+  lake.bb(-30, -5.02, FLOOR, 10.4, -16, 2.3, HY.LAKE, 0.3);
+  river.bb(15.6, 34, FLOOR, -0.9, -16, 2.3, HY.LAKE, 0.3);
   // ---- the intake: a steel gate frame and the bars that keep branches out
   const g = make('gate');
   for (let z = -0.1; z < 2.3; z += 0.3) g.cyl([GATE.x - 0.3, GATE.y - 1.4, z], [GATE.x - 0.3, GATE.y + 1.4, z], 0.05, M.STEEL, 6);

@@ -166,6 +166,8 @@ function start(m) {
     const ball = (color, size) => { const s = new Sprite(new SpriteMaterial({ map: glowTex, color, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false })); s.scale.setScalar(size); return s; };
     sunDisc = new Group(); // a hot middle in a wide warm halo
     sunDisc.add(ball(0xffa63d, 20), ball(0xffe7b0, 7), ball(0xffffff, 4));
+    // same spot, so draw order must be fixed: big halo first, hot middle last
+    sunDisc.children.forEach((c, i) => { c.renderOrder = i; });
     scene.add(sunDisc);
   }
   const flames = (m.flames || []).map((f) => {
@@ -184,7 +186,7 @@ function start(m) {
 
   const flows = m.flows ? m.flows(small) : [];
   const dust = makeDust(small ? 110 : 280, m.span || [-27, 19], m.floor), plume = m.plume ? makePlume(small ? 36 : 80, m.plume) : null;
-  for (const f of flows) scene.add(f.mesh, f.heads.mesh);
+  for (const f of flows) { scene.add(f.mesh, f.heads.mesh); if (f.trail) scene.add(f.trail.mesh); }
   scene.add(dust.mesh);
   if (plume) scene.add(plume.mesh);
 
@@ -242,12 +244,12 @@ function start(m) {
     burnGain = dark ? 1 : 0.55;
     finish.uniforms.vignette.value = 0;
     finish.uniforms.grain.value = 0;
-    for (const f of flows) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; f.heads.glow(dark); }
+    for (const f of flows) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; f.heads.glow(dark); if (f.trail) f.trail.glow(dark); }
     dust.glow(dark);
     if (plume) plume.glow(dark);
     for (const f of flames) { f.material.blending = dark ? AdditiveBlending : NormalBlending; f.material.needsUpdate = true; }
     // light added to a pale sky does not show, so by day the sun is painted on instead
-    if (sunDisc) for (const [i, s] of sunDisc.children.entries()) { s.material.blending = dark ? AdditiveBlending : NormalBlending; s.material.color.set((dark ? [0xffa63d, 0xffe7b0, 0xffffff] : [0xf2a21c, 0xee8c00, 0xf59b00])[i]); s.scale.setScalar((dark ? [20, 7, 4] : [18, 9, 6])[i]); s.material.needsUpdate = true; }
+    if (sunDisc) for (const [i, s] of sunDisc.children.entries()) { s.material.blending = dark ? AdditiveBlending : NormalBlending; s.material.color.set((dark ? [0xffa63d, 0xffe7b0, 0xffffff] : [0xf8c35c, 0xffd98a, 0xfffbe8])[i]); if (!dark) s.material.color.multiplyScalar([1, 1.5, 2.6][i]); /* over 1 so the output curve still leaves it bright */ s.scale.setScalar((dark ? [20, 7, 4] : [18, 9, 6])[i]); s.material.needsUpdate = true; }
     renderer.shadowMap.needsUpdate = true;
     wake();
   }
@@ -351,7 +353,7 @@ function start(m) {
     const avg = slowT / slowN; slowT = 0; slowN = 0;
     if (avg < 0.034) return;
     if (ratio > 1) { ratio = Math.max(1, ratio - 0.3); renderer.setPixelRatio(ratio); composer.setPixelRatio(ratio); }
-    else if (!lean.air) { lean.air = true; dust.mesh.visible = false; for (const f of flows) { const half = Math.floor(f.heads.n / 2); f.mesh.geometry.setDrawRange(0, half * 2); f.heads.mesh.geometry.setDrawRange(0, half); } }
+    else if (!lean.air) { lean.air = true; dust.mesh.visible = false; for (const f of flows) { const half = Math.floor(f.heads.n / 2); f.mesh.geometry.setDrawRange(0, half * 2); f.heads.mesh.geometry.setDrawRange(0, half); if (f.trail) f.trail.mesh.geometry.setDrawRange(0, half * (f.trail.n / f.heads.n)); } }
   }
 
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -470,6 +472,7 @@ function start(m) {
       f.material.opacity = on * (dark ? 0.9 : 0.85);
       f.heads.material.uniforms.opacity.value = on * (dark || m.solid ? 1 : 0.6); // thin streaks need their full strength on a pale sky
       f.mesh.visible = f.heads.mesh.visible = on > 0.02;
+      if (f.trail) { f.trail.mesh.visible = f.mesh.visible; f.trail.material.uniforms.opacity.value = f.heads.material.uniforms.opacity.value; f.trail.material.uniforms.scale.value = scale; }
       if (f.mesh.visible) { f.update(flowT, ground, focus, dark ? 1.35 : 1, dark); f.heads.material.uniforms.scale.value = scale; }
     }
     if (plume) {
@@ -483,7 +486,7 @@ function start(m) {
       // nothing behind or around the machine: no sky, floor, dots, fog, glow or moving air, only the shadow it casts
       dust.mesh.visible = false; scene.fog.near = 1e5; scene.fog.far = 2e5;
       finish.uniforms.shade.value = 0;
-      for (const f of flows) f.mesh.visible = f.heads.mesh.visible = false;
+      for (const f of flows) { f.mesh.visible = f.heads.mesh.visible = false; if (f.trail) f.trail.mesh.visible = false; }
       if (plume) plume.mesh.visible = false;
       if (sunDisc) sunDisc.visible = false;
     }
