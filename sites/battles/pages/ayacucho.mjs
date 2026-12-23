@@ -9,7 +9,7 @@ page({
   css: ['/css/theatre.css', '/css/ayacucho.css'],
   preload: '/fonts/ibarra-real-nova-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre scrim">
+<div class="theatre">
 <div class="title"><h1>Ayacucho</h1><p>9 December 1824, in the Andes of Peru. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="The battlefield carved from a block of white stone, seen from behind the patriot line, with a mountain at the far end. Small carved soldiers move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
@@ -38,7 +38,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
@@ -58,7 +58,7 @@ page({
 <p>The coat colours are chosen so you can tell the sides apart. In 1824 both armies wore mostly blue, grey and undyed cloth, and many soldiers on both sides had no full uniform at all.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Patriots</th><th scope="col">Royal army</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Patriots</th><th scope="col">Royal army</th></tr></thead>
   <tbody>
     <tr><th scope="row">Soldiers, by Sucre</th><td>5,780</td><td>9,310</td></tr>
     <tr><th scope="row">Soldiers, by the royal army’s own count</th><td></td><td>6,906</td></tr>

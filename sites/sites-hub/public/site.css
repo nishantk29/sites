@@ -19,13 +19,13 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 :root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
   --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
   --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}
-.site--receipts,.jump--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
-.site--nyctrains,.jump--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
-.site--reelmap,.jump--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
-.site--manuals,.jump--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
-.site--power,.jump--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
-.site--gamenight,.jump--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
-.site--battles,.jump--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
+.site--receipts,.jump--receipts,.tick--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
+.site--nyctrains,.jump--nyctrains,.tick--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
+.site--reelmap,.jump--reelmap,.tick--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
+.site--manuals,.jump--manuals,.tick--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
+.site--power,.jump--power,.tick--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
+.site--gamenight,.jump--gamenight,.tick--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
+.site--battles,.jump--battles,.tick--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
 
 /* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
 .key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
@@ -44,37 +44,73 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 :root[data-theme="dark"] :is(.nk-top,.nk-foot){--band:#220812}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nk-top,.nk-foot){--band:#220812}}
 .nk-top{position:static;border:0}
-.nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s2) 0}
+.nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;min-height:56px}
 .nk-top__brand{display:inline-flex;align-items:center;gap:var(--s3);min-height:var(--control-h);min-width:0;font-family:var(--font-display);color:inherit;text-decoration:none}
 .nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
 .mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
 
-/* The first words: the six sites in one sentence, each name a way down to it. */
-.intro{display:grid;gap:var(--s5);justify-items:start;padding:var(--s5) 0 var(--s6)}
-.intro__line{margin:0;max-width:30em;font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-lead);color:var(--ink)}
-.jump{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.14em;text-underline-offset:.2em;padding-block:var(--s2)}
-.jump:hover{text-decoration-thickness:.26em}
+/* The first screen: how many there are, then every one of them as a band of its own colour with its picture. Rows on a phone held
+   upright, columns where the screen is wide. */
+.intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
+.intro__line{margin:0;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance;color:var(--ink)}
+.index{flex:1;display:grid;grid-auto-rows:minmax(var(--control-h),1fr);margin:0;padding:0;list-style:none}
+.index li{display:grid;min-width:0}
+.jump{display:flex;align-items:center;gap:var(--s4);min-width:0;padding-inline:max(var(--margin),calc((100% - var(--maxw)) / 2));background:var(--tint);color:var(--ink);
+  font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-title3);text-decoration:none}
+.jump__art{display:block;flex:none;width:5.5rem;height:3rem;object-fit:contain}
+.jump span{min-width:0;text-wrap:balance}
+.jump:hover span{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
+@media (min-width:60rem),(orientation:landscape){
+  .index{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));grid-auto-rows:auto;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
+  .jump{flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s3) var(--s2);text-align:center}
+  .jump__art{width:100%;height:auto;max-height:min(9rem,30svh)}
+}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .pick__go[hidden]{display:none}
 .pick__out{margin:0;max-width:52ch;color:var(--ink-2)}
 .pick__out:empty{display:none}
 
+/* One swipe, wheel turn or page key settles on the next screen: the first screen, each site in turn (none can be skipped), the foot. */
+:root{--top-h:56px;--where-h:calc(var(--control-h) + env(safe-area-inset-bottom,0px));--foot-h:10.25rem}
+html:has(body.home){scroll-snap-type:y mandatory}
+.home .nk-top,.site{scroll-snap-align:start}
+.site{scroll-snap-stop:always}
+.home .nk-foot{scroll-snap-align:end}
+/* The last site and the sign-off share the last screen, so there is no extra half step between them. */
+.home .nk-foot{box-sizing:border-box;min-height:var(--foot-h)}
+
 /* One screen per site. Without the stage: its still picture and its words on its own tint. */
 .walk{position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
 .walk__stage{display:none}
-.site{display:grid;gap:var(--s4);align-content:center;background:var(--tint);padding:var(--s7) var(--margin);scroll-margin-top:0}
+.site{display:grid;gap:var(--s4);align-content:center;min-height:100vh;min-height:100svh;background:var(--tint);padding:var(--s5) var(--margin) calc(var(--where-h) + var(--s3))}
 .site__words{width:min(var(--maxw),100%)}
-.site__art{display:block;width:min(34rem,100%);height:auto;margin-inline:auto}
+.site__art{display:block;width:min(34rem,100%);height:auto;max-height:30svh;object-fit:contain;margin-inline:auto}
 .site__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
-.site__name{margin:0;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
-.site__desc{margin:0;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
-.site__fact{margin:0;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.site__name{margin:0;text-wrap:balance;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
+.site__desc{margin:0;text-wrap:pretty;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
+.site__fact{margin:0;text-wrap:pretty;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .go{display:inline-flex;align-items:center;min-height:var(--control-h);margin-top:var(--s2);font-size:var(--fs-title3);font-weight:var(--w-strong);color:var(--ink);
   text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
-.go:focus-visible,.jump:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
-@media (min-width:60rem){
-  .site{grid-template-columns:repeat(2,minmax(0,calc(var(--maxw) / 2)));justify-content:center;align-items:center;min-height:32rem}
+.jump:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:calc(-1 * var(--nk-ix-ring))}
+
+/* Where you are: a mark for each site and "2 of 7", at the foot of the screen until the sites are behind you. */
+.where{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:var(--s3);height:var(--where-h);
+  box-sizing:border-box;padding:0 var(--s2) env(safe-area-inset-bottom,0px);margin-top:calc(-1 * var(--where-h));background:var(--tint,var(--bg));color:var(--ink)}
+.where ol{display:flex;margin:0;padding:0;list-style:none}
+.tick{display:grid;place-items:center;width:2.75rem;height:var(--control-h)}
+.tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
+.tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
+.where__count{margin:0;min-width:3.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* A narrow phone: seven full tap targets take the width, so the count sits above them. */
+@media (max-width:29.99rem){
+  :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
+  .where{flex-direction:column-reverse;gap:0}
+  .tick{height:2.75rem}
+}
+.go:focus-visible,.tick:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
+@media (min-width:60rem),(orientation:landscape){
+  .site{grid-template-columns:repeat(2,minmax(0,calc(var(--maxw) / 2)));justify-content:center;align-items:center}
   .site__art{grid-column:2;grid-row:1}
   .site__words{grid-column:1;grid-row:1}
 }
@@ -84,16 +120,16 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .has-stage #stage:active{cursor:grabbing}
+.has-stage .where{grid-area:1/1;align-self:end;margin-top:0}
 .has-stage .walk__sites{grid-area:1/1;position:relative;min-width:0;pointer-events:none}
-.has-stage .site{box-sizing:border-box;min-height:100vh;min-height:100svh;align-content:end;background:transparent}
+.has-stage .site{align-content:end;background:transparent}
 .has-stage .site__art{display:none}
-@media (max-width:59.99rem){:root.has-stage{scroll-snap-type:y proximity}.has-stage .site{scroll-snap-align:start;padding-bottom:var(--s5)}.has-stage .nk-foot{scroll-snap-align:end}}
 /* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
    that scroll up go behind it and never over the picture. */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .has-stage .walk{--stage-h:clamp(14rem,40svh,26rem)}
+  .has-stage .walk{--stage-h:clamp(11rem,38svh,26rem)}
   .has-stage .walk__stage{z-index:2;height:var(--stage-h);background:var(--tint,var(--bg));transition:background-color .5s ease}
-  .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s5))}
+  .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s4))}
 }
 .has-stage .site__words{pointer-events:auto}
 @media (min-width:60rem),(orientation:landscape){
@@ -102,12 +138,36 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
   .has-stage .site__name{max-width:min(34rem,100%)}
   @media (max-width:75rem){.has-stage .site__name{max-width:min(24rem,100%)}}
-  .has-stage .site:first-child{min-height:calc(100svh - var(--above,16rem));padding-block:var(--s5)}
 }
 @media (prefers-reduced-motion:reduce){.walk,.has-stage .walk__stage{transition:none}}
 
-/* The first words and the first picture are one field of colour under the bar. */
-.home .intro{width:100%;padding:var(--s7) max(var(--margin),calc((100% - var(--maxw)) / 2)) var(--s6);background:var(--t-receipts)}
+/* The first words run the full width; the bands under them reach both edges. */
+.home .intro{width:100%}
+.intro__line{padding:var(--s4) max(var(--margin),calc((100% - var(--maxw)) / 2)) 0}
+.intro .pick{padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) var(--s3)}
+
+/* Short screens (a small phone, a phone on its side): tighter type and spacing, so each screen still holds a whole site. */
+@media (max-height:44rem){
+  .intro{gap:var(--s2)}
+  .intro__line{padding-top:var(--s2);font-size:var(--fs-title3);line-height:var(--lh-title3)}
+  .index{grid-auto-rows:minmax(2.75rem,1fr)}
+  .intro .pick{padding-bottom:var(--s2)}
+  .site{padding-block:var(--s3) calc(var(--where-h) + var(--s2))}
+  .site__words,.key{gap:var(--s2)}
+  .key{column-gap:var(--s3)}
+  .site__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
+  .site__art{max-height:21svh}
+  .site__desc{font-size:var(--fs-body);line-height:var(--lh-body);max-width:40ch}
+  .go{margin-top:0}
+  .has-stage .site__words>*{max-width:min(28rem,100%)}
+}
+@media (max-width:59.99rem) and (orientation:portrait) and (max-height:44rem){
+  .has-stage .walk{--stage-h:27svh}
+  .has-stage .site{padding-top:calc(var(--stage-h) + var(--s2))}
+}
+
+/* The last site leaves room for the sign-off under it. */
+.walk__sites>.site:last-child{min-height:calc(100vh - var(--foot-h));min-height:calc(100svh - var(--foot-h))}
 
 /* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. The one fine detail is a
    thin rule in the seven sites' colours. */
@@ -118,3 +178,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-foot .nk-foot__made{margin-left:auto;font-family:var(--font-display);font-size:var(--fs-body);font-weight:var(--w-regular);min-height:var(--control-h);display:inline-flex;align-items:center}
 body.home{--page-bottom:0px}
 .home main{padding-bottom:0}
+
+/* Credits and help: lines short enough to read (the design review measured about 90 characters on a laptop). */
+.nk-textpage :is(p,li){max-width:60ch}

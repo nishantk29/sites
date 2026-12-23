@@ -180,7 +180,7 @@ const screens = {
     paintModes();
     paintSeats();
     drawNames();
-    return h('main', { class: 'screen', id: 'main' },
+    return h('main', { class: 'screen pd-setup', id: 'main' },
       h('h1', { class: 'pd-h1' }, 'Set up the game'),
       last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
       modeButtons,

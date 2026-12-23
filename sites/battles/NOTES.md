@@ -51,10 +51,11 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    `stage`, `field` (the canvas), `labels`, `play`, `prev`, `next`, `scrub`, `speed`, `names`, `follow`, `closer`,
    `farther`, `phase`, `title`, `text`, `scale`. Copy the block from `pages/cannae.mjs` and change the words.
    Keep its shape: `<main class="battle">` holds `<div class="theatre">` (in order: `.title`, `.stage`, `.chapter`,
-   `.controls`) and then `<div class="prose">`. `site.css` lays the theatre out: the picture fills the first screen
-   edge to edge; from 900px wide the title and the telling sit over its left side on plates and the picture slides
-   right from under them (`--picture-shift` on `.stage`, read by the player); on a phone they sit above and below.
-   A phone on its side gets two panes: the picture on the left, the words and buttons in a column on the right.
+   `.controls`) and then `<div class="prose">`. `css/theatre.css` lays the theatre out (`site.css` keeps only what every page shares): on
+   a phone the title band, the picture pinned to the top of the screen, the panel (telling, slider, pace row) and the Back/Play/Next bar pinned to the foot (`.controls` is `display: contents` there); from 900px wide
+   the picture takes the left and the title, telling and buttons stack on the right; a phone on its side does the same.
+   Words never lie on the picture: a clock or date goes in the `.title` element (`<p class="hour" id="hour">`, Malta's
+   `.siege`). The speed select starts on `read` ("Read along"); `mountLessons` and Red Cliffs call `readAlong`.
    The canvas is `touch-action: pan-y`, so a swipe up or down the picture scrolls the page and a swipe across turns it;
    a renderer of your own on the same canvas gets this for free, so do not set `touch-action: none`.
    Inside `.prose`, write the key to the picture and the numbers (`.prose__side`) before the rest (`.prose__main`):

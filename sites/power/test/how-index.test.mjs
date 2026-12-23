@@ -154,3 +154,9 @@ test('the old Prices address goes to the home page, where the prices are now', a
 test('the footer signature uses the heading font', () => {
   assert.match(css, /\.nk-foot \.nk-foot__made\{[^}]*font-family:var\(--font-display\)/);
 });
+
+test('the footer is one quiet row: no picture strip, no large sign-off, no extra link row', () => {
+  assert.ok(!/shelf-/.test(css), 'site.css still draws the plant strip');
+  assert.ok(!/nk-foot__made\{[^}]*fs-display/.test(css), 'the sign-off is large again');
+  for (const f of walk('.').filter((x) => x.endsWith('.html'))) assert.ok(!/class="pw-end"/.test(read(f)), `${f} has an extra footer row`);
+});

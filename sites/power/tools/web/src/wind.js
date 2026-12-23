@@ -19,13 +19,13 @@ const TURN = 1.15 * SPIN, CARRY = 9;
 const along = (u) => lerp(-30, 36, u);
 const at = (out, x, r, a) => { out[0] = x; out[1] = Math.max(FLOOR + 0.3, AXIS + r * Math.cos(a)); out[2] = r * Math.sin(a); };
 const wind = {
-  speed: 0.075, tail: 0.045, reach: 6, day: 2.4,
+  speed: 0.075, tail: 0.045, reach: 6, day: 2.4, trail: 3,
   place(u, s, out) { const x = along(u), past = Math.max(0, x + 4.2); at(out, x, Math.sqrt(s.j) * 17 * (1 + Math.min(0.2, past * 0.012)), s.a + past * 0.05); },
   tint(u, c, dark) { const x = along(u); if (x < -4.2) c.copy(pale); else c.copy(pale).lerp(still, Math.min(1, (x + 4.2) / 14)); if (!dark) c.multiplyScalar(0.42); },
   stage: () => 'blades',
   hot: () => false,
-  size: () => 0.05,
-  alpha: () => 0.3,
+  size: () => 0.12,
+  alpha: () => 0.4,
 };
 const tips = {
   speed: 0.075, tail: 0.006, day: 1.4,
