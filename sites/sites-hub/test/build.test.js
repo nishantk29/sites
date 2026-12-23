@@ -117,3 +117,10 @@ test('the hub serves its own typefaces: both files exist with their licences, ev
   const credited = JSON.parse(fs.readFileSync('app.json', 'utf8')).credits.reusedCode.flatMap((c) => c.files);
   for (const f of faces) assert.ok(credited.includes(`public${f}`), `${f} is credited in app.json`);
 });
+
+test('the 3D keeps scrolling light: it starts after the page, and shadows are redrawn only when they would change', () => {
+  const loader = fs.readFileSync('public/stage.js', 'utf8'), scene = fs.readFileSync('tools/stage/src/stage.js', 'utf8');
+  assert.match(loader, /addEventListener\('load'/);
+  assert.match(scene, /shadowMap\.autoUpdate = false/);
+  assert.match(scene, /compileAsync/);
+});

@@ -5,7 +5,8 @@ import { W, PAL, clamp, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'volley', name: 'Volley', accent: '#7FC6C0',
-  how: ['Drag anywhere to aim; the dotted line shows the path. Let go to fire the whole volley. Or turn with the buttons and press Fire.', 'Each hit takes one off a brick. After every volley the wall comes down a row; clear the level before a brick reaches the floor.', 'Ring cells add a ball, bar cells hit their whole row, and arrow cells swerve the ball. Tap during a volley to speed it up.'],
+  how: ['Drag anywhere to aim; the dotted line shows the path. Let go to fire the whole volley. The buttons turn and fire too.', 'Each hit takes one off a brick. After every volley the wall comes down a row; clear the level before a brick reaches the floor.', 'Ring cells add a ball, bar cells hit their whole row, and arrow cells swerve the ball. Tap during a volley to speed it up.'],
+  keyHelp: 'Keys: left and right aim, Space fires.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], fire: [' ', 'ArrowUp', 'Enter'] },
   buttons: [{ act: 'left', label: 'Aim left', hold: true }, { act: 'fire', label: 'Fire' }, { act: 'right', label: 'Aim right', hold: true }],
