@@ -42,6 +42,7 @@ page({
   </div>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: strike an enemy who cannot move, with the wind at your back.</p>
+    <p class="lesson__where">Fire ships were used the same way in 1588, when the English sent them into the Spanish fleet anchored off Calais.</p>
     <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the fire again</button>
   </div>
   <details class="lesson__more"><summary>What happened</summary><p id="text">Cao Cao has taken Jing province and its river fleet, and comes down the Yangzi from Jiangling. Zhou Yu and Cheng Pu bring about 30,000 of Sun Quan’s men upstream to join Liu Bei.</p></details>
