@@ -1,0 +1,17 @@
+{
+  "name": "Slack Tide",
+  "short_name": "Slack Tide",
+  "description": "Take creatures from the tide and let them sink into your pool. For a TV and phones.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06323B",
+  "theme_color": "#06323B",
+  "icons": [
+    {
+      "src": "/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

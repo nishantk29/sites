@@ -25,7 +25,7 @@ const adapter = {
     if (ph === 'clues') return [[host, { type: 'clueDone' }]];
     if (ph === 'vote') return ids.map((id) => [id, { type: 'vote', id: ids[(ids.indexOf(id) + 1 + Math.floor(rng() * (ids.length - 1))) % ids.length] }]);
     if (ph === 'tievote') { const tied = g.round.tied.map((i) => room.order[i]); return [[room.order[g.round.start], { type: 'breakTie', id: tied[Math.floor(rng() * tied.length)] }]]; }
-    if (ph === 'guess') { const acc = room.order[g.round.accused]; return g.round.mode === 'grid' ? [[acc, { type: 'guess', word: g.round.grid[Math.floor(rng() * 16)] }]] : [[acc, { type: 'guess', text: 'x' }], [host, { type: 'judge', right: rng() < 0.5 }]]; }
+    if (ph === 'guess') { const acc = room.order[g.round.accused]; return g.round.mode === 'grid' ? [[acc, { type: 'guess', word: g.round.grid[Math.floor(rng() * 6)] }]] : [[acc, { type: 'guess', text: 'x' }], [host, { type: 'judge', right: rng() < 0.5 }]]; }
     return [[host, { type: 'next' }]];
   },
   fallback(st) {
