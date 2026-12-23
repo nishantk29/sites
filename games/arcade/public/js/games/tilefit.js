@@ -5,7 +5,8 @@ import { W, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'tilefit', name: 'Tilefit', accent: '#D9A3C7',
-  how: ['Drag a shape from the tray onto the board. Or tap a shape, tap the board to line it up, and press Place. Fill a whole row or column to clear it.', 'Each level asks for a number of cleared lines, or for every gem freed (a gem goes when its row or column clears).', 'Use all three shapes to get a new tray. If none of them fits anywhere, the level is over. Keys: arrows move, N picks the next shape, Space places.'],
+  how: ['Drag a shape from the tray onto the board. Or tap a shape, tap the board to line it up, and press Place. Fill a whole row or column to clear it.', 'Each level asks for a number of cleared lines, or for every gem freed (a gem goes when its row or column clears).', 'Use all three shapes to get a new tray. If none of them fits anywhere, the level is over.'],
+  keyHelp: 'Keys: arrows move, N picks the next shape, Space places.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], up: ['ArrowUp', 'w'], down: ['ArrowDown', 's'], next: ['n', 'Tab'], place: [' ', 'Enter'] },
   buttons: [{ act: 'next', label: 'Next shape' }, { act: 'place', label: 'Place' }],

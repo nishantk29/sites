@@ -317,7 +317,7 @@ Reused code, fonts and data:
 
 Placeholder: the folder has only a README, with no game code yet.
 
-## Property Deal
+## Rooftops
 
 `games/property-deal`
 

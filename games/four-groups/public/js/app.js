@@ -61,9 +61,9 @@ function persist() {
 
 // A game saved before the board changed has no held list: it opens with its old words and carries its score over.
 function begin(mode, index, seed, date = null, game = null) {
-  const old = game && !game.held;
+  const old = game && (game.legacy || !game.held);
   const puzzle = old ? buildLegacy(index, seed) : buildPuzzle(index, seed);
-  play = { mode, index, seed, date, puzzle, game: old ? fromLegacy(game) : game || newGame(puzzle), picked: [], bunch: null };
+  play = { mode, index, seed, date, puzzle, game: !game ? newGame(puzzle) : game.held ? game : fromLegacy(game), picked: [], bunch: null };
   message = '';
   shownShare = '';
   focusTile = play.game.order[0] ?? null;

@@ -1479,20 +1479,11 @@
     },
     {
       "id": "R-166",
-      "rule": "A tile drafting and pattern building game for several players on several screens, phones and TV included, as an original (no published game's name, boards, rules or scoring)",
+      "rule": "Last Letter: a good word is ruled with one tap on its last letter, the letter pad is always on the turn screen, and the last ruling can be undone",
       "source": "owner ask 2026-12-23",
       "scope": "all",
-      "check": "games/slack-tide/test/room.test.js",
+      "check": "games/last-letter/test/e2e/onephone.e2e.mjs",
       "status": "enforced",
-      "note": ""
-    },
-    {
-      "id": "R-167",
-      "rule": "All games should match the overarching aesthetic of the owner's other games",
-      "source": "owner ask 2026-12-23",
-      "scope": "all",
-      "check": null,
-      "status": "gap",
       "note": ""
     }
   ]

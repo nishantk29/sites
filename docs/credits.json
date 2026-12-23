@@ -503,7 +503,7 @@
   },
   {
    "app": "games/property-deal",
-   "title": "Property Deal",
+   "title": "Rooftops",
    "inspiredBy": [
     {
      "name": "Information Set Monte Carlo Tree Search",
