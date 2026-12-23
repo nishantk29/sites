@@ -29,13 +29,13 @@ test('install banner buttons map to the family looks: ink primary + outlined sec
   const go = rulesFor(css, /^\.pwa-bar button\.pwa-go$/)[0].body, x = rulesFor(css, /^\.pwa-bar button\.pwa-x$/)[0].body;
   assert.match(go, /background:var\(--f-accent\)/);
   assert.match(x, /background:transparent/);
-  assert.match(x, /border:2px solid var\(--f-ink\)/);
+  assert.match(x, /border:0;text-decoration:underline/);
   assert.match(rulesFor(css, /^\.pwa-bar button$/)[0].body, /white-space:nowrap/);
   assert.match(rulesFor(css, /^\.pwa-bar button$/)[0].body, /font-family:var\(--f-ui-font\)/);
 });
-test('every button and the install banner keep the paper theme\'s 2px ink outline (owner, 2026-12-21) and the 4px corner, never a pill', () => {
-  assert.match(rulesFor(css, /^\.f-btn$/)[0].body, /border-width:2px/);
-  assert.doesNotMatch(css, /border-width:3px|border:3px/, 'one outline width on the page');
+test('one filled button and the rest plain words (redesign, owner 2026-12-22: no boxes), 4px corner, never a pill', () => {
+  assert.match(rulesFor(css, /^\.f-btn$/)[0].body, /border:0/);
+  assert.match(rulesFor(css, /^\.f-btn--secondary$/)[0].body, /text-decoration:underline/);
   assert.match(rulesFor(css, /^\.f-btn$/)[0].body, /border-radius:var\(--f-r-inset\)/);
   assert.doesNotMatch(css, /--f-r-pill/);
 });
