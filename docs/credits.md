@@ -391,6 +391,20 @@ Reused code, fonts and data:
 
 Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded.
 
+## Table Tools
+
+`games/table-tools`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used.
+
 ## Two Truths
 
 `games/two-truths`

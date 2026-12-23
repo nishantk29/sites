@@ -620,6 +620,13 @@
    "note": "Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded."
   },
   {
+   "app": "games/table-tools",
+   "title": "Table Tools",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used."
+  },
+  {
    "app": "games/two-truths",
    "title": "Two Truths",
    "inspiredBy": [

@@ -26,6 +26,7 @@ export const APPS = {
   'games/quest-night': { canonical: 'questnight.hatethespurs.com', old: ['avalon.hatethespurs.com'] },
   'games/spades': { canonical: 'spades.hatethespurs.com', old: [] },
   'games/table-questions': { canonical: 'tablequestions.hatethespurs.com', old: ['table.hatethespurs.com'] },
+  'games/table-tools': { canonical: 'tabletools.hatethespurs.com', old: [] },
   'games/two-truths': { canonical: 'twotruths.hatethespurs.com', old: ['truths.hatethespurs.com'] },
   'games/waystone': { canonical: 'waystone.hatethespurs.com', old: [] },
   'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },

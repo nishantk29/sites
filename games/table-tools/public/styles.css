@@ -1,0 +1,105 @@
+/* The five per-game variables; everything else comes from family.css and table.css. */
+:root{
+  --f-accent:#F0654A;
+  --f-on-accent:#1B1A17;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#FBE4DE;
+  --f-ink:#3D120A;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#2A0E09;
+    --f-ink:#FDF1EE;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#2A0E09;
+  --f-ink:#FDF1EE;
+  color-scheme:dark;
+}
+
+/* The band behind the header and the home picture: a deep brick, not the kit's greenish mix. */
+body.f-std{--f-band:#3A0F08}
+
+/* The three tools. Full areas of colour, nothing in a box; on a laptop the table is on the left and the controls beside it. */
+.tt{width:100%;max-width:var(--f-frame);margin:0 auto;box-sizing:border-box;padding:var(--f-s3) var(--f-s4) var(--f-s6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-s4);align-content:start;min-height:calc(100svh - var(--f-header-h))}
+.tt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
+.tt-btn{min-height:52px;min-width:44px;padding:0 var(--f-s3);white-space:normal}
+.tt-tabs .tt-btn{padding:0 var(--f-s1)}
+.f-std .tt-tabs .f-btn--secondary,.f-std .tt-sheet .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
+.tt-side,.tt-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
+.tt-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+.tt-label{display:grid;gap:var(--f-s2);font-size:var(--f-fs-small)}
+.tt-note{margin:0;font-size:var(--f-fs-body)}
+.tt-sub{margin:var(--f-s2) 0 0;font-size:var(--f-fs-h3)}
+.tt-error{margin:0;min-height:1.5em;font-weight:var(--f-w-bold)}
+.tt-input{box-sizing:border-box;height:52px;min-height:52px;min-width:0;width:100%;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:var(--f-fs-body);padding:0 var(--f-s3)}
+.tt-dot{flex:none;width:20px;height:20px;border-radius:var(--f-r-round);background:var(--seat);box-shadow:inset 0 0 0 2px var(--f-ink)}
+
+/* scores: one band of each player's colour, the total big enough to read from the other side of the table */
+.tt-seats{list-style:none;margin:0 calc(-1 * var(--f-s4));padding:0;display:grid}
+.tt-seat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--f-s3);width:100%;min-height:88px;padding:var(--f-s2) var(--f-s4);border:0;background:var(--seat);color:var(--seat-ink);font:inherit;text-align:left;cursor:pointer}
+.tt-seat:focus-visible{outline:4px solid var(--seat-ink);outline-offset:-8px}
+.tt-seat__name{display:grid;font-size:var(--f-fs-h2);font-weight:var(--f-w-bold);overflow-wrap:anywhere}
+.tt-seat__lead{font-size:var(--f-fs-body);font-weight:var(--f-w-regular)}
+.tt-seat__total{font-size:var(--f-fs-display-px);line-height:1;font-weight:var(--f-w-black);font-variant-numeric:tabular-nums}
+.tt-history summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:var(--f-w-bold)}
+.tt-history ol{margin:0;padding-left:var(--f-s6)}
+
+/* sheets */
+.tt-sheet__body{display:grid;gap:var(--f-s3)}
+.tt-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
+.tt-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2)}
+.tt-round{display:grid;gap:var(--f-s2)}
+.tt-round__row{display:grid;grid-template-columns:20px minmax(0,1fr) 7rem;align-items:center;gap:var(--f-s3)}
+.tt-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--f-s3)}
+.tt-step{display:grid;grid-template-columns:52px 5rem 52px;gap:var(--f-s1)}
+.tt-num{text-align:center;padding:0;font-variant-numeric:tabular-nums}
+.tt-field > .tt-btn{min-width:6rem}
+.tt-player{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:var(--f-s2)}
+
+/* timer: the whole panel takes the colour of whoever's turn it is, and the whole panel is the button */
+.tt-face{display:grid;gap:var(--f-s2);align-content:center;justify-items:center;width:100%;min-height:max(20rem,52svh);padding:var(--f-s5) var(--f-s4);border:0;border-radius:var(--f-r-card);background:var(--seat);color:var(--seat-ink);font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tt-face:focus-visible{outline:4px solid var(--seat-ink);outline-offset:-10px}
+.tt-face__name{font-size:var(--f-fs-h1);font-weight:var(--f-w-bold);overflow-wrap:anywhere}
+.tt-face__time{width:100%;max-width:40rem;max-height:40svh;fill:currentColor;font-weight:var(--f-w-black);font-variant-numeric:tabular-nums}
+.tt-face__state{font-size:var(--f-fs-lead)}
+.tt-face--over{background:var(--seat-ink);color:var(--seat)}
+.tt-face--round{transform:rotate(180deg)}
+.tt-used,.tt-order{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.tt-used li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:var(--f-s3);font-variant-numeric:tabular-nums}
+.tt-order{counter-reset:seat}
+.tt-order li{display:flex;align-items:center;gap:var(--f-s3);counter-increment:seat}
+.tt-order li::before{content:counter(seat) ".";min-width:2ch}
+
+/* who starts */
+.tt-pick{display:grid;justify-items:center;align-content:center;min-height:12rem;padding:var(--f-s5) var(--f-s4);border-radius:var(--f-r-card);background:var(--f-band);color:#FFF;text-align:center}
+.tt-pick--on{background:var(--seat);color:var(--seat-ink);min-height:40svh}
+.tt-pick__name{margin:0;font-size:var(--f-fs-display);line-height:1.05;font-weight:var(--f-w-black);overflow-wrap:anywhere}
+.tt-pick__line{margin:var(--f-s2) 0 0;font-size:var(--f-fs-lead)}
+.tt-pad{position:relative;overflow:hidden;min-height:max(20rem,48svh);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 12%,transparent);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tt-pad__hint{margin:0;font-size:var(--f-fs-h3);font-weight:var(--f-w-bold);text-align:center;pointer-events:none}
+.tt-pad--won{background:var(--seat);color:var(--seat-ink)}
+.tt-finger{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:var(--f-r-round);background:var(--seat);pointer-events:none}
+.tt-finger--won{box-shadow:0 0 0 10px var(--seat-ink)}
+.tt-finger--lost{opacity:0}
+
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .tt{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:var(--f-s6)}
+  .tt-bar{grid-column:1 / -1}
+  .tt-seats{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2);align-content:start}
+  .tt-seat{min-height:120px;border-radius:var(--f-r-card)}
+  .tt-face{min-height:max(16rem,66svh)}
+}
+@media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .tt-seat{min-height:80px}
+  .tt-face{min-height:12rem;padding:var(--f-s2)}
+  .tt-face__time{max-height:34svh}
+}
+@media (prefers-reduced-motion:no-preference){
+  .tt-finger{animation:tt-land .28s var(--f-ease)}
+  .tt-finger--lost{transition:opacity .28s var(--f-ease)}
+}
+@keyframes tt-land{from{transform:scale(.4)}to{transform:scale(1)}}
