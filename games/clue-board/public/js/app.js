@@ -320,6 +320,7 @@ function build() {
 }
 function render() {
   keepFocus(() => app.replaceChildren(build()));
+  document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);
 }

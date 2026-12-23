@@ -145,6 +145,8 @@ button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-r
 [data-fx="off"] button.tile:hover,[data-fx="off"] button.tile:active{transform:none}
 
 /* the TV screen: bigger type, nothing to tap */
+/* The TV is read from a sofa, so everything on it is drawn half as large again on a big screen. */
+@media (min-width:100rem) and (min-height:50rem){html[data-tv]{--f-frame:112rem}html[data-tv] .f-wrap > *{zoom:1.5}}
 .role-screen .scores{gap:var(--f-s3)}
 .role-screen .score-val{font-size:var(--f-fs-xl)}
 .pwa-bar{border:0;border-radius:var(--f-r-inset);box-shadow:none}
