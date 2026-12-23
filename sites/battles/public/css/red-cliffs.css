@@ -122,9 +122,9 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 .theatre .chapter .lesson__end p { font-family: var(--battle-font); font-size: 22px; line-height: 1.3; margin-bottom: var(--s2); color: #fff4e2; }
 .theatre .chapter button, .theatre .chapter details { pointer-events: auto; }
 .theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { text-shadow: none; font-size: 15px; }
-.theatre .lesson__try [aria-pressed="true"] { background: var(--gold); color: #07050a; text-decoration: none; }
+.theatre .lesson__try .nk-btn[aria-pressed="true"] { background: var(--gold); color: #07050a; text-decoration: none; }
 .theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { color: #ffd27c; padding-inline: 0; text-align: left; justify-content: flex-start; }
-.theatre .lesson__try [aria-pressed="true"] { padding-inline: var(--s3); }
+.theatre .lesson__try .nk-btn[aria-pressed="true"] { padding-inline: var(--s3); }
 .lesson__try { column-gap: var(--s5); }
 .lesson__more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 15px; color: #e8d5bb; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
 .theatre .chapter #text { min-height: 0; font-size: 15px; }

@@ -31,12 +31,12 @@ uniform mat4 inv; uniform vec2 res; uniform float blaze; uniform float half_;
 out vec4 o;
 vec3 sky(vec3 d){
   float h=max(d.y,0.), a=atan(d.x,-d.z);
-  vec3 c=mix(vec3(.105,.052,.085), vec3(.012,.014,.038), smoothstep(0.,.3,h));
-  c=mix(c, vec3(.004,.004,.012), smoothstep(.3,.9,h));
+  vec3 c=mix(vec3(.17,.085,.12), vec3(.03,.04,.1), smoothstep(0.,.4,h));
+  c=mix(c, vec3(.012,.016,.045), smoothstep(.4,.95,h));
   float north=.55+.45*cos(a+.15);
   c+=vec3(.55,.13,.03)*blaze*north*exp(-h*11.);
   float m=dot(d,MOON);
-  c+=vec3(1.,.84,.55)*(smoothstep(.99955,.99968,m)*(.8+.25*noise(d.xy*260.)) + pow(max(m,0.),900.)*.35 + pow(max(m,0.),40.)*.07);
+  c+=vec3(1.,.84,.55)*(smoothstep(.99955,.99968,m)*(.8+.25*noise(d.xy*260.)) + pow(max(m,0.),900.)*.35 + pow(max(m,0.),40.)*.16 + pow(max(m,0.),6.)*.035);
   if(h>.02){ vec2 g=vec2(a*130., h*210.), cell=floor(g); float s=step(.987,hash(cell))*smoothstep(.2,.0,length(fract(g)-.3-.4*vec2(hash(cell+3.),hash(cell+5.))));
     c+=s*(.35+.8*hash(cell+9.))*(.7+.3*sin(time*2.+hash(cell)*40.))*smoothstep(.02,.12,h)*(1.-blaze*.7); }
   // Two ranges of hills behind the north bank, and one tall cliff to the north-west.
