@@ -85,14 +85,9 @@ function cardBody(k, c) {
 }
 
 function playersCard({ v, local, n }) {
-  if (!local) { // a room: the shared lobby (code card, players, status), then the add-a-name form and Leave game
-    return `${mount('hostlobby')}
-    <form class="add-name" data-a-submit="addNames"><input class="f-input add-input" data-i="names" id="add-name" placeholder="Add a name" aria-label="Add a name for a player without a phone" autocomplete="off" enterkeyhint="done" value="${esc(S.ui.draft.names || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addNames">Seat on this phone</button></form>
-    <p class="callout local-note" role="note">${ui('info')} <span>Names are saved only on this device.</span></p>
-    <div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="leaveHost">Leave game</button></div>`;
-  }
+  if (!local) return mount('hostlobby'); // a room: the code card, who has joined, and a line to seat someone without a phone
   const chips = v.players.map((p) => `<li class="chip"><span class="chip-i">${initial(p.name)}</span><span class="chip-name">${esc(p.name)}</span><button type="button" class="chip-x" data-a="rmPlayer" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">${ui('x')}</button></li>`).join('');
-  return `<div class="tally-row"><b data-tick="players">${plural(n, 'player')}</b></div>
+  return `${n ? `<div class="tally-row"><b data-tick="players">${plural(n, 'player')}</b></div>` : ''}
     ${n ? `<ul class="chips">${chips}</ul>` : '<p class="muted setup-empty">Nobody’s here yet. Add everyone’s names below.</p>'}
     <form class="add-name" data-a-submit="addNames"><input class="f-input add-input" data-i="names" id="add-name" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(S.ui.draft.names || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addNames">Add</button></form>
     <p class="callout local-note" role="note">${ui('info')} <span>Names are saved only on this device.</span></p>`;
