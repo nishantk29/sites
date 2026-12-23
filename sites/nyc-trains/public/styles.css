@@ -614,3 +614,24 @@ main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-select
 .tab, .browse-views button { min-width: 44px; justify-content: center; }
 .browse-views button { justify-content: flex-start; }
 .tab { padding-inline: 0; }
+
+/* Directions: a quiet word above the map opens a short form; results are plain steps with the line bullet. */
+.dir-toggle { flex: none; background: transparent; border: 0; padding: 0; min-height: var(--control-h); min-width: 44px; font-weight: var(--w-heavy); color: var(--ink); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.dir-form { display: grid; gap: var(--s2); margin: var(--s1) 0 var(--s3); }
+.dir-field { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; gap: var(--s2); font-weight: var(--w-heavy); }
+.dir-field input { min-height: var(--control-h); min-width: 0; padding: 0 var(--s3); border: 0; border-radius: var(--r-control); background: var(--fill); }
+.dir-note, .dir-fine { color: var(--ink-3); font-size: var(--fs-sub); margin: 0; }
+.dir-trips, .dir-steps { list-style: none; margin: 0; padding: 0; }
+.dir-trip { padding: var(--s2) 0; }
+.dir-pick { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: var(--control-h); padding: 0; border: 0; background: transparent; text-align: left; font-size: var(--fs-body); cursor: pointer; }
+.dir-sub { margin-left: auto; color: var(--ink-3); font-size: var(--fs-sub); }
+.dir-steps { display: none; counter-reset: step; margin: var(--s1) 0 0 var(--s2); }
+.dir-trip[data-open] .dir-steps { display: grid; gap: var(--s2); }
+.dir-steps li { counter-increment: step; display: block; padding-left: var(--s6); position: relative; line-height: 1.6; }
+.dir-steps li::before { content: counter(step) "."; position: absolute; left: 0; font-weight: var(--w-heavy); }
+.dir-steps .bullet { vertical-align: middle; }
+.dir-walk, .dir-none { margin: var(--s2) 0; }
+
+/* Near me is an icon beside the search box (its words stay for screen readers), and Directions is a word: one quiet row, three choices. */
+.map-find-row #map-near { padding-inline: 0; min-width: var(--control-h); }
+.map-find-row #map-near span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

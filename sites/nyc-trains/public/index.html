@@ -124,7 +124,15 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg>
         <span>Near me</span>
       </button>
+      <button type="button" class="dir-toggle" id="dir-toggle" aria-expanded="false" aria-controls="dir-form" data-testid="dir-toggle">Directions</button>
     </div>
+    <form id="dir-form" class="dir-form" hidden novalidate>
+      <label class="dir-field"><span>From</span><input id="dir-from" type="text" placeholder="My location" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="dir-field"><span>To</span><input id="dir-to" type="text" placeholder="An address in New York" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <button type="submit" class="nk-btn nk-btn--primary" id="dir-go">Get directions</button>
+      <p class="dir-note">Addresses you type are looked up by NYC Planning Labs’ GeoSearch. Your location stays in this page.</p>
+    </form>
+    <p id="dir-status" class="note-flat" role="status" hidden></p>
     <ul id="map-found" class="map-found" hidden></ul>
     <div class="mapv-body">
       <div class="mapcol">

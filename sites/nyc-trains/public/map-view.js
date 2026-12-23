@@ -464,6 +464,7 @@ export function initMapView(ctx) {
   }
 
   let starting = null;
+  let dirs = null; // the Directions form, loaded once the map is up
   return {
     show() {
       if (!S.map && !starting) {
@@ -472,6 +473,7 @@ export function initMapView(ctx) {
           .catch(() => { starting = null; say('The map could not start. Check your connection and reopen the map.'); });
       }
       starting?.then(() => S.trains?.show());
+      starting?.then(() => { dirs ??= import('./directions-ui.js').then((m) => m.initDirections({ map: () => S.map, stations: ctx.stations, routeColorOf: ctx.routeColorOf, locate: ctx.locate, card: ctx.card })).catch(() => { dirs = null; }); });
       renderFound();
       starting?.then(() => { S.map?.resize(); if (S.mode) refit(); });
       if (S.shapes === null && S.map) loadTracks();
