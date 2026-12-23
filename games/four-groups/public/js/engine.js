@@ -228,6 +228,8 @@ export function revealRest(puzzle, game) {
 export function fromLegacy(old) {
   const misses = old.mistakes || 0;
   return {
+    // Kept on the save, so every later load rebuilds the same sixteen words.
+    legacy: true,
     order: old.order, held: [[], [], [], []], solved: old.solved, misses, links: old.guesses.length - misses,
     log: old.guesses.map((row) => (row.every((t) => t === row[0]) ? 'set' : 'miss')), tried: old.tried || [],
     ...(misses >= MAX_MISTAKES ? { found: old.guesses.length - misses } : {}),

@@ -158,8 +158,8 @@ function myTurn(v, g) {
       oninput: (e) => { draft.word = e.target.value; },
     }),
     err,
-    btn('Pass and lose a life', 'on-pass'),
-    h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Play word'));
+    h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Play word'),
+    btn('Pass and lose a life', 'on-pass'));
 }
 
 function errorLine(g) {
@@ -258,13 +258,13 @@ function play(v) {
     h('p', { class: 'note' }, `${g.category}, ${g.timer} seconds a turn`),
     // With the Room sheet open, its own heading takes focus instead.
     h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': sheet ? null : '' }, mine ? 'Your turn' : `${g.turnName}'s turn`),
-    h('div', { class: 'letter-stage' }, h('p', { class: `big-letter${changed ? ' letter-in' : ''}` }, h('span', { class: 'sr-only' }, 'Letter '), g.letter)),
+    h('div', { class: mine ? 'letter-stage mine' : 'letter-stage' }, h('p', { class: `big-letter${changed ? ' letter-in' : ''}` }, h('span', { class: 'sr-only' }, 'Letter '), g.letter)),
   ];
   let side;
   if (sheet) side = roomSheet(v);
   else {
     let lede;
-    if (mine) lede = `${g.category}: type a word that starts with ${g.letter}.`;
+    if (mine) lede = `Type a word that starts with ${g.letter}.`;
     else if (!v.me || v.me.waiting) lede = `You join in at the next game. ${g.turnName} needs a word that starts with ${g.letter}.`;
     else if (meP && meP.lives === 0) lede = `You are out, so you cannot challenge. ${g.turnName} needs a word that starts with ${g.letter}.`;
     else lede = `${g.turnName} is typing a word that starts with ${g.letter}.`;
@@ -272,13 +272,13 @@ function play(v) {
       roomBar(client),
       h('p', { class: 'lede' }, lede),
       timerBlock(v),
+      // the word box comes straight after the clock, where it can be reached before time runs out
+      mine ? myTurn(v, g) : null,
       h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, eventText(g.last)),
       challengeBlock(g),
       mine ? null : errorLine(g),
       wordsLine(g),
       livesList(g, me),
-      h('div', { class: 'spacer' }),
-      mine ? myTurn(v, g) : null,
     ];
   }
   return [bar, frame(lead, side, true)];

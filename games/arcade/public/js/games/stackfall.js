@@ -6,7 +6,8 @@ import { COLS, ROWS, cellsOf, collides, lockPiece, clearLines, ghostY, makeBag, 
 
 export const meta = {
   id: 'stackfall', name: 'Stackfall', accent: '#C9A27E',
-  how: ['Drag sideways to move, tap to turn, flick down to drop. Or use the buttons or arrow keys.', 'Each level is a job: clear rows, dig out every rock row, or keep going while rock rises from the floor.', 'Rock rows have one gap. Fill it to break the row. Hold (C or the Hold button) saves a piece for later.'],
+  how: ['Drag sideways to move, tap to turn, flick down to drop. The buttons do the same.', 'Each level is a job: clear rows, dig out every rock row, or keep going while rock rises from the floor.', 'Rock rows have one gap. Fill it to break the row. Hold saves a piece for later.'],
+  keyHelp: 'Keys: arrows move and turn, Space drops, C holds.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'], down: ['ArrowDown', 's'], rotate: ['ArrowUp', 'w', 'x'], drop: [' '], hold: ['c', 'Shift'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'right', label: 'Right', hold: true }, { act: 'rotate', label: 'Turn' }, { act: 'hold', label: 'Hold' }, { act: 'drop', label: 'Drop' }],

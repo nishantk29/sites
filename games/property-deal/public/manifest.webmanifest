@@ -1,7 +1,7 @@
 {
-  "name": "Property Deal",
-  "short_name": "Property Deal",
-  "description": "Collect sets, pay rent, steal a set, win with three.",
+  "name": "Rooftops",
+  "short_name": "Rooftops",
+  "description": "Build a town from cards, charge rent, and raise your roofs first.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0B0D",

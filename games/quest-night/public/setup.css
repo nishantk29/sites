@@ -170,3 +170,8 @@ html[data-phase="lobby"] .rm-player .rm-remove{width:auto;flex:none;margin-left:
 .rm .cs-add .f-btn{width:auto;flex:none}
 html[data-phase="lobby"] .cs-dock{bottom:0;padding-bottom:calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}
 @media (max-height:500px){html[data-phase="lobby"] .cs-dock{position:static}}
+/* the note under the add-a-name row keeps its own height beside the tall code card */
+html[data-phase="lobby"] .cs-callout{align-self:start}
+/* the sample quest track sits under the title, in the middle */
+.home-art{margin-inline:auto;justify-items:center;text-align:center}
+.home-art .hq-list{justify-content:center}
