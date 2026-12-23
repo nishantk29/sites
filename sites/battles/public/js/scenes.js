@@ -199,9 +199,9 @@ export const SCENES = {
       ridge(c, W, H, 0.47, 0.09, '#8aa0b2', 41); ridge(c, W, H, 0.57, 0.07, '#5c7288', 43);
       c.fillStyle = c.strokeStyle = '#1f2c44'; file(c, 110, [W * 0.42, H * 0.6], [W * 0.86, H * 0.46], k * 0.8, 'spear', r);
       file(c, 6, [W * 0.84, H * 0.5], [W * 0.96, H * 0.47], k, 1, r, horse);
-      const g = c.createLinearGradient(0, H * 0.55, 0, H * 0.75); g.addColorStop(0, 'rgba(255,249,232,0)'); g.addColorStop(0.6, 'rgba(255,249,232,.92)'); g.addColorStop(1, '#fdf6e4'); c.fillStyle = g; c.fillRect(0, H * 0.55, W, H);
+      const g = c.createLinearGradient(0, H * 0.55, 0, H * 0.75); g.addColorStop(0, 'rgba(188,208,232,0)'); g.addColorStop(0.6, 'rgba(188,208,232,.92)'); g.addColorStop(1, '#bcd0e8'); c.fillStyle = g; c.fillRect(0, H * 0.55, W, H);
     },
-    move: mist('rgba(255,252,240,.75)', 0.56),
+    move: mist('rgba(240,246,252,.75)', 0.56),
   },
   ayacucho: {
     paint(c, W, H, k, r) {

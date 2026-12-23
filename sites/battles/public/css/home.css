@@ -46,8 +46,8 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .scene--agincourt { --face: "Grenze Gotisch", serif; --weight: 700; }
 .scene--panipat { --face: "Aref Ruqaa", serif; --weight: 700; }
 .scene--malta { --face: "Della Respira", serif; }
-.scene--austerlitz { --face: Prata, serif; --glint: #7a3b00; --ink: #17233b; --ink-2: #17233b; --ink-3: #17233b; color: #17233b; background: #fdf6e4; }
-.scene--austerlitz .scene__words { text-shadow: 0 0 10px #fff8e8, 0 0 3px #fff8e8; }
+.scene--austerlitz { --face: Prata, serif; --glint: #7a3b00; --ink: #17233b; --ink-2: #17233b; --ink-3: #17233b; color: #17233b; background: #bcd0e8; }
+.scene--austerlitz .scene__words { text-shadow: 0 0 10px #eaf1fa, 0 0 3px #eaf1fa; }
 .scene--ayacucho { --face: "Ibarra Real Nova", serif; --weight: 700; --glint: #ffe6ad; }
 .scene--gettysburg { --face: Besley, serif; --weight: 700; }
 .scene--adwa { --face: "Abyssinica SIL", serif; }
