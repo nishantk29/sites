@@ -55,6 +55,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <fieldset class="picker" id="picker"></fieldset>
   <div class="shown"><div class="shown__pic" id="plate"></div>
   <div class="answer" id="answer" aria-live="polite"></div></div>
+  <div class="live" id="live" aria-hidden="true"></div>
   <div class="inputs" id="inputs"></div>
 </section>
 <section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Every plant type in every market</h2><div id="summary"></div></section>
@@ -83,8 +84,8 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <section class="block" aria-labelledby="sources-title">
 <h2 id="sources-title">Sources</h2>
 <div id="sources"></div>
+<p class="note">Every figure is also in <a href="/data/inputs.json">the data file</a>.</p>
 </section>
-<p class="pw-end"><a href="/settings/">Settings</a><a href="/help/">Help</a><a href="/data/inputs.json">Data file</a></p>
 </main>
 </div>
 <!-- nk-footer {"credits":"power"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->

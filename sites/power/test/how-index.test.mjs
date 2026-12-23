@@ -103,8 +103,10 @@ test('the manual light or dark choice is on the settings page, and no page has a
   assert.match(st, /<script type="module" src="\/js\/settings\.js"><\/script>/);
   for (const f of walk('.').filter((x) => x.endsWith('.html'))) {
     assert.ok(!/<button[^>]*data-theme-toggle/.test(read(f)), `${f} has a theme button`);
-    if (f !== '404.html') assert.match(read(f), /href="\/settings\/"/, `${f} links to Settings`);
+    // the footer carries no extra links (owner, 2026-12-22): every page has the shared menu with Help, and Help links to Settings
+    if (f !== '404.html') assert.match(read(f), /href="\/help\/"/, `${f} links to Help`);
   }
+  assert.match(read('help/index.html'), /href="\/settings\/"/, 'Help links to Settings');
 });
 
 test('no em dashes in the new or changed pages', () => {
@@ -153,4 +155,10 @@ test('the old Prices address goes to the home page, where the prices are now', a
 // The sign-off is set in Power's heading face here, not the serif the other footers use (owner's choice).
 test('the footer signature uses the heading font', () => {
   assert.match(css, /\.nk-foot \.nk-foot__made\{[^}]*font-family:var\(--font-display\)/);
+});
+
+test('the footer is one quiet row: no picture strip, no large sign-off, no extra link row', () => {
+  assert.ok(!/shelf-/.test(css), 'site.css still draws the plant strip');
+  assert.ok(!/nk-foot__made\{[^}]*fs-display/.test(css), 'the sign-off is large again');
+  for (const f of walk('.').filter((x) => x.endsWith('.html'))) assert.ok(!/class="pw-end"/.test(read(f)), `${f} has an extra footer row`);
 });

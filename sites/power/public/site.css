@@ -49,8 +49,6 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em}
 .pw-sections a:hover{color:var(--ink)}
 .pw-sections a[aria-current],.nk-textpage .pw-sections li a[aria-current]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .pw-sections a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.pw-end{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-size:var(--fs-sub);color:var(--ink-3)}
-.pw-end a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* headline block */
 .dash{display:grid;gap:var(--section-gap)}
@@ -322,21 +320,19 @@ main .wnd-chart,main .sol-svg{background:none;border:0;border-radius:0}
 :root[data-theme="dark"]{--brand:#0a2a22}
 
 /* top and foot */
-.nk-top,.nk-foot,.dash>.pw-end,.gtp .pw-end{background:var(--brand);color:var(--on-brand);--ink:#fff;--ink-2:#e6f3ee;--ink-3:#c4e4d9;--nk-ground-ink:#fff;--link:#fff;--bg:var(--brand)}
+.nk-top,.nk-foot{background:var(--brand);color:var(--on-brand);--ink:#fff;--ink-2:#e6f3ee;--ink-3:#c4e4d9;--nk-ground-ink:#fff;--link:#fff;--bg:var(--brand)}
 /* the top is one piece with what is under it: the same colour, no strip and no line, the name large */
 .nk-top{border:0;backdrop-filter:none}
 .nk-top .nk-top__name{font-family:var(--font-display);font-size:var(--fs-title2);font-weight:800}
 body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--nk-ground-ink:#0f141b;--link:#0f141b;--bg:var(--tint)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}}
 :root[data-theme="dark"] body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}
-/* the close: the seven plants, then the signature large */
+/* the close: one quiet row on the brand green with a fine rule above it; the sign-off keeps Power's heading face, small */
 .nk-foot{border:0;margin:0}
-.nk-foot::before{content:"";display:block;width:min(var(--maxw),100% - 2 * var(--margin));margin:var(--s6) auto 0;aspect-ratio:960/300;background:url("/plates/shelf-narrow.webp") center/contain no-repeat}
-@media (min-width:740px){.nk-foot::before{aspect-ratio:1680/150;background-image:url("/plates/shelf-wide.webp")}}
-.nk-foot .nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);padding-top:var(--s5);padding-bottom:var(--s7)}
+.nk-foot .nk-foot__in{position:relative}
+.nk-foot .nk-foot__in::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgb(255 255 255 / .28)}
 .nk-foot a{color:var(--on-brand)}
-.nk-foot .nk-foot__made{order:-1;flex-basis:100%;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:800}
-@media (min-width:900px){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}
+.nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700;font-size:var(--fs-body)}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* pages run edge to edge, so colour can; words keep to the measure */
@@ -357,8 +353,6 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .dash__head .legend{color:var(--on-brand-2)}
 .dash__head .key{outline:2px solid #fff}
 .dash>.block,.dash>.story,.dash>.folds,.dash>noscript{padding-block:var(--s7) 0}
-.dash>.pw-end{padding-block:var(--s6)}
-.gtp .pw-end{margin:0;padding:var(--s5) var(--margin)}
 .dash>.radio-list{margin-top:var(--s6)}
 /* help and the missing page open on the same green as the rest */
 .nk-textpage{padding-top:0;padding-bottom:var(--s8)}
@@ -383,3 +377,22 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 /* The stacked phone table names each unit once, above it; the wide table has them in its column headings. */
 @media (min-width:900px){.units-note{display:none}}
 .radio-list label{clear:both}
+
+/* Calculator: the price stays under the top bar while the inputs scroll past */
+.live{position:sticky;top:calc(var(--bar-h) - var(--s0, 2px));z-index:5;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--s4);padding:var(--s2) 0 var(--s3);background:var(--tint);color:var(--ink);border-bottom:1px solid var(--ink-3);font-size:var(--fs-sub);font-variant-numeric:tabular-nums lining-nums}
+.live b{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:700}
+.live small{font-size:var(--fs-sub);font-weight:400;color:var(--ink-2)}
+/* the all-plants table on a phone: the plant names stay put while the markets scroll under them, and a line says so */
+.scroll-hint{display:none}
+@media (max-width:739px){
+  .scroll-hint{display:block}
+  .dt--sum thead th:first-child,.dt--sum tbody th{position:sticky;left:0;z-index:1;background:var(--bg);box-shadow:1px 0 0 var(--rule);padding-right:var(--s3)}
+  .dt--sum td,.dt--sum thead th.n{padding-left:var(--s3)}
+}
+/* market tabs: every one is at least 44px wide to tap */
+.tabs button{min-width:var(--tap);padding-inline:var(--s1)}
+.tabs{gap:0 var(--s3)}
+/* lines of words stay readable on a wide screen */
+.det-row td>*,.srcs,.fig__src,.fold p,.fold li{max-width:var(--measure)}
+/* a link inside a sentence is underlined, so it does not rely on colour */
+.fig__src a,.note a,.foot a,.srcs__meta a{text-decoration:underline;text-underline-offset:3px}
