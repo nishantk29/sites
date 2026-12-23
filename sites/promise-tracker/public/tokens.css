@@ -1,7 +1,8 @@
 /* Policy Receipts: this site's own palette and type, layered over the family tokens (/ds/css/tokens.css) by name, so the
-   shared top bar, footer and controls pick them up. Owner decision 2026-12-21: sites do not share one look. This one reads
-   like a public record: neutral paper, ink, hairline rules, one blue for links. Newsreader sets headings and item
-   titles; Public Sans sets text, labels and figures. Both are SIL OFL 1.1 (licences in /fonts/). */
+   shared top bar, footer and controls pick them up. Owner decision 2026-12-21: sites do not share one look. Since
+   2026-12-22 (docs/redesign-direction.md): a deep wine band, a rose field behind the picture, white or deep wine ground,
+   and one colour per status for the blocks. Newsreader sets headings and item titles; Public Sans sets the rest.
+   Both are SIL OFL 1.1 (licences in /fonts/). */
 @font-face {
   font-family: "Newsreader";
   font-style: normal;
@@ -30,76 +31,94 @@
   --line: 1px;
   --measure: 36em;
 
-  --nk-ground: #f7f6f2;
-  --nk-ground-ink: #16181c;
-  --bg: #f7f6f2;
-  --bg-alt: #eeede8;
+  --nk-ground: #ffffff;
+  --nk-ground-ink: #15090d;
+  --bg: #ffffff;
+  --bg-alt: #fbeef0;
   --surface: #ffffff;
-  --ink: #16181c;
-  --ink-2: #3a3e45;
-  --ink-3: #5a5f68;
-  --hairline: #16181c;
-  --rule: #d6d4cc;
-  --fill: #e4e2da;
-  --accent: #1f4e8c;
+  --ink: #15090d;
+  --ink-2: #3b2a2f;
+  --ink-3: #604d52;
+  --hairline: #15090d;
+  --rule: #ecd9dd;
+  --fill: #f6e3e7;
+  --accent: #8e0f2c;
   --accent-ink: #ffffff;
-  --accent-tint: #dfe8f5;
-  --link: #1b4680;
-  --st-done-text: #17662e;
-  --st-working-text: #1857a8;
-  --st-stuck-text: #8a4a00;
+  --accent-tint: #ffdde2;
+  --link: #8e0f2c;
+  --st-done-text: #12592a;
+  --st-working-text: #14509e;
+  --st-stuck-text: #7a4100;
   --st-broken-text: #8c1626;
-  --st-none-text: #4d5057;
-  --glass: #f7f6f2;
-  --glass-line: #16181c;
+  --st-none-text: #4a4d54;
+  --glass: #ffffff;
+  --glass-line: #15090d;
+  --tint: #ffdde2;
+  --band: #3b0b1a;
+  --band-ink: #fff4f6;
+  /* The blocks: face and lower edge for each status. */
+  --b-kept: #14955a; --l-kept: #0b6139;
+  --b-in_progress: #2563d9; --l-in_progress: #17429a;
+  --b-stalled: #eb9500; --l-stalled: #a26500;
+  --b-broken: #d81e3a; --l-broken: #8f0f23;
+  --b-not_started: #68707d; --l-not_started: #444a54;
+  --b-unknown: #c3b4b8; --l-unknown: #93848a;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --nk-ground: #131518;
-    --nk-ground-ink: #edebe5;
-    --bg: #131518;
-    --bg-alt: #1b1e22;
-    --surface: #1f2327;
-    --ink: #edebe5;
-    --ink-2: #cdcbc4;
-    --ink-3: #a9a79f;
-    --hairline: #edebe5;
-    --rule: #343840;
-    --fill: #2a2e34;
-    --accent: #9ebcf0;
-    --accent-ink: #131518;
-    --accent-tint: #1c2a40;
-    --link: #a9c4f2;
-    --st-done-text: #5fd07f;
-    --st-working-text: #8fbcf5;
-    --st-stuck-text: #f0b45a;
-    --st-broken-text: #ff9a90;
-    --st-none-text: #b9b7af;
-    --glass: #131518;
-    --glass-line: #edebe5;
+    --nk-ground: #17070c;
+    --nk-ground-ink: #fbeef0;
+    --bg: #17070c;
+    --bg-alt: #240e16;
+    --surface: #1f0b12;
+    --ink: #fbeef0;
+    --ink-2: #e2cfd4;
+    --ink-3: #c1a9af;
+    --hairline: #fbeef0;
+    --rule: #44222d;
+    --fill: #361823;
+    --accent: #ff9fb0;
+    --accent-ink: #2b0a16;
+    --accent-tint: #4a1626;
+    --link: #ffb3c0;
+    --st-done-text: #63d384;
+    --st-working-text: #97c0f7;
+    --st-stuck-text: #f2b85f;
+    --st-broken-text: #ff9e94;
+    --st-none-text: #c3bfc0;
+    --glass: #17070c;
+    --glass-line: #fbeef0;
+    --tint: #2e0d18;
+    --band: #260912;
+    --band-ink: #fff4f6;
+    --b-unknown: #6d565d; --l-unknown: #4a383e;
   }
 }
 :root[data-theme="dark"] {
-  --nk-ground: #131518;
-  --nk-ground-ink: #edebe5;
-  --bg: #131518;
-  --bg-alt: #1b1e22;
-  --surface: #1f2327;
-  --ink: #edebe5;
-  --ink-2: #cdcbc4;
-  --ink-3: #a9a79f;
-  --hairline: #edebe5;
-  --rule: #343840;
-  --fill: #2a2e34;
-  --accent: #9ebcf0;
-  --accent-ink: #131518;
-  --accent-tint: #1c2a40;
-  --link: #a9c4f2;
-  --st-done-text: #5fd07f;
-  --st-working-text: #8fbcf5;
-  --st-stuck-text: #f0b45a;
-  --st-broken-text: #ff9a90;
-  --st-none-text: #b9b7af;
-  --glass: #131518;
-  --glass-line: #edebe5;
+  --nk-ground: #17070c;
+  --nk-ground-ink: #fbeef0;
+  --bg: #17070c;
+  --bg-alt: #240e16;
+  --surface: #1f0b12;
+  --ink: #fbeef0;
+  --ink-2: #e2cfd4;
+  --ink-3: #c1a9af;
+  --hairline: #fbeef0;
+  --rule: #44222d;
+  --fill: #361823;
+  --accent: #ff9fb0;
+  --accent-ink: #2b0a16;
+  --accent-tint: #4a1626;
+  --link: #ffb3c0;
+  --st-done-text: #63d384;
+  --st-working-text: #97c0f7;
+  --st-stuck-text: #f2b85f;
+  --st-broken-text: #ff9e94;
+  --st-none-text: #c3bfc0;
+  --glass: #17070c;
+  --glass-line: #fbeef0;
+  --tint: #2e0d18;
+  --band: #260912;
+  --band-ink: #fff4f6;
+  --b-unknown: #6d565d; --l-unknown: #4a383e;
 }

@@ -195,9 +195,10 @@ describe('dates and claims', () => {
   it('counts agree on one screen: the lede, the facts and the tally all come from the same list', async () => {
     const { html } = await get('/');
     expect(html).toContain(`${countPhrase(shown.items)} by Zohran Mamdani`);
+    expect(html.match(/class="rc-wall__face"/g).length).toBe(promises.length);
     expect(html).toContain(`<dd>${shown.heldBack} with no written rule yet</dd>`);
     const s = ruleScore(shown.items);
-    for (const st of ['kept', 'in_progress', 'stalled', 'broken', 'not_started', 'unknown']) expect(html, st).toContain(`<a href="/zohran-mamdani/#s-${st}">${s.counts[st]}</a>`);
+    for (const st of ['kept', 'in_progress', 'stalled', 'broken', 'not_started', 'unknown']) expect(html, st).toMatch(new RegExp(`<a href="/zohran-mamdani/#s-${st}">(?:(?!</a>).)*<b class="num">${s.counts[st]}</b></a>`));
     expect(Object.values(s.counts).reduce((a, b) => a + b, 0)).toBe(promises.length);
     const rows = html.match(/class="rc-row"/g).length;
     expect(rows).toBe(shown.featured.length);
@@ -252,7 +253,7 @@ describe('pages', () => {
     const { html } = await get('/settings/');
     expect([...html.matchAll(/name="appearance" value="(\w+)"/g)].map((m) => m[1])).toEqual(['auto', 'light', 'dark']);
     expect(html).toMatch(/value="auto" checked/);
-    for (const path of PAGES) expect((await get(path)).html, path).toContain('<a href="/settings/"');
+    for (const path of PAGES) expect((await get(path)).html, path).toContain('href="/settings/"');
   });
 
   it('loads this site’s own type and no third-party font or script host', async () => {

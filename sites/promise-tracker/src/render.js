@@ -130,9 +130,6 @@ function ogTags(og) {
   return `${tags.join('\n')}\n`;
 }
 
-const NAV = [['/', 'Records'], ['/methodology/', 'How items are checked'], ['/credits/', 'Credits'], ['/settings/', 'Settings']];
-const siteNav = (current) => `<nav class="rc-nav" aria-label="Pages on this site"><div class="wrap"><ul class="rc-nav__list">${NAV.map(([href, label]) => `<li><a href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul></div></nav>`;
-
 export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '' }) {
   return `<!doctype html>
 <html lang="en">
@@ -155,10 +152,9 @@ ${ogTags(og)}<link rel="preload" href="/fonts/public-sans-var.woff2" as="font" t
 </head>
 <body class="rc">
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'How items are checked' }, current, theme: false })}
+${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'How items are checked' }, current, theme: false, menu: true, settings: { href: '/settings/', label: 'Settings' } })}
 <main id="main" tabindex="-1">
 ${body}
-${siteNav(current)}
 </main>
 ${siteFooter({ credits: 'promise-tracker' })}${EGG_SCRIPT}
 <script src="/app.js" defer></script>
@@ -236,8 +232,28 @@ function personFacts(p) {
 
 /** Promises by status: the count for every status, zero included, each linked to its list on the person page. */
 function tally(p) {
-  const rows = STATUS_ORDER.map((st) => [statusMark(st), `<a href="/${esc(p.id)}/#s-${st}">${num(byStatus(p.items, st).length)}</a>`]);
-  return `<h2 class="rc-h3 rc-tally__h">Promises by status</h2>${facts(rows).replace('class="rc-facts"', 'class="rc-facts rc-tally"')}`;
+  const rows = STATUS_ORDER.map((st) => `<li><a href="/${esc(p.id)}/#s-${st}">${statusMark(st)}<b class="num">${num(byStatus(p.items, st).length)}</b></a></li>`);
+  return `<nav class="rc-tally" aria-label="Promises by status"><ul>${rows.join('')}</ul></nav>`;
+}
+
+// ---------- the picture ----------
+
+const WALL_COLS = 12;
+const CELL = 40;
+
+/** One block per promise, coloured by where it stands. The status list beside it says the same thing in words, so the
+    blocks stay out of the keyboard order; with a mouse, each one opens its promise. */
+function wall(p) {
+  const promises = STATUS_ORDER.flatMap((st) => byStatus(p.items, st));
+  if (!promises.length) return '';
+  const rows = Math.ceil(promises.length / WALL_COLS);
+  const label = `${plural(promises.length, 'block', 'blocks')}, one for each promise: ${STATUS_ORDER.map((st) => `${byStatus(p.items, st).length} ${statusLabel(st).toLowerCase()}`).join(', ')}.`;
+  const block = (i, n) => {
+    const x = (n % WALL_COLS) * CELL + 2;
+    const y = Math.floor(n / WALL_COLS) * CELL + 2;
+    return `<a href="${itemHref(p, i)}" tabindex="-1" data-s="${esc(i.status)}"><title>${esc(headline(i))}: ${esc(statusLabel(i.status))}</title><rect class="rc-wall__lip" x="${x}" y="${y + 6}" width="35" height="30" rx="8"/><rect class="rc-wall__face" x="${x}" y="${y}" width="35" height="30" rx="8"/><rect class="rc-wall__shine" x="${x + 5}" y="${y + 4}" width="25" height="5" rx="2.5"/></a>`;
+  };
+  return `<svg class="rc-wall" viewBox="0 0 ${WALL_COLS * CELL} ${rows * CELL + 2}" width="${WALL_COLS * CELL}" height="${rows * CELL + 2}" role="img" aria-label="${esc(label)}">${promises.map(block).join('')}</svg>`;
 }
 
 function identity(p, { tag = 'h2', link = false } = {}) {
@@ -251,20 +267,32 @@ function identity(p, { tag = 'h2', link = false } = {}) {
 function openRecord(p) {
   const byId = new Map(p.items.map((i) => [i.id, i]));
   const big = (p.featured || []).map((id) => byId.get(id)).filter(Boolean);
-  const promises = p.items.filter(isPromise);
-  const s = ruleScore(p.items);
+  const rows = (big.length ? big : p.items).map((i) => shortRow(p, i)).join('');
   return `<section class="rc-section" aria-labelledby="rec-${esc(p.id)}"><div class="wrap rc-split">
   <div class="rc-split__side">
     ${identity(p, { link: true }).replace('class="rc-who__name"', `class="rc-who__name" id="rec-${esc(p.id)}"`)}
     <p class="rc-note">${esc(termLine(p))}</p>
     ${personFacts(p)}
-    ${s.score == null ? '' : '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>'}
+    ${ruleScore(p.items).score == null ? '' : '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>'}
   </div>
   <div class="rc-split__main">
-    ${big.length ? `<h2 class="rc-h3" id="big-${esc(p.id)}">The biggest campaign promises</h2>
-    <ol class="rc-ledger" aria-labelledby="big-${esc(p.id)}">${big.map((i) => shortRow(p, i)).join('')}</ol>` : `<ol class="rc-ledger">${p.items.map((i) => shortRow(p, i)).join('')}</ol>`}
-    ${promises.length ? tally(p) : ''}
-    <p class="rc-more"><a href="/${esc(p.id)}/">${big.length ? `Read all ${esc(countPhrase(p.items))}, with the rule for each` : 'Read the rule and the source for each one'}</a></p>
+    ${big.length ? `<h2 class="rc-h2" id="big-${esc(p.id)}">The biggest campaign promises</h2>
+    <ol class="rc-ledger" aria-labelledby="big-${esc(p.id)}">${rows}</ol>` : `<ol class="rc-ledger">${rows}</ol>`}
+  </div>
+</div></section>`;
+}
+
+/** The first screen: the picture of the record, what it is, and the way into all of it. */
+function hero(p, h1, lede) {
+  const score = ruleScore(p.items).score;
+  const promises = p.items.filter(isPromise);
+  return `<section class="rc-hero"><div class="wrap rc-hero__in">
+  <div class="rc-hero__art">${wall(p)}${promises.length ? tally(p) : ''}</div>
+  <div class="rc-hero__words">
+    <h1 class="rc-h1">${esc(h1)}</h1>
+    ${score == null ? '' : `<p class="rc-score"><b class="num">${score.toFixed(1)}</b> out of 10</p>`}
+    <p class="rc-lede">${esc(lede)}</p>
+    <p class="rc-hero__go"><a class="nk-btn nk-btn--primary" href="/${esc(p.id)}/">Read all ${esc(countPhrase(p.items))}</a></p>
   </div>
 </div></section>`;
 }
@@ -298,11 +326,11 @@ export function renderIndex(people) {
     ? `${countPhrase(lead.items)} by ${lead.name} ${lead.items.length === 1 ? 'is' : 'are'} listed here, each with a written rule. ${hand ? how : `Last checked ${formatDate(lead.lastChecked)}.`}`
     : 'Nothing is listed right now. An item appears here once it has a written rule.';
   const held = open.reduce((n, p) => n + p.heldBack, 0);
-  const body = `<section class="rc-mast"><div class="wrap">
-  <p class="rc-kicker">New York City</p>
+  const top = lead ? hero(lead, h1, lede) : `<section class="rc-mast"><div class="wrap">
   <h1 class="rc-h1">${esc(h1)}</h1>
   <p class="rc-lede">${esc(lede)}</p>
-</div></section>
+</div></section>`;
+  const body = `${top}
 ${open.map(openRecord).join('\n')}
 ${held ? `<section class="rc-section" aria-labelledby="held-h"><div class="wrap rc-split">
   <div class="rc-split__side"><h2 class="rc-h2" id="held-h">What is held back</h2></div>
@@ -330,22 +358,27 @@ export function renderPerson(p) {
     ? `<p class="rc-notice"><b>This record is closed.</b> The term ended on ${esc(formatDate(p.termEnd))}. The statuses were set by hand from the linked sources at that point, and nothing rechecks them. <a href="/methodology/#closed">How closed records are scored</a></p>`
     : p.heldBack ? `<p class="rc-notice"><b>${num(p.heldBack)} more are held back.</b> They are on file for ${esc(p.name)} but have no written rule yet, so they are not shown. <a href="/methodology/#held">Why</a></p>` : '';
   const group = (id, label, items) => (items.length
-    ? `<section class="rc-group" aria-labelledby="${id}"><h2 class="rc-h2" id="${id}">${esc(label)} <span class="rc-count num">${items.length}</span></h2><ol class="rc-entries">${items.map((i) => fullRow(p, i)).join('\n')}</ol></section>` : '');
+    ? `<section class="rc-group" data-g="${id}" aria-labelledby="${id}"><h2 class="rc-h2" id="${id}">${esc(label)} <span class="rc-count num">${items.length}</span></h2><ol class="rc-entries">${items.map((i) => fullRow(p, i)).join('\n')}</ol></section>` : '');
   const groups = p.closed
     ? SECTIONS.map((s) => group(`g-${s.id}`, s.label, p.items.filter((i) => i.section === s.id))).join('\n')
     : [...STATUS_ORDER.map((st) => group(`s-${st}`, `Promises: ${statusLabel(st).toLowerCase()}`, byStatus(p.items, st))),
       group('g-action', 'Orders and other actions', p.items.filter((i) => !isPromise(i)))].join('\n');
   const ph = portrait(p);
-  const body = `<section class="rc-mast rc-mast--person"><div class="wrap">
-  <p class="rc-back"><a href="/">All records</a></p>
-  ${identity(p, { tag: 'h1' })}
-</div></section>
-<section class="rc-section rc-section--first"><div class="wrap rc-split">
-  <div class="rc-split__side">
+  const promisesShown = !p.closed && p.items.some(isPromise);
+  const score = p.closed ? null : ruleScore(p.items).score;
+  const body = `<section class="rc-hero rc-hero--person"><div class="wrap rc-hero__in">
+  <div class="rc-hero__art">${promisesShown ? `${wall(p)}${tally(p)}` : ''}</div>
+  <div class="rc-hero__words">
+    <p class="rc-back"><a href="/">All records</a></p>
+    ${identity(p, { tag: 'h1' })}
+    ${score == null ? '' : `<p class="rc-score"><b class="num">${score.toFixed(1)}</b> out of 10</p>`}
     <p class="rc-note">${esc(termLine(p))}</p>
+  </div>
+</div></section>
+<section class="rc-section"><div class="wrap rc-split">
+  <div class="rc-split__side">
     ${personFacts(p)}
-    ${!p.closed && ruleScore(p.items).score != null ? '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>' : ''}
-    ${!p.closed && p.items.some(isPromise) ? tally(p) : ''}
+    ${score != null ? '<p class="rc-fine"><a href="/methodology/#score">How the score is worked out</a></p>' : ''}
     ${notice}
     <p class="rc-fine"><a href="/${esc(p.id)}/data.json">This page as data (JSON)</a></p>
     ${p.termStartSource ? `<p class="rc-fine">Term dates: <a href="${esc(p.termStartSource)}" rel="noopener">${esc(sourceLabel(p.termStartSource))}</a></p>` : ''}
@@ -391,13 +424,13 @@ export function renderItemPage(p, item) {
       : `<div class="rc-rule"><h2 class="rc-h3">The rule</h2><p>${esc(ruleText(item.criteria))}</p><p class="rc-fine">Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p></div>`;
   const moves = (item.advancesTitles || []).length
     ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li>${t.shown ? `<a href="/${esc(p.id)}/${esc(t.id)}/">${esc(t.title)}</a>` : esc(t.title)}</li>`).join('')}</ul>${item.advancesTitles.some((t) => !t.shown) ? '<p class="rc-fine">A promise listed without a link has no written rule yet, so it has no status here.</p>' : ''}` : '';
-  const body = `<section class="rc-mast rc-mast--item"><div class="wrap">
+  const body = `<section class="rc-mast rc-mast--item" data-s="${esc(item.status)}"><div class="wrap">
   <p class="rc-back"><a href="/${esc(p.id)}/#${esc(item.id)}">${esc(p.name)}</a></p>
   <p class="rc-kicker">${esc(section ? section.label : '')}${topics ? ` · ${esc(topics)}` : ''}</p>
   <h1 class="rc-h1 rc-h1--item">${esc(headline(item))}</h1>
   <p class="rc-entry__meta">${statusMark(item.status)}<span class="rc-row__date">${checkedLine(p, item, formatDate)}</span></p>
 </div></section>
-<section class="rc-section rc-section--first"><div class="wrap rc-split rc-split--item">
+<section class="rc-section"><div class="wrap rc-split rc-split--item">
   <div class="rc-split__main rc-prose">
     <p class="rc-lede">${esc(item.summary)}</p>
     ${item.forYou ? `<h2 class="rc-h3">${p.closed ? 'What it meant for you' : 'What this means for you'}</h2><p>${esc(item.forYou)}</p>` : ''}
@@ -488,7 +521,7 @@ ${closed.length ? `
   <p>Every item links to its sources. If a status is wrong, the fix is a change to the data file with a new date.</p>
 
   <h2 id="about">Who runs this</h2>
-  <p>This is an independent project. It is not affiliated with any government, campaign or party.</p>`);
+  <p>This is an independent project. It is not affiliated with any government, campaign or party. <a href="/credits/">Photo and type credits</a></p>`);
   return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, which items a program rechecks, which are set by hand, and how the score is worked out.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
 }
 
