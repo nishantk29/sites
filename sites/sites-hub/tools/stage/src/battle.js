@@ -4,11 +4,14 @@ import { std, mesh, out, clamp } from './kit.js';
 
 export function battle() {
   const g = new THREE.Group();
-  const body = new THREE.CylinderGeometry(0.07, 0.1, 0.24, 20), head = new THREE.SphereGeometry(0.07, 20, 14);
-  const red = std('#c8102e', { roughness: 0.35 }), blue = std('#1d3f8f', { roughness: 0.35 }), gold = std('#e0a21a', { roughness: 0.35 });
+  // One turned piece, body and head in a single smooth profile (a lathe), so no seam or flat step shows where they met.
+  const prof = new THREE.SplineCurve([[0.098, 0.004], [0.106, 0.014], [0.098, 0.05], [0.078, 0.13], [0.058, 0.205], [0.05, 0.245], [0.062, 0.268], [0.073, 0.3], [0.072, 0.33], [0.055, 0.365], [0.026, 0.385], [0.001, 0.388]].map(([x, y]) => new THREE.Vector2(x, y))).getPoints(56);
+  const piece = new THREE.LatheGeometry([new THREE.Vector2(0.001, 0), new THREE.Vector2(0.09, 0), ...prof], 56);
+  const glossy = (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+  const red = glossy('#c8102e'), blue = glossy('#1d3f8f'), gold = glossy('#e0a21a');
   const men = [];
   const man = (mat, x, z, from) => {
-    const p = new THREE.Group(); p.add(mesh(body, mat, 0, 0.12, 0), mesh(head, mat, 0, 0.3, 0));
+    const p = new THREE.Group(); p.add(mesh(piece, mat));
     men.push({ p, x, z, from }); g.add(p);
   };
   // the block in the middle

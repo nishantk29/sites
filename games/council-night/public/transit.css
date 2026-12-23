@@ -21,14 +21,14 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 
 /* ---------------------------------------------------------------- surfaces: paper card,ink outline,hard shadow */
 :is(.stage,.reveal,.panel,.pane-sec,.join-code){position:relative;min-width:0;padding:var(--f-s5) var(--f-s4);
-  background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;margin:0 5px 5px 0}
+  background:var(--f-surface);color:var(--f-ink);border:0;border-radius:var(--f-r-inset);box-shadow:none;margin:0 5px 5px 0}
 :is(.stage,.reveal,.pane-sec,.join-code){gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
 .stage .say{max-width:none}
 .layout .col-main > * + *,.wrap.game > * + *{margin-top:18px}
 .boards{display:grid;gap:18px;padding:0;background:none}
 
 /* team surfaces: the boards,the winner and a revealed role,filled in the team colour with ink outlines */
-.board,.winner{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;margin:0 5px 5px 0}
+.board,.winner{border:0;border-radius:var(--f-r-inset);box-shadow:none;margin:0 5px 5px 0}
 .board-h b{font-size:clamp(2.4rem,10vw,3.4rem);line-height:.9;font-weight:900;letter-spacing:-.04em}
 .winner{background:var(--fill);color:var(--on-fill)}
 .winner .ico{color:var(--on-fill);filter:none}
@@ -44,24 +44,24 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 /* The family .f-header (packages/game-kit) gives the 56px bar; the page frame already pads the sides{display:flex;align-items:center;min-height:var(--f-header-h);padding:0;background:none}
 .phase-badge{color:var(--f-ink);font-weight:800}
 .phase-badge .ui-ico,html[data-phase="night"] .phase-badge .ui-ico{color:var(--f-ink)}
-.tabbar{background:var(--f-bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:3px solid var(--f-ink);gap:4px}
+.tabbar{background:var(--f-bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);gap:4px}
 .tabbar button{color:var(--f-ink);border-radius:var(--f-r-inset);font-weight:700;transition:transform var(--f-release) var(--f-ease)}
 .tabbar button[aria-current="page"]{background:var(--f-ink);color:var(--f-bg)}
 .tabbar button:active{transform:scale(var(--f-press-scale))}
 
-/* ---------------------------------------------------------------- buttons: the family's three looks{min-height:52px;padding:0 22px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);font-weight:700;font-size:1.05rem;
+/* ---------------------------------------------------------------- buttons: the family's three looks{min-height:52px;padding:0 22px;border:0;border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);font-weight:700;font-size:1.05rem;
   transition:transform var(--f-release) var(--f-ease)}
 .tile-pick,.knight.can-pick{transition:transform var(--f-release) var(--f-ease)}
-.seg{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent}
+.seg{border:0;border-radius:var(--f-r-inset)}
 .seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
-.mini{border:3px solid var(--f-ink)}
-.search,.code-input,.chat-form input{min-height:52px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
+.mini{border:0}
+.search,.code-input,.chat-form input{min-height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
 .search:focus,.code-input:focus{border-color:var(--f-ink)}
 
 /* the main action. Phones: a paper band fixed above the tab bar,so it sits in the thumb zone and content scrolls under
    its hard top edge. Two panes and wide screens: at the bottom of the side pane,kept in view while the pane scrolls. */
 .sticky-act{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;gap:var(--f-s2);margin:0;
-  padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s3) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);border-top:3px solid var(--f-ink)}
+  padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s3) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .layout:not(.is-screen) .sticky-act{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:var(--f-s3)}
 .sticky-act > *{width:100%;max-width:36rem;margin-inline:auto}
 .wrap:has(.sticky-act){padding-bottom:calc(136px + env(safe-area-inset-bottom))}
@@ -70,25 +70,25 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
 body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bottom))}
 
 /* Aye / Nay and policy choices: team colour blocks with ink outlines */
-.choice{min-height:128px;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-weight:900;font-size:clamp(1.4rem,1.1rem + 1.2vw,1.8rem);letter-spacing:-.02em;
-  box-shadow:none;transition:transform var(--f-release) var(--f-ease)}
+.choice{min-height:128px;border:2px solid transparent;border-radius:var(--f-r-inset);font-weight:900;font-size:clamp(1.4rem,1.1rem + 1.2vw,1.8rem);letter-spacing:-.02em;
+  box-shadow:none;transition:transform var(--f-release) var(--f-ease);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .choice.yes,.choice.reform{background:var(--reform-fill);color:var(--on-fill)}
 .choice.no,.choice.decree{background:var(--cabal-fill);color:var(--on-fill)}
 .choice:active:not([aria-disabled="true"]){transform:scale(var(--f-press-scale))}
 .choice .ico,.choice .ico.art{width:56px;height:56px}
 
 /* ---------------------------------------------------------------- lists,chips and small parts inside cards */
-.pill,.chip{border:2px solid var(--f-ink);background:transparent;color:var(--f-ink)}
+.pill,.chip{border:2px solid transparent;color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .chip.is-out{color:var(--mafia);border-color:var(--mafia)}
 .chip.is-paused{color:var(--f-ink);border-style:dashed}
-.toggle,.seat-list li,.piece,.dash-list li,.sees li,.mini-card,.roles-list li,.msg,.timer-big,.poll,.script,.card-key li{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);box-shadow:none}
+.toggle,.seat-list li,.piece,.dash-list li,.sees li,.mini-card,.roles-list li,.msg,.timer-big,.poll,.script,.card-key li{border:2px solid transparent;border-radius:var(--f-r-inset);color:var(--f-ink);box-shadow:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .toggle.is-on{border-width:3px;background:var(--f-wash)}
 .roles-list li{border-color:var(--team)}
 .roles-list li.a-cabal{border:3px double var(--team)}
-.faq-q{border-bottom:2px solid var(--f-ink)}
+.faq-q{border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .faq-q summary{font-weight:800}
 .timer-big b{font-size:clamp(2.6rem,12vw,3.6rem);font-weight:900;letter-spacing:-.03em}
-.sizes th,.sizes td{border-bottom:2px solid var(--f-ink)}
+.sizes th,.sizes td{border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .history li{border-left-color:var(--f-ink)}
 .empty{color:var(--f-muted)}
 .col-log,.col-side{background:transparent;border:0;box-shadow:none}
@@ -100,7 +100,7 @@ body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bott
 .home-hero{gap:var(--f-s3)}
 /* the policy pile as a bar drawn to scale: 6 Reforms to 11 Decrees */
 .pile{display:flex;width:100%;gap:4px;margin-top:var(--f-s2)}
-.pile > span{display:grid;align-content:center;gap:2px;min-width:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);color:var(--on-fill);font-weight:800;font-size:var(--f-fs-sm);line-height:1}
+.pile > span{display:grid;align-content:center;gap:2px;min-width:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-inset);color:var(--on-fill);font-weight:800;font-size:var(--f-fs-sm);line-height:1}
 .pile b{font-size:2rem;font-weight:900;letter-spacing:-.04em;color:var(--on-fill)}
 .pile-r{flex:6 1 0;background:var(--reform-fill)}
 .pile-d{flex:11 1 0;background:var(--cabal-fill)}
@@ -135,7 +135,7 @@ body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bott
   .layout:not(.is-screen) > .col-main{max-width:76rem}
   .layout .col-main > .duo{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"lead side";column-gap:var(--f-s6);align-items:start}
   .layout .col-main > .duo > .pane.lead{position:sticky;top:calc(var(--f-header-h) + var(--f-s3))}
-  .layout .sticky-act{position:sticky;left:auto;right:auto;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;padding:var(--f-s3) 0;border-top:3px solid var(--f-ink)}
+  .layout .sticky-act{position:sticky;left:auto;right:auto;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;padding:var(--f-s3) 0;border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
   .layout .sticky-act > *{max-width:none}
   .layout:has(.sticky-act) .col-main{padding-bottom:calc(64px + var(--f-s7) + env(safe-area-inset-bottom))}
   body:has(.sticky-act) #toast{bottom:calc(64px + 16px + env(safe-area-inset-bottom))}
@@ -147,7 +147,7 @@ body:has(.sticky-act) #toast{bottom:calc(64px + 104px + env(safe-area-inset-bott
   /* the table column is one pane wide here,so what you do comes first and the boards follow; the main button then
      stays in view without a fixed bar over the log and chat columns */
   .layout .col-main > .duo{grid-template-areas:"side" "lead"}
-  .sticky-act,.layout .sticky-act{position:sticky;left:auto;right:auto;bottom:0;z-index:5;padding:var(--f-s3) 0 var(--f-s4);border-top:3px solid var(--f-ink)}
+  .sticky-act,.layout .sticky-act{position:sticky;left:auto;right:auto;bottom:0;z-index:5;padding:var(--f-s3) 0 var(--f-s4);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
   .sticky-act > *{max-width:none}
   .wrap:has(.sticky-act){padding-bottom:var(--f-s7)}
   .layout:has(.sticky-act) .col-main{padding-bottom:var(--f-s7)}

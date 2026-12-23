@@ -6,20 +6,29 @@ page({
   title: 'Ayacucho, 1824 - Battles',
   description: 'Watch the battle that ended Spanish rule in South America, as a carved block of Huamanga stone you can play, pause and turn.',
   script: '/js/ayacucho/main.js',
-  css: '/css/ayacucho.css',
+  css: ['/css/theatre.css', '/css/ayacucho.css'],
   preload: '/fonts/ibarra-real-nova-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Ayacucho</h1><p>9 December 1824, in the Andes of Peru. Antonio José de Sucre’s patriots against the viceroy’s royal army.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>Ayacucho</h1><p>9 December 1824, in the Andes of Peru. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="The battlefield carved from a block of white stone, seen from behind the patriot line, with a mountain at the far end. Small carved soldiers move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving carving. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">Morning on the pampa</h2>
   <p class="chapter__count" id="phase">1 of 7</p>
-  <p id="text">Sucre’s patriots stand on a small plain above the village of Quinua. The viceroy’s army faces them from the slopes of Condorcunca.</p>
+  <h2 id="title">Morning on the pampa</h2>
+  <dl class="lesson">
+    <div><dt>Sucre wants</dt><dd id="patriots">Hold the plain, and let them come down to him.</dd></div><div><dt>The viceroy wants</dt><dd id="royalists">Attack the smaller army before it can slip away.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">Sucre stood on a small plain with a slope and a gully in front of the royal army. They had to come to him.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: stand on good ground, and let the enemy come at you in pieces.</p>
+    <p class="lesson__where">The same idea as <a href="/gettysburg/">Gettysburg</a>, 1863: make the enemy cross hard ground to reach you.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the royal army arrive in pieces again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Sucre’s patriots stand on a small plain above the village of Quinua. The viceroy’s army faces them from the slopes of Condorcunca.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -61,6 +70,9 @@ page({
 <p>The picture follows the royal army’s own count. The losses are the ones Sucre reported the next day.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: use the ground</h2>
+<p>Sucre stood on a small plain with a slope and a gully between him and the royal army. To reach him the royal divisions had to come down the slope one after another and cross the gully, and they did not arrive together.</p>
+<p>One battalion came onto the plain too early and was beaten alone. Another was caught inside the gully, out of order. Sucre kept a reserve back, and sent it to the one place where his line was giving way.</p>
 <h2>Who fought</h2>
 <p>This was not Spaniards against Americans. Sucre’s army was Colombian, Venezuelan and Peruvian, with men from Chile, the Río de la Plata and Europe. In the viceroy’s army the generals were Spanish, but about 500 of the soldiers were European. The rest, more than nine in ten, were Peruvians and men from Upper Peru, most of them Quechua and Aymara speakers and mestizos. Many of the dead on both sides came from the villages around the field.</p>
 <h2>What happened next</h2>

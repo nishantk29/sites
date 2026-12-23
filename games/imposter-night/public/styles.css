@@ -1,12 +1,12 @@
 /* Imposter Night: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. The canvas stays light paper in both schemes, like real paper. */
-:root{--f-accent:#D81E78;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17;
-  --f-line:#1B1A17;--f-danger:#A4161A;--paper-2:#EAE4D7;--muted:#4D4A42;--wash:rgba(27,26,23,.08);color-scheme:light}
+:root{--f-accent:#D81E78;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#FBE6F0;--f-ink:#3C071E;
+  --f-line:#3C071E;--f-danger:#A4161A;--paper-2:#F0D6E2;--muted:#5F2F45;--wash:rgba(60,7,30,.08);color-scheme:light}
 @media (prefers-color-scheme:dark){
-:root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+:root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#230914;--f-ink:#FAF4F7;--f-line:#FAF4F7;--paper-2:#371525;--muted:#CEABBB;--wash:rgba(250,244,247,.1);color-scheme:dark}
 }
-:root[data-theme="dark"]{--f-danger:#FF8F88;--f-bg:#171613;--f-ink:#F1EBDF;--f-line:#F1EBDF;--paper-2:#24221D;--muted:#B9B2A4;--wash:rgba(241,235,223,.1);color-scheme:dark}
+:root[data-theme="dark"]{--f-danger:#FF8F88;--f-bg:#230914;--f-ink:#FAF4F7;--f-line:#FAF4F7;--paper-2:#371525;--muted:#CEABBB;--wash:rgba(250,244,247,.1);color-scheme:dark}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -30,7 +30,7 @@ a{color:inherit;text-underline-offset:3px}
    f-std class carries the safe-area insets. */
 .f-wrap{min-height:calc(100svh - var(--f-header-h))}
 .play-top{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--f-s3)}
-.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:3px solid var(--f-ink)}
+.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .round-count{margin:0;font-weight:900;font-size:var(--f-fs-md)}
 .f-wrap--play .f-pane--lead{flex:0 0 auto}
 .f-wrap--play .f-pane--side{flex:1 1 auto}
@@ -39,7 +39,7 @@ a{color:inherit;text-underline-offset:3px}
 .screen-title{font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em}
 .lede{font-size:var(--f-fs-md);line-height:1.5;margin:0;max-width:56ch}
 .muted{color:var(--muted);font-size:var(--f-fs-sm);line-height:1.45;margin:0;font-weight:500}
-.error{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;font-weight:700}
+.error{margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-inset);box-shadow:none;font-weight:700}
 .stack{display:grid;gap:var(--f-s3);align-content:start}
 .spacer{flex:1}
 .label{margin:0;font-size:var(--f-fs-xs);font-weight:700;letter-spacing:0}
@@ -52,7 +52,7 @@ a{color:inherit;text-underline-offset:3px}
 
 .hero{justify-items:start;gap:var(--f-s4)}
 .hero .lede{font-weight:500}
-.hero-mark{width:5rem;height:5rem;padding:var(--f-s2);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:none;fill:var(--f-ink);stroke:none}
+.hero-mark{width:5rem;height:5rem;padding:var(--f-s2);border:0;border-radius:var(--f-r-inset);background:var(--f-accent);box-shadow:none;fill:var(--f-ink);stroke:none}
 .hero-mark .mk-paper{fill:#FFFDF7;stroke:var(--f-ink);stroke-width:2.5}
 .hero-mark .mk-line{fill:none;stroke:var(--f-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 /* on the accent hero the mark drops its own box, so the page keeps one accent surface */
@@ -60,7 +60,7 @@ a{color:inherit;text-underline-offset:3px}
 .f-hero .hero-mark .mk-paper,.f-hero .hero-mark .mk-line{stroke:var(--f-on-accent)}
 
 /* inputs: the hub's search box look */
-input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
+input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
 select{min-height:52px;-webkit-appearance:none;appearance:none;padding-right:var(--f-s7);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231B1A17' stroke-width='3'/%3E%3C/svg%3E");background-position:right var(--f-s4) center;background-repeat:no-repeat}
 :root:not([data-theme="light"]) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F1EBDF' stroke-width='3'/%3E%3C/svg%3E")}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
@@ -71,7 +71,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .tools .rm-actions{padding-top:var(--f-s1)}
 
 /* role and result cards: hub boxes. The imposter's and the winner's card takes the accent, and says so in words. */
-.card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:none}
+.card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:none}
 .card.imposter{background:var(--f-accent);color:var(--f-on-accent)}
 .role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s1) var(--f-s4);margin:0}
@@ -79,7 +79,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .facts dd{margin:0;font-weight:900;font-size:var(--f-fs-lg);overflow-wrap:anywhere}
 
 /* the canvas: paper with the hub's outline and shadow. It is light in both schemes, so mark colours stay readable. */
-.canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;background:#FFFDF7;user-select:none;-webkit-user-select:none}
+.canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:0;border-radius:var(--f-r-inset);box-shadow:none;background:#FFFDF7;user-select:none;-webkit-user-select:none}
 .canvas.live{touch-action:none;cursor:crosshair}
 .canvas .paper{fill:#FFFDF7}
 .canvas .line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
@@ -90,10 +90,10 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s4)}
 .legend li{display:flex;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:600}
 .legend li.now{font-weight:900}
-.swatch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.75rem;height:1.75rem;border:3px solid var(--f-ink);border-radius:var(--f-r-round);color:#FFFFFF;font-size:var(--f-fs-xs);font-weight:900}
+.swatch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.75rem;height:1.75rem;border:0;border-radius:var(--f-r-round);color:#FFFFFF;font-size:var(--f-fs-xs);font-weight:900}
 .timebox{display:grid;gap:var(--f-s2)}
 .timer{margin:0;font-weight:900;font-size:var(--f-fs-lg)}
-.timebar{height:.75rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);overflow:hidden}
+.timebar{height:.75rem;border:0;border-radius:var(--f-r-inset);background:var(--paper-2);overflow:hidden}
 .timefill{height:100%;background:var(--f-accent);transform-origin:left center}
 .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
 .shape,.vote{white-space:normal}
@@ -108,12 +108,12 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 
 /* scores */
 .scores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.score{display:grid;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6.5rem;box-shadow:none}
+.score{display:grid;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6.5rem;box-shadow:none}
 .score-name{font-weight:700;font-size:var(--f-fs-sm);overflow-wrap:anywhere}
 .score-val{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.02em}
 .score-tag{font-size:var(--f-fs-xs);font-weight:700;min-height:1em}
 
-.tools{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
+.tools{border:0;border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
 .tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
 .tools .stack,.tools .plain{padding-bottom:var(--f-s3)}
 .tools.confirm{padding:var(--f-s3);display:grid;gap:var(--f-s3)}
@@ -137,3 +137,6 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .in-paper{fill:#FFFDF7;stroke:#1B1A17;stroke-width:4}
 .in-line{fill:none;stroke:#1B1A17;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .in-eye,.in-leg{fill:#1B1A17}
+
+/* The table look: Imposter Night wears a deep rose at the top and the foot (table.css). */
+body.f-std{--f-band:#541230}

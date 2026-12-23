@@ -206,7 +206,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .f-playbar-title{margin:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em}
 .f-playbar-title .code{letter-spacing:.1em}
 .f-playbar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);margin-left:auto;min-width:0}
-.f-playbar-actions .roles-chip,.f-playbar-actions .phase-badge{min-height:var(--f-tap);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:none;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2)}
+.f-playbar-actions .roles-chip,.f-playbar-actions .phase-badge{min-height:var(--f-tap);border:2px solid transparent;border-radius:var(--f-r-inset);background:none;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2)}
 .f-playbar-actions .phase-badge{display:inline-flex;align-items:center;gap:var(--f-s1);border-style:dashed;flex:none;max-width:none}
 .f-playbar-actions .phase-badge .ui-ico,.f-playbar-actions .phase-badge .ico{width:18px;height:18px}
 @media (max-width:40rem){
@@ -228,7 +228,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
    .f-btn-row sets container-type:inline-size, which gives it no intrinsic width, so it must be stretched or it collapses
    to nothing and its buttons spill out of the card (the bug on iPhone). Every card in a row is as tall as the tallest. */
 .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-.tool-box,.f-btn.tool{box-shadow:none;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);min-width:0;box-sizing:border-box;text-align:center}
+.tool-box,.f-btn.tool{box-shadow:none;border:2px solid transparent;border-radius:var(--f-r-inset);min-width:0;box-sizing:border-box;text-align:center;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .tool-box{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;align-content:start;gap:var(--f-s2);padding:var(--f-s3)}
 .tool-box > .ui-ico{width:32px;height:32px;justify-self:center}
 .tool-box > span{justify-self:center;font-weight:var(--f-w-bold,700)}
@@ -248,7 +248,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .linkrow a{display:flex;align-items:center;min-height:var(--f-btn-h);color:var(--f-ink);font-size:var(--f-fs-md);text-decoration:underline;text-underline-offset:.2em}
 
 /* play cards: every stage is a standard box */
-.stage{border:var(--f-border) solid var(--f-ink);box-shadow:none;margin-right:var(--f-shadow-x);margin-bottom:var(--f-shadow-x)}
+.stage{border:0;box-shadow:none;margin-right:var(--f-shadow-x);margin-bottom:var(--f-shadow-x)}
 
 /* sheets: the kit's f-sheet; the actions stack on a phone */
 .f-sheet p{margin:0 0 var(--f-s4)}

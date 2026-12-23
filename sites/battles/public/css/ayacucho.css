@@ -1,14 +1,21 @@
 /* Ayacucho: Ibarra Real Nova, a revival of the type cut in Madrid in the 1770s for Joaquín Ibarra's press, the kind
    of letter that Spanish American printers still set proclamations in during the 1820s. Used for the battle's name
-   and headings, and for the names cut into the stone. */
+   and headings, and for the names cut into the stone. The reading section is deep blue in the light theme and near
+   black in the dark one. */
 @font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
-:root { --battle-font: 'Ibarra Real Nova', Georgia, serif; }
-.stage { background: #120e0c; }
-.tag { background: #f3ede2; border-left-color: #27407d; }
-.tag--royalist { border-left-color: #9a2d29; }
+:root:root { --battle-font: 'Ibarra Real Nova', Georgia, serif; }
+:root:root { --deep: #120e0c; --gold: #e0b04a;
+  --bg: #233a74; --surface: #1b2f60; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5a74b4; --hairline: #fff1e8; --link: #ffd98a;
+  --accent: #9a2d29; --accent-ink: #fff6ea; }
+:root:root[data-theme="dark"] { --bg: #0e1222; --surface: #161b30; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #2a3558; --hairline: #f4e6dd; --link: #f2c26c; }
+@media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #0e1222; --surface: #161b30; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #2a3558; --hairline: #f4e6dd; --link: #f2c26c; } }
+body { position: relative; background: var(--bg); color: var(--ink); }
+.theatre .lesson dt { color: #ffa8a0; }
+.theatre .lesson div:first-child dt { color: #b4cdff; }
+.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where a { color: #ffd98a; }
+.tag { border-bottom-color: #8fb0ff; }
+.tag--royalist { border-bottom-color: #ff7a70; }
 .k--blue { background: #27407d; } .k--carmine { background: #9a2d29; } .k--stone { background: #f1e9db; }
-@media (min-width: 900px) and (min-height: 560px) {
-  .theatre .title h1 { letter-spacing: 0.01em; }
-  .theatre .chapter { border-top-color: #b8892f; background: #f3ede2; }
-}
+.theatre .title h1 { letter-spacing: 0.01em; }

@@ -1,5 +1,6 @@
 // Agincourt's page: waits briefly for the lettering, hands the shared player this battle, and wires the choice of numbers.
 import { mountPlayer } from '../engine/player.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './illumination.js';
 
@@ -19,7 +20,10 @@ const whole = { x: 0, z: -2, dist: 285, yaw: 0, pitch: 1.0 };
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 await Promise.race([Promise.all([document.fonts.load('700 40px "Grenze Gotisch"'), document.fonts.load('italic 600 20px Literata')]).catch(() => {}), wait(1000)]);
 
-window.battle = mountPlayer({ battle, art, shots, whole, seed: 1415 });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole, seed: 1415 });
+window.battle = player;
+mountLessons({ player, battle, sides: ['henry', 'france'], again: 42 });
 
 const readings = [...document.querySelectorAll('input[name="reading"]')];
 const choose = () => {

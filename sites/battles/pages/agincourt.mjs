@@ -16,11 +16,11 @@ page({
   title: 'Agincourt, 1415 - Battles',
   description: 'Watch the battle of Agincourt on a painted book page you can play, pause and turn, with three estimates of the French army.',
   script: '/js/agincourt/main.js',
-  css: '/css/agincourt.css',
+  css: ['/css/theatre.css', '/css/agincourt.css'],
   preload: '/fonts/grenze-gotisch-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Agincourt</h1><p>25 October 1415, northern France. Henry V of England against the army of Charles VI of France.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>Agincourt</h1><p>25 October 1415, northern France. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A page of an illuminated manuscript. Two armies stand up from the painted field and move across it between two woods. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -29,7 +29,16 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">Two armies wait</h2>
-  <p id="text">It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.</p>
+  <dl class="lesson">
+    <div><dt>Henry wants</dt><dd id="henry">Fight where the French cannot use their numbers.</dd></div><div><dt>The French want</dt><dd id="france">Wait for the English to come on.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">A narrow field between woods suited the smaller army, and it had rained all night.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: pick ground where the enemy’s numbers count for nothing, and let him wear himself out reaching you.</p>
+    <p class="lesson__where">Used again at <a href="/gettysburg/">Gettysburg</a>, 1863, where one side held the hills.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the French cross the mud again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">It has rained all night on newly sown fields. Henry V wants to reach Calais, and a larger French army stands across his road. For hours neither side moves.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -64,6 +73,9 @@ page({
 </ul>
 </aside>
 <div class="prose__main">
+<h2>The strategy: use the ground</h2>
+<p>The English army was smaller, tired and mostly archers. The French had far more men, and most of them were knights who needed room to charge. The field was narrow, with woods on both sides, and soaked by a night of rain. Numbers meant little there.</p>
+<p>The English archers stood at the sides and shot across the field. The French horsemen were turned back by arrows and stakes. The men on foot crossed the mud in heavy armour, arrived tired, and were squeezed together until they could hardly fight. A bigger army lost to the ground it had to cross.</p>
 <h2>What happened next</h2>
 <p>Henry marched on to Calais and sailed home. He came back, took Normandy, and in 1420 the Treaty of Troyes made him heir to the French throne and husband of Charles VI’s daughter Catherine. The king’s own son was cut out.</p>
 <p>Henry never wore that crown. He died in August 1422, seven weeks before Charles. The war went on for another thirty years, and by 1453 the English had lost everything in France except Calais.</p>

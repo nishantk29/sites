@@ -16,7 +16,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
   const army = buildArmy(UNITS, seed);
   let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, visible = true;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
-  let auto = true, shift = 0;
+  let auto = true, shift = 0, lift = 0;
 
   // The art draws the picture. No scene means this browser cannot draw it; the words below still tell the battle.
   const scene = art.create(canvas, army);
@@ -40,10 +40,12 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
     });
 
     function resize() {
-      const r = Math.min(2, devicePixelRatio || 1);
+      // Heavier art asks for fewer points to draw, so that it keeps moving smoothly on a phone.
+      const r = Math.min(scene.maxRatio || 2, devicePixelRatio || 1);
       canvas.width = Math.round(stage.clientWidth * r);
       canvas.height = Math.round(stage.clientHeight * r);
       shift = Number(getComputedStyle(stage).getPropertyValue('--picture-shift')) || 0;
+      lift = Number(getComputedStyle(stage).getPropertyValue('--picture-lift')) || 0;
       dirty = true;
     }
     new ResizeObserver(resize).observe(stage);
@@ -75,6 +77,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       const { viewProj, eye } = view(drift ? { ...cam, yaw: cam.yaw + drift } : cam, canvas.width / canvas.height);
       // A page that lays words over one side of the picture sets --picture-shift, and the view slides out from under them.
       if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
+      // --picture-lift moves the view down, so that a low camera shows the sky.
+      if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
       scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }

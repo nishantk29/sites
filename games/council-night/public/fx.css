@@ -7,8 +7,7 @@
 /* Pop-outs and overlays (.glass, .gl-card): paper,a 3px ink edge and the hard ink shadow,the same as the page cards. */
 :is(.glass,.gl-card){
   position:relative;color:var(--f-ink);
-  background:var(--f-bg);
-  border:3px solid var(--f-ink);
+  background:var(--f-bg);border:0;
   box-shadow:none}
 /* the chat feed and the log are long lists: solid,never glass */
 .chat .msgs,.msgs.log{background:transparent;border-radius:0;padding:0}
@@ -34,8 +33,7 @@
 /* an enactment slams onto the board */
 .fx-slam{position:relative;display:grid;place-items:center;width:min(44vw,190px);aspect-ratio:3/4;animation:fx-slam 187ms var(--f-ease) both}
 .fx-slam-face{display:grid;place-items:center;align-content:center;gap:6px;width:100%;height:100%;border-radius:var(--f-r-inset);background:var(--fill);color:var(--on-fill);
-  font:900 1.5rem/1 var(--f-display-font);text-transform:none;letter-spacing:.06em;
-  border:3px solid var(--f-ink);box-shadow:inset 0 0 0 4px var(--fill), inset 0 0 0 6px var(--on-fill)}
+  font:900 1.5rem/1 var(--f-display-font);text-transform:none;letter-spacing:.06em;border:0;box-shadow:inset 0 0 0 4px var(--fill), inset 0 0 0 6px var(--on-fill)}
 .fx-slam-face .ico{width:52%;height:auto;aspect-ratio:1}
 .fx-stamp{position:absolute;left:50%;bottom:12%;padding:2px 12px;border:3px solid var(--on-fill);border-radius:var(--f-r-inset);background:var(--fill);color:var(--on-fill);
   font:900 1rem/1.3 var(--f-display-font);letter-spacing:.14em;text-transform:none;font-style:normal;transform:translateX(-50%) rotate(-9deg) scale(0);animation:fx-stamp 187ms var(--f-ease) 107ms both}
@@ -43,8 +41,7 @@
 /* cards drawn from the pile slide out,face down */
 .fx-hand{position:relative;width:260px;height:150px}
 .fx-back{position:absolute;left:50%;top:0;display:grid;place-items:center;width:88px;margin-left:-44px;aspect-ratio:3/4;border-radius:var(--f-r-inset);color:var(--f-bg);
-  background:var(--f-ink);
-  border:3px solid var(--f-ink);box-shadow:inset 0 0 0 3px var(--f-bg);
+  background:var(--f-ink);border:0;box-shadow:inset 0 0 0 3px var(--f-bg);
   animation:fx-draw 213ms var(--f-ease) calc(var(--i) * 22ms) both}
 .fx-back .ico{width:55%;height:auto;aspect-ratio:1}
 
@@ -53,7 +50,7 @@
 .fx-pill b{font:900 1.3rem/1 var(--f-display-font);text-transform:none;letter-spacing:.08em}
 .fx-pill .fx-3of3{font-size:2.4rem}
 .fx-pips{display:flex;gap:8px}
-.fx-pips i{position:relative;width:26px;height:26px;border-radius:var(--f-r-round);border:3px solid var(--f-ink)}
+.fx-pips i{position:relative;width:26px;height:26px;border-radius:var(--f-r-round);border:0}
 .fx-pips i.on{background:var(--cabal-fill)}
 .fx-pips i.last::after{content:"";position:absolute;inset:-3px;border-radius:var(--f-r-round);background:var(--cabal-fill);transform:scale(0);animation:fx-click 187ms var(--f-ease) 160ms both}
 
@@ -62,7 +59,7 @@
 .fx-victim{position:relative;display:grid;justify-items:center;gap:4px;padding:22px 34px;border-radius:var(--f-r-inset);overflow:hidden;animation:fx-victim 200ms var(--f-ease) both}
 .fx-victim b{font:900 1.6rem/1.1 var(--f-display-font);text-transform:none;letter-spacing:.05em}
 .fx-victim small{font-weight:700;font-size:1rem}
-.fx-disc{display:grid;place-items:center;width:68px;aspect-ratio:1;border-radius:var(--f-r-round);background:var(--cabal-fill);color:var(--on-fill);border:3px solid var(--f-ink);font:900 2rem/1 var(--f-display-font)}
+.fx-disc{display:grid;place-items:center;width:68px;aspect-ratio:1;border-radius:var(--f-r-round);background:var(--cabal-fill);color:var(--on-fill);border:0;font:900 2rem/1 var(--f-display-font)}
 .fx-gone{position:absolute;inset:0;background:rgba(27,26,23,.6);opacity:0;animation:fx-gone 187ms var(--f-ease) 187ms both}
 
 /* ================================================================ effects on the page */
@@ -82,7 +79,7 @@
 .fx-over .fx-scrim{position:fixed;background:rgba(27,26,23,.6);animation:fx-scrim-in 240ms var(--f-ease) both;pointer-events:auto}
 .fx-pop{position:relative;width:min(100%,420px);margin:auto;animation:fx-pop-in 240ms var(--f-ease) both}
 .fx-card{overflow:hidden;border-radius:var(--f-r-inset);padding:0 0 18px}
-.fx-band{display:grid;justify-items:center;gap:4px;padding:18px 16px 14px;background:var(--fill);color:var(--on-fill);text-align:center;border-bottom:3px solid var(--f-ink)}
+.fx-band{display:grid;justify-items:center;gap:4px;padding:18px 16px 14px;background:var(--fill);color:var(--on-fill);text-align:center;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .fx-band h2{font:900 clamp(2rem,8vw,2.8rem)/1 var(--f-display-font);text-transform:none;letter-spacing:-.02em}
 .fx-mascot{width:84px;height:84px;animation:fx-hop 200ms var(--f-ease) 80ms both}
 .fx-reason{padding:14px 18px 0;text-align:center;font:800 1.15rem/1.3 var(--f-ui-font)}
@@ -91,7 +88,7 @@
 .fx-roles-wrap{max-height:30vh;overflow:auto;padding:10px 16px 0}
 .fx-turn{text-align:center;font-weight:700}
 .fx-roles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0;padding:0;list-style:none}
-.fx-roles li{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:var(--f-r-inset);border:2px solid var(--f-ink);background:var(--fill);color:var(--on-fill);animation:fx-fade 160ms var(--f-ease) calc((80ms + var(--i) * 16ms)) both}
+.fx-roles li{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 10px;border-radius:var(--f-r-inset);border:0;background:var(--fill);color:var(--on-fill);animation:fx-fade 160ms var(--f-ease) calc((80ms + var(--i) * 16ms)) both}
 .fx-roles .ico{width:26px;height:26px;flex:none}
 .fx-roles span{display:grid;min-width:0;line-height:1.15}
 .fx-roles b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

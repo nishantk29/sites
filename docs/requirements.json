@@ -1299,6 +1299,24 @@
     },
     {
       "id": "R-146",
+      "rule": "Battles: no paper look. Each battle fills the screen in its own colours, light and place, with armies and fleets that move as living formations.",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/battles/test/lessons.test.mjs",
+      "status": "manual",
+      "note": "The test checks every battle page uses the shared full-screen theatre. A person checks the look and the movement of the formations."
+    },
+    {
+      "id": "R-147",
+      "rule": "Battles teach the strategy that decided each fight, in short lines over the scene, and any what-if is marked as not history.",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/battles/test/lessons.test.mjs",
+      "status": "enforced",
+      "note": "Covers all ten battle pages: a lesson per chapter, the idea in one sentence, where else it was used. Red Cliffs also has its own what-if test."
+    },
+    {
+      "id": "R-148",
       "rule": "The Arcade follows the approved redesign look (docs/redesign-direction.md): the one-button header and short footer, a 3D lead picture on a deep indigo band, games as plain rows with no boxes, soft filled keys, and one menu that pauses a game in progress",
       "source": "owner ask 2026-12-22",
       "scope": "all",

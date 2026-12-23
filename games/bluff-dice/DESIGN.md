@@ -70,3 +70,8 @@ Each page follows the shared design standard (`docs/design-standard.md`): a lead
 - Room screens use the shared look in `public/rooms/rooms.css` (from `packages/rooms`) inside this game's two panes: the code card with the QR on the lead pane, players and actions on the side pane. The make-or-join forms stack in one column in the side pane.
 - The table on a phone in a room is the pass-the-phone play screen with this phone's own dice shown under "Your dice". Raise and Call liar appear only on the phone whose turn it is. After a call every phone shows every cup, and any seated player can press Next round.
 - The phone settings in a room are animations, vibration and keep the screen on. There is no timer, so there is no sound setting.
+
+## The table look
+
+Bluff Dice wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an oxblood red: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

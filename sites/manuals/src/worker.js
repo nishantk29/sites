@@ -7,12 +7,30 @@ import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
+import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
 const brands = [...catalog.reduce((m, e) => m.set(e.brandSlug, { slug: e.brandSlug, name: e.brand, count: (m.get(e.brandSlug)?.count ?? 0) + 1 }), new Map()).values()]
   .sort((a, b) => a.name.localeCompare(b.name));
+
+const brandsOf = (entries) => brands.filter((b) => entries.some((e) => e.brandSlug === b.slug))
+  .map((b) => ({ ...b, count: entries.filter((e) => e.brandSlug === b.slug).length }));
+const PAGE_SIZE = 40;
+
+// The type and brand filters on a result list, and which page of it to show.
+function narrow(hits, params) {
+  const type = params.get('type') ?? '', brand = params.get('brand') ?? '';
+  const kept = hits.filter((e) => (!type || groupOf(e).slug === type) && (!brand || e.brandSlug === brand));
+  const count = (list, value) => list.filter(value).length;
+  const types = GROUPS.map((g) => ({ value: g.slug, name: g.name, count: count(kept, (e) => groupOf(e) === g) })).filter((o) => o.count);
+  const byBrand = brandsOf(kept).map((b) => ({ value: b.slug, name: b.name, count: b.count })).slice(0, 12);
+  const total = kept.length;
+  const last = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(last, Math.max(1, Math.trunc(Number(params.get('page'))) || 1));
+  return { hits: kept.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total, page, pages: last, filters: { types, brands: byBrand }, chosen: { type, brand } };
+}
 
 const SECURITY = {
   'content-security-policy': "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -113,11 +131,20 @@ export default {
       const hits = search(prepared, q);
       const found = hits.length || named.length;
       const elsewhere = found ? [] : await findElsewhere(q);
-      return html(pages.results({ q, hits, brands: named, suggestions: found ? [] : suggest(prepared, q), elsewhere }));
+      const list = narrow(hits, url.searchParams);
+      const filtered = list.chosen.type || list.chosen.brand;
+      return html(pages.results({ q, ...list, brands: filtered ? [] : named, suggestions: found ? [] : suggest(prepared, q), elsewhere }));
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands }));
+    if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && brands.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands, letter: b }));
+    if (a === 't' && parts.length === 2) {
+      const group = GROUPS.find((g) => g.slug === b);
+      const entries = group ? catalog.filter((e) => groupOf(e) === group) : [];
+      if (entries.length) return html(pages.typePage({ group, entries, brands: brandsOf(entries) }));
+      return html(pages.notFound(), 404);
+    }
     // A brand that was renamed keeps its old links: brand, model, download and view paths all move for good.
     if (['b', 'm', 'dl', 'v'].includes(a) && MOVED_BRANDS[b]) {
       return secure(new Response(null, { status: 301, headers: { location: `/${[a, MOVED_BRANDS[b], ...parts.slice(2)].join('/')}${url.search}` } }));

@@ -3,8 +3,8 @@
   --f-accent:#7A2A6B;
   --f-on-accent:#FFFFFF;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#F8EAF6;
+  --f-ink:#350D2E;
   color-scheme:light;
   /* The four tier colours stay the same in light and dark, with dark text on each (never colour alone: see .fg-group__head). */
   --fg-t0:#F2C14E;
@@ -15,14 +15,14 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#1E0D1B;
+    --f-ink:#F9F5F9;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#1E0D1B;
+  --f-ink:#F9F5F9;
   color-scheme:dark;
 }
 
@@ -38,7 +38,7 @@
 .fg-board{display:grid;gap:var(--f-s2)}
 
 /* Groups found so far. Each has a shape, the tier name and the category as well as its colour. */
-.fg-group{border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3) var(--f-s4);color:var(--fg-on-tier);box-sizing:border-box}
+.fg-group{border:0;border-radius:var(--f-r-card);padding:var(--f-s3) var(--f-s4);color:var(--fg-on-tier);box-sizing:border-box}
 .fg-group p{margin:0}
 .fg-t0{background:var(--fg-t0)}
 .fg-t1{background:var(--fg-t1)}
@@ -54,7 +54,7 @@
    the text uses the smallest scale step (15px) and tight padding, words with seven or more letters get .is-long (15px
    everywhere), and a word that still does not fit breaks with a hyphen rather than spilling out of its tile. */
 .fg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s1)}
-.fg-tile{min-width:0;min-height:64px;aspect-ratio:1;letter-spacing:-0.01em;padding:var(--f-s1);box-sizing:border-box;font:700 15px/1.15 var(--f-ui-font);text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;word-break:normal;color:var(--f-ink);background:var(--f-surface,var(--f-bg));border:3px solid var(--f-ink);border-radius:4px;cursor:pointer;touch-action:manipulation}
+.fg-tile{min-width:0;min-height:64px;aspect-ratio:1;letter-spacing:-0.01em;padding:var(--f-s1);box-sizing:border-box;font:700 15px/1.15 var(--f-ui-font);text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;word-break:normal;color:var(--f-ink);border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .fg-tile.is-long{padding-inline:calc(var(--f-s1) / 2);font-weight:600;letter-spacing:-0.02em}
 .fg-tile.is-on{background:var(--f-ink);color:var(--f-bg)}
 .fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
@@ -68,7 +68,7 @@
 .fg-dot{width:16px;height:16px;border:3px solid var(--f-ink);border-radius:50%;box-sizing:border-box}
 .fg-dot.is-left{background:var(--f-ink)}
 .fg-side{gap:var(--f-s3)}
-.fg-share{margin:0;padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
+.fg-share{margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card);font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
 
 @media (min-width:24rem){
   .fg-grid{gap:var(--f-s2)}
@@ -86,3 +86,6 @@
   .fg-tile.is-wrong{animation:none}
   .fg-tile{transition:none}
 }
+
+/* The table look: Four groups wears a mulberry at the top and the foot (table.css). */
+body.f-std{--f-band:#491D41}

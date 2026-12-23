@@ -41,7 +41,7 @@
 .diff{display:inline-flex;gap:3px;vertical-align:middle;margin-left:var(--f-s1)}.diff i{width:7px;height:7px;border-radius:var(--f-r-round);background:var(--f-ink);opacity:.5}.diff i.on{background:var(--f-ink);opacity:1}
 .pi-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center;margin:var(--f-s2) 0}
 .pi{display:inline-flex;align-items:center;gap:2px;color:var(--f-ink);font-size:.875rem}
-.pi .ico{width:30px;height:30px;padding:5px;border-radius:var(--f-r-round);border:2px solid currentColor;box-sizing:border-box}
+.pi .ico{width:30px;height:30px;padding:5px;border-radius:var(--f-r-round);border:0;box-sizing:border-box}
 .pi.a-town{color:#8DB6E8}.pi.a-mafia{color:#F26B66}.pi.a-third{color:#B996F0}.pi small{color:var(--f-muted);font-size:.875rem}.pi-more{color:var(--f-muted);font-size:.875rem}
 .preset-pick{background:var(--f-surface);border-radius:var(--f-r-inset);padding:var(--f-s4);margin-bottom:var(--f-s3)}
 .pp-head{display:flex;justify-content:space-between;align-items:center;gap:var(--f-s3)}
@@ -57,7 +57,7 @@
 .setup-choices{display:grid;gap:var(--f-s2);margin-bottom:var(--f-s3)}
 .setup-choice{display:flex;align-items:flex-start;gap:var(--f-s3);min-height:44px;width:100%;text-align:left;padding:var(--f-s3) var(--f-s4);background:var(--f-surface);border:1px solid var(--f-line);box-shadow:inset 0 0 0 1px transparent;border-radius:var(--f-r-inset);color:var(--f-ink);font:inherit;cursor:pointer}
 .setup-choice[aria-checked="true"]{border-color:var(--f-accent);box-shadow:inset 0 0 0 1px var(--f-accent);background:var(--f-surface)}
-.setup-choice .choice-mark{flex:none;width:20px;height:20px;margin-top:2px;border-radius:var(--f-r-round);border:2px solid var(--f-ink)}
+.setup-choice .choice-mark{flex:none;width:20px;height:20px;margin-top:2px;border-radius:var(--f-r-round);border:2px solid transparent;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .setup-choice[aria-checked="true"] .choice-mark{border-color:var(--f-accent);background:var(--f-accent);box-shadow:inset 0 0 0 4px var(--f-surface)}
 .setup-choice .choice-text{display:flex;flex-direction:column;gap:2px}.setup-choice b{font-size:1.0625rem}.setup-choice small{color:var(--f-muted);font-size:.9375rem}
 .sum-list{list-style:none;margin:0 0 var(--f-s3);display:grid}
