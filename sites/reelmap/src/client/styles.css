@@ -218,7 +218,6 @@ a {
   padding-block: var(--s6);
 }
 .nk-foot .nk-foot__made {
-  order: -1;
   font-family: var(--font-display);
   font-size: var(--nk-fs-h2);
   line-height: var(--nk-lh-heading);
