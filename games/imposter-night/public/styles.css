@@ -142,6 +142,8 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .rm-side > .rm-actions:has(.f-btn--primary){display:contents}
 .rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:sticky;bottom:var(--f-s3);z-index:5}
 @media (max-height:500px){.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:static}}
+/* a solid margin in the page colour, so rows do not show around the pinned button; focus keeps its ring */
+.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]):not(:focus-visible){outline:var(--f-s3) solid var(--f-bg)}
 
 /* a phone on its side: the turn and the clock share one line, so the drawing fits */
 @media (orientation:landscape) and (max-height:500px){
