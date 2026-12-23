@@ -44,7 +44,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <section class="f-textpage__section">
     <h2>Setup</h2>
     <p>Play with 5 to 10 people in the same room. One person taps <b>Host</b> and gets a 6-letter code. Everyone else types the code on their own phone and taps <b>Join</b>. The Host can play too, or sit out and run the game.</p>
-    <p>Everyone gets a secret card. Most players are <b>Loyal Servants of Arthur</b>. A few are <b>Minions of Mordred</b>, and they know each other. Merlin is Loyal and can see the Evil players, but must stay hidden.</p>
+    <p>Everyone gets a secret card. Most players are <b>Companions</b>. A few are <b>Turncoats</b>, and they know each other. The Watcher is Loyal and can see the Evil players, but must stay hidden.</p>
   </section>
   <section class="f-textpage__section">
     <h2>A round</h2>
@@ -63,7 +63,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   </section>
   <section class="f-textpage__section">
     <h2>How it ends</h2>
-    <p>Three successful quests win for the Loyal side, unless the Assassin can find Merlin. The Assassin gets one guess, and naming Merlin wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p>
+    <p>Three successful quests win for the Loyal side, unless the Hunter can find the Watcher. The Hunter gets one guess, and naming the Watcher wins it for Evil. Three failed quests, or five rejected parties in a row on one quest, win for Evil.</p>
   </section>
   <section class="f-textpage__section">
     <h2>Table sizes</h2>
@@ -80,14 +80,14 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <section class="f-textpage__section">
     <h2>Roles</h2>
     <ul class="f-rules">
-    <li><b>Loyal Servant of Arthur</b>: No special knowledge. Deck card: J♥ / K♦ / Q♦ / J♦</li>
-    <li><b>Merlin</b>: Sees Evil (not Mordred). Deck card: K♥</li>
-    <li><b>Percival</b>: Sees Merlin and Morgana, not which is which. Deck card: Q♥</li>
-    <li><b>Minion of Mordred</b>: Knows Evil. Deck card: Q♣ / J♣</li>
-    <li><b>The Assassin</b>: Last strike at Merlin. Deck card: K♠</li>
-    <li><b>Morgana</b>: Looks like Merlin to Percival. Deck card: Q♠</li>
-    <li><b>Mordred</b>: Hidden from Merlin. Deck card: J♠</li>
-    <li><b>Oberon</b>: Evil, but alone and unknown. Deck card: K♣</li>
+    <li><b>Companion</b>: No special knowledge. Deck card: J♥ / K♦ / Q♦ / J♦</li>
+    <li><b>The Watcher</b>: Sees Evil (not the Shade). Deck card: K♥</li>
+    <li><b>The Guard</b>: Sees the Watcher and the Mimic, not which is which. Deck card: Q♥</li>
+    <li><b>Turncoat</b>: Knows Evil. Deck card: Q♣ / J♣</li>
+    <li><b>The Hunter</b>: Last strike at the Watcher. Deck card: K♠</li>
+    <li><b>The Mimic</b>: Looks like the Watcher to the Guard. Deck card: Q♠</li>
+    <li><b>The Shade</b>: Hidden from the Watcher. Deck card: J♠</li>
+    <li><b>The Stray</b>: Evil, but alone and unknown. Deck card: K♣</li>
     </ul>
   </section>
   <section class="f-textpage__section">

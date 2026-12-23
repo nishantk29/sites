@@ -62,7 +62,7 @@ try {
   await hp.click('.cs-btn');
   await hp.waitForSelector('.cs[data-step="1"]');
   L.check('step 2 opens with the focus on its heading', await hp.evaluate(() => document.activeElement?.id === 'cs-h'));
-  L.check('step 2: The Round Table is preselected', (await hp.textContent('.cs-vellum h2')).includes('The Round Table'));
+  L.check('step 2: The Open Road is preselected', (await hp.textContent('.cs-vellum h2')).includes('The Open Road'));
   L.check('step 2: targets are 44px+ and text 13px+', (await audit(host)).length === 0, await audit(host));
   await host.shot(SHOTS, 'step2-preset-390');
 
@@ -70,7 +70,7 @@ try {
   await hp.click('[data-a="presetsOpen"]');
   await hp.waitForSelector('.pr-list');
   const names = await hp.$$eval('.pr h3', (e) => e.map((x) => x.textContent));
-  L.check('presets page lists the six, Recommended pinned first', names.join('|') === ['The Round Table', 'Plain Steel', 'Seer and Shield', 'The Outcast', 'Mordred’s Veil', 'Full Court'].join('|'), names);
+  L.check('presets page lists the six, Recommended pinned first', names.join('|') === ['The Open Road', 'Plain Steel', 'Watch and Guard', 'The Outcast', 'In the Shade', 'Full Court'].join('|'), names);
   L.check('out-of-range presets are dimmed but openable', (await hp.$$eval('.pr.off', (e) => e.length)) === 3 && !(await hp.$eval('.pr.off .pr-main', (e) => e.disabled)));
   await host.shot(SHOTS, 'presets-390');
   await hp.click('[data-id="outcast"]');
@@ -84,8 +84,8 @@ try {
   L.check('preview shows Use this and Customize from here', (await hp.textContent('.preset-sheet')).includes('Use this') && (await hp.textContent('.preset-sheet')).includes('Customize from here'));
   await host.shot(SHOTS, 'preview-390');
   await hp.click('.preset-sheet >> text=Use this');
-  await hp.waitForFunction(() => document.querySelector('.cs-vellum h2')?.textContent.includes('Seer and Shield'));
-  L.check('Use this returns to step 2 with Seer and Shield', true);
+  await hp.waitForFunction(() => document.querySelector('.cs-vellum h2')?.textContent.includes('Watch and Guard'));
+  L.check('Use this returns to step 2 with Watch and Guard', true);
 
   // customize, save, rename, delete
   await hp.click('[data-a="customize"]');
@@ -115,7 +115,7 @@ try {
   // refresh mid-carousel restores the step
   await hp.reload({ waitUntil: 'domcontentloaded' });
   await hp.waitForSelector('.cs[data-step="1"]');
-  L.check('refresh on step 2 lands on step 2 with the same preset', (await hp.textContent('.cs-vellum h2')).includes('Seer and Shield'));
+  L.check('refresh on step 2 lands on step 2 with the same preset', (await hp.textContent('.cs-vellum h2')).includes('Watch and Guard'));
 
   // swipe is extra: a left drag goes forward, a right drag goes back
   await hp.mouse.move(320, 520); await hp.mouse.down(); await hp.mouse.move(120, 525, { steps: 6 }); await hp.mouse.up();
@@ -140,7 +140,7 @@ try {
   await hp.click('.cs-btn');
   await hp.waitForSelector('.cs[data-step="3"]');
   const sums = await hp.textContent('.cs-sums');
-  L.check('step 4 summary rows: players, roles, seating', /Players\s*5/.test(sums) && /Seer and Shield/.test(sums) && /Own phones/.test(sums), sums.replace(/\s+/g, ' '));
+  L.check('step 4 summary rows: players, roles, seating', /Players\s*5/.test(sums) && /Watch and Guard/.test(sums) && /Own phones/.test(sums), sums.replace(/\s+/g, ' '));
   L.check('Advanced is collapsed by default', (await hp.getAttribute('[data-adv]', 'open')) === null);
   L.check('step 4: targets are 44px+ and text 13px+', (await audit(host)).length === 0, await audit(host));
   await host.shot(SHOTS, 'step4-deal-390');
@@ -168,7 +168,7 @@ try {
   await hp.click('.roles-chip');
   await hp.waitForSelector('.roles-sheet');
   const sheetText = (await hp.textContent('.roles-sheet .sheet-body')).replace(/\s+/g, ' ');
-  L.check('chip opens the same list as a sheet', sheetText.includes('Percival') && sheetText.includes('Morgana'));
+  L.check('chip opens the same list as a sheet', sheetText.includes('The Guard') && sheetText.includes('The Mimic'));
   await host.shot(SHOTS, 'chip-sheet-390');
   await hp.click('.roles-sheet >> text=Close');
   await checkPhones(L, [host, ...phones], 'at 390x844');

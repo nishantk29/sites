@@ -14,8 +14,8 @@ export function rolesInGame(players, settings) {
   const counts = new Map();
   for (const id of list.roles) counts.set(id, (counts.get(id) || 0) + 1);
   const note = (id) => {
-    if (id === 'percival') return s.morgana ? 'Percival sees two players, Merlin and Morgana, and cannot tell which is which.' : 'Percival sees Merlin.';
-    if (id === 'morgana') return 'Percival sees Morgana as a second Merlin.';
+    if (id === 'percival') return s.morgana ? 'The Guard sees two players, the Watcher and the Mimic, and cannot tell which is which.' : 'The Guard sees the Watcher.';
+    if (id === 'morgana') return 'The Guard sees the Mimic as a second Watcher.';
     return '';
   };
   const groups = ['good', 'evil'].map((side) => ({

@@ -46,16 +46,16 @@ test('host overrides only work when the matching piece is physical', () => {
   assert.ok(act(p.room, p.host, { type: 'questResult', fails: 0 }).error, 'cards still in the app');
 });
 
-test('Percival without Merlin is a setup error', () => {
-  assert.match(roleList(7, { merlin: false, percival: true }).error, /Percival needs Merlin/);
+test('The Guard without the Watcher is a setup error', () => {
+  assert.match(roleList(7, { merlin: false, percival: true }).error, /The Guard needs the Watcher/);
   assert.ok(roleList(7, { merlin: true, percival: true }).roles);
   const t = lobby(7, { settings: { merlin: false, percival: true } });
   const r = act(t.room, t.host, { type: 'start' }, t.rng);
-  assert.match(r.error, /Percival needs Merlin/);
+  assert.match(r.error, /The Guard needs the Watcher/);
   assert.equal(t.room.phase, 'lobby');
 });
 
-test('Assassin phase: only Evil players see the Evil team, not Good or the screen', () => {
+test('The Hunter phase: only Evil players see the Evil team, not Good or the screen', () => {
   const t = started(5);
   t.room.phase = 'assassin';
   for (const id of t.ids) {

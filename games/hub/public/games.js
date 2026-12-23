@@ -24,7 +24,7 @@ window.GAMES = [
     players: "5-10 players", min: 5, max: 10,
     situations: ["big-group", "living-room"], styles: ["secret-roles", "own-phones"],
     tag: "Pick quest parties and catch the traitors.",
-    about: "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Assassin then names Merlin. Everyone plays on their own phone.",
+    about: "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Hunter then names the Watcher. Everyone plays on their own phone.",
     alt: ["Avalon", "The Resistance"],
     color: "#17317E", ink: "#FFFFFF",
     mark: '<rect x="9" y="5" width="4" height="38" rx="2"/><path d="M13 7H38L31 16L38 25H13Z"/>'

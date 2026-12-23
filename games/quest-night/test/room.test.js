@@ -122,7 +122,7 @@ test('quest 4 at 7 players survives one sabotage', () => {
   assert.equal(room.phase, 'assassin');
 });
 
-test('assassin: naming Merlin wins for Evil, missing wins for the Loyal Servants', () => {
+test('assassin: naming the Watcher wins for Evil, missing wins for the Companions', () => {
   for (const hit of [true, false]) {
     const { room, ids } = table(5, { merlin: true }, hit ? 3 : 4);
     const good = ids.filter((id) => side(room, id) === 'good');
@@ -143,7 +143,7 @@ test('assassin: naming Merlin wins for Evil, missing wins for the Loyal Servants
   }
 });
 
-test('without Merlin, three successes end the game for the Loyal Servants', () => {
+test('without the Watcher, three successes end the game for the Companions', () => {
   const { room, ids } = table(5, { merlin: false });
   const good = ids.filter((id) => side(room, id) === 'good');
   for (let q = 0; q < 3; q++) {

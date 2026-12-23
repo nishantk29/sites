@@ -25,12 +25,12 @@ test('counts sum to the seat count and match the deal, at every table size and s
   }
 });
 
-test('Percival and Morgana say Percival sees two candidates; without Morgana, only Merlin', () => {
+test('The Guard and the Mimic say the Guard sees two candidates; without the Mimic, only the Watcher', () => {
   const withM = rolesInGame(7, { merlin: true, percival: true, morgana: true }).groups.flatMap((g) => g.roles);
   assert.match(withM.find((r) => r.id === 'percival').note, /two players/);
-  assert.match(withM.find((r) => r.id === 'morgana').note, /second Merlin/);
+  assert.match(withM.find((r) => r.id === 'morgana').note, /second Watcher/);
   const without = rolesInGame(7, { merlin: true, percival: true }).groups.flatMap((g) => g.roles);
-  assert.match(without.find((r) => r.id === 'percival').note, /sees Merlin/);
+  assert.match(without.find((r) => r.id === 'percival').note, /sees the Watcher/);
 });
 
 test('the lobby shows the planned setup even with too few players; invalid setups say why', () => {

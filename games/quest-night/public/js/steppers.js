@@ -1,14 +1,14 @@
 // The setup steppers (lobby and "Change setup first"). Quest characters are unique, so each special is 0 or 1;
-// Loyal Servants and Minions fill the rest. Pure: the UI renders it, the tests check it.
+// Companions and Turncoats fill the rest. Pure: the UI renders it, the tests check it.
 import { ROLES, EVIL_COUNT, roleList, cleanSettings, MIN_PLAYERS, MAX_PLAYERS } from './rules.js';
 
 // key = the settings boolean (the message format old clients and rooms use); roles = what it deals.
 export const STEPPERS = [
-  { key: 'merlin', label: 'Merlin and the Assassin', icon: 'merlin', roles: ['merlin', 'assassin'], side: 'good', blurb: 'Merlin sees Evil. The Assassin gets one last strike.' },
-  { key: 'percival', label: 'Percival', icon: 'percival', roles: ['percival'], side: 'good', blurb: 'Knows who might be Merlin.' },
-  { key: 'morgana', label: 'Morgana', icon: 'morgana', roles: ['morgana'], side: 'evil', blurb: 'Looks like Merlin to Percival.' },
-  { key: 'mordred', label: 'Mordred', icon: 'mordred', roles: ['mordred'], side: 'evil', blurb: 'An evil player Merlin cannot see.' },
-  { key: 'oberon', label: 'Oberon', icon: 'oberon', roles: ['oberon'], side: 'evil', blurb: 'Evil, but alone: knows nobody, known by nobody.' },
+  { key: 'merlin', label: 'The Watcher and the Hunter', icon: 'merlin', roles: ['merlin', 'assassin'], side: 'good', blurb: 'The Watcher sees Evil. The Hunter gets one last strike.' },
+  { key: 'percival', label: 'The Guard', icon: 'percival', roles: ['percival'], side: 'good', blurb: 'Knows who might be the Watcher.' },
+  { key: 'morgana', label: 'The Mimic', icon: 'morgana', roles: ['morgana'], side: 'evil', blurb: 'Looks like the Watcher to the Guard.' },
+  { key: 'mordred', label: 'The Shade', icon: 'mordred', roles: ['mordred'], side: 'evil', blurb: 'An evil player the Watcher cannot see.' },
+  { key: 'oberon', label: 'The Stray', icon: 'oberon', roles: ['oberon'], side: 'evil', blurb: 'Evil, but alone: knows nobody, known by nobody.' },
 ];
 
 export const planSeats = (players) => Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, Number.isInteger(players) ? players : MIN_PLAYERS));
