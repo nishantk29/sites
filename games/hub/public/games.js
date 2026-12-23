@@ -179,12 +179,12 @@ window.GAMES = [
   },
   {
     id: "whodunit", visible: true, kind: "game",
-    name: "Whodunit grid",
+    name: "False Alibi",
     href: "https://whodunit.hatethespurs.com",
     players: "Solo", min: 1, max: 1,
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
-    tag: "Place the suspects in the mansion. Every clue must hold.",
-    about: "A five by five mansion plan and five suspects. Solve the logic grid from the clues. A daily puzzle and unlimited practice.",
+    tag: "Everyone says where they were. One of them is lying. Name the liar.",
+    about: "Each suspect was in a different room and says where people were. Exactly one is lying. Put them in their rooms and name the liar. A daily puzzle, and practice in three levels.",
     color: "#8CC63F", ink: "#1B1A17",
     mark: '<rect x="6" y="6" width="36" height="36" rx="3" opacity=".55"/><path d="M14 14h8v8h-8zM26 14h8v8h-8zM14 26h8v8h-8z" style="fill:none;stroke:var(--c);stroke-width:3"/><circle cx="30" cy="30" r="4" style="fill:var(--c)"/>'
   },
