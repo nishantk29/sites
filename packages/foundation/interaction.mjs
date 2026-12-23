@@ -52,8 +52,8 @@ ${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
 :is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 ${raised}{cursor:pointer;transition:transform ${t('hover-ms')} ${t('ease')}}
 .${p}tap{text-decoration:none;color:inherit}
-@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} color-mix(in srgb,${L.ink} 40%,transparent)}}
-${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) color-mix(in srgb,${L.ink} 40%,transparent);transition-duration:${L.pressMs}}
+@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} rgb(0 0 0 / .36)}}
+${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) rgb(0 0 0 / .36);transition-duration:${L.pressMs}}
 ${quiet}{cursor:pointer}
 @media (hover:hover){${quiet}${live}:not(:has(input:checked)):hover{background-color:color-mix(in srgb,${L.ink} ${t('wash-hover')},transparent)}}
 ${quiet}${live}:not(:has(input:checked)):active{background-color:color-mix(in srgb,${L.ink} ${t('wash-press')},transparent)}

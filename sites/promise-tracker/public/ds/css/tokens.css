@@ -81,7 +81,7 @@
   /* Outline and shadow: the hub's look. Boxes get a 2px ink outline; the hard offset shadow shows on hover and press only. */
   --line: var(--nk-border-w);
   --shadow: var(--nk-card-shadow); /* cards only: 5px 5px 0 ink. Never on a control. */
-  --shadow-lift: var(--nk-ix-hover-offset) color-mix(in srgb, var(--ink) 40%, transparent);
+  --shadow-lift: var(--nk-ix-hover-offset) rgb(0 0 0 / .36);
 
   /* Space (4/8 base). v2 adds 64, 96, 128 and drops 72 and 120. */
   --s1: var(--nk-space-s1); --s2: var(--nk-space-s2); --s3: var(--nk-space-s3); --s4: var(--nk-space-s4); --s5: var(--nk-space-s5);

@@ -166,15 +166,15 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
     const hs = shadow(hov.shadow);
     assert.ok(hs, `${at}: hover has a soft shadow`);
     assert.deepEqual([hs.x, hs.y, hs.blur], SPEC.hoverShadow, `${at}: hover shadow 0 6px 14px`);
-    assert.ok(Math.abs(hs.alpha - 0.4) < 0.011, `${at}: hover shadow is the page ink at 40% (${hov.shadow})`);
-    if (!ink.startsWith('oklch')) assert.equal(hs.color, ink, `${at}: hover shadow is the page ink (light on dark)`); // an oklch ink is mixed in sRGB by the browser
+    assert.ok(Math.abs(hs.alpha - 0.36) < 0.011, `${at}: hover shadow is neutral black at 36% (${hov.shadow})`);
+    assert.equal(hs.color, '0,0,0', `${at}: hover shadow is neutral black, never a coloured glow`);
     // no box or control has a shadow at rest: the offset shadow is the hover / press state only
     assert.equal(restShadow, null, `${at}: no shadow at rest (${rest.shadow})`);
     if (/(#(card|tile)|\s\.(box|card|official|fcard))$/.test(label)) {
       const ps = shadow(prs.shadow);
       assert.ok(ps, `${at}: a tappable card shows its shadow on press`);
       assert.deepEqual([ps.x, ps.y, ps.blur], SPEC.pressCardShadow, `${at}: press shadow 0 2px 6px`);
-      if (!ink.startsWith('oklch')) assert.equal(ps.color, ink, `${at}: press shadow is the page ink`);
+      assert.equal(ps.color, '0,0,0', `${at}: press shadow is neutral black`);
     } else assert.equal(shadow(prs.shadow), null, `${at}: a control shows no shadow on press`);
   } else if (tier === 'soft') {
     // a tile: lifts straight up on one soft shadow, no hard edge, never a shadow at rest

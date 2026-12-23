@@ -64,7 +64,7 @@ test('every non-ASCII character the UI can print has a glyph in Geist (no per-gl
 test('flat paper look: no gradients, shadows, emoji, pills or all-caps; ink outlines and hard offset shadows', () => {
   const css = CSS.replace(/\/\*[\s\S]*?\*\//g, '');
   assert.doesNotMatch(css, /gradient\(/);
-  for (const m of css.matchAll(/box-shadow:([^;}]+)/g)) assert.match(m[1].trim(), /^(\d+px \d+px 0 var\(--f-ink\)|var\(--f-ix-(rest|hover-offset)\) (var\(--f-ink\)|color-mix\(in srgb,var\(--f-ink\) 40%,transparent\))|none)$/, `shadow ${m[1]}`);
+  for (const m of css.matchAll(/box-shadow:([^;}]+)/g)) assert.match(m[1].trim(), /^(\d+px \d+px 0 var\(--f-ink\)|var\(--f-ix-(rest|hover-offset)\) (var\(--f-ink\)|rgb\(0 0 0 \/ \.36\))|none)$/, `shadow ${m[1]}`);
   assert.doesNotMatch(css, /text-transform:\s*uppercase/);
   assert.doesNotMatch(css, /border-radius:\s*(999px|var\(--f-r-pill\))/);
   const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}]/u;
