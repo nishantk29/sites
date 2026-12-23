@@ -1,0 +1,194 @@
+/* The five per-game variables, then Slack Tide's own layout. Fonts, buttons, header and footer come from family.css and
+   table.css: do not redefine them here. */
+:root{
+  --f-accent:#1FA6B8;
+  --f-on-accent:#111113;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#E8F6F6;
+  --f-ink:#06323B;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#041D23;
+    --f-ink:#EFFAF9;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#041D23;
+  --f-ink:#EFFAF9;
+  color-scheme:dark;
+}
+body.f-std{--f-band:#06323B}
+
+/* ---- the creatures ---- */
+.sl-tile{--tile:#666;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:18%;background:var(--tile);color:#fff}
+.sl-tile svg{width:82%;height:82%}
+.sl-kelp{--tile:#1C6647;color:#CDEB9A}
+.sl-mussel{--tile:#2C3A8C;color:#C3CDF8}
+.sl-star{--tile:#C9432B;color:#FFE4BF}
+.sl-urchin{--tile:#5B2A6E;color:#F3BEEB}
+.sl-crab{--tile:#EDA62B;color:#3F1305}
+
+/* ---- currents: a band of water each, front at the left ---- */
+.sl-currents{display:grid;gap:var(--f-s2);width:100%}
+.sl-current{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2);list-style:none;margin:0;padding:var(--f-s2);border-radius:var(--f-s4);background:color-mix(in srgb,#1FA6B8 24%,var(--f-bg))}
+.sl-take{display:block;width:100%;min-height:44px;padding:0;border:0;border-radius:18%;background:none;cursor:pointer}
+span.sl-take{cursor:default}
+.sl-take.is-chosen{outline:4px solid var(--f-ink);outline-offset:2px}
+.sl-take:focus-visible{outline:4px solid var(--f-accent);outline-offset:2px}
+.sl-later{opacity:.55;padding-left:var(--f-s2)}
+
+/* ---- a pool: open water with five columns ---- */
+.sl-pool-wrap{position:relative}
+.sl-pool{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s1);padding:var(--f-s2);border-radius:0 0 var(--f-s5) var(--f-s5);background:color-mix(in srgb,var(--f-ink) 10%,var(--f-bg))}
+.sl-cell{display:block;aspect-ratio:1;border-radius:18%;background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
+.sl-tile.is-ghost{opacity:.6;outline:3px solid var(--f-ink);outline-offset:-3px}
+.sl-cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s1);padding:0 var(--f-s2)}
+.sl-col{border:0;border-radius:var(--f-s3);background:transparent;cursor:pointer;min-width:0;min-height:44px}
+.sl-col:not(:disabled):hover{background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
+.sl-col:focus-visible{outline:4px solid var(--f-ink);outline-offset:-4px}
+.sl-col:disabled{cursor:default}
+
+/* ---- the play screen ---- */
+.sl-play{display:grid;gap:var(--f-s3);width:100%;max-width:30rem;margin:0 auto;padding:var(--f-s3) var(--f-s4) var(--f-s7);box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.sl-bar{display:flex;gap:var(--f-s3);align-items:center}
+.sl-turn{margin:0;font-size:var(--f-fs-h2);line-height:1.2;font-weight:700}
+.sl-turn.is-mine{background:var(--f-ink);color:var(--f-bg);border-radius:var(--f-r-card);padding:var(--f-s2) var(--f-s4)}
+.sl-sea{display:grid;gap:var(--f-s2)}
+.sl-hint,.sl-note{margin:0;font-size:17px;font-weight:700;line-height:1.35}
+.sl-queue{display:flex;gap:var(--f-s2)}
+.sl-queue .sl-tile{width:44px}
+.sl-queue .is-next{outline:4px solid var(--f-ink);outline-offset:2px}
+.sl-queue .is-placed{opacity:.35}
+.sl-mine{display:grid;gap:var(--f-s2)}
+.sl-name{display:flex;justify-content:space-between;gap:var(--f-s3);margin:0;font-size:17px;font-weight:700}
+.sl-actions{display:grid;grid-template-columns:1fr 2fr;gap:var(--f-s3)}
+.sl-actions .f-btn{min-height:52px}
+.sl-actions > p{grid-column:1 / -1;margin:0}
+.sl-rivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3);align-items:start}
+.sl-rival p{margin:0;font-size:15px}
+.sl-rival .sl-name{font-size:15px}
+.sl-rival .sl-pool{gap:var(--f-s1);padding:var(--f-s1)}
+.sl-rival.is-turn .sl-name{border-bottom:4px solid var(--f-ink)}
+.sl-legend{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2);font-size:15px;line-height:1.3}
+.sl-legend li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:var(--f-s3);align-items:center}
+.sl-legend b{font-size:17px}
+.sl-legend .sl-rowline{grid-template-columns:minmax(0,1fr) auto}
+
+/* on a phone the board is kept small enough that the whole move fits one screen, and the buttons stay in reach */
+@media (max-width:59.99rem){
+  .sl-sea .sl-currents{max-width:19rem;justify-self:center}
+  .sl-mine .sl-pool-wrap,.sl-mine > .sl-pool{width:100%;max-width:18rem;justify-self:center}
+  .sl-mine .sl-actions{position:sticky;bottom:0;z-index:5;padding:var(--f-s2) 0 calc(var(--f-s2) + env(safe-area-inset-bottom));background:var(--f-bg)}
+  .sl-queue{justify-content:center}
+  .sl-hint{text-align:center}
+}
+
+/* ---- setup, room, end ---- */
+.sl-page,.sl-end{display:grid;gap:var(--f-s5);align-content:start;width:100%;max-width:30rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+.sl-page h1,.sl-end h1{margin:0;font-size:28px;line-height:1.15}
+.sl-setup fieldset{border:0;padding:0;margin:0 0 var(--f-s4)}
+.sl-setup legend{font-size:17px;font-weight:700;padding:0;margin-bottom:var(--f-s2)}
+.sl-setup input{display:block;width:100%;box-sizing:border-box;min-height:52px;margin-top:var(--f-s2);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.sl-options{display:flex;gap:var(--f-s2);align-items:center}
+.sl-options > .f-btn{flex:1 1 0;width:auto}
+.f-std main .sl-options .f-btn{min-width:52px;min-height:52px;text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent);color:var(--f-ink)}
+.f-std main .sl-options .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.sl-results{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s3)}
+.sl-results li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s1) var(--f-s3);padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
+.sl-results li.is-best{background:var(--f-ink);color:var(--f-bg)}
+.sl-results__name,.sl-results__total{font-size:20px;font-weight:700}
+.sl-results__parts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s4);align-items:center;font-size:15px}
+.sl-results__parts > span{display:inline-flex;gap:var(--f-s1);align-items:center}
+.sl-results__parts .sl-tile{width:24px}
+.sl-endpools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3)}
+.sl-endpools h2{margin:0 0 var(--f-s1);font-size:17px}
+
+/* ---- a laptop: the currents and the legend on the left, pools on the right ---- */
+@media (min-width:60rem){
+  .sl-play{max-width:68rem;grid-template-columns:repeat(2,minmax(0,26rem));justify-content:center;column-gap:var(--f-s7);align-items:start}
+  .sl-play > .sl-bar,.sl-play > .sl-turn{grid-column:1 / -1}
+  .sl-sea{grid-column:1;grid-row:3}
+  .sl-mine{grid-column:2;grid-row:3 / span 2}
+  .sl-help{grid-column:1;grid-row:4}
+  .sl-rivals{grid-column:1 / -1}
+  .sl-rivals{grid-template-columns:repeat(3,minmax(0,14rem));justify-content:center}
+  .sl-end{max-width:60rem}
+  .sl-endpools{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ---- the TV: everything on one screen. Pieces are sized from the screen's height; type steps up on a taller one ---- */
+.sl-tvmain{--u:min(1vh,0.5625vw);box-sizing:border-box;width:100%;min-height:calc(100svh - var(--f-header-h));padding:calc(var(--u) * 2) calc(var(--u) * 4);font-size:20px;line-height:1.25}
+.sl-tvmain h1{margin:0;font-size:40px;line-height:1.1}
+.sl-tvmain h2{margin:0;display:flex;justify-content:space-between;gap:var(--f-s3);font-size:28px}
+.sl-tvmain p{margin:0}
+.sl-tvwait{display:grid;gap:var(--f-s5);place-content:center;justify-items:center}
+.sl-tvlobby{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:calc(var(--u) * 6);align-items:center}
+.sl-tvlobby .rm-big{font-size:64px;line-height:1}
+.sl-tvlobby .rm-code .f-btn-row{display:none}
+.sl-tvlobby .rm-qr{width:calc(var(--u) * 36);max-width:100%;margin-inline:auto}
+.sl-tvlobby .rm-note,.sl-tvlobby .rm-link,.sl-tvlobby .rm-label{font-size:22px}
+.sl-tvside{display:grid;gap:calc(var(--u) * 2.4)}
+.sl-tvpeople{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2);font-size:28px;font-weight:700}
+.sl-tvpeople small{font-size:17px;font-weight:400;margin-left:var(--f-s3)}
+.sl-tvpeople .is-open{font-weight:400}
+.sl-tvside .sl-legend{font-size:17px}
+.sl-tvside .sl-legend li{grid-template-columns:calc(var(--u) * 5) minmax(0,1fr)}
+.sl-tvside .sl-legend .sl-rowline{grid-template-columns:minmax(0,1fr)}
+.sl-tvplay{display:grid;grid-template-rows:auto 1fr auto;gap:calc(var(--u) * 2)}
+.sl-tvtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.5fr);gap:calc(var(--u) * 4);align-items:center}
+.sl-tvtop .sl-currents{width:calc(var(--u) * 41);gap:calc(var(--u) * 1)}
+.sl-tvtop .sl-current{gap:calc(var(--u) * 1.2);padding:calc(var(--u) * 1)}
+.sl-tvtop .sl-take{min-height:0}
+.sl-tvsaid{font-size:22px;font-weight:700}
+.sl-tvcode{text-align:right}
+.sl-tvcode b{display:block;font-size:28px;letter-spacing:.08em}
+.sl-tvpools{display:grid;gap:calc(var(--u) * 3);justify-content:center;align-content:center;grid-auto-flow:column;grid-auto-columns:minmax(0,calc(var(--u) * 34))}
+.sl-tvpool{display:grid;gap:calc(var(--u) * .6);padding:calc(var(--u) * 1);border-radius:var(--f-s4)}
+.sl-tvpool.is-turn{background:var(--f-ink);color:var(--f-bg)}
+.sl-tvpool.is-turn .sl-pool{background:var(--f-bg)}
+.sl-tvpool .sl-pool{gap:calc(var(--u) * .6);padding:calc(var(--u) * 1)}
+.sl-tvplay > .sl-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u) * .8) calc(var(--u) * 3);font-size:15px}
+.sl-tvplay > .sl-legend li{grid-template-columns:calc(var(--u) * 4.6) minmax(0,1fr);gap:var(--f-s2)}
+.sl-tvplay > .sl-legend .sl-rowline{grid-template-columns:minmax(0,1fr)}
+.sl-tvend{display:grid;gap:calc(var(--u) * 2);align-content:center;justify-items:center}
+.sl-tvend .sl-results{grid-auto-flow:column;grid-auto-columns:minmax(0,calc(var(--u) * 41))}
+.sl-tvend .sl-results__name,.sl-tvend .sl-results__total{font-size:28px}
+.sl-tvend .sl-results__parts{font-size:17px}
+.sl-tvend .sl-tvpools{width:100%;grid-auto-columns:minmax(0,calc(var(--u) * 30))}
+.sl-tvend .sl-tvpool > p,.sl-tvend .sl-tvpool h2 b{display:none}
+.sl-tvnote{position:fixed;left:var(--f-s4);bottom:var(--f-s3);font-weight:700}
+@media (min-width:100rem) and (min-height:56rem){
+  .sl-tvmain{font-size:28px}
+  .sl-tvmain h1{font-size:64px}
+  .sl-tvmain h2{font-size:40px}
+  .sl-tvpeople,.sl-tvcode b{font-size:40px}
+  .sl-tvpeople small,.sl-tvside .sl-legend{font-size:22px}
+  .sl-tvlobby .rm-note,.sl-tvlobby .rm-link,.sl-tvlobby .rm-label,.sl-tvsaid{font-size:28px}
+  .sl-tvplay > .sl-legend{font-size:22px}
+  .sl-tvend .sl-results__name,.sl-tvend .sl-results__total{font-size:40px}
+  .sl-tvend .sl-results__parts{font-size:22px}
+}
+
+/* ---- motion: a short fall, then each creature settles its own way ---- */
+@media (prefers-reduced-motion:no-preference){
+  .sl-tile.is-new{animation:sl-fall .32s cubic-bezier(.3,.7,.4,1) both}
+  .is-new-1{animation-delay:.12s!important}
+  .is-new-2{animation-delay:.24s!important}
+  .sl-tile.is-new svg{animation:.3s ease-out .3s 1}
+  .sl-kelp.is-new svg{animation-name:sl-sway}
+  .sl-mussel.is-new svg{animation-name:sl-close}
+  .sl-star.is-new svg{animation-name:sl-turn}
+  .sl-urchin.is-new svg{animation-name:sl-bristle}
+  .sl-crab.is-new svg{animation-name:sl-step}
+  .sl-current--moved li{animation:sl-flow .3s cubic-bezier(.3,.7,.4,1) both}
+}
+@keyframes sl-fall{from{transform:translateY(-140%);opacity:0}to{transform:none;opacity:1}}
+@keyframes sl-sway{35%{transform:rotate(9deg)}70%{transform:rotate(-6deg)}}
+@keyframes sl-close{50%{transform:scaleX(.72)}}
+@keyframes sl-turn{50%{transform:rotate(36deg)}}
+@keyframes sl-bristle{50%{transform:scale(1.16)}}
+@keyframes sl-step{30%{transform:translateX(-12%)}70%{transform:translateX(12%)}}
+@keyframes sl-flow{from{transform:translateX(30%);opacity:.3}to{transform:none}}

@@ -20,14 +20,14 @@
 .nk-footer__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; min-height: 32px; align-items: center; }
 .nk-footer__fine { border-top: 1px solid var(--rule); padding-top: var(--s5); margin-top: var(--s3); }
 
-/* Buttons: three looks only. Filled primary (one per view), outlined secondary, and the red-outlined danger.
-   The shared control: 52px tall, 3px ink outline, 4px corners, no shadow (cards keep theirs). Press sinks. */
+/* Buttons: three looks only. Filled primary (one per view), a soft-tint secondary, and the red-tint danger.
+   The shared control: 52px tall, 20px corners, no outline, no resting shadow (cards keep theirs). Press sinks. */
 .nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: var(--control-h); min-height: var(--control-h); padding: 0 var(--s5);
   border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; white-space: nowrap;
   box-shadow: none; }
-.nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--ink); }
-.nk-btn--secondary { background: var(--surface); color: var(--ink); }
-.nk-btn--danger { background: var(--surface); color: var(--st-broken-text); border-color: var(--st-broken-text); }
+.nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.nk-btn--secondary { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); border-color: transparent; }
+.nk-btn--danger { background: color-mix(in srgb, var(--st-broken-text) 12%, transparent); color: var(--st-broken-text); border-color: transparent; }
 .nk-link-more { font-size: var(--fs-callout); }
 .nk-link-more::after { content: " \203A"; }
 
@@ -146,9 +146,9 @@
 .nk-tile:hover .nk-tile__name { text-decoration: underline; text-underline-offset: .18em; }
 .nk-tile .nk-media { aspect-ratio: 16 / 10; }
 /* the tile's picture is the raised element: the shared lift on hover of the whole tile, the shared sink on press */
-.nk-tile .nk-media { --nk-ix-rest: 5px 5px 0; transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
-@media (hover: hover) { .nk-tile:hover .nk-media { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) var(--ink); } }
-.nk-tile:active .nk-media { transform: scale(var(--nk-ix-press-scale)); box-shadow: var(--nk-ix-rest) var(--ink); transition-duration: var(--nk-ix-press-ms); }
+.nk-tile .nk-media { --nk-ix-rest: 0 2px 6px -2px; transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
+@media (hover: hover) { .nk-tile:hover .nk-media { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) rgb(0 0 0 / .36); } }
+.nk-tile:active .nk-media { transform: scale(var(--nk-ix-press-scale)); box-shadow: var(--nk-ix-rest) rgb(0 0 0 / .36); transition-duration: var(--nk-ix-press-ms); }
 @media (prefers-reduced-motion: reduce) { .nk-tile .nk-media { transition: none; } .nk-tile:active .nk-media { transform: none; } }
 .nk-tile__name { font-size: var(--fs-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
 .nk-tile__desc { font-size: var(--fs-sub); color: var(--ink-3); }
