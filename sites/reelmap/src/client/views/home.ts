@@ -8,6 +8,7 @@ import { mergeProviders } from '../../shared/normalize';
 import { isMineProvider } from '../../shared/types';
 import { vpnById } from '../../shared/watch';
 import { recentSection, skeletonGrid, titleGrid, titleHref } from './grid';
+import { hero } from './hero';
 import { renderSetup } from './setup';
 
 const SHOWN_SERVICES = 5;
@@ -97,17 +98,20 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
   main.append(
     h(
       'div',
-      { class: ['wrap', 'home', q && 'home-results'] },
+      { class: ['home', q && 'home-results'] },
       h(
         'div',
-        { class: 'home-lead' },
-        h('h1', { class: 'page-h', tabindex: -1 }, q ? 'Search' : 'Watch any show from anywhere'),
-        q ? null : h('p', { class: 'lede' }, 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.'),
-        box,
-        status,
-        q ? null : yourSetup(),
+        { class: 'band' },
+        hero(
+          !q,
+          h('h1', { class: 'page-h', tabindex: -1 }, q ? 'Search' : 'Watch any show from anywhere'),
+          q ? null : h('p', { class: 'lede' }, 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.'),
+          box,
+          status,
+          q ? null : yourSetup(),
+        ),
       ),
-      below,
+      h('div', { class: 'wrap below' }, below),
     ),
   );
   return () => ctrl.abort();

@@ -9,6 +9,7 @@ import { onChange, prefs } from '../store';
 import { openServicesSheet } from '../services-sheet';
 import { openWatchSheet } from '../watch-sheet';
 import { recentSection } from './grid';
+import { hero } from './hero';
 import { countryMatcher, groupAvailability, type ServiceGroup } from '../../shared/availability';
 import { otherServices, pickWatch, type WatchPick } from '../../shared/pick';
 import { OFFER_LABELS, OFFER_TYPES, type OfferType, type TitleDetail } from '../../shared/types';
@@ -61,10 +62,12 @@ function shareButton(title: string): HTMLElement {
   );
 }
 
+/** The poster, heading and watch action share one band of colour. */
+const band = (attrs: Record<string, string> | null, ...children: Child[]) => h('div', { class: 'title-band', ...attrs }, h('div', { class: 'wrap title-layout' }, children));
+
 function skeleton(): HTMLElement {
-  return h(
-    'div',
-    { class: 'wrap title-layout', 'aria-hidden': 'true' },
+  return band(
+    { 'aria-hidden': 'true' },
     h('span', { class: 'sk sk-art title-art' }),
     h('div', { class: 'title-head' }, h('span', { class: 'sk sk-h1' }), h('span', { class: 'sk sk-line short' })),
     h('div', { class: 'title-watch' }, h('span', { class: 'sk sk-panel' })),
@@ -73,23 +76,32 @@ function skeleton(): HTMLElement {
 
 /** A failed title load: what happened and the next step, with recent titles under it. */
 function message(heading: string, text: string, action: Child): HTMLElement {
-  return h('div', { class: 'wrap home' }, h('div', { class: 'home-lead msg', role: 'alert' }, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action)), recentSection());
+  return h(
+    'div',
+    { class: 'home' },
+    h('div', { class: 'band', role: 'alert' }, hero(true, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))),
+    h('div', { class: 'wrap below' }, recentSection()),
+  );
 }
 
 export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number): () => void {
   const ctrl = new AbortController();
   const top = h(
     'div',
-    { class: 'wrap title-top' },
-    h('a', { class: 'back', href: '/', 'aria-label': 'Back to search' }, icon('back')),
-    searchBox({
-      compact: true,
-      onPick: (it) => {
-        prefs.addRecent(it);
-        navigate(`/title/${it.type}/${it.id}`);
-      },
-      onSubmit: (q) => navigate(`/search?q=${encodeURIComponent(q)}`),
-    }),
+    { class: 'title-top-band' },
+    h(
+      'div',
+      { class: 'wrap title-top' },
+      h('a', { class: 'back', href: '/', 'aria-label': 'Back to search' }, icon('back')),
+      searchBox({
+        compact: true,
+        onPick: (it) => {
+          prefs.addRecent(it);
+          navigate(`/title/${it.type}/${it.id}`);
+        },
+        onSubmit: (q) => navigate(`/search?q=${encodeURIComponent(q)}`),
+      }),
+    ),
   );
   const body = h('div', { class: 'title-body', 'aria-busy': 'true' }, skeleton());
   main.append(top, body);
@@ -387,12 +399,10 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
 
   clear(
     root,
+    band(null, art, head, watchCard),
     h(
       'div',
-      { class: 'wrap title-layout' },
-      art,
-      head,
-      watchCard,
+      { class: 'wrap title-more' },
       about,
       d.regions.length ? everything : null,
       h(
