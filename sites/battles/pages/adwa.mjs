@@ -55,9 +55,7 @@ page({
 </div>
 </div>
 <div class="prose">
-<h2>The strategy: catch them divided</h2>
-<p>Baratieri marched in four brigades, each a few kilometres from the next, over hills where nobody could see across. The sketch map was wrong. One brigade went much further than ordered and another took the wrong valley, and the gaps between them decided the day.</p>
-<p>Menelik had many more men and held some back as a reserve. He sent them against one brigade at a time, with enough on the spot to win before any help could arrive. No Italian brigade fought beside another.</p>
+<aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">100</span> soldiers, and one painted gun for a battery of about five. A figure lying on the cloth has been killed. North is at the top. Adwa and the Ethiopian camps are on the left, and the Italian army comes in from the right.</p>
 <ul class="key">
@@ -78,6 +76,11 @@ page({
   </tbody>
 </table></div>
 <p>Baratieri’s army was about half Italian and half Eritrean. Menelik’s came from every part of the empire, each lord bringing his own men.</p>
+</aside>
+<div class="prose__main">
+<h2>The strategy: catch them divided</h2>
+<p>Baratieri marched in four brigades, each a few kilometres from the next, over hills where nobody could see across. The sketch map was wrong. One brigade went much further than ordered and another took the wrong valley, and the gaps between them decided the day.</p>
+<p>Menelik had many more men and held some back as a reserve. He sent them against one brigade at a time, with enough on the spot to win before any help could arrive. No Italian brigade fought beside another.</p>
 <h2>Who was there</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Name</th><th scope="col">In Amharic</th><th scope="col">Part</th></tr></thead>
@@ -127,6 +130,7 @@ page({
   <li><a href="${SOHIER}">Estelle Sohier, “The Battle of Adwa (1896)”</a>, and <a href="https://smarthistory.org/battle-of-adwa">Smarthistory, Battle of Adwa</a>, on the paintings and their rules.</li>
   <li><a href="https://www.habeshahistory.com/encyclopedia/elyas-haylu-p0303-a-y3834-v2">Encyclopaedia Aethiopica, “Elyas Haylu”</a>, on the first painters of the battle.</li>
 </ul>
+</div>
 </div>
 </main>`,
 });
