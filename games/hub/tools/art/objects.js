@@ -193,6 +193,17 @@ export const OBJECTS = {
     g.add(at(coin(GOLD), 0.35, 0.55, 1.15, HALF - 0.25, 0, 0));
     return { g, view: [0.3, 0.7, 1.45] };
   },
+  // The council's seal: a stack of gold coins with a gavel lying across them.
+  gilded(c) {
+    const stack = group(...[0, 1, 2, 3].map((i) => at(coin(c), -0.3 + (i % 2) * 0.06, i * 0.23, 0)));
+    const gavel = group(at(cyl(0.34, 1.2, INK, 0.1), 0, 0, 0, 0, 0, HALF), at(cyl(0.11, 1.8, WHITE, 0.05), 0, -0.9));
+    return { g: group(at(stack, -0.4, -0.6, 0.2), at(gavel, 0.7, 0.75, 0, 0, -0.3, -0.7)), view: [0.3, 0.5, 1.6] };
+  },
+  quest(c) {
+    const shield = new THREE.Shape();
+    shield.moveTo(-1.15, 1.1); shield.lineTo(1.15, 1.1); shield.bezierCurveTo(1.15, -0.2, 0.75, -0.9, 0, -1.4); shield.bezierCurveTo(-0.75, -0.9, -1.15, -0.2, -1.15, 1.1);
+    return { g: group(at(solid(shield, 0.28, c, 0.2), 0, 0), at(ball(0.34, WHITE), 0, 0.15, 0.3)), view: [0.3, 0.25, 1.7] };
+  },
   // Hidden games: their front pictures only.
   truths(c) { return { g: group(at(block('1', WHITE, INK, 1.1), -1.3, 0, 0, 0, 0.35), at(block('2', WHITE, INK, 1.1), 0, 0, 0.35, 0, -0.1), at(block('?', c, WHITE, 1.1), 1.3, 0, 0, 0, -0.35)), view: [0.25, 0.45, 1.7] }; },
   table(c) { return { g: group(at(block('?', c, WHITE, 1.5), -0.85, 0, 0.1, 0, 0.35), at(block('!', WHITE, INK, 1.2), 0.85, -0.15, 0.2, 0, -0.3), at(block('?', INK, WHITE, 0.8), 0.2, 1.05, -0.3, 0, 0.2, 0.2)), view: [0.25, 0.4, 1.7] }; },

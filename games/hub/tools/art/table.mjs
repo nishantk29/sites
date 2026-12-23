@@ -22,7 +22,12 @@ const TABLES = { hearts: ['heartsTable', '#d3202f'], spades: ['spadesTable', '#3
   'code-breaker': ['breaker', '#ffc20e'],
   'two-truths': ['truths', '#8a9a2a'],
   'table-questions': ['table', '#a77bf0'],
-  'waystone': ['waystone', '#8cc084'] };
+  'waystone': ['waystone', '#8cc084'],
+  'mafia-night': ['mafia', '#b3202c'],
+  'odd-card': ['odd', '#0e7c7b'],
+  'brass-wallet': ['brass', '#c9973f'],
+  'council-night': ['gilded', '#e39a01'],
+  'quest-night': ['quest', '#e0ae52'] };
 
 const js = (await build({ entryPoints: [path.join(here, 'draw.js')], bundle: true, write: false, format: 'iife', minify: true, nodePaths: [path.join(here, 'node_modules')] })).outputFiles[0].text;
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });

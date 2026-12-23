@@ -5,7 +5,7 @@
 /* ---- type: Geist for the title,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.02em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .block-title{line-height:1.12}
 
-/* ---- footer: game links{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--f-s4);display:grid;gap:var(--f-s3);padding-block:var(--f-s5) var(--f-s6);margin-top:var(--f-s4);border-top:2px solid var(--f-ink);max-width:100%}
+/* ---- footer: game links{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--f-s4);display:grid;gap:var(--f-s3);padding-block:var(--f-s5) var(--f-s6);margin-top:var(--f-s4);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);max-width:100%}
 
 /* ---- log entries and history: flat rows,no side stripes */
 .msg.k-claim,.msg.k-tool,.msg.k-host{box-shadow:none}
@@ -117,7 +117,7 @@ a.link{min-width:44px;justify-content:center}
    (transit.css) applies. While a field has focus the pill hides with the tab bar (the rule above). Wide screens keep
    Tools as a side tab. */
 .tabbar .more-pill{display:inline-flex;align-items:center;justify-content:center;gap:var(--f-s1);align-self:center;justify-self:center;min-width:44px;min-height:48px;max-width:100%;padding:0 var(--f-s2);
-  border-radius:var(--f-r-inset);background:transparent;color:var(--f-ink);font-weight:700;border:3px solid var(--f-ink);white-space:nowrap}
+  border-radius:var(--f-r-inset);color:var(--f-ink);font-weight:700;border:0;white-space:nowrap}
 .tabbar .more-pill .ui-ico{width:18px;height:18px;flex:none}
 .tabbar .more-pill[aria-expanded="true"]{opacity:0}
 html.fx-off .tabbar .more-pill{transform:none!important}
@@ -125,7 +125,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 @media (max-width:359px){.tabbar .more-pill .ui-ico{display:none}}
 .tools-scrim{position:fixed;inset:0;z-index:40;background:rgba(27,26,23,.6)}
 .tools-sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;max-height:calc(100dvh - var(--f-header-h));margin-inline:auto;overflow:auto;overscroll-behavior:contain;
-  padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s4) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);color:var(--f-ink);border:3px solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0}
+  padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) calc(var(--f-s4) + env(safe-area-inset-bottom)) max(var(--f-s4),env(safe-area-inset-left));color:var(--f-ink);border:0;border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0}
 .tools-sheet:focus{outline:none}
 .tools-sheet-top{position:sticky;top:calc(-1 * var(--f-s3));z-index:4;display:flex;justify-content:flex-end;margin:calc(-1 * var(--f-s3)) 0 0;padding:var(--f-s3) 0 var(--f-s2);background:var(--f-bg)}
 .more-ghost{pointer-events:none}

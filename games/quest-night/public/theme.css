@@ -133,7 +133,7 @@ a{text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:2px;text-
 /* fields and the buttons beside or under them share the kit's one height (--f-btn-h, 52) and the kit field look */
 .chat-form input,.code-input{box-sizing:border-box;height:var(--f-btn-h);min-height:var(--f-btn-h);padding-block:0;padding-inline:var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
 .chat-form .f-btn{flex:1 1 0;min-height:var(--f-btn-h)}
-.toggle select{border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-wash);color:var(--f-ink)}
+.toggle select{border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-wash);color:var(--f-ink)}
 .t-good{color:var(--town)} .t-evil{color:var(--mafia)}
 .cardart .crest{position:absolute;inset:8%;width:84%;height:84%;opacity:.18;color:var(--ink)}
 .cardart .ico.big{filter:drop-shadow(0 4px 6px rgba(8,5,3,.7))}

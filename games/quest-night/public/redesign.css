@@ -206,7 +206,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 .f-playbar-title{margin:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em}
 .f-playbar-title .code{letter-spacing:.1em}
 .f-playbar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s2);margin-left:auto;min-width:0}
-.f-playbar-actions .roles-chip,.f-playbar-actions .phase-badge{min-height:var(--f-tap);border:2px solid var(--f-ink);border-radius:var(--f-r-inset);background:none;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2)}
+.f-playbar-actions .roles-chip,.f-playbar-actions .phase-badge{min-height:var(--f-tap);border:2px solid transparent;border-radius:var(--f-r-inset);background:none;color:var(--f-ink);font-weight:700;font-size:var(--f-fs-sm);padding:0 var(--f-s2)}
 .f-playbar-actions .phase-badge{display:inline-flex;align-items:center;gap:var(--f-s1);border-style:dashed;flex:none;max-width:none}
 .f-playbar-actions .phase-badge .ui-ico,.f-playbar-actions .phase-badge .ico{width:18px;height:18px}
 @media (max-width:40rem){

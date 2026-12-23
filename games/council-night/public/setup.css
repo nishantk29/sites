@@ -38,19 +38,19 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs-chips{display:flex;flex-wrap:wrap;gap:var(--f-s2);max-height:clamp(96px,26dvh,36dvh);overflow-y:auto;overscroll-behavior:contain;padding:2px}
 .gs-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 0 6px 5px;border-radius:0;background:none}
 .gs-chip:not(:has(.gs-x)){padding-right:14px}
-.gs-ini{width:32px;height:32px;border-radius:var(--f-r-round);display:grid;place-items:center;background:var(--f-surface);border:2px solid var(--f-ink);font-size:.8125rem;font-weight:700}
+.gs-ini{width:32px;height:32px;border-radius:var(--f-r-round);display:grid;place-items:center;border:0;font-size:.8125rem;font-weight:700}
 .gs-nm small{color:var(--f-muted);font-size:.8125rem}
 .gs-dev{display:inline-flex;color:var(--f-muted)} .gs-dev .ui-ico{width:18px;height:18px}
 .gs-x{width:40px;height:44px;border:0;background:none;color:var(--f-muted);display:grid;place-items:center;cursor:pointer}
 .gs-x .ui-ico{width:18px;height:18px}
-.gs-add{display:flex;gap:var(--f-s2);background:var(--f-bg);padding:var(--f-s1);border:3px solid var(--f-ink);border-radius:var(--f-r-inset)}
+.gs-add{display:flex;gap:var(--f-s2);padding:var(--f-s1) 0;border:0;border-radius:var(--f-r-inset)}
 .gs-add input{flex:1;min-width:0;min-height:48px;padding:0 var(--f-s3);border:0;background:transparent;color:var(--f-ink);font:inherit;font-size:1rem;outline-offset:2px}
 .gs-add input::placeholder{color:var(--f-muted)}
 .gs-callout{display:flex;align-items:center;gap:var(--f-s2);padding:8px 12px;border-radius:var(--f-r-inset);background:var(--f-wash);font-size:.9375rem;color:var(--f-muted);align-self:start}
 .gs-callout .ui-ico{width:18px;height:18px;flex:none}
 
 /* ballot paper: the selected preset */
-.gs-stock{display:grid;gap:var(--f-s2);padding:var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-surface);color:var(--f-ink);border:3px solid var(--f-ink);box-shadow:none;margin:0 5px 5px 0}
+.gs-stock{display:grid;gap:var(--f-s2);padding:var(--f-s4) 0;border-radius:var(--f-r-inset);color:var(--f-ink);border:0;box-shadow:none;margin:0 5px 5px 0}
 .gs-stock .gs-small{color:var(--f-muted)} .gs-stock .gs-small.is-warn{color:var(--f-ink);font-weight:700}
 .gs-stock-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
 .gs-stock .gs-disp{font-size:1.75rem}
@@ -58,7 +58,7 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs-pips{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}
 .gs-pips i{width:6px;height:6px;border-radius:var(--f-r-round);background:var(--f-wash)} .gs-pips i.on{background:currentColor}
 .gs-roles{display:grid}
-.gs-role{display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s2) 0;border-bottom:2px solid var(--f-ink)}
+.gs-role{display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s2) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .gs-rt{flex:1;display:grid;gap:2px;min-width:0} .gs-rt small{font-size:.9375rem;color:var(--f-muted)}
 .gs-ct{font-size:1.25rem;font-variant-numeric:tabular-nums}
 .gs-tok{position:relative;flex:none;width:44px;height:44px;border-radius:var(--f-r-round);display:grid;place-items:center;background:var(--f-surface);border:3px solid var(--rim,var(--town));color:var(--rim,var(--town))}
@@ -77,17 +77,17 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs-opt.on .gs-radio{box-shadow:inset 0 0 0 7px var(--f-ink)}
 .gs-pieces{display:grid;gap:var(--f-s2)}
 .gs-piece{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);min-height:52px}
-.gs-seg{display:inline-flex;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
+.gs-seg{display:inline-flex;border:0;border-radius:var(--f-r-inset);overflow:hidden}
 .gs-seg button{min-height:44px;min-width:44px;padding:0 var(--f-s3);border:0;background:none;cursor:pointer;color:var(--f-ink);font-weight:600}
 .gs-seg button[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg);font-weight:700}
 
 /* deal */
 .gs-sums{display:grid}
-.gs-sum{display:flex;align-items:center;gap:var(--f-s3);min-height:56px;padding:var(--f-s2) 0;border-bottom:2px solid var(--f-ink)}
+.gs-sum{display:flex;align-items:center;gap:var(--f-s3);min-height:56px;padding:var(--f-s2) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .gs-k{width:84px;flex:none;font-size:.9375rem;color:var(--f-muted)} .gs-v{flex:1;min-width:0;overflow-wrap:anywhere} .gs-v small{color:var(--f-muted);font-size:.8125rem}
 .gs-rolesrow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--f-s3)} .gs-rolesrow .gs-grp{width:100%;margin:0}
 .gs-minis{display:flex;gap:var(--f-s3);align-items:center} .gs-mini{display:inline-flex;align-items:center;gap:4px} .gs-mini small{font-size:.9375rem}
-.gs-adv{border-top:2px solid var(--f-ink)}
+.gs-adv{border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .gs-advbtn{display:flex;align-items:center;gap:var(--f-s3);width:100%;min-height:56px;padding:var(--f-s2) 0;border:0;background:none;text-align:left;cursor:pointer}
 .gs-advbtn span{flex:1;font-size:.9375rem;color:var(--f-muted)}
 .gs-advbody{display:grid;gap:var(--f-s3);padding:var(--f-s2) 0 var(--f-s4)}
@@ -95,12 +95,12 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs-tg{display:flex;align-items:center;gap:var(--f-s3);min-height:56px;padding:var(--f-s2) 0;cursor:pointer}
 .gs-tg > span{flex:1;display:grid;gap:2px} .gs-tg > span span{font-size:.9375rem;color:var(--f-muted)}
 .gs-tg input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--f-ink)}
-.gs-tg select{min-height:44px;max-width:8rem;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:1rem;padding:0 var(--f-s2)}
+.gs-tg select{min-height:44px;max-width:8rem;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:1rem;padding:0 var(--f-s2)}
 .gs-seatord li{display:flex;align-items:center;gap:var(--f-s2);min-height:44px} .gs-seatord .gs-nm{flex:1}
 .gs-advact{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 
 /* the one primary,in a dock above the tab bar */
-.gs-dock{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:12;display:grid;gap:var(--f-s2);margin-inline:calc(-1 * max(var(--f-s4),env(safe-area-inset-right)));padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s3) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);border-top:3px solid var(--f-ink)}
+.gs-dock{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:12;display:grid;gap:var(--f-s2);margin-inline:calc(-1 * max(var(--f-s4),env(safe-area-inset-right)));padding:var(--f-s3) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s3) max(var(--f-s4),env(safe-area-inset-left));background:var(--f-bg);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 @media (min-width:1100px){.gs-dock{bottom:0}}
 .gs-why{font-size:.9375rem;color:var(--f-ink);line-height:1.35}
 .gs-why .gs-link{min-height:44px;vertical-align:middle}
@@ -111,8 +111,8 @@ html[data-gs] .layout .col-main{padding-bottom:calc(64px + 24px + env(safe-area-
 
 /* presets page */
 .gs-prelist{display:grid}
-.gs-pre{position:relative;border-bottom:2px solid var(--f-ink)}
-.gs-pre.cur{margin-inline:calc(-1 * max(var(--f-s4),env(safe-area-inset-right)));padding-inline:max(var(--f-s4),env(safe-area-inset-right));background:var(--f-wash);border-bottom:2px solid var(--f-ink)}
+.gs-pre{position:relative;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.gs-pre.cur{margin-inline:calc(-1 * max(var(--f-s4),env(safe-area-inset-right)));padding-inline:max(var(--f-s4),env(safe-area-inset-right));background:var(--f-wash);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .gs-prebtn{display:grid;gap:4px;width:100%;min-height:44px;padding:var(--f-s4) 0;border:0;background:none;text-align:left;cursor:pointer}
 .gs-pre.saved .gs-prebtn{padding-right:52px}
 .gs-pre-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
@@ -124,7 +124,7 @@ html[data-gs] .layout .col-main{padding-bottom:calc(64px + 24px + env(safe-area-
 .gs-pre.off .gs-disp,.gs-pre.off .gs-vibe,.gs-pre.off .gs-sets{color:var(--f-muted)} .gs-pre.off{opacity:.8}
 
 /* sheets (preview, rename, saved-preset menu): the ballot look on the existing dialog */
-dialog.gs-sheet{background:var(--f-bg);color:var(--f-ink);border:3px solid var(--f-ink);border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;font-size:1rem}
+dialog.gs-sheet{color:var(--f-ink);border:0;border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;font-size:1rem}
 dialog.gs-sheet p{margin:0 0 var(--f-s3)} dialog.gs-sheet ul{list-style:none;padding:0;margin:0 0 var(--f-s3)}
 dialog.gs-sheet .gs-grp{font-size:1rem;font-weight:600;color:var(--f-muted);margin:var(--f-s3) 0 var(--f-s2)}
 dialog.gs-sheet .gs-small{font-size:.9375rem;color:var(--f-muted)} dialog.gs-sheet .gs-small.is-warn{color:var(--f-ink);font-weight:700}
@@ -132,11 +132,11 @@ dialog.gs-sheet .gs-role{border-color:var(--f-ink)}
 dialog.gs-sheet .gs-bar{display:flex;gap:2px;height:10px;margin:var(--f-s2) 0} dialog.gs-sheet .gs-bar i{display:block} dialog.gs-sheet .gs-bar .a{background:var(--reform-fill)} dialog.gs-sheet .gs-bar .b{background:var(--cabal-fill)}
 dialog.gs-sheet .gs-fx{display:grid;gap:var(--f-s1);font-size:.9375rem;color:var(--f-muted)}
 dialog.gs-sheet .gs-lbl{display:block;margin-bottom:var(--f-s2);color:var(--f-muted)}
-dialog.gs-sheet .gs-name{width:100%;min-height:52px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:1rem}
+dialog.gs-sheet .gs-name{width:100%;min-height:52px;padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);font:inherit;font-size:1rem}
 dialog.gs-sheet .gs-tok{--rim:var(--town);background:var(--f-surface);color:var(--rim)} dialog.gs-sheet .a-cabal .gs-tok{--rim:var(--mafia)}
 
 /* Roles in this game: header chip and the panel shown before "See my role" (same list on every phone) */
-.roles-chip{flex:none;min-height:44px;min-width:44px;padding:0 var(--f-s3);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent;color:var(--f-ink);font:inherit;font-size:.9375rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.roles-chip{flex:none;min-height:44px;min-width:44px;padding:0 var(--f-s3);border:2px solid transparent;border-radius:var(--f-r-inset);color:var(--f-ink);font:inherit;font-size:.9375rem;font-weight:700;white-space:nowrap;cursor:pointer;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .stage.roles-panel{color:var(--f-ink);gap:var(--f-s2)}
 .roles-panel .phase-title{font-family:var(--f-display-font);font-weight:800;text-transform:none;font-size:clamp(1.9rem,8.4vw,2.4rem);color:var(--f-ink);outline:none}
 .roles-panel .say,.roles-panel .muted{color:var(--f-muted);font-weight:400;font-size:1rem}
@@ -145,7 +145,7 @@ dialog.gs-sheet .gs-tok{--rim:var(--town);background:var(--f-surface);color:var(
 .roles-panel .a-reform .rs-side{color:var(--town)} .roles-panel .a-cabal .rs-side{color:var(--mafia)}
 .roles-panel .rs-side small{color:inherit}
 .roles-panel .rs-list{display:grid;gap:0;list-style:none;padding:0}
-.roles-panel .rs-row{background:none;border-radius:0;padding:var(--f-s3) 0;border-bottom:2px solid var(--f-ink);align-items:flex-start}
+.roles-panel .rs-row{background:none;border-radius:0;padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);align-items:flex-start}
 .roles-panel .rs-ico{background:var(--f-surface);box-shadow:none;border:3px solid var(--rim,var(--town))}
 .roles-panel .a-cabal .rs-ico{--rim:var(--mafia)}
 .roles-panel .rs-ico .ico{color:var(--rim,var(--town))}

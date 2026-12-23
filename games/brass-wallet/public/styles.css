@@ -4,10 +4,10 @@
 
 /* ---- palettes: paper by default, the game's own brown and gold when the phone is in dark mode ---- */
 :root{
-  --f-bg:oklch(96% 0.014 85);
-  --f-ink:oklch(24% 0.012 70);
+  --f-bg:oklch(95% 0.012 260);
+  --f-ink:oklch(24% 0.04 262);
   --f-accent:oklch(80% 0.125 82);
-  --f-on-accent:oklch(24% 0.012 70);
+  --f-on-accent:oklch(24% 0.04 262);
   --f-line:oklch(24% 0.012 70 / .5);
   --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-ui-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -22,10 +22,10 @@
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
-    --f-bg:oklch(21.9% 0.007 78);
-    --f-ink:oklch(93.7% 0.025 81);
+    --f-bg:oklch(20% 0.03 262);
+    --f-ink:oklch(95% 0.01 260);
     --f-accent:oklch(75.1% 0.130 80);
-    --f-on-accent:oklch(21.9% 0.007 78);
+    --f-on-accent:oklch(20% 0.03 262);
     --f-line:oklch(93.7% 0.025 81 / .5);
     --f-danger:oklch(72% 0.14 25);
     --tint:oklch(77.2% 0.030 79); --tint2:oklch(66% 0.028 81);
@@ -38,10 +38,10 @@
   }
 }
 :root[data-theme="dark"]{
-    --f-bg:oklch(21.9% 0.007 78);
-    --f-ink:oklch(93.7% 0.025 81);
+    --f-bg:oklch(20% 0.03 262);
+    --f-ink:oklch(95% 0.01 260);
     --f-accent:oklch(75.1% 0.130 80);
-    --f-on-accent:oklch(21.9% 0.007 78);
+    --f-on-accent:oklch(20% 0.03 262);
     --f-line:oklch(93.7% 0.025 81 / .5);
     --f-danger:oklch(72% 0.14 25);
     --tint:oklch(77.2% 0.030 79); --tint2:oklch(66% 0.028 81);
@@ -229,3 +229,6 @@ p{text-wrap:pretty}
 
 /* the lobby rows hold a dot, name, Host badge, This phone tag, colour and Edit: tighter gaps keep them on one line at 390 */
 .rm .rm-player{column-gap:var(--s2)}
+
+/* The table look: Brass Wallet wears an ink blue at the top and the foot (table.css). */
+body.f-std{--f-band:#222C45}
