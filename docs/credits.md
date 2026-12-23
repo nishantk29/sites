@@ -274,7 +274,7 @@ Reused code, fonts and data:
 
 Role names, the theme words and the rules are the Mafia and Werewolf family's own. The role-gap helper in scripts reads role names from mafia.gg and mafiarole.com, but copies none of their code. Some roles take ideas from the EpicMafia community, written in the app's own words. The Mafia and Werewolf origins are recorded from the repo's own description. Designer credits are left blank until they are checked against a source.
 
-## Number path
+## Threestep
 
 `games/number-path`
 

@@ -175,7 +175,14 @@ export const OBJECTS = {
     const g = group(mesh(new THREE.TorusGeometry(1.05, 0.17, 32, 128), c), at(cyl(1.02, 0.08, glass, 0.03), 0, 0, 0, HALF), at(cyl(0.14, 0.35, STEEL, 0.04), 0, -1.32), at(cyl(0.23, 1.15, INK, 0.1), 0, -2.02));
     return { g: group(at(g, 0, 0, 0, 0, -0.35, 0.7)), view: [0.1, 0.2, 1.7] };
   },
-  numberpath(c) { return { g: group(at(block('1', WHITE, INK), -1.05, 0, 0.75), at(block('2', c, WHITE), 0, 0, 0.75), at(block('3', WHITE, INK), 0, 1.01, 0.75), at(block('4', c, WHITE), 1.05, 1.01, 0.75)), view: [0.35, 0.45, 1.6] }; },
+  numberpath(c) {
+    // Threestep: a circle, a triangle and a square joined by one ribbon.
+    const tri = new THREE.Shape([new THREE.Vector2(0, 0.62), new THREE.Vector2(0.6, -0.42), new THREE.Vector2(-0.6, -0.42)]);
+    const prism = mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 8 }), WHITE);
+    const ribbon = new THREE.CatmullRomCurve3([[-1.55, -0.75, 0], [-0.2, -0.75, 0], [0.05, 0.1, 0], [0.3, 0.8, 0], [1.6, 0.8, 0]].map((p) => new THREE.Vector3(...p)));
+    const g = group(mesh(new THREE.TubeGeometry(ribbon, 80, 0.2, 24), c), at(cyl(0.56, 0.4, '#e2543f', 0.12), -1.55, -0.75, 0, HALF), at(prism, 0.05, 0.1, -0.15), at(box(1, 1, 0.45, '#2aa79d', 0.18), 1.6, 0.8));
+    return { g: group(at(g, 0, 0, 0, -0.25, 0.35)), view: [0.3, 0.45, 1.6] };
+  },
   wordladder(c) {
     const g = group(at(box(0.28, 3.4, 0.28, c, 0.13), -0.8, 0), at(box(0.28, 3.4, 0.28, c, 0.13), 0.8, 0));
     for (let i = 0; i < 4; i++) g.add(at(cyl(0.11, 1.5, WHITE, 0.03), 0, -1.2 + i * 0.8, 0, 0, 0, HALF));

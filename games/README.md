@@ -25,7 +25,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `imposter-night` | Built, deploy pending (drawing imposter game, rooms and pass the phone) |
 | `last-letter` | Live |
 | `mafia-night` | Live |
-| `number-path` | Built, not live yet (solo daily path puzzle; hub entry hidden until deploy) |
+| `number-path` | Solo daily path puzzle (once called Number path) |
 | `odd-card` | Live |
 | `odd-one-out` | Placeholder (README only) |
 | `property-deal` | Built, not live yet (pass the phone or play the computer; rooms come later; hub entry hidden until deploy) |
