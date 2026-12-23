@@ -1374,4 +1374,10 @@ body.f-std{--f-band:#46101A}
 .f-std .home .home-hero .card-fan{display:none}
 .f-std .home .home-hero .wordmark{padding:0;justify-content:center}
 .f-std .home .home-hero .wordmark > :first-child{display:none}
+/* the band's colour spreads sideways, so the ways in go under the hero: beside it they were painted over */
+.f-std main.f-wrap.home{grid-template-columns:minmax(0,1fr);justify-items:center}
+.f-std .home .f-pane--lead{position:static;width:100%}
+.f-std .home .f-pane--lead .f-hero{min-height:0}
+.f-std .home .home-paths{width:min(100%,32rem)}
+@media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh)}}
 .f-std main.home{padding-top:0}
