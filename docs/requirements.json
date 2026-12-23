@@ -1404,6 +1404,15 @@
       "check": "games/arcade/test/layout.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-158",
+      "rule": "Every site, game and helper has one logo in the shared family: the app's own colour as the tile, one ink symbol drawn with 6-unit round strokes, 10 units from the edge, no letters, no two alike at 16 and 32px, original drawings only (docs/logo-family.md). Draft until the owner approves the set.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "scripts/logo-family.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

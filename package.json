@@ -18,6 +18,7 @@
     "sync-foundation": "node scripts/sync-foundation.mjs",
     "check-foundation": "node scripts/foundation-check.mjs",
     "sync-logos": "node scripts/logos.mjs",
+    "logo-family": "node scripts/logo-family.mjs",
     "check-logos": "node scripts/logos.mjs --check",
     "precheck": "node scripts/precheck.mjs",
     "playthrough": "node scripts/playthrough.mjs",

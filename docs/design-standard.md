@@ -118,6 +118,8 @@ Every game and site follows the system setting (`prefers-color-scheme`) until th
 
 ## Logo tile
 
+A new family of logos (one symbol per app, one drawing style) is drafted in `docs/logo-family.md`, waiting for the owner's yes; until then this section applies.
+
 Every app's logo is a full-bleed tile in the app's own colour (the app's `favicon.svg`), drawn the same way everywhere: shown at 32px in the top bar with 7px corners and a 2px outline in the page ink (`--ink` on sites, `--f-ink` on games: dark ink on the paper ground, cream on the dark ground). The radius and the ring width are foundation tokens (`LOGO` in `packages/foundation/tokens.mjs`, `--nk-logo-r` and `--f-logo-r`, `-ring`); the outline is the kit's job (`.nk-top__icon`, `.f-header-logo`). An SVG never draws its own outer border or leaves its corners transparent.
 
 - Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. Safari ignores that block in `<img>` and tab icons, so `npm run sync-logos` writes a static `favicon-dark.svg` beside each favicon; the top bar and the home mascot pick it with `<picture><source media="(prefers-color-scheme: dark)">`, every page head adds `<link rel="icon" href="...favicon-dark.svg" media="(prefers-color-scheme: dark)">` after the plain icon link, and a game's service worker precaches both files.
