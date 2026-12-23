@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadPoliticianFiles, loadSeatFiles, validatePolitician, validateSeat } from '../scripts/validate.mjs';
 import { OG_H, OG_W, ogSvg, renderOgPng } from '../scripts/build-og.mjs';
 import { ensureTtf } from '../scripts/woff2-to-ttf.mjs';
 import { ROOT } from './helpers.js';
+import { publicPeople } from '../src/visible.js';
+import { countPhrase } from '../src/render.js';
+import { ruleScore } from '../src/score.js';
+import checks from '../data/checks.json';
 
 const politicians = loadPoliticianFiles();
 const ids = new Set(politicians.map((p) => p.data.id));
@@ -71,22 +75,28 @@ describe('politician additions', () => {
 });
 
 describe('share card', () => {
-  it('SVG names the person, the score and the counts; renders a 1200x630 PNG with Inter', async () => {
-    const { data } = politicians.find((p) => p.data.id === 'zohran-mamdani');
-    const svg = ogSvg(data);
+  const people = publicPeople(politicians.map((p) => p.data), checks, '2026-12-21');
+  it('for the current mayor: the name, the count of shown items, the score and the check date', async () => {
+    const p = people.find((x) => x.id === 'zohran-mamdani');
+    const svg = ogSvg(p);
     expect(svg).toContain('Zohran Mamdani');
-    expect(svg).toContain('4.7');
-    expect(svg).toContain('83 promises');
+    expect(svg).toContain(countPhrase(p.items));
+    expect(svg).toContain('last checked Dec');
+    expect(svg).toContain(`Score ${ruleScore(p.items).score.toFixed(1)} out of 10.`);
     expect(svg).not.toMatch(/Gradient/);
-    const png = renderOgPng(svg, await ensureTtf(join(ROOT, 'public', 'ds', 'fonts', 'geist-var.woff2')));
+    const png = renderOgPng(svg, await ensureTtf(join(ROOT, 'public', 'fonts', 'public-sans-var.woff2')));
     expect(png.subarray(1, 4).toString()).toBe('PNG');
     expect(png.readUInt32BE(16)).toBe(OG_W);
     expect(png.readUInt32BE(20)).toBe(OG_H);
-    expect(existsSync(join(ROOT, 'public', 'og', 'zohran-mamdani.png'))).toBe(true);
     expect(readFileSync(join(ROOT, 'public', 'og', 'zohran-mamdani.png')).readUInt32BE(16)).toBe(1200);
   });
-  it('a person with no items gets a card without a score', () => {
-    const svg = ogSvg({ name: 'Minimal Member', office: 'Council', reviewedThrough: '2026-11-22', termStart: '2026-01-01', items: [] });
-    expect(svg).toContain('Promises not sourced yet');
+  it('with too few promises to score: no score on the card', () => {
+    const p = people.find((x) => x.id === 'zohran-mamdani');
+    const svg = ogSvg({ ...p, items: p.items.filter((i) => i.section === 'action') });
+    expect(svg).not.toMatch(/out of 10/);
+    expect(svg).toContain('Each has a written rule.');
+  });
+  it('only people the site shows have a card', () => {
+    expect(readdirSync(join(ROOT, 'public', 'og')).sort()).toEqual(people.map((p) => `${p.id}.png`).sort());
   });
 });

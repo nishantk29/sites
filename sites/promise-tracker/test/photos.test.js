@@ -6,7 +6,9 @@ import { acceptPhoto, findPhotoCandidate, MAX_PHOTO_BYTES, parseCommonsSearch, p
 import { forgetOverlayCache, withOverlays } from '../src/overlays.js';
 import { FakeKV, accessEnv, accessHeaders, makeTestAccessKey, signAccessJwt } from './helpers.js';
 
-const app = createApp(politicians);
+import checks from '../data/checks.json';
+
+const app = createApp(politicians, { checks });
 const req = (path, init = {}) => new Request(`https://promises.example${path}`, init);
 const mayor = politicians.find((p) => p.id === 'zohran-mamdani');
 const TITLE = 'Zohran Mamdani at City Hall.jpg';
