@@ -183,3 +183,19 @@ export const TORPEDOES = [
   ['vt3', 'hiryu', 85, 88.5, 0, 5], ['tomonaga', 'yorktown', 125, 127, 2, 4],
 ];
 export const PLACES = { midway: MIDWAY };
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Set a trap";
+export const LESSONS = [
+  { america: "Wait east of Midway, out of sight.", japan: "Bomb the island, then meet whatever fleet comes.", why: "American codebreakers had read much of the Japanese plan. Three carriers were already waiting." },
+  { america: "Get every plane into the air.", japan: "Wreck the island’s airfield.", why: "Radar gave warning. The bombs wrecked buildings but the runways stayed usable, so a second attack was needed." },
+  { america: "Hit the fleet with every plane from the island.", japan: "Rearm the reserve for a second raid on the island.", why: "None of the island’s bombers scored a hit, but they kept Nagumo busy. He ordered his reserve rearmed with bombs." },
+  { america: "Find the carriers and strike them.", japan: "Land the Midway strike, then rearm for ships.", why: "Nagumo wanted torpedoes put back on his planes, but first he had to land. The rearming went on in closed hangars." },
+  { america: "Hit the carriers with torpedoes.", japan: "Keep the fleet turning and the decks clear.", why: "35 of 41 planes were lost and no torpedo hit. But the attacks kept the Japanese busy, and no counterstrike could leave the decks." },
+  { america: "Dive on the decks from above.", japan: "Launch the strike at last.", why: "Two groups of dive bombers arrived at the same moment, by luck. The Japanese planes were fuelled and partly armed in the hangars, and the fires could not be stopped." },
+  { america: "Keep Yorktown fighting.", japan: "Hit back with the one carrier left.", why: "Wildcats shot down most of Hiryū’s bombers, but seven got through. Yorktown stopped, burning." },
+  { america: "Get Yorktown moving again.", japan: "Finish the carrier.", why: "The torpedo planes took her for a different, undamaged carrier. Two torpedoes hit and she was abandoned." },
+  { america: "Find Hiryū, and strike out of the sun.", japan: "Save the last carrier.", why: "A scout from the crippled Yorktown found her. Dive bombers came out of the afternoon sun, and four bombs hit her forward deck." },
+  { america: "Hold what is left.", japan: "Save what can be saved.", why: "All four Japanese carriers were lost for one American, Yorktown. The trap worked because the Americans had read the plan." },
+];
+export const IDEA = "Learn the enemy’s plan, and wait for him where he will not look.";
