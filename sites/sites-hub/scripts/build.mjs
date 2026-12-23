@@ -1,5 +1,5 @@
-// Builds public/index.html, 404, help and credits from data/sites.json: a masthead, then one full screen per site, in the order
-// of the file. Each site has a thing of its own on one floor (public/stage-3d.js draws it in 3D; public/art/ holds the same
+// Builds public/index.html, 404, help and credits from data/sites.json: a masthead, a first screen listing every site, then one
+// full screen per site, in the order of the file. Each site has a thing of its own on one floor (public/stage-3d.js draws it in 3D; public/art/ holds the same
 // things as still pictures for browsers that don't), its name, what it does, one fact read from its data and a link.
 import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
@@ -116,7 +116,11 @@ const section = (s, i) => {
   </div>
 </section>`;
 };
-const jumps = sites.map((s) => `<a class="jump jump--${s.host}" href="#${s.host}">${esc(s.name)}</a>`);
+// The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
+const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}"><img class="jump__art" src="/art/${s.host}.webp" width="1200" height="900" alt=""><span>${esc(s.name)}</span></a></li>`);
+// Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
+const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 
 fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
 <body class="home">
@@ -124,7 +128,10 @@ fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', descrip
 ${top({ h1: true })}
 <main id="main">
 <div class="intro">
-  <p class="intro__line">Small websites I built: ${jumps.slice(0, -1).join(', ')} and ${jumps.at(-1)}.</p>
+  <p class="intro__line">${COUNT} small websites I built.</p>
+  <ol class="index">
+${jumps.join('\n')}
+  </ol>
   <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
 <div class="walk" id="sites">
@@ -132,6 +139,10 @@ ${top({ h1: true })}
 <div class="walk__sites">
 ${sites.map(section).join('\n')}
 </div>
+<nav class="where" aria-label="Sites">
+<ol>${ticks.join('')}</ol>
+<p class="where__count">${sites.length} sites</p>
+</nav>
 </div>
 </main>
 ${FOOT}

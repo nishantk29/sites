@@ -1362,6 +1362,15 @@
     },
     {
       "id": "R-153",
+      "rule": "The sites front page says how many sites there are and which one you are on, settles one screen per scroll or swipe without skipping, and breaks its lines naturally",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/e2e/scroll.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-154",
       "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see with both fleets in the picture; the clock goes to its own line, left aligned, when it does not fit beside the name.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
