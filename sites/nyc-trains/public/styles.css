@@ -636,3 +636,22 @@ main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-select
   .layers-panel { display: flex; flex-wrap: wrap; max-width: calc(100vw - 2 * var(--s6)); }
   .layers-panel .maplegend { flex-basis: 100%; }
 }
+
+/* The line page: the line's colour runs down the list as a rail with a dot at each stop, and "Add" is an underlined word. */
+.line-head .line-lede { flex-basis: 100%; }
+.line-page .stns { position: relative; }
+.line-page .stns::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--s2); width: var(--s1); background: var(--rail, var(--ink-3)); border-radius: var(--s1); }
+.line-page .stns li { position: relative; padding-left: var(--s6); }
+.line-page .stns li::before { content: ''; position: absolute; top: 50%; left: var(--s1); width: var(--s3); height: var(--s3); margin-top: calc(-1 * var(--s2)); box-sizing: border-box; background: var(--bg); border: var(--s1) solid var(--rail, var(--ink-3)); border-radius: 50%; }
+.stn:not([aria-disabled="true"]) .stn-state { text-decoration: underline; text-underline-offset: var(--s1); }
+/* Laptops: the line's name and a short note stay in view on the left; the stations run down the right, at a width that reads. */
+@media (min-width: 1000px) {
+  .line-page { grid-template-columns: minmax(16rem, 22rem) minmax(0, 40rem); column-gap: var(--s7); justify-content: start; }
+  .line-page .line-back { grid-column: 1 / -1; }
+  .line-page .line-side { grid-column: 1; position: sticky; top: calc(var(--bar-h, 56px) + var(--s4)); align-self: start; display: grid; gap: var(--s3); }
+  .line-page #line-body { grid-column: 2; grid-row: 2; }
+  /* One row per station: the name and its transfer bullets sit side by side. */
+  .line-page .stn > span:first-child { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s3); }
+  .line-page .stn-note { flex-basis: 100%; }
+  .line-page .stn-lines { margin-top: 0; }
+}
