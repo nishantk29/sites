@@ -7,6 +7,8 @@
 - Par is the fewest steps between the two words, found by a breadth-first search over the word list. Finishing in par steps is par; each extra step is +1.
 - Daily: everyone gets the same pair from the UTC date. The pair is only offered when its par is between 3 and 6.
 - Practice: unlimited new pairs. Practice does not change the streak.
-- No hints. Undo takes back the last word. Restart clears the ladder.
+- Undo takes back the last word. Restart clears the ladder.
+- Hint follows the shortest way to the end that does not repeat a word. The first press points at the letter to change; pressing again takes the step. Every press is counted and shown with the result. If no way through is left, the game says so and the player has to undo.
+- A step is made by picking a letter of the current word and choosing its new letter.
 - Streak: consecutive UTC days with a solved daily, kept on this device.
-- Share text gives the puzzle number, steps, par and streak. It never shows a word.
+- Share text gives the puzzle number, steps, par, hints and streak. It never shows a word.

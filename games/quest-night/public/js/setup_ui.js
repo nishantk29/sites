@@ -47,9 +47,9 @@ function stepPlayers(c) {
       <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
       <div class="rm-slot" data-slot="players"></div>
       <p class="rm-status" id="cs-why" role="status">${esc(c.status)}</p>
-    </div>
-    <div class="cs-add"><input id="cs-name" class="f-input" data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" enterkeyhint="done" autocomplete="off" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addSeat">Add</button></div>
+      <div class="cs-add"><input id="cs-name" class="f-input" data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" enterkeyhint="done" autocomplete="off" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addSeat">Add</button></div>
     <p class="cs-callout">${ui('phone')} A name you add here plays on this phone.</p>
+    </div>
     <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
 }
 

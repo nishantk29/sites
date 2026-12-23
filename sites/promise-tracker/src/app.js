@@ -1,13 +1,10 @@
 // Request handling, built from a list of politicians so tests can supply
 // their own registry. src/worker.js wires in the generated registry.
-import { parseHomeQuery, renderAboutScore, renderCredits, renderIndex, renderItemPage, renderMethodology, renderNotFound, renderTracker } from './render.js';
-import { canonicalPersonId } from './member-page.js';
-import { readFilters } from './filters.js';
+import { renderCredits, renderIndex, renderItemPage, renderMethodology, renderNotFound, renderPerson, renderSettings } from './render.js';
+import { publicPeople } from './visible.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
 import { AUTORATE_CRON, runAutoRate } from './autorate.js';
-import { handleIngest } from './ingest.js';
-import { handleTestRun } from './test-run.js';
 import { withOverlays } from './overlays.js';
 import { servePhoto } from './photos.js';
 
@@ -24,19 +21,15 @@ const html = (body, status = 200, extra = {}) =>
   new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY_HEADERS, ...extra } });
 
 /**
- * politicians: data files. seats: data/seats files (for the comparison).
- * zips: NYC ZIP list for the home ZIP lookup.
+ * politicians: the full data files (the review queue and the crons work on these).
+ * checks: data/checks.json, written by scripts/check-records.mjs. Public pages only ever see publicPeople().
  */
-export function createApp(politicians, { seats = [], zips = [], rosterPeople = [], rosterSeats = [] } = {}) {
-  const basePeople = rosterPeople.length ? rosterPeople : politicians;
+export function createApp(politicians, { checks = { items: {} }, today = () => new Date().toISOString().slice(0, 10) } = {}) {
   const overlayIds = politicians.map((p) => p.id);
-  const people = basePeople;
-  const byId = new Map(people.map((p) => [p.id, p]));
-  const seatsById = new Map();
-  for (const s of rosterSeats) if (s?.id) seatsById.set(s.id, s);
-  for (const s of seats) if (s?.id) seatsById.set(s.id, s);
-  const allSeats = [...seatsById.values()];
-  const notFound = () => html(renderNotFound(people), 404, { 'cache-control': 'no-cache' });
+  const notFound = () => html(renderNotFound(), 404);
+  const redirect = (to, url) => Response.redirect(new URL(to, url).toString(), 301);
+  const PAGES = { '/methodology': renderMethodology, '/credits': renderCredits, '/settings': renderSettings };
+  const MOVED = { '/about-the-score': '/methodology/#score', '/about-the-score/': '/methodology/#score', '/help': '/methodology/', '/help/': '/methodology/' };
 
   async function fetch(request, env = {}) {
     const url = new URL(request.url);
@@ -47,63 +40,38 @@ export function createApp(politicians, { seats = [], zips = [], rosterPeople = [
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
       return res;
     }
-    if (path === '/ingest/test-run') {
-      const res = await handleTestRun(request, env, politicians);
-      for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
-      return res;
-    }
-    if (path === '/ingest' || path.startsWith('/ingest/')) {
-      const res = await handleIngest(request, env);
-      for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
-      return res;
-    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     }
-    // Approved overlays (src/overlays.js) are merged per request, so every page reflects them.
-    const people = await withOverlays(basePeople, env, overlayIds);
-    const byId = new Map(people.map((p) => [p.id, p]));
     const photoMatch = /^\/photo\/([a-z0-9-]+)$/.exec(path);
     if (photoMatch) {
       const photo = await servePhoto(env.QUEUE, photoMatch[1]);
       if (photo) return photo;
       return notFound();
     }
-    if (path === '/') {
-      return html(renderIndex(people, { ...parseHomeQuery(url.searchParams), zips }));
-    }
-    if (path === '/about-the-score/') return html(renderAboutScore(people));
-    if (path === '/about-the-score') return Response.redirect(new URL('/about-the-score/', url).toString(), 301);
-    if (path === '/methodology/') return html(renderMethodology(people));
-    if (path === '/methodology') return Response.redirect(new URL('/methodology/', url).toString(), 301);
-    if (path === '/credits/') return html(renderCredits(people));
-    if (path === '/credits') return Response.redirect(new URL('/credits/', url).toString(), 301);
+    // Approved overlays (src/overlays.js) are merged per request; the public view is cut from the result.
+    const people = publicPeople(await withOverlays(politicians, env, overlayIds), checks, today());
+    const byId = new Map(people.map((p) => [p.id, p]));
 
-    const m = /^\/([A-Za-z0-9-]+)(\/(?:data\.json)?)?$/.exec(path);
-    const canonical = m ? canonicalPersonId(people, m[1]) : null;
-    if (m && canonical) {
-      const person = byId.get(canonical);
-      if (m[1] !== canonical || !m[2]) return Response.redirect(new URL(`/${person.id}/${url.search}`, url).toString(), 301);
+    if (path === '/') return html(renderIndex(people));
+    if (MOVED[path]) return redirect(MOVED[path], url);
+    const bare = path.replace(/\/$/, '');
+    if (PAGES[bare]) return path.endsWith('/') ? html(PAGES[bare](people)) : redirect(`${bare}/`, url);
+
+    const m = /^\/([a-z0-9-]+)(\/(?:data\.json)?)?$/.exec(path);
+    const person = m ? byId.get(m[1]) : null;
+    if (person) {
+      if (!m[2]) return redirect(`/${person.id}/${url.search}`, url);
       if (m[2] === '/data.json') {
         return new Response(JSON.stringify(person, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*', ...SECURITY_HEADERS } });
       }
-      return html(renderTracker(person, readFilters(url.searchParams, person), { seats: allSeats, politicians: people }));
+      return html(renderPerson(person));
     }
 
-    const itemPath = /^\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)\/?$/.exec(path);
-    if (itemPath) {
-      const canonicalItem = canonicalPersonId(people, itemPath[1]);
-      if (canonicalItem) {
-        const person = byId.get(canonicalItem);
-        const item = (person.items || []).find((i) => i.id === itemPath[2]);
-        if (item) {
-          if (itemPath[1] !== canonicalItem || !path.endsWith('/')) {
-            return Response.redirect(new URL(`/${person.id}/${item.id}/`, url).toString(), 301);
-          }
-          return html(renderItemPage(person, item));
-        }
-      }
-    }
+    const itemPath = /^\/([a-z0-9-]+)\/([A-Za-z0-9-]+)(\/?)$/.exec(path);
+    const owner = itemPath ? byId.get(itemPath[1]) : null;
+    const item = owner ? owner.items.find((i) => i.id === itemPath[2]) : null;
+    if (item) return itemPath[3] ? html(renderItemPage(owner, item)) : redirect(`/${owner.id}/${item.id}/`, url);
 
     if (env.ASSETS && /\.[a-z0-9]+$/i.test(path)) {
       const res = await env.ASSETS.fetch(request);

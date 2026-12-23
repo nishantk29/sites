@@ -30,11 +30,13 @@
 .f-wrap{box-sizing:border-box}
 
 .fg-play .f-btn{min-height:52px}
-.fg-layout{padding-top:var(--f-s4)}
+/* One centred column at every size: the words need the width, and the buttons sit right under them. */
+.fg-play .fg-layout{display:flex;flex-direction:column;gap:var(--f-s4);max-width:52rem;padding-top:var(--f-s4)}
+.fg-play .fg-layout > .f-pane{position:static;min-height:0}
 .fg-lead{gap:var(--f-s3)}
 .fg-bar{justify-content:space-between}
 .fg-label{font-size:17px;font-weight:700;margin:0}
-.fg-status{font-size:17px;font-weight:700;margin:0;min-height:3em}
+.fg-status{font-size:17px;font-weight:700;margin:0;min-height:2.8em}
 .fg-board{display:grid;gap:var(--f-s2)}
 
 /* Groups found so far. Each has a shape, the tier name and the category as well as its colour. */
@@ -45,47 +47,67 @@
 .fg-t2{background:var(--fg-t2)}
 .fg-t3{background:var(--fg-t3)}
 .fg-group__head{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;font-size:17px;font-weight:700}
-.fg-group__tier{font-weight:900}
 .fg-group__title{font-weight:700}
 .fg-group__words{font-size:17px;line-height:1.4;overflow-wrap:anywhere;margin-top:var(--f-s1)}
 .fg-shape{flex:none;width:20px;height:20px;fill:var(--fg-on-tier);stroke:var(--fg-on-tier);stroke-width:2}
 
-/* The sixteen words: always a 4x4 board, phones included (Nishant, 2026-12-15). On a phone a tile is about 70px wide, so
-   the text uses the smallest scale step (15px) and tight padding, words with seven or more letters get .is-long (15px
-   everywhere), and a word that still does not fit breaks with a hyphen rather than spilling out of its tile. */
-.fg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s1)}
-.fg-tile{min-width:0;min-height:64px;aspect-ratio:1;letter-spacing:-0.01em;padding:var(--f-s1);box-sizing:border-box;font:700 15px/1.15 var(--f-ui-font);text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;word-break:normal;color:var(--f-ink);border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
+/* Words linked so far: one wide button per bunch, in its set's colour. */
+.fg-bunch{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;width:100%;box-sizing:border-box;padding:var(--f-s2) var(--f-s3);border:4px solid transparent;border-radius:var(--f-r-card);color:var(--fg-on-tier);font:700 15px/1.3 var(--f-ui-font);text-align:left;cursor:pointer;touch-action:manipulation}
+.fg-bunch__words{flex:1;min-width:0;overflow-wrap:anywhere}
+.fg-bunch__more{flex:none;font-weight:400}
+.fg-bunch.is-on{border-color:var(--f-ink)}
+.fg-bunch:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+
+/* The loose words: three across on a phone, six across from 36rem. A word wider than its tile is shrunk to fit
+   (app.js, fitTiles) instead of breaking mid-word. */
+.fg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s1)}
+.fg-tile{min-width:0;min-height:56px;letter-spacing:-0.01em;padding:var(--f-s1);box-sizing:border-box;font:700 15px/1.15 var(--f-ui-font);text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;word-break:normal;color:var(--f-ink);border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .fg-tile.is-long{padding-inline:calc(var(--f-s1) / 2);font-weight:600;letter-spacing:-0.02em}
 .fg-tile.is-on{background:var(--f-ink);color:var(--f-bg)}
 .fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 @media (hover:hover){.fg-tile:not(.is-on):hover{background:color-mix(in srgb,var(--f-ink) 10%,var(--f-bg))}}
-.fg-tile.is-wrong{animation:fg-shake .3s var(--f-ease,ease-out) 1}
+.fg-tile.is-wrong,.fg-bunch.is-wrong{animation:fg-shake .3s var(--f-ease,ease-out) 1}
 @keyframes fg-shake{20%{transform:translateX(-4px)}60%{transform:translateX(4px)}100%{transform:none}}
 
-/* Mistakes left: filled dots are left, rings are used. The count is always written too. */
-.fg-mistakes{display:flex;align-items:center;gap:var(--f-s3);margin:0;font-size:17px;font-weight:700}
+/* Links so far against par, and misses left: filled dots are left, rings are used. Both are written too. */
+.fg-mistakes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2) var(--f-s4);margin:0;font-size:17px;font-weight:700}
 .fg-dots{display:inline-flex;gap:var(--f-s2)}
 .fg-dot{width:16px;height:16px;border:3px solid var(--f-ink);border-radius:50%;box-sizing:border-box}
 .fg-dot.is-left{background:var(--f-ink)}
+.fg-left{display:inline-flex;align-items:center;gap:var(--f-s2)}
 .fg-side{gap:var(--f-s3)}
+.fg-actions{width:100%;max-width:30rem;margin-inline:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--f-s2)}
+.fg-actions .f-btn{padding-inline:var(--f-s2)}
 .fg-share{margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card);font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
 
 @media (min-width:24rem){
   .fg-grid{gap:var(--f-s2)}
 }
 @media (min-width:36rem){
-  .fg-tile{aspect-ratio:auto;min-height:72px;padding:var(--f-s2);font-size:17px;letter-spacing:normal}
+  .fg-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fg-bunch{font-size:17px}
+}
+@media (min-width:36rem){
+  .fg-tile{min-height:72px;padding:var(--f-s2);font-size:17px;letter-spacing:normal}
   .fg-tile.is-long{padding:var(--f-s2);font-size:15px;font-weight:700;letter-spacing:normal}
 }
 @media (min-width:60rem){
-  .fg-tile{min-height:80px;font-size:20px}
-  .fg-tile.is-long{font-size:17px}
+  .fg-tile{min-height:80px}
   .fg-group__head,.fg-group__words{font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){
-  .fg-tile.is-wrong{animation:none}
+  .fg-tile.is-wrong,.fg-bunch.is-wrong{animation:none}
   .fg-tile{transition:none}
 }
 
 /* The table look: Four groups wears a mulberry at the top and the foot (table.css). */
 body.f-std{--f-band:#491D41}
+
+/* A phone on its side is short: less air, so the board and its buttons fit together. */
+@media (orientation:landscape) and (max-height:36rem){
+  .fg-play .fg-layout{padding-top:var(--f-s2);gap:var(--f-s2)}
+  .fg-play .fg-tile{min-height:52px}
+  .fg-status{min-height:0}
+  .fg-play .fg-side:has(.fg-actions){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .fg-actions{margin-inline:0;flex:1 1 20rem}
+}

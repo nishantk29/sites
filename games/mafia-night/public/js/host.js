@@ -47,7 +47,9 @@ export function hostScreen(v, local) {
   registerRoles(v.config.customRoles);
   const tab = S.ui.tab;
   const side = S.ui.sideTab;
-  const title = local ? '' : `<button type="button" class="f-btn f-btn--secondary appbar-code" data-a="showCode" aria-label="Room code ${esc(v.code.split('').join(' '))}. Tap to show the code full screen">${ui('expand')}<b class="code">${esc(v.code)}</b></button>`;
+  // Step 1 of setup already shows the code on its card, so there the button only offers the full screen.
+  const onCodeStep = v.phase === 'lobby' && !(S.ui.setup?.step > 0);
+  const title = local ? '' : `<button type="button" class="f-btn f-btn--secondary appbar-code" data-a="showCode" aria-label="Room code ${esc(v.code.split('').join(' '))}. Tap to show the code full screen">${ui('expand')}${onCodeStep ? '<span>Full screen code</span>' : `<b class="code">${esc(v.code)}</b>`}</button>`;
   const [picon, plabel] = v.phase === 'night' ? ['moon', `Night ${v.night}`] : v.phase === 'day' ? ['sun', `Day ${v.day}`] : PHASE[v.phase];
   if (v.phase !== 'lobby') S.ui.deckShown = [];
   const ps = activePass(v);
@@ -56,8 +58,8 @@ export function hostScreen(v, local) {
   const { body, dock, bar = '' } = ({ lobby, dealt, night, day, over })[v.phase](v, local);
   const tabs = [['game', 'Game'], ['table', 'Table'], ['log', 'Log']];
   const hist = historyButtons(v); // during a game Undo and Redo take the Help spot (Help stays in the menu: How hosting works)
-  return `<div class="f-playbar">${local ? '<span class="f-playbar-title">On this device</span>' : ''}${`${title}${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
-    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`}</div>${bar}${hostHelpHint(v)}
+  return `<div class="f-playbar">${local ? '<span class="f-playbar-title">On this device</span>' : ''}${hostHelpHint(v)}${`${title}${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
+    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`}</div>${bar}
   <main id="main" class="console" data-tab="${tab}" data-side="${side}">
     <section class="pane pane-game" aria-label="Game">${v.stalemate ? `<section class="block stalemate"><p class="note">${ui('crown')} ${esc(v.stalemate.reason)}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="declare">Declare a winner</button></div></section>` : ''}${body}
       <div class="action-dock">${dock}</div>

@@ -91,10 +91,7 @@
               "nycgov-news",
               "legistar",
               "rss",
-              "congress-gov",
-              "openstates",
-              "firecrawl-search",
-              "parallel-search"
+              "congress-gov"
             ]
           },
           "id": {
@@ -288,7 +285,8 @@
         "in_progress",
         "stalled",
         "broken",
-        "not_started"
+        "not_started",
+        "unknown"
       ]
     },
     "source": {
@@ -474,6 +472,28 @@
         },
         "criteria": {
           "$ref": "#/definitions/criteria"
+        },
+        "rule": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The written rule for a promise: what each status means, the public record that decides it, and the date a person last set the status from that record. An item with a rule and no criteria is shown as set by hand on setOn.",
+          "required": ["kind", "kept", "in_progress", "stalled", "broken", "not_started", "source", "setOn"],
+          "properties": {
+            "kind": { "enum": ["law", "state", "budget", "order", "programme", "target", "board"] },
+            "kept": { "type": "string", "minLength": 10 },
+            "in_progress": { "type": "string", "minLength": 10 },
+            "stalled": { "type": "string", "minLength": 10 },
+            "broken": { "type": "string", "minLength": 10 },
+            "not_started": { "type": "string", "minLength": 10 },
+            "needsState": { "type": "string", "minLength": 10 },
+            "source": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["url", "title"],
+              "properties": { "url": { "type": "string", "pattern": "^https://" }, "title": { "type": "string", "minLength": 3 } }
+            },
+            "setOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          }
         }
       },
       "allOf": [
@@ -556,6 +576,10 @@
             "threshold"
           ],
           "description": "exists: an order, law or rule is on record. threshold: a number compared with a target."
+        },
+        "whenFound": {
+          "enum": ["kept", "in_progress"],
+          "description": "For kind exists: the status the phrase stands for. Defaults to kept. Use in_progress for a page that says a rule is still proposed."
         },
         "params": {
           "type": "object",

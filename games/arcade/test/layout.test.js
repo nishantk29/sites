@@ -61,3 +61,26 @@ test('no game scrolls sideways at 320 or 390, and every control fits', { skip, t
     }
   } finally { await browser.close(); close(); }
 });
+
+// A phone on its side keeps Play on screen on every setup card, and a laptop gives the board the screen's height.
+test('setup cards fit a phone on its side, and the laptop board uses the height', { skip, timeout: 180000 }, async () => {
+  assert.ok(pw, 'Playwright not found (set PW_DIR)');
+  const { base, close } = serveApp();
+  const browser = await pw.webkit.launch();
+  try {
+    const side = await (await browser.newContext({ viewport: { width: 844, height: 390 }, serviceWorkers: 'block', hasTouch: true })).newPage();
+    for (const d of GAMES) {
+      await side.goto(base + '/');
+      await side.click(`[data-play="${d.id}"]`);
+      const play = await side.locator('#ar-start').boundingBox();
+      assert.ok(play && play.y + play.height <= 390, `${d.id}: Play ends at ${play && play.y + play.height} on a 390px-high screen`);
+    }
+    const lap = await (await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'block' })).newPage();
+    await lap.goto(base + '/');
+    await lap.click('[data-play="dropline"]');
+    await lap.click('#ar-start');
+    const c = await lap.locator('.ar-canvas').boundingBox();
+    assert.ok(c.height >= 640, `the laptop board is ${c.height}px high on an 800px screen`);
+    assert.ok(await lap.evaluate(() => document.documentElement.scrollHeight <= innerHeight), 'the laptop play page scrolls');
+  } finally { await browser.close(); close(); }
+});

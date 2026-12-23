@@ -69,7 +69,7 @@
   --nk-ix-ring: 2px solid;
   --r-poster: 8px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --frame: 74rem;
+  --frame: 76rem;
 }
 /* ---------- tokens: dark (the device's setting, or the choice on the Settings page) ---------- */
 @media (prefers-color-scheme: dark) {
@@ -180,9 +180,26 @@ a {
   stroke-linejoin: round;
 }
 
-/* ---------- shared chrome, in Reelmap's look ---------- */
-.nk-top {
+/* ---------- shared chrome, in Reelmap's look ----------
+   The top and the foot are one deep teal, light ink on it in both modes (docs/redesign-direction.md): the logo and
+   name, one menu button; and a short foot with the sign-off in the marquee face. */
+.nk-top,
+.nk-foot {
+  --band: #0b2b2e;
+  --ink: #f2f8f8;
+  --ink-2: #f2f8f8;
+  --bg: var(--band);
   border: 0;
+  background: var(--band);
+  color: var(--ink);
+}
+:root[data-theme='dark'] :is(.nk-top, .nk-foot) {
+  --band: #061a1c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.nk-top, .nk-foot) {
+    --band: #061a1c;
+  }
 }
 .nk-top__brand {
   font-family: var(--font-display);
@@ -191,57 +208,40 @@ a {
   font-size: var(--fs-title3);
   line-height: var(--lh-title3);
 }
-@media (min-width: 30rem) {
-  .nk-top__name {
-    font-size: var(--fs-title2);
-    line-height: var(--lh-title2);
-  }
-}
 .nk-top__icon {
   border-radius: 8px;
 }
-/* The closing scene: a length of film across a deep field of Reelmap's teal, signed large in the marquee face. */
 .nk-foot {
-  border: 0;
   margin-top: var(--s8);
-  padding-top: var(--s9);
-  background: #0b2b2e url('/img/film-strip.svg') repeat-x center top / auto var(--s9);
-  color: #fff;
 }
 .nk-foot a {
-  color: #fff;
-}
-.nk-foot a:focus-visible {
-  outline: 2px solid #fff;
+  color: inherit;
 }
 .nk-foot__in {
-  flex-wrap: wrap;
-  padding-block: var(--s7) var(--s6);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--s6);
+}
+/* the one fine detail: a thin rule in the colours of the film's frames */
+.nk-foot__in::before {
+  content: '';
+  flex: 0 0 100%;
+  height: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 1' preserveAspectRatio='none'%3E%3Cpath fill='%23e7a13b' d='M0 0h1v1H0z'/%3E%3Cpath fill='%23c94f36' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233f7f8c' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e9d3a0' d='M3 0h1v1H3z'/%3E%3Cpath fill='%236b3f63' d='M4 0h1v1H4z'/%3E%3Cpath fill='%232f5a86' d='M5 0h1v1H5z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
 }
 .nk-foot .nk-foot__made {
-  order: -1;
-  width: 100%;
+  margin-left: auto;
   font-family: var(--font-display);
-  font-size: var(--nk-fs-h1);
-  line-height: var(--nk-lh-heading);
+  font-size: var(--fs-body);
   font-weight: 700;
-  white-space: normal;
-}
-@media (min-width: 48rem) {
-  .nk-foot .nk-foot__made {
-    font-size: var(--nk-fs-display-px);
-    line-height: var(--nk-lh-display);
-  }
-}
-/* The settings link stands where other sites have the light/dark button, at that button's size. */
-.nk-top__settings {
-  width: var(--control-h);
-  height: var(--control-h);
-  margin: 0 calc(-1 * var(--s1));
+  letter-spacing: 0.01em;
+  min-height: var(--control-h);
+  display: inline-flex;
+  align-items: center;
 }
 .nk-top__icon-link[aria-current='page'] {
   box-shadow: none;
-  background: var(--fill);
+  background: color-mix(in srgb, var(--ink) 14%, var(--band));
 }
 
 /* ---------- buttons ---------- */
@@ -420,21 +420,22 @@ a {
   background: var(--tint);
   padding-bottom: var(--s7);
 }
-/* the top bar sits on the colour of a page that opens with a band */
-body:has(main > :is(.home, .setup, .title-page) > .band) .nk-top,
-body:has(main .title-band) .nk-top {
-  background: var(--tint);
-}
 .hero {
   display: grid;
   gap: var(--s5);
   justify-items: center;
-  padding-top: var(--s4);
+  padding-top: var(--s6);
 }
 .hero-art {
   display: block;
   width: min(100%, 20rem);
   height: auto;
+}
+/* On a phone the picture stays small, so the first screen leaves room for the questions under it. */
+@media (max-width: 55.99rem) {
+  .hero-art {
+    width: min(60%, 8.5rem);
+  }
 }
 .hero-words {
   display: grid;
@@ -449,6 +450,7 @@ body:has(main .title-band) .nk-top {
 }
 @media (min-width: 56rem) {
   .hero {
+    justify-items: start;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--s7);
@@ -504,6 +506,10 @@ body:has(main .title-band) .nk-top {
   display: inline-flex;
   align-items: center;
   gap: var(--s1);
+}
+.setup-services:not(:empty)::before {
+  content: 'Your services: ';
+  color: var(--ink-3);
 }
 .setup-service {
   display: inline-flex;
@@ -889,14 +895,45 @@ kbd {
 .setup-services-q {
   padding-top: var(--s7);
 }
+@media (max-width: 55.99rem) {
+  .setup-services-q {
+    padding-top: var(--s4);
+  }
+  .setup .hero {
+    gap: var(--s3);
+  }
+  .setup .band {
+    padding-bottom: var(--s4);
+  }
+}
+/* The way on stays at the foot of the screen, so "Start searching" is on the first screen however long the lists are. */
+.setup-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg);
+}
 .setup-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s3);
+  padding-block: var(--s3);
+}
+.setup-actions > .nk-btn--primary {
+  flex: 1 1 auto;
+}
+.setup-actions > .nk-btn--secondary {
+  background: var(--fill);
 }
 @media (max-width: 29.99rem) {
-  .setup-actions > * {
-    flex: 1 1 100%;
+  .setup-actions {
+    flex-wrap: nowrap;
+    gap: var(--s2);
+  }
+  .setup-actions > .nk-btn {
+    padding-inline: var(--s3);
+    white-space: nowrap;
   }
 }
 
@@ -1527,9 +1564,6 @@ dialog.sheet::backdrop {
 .page-band {
   background: var(--tint);
   padding-bottom: var(--s6);
-}
-body:has(main .page-band) .nk-top {
-  background: var(--tint);
 }
 .page-band .hero {
   padding-block: var(--s3) 0;
