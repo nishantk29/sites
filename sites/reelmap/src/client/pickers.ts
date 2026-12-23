@@ -4,6 +4,7 @@ import { clear, h } from './dom';
 import { icon } from './icons';
 import { providerLogo } from './poster';
 import { mergeProviders } from '../shared/normalize';
+import { byPopularity } from '../shared/popular';
 import { isMineProvider, providerIds, type Provider } from '../shared/types';
 import { VPNS, type VpnId } from '../shared/watch';
 
@@ -57,8 +58,7 @@ export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<
   api
     .providers()
     .then((ps) => {
-      // TMDB's own order is roughly by reach, which puts the big services in the first tiles.
-      all = mergeProviders([...ps, ...extra]).sort((a, b) => (a.priority ?? 999) - (b.priority ?? 999) || a.name.localeCompare(b.name));
+      all = mergeProviders([...ps, ...extra]).sort(byPopularity);
       render();
       updateCount();
     })

@@ -163,7 +163,9 @@ function cardInner(id, o) {
   const sys = station?.sys || id.split(':')[0];
   const st = src.payload?.stations?.find((s) => s.id === id);
   const removeBtn = `<button type="button" class="nk-btn nk-btn--danger icon-only remove" data-remove="${esc(id)}" aria-label="${esc('Remove ' + name)}" data-tip>${ICON.trash}</button>`;
-  const head = (extra = '') => `<div class="card-head"><h2>${esc(name)}</h2>
+  // The station's head is a full area of its first line's colour.
+  const line = routeFor(sys, station?.routes?.[0]);
+  const head = (extra = '') => `<div class="card-head" data-bg="${esc(line?.color || '0039A6')}" data-fg="${esc(line?.text || 'FFFFFF')}"><h2>${esc(name)}</h2>
       ${o.actions ?? removeBtn}</div>${extra}`;
   const open = (status, source) => `<section class="card" data-testid="${o.testid || 'card'}" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 

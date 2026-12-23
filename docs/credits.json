@@ -1048,11 +1048,11 @@
   {
    "app": "sites/power",
    "title": "Power",
-   "attribution": "Every figure links to its public source.",
+   "attribution": "Each figure links to its public source.",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface, via the nk design system)",
+     "name": "Geist (typeface of the shared footer, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -1068,9 +1068,46 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Archivo (typeface for headings; cut down to one width and the weights 500 to 800)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Omnibus-Type/Archivo",
+     "files": [
+      "public/fonts/archivo-latin-wdth112-wght.woff2",
+      "public/fonts/archivo-OFL.txt"
+     ]
+    },
+    {
+     "name": "IBM Plex Sans (typeface for text, tables, labels and inputs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/IBM/plex",
+     "files": [
+      "public/fonts/ibm-plex-sans-latin-wght.woff2",
+      "public/fonts/ibm-plex-sans-OFL.txt"
+     ]
+    },
+    {
+     "name": "three.js (3D drawing library; built into the gas turbine page's script)",
+     "licence": "MIT",
+     "url": "https://github.com/mrdoob/three.js",
+     "files": [
+      "public/how/gas-simple-cycle/scene.js",
+      "public/how/gas-simple-cycle/three-LICENSE.txt"
+     ]
+    },
+    {
+     "name": "Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)",
+     "licence": "MIT",
+     "url": "https://github.com/wheresryan22/anatomy",
+     "files": [
+      "public/how/*/anim.css",
+      "public/how/*/anim.js",
+      "public/how/*/index.html"
+     ]
     }
    ],
-   "note": "Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted."
+   "note": "Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted."
   },
   {
    "app": "sites/promise-tracker",
@@ -1152,6 +1189,14 @@
      ]
     },
     {
+     "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
+     "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
+     "url": "https://github.com/topojson/world-atlas",
+     "files": [
+      "public/img/globe-film.webp"
+     ]
+    },
+    {
      "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/Instrument/instrument-serif",
@@ -1196,16 +1241,41 @@
      ]
     },
     {
-     "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
+     "name": "Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/Instrument/instrument-serif",
      "files": [
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "three.js (draws the 3D scene on the front page)",
+     "licence": "MIT",
+     "url": "https://github.com/mrdoob/three.js",
+     "files": [
+      "public/stage-3d.js",
+      "public/stage-LICENSES.txt"
+     ]
+    },
+    {
+     "name": "topojson-client (reads the map on the globe)",
+     "licence": "ISC",
+     "url": "https://github.com/topojson/topojson-client",
+     "files": [
+      "public/stage-3d.js"
+     ]
+    },
+    {
+     "name": "world-atlas, from Natural Earth (the land shapes on the globe)",
+     "licence": "ISC; Natural Earth data is public domain",
+     "url": "https://github.com/topojson/world-atlas",
+     "files": [
+      "public/stage-3d.js"
+     ]
     }
    ],
-   "note": "The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party."
+   "note": "The 3D objects and their pictures are modelled for this site (tools/stage). The design-system copy in public/ds is first-party."
   }
  ]
 }

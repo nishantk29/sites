@@ -9,6 +9,7 @@ import { tripBlock, setTripFrom } from './handoff.js';
 import { readDocks, writeDocks, MAX_DOCKS } from './docks.js';
 import { bulletOf } from './trains.js';
 import { readableOn } from './contrast.js';
+import { consistOf, carSvg } from './cars.js';
 import { STYLES, RANKS, stationFeatures, shapeFeatures, openBounds, cityBounds, matchStations, nearestPx, isDark } from './mapgeo.js';
 
 const VENDOR = '/vendor/maplibre-gl/';
@@ -261,7 +262,17 @@ export function initMapView(ctx) {
       + `<div class="train-dest"><h2>To ${esc(names.get(dest) || dest)}</h2><span>${esc(lineWord(route))}</span></div>`
       + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-card-close aria-label="Close train details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
       + (ahead.length ? `<ol class="train-next">${ahead.map(([s, tt]) => `<li><span>${esc(names.get(s) || s)}</span><span>${mins(tt, now)}</span></li>`).join('')}</ol>` : '<p class="train-note">At the end of its run.</p>')
+      + carBlock(route)
       + `<p class="train-note">${info.offline ? 'Offline: times as of the last update.' : 'Place estimated from the next arrival times.'}</p></section>`);
+  }
+  // The car this line usually runs. The feed does not name the car, so a line with more than one lists them all.
+  function carBlock(route) {
+    const c = consistOf(route);
+    if (!c) return '';
+    const names = c.models.length > 1 ? `${c.models.slice(0, -1).join(', ')} or ${c.models.at(-1)}` : c.model;
+    return `<figure class="train-car" data-testid="train-car">${carSvg(c.model)}<figcaption>${c.models.length > 1
+      ? `This line runs ${esc(names)} cars. The live feed does not say which this one is. Drawn: ${esc(c.model)}.`
+      : `Usually ${esc(names)} cars, ${c.cars} to a train.`}</figcaption></figure>`;
   }
   const lineWord = (route) => (route.endsWith('X') ? `${bulletOf(route)} express` : bulletOf(route) === 'S' ? 'Shuttle' : `${route} train`);
   function closeCard() { if (S.train) pickTrain(null); if (S.dock) pickDock(null); }

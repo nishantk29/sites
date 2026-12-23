@@ -1,15 +1,16 @@
 {
+  "description": "What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.",
   "host": {
     "canonical": "power.hatethespurs.com",
     "old": []
   },
   "credits": {
     "title": "Power",
-    "attribution": "Every figure links to its public source.",
+    "attribution": "Each figure links to its public source.",
     "inspiredBy": [],
     "reusedCode": [
       {
-        "name": "Geist (typeface, via the nk design system)",
+        "name": "Geist (typeface of the shared footer, via the nk design system)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/vercel/geist-font",
         "files": [
@@ -25,8 +26,45 @@
           "public/ds/fonts/instrument-serif-400.woff2",
           "public/ds/fonts/instrument-serif-OFL.txt"
         ]
+      },
+      {
+        "name": "Archivo (typeface for headings; cut down to one width and the weights 500 to 800)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Omnibus-Type/Archivo",
+        "files": [
+          "public/fonts/archivo-latin-wdth112-wght.woff2",
+          "public/fonts/archivo-OFL.txt"
+        ]
+      },
+      {
+        "name": "IBM Plex Sans (typeface for text, tables, labels and inputs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/IBM/plex",
+        "files": [
+          "public/fonts/ibm-plex-sans-latin-wght.woff2",
+          "public/fonts/ibm-plex-sans-OFL.txt"
+        ]
+      },
+      {
+        "name": "three.js (3D drawing library; built into the gas turbine page's script)",
+        "licence": "MIT",
+        "url": "https://github.com/mrdoob/three.js",
+        "files": [
+          "public/how/gas-simple-cycle/scene.js",
+          "public/how/gas-simple-cycle/three-LICENSE.txt"
+        ]
+      },
+      {
+        "name": "Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)",
+        "licence": "MIT",
+        "url": "https://github.com/wheresryan22/anatomy",
+        "files": [
+          "public/how/*/anim.css",
+          "public/how/*/anim.js",
+          "public/how/*/index.html"
+        ]
       }
     ],
-    "note": "Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted."
+    "note": "Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted."
   }
 }
