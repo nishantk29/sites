@@ -21,8 +21,12 @@ export function fields(events, id) {
   return out;
 }
 
-export function total(events, id, game = 'any') {
-  if (game !== 'any') return sheetTotal(game, fields(events, id));
+export function total(events, id, game = 'any', ids = [id]) {
+  if (game !== 'any') {
+    // Nothing counted yet shows 0, not the sum of an empty farm or zoo.
+    const mine = fields(events, id);
+    return Object.keys(mine).length ? sheetTotal(game, mine, ids.map((x) => fields(events, x)), ids.length) : 0;
+  }
   let sum = 0;
   for (const e of events) {
     if (e.round) sum += e.round[id] ?? 0;
@@ -35,7 +39,8 @@ export const undo = (events) => events.slice(0, -1);
 
 // Best first. tie(id) gives a list of tie-break numbers (higher is better). Players level on everything share a place.
 export function standings(players, events, { game = 'any', lowWins = false, tie = () => [] } = {}) {
-  const rows = players.map((p) => ({ ...p, total: total(events, p.id, game), tie: tie(p.id) }));
+  const ids = players.map((p) => p.id);
+  const rows = players.map((p) => ({ ...p, total: total(events, p.id, game, ids), tie: tie(p.id) }));
   const cmp = (a, b) => {
     const d = lowWins ? a.total - b.total : b.total - a.total;
     if (d) return d;

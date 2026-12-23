@@ -31,6 +31,10 @@ test('the latest value of a sheet field counts', () => {
   assert.equal(total(undo(events), 0, 'splendor'), 3);
 });
 
+test('a sheet nobody has filled in shows 0', () => {
+  assert.deepEqual(['ark-nova', 'agricola'].map((g) => total([], 0, g)), [0, 0]);
+});
+
 test('one to ten players, each with a different colour that its ink reads on', () => {
   let list = startingPlayers();
   for (let i = 0; i < 20; i++) list = addPlayer(list);

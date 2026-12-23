@@ -1,7 +1,7 @@
 // Worked examples of our own, one player or table per game, checked by hand against the rules in RULES.md.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SHEETS, sheet, sheetTotal, sheetTies, science, popularityTier, appealTarget } from '../public/js/games.js';
+import { SHEETS, sheet, sheetTotal, sheetTies, science, popularityTier, appealTarget, habitatBonus } from '../public/js/games.js';
 import { standings } from '../public/js/score.js';
 
 test('7 Wonders: science sets, wild symbols, coins in threes', () => {
@@ -56,6 +56,62 @@ test('Ticket to Ride: routes by length, tickets both ways, longest path', () => 
 
 test('Wingspan: everything adds, unused food breaks a tie', () => {
   assert.equal(sheetTotal('wingspan', { birds: 41, bonus: 7, goals: 11, eggs: 14, cached: 5, tucked: 9, food: 3 }), 87);
+});
+
+test('Agricola: looked-up farm categories, rooms, family and begging', () => {
+  // 4 fields 3, 1 pasture 1, 4 grain 2, 0 veg -1, 8 sheep 4, 3 boar 2, 0 cattle -1, 2 unused -2,
+  // 2 stables, 3 stone rooms 6, 4 family 12, 1 begging -3, cards 7
+  assert.equal(sheetTotal('agricola', { fields: 4, pastures: 1, grain: 4, sheep: 8, boar: 3, unused: 2, stables: 2, stone: 3, family: 4, begging: 1, cards: 7 }), 32);
+  assert.equal(sheetTotal('agricola', {}), -7);
+});
+
+test('Cascadia: habitat majorities by player count and ties', () => {
+  assert.deepEqual([6, 7].map((x) => habitatBonus(x, [x])), [0, 2]);
+  assert.deepEqual([habitatBonus(5, [5, 3]), habitatBonus(3, [5, 3]), habitatBonus(4, [4, 4])], [2, 0, 1]);
+  assert.deepEqual([9, 6, 4].map((x) => habitatBonus(x, [9, 6, 4])), [3, 1, 0]);
+  assert.deepEqual([9, 9, 4].map((x) => habitatBonus(x, [9, 9, 4])), [2, 2, 0]);
+  assert.deepEqual([9, 6, 6].map((x) => habitatBonus(x, [9, 6, 6])), [3, 0, 0]);
+  assert.equal(habitatBonus(5, [5, 5, 5, 2]), 1);
+  assert.equal(habitatBonus(0, [0, 0, 0]), 0);
+  const seats = [{ bear: 11, elk: 9, forest: 8, nature: 2 }, { forest: 5 }, { forest: 3 }];
+  assert.equal(sheetTotal('cascadia', seats[0], seats), 33); // 20 animal points, 8 forest tiles, 2 tokens, and 3 for the largest forest
+});
+
+test('Concordia: each god card scores again, Vesta counts money in tens', () => {
+  assert.equal(sheetTotal('concordia', { vesta: 1, wealth: 47, jupiter: 2, houses: 6, saturn: 3, provinces: 7, mercury: 1, goods: 5, mars: 2, colonists: 4, minerva: 12, bonus: 1 }), 4 + 12 + 21 + 10 + 16 + 12 + 7);
+});
+
+test('Dominion: card values and Gardens by deck size; fewer turns breaks a tie', () => {
+  assert.equal(sheetTotal('dominion', { estates: 3, duchies: 2, provinces: 4, curses: 2, gardens: 2, deck: 37 }), 37);
+  assert.deepEqual(sheetTies('dominion', { turns: 17 }), [-17]);
+});
+
+test('Dune: Imperium and Root: points on the track, with Dune ties in order', () => {
+  assert.equal(sheetTotal('dune-imperium', { vp: 11, spice: 4 }), 11);
+  assert.deepEqual(sheetTies('dune-imperium', { spice: 4, solari: 3, water: 1, troops: 5 }), [4, 3, 1, 5]);
+  assert.equal(sheetTotal('root', { vp: 30 }), 30);
+});
+
+test('Gloomhaven: the number shown is health; experience and money ride along', () => {
+  assert.equal(sheetTotal('gloomhaven', { health: 7, xp: 12, coins: 3 }), 7);
+});
+
+test('Great Western Trail: dollars in fives, late workers four more each', () => {
+  assert.equal(sheetTotal('great-western-trail', { dollars: 23, buildings: 14, objectives: -3, workers: 5, lateWorkers: 1, space: 1, market: 1 }), 29);
+});
+
+test('Lost Ruins of Arnak: idols, guardians and fear', () => {
+  assert.equal(sheetTotal('lost-ruins-of-arnak', { research: 24, temple: 11, idols: 4, slots: 6, guardians: 2, cards: 15, fearCards: 3, fearTiles: 1 }), 24 + 11 + 12 + 6 + 10 + 15 - 3 - 2);
+});
+
+test('Spirit Island: won and lost, with Dahan and blight shared between players', () => {
+  assert.equal(sheetTotal('spirit-island', { won: 1, difficulty: 3, left: 4, dahan: 9, blight: 5 }, undefined, 2), 15 + 10 + 8 + 4 - 2);
+  assert.equal(sheetTotal('spirit-island', { difficulty: 3, used: 7, dahan: 2, blight: 6 }, undefined, 3), 6 + 7 + 0 - 2);
+});
+
+test('The Castles of Burgundy: leftovers, workers in pairs, fewer empty spaces wins a tie', () => {
+  assert.equal(sheetTotal('castles-of-burgundy', { track: 150, goods: 3, silver: 2, workers: 5, yellow: 12 }), 169);
+  assert.deepEqual(sheetTies('castles-of-burgundy', { empty: 2 }), [-2]);
 });
 
 test('every sheet is well formed', () => {

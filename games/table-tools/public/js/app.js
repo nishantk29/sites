@@ -2,7 +2,7 @@
 // The sums are in score.js and games.js, the clock in timer.js, the fair choice in pick.js; this file draws.
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
-import { SHEETS, sheet, sheetTies } from './games.js';
+import { SHEETS, sheet, sheetTies, sheetTotal } from './games.js';
 import { points, fields, undo, standings } from './score.js';
 import { newClock, face, running, start, pause, pass, unpass, after, timeUsed, clockText } from './timer.js';
 import { randomBelow, shuffle } from './pick.js';
@@ -29,7 +29,7 @@ const h = (tag, attrs = {}, ...kids) => {
 const btn = (label, onclick, kind = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} tt-btn`, onclick, ...extra }, label);
 const paintSeat = (el, p) => { const [bg, ink] = colourOf(p); el.style.setProperty('--seat', bg); el.style.setProperty('--seat-ink', ink); return el; };
 const signed = (v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0');
-const player = (id) => state.players.find((p) => p.id === id);
+const player = (id) => (id === 'team' ? { id: 0, name: sheet(state.game)?.team ?? 'The table' } : state.players.find((p) => p.id === id));
 
 const TOOLS = [['score', 'Scores'], ['timer', 'Timer'], ['first', 'Who starts']];
 let screen = 'home';
@@ -66,7 +66,15 @@ function closeDialog() {
 
 // ---------- scores ----------
 const tieOf = (id) => sheetTies(state.game, fields(state.events, id));
-const table = () => standings(state.players, state.events, { game: state.game, lowWins: state.game === 'any' && state.lowWins, tie: tieOf });
+// A co-op sheet has one seat for the whole table; its sums still know how many are playing.
+const TEAM = 'team';
+const seatList = () => {
+  const s = sheet(state.game);
+  return s?.team ? [{ id: TEAM, name: s.team }] : state.players;
+};
+const table = () => sheet(state.game)?.team
+  ? [{ id: TEAM, total: state.events.length ? sheetTotal(state.game, fields(state.events, TEAM), undefined, state.players.length) : 0, place: 1 }]
+  : standings(state.players, state.events, { game: state.game, lowWins: state.game === 'any' && state.lowWins, tie: tieOf });
 function record(event) {
   state.events = [...state.events, event];
   persist();
@@ -141,9 +149,9 @@ function fieldSheet(id) {
     return h('div', { class: 'tt-field' }, h('span', { class: 'tt-field__label' }, f.label),
       h('span', { class: 'tt-step' }, btn('−', () => set(f, v - 1), 'secondary', { 'aria-label': `One less: ${f.label}` }), input, btn('+', () => set(f, v + 1), 'secondary', { 'aria-label': `One more: ${f.label}` })));
   };
-  const at = () => state.players.findIndex((p) => p.id === id);
+  const at = () => seatList().findIndex((p) => p.id === id);
   sheetDialog(() => `${nameOf(player(id))}: ${table().find((r) => r.id === id).total}`, () => {
-    const next = state.players[at() + 1];
+    const next = seatList()[at() + 1];
     return [
       ...s.fields.filter((f) => !f.tie).map(row),
       s.fields.some((f) => f.tie) && h('p', { class: 'tt-sub' }, 'Only to break a tie'),
@@ -162,12 +170,13 @@ function scoreScreen() {
   const select = h('select', { class: 'tt-input tt-select', 'aria-label': 'Which game', onchange: (e) => chooseGame(e.target.value) },
     h('option', { value: 'any' }, 'Any game'), SHEETS.map((x) => h('option', { value: x.key }, x.name)));
   select.value = state.game;
-  const seats = h('ul', { class: 'tt-seats' }, state.players.map((p) => {
+  const seats = h('ul', { class: 'tt-seats' }, seatList().map((p) => {
     const r = place.get(p.id);
-    const lead = scored && r.place === 1;
-    return h('li', {}, paintSeat(h('button', { type: 'button', class: 'tt-seat', 'data-player': p.id, onclick: () => (s ? fieldSheet(p.id) : quickAdd(p.id)), 'aria-label': `${nameOf(p)}, ${r.total} points${lead ? ', in the lead' : ''}. Change score` },
-      h('span', { class: 'tt-seat__name' }, nameOf(p), lead ? h('span', { class: 'tt-seat__lead' }, rows[1]?.place === 1 ? 'Level' : 'Leading') : null),
-      h('span', { class: 'tt-seat__total' }, String(r.total))), p));
+    const lead = scored && r.place === 1 && !s?.noRank;
+    const line = s?.line?.((k) => Number(fields(state.events, p.id)[k]) || 0);
+    return h('li', {}, paintSeat(h('button', { type: 'button', class: 'tt-seat', 'data-player': p.id, onclick: () => (s ? fieldSheet(p.id) : quickAdd(p.id)), 'aria-label': `${nameOf(p)}, ${r.total}${lead ? ', in the lead' : ''}. Change score` },
+      h('span', { class: 'tt-seat__name' }, nameOf(p), lead ? h('span', { class: 'tt-seat__lead' }, rows[1]?.place === 1 ? 'Level' : 'Leading') : null, line ? h('span', { class: 'tt-seat__lead' }, line) : null),
+      h('span', { class: 'tt-seat__total' }, String(r.total))), p.id === TEAM ? { id: 0 } : p));
   }));
   const fits = !s || (state.players.length >= s.players[0] && state.players.length <= s.players[1]);
   return [
