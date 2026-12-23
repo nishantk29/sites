@@ -64,6 +64,7 @@ html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
 .ar-overlay[hidden]{display:none}
 .ar-game[data-card] .ar-pad{visibility:hidden}
 .ar-panel{display:grid;gap:var(--f-s3);width:min(100%,22rem);padding:var(--f-s4);color:var(--f-ink);box-sizing:border-box;margin:auto}
+.ar-panel__row{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:var(--f-s2)}
 .ar-panel__title{margin:0;font-size:28px;line-height:1.1;font-weight:700}
 .ar-panel__score{margin:0;font-size:40px;line-height:1;font-weight:700}
 .ar-panel__best{margin:0;font-size:15px;font-weight:600}
@@ -99,8 +100,9 @@ html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
 @media (min-width:48rem) and (orientation:portrait){.ar-game{max-width:38rem}}
 /* a phone on its side: the rules sit beside the choices and Play, so Play never leaves the screen */
 @media (orientation:landscape) and (max-height:32rem){
-  .ar-panel{width:min(100%,38rem);grid-template-columns:1fr minmax(10rem,15rem);gap:var(--f-s1) var(--f-s4);padding:var(--f-s2) var(--f-s4);align-content:center}
-  .ar-panel>*{grid-column:2}
+  .ar-panel{gap:var(--f-s1);padding:var(--f-s2) var(--f-s4);align-content:center}
+  .ar-panel:has(>.ar-how){width:min(100%,38rem);grid-template-columns:1fr minmax(10rem,15rem);column-gap:var(--f-s4)}
+  .ar-panel:has(>.ar-how)>*{grid-column:2}
   .ar-panel>.ar-how{grid-column:1;grid-row:1 / span 8;align-self:center}
   .ar-panel__title{font-size:22px}
 }

@@ -228,9 +228,11 @@ function finish() {
       g.cleared ? h('p', { class: 'ar-panel__stars', 'aria-label': `${g.stars} of 3 stars` }, stars) : null,
       h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : was ? `Level best ${fmt(was)}` : 'Not cleared yet'),
       g.cleared && n < LEVELS ? h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-next', onclick: next }, `Next level ${n + 1}`) : null,
-      h('button', { type: 'button', class: `f-btn f-btn--${g.cleared ? 'secondary' : 'primary'}`, id: 'ar-again', onclick: begin }, g.cleared ? 'Replay' : 'Try again'),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+      // One main button; the others sit quietly in a row. "Back to the arcade" is the header logo and menu.
+      g.cleared ? null : h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-again', onclick: begin }, 'Try again'),
+      h('div', { class: 'ar-panel__row' },
+        g.cleared ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-again', onclick: begin }, 'Replay') : null,
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level')), updateWaiting ? updateBar() : null));
     return;
   }
   const record = db.submit(key, g.score);
