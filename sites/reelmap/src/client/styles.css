@@ -431,6 +431,12 @@ a {
   width: min(100%, 20rem);
   height: auto;
 }
+/* On a phone the picture stays small, so the first screen leaves room for the questions under it. */
+@media (max-width: 55.99rem) {
+  .hero-art {
+    width: min(60%, 8.5rem);
+  }
+}
 .hero-words {
   display: grid;
   gap: var(--s4);
@@ -500,6 +506,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: var(--s1);
+}
+.setup-services:not(:empty)::before {
+  content: 'Your services: ';
+  color: var(--ink-3);
 }
 .setup-service {
   display: inline-flex;
@@ -884,6 +894,17 @@ kbd {
 }
 .setup-services-q {
   padding-top: var(--s7);
+}
+@media (max-width: 55.99rem) {
+  .setup-services-q {
+    padding-top: var(--s4);
+  }
+  .setup .hero {
+    gap: var(--s3);
+  }
+  .setup .band {
+    padding-bottom: var(--s4);
+  }
 }
 /* The way on stays at the foot of the screen, so "Start searching" is on the first screen however long the lists are. */
 .setup-bar {
