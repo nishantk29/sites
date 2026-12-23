@@ -69,7 +69,7 @@
   --nk-ix-ring: 2px solid;
   --r-poster: 8px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --frame: 74rem;
+  --frame: 76rem;
 }
 /* ---------- tokens: dark (the device's setting, or the choice on the Settings page) ---------- */
 @media (prefers-color-scheme: dark) {
@@ -444,6 +444,7 @@ a {
 }
 @media (min-width: 56rem) {
   .hero {
+    justify-items: start;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--s7);
