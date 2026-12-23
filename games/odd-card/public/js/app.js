@@ -451,7 +451,7 @@ function goHome() {
   render();
 }
 function backTo() {
-  if (P.active() && P.inGame() && P.view().phase !== 'ended') { stack.push('room'); document.querySelector('.f-menu-btn')?.click(); return; }
+  if (P.active() && P.inGame() && P.view().phase !== 'ended') { stack.push('room'); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); return; }
   goHome();
 }
 // The setup's own layers (the presets page and its sheets) hold one history entry while they are open.

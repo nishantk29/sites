@@ -393,7 +393,7 @@ const MENU = {
 
 function backTo(depth, screen) {
   if (online.showing) {
-    if (online.inPlay) { stack.push('online'); document.querySelector('.f-menu-btn')?.click(); } else online.back();
+    if (online.inPlay) { stack.push('online'); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); } else online.back();
     return;
   }
   if (depth === 0) {
