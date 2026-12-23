@@ -70,7 +70,8 @@ export function openWatchSheet(t: WatchTarget): void {
         const target = link.url || region?.link || `https://www.themoviedb.org/${d.type}/${d.id}`;
         const steps = manualSteps(vpn.id, name, provider.name, needsVpn);
 
-        const checklist = h(
+        // One step is just the instruction: a lone tick box would read as a setting to change before the button.
+        const checklist = steps.length === 1 ? h('p', { class: 'watch-one', 'data-testid': 'manual-steps' }, steps[0]) : h(
           'ol',
           { class: 'ticks', 'data-testid': 'manual-steps' },
           steps.map((s, i) => h('li', null, h('label', { class: 'tick' }, h('input', { type: 'checkbox', class: 'tick-input', 'aria-label': `Step ${i + 1} done` }), h('span', { class: 'tick-box', 'aria-hidden': 'true' }, icon('check')), h('span', { class: 'tick-text' }, s)))),
