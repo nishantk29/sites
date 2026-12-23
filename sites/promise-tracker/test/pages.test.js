@@ -173,15 +173,15 @@ describe('dates and claims', () => {
     expect((await get(`/zohran-mamdani/${first.id}/`)).html).toContain(`Last checked <time datetime="${first.check.checkedAt}">`);
   });
 
-  it('a hand-set item says "Set by hand on" with its own date, never "Last checked"', async () => {
+  it('a hand-set item says "Set by AI on" with its own date, never "Last checked"', async () => {
     const { html } = await get(`/zohran-mamdani/${byHand.id}/`);
-    expect(html).toContain(`Set by hand on <time datetime="${byHand.rule.setOn}">${longDate(byHand.rule.setOn)}</time>`);
-    expect(html).toContain(`set this status by hand on <time datetime="${byHand.rule.setOn}">`);
+    expect(html).toContain(`Set by AI on <time datetime="${byHand.rule.setOn}">${longDate(byHand.rule.setOn)}</time>`);
+    expect(html).toContain(`An AI read that record and set this status on <time datetime="${byHand.rule.setOn}">`);
     expect(html).toContain('No program rechecks it.');
     expect(html).not.toContain('Last checked');
     const person = (await get('/zohran-mamdani/')).html;
     const row = person.split(`id="${byHand.id}"`)[1].split('</li>')[0];
-    expect(row).toContain(`Set by hand on <time datetime="${byHand.rule.setOn}">`);
+    expect(row).toContain(`Set by AI on <time datetime="${byHand.rule.setOn}">`);
     expect(row).not.toContain('Last checked');
   });
 
@@ -189,7 +189,11 @@ describe('dates and claims', () => {
     const later = { items: Object.fromEntries(Object.entries(checks.items).map(([k, v]) => [k, { ...v, checkedAt: '2027-01-04' }])) };
     const laterApp = createApp(politicians, { checks: later, today: () => '2027-01-05' });
     expect(await (await laterApp.fetch(new Request('https://receipts.example/'))).text()).toContain('last ran on January 4, 2027.');
-    expect(await (await laterApp.fetch(new Request(`https://receipts.example/zohran-mamdani/${byHand.id}/`))).text()).toContain(`Set by hand on <time datetime="${byHand.rule.setOn}">`);
+    expect(await (await laterApp.fetch(new Request(`https://receipts.example/zohran-mamdani/${byHand.id}/`))).text()).toContain(`Set by AI on <time datetime="${byHand.rule.setOn}">`);
+  });
+
+  it('never says a person set a status (owner answer 2026-12-23: an AI did)', async () => {
+    for (const path of PAGES) expect((await get(path)).html, path).not.toMatch(/by hand|a person (read|set)/i);
   });
 
   it('counts agree on one screen: the lede, the facts and the tally all come from the same list', async () => {

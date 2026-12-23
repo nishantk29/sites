@@ -27,7 +27,7 @@ const GLYPH = {
 };
 
 /** Unknown reads the same on every promise, so it is written once here and not in each rule. */
-export const UNKNOWN_RULE = 'We looked and found no public record that settles it either way.';
+export const UNKNOWN_RULE = 'An AI looked and found no public record that settles it either way.';
 
 /** Status as glyph and word (never colour alone). */
 export const statusMark = (status) =>
@@ -172,10 +172,10 @@ function textPage(inner) {
 
 const itemHref = (p, item) => `/${esc(p.id)}/${esc(item.id)}/`;
 
-/** The dated line under a row: the program's check date, or the day a person set the status. */
+/** The dated line under a row: the program's check date, or the day an AI set the status. */
 function checkedLine(p, item, fmt = formatShortDate) {
-  if (p.closed) return `Set by hand, ${time(item.dates.lastUpdated, fmt)}`;
-  if (item.basis === 'hand') return `Set by hand on ${time(item.rule.setOn, fmt)}`;
+  if (p.closed) return `Set by AI, ${time(item.dates.lastUpdated, fmt)}`;
+  if (item.basis === 'hand') return `Set by AI on ${time(item.rule.setOn, fmt)}`;
   return `Last checked ${time(item.check.checkedAt, fmt)}`;
 }
 
@@ -225,7 +225,7 @@ function personFacts(p) {
     ['Shown', esc(countPhrase(p.items))],
     s.score == null ? null : ['Score', `<span class="num">${s.score.toFixed(1)}</span> out of 10`],
     checked ? ['Checked by program', `${num(checked)}, last on ${time(p.lastChecked, formatShortDate)}`] : null,
-    hand ? ['Set by hand', `${num(hand)}, each dated`] : null,
+    hand ? ['Set by AI', `${num(hand)}, each dated`] : null,
     ['Held back', p.heldBack ? `${num(p.heldBack)} with no written rule yet` : 'None'],
   ]);
 }
@@ -304,7 +304,7 @@ function closedRecords(list) {
     return `<li class="rc-row"><a class="rc-row__link" href="/${esc(p.id)}/"><span class="rc-row__title">${esc(p.name)}</span><span class="rc-row__meta"><span>${esc(officeLine(p))}, ${esc(p.termStart.slice(0, 4))} to ${esc(p.termEnd.slice(0, 4))}</span>${score ? `<span class="rc-row__date">${score}</span>` : ''}</span></a></li>`;
   };
   return `<section class="rc-section" aria-labelledby="closed-h"><div class="wrap rc-split">
-  <div class="rc-split__side"><h2 class="rc-h2" id="closed-h">Closed records</h2><p class="rc-note">Terms that have ended. These statuses were set by hand from the linked sources when each term ended. Nothing rechecks them.</p></div>
+  <div class="rc-split__side"><h2 class="rc-h2" id="closed-h">Closed records</h2><p class="rc-note">Terms that have ended. These statuses were set by AI from the linked sources when each term ended. Nothing rechecks them.</p></div>
   <div class="rc-split__main"><ol class="rc-ledger">${list.map(row).join('')}</ol></div>
 </div></section>`;
 }
@@ -320,7 +320,7 @@ export function renderIndex(people) {
   const hand = lead ? lead.items.length - checked : 0;
   const how = lead ? [
     checked ? `A program rechecks ${num(checked)} of them against the public record${lead.lastChecked ? ` and last ran on ${formatDate(lead.lastChecked)}` : ''}.` : '',
-    hand ? `A person set the other ${num(hand)} by hand from the record its rule names, and each page gives the date.` : '',
+    hand ? `An AI set the status of the other ${num(hand)} from the record each rule names, and each page gives the date.` : '',
   ].filter(Boolean).join(' ') : '';
   const lede = lead
     ? `${countPhrase(lead.items)} by ${lead.name} ${lead.items.length === 1 ? 'is' : 'are'} listed here, each with a written rule. ${hand ? how : `Last checked ${formatDate(lead.lastChecked)}.`}`
@@ -355,7 +355,7 @@ export function personDescription(p) {
 
 export function renderPerson(p) {
   const notice = p.closed
-    ? `<p class="rc-notice"><b>This record is closed.</b> The term ended on ${esc(formatDate(p.termEnd))}. The statuses were set by hand from the linked sources at that point, and nothing rechecks them. <a href="/methodology/#closed">How closed records are scored</a></p>`
+    ? `<p class="rc-notice"><b>This record is closed.</b> The term ended on ${esc(formatDate(p.termEnd))}. The statuses were set by AI from the linked sources at that point, and nothing rechecks them. <a href="/methodology/#closed">How closed records are scored</a></p>`
     : p.heldBack ? `<p class="rc-notice"><b>${num(p.heldBack)} more are held back.</b> They are on file for ${esc(p.name)} but have no written rule yet, so they are not shown. <a href="/methodology/#held">Why</a></p>` : '';
   const group = (id, label, items) => (items.length
     ? `<section class="rc-group" data-g="${id}" aria-labelledby="${id}"><h2 class="rc-h2" id="${id}">${esc(label)} <span class="rc-count num">${items.length}</span></h2><ol class="rc-entries">${items.map((i) => fullRow(p, i)).join('\n')}</ol></section>` : '');
@@ -410,17 +410,17 @@ export function renderItemPage(p, item) {
   const dates = [
     item.dates.promised ? ['Promised', time(item.dates.promised)] : null,
     item.dates.taken ? ['Action taken', time(item.dates.taken)] : null,
-    !open ? ['Status set', time(item.dates.lastUpdated)] : hand ? ['Set by hand', time(item.rule.setOn)] : ['Last checked', time(item.check.checkedAt)],
+    !open ? ['Status set', time(item.dates.lastUpdated)] : hand ? ['Set by AI', time(item.rule.setOn)] : ['Last checked', time(item.check.checkedAt)],
   ];
   const checkedBy = open && !hand ? `<p class="rc-fine">A program rechecks this. ${esc(ruleText(item.criteria))} Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p>` : '';
   const rule = !open
-    ? `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by hand from the sources listed on this page when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`
+    ? `<div class="rc-rule"><h2 class="rc-h3">A closed record</h2><p>This status was set by AI from the sources listed on this page when the term ended on ${esc(formatDate(p.termEnd))}. Nothing rechecks it.</p></div>`
     : item.rule
       ? `<div class="rc-rule"><h2 class="rc-h3">The rule</h2>
       <dl class="rc-rulelist">${STATUS_ORDER.map((st) => `<div${st === item.status ? ' class="is-now"' : ''}><dt>${statusMark(st)}${st === item.status ? '<span class="rc-now">Where it stands</span>' : ''}</dt><dd>${esc(st === 'unknown' ? UNKNOWN_RULE : item.rule[st])}</dd></div>`).join('')}</dl>
       ${item.rule.needsState ? `<p class="rc-rule__state">${esc(item.rule.needsState)}</p>` : ''}
       <p class="rc-fine">The record that decides it: <a href="${esc(item.rule.source.url)}" rel="noopener">${esc(plainDash(item.rule.source.title))}</a></p>
-      ${hand ? `<p class="rc-fine">A person read that record and set this status by hand on ${time(item.rule.setOn)}. No program rechecks it.</p>` : checkedBy}</div>`
+      ${hand ? `<p class="rc-fine">An AI read that record and set this status on ${time(item.rule.setOn)}. No program rechecks it.</p>` : checkedBy}</div>`
       : `<div class="rc-rule"><h2 class="rc-h3">The rule</h2><p>${esc(ruleText(item.criteria))}</p><p class="rc-fine">Checked against <a href="${esc(item.check.url)}" rel="noopener">${esc(sourceLabel(item.check.url))}</a></p></div>`;
   const moves = (item.advancesTitles || []).length
     ? `<h2 class="rc-h3">The promise this moves forward</h2><ul class="rc-plain">${item.advancesTitles.map((t) => `<li>${t.shown ? `<a href="/${esc(p.id)}/${esc(t.id)}/">${esc(t.title)}</a>` : esc(t.title)}</li>`).join('')}</ul>${item.advancesTitles.some((t) => !t.shown) ? '<p class="rc-fine">A promise listed without a link has no written rule yet, so it has no status here.</p>' : ''}` : '';
@@ -471,7 +471,7 @@ export function renderMethodology(people) {
   <p class="nk-textpage__lede">An item is on this site only when a rule written in advance says what each status would take and names the public record that decides it. ${last ? `The program that rechecks records last ran on ${time(last)}.` : ''}</p>
 
   <h2 id="shown">What is shown</h2>
-  <p>Today ${num(shown)} ${shown === 1 ? 'item has' : 'items have'} a written rule. A program rechecks ${num(checked)} of them. A person set the other ${num(hand)} by hand.</p>
+  <p>Today ${num(shown)} ${shown === 1 ? 'item has' : 'items have'} a written rule. A program rechecks ${num(checked)} of them. An AI set the status of the other ${num(hand)}.</p>
   <p>The rule is printed on the item’s page. It says what counts as Done, Working on it, Stuck, Broken and Not started, and links the record that decides it: a City Council bill, an executive order, a Rent Guidelines Board order, a City rule, a budget document, a City dataset or a state bill.</p>
   <p>Some promises cannot be kept by the City alone, because they need a state law, state money or a vote of the MTA board. The rule says so on those items.</p>
 
@@ -479,9 +479,9 @@ export function renderMethodology(people) {
   <p>Where the deciding record is a page that either says a thing or does not, a small program reads it. An executive order is Done while the City’s page for it is live and names the order. The rent freeze is Done while the Rent Guidelines Board’s order shows 0% for one-year leases. The program uses no AI and no paid service.</p>
   <p>These items say “Last checked” with the date of the last run. If the program cannot reach a source, it saves nothing, so a failed run never moves a date forward. If a source is reached and no longer agrees with the published status, the item comes off the site until a person looks.</p>
 
-  <h2 id="hand">Set by hand</h2>
-  <p>Most rules need a person to read the record: whether a budget line went up, whether a bill is still in committee, whether a program opened. For these a person read the record the rule names, set the status, and wrote down the date. The page says “Set by hand on” with that date, and no program rechecks it.</p>
-  <p>A hand-set status can be out of date. The date tells you how old the reading is.</p>
+  <h2 id="hand">Set by AI</h2>
+  <p>Most rules need the record to be read: whether a budget line went up, whether a bill is still in committee, whether a program opened. For these an AI read the record the rule names, set the status, and wrote down the date. The page says “Set by AI on” with that date, and no program rechecks it.</p>
+  <p>A status set by AI can be wrong or out of date. The date tells you how old the reading is, and the linked sources let you check it.</p>
 
   <h2 id="statuses">Statuses</h2>
   <p>Each rule spells these out for its own promise. In general:</p>
@@ -491,7 +491,7 @@ export function renderMethodology(people) {
     ${def('stalled', 'A record names something blocking the promise, such as the State saying no. Finding no news is not enough.')}
     ${def('broken', 'The record shows the opposite was done, or the pledge was dropped.')}
     ${def('not_started', 'A record shows the work has not begun.')}
-    ${def('unknown', 'We looked and found no record that settles it either way.')}
+    ${def('unknown', 'An AI looked and found no record that settles it either way.')}
   </ul>
 
   <h2 id="score">The score</h2>
@@ -506,13 +506,13 @@ export function renderMethodology(people) {
   </ul>
   <p>Add the points, divide by the number of promises counted, and multiply by 10. Every promise counts the same, except that one marked Unknown is left out. No score is shown until at least ${MIN_RULED} promises have a rule.</p>
   ${scores.filter(([, sc]) => sc.score != null).map(([p, sc]) => `<p>For ${esc(p.name)} today: ${STATUS_ORDER.map((st) => `${num(sc.counts[st])} ${esc(statusLabel(st).toLowerCase())}`).join(', ')}. That is ${num(sc.counts.kept)} plus half of ${num(sc.counts.in_progress)}, over ${num(sc.counted)} promises, times 10, which gives <b class="num">${sc.score.toFixed(1)}</b>.</p>`).join('')}
-  <p>The score includes statuses set by hand, so it is only as current as those readings. A promise that is half done and one that has barely started both earn half a point.</p>
+  <p>The score includes statuses set by AI, so it is only as current as those readings. A promise that is half done and one that has barely started both earn half a point.</p>
 
   <h2 id="held">What is held back</h2>
   <p>${held ? `${num(held)} more items are on file without a rule, mostly announcements and smaller actions.` : 'Nothing is held back right now.'} They are not shown and do not count toward the score. An item returns when someone writes a rule for it.</p>
 ${closed.length ? `
   <h2 id="closed">Closed records</h2>
-  <p>${closed.map((p) => `<a href="/${esc(p.id)}/">${esc(p.name)}</a>`).join(' and ')} ${closed.length === 1 ? 'is a closed record' : 'are closed records'}. A closed record covers a term that has ended. Its statuses were set by hand when the term ended, and nothing rechecks them.</p>
+  <p>${closed.map((p) => `<a href="/${esc(p.id)}/">${esc(p.name)}</a>`).join(' and ')} ${closed.length === 1 ? 'is a closed record' : 'are closed records'}. A closed record covers a term that has ended. Its statuses were set by AI when the term ended, and nothing rechecks them.</p>
 ` : ''}
   <h2 id="sources">Sources</h2>
   <p>Rules point at official records: nyc.gov, the City Council’s legislation pages, the Rent Guidelines Board, NYC Rules, NYC Open Data, City budget documents and state bill records. Campaign platforms are cited from archived copies so the text cannot change later. Where the City has published nothing that settles it, a status can rest on a news report, and the item’s page lists that report.</p>
@@ -522,7 +522,7 @@ ${closed.length ? `
 
   <h2 id="about">Who runs this</h2>
   <p>This is an independent project. It is not affiliated with any government, campaign or party. <a href="/credits/">Photo and type credits</a></p>`);
-  return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, which items a program rechecks, which are set by hand, and how the score is worked out.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
+  return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, which items a program rechecks, which are set by AI, and how the score is worked out.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
 }
 
 // ---------- settings ----------

@@ -5,7 +5,7 @@ A public record of what New York City's mayor has done in office, checked agains
 The site shows an item only when it has a written rule. There are two kinds.
 
 1. **Checked by program.** The item has `criteria` in its data file, and `data/checks.json` has a check that read the official source and agreed with the status on file. These pages say "Last checked" with the date from `data/checks.json`.
-2. **Set by hand.** The item has a `rule` block: what counts as Done, Working on it, Stuck, Broken and Not started, the public record that decides it, and `setOn`, the day a person read that record and set the status. These pages say "Set by hand on" with that date. No program rechecks them.
+2. **Set by AI** (`hand` in the code). The item has a `rule` block: what counts as Done, Working on it, Stuck, Broken and Not started, the public record that decides it, and `setOn`, the day an AI read that record and set the status. These pages say "Set by AI on" with that date. No program rechecks them.
 
 Today that is 91 items by Mayor Zohran Mamdani: all 83 of his promises (59 platform pledges, 24 made in office) and 8 executive orders. 14 are checked by program and 77 are set by hand. His other 74 items, all smaller actions, have no written rule yet. They stay in `data/politicians/zohran-mamdani.json` and are not shown.
 

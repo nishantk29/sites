@@ -5,8 +5,8 @@
 //   Checked by program: the item has `criteria`, and the last run of scripts/check-records.mjs found the public
 //   record agreeing with the published status. That run's date is the item's "last checked" date. If the record
 //   stops agreeing, the item comes off the site until a person looks.
-//   Set by hand: the item has a `rule` (what each status means and the record that decides it) and no `criteria`.
-//   A person read that record and set the status on rule.setOn. The page says "Set by hand on <date>".
+//   Set by AI (basis "hand"): the item has a `rule` (what each status means and the record that decides it) and no `criteria`.
+//   An AI read that record and set the status on rule.setOn. The page says "Set by AI on <date>".
 // - A person is shown only when they have at least one shown item.
 // - Everything else stays in data/politicians/*.json for the review queue and comes back the day it gets a rule.
 //
@@ -23,7 +23,7 @@ export function checkFor(checks, personId, itemId) {
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
-/** 'checked' (a program rechecks it), 'hand' (a person set it from the rule's record) or null (not shown). */
+/** 'checked' (a program rechecks it), 'hand' (an AI set it from the rule's record) or null (not shown). */
 export function itemBasis(person, item, checks) {
   if (item.criteria) {
     const c = checkFor(checks, person.id, item.id);
