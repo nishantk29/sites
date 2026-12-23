@@ -4,20 +4,20 @@
   --f-accent:#FFBE98;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#FFEDE6;
+  --f-ink:#3D0C18;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#2A0A12;
+    --f-ink:#FFF3EF;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#2A0A12;
+  --f-ink:#FFF3EF;
   color-scheme:dark;
 }
 
@@ -27,17 +27,20 @@
 .spacer{flex:1}
 .big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
 
-/* Hearts: the table, the fan and the curtain. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
+/* Hearts' own deep wine for the top and the foot (table.css). */
+body.f-std{--f-band:#56101F}
+
+/* Hearts: the table, the fan and the curtain. Everything lies on the table: no panels. Controls are 52px, taps 44px or more.
    Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. */
-.ht-btn{min-height:52px;min-width:44px;border:var(--f-border) solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none}
-.ht-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.ht-btn:hover,.ht-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
-.ht-btn.f-btn:disabled,.ht-btn.f-btn--primary:disabled,.ht-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:var(--f-border) dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.ht-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s5);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
+.ht-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
+.ht-btn:hover,.ht-btn:active{border-color:var(--f-ink)}
+.ht-btn.f-btn:disabled,.ht-btn.f-btn--primary:disabled,.ht-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .ht-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .ht-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .ht-eyebrow,.ht-cap{margin:0;font-size:15px;line-height:1.3}
 .ht-field{display:grid;gap:var(--f-s2);font-size:15px}
-.ht-input{min-height:52px;height:52px;border:var(--f-border) solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.ht-input{min-height:52px;height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .ht-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3)}
 .ht-modes .ht-btn{padding:0 var(--f-s3)}
 .ht-names{display:grid;gap:var(--f-s3)}
@@ -48,14 +51,14 @@
 .ht-bar{display:flex}
 
 /* the table: the four cards of the trick in seat order, then a line about the hand */
-.ht-board{display:grid;gap:var(--f-s3);padding:var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ht-board{display:grid;gap:var(--f-s3);padding:var(--f-s4) 0}
 .ht-trick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2);justify-items:center}
 .ht-slot{display:grid;gap:var(--f-s2);justify-items:center;align-content:start;min-width:0;--ht-pw:56px}
 .ht-slot .ct-card{position:relative;width:var(--ht-pw);height:calc(var(--ht-pw) * 1.5)}
-.ht-slot__who{display:grid;gap:0;box-sizing:border-box;width:100%;padding:var(--f-s1);border:var(--f-border) solid var(--f-ink);border-radius:4px;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.ht-slot__who{display:grid;gap:0;box-sizing:border-box;width:100%;padding:var(--f-s1) 0;border-bottom:4px solid transparent;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .ht-slot__who strong{font-size:17px}
-.ht-slot__who--turn{background:var(--f-accent);color:var(--f-on-accent)}
-.ht-slot__empty{display:grid;place-items:center;width:var(--ht-pw);height:calc(var(--ht-pw) * 1.5);box-sizing:border-box;border:var(--f-border) dashed var(--f-ink);border-radius:4px;font-size:15px}
+.ht-slot__who--turn{border-bottom-color:var(--f-ink)}
+.ht-slot__empty{display:grid;place-items:center;width:var(--ht-pw);height:calc(var(--ht-pw) * 1.5);box-sizing:border-box;border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent);border-radius:var(--f-r-card);font-size:15px}
 .ht-board--done .ct-card{opacity:.7}
 .ht-facts{margin:0;font-size:15px;line-height:1.4}
 
@@ -66,10 +69,13 @@
 .ct-card .ct-card__suit{font-size:22px;line-height:1.1}
 .ht-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
 .ht-slot .ht-card .ht-pip,.ht-hand .ht-card:last-child .ht-pip{display:block}
-.ht-hand .ht-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
-.ht-hand .ht-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
-.ht-hand .ht-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 24%,var(--f-bg))}
-.ht-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+/* cards are cards: white face and dark ink on the table, in both shades */
+.ct-card.ht-card{--ct-face:#FFFFFF;--ct-ink:#1B1A17;--ct-red:#B3161F;color:#1B1A17;border:1px solid #D9BFC0;border-radius:6px}
+.ct-card.ht-card.ct-card--red{color:#B3161F}
+.ht-hand .ct-card.ht-card--rest{--ct-face:#E9DEDC;--ct-ink:#5A4F4E;color:#4A4140}
+.ht-hand .ct-card.ht-card--rest.ct-card--red{color:#8E2A30}
+.ht-hand .ct-card.ht-card--ok{--ct-face:#FFF1E9}
+.ct-card.ht-card.ct-card--selected{border:3px solid var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
 .ht-hand{position:relative;width:100%;margin-top:var(--f-s4);--ht-cw:72px}
 .ht-hand .ct-card{position:absolute}
 .ht-mine,.ht-centre{display:grid;gap:var(--f-s3);align-content:start}
@@ -78,15 +84,15 @@
 
 /* scores */
 .ht-scores{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.ht-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3);border:var(--f-border) solid var(--f-ink);border-radius:4px}
-.ht-score--win{background:var(--f-accent);color:var(--f-on-accent)}
+.ht-score{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "left total";gap:var(--f-s1) var(--f-s3);align-items:center;min-height:44px;padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.ht-score--win{padding:var(--f-s3);border-radius:var(--f-r-card);background:var(--f-accent);color:var(--f-on-accent)}
 .ht-score__name{grid-area:name;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .ht-score__left{grid-area:left;font-size:15px}
 .ht-score__total{grid-area:total;font-size:20px;font-weight:700;white-space:nowrap}
 
 /* the curtain: one panel in the middle of the screen */
 .ht-curtain{justify-content:center}
-.ht-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.ht-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .ht-curtain__panel .ht-btn{width:100%}
 .ht-result .ht-btn{margin-top:var(--f-s2)}
 
@@ -126,3 +132,8 @@
 .ht-room{max-width:var(--f-col)}
 .ht-room .rm-title{font-size:28px;font-weight:700}
 @media (min-width:48rem){.ht-room{max-width:64rem}}
+
+/* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of the front page. */
+.f-std .ht-btn.f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
+.f-std .ht-btn.f-btn:disabled{background:transparent}
+.ct-card.ht-card:hover,.ct-card.ht-card:active{box-shadow:none}

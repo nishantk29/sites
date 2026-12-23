@@ -25,6 +25,26 @@ function solid(shape, depth, c, bevel = 0.1) {
   return mesh(geo, c);
 }
 
+// A pillow shape from a flat outline: smooth all over, where an extruded bevel creases and knots at a heart's two points.
+function puffy(shape, depth, c) {
+  const outline = shape.getSpacedPoints(240).slice(0, -1);
+  const n = outline.length, rings = 48, pos = [], index = [];
+  for (let r = 0; r <= rings; r++) {
+    const t = (r / rings - 0.5) * Math.PI;
+    const s = Math.cos(t) ** 0.55, z = (depth / 2) * Math.sin(t);
+    for (const p of outline) pos.push(p.x * s, p.y * s, z);
+  }
+  for (let r = 0; r < rings; r++) for (let i = 0; i < n; i++) {
+    const a = r * n + i, b = r * n + ((i + 1) % n);
+    index.push(a, b, b + n, a, b + n, a + n);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(index);
+  geo.computeVertexNormals();
+  return mesh(geo, c);
+}
+
 const pawn = (c) => turned([[0, 0], [0.55, 0], [0.6, 0.08], [0.54, 0.2], [0.36, 0.55], [0.22, 0.95], [0.2, 1.15], [0.36, 1.22], [0.34, 1.3], [0.2, 1.34], [0.33, 1.48], [0.37, 1.66], [0.31, 1.86], [0.17, 1.97], [0, 2]], c);
 
 function heartShape(s = 1) {
@@ -122,7 +142,7 @@ export const OBJECTS = {
   bluff(c) { return { g: group(at(die(c, [5, 1, 3]), -0.7, 0, 0.2, 0, 0.35), at(die(WHITE, [3, 6, 2], INK), 0.85, 0.02, -0.35, 0, -0.45)), view: [0.3, 0.75, 1.4] }; },
   lastletter(c) { return { g: group(at(block('A', WHITE, INK, 1.2), -0.75, 0, 0.1, 0, 0.3), at(block('Z', c, WHITE, 1.2), 0.65, 0, 0, 0, -0.2), at(block('E', INK, WHITE, 1.2), -0.05, 1.21, 0, 0, 0.12)), view: [0.3, 0.35, 1.7] }; },
   'gin-rummy'(c) { return { g: group(fan([card('5', 'h'), card('6', 'h'), card('7', 'h')], 0.3), at(card('K', 'd', { ground: c, ink: WHITE }), 1.75, -0.1, -0.5, 0, -0.2, -0.45)), view: [0.1, 0.25, 1.7] }; },
-  hearts(c) { return { g: group(at(card('Q', 's'), -0.95, 0.05, -0.55, 0, 0.15, 0.22), at(solid(heartShape(), 0.3, c, 0.26), 0.35, -0.25, 0.45, 0, -0.25, -0.1)), view: [0.2, 0.25, 1.7] }; },
+  hearts(c) { return { g: group(at(card('Q', 's'), -0.95, 0.05, -0.55, 0, 0.15, 0.22), at(puffy(heartShape(), 0.82, c), 0.35, -0.25, 0.45, 0, -0.25, -0.1)), view: [0.2, 0.25, 1.7] }; },
   spades(c) { return { g: group(at(card('K', 'h'), 0.95, 0.05, -0.55, 0, -0.15, -0.22), at(solid(spadeShape(), 0.3, c, 0.22), -0.35, -0.15, 0.45, 0, 0.25, 0.1)), view: [-0.15, 0.25, 1.7] }; },
   cribbage(c) {
     const g = group(box(3.8, 0.4, 1.6, c, 0.18));
@@ -155,6 +175,12 @@ export const OBJECTS = {
     for (let i = 0; i < 3; i++) g.add(at(coin(STEEL), 0.95 + Math.cos(i * 2) * 0.05, i * 0.23, 0.45));
     g.add(at(coin(GOLD), 0.35, 0.55, 1.15, HALF - 0.25, 0, 0));
     return { g, view: [0.3, 0.7, 1.45] };
+  },
+  // Hearts' own front picture (games/hearts/tools/art.mjs): a fanned hand with the Queen of Spades, and one big heart.
+  heartsTable(c) {
+    const hand = fan([card('10', 'h'), card('J', 'h'), card('Q', 's'), card('K', 'h'), card('A', 'h')], 0.24);
+    const g = group(at(hand, 0, 0.3, -0.4), at(puffy(heartShape(), 0.9, c), 1.25, -0.95, 0.9, 0, -0.3, -0.12), at(puffy(heartShape(0.42), 0.4, c), -1.7, -1.35, 0.75, 0, 0.3, 0.2));
+    return { g, view: [0.05, 0.3, 1.7] };
   },
   // The front page's lead picture: the pieces of a game night, together.
   hero() {
