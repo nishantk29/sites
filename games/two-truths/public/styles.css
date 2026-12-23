@@ -89,9 +89,17 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .bottom .f-btn{width:100%}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .bottom{position:static;margin:0;padding:0;border-top:0;background:none}
+  /* the play bar keeps its own height; the two panes share the rest of the screen from the top */
+  .f-wrap--play{grid-template-rows:auto minmax(0,1fr)}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .prompt-card{min-height:8rem}
+  .timer{padding:0}
+}
+
+/* a short phone: the prompt card gives up height so Start the timer stays on screen */
+@media (max-height:44rem) and (orientation:portrait){
+  .prompt-card{min-height:12rem}
 }
 
 /* setup */
@@ -109,16 +117,20 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .choice:has(input:checked){background:var(--paper-2)}
 .choice:has(input:checked) .mark{background:var(--f-accent)}
 .choice:has(input:checked) .mark::after{content:"";width:.5rem;height:.5rem;border-radius:var(--f-r-round);background:var(--f-on-accent)}
+/* setup: the short choices sit side by side */
+.choices--row{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
+.choices--row .choice{gap:var(--f-s2);padding:var(--f-s2) var(--f-s3)}
 /* a picked name takes the primary look (accent fill), like the hub's pressed filter: no fourth button style */
 .chip:has(input:checked){background:var(--f-accent);color:var(--f-on-accent)}
 .chip:has(input:checked) .mark{background:var(--f-accent);border-color:var(--f-on-accent)}
 .chip:has(input:checked) .mark::after{content:"";width:.4rem;height:.75rem;border:solid var(--f-on-accent);border-width:0 .2rem .2rem 0;transform:rotate(45deg) translate(-.05rem,-.1rem)}
 .chip:has(input:disabled){opacity:.5;cursor:not-allowed}
-.chips{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s2)}
+.chips .chip{min-height:var(--f-btn-h)}
 
 /* play */
 .round-count{margin:0;font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700}
-.timer{display:grid;gap:var(--f-s3)}
+.timer{display:grid;gap:var(--f-s4);text-align:center;padding:var(--f-s6) 0}
 .clock{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .track{background:color-mix(in srgb,var(--f-ink) 12%,transparent);height:var(--f-s5);border:0;border-radius:var(--f-r-inset);overflow:hidden}
 .fill{height:100%;background:var(--f-ink);transform-origin:left center}
@@ -128,12 +140,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .prompt-card.deal{animation:deal var(--f-dur-med) var(--f-ease) both}
 @keyframes deal{from{opacity:0;transform:translateY(var(--f-s5))}to{opacity:1;transform:none}}
 .card-kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}
-.card-text{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
-
-/* counting */
-.stepper{display:flex;align-items:center;gap:var(--f-s4)}
-.stepper .f-btn{width:var(--f-btn-h);min-width:var(--f-btn-h);padding:0;font-size:var(--f-fs-lg)}
-.count{min-width:1.2em;text-align:center;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.card-text{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
 
 /* results and standings: plain ruled lists, not cards */
 .list{list-style:none;margin:0;padding:0;display:grid}
