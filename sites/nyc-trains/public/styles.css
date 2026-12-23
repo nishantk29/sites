@@ -504,7 +504,7 @@ body:has(#tab-map[aria-selected="true"]) main { padding-top: var(--s2); }
 
 /* Buttons are solid colour, not outlines. */
 main .nk-btn { border-color: transparent; }
-main .nk-btn--secondary:not(.expand), main .nk-btn--danger:not(#clear-all) { background: var(--fill); }
+main .nk-btn--secondary:not(.expand), main .nk-btn--danger:not(#clear-all):not(.remove) { background: var(--fill); }
 
 /* A station is a colour, a name and its times. No box around it. */
 .card { border: 0; border-radius: 0; padding: 0; background: transparent; }
@@ -608,3 +608,4 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 .browse-views button { flex: 0 0 auto; justify-content: flex-start; }
 #sort-near { background: transparent; justify-content: flex-start; padding-inline: 0; }
 main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: transparent; }
+
