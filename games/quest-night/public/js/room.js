@@ -1,13 +1,13 @@
 // Quest Night room: the game reducer and the per-viewer projections. Table things (chat, tools, host
 // controls, play modes) come from table.js. Secrecy lives in viewForPlayer / viewForScreen.
-import { ROLES, SIDES, QUEST_SIZES, MIN_PLAYERS, MAX_PLAYERS, MAX_REJECTS, failsNeeded, roleList, shuffle,
+import { ROLES, SIDES, QUEST_SIZES, MIN_PLAYERS, MAX_PLAYERS, MAX_REJECTS, DAYS, failsNeeded, roleList, shuffle,
   knowledgeFor, proposalPasses, questWinner, cleanSettings, DEFAULT_SETTINGS, LANTERN_AFTER, HOUSE_DEFAULTS, sideOf } from './rules.js';
 import { newTable, reduceTable, tableView, onPhaseChange, modeProblem, log, byId, seated, seatIds } from './table.js';
 
 // Open rooms keep the rules they started with: a room without rulesVersion is version 1 (never backfilled). A new
 // room, a fresh start, Restart and Play again all move to the latest. Rule-affecting fixes are gated on
 // (room.rulesVersion || 1) >= 2.
-export const LATEST_RULES_VERSION = 2;
+export const LATEST_RULES_VERSION = 3;
 export const rulesVersion = (room) => room.rulesVersion || 1;
 
 export function newRoom(code, hostKey) {
@@ -45,7 +45,7 @@ function startGame(room, rng, now, restart = false) {
   const leader = room.house.firstLeader === 'host' && hostSeat >= 0 ? hostSeat : Math.floor(rng() * n);
   room.game = {
     roles, n, sizes: QUEST_SIZES[n], roleSet: [...new Set(list.roles)].sort(),
-    results: [], questFails: [], quest: 0, rejects: 0, leader,
+    results: [], questFails: [], quest: 0, rejects: 0, lost: 0, leader,
     team: [], votes: {}, cards: {}, ready: {}, history: [], lastVote: null, lastQuest: null,
     winner: null, reason: null, target: null, lantern: null,
     order: shuffle(ids, rng), // the game's own random order for every "who you see" list (never sent to a client)
@@ -63,6 +63,8 @@ function startGame(room, rng, now, restart = false) {
   return ok();
 }
 
+const useDays = (room) => rulesVersion(room) >= 3;
+
 function resolveVote(room, now) {
   const g = room.game;
   const approve = seat(room).filter((id) => g.votes[id]);
@@ -72,8 +74,8 @@ function resolveVote(room, now) {
   g.history.push(rec); g.lastVote = rec; g.votes = {};
   log(room, 'game', `Party ${passed ? 'approved' : 'rejected'}, ${approve.length} to ${reject.length}${room.house.anonVotes ? '' : ` (approve: ${nms(room, approve) || 'nobody'})`}.`, null, now);
   if (passed) { g.cards = {}; room.phase = 'quest'; return; }
-  g.rejects += 1;
-  if (g.rejects >= MAX_REJECTS) { finish(room, 'evil', 'rejects', now); return; }
+  g.rejects += 1; g.lost = (g.lost || 0) + 1;
+  if (useDays(room) ? g.lost >= DAYS : g.rejects >= MAX_REJECTS) { finish(room, 'evil', 'rejects', now); return; }
   g.team = []; nextLeader(room); room.phase = 'propose';
 }
 
@@ -314,7 +316,7 @@ function publicGame(room) {
   const hist = (h) => h && ({ ...h, yes: h.approve.length, no: h.reject.length, approve: anon ? [] : h.approve, reject: anon ? [] : h.reject });
   return {
     n: g.n, sizes: g.sizes, needs: g.sizes.map((_, i) => failsNeeded(g.n, i)),
-    results: g.results, questFails: g.questFails, quest: g.quest, rejects: g.rejects, maxRejects: MAX_REJECTS,
+    results: g.results, questFails: g.questFails, quest: g.quest, days: useDays(room), rejects: useDays(room) ? g.lost : g.rejects, maxRejects: useDays(room) ? DAYS : MAX_REJECTS,
     leader: leaderId(room), team: g.team,
     voted: room.phase === 'vote' ? seat(room).filter((id) => id in g.votes) : [],
     played: room.phase === 'quest' ? g.team.filter((id) => id in g.cards) : [],
@@ -362,7 +364,7 @@ export function gameOverEvent(room, playerId = null) {
   const g = room.game;
   if (!g || room.phase !== 'over') return null;
   const nm = (id) => room.players.find((p) => p.id === id)?.name || 'The Watcher';
-  const text = { rejects: 'Five parties in a row were rejected', quests: g.winner === 'good' ? 'Three quests succeeded' : 'Three quests were sabotaged',
+  const text = { rejects: useDays(room) ? 'The Company ran out of days' : 'Five parties in a row were rejected', quests: g.winner === 'good' ? 'Three quests succeeded' : 'Three quests were sabotaged',
     assassin: `The Hunter named ${nm(g.target)}, the Watcher`, survived: `The Hunter named ${nm(g.target)}, who was not the Watcher`, unstruck: 'The Hunter made no strike' }[g.reason] || '';
   const me = playerId && g.roles ? byId(room, playerId) : null;
   const mine = me && !me.watch && g.roles[me.id] ? sideOf(g.roles[me.id]) : null;

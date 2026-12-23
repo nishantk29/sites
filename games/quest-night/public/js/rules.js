@@ -20,6 +20,10 @@ export const QUEST_SIZES = {
 export const QUESTS_TO_WIN = 3;
 export const MAX_REJECTS = 5; // the fifth turned-down proposal in a row hands the game to Evil
 
+// From rulesVersion 3 the Company has this many days for the whole game: every rejected party costs one and
+// they never come back. It replaces the five-in-a-row rule, which older rooms keep.
+export const DAYS = 8;
+
 // Sabotage cards needed to break a quest. Quest 4 needs two at tables of 7 or more.
 export const failsNeeded = (players, questIndex) => (players >= 7 && questIndex === 3 ? 2 : 1);
 

@@ -1,5 +1,5 @@
 // Quest Night FAQ: short answers that match the rules exactly as this app runs them.
-import { ROLES, OPTIONAL, HOUSE_DEFAULTS, EVIL_COUNT, MIN_PLAYERS, MAX_PLAYERS, MAX_REJECTS, QUESTS_TO_WIN, failsNeeded, proposalPasses } from './rules.js';
+import { ROLES, OPTIONAL, HOUSE_DEFAULTS, EVIL_COUNT, MIN_PLAYERS, MAX_PLAYERS, DAYS, QUESTS_TO_WIN, failsNeeded, proposalPasses } from './rules.js';
 
 // Numbers in the answers come from rules.js, so they can't drift from the game (test/faq-numbers.test.js).
 const SIZES = Object.keys(EVIL_COUNT).map(Number);
@@ -40,7 +40,7 @@ export const FAQ_GAME = { roles: Object.keys(ROLES), settings: OPTIONAL, house: 
 export const FAQ = [
   ['Votes and quests', [
     ['What happens on a tied vote?', `<p>A tie is a rejection. A party goes only on a <b>strict majority</b> of everyone at the table (${MAJORITY_TEXT}).</p>`],
-    [`What happens after ${WORD[MAX_REJECTS]} rejected parties?`, `<p>${WORD[MAX_REJECTS][0].toUpperCase() + WORD[MAX_REJECTS].slice(1)} rejected parties <b>in a row on the same quest</b> and the Turncoats win at once. The count resets after every quest that goes out, whatever its result. On the fifth party, the screen and the Host script both warn you.</p>`],
+    ['What happens when a party is rejected?', `<p>The Company loses a day and the crown moves on. There are <b>${DAYS} days</b> for the whole game and they never come back. Lose the last one and the Turncoats win at once. On the last day, the screen and the Host script both warn you.</p>`],
     ['Can the leader put themselves on the party?', '<p>Yes. The leader picks any players, including themselves.</p>'],
     ['When does quest 4 need two sabotage cards?', `<p>At ${TWO_FAIL_FROM} or more players. Everywhere else one sabotage card fails the quest. The board shows a small “2” on that quest.</p>`],
     ['Can a Loyal player play Sabotage?', '<p>No. With roles in the app, Companions can only play Success. Their Sabotage button looks like everyone else’s, and pressing it quietly plays Success, so nobody watching can tell. With real cards the app can’t know your side. It’s on your honour, as with the boxed game.</p>'],

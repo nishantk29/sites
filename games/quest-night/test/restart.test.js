@@ -18,7 +18,7 @@ function table(n = 7, settings = { merlin: true, percival: true, morgana: true }
 const act = (room, id, msg, rng) => reduce(room, { playerId: id }, msg, rng);
 
 test('newRoom is on the latest rules; a room without rulesVersion is version 1 and is not backfilled', () => {
-  assert.equal(LATEST_RULES_VERSION, 2);
+  assert.equal(LATEST_RULES_VERSION, 3);
   const room = newRoom('ABCDEF', 'hk');
   assert.equal(room.rulesVersion, LATEST_RULES_VERSION);
   const old = JSON.parse(JSON.stringify(room)); delete old.rulesVersion; delete old.gameNo;

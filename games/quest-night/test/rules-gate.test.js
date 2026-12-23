@@ -38,6 +38,9 @@ describe('house rule: the fifth rejection in a row is an Evil win', () => {
   cites('room.test.js', 'five rejects hand Evil the game');
   cites('audit-v2.test.js', 'five-rejections:');
 });
+describe('house rule: from rulesVersion 3 the Company has eight days; each rejected party costs one and the last is an Evil win', () => {
+  cites('room.test.js', 'eight days: every rejected party costs one');
+});
 describe('house rule: the Hunter strikes after three successes, only when a Hunter exists', () => {
   cites('room.test.js', 'assassin: naming the Watcher wins for Evil', 'without the Watcher, three successes end the game');
   cites('audit-v2.test.js', 'no-assassin:', 'assassin-skip:');

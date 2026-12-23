@@ -69,6 +69,7 @@ test('leader must pick exactly the quest size', () => {
 
 test('rejected proposal passes leadership on; five rejects hand Evil the game', () => {
   const { room, ids } = table(5);
+  room.rulesVersion = 2; // the older rule, which rooms made under it keep
   for (let k = 1; k <= 5; k++) {
     const before = leader(room);
     proposeAndVote(room, ids, ids.slice(0, 2), () => false);
@@ -77,6 +78,22 @@ test('rejected proposal passes leadership on; five rejects hand Evil the game', 
   assert.equal(room.phase, 'over');
   assert.equal(room.game.winner, 'evil');
   assert.equal(room.game.reason, 'rejects');
+});
+
+test('eight days: every rejected party costs one, a quest does not give them back, the eighth is Evil’s', () => {
+  const { room, ids } = table(5);
+  const view = () => viewForPlayer(room, ids[0]).game;
+  assert.deepEqual([view().days, view().rejects, view().maxRejects], [true, 0, 8]);
+  for (let k = 0; k < 6; k++) proposeAndVote(room, ids, ids.slice(0, 2), () => false);
+  assert.equal(room.phase, 'propose', 'six in a row no longer ends it');
+  proposeAndVote(room, ids, ids.slice(0, 2), () => true);
+  for (const id of room.game.team) must(act(room, id, { type: 'play', card: 'success' }));
+  assert.equal(view().rejects, 6, 'days never come back');
+  proposeAndVote(room, ids, ids.slice(0, view().sizes[1]), () => false);
+  assert.equal(room.phase, 'propose');
+  proposeAndVote(room, ids, ids.slice(0, view().sizes[1]), () => false);
+  assert.equal(room.phase, 'over');
+  assert.deepEqual([room.game.winner, room.game.reason], ['evil', 'rejects']);
 });
 
 test('a tie rejects; votes are hidden until everyone votes', () => {
@@ -198,7 +215,7 @@ test('secrecy: quest cards never leave the room', () => {
 
 test('play again keeps the table and returns to the lobby', () => {
   const { room, ids, host } = table(5);
-  for (let k = 0; k < 5; k++) proposeAndVote(room, ids, ids.slice(0, 2), () => false);
+  for (let k = 0; k < 8; k++) proposeAndVote(room, ids, ids.slice(0, 2), () => false);
   must(reduce(room, host, { type: 'again' }));
   assert.equal(room.phase, 'lobby');
   assert.equal(room.players.length, 5);
