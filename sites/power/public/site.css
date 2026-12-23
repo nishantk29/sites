@@ -1,226 +1,385 @@
-/* Power, in the sites hub's look: the accent only on the hero card, and one outlined card per site.
-   Phones get one column; from 740px the hero spans the top and the sites sit in a two-by-two grid that uses the width.
-   The shared warm paper, page frame and spacing rhythm (--page-top, --section-gap, --card-gap, --card-pad) come from the
-   design system, as on every site; light and dark follow the system scheme. Surfaces have a 2px ink border, 4px corners and no shadow at rest. */
-.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
-.page>main{display:grid;gap:var(--section-gap)}
+/* Power. Its own look (owner direction, 2026-12-21 and 2026-12-22): pictures first. Each kind of plant is shown by a
+   picture of its 3D model (public/plates/, drawn by tools/web/plates.mjs) sitting straight on a white ground, with
+   space and faint rules instead of boxes. Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and
+   inputs, tabular numerals. Light and dark follow the system; the manual choice is on /settings/.
+   Sizes stay on the shared type scale and spacing on the shared tokens. */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:500 800;font-display:swap;src:url("/fonts/archivo-latin-wdth112-wght.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
 
-/* hero: the page's one accent surface and its one standout moment */
-.hero{display:grid;gap:var(--s4);padding:var(--s6) var(--s4);margin:0;background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);overflow-wrap:break-word}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);font-weight:var(--w-medium);max-width:56ch;text-wrap:pretty}
-/* the heading for the list of sites is only for screen readers; it still sits on the type scale */
-#sites-title{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
-
-/* the sites: one card each, stacked, the whole card is the link (its name is an h3 for heading navigation) */
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--card-gap)}
-/* The text takes the card's full width; the arrow sits on the address line, so a phone never squeezes the description. */
-.card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "desc desc" "host arrow";grid-template-rows:auto auto 1fr;align-items:start;column-gap:var(--s4);
-  margin:0 var(--s1) var(--s1) 0;padding:var(--card-pad);background:var(--surface);color:var(--ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none;
-  --nk-ix-rest:5px 5px 0;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-/* the shared interaction states (docs/design-standard.md): hover lifts, press sinks */
-@media (hover:hover){.card:hover{text-decoration:none;transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
-.card:active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest) var(--ink);transition-duration:var(--nk-ix-press-ms)}
-.card__name{grid-area:name;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy);text-wrap:balance}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
-.card__host{grid-area:host;align-self:end;padding-top:var(--s4);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
-.card__arrow{grid-area:arrow;width:var(--s6);height:var(--s6);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
-  align-self:end}
-
-
-@media (min-width:740px){
-  /* the title keeps its one-line width; the lede sits beside it when both fit and drops under it when they don't */
-  .hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s7);padding:var(--s7) var(--s6)}
-  .hero__title{flex:0 1 auto}
-  .hero__lede{flex:0 1 22rem}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards>li{display:grid}
-  .cards>li:last-child:nth-child(odd){grid-column:1 / -1} /* an odd last site spans the row instead of leaving a hole */
+:root{
+  --font:"IBM Plex Sans",system-ui,sans-serif;
+  --font-display:"Archivo",system-ui,sans-serif;
+  --bg:#fff;--bg-alt:#f2f4f7;--surface:#fff;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--hairline:#0f141b;--rule:#e4e8ee;--fill:#e8ecf2;
+  --glass:#fff;--glass-line:#e4e8ee;--nk-ground:#fff;--nk-ground-ink:#0f141b;
+  --accent:#23406e;--accent-ink:#fff;--link:#0f141b;
+  --line:1px;--measure:40rem;
+  --tr-display:-0.02em;--tr-title1:-0.015em;--tr-title2:-0.01em;--tr-title3:0;--tr-lead:0;--tr-body:0;
+  /* the four parts of a breakeven price, the same colours on every chart */
+  --c-capital:#27457a;--c-fixed:#23867d;--c-variable:#b98420;--c-fuel:#c2513a;
 }
-@media (min-width:1100px){
-  .hero{padding:var(--s8) var(--s7)}
-}
-@media (prefers-reduced-motion:reduce){
-  .card{transition:none}
-  .card:active{transform:none}
-}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
+  --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
+  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}}
+:root[data-theme="dark"]{
+  --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
+  --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
+  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}
 
+/* the shared top bar, in this site's hand: a thin rule under it and the name in the serif */
+.nk-top{border-bottom-width:1px;border-bottom-color:var(--rule)}
+/* The shared top bar keeps the family wordmark, so the logo reads the same on every site. */
+.nk-top__name{font-family:"Geist",system-ui,sans-serif;font-weight:700}
+/* One gap above the footer (the body's), not the page's, the footer's and the body's stacked up. */
+.nk-textpage{padding-bottom:0}
+/* The sign-off in the site's own face here (the games keep the serif). */
 
-.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--s4)}
+.page>main{display:grid;gap:var(--section-gap);min-width:0}
+.page>main>*{min-width:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em}
+.num,table,input,select,.bars,.answer{font-variant-numeric:tabular-nums lining-nums}
 
-/* this site's one accent: teal, the same in light and dark */
-:root,:root[data-theme="light"],:root[data-theme="dark"]{--accent:#0f766e;--accent-ink:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#0f766e;--accent-ink:#fff}}
-.dash__head{display:grid;gap:var(--s3)}
+/* Section links: one plain row under the top bar, the same on every page. */
+.pw-sections ul,.nk-textpage .pw-sections ul{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.pw-sections li,.nk-textpage .pw-sections li{font-size:var(--fs-sub);line-height:var(--lh-body);margin:0}
+.pw-sections a,.nk-textpage .pw-sections li a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-3);text-decoration:none;border-bottom:2px solid transparent}
+.pw-sections a:hover{color:var(--ink)}
+.pw-sections a[aria-current],.nk-textpage .pw-sections li a[aria-current]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.pw-sections a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pw-end{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-size:var(--fs-sub);color:var(--ink-3)}
+.pw-end a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
-/* cost to build */
+/* headline block */
 .dash{display:grid;gap:var(--section-gap)}
-.dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy);text-wrap:balance}
-.dash__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);max-width:var(--measure)}
-.block{display:grid;gap:var(--s4)}
-.block h2{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy)}
-.sub-h{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy);margin-top:var(--s4)}
-.note,.method p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
-.method{gap:var(--s3)}
-.method a,.src,.det a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.dash__head{display:grid;gap:var(--s3);max-width:46rem}
+.dash__title{font-size:var(--fs-title2);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
+.dash__lede{font-family:var(--font);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);text-wrap:pretty}
+.dash__meta{font-size:var(--fs-sub);color:var(--ink-3)}
+@media (min-width:740px){.dash__title{font-size:var(--fs-title1)}}
+.block{display:grid;gap:var(--s4);min-width:0}
+.block>*{min-width:0}
+.block h2{font-size:var(--fs-title3);line-height:var(--lh-title2)}
+@media (min-width:740px){.block h2{font-size:var(--fs-title2)}}
+.sub-h{font-size:var(--fs-title3);line-height:var(--lh-title3);margin-top:var(--s4)}
+.note,.method p,.method li{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure);text-wrap:pretty}
+.prose{display:grid;gap:var(--s4);max-width:var(--measure)}
+.prose p,.prose li{font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+.prose ul,.method ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
+.prose a,.note a,.method a,.src,.det a,.fig a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ink-3)}
 a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
-/* Blocks of the same kind keep one gap: the sections of the page are --section-gap apart; what sits inside a section (a note and its
-   table, a heading and its table) is --card-gap apart; and every fold, market or not, is --card-gap from the next. */
-#summary,#cone,#reality{display:grid;gap:var(--card-gap)}
-.folds{display:grid;gap:var(--card-gap)}
-#markets{display:contents}
+.method a{display:inline-flex;align-items:center;min-height:var(--tap)}
 
-.inputs{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--surface);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.inputs .nk-field input,.inputs .nk-field select{height:52px;min-height:52px;border:var(--line) solid var(--ink);border-radius:4px;color:var(--ink);font-family:inherit;width:100%;box-sizing:border-box}
-.inputs .nk-field input:disabled{opacity:.5}
-.inputs__note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
-.result{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));padding:var(--card-pad);background:var(--accent);color:var(--accent-ink);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-shadow:none}
-.stat__v{font-size:var(--fs-title1);line-height:var(--lh-title1);font-weight:var(--w-heavy)}
-.stat__l{font-size:var(--fs-body);font-weight:var(--w-heavy)}
-.stat__u{display:block;font-size:var(--fs-sub);font-weight:var(--w-regular)}
-.result__note{grid-column:1/-1;font-size:var(--fs-sub)}
-.result .nf{color:inherit}
-
-.dt{width:100%;border-collapse:collapse;font-size:var(--fs-body);line-height:var(--lh-body);background:var(--surface);border:var(--line) solid var(--ink);box-shadow:none}
-.dt th,.dt td{padding:var(--s3);text-align:left;vertical-align:top;border-bottom:var(--line) solid var(--ink)}
-.dt thead th{font-size:var(--fs-sub);font-weight:var(--w-heavy);background:var(--bg-alt)}
-.dt tbody th{font-weight:var(--w-heavy)}
-.dt .be{font-weight:var(--w-heavy)}
-.dt .det-row td{padding-top:0}
-.dt tr:has(+ .det-row) th,.dt tr:has(+ .det-row) td{border-bottom:0}
-.sub{display:block;font-size:var(--fs-sub);color:var(--ink-2)}
-.nf{color:var(--ink-2);font-style:italic}
-.est{font-size:var(--fs-sub);font-weight:var(--w-heavy);border-bottom:2px dashed currentColor;cursor:help}
-.det{font-size:var(--fs-sub);color:var(--ink-2)}
-.det summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-.det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2)}
-
-@media (max-width:760px){
-  .dt:not(.dt--sum),.dt:not(.dt--sum) tbody,.dt:not(.dt--sum) tr,.dt:not(.dt--sum) th,.dt:not(.dt--sum) td{display:block}
-  .dt:not(.dt--sum) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .dt:not(.dt--sum){border:0;background:none}
-  .dt:not(.dt--sum) tr{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);margin-bottom:var(--s4);padding:var(--s2) var(--s4)}
-  .dt:not(.dt--sum) tr.det-row{margin-top:calc(var(--s4) * -1 - var(--line));border-top:0;border-radius:0 0 var(--r-control) var(--r-control);padding-top:0}
-  .dt:not(.dt--sum) tr:has(+ .det-row){margin-bottom:0;border-bottom:0;border-radius:var(--r-control) var(--r-control) 0 0}
-  .dt:not(.dt--sum) th,.dt:not(.dt--sum) td{border:0;padding:var(--s2) 0}
-  .dt:not(.dt--sum) td[data-label]::before,.dt:not(.dt--sum) th[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
+/* The home page's two ways on are blocks of colour with their pictures, side by side once there is room. */
+.story{display:grid;gap:var(--section-gap)}
+.dash>.more{padding:var(--s7) 0 0}
+.onward{display:grid;gap:0;list-style:none;margin:0;padding:0}
+@media (min-width:600px){.onward{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.onward li{display:grid;min-width:0;background:var(--tint)}
+.onward a{display:grid;gap:var(--s1);align-content:start;padding:var(--s5) var(--margin) var(--s7);color:var(--ink);text-decoration:none}
+/* Side by side, the two sit in the same column as the header and footer, and only their colour runs on to the edges. */
+@media (min-width:600px){
+  .onward{padding-inline:var(--side)}
+  .onward li{box-shadow:0 0 0 100vmax var(--tint)}
+  .onward li:first-child{clip-path:inset(0 0 0 -100vmax)}
+  .onward li:last-child{clip-path:inset(0 -100vmax 0 0)}
+  .onward li:first-child a{padding-inline:var(--s3) var(--s6)}
+  .onward li:last-child a{padding-inline:var(--s6) var(--s3)}
 }
-@media (min-width:1100px){
-  .inputs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.onward a:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.onward picture{order:-1;display:block}
+.onward img{display:block;width:100%;height:clamp(13rem,34vw,22rem);object-fit:contain}
+.onward a:hover .onward__t{text-decoration:underline;text-underline-offset:3px}
+.onward__t{text-decoration:underline;text-underline-offset:3px}
+.onward__t{font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:700}
+.onward__d{font-size:var(--fs-sub);color:var(--ink-2)}
+
+/* Figures. A figure has a title, one line on how to read it, the chart, and a source line. */
+.fig{display:grid;gap:var(--s4);margin:0;padding-top:var(--s4);border-top:1px solid var(--rule);min-width:0}
+.fig__title{font-size:var(--fs-title3);line-height:var(--lh-title3)}
+.fig__read{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
+.fig__src{font-size:var(--fs-sub);color:var(--ink-3)}
+.fig__step{font-family:var(--font);font-size:var(--fs-body);color:var(--ink);max-width:var(--measure);min-height:calc(2 * var(--lh-body) * 1em)}
+
+.key{flex:none;width:var(--s3);height:var(--s3);border-radius:2px;background:var(--ink-3)}
+.key--capital,.seg--capital{background:var(--c-capital)}
+.key--fixed,.seg--fixed{background:var(--c-fixed)}
+.key--variable,.seg--variable{background:var(--c-variable)}
+.key--fuel,.seg--fuel{background:var(--c-fuel)}
+
+.bars{list-style:none;margin:0;padding:0;display:grid}
+.bar__track{display:flex;height:var(--s2)}
+.seg+.seg{box-sizing:border-box;border-left:1px solid var(--bg)}
+.seg{flex:0 0 auto;width:0;height:100%}
+.seg:first-child{border-radius:2px 0 0 2px}
+@media (prefers-reduced-motion:no-preference){.seg{transition:width var(--dur-reveal) var(--ease)}}
+/* The home page: a screen of colour for each plant, its picture filling it. On a wide screen the picture changes sides. */
+.run{display:grid;min-width:0}
+.dash>.run{padding-inline:0}
+.run>.fig__src{padding:var(--s5) var(--side) 0}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:var(--s3) 0 0;font-size:var(--fs-sub)}
+.legend span{display:inline-flex;align-items:center;gap:var(--s2)}
+.plants{gap:0}
+.plant{display:grid;gap:var(--s4);align-content:center;align-items:center;min-width:0;background:var(--tint);padding:var(--s7) var(--side)}
+.plant__pic{margin-inline:calc(-1 * var(--margin))}
+.plant__pic img{display:block;width:100%;height:auto;max-height:36rem;object-fit:contain}
+.plant__words{display:grid;gap:var(--s3);min-width:0}
+.plant__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
+.plant__what,.plant__also{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);text-wrap:pretty}
+.plant__also{font-size:var(--fs-sub)}
+.prices{display:grid;gap:var(--s3);margin:0}
+.quote{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:baseline;column-gap:var(--s3);row-gap:var(--s1)}
+.quote dt{font-size:var(--fs-sub);color:var(--ink-2);font-weight:600}
+.quote dd{margin:0}
+.quote .num{font-family:var(--font-display);font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:var(--tr-display)}
+.quote__unit{font-size:var(--fs-sub);color:var(--ink-2)}
+.quote .est{margin-left:var(--s2);color:var(--ink-2)}
+.quote__bar{grid-column:1/-1}
+.plant .bar__track{height:var(--s3)}
+.plant__go{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin:0}
+.plant__go a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:900px){
+  .plant{grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:var(--s7);min-height:36rem}
+  .plant__pic{margin:0}
+  .plant:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  .plant:nth-child(even) .plant__pic{order:2}
+  .plant__name{font-size:var(--fs-display);line-height:var(--lh-display)}
 }
 
-/* Folds: every long section starts closed, so the page opens as inputs, the answer, and a short list of headings. */
-.fold{border:var(--line) solid var(--ink);border-radius:var(--r-control);background:var(--surface);box-shadow:none}
-.fold>summary{list-style:none;cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s4)}
+@media (min-width:900px){
+  .dash.home>.dash__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-content:end}
+  .home .dash__head>*{grid-column:2;max-width:none}
+  .home .dash__head>.dash__title{grid-column:1;grid-row:1/span 3;align-self:center}
+  .home .plant:first-child{min-height:0;padding-block:var(--s5)}
+  .home .plant:first-child .plant__pic img{max-height:max(14rem,calc(100svh - 27rem))}
+}
+
+/* The calculator: pick a plant by its picture, see it with its price, then change the numbers underneath. */
+.calc{display:grid;gap:var(--s6);min-width:0}
+.dash>.calc{background:var(--tint);padding-top:var(--s6);padding-bottom:var(--s7)}
+.calc .pick,.calc .answer__label,.calc .answer__v small,.calc .parts dt,.calc .also dt,.calc .answer__note,.calc .inputs label,.calc .inputs__note{color:var(--ink-2)}
+.calc .also{border-top:0}
+.calc .inputs select option{background:var(--surface)}
+.picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3) var(--s2);margin:0;padding:0;border:0;min-width:0}
+.pick{position:relative;display:grid;gap:var(--s1);justify-items:center;align-content:end;cursor:pointer;text-align:center;font-size:var(--fs-sub);line-height:var(--lh-title3);color:var(--ink-3)}
+.pick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick img{display:block;width:100%;height:var(--s8);object-fit:contain;opacity:.6;pointer-events:none}
+@media (min-width:740px){.picker{grid-template-columns:repeat(7,minmax(0,1fr))}.pick img{height:var(--s9)}}
+.pick span{padding-bottom:var(--s1);border-bottom:3px solid transparent;pointer-events:none}
+.pick:hover img{opacity:1}
+.pick input:checked~picture img{opacity:1}
+.pick input:checked~span{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.pick input:focus-visible~span{outline:3px solid var(--ink);outline-offset:2px}
+.shown{display:grid;gap:var(--s5);align-items:center;min-width:0}
+.shown__pic{min-width:0}
+.shown__pic img{display:block;width:100%;height:clamp(12rem,42vw,26rem);object-fit:contain}
+@media (min-width:900px){.shown{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--s7)}}
+.inputs{display:grid;gap:var(--s4) var(--s5);grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+@media (min-width:900px){.inputs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.inputs .nk-field{min-width:0;display:grid;gap:var(--s1);align-content:end}
+.inputs .nk-field label{font-size:var(--fs-sub);color:var(--ink-3);font-weight:400}
+.inputs .nk-field input,.inputs .nk-field select{height:var(--control-h);min-height:var(--control-h);border:0;border-bottom:2px solid var(--ink-3);border-radius:0;background:transparent;color:var(--ink);font-family:inherit;font-size:var(--fs-title3);font-weight:600;width:100%;min-width:0;box-sizing:border-box;padding:0}
+.inputs .nk-field input:focus-visible,.inputs .nk-field select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.inputs .nk-field select option{background:var(--surface)}
+/* heat rate means nothing for a plant that burns no fuel */
+.inputs .nk-field:has(input:disabled){display:none}
+.inputs__note{grid-column:1/-1;display:grid;gap:var(--s3);justify-items:start;font-size:var(--fs-sub);color:var(--ink-3)}
+.answer{display:grid;gap:var(--s4);min-width:0}
+.answer__main{display:grid;gap:var(--s1)}
+.answer__label{font-size:var(--fs-sub);color:var(--ink-3)}
+.answer__v{font-family:var(--font);font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:var(--tr-display)}
+.answer__v small{font-size:var(--fs-lead);font-weight:400;color:var(--ink-3);letter-spacing:0}
+.answer .bar__track{height:var(--s5)}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s4);margin:0}
+@media (min-width:600px){.parts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.parts div{display:grid;gap:0}
+.parts dt{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sub);color:var(--ink-3)}
+.parts dd{margin:0;font-size:var(--fs-body);font-weight:700}
+.also{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);margin:0;padding-top:var(--s3);border-top:1px solid var(--rule)}
+.also div{display:grid}
+.also dt{font-size:var(--fs-sub);color:var(--ink-3)}
+.also dd{margin:0;font-size:var(--fs-body);font-weight:700}
+.answer__note{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
+
+/* Tables: thin dividers, the unit once in the heading, numbers right-aligned in tabular figures. */
+.tw{overflow-x:auto;min-width:0}
+.dt{width:100%;border-collapse:collapse;font-size:var(--fs-sub);line-height:var(--lh-body);border-top:1px solid var(--rule)}
+.dt caption{caption-side:top;text-align:left;font-size:var(--fs-sub);color:var(--ink-3);padding-bottom:var(--s2)}
+.dt th,.dt td{padding:var(--s2) var(--s3) var(--s2) 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.dt th:last-child,.dt td:last-child{padding-right:0}
+.dt thead th{font-weight:400;color:var(--ink-3);vertical-align:bottom;border-bottom-color:var(--rule)}
+.dt tbody th{font-weight:600}
+.dt .n{text-align:right;white-space:nowrap}
+.dt .be{font-weight:700}
+.dt td .v{white-space:nowrap}
+.sub{display:block;font-size:var(--fs-sub);color:var(--ink-3);font-weight:400}
+.nf{color:var(--ink-3)}
+.est{font-size:var(--fs-sub);font-weight:400;color:var(--ink-3);white-space:nowrap}
+.foot{font-size:var(--fs-sub);color:var(--ink-3);max-width:var(--measure)}
+
+/* The notes under a plant row: one quiet line that opens to the dates and bases. */
+.det-row td{padding-top:0}
+.det>summary{display:inline-flex;align-items:center;min-height:var(--tap);font-size:var(--fs-sub);color:var(--ink-3);cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.det>summary::-webkit-details-marker{display:none}
+.det>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.det ul{margin:0;padding-left:var(--s5);display:grid;gap:var(--s2);font-size:var(--fs-sub);color:var(--ink-2);text-align:left;max-width:var(--measure)}
+.dt tr:has(+.det-row)>*{border-bottom:0}
+/* Eight markets are wider than a phone: the table scrolls sideways and the plant names stay put. */
+.dt--sum th:first-child{position:sticky;left:0;background:var(--bg);min-width:9rem}
+.dt--sum caption{position:sticky;left:0;max-width:calc(100vw - 2 * var(--margin))}
+
+/* Market switcher: one tab per market over one sources table. */
+.tabs{display:flex;flex-wrap:wrap;gap:0 var(--s5);border-bottom:1px solid var(--rule)}
+.tabs button{min-height:var(--control-h);padding:0;background:none;border:0;border-radius:0;font-size:var(--fs-sub);color:var(--ink-3);cursor:pointer}
+.tabs button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink);font-weight:600}
+/* Below 900px a wide table becomes one block per plant: the label on the left, the figure on the right. */
+@media (max-width:899px){
+  .dt--wide,.dt--wide tbody,.dt--wide tr,.dt--wide th,.dt--wide td{display:block}
+  .dt--wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dt--wide{border-top:0}
+  .dt--wide tr{padding:var(--s3) 0;border-top:1px solid var(--rule)}
+  .dt--wide th,.dt--wide td{border:0;padding:var(--s1) 0}
+  .dt--wide tbody th{font-size:var(--fs-body)}
+  .dt--wide td{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);text-align:right}
+  .dt--wide .det-row{padding:0;border-top:0}
+  .dt--wide .det-row td{display:block;text-align:left}
+  .dt--wide .det-row td::before{content:none}
+  .dt--wide td::before{content:attr(data-label);grid-row:1 / span 3;text-align:left;color:var(--ink-3)}
+  .dt--wide td>*{grid-column:2}
+  .dt--wide .n{white-space:normal}
+}
+
+/* Folds: plain rows with a rule above, not boxes. The title is body-sized so it never outweighs the data. */
+.folds{display:grid;gap:0;padding-bottom:var(--s2);border-bottom:1px solid var(--rule)}
+.fold{border-top:1px solid var(--rule)}
+.fold>summary{list-style:none;cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
 .fold>summary::-webkit-details-marker{display:none}
-.fold>summary::after{content:"";flex:none;width:.6rem;height:.6rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.home .folds{border:0;padding-block:var(--s6) 0}
+.home .fold{border:0}
+.fold>summary::after{content:"";flex:none;margin-right:var(--s1);width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .fold[open]>summary::after{transform:rotate(225deg)}
-.fold>summary h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
-.fold[open]>summary{border-bottom:var(--line) solid var(--ink)}
-.fold>:not(summary){margin:var(--s4)}
+.fold>summary h2,.fold>summary h3{margin:0;font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-title3);font-weight:600}
+.fold>:not(summary){margin:0 0 var(--s4)}
+.fold>div{display:grid;gap:var(--s4)}
 .fold>summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.fold>summary::after{transition:transform .15s ease}}
 
-.dt--sum th,.dt--sum td{padding:var(--s2) var(--s3)}
-.dt--sum td,.dt--sum thead th:not(:first-child){text-align:right}
+/* Sources: one row per source, with how it is kept up to date and when it was last checked. */
+.srcs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.srcs li{display:grid;gap:var(--s1);padding:var(--s3) 0;border-bottom:1px solid var(--rule);font-size:var(--fs-sub)}
+.srcs__name{font-size:var(--fs-body);font-weight:600}
+.srcs__meta{color:var(--ink-3)}
+@media (min-width:900px){.srcs li{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s6)}}
 
-/* Phones: the summary becomes one card per plant, with the markets in two columns; from 760px it stays a table. */
-@media (max-width:760px){
-  .dt--sum{border:0;background:none}
-  .dt--sum thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .dt--sum tbody{display:grid;gap:var(--s4)}
-  .dt--sum tr{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s4);border:var(--line) solid var(--ink);background:var(--surface);border-radius:var(--r-control);padding:var(--s3) var(--s4)}
-  .dt--sum tbody th{grid-column:1/-1;border:0;padding:0;text-align:left}
-  .dt--sum td{border:0;padding:0;text-align:left}
-  .dt--sum td::before{content:attr(data-label);display:block;font-size:var(--fs-sub);color:var(--ink-2);font-weight:var(--w-regular)}
+/* Settings and other text pages */
+.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.nk-textpage h1,.nk-textpage h2{font-family:var(--font-display);font-weight:700}
+.nk-textpage p{font-family:var(--font)}
+.radio-list{display:block;margin:0;padding:0;border:0;max-width:var(--measure)}
+.radio-list legend{float:left;width:100%;box-sizing:border-box;border-bottom:1px solid var(--rule);padding:0 0 var(--s3);font-family:var(--font-display);font-size:var(--fs-title3);font-weight:700}
+.radio-list label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 var(--s3);align-items:center;min-height:var(--control-h);padding:var(--s2) 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.radio-list input[type="radio"]{width:var(--s5);height:var(--s5);margin:0;accent-color:var(--ink)}
+.radio-list .sub{grid-column:2}
+
+/* Plant types: a block of colour for each, filled by its picture. Two across once there is room. */
+.dash>.block:has(.cards){padding-inline:0}
+.block:has(.cards) h2{padding-inline:var(--side)}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:0}
+@media (min-width:740px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards>li:last-child:nth-child(odd){grid-column:1/-1}}
+.cards>li{display:grid;min-width:0}
+.card{color:var(--ink);text-decoration:none}
+.card--how{display:grid;gap:var(--s2);align-content:start;background:var(--tint);padding:var(--s5) var(--margin) var(--s7)}
+@media (min-width:740px){
+  .cards{padding-inline:var(--side)}
+  .cards .card--how{box-shadow:0 0 0 100vmax var(--tint)}
+  .cards>li:nth-child(odd) .card--how{clip-path:inset(0 0 0 -100vmax);padding-inline:0 var(--s6)}
+  .cards>li:nth-child(even) .card--how{padding-inline:var(--s6) 0;clip-path:inset(0 -100vmax 0 0)}
+  .cards>li:last-child:nth-child(odd) .card--how{clip-path:inset(0 -100vmax);padding-inline:0}
 }
-.method a{display:inline-flex;align-items:center;min-height:var(--tap)}
-
-/* Section links: the same row at the top of every page (the shared top bar holds no site links, docs/design-standard.md). */
-.pw-sections ul,.nk-textpage .pw-sections ul{display:flex;flex-wrap:wrap;gap:var(--s2);list-style:none;margin:0;padding:0}
-.pw-sections li,.nk-textpage .pw-sections li{font-size:var(--fs-sub);line-height:var(--lh-body)}
-.pw-sections a,.nk-textpage .pw-sections a:not(.nk-btn){color:var(--ink);border-color:var(--ink);text-decoration:none;min-height:var(--control-h)}
-.pw-sections a[aria-current="page"],.nk-textpage .pw-sections a[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pw-sections a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-
-/* How it works: one card per technology, each with a small looping diagram. The still frame is the default; the loops run only
-   when the device allows motion. Flat fills, 3px ink strokes, no gradients. */
-.cards--how{grid-template-columns:minmax(0,1fr)}
-@media (min-width:740px){.cards--how{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.cards--how{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cards--how>li{display:grid}
-.cards--how>li:last-child:nth-child(odd){grid-column:auto}
-.card--how{grid-template-areas:"thumb thumb" "name name" "desc desc" "host arrow";grid-template-rows:auto auto auto 1fr}
-.how-th{grid-area:thumb;display:block;width:100%;height:auto;aspect-ratio:5/3;margin-bottom:var(--s4);background:var(--bg-alt);
-  border:var(--line) solid var(--ink);border-radius:var(--r-control);box-sizing:border-box;
-  --how-hot:#f08c00;--how-sun:#f2b705;--how-water:#3b82c4}
-/* The miniatures are drawn with the anatomy kit: solids filled in the surface colour and shaded by facing with flat ink tints. */
-.how-th path,.how-th circle,.how-th rect{vector-effect:non-scaling-stroke}
-.how-th .iso-fill,.how-th .iso-top{fill:var(--surface);stroke:none}
-.how-th .iso-shade{stroke:none}
-.how-th .iso-shade[data-shade="0"]{fill:color-mix(in srgb,var(--ink) 26%,var(--surface))}
-.how-th .iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--ink) 18%,var(--surface))}
-.how-th .iso-shade[data-shade="2"]{fill:color-mix(in srgb,var(--ink) 11%,var(--surface))}
-.how-th .iso-shade[data-shade="3"]{fill:color-mix(in srgb,var(--ink) 5%,var(--surface))}
-.how-th .iso-solid[data-lit]>.iso-fill,.how-th .iso-solid[data-lit]>.iso-top{fill:var(--accent)}
-.how-th .iso-solid[data-lit]>.iso-shade{fill:color-mix(in srgb,#000 22%,var(--accent))}
-.how-th .water-solid>.iso-fill,.how-th .water-solid>.iso-top{fill:var(--how-water)}
-.how-th .water-solid>.iso-shade{fill:color-mix(in srgb,#000 20%,var(--how-water))}
-.how-th .iso-line{fill:none;stroke:var(--ink);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}
-.how-th .iso-line[data-tone="lo"],.how-th .iso-crease{stroke-width:1px;opacity:.55}
-.how-th .iso-dots circle{fill:var(--ink)}
-.how-th .fan-disc,.how-th .rotor-box{fill:var(--surface);stroke:var(--ink);stroke-width:1.5px}
-.how-th .rotor-box{fill:none;stroke:none}
-.how-th .fan-blade{stroke:var(--ink);stroke-width:1.5px;stroke-linecap:round}
-.how-th .fan-hub{fill:var(--accent);stroke:var(--ink);stroke-width:1.5px}
-.how-th .blade{fill:var(--surface);stroke:var(--ink);stroke-width:1.5px;stroke-linejoin:round}
-.how-th .window,.how-th .gauge{fill:var(--bg-alt);stroke:var(--ink);stroke-width:1px}
-.how-th .flame{fill:var(--how-hot)}
-.how-th .level{fill:var(--how-sun)}
-.how-th .panel{fill:var(--accent);stroke:var(--ink);stroke-width:1.5px;stroke-linejoin:round}
-.how-th .panel-grid{fill:none;stroke:var(--accent-ink);stroke-width:1px;opacity:.7}
-.how-th .sun{fill:var(--how-sun);stroke:var(--ink);stroke-width:1.5px}
-.how-th .ray{fill:none;stroke:var(--ink);stroke-width:1.5px;stroke-linecap:round}
-.how-th .tower-in{fill:color-mix(in srgb,var(--ink) 30%,var(--surface));stroke:var(--ink);stroke-width:1.5px}
-.how-th .core{fill:var(--how-hot);stroke:var(--ink);stroke-width:1px}
-.how-th .iso-line.flow-e{stroke:var(--how-sun);stroke-width:2.5px;stroke-dasharray:3 4}
-.how-th .iso-line.flow-s{stroke:var(--ink);stroke-width:1.5px;stroke-dasharray:3 4;opacity:.7}
-.how-th .iso-line.flow-w{stroke:var(--ink);stroke-width:1.5px;stroke-dasharray:8 6;opacity:.6}
-.how-th .iso-line.flow-water{stroke:color-mix(in srgb,#fff 55%,var(--how-water));stroke-width:1.5px;stroke-dasharray:4 3}
-.how-th .puff{fill:var(--surface);stroke:var(--ink);stroke-width:1px;opacity:0}
-.how-th .puff:not(.d1):not(.d2){opacity:.8}
-.how-th .spin,.how-th .pulse,.how-th .flicker,.how-th .level,.how-th .puff{transform-box:fill-box;transform-origin:center}
-.how-th .level{transform-origin:left center}
+.card__pic{display:block;width:100%;height:clamp(13rem,34vw,24rem);object-fit:contain}
+.card__name{font-size:var(--fs-title2);line-height:var(--lh-title2)}
+.card__desc{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);text-wrap:pretty}
+.card--how:hover .card__name{text-decoration:underline;text-underline-offset:3px}
+.card--how:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
 .how-sources{gap:var(--s3)}
 .how-src{margin:0;padding-left:var(--s5);display:grid;gap:var(--s1)}
-.how-sources .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
-/* No endless loops (AGENTS.md): each miniature plays for about ten seconds when its card comes into view (js/how.js adds .is-on)
-   and plays again the next time it scrolls in. Every loop ends on its resting frame. */
-@media (prefers-reduced-motion:no-preference){
-  .how-th.is-on .spin{animation:how-spin 2.4s linear 4}
-  .how-th.is-on .spin.slow{animation-duration:3.6s;animation-iteration-count:3}
-  .how-th.is-on .spin.wind{animation-duration:5s;animation-iteration-count:2}
-  .how-th.is-on .spin.slower{animation-duration:10s;animation-iteration-count:1}
-  .how-th.is-on .iso-line.flow-e,.how-th.is-on .iso-line.flow-s{animation:how-flow .8s linear 12}
-  .how-th.is-on .iso-line.flow-w{animation:how-flow 1.4s linear 7}
-  .how-th.is-on .iso-line.flow-water{animation:how-flow 1.1s linear 9}
-  .how-th.is-on .puff{animation:how-rise 3s ease-out 3}
-  .how-th.is-on .d1{animation-delay:-1s}
-  .how-th.is-on .d2{animation-delay:-2s}
-  .how-th.is-on .level.d1{animation-delay:-1.7s}
-  .how-th.is-on .level.d2{animation-delay:-3.4s}
-  .how-th.is-on .flicker{animation:how-flicker .5s ease-in-out 20 alternate}
-  .how-th.is-on .pulse{animation:how-pulse 2s ease-in-out 4 alternate}
-  .how-th.is-on .level{animation:how-level 5s ease-in-out 2 alternate}
-}
-@keyframes how-spin{to{transform:rotate(360deg)}}
-@keyframes how-flow{to{stroke-dashoffset:-14}}
-@keyframes how-rise{0%{opacity:.9;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-20px) scale(1.5)}}
-@keyframes how-flicker{from{opacity:.75}to{opacity:1}}
-@keyframes how-pulse{from{transform:scale(1)}to{transform:scale(1.2)}}
-@keyframes how-level{0%{transform:scaleX(1)}100%{transform:scaleX(.1)}}
+/* No boxes on the machine pages either: figures and charts sit on the page, divided by space and a thin rule. */
+main .nums,main .wnd-nums,main .sol-nums,main .wnd-curve,main .sol-day,main figure.price{background:none;border:0;border-radius:0;padding-inline:0}
+main .nums__row,main .wnd-num,main .sol-num{padding-inline:0}
+main .wnd-chart,main .sol-svg{background:none;border:0;border-radius:0}
+
+
+/* Full areas of colour (owner direction, 2026-12-22): each kind of plant has its own, its picture fills it, and a deep
+   green carries the top and the foot of every page. No boxes, no paper, and space where rules used to be. */
+[data-tint="ccgt"]{--tint:#ffd6bd}[data-tint="ct"]{--tint:#ffcfd6}[data-tint="solar"]{--tint:#ffdf70}[data-tint="wind"]{--tint:#c6e2ff}[data-tint="nuclear"]{--tint:#ddd6ff}[data-tint="bess"]{--tint:#bff0d6}[data-tint="hydro"]{--tint:#b4ecf3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-tint="ccgt"]{--tint:#31180c}:root:not([data-theme="light"]) [data-tint="ct"]{--tint:#341019}:root:not([data-theme="light"]) [data-tint="solar"]{--tint:#2e2402}:root:not([data-theme="light"]) [data-tint="wind"]{--tint:#0b1e38}:root:not([data-theme="light"]) [data-tint="nuclear"]{--tint:#1c163d}:root:not([data-theme="light"]) [data-tint="bess"]{--tint:#082a1b}:root:not([data-theme="light"]) [data-tint="hydro"]{--tint:#052b33}}
+:root[data-theme="dark"] [data-tint="ccgt"]{--tint:#31180c}:root[data-theme="dark"] [data-tint="ct"]{--tint:#341019}:root[data-theme="dark"] [data-tint="solar"]{--tint:#2e2402}:root[data-theme="dark"] [data-tint="wind"]{--tint:#0b1e38}:root[data-theme="dark"] [data-tint="nuclear"]{--tint:#1c163d}:root[data-theme="dark"] [data-tint="bess"]{--tint:#082a1b}:root[data-theme="dark"] [data-tint="hydro"]{--tint:#052b33}
+:root{--brand:#0e3b31;--on-brand:#fff;--on-brand-2:#c4e4d9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#0a2a22}}
+:root[data-theme="dark"]{--brand:#0a2a22}
+
+/* top and foot */
+.nk-top,.nk-foot,.dash>.pw-end,.gtp .pw-end{background:var(--brand);color:var(--on-brand);--ink:#fff;--ink-2:#e6f3ee;--ink-3:#c4e4d9;--nk-ground-ink:#fff;--link:#fff;--bg:var(--brand)}
+/* the top is one piece with what is under it: the same colour, no strip and no line, the name large */
+.nk-top{border:0;backdrop-filter:none}
+.nk-top .nk-top__name{font-family:var(--font-display);font-size:var(--fs-title2);font-weight:800}
+body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--nk-ground-ink:#0f141b;--link:#0f141b;--bg:var(--tint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}}
+:root[data-theme="dark"] body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}
+/* the close: the seven plants, then the signature large */
+.nk-foot{border:0;margin:0}
+.nk-foot::before{content:"";display:block;width:min(var(--maxw),100% - 2 * var(--margin));margin:var(--s6) auto 0;aspect-ratio:960/300;background:url("/plates/shelf-narrow.webp") center/contain no-repeat}
+@media (min-width:740px){.nk-foot::before{aspect-ratio:1680/150;background-image:url("/plates/shelf-wide.webp")}}
+.nk-foot .nk-foot__in{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);padding-top:var(--s5);padding-bottom:var(--s7)}
+.nk-foot a{color:var(--on-brand)}
+.nk-foot .nk-foot__made{order:-1;flex-basis:100%;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:800}
+@media (min-width:900px){.nk-foot .nk-foot__made{font-size:var(--fs-display);line-height:var(--lh-display)}}
+body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
+
+/* pages run edge to edge, so colour can; words keep to the measure */
+.page{width:100%;padding:0}
+.page>.dash{gap:0;--side:max(var(--margin),calc((100% - var(--maxw)) / 2))}
+.dash>*{padding-inline:var(--side)}
+.dash>.pw-sections{background:var(--brand)}
+.dash>.pw-sections ul{border:0}
+.dash>.pw-sections a{color:var(--on-brand-2)}
+.dash>.pw-sections a[aria-current]{color:var(--on-brand);border-bottom-color:var(--on-brand)}
+.dash>.pw-sections a:hover{color:var(--on-brand)}
+.dash>.pw-sections a:focus-visible{outline-color:var(--on-brand)}
+.dash>.dash__head{box-sizing:border-box;max-width:none;background:var(--brand);color:var(--on-brand);padding-top:var(--s6);padding-bottom:var(--s7)}
+.dash__head>*{max-width:44rem}
+.dash__head .dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1)}
+@media (min-width:740px){.dash__head .dash__title{font-size:var(--fs-display);line-height:var(--lh-display)}}
+.dash__head .dash__lede,.dash__head .dash__meta{color:var(--on-brand-2)}
+.dash__head .legend{color:var(--on-brand-2)}
+.dash__head .key{outline:2px solid #fff}
+.dash>.block,.dash>.story,.dash>.folds,.dash>noscript{padding-block:var(--s7) 0}
+.dash>.pw-end{padding-block:var(--s6)}
+.gtp .pw-end{margin:0;padding:var(--s5) var(--margin)}
+.dash>.radio-list{margin-top:var(--s6)}
+/* help and the missing page open on the same green as the rest */
+.nk-textpage{padding-top:0;padding-bottom:var(--s8)}
+.dash>.note:first-of-type{margin-top:var(--s4)}
+.nk-textpage>.pw-sections,.nk-textpage>h1{margin:0;background:var(--brand);color:var(--on-brand);box-shadow:0 0 0 100vmax var(--brand);clip-path:inset(0 -100vmax)}
+.nk-textpage>.pw-sections ul{border:0}
+.nk-textpage>.pw-sections li a,.nk-textpage>.pw-sections li a:not(.nk-btn){color:var(--on-brand-2);text-decoration:none}
+.nk-textpage>.pw-sections li a[aria-current]{color:var(--on-brand);border-bottom-color:var(--on-brand)}
+.nk-textpage>.pw-sections a:focus-visible{outline-color:var(--on-brand)}
+.nk-textpage>h1{padding-block:var(--s6) var(--s7)}
+.nk-textpage>h1+*{margin-top:var(--s6)}
+.pick img,.plant__pic img,.card__pic,.onward img{filter:drop-shadow(0 1px 1px rgb(0 0 0 / .22))}
+.story{padding-bottom:0}
+
+/* The end of a machine page hands on to the next one by its picture. */
+.next{display:grid;justify-items:center;gap:var(--s1);margin-top:var(--s8);padding:var(--s6) var(--margin) var(--s7);background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);color:var(--ink);text-decoration:none;text-align:center}
+.next img{display:block;width:100%;max-width:40rem;height:clamp(11rem,32vw,20rem);object-fit:contain}
+.next__k{font-size:var(--fs-sub);color:var(--ink-3)}
+.next__t{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:700}
+.next:hover .next__t{text-decoration:underline;text-underline-offset:4px}
+.next:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* The stacked phone table names each unit once, above it; the wide table has them in its column headings. */
+@media (min-width:900px){.units-note{display:none}}
+.radio-list label{clear:both}

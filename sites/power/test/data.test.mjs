@@ -98,3 +98,14 @@ test('no market shows a figure without its own source, date and label', () => {
     }
   }
 });
+
+test('the calculator covers the eight markets, and only MISO lists a grid connection cost', () => {
+  assert.deepEqual(Object.keys(data.markets), ['pjm', 'ercot', 'miso', 'caiso', 'nyiso', 'isone', 'spp', 'serc']);
+  assert.deepEqual(Object.keys(data.adders), ['miso']);
+  for (const id of Object.values(data.adders.miso)) assert.equal(data.figures[id].unit, '$/kW', id);
+  // outside PJM and ERCOT every build cost is an EIA regional figure, and running costs are the national ones
+  for (const mk of ['miso', 'caiso', 'nyiso', 'isone', 'spp', 'serc']) for (const [plant, pc] of Object.entries(data.cases)) {
+    for (const id of pc[mk].capex) assert.match(data.figures[id].source, /^EIA/, `${plant} ${mk} ${id}`);
+    assert.deepEqual(pc[mk].fom, pc.ercot.fom.filter((id) => !/\.(tre|pjm)\./.test(id)), `${plant} ${mk} fixed running cost`);
+  }
+});
