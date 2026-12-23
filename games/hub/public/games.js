@@ -269,10 +269,10 @@ window.GAMES = [
     id: "waystone", visible: false, kind: "game",
     name: "Waystone",
     href: "https://waystone.hatethespurs.com",
-    players: "3 or 4", min: 3, max: 4,
+    players: "2 to 4", min: 2, max: 4,
     situations: ["living-room", "dinner"], styles: ["one-phone"],
-    tag: "Trade, build and race to seven.",
-    about: "A quick resource-trading card game for three or four. Pass one phone, or play the computers. Original cards and art.",
+    tag: "Lay stones. Take the waystones.",
+    about: "A stone-laying game for two to four. Put the most weight on a waystone before it is raised. Pass one phone, or play the computers.",
     color: "#8CC084", ink: "#111113",
     mark: '<path d="M16 41 18 11 24 5 30 11 32 41Z"/><rect x="10" y="40" width="28" height="4" rx="2"/>'
   },

@@ -1,6 +1,6 @@
 # Waystone
 
-Trade, build and race to seven.
+Lay stones. Take the waystones.
 
 Play at [waystone.hatethespurs.com](https://waystone.hatethespurs.com) once it is deployed. Part of [Game Night](https://gamenight.hatethespurs.com).
 

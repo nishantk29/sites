@@ -426,14 +426,13 @@ The storyteller's three statements, one lie, and the guessing round follow the p
 
 Inspired by:
 
-- Travel resource-trading card games (game)
-- [Information Set Monte Carlo Tree Search](https://ieeexplore.ieee.org/document/6203567) by Cowling, Powley and Whitehouse (2012) (library)
+- None recorded.
 
 Reused code, fonts and data:
 
 - None.
 
-Mechanics follow a classic travel card game of trading and building; the name, card names, events, wording and art are ours. Cards and the shuffle come from the card-table kit.
+An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit.
 
 ## Whodunit grid
 
