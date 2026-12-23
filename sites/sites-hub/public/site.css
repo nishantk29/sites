@@ -88,15 +88,23 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .has-stage .site{box-sizing:border-box;min-height:100vh;min-height:100svh;align-content:end;background:transparent}
 .has-stage .site__art{display:none}
 @media (max-width:59.99rem){:root.has-stage{scroll-snap-type:y proximity}.has-stage .site{scroll-snap-align:start;padding-bottom:var(--s5)}.has-stage .nk-foot{scroll-snap-align:end}}
+/* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
+   that scroll up go behind it and never over the picture. */
+@media (max-width:59.99rem) and (orientation:portrait){
+  .has-stage .walk{--stage-h:clamp(14rem,40svh,26rem)}
+  .has-stage .walk__stage{z-index:2;height:var(--stage-h);background:var(--tint,var(--bg));transition:background-color .5s ease}
+  .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s5))}
+}
 .has-stage .site__words{pointer-events:auto}
-@media (min-width:60rem){
+@media (min-width:60rem),(orientation:landscape){
   .has-stage .site{grid-template-columns:minmax(0,calc(var(--maxw)));align-content:center}
   .has-stage .site__words{grid-column:1;pointer-events:none}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
   .has-stage .site__name{max-width:min(34rem,100%)}
+  @media (max-width:75rem){.has-stage .site__name{max-width:min(24rem,100%)}}
   .has-stage .site:first-child{min-height:calc(100svh - var(--above,16rem));padding-block:var(--s5)}
 }
-@media (prefers-reduced-motion:reduce){.walk{transition:none}}
+@media (prefers-reduced-motion:reduce){.walk,.has-stage .walk__stage{transition:none}}
 
 /* The first words and the first picture are one field of colour under the bar. */
 .home .intro{width:100%;padding:var(--s7) max(var(--margin),calc((100% - var(--maxw)) / 2)) var(--s6);background:var(--t-receipts)}

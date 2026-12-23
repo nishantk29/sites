@@ -52,7 +52,7 @@ export async function mount(canvas, sections, { still = false, only = null } = {
 
   let W = 0, H = 0, wide = false;
   const resize = () => {
-    W = canvas.clientWidth; H = canvas.clientHeight; wide = W > H * 1.15;
+    W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, still ? 2 : 1.75));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
@@ -61,14 +61,16 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
   const frame = (i) => {
     const it = items[i], c = it.box.getCenter(new THREE.Vector3());
-    // wide screens: the words are on the left, so the thing stands to the right; phones: the words are below, so it stands above
-    const room = still ? 0.94 : wide ? 0.56 : 0.94, tall = still ? 0.9 : wide ? 0.66 : 0.46;
+    // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
+    // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
+    const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
-    const shift = wide && !still ? -half * camera.aspect * 0.38 : 0;
-    const lift = still ? 0.04 : wide ? -0.12 : -0.44;
+    const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
+    const lift = still ? 0.04 : wide ? -0.12 : -0.02;
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
