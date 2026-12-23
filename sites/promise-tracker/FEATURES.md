@@ -8,7 +8,7 @@ Read this before a change, then open only the files listed for the feature.
 |---|---|---|
 | `npm run test:quick` | `npm run build` then Vitest (about 5 s) | every change |
 | `npm run check` | `scripts/guard.mjs`: repeat-mistake checks on what users see (`public/`, `src/`), secrets everywhere, `.extract-work/` ignored | every change, after a build |
-| `npm run check:records` | `scripts/check-records.mjs`: reads each rule's official source and rewrites `data/checks.json` (network) | weekly, or after editing a rule or status |
+| `npm run check:records` | `scripts/check-records.mjs`: reads each rule's official source and rewrites `data/checks.json` (network) | by hand, after editing a rule or status |
 | `npm run test:e2e` | `e2e/run.mjs` browser checks (needs `npm run dev`) | UI changes |
 | `npm run fuzz` | the Vitest suites three times in random order (seeded) | releases (CI on `v*` tags) |
 
@@ -17,7 +17,7 @@ Read this before a change, then open only the files listed for the feature.
 | Feature (user's view) | Route | Files | Tests |
 |---|---|---|---|
 | What is shown: items with a written rule, either checked by program (agreeing check) or set by hand (dated) | every public route | `src/visible.js`, `data/checks.json` | `pages.test.js`, `second-politician.test.js` |
-| The recheck that writes the check dates | n/a (script, weekly Action) | `scripts/check-records.mjs`, `src/metrics/`, `src/autorate-score.js`, `.github/workflows/receipts-check.yml` (repo root) | `check-records.test.js`, `autorate.test.js` |
+| The recheck that writes the check dates | n/a (script, run by hand) | `scripts/check-records.mjs`, `src/metrics/`, `src/autorate-score.js` | `check-records.test.js`, `autorate.test.js` |
 | Home: the biggest campaign promises, promises by status, the score, what is held back | `/` | `src/render.js` (`renderIndex`), `src/app.js` | `pages.test.js` |
 | Person page | `/:id/`, `/:id/data.json` | `src/render.js` (`renderPerson`) | `pages.test.js` |
 | Item page: the rule for all five statuses, the deciding record, last check or hand-set date, sources | `/:id/:item/` | `src/render.js` (`renderItemPage`) | `pages.test.js` |
