@@ -138,6 +138,13 @@ const TEMPLATE = `
 .$pnav:popover-open{display:grid;gap:$s1}
 .$pnav[popover] > a,.$pnav[popover] > .$ptheme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
   border-radius:$radius;color:inherit;font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;text-decoration:none}
+.$pnav .$pnav__game{display:grid;gap:$s1;margin-bottom:$s1;padding-bottom:$s2;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg)}
+.$pnav .$pnav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:$control-h;margin:0;padding:$s2 $s3;border:0;border-radius:$radius;background:none;color:inherit;
+  font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.$pnav .$pnav__item:hover{background:$wash}
+.$pnav .$pnav__item:focus-visible{outline:3px solid $ink;outline-offset:-3px}
+.$pnav .$pnav__item--danger{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.$pnav .$pnav__item span + span{font-size:$fs-small;font-weight:$w-regular;color:inherit;opacity:.8}
 .$pnav > a:hover{background:$wash}
 .$pnav > a:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$pnav svg{flex:none;width:24px;height:24px}

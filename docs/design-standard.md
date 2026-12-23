@@ -50,7 +50,7 @@ Every page has `<body class="f-std">`, a skip link, then the kit's top bar, the 
 
 Other screens use `.f-wrap` (or `.f-page` / `.f-page--narrow`), and play screens `.f-wrap--play` with `.f-pane--lead` and `.f-pane--side`.
 
-**The one-row bar (owner, 2026-12-22).** A header marker with `"menu": true` draws the logo, the name and one menu button; Home, the family link, light/dark and help are rows in that menu (`menu()` in `packages/foundation/components.mjs`, opened by the browser's popover). A footer marker with `"sites": true` adds a quiet All sites link. Games and sites move to it one at a time; `docs/redesign-direction.md` has the look.
+**The one-row bar (owner, 2026-12-22).** A header marker with `"menu": true` draws the logo, the name and one menu button; Home, the family link, light/dark and help are rows in that menu (`menu()` in `packages/foundation/components.mjs`, opened by the browser's popover). In a game, `mountMenu()` puts the game's own choices (New game, End game, Settings) at the top of that same menu and adds no second Menu button; Home and How to play are the header's rows. A footer marker with `"sites": true` adds a quiet All sites link. Games and sites move to it one at a time; `docs/redesign-direction.md` has the look.
 
 ## Page grid (shared with the sites)
 
