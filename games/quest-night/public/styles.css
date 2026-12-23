@@ -543,3 +543,9 @@ body.f-std{--f-band:#17317E}
 .f-std .home .home-hero .f-hero *:not(.hq-list *){color:#F1F9F5}
 .f-std main.home{padding-top:0}
 .f-std .home .home-hero .hq-list,.f-std .home .home-hero .hq-list *{color:#F1F9F5;border-color:#F1F9F5}
+/* the band's colour spreads sideways, so the ways in go under the hero: beside it they were painted over */
+.f-std main.f-wrap.home{grid-template-columns:minmax(0,1fr);justify-items:center}
+.f-std .home .f-pane--lead{position:static;width:100%}
+.f-std .home .f-pane--lead .f-hero{min-height:0}
+.f-std .home .home-paths{width:min(100%,32rem)}
+@media (min-width:40rem){.f-std .home .home-hero .f-hero::before{max-width:min(24rem,60vh)}}

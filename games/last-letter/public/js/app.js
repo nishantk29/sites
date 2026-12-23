@@ -387,7 +387,7 @@ function setupPage() {
       setup.names.map((name, i) => h('div', { class: 'name-row' },
         h('label', { class: 'sr-only', for: `p${i}` }, `Player ${i + 1} name`),
         h('input', {
-          id: `p${i}`, class: 'field', value: name, placeholder: `Player ${i + 1}`,
+          id: `p${i}`, class: 'field', value: name, placeholder: 'Type a name',
           maxlength: E.NAME_MAX, autocomplete: 'off', autocapitalize: 'words',
           oninput: (e) => setName(i, e.target.value),
         }),
