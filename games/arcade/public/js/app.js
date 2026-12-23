@@ -136,7 +136,11 @@ addEventListener('orientationchange', () => setTimeout(fit, 150));
 
 function paintOnce() { if (run?.g) run.g.draw(run.ctx); else if (run) { run.ctx.fillStyle = '#10122E'; run.ctx.fillRect(0, 0, W, H); } }
 const panel = (...kids) => h('div', { class: 'ar-panel' }, ...kids);
-function setOverlay(...kids) { run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0; }
+function setOverlay(...kids) {
+  run.overlay.replaceChildren(...kids); run.overlay.hidden = kids.length === 0;
+  // The game's keys wait while a card is up, so Play is the only live thing on screen.
+  document.querySelector('.ar-game')?.toggleAttribute('data-card', kids.length > 0);
+}
 const howList = () => h('ol', { class: 'f-rules ar-rules' }, ...run.mod.meta.how.map((t) => h('li', {}, t)));
 
 function ready() {
