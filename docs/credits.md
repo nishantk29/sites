@@ -348,6 +348,20 @@ Reused code, fonts and data:
 
 RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
 
+## Slack Tide
+
+`games/slack-tide`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+The name, theme, rules, scoring, drawings and code were made for this game.
+
 ## Spades
 
 `games/spades`

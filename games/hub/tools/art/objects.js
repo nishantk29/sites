@@ -2,9 +2,14 @@
 // draw.js photographs them. A new game gets an entry here; until it has a picture its tile shows the flat mark.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { creatureSvg } from '../../../slack-tide/public/js/art.js';
 
 const HALF = Math.PI / 2;
 const WHITE = '#f6f5f2', INK = '#1d1b26', RED = '#d3202f', GOLD = '#e8b23c', STEEL = '#c9ced8';
+
+// The tile colours in games/slack-tide/public/styles.css.
+const SEA = { kelp: { ground: '#1C6647', ink: '#CDEB9A' }, mussel: { ground: '#2C3A8C', ink: '#C3CDF8' }, star: { ground: '#C9432B', ink: '#FFE4BF' },
+  urchin: { ground: '#5B2A6E', ink: '#F3BEEB' }, crab: { ground: '#EDA62B', ink: '#3F1305' } };
 
 const gloss = new Map();
 export function mat(color, o = {}) {
@@ -122,6 +127,37 @@ const fan = (cards, spread = 0.26) => group(...cards.map((c, i) => {
   const a = (i - (cards.length - 1) / 2) * spread;
   return at(c, -Math.sin(a) * -2.4, Math.cos(a) * 2.4 - 2.4, i * 0.09, 0, 0, -a);
 }));
+// A Slack Tide tile: a thick rounded square with its creature (the game's own drawing, games/slack-tide/public/js/art.js)
+// painted on the front.
+function seaTile(kind) {
+  const { ground, ink } = SEA[kind];
+  const tex = paint(512, 512, (ctx) => {
+    ctx.fillStyle = ground; ctx.fillRect(0, 0, 512, 512);
+    ctx.translate(40, 40); ctx.scale(9, 9);
+    const doc = new DOMParser().parseFromString(creatureSvg(kind), 'image/svg+xml');
+    const walk = (el, look) => {
+      const get = (n) => { const v = el.getAttribute(n) ?? look[n]; return v === 'currentColor' ? ink : v === 'var(--tile)' ? ground : v; };
+      const mine = Object.fromEntries(['fill', 'stroke', 'stroke-width'].map((n) => [n, get(n)]));
+      const tag = el.localName;
+      let p = null;
+      if (tag === 'path') p = new Path2D(el.getAttribute('d'));
+      if (tag === 'circle') { p = new Path2D(); p.arc(+el.getAttribute('cx'), +el.getAttribute('cy'), +el.getAttribute('r'), 0, 7); }
+      if (tag === 'ellipse') { p = new Path2D(); p.ellipse(+el.getAttribute('cx'), +el.getAttribute('cy'), +el.getAttribute('rx'), +el.getAttribute('ry'), 0, 0, 7); }
+      if (p) {
+        if (mine.fill !== 'none') { ctx.fillStyle = mine.fill || ink; ctx.fill(p); }
+        if (mine.stroke && mine.stroke !== 'none') { ctx.strokeStyle = mine.stroke; ctx.lineWidth = +(mine['stroke-width'] || 1); ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(p); }
+      }
+      for (const kid of el.children) walk(kid, mine);
+    };
+    walk(doc.documentElement, {});
+  });
+  const w = 1, r = 0.18, shape = new THREE.Shape(), a = -w / 2;
+  shape.moveTo(a + r, a); shape.lineTo(-a - r, a); shape.absarc(-a - r, a + r, r, -HALF, 0); shape.lineTo(-a, -a - r);
+  shape.absarc(-a - r, -a - r, r, 0, HALF); shape.lineTo(a + r, -a); shape.absarc(a + r, -a - r, r, HALF, Math.PI); shape.lineTo(a, a + r); shape.absarc(a + r, a + r, r, Math.PI, Math.PI * 1.5);
+  const front = new THREE.ShapeGeometry(shape, 24), uv = front.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) - a, uv.getY(i) - a);
+  return group(solid(shape, 0.26, ground, 0.03), at(mesh(front, face(tex)), 0, 0, 0.17));
+}
 // A cube with a character on the front.
 function block(text, c, ink = WHITE, size = 1) {
   const tex = paint(256, 256, (ctx) => { ctx.fillStyle = c; ctx.fillRect(0, 0, 256, 256); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 170px system-ui, Arial'; ctx.fillText(text, 128, 140); });
@@ -210,6 +246,11 @@ export const OBJECTS = {
   waystone(c) {
     const stone = (r, y, x, p) => { const m = ball(r, p); m.scale.set(1.45, 0.62, 1.2); m.position.set(x, y, 0); return m; };
     return { g: group(stone(0.95, -0.9, 0, c), stone(0.7, 0.05, 0.12, WHITE), stone(0.5, 0.75, -0.05, c), stone(0.3, 1.22, 0.06, GOLD)), view: [0.2, 0.3, 1.7] };
+  },
+  // Slack Tide's front picture: the five creature tiles, the last two still sinking into place.
+  slacktideTable() {
+    const piece = (kind, x, y, z, turn = 0) => at(seaTile(kind), x, y, z, -0.06, -0.12, turn);
+    return { g: group(piece('kelp', -1.12, -1.1, 0), piece('mussel', 0, -1.1, 0), piece('star', 1.12, -1.1, 0), piece('urchin', -0.62, 0.12, 0.05, 0.14), piece('crab', 0.7, 0.78, 0.1, -0.2)), view: [0.22, 0.3, 1.7] };
   },
   // Hearts' own front picture (games/hearts/tools/art.mjs): a fanned hand with the Queen of Spades, and one big heart.
   heartsTable(c) {

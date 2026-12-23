@@ -42,6 +42,8 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .pchip .chx{width:var(--f-btn-h);height:var(--f-btn-h);display:grid;place-items:center;color:var(--tint)}.pchip .chx svg{width:16px;height:16px}
 .pchip .chpad{width:12px}
 /* the add-a-name row: a kit input and a kit secondary button, one 52px line */
+.su-me{display:grid}
+.su-me .f-input{font-size:var(--f-fs-body)}
 .su-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:stretch}
 .su-add .f-input{font-size:var(--f-fs-body)}
 .su-add .f-btn{padding:0 var(--f-s4)}

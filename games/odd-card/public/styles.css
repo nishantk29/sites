@@ -68,6 +68,13 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .note{margin-top:14px;font-size:17px;line-height:1.45;font-weight:500}
 /* the dock holds Next (one primary) and the menu pill; it sits on the page colour, no fade */
 .dock{position:sticky;bottom:0;margin:auto calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));padding:var(--s4) var(--pad-r) calc(14px + env(safe-area-inset-bottom)) var(--pad-l);background:var(--bg);display:grid;gap:10px;z-index:3}
+/* the clue screen: this lap's angle, then who has spoken and who is next */
+.angle{margin-top:var(--f-s3);padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);font-size:var(--f-fs-small)}
+.angle b{display:block;font-size:var(--f-fs-h3);line-height:1.2}
+.turns{list-style:none;padding:0;margin:var(--f-s4) 0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.turns li{padding:var(--f-s1) var(--f-s3);border-radius:var(--f-r-field);background:rgba(0,0,0,.12);font-size:var(--f-fs-small);font-weight:600}
+.turns li.done{background:transparent;text-decoration:line-through}
+.turns li.now{background:var(--ink);color:var(--ivory)}
 /* primary: the one filled button on a screen */
 .next{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:0 var(--s5);border:2px solid var(--f-accent);border-radius:var(--f-r-field);background:var(--f-accent);color:var(--f-on-accent);font-size:22px;font-weight:600;letter-spacing:0;
   transition:transform var(--f-release) var(--ease-pop)}
@@ -230,7 +237,7 @@ html.flat .confetti{display:none}
 .hc-front em{font-style:normal;font-weight:600;font-size:15px;color:#4d4d57}
 
 /* 16-word grid: word tiles are the game's content, so they keep the ivory card look */
-.wgrid{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.wgrid{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .gw{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:4px;border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);font-weight:700;font-size:clamp(11px,3.3vw,15px);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
 button.gw:active{background:var(--gold)}
 .gridbox{margin-top:var(--s4);border-radius:var(--f-r-field);background:rgba(0,0,0,.14);padding:0 var(--s3) var(--s3)}
