@@ -45,6 +45,17 @@ function puffy(shape, depth, c) {
   return mesh(geo, c);
 }
 
+// A spade is a heart turned over on a flared stem: two smooth pieces.
+function spade3d(c, s = 1) {
+  const head = puffy(heartShape(s), 0.85 * s, c);
+  head.rotation.z = Math.PI;
+  const stem = turned([[0, 0], [0.5, 0], [0.52, 0.04], [0.47, 0.09], [0.3, 0.2], [0.18, 0.4], [0.12, 0.7], [0.1, 1], [0, 1]], c);
+  stem.scale.set(s, s, 0.7 * s);
+  stem.position.y = -1.45 * s;
+  head.position.y = 0.15 * s;
+  return group(head, stem);
+}
+
 const pawn = (c) => turned([[0, 0], [0.55, 0], [0.6, 0.08], [0.54, 0.2], [0.36, 0.55], [0.22, 0.95], [0.2, 1.15], [0.36, 1.22], [0.34, 1.3], [0.2, 1.34], [0.33, 1.48], [0.37, 1.66], [0.31, 1.86], [0.17, 1.97], [0, 2]], c);
 
 function heartShape(s = 1) {
@@ -143,7 +154,7 @@ export const OBJECTS = {
   lastletter(c) { return { g: group(at(block('A', WHITE, INK, 1.2), -0.75, 0, 0.1, 0, 0.3), at(block('Z', c, WHITE, 1.2), 0.65, 0, 0, 0, -0.2), at(block('E', INK, WHITE, 1.2), -0.05, 1.21, 0, 0, 0.12)), view: [0.3, 0.35, 1.7] }; },
   'gin-rummy'(c) { return { g: group(fan([card('5', 'h'), card('6', 'h'), card('7', 'h')], 0.3), at(card('K', 'd', { ground: c, ink: WHITE }), 1.75, -0.1, -0.5, 0, -0.2, -0.45)), view: [0.1, 0.25, 1.7] }; },
   hearts(c) { return { g: group(at(card('Q', 's'), -0.95, 0.05, -0.55, 0, 0.15, 0.22), at(puffy(heartShape(), 0.82, c), 0.35, -0.25, 0.45, 0, -0.25, -0.1)), view: [0.2, 0.25, 1.7] }; },
-  spades(c) { return { g: group(at(card('K', 'h'), 0.95, 0.05, -0.55, 0, -0.15, -0.22), at(solid(spadeShape(), 0.3, c, 0.22), -0.35, -0.15, 0.45, 0, 0.25, 0.1)), view: [-0.15, 0.25, 1.7] }; },
+  spades(c) { return { g: group(at(card('K', 'h'), 0.95, 0.05, -0.55, 0, -0.15, -0.22), at(spade3d(c), -0.35, -0.15, 0.45, 0, 0.25, 0.1)), view: [-0.15, 0.25, 1.7] }; },
   cribbage(c) {
     const g = group(box(3.8, 0.4, 1.6, c, 0.18));
     for (let i = 0; i < 12; i++) for (const z of [-0.45, 0, 0.45]) g.add(at(cyl(0.065, 0.02, INK, 0.005), -1.55 + i * 0.282, 0.205, z));
@@ -181,6 +192,21 @@ export const OBJECTS = {
     const hand = fan([card('10', 'h'), card('J', 'h'), card('Q', 's'), card('K', 'h'), card('A', 'h')], 0.24);
     const g = group(at(hand, 0, 0.3, -0.4), at(puffy(heartShape(), 0.9, c), 1.25, -0.95, 0.9, 0, -0.3, -0.12), at(puffy(heartShape(0.42), 0.4, c), -1.7, -1.35, 0.75, 0, 0.3, 0.2));
     return { g, view: [0.05, 0.3, 1.7] };
+  },
+  spadesTable(c) {
+    const hand = fan([card('10', 's'), card('J', 's'), card('Q', 's'), card('K', 's'), card('A', 's')], 0.24);
+    return { g: group(at(hand, 0, 0.35, -0.4), at(spade3d(c), 1.3, -0.85, 0.9, 0, -0.3, -0.1), at(spade3d(c, 0.42), -1.7, -1.3, 0.75, 0, 0.35, 0.2)), view: [0.05, 0.3, 1.7] };
+  },
+  cribbageTable(c) {
+    const board = group(box(4.4, 0.42, 1.7, c, 0.2));
+    for (let i = 0; i < 14; i++) for (const z of [-0.48, 0, 0.48]) board.add(at(cyl(0.065, 0.02, INK, 0.005), -1.84 + i * 0.283, 0.215, z));
+    for (const [x, z, p] of [[-0.42, -0.48, WHITE], [0.71, 0, RED], [1.28, 0.48, INK]]) board.add(at(cyl(0.1, 0.6, p, 0.04), x, 0.47, z), at(ball(0.17, p), x, 0.83, z));
+    const hand = fan([card('5', 'h'), card('5', 's'), card('5', 'd'), card('J', 'c')], 0.3);
+    return { g: group(at(hand, 0, 0.75, -1.3), at(board, 0, -1.0, 0.5, 0, 0.18)), view: [0.3, 0.75, 1.5] };
+  },
+  eightswildTable(c) {
+    const hand = fan([card('8', 'h'), card('8', 's'), card('8', 'd', { ground: c, ink: WHITE }), card('8', 'c')], 0.4);
+    return { g: group(at(hand, 0, 0.1, 0)), view: [-0.1, 0.25, 1.7] };
   },
   // The front page's lead picture: the pieces of a game night, together.
   hero() {

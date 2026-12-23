@@ -137,3 +137,4 @@ body.f-std{--f-band:#56101F}
 .f-std .ht-btn.f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
 .f-std .ht-btn.f-btn:disabled{background:transparent}
 .ct-card.ht-card:hover,.ct-card.ht-card:active{box-shadow:none}
+.f-std .ht-btn.f-btn:hover,.f-std .ht-btn.f-btn:active{box-shadow:none;transform:none}

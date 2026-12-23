@@ -4,39 +4,42 @@
   --f-accent:#D8C48A;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#E2F5F4;
+  --f-ink:#06343A;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#04262B;
+    --f-ink:#EEFCFA;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#04262B;
+  --f-ink:#EEFCFA;
   color-scheme:dark;
 }
+
+/* Cribbage wears a deep harbour teal at the top and the foot (table.css). */
+body.f-std{--f-band:#0A464E}
 
 /* game-only layout, using kit tokens */
 .screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
 
-/* Cribbage: the track, the play, the hand and the show. Controls are 52px with a 3px border and 4px radius; taps stay 44px or more.
+/* Cribbage: the track, the play, the hand and the show. Everything lies on the table: no panels. Controls are 52px; taps stay 44px or more.
    Type scale 15/17/20/22/28/40/64. Nothing has a shadow at rest. Every pane and button sits inside the screen's 16px inset. */
-.cb-btn{min-height:52px;min-width:44px;border:3px solid var(--f-ink);border-radius:4px;font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none}
-.cb-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
+.cb-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
+.cb-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
 .cb-btn{--f-ix-hover-move:none}
-.cb-btn:hover,.cb-btn:active{box-shadow:4px 4px 0 var(--f-ink)}
-.cb-btn[aria-pressed="true"],.cb-btn[aria-pressed="true"]:hover{background:var(--f-accent);color:var(--f-on-accent);outline:3px solid var(--f-ink);outline-offset:-6px}
-.cb-btn.f-btn:disabled,.cb-btn.f-btn--primary:disabled,.cb-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:3px dashed var(--f-ink);opacity:1;cursor:not-allowed;box-shadow:none}
+.cb-btn:hover,.cb-btn:active{border-color:var(--f-ink)}
+.cb-btn[aria-pressed="true"],.cb-btn[aria-pressed="true"]:hover{background:var(--f-ink);color:var(--f-bg)}
+.cb-btn.f-btn:disabled,.cb-btn.f-btn--primary:disabled,.cb-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .cb-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .cb-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
 .cb-cap{margin:0;font-size:15px;line-height:1.3}
 .cb-field{display:grid;gap:var(--f-s2);font-size:15px}
-.cb-input{min-height:52px;height:52px;border:3px solid var(--f-ink);border-radius:4px;background:var(--f-bg);color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
+.cb-input{min-height:52px;height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .cb-modes,.cb-names{display:grid;gap:var(--f-s3)}
 .cb-note{margin:0}
 .cb-hint,.cb-last,.cb-message{margin:0;font-size:17px;line-height:1.35}
@@ -50,9 +53,9 @@
 .cb-side{min-width:0}
 
 /* the board: two score cards and a track with three legs of 40 holes */
-.cb-board{display:grid;gap:var(--f-s3);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.cb-board{display:grid;gap:var(--f-s3);padding:var(--f-s3) 0}
 .cb-scores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.cb-score{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;min-width:0}
+.cb-score{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent);min-width:0}
 .cb-score--0{background:var(--f-accent);color:var(--f-on-accent)}
 .cb-score__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cb-score__n{font-size:28px;font-weight:700;line-height:1.15}
@@ -67,13 +70,13 @@
 
 /* the starter and the crib */
 .cb-info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:stretch}
-.cb-chip{display:grid;gap:var(--f-s1);align-content:center;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;min-height:44px;font-size:15px;line-height:1.25}
+.cb-chip{display:grid;gap:var(--f-s1);align-content:center;padding:var(--f-s2) var(--f-s3);min-height:44px;font-size:15px;line-height:1.25}
 .cb-chip__k{font-weight:700;font-size:17px}
 .cb-chip--starter{grid-template-columns:auto auto;align-items:center;justify-content:start;gap:var(--f-s3)}
 .cb-mini{position:relative;width:48px;height:72px}
 
 /* the play: the count and the cards laid since it last restarted; the second player's cards sit lower */
-.cb-play{display:grid;gap:var(--f-s3);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.cb-play{display:grid;gap:var(--f-s3);padding:var(--f-s3) 0}
 .cb-count{display:flex;align-items:baseline;gap:var(--f-s3)}
 .cb-count__label{font-size:17px;font-weight:700}
 .cb-count__n{font-size:40px;line-height:1;font-weight:700}
@@ -92,34 +95,37 @@
 .cb-pip{display:none;position:absolute;right:var(--f-s2);bottom:var(--f-s2);font-size:28px;line-height:1}
 .cb-seqcard .cb-pip,.cb-mini .cb-pip,.cb-showslot .cb-pip,.cb-hand .cb-card:last-child .cb-pip{display:block}
 .cb-seqcard .cb-pip,.cb-mini .cb-pip{font-size:22px;right:var(--f-s1);bottom:var(--f-s1)}
-.cb-hand .cb-card--rest{--ct-face:var(--f-bg);--ct-ink:color-mix(in srgb,var(--f-ink) 55%,var(--f-bg));color:color-mix(in srgb,var(--f-ink) 78%,var(--f-bg))}
-.cb-hand .cb-card--rest.ct-card--red{color:color-mix(in srgb,var(--f-danger-ink) 85%,var(--f-bg))}
-.cb-hand .cb-card--ok{--ct-face:color-mix(in srgb,var(--f-accent) 32%,var(--f-bg))}
-.cb-card.ct-card--selected{border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
+.cb-hand .ct-card.cb-card--rest{--ct-face:#E3E1E6;--ct-ink:#55515C;color:#45414C}
+.cb-hand .ct-card.cb-card--rest.ct-card--red{color:#8E2A30}
+/* cards are cards: white face and dark ink on the table, in both shades */
+.ct-card.cb-card{--ct-face:#FFFFFF;--ct-ink:#1B1A17;--ct-red:#B3161F;color:#1B1A17;border:1px solid #C9C5CF;border-radius:6px}
+.ct-card.cb-card.ct-card--red{color:#B3161F}
+.cb-hand .ct-card.cb-card--ok{--ct-face:#EAF8F6}
+.ct-card.cb-card.ct-card--selected{border:3px solid var(--f-accent);border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
 .cb-hand{position:relative;width:100%;margin-top:var(--f-s2);--cb-cw:72px}
 .cb-hand .ct-card{position:absolute}
 
 /* the show: five cards in a row, then every score with its cards */
-.cb-showcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2);padding:var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.cb-showcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2);padding:var(--f-s3) 0}
 .cb-showslot{display:grid;gap:var(--f-s1);min-width:0;justify-items:center}
 .cb-showslot .ct-card{position:relative;width:100%;height:auto;aspect-ratio:2/3}
 .cb-showslot--hit .ct-card{outline:4px solid var(--f-accent);outline-offset:2px;transform:translateY(-6px)}
 .cb-showslot--starter .ct-card{border-style:dashed}
 .cb-showslot__cap{font-size:15px;line-height:1.2}
 .cb-items{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.cb-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--f-s3);align-items:center;width:100%;min-height:52px;padding:var(--f-s2) var(--f-s3);border:3px solid var(--f-ink);border-radius:4px;background:transparent;color:var(--f-ink);font:inherit;text-align:left;cursor:pointer}
+.cb-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--f-s3);align-items:center;width:100%;min-height:52px;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink);font:inherit;text-align:left;cursor:pointer}
 .cb-item[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent)}
 .cb-item__label{font-size:17px;font-weight:700}
 .cb-item__cards{font-size:15px;grid-column:1;line-height:1.25}
 .cb-item__pts{font-size:22px;font-weight:700;grid-row:span 2;grid-column:2}
-.cb-zero{margin:0;padding:var(--f-s4);border:3px dashed var(--f-ink);border-radius:4px}
+.cb-zero{margin:0;padding:var(--f-s4);border:2px dashed var(--f-ink);border-radius:var(--f-r-card)}
 
 /* game over */
 .cb-over{max-width:40rem}
 
 /* the curtain: one panel in the middle of the screen */
 .cb-curtain{justify-content:center}
-.cb-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) var(--f-s4);border:3px solid var(--f-ink);border-radius:4px;background:var(--f-surface)}
+.cb-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .cb-curtain__panel .cb-btn{width:100%}
 
 @media (min-width:30rem){
@@ -153,3 +159,9 @@
 .cb-level__label{margin:0;font-weight:600}
 .cb-level__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3)}
 .cb-level__row .cb-btn{padding:0 var(--f-s2)}
+
+/* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of the front page. */
+.f-std .cb-btn.f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
+.f-std .cb-btn.f-btn:disabled{background:transparent}
+.ct-card.cb-card:hover,.ct-card.cb-card:active{box-shadow:none}
+.f-std .cb-btn.f-btn:hover,.f-std .cb-btn.f-btn:active{box-shadow:none;transform:none}
