@@ -87,6 +87,9 @@ test('a game saved on the old four-by-four board opens with the same words and k
   assert.equal(carried.links, 1);
   assert.deepEqual(carried.log, ['miss', 'set']);
   assert.equal(link(old, carried, old.tiles.filter((t) => t.tier === 0).map((t) => t.id)).kind, 'set');
+  // the board is rebuilt from this flag on every later load, so it must survive saving and playing on
+  const later = link(old, JSON.parse(JSON.stringify(carried)), old.tiles.filter((t) => t.tier === 0).map((t) => t.id)).game;
+  assert.equal(later.legacy, true);
 });
 
 test('shuffle keeps every word and is repeatable for one seed', () => {
