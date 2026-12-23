@@ -53,7 +53,8 @@ export async function mount(canvas, sections, { still = false, only = null } = {
   let W = 0, H = 0, wide = false;
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, still ? 2 : 1.75));
+    // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
+    renderer.setPixelRatio(still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H))));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
   };
