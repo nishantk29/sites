@@ -150,7 +150,8 @@ function onView(v) {
   const hk = store.get(K.host(v.code));
   if (hk && !v.me.host && v.phase !== 'ended' && P.claimed !== v.code && ws?.readyState === 1) { P.claimed = v.code; ws.send(JSON.stringify({ type: 'claimHost', hostKey: hk })); }
   const key = `${v.phase}:${v.game?.round}`;
-  if (P.key !== key) { P.key = key; P.revealed = false; P.guess = ''; }
+  const moved = P.key !== key;
+  if (moved) { P.key = key; P.revealed = false; P.guess = ''; }
   if (P.localKey !== v.localPass?.id) { P.localKey = v.localPass?.id; P.revealedLocal = false; }
   // a nudge when it becomes my turn to do something
   const g = v.game, id = v.me.id;
@@ -159,6 +160,8 @@ function onView(v) {
     if ((v.phase === 'clues' && g.speaker === id && (was.speaker !== id || old.phase !== 'clues')) || (v.phase === 'vote' && old.phase !== 'vote') || (v.phase === 'tievote' && g.dealer === id && old.phase !== 'tievote') || (v.phase === 'guess' && g.accused === id && old.phase !== 'guess')) buzz();
   }
   deps.render();
+  // A new step starts at the top, or the bar can sit over the card the player has to hold.
+  if (moved) window.scrollTo(0, 0);
 }
 
 // ---- helpers ---------------------------------------------------------------

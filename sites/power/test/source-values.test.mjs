@@ -34,13 +34,14 @@ test('no entry is left behind for a figure that no longer exists', () => {
 test('PJM combined cycle regional capital costs are the EIA multi-shaft Table 4 values', () => {
   const v = (id) => data.figures[id].value;
   assert.deepEqual(['pjme', 'pjmw', 'pjmc', 'pjmd'].map((r) => v(`capex.ccgt.${r}.eia`)), [1138, 1002, 1262, 1044]);
-  assert.deepEqual(['pjme', 'pjmw', 'pjmc', 'pjmd'].map((r) => v(`capex.ccgt.${r}.t4`)), [1196, 1055, 1325, 1098]);
   for (const r of ['pjme', 'pjmw', 'pjmc', 'pjmd']) assert.match(data.figures[`capex.ccgt.${r}.eia`].label, /multi-shaft/);
-  for (const r of ['pjme', 'pjmw', 'pjmc', 'pjmd']) assert.match(data.figures[`capex.ccgt.${r}.t4`].label, /single-shaft/);
 });
 
-test('the Lazard link is not the dead address', () => {
-  for (const [id, f] of Object.entries(data.figures)) assert.ok(!(f.url ?? '').includes('sdvdrvc5'), `${id} still uses the dead Lazard link`);
+test('no figure is copied from Lazard, and the ATB figures point at the address that resolves', () => {
+  for (const [id, f] of Object.entries(data.figures)) {
+    assert.ok(!/lazard/i.test(`${id} ${f.source ?? ''} ${f.url ?? ''} ${f.tag ?? ''}`), `${id} still comes from Lazard`);
+    assert.ok(!(f.url ?? '').includes('atb.nrel.gov'), `${id} links atb.nrel.gov, which no longer resolves`);
+  }
 });
 
 test('a combined cycle capital cost and its variable O&M use the same plant configuration', () => {
@@ -52,9 +53,3 @@ test('a combined cycle capital cost and its variable O&M use the same plant conf
   }
 });
 
-test('a capacity factor derived from a Lazard range is that range midpoint', () => {
-  for (const [id, e] of Object.entries(excerpt.derived)) assert.equal(data.figures[id].value, e.value, id);
-  assert.equal((55 + 30) / 2, excerpt.derived['cf.wind.us'].value);
-  assert.equal((55 + 45) / 2, excerpt.derived['cf.woff.us'].value);
-  assert.equal((94 + 89) / 2, excerpt.derived['cf.nuc.us'].value);
-});

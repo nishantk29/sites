@@ -1,0 +1,28 @@
+// The combined cycle page's camera, one entry per section of the story, in page order. Same form as shots.js.
+// label: [words, part, point on the assembled plant]
+export const SHOTS = {
+  intro: { target: [6, 5.4, 2.5], az: -0.7, el: 0.1, box: [27, 10.5], cover: 0, apart: 0, flow: 1, plume: 1, focus: null, label: [],
+    tall: { target: [7, 5.6, 3], az: -1.08, el: 0.12, box: [17.5, 11.5] } },
+  whole: { target: [5.5, 4.4, 3], az: -0.5, el: 0.27, box: [27.5, 10.5], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
+    tall: { target: [7, 5, 3], az: -1.05, el: 0.3, box: [18, 11.5] },
+    label: [['Gas turbine', 'turb', [2.8, 2.55, 0.6]], ['Heat recovery boiler', 'hrsg', [19.5, 9.8, 3.1]], ['Steam turbine', 'st', [27.8, 3.4, 7.8]], ['Stack', 'stack', [28.3, 19, 1.6]], ['First generator', 'gen', [-10, 2.1, 1]], ['Second generator', 'gen2', [20.4, 2.9, 8]]] },
+  apart: { target: [6, 6.6, 5], az: -0.62, el: 0.34, box: [28.5, 13.5], cover: 0, apart: 1, flow: 0, focus: null,
+    tall: { target: [7, 7, 5], az: -1.0, el: 0.36, box: [22, 15] },
+    label: [['Gas turbine', 'turb', [2.8, 2.55, 0.6]], ['Boiler tubes', 'hrsg', [18.5, 8.4, 2.6]], ['Steam drums', 'drum', [18.5, 11.9, 2]], ['Stack', 'stack', [28.3, 16.5, 1.6]], ['Steam turbine', 'st', [27.8, 3.4, 7.8]], ['Condenser', 'cond', [27.8, -1, 9.1]], ['Second generator', 'gen2', [20.4, 2.9, 8]]] },
+  gas: { target: [0.6, 1.4, 0.3], az: -0.16, el: 0.24, box: [9.6, 4.4], cover: 1, apart: 0, flow: 1, focus: ['inlet', 'comp', 'comb', 'fuel', 'turb', 'shaft', 'exhaust'],
+    tall: { target: [2.4, 0.6, 0.4], az: 0.5, el: 0.28, box: [4.6, 3.6] },
+    label: [['Compressor', 'comp', [-0.6, 1.1, 0.9]], ['Combustors', 'comb', [2.4, 2.1, 1.7]], ['Gas turbine', 'turb', [5.2, 1.5, 1.2]], ['Exhaust, still very hot', 'exhaust', [8.4, 1.9, 1.3]]] },
+  heat: { target: [17, 3.8, 2], az: -0.34, el: 0.3, box: [10.8, 7.2], cover: 0, apart: 0, flow: 1, focus: ['exhaust', 'hrsg', 'drum', 'stack'],
+    tall: { target: [15.5, 3.6, 2], az: -0.6, el: 0.3, box: [7, 7.4] },
+    label: [['Hot exhaust in', 'hrsg', [11.4, 3.4, 2.5]], ['Water tubes', 'hrsg', [18.5, 5.6, 2.6]], ['Cooler gas out', 'hrsg', [24.9, 5.2, 2.6]]] },
+  boil: { target: [17.6, 8.6, 2.6], az: -0.5, el: 0.34, box: [5.4, 3.8], cover: 0, apart: 0, flow: 1, focus: ['hrsg', 'drum', 'steam'],
+    label: [['Steam drum', 'drum', [18.5, 11.85, 2.2]], ['Steam pipe', 'steam', [17.2, 8.4, 4]], ['Tube tops', 'hrsg', [15.7, 7.2, 2.6]]] },
+  steam: { target: [26.6, 1.9, 7.6], az: -0.3, el: 0.3, box: [5.2, 3.4], cover: 1, apart: 0, flow: 1, focus: ['st', 'steam', 'gen2', 'base2', 'cond'],
+    tall: { target: [27, 1.8, 7.6], az: 0.2, el: 0.3, box: [3.6, 3.6] },
+    label: [['Steam in', 'steam', [24, 3.3, 6.2]], ['High pressure blades', 'st', [24.6, 2.3, 8]], ['Low pressure blades', 'st', [28.6, 2.8, 8.4]], ['Second generator', 'gen2', [21.6, 2.8, 8]]] },
+  cool: { target: [27.9, -0.9, 8.6], az: 0.22, el: 0.13, box: [5, 2.7], cover: 0, apart: 0, flow: 1, focus: ['cond', 'water', 'st', 'base2'],
+    label: [['Condenser', 'cond', [27.6, -1.4, 9.1]], ['Cooling water', 'cond', [31.3, -1.6, 8.3]], ['Pump', 'water', [25.4, -1.1, 10]], ['Water back to the boiler', 'water', [25, -2.3, 7]]] },
+  out: { target: [9, 6.4, 2.5], az: -0.86, el: 0.16, box: [24, 11.5], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
+    tall: { target: [8, 6.4, 3], az: -1.1, el: 0.18, box: [17, 12] },
+    label: [['Cooler exhaust', 'stack', [28.3, 20.6, 1.4]], ['First generator', 'gen', [-10, 2.1, 1]], ['Second generator', 'gen2', [20.4, 2.9, 8]], ['To the grid', 'grid', [-18.4, 2.6, -1]]] },
+};

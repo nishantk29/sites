@@ -1,27 +1,33 @@
-// Builds public/index.html and public/404.html from data/sites.json: one hero card, then one card per site, in the order of the file.
-// A quiet index: a short intro, then one card per site with a banner redrawn from that site's screen, its name, purpose and one fact. The 404 lists the same cards,
-// so a lost visitor is one tap from any site.
+// Builds public/index.html, 404, help and credits from data/sites.json: a masthead, then one full screen per site, in the order
+// of the file. Each site has a thing of its own on one floor (public/stage-3d.js draws it in 3D; public/art/ holds the same
+// things as still pictures for browsers that don't), its name, what it does, one fact read from its data and a link.
 import fs from 'node:fs';
-import { banners } from './banners.mjs';
-import { header, footer, notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { themeButton } from '../../../packages/foundation/theme.mjs';
+import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
+import { BATTLES } from '../../battles/battles.mjs';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
-const arrow = '<svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-// One line of recent fact per card, read from each site's own data in this repo at build time (so it is as fresh as the
+// One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
 // last hub build, not live). A missing or changed file falls back to the static "fact" in data/sites.json.
 const read = (f) => JSON.parse(fs.readFileSync(`../../${f}`, 'utf8'));
 const num = (n) => n.toLocaleString('en-US');
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// The current mayor's platform pledges and promises (recorded actions are not promises), as the Receipts scorecard counts them.
+function scorecard() {
+  const dir = '../../sites/promise-tracker/data/politicians';
+  const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
+  const now = people.reduce((a, p) => (p.termStart > a.termStart ? p : a));
+  const items = now.items.filter((i) => i.section === 'platform' || i.section === 'promise');
+  const rows = [['kept', 'Done'], ['in_progress', 'Working on it'], ['stalled', 'Stuck'], ['broken', 'Broken'], ['not_started', 'Not started']]
+    .map(([k, label]) => [label, items.filter((i) => i.status === k).length]);
+  return { who: `${now.name}, Mayor`, name: now.name, total: String(items.length), rows, checked: now.reviewedThrough };
+}
 const FACTS = {
   receipts() {
-    // The site's scorecard, which the card banner shows, counts the current mayor's platform pledges and promises
-    // (recorded actions are not promises), so the fact line counts the same thing.
-    const dir = '../../sites/promise-tracker/data/politicians';
-    const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
-    const now = people.reduce((a, p) => (p.termStart > a.termStart ? p : a));
-    const n = now.items.filter((i) => i.section === 'platform' || i.section === 'promise').length;
-    return `${num(n)} promises tracked for ${now.name}, last checked ${day(now.reviewedThrough)}`;
+    const c = scorecard();
+    return `${c.total} promises tracked for ${c.name}, last checked ${day(c.checked)}`;
   },
   nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
   manuals() {
@@ -32,6 +38,10 @@ const FACTS = {
   power() {
     const d = read('sites/power/public/data/inputs.json');
     return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
+  },
+  battles() {
+    const ready = BATTLES.filter((b) => b.ready);
+    return `${ready.length} battles, from ${ready[0].year} to ${ready.at(-1).year}`;
   },
   gamenight() {
     // Games on the Game Night shelf: listed (visible) entries of kind "game".
@@ -45,20 +55,23 @@ const fact = (s) => {
   try { const f = FACTS[s.host]?.(); if (f && !/NaN|undefined|Invalid/.test(f)) return f; } catch { /* fall through to the static line */ }
   return s.fact || '';
 };
-// Banners: a redrawn piece of each site's real screen, built from its data (scripts/banners.mjs).
-const BANNERS = await banners();
-const banner = (s) => `<span class="card__banner">${BANNERS[s.host] || ''}</span>`;
-const card = (s, i) => {
-  const f = fact(s);
-  return `<li><a class="card nk-tap" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">${banner(s)}<span class="card__no" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h3 class="card__name">${esc(s.name)}</h3><span class="card__desc">${esc(s.desc)}</span>${f ? `<span class="card__fact">${esc(f)}</span>` : ''}<span class="card__host">${s.host}.hatethespurs.com${arrow}</span></a></li>`;
-};
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
-const TOP = header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, family: 'none' });
-const FOOT = footer({ credits: 'sites-hub' }) + EGG_SCRIPT;
+// The hub has its own top and bottom (scripts/site-identity.json): the name set as a masthead, no bar, and a large sign-off.
+// The class names, the theme button and the help link are the shared ones, so the family's checks still read them.
+const top = ({ h1 = false, current = '' } = {}) => {
+  const brand = `<a class="nk-top__brand" href="/"><img class="nk-top__icon" src="/favicon-dark.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs</span></a>`;
+  const rows = [
+    `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
+    themeButton('nk-'),
+    `<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}<span>Help</span></a>`,
+  ];
+  return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
+};
+const FOOT = `<footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_SCRIPT;
 
-const page = ({ title, description, h1, lede }) => `<!doctype html>
+const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -66,8 +79,8 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafaf9">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,58 +90,59 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
-</head>
-<body data-impeccable-ignore="hard-offset-shadow">
+${extra}</head>`;
+
+// What each thing on the stage is, for the still picture's description.
+const ART = {
+  receipts: 'A wall of small blocks, one for each promise, coloured by where it stands.',
+  nyctrains: 'A stainless steel 7 train car on a length of track, lights on.',
+  reelmap: 'A globe on a brass stand with a loop of film around it.',
+  manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
+  power: 'The rotor of a gas turbine on two bearings, with rows of steel and copper blades.',
+  gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
+  battles: 'Two armies of small pieces, one closing round the other in a crescent.',
+};
+const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who, total, rows } = scorecard(); return ` data-print="${esc(JSON.stringify({ who, total, rows }))}"`; } catch { return ''; } };
+// The words that go with the wall of blocks: a count and a colour for each status (site.css .key).
+const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
+const section = (s, i) => {
+  const f = fact(s);
+  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}>
+  <img class="site__art" src="/art/${s.host}.webp" width="1200" height="900" alt="${esc(ART[s.host] || '')}"${i ? ' loading="lazy"' : ''}>
+  <div class="site__words">
+    <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
+    <p class="site__desc">${esc(s.desc)}</p>
+    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}${key(s)}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
+  </div>
+</section>`;
+};
+const jumps = sites.map((s) => `<a class="jump jump--${s.host}" href="#${s.host}">${esc(s.name)}</a>`);
+
+fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
+<body class="home">
 <a class="skip" href="#sites">Skip to the sites</a>
-${TOP}
-<div class="page">
+${top({ h1: true })}
 <main id="main">
-<div class="hero">
-  <h1 class="hero__title">${esc(h1)}</h1>
-  <p class="hero__lede">${esc(lede)}</p>
-  <div class="pick"><button class="nk-btn nk-btn--secondary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
+<div class="intro">
+  <p class="intro__line">Small websites I built: ${jumps.slice(0, -1).join(', ')} and ${jumps.at(-1)}.</p>
+  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
-<section class="sites" id="sites" aria-labelledby="sites-title">
-  <h2 class="visually-hidden" id="sites-title">The sites</h2>
-  <ul class="cards">${sites.map(card).join('')}</ul>
-</section>
+<div class="walk" id="sites">
+<div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>
+<div class="walk__sites">
+${sites.map(section).join('\n')}
+</div>
+</div>
 </main>
-</div>
 ${FOOT}
 <script src="/pick.js" defer></script>
 </body>
 </html>
-`;
-
-fs.writeFileSync('public/index.html', page({
-  title: 'Hate the Spurs',
-  description: `Small websites I built: ${list}.`,
-  h1: 'Hate the Spurs',
-  lede: 'Small websites I built for New York politics, subway times, streaming, manuals, power plant costs and party games.',
-}));
-fs.writeFileSync('public/404.html', `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-${THEME_HEAD}
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Page not found - Hate the Spurs</title>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafaf9">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ds/css/tokens.css">
-<link rel="stylesheet" href="/ds/css/base.css">
-<link rel="stylesheet" href="/ds/css/chrome.css">
-<link rel="stylesheet" href="/ds/css/components.css">
-<link rel="stylesheet" href="/site.css">
-</head>
+`);
+fs.writeFileSync('public/404.html', `${head({ title: 'Page not found - Hate the Spurs' })}
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${TOP}
+${top()}
 ${notFound({ name: 'Hate the Spurs' })}
 ${FOOT}
 </body>
@@ -153,29 +167,10 @@ const creditItem = (a) => {
 </section>`;
 };
 fs.mkdirSync('public/credits', { recursive: true });
-fs.writeFileSync('public/credits/index.html', `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-${THEME_HEAD}
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Credits - Hate the Spurs</title>
-<meta name="description" content="Where the data, code and fonts on each Hate the Spurs site come from.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fafaf9">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ds/css/tokens.css">
-<link rel="stylesheet" href="/ds/css/base.css">
-<link rel="stylesheet" href="/ds/css/chrome.css">
-<link rel="stylesheet" href="/site.css">
-</head>
+fs.writeFileSync('public/credits/index.html', `${head({ title: 'Credits - Hate the Spurs', description: 'Where the data, code and fonts on each Hate the Spurs site come from.' })}
 <body>
 <a class="skip" href="#main">Skip to the credits</a>
-${TOP}
+${top()}
 <main id="main" class="nk-textpage">
 <h1>Credits</h1>
 <p class="nk-textpage__lede">Where the data, code and fonts on each site come from, with their licences.</p>
@@ -195,27 +190,10 @@ const faq = [
   ['Where does the data come from?', 'Every site links its Credits from the footer, and the <a href="/credits/">credits page</a> lists the data, code and fonts behind every site with their licences.'],
 ];
 fs.mkdirSync('public/help', { recursive: true });
-fs.writeFileSync('public/help/index.html', `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-${THEME_HEAD}
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Help and FAQ - Hate the Spurs</title>
-<meta name="description" content="What the Hate the Spurs sites are and where their data comes from.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/ds/css/tokens.css">
-<link rel="stylesheet" href="/ds/css/base.css">
-<link rel="stylesheet" href="/ds/css/chrome.css">
-<link rel="stylesheet" href="/site.css">
-</head>
+fs.writeFileSync('public/help/index.html', `${head({ title: 'Help and FAQ - Hate the Spurs', description: 'What the Hate the Spurs sites are and where their data comes from.' })}
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header({ name: 'Hate the Spurs', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, family: 'none', current: '/help/' })}
+${top({ current: '/help/' })}
 <main id="main" class="nk-textpage">
 <h1>Help and FAQ</h1>
 ${faq.map(([q, a]) => `<section class="nk-textpage__section"><h2>${q}</h2>\n<p>${a}</p></section>`).join('\n')}

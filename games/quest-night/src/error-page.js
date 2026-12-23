@@ -11,8 +11,8 @@ export const ERRORS = {
   500: { title: 'Something went wrong', line: 'The server hit an error. Try again in a moment.' },
 };
 
-const HEADER = `<!-- gk-header {"name":"Quest Night"} -->${header({ name: 'Quest Night' })}<!-- /gk-header -->`;
-const FOOTER = `<!-- gk-footer {} -->${footer()}<!-- /gk-footer -->`;
+const HEADER = `<!-- gk-header {"name":"Quest Night","menu":true} -->${header({ name: 'Quest Night', menu: true })}<!-- /gk-header -->`;
+const FOOTER = `<!-- gk-footer {"sites":true} -->${footer({ sites: true })}<!-- /gk-footer -->`;
 const NOTFOUND = `<!-- gk-notfound {"name":"Quest Night"} -->${notFound({ name: 'Quest Night' })}<!-- /gk-notfound -->`;
 
 export const errorPage = ({ status = 404, title, line } = {}) => {
@@ -34,6 +34,7 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/table.css">
 </head>
 <body class="f-std">
 <a class="f-skip" href="#main">Skip to content</a>

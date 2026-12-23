@@ -16,6 +16,7 @@ export const SITES = [
   { name: 'Reelmap', url: 'https://reelmap.hatethespurs.com/' },
   { name: 'Manuals', url: 'https://manuals.hatethespurs.com/' },
   { name: 'Power', url: 'https://power.hatethespurs.com/' },
+  { name: 'Battles', url: 'https://battles.hatethespurs.com/' },
   { name: 'Game Night', url: GAMES_URL },
 ];
 
@@ -26,6 +27,12 @@ const svg = (cls, body) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" h
 // Home of the family (All sites / Game Night): an outlined house, so it reads as "home" on both families.
 export const homeIcon = (cls) => svg(cls, '<path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/>');
 export const helpIcon = (cls) => svg(cls, '<circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/>');
+const gridIcon = (cls) => svg(cls, '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/>');
+export const allIcon = gridIcon;
+// The one menu (owner, 2026-12-22): the top bar is the logo, the name and one button; the way home, light/dark and help are behind it.
+// The browser's popover does the opening, Escape and click-away, so there is no script. items: the rows' HTML, in order.
+export const menu = ({ p, items }) => `<button type="button" class="${p}nav-btn" popovertarget="${p}nav" aria-label="Site menu" title="Menu">${svg(`${p}nav-btn__icon`, '<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`
+  + `<nav class="${p}nav" id="${p}nav" popover aria-label="Site menu">${items.join('')}</nav>`;
 export const searchIcon = (cls) => svg(cls, '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>');
 
 // The family home link's visible label. Its accessible name is the label itself, so what you see is what is announced.
@@ -119,6 +126,33 @@ const TEMPLATE = `
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .$ptheme-toggle__moon{display:none}
   :root:not([data-theme="light"]):not([data-theme="dark"]) .$ptheme-toggle__sun{display:block}}
 @media print{.$ptheme-toggle{display:none}}
+
+/* the one menu (owner, 2026-12-22): one button at the end of the top bar; the rows are full-width controls */
+.$pnav-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:$control-h;height:$control-h;margin:0 0 0 auto;padding:0;
+  border:0;border-radius:$radius;background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.$pnav-btn:hover{background:$wash}
+.$pnav-btn:focus-visible{outline:3px solid $ink;outline-offset:2px}
+.$pnav-btn svg{width:24px;height:24px}
+.$pnav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + $control-h + $s4) max($margin,calc((100% - $maxw) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * $margin);margin:0;padding:$s2;
+  border:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:$radius;background:$bg;color:$ink}
+.$pnav:popover-open{display:grid;gap:$s1}
+.$pnav[popover] > a,.$pnav[popover] > .$ptheme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
+  border-radius:$radius;color:inherit;font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;text-decoration:none}
+.$pnav .$pnav__game{display:grid;gap:$s1;margin-bottom:$s1;padding-bottom:$s2;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg)}
+.$pnav .$pnav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:$control-h;margin:0;padding:$s2 $s3;border:0;border-radius:$radius;background:none;color:inherit;
+  font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.$pnav .$pnav__item:hover{background:$wash}
+.$pnav .$pnav__item:focus-visible{outline:3px solid $ink;outline-offset:-3px}
+.$pnav .$pnav__item--danger{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.$pnav .$pnav__item span + span{font-size:$fs-small;font-weight:$w-regular;color:inherit;opacity:.8}
+.$pnav > a:hover{background:$wash}
+.$pnav > a:focus-visible{outline:3px solid $ink;outline-offset:-3px}
+.$pnav svg{flex:none;width:24px;height:24px}
+.$pnav .$pfamily-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.$pnav > .$ptheme-toggle::after{content:"Dark mode"}
+.$pnav > .$ptheme-toggle[aria-pressed="true"]::after{content:"Light mode"}
+@supports not selector(:popover-open){.$pnav-btn{display:none}.$pnav{display:flex;margin-left:auto}}
+@media print{.$pnav-btn{display:none}}
 
 /* search field: icon inside with real left padding (text starts 48px in, clear of the 20px icon at 16px), the optional
    button outside at the same 52px. No shadow on either. */

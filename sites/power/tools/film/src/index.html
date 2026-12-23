@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Film renderer</title>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three-mesh-bvh":"/node_modules/three-mesh-bvh/build/index.module.js"}}</script>
+<canvas id="c"></canvas>
+<script type="module">
+import { Renderer } from './renderer.js'; import * as shots from './shots.js';
+let R = null;
+window.film = {
+  open(w, h) { R = new Renderer(document.getElementById('c'), w, h); return { tris: R.bodies.map((b) => b.n / 3) }; },
+  async frame(t, view, spp, o, url) { const a = performance.now(); await R.frame(t, view, spp, o); const px = R.pixels(), b = performance.now(); await fetch(url, { method: 'POST', body: px }); return b - a; },
+  labels(view) { const out = []; for (let i = 0; i < 6; i++) { const t = shots.POSTER ? shots.POSTER[i] : i * 4 + 3; out.push(shots.LABELS[i].map(([n, p]) => [n, ...R.project(p, t, view)])); } return out; },
+  project(p, t, view) { return R.project(p, t, view); }, shots,
+};
+</script>

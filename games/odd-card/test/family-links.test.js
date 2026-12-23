@@ -9,9 +9,9 @@ const css = read('styles.css');
 
 test('the chrome is static: the kit header and footer sit in index.html, the help icon goes to /help', () => {
   const html = read('index.html');
-  assert.match(html, /<!-- gk-header \{"name":"Odd Card"\} --><header class="f-header f-header--game">/);
+  assert.match(html, /<!-- gk-header \{"name":"Odd Card","menu":true\} --><header class="f-header f-header--game">/);
   assert.match(html, /<a class="f-header-help" href="\/help"/);
-  assert.match(html, /<!-- gk-footer \{\} --><footer class="f-footer f-footer--game">/);
+  assert.match(html, /<!-- gk-footer \{"sites":true\} --><footer class="f-footer f-footer--game">/);
   assert.ok(!existsSync(new URL('../public/js/games.js', import.meta.url)), 'the old JS header and footer helpers are gone');
   assert.doesNotMatch(app, /allGamesLink|creditsFooter|<header|<footer/, 'no header or footer is rendered from JS');
 });

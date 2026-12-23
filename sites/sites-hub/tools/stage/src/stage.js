@@ -1,0 +1,151 @@
+// The hub's stage: six things standing on one floor, one per site. Scrolling walks from one to the next; dragging turns it.
+// Built into public/stage.js (tools/stage/build.mjs). The page is complete without it: each section has a still picture.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { tally } from './tally.js';
+import { train } from './train.js';
+import { globe } from './globe.js';
+import { booklet } from './booklet.js';
+import { rotor } from './rotor.js';
+import { games } from './games.js';
+import { battle } from './battle.js';
+import { clamp, smooth } from './kit.js';
+
+const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
+const GAP = 14;
+
+export async function mount(canvas, sections, { still = false, only = null } = {}) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: still });
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
+  const sun = new THREE.DirectionalLight('#ffffff', 2.6), rim = new THREE.DirectionalLight('#bcd4ff', 1.1), sky = new THREE.HemisphereLight('#ffffff', '#4a5160', 0.5);
+  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 7; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
+  scene.add(sun, sun.target, rim, sky);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(GAP * 8, 30), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * 2.5; floor.receiveShadow = true; scene.add(floor);
+
+  // the canvas faces the sites' own type, so wait for it before drawing on canvases
+  await Promise.allSettled([document.fonts.load('400 40px "Young Serif"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('700 40px "Familjen Grotesk"')]);
+
+  const items = sections.map((el, i) => {
+    const data = JSON.parse(el.dataset.print || '{}');
+    const thing = MAKE[el.dataset.site](data);
+    const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
+    turn.visible = !only || only === el.dataset.site;
+    return { el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) };
+  });
+  for (const it of items) { it.thing.act(1); it.box.setFromObject(it.thing.group); it.box.getSize(it.size); }
+
+  const theme = () => {
+    const dark = still ? document.documentElement.dataset.theme === 'dark' : getComputedStyle(canvas).getPropertyValue('--stage-dark').trim() === '1';
+    renderer.toneMappingExposure = dark ? 0.92 : 1.02;
+    scene.environmentIntensity = dark ? 0.5 : 0.62;
+    sun.intensity = dark ? 1.8 : 1.7; sky.intensity = dark ? 0.2 : 0.35; rim.intensity = dark ? 2.2 : 0.9;
+    floor.material.opacity = dark ? 0.55 : 0.17;
+  };
+
+  let W = 0, H = 0, wide = false;
+  const resize = () => {
+    W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
+    // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
+    renderer.setPixelRatio(still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H))));
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+  };
+
+  // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
+  const frame = (i) => {
+    const it = items[i], c = it.box.getCenter(new THREE.Vector3());
+    // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
+    // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
+    const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 : 0.8;
+    const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const w = Math.hypot(it.size.x, it.size.z * 0.55);
+    const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
+    const half = Math.tan(fov) * dist;
+    const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
+    const lift = still ? 0.04 : wide ? -0.12 : -0.02;
+    return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
+  };
+  const look = new THREE.Vector3();
+  const aim = (at) => {
+    const i = Math.floor(clamp(at, 0, items.length - 1)), j = Math.min(items.length - 1, i + 1), k = smooth((at - i - 0.12) / 0.76);
+    const a = frame(i), b = frame(j), m = (p) => a[p] + (b[p] - a[p]) * k;
+    const d = m('dist') + Math.sin(Math.PI * k) * 3.4;
+    look.set(m('x'), m('y'), m('z'));
+    camera.position.set(look.x, look.y + d * 0.2, look.z + d * 0.98);
+    camera.lookAt(look);
+    camera.updateProjectionMatrix();
+    const near = i * GAP + (j - i) * GAP * k;
+    sun.target.position.set(near, 0, 0); sun.position.set(near - 3.5, 7, 4.5); rim.position.set(4, 3, -5);
+  };
+
+  // On the first screen of a wide window the words above push the canvas down, so its foot is below the fold. Draw the
+  // thing higher by half that, which centres it in the part you can see.
+  const hidden = () => (wide && !still ? Math.round(Math.max(0, canvas.getBoundingClientRect().top) / 2) : 0);
+  const draw = (at) => {
+    const off = hidden();
+    if (off) camera.setViewOffset(W, H, 0, off, W, H); else camera.clearViewOffset();
+    aim(at); renderer.render(scene, camera);
+  };
+
+  // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
+  if (still) {
+    resize(); theme();
+    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.dataset.site === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); draw(i); return canvas.toDataURL('image/png'); } };
+  }
+
+  // how far along the page we are, in sections: 0 is the first, 1.5 is half way from the second to the third
+  const where = () => {
+    const mid = innerHeight * 0.5;
+    const tops = items.map((it) => it.el.getBoundingClientRect());
+    const c = tops.map((r) => r.top + r.height / 2);
+    if (mid <= c[0]) return 0;
+    for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
+    return c.length - 1;
+  };
+
+  let lastOff = -1, at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
+  let drag = null, vel = 0, dirty = true;
+  const tick = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (seen && !lost && !document.hidden) {
+      const target = where();
+      let moving = dirty;
+      const off = hidden();
+      if (off !== lastOff) { lastOff = off; moving = true; }
+      if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
+      const i = Math.round(at), it = items[i];
+      if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = true; }
+      if (!drag && Math.abs(vel) > 0.0004) { it.turn.rotation.y += vel; vel *= 0.92; moving = true; }
+      // things left behind settle back to their good side and replay when you return
+      items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { o.turn.rotation.y = 0; o.age = 0; } });
+      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; } }
+    }
+    requestAnimationFrame(tick);
+  };
+
+  // the first section is only as tall as the room left under the words (site.css)
+  const room = () => document.documentElement.style.setProperty('--above', `${Math.round(sections[0].getBoundingClientRect().top + scrollY)}px`);
+  resize(); theme(); room(); at = where();
+  addEventListener('resize', () => { resize(); room(); dirty = true; });
+  new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(canvas);
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; document.documentElement.classList.remove('has-stage'); });
+  // drag sideways to turn the thing in front of you; up and down still scrolls the page
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; vel = 0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; items[Math.round(at)].turn.rotation.y += vel; dirty = true; });
+  for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
+  draw(at);
+  requestAnimationFrame(tick);
+  document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site;
+  return { draw: () => draw(at) };
+}

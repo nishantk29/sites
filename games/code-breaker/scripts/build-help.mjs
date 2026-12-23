@@ -16,21 +16,22 @@ const SHELL_TOP = `<!doctype html>
 <title>How to play | Code Breaker</title>
 <meta name="description" content="How to play Code Breaker, a puzzle for one player.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#272C3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#272C3F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/table.css">
 </head>
 <body class="f-std">
 <a class="f-skip" href="#main">Skip to content</a>
-<!-- gk-header {"name":"Code Breaker"} --><!-- /gk-header -->
+<!-- gk-header {"name":"Code Breaker","menu":true} --><!-- /gk-header -->
 <main id="main" class="f-textpage">
 `;
 const SHELL_BOTTOM = `
 </main>
-<!-- gk-footer {} --><!-- /gk-footer -->
+<!-- gk-footer {"sites":true} --><!-- /gk-footer -->
 </body>
 </html>
 `;

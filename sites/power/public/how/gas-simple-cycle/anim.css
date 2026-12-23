@@ -1,104 +1,18 @@
-/* How a gas peaker works: the diagram, its controls and the key numbers. Self-contained: nothing here is shared with
-   another technology's page. Flat colour, 3px ink strokes (non-scaling, so they stay 3px at any size), no resting shadow. */
-.sc{
-  --sc-air:#2f6fe0; --sc-hot:#e8590c; --sc-flame:#f59f00; --sc-fuel:#7c4dde; --sc-power:#f2c200;
-  --sc-hl:color-mix(in srgb,var(--accent) 24%,var(--surface));
-}
-:root[data-theme="dark"] .sc{--sc-air:#6ea2ff; --sc-hot:#ff8a3d; --sc-fuel:#a98bff; --sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sc{--sc-air:#6ea2ff; --sc-hot:#ff8a3d; --sc-fuel:#a98bff; --sc-hl:color-mix(in srgb,var(--accent) 55%,var(--surface))}}
+/* The gas turbine page: its key-number rows. The 3D stage is in /how/machine.css. */
+.sc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.sc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sc-crumb{font-size:var(--fs-sub)}
 .sc-crumb a,.sc-a,.sc-kn__s a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .sc-crumb a{display:inline-flex;align-items:center;min-height:var(--tap)}
-
-/* the stage: diagram on top on phones, diagram and steps side by side from 960px */
-.sc-stage{display:grid;gap:var(--card-gap)}
-.sc-fig{margin:0;padding:var(--s3);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
-.sc-svg{display:block;width:100%;height:auto;max-height:70vh}
-.sc-side{display:grid;gap:var(--card-gap);align-content:start}
-@media (min-width:960px){
-  .sc-stage{grid-template-columns:minmax(0,1.7fr) minmax(18rem,1fr);align-items:start}
-}
-
-/* the isometric figure (drawn with the anatomy kit): faces shade from the page's own surface and ink, so it follows light and dark */
-.sc-fig{--gx-base:var(--surface);--gx-ink:var(--ink)}
-.sc-svg{overflow:visible}
-.sc-svg .iso-fill,.sc-svg .iso-top{fill:var(--gx-base)}
-.sc-svg .iso-shade[data-shade="3"]{fill:color-mix(in srgb,var(--gx-ink) 6%,var(--gx-base))}
-.sc-svg .iso-shade[data-shade="2"]{fill:color-mix(in srgb,var(--gx-ink) 12%,var(--gx-base))}
-.sc-svg .iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--gx-ink) 19%,var(--gx-base))}
-.sc-svg .iso-shade[data-shade="0"]{fill:color-mix(in srgb,var(--gx-ink) 27%,var(--gx-base))}
-.sc-svg .iso-solid[data-seamless]>.iso-shade,.sc-svg .iso-solid[data-seamless]>.iso-top{stroke:none}
-.sc-svg [data-seamless] path.iso-top,.sc-svg [data-seamless] path.iso-shade{stroke-width:.6px;stroke:currentColor}
-.sc-svg [data-seamless] path.iso-top{color:var(--gx-base)}
-.sc-svg [data-seamless] path.iso-shade[data-shade="3"]{color:color-mix(in srgb,var(--gx-ink) 6%,var(--gx-base))}
-.sc-svg [data-seamless] path.iso-shade[data-shade="2"]{color:color-mix(in srgb,var(--gx-ink) 12%,var(--gx-base))}
-.sc-svg [data-seamless] path.iso-shade[data-shade="1"]{color:color-mix(in srgb,var(--gx-ink) 19%,var(--gx-base))}
-.sc-svg [data-seamless] path.iso-shade[data-shade="0"]{color:color-mix(in srgb,var(--gx-ink) 27%,var(--gx-base))}
-.sc-svg .iso-line{fill:none;stroke:color-mix(in srgb,var(--gx-ink) 30%,transparent);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.sc-svg .iso-line[data-tone="hi"]{stroke:var(--gx-ink);stroke-width:1.5px}
-.sc-svg .iso-line[data-tone="mid"]{stroke:color-mix(in srgb,var(--gx-ink) 55%,transparent)}
-.sc-svg .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--gx-ink) 18%,transparent)}
-.sc-svg .iso-line.gx-pipe{stroke-width:5px}
-.sc-svg .iso-wire-end{fill:var(--gx-base);stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
-.sc-svg .iso-dots circle{fill:var(--gx-ink);opacity:.7}
-.sc-svg .gx-part.sc-on{--gx-base:color-mix(in srgb,var(--accent) 30%,var(--surface))}
-.sc-svg .gx-label{fill:var(--ink);font-family:inherit;font-size:22px;font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
-.sc-svg .gx-label.sc-on{font-weight:800}
-.sc-svg .gx-blade{stroke:var(--gx-ink);stroke-width:2.4px;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.sc-svg .gx-blade.sc-back{stroke:color-mix(in srgb,var(--gx-ink) 35%,transparent)}
-.sc-svg .gx-blade.sc-on{stroke:var(--accent)}
-.sc-svg .gx-pole{stroke:var(--gx-ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
-.sc-svg .gx-pole--n{fill:var(--sc-hot)}
-.sc-svg .gx-pole--s{fill:var(--sc-air)}
-.sc-svg .gx-flame{fill:var(--sc-flame);stroke:var(--ink);stroke-width:1.2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.sc-svg .gx-flame--core{fill:var(--sc-hot)}
-.sc-svg .sc-dot{stroke:var(--ink);stroke-width:1.2px;vector-effect:non-scaling-stroke}
-.sc-svg .sc-dot--air{fill:var(--sc-air)}
-.sc-svg .sc-dot--hot{fill:var(--sc-hot)}
-.sc-svg .sc-dot--fuel{fill:var(--sc-fuel)}
-.sc-svg .sc-dot--power{fill:var(--sc-power)}
-
-/* what is happening now */
-.sc-now{display:grid;gap:var(--s2);padding:var(--card-pad);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control)}
-.sc-now__n{font-size:var(--fs-sub);color:var(--ink-2)}
-.sc-now__t{font-size:var(--fs-title3);line-height:var(--lh-title3);font-weight:var(--w-heavy)}
-.sc-now__c{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2);max-width:var(--measure)}
-
-/* controls */
-.sc-ctrl{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.sc-ctrl[hidden]{display:none}
-.sc-ctrl .nk-btn{min-width:var(--tap)}
-.sc-ib{padding-inline:var(--s3)}
-.sc-ib svg{width:var(--s5);height:var(--s5);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.sc-play{flex:1 1 7rem}
-.sc-reduced .sc-play{display:none}
-
-/* the list of steps: each one jumps the diagram there */
-.sc-steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);counter-reset:sc}
-.sc-step{counter-increment:sc;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--s3);width:100%;min-height:var(--tap);
-  padding:var(--s2) var(--s3);text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:var(--line) solid var(--ink);border-radius:var(--r-control);cursor:pointer}
-.sc-step::before{content:counter(sc);grid-row:1 / span 2;display:inline-grid;place-items:center;width:var(--s6);height:var(--s6);border:var(--line) solid var(--ink);border-radius:var(--r-control);font-weight:var(--w-heavy)}
-.sc-step:disabled{cursor:default}
-.sc-step__t{font-weight:var(--w-heavy)}
-.sc-step__c{display:none;font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink-2)}
-.sc-step:disabled .sc-step__c{display:block} /* no script: the list is the whole explanation */
-.sc-step[aria-current="step"]{background:var(--sc-hl)}
-.sc-step[aria-current="step"]::before{background:var(--ink);color:var(--surface)}
-.sc-step:focus-visible,.sc-ctrl .nk-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media (hover:hover){.sc-step:not(:disabled):not([aria-current="step"]):hover{background:var(--bg-alt)}}
-
-/* the efficiency bar */
 .sc-meter{display:grid;gap:var(--s2);max-width:var(--measure)}
-.sc-meter__bar{height:var(--s6);background:var(--bg-alt);border:var(--line) solid var(--ink);border-radius:var(--r-control);overflow:hidden}
-.sc-meter__fill{display:block;height:100%;background:var(--sc-power);border-right:var(--line) solid var(--ink)}
+.sc-meter__bar{height:var(--s6);background:var(--bg-alt);border:var(--line) solid var(--rule);border-radius:var(--r-control);overflow:hidden}
+.sc-meter__fill{display:block;height:100%;background:var(--ink);border-right:var(--line) solid var(--rule)}
 .sc-meter__k{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2) var(--s4);font-size:var(--fs-sub);color:var(--ink-2)}
 .sc-meter__k strong{color:var(--ink);font-size:var(--fs-body)}
 
 /* key numbers: a list of rows, value on the left, what it is and where it came from on the right */
-.sc-kn{list-style:none;margin:0;padding:0;display:grid;border-top:var(--line) solid var(--ink)}
-.sc-kn__row{display:grid;gap:var(--s2) var(--s5);padding:var(--s4) 0;border-bottom:var(--line) solid var(--ink)}
+.sc-kn{list-style:none;margin:0;padding:0;display:grid;border-top:var(--line) solid var(--rule)}
+.sc-kn__row{display:grid;gap:var(--s2) var(--s5);padding:var(--s4) 0;border-bottom:var(--line) solid var(--rule)}
 .sc-kn__v{font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:var(--w-heavy);font-variant-numeric:tabular-nums}
 .sc-kn__u{font-size:var(--fs-sub);font-weight:var(--w-regular);color:var(--ink-2)}
 .sc-kn__l{font-weight:var(--w-heavy)}

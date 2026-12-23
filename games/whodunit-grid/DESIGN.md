@@ -16,3 +16,8 @@ Room colours are set in `public/styles.css` (`--wd-r0` to `--wd-r4`) with a lett
 ## Exceptions
 
 - Mansion cells use fixed room tints and a pattern per room, not the accent colour.
+
+## The table look
+
+Whodunit grid wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a leaf green: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

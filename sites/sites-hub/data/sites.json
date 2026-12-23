@@ -33,5 +33,11 @@
     "name": "Game Night",
     "desc": "Party games for people in the same room. Most run on one phone passed around.",
     "fact": "Party games for one shared phone"
+  },
+  {
+    "host": "battles",
+    "name": "Battles",
+    "desc": "Ten famous battles as moving pictures, each drawn in the art of its own place and time.",
+    "fact": "Battles from 216 BC to 1942"
   }
 ]

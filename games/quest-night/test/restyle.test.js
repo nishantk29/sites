@@ -93,7 +93,7 @@ test('home: the Game Night link is still there, at the top (the kit header is st
   const app = rd('js/app.js');
   assert.match(app, /return `<main id="main" class="f-wrap home">/);
   const idx = rd('index.html');
-  assert.match(idx, /<!-- gk-header \{"name":"Quest Night"\} --><header class="f-header f-header--game">[\s\S]*class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/"/);
+  assert.match(idx, /<!-- gk-header \{"name":"Quest Night","menu":true\} --><header class="f-header f-header--game">[\s\S]*class="f-nav-btn"/);
   assert.ok(idx.indexOf('<!-- gk-header') < idx.indexOf('<div id="app">'), 'the top bar sits outside the app container, so re-renders never rebuild it');
   const hdr = rd('js/error-screen.js');
   assert.match(hdr, /export const HUB_URL = 'https:\/\/gamenight\.hatethespurs\.com';/);

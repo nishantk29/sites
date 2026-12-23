@@ -56,3 +56,8 @@ The room screens (make, join, lobby, room bar, phone settings) come from `packag
 
 - The accent stays teal in dark mode (the hub itself switches its ink accent to cream) because teal is this game's identity.
 - Light-mode `--f-danger` is darker than the kit default.
+
+## The table look
+
+Last Letter wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a deep cyan: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

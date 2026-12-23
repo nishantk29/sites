@@ -451,6 +451,37 @@ Reused code, fonts and data:
 
 An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces.
 
+## Battles
+
+`sites/battles`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Besley (typeface)](https://github.com/indestructible-type/Besley), SIL Open Font License 1.1. Files: `public/fonts/besley-latin-700-normal.woff2`, `public/fonts/besley-latin-600-italic.woff2`, `public/fonts/besley-OFL.txt`
+- [OpenStreetMap roads and streams round Gettysburg, simplified](https://www.openstreetmap.org/copyright), Open Database License 1.0. Files: `public/js/gettysburg/ways.js`
+- [Cinzel (typeface)](https://github.com/NDISCOVER/Cinzel), SIL Open Font License 1.1. Files: `public/fonts/cinzel-latin-700-normal.woff2`, `public/fonts/cinzel-OFL.txt`
+- [Grenze Gotisch (typeface)](https://github.com/Omnibus-Type/Grenze-Gotisch), SIL Open Font License 1.1. Files: `public/fonts/grenze-gotisch-latin-700-normal.woff2`, `public/fonts/grenze-gotisch-OFL.txt`
+- [Literata (typeface)](https://github.com/googlefonts/literata), SIL Open Font License 1.1. Files: `public/fonts/literata-latin-400-normal.woff2`, `public/fonts/literata-latin-400-italic.woff2`, `public/fonts/literata-latin-600-normal.woff2`, `public/fonts/literata-macron-400-normal.woff2`, `public/fonts/literata-OFL.txt`
+- [Zen Antique (typeface)](https://github.com/googlefonts/zen-antique), SIL Open Font License 1.1. Files: `public/fonts/zen-antique-subset-400-normal.woff2`, `public/fonts/zen-antique-OFL.txt`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Natural Earth 1:110m land (home page map)](https://www.naturalearthdata.com/), Public domain. Files: `map-data.mjs`, `scripts/build-map.mjs`
+- [Ibarra Real Nova (typeface)](https://github.com/googlefonts/ibarrareal), SIL Open Font License 1.1. Files: `public/fonts/ibarra-real-nova-latin-700-normal.woff2`, `public/fonts/ibarra-real-nova-latin-600-italic.woff2`, `public/fonts/ibarra-real-nova-OFL.txt`
+- [Aref Ruqaa (typeface, First Panipat's headings)](https://github.com/alif-type/aref-ruqaa), SIL Open Font License 1.1. Files: `public/fonts/aref-ruqaa-latin-700-normal.woff2`, `public/fonts/aref-ruqaa-OFL.txt`
+- [Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)](https://github.com/notofonts/nastaliq), SIL Open Font License 1.1. Files: `public/fonts/noto-nastaliq-urdu-panipat.woff2`, `public/fonts/noto-nastaliq-urdu-OFL.txt`
+- [Abyssinica SIL (typeface)](https://software.sil.org/abyssinica/), SIL Open Font License 1.1. Files: `public/fonts/abyssinica-sil-latin-400-normal.woff2`, `public/fonts/abyssinica-sil-ethiopic-400-normal.woff2`, `public/fonts/abyssinica-sil-OFL.txt`
+- [Della Respira (typeface)](https://github.com/google/fonts/tree/main/ofl/dellarespira), SIL Open Font License 1.1. Files: `public/fonts/della-respira-latin-400-normal.woff2`, `public/fonts/della-respira-OFL.txt`
+- [Prata (typeface)](https://github.com/cyrealtype/Prata), SIL Open Font License 1.1. Files: `public/fonts/prata-latin-400-normal.woff2`, `public/fonts/prata-OFL.txt`
+- [Terrain Tiles (ground heights for Austerlitz: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM courtesy of the U.S. Geological Survey)](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), Open data, attribution required. Files: `public/austerlitz/ground.webp`
+- [ZCOOL XiaoWei (typeface, Red Cliffs headings, Latin subset)](https://github.com/googlefonts/zcool-xiaowei), SIL Open Font License 1.1. Files: `public/fonts/zcool-xiaowei-latin.woff2`, `public/fonts/zcool-xiaowei-OFL.txt`
+- [Ma Shan Zheng (typeface, Red Cliffs place names, subset of nine characters)](https://github.com/googlefonts/mashanzheng), SIL Open Font License 1.1. Files: `public/fonts/ma-shan-zheng-red-cliffs.woff2`, `public/fonts/ma-shan-zheng-OFL.txt`
+
+Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
+
 ## Manuals
 
 `sites/manuals`
@@ -502,10 +533,14 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Geist (typeface of the shared footer, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Archivo (typeface for headings; cut down to one width and the weights 500 to 800)](https://github.com/Omnibus-Type/Archivo), SIL Open Font License 1.1. Files: `public/fonts/archivo-latin-wdth112-wght.woff2`, `public/fonts/archivo-OFL.txt`
+- [IBM Plex Sans (typeface for text, tables, labels and inputs)](https://github.com/IBM/plex), SIL Open Font License 1.1. Files: `public/fonts/ibm-plex-sans-latin-wght.woff2`, `public/fonts/ibm-plex-sans-OFL.txt`
+- [three.js (3D drawing library; built into the gas turbine page's script)](https://github.com/mrdoob/three.js), MIT. Files: `public/how/gas-simple-cycle/scene.js`, `public/how/gas-simple-cycle/three-LICENSE.txt`
+- [Anatomy (isometric drawing kit; the plant drawings were built with it, and its drawing styles and camera maths are in the plant pages)](https://github.com/wheresryan22/anatomy), MIT. Files: `public/how/*/anim.css`, `public/how/*/anim.js`, `public/how/*/index.html`
 
-Cost figures come from public EIA, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json. Nothing is redistributed beyond the figures quoted.
+Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted.
 
 ## Policy Receipts
 
@@ -537,6 +572,7 @@ Reused code, fonts and data:
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
 - [Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)](https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1. Files: `public/fonts/instrument-sans-latin-var.woff2`, `public/fonts/instrument-sans-latin-ext-var.woff2`, `public/fonts/instrument-sans-OFL.txt`
 - [Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
+- [Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film](https://github.com/topojson/world-atlas), Public domain (Natural Earth); world-atlas ISC, three.js MIT. Files: `public/img/globe-film.webp`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
 Uses TMDB data and image.tmdb.org images through a validated proxy.
@@ -554,6 +590,9 @@ Reused code, fonts and data:
 - [Young Serif (typeface for the headings)](https://github.com/noirblancrouge/YoungSerif), SIL Open Font License 1.1. Files: `public/fonts/young-serif-400.woff2`, `public/fonts/young-serif-OFL.txt`
 - [Familjen Grotesk (typeface for the text)](https://github.com/Familjen-Sthlm/Familjen-Grotesk), SIL Open Font License 1.1. Files: `public/fonts/familjen-grotesk-var.woff2`, `public/fonts/familjen-grotesk-OFL.txt`
 - [Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
-- [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [three.js (draws the 3D scene on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/stage-3d.js`, `public/stage-LICENSES.txt`
+- [topojson-client (reads the map on the globe)](https://github.com/topojson/topojson-client), ISC. Files: `public/stage-3d.js`
+- [world-atlas, from Natural Earth (the land shapes on the globe)](https://github.com/topojson/world-atlas), ISC; Natural Earth data is public domain. Files: `public/stage-3d.js`
 
-The card banners are redrawn from our own sites (scripts/banners.mjs). The design-system copy in public/ds is first-party.
+The 3D objects and their pictures are modelled for this site (tools/stage). The design-system copy in public/ds is first-party.
