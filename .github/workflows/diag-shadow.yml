@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: ['base', 'no-preload', 'no-sw-listener']
+        app: ['games/brass-wallet games/clue-board games/council-night games/imposter-night', 'games/mafia-night games/odd-card games/quest-night games/hub']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,4 +38,4 @@ jobs:
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || true
       - name: Hunt the hang
-        run: VARIANT=${{ matrix.variant }} N=300 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs
+        run: for a in ${{ matrix.app }}; do APP=$a VARIANT=base N=100 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang2.mjs | grep -E '^RESULT|^hang #' | head -8 | sed "s|^|$a |"; done

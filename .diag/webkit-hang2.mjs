@@ -1,7 +1,7 @@
 // TEMPORARY: hub's page sequence in WebKit, many times, against a served copy of the page (no request interception), one variant per job.
 import fs from 'node:fs'; import net from 'node:net'; import path from 'node:path'; import { spawn, execSync } from 'node:child_process'; import { createRequire } from 'node:module';
 const ROOT = process.cwd(); const pw = createRequire(process.env.PW_DIR + '/')('playwright');
-const variant = process.env.VARIANT || 'base'; const N = +(process.env.N || 400); const src = 'games/hub'; const dst = 'games/hub';
+const variant = process.env.VARIANT || 'base'; const N = +(process.env.N || 400); const src = process.env.APP || 'games/hub'; const dst = src;
 const idx = path.join(ROOT, dst, 'public/index.html'); let html = fs.readFileSync(idx, 'utf8');
 const fixes = {
   base: (h) => h,
@@ -25,5 +25,5 @@ for (let n = 0; n < N; n++) {
   }
   await ctx.close();
 }
-console.log(`RESULT ${variant}: ${hangs} hangs in ${loads} loads (${((Date.now() - t0) / 1000).toFixed(0)}s)`, JSON.stringify(where));
+console.log(`RESULT ${src} ${variant}: ${hangs} hangs in ${loads} loads (${((Date.now() - t0) / 1000).toFixed(0)}s)`, JSON.stringify(where));
 await browser.close(); try { process.kill(-child.pid); } catch {} process.exit(0);
