@@ -59,7 +59,12 @@ ${quiet}{cursor:pointer}
 ${quiet}${live}:not(:has(input:checked)):active{background-color:color-mix(in srgb,${L.ink} ${t('wash-press')},transparent)}
 ${is([...L.raised, ...L.quiet, ...L.field])}:focus-visible{outline:${t('ring')} ${L.ink};outline-offset:${t('ring-offset')}}
 ${is([...L.raised, ...L.quiet, ...L.field])}${dead}{opacity:${t('disabled')};cursor:not-allowed;transform:none;box-shadow:none}
+/* loading: aria-busy on a button keeps its label, ignores taps and adds a small ring after it. The ring turns a finite 75 times at 400ms (30 s), never forever (AGENTS.md: no endless motion). */
+.${p}btn[aria-busy="true"]{pointer-events:none;cursor:progress}
+.${p}btn[aria-busy="true"]::after{content:"";flex:none;width:18px;height:18px;margin-left:var(--${p}space-s2);border:2px solid currentColor;border-right-color:transparent;border-radius:${p === 'f-' ? 'var(--f-r-round)' : '50%'};animation:${p}btn-spin .4s linear 75}
+@keyframes ${p}btn-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){${raised}{transition:none}${raised}${live}:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.${p}btn[aria-busy="true"]::after{animation:none}}
 /* Cross-document view transitions: a short cross-fade between pages, one ease, off under reduced motion (AGENTS.md, Motion). */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:${t('hover-ms')};animation-timing-function:${t('ease')}}`;
