@@ -286,5 +286,16 @@ window.GAMES = [
     about: "Original arcade games saved on your phone. They work with no signal, on a car trip or a plane.",
     color: "#EFCB6A", ink: "#111113",
     mark: '<rect x="8" y="10" width="10" height="6"/><rect x="19" y="10" width="10" height="6"/><rect x="30" y="10" width="10" height="6"/><circle cx="24" cy="26" r="3.500"/><rect x="14" y="38" width="20" height="5" rx="2"/>'
+  },
+  {
+    id: "slacktide", visible: false, kind: "game",
+    name: "Slack Tide",
+    href: "https://slacktide.hatethespurs.com",
+    players: "2-4 players", min: 2, max: 4,
+    situations: ["living-room"], styles: ["own-phones", "one-phone"],
+    tag: "Take from the tide. Fill your pool.",
+    about: "A tile-drafting game for a TV and phones. Take creatures from three currents and let them sink into your pool.",
+    color: "#1FA6B8", ink: "#111113",
+    mark: '<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M9 19c5-4 10-4 15 0s10 4 15 0M9 29c5-4 10-4 15 0s10 4 15 0"/><circle cx="24" cy="39" r="4"/>'
   }
 ];

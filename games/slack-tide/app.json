@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 270,
+      "id": "slacktide",
+      "visible": false,
+      "kind": "game",
+      "name": "Slack Tide",
+      "href": "https://slacktide.hatethespurs.com",
+      "players": "2-4 players",
+      "min": 2,
+      "max": 4,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "own-phones",
+        "one-phone"
+      ],
+      "tag": "Take from the tide. Fill your pool.",
+      "about": "A tile-drafting game for a TV and phones. Take creatures from three currents and let them sink into your pool.",
+      "color": "#1FA6B8",
+      "ink": "#111113",
+      "mark": "<path fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" d=\"M9 19c5-4 10-4 15 0s10 4 15 0M9 29c5-4 10-4 15 0s10 4 15 0\"/><circle cx=\"24\" cy=\"39\" r=\"4\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "slacktide.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Slack Tide",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "The name, theme, rules, scoring, drawings and code were made for this game."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}
