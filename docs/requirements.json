@@ -1314,6 +1314,15 @@
       "check": "sites/battles/test/lessons.test.mjs",
       "status": "enforced",
       "note": "Covers all ten battle pages: a lesson per chapter, the idea in one sentence, where else it was used. Red Cliffs also has its own what-if test."
+    },
+    {
+      "id": "R-148",
+      "rule": "Every app, game and site wears one header: a 56px bar, the same logo tile and menu button in the same place, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "scripts/header-consistency.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

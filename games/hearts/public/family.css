@@ -165,7 +165,7 @@
    Put buttons and links on the right in .f-header-actions. ---- */
 .f-header{display:flex;align-items:center;gap:var(--f-s3);box-sizing:border-box;min-height:var(--f-header-h);
   padding:0 max(var(--f-frame-pad),env(safe-area-inset-right)) 0 max(var(--f-frame-pad),env(safe-area-inset-left));
-  border-bottom:var(--f-border) solid var(--f-ink);background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
+  box-shadow:inset 0 calc(-1 * var(--f-border)) 0 var(--f-ink);background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 .f-header a,.f-header button{min-height:var(--f-tap);min-width:var(--f-tap);display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
 .f-header-title{font-family:var(--f-display-font);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);letter-spacing:-.01em;margin:0}
 .f-header-actions{display:flex;align-items:center;gap:var(--f-s2);margin-left:auto}
