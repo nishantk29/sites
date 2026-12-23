@@ -73,7 +73,7 @@ main.battle { padding: 0; }
 body .nk-foot { border: 0; border-top: 2px solid #c22f16; background: #07050a; color: #f6e9d4; margin-top: 0; padding-block: var(--s5); }
 body .nk-foot a { color: #f6e9d4; }
 body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px; }
-body .nk-foot .nk-foot__credit-link { color: var(--ink-3); }
+body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 
 @media (max-width: 899px) {
   .theatre .title p { display: none; }
