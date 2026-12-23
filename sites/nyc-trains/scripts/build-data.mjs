@@ -10,6 +10,7 @@ import path from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { SUBWAY_ROUTE_FEED } from '../src/lib/feeds.js';
 import { parseCsv, PATH_CODES } from './gtfs-lib.mjs';
+import { countDaytime, regularPairs } from './regular-service.mjs';
 
 const SOURCES = {
   subway: 'https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip',
@@ -45,14 +46,25 @@ const round5 = (n) => Math.round(n * 1e5) / 1e5;
 async function subway() {
   const z = await getZip('subway');
   const routes = csv(z, 'routes.txt');
-  const trips = new Map(csv(z, 'trips.txt').map((t) => [t.trip_id, t.route_id]));
+  const trips = new Map(csv(z, 'trips.txt').map((t) => [t.trip_id, { route: t.route_id, service: t.service_id }]));
   const stops = csv(z, 'stops.txt');
+  // Only regular daytime service counts (see regular-service.mjs): a rare detour is not a transfer.
+  const parentOf = (id) => id.replace(/[NS]$/, '');
+  const regular = regularPairs(countDaytime(csv(z, 'stop_times.txt'), trips, parentOf));
+  const regularParents = new Set([...regular].map((k) => k.split('|')[0]));
   const parentRoutes = new Map();
-  for (const st of csv(z, 'stop_times.txt')) {
-    const r = trips.get(st.trip_id); if (!r) continue;
-    const parent = st.stop_id.replace(/[NS]$/, '');
+  for (const key of regular) {
+    const [parent, r] = key.split('|');
     if (!parentRoutes.has(parent)) parentRoutes.set(parent, new Set());
     parentRoutes.get(parent).add(r);
+  }
+  // A station with no regular daytime service (open only late at night) keeps every route that stops there.
+  for (const st of csv(z, 'stop_times.txt')) {
+    const t = trips.get(st.trip_id); if (!t) continue;
+    const parent = parentOf(st.stop_id);
+    if (regularParents.has(parent)) continue;
+    if (!parentRoutes.has(parent)) parentRoutes.set(parent, new Set());
+    parentRoutes.get(parent).add(t.route);
   }
   const parents = stops.filter((s) => s.location_type === '1').map((s) => ({
     id: s.stop_id, name: s.stop_name, lat: +s.stop_lat, lon: +s.stop_lon,
