@@ -1290,6 +1290,15 @@
     },
     {
       "id": "R-145",
+      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-146",
       "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
       "source": "coordinator ask 2026-12-23 (navigation score)",
       "scope": "all",
