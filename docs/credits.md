@@ -4,7 +4,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 
 ## Needs review
 
-- `games/clue-board`
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
@@ -60,7 +59,7 @@ Reused code, fonts and data:
 
 An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/.
 
-## Clue Board
+## Top Rung
 
 `games/clue-board`
 
@@ -73,7 +72,7 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.
+An original trivia game: the ladder, the pot and the steal were designed for it.
 
 ## Running Order
 

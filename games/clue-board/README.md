@@ -1,4 +1,4 @@
-# Clue Board
+# Top Rung
 
 A trivia board game for the living room. Six categories, five clues each, two rounds, wager clues and a secret-wager final. A phone or a laptop on the TV is the board; everyone else buzzes in from their own phone with a 6-letter room code. The Host judges right or wrong.
 
