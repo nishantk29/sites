@@ -37,7 +37,7 @@ export const KIND_LABEL = {
 };
 
 // Brands that make one sort of thing, for titles that don't say which.
-const BRAND_TYPE = { Roland: 'Audio and DJ', Korg: 'Audio and DJ', Shure: 'Audio and DJ', Dyson: 'Heating, cooling and cleaning', Nintendo: 'Games consoles' };
+const BRAND_TYPE = { Roland: 'Audio and DJ', Korg: 'Audio and DJ', Shure: 'Audio and DJ', Dyson: 'Heating, cooling and cleaning', Nintendo: 'Games consoles', IKEA: 'Furniture', Ashley: 'Furniture', 'La-Z-Boy': 'Furniture', Sauder: 'Furniture', 'Bush Furniture': 'Furniture', 'Herman Miller': 'Furniture', Steelcase: 'Furniture', Flexsteel: 'Furniture', Bassett: 'Furniture', Broyhill: 'Furniture', Serta: 'Furniture', 'Sleep Number': 'Furniture', 'Tempur-Pedic': 'Furniture', 'Pottery Barn': 'Furniture', 'Crate & Barrel': 'Furniture', 'Southern Enterprises': 'Furniture', Prepac: 'Furniture' };
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const SPELLINGS = BRANDS.flatMap((b) => [b.name, ...b.also].map((s) => ({ brand: b, re: new RegExp(`(^|[^a-z0-9])${escape(s)}(?![a-z0-9])`, 'gi'), length: s.length })))

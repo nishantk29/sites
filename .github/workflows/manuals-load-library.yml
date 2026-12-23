@@ -1,0 +1,54 @@
+# TEMPORARY (the owner allowed it on 2026-12-22 and again on 2026-12-23): adds up to 30,000 rows a day from the Internet
+# Archive to the manuals-library database, then checks the batch. Free plan only: 30,000 rows is 90,000 of the 100,000
+# daily writes. Runs when sites/manuals/import/load-batch.txt changes on this branch. Removed once the library is loaded.
+name: Manuals load library
+on:
+  push:
+    branches: [claude/project-thread-rq4h8e]
+    paths: [sites/manuals/import/load-batch.txt]
+permissions:
+  contents: read
+concurrency: manuals-load
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PER_RUN: '30000'
+    defaults:
+      run: { working-directory: sites/manuals }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: .
+      - run: npm run build
+      - name: How many items the Archive holds per brand
+        run: node import/sync.mjs --count | tee supply.txt
+      - name: Rows before
+        run: npx wrangler d1 execute manuals-library --remote --json --command "SELECT COUNT(*) AS n FROM docs" | jq -r '.[0].results[0].n' | tee before.txt
+      - name: List the rows already there
+        run: |
+          npx wrangler d1 execute manuals-library --remote --json --command "SELECT id FROM docs" | jq -r '.[0].results[].id' > have.txt
+          wc -l have.txt
+      - run: node import/sync.mjs have.txt sync.sql
+      - name: Load the batch
+        run: |
+          npx wrangler d1 execute manuals-library --remote --yes --json --file sync.sql > load.json
+          jq '[.[].meta.rows_written // 0] | add' load.json | tee written.txt
+      - name: Rows after
+        run: npx wrangler d1 execute manuals-library --remote --json --command "SELECT COUNT(*) AS n, COUNT(DISTINCT brand) AS brands, SUM(LENGTH(url)+LENGTH(title)+LENGTH(id)) AS bytes FROM docs" | jq -c '.[0].results[0]'
+      - name: Open a sample of 200 new links
+        run: |
+          grep -o "https://archive.org/details/[^']*" sync.sql | shuf -n 200 > sample-links.txt
+          ok=0; bad=0
+          while read -r u; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u"); if [ "$c" = 200 ]; then ok=$((ok+1)); else bad=$((bad+1)); echo "bad $c $u"; fi
+            sleep 0.2
+          done < sample-links.txt
+          echo "links open: $ok  not open: $bad"
+      - name: Search and reading pages against the real database
+        run: node import/try-db.mjs check

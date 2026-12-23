@@ -90,3 +90,15 @@ test('a field we do not index is sent to the best place for it', () => {
   assert.equal(bestPlace('IKEA Billy bookcase').url, 'https://www.manualslib.com/products/Ikea-Billy-8705628.html');
   assert.equal(bestPlace('sony wh-1000xm5'), null);
 });
+
+test('toSql shares a day between brands and skips rows already there', async () => {
+  const { toSql } = await import('../import/sync.mjs');
+  const doc = (n) => ({ kind: 'Manual', source: 'internet-archive', title: n, url: `https://archive.org/details/${n}` });
+  const product = (brand, model, key) => ({ key, brand, model, type: 'Everything else', docs: [doc(`${key}x`)] });
+  const products = [product('A', 'm1', 'a1'), product('A', 'm2', 'a2'), product('A', 'm3', 'a3'), product('B', 'n1', 'b1'), product('B', 'n2', 'b2')];
+  const lines = toSql(products, new Set(), { perRun: 4 });
+  assert.equal(lines.length, 4);
+  assert.equal(lines.filter((l) => l.includes("'B'")).length, 2);
+  const have = new Set(['a1|Manual|internet-archive']);
+  assert.equal(toSql(products, have, { perRun: 10 }).length, 4);
+});

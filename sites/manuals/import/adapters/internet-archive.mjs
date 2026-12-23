@@ -36,3 +36,11 @@ export async function* items(brand, { limit = 100, fetchFn = fetch } = {}) {
     if (docs.length < ROWS) return;
   }
 }
+
+// How many items the Archive holds for a brand (used to size the load before it runs).
+export async function count(brand, { fetchFn = fetch } = {}) {
+  const params = new URLSearchParams([['q', query(brand)], ['fl[]', 'identifier'], ['rows', '0'], ['output', 'json']]);
+  const res = await fetchFn(`${ENDPOINT}?${params}`, { headers: { 'user-agent': AGENT } });
+  if (!res.ok) throw new Error(`internet-archive: HTTP ${res.status} for ${brand.name}`);
+  return (await res.json()).response?.numFound ?? 0;
+}
