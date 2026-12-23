@@ -9,10 +9,11 @@ test('.f-wrap is border-box so the play screen never exceeds the viewport', () =
   assert.match(css, /\.f-wrap\s*\{[^}]*box-sizing:\s*border-box/);
 });
 
-test('a pasted word with spaces is trimmed before the length cap', () => {
+// Owner ask 2026-12-23 (redesign): a step is two taps on the game's own letters, so no phone keyboard covers the board.
+test('letters are entered on the game pad, never a text box', () => {
   const js = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  assert.match(js, /replace\(\/\\s\+\/g, ''\)\.slice\(0, LEN\)/);
-  assert.doesNotMatch(js, /maxlength/);
+  assert.doesNotMatch(js, /h\('input'/);
+  assert.match(js, /abcdefghijklmnopqrstuvwxyz/);
 });
 
 // Regression: "View today's result" showed the built-in shortest ladder, so the step count and share text were par,
