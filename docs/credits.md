@@ -75,19 +75,19 @@ Reused code, fonts and data:
 
 A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.
 
-## Code Breaker
+## Running Order
 
 `games/code-breaker`
 
 Inspired by:
 
-- [Mastermind (board game)](https://en.wikipedia.org/wiki/Mastermind_(board_game)) by Mordecai Meirowitz (game)
+- None recorded.
 
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 
-The solo code-breaking puzzle follows the Mastermind peg-guessing mechanic. Its ranks, hints and case file are original.
+An original puzzle: the rules, the cars and their art were made for this game.
 
 ## Code Duel
 

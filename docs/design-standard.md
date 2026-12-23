@@ -135,7 +135,7 @@ Each game has one signature colour, picked like a transit map's line colours: bo
 | The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
 | The Odd Card | `#0E7C7B` teal | `#FFF7E6` | accent only; table felt keeps its green |
 | Clue Board | `#4F6D8F` steel blue | white |  |
-| Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
+| Running Order | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
 | Bluff Dice | `#9A5A2B` brown | white | |
 | Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
 | Two Truths | `#8A9A2A` olive | `#1B1A17` |  |
@@ -204,7 +204,7 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |
 | Table Questions | x | x | New round | x | x | |
-| Code Breaker | x | | New game | x | | (Game home, New game, How to play only) |
+| Running Order | x | | New train | x | | End game |
 | Odd Card | x | x (laps) | Play again | x | x | Seat order, One more lap |
 | Mafia Night | x | x | Play again | x | x | |
 | Quest Night | x | x | Play again | x | x | |

@@ -228,9 +228,13 @@ export const OBJECTS = {
     for (let i = 0; i < 4; i++) g.add(at(cyl(0.11, 1.5, WHITE, 0.03), 0, -1.2 + i * 0.8, 0, 0, 0, HALF));
     return { g: group(at(g, 0, 0, 0, -0.18, 0.45, -0.08)), view: [0.1, 0.25, 1.7] };
   },
+  // Running Order: an engine and three freight cars on a length of rail, one lifted out to be moved.
   breaker(c) {
-    const g = group(box(3.7, 0.36, 1.4, INK, 0.16));
-    [c, RED, '#3aa6a0', WHITE].forEach((p, i) => g.add(at(ball(0.36, p), -1.26 + i * 0.84, 0.44, 0)));
+    const g = group(box(5.6, 0.1, 0.12, INK, 0.04));
+    const wheels = (x, y) => { for (const dx of [-0.3, 0.3]) g.add(at(ball(0.16, INK), x + dx, y - 0.34, 0.34)); };
+    g.add(at(box(0.6, 0.55, 0.62, c, 0.1), -2.05, 0.5, 0), at(box(0.5, 0.95, 0.66, c, 0.1), -1.55, 0.72, 0), at(box(0.18, 0.3, 0.18, INK, 0.05), -2.2, 0.92, 0));
+    wheels(-1.8, 0.56);
+    [[RED, -0.55, 0.52], ['#3aa6a0', 0.55, 1.12], [WHITE, 1.65, 0.52]].forEach(([p, x, y]) => { g.add(at(box(0.92, 0.6, 0.64, p, 0.12), x, y, 0)); wheels(x, y); });
     return { g, view: [0.4, 0.75, 1.4] };
   },
   brass() {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as engine from '../public/js/engine.js';
 import { read, textFiles, walk } from './helpers.js';
 
-// Code Breaker is play-anytime: no daily puzzle, no streaks, no countdowns, no lock on playing again.
+// Running Order is play-anytime: no daily puzzle, no streaks, no countdowns, no lock on playing again.
 const FORBIDDEN = /\bdaily\b|\bdailies\b|streak|countdown|count down|come back tomorrow|tomorrow'?s|today'?s (puzzle|code|case)|puzzle of the day|next (puzzle|case|code) (in|at)|new puzzle (in|at)|resets? (at|in|every)|midnight reset|once a day|one (puzzle|case) a day|\bcooldown\b|time remaining|time left/i;
 
 test('no daily, streak or countdown wording anywhere in the shipped app', () => {
@@ -25,12 +25,11 @@ test('no timer tied to playing: the UI never shows a ticking clock', () => {
   assert.ok(!/localeTimeString|toLocaleTimeString|hh:mm|\d{2}:\d{2}:\d{2}/i.test(app));
 });
 
-test('a finished case never blocks the next one: a new case is always one tap away', () => {
+test('a finished game never blocks the next one: a new train is always one tap away', () => {
   const app = read('public/js/app.js');
-  assert.match(app, /data-act="again"/);
-  assert.match(app, /data-act="start"/);
-  const result = /function renderResult\(\)[\s\S]*?\n\}/.exec(app)[0];
-  assert.ok(!/data-act="again"[^>]*disabled/.test(result), 'the new case button is never disabled');
+  assert.match(app, /button\('Play again', \(\) => startOver\(game\.level\), 'primary'\)/);
+  assert.match(app, /data-act="new"/);
+  assert.ok(!/'Play again'[^\n]*disabled/.test(app), 'the new game button is never disabled');
 });
 
 test('no persistent per-day or per-streak keys are written', () => {
