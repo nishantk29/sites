@@ -247,7 +247,7 @@ async function inkOf(page) {
 // loads the same shared CSS; their own one-off cards are checked by their app tests.
 const APP_PAGES = [
   ['games/hub', [['.box', 'raised'], ['.f-btn--secondary:not([disabled])', 'raised']]],
-  ['sites/sites-hub', [['.card', 'raised']]],
+  ['sites/sites-hub', [['.nk-btn--primary', 'raised']]], // the front page has no cards; its one button is what it owns
 ];
 const appsWithPrimary = () => fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`).filter((g) => g !== 'games/hub' && fs.existsSync(path.join(ROOT, g, 'public/index.html')));
 
@@ -297,19 +297,20 @@ for (const engine of ENGINES) {
           const srv = await fileServer(path.join(ROOT, app, 'public')); const base = `http://127.0.0.1:${srv.address().port}`;
           const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, serviceWorkers: 'block' });
           const page = await ctx.newPage();
-          await page.addInitScript(() => addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true)); // pressing must not navigate away
-          await page.goto(base + '/', { waitUntil: 'load' }).catch(() => {});
-          await page.addStyleTag({ content: '*{scroll-behavior:auto!important}' });
-          const ink = await page.evaluate(() => { const s = document.createElement('span'); s.style.color = getComputedStyle(document.body).color; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }).then((c) => colour(c).key);
-          let checked = 0;
-          for (const [sel, tier] of selectors) {
-            const idx = await page.locator(sel).evaluateAll((els) => els.findIndex((e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'));
-            if (idx < 0) continue;
-            await check(t, page, `${sel} >> nth=${idx}`, tier, ink, `${app}/${engine}/${scheme} ${sel}`); checked++;
-          }
-          assert.ok(checked > 0 || /games\/(?!hub)/.test(app), `${app}: found nothing to check on its key page`);
-          if (!checked) t.diagnostic(`${app}: no enabled primary button on its home page`);
-          await ctx.close(); srv.close();
+          try {
+            await page.addInitScript(() => addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true)); // pressing must not navigate away
+            await page.goto(base + '/', { waitUntil: 'load' }).catch(() => {});
+            await page.addStyleTag({ content: '*{scroll-behavior:auto!important}' });
+            const ink = await page.evaluate(() => { const s = document.createElement('span'); s.style.color = getComputedStyle(document.body).color; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }).then((c) => colour(c).key);
+            let checked = 0;
+            for (const [sel, tier] of selectors) {
+              const idx = await page.locator(sel).evaluateAll((els) => els.findIndex((e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'));
+              if (idx < 0) continue;
+              await check(t, page, `${sel} >> nth=${idx}`, tier, ink, `${app}/${engine}/${scheme} ${sel}`); checked++;
+            }
+            assert.ok(checked > 0 || /games\/(?!hub)/.test(app), `${app}: found nothing to check on its key page`);
+            if (!checked) t.diagnostic(`${app}: no enabled primary button on its home page`);
+          } finally { await ctx.close(); srv.close(); } // a failed check must not leave a server holding the run open
         }
       } finally { await browser.close(); }
     });

@@ -53,6 +53,33 @@ export const Room = roomClass(DurableObject, room);
 
 and `wrangler.jsonc` gets `"main": "src/worker.js"`, a `ROOM` Durable Object binding to class `Room`, and a `new_sqlite_classes` migration.
 
+## Seats: turn-based games with computers
+
+A card table has a fixed number of seats and cannot stop when a phone does. `public/rooms/seats.js` wraps `makeRoom` for that
+kind of game: computers play empty seats, someone who drops out keeps their seat, and moves are checked by the game's own engine
+on the server. Hearts uses it. To opt in, from the repo root:
+
+```sh
+node scripts/sync-kit.mjs --seats games/<folder>
+```
+
+| File | Where it runs | What it does |
+| --- | --- | --- |
+| `public/rooms/seats.js` | server | `seatsRoom(spec)`: seats, moves, choices everyone makes at once, computers, who is away |
+| `src/rooms/seats-worker.js` | server | `seatsClass(DurableObject, room)`: the room class plus a clock |
+| `public/rooms/seats-ui.js` | phone | `seatTable({...})`: the host, join and lobby screens, sending moves, "Your turn" |
+| `public/rooms/seats.css` | phone | styles for those |
+
+The game writes `public/js/room.js` (its spec; the header of `seats.js` lists every field) and `src/worker.js` (as above, with
+`seatsClass` in place of `roomClass`). `games/hearts` is the example. Then:
+
+- **Add the game to `APP_EXCLUDE`** in `scripts/sync-sw.mjs`, so the offline install does not grow.
+- **`view` must never send the seed or another hand.** Copy the privacy test in `games/hearts/test/room.test.js`.
+- A phone that is closed, hidden or silent is away. After 20 seconds a computer plays for it until it is back.
+- The next hand is dealt when everyone has tapped, or 20 seconds after the first tap.
+- If the Host is away for 15 seconds, someone who is here becomes Host. The person who made the room gets it back.
+- With nobody here the game waits. Someone who joins mid-game takes a computer's seat, cards and score.
+
 ## Rules every room follows
 
 - Codes are six letters, without I or O. The link is `https://<game>/?room=CODE`.

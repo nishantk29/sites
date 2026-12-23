@@ -1011,6 +1011,294 @@
     },
     {
       "id": "R-114",
+      "rule": "NYC Trains shows bike share docks with live bikes, e-bikes and free docks (layer toggle, nearest dock, saved docks on Your stops, 'as of' when stale) and hands any station or dock trip to Citymapper, Transit, Google Maps, Apple Maps and Moovit with no tracking parameters",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/e2e/bikes.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-115",
+      "rule": "NYC Trains uses its own typefaces, Barlow Semi Condensed for headings and Barlow for text, served from the site; on a laptop the map fills the height with its buttons and key on the map",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/fonts.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-116",
+      "rule": "The sites hub has its own typefaces, served from the site: Young Serif for headings and Familjen Grotesk for text",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-117",
+      "rule": "Every Arcade game has 300 seeded levels: difficulty ramp, new mechanics unlocking, level map, stars and best saved locally, Continue; a test generates levels 1-300 per game and checks they are fair",
+      "source": "owner ask 2026-12-21",
+      "scope": "all",
+      "check": "games/arcade/test/levels.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-118",
+      "rule": "NYC Trains: trains glide along the track between feed updates: a refresh never jumps a train or rolls it back, and a held train or a quiet feed eases to a stop",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/nyc-trains",
+      "check": "sites/nyc-trains/test/unit/motion.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-119",
+      "rule": "Hearts can be played by up to four people on their own phones: the server deals and checks every move, no phone is ever sent another hand or the seed, computers play empty seats, and someone who drops out keeps their seat while a computer plays for them after 20 seconds",
+      "source": "owner decision 2026-12-21",
+      "scope": "games/hearts",
+      "check": "games/hearts/test/room.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-120",
+      "rule": "Reelmap has no light/dark button in its header: it follows the device, and the manual choice (Automatic, Light, Dark) is on its Settings page, using the shared theme cookie. A settings link sits in the header where the button would be.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-121",
+      "rule": "Reelmap shows no VPN command-line commands, and its service search links are checked weekly by a GitHub Action (no AI) that opens a pull request dropping dead ones.",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/test/service-links.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-122",
+      "rule": "Reelmap sets page headings and poster titles in Big Shoulders and everything else in Instrument Sans, chosen for the site's own character; no narrow text is set small",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/reelmap",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it."
+    },
+    {
+      "id": "R-123",
+      "rule": "First Panipat (battles site) is drawn as a Mughal miniature come to life; its page says the painting style is later than the battle and that Babur's memoir, the main source, is one side's account",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/panipat.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-124",
+      "rule": "Battles: art is the focus of the design. Each battle is drawn by the site's own code in the art of its own place and time (Cannae as a Roman floor mosaic) with a headline face to match, and the page says so when a style is later than its battle",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/e2e/play.mjs",
+      "status": "manual",
+      "note": "A person looks at the screenshots the play-through saves; sites/battles/DESIGN.md records the choices"
+    },
+    {
+      "id": "R-125",
+      "rule": "Battles: the home page lets a visitor move between ages and places for all ten battles, and links only the battles that are ready",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/home.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-126",
+      "rule": "Battles: a battle's history is checked against its cited sources, and the page says where the sources or historians disagree",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/battle.test.mjs",
+      "status": "manual",
+      "note": "The test holds the numbers and turns of the battle; reading the sources is a person's job, recorded in sites/battles/NOTES.md"
+    },
+    {
+      "id": "R-127",
+      "rule": "Battles is one site with all ten battles at battles.hatethespurs.com: every answer carries the security headers, and a page loads only the site's own files",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/battles",
+      "check": "sites/battles/test/worker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-128",
+      "rule": "Reelmap pages open on a full band of its teal with its own picture leading, with no boxes, rules or paper ground",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-129",
+      "rule": "NYC Trains: close in, each train is drawn car by car as its line's usual subway car, and the train card shows that car, saying so when the line runs more than one",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/cars.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-130",
+      "rule": "NYC Trains redesign: full areas of colour, the live map and subway cars as the art, no boxes, thin rules or paper grounds; Barlow and smooth movement kept",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-131",
+      "rule": "Power has its own look (Archivo headings and IBM Plex Sans text, tabular numerals); a site may differ in type and colour when it is listed in scripts/site-identity.json",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/spacing.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-132",
+      "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-133",
+      "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-134",
+      "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-135",
+      "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/power",
+      "check": "sites/power/test/refresh-data.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-136",
+      "rule": "Power's gas turbine page is a live 3D machine, not an isometric drawing: scrolling takes it apart, dragging turns it, a word lights its part, pointing at a part names it; it rests by itself, honours Reduce Motion, and shows a still picture where 3D graphics or scripts are missing",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/power",
+      "check": "sites/power/test/how-gas-simple-cycle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-137",
+      "rule": "Power's 3D pages are judged by eye for composition, lighting, materials, particles and atmosphere, on a phone and a laptop, in light and dark; the gas turbine is shown to the owner before the other six machines are built",
+      "source": "owner ask 2026-12-22",
+      "scope": "sites/power",
+      "check": null,
+      "status": "manual",
+      "note": "A person looks at fresh screenshots of the assembled, exploded and close-up views. No test can judge this."
+    },
+    {
+      "id": "R-138",
+      "rule": "Power's calculator covers eight markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/data.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-139",
+      "rule": "All seven Power machine pages (gas turbine, combined cycle, nuclear, hydro, wind, solar, battery) are live 3D scenes to the turbine's standard, built as drafts that are not live until the owner approves",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-battery.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-140",
+      "rule": "Power is pictures first and not boxy: the home page, plant types and calculator show each plant by a picture of its 3D model, and machine pages hand on to the next plant by its picture",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-141",
+      "rule": "Power has no paper look: each kind of plant has a full area of colour that its picture fills, with no ruled lines on off-white, and headers and footers at the same level",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-142",
+      "rule": "Power's footer sign-off, Made by hatethespurs, stays in Power's heading font rather than Instrument Serif",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-143",
+      "rule": "Sites get better headers, footers and pages of their own, with fewer boxes; a site listed in scripts/site-identity.json draws its own top bar and footer",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-144",
+      "rule": "Games stay one family with a new shared look that is not boxy: the table look (packages/game-kit/table.css) is opt-in per game until approved",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "packages/game-kit/table.css",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-145",
+      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "scripts/foundation-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-146",
       "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1019,7 +1307,7 @@
       "note": ""
     },
     {
-      "id": "R-115",
+      "id": "R-147",
       "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by hand on with its own date and never Last checked",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1028,7 +1316,7 @@
       "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
     },
     {
-      "id": "R-116",
+      "id": "R-148",
       "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1037,7 +1325,7 @@
       "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
     },
     {
-      "id": "R-117",
+      "id": "R-149",
       "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
       "source": "owner ask 2026-12-21",
       "scope": "sites/promise-tracker",

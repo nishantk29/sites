@@ -35,7 +35,7 @@ const result = await build({
   entryNames: '[name]-[hash]',
   chunkNames: 'chunk-[hash]',
   assetNames: '[name]-[hash]',
-  external: ['/img/*'],
+  external: ['/img/*', '/fonts/*'],
   metafile: true,
   legalComments: 'none',
   logLevel: 'warning',

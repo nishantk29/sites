@@ -161,6 +161,23 @@ test('mountMenu: a redraw keeps the one sheet (open or not) and moves only the b
   assert.notEqual(second.button, first.button);
 });
 
+test('mountMenu with the one-row header: no second Menu button, the game\'s own choices go first in the header menu, Home and help stay the header\'s', () => {
+  const doc = listenDoc();
+  const made = [];
+  const nav = Object.assign(doc.createElement('nav'), { shown: false, prepended: [], matches: () => nav.shown, showPopover() { nav.shown = true; }, hidePopover() { nav.shown = false; }, querySelector: () => null, prepend(k) { nav.prepended.push(k); } });
+  const navBtn = Object.assign(doc.createElement('button'), { focus() {} });
+  doc.getElementById = (id) => (id === 'f-nav' ? nav : null);
+  doc.querySelector = (sel) => (sel === '.f-nav-btn' ? navBtn : null);
+  const mount = { isConnected: true, kids: [], append(k) { this.kids.push(k); } };
+  const menu = mountMenu({ mount, config: { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game' } }, ctx: () => ({ inProgress: true }), doc, win: {} });
+  assert.equal(mount.kids.length, 0, 'no Menu button in the play bar');
+  assert.equal(menu.button, navBtn, 'focus goes back to the header button');
+  nav.listeners.find((l) => l.type === 'beforetoggle').fn({ newState: 'open' });
+  const row = nav.prepended[0];
+  const ids = row.kids.map((b) => b.attrs['data-menu']);
+  assert.deepEqual(ids, ['newRound', 'end'], 'Home and How to play are the header menu\'s own rows, so the game does not repeat them');
+});
+
 // guardLeave: the logo goes to the game's own home screen (a plain link to "/" does nothing in a single-page app that is
 // already at "/"), and asks first while a game is on.
 function leaveRig({ inProgress = false, host = false, answer = true, goHome = true } = {}) {

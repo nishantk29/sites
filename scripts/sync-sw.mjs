@@ -28,7 +28,13 @@ const BULLETS = [
 export const EXCLUDE = (rel) => rel === '/sw.js' || rel === '/_headers' || rel === '/_redirects' || /(^|\/)\./.test(rel) || /\.map$/.test(rel) || /\.txt$/.test(rel) || /^\/print\/.*\.pdf$/i.test(rel);
 
 // Files an app keeps out of the precache on purpose.
-export const APP_EXCLUDE = { 'games/clue-board': (rel) => rel.startsWith('/data/') }; // answers are not pushed to every visitor
+// Rooms in a card game are optional and need a connection anyway, so their code is fetched only when someone hosts or joins:
+// the offline install of the solo game stays as small as it was. (A game that opts in to seats adds itself here.)
+const ROOM_ONLY = (rel) => rel.startsWith('/rooms/') || rel === '/js/room.js' || rel === '/js/online.js';
+export const APP_EXCLUDE = {
+  'games/clue-board': (rel) => rel.startsWith('/data/'), // answers are not pushed to every visitor
+  'games/hearts': ROOM_ONLY,
+};
 
 export function publicFiles(pub, folder = '') {
   const out = [];

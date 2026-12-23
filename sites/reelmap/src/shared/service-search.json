@@ -1,0 +1,10 @@
+[
+  { "ids": [8, 1796], "name": "Netflix", "url": "https://www.netflix.com/search?q={q}" },
+  { "ids": [9, 119, 10], "name": "Prime Video", "url": "https://www.primevideo.com/search/?phrase={q}" },
+  { "ids": [350, 2], "name": "Apple TV", "url": "https://tv.apple.com/search?term={q}" },
+  { "ids": [15], "name": "Hulu", "url": "https://www.hulu.com/search?q={q}" },
+  { "ids": [11], "name": "MUBI", "url": "https://mubi.com/en/search/films?query={q}" },
+  { "ids": [3], "name": "Google Play", "url": "https://play.google.com/store/search?q={q}&c=movies" },
+  { "ids": [192], "name": "YouTube", "url": "https://www.youtube.com/results?search_query={q}" },
+  { "ids": [73], "name": "Tubi", "url": "https://tubitv.com/search/{q}" }
+]

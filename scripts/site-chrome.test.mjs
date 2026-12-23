@@ -28,6 +28,15 @@ test('the top bar: the app icon and name (its home) on the left, then the family
   assert.doesNotMatch(header({ name: 'Hub', help: H, family: 'none' }), /nk-family-link/);
 });
 
+test('a site that keeps light/dark on its own settings page gets a settings link where the button would be', () => {
+  const html = header({ name: 'Reelmap', help: H, settings: { href: '/settings', label: 'Settings' } });
+  assert.doesNotMatch(html, /data-theme-toggle/);
+  assert.match(html, /<a class="nk-top__icon-link nk-top__settings" href="\/settings" aria-label="Settings" title="Settings">/);
+  assert.ok(html.indexOf('nk-top__settings') < html.indexOf('href="/help"'), 'settings sits before help, where the button sits');
+  assert.match(header({ name: 'Reelmap', help: H, settings: { href: '/settings' }, current: '/settings' }), /nk-top__settings" href="\/settings"[^>]*aria-current="page"/);
+  assert.match(header({ name: 'X', help: H }), /data-theme-toggle/, 'every other site keeps the button');
+});
+
 test('games get the Game Night link, drawn like the sites\' one, and a How to play help link', () => {
   const html = header({ name: 'Bluff Dice', family: 'games', help: { href: '/how-to-play', label: 'How to play' } });
   assert.match(html, new RegExp(`href="${GAMES_URL}" title="[^"]+"><svg class="nk-family-link__icon"[\\s\\S]*?<span class="nk-family-link__label">Game Night</span>`));

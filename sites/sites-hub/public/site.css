@@ -1,83 +1,120 @@
-/* Sites hub: a quiet personal index with its own ground, not the games' warm paper. Neutral greys, one accent (the brand red,
-   on the index numbers only), strong type, and the live previews as the one visual. Light and dark follow the system or the
-   header toggle with the same selectors as tokens.css. Cards keep the family's raised hover and press (.nk-tap). */
-:root{--bg:#fafaf9;--bg-alt:#f0efed;--surface:#ffffff;--ink:#141414;--ink-2:#3d3d3b;--ink-3:#5f5e5b;--rule:#dedcd8;--link:#141414}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}}
-:root[data-theme="dark"]{--bg:#121212;--bg-alt:#1b1b1a;--surface:#171717;--ink:#ededeb;--ink-2:#c9c8c4;--ink-3:#a3a29e;--rule:#2f2f2d;--link:#ededeb}
+/* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, six full screens, one per site,
+   each with its own tint and one thing drawn for it, and a large sign-off. No boxes: type, space and colour do the sorting.
+   Young Serif for names and headings, Familjen Grotesk for everything else, both SIL OFL 1.1 and served from /fonts/. */
+@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/young-serif-400.woff2") format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/familjen-grotesk-var.woff2") format("woff2")}
+:root{--font:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --tr-display:-0.015em;--tr-title1:-0.01em;--tr-title2:-0.005em;--tr-title3:0;--tr-lead:0;--tr-body:0}
+h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
+h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
-.page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--page-top)}
-.page>main{display:grid;gap:var(--s7)}
+/* Ground, ink, and one tint and one mark colour per site. */
+:root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0;
+  --t-receipts:#ffdde2;--m-receipts:#b0001f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
+  --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94;--t-battles:#ffd3b8;--m-battles:#8a2f00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
+  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
+  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}}
+:root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
+  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
+  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}
+.site--receipts,.jump--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
+.site--nyctrains,.jump--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
+.site--reelmap,.jump--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
+.site--manuals,.jump--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
+.site--power,.jump--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
+.site--gamenight,.jump--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
+.site--battles,.jump--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
 
-.hero{display:grid;gap:var(--s4);justify-items:start;margin:0;padding:0}
-.hero__title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);font-weight:var(--w-heavy)}
-.hero__lede{font-size:var(--fs-lead);line-height:var(--lh-lead);letter-spacing:var(--tr-lead);color:var(--ink-2)}
-.pick{display:grid;gap:var(--s2);justify-items:start}
+/* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
+.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:var(--s2)}
+.key li::before{content:"";width:.75em;height:.75em;background:#14955a}
+.key li:nth-child(2)::before{background:#2563d9}
+.key li:nth-child(3)::before{background:#eb9500}
+.key li:nth-child(4)::before{background:#d81e3a}
+.key li:nth-child(5)::before{background:#68707d}
+
+.intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
+.site{box-sizing:border-box}
+
+/* The top and the foot are one deep shade, light ink on it in both modes: the logo and name, and one menu button. */
+.nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
+:root[data-theme="dark"] :is(.nk-top,.nk-foot){--band:#220812}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nk-top,.nk-foot){--band:#220812}}
+.nk-top{position:static;border:0}
+.nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s2) 0}
+.nk-top__brand{display:inline-flex;align-items:center;gap:var(--s3);min-height:var(--control-h);min-width:0;font-family:var(--font-display);color:inherit;text-decoration:none}
+.nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
+.mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
+
+/* The first words: the six sites in one sentence, each name a way down to it. */
+.intro{display:grid;gap:var(--s5);justify-items:start;padding:var(--s5) 0 var(--s6)}
+.intro__line{margin:0;max-width:30em;font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-lead);color:var(--ink)}
+.jump{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.14em;text-underline-offset:.2em;padding-block:var(--s2)}
+.jump:hover{text-decoration-thickness:.26em}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .pick__go[hidden]{display:none}
-.pick__go:focus-visible,.card:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
-.pick__out{font-size:var(--fs-body);color:var(--ink-2);max-width:52ch}
+.pick__out{margin:0;max-width:52ch;color:var(--ink-2)}
 .pick__out:empty{display:none}
 
-.cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4)}
-.cards>li{display:grid}
-.card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"banner banner" "no name" ". desc" ". fact" ". host";
-  column-gap:var(--s3);align-content:start;padding:var(--s4);background:var(--surface);color:var(--ink);
-  border:1px solid var(--rule);border-radius:var(--r-control);box-shadow:none}
-.card__no{grid-area:no;align-self:baseline;font-size:var(--fs-sub);font-weight:var(--w-heavy);color:var(--accent);font-variant-numeric:tabular-nums}
-.card__name{grid-area:name;align-self:baseline;font-size:var(--fs-title2);line-height:var(--lh-title2);letter-spacing:var(--tr-title2);font-weight:var(--w-heavy)}
-.card__desc{grid-area:desc;margin-top:var(--s2);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink-2)}
-.card__fact{grid-area:fact;margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--rule);font-size:var(--fs-sub);line-height:var(--lh-body);color:var(--ink);font-variant-numeric:tabular-nums}
-.card__host{grid-area:host;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s3);font-size:var(--fs-sub);color:var(--ink-3);overflow-wrap:anywhere}
-.card__arrow{flex:none;width:var(--s5);height:var(--s5);fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
-  transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
-@media (hover:hover){
-  .card:hover .card__arrow{transform:translateX(3px)}
-}
-/* the card "Pick one for me" chose gets an accent ring, so the choice stays visible */
-.card.is-pick{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-
-/* Banners (scripts/banners.mjs): each site's own paper look, 2px ink frame, its own colours, light and dark like the site */
-.card__banner{grid-area:banner;display:block;margin-bottom:var(--s4);border:2px solid var(--b-ink);border-radius:6px;overflow:hidden;aspect-ratio:400/250;
-  --b-bg:#f4efe6;--b-ink:#1b1a17;--b-muted:#55514a;--b-surface:#fbf8f1;--b-rule:#d8cfbe;--b-red:#c8102e;--b-on-red:#fdfcfa;--b-teal:#0f766e;--b-accent:#a3321f;--b-on-accent:#ffffff;
-  --b-done:#1d7a3a;--b-working:#2f6fcf;--b-stuck:#b25e00;--b-broken:#7a0f1f;--b-none:#6b665a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card__banner{--b-bg:#1b1a17;--b-ink:#f4efe6;--b-muted:#bdb5a1;--b-surface:#23211d;--b-rule:#3a3832;--b-red:#ff574b;--b-on-red:#1b1a17;--b-teal:#14867d;--b-accent:#e8735c;--b-on-accent:#1b1a17;
-  --b-done:#30d158;--b-working:#409cff;--b-stuck:#ffb340;--b-broken:#ff453a;--b-none:#a39c8c}}
-:root[data-theme="dark"] .card__banner{--b-bg:#1b1a17;--b-ink:#f4efe6;--b-muted:#bdb5a1;--b-surface:#23211d;--b-rule:#3a3832;--b-red:#ff574b;--b-on-red:#1b1a17;--b-teal:#14867d;--b-accent:#e8735c;--b-on-accent:#1b1a17;
-  --b-done:#30d158;--b-working:#409cff;--b-stuck:#ffb340;--b-broken:#ff453a;--b-none:#a39c8c}
-.banner__svg{display:block;width:100%;height:auto}
-.b-bg{fill:var(--b-bg)}
-.b-t{font-family:inherit;font-size:17px;font-weight:400}
-.b-t:not([fill]){fill:var(--b-ink)}
-.b-head{font-size:22px;font-weight:900}.b-strong{font-weight:700}.b-small{font-size:15px}.b-tiny{font-size:15px}.b-big{font-size:40px;font-weight:900}
-.b-t.b-muted{fill:var(--b-muted)}.b-t.b-on-red{fill:var(--b-on-red)}.b-t.b-on-teal{fill:#fff}.b-t.b-on-accent{fill:var(--b-on-accent)}
-.b-card,.b-field{fill:var(--b-surface);stroke:var(--b-ink);stroke-width:2}
-.b-badge{fill:none;stroke:var(--b-ink);stroke-width:1.5}
-.b-tag{fill:var(--b-bg);stroke:var(--b-rule);stroke-width:1.5}
-.b-track{fill:var(--b-rule)}
-.b-line{fill:none;stroke:var(--b-ink);stroke-width:2;stroke-linecap:round}
-.b-red{fill:var(--b-red)}.b-teal{fill:var(--b-teal)}.b-accent{fill:var(--b-accent)}
-.b-st-done{fill:var(--b-done)}.b-st-working{fill:var(--b-working)}.b-st-stuck{fill:var(--b-stuck)}.b-st-broken{fill:var(--b-broken)}.b-st-none{fill:var(--b-none)}
-
-/* from 740px each site is one row: number, words, and the banner on the right */
-@media (min-width:740px){
-  .page>main{gap:var(--s8)}
-  .hero__title{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
-  .card{grid-template-columns:2.5rem minmax(0,1fr) minmax(0,44%);grid-template-rows:auto auto auto 1fr;grid-template-areas:"no name banner" ". desc banner" ". fact banner" ". host banner";
-    column-gap:var(--s5);padding:var(--s5)}
-  .card__banner{align-self:start;margin:0}
-  .card__host{align-self:end}
-}
-@media (prefers-reduced-motion:reduce){
-  .card__arrow{transition:none}
-  .card:hover .card__arrow{transform:none}
+/* One screen per site. Without the stage: its still picture and its words on its own tint. */
+.walk{position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
+.walk__stage{display:none}
+.site{display:grid;gap:var(--s4);align-content:center;background:var(--tint);padding:var(--s7) var(--margin);scroll-margin-top:0}
+.site__words{width:min(var(--maxw),100%)}
+.site__art{display:block;width:min(34rem,100%);height:auto;margin-inline:auto}
+.site__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
+.site__name{margin:0;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
+.site__desc{margin:0;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
+.site__fact{margin:0;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.go{display:inline-flex;align-items:center;min-height:var(--control-h);margin-top:var(--s2);font-size:var(--fs-title3);font-weight:var(--w-strong);color:var(--ink);
+  text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
+.go:hover{color:var(--ink);text-decoration-thickness:.34em}
+.go:focus-visible,.jump:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
+@media (min-width:60rem){
+  .site{grid-template-columns:repeat(2,minmax(0,calc(var(--maxw) / 2)));justify-content:center;align-items:center;min-height:32rem}
+  .site__art{grid-column:2;grid-row:1}
+  .site__words{grid-column:1;grid-row:1}
 }
 
-/* Credits, help and 404 use the shared text page (.nk-textpage in the design system). Credits adds only the groups inside a
-   site's section: a small heading with its list under it, groups a step apart. The anchors land below the sticky top bar. */
-/* the shared 404 list loses its bullet indent under the text page rule (kit nit: .nk-notfound__list is less specific than .nk-textpage ul) */
-.nk-textpage .nk-notfound__list{padding:0}
-.credit{gap:var(--s4);scroll-margin-top:calc(var(--bar-h) + var(--s5))}
-.credit__group{display:grid;gap:var(--s2);align-content:start}
-.credit__group h3{font-size:var(--fs-sub);color:var(--ink-2)}
-.credit__group ul{max-width:65ch}
-.nk-textpage a:not(.nk-btn){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.credit:target h2{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+/* With the stage: one canvas stays put behind the screens and the things pass across it as you scroll. */
+.has-stage .walk{display:grid}
+.has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.has-stage #stage:active{cursor:grabbing}
+.has-stage .walk__sites{grid-area:1/1;position:relative;min-width:0;pointer-events:none}
+.has-stage .site{box-sizing:border-box;min-height:100vh;min-height:100svh;align-content:end;background:transparent}
+.has-stage .site__art{display:none}
+@media (max-width:59.99rem){:root.has-stage{scroll-snap-type:y proximity}.has-stage .site{scroll-snap-align:start;padding-bottom:var(--s5)}.has-stage .nk-foot{scroll-snap-align:end}}
+/* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
+   that scroll up go behind it and never over the picture. */
+@media (max-width:59.99rem) and (orientation:portrait){
+  .has-stage .walk{--stage-h:clamp(14rem,40svh,26rem)}
+  .has-stage .walk__stage{z-index:2;height:var(--stage-h);background:var(--tint,var(--bg));transition:background-color .5s ease}
+  .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s5))}
+}
+.has-stage .site__words{pointer-events:auto}
+@media (min-width:60rem),(orientation:landscape){
+  .has-stage .site{grid-template-columns:minmax(0,calc(var(--maxw)));align-content:center}
+  .has-stage .site__words{grid-column:1;pointer-events:none}
+  .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
+  .has-stage .site__name{max-width:min(34rem,100%)}
+  @media (max-width:75rem){.has-stage .site__name{max-width:min(24rem,100%)}}
+  .has-stage .site:first-child{min-height:calc(100svh - var(--above,16rem));padding-block:var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){.walk,.has-stage .walk__stage{transition:none}}
+
+/* The first words and the first picture are one field of colour under the bar. */
+.home .intro{width:100%;padding:var(--s7) max(var(--margin),calc((100% - var(--maxw)) / 2)) var(--s6);background:var(--t-receipts)}
+
+/* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. The one fine detail is a
+   thin rule in the seven sites' colours. */
+.nk-foot{border:0;margin-top:0}
+.nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
+.nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 1' preserveAspectRatio='none'%3E%3Cpath fill='%23ff6b7f' d='M0 0h1v1H0z'/%3E%3Cpath fill='%236ea0ff' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233fd0d6' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e0b13f' d='M3 0h1v1H3z'/%3E%3Cpath fill='%234fd29a' d='M4 0h1v1H4z'/%3E%3Cpath fill='%23c08bff' d='M5 0h1v1H5z'/%3E%3Cpath fill='%23ffab73' d='M6 0h1v1H6z'/%3E%3C/svg%3E") 0 0 / 100% 100%}
+.nk-foot a{color:inherit}
+.nk-foot .nk-foot__made{margin-left:auto;font-family:var(--font-display);font-size:var(--fs-body);font-weight:var(--w-regular);min-height:var(--control-h);display:inline-flex;align-items:center}
+body.home{--page-bottom:0px}
+.home main{padding-bottom:0}

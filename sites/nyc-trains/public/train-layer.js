@@ -1,15 +1,22 @@
-// Every subway train, live, drawn over the network map. Positions come from public/trains.js (pure, tested);
+// Every subway train, live, drawn over the network map. How they move is in public/motion.js (pure, tested);
 // this file fetches /api/trains, keeps the last answer for when the network drops, and draws the trains on one
 // canvas above the map with map.project() each frame, so only pixels move (no map source is rebuilt per frame).
 import { readableOn } from './contrast.js';
-import { segmentIndex, trainAt, easeGap, bulletOf, lineOf, statusText } from './trains.js';
+import { segmentIndex, bulletOf, lineOf, statusText } from './trains.js';
+import { planOf, placeTrain, takePlan, stepTrain, pointAt } from './motion.js';
+import { consistOf, carSpans, MODELS } from './cars.js';
 
 const POLL_MS = 15000;
 const SAVED_KEY = 'nyc-trains:live';
-const FREEZE_AFTER_S = 90; // with no fresh data, trains run on their last timings this long, then hold still
+const FRESH_S = 90; // a feed that fails keeps its trains this long; after a longer break trains are placed afresh
+const FADE_MS = 400; // a train that appears, ends or is somewhere else altogether fades instead of popping
+const CARS_ZOOM = 14; // from here a train is drawn car by car; further out it is just its bullet
+const STEEL = '#C9CDD2', STEEL_EDGE = '#22262B', BLACK_END = '#111317'; // a car looks the same in light and dark
 // Lines in the picker, in the order the MTA lists them, and the feeds each needs.
 export const LINES = ['1', '2', '3', '4', '5', '6', '7', 'A', 'C', 'E', 'B', 'D', 'F', 'M', 'G', 'J', 'Z', 'L', 'N', 'Q', 'R', 'W', 'S', 'SI'];
 const LINE_FEEDS = { A: ['ace'], C: ['ace'], E: ['ace'], B: ['bdfm'], D: ['bdfm'], F: ['bdfm'], M: ['bdfm'], G: ['g'], J: ['jz'], Z: ['jz'], L: ['l'], N: ['nqrw'], Q: ['nqrw'], R: ['nqrw'], W: ['nqrw'], S: ['1234567', 'bdfm', 'ace'], SI: ['si'] };
+const SHUTTLE_FEED = { GS: '1234567', FS: 'bdfm', H: 'ace' };
+const feedOf = (route) => SHUTTLE_FEED[route] || (LINE_FEEDS[lineOf(route)] || ['1234567'])[0];
 export const feedsFor = (lines) => [...new Set(lines.flatMap((l) => LINE_FEEDS[l] || ['1234567']))].sort();
 
 /**
@@ -24,20 +31,27 @@ export function initTrainLayer(opts) {
   stage.append(cv);
   const g = cv.getContext('2d');
   const S = {
-    seg: null, routes: new Map(), data: null, recvAt: 0, skew: 0, offline: false, failed: 0,
+    seg: null, routes: new Map(), data: null, skew: null, skews: [], offline: false, failed: 0,
     lines: null, three: false, visible: false, timer: 0, raf: 0, lastDraw: 0, moving: false,
-    drawn: new Map(), gaps: new Map(), sel: null, pts: [],
+    live: new Map(), gone: [], sel: null, pts: [], mapDrew: 0, bullets: new Map(), colors: null,
   };
 
-  const serverNow = () => Date.now() / 1000 + S.skew;
-  // With fresh data trains run on; with old data they hold where they were a little after the last answer.
-  const simNow = () => (S.data ? Math.min(serverNow(), S.data.now + FREEZE_AFTER_S) : 0);
+  const serverNow = () => Date.now() / 1000 + (S.skew || 0);
+  // An answer from a cache carries the time it was made, up to 15 s ago, so the clock follows the newest of the last
+  // few answers. Following each answer's own time would send every train back and forth.
+  function setClock(now) {
+    S.skews = [...S.skews, now - Date.now() / 1000].slice(-8);
+    const best = Math.max(...S.skews);
+    S.skew = S.skews.length < 3 && best < 0 && best > -45 ? 0 : best; // the first answers may both be old ones
+  }
+  // The train card's clock stops soon after the last answer, so an old answer still lists the stops it was given for.
+  const cardNow = () => (S.data ? Math.min(serverNow(), S.data.now + FRESH_S) : 0);
   const shown = (t) => !S.lines || S.lines.includes(lineOf(t[1]));
 
   function restore() {
     try {
       const saved = JSON.parse(localStorage.getItem(SAVED_KEY) || 'null');
-      if (saved && saved.trains) { S.data = saved; S.offline = true; S.skew = 0; }
+      if (saved && saved.trains) { S.data = saved; S.offline = true; }
     } catch { /* nothing saved */ }
   }
   function remember(d) { try { localStorage.setItem(SAVED_KEY, JSON.stringify(d)); } catch { /* full or private */ } }
@@ -51,29 +65,53 @@ export function initTrainLayer(opts) {
       const r = await fetch(`/api/trains${feeds ? `?feeds=${feeds.join(',')}` : ''}`, { signal: AbortSignal.timeout(10000) });
       if (!r.ok) throw new Error(String(r.status));
       const d = await r.json();
-      takeGaps();
-      S.data = d; S.recvAt = performance.now(); S.skew = d.now - Date.now() / 1000; S.offline = false;
+      const late = !S.data || d.now - S.data.now > FRESH_S;
+      setClock(d.now);
+      keepFailed(d);
+      S.data = d; S.offline = false;
       S.failed = Object.values(d.feeds || {}).filter((ts) => !ts).length;
+      if (late) S.live.clear();
+      takePlans();
       remember(d);
     } catch {
       S.offline = true;
     }
     status();
-    draw(true);
+    draw('step');
     S.timer = setTimeout(poll, POLL_MS);
   }
 
-  // Before new positions replace the old, note how far each drawn train will move, so it eases instead of jumping.
-  function takeGaps() {
-    if (!S.data || !S.seg) return;
-    const now = simNow();
-    S.gaps.clear();
-    for (const t of S.data.trains) {
-      const d = S.drawn.get(t[0]);
-      if (d) S.gaps.set(t[0], { lon: d.lon, lat: d.lat, now });
+  // A feed that misses one answer keeps its trains from the last one, so they do not blink out and back.
+  function keepFailed(d) {
+    if (!S.data || !d.feeds) return;
+    for (const [key, ts] of Object.entries(d.feeds)) {
+      const had = S.data.feeds?.[key];
+      if (ts || !had || d.now - had > FRESH_S) continue;
+      d.feeds[key] = had;
+      d.trains.push(...S.data.trains.filter((t) => feedOf(t[1]) === key));
     }
-    S.drawn.clear();
   }
+
+  // Hands each train its new plan. The drawn train stays where it is and drives on from there.
+  function takePlans() {
+    if (!S.data || !S.seg) return;
+    const now = serverNow(), before = S.live, known = before.size > 0;
+    S.live = new Map();
+    for (const t of S.data.trains) {
+      const plan = planOf(t, S.seg, S.data.feeds?.[feedOf(t[1])] || S.data.now);
+      if (!plan) continue;
+      const was = before.get(t[0]), train = takePlan(was, plan, now, S.seg);
+      before.delete(t[0]);
+      if (train !== was) {
+        if (was) leave(was);
+        Object.assign(train, { since: known ? performance.now() : 0, heading: null });
+      }
+      train.info = t;
+      S.live.set(t[0], train);
+    }
+    for (const was of before.values()) leave(was);
+  }
+  function leave(train) { if (!opts.reduce.matches && !document.hidden) S.gone.push({ ...train, until: performance.now() + FADE_MS }); }
 
   function status() {
     if (!S.data) { opts.onStatus(S.offline ? 'Live trains need a connection. They will show when you are back online.' : 'Loading live trains…', 'loading'); return; }
@@ -98,47 +136,120 @@ export function initTrainLayer(opts) {
   }
 
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  // Read once per look, not per frame: asking the page for a style makes the browser work out its styles again.
+  const colors = () => S.colors ??= { ink: css('--ink'), paper: css('--surface'), accent: css('--accent') };
+  const forget = () => { S.colors = null; S.bullets.clear(); };
+  new MutationObserver(forget).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', forget);
+  document.fonts?.addEventListener?.('loadingdone', forget);
+
+  // A line's bullet, drawn once per size and then stamped. Stamps land between pixels, where drawn letters jitter.
+  function bullet(route, r, small) {
+    const dpr = cv.width / (stage.clientWidth || 1), key = `${route}/${r}/${dpr}`;
+    let b = S.bullets.get(key);
+    if (!b) {
+      const { ink, paper } = colors(), { bg, fg } = color(route);
+      const half = r + 2;
+      b = Object.assign(document.createElement('canvas'), { width: Math.ceil(half * 2 * dpr), height: Math.ceil(half * 2 * dpr) });
+      const c = b.getContext('2d');
+      c.setTransform(dpr, 0, 0, dpr, half * dpr, half * dpr);
+      c.fillStyle = bg; c.strokeStyle = small ? paper : ink; c.lineWidth = small ? 1.5 : 2;
+      c.beginPath(); c.arc(0, 0, r, 0, 6.3); c.fill(); c.stroke();
+      if (!small) { c.font = g.font; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = fg; c.fillText(bulletOf(route), 0, 0.5); }
+      b.half = half;
+      S.bullets.set(key, b);
+    }
+    return b;
+  }
+
+  // Screen pixels to a metre of track at the middle of the map.
+  const pxPerM = (zoom) => (512 * 2 ** zoom) / (40075016 * Math.cos((map.getCenter().lat * Math.PI) / 180));
+
+  // Trains each way share one line on the map, so a drawn train keeps to its right, as they do on the tracks.
+  function aside(q, bearing, px) {
+    const a = ((bearing - map.getBearing()) * Math.PI) / 180;
+    return { x: q.x + Math.cos(a) * px, y: q.y + Math.sin(a) * px };
+  }
+
+  // The train car by car, to scale along the track and wider than life so it can be seen. Returns false for a route with
+  // no known car.
+  function cars(train, route, width, lift) {
+    const consist = consistOf(route);
+    if (!consist) return false;
+    const spans = carSpans(train.plan, train.s, consist).map((ends) => ends.map((p) => {
+      const q = aside(map.project([p.lon, p.lat]), p.bearing, width / 2 + 1);
+      return { x: q.x, y: q.y };
+    }));
+    const high = lift ? Math.min(6, lift / 3) : 0;
+    const between = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    // One stroke for all the cars of a train at a time, not one for each car: far less work for a phone.
+    const stroke = (w, style, dy = 0, reach = 0) => {
+      g.strokeStyle = style; g.lineWidth = w; g.beginPath();
+      for (const [a, b] of spans) {
+        const out = reach / (Math.hypot(b.x - a.x, b.y - a.y) || 1);
+        const from = out ? between(a, b, -out) : a, to = out ? between(a, b, 1 + out) : b;
+        g.moveTo(from.x, from.y - dy); g.lineTo(to.x, to.y - dy);
+      }
+      g.stroke();
+    };
+    g.lineCap = 'butt';
+    if (high) stroke(width + 2, STEEL_EDGE); // the side of the car, seen when the map is tilted
+    stroke(width + 2, STEEL_EDGE, high, 1);
+    stroke(width, STEEL, high);
+    stroke(width / 3, color(route).bg, high); // the line's colour along the roof, so the line can be read
+    const [front, back] = spans[0];
+    const len = Math.hypot(back.x - front.x, back.y - front.y) || 1;
+    const nose = between(front, back, Math.min(0.5, Math.max(3, width * 0.4) / len));
+    g.strokeStyle = MODELS[consist.model].dark ? BLACK_END : STEEL_EDGE; g.lineWidth = width;
+    g.beginPath(); g.moveTo(front.x, front.y - high); g.lineTo(nose.x, nose.y - high); g.stroke();
+    return true;
+  }
+
+  // Turns the heading towards the track's, so the wedge swings round a bend instead of flicking.
+  function turn(train, bearing, dt) {
+    if (train.heading === null || opts.reduce.matches) { train.heading = bearing; return; }
+    const d = ((bearing - train.heading + 540) % 360) - 180;
+    train.heading += d * Math.min(1, dt * 6);
+  }
 
   function draw(force = false) {
     if (!S.visible || !S.seg || !S.data) return;
     const t0 = performance.now();
     const zoom = map.getZoom();
-    // The camera is still and trains move a pixel every few seconds at city zoom: redraw less often there.
-    const every = S.moving || force ? 0 : zoom >= 14 ? 0 : zoom >= 12 ? 66 : 250;
+    // With the camera still, redraw as often as the fastest train crosses a tenth of a pixel: every frame up close,
+    // 15 times a second over the whole city.
+    const every = S.moving || force ? 0 : Math.min(66, (59000 / 2 ** zoom) * 2.5 - 4);
     if (t0 - S.lastDraw < every) return;
+    const dt = (t0 - S.lastDraw) / 1000;
     S.lastDraw = t0;
     const [w, h] = size();
     g.clearRect(0, 0, w, h);
-    const now = simNow();
-    const since = t0 - S.recvAt;
+    const now = serverNow();
     const small = zoom < 11.5;
-    const r = small ? 4 : zoom < 13 ? 8 : 10;
+    const close = zoom >= CARS_ZOOM;
+    const r = small ? 4 : zoom < 13 || close ? 8 : 10;
+    const carW = close ? Math.min(16, 9 + (zoom - CARS_ZOOM) * 3) : 0;
+    const margin = close ? 150 * pxPerM(zoom) : 0; // half the longest train
     const lift = S.three ? Math.min(28, 6 + map.getPitch() / 3) : 0;
-    const ink = css('--ink'), paper = css('--surface'), accent = css('--accent');
+    const { ink, accent } = colors();
     const mapBearing = map.getBearing();
     S.pts = [];
-    g.font = `700 ${r + 2}px Geist, system-ui, sans-serif`;
-    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `700 ${r + 2}px Barlow, system-ui, sans-serif`;
     let selPt = null;
-    for (const t of S.data.trains) {
-      if (!shown(t)) continue;
-      let p = trainAt(t, now, S.seg);
-      if (!p) continue;
-      const gap = S.gaps.get(t[0]);
-      if (gap && since < 1300) {
-        const [dx, dy] = easeGap([gap.lon - p.lon, gap.lat - p.lat], since);
-        p = { ...p, lon: p.lon + dx, lat: p.lat + dy };
-      }
-      S.drawn.set(t[0], p);
-      const q = map.project([p.lon, p.lat]);
-      if (q.x < -20 || q.y < -40 || q.x > w + 20 || q.y > h + 20) continue;
-      const x = q.x, y = q.y - lift;
-      S.pts.push({ x, y, t });
-      const { bg, fg } = color(t[1]);
-      if (lift) { g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(x, y); g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(q.x, q.y, 2, 0, 6.3); g.fill(); }
+    const paint = (train, alpha) => {
+      const p = pointAt(train.plan, train.s), route = train.info[1];
+      turn(train, p.bearing, dt);
+      let q = map.project([p.lon, p.lat]);
+      if (q.x < -20 - margin || q.y < -40 - margin || q.x > w + 20 + margin || q.y > h + 20 + margin) return null;
+      g.globalAlpha = alpha;
+      const asCars = close && cars(train, route, carW, lift);
+      if (asCars) q = aside(q, p.bearing, carW / 2 + 1);
+      const x = q.x, y = q.y - (asCars ? Math.min(6, lift / 3) : lift);
+      if (x < -20 || y < -40 || x > w + 20 || y > h + 20) return null; // only the cars are on screen
+      if (lift && !asCars) { g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(x, y); g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(q.x, q.y, 2, 0, 6.3); g.fill(); }
       // Heading: a small wedge ahead of the bullet, in the train's direction of travel on screen.
-      if (!small) {
-        const a = ((p.bearing - mapBearing) * Math.PI) / 180;
+      if (!small && !asCars) {
+        const a = ((train.heading - mapBearing) * Math.PI) / 180;
         const sx = Math.sin(a), sy = -Math.cos(a);
         g.fillStyle = ink; g.beginPath();
         g.moveTo(x + sx * (r + 7), y + sy * (r + 7));
@@ -146,20 +257,30 @@ export function initTrainLayer(opts) {
         g.lineTo(x + sx * (r - 1) + sy * 5, y + sy * (r - 1) - sx * 5);
         g.closePath(); g.fill();
       }
-      g.fillStyle = bg; g.strokeStyle = small ? paper : ink; g.lineWidth = small ? 1.5 : 2;
-      g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill(); g.stroke();
-      if (!small) { g.fillStyle = fg; g.fillText(bulletOf(t[1]), x, y + 0.5); }
-      if (S.sel === t[0]) selPt = { x, y };
+      const b = bullet(route, r, small);
+      g.drawImage(b, x - b.half, y - b.half, b.half * 2, b.half * 2);
+      return { x, y };
+    };
+    S.gone = S.gone.filter((train) => train.until > t0);
+    for (const train of S.gone) if (shown(train.info)) paint(train, (train.until - t0) / FADE_MS);
+    for (const [id, train] of S.live) {
+      if (!shown(train.info)) continue;
+      if (opts.reduce.matches) { if (force === 'step') Object.assign(train, placeTrain(train.plan, now)); } else stepTrain(train, now, dt);
+      const at = paint(train, opts.reduce.matches ? 1 : Math.min(1, (t0 - train.since) / FADE_MS));
+      if (!at) continue;
+      S.pts.push({ ...at, t: train.info });
+      if (S.sel === id) selPt = at;
     }
+    g.globalAlpha = 1;
     if (selPt) { g.strokeStyle = accent; g.lineWidth = 3; g.beginPath(); g.arc(selPt.x, selPt.y, r + 6, 0, 6.3); g.stroke(); }
-    if (S.gaps.size && since > 1300) S.gaps.clear();
     stage.dataset.trains = String(S.pts.length);
   }
 
   function loop() {
     S.raf = 0;
     if (!S.visible || document.hidden) return;
-    draw();
+    // While the camera moves, the trains are drawn right after the map draws (below), so they never trail it by a frame.
+    if (!S.moving || performance.now() - S.mapDrew > 50) draw();
     S.raf = requestAnimationFrame(loop);
   }
   function start() {
@@ -169,14 +290,14 @@ export function initTrainLayer(opts) {
 
   map.on('movestart', () => { S.moving = true; });
   map.on('moveend', () => { S.moving = false; });
-  map.on('render', () => { if (opts.reduce.matches) draw(true); });
+  map.on('render', () => { if (S.moving || opts.reduce.matches) { S.mapDrew = performance.now(); draw(true); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; clearTimeout(S.timer); } else if (S.visible) { poll(); start(); } });
 
   restore();
   const ready = Promise.all([loadJson('/data/segments.json'), loadJson('/data/routes.json')]).then(([seg, routes]) => {
     S.seg = segmentIndex(seg);
     for (const r of routes.routes) if (r.sys === 'subway') S.routes.set(r.id, r);
-    status(); draw(true);
+    takePlans(); status(); draw('step');
   }).catch(() => opts.onStatus('Live trains could not start. Reopen the map to try again.', 'offline'));
 
   return {
@@ -192,7 +313,7 @@ export function initTrainLayer(opts) {
     select(id) { S.sel = id; draw(true); },
     points: () => S.pts.map(({ x, y, t }) => ({ x, y, id: t[0], route: t[1] })),
     train(id) { return S.data?.trains.find((t) => t[0] === id) || null; },
-    now: simNow,
+    now: cardNow,
     info: () => ({ offline: S.offline, asOf: S.data?.now || 0 }),
   };
 }

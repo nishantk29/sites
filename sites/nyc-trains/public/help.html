@@ -32,7 +32,9 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/ds/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-semi-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/styles.css">
@@ -62,6 +64,14 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
   <section class="nk-textpage__section">
     <h2>Where are the trains right now?</h2>
     <p>The map shows every subway train as a coloured bullet with a small pointer for its direction of travel. The subway feeds don't send train locations, only when each train will reach its next stops, so each train is placed along the track by those times and moves smoothly between updates (every 15 seconds). Tap a train for where it is going and its next stops. <strong>Lines</strong> picks which lines to show, and <strong>3D</strong> tilts the map and raises the buildings when you zoom in; both are remembered. With no connection, the last trains stay on the map and the line at the top says what time they are from.</p>
+  </section>
+  <section class="nk-textpage__section">
+    <h2>Bikes and docks</h2>
+    <p>On the map, tap <strong>Bikes</strong> to show the bike share docks. A blue dock has a bike; zoom in to see how many. Tap a dock for its bikes, e-bikes and free docks, and <strong>Save dock</strong> to see it on <strong>Your stops</strong>. With Bikes on, <strong>Near me</strong> opens the nearest dock that has a bike, and the search finds docks by street.</p>
+  </section>
+  <section class="nk-textpage__section">
+    <h2>Open a trip in another app</h2>
+    <p>A station or dock card has buttons for Citymapper, Transit, Google Maps, Apple Maps and Moovit. They open directions to that place from where you are. To plan from somewhere else, tap <strong>Start trips here</strong> on one station or dock, then open another. If an app isn't installed, its website opens instead. The start is forgotten when you close the page.</p>
   </section>
   <section class="nk-textpage__section">
     <h2>Why only three trains?</h2>

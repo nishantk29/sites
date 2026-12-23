@@ -45,7 +45,40 @@ Design for the budget: only the feeds needed by the requested stations are fetch
 - Station complexes: same-name subway stations within 250 m are merged (Times Sq-42 St covers 1/2/3, 7, S and N/Q/R/W). 42 St-Port Authority (A/C/E) has a different name and stays separate.
 
 ## Live trains (`/api/trains`, added 2026-12-21)
-- The subway feeds carry no coordinates, only each train's next stops and times. The server sends those (`src/lib/trips.js`, max 6 stops per train, trips without a vehicle are dropped as not yet departed); the browser places each train along the track between its previous and next stop (`public/trains.js`). When the feed no longer lists the stop a train just left, the previous stop and the hop's running time come from the static timetable (`public/data/segments.json`, `npm run data`).
+- The subway feeds carry no coordinates, only each train's next stops and times. The server sends those (`src/lib/trips.js`, max 6 stops per train, trips without a vehicle are dropped as not yet departed); the browser drives each train along the track between its previous and next stop (`public/motion.js`). When the feed no longer lists the stop a train just left, the previous stop and the hop's running time come from the static timetable (`public/data/segments.json`, `npm run data`).
+- What the feeds mean, from 14 minutes of all eight recorded on 2026-12-22 (7:32 AM ET):
+  - An answer's `now` is when it was made, so a cached one is up to 15 s old. Setting the clock to each answer's `now` sent every train back and forth on each refresh; the clock follows the newest of the last eight answers.
+  - The time at a stop is nearer to when the train leaves: trains were first seen at the platform about 45 s earlier on the numbered lines and the L, and 30 s on the rest.
+  - The lettered lines other than the L report only at stops. A train that has left a stop still reads "stopped at" it, and its next arrival is pushed on by the second until it gets there. The numbered lines and the L also report between stops.
+  - Held trains: the MTA reference says the vehicle time is the last detected movement, that predictions are not updated while a train stands still, and suggests over 90 s as the sign of a stalled train. That works on the numbered lines and the L. On the other lines a held train and a late report look the same, so the map waits short of, or at, the next stop until the feed says the train got there.
+  - One trip id can belong to two trains at once (9 cases on the 7), so ids carry part of the train id too.
 - Payload on 2026-12-21 9:35 AM: 692 trains, 93 KB JSON, 16 KB gzipped. `segments.json` is 87 KB (28 KB gzipped) and loads only with the map.
 - CPU, local Node (same method as above), trip decoder: 1-7 feed first decode 7.2 ms, warm p50 1.3 ms, p90 5.1 ms; every other feed under 0.8 ms p50. All eight feeds warm: about 3 ms. A brand-new isolate decoding all eight on a miss can pass 10 ms once per 15 s per data centre; each feed's train list and the whole answer are cached 15 s, and `?feeds=` (sent when the line picker narrows the lines) decodes less.
 - Not verified live: how the estimated positions line up with real trains on the platform (checked only against the recorded fixture and one live pull).
+
+### Which car runs where (`public/cars.js`, checked 2026-12-22)
+
+The feed never names a train's car model, so the map draws the line's usual one and the train card lists all of them when there is more than one. Assignments change when new cars arrive (R211s are replacing older cars now), so check again before trusting this.
+
+| Lines | Cars drawn | Also on the line | Cars to a train |
+|---|---|---|---|
+| 1, 6, 42 St shuttle | R62A | some R62 on the 6 | 10 (shuttle 6) |
+| 3 | R62 | some R62A | 10 |
+| 2, 5 / 4 | R142 / R142A | R142 on the 4 | 10 |
+| 7 | R188 | | 11 |
+| A / C | R211 / R179 | R179 on the A, R211 on the C | 10 / 8 |
+| B, D | R68 | R68A on the B, R211 on both | 8 |
+| E, F, R | R160 | | 10 |
+| M, J, Z | R160 / R179 | the other of the two | 8 |
+| G, Rockaway Park shuttle | R211 | | 5 |
+| L | R143 | R160 | 8 |
+| N, Q, W | R68 | R68A, R46 | 8 |
+| Franklin Av shuttle | R68 | | 2 |
+| Staten Island | R211 | | 5 |
+
+Sources: Wikipedia, "New York City Subway rolling stock" (car lengths, train lengths and assignments) and the R211, R160, R46 pages; the fan-kept roster at sites.google.com/view/newyorkcitytransitfanpage (yard assignments, July and August 2026); MTA press releases on R211s for the Rockaway Park shuttle and the D. The 8 or 10 cars of a line that mixes lengths is the usual one, not a promise.
+
+## Bike share (`/api/bikes`, added 2026-12-21)
+- Source: the operator's public GBFS 2.3 feed (discovery `https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json`, linked from its System Data page; files on gbfs.lyft.com). Terms: the NYC Bike Share Data License Agreement (https://citibikenyc.com/data-sharing-policy): use in a product is allowed; no stand-alone redistribution of the data, no use of the service's trademarks, no implied endorsement. So the page says "bike share" and "Bikes", never the brand name, and no feed data is kept in the repo (tests use made-up docks). The Mobility Database lists the feed as CC-BY-4.0; the operator's own agreement is the stricter of the two, so that is what the app follows. Owner to confirm whether naming the brand needs written permission.
+- Sizes on 2026-12-21: upstream station_information 0.8 MB and station_status 1.1 MB (2,521 docks); our dock list 145 KB (43 KB gzipped, fetched once and kept on the phone, re-fetched only when its content hash changes); counts 23 KB (6 KB gzipped) per minute while Bikes is on or docks are saved.
+- CPU: each answer parses a 1 MB JSON on a cache miss (dock list once an hour, counts once per 30 s per data centre).

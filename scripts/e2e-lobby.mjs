@@ -23,8 +23,10 @@ export async function lobbyFlow({ game, startLabel = 'Start game', min = 2, host
   assert.match(code, new RegExp(`^[A-Z]{${codeLen}}$`), 'a room code shows, big');
 
   const startBtn = host.locator('button:visible').filter({ hasText: startRe }).first();
-  assert.equal(await startBtn.isDisabled(), true, 'Start is disabled with one player');
-  assert.match(await host.locator('.rm-status').innerText(), /Waiting for \d more players?\. This game needs/, 'and says how many more');
+  if (min > 1) {
+    assert.equal(await startBtn.isDisabled(), true, 'Start is disabled with one player');
+    assert.match(await host.locator('.rm-status').innerText(), /Waiting for \d more players?\. This game needs/, 'and says how many more');
+  } else assert.equal(await startBtn.isDisabled(), false, 'computers play the empty seats, so one person can start');
   await hostSettings(host);
 
   // the guest joins by typing the code, in a second browser context
