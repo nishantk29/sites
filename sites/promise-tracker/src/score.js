@@ -1,6 +1,8 @@
 // Promise score and status-as-of helpers. Pure functions; no I/O.
-export const STATUS_ORDER = ['kept', 'in_progress', 'stalled', 'broken', 'not_started'];
-export const STATUS_LABEL = { kept: 'Done', in_progress: 'Working on it', stalled: 'Stuck', broken: 'Broken', not_started: 'Not started' };
+export const STATUS_ORDER = ['kept', 'in_progress', 'stalled', 'broken', 'not_started', 'unknown'];
+/** The statuses a rule spells out and the scores count. Unknown means no record settles it, so it is left out of both. */
+export const RULED_STATUSES = STATUS_ORDER.filter((st) => st !== 'unknown');
+export const STATUS_LABEL = { kept: 'Done', in_progress: 'Working on it', stalled: 'Stuck', broken: 'Broken', not_started: 'Not started', unknown: 'Unknown' };
 export const PROMISE_SECTIONS = new Set(['platform', 'promise']);
 export const MIN_REVIEWED = 5;
 const DAY = 86400000;
@@ -55,7 +57,7 @@ export function countsAsOf(items, asOf) {
  */
 export function promiseScore(p, { asOf = p.reviewedThrough, items = p.items } = {}) {
   const counts = countsAsOf(items, asOf);
-  const total = STATUS_ORDER.reduce((a, s) => a + counts[s], 0);
+  const total = RULED_STATUSES.reduce((a, s) => a + counts[s], 0);
   const reviewed = total - counts.not_started;
   const hasTerm = Boolean(p.termStart && p.termEnd);
   const full = hasTerm ? termLength(p.termStart, p.termEnd) : null;
@@ -136,7 +138,7 @@ export function stagedScore(p, { asOf = p.reviewedThrough, items = p.items } = {
   const actionRows = [];
   for (const it of items || []) {
     const ev = stageAsOf(it, asOf);
-    if (!ev) continue;
+    if (!ev || ev.status === 'unknown') continue;
     const scope = inferredScope(it, { featured });
     const weight = SCOPE_WEIGHT[scope];
     const row = { id: it.id, section: it.section, title: it.title, ...ev, scope, weight, num: weight * ev.credit, den: weight };
@@ -158,3 +160,20 @@ export function stagedScore(p, { asOf = p.reviewedThrough, items = p.items } = {
   return { ...base, score: Math.round((10 * num / den) * 10) / 10, reason: null };
 }
 
+
+// ---------- the score shown on the site ----------
+// Plain on purpose, so a reader can redo it from the page: each promise with a written rule counts once.
+// Done earns 1, Working on it earns half, and Stuck, Broken and Not started earn nothing. Orders and other
+// actions are not promises and are left out. So is a promise whose status is Unknown: no record says how it stands. No score is given until MIN_RULED promises have a rule.
+export const MIN_RULED = 40;
+export const RULE_CREDIT = { kept: 1, in_progress: 0.5, stalled: 0, broken: 0, not_started: 0 };
+
+/** items: the shown items of one person. Returns { score (0 to 10, one decimal) or null, counted, counts }. */
+export function ruleScore(items) {
+  const promises = (items || []).filter((i) => PROMISE_SECTIONS.has(i.section));
+  const counts = Object.fromEntries(STATUS_ORDER.map((st) => [st, promises.filter((i) => i.status === st).length]));
+  const counted = promises.length - counts.unknown;
+  if (counted < MIN_RULED) return { score: null, counted, counts };
+  const earned = promises.reduce((n, i) => n + (RULE_CREDIT[i.status] || 0), 0);
+  return { score: Math.round((earned / counted) * 100) / 10, counted, counts };
+}
