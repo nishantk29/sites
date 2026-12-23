@@ -9,20 +9,30 @@ page({
   title: 'Cannae, 216 BC - Battles',
   description: 'Watch Hannibal surround a Roman army, as a moving floor mosaic you can play, pause and turn.',
   script: '/js/cannae/main.js',
-  css: '/css/cannae.css',
+  css: ['/css/theatre.css', '/css/cannae.css'],
   preload: '/fonts/cinzel-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. Hannibal of Carthage against the army of Rome.</p></div>
+<div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">Two armies</h2>
   <p class="chapter__count" id="phase">1 of 6</p>
-  <p id="text">Rome packs its infantry into a deep block. Hannibal pushes the middle of his line forward in a curve.</p>
+  <h2 id="title">Two armies</h2>
+  <dl class="lesson">
+    <div><dt>Hannibal wants</dt><dd id="hannibal">Look weak in the middle, so Rome attacks there.</dd></div>
+    <div><dt>Rome wants</dt><dd id="rome">Break the thin middle with a deep block of men.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">Hannibal had fewer men. He needed the Romans packed tight, so they could not use their numbers.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: let the enemy push into the middle of you, then close in from the sides and from behind.</p>
+    <p class="lesson__where">Used again by Babur at First Panipat, 1526, and studied by German generals before 1914.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the ring close again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Rome, facing south, packs its infantry into an unusually deep block, with horsemen on both wings. Hannibal, facing north, pushes the middle of his line forward in a curve and holds back his best infantry on the two ends.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -63,6 +73,9 @@ page({
 <p>About 10,000 of the Roman infantry were left to guard the camp and are not shown. Polybius says they were taken prisoner afterwards.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: surround them</h2>
+<p>Hannibal had fewer infantry and better horsemen. He could not win by pushing, so he made Rome push. His middle fell back in a slow curve while the Africans waited on both ends and his horsemen cleared the wings. The Roman block followed, tighter and tighter, until it was held on three sides and then closed in from behind. Soldiers who are packed that close cannot fight with most of their numbers.</p>
+<p>The idea is called double envelopment: hold the enemy in the middle, and bring both ends round. Armies have studied Cannae ever since as the model of it. <a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">The German chief of staff Alfred von Schlieffen</a> wrote a book on it, and Babur’s riders went round both ends of the Indian army at <a href="/panipat/">First Panipat</a> in 1526.</p>
 <h2>What happened next</h2>
 <p>By Livy’s count Rome lost a consul, 29 military tribunes and about 80 senators or men in line for the senate in one afternoon. Capua and other cities in the south of Italy went over to Hannibal.</p>
 <p>Rome still refused to talk about peace. It raised new legions and stopped meeting Hannibal in open battle in Italy. Fourteen years later it beat him at Zama, in Africa.</p>
@@ -87,6 +100,7 @@ page({
   <li><a href="https://assets.cambridge.org/97805215/16945/excerpt/9780521516945_excerpt.pdf">Michael Fronda, Between Rome and Carthage (Cambridge University Press, 2010)</a>, introduction, on the date.</li>
   <li><a href="https://warhistory.org/article/cannae-part-iii">WarHistory.org, Cannae, part 3</a>, on where the battlefield was.</li>
   <li><a href="https://www.britannica.com/event/Battle-of-Cannae">Encyclopaedia Britannica, Battle of Cannae</a>.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">Wikipedia, Battle of Cannae</a>, on how later armies studied it, including Schlieffen.</li>
   <li><a href="https://www.getty.edu/publications/romanmosaics/catalogue/italy/">J. Paul Getty Museum, Roman Mosaics: Italy</a>, on when mosaics reached Italy.</li>
 </ul>
 </div>
