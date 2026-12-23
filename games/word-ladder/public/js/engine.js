@@ -128,6 +128,33 @@ export function checkStep(path, word) {
   return { ok: true };
 }
 
+// The next word on the shortest ladder from the last word of path to `end` that does not repeat a word already used,
+// or null when every way through is used up (the player has to undo). This is what Hint plays.
+export function hintStep(path, end) {
+  const from = path[path.length - 1];
+  if (from === end) return null;
+  const used = new Set(path);
+  const prev = new Map([[from, null]]);
+  const queue = [from];
+  for (let qi = 0; qi < queue.length; qi++) {
+    const w = queue[qi];
+    for (const n of wordGraph().get(w) || []) {
+      if (prev.has(n) || used.has(n)) continue;
+      prev.set(n, w);
+      if (n === end) {
+        let step = n;
+        while (prev.get(step) !== from) step = prev.get(step);
+        return step;
+      }
+      queue.push(n);
+    }
+  }
+  return null;
+}
+
+// Which position differs between two words one letter apart.
+export const changedAt = (a, b) => [...a].findIndex((c, i) => c !== b[i]);
+
 export const isSolved = (puzzle, path) => path.length > 1 && path[path.length - 1] === puzzle.end;
 
 // Steps taken against par: "Par" or "+2".
@@ -137,8 +164,9 @@ export function scoreText(steps, parSteps) {
 }
 
 // Share text never shows any word; only the puzzle number, the steps, par and the streak.
-export function shareText({ puzzleNo, steps, parSteps, streak = 0 }) {
+export function shareText({ puzzleNo, steps, parSteps, streak = 0, hints = 0 }) {
   const lines = [`Word ladder #${puzzleNo}`, `${steps} steps, par ${parSteps} (${scoreText(steps, parSteps)})`];
+  if (hints > 0) lines.push(hints === 1 ? '1 hint' : `${hints} hints`);
   if (streak > 1) lines.push(`${streak}-day streak`);
   lines.push('Play the daily puzzle at wordladder.hatethespurs.com');
   return lines.join('\n');

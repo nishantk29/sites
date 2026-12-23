@@ -1407,6 +1407,15 @@
     },
     {
       "id": "R-158",
+      "rule": "Word ladder: a step is two taps on the game's own letters (no phone keyboard); Hint points at the letter, then takes the step, and every press is counted",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/word-ladder/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-159",
       "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1415,7 +1424,7 @@
       "note": ""
     },
     {
-      "id": "R-159",
+      "id": "R-160",
       "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
       "source": "owner ask 2026-12-23",
       "scope": "all",
