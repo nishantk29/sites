@@ -125,7 +125,7 @@ export const UNITS = [
 ];
 
 // The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
-export const STRATEGY = "Divide them";
+export const STRATEGY = "Catch them divided";
 export const LESSONS = [
   { ethiopia: "Fight before the food runs out.", italy: "Take the passes before dawn, and strike first.", why: "Neither army could wait. The Italians went forward at night over ground they knew only from a sketch map." },
   { ethiopia: "Catch the nearest brigade on its own.", italy: "Stop at the pass marked on the map.", why: "The map was wrong. Albertone’s brigade went on another six kilometres, far in front of the rest." },

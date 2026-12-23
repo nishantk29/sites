@@ -6,11 +6,11 @@ page({
   title: 'Austerlitz, 1805 - Battles',
   description: 'Watch Napoleon split two empires’ armies in the mist, as a surveyor’s watercolour you can play, pause and turn.',
   script: '/js/austerlitz/main.js',
-  css: '/css/austerlitz.css',
+  css: ['/css/theatre.css', '/css/austerlitz.css'],
   preload: '/fonts/prata-latin-400-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Austerlitz</h1><p>2 December 1805, Moravia. Napoleon’s French against the armies of Russia and Austria.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>Austerlitz</h1><p>2 December 1805, Moravia. The strategy: set a trap.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A watercolour of the battlefield seen from the air, looking north. Mist lies in the valleys and three armies move across the hills. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -18,9 +18,18 @@ page({
   <p class="flat-note">This browser cannot draw the moving watercolour. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">Seven in the morning: down from the heights</h2>
   <p class="chapter__count" id="phase">1 of 8</p>
-  <p id="text">Mist fills the valleys. The Russians and Austrians march down from the Pratzen heights to turn Napoleon’s right.</p>
+  <h2 id="title">Seven in the morning: down from the heights</h2>
+  <dl class="lesson">
+    <div><dt>Napoleon wants</dt><dd id="napoleon">Look weak, and wait.</dd></div><div><dt>The Allies want</dt><dd id="allies">Go round his right and cut the road to Vienna.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">Napoleon left the heights to them on purpose. His right looked thin, and they went for it.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: look weak in one place, and strike where the enemy has left himself thin.</p>
+    <p class="lesson__where">The same idea as <a href="/midway/">Midway</a>, 1942: the Americans lay in wait where the enemy did not expect them.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the trap close again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Mist fills the valleys. The Russians and Austrians march down from the Pratzen heights to turn Napoleon’s right.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -61,6 +70,9 @@ page({
 <p>All numbers are rounded. The Allies are Russia and Austria. Their losses are usually put at about 27,000. Some counts go up to 36,000. The picture shows about 70,000 French and 66,000 Allies, without gun crews.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: set a trap</h2>
+<p>Napoleon left the Pratzen heights to the Allies and kept his right thin, so that he looked weak. The Allies marched most of their army down off the heights to cut him off from Vienna.</p>
+<p>Then Soult climbed out of the mist into the gap, and Napoleon turned south behind the columns left in the valley. A trap works because the enemy sees what he wants to see. The Allies were sure Napoleon was weak, so they did not look at the heights they were leaving.</p>
 <h2>How it came to this</h2>
 <p>In October 1805 Napoleon beat an Austrian army at Ulm, in southern Germany. In November he took Vienna. But the war was not over. A Russian army under Kutuzov had got away north into Moravia, more Russians and Austrians had joined it, and Napoleon was a long way from home as winter began.</p>
 <p>He needed a battle soon, before Prussia could join his enemies. So he acted as if he were afraid of one. He pulled his troops back and left the Pratzen heights, the best ground for miles, to the Allies. Kutuzov was cautious. But two emperors were with the army, Alexander of Russia and Francis of Austria, and the men around them who wanted to attack at once won the argument.</p>

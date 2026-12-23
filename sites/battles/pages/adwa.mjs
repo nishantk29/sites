@@ -18,7 +18,7 @@ page({
   preload: '/fonts/abyssinica-sil-latin-400-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre scrim">
-<div class="title"><h1>Adwa <span lang="am">ዓድዋ</span></h1><p>1 March 1896, northern Ethiopia. The strategy: divide them.</p></div>
+<div class="title"><h1>Adwa <span lang="am">ዓድዋ</span></h1><p>1 March 1896, northern Ethiopia. The strategy: catch them divided.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A painted cloth of the hills east of Adwa seen from above, in the manner of Ethiopian painting. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -55,7 +55,7 @@ page({
 </div>
 </div>
 <div class="prose">
-<h2>The strategy: divide them</h2>
+<h2>The strategy: catch them divided</h2>
 <p>Baratieri marched in four brigades, each a few kilometres from the next, over hills where nobody could see across. The sketch map was wrong. One brigade went much further than ordered and another took the wrong valley, and the gaps between them decided the day.</p>
 <p>Menelik had many more men and held some back as a reserve. He sent them against one brigade at a time, with enough on the spot to win before any help could arrive. No Italian brigade fought beside another.</p>
 <h2>Reading the picture</h2>
