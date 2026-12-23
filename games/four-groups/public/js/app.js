@@ -1,11 +1,11 @@
-// Four groups UI. The rules and puzzles live in engine.js; this file draws the board and keeps the saved game.
-// Screens: home (kit template) and play (sixteen words, the groups found so far, mistakes left, submit, shuffle, share).
+// Gather UI. The rules and puzzles live in engine.js; this file draws the board and keeps the saved game.
+// Screens: home (kit template) and play (the sets named so far, linked bunches, loose words, link, shuffle, share).
 // The daily puzzle comes first; practice is unlimited. Everything is saved on this device after every move.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
 import {
-  TIERS, MAX_MISTAKES, buildPuzzle, dailyPuzzle, dailyIndex, dailySeed, puzzleNo, dateKey, newGame, guess, revealRest,
-  isWon, isLost, isOver, shuffled, shareText, nextStreak,
+  TIERS, MAX_MISTAKES, PAR_LINKS, buildPuzzle, buildLegacy, dailyIndex, dailySeed, puzzleNo, dateKey, newGame, link, revealRest,
+  fromLegacy, tally, isWon, isLost, isOver, shuffled, shareText, nextStreak,
 } from './engine.js';
 import { PUZZLES } from './puzzles.js';
 
@@ -15,7 +15,7 @@ const store = safeStorage();
 const readJson = (k, d) => { try { return JSON.parse(store.getItem(k)) ?? d; } catch { return d; } };
 const writeJson = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } };
 
-let play = null; // { mode, index, seed, date, puzzle, game, picked: [tile ids] }
+let play = null; // { mode, index, seed, date, puzzle, game, picked: [tile ids], bunch: tier or null }
 let message = '';
 let shownShare = '';
 let focusTile = null; // tile id that holds the grid's one tab stop
@@ -59,9 +59,11 @@ function persist() {
   saved.save({ mode: play.mode, index: play.index, seed: play.seed, date: play.date, game: play.game });
 }
 
+// A game saved before the board changed has no held list: it opens with its old words and carries its score over.
 function begin(mode, index, seed, date = null, game = null) {
-  const puzzle = buildPuzzle(index, seed);
-  play = { mode, index, seed, date, puzzle, game: game || newGame(puzzle), picked: [] };
+  const old = game && (game.legacy || !game.held);
+  const puzzle = old ? buildLegacy(index, seed) : buildPuzzle(index, seed);
+  play = { mode, index, seed, date, puzzle, game: !game ? newGame(puzzle) : game.held ? game : fromLegacy(game), picked: [], bunch: null };
   message = '';
   shownShare = '';
   focusTile = play.game.order[0] ?? null;
@@ -100,37 +102,51 @@ function finish() {
   if (isWon(play.game)) writeJson('fourgroups.streak', nextStreak(readJson('fourgroups.streak', null), play.date));
 }
 
+// Every tile id the next try would link: the picked words and the whole picked bunch.
+const chosen = () => [...(play.bunch === null ? [] : play.game.held[play.bunch]), ...play.picked];
+const canLink = () => play.picked.length >= (play.bunch === null ? 2 : 1);
+
 function toggle(id) {
   if (isOver(play.game)) return;
   const at = play.picked.indexOf(id);
   if (at >= 0) play.picked.splice(at, 1);
-  else if (play.picked.length < 4) play.picked.push(id);
+  else play.picked.push(id);
   focusTile = id;
+  message = '';
+  show('play');
+}
+
+function toggleBunch(tier) {
+  if (isOver(play.game)) return;
+  play.bunch = play.bunch === tier ? null : tier;
+  message = '';
   show('play');
 }
 
 function submit() {
-  if (play.picked.length !== 4 || isOver(play.game)) return;
-  const picked = play.picked.slice();
-  const r = guess(play.puzzle, play.game, picked);
-  if (r.kind === 'repeat') { message = 'You already tried those four. Pick a different set.'; show('play'); return; }
+  if (!canLink() || isOver(play.game)) return;
+  const picked = chosen();
+  const r = link(play.puzzle, play.game, picked);
+  if (r.kind === 'repeat') { message = 'You already tried that. Change your pick.'; show('play'); return; }
   play.game = r.game;
-  if (r.kind === 'solved') {
-    play.picked = [];
-    message = `Yes, ${TIERS[r.tier].name.toLowerCase()} group: ${play.puzzle.groups[r.tier].title}.`;
+  if (r.kind === 'set') {
+    message = `A whole set: ${play.puzzle.groups[r.tier].title}.`;
+  } else if (r.kind === 'link') {
+    message = `Linked. ${play.game.held[r.tier].length} belong together, and there are more.`;
   } else {
-    const left = MAX_MISTAKES - play.game.mistakes;
-    message = r.kind === 'away' ? 'One away. Three of those four belong together.' : 'Not a group.';
-    message += left > 0 ? ` ${left} mistake${left === 1 ? '' : 's'} left.` : '';
+    const left = MAX_MISTAKES - play.game.misses;
+    message = r.kind === 'away' ? 'All but one of those belong together.' : 'Those do not belong together.';
+    message += left > 0 ? ` ${left} miss${left === 1 ? '' : 'es'} left.` : '';
     play.wrong = picked; // for the one-shot shake
   }
+  if (r.kind === 'set' || r.kind === 'link') { play.picked = []; play.bunch = null; }
   if (isLost(play.game)) {
     play.game = revealRest(play.puzzle, play.game);
     play.picked = [];
-    message = 'Out of mistakes. Here are the groups you missed.';
+    play.bunch = null;
+    message = 'Out of misses. Here are the sets you had left.';
   } else if (isWon(play.game)) {
-    play.picked = [];
-    message = `Solved with ${play.game.mistakes} mistake${play.game.mistakes === 1 ? '' : 's'}.`;
+    message = `All four: ${tally(play.game)}. Par is ${PAR_LINKS} links.`;
   }
   focusTile = play.game.order[0] ?? null;
   if (isOver(play.game)) finish(); else persist();
@@ -148,16 +164,27 @@ function shuffle() {
 
 function clearPicks() {
   play.picked = [];
+  play.bunch = null;
   message = '';
   show('play');
 }
 
-// A solved or revealed group: shape, tier name and the category, then its four words.
+// A named set: its shape, its name and its words.
 function groupRow(tier) {
   const g = play.puzzle.groups[tier];
-  return h('section', { class: `fg-group fg-t${tier}`, 'aria-label': `${TIERS[tier].name} group: ${g.title}` },
-    h('p', { class: 'fg-group__head' }, shapeOf(tier), h('span', { class: 'fg-group__tier' }, TIERS[tier].name), h('span', { class: 'fg-group__title' }, g.title)),
+  return h('section', { class: `fg-group fg-t${tier}`, 'aria-label': `Set of ${g.words.length}: ${g.title}` },
+    h('p', { class: 'fg-group__head' }, shapeOf(tier), h('span', { class: 'fg-group__title' }, g.title)),
     h('p', { class: 'fg-group__words' }, g.words.join(', ')));
+}
+
+// Words linked so far that are not yet the whole set. Picking the bunch and one more word adds to it.
+function bunchButton(tier) {
+  const words = play.game.held[tier].map((id) => play.puzzle.tiles[id].text);
+  const on = play.bunch === tier;
+  return h('button', {
+    type: 'button', class: `fg-bunch fg-t${tier}` + (on ? ' is-on' : '') + (play.wrong?.some((id) => play.game.held[tier].includes(id)) ? ' is-wrong' : ''),
+    'aria-pressed': on ? 'true' : 'false', 'data-focus': `bunch-${tier}`, onclick: () => toggleBunch(tier),
+  }, shapeOf(tier), h('span', { class: 'fg-bunch__words' }, words.join(', ')), h('span', { class: 'fg-bunch__more' }, 'and more'));
 }
 
 function colsNow() {
@@ -209,28 +236,25 @@ function board() {
       },
     }, t.text);
   };
-  // Each solved group sits in the row of its own rank (Easy first, Tricky last), whatever order they
-  // were solved in. The words still in play fill the other rows, four to a row, in their current order.
-  let at = 0;
-  const slots = [0, 1, 2, 3].map((tier) => {
-    if (game.solved.includes(tier)) return groupRow(tier);
-    const ids = game.order.slice(at, at + 4);
-    at += 4;
-    return h('div', { class: 'fg-grid', role: 'group', 'aria-label': 'Words still in play' }, ids.map(tileBtn));
-  });
-  return h('div', { class: 'fg-board' }, slots);
+  const held = [0, 1, 2, 3].filter((t) => game.held[t].length);
+  return h('div', { class: 'fg-board' },
+    game.solved.map(groupRow),
+    held.map(bunchButton),
+    game.order.length ? h('div', { class: 'fg-grid', role: 'group', 'aria-label': 'Loose words' }, game.order.map(tileBtn)) : null);
 }
 
-function mistakeMeter() {
-  const left = MAX_MISTAKES - play.game.mistakes;
+function score() {
+  const left = MAX_MISTAKES - play.game.misses;
   const dots = Array.from({ length: MAX_MISTAKES }, (_, i) => h('span', { class: 'fg-dot' + (i < left ? ' is-left' : ''), 'aria-hidden': 'true' }));
-  return h('p', { class: 'fg-mistakes f-text' }, h('span', { class: 'fg-dots' }, dots), h('span', {}, `Mistakes left: ${left} of ${MAX_MISTAKES}`));
+  return h('p', { class: 'fg-mistakes f-text' },
+    h('span', { class: 'fg-links' }, `${play.game.links} link${play.game.links === 1 ? '' : 's'}, par ${PAR_LINKS}`),
+    h('span', { class: 'fg-left' }, h('span', { class: 'fg-dots' }, dots), h('span', {}, `${left} miss${left === 1 ? '' : 'es'} left`)));
 }
 
 function shareControls() {
   const streak = streakCount();
   const text = shareText({ no: play.mode === 'daily' ? puzzleNo(play.date) : 0, game: play.game, streak });
-  const label = play.mode === 'daily' ? text : text.replace('Four groups #0', 'Four groups, practice');
+  const label = play.mode === 'daily' ? text : text.replace('Gather #0', 'Gather, practice');
   return h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: async () => {
     try {
       if (navigator.share) await navigator.share({ text: label });
@@ -249,8 +273,8 @@ const screens = {
     const streak = streakCount();
     const primary = resume || { label: done ? 'View today’s result' : 'Today’s puzzle', act: 'today' };
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-      title: 'Four groups',
-      tagline: 'Sixteen words hide four groups of four. Find them before you run out of mistakes.',
+      title: 'Gather',
+      tagline: 'Eighteen words hide four sets. You are not told how big each one is.',
       players: streak ? `Daily puzzle, ${streak}-day streak` : 'Daily puzzle, and practice',
       primary,
       secondary: [{ label: 'Practice puzzle', act: 'practice' }],
@@ -274,19 +298,19 @@ const screens = {
         end: () => { saved.clear(); play = null; show('home'); stack.reset(); },
       },
     });
-    const picks = play.picked.length;
+    const picks = chosen().length;
     const status = h('p', { class: 'f-text fg-status', role: 'status', 'aria-live': 'polite' },
-      message || (over ? '' : picks ? `${picks} of 4 picked.` : 'Pick four words that belong together.'));
+      message || (over ? '' : picks ? `${picks} picked.` : 'Pick words that belong together, two or more, then link them.'));
     const controls = over
       ? h('div', { class: 'f-btn-row' }, shareControls(), h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: newPractice }, 'Practice puzzle'))
-      : h('div', { class: 'f-btn-row' },
-        h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: submit, disabled: picks !== 4, 'data-focus': 'submit' }, 'Try these four'),
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: shuffle }, 'Shuffle'),
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: clearPicks, disabled: picks === 0 }, 'Clear picks'));
+      : h('div', { class: 'fg-actions' },
+        h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: submit, disabled: !canLink(), 'data-focus': 'submit' }, 'Link them'),
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: shuffle, 'data-focus': 'shuffle' }, 'Shuffle'),
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: clearPicks, disabled: picks === 0 }, 'Clear'));
     const side = h('div', { class: 'f-pane f-pane--side fg-side' },
-      mistakeMeter(), controls,
+      score(), controls,
       shownShare ? h('pre', { class: 'fg-share' }, shownShare) : null,
-      h('p', { class: 'f-help' }, over ? 'Your result is saved on this device. The share text has no words in it.' : 'Colour is never the only clue: every group also has a shape and a name.'));
+      over ? h('p', { class: 'f-help' }, 'Your result is saved on this device. The share text has no words in it.') : null);
     const lead = h('div', { class: 'f-pane f-pane--lead fg-lead' }, bar, status, board());
     return h('main', { class: 'screen f-wrap--play fg-play', id: 'main' }, h('div', { class: 'f-wrap f-wrap--play fg-layout' }, lead, side));
   },

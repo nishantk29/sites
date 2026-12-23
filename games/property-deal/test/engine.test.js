@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { apply, botMove, legalMoves, newGame, viewFor, actorOf, isFull, InvalidMove } from '../public/js/engine.js';
-import { buildDeck, COLOURS, MAX_TURNS } from '../public/js/cards-data.js';
+import { apply, botMove, legalMoves, newGame, viewFor, actorOf, isFull, rentFor, roofsOf, InvalidMove } from '../public/js/engine.js';
+import { buildDeck, COLOURS, MAX_TURNS, roofsToWin } from '../public/js/cards-data.js';
 import { createRng } from '../public/js/card-table/cards.js';
 
 // Puts cards into a seat's hand/bank/table directly, so each rule can be tested in isolation.
@@ -132,7 +132,7 @@ test('Toll Booth: each other player pays, Twice Over doubles it, and a short pay
   table(s, 0, 'sky', 2);
   s.players[1].bank = [card('money', { kind: 'money', value: 1, id: 'mb' })];
   s = moveFrom(s, { type: 'act', id: 'tw', arg: {} });
-  s = moveFrom(s, { type: 'act', id: 'toll1', arg: { colour: 'sky' } });
+  s = moveFrom(s, { type: 'act', id: 'toll1', arg: { colour: 'sky', seat: 1 } });
   assert.equal(s.phase, 'respond');
   assert.equal(s.pending.amount, 4); // two sky plots pay 2, doubled
   assert.equal(actorOf(s), 1);
@@ -146,7 +146,7 @@ test('a short payer must give up everything, and cannot pay less', () => {
   let s = withHand(setup(), [{ id: 'toll2', kind: 'toll', colours: ['sky', 'brick'], value: 0, name: 'Toll' }]);
   table(s, 0, 'sky', 1);
   s.players[1].bank = [card('money', { kind: 'money', value: 1, id: 'mb1' }), card('money', { kind: 'money', value: 1, id: 'mb2' })];
-  s = moveFrom(s, { type: 'act', id: 'toll2', arg: { colour: 'sky' } });
+  s = moveFrom(s, { type: 'act', id: 'toll2', arg: { colour: 'sky', seat: 1 } });
   assert.equal(s.pending.amount, 1);
   assert.throws(() => moveFrom(s, { type: 'pay', ids: [] }), /pay at least/);
   s = moveFrom(s, { type: 'pay', ids: ['mb1'] });
@@ -154,31 +154,68 @@ test('a short payer must give up everything, and cannot pay less', () => {
   assert.equal(s.players[1].bank.length, 1);
 });
 
-test('Veto blocks one player, is discarded, and the rest still pay', () => {
+test('Refusal blocks a card aimed at you, is discarded, and only the chosen player is asked', () => {
   let s = setup(['A', 'B', 'C']);
-  s = withHand(s, [{ id: 'toll3', kind: 'toll', colours: ['sky', 'brick'], value: 0, name: 'Toll' }]);
+  s = withHand(s, [{ id: 'toll3', kind: 'toll', colours: ['sky', 'brick'], value: 0, name: 'Rent' }]);
   table(s, 0, 'sky', 1);
-  s.players[1].hand = [{ id: 'v1', kind: 'action', action: 'veto', value: 0, name: 'Veto' }];
-  s.players[2].bank = [card('money', { kind: 'money', value: 10, id: 'cb' })];
-  s = moveFrom(s, { type: 'act', id: 'toll3', arg: { colour: 'sky' } });
+  s.players[2].hand = [{ id: 'v1', kind: 'action', action: 'veto', value: 0, name: 'Refusal' }];
+  assert.throws(() => moveFrom(s, { type: 'act', id: 'toll3', arg: { colour: 'sky' } }), /another player/);
+  s = moveFrom(s, { type: 'act', id: 'toll3', arg: { colour: 'sky', seat: 2 } });
+  assert.equal(actorOf(s), 2);
   s = moveFrom(s, { type: 'veto', id: 'v1' });
-  assert.equal(s.players[1].hand.some((c) => c.id === 'v1'), false);
   assert.equal(s.discard.some((c) => c.id === 'v1'), true);
-  s = moveFrom(s, { type: 'pay', ids: ['cb'] });
-  assert.equal(s.players[0].bank.length, 1);
   assert.equal(s.phase, 'turn');
 });
 
-test('Takeover needs a full set and moves it whole; a partial set cannot be taken', () => {
-  let s = withHand(setup(), [{ id: 'tk1', kind: 'action', action: 'takeover', value: 0, name: 'Takeover' }]);
+test('debts are paid in coins; short of coins, one loose plot goes to the collector\'s hand', () => {
+  let s = withHand(setup(), [{ id: 'gf2', kind: 'action', action: 'gift', value: 0, name: 'Invoice' }]);
+  s.players[1].bank = [card('money', { kind: 'money', value: 1, id: 'c1' })];
+  table(s, 1, 'moss', 1);
+  const plotId = s.players[1].pieces[0].card.id;
+  s = moveFrom(s, { type: 'act', id: 'gf2', arg: { seat: 1 } });
+  assert.throws(() => moveFrom(s, { type: 'pay', ids: ['c1'] }), /one plot/);
+  const before = s.players[0].hand.length;
+  const paid = moveFrom(s, { type: 'pay', ids: ['c1', plotId] });
+  assert.equal(paid.players[1].pieces.length, 0);
+  assert.equal(paid.players[0].bank.length, 1);
+  assert.equal(paid.players[0].hand.length, before + 1);
+  s.players[1].pieces = [];
+  s = moveFrom(s, { type: 'pay', ids: ['c1'] });
+  assert.equal(s.players[0].hand.length, before + 1); // nothing loose to hand over: one card drawn instead
+});
+
+test('a crowded table needs fewer roofs', () => {
+  assert.deepEqual([2, 3, 4, 5].map(roofsToWin), [8, 8, 7, 6]);
+});
+
+test('a finished quarter charges double rent', () => {
+  const s = setup();
+  table(s, 0, 'brick', 2);
+  assert.equal(rentFor(s.players[0], 'brick'), 4);
+});
+
+test('Survey draws one card for each quarter started, between two and four', () => {
+  const sv = { id: 'sv', kind: 'action', action: 'pocket', value: 0, name: 'Survey' };
+  for (const [colours, drawn] of [[[], 2], [['sky', 'moss', 'plum'], 3], [['sky', 'moss', 'plum', 'sand', 'rose'], 4]]) {
+    const s = withHand(setup(), [sv]);
+    for (const c of colours) table(s, 0, c, 1);
+    assert.equal(moveFrom(s, { type: 'act', id: 'sv', arg: {} }).players[0].hand.length, drawn);
+  }
+});
+
+test('Landslide needs a finished quarter; one plot and its buildings go back to the owner\u2019s hand', () => {
+  let s = withHand(setup(), [{ id: 'tk1', kind: 'action', action: 'takeover', value: 0, name: 'Landslide' }]);
   table(s, 1, 'brick', 1);
-  assert.throws(() => moveFrom(s, { type: 'act', id: 'tk1', arg: { seat: 1, colour: 'brick' } }), /full set/);
-  s = withHand(setup(), [{ id: 'tk2', kind: 'action', action: 'takeover', value: 0, name: 'Takeover' }]);
+  assert.throws(() => moveFrom(s, { type: 'act', id: 'tk1', arg: { seat: 1, colour: 'brick' } }), /finished quarter/);
+  s = withHand(setup(), [{ id: 'tk2', kind: 'action', action: 'takeover', value: 0, name: 'Landslide' }]);
   table(s, 1, 'brick', 2);
+  s.players[1].pieces.push({ card: { id: 'sh', kind: 'building', action: 'shed', value: 0, name: 'Shed' }, colour: 'brick' });
+  const held = s.players[1].hand.length;
   s = moveFrom(s, { type: 'act', id: 'tk2', arg: { seat: 1, colour: 'brick' } });
   s = moveFrom(s, { type: 'accept' });
-  assert.equal(s.players[0].pieces.length, 2);
-  assert.equal(s.players[1].pieces.length, 0);
+  assert.equal(s.players[0].pieces.length, 0);
+  assert.equal(s.players[1].pieces.length, 1);
+  assert.equal(s.players[1].hand.length, held + 2);
 });
 
 test('Pickpocket takes a plot not in a full set; full sets are immune', () => {
@@ -192,7 +229,7 @@ test('Pickpocket takes a plot not in a full set; full sets are immune', () => {
   table(t, 1, 'sky', 3);
   const piece = t.players[1].pieces[0].card.id;
   t.players[1].pieces.push({ card: plot('sky', 'extra'), colour: 'sky' }); // now 4 sky: full, so immune
-  assert.throws(() => moveFrom(t, { type: 'act', id: 'pp2', arg: { seat: 1, piece, colour: 'sky' } }), /full sets/);
+  assert.throws(() => moveFrom(t, { type: 'act', id: 'pp2', arg: { seat: 1, piece, colour: 'sky' } }), /finished quarters/);
 });
 
 test('Switchboard swaps two plots, both sets must be partial and the plots must fit', () => {
@@ -221,15 +258,19 @@ test('Veto cannot be played as a normal action', () => {
   assert.throws(() => moveFrom(s, { type: 'act', id: 'vz', arg: {} }), InvalidMove);
 });
 
-test('a player with three full sets wins at once', () => {
+test('eight roofs win at once: one for each plot in a finished quarter and one for each building', () => {
   let s = withHand(setup(), [plot('sky', 'last')]);
   table(s, 0, 'sky', 2);
   table(s, 0, 'moss', 3);
-  table(s, 0, 'plum', 3);
+  table(s, 0, 'brick', 2);
   s = moveFrom(s, { type: 'play', id: 'last', colour: 'sky' });
+  assert.equal(roofsOf(s.players[0]), 8);
   assert.equal(s.over, true);
-  assert.equal(s.winner, 0);
-  assert.equal(s.endReason, 'sets');
+  assert.equal(s.endReason, 'roofs');
+  const t = withHand(setup(), [plot('sky', 'l2')]);
+  table(t, 0, 'sky', 2);
+  table(t, 0, 'moss', 3);
+  assert.equal(moveFrom(t, { type: 'play', id: 'l2', colour: 'sky' }).over, false);
 });
 
 test('the view for one seat never includes another seat\'s hand', () => {
@@ -277,7 +318,7 @@ test('500 seeded random games: no crashes, every card accounted for, always ends
     assert.ok(s.over, `game ${g} never finished`);
     assert.ok(s.turns <= MAX_TURNS, `game ${g} ran past the turn cap`);
     totalSteps += steps;
-    if (s.endReason === 'sets') sets += 1;
+    if (s.endReason === 'roofs') sets += 1;
     else caps += 1;
   }
   assert.ok(totalSteps > 500);

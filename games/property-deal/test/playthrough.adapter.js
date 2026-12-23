@@ -1,6 +1,6 @@
 // Property Deal for the seeded playthrough harness (packages/playthrough). Two to five players by seed; bots are the
 // engine's own computer, mixed with random legal moves on some seeds.
-import { newGame, apply, legalMoves, botMove, actorOf, viewFor, fullColours, InvalidMove, RULES } from '../public/js/engine.js';
+import { newGame, apply, legalMoves, botMove, actorOf, viewFor, roofsOf, InvalidMove, RULES } from '../public/js/engine.js';
 import { buildDeck } from '../public/js/cards-data.js';
 import { deckProblem, refuses, pickOne, wildness, leaks } from '../../../packages/playthrough/index.mjs';
 
@@ -32,8 +32,8 @@ export default {
     if (!s.over && actorOf(s) === null) return 'nobody is to act, but the game is on';
     if (!s.over && !legalMoves(s).length) return `seat ${actorOf(s)} has no legal move in phase ${s.phase}`;
     if (s.over) {
-      if (s.endReason === 'sets' && fullColours(s.players[s.winner]).length < RULES.SETS_TO_WIN) return 'won on sets without enough full sets';
-      if (!['sets', 'turn-cap'].includes(s.endReason)) return `ended for no reason (${s.endReason})`;
+      if (s.endReason === 'roofs' && roofsOf(s.players[s.winner]) < RULES.roofsToWin(s.players.length)) return 'won on roofs without enough of them';
+      if (!['roofs', 'turn-cap'].includes(s.endReason)) return `ended for no reason (${s.endReason})`;
     }
     if (!s.over && s.phase === 'turn') {
       const p = s.players[s.turn];
