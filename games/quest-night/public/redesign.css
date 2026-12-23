@@ -324,3 +324,6 @@ body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
 .dash-list li{min-width:0}
 .dash-list .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;flex:1 1 100%;min-width:0}
 .dash-list .f-btn-row .f-btn,.dash-list li > .f-btn{width:auto;flex:1 1 auto;min-width:0}
+
+/* the castle scenery is fixed behind the page; the footer band sits over it, never under it */
+.f-std .f-footer--game{position:relative;z-index:1}

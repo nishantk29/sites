@@ -21,6 +21,16 @@ test('the F line lists every station from Jamaica-179 St to Coney Island and add
   await expect(page.locator('[data-station-id="sub:F03"]')).toBeVisible();
 });
 
+test('the 7 line page does not list its own express (7X) as another line at its stations', async ({ page }) => {
+  await page.goto('/line/7');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('7 train');
+  await expect(rows(page).first()).toBeVisible();
+  // the little line badges under a station name are decorative (aria-hidden): none of them may be the 7 or its express
+  const badges = await page.locator('.stn-lines .bullet').allTextContents();
+  expect(badges.length).toBeGreaterThan(0); // transfers still show
+  expect(badges.filter((t) => t.trim() === '7' || t.trim() === '7X')).toEqual([]);
+});
+
 for (const [path, heading, section] of [
   ['/line/A', 'A train', /Far Rockaway-Mott Av branch/],
   ['/line/5', '5 train', /Eastchester-Dyre Av branch/],

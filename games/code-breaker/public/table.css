@@ -18,7 +18,7 @@
 .f-std details{border:0;background:none}
 
 /* In play every action looks like something to press; the underlined words are for the front page. */
-.f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
+.f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
 
 /* no outline round the room forms */
 .f-std .rm-card{border:0;box-shadow:none;background:none;padding-inline:0}
@@ -48,7 +48,9 @@
 /* the way in comes before the explanation */
 .f-std .f-home__round{order:2}
 
-@media (min-width:60rem){
+/* The band's colour spreads sideways, so nothing may sit beside the hero: the kit's second column would be painted
+   over, as it was on a phone on its side. One column at every width; the hero itself splits into picture and words. */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .f-std .f-home{grid-template-columns:minmax(0,1fr);justify-items:center}
   .f-std .f-home__hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:start;align-content:center;align-items:center;text-align:left;column-gap:var(--f-s7)}
   .f-std .f-home__hero{grid-template-rows:1fr auto auto auto 1fr}
@@ -60,10 +62,16 @@
   .f-std .f-home__hero > :nth-child(4){grid-row:4}
   .f-std .f-home__panel{width:min(100%,32rem)}
 }
+/* a phone on its side is short: a smaller picture keeps the way in close to the first screen */
+@media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){.f-std .f-home__mascot{max-width:18rem}}
 @media (prefers-reduced-motion:reduce){.f-std .f-btn--primary:hover{transform:none}}
 
 /* Code Breaker draws its own front hero; it gets the same band. */
 .f-std main.cb-main .hero{background:var(--f-band);color:#F1F9F5;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center;padding-top:0}
 .f-std main.cb-main:has(.hero){padding-top:0}
+.f-std main.cb-main .home{grid-template-columns:minmax(0,1fr);justify-items:center}
+.f-std main.cb-main .home>*{grid-column:1;grid-row:auto;width:min(100%,32rem)}
+.f-std main.cb-main .home>.hero{width:100%}
+.f-std main.cb-main .hero .hero-top{max-width:min(34rem,70vh)}
 .f-std main.cb-main .hero .hero-top{width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;background:url(/art/table.webp) center / contain no-repeat}
 .f-std main.cb-main .hero .hero-top > *{display:none}

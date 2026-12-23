@@ -191,3 +191,6 @@ h1,h2{text-wrap:pretty}
 .nk-foot a:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:var(--nk-ix-ring-offset)}
 body{--page-bottom:0px}
 @media (prefers-reduced-motion:reduce){.nk-btn,.row,.types .art{transition:none}.nk-btn:active,.types a:hover .art{transform:none}}
+
+/* a link inside a sentence is underlined: colour alone does not set it apart in dark mode */
+main p a{text-decoration-line:underline}
