@@ -1,4 +1,4 @@
-import { src, band, defs, steps, table } from './kit.mjs';
+import { src, band, defs, steps, table, deep, opens } from './kit.mjs';
 
 // Years after high school, typical full-time route. Each bar is a list of [stage, years].
 const PATHS = [
@@ -11,6 +11,23 @@ const PATHS = [
 ];
 const chart = `<figure class="hc-time"><ul>${PATHS.map(([name, parts, total]) => `<li><p><b>${name}</b><span>${total}</span></p><div class="hc-track" aria-hidden="true">${parts.map(([k, y]) => `<i class="t-${k}" style="--y:${y}"></i>`).join('')}</div></li>`).join('')}</ul>
 <figcaption><ul class="hc-key"><li class="t-college">College first</li><li class="t-school">Professional or nursing school</li><li class="t-work">Required work</li><li class="t-train">Residency or graduate training</li><li class="t-more">Added years for longer routes</li></ul>Years after high school, on the usual full-time route.</figcaption></figure>`;
+
+const ROUTES = [
+  { id: 'md', name: 'Doctor', years: [13, '11 to 15'], pub: 42668, priv: 72689, pay: 275930, exams: 'MCAT, then USMLE or COMLEX', license: 'State license after at least part of residency' },
+  { id: 'dds', name: 'Dentist', years: [8, '8 or more'], pub: 46845, priv: 90090, pay: 176110, exams: 'DAT, then the INBDE and usually a clinical exam', license: 'State license; residency optional for most' },
+  { id: 'rn', name: 'Registered nurse', years: [3, '2 to 4'], pay: 97550, exams: 'NCLEX-RN', license: 'State license, portable across compact states' },
+  { id: 'np', name: 'Nurse practitioner', years: [6, '6 or more'], pay: 132300, exams: 'NCLEX-RN, then national certification', license: 'State rules differ on working without a physician' },
+];
+const usd = (n) => `$${n.toLocaleString('en-US')}`;
+const measure = (title, rows) => `<h3>${title}</h3><ul class="hc-bars">${rows.map(([r, v, text, max]) => `<li data-route="${r.id}"><span>${r.name}</span><b>${text}</b>${v ? `<i style="--w:${(v / max * 100).toFixed(1)}" aria-hidden="true"></i>` : ''}</li>`).join('')}</ul>`;
+const compare = `<div class="hc-cmp" data-cmp>
+<div class="hc-pick hc-pick-band" role="group" aria-label="Bring one route forward" hidden data-cmppick>${[['', 'All four'], ...ROUTES.map((r) => [r.id, r.name])].map(([id, n], i) => `<button type="button" data-route-set="${id}" aria-pressed="${!i}">${n}</button>`).join('')}</div>
+${measure('Years after high school', ROUTES.map((r) => [r, r.years[0], `${r.years[1]} years`, 15]))}
+${measure('First-year tuition, public school (residents)', ROUTES.map((r) => [r, r.pub, r.pub ? usd(r.pub) : 'varies widely', 90090]))}
+${measure('First-year tuition, private school', ROUTES.map((r) => [r, r.priv, r.priv ? usd(r.priv) : 'varies widely', 90090]))}
+${measure('Median pay a year, May 2025', ROUTES.map((r) => [r, r.pay, usd(r.pay), 275930]))}
+<h3>Exams and license</h3>
+<dl class="hc-defs">${ROUTES.map((r) => `<div data-route="${r.id}"><dt>${r.name}</dt><dd>${r.exams}. ${r.license}.</dd></div>`).join('')}</dl></div>`;
 
 export default {
   file: 'training/index.html', path: '/training/',
@@ -47,33 +64,27 @@ ${band('mint', 'dentist', 'Dentist (DDS or DMD)', `${steps([
 ${src(['ADA on licensure', 'https://www.ada.org/resources/careers/licensure'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'], ['ADA on the DAT', 'https://www.ada.org/en/education-careers/dental-admission-test'], ['BLS on dental hygienists', 'https://www.bls.gov/ooh/healthcare/dental-hygienists.htm'])}`)}
 
 ${band('plain', 'nurse', 'Nurse', `<p class="hc-intro">"Nurse" covers several licenses that build on each other.</p>
-${table(['Role', 'Training', 'Exam', 'What they do'], [
-  ['Nursing assistant (CNA)', 'State-approved program', 'State test', 'Bathing, moving, feeding, vital signs. Not a licensed nurse'],
-  ['Licensed practical nurse (LPN or LVN)', 'About 1 year', 'NCLEX-PN', 'Basic nursing care under an RN or physician'],
-  ['Registered nurse (RN)', 'Associate degree, bachelor\'s (BSN, 4 years) or hospital diploma (2 to 3)', 'NCLEX-RN', 'Assesses patients, plans and gives care, gives medicines'],
-  ['Nurse practitioner', 'RN, then a master\'s or doctorate', 'National certification', 'Diagnoses, treats and prescribes, in primary or specialty care'],
-  ['Nurse anesthetist (CRNA)', 'RN, critical care experience, then a graduate degree', 'National certification', 'Gives anesthesia'],
-  ['Nurse midwife (CNM)', 'RN, then a graduate degree', 'National certification', 'Pregnancy, birth and women\'s health'],
-  ['Clinical nurse specialist', 'RN, then a graduate degree', 'National certification', 'Expert practice and improving care on a unit or for a group of patients'],
-], 'Kinds of nurse')}
+${opens([
+  ['Nursing assistant (CNA)', '<p>Bathing, moving, feeding, vital signs. Not a licensed nurse.</p><p><b>Training:</b> State-approved program. <b>Exam:</b> State test.</p>'],
+  ['Licensed practical nurse (LPN or LVN)', '<p>Basic nursing care under an RN or physician.</p><p><b>Training:</b> About 1 year. <b>Exam:</b> NCLEX-PN.</p>'],
+  ['Registered nurse (RN)', '<p>Assesses patients, plans and gives care, gives medicines.</p><p><b>Training:</b> Associate degree, bachelor\'s (BSN, 4 years) or hospital diploma (2 to 3). <b>Exam:</b> NCLEX-RN.</p>'],
+  ['Nurse practitioner', '<p>Diagnoses, treats and prescribes, in primary or specialty care.</p><p><b>Training:</b> RN, then a master\'s or doctorate. <b>Exam:</b> National certification.</p>'],
+  ['Nurse anesthetist (CRNA)', '<p>Gives anesthesia.</p><p><b>Training:</b> RN, critical care experience, then a graduate degree. <b>Exam:</b> National certification.</p>'],
+  ['Nurse midwife (CNM)', '<p>Pregnancy, birth and women\'s health.</p><p><b>Training:</b> RN, then a graduate degree. <b>Exam:</b> National certification.</p>'],
+  ['Clinical nurse specialist', '<p>Expert practice and improving care on a unit or for a group of patients.</p><p><b>Training:</b> RN, then a graduate degree. <b>Exam:</b> National certification.</p>'],
+])}
 <p>In 2025, 86.7% of US-trained first-time candidates passed the NCLEX-RN. Accelerated bachelor's programs take 12 to 18 months (including prerequisites) for people who already hold a degree, and RN-to-BSN programs let working nurses finish one. Under the <b>Nurse Licensure Compact</b>, with 43 member jurisdictions in the 2025 annual report, one license can work across member states. How much nurse practitioners may do without a physician's agreement differs by state.</p>
 ${src(['NCSBN 2025 exam statistics', 'https://www.ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf'], ['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['BLS on practical nurses', 'https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm'], ['BLS on advanced practice nurses', 'https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm'], ['BLS on nursing assistants', 'https://www.bls.gov/ooh/healthcare/nursing-assistants.htm'], ['AACN on accelerated programs', 'https://www.aacnnursing.org/Portals/0/PDFs/Fact-Sheets/Accelerated-Programs-Fact-Sheet.pdf'], ['NCSBN compact report', 'https://www.ncsbn.org/public-files/fy25-nlc-annualreport.pdf'], ['AANP on practice laws', 'https://www.aanp.org/advocacy/state/state-practice-environment'])}`)}
 
-${band('sky', 'cost', 'What it costs and what it pays', `${table(['Job', 'Median yearly pay', 'Jobs'], [
-  ['Physicians and surgeons', '$275,930', '862,800'],
-  ['Nurse anesthetists', '$236,590', '54,500'],
-  ['Dentists', '$176,110', '161,400'],
-  ['Nurse midwives', '$134,040', '8,200'],
-  ['Nurse practitioners', '$132,300', '336,300'],
-  ['Registered nurses', '$97,550', '3,465,400'],
-  ['Practical nurses', '$64,400', '666,900'],
-], 'US pay, May 2025, and jobs, 2025 (BLS)')}
-<p>Dental school is among the most expensive: in 2025-26 the average first-year tuition and fees were $46,845 for state residents at public schools and $90,090 for residents at private ones.</p>
+${band('sky', 'cost', 'Side by side: years, exams, cost, pay', `<p class="hc-intro">Four routes compared. Pick one to bring it forward.</p>
+${compare}
+<p>Tuition is one year (first year) and leaves out living costs. Medicine is the 2023-24 median; dentistry the 2025-26 average. There is no single national figure for nursing school. The median debt of indebted medical graduates in 2024 was $205,000.</p>
+${deep('Pay for more nursing roles', `<p>May 2025 median pay: nurse anesthetists $236,590, nurse midwives $134,040, practical nurses $64,400.</p>`)}
 <h3>Federal loan limits since July 1, 2026</h3>
 ${defs([
   ['Medicine, dentistry and other professional degrees', 'Up to $50,000 a year and $200,000 in total for new borrowers. Grad PLUS loans, which could cover the rest of the cost, ended for them. Students enrolled before then who had already borrowed keep the old limits for up to 3 years.'],
   ['Graduate nursing', 'The law sets $20,500 a year and $100,000 in total for graduate programs that are not "professional". Whether advanced nursing degrees count as professional is in court: a judge set aside the Education Department\'s definition in June 2026, and more rulings are pending. Ask the school what applies now.'],
 ])}
-${src(['BLS occupational outlook', 'https://www.bls.gov/ooh/healthcare/'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'], ['Education Department loan rule', 'https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf'], ['Thompson Coburn litigation summary, Nov 2026', 'https://www.thompsoncoburn.com/insights/higher-education-litigation-summary-november-2026/'])}`)}
+${src(['AAMC tuition and debt', 'https://students-residents.aamc.org/media/12846/download'], ['BLS occupational outlook', 'https://www.bls.gov/ooh/healthcare/'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'], ['Education Department loan rule', 'https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf'], ['Thompson Coburn litigation summary, Nov 2026', 'https://www.thompsoncoburn.com/insights/higher-education-litigation-summary-november-2026/'])}`)}
 </main>`,
 };

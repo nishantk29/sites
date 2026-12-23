@@ -67,7 +67,7 @@ export function moneyPicture() {
 <p class="hc-sr">Who paid in 2024: ${words}. Where it went: ${went}.</p>
 ${svg({ cls: 'hc-wide', w: 820, h: 560, x0: 170, x1: 560, labelL: 148, labelR: 586, wrap: (s) => [s] })}
 ${svg({ cls: 'hc-narrow', w: 360, h: 540, x0: 104, x1: 240, labelL: 88, labelR: 256, wrap: narrowWrap })}
-<div class="hc-pick" role="group" aria-label="Show one payer">${[['', 'Everyone'], ...FROM].map(([id, name]) => `<button type="button" data-from="${id}" aria-pressed="${id ? 'false' : 'true'}">${name}</button>`).join('')}</div>
+<div class="hc-pick" role="group" aria-label="Show one payer">${[['', 'Everyone'], ['priv', 'Private'], ['care', 'Medicare'], ['caid', 'Medicaid'], ['oop', 'Patients'], ['oth', 'Other']].map(([id, name]) => `<button type="button" data-from="${id}" aria-pressed="${id ? 'false' : 'true'}">${name}</button>`).join('')}</div>
 <figcaption>Each ribbon is money in 2024, and its width is the amount. "Other programs" covers the military, veterans, public health, research and building. The money starts with households, employers and taxpayers, whoever hands it over.</figcaption>
 </figure>`;
 }

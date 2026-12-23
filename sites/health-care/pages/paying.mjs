@@ -1,4 +1,17 @@
-import { src, band, defs, steps, table } from './kit.mjs';
+import { src, band, defs, steps, opens, bars } from './kit.mjs';
+
+const COVER = [['Through a job', 53.5], ['Medicare', 20.1], ['Medicaid', 17.1], ['Bought directly', 10.5], ['No insurance all year', 7.9], ['TRICARE (military)', 2.8], ['VA care', 1.2]];
+const CENSUS = ['Census Bureau coverage report, Sep 2026', 'https://www.census.gov/library/publications/2026/demo/p60-291.html'];
+const KFF_EHBS = ['KFF employer benefits survey, Oct 2026', 'https://www.kff.org/health-costs/2026-employer-health-benefits-survey'];
+const coverBars = bars(COVER.map(([n, v]) => [n, v, `${v}%`, n.startsWith('No') ? 'hc-none' : '']));
+
+// The example plan in "A year of care".
+export const youPay = (care, ded = 1955, rate = 0.2, max = 6000) => Math.round(Math.min(max, Math.min(care, ded) + Math.max(0, care - ded) * rate));
+const usd = (n) => `$${n.toLocaleString('en-US')}`;
+const yearChart = `<div class="hc-year" data-year>
+<p class="hc-slider" data-slider hidden><label for="care">Care used in the year, at the plan's prices</label><input id="care" type="range" min="0" max="40000" step="500" value="6000"></p>
+<ul>${[1000, 6000, 40000].map((c, i) => `<li${i === 1 ? ' data-live' : ''}><p><b data-care>${usd(c)}</b> of care: you pay <b data-you>${usd(youPay(c))}</b>, the plan pays <b data-plan>${usd(c - youPay(c))}</b></p><div class="hc-split" aria-hidden="true"><i class="s-you" style="--w:${(youPay(c) / c * 100).toFixed(2)}"></i><i class="s-plan" style="--w:${((c - youPay(c)) / c * 100).toFixed(2)}"></i></div></li>`).join('')}</ul></div>`;
+
 
 // The loop a claim makes, as three stops and the money between them.
 const node = (x, y, c, t, s) => `<g><circle cx="${x}" cy="${y}" r="52" class="${c}"/><text x="${x}" y="${y - 2}" text-anchor="middle" class="hc-nodet">${t}</text><text x="${x}" y="${y + 18}" text-anchor="middle" class="hc-nodes">${s}</text></g>`;
@@ -25,16 +38,60 @@ export default {
 ${loop}</div>
 </div></section>
 
-${band('plain', 'programs', 'The public programs', `${table(['Program', 'Who it is for', 'Who runs and pays'], [
-  ['Medicare', 'People 65 and older, and some younger people with certain disabilities or conditions', 'Federal. Part A hospital, Part B doctors, Part D drugs; Part C is the private-plan alternative'],
-  ['Medicaid', 'Eligible people with low incomes, including children, pregnant people, older people and people with disabilities', 'States run it; the federal government pays 50% to 83% of most costs'],
-  ['CHIP', 'Children in families that earn too much for Medicaid but need help', 'States, with federal funding'],
-  ['VA', 'Veterans who qualify and enroll (more than 9.1 million)', 'Federal, with its own hospitals and clinics'],
-  ['TRICARE', 'Service members, retirees and their families', 'Department of Defense'],
-  ['Indian Health Service', 'American Indians and Alaska Natives', 'Federal (HHS)'],
-], 'US public health programs')}
+${band('plain', 'programs', 'The public programs', `${opens([
+  ['Medicare', '<p><b>For:</b> People 65 and older, and some younger people with certain disabilities or conditions.</p><p><b>Run and paid by:</b> Federal. Part A hospital, Part B doctors, Part D drugs; Part C is the private-plan alternative.</p>'],
+  ['Medicaid', '<p><b>For:</b> Eligible people with low incomes, including children, pregnant people, older people and people with disabilities.</p><p><b>Run and paid by:</b> States run it; the federal government pays 50% to 83% of most costs.</p>'],
+  ['CHIP', '<p><b>For:</b> Children in families that earn too much for Medicaid but need help.</p><p><b>Run and paid by:</b> States, with federal funding.</p>'],
+  ['VA', '<p><b>For:</b> Veterans who qualify and enroll (more than 9.1 million).</p><p><b>Run and paid by:</b> Federal, with its own hospitals and clinics.</p>'],
+  ['TRICARE', '<p><b>For:</b> Service members, retirees and their families.</p><p><b>Run and paid by:</b> Department of Defense.</p>'],
+  ['Indian Health Service', '<p><b>For:</b> American Indians and Alaska Natives.</p><p><b>Run and paid by:</b> Federal (HHS).</p>'],
+])}
 <p>Medicare does not generally cover long-term help with daily living. Part A may cover up to 100 days of skilled care in a nursing home after a hospital stay. Medigap is private insurance that helps with Original Medicare's cost sharing.</p>
 ${src(['Medicare: parts', 'https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/parts-of-medicare'], ['Medicare: nursing home care', 'https://www.medicare.gov/coverage/nursing-home-care'], ['MACPAC Medicaid 101', 'https://www.macpac.gov/medicaid-101'], ['VA health system', 'https://department.va.gov/vha/about-us/'], ['TRICARE', 'https://tricare.mil/about'], ['Indian Health Service', 'https://www.ihs.gov/aboutihs'])}`)}
+
+${band('plain', 'players', 'Five players', `<p class="hc-intro">There is no single American system. There are several, sharing the same hospitals and doctors.</p>
+${opens([
+  ['Patients', '<p>Receive care and pay part of it: premiums, deductibles, copays and taxes.</p>'],
+  ['Providers', '<p>Clinicians and the places they work: practices, hospitals, pharmacies, labs, nursing homes. Most are private businesses, many of them nonprofit.</p>'],
+  ['Payers', '<p>Whoever pays the provider: a private insurer, Medicare, a state Medicaid program, or the patient.</p>'],
+  ['Sponsors', '<p>Whoever funds the coverage: employers, households, the federal government and states.</p>'],
+  ['Rule makers', '<p>Congress, federal agencies, state boards and insurance departments, and private accreditors.</p>'],
+])}`)}
+
+${band('plain', 'coverage', 'Who is covered, and by what', `<p class="hc-intro">Share of people with each kind of coverage at some point in 2025. People can hold more than one, so the bars add up to more than 100%.</p>
+${coverBars}
+${defs([
+  ['Employer plans', 'The usual way to be insured. In 2026 a family plan averaged $28,303 a year, with workers paying $7,471 of it. A single plan averaged $9,804, and the average single deductible was $1,955 among workers who have one. 71% of covered workers are in "self-funded" plans: the employer pays the claims and hires an insurer to run them.'],
+  ['Medicare', 'Federal insurance from age 65, and for some younger people with disabilities or kidney failure. Part A covers hospital stays, Part B doctors and outpatient care, Part D drugs. Part C, Medicare Advantage, is a private plan that replaces A and B; 55% of eligible people chose one in 2026.'],
+  ['Medicaid and CHIP', 'Joint federal and state coverage for people with low incomes, and for many children. Each state runs its own, mostly through private managed care plans (78% of enrollees in 2024). About 72.8 million people were enrolled in August 2026. It is the main payer for long nursing home stays.'],
+  ['Marketplace plans', 'Plans people buy for themselves on HealthCare.gov or a state exchange, under the Affordable Care Act. Tax credits lower the premium for incomes from 100% to 400% of the poverty level. The larger temporary credits ended after 2025.'],
+  ['Military, veterans, tribes', 'TRICARE insures military families. The Veterans Health Administration runs its own system, with 170 medical centers and 1,193 outpatient sites. The Indian Health Service provides care to American Indians and Alaska Natives, rooted in the federal government\'s relationship with federally recognized tribes.'],
+  ['Uninsured', 'About 26.7 million people had no coverage for all of 2025. They can still get emergency screening and stabilizing care, but they are billed for it. Community health centers charge on a sliding scale.'],
+])}
+${src(CENSUS, KFF_EHBS, ['KFF Medicare Advantage 2026', 'https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends/'], ['KFF Medicaid enrollment tracker', 'https://kff.org/medicaid/medicaid-enrollment-tracker'], ['KFF on Medicaid managed care', 'https://www.kff.org/medicaid/issue-brief/10-things-to-know-about-medicaid-managed-care/'], ['KFF on Marketplace tax credits', 'https://www.kff.org/facade/7eff4ca'], ['VA health system', 'https://department.va.gov/vha/about-us/'], ['Indian Health Service', 'https://www.ihs.gov/aboutihs'], ['TRICARE', 'https://tricare.mil/about'])}`)}
+
+${band('sky', 'year', 'A year of care: who pays what', `<p class="hc-intro">Example plan: a $1,955 deductible, then 20% coinsurance, with your share capped at $6,000. Slide to change how much care you use.</p>
+${yearChart}
+${defs([
+  ['Premium', 'The price of having the plan, paid every month whether or not you use it. It is not in the chart.'],
+  ['Deductible', 'What you pay for covered care each year before the plan pays for most things.'],
+  ['Copay or coinsurance', 'After the deductible, a flat fee or a percentage for each service.'],
+  ['Out-of-pocket maximum', 'The yearly ceiling on your share for covered, in-network care. Marketplace plans may set it no higher than $12,000 for one person in 2027.'],
+])}
+<p>A plan's <b>network</b> is the list of providers that agreed to its prices. An HMO generally covers only the network. A PPO also pays something outside it.</p>
+${src(['KFF employer survey 2026', 'https://www.kff.org/health-costs/2026-employer-health-benefits-survey/'], ['HealthCare.gov out-of-pocket limit', 'https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/'], ['HealthCare.gov plan types', 'https://www.healthcare.gov/choose-a-plan/plan-types/'])}`)}
+
+${band('mint', 'bill', 'From a visit to a paid bill', `<p class="hc-intro">Nobody pays the price on the chart. A claim is coded, priced by a contract or a fee schedule, checked, and split between the payer and the patient.</p>
+${steps([
+  ['Eligibility and prior authorization', 'The office checks your coverage. Some services need the plan to approve them first. Since 2026, Medicare Advantage, Medicaid and CHIP plans must answer urgent requests within 72 hours and others within 7 days.'],
+  ['Care and documentation', 'The clinician records what was done and why. The record is what justifies the bill.'],
+  ['Coding', 'Diagnoses become ICD-10-CM codes. Services become CPT or HCPCS codes. Hospital inpatient stays are grouped into a DRG, one payment for the whole stay.'],
+  ['Claim', 'The provider sends the claim to the payer, often through a clearinghouse that catches errors.'],
+  ['Adjudication', 'The payer checks coverage, network, coding rules and medical necessity, then pays, adjusts or denies. A denial can be appealed, first to the plan and then to an outside reviewer.'],
+  ['Statement and bill', 'The plan sends an explanation of benefits, which is not a bill. The provider then bills you for your share.'],
+])}
+<p>The No Surprises Act stops most surprise out-of-network bills for emergency care and for out-of-network clinicians at in-network facilities. Ground ambulances are not covered by it.</p>
+${src(['CMS No Surprises Act rules', 'https://www.cms.gov/nosurprises/Policies-and-Resources/Overview-of-rules-fact-sheets'], ['CMS prior authorization rule', 'https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f'], ['CMS 2027 fee schedule', 'https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule'], ['CMS code sets', 'https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/coding/overview-coding-classification-systems'], ['CMS hospital payment', 'https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps'], ['CMS hospital price transparency', 'https://cms.gov/priorities/key-initiatives/hospital-price-transparency/hospitals'], ['CMS on ground ambulances', 'https://www.cms.gov/files/document/nsa-keyprotections.pdf'])}`)}
 
 ${band('mint', 'price', 'How a price is set', `${steps([
   ['The service gets a code', 'Diagnoses use ICD-10-CM codes. Services and supplies use CPT and other HCPCS codes.'],

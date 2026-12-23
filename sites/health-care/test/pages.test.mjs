@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { TO, total, fromTotals } from '../pages/money.mjs';
+import { SCENARIOS, settle, totals } from '../pages/visit.mjs';
+import { youPay } from '../pages/paying.mjs';
 
 const pub = new URL('../public/', import.meta.url);
 const pages = readdirSync(pub, { recursive: true }).filter((f) => f.endsWith('.html'));
@@ -30,4 +32,20 @@ test('no page repeats an id', () => {
     const ids = [...read(file).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, file);
   }
+});
+
+test('the worked example adds up in every situation', () => {
+  for (const [k] of SCENARIOS) {
+    for (const r of settle(k)) assert.equal(r.you + r.plan + r.off, r.billed, k);
+  }
+  assert.equal(totals('new').you, 2110);
+  assert.equal(totals('new').plan, 620);
+  assert.equal(totals('met').you, 546);
+  assert.equal(totals('none').you, totals('none').billed);
+});
+
+test('the example year of care follows its stated plan', () => {
+  assert.equal(youPay(1000), 1000);
+  assert.equal(youPay(6000), 2764);
+  assert.equal(youPay(40000), 6000);
 });

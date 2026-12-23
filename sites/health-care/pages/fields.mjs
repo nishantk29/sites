@@ -1,4 +1,4 @@
-import { src, band, defs, table } from './kit.mjs';
+import { src, band, defs, opens } from './kit.mjs';
 
 // Minimum years of training after medical school for board eligibility, including a first preliminary year.
 const RES = [
@@ -24,19 +24,21 @@ ${chart}
 ${src(['Washington University, residency lengths', 'https://residency.wustl.edu/residencies/length-of-residencies/'], ['ABMS member boards', 'https://abms.org/member-boards/'])}
 </div></section>
 
-${band('plain', 'school', 'What students study first', `${defs([
-  ['Medical school', 'Anatomy, physiology, biochemistry, genetics, microbiology, immunology, pathology and pharmacology; then rotations in internal medicine, surgery, pediatrics, obstetrics and gynecology, psychiatry, family medicine and neurology.'],
-  ['Dental school', 'Much of the same science plus oral anatomy, dental materials, operative dentistry, periodontics, endodontics, prosthodontics, oral surgery and radiology, practiced on models and then patients.'],
-  ['Nursing school', 'Anatomy, physiology, microbiology, pharmacology and health assessment; then medical-surgical, pediatric, maternity, mental health and community nursing, with supervised clinical hours.'],
-])}`)}
+${band('plain', 'school', 'What students study first', `${opens([
+  ['Medical school', '<p>The accreditor (LCME) requires the biomedical, behavioral and social sciences; acute, chronic, rehabilitative and end-of-life care; health promotion; communication; ethics and professionalism; and how health systems work. Each school designs its own courses.</p>'],
+  ['Dental school', '<p>One school (University of Washington) lists nine areas of competence: critical thinking; ethics and professionalism; the science of health and disease; prevention; practice management; medical management; care for diverse patients; dental and maxillofacial surgery; and restoring form and function.</p>'],
+  ['Nursing school', '<p>The RN licensing exam shows what must be mastered: managing care; safety and infection control; health promotion; psychosocial care; basic care and comfort; medicines; reducing risk; and how the body adapts to illness.</p>'],
+])}
+${src(['LCME accreditation standards', 'https://lcme.org/2028-29_functions-and-structure_2026-07-22/'], ['UW dental competencies', 'https://dental.washington.edu/course-catalog/predoctoral-competencies'], ['NCLEX-RN 2026 categories (UWorld summary)', 'https://nursing.uworld.com/?p=47365'])}`)}
 
-${band('amber', 'sub', 'Subspecialties (fellowships)', `${table(['After', 'Examples, with usual added years'], [
-  ['Internal medicine', 'Cardiology (3), gastroenterology (3), pulmonary and critical care (3), hematology and oncology (3), nephrology (2), infectious disease (2), endocrinology (2), rheumatology (2), geriatrics (1)'],
-  ['Pediatrics', 'Cardiology, critical care, hematology and oncology, gastroenterology (3 each), neonatology, emergency medicine (2 to 3)'],
-  ['General surgery', 'Vascular, pediatric (2), cardiothoracic, surgical oncology, transplant, colon and rectal, critical care'],
-  ['Psychiatry', 'Child and adolescent (2), addiction (1), forensic, geriatric'],
-  ['Radiology and anesthesiology', 'Interventional radiology, neuroradiology, pain medicine (1), cardiac anesthesia, critical care'],
-], 'Common fellowships')}
+${band('amber', 'sub', 'Subspecialties (fellowships)', `<p class="hc-intro">Open a field to see where it leads, with the usual added years.</p>
+${opens([
+  ['After internal medicine', '<p>Cardiology (3), gastroenterology (3), pulmonary and critical care (3), hematology and oncology (3), nephrology (2), infectious disease (2), endocrinology (2), rheumatology (2), geriatrics (1)</p>'],
+  ['After pediatrics', '<p>Cardiology, critical care, hematology and oncology, gastroenterology (3 each), neonatology, emergency medicine (2 to 3)</p>'],
+  ['After general surgery', '<p>Vascular, pediatric (2), cardiothoracic, surgical oncology, transplant, colon and rectal, critical care</p>'],
+  ['After psychiatry', '<p>Child and adolescent (2), addiction (1), forensic, geriatric</p>'],
+  ['After radiology and anesthesiology', '<p>Interventional radiology, neuroradiology, pain medicine (1), cardiac anesthesia, critical care</p>'],
+])}
 ${src(['ABIM certification policies', 'https://www.abim.org/media/gfln3swg/policies-and-procedures.pdf'], ['ABMS subspecialty requirements', 'https://www.abms.org/wp-content/uploads/2025/06/Requirements-for-Initial-Certification-Subspecialty_V2_20250613.pdf'])}`)}
 
 ${band('mint', 'dental', 'The 12 dental specialties', `${defs([
@@ -47,23 +49,24 @@ ${src(['National Commission on dental specialties', 'https://ncrdscb.ada.org/rec
 ${band('plain', 'nursing', 'Nursing specialties', `<p>Registered nurses move into areas by experience and certification: critical care, emergency, operating room, labor and delivery, oncology, pediatrics, psychiatric, home health, hospice, public health, school nursing, informatics, case management, education and management.</p>
 <p>Nurse practitioners train for a patient group: family, adult and older adult (primary or acute care), pediatric, neonatal, women's health, or psychiatric and mental health.</p>`)}
 
-${band('coral', 'others', 'The other health professions', `${table(['Profession', 'Usual training'], [
-  ['Physician assistant (PA)', 'Bachelor\'s, then a graduate program of about 27 months, and the PANCE exam'],
-  ['Pharmacist', 'Doctor of Pharmacy (PharmD)'],
-  ['Physical therapist', 'Doctor of Physical Therapy'],
-  ['Occupational therapist', 'Master\'s'],
-  ['Optometrist', 'Doctor of Optometry. An ophthalmologist is a physician and does more kinds of eye surgery'],
-  ['Podiatrist', 'Doctor of Podiatric Medicine (4 years), then a residency'],
-  ['Chiropractor', 'Doctor of Chiropractic'],
-  ['Psychologist', 'Doctorate (PhD or PsyD), internship and supervised experience'],
-  ['Audiologist; speech-language pathologist', 'Doctorate (audiology); master\'s (speech)'],
-  ['Genetic counselor', 'Master\'s'],
-  ['Dietitian', 'Graduate degree (for new candidates since 2024) and supervised practice'],
-  ['Respiratory therapist', 'Associate degree'],
-  ['Laboratory technologist', 'Bachelor\'s'],
-  ['Imaging technologist; sonographer', 'Associate degree'],
-  ['EMT and paramedic', 'Certificate program'],
-], 'Professions beside doctors, dentists and nurses')}
+${band('coral', 'others', 'The other health professions', `<p class="hc-intro">Doctors, dentists and nurses are only part of the workforce. Open any of the rest.</p>
+${opens([
+  ['Physician assistant (PA)', '<p>Bachelor\'s, then a graduate program of about 27 months, and the PANCE exam.</p>'],
+  ['Pharmacist', '<p>Doctor of Pharmacy (PharmD). Licensing exams: the NAPLEX, and in most states a pharmacy law exam (MPJE).</p>'],
+  ['Physical therapist', '<p>Doctor of Physical Therapy. Then a national exam (NPTE) and a state license.</p>'],
+  ['Occupational therapist', '<p>Master\'s.</p>'],
+  ['Optometrist', '<p>Doctor of Optometry. An ophthalmologist is a physician and does more kinds of eye surgery.</p>'],
+  ['Podiatrist', '<p>Doctor of Podiatric Medicine (4 years), then a residency.</p>'],
+  ['Chiropractor', '<p>Doctor of Chiropractic.</p>'],
+  ['Psychologist', '<p>Doctorate (PhD or PsyD), internship and supervised experience.</p>'],
+  ['Audiologist; speech-language pathologist', '<p>Doctorate (audiology); master\'s (speech).</p>'],
+  ['Genetic counselor', '<p>Master\'s.</p>'],
+  ['Dietitian', '<p>Graduate degree (for new candidates since 2024) and supervised practice.</p>'],
+  ['Respiratory therapist', '<p>Associate degree.</p>'],
+  ['Laboratory technologist', '<p>Bachelor\'s.</p>'],
+  ['Imaging technologist; sonographer', '<p>Associate degree.</p>'],
+  ['EMT and paramedic', '<p>Certificate program.</p>'],
+])}
 <p>Social workers, public health staff and health administrators also work throughout the system.</p>
 ${src(['BLS healthcare occupations', 'https://www.bls.gov/ooh/healthcare/'], ['BLS on psychologists', 'https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm'], ['AAPA on becoming a PA', 'https://aapa.org/Become-a-PA'], ['CDR on dietitians', 'https://cdrnet.org/graduatedegree'])}`)}
 </main>`,
