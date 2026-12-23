@@ -1398,6 +1398,15 @@
     },
     {
       "id": "R-157",
+      "rule": "The Arcade follows the approved redesign look (docs/redesign-direction.md): the one-button header and short footer, a 3D lead picture on a deep indigo band, games as plain rows with no boxes, soft filled keys, and one menu that pauses a game in progress",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "games/arcade/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-158",
       "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1406,7 +1415,7 @@
       "note": ""
     },
     {
-      "id": "R-158",
+      "id": "R-159",
       "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by AI on with its own date and never Last checked",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1415,7 +1424,7 @@
       "note": "Weekly run: .github/workflows/receipts-check.yml opens a pull request. The script's own behaviour is in check-records.test.js."
     },
     {
-      "id": "R-159",
+      "id": "R-160",
       "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1424,7 +1433,7 @@
       "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
     },
     {
-      "id": "R-160",
+      "id": "R-161",
       "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
       "source": "owner ask 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1433,7 +1442,7 @@
       "note": ""
     },
     {
-      "id": "R-161",
+      "id": "R-162",
       "rule": "Policy Receipts says an AI, not a person, set the statuses that no program checks, on every page that mentions who set them",
       "source": "owner ask 2026-12-23",
       "scope": "all",

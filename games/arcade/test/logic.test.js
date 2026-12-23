@@ -109,8 +109,8 @@ test('rally: the computer gets better with the level, bounces fold off walls, sp
   assert.equal(ry.matchScore(7, 3), 700 + 200 + 4 * 50); assert.equal(ry.matchScore(2, 7), 200);
   assert.equal(ry.aiMove('hard', 100, 300), 104.6);
 });
-test('rally: Hard default, a standing player loses, a tracking player can win on Easy', () => {
-  assert.equal(ry.meta.options[0].def, 'hard');
+test('rally: Medium default, a standing player loses, a tracking player can win on Easy', () => {
+  assert.equal(ry.meta.options[0].def, 'medium');
   const g = ry.create({ opts: { level: 'hard' }, level: 40, rand: rng(2) });
   for (let i = 0; i < 20000 && !g.over; i++) g.step();
   assert.ok(g.over && g.cpu === g.target && !g.cleared);
