@@ -52,7 +52,7 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    `farther`, `phase`, `title`, `text`, `scale`. Copy the block from `pages/cannae.mjs` and change the words.
    Keep its shape: `<main class="battle">` holds `<div class="theatre">` (in order: `.title`, `.stage`, `.chapter`,
    `.controls`) and then `<div class="prose">`. `css/theatre.css` lays the theatre out (`site.css` keeps only what every page shares): on
-   a phone the title band, the picture pinned to the top of the screen, then the panel (telling, buttons); from 900px wide
+   a phone the title band, the picture pinned to the top of the screen, the panel (telling, slider, pace row) and the Back/Play/Next bar pinned to the foot (`.controls` is `display: contents` there); from 900px wide
    the picture takes the left and the title, telling and buttons stack on the right; a phone on its side does the same.
    Words never lie on the picture: a clock or date goes in the `.title` element (`<p class="hour" id="hour">`, Malta's
    `.siege`). The speed select starts on `read` ("Read along"); `mountLessons` and Red Cliffs call `readAlong`.

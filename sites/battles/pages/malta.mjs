@@ -73,7 +73,7 @@ page({
 <p>The siege took nearly four months and the picture takes under three minutes, so time does not run evenly. The assaults get longer than the weeks of digging and shelling between them. The date beside the picture tells you where you are.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Besiegers</th><th scope="col">Defenders</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Besiegers</th><th scope="col">Defenders</th></tr></thead>
   <tbody>
     <tr><th scope="row">Usual range</th><td>22,000 to 40,000</td><td>6,000 to 8,500</td></tr>
     <tr><th scope="row">By Balbi, who was there</th><td>about 28,500, and more with the corsairs</td><td>6,100, with 500 knights</td></tr>

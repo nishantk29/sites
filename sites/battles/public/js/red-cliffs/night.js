@@ -31,8 +31,8 @@ uniform mat4 inv; uniform vec2 res; uniform float blaze; uniform float half_;
 out vec4 o;
 vec3 sky(vec3 d){
   float h=max(d.y,0.), a=atan(d.x,-d.z);
-  vec3 c=mix(vec3(.17,.085,.12), vec3(.03,.04,.1), smoothstep(0.,.4,h));
-  c=mix(c, vec3(.012,.016,.045), smoothstep(.4,.95,h));
+  vec3 c=mix(vec3(.4,.24,.3), vec3(.1,.13,.27), smoothstep(0.,.4,h));
+  c=mix(c, vec3(.04,.055,.13), smoothstep(.4,.95,h));
   float north=.55+.45*cos(a+.15);
   c+=vec3(.55,.13,.03)*blaze*north*exp(-h*11.);
   float m=dot(d,MOON);
@@ -43,9 +43,9 @@ vec3 sky(vec3 d){
   float far=.022+.075*fbm(vec2(a*2.6,1.)), near=.006+.045*fbm(vec2(a*5.+4.,2.))*(.6+.4*noise(vec2(a*23.,0.)));
   float rock=smoothstep(.34,.0,abs(a+.62)+.05*noise(vec2(a*40.,h*30.)));
   near=max(near, rock*(.11+.035*noise(vec2(a*31.,3.))));
-  if(d.y<far) c=mix(c, vec3(.028,.018,.04)+vec3(.2,.05,.015)*blaze*north*exp(-h*30.), .9);
+  if(d.y<far) c=mix(c, vec3(.2,.15,.25)+vec3(.2,.05,.015)*blaze*north*exp(-h*30.), .9);
   if(d.y<near){ float ridge=noise(vec2(a*90.+noise(vec2(h*60.,a*9.))*2.,h*14.));
-    c=vec3(.014,.009,.014)+vec3(.02,.012,.02)*ridge*smoothstep(near-.02,near,h);
+    c=vec3(.08,.06,.105)+vec3(.04,.028,.04)*ridge*smoothstep(near-.02,near,h);
     c+=vec3(.5,.09,.03)*blaze*(.35+.65*ridge)*north*exp(-h*26.)*.55;
     c+=rock*vec3(.34,.055,.025)*(.25+blaze)*ridge*(1.-h*4.); }
   return c;
@@ -67,7 +67,7 @@ void main(){
     g+=(vec2(noise(q*4.+time*1.7), noise(q*4.3-time*1.9))-.5)*vec2(.025,.06)*fade;
     vec3 N=normalize(vec3(-g.x,1.,-g.y)), r=reflect(d,N); r.y=abs(r.y)+.002;
     float fres=.16+.84*pow(1.-max(dot(-d,N),0.),4.);
-    c=vec3(.004,.006,.014)+sky(normalize(r))*min(fres*1.5,1.);
+    c=vec3(.03,.04,.085)+sky(normalize(r))*min(fres*1.8,1.);
     c+=vec3(1.,.8,.5)*pow(max(dot(r,MOON),0.),220.)*.9;
     for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
       vec3 l=lights[i].xyz-p; float len=length(l); l/=len;
@@ -77,7 +77,7 @@ void main(){
     c+=vec3(.09,.05,.05)*smoothstep(half_-1.1,half_,across)*noise(q*2.5+vec2(time,0.));
   } else {
     float grain=fbm(p.xz*.23), reed=noise(p.xz*vec2(3.,1.2));
-    c=vec3(.014,.011,.016)+vec3(.022,.016,.016)*grain+vec3(.012,.012,.012)*reed*reed;
+    c=vec3(.06,.05,.07)+vec3(.04,.03,.03)*grain+vec3(.02,.02,.02)*reed*reed;
     c+=vec3(.05,.035,.04)*smoothstep(half_+1.3,half_,across);
     for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
       vec3 l=lights[i].xyz-p; c+=FIRE*pw*(.02+.07*grain)*4./(1.+dot(l,l)*.022); }
@@ -184,13 +184,11 @@ void main(){
 const SHADE_FS = `#version 300 es
 precision highp float; uniform vec2 res; out vec4 o;
 void main(){
-  // The words lie over the lower part of the picture and its left side, so the night is deepest there.
-  vec2 v=gl_FragCoord.xy/res; float wide=step(1.25,res.x/res.y);
-  float low=smoothstep(mix(.64,.72,wide),mix(.36,.4,wide),v.y)*mix(1.,smoothstep(.68,.34,v.x),wide);
-  low=max(low, smoothstep(.3,.05,v.y)*.85);
-  float top=smoothstep(.72,1.,v.y)*smoothstep(.95,.2,v.x)*.45;
-  float corner=smoothstep(.45,1.,length(v-.5)*1.2)*.35;
-  o=vec4(vec3((1.-low*mix(.78,.86,wide))*(1.-top)*(1.-corner)),1.);
+  // The words have their own panel now, so the night only closes in a little at the edges and at the water's near side.
+  vec2 v=gl_FragCoord.xy/res;
+  float low=smoothstep(.34,0.,v.y)*.4;
+  float corner=smoothstep(.5,1.,length(v-.5)*1.2)*.3;
+  o=vec4(vec3((1.-low)*(1.-corner)),1.);
 }`;
 
 // --- the shapes, built from a few faces each. A vertex is place, facing and material. ---

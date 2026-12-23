@@ -61,7 +61,7 @@ page({
 <p>Some things are drawn far fewer than they were. The 16 elephants stand for hundreds, and the 11 carts for about 700. Babur rides under the red parasol.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Babur</th><th scope="col">Sultan Ibrahim</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Babur</th><th scope="col">Sultan Ibrahim</th></tr></thead>
   <tbody>
     <tr><th scope="row">Men, as Babur tells it</th><td>12,000</td><td>100,000</td></tr>
     <tr><th scope="row">Men, modern estimates</th><td>12,000 to 25,000</td><td>30,000 to 50,000</td></tr>
