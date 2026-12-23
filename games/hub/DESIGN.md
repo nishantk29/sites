@@ -56,8 +56,8 @@ The kit's `<dialog class="f-sheet">`, opened with `showModal()`, so the browser 
 - Keyboard and focus: every control is a real button, link or input. Focus rings are 3px ink and sit 2-3px outside their control.
 - Text contrast is at least 4.5:1 on the tint and on the band.
 - Taps are at least 44px.
-- Motion: a tile lifts 2px on hover (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms); the sheet rises 12px and fades in over 160ms. One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
-- Shadows are hard offsets with no blur, and the box moves on transform only, so the shadow stays put.
+- Motion: a tile lifts 3px on hover, on one soft shadow (Nishant, 2026-12-23: no hard edge on tiles) (hover-capable pointers only) and presses to `.97` (`--f-press`, 120ms); the sheet rises 12px and fades in over 160ms. One ease. All motion is off under `prefers-reduced-motion`. Nothing loops; nothing animates layout.
+- Shadows on the family's buttons are hard offsets with no blur. The tiles are the one exception: a soft shadow that is set on hover and press, never animated, while the box moves on transform only.
 
 ## Settings
 
