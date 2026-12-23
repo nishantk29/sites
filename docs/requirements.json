@@ -1362,6 +1362,15 @@
     },
     {
       "id": "R-153",
+      "rule": "The sites front page says how many sites there are and which one you are on, settles one screen per scroll or swipe without skipping, and breaks its lines naturally",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/e2e/scroll.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-154",
       "rule": "Power's footer is one quiet row (Credits left, small sign-off right) with no picture strip, no large type and no extra link row",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1370,7 +1379,7 @@
       "note": ""
     },
     {
-      "id": "R-154",
+      "id": "R-155",
       "rule": "On a phone the calculator's price stays in view under the top bar while the inputs change, and the all-plants table keeps its plant names while the markets scroll",
       "source": "owner ask 2026-12-23",
       "scope": "all",
