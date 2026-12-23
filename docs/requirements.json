@@ -1515,6 +1515,15 @@
     },
     {
       "id": "R-170",
+      "rule": "The homepage says why the site is called Hate the Spurs in one short line: \"Why the name? I'm an Arsenal fan.\"",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-171",
       "rule": "Manuals indexes free archives and links to them; it does not host their files",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1523,7 +1532,7 @@
       "note": ""
     },
     {
-      "id": "R-171",
+      "id": "R-172",
       "rule": "Manuals: links to other manual archives are easy to find at any time, carrying the search where the site allows",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1532,7 +1541,7 @@
       "note": ""
     },
     {
-      "id": "R-172",
+      "id": "R-173",
       "rule": "Manuals: a PDF is quick to open and read on a phone, one tap from a result",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1541,7 +1550,7 @@
       "note": ""
     },
     {
-      "id": "R-173",
+      "id": "R-174",
       "rule": "Manuals: AI search is free, has a hard daily limit and falls back to plain search",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1550,7 +1559,7 @@
       "note": ""
     },
     {
-      "id": "R-174",
+      "id": "R-175",
       "rule": "Manuals keeps tech and furniture on the site; other fields lead to the best outside archive or the maker's page",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1559,7 +1568,7 @@
       "note": ""
     },
     {
-      "id": "R-175",
+      "id": "R-176",
       "rule": "Manuals covers a brand's recent models fully (first test: LG washers from 2016 on)",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1568,7 +1577,7 @@
       "note": ""
     },
     {
-      "id": "R-176",
+      "id": "R-177",
       "rule": "Manuals search leads to the actual PDF or its page where one is really found, never a link made up by AI",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1577,7 +1586,7 @@
       "note": ""
     },
     {
-      "id": "R-177",
+      "id": "R-178",
       "rule": "Manuals: IKEA searches link to other archives that hold IKEA instructions; IKEA's own site is linked at its front page only",
       "source": "owner ask 2026-12-22",
       "scope": "all",
@@ -1586,7 +1595,7 @@
       "note": ""
     },
     {
-      "id": "R-178",
+      "id": "R-179",
       "rule": "Manuals: the list of other places includes one plain link to FMHY, described as a general link directory, never offered for a search that found nothing",
       "source": "owner ask 2026-12-22",
       "scope": "all",
