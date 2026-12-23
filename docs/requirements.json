@@ -1377,6 +1377,24 @@
       "check": "sites/battles/test/panel.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-155",
+      "rule": "Power's footer is one quiet row (Credits left, small sign-off right) with no picture strip, no large type and no extra link row",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-156",
+      "rule": "On a phone the calculator's price stays in view under the top bar while the inputs change, and the all-plants table keeps its plant names while the markets scroll",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "checked by script and by eye at 390 wide; not on a real phone"
     }
   ]
 }
