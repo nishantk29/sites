@@ -8,14 +8,13 @@ permissions:
 env:
   PW_VERSION: 1.65.2
 jobs:
-  timing:
+  hang:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        shard: ['0/2', '1/2']
-        rep: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        app: ['games/hub', 'games/arcade']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,5 +37,5 @@ jobs:
           cd "$RUNNER_TEMP/pw"
           npx playwright install chromium webkit >/dev/null
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || true
-      - name: Timing
-        run: SHARD=${{ matrix.shard }} PW_DIR="$RUNNER_TEMP/pw" node .diag/nrs-real.e2e.mjs | tee /tmp/out.log; grep -c 'diag' /tmp/out.log || true
+      - name: Hunt the hang
+        run: APP=${{ matrix.app }} N=40 PW_DIR="$RUNNER_TEMP/pw" node .diag/webkit-hang.mjs
