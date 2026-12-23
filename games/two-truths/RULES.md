@@ -17,10 +17,9 @@ These rules are the single source of truth. `public/js/engine.js` and `test/engi
 3. The storyteller taps **Start the timer**. The timer counts down from the chosen time.
 4. The table asks questions. The round ends when the timer reaches zero, or sooner when someone taps **Ready to vote**.
 5. Every other player says out loud which statement they think is the lie. The storyteller says which statement was the lie.
-6. The person holding the phone taps how many guessers guessed right. The number is from 0 up to the number of guessers.
-7. If the number is more than 0, the phone asks who guessed right. Tap exactly that many names. Names cannot be picked more than once.
-8. Scoring: each right guesser gets 1 point. The storyteller gets 1 point for each wrong guesser.
-9. The round summary shows what each person gained and their total. Then the next round starts, or the final standings if this was the last round.
+6. The person holding the phone taps the name of everyone who guessed right, which may be nobody.
+7. Scoring: each right guesser gets 1 point. The storyteller gets 1 point for each wrong guesser.
+8. The round summary shows what each person gained and their total. Then the next round starts, or the final standings if this was the last round.
 
 ## Prompts
 
