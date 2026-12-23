@@ -97,7 +97,9 @@ export class Mesh {
   bb(x0, x1, y0, y1, z0, z1, m, bev) { this.box([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], [(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2], m, null, bev); }
 
   // round tube along a polyline of points
-  tube(pts, r, m, seg = 10, caps = true) {
+  tube(pts, r, m, seg = 20, caps = true) {
+    // anything thicker than a wire gets a round section, whatever the scene asked for
+    if (typeof r !== 'number' || r >= 0.05) seg = Math.max(seg, 16);
     const n = pts.length, rings = []; let up = null;
     for (let i = 0; i < n; i++) {
       const t = norm(sub(pts[Math.min(n - 1, i + 1)], pts[Math.max(0, i - 1)]));
@@ -110,12 +112,12 @@ export class Mesh {
     }
     this.grid(rings, true, m, -1);
   }
-  cyl(a, b, r, m, seg = 16) { this.tube([a, b], r, m, seg); }
+  cyl(a, b, r, m, seg = 28) { this.tube([a, b], r, m, seg); }
 
   bolt(p, dir, r, h, m) { this.tube([p, add(p, mul(dir, h))], r, m, 6); }
 
   // One aerofoil from hub to tip. sec(f) gives {chord, thick, stag, camb}; see scene.js for the sign rules.
-  blade(x, r0, r1, th, sec, m, { nr = 4, nc = 9, tip = true } = {}) {
+  blade(x, r0, r1, th, sec, m, { nr = 6, nc = 14, tip = true } = {}) {
     const rows = [];
     for (let i = 0; i < nr; i++) {
       const f = i / (nr - 1), r = lerp(r0, r1, f), s = sec(f), cd = Math.cos(s.stag), sd = Math.sin(s.stag), loop = [];

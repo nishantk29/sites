@@ -9,6 +9,8 @@ const COUNTS = () => ({ now: now(), ts: now() - 20, v: 7, s: [6, 2, 20, 1, 0, 3,
 const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
 
 test.beforeEach(async ({ page }) => {
+  // These specs predate the 3D front page: start them in 2D unless a test chooses 3D.
+  await page.addInitScript(() => { if (localStorage.getItem('nyc-trains:map3d') === null) localStorage.setItem('nyc-trains:map3d', '0'); });
   await page.route('**/api/board**', (r) => r.fulfill({ json: { now: now(), stations: [] } }));
   await page.route('**/api/trains**', (r) => r.fulfill({ json: { now: now(), feeds: {}, trains: [] } }));
   await page.route('**/api/bikes/docks', (r) => r.fulfill({ json: DOCKS }));
