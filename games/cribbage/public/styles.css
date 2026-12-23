@@ -179,6 +179,10 @@ body.f-std{--f-band:#0A464E}
   .cb-table:not(.cb-show) .cb-track{display:none}
   .cb-hand{--cb-cw:46px}
 }
+/* a phone held upright has no room for the line about whose cards sit where; the last move still says who played */
+@media (max-height:56rem) and (orientation:portrait){
+  .cb-table:not(.cb-show) .cb-play .cb-cap{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   .cb-btn{transition:none}
 }
