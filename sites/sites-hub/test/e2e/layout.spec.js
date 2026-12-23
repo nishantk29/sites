@@ -56,19 +56,6 @@ test('credits copy is plain words: no repository paths, no file names', async ({
   expect(text).not.toMatch(/public\/|CREDITS\.md|\.md\b/);
 });
 
-test('the sites list heading is on the type scale (or truly hidden)', async ({ page }) => {
-  await page.goto(`${ORIGIN}/`);
-  const h = page.locator('h2#sites-title');
-  const m = await h.evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    const cs = getComputedStyle(el);
-    return { fs: parseFloat(cs.fontSize), w: r.width, h: r.height, weight: cs.fontWeight };
-  });
-  const hidden = m.w <= 1 && m.h <= 1;
-  expect(hidden || [15, 17, 20, 22, 28, 40, 44, 64].includes(m.fs), JSON.stringify(m)).toBe(true);
-  expect(['400', '700', '900']).toContain(m.weight);
-});
-
 test('the hub is the family itself: its chrome never says "Game Night" or links the games as the family', async ({ page }) => {
   for (const p of ['/credits/', '/help/']) {
     await page.goto(ORIGIN + p);
@@ -77,21 +64,28 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
   }
 });
 
-test('home: every card shows its banner, description and fact, and Pick one for me moves focus to a card', async ({ page }) => {
+test('home: every site shows its picture or the 3D scene, and Pick one for me moves focus to its link', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
-  await expect(page.locator('.card__desc')).toHaveCount(7);
-  await expect(page.locator('.card__fact')).toHaveCount(JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).filter((s) => s.fact).length);
-  await expect(page.locator('.card__banner svg')).toHaveCount(7);
-  // the banners follow the theme button on every press, not only the first
-  const frame = page.locator('.card__banner').first();
-  const ink = () => frame.evaluate((el) => getComputedStyle(el).getPropertyValue('--b-ink').trim());
-  const start = await ink();
-  for (const want of [false, true, false]) {
-    await page.locator('[data-theme-toggle]').first().click();
-    await expect.poll(async () => (await ink()) === start).toBe(want);
-  }
+  await expect(page.locator('.site__desc')).toHaveCount(7);
+  await expect(page.locator('.site__art')).toHaveCount(7);
   await page.locator('#pick').click();
   await expect(page.locator('#pick-out')).toContainText('How about');
-  await expect(page.locator('.card.is-pick')).toHaveCount(1);
-  expect(await page.evaluate(() => document.activeElement.classList.contains('card'))).toBe(true);
+  await expect(page.locator('.go:focus')).toHaveCount(1);
+});
+
+test('home with reduced motion: the pictures are shown and the 3D scene is never fetched', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const asked = [];
+  await page.route(`${ORIGIN}/**`, (route) => {
+    let p = new URL(route.request().url()).pathname;
+    asked.push(p);
+    if (p.endsWith('/')) p += 'index.html';
+    const file = path.join(ROOT, p);
+    return route.fulfill({ status: fs.existsSync(file) ? 200 : 404, contentType: TYPES[path.extname(file)] || 'text/plain', body: fs.existsSync(file) ? fs.readFileSync(file) : '' });
+  });
+  await page.goto(`${ORIGIN}/`);
+  await expect(page.locator('.site__art').first()).toBeVisible();
+  expect(asked).not.toContain('/stage-3d.js');
+  await context.close();
 });
