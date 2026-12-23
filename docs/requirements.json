@@ -1170,6 +1170,15 @@
       "check": null,
       "status": "manual",
       "note": "scripts/nav-score.mjs does the counting"
+    },
+    {
+      "id": "R-132",
+      "rule": "Every site gets a navigation score for clutter and ease of use, by the rules in docs/navigation-score.md",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "scripts/nav-score.mjs does the counting"
     }
   ]
 }

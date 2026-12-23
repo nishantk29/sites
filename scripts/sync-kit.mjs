@@ -50,6 +50,8 @@ export function plan(pub) {
   // seating.js is opt-in under its own name: a game that has public/js/seat-order.js gets the kit's copy kept in step.
   // (Mafia Night has its own, different public/js/seating.js, so the copy never takes that name.)
   if (existsSync(join(pub, 'js/seat-order.js'))) files.push(['seating.js', 'js/seat-order.js']);
+  // The table look (packages/game-kit/table.css) is opt-in: a game that has public/table.css gets the kit's copy.
+  if (existsSync(join(pub, 'table.css'))) files.push(['table.css', 'table.css']);
   const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
   const game = dirname(pub);
   if (roomKitOf(game) === 'views' || VIEWS_ONLY.includes(game.split('/').at(-1))) for (const f of ROOM_VIEW_FILES) out.push([join(rooms, f), join(game, f)]);

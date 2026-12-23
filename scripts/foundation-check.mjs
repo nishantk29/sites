@@ -144,11 +144,12 @@ export function isSharedChrome(el, app = '') {
       const help = { href: attr(el, /<a class="nk-top__icon-link" href="([^"]*)"/), label: attr(el, /<a class="nk-top__icon-link" href="[^"]*" aria-label="([^"]*)"/) };
       const home = attr(el, /<a class="nk-top__brand" href="([^"]*)"/);
       const current = /nk-top__brand" href="[^"]*" aria-current/.test(el) ? home : /aria-current="page">/.test(el) ? help.href : '';
-      // an app in SETTINGS_LINK_APPS links to its settings page where the button would be (chrome.mjs, header({ settings }))
+      // an app in SETTINGS_LINK_APPS links to its settings page where the button would be (chrome.mjs, header({ settings }));
+      // a site listed with "themeOn" in site-identity.json renders the bar with no button at all (theme: false)
       const sHref = !SETTINGS_LINK_APPS.has(app) ? undefined : attr(el, /<a class="nk-top__icon-link nk-top__settings" href="([^"]*)"/);
       const settings = sHref ? { href: sHref, label: attr(el, /<a class="nk-top__icon-link nk-top__settings" href="[^"]*" aria-label="([^"]*)"/) } : null;
       const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current, settings,
-        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none' };
+        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', theme: el.includes('data-theme-toggle') };
       return sites.header(args) === el;
     }
     if (el.startsWith('<footer class="nk-foot">')) {
@@ -160,11 +161,22 @@ export function isSharedChrome(el, app = '') {
   return false;
 }
 
-export function chromeMarkup(file, text, app = '') {
+// A site listed in site-identity.json with "chrome": "own" draws its own bar and footer, but must keep what they do.
+export const ownChrome = (app, root = ROOT) => {
+  const f = join(root, 'scripts/site-identity.json');
+  return existsSync(f) && JSON.parse(readFileSync(f, 'utf8')).sites?.[app]?.chrome === 'own';
+};
+export function isOwnChrome(el) {
+  if (el.startsWith('<header class="nk-top">')) return el.includes('data-theme-toggle') && el.includes('href="/help/"');
+  if (el.startsWith('<footer class="nk-foot">')) return /\/credits\/#[a-z-]+"[^>]*>Credits</.test(el) && el.includes('>Made by hatethespurs<');
+  return false;
+}
+
+export function chromeMarkup(file, text, app = '', own = false) {
   if (!/\.(html|js|mjs|ts)$/.test(file)) return 0;
   let n = 0;
   if (file.endsWith('.html')) {
-    for (const m of text.matchAll(/<(header|footer)\b[\s\S]*?<\/\1>/gi)) if (!isSharedChrome(m[0], app)) n++;
+    for (const m of text.matchAll(/<(header|footer)\b[\s\S]*?<\/\1>/gi)) if (!isSharedChrome(m[0], app) && !(own && isOwnChrome(m[0]))) n++;
     return n;
   }
   // Scripts and server templates: a header or footer written as a string. The chrome modules' own output is fine.
@@ -222,7 +234,7 @@ function walk(dir, out = []) {
 }
 
 // public/vendor/ holds third-party libraries shipped as they are (MapLibre); they are not checked against our type or control rules.
-const KIT_COPY = /^(public\/)?(family\.css|signature\.css|ds\/|rooms\/|vendor\/|fonts\/|js\/home\.js|js\/play\.js)/;
+const KIT_COPY = /^(public\/)?(family\.css|signature\.css|table\.css|ds\/|rooms\/|vendor\/|fonts\/|js\/home\.js|js\/play\.js)/;
 
 // Every foundation violation in one app, as [{ app, rule, note: file }] (one entry per file and rule).
 export function scanFoundation(app, root = ROOT) {
@@ -237,7 +249,7 @@ export function scanFoundation(app, root = ROOT) {
       if (KIT_COPY.test(note.replace(/^public\//, ''))) continue;
       const text = readFileSync(f, 'utf8');
       if (d === 'public' && /\.js$/.test(f)) js.push({ rel, text });
-      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app) : 0 };
+      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app, ownChrome(app, root)) : 0 };
       for (const [rule, n] of Object.entries(counts)) if (n > 0) out.push({ app, rule, note });
     }
   }
