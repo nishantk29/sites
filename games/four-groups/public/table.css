@@ -1,0 +1,63 @@
+/* The table: the next Game Night look, opt-in (a game links /table.css after family.css; sync-kit copies it).
+   One colour per game fills the page (the game's --f-bg and --f-ink: pale in light mode, deep in dark), its own pieces are the art,
+   and nothing sits in a box: space, type and the pieces do the work. */
+/* The top and the foot are one deep shade of the game's colour; inside them the ink is light in both modes. */
+.f-std{--f-band:color-mix(in srgb,var(--f-accent) 16%,#020c08)}
+.f-std .f-header,.f-std .f-footer--game,.f-std .f-home__hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5}
+.f-std .f-header{background:var(--f-band);border-bottom:0}
+.f-std .f-header-logo{outline:0}
+.f-std .f-nav-btn{border-radius:var(--f-r-round);background:color-mix(in srgb,#F1F9F5 14%,transparent)}
+
+/* the end: one calm band in the deep shade, the sign-off in the game's heading face, two quiet links, and one fine rail of the accent */
+.f-std .f-footer--game{border-top:0;margin-top:var(--f-s7);background:var(--f-band)}
+.f-std .f-footer--game .f-footer__in{padding-block:var(--f-s6)}
+.f-std .f-footer--game .f-footer__in::before{content:"";order:-2;flex:0 0 100%;height:2px;background:color-mix(in srgb,var(--f-accent) 55%,#F1F9F5)}
+.f-std .f-footer-made{order:1;margin-left:auto;font-family:var(--f-display-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-body);min-height:44px;display:inline-flex;align-items:center}
+.f-std .f-footer-made,.f-std .f-footer-credits{color:#F1F9F5}
+.f-std .f-footer--game a:focus-visible{outline-color:#F1F9F5}
+.f-std details{border:0;background:none}
+
+/* In play every action looks like something to press; the underlined words are for the front page. */
+.f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
+
+/* no outline round the room forms */
+.f-std .rm-card{border:0;box-shadow:none;background:none;padding-inline:0}
+
+/* one solid button, the rest are words */
+.f-std .f-btn{border:0;border-radius:var(--f-r-card);font-weight:var(--f-w-bold)}
+.f-std .f-btn--primary{background:var(--f-ink);color:var(--f-bg)}
+.f-std .f-btn--secondary{background:transparent;color:var(--f-ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.f-std .f-btn:hover,.f-std .f-btn:active{box-shadow:none}
+.f-std .f-btn--primary:hover{transform:translateY(-2px)}
+.f-std .f-btn--secondary:hover{text-decoration-thickness:4px}
+
+/* the front of a game: the top bar runs straight into its picture and name, on one deep field the width of the screen */
+.f-std .f-home{gap:var(--f-s6);padding-top:0}
+.f-std .f-home__hero{background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
+.f-std .f-home__mascot{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
+.f-std .f-home__mascot > *{display:none}
+.f-std .f-home__tagline{font-weight:var(--f-w-regular);max-width:34ch}
+.f-std .f-home__facts{justify-content:center;gap:var(--f-s1) var(--f-s5)}
+.f-std .f-home__fact{border:0;background:none;padding:0;color:var(--f-ink);font-weight:var(--f-w-regular)}
+.f-std .f-home__panel{background:none;border:0;box-shadow:none;padding:0;gap:var(--f-s6)}
+.f-std .f-home__actions{gap:var(--f-s2)}
+.f-std .f-home__round{background:none;border:0;box-shadow:none;padding:0;text-align:center}
+.f-std .f-home__round-title{font-size:var(--f-fs-h3);margin:0 0 var(--f-s4)}
+.f-std .f-home__steps{border:0;gap:var(--f-s3)}
+.f-std .f-home__step{border:0;background:none;padding:0;justify-items:center;text-align:center}
+/* the way in comes before the explanation */
+.f-std .f-home__round{order:2}
+
+@media (min-width:60rem){
+  .f-std .f-home{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .f-std .f-home__hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);justify-items:start;align-content:center;align-items:center;text-align:left;column-gap:var(--f-s7)}
+  .f-std .f-home__hero{grid-template-rows:1fr auto auto auto 1fr}
+  .f-std .f-home__facts{justify-content:flex-start}
+  .f-std .f-home__mascot{grid-column:1;grid-row:1 / -1;justify-self:center}
+  .f-std .f-home__hero > :not(.f-home__mascot){grid-column:2}
+  .f-std .f-home__hero > :nth-child(2){grid-row:2}
+  .f-std .f-home__hero > :nth-child(3){grid-row:3}
+  .f-std .f-home__hero > :nth-child(4){grid-row:4}
+  .f-std .f-home__panel{width:min(100%,32rem)}
+}
+@media (prefers-reduced-motion:reduce){.f-std .f-btn--primary:hover{transform:none}}

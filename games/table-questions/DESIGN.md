@@ -56,3 +56,8 @@ Play on everyone’s phones uses the shared room screens from `packages/rooms` (
 - The card page is the play screen again: the same lavender question card leads, Keep and Pick someone, then Pass and the one primary, Next question. The quiet row holds Change level (Host only), Saved (n) and Room; How to play is Help in the top bar. Room opens the players, Leave the room, End this game (Host) and this phone's settings in the side pane, with Back to questions as its one primary.
 - A new card slides in the same way as on one phone; focus stays on the button just tapped, and the question's live region reads the new card.
 - Phone settings here are animations, vibration and keep the screen on. There is no timer, so no sound.
+
+## The table look
+
+Table Questions wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an iris violet: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+

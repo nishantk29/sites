@@ -56,7 +56,12 @@ function spade3d(c, s = 1) {
   return group(head, stem);
 }
 
-const pawn = (c) => turned([[0, 0], [0.55, 0], [0.6, 0.08], [0.54, 0.2], [0.36, 0.55], [0.22, 0.95], [0.2, 1.15], [0.36, 1.22], [0.34, 1.3], [0.2, 1.34], [0.33, 1.48], [0.37, 1.66], [0.31, 1.86], [0.17, 1.97], [0, 2]], c);
+const pawn = (c) => {
+  const body = turned([[0, 0], [0.55, 0], [0.6, 0.08], [0.54, 0.2], [0.36, 0.55], [0.22, 0.95], [0.2, 1.15], [0.36, 1.22], [0.34, 1.3], [0.2, 1.34], [0.2, 1.45], [0, 1.45]], c);
+  const head = ball(0.37, c);
+  head.position.y = 1.65;
+  return group(body, head);
+};
 
 function heartShape(s = 1) {
   const p = new THREE.Shape();
@@ -147,7 +152,8 @@ export const OBJECTS = {
   imposter(c) { return { g: group(at(pawn(WHITE), -1.25, 0, -0.2), at(pawn(c), 0, 0, 0.7), at(pawn(WHITE), 1.25, 0, -0.2)), view: [0.15, 0.5, 1.6] }; },
   odd(c) { return { g: fan([card('A', 's'), card('A', 's'), card('?', 'd', { ground: c, ink: WHITE })], 0.36), view: [0.15, 0.2, 1.7] }; },
   clue(c) {
-    const dome = turned([[0, 0.85], [0.35, 0.82], [0.7, 0.66], [0.92, 0.38], [0.98, 0]], c);
+    const dome = mesh(new THREE.SphereGeometry(0.98, 96, 48, 0, Math.PI * 2, 0, Math.PI / 2), c);
+    dome.scale.y = 0.87;
     return { g: group(at(cyl(1.6, 0.5, INK, 0.16), 0, 0), at(cyl(1.15, 0.22, WHITE, 0.08), 0, 0.34), at(dome, 0, 0.42)), view: [0.35, 0.6, 1.5] };
   },
   bluff(c) { return { g: group(at(die(c, [5, 1, 3]), -0.7, 0, 0.2, 0, 0.35), at(die(WHITE, [3, 6, 2], INK), 0.85, 0.02, -0.35, 0, -0.45)), view: [0.3, 0.75, 1.4] }; },
@@ -186,6 +192,13 @@ export const OBJECTS = {
     for (let i = 0; i < 3; i++) g.add(at(coin(STEEL), 0.95 + Math.cos(i * 2) * 0.05, i * 0.23, 0.45));
     g.add(at(coin(GOLD), 0.35, 0.55, 1.15, HALF - 0.25, 0, 0));
     return { g, view: [0.3, 0.7, 1.45] };
+  },
+  // Hidden games: their front pictures only.
+  truths(c) { return { g: group(at(block('1', WHITE, INK, 1.1), -1.3, 0, 0, 0, 0.35), at(block('2', WHITE, INK, 1.1), 0, 0, 0.35, 0, -0.1), at(block('?', c, WHITE, 1.1), 1.3, 0, 0, 0, -0.35)), view: [0.25, 0.45, 1.7] }; },
+  table(c) { return { g: group(at(block('?', c, WHITE, 1.5), -0.85, 0, 0.1, 0, 0.35), at(block('!', WHITE, INK, 1.2), 0.85, -0.15, 0.2, 0, -0.3), at(block('?', INK, WHITE, 0.8), 0.2, 1.05, -0.3, 0, 0.2, 0.2)), view: [0.25, 0.4, 1.7] }; },
+  waystone(c) {
+    const stone = (r, y, x, p) => { const m = ball(r, p); m.scale.set(1.45, 0.62, 1.2); m.position.set(x, y, 0); return m; };
+    return { g: group(stone(0.95, -0.9, 0, c), stone(0.7, 0.05, 0.12, WHITE), stone(0.5, 0.75, -0.05, c), stone(0.3, 1.22, 0.06, GOLD)), view: [0.2, 0.3, 1.7] };
   },
   // Hearts' own front picture (games/hearts/tools/art.mjs): a fanned hand with the Queen of Spades, and one big heart.
   heartsTable(c) {

@@ -3,20 +3,20 @@
   --f-accent:#1FA2E1;
   --f-on-accent:#1B1A17;
   --f-display-font:var(--f-ui-font);
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
+  --f-bg:#E6F4FB;
+  --f-ink:#07283C;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --f-bg:#1B1A17;
-    --f-ink:#F4EFE6;
+    --f-bg:#091923;
+    --f-ink:#F4F8FA;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --f-bg:#1B1A17;
-  --f-ink:#F4EFE6;
+  --f-bg:#091923;
+  --f-ink:#F4F8FA;
   color-scheme:dark;
 }
 
@@ -33,14 +33,14 @@
 .wl-ends{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin:0}
 .wl-end-word{font-size:40px;line-height:1.1;letter-spacing:.08em}
 .wl-arrow{font-size:28px;font-weight:700;line-height:1}
-.wl-ladder{list-style:none;margin:0;display:grid;gap:var(--f-s2);border:3px solid var(--f-ink);border-radius:4px;padding:var(--f-s3);max-height:60vh;overflow:auto;box-sizing:border-box}
+.wl-ladder{list-style:none;margin:0;display:grid;gap:var(--f-s2);border:0;border-radius:var(--f-r-card);padding:var(--f-s3) 0;max-height:60vh;overflow:auto;box-sizing:border-box}
 .wl-rung{display:flex;align-items:center;gap:var(--f-s3);min-height:44px}
 .wl-step{font-size:15px;min-width:2ch;text-align:right;opacity:.6;font-variant-numeric:tabular-nums}
 .wl-word{display:inline-flex;gap:var(--f-s1)}
-.wl-letter{display:inline-grid;place-items:center;width:44px;height:52px;font-size:28px;font-weight:700;border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box}
+.wl-letter{display:inline-grid;place-items:center;width:44px;height:52px;font-size:28px;font-weight:700;border:0;border-radius:var(--f-r-card);box-sizing:border-box}
 .wl-letter.is-changed{background:var(--f-accent);color:var(--f-on-accent)}
 .wl-form{display:flex;gap:var(--f-s2);flex-wrap:wrap}
-.wl-input{flex:1 1 9rem;min-width:0;min-height:52px;padding:0 var(--f-s3);font:700 28px/1 var(--f-ui-font);letter-spacing:.2em;text-transform:lowercase;color:var(--f-ink);background:var(--f-bg);border:3px solid var(--f-ink);border-radius:4px;box-sizing:border-box}
+.wl-input{flex:1 1 9rem;min-width:0;min-height:52px;padding:0 var(--f-s3);font:700 28px/1 var(--f-ui-font);letter-spacing:.2em;text-transform:lowercase;color:var(--f-ink);background:var(--f-bg);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);box-sizing:border-box}
 .wl-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .wl-submit{min-width:9rem}
 .wl-status{font-size:20px;font-weight:700;margin:0;min-height:3em}
@@ -51,3 +51,6 @@
   .wl-input{font-size:40px}
 }
 @media (prefers-reduced-motion:reduce){ .wl-letter{transition:none} }
+
+/* The table look: Word ladder wears an ocean blue at the top and the foot (table.css). */
+body.f-std{--f-band:#123C54}

@@ -7,36 +7,36 @@
   --f-accent:#8A9A2A;
   --f-on-accent:#1B1A17;
   --f-display-font:"Geist",system-ui,sans-serif;
-  --f-bg:#F4EFE6;
-  --f-ink:#1B1A17;
-  --f-line:#1B1A17;
-  --paper-2:#EAE4D7;
-  --muted:#4D4A42;
-  --wash:rgba(27,26,23,.08);
+  --f-bg:#EBF7F1;
+  --f-ink:#113222;
+  --f-line:#113222;
+  --paper-2:#DCEAE3;
+  --muted:#3B5448;
+  --wash:rgba(17,50,34,.08);
   --f-danger:#A8221A;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
-    --f-on-accent:#171613;
-    --f-bg:#171613;
-    --f-ink:#F1EBDF;
-    --f-line:#F1EBDF;
-    --paper-2:#24221D;
-    --muted:#B9B2A4;
-    --wash:rgba(241,235,223,.1);
+    --f-on-accent:#0F1D16;
+    --f-bg:#0F1D16;
+    --f-ink:#F6F9F7;
+    --f-line:#F6F9F7;
+    --paper-2:#1D2F27;
+    --muted:#B3C6BD;
+    --wash:rgba(246,249,247,.1);
     --f-danger:#F26B66;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-    --f-on-accent:#171613;
-    --f-bg:#171613;
-    --f-ink:#F1EBDF;
-    --f-line:#F1EBDF;
-    --paper-2:#24221D;
-    --muted:#B9B2A4;
-    --wash:rgba(241,235,223,.1);
+    --f-on-accent:#0F1D16;
+    --f-bg:#0F1D16;
+    --f-ink:#F6F9F7;
+    --f-line:#F6F9F7;
+    --paper-2:#1D2F27;
+    --muted:#B3C6BD;
+    --wash:rgba(246,249,247,.1);
     --f-danger:#F26B66;
     color-scheme:dark;
   }
@@ -66,7 +66,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .f-wrap{min-height:calc(100svh - var(--f-header-h))}
 .f-wrap--play .f-pane--lead{flex:0 0 auto}
 .f-wrap--play .f-pane--side{flex:1 1 auto}
-.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:3px solid var(--f-ink)}
+.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;margin:0;overflow-wrap:anywhere}
 .wordmark{font-size:var(--f-fs-h1);line-height:var(--f-lh-heading);letter-spacing:-.03em}
 .screen-title{font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.03em}
@@ -80,12 +80,12 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .goal{font-weight:700}
 
 /* the one hero surface on the home screen: the game's accent, ink outline, hard shadow */
-.hero{border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
+.hero{border:0;border-radius:var(--f-r-inset);box-shadow:none}
 .hero .lede{font-weight:500}
 
 /* On a phone the actions sit at the bottom of the screen, in thumb reach. Where the panes sit side by side they are
    simply the end of the side pane, so they never cover the choices above them. */
-.bottom{position:sticky;bottom:0;display:grid;gap:var(--f-s2);margin:0 calc(var(--f-s4) * -1);padding:var(--f-s3) var(--f-s4) max(var(--f-s4),env(safe-area-inset-bottom));background:var(--f-bg);border-top:3px solid var(--f-ink)}
+.bottom{position:sticky;bottom:0;display:grid;gap:var(--f-s2);margin:0 calc(var(--f-s4) * -1);padding:var(--f-s3) var(--f-s4) max(var(--f-s4),env(safe-area-inset-bottom));background:var(--f-bg);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
 .bottom .f-btn{width:100%}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .bottom{position:static;margin:0;padding:0;border-top:0;background:none}
@@ -98,13 +98,13 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .name-row{display:grid;gap:var(--f-s1)}
 .field-label{font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700;padding:0}
 .name-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:center}
-.field{width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:500 var(--f-fs-md)/1.2 var(--f-ui-font);-webkit-appearance:none;appearance:none}
+.field{width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);font:500 var(--f-fs-md)/1.2 var(--f-ui-font);-webkit-appearance:none;appearance:none}
 .choices{border:0;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .choices legend{padding:0;margin-bottom:var(--f-s2)}
-.choice,.chip{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);padding:var(--f-s2) var(--f-s4);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);font-size:var(--f-fs-md);font-weight:600;cursor:pointer}
+.choice,.chip{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);padding:var(--f-s2) var(--f-s4);border:2px solid transparent;border-radius:var(--f-r-inset);font-size:var(--f-fs-md);font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .choice input,.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .choice:focus-within,.chip:focus-within{outline:3px solid var(--f-ink);outline-offset:3px}
-.mark{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg)}
+.mark{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:0;border-radius:var(--f-r-inset)}
 .choice .mark{border-radius:var(--f-r-round)}
 .choice:has(input:checked){background:var(--paper-2)}
 .choice:has(input:checked) .mark{background:var(--f-accent)}
@@ -120,11 +120,11 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .round-count{margin:0;font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700}
 .timer{display:grid;gap:var(--f-s3)}
 .clock{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.track{height:var(--f-s5);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);overflow:hidden;background:var(--f-bg)}
+.track{height:var(--f-s5);border:0;border-radius:var(--f-r-inset);overflow:hidden}
 .fill{height:100%;background:var(--f-ink);transform-origin:left center}
 
 /* the prompt card is the one hero surface on a play screen, and the one animated thing: it slides in once per round */
-.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:3px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none;margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
+.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:0;border-radius:var(--f-r-inset);box-shadow:none;margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
 .prompt-card.deal{animation:deal var(--f-dur-med) var(--f-ease) both}
 @keyframes deal{from{opacity:0;transform:translateY(var(--f-s5))}to{opacity:1;transform:none}}
 .card-kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}
@@ -137,7 +137,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 
 /* results and standings: plain ruled lists, not cards */
 .list{list-style:none;margin:0;padding:0;display:grid}
-.list li{display:flex;align-items:baseline;gap:var(--f-s3);padding:var(--f-s3) 0;border-bottom:2px solid var(--f-ink);font-size:var(--f-fs-md);font-weight:600}
+.list li{display:flex;align-items:baseline;gap:var(--f-s3);padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);font-size:var(--f-fs-md);font-weight:600}
 .list .place{min-width:1.5em;font-family:var(--f-display-font);font-weight:900}
 .list .name{flex:1;min-width:0;overflow-wrap:anywhere}
 .list .gain{font-weight:900;font-variant-numeric:tabular-nums}
@@ -150,7 +150,10 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 
 /* Fib, the home-screen mascot (js/mascot.js). It stands on the green hero in both schemes, so its colours are fixed:
    a paper bubble, ink outline, eyes and bars. */
-.tt-bubble{fill:#F4EFE6;stroke:#1B1A17;stroke-width:4;stroke-linejoin:round}
+.tt-bubble{fill:#EBF7F1;stroke:#1B1A17;stroke-width:4;stroke-linejoin:round}
 .tt-eye,.tt-truth{fill:#1B1A17}
 .tt-lie{fill:none;stroke:#1B1A17;stroke-width:3}
 .tt-leg{fill:#1B1A17}
+
+/* The table look: Two Truths wears a pine green at the top and the foot (table.css). */
+body.f-std{--f-band:#224434}

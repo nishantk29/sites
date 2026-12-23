@@ -9,7 +9,20 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { chromium } = createRequire(path.join(process.env.PW_DIR || here, 'x.js'))('playwright');
 // game folder: [scene in objects.js, the piece's colour]
-const TABLES = { hearts: ['heartsTable', '#d3202f'], spades: ['spadesTable', '#3346c9'], cribbage: ['cribbageTable', '#c9973f'], 'eights-wild': ['eightswildTable', '#3f36a8'] };
+const TABLES = { hearts: ['heartsTable', '#d3202f'], spades: ['spadesTable', '#3346c9'], cribbage: ['cribbageTable', '#c9973f'], 'eights-wild': ['eightswildTable', '#3f36a8'],
+  'property-deal': ['propertydeal', '#ff6b4a'],
+  'imposter-night': ['imposter', '#d81e78'],
+  'clue-board': ['clue', '#4f6d8f'],
+  'bluff-dice': ['bluff', '#c2452f'],
+  'last-letter': ['lastletter', '#2bb6d6'],
+  'four-groups': ['fourgroups', '#7a2a6b'],
+  'whodunit-grid': ['whodunit', '#8cc63f'],
+  'number-path': ['numberpath', '#8a9a12'],
+  'word-ladder': ['wordladder', '#1fa2e1'],
+  'code-breaker': ['breaker', '#ffc20e'],
+  'two-truths': ['truths', '#8a9a2a'],
+  'table-questions': ['table', '#a77bf0'],
+  'waystone': ['waystone', '#8cc084'] };
 
 const js = (await build({ entryPoints: [path.join(here, 'draw.js')], bundle: true, write: false, format: 'iife', minify: true, nodePaths: [path.join(here, 'node_modules')] })).outputFiles[0].text;
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
