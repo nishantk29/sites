@@ -64,7 +64,7 @@ body.f-std{--f-band:#3A0F08}
 .tt-face{display:grid;gap:var(--f-s2);align-content:center;justify-items:center;width:100%;min-height:max(20rem,52svh);padding:var(--f-s5) var(--f-s4);border:0;border-radius:var(--f-r-card);background:var(--seat);color:var(--seat-ink);font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .tt-face:focus-visible{outline:4px solid var(--seat-ink);outline-offset:-10px}
 .tt-face__name{font-size:var(--f-fs-h1);font-weight:var(--f-w-bold);overflow-wrap:anywhere}
-.tt-face__time{width:100%;max-width:40rem;max-height:40svh;fill:currentColor;font-weight:var(--f-w-black);font-variant-numeric:tabular-nums}
+.tt-face__time{width:100%;max-width:40rem;height:min(40svh,14rem);fill:currentColor;font-weight:var(--f-w-black);font-variant-numeric:tabular-nums}
 .tt-face__state{font-size:var(--f-fs-lead)}
 .tt-face--over{background:var(--seat-ink);color:var(--seat)}
 .tt-face--round{transform:rotate(180deg)}
@@ -95,8 +95,16 @@ body.f-std{--f-band:#3A0F08}
 }
 @media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .tt-seat{min-height:80px}
-  .tt-face{min-height:12rem;padding:var(--f-s2)}
-  .tt-face__time{max-height:34svh}
+  .tt-face{min-height:12rem;padding:var(--f-s2);gap:0;align-self:start}
+  .tt-face__time{height:30svh}
+  .tt-pad{min-height:14rem}
+}
+/* A TV across the room: everything half as big again. The heights are reset because the zoom applies to them too. */
+@media (min-width:105rem) and (min-height:55rem){
+  .tt{zoom:1.5;min-height:0}
+  .tt-face{min-height:26rem}
+  .tt-face__time{height:14rem}
+  .tt-pad,.tt-pick--on{min-height:22rem}
 }
 @media (prefers-reduced-motion:no-preference){
   .tt-finger{animation:tt-land .28s var(--f-ease)}

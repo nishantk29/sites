@@ -50,7 +50,7 @@ export function science(a, b, c, wild = 0) {
 
 export const SHEETS = [
   {
-    key: 'agricola', name: 'Agricola', players: [1, 5], note: 'Enter what is on your farm. The points are looked up for you.',
+    key: 'agricola', name: 'Agricola', players: [1, 5], note: 'Enter what is on your farm. The points are looked up for you. Five players is the first edition.',
     fields: [
       look('fields', 'Field tiles', [-1, -1, 1, 2, 3, 4]),
       look('pastures', 'Pastures', [-1, 1, 2, 3, 4]),
@@ -60,7 +60,7 @@ export const SHEETS = [
       look('boar', 'Wild boar', [-1, 1, 1, 2, 2, 3, 3, 4]),
       look('cattle', 'Cattle', [-1, 1, 2, 2, 3, 3, 4]),
       n('unused', 'Unused farmyard spaces', { each: -1 }),
-      n('stables', 'Fenced stables'),
+      n('stables', 'Fenced stables', { max: 4 }),
       n('clay', 'Clay rooms'),
       n('stone', 'Stone rooms', { each: 2 }),
       n('family', 'Family members', { each: 3, max: 5 }),
@@ -130,12 +130,10 @@ export const SHEETS = [
       n('stations', 'Station points'),
       n('masters', 'Station master points'),
       n('cattle', 'Cattle card points'),
-      n('hazards', 'Hazard and teepee points'),
-      n('certificates', 'Certificate points'),
+      n('hazards', 'Hazard tile points'),
       n('objectives', 'Objective card points', { signed: true }),
       n('city', 'City crest points', { signed: true }),
-      n('workers', 'Workers'),
-      n('lateWorkers', 'Of those, on the 5th or 6th space', { each: 4 }),
+      n('lateWorkers', 'Workers on a 5th or 6th space', { each: 4 }),
       yes('space', 'Cleared the disc space', 3),
       yes('market', 'Holds the job market token', 2),
     ],
@@ -156,7 +154,7 @@ export const SHEETS = [
     ],
   },
   {
-    key: 'root', name: 'Root', players: [2, 4], note: 'First to 30 points wins, unless someone plays a dominance card.', target: 30,
+    key: 'root', name: 'Root', players: [2, 4], note: 'First to 30 wins. A player who turns to a dominance card leaves the points track.', target: 30,
     fields: [n('vp', 'Victory points')],
   },
   {
@@ -203,7 +201,7 @@ export const SHEETS = [
     tieFields: ['coins'],
   },
   {
-    key: 'ark-nova', name: 'Ark Nova', players: [1, 4], note: 'Below zero is normal. Highest wins.',
+    key: 'ark-nova', name: 'Ark Nova', players: [1, 4], note: 'Below zero is normal. Newer boards read 100 higher, with the same winner.',
     fields: [
       n('appeal', 'Appeal, after end cards'),
       n('conservation', 'Conservation points'),
@@ -237,7 +235,7 @@ export const SHEETS = [
     ],
   },
   {
-    key: 'scythe', name: 'Scythe', players: [1, 7], note: 'Totals are in coins.',
+    key: 'scythe', name: 'Scythe', players: [1, 5], note: 'Totals are in coins.',
     fields: [
       n('coins', 'Coins in hand, with end-game coins'),
       n('popularity', 'Popularity (0 to 18)', { each: 0, max: 18 }),

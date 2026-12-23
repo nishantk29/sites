@@ -27,7 +27,8 @@ test('Carcassonne: finished, unfinished and farms', () => {
 });
 
 test('Everdell: adds its five sources and breaks ties on events then resources', () => {
-  assert.equal(sheetTotal('everdell', { cards: 32, tokens: 9, bonus: 6, journey: 5, events: 12 }), 64);
+  // the rulebook's scoring example
+  assert.equal(sheetTotal('everdell', { cards: 22, tokens: 14, bonus: 10, journey: 4, events: 12 }), 62);
   assert.deepEqual(sheetTies('everdell', { eventCount: 3, spare: 2 }), [3, 2]);
 });
 
@@ -46,7 +47,8 @@ test('Splendor: nobles are three, and fewer cards bought wins a tie', () => {
 });
 
 test('Terraforming Mars: rating, awards, milestones, tiles and cards', () => {
-  assert.equal(sheetTotal('terraforming-mars', { rating: 34, first: 1, second: 1, milestones: 2, greenery: 6, cities: 5, cards: -1 }), 61);
+  // the publisher's example: rating 38, one award, one milestone, 3 greeneries, 5 beside a city, and cards worth 3 + 6 - 1
+  assert.equal(sheetTotal('terraforming-mars', { rating: 38, first: 1, milestones: 1, greenery: 3, cities: 5, cards: 8 }), 64);
 });
 
 test('Ticket to Ride: routes by length, tickets both ways, longest path', () => {
@@ -58,10 +60,10 @@ test('Wingspan: everything adds, unused food breaks a tie', () => {
   assert.equal(sheetTotal('wingspan', { birds: 41, bonus: 7, goals: 11, eggs: 14, cached: 5, tucked: 9, food: 3 }), 87);
 });
 
-test('Agricola: looked-up farm categories, rooms, family and begging', () => {
-  // 4 fields 3, 1 pasture 1, 4 grain 2, 0 veg -1, 8 sheep 4, 3 boar 2, 0 cattle -1, 2 unused -2,
-  // 2 stables, 3 stone rooms 6, 4 family 12, 1 begging -3, cards 7
-  assert.equal(sheetTotal('agricola', { fields: 4, pastures: 1, grain: 4, sheep: 8, boar: 3, unused: 2, stables: 2, stone: 3, family: 4, begging: 1, cards: 7 }), 32);
+test('Agricola: the rulebook example, looked-up categories and penalties', () => {
+  // fields 3, pastures 2, grain 1, veg 1, sheep 4, boar 3, cattle -1, unused -2, stable 1, stone 8, family 15, cards 3
+  assert.equal(sheetTotal('agricola', { fields: 4, pastures: 2, grain: 3, veg: 1, sheep: 8, boar: 6, cattle: 0, unused: 2, stables: 1, stone: 4, family: 5, cards: 3 }), 38);
+  assert.equal(sheetTotal('agricola', { family: 2, begging: 1 }), -7 + 6 - 3);
   assert.equal(sheetTotal('agricola', {}), -7);
 });
 
@@ -75,6 +77,13 @@ test('Cascadia: habitat majorities by player count and ties', () => {
   assert.equal(habitatBonus(0, [0, 0, 0]), 0);
   const seats = [{ bear: 11, elk: 9, forest: 8, nature: 2 }, { forest: 5 }, { forest: 3 }];
   assert.equal(sheetTotal('cascadia', seats[0], seats), 33); // 20 animal points, 8 forest tiles, 2 tokens, and 3 for the largest forest
+  // the rulebook's three-player example: 59 animal points, 30 tiles, bonuses of 2, 1, 1, 3 and 0, and 2 tokens
+  const table = [
+    { bear: 11, elk: 14, salmon: 12, hawk: 11, fox: 11, mountain: 6, forest: 4, prairie: 7, wetland: 8, river: 5, nature: 2 },
+    { mountain: 6, forest: 4, prairie: 9, wetland: 5, river: 7 },
+    { mountain: 3, forest: 4, prairie: 5, wetland: 4, river: 6 },
+  ];
+  assert.equal(sheetTotal('cascadia', table[0], table), 98);
 });
 
 test('Concordia: each god card scores again, Vesta counts money in tens', () => {
@@ -86,18 +95,28 @@ test('Dominion: card values and Gardens by deck size; fewer turns breaks a tie',
   assert.deepEqual(sheetTies('dominion', { turns: 17 }), [-17]);
 });
 
-test('Dune: Imperium and Root: points on the track, with Dune ties in order', () => {
-  assert.equal(sheetTotal('dune-imperium', { vp: 11, spice: 4 }), 11);
-  assert.deepEqual(sheetTies('dune-imperium', { spice: 4, solari: 3, water: 1, troops: 5 }), [4, 3, 1, 5]);
-  assert.equal(sheetTotal('root', { vp: 30 }), 30);
+test('Dune: Imperium: a finished table, level points settled by spice and then Solari', () => {
+  const held = [{ spice: 2, solari: 6 }, { spice: 4, solari: 1 }, { spice: 2, solari: 7 }, { spice: 9 }];
+  const events = [11, 11, 11, 8].map((v, p) => ({ p, k: 'vp', v }));
+  const rows = standings([{ id: 0 }, { id: 1 }, { id: 2 }, { id: 3 }], events, { game: 'dune-imperium', tie: (id) => sheetTies('dune-imperium', held[id]) });
+  assert.deepEqual(rows.map((r) => [r.id, r.total]), [[1, 11], [2, 11], [0, 11], [3, 8]]);
+});
+
+test('Root: a game counted turn by turn to 30', () => {
+  // each entry is the marker's new place on the track; the latest one counts
+  const turns = [[0, 4], [1, 3], [0, 13], [1, 15], [0, 21], [1, 25], [0, 30]];
+  const rows = standings([{ id: 0 }, { id: 1 }], turns.map(([p, v]) => ({ p, k: 'vp', v })), { game: 'root' });
+  assert.deepEqual(rows.map((r) => [r.id, r.total]), [[0, 30], [1, 25]]);
+  assert.equal(sheet('root').target, 30);
 });
 
 test('Gloomhaven: the number shown is health; experience and money ride along', () => {
   assert.equal(sheetTotal('gloomhaven', { health: 7, xp: 12, coins: 3 }), 7);
 });
 
-test('Great Western Trail: dollars in fives, late workers four more each', () => {
-  assert.equal(sheetTotal('great-western-trail', { dollars: 23, buildings: 14, objectives: -3, workers: 5, lateWorkers: 1, space: 1, market: 1 }), 29);
+test('Great Western Trail: the eleven categories', () => {
+  // dollars 4, buildings 14, city -2, stations 9, hazards 6, cattle 11, objectives -3, station masters 8, late workers 8, disc 3, token 2
+  assert.equal(sheetTotal('great-western-trail', { dollars: 23, buildings: 14, city: -2, stations: 9, hazards: 6, cattle: 11, objectives: -3, masters: 8, lateWorkers: 2, space: 1, market: 1 }), 60);
 });
 
 test('Lost Ruins of Arnak: idols, guardians and fear', () => {
