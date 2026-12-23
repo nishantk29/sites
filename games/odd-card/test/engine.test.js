@@ -16,7 +16,7 @@ function playRound(s, { accused = null, right = false } = {}) {
   const n = s.names.length;
   s = A(s, 'NEXT'); // deal -> pass
   for (let i = 0; i < n; i++) { assert.equal(s.phase, 'pass'); assert.equal(s.round.pass, i); s = A(s, 'NEXT'); }
-  if (s.round.mode === 'grid') { assert.equal(s.phase, 'grid'); s = A(s, 'NEXT'); }
+  assert.equal(s.phase, 'clues'); // the shortlist stays hidden until an Odd Card is caught
   assert.equal(s.phase, 'clues');
   for (let i = 0; i < 2 * n; i++) s = A(s, 'NEXT');
   assert.equal(s.phase, 'vote');
@@ -87,7 +87,7 @@ test('no eyes-open night, no tap-who-opened pick, no deck cards left in the engi
   assert.ok(!('opened' in s.round) && !('cards' in s.round));
 });
 
-test('pass the phone: every player once in seat order, then clues (classic) or grid', () => {
+test('pass the phone: every player once in seat order, then clues in either mode', () => {
   let s = game(5);
   assert.equal(s.phase, 'deal');
   s = A(s, 'NEXT');
@@ -101,7 +101,7 @@ test('pass the phone: every player once in seat order, then clues (classic) or g
   assert.equal(s.phase, 'clues');
   let g = game(5, 6, 1, 'grid');
   for (let i = 0; i < 6; i++) g = A(g, 'NEXT');
-  assert.equal(g.phase, 'grid');
+  assert.equal(g.phase, 'clues');
   assert.equal(A(g, 'NEXT').phase, 'clues');
 });
 
@@ -151,11 +151,11 @@ test('no cue or UI copy uses the trademarked names', () => {
   }
 });
 
-test('grid mode: 16 distinct words from the category, including the secret word', () => {
+test('six to pick: six distinct words from the category, including the secret word', () => {
   for (let seed = 1; seed <= 30; seed++) {
     const { round } = game(5, 6, seed, 'grid');
-    assert.equal(round.grid.length, 16);
-    assert.equal(new Set(round.grid).size, 16);
+    assert.equal(round.grid.length, 6);
+    assert.equal(new Set(round.grid).size, 6);
     assert.ok(round.grid.includes(round.word));
     assert.ok(round.grid.every(w => WORDS[round.category].includes(w)));
   }
@@ -164,7 +164,7 @@ test('grid mode: 16 distinct words from the category, including the secret word'
 
 test('grid mode: guess is auto-checked from the tapped word', () => {
   let s = game(6, 6, 3, 'grid');
-  for (let i = 0; i < 1 + 6 + 1 + 12; i++) s = A(s, 'NEXT');
+  for (let i = 0; i < 1 + 6 + 12; i++) s = A(s, 'NEXT');
   s = A(A(s, 'VOTE', { seat: odd(s) }), 'NEXT');
   assert.equal(s.phase, 'guess');
   assert.equal(A(s, 'GUESS', { word: 'Not In Grid' }), s);
@@ -179,14 +179,14 @@ test('grid mode: guess is auto-checked from the tapped word', () => {
 });
 
 test('scoring for every outcome', () => {
-  assert.deepEqual(scoreRound(6, [2], null, undefined), { outcome: 'escape', delta: [0, 0, 2, 0, 0, 0] });
-  assert.deepEqual(scoreRound(6, [2], 0, undefined), { outcome: 'agentAccused', delta: [0, 0, 2, 0, 0, 0] });
-  assert.deepEqual(scoreRound(6, [2], 2, true), { outcome: 'spyRight', delta: [0, 0, 1, 0, 0, 0] });
+  assert.deepEqual(scoreRound(6, [2], null, undefined), { outcome: 'escape', delta: [0, 0, 3, 0, 0, 0] });
+  assert.deepEqual(scoreRound(6, [2], 0, undefined), { outcome: 'agentAccused', delta: [0, 0, 3, 0, 0, 0] });
+  assert.deepEqual(scoreRound(6, [2], 2, true), { outcome: 'spyRight', delta: [0, 0, 2, 0, 0, 0] });
   assert.deepEqual(scoreRound(6, [2], 2, false), { outcome: 'spyWrong', delta: [2, 2, 0, 2, 2, 2] });
-  assert.deepEqual(scoreRound(8, [1, 5], null).delta, [0, 2, 0, 0, 0, 2, 0, 0]);
-  assert.deepEqual(scoreRound(8, [1, 5], 3).delta, [0, 2, 0, 0, 0, 2, 0, 0]);
-  assert.deepEqual(scoreRound(8, [1, 5], 1, true).delta, [0, 1, 0, 0, 0, 2, 0, 0]);
-  assert.deepEqual(scoreRound(8, [1, 5], 5, false).delta, [2, 2, 2, 2, 2, 0, 2, 2]);
+  assert.deepEqual(scoreRound(8, [1, 5], null).delta, [0, 3, 0, 0, 0, 3, 0, 0]);
+  assert.deepEqual(scoreRound(8, [1, 5], 3).delta, [0, 3, 0, 0, 0, 3, 0, 0]);
+  assert.deepEqual(scoreRound(8, [1, 5], 1, true).delta, [0, 2, 0, 0, 0, 3, 0, 0]);
+  assert.deepEqual(scoreRound(8, [1, 5], 5, false).delta, [2, 3, 2, 2, 2, 0, 2, 2]);
 });
 
 test('engine applies scores and history', () => {
@@ -214,7 +214,7 @@ test('full game: an Odd Card wins by escaping, then game over', () => {
   s = A(s, 'NEXT');
   assert.equal(s.phase, 'over');
   assert.equal(s.win.status, 'win');
-  assert.equal(s.scores.reduce((a, b) => a + b, 0), 4);
+  assert.equal(s.scores.reduce((a, b) => a + b, 0), 6);
   assert.equal(A(s, 'NEXT'), s);
 });
 
@@ -223,9 +223,9 @@ test('full game: eight players, two Odd Cards, scoring with a right guess', () =
   assert.equal(s.round.spies.length, 2);
   const [a, b] = s.round.spies;
   s = playRound(s, { accused: a, right: true });
-  assert.equal(s.scores[a], 1);
-  assert.equal(s.scores[b], 2);
-  assert.equal(s.scores.reduce((x, y) => x + y, 0), 3);
+  assert.equal(s.scores[a], 2);
+  assert.equal(s.scores[b], 3);
+  assert.equal(s.scores.reduce((x, y) => x + y, 0), 5);
 });
 
 test('tie on top score triggers a tiebreak round', () => {
@@ -241,7 +241,7 @@ test('tie on top score triggers a tiebreak round', () => {
 test('no votes at all: nobody accused and Odd Cards escape', () => {
   const s = playRound(game(6), { accused: null });
   assert.equal(s.round.outcome, 'escape');
-  assert.deepEqual(s.scores, s.names.map((_, i) => (s.round.spies.includes(i) ? 2 : 0)));
+  assert.deepEqual(s.scores, s.names.map((_, i) => (s.round.spies.includes(i) ? 3 : 0)));
 });
 
 test('words do not repeat within a game', () => {
@@ -273,7 +273,7 @@ test('undo steps back through every action, and apply is pure', () => {
 
 // ---- clue laps and deal-only play ------------------------------------------------
 const lapGame = (n, laps, mode = 'classic', extra = {}) => createGame({ names: names(n), target: 6, seed: 3, mode, laps, ...extra });
-function toClues(s) { s = A(s, 'NEXT'); for (let i = 0; i < s.names.length; i++) s = A(s, 'NEXT'); if (s.round.mode === 'grid') s = A(s, 'NEXT'); return s; }
+function toClues(s) { s = A(s, 'NEXT'); for (let i = 0; i < s.names.length; i++) s = A(s, 'NEXT'); return s; }
 const cluesGiven = (s) => { let c = 0; while (s.phase === 'clues') { s = A(s, 'NEXT'); c++; } return { c, s }; };
 
 test('laps: each lap adds n turns, with no cap at five; the default is two', () => {
@@ -472,13 +472,13 @@ test('oss scenario 1: scoreRound(5, [2], 2, false) gives every other seat 2, and
   assert.deepEqual(scoreRound(5, [2], 2, false), { outcome: 'spyWrong', delta: [2, 2, 0, 2, 2] });
 });
 
-test('oss scenario 2: two Odd Cards, A accused and wrong: Word Holders +2 each, B (not accused) +2', () => {
+test('oss scenario 2: two Odd Cards, A accused and wrong: Word Holders +2 each, B (not accused) +3', () => {
   let s = toVote(game(8, 10, 3));
   const [a, b] = s.round.spies;
   s = A(A(A(s, 'VOTE', { seat: a }), 'NEXT'), 'GUESS', { right: false });
   assert.equal(s.round.outcome, 'spyWrong');
-  s.names.forEach((_, i) => assert.equal(s.round.delta[i], i === a ? 0 : 2, `seat ${i}`));
-  assert.equal(s.round.delta[b], 2);
+  s.names.forEach((_, i) => assert.equal(s.round.delta[i], i === a ? 0 : i === b ? 3 : 2, `seat ${i}`));
+  assert.equal(s.round.delta[b], 3);
 });
 
 test('oss scenario 3: a tie vote goes to the dealer, who may pick only among the tied players', () => {

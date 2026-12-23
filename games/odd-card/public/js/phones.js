@@ -2,7 +2,7 @@
 // who may do what; each message here is a request and the next "view" it sends back is the truth. app.js owns the page
 // shell, settings and sheets; while a room is open this module supplies #app's HTML and handles its own [data-pa] clicks.
 import * as E from './engine.js';
-import { esc, oddIcon, icons, GRID_NOTE, oddRoleLine, confetti } from './art.js';
+import { esc, oddIcon, icons, SHORTLIST_NOTE, oddRoleLine, confetti } from './art.js';
 import { holdCard, buzz, ODD_TEXT } from './holdcard.js';
 import { joinUrl } from './qr.js';
 import { MIN_PLAYERS } from './room.js';
@@ -168,8 +168,8 @@ function onView(v) {
 const nm = (v, id) => esc(v.players.find(p => p.id === id)?.name || '?');
 const isHost = v => v.me.host;
 const stage = (cls, inner) => `<div class="stack3"><section class="stage ${cls}">${inner}</section></div>`;
-const gridOf = (g, tap = false) => `<ul class="wgrid" aria-label="16 words">${g.grid.map(w => `<li>${tap ? `<button class="gw" data-pa="gridguess" data-word="${esc(w)}">${esc(w)}</button>` : `<span class="gw">${esc(w)}</span>`}</li>`).join('')}</ul>`;
-const gridBox = (g, open) => (g.grid ? `<details class="gridbox"${open ? ' open' : ''}><summary>Word grid</summary>${gridOf(g)}</details>` : '');
+const gridOf = (g, tap = false) => `<ul class="wgrid" aria-label="The six words">${g.grid.map(w => `<li>${tap ? `<button class="gw" data-pa="gridguess" data-word="${esc(w)}">${esc(w)}</button>` : `<span class="gw">${esc(w)}</span>`}</li>`).join('')}</ul>`;
+const gridBox = (g, open) => (g.grid ? `<details class="gridbox"${open ? ' open' : ''}><summary>Caught an Odd Card? The six words</summary><p class="note">${SHORTLIST_NOTE}</p>${gridOf(g)}</details>` : '');
 // The same card for everyone: category on top, the word or "You’re the Odd Card" below.
 const myCard = () => holdCard('me');
 // What a card shows while it is held. Looked up here in memory; the page itself never holds it.
@@ -204,9 +204,9 @@ function settingsNodes(v) {
   const opt = (act, key, val, label, on) => `<button type="button" class="f-btn f-btn--secondary" data-pa="${act}" data-${key}="${val}" aria-pressed="${on}">${label}</button>`;
   const step = (id, label, dec, inc, value, unit, minus, plus) => `<p class="grp" id="${id}-h">${label}</p><div class="f-stepper" role="group" aria-labelledby="${id}-h" aria-describedby="${id}-help"><button type="button" class="f-stepper__btn" data-pa="${dec}" aria-label="${minus.label}" ${minus.off ? 'disabled' : ''}>−</button><output class="f-stepper__value" aria-live="polite">${value} ${unit}</output><button type="button" class="f-stepper__btn" data-pa="${inc}" aria-label="${plus.label}" ${plus.off ? 'disabled' : ''}>+</button></div>`;
   return nodes(`<p class="grp" id="pl-play-h">How you play</p><div class="f-btn-row" role="group" aria-labelledby="pl-play-h" aria-describedby="pl-help-play">${opt('play', 'play', 'full', 'Full game', st.play === 'full')}${opt('play', 'play', 'deal', 'Deal only', deal)}</div>
-    ${helpHTML('pl-help-play', deal ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.', 'Deal only works in Classic and Grid, on one phone or on many. The app deals the secret word, picks the Odd Card and shows the grid, then you give clues, vote and keep score the way you like.', 'how you play')}
-    <p class="grp" id="pl-mode-h">Mode</p><div class="f-btn-row" role="group" aria-labelledby="pl-mode-h" aria-describedby="pl-help-mode">${opt('mode', 'mode', 'classic', 'Classic', st.mode === 'classic')}${opt('mode', 'mode', 'grid', 'Grid', st.mode === 'grid')}</div>
-    ${helpHTML('pl-help-mode', st.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
+    ${helpHTML('pl-help-play', deal ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.', 'Deal only works with either mode, on one phone or on many. The app deals the secret word and picks the Odd Card, then you give clues, vote and keep score the way you like.', 'how you play')}
+    <p class="grp" id="pl-mode-h">Mode</p><div class="f-btn-row" role="group" aria-labelledby="pl-mode-h" aria-describedby="pl-help-mode">${opt('mode', 'mode', 'classic', 'Classic', st.mode === 'classic')}${opt('mode', 'mode', 'grid', 'Six to pick', st.mode === 'grid')}</div>
+    ${helpHTML('pl-help-mode', st.mode === 'grid' ? 'A caught Odd Card picks the secret word from six.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Six to pick, the app shows a caught Odd Card six words and checks the tap. In Classic, they say a word and the Host judges it.', 'mode')}
     ${deal ? '' : `${step('pl-laps', 'Clue laps', 'lminus', 'lplus', st.laps, lapsWord(st.laps), { label: 'Fewer laps', off: st.laps <= E.MIN_LAPS }, { label: 'More laps', off: st.laps >= E.MAX_LAPS })}
     ${helpHTML('pl-laps-help', 'How many times the clues go round the table.', 'A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick as many as you like. Two is the default. During the clues you can also add a lap or go to the vote early.', 'clue laps')}
     ${step('pl-target', 'Play to', 'tminus', 'tplus', st.target, 'points', { label: 'Lower target', off: st.target <= E.MIN_TARGET }, { label: 'Raise target', off: st.target >= E.MAX_TARGET })}
@@ -222,7 +222,7 @@ function lobbyScreen(v) {
   const st = v.settings, line = st.play === 'deal' ? 'deal only' : `first to ${st.target} points, ${E.lapsLabel(st.laps)} of clues`;
   const view = lobbyView({
     code: v.code, url: link, gameName: 'The Odd Card', players, min: MIN_PLAYERS, max: E.MAX_PLAYERS, isHost: host, countLabel: `Players (${v.players.length} of ${E.MAX_PLAYERS})`,
-    settings: host ? settingsNodes(v) : null, blurb: host ? 'Clue turns go round the table in the order below. Use the arrows to match how everyone is sitting.' : `${st.mode === 'grid' ? 'Grid' : 'Classic'} mode, ${line}. Clue turns go round the table in the order below. The game starts when the Host taps Start game.`,
+    settings: host ? settingsNodes(v) : null, blurb: host ? 'Clue turns go round the table in the order below. Use the arrows to match how everyone is sitting.' : `${E.modeName(st.mode)}, ${line}. Clue turns go round the table in the order below. The game starts when the Host taps Start game.`,
     bar: P.conn ? null : h('p', { class: 'rm-bar rm-offline', role: 'status' }, MSG.lost), error: P.err,
     startLabel: 'Start game', onStart: () => send({ type: 'start' }), onRemove: p => send({ type: 'kick', id: p.id }), onLeave: leave, askFn,
     after: [btn('How to play', () => deps.faq(), 'secondary'), btn('This phone’s settings', () => deps.phoneSheet(), 'secondary')],
@@ -236,16 +236,15 @@ const err = () => (P.err ? `<p class="perr" role="alert">${esc(P.err)}</p>` : ''
 function passBody(v) {
   const g = v.game, readyN = g.ready.length, me = g.ready.includes(v.me.id);
   return (v.localPass ? localCard(v.localPass) : '') + cardSlot(v, v.localPass ? 'Your own card' : 'Your card')
-    + stage('spy', `<span class="eyebrow">Round ${g.round}, ${g.mode === 'grid' ? 'grid' : 'classic'} mode</span><p class="note">Press and hold the card to see it. Let go to hide it, then tap the button below. ${g.oddCount} Odd ${plural(g.oddCount, 'Card', 'Cards')} this round. ${readyN} of ${g.total} ready.</p>`) + (g.grid ? stage('felt', `<span class="eyebrow">${esc(g.category)}</span>${gridOf(g)}<p class="note">${GRID_NOTE}</p>`) : '');
+    + stage('spy', `<span class="eyebrow">Round ${g.round}, ${E.modeName(g.mode).toLowerCase()}</span><p class="note">Press and hold the card to see it. Let go to hide it, then tap the button below. ${g.oddCount} Odd ${plural(g.oddCount, 'Card', 'Cards')} this round. ${readyN} of ${g.total} ready.</p>`);
 }
 
 function cluesBody(v) {
   const g = v.game, mine = g.speaker === v.me.id;
   return cardSlot(v) + stage('teal', `<span class="eyebrow">${g.laps === 1 ? 'Clues' : `Clues, lap ${g.lap} of ${g.laps}`}</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
-    <div class="lines"><p class="line"><b>${mine ? 'Say one word that hints at the secret word. Don’t say the word itself.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
+    <p class="angle">This lap, every clue is <b>${esc(g.angle)}</b></p><div class="lines"><p class="line"><b>${mine ? 'Say one word that fits the secret word. Don’t say the word itself.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
     <p class="note">Clue ${g.turn + 1} of ${g.turns}, going ${g.dir} from ${nm(v, g.start)}${g.next ? `. Up next: ${nm(v, g.next)}` : '. This is the last clue, then the vote'}.</p>
-    ${isHost(v) ? `<div class="row2"><button class="pbtn" data-pa="moreLap" ${g.laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-pa="toVote">Go to the vote</button></div>` : ''}`)
-    + gridBox(g, false);
+    ${isHost(v) ? `<div class="row2"><button class="pbtn" data-pa="moreLap" ${g.laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-pa="toVote">Go to the vote</button></div>` : ''}`);
 }
 
 // A tie for the most votes: the dealer (who gave the first clue) picks one of the tied players. The Host can pick for a
@@ -263,7 +262,7 @@ function tieVoteBody(v) {
 function tableBody(v) {
   const g = v.game;
   if (!g.tableRevealed) return cardSlot(v) + stage('felt', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">Play it out at the table</h1>
-    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${g.grid ? `<p class="note">${GRID_NOTE}</p>${gridOf(g)}` : ''}`);
+    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${gridBox(g, false)}`);
   const r = g.revealed;
   return stage('teal', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.odd.length, r.odd.map(id => nm(v, id)).join(' and '), r.word, g.category)}</p>`);
 }
