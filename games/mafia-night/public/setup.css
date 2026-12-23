@@ -233,14 +233,22 @@ html[data-phase="lobby"] .f-playbar .phase-badge{display:none}
 .sheet,.overlay-in.tools{background:color-mix(in srgb,var(--f-ink) 3%,var(--f-bg))!important}
 @media (max-height:500px){.wrap.seat-view .hand-top,.wrap.seat-view .rcard{max-height:calc(100dvh - var(--f-header-h) - var(--f-s7))}}
 /* the night's progress line stays in the flow; stuck to the top it crossed the words of the step */
-html[data-shell="host"] .night-progress{position:static!important;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto}
+html[data-shell="host"] .night-progress{position:relative!important;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto}
 @media (max-height:500px){html[data-shell="host"] .f-playbar,html[data-shell="host"] .action-dock{position:static}
   html[data-shell="host"] .console{padding-top:var(--f-s2)}}
 .setup .local-note{background:none;padding:0;color:var(--f-muted);font-size:var(--f-fs-sm)}
 @media (max-width:26rem){.setup .rm-player .rm-tag{font-size:.8125rem}.setup .rm-player .f-btn{padding:0 var(--f-s2)}}
 /* the player's phone leads with what to do now, across both columns */
-.seat-view > .now{grid-column:1 / -1;margin:0;padding:var(--f-s3) 0 0}
+.seat-view > .now{grid-column:1 / -1;margin:0;padding:var(--f-s3) 0 0;min-width:0;width:100%;contain:inline-size}
 .now-head{margin:0;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em}
 .now-line{margin:var(--f-s2) 0 0;color:var(--f-muted);font-size:var(--f-fs-md);line-height:1.45}
 /* a narrow phone keeps the join link on one line */
 @media (max-width:26rem){.setup .rm-code .rm-link{font-size:.75rem}}
+/* the day vote on each phone */
+.now-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8rem,100%),1fr));width:100%;gap:var(--f-s2);margin-top:var(--f-s4);max-width:36rem}
+.now-picks .f-btn{width:100%;padding-inline:var(--f-s2);min-height:var(--f-btn-h);overflow-wrap:anywhere}
+.f-std .now-picks .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
+.now-tally{list-style:none;margin:var(--f-s3) 0 0;padding:0;display:grid;gap:var(--f-s2)}
+.now-tally li{display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:baseline;font-size:var(--f-fs-md)}
+.now-count{font-weight:900;font-variant-numeric:tabular-nums}
+.now-host{margin-top:var(--f-s3)}

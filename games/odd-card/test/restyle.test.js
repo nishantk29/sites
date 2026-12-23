@@ -47,7 +47,8 @@ test('one display font: Geist, from the kit; Rubik is gone from the game', () =>
   assert.equal(root['--f-display-font'], '"Geist",system-ui,-apple-system,"Segoe UI",sans-serif');
   assert.equal(root['--f-ui-font'], undefined, 'the kit sets the UI font; the game names the display face only');
   assert.match(read('family.css'), /@font-face\{font-family:"Geist";src:url\("\/fonts\/geist-var\.woff2"\)/);
-  assert.match(read('index.html'), /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
+  // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
+  assert.doesNotMatch(read('index.html'), /<link[^>]+rel="preload"[^>]*as="font"/);
   assert.doesNotMatch(CSS, /@font-face/, 'no game-level @font-face (the kit owns Geist)');
 });
 

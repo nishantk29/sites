@@ -1,14 +1,20 @@
 // The Odd Card: pure game logic, no DOM. createGame(settings) / apply(state, action) -> new state.
-import { ALL_WORDS, WORDS, GRID_SIZE } from './words.js';
+import { ALL_WORDS, WORDS, GRID_SIZE, ANGLES } from './words.js';
 
 export const MIN_PLAYERS = 4;
 export const MAX_PLAYERS = 12;
 export const MIN_TARGET = 4;
 export const MAX_TARGET = 10;
 export const DEFAULT_TARGET = 6;
+// What a round pays: an Odd Card that stays hidden, a caught one that still names the word, and each Word Holder when it can't.
+export const HIDDEN_POINTS = 3;
+export const STEAL_POINTS = 2;
+export const CATCH_POINTS = 2;
 export const MAX_UNDO = 120;
 
 export const MODES = ['classic', 'grid'];
+// 'grid' is shown as "Six to pick"; the stored value is unchanged so saved games and presets still load.
+export const modeName = mode => (mode === 'grid' ? 'Six to pick' : 'Classic');
 // Clue laps: how many times the clue round goes round the table. There is no practical maximum (Nishant, 2026-12-10);
 // MAX_LAPS only stops a broken or hostile number from building a huge turn list. Games saved before this setting had two.
 export const MIN_LAPS = 1;
@@ -26,7 +32,9 @@ export const roundLaps = st => lapsOf(st) + (st.round?.extraLaps ?? 0);
 export const clueTurns = st => roundLaps(st) * st.names.length;
 // The dealer is the player who gave the first clue this round. They break a tied vote.
 export const dealerOf = st => st.round.start;
-export { GRID_SIZE };
+export { GRID_SIZE, ANGLES };
+// The angle every clue answers on a lap (0 is the first). It comes from the round's place in the game, never from the word.
+export const angleFor = (r, lap) => ANGLES[((r.angle0 ?? r.no) + lap) % ANGLES.length];
 
 export const spyCount = n => (n >= 8 ? 2 : 1);
 
@@ -79,7 +87,7 @@ export function cueFor(state) {
   const nm = i => state.names[i];
   switch (state.phase) {
     case 'pass': return [say(`Pass the phone to ${nm(passSeat(state))}.`)];
-    case 'grid': return [say('The secret word is one of these 16 words.')];
+    case 'grid': return [say(`The secret word is one of these ${r.grid.length} words.`)];
     case 'clues': {
       const seat = clueSeat(r, state.names.length, r.turn);
       return [say(`${nm(seat)}, your clue.`)];
@@ -91,7 +99,7 @@ export function cueFor(state) {
       if (r.accused === null) return [say('No votes. No one is accused. Every Odd Card escapes.')];
       return [say(r.spies.includes(r.accused) ? `${nm(r.accused)} is an Odd Card.` : `${nm(r.accused)} is not an Odd Card.`)];
     case 'guess':
-      return [say(r.mode === 'grid' ? `${nm(r.accused)}, tap the secret word on the grid. You get one guess.` : `${nm(r.accused)}, you get one guess. What is the secret word?`)];
+      return [say(r.mode === 'grid' ? `${nm(r.accused)}, tap the secret word. You get one pick.` : `${nm(r.accused)}, you get one guess. What is the secret word?`)];
     case 'flip': {
       const out = [];
       if (r.guessRight === true) out.push(say('The guess was right.'));
@@ -110,18 +118,18 @@ export function scoreRound(n, spies, accused, guessRight) {
   let outcome;
   if (accused === null) {
     outcome = 'escape';
-    spies.forEach(s => (delta[s] += 2));
+    spies.forEach(s => (delta[s] += HIDDEN_POINTS));
   } else if (!spies.includes(accused)) {
     outcome = 'agentAccused';
-    spies.forEach(s => (delta[s] += 2));
+    spies.forEach(s => (delta[s] += HIDDEN_POINTS));
   } else {
-    spies.filter(s => s !== accused).forEach(s => (delta[s] += 2));
+    spies.filter(s => s !== accused).forEach(s => (delta[s] += HIDDEN_POINTS));
     if (guessRight) {
       outcome = 'spyRight';
-      delta[accused] += 1;
+      delta[accused] += STEAL_POINTS;
     } else {
-      outcome = 'spyWrong'; // 2 each, as in the published game (Nishant, 2026-12-10); it was 1
-      for (let i = 0; i < n; i++) if (!spies.includes(i)) delta[i] += 2;
+      outcome = 'spyWrong';
+      for (let i = 0; i < n; i++) if (!spies.includes(i)) delta[i] += CATCH_POINTS;
     }
   }
   return { outcome, delta };
@@ -130,8 +138,8 @@ export function scoreRound(n, spies, accused, guessRight) {
 export const OUTCOME_TEXT = {
   escape: 'Nobody got a vote, so every Odd Card escaped.',
   agentAccused: 'A Word Holder was accused, so the Odd Cards win the round.',
-  spyRight: 'The accused Odd Card guessed the word.',
-  spyWrong: 'The accused Odd Card guessed wrong, so the Word Holders win the round.',
+  spyRight: 'The accused Odd Card named the word.',
+  spyWrong: 'The accused Odd Card missed, so the Word Holders win the round.',
 };
 
 // 'none' | 'win' (one leader) | 'tie' (several leaders on the top score at/over target)
@@ -183,6 +191,7 @@ export function startRound(st) {
     start, dir, turn: 0, ...(st.seats ? { seq: buildSeq(st.seats, start, dir, lapsOf(st)) } : {}),
     tableRevealed: false, accused: undefined, tied: null, guess: null, guessRight: undefined, outcome: null, delta: null,
   };
+  st.round.angle0 = st.rng % ANGLES.length;
   return st;
 }
 
@@ -221,7 +230,7 @@ function reduce(st, a) {
         case 'pass':
           if (r.pass < n - 1) { r.pass += 1; return st; }
           if (playOf(st) === 'deal') { st.phase = 'table'; return st; } // the grid, if any, shows on the table screen
-          st.phase = r.mode === 'grid' ? 'grid' : 'clues';
+          st.phase = 'clues'; // the shortlist stays hidden until an Odd Card is caught
           r.turn = 0;
           return st;
         case 'table': // first tap shows the cards, the next one deals the next round; nothing is scored or tracked
