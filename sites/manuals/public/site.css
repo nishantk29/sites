@@ -187,6 +187,7 @@ h1,h2{text-wrap:pretty}
 .nk-foot__in{padding-block:var(--s6)}
 .nk-foot a,.nk-foot .nk-foot__credit-link,.nk-foot .nk-foot__made{color:var(--band-ink)}
 .nk-foot .nk-foot__made{font-family:inherit;font-weight:var(--nk-w-black)}
+.nk-foot .nk-foot__made{margin-left:auto}
 .nk-foot a:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:var(--nk-ix-ring-offset)}
 body{--page-bottom:0px}
 @media (prefers-reduced-motion:reduce){.nk-btn,.row,.types .art{transition:none}.nk-btn:active,.types a:hover .art{transform:none}}
