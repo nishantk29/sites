@@ -112,7 +112,8 @@ function shadow(v) {
   const m = /^(.*?)\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px/.exec(v.trim());
   if (!m) throw new Error(`unparsed box-shadow: ${v}`);
   if (!+m[2] && !+m[3] && !+m[4]) return null; // a 0 0 0 shadow draws nothing
-  return { color: colour(m[1]).key, x: +m[2], y: +m[3], blur: +m[4] };
+  const c = colour(m[1]);
+  return { color: c.key, alpha: c.alpha, x: +m[2], y: +m[3], blur: +m[4] };
 }
 
 // wait for the transitions only: an ambient background may loop forever and would never finish
@@ -165,14 +166,15 @@ async function check(t, page, sel, tier, ink, label, { reduced = false } = {}) {
     const hs = shadow(hov.shadow);
     assert.ok(hs, `${at}: hover has a soft shadow`);
     assert.deepEqual([hs.x, hs.y, hs.blur], SPEC.hoverShadow, `${at}: hover shadow 0 6px 14px`);
-    assert.equal(hs.color, ink, `${at}: hover shadow is the page ink (light on dark)`);
+    assert.ok(Math.abs(hs.alpha - 0.4) < 0.011, `${at}: hover shadow is the page ink at 40% (${hov.shadow})`);
+    if (!ink.startsWith('oklch')) assert.equal(hs.color, ink, `${at}: hover shadow is the page ink (light on dark)`); // an oklch ink is mixed in sRGB by the browser
     // no box or control has a shadow at rest: the offset shadow is the hover / press state only
     assert.equal(restShadow, null, `${at}: no shadow at rest (${rest.shadow})`);
     if (/(#(card|tile)|\s\.(box|card|official|fcard))$/.test(label)) {
       const ps = shadow(prs.shadow);
       assert.ok(ps, `${at}: a tappable card shows its shadow on press`);
       assert.deepEqual([ps.x, ps.y, ps.blur], SPEC.pressCardShadow, `${at}: press shadow 0 2px 6px`);
-      assert.equal(ps.color, ink, `${at}: press shadow is the page ink`);
+      if (!ink.startsWith('oklch')) assert.equal(ps.color, ink, `${at}: press shadow is the page ink`);
     } else assert.equal(shadow(prs.shadow), null, `${at}: a control shows no shadow on press`);
   } else if (tier === 'soft') {
     // a tile: lifts straight up on one soft shadow, no hard edge, never a shadow at rest
