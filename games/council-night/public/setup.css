@@ -124,7 +124,7 @@ html[data-gs] .layout .col-main{padding-bottom:calc(64px + 24px + env(safe-area-
 .gs-pre.off .gs-disp,.gs-pre.off .gs-vibe,.gs-pre.off .gs-sets{color:var(--f-muted)} .gs-pre.off{opacity:.8}
 
 /* sheets (preview, rename, saved-preset menu): the ballot look on the existing dialog */
-dialog.gs-sheet{color:var(--f-ink);border:0;border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;font-size:1rem}
+dialog.gs-sheet{background:var(--f-bg);color:var(--f-ink);border:0;border-bottom:0;border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;font-size:1rem}
 dialog.gs-sheet p{margin:0 0 var(--f-s3)} dialog.gs-sheet ul{list-style:none;padding:0;margin:0 0 var(--f-s3)}
 dialog.gs-sheet .gs-grp{font-size:1rem;font-weight:600;color:var(--f-muted);margin:var(--f-s3) 0 var(--f-s2)}
 dialog.gs-sheet .gs-small{font-size:.9375rem;color:var(--f-muted)} dialog.gs-sheet .gs-small.is-warn{color:var(--f-ink);font-weight:700}
@@ -132,7 +132,7 @@ dialog.gs-sheet .gs-role{border-color:var(--f-ink)}
 dialog.gs-sheet .gs-bar{display:flex;gap:2px;height:10px;margin:var(--f-s2) 0} dialog.gs-sheet .gs-bar i{display:block} dialog.gs-sheet .gs-bar .a{background:var(--reform-fill)} dialog.gs-sheet .gs-bar .b{background:var(--cabal-fill)}
 dialog.gs-sheet .gs-fx{display:grid;gap:var(--f-s1);font-size:.9375rem;color:var(--f-muted)}
 dialog.gs-sheet .gs-lbl{display:block;margin-bottom:var(--f-s2);color:var(--f-muted)}
-dialog.gs-sheet .gs-name{width:100%;min-height:52px;padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);font:inherit;font-size:1rem}
+dialog.gs-sheet .gs-name{background:color-mix(in srgb,var(--f-ink) 12%,transparent);width:100%;min-height:52px;padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);font:inherit;font-size:1rem}
 dialog.gs-sheet .gs-tok{--rim:var(--town);background:var(--f-surface);color:var(--rim)} dialog.gs-sheet .a-cabal .gs-tok{--rim:var(--mafia)}
 
 /* Roles in this game: header chip and the panel shown before "See my role" (same list on every phone) */

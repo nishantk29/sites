@@ -98,13 +98,13 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .name-row{display:grid;gap:var(--f-s1)}
 .field-label{font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700;padding:0}
 .name-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:center}
-.field{width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);font:500 var(--f-fs-md)/1.2 var(--f-ui-font);-webkit-appearance:none;appearance:none}
+.field{background:color-mix(in srgb,var(--f-ink) 12%,transparent);width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);font:500 var(--f-fs-md)/1.2 var(--f-ui-font);-webkit-appearance:none;appearance:none}
 .choices{border:0;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .choices legend{padding:0;margin-bottom:var(--f-s2)}
 .choice,.chip{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);padding:var(--f-s2) var(--f-s4);border:2px solid transparent;border-radius:var(--f-r-inset);font-size:var(--f-fs-md);font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .choice input,.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .choice:focus-within,.chip:focus-within{outline:3px solid var(--f-ink);outline-offset:3px}
-.mark{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:0;border-radius:var(--f-r-inset)}
+.mark{background:color-mix(in srgb,var(--f-ink) 22%,transparent);flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:0;border-radius:var(--f-r-inset)}
 .choice .mark{border-radius:var(--f-r-round)}
 .choice:has(input:checked){background:var(--paper-2)}
 .choice:has(input:checked) .mark{background:var(--f-accent)}
@@ -120,7 +120,7 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 .round-count{margin:0;font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700}
 .timer{display:grid;gap:var(--f-s3)}
 .clock{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.track{height:var(--f-s5);border:0;border-radius:var(--f-r-inset);overflow:hidden}
+.track{background:color-mix(in srgb,var(--f-ink) 12%,transparent);height:var(--f-s5);border:0;border-radius:var(--f-r-inset);overflow:hidden}
 .fill{height:100%;background:var(--f-ink);transform-origin:left center}
 
 /* the prompt card is the one hero surface on a play screen, and the one animated thing: it slides in once per round */

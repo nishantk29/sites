@@ -8,7 +8,7 @@
 button.tiles.hold{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:var(--f-s3);justify-content:center;position:relative;cursor:pointer;border-radius:var(--f-r-inset);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 button.tiles.hold:focus-visible{outline:3px solid var(--f-ink);outline-offset:4px}
 .hold-chip{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;padding:10px 18px;border-radius:var(--f-r-inset);color:var(--f-ink);border:2px solid transparent;
-  font:700 var(--f-fs-sm)/1 var(--f-ui-font);white-space:nowrap;pointer-events:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
+  font:700 var(--f-fs-sm)/1 var(--f-ui-font);white-space:nowrap;pointer-events:none;background:var(--f-bg)}
 .center{text-align:center}
 
 /* ---------------------------------------------------------------- lobby QR */

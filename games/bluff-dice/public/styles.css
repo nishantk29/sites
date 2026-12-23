@@ -98,7 +98,7 @@ button,input,select,textarea,summary{font-family:inherit}
 
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */
 .dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
-.die{width:52px;height:52px;border-radius:var(--f-r-inset);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:0;box-shadow:none}
+.die{background:color-mix(in srgb,var(--f-ink) 12%,transparent);width:52px;height:52px;border-radius:var(--f-r-inset);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:0;box-shadow:none}
 .pips{display:grid;grid-template-columns:repeat(3,1fr);padding:var(--f-s1);height:100%}
 .pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
 .pips i.on{background:var(--f-ink)}
