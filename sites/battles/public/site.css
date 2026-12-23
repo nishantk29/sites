@@ -59,7 +59,7 @@
 .prose h2, .home h2 { margin: var(--s2) 0; }
 .chapter__count { margin: 0; }
 .prose h2 { margin-top: var(--s6); }
-.prose a { color: var(--link); }
+.prose a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
 .key { list-style: none; padding: 0; }
 .k { display: inline-block; width: 14px; height: 14px; margin-right: var(--s2); border: 1px solid var(--ink); }
 .k--red { background: #9e2b1e; } .k--purple { background: #6d2c55; } .k--teal { background: #1d6a68; }

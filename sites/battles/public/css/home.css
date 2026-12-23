@@ -74,8 +74,8 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .works .line li { grid-template-columns: minmax(0, 1fr); }
 .atlas__filters { display: grid; gap: var(--s2); margin: var(--s3) 0 var(--s5); }
 /* The filters are words; the one chosen is filled. */
-.chips { display: flex; flex-wrap: wrap; column-gap: var(--s4); }
-.chips .nk-btn { height: 52px; padding: 0; box-shadow: none; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-weight: 400; }
+.chips { display: flex; flex-wrap: wrap; column-gap: var(--s2); }
+.chips .nk-btn { height: 52px; min-width: 44px; padding: 0 var(--s2); box-shadow: none; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-weight: 400; }
 .chips [aria-pressed="true"] { padding: 0 var(--s4); background: var(--pop); color: var(--pop-ink); font-weight: 700; }
 .atlas__panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6); }
 .atlas__map svg { display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; }

@@ -62,7 +62,7 @@ page({
 <p>The floor spells the river AVFIDVS because Roman stonecutters wrote U as V.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
-  <thead><tr><th scope="col"></th><th scope="col">Rome</th><th scope="col">Hannibal</th></tr></thead>
+  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Rome</th><th scope="col">Hannibal</th></tr></thead>
   <tbody>
     <tr><th scope="row">Infantry</th><td>about 80,000</td><td>about 40,000</td></tr>
     <tr><th scope="row">Cavalry</th><td>about 6,000</td><td>about 10,000</td></tr>
