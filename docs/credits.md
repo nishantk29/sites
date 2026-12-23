@@ -166,7 +166,7 @@ Reused code, fonts and data:
 
 An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit.
 
-## Four groups
+## Gather
 
 `games/four-groups`
 

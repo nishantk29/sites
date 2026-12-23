@@ -1,7 +1,7 @@
 {
-  "name": "Four groups",
-  "short_name": "Four groups",
-  "description": "Sort sixteen words into four hidden groups.",
+  "name": "Gather",
+  "short_name": "Gather",
+  "description": "Eighteen words hide four sets of unknown size. Link them.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0B0D",
