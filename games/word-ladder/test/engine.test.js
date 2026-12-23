@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { WORDS } from '../public/js/words.js';
-import { generate, dailySeed, bfs, par, neighborsOf, oneLetterApart, checkStep, isSolved, shareText, nextStreak, rng, PAR_MIN, PAR_MAX, isWord } from '../public/js/engine.js';
+import { generate, dailySeed, bfs, par, neighborsOf, oneLetterApart, checkStep, isSolved, hintStep, changedAt, shareText, nextStreak, rng, PAR_MIN, PAR_MAX, isWord } from '../public/js/engine.js';
 
 const DAYS = ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'];
 
@@ -96,4 +96,20 @@ test('the word list has four-letter words only and no duplicates', () => {
   assert.equal(new Set(WORDS).size, WORDS.length);
   for (const w of WORDS) assert.match(w, /^[a-z]{4}$/);
   assert.ok(WORDS.length > 1000);
+});
+
+test('hint leads to the end in par steps, never repeats a word, and says when the way is used up', () => {
+  for (const d of DAYS) {
+    const p = generate(dailySeed(d));
+    const path = [p.start];
+    while (!isSolved(p, path)) {
+      const next = hintStep(path, p.end);
+      assert.deepEqual(checkStep(path, next), { ok: true });
+      path.push(next);
+    }
+    assert.equal(path.length - 1, p.par);
+  }
+  assert.equal(hintStep(['cold', ...neighborsOf('cold')].reverse(), 'warm'), null);
+  assert.equal(changedAt('cold', 'cord'), 2);
+  assert.match(shareText({ puzzleNo: 1, steps: 4, parSteps: 4, hints: 2 }), /2 hints/);
 });
