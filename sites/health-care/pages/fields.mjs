@@ -32,11 +32,12 @@ ${band('plain', 'school', 'What students study first', `${defs([
 
 ${band('amber', 'sub', 'Subspecialties (fellowships)', `${table(['After', 'Examples, with usual added years'], [
   ['Internal medicine', 'Cardiology (3), gastroenterology (3), pulmonary and critical care (3), hematology and oncology (3), nephrology (2), infectious disease (2), endocrinology (2), rheumatology (2), geriatrics (1)'],
-  ['Pediatrics', 'Neonatology, pediatric cardiology, pediatric emergency medicine, pediatric oncology (usually 3)'],
-  ['General surgery', 'Vascular, pediatric, cardiothoracic, surgical oncology, transplant, colon and rectal, critical care (1 to 3)'],
-  ['Psychiatry', 'Child and adolescent, addiction, forensic, geriatric (1 to 2)'],
-  ['Radiology and anesthesiology', 'Interventional radiology, neuroradiology, pain medicine, cardiac anesthesia, critical care (1 to 2)'],
-], 'Common fellowships')}`)}
+  ['Pediatrics', 'Cardiology, critical care, hematology and oncology, gastroenterology (3 each), neonatology, emergency medicine (2 to 3)'],
+  ['General surgery', 'Vascular, pediatric (2), cardiothoracic, surgical oncology, transplant, colon and rectal, critical care'],
+  ['Psychiatry', 'Child and adolescent (2), addiction (1), forensic, geriatric'],
+  ['Radiology and anesthesiology', 'Interventional radiology, neuroradiology, pain medicine (1), cardiac anesthesia, critical care'],
+], 'Common fellowships')}
+${src(['ABIM certification policies', 'https://www.abim.org/media/gfln3swg/policies-and-procedures.pdf'], ['ABMS subspecialty requirements', 'https://www.abms.org/wp-content/uploads/2025/06/Requirements-for-Initial-Certification-Subspecialty_V2_20250613.pdf'])}`)}
 
 ${band('mint', 'dental', 'The 12 dental specialties', `${defs([
   ['Dental anesthesiology', 'Sedation and anesthesia for dental care'], ['Dental public health', 'Preventing disease across communities'], ['Endodontics', 'Pulp and roots, including root canals'], ['Oral and maxillofacial pathology', 'Diagnosing disease of the mouth and jaws'], ['Oral and maxillofacial radiology', 'Imaging of the head and jaws'], ['Oral and maxillofacial surgery', 'Extractions, implants, jaw surgery, trauma (4 years or more)'], ['Oral medicine', 'Mouth conditions in medically complex patients'], ['Orofacial pain', 'Pain of the jaw, face and head'], ['Orthodontics', 'Straightening teeth and jaws'], ['Pediatric dentistry', 'Children, including those with special needs'], ['Periodontics', 'Gums, bone and implants'], ['Prosthodontics', 'Replacing and restoring teeth'],
@@ -47,22 +48,23 @@ ${band('plain', 'nursing', 'Nursing specialties', `<p>Registered nurses move int
 <p>Nurse practitioners train for a patient group: family, adult and older adult (primary or acute care), pediatric, neonatal, women's health, or psychiatric and mental health.</p>`)}
 
 ${band('coral', 'others', 'The other health professions', `${table(['Profession', 'Usual training'], [
-  ['Physician assistant (PA)', 'Bachelor\'s, then a graduate program of about 2 to 3 years, and the PANCE exam'],
-  ['Pharmacist', 'Doctor of Pharmacy (PharmD), sometimes residency'],
+  ['Physician assistant (PA)', 'Bachelor\'s, then a graduate program of about 27 months, and the PANCE exam'],
+  ['Pharmacist', 'Doctor of Pharmacy (PharmD)'],
   ['Physical therapist', 'Doctor of Physical Therapy'],
-  ['Occupational therapist', 'Master\'s or doctorate'],
-  ['Optometrist', 'Doctor of Optometry. Not the same as an ophthalmologist, who is a physician'],
-  ['Podiatrist', 'Doctor of Podiatric Medicine, then residency'],
+  ['Occupational therapist', 'Master\'s'],
+  ['Optometrist', 'Doctor of Optometry. An ophthalmologist is a physician and does more kinds of eye surgery'],
+  ['Podiatrist', 'Doctor of Podiatric Medicine (4 years), then a residency'],
   ['Chiropractor', 'Doctor of Chiropractic'],
-  ['Psychologist', 'Doctorate (PhD or PsyD) and supervised practice'],
-  ['Clinical social worker', 'Master of Social Work and supervised practice'],
-  ['Speech-language pathologist; audiologist', 'Master\'s; Doctor of Audiology'],
+  ['Psychologist', 'Doctorate (PhD or PsyD), internship and supervised experience'],
+  ['Audiologist; speech-language pathologist', 'Doctorate (audiology); master\'s (speech)'],
   ['Genetic counselor', 'Master\'s'],
-  ['Dietitian', 'Graduate degree and supervised practice'],
-  ['Respiratory therapist', 'Associate degree or higher'],
-  ['Laboratory, imaging and sonography staff', 'Certificate to bachelor\'s, with certification'],
-  ['EMT and paramedic', 'Weeks for EMT; a year or more for paramedic'],
-  ['Public health; health administration', 'Often a master\'s (MPH; MHA)'],
-], 'Professions beside doctors, dentists and nurses')}`)}
+  ['Dietitian', 'Graduate degree (for new candidates since 2024) and supervised practice'],
+  ['Respiratory therapist', 'Associate degree'],
+  ['Laboratory technologist', 'Bachelor\'s'],
+  ['Imaging technologist; sonographer', 'Associate degree'],
+  ['EMT and paramedic', 'Certificate program'],
+], 'Professions beside doctors, dentists and nurses')}
+<p>Social workers, public health staff and health administrators also work throughout the system.</p>
+${src(['BLS healthcare occupations', 'https://www.bls.gov/ooh/healthcare/'], ['BLS on psychologists', 'https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm'], ['AAPA on becoming a PA', 'https://aapa.org/Become-a-PA'], ['CDR on dietitians', 'https://cdrnet.org/graduatedegree'])}`)}
 </main>`,
 };

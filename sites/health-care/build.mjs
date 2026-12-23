@@ -5,12 +5,15 @@ import home from './pages/home.mjs';
 import training from './pages/training.mjs';
 import fields from './pages/fields.mjs';
 import words from './pages/words.mjs';
+import visit from './pages/visit.mjs';
+import paying from './pages/paying.mjs';
+import drugs from './pages/drugs.mjs';
 import help from './pages/help.mjs';
 
 const theme = readFileSync(new URL('../battles/public/help/index.html', import.meta.url), 'utf8')
   .match(/<!-- nk-theme \{\} -->[\s\S]*?<!-- \/nk-theme -->/)[0];
 
-const SECTIONS = [['/', 'System'], ['/training/', 'Training'], ['/fields/', 'Fields'], ['/words/', 'Words']];
+const SECTIONS = [['/', 'System'], ['/visit/', 'Patient'], ['/paying/', 'Bills'], ['/drugs/', 'Drugs'], ['/training/', 'Training'], ['/fields/', 'Fields'], ['/words/', 'Words']];
 
 const nav = (current) => `<nav class="hc-sections" aria-label="Pages"><ul>${SECTIONS
   .map(([href, name]) => `<li><a href="${href}"${href === current ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>`;
@@ -50,5 +53,5 @@ ${script ? `<script type="module" src="${script}"></script>\n` : ''}<!-- nk-foot
 `);
 }
 
-for (const p of [home, training, fields, words, help]) page(p);
+for (const p of [home, visit, paying, drugs, training, fields, words, help]) page(p);
 page({ file: '404.html', title: 'Page not found - Health Care', description: 'This page is not here.', main: '<main id="main" class="nk-textpage"><h1>Page not found</h1><p>There is nothing at this address. <a href="/">See how the system works</a>.</p></main>' });

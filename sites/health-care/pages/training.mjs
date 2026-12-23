@@ -4,7 +4,8 @@ import { src, band, defs, steps, table } from './kit.mjs';
 const PATHS = [
   ['Doctor', [['college', 4], ['school', 4], ['train', 3], ['more', 4]], '11 to 15 years'],
   ['Dentist', [['college', 4], ['school', 4], ['more', 6]], '8 years, more to specialize'],
-  ['Nurse practitioner or anesthetist', [['school', 4], ['work', 1], ['train', 3]], 'about 7 to 8 years'],
+  ['Nurse anesthetist', [['school', 4], ['work', 1], ['train', 3]], 'about 8 years'],
+  ['Nurse practitioner', [['school', 4], ['train', 2]], 'about 6 years or more'],
   ['Registered nurse', [['school', 2], ['more', 2]], '2 to 4 years'],
   ['Practical nurse', [['school', 1]], 'about 1 year'],
 ];
@@ -27,36 +28,36 @@ ${band('plain', 'doctor', 'Doctor (MD or DO)', `${steps([
   ['Medical school, 4 years', 'MD schools and DO (osteopathic) schools both make fully licensed physicians. DO training adds hands-on manipulation. Roughly the first half is classroom science, the second half clinical rotations.'],
   ['Exams during school', 'MD students take USMLE Step 1 (pass or fail) and Step 2 CK. DO students take COMLEX-USA Levels 1 and 2, and some take both sets.'],
   ['The Match', 'In the fourth year, students apply to residencies and both sides rank each other. An algorithm pairs them, and the result is binding.'],
-  ['Residency, 3 to 7 years', 'Paid, supervised practice in one specialty. The first year is the intern year. Step 3 (or Level 3) is taken here, and a full state license follows.'],
+  ['Residency, 3 years or more', 'Paid, supervised practice in one specialty. The first year is the intern year. Step 3 (or Level 3) is taken here, and a full state license follows. Total residency length runs from 3 to 9 years.'],
   ['Board certification and fellowship', 'Boards certify specialists after residency. A fellowship adds 1 to 3 years for a subspecialty.'],
 ])}
 <h3>The 2026 Match</h3>
 ${table(['Applicants', 'Matched to a first-year position'], [['US MD seniors', '93.5%'], ['US DO seniors', '93.2%'], ['US citizens from schools abroad', '70.0%'], ['Other international graduates', '56.4%']], 'Match rates, 2026')}
-<p><b>Trained abroad?</b> International graduates need certification by ECFMG (now part of Intealth), USMLE passes, usually a US residency even if they have practiced for years, and a visa if they are not citizens or residents. Some states have opened limited routes that skip a repeat residency.</p>
-${src(['NRMP 2026 Match', 'https://www.nrmp.org/about/news/2026/05/new-reports-2026-main-residency-match-outcome-and-demographic-reports'], ['BLS on physicians', 'https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm'], ['USMLE', 'https://www.usmle.org/2026-bulletin-information-addendum'])}`)}
+<p><b>Trained abroad?</b> International graduates need certification by ECFMG (now part of Intealth), USMLE passes, usually a US residency even if they have practiced for years, and a visa if they are not citizens or residents. As of October 2025, 18 states had passed laws letting some qualifying doctors get a full license without US or Canadian residency.</p>
+${src(['NRMP 2026 Match', 'https://www.nrmp.org/about/news/2026/05/new-reports-2026-main-residency-match-outcome-and-demographic-reports'], ['BLS on physicians', 'https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm'], ['USMLE', 'https://www.usmle.org/scores-transcripts/examination-results-and-scoring'], ['AAMC on MCAT scores', 'https://students-residents.aamc.org/mcat-scores/mcat-exam-score-scale'], ['AMA on DO training', 'https://ama-assn.org/medical-students/preparing-medical-school/what-osteopathic-medicine'], ['NBOME on COMLEX', 'https://www.nbome.org/assessments/comlex-usa/'], ['ECFMG certification', 'https://www.ecfmg.org/certification/'], ['FSMB state chart', 'https://inte.fsmb.org/siteassets/advocacy/policies/states-with-enacted-and-proposed-additional-img-licensure-pathways-key-issue-chart.pdf'])}`)}
 
 ${band('mint', 'dentist', 'Dentist (DDS or DMD)', `${steps([
   ['College, usually 4 years', 'Science prerequisites and the Dental Admission Test (DAT).'],
   ['Dental school, 4 years', 'There are 79 accredited US schools. DDS and DMD are the same training under two names. Students treat patients in school clinics in the later years.'],
   ['National board and clinical exam', 'Every state requires the Integrated National Board Dental Examination (INBDE). Most also require a clinical skills exam from a testing agency.'],
-  ['State license', 'Many go straight into practice. Some do a 1-year general practice or advanced general dentistry residency; a few states require extra training for licensure.'],
+  ['State license', 'Many go straight into practice. Some do a 1-year general practice or advanced general dentistry residency first.'],
   ['Specialty, optional', '2 to 6 more years in one of 12 recognized specialties. See <a href="/fields/#dental">dental specialties</a>.'],
 ])}
-<p><b>Around the chair:</b> dental hygienists train 2 to 4 years and are licensed; dental assistants and laboratory technicians have shorter routes that vary by state.</p>
-${src(['ADA on licensure', 'https://www.ada.org/resources/careers/licensure'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'])}`)}
+<p><b>Around the chair:</b> dental hygienists typically train about 3 years and are licensed in every state; dental assistants and laboratory technicians have shorter routes that vary by state.</p>
+${src(['ADA on licensure', 'https://www.ada.org/resources/careers/licensure'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'], ['ADA on the DAT', 'https://www.ada.org/en/education-careers/dental-admission-test'], ['BLS on dental hygienists', 'https://www.bls.gov/ooh/healthcare/dental-hygienists.htm'])}`)}
 
 ${band('plain', 'nurse', 'Nurse', `<p class="hc-intro">"Nurse" covers several licenses that build on each other.</p>
 ${table(['Role', 'Training', 'Exam', 'What they do'], [
-  ['Nursing assistant (CNA)', 'A few weeks', 'State test', 'Bathing, moving, feeding, vital signs. Not a licensed nurse'],
+  ['Nursing assistant (CNA)', 'State-approved program', 'State test', 'Bathing, moving, feeding, vital signs. Not a licensed nurse'],
   ['Licensed practical nurse (LPN or LVN)', 'About 1 year', 'NCLEX-PN', 'Basic nursing care under an RN or physician'],
-  ['Registered nurse (RN)', 'Associate degree (about 2 to 3 years), bachelor\'s (BSN, 4) or hospital diploma', 'NCLEX-RN', 'Assesses patients, plans and gives care, gives medicines'],
+  ['Registered nurse (RN)', 'Associate degree, bachelor\'s (BSN, 4 years) or hospital diploma (2 to 3)', 'NCLEX-RN', 'Assesses patients, plans and gives care, gives medicines'],
   ['Nurse practitioner', 'RN, then a master\'s or doctorate', 'National certification', 'Diagnoses, treats and prescribes, in primary or specialty care'],
   ['Nurse anesthetist (CRNA)', 'RN, critical care experience, then a graduate degree', 'National certification', 'Gives anesthesia'],
   ['Nurse midwife (CNM)', 'RN, then a graduate degree', 'National certification', 'Pregnancy, birth and women\'s health'],
   ['Clinical nurse specialist', 'RN, then a graduate degree', 'National certification', 'Expert practice and improving care on a unit or for a group of patients'],
 ], 'Kinds of nurse')}
-<p>In 2025, 86.7% of US-trained first-time candidates passed the NCLEX-RN. Accelerated bachelor's programs take 12 to 18 months for people who already hold a degree, and RN-to-BSN programs let working nurses finish one. Under the <b>Nurse Licensure Compact</b>, enacted in 43 states and territories, one license can work across member states. How much nurse practitioners may do without a physician's agreement differs by state.</p>
-${src(['NCSBN 2025 exam statistics', 'https://www.ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf'], ['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['BLS on practical nurses', 'https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm'], ['BLS on advanced practice nurses', 'https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm'])}`)}
+<p>In 2025, 86.7% of US-trained first-time candidates passed the NCLEX-RN. Accelerated bachelor's programs take 12 to 18 months (including prerequisites) for people who already hold a degree, and RN-to-BSN programs let working nurses finish one. Under the <b>Nurse Licensure Compact</b>, with 43 member jurisdictions in the 2025 annual report, one license can work across member states. How much nurse practitioners may do without a physician's agreement differs by state.</p>
+${src(['NCSBN 2025 exam statistics', 'https://www.ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf'], ['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['BLS on practical nurses', 'https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm'], ['BLS on advanced practice nurses', 'https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm'], ['BLS on nursing assistants', 'https://www.bls.gov/ooh/healthcare/nursing-assistants.htm'], ['AACN on accelerated programs', 'https://www.aacnnursing.org/Portals/0/PDFs/Fact-Sheets/Accelerated-Programs-Fact-Sheet.pdf'], ['NCSBN compact report', 'https://www.ncsbn.org/public-files/fy25-nlc-annualreport.pdf'], ['AANP on practice laws', 'https://www.aanp.org/advocacy/state/state-practice-environment'])}`)}
 
 ${band('sky', 'cost', 'What it costs and what it pays', `${table(['Job', 'Median yearly pay', 'Jobs'], [
   ['Physicians and surgeons', '$275,930', '862,800'],
@@ -65,14 +66,14 @@ ${band('sky', 'cost', 'What it costs and what it pays', `${table(['Job', 'Median
   ['Nurse midwives', '$134,040', '8,200'],
   ['Nurse practitioners', '$132,300', '336,300'],
   ['Registered nurses', '$97,550', '3,465,400'],
-  ['Practical nurses', '$64,400', ''],
+  ['Practical nurses', '$64,400', '666,900'],
 ], 'US pay, May 2025, and jobs, 2025 (BLS)')}
 <p>Dental school is among the most expensive: in 2025-26 the average first-year tuition and fees were $46,845 for state residents at public schools and $90,090 for residents at private ones.</p>
 <h3>Federal loan limits since July 1, 2026</h3>
 ${defs([
-  ['Medicine, dentistry and other professional degrees', 'Up to $50,000 a year and $200,000 in total for new borrowers. Grad PLUS loans, which covered the rest of the cost, ended for them. Students already enrolled and borrowing keep the old rules for up to 3 more years.'],
+  ['Medicine, dentistry and other professional degrees', 'Up to $50,000 a year and $200,000 in total for new borrowers. Grad PLUS loans, which could cover the rest of the cost, ended for them. Students enrolled before then who had already borrowed keep the old limits for up to 3 years.'],
   ['Graduate nursing', 'The law sets $20,500 a year and $100,000 in total for graduate programs that are not "professional". Whether advanced nursing degrees count as professional is in court: a judge set aside the Education Department\'s definition in June 2026, and more rulings are pending. Ask the school what applies now.'],
 ])}
-${src(['BLS occupational outlook', 'https://www.bls.gov/ooh/healthcare/'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'], ['UIC on the new loan limits', 'https://medicine.uic.edu/news-stories/federal-student-aid-changes-from-the-one-big-beautiful-bill-act-affecting-professional-students/'], ['Thompson Coburn litigation summary, Nov 2026', 'https://www.thompsoncoburn.com/insights/higher-education-litigation-summary-november-2026/'])}`)}
+${src(['BLS occupational outlook', 'https://www.bls.gov/ooh/healthcare/'], ['ADA dental education', 'https://www.ada.org/resources/research/health-policy-institute/dental-education'], ['Education Department loan rule', 'https://www.ed.gov/media/document/rise-final-rule-fact-sheet-113947.pdf'], ['Thompson Coburn litigation summary, Nov 2026', 'https://www.thompsoncoburn.com/insights/higher-education-litigation-summary-november-2026/'])}`)}
 </main>`,
 };
