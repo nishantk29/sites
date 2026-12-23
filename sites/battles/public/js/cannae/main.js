@@ -2,6 +2,7 @@
 import { mountPlayer } from '../engine/player.js';
 import * as battle from './battle.js';
 import * as art from './mosaic.js';
+import { mountLessons, quietNames } from '../engine/lessons.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
@@ -14,4 +15,8 @@ const shots = [
 ];
 const whole = { x: 0, z: 0, dist: 235, yaw: 0, pitch: 1.05 };
 
-window.battle = mountPlayer({ battle, art, shots, whole });
+quietNames();
+const player = mountPlayer({ battle, art, shots, whole });
+window.battle = player;
+
+mountLessons({ player, battle, sides: ['hannibal', 'rome'], again: 48 });

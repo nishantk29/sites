@@ -31,7 +31,7 @@ export function measure() {
   const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
   const logo = q('.f-header-logo, .nk-top__icon'); const title = q('.f-header .f-header-title, .nk-top__name');
   const ls = logo && getComputedStyle(logo); const ts = title && getComputedStyle(title);
-  const icons = [...document.querySelectorAll('.f-header-help, .nk-top__icon-link')].filter(vis);
+  const icons = [...document.querySelectorAll('.f-header-help, .nk-top__icon-link, .f-nav-btn, .nk-nav-btn')].filter(vis);
   // content: the leftmost and rightmost edge of what sits in <main> (not the full-bleed bands, not decoration taken out of the flow)
   const vw = document.documentElement.clientWidth; const main = q('main'); let minL = Infinity; let maxR = -Infinity;
   if (main) for (const e of main.querySelectorAll('*')) {
@@ -54,7 +54,7 @@ export function measure() {
     ring: ls && `${ls.outlineWidth} ${ls.outlineStyle}`, radius: ls && ls.borderRadius,
     gap: logo && title ? title.getBoundingClientRect().left - logo.getBoundingClientRect().right : null,
     titleFace: ts && `${ts.fontFamily.split(',')[0]} ${ts.fontSize} ${ts.fontWeight}`,
-    helpHref: icons.length ? icons[icons.length - 1].getAttribute('href') : null, credHref: cred && cred.getAttribute('href'),
+    helpHref: [...document.querySelectorAll('.f-header-help, .nk-top__icon-link')].at(-1)?.getAttribute('href') ?? null, // in the menu when there is one, so not filtered by sight credHref: cred && cred.getAttribute('href'),
   };
 }
 

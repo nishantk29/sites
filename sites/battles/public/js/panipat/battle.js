@@ -86,3 +86,16 @@ export const SHOTS = {
   aliQuli: [59, 63.5, 68, 72.5],
   mustafa: [60.5, 65, 69.5, 74],
 };
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Surround them";
+export const LESSONS = [
+  { babur: "Make the enemy come to a wall.", ibrahim: "Charge the small army in front of him.", why: "Babur had fewer men. Carts tied together held his middle, with gaps for his own horsemen." },
+  { babur: "Wait, and watch which way they lean.", ibrahim: "Hit Babur’s right, fast, with the elephants.", why: "Babur saw where the blow was coming and sent his reserve to that side." },
+  { babur: "Let them bunch up at the carts.", ibrahim: "Decide whether to stand or go on.", why: "The front stopped and the back kept coming, so the army crowded itself together." },
+  { babur: "Ride round both ends and shoot into the rear.", ibrahim: "Hold the line.", why: "A crowded army cannot turn quickly. Now there were arrows from behind." },
+  { babur: "Shoot from the front and from every side.", ibrahim: "Get away.", why: "The wings were pushed in on the middle until, Babur says, his men could neither go forward nor get away." },
+  { babur: "Finish it.", ibrahim: "Stand and fight.", why: "By midday the Sultan’s army was broken, and Ibrahim died among his men." },
+  { babur: "Take Delhi.", ibrahim: "Nothing left to do.", why: "Three days later Babur was in Delhi." },
+];
+export const IDEA = "Hold the front with a wall, and send fast horsemen round both ends.";

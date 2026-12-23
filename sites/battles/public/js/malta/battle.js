@@ -190,3 +190,19 @@ export const nightAt = (t) => {
   for (const [a, b, c, d] of NIGHTS) if (t > a && t < d) return t < b ? (t - a) / (b - a) : t < c ? 1 : 1 - (t - c) / (d - c);
   return 0;
 };
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Hold out";
+export const LESSONS = [
+  { knights: "Draw everyone inside the walls.", ottomans: "Land, and take the harbour.", why: "De Valette had perhaps 500 knights and 6,000 to 8,000 soldiers and Maltese militia. He drew them and the farm families inside the forts." },
+  { knights: "Hold St Elmo as long as it takes.", ottomans: "Take St Elmo, to win a safe harbour for the fleet.", why: "The fleet needed the harbour and St Elmo guarded it. The Ottomans expected the small fort to fall in days." },
+  { knights: "Keep the fort supplied by night.", ottomans: "Hit it from three sides.", why: "Dragut put guns on both headlands. Each night boats from Birgu still brought fresh men across and carried the wounded back." },
+  { knights: "Buy time.", ottomans: "Storm the fort.", why: "St Elmo fell on 23 June. Nearly all of about 1,500 defenders died, and several thousand Ottoman soldiers. The fort meant to fall in days had held for about four weeks." },
+  { knights: "Hold Birgu and Senglea, and wait for help.", ottomans: "Surround both towns, by land and water.", why: "About 700 men from Sicily slipped in at night. To avoid the guns of St Angelo, the besiegers hauled about 100 boats overland." },
+  { knights: "Stop them at the water’s edge.", ottomans: "Strike Senglea from land and water.", why: "Stakes held the boats off one shore. A hidden battery at the waterline sank nine of ten more. By the defenders’ accounts about 800 men drowned." },
+  { knights: "Hold the breaches.", ottomans: "Attack both towns at once.", why: "The walls were breached, and then the attackers fell back. Riders from Mdina had burned their camp, and they thought a relief army had come." },
+  { knights: "Hold the breach at Castile.", ottomans: "Bring up a siege tower.", why: "De Valette, about 70, went to the breach himself. The tower was shot to pieces. Both sides were worn out by heat, hunger and disease." },
+  { knights: "Last until help lands.", ottomans: "Fall back to the ships.", why: "On 7 September about 8,000 soldiers from Sicily landed in the north. The garrison had lasted long enough." },
+  { knights: "Rebuild.", ottomans: "Fight the relief army, then go home.", why: "Mustafa turned to fight and was driven back to the shore. A third of the knights, thousands of Maltese and at least 10,000 of the besiegers were dead." },
+];
+export const IDEA = "Hold your strongest points as long as you can, until help arrives.";

@@ -8,11 +8,11 @@ page({
   title: 'Gettysburg, 1863 - Battles',
   description: 'Three days at Gettysburg on the real shape of the ground, as a moving hand-coloured print you can play, pause and turn.',
   script: '/js/gettysburg/main.js',
-  css: '/css/gettysburg.css',
+  css: ['/css/theatre.css', '/css/gettysburg.css'],
   preload: '/fonts/besley-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania. The United States against the Confederacy, in a war over slavery.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -20,9 +20,18 @@ page({
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">A war over slavery</h2>
   <p class="chapter__count" id="phase">1 of 10</p>
-  <p id="text">Eleven slaveholding states have left the Union to protect slavery. In June 1863 Lee takes his army north into Pennsylvania.</p>
+  <h2 id="title">A war over slavery</h2>
+  <dl class="lesson">
+    <div><dt>The Union wants</dt><dd id="union">Meet Lee’s army before it goes deeper into the North.</dd></div><div><dt>The Confederacy wants</dt><dd id="confederacy">Take the war north, and win on Northern ground.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">Lee had marched into Pennsylvania. Neither side had picked this town for a battle.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: take the high ground, and make the enemy cross open fields to reach you.</p>
+    <p class="lesson__where">The same idea as <a href="/agincourt/">Agincourt</a>, 1415: make the bigger army cross bad ground.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch Pickett’s Charge again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Eleven slaveholding states have left the Union to protect slavery. In June 1863 Lee takes his army north into Pennsylvania.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -64,6 +73,9 @@ page({
 <p>Many of the wounded died later, so the true number of dead is higher. The picture uses the division tables from <a href="${STONE}/strength-casualties-usa">Stone Sentinels</a>. It leaves out most of the cavalry, including a fight about three miles east of town on 3 July.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: use the ground</h2>
+<p>By the second day the Union army held a line of hills and ridges shaped like a fishhook. Every part of it was on high ground, and its ends and middle were close enough for troops to be moved along it. Lee’s army had to attack uphill, through woods and over open fields.</p>
+<p>On the third day about 12,500 Confederate soldiers crossed nearly a mile of open ground under cannon fire and then rifle fire, and a few hundred reached the Union line. The hills did the work that numbers could not.</p>
 <h2>What the war was about</h2>
 <p>Slavery was at the root of this war. When Mississippi left the United States in 1861, its leaders wrote down why: “Our position is <a href="https://www.nps.gov/articles/ms-secession.htm">thoroughly identified with the institution of slavery</a>.” On 1 January 1863 Lincoln’s Emancipation Proclamation declared people enslaved in the rebelling states free. A Union victory now meant the end of slavery there.</p>
 <p>Slavery came north with Lee’s army. Between <a href="https://www.battlefields.org/learn/civil-war/battles/gettysburg">6,000 and 10,000 enslaved people</a> were made to cook, nurse, drive and dig for it. In Pennsylvania its soldiers seized Black people, some who had escaped slavery and some who had always been free, and sent them south. One historian’s careful estimate is <a href="https://emergingcivilwar.com/2020/05/06/the-confederate-slave-hunt-and-the-gettysburg-campaign">at least several hundred</a>. We don’t know what happened to most of them.</p>

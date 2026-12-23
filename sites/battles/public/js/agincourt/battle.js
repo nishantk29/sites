@@ -77,3 +77,16 @@ export const UNITS = [
   { id: 'prisoners', side: 'france', kind: 'prisoner', figures: 24, counts: [24, 24, 24], from: 80, label: 'Prisoners', tag: [0, 5], keys: [
     { t: 0, x: -400, z: 14, w: 24, d: 5, a: 180 }, { t: 79.9 }, { t: 80, x: 0 }, { t: 90, z: 34, w: 28, d: 6 }, { t: 94 }, { t: 101, alive: 0.3 }, { t: 120 } ] },
 ];
+
+// The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
+export const STRATEGY = "Use the ground";
+export const LESSONS = [
+  { henry: "Fight where the French cannot use their numbers.", france: "Wait for the English to come on.", why: "A narrow field between woods suited the smaller army, and it had rained all night." },
+  { henry: "Walk up to bowshot and make them fight.", france: "Stay put.", why: "The archers hammered in sharp stakes, then shot into the French from where they stood." },
+  { henry: "Keep the horsemen off the archers.", france: "Ride the archers down.", why: "Arrows and stakes broke the charge, and fewer horsemen came than were ordered." },
+  { henry: "Let them tire themselves.", france: "Cross the field on foot, in armour.", why: "Heavy armour and churned mud wore the French out before they reached the English." },
+  { henry: "Hit them while they cannot lift their arms.", france: "Push on.", why: "The narrow field squeezed the French together, and the men in front had no room to fight." },
+  { henry: "Hold the field.", france: "Try again with what is left.", why: "The fight was not quite over, and the English were not yet safe." },
+  { henry: "Go on to Calais.", france: "Count the dead.", why: "Thousands of French lay dead, among them three dukes and the Constable of France." },
+];
+export const IDEA = "Pick ground where the enemy’s numbers count for nothing, and let him wear himself out reaching you.";

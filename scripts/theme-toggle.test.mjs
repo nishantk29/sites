@@ -324,6 +324,8 @@ for (const [engine, browser] of launched) {
         const page = await ctx.newPage();
         const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
         await page.goto(app.base + pagePath, { waitUntil: 'load' });
+        // A button kept in the shared menu is reached the way a person reaches it: open the menu first.
+        if (await page.locator('[popover] [data-theme-toggle]').count()) await page.locator('[popovertarget]').first().click();
         const s0 = await page.evaluate(INSPECT);
         if (SETTINGS[app.id]) { await settingsFlow(ctx, page, app, where, s0); await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close(); continue; }
         assert.ok(s0.has, `${where}: the button exists`);

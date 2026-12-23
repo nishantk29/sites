@@ -6,11 +6,11 @@ page({
   title: 'Midway, 1942 - Battles',
   description: 'Watch the carrier battle of 4 June 1942 hour by hour, as a Japanese woodblock print you can play, pause and turn.',
   script: '/js/midway/main.js',
-  css: '/css/midway.css',
+  css: ['/css/theatre.css', '/css/midway.css'],
   preload: '/fonts/zen-antique-subset-400-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Midway</h1><p>4 June 1942, Pacific Ocean. The carriers of Japan against those of the United States.</p></div>
+<div class="theatre scrim">
+<div class="title"><h1>Midway</h1><p>4 June 1942, Pacific Ocean. The strategy: set a trap.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print of the open sea. Two fleets and their aircraft move across it from before sunrise to night. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -18,9 +18,18 @@ page({
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">Launch before sunrise</h2>
   <p class="chapter__count" id="phase">1 of 10</p>
-  <p id="text">Nagumo’s four carriers launch 108 aircraft to bomb the American base on Midway.</p>
+  <h2 id="title">Launch before sunrise</h2>
+  <dl class="lesson">
+    <div><dt>America wants</dt><dd id="america">Wait east of Midway, out of sight.</dd></div><div><dt>Japan wants</dt><dd id="japan">Bomb the island, then meet whatever fleet comes.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">American codebreakers had read much of the Japanese plan. Three carriers were already waiting.</p>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: learn the enemy’s plan, and wait for him where he will not look.</p>
+    <p class="lesson__where">The same idea as <a href="/austerlitz/">Austerlitz</a>, 1805: Napoleon looked weak, and the Allies walked into it.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the trap close again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Nagumo’s four carriers launch 108 aircraft to bomb the American base on Midway.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -64,6 +73,9 @@ page({
 <p>The dead aboard the Japanese carriers were 811 in Kaga, 711 in Sōryū, 392 in Hiryū and 267 in Akagi. Another 700 or so died when the cruiser Mikuma was sunk on 6 June. Three American airmen were pulled from the sea by Japanese destroyers, questioned and then killed: Wesley Osmus, Frank O’Flaherty and Bruno Gaido.</p>
 </aside>
 <div class="prose__main">
+<h2>The strategy: set a trap</h2>
+<p>American codebreakers had read much of the Japanese plan. Nagumo believed no American carrier was near, so he sent his planes to bomb Midway. Three American carriers were waiting to the east, out of his sight.</p>
+<p>The trap closed while Nagumo’s planes were being rearmed in the hangars, fuelled and partly armed. When the dive bombers came out of the sky, there was nothing on the decks to launch and a great deal below to burn.</p>
 <h2>What happened next</h2>
 <p>Early on 5 June Admiral Yamamoto called off the landing on Midway and his fleet turned for home. American crews went back aboard Yorktown to save her. On 6 June a Japanese submarine, I-168, torpedoed her and sank the destroyer Hammann alongside. Yorktown went down at dawn on 7 June.</p>
 <p>Two months later the United States began its own advance, with a landing on Guadalcanal. The airfield there was named after Major Lofton Henderson, who died leading Midway’s Marine dive bombers against Hiryū.</p>

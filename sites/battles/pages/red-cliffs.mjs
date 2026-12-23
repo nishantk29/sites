@@ -8,27 +8,44 @@ const NAVAL = 'https://www.usni.org/magazines/naval-history-magazine/2023/februa
 const HAN_ART = 'https://www.britannica.com/art/Chinese-painting/Qin-221-206-bce-and-Han-206-bce-220-ce-dynasties';
 const LANDSCAPE = 'https://education.asianart.org/resources/the-development-of-landscape-painting-in-china-through-the-tang-dynasty-618-906';
 const WU = 'https://theme.npm.edu.tw/selection/Article.aspx?lang=2&sNo=04000971';
+const ARTWAR = 'https://classics.mit.edu/Tzu/artwar.html';
+const ARMADA = 'https://www.rmg.co.uk/stories/royal-history/elizabeth-i-spanish-armada';
 const SCRIPT = 'https://asia-archive.si.edu/learn/chinas-calligraphic-arts/clerical-script';
 
 page({
   file: 'red-cliffs/index.html',
   title: 'Red Cliffs, 208 - Battles',
-  description: 'Watch fire ships cross the Yangzi and burn Cao Cao’s fleet, as a moving ink painting you can play, pause and turn.',
+  description: 'Watch fire ships cross the Yangzi and burn Cao Cao’s fleet, on the river at night. Play it, pause it and turn it.',
   script: '/js/red-cliffs/main.js',
-  css: '/css/red-cliffs.css',
+  css: ['/css/theatre.css', '/css/red-cliffs.css'],
   preload: '/fonts/zcool-xiaowei-latin.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. Cao Cao, master of the north, against Sun Quan and Liu Bei.</p></div>
+<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi. The strategy: attack with fire.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="An ink painting of a wide river seen from above, with cliffs on the near bank and a camp on the far one. Fleets move across it and one of them burns. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A wide river at night, seen from low over the water, with a camp and dark hills on the far bank. Fleets sail across it and one of them burns. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving picture. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
-  <h2 id="title">Two fleets on the Yangzi</h2>
   <p class="chapter__count" id="phase">1 of 7</p>
-  <p id="text">Cao Cao has taken Jing province and its river fleet, and comes down the Yangzi from Jiangling. Zhou Yu and Cheng Pu bring about 30,000 of Sun Quan’s men upstream to join Liu Bei.</p>
+  <h2 id="title">Two fleets on the Yangzi</h2>
+  <p class="lesson__note" id="note" hidden>What if. A teaching aid, not history.</p>
+  <dl class="lesson">
+    <div><dt id="cao-h">Cao Cao wants</dt><dd id="cao">Cross the river and end the war.</dd></div>
+    <div><dt id="zhou-h">The allies want</dt><dd id="allies">Stop him on the water, where his northern troops are weak.</dd></div>
+  </dl>
+  <p class="lesson__why" id="why">His men are tired, sick and not used to boats.</p>
+  <div class="lesson__try" id="try" hidden>
+    <button type="button" class="nk-btn nk-btn--secondary" data-whatif="wind" aria-pressed="false">What if the wind turned?</button>
+    <button type="button" class="nk-btn nk-btn--secondary" data-whatif="spread" aria-pressed="false">What if the ships lay apart?</button>
+  </div>
+  <div class="lesson__end" id="end" hidden>
+    <p>The idea: strike an enemy who cannot move, with the wind at your back.</p>
+    <p class="lesson__where">Fire ships were used the same way in 1588, when the English sent them into the Spanish fleet anchored off Calais.</p>
+    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the fire again</button>
+  </div>
+  <details class="lesson__more"><summary>What happened</summary><p id="text">Cao Cao has taken Jing province and its river fleet, and comes down the Yangzi from Jiangling. Zhou Yu and Cheng Pu bring about 30,000 of Sun Quan’s men upstream to join Liu Bei.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -38,7 +55,7 @@ page({
   </div>
   <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
   <div class="controls__row controls__row--small">
-    <label class="pick">Speed <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
+    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="0.5">Half</option><option value="1" selected>Normal</option><option value="2">Twice</option></select></label>
     <label class="pick"><input type="checkbox" id="names" checked> Names</label>
     <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
     <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
@@ -49,14 +66,14 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>You are looking north-west across the river. Cao Cao’s bank, Wulin, is at the top. The Red Cliffs and the allied fleet are at the bottom. The river runs from left to right, and the south-east wind blows up the picture, from the allies towards Cao Cao.</p>
-<p>Each ship or knot of soldiers stands for roughly <span id="scale">1000</span> men, going by Zhou Yu’s own estimate of his enemy. Nobody recorded how many ships there were. The ten fire ships are the exception: they are drawn one for one. A ship that burns down to a few dry strokes is lost, and so is a group of soldiers that fades to grey marks on the ground.</p>
+<p>You start on the allied side of the river, looking north-west. Cao Cao’s bank, Wulin, is across the water, with his camp and the hills behind it. The south-east wind blows away from you, from the allies towards Cao Cao. The camera moves with the action; drag to look round for yourself.</p>
+<p>Each ship or knot of soldiers stands for roughly <span id="scale">1000</span> men, going by Zhou Yu’s own estimate of his enemy. Nobody recorded how many ships there were. The ten fire ships are the exception: they are drawn one for one. A ship that burns and goes under is lost, and so is a group of soldiers that falls and is not drawn again.</p>
 <ul class="key">
-  <li><i class="k k--indigo"></i> Indigo banners: Cao Cao</li>
-  <li><i class="k k--ochre"></i> Ochre sails and banners: Sun Quan’s fleet under Zhou Yu, and Liu Bei’s men</li>
-  <li><i class="k k--cinnabar"></i> Red: Huang Gai’s fire ships, and the fire</li>
+  <li><i class="k k--indigo"></i> Indigo sails, banners and coats: Cao Cao</li>
+  <li><i class="k k--ochre"></i> Orange sails and red coats: Sun Quan’s fleet under Zhou Yu, and Liu Bei’s men</li>
+  <li><i class="k k--cinnabar"></i> Red sails: Huang Gai’s fire ships, once they are loaded</li>
 </ul>
-<p>The writing on the painting gives the place names: <span class="han" lang="zh-Hans">赤壁</span> Red Cliffs, <span class="han" lang="zh-Hans">乌林</span> Wulin, <span class="han" lang="zh-Hans">长江</span> the Yangzi, and <span class="han" lang="zh-Hans">华容道</span> the Huarong road.</p>
+<p>The battle is named for the cliffs on the south bank, <span class="han" lang="zh-Hans">赤壁</span>.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table>
   <thead><tr><th scope="col">Who</th><th scope="col">How many</th></tr></thead>
@@ -74,6 +91,10 @@ page({
 <h2>What happened next</h2>
 <p>Cao Cao went back north and left his cousin Cao Ren to hold Jiangling. Zhou Yu besieged it for about a year and took it. Liu Bei used the time to take the south of Jing province for himself. Cao Cao and his heirs never again had a fleet on the Yangzi to match the one lost here.</p>
 <p>The river became a border. By the early 220s there were three states: Wei in the north under Cao Cao’s son, Shu in the west under Liu Bei, and Wu in the south-east under Sun Quan. China was not one country again until 280.</p>
+<h2>The strategy: attack with fire</h2>
+<p>A fire attack turns the enemy’s own strength against them. A great fleet, packed close, is a great stack of fuel. It needed three things at once here: ships that could not get out of the way, a way to get close, and the wind behind the attacker.</p>
+<p>The idea was already old. <cite>The Art of War</cite>, attributed to Sunzi and written centuries earlier, has a whole chapter on attack by fire. One line of it: “When you start a fire, be to windward of it.”</p>
+<p>It was used again far from China. In 1588 the English sent eight burning ships at night into the Spanish Armada, anchored close together off Calais. The Spanish cut their anchor cables and scattered, and the English attacked them the next day.</p>
 <h2>History and the novel</h2>
 <p>Most people know this battle from <cite>Romance of the Three Kingdoms</cite>, a novel written more than 1,100 years later. The history is much shorter: a few lines in the <cite>Records of the Three Kingdoms</cite>, finished about 80 years after the battle, and the notes added to it in 429. The picture shows only what those say.</p>
 <ul>
@@ -93,17 +114,20 @@ page({
   <li><strong>Timing.</strong> The histories give the order of events and no clock. The stand-off between the first clash and the fire may have lasted days.</li>
 </ul>
 <h2>About the art</h2>
-<p>The painting is our own work in the manner of a Chinese ink handscroll. It is <em>not</em> how anyone in 208 would have painted this battle. Painters of that time worked on tomb walls, lacquer, silk banners and moulded bricks, mostly drawing people in line and flat colour. Landscape in ink came centuries later, with painters of the Tang dynasty in the 700s, and reached its height from the 900s on.</p>
-<p>The Red Cliffs became a subject for painters only after Su Shi wrote his two poems about a boat trip there in 1082. Scrolls such as Wu Yuanzhi’s <cite>Red Cliff</cite>, from about a hundred years after that, show the poet drifting under the cliff. They do not show the battle. So this picture borrows a style about 900 years younger than its subject.</p>
-<p>The painting keeps to a few old habits. Hills, ships and people are drawn from the side even though the land is seen from above, as on Chinese painted maps. The colours are the ones a painter of light-colour landscapes used: black ink, a little indigo and ochre, and cinnabar red, kept here for the seal, the cloths on the fire ships and the fire. The Chinese characters are in a modern brush hand and in today’s simplified forms. The everyday script of 208 was the squarer clerical script. The headings use a typeface drawn from Chinese printed books, which are also much later than the battle.</p>
+<p>The picture is our own moving scene. It is <em>not</em> how anyone in 208 would have painted this battle, and nobody then drew a battle like this, from low over the water.</p>
+<p>Its colours are borrowed from the time: lacquer ware of the Han dynasty, which was just ending, was black with red painting and touches of gold. Black is the night and the river here, vermilion the fire and the cliff, gold the trim and the lettering.</p>
+<p>The ships, tents and soldiers are simple shapes, not reconstructions. The moon, the stars and the mist are for the mood: the histories do not say when in the day the fire ships crossed.</p>
+<p>Painters of that time worked on tomb walls, lacquer, silk banners and moulded bricks. Landscape painting in its own right came centuries later, and the Red Cliffs became a subject for painters only after the poet Su Shi wrote about a boat trip there in 1082. The headings use a typeface drawn from Chinese printed books, much later than the battle. The Chinese characters are in today’s simplified forms; the everyday script of 208 was the squarer clerical script.</p>
 <h2>Sources</h2>
 <ul>
+  <li><a href="${ARTWAR}">The Art of War, chapter 12, The attack by fire</a>, in Lionel Giles’s translation.</li>
+  <li><a href="${ARMADA}">Royal Museums Greenwich, the Spanish Armada</a>, on the fire ships off Calais.</li>
   <li><a href="${GENERALS}">Rafe de Crespigny, Generals of the South, chapter 4</a>. The fullest study in English, with the old texts weighed against each other.</li>
   <li><a href="${SGZ}">Chen Shou, Records of the Three Kingdoms, chapter 54, with Pei Songzhi’s notes</a> (in Chinese). The life of Zhou Yu, the main account of the battle.</li>
   <li><a href="${NAVAL}">US Naval Institute, The flaming ships of Red Cliffs</a>. A short account of the fighting on the river. It says the ships were lashed together, which is the novel’s version. The histories say only that they lay bow to stern.</li>
   <li><a href="${NOVEL}">Academy of Chinese Studies, Romance of the Three Kingdoms, true or not</a>, on what the novel added.</li>
-  <li><a href="${HAN_ART}">Encyclopaedia Britannica, Chinese painting in the Han dynasty</a> and <a href="${LANDSCAPE}">Asian Art Museum, the development of landscape painting in China</a>, on what painting was in 208 and when ink landscape began.</li>
-  <li><a href="${WU}">National Palace Museum, Taipei: Wu Yuanzhi, The Red Cliff</a>.</li>
+  <li><a href="${HAN_ART}">Encyclopaedia Britannica, Chinese painting in the Han dynasty</a>, on lacquer painting and its colours, and <a href="${LANDSCAPE}">Asian Art Museum, the development of landscape painting in China</a>.</li>
+  <li><a href="${WU}">National Palace Museum, Taipei: Wu Yuanzhi, The Red Cliff</a>, a painting of Su Shi’s boat trip.</li>
   <li><a href="${SCRIPT}">Smithsonian National Museum of Asian Art, clerical script</a>.</li>
 </ul>
 </div>
