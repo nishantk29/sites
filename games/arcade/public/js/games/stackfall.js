@@ -136,8 +136,6 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
     queue.slice(0, 3).forEach((id, i) => mini(c, id, px + 36, 80 + i * 52));
     label(c, 'Hold', px, 250, { size: 15, color: canHold ? PAL.iron : '#6b675e' });
     if (holdId >= 0) mini(c, holdId, px + 36, 292);
-    label(c, spec.job === 'dig' ? 'Dig' : spec.job === 'rise' ? 'Rising' : 'Rows', px, 360, { size: 15, color: PAL.iron });
-    label(c, spec.job === 'dig' ? `${progress()}/${spec.goal}` : `${g.lines}/${spec.goal}`, px, 386, { size: 24 });
     if (spec.every) { label(c, 'Rock in', px, 430, { size: 15, color: PAL.iron }); label(c, String(spec.every - (g.pieces % spec.every)), px, 454, { size: 22 }); }
   };
   g.board = board;

@@ -25,10 +25,10 @@ test('no game scrolls sideways at 320 or 390, and every control fits', { skip, t
       await page.goto(base + '/');
       await page.waitForSelector('.ar-tile');
       assert.ok(await over() <= 0, `home scrolls sideways at ${width}`);
-      // the cards share the hero's left edge and follow the status chip closely
+      // the cards share the hero's left edge and follow the status line at the template's own spacing (its 48px foot, no extra gap)
       const home = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); return { hero: b('.f-home__hero').left, tile: b('.ar-tile').left, gap: b('.ar-tile').top - b('#ar-status').bottom }; });
       assert.ok(Math.abs(home.hero - home.tile) <= 1, `cards start at ${home.tile}, the hero at ${home.hero}, at ${width}`);
-      assert.ok(home.gap <= 32, `${home.gap}px between the status chip and the first card at ${width}`);
+      assert.ok(home.gap <= 56, `${home.gap}px between the status line and the first card at ${width}`);
       for (const { id } of GAMES) {
         const at = `${id} at ${width}`;
         await page.goto(`${base}/?${id}#${id}`);

@@ -1398,6 +1398,15 @@
     },
     {
       "id": "R-157",
+      "rule": "The Arcade follows the approved redesign look (docs/redesign-direction.md): the one-button header and short footer, a 3D lead picture on a deep indigo band, games as plain rows with no boxes, soft filled keys, and one menu that pauses a game in progress",
+      "source": "owner ask 2026-12-22",
+      "scope": "all",
+      "check": "games/arcade/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-158",
       "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
       "source": "coordinator ask 2026-12-23 (navigation score)",
       "scope": "all",
