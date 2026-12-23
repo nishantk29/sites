@@ -65,3 +65,14 @@ for (const slug of LAID_OUT) {
     for (const item of items) assert.match(item, /^<li><a href="[^"]+">[^<]+<\/a>(?: \(\d{4}\))?(?:<span class="note">[^<]+<\/span>)?<\/li>$/, `one style: ${text(item).slice(0, 50)}`);
   });
 }
+
+// A phone on its side has little height, so the page scrolls under the pinned picture; the three buttons stay in a bar at the foot of
+// the column, as on an upright phone, instead of falling below the first screen. (Measured in a browser at 844x390, 667x375 and
+// 932x430 when the layout was made; this keeps the rule from being dropped.)
+test('a phone on its side keeps Back, Play and Next pinned to the foot of the column', () => {
+  const css = read('../public/css/theatre.css');
+  const block = css.slice(css.lastIndexOf('@media (min-width: 600px) and (max-height: 559px) {'));
+  assert.match(block, /\.theatre > \.controls \{ display: contents; \}/);
+  assert.match(block, /\.theatre \.controls__row:first-child \{[^}]*position: sticky; bottom: 0;/);
+  assert.match(block, /\.theatre > \.stage \{ grid-area: 1 \/ 1 \/ 5 \/ 2; \}/);
+});
