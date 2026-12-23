@@ -52,7 +52,7 @@ describe('house style', () => {
       expect(sheet).not.toMatch(/font-style:\s*italic/);
       // Nothing has a shadow at rest (none); a tappable card shows the shared interaction tokens on hover and press, in the
       // same ink; controls and everything else stay flat.
-      expect(sheet.replace(/box-shadow:\s*(none|var\(--(shadow|nk-ix-rest|nk-ix-hover-offset)\)(\s+var\(--ink\))?)/g, '')).not.toMatch(/box-shadow/);
+      expect(sheet.replace(/box-shadow:\s*(none|var\(--(shadow|nk-ix-rest|nk-ix-hover-offset)\)(\s+(var\(--ink\)|color-mix\(in srgb,\s*var\(--ink\) 40%,\s*transparent\)))?)/g, '')).not.toMatch(/box-shadow/);
       expect(sheet).not.toMatch(/font-weight:\s*(700|bold)/);
     }
   });

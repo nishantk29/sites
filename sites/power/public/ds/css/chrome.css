@@ -153,8 +153,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-notfound__list{list-style:none;padding:0}
 .nk-notfound__list a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:var(--nk-w-bold)}
 
-/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
-:is(.nk-tap){--nk-ix-rest:5px 5px 0}
+/* interaction states (docs/design-standard.md): raised = lift and soft shadow, quiet = ink wash, field = ring only */
+:is(.nk-tap){--nk-ix-rest:0 2px 6px -2px}
 :is(.nk-card--flat){--nk-ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 :is(.nk-btn,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow){--nk-ix-rest:0 0 0}
@@ -162,8 +162,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 :is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 :is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow){cursor:pointer;transition:transform var(--nk-ix-hover-ms) var(--nk-ix-ease)}
 .nk-tap{text-decoration:none;color:inherit}
-@media (hover:hover){:is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) var(--ink)}}
-:is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest,0 0 0) var(--ink);transition-duration:var(--nk-ix-press-ms)}
+@media (hover:hover){:is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--nk-ix-hover-move);box-shadow:var(--nk-ix-hover-offset) color-mix(in srgb,var(--ink) 40%,transparent)}}
+:is(.nk-btn,.nk-tap,.nk-sheet__close,.nk-toggle input,.nk-filters a,.nk-filters button,.nk-pager a,.nk-pager button,.nk-cz-arrow):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--nk-ix-press-scale));box-shadow:var(--nk-ix-rest,0 0 0) color-mix(in srgb,var(--ink) 40%,transparent);transition-duration:var(--nk-ix-press-ms)}
 :is(.nk-stepper__btn,.nk-seg__opt,.nk-top__icon-link,.nk-family-link,.nk-help > summary){cursor:pointer}
 @media (hover:hover){:is(.nk-stepper__btn,.nk-seg__opt,.nk-top__icon-link,.nk-family-link,.nk-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):hover{background-color:color-mix(in srgb,var(--ink) var(--nk-ix-wash-hover),transparent)}}
 :is(.nk-stepper__btn,.nk-seg__opt,.nk-top__icon-link,.nk-family-link,.nk-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):active{background-color:color-mix(in srgb,var(--ink) var(--nk-ix-wash-press),transparent)}

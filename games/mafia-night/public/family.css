@@ -126,8 +126,8 @@
   --f-logo-ring: 2px;
   --f-card-shadow: 5px 5px 0 var(--f-ink);
   --f-ix-ease: cubic-bezier(.2, .8, .2, 1);
-  --f-ix-hover-move: translate(-2px, -2px);
-  --f-ix-hover-offset: 6px 6px 0;
+  --f-ix-hover-move: translateY(-2px);
+  --f-ix-hover-offset: 0 6px 14px -6px;
   --f-ix-press-scale: .97;
   --f-ix-hover-ms: 160ms;
   --f-ix-press-ms: 120ms;
@@ -573,8 +573,8 @@
 .f-notfound__list{list-style:none;padding:0}
 .f-notfound__list a{display:inline-flex;align-items:center;min-height:var(--f-tap);font-weight:var(--f-w-bold)}
 
-/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
-:is(.f-tap){--f-ix-rest:5px 5px 0}
+/* interaction states (docs/design-standard.md): raised = lift and soft shadow, quiet = ink wash, field = ring only */
+:is(.f-tap){--f-ix-rest:0 2px 6px -2px}
 :is(.f-box--flat){--f-ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 :is(.f-btn,.f-sheet__close,.f-toggle input){--f-ix-rest:0 0 0}
@@ -582,8 +582,8 @@
 :is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){cursor:pointer;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
 .f-tap{text-decoration:none;color:inherit}
-@media (hover:hover){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
-:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest,0 0 0) var(--f-ink);transition-duration:var(--f-press)}
+@media (hover:hover){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) color-mix(in srgb,var(--f-ink) 40%,transparent)}}
+:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest,0 0 0) color-mix(in srgb,var(--f-ink) 40%,transparent);transition-duration:var(--f-press)}
 :is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary){cursor:pointer}
 @media (hover:hover){:is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):hover{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-hover),transparent)}}
 :is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):active{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-press),transparent)}

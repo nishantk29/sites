@@ -146,9 +146,9 @@
 .nk-tile:hover .nk-tile__name { text-decoration: underline; text-underline-offset: .18em; }
 .nk-tile .nk-media { aspect-ratio: 16 / 10; }
 /* the tile's picture is the raised element: the shared lift on hover of the whole tile, the shared sink on press */
-.nk-tile .nk-media { --nk-ix-rest: 5px 5px 0; transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
-@media (hover: hover) { .nk-tile:hover .nk-media { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) var(--ink); } }
-.nk-tile:active .nk-media { transform: scale(var(--nk-ix-press-scale)); box-shadow: var(--nk-ix-rest) var(--ink); transition-duration: var(--nk-ix-press-ms); }
+.nk-tile .nk-media { --nk-ix-rest: 0 2px 6px -2px; transition: transform var(--nk-ix-hover-ms) var(--nk-ix-ease); }
+@media (hover: hover) { .nk-tile:hover .nk-media { transform: var(--nk-ix-hover-move); box-shadow: var(--nk-ix-hover-offset) color-mix(in srgb, var(--ink) 40%, transparent); } }
+.nk-tile:active .nk-media { transform: scale(var(--nk-ix-press-scale)); box-shadow: var(--nk-ix-rest) color-mix(in srgb, var(--ink) 40%, transparent); transition-duration: var(--nk-ix-press-ms); }
 @media (prefers-reduced-motion: reduce) { .nk-tile .nk-media { transition: none; } .nk-tile:active .nk-media { transform: none; } }
 .nk-tile__name { font-size: var(--fs-title3); font-weight: var(--w-heavy); letter-spacing: var(--tr-title3); }
 .nk-tile__desc { font-size: var(--fs-sub); color: var(--ink-3); }

@@ -22,9 +22,9 @@ export const GROUND_INK = '#1B1A17';
 // Shadow colours are never in a token: each rule writes `box-shadow: var(--x-ix-hover-offset) <the element's own ink>`, so a
 // page that recolours its ink inside <main> (Quest, Mafia) gets the same hue at rest, hover and press.
 export const IX = {
-  'hover-move': 'translate(-2px, -2px)',  // hover: lift up and left
-  'hover-offset': '6px 6px 0',            // hover: hard shadow, same colour as the rest shadow (a tappable card shows 5px 5px 0 on press; nothing has a resting shadow)
-  'press-scale': '.97',                   // press: the element settles back to its rest shadow and sinks 3%
+  'hover-move': 'translateY(-2px)',       // hover: lift 2px straight up (Nishant, 2026-12-23: nothing slides sideways)
+  'hover-offset': '0 6px 14px -6px',      // hover: one soft shadow in the element's own ink at 40% (nothing has a resting shadow)
+  'press-scale': '.97',                   // press: the element sinks 3%; a tappable card keeps a small soft shadow
   'hover-ms': '160ms', 'press-ms': '120ms',
   'ring': '3px solid', 'ring-offset': '3px', // keyboard focus: one outline, never a second ring on the border
   'disabled': '.5',
