@@ -1416,10 +1416,10 @@
     },
     {
       "id": "R-159",
-      "rule": "Word ladder: a step is two taps on the game's own letters (no phone keyboard); Hint points at the letter, then takes the step, and every press is counted",
+      "rule": "Mafia Night hosting step 1 shows only the room code with QR and link, who joined and Next; no Install app offer during setup or play",
       "source": "owner ask 2026-12-23",
       "scope": "all",
-      "check": "games/word-ladder/test/layout.test.js",
+      "check": "games/mafia-night/test/host-step1.test.js",
       "status": "enforced",
       "note": ""
     }
