@@ -1467,6 +1467,15 @@
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-165",
+      "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
+      "source": "coordinator ask 2026-12-23 (navigation score)",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

@@ -55,7 +55,7 @@ async function shoot(app, w, h) {
 
 // A gap that can't be fixed in the same PR is listed here with its reason; the list may only shrink: a listed app that now matches
 // fails the test until it is taken off (as scripts/checklist-known.json does).
-const KNOWN = { 'sites/reelmap@laptop': "its own page width is 1152px, so its logo and menu button sit 16px further in than the family's on a laptop (Reelmap thread)" };
+const KNOWN = {};
 
 const NOTE = (id, w) => `${id} at ${w}px`;
 for (const [w, h, name] of SIZES) {

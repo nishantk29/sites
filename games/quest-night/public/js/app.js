@@ -124,6 +124,8 @@ function paint() {
   document.title = S.ended ? 'Game ended | Quest Night' : S.mode === 'play' && S.code ? `Table ${S.code} | Quest Night` : TITLES[S.mode] || 'Quest Night';
   const y = window.scrollY;
   $html.dataset.phase = S.view?.phase || S.mode;
+  // No "Install app" pop-up while anyone is setting up, joining or playing (public/pwa-install.js reads this).
+  $html.dataset.pwaQuiet = S.mode === 'home' || S.mode === 'faq' || S.mode === 'rules' ? '0' : '1';
   $html.dataset.screen = S.mode === 'screen' ? '1' : '';
   // Lists that follow the newest line (the chat) stay pinned to the bottom only if the reader was already there.
   const pinned = new Set([...$app.querySelectorAll('[data-scroll]')].filter((el) => el.scrollHeight - el.scrollTop - el.clientHeight < 40).map((el) => el.dataset.scroll));
