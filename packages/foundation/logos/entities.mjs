@@ -39,7 +39,7 @@ export const ENTITIES = [
   { id: 'fourgroups', name: 'Four groups', group: 'Puzzles', app: 'games/four-groups', colour: '#7A2A6B', live: 'live' },
   { id: 'wordladder', name: 'Word ladder', group: 'Puzzles', app: 'games/word-ladder', colour: '#1FA2E1', live: 'live' },
   { id: 'whodunit', name: 'Whodunit grid', group: 'Puzzles', app: 'games/whodunit-grid', colour: '#8CC63F', live: 'live' },
-  { id: 'numberpath', name: 'Number path', group: 'Puzzles', app: 'games/number-path', colour: '#BFA600', live: 'live' },
+  { id: 'numberpath', name: 'Threestep', group: 'Puzzles', app: 'games/number-path', colour: '#BFA600', live: 'live' },
   { id: 'breaker', name: 'Code Breaker', group: 'Puzzles', app: 'games/code-breaker', colour: '#FFC20E', live: 'live' },
   { id: 'duel', name: 'Code Duel', group: 'Puzzles', app: 'games/code-duel', colour: '#E0572C', live: 'placeholder' },
   { id: 'deduce', name: 'Deduce', group: 'Puzzles', app: 'games/deduce', colour: '#2E8B7A', live: 'placeholder' },

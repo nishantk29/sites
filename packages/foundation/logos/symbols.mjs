@@ -32,7 +32,8 @@ export const SYMBOLS = {
   duel: () => [poly([[13, 20], [25, 32], [13, 44]]), poly([[51, 20], [39, 32], [51, 44]])],
   deduce: () => [circle(27, 27, 13), line(37, 37, 50, 50)],
   whodunit: () => [dot(32, 21, BIG), path('M16 51C16 41 23 35 32 35C41 35 48 41 48 51')],
-  numberpath: () => [dot(17, 46, BIG), path('M17 46V30H32V18H47')],
+  // Threestep: three steps up, one ribbon; the dot is the circle that starts it
+  numberpath: () => [path('M15 50H27V38H39V26H49'), dot(49, 14, 5)],
   fourgroups: () => [dot(21, 21, 7), dot(43, 21, 7), dot(21, 43, 7), dot(43, 43, 7)],
   wordladder: () => [line(20, 13, 20, 51), line(44, 13, 44, 51), line(20, 20, 44, 20), line(20, 32, 44, 32), line(20, 44, 44, 44)],
   lastletter: () => [rrect(13, 22, 26, 20, 10), rrect(25, 22, 26, 20, 10)],
