@@ -575,3 +575,9 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 .nk-foot::before { content: none; }
 .nk-foot__in { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: var(--s3) 0; }
 .nk-foot .nk-foot__made { order: 0; align-self: center; font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* Ride along: bold words with an underline, not a box. */
+.ride { font: inherit; font-weight: 700; background: none; border: 0; padding: var(--s3) 0; min-height: var(--control-h); color: var(--ink); text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .2em; cursor: pointer; justify-self: start; }
+.ride[aria-pressed="true"] { text-decoration-color: var(--accent); }
+.train-next li { border-top: 0; }
+.train-next li:nth-child(even) { background: var(--fill); }

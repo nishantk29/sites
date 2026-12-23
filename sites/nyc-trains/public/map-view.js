@@ -195,7 +195,7 @@ export function initMapView(ctx) {
     });
     m.on('idle', () => { if (S.ready && !S.blank && !S.tilesFailed) warn(false); S.tilesFailed = false; box.dataset.zoom = m.getZoom().toFixed(2); });
     m.on('zoomend', () => { box.dataset.zoom = m.getZoom().toFixed(2); });
-    m.on('movestart', (e) => { if (e.originalEvent) S.mode = null; });
+    m.on('movestart', (e) => { if (e.originalEvent) { S.mode = null; if (S.ride) { stopRide(); renderTrain(); } } });
     m.on('click', (e) => {
       const t = S.trains?.hit(e.point);
       if (t) { pickTrain(t[0]); reveal(); return; }
@@ -235,6 +235,7 @@ export function initMapView(ctx) {
   const stopNames = () => S.stopNames ??= new Map(stationsNow().filter((s) => s.sys === 'subway').flatMap((s) => (s.stopIds || []).map((id) => [id, s.name])));
   const mins = (t, now) => { const m = Math.round((t - now) / 60); return m <= 0 ? 'Now' : `${m} min`; };
   function pickTrain(id) {
+    if (S.ride && S.ride !== id) stopRide();
     if (id) setDock(null);
     S.train = id; S.trains.select(id);
     if (id) { ctx.select(null); say(''); }
@@ -247,12 +248,13 @@ export function initMapView(ctx) {
     const now = S.trains.now(), names = stopNames();
     const color = ctx.routeColorOf(route);
     const fg = readableOn(color.bg, color.fg);
-    const ahead = stops.map((s, i) => [s, times[i]]).filter(([, tt]) => tt >= now - 30).slice(0, 4);
+    const ahead = stops.map((s, i) => [s, times[i]]).filter(([, tt]) => tt >= now - 30).slice(0, S.ride === S.train ? 12 : 4);
     const info = S.trains.info();
     ctx.card(`<section class="card map-card" data-testid="train-card"><div class="train-head"><span class="bullet tb" style="background:#${esc(color.bg)};color:#${esc(fg)}">${esc(bulletOf(route))}</span>`
       + `<div class="train-dest"><h2>To ${esc(names.get(dest) || dest)}</h2><span>${esc(lineWord(route))}</span></div>`
       + '<button type="button" class="nk-btn nk-btn--secondary icon-only" data-card-close aria-label="Close train details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
       + (ahead.length ? `<ol class="train-next">${ahead.map(([s, tt]) => `<li><span>${esc(names.get(s) || s)}</span><span>${mins(tt, now)}</span></li>`).join('')}</ol>` : '<p class="train-note">At the end of its run.</p>')
+      + `<button type="button" class="ride" data-ride aria-pressed="${S.ride === S.train}">${S.ride === S.train ? 'Stop riding' : 'Ride along'}</button>`
       + carBlock(route)
       + `<p class="train-note">${info.offline ? 'Offline: times as of the last update.' : 'Place estimated from the next arrival times.'}</p></section>`);
   }
@@ -266,8 +268,37 @@ export function initMapView(ctx) {
       : `Usually ${esc(names)} cars, ${c.cars} to a train.`}</figcaption></figure>`;
   }
   const lineWord = (route) => (route.endsWith('X') ? `${bulletOf(route)} express` : bulletOf(route) === 'S' ? 'Shuttle' : `${route} train`);
-  function closeCard() { if (S.train) pickTrain(null); if (S.dock) pickDock(null); }
+  // Ride along: the camera stays on one train and turns to face the way it goes (in 3D). Dragging the map lets go.
+  function stopRide() { S.ride = null; cancelAnimationFrame(S.rideRaf); }
+  function ride(on) {
+    const m = S.map;
+    if (!on || !m || !S.train) { stopRide(); renderTrain(); return; }
+    S.ride = S.train; S.mode = null;
+    m.easeTo({ zoom: Math.max(m.getZoom(), 15.2), pitch: S.three ? 62 : 0, duration: reduce.matches ? 0 : 700 });
+    let anchor = null;
+    const step = () => {
+      if (!S.ride) return;
+      const p = S.trains.points().find((q) => q.id === S.ride);
+      if (!p) { stopRide(); renderTrain(); return; }
+      const c = m.unproject([p.x, p.y]), at = m.getCenter();
+      const opts = { center: [at.lng + (c.lng - at.lng) * 0.25, at.lat + (c.lat - at.lat) * 0.25] };
+      if (S.three && !reduce.matches) {
+        anchor ??= c;
+        const dx = (c.lng - anchor.lng) * Math.cos(c.lat * Math.PI / 180), dy = c.lat - anchor.lat;
+        if (Math.hypot(dx, dy) > 5e-5) { // about 5 m of travel: a steady heading
+          const want = Math.atan2(dx, dy) * 180 / Math.PI, b = m.getBearing();
+          opts.bearing = b + ((want - b + 540) % 360 - 180) * 0.35; anchor = c;
+        }
+      }
+      m.jumpTo(opts);
+      S.rideRaf = requestAnimationFrame(step);
+    };
+    S.rideRaf = requestAnimationFrame(step);
+    renderTrain();
+  }
+  function closeCard() { stopRide(); if (S.train) pickTrain(null); if (S.dock) pickDock(null); }
   $('map-detail').addEventListener('click', (e) => {
+    if (e.target.closest('[data-ride]')) { ride(S.ride !== S.train); return; }
     if (e.target.closest('[data-card-close]')) { closeCard(); return; }
     const from = e.target.closest('[data-trip-from]');
     if (from && S.dock) { const d = S.bikes.dock(S.dock); setTripFrom(from.dataset.tripFrom === 'set' && d ? { lat: d.lat, lon: d.lon, name: d.name } : null); renderDock(); return; }
