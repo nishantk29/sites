@@ -140,6 +140,8 @@ function paint() {
   document.title = S.ended ? 'Game ended | The Gilded Chamber' : S.mode === 'play' && S.code ? `Room ${S.code} | The Gilded Chamber` : TITLES[S.mode] || 'The Gilded Chamber';
   const y = window.scrollY;
   $html.dataset.phase = S.view?.phase || S.mode;
+  // No "Install app" pop-up while anyone is setting up, joining or playing (public/pwa-install.js reads this).
+  $html.dataset.pwaQuiet = S.mode === 'home' || S.mode === 'faq' || S.mode === 'rules' ? '0' : '1';
   $html.dataset.screen = S.mode === 'screen' ? '1' : '';
   // the wood-and-ballot setup look, in the lobby only. Remove the attribute otherwise: an empty data-gs still matches
   // html[data-gs] and hid the sun and columns (and swapped the page background) on every other screen.

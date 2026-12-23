@@ -200,6 +200,10 @@ process.on('exit', () => apps.forEach((a) => a.stop()));
 test.after(async () => { for (const [, b] of launched) await b.close(); apps.forEach((a) => a.stop()); });
 const byId = Object.fromEntries(apps.map((a) => [a.id, a]));
 const AUTO_DARK = new Set(['games/mafia-night']); // dark by design: with no choice it is dark whatever the system says
+// Owner decision 2026-12-21, Policy Receipts only: no light/dark button in the header. The site follows the device, and the
+// choice (Automatic, Light, Dark) is on its Settings page. It still reads and writes the family's one saved choice, so the
+// button checks below skip it and its own test further down covers the Settings page.
+const SETTINGS_CHOICE = { 'sites/promise-tracker': '/settings/' };
 // Reelmap's policy says upgrade-insecure-requests, which WebKit applies to 127.0.0.1 too (a TLS error); drop that one directive here.
 async function newCtx(browser, opts) {
   const ctx = await browser.newContext(opts);
@@ -315,6 +319,7 @@ for (const [engine, browser] of launched) {
   test(`${engine}: every app's button, tap, reload, second app, no flash, accents (390x844)`, async (t) => {
     const hub = byId['games/hub'];
     for (const app of apps) {
+      if (SETTINGS_CHOICE[app.id]) continue;
       for (const pagePath of app.pages) {
         const where = `${engine} ${app.id}${pagePath}`;
         if (NO_BUTTON.has(app.id)) { await settingsChoice(browser, app, pagePath, where); continue; }
@@ -401,6 +406,55 @@ for (const [engine, browser] of launched) {
       await p.goto(game.base + '/'); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark', `${engine}: game follows the hub`);
       await p.goBack(); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark', `${engine}: back at the hub, still dark`);
       await p.goto(game.base + '/help'); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark');
+      await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close();
+    }
+  });
+
+  test(`${engine}: a site with the choice on its Settings page has no header button, follows the device, and saves Automatic, Light or Dark`, async () => {
+    for (const app of apps.filter((a) => SETTINGS_CHOICE[a.id])) {
+      const where = `${engine} ${app.id}`;
+      const theme = (p) => p.evaluate(() => ({ dataTheme: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.body).backgroundColor, button: document.querySelectorAll('[data-theme-toggle]').length, checked: document.querySelector('[data-appearance]:checked')?.value ?? null }));
+      // no choice: the device decides, on every page, and there is no button
+      for (const scheme of ['light', 'dark']) {
+        const c = await newCtx(browser, OPTS(scheme)); const p = await c.newPage();
+        for (const pagePath of app.pages) {
+          await p.goto(app.base + pagePath, { waitUntil: 'load' });
+          const s = await theme(p);
+          assert.equal(s.button, 0, `${where}${pagePath}: no header button`);
+          assert.equal(s.dataTheme, null, `${where}${pagePath}: ${scheme} device, nothing forced`);
+          assert.ok(scheme === 'dark' ? lum(s.bg) < 0.08 : lum(s.bg) > 0.6, `${where}${pagePath}: ${scheme} device ground ${s.bg}`);
+        }
+        await c.close();
+      }
+      // Settings: Dark on a light device, kept across a reload and another page, and followed by a second app
+      const ctx = await newCtx(browser, OPTS('light')); await ctx.addInitScript(FLASH);
+      const page = await ctx.newPage(); const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+      await page.goto(app.base + SETTINGS_CHOICE[app.id], { waitUntil: 'load' });
+      assert.equal((await theme(page)).checked, 'auto', `${where}: Automatic is selected with no choice saved`);
+      await page.locator('[data-appearance][value="dark"]').check();
+      await page.waitForTimeout(300);
+      const dark = await theme(page);
+      assert.equal(dark.dataTheme, 'dark', `${where}: Dark sets data-theme`);
+      assert.ok(lum(dark.bg) < 0.08, `${where}: dark ground ${dark.bg}`);
+      const ck = (await ctx.cookies()).find((c) => c.name === 'theme');
+      assert.equal(ck?.value, 'dark', `${where}: cookie written`);
+      await page.goto(app.base + '/', { waitUntil: 'load' });
+      assert.equal(await page.evaluate(() => window.__themeSeen), 'dark', `${where}: set before the body was parsed (no flash)`);
+      const other = apps.find((a) => a.id !== app.id && a.id !== 'games/mafia-night');
+      if (other) { await page.goto(other.base + '/', { waitUntil: 'load' }); assert.equal((await theme(page)).dataTheme, 'dark', `${where}: ${other.id} follows the same choice`); }
+      // Light on a dark device
+      await page.goto(app.base + SETTINGS_CHOICE[app.id], { waitUntil: 'load' });
+      assert.equal((await theme(page)).checked, 'dark', `${where}: Settings shows the saved choice`);
+      await page.locator('[data-appearance][value="light"]').check();
+      await page.waitForTimeout(300);
+      assert.equal((await theme(page)).dataTheme, 'light', `${where}: Light sets data-theme`);
+      // Automatic clears the choice
+      await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator('[data-appearance][value="auto"]').check()]);
+      const auto = await theme(page);
+      assert.equal(auto.dataTheme, null, `${where}: Automatic forces nothing`);
+      assert.equal(auto.checked, 'auto');
+      assert.equal((await ctx.cookies()).find((c) => c.name === 'theme'), undefined, `${where}: cookie cleared`);
+      assert.deepEqual(errors, [], `${where}: no script errors`);
       await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close();
     }
   });
