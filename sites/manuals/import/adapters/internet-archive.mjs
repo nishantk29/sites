@@ -25,14 +25,14 @@ export async function* items(brand, { limit = 100, fetchFn = fetch, range = null
   const want = Math.min(limit, MOST);
   let sent = 0;
   for (let page = 1; sent < want; page += 1) {
-    const params = new URLSearchParams([['q', query(brand, range)], ['fl[]', 'identifier'], ['fl[]', 'title'], ['sort[]', 'downloads desc'], ['rows', String(ROWS)], ['page', String(page)], ['output', 'json']]);
+    const params = new URLSearchParams([['q', query(brand, range)], ['fl[]', 'identifier'], ['fl[]', 'title'], ['fl[]', 'subject'], ['sort[]', 'downloads desc'], ['rows', String(ROWS)], ['page', String(page)], ['output', 'json']]);
     const res = await fetchFn(`${ENDPOINT}?${params}`, { headers: { 'user-agent': AGENT } });
     if (!res.ok) throw new Error(`internet-archive: HTTP ${res.status} for ${brand.name}`);
     const docs = (await res.json()).response?.docs ?? [];
     for (const d of docs) {
       if (sent >= want) return;
       sent += 1;
-      yield { source: id, title: String(d.title ?? ''), url: pageUrl(d.identifier), embed: embedUrl(d.identifier) };
+      yield { source: id, title: String(d.title ?? ''), subject: [].concat(d.subject ?? []).slice(0, 12), url: pageUrl(d.identifier), embed: embedUrl(d.identifier) };
     }
     if (docs.length < ROWS) return;
   }

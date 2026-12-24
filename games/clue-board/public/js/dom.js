@@ -37,6 +37,10 @@ export function keepFocus(render) {
   }
 }
 
+// What the player counts as a new screen: another screen, or the next step of a game. A redraw of the same one (a name
+// added, a setting changed, a buzz) keeps the scroll where it is.
+export const screenKey = (name, game) => [name, game?.phase, game?.round, game?.cur?.col, game?.cur?.row].join(':');
+
 // Every screen is the kit's frame (docs/design-standard.md): a lead pane and a side pane that stack on a phone and sit
 // side by side on a laptop or a phone held sideways. A play screen has a row across the top and gives the lead pane
 // (the board, the clue) the wider column.

@@ -116,7 +116,8 @@ div.tile{cursor:default}
 .clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm)}
 .clue-text{margin:0;font-weight:800;font-size:clamp(1.5rem,1.1rem + 2.2vw,3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
 /* the table look tints quiet buttons; on the accent card they need the page colour to stay readable */
-.clue .f-btn--secondary,.f-std .f-wrap--play .clue .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){background:var(--f-bg);color:var(--f-ink)}
+/* #main outranks the kit's faint secondary fill, which left these buttons dark on the blue card. */
+#main .clue .f-btn--secondary:not(:disabled){background:var(--f-bg);color:var(--f-ink)}
 .clue .f-btn--danger{background:var(--f-bg)}
 .clue .f-btn--primary{background:var(--f-bg);color:var(--f-ink)}
 .clue .status{font-size:var(--f-fs-md)}
