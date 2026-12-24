@@ -10,3 +10,6 @@ test('the host screen card takes its own height', () => {
 test('a ready Start stays in reach in the lobby', () => {
   assert.match(css, /\.rm-side > \.rm-actions > \.f-btn--primary:not\(\[disabled\]\):not\(\[aria-disabled="true"\]\)\{position:sticky/);
 });
+test('rows do not show around the pinned Deal, and focus keeps its ring', () => {
+  assert.match(css, /\[aria-disabled="true"\]\):not\(:focus-visible\)\{outline:var\(--f-s3\) solid var\(--f-bg\)\}/);
+});

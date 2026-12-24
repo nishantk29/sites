@@ -1,4 +1,4 @@
-/* Clue Board: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
+/* Top Rung: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. */
 :root{--f-accent:#4F6D8F;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#EBF1F7;--f-ink:#0F2033;
@@ -94,20 +94,29 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
   --f-ix-rest:0 2px 6px -2px;box-shadow:none;font:900 var(--f-fs-sm)/1 var(--f-ui-font);touch-action:manipulation;cursor:pointer}
 div.tile{cursor:default}
 .tile.used{background:transparent;border-style:dashed;box-shadow:none;cursor:default}
+/* rungs you cannot reach yet: the same tile, stood back */
+.tile.higher{background:color-mix(in srgb,var(--f-accent) 18%,var(--f-bg));color:var(--f-ink)}
+.pot{margin:0;font-weight:700;font-size:var(--f-fs-md)}
+.pot strong{font-size:var(--f-fs-xl);font-weight:900}
 @media (min-width:48rem){
-  .board{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--f-s3)}
+  .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--f-s3);row-gap:var(--f-s2)}
+  /* names share one row, so the rungs line up however long a name is */
+  .cat{grid-row:span 2;grid-template-rows:subgrid}
   .tiles{grid-template-columns:1fr}
+  .tiles>:nth-child(1){order:5}.tiles>:nth-child(2){order:4}.tiles>:nth-child(3){order:3}.tiles>:nth-child(4){order:2}.tiles>:nth-child(5){order:1}
   .tile{min-height:clamp(3.5rem,8vh,6rem);font-size:clamp(1.25rem,1rem + 1vw,2.25rem)}
   .cat-name{min-height:2.4em;display:flex;align-items:flex-end;font-size:var(--f-fs-md)}
 }
 @media (min-width:48rem) and (max-height:760px){.tile{min-height:3.25rem}}
+@media (orientation:landscape) and (max-height:32rem){.board .tile{min-height:var(--f-tap);font-size:var(--f-fs-md)}.tiles{gap:var(--f-s1)}}
 
 /* clue: a big hub box */
 .clue{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:none}
 .clue .muted{color:var(--f-on-accent)}
 .clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm)}
 .clue-text{margin:0;font-weight:800;font-size:clamp(1.5rem,1.1rem + 2.2vw,3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
-.clue .f-btn--secondary{background:var(--f-bg)}
+/* the table look tints quiet buttons; on the accent card they need the page colour to stay readable */
+.clue .f-btn--secondary,.f-std .f-wrap--play .clue .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){background:var(--f-bg);color:var(--f-ink)}
 .clue .f-btn--danger{background:var(--f-bg)}
 .clue .f-btn--primary{background:var(--f-bg);color:var(--f-ink)}
 .clue .status{font-size:var(--f-fs-md)}
@@ -136,10 +145,12 @@ button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-r
 [data-fx="off"] button.tile:hover,[data-fx="off"] button.tile:active{transform:none}
 
 /* the TV screen: bigger type, nothing to tap */
+/* The TV is read from a sofa, so everything on it is drawn a third larger on a big screen. */
+@media (min-width:100rem) and (min-height:50rem){html[data-tv] .f-wrap > *{zoom:1.35}}
 .role-screen .scores{gap:var(--f-s3)}
 .role-screen .score-val{font-size:var(--f-fs-xl)}
 .pwa-bar{border:0;border-radius:var(--f-r-inset);box-shadow:none}
 body{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
 
-/* The table look: Clue Board wears a slate blue at the top and the foot (table.css). */
+/* The table look: Top Rung wears a slate blue at the top and the foot (table.css). */
 body.f-std{--f-band:#1F3247}

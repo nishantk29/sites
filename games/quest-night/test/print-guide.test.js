@@ -34,14 +34,14 @@ test('the Sees column matches what the app shows each role at the start (knowled
   const roleOf = Object.fromEntries(roles.map((r, i) => [`p${i}`, r]));
   const idOf = Object.fromEntries(roles.map((r, i) => [r, `p${i}`]));
   const sees = (role) => knowledgeFor(idOf[role], roleOf).map((k) => roleOf[k.id]).sort();
-  assert.deepEqual(sees('merlin'), ['assassin', 'minion', 'morgana', 'oberon'].filter((r) => roles.includes(r)).sort(), 'Merlin: Evil except Mordred');
+  assert.deepEqual(sees('merlin'), ['assassin', 'minion', 'morgana', 'oberon'].filter((r) => roles.includes(r)).sort(), 'The Watcher: Evil except the Shade');
   assert.deepEqual(sees('percival'), ['merlin', 'morgana']);
   assert.deepEqual(sees('oberon'), []);
   assert.deepEqual(sees('servant'), []);
-  assert.ok(!sees('assassin').includes('oberon') && !sees('mordred').includes('oberon'), 'Evil does not see Oberon');
+  assert.ok(!sees('assassin').includes('oberon') && !sees('mordred').includes('oberon'), 'Evil does not see the Stray');
   const row = (id) => ROLE_ROWS.find((r) => r.role === id).sees;
-  assert.match(row('merlin'), /except Mordred/);
-  assert.match(row('percival'), /Merlin and Morgana/);
+  assert.match(row('merlin'), /except the Shade/);
+  assert.match(row('percival'), /The Watcher and the Mimic/);
   assert.match(row('oberon'), /Nobody/);
   assert.match(row('servant'), /Nothing/);
 });
@@ -88,19 +88,19 @@ test('quest parties never need more quest cards than the key gives (A–5 of eac
 test('the opening script matches the app’s own lines (app.js openingScript)', () => {
   const app = read('js/app.js');
   for (const line of ['Everyone, close your eyes and put your hand in a fist on the table.', 'These are your allies.',
-    'Merlin, open your eyes. These players serve Evil.', 'Merlin, close your eyes. Evil, lower your thumbs.',
-    'Percival, open your eyes.', 'This is Merlin.', 'Thumbs down.', 'Everyone, open your eyes.']) {
+    'Watcher, open your eyes. These players serve Evil.', 'Watcher, close your eyes. Evil, lower your thumbs.',
+    'Guard, open your eyes.', 'This is the Watcher.', 'Thumbs down.', 'Everyone, open your eyes.']) {
     assert.ok(app.includes(line), `app.js has: ${line}`);
   }
   const full = openingScript(ALL).join('\n');
-  assert.match(full, /Evil, except Oberon, open your eyes/);
-  assert.match(full, /Evil, except Mordred, raise your thumb\./);
-  assert.match(full, /Merlin and Morgana, raise your thumb\./);
-  assert.match(full, /One of these is Merlin\./);
+  assert.match(full, /Evil, except the Stray, open your eyes/);
+  assert.match(full, /Evil, except the Shade, raise your thumb\./);
+  assert.match(full, /The Watcher and the Mimic, raise your thumb\./);
+  assert.match(full, /One of these is the Watcher\./);
   const merlinOnly = openingScript(['merlin']).join('\n');
   assert.match(merlinOnly, /Evil raise your thumb\./);
-  assert.doesNotMatch(merlinOnly, /Percival|Oberon|Mordred/);
-  assert.match(openingScript(['merlin', 'percival']).join('\n'), /This is Merlin\./);
+  assert.doesNotMatch(merlinOnly, /the Guard|the Stray|the Shade/);
+  assert.match(openingScript(['merlin', 'percival']).join('\n'), /This is the Watcher\./);
   assert.equal(openingScript(ALL).at(-1), 'Everyone, open your eyes.');
 });
 

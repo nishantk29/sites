@@ -1,15 +1,14 @@
-# Whodunit grid rules
+# False Alibi rules
 
-The mansion is a five by five plan, split into five rooms of five connected cells. Each room has a letter and a pattern.
+False Alibi is the game at whodunit.hatethespurs.com (it was first called Whodunit grid, and the folder keeps that name).
 
-Five suspects each stand in exactly one cell. No two suspects share a row or a column, so each row and each column holds exactly one suspect.
-
-Each puzzle hides one answer. The clues are all true of that answer. The puzzle keeps only the clues needed to make the answer unique, and a solver confirms exactly one placement satisfies them.
-
-Clue kinds: a suspect is or is not in a named room; a suspect is in a given row or column (counted from the top or the left); a suspect is or is not on an outside wall; two suspects share a room or do not; two suspects are in rooms that touch or do not touch; one suspect is left of or above another; a room holds no suspects, one, or more.
-
-Tap a cell to cycle it: empty, cross (no suspect here), the picked suspect, then empty. Check reports only correct or incorrect. Undo takes back the last tap. Restart clears the grid and keeps the puzzle.
-
-The daily puzzle is built from the UTC date. Practice puzzles are built from a counter, so each practice round is new but repeatable. Difficulty is rated by the clue kinds needed: Direct if one-suspect clues are enough, Linked if pairs are needed, Counting if room counts are needed.
-
-A daily solve adds to the local streak. Practice does not change the streak. Share text gives the date, difficulty, time and checks, never a suspect or a room.
+- A house has two floors of rooms. Each suspect was in a different room.
+- Each suspect says one or two things about where people were.
+- Exactly one suspect is lying. Every word of the liar's is false. Every word of everyone else's is true.
+- Put everyone in their rooms, then accuse the liar. It is right only when the liar is right and everyone is in the right room.
+- "Rooms that share a wall" are side by side on one floor, or one above the other. "Further left" compares columns, on either floor.
+- While you place people, each statement shows whether it fits so far.
+- Easy has four suspects in four rooms. Medium has five suspects in six rooms, so one stays empty. Hard has six suspects in six rooms.
+- Every puzzle has exactly one answer. A solver checks that before it is shown.
+- The daily puzzle is medium and is made from the UTC date. Practice has all three levels and does not change the streak.
+- A hint puts one person in the right room. Hints and wrong accusations are counted in the share text, which never names anyone.

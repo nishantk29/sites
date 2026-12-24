@@ -1,7 +1,7 @@
 {
-  "name": "Number path",
-  "short_name": "Number path",
-  "description": "Draw one path through every number, in order, from 1 to the end.",
+  "name": "Threestep",
+  "short_name": "Threestep",
+  "description": "Draw one path over every square: circle, triangle, square, and round again.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0B0D",

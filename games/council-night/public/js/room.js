@@ -7,8 +7,11 @@ import { newTable, reduceTable, tableView, onPhaseChange, modeProblem, log, byId
 
 // Open rooms keep the rules they started with: a room without rulesVersion is version 1 (never backfilled). A new
 // room, a fresh deal and Restart all move to the latest. Rule-affecting fixes are gated on (room.rulesVersion || 1) >= 2.
-export const LATEST_RULES_VERSION = 2;
+export const LATEST_RULES_VERSION = 3;
 export const rulesVersion = (room) => room.rulesVersion || 1;
+// Version 3, the sealed third: the Speaker sees only two of the three policies drawn. The third goes to the
+// Steward unseen by the Speaker, so neither of them ever knows the whole hand.
+export const SPEAKER_SEES = (room) => (rulesVersion(room) >= 3 ? 2 : 3);
 
 export function newRoom(code, hostKey) {
   const room = newTable(code, hostKey, DEFAULT_SETTINGS, HOUSE_DEFAULTS);
@@ -26,7 +29,7 @@ const GAME = new Set(['nominate', 'vote', 'tally', 'discard', 'enact', 'veto', '
 const nm = (room, id) => byId(room, id)?.name || '?';
 const PNAME = { R: 'Reform', D: 'Decree' };
 // Why the game ended, in the words the game-over pop-up shows on every screen (chosen here, once, by the server).
-export const WIN_TEXT = { reforms: '5 Reforms passed', decrees: '6 Decrees passed', pretender: 'The Boss was elected Chancellor', executed: 'The Boss was removed' };
+export const WIN_TEXT = { reforms: '5 Reforms passed', decrees: '6 Decrees passed', pretender: 'The Boss was elected Steward', executed: 'The Boss was removed' };
 
 function finish(room, winner, reason, now) {
   const g = room.game; g.winner = winner; g.reason = reason; room.phase = 'over'; room.overN = (room.overN || 0) + 1;
@@ -188,7 +191,7 @@ function gameReduce(room, actor, msg, rng, now) {
       g.votes = Object.fromEntries(voters(room).map((id) => [id, yes.has(id)]));
       resolveVote(room, rng, now); return ok();
     }
-    case 'check': { // physical roles: the table answers "is the new Chancellor the Boss?" / "was the executed player?"
+    case 'check': { // physical roles: the table answers "is the new Steward the Boss?" / "was the executed player?"
       if (!isHost || room.phase !== 'check') return err('It isn’t time for that.');
       const c = g.check; g.check = null;
       if (c.kind === 'chancellor') {
@@ -200,23 +203,23 @@ function gameReduce(room, actor, msg, rng, now) {
       log(room, 'game', `${nm(room, c.id)} was not the Boss.`, null, now);
       nextSpeaker(room); return ok();
     }
-    case 'discard': { // the Speaker discards one of three, passing two to the Chancellor
+    case 'discard': { // the Speaker discards one of the policies shown, passing two to the Steward
       if (room.phase !== 'legislate' || g.leg !== 'speaker' || !g.cardsApp) return err('It isn’t time for that.');
       if (!asSeat(g.speaker) || (isHost && me.id !== g.speaker && !isPhys(g.speaker))) return err('Only the Speaker holds these policies.');
-      const i = msg.i; if (!(i >= 0 && i < 3)) return err('Choose one policy to discard.');
+      const i = msg.i; if (!(Number.isInteger(i) && i >= 0 && i < SPEAKER_SEES(room))) return err('Choose one policy to discard.');
       g.discard.push(g.hand.splice(i, 1)[0]); g.leg = 'chancellor';
       return ok();
     }
     case 'enact': {
       if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('It isn’t time for that.');
-      if (!me || me.id !== g.nominee) return err('Only the Chancellor enacts.');
+      if (!me || me.id !== g.nominee) return err('Only the Steward enacts.');
       const i = msg.i; if (!(i >= 0 && i < 2)) return err('Choose one policy to enact.');
       const p = g.hand.splice(i, 1)[0]; g.discard.push(...g.hand); g.hand = [];
       enactPolicy(room, p, true, rng, now); return ok();
     }
-    case 'veto': { // the Chancellor proposes a veto (only once 5 Decrees are on the board)
+    case 'veto': { // the Steward proposes a veto (only once 5 Decrees are on the board)
       if (room.phase !== 'legislate' || g.leg !== 'chancellor' || !g.cardsApp) return err('It isn’t time for that.');
-      if (!me || me.id !== g.nominee) return err('Only the Chancellor can propose a veto.');
+      if (!me || me.id !== g.nominee) return err('Only the Steward can propose a veto.');
       if (g.decree < VETO_AT) return err('Veto opens after five Decrees.');
       if (g.vetoRefused) return err('The Speaker already refused a veto this session.');
       g.leg = 'veto'; log(room, 'game', `${nm(room, g.nominee)} proposed a veto.`, null, now);
@@ -229,7 +232,7 @@ function gameReduce(room, actor, msg, rng, now) {
       g.discard.push(...g.hand); g.hand = [];
       failGovernment(room, rng, now, 'The Speaker agreed to the veto: both policies were discarded.'); return ok();
     }
-    case 'hostEnact': { // physical policies: the host enters what the Chancellor turned up
+    case 'hostEnact': { // physical policies: the host enters what the Steward turned up
       if (!isHost || !['legislate', 'chaos'].includes(room.phase) || g.cardsApp) return err('It isn’t time for that.');
       if (msg.policy !== 'R' && msg.policy !== 'D') return err('Pick Reform or Decree.');
       if (room.phase === 'chaos') { enactPolicy(room, msg.policy, false, rng, now); return ok(); }
@@ -285,17 +288,17 @@ function gameReduce(room, actor, msg, rng, now) {
         if (Object.keys(g.votes).length >= voters(room).length) resolveVote(room, rng, now); return ok();
       }
       if (room.phase === 'nominate') { log(room, 'host', `The host passed the Speaker’s turn on from ${nm(room, g.speaker)}.`, null, now); nextSpeaker(room); return ok(); }
-      if (room.phase === 'legislate' && g.cardsApp) { // an idle Speaker or Chancellor: the server chooses at random, in the open
-        if (g.leg === 'speaker') { g.discard.push(g.hand.splice(Math.floor(rng() * 3), 1)[0]); g.leg = 'chancellor'; log(room, 'host', `The host skipped ${nm(room, g.speaker)}: a random policy was discarded.`, null, now); return ok(); }
+      if (room.phase === 'legislate' && g.cardsApp) { // an idle Speaker or Steward: the server chooses at random, in the open
+        if (g.leg === 'speaker') { g.discard.push(g.hand.splice(Math.floor(rng() * SPEAKER_SEES(room)), 1)[0]); g.leg = 'chancellor'; log(room, 'host', `The host skipped ${nm(room, g.speaker)}: a random policy was discarded.`, null, now); return ok(); }
         if (g.leg === 'veto') { g.leg = 'chancellor'; g.vetoRefused = true; log(room, 'host', 'The host skipped the Speaker: the veto is refused.', null, now); return ok(); }
         const i = Math.floor(rng() * 2); const pol = g.hand.splice(i, 1)[0]; g.discard.push(...g.hand); g.hand = [];
         log(room, 'host', `The host skipped ${nm(room, g.nominee)}: a random policy was enacted.`, null, now);
         enactPolicy(room, pol, true, rng, now); return ok();
       }
       // Facts at the table are entered, never skipped (ruling 5, 2026-10-25): the Unrest tile, the tile a
-      // Chancellor turned up, and the answer to the Boss question. The Host can always enter them, so nothing is stuck.
+      // Steward turned up, and the answer to the Boss question. The Host can always enter them, so nothing is stuck.
       if (room.phase === 'chaos') return err('Enter the policy that was turned up. It can’t be skipped.');
-      if (room.phase === 'legislate' && !g.cardsApp) return err('Enter the policy the Chancellor turned up. It can’t be skipped.');
+      if (room.phase === 'legislate' && !g.cardsApp) return err('Enter the policy the Steward turned up. It can’t be skipped.');
       if (room.phase === 'check') return err('Answer the question for the table. It can’t be skipped.');
       if (room.phase === 'power') { log(room, 'host', 'The host skipped the power.', null, now); nextSpeaker(room); return ok(); }
       return err('Nothing to skip now.');
@@ -398,7 +401,7 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
     view.me.out = !g.alive[me.id];
     if (room.phase === 'vote' && me.id in g.votes) view.me.vote = g.votes[me.id];
     if (room.phase === 'legislate' && g.cardsApp) {
-      if (g.leg === 'speaker' && me.id === g.speaker) view.me.hand = [...g.hand];
+      if (g.leg === 'speaker' && me.id === g.speaker) view.me.hand = g.hand.slice(0, SPEAKER_SEES(room));
       if ((g.leg === 'chancellor' || g.leg === 'veto') && me.id === g.nominee) view.me.hand = [...g.hand];
     }
     if (room.phase === 'power' && g.power === 'peek' && me.id === g.speaker && g.cardsApp) view.me.docket = g.deck.slice(0, 3);

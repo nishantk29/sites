@@ -207,19 +207,34 @@ export const OBJECTS = {
   propertydeal(c) { return { g: group(at(house(WHITE, c), -0.75, 0, 0.2, 0, 0.3), at(house(c, INK), 0.95, 0, -0.45, 0, -0.15), at(coin(), 0.55, 0.12, 1.0)), view: [0.3, 0.55, 1.55] }; },
   fourgroups(c) { return { g: group(at(box(1.1, 1.1, 0.6, c, 0.16), -0.6, 0.6), at(box(1.1, 1.1, 0.6, GOLD, 0.16), 0.6, 0.6), at(box(1.1, 1.1, 0.6, '#3aa6a0', 0.16), -0.6, -0.6), at(box(1.1, 1.1, 0.6, WHITE, 0.16), 0.6, -0.6)), view: [0.45, 0.35, 1.6] }; },
   whodunit(c) {
-    const glass = mat('#bfe3ff', { transparent: true, opacity: 0.45, roughness: 0.05 });
-    const g = group(mesh(new THREE.TorusGeometry(1.05, 0.17, 32, 128), c), at(cyl(1.02, 0.08, glass, 0.03), 0, 0, 0, HALF), at(cyl(0.14, 0.35, STEEL, 0.04), 0, -1.32), at(cyl(0.23, 1.15, INK, 0.1), 0, -2.02));
-    return { g: group(at(g, 0, 0, 0, 0, -0.35, 0.7)), view: [0.1, 0.2, 1.7] };
+    // False Alibi: five people who agree, and one in red who does not.
+    const g = group();
+    [[-1.7, WHITE], [-0.85, c], [0, '#e2543f'], [0.85, c], [1.7, WHITE]].forEach(([x, tone], i) => {
+      const odd = i === 2;
+      g.add(at(group(at(cyl(0.34, 0.9, tone, 0.16), 0, 0), at(ball(0.3, tone), 0, 0.78)), x, odd ? 0.45 : 0, odd ? 0.5 : 0, 0, 0, odd ? -0.18 : 0));
+    });
+    return { g: group(at(g, 0, 0, 0, 0, -0.25)), view: [0.25, 0.4, 1.7] };
   },
-  numberpath(c) { return { g: group(at(block('1', WHITE, INK), -1.05, 0, 0.75), at(block('2', c, WHITE), 0, 0, 0.75), at(block('3', WHITE, INK), 0, 1.01, 0.75), at(block('4', c, WHITE), 1.05, 1.01, 0.75)), view: [0.35, 0.45, 1.6] }; },
+  numberpath(c) {
+    // Threestep: a circle, a triangle and a square joined by one ribbon.
+    const tri = new THREE.Shape([new THREE.Vector2(0, 0.62), new THREE.Vector2(0.6, -0.42), new THREE.Vector2(-0.6, -0.42)]);
+    const prism = mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 8 }), WHITE);
+    const ribbon = new THREE.CatmullRomCurve3([[-1.55, -0.75, 0], [-0.2, -0.75, 0], [0.05, 0.1, 0], [0.3, 0.8, 0], [1.6, 0.8, 0]].map((p) => new THREE.Vector3(...p)));
+    const g = group(mesh(new THREE.TubeGeometry(ribbon, 80, 0.2, 24), c), at(cyl(0.56, 0.4, '#e2543f', 0.12), -1.55, -0.75, 0, HALF), at(prism, 0.05, 0.1, -0.15), at(box(1, 1, 0.45, '#2aa79d', 0.18), 1.6, 0.8));
+    return { g: group(at(g, 0, 0, 0, -0.25, 0.35)), view: [0.3, 0.45, 1.6] };
+  },
   wordladder(c) {
     const g = group(at(box(0.28, 3.4, 0.28, c, 0.13), -0.8, 0), at(box(0.28, 3.4, 0.28, c, 0.13), 0.8, 0));
     for (let i = 0; i < 4; i++) g.add(at(cyl(0.11, 1.5, WHITE, 0.03), 0, -1.2 + i * 0.8, 0, 0, 0, HALF));
     return { g: group(at(g, 0, 0, 0, -0.18, 0.45, -0.08)), view: [0.1, 0.25, 1.7] };
   },
+  // Running Order: an engine and three freight cars on a length of rail, one lifted out to be moved.
   breaker(c) {
-    const g = group(box(3.7, 0.36, 1.4, INK, 0.16));
-    [c, RED, '#3aa6a0', WHITE].forEach((p, i) => g.add(at(ball(0.36, p), -1.26 + i * 0.84, 0.44, 0)));
+    const g = group(box(5.6, 0.1, 0.12, INK, 0.04));
+    const wheels = (x, y) => { for (const dx of [-0.3, 0.3]) g.add(at(ball(0.16, INK), x + dx, y - 0.34, 0.34)); };
+    g.add(at(box(0.6, 0.55, 0.62, c, 0.1), -2.05, 0.5, 0), at(box(0.5, 0.95, 0.66, c, 0.1), -1.55, 0.72, 0), at(box(0.18, 0.3, 0.18, INK, 0.05), -2.2, 0.92, 0));
+    wheels(-1.8, 0.56);
+    [[RED, -0.55, 0.52], ['#3aa6a0', 0.55, 1.12], [WHITE, 1.65, 0.52]].forEach(([p, x, y]) => { g.add(at(box(0.92, 0.6, 0.64, p, 0.12), x, y, 0)); wheels(x, y); });
     return { g, view: [0.4, 0.75, 1.4] };
   },
   brass() {

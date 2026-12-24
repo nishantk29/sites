@@ -1,7 +1,7 @@
 {
   "name": "Waystone",
   "short_name": "Waystone",
-  "description": "Trade, build and race to seven.",
+  "description": "Lay stones. Take the waystones.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0B0D",
