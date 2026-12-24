@@ -63,3 +63,10 @@ export function revealLines(state, nameOf, me = null) {
   const opens = starter ? ` ${starter === me ? 'You bid' : `${nameOf(starter)} bids`} first next round.` : '';
   return { say, note: `${nameOf(r.bid.playerId)} bid ${bidWords(r.bid)}. The table has ${counted}. ${result}${opens}` };
 }
+
+// What you hold toward the bid you are lining up, so nobody has to count their own cup again for each face.
+export function holding(mine, face, palifico, total) {
+  const wild = face !== 1 && !palifico;
+  const n = mine.filter((d) => d === face || (wild && d === 1)).length;
+  return `You hold ${n} of these${wild ? ', counting ones' : ''}. ${total} dice are on the table.`;
+}

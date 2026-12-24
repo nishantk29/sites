@@ -1,6 +1,6 @@
 import { qrSvg } from './qr.js';
 import { MAX_PLAYERS, MIN_PLAYERS, bidLegal, calza, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
-import { bidWords, diceHtml, dieHtml, esc, faceName, revealLines } from './dice.js';
+import { bidWords, diceHtml, dieHtml, esc, faceName, holding, revealLines } from './dice.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { online } from './online.js';
@@ -161,7 +161,7 @@ function playScreen() {
   const line = script();
   const turn = view.beat === 'turn';
   const canRaise = turn && Boolean(suggestedBid(game));
-  const bidder = canRaise ? bidControls(game) : '';
+  const bidder = canRaise ? bidControls(game, handsToShow(view.beat, view.look) === 'own') : '';
   const legal = canRaise && bidLegal(game, view.pick?.qty, view.pick?.face);
   const show = handsToShow(view.beat, view.look);
   let dice = '';
@@ -215,7 +215,7 @@ function playScreen() {
   </main>`;
 }
 
-function bidControls(game) {
+function bidControls(game, mine) {
   const pick = view.pick || suggestedBid(game) || { qty: 1, face: 2 };
   view.pick = pick;
   const total = totalDice(game);
@@ -235,6 +235,7 @@ function bidControls(game) {
       <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="1" ${pick.qty >= total ? 'disabled' : ''} aria-label="More dice">More</button>
     </div>
     <div class="faces" role="group" aria-label="Face">${faces}</div>
+    ${mine ? `<p class="holding" aria-live="polite">${holding(game.dice[game.turn], pick.face, game.palifico, total)}</p>` : ''}
   </div>`;
 }
 
