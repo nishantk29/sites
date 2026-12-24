@@ -151,11 +151,13 @@ a{color:inherit;text-underline-offset:3px}
 @media (orientation:portrait) and (max-height:36rem){
   .f-wrap.ll-play{gap:var(--f-s2);padding-top:0}
   .ll-play .letter-stage{gap:0;padding-block:var(--f-s1)}
-  .ll-play .letter-stage .big-letter{font-size:3rem;line-height:1.05;margin:0}
+  .ll-play .letter-stage .big-letter{font-size:40px;line-height:1.05;margin:0}
+  /* "2 players left" gives its row to the keys; the table below still lists everyone. */
+  .play-wrap:has(.ll-play) .round-count{display:none}
+  .play-wrap:has(.ll-play) .play-bar{margin:0;padding-block:0;min-height:0}
   .ll-play .letter-stage .turn-line{margin:0;line-height:1.2}
   .ll-play .letter-stage .timer-wrap{margin:0}
-  .ll-kind{font-size:var(--f-fs-sm)}
-  .ll-play .pad .f-btn,.ll-play .ll-rulings .f-btn{min-height:44px}
+  .ll-kind{font-size:15px}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .ll-play .letter-stage{gap:var(--f-s1);padding-block:var(--f-s2)}
