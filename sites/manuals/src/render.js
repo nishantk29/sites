@@ -201,7 +201,7 @@ export function typePage({ group, kinds = [], entries, brands, count }) {
   <p class="sub">${manuals(count)} from ${plural(brands.length, 'brand')}${lead ? `. ${lead}` : ''}</p></div>
   ${art(group.drawing)}
 </section>
-${kindRows.length ? `<section class="block" aria-labelledby="t-kinds"><h2 id="t-kinds">What kind?</h2>${rows(kindRows)}</section>` : ''}
+${kindRows.length ? `<section class="block" aria-labelledby="t-kinds"><h2 id="t-kinds">What kind?</h2><div class="narrow">${rows(kindRows)}</div></section>` : ''}
 <section class="block" aria-labelledby="t-brands"><h2 id="t-brands">${kindRows.length ? 'Or pick a brand' : 'Brands'}</h2>${brandList(brands)}</section>
 ${!kindRows.length && entries.length ? `<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
   return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body };

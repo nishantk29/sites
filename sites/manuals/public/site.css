@@ -203,3 +203,4 @@ main p a{text-decoration-line:underline}
 .chips a{display:inline-flex;align-items:center;gap:var(--s4);min-height:var(--tap);padding-inline:var(--s5);color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 .chips a[aria-current]{font-weight:700;background:var(--go);color:var(--go-ink);text-decoration:none}
 .sub a{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
+.narrow{max-width:40rem}.narrow .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name kind go"}
