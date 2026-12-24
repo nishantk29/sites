@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { typeFromEvidence } from '../import/model-types.mjs';
+import { typeFromEvidence, deviceFor } from '../import/model-types.mjs';
 import { clean } from '../import/clean.mjs';
 
 // Hand-checked: each is what the maker really sold.
@@ -29,4 +29,14 @@ test('archive subjects count only when they name one sort of thing', () => {
 test('clean() uses it when the title does not say', () => {
   assert.equal(clean({ title: 'Sony KDL-32S2000 user manual' }).type, 'TVs and video');
   assert.equal(clean({ title: 'Garmin 2509 user manual' })?.type ?? 'Everything else', 'Everything else');
+});
+
+test('the kind of device follows the type, the brand and the model line', () => {
+  assert.equal(deviceFor('Heating, cooling and cleaning', 'Dyson', 'DC28'), 'vacuums');
+  assert.equal(deviceFor('Heating, cooling and cleaning', 'Carrier', 'CST2'), 'air-conditioners');
+  assert.equal(deviceFor('Computers and printers', 'Epson', '4600'), 'printers');
+  assert.equal(deviceFor('Computers and printers', 'Cisco', '2950-12'), 'network');
+  assert.equal(deviceFor('Kitchen and laundry', 'Whirlpool', 'ADG6966IX'), 'dishwashers');
+  assert.equal(deviceFor('Kitchen and laundry', 'LG', 'WD-10131F'), 'laundry');
+  assert.equal(deviceFor('Furniture', 'IKEA', 'BILLY'), null);
 });

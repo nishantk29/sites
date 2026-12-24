@@ -90,7 +90,7 @@ export function deviceFor(type, brand, model) {
   if (type === PHONE) return 'phones';
   if (type === 'Health, fitness and watches') return 'watches';
   if (type === PC) {
-    if (has(['Brother', 'Lexmark', 'Xerox', 'Datamax'], brand) || /^(CLP|CLX|ML|SCX|SF)\d/.test(m)) return 'printers';
+    if (has(['Brother', 'Lexmark', 'Xerox', 'Datamax', 'Epson'], brand) || /^(CLP|CLX|ML|SCX|SF)\d/.test(m)) return 'printers';
     return has(['TP-Link', 'Netgear', 'Linksys', 'D-Link', 'Cisco', 'Belkin'], brand) ? 'network' : 'computers';
   }
   if (type === AUDIO) {
@@ -108,7 +108,7 @@ export function deviceFor(type, brand, model) {
     if (/^\d?(CE|MW|AMW|AKR|JMV|KEB|GFG|GJC|GLT|AGR|BFG|CEX)/.test(m)) return 'cooking';
     return 'kitchen-appliances';
   }
-  if (type === AIR) return has(['Bissell', 'Hoover', 'Shark', 'iRobot'], brand) ? 'vacuums' : 'air-conditioners';
+  if (type === AIR) return has(['Bissell', 'Hoover', 'Shark', 'iRobot', 'Dyson'], brand) ? 'vacuums' : 'air-conditioners';
   return null;
 }
 
