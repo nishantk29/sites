@@ -211,5 +211,23 @@
    "url": "https://cbcny.org/research/more-aboard",
    "date": "2026-05-06"
   }
- }
+ },
+ "split": [
+  {
+   "value": "$945 million",
+   "amount": 945,
+   "label": "in fares the MTA would no longer collect",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "value": "$203 million",
+   "amount": 203,
+   "label": "to run more bus service",
+   "s": [
+    "ibo"
+   ]
+  }
+ ]
 }

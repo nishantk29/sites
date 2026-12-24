@@ -139,5 +139,23 @@
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-390"
   }
- }
+ },
+ "split": [
+  {
+   "value": "About $204 million",
+   "amount": 204,
+   "label": "for existing work, mostly moved from elsewhere",
+   "s": [
+    "hearing"
+   ]
+  },
+  {
+   "value": "About $67 million",
+   "amount": 67,
+   "label": "in new money",
+   "s": [
+    "hearing"
+   ]
+  }
+ ]
 }
