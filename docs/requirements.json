@@ -1659,6 +1659,24 @@
     },
     {
       "id": "R-186",
+      "rule": "Battles: the Speed dropdown on every battle page is drawn by the page (appearance none, its own dark background and caret), so Safari and iPhone do not paint it as a white box with unreadable words.",
+      "source": "layout check 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-187",
+      "rule": "Battles, Ayacucho (first of the movement and art pass): a soldier's feet land in step with the ground his unit covers and a unit that stands still does not walk; muskets are levelled, fired with a flash and reloaded in a drill; a man who is hit is thrown and goes down; horses' legs swing; officers, drummers, the camp and the village are scenery that is not counted in the armies. The battle's history, figures and sources are unchanged.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/ayacucho-motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-188",
       "rule": "In every game the button you need next is on the phone screen without scrolling: score screens pin it, and front pages show every way to start",
       "source": "owner ask 2026-12-24",
       "scope": "all",
