@@ -1,0 +1,96 @@
+{
+ "id": "police",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "The mayor picks the police commissioner but not the prosecutors. Each borough elects its own district attorney.",
+  "s": [
+   "c431",
+   "da"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Who watches the police",
+   "items": [
+    {
+     "text": "The Civilian Complaint Review Board, 15 New Yorkers, investigates complaints of force, abuse of authority, discourtesy and offensive language.",
+     "s": [
+      "c440",
+      "ccrbfaq"
+     ]
+    },
+    {
+     "text": "It can recommend discipline. Only the police commissioner can impose it.",
+     "s": [
+      "ccrb"
+     ]
+    },
+    {
+     "text": "The Department of Investigation studies police policies and practices.",
+     "s": [
+      "c803"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Courts and jails",
+   "items": [
+    {
+     "text": "District attorneys decide whom to charge under State law. They do not report to the mayor.",
+     "s": [
+      "da"
+     ]
+    },
+    {
+     "text": "A nine-member Board of Correction inspects city jails and reports on them. The mayor and Council choose the members, some on judges’ nominations.",
+     "s": [
+      "c626"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "c431": {
+   "title": "City Charter, section 431: the police commissioner",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-1617"
+  },
+  "c440": {
+   "title": "City Charter, section 440: complaints about police",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-6814"
+  },
+  "ccrbfaq": {
+   "title": "Frequently asked questions",
+   "publisher": "Civilian Complaint Review Board",
+   "url": "https://www.nyc.gov/site/ccrb/about/frequently-asked-questions-faq.page"
+  },
+  "ccrb": {
+   "title": "The board",
+   "publisher": "Civilian Complaint Review Board",
+   "url": "https://www.nyc.gov/site/ccrb/about/the-board.page"
+  },
+  "c803": {
+   "title": "City Charter, section 803: the Department of Investigation",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-2404"
+  },
+  "c626": {
+   "title": "City Charter, section 626: the Board of Correction",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-2217"
+  },
+  "da": {
+   "title": "New York Constitution, Article XIII, section 13",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/CNS/A13S13"
+  }
+ },
+ "policies": [
+  "community-safety",
+  "jails",
+  "immigrants"
+ ]
+}

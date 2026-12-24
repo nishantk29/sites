@@ -1151,11 +1151,29 @@
   },
   {
    "app": "sites/promise-tracker",
-   "title": "Policy Receipts",
+   "title": "Upstream",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Politician photos (Wikimedia Commons and the NYC Mayor's Office)",
+     "name": "Source Serif 4 Italic (typeface for headings; cut down to Latin letters and renamed inside the file)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/adobe-fonts/source-serif",
+     "files": [
+      "public/fonts/source-serif-4-italic-var.woff2",
+      "public/fonts/source-serif-4-OFL.txt"
+     ]
+    },
+    {
+     "name": "Schibsted Grotesk (typeface for text; cut down to Latin letters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/schibsted/schibsted-grotesk",
+     "files": [
+      "public/fonts/schibsted-grotesk-var.woff2",
+      "public/fonts/schibsted-grotesk-OFL.txt"
+     ]
+    },
+    {
+     "name": "Politician photos for the older promise pages (Wikimedia Commons and the NYC Mayor's Office)",
      "licence": "CC BY 4.0 and CC BY 2.0, depending on the photo",
      "url": "https://commons.wikimedia.org",
      "files": [
@@ -1167,7 +1185,7 @@
      ]
     },
     {
-     "name": "Geist (typeface of the shared top bar and footer files in public/ds; this site's own pages use Public Sans)",
+     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Schibsted Grotesk)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -1185,7 +1203,7 @@
      ]
     },
     {
-     "name": "Newsreader (typeface for headings)",
+     "name": "Newsreader (headings of the older promise pages, kept but not shown)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/productiontype/Newsreader",
      "files": [
@@ -1194,7 +1212,7 @@
      ]
     },
     {
-     "name": "Public Sans (typeface for text)",
+     "name": "Public Sans (text of the older promise pages, kept but not shown)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/uswds/public-sans",
      "files": [
@@ -1203,7 +1221,7 @@
      ]
     }
    ],
-   "note": "Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth."
+   "note": "The guide shows no photos. The photo licences in data/ cover the promise pages, which are kept but not shown."
   },
   {
    "app": "sites/reelmap",

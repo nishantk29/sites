@@ -1,0 +1,139 @@
+{
+ "id": "land-use",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Zoning sets what may be built on each piece of land. Changing it usually goes through a public review called ULURP.",
+  "s": [
+   "ulurp"
+  ]
+ },
+ "sections": [
+  {
+   "h": "The faster routes",
+   "items": [
+    {
+     "text": "Voters approved changes in 2025 so that some affordable and smaller projects can move faster.",
+     "s": [
+      "crc"
+     ]
+    },
+    {
+     "text": "The expedited procedure takes 90 days and ends at the City Planning Commission for certain kinds of project listed in the City Charter.",
+     "s": [
+      "elurp"
+     ]
+    },
+    {
+     "text": "From January 1, 2027, the Affordable Housing Fast Track gives qualifying projects a 90-day review in the 12 community districts that added the least affordable housing.",
+     "s": [
+      "fast"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "The appeals board",
+   "items": [
+    {
+     "text": "If the Council rejects or changes a qualifying affordable housing application in one borough, a three-member board can approve it: the mayor, the Council speaker and that borough president. Two of the three must agree.",
+     "s": [
+      "appeals"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Good to know",
+   "items": [
+    {
+     "text": "Not every building needs this review. Changes to zoning do.",
+     "s": [
+      "ulurp"
+     ]
+    },
+    {
+     "text": "The Fast Track does not change environmental review or landmark protections.",
+     "s": [
+      "fast"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "ulurp": {
+   "title": "Public review",
+   "publisher": "NYC Department of City Planning",
+   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step-5-ulurp-process.page"
+  },
+  "crc": {
+   "title": "Charter Revision Commission adopts five ballot proposals",
+   "publisher": "NYC Charter Revision Commission",
+   "url": "https://www.nyc.gov/site/charter/news/2025-nyc-charter-revision-commission-adopts-five-ballot-proposals.page"
+  },
+  "elurp": {
+   "title": "Notice of adoption: expedited land use review and appeals board rules",
+   "publisher": "NYC City Planning Commission",
+   "url": "https://rules.cityofnewyork.us/wp-content/uploads/2026/10/ELURP-and-AHAB-Rulemaking-Notice-of-Adoption-Statement-of-Basis-and-Purpose-and-Final-Rule-Text.pdf"
+  },
+  "fast": {
+   "title": "12 community districts go on the Affordable Housing Fast Track",
+   "publisher": "NYC Mayor’s Office",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/10/mamdani-administration-puts-12-neighborhoods-on-fast-track-for-a"
+  },
+  "appeals": {
+   "title": "City Charter, section 197-g: the appeals board",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7598"
+  }
+ },
+ "steps": {
+  "h": "ULURP, step by step",
+  "items": [
+   {
+    "when": "60 days",
+    "who": "Community board",
+    "text": "Holds a hearing and votes. A no does not stop it.",
+    "s": [
+     "ulurp"
+    ]
+   },
+   {
+    "when": "30 days",
+    "who": "Borough president",
+    "text": "Recommends. A no does not stop it.",
+    "s": [
+     "ulurp"
+    ]
+   },
+   {
+    "when": "60 days",
+    "who": "City Planning Commission",
+    "text": "Holds a hearing and votes.",
+    "s": [
+     "ulurp"
+    ]
+   },
+   {
+    "when": "50 days",
+    "who": "City Council",
+    "text": "If the Commission approved it, holds a hearing and votes, and may make some changes.",
+    "s": [
+     "ulurp"
+    ]
+   },
+   {
+    "when": "5 or 20 days",
+    "who": "Mayor or appeals board",
+    "text": "A mayoral veto can be overridden. Some affordable housing goes to the appeals board.",
+    "s": [
+     "ulurp",
+     "appeals"
+    ]
+   }
+  ]
+ },
+ "policies": [
+  "build-homes"
+ ]
+}
