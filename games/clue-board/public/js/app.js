@@ -2,7 +2,7 @@
 //   room    the Host's device runs a room; players join on their own phones with a 6-letter code
 //   tv      a read-only screen for a laptop on the TV (shows the board, never an answer)
 //   local   one device, no network: the Host judges and taps who buzzed (works offline)
-import { h, keepFocus, field, drafts, screen } from './dom.js';
+import { h, keepFocus, field, drafts, screen, screenKey } from './dom.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { newRoom, reduce, viewFor, MAX_PLAYERS, MAX_TEAMS, unitFor } from './room.js';
@@ -318,8 +318,15 @@ function build() {
   }
   return home();
 }
+let shown = '';
 function render() {
   keepFocus(() => app.replaceChildren(build()));
+  // A new screen starts at the top. Without this it opens wherever the last one was left, with its question or
+  // heading above the window.
+  const game = S.screen === 'play' ? (S.kind === 'local' ? localState() : S.st)?.game : null;
+  const key = screenKey(S.screen, game);
+  if (key !== shown) window.scrollTo(0, 0);
+  shown = key;
   document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);

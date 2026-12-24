@@ -7,8 +7,8 @@
       "kind": "game",
       "name": "Eights Wild",
       "href": "https://eightswild.hatethespurs.com",
-      "players": "2 to 6",
-      "min": 2,
+      "players": "1 to 6",
+      "min": 1,
       "max": 6,
       "situations": [
         "living-room",

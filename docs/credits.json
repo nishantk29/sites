@@ -22,8 +22,27 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
-   "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored."
+   "reusedCode": [
+    {
+     "name": "three.js (draws the pieces on the front page)",
+     "licence": "MIT",
+     "url": "https://github.com/mrdoob/three.js",
+     "files": [
+      "public/js/pieces.js",
+      "public/js/pieces-licences.txt"
+     ]
+    },
+    {
+     "name": "cannon-es (lets the pieces fall and roll)",
+     "licence": "MIT",
+     "url": "https://github.com/pmndrs/cannon-es",
+     "files": [
+      "public/js/pieces.js",
+      "public/js/pieces-licences.txt"
+     ]
+    }
+   ],
+   "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page."
   },
   {
    "app": "games/bluff-dice",
@@ -1217,14 +1236,6 @@
       "public/fonts/big-shoulders-latin-var.woff2",
       "public/fonts/big-shoulders-latin-ext-var.woff2",
       "public/fonts/big-shoulders-OFL.txt"
-     ]
-    },
-    {
-     "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
-     "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
-     "url": "https://github.com/topojson/world-atlas",
-     "files": [
-      "public/img/globe-film.webp"
      ]
     },
     {

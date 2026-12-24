@@ -1,8 +1,7 @@
-/** The band that opens a page: a full width of colour with Reelmap's picture, a globe with film running round it. */
+/** The band that opens a page: the cinema sign across the full width where there is one, then the words. */
 import { h, type Child } from '../dom';
+import type { Sign } from './sign';
 
-export const globeArt = () => h('img', { class: 'hero-art', src: '/img/globe-film.webp', width: 900, height: 584, alt: '' });
-
-export function hero(art: boolean, ...words: Child[]): HTMLElement {
-  return h('div', { class: 'wrap hero' }, art ? globeArt() : null, h('div', { class: 'hero-words' }, words));
+export function hero(art: Sign | null, ...words: Child[]): Child[] {
+  return [art?.el ?? null, h('div', { class: 'wrap hero' }, h('div', { class: 'hero-words' }, words))];
 }
