@@ -90,12 +90,27 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-lead{display:grid;gap:var(--s5)}
 .hc-keep{white-space:nowrap}
 .hc-words{display:grid;gap:var(--s4);align-content:start}
+/* The X-ray leads on a phone, from edge to edge; on a laptop it stands under the words, and the arm runs down out of the picture. */
+.hc-xray{position:relative;order:-1;height:clamp(8.5rem,26svh,16rem);margin:calc(-1*var(--s5)) calc(-1*var(--margin)) 0;overflow:hidden}
+.hc-xray canvas,.hc-xray img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.hc-xray img{object-fit:contain;object-position:50% 100%}
 .hc-words>*{margin:0}
 @media (min-width:700px){.hc-wide{display:block!important}.hc-narrow{display:none!important}}
+/* A short phone shows the money first, so the hand waits below it. */
+@media (max-width:599.98px) and (max-height:640px){.hc-lead .hc-xray{order:1;margin-top:0}}
+/* On a tablet, or a phone on its side, the hand stands beside the words. */
+@media (min-width:600px) and (max-width:999.98px){
+  .hc-lead{grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--s6)}
+  .hc-lead .hc-xray{order:0;height:auto;min-height:19rem;margin:0}
+  .hc-lead .hc-money{grid-column:1/-1}
+}
 /* On a laptop the words sit beside the picture, so the whole picture is on the first screen. */
 @media (min-width:1000px){
   .hc-lead{grid-template-columns:minmax(0,24rem) minmax(0,1fr);column-gap:var(--s6)}
   .hc-money{grid-template-columns:minmax(0,1fr)}
+  .hc-lead{grid-template-rows:auto minmax(24rem,1fr)}
+  .hc-lead .hc-xray{order:0;grid-column:1;grid-row:2;height:auto;margin:0}
+  .hc-lead .hc-money{grid-column:2;grid-row:1/span 2}
   /* no row gap: the heading spans many rows, and each empty row would add a gap below the text */
   .hc-band .hc-in{grid-template-columns:18rem minmax(0,1fr);column-gap:var(--s7);row-gap:0}
   .hc-band .hc-in>*{grid-column:2}

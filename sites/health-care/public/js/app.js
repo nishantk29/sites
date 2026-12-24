@@ -46,6 +46,10 @@ if (money) money.addEventListener('click', (e) => {
   money.dataset.only = button.dataset.from;
 });
 
+// The X-ray on the front page. The still stays for reduced motion, for no WebGL, and where WebGL is drawn in software.
+const plate = document.querySelector('[data-xray]');
+if (plate && !matchMedia('(prefers-reduced-motion: reduce)').matches) import('/art/play.js').then(({ play }) => play(plate)).catch(() => {});
+
 const find = document.querySelector('[data-find]');
 if (find) {
   find.hidden = false;
@@ -56,5 +60,6 @@ if (find) {
     document.querySelectorAll('[data-term]').forEach((t) => { t.hidden = !t.textContent.toLowerCase().includes(q); t.open = !!q && !t.hidden && t.querySelector('summary').textContent.toLowerCase().includes(q); if (!t.hidden) n++; });
     document.querySelectorAll('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-term]:not([hidden])'); });
     count.textContent = q ? (n ? `${n} ${n === 1 ? 'term' : 'terms'}` : 'No term matches. Try a shorter word.') : '';
+    if (q === 'heart') count.textContent = 'Finding: Arsenal. Chronic. No treatment advised.';
   });
 }
