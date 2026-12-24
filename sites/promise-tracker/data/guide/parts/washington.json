@@ -1,0 +1,83 @@
+{
+ "id": "washington",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Congress and federal agencies send money, set national law and enforce immigration. The city has no vote on any of them.",
+  "s": [
+   "comp",
+   "ag"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Money",
+   "items": [
+    {
+     "text": "Federal grants are $7.4 billion of the $125.8 billion city budget for fiscal 2027.",
+     "s": [
+      "comp"
+     ]
+    },
+    {
+     "text": "Social services get the most, about $3.7 billion, then education, about $1.9 billion.",
+     "s": [
+      "comp"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Immigration",
+   "items": [
+    {
+     "text": "The federal government cannot force city staff to carry out federal programs.",
+     "s": [
+      "ag"
+     ]
+    },
+    {
+     "text": "A 2026 State law bars local police from formal agreements to do immigration enforcement and limits how local staff help.",
+     "s": [
+      "asm"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Oversight",
+   "items": [
+    {
+     "text": "Public housing is watched by a federal monitor under a 2019 agreement with federal agencies.",
+     "s": [
+      "nycha"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "comp": {
+   "title": "Comments on the fiscal 2027 adopted budget",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-fiscal-year-2027-adopted-budget",
+   "date": "2026-08-12"
+  },
+  "ag": {
+   "title": "Immigration enforcement",
+   "publisher": "New York Attorney General",
+   "url": "https://ag.ny.gov/police-departments-law-enforcement/immigration-enforcement"
+  },
+  "asm": {
+   "title": "Enacted budget includes protections for immigrant New Yorkers",
+   "publisher": "New York State Assembly",
+   "url": "http://www.nyassembly.gov/Press?sec=story&story=118315",
+   "date": "2026-05-21"
+  },
+  "nycha": {
+   "title": "2026 NYCHA budget book",
+   "publisher": "New York City Housing Authority",
+   "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/financial-info/fy-2026-2030-budget-book.pdf",
+   "date": "2026-04-24"
+  }
+ }
+}

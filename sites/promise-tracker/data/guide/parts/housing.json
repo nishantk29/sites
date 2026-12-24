@@ -1,0 +1,104 @@
+{
+ "id": "housing",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Rents, public housing and new building each have a different decider.",
+  "s": [
+   "rgb",
+   "nycha"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Rents",
+   "items": [
+    {
+     "text": "The Rent Guidelines Board sets increases for about one million rent-stabilized homes. It usually votes in June, for leases starting from October to the next September.",
+     "s": [
+      "rgb",
+      "process"
+     ]
+    },
+    {
+     "text": "Its nine members, all appointed by the mayor, are two for tenants, two for owners and five for the public.",
+     "s": [
+      "code"
+     ]
+    },
+    {
+     "text": "The rules of rent stabilization come from State law. A 2019 State law ended deregulation of stabilized homes.",
+     "s": [
+      "hstpa"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Public housing",
+   "items": [
+    {
+     "text": "NYCHA’s board is appointed by the mayor, and a federal monitor watches it under a 2019 agreement.",
+     "s": [
+      "nycha"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "New building",
+   "items": [
+    {
+     "text": "Changing zoning takes a public review ending in most cases at the City Council.",
+     "s": [
+      "ulurp"
+     ]
+    },
+    {
+     "text": "From 2027 some affordable housing can use a faster route.",
+     "s": [
+      "fast"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "rgb": {
+   "title": "About the Rent Guidelines Board",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/about"
+  },
+  "process": {
+   "title": "How the rent guidelines are decided",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/rent-guidelines/explanation-of-the-rent-guidelines-process"
+  },
+  "code": {
+   "title": "Administrative Code, section 26-510: the Rent Guidelines Board",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-235021"
+  },
+  "hstpa": {
+   "title": "Housing NYC: rents, markets and trends 2026",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/12/HNYC-2026.pdf",
+   "date": "2026-12-08"
+  },
+  "nycha": {
+   "title": "2026 NYCHA budget book",
+   "publisher": "New York City Housing Authority",
+   "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/financial-info/fy-2026-2030-budget-book.pdf",
+   "date": "2026-04-24"
+  },
+  "ulurp": {
+   "title": "Public review",
+   "publisher": "NYC Department of City Planning",
+   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step5-ulurp-process.page"
+  },
+  "fast": {
+   "title": "Affordable Housing Fast Track",
+   "publisher": "NYC Department of City Planning",
+   "url": "https://www.nyc.gov/content/planning/pages/planning/public-review/fast-track"
+  }
+ }
+}

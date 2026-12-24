@@ -1,0 +1,103 @@
+{
+ "id": "agencies",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Agencies do the daily work: police, schools, sanitation, parks, buildings and many more. The mayor picks who leads them.",
+  "s": [
+   "c6"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Who checks them",
+   "items": [
+    {
+     "text": "The Department of Investigation looks into corruption, fraud and waste. It also studies how the police department works.",
+     "s": [
+      "doi",
+      "c803"
+     ]
+    },
+    {
+     "text": "The comptroller audits them.",
+     "s": [
+      "c93"
+     ]
+    },
+    {
+     "text": "The public advocate takes residents’ complaints about their services.",
+     "s": [
+      "c24"
+     ]
+    },
+    {
+     "text": "The Council holds oversight hearings.",
+     "s": [
+      "manual"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Their rules",
+   "items": [
+    {
+     "text": "An agency can write rules under powers a law gives it, after public notice and comment.",
+     "s": [
+      "capa"
+     ]
+    },
+    {
+     "text": "Anyone can ask an agency to change a rule.",
+     "s": [
+      "petition"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "c6": {
+   "title": "City Charter, section 6: heads of departments",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-17"
+  },
+  "c803": {
+   "title": "City Charter, section 803: the Department of Investigation",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-2404"
+  },
+  "doi": {
+   "title": "Mayor Mamdani nominates a Commissioner of Investigation",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/02/transcript--mayor-mamdani-nominates-nadia-shihata-as-commissione",
+   "date": "2026-02-12"
+  },
+  "c93": {
+   "title": "City Charter, section 93: the comptroller’s powers",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-538"
+  },
+  "c24": {
+   "title": "City Charter, section 24: the public advocate",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-301"
+  },
+  "manual": {
+   "title": "Bill drafting manual",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation/wp-content/uploads/sites/55/2023/03/NYC-Bill-Drafting-Manual-2022-FINAL.pdf",
+   "date": "2022-11-16"
+  },
+  "capa": {
+   "title": "City Charter, section 1043: rulemaking",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-2743"
+  },
+  "petition": {
+   "title": "Petition an agency",
+   "publisher": "NYC Rules",
+   "url": "https://rules.cityofnewyork.us/petition-an-agency"
+  }
+ }
+}

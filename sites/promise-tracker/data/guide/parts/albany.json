@@ -1,0 +1,114 @@
+{
+ "id": "albany",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "The city has home rule over its own affairs, but the State keeps large powers. Many of the mayor’s plans run through Albany.",
+  "s": [
+   "home"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Where the State decides",
+   "items": [
+    {
+     "text": "Schools and the courts are outside the home rule limits on State power.",
+     "s": [
+      "home"
+     ]
+    },
+    {
+     "text": "Most taxes, including the income tax, can only be changed by the State.",
+     "s": [
+      "tax"
+     ]
+    },
+    {
+     "text": "The State runs the MTA through a board the governor appoints.",
+     "s": [
+      "pba"
+     ]
+    },
+    {
+     "text": "A State law can override a city law on the same subject.",
+     "s": [
+      "home"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Asking Albany",
+   "items": [
+    {
+     "text": "For a State law aimed only at the city, the Council or the mayor with a Council majority can send a formal request, called a home rule message.",
+     "s": [
+      "const",
+      "home"
+     ]
+    },
+    {
+     "text": "The State budget is due April 1, and major city requests are often settled in it.",
+     "s": [
+      "goth",
+      "focus"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "In 2026",
+   "items": [
+    {
+     "text": "The State budget added child care money and aid to the city, extended mayoral control of schools, and did not raise income or corporate tax rates.",
+     "s": [
+      "focus",
+      "mc"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "home": {
+   "title": "Adopting local laws in New York State",
+   "publisher": "New York Department of State",
+   "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
+   "date": "2026-02-11"
+  },
+  "const": {
+   "title": "State Constitution, article IX, section 2",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/CNS/A9S2"
+  },
+  "tax": {
+   "title": "IBO explains: the process for setting property tax rates",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-march-nycs-process-for-setting-property-tax-rates.pdf",
+   "date": "2026-03-10"
+  },
+  "mc": {
+   "title": "The history of mayoral control and what it means",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/education/2026/2026-october-history-of-mayoral-control-and-what-it-means-for-nyc.pdf",
+   "date": "2026-10-22"
+  },
+  "pba": {
+   "title": "Public Authorities Law, section 1263",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1263"
+  },
+  "goth": {
+   "title": "Lawmakers push for revival of free bus trial",
+   "publisher": "Gothamist",
+   "url": "https://gothamist.com/news/lawmakers-push-gov-hochul-to-back-revival-of-nyc-free-bus-pilot",
+   "date": "2026-03-27"
+  },
+  "focus": {
+   "title": "What’s in the 2026 State budget?",
+   "publisher": "New York Focus",
+   "url": "https://nysfocus.com/2026/05/29/new-york-final-state-budget-2026-funding-guide-hochul",
+   "date": "2026-05-29"
+  }
+ }
+}

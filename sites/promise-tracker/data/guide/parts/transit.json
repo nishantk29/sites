@@ -1,0 +1,103 @@
+{
+ "id": "transit",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "The City owns and runs the streets. The State’s MTA runs the subways and buses on them and under them.",
+  "s": [
+   "dot",
+   "nyct"
+  ]
+ },
+ "sections": [
+  {
+   "h": "What the City does",
+   "items": [
+    {
+     "text": "Looks after streets and bridges, traffic signals, bus lanes and bus shelters, and runs the Staten Island Ferry.",
+     "s": [
+      "council",
+      "dot"
+     ]
+    },
+    {
+     "text": "Can change street designs to speed up buses.",
+     "s": [
+      "dot"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "What needs Albany",
+   "items": [
+    {
+     "text": "Speed cameras and red light cameras run under State law.",
+     "s": [
+      "connected"
+     ]
+    },
+    {
+     "text": "Since a 2024 State law, the City can set 20 mph limits on streets and lower limits in some places.",
+     "s": [
+      "sammy"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "What the MTA does",
+   "items": [
+    {
+     "text": "Runs, maintains and staffs subway and bus service in the city.",
+     "s": [
+      "nyct"
+     ]
+    },
+    {
+     "text": "Sets fares, after a public hearing and a board vote.",
+     "s": [
+      "pba"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "dot": {
+   "title": "Ferries and buses",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/html/ferrybus/ferrybus.shtml"
+  },
+  "nyct": {
+   "title": "New York City Transit",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://www.mta.info/agency/new-york-city-transit"
+  },
+  "council": {
+   "title": "Department of Transportation: fiscal 2027 executive plan",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/05/Department-of-Transportation.pdf",
+   "date": "2026-05-28"
+  },
+  "connected": {
+   "title": "Connected NYC: safer and more equitable streets",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/connected-nyc.pdf",
+   "date": "2025-06-12"
+  },
+  "sammy": {
+   "title": "2027 to 2031 streets plan",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/nyc-streets-plan.pdf",
+   "date": "2026-11-30"
+  },
+  "pba": {
+   "title": "Public Authorities Law, section 1266",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1266"
+  }
+ },
+ "policies": [
+  "free-buses"
+ ]
+}

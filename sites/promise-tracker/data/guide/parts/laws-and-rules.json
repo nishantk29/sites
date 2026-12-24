@@ -1,0 +1,157 @@
+{
+ "id": "laws-and-rules",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "There are two main city routes: a local law passed by the Council, and a rule written by an agency under powers a law gave it.",
+  "s": [
+   "leg",
+   "capa"
+  ]
+ },
+ "sections": [
+  {
+   "h": "A rule from an agency",
+   "items": [
+    {
+     "text": "The agency publishes the draft in the City Record at least 30 days before the hearing or the end of comments.",
+     "s": [
+      "capa"
+     ]
+    },
+    {
+     "text": "Anyone can comment in writing. There is a public hearing unless the agency explains in writing why it would serve no purpose.",
+     "s": [
+      "capa"
+     ]
+    },
+    {
+     "text": "The whole process usually takes at least 60 days. You can follow drafts on NYC Rules.",
+     "s": [
+      "rules"
+     ]
+    },
+    {
+     "text": "An adopted rule usually takes effect 30 days after it is published.",
+     "s": [
+      "ccrb"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Starting one yourself",
+   "items": [
+    {
+     "text": "Anyone can ask an agency to make or change a rule. If it says no, it has to say why.",
+     "s": [
+      "petition"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "What neither can do",
+   "items": [
+    {
+     "text": "City law sits under State law. Some changes, such as most tax changes, need Albany.",
+     "s": [
+      "ibo"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  },
+  "c36": {
+   "title": "City Charter, section 36: passage of local laws",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-390"
+  },
+  "capa": {
+   "title": "City Charter, section 1043: rulemaking",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-2743"
+  },
+  "rules": {
+   "title": "Understand the rulemaking process",
+   "publisher": "NYC Rules",
+   "url": "https://rules.cityofnewyork.us/understand-the-rule-making-process"
+  },
+  "ccrb": {
+   "title": "Agency rulemaking",
+   "publisher": "NYC Civilian Complaint Review Board",
+   "url": "https://www.nyc.gov/assets/ccrb/downloads/pdf/about_pdf/board/2025/presentation/Agency-Rulemaking-Presentation.pdf",
+   "date": "2025-09-05"
+  },
+  "petition": {
+   "title": "Petition an agency",
+   "publisher": "NYC Rules",
+   "url": "https://rules.cityofnewyork.us/petition-an-agency"
+  },
+  "ibo": {
+   "title": "IBO explains: the process for setting property tax rates",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-march-nycs-process-for-setting-property-tax-rates.pdf",
+   "date": "2026-03-10"
+  }
+ },
+ "steps": {
+  "h": "A local law, step by step",
+  "items": [
+   {
+    "when": "First",
+    "who": "Council members",
+    "text": "Introduce a bill. It goes to a committee.",
+    "s": [
+     "leg"
+    ]
+   },
+   {
+    "when": "Then",
+    "who": "Committee",
+    "text": "Holds a public hearing, may amend it, and votes.",
+    "s": [
+     "leg"
+    ]
+   },
+   {
+    "when": "At least 7 days",
+    "who": "Every member",
+    "text": "Has the final text for seven days, not counting Sundays, unless the mayor certifies it is urgent and two-thirds pass it.",
+    "s": [
+     "c36"
+    ]
+   },
+   {
+    "when": "Then",
+    "who": "Full Council",
+    "text": "Passes it by a majority of all members.",
+    "s": [
+     "c36",
+     "leg"
+    ]
+   },
+   {
+    "when": "Within 30 days",
+    "who": "Mayor",
+    "text": "Signs, vetoes or does nothing. Doing nothing makes it law.",
+    "s": [
+     "leg"
+    ]
+   },
+   {
+    "when": "Within 30 days of a veto",
+    "who": "Council",
+    "text": "Can override with two-thirds of all members.",
+    "s": [
+     "c36"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "id": "mayor",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "The mayor is the city’s chief executive, elected for four years. The job is to run the government, not to write its laws.",
+  "s": [
+   "c3"
+  ]
+ },
+ "sections": [
+  {
+   "h": "What the mayor can do",
+   "items": [
+    {
+     "text": "Appoints deputy mayors and the heads of city departments, and can remove them.",
+     "s": [
+      "c7",
+      "c6"
+     ]
+    },
+    {
+     "text": "Uses the city’s powers except where the Charter or another law gives them to someone else, and answers for how city government runs.",
+     "s": [
+      "c8"
+     ]
+    },
+    {
+     "text": "Proposes the budget.",
+     "s": [
+      "c236"
+     ]
+    },
+    {
+     "text": "Appoints Criminal Court and Family Court judges, and interim Civil Court judges, under State law.",
+     "s": [
+      "green"
+     ]
+    },
+    {
+     "text": "Recommends four members of the MTA board. The governor appoints them.",
+     "s": [
+      "pba"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "What limits the mayor",
+   "items": [
+    {
+     "text": "A city law needs the Council’s vote. The mayor can veto it, and two-thirds of all Council members can override.",
+     "s": [
+      "c37"
+     ]
+    },
+    {
+     "text": "Most taxes can only be changed by the State.",
+     "s": [
+      "ibo"
+     ]
+    },
+    {
+     "text": "No one may serve more than two full terms in a row.",
+     "s": [
+      "c1138"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Executive orders",
+   "items": [
+    {
+     "text": "The mayor can use an executive order to set up or close offices inside the mayor’s own office and hand them duties.",
+     "s": [
+      "c8"
+     ]
+    },
+    {
+     "text": "Every executive order since 1974 is posted on the city’s website.",
+     "s": [
+      "admin"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "c3": {
+   "title": "City Charter, sections 3 and 4: the office and term",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-10"
+  },
+  "c6": {
+   "title": "City Charter, section 6: heads of departments",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-17"
+  },
+  "c7": {
+   "title": "City Charter, section 7: deputy mayors",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-17"
+  },
+  "c8": {
+   "title": "City Charter, section 8: general powers",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-22"
+  },
+  "c236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "c37": {
+   "title": "City Charter, section 37: action by the mayor",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-390"
+  },
+  "c1138": {
+   "title": "City Charter, section 1138: term limits",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-6550"
+  },
+  "green": {
+   "title": "Green Book 2025",
+   "publisher": "NYC Department of Citywide Administrative Services",
+   "url": "https://www.nyc.gov/assets/dcas/downloads/pdf/greenbook/green-book-complete-all-sections-2025.pdf"
+  },
+  "pba": {
+   "title": "Public Authorities Law, section 1263",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1263"
+  },
+  "ibo": {
+   "title": "IBO explains: the process for setting property tax rates",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-march-nycs-process-for-setting-property-tax-rates.pdf",
+   "date": "2026-03-10"
+  },
+  "admin": {
+   "title": "Administrative Code, section 3-113.1: posting executive orders",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-244"
+  }
+ },
+ "policies": [
+  "free-buses"
+ ]
+}

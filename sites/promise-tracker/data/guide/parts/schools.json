@@ -1,0 +1,101 @@
+{
+ "id": "schools",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "The mayor runs the public schools, but only because the State says so, and only for a set time. That is called mayoral control.",
+  "s": [
+   "mc"
+  ]
+ },
+ "sections": [
+  {
+   "h": "What the mayor controls",
+   "items": [
+    {
+     "text": "Picks the chancellor who leads the school system and sets the district’s direction.",
+     "s": [
+      "chalk"
+     ]
+    },
+    {
+     "text": "Appoints 13 of the 24 members of the school board, called the Panel for Educational Policy, and picks its chair from a State list. Parent leaders choose five and each borough president one.",
+     "s": [
+      "pep"
+     ]
+    },
+    {
+     "text": "The board approves or rejects most school contracts.",
+     "s": [
+      "mc"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "What the State controls",
+   "items": [
+    {
+     "text": "Mayoral control now runs through June 30, 2028. The legislature decides whether to renew it.",
+     "s": [
+      "mc"
+     ]
+    },
+    {
+     "text": "A State law caps class sizes: 20 in kindergarten to grade 3, 23 in grades 4 to 8 and 25 in high school.",
+     "s": [
+      "sen"
+     ]
+    },
+    {
+     "text": "The law requires 70% of classes under the caps in 2026-27, rising to all of them by September 2030.",
+     "s": [
+      "class"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Where it stood in November 2026",
+   "items": [
+    {
+     "text": "73.4% of classes were at or below the caps.",
+     "s": [
+      "class"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "mc": {
+   "title": "The history of mayoral control and what it means",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/education/2026/2026-october-history-of-mayoral-control-and-what-it-means-for-nyc.pdf",
+   "date": "2026-10-22"
+  },
+  "class": {
+   "title": "Annual report on the State class size caps",
+   "publisher": "NYC Public Schools",
+   "url": "https://infohub.nyced.org/docs/default-source/default-document-library/annual-report-on-implementation.pdf",
+   "date": "2026-11-16"
+  },
+  "chalk": {
+   "title": "State budget deal extends mayoral control",
+   "publisher": "Chalkbeat",
+   "url": "https://www.chalkbeat.org/newyork/2026/05/20/ny-budget-deal-mayoral-control-school-funding-foundation-aid-mamdani-2026",
+   "date": "2026-05-20"
+  },
+  "pep": {
+   "title": "Meet the people appointed to the school board",
+   "publisher": "Chalkbeat",
+   "url": "https://www.chalkbeat.org/newyork/2026/07/28/mamdani-appoints-new-york-city-school-board-pep-members",
+   "date": "2026-07-28"
+  },
+  "sen": {
+   "title": "New law gives the city more time on class sizes",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/newsroom/press-releases/2026/joseph-p-addabbo-jr/addabbo-announces-new-law-provide-new-york-city",
+   "date": "2026-07-21"
+  }
+ }
+}
