@@ -1677,10 +1677,10 @@
     },
     {
       "id": "R-188",
-      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens pin it, and front pages show every way to start",
+      "rule": "Game Night's front page: the lead picture's dice, cards, chips and pawns can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
       "source": "owner ask 2026-12-24",
       "scope": "all",
-      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "check": "games/hub/test/pieces.test.js",
       "status": "enforced",
       "note": ""
     }
