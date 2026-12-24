@@ -567,7 +567,7 @@ body.f-std{--f-band:#17317E}
 .rcard-face,.reveal-h,.choice{color:var(--f-ink)}
 /* narrow phones: both choices stay on the screen */
 .choice-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:389px){.choice-pair .choice{padding-inline:var(--f-s1);font-size:var(--f-fs-lg)}}
+@media (max-width:430px){.choice-pair .choice{padding-inline:var(--f-s1);font-size:var(--f-fs-lg)}}
 /* very short phones: the two pinned buttons share a row so the table behind them stays in reach */
 @media (max-height:600px){.stage>.sticky-act:has(>button+button){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
   .stage>.sticky-act>button{min-width:0;white-space:normal}}
