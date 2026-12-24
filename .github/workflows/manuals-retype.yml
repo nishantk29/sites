@@ -37,7 +37,7 @@ jobs:
             jq '[.[].meta.rows_written // 0] | add' retype.json
             npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
-      - name: Keep the way back (undo.sql: sets exactly these rows back to Everything else)
+      - name: Keep the way back, undo.sql puts exactly these rows back
         uses: actions/upload-artifact@v4
         with:
           name: retype-undo

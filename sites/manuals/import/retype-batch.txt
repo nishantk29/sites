@@ -1,1 +1,1 @@
-apply, 2026-12-24 night 1 (5,000 rows)
+apply, 2026-12-24 night 1 (5,000 rows), retry
