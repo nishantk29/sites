@@ -1,4 +1,4 @@
-// The site's own typefaces: served from the site, preloaded on every page, credited, and never fetched from a font host.
+// The site's own typefaces: served from the site, credited, never fetched from a font host, and never preloaded.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 
@@ -20,9 +20,11 @@ describe('fonts', () => {
       expect(credited).toContain(`public${f}`);
     }
   });
-  it.each(['index.html', 'line.html', 'help.html', '404.html'])('%s preloads them and calls no font host', (page) => {
+  // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own
+  // address (PR 412). The faces load as soon as the stylesheet asks for them. Do not put the links back.
+  it.each(['index.html', 'line.html', 'help.html', '404.html'])('%s does not preload a font and calls no font host', (page) => {
     const html = read(`public/${page}`);
-    expect([...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1])).toEqual(faces);
+    expect(html).not.toMatch(/<link[^>]+rel="preload"[^>]*as="font"/);
     expect(html).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
   });
 });
