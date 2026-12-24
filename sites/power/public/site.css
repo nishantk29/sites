@@ -521,3 +521,4 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .filings-said{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-weight:600}
 @media (min-width:760px){.plate__box.is-laid{aspect-ratio:12.8/4.9}}
 @media (prefers-reduced-motion:reduce){.is-laid .plate__names a{transition:none}}
+.bal input:focus-visible{outline-color:var(--on-brand)}
