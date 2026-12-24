@@ -76,7 +76,9 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.equal(await text('title'), 'Valdés is thrown back');
   log('slider');
 
-  // Names on and off.
+  // Names on and off. On a phone they start off (quietNames), so turn them on first.
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.check('#names');
   await page.waitForFunction(() => document.querySelector('.tag:not([hidden])'), null, { timeout: 20000 });
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');

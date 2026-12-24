@@ -47,6 +47,10 @@ One filled button per view and the rest are words (underlined), 4px corners, nev
 - Collections are an id list in `shelf.js` (`COLLECTIONS`), not a games.js field. A visible game that no collection names lands on "More games", so unlocking a game never loses it.
 - Players chips: Any, 1, 2, 3-4, 5+. A game fits when its player range overlaps the choice. They filter every shelf and the pick; an emptied shelf hides; the choice is remembered on the device.
 
+## The pieces at the top
+
+The picture at the top is a still (`public/art/hero.webp`) that turns into the same pieces in 3D once the page has loaded: drag one to throw it, tap a die to roll it, tap a pawn to knock it over or stand it up, tap the cards to bring them down. They stay where they land. The blue pawn rocks once on arrival, then nothing moves until it is touched, and drawing stops when all is still. The still stays for reduced motion, a data saver, a very short phone, no WebGL and software-drawn graphics. The source is `tools/play` (`table.js` has the weights and falls, `night.js` the drawing, `team.js` the hidden line-up, `play.js` the hands); `node tools/play/build.mjs` writes `public/js/night.js` with three.js and cannon-es inside. It is loaded after the page and is not in the offline list. A change to a piece's look needs a new still, taken from the same drawing.
+
 ## Details sheet
 
 The kit's `<dialog class="f-sheet">`, opened with `showModal()`, so the browser traps focus, closes it on Escape and makes the page inert. Opening pushes one history entry, so the phone's Back button closes it; closing returns focus to the tile. A tap outside closes it. Ctrl, Cmd, Shift and middle clicks on a tile keep their normal meaning (open the game in a new tab). It shows the cover, the about line, Players, How it's played, Good for, Offline, then Play and How to play (`<game>/help`).

@@ -162,6 +162,19 @@
     openSheet(byId[box.dataset.id], box);
   });
 
+  // The pieces at the top can be pushed. The still stays for reduced motion, a data saver, a very short phone, and where 3D is drawn in software.
+  const stage = $('stage'), still = stage.querySelector('img');
+  const quick = () => {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return false;
+    const info = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+  };
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.motion === 'reduce' || navigator.connection?.saveData;
+  const lively = () => { if (!calm() && still.clientHeight > 90 && quick()) import('/js/night.js').then((m) => m.play(stage, still)).catch(() => {}); };
+  addEventListener('load', () => (window.requestIdleCallback || setTimeout)(lively));
+
   // Back from a game: a page restored from the back-forward cache re-reads what was opened; a reloaded page whose history
   // entry is the sheet's reopens the sheet, so the next Back closes it instead of doing nothing.
   addEventListener('pageshow', (e) => { if (e.persisted) { renderRecent(); apply(); } });
