@@ -82,6 +82,8 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
 - `npm run precheck` at the repo root passes on this branch (after merging main with #331, which limits the one-font
   rule to games). Font sizes must be on the shared scale (15, 17, 20, 22, 28, 40, 44/64) and spacing must use the
   `--s1` to `--s10` tokens, in a battle's own stylesheet too. A page that links `/favicon.svg` must link the dark one.
+- Movement and art pass on a battle (figures that walk in step with the ground, drill poses, a fuller field, draw cost, recording
+  before and after): `notes/movement-pass.md`, and `tools/motion-check.mjs` for the recording, vertex count and frame-change checks.
 - `test/e2e/play.mjs` plays the whole battle in Chromium with every control and saves screenshots. It needs
   `PW_DIR=<folder with playwright>`; `QUICK=1` skips the full play.
 
