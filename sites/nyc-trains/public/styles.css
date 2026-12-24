@@ -581,11 +581,10 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 .ride[aria-pressed="true"] { text-decoration-color: var(--accent); }
 .train-next li { border-top: 0; }
 .train-next li:nth-child(even) { background: var(--fill); }
-/* The line bullets on a station's sign stay on one row; a long list scrolls sideways. */
-.card-head .sign-lines { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--s1); }
-.card-head .sign-lines::-webkit-scrollbar { display: none; }
-.card-head .sign-lines .bullet { flex: none; }
-@media (max-width: 479.98px) { .card-head .sign-lines .bullet { width: 28px; height: 28px; font-size: var(--fs-sub); } }
+/* The line bullets on a station's sign stay on one row. They shrink to fit it (--n is how many there are), down to 20px; a list that still doesn't fit wraps, so none is ever cut off. */
+.card-head .sign-lines { container-type: inline-size; flex-wrap: wrap; gap: var(--s1); }
+.card-head .sign-lines .bullet { --fit: calc((100cqw - (var(--n, 1) - 1) * var(--s1)) / var(--n, 1)); flex: none; width: min(32px, max(20px, var(--fit))); height: auto; aspect-ratio: 1; font-size: var(--fs-sub); }
+@media (max-width: 479.98px) { .card-head .sign-lines .bullet { width: min(28px, max(20px, var(--fit))); } }
 
 /* The unselected browse toggle and the sort button carry no fill either; the underline marks the choice. */
 .nk-filters.browse-views button, .nk-filters.browse-views button:hover { background: transparent; }
