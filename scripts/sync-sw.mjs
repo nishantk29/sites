@@ -34,7 +34,6 @@ const ROOM_ONLY = (rel) => rel.startsWith('/rooms/') || rel === '/js/room.js' ||
 export const APP_EXCLUDE = {
   'games/arcade': (rel) => rel === '/js/pieces.js', // the front page's 3D pieces; without them the still stays
   'games/hub': (rel) => rel === '/js/night.js', // the front page's 3D pieces; without them the still stays
-  'games/clue-board': (rel) => rel.startsWith('/data/'), // answers are not pushed to every visitor
   'games/hearts': ROOM_ONLY,
   'games/slack-tide': (rel) => ROOM_ONLY(rel) || rel === '/js/tv.js', // the TV is a room too
 };

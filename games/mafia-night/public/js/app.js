@@ -100,6 +100,9 @@ function followCue() {
   S.ui.lastCue = key;
   // A tall step (the line to read plus its picker) is aligned to its top, under the app bar, so the line to read stays on screen.
   requestAnimationFrame(() => {
+    // A second paint can replace the step before this frame: measure the one on screen, not the detached one (all zeros).
+    const cur = $app.querySelector('.cues .cue.is-current[data-ck]');
+    if (!cur) return;
     const behavior = animOn() ? 'smooth' : 'auto';
     // On a phone the pinned buttons cover the foot of the screen, so a step with names to tap puts the names just above them.
     const names = cur.querySelector('.st-pick'); const dock = $app.querySelector('.action-dock');
