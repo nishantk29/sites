@@ -2,7 +2,7 @@ import { FIXES, GROUPS, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '.
 import { play, scene } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { TILES, tile } from './tiles.js';
-import { loadIndex, decide, setConcepts, clean, normalise, RISKY } from './search.js';
+import { loadIndex, decide, blend, rank, urgent, setConcepts, clean, normalise, RISKY } from './search.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -88,7 +88,7 @@ function home() {
     <div class="hello"><h1>${esc(t('home.ask'))}</h1></div>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${esc(t('search.private'))}</p></div>
+      <p class="quiet">${esc(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
     <nav class="jump" aria-label="${esc(t('nav.home'))}">${Object.keys(GROUPS).slice(1).map((g) => `<button class="link" type="button" data-jump="${g}">${esc(t(`group.${g}`))}</button>`).join('')}</nav></div></div><div id="found" aria-live="polite">${walls()}</div>`;
   paint();
   main.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
@@ -112,12 +112,27 @@ function home() {
 }
 let loading; const loadSearch = () => (loading ||= Promise.all([json('data/search.json'), json('data/concepts.json')]).then(([p, c]) => { setConcepts(c); index = loadIndex(p); }));
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
+// The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
+// itself when it is slow, over its free allowance or offline. A call for help is never sent and never waits.
+const FAR = document.querySelector('meta[name="meaning"]')?.content;
+async function scores(text) {
+  const own = rank(index, text), sent = clean(text).text;
+  if (!FAR || !sent || urgent(text)) return own;
+  try {
+    const r = await fetch(FAR, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent }), signal: AbortSignal.timeout(2000) });
+    return r.ok ? blend(own, (await r.json()).scores) : own;
+  } catch { return own; }
+}
+let turn = 0;
 async function answer(text, final) {
+  const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
   if (normalise(text).length < 3) { box.innerHTML = walls(); paint(); return; }
   if (COYG.test(normalise(text))) { egg(box); return; }
   await loadSearch();
-  const r = decide(index, text), c = clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
+  const ranked = final ? await scores(text) : rank(index, text);
+  if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
+  const r = decide(index, text, undefined, ranked), c = clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`; paint(); } return; }
   const ids = r.kind === 'one' ? [r.intent] : r.intents;

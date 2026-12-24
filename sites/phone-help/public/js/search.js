@@ -82,6 +82,14 @@ export function rank({ names, map }, text) {
   return names.map((intent, i) => ({ intent, score: e[i] / all })).sort((x, y) => y.score - x.score);
 }
 
+// The page's own scores and the ones matched by meaning (src/meaning.js, live site only), counting the same.
+export function blend(own, far) {
+  const mine = Object.fromEntries(own.map((x) => [x.intent, x.score]));
+  const both = Object.entries(far).map(([intent, s]) => ({ intent, score: Math.sqrt(((own.length ? mine[intent] : 1) + 1e-5) * (s + 1e-5)) }));
+  const all = both.reduce((x, y) => x + y.score, 0);
+  return both.map((x) => ({ ...x, score: x.score / all })).sort((x, y) => y.score - x.score);
+}
+
 // Someone who needs an ambulance or the police sees the number first. Two signs are needed (a person and an injury, or two
 // emergency words), or one word that means nothing else, so "phone jammed, please help" stays a phone question.
 const ALONE = /ambulan|suicid|आत्महत्या|एम्बुल|एंबुल|اسعاف|انتحر|നെഞ്ച|ആംബുല|ആത്മഹത്യ|એમ્બ્યુ|આપઘાત|magpakamatay|himatay|humihinga|sinasaktan|unconscious|not breathing|cant breathe|7ari2|is3af|theepid|തീ ?പിടി|current lag|करंट लग|शॉक लग|not waking|nasusunog|يتنفس|सांस|साँस|श्वास|શ્વાસ|ശ്വാസ|حريق/;
