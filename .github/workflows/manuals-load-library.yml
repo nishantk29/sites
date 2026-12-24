@@ -4,7 +4,7 @@
 name: Manuals load library
 on:
   push:
-    branches: [claude/project-thread-rq4h8e]
+    branches: [claude/project-thread-rq4h8e, claude/manuals-home-library-17980668668675]
     paths: [sites/manuals/import/load-batch.txt]
 permissions:
   contents: read
@@ -39,6 +39,10 @@ jobs:
         run: |
           npx wrangler d1 execute manuals-library --remote --yes --json --file sync.sql > load.json
           jq '[.[].meta.rows_written // 0] | add' load.json | tee written.txt
+      - name: Update the counts the home page shows
+        run: |
+          npx wrangler d1 execute manuals-library --remote --yes --file db/schema.sql
+          npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
       - name: Rows after
         run: npx wrangler d1 execute manuals-library --remote --json --command "SELECT COUNT(*) AS n, COUNT(DISTINCT brand) AS brands, SUM(LENGTH(url)+LENGTH(title)+LENGTH(id)) AS bytes FROM docs" | jq -c '.[0].results[0]'
       - name: Open a sample of 200 new links

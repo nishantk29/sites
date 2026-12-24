@@ -14,3 +14,5 @@ CREATE TABLE IF NOT EXISTS docs (
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS docs_model ON docs (model_key);
 CREATE INDEX IF NOT EXISTS docs_url ON docs (url);
+-- Counts per brand for the home page, rewritten by the loading job after each batch (db/stats.sql).
+CREATE TABLE IF NOT EXISTS brand_stats (brand TEXT NOT NULL, brand_slug TEXT PRIMARY KEY, n INTEGER NOT NULL) WITHOUT ROWID;
