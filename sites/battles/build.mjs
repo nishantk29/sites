@@ -14,7 +14,7 @@ ${theme}
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-${preload ? `<link rel="preload" href="${preload}" as="font" type="font/woff2" crossorigin>\n` : ''}<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
@@ -27,6 +27,7 @@ const foot = `<!-- nk-footer {"credits":"battles"} --><!-- /nk-footer -->
 </body>
 </html>
 `;
-// css: the battle's own stylesheet (its headline font and colours). preload: that font's file.
+// css: the battle's own stylesheet (its headline font and colours). preload: the font's file, kept in the page data but not written:
+// a font preload link makes WebKit (Safari, iPhones) sometimes never fire load when the page is opened again at its own address (PR 412).
 export const page = ({ file, title, description, current, main, script, css, preload }) => (mkdirSync(new URL(`public/${file}`.replace(/[^/]+$/, ''), import.meta.url), { recursive: true }), writeFileSync(new URL(`public/${file}`, import.meta.url),
   `${head(title, description, css, preload)}\n${chrome(current)}\n${main}\n${script ? `<script type="module" src="${script}"></script>\n` : ''}${foot}`));

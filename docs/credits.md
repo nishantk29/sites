@@ -404,6 +404,20 @@ Reused code, fonts and data:
 
 Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded.
 
+## Table Tools
+
+`games/table-tools`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used.
+
 ## Two Truths
 
 `games/two-truths`
@@ -529,7 +543,8 @@ Reused code, fonts and data:
 - [OpenFreeMap (map style, tiles, fonts and sprites for the network map; free, no key)](https://openfreemap.org), Free service; attribution required (see the OpenFreeMap terms). Files: `public/map-view.js`, `public/mapgeo.js`
 - [OpenMapTiles (vector tile schema and the Positron and Dark styles)](https://openmaptiles.org), CC BY 4.0; attribution required. Files: `public/mapgeo.js`
 - [OpenStreetMap (map data behind the tiles)](https://www.openstreetmap.org/copyright), Open Database License (ODbL) 1.0; attribution required: © OpenStreetMap contributors. Files: `public/map-view.js`
-- [Barlow and Barlow Semi Condensed (typefaces for the text and the headings)](https://github.com/jpt/barlow), SIL Open Font License 1.1. Files: `public/fonts/barlow-400.woff2`, `public/fonts/barlow-700.woff2`, `public/fonts/barlow-semi-condensed-700.woff2`, `public/fonts/barlow-OFL.txt`
+- [Barlow (typeface for the text)](https://github.com/jpt/barlow), SIL Open Font License 1.1. Files: `public/fonts/barlow-400.woff2`, `public/fonts/barlow-700.woff2`, `public/fonts/barlow-OFL.txt`
+- [Chau Philomene One (typeface for the headings and the tiled wall)](https://fonts.google.com/specimen/Chau+Philomene+One), SIL Open Font License 1.1. Files: `public/fonts/chau-philomene-one-400.woff2`, `public/fonts/chau-philomene-one-OFL.txt`
 - [Geist (typeface bundled with the nk design system; the site's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
@@ -585,7 +600,7 @@ Reused code, fonts and data:
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
 - [Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)](https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1. Files: `public/fonts/instrument-sans-latin-var.woff2`, `public/fonts/instrument-sans-latin-ext-var.woff2`, `public/fonts/instrument-sans-OFL.txt`
 - [Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
-- [Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film](https://github.com/topojson/world-atlas), Public domain (Natural Earth); world-atlas ISC, three.js MIT. Files: `public/img/globe-film.webp`
+- [Natural Earth country outlines (1:110m, via world-atlas), for the shadow of a globe wrapped in film](https://github.com/topojson/world-atlas), Public domain (Natural Earth); world-atlas ISC. Files: `src/client/world.json`, `public/img/globe-light.webp`, `public/img/globe-dark.webp`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
 Uses TMDB data and image.tmdb.org images through a validated proxy.

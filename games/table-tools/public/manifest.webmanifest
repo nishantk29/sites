@@ -1,0 +1,10 @@
+{
+  "name": "Table Tools",
+  "short_name": "Table Tools",
+  "description": "Keep score, time turns and pick who starts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2A0B07",
+  "theme_color": "#2A0B07",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

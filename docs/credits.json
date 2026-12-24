@@ -619,6 +619,13 @@
    "note": "Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded."
   },
   {
+   "app": "games/table-tools",
+   "title": "Table Tools",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used."
+  },
+  {
    "app": "games/two-truths",
    "title": "Two Truths",
    "inspiredBy": [
@@ -1002,14 +1009,22 @@
      ]
     },
     {
-     "name": "Barlow and Barlow Semi Condensed (typefaces for the text and the headings)",
+     "name": "Barlow (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/jpt/barlow",
      "files": [
       "public/fonts/barlow-400.woff2",
       "public/fonts/barlow-700.woff2",
-      "public/fonts/barlow-semi-condensed-700.woff2",
       "public/fonts/barlow-OFL.txt"
+     ]
+    },
+    {
+     "name": "Chau Philomene One (typeface for the headings and the tiled wall)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
+     "files": [
+      "public/fonts/chau-philomene-one-400.woff2",
+      "public/fonts/chau-philomene-one-OFL.txt"
      ]
     },
     {
@@ -1187,11 +1202,13 @@
      ]
     },
     {
-     "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
-     "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
+     "name": "Natural Earth country outlines (1:110m, via world-atlas), for the shadow of a globe wrapped in film",
+     "licence": "Public domain (Natural Earth); world-atlas ISC",
      "url": "https://github.com/topojson/world-atlas",
      "files": [
-      "public/img/globe-film.webp"
+      "src/client/world.json",
+      "public/img/globe-light.webp",
+      "public/img/globe-dark.webp"
      ]
     },
     {

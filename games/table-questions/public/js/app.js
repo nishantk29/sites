@@ -338,7 +338,7 @@ function openHelp(e) {
 function backTo(screen) {
   if (current === 'online' && online.inPlay) {
     stack.push('online');
-    document.querySelector('.f-menu-btn')?.click();
+    document.querySelector('.f-nav-btn, .f-menu-btn')?.click();
     return;
   }
   if (current === 'online') return online.back();

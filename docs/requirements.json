@@ -1542,20 +1542,74 @@
     },
     {
       "id": "R-173",
-      "rule": "Card games play on one screen: your hand, the table and your buttons are visible together, and Spades bidding happens with your hand in view (packages/card-table/felt.css)",
-      "source": "owner ask 2026-12-23",
+      "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
+      "source": "owner ask 2026-12-24",
       "scope": "all",
-      "check": "games/spades/test/shape.test.js",
+      "check": "sites/manuals/test/ink.test.mjs",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-174",
-      "rule": "In play, the shared table look tints secondary buttons but never a chosen option (pressed, checked or selected), so a game's own chosen style stays readable in light and dark.",
+      "rule": "Battles, the reading section under each page (all ten pages): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
-      "check": "scripts/kit.test.mjs",
+      "check": "sites/battles/test/layout.test.mjs",
       "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-175",
+      "rule": "Battles on a phone held sideways: Back, Play and Next are on the first screen, in a bar pinned to the foot of the picture's column, on every battle page.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-176",
+      "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/table-tools/test/shape.test.js",
+      "status": "enforced",
+      "note": "Released on the owner's yes, 2026-12-24. Still not listed on Game Night."
+    },
+    {
+      "id": "R-177",
+      "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/table-tools/test/games.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-178",
+      "rule": "NYC Trains' station sign is a wall of cut tile that spells the nearest saved station, with trains crossing as tile and a bike for a dock",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/wall.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-179",
+      "rule": "Reelmap's art is the shadow of a globe, lit by one lamp for each service, opening on the country with the answer",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/reelmap/test/shadow.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-180",
+      "rule": "Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
       "note": ""
     }
   ]
