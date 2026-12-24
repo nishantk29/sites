@@ -1,6 +1,7 @@
 // Builds the static data the app ships with, from official static GTFS:
 //   MTA subway  https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip
 //   MTA LIRR    https://rrgtfsfeeds.s3.amazonaws.com/gtfslirr.zip
+//   MTA stations https://data.ny.gov/resource/39hk-dx4f.json  (Daytime Routes: which lines are regular at a station)
 //   PATH        https://files.mobilitydatabase.org/mdb-517/latest.zip (Mobility Database mirror of the
 //               PANYNJ/Trillium feed; the producer URL was returning HTTP 500 when this was written)
 // Usage: node scripts/build-data.mjs [cacheDir]
@@ -10,6 +11,7 @@ import path from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { SUBWAY_ROUTE_FEED } from '../src/lib/feeds.js';
 import { parseCsv, PATH_CODES } from './gtfs-lib.mjs';
+import { countDaytime, regularPairs, splitRoutes } from './regular-service.mjs';
 
 const SOURCES = {
   subway: 'https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip',
@@ -42,37 +44,64 @@ function meters(a, b) {
 }
 const round5 = (n) => Math.round(n * 1e5) / 1e5;
 
+// The MTA's station list (data.ny.gov 39hk-dx4f): its "Daytime Routes" say which lines a rider is told stop at a station.
+async function mtaDaytime() {
+  const file = path.join(cacheDir, 'mta-stations.json');
+  if (!fs.existsSync(file)) {
+    const res = await fetch('https://data.ny.gov/resource/39hk-dx4f.json?$limit=2000');
+    if (!res.ok) throw new Error(`mta stations: HTTP ${res.status}`);
+    fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+  }
+  return new Map(JSON.parse(fs.readFileSync(file, 'utf8')).map((r) => [r.gtfs_stop_id, new Set(String(r.daytime_routes || '').split(/\s+/).filter(Boolean))]));
+}
+
 async function subway() {
   const z = await getZip('subway');
   const routes = csv(z, 'routes.txt');
-  const trips = new Map(csv(z, 'trips.txt').map((t) => [t.trip_id, t.route_id]));
+  const trips = new Map(csv(z, 'trips.txt').map((t) => [t.trip_id, { route: t.route_id, service: t.service_id }]));
   const stops = csv(z, 'stops.txt');
-  const parentRoutes = new Map();
-  for (const st of csv(z, 'stop_times.txt')) {
-    const r = trips.get(st.trip_id); if (!r) continue;
-    const parent = st.stop_id.replace(/[NS]$/, '');
-    if (!parentRoutes.has(parent)) parentRoutes.set(parent, new Set());
-    parentRoutes.get(parent).add(r);
+  // Regular service (see regular-service.mjs): the MTA's own daytime routes decide `routes`; the rest the schedule has
+  // stopping there go in `also`, which directions and live arrivals still use.
+  const parentOf = (id) => id.replace(/[NS]$/, '');
+  const stopTimes = csv(z, 'stop_times.txt');
+  const heuristic = new Map();
+  for (const key of regularPairs(countDaytime(stopTimes, trips, parentOf))) {
+    const [parent, r] = key.split('|');
+    if (!heuristic.has(parent)) heuristic.set(parent, new Set());
+    heuristic.get(parent).add(r);
   }
+  const allRoutes = new Map();
+  for (const st of stopTimes) {
+    const t = trips.get(st.trip_id); if (!t) continue;
+    const parent = parentOf(st.stop_id);
+    if (!allRoutes.has(parent)) allRoutes.set(parent, new Set());
+    allRoutes.get(parent).add(t.route);
+  }
+  const mta = await mtaDaytime();
+  const split = new Map([...allRoutes].map(([parent, rs]) => [parent, splitRoutes(rs, mta.get(parent), heuristic.get(parent) || new Set())]));
   const parents = stops.filter((s) => s.location_type === '1').map((s) => ({
     id: s.stop_id, name: s.stop_name, lat: +s.stop_lat, lon: +s.stop_lon,
-    routes: [...(parentRoutes.get(s.stop_id) || [])],
+    routes: [...(split.get(s.stop_id)?.routes || [])], also: [...(split.get(s.stop_id)?.also || [])],
   })).filter((p) => p.routes.length);
   // Merge platforms of one complex: same name and within 250 m (e.g. Times Sq-42 St).
   const stations = [];
   for (const p of parents) {
     const hit = stations.find((s) => s.name === p.name && meters(s, p) < 250);
-    if (hit) { hit.stopIds.push(p.id); for (const r of p.routes) if (!hit.routes.includes(r)) hit.routes.push(r); }
-    else stations.push({ name: p.name, lat: p.lat, lon: p.lon, stopIds: [p.id], routes: [...p.routes] });
+    if (hit) { hit.stopIds.push(p.id); for (const r of p.routes) if (!hit.routes.includes(r)) hit.routes.push(r); for (const r of p.also) if (!hit.also.includes(r)) hit.also.push(r); }
+    else stations.push({ name: p.name, lat: p.lat, lon: p.lon, stopIds: [p.id], routes: [...p.routes], also: [...p.also] });
   }
   const order = new Map(routes.map((r, i) => [r.route_id, Number(r.route_sort_order) || i]));
   return {
     routes: routes.map((r) => ({ sys: 'subway', id: r.route_id, short: r.route_short_name, name: r.route_long_name, color: r.route_color, text: r.route_text_color })),
     stations: stations.map((s) => {
-      const routes = s.routes.sort((a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99));
+      const byOrder = (a, b) => (order.get(a) ?? 99) - (order.get(b) ?? 99);
+      const routes = s.routes.sort(byOrder);
+      // A route that is regular in one platform's complex but only `also` in another stays regular.
+      const also = s.also.filter((r) => !routes.includes(r)).sort(byOrder);
+      // Live arrivals come from every route that stops here, so `feeds` covers `also` too.
       return {
         id: `sub:${s.stopIds[0]}`, sys: 'subway', name: s.name, lat: round5(s.lat), lon: round5(s.lon),
-        stopIds: s.stopIds, routes, feeds: [...new Set(routes.map((r) => SUBWAY_ROUTE_FEED[r]).filter(Boolean))],
+        stopIds: s.stopIds, routes, ...(also.length ? { also } : {}), feeds: [...new Set([...routes, ...also].map((r) => SUBWAY_ROUTE_FEED[r]).filter(Boolean))],
       };
     }),
   };
