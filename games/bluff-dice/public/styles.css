@@ -92,8 +92,9 @@ button,input,select,textarea,summary{font-family:inherit}
 .seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs);font-weight:600}
 .mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
 
-.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;padding:0}
-.counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
+.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s1);margin:0;padding:0}
+.counts li{min-height:var(--f-s6);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
+.holding{margin:0;font-weight:600;text-align:center}
 .counts .now{background:var(--paper-2);font-weight:900}
 
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */

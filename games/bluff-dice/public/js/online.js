@@ -5,7 +5,7 @@ import { codeFromLink, roomClient } from '../rooms/client.js';
 import { againRow, lobbyScreen, roomBar, roomMenu, roomsScreen, settingsPanel, waitingNote } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
 import { bidLegal, suggestedBid } from './rules.js';
-import { bidWords, diceHtml, dieHtml, esc, faceName, revealLines } from './dice.js';
+import { bidWords, diceHtml, dieHtml, esc, faceName, holding, revealLines } from './dice.js';
 import { mountMenu } from './play.js';
 
 let showing = false;
@@ -115,6 +115,7 @@ function bidder(g) {
       <button type="button" class="f-btn f-btn--secondary mini" data-act="on-qty" data-delta="1" ${pick.qty >= max ? 'disabled' : ''} aria-label="More dice">More</button>
     </div>
     <div class="faces" role="group" aria-label="Face">${faces}</div>
+    ${g.mine?.length ? `<p class="holding" aria-live="polite">${holding(g.mine, pick.face, g.palifico, max)}</p>` : ''}
   </div>`;
 }
 
