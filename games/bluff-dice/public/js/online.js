@@ -111,11 +111,10 @@ function bidder(g) {
     ${opening}
     <div class="stepper">
       <button type="button" class="f-btn f-btn--secondary mini" data-act="on-qty" data-delta="-1" ${pick.qty <= 1 ? 'disabled' : ''} aria-label="Fewer dice">Fewer</button>
-      <b>${pick.qty}</b>
+      <b>${pick.qty}${g.mine?.length ? `<small class="holding" aria-live="polite">${holding(g.mine, pick.face, g.palifico, max)}</small>` : ''}</b>
       <button type="button" class="f-btn f-btn--secondary mini" data-act="on-qty" data-delta="1" ${pick.qty >= max ? 'disabled' : ''} aria-label="More dice">More</button>
     </div>
     <div class="faces" role="group" aria-label="Face">${faces}</div>
-    ${g.mine?.length ? `<p class="holding" aria-live="polite">${holding(g.mine, pick.face, g.palifico, max)}</p>` : ''}
   </div>`;
 }
 
