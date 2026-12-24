@@ -31,6 +31,12 @@ export const PLAN = {
   midway: ['trap', 'Broken codes told the Americans where to lie in wait.'],
 };
 
+// What each battle's picture on the home page is made of: a craft of its own place, or of the people who fought there.
+export const CRAFT = {
+  cannae: 'floor stones', 'red-cliffs': 'lacquer and gold', agincourt: 'wool on linen', panipat: 'enamel and gold', malta: 'inlaid marble',
+  austerlitz: 'cut glass', ayacucho: 'woven cloth', gettysburg: 'pieced cotton', adwa: 'coiled grass', midway: 'a plotting table',
+};
+
 export const ERAS = [['ancient', 'Ancient world'], ['early', '1400 to 1600'], ['c19', 'The 1800s'], ['c20', 'The 1900s']];
 export const REGIONS = [
   // box: west, north, east, south (degrees; east of 180 keeps counting up, so the Pacific is one piece)

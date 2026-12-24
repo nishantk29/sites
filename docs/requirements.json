@@ -1650,6 +1650,15 @@
     },
     {
       "id": "R-185",
+      "rule": "The Battles front page gives each battle a moving picture in a craft of its own place, no two alike, with a still under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/plates.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-186",
       "rule": "In every game the button you need next is on the phone screen without scrolling: score screens pin it, and front pages show every way to start",
       "source": "owner ask 2026-12-24",
       "scope": "all",
