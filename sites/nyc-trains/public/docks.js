@@ -1,6 +1,7 @@
 // Saved bike share docks: kept on this phone next to the saved stops, and shown on Your stops with live counts.
 import { esc } from './shared.js';
 import { dockLine } from './bike-layer.js';
+import { dockWall } from './dock-wall.js';
 
 export const DOCKS_KEY = 'nyc-trains:docks';
 export const MAX_DOCKS = 4;
@@ -12,6 +13,7 @@ export function dockCardsHtml(list, at, failed) {
   if (!list.length) return '';
   const when = at ? new Date(at * 1000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) : '';
   return `<h2 class="docks-title">Bike docks</h2>${list.map((d) => `<article class="card dock-card" data-testid="dock-card"><div class="dock-card-head"><h3>${esc(d.name)}</h3><button type="button" class="nk-btn nk-btn--secondary icon-only" data-dock-remove="${esc(d.id)}" aria-label="Remove ${esc(d.name)}" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`
+    + (d.b === null || !d.open ? '' : `<div class="dock-wall" data-dock-wall="${esc(d.id)}" aria-hidden="true"></div>`)
     + `<p class="dock-line">${d.b === null ? (failed ? 'Bike counts could not load.' : 'Loading bike counts…') : esc(dockLine(d.b, d.e, d.free, d.open))}</p></article>`).join('')}`
     + (at && (failed || Date.now() / 1000 - at > 180) ? `<p class="note">Bike counts as of ${esc(when)}.</p>` : '');
 }
@@ -48,6 +50,7 @@ export function initDockCards(box, visible) {
       return { id, name: d ? d[1] : `Dock ${id}`, b: S.s && i >= 0 ? S.s[i * 4] : null, e: S.s ? S.s[i * 4 + 1] : 0, free: S.s ? S.s[i * 4 + 2] : 0, open: S.s ? S.s[i * 4 + 3] : 1 };
     });
     box.innerHTML = dockCardsHtml(list, S.at, S.failed);
+    for (const d of list) dockWall(box.querySelector(`[data-dock-wall="${CSS.escape(d.id)}"]`), d);
   }
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-dock-remove]');
