@@ -4,7 +4,7 @@
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { newRoom, reduce, viewForPlayer, LATEST_RULES_VERSION } from '../public/js/room.js';
+import { newRoom, reduce, viewForPlayer, LATEST_RULES_VERSION, SPEAKER_SEES } from '../public/js/room.js';
 import { computeVersion, swVersion } from '../scripts/sw-version.mjs';
 
 const titles = {};
@@ -24,8 +24,8 @@ describe('house rule: the Boss sees the Syndicate only at 5-6, and lists follow 
   cites('audit-v2.test.js', 'audit: team sizes, deck and knowledge match the classic rules', 'audit: nothing in the table order gives a role away');
   cites('roles-sheet.test.js', 'what each side knows: the Syndicate know each other and the Boss; the Boss knows them only at 5-6');
 });
-describe('house rule: term limits (last Chancellor never; last Speaker only above five alive)', () => {
-  cites('rules.test.js', 'term limits: last Chancellor always barred');
+describe('house rule: term limits (last Steward never; last Speaker only above five alive)', () => {
+  cites('rules.test.js', 'term limits: last Steward always barred');
   cites('room.test.js', 'term limits are enforced on nomination');
   cites('audit-v2.test.js', 'audit: term limits', 'audit: exiled players do not count toward the five-or-fewer term-limit exception');
 });
@@ -33,8 +33,8 @@ describe('house rule: the third failed government enacts the top policy, no powe
   cites('room.test.js', 'unrest: three failed governments enact the top tile, ignore its power, reset the tracker and the term limits', 'the tracker resets whenever a policy is enacted');
   cites('audit-v2.test.js', 'audit: third failure enacts the top policy without a power, clears term limits, resets the tracker', 'audit: chaos at five Decrees ends the game');
 });
-describe('house rule: the Boss elected Chancellor after three Decrees wins for the Syndicate', () => {
-  cites('room.test.js', 'win: the Boss elected Chancellor after three Decrees (and not before)');
+describe('house rule: the Boss elected Steward after three Decrees wins for the Syndicate', () => {
+  cites('room.test.js', 'win: the Boss elected Steward after three Decrees (and not before)');
   cites('audit-v2.test.js', 'audit: the Boss elected at three Decrees wins before legislation; before three, not');
 });
 describe('house rule: executing the Boss wins for the Loyalists', () => {
@@ -61,6 +61,14 @@ describe('house rule: Restart keeps the room and re-deals on the latest rules', 
   cites('restart.test.js', 'restart keeps code, players, house, mode and host', 'a v1 room moves to the latest rules on restart');
   cites('audit-v2.test.js', 'audit: Restart works in every phase and brings everyone back at the latest rules');
 });
+describe('house rule: the Speaker never sees the third policy', () => {
+  test('a new room shows the Speaker two of the three drawn', () => {
+    cites('room.test.js', 'sealed third: the Speaker sees two, the Steward gets the other and the unseen one');
+    assert.equal(SPEAKER_SEES(newRoom('ABCDEF', 'hk')), 2);
+    assert.equal(SPEAKER_SEES({ rulesVersion: 2 }), 3);
+  });
+});
+
 describe('house rule: a room keeps the rulesVersion it was created with', () => {
   test('new rooms get the latest; a missing field reads as 1 and is never backfilled by joining, settings or viewing', () => {
     assert.equal(newRoom('ABCDEF', 'hk').rulesVersion, LATEST_RULES_VERSION);
