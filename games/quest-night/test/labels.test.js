@@ -9,7 +9,7 @@ import { lintLabel, extractLabels, lintLiteral } from './kit/labels.mjs';
 
 const PUB = fileURLToPath(new URL('../public/', import.meta.url));
 // Words that may be capitalised inside a label: game, place and role names.
-const PROPER = ["Quest", "Night", "Game", "Merlin", "Lantern", "Assassin", "Mordred", "Percival", "Morgana", "Oberon", "Approve", "Reject", "Success", "Sabotage", "Evil", "Good"];
+const PROPER = ["Quest", "Night", "Game", "Watcher", "Lantern", "Hunter", "Shade", "Guard", "Mimic", "Stray", "Approve", "Reject", "Success", "Sabotage", "Evil", "Good"];
 // Strings that are not plain labels: keyboard keys, data values, prose, and named house rules.
 const NOT_LABELS = new Set([]);
 const SKIP_DIRS = new Set(['vendor', 'fonts', 'icons', 'art', 'img']);

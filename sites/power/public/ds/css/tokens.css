@@ -106,7 +106,7 @@
   --r-control: var(--nk-radius);
   --r-media: var(--nk-radius);
   --r-panel: var(--nk-radius); /* was 6px: every box is 4px now */
-  --r-button: var(--nk-radius);
+  --r-button: 20px; /* one button corner for every site and game (docs/buttons.md) */
   --control-h: var(--nk-control-h); /* every input, select, search field and button: 52px */
   /* Motion */
   --ease: cubic-bezier(.2, .8, .2, 1);

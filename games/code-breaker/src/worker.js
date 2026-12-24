@@ -1,4 +1,4 @@
-// Cloudflare Worker for Code Breaker. The game is solo and runs in the browser, so this only serves the static
+// Cloudflare Worker for Running Order. The game is solo and runs in the browser, so this only serves the static
 // files (Workers Static Assets; unknown paths get public/404.html with a 404) and adds the shared security headers.
 export const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000',

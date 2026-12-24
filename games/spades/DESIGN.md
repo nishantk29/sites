@@ -17,3 +17,10 @@ Choices made on purpose (read before changing the UI):
 
 Spades wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a midnight blue: a deep top and foot, a clear pale table by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Nothing is boxed: buttons are filled or plain, and the only white things are the cards.
 
+
+## The one-screen table (2026-12-23)
+
+The play screen is `public/felt.css` (the card games' shared sheet, from `packages/card-table`): score on top, the table with each
+player's card where they sit, then your status, hand and button. Bidding happens in the middle of the table with your hand in view,
+and the bid starts on the computer's own reading of the hand, so one tap on Bid is enough. Tap a card to lift it and again to play it.
+This replaces the four seat plates and the bid panel that pushed the hand off the screen.

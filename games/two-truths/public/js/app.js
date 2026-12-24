@@ -1,9 +1,9 @@
 // Screens for Two Truths. The rules live in engine.js; this file only draws them and runs the clock.
-// Steps inside a round: prompt -> discuss -> vote -> count -> names -> result, then final.
+// Steps inside a round: prompt -> discuss -> vote -> result, then final.
 import {
   MIN_PLAYERS, MAX_PLAYERS, NAME_MAX, SECONDS_OPTIONS, DEFAULT_SETTINGS,
   checkNames, createGame, nextPrompt, currentRound, scoreRound, isFinished, standings,
-  winnerLine, checkCount, timeLeft, formatClock,
+  winnerLine, timeLeft, formatClock,
 } from './engine.js';
 import { online } from './online.js';
 import { homeHtml, startMascot } from './home.js';
@@ -28,7 +28,6 @@ const state = {
   game: null,
   step: 'prompt',
   animate: false,   // the prompt card only slides in once per round
-  count: 0,
   picked: [],
   summary: null,    // { number, storyteller, gained } for the round just scored
   deadline: 0,
@@ -42,8 +41,8 @@ let clock = null;
 const saved = savedGame({ key: 'two-truths', version: 1 });
 const persist = () => {
   if (!state.game) return;
-  const { game, step, count, picked, summary, deadline } = state;
-  saved.save({ game, step, count, picked, summary, deadline });
+  const { game, step, picked, summary, deadline } = state;
+  saved.save({ game, step, picked, summary, deadline });
 };
 // Back steps back through the screens (home, setup, the game, How to play) and closes the menu first; it never drops a game.
 const stack = backStack({ onBack: (depth, screen) => backTo(depth === 0 ? 'home' : screen) });
@@ -105,6 +104,7 @@ function tick() {
   if (fill) fill.style.transform = `scaleX(${ms / total})`;
   if (ms <= 0) {
     stopClock();
+    state.picked = [];
     setStep('vote');
   }
 }
@@ -194,8 +194,7 @@ const views = {
       h('li', {}, 'The storyteller reads the prompt and says three things about themselves out loud. Two are true and one is a lie. Tap ', h('strong', {}, 'Skip prompt'), ' for a different one.'),
       h('li', {}, 'The storyteller taps ', h('strong', {}, 'Start the timer'), '. Everyone else asks them questions.'),
       h('li', {}, 'When time runs out, or someone taps ', h('strong', {}, 'Ready to vote'), ', everyone else says which statement they think is the lie.'),
-      h('li', {}, 'The storyteller says which one was the lie. Tap ', h('strong', {}, 'Count the guesses'), '.'),
-      h('li', {}, 'Tap the plus button once for each person who guessed right, then pick their names and tap ', h('strong', {}, 'Score the round'), '.'),
+      h('li', {}, 'The storyteller says which one was the lie. Tap the name of everyone who guessed it, then ', h('strong', {}, 'Score the round'), '.'),
       h('li', {}, 'Each right guess earns the guesser 1 point. The storyteller gets 1 point for each wrong guess.'),
       h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and then ', h('strong', {}, 'Host a game'), '. The storyteller marks the lie on their own phone, and everyone votes on theirs.'),
     ),
@@ -212,7 +211,7 @@ const views = {
       h('div', { class: 'name-field' },
         h('input', {
           id: `name-${i}`, class: 'field', type: 'text', maxlength: NAME_MAX, autocomplete: 'off',
-          autocapitalize: 'words', value: name,
+          autocapitalize: 'words', value: name, placeholder: 'Name',
           oninput: (e) => { s.names[i] = e.target.value; },
         }),
         s.names.length > MIN_PLAYERS
@@ -221,7 +220,7 @@ const views = {
       ),
     ));
 
-    const choices = (legend, name, options, current, pick) => h('fieldset', { class: 'choices' },
+    const choices = (legend, name, options, current, pick) => h('fieldset', { class: 'choices choices--row' },
       h('legend', { class: 'field-label' }, legend),
       options.map(([value, label]) => h('label', { class: 'choice' },
         h('input', { type: 'radio', name, value: String(value), checked: current === value, onchange: () => pick(value) }),
@@ -263,7 +262,9 @@ function newGame() {
 function resume() {
   const s = saved.load();
   if (!s) return newGame();
-  Object.assign(state, { game: s.game, step: s.step, count: s.count, picked: s.picked, summary: s.summary, deadline: s.deadline, animate: false });
+  // A game saved on the old counting screens comes back on the one screen that replaced them.
+  const step = s.step === 'count' || s.step === 'names' ? 'vote' : s.step;
+  Object.assign(state, { game: s.game, step, picked: s.picked || [], summary: s.summary, deadline: s.deadline, animate: false });
   state.setup.seconds = s.game.seconds;
   state.setup.rotations = s.game.rotations;
   stack.push('play');
@@ -349,8 +350,6 @@ function playView() {
     case 'prompt': return promptStep(round);
     case 'discuss': return discussStep(round);
     case 'vote': return voteStep(round);
-    case 'count': return countStep(round);
-    case 'names': return namesStep(round);
     case 'result': return resultStep();
     default: return promptStep(round);
   }
@@ -398,66 +397,19 @@ function discussStep(round) {
   ], [
     h('p', { class: 'note' }, 'Ready before time is up? Tap ', h('strong', {}, 'Ready to vote'), '.'),
     h('div', { class: 'spacer' }),
-    bottom(primary('Ready to vote', () => setStep('vote'))),
+    bottom(primary('Ready to vote', () => { state.picked = []; setStep('vote'); })),
   ]);
 }
 
+// The reveal and the count are one screen: the storyteller says which was the lie, then tap whoever picked it.
 function voteStep(round) {
-  return playScreen([
-    title('Vote'),
-    h('p', { class: 'lede' }, `Everyone except ${round.storyteller}, say out loud which statement you think is the lie. Then ${round.storyteller} tells you which one it was.`),
-  ], [
-    h('p', { class: 'note' }, `Guessing this round: ${round.guessers.join(', ')}.`),
-    h('div', { class: 'spacer' }),
-    bottom(primary('Count the guesses', () => {
-      state.count = 0;
-      setStep('count');
-    })),
-  ]);
-}
-
-function countStep(round) {
-  const max = round.guessers.length;
-  const out = h('output', { class: 'count', 'aria-live': 'polite' }, String(state.count));
-  const minus = h('button', { type: 'button', class: 'f-btn f-btn--secondary step', 'aria-label': 'One fewer' }, '−');
-  const plus = h('button', { type: 'button', class: 'f-btn f-btn--secondary step', 'aria-label': 'One more' }, '+');
-  const next = primary(state.count === 0 ? 'Score the round' : 'Pick the names', onNext);
-
-  function sync() {
-    out.textContent = String(state.count);
-    minus.disabled = state.count <= 0;
-    plus.disabled = state.count >= max;
-    next.textContent = state.count === 0 ? 'Score the round' : 'Pick the names';
-  }
-  minus.addEventListener('click', () => { state.count = Math.max(0, state.count - 1); sync(); });
-  plus.addEventListener('click', () => { state.count = Math.min(max, state.count + 1); sync(); });
-
-  function onNext() {
-    if (state.count === 0) return scoreAndFinish([]);
-    state.picked = [];
-    setStep('names');
-  }
-
-  sync();
-  return playScreen([
-    title('How many guessed right?'),
-    h('p', { class: 'lede' }, `Tap the plus button once for each person who picked the lie. ${max} people guessed.`),
-  ], [
-    h('div', { class: 'stepper' }, minus, out, plus),
-    h('div', { class: 'spacer' }),
-    bottom(next, secondary('Back', () => setStep('vote'))),
-  ]);
-}
-
-function namesStep(round) {
-  const need = state.count;
-  const full = state.picked.length >= need;
   const chips = round.guessers.map((name, i) => {
     const on = state.picked.includes(name);
     const input = h('input', {
-      type: 'checkbox', checked: on, disabled: !on && full,
+      type: 'checkbox', checked: on, 'data-refocus': `chip-${i}`,
       onchange: () => {
         state.picked = on ? state.picked.filter((n) => n !== name) : [...state.picked, name];
+        // Focus stays on the input so keyboard users keep their place.
         render({ focus: `[data-refocus="chip-${i}"]` });
       },
     });
@@ -467,21 +419,15 @@ function namesStep(round) {
       h('span', { class: 'chip-name' }, name),
     );
   });
-  // Focus targets the input so keyboard users keep their place.
-  chips.forEach((label, i) => label.querySelector('input').setAttribute('data-refocus', `chip-${i}`));
 
-  const ready = checkCount(need, round.guessers.length) && state.picked.length === need;
   return playScreen([
-    title('Who guessed right?'),
-    h('p', { class: 'lede' }, need === 1 ? 'Tap the person who picked the lie.' : `Tap the ${need} people who picked the lie.`),
+    title('Which one was the lie?'),
+    h('p', { class: 'lede' }, `Everyone except ${round.storyteller}, say your guess out loud. Then ${round.storyteller} says which one was the lie.`),
   ], [
+    h('p', { class: 'field-label' }, 'Tap everyone who guessed it'),
     h('div', { class: 'chips' }, chips),
-    h('p', { class: 'note', 'aria-live': 'polite' }, `Picked ${state.picked.length} of ${need}.`),
     h('div', { class: 'spacer' }),
-    bottom(
-      primary('Score the round', () => scoreAndFinish(state.picked), !ready),
-      secondary('Back', () => setStep('count')),
-    ),
+    bottom(primary(state.picked.length ? 'Score the round' : 'Nobody guessed it', () => scoreAndFinish(state.picked))),
   ]);
 }
 

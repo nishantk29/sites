@@ -11,7 +11,7 @@ import * as device from '../rooms/device.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet, confirmSheet } from './play.js';
 import { CATEGORIES } from './words.js';
 import { SHAPES, SIZES } from './shapes.js';
-import { board, pad, hasDraft, newDraft, shapeIcon, colorOf } from './board.js';
+import { board, pad, replay, hasDraft, newDraft, shapeIcon, colorOf } from './board.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 
@@ -499,18 +499,25 @@ function voteBody(v, voterId, onLock) {
     })), lock];
 }
 
+// The drawing on the vote screen: picking a player lights up their marks, and Replay shows the order it was built in.
+function studyBoard(v) {
+  const svg = board(v.marks, v.players, canvasLabel(v), S.ui.pick);
+  const who = h('p', { class: 'muted replay-who', 'aria-live': 'polite' });
+  return [svg, btn('Replay the drawing', () => replay(svg, v.marks, v.players, (t) => { who.textContent = t; })), who];
+}
+
 function voteScreen(v, meId, isLocal) {
   if (isLocal) {
     const voter = v.players.find((p) => !v.voted.includes(p.id));
     if (!S.ui.show) return passScreen(v, voter.name, () => { S.ui.show = true; render(); }, 'Start my vote', `Hand the phone to ${voter.name} to vote in secret. Everyone else, look away.`);
-    return playScreen([errorBox(), title(`${voter.name}, who is the imposter?`)], board(v.marks, v.players, canvasLabel(v)),
+    return playScreen([errorBox(), title(`${voter.name}, who is the imposter?`)], studyBoard(v),
       [...voteBody(v, voter.id, (pick) => send({ type: 'vote', by: voter.id, target: pick })), drawingAsText(v)]);
   }
   if (v.voted.includes(meId)) {
     return playScreen([roomBar(), errorBox(), title('Vote locked in')], board(v.marks, v.players, canvasLabel(v)),
       [h('p', { class: 'status', role: 'status' }, `${v.voted.length} of ${v.players.length} have voted.`), h('div', { class: 'spacer' }), S.st.me.host ? btn('Skip waiting', () => send({ type: 'force' })) : null]);
   }
-  return playScreen([roomBar(), errorBox(), title('Who is the imposter?')], board(v.marks, v.players, canvasLabel(v)),
+  return playScreen([roomBar(), errorBox(), title('Who is the imposter?')], studyBoard(v),
     [...voteBody(v, meId, (pick) => send({ type: 'vote', target: pick })), drawingAsText(v)]);
 }
 

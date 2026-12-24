@@ -1,42 +1,36 @@
-# Code Breaker rules
+# Running Order rules
 
 These rules are the single source of truth. `public/js/engine.js` and `test/engine.test.js` follow this file.
 
 ## Setup
 
-1. One player, one phone. There is no daily puzzle, no streak and no timer: play any time, as many cases as you like.
-2. Pick a rank. Each rank sets the slots, the symbols in play, whether a symbol may repeat, and the guess limit.
+1. One player, one phone. No daily puzzle, streak or timer.
+2. The game picks a secret order for a train of freight cars, and lines the same cars up behind the engine in another order.
+3. Every car is different: Coal, Milk, Post, Logs, Hay, Sheep, Ice. A level uses the first 5, 6 or 7.
 
-| Rank | Level | Slots | Symbols | Repeats | Guesses |
-| --- | --- | --- | --- | --- | --- |
-| Rookie | Easy | 4 | 6 | no | 10 |
-| Detective | Medium | 4 | 6 | yes | 10 |
-| Inspector | Hard | 4 | 8 | yes | 10 |
-| Legend | Expert | 5 | 8 | yes | 12 |
+| Level | Cars | Trains |
+| --- | --- | --- |
+| Branch line | 5 | 7 |
+| Main line | 6 | 8 |
+| Goods yard | 7 | 9 |
 
-3. The default rank is Detective. The last rank you chose is remembered on this device.
-4. The game deals a secret code of symbols (pegs) and a vault dossier (a codename and a short brief). There are eight pegs, each with its own colour, letter and shape: Ruby R circle, Blue B square, Green G triangle, Yellow Y diamond, Purple P hexagon, Amber A star, Teal T cross, Pink M pentagon. A rank uses the first 6 or 8 of them.
+4. Main line is the default. The last level you chose is remembered on this device.
 
-## Guessing
+## Playing
 
-1. Fill every slot of the row, then tap **Check guess**. A guess needs exactly as many pegs as the rank has slots, and every peg must belong to the rank.
-2. On Rookie a guess may not repeat a peg. The other ranks allow repeats.
-3. Each guess gets feedback: one exact for every peg that is the right symbol in the right slot, and one misplaced for every other peg that is a right symbol in the wrong slot. Matches are paired one for one, so a symbol the code holds twice earns at most two feedback pegs however often you guess it. Feedback never says which peg earned it.
-4. The case is won when every slot is exact. It is lost when the guess limit is used up without a win. A closed case accepts no more guesses.
+1. The only move is to swap two cars.
+2. **Send the train** to check your order. You are told three numbers that add up to the number of cars:
+   - **In place**: cars exactly where they belong.
+   - **Move forward**: cars that belong nearer the engine.
+   - **Move back**: cars that belong nearer the tail.
+3. You are never told which car is which.
+4. An order you have already sent cannot be sent again.
+5. You win when every car is in place. You lose when the last train goes out wrong, and the game shows the order.
 
-## Hints
+## Tips
 
-1. Up to 3 hints per case. A hint is optional, is counted in the case file, and never costs anything.
-2. A hint either rules out one symbol that is not in the code (and not already ruled out), or reveals one slot that is not yet confirmed. Hints alternate, starting with ruling out a symbol; when one kind has nothing left the other is used. If neither can be given, the game says so and the hint is not spent.
-3. A revealed slot is locked into the row and cannot be changed.
+Up to 2 per game. A tip moves one car to its true place (swapping it with whatever was there) and pins it, so it cannot be moved.
 
-## Fresh cases
+## Orders still fit
 
-1. The game remembers the codes and dossiers you played in the last 4 hours on this device, and does not deal them again. If every code in a rank was played inside that window, the one played longest ago comes back.
-2. Your case in progress is saved on this device. Going home never loses it: you can resume it or start a new case.
-
-## Case file
-
-1. During play and in the final reveal the case file lists every step in order: the case opening, each guess with its feedback and a plain-language deduction, each hint, and the ending.
-2. After each step it states how many codes still fit all the clues known so far.
-3. On a win it states how many guesses (and hints) it took; on a loss it reveals the code.
+Under each sent train the game shows how many orders agree with every answer up to that train.

@@ -5,7 +5,7 @@
       "id": "clue",
       "visible": true,
       "kind": "game",
-      "name": "Clue Board",
+      "name": "Top Rung",
       "href": "https://clueboard.hatethespurs.com",
       "players": "2-10 players plus a Host",
       "min": 2,
@@ -18,14 +18,14 @@
         "one-phone",
         "own-phones"
       ],
-      "tag": "Buzz in from your phone and answer the clues.",
-      "about": "A trivia game with a board of six categories and five clues each. Pick a clue, buzz in on your phone, and the Host judges your answer. There are wager clues, a second round worth double and a final clue with secret wagers. Play alone or in teams, with a room code or on one phone, and put the board on a TV if you like.",
+      "tag": "Climb the ladders, bank your points, steal the misses.",
+      "about": "A trivia game for a group. Six ladders of five questions each. On your turn, climb a ladder and bank your points or risk them on the next rung. Miss, and anyone else can buzz in and take the pot. The Host reads and judges. Play alone or in teams, with a room code or on one phone, and put the board on a TV if you like.",
       "alt": [
         "Trivia",
         "Quiz",
-        "Quiz show",
-        "Trivia board",
-        "Buzzer"
+        "Buzzer",
+        "Party",
+        "Ladders"
       ],
       "color": "#4F6D8F",
       "ink": "#FFFFFF",
@@ -37,7 +37,7 @@
     "old": []
   },
   "credits": {
-    "title": "Clue Board",
+    "title": "Top Rung",
     "inspiredBy": [],
     "reusedCode": [
       {
@@ -59,8 +59,7 @@
         ]
       }
     ],
-    "note": "A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.",
-    "needsReview": true
+    "note": "An original trivia game: the ladder, the pot and the steal were designed for it."
   },
   "template": {
     "kind": "game",

@@ -12,6 +12,8 @@ import { MASCOT } from './mascot.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet } from './play.js';
 
 const app = document.getElementById('app');
+// Each screen starts at its top: the browser must not restore an old scroll position when Back rewinds the history.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -109,22 +111,22 @@ function setupScreen() {
   const form = h('form', { class: 'stack', id: 'tq-setup', onsubmit: onStart },
     choiceGroup('Crowd', 'crowd', CROWDS.map((c) => [c, CROWD_LABELS[c]]), state.crowd),
     choiceGroup('Level', 'level', levelOptions(), state.level),
-    h('p', { class: 'note' }, 'Mix takes questions from all four levels.'),
-    h('label', { class: 'field' },
-      h('span', {}, 'People at the table'),
-      h('input', { class: 'field-input', type: 'number', name: 'people', inputmode: 'numeric', min: MIN_PEOPLE, max: MAX_PEOPLE, value: state.people }),
-      h('span', { class: 'note' }, `${MIN_PEOPLE} to ${MAX_PEOPLE} people.`)),
-    h('label', { class: 'field' },
-      h('span', {}, 'Names (optional)'),
-      h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
-      h('span', { class: 'note' }, 'One name per line. If you add names, the Pick someone button chooses from them.')),
+    h('details', { class: 'who' },
+      h('summary', {}, 'Names for Pick someone (optional)'),
+      h('label', { class: 'field' },
+        h('span', {}, 'Names'),
+        h('textarea', { class: 'field-input', name: 'names', rows: '4' }, state.names.join('\n')),
+        h('span', { class: 'note' }, 'One name per line.')),
+      h('label', { class: 'field' },
+        h('span', {}, 'Or just how many people'),
+        h('input', { class: 'field-input', type: 'number', name: 'people', inputmode: 'numeric', min: MIN_PEOPLE, max: MAX_PEOPLE, value: state.people }),
+        h('span', { class: 'note' }, `${MIN_PEOPLE} to ${MAX_PEOPLE}.`))),
     h('div', { class: 'stack' },
       h('button', { class: 'f-btn f-btn--primary', type: 'submit' }, 'Start game'),
       h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => goBack('start') }, 'Back')));
   return [
     h('main', { id: 'main', class: 'f-page f-page--narrow' },
       h('h1', { class: 'screen-title', tabindex: '-1' }, 'Who is at the table?'),
-      h('p', { class: 'lede' }, `Pick the crowd and the level. ${MIN_PEOPLE} to ${MAX_PEOPLE} people can play.`),
       form),
   ];
 }
@@ -178,7 +180,13 @@ function playBar() {
   return bar;
 }
 
-const metaText = () => `${CROWD_LABELS[state.session.crowd]} / ${LEVEL_LABELS[state.session.level]}`;
+const metaText = () => `${CROWD_LABELS[state.session.crowd]} questions`;
+
+// The level changes right on the play screen: each level keeps its own deck and place.
+function levelRow() {
+  els.levels = LEVEL_OPTIONS.map((l) => h('button', { type: 'button', class: 'f-btn f-btn--secondary level', 'data-level': l, onclick: () => { setLevel(state.session, l); showCard(); } }, LEVEL_LABELS[l]));
+  return h('div', { class: 'levels', role: 'group', 'aria-label': 'Level' }, els.levels);
+}
 
 function playScreen() {
   els.saved = h('button', { class: 'f-btn f-btn--secondary', type: 'button', onclick: () => visit('saved') }, 'Saved');
@@ -192,6 +200,7 @@ function playScreen() {
       top,
       h('div', { class: 'f-pane f-pane--lead' },
         h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
+        levelRow(),
         h('article', { class: 'f-box qcard' }, els.question)),
       h('div', { class: 'f-pane f-pane--side' },
         els.pick,
@@ -212,6 +221,7 @@ function showCard() {
   els.question.textContent = card.text;
   els.question.dataset.size = card.text.length > 70 ? 'long' : 'short';
   els.meta.textContent = metaText();
+  for (const b of els.levels) b.setAttribute('aria-pressed', String(b.dataset.level === state.session.level));
   els.pick.textContent = '';
   els.status.textContent = '';
   paintKeep();

@@ -39,7 +39,7 @@ function guide() {
   <ul>
     <li>The Host opens the table on their phone and sets the mode, the special roles and the seat order to match the real table.</li>
     <li>The Host plays too and gets a card. The house rule Host sits out is off by default. When it is on, the Host gets no card and sees the whole deal.</li>
-    <li>With Mixed or One phone, the Host enters only what the whole table already sees: votes, Sabotage cards played and the Assassin’s pick.</li>
+    <li>With Mixed or One phone, the Host enters only what the whole table already sees: votes, Sabotage cards played and the Hunter’s pick.</li>
     <li>The Host reads the opening script below, then each phase script on the Host tab.</li>
   </ul>
   <h2>The key</h2>
@@ -50,22 +50,22 @@ function guide() {
   <table><tr><th>Role</th><th>Card</th><th>Side</th><th>Sees</th></tr>${roles}</table>
   <h2>Party sizes and cards by table size</h2>
   <table><tr><th>Players</th><th>Loyal cards</th><th>Evil cards</th><th>Votes</th><th>Party sizes, quests 1 to 5</th></tr>${rows}</table>
-  <p class="note">* Quest 4 at 7 or more players needs two Sabotage cards to fail. Five rejected parties in a row on one quest and the Minions of Mordred win.</p>
+  <p class="note">* Quest 4 at 7 or more players needs two Sabotage cards to fail. Every rejected party costs a day. Lose all eight days and the Turncoats win.</p>
   <p class="note">${RECOMMENDED_NOTE} The app’s lobby lists the exact cards for any mix.</p>
   <h2>Setup</h2><p>With Mixed or One phone, set up the parts you set to Physical.</p><ol>
   <li>If the role cards are physical, pull them for your table (see the table above). Shuffle them face down and deal one to each player. Look at your own card in secret.</li>
   <li>If the votes are physical, give each player one approve card and one reject card. If the quest cards are physical, put them near the table.</li>
   <li>Choose the first leader at random (the app’s coin or picker works). The crown passes left after every rejected party and every quest.</li>
-  <li>Read the opening script below, then play: the leader names a party, everyone votes at once, each party member plays one quest card face down (Loyal Servants must play Success), and the leader shuffles and turns them over. The Host enters the result in the app.</li></ol>
+  <li>Read the opening script below, then play: the leader names a party, everyone votes at once, each party member plays one quest card face down (Companions must play Success), and the leader shuffles and turns them over. The Host enters the result in the app.</li></ol>
   <h2>Opening script (eyes closed, read aloud by the Host)</h2><ol class="script">${script}</ol>
-  <p class="note">Leave out the lines about roles that are not in your game, and “except Oberon” or “except Mordred” when that role is out. Quest Night is an original game in the family of hidden-traitor quest games. Its names, wording and art are its own.</p></section>`;
+  <p class="note">Leave out the lines about roles that are not in your game, and “except the Stray” or “except the Shade” when that role is out. Quest Night is an original game in the family of hidden-traitor quest games. Its names, wording and art are its own.</p></section>`;
 }
 
 const card = (cls, icon, name, side, blurb) => `<div class="c ${cls}"><div class="ci">${cls === 'good' || cls === 'evil' ? art(cls, 'crest') : ''}<span class="side">${side}</span>${icon}<b>${name}</b><small>${blurb || ''}</small></div></div>`;
 function cardsSheet() {
   const roles = [['merlin', 1], ['percival', 1], ['servant', 4], ['assassin', 1], ['morgana', 1], ['mordred', 1], ['oberon', 1], ['minion', 3]];
   const out = [];
-  for (const [id, k] of roles) for (let i = 0; i < k; i++) { const r = ROLES[id]; out.push(card(r.side, glyph(r.icon), r.name, r.side === 'good' ? 'Loyal Servants' : 'Minions of Mordred', r.blurb)); }
+  for (const [id, k] of roles) for (let i = 0; i < k; i++) { const r = ROLES[id]; out.push(card(r.side, glyph(r.icon), r.name, r.side === 'good' ? 'Companions' : 'Turncoats', r.blurb)); }
   for (let i = 0; i < 10; i++) out.push(card('good', art('approve'), 'Approve', 'Vote', 'Send this party.'));
   for (let i = 0; i < 10; i++) out.push(card('evil', art('reject'), 'Reject', 'Vote', 'Not this party.'));
   for (let i = 0; i < 5; i++) out.push(card('good', art('chalice'), 'Success', 'Quest', 'Loyal players always play this.'));

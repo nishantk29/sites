@@ -9,6 +9,8 @@ if (canvas && sections.length && !matchMedia('(prefers-reduced-motion: reduce)')
   const show = () => document.documentElement.classList.add('has-stage');
   const start = () => import('./stage-3d.js').then((m) => m.mount(canvas, sections, { show })).catch(off);
   // the first screen is all words and pictures, so the 3D waits for them and for the page to be idle
-  const later = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
-  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+  let queued = false;
+  const later = () => { if (queued) return; queued = true; if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 200); };
+  // Safari can leave a page forever loading, so the 3D does not wait more than a few seconds for that
+  if (document.readyState === 'complete') later(); else { addEventListener('load', later, { once: true }); setTimeout(later, 4000); }
 }
