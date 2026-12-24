@@ -13,7 +13,8 @@
    "body": "legislature",
    "does": "Wrote the law and agreed in 2026 to give two more years.",
    "s": [
-    "delay"
+    "delay",
+    "schools:sen"
    ]
   },
   {
@@ -27,7 +28,8 @@
    "body": "mayor",
    "does": "Asked for more time, and decides how much money goes to it.",
    "s": [
-    "delay"
+    "delay",
+    "budget:charter236"
    ]
   },
   {
@@ -35,7 +37,8 @@
    "does": "The school system hires teachers and builds or converts rooms.",
    "s": [
     "plan",
-    "class"
+    "class",
+    "schools:class"
    ]
   },
   {
@@ -151,6 +154,23 @@
    "title": "City Charter, sections 254 and 255: adoption and veto",
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "schools:sen": {
+   "title": "New law gives the city more time on class sizes",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/newsroom/press-releases/2026/joseph-p-addabbo-jr/addabbo-announces-new-law-provide-new-york-city",
+   "date": "2026-07-21"
+  },
+  "budget:charter236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "schools:class": {
+   "title": "Annual report on the State class size caps",
+   "publisher": "NYC Public Schools",
+   "url": "https://infohub.nyced.org/docs/default-source/default-document-library/annual-report-on-implementation.pdf",
+   "date": "2026-11-16"
   }
  }
 }

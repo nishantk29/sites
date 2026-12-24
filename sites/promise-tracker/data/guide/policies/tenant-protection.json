@@ -30,7 +30,8 @@
    "body": "council",
    "does": "Must pass the larger changes, such as wider power to file liens on buildings with open violations.",
    "s": [
-    "deal"
+    "deal",
+    "laws-and-rules:leg"
    ]
   },
   {
@@ -158,6 +159,11 @@
    "publisher": "Rent Guidelines Board",
    "url": "https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/12/HNYC-2026.pdf",
    "date": "2026-12-08"
+  },
+  "laws-and-rules:leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
   }
  }
 }

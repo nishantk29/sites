@@ -99,5 +99,16 @@
    "publisher": "NYC Rules",
    "url": "https://rules.cityofnewyork.us/petition-an-agency"
   }
- }
+ },
+ "policies": [
+  "tenant-protection",
+  "tax-liens",
+  "faster-buses",
+  "street-safety",
+  "health",
+  "climate",
+  "worker-protections",
+  "small-business",
+  "grocery-stores"
+ ]
 }

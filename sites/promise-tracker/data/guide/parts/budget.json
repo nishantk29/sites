@@ -156,7 +156,18 @@
   }
  ],
  "policies": [
-  "free-buses"
+  "build-homes",
+  "tax-liens",
+  "free-buses",
+  "child-care",
+  "class-size",
+  "cuny",
+  "libraries",
+  "health",
+  "climate",
+  "grocery-stores",
+  "taxes",
+  "property-tax"
  ],
  "sources": {
   "charter236": {

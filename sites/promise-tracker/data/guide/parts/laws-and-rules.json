@@ -153,5 +153,8 @@
     ]
    }
   ]
- }
+ },
+ "policies": [
+  "fees-and-unfair-practices"
+ ]
 }

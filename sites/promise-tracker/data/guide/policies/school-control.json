@@ -13,7 +13,9 @@
    "body": "legislature",
    "does": "Extends or changes mayoral control by State law.",
    "s": [
-    "deal"
+    "deal",
+    "schools:mc",
+    "albany:home"
    ]
   },
   {
@@ -27,7 +29,8 @@
    "body": "mayor",
    "does": "Appoints the chancellor and a majority of the board while the law lasts.",
    "s": [
-    "deal"
+    "deal",
+    "schools:mc"
    ]
   },
   {
@@ -118,6 +121,18 @@
    "publisher": "Vital City",
    "url": "https://www.vitalcitynyc.org/mamdani-mayoral-control-parents-community-schools.md",
    "date": "2026-04-24"
+  },
+  "schools:mc": {
+   "title": "The history of mayoral control and what it means",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/education/2026/2026-october-history-of-mayoral-control-and-what-it-means-for-nyc.pdf",
+   "date": "2026-10-22"
+  },
+  "albany:home": {
+   "title": "Adopting local laws in New York State",
+   "publisher": "New York Department of State",
+   "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
+   "date": "2026-02-11"
   }
  }
 }

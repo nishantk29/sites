@@ -1,0 +1,134 @@
+{
+ "id": "property-tax",
+ "checked": "2026-12-24",
+ "line": "The assessment rules are written in State law. City Hall can design a reform, but Albany has to pass it.",
+ "what": {
+  "text": "Make property taxes fairer between kinds of homes and neighborhoods.",
+  "s": [
+   "focus"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Promised to send State lawmakers a plan.",
+   "s": [
+    "focus",
+    "budget:charter236"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Sets the City’s overall tax rates each year.",
+   "s": [
+    "budget:charter254"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Controls the assessment rules and caps on yearly increases.",
+   "s": [
+    "focus",
+    "albany:tax"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "A reform can be designed to raise the same total, moving who pays. No City proposal with figures has appeared.",
+   "s": [
+    "focus"
+   ]
+  },
+  {
+   "text": "In early 2026 the mayor raised a citywide property tax increase as a fallback, then released a May budget balanced without one.",
+   "s": [
+    "fallback",
+    "may"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The mayor said a plan would come within weeks. We found no bill sent to the State.",
+  "s": [
+   "focus"
+  ]
+ },
+ "for": [
+  {
+   "text": "The current system taxes similar homes very differently, and the caps on yearly increases favor some owners over others.",
+   "s": [
+    "focus"
+   ]
+  },
+  {
+   "text": "A tax fairness group says the City could fix some condo and co-op assessments by itself.",
+   "s": [
+    "focus"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Any revenue-neutral change means some owners pay more, which has kept lawmakers from sponsoring past plans.",
+   "s": [
+    "focus"
+   ]
+  },
+  {
+   "text": "A landlord group says a reform that does not lower taxes on rent-regulated buildings is wasted effort.",
+   "s": [
+    "focus"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Which homes would pay more or less is unknown until a plan is published.",
+   "s": [
+    "focus"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "albany"
+ ],
+ "sources": {
+  "focus": {
+   "title": "Mamdani, Eric Adams and the property tax plan",
+   "publisher": "New York Focus",
+   "url": "https://nysfocus.com/2026/03/02/mamdani-eric-adams-property-tax-plan",
+   "date": "2026-03-02"
+  },
+  "fallback": {
+   "title": "Mamdani pitches hiking property taxes",
+   "publisher": "The Real Deal",
+   "url": "https://therealdeal.com/new-york/2026/02/17/mamdani-pitches-hiking-property-taxes/",
+   "date": "2026-02-17"
+  },
+  "may": {
+   "title": "Mayor releases the fiscal 2027 executive budget",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-zohran-mamdani-releases--124-7-billion-executive-budget-fo",
+   "date": "2026-05-12"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "budget:charter236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "albany:tax": {
+   "title": "IBO explains: the process for setting property tax rates",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-march-nycs-process-for-setting-property-tax-rates.pdf",
+   "date": "2026-03-10"
+  }
+ }
+}

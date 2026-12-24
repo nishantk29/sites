@@ -1,0 +1,143 @@
+{
+ "id": "jails",
+ "checked": "2026-12-24",
+ "line": "City law says Rikers must close in 2027. That will not happen, and only the Council can move the date.",
+ "what": {
+  "text": "Close the jails on Rikers Island and replace them with four smaller jails in the boroughs, with better care inside.",
+  "s": [
+   "plan"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Published a plan with new dates and runs the jails.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Must change the 2019 law that set the 2027 deadline.",
+   "s": [
+    "abc",
+    "laws-and-rules:leg"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The Correction Department runs the jails under federal court oversight.",
+   "s": [
+    "plan",
+    "monitor"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The plan puts $146 million into the next fiscal year for jail programs, community services and victim support.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "text": "The news reports we read give no total cost for finishing the four jails.",
+   "s": [
+    "abc"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The November 2026 plan puts the Brooklyn jail in 2029, the Bronx and Queens in 2031 and Manhattan in 2032. Rikers still holds people. A 104-bed hospital unit opened in April, and staff are back on eight-hour shifts.",
+  "s": [
+   "plan",
+   "beds",
+   "monitor"
+  ]
+ },
+ "for": [
+  {
+   "text": "Backers say conditions on Rikers put lives at risk every day it stays open.",
+   "s": [
+    "abc"
+   ]
+  },
+  {
+   "text": "A formerly incarcerated former Correction commissioner backed the plan.",
+   "s": [
+    "abc"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The New York Civil Liberties Union criticized the delay itself.",
+   "s": [
+    "abc"
+   ]
+  },
+  {
+   "text": "A Chinatown resident objected to six years of round-the-clock building in the neighborhood.",
+   "s": [
+    "abc"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The Council has not yet passed a new timeline.",
+   "s": [
+    "abc"
+   ]
+  },
+  {
+   "text": "The City aims for two more hospital jail units in 2028. The public hospital system still says 2029.",
+   "s": [
+    "beds2"
+   ]
+  }
+ ],
+ "parts": [
+  "police",
+  "courts",
+  "council"
+ ],
+ "sources": {
+  "plan": {
+   "title": "The City’s plan to close Rikers Island",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-releases-city-s-first-comprehensive-plan-to-close-",
+   "date": "2026-11-19"
+  },
+  "beds": {
+   "title": "First outposted therapeutic housing unit opens",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces-opening-of-first-of-its-kind-outposted-t",
+   "date": "2026-04-07"
+  },
+  "monitor": {
+   "title": "Status report of the federal monitor",
+   "publisher": "Nunez Monitor, posted by the Legal Aid Society",
+   "url": "https://legalaidnyc.org/wp-content/uploads/2026/11/2026-11-24-Status-Report.pdf",
+   "date": "2026-11-24"
+  },
+  "abc": {
+   "title": "Mamdani proposes extending Rikers closure deadline to 2032",
+   "publisher": "ABC7 New York",
+   "url": "https://abc7ny.com/post/mayor-mamdani-proposes-delaying-rikers-island-closure-deadline-2032/20058752/",
+   "date": "2026-11-19"
+  },
+  "beds2": {
+   "title": "Rikers plan promises jail unit at Woodhull by 2028 as hospital system still says 2029",
+   "publisher": "Bushwick Daily",
+   "url": "https://bushwickdaily.com/politics/mamdanis-rikers-plan-promises-144-bed-jail-unit-at-woodhull-hospital-by-2028-as-the-hospital-system-still-says-2029",
+   "date": "2026-12-11"
+  },
+  "laws-and-rules:leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  }
+ }
+}

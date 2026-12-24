@@ -79,5 +79,10 @@
    "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/financial-info/fy-2026-2030-budget-book.pdf",
    "date": "2026-04-24"
   }
- }
+ },
+ "policies": [
+  "immigrants",
+  "health",
+  "lgbtq"
+ ]
 }

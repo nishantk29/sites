@@ -100,5 +100,11 @@
    "publisher": "NYC Department of City Planning",
    "url": "https://www.nyc.gov/content/planning/pages/planning/public-review/fast-track"
   }
- }
+ },
+ "policies": [
+  "rent-freeze",
+  "build-homes",
+  "tenant-protection",
+  "home-insurance"
+ ]
 }

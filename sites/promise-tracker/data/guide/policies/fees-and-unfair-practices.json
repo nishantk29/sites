@@ -1,0 +1,133 @@
+{
+ "id": "fees-and-unfair-practices",
+ "checked": "2026-12-24",
+ "line": "Some of this is agency rulemaking the mayor controls. A new right to sue needs the Council, and could be tested in court.",
+ "what": {
+  "text": "End hidden fees and misleading sales tactics, and let people sue over unfair business practices.",
+  "s": [
+   "rule",
+   "power"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Ordered work on hidden fees and asked for the POWER Act.",
+   "s": [
+    "rule",
+    "power"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The consumer protection department writes rules after public comment.",
+   "s": [
+    "rule",
+    "laws-and-rules:capa"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Would have to pass the POWER Act, Int 1105.",
+   "s": [
+    "power",
+    "law"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City has not published a cost for either measure.",
+   "s": [
+    "rule",
+    "law"
+   ]
+  },
+  {
+   "text": "Under the bill as written, a business could owe $2,500 per violation with no overall cap, plus legal fees.",
+   "s": [
+    "law"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "A hotel fee ban and a rule making subscriptions easy to cancel are in force. The citywide rule to show full prices was still proposed. The POWER Act was introduced on October 8, 2026 and is in committee.",
+  "s": [
+   "click",
+   "rule",
+   "power"
+  ]
+ },
+ "for": [
+  {
+   "text": "Full prices up front let people compare.",
+   "s": [
+    "rule"
+   ]
+  },
+  {
+   "text": "Supporters, including the Legal Aid Society, say private lawsuits fill gaps that stretched agencies cannot.",
+   "s": [
+    "law"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The Manhattan Chamber of Commerce warns the bill invites lawsuit mills that could hit small firms.",
+   "s": [
+    "law"
+   ]
+  },
+  {
+   "text": "The Partnership for New York City warns of costly litigation, fewer jobs and higher prices.",
+   "s": [
+    "law"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Lawyers question whether the City can create this kind of right to sue at all.",
+   "s": [
+    "law"
+   ]
+  }
+ ],
+ "parts": [
+  "council",
+  "laws-and-rules",
+  "courts"
+ ],
+ "sources": {
+  "rule": {
+   "title": "Proposed rule on junk fees",
+   "publisher": "NYC Rules",
+   "url": "https://rules.cityofnewyork.us/rule/junk-fees/"
+  },
+  "power": {
+   "title": "Mayor to introduce the POWER Act",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-to-introduce-power-act-allowing-new-yorkers-to-sue",
+   "date": "2026-10-06"
+  },
+  "click": {
+   "title": "Click to cancel rule takes effect",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-tells-subscription-traps--click-to-cancel---or-pay",
+   "date": "2026-10-01"
+  },
+  "law": {
+   "title": "New York City’s proposed POWER Act",
+   "publisher": "Consumer Finance Monitor",
+   "url": "https://www.consumerfinancemonitor.com/2026/10/16/new-york-citys-proposed-power-act-would-create-an-expansive-municipal-private-right-of-action-for-unfair-and-abusive-business-practices-unfair-methods-of-competition-and-unlawful-acts/",
+   "date": "2026-10-16"
+  },
+  "laws-and-rules:capa": {
+   "title": "City Charter, section 1043: rulemaking",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-2743"
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "id": "immigrants",
+ "checked": "2026-12-24",
+ "line": "The City can decide what its own staff and property are used for. It cannot stop federal agents enforcing federal law.",
+ "what": {
+  "text": "Keep federal immigration agents (ICE) out of City facilities, keep City data from them except where the law requires, and pay for more legal help.",
+  "s": [
+   "eo"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Signed Executive Order 13 in February 2026 and funds legal help.",
+   "s": [
+    "eo",
+    "legal"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Wrote the City’s sanctuary laws and adopts the legal help budget.",
+   "s": [
+    "doj",
+    "legal"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "Police, jails, health and social service agencies must follow the order.",
+   "s": [
+    "eo"
+   ]
+  },
+  {
+   "body": "washington",
+   "does": "Enforces immigration law and has sued the City over its sanctuary laws.",
+   "s": [
+    "doj"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "City funding for immigration legal services rose from $126 million to $209 million for fiscal 2027.",
+   "s": [
+    "legal"
+   ]
+  },
+  {
+   "text": "The increase is for one year.",
+   "s": [
+    "legal"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "Executive Order 13 bars outside enforcement agents from staging in City lots unless an exception applies, such as a court warrant. In November 2026 the mayor wrote that federal agents were still using City lots, and threatened to sue.",
+  "s": [
+   "eo",
+   "lots"
+  ]
+ },
+ "for": [
+  {
+   "text": "The order protects the information people give City agencies, so they can seek services.",
+   "s": [
+    "eo"
+   ]
+  },
+  {
+   "text": "The City says free legal help is needed as enforcement rises.",
+   "s": [
+    "help"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The Justice Department argues the City’s sanctuary laws obstruct federal enforcement.",
+   "s": [
+    "doj"
+   ]
+  },
+  {
+   "text": "A former mayor, Eric Adams, said the laws went too far where violent crimes are involved.",
+   "s": [
+    "doj"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The federal lawsuit was filed in 2025. We have not checked for a final ruling.",
+   "s": [
+    "doj"
+   ]
+  },
+  {
+   "text": "Police rules under the order were not reported finished in fall 2026.",
+   "s": [
+    "hearing"
+   ]
+  }
+ ],
+ "parts": [
+  "police",
+  "washington",
+  "albany"
+ ],
+ "sources": {
+  "eo": {
+   "title": "Executive Order 13",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/02/executive-order-13",
+   "date": "2026-02-06"
+  },
+  "lots": {
+   "title": "Mayor demands ICE stop unauthorized use of City lots",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-demands-ice-stop-unauthorized-use-of-city-lots--th",
+   "date": "2026-11-02"
+  },
+  "legal": {
+   "title": "Comments on the fiscal 2027 adopted budget",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-fiscal-year-2027-adopted-budget"
+  },
+  "help": {
+   "title": "City expands free immigration legal help",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-expands-access-to-free-immigration-legal-help--ope",
+   "date": "2026-11-18"
+  },
+  "doj": {
+   "title": "Justice Department sues New York City over sanctuary city laws",
+   "publisher": "CBS New York",
+   "url": "https://www.cbsnews.com/amp/newyork/news/doj-sues-nyc-over-sanctuary-city-laws",
+   "date": "2025-07-24"
+  },
+  "hearing": {
+   "title": "Council Immigration Committee hearing on enforcement",
+   "publisher": "Hearing Hearings (hearing summary)",
+   "url": "https://hearinghearings.nyc/hearings/committee-on-immigration-examining-the-current-state-of-immigration-enforcement-activity-in-new-2026-11-20",
+   "date": "2026-11-20"
+  }
+ }
+}

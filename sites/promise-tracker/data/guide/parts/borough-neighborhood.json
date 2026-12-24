@@ -111,5 +111,9 @@
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-4249"
   }
- }
+ },
+ "policies": [
+  "faster-buses",
+  "grocery-stores"
+ ]
 }

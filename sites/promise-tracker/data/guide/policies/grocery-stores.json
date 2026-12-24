@@ -1,0 +1,128 @@
+{
+ "id": "grocery-stores",
+ "checked": "2026-12-24",
+ "line": "The City can do this with its own land and capital money. The hard parts are building, finding operators and keeping prices low.",
+ "what": {
+  "text": "Five City-owned grocery stores, one in each borough, run by private operators, with many staples priced 30% below usual.",
+  "s": [
+   "discount",
+   "fortune"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Set the plan and the price promise.",
+   "s": [
+    "discount"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The City’s Economic Development Corporation picks sites and operators.",
+   "s": [
+    "edc"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts the capital budget that carries the money.",
+   "s": [
+    "budget:charter254"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City has committed $70 million to develop the five stores.",
+   "s": [
+    "fortune"
+   ]
+  },
+  {
+   "text": "Stores get space rent free, on publicly owned sites where possible.",
+   "s": [
+    "fortune"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "Two of five sites are named. Proposals to run the stores closed in October 2026, no operator had been announced, and the first store is expected in late 2027.",
+  "s": [
+   "edc",
+   "bloom"
+  ]
+ },
+ "for": [
+  {
+   "text": "Cheaper fresh food for every shopper, whatever their income.",
+   "s": [
+    "discount"
+   ]
+  },
+  {
+   "text": "A food policy scholar calls it a public option that makes government’s role visible and accountable.",
+   "s": [
+    "fortune"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Independent grocers and trade groups say a subsidized rival could take their customers, many of them at thin-margin immigrant-owned shops.",
+   "s": [
+    "fortune"
+   ]
+  },
+  {
+   "text": "Some of those opponents have gone to court.",
+   "s": [
+    "fortune"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The 30% figure is a promise: no store is open, so there is no price to check.",
+   "s": [
+    "bloom"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "agencies",
+  "borough-neighborhood"
+ ],
+ "sources": {
+  "discount": {
+   "title": "Mayor unveils 30% discount at City-owned stores",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-",
+   "date": "2026-07-27"
+  },
+  "fortune": {
+   "title": "City-run grocery stores and the bodegas",
+   "publisher": "Fortune",
+   "url": "https://fortune.com/2026/11/14/nyc-city-run-grocery-stores-mamdani-bodegas/",
+   "date": "2026-11-14"
+  },
+  "edc": {
+   "title": "NYC Groceries program",
+   "publisher": "NYC Economic Development Corporation",
+   "url": "https://edc.nyc/program/nyc-groceries"
+  },
+  "bloom": {
+   "title": "New York is waiting on Mamdani’s first supermarket and its price tag",
+   "publisher": "Bloomberg",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-14/new-york-is-waiting-on-mamdani-s-first-supermarket-and-its-price-tag",
+   "date": "2026-12-14"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  }
+ }
+}

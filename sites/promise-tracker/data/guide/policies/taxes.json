@@ -1,0 +1,142 @@
+{
+ "id": "taxes",
+ "checked": "2026-12-24",
+ "line": "The City cannot raise these taxes itself. Albany has to pass a law, and the governor has said no.",
+ "what": {
+  "text": "Higher City income tax on people earning over $1 million a year and higher City taxes on larger business profits.",
+  "s": [
+   "ask"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Proposes the rates and lobbies Albany.",
+   "s": [
+    "ask"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Must authorize any change to these City taxes.",
+   "s": [
+    "home"
+   ]
+  },
+  {
+   "body": "governor",
+   "does": "Signs or vetoes, and opposes the mayor’s version.",
+   "s": [
+    "cs",
+    "albany:home"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City says the plan would raise more than $8 billion a year.",
+   "s": [
+    "ask"
+   ]
+  },
+  {
+   "text": "It would add 2 points on income from $1 million to $2.5 million and 3 points above that, and lift the top business tax rate from 8.85% to 10.85%, or 11% for financial firms.",
+   "s": [
+    "ask"
+   ]
+  },
+  {
+   "text": "515 corporations, 0.3% of those paying, supply 81% of that business tax.",
+   "s": [
+    "ask"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The State budget passed in May 2026 raised no income or business taxes, though it added a charge on second homes worth $5 million or more. The mayor asked again on December 8. The governor proposed smaller State tax changes for child care instead.",
+  "s": [
+   "budget",
+   "ask",
+   "cs"
+  ]
+ },
+ "for": [
+  {
+   "text": "City income tax charges people earning $90,000 and $1 million the same top rate.",
+   "s": [
+    "ask"
+   ]
+  },
+  {
+   "text": "The mayor’s office says millionaires did not leave after a 2021 State increase: their number rose.",
+   "s": [
+    "ask"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The governor says the State has already given the City over $6 billion in added aid and a new second-home tax.",
+   "s": [
+    "cs"
+   ]
+  },
+  {
+   "text": "The Partnership for New York City, a business group, argued in January that raising taxes in an already high-tax place would hurt job growth and affordability.",
+   "s": [
+    "pfnyc"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The legislature’s own position on the December request is not settled. The 2027 session has not acted on it.",
+   "s": [
+    "cs"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "albany"
+ ],
+ "sources": {
+  "ask": {
+   "title": "Mayor Mamdani calls to tax the rich to cut our costs",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--",
+   "date": "2026-12-08"
+  },
+  "budget": {
+   "title": "Governor announces agreement on the State budget",
+   "publisher": "Office of the Governor",
+   "url": "https://www.governor.ny.gov/news/governor-hochul-announces-agreement-fy-2027-state-budget",
+   "date": "2026-05-07"
+  },
+  "cs": {
+   "title": "Hochul will tax the rich less than Mamdani wants",
+   "publisher": "City & State",
+   "url": "https://www.cityandstateny.com/policy/2026/12/hochul-will-tax-rich-less-mamdani-wants/417648/",
+   "date": "2026-12-08"
+  },
+  "pfnyc": {
+   "title": "Statement on the mayor’s proposed tax hike",
+   "publisher": "Partnership for New York City",
+   "url": "https://pfnyc.org/news/statement-from-steven-fulop-president-and-ceo-of-the-partnership-for-new-york-city-on-mayor-zohran-mamdani’s-proposed-tax-hike",
+   "date": "2026-01-28"
+  },
+  "home": {
+   "title": "Adopting local laws in New York State",
+   "publisher": "New York Department of State",
+   "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
+   "date": "2026-02-11"
+  },
+  "albany:home": {
+   "title": "Adopting local laws in New York State",
+   "publisher": "New York Department of State",
+   "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
+   "date": "2026-02-11"
+  }
+ }
+}

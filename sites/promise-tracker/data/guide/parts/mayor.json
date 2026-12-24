@@ -144,6 +144,10 @@
   }
  },
  "policies": [
-  "free-buses"
+  "rent-freeze",
+  "home-insurance",
+  "school-control",
+  "community-safety",
+  "lgbtq"
  ]
 }

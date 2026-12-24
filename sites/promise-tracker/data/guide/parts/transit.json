@@ -98,6 +98,7 @@
   }
  },
  "policies": [
-  "free-buses"
+  "faster-buses",
+  "street-safety"
  ]
 }

@@ -88,5 +88,10 @@
    "url": "https://www.4nycity.com/new-york-city-blog/five-boroughs-five-counties-five-district-attorneys",
    "date": "2026-11-16"
   }
- }
+ },
+ "policies": [
+  "community-safety",
+  "jails",
+  "immigrants"
+ ]
 }

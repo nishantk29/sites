@@ -1,0 +1,139 @@
+{
+ "id": "lgbtq",
+ "checked": "2026-12-24",
+ "line": "The mayor can set up offices and spend budgeted money. Federal action is the main thing outside City control.",
+ "what": {
+  "text": "An office for LGBTQIA+ New Yorkers, City money to keep gender-affirming care available, and sanctuary status for LGBTQIA+ people.",
+  "s": [
+   "eo",
+   "care"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Signed Executive Order 14 creating the office and announced the care plan.",
+   "s": [
+    "eo",
+    "care"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The Health Department and the new office carry it out.",
+   "s": [
+    "care"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts the budget that carries the money.",
+   "s": [
+    "budget:charter254"
+   ]
+  },
+  {
+   "body": "washington",
+   "does": "Has moved to end this care for minors, including through funding threats.",
+   "s": [
+    "care",
+    "nr"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City announced $15 million for a care fund for youth providers, a call and text line, and research.",
+   "s": [
+    "care"
+   ]
+  },
+  {
+   "text": "In October the City moved to spend nearly $9 million of it on groups that provide care to minors.",
+   "s": [
+    "goth"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The office was created on March 13, 2026. The $15 million plan was announced in June; its largest part was still being contracted in October.",
+  "s": [
+   "eo",
+   "care",
+   "goth"
+  ]
+ },
+ "for": [
+  {
+   "text": "The City says federal actions threaten care and patients’ privacy, so it should step in.",
+   "s": [
+    "care"
+   ]
+  },
+  {
+   "text": "It says federal research money is being withdrawn, so the City is funding research.",
+   "s": [
+    "care"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The Trump administration has restricted these treatments for minors, and National Review’s account calls the care controversial.",
+   "s": [
+    "nr"
+   ]
+  },
+  {
+   "text": "National Review reports that some hospitals closed youth programs under threat to federal funding, which limits what City money can do.",
+   "s": [
+    "nr"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The order names sanctuary status for LGBTQIA+ people but does not set out what each agency must do.",
+   "s": [
+    "eo"
+   ]
+  }
+ ],
+ "parts": [
+  "mayor",
+  "washington",
+  "courts"
+ ],
+ "sources": {
+  "eo": {
+   "title": "Executive Order 14",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/03/executive-order-no--14.html",
+   "date": "2026-03-13"
+  },
+  "care": {
+   "title": "Mayor launches $15 million gender-affirming care plan",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/06/standing-up-for-trans-new-yorkers--mayor-mamdani-launches--15-mi",
+   "date": "2026-06-26"
+  },
+  "goth": {
+   "title": "NYC moves to spend nearly $9 million of care fund for minors",
+   "publisher": "Gothamist",
+   "url": "https://gothamist.com/news/nyc-moves-to-spend-nearly-9m-of-gender-affirming-care-fund-for-minors",
+   "date": "2026-10-07"
+  },
+  "nr": {
+   "title": "Mamdani looks to expand access to gender-affirming care",
+   "publisher": "National Review",
+   "url": "https://www.nationalreview.com/news/mamdani-looks-to-expand-access-to-gender-affirming-care-with-15-million-investment-of-taxpayer-funds/amp/",
+   "date": "2026-06-12"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  }
+ }
+}

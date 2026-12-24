@@ -100,5 +100,15 @@
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-6550"
   }
- }
+ },
+ "policies": [
+  "tax-liens",
+  "libraries",
+  "community-safety",
+  "jails",
+  "minimum-wage",
+  "worker-protections",
+  "fees-and-unfair-practices",
+  "small-business"
+ ]
 }

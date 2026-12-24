@@ -107,9 +107,10 @@
  ],
  "unclear": [
   {
-   "text": "Who pays after the State’s first two years is not settled.",
+   "text": "Who pays after the State’s first two years is not settled. In December 2026 the governor proposed about $3 billion for child care from tax changes, which the legislature has not passed.",
    "s": [
-    "npr"
+    "npr",
+    "cs"
    ]
   }
  ],
@@ -159,6 +160,12 @@
    "title": "City Charter, sections 254 and 255: adoption and veto",
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "cs": {
+   "title": "Hochul will tax the rich less than Mamdani wants",
+   "publisher": "City & State",
+   "url": "https://www.cityandstateny.com/policy/2026/12/hochul-will-tax-rich-less-mamdani-wants/417648/",
+   "date": "2026-12-08"
   }
  }
 }
