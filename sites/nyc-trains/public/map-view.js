@@ -379,7 +379,14 @@ export function initMapView(ctx) {
     renderLines();
     S.trains?.setLines(lines);
   }
-  linesBtn.addEventListener('click', () => { const open = pick.hidden; pick.hidden = !open; linesBtn.setAttribute('aria-expanded', String(open)); });
+  // One Layers button holds Lines, Bikes, 3D and the key; it closes on a tap elsewhere or Escape.
+  const layersBtn = $('map-layers'), layersPanel = $('layers-panel');
+  const showLayers = (on) => { layersPanel.hidden = !on; layersBtn.setAttribute('aria-expanded', String(on)); };
+  layersBtn.addEventListener('click', () => showLayers(layersPanel.hidden));
+  layersPanel.addEventListener('click', (e) => { if (e.target.closest('button')) showLayers(false); }); // one choice per opening keeps the map clear
+  document.addEventListener('pointerdown', (e) => { if (!layersPanel.hidden && !e.target.closest('.maplayers')) showLayers(false); });
+  stage.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !layersPanel.hidden) { showLayers(false); layersBtn.focus(); } });
+  linesBtn.addEventListener('click', () => { showLayers(false); const open = pick.hidden; pick.hidden = !open; linesBtn.setAttribute('aria-expanded', String(open)); });
   pick.addEventListener('click', (e) => {
     const all = e.target.closest('[data-lines]');
     if (all) { setLines(all.dataset.lines === 'all' ? [...LINES] : []); return; }
@@ -464,6 +471,7 @@ export function initMapView(ctx) {
   }
 
   let starting = null;
+  let dirs = null; // the Directions form, loaded once the map is up
   return {
     show() {
       if (!S.map && !starting) {
@@ -472,6 +480,7 @@ export function initMapView(ctx) {
           .catch(() => { starting = null; say('The map could not start. Check your connection and reopen the map.'); });
       }
       starting?.then(() => S.trains?.show());
+      starting?.then(() => { dirs ??= import('./directions-ui.js').then((m) => m.initDirections({ map: () => S.map, stations: ctx.stations, routeColorOf: ctx.routeColorOf, locate: ctx.locate, card: ctx.card })).catch(() => { dirs = null; }); });
       renderFound();
       starting?.then(() => { S.map?.resize(); if (S.mode) refit(); });
       if (S.shapes === null && S.map) loadTracks();

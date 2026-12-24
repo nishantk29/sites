@@ -31,11 +31,14 @@ function render() {
   document.title = `${t.h1} - NYC Trains`;
   const total = l.segs.reduce((n, g) => n + g.st.length, 0);
   const name = (id) => stations.get(`${PREFIX[l.sys]}:${id}`)?.name || id;
-  head.innerHTML = `${t.bullet}<h1>${esc(t.h1)}</h1>`;
-  const full = stops.length >= MAX_STOPS;
+    const full = stops.length >= MAX_STOPS;
   const lede = `<p class="line-lede">${esc(t.sub)}. ${total} stations, from ${esc(name(l.ends[0]))} to ${esc(name(l.ends[1]))}. ${full ? `You can save up to ${MAX_STOPS} stops. Remove one to add another.` : 'Tap a station to save it as a stop.'}</p>`;
+  head.innerHTML = `${t.bullet}<h1>${esc(t.h1)}</h1>${lede}`;
+  // The line's own colour runs down the list as a rail (decorative); set through the style object, which the page's CSP allows.
+  const rail = /data-bg="([0-9a-fA-F]{6})"/.exec(t.bullet)?.[1];
+  if (rail) $('main').style.setProperty('--rail', `#${rail}`);
   const many = l.segs.length > 1;
-  body.innerHTML = lede + l.segs.map((g) => `<section class="line-sec">
+  body.innerHTML = l.segs.map((g) => `<section class="line-sec">
     ${g.label || many ? `<h2>${esc(g.label || 'All trains')}</h2>` : ''}
     <ul class="stns">${g.st.map((e) => rowHtml(e, l, stations)).join('')}</ul></section>`).join('');
   paint(document);
