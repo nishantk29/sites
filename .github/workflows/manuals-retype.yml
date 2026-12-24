@@ -37,3 +37,11 @@ jobs:
             jq '[.[].meta.rows_written // 0] | add' retype.json
             npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
+      - name: Keep the way back (undo.sql: sets exactly these rows back to Everything else)
+        uses: actions/upload-artifact@v4
+        with:
+          name: retype-undo
+          path: |
+            sites/manuals/retype.sql
+            sites/manuals/retype-undo.sql
+          retention-days: 90

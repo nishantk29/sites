@@ -23,4 +23,6 @@ console.log('SAMPLE\n' + sample.map((r) => `${r.brand} | ${r.model} => ${r.type}
 // Brands round-robin so one brand does not use the night's room.
 const lines = sorted.slice(0, limit).map((r) => `UPDATE docs SET type = ${quote(r.type)} WHERE id = ${quote(r.id)};`);
 writeFileSync(outFile, `${lines.join('\n')}\n`);
+// The way back: every row this run sorts goes back to "Everything else" with this file.
+writeFileSync(outFile.replace(/\.sql$/, '-undo.sql'), `${sorted.slice(0, limit).map((r) => `UPDATE docs SET type = 'Everything else' WHERE id = ${quote(r.id)};`).join('\n')}\n`);
 console.log('updates written', lines.length);
