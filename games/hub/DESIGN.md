@@ -40,12 +40,16 @@ One filled button per view and the rest are words (underlined), 4px corners, nev
 
 ## Tiles and shelves
 
-- One template, `tile()` in `public/shelf.js`, for every game and helper tool: a link (`a.box`, so the page works without JavaScript) holding the game's picture, the name, one note ("2-6 players", "Today's puzzle") and "Works offline". No pills, no borders. The lift and hard shadow appear only on hover and press.
+- One template, `tile()` in `public/shelf.js`, for every game and helper tool: a link (`a.box`, so the page works without JavaScript) holding the game's picture, the name and one row of icons with a word or number each (owner, 2026-12-24): players, length, devices, offline, TV. The icons are one set in `shelf.js` (24 grid, 2px strokes, `currentColor`); each has a full sentence for screen readers. Shelves have a title only. No pills, no borders. The lift and hard shadow appear only on hover and press.
 - Pictures are one set made by `tools/art` from rounded solids (`npm i` there, then `node tools/art/build.mjs`); each takes its colour from `games.js`. A new game needs an entry in `tools/art/objects.js`, in `ART` in `shelf.js` and in the `sw.js` precache list (`test/shelf.test.js` checks all three); until then it can only show its flat mark.
 - Colour: `tone()` in `shelf.js` moves each game's colour into one OKLab lightness band per theme, keeping the hue. It tints Tonight's pick. The tile carries both pairs (`--cl/--tl`, `--cd/--td`).
 - A shelf on a phone scrolls sideways under the thumb: it bleeds to the screen edge, snaps tile by tile (`scroll-snap-type:x mandatory`) and shows 42% wide tiles so the next one peeks in. From 64rem it lies flat, six across. The Daily puzzles and Helpers shelves are compact rows (`box--row`): stacked on a phone, two across from 40rem, five across from 64rem.
 - Collections are an id list in `shelf.js` (`COLLECTIONS`), not a games.js field. A visible game that no collection names lands on "More games", so unlocking a game never loses it.
 - Players chips: Any, 1, 2, 3-4, 5+. A game fits when its player range overlaps the choice. They filter every shelf and the pick; an emptied shelf hides; the choice is remembered on the device.
+
+## The pieces at the top
+
+The picture at the top is a still (`public/art/hero.webp`) that turns into the same pieces in 3D once the page has loaded: drag one to throw it, tap a die to roll it, tap a pawn to knock it over or stand it up, tap the cards to bring them down. They stay where they land. The blue pawn rocks once on arrival, then nothing moves until it is touched, and drawing stops when all is still. The still stays for reduced motion, a data saver, a very short phone, no WebGL and software-drawn graphics. The source is `tools/play` (`table.js` has the weights and falls, `night.js` the drawing, `team.js` the hidden line-up, `play.js` the hands); `node tools/play/build.mjs` writes `public/js/night.js` with three.js and cannon-es inside. It is loaded after the page and is not in the offline list. A change to a piece's look needs a new still, taken from the same drawing.
 
 ## Details sheet
 

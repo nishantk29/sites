@@ -9,7 +9,7 @@ const sw = rd('public/sw.js'), html = rd('public/index.html');
 const code = (s) => s.replace(/\/\/.*$/gm, '');
 
 test('no forced reload: the page never calls location.reload() and the SW never navigate()s its clients', () => {
-  for (const f of ['public/index.html', 'public/404.html', 'public/error.html', 'public/app.js', 'public/pwa-install.js']) assert.doesNotMatch(code(rd(f)), /location\.reload\(|controllerchange/, f);
+  for (const f of ['public/index.html', 'public/404.html', 'public/error.html', 'public/app.js']) assert.doesNotMatch(code(rd(f)), /location\.reload\(|controllerchange/, f);
   assert.doesNotMatch(code(sw), /\.navigate\(/);
 });
 test('the SW still registers with updateViaCache none and checks for an update on load', () => {

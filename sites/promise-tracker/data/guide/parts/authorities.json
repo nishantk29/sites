@@ -1,0 +1,110 @@
+{
+ "id": "authorities",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "City Hall does not run the subway or the buses. A State authority does, and the governor appoints its board.",
+  "s": [
+   "pba",
+   "nycha"
+  ]
+ },
+ "sections": [
+  {
+   "h": "The MTA",
+   "items": [
+    {
+     "text": "A State authority. It has a chair and 16 other voting members, appointed by the governor. Four are recommended by the mayor.",
+     "s": [
+      "pba"
+     ]
+    },
+    {
+     "text": "It runs the subways and city buses.",
+     "s": [
+      "nyct",
+      "dot"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "NYCHA, public housing",
+   "items": [
+    {
+     "text": "Its board has seven members appointed by the mayor.",
+     "s": [
+      "nycha",
+      "pbg402"
+     ]
+    },
+    {
+     "text": "Under a 2019 agreement with the federal government, an independent monitor watches its compliance.",
+     "s": [
+      "nycha",
+      "monitor"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Boards that set things",
+   "items": [
+    {
+     "text": "The Rent Guidelines Board sets yearly increases for rent-stabilized homes. The mayor appoints all nine members.",
+     "s": [
+      "rgb"
+     ]
+    },
+    {
+     "text": "A State board chaired by the governor watches the City’s finances.",
+     "s": [
+      "fcb"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "pba": {
+   "title": "Public Authorities Law, section 1263",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1263"
+  },
+  "nyct": {
+   "title": "New York City Transit",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://www.mta.info/agency/new-york-city-transit"
+  },
+  "dot": {
+   "title": "Ferries and buses",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/html/ferrybus/ferrybus.shtml"
+  },
+  "nycha": {
+   "title": "2026 NYCHA budget book",
+   "publisher": "New York City Housing Authority",
+   "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/financial-info/fy-2026-2030-budget-book.pdf",
+   "date": "2026-04-24"
+  },
+  "monitor": {
+   "title": "About the monitorship",
+   "publisher": "NYCHA federal monitor",
+   "url": "https://www.nychamonitor.com/about"
+  },
+  "rgb": {
+   "title": "About the Rent Guidelines Board",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/about"
+  },
+  "fcb": {
+   "title": "About the Financial Control Board",
+   "publisher": "New York State Financial Control Board",
+   "url": "https://fcb.ny.gov/about-us"
+  },
+  "pbg402": {
+   "title": "Public Housing Law, section 402",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBG/402"
+  }
+ }
+}

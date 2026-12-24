@@ -7,8 +7,8 @@
       "kind": "game",
       "name": "Rooftops",
       "href": "https://propertydeal.hatethespurs.com",
-      "players": "2 to 5",
-      "min": 2,
+      "players": "1 to 5",
+      "min": 1,
       "max": 5,
       "situations": [
         "living-room",

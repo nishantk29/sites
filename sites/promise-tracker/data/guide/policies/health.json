@@ -1,0 +1,152 @@
+{
+ "id": "health",
+ "checked": "2026-12-24",
+ "line": "The City runs public hospitals, but the biggest rules on who is covered come from Washington and Albany.",
+ "what": {
+  "text": "Get more New Yorkers health care: outreach workers, more money for the public hospitals and no closures, and support for reproductive care.",
+  "s": [
+   "hart",
+   "budget"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Proposes the money and launched the outreach team.",
+   "s": [
+    "hart"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts the budget, including the City’s payment to the public hospitals.",
+   "s": [
+    "budget:charter254"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "NYC Health + Hospitals runs the public hospitals; the Health Department runs public health work.",
+   "s": [
+    "budget"
+   ]
+  },
+  {
+   "body": "washington",
+   "does": "Sets Medicaid rules, including new work requirements from 2027.",
+   "s": [
+    "hart"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "In May 2026 the City planned about $1.75 billion for its public hospitals in fiscal 2027, $1.62 billion of it City money. These are not final figures.",
+   "s": [
+    "budget"
+   ]
+  },
+  {
+   "text": "Later City plans cut the fiscal 2027 subsidy by $25.8 million and then $13 million more.",
+   "s": [
+    "osc"
+   ]
+  },
+  {
+   "text": "The outreach team got $3 million.",
+   "s": [
+    "hart"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The Health and Affordability Resource Team launched on October 19, 2026. The City warns that new federal work rules from January 1, 2027 could put as many as 900,000 New Yorkers at risk of losing Medicaid.",
+  "s": [
+   "hart"
+  ]
+ },
+ "for": [
+  {
+   "text": "Outreach helps people keep coverage and get relief from hospital bills.",
+   "s": [
+    "hart"
+   ]
+  },
+  {
+   "text": "A $495,000 City and State investment widens a referral network for abortion care.",
+   "s": [
+    "abortion"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The City Comptroller projects gaps of billions of dollars in coming years, which limits new spending. That concern is about the whole budget.",
+   "s": [
+    "comp"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The campaign promised to reject moving City retirees to Medicare Advantage. We found nothing from this term that settles it.",
+   "s": [
+    "retire"
+   ]
+  },
+  {
+   "text": "How many people the outreach team has reached has not been reported.",
+   "s": [
+    "hart"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "agencies",
+  "washington"
+ ],
+ "sources": {
+  "hart": {
+   "title": "Mayor launches outreach team on coverage",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-launches-outreach-team-to-help-new-yorkers-keep-me",
+   "date": "2026-10-19"
+  },
+  "budget": {
+   "title": "Fiscal 2027 adopted budget: Health and Hospitals",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/06/Health-and-Hospitals.pdf",
+   "date": "2026-06-04"
+  },
+  "osc": {
+   "title": "Review of the City’s November financial plan",
+   "publisher": "New York State Comptroller",
+   "url": "https://www.osc.ny.gov/files/reports/osdc/2026/pdf/nyc-nov-fin-plan-osc-review-final.pdf",
+   "date": "2026-12-16"
+  },
+  "abortion": {
+   "title": "City and State expand abortion access referral network",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/06/on-anniversary-of-dobbs--mayor-mamdani-and-governor-hochul-annou",
+   "date": "2026-06-24"
+  },
+  "comp": {
+   "title": "Comments on the fiscal 2027 executive budget",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-executive-budget-for-fiscal-year-2027-and-financial-plan-for-fiscal-years-2026-2030/"
+  },
+  "retire": {
+   "title": "Mayor Mamdani and city retiree medical benefits (editorial)",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/editorial/mayor-mamdani-nyc-retiree-medical-benefits",
+   "date": "2026-01-19"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  }
+ }
+}

@@ -326,7 +326,23 @@ function gameMain(v) {
   // At the deal, a player with a card to read sees it first, so the phone opens to the face-down card (playtest feedback, 2026-10-28).
   // Every player with a card gets the same order, so the layout says nothing about the card.
   const cardFirst = v.phase === 'reveal' && v.game?.appRoles && !!v.me?.role && !v.game.ready.includes(v.me.id);
-  return (cardFirst ? [stage(v), track(v), roundTable(v), lastReveals(v), myCardBlock(v)] : [track(v), roundTable(v), stage(v), lastReveals(v), myCardBlock(v)]).join('');
+  // A phone shows one screenful at a time, so what needs a tap leads: the choice buttons for a vote or a quest card, the
+  // table when players are picked on it. Otherwise the quest track and table come first, as before.
+  const part = { track: track(v), table: roundTable(v), stage: stage(v) };
+  const order = cardFirst || v.phase === 'vote' && v.mode.votes === 'app' || v.phase === 'quest' && v.mode.cards === 'app' ? ['stage', 'track', 'table']
+    : picksOnTable(v) ? ['table', 'stage', 'track'] : ['track', 'table', 'stage'];
+  return [...order.map((k) => part[k]), lastReveals(v), myCardBlock(v)].join('');
+}
+
+// True when this phone chooses a player by tapping them at the table.
+function picksOnTable(v) {
+  const g = v.game; const me = v.me; if (!me) return false;
+  const phoneless = (id) => v.players.find((p) => p.id === id)?.phoneless;
+  if (v.phase === 'propose') return g.leader === me.id || !!me.host && (phoneless(g.leader) || v.mode.play === 'physical');
+  if (v.phase === 'vote') return v.mode.votes === 'physical' && !!me.host;
+  if (v.phase === 'lantern') return !!g.lantern && (g.lantern.holder === me.id || !!me.host && (!g.appRoles || phoneless(g.lantern.holder)));
+  if (v.phase === 'assassin') return g.appRoles ? g.assassin === me.id : !!me.host;
+  return false;
 }
 
 // ---------------------------------------------------------------- lobby (the setup part of the Host dashboard)
@@ -669,6 +685,13 @@ function dock(v) {
   return `<div class="sticky-act dock"><button type="button" class="f-btn f-btn--primary" data-a="dockGo" ${nav.disabled ? 'disabled aria-disabled="true"' : ''}>${esc(nav.label)}</button>${nav.skip ? `<button type="button" class="f-btn f-btn--secondary chip" data-a="dockSkip">${esc(nav.skip.label)}</button>` : ''}</div>`;
 }
 
+// Before this player has said they are ready, that button is pinned where it can be seen without scrolling. The Host's
+// way to start without waiting sits beside it.
+function readyDock(v) {
+  const nav = hostNav(v, S.ui);
+  return `<div class="sticky-act dock${nav ? ' is-two' : ''}"><button type="button" class="f-btn f-btn--primary" data-a="ready">I’m ready</button>${nav ? `<button type="button" class="f-btn f-btn--secondary" data-a="dockGo" ${nav.disabled ? 'disabled aria-disabled="true"' : ''}>${esc(nav.label)}</button>` : ''}</div>`;
+}
+
 function stage(v) {
   const D = dock(v);
   const g = v.game; const me = v.me; const size = g.sizes[g.quest];
@@ -681,8 +704,8 @@ function stage(v) {
     return `<section class="stage reveal-stage"><h1 class="phase-title">Your secret card</h1>
       ${say('Shield your screen before you hold the card to see it.')}
       ${cardView(v, true)}
-      ${ready ? '<p class="muted center">Waiting for the others to read their cards…</p>' : '<button class="f-btn f-btn--primary" data-a="ready">I’m ready</button>'}
-      ${D}</section>`;
+      ${ready ? `<p class="muted center">Waiting for the others to read their cards…</p>
+      ${D}` : readyDock(v)}</section>`;
   }
   if (v.phase === 'propose') {
     const leadP = v.players.find((p) => p.id === g.leader);
