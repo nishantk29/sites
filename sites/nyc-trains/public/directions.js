@@ -103,11 +103,22 @@ function firstTrain(boards, terminal, station, route, toward, minSec) {
     if (g.route !== route) continue;
     const end = terminal(g.headsign, g.route);
     if (!end || distM(end, toward) >= distM(end, station)) continue; // not heading toward where we want to go
-    const t = (g.times || []).find((x) => x >= minSec);
-    if (t != null && (!best || t < best.t)) best = { g, t };
+    const times = g.times || [];
+    let t = times.find((x) => x >= minSec), est = false;
+    // The board lists only the next few trains. If you will walk longer than that, assume the next one comes a normal gap after the last listed
+    // (gap of the last two, else 8 min, kept between 3 and 12) and say it is an estimate.
+    if (t == null && times.length && minSec - times[times.length - 1] <= ESTIMATE_WINDOW_S) {
+      const last = times[times.length - 1];
+      const gap = Math.min(12 * 60, Math.max(3 * 60, times.length > 1 ? last - times[times.length - 2] : 8 * 60));
+      t = last + gap * Math.ceil((minSec - last) / gap || 1);
+      est = true;
+    }
+    if (t != null && (!best || t < best.t)) best = { g, t, est };
   }
   return best;
 }
+
+const ESTIMATE_WINDOW_S = 20 * 60;
 
 /**
  * Rank the trips. boards[stationId] is that station's live groups ({ route, headsign, times in seconds from now }).
@@ -125,7 +136,7 @@ export function rank(pairs, boards, stations, limit = 3) {
       for (const r of p.routes) {
         const f = firstTrain(boards, terminal, p.a.s, r, p.b.s, walkA * 60);
         if (!f) continue;
-        legs.push([{ route: r, headsign: f.g.headsign, from: p.a.s, to: p.b.s, boardIn: f.t / 60, ride: rideMin(p.between) }]);
+        legs.push([{ route: r, headsign: f.g.headsign, from: p.a.s, to: p.b.s, boardIn: f.t / 60, est: f.est, ride: rideMin(p.between) }]);
       }
     } else {
       for (const r1 of p.routes) {
@@ -138,8 +149,8 @@ export function rank(pairs, boards, stations, limit = 3) {
           const f2 = firstTrain(boards, terminal, p.via, r2, p.b.s, ready * 60);
           if (!f2) continue;
           legs.push([
-            { route: r1, headsign: f1.g.headsign, from: p.a.s, to: p.via, boardIn: f1.t / 60, ride: ride1 },
-            { route: r2, headsign: f2.g.headsign, from: p.via, to: p.b.s, boardIn: f2.t / 60, ride: rideMin(distM(p.via, p.b.s)) },
+            { route: r1, headsign: f1.g.headsign, from: p.a.s, to: p.via, boardIn: f1.t / 60, est: f1.est, ride: ride1 },
+            { route: r2, headsign: f2.g.headsign, from: p.via, to: p.b.s, boardIn: f2.t / 60, est: f2.est, ride: rideMin(distM(p.via, p.b.s)) },
           ]);
         }
       }
@@ -150,7 +161,7 @@ export function rank(pairs, boards, stations, limit = 3) {
       const trip = {
         a: p.a.s, b: p.b.s, entA: p.a.ent, entB: p.b.ent, via: p.via,
         walkA: Math.max(1, Math.round(walkA)), walkB: Math.max(1, Math.round(walkB)),
-        legs: ls.map((l) => ({ route: l.route, headsign: l.headsign, from: l.from, to: l.to, boardIn: Math.round(l.boardIn), ride: Math.round(l.ride) })),
+        legs: ls.map((l) => ({ route: l.route, headsign: l.headsign, from: l.from, to: l.to, boardIn: Math.round(l.boardIn), est: !!l.est, ride: Math.round(l.ride) })),
         leaveIn: Math.max(0, Math.floor(ls[0].boardIn - walkA)),
       };
       trip.total = Math.round(arrive) + Math.max(1, Math.round(walkB));

@@ -2,7 +2,7 @@
 // Built into public/stage.js (tools/stage/build.mjs). The page is complete without it: each section has a still picture.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { tally } from './tally.js';
+import { gates } from './gates.js';
 import { train } from './train.js';
 import { globe } from './globe.js';
 import { booklet } from './booklet.js';
@@ -11,7 +11,7 @@ import { games } from './games.js';
 import { battle } from './battle.js';
 import { clamp, smooth } from './kit.js';
 
-const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
+const MAKE = { receipts: gates, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
 const GAP = 14;
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.

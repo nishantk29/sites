@@ -1,9 +1,9 @@
 [
   {
     "host": "receipts",
-    "name": "Policy Receipts",
-    "desc": "Tracks the promises New York mayors made and what came of each one. Every entry links to its sources.",
-    "fact": "Promises from New York mayors, each with its sources"
+    "name": "Upstream",
+    "desc": "Shows who decides what in New York City, and what each of the mayor’s plans would take.",
+    "fact": "The mayor’s plans and the parts of city government, with sources"
   },
   {
     "host": "nyctrains",

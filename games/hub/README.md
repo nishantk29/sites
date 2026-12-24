@@ -11,7 +11,7 @@ Game Night is the home page for a set of party, card and puzzle games that a gro
 - **Recently played**: games opened from this page, newest first, from the hub's own localStorage. The hub cannot see a game's saved round, because each game is on its own subdomain.
 - **Collections**: Party games, Card table, Daily puzzles (compact rows) and Helpers. They are an id list in `public/shelf.js` (`COLLECTIONS`); a visible game that none names lands on "More games".
 - **Settings** (a sheet): Theme (Automatic, Light, Dark) on the family's shared theme cookie, Motion (Automatic, Reduce) and Clear recently played.
-- Every tile says **Works offline** (the room-only games are hidden).
+- Every tile has one row of icons: players, about how long, devices (one phone, or a phone each), offline, and TV where there is a big-screen view. Lengths are estimates kept in `MINUTES` in `public/shelf.js`; a new game needs one. Top Rung says **Offline after setup**, because its answers are not in the offline copy.
 - Tap a tile for its **details sheet** (a native `<dialog>`): about, players, how it's played, Play and How to play. Back, Escape and Close shut it.
 - Every tile is a plain link to the game, so the page works without JavaScript: the pick and the shelves are pre-rendered into `public/index.html` by `scripts/prerender-games.mjs`.
 - Installable PWA, `prefers-reduced-motion` respected, keyboard throughout, custom 404 and error pages. The old `games.hatethespurs.com` host 301-redirects to the canonical domain.

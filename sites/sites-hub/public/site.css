@@ -11,13 +11,13 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
 /* Ground, ink, and one tint and one mark colour per site. */
 :root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0;
-  --t-receipts:#ffdde2;--m-receipts:#b0001f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
+  --t-receipts:#ffcb47;--m-receipts:#1b2a8f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
   --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94;--t-battles:#ffd3b8;--m-battles:#8a2f00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
-  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
+  --t-receipts:#2e1c00;--m-receipts:#ffb74a;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
   --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}}
 :root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
-  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
+  --t-receipts:#2e1c00;--m-receipts:#ffb74a;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
   --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}
 .site--receipts,.jump--receipts,.tick--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
 .site--nyctrains,.jump--nyctrains,.tick--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
@@ -26,18 +26,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .site--power,.jump--power,.tick--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
 .site--gamenight,.jump--gamenight,.tick--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
 .site--battles,.jump--battles,.tick--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
-
-/* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
-.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
-.key li{display:flex;align-items:center;gap:var(--s2)}
-.key__why{margin-left:calc(-1 * var(--s2))}
-@media (max-height:44rem){.key__why{display:none}}
-.key li::before{content:"";width:.75em;height:.75em;background:#14955a}
-.key li:nth-child(2)::before{background:#2563d9}
-.key li:nth-child(3)::before{background:#eb9500}
-.key li:nth-child(4)::before{background:#d81e3a}
-.key li:nth-child(5)::before{background:#68707d}
-.key li:nth-child(6)::before{background:#b4bac3}
 
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .site{box-sizing:border-box}
@@ -157,8 +145,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .index{grid-auto-rows:minmax(2.75rem,1fr)}
   .intro .pick{padding-bottom:var(--s2)}
   .site{padding-block:var(--s3) calc(var(--where-h) + var(--s2))}
-  .site__words,.key{gap:var(--s2)}
-  .key{column-gap:var(--s3)}
+  .site__words{gap:var(--s2)}
   .site__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
   .site__art{max-height:21svh}
   .site__desc{font-size:var(--fs-body);line-height:var(--lh-body);max-width:40ch}

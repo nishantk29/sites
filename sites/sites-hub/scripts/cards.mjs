@@ -9,9 +9,9 @@ const SITES = fileURLToPath(new URL('../../', import.meta.url));
 
 // The custom properties of one rule of a stylesheet, such as :root.
 function tokens(css, selector) {
-  const at = css.indexOf(`${selector}{`);
-  if (at < 0) return null;
-  const body = css.slice(at + selector.length + 1, css.indexOf('}', at));
+  const rule = new RegExp(`${selector.replace(/[[\]().]/g, '\\$&')}\\s*\\{([^}]*)\\}`).exec(css.replace(/\/\*[\s\S]*?\*\//g, ''));
+  if (!rule) return null;
+  const body = rule[1];
   return new Map([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+)/g)].map((m) => [m[1], m[2].trim()]));
 }
 
