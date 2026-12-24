@@ -1656,6 +1656,15 @@
       "check": "scripts/layout-check.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-186",
+      "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/first-screen.e2e.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

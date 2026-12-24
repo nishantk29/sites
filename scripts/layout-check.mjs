@@ -132,7 +132,7 @@ function reach(el) {
   return '';
 }
 
-const slug = (url) => url.replace(/^https?:\/\//, '').replace(/\?.*$/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'page';
+const slug = (url) => url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'page';
 const results = new Map(); // "url | kind | what" -> set of "engine size scheme"
 const shots = [];
 const add = (url, kind, what, where) => { const k = JSON.stringify([url, kind, what]); if (!results.has(k)) results.set(k, new Set()); results.get(k).add(where); };
