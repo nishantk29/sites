@@ -54,10 +54,6 @@ export async function checkRooms(base) {
 
 // Every address of every game with rooms: the games whose wrangler.jsonc binds a Durable Object, each on all its
 // custom domains, so a room works on the old address as well as the new one.
-// secrethitler is sent on to gilded by a zone redirect rule before the Worker runs (council-night/wrangler.jsonc),
-// so no room call can be made there; a saved link opens the game on its new address and makes rooms there.
-const REDIRECTED_BEFORE_WORKER = new Set(['secrethitler.hatethespurs.com']);
-
 export function roomAddresses(root = new URL('../', import.meta.url)) {
   const out = [];
   for (const dir of readdirSync(new URL('games/', root)).sort()) {
@@ -65,7 +61,7 @@ export function roomAddresses(root = new URL('../', import.meta.url)) {
     if (!existsSync(file)) continue;
     const text = readFileSync(file, 'utf8');
     if (!/"durable_objects"/.test(text)) continue;
-    for (const [, host] of text.matchAll(/"pattern":\s*"([^"]+)"/g)) if (!REDIRECTED_BEFORE_WORKER.has(host)) out.push({ game: dir, base: `https://${host}` });
+    for (const [, host] of text.matchAll(/"pattern":\s*"([^"]+)"/g)) out.push({ game: dir, base: `https://${host}` });
   }
   return out;
 }
