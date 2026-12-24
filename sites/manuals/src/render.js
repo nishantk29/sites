@@ -1,5 +1,5 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
-// Worker reads, so nothing here needs a script.
+// Worker reads, so nothing here needs a script. The one it has only moves the drawings.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
@@ -61,7 +61,7 @@ ${icons}
 ${top({ current, q, front: !!hero, icon, theme })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${footer({ credits: 'manuals' })}${EGG_SCRIPT}
+${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -107,7 +107,9 @@ function letters(brands, current = '') {
   }).join('')}</ul>`;
 }
 
-const art = (slug) => `<img class="art" src="/art/${slug}.webp" alt="" width="520" height="390" loading="lazy" decoding="async">`;
+// An ink drawing: the finished still from public/art, in the page's own ink. public/ink/play.js moves it.
+const ink = (name, cls, w = 400, h = 300) => `<svg class="${cls}" data-ink="${name}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><use href="/art/${name}.svg#ink"/></svg>`;
+const art = (slug) => ink(slug, 'art');
 
 // The device types, each with its object.
 function typePlate(entries) {
@@ -163,7 +165,7 @@ const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 export function home({ entries, brands }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
-  <img class="hero__art" src="/art/hero.webp" alt="" width="1280" height="800" fetchpriority="high">
+  ${ink('hero', 'hero__art', 640, 400)}
   <div class="hero__words">
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
