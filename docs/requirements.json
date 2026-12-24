@@ -1773,6 +1773,15 @@
       "check": "sites/battles/test/opening.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-199",
+      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
