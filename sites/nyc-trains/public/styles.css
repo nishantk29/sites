@@ -657,3 +657,5 @@ main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-select
   .line-page .stn-note { flex-basis: 100%; }
   .line-page .stn-lines { margin-top: 0; }
 }
+
+.card-head .nk-btn.nk-btn--secondary { background: transparent; color: inherit; }
