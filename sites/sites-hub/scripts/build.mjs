@@ -77,7 +77,14 @@ const top = ({ h1 = false, current = '' } = {}) => {
 const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_SCRIPT;
 const FOOT = foot();
 // The home page alone says where the name comes from.
-const WHY = `<p class="why"><strong>Why the name?</strong> I’m an Arsenal fan.</p>`;
+// "COYG" drawn by hand on a 100-unit cap height, so there is no font to load. Each letter is one centre line, stroked three times
+// for the three lines of Art Deco lettering (site.css .why).
+const arc = (cx, cy, r, from, to) => {
+  const at = (deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)].map((v) => +v.toFixed(2));
+  return `M${at(from)}A${r} ${r} 0 ${(to - from + 360) % 360 > 180 ? 1 : 0} 1 ${at(to)}`;
+};
+const COYG = [arc(50, 50, 42, 40, 320), 'M162 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84z', 'M226 4L262 42L298 4M262 42V100', `${arc(374, 50, 42, 0, 318)}M416 50H378`].join('');
+const WHY = `<p class="why"><svg viewBox="-4 -5 432 110" role="img" aria-label="COYG">${['a', 'b', 'c'].map((k) => `<path class="why__${k}" d="${COYG}"/>`).join('')}</svg></p>`;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">

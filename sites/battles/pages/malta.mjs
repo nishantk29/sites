@@ -41,7 +41,7 @@ page({
     <p class="lesson__where">The same idea, in small, at <a href="/gettysburg/">Gettysburg</a>: Buford’s cavalry held the ridges on the first morning until help came.</p>
     <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch St Elmo hold out again</button>
   </div>
-  <details class="lesson__more"><summary>What happened</summary><p id="text">About 190 Ottoman ships are sighted on 18 May.</p></details>
+  <details class="lesson__more"><summary>More about this step</summary><p id="text">About 190 Ottoman ships are sighted on 18 May.</p></details>
 </section>
 <div class="controls">
   <div class="controls__row">
@@ -62,37 +62,48 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>One figure stands for about <span id="scale">50</span> men, one galley for about five ships, and one small boat for about four. A few small groups, such as the riders from Mdina, are drawn with extra figures so you can see them. Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep. North is at the top.</p>
+<p>One figure stands for about <span id="scale">50</span> men, one galley for about five ships, and one small boat for about four. A few small groups, such as the riders from Mdina, are drawn with extra figures so you can see them.</p>
+<p>Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep. North is at the top.</p>
 <ul class="key">
-  <li><i class="k k--blue"></i> Blue coats and tall white caps: janissaries, the Sultan’s household infantry</li>
-  <li><i class="k k--gold"></i> Gold and green: other Ottoman soldiers</li>
-  <li><i class="k k--linen"></i> White coats: Ottoman volunteers</li>
-  <li><i class="k k--plum"></i> Plum: corsairs from Tripoli and Algiers</li>
-  <li><i class="k k--red"></i> Red or black with a white cross: the Order’s side. Most were not knights but Spanish, Italian and Maltese soldiers</li>
+  <li><i class="k k--blue"></i><span>Blue coats and tall white caps: janissaries, the Sultan’s household infantry</span></li>
+  <li><i class="k k--gold"></i><span>Gold and green: other Ottoman soldiers</span></li>
+  <li><i class="k k--linen"></i><span>White coats: Ottoman volunteers</span></li>
+  <li><i class="k k--plum"></i><span>Plum: corsairs from Tripoli and Algiers</span></li>
+  <li><i class="k k--red"></i><span>Red or black with a white cross: the Order’s side. Most were not knights but Spanish, Italian and Maltese soldiers</span></li>
 </ul>
 <p>The siege took nearly four months and the picture takes under three minutes, so time does not run evenly. The assaults get longer than the weeks of digging and shelling between them. The date beside the picture tells you where you are.</p>
 <h2>The numbers</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">Besiegers</th><th scope="col">Defenders</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Usual range</th><td>22,000 to 40,000</td><td>6,000 to 8,500</td></tr>
-    <tr><th scope="row">By Balbi, who was there</th><td>about 28,500, and more with the corsairs</td><td>6,100, with 500 knights</td></tr>
-    <tr><th scope="row">Lost at St Elmo</th><td>4,000 to 8,000</td><td>about 1,500</td></tr>
-    <tr><th scope="row">Dead in all</th><td>10,000 to over 30,000</td><td>about a third of the knights, and thousands of soldiers and townspeople</td></tr>
+<div class="table-wrap"><table class="compare compare--panel" role="table">
+  <caption class="vh">What was counted on each side</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="vh">What is counted</span></th><th scope="col" role="columnheader">Besiegers</th><th scope="col" role="columnheader">Defenders</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader">Usual range</th><td data-label="Besiegers">22,000 to 40,000</td><td data-label="Defenders">6,000 to 8,500</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">By Balbi, who was there</th><td data-label="Besiegers">About 28,500<span class="note">And more with the corsairs</span></td><td data-label="Defenders">6,100<span class="note">With 500 knights</span></td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Lost at St Elmo</th><td data-label="Besiegers">4,000 to 8,000</td><td data-label="Defenders">About 1,500</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Dead in all</th><td data-label="Besiegers">10,000 to over 30,000</td><td data-label="Defenders">About a third of the knights<span class="note">And thousands of soldiers and townspeople</span></td></tr>
   </tbody>
 </table></div>
 <p>The picture shows about 23,000 besiegers, of whom about 11,000 fall, and about 8,500 defenders. Many of the dead on both sides died of disease, which it cannot show. The townspeople, who carried stone, powder and the wounded all summer, are not shown either.</p>
 </aside>
 <div class="prose__main">
 <h2>The strategy: hold out</h2>
-<p>The Knights could not beat the Ottoman army in the open, so they did not try. They held the forts and the walled towns of Birgu and Senglea, and made every step cost the besiegers time, men and food.</p>
-<p>St Elmo was meant to fall in days and held for about four weeks. Boats brought in fresh men by night. All summer the garrison only had to last until help came, and on 7 September about 8,000 soldiers landed from Sicily.</p>
+<ul class="points">
+  <li><strong>The choice.</strong> The Knights could not beat the Ottoman army in the open, so they did not try.</li>
+  <li><strong>The forts.</strong> They held the forts and the walled towns of Birgu and Senglea, and made every step cost the besiegers time, men and food.</li>
+  <li><strong>St Elmo.</strong> St Elmo was meant to fall in days and held for about four weeks. Boats brought in fresh men by night.</li>
+</ul>
+<p class="takeaway">All summer the garrison only had to last until help came, and on 7 September about 8,000 soldiers landed from Sicily.</p>
 <h2>Why it was fought</h2>
-<p>The Knights of St John had held Malta since 1530. Their galleys raided Ottoman shipping, and took Muslim captives as slaves, just as corsairs such as Dragut raided Christian coasts and took slaves there. Malta also sits in the narrow part of the Mediterranean between Sicily and Africa. Sultan Suleiman, who had driven the Order out of Rhodes in 1522, sent his army and fleet to take it.</p>
-<h2>What happened next</h2>
-<p>The Ottomans never besieged Malta again, though a fleet raided the south of the island in 1614. With help from the Pope and the King of Spain, the Order laid the first stone of Valletta on Mount Sciberras on 28 March 1566. Birgu became known as Vittoriosa, the victorious city. The Ottoman navy stayed strong, and took Cyprus from Venice in 1570 and 1571.</p>
+<ul class="points">
+  <li><strong>The Knights.</strong> The Knights of St John had held Malta since 1530. Their galleys raided Ottoman shipping, and took Muslim captives as slaves, just as corsairs such as Dragut raided Christian coasts and took slaves there.</li>
+  <li><strong>The place.</strong> Malta also sits in the narrow part of the Mediterranean between Sicily and Africa.</li>
+  <li><strong>The Sultan.</strong> Sultan Suleiman, who had driven the Order out of Rhodes in 1522, sent his army and fleet to take it.</li>
+</ul>
+<h2>After the siege</h2>
+<p>The Ottomans never besieged Malta again, though a fleet raided the south of the island in 1614. With help from the Pope and the King of Spain, the Order laid the first stone of Valletta on Mount Sciberras on 28 March 1566.</p>
+<p>Birgu became known as Vittoriosa, the victorious city. The Ottoman navy stayed strong, and took Cyprus from Venice in 1570 and 1571.</p>
 <h2>What historians disagree about</h2>
-<ul>
+<ul class="points">
   <li><strong>Ottoman numbers.</strong> The higher figures come from the winning side. A captain writing during the siege put the enemy at 22,000; de Valette later wrote 40,000.</li>
   <li><strong>How Dragut died.</strong> The usual story is a splinter of rock thrown up by a cannon shot. Recent research suggests that one of his own guns burst.</li>
   <li><strong>The breach at Castile.</strong> Later books describe a great mine and de Valette’s charge. The oldest accounts, by Balbi and Bosio, tell that week differently, and Bosio mentions no mine going off.</li>
@@ -101,18 +112,41 @@ page({
   <li><strong>Places.</strong> The shoreline and hills come from modern height data, with later causeways removed. The walls are simplified, and where each body of men stood is an estimate.</li>
 </ul>
 <h2>About the art</h2>
-<p>Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta. This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes. At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</p>
-<p>His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.</p>
+<ul class="points">
+  <li><strong>The painter.</strong> Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta.</li>
+  <li><strong>This picture.</strong> This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.</li>
+  <li><strong>The edges.</strong> At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</li>
+  <li><strong>The winners’ picture.</strong> His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.</li>
+</ul>
 <h2>Sources</h2>
-<ul>
-  <li><a href="${TIMES}/the-first-days-of-the-great-siege-of-malta.954706">The first days of the Great Siege</a>, <a href="${TIMES}/the-loss-of-fort-st-elmo-1565.799878">The loss of Fort St Elmo</a> and <a href="${TIMES}/lifting-1565-siege-malta-joseph-f-grima.978083">The lifting of the siege</a>, by the historian Joseph F. Grima, Times of Malta.</li>
-  <li><a href="https://en.wikipedia.org/wiki/Great_Siege_of_Malta">Great Siege of Malta</a>, Wikipedia, for Balbi’s list of the two armies and how the accounts differ.</li>
-  <li><a href="https://battlefieldatlas.app/battles/malta1565">Great Siege of Malta</a>, Battlefield Atlas, on positions and how the shore has changed.</li>
-  <li><a href="https://univ-cotedazur.hal.science/hal-03597274/document">A Mediterranean strategy: the Great Siege of Malta</a>, on the wider war.</li>
-  <li><a href="https://islamansiklopedisi.org.tr/piyale-pasa">Piyale Pasha</a>, TDV Encyclopaedia of Islam (in Turkish), and <a href="${TIMES}/the-great-siege-as-seen-from-the-turkish-perspective.665815">The Great Siege as seen from the Turkish perspective</a>, on Arnold Cassola’s work in the Istanbul archives.</li>
-  <li><a href="https://www.um.edu.mt/library/oar/bitstream/123456789/146849/1/Change_and_continuity.pdf">Change and continuity</a>, University of Malta, on the wall paintings, and <a href="https://www.rct.uk/collection/721033/the-siege-of-malta-1565-malta-independent-political-entity-35-5500-n-14-2600-e">the prints made from them in 1582</a>, Royal Collection Trust.</li>
-  <li><a href="https://www.centralbankmalta.org/en/450-anniv-valletta">The foundation of Valletta</a>, Central Bank of Malta, <a href="https://www.britannica.com/place/Vittoriosa">Vittoriosa</a>, Encyclopaedia Britannica, and <a href="https://wirtizzejtun.com/the-turkish-raid-of-1614/">The raid of 1614</a>, Wirt iż-Żejtun, on what came after.</li>
-  <li>Shoreline and hills: <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>, open elevation data gathered by Mapzen.</li>
+<h3>The siege</h3>
+<ul class="sources">
+  <li><a href="${TIMES}/the-first-days-of-the-great-siege-of-malta.954706">The first days of the Great Siege</a><span class="note">By the historian Joseph F. Grima, Times of Malta.</span></li>
+  <li><a href="${TIMES}/the-loss-of-fort-st-elmo-1565.799878">The loss of Fort St Elmo</a><span class="note">By the historian Joseph F. Grima, Times of Malta.</span></li>
+  <li><a href="${TIMES}/lifting-1565-siege-malta-joseph-f-grima.978083">The lifting of the siege</a><span class="note">By the historian Joseph F. Grima, Times of Malta.</span></li>
+  <li><a href="https://en.wikipedia.org/wiki/Great_Siege_of_Malta">Great Siege of Malta</a><span class="note">Wikipedia, for Balbi’s list of the two armies and how the accounts differ.</span></li>
+  <li><a href="https://battlefieldatlas.app/battles/malta1565">Great Siege of Malta</a><span class="note">Battlefield Atlas, on positions and how the shore has changed.</span></li>
+  <li><a href="https://univ-cotedazur.hal.science/hal-03597274/document">A Mediterranean strategy: the Great Siege of Malta</a><span class="note">On the wider war.</span></li>
+</ul>
+<h3>The Ottoman side</h3>
+<ul class="sources">
+  <li><a href="https://islamansiklopedisi.org.tr/piyale-pasa">Piyale Pasha</a><span class="note">TDV Encyclopaedia of Islam, in Turkish.</span></li>
+  <li><a href="${TIMES}/the-great-siege-as-seen-from-the-turkish-perspective.665815">The Great Siege as seen from the Turkish perspective</a><span class="note">On Arnold Cassola’s work in the Istanbul archives.</span></li>
+</ul>
+<h3>The paintings</h3>
+<ul class="sources">
+  <li><a href="https://www.um.edu.mt/library/oar/bitstream/123456789/146849/1/Change_and_continuity.pdf">Change and continuity</a><span class="note">University of Malta, on the wall paintings.</span></li>
+  <li><a href="https://www.rct.uk/collection/721033/the-siege-of-malta-1565-malta-independent-political-entity-35-5500-n-14-2600-e">The prints made from the wall paintings in 1582</a><span class="note">Royal Collection Trust.</span></li>
+</ul>
+<h3>What came after</h3>
+<ul class="sources">
+  <li><a href="https://www.centralbankmalta.org/en/450-anniv-valletta">The foundation of Valletta</a><span class="note">Central Bank of Malta.</span></li>
+  <li><a href="https://www.britannica.com/place/Vittoriosa">Vittoriosa</a><span class="note">Encyclopaedia Britannica.</span></li>
+  <li><a href="https://wirtizzejtun.com/the-turkish-raid-of-1614/">The raid of 1614</a><span class="note">Wirt iż-Żejtun.</span></li>
+</ul>
+<h3>The map</h3>
+<ul class="sources">
+  <li><a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a><span class="note">Shoreline and hills: open elevation data gathered by Mapzen.</span></li>
 </ul>
 </div>
 </div>

@@ -237,7 +237,7 @@ async function goHome() {
 // Where Back (the browser's, or a Back button) lands: the screen the history entry names.
 function backTo(name) {
   if (screen === 'online') {
-    if (online.inPlay) { stack.push('online'); document.querySelector('.f-menu-btn')?.click(); } else online.back();
+    if (online.inPlay) { stack.push('online'); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); } else online.back();
     return;
   }
   if (name === 'online') return go('online');
