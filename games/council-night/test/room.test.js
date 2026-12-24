@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newRoom, reduce, viewForPlayer, viewForScreen, broadcastPlan, endedNow } from '../public/js/room.js';
+import { newRoom, reduce, viewForPlayer, viewForScreen, broadcastPlan, endedNow, SPEAKER_SEES } from '../public/js/room.js';
 import { POWERS } from '../public/js/rules.js';
 
 const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -48,15 +48,30 @@ test('every table size deals, and nobody sees what they should not (incl. the ta
       if (t.g.roles[id] === 'reformer') assert.equal(v.me.sees.length, 0);
       for (const other of t.ids) if (other !== id && !v.me.sees.some((k) => k.id === other)) assert.ok(!s.includes(`"${other}","tag"`));
     }
-    // legislation: only the Speaker, then only the Chancellor, holds the tiles
+    // legislation: only the Speaker, then only the Steward, holds the tiles
     const ch = pickChancellor(t); elect(t, ch);
     for (const id of t.ids) assert.equal(!!viewForPlayer(t.room, id).me.hand, id === sp(t));
-    assert.equal(viewForPlayer(t.room, sp(t)).me.hand.length, 3);
+    assert.equal(viewForPlayer(t.room, sp(t)).me.hand.length, 2); // the sealed third
     must(act(t.room, sp(t), { type: 'discard', i: 1 }, t.rng));
     for (const id of t.ids) assert.equal(!!viewForPlayer(t.room, id).me.hand, id === ch);
     assert.ok(!/"hand":\[/.test(JSON.stringify(viewForScreen(t.room))));
     assert.ok(act(t.room, sp(t), { type: 'enact', i: 0 }).error, 'the Speaker cannot enact');
   }
+});
+
+test('sealed third: the Speaker sees two, the Steward gets the other and the unseen one', () => {
+  const t = started(7); const ch = pickChancellor(t); elect(t, ch);
+  const [a, b, sealed] = t.g.hand;
+  assert.deepEqual(viewForPlayer(t.room, sp(t)).me.hand, [a, b]);
+  assert.ok(!act(t.room, sp(t), { type: 'discard', i: 2 }, t.rng).ok, 'the unseen policy cannot be chosen');
+  must(act(t.room, sp(t), { type: 'discard', i: 0 }));
+  assert.deepEqual(viewForPlayer(t.room, ch).me.hand, [b, sealed]);
+});
+
+test('sealed third: a room on version 2 still shows the Speaker all three', () => {
+  const t = started(7); t.room.rulesVersion = 2; elect(t, pickChancellor(t));
+  assert.equal(viewForPlayer(t.room, sp(t)).me.hand.length, 3);
+  must(act(t.room, sp(t), { type: 'discard', i: 2 }));
 });
 
 test('deck: draw three, reshuffle the discards in when fewer than three remain', () => {
@@ -89,7 +104,7 @@ test('the tracker resets whenever a policy is enacted', () => {
 test('term limits are enforced on nomination', () => {
   const t = started(7, { seed: 6 });
   const s1 = sp(t); const c1 = pass(t, 'R');
-  assert.ok(act(t.room, sp(t), { type: 'nominate', id: c1 }).error, 'last Chancellor barred');
+  assert.ok(act(t.room, sp(t), { type: 'nominate', id: c1 }).error, 'last Steward barred');
   if (sp(t) !== s1) assert.ok(act(t.room, sp(t), { type: 'nominate', id: s1 }).error, 'last Speaker barred with 7 alive');
   assert.ok(act(t.room, sp(t), { type: 'nominate', id: sp(t) }).error);
 });
@@ -98,7 +113,7 @@ test('veto unlocks at five Decrees; refusal forces an enactment; acceptance disc
   const t = started(5, { seed: 7 });
   t.g.decree = 4; let ch = pickChancellor(t, roleOf(t, 'pretender'));
   t.g.deck.unshift('D', 'D', 'R'); elect(t, ch);
-  must(act(t.room, sp(t), { type: 'discard', i: 2 }));
+  must(act(t.room, sp(t), { type: 'discard', i: 1 }));
   assert.ok(act(t.room, ch, { type: 'veto' }).error, 'no veto at 4');
   must(act(t.room, ch, { type: 'enact', i: 0 })); assert.equal(t.g.decree, 5); skipPower(t);
   ch = pickChancellor(t, roleOf(t, 'pretender')); t.g.deck.unshift('D', 'D', 'D'); elect(t, ch);
@@ -185,7 +200,7 @@ test('win: six Decrees', () => {
   assert.equal(t.g.winner, 'cabal'); assert.equal(t.g.reason, 'decrees');
 });
 
-test('win: the Boss elected Chancellor after three Decrees (and not before)', () => {
+test('win: the Boss elected Steward after three Decrees (and not before)', () => {
   const t = started(8, { seed: 26 });
   const pre = roleOf(t, 'pretender')[0];
   t.g.decree = 2; t.g.lastGov = null;

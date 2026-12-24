@@ -1,6 +1,6 @@
 // The Odd Card: host UI. All rules live in engine.js; this file renders state and dispatches actions.
 import * as E from './engine.js';
-import { esc, icons, oddMascot, oddBubbles, GRID_NOTE, oddRoleLine, confetti } from './art.js';
+import { esc, icons, oddMascot, oddBubbles, SHORTLIST_NOTE, oddRoleLine, confetti } from './art.js';
 import { faqResults } from './faq.js';
 import { holdCard, holdEnd, initHold, ODD_TEXT } from './holdcard.js';
 import * as P from './phones.js';
@@ -63,6 +63,7 @@ function dispatch(action) {
   T.tie = null;
   save();
   render();
+  window.scrollTo(0, 0); // every move is a new step: start at the top, not wherever the last one left the page
 }
 
 // ---- small view helpers ------------------------------------------------
@@ -72,8 +73,8 @@ const nameOf = i => esc(G().names[i]);
 const spiesText = g => g.round.spies.map(i => esc(g.names[i])).join(' and ');
 const plural = (n, one, many) => (n === 1 ? one : many);
 
-const wordGrid = (g, tap = false) => `<ul class="wgrid" aria-label="16 words">${g.round.grid.map(w => `<li>${tap ? `<button class="gw" data-act="gridguess" data-word="${esc(w)}">${esc(w)}</button>` : `<span class="gw">${esc(w)}</span>`}</li>`).join('')}</ul>`;
-const gridBox = g => (g.round.mode === 'grid' ? `<details class="gridbox" data-grid${T.gridOpen ? ' open' : ''}><summary>Word grid</summary>${wordGrid(g)}</details>` : '');
+const wordGrid = (g, tap = false) => `<ul class="wgrid" aria-label="The six words">${g.round.grid.map(w => `<li>${tap ? `<button class="gw" data-act="gridguess" data-word="${esc(w)}">${esc(w)}</button>` : `<span class="gw">${esc(w)}</span>`}</li>`).join('')}</ul>`;
+const gridBox = g => (g.round.mode === 'grid' ? `<details class="gridbox" data-grid${T.gridOpen ? ' open' : ''}><summary>Caught an Odd Card? The six words</summary><p class="note">${SHORTLIST_NOTE}</p>${wordGrid(g)}</details>` : '');
 
 // ---- screens -----------------------------------------------------------
 // The home screen is the Game Night one-home template (packages/game-kit/home.js): the hero, then one action panel.
@@ -105,11 +106,11 @@ function dealBody(g) {
   const r = g.round;
   const tb = g.tiebreak ? `<p class="note"><b>Tiebreak round.</b> ${g.tiebreak.map(i => nameOf(i)).join(' and ')} are tied on top. Everyone still plays.</p>` : '';
   const k = r.spyCount;
-  return stage('felt', `<span class="eyebrow">Round ${r.no}, ${r.mode === 'grid' ? 'grid' : 'classic'} mode</span>${tb}
+  return stage('felt', `<span class="eyebrow">Round ${r.no}, ${E.modeName(r.mode).toLowerCase()}</span>${tb}
     <h1 class="mid">Pass the phone around the table</h1>
     <ol class="steps"><li>Each player looks at a secret card. The screen shows whose turn it is.</li>
     <li>Press and hold the card to look. Let go to hide it, then tap the button below to pass it on.</li>
-    <li>${g.names.length} players, ${k} Odd ${plural(k, 'Card', 'Cards')}. ${r.mode === 'grid' ? (E.playOf(g) === 'deal' ? 'After the last player, the table screen shows the 16-word grid.' : 'After the last player, everyone sees the 16-word grid.') : 'The Odd Card sees only the category.'}</li></ol>`);
+    <li>${g.names.length} players, ${k} Odd ${plural(k, 'Card', 'Cards')}. The Odd Card sees only the category.${r.mode === 'grid' ? ' If caught, they pick the word from six.' : ''}</li></ol>`);
 }
 
 function passBody(g) {
@@ -121,24 +122,26 @@ const who = E.passSeat(g);
 
 function gridBody(g) {
   const r = g.round;
-  return stage('felt', `<span class="eyebrow">Round ${r.no}, grid mode</span><h1 class="mid">${esc(r.category)}</h1>${lines(E.cueFor(g))}${wordGrid(g)}
-    <p class="note">${GRID_NOTE}</p>`);
+  return stage('felt', `<span class="eyebrow">Round ${r.no}</span><h1 class="mid">${esc(r.category)}</h1>${lines(E.cueFor(g))}${wordGrid(g)}
+    <p class="note">${SHORTLIST_NOTE}</p>`);
 }
 
 function tableBody(g) {
   const r = g.round;
   const tb = `<span class="eyebrow">Round ${r.no}, deal only</span>`;
   if (!r.tableRevealed) return stage('felt', `${tb}<h1 class="mid">Play it out at the table</h1>${lines(E.cueFor(g))}
-    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${r.mode === 'grid' ? `<p class="note">${GRID_NOTE}</p>${wordGrid(g)}` : ''}`);
+    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${gridBox(g)}`);
   return stage('teal', `${tb}<h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.spies.length, spiesText(g), r.word, r.category)}</p>`);
 }
 
 function cluesBody(g) {
   const r = g.round, n = g.names.length, seat = E.clueSeat(r, n, r.turn);
   const laps = E.roundLaps(g), turns = E.clueTurns(g), lap = Math.floor(r.turn / n) + 1;
-  return stage('teal', `<span class="eyebrow">${laps === 1 ? 'Clues' : `Clues, lap ${lap} of ${laps}`}</span><div class="big">${nameOf(seat)}</div>${lines(E.cueFor(g))}
-    <p class="note">Say one word that hints at the secret word. Don’t say the word itself. Clue ${r.turn + 1} of ${turns}, going ${E.dirName(r.dir)} from ${nameOf(r.start)}${r.turn < turns - 1 ? `. Up next: ${nameOf(E.clueSeat(r, n, r.turn + 1))}` : '. This is the last clue, then the vote'}.</p>
-    <div class="row2"><button class="pbtn" data-act="morelap" ${laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-act="tovote">Go to the vote</button></div>${gridBox(g)}`);
+  const first = (lap - 1) * n;
+  const order = Array.from({ length: n }, (_, i) => first + i).map(t => `<li${t === r.turn ? ' class="now" aria-current="true"' : t < r.turn ? ' class="done"' : ''}>${nameOf(E.clueSeat(r, n, t))}</li>`).join('');
+  return stage('teal', `<span class="eyebrow">${laps === 1 ? 'Clues' : `Clues, lap ${lap} of ${laps}`}</span><p class="angle">This lap, every clue is <b>${E.angleFor(r, lap - 1)}</b></p><div class="big">${nameOf(seat)}</div>${lines(E.cueFor(g))}
+    <p class="note">One word that fits the secret word. Don’t say the word itself.</p><ol class="turns" aria-label="Order this lap">${order}</ol>
+    <div class="row2"><button class="pbtn" data-act="morelap" ${laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-act="tovote">Go to the vote</button></div>`);
 }
 
 function voteBody(g) {
@@ -201,7 +204,7 @@ function gameHTML() {
   let dock = '';
   const next = (label, cls = '', dis = false) => `<button class="next ${cls}" data-act="next" ${dis ? 'disabled' : ''}>${label}</button>`;
   if (p === 'deal') dock = next('Start passing');
-  else if (p === 'pass') dock = next(r.pass === g.names.length - 1 ? (E.playOf(g) === 'deal' ? 'Go to the table' : r.mode === 'grid' ? 'Next: Word grid' : 'Start clues') : `Next: ${esc(g.names[E.passSeat(g, r.pass + 1)])}`, '', !T.revealed);
+  else if (p === 'pass') dock = next(r.pass === g.names.length - 1 ? (E.playOf(g) === 'deal' ? 'Go to the table' : 'Start clues') : `Next: ${esc(g.names[E.passSeat(g, r.pass + 1)])}`, '', !T.revealed);
   else if (p === 'grid') dock = next('Start clues');
   else if (p === 'table') dock = next(r.tableRevealed ? `Next: Round ${r.no + 1}` : 'Reveal the cards');
   else if (p === 'clues') dock = next(r.turn === E.clueTurns(g) - 1 ? 'Go to vote' : `Next: ${esc(g.names[E.clueSeat(r, g.names.length, r.turn + 1)])}`);
@@ -448,7 +451,7 @@ function goHome() {
   render();
 }
 function backTo() {
-  if (P.active() && P.inGame() && P.view().phase !== 'ended') { stack.push('room'); document.querySelector('.f-menu-btn')?.click(); return; }
+  if (P.active() && P.inGame() && P.view().phase !== 'ended') { stack.push('room'); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); return; }
   goHome();
 }
 // The setup's own layers (the presets page and its sheets) hold one history entry while they are open.

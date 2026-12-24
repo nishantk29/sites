@@ -258,7 +258,7 @@ function cardNode(card, { selected = false, state = '', onTap = null, extra = ''
   return node;
 }
 
-const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
+const ROW_GAP = 16; // a lifted (selected) card must clear the row above it
 function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
@@ -267,7 +267,10 @@ function placeFan(box, nodes) {
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
-    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+    // each row sits in the middle of the table, not against its left edge
+    const row = layout.positions.filter((q) => q.y === p.y);
+    const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
+    Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
 }
 
@@ -277,7 +280,13 @@ function handFan(seat, mode) {
   const box = h('div', { class: 'cb-hand ct-hand', role: 'group', 'aria-label': 'Your hand' });
   const tap = mode === 'discard'
     ? (id) => { const s = session.selected; session.selected = s.includes(id) ? s.filter((x) => x !== id) : s.length < 2 ? [...s, id] : [s[1], id]; session.message = ''; draw(); }
-    : mode === 'play' ? (id) => { session.selected = session.selected[0] === id ? [] : [id]; session.message = ''; draw(); } : null;
+    : mode === 'play' ? (id) => {
+      // One tap lifts a card, a second tap on it plays it.
+      if (session.selected[0] === id && ok.has(id)) return dispatch({ type: 'play', id });
+      session.selected = session.selected[0] === id ? [] : [id];
+      session.message = '';
+      draw();
+    } : null;
   const nodes = g.hands[seat].map((card) => cardNode(card, {
     selected: session.selected.includes(card.id),
     state: mode === 'play' ? (ok.has(card.id) ? 'ok' : 'rest') : '',
@@ -334,7 +343,7 @@ function board() {
     h('span', { class: 'cb-score__name' }, session.names[seat]),
     h('span', { class: 'cb-score__n', 'data-count': `score-${seat}` }, String(g.scores[seat])),
     h('span', { class: 'cb-score__meta' }, `${g.dealer === seat ? 'Deals, owns the crib' : 'Plays first'} · ${TARGET - g.scores[seat]} to go`)));
-  return h('section', { class: 'cb-board', 'aria-label': 'Score' },
+  return h('section', { class: 'cb-board ft-score', 'aria-label': 'Score' },
     h('ul', { class: 'cb-scores' }, ...rows),
     boardSvg(g),
     h('p', { class: 'cb-cap' }, `First to ${TARGET}. Large peg is the score; small peg is where it was.`));
@@ -386,26 +395,25 @@ function tableScreen() {
   const cribOwner = g.dealer === actor() ? 'your' : solo() ? "the computer's" : `${session.names[g.dealer]}'s`;
   const hint = !mine ? '' : discarding
     ? `Tap two cards for ${cribOwner} crib. ${g.dealer === actor() ? 'It counts for you.' : 'It counts for them, so keep your best four.'}`
-    : canPlay ? 'Press Play, or tap another card.' : g.seq.length ? `Lay a card that keeps the count at ${LIMIT} or under. Dimmed cards would go over.` : 'Tap a card to lead.';
+    : canPlay ? 'Tap it again to play it.' : g.seq.length ? `Lay a card that keeps the count at ${LIMIT} or under. Dimmed cards would go over.` : 'Tap a card to lead.';
   const action = !mine ? null : discarding
     ? btn(sel.length === 2 ? 'Put 2 in the crib' : `Choose ${2 - sel.length} more`, () => dispatch({ type: 'discard', ids: sel }), 'primary', { disabled: sel.length === 2 ? null : true })
     : btn('Play', () => dispatch({ type: 'play', id: sel[0] }), 'primary', { disabled: canPlay ? null : true });
 
-  return h('main', { class: 'screen cb-table', id: 'main' },
+  return h('main', { class: 'screen cb-table ft-screen', id: 'main' },
     bar,
-    h('div', { class: 'cb-layout' },
-      h('aside', { class: 'cb-side' }, board()),
-      h('section', { class: 'cb-main', 'aria-label': 'The table' },
-        h('h1', { class: 'cb-h1 cb-turn' }, turnText),
-        solo() ? h('p', { class: 'f-text', role: 'status' }, `Computer level: ${LEVEL_NAMES[loadLevel(GAME_KEY)]}`) : null,
-        session.lastMove ? h('p', { class: 'cb-last', role: 'status' }, session.lastMove) : h('p', { class: 'cb-last', role: 'status' }, discarding ? 'Six cards each. Choose two for the crib.' : ''),
+    h('div', { class: 'ft-grid' },
+      board(),
+      h('section', { class: 'ft-felt', 'aria-label': 'The table' },
         tableInfo(),
         discarding ? null : playArea(),
-        showHand ? h('div', { class: 'cb-mine' },
-          h('h2', { class: 'cb-h2' }, `${poss(seat)} hand (${g.hands[seat].length})`),
-          handFan(seat, mine ? (discarding ? 'discard' : 'play') : 'show'),
-          session.message ? h('p', { class: 'cb-message', role: 'alert' }, session.message) : hint ? h('p', { class: 'cb-hint', role: 'status' }, hint) : null,
-          action ? h('div', { class: 'cb-actions' }, action) : null) : null)));
+        h('p', { class: 'ft-note cb-last', role: 'status' }, session.lastMove || (discarding ? 'Six cards each. Two from each go in the crib.' : ''))),
+      h('div', { class: 'ft-dock' },
+        h('div', { class: 'ft-status' },
+          h('h1', { class: 'cb-h2 cb-turn' }, turnText),
+          session.message ? h('p', { class: 'cb-message', role: 'alert' }, session.message) : hint ? h('p', { class: 'cb-cap', role: 'status' }, hint) : null),
+        showHand ? handFan(seat, mine ? (discarding ? 'discard' : 'play') : 'show') : null,
+        showHand && action ? h('div', { class: 'cb-actions' }, action) : null)));
 }
 
 // ---------- the show ----------

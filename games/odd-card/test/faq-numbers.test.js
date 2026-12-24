@@ -27,7 +27,7 @@ test('FAQ Odd Card counts match spyCount for every table size', () => {
 
 test('FAQ scoring matches scoreRound', () => {
   const s = all(/How is a round scored/);
-  for (const bit of ['not accused scores 2 points', 'guesses the word scores 1 point', 'guesses wrong gives every Word Holder 2 points', 'Each Odd Card scores 2 points', 'tie vote is broken by the dealer']) assert.ok(s.includes(bit), bit);
+  for (const bit of ['not accused scores 3 points', 'guesses the word scores 2 points', 'guesses wrong gives every Word Holder 2 points', 'Each Odd Card scores 3 points', 'tie vote is broken by the dealer']) assert.ok(s.includes(bit), bit);
 });
 
 test('FAQ lap and deal-only copy follows the engine settings, and no screen hard-codes two laps', () => {

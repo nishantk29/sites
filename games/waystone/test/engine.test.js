@@ -4,163 +4,127 @@ import assert from 'node:assert/strict';
 import * as e from '../public/js/engine.js';
 import { createRng } from '../public/js/card-table/cards.js';
 
-const names3 = ['a', 'b', 'c'];
-const total = (h) => e.RESOURCES.reduce((t, r) => t + h[r], 0);
-const hand = (o) => ({ clay: 0, pine: 0, fleece: 0, barley: 0, iron: 0, ...o });
+const names = ['a', 'b', 'c'];
+const way = (o = {}) => ({ kind: 'slate', size: 'broad', height: 9, first: 5, second: 2, stones: [], ...o });
+const on = (seat, w) => ({ seat, kind: 'chalk', n: w, w });
+const lay = (at = 0, i = 0) => ({ type: 'lay', from: 'quarry', i, at });
 
-test('decks match the rules: 61 resources, 34 buildings, 4 capitals, 7 events', () => {
-  assert.equal(total(e.RESOURCE_COUNTS), 61);
-  assert.equal(Object.values(e.BUILDING_COUNTS).reduce((a, b) => a + b, 0), 34);
-  assert.equal(e.CAPITALS, 4);
-  assert.equal(e.EVENTS.length, 7);
-  assert.equal(e.EVENTS.filter((x) => x === 'bandits').length, 3);
+test('setup: 54 stones, three face up, and one waystone of each size on the road', () => {
+  const g = e.newGame({ names, seed: 's' });
+  assert.equal(e.STONES, 54);
+  assert.equal(e.allStones(g).length, 54);
+  assert.equal(g.quarry.length, 3);
+  assert.deepEqual(g.road.map((w) => w.size).sort(), ['broad', 'low', 'tall']);
+  assert.equal(g.waiting.length, 6);
+  assert.deepEqual(g.pocket, [null, null, null]);
+  assert.throws(() => e.newGame({ names: ['a'] }), e.InvalidMove);
+  assert.throws(() => e.newGame({ names: ['a', 'b', 'c', 'd', 'e'] }), e.InvalidMove);
 });
 
-test('setup: a Hamlet, a Trail and two cards each, then the first harvest', () => {
-  const g = e.newGame({ names: names3, seed: 's' });
-  assert.equal(g.market.length, 5);
-  assert.equal(g.buildDeck.length + g.market.length, 34 - 6);
-  for (const p of g.players) { assert.equal(p.hamlets, 1); assert.equal(p.trails, 1); assert.equal(total(p.hand), 3); }
-  assert.deepEqual(e.cardCount(g), e.RESOURCE_COUNTS);
-  assert.throws(() => e.newGame({ names: ['a', 'b'] }), e.InvalidMove);
+test('a stone weighs its number, and 1 more on a waystone of its own kind', () => {
+  assert.equal(e.weightOf({ kind: 'slate', n: 2 }, way()), 3);
+  assert.equal(e.weightOf({ kind: 'flint', n: 2 }, way()), 2);
 });
 
-test('harvest: everyone draws one, the active player one more per Town and two per Capital', () => {
-  let g = e.newGame({ names: names3, seed: 'h' });
-  g.players[1].towns = 1; g.players[1].capitals = 1;
-  const before = g.players.map((p) => total(p.hand));
-  g = e.apply(g, { type: 'end' });
-  assert.deepEqual(g.players.map((p) => total(p.hand)), [before[0] + 1, before[1] + 4, before[2] + 1]);
+test('laying a stone takes it from the quarry, refills, and passes the turn', () => {
+  const g = e.newGame({ names, seed: 'l' });
+  g.quarry = [{ kind: 'flint', n: 2 }, { kind: 'chalk', n: 1 }, { kind: 'slate', n: 1 }];
+  g.road[0] = way();
+  const s = e.apply(g, lay());
+  assert.deepEqual(s.road[0].stones, [{ seat: 0, kind: 'flint', n: 2, w: 2 }]);
+  assert.equal(s.quarry.length, 3);
+  assert.equal(s.turn, 1);
+  assert.equal(g.road[0].stones.length, 0, 'the earlier position is untouched');
 });
 
-test('costs, points and building on top', () => {
-  const g = e.newGame({ names: names3, seed: 'c' });
-  g.market = ['town', 'hamlet', 'trail', 'guard', 'trail'];
-  g.players[0].hand = hand({ barley: 2, iron: 4, fleece: 3 });
-  let s = e.apply(g, { type: 'build', kind: 'town', at: 0 });
-  assert.equal(s.players[0].hamlets, 0); assert.equal(s.players[0].towns, 1); assert.equal(e.points(s, 0), 2);
-  s = e.apply(s, { type: 'build', kind: 'capital' });
-  assert.equal(s.players[0].capitals, 1); assert.equal(s.players[0].towns, 0); assert.equal(e.points(s, 0), 3);
-  assert.equal(s.capitals, 3);
-  assert.throws(() => e.apply(s, { type: 'build', kind: 'town' }), e.InvalidMove);
+test('the pocket holds one stone, which can be laid on a later turn', () => {
+  const g = e.newGame({ names: ['a', 'b'], seed: 'p' });
+  const kept = g.quarry[1];
+  let s = e.apply(g, { type: 'keep', i: 1 });
+  assert.deepEqual(s.pocket[0], kept);
+  assert.equal(s.turn, 1);
+  s = e.apply(s, lay());
+  assert.throws(() => e.apply(s, { type: 'keep', i: 0 }), e.InvalidMove);
+  assert.ok(!e.legalMoves(s).some((m) => m.type === 'keep'));
+  s = e.apply(s, { type: 'lay', from: 'pocket', at: 1 });
+  assert.equal(s.pocket[0], null);
+  assert.equal(s.road[1].stones.at(-1).n, kept.n);
+  assert.throws(() => e.apply(s, { type: 'lay', from: 'pocket', at: 1 }), e.InvalidMove);
 });
 
-test('a Hamlet draws an event; a Guard raises the hand limit', () => {
-  const g = e.newGame({ names: names3, seed: 'ev' });
-  g.market = ['hamlet', 'guard', 'trail', 'trail', 'trail'];
-  g.players[0].hand = hand({ clay: 1, pine: 1, fleece: 2, barley: 2, iron: 1 });
-  g.events = ['harvest'];
-  let s = e.apply(g, { type: 'build', kind: 'hamlet', at: 0 });
-  assert.equal(s.lastEvent, 'harvest'); assert.equal(e.points(s, 0), 2);
-  s = e.apply(s, { type: 'build', kind: 'guard' });
-  assert.equal(e.handLimit(s.players[0]), 8);
+test('standing: most weight first, and a tie goes to whoever laid there last', () => {
+  assert.deepEqual(e.standing(way({ stones: [on(0, 3), on(1, 1), on(1, 2)] })).map((r) => r.seat), [1, 0]);
+  assert.deepEqual(e.standing(way({ stones: [on(1, 2), on(0, 2)] })).map((r) => r.seat), [0, 1]);
 });
 
-test('bandits: anyone over the limit discards half, rounded down', () => {
-  const g = e.newGame({ names: names3, seed: 'b' });
-  g.market = ['hamlet', 'trail', 'trail', 'trail', 'trail'];
-  g.players[0].hand = hand({ clay: 1, pine: 1, fleece: 1, barley: 1 });
-  g.players[1].hand = hand({ iron: 9 });
-  g.players[2].hand = hand({ iron: 7 });
-  g.events = ['bandits'];
-  let s = e.apply(g, { type: 'build', kind: 'hamlet', at: 0 });
-  assert.deepEqual(s.pending, [{ seat: 1, kind: 'discard', count: 4 }]);
-  assert.equal(e.currentSeat(s), 1);
-  assert.throws(() => e.apply(s, { type: 'discard', cards: { iron: 3 } }), e.InvalidMove);
-  s = e.apply(s, { type: 'discard', cards: { iron: 4 } });
-  assert.equal(s.players[1].hand.iron, 5); assert.equal(s.pending.length, 0);
+test('reaching the height raises a waystone: heaviest, second and the last stone score', () => {
+  const g = e.newGame({ names, seed: 'r' });
+  g.road[0] = way({ stones: [on(1, 4), on(2, 3)] });
+  g.quarry = [{ kind: 'flint', n: 2 }, { kind: 'flint', n: 1 }, { kind: 'flint', n: 1 }];
+  const next = g.waiting[0];
+  const s = e.apply(g, lay());
+  assert.deepEqual(s.scores, [1, 5, 2]);
+  assert.deepEqual(s.last.raised.gains, [1, 5, 2]);
+  assert.equal(s.road[0], next);
+  assert.equal(s.spent.length, 3);
+  assert.equal(e.allStones(s).length, e.allStones(g).length);
 });
 
-test('alms: the leader gives one card to the player with the fewest points', () => {
-  const g = e.newGame({ names: names3, seed: 'al' });
-  g.market = ['hamlet', 'trail', 'trail', 'trail', 'trail'];
-  g.players[0].hand = hand({ clay: 1, pine: 1, fleece: 1, barley: 1, iron: 1 });
-  g.players[2].hamlets = 0;
-  g.events = ['alms'];
-  let s = e.apply(g, { type: 'build', kind: 'hamlet', at: 0 });
-  assert.deepEqual(s.pending, [{ seat: 0, kind: 'give', to: 2, count: 1 }]);
-  const before = total(s.players[2].hand);
-  s = e.apply(s, { type: 'give', cards: { iron: 1 } });
-  assert.equal(total(s.players[2].hand), before + 1);
+test('a waystone with one builder pays no second prize', () => {
+  const g = e.newGame({ names, seed: 'one' });
+  g.road[0] = way({ height: 2 });
+  g.quarry[0] = { kind: 'flint', n: 3 };
+  const s = e.apply(g, lay());
+  assert.deepEqual(s.scores, [6, 0, 0]);
+  assert.equal(s.last.raised.second, null);
 });
 
-test('swap: once a turn, the other player answers and draws a bonus card if they accept', () => {
-  const g = e.newGame({ names: names3, seed: 'sw' });
-  g.players[0].hand = hand({ clay: 2 });
-  g.players[1].hand = hand({ iron: 1 });
-  let s = e.apply(g, { type: 'offer', to: 1, give: 'clay', take: 'iron' });
-  assert.equal(e.currentSeat(s), 1);
-  s = e.apply(s, { type: 'accept' });
-  assert.equal(s.players[0].hand.iron, 1); assert.equal(s.players[1].hand.clay, 1);
-  assert.equal(total(s.players[1].hand), 2);
-  assert.throws(() => e.apply(s, { type: 'offer', to: 2, give: 'clay', take: 'pine' }), e.InvalidMove);
+test('the seventh waystone raised ends the game; most points wins, then most waystones', () => {
+  const g = e.newGame({ names, seed: 'end' });
+  g.raised = Array.from({ length: 6 }, () => ({ first: 2 }));
+  g.scores = [0, 9, 4];
+  g.road[0] = way({ height: 1 });
+  g.quarry[0] = { kind: 'flint', n: 3 };
+  const s = e.apply(g, lay());
+  assert.equal(s.phase, 'over');
+  assert.deepEqual(s.scores, [6, 9, 4]);
+  assert.deepEqual(s.winners, [1]);
+  assert.deepEqual(e.legalMoves(s), []);
+  assert.throws(() => e.apply(s, lay()), e.InvalidMove);
+  g.scores = [3, 9, 9];
+  assert.deepEqual(e.apply(g, lay()).winners, [2], 'level on points, the one with more waystones wins');
 });
 
-test('bank trade rate follows trails: 4, 3, 2, then 1 for 1', () => {
-  const p = { trails: 1 };
-  assert.deepEqual([1, 2, 3, 4, 5].map((t) => e.bankRate({ ...p, trails: t })), [4, 3, 2, 1, 1]);
-  const g = e.newGame({ names: names3, seed: 'bk' });
-  g.players[0].hand = hand({ clay: 4 });
-  const s = e.apply(g, { type: 'bank', give: 'clay', take: 'iron' });
-  assert.equal(s.players[0].hand.iron, 1); assert.equal(s.players[0].hand.clay, 0);
-  assert.throws(() => e.apply(s, { type: 'bank', give: 'iron', take: 'clay' }), e.InvalidMove);
+test('the spent stones are shuffled back when the pile runs out', () => {
+  const g = e.newGame({ names, seed: 'pile' });
+  g.spent = g.pile.splice(0);
+  const s = e.apply(g, lay());
+  assert.equal(s.quarry.length, 3);
+  assert.equal(s.spent.length, 0);
+  assert.equal(e.allStones(s).length, 54);
 });
 
-test('banners: first to 3 trails and first to 2 guards; they move only on strictly more', () => {
-  const g = e.newGame({ names: names3, seed: 'bn' });
-  g.market = ['trail', 'trail', 'guard', 'guard', 'trail'];
-  g.players[0].hand = hand({ clay: 3, pine: 3, fleece: 2, barley: 2, iron: 2 });
-  let s = e.apply(g, { type: 'build', kind: 'trail' });
-  s = e.apply(s, { type: 'build', kind: 'trail' });
-  assert.equal(s.trailBanner, 0); assert.equal(e.points(s, 0), 3);
-  s = e.apply(s, { type: 'build', kind: 'guard' });
-  s = e.apply(s, { type: 'build', kind: 'guard' });
-  assert.equal(s.guardBanner, 0);
-  s.players[1].trails = 3; s.turn = 1; s.market = ['trail', 'trail', 'trail', 'trail', 'trail'];
-  s.players[1].hand = hand({ clay: 2, pine: 2 });
-  s = e.apply(s, { type: 'build', kind: 'trail' });
-  assert.equal(s.trailBanner, 1);
-});
-
-test('win at 7 points on your own turn', () => {
-  const g = e.newGame({ names: names3, seed: 'w' });
-  g.players[0].hamlets = 0; g.players[0].towns = 2; g.players[0].capitals = 1;
-  g.market = ['trail', 'trail', 'trail', 'trail', 'trail'];
-  g.players[0].hand = hand({ fleece: 3, iron: 1 });
-  const s = e.apply(g, { type: 'build', kind: 'capital' });
-  assert.equal(s.phase, 'over'); assert.equal(s.winner, 0);
-  assert.throws(() => e.apply(s, { type: 'end' }), e.InvalidMove);
-});
-
-test('legality fuzz: random legal play never breaks the rules, cards are never lost, every game ends', () => {
-  for (let k = 0; k < 120; k += 1) {
+test('legality fuzz: random play never loses a stone and every game ends', () => {
+  for (let k = 0; k < 150; k += 1) {
     const rng = createRng(`fz${k}`);
-    let g = e.newGame({ names: k % 2 ? ['a', 'b', 'c', 'd'] : names3, seed: `f${k}` });
-    while (g.phase === 'play') {
+    let g = e.newGame({ names: ['a', 'b', 'c', 'd'].slice(0, 2 + (k % 3)), seed: `f${k}` });
+    for (let i = 0; i < 500 && g.phase === 'play'; i += 1) {
       const moves = e.legalMoves(g);
       assert.ok(moves.length > 0);
-      const builds = moves.filter((m) => m.type === 'build');
-      const m = builds.length && rng() < 0.8 ? builds[0] : moves[Math.floor(rng() * moves.length)];
-      g = e.apply(g, m);
-      for (const p of g.players) for (const r of e.RESOURCES) assert.ok(p.hand[r] >= 0);
+      g = e.apply(g, moves[Math.floor(rng() * moves.length)]);
+      assert.equal(e.allStones(g).length, 54);
+      for (const w of g.road) if (w) assert.ok(e.totalWeight(w) < w.height);
     }
-    assert.deepEqual(e.cardCount(g), e.RESOURCE_COUNTS);
-    assert.ok(g.winner !== null);
+    assert.equal(g.phase, 'over', `game ${k}`);
+    assert.equal(g.raised.length, e.RAISE_TO_END);
+    assert.ok(g.winners.length >= 1);
   }
 });
 
-test('determinism: the same seed and moves give the same game', () => {
-  const run = () => {
-    let g = e.newGame({ names: names3, seed: 'det' });
-    for (let i = 0; i < 200 && g.phase === 'play'; i += 1) g = e.apply(g, e.legalMoves(g).at(-1));
-    return JSON.stringify(g);
-  };
-  assert.equal(run(), run());
-});
-
-test('the public view shows no hand and no deck order', () => {
-  const v = e.publicView(e.newGame({ names: names3, seed: 'pv' }));
-  const text = JSON.stringify(v);
-  assert.doesNotMatch(text, /"hand"|"clay"|"iron"/);
-  assert.equal(typeof v.deck, 'number');
+test('same seed, same game; unknown moves are refused', () => {
+  assert.deepEqual(e.newGame({ names, seed: 'd' }), e.newGame({ names, seed: 'd' }));
+  const g = e.newGame({ names, seed: 'd' });
+  assert.throws(() => e.apply(g, { type: 'build' }), e.InvalidMove);
+  assert.throws(() => e.apply(g, lay(7)), e.InvalidMove);
+  assert.throws(() => e.apply(g, lay(0, 9)), e.InvalidMove);
 });

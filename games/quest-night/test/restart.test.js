@@ -18,7 +18,7 @@ function table(n = 7, settings = { merlin: true, percival: true, morgana: true }
 const act = (room, id, msg, rng) => reduce(room, { playerId: id }, msg, rng);
 
 test('newRoom is on the latest rules; a room without rulesVersion is version 1 and is not backfilled', () => {
-  assert.equal(LATEST_RULES_VERSION, 2);
+  assert.equal(LATEST_RULES_VERSION, 3);
   const room = newRoom('ABCDEF', 'hk');
   assert.equal(room.rulesVersion, LATEST_RULES_VERSION);
   const old = JSON.parse(JSON.stringify(room)); delete old.rulesVersion; delete old.gameNo;
@@ -107,7 +107,7 @@ test('a restart that cannot deal returns the roleList error and changes nothing'
   room.settings = { merlin: false, percival: true, morgana: false, mordred: false, oberon: false };
   const gameNo = room.gameNo; const game = JSON.stringify(room.game);
   const r = act(room, ids[0], { type: 'restart' }, rng);
-  assert.match(r.error, /Percival needs Merlin/);
+  assert.match(r.error, /The Guard needs the Watcher/);
   assert.equal(room.gameNo, gameNo); assert.equal(JSON.stringify(room.game), game);
 });
 

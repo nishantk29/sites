@@ -4,7 +4,8 @@ import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'coil', name: 'Coil', accent: PAL.pine,
-  how: ['Swipe, press the arrow keys or use the buttons to turn.', 'Eat the number of pellets the level asks for. Gold pellets are worth more and fade fast.', 'Do not touch your own line or a block. A solid border ends the run at the edge; on wrap levels (no border) the edge joins the far side.'],
+  how: ['Swipe, or use the buttons, to turn.', 'Eat the number of pellets the level asks for. Gold pellets are worth more and fade fast.', 'Do not touch your own line or a block. A solid border ends the run at the edge; on wrap levels (no border) the edge joins the far side.'],
+  keyHelp: 'Keys: the arrow keys turn.',
   levels: true,
   keys: { up: ['ArrowUp', 'w'], down: ['ArrowDown', 's'], left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'] },
   buttons: [{ act: 'left', label: 'Left' }, { act: 'up', label: 'Up' }, { act: 'down', label: 'Down' }, { act: 'right', label: 'Right' }],

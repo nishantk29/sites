@@ -23,8 +23,9 @@ A social word game for 4 to 12 players in the same room. Everyone gets the same 
 - **Tie votes.** The dealer (the player who gave the first clue) picks one of the tied players.
 - **Seat order.** The Host can move players up or down the seats in setup, in the lobby, or from the menu at any point in a game. Clues and passing the phone follow it, and a mid-round move keeps the current turn. The seat rules are pure functions shared from `packages/game-kit/seating.js` (copied to `public/js/seat-order.js` by `npm run sync-kit`).
 - **Help on every setting.** A short line under each setting, and a "?" that opens a longer explanation.
-- **Deal only.** The app deals the word, the Odd Card and the grid, then the table plays it out with no clues, vote or score. Works in Classic and Grid, on one phone or many. Nothing is tracked.
-- **Two modes.** Classic, where the Host judges the Odd Card's guess. Grid, where everyone sees 16 words from the category and the accused Odd Card taps a guess.
+- **Deal only.** The app deals the word and the Odd Card, then the table plays it out with no clues, vote or score. Works with either mode, on one phone or many. Nothing is tracked.
+- **Two modes.** Classic, where the Host judges the Odd Card's guess. Six to pick, where a caught Odd Card taps one of six words.
+- **Clue angles.** Every lap asks for the same kind of clue, such as a place or a feeling.
 - **Mixed tables.** Players without a phone can take a seat on the Host's phone. The Host can remove players, end the game, and take the room back after losing their phone's seat.
 - **Content and rules.** Seven presets (including Quick Lap), saved custom presets, 204 words in 12 categories, and a searchable rules FAQ.
 - **Phone-friendly.** Installs as a PWA, keeps the screen on during a game, respects safe areas and `prefers-reduced-motion`.

@@ -81,7 +81,7 @@
   /* Outline and shadow: the hub's look. Boxes get a 2px ink outline; the hard offset shadow shows on hover and press only. */
   --line: var(--nk-border-w);
   --shadow: var(--nk-card-shadow); /* cards only: 5px 5px 0 ink. Never on a control. */
-  --shadow-lift: var(--nk-ix-hover-offset) var(--ink);
+  --shadow-lift: var(--nk-ix-hover-offset) rgb(0 0 0 / .36);
 
   /* Space (4/8 base). v2 adds 64, 96, 128 and drops 72 and 120. */
   --s1: var(--nk-space-s1); --s2: var(--nk-space-s2); --s3: var(--nk-space-s3); --s4: var(--nk-space-s4); --s5: var(--nk-space-s5);
@@ -106,7 +106,7 @@
   --r-control: var(--nk-radius);
   --r-media: var(--nk-radius);
   --r-panel: var(--nk-radius); /* was 6px: every box is 4px now */
-  --r-button: var(--nk-radius);
+  --r-button: 20px; /* one button corner for every site and game (docs/buttons.md) */
   --control-h: var(--nk-control-h); /* every input, select, search field and button: 52px */
   /* Motion */
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -155,8 +155,8 @@
   --nk-logo-ring: 2px;
   --nk-card-shadow: 5px 5px 0 var(--ink);
   --nk-ix-ease: cubic-bezier(.2, .8, .2, 1);
-  --nk-ix-hover-move: translate(-2px, -2px);
-  --nk-ix-hover-offset: 6px 6px 0;
+  --nk-ix-hover-move: translateY(-2px);
+  --nk-ix-hover-offset: 0 6px 14px -6px;
   --nk-ix-press-scale: .97;
   --nk-ix-hover-ms: 160ms;
   --nk-ix-press-ms: 120ms;

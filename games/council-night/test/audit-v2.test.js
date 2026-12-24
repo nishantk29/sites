@@ -90,7 +90,7 @@ test('audit: reshuffle when fewer than three cards, discards go back in', () => 
   assert.equal(t.g.discard.length, 0); assert.equal(t.g.reshuffles, 1);
 });
 
-test('audit: term limits (last Chancellor never; last Speaker only when more than five are alive)', () => {
+test('audit: term limits (last Steward never; last Speaker only when more than five are alive)', () => {
   const t = started(7, { seed: 5 });
   const s0 = sp(t); const c0 = pass(t, 'R');
   assert.ok(open(t).ineligible.includes(c0) && open(t).ineligible.includes(s0));
@@ -194,13 +194,13 @@ test('audit: powers by table size; Inquiry shows party (Boss = Syndicate) and ne
 test('audit: Snap election returns to the left of the ORIGINAL Speaker and ignores term limits for the chosen Speaker', () => {
   const t = started(7, { seed: 20 }); t.g.decree = 2; const s0 = sp(t); const i0 = t.g.order.indexOf(s0);
   const ch = pass(t, 'D'); assert.equal(t.g.power, 'special');
-  must(act(t.room, s0, { type: 'power', id: ch }, t.rng)); // the term-limited Chancellor can be chosen
+  must(act(t.room, s0, { type: 'power', id: ch }, t.rng)); // the term-limited Steward can be chosen
   assert.equal(sp(t), ch); assert.equal(t.room.phase, 'nominate');
   fail(t);
   assert.equal(sp(t), t.g.order[(i0 + 1) % 7]);
 });
 
-test('audit: executing the next Speaker, and the Chancellor, keeps rotation sane', () => {
+test('audit: executing the next Speaker, and the Steward, keeps rotation sane', () => {
   const t = started(5, { seed: 21 }); t.g.decree = 3; const i0 = t.g.order.indexOf(sp(t)); const next = t.g.order[(i0 + 1) % 5];
   const boss = roleOf(t, 'pretender')[0]; const ch = pickCh(t, [boss]);
   pass(t, 'D', ch); if (next === boss) return;
@@ -318,7 +318,7 @@ test('audit: no view leaks another player’s role, hands, docket, Inquiry, deck
       if (t.room.phase !== 'over') assert.ok(!('roles' in v.game), `${label}: roles early`);
       const isSp = id === sp(t);
       if (t.room.phase === 'legislate' && t.g.leg === 'speaker') assert.equal('hand' in v.me, isSp, `${label}: hand only for the Speaker`);
-      if (t.room.phase === 'legislate' && t.g.leg === 'chancellor') assert.equal('hand' in v.me, id === t.g.nominee, `${label}: hand only for the Chancellor`);
+      if (t.room.phase === 'legislate' && t.g.leg === 'chancellor') assert.equal('hand' in v.me, id === t.g.nominee, `${label}: hand only for the Steward`);
       if (t.room.phase === 'power') assert.equal('docket' in v.me, isSp && t.g.power === 'peek');
       assert.ok(!('inquiries' in v.me) || t.g.seen[id]?.length, `${label}: inquiry only for the inquirer`);
     }
@@ -342,7 +342,7 @@ test('audit: reveal length is identical for every role (one shared constant, rol
 test('audit: undo after game over goes through the log, and only over public steps', () => {
   // The reducer has no Undo of its own any more.
   const z = started(5, { seed: 40 }); assert.deepEqual(act(z.room, z.host, { type: 'undo' }), { error: 'Unknown action.' });
-  // Ended by an enacted policy: the Chancellor's hand was seen, so with UNDO_PAST_SECRET off the end stays.
+  // Ended by an enacted policy: the Steward's hand was seen, so with UNDO_PAST_SECRET off the end stays.
   const t = logged(started(5, { seed: 40 })); over(t);
   const e = undo(t); assert.match(e.error, /secret policies/); assert.equal(t.room.phase, 'over'); assert.equal(t.g.winner, 'reform');
   must(act(t.room, t.host, { type: 'again' }, t.rng)); assert.equal(t.room.phase, 'lobby');

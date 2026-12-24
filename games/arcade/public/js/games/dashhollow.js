@@ -1,11 +1,12 @@
 // Dash Hollow: Burr, a small round runner, rolls through the hollow on momentum. Slopes speed it up or slow it down,
 // loops need speed to get round, pits and thorns end the run. One thumb: press to jump, hold for a higher jump.
-// 300 seeded levels: longer runs, pits from 3, thorns from 8, loops from 12, springs from 20. Original code and art.
+// 300 seeded levels: longer runs, pits from 1, thorns from 8, loops from 12, springs from 20. Original code and art.
 import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'dashhollow', name: 'Dash Hollow', accent: '#A7C47A',
-  how: ['Burr runs by itself. Press anywhere (or Space) to jump; hold for a higher jump.', 'Downhill builds speed and uphill spends it. A loop needs a fast run-up; too slow and Burr rolls back to try again.', 'Clear pits and thorns, reach the flag. Seeds along the way add to the score; a quick run earns more stars.'],
+  how: ['Burr runs by itself. Press anywhere to jump; hold for a higher jump.', 'Downhill builds speed and uphill spends it. A loop needs a fast run-up; too slow and Burr rolls back to try again.', 'Clear pits and thorns, reach the flag. Seeds along the way add to the score; a quick run earns more stars.'],
+  keyHelp: 'Keys: Space jumps.',
   levels: true,
   keys: { jump: [' ', 'ArrowUp', 'w', 'Enter'] },
   buttons: [{ act: 'jump', label: 'Jump', hold: true }],
@@ -22,7 +23,7 @@ export function levelSpec(n) {
   const slope = (len, dy) => { const ny = Math.max(260, Math.min(470, y + dy)); ground.push({ x0: x, x1: x + len, y0: y, y1: ny }); x += len; y = ny; };
   const length = Math.min(9000, 2200 + n * 30);
   flat(360);
-  const kinds = ['hill', 'dip', ...(n >= 3 ? ['pit'] : []), ...(n >= 8 ? ['thorn'] : []), ...(n >= 12 ? ['loop'] : []), ...(n >= 20 ? ['spring'] : [])];
+  const kinds = ['hill', 'dip', 'pit', ...(n >= 8 ? ['thorn'] : []), ...(n >= 12 ? ['loop'] : []), ...(n >= 20 ? ['spring'] : [])];
   while (x < length) {
     const k = kinds[Math.floor(r() * kinds.length)];
     if (k === 'hill') { const h = 40 + r() * 70; slope(160 + r() * 120, -h); flat(40 + r() * 80); slope(160 + r() * 120, h); }

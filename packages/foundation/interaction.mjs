@@ -5,8 +5,8 @@
 // Three tiers, so an element never has to guess:
 //   raised  stands alone: buttons, chips, tappable cards and tiles, option pickers, switches, icon buttons.
 //           rest: NO shadow, ever (boxes and cards are flat; the 3px ink border is the box). The offset shadow is the hover/press state only.
-//           hover (hover:hover only): lift up-left 2px and a 6px hard shadow in the element's own ink.
-//           press: sink and scale .97; a tappable card/tile shows its 5px shadow, a control (button, chip, icon) shows none. Focus: one 3px ring.
+//           hover (hover:hover only): lift 2px straight up on one soft shadow in the element's own ink (40%). Nothing slides sideways.
+//           press: sink and scale .97; a tappable card/tile shows a small soft shadow, a control (button, chip, icon) shows none. Focus: one 3px ring.
 //   display-only boxes (cards, heroes, sheets, modals, code/score/result/QR boxes) have no shadow and no animation in any state.
 //   quiet   sits inside a shared outline or on the bar, so it cannot lift: list rows, menu items, tabs, segmented options,
 //           stepper halves, icon links. hover: an 8% ink wash; press: 14%. Never moves.
@@ -43,8 +43,8 @@ export function interactionCss(p) {
   const live = ':not(:disabled):not([aria-disabled="true"])';
   const dead = ':is(:disabled,[aria-disabled="true"])';
   const raised = is(L.raised), quiet = is(L.quiet), field = is(L.field);
-  return `/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
-${is(L.rest)}{--${p}ix-rest:5px 5px 0}
+  return `/* interaction states (docs/design-standard.md): raised = lift and soft shadow, quiet = ink wash, field = ring only */
+${is(L.rest)}{--${p}ix-rest:0 2px 6px -2px}
 ${is(L.flat)}{--${p}ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 ${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
@@ -52,14 +52,19 @@ ${is(L.raised.filter((x) => !L.rest.includes(x)))}{--${p}ix-rest:0 0 0}
 :is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 ${raised}{cursor:pointer;transition:transform ${t('hover-ms')} ${t('ease')}}
 .${p}tap{text-decoration:none;color:inherit}
-@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} ${L.ink}}}
-${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) ${L.ink};transition-duration:${L.pressMs}}
+@media (hover:hover){${raised}${live}:hover{transform:${t('hover-move')};box-shadow:${t('hover-offset')} rgb(0 0 0 / .36)}}
+${raised}${live}:active{transform:${L.pressScale};box-shadow:var(--${p}ix-rest,0 0 0) rgb(0 0 0 / .36);transition-duration:${L.pressMs}}
 ${quiet}{cursor:pointer}
 @media (hover:hover){${quiet}${live}:not(:has(input:checked)):hover{background-color:color-mix(in srgb,${L.ink} ${t('wash-hover')},transparent)}}
 ${quiet}${live}:not(:has(input:checked)):active{background-color:color-mix(in srgb,${L.ink} ${t('wash-press')},transparent)}
 ${is([...L.raised, ...L.quiet, ...L.field])}:focus-visible{outline:${t('ring')} ${L.ink};outline-offset:${t('ring-offset')}}
 ${is([...L.raised, ...L.quiet, ...L.field])}${dead}{opacity:${t('disabled')};cursor:not-allowed;transform:none;box-shadow:none}
+/* loading: aria-busy on a button keeps its label, ignores taps and adds a small ring after it. The ring turns a finite 75 times at 400ms (30 s), never forever (AGENTS.md: no endless motion). */
+.${p}btn[aria-busy="true"]{pointer-events:none;cursor:progress}
+.${p}btn[aria-busy="true"]::after{content:"";flex:none;width:18px;height:18px;margin-left:var(--${p}space-s2);border:2px solid currentColor;border-right-color:transparent;border-radius:${p === 'f-' ? 'var(--f-r-round)' : '50%'};animation:${p}btn-spin .4s linear 75}
+@keyframes ${p}btn-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){${raised}{transition:none}${raised}${live}:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.${p}btn[aria-busy="true"]::after{animation:none}}
 /* Cross-document view transitions: a short cross-fade between pages, one ease, off under reduced motion (AGENTS.md, Motion). */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:${t('hover-ms')};animation-timing-function:${t('ease')}}`;

@@ -53,6 +53,8 @@ export function plan(pub) {
   // The table look (packages/game-kit/table.css) is opt-in: a game that has public/table.css gets the kit's copy.
   if (existsSync(join(pub, 'table.css'))) files.push(['table.css', 'table.css']);
   const out = files.map(([from, to]) => [join(kit, from), join(pub, to)]);
+  // The card games' play screen (packages/card-table/felt.css) is opt-in the same way.
+  if (existsSync(join(pub, 'felt.css'))) out.push([join(root, 'packages/card-table/felt.css'), join(pub, 'felt.css')]);
   const game = dirname(pub);
   if (roomKitOf(game) === 'views' || VIEWS_ONLY.includes(game.split('/').at(-1))) for (const f of ROOM_VIEW_FILES) out.push([join(rooms, f), join(game, f)]);
   else if (existsSync(join(pub, 'rooms'))) for (const f of ROOM_FILES) out.push([join(rooms, f), join(game, f)]);

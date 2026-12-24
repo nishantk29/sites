@@ -53,14 +53,15 @@ body.f-std{--f-band:#0A464E}
 .cb-side{min-width:0}
 
 /* the board: two score cards and a track with three legs of 40 holes */
-.cb-board{display:grid;gap:var(--f-s3);padding:var(--f-s3) 0}
+.cb-board{display:grid;gap:var(--f-s2);align-content:start}
+.cb-board > .cb-cap{display:none}
 .cb-scores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.cb-score{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent);min-width:0}
+.cb-score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--f-s2);padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent);min-width:0}
 .cb-score--0{background:var(--f-accent);color:var(--f-on-accent)}
 .cb-score__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cb-score__n{font-size:28px;font-weight:700;line-height:1.15}
+.cb-score__n{font-size:28px;font-weight:700;line-height:1.15;grid-column:2;grid-row:1 / span 2;align-self:center}
 .cb-score__meta{font-size:15px;line-height:1.25}
-.cb-track{display:block;width:100%;height:auto}
+.cb-track{display:block;width:100%;height:auto;max-width:28rem;justify-self:center}
 .cb-hole{fill:color-mix(in srgb,var(--f-ink) 45%,transparent)}
 .cb-hole--finish{fill:none;stroke:var(--f-ink);stroke-width:1.5}
 .cb-peg{stroke:var(--f-ink);stroke-width:1.5}
@@ -76,12 +77,12 @@ body.f-std{--f-band:#0A464E}
 .cb-mini{position:relative;width:48px;height:72px}
 
 /* the play: the count and the cards laid since it last restarted; the second player's cards sit lower */
-.cb-play{display:grid;gap:var(--f-s3);padding:var(--f-s3) 0}
+.cb-play{display:grid;gap:var(--f-s2);justify-items:center;text-align:center;width:100%}
 .cb-count{display:flex;align-items:baseline;gap:var(--f-s3)}
 .cb-count__label{font-size:17px;font-weight:700}
 .cb-count__n{font-size:40px;line-height:1;font-weight:700}
 .cb-count__max{font-size:15px}
-.cb-seq{display:flex;flex-wrap:wrap;gap:var(--f-s2);padding-bottom:var(--f-s5)}
+.cb-seq{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s2);padding-bottom:var(--f-s4)}
 .cb-seq__empty{min-height:72px;display:flex;align-items:center}
 .cb-seqcard{position:relative;width:48px;height:72px}
 .cb-seqcard--1{transform:translateY(14px)}
@@ -102,7 +103,7 @@ body.f-std{--f-band:#0A464E}
 .ct-card.cb-card.ct-card--red{color:#B3161F}
 .cb-hand .ct-card.cb-card--ok{--ct-face:#EAF8F6}
 .ct-card.cb-card.ct-card--selected{border:3px solid var(--f-accent);border-color:var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
-.cb-hand{position:relative;width:100%;margin-top:var(--f-s2);--cb-cw:72px}
+.cb-hand{position:relative;width:100%;margin-top:var(--f-s2);--cb-cw:56px}
 .cb-hand .ct-card{position:absolute}
 
 /* the show: five cards in a row, then every score with its cards */
@@ -128,27 +129,63 @@ body.f-std{--f-band:#0A464E}
 .cb-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .cb-curtain__panel .cb-btn{width:100%}
 
+@media (min-width:25rem){
+  .cb-hand{--cb-cw:64px}
+}
 @media (min-width:30rem){
   .cb-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cb-seqcard,.cb-mini{width:56px;height:84px}
 }
 @media (min-width:48rem){
-  .cb-table,.cb-over{max-width:64rem}
-  .cb-hand{--cb-cw:88px}
+  .cb-over,.cb-show{max-width:64rem}
   .cb-h1{font-size:40px}
-  .cb-seqcard,.cb-mini{width:72px;height:108px}
-  .cb-seqcard--1{transform:translateY(18px)}
   .cb-showcards{gap:var(--f-s4);padding:var(--f-s4)}
-  .cb-info{grid-template-columns:auto auto;justify-content:start}
   .cb-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
 }
+@media (min-width:48rem) and (min-height:44rem){
+  .cb-hand{--cb-cw:88px}
+  .cb-seqcard,.cb-mini{width:80px;height:120px}
+  .cb-seqcard--1{transform:translateY(18px)}
+}
 @media (min-width:64rem){
-  .cb-table{max-width:76rem}
-  .cb-layout{grid-template-columns:24rem minmax(0,1fr);gap:var(--f-s7);align-items:start;padding-top:var(--f-s4)}
-  .cb-side{position:sticky;top:calc(var(--f-header-h) + var(--f-s4))}
-  .cb-hand{--cb-cw:104px}
+  .cb-show{max-width:76rem}
+  .cb-show .cb-layout{grid-template-columns:24rem minmax(0,1fr);gap:var(--f-s7);align-items:start;padding-top:var(--f-s4)}
   .cb-showcards{max-width:44rem}
   .cb-items{max-width:44rem}
+}
+@media (min-width:64rem) and (min-height:40rem){
+  .cb-table:not(.cb-show) .cb-scores{grid-template-columns:minmax(0,1fr)}
+  .cb-table:not(.cb-show) .cb-board > .cb-cap{display:block}
+}
+@media (min-width:100rem) and (min-height:56rem){
+  .cb-hand{--cb-cw:120px}
+  .cb-seqcard,.cb-mini{width:112px;height:168px}
+}
+/* short screens: a smaller board and cards, so the board, your hand and the button are all in view */
+@media (max-height:44rem){
+  .cb-table:not(.cb-show) .cb-score__meta{display:none}
+  .cb-table:not(.cb-show) .cb-score{padding:var(--f-s1) var(--f-s3);align-items:center}
+  .cb-table:not(.cb-show) .cb-score__n{grid-row:1}
+  .cb-table:not(.cb-show) .cb-track{max-width:16rem}
+  .cb-seqcard,.cb-mini{width:40px;height:60px}
+  .cb-seqcard .cb-pip,.cb-mini .cb-pip{display:none}
+  .cb-seqcard--1{transform:translateY(8px)}
+  .cb-seq{padding-bottom:var(--f-s2)}
+  .cb-seq__empty{min-height:44px}
+  .cb-count__n{font-size:28px}
+  .cb-hand{--cb-cw:48px;margin-top:var(--f-s1)}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
+  .cb-table:not(.cb-show) .cb-track{display:none}
+  .cb-hand{--cb-cw:46px}
+}
+/* a phone held upright: shorter scores and board, and no line about whose cards sit where (the last move still says who played), so the buttons never drop off */
+@media (max-height:56rem) and (orientation:portrait){
+  .cb-table:not(.cb-show) .cb-play .cb-cap{display:none}
+  .cb-table:not(.cb-show) .cb-score__meta{display:none}
+  .cb-table:not(.cb-show) .cb-score{padding:var(--f-s1) var(--f-s3);align-items:center}
+  .cb-table:not(.cb-show) .cb-score__n{grid-row:1}
+  .cb-table:not(.cb-show) .cb-track{max-width:18rem}
 }
 @media (prefers-reduced-motion:reduce){
   .cb-btn{transition:none}

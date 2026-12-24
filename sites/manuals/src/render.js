@@ -1,5 +1,5 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
-// Worker reads, so nothing here needs a script.
+// Worker reads, so nothing here needs a script. The one it has only moves the drawings.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
@@ -61,7 +61,7 @@ ${icons}
 ${top({ current, q, front: !!hero, icon, theme })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${footer({ credits: 'manuals' })}${EGG_SCRIPT}
+${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -107,7 +107,9 @@ function letters(brands, current = '') {
   }).join('')}</ul>`;
 }
 
-const art = (slug) => `<img class="art" src="/art/${slug}.webp" alt="" width="520" height="390" loading="lazy" decoding="async">`;
+// An ink drawing: the finished still from public/art, in the page's own ink. public/ink/play.js moves it.
+const ink = (name, cls, w = 400, h = 300) => `<svg class="${cls}" data-ink="${name}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><use href="/art/${name}.svg#ink"/></svg>`;
+const art = (slug) => ink(slug, 'art');
 
 // The device types, each with its object.
 function typePlate(entries) {
@@ -160,15 +162,26 @@ function brandRow(b) {
 
 const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 
-export function home({ entries, brands }) {
+// The imported library by brand. Each link lists that brand's manuals, from the Internet Archive.
+function libraryBrands(library) {
+  if (!library) return '';
+  const items = library.brands.map((b) => `<li><a href="/library/${esc(b.slug)}">${esc(b.brand)} <span class="count">${b.n.toLocaleString('en-US')}</span></a></li>`);
+  return `<section class="block" aria-labelledby="lib-h">
+  <h2 id="lib-h">More from the Internet Archive</h2>
+  <p class="sub">${library.total.toLocaleString('en-US')} more manuals, by brand.</p>
+  <ul class="links links--cols">${items.join('')}</ul>
+</section>`;
+}
+
+export function home({ entries, brands, library = null }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
-  <img class="hero__art" src="/art/hero.webp" alt="" width="1280" height="800" fetchpriority="high">
+  ${ink('hero', 'hero__art', 640, 400)}
   <div class="hero__words">
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="hero__count">${entries.length} models from ${brands.length} brands.</p>
+  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${new Set([...library.brands.map((b) => b.slug), ...brands.map((b) => b.slug)]).size} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
 </div></div>`;
   const body = `<section class="block" aria-labelledby="types-h">
@@ -179,6 +192,7 @@ export function home({ entries, brands }) {
   <h2 id="brands-h">Who made it?</h2>
   ${letters(brands)}
 </section>
+${libraryBrands(library)}
 ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
@@ -209,7 +223,7 @@ function filterRow(label, key, options, chosen, params) {
   return `<div class="filter"><span class="filter__label">${label}</span><ul>${items.join('')}</ul></div>`;
 }
 
-export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null }) {
+export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null, library = [] }) {
   let list;
   const params = new URLSearchParams({ q, ...(chosen.type ? { type: chosen.type } : {}), ...(chosen.brand ? { brand: chosen.brand } : {}) });
   const narrow = filterRow('Type', 'type', filters.types ?? [], chosen.type, params) + filterRow('Brand', 'brand', filters.brands ?? [], chosen.brand, params);
@@ -217,7 +231,7 @@ export function results({ q, hits, brands = [], suggestions, elsewhere = [], fil
   const pager = pages > 1 ? `<nav class="pager" aria-label="Pages">${at > 1 ? step(at - 1, 'Previous') : ''}<span>Page ${at} of ${pages}</span>${at < pages ? step(at + 1, 'Next') : ''}</nav>` : '';
   if (hits.length || brands.length) {
     const found = [brands.length ? plural(brands.length, 'brand') : '', total ? plural(total, 'model') : ''].filter(Boolean).join(' and ');
-    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}`;
+    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}${library.length ? `<section class="block"><h2>More at the Internet Archive</h2><ul class="links">${library.map((r) => `<li><a href="/read/${esc(r.url.split('/details/')[1])}">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}`;
   } else {
     const enc = encodeURIComponent(q);
     const sug = suggestions.length

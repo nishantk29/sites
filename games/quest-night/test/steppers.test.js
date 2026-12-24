@@ -1,4 +1,4 @@
-// Setup steppers: unique characters are 0..1, Servants and Minions fill the rest, live validation.
+// Setup steppers: unique characters are 0..1, Servants and Turncoats fill the rest, live validation.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupSteppers, stepMessage, STEPPERS } from '../public/js/steppers.js';
@@ -19,7 +19,7 @@ test('every special is 0..1 and the +/- disabled states follow the bounds', () =
   assert.equal(row(m, 'percival').plus.disabled, false);
 });
 
-test('Assassin is tied to Merlin (one row) and Servant/Minion are derived read-only counts', () => {
+test('The Hunter is tied to the Watcher (one row) and Servant/Turncoat are derived read-only counts', () => {
   assert.equal(STEPPERS.some((s) => s.key === 'assassin'), false);
   assert.deepEqual(STEPPERS.find((s) => s.key === 'merlin').roles, ['merlin', 'assassin']);
   for (let n = MIN_PLAYERS; n <= MAX_PLAYERS; n++) {
@@ -37,9 +37,9 @@ test('Assassin is tied to Merlin (one row) and Servant/Minion are derived read-o
   }
 });
 
-test('validation messages per table size: too many Evil roles, Percival without Merlin', () => {
+test('validation messages per table size: too many Evil roles, the Guard without the Watcher', () => {
   const evilOn = { merlin: true, percival: false, morgana: true, mordred: false, oberon: false };
-  // 5 and 6 players have 2 Evil seats: Assassin + Morgana fill them, so Mordred and Oberon cannot be added.
+  // 5 and 6 players have 2 Evil seats: the Hunter + the Mimic fill them, so the Shade and the Stray cannot be added.
   for (const n of [5, 6]) {
     const m = setupSteppers(n, evilOn);
     assert.equal(m.ok, true);
@@ -50,12 +50,12 @@ test('validation messages per table size: too many Evil roles, Percival without 
   const m7 = setupSteppers(7, { ...evilOn, mordred: true });
   assert.equal(m7.ok, true); assert.equal(row(m7, 'oberon').plus.disabled, true); assert.match(row(m7, 'oberon').plus.reason, /only 3 Evil seats/);
   assert.equal(setupSteppers(10, { ...evilOn, mordred: true, oberon: true }).ok, true, '10 players take all four');
-  // Percival without Merlin
+  // The Guard without the Watcher
   const nm = setupSteppers(7, { merlin: false });
-  assert.equal(row(nm, 'percival').plus.disabled, true); assert.match(row(nm, 'percival').plus.reason, /Percival needs Merlin/);
+  assert.equal(row(nm, 'percival').plus.disabled, true); assert.match(row(nm, 'percival').plus.reason, /The Guard needs the Watcher/);
   const bad = setupSteppers(7, { merlin: false, percival: true });
-  assert.equal(bad.ok, false); assert.match(bad.error, /Percival needs Merlin/);
-  // Merlin + brings the Assassin; it is allowed whenever there is room
+  assert.equal(bad.ok, false); assert.match(bad.error, /The Guard needs the Watcher/);
+  // The Watcher + brings the Hunter; it is allowed whenever there is room
   assert.equal(row(setupSteppers(5, { merlin: false, morgana: true, mordred: true }), 'merlin').plus.disabled, true);
 });
 
@@ -79,7 +79,7 @@ test('non-hosts see every control disabled; the server still validates', () => {
   for (let i = 0; i < 5; i++) ids.push(reduce(room, { anon: true }, { type: 'join', name: `P${i}`, hostKey: i === 0 ? 'hk' : undefined }).data.playerId);
   assert.match(reduce(room, { playerId: ids[1] }, { type: 'settings', settings: { percival: true } }).error, /host/i);
   reduce(room, { playerId: ids[0] }, { type: 'settings', settings: { merlin: false, percival: true } });
-  assert.match(reduce(room, { playerId: ids[0] }, { type: 'start' }).error, /Percival needs Merlin/);
+  assert.match(reduce(room, { playerId: ids[0] }, { type: 'start' }).error, /The Guard needs the Watcher/);
   void EVIL_COUNT; void ROLES;
 });
 

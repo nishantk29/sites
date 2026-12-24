@@ -136,8 +136,8 @@ Each game has one signature colour, picked like a transit map's line colours: bo
 | Quest Night | `#17317E` navy | white | unchanged; in-game gold accent kept |
 | The Gilded Chamber | `#F07A22` orange | `#2A0606` | unchanged; in-game amber `#E39A01` kept |
 | The Odd Card | `#0E7C7B` teal | `#FFF7E6` | accent only; table felt keeps its green |
-| Clue Board | `#4F6D8F` steel blue | white |  |
-| Code Breaker | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
+| Top Rung | `#4F6D8F` steel blue | white |  |
+| Running Order | `#FFC20E` yellow | `#1B1A17` | walnut logo tile; only the ring takes the colour |
 | Bluff Dice | `#9A5A2B` brown | white | |
 | Last Letter | `#3CC8E6` aqua | `#1B1A17` | |
 | Two Truths | `#8A9A2A` olive | `#1B1A17` |  |
@@ -145,9 +145,9 @@ Each game has one signature colour, picked like a transit map's line colours: bo
 | Imposter Night | `#D81E78` magenta | white | |
 | Property Deal | `#FF6B4A` coral | `#1B1A17` | |
 | Eights Wild | `#3F36A8` indigo | white |  |
-| Whodunit grid | `#8CC63F` lime | `#1B1A17` | |
+| False Alibi (whodunit-grid) | `#8CC63F` lime | `#1B1A17` | |
 | Word ladder | `#1FA2E1` sky | `#1B1A17` | |
-| Number path | `#BFA600` deep lemon | `#1B1A17` | |
+| Threestep (number-path) | `#BFA600` deep lemon | `#1B1A17` | |
 | Rare answer | `#F37BB0` pink | `#1B1A17` | |
 | Four groups | `#7A2A6B` plum | white | cream glyph on the tile |
 | Hearts | `#FFBE98` peach | `#1B1A17` |  |
@@ -201,12 +201,12 @@ A game opts in only to the items that make sense. `x` = in the menu; the game's 
 |---|---|---|---|---|---|---|
 | Two Truths and a Lie | x | x | Play again | x | x | |
 | Imposter Night | x | x (target score) | Play again | x | x | |
-| Clue Board | `#4F6D8F` steel blue | white |  |
+| Top Rung | `#4F6D8F` steel blue | white |  |
 | Bluff Dice | x | | Play again | x | x | (no game settings; online adds Room and players) |
 | Brass Wallet | x | x | | x | x | (no new round: one long game) |
 | Last Letter | x | x | Play again | x | x | |
 | Table Questions | x | x | New round | x | x | |
-| Code Breaker | x | | New game | x | | (Game home, New game, How to play only) |
+| Running Order | x | | New train | x | | End game |
 | Odd Card | x | x (laps) | Play again | x | x | Seat order, One more lap |
 | Mafia Night | x | x | Play again | x | x | |
 | Quest Night | x | x | Play again | x | x | |
@@ -235,7 +235,7 @@ Every interactive element is in exactly one tier:
 
 ## Host, join and lobby (Nishant, 2026-12-10)
 
-One standard for every room game, drawn by `packages/rooms/public/rooms/views.js` (copied into each game as `public/rooms/views.js`). The views take plain data and callbacks, so a game with its own room rules draws the same screens as one on `packages/rooms`. Mafia Night's, Brass Wallet's, Odd Card's and the others' hosting must look and read like Clue Board's.
+One standard for every room game, drawn by `packages/rooms/public/rooms/views.js` (copied into each game as `public/rooms/views.js`). The views take plain data and callbacks, so a game with its own room rules draws the same screens as one on `packages/rooms`. Mafia Night's, Brass Wallet's, Odd Card's and the others' hosting must look and read like Top Rung's.
 
 - **Home entry actions**, in this order: `Host a game` (primary), `Join a game`, `Play on one phone` (only where the game has it). A game with no rooms says `Start game`. Never "Play on everyone's phones", "Pass the phone" or "Play online".
 - **Host step** (`hostStep`): one card titled `Host a game`, the field `Your name` (Enter submits, in Safari too), the game's settings step on the same card if it has one, and the primary `Host a game`.

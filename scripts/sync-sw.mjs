@@ -34,6 +34,7 @@ const ROOM_ONLY = (rel) => rel.startsWith('/rooms/') || rel === '/js/room.js' ||
 export const APP_EXCLUDE = {
   'games/clue-board': (rel) => rel.startsWith('/data/'), // answers are not pushed to every visitor
   'games/hearts': ROOM_ONLY,
+  'games/slack-tide': (rel) => ROOM_ONLY(rel) || rel === '/js/tv.js', // the TV is a room too
 };
 
 export function publicFiles(pub, folder = '') {

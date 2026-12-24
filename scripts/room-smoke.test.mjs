@@ -19,7 +19,7 @@ test('every game with a Durable Object is checked on each of its addresses', () 
   assert.ok(seen.every((a) => /^https:\/\/[a-z]+\.hatethespurs\.com$/.test(a.base)));
 });
 
-test('the address a zone rule redirects before the Worker is not checked', () => {
+test('the retired secrethitler address is not checked', () => {
   assert.ok(!roomAddresses().some((a) => a.base.includes('secrethitler')));
 });
 
