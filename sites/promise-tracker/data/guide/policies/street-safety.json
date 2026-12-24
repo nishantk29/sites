@@ -1,0 +1,169 @@
+{
+ "id": "street-safety",
+ "checked": "2026-12-24",
+ "line": "City Hall could not set these limits on its own until a 2024 State law let it.",
+ "what": {
+  "text": "Slower speeds and redesigned streets, especially around schools: 15 mph school zones, and streets closed to cars outside some schools.",
+  "s": [
+   "zones",
+   "streets"
+  ]
+ },
+ "route": [
+  {
+   "body": "legislature",
+   "does": "Gave the City power to lower limits, in a 2024 law known as Sammy’s Law.",
+   "s": [
+    "zones"
+   ]
+  },
+  {
+   "body": "mayor",
+   "does": "Set the goal of 15 mph at every eligible school.",
+   "s": [
+    "zones"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The Transportation Department picks sites and builds the changes.",
+   "s": [
+    "zones",
+    "streets"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Funds the work, and would have to pass a local law for a citywide 20 mph limit.",
+   "s": [
+    "zones",
+    "transit:council"
+   ]
+  },
+  {
+   "body": "community-board",
+   "does": "The Transportation Department presents street projects to it. Its view is advice.",
+   "s": [
+    "borough-neighborhood:cau",
+    "cbdot"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City’s five-year streets plan commits to targets but its news coverage reports no single total cost.",
+   "s": [
+    "blog"
+   ]
+  },
+  {
+   "text": "It includes added Transportation Department staff, described as tens of millions of dollars.",
+   "s": [
+    "blog"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "Hundreds of school zones had moved to 15 mph by September 2026, with every eligible school due by the end of 2029. The streets plan sets 250 school streets by 2031.",
+  "s": [
+   "sept",
+   "zones",
+   "streets"
+  ]
+ },
+ "for": [
+  {
+   "text": "Lower speeds near schools are meant to protect children where they cross.",
+   "s": [
+    "sept"
+   ]
+  },
+  {
+   "text": "A law already allows it, so no new approval is needed for eligible school zones.",
+   "s": [
+    "zones"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Some roads are left out, including multi-lane roads outside Manhattan.",
+   "s": [
+    "zones"
+   ]
+  },
+  {
+   "text": "Council members have objected to bike and bus lanes in their own districts.",
+   "s": [
+    "blog"
+   ]
+  },
+  {
+   "text": "Some drivers told CBS News that 15 mph is too slow.",
+   "s": [
+    "cbs"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The campaign spoke of car-free streets outside every school. The plan’s 250 would cover far fewer.",
+   "s": [
+    "streets"
+   ]
+  }
+ ],
+ "parts": [
+  "transit",
+  "albany",
+  "agencies"
+ ],
+ "sources": {
+  "zones": {
+   "title": "Transcript: 15 mph slow zones at all eligible schools",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/03/transcript--mayor-mamdani-announces-15-mph-slow-zones-at-all-eli",
+   "date": "2026-03-16"
+  },
+  "streets": {
+   "title": "Mamdani unveils sweeping five-year NYC streets plan",
+   "publisher": "6sqft",
+   "url": "https://www.6sqft.com/mamdani-unveils-sweeping-five-year-nyc-streets-plan-inspired-by-cities-around-the-world/",
+   "date": "2026-12-01"
+  },
+  "sept": {
+   "title": "Hundreds of new 15 mph slow zones",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-puts-kids-first-with-hundreds-of-new-15-mph-slow-z",
+   "date": "2026-09-09"
+  },
+  "blog": {
+   "title": "Mamdani’s streets plan",
+   "publisher": "Streetsblog NYC",
+   "url": "https://nyc.streetsblog.org/2026/12/01/zohran-mamdani-streets-master-plan",
+   "date": "2026-12-01"
+  },
+  "transit:council": {
+   "title": "Department of Transportation: fiscal 2027 executive plan",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/05/Department-of-Transportation.pdf",
+   "date": "2026-05-28"
+  },
+  "borough-neighborhood:cau": {
+   "title": "About community boards",
+   "publisher": "NYC Mayor’s Community Affairs Unit",
+   "url": "https://www.nyc.gov/site/cau/community-boards/about-commmunity-boards.page"
+  },
+  "cbdot": {
+   "title": "Fordham Road project presentation to Bronx Community Board 6",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/fordham-rd-sedgwick-ave-bronx-river-pkwy-cb6-may2026.pdf"
+  },
+  "cbs": {
+   "title": "NYC schools get 15 mph zones",
+   "publisher": "CBS News New York",
+   "url": "https://www.cbsnews.com/newyork/news/nyc-schools-15-mph-zones-zohran-mamdani"
+  }
+ }
+}
