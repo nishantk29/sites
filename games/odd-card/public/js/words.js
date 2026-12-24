@@ -1,5 +1,5 @@
-// Secret words, grouped by category (17 each, so a 16-word grid always fits). Family friendly, single concepts everyone knows.
-export const GRID_SIZE = 16;
+// Secret words, grouped by category (17 each). Family friendly, single concepts everyone knows.
+export const GRID_SIZE = 6;
 export const WORDS = {
   Places: ['Beach', 'Library', 'Hospital', 'Airport', 'Museum', 'Zoo', 'Bakery', 'Castle', 'Cinema', 'School', 'Farm', 'Lighthouse', 'Playground', 'Supermarket', 'Stadium', 'Pharmacy', 'Harbor'],
   Food: ['Pizza', 'Pancakes', 'Sushi', 'Popcorn', 'Spaghetti', 'Burger', 'Ice Cream', 'Sandwich', 'Tacos', 'Cheese', 'Watermelon', 'Cupcake', 'Soup', 'Chocolate', 'Noodles', 'Salad', 'Pretzel'],
@@ -16,3 +16,6 @@ export const WORDS = {
 };
 export const CATEGORIES = Object.keys(WORDS);
 export const ALL_WORDS = CATEGORIES.flatMap(c => WORDS[c].map(word => ({ category: c, word })));
+
+// The clue angles: each lap, every clue has to answer the same one. They fit any category.
+export const ANGLES = ['a place', 'an action', 'a feeling', 'something you might find nearby', 'a colour or a shape', 'a time or a season', 'a sound or a smell', 'a kind of person'];

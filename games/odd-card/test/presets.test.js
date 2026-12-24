@@ -8,7 +8,7 @@ import * as C from '../public/js/config-defaults.js';
 const mem = () => { const m = new Map(); globalThis.localStorage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; return m; };
 
 test('the seven presets have the approved names, in order, and the default is Opening Hand', () => {
-  assert.deepEqual(PR.PRESETS.map((p) => p.name), ['Opening Hand', 'Quick Hand', 'Quick Lap', 'The Grid', 'Long Game', 'Crowded Table', 'Full Grid']);
+  assert.deepEqual(PR.PRESETS.map((p) => p.name), ['Opening Hand', 'Quick Hand', 'Quick Lap', 'Six to Pick', 'Long Game', 'Crowded Table', 'Long Pick']);
   assert.equal(C.DEFAULT_PRESET_ID, 'opening-hand');
   assert.deepEqual(PR.PRESETS.map((p) => [p.settings.mode, p.settings.target]), [['classic', 6], ['classic', 4], ['classic', 4], ['grid', 6], ['classic', 10], ['classic', 8], ['grid', 10]]);
   assert.deepEqual([PR.PRESETS[5].min, PR.PRESETS[5].max], [8, 12]);
@@ -99,7 +99,7 @@ test('laps and play are validated, saved with a preset, and old presets without 
   assert.match(PR.savedPresets()[0].vibe, /one lap/);
   m.set(C.SAVED_PRESETS_KEY, JSON.stringify([{ id: 'old', name: 'Old one', settings: { mode: 'grid', target: 7 } }]));
   assert.deepEqual(PR.findPreset('old').settings, { mode: 'grid', target: 7, laps: 2, play: 'full' });
-  assert.equal(PR.describe({ mode: 'grid', target: 7, play: 'deal' }), 'Grid, deal only');
+  assert.equal(PR.describe({ mode: 'grid', target: 7, play: 'deal' }), 'Six to pick, deal only');
 });
 
 test('old setups map by laps too: classic 4 with one lap is Quick Lap, with two laps it is Quick Hand', () => {

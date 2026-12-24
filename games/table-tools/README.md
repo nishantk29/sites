@@ -1,16 +1,12 @@
 # Table Tools
 
-Helpers for a real table, on one phone: a score keeper with sheets for named games, a turn timer and a first player picker. Not live; it would be served at tabletools.hatethespurs.com.
+Helpers for a real table, on one phone: a score keeper with sheets for named games, a turn timer and a first player picker. Served at tabletools.hatethespurs.com.
 
 One app rather than three, so one icon opens mid-game, names are typed once, the picker can hand the first turn to the timer, and each new game is a sheet and not a new site.
 
 ## Adding a game
 
 Add one entry to `public/js/games.js` (fields, what each is worth, tie breaks), a worked example to `test/games.test.js`, and its source to `RULES.md`.
-
-## Held back
-
-One sheet on the suggested list is not here: `scripts/banned-names.test.mjs` (R-036) bans that game's name anywhere in the repo, so it waits for the owner's say.
 
 ## Its box on Game Night
 

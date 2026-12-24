@@ -1,11 +1,11 @@
-// The Game Night hub look (AGENTS.md design rules) enforced for Code Breaker: contrast, flat surfaces, three button looks, no pills or emoji.
+// The Game Night hub look (AGENTS.md design rules) enforced for Running Order: contrast, flat surfaces, three button looks, no pills or emoji.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read, walk, stripComments } from './helpers.js';
-import { SYMBOLS } from '../public/js/engine.js';
+
 
 const css = stripComments(read('public/styles.css'));
-const shipped = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/pegs.js', 'public/js/faq.js', 'public/js/engine.js', 'public/styles.css'];
+const shipped = ['public/index.html', 'public/404.html', 'public/js/app.js', 'public/js/cars.js', 'public/js/faq.js', 'public/js/engine.js', 'public/js/cars.js', 'public/styles.css'];
 
 const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -22,18 +22,16 @@ test('contrast: every text pair is at least 4.5:1 in light and dark, outlines at
   for (const v of [light, dark]) assert.ok(ratio(v['--f-ink'], v['--f-bg']) >= 7);
 });
 
-test('the primary button label passes on the yellow accent in both modes, and the accent stays the same yellow', () => {
-  assert.equal(light['--f-accent'], '#FFC20E');
-  assert.equal(dark['--f-accent'], '#FFC20E');
-  assert.ok(ratio(dark['--f-on-accent'], dark['--f-accent']) >= 4.5);
-});
-
-test('peg colours stay readable: letters on every peg >= 4.5:1, and every peg is visible on paper (dark outline) and on dark (fill)', () => {
-  for (const s of SYMBOLS) {
-    assert.ok(ratio('#0B0B0D', s.color) >= 4.5, `${s.name} letter`);
-    assert.ok(ratio(s.color, dark['--f-bg']) >= 3, `${s.name} on dark`);
+test('every car is told apart by more than colour: a name, a letter and its own shape', async () => {
+  const { carSvg } = await import('../public/js/cars.js');
+  const { CARS } = await import('../public/js/engine.js');
+  const shapes = new Set();
+  for (const c of CARS) {
+    const svg = carSvg(c.id);
+    assert.match(svg, new RegExp(`>${c.letter}</text>`));
+    shapes.add([...svg.matchAll(/ (?:d|cx|r)="[^"]+"/g)].join(''));
   }
-  assert.ok(ratio('#0B0B0D', light['--f-bg']) >= 3, 'the peg outline on paper');
+  assert.equal(shapes.size, CARS.length);
 });
 
 test('paper and ink are the approved hub colours; the five hooks are on :root with hub extras only', () => {
@@ -56,8 +54,8 @@ test('no gradients, no blurred shadows, no pills, no emoji or symbol glyphs', ()
   for (const f of shipped) assert.doesNotMatch(read(f), /\p{Extended_Pictographic}/u, `${f} has emoji`);
   // Every character the UI prints is plain ASCII, so no glyph can fall back from Geist.
   // 404.html is left out: its not-found sentence is the kit's shared copy (a typographic apostrophe Geist covers).
-  for (const f of ['public/index.html', 'public/js/app.js', 'public/js/pegs.js', 'public/js/faq.js', 'public/styles.css']) assert.doesNotMatch(read(f), /[^\x00-\x7F]/, `${f} has a non-ASCII character`);
-  assert.doesNotMatch(read('public/js/dossiers.js'), /[^\x00-\x7F]/);
+  for (const f of ['public/index.html', 'public/js/app.js', 'public/js/cars.js', 'public/js/faq.js', 'public/styles.css']) assert.doesNotMatch(read(f), /[^\x00-\x7F]/, `${f} has a non-ASCII character`);
+  assert.doesNotMatch(read('public/js/engine.js'), /[^\x00-\x7F]/);
 });
 
 test('round corners are only for true dots; buttons, cards, slots and badges use the 4px inset token', () => {
@@ -77,18 +75,16 @@ test('buttons: exactly three looks, 3px ink outline, weight 700, sentence case l
   for (const m of app.matchAll(/data-act="[a-z]+">([^<$]+)</g)) assert.ok(!/^[A-Z][a-z]*(\s[A-Z][a-z]+)+$/.test(m[1]), `title case label: ${m[1]}`);
 });
 
-test('surfaces: 3px ink outline, 4px corners, no shadow at rest', () => {
-  assert.match(css, /\.hero,\.case-head,\.result-hero,\.casefile,\.dossier,\.board\{border:0;border-radius:var\(--f-r-inset\);box-shadow:none\}/);
-  assert.match(css, /\.hero,\.case-head,\.result-hero\{background:var\(--f-accent\);color:var\(--f-on-accent\)\}/);
+test('surfaces: nothing in the yard is boxed or casts a shadow', () => {
+  const yard = css.slice(css.indexOf('.ro-layout'));
+  assert.ok(!/box-shadow/.test(yard), 'no shadows');
+  for (const m of yard.matchAll(/\.ro-(car|sent|log|yard|train)\{([^}]*)\}/g)) assert.ok(!/(^|;)border:(?!0)/.test(m[2]), `.ro-${m[1]} has no frame`);
 });
 
 test('headings are Geist 900, tight', () => {
   // the top bar's name is header text, 17/700 on every game and site since the shared foundation (2026-12-10)
   assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*font-weight:var\(--f-w-bold\)/);
-  for (const sel of ['.hero-title,.result-title', '.case-title', '.casefile h2', '.dossier-name']) {
-    const re = new RegExp(`${sel.replace(/[.,]/g, (c) => `\\${c}`)}\\{[^}]*font-weight:900`);
-    assert.match(css, re, sel);
-  }
+  assert.match(css, /\.ro-title\{[^}]*font-weight:900/);
 });
 
 test('every control is at least 44px: header buttons and links, slots, pegs, levels, tray buttons', () => {
@@ -104,9 +100,8 @@ test('public/ ships only what is used: no stale font, no theme assets', () => {
   assert.ok(!files.some((f) => /rubik|mafia-deco/i.test(f)), 'old font files removed');
 });
 
-test('difficulty rows carry no hard shadow and the top rank is Legend, not Mastermind', () => {
-  const level = /\.level\{[^}]*\}/.exec(css)[0];
-  assert.ok(!/box-shadow/.test(level), 'no shadow on .level');
-  assert.match(css, /\.level:has\(input:checked\) \.level-dot::after\{content:""/, 'a check marks the chosen row');
-  assert.ok(!/Mastermind/.test(read('public/js/engine.js') + read('public/help.html')), 'the old rank name is gone');
+test('the chosen level is marked by more than colour', () => {
+  assert.match(read('public/js/app.js'), /'aria-pressed': l === game\.level \? 'true' : 'false'/);
+  assert.match(css, /\.ro-levels \.f-btn\[aria-pressed="true"\]\{background:var\(--f-ink\);color:var\(--f-bg\)/);
+  assert.ok(!/Mastermind/.test(read('public/js/engine.js') + read('public/help.html')));
 });

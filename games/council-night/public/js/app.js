@@ -269,15 +269,15 @@ function rulesPage() {
       <h2 class="f-card__title">One round</h2>
       <ol class="f-rules" aria-label="One round">${[
         'Tap <b>See my role</b>, then press and hold your card to look. Tap <b>I’m ready</b>. The first round starts when everyone is ready.',
-        'Each round one player is the Speaker. The Speaker taps another player to nominate them as Chancellor. The two players from the last elected government can’t be nominated (once five or fewer players are left, only the last Chancellor is barred).',
+        'Each round one player is the Speaker. The Speaker taps another player to nominate them as Steward. The two players from the last elected government can’t be nominated (once five or fewer players are left, only the last Steward is barred).',
         'Everyone still in the game votes <b>Aye</b> or <b>Nay</b>. If there are more Ayes than Nays, the government is elected. A tie fails.',
         'If the vote fails, Unrest moves one step and the next player becomes Speaker. After three failed votes in a row, the top policy is enacted, with no power.',
-        'If the government is elected, the Speaker sees three policies, taps one and taps <b>Discard this policy</b>. The Chancellor gets the other two, taps one and taps <b>Enact this policy</b>. No talking while you do this. The pile holds 6 Reforms and 11 Decrees.',
-        'Some Decrees give the Speaker a power, shown on the board. Once five Decrees are down, the Chancellor can tap <b>Propose veto</b>. If the Speaker agrees, both policies are thrown out and Unrest moves one step.',
+        'If the government is elected, three policies are drawn and the Speaker sees only two of them, taps one and taps <b>Discard this policy</b>. The Steward gets the other one plus the third, which the Speaker never saw, taps one and taps <b>Enact this policy</b>. No talking while you do this. The pile holds 6 Reforms and 11 Decrees.',
+        'Some Decrees give the Speaker a power, shown on the board. Once five Decrees are down, the Steward can tap <b>Propose veto</b>. If the Speaker agrees, both policies are thrown out and Unrest moves one step.',
         'Then the next player in seat order becomes Speaker, and a new round starts.'].map((x) => `<li><p>${x}</p></li>`).join('')}</ol>
-      <p class="f-muted">For example, Priya is the Speaker and nominates Sam. The vote is 4 Aye, 3 Nay, so they are elected. Priya draws two Decrees and a Reform and discards a Decree. Sam enacts a Decree. Priya says Sam got a Reform and a Decree. Sam says Priya passed two Decrees. Now the table has to decide who is lying.</p>
+      <p class="f-muted">For example, Priya is the Speaker and nominates Sam. The vote is 4 Aye, 3 Nay, so they are elected. Priya is shown a Decree and a Reform and discards the Reform. Sam gets the Decree and the sealed third, another Decree, and enacts one. Priya says they passed a Reform. Sam says they got a Decree. Now the table has to decide who is lying.</p>
       <h2 class="f-card__title">How it ends</h2>
-      <p>The game ends the moment one side wins. The Loyalists win with five Reforms, or by executing the Boss. The Syndicate win with six Decrees, or if the Boss is elected Chancellor once three Decrees are on the board.</p>
+      <p>The game ends the moment one side wins. The Loyalists win with five Reforms, or by executing the Boss. The Syndicate win with six Decrees, or if the Boss is elected Steward once three Decrees are on the board.</p>
       <p>Playing with real cards? In setup, pick <b>One phone</b>. Everyone votes and passes tiles at the table, and the host enters each result, so the host’s phone keeps the board.</p>
     </section>
     <section class="f-box f-card cards-gallery"><h2 class="f-card__title">The cards</h2>
@@ -433,7 +433,7 @@ function board(v) {
   return `<section class="boards" aria-label="The board">
     <div class="board a-reform"><h2 class="board-h">${art('torch')} Reforms <b data-roll="reform">${g.reform}/${REFORM_TO_WIN}</b></h2><div class="slots five">${rs}</div></div>
     <div class="board a-cabal"><h2 class="board-h">${art('chain')} Decrees <b data-roll="decree">${g.decree}/${DECREE_TO_WIN}</b></h2><div class="slots six">${ds}</div>
-      <p class="board-note">${g.decree >= PRETENDER_DANGER ? 'With three Decrees on the board, electing the Boss as Chancellor wins for the Syndicate.' : 'From the third Decree, the Boss must not be elected Chancellor.'}${g.vetoOn ? ' Veto is unlocked.' : ''}</p></div>
+      <p class="board-note">${g.decree >= PRETENDER_DANGER ? 'With three Decrees on the board, electing the Boss as Steward wins for the Syndicate.' : 'From the third Decree, the Boss must not be elected Steward.'}${g.vetoOn ? ' Veto is unlocked.' : ''}</p></div>
     <ul class="board-foot board-counts" aria-label="Board counts"><li><span class="lbl" title="Unrest">${art('unrest')} Unrest</span> <b class="num" data-roll="tracker">${g.tracker}/${TRACKER_MAX}</b> <span class="rejects">${pips}</span></li>
       <li><span class="lbl">Draw pile</span> <b class="num" data-roll="pile">${g.pile}</b></li>
       <li><span class="lbl">Discards</span> <b class="num" data-roll="discards">${g.discards}</b></li></ul>
@@ -479,16 +479,16 @@ function roundTable(v) {
     const sp = g.speaker === p.id && v.phase !== 'over'; const ch = g.nominee === p.id && ['vote', 'legislate', 'check'].includes(v.phase);
     const limited = g.ineligible.includes(p.id) && p.id !== g.speaker && !out;
     const tag = can ? 'button' : 'div';
-    const label = `${p.name}${sp ? ', Speaker' : ''}${ch ? ', Chancellor nominee' : ''}${out ? (exiled ? ', exiled' : ', executed') : ''}${limited ? ', term-limited' : ''}${mk ? `, ${mk[2]}` : ''}`;
+    const label = `${p.name}${sp ? ', Speaker' : ''}${ch ? ', Steward nominee' : ''}${out ? (exiled ? ', exiled' : ', executed') : ''}${limited ? ', term-limited' : ''}${mk ? `, ${mk[2]}` : ''}`;
     return `<${tag} class="knight ${p.id === v.me?.id ? 'is-me' : ''} ${ch ? 'on-team' : ''} ${can ? 'can-pick' : ''} ${picked ? 'is-picked' : ''} ${out ? 'is-out' : ''} ${p.online || p.phoneless ? '' : 'is-off'}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"
       ${can ? `type="button" data-a="${tgt.act}" data-id="${p.id}" aria-pressed="${!!(yes || picked)}"` : ''} aria-label="${esc(label)}">
-      <span class="knight-disc">${out ? art(exiled ? 'nay' : 'dagger') : initial(p.name)}${sp ? `<span class="knight-crown" title="Speaker">${art('speaker')}</span>` : ''}${ch ? `<span class="knight-lantern" title="Chancellor">${art('seal')}</span>` : ''}${mk ? `<span class="knight-mark ${mk[0]}" title="${esc(mk[2])}">${mk[1]}</span>` : ''}</span>
+      <span class="knight-disc">${out ? art(exiled ? 'nay' : 'dagger') : initial(p.name)}${sp ? `<span class="knight-crown" title="Speaker">${art('speaker')}</span>` : ''}${ch ? `<span class="knight-lantern" title="Steward">${art('seal')}</span>` : ''}${mk ? `<span class="knight-mark ${mk[0]}" title="${esc(mk[2])}">${mk[1]}</span>` : ''}</span>
       <span class="knight-name">${esc(p.name)}${limited ? ' <small class="term">term limit</small>' : ''}</span></${tag}>`;
   }).join('');
   let felt = '';
-  if (v.phase === 'nominate') felt = `<b>${esc(nameOf(v, g.speaker))}</b> holds the gavel${g.special ? ' (snap election)' : ''}.<br>Nominate a Chancellor.`;
+  if (v.phase === 'nominate') felt = `<b>${esc(nameOf(v, g.speaker))}</b> holds the gavel${g.special ? ' (snap election)' : ''}.<br>Nominate a Steward.`;
   else if (v.phase === 'vote') felt = `<b>${esc(nameOf(v, g.speaker))}</b> and <b>${esc(nameOf(v, g.nominee))}</b>?<br>${v.mode.votes === 'app' ? `${g.voted.length} of ${g.alive.length + g.exiled.length} have voted` : 'Vote at the table'}`;
-  else if (v.phase === 'legislate') felt = g.leg === 'speaker' ? `The Speaker reads three policies…` : g.leg === 'veto' ? 'A veto is proposed.' : 'The Chancellor chooses…';
+  else if (v.phase === 'legislate') felt = g.leg === 'speaker' ? `The Speaker reads the policies…` : g.leg === 'veto' ? 'A veto is proposed.' : 'The Steward chooses…';
   else if (v.phase === 'reveal') felt = g.appRoles ? `${g.ready.length} of ${n} have read their role` : 'Look at your role';
   else if (v.phase === 'power') felt = `<b>${esc(nameOf(v, g.speaker))}</b>: ${esc(POWER_TEXT[g.power][0])}`;
   else if (v.phase === 'check') felt = 'Waiting for the answer.';
@@ -565,11 +565,11 @@ function stage(v) {
     const mine = g.speaker === me.id; const forS = !mine && host && isPhys(v, g.speaker);
     if (!mine && !forS) return `<section class="stage"><h1 class="phase-title">${S2} is nominating</h1>${say('Make your case out loud. Term-limited players are marked at the table.')}${unrestWarn}</section>`;
     return `<section class="stage"><h1 class="phase-title">${forS ? `Enter ${S2}’s nominee` : 'You hold the gavel'}</h1>
-      ${say(forS ? `Tap the player ${S2} nominates as Chancellor.` : 'Tap a player at the table to nominate them as Chancellor. Term-limited players can’t be chosen.')}${unrestWarn}
-      ${g.decree >= PRETENDER_DANGER ? `<p class="note is-out">${art('mask')} Three Decrees are down. If the Boss is elected Chancellor, the Syndicate win.</p>` : ''}</section>`;
+      ${say(forS ? `Tap the player ${S2} nominates as Steward.` : 'Tap a player at the table to nominate them as Steward. Term-limited players can’t be chosen.')}${unrestWarn}
+      ${g.decree >= PRETENDER_DANGER ? `<p class="note is-out">${art('mask')} Three Decrees are down. If the Boss is elected Steward, the Syndicate win.</p>` : ''}</section>`;
   }
   if (v.phase === 'vote') {
-    const head = `<h1 class="phase-title">Elect this government?</h1>${say(`Speaker <b>${S2}</b>, Chancellor <b>${C2}</b>.`)}${placards(S2, C2)}${unrestWarn}`;
+    const head = `<h1 class="phase-title">Elect this government?</h1>${say(`Speaker <b>${S2}</b>, Steward <b>${C2}</b>.`)}${placards(S2, C2)}${unrestWarn}`;
     const nVoters = g.alive.length + g.exiled.length;
     if (v.mode.votes === 'physical') {
       if (!host) return `<section class="stage">${head}<p class="note">${ui('hand')} Vote at the table. On three, everyone shows Aye or Nay.</p></section>`;
@@ -589,16 +589,16 @@ function stage(v) {
   }
   if (v.phase === 'legislate') {
     if (!g.cardsApp) {
-      const head = `<h1 class="phase-title">The session</h1>${say(`${S2} draws the top three policies, discards one face down and passes two to ${C2}, who enacts one. No talking.`)}`;
+      const head = `<h1 class="phase-title">The session</h1>${say(v.rulesVersion >= 3 ? `${S2} draws the top three policies, looks at only two, discards one of those face down and passes the other to ${C2} with the third, still unseen. ${C2} enacts one. No talking.` : `${S2} draws the top three policies, discards one face down and passes two to ${C2}, who enacts one. No talking.`)}`;
       if (!host) return `<section class="stage">${head}</section>`;
       return `<section class="stage">${head}<p class="note">Which policy did ${C2} turn face up?</p>
         <div class="choice-pair"><button class="choice ballot reform ${S.ui.policy === 'R' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="R" aria-pressed="${S.ui.policy === 'R'}" aria-label="Reform">${cardArt('reform')}</button><button class="choice ballot decree ${S.ui.policy === 'D' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="D" aria-pressed="${S.ui.policy === 'D'}" aria-label="Decree">${cardArt('decree')}</button></div>
         ${g.vetoOn ? '<button class="f-btn f-btn--secondary" data-a="hostVeto">Veto</button>' : ''}</section>`;
     }
     const hand = me.hand || [];
-    if (g.leg === 'speaker' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Discard one</h1>${say(`Tap the policy to <b>discard</b>. The other two go to ${C2}. Nobody else sees these.`)}
+    if (g.leg === 'speaker' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Discard one</h1>${say(v.rulesVersion >= 3 ? `Tap the policy to <b>discard</b>. The other goes to ${C2}, with a third you never see.` : `Tap the policy to <b>discard</b>. The other two go to ${C2}. Nobody else sees these.`)}
       ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Discard this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}</section>`;
-    if (g.leg === 'chancellor' && g.nominee === me.id) return `<section class="stage"><h1 class="phase-title">Enact one</h1>${say('Tap the policy to <b>enact</b>. The other is discarded face down.')}
+    if (g.leg === 'chancellor' && g.nominee === me.id) return `<section class="stage"><h1 class="phase-title">Enact one</h1>${say(v.rulesVersion >= 3 ? `The first came from ${S2}. The second was sealed: ${S2} never saw it. Tap one to <b>enact</b>.` : 'Tap the policy to <b>enact</b>. The other is discarded face down.')}
       ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Enact this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}
       ${g.vetoOn && !g.vetoRefused ? '<button class="f-btn f-btn--secondary" data-a="veto">Propose veto</button>' : g.vetoRefused ? '<p class="muted">The Speaker refused the veto. You must enact one.</p>' : ''}</section>`;
     if (g.leg === 'veto' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Veto?</h1>${say(`${C2} wants to veto both policies. If you agree, both are discarded and Unrest moves one step.`)}
@@ -626,7 +626,7 @@ function stage(v) {
 function overHero(v) {
   const g = v.game; const me = v.me; const side = g.winner;
   const pre = g.roles ? Object.keys(g.roles).find((id) => g.roles[id].id === 'pretender') : null;
-  const why = { reforms: 'Five Reforms passed.', decrees: 'Six Decrees passed.', pretender: `The Boss${pre ? `, ${esc(nameOf(v, pre))},` : ''} was elected Chancellor after three Decrees.`, executed: `The Boss${pre ? `, ${esc(nameOf(v, pre))},` : ''} was removed.` }[g.reason];
+  const why = { reforms: 'Five Reforms passed.', decrees: 'Six Decrees passed.', pretender: `The Boss${pre ? `, ${esc(nameOf(v, pre))},` : ''} was elected Steward after three Decrees.`, executed: `The Boss${pre ? `, ${esc(nameOf(v, pre))},` : ''} was removed.` }[g.reason];
   const won = me?.role ? (me.role.side === side ? '<p><b>You won.</b></p>' : '<p><b>You lost.</b></p>') : '';
   return `<section class="winner a-${side}">${art(side === 'reform' ? 'torch' : g.reason === 'pretender' ? 'mask' : 'chain')}<h1 tabindex="-1">${side === 'reform' ? 'The Loyalists win' : 'The Syndicate win'}</h1>
       <p class="say">${why}</p>${won}</section>`;
@@ -650,7 +650,7 @@ function lastReveals(v) {
     if (delay) { S.ui.holdVote = Date.now() + delay * 1000; setTimeout(render, delay * 1000 + 30); }
     if (S.ui.holdVote && Date.now() < S.ui.holdVote) out.unshift(`<section class="reveal"><h2 class="reveal-h">The votes are in…</h2><p class="say center">Revealing in a moment.</p></section>`);
     else out.unshift(`<section class="reveal ${S.ui.fresh.vote || S.ui.holdVote ? 'is-new' : ''}"><h2 class="reveal-h ${lv.passed ? 'ok' : 'bad'}">Government ${lv.passed ? 'elected' : 'turned down'}, ${lv.yes} to ${lv.no}</h2>
-      <p class="muted">Speaker ${esc(nameOf(v, lv.speaker))}, Chancellor ${esc(nameOf(v, lv.chancellor))}.</p>
+      <p class="muted">Speaker ${esc(nameOf(v, lv.speaker))}, Steward ${esc(nameOf(v, lv.chancellor))}.</p>
       ${v.house.anonVotes ? '<p class="muted">Votes are anonymous. Only the count is shown.</p>' : `<div class="vote-cols"><div class="yes"><h4>Aye</h4><ul>${lv.ayes.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>No one</li>'}</ul></div>
       <div class="no"><h4>Nay</h4><ul>${lv.nays.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>No one</li>'}</ul></div></div>`}</section>`);
     if (S.ui.holdVote && Date.now() >= S.ui.holdVote) S.ui.holdVote = 0;
@@ -699,10 +699,10 @@ function phaseScript(v) {
   const sp = nameOf(v, g.speaker); const ch = nameOf(v, g.nominee);
   switch (v.phase) {
     case 'reveal': return openingScript(g.n, !g.appRoles);
-    case 'nominate': return [`${sp}, you are the Speaker${g.special ? ' by snap election' : ''}.`, `${sp}, nominate a Chancellor.`, ...(g.tracker === 2 ? ['Two governments have failed. If this one fails, the top policy is enacted.'] : []), ...(g.decree >= 3 ? ['Remember: if the Boss becomes Chancellor now, the Syndicate win.'] : [])];
-    case 'vote': return [`Speaker ${sp}, Chancellor ${ch}.`, v.mode.votes === 'physical' ? 'Everyone, decide. On three, show your vote. One, two, three.' : 'Vote Aye or Nay on your phones. The votes appear together.'];
+    case 'nominate': return [`${sp}, you are the Speaker${g.special ? ' by snap election' : ''}.`, `${sp}, nominate a Steward.`, ...(g.tracker === 2 ? ['Two governments have failed. If this one fails, the top policy is enacted.'] : []), ...(g.decree >= 3 ? ['Remember: if the Boss becomes Steward now, the Syndicate win.'] : [])];
+    case 'vote': return [`Speaker ${sp}, Steward ${ch}.`, v.mode.votes === 'physical' ? 'Everyone, decide. On three, show your vote. One, two, three.' : 'Vote Aye or Nay on your phones. The votes appear together.'];
     case 'check': return g.check.kind === 'chancellor' ? [`${ch}, are you the Boss?`] : [`${nameOf(v, g.check.id)}, were you the Boss? Say only yes or no.`];
-    case 'legislate': return g.cardsApp ? [`${sp}, discard one policy. ${ch}, enact one of the two you receive.`, 'No talking during the session.'] : [`${sp}, draw three policies, discard one face down, and pass two to ${ch}.`, `${ch}, discard one face down and enact the other face up.`, 'No talking during the session.'];
+    case 'legislate': return g.cardsApp ? [`${sp}, discard one policy. ${ch}, enact one of the two you receive.`, 'No talking during the session.'] : [...(v.rulesVersion >= 3 ? [`${sp}, draw three policies and look at only two.`, `Discard one of those face down, and pass the other to ${ch} with the third.`] : [`${sp}, draw three policies, discard one face down, and pass two to ${ch}.`]), `${ch}, discard one face down and enact the other face up.`, 'No talking during the session.'];
     case 'chaos': return ['Unrest. Turn over the top policy and place it on the board. Its power is ignored.'];
     case 'power': return [`${sp}, you have a power: ${POWER_TEXT[g.power][0]}.`, POWER_TEXT[g.power][1]];
     case 'over': return ['The game is over. Everyone, reveal your roles.'];
@@ -964,7 +964,7 @@ async function act(a, el) {
     case 'piece': send({ type: 'mode', mode: { play: 'hybrid', [d.k]: d.v } }); return;
     case 'tallyToggle': S.ui.tally[d.id] = !S.ui.tally[d.id]; render(); return;
     // A phase-wide skip (no player id) is the host's Random Discard or Random Enact. It takes the same rev-and-hold path as the
-    // dock, so a double tap cannot skip the Chancellor's step twice. Per-player skips stay plain: the room refuses a repeat anyway.
+    // dock, so a double tap cannot skip the Steward's step twice. Per-player skips stay plain: the room refuses a repeat anyway.
     case 'claimHost': send({ type: 'claimHost' }); return;
     case 'skip': if (!d.id) { hostSend({ type: 'skip' }); return; } send({ type: 'skip', id: d.id }); return;
     case 'roles': showRoles(); return;

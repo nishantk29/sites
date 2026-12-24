@@ -212,3 +212,9 @@ test('settings mid-game stay refused for a game that has not opted in', async ()
   assert.match(host.last('error').error, /between rounds/);
   assert.equal(host.last().lobby.settingsMidGame, false);
 });
+
+test('the shown join link can break after a slash or "=", never inside the room code', async () => {
+  const { linkParts } = await import('../public/rooms/views.js');
+  assert.deepEqual(linkParts('https://a.example.com/#/play/ABCDEF'), ['a.example.com/', '#/', 'play/', 'ABCDEF']);
+  assert.deepEqual(linkParts('https://a.example.com/?room=ABCDEF'), ['a.example.com/', '?room=', 'ABCDEF']);
+});

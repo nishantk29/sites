@@ -50,7 +50,7 @@ const idAt = (room, seat) => (seat === null || seat === undefined ? null : room.
 
 // Validate and store the lobby settings (mode, target, laps, play) named in msg. Returns an error, or null when stored. Nothing changes if any is invalid.
 function applySettings(room, msg) {
-  if (msg.mode !== undefined && !E.MODES.includes(msg.mode)) return err('Pick Classic or Grid.');
+  if (msg.mode !== undefined && !E.MODES.includes(msg.mode)) return err('Pick Classic or Six to pick.');
   if (msg.target !== undefined && (!Number.isInteger(msg.target) || msg.target < E.MIN_TARGET || msg.target > E.MAX_TARGET)) return err(`The target must be ${E.MIN_TARGET} to ${E.MAX_TARGET} points.`);
   if (msg.laps !== undefined && !E.validLaps(msg.laps)) return err('Clue laps must be a whole number, 1 or more.');
   if (msg.play !== undefined && !E.PLAYS.includes(msg.play)) return err('Pick Full game or Deal only.');
@@ -226,7 +226,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       const waiting = localsInOrder(room).find(p => !room.ready[p.id]);
       if (waiting) return err(`Pass the phone to ${waiting.name} first.`);
       while (room.game.phase === 'pass') if (!step(room, { type: 'NEXT' })) break;
-      if (room.game.phase === 'grid') step(room, { type: 'NEXT' }); // the grid is already on every phone
+      if (room.game.phase === 'grid') step(room, { type: 'NEXT' }); // a game saved before the shortlist was hidden
       room.phase = room.game.phase; room.ready = {};
       return ok();
     }
@@ -288,7 +288,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       if (room.phase !== 'guess') return err('It isn’t time to guess.');
       if (mySeat !== g.round.accused && !(isHost && isLocal(room, idAt(room, g.round.accused)))) return err('Only the accused Odd Card guesses.');
       if (g.round.mode === 'grid') {
-        if (!step(room, { type: 'GUESS', word: msg.word })) return err('Tap one of the 16 words.');
+        if (!step(room, { type: 'GUESS', word: msg.word })) return err('Tap one of the six words.');
         room.phase = room.game.phase;
         return ok();
       }
@@ -297,7 +297,7 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
       room.guessText = text;
       return ok();
     }
-    case 'judge': { // Classic: the Host says whether the guess was right. Grid: the Host can skip a guess that never comes (counts as wrong).
+    case 'judge': { // Classic: the Host says whether the guess was right. Six to pick: the Host can skip a guess that never comes (counts as wrong).
       const e = hostOnly(); if (e) return e;
       if (room.phase !== 'guess') return err('You can’t do that right now.');
       if (g.round.mode === 'grid') step(room, { type: 'GUESS', word: g.round.grid.find(w => w !== g.round.word) });
@@ -325,7 +325,7 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
   const done = RESULT_PHASES.includes(room.phase);
   view.game = {
     round: r.no, mode: r.mode, play: E.playOf(g), laps: E.roundLaps(g), target: E.playOf(g) === 'deal' ? null : g.target, category: r.category, oddCount: r.spyCount,
-    grid: r.mode === 'grid' ? r.grid : null,
+    grid: r.mode === 'grid' && ['guess', 'table'].includes(room.phase) ? r.grid : null,
     scores: Object.fromEntries(room.order.map((id, i) => [id, g.scores[i]])),
     ready: room.phase === 'pass' ? Object.keys(room.ready) : null, total: n,
     tiebreak: g.tiebreak ? g.tiebreak.map(seatId) : null,
@@ -337,6 +337,7 @@ export function viewForPlayer(room, playerId, connected = new Set()) {
     view.game.turn = r.turn; view.game.turns = E.clueTurns(g); view.game.lap = Math.floor(r.turn / n) + 1;
     view.game.speaker = seatId(E.clueSeat(r, n, r.turn));
     view.game.next = r.turn < E.clueTurns(g) - 1 ? seatId(E.clueSeat(r, n, r.turn + 1)) : null;
+    view.game.angle = E.angleFor(r, view.game.lap - 1);
   }
   if (room.phase === 'tievote') {
     view.game.tied = r.tied.map(seatId); view.game.dealer = seatId(E.dealerOf(g)); view.game.tally = room.tally;

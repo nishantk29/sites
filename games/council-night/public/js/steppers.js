@@ -21,7 +21,7 @@ export function setupComposition(players) {
   const [r, c] = TEAMS[n];
   const rows = [
     { id: 'reformer', label: 'Loyalists', icon: ROLE_ART.reformer, side: 'reform', count: r, blurb: 'Pass five Reforms, or remove the Boss.' },
-    { id: 'cabal', label: 'Syndicate', icon: ROLE_ART.cabal, side: 'cabal', count: c, blurb: 'Pass six Decrees, or elect the Boss Chancellor.' },
+    { id: 'cabal', label: 'Syndicate', icon: ROLE_ART.cabal, side: 'cabal', count: c, blurb: 'Pass six Decrees, or elect the Boss Steward.' },
     { id: 'pretender', label: 'The Boss', icon: ROLE_ART.pretender, side: 'cabal', count: 1, blurb: 'On the Syndicate’s side. Looks trustworthy.' },
   ];
   const powers = POWERS[n].map((p, i) => ({ slot: i + 1, power: p, label: p ? POWER_TEXT[p][0] : 'No power' }));

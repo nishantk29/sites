@@ -86,6 +86,13 @@ test('Cascadia: habitat majorities by player count and ties', () => {
   assert.equal(sheetTotal('cascadia', table[0], table), 98);
 });
 
+test('Catan: buildings, the two award cards and hidden points reach 10', () => {
+  // 2 settlements, 2 cities (4), longest road (2), largest army (2)
+  assert.equal(sheetTotal('catan', { settlements: 2, cities: 2, road: 1, army: 1 }), 10);
+  assert.equal(sheetTotal('catan', { settlements: 3, cities: 1, cards: 2 }), 7);
+  assert.equal(sheet('catan').target, 10);
+});
+
 test('Concordia: each god card scores again, Vesta counts money in tens', () => {
   assert.equal(sheetTotal('concordia', { vesta: 1, wealth: 47, jupiter: 2, houses: 6, saturn: 3, provinces: 7, mercury: 1, goods: 5, mars: 2, colonists: 4, minerva: 12, bonus: 1 }), 4 + 12 + 21 + 10 + 16 + 12 + 7);
 });

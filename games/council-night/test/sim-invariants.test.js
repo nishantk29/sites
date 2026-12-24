@@ -9,7 +9,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { GameLog } from '../public/js/event-log.js';
-import { newRoom, viewForPlayer, viewForScreen, rulesVersion, LATEST_RULES_VERSION } from '../public/js/room.js';
+import { newRoom, viewForPlayer, viewForScreen, rulesVersion, LATEST_RULES_VERSION, SPEAKER_SEES } from '../public/js/room.js';
 import { roleList, startingDeck, shuffle, TEAMS, MIN_PLAYERS, MAX_PLAYERS, VETO_AT, PRETENDER_DANGER, REFORM_TO_WIN, DECREE_TO_WIN, TRACKER_MAX } from '../public/js/rules.js';
 
 const GAMES = Number(process.env.SIM_GAMES) || 2000;
@@ -89,12 +89,12 @@ function checkState(st) {
   // Executed players never act, vote or stand for office; exiled players keep their vote but not their office.
   if (!g.alive[g.speaker] || g.exiled[g.speaker]) bad(st, `Speaker ${g.speaker} is out of the game`);
   for (const id of g.order) {
-    if (!g.alive[id] && !g.exiled[id] && (id === g.speaker || id in g.votes || (id === g.nominee && ['vote', 'legislate'].includes(room.phase)))) bad(st, `executed ${id} still acts`); // the stale Chancellor is shown until the next nomination, so it counts only mid-government
-    if (g.exiled[id] && id === g.nominee && ['vote', 'legislate'].includes(room.phase)) bad(st, `exiled ${id} is the Chancellor`);
+    if (!g.alive[id] && !g.exiled[id] && (id === g.speaker || id in g.votes || (id === g.nominee && ['vote', 'legislate'].includes(room.phase)))) bad(st, `executed ${id} still acts`); // the stale Steward is shown until the next nomination, so it counts only mid-government
+    if (g.exiled[id] && id === g.nominee && ['vote', 'legislate'].includes(room.phase)) bad(st, `exiled ${id} is the Steward`);
   }
 }
 
-// Term limits, checked when the Chancellor is named (the last government is still the previous one then).
+// Term limits, checked when the Steward is named (the last government is still the previous one then).
 function checkNominee(st) {
   const { room } = st; const g = room.game; const last = g.lastGov;
   const office = g.order.filter((id) => g.alive[id] && !g.exiled[id]);
@@ -135,7 +135,7 @@ function progress(st) {
     case 'nominate': {
       const last = g.lastGov;
       const opts = g.order.filter((id) => g.alive[id] && !g.exiled[id] && id !== g.speaker && id !== last?.chancellor && !(voters.length > 5 && id === last?.speaker));
-      if (!opts.length) { bad(st, 'no eligible Chancellor'); return; }
+      if (!opts.length) { bad(st, 'no eligible Steward'); return; }
       send(st, as(g.speaker), { type: 'nominate', id: pick(rng, opts) }, true);
       return;
     }
@@ -151,7 +151,7 @@ function progress(st) {
       if (!g.cardsApp) {
         if (g.decree >= VETO_AT && rng() < 0.15) { if (send(st, H, { type: 'hostVeto' }, true)) stats.vetoes++; return; }
         send(st, H, { type: 'hostEnact', policy: rng() < 0.6 ? 'R' : 'D' }, true);
-      } else if (g.leg === 'speaker') send(st, as(g.speaker), { type: 'discard', i: Math.floor(rng() * 3) }, true);
+      } else if (g.leg === 'speaker') send(st, as(g.speaker), { type: 'discard', i: Math.floor(rng() * SPEAKER_SEES(st.room)) }, true);
       else if (g.leg === 'chancellor') {
         if (g.decree >= VETO_AT && !g.vetoRefused && rng() < 0.3) send(st, as(g.nominee), { type: 'veto' }, true);
         else send(st, as(g.nominee), { type: 'enact', i: Math.floor(rng() * 2) }, true);
@@ -313,7 +313,7 @@ function checkWinner(st) {
   if (g.reason === 'reforms' && g.reform !== REFORM_TO_WIN) w(`5 Reforms claimed with ${g.reform}`);
   if (g.reason === 'decrees' && g.decree !== DECREE_TO_WIN) w(`6 Decrees claimed with ${g.decree}`);
   if (g.reason === 'executed' && g.alive[boss] !== false) w('the Boss was not removed');
-  if (g.reason === 'pretender' && (!g.lastGov || st.truth[g.lastGov.chancellor] !== 'pretender' || g.decree < PRETENDER_DANGER)) w('the Boss was not elected Chancellor after 3 Decrees');
+  if (g.reason === 'pretender' && (!g.lastGov || st.truth[g.lastGov.chancellor] !== 'pretender' || g.decree < PRETENDER_DANGER)) w('the Boss was not elected Steward after 3 Decrees');
   st.rec.stats.winners[g.winner] = (st.rec.stats.winners[g.winner] || 0) + 1;
   st.rec.stats.reasons[g.reason] = (st.rec.stats.reasons[g.reason] || 0) + 1;
   if (room.phase !== 'over') w('the winner was set on a game still running');

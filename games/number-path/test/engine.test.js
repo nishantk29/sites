@@ -1,15 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { generate, dailySeed, countSolutions, rng, neighbors, checkMove, isSolved, nextStreak, shareText, dayDiff, rate } from '../public/js/engine.js';
+import { generate, dailySeed, solve, rng, neighbors, checkMove, isSolved, hint, nextStreak, shareText, dayDiff, edgeKey, randomPath, hashString, LEVELS } from '../public/js/engine.js';
 
 const DAYS = ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'];
 
 test('engine determinism: the same date gives the same puzzle, and different dates differ', () => {
-  const a = generate(dailySeed('2026-12-13'));
-  const b = generate(dailySeed('2026-12-13'));
-  assert.deepEqual(a, b);
-  const seen = new Set(DAYS.map((d) => JSON.stringify(generate(dailySeed(d)).clues)));
-  assert.ok(seen.size > 1, 'dates should not all share one puzzle');
+  assert.deepEqual(generate(dailySeed('2026-12-13')), generate(dailySeed('2026-12-13')));
+  assert.equal(new Set(DAYS.map((d) => generate(dailySeed(d)).shapes.join(''))).size, DAYS.length);
 });
 
 test('rng is a stable sequence for a fixed seed', () => {
@@ -20,60 +17,72 @@ test('rng is a stable sequence for a fixed seed', () => {
   assert.ok(first.every((x) => x >= 0 && x < 1));
 });
 
-test('every generated puzzle is a full path with its clues on the right cells', () => {
-  for (const d of DAYS) {
-    const p = generate(dailySeed(d));
-    assert.equal(p.solution.length, 25);
-    assert.equal(new Set(p.solution).size, 25, 'every cell once');
+test('the shuffled path covers every square once in single steps, at every size', () => {
+  for (const size of [5, 6, 7]) {
+    for (let i = 0; i < 40; i++) {
+      const path = randomPath(size, rng(hashString(`p${size}-${i}`)));
+      assert.equal(new Set(path).size, size * size);
+      for (let k = 1; k < path.length; k++) assert.ok(neighbors(path[k - 1], size).includes(path[k]), `step ${k + 1}`);
+    }
+  }
+});
+
+test('every puzzle steps circle, triangle, square, and its answer crosses no wall', () => {
+  for (const level of Object.keys(LEVELS)) {
+    const p = generate(dailySeed('2026-12-13'), level);
+    assert.equal(p.solution.length, p.size * p.size);
+    assert.equal(p.start, p.solution[0]);
+    assert.equal(p.end, p.solution.at(-1));
     p.solution.forEach((cell, k) => {
-      if (k > 0) assert.ok(neighbors(p.solution[k - 1]).includes(cell), 'steps are adjacent');
-      if (p.clues[cell]) assert.equal(p.clues[cell], k + 1, 'clue matches its step');
+      assert.equal(p.shapes[cell], k % 3, 'shape follows the order');
+      if (k) assert.ok(!p.walls.includes(edgeKey(p.solution[k - 1], cell)), 'no wall on the answer');
     });
-    assert.equal(p.clues[p.solution[0]], 1, 'start is shown');
-    assert.equal(p.clues[p.solution[24]], 25, 'end is shown');
-    assert.equal(p.givens, p.clues.filter(Boolean).length);
   }
 });
 
-test('uniqueness solver: every generated puzzle has exactly one solution', () => {
+test('every puzzle has exactly one solution', () => {
+  for (const level of Object.keys(LEVELS)) {
+    for (const d of DAYS) {
+      const p = generate(dailySeed(d), level);
+      const r = solve(p, 2, 5_000_000);
+      assert.equal(r.limited, false);
+      assert.equal(r.count, 1, `${level} ${d}`);
+      assert.deepEqual(r.paths[0], p.solution);
+    }
+  }
+});
+
+test('walls are only there when the puzzle needs them', () => {
   for (const d of DAYS) {
-    const p = generate(dailySeed(d));
-    const r = countSolutions(5, p.clues, 2);
-    assert.equal(r.limited, false);
-    assert.equal(r.count, 1, `${d} should have one solution`);
+    const p = generate(dailySeed(d), 'large');
+    for (const wall of p.walls) {
+      assert.ok(solve({ ...p, walls: p.walls.filter((w) => w !== wall) }, 2, 5_000_000).count > 1, `${d} ${wall}`);
+    }
   }
 });
 
-test('uniqueness solver: a puzzle with only the two ends shown has more than one solution', () => {
-  const clues = new Array(25).fill(0);
-  clues[0] = 1;
-  clues[24] = 25;
-  assert.equal(countSolutions(5, clues, 2).count, 2);
+test('the solver reports when it runs out of budget', () => {
+  assert.equal(solve(generate(1, 'large'), 2, 5).limited, true);
 });
 
-test('uniqueness solver respects the node budget and reports it', () => {
-  const clues = new Array(25).fill(0);
-  clues[0] = 1;
-  const r = countSolutions(5, clues, 2, 50);
-  assert.equal(r.limited, true);
-});
-
-test('difficulty rating follows the number of givens', () => {
-  assert.equal(rate(9), 'Easy');
-  assert.equal(rate(7), 'Medium');
-  assert.equal(rate(6), 'Hard');
-});
-
-test('checkMove and isSolved accept only the intended path', () => {
+test('checkMove walks the answer and refuses everything else', () => {
   const p = generate(dailySeed('2026-12-13'));
-  const path = [];
-  for (const cell of p.solution) {
-    const r = checkMove(p, path, cell);
-    assert.equal(r.ok, true, `step ${path.length + 1} should be allowed`);
+  const path = [p.start];
+  for (const cell of p.solution.slice(1)) {
+    assert.equal(checkMove(p, path, cell).ok, true);
     path.push(cell);
   }
   assert.equal(isSolved(p, path), true);
-  assert.equal(checkMove(p, [], p.solution[1]).ok, false, 'a path starts on 1');
+  assert.equal(checkMove(p, [], p.solution[1]).reason, 'start');
+  assert.equal(checkMove(p, [p.start], p.solution[2]).ok, false);
+  assert.equal(checkMove({ ...p, walls: [edgeKey(p.start, p.solution[1])] }, [p.start], p.solution[1]).reason, 'wall');
+});
+
+test('a hint cuts back to the last right square and takes one right step', () => {
+  const p = generate(dailySeed('2026-12-13'));
+  assert.deepEqual(hint(p, [p.start]), { path: p.solution.slice(0, 2), cut: 0 });
+  const astray = [...p.solution.slice(0, 3), 99, 98];
+  assert.deepEqual(hint(p, astray), { path: p.solution.slice(0, 4), cut: 2 });
 });
 
 test('the daily seed moves with the UTC date', () => {
@@ -92,12 +101,9 @@ test('streak: consecutive days grow it, a gap resets it, the same day does not d
   assert.equal(s.best, 2);
 });
 
-test('share text is spoiler-free: no path and no clue layout', () => {
-  const p = generate(dailySeed('2026-12-13'));
-  const text = shareText({ puzzleNo: 1, difficulty: p.difficulty, seconds: 83, streak: 3 });
-  assert.match(text, /Number path #1 \(Easy\): solved in 1:23/);
+test('share text is spoiler-free and counts hints', () => {
+  const text = shareText({ puzzleNo: 1, difficulty: 'Medium', seconds: 83, streak: 3, hints: 2 });
+  assert.match(text, /Threestep #1 \(Medium\): solved in 1:23, 2 hints/);
   assert.match(text, /Streak: 3 days/);
-  assert.doesNotMatch(text, /\d+,\d+|[→↓←↑]/);
   assert.equal(text.split('\n').length, 3);
-  assert.doesNotMatch(text, /\b\d+(?:\s*[,\-]\s*\d+){3,}/, 'no run of numbers that could be a path');
 });

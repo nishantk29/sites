@@ -49,8 +49,7 @@ for (let round = 1; round <= 6; round++) {
   if (round > 1) await tap(page, 'Start the timer');
   else assert.match(await page.locator('h2.screen-title').innerText(), /Ask questions/);
   await tap(page, 'Ready to vote');
-  await tap(page, 'Count the guesses');
-  await tap(page, 'Score the round'); // nobody guessed right
+  await tap(page, 'Nobody guessed it');
   await tap(page, round === 6 ? 'See final standings' : 'Next round');
 }
 assert.match(await page.locator('h2.screen-title').innerText(), /Final standings/);

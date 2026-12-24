@@ -3,6 +3,9 @@
     { "file": "docs/requirements.json", "reason": "The ledger entry for this rule lists the banned names." },
     { "file": "docs/requirements.md", "reason": "Generated from the ledger, which lists the banned names." },
     { "file": "scripts/banned-names.test.mjs", "reason": "The check itself holds the list." },
-    { "file": "games/property-deal/test/names.test.js", "reason": "Property Deal's own test bans these names; it has to spell them." }
+    { "file": "games/property-deal/test/names.test.js", "reason": "Property Deal's own test bans these names; it has to spell them." },
+    { "file": "games/table-tools/public/js/games.js", "reason": "The score sheet for that game is named after it (owner approved, 2026-12-24)." },
+    { "file": "games/table-tools/RULES.md", "reason": "Names the game its score sheet is for, and its rules source." },
+    { "file": "games/table-tools/test/games.test.js", "reason": "The worked example for that score sheet." }
   ]
 }

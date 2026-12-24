@@ -83,10 +83,10 @@ try {
     for (const p of all) await p.page.locator('[data-a="vote"][data-v="0"]').click({ timeout: 8000 }).catch(() => {});
     await sleep(600);
   }
-  await host.page.waitForFunction(() => /over|Minions|Mordred/i.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
+  await host.page.waitForFunction(() => /over|Turncoats|the Shade/i.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
   for (const p of all) await p.page.keyboard.press('Escape').catch(() => {});
   const overText = await Promise.all(all.map((p) => p.page.evaluate(() => document.body.innerText)));
-  L.check('five rejected parties end the game on every phone', overText.every((t) => /Minions of Mordred/i.test(t)), (await phaseOf(host)));
+  L.check('five rejected parties end the game on every phone', overText.every((t) => /Turncoats/i.test(t)), (await phaseOf(host)));
 
   // Undo from the end screen asks first; going back hides the roles again everywhere.
   await host.page.evaluate(() => { for (const b of document.querySelectorAll('[data-a="closeVictory"], .victory [data-a]')) if (/close|continue|ok/i.test(b.textContent)) b.click(); });
@@ -105,7 +105,7 @@ try {
   L.check('no phone still shows the end screen', still.every((x) => !x), still.filter(Boolean)[0] || '');
   await host.page.locator('[data-a="redo"]').click();
   await sleep(800);
-  L.check('Redo ends the game again', (await Promise.all(all.map((p) => p.page.evaluate(() => document.body.innerText)))).every((t) => /Minions of Mordred/i.test(t)));
+  L.check('Redo ends the game again', (await Promise.all(all.map((p) => p.page.evaluate(() => document.body.innerText)))).every((t) => /Turncoats/i.test(t)));
   await checkPhones(L, all, 'after undo and redo');
 } catch (e) {
   L.check('suite ran to the end', false, String(e && e.message || e).split('\n')[0]);

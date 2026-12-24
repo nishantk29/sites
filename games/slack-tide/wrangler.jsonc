@@ -1,0 +1,21 @@
+{
+  "name": "slack-tide",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "slacktide.hatethespurs.com", "custom_domain": true }
+  ],
+  // No not_found_handling: the Worker must see /api and /ws, and serves 404.html itself. Every other file is still
+  // answered as a static asset without running the Worker.
+  // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
+  "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
+  "assets": {
+    "directory": "./dist/public",
+    "binding": "ASSETS"
+  },
+  // Rooms: one Durable Object per room, shared code in packages/rooms.
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

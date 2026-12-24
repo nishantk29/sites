@@ -12,7 +12,7 @@ export function renderNotFound(main: HTMLElement): void {
       'div',
       { class: 'page-band' },
       hero(
-        true,
+        false,
         h('h1', { class: 'page-h', tabindex: -1 }, 'Page not found'),
         h('p', { class: 'lede' }, 'There’s nothing at this address. It may have moved.'),
         h('div', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Back to Reelmap')),

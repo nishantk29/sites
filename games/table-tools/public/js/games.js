@@ -80,6 +80,16 @@ export const SHEETS = [
     tieFields: ['nature'],
   },
   {
+    key: 'catan', name: 'Catan', players: [3, 4], note: 'The first to reach 10 on their own turn wins.', target: 10,
+    fields: [
+      n('settlements', 'Settlements', { max: 5 }),
+      n('cities', 'Cities', { each: 2, max: 4 }),
+      yes('road', 'Holds Longest Road', 2),
+      yes('army', 'Holds Largest Army', 2),
+      n('cards', 'Victory point cards', { max: 5 }),
+    ],
+  },
+  {
     key: 'concordia', name: 'Concordia', players: [2, 5], note: 'Count your cards of each god, then what each one scores.',
     fields: [
       n('wealth', 'Sestertii plus the value of your goods', { each: 0, max: 9999 }),

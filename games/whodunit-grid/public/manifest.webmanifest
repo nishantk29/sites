@@ -1,7 +1,7 @@
 {
-  "name": "Whodunit grid",
-  "short_name": "Whodunit grid",
-  "description": "Place the suspects in the mansion. Every clue must hold.",
+  "name": "False Alibi",
+  "short_name": "False Alibi",
+  "description": "Everyone says where they were. One of them is lying. Name the liar.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0B0D",

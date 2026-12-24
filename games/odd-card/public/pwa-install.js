@@ -32,9 +32,11 @@ function hide(remember) {
   setTimeout(() => { old.hidePopover?.(); old.remove(); }, 220);
 }
 
+// The hint only belongs on a front page: never over a game, its setup or a room (a page can also set data-pwa-quiet="1").
+const onHome = () => !!document.querySelector('.f-home, .home, main.page');
 function show() {
   if (el || done || !document.body) return;
-  if (!q && (dismissed() || Date.now() - t0 < 20000 || document.documentElement.dataset.pwaQuiet === '1')) return;
+  if (!q && (dismissed() || Date.now() - t0 < 20000 || document.documentElement.dataset.pwaQuiet === '1' || !onHome())) return;
   if (!ios && !deferred) return;
   if (!document.querySelector('style[data-pwa]')) { css(); document.head.lastChild.dataset.pwa = ''; }
   el = document.createElement('div');

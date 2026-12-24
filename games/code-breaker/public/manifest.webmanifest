@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Code Breaker",
-  "short_name": "Code Breaker",
-  "description": "A puzzle for one player. Work out the secret code of colored pegs from the clues each guess gives you.",
+  "name": "Running Order",
+  "short_name": "Running Order",
+  "description": "A puzzle for one player. Put the freight cars in their secret order from the clues each train brings back.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

@@ -38,8 +38,8 @@ test('the home template places every game the same way, on the sites\' spacing c
   const hero = css.match(/\.f-home__hero\{[^}]*\}/)[0];
   assert.doesNotMatch(hero, /min-height|align-content:end/, 'the hero is as tall as its content');
   assert.match(css, /\.f-home__panel\{display:grid;gap:var\(--f-card-gap\);align-content:start/);
-  // a short home screen on a laptop is centred between the top bar and the footer (no blank band above the footer)
-  assert.match(css, /@media \(min-width:60rem\)\{\s*\.f-std:has\(> \.f-footer--game\) :has\(> \.f-home\),\.f-std:has\(> \.f-footer--game\) > :has\(\.f-home\)\{flex:1 0 auto;display:flex;flex-direction:column\}\s*\.f-std:has\(> \.f-footer--game\) \.f-home\{flex:1 0 auto;align-content:center\}/);
+  // a short home screen on a laptop starts right under the top bar; spare height falls below the panel (no stripe above the hero)
+  assert.match(css, /@media \(min-width:60rem\)\{\s*\.f-std:has\(> \.f-footer--game\) :has\(> \.f-home\),\.f-std:has\(> \.f-footer--game\) > :has\(\.f-home\)\{flex:1 0 auto;display:flex;flex-direction:column\}\s*\.f-std:has\(> \.f-footer--game\) \.f-home\{flex:1 0 auto;align-content:start\}/);
 });
 
 test('the kit home template and chrome render the fixed order', async () => {
@@ -93,4 +93,23 @@ test('the richer home: emblem, fact chips, round strip and the Continue card (ow
   const chip = css.match(/\.f-home__fact\{[^}]*\}/)[0];
   assert.match(chip, /border-radius:var\(--f-r-inset\)/, 'chips are square labels, never pills');
   assert.doesNotMatch(css.match(/\.f-home__continue\{[^}]*\}/)[0], /box-shadow/, 'no resting shadow on the Continue card');
+});
+
+test('buttons: a loading button keeps its label, ignores taps and spins a finite number of times; disabled is the same button at reduced opacity', () => {
+  for (const file of ['packages/game-kit/family.css', 'packages/nk-design-system/css/chrome.css']) {
+    const css = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    const p = file.includes('game-kit') ? 'f' : 'nk';
+    assert.match(css, new RegExp(`\\.${p}-btn\\[aria-busy="true"\\]\\{pointer-events:none`), `${file}: loading ignores taps`);
+    const spin = css.match(new RegExp(`\\.${p}-btn\\[aria-busy="true"\\]::after\\{[^}]*\\}`))[0];
+    assert.doesNotMatch(spin, /infinite/, `${file}: the loading ring must not turn forever`);
+    assert.doesNotMatch(css, /\.(f|nk)-btn\[disabled\],\.(f|nk)-btn\[aria-disabled="true"\]\{background:transparent/, `${file}: disabled is not a grey outline`);
+  }
+});
+
+test('table look: the in-play tint never lands on a chosen option (pressed, checked, selected or a checked input inside)', () => {
+  const css = readFileSync(new URL('../packages/game-kit/table.css', import.meta.url), 'utf8');
+  const rule = css.match(/\.f-std main:not\(:has\(\.f-home\)\) \.f-btn--secondary[^{]*\{/)[0];
+  for (const chosen of ['[aria-pressed="true"]', '[aria-checked="true"]', '[aria-selected="true"]', ':has(input:checked)']) {
+    assert.ok(rule.includes(`:not(${chosen})`), `the tint must skip ${chosen}`);
+  }
 });

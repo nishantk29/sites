@@ -17,7 +17,7 @@ Past mayors are not on the site. Their files are still in `data/politicians/`. `
 
 No AI and no paid service is needed for any of this.
 
-**Recheck what is shown (weekly, or whenever you like).**
+**Recheck what is shown (run by hand whenever you like).**
 
 ```sh
 npm run check:records      # reads each rule's official source and rewrites data/checks.json
@@ -26,7 +26,7 @@ npm run test:quick
 
 Commit `data/checks.json` and open a pull request. Merging it deploys the site with the new date. The script reads public pages only (today: executive order and release pages on nyc.gov, one Rent Guidelines Board order, one NYC Rules page and one City Council bill page). It does not fetch the sources of hand-set items. If any source cannot be read it writes nothing and exits with an error, so an outage never moves a date. If a source no longer supports a status, that item's check is saved as not agreeing and the item comes off the site until a person looks at it.
 
-The GitHub Action `.github/workflows/receipts-check.yml` runs the same command every Monday and opens a pull request when the file changed. A person reads and merges it.
+Nothing runs it on a schedule: run it, then open a pull request with the change.
 
 **Change a hand-set status.** Read the record named in the item's `rule.source`. In `data/politicians/<id>.json` change `status`, `rationale`, add the source you read to `sources`, add a line to `history`, and set both `dates.lastUpdated` and `rule.setOn` to the day you read it (the two must match; `test/pages.test.js` checks). Never move `setOn` without reading the record. A new source must also be in `data/sources-log.json`: put `{ "<url>": { "title", "fetched_at", "http_status": 200 } }` in `.research/fetch-log.json` and run `npm run build`.
 
