@@ -31,7 +31,7 @@ const NIGHT = {
   grout: '#050a16', sky: ['#0a1a46', '#12265e', '#23327a', '#4a3f86'], halo: ['#1d4b96', '#2358a8', '#183f82'],
   letter: ['#f6f3e8', '#e6e8e6', '#fffbef', '#dce3e8'], disc: ['#f3eed7', '#fff8e0', '#e2dcc4'], ring: ['#3a4a92', '#32428a'],
   far: ['#1b2458', '#20295f'], near: ['#080e26', '#0a1230', '#0c1538'], pane: ['#ffc861', '#f0a63f'], lit: 0.42,
-  water: ['#0a1c44', '#0e2452', '#081638', '#2b3f7d'], steel: ['#2c62ad', '#24549a', '#3670bf'], bead: ['#ffd98a'], glass: '#ffd98c', body: ['#5d6d84', '#424f65', '#2c374a'], stripe: 0.66, ambient: 0.84, sheen: 0.42, head: 1.1,
+  water: ['#0a1c44', '#0e2452', '#081638', '#2b3f7d'], steel: ['#2c62ad', '#24549a', '#3670bf'], bead: ['#ffd98a'], glass: '#ffd98c', body: ['#5d6d84', '#424f65', '#2c374a'], stripe: 0.86, ambient: 0.84, sheen: 0.42, head: 1.1,
 };
 
 // Bikes get their own weather: a green park morning, or a street under lamps.
