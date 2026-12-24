@@ -76,13 +76,26 @@
   .fa-house{position:sticky;top:var(--f-header-h,3.5rem);z-index:2;background:var(--f-bg);padding-block:var(--f-s2)}
   .fa-room{min-height:5.5rem}
 }
+/* On an ordinary phone the house and the people are kept short, so the statements and their ticks are on the screen. */
+@media (max-width:39.99rem) and (max-height:45.99rem){
+  .fa-layout{gap:var(--f-s3);padding-top:var(--f-s2)}
+  .fa-status{min-height:0}
+  .fa-room{min-height:4.75rem;padding:var(--f-s1)}
+  .fa-who svg{width:32px;height:32px}
+  .fa-tray{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--f-s1);margin-top:0}
+  .fa-pick{flex-direction:column;gap:0;padding:var(--f-s1) 0;font-size:15px}
+  .fa-pick svg{width:28px;height:28px}
+}
+/* What to do once everyone is in a room, right above the Accuse buttons. */
+.fa-ask{font-weight:700;font-size:17px;margin:0 0 var(--f-s3);scroll-margin-top:calc(var(--f-header-h,3.5rem) + var(--f-s2))}
 /* Room for two columns: the house on the left, what everyone said beside it. */
 @media (min-width:48rem),(orientation:landscape) and (min-width:40rem){
   .fa-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--f-s6);align-items:start}
   .fa-bar,.fa-status{grid-column:1 / -1}
   .fa-status{min-height:1.5em}
   .fa-house{grid-column:1;grid-row:3}
-  .fa-said{grid-column:2;grid-row:3 / span 2}
+  .fa-testimony{grid-column:2;grid-row:3 / span 2}
+  .fa-ask{display:none}
   .fa-foot{grid-column:1;grid-row:4}
   .fa-room{min-height:9rem}
 }
