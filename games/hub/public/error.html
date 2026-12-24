@@ -5,19 +5,18 @@
 <!-- gk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
 function ok(t){return t==='light'||t==='dark'?t:null}
 function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
-function dom(){return /(^|\.)hatethespurs\.com$/.test(location.hostname)?'; Domain=.hatethespurs.com':''}
-function tail(){return '; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}
-function save(t){document.cookie=K+'='+t+dom()+'; Path=/; Max-Age=31536000'+tail();if(ls)try{ls.setItem(K,t)}catch(e){}}
-function forget(){document.cookie=K+'=; Path=/; Max-Age=0'+tail();document.cookie=K+'='+dom()+'; Path=/; Max-Age=0'+tail();if(ls)try{ls.removeItem(K)}catch(e){}d.removeAttribute('data-theme')}
-function device(){return d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function cur(){return d.getAttribute('data-theme')||device()}
-function apply(t){if(t&&t!==d.getAttribute('data-theme'))d.setAttribute('data-theme',t)}
-function hex(c){var v=document.createElement('canvas'),x;v.width=v.height=1;x=v.getContext('2d');if(!x)return c;x.fillStyle=c;x.fillRect(0,0,1,1);var p=x.getImageData(0,0,1,1).data;return '#'+((1<<24)+(p[0]<<16)+(p[1]<<8)+p[2]).toString(16).slice(1)}
-function topColour(){var e=document.querySelector('.nk-top,.f-header'),c;for(;e;e=e.parentElement){c=getComputedStyle(e).backgroundColor;if(c!=='transparent'&&!/(, 0|\/ 0)\)$/.test(c))return hex(c)}return null}
-function bar(){var s=document.querySelectorAll('meta[name=theme-color]'),bg=topColour(),i,m;
-if(!bg){if(!d.getAttribute('data-theme'))return;bg=getComputedStyle(d).backgroundColor}
-if(!s.length){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
-for(i=0;i<s.length;i++){if(s[i].getAttribute('content')!==bg)s[i].setAttribute('content',bg);if(s[i].hasAttribute('media'))s[i].removeAttribute('media')}}
+function put(v,age){var h=location.hostname;document.cookie=K+'='+v+(/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'')+'; Path=/; '+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}
+function save(t){put(t,'Max-Age=31536000');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function forget(){put('','Max-Age=0');if(ls)try{ls.removeItem(K)}catch(e){}d.removeAttribute('data-theme')}
+function dev(){return d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function cur(){return d.getAttribute('data-theme')||dev()}
+function apply(t){if(t)d.setAttribute('data-theme',t)}
+function bar(){var e=document.querySelector('.nk-top,.f-header'),s=document.querySelectorAll('meta[name=theme-color]'),c,i,x;
+for(;e;e=e.parentElement){c=getComputedStyle(e).backgroundColor;if(!/^transparent|, 0\)$|\/ 0\)$/.test(c))break}
+if(!e){if(!d.getAttribute('data-theme'))return;c=getComputedStyle(d).backgroundColor}
+if(c[0]!=='r'){x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);c='rgb('+x.getImageData(0,0,1,1).data.slice(0,3)+')'}
+if(!s.length){x=document.head.appendChild(document.createElement('meta'));x.name='theme-color';s=[x]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',c);s[i].removeAttribute('media')}}
 function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
 for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
 s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
@@ -26,12 +25,11 @@ bar()}
 function later(){sync();setTimeout(bar,400)}
 var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
 document.addEventListener('DOMContentLoaded',later);
-addEventListener('load',bar);
-addEventListener('pageshow',function(e){if(e.persisted){var s=saved();if(s)apply(s);else d.removeAttribute('data-theme');later()}});
+addEventListener('pageshow',function(e){if(e.persisted){d.removeAttribute('data-theme');apply(saved());later()}});
 try{new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
-var n=cur()==='dark'?'light':'dark';if(n===device())forget();else{d.setAttribute('data-theme',n);save(n)}sync()});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('data-theme',n);save(n)}sync()});
 })();</script><!-- /gk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Something went wrong | Game Night</title>
