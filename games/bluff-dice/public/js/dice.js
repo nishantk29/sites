@@ -68,5 +68,5 @@ export function revealLines(state, nameOf, me = null) {
 export function holding(mine, face, palifico, total) {
   const wild = face !== 1 && !palifico;
   const n = mine.filter((d) => d === face || (wild && d === 1)).length;
-  return `You hold ${n} of these${wild ? ', counting ones' : ''}. ${total} dice are on the table.`;
+  return `You hold ${n} of ${total} dice`;
 }

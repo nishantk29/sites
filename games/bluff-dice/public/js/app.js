@@ -231,11 +231,10 @@ function bidControls(game, mine) {
     ${opening}
     <div class="stepper">
       <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="-1" ${pick.qty <= 1 ? 'disabled' : ''} aria-label="Fewer dice">Fewer</button>
-      <b>${pick.qty}</b>
+      <b>${pick.qty}${mine ? `<small class="holding" aria-live="polite">${holding(game.dice[game.turn], pick.face, game.palifico, total)}</small>` : ''}</b>
       <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="1" ${pick.qty >= total ? 'disabled' : ''} aria-label="More dice">More</button>
     </div>
     <div class="faces" role="group" aria-label="Face">${faces}</div>
-    ${mine ? `<p class="holding" aria-live="polite">${holding(game.dice[game.turn], pick.face, game.palifico, total)}</p>` : ''}
   </div>`;
 }
 
