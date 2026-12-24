@@ -58,10 +58,13 @@ main.battle { padding: 0; }
 @media (max-width: 599px) { .theatre .controls__row--small { flex-wrap: nowrap; gap: var(--s2); } }
 @media (max-width: 599px) { .theatre .controls__row--small #follow { display: none; } }
 .theatre .pick { color: #e8d5bb; font-size: 15px; }
-.theatre .pick select { background: #140e15; color: #f6e9d4; border: 0; border-bottom: 2px solid var(--gold); }
+/* Safari and iPhone paint a native dropdown white and ignore its colours, which left cream words on a white box. The page draws it. */
+.theatre .pick select { appearance: none; -webkit-appearance: none; border-radius: 0; color: #f6e9d4; border: 0; border-bottom: 2px solid var(--gold);
+  background: #140e15 url("/caret.svg") no-repeat right var(--s1) center / 0.7em; }
+.theatre .pick select option { background: #140e15; color: #f6e9d4; }
 .theatre .pick input { accent-color: var(--gold); }
 .theatre .controls__row--small .nk-btn { min-width: 0; padding-inline: var(--s2); font-size: 15px; }
-.theatre .pick select { max-width: 9em; padding-inline: var(--s1); }
+.theatre .pick select { max-width: 9em; padding-inline: var(--s1) var(--s5); }
 .theatre .nk-btn:focus-visible, .theatre select:focus-visible, .theatre input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .stage canvas:focus-visible { outline-color: var(--gold); }
 @media (max-width: 599px) { .theatre .pick__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

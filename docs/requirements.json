@@ -1623,6 +1623,69 @@
     },
     {
       "id": "R-182",
+      "rule": "Power: the front page is the whole system from plant to plug in named parts in order (making, moving, keeping it on, paying, running it), and each page says which part it is in and links what comes next",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-183",
+      "rule": "NYC Trains' station sign is a wall of cut tile that spells the first saved station, with trains crossing as tile and a bike for a dock",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/wall.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-184",
+      "rule": "Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-185",
+      "rule": "The Battles front page gives each battle a moving picture in a craft of its own place, no two alike, with a still under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/plates.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-186",
+      "rule": "Battles: the Speed dropdown on every battle page is drawn by the page (appearance none, its own dark background and caret), so Safari and iPhone do not paint it as a white box with unreadable words.",
+      "source": "layout check 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-187",
+      "rule": "Battles, Ayacucho (first of the movement and art pass): a soldier's feet land in step with the ground his unit covers and a unit that stands still does not walk; muskets are levelled, fired with a flash and reloaded in a drill; a man who is hit is thrown and goes down; horses' legs swing; officers, drummers, the camp and the village are scenery that is not counted in the armies. The battle's history, figures and sources are unchanged.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/ayacucho-motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-188",
+      "rule": "Game Night's front page: the lead picture's dice, cards, chips and pawns can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-189",
       "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
       "source": "owner ask 2026-12-24",
       "scope": "all",

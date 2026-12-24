@@ -51,7 +51,18 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <!-- nk-header {"name":"Battles","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"menu":true} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Battles</span></a><button type="button" class="nk-nav-btn" popovertarget="nk-nav" aria-label="Site menu" title="Menu"><svg class="nk-nav-btn__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nk-nav" id="nk-nav" popover aria-label="Site menu"><a class="nk-nav__home" href="/"><svg class="nk-nav__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span>Home</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span class="nk-family-link__label">All sites</span></a><button type="button" class="nk-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="nk-theme-toggle__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><svg class="nk-theme-toggle__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg><span>Help</span></a></nav></div></header><!-- /nk-header -->
 <main id="main" class="home">
 <section class="scene scene--open">
-  <canvas data-paint="open" aria-hidden="true"></canvas>
+  <nav class="strips" aria-label="The ten battles">
+    <a href="#cannae" aria-label="Cannae"><img src="/plates/cannae-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#red-cliffs" aria-label="Red Cliffs"><img src="/plates/red-cliffs-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#agincourt" aria-label="Agincourt"><img src="/plates/agincourt-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#panipat" aria-label="First Panipat"><img src="/plates/panipat-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#malta" aria-label="Siege of Malta"><img src="/plates/malta-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#austerlitz" aria-label="Austerlitz"><img src="/plates/austerlitz-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#ayacucho" aria-label="Ayacucho"><img src="/plates/ayacucho-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#gettysburg" aria-label="Gettysburg"><img src="/plates/gettysburg-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#adwa" aria-label="Adwa"><img src="/plates/adwa-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+    <a href="#midway" aria-label="Midway"><img src="/plates/midway-strip.webp" alt="" width="360" height="640" decoding="async"></a>
+  </nav>
   <div class="scene__words">
     <h1>Battles</h1>
     <p class="scene__plan">Ten famous fights, and the move that won each one.</p>
@@ -67,103 +78,143 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
   </div>
 </section>
 <section class="scene scene--cannae" id="cannae" data-plan="surround">
-  <canvas data-paint="cannae" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="cannae" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/cannae-wide.webp" width="1600" height="600"><img src="/plates/cannae.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">216 BC, Italy</p>
     <h2>Cannae</h2>
     <p class="scene__plan">Strategy: surround them</p>
     <p>Hannibal let his middle fall back, then closed both wings around the Romans.</p>
     <p><a class="scene__go" href="/cannae/">Watch Cannae</a></p>
+    <p class="scene__made">Picture: floor stones</p>
   </div>
 </section>
 <section class="scene scene--red-cliffs" id="red-cliffs" data-plan="fire">
-  <canvas data-paint="red-cliffs" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="red-cliffs" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/red-cliffs-wide.webp" width="1600" height="600"><img src="/plates/red-cliffs.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">208, China</p>
     <h2>Red Cliffs</h2>
     <p class="scene__plan">Strategy: attack with fire</p>
     <p>Burning ships, sent on the wind into a fleet packed close.</p>
     <p><a class="scene__go" href="/red-cliffs/">Watch Red Cliffs</a></p>
+    <p class="scene__made">Picture: lacquer and gold</p>
   </div>
 </section>
 <section class="scene scene--agincourt" id="agincourt" data-plan="ground">
-  <canvas data-paint="agincourt" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="agincourt" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/agincourt-wide.webp" width="1600" height="600"><img src="/plates/agincourt.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1415, France</p>
     <h2>Agincourt</h2>
     <p class="scene__plan">Strategy: use the ground</p>
     <p>A narrow, muddy field where a bigger army could not use its numbers.</p>
     <p><a class="scene__go" href="/agincourt/">Watch Agincourt</a></p>
+    <p class="scene__made">Picture: wool on linen</p>
   </div>
 </section>
 <section class="scene scene--panipat" id="panipat" data-plan="surround">
-  <canvas data-paint="panipat" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="panipat" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/panipat-wide.webp" width="1600" height="600"><img src="/plates/panipat.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1526, India</p>
     <h2>First Panipat</h2>
     <p class="scene__plan">Strategy: surround them</p>
     <p>Carts and guns held the front while horsemen rode round both ends.</p>
     <p><a class="scene__go" href="/panipat/">Watch First Panipat</a></p>
+    <p class="scene__made">Picture: enamel and gold</p>
   </div>
 </section>
 <section class="scene scene--malta" id="malta" data-plan="hold">
-  <canvas data-paint="malta" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="malta" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/malta-wide.webp" width="1600" height="600"><img src="/plates/malta.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1565, Malta</p>
     <h2>Siege of Malta</h2>
     <p class="scene__plan">Strategy: hold out</p>
     <p>A small garrison behind walls held on until help arrived.</p>
     <p><a class="scene__go" href="/malta/">Watch Siege of Malta</a></p>
+    <p class="scene__made">Picture: inlaid marble</p>
   </div>
 </section>
 <section class="scene scene--austerlitz" id="austerlitz" data-plan="trap">
-  <canvas data-paint="austerlitz" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="austerlitz" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/austerlitz-wide.webp" width="1600" height="600"><img src="/plates/austerlitz.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1805, Moravia</p>
     <h2>Austerlitz</h2>
     <p class="scene__plan">Strategy: set a trap</p>
     <p>Napoleon looked weak on one side, then struck the middle his enemy had left thin.</p>
     <p><a class="scene__go" href="/austerlitz/">Watch Austerlitz</a></p>
+    <p class="scene__made">Picture: cut glass</p>
   </div>
 </section>
 <section class="scene scene--ayacucho" id="ayacucho" data-plan="ground">
-  <canvas data-paint="ayacucho" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="ayacucho" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/ayacucho-wide.webp" width="1600" height="600"><img src="/plates/ayacucho.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1824, Peru</p>
     <h2>Ayacucho</h2>
     <p class="scene__plan">Strategy: use the ground</p>
     <p>An army coming down a slope was struck before it could form up.</p>
     <p><a class="scene__go" href="/ayacucho/">Watch Ayacucho</a></p>
+    <p class="scene__made">Picture: woven cloth</p>
   </div>
 </section>
 <section class="scene scene--gettysburg" id="gettysburg" data-plan="ground">
-  <canvas data-paint="gettysburg" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="gettysburg" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/gettysburg-wide.webp" width="1600" height="600"><img src="/plates/gettysburg.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1863, United States</p>
     <h2>Gettysburg</h2>
     <p class="scene__plan">Strategy: use the ground</p>
     <p>One side held the hills and made the other attack across open fields.</p>
     <p><a class="scene__go" href="/gettysburg/">Watch Gettysburg</a></p>
+    <p class="scene__made">Picture: pieced cotton</p>
   </div>
 </section>
 <section class="scene scene--adwa" id="adwa" data-plan="divide">
-  <canvas data-paint="adwa" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="adwa" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/adwa-wide.webp" width="1600" height="600"><img src="/plates/adwa.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1896, Ethiopia</p>
     <h2>Adwa</h2>
     <p class="scene__plan">Strategy: catch them divided</p>
     <p>Columns that lost touch were each met by far more men.</p>
     <p><a class="scene__go" href="/adwa/">Watch Adwa</a></p>
+    <p class="scene__made">Picture: coiled grass</p>
   </div>
 </section>
 <section class="scene scene--midway" id="midway" data-plan="trap">
-  <canvas data-paint="midway" aria-hidden="true"></canvas>
+  <div class="scene__plate" data-plate="midway" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/midway-wide.webp" width="1600" height="600"><img src="/plates/midway.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>
   <div class="scene__words">
     <p class="scene__when">1942, Pacific Ocean</p>
     <h2>Midway</h2>
     <p class="scene__plan">Strategy: set a trap</p>
     <p>Broken codes told the Americans where to lie in wait.</p>
     <p><a class="scene__go" href="/midway/">Watch Midway</a></p>
+    <p class="scene__made">Picture: a plotting table</p>
   </div>
 </section>
 <div class="find" id="find">
@@ -223,6 +274,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
   <li class="is-open has-still" data-slug="midway" data-era="c20" data-region="pacific" data-plan="trap"><img class="line__still" src="/stills/midway.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="line__year">1942</span> <a href="/midway/">Midway</a> <span class="line__place">Pacific Ocean. Japanese colour woodblock</span></li>
   </ol>
   <p class="atlas__none" id="none" hidden>No battle matches all three. Change one of them.</p>
+  <p class="atlas__night" id="night" hidden><b>Anfield, 26 May 1989.</b> No armies, but Arsenal had to win by two goals to take the league. Smith scored the first. Thomas scored the second in the last minute.</p>
   </div>
   </div>
 </section>

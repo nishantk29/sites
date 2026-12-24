@@ -1,3 +1,4 @@
+import { CSP } from '../../src/lib/csp.js';
 import { test, expect } from '@playwright/test';
 
 const DEFAULTS = [
@@ -155,7 +156,7 @@ test('security headers on HTML, static assets and the API', async ({ request }) 
     expect(h['strict-transport-security'], path).toBe('max-age=31536000');
     expect(h['x-content-type-options'], path).toBe('nosniff');
     expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
-    expect(h['content-security-policy'], path).toBe("frame-ancestors 'none'");
+    expect(h['content-security-policy'], path).toBe(CSP); // the app's real policy; its directives are pinned in test/unit/headers.test.js
   }
 });
 

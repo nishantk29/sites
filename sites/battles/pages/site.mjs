@@ -1,7 +1,7 @@
 // The pages every battle shares: home, help and not found.
 import { existsSync } from 'node:fs';
 import { page } from '../build.mjs';
-import { BATTLES, ERAS, REGIONS, WHERE, PIECES, PLANS, PLAN } from '../battles.mjs';
+import { BATTLES, CRAFT, ERAS, REGIONS, WHERE, PIECES, PLANS, PLAN } from '../battles.mjs';
 import { MAP, LAND } from '../map-data.mjs';
 
 // The map: land from map-data.mjs, one dot and one name per battle. Longitudes west of the cut wrap to the right.
@@ -28,16 +28,22 @@ const sayOpen = open.length === BATTLES.length ? 'All ten are ready.'
   : `${open.map((b) => b.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${open.length === 1 ? 'is' : 'are'} ready; the others are being built.`;
 
 const planName = Object.fromEntries(PLANS);
-// One full screen to a battle: its picture, painted by js/scenes.js, with its name, strategy and way in laid on it.
+// A battle's picture. The still is there from the start; js/plates.js lays the moving one over it.
+const plate = (slug) => `<div class="scene__plate" data-plate="${slug}" aria-hidden="true">
+    <picture><source media="(min-width: 900px) and (min-height: 560px)" srcset="/plates/${slug}-wide.webp" width="1600" height="600"><img src="/plates/${slug}.webp" alt="" width="860" height="860" loading="lazy" decoding="async"></picture>
+    <canvas></canvas>
+  </div>`;
+// One full screen to a battle: its picture, with its name, strategy and way in on a band of its own underneath.
 // The name is set in the battle's own typeface.
 const panel = ({ slug, name, year, place }) => `<section class="scene scene--${slug}" id="${slug}" data-plan="${PLAN[slug][0]}">
-  <canvas data-paint="${slug}" aria-hidden="true"></canvas>
+  ${plate(slug)}
   <div class="scene__words">
     <p class="scene__when">${year}, ${place}</p>
     <h2>${name}</h2>
     <p class="scene__plan">Strategy: ${planName[PLAN[slug][0]].toLowerCase()}</p>
     <p>${PLAN[slug][1]}</p>
     <p><a class="scene__go" href="/${slug}/">Watch ${name}</a></p>
+    <p class="scene__made">Picture: ${CRAFT[slug]}</p>
   </div>
 </section>`;
 
@@ -50,7 +56,9 @@ page({
   script: '/js/home.js',
   main: `<main id="main" class="home">
 <section class="scene scene--open">
-  <canvas data-paint="open" aria-hidden="true"></canvas>
+  <nav class="strips" aria-label="The ten battles">
+    ${open.map(({ slug, name }) => `<a href="#${slug}" aria-label="${name}"><img src="/plates/${slug}-strip.webp" alt="" width="360" height="640" decoding="async"></a>`).join('\n    ')}
+  </nav>
   <div class="scene__words">
     <h1>Battles</h1>
     <p class="scene__plan">Ten famous fights, and the move that won each one.</p>
@@ -79,6 +87,7 @@ ${BATTLES.filter((x) => x.ready).map(panel).join('\n')}
 ${BATTLES.map(row).join('\n')}
   </ol>
   <p class="atlas__none" id="none" hidden>No battle matches all three. Change one of them.</p>
+  <p class="atlas__night" id="night" hidden><b>Anfield, 26 May 1989.</b> No armies, but Arsenal had to win by two goals to take the league. Smith scored the first. Thomas scored the second in the last minute.</p>
   </div>
   </div>
 </section>
