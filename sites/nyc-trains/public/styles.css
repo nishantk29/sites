@@ -1,15 +1,15 @@
 /* NYC Trains. Design-system tokens (ds/css/tokens.css), flat opaque surfaces, 3px ink outlines, no glass.
    The shared warm paper, page frame and spacing rhythm (--page-top, --card-gap, --card-pad) come from the design system. */
-/* Type: Barlow Semi Condensed for headings, Barlow for everything else (owner approved 2026-12-21). Both are SIL OFL 1.1,
-   Latin subsets served from /fonts/. The faces are already narrow, so headings need little negative tracking. The footer
+/* Type: Chau Philomene One for headings, its flared strokes made for the tiled wall; Barlow for everything else. Both are SIL OFL 1.1,
+   Latin subsets served from /fonts/. Headings need little negative tracking. The footer
    sign-off stays in the design system's Instrument Serif. */
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-700.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-semi-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Chau Philomene One"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/chau-philomene-one-400.woff2") format("woff2"); unicode-range: U+0020-0025, U+0027-00FF, U+2013-2014, U+2018-201D; } /* its ampersand is an old form that reads as a slip, so Barlow draws that one */
 :root {
   --font: "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Barlow Semi Condensed", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --tr-display: -0.015em; --tr-title1: -0.01em; --tr-title2: -0.005em; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
+  --font-display: "Chau Philomene One", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --tr-display: 0; --tr-title1: 0; --tr-title2: 0; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
 }
 * { box-sizing: border-box; }
 h1, h2, h3, .dir { font-family: var(--font-display); }
@@ -564,7 +564,7 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 @media (max-width: 27.49rem) { .nk-top__name { font-size: var(--fs-sub); } }
 .nk-top .nk-nav-btn { border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); }
 .nk-top .nk-nav-btn:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
-.hero { background: #8ecbf0; }
+.hero { background: #8ecbf0; color: #0d2430; }
 .hero-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-train { height: clamp(150px, 48vw, 230px); background: url("/art/elevated.svg") 40% bottom / auto 100% repeat-x; animation: none; }
 .card-head { background: #101010; color: #fff; }
@@ -655,3 +655,37 @@ main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-select
   .line-page .stn-note { flex-basis: 100%; }
   .line-page .stn-lines { margin-top: 0; }
 }
+
+/* ---------- The tiled wall (wall/): the first stop's name laid in glazed tile over the bridge ---------- */
+.hero { position: relative; }
+body.on-wall .hero, body.is-away .hero { display: grid; background: #8fcdeb; }
+/* As tall as leaves the next trains on the first screen, from a small phone to a laptop. */
+body { --wall: clamp(132px, 31svh, 340px); }
+body.on-wall .hero-train { height: var(--wall); background: none; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s var(--ease); touch-action: pan-y; }
+.hero canvas.is-laid { opacity: 1; }
+.wall-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+body.on-wall:has(#tab-map[aria-selected="true"]):not(.is-away) .hero { display: none; }
+body.is-away .hero-train { height: var(--wall); background: none; }
+body.is-away .hero canvas { height: auto; bottom: auto; height: var(--wall); }
+body.is-away .wall-note { position: static; width: min(var(--maxw), calc(100% - 2 * var(--margin))); height: auto; clip: auto; margin: 0 auto; padding: var(--s3) 0; color: #fff; font-weight: 700; }
+body.is-away .hero { background: #8a0009; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.on-wall:not(.is-away) .hero { background: #12265e; } }
+:root[data-theme="dark"] body.on-wall:not(.is-away) .hero { background: #12265e; }
+@media (prefers-reduced-motion: reduce) { .hero canvas { transition: none; } }
+/* The wall carries the first stop's name, so its card keeps the name for screen readers and shows only the lines. */
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head { background: transparent; color: var(--ink); padding-inline: 0; margin-inline: 0; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head::before, body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head::after { content: none; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines { order: -1; flex: 1 1 0; flex-wrap: wrap; }
+/* Ten lines still fit one row beside the bin on a phone. */
+@media (max-width: 479.98px) { body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines .bullet { width: 26px; height: 26px; } }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .remove { color: var(--ink-2); }
+
+/* A bike dock is a wall too: the count, a bicycle and one tile for each space. */
+.dock-wall { height: clamp(170px, 44vw, 220px); background: #a9dfc6; overflow: hidden; margin-inline: calc(-1 * var(--margin)); }
+@media (min-width: 640px) { .dock-wall { margin-inline: 0; border-radius: var(--r-panel); } }
+.dock-wall canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 900px) { .dock-cards { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s5); } .docks-title { grid-column: 1 / -1; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dock-wall { background: #0a2f29; } }
+:root[data-theme="dark"] .dock-wall { background: #0a2f29; }

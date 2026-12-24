@@ -1632,6 +1632,24 @@
     },
     {
       "id": "R-183",
+      "rule": "NYC Trains' station sign is a wall of cut tile that spells the first saved station, with trains crossing as tile and a bike for a dock",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/wall.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-184",
+      "rule": "Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-185",
       "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
       "source": "owner ask 2026-12-24",
       "scope": "all",
