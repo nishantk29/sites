@@ -7,6 +7,10 @@ export function mountLessons({ player, battle, sides, again }) {
   readAlong({ player, chapters: CHAPTERS });
   const $ = (id) => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  // A page may open with who, where, when and why (elements marked data-opening). They stand in the first step only, in place of
+  // its "why it worked" line, which belongs to the end of the step.
+  const opening = [...document.querySelectorAll('[data-opening]')];
+  if (opening.length) namesForOpening(player);
   let shown = -1;
   (function watch() {
     requestAnimationFrame(watch);
@@ -15,6 +19,8 @@ export function mountLessons({ player, battle, sides, again }) {
     shown = i;
     for (const id of sides) $(id).textContent = LESSONS[i][id];
     $('why').textContent = LESSONS[i].why;
+    for (const el of opening) el.hidden = i !== 0;
+    $('why').hidden = opening.length > 0 && i === 0;
     $('end').hidden = i !== LESSONS.length - 1;
   })();
   // After the idea, the visitor can watch the decisive part again.
@@ -22,9 +28,25 @@ export function mountLessons({ player, battle, sides, again }) {
 }
 
 // A phone shows a small picture, so names would lie over the action: it starts with them off (the Names box turns them on).
+let quieted = false;
 export const quietNames = (field = document.getElementById('field')) => {
-  if (innerWidth < 600 || field.clientWidth < field.clientHeight * 0.9) document.getElementById('names').checked = false;
+  if (innerWidth < 600 || field.clientWidth < field.clientHeight * 0.9) { document.getElementById('names').checked = false; quieted = true; }
 };
+
+// The opening names every unit before anything moves, even on a phone. The names step aside when the battle starts, unless the
+// visitor has used the Names box themselves.
+function namesForOpening(player) {
+  if (!quieted) return;
+  const box = document.getElementById('names');
+  let ours = false, touched = false;
+  box.checked = true;
+  box.addEventListener('change', () => { if (!ours) touched = true; });
+  (function watch() {
+    requestAnimationFrame(watch);
+    if (touched || !box.checked || player.t < 1.5) return;
+    ours = true; box.checked = false; box.dispatchEvent(new Event('change')); ours = false;
+  })();
+}
 
 // "Read along" (the speed the page starts on): when the battle moves on by itself to the next step, the picture holds still for as
 // long as the words take to read, a thin line in the battle's gold running down the time left, and the play button says "Keep

@@ -1674,6 +1674,15 @@
       "check": "sites/battles/test/ayacucho-motion.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-188",
+      "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. Ayacucho first, nine to do.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/opening.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
