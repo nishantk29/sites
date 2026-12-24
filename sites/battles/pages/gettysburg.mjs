@@ -21,9 +21,18 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">A war over slavery</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>1 to 3 July 1863.</strong> A crossroads town in Pennsylvania, ringed by low ridges.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--union"></i><span><strong>Blue:</strong> the Union army under Meade, 83,000 to 94,000 men.</span></li>
+      <li><i class="k k--confederate"></i><span><strong>Red:</strong> Lee’s Confederate army, 69,000 to 75,000 men.</span></li>
+    </ul>
+    <p class="opening__why">Lee is trying to win the war on Northern ground. It is his last invasion of the North.</p>
+  </div>
   <dl class="lesson">
     <div><dt>The Union wants</dt><dd id="union">Meet Lee’s army before it goes deeper into the North.</dd></div><div><dt>The Confederacy wants</dt><dd id="confederacy">Take the war north, and win on Northern ground.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the ridges. Whoever holds the high ground each day decides who has to attack uphill.</p>
   <p class="lesson__why" id="why">Lee had marched into Pennsylvania. Neither side had picked this town for a battle.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: take the high ground, and make the enemy cross open fields to reach you.</p>

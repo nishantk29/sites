@@ -19,9 +19,19 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 8</p>
   <h2 id="title">Seven in the morning: down from the heights</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>2 December 1805.</strong> A foggy valley in Moravia, now the Czech Republic.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--french"></i><span><strong>Blue:</strong> Napoleon’s French, about 73,000 men.</span></li>
+      <li><i class="k k--russian"></i><span><strong>Green:</strong> the Russians.</span></li>
+      <li><i class="k k--austrian"></i><span><strong>White:</strong> the Austrians. Together 73,000 to 85,000.</span></li>
+    </ul>
+    <p class="opening__why">It is Napoleon’s most famous victory. Within weeks Austria makes peace and the Russian army goes home.</p>
+  </div>
   <dl class="lesson">
     <div><dt>Napoleon wants</dt><dd id="napoleon">Look weak, and wait.</dd></div><div><dt>The Allies want</dt><dd id="allies">Go round his right and cut the road to Vienna.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the Pratzen heights in the middle. Napoleon gives them up on purpose, then takes them back.</p>
   <p class="lesson__why" id="why">Napoleon left the heights to them on purpose. His right looked thin, and they went for it.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: look weak in one place, and strike where the enemy has left himself thin.</p>
