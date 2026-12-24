@@ -37,10 +37,9 @@ test('every app config lists its canonical host first, then its old hosts', () =
   }
 });
 
-test('a page load on gilded or the dashboard-redirected secrethitler host lands on gildedchamber', () => {
-  for (const host of ['gilded', 'secrethitler']) {
-    assert.equal(redirectOldHost(req(`https://${host}.hatethespurs.com/rules`)).headers.get('location'), 'https://gildedchamber.hatethespurs.com/rules');
-  }
+test('a page load on gilded lands on gildedchamber, and the retired secrethitler address is not listed', () => {
+  assert.equal(redirectOldHost(req('https://gilded.hatethespurs.com/rules')).headers.get('location'), 'https://gildedchamber.hatethespurs.com/rules');
+  assert.equal(redirectOldHost(req('https://secrethitler.hatethespurs.com/rules')), null);
 });
 
 test('each canonical host is named after its app', () => {
