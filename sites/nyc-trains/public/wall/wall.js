@@ -31,7 +31,7 @@ const NIGHT = {
   grout: '#050a16', sky: ['#0a1a46', '#12265e', '#23327a', '#4a3f86'], halo: ['#1d4b96', '#2358a8', '#183f82'],
   letter: ['#f6f3e8', '#e6e8e6', '#fffbef', '#dce3e8'], disc: ['#f3eed7', '#fff8e0', '#e2dcc4'], ring: ['#3a4a92', '#32428a'],
   far: ['#1b2458', '#20295f'], near: ['#080e26', '#0a1230', '#0c1538'], pane: ['#ffc861', '#f0a63f'], lit: 0.42,
-  water: ['#0a1c44', '#0e2452', '#081638', '#2b3f7d'], steel: ['#2c62ad', '#24549a', '#3670bf'], bead: ['#ffd98a'], glass: '#ffd98c', body: ['#97a6b8', '#75859a', '#55647a'], ambient: 0.84, sheen: 0.42, head: 1.1,
+  water: ['#0a1c44', '#0e2452', '#081638', '#2b3f7d'], steel: ['#2c62ad', '#24549a', '#3670bf'], bead: ['#ffd98a'], glass: '#ffd98c', body: ['#5d6d84', '#424f65', '#2c374a'], stripe: 0.66, ambient: 0.84, sheen: 0.42, head: 1.1,
 };
 
 // Bikes get their own weather: a green park morning, or a street under lamps.
@@ -107,7 +107,9 @@ function bridge(w, h, deck, t, narrow) {
 
 // The train, side on, drawn four samples to a tile so every window and door lands on whole tiles.
 const CAR = 192, CARS = 4, TH = 48;
-function train(color, { glass, body }) {
+function train(line, { glass, body, stripe = 1 }) {
+  // After dark the windows are the brightest thing on the train, so the line's colour steps back.
+  const color = `rgb(${rgb(line).map((v) => Math.round(v * stripe)).join()})`;
   const c = document.createElement('canvas'); c.width = CAR * CARS; c.height = TH;
   const x = c.getContext('2d'), box = (f, u, v, a, b) => { x.fillStyle = f; x.fillRect(u * 4, v * 4, a * 4, b * 4); };
   for (let i = 0; i < CARS; i++) {
@@ -133,8 +135,8 @@ const VS = `attribute vec2 p;attribute vec2 c;attribute vec4 col;attribute vec4 
 uniform vec2 size;varying vec3 vc;varying vec2 vp;varying vec3 ve;varying vec2 vt;varying float vf;varying vec2 vk;
 uniform sampler2D cars;uniform vec4 train;
 void main(){vp=p;vc=col.rgb;ve=vec3((e.xy*2.-1.),e.z*24.);vt=(k.xy*2.-1.);vf=0.;vk=vec2(k.z,col.a);
- if(col.a>.5&&train.w>0.){vec2 u=vec2((c.x-train.x)*train.w/${(CAR * CARS).toFixed(1)},(c.y-train.y)*abs(train.z)/${TH.toFixed(1)});
-  if(train.w<0.)u.x=-u.x; if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 t=texture2D(cars,vec2(u.x,u.y));if(t.a>.5){vc=t.rgb;vf=smoothstep(.12,.3,t.r-t.b)+step(.97,t.r)*step(.9,t.b);}}}
+ if(col.a>.5&&train.w!=0.){vec2 u=vec2((c.x-train.x)*train.w/${(CAR * CARS).toFixed(1)},(c.y-train.y)*abs(train.z)/${TH.toFixed(1)});
+  if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 t=texture2D(cars,vec2(u.x,u.y));if(t.a>.5){vc=t.rgb;vf=smoothstep(.12,.3,t.r-t.b)+step(.97,t.r)*step(.9,t.b);}}}
  gl_Position=vec4(p.x/size.x*2.-1.,1.-p.y/size.y*2.,0.,1.);}`;
 const FS = `precision highp float;varying vec3 vc;varying vec2 vp;varying vec3 ve;varying vec2 vt;varying float vf;varying vec2 vk;
 uniform vec2 size;uniform vec4 head;uniform vec4 lamp;uniform vec3 mood;uniform float px;uniform float dir;uniform vec4 glow;

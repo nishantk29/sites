@@ -564,7 +564,7 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 @media (max-width: 27.49rem) { .nk-top__name { font-size: var(--fs-sub); } }
 .nk-top .nk-nav-btn { border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); }
 .nk-top .nk-nav-btn:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
-.hero { background: #8ecbf0; }
+.hero { background: #8ecbf0; color: #0d2430; }
 .hero-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-train { height: clamp(150px, 48vw, 230px); background: url("/art/elevated.svg") 40% bottom / auto 100% repeat-x; animation: none; }
 .card-head { background: #101010; color: #fff; }
@@ -675,7 +675,9 @@ body.is-away .hero { background: #8a0009; }
 body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head { background: transparent; color: var(--ink); padding-inline: 0; margin-inline: 0; }
 body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head::before, body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head::after { content: none; }
 body.on-wall .hero.has-wall ~ main #cards .card.is-first h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines { order: -1; flex: 1 1 0; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines { order: -1; flex: 1 1 0; flex-wrap: wrap; }
+/* Ten lines still fit one row beside the bin on a phone. */
+@media (max-width: 479.98px) { body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines .bullet { width: 26px; height: 26px; } }
 body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .remove { color: var(--ink-2); }
 
 /* A bike dock is a wall too: the count, a bicycle and one tile for each space. */
