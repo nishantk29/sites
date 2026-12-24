@@ -471,7 +471,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .dash>.pw-steps{background:var(--brand)}
 /* The start page: one full area of colour per part */
 .path{list-style:none;margin:0;padding:0;display:contents}
-.dash .part{display:grid;gap:var(--s5);background:var(--tint);color:var(--ink);padding:var(--s7) var(--margin);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);margin:0;position:relative}
+.dash .part{display:grid;gap:var(--s5);background:var(--tint);color:var(--ink);padding:var(--s7) var(--side);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);margin:0;position:relative}
 .part__q{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:700}
 .part img{display:block;width:100%;max-width:36rem;height:clamp(10rem,30vw,18rem);object-fit:contain;margin:0 auto}
 .part__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
@@ -487,7 +487,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 /* Keeping it on: the balance needle, and the order plants are called in */
 .bal{margin:0;display:grid;gap:var(--s3);justify-items:start}
 .bal[hidden]{display:none}
-.bal input{width:100%;max-width:30rem;height:52px;accent-color:var(--on-brand)}
+.bal input{margin:0;width:100%;max-width:30rem;height:52px;accent-color:var(--on-brand)}
 .bal svg{width:100%;max-width:26rem;fill:none;stroke-linecap:round}
 .bal__arc{stroke:var(--on-brand-2);stroke-width:8}
 .bal__ok{stroke:#9ce0c8;stroke-width:14}
