@@ -98,6 +98,18 @@ test('home is a search with sample titles, and nothing else', async ({ page }) =
   await expect(page.locator('footer')).not.toContainText('TMDB');
 });
 
+test('the cinema sign leads home, is hidden from screen readers, and the Fever Pitch surprise is said in words', async ({ page }) => {
+  await page.goto('/');
+  const sign = page.getByTestId('sign');
+  await expect(sign).toHaveAttribute('aria-hidden', 'true');
+  await expect(sign.locator('canvas, img')).toBeVisible();
+  const search = page.locator('.home input[type=search]');
+  await search.fill('Fever Pitch');
+  await expect(page.locator('.lede')).toContainText('Anfield, 26 May 1989');
+  await search.fill('Fever');
+  await expect(page.locator('.lede')).toContainText('Pick a show');
+});
+
 test('the TMDB notice and logo sit on the About page, not the footer', async ({ page }) => {
   await page.goto('/about');
   await expect(page.getByText('This product uses the TMDB API but is not endorsed or certified by TMDB.')).toHaveCount(1);
@@ -516,7 +528,7 @@ test.describe('look and layout', () => {
         poster: cs('.title-art .poster').boxShadow,
       };
     });
-    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '16px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
+    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '20px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
   });
 
   test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {

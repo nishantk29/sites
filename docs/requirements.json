@@ -1647,6 +1647,15 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-185",
+      "rule": "Reelmap leads with a cinema marquee whose letters name the service, the search or the country, and more services light more bulbs",
+      "source": "owner pick 2026-12-24",
+      "scope": "all",
+      "check": "sites/reelmap/test/letters.test.ts",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
