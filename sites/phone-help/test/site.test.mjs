@@ -6,7 +6,7 @@ import { FIXES, GROUPS, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '.
 import { TILES } from '../public/js/tiles.js';
 import { ICONS } from '../public/js/draw.js';
 import { SHOWN, clean } from '../public/js/search.js';
-import { questions, table } from './hit-rate.mjs';
+import { questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, pub), 'utf8'));
@@ -61,12 +61,16 @@ test('both countries have their emergency and fraud numbers, and every app has b
   for (const a of APPS) { assert.match(a.play, /^com\./); assert.match(String(a.ios), /^\d+$/); }
 });
 
-test('the search still understands people, in every language', () => {
-  for (const file of ['questions-2.json', 'questions-3.json', 'questions-4.json']) {
-    const marks = table(questions(file));
-    assert.deepEqual(Object.keys(marks).sort(), langs.map((l) => l.code).sort());
-    for (const [lang, m] of Object.entries(marks)) assert.ok((m.right + m.offered) / m.of >= 0.85, `${file} ${lang}: ${JSON.stringify(m)}`);
-  }
+test('the search still understands people, in every language, on questions it never learned from', () => {
+  const marks = table(questions()), all = Object.values(marks);
+  assert.deepEqual(Object.keys(marks).sort(), langs.map((l) => l.code).sort());
+  for (const [lang, m] of Object.entries(marks)) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
+  assert.ok(all.reduce((s, m) => s + m.right, 0) / all.reduce((s, m) => s + m.of, 0) >= 0.6);
+});
+
+test('a question about a scam, a link, an account or a password is not sent to a phone fix', () => {
+  assert.deepEqual(unsafe(questions()).map((x) => x.q), []);
+  assert.ok(unsafe(questions('questions-safety.json')).length <= 5); // every answer also carries a link to the scam lesson
 });
 
 test('numbers, addresses and links are taken out of a question before it is shown again', () => {

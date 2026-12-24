@@ -1,7 +1,7 @@
 // Finds the right help from everyday words, on the page itself: no server, nothing sent, nothing saved.
-// Each kind of problem has example phrasings in every language (data/phrases.json). A question is compared with all of
-// them by its words and by short runs of letters, so misspellings, mixed languages and Hindi, Malayalam, Gujarati or
-// Arabic typed in English letters still land close to an example.
+// A question is broken into words, short runs of letters and shared ideas, so misspellings, mixed languages and Hindi,
+// Malayalam, Gujarati or Arabic typed in English letters all leave familiar pieces. Each piece has learned how strongly it
+// points at each problem (data/search.json, made by search/train.mjs from thousands of example questions).
 
 export const SHOWN = ['ring', 'text', 'dark', 'frozen', 'battery', 'charge', 'storage', 'slow', 'wifi', 'data', 'hot', 'sleep', 'torch', 'ear', 'language', 'update', 'block', 'scam', 'link', 'details', 'password', 'lost', 'vpn', 'ai', 'talk', 'email'];
 
@@ -37,7 +37,7 @@ const conceptsIn = (w) => {
   return hit.length || w.length < 5 ? hit : CONCEPTS.filter((c) => c.starts.some((s) => s.length > 4 && near(w, s))).map((c) => c.name);
 };
 
-function features(text) {
+export function features(text) {
   const f = new Map();
   const add = (k, v) => f.set(k, (f.get(k) || 0) + v);
   const words = normalise(text).split(' ').filter(Boolean).map(roman);
@@ -54,50 +54,32 @@ function features(text) {
   });
   return f;
 }
-export const W = { idea: 7, pair: 5, not: 1, near: 0.4 };
+const W = { idea: 7, pair: 5, not: 1 };
 
-export function buildIndex(phrases) {
-  const docs = [];
-  for (const [intent, langs] of Object.entries(phrases)) for (const list of Object.values(langs)) for (const t of list) docs.push({ intent, f: features(t) });
-  const df = new Map();
-  for (const d of docs) for (const k of d.f.keys()) df.set(k, (df.get(k) || 0) + 1);
-  const idf = (k) => Math.log((docs.length + 1) / ((df.get(k) || 0) + 0.5));
-  // Inverted index, so a phone only touches the examples that share something with the question.
-  const post = new Map();
-  docs.forEach((d, i) => {
-    let len = 0;
-    for (const [k, v] of d.f) len += (v * idf(k)) ** 2;
-    len = Math.sqrt(len) || 1;
-    for (const [k, v] of d.f) { if (!post.has(k)) post.set(k, []); post.get(k).push([i, (v * idf(k)) / len]); }
-  });
-  // The average example of each problem, so many weak likenesses count as well as one strong one.
-  const names = Object.keys(phrases);
-  const mean = new Map();
-  const size = Object.fromEntries(names.map((n) => [n, 0]));
-  docs.forEach((d) => { size[d.intent] += 1; });
-  for (const [k, list] of post) { const m = {}; for (const [i, w] of list) { const n = docs[i].intent; m[n] = (m[n] || 0) + w / size[n]; } mean.set(k, m); }
-  const norm = Object.fromEntries(names.map((n) => [n, 0]));
-  for (const m of mean.values()) for (const n in m) norm[n] += m[n] ** 2;
-  for (const n of names) norm[n] = Math.sqrt(norm[n]) || 1;
-  return { intents: docs.map((d) => d.intent), post, idf, names, mean, norm };
+// data/search.json: the problems, and for each piece its rarity and the problems it points at, as "piece\trarity\tproblem weight …".
+export function loadIndex({ names, pieces }) {
+  const map = new Map();
+  for (const line of pieces.split('\n')) {
+    const [piece, rarity, list] = line.split('\t');
+    const n = list ? list.split(' ').map(Number) : [];
+    map.set(piece, [rarity / 10, n]);
+  }
+  return { names, map };
 }
 
-// Every intent with a score from 0 to 1, best first.
-export function rank(index, text) {
-  const q = features(text);
+// Every problem with how likely it is, from 0 to 1, best first. Empty when nothing in the question is familiar.
+export function rank({ names, map }, text) {
+  const sum = new Array(names.length).fill(0);
   let len = 0;
-  for (const [k, v] of q) len += (v * index.idf(k)) ** 2;
-  len = Math.sqrt(len) || 1;
-  const sim = new Float32Array(index.intents.length);
-  for (const [k, v] of q) for (const [i, w] of index.post.get(k) || []) sim[i] += ((v * index.idf(k)) / len) * w;
-  const avg = Object.fromEntries(index.names.map((n) => [n, 0]));
-  for (const [k, v] of q) { const m = index.mean.get(k); if (m) for (const n in m) avg[n] += ((v * index.idf(k)) / len) * (m[n] / index.norm[n]); }
-  const by = Object.fromEntries(index.names.map((n) => [n, []]));
-  sim.forEach((s, i) => by[index.intents[i]].push(s));
-  return Object.entries(by).map(([intent, list]) => {
-    const [a = 0, b = 0, c = 0, d = 0] = list.sort((x, y) => y - x);
-    return { intent, score: W.near * (0.55 * a + 0.2 * b + 0.15 * c + 0.1 * d) + (1 - W.near) * avg[intent] };
-  }).sort((x, y) => y.score - x.score);
+  for (const [k, v] of features(text)) {
+    const [rarity, list] = map.get(k) || [];
+    if (!rarity) continue;
+    len += (v * rarity) ** 2;
+    for (let i = 0; i < list.length; i += 2) sum[list[i]] += v * rarity * list[i + 1];
+  }
+  if (!len) return [];
+  const e = sum.map((x) => Math.exp(x / Math.sqrt(len))), all = e.reduce((x, y) => x + y);
+  return names.map((intent, i) => ({ intent, score: e[i] / all })).sort((x, y) => y.score - x.score);
 }
 
 // Someone who needs an ambulance or the police sees the number first. Two signs are needed (a person and an injury, or two
@@ -111,32 +93,36 @@ export function urgent(text) {
   return ideas.has('person') && (ideas.has('help') || GOES.test(t)) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
 }
 
-// What the page should do: { kind: 'one', intent } | { kind: 'ask', intents } | { kind: 'none' } | { kind: 'danger' }
-export function decide(index, text, { sure = 1.2, floor = 0.05 } = {}) {
-  const r = rank(index, text);
-  const [a, b] = r;
-  if (urgent(text)) return { kind: 'danger', ranked: r };
-  if (!a || a.score < floor) return { kind: 'none', ranked: r };
-  if (a.intent === 'danger') return a.score > 0.45 && !/phone|mobile|cp\b|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text)) ? { kind: 'danger', ranked: r } : decideRest(r.filter((x) => x.intent !== 'danger'), sure, floor);
-  return decideRest(r, sure, floor);
+// Money or an account may be at stake. When a question might be about one of these, it is always among the choices.
+export const RISKY = ['scam', 'link', 'details', 'password'];
+// The learned scores can miss a new trick, so the words themselves are read too: talk of cheating, police or a prize, a link,
+// something private, or someone asking for a code, a card or money.
+function risky(text) {
+  const has = new Set(normalise(text).split(' ').map(roman).flatMap(conceptsIn));
+  return ['cheat', 'link', 'secret'].some((x) => has.has(x)) || (has.has('ask') && !has.has('wifi') && ['bank', 'card', 'code'].some((x) => has.has(x)));
 }
+// Pairs that people ask about in the same words: Wi-Fi or mobile data, an AI app or talking to one.
 const TWINS = { wifi: 'data', data: 'wifi', ai: 'talk', talk: 'ai' };
-function decideRest(r, sure, floor) {
-  const [a, b] = r;
-  if (a.score < floor) return { kind: 'none', ranked: r };
-  const shown = r.filter((x) => SHOWN.includes(x.intent) && x.score >= floor);
-  // Someone may be losing money right now: with a link, a card or a password, a likely scam is always offered as well.
-  const risk = ['link', 'details', 'password'].includes(a.intent) && r.find((x) => x.intent === 'scam');
-  if (risk && risk.score >= floor && risk.score >= 0.4 * a.score) return { kind: 'ask', intents: [a.intent, 'scam'], ranked: r };
-  // Two pairs that people ask about in the same words: Wi-Fi or mobile data, an AI app or talking to one.
-  const twin = r.find((x) => x.intent === TWINS[a.intent]);
-  if (twin && twin.score >= 0.4 * a.score) return { kind: 'ask', intents: [a.intent, twin.intent], ranked: r };
-  // A weak best guess has to be further ahead than a strong one before it is shown alone.
-  if (SHOWN.includes(a.intent) && a.score >= (a.score < 0.45 ? 1.75 : sure) * b.score) return { kind: 'one', intent: a.intent, ranked: r };
-  // Close call: offer the likely pictures when any of them is near the top, else say plainly that we have none.
-  const near = shown.filter((x) => x.score * (SHOWN.includes(a.intent) ? 2 : 1.8) >= a.score).slice(0, 3);
-  if (near.length) return { kind: 'ask', intents: near.map((x) => x.intent), ranked: r };
-  return { kind: 'none', ranked: r };
+export const LIMITS = { sure: 0.65, offer: 0.05, risk: 0.03, twin: 0.03 };
+
+// What the page should do: { kind: 'one', intent } | { kind: 'ask', intents } | { kind: 'none' } | { kind: 'danger' }
+export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = rank(index, text)) {
+  if (urgent(text)) return { kind: 'danger', ranked: r };
+  const out = (kind, more) => ({ kind, ranked: r, ...more });
+  if (!r.length) return out('none');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  r = r.filter((x) => x.intent !== 'danger');
+  const [a] = r, shown = r.filter((x) => SHOWN.includes(x.intent)), at = (id) => r.find((x) => x.intent === id);
+  // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
+  const unsure = a.score < 0.5;
+  const danger = shown.filter((x) => RISKY.includes(x.intent)).filter((x, i) => x.score >= risk || (i === 0 && (unsure || risky(text))));
+  if (!SHOWN.includes(a.intent) && a.score >= sure && !danger.length) return out('none');
+  const picks = shown.filter((x) => x.score >= offer).slice(0, 3).map((x) => x.intent);
+  if (a.score >= sure && !(TWINS[a.intent] && at(TWINS[a.intent]).score >= twin)) picks.length = 1;
+  // With a link, a card or a password someone may be losing money right now, so a likely scam is offered as well.
+  for (const x of danger.slice(0, 2)) if (!picks.includes(x.intent)) { if (picks.length > 2) picks.pop(); picks.push(x.intent); }
+  if (!picks.length) return out('none');
+  return picks.length === 1 && picks[0] === a.intent && a.score >= sure ? out('one', { intent: picks[0] }) : out('ask', { intents: picks });
 }
 
 // Before a question is shown for copying (or, one day, counted), take out anything that could be a code, a card, a phone

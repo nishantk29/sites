@@ -2,7 +2,7 @@ import { FIXES, GROUPS, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '.
 import { play, scene } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { TILES, tile } from './tiles.js';
-import { buildIndex, decide, setConcepts, clean, normalise } from './search.js';
+import { loadIndex, decide, setConcepts, clean, normalise, RISKY } from './search.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -74,7 +74,7 @@ function drawArt(box) {
   frameArt(box, svg, -26);
 }
 const pic = (id) => `<a class="pic" href="#${id}" style="--c:${LOOK[id].color};--k:${LOOK[id].ink};--s:${LOOK[id].shade}"><span class="name">${esc(t(`${id}.name`))}</span><span class="art" data-art="${id}"></span></a>`;
-const wall = (ids, few) => `<div class="wall${few ? ' few' : ''}">${ids.map(pic).join('')}</div>`;
+const wall = (ids, few) => `<div class="wall${few ? ' few' : ''}${few && ids.length > 1 ? ' pick' : ''}">${ids.map(pic).join('')}</div>`;
 const walls = () => Object.entries(GROUPS).map(([g, ids]) => `<section id="${g}" class="set"><h2 class="wrap" tabindex="-1">${esc(t(`group.${g}`))}</h2>${wall(ids)}</section>`).join('');
 // Pictures are drawn as they come near the screen: twenty-seven at once would hold up an old phone.
 const nearby = 'IntersectionObserver' in window ? new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) { nearby.unobserve(e.target); drawArt(e.target); } }), { rootMargin: '400px' }) : null;
@@ -110,7 +110,7 @@ function home() {
   });
   loadSearch();
 }
-let loading; const loadSearch = () => (loading ||= Promise.all([json('data/phrases.json'), json('data/concepts.json')]).then(([p, c]) => { setConcepts(c); index = buildIndex(p); }));
+let loading; const loadSearch = () => (loading ||= Promise.all([json('data/search.json'), json('data/concepts.json')]).then(([p, c]) => { setConcepts(c); index = loadIndex(p); }));
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
 async function answer(text, final) {
   const box = document.getElementById('found'); if (!box) return;
@@ -121,7 +121,7 @@ async function answer(text, final) {
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`; paint(); } return; }
   const ids = r.kind === 'one' ? [r.intent] : r.intents;
-  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask">${esc(t('search.none'))}</a></p>`;
+  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask">${esc(t('search.none'))}</a></p>${ids.some((i) => RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
   paint();
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
 }

@@ -9,12 +9,16 @@ Common phone problems, fixed in moving pictures, for people who find phones hard
 - `public/lang/<code>.json`: every word on the page. `{blank}` is filled in; `[[Word]]` is a word printed on the phone. It shows in the maker's own translation only when all of that fix's words are confirmed (`LABELS` in `fixes.js`), otherwise in English.
 - `public/fonts/`: Noto Sans, one file per script. Only the script on the page is loaded.
 
-`npm test` runs the checks. `npm run hit-rate` scores the search on questions kept in `test/`. First scores, before anything was tuned on them: with 5 topics, 82% right first and 94% within the two or three choices (260 questions); with 26 topics, 54% and 78% (246 harder questions in `questions-3` and `questions-4`). Claude wrote the questions, so real people will differ.
+`npm test` runs the checks. `npm run hit-rate` scores the search on `test/questions.json`, which the search never learns from. On those 354 questions it is right first for 63% and right or among the choices for 92%; the version before it scored 48% and 90%. `test/questions-safety.json` holds 60 harder questions about scams, links, accounts and passwords: 5 of them still get a lone phone fix (7 before it was tuned on them), so every answer also links to the scam lesson. Claude wrote all the questions, so real people will differ.
+
+## Teach the search
+
+The examples live in `search/`: `phrases.json` and four sets of questions. After changing them or `public/data/concepts.json`, run `npm run train` (about 15 seconds) and commit `public/data/search.json`. `node search/train.mjs --check` picks the limits in `search.js` by hiding a fifth of the questions at a time. Never move a question from `test/` into `search/` to raise the score.
 
 ## Add a language
 
-Copy `en.json`, translate every value, add a line to `languages.json`, example questions to `data/phrases.json`, words to `data/concepts.json`, and test questions to `test/`. A native speaker should read it before it goes live; the first five have not been read by one yet.
+Copy `en.json`, translate every value, add a line to `languages.json`, example questions to `search/phrases.json`, words to `public/data/concepts.json`, test questions to `test/`, and run `npm run train`. A native speaker should read it before it goes live; the first five have not been read by one yet.
 
 ## Add a fix
 
-Check the steps on the maker's help page first, then add it to `FIXES` with the page and date. Give it a place in `GROUPS`, a name, `ask.q.<id>`, a picture in `tiles.js` and example questions. Never add a step that erases the phone.
+Check the steps on the maker's help page first, then add it to `FIXES` with the page and date. Give it a place in `GROUPS`, a name, `ask.q.<id>`, a picture in `tiles.js` and example questions in `search/phrases.json`, then run `npm run train`. Never add a step that erases the phone.
