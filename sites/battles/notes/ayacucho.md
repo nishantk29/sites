@@ -8,7 +8,7 @@ history, `huamanga.js` the carved-stone renderer, `main.js` the camera shots), `
 How the art works: the field is one height function drawn as a carved block of Huamanga stone on a wooden board. Its own
 WebGL2 renderer has a shadow map, wrap lighting for the stone, gold place names from a 2D canvas in the headline face,
 figure meshes built from turned and cut forms and drawn many at a time, one cloth flag per battalion and soft smoke puffs.
-A fallen figure tips over and loses its paint. The light is a lamp from the north-west, not the real sun, so the
+A fallen figure tips over and loses its paint (see the movement pass at the end for how figures now move). The light is a lamp from the north-west, not the real sun, so the
 mountain's face is lit. Coat colours (blue and red) are for telling the sides apart; the page says so.
 
 Ideas not done: a second light scheme for the stage in light mode, a still picture for the home page, sound.
@@ -46,3 +46,41 @@ Ideas not done: a second light scheme for the stage in light mode, a still pictu
 ## Art pass, 2026-12-22 (second)
 
 Asked for more depth of colour next to the other nine battles. The ground now carries full painted washes (set per corner in `layGround`, worn unevenly in the ground shader), a carmine and gold border in the shader, less room light and a stronger lamp, and a `night` uniform that gives the dark theme lamplight. The opening shot is closer and figures are a fifth larger.
+
+## Movement and art pass, 2026-12-24 (asked as "animation improvements", then "still looks very crude")
+
+Files: `public/js/ayacucho/figures.js` (every carved mesh; each corner carries a limb code and the point it swings about),
+`drill.js` (how figures move, as plain functions of time, tested in `test/ayacucho-motion.test.mjs`), `huamanga.js` (the
+renderer: the figure vertex shader moves the limbs, so a soldier is still one mesh drawn many times at once).
+
+- Feet follow the ground: a figure's stride is the distance its unit's middle has travelled (`pathTable`) divided by one
+  stride (`CYCLE`), so a column that moves walks and a column that stands does not. Legs have a thigh and a shin
+  (the knee flexes as the leg swings); arms swing; the musket and the flash of a shot are their own limbs.
+- What a unit is doing comes from its pose: marching in order (musket on the shoulder), charging (over 1.1 field units a
+  second: bayonets forward, leaning in), running away (disorder 0.5 or more while moving: musket trailing, arms pumping),
+  firing (inside a `VOLLEYS` window and region: raise, hold, fire with a flash and recoil, lower, reload, each man on his
+  own offset so the fire ripples), serving a gun (recoil and flash). A man who is hit is thrown, his knees go and he falls
+  forwards or backwards (a horse rolls on its side), and he loses his paint as before.
+- Ragged lines: each man sets off and stops up to a third of a second after his neighbour, stands a little out of true,
+  and is a few per cent taller or shorter, in a slightly different shade of coat.
+- Officers (bicorne, sabre), drummers and standard-bearers walk with each battalion. They are carvings for the eye and
+  are not counted: `UNITS` and the history are unchanged, and a test checks the armies against the sources.
+- The camp and the village (mules with packs, muleteers, llamas, camp women, neighbours watching from Quinua, tents with
+  cook fires) are scenery on the real clock, outside the armies. Grass, maguey and stones are carved props, kept off the
+  lettering, the ravines and the gully, and out of the shadow pass.
+- Dust rises behind marching and galloping men (the smoke program with a tan tint).
+- Cameras are closer (66 to 74 units in the chapter shots, down from about 90), so the figures read on a phone.
+
+Ideas not done: knees that kneel for a brace, a melee pose where the lines meet, a lower-detail mesh for far figures.
+
+### Draw cost (same day, after the first recording)
+Counted in vertices drawn a frame (software GL time is no guide: the ground and the 2048 shadow map dominate it there).
+Today's live version draws about 1.3 million (half in the shadow pass). The new figures drew about 2.4 million before this
+pass and now draw 0.56 to 0.84 million, depending on the camera.
+- Every soldier and horse has a second, cheap mesh (`lowSoldier`, `lowMount`: about a quarter and two fifths of the corners,
+  same limbs). It is used for the sun's view of every figure, and for the camera's view of any figure under 34 canvas pixels
+  tall (`LOW_PX`), so it takes over as the camera pulls back and on small screens. `near()` in `huamanga.js` pairs the two.
+- Figures that cannot reach the picture (nor throw a shadow into it) are not sent at all (`looking`, `REACH`).
+- The shadow map is 1024 square when the short side of the window is under 600 px, else 2048.
+- Grass thins from full at 70 units away to 35 per cent at 120 and beyond, a few tufts at a time.
+Not measured: real phone frame time.

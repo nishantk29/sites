@@ -220,6 +220,8 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [three.js (draws the pieces on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/js/night.js`, `public/js/night-licences.txt`
+- [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/night.js`, `public/js/night-licences.txt`
 
 The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Geist ships. The README needs fixing. The hub's game marks are original SVG.
 
@@ -543,7 +545,8 @@ Reused code, fonts and data:
 - [OpenFreeMap (map style, tiles, fonts and sprites for the network map; free, no key)](https://openfreemap.org), Free service; attribution required (see the OpenFreeMap terms). Files: `public/map-view.js`, `public/mapgeo.js`
 - [OpenMapTiles (vector tile schema and the Positron and Dark styles)](https://openmaptiles.org), CC BY 4.0; attribution required. Files: `public/mapgeo.js`
 - [OpenStreetMap (map data behind the tiles)](https://www.openstreetmap.org/copyright), Open Database License (ODbL) 1.0; attribution required: © OpenStreetMap contributors. Files: `public/map-view.js`
-- [Barlow and Barlow Semi Condensed (typefaces for the text and the headings)](https://github.com/jpt/barlow), SIL Open Font License 1.1. Files: `public/fonts/barlow-400.woff2`, `public/fonts/barlow-700.woff2`, `public/fonts/barlow-semi-condensed-700.woff2`, `public/fonts/barlow-OFL.txt`
+- [Barlow (typeface for the text)](https://github.com/jpt/barlow), SIL Open Font License 1.1. Files: `public/fonts/barlow-400.woff2`, `public/fonts/barlow-700.woff2`, `public/fonts/barlow-OFL.txt`
+- [Chau Philomene One (typeface for the headings and the tiled wall)](https://fonts.google.com/specimen/Chau+Philomene+One), SIL Open Font License 1.1. Files: `public/fonts/chau-philomene-one-400.woff2`, `public/fonts/chau-philomene-one-OFL.txt`
 - [Geist (typeface bundled with the nk design system; the site's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
