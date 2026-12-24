@@ -1,0 +1,114 @@
+{
+ "id": "council",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Fifty-one members write city law and pass the budget.",
+  "s": [
+   "manual",
+   "green"
+  ]
+ },
+ "sections": [
+  {
+   "h": "What it does",
+   "items": [
+    {
+     "text": "Passes local laws, which change the City Charter or the Administrative Code.",
+     "s": [
+      "leg"
+     ]
+    },
+    {
+     "text": "Approves the budget and sets the property tax rate.",
+     "s": [
+      "ibo"
+     ]
+    },
+    {
+     "text": "Holds oversight hearings and has powers over land use.",
+     "s": [
+      "manual"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Who sits in it",
+   "items": [
+    {
+     "text": "Members serve four-year terms. Once every 20 years there is a two-year term so districts can be redrawn. A district has about 160,000 people.",
+     "s": [
+      "green"
+     ]
+    },
+    {
+     "text": "The public advocate is also part of the Council.",
+     "s": [
+      "c22"
+     ]
+    },
+    {
+     "text": "No one may serve more than two full terms in a row.",
+     "s": [
+      "c1138"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "How to reach it",
+   "items": [
+    {
+     "text": "Committees of at least five members study bills and hold public hearings.",
+     "s": [
+      "leg"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "manual": {
+   "title": "Bill drafting manual",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation/wp-content/uploads/sites/55/2023/03/NYC-Bill-Drafting-Manual-2022-FINAL.pdf",
+   "date": "2022-11-16"
+  },
+  "green": {
+   "title": "Green Book 2025",
+   "publisher": "NYC Department of Citywide Administrative Services",
+   "url": "https://www.nyc.gov/assets/dcas/downloads/pdf/greenbook/green-book-complete-all-sections-2025.pdf"
+  },
+  "leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  },
+  "ibo": {
+   "title": "Understanding New York City’s budget",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/budget-guides/understandingthebudget.pdf",
+   "date": "2021-06-29"
+  },
+  "c22": {
+   "title": "City Charter, section 22: who makes up the Council",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-296"
+  },
+  "c1138": {
+   "title": "City Charter, section 1138: term limits",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-6550"
+  }
+ },
+ "policies": [
+  "tax-liens",
+  "libraries",
+  "community-safety",
+  "jails",
+  "minimum-wage",
+  "worker-protections",
+  "fees-and-unfair-practices",
+  "small-business"
+ ]
+}

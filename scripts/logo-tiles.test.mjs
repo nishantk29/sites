@@ -5,12 +5,16 @@
 //  - the tile stands off the dark page ground (1.25:1 or more; the kits' 2px ring in the page ink does the rest);
 //  - both kits carry the one tile rule: 7px corners and a 2px ring in the page ink.
 // scripts/logo-known.json lists apps not migrated yet; the list only shrinks.
+// scripts/logo-illustrated.json lists the few full-colour illustrated logos (each owner-approved, with its reason) that skip the
+// 3:1 glyph check. They still need a first-shape tile and the dark-ground check. Adding one needs the owner's approval.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { contrast } from '../packages/nk-design-system/scripts/palettes.mjs';
 import { ROOT, DARK_GROUND, hex, resolve, apps, plan, known } from './logos.mjs';
+
+const illustrated = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/logo-illustrated.json'), 'utf8'));
 
 for (const app of apps()) {
   if (known.includes(app.name)) continue;
@@ -20,7 +24,7 @@ for (const app of apps()) {
       const tile = hex(shapes[0].fill);
       assert.ok(tile, `${app.name}: the first shape is the tile and needs a hex fill`);
       for (const s of shapes.slice(1)) {
-        if (s.x) continue;
+        if (s.x || illustrated[app.name]) continue;
         for (const c of [hex(s.fill), hex(s.stroke)].filter((c) => c && c !== tile)) {
           assert.ok(contrast(c, tile) >= 3, `${app.name} (${mode}): ${c} on the tile ${tile} is ${contrast(c, tile).toFixed(2)}:1, under 3:1`);
         }

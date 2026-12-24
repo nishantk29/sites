@@ -1,4 +1,4 @@
-/* Reelmap's own look: full areas of colour with a picture leading (the globe wrapped in film), no boxes, rules or
+/* Reelmap's own look: full areas of colour with a picture leading (a cinema sign), no boxes, rules or
    paper. Teal is Reelmap's colour, the same as on the sites front page. Instrument Sans for text, Big Shoulders (a tall
    marquee face) for page headings and poster titles. It loads after the shared design system (/ds) and re-values its
    tokens. Spacing and type sizes stay on the shared scale. */
@@ -440,19 +440,8 @@ a {
 .hero {
   display: grid;
   gap: var(--s5);
-  justify-items: center;
+  justify-items: start;
   padding-top: var(--s6);
-}
-.hero-art {
-  display: block;
-  width: min(100%, 20rem);
-  height: auto;
-}
-/* On a phone the picture stays small, so the first screen leaves room for the questions under it. */
-@media (max-width: 55.99rem) {
-  .hero-art {
-    width: min(60%, 8.5rem);
-  }
 }
 .hero-words {
   display: grid;
@@ -465,23 +454,80 @@ a {
   font-size: var(--nk-fs-display);
   line-height: var(--nk-lh-display);
 }
+@media (min-width: 48rem) {
+  .hero-words {
+    max-width: 40rem;
+  }
+}
 @media (min-width: 56rem) {
   .hero {
-    justify-items: start;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--s7);
     padding-block: var(--s6);
   }
-  .hero-art {
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-    max-width: 34rem;
-  }
   .hero-words {
-    grid-column: 1;
-    grid-row: 1;
+    max-width: 48rem;
+  }
+  /* On a laptop the search stands beside the words, so the sign, the words and the search share one screen. */
+  .home:not(.home-results) .sign + .hero .hero-words {
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: var(--s7);
+    max-width: none;
+  }
+}
+/* ---------- the cinema sign ---------- */
+.sign {
+  /* Never so tall that the search leaves the first screen, down to a small phone or a phone on its side. */
+  height: clamp(7.5rem, min(max(27vw, 11.5rem), 42svh), 23.5rem);
+  overflow: hidden;
+  background: #0b2b2e;
+}
+.sign-small {
+  height: clamp(7.5rem, min(max(17vw, 9rem), 30svh), 15rem);
+}
+.sign > *,
+.sign img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Both lines of the sign stay in the picture when the strip is shallow. */
+  object-position: 50% 0;
+}
+.sign > * {
+  opacity: 0;
+}
+.sign.is-lit > * {
+  opacity: 1;
+  transition: opacity 0.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign.is-lit > * {
+    transition: none;
+  }
+}
+
+/* A phone on its side: a shallow sign, and the words beside the search. */
+@media (min-width: 40rem) and (max-height: 30rem) {
+  .sign,
+  .setup .sign {
+    height: 7.5rem;
+  }
+  .hero {
+    padding-block: var(--s4);
+  }
+  .hero .page-h {
+    font-size: var(--nk-fs-h1);
+  }
+  .setup .hero-words {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s6);
+    max-width: none;
+  }
+  .home:not(.home-results) .sign + .hero .hero-words {
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: var(--s6);
+    max-width: none;
   }
 }
 
@@ -741,7 +787,7 @@ kbd {
 }
 /* Results settle: each poster fades up 8px, 30ms after the one before, done inside 300ms. */
 .cards:not([aria-hidden]) > li {
-  animation: settle 240ms var(--ease-out) both;
+  animation: settle 240ms var(--ease-out) backwards;
 }
 .cards > li:nth-child(2) { animation-delay: 30ms; }
 .cards > li:nth-child(3) { animation-delay: 60ms; }
@@ -918,6 +964,10 @@ kbd {
   }
   .setup .hero {
     gap: var(--s3);
+    padding-top: var(--s4);
+  }
+  .setup .sign {
+    height: clamp(7.5rem, min(23svh, max(27vw, 11.5rem)), 15rem);
   }
   .setup .band {
     padding-bottom: var(--s4);
@@ -925,38 +975,52 @@ kbd {
 }
 /* A small phone with the browser's bars showing: two rows of services stand clear of the buttons at the foot. */
 @media (max-width: 39.99rem) and (max-height: 42rem) {
-  .setup .hero {
-    gap: var(--s2);
-    padding-top: var(--s3);
+  .setup .sign {
+    height: 5.75rem;
   }
-  .setup .hero-art {
-    width: 4.5rem;
+  .setup .band {
+    gap: var(--s2);
+  }
+  /* The tick shares its column with the padding, so a long name takes two lines and not three. */
+  .setup-services-q .tile {
+    padding-right: var(--s2);
+  }
+  .setup-services-q .tile-check {
+    align-self: end;
+    margin-left: calc(-1 * var(--s5));
+  }
+  .setup .hero {
+    padding-top: var(--s3);
   }
   .setup .hero-words {
     gap: var(--s2);
   }
+  .setup-services-q {
+    padding-top: var(--s2);
+  }
   .setup .hero .page-h {
     font-size: var(--nk-fs-h1);
-    line-height: 1.1;
   }
   .setup-intro {
     font-size: var(--nk-fs-body);
   }
-  .setup .setup-services-q {
-    padding-top: var(--s2);
-  }
 }
-/* A short laptop: a smaller picture, so both rows of services stand above the buttons. */
-@media (min-width: 56rem) and (max-height: 47rem) {
+/* On a laptop the sign is a little shorter and the words stand side by side, so the first services show without scrolling. */
+@media (min-width: 56rem) {
+  .setup .sign {
+    height: clamp(7.5rem, min(20vw, 28svh), 19rem);
+  }
   .setup .hero {
-    padding-block: var(--s4);
+    padding-block: var(--s5) 0;
   }
-  .setup .hero-art {
-    max-width: 24rem;
-    justify-self: center;
+  .setup .hero-words {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s7);
+    max-width: none;
   }
-  .setup .setup-services-q {
-    padding-top: var(--s3);
+  .setup-services-q {
+    padding-top: var(--s4);
   }
 }
 /* The way on stays at the foot of the screen, so "Start searching" is on the first screen however long the lists are. */
@@ -1128,7 +1192,7 @@ kbd {
 .watch-card {
   display: grid;
   gap: var(--s4);
-  animation: settle 240ms var(--ease-out) both;
+  animation: settle 240ms var(--ease-out) backwards;
 }
 .watch-where {
   display: flex;
@@ -1620,16 +1684,6 @@ dialog.sheet::backdrop {
 }
 .page-band .hero {
   padding-block: var(--s3) 0;
-}
-.page-band .hero-art {
-  width: min(70%, 14rem);
-}
-@media (min-width: 56rem) {
-  .page-band .hero-art {
-    max-width: 22rem;
-    justify-self: center;
-    width: 100%;
-  }
 }
 .nk-textpage,
 .nk-textpage .nk-textpage__section {

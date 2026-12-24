@@ -15,23 +15,19 @@ test('only the family looks are used: every .f-btn-- variant named in the hub CS
   assert.deepEqual([...names].filter((n) => !['primary', 'secondary', 'danger'].includes(n)), []);
   assert.doesNotMatch(css, /--goBg|--goInk/);
 });
-test('the accent fills only the primary-looking controls: the install banner primary and a pressed filter button', () => {
+test('the accent fills only the primary-looking control: a pressed filter button', () => {
   // accent is the ink colour here, so a filled accent is the one heavy shape on the page; no card, footer or rail fills with it
   const fills = [...css.matchAll(/([^{}]+)\{([^{}]*background:var\(--f-accent\)[^{}]*)\}/g)].map((m) => m[1].trim()).sort();
-  assert.deepEqual(fills, ['.f-btn[aria-pressed="true"]', '.pwa-bar button.pwa-go']);
+  assert.deepEqual(fills, ['.f-btn[aria-pressed="true"]']);
 });
 test('pressed players chips show the primary look and unpressed ones the secondary look (aria-pressed, not a new style)', () => {
   assert.equal((idx.match(/aria-pressed="(true|false)" data-players=/g) || []).length, 5);
   assert.match(rulesFor(css, /^\.f-btn\[aria-pressed="true"\]$/)[0].body, /background:var\(--f-accent\)/);
   assert.match(rd('public/index.html'), /<button class="f-btn f-btn--secondary" type="button" aria-pressed="false" data-players="3-4">3-4<\/button>/);
 });
-test('install banner buttons map to the family looks: ink primary + outlined secondary, Geist, never wrapping', () => {
-  const go = rulesFor(css, /^\.pwa-bar button\.pwa-go$/)[0].body, x = rulesFor(css, /^\.pwa-bar button\.pwa-x$/)[0].body;
-  assert.match(go, /background:var\(--f-accent\)/);
-  assert.match(x, /background:transparent/);
-  assert.match(x, /border:0;text-decoration:underline/);
-  assert.match(rulesFor(css, /^\.pwa-bar button$/)[0].body, /white-space:nowrap/);
-  assert.match(rulesFor(css, /^\.pwa-bar button$/)[0].body, /font-family:var\(--f-ui-font\)/);
+test('no install pop-up: the page never offers its own banner over the games (removed 2026-12-24, it could not be closed for good)', () => {
+  assert.doesNotMatch(idx, /pwa-install/);
+  assert.doesNotMatch(css, /pwa-bar/);
 });
 test('one filled button and the rest plain words (redesign, owner 2026-12-22: no boxes), 4px corner, never a pill', () => {
   assert.match(rulesFor(css, /^\.f-btn$/)[0].body, /border:0/);

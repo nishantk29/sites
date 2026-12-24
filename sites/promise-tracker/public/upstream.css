@@ -1,0 +1,109 @@
+/* Upstream: the guide's palette and type, laid over /tokens.css by name so the shared top bar, footer and controls pick
+   them up. The land is coloured by how far upstream a place is, from Washington down to your street; river.js reads the
+   same --land-* values, so the drawing and the page never disagree. Source Serif 4 Italic for headings, Schibsted Grotesk
+   for text (both SIL OFL 1.1, licences in /fonts/). */
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("/fonts/source-serif-4-italic-var.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/schibsted-grotesk-var.woff2") format("woff2"); }
+:root {
+  --bar-h: 56px; /* this site's bar has no rule under it */
+  --font: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --w-serif: 600;
+  --w-label: 600;
+  --land-washington: #cfdcff;
+  --land-albany: #7fd6a0;
+  --land-authority: #cfe05a;
+  --land-city: #ffc933;
+  --land-neighborhood: #ffb0ca;
+  --land-voters: #ffb0ca;
+  --water: #1f45d8;
+  --water-deep: #1f45d8;
+  --water-ink: #ffffff;
+  --gate: #d92d24;
+  --deep: #0b1a52;
+  --deep-ink: #ffe08a;
+  --nk-ground: #ffc933;
+  --nk-ground-ink: #0b1a52;
+  --bg: #ffc933;
+  --bg-alt: #ffd45c;
+  --surface: #ffc933;
+  --ink: #0b1a52;
+  --ink-2: #15245c;
+  --ink-3: #26346b;
+  --hairline: #0b1a52;
+  --rule: #d9a100;
+  --fill: #ffd968;
+  --accent: #0b1a52;
+  --accent-ink: #ffffff;
+  --accent-tint: #ffe08a;
+  --link: #0b1a52;
+  --glass: #ffc933;
+  --glass-line: #0b1a52;
+  --tint: #ffc933;
+  --band: #0b1a52;
+  --band-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --land-washington: #1c2440;
+    --land-albany: #07332c;
+    --land-authority: #28330d;
+    --land-city: #0a1238;
+    --land-neighborhood: #3a1033;
+    --land-voters: #3a1033;
+    --water: #3f6bff; --water-deep: #2448c8;
+    --gate: #ff5a4c;
+    --deep: #060b26;
+    --nk-ground: #0a1238;
+    --nk-ground-ink: #ffe08a;
+    --bg: #0a1238;
+    --bg-alt: #121c4e;
+    --surface: #0a1238;
+    --ink: #ffe08a;
+    --ink-2: #f3d78e;
+    --ink-3: #e0c98f;
+    --hairline: #ffe08a;
+    --rule: #35417a;
+    --fill: #1a2560;
+    --accent: #ffe08a;
+    --accent-ink: #0a1238;
+    --accent-tint: #26337a;
+    --link: #ffe08a;
+    --glass: #0a1238;
+    --glass-line: #ffe08a;
+    --tint: #0a1238;
+    --band: #060b26;
+    --band-ink: #ffe08a;
+  }
+}
+:root[data-theme="dark"] {
+  --land-washington: #1c2440;
+  --land-albany: #07332c;
+  --land-authority: #28330d;
+  --land-city: #0a1238;
+  --land-neighborhood: #3a1033;
+  --land-voters: #3a1033;
+  --water: #3f6bff; --water-deep: #2448c8;
+  --gate: #ff5a4c;
+  --deep: #060b26;
+  --nk-ground: #0a1238;
+  --nk-ground-ink: #ffe08a;
+  --bg: #0a1238;
+  --bg-alt: #121c4e;
+  --surface: #0a1238;
+  --ink: #ffe08a;
+  --ink-2: #f3d78e;
+  --ink-3: #e0c98f;
+  --hairline: #ffe08a;
+  --rule: #35417a;
+  --fill: #1a2560;
+  --accent: #ffe08a;
+  --accent-ink: #0a1238;
+  --accent-tint: #26337a;
+  --link: #ffe08a;
+  --glass: #0a1238;
+  --glass-line: #ffe08a;
+  --tint: #0a1238;
+  --band: #060b26;
+  --band-ink: #ffe08a;
+}

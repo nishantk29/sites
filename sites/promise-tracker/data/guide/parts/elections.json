@@ -1,0 +1,101 @@
+{
+ "id": "elections",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "The city chooses its mayor, comptroller, public advocate, borough presidents and Council. The mayor was last elected in November 2025, for four years.",
+  "s": [
+   "rcv",
+   "c4"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Ranked choice voting",
+   "items": [
+    {
+     "text": "In primaries and special elections for those offices you can rank up to five candidates. If no one has more than half, the last is dropped and those votes move to the next choice, until someone wins.",
+     "s": [
+      "rcv",
+      "rights"
+     ]
+    },
+    {
+     "text": "It does not apply to the November general election.",
+     "s": [
+      "rcv"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Voting",
+   "items": [
+    {
+     "text": "Early voting runs for nine days before every election day.",
+     "s": [
+      "rights"
+     ]
+    },
+    {
+     "text": "The city Board of Elections has ten commissioners, two from each borough, recommended by both major parties and appointed by the Council.",
+     "s": [
+      "boe"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Money and timing",
+   "items": [
+    {
+     "text": "The city matches small donations to candidates who join its program.",
+     "s": [
+      "cfb"
+     ]
+    },
+    {
+     "text": "In 2025 voters rejected moving city elections to presidential years.",
+     "s": [
+      "q6"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "rcv": {
+   "title": "Ranked choice voting",
+   "publisher": "NYC Board of Elections",
+   "url": "https://www.vote.nyc/page/ranked-choice-voting"
+  },
+  "c4": {
+   "title": "City Charter, section 4: the mayor’s term",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-10"
+  },
+  "rights": {
+   "title": "Know your rights: voting",
+   "publisher": "City of New York",
+   "url": "https://www.nyc.gov/assets/civicengagement/downloads/pdf/know_your_rights_2026.pdf",
+   "date": "2026-05-07"
+  },
+  "boe": {
+   "title": "Board of Elections annual report 2025",
+   "publisher": "NYC Board of Elections",
+   "url": "https://www.vote.nyc/sites/default/files/pdf/annualreports/BOE_Annual_Report_2025.pdf",
+   "date": "2026-01-27"
+  },
+  "cfb": {
+   "title": "2025 voter analysis report",
+   "publisher": "NYC Campaign Finance Board",
+   "url": "https://www.nyccfb.info/media/2221/2025-voter-analysis-report_final.pdf",
+   "date": "2026-04-27"
+  },
+  "q6": {
+   "title": "New York City votes to keep elections on odd-numbered years",
+   "publisher": "State and Federal Communications",
+   "url": "https://stateandfed.com/uncategorized/new-york-city-votes-to-keep-elections-on-odd-numbered-years/",
+   "date": "2025-11-05"
+  }
+ }
+}

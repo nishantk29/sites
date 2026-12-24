@@ -1,0 +1,169 @@
+{
+ "id": "tenant-protection",
+ "checked": "2026-12-24",
+ "line": "When a landlord will not fix a danger, the City can do the repair and send the bill.",
+ "what": {
+  "text": "Tougher action against bad landlords: a stronger tenant office, City repairs billed to owners, moving the worst buildings to new hands, and 23 actions from the City’s Rental Ripoff report.",
+  "s": [
+   "eo",
+   "report"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Restored the tenant office by executive order and published the report.",
+   "s": [
+    "eo",
+    "report"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "Housing and buildings inspectors enforce the codes and can make urgent repairs. Some changes need only new agency rules.",
+   "s": [
+    "erp",
+    "deal"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Must pass the larger changes, such as wider power to file liens on buildings with open violations.",
+   "s": [
+    "deal",
+    "laws-and-rules:leg"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Controls the State housing laws that City rules must fit.",
+   "s": [
+    "housing:hstpa"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The report gives no single price for its actions.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "text": "When the City does an emergency repair, it bills the owner and can place the debt against the building.",
+   "s": [
+    "erp"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The office was restored on January 1, 2026. Three Crown Heights buildings went to a new owner in September. A rule on misleading apartment photos was proposed on December 9.",
+  "s": [
+   "eo",
+   "transfer",
+   "photo"
+  ]
+ },
+ "for": [
+  {
+   "text": "Tenant groups welcome the actions on heat, mold, elevators and inspections, while saying it depends on follow-through.",
+   "s": [
+    "amny"
+   ]
+  },
+  {
+   "text": "City repair and billing gets dangerous conditions fixed when an owner will not.",
+   "s": [
+    "erp"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "A landlord group says frozen rents, not weak enforcement, cause the distress: fines cannot repair a building.",
+   "s": [
+    "amny"
+   ]
+  },
+  {
+   "text": "A small owners’ group called the hearings behind the report a political show aimed at small owners.",
+   "s": [
+    "amny"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Which actions need State law has not been laid out in one place.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "text": "The City said tenants would be able to book some inspections by text from fall 2026. We found no launch notice.",
+   "s": [
+    "report"
+   ]
+  }
+ ],
+ "parts": [
+  "housing",
+  "agencies",
+  "courts"
+ ],
+ "sources": {
+  "eo": {
+   "title": "Executive order restoring the Mayor’s Office to Protect Tenants",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/01/mayor-mamdani-signs-eo-to-revitalize-mayor-s-office-to-protect-t",
+   "date": "2026-01-01"
+  },
+  "report": {
+   "title": "The Rental Ripoff report and new actions",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-releases--rental-ripoff-report---outlining-new-act",
+   "date": "2026-07-16"
+  },
+  "transfer": {
+   "title": "Transfer of three Crown Heights buildings",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/09/mamdani-administration-celebrates-transfer-of-three-crown-height",
+   "date": "2026-09-03"
+  },
+  "photo": {
+   "title": "Proposed rule against misleading apartment listings",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/en/mayors-office/news/2026/12/no-more--housefishing---mamdani-administration-cracks-down-on-fa",
+   "date": "2026-12-09"
+  },
+  "deal": {
+   "title": "Mamdani dives into rental ripoff reforms, starts small",
+   "publisher": "The Real Deal",
+   "url": "https://therealdeal.com/new-york/2026/07/18/mamdani-dives-into-rental-ripoff-reforms-starts-small/",
+   "date": "2026-07-18"
+  },
+  "erp": {
+   "title": "Emergency Repair Program",
+   "publisher": "Department of Housing Preservation and Development",
+   "url": "https://www.nyc.gov/site/hpd/services-and-information/emergency-repair-program-erp.page"
+  },
+  "amny": {
+   "title": "Mamdani’s new rental agenda draws landlord backlash",
+   "publisher": "amNewYork",
+   "url": "https://amny.com/news/mamdanis-new-rental-agenda-landlord-backlash",
+   "date": "2026-07-17"
+  },
+  "housing:hstpa": {
+   "title": "Housing NYC: rents, markets and trends 2026",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/12/HNYC-2026.pdf",
+   "date": "2026-12-08"
+  },
+  "laws-and-rules:leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  }
+ }
+}

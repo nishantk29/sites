@@ -93,14 +93,26 @@ function tapRoom(r) {
     if (here !== -1) state.where[here] = from; // swap, or send the other back to the tray
     state.message = `${puzzle.names[s]} is in the ${roomName(r)}.`;
     state.hand = nextFree(s);
+    // Everyone is in: the screen says what to do next, not where the last one went.
+    if (state.hand == null) state.message = '';
   } else state.message = 'Pick a person first, then tap a room.';
   changed(`[data-room="${r}"]`);
+  if (state.where.every((x) => x != null)) showAccusing();
+}
+
+// On a phone the statements sit under the house, off the screen. Bring them up once there is someone to accuse.
+function showAccusing() {
+  const list = document.querySelector('.fa-said');
+  if (!list || list.getBoundingClientRect().bottom <= innerHeight) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('.fa-ask')?.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
 }
 
 function pick(s) {
   if (state.solved) return;
-  state.hand = state.hand === s ? null : s;
-  state.message = state.hand == null ? '' : `Tap the room where ${puzzle.names[s]} was.`;
+  // Tapping the person already picked keeps them picked: the first one is picked for you, and tapping them must not undo it.
+  state.hand = s;
+  state.message = `Tap the room where ${puzzle.names[s]} was.`;
   changed(`[data-pick="${s}"]`);
 }
 
@@ -190,7 +202,8 @@ function house() {
 function testimony() {
   const { names, statements, text, cols, solution } = puzzle;
   const everyone = state.where.every((r) => r != null);
-  return h('ol', { class: 'fa-said' }, names.map((name, s) => {
+  const ask = everyone && !state.solved ? h('p', { class: 'fa-ask' }, 'Who is lying? Theirs should be all crosses, everyone else’s all ticks.') : null;
+  const list = h('ol', { class: 'fa-said' }, names.map((name, s) => {
     const mine = statements.map((st, i) => [st, i]).filter(([st]) => st.by === s);
     return h('li', { class: `fa-person${state.solved && s === solution.liar ? ' is-liar' : ''}` },
       face(s, 40),
@@ -201,6 +214,7 @@ function testimony() {
         }))),
       !state.solved && everyone ? button('Accuse', () => accuse(s), 'secondary', { 'aria-label': `Accuse ${name} of lying` }) : null);
   }));
+  return h('div', { class: 'fa-testimony' }, ask, list);
 }
 
 function startClock() {

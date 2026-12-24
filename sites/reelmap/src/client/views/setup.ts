@@ -4,9 +4,15 @@ import { servicePicker, vpnPicker } from '../pickers';
 import { prefs } from '../store';
 import type { VpnId } from '../../shared/watch';
 import { hero } from './hero';
+import { sign } from './sign';
 
 export function renderSetup(main: HTMLElement, done: () => void): void {
-  const picker = servicePicker(prefs.myServices());
+  // Each service puts its name on the sign and lights more bulbs.
+  const front = sign(['Now showing', 'on your services']);
+  const picker = servicePicker(prefs.myServices(), (_, names) => {
+    front.say('Now showing', names.length ? `on ${names[names.length - 1]}` : 'on your services');
+    front.light(names.length);
+  });
   let vpn: VpnId | null = null;
   const finish = (save: boolean) => {
     if (save) {
@@ -24,7 +30,7 @@ export function renderSetup(main: HTMLElement, done: () => void): void {
         'section',
         { class: 'band setup-q', 'aria-labelledby': 'setup-services-h' },
         hero(
-          true,
+          front,
           h('h1', { id: 'setup-services-h', class: 'page-h', tabindex: -1 }, 'Which services do you pay for?'),
           h('p', { class: 'setup-intro' }, 'Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.'),
         ),
