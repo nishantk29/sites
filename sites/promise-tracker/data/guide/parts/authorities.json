@@ -2,7 +2,7 @@
  "id": "authorities",
  "checked": "2026-12-24",
  "intro": {
-  "text": "The subway and buses are not run by City Hall. Who appoints a board tells you who holds the power.",
+  "text": "City Hall does not run the subway or the buses. A State authority does, and the governor appoints its board.",
   "s": [
    "pba",
    "nycha"

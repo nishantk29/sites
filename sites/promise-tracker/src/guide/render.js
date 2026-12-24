@@ -53,7 +53,7 @@ export function renderHome(guide) {
   const body = `<section class="rc-hero"><div class="wrap gd-hero">
   <div class="rc-hero__words">
     <h1 class="rc-h1">Who has the power in New York City?</h1>
-    <p class="rc-lede">The mayor proposes. Many others decide. Pick one of the mayor’s plans and see who has to say yes.</p>
+    <p class="rc-lede">The mayor cannot do most things alone. Pick one of the mayor’s plans to see who else has to agree.</p>
     <ul class="gd-picks" data-picks>${featured.map((p) => `<li><a href="/policies/${p.id}/" data-route="${esc(guide.policyPages[p.id].route.map((r) => r.body).join(' '))}">${esc(p.title)}</a></li>`).join('')}</ul>
     <p class="rc-fine"><a href="#policies">All ${guide.policies.length} plans</a></p>
     <p class="rc-fine" data-pick-note role="status"></p>

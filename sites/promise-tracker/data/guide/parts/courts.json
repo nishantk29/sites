@@ -2,7 +2,7 @@
  "id": "courts",
  "checked": "2026-12-24",
  "intro": {
-  "text": "Judges get their jobs two ways: some are elected, some are appointed by the mayor.",
+  "text": "Voters elect some city judges. The mayor appoints others.",
   "s": [
    "courts",
    "bar"
