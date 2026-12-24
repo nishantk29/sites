@@ -26,11 +26,27 @@ export function renderMarks(layer, marks, players) {
 const svgBase = (label) => s('svg', { viewBox: `0 0 ${BOARD} ${BOARD}`, class: 'canvas', role: 'img', 'aria-label': label },
   s('rect', { width: BOARD, height: BOARD, class: 'paper' }));
 
-export function board(marks, players, label) {
+// `focus` is a player id: their marks stay bright and everyone else's fade, so you can see what one person added.
+export function board(marks, players, label, focus = null) {
   const svg = svgBase(label);
   const layer = s('g'); svg.append(layer);
   renderMarks(layer, marks, players);
+  if (focus) marks.filter((m) => m.kind !== 'skip').forEach((m, i) => { if (m.by !== focus) layer.children[i]?.classList.add('faded'); });
   return svg;
+}
+
+// Draws the marks again one at a time, in the order they were added. `say` is told who added each one.
+export function replay(svg, marks, players, say, wait = 900) {
+  const layer = svg.lastChild; const drawn = marks.filter((m) => m.kind !== 'skip');
+  layer.replaceChildren(); clearTimeout(svg.replayTimer);
+  const step = (i) => {
+    if (i >= drawn.length) { say(''); return; }
+    const n = players.findIndex((p) => p.id === drawn[i].by);
+    layer.append(markEl(drawn[i], n, n + 1));
+    say(`${i + 1} of ${drawn.length}: ${players[n]?.name ?? 'Someone'}`);
+    svg.replayTimer = setTimeout(() => step(i + 1), wait);
+  };
+  step(0);
 }
 
 export const hasDraft = (d) => (d.mode === 'line' ? d.points.length >= 2 : d.placed);
