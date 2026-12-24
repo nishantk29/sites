@@ -32,15 +32,15 @@ page({
   <div class="opening" data-opening>
     <p class="opening__when"><strong>25 October 1415.</strong> A muddy field between two woods, in northern France.</p>
     <ul class="opening__sides">
-      <li><i class="k k--england"></i><span><strong>White with a red cross:</strong> Henry V’s army, mostly English and Welsh archers. Modern estimates run from 6,000 to 9,000 men.</span></li>
-      <li><i class="k k--france"></i><span><strong>Blue, rose and green:</strong> the French, with more men. Estimates run from 12,000 to 24,000.</span></li>
+      <li><i class="k k--england"></i><span><strong>White with a red cross:</strong> Henry V’s army, mostly archers, 6,000 to 9,000 men.</span></li>
+      <li><i class="k k--france"></i><span><strong>Blue, rose and green:</strong> the French, 12,000 to 24,000 men.</span></li>
     </ul>
-    <p class="opening__why">If Henry loses, his army is lost. If he wins, he is named heir to the French crown within five years.</p>
+    <p class="opening__why">It leads to Henry V being named heir to the French crown within five years.</p>
   </div>
   <dl class="lesson">
     <div><dt>Henry wants</dt><dd id="henry">Fight where the French cannot use their numbers.</dd></div><div><dt>The French want</dt><dd id="france">Wait for the English to come on.</dd></div>
   </dl>
-  <p class="opening__watch" data-opening><strong>Watch for</strong> the narrow field and the mud. The French cannot spread out, and their horsemen cannot get past the archers’ stakes.</p>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the narrow, muddy field. The French cannot spread out, and their horsemen cannot pass the stakes.</p>
   <p class="lesson__why" id="why">A narrow field between woods suited the smaller army, and it had rained all night.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: pick ground where the enemy’s numbers count for nothing, and let him wear himself out reaching you.</p>

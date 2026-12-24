@@ -163,8 +163,8 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 /* A phone on its side: the page scrolls under the pinned picture, so the three buttons are a bar pinned to the foot of the column,
    as on an upright phone, and Play is on the first screen however long the telling is. The bar spans the column and rests at its
    end; the slider and the small row take a row each above it, and the small row leaves room for the bar. The column's rule is one line
-   down its left edge. */
-@media (min-width: 600px) and (max-height: 559px) {
+   down its left edge. A laptop uses the same bar: with the opening the telling is longer than a short laptop screen is tall. */
+@media (min-width: 600px) and (max-height: 559px), (min-width: 900px) and (min-height: 560px) {
   .theatre { --play-bar: 70px; grid-template-rows: auto 1fr auto auto; }
   .theatre > .stage { grid-area: 1 / 1 / 5 / 2; }
   .theatre > .controls { display: contents; }
