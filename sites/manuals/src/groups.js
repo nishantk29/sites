@@ -13,7 +13,10 @@ export const GROUPS = [
   ['smarthome', 'Smart home', ['Z-Wave sensor', 'Smart plug', 'Contact sensor', 'Smart hub', 'Video doorbell', 'Smart bulb', 'Light strip', 'Smart relay', 'Security camera', 'Home security', 'Tracker', 'Thermostat', 'Thermometer / hygrometer']],
   ['networking', 'Networking', ['Wi-Fi router', 'Router', 'Mesh Wi-Fi', 'Access point']],
   ['tools', 'Tools and garden', ['Power Tool', 'Lawn Mower']],
-].map(([slug, name, categories]) => ({ slug, name, categories }));
+  // Only the Internet Archive library has these (src/lib/directory.js sorts its rows in). They borrow a drawing until they get their own.
+  ['furniture', 'Furniture', [], 'furniture'],
+  ['other', 'Everything else', [], 'other'],
+].map(([slug, name, categories, drawing]) => ({ slug, name, categories, drawing: drawing ?? slug }));
 
 const BY_CATEGORY = new Map(GROUPS.flatMap((g) => g.categories.map((c) => [c, g])));
 export const groupOf = (entry) => BY_CATEGORY.get(entry.category) ?? GROUPS.find((g) => g.slug === 'cleaning');
