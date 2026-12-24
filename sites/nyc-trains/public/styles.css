@@ -680,6 +680,9 @@ body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines 
 /* Ten lines still fit one row beside the bin on a phone. */
 @media (max-width: 479.98px) { body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines .bullet { width: 26px; height: 26px; } }
 body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .remove { color: var(--ink-2); }
+/* LIRR and PATH show no line bullets, so the wall's card head holds only the bin: let it float onto the Live row instead of leaving an empty band. */
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head:has(.sign-lines:empty) { display: block; padding-block: 0; min-height: 0; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head:has(.sign-lines:empty) .remove { float: right; margin-block: calc(6px - var(--s3)) 0; }
 
 /* A bike dock is a wall too: the count, a bicycle and one tile for each space. */
 .dock-wall { height: clamp(170px, 44vw, 220px); background: #a9dfc6; overflow: hidden; margin-inline: calc(-1 * var(--margin)); }

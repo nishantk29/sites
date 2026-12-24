@@ -20,3 +20,22 @@ for (const [name, size] of [['iPad', { width: 820, height: 1106 }], ['small phon
     expect(fit).toEqual({ clipped: 0, scrolls: false });
   });
 }
+
+// LIRR and PATH stops have no line bullets. As the first stop its name is on the tile wall, so its card head holds only the bin; that must sit on the Live row, not leave an empty band.
+for (const id of ['lirr:1', 'path:14S']) {
+  test(`a first stop with no line bullets has no empty band above Live (${id})`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.addInitScript((i) => { localStorage.clear(); localStorage.setItem('nyc-tab', 'stops'); localStorage.setItem('nyc-trains:stops', JSON.stringify([i])); }, id);
+    await page.route('**/api/board**', (route) => route.fulfill({ json: board(new URL(route.request().url()).searchParams.get('ids').split(',')) }));
+    await page.goto('/');
+    await page.waitForSelector('body.on-wall .hero.has-wall', { state: 'attached' });
+    const card = page.locator('.card.is-first');
+    await expect(card.locator('[data-testid=source]')).toBeVisible();
+    const m = await card.evaluate((c) => {
+      const head = c.querySelector('.card-head').getBoundingClientRect(), live = c.querySelector('[data-testid=source]').getBoundingClientRect(), bin = c.querySelector('.remove').getBoundingClientRect();
+      return { head: head.height, gap: live.top - head.bottom, binMid: (bin.top + bin.bottom) / 2, liveMid: (live.top + live.bottom) / 2 };
+    });
+    expect(m.head).toBeLessThan(8);                       // the head is no taller than a rule
+    expect(Math.abs(m.binMid - m.liveMid)).toBeLessThan(10); // the bin sits level with Live
+  });
+}
