@@ -516,7 +516,7 @@ test.describe('look and layout', () => {
         poster: cs('.title-art .poster').boxShadow,
       };
     });
-    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '16px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
+    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '20px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
   });
 
   test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {

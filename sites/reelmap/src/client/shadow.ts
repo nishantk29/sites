@@ -160,11 +160,17 @@ const stand = (i: number, n: number, close = 1): [number, number, number] => {
   return [Math.cos(a) * r * 1.15 - 0.3, Math.sin(a) * r + 0.45, 8];
 };
 
+const drawnBySoftware = (gl: WebGLRenderingContext) => {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  return /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+};
+
 export function shadow(o: Options): Shadow | null {
   const el = document.createElement('canvas');
   el.setAttribute('aria-hidden', 'true');
-  const gl = el.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true });
-  if (!gl) return null;
+  // A machine that would draw this on its processor gets the still picture instead, so the page stays quick.
+  const gl = el.getContext('webgl', { antialias: false, alpha: false, failIfMajorPerformanceCaveat: true });
+  if (!gl || drawnBySoftware(gl)) return null;
   const prog = gl.createProgram()!;
   for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) {
     const s = gl.createShader(type)!;
