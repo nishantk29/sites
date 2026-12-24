@@ -15,7 +15,8 @@ test('the stills in public/art are what the pen draws now (npm run build-ink)', 
 });
 
 test('every device type has a drawing', () => {
-  assert.deepEqual(Object.keys(DRAWINGS).sort(), GROUPS.map((g) => g.slug).sort());
+  // Types only the library has (Furniture, Everything else) borrow another type's drawing until they get their own.
+  assert.deepEqual(Object.keys(DRAWINGS).sort(), [...new Set(GROUPS.map((g) => g.drawing))].sort());
 });
 
 test('a movement starts and ends on the still, draws real ink all the way, and is over within six seconds', () => {

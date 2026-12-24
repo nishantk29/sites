@@ -1,15 +1,15 @@
 /* NYC Trains. Design-system tokens (ds/css/tokens.css), flat opaque surfaces, 3px ink outlines, no glass.
    The shared warm paper, page frame and spacing rhythm (--page-top, --card-gap, --card-pad) come from the design system. */
-/* Type: Barlow Semi Condensed for headings, Barlow for everything else (owner approved 2026-12-21). Both are SIL OFL 1.1,
-   Latin subsets served from /fonts/. The faces are already narrow, so headings need little negative tracking. The footer
+/* Type: Chau Philomene One for headings, its flared strokes made for the tiled wall; Barlow for everything else. Both are SIL OFL 1.1,
+   Latin subsets served from /fonts/. Headings need little negative tracking. The footer
    sign-off stays in the design system's Instrument Serif. */
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-700.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Semi Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-semi-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Chau Philomene One"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/chau-philomene-one-400.woff2") format("woff2"); unicode-range: U+0020-0025, U+0027-00FF, U+2013-2014, U+2018-201D; } /* its ampersand is an old form that reads as a slip, so Barlow draws that one */
 :root {
   --font: "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Barlow Semi Condensed", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --tr-display: -0.015em; --tr-title1: -0.01em; --tr-title2: -0.005em; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
+  --font-display: "Chau Philomene One", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --tr-display: 0; --tr-title1: 0; --tr-title2: 0; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
 }
 * { box-sizing: border-box; }
 h1, h2, h3, .dir { font-family: var(--font-display); }
@@ -314,7 +314,6 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .netmap .maplibregl-ctrl-attrib a { color: var(--ink); text-decoration: underline; }
 .netmap .maplibregl-ctrl-attrib a:focus-visible { outline: var(--line) solid var(--accent); outline-offset: 2px; }
 /* What the map shows (lines, bikes) sits under it; 3D and zoom are one stack in its corner. */
-.mapctl { display: flex; gap: var(--s2); }
 .maplegend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: 0; padding: 0; font-size: var(--fs-sub); font-weight: var(--w-medium); color: var(--ink-2); }
 .maplegend li { display: flex; align-items: center; gap: var(--s2); }
 .maplegend svg { width: 16px; height: 16px; fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
@@ -372,10 +371,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
   .views[data-tab="map"] > #panel-stations { display: flex; flex-direction: column; gap: var(--s3); min-height: 0; position: sticky; top: calc(var(--bar-h) + var(--control-h) + var(--s4)); height: calc(100dvh - var(--bar-h) - 2 * var(--control-h) - var(--s5)); overflow-y: auto; overscroll-behavior: contain; align-content: start; }
   .views[data-tab="map"] .mapv-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--s3); }
   /* The controls and the key share one row under the map, which takes all the height that is left. */
-  .views[data-tab="map"] .mapcol { flex: 1 1 auto; min-height: 0; display: grid; gap: var(--s2); grid-template: minmax(240px, 1fr) auto auto auto / auto minmax(0, 1fr); }
+  .views[data-tab="map"] .mapcol { flex: 1 1 auto; min-height: 0; display: grid; gap: var(--s2); grid-template: minmax(240px, 1fr) auto auto / minmax(0, 1fr); }
   .views[data-tab="map"] .mapstage { height: auto; grid-column: 1 / -1; }
-  .views[data-tab="map"] .mapctl { grid-area: 2 / 1; }
-  .views[data-tab="map"] .maplegend { grid-area: 2 / 2; align-self: center; justify-content: flex-end; }
   .views[data-tab="map"] .line-pick, .views[data-tab="map"] #map-tiles { grid-column: 1 / -1; }
   .views[data-tab="map"] .mapdetail { position: static; max-height: none; overflow: visible; flex: none; }
   /* A picked stop, dock or train takes the side column in place of the list, at its full height: the page scrolls, never the card. */
@@ -415,7 +412,6 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .train-next { list-style: none; margin: 0; padding: 0; display: grid; }
 .train-next li { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s1) 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
 .train-next li:first-child { border-top: 0; font-weight: var(--w-medium); }
-.mapctl { flex-wrap: wrap; }
 #map-3d[aria-pressed="true"], #map-bikes[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .line-pick { display: grid; gap: var(--s3); padding: var(--s3); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--surface); }
 .line-pick[hidden] { display: none; }
@@ -450,24 +446,13 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 .handoff-link { text-decoration: none; padding: 0 var(--s4); }
 .handoff-start { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); }
 
-/* Laptops: a narrow side column, the map grows past the page's reading width, and Lines, Bikes and the key sit on the map's
-   bottom edge so the map takes the whole height. */
+/* Laptops: a narrow side column, the map grows past the page's reading width, and the map takes the whole height. */
 @media (min-width: 1000px) {
   .views[data-tab="map"] { grid-template-columns: minmax(0, 1fr) 20rem; }
-  .views[data-tab="map"] .mapstage { grid-area: 1 / 1 / 3 / -1; }
-  .views[data-tab="map"] .mapctl, .views[data-tab="map"] .maplegend { z-index: 3; margin: 0 var(--s2) var(--s2); align-self: end; }
-  .views[data-tab="map"] .maplegend { justify-self: end; padding: var(--s1) var(--s3); background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-control); color: var(--ink); }
-  .views[data-tab="map"] .maplibregl-ctrl-bottom-left { bottom: calc(var(--control-h) + var(--s4)); }
 }
 @media (min-width: 1440px) {
   /* The map is the front page: header, map and footer share one wider frame so their edges line up. */
   body:has(.views[data-tab="map"]) { --maxw: 110rem; }
-}
-/* Tablets: the key gets its own row, since the buttons leave it no room. */
-@media (min-width: 768px) and (max-width: 999px) {
-  .views[data-tab="map"] .mapctl, .views[data-tab="map"] .maplegend { grid-column: 1 / -1; }
-  .views[data-tab="map"] .maplegend { grid-row: 3; justify-content: flex-start; }
-  .views[data-tab="map"] .line-pick { grid-row: 4; }
 }
 
 /* ---------- The look (redesign, 2026-12-22): full areas of colour, a picture leading, no boxes, no paper ---------- */
@@ -552,7 +537,6 @@ main .nk-search__field, main .nk-search__input { border-color: transparent; back
 main .nk-search__input:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 main .nk-filters button, main .nk-filters button:hover { border-color: transparent; }
 main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: var(--fill); }
-.views[data-tab="map"] .maplegend { border: 0; }
 
 /* Header and footer in the same look (docs/redesign-direction.md): the header is the colour of the field under it, the footer closes on a train. */
 :root { --sky-deep: #00266b; }
@@ -580,7 +564,7 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 @media (max-width: 27.49rem) { .nk-top__name { font-size: var(--fs-sub); } }
 .nk-top .nk-nav-btn { border-radius: 50%; background: color-mix(in srgb, currentColor 14%, transparent); }
 .nk-top .nk-nav-btn:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
-.hero { background: #8ecbf0; }
+.hero { background: #8ecbf0; color: #0d2430; }
 .hero-line { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-train { height: clamp(150px, 48vw, 230px); background: url("/art/elevated.svg") 40% bottom / auto 100% repeat-x; animation: none; }
 .card-head { background: #101010; color: #fff; }
@@ -597,11 +581,10 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 .ride[aria-pressed="true"] { text-decoration-color: var(--accent); }
 .train-next li { border-top: 0; }
 .train-next li:nth-child(even) { background: var(--fill); }
-/* The line bullets on a station's sign stay on one row; a long list scrolls sideways. */
-.card-head .sign-lines { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--s1); }
-.card-head .sign-lines::-webkit-scrollbar { display: none; }
-.card-head .sign-lines .bullet { flex: none; }
-@media (max-width: 479.98px) { .card-head .sign-lines .bullet { width: 28px; height: 28px; font-size: var(--fs-sub); } }
+/* The line bullets on a station's sign stay on one row. They shrink to fit it (--n is how many there are), down to 20px; a list that still doesn't fit wraps, so none is ever cut off. */
+.card-head .sign-lines { container-type: inline-size; flex-wrap: wrap; gap: var(--s1); }
+.card-head .sign-lines .bullet { --fit: calc((100cqw - (var(--n, 1) - 1) * var(--s1)) / var(--n, 1)); flex: none; width: min(32px, max(20px, var(--fit))); height: auto; aspect-ratio: 1; font-size: var(--fs-sub); }
+@media (max-width: 479.98px) { .card-head .sign-lines .bullet { width: min(28px, max(20px, var(--fit))); } }
 
 /* The unselected browse toggle and the sort button carry no fill either; the underline marks the choice. */
 .nk-filters.browse-views button, .nk-filters.browse-views button:hover { background: transparent; }
@@ -614,3 +597,97 @@ main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-select
 .tab, .browse-views button { min-width: 44px; justify-content: center; }
 .browse-views button { justify-content: flex-start; }
 .tab { padding-inline: 0; }
+
+/* Directions: a quiet word above the map opens a short form; results are plain steps with the line bullet. */
+.dir-toggle { flex: none; background: transparent; border: 0; padding: 0; min-height: var(--control-h); min-width: 44px; font-weight: var(--w-heavy); color: var(--ink); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.dir-form { display: grid; gap: var(--s2); margin: var(--s1) 0 var(--s3); }
+.dir-field { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; gap: var(--s2); font-weight: var(--w-heavy); }
+.dir-field input { min-height: var(--control-h); min-width: 0; padding: 0 var(--s3); border: 0; border-radius: var(--r-control); background: var(--fill); }
+.dir-note, .dir-fine { color: var(--ink-3); font-size: var(--fs-sub); margin: 0; }
+.dir-trips, .dir-steps { list-style: none; margin: 0; padding: 0; }
+.dir-trip { padding: var(--s2) 0; }
+.dir-pick { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: var(--control-h); padding: 0; border: 0; background: transparent; text-align: left; font-size: var(--fs-body); cursor: pointer; }
+.dir-sub { margin-left: auto; color: var(--ink-3); font-size: var(--fs-sub); }
+.dir-steps { display: none; counter-reset: step; margin: var(--s1) 0 0 var(--s2); }
+.dir-trip[data-open] .dir-steps { display: grid; gap: var(--s2); }
+.dir-steps li { counter-increment: step; display: block; padding-left: var(--s6); position: relative; line-height: 1.6; }
+.dir-steps li::before { content: counter(step) "."; position: absolute; left: 0; font-weight: var(--w-heavy); }
+.dir-steps .bullet { vertical-align: middle; }
+.dir-walk, .dir-none { margin: var(--s2) 0; }
+
+/* Near me is an icon beside the search box (its words stay for screen readers), and Directions is a word: one quiet row, three choices. */
+.map-find-row #map-near { padding-inline: 0; min-width: var(--control-h); }
+.map-find-row #map-near span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Layers: Lines, Bikes, 3D and the key fold into one button on the map's bottom edge, so the first screen has fewer choices. */
+.maplayers { position: absolute; right: var(--s2); bottom: var(--s2); z-index: 3; display: grid; justify-items: end; gap: var(--s2); }
+.maplayers > .nk-btn { background: var(--surface); }
+.layers-panel { display: grid; gap: var(--s2); padding: var(--s3); background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); min-width: 13rem; }
+.layers-panel[hidden] { display: none; }
+.layers-panel .nk-btn { justify-content: flex-start; }
+.layers-panel .maplegend { padding-top: var(--s2); border-top: 1px solid var(--rule); }
+/* The credit is one tap away: a 44px target, and its links are 44px tall too. */
+.netmap .maplibregl-ctrl-attrib-button { width: 44px; height: 44px; }
+.netmap .maplibregl-ctrl-attrib-button::before { inset: var(--s3); }
+.netmap .maplibregl-ctrl-attrib-inner a { display: inline-block; min-height: 44px; line-height: 44px; padding-inline: var(--s2); }
+/* A phone on its side: the map is short, so the panel lays its three choices in a row and the key under them. */
+@media (max-height: 500px) {
+  .layers-panel { display: flex; flex-wrap: wrap; max-width: calc(100vw - 2 * var(--s6)); }
+  .layers-panel .maplegend { flex-basis: 100%; }
+}
+
+/* The line page: the line's colour runs down the list as a rail with a dot at each stop, and "Add" is an underlined word. */
+.line-head .line-lede { flex-basis: 100%; }
+.line-page .stns { position: relative; }
+.line-page .stns::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--s2); width: var(--s1); background: var(--rail, var(--ink-3)); border-radius: var(--s1); }
+.line-page .stns li { position: relative; padding-left: var(--s6); }
+.line-page .stns li::before { content: ''; position: absolute; top: 50%; left: var(--s1); width: var(--s3); height: var(--s3); margin-top: calc(-1 * var(--s2)); box-sizing: border-box; background: var(--bg); border: var(--s1) solid var(--rail, var(--ink-3)); border-radius: 50%; }
+.stn:not([aria-disabled="true"]) .stn-state { text-decoration: underline; text-underline-offset: var(--s1); }
+/* Laptops: the line's name and a short note stay in view on the left; the stations run down the right, at a width that reads. */
+@media (min-width: 1000px) {
+  .line-page { grid-template-columns: minmax(16rem, 22rem) minmax(0, 40rem); column-gap: var(--s7); justify-content: start; }
+  .line-page .line-back { grid-column: 1 / -1; }
+  .line-page .line-side { grid-column: 1; position: sticky; top: calc(var(--bar-h, 56px) + var(--s4)); align-self: start; display: grid; gap: var(--s3); }
+  .line-page #line-body { grid-column: 2; grid-row: 2; }
+  /* One row per station: the name and its transfer bullets sit side by side. */
+  .line-page .stn > span:first-child { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s3); }
+  .line-page .stn-note { flex-basis: 100%; }
+  .line-page .stn-lines { margin-top: 0; }
+}
+
+/* ---------- The tiled wall (wall/): the first stop's name laid in glazed tile over the bridge ---------- */
+.hero { position: relative; }
+body.on-wall .hero, body.is-away .hero { display: grid; background: #8fcdeb; }
+/* As tall as leaves the next trains on the first screen, from a small phone to a laptop. */
+body { --wall: clamp(132px, 31svh, 340px); }
+body.on-wall .hero-train { height: var(--wall); background: none; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s var(--ease); touch-action: pan-y; }
+.hero canvas.is-laid { opacity: 1; }
+.wall-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+body.on-wall:has(#tab-map[aria-selected="true"]):not(.is-away) .hero { display: none; }
+body.is-away .hero-train { height: var(--wall); background: none; }
+body.is-away .hero canvas { height: auto; bottom: auto; height: var(--wall); }
+body.is-away .wall-note { position: static; width: min(var(--maxw), calc(100% - 2 * var(--margin))); height: auto; clip: auto; margin: 0 auto; padding: var(--s3) 0; color: #fff; font-weight: 700; }
+body.is-away .hero { background: #8a0009; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.on-wall:not(.is-away) .hero { background: #12265e; } }
+:root[data-theme="dark"] body.on-wall:not(.is-away) .hero { background: #12265e; }
+@media (prefers-reduced-motion: reduce) { .hero canvas { transition: none; } }
+/* The wall carries the first stop's name, so its card keeps the name for screen readers and shows only the lines. */
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head { background: transparent; color: var(--ink); padding-inline: 0; margin-inline: 0; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head::before, body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head::after { content: none; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines { order: -1; flex: 1 1 0; flex-wrap: wrap; }
+/* Ten lines still fit one row beside the bin on a phone. */
+@media (max-width: 479.98px) { body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .sign-lines .bullet { width: 26px; height: 26px; } }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head .remove { color: var(--ink-2); }
+/* LIRR and PATH show no line bullets, so the wall's card head holds only the bin: let it float onto the Live row instead of leaving an empty band. */
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head:has(.sign-lines:empty) { display: block; padding-block: 0; min-height: 0; }
+body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head:has(.sign-lines:empty) .remove { float: right; margin-block: calc(-1 * var(--s2)) 0; }
+
+/* A bike dock is a wall too: the count, a bicycle and one tile for each space. */
+.dock-wall { height: clamp(170px, 44vw, 220px); background: #a9dfc6; overflow: hidden; margin-inline: calc(-1 * var(--margin)); }
+@media (min-width: 640px) { .dock-wall { margin-inline: 0; border-radius: var(--r-panel); } }
+.dock-wall canvas { display: block; width: 100%; height: 100%; }
+@media (min-width: 900px) { .dock-cards { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s5); } .docks-title { grid-column: 1 / -1; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dock-wall { background: #0a2f29; } }
+:root[data-theme="dark"] .dock-wall { background: #0a2f29; }

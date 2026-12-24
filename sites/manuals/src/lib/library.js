@@ -38,18 +38,6 @@ export async function findInLibrary(db, q) {
 
 export const titleFor = async (db, url) => (await db.prepare('SELECT title FROM docs WHERE url = ?1 LIMIT 1').bind(url).first())?.title ?? null;
 
-// Counts per brand come from a small table the loading job rewrites after each batch, so a home page view reads
-// about a hundred rows instead of scanning the whole index. Null when the table is not there yet.
-export async function libraryStats(db) {
-  try {
-    const { results } = await db.prepare('SELECT brand, brand_slug AS slug, n FROM brand_stats ORDER BY brand COLLATE NOCASE').all();
-    if (!results.length) return null;
-    return { total: results.reduce((sum, b) => sum + b.n, 0), brands: results };
-  } catch {
-    return null;
-  }
-}
-
 // One brand's manuals, in id order. Ids start with "<brand slug>/", so this is a range on the primary key; "0" sorts just after "/".
 export async function brandDocs(db, slug, after = '', limit = 50) {
   const from = after > `${slug}/` ? after : `${slug}/`;
