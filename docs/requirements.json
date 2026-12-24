@@ -1722,6 +1722,33 @@
     },
     {
       "id": "R-193",
+      "rule": "The Arcade's front page: the brick wall, blocks, line and ball in the lead picture can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/arcade/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-194",
+      "rule": "Reelmap's front page is a cinema marquee whose letters spell the answer, with a still when graphics are slow or movement is reduced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/reelmap/test/letters.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-195",
+      "rule": "A full-colour illustrated logo may skip the 3:1 glyph-on-tile check only when it is listed in scripts/logo-illustrated.json with the owner's approval and a reason; it still needs a tile and the dark-ground check",
+      "source": "owner approval 2026-12-24",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-196",
       "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1730,7 +1757,7 @@
       "note": ""
     },
     {
-      "id": "R-194",
+      "id": "R-197",
       "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
       "source": "owner ask 2026-12-24",
       "scope": "all",
