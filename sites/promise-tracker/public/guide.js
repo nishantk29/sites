@@ -33,9 +33,9 @@ function frontPage(box) {
     if (r.phone) {
       const top = box.getBoundingClientRect().top;
       const space = $('.up-space', box).getBoundingClientRect();
-      const a = space.top - top + 128;
-      const b = space.bottom - top - 134;
-      Object.assign(r, { len: r.h, base: r.w * 0.26, half: 42, amp: r.w * 0.05, mouth: 1e6, turn: [a - 6, b + 6] });
+      const a = space.top - top + (r.w > 600 ? 158 : 128);
+      const b = space.bottom - top - (r.w > 600 ? 154 : 134);
+      Object.assign(r, { len: r.h, base: r.w * (r.w > 600 ? 0.38 : 0.26), half: r.w > 600 ? 54 : 42, amp: r.w * 0.05, mouth: 1e6, turn: [a - 6, b + 6] });
       r.gates = Array.from({ length: n }, (_, i) => a + (b - a) * (n < 2 ? 0.5 : i / (n - 1)));
       return;
     }
@@ -46,7 +46,8 @@ function frontPage(box) {
 
   function place(r) {
     if (!plan) return;
-    const outer = gates.getBoundingClientRect();
+    // The list fills its parent. Its own box can still be on the move here when reduced motion turns every change into a 1 ms one.
+    const outer = gates.parentElement.getBoundingClientRect();
     const inner = box.getBoundingClientRect();
     const dx = inner.left - outer.left;
     const dy = inner.top - outer.top;
@@ -135,7 +136,6 @@ function course(box) {
   const divide = $('[data-share]', box);
   // Each page's river bends its own way, and the same way every time.
   const phase = [...box.dataset.course].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 628, 7) / 100;
-  const bar = parseFloat(getComputedStyle(fix).top) || 0;
 
   const river = new River($('canvas', fix), { long: true, phase, measure });
 
@@ -162,7 +162,8 @@ function course(box) {
   function scrolled() {
     const r = river;
     if (!r || !r.w) return;
-    r.off = Math.max(0, bar - box.getBoundingClientRect().top);
+    // Measured from the canvas itself: near the end of the page it stops sticking and moves up with the words.
+    r.off = Math.max(0, fix.getBoundingClientRect().top - box.getBoundingClientRect().top);
     r.gates.forEach((s, i) => {
       const open = Math.max(0, Math.min(1, (r.h * 0.62 - (s - r.off)) / 190));
       r.leaves(s, open).forEach((style, k) => put(leaves[i * 2 + k], style));

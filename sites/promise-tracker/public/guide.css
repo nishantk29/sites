@@ -3,6 +3,8 @@
 body.up { overflow-x: clip; }
 body.up .nk-top { position: sticky; }
 body.up .nk-foot { margin-top: 0; }
+body.up .rc-text { padding-bottom: var(--s7); }
+body.up .nk-foot__made { font-style: italic; } /* the heading face has only an italic, and Safari will not use it for upright text */
 body.up main { margin-bottom: 0; }
 body.up h1, body.up h2, body.up h3, body.up .nk-top__name { font-family: var(--font-display); font-style: italic; font-weight: var(--w-serif); margin: 0; text-wrap: balance; }
 body.up h1 { font-size: var(--fs-display); line-height: .96; letter-spacing: -.03em; }
@@ -39,8 +41,10 @@ body.up .up-back a { display: inline-flex; align-items: center; min-height: var(
 .up-north[aria-pressed="true"] svg { transform: rotate(52deg); }
 .up-north[hidden] { display: none; }
 .up-gates { list-style: none; margin: 0; padding: 0; }
+/* Reduced motion gives every change a 1 ms transition (ds/css/base.css); the names must be in place before the river is measured. */
+.up-hero__in, .up-gates, .up-gate, .up-fix .up-leaf { transition: none !important; }
 .is-live .up-gates { position: absolute; inset: 0; pointer-events: none; }
-.up-gate { position: absolute; pointer-events: auto; width: max-content; max-width: 150px; min-height: var(--control-h); padding: var(--s2) var(--s1); border: 0; background: none; color: inherit; cursor: pointer; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.05; transform: translate(-50%, 0); }
+.up-gate { position: absolute; pointer-events: auto; width: max-content; max-width: 200px; min-height: var(--control-h); padding: var(--s2) var(--s1); border: 0; background: none; color: inherit; cursor: pointer; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.05; transform: translate(-50%, 0); }
 .up-gate.is-above { transform: translate(-50%, -100%); }
 .up-gate small { display: block; font-family: var(--font); font-style: normal; font-weight: 500; font-size: var(--fs-sub); line-height: 1.3; }
 .up-gate:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -77,17 +81,18 @@ body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 .up-sec > .is-r { grid-column: 3; grid-row: 1; }
 .up-sec p { margin: 0; line-height: 1.5; }
 .up-top { min-height: 58svh; padding-top: var(--s7); }
-.up-stop { min-height: 44svh; align-items: center; padding-block: var(--s5); }
+.up-stop { min-height: 44svh; align-items: center; padding-block: var(--s7); }
 .up-stop > div { gap: var(--s2); }
 .up-stop p { font-size: var(--fs-lead); line-height: 1.4; max-width: 24em; }
 .up-when { font-weight: 600; }
-.up-big { display: block; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-display); line-height: 1; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.up-big { display: block; margin-bottom: var(--s2); font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-display); line-height: 1; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
 .up-figure .up-big { font-size: var(--fs-title1); }
 .up-split { align-items: center; min-height: 46svh; }
 .up-split > .is-r { padding-left: var(--s5); }
 .up-say { padding-bottom: 0; }
 .up-say p, .up-say .up-lead { max-width: 26em; }
-.up-bank { padding-block: var(--s7); }
+.up-bank { padding-block: var(--s8); }
+@media (min-width: 901px) { .up-top > .is-r { padding-top: calc(var(--tap) + var(--s4)); } }
 .up-bank > .is-r h3, .up-bank > .is-l h3 { font-size: var(--fs-title1); }
 .up-bank .up-links { gap: 0; }
 .up-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
@@ -112,11 +117,10 @@ body.up .up-end a { color: inherit; font-weight: 600; }
 .up-hero:not(.is-live) .up-gates { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); }
 @media (min-width: 901px) { .up-hero:not(.is-live) .up-gates { position: absolute; left: 0; top: 68%; } }
 /* A short laptop window: one line of title, and wider gate names, so nothing meets the river. */
-@media (min-width: 901px) and (max-height: 760px) {
+@media (min-width: 901px) and (max-height: 760px), (min-width: 901px) and (max-width: 1180px) {
   .up-hero__words { width: 86%; top: var(--s5); }
   .up-hero__words h1 { max-width: none; }
   .up-hero__words p { max-width: 38em; }
-  .up-gate { max-width: 200px; }
   .up-hero__foot { bottom: var(--s3); }
 }
 @media (min-width: 901px) and (max-width: 1180px) { .up-course h1 { font-size: var(--fs-title1); } }

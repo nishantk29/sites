@@ -37,7 +37,7 @@ void main(){
  }
  d+=wob*.55;
  // the land changes colour with each place the river passes
- vec3 land=zc[0]; float lip=(noise(vec2(c*.012,3.))-.5)*70.+(noise(vec2(c*.05,9.))-.5)*14.;
+ vec3 land=zc[0]; float lip=(noise(vec2(c*.012,3.))-.5)*48.+(noise(vec2(c*.05,9.))-.5)*12.;
  for(int i=1;i<6;i++) land=mix(land,zc[i],clamp((down+lip-ze[i-1])*dpr,0.,1.));
  vec3 l2=dark>.5?land*1.35+.012:mix(land,pow(land,vec3(1.5)),.7);
  vec3 l3=dark>.5?land*1.75+.025:pow(land,vec3(1.95));

@@ -139,7 +139,7 @@ export function renderPolicy(guide, id) {
     LEAVE(land),
     stretch(land, '', block(`Where it stood on <time datetime="${esc(d.now.asOf)}">${esc(formatDate(d.now.asOf))}</time>`, lead(cite, d.now))),
     d.split ? stretch(land, ...d.split.slice(0, 2).map((x) => `<p><span class="up-big">${esc(x.value)}</span> ${esc(x.label)}${cite.mark(x.s)}</p>`), { cls: ' up-split', attrs: ` data-share="${(d.split[0].amount / (d.split[0].amount + d.split[1].amount)).toFixed(3)}"` }) : '',
-    stretch(land, block('What it costs, and who pays', items(cite, d.money)), d.trial ? block('What has been tried', lead(cite, d.trial)) : ''),
+    stretch(land, block('What it costs, and who pays', items(cite, d.money)), d.trial ? block('What has been tried', items(cite, [d.trial])) : ''),
     stretch(land, block('The case for', items(cite, d.for)), block('The case against', items(cite, d.against))),
     stretch(land, block('What is not settled', items(cite, d.unclear)), block('Learn the parts', links(d.parts.map((pid) => guide.parts.find((p) => p.id === pid)).map((p) => [`/government/${p.id}/`, p.title, p.line])))),
   ].join('');
