@@ -1542,6 +1542,15 @@
     },
     {
       "id": "R-173",
+      "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/ink.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-174",
       "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1550,7 +1559,7 @@
       "note": "Released on the owner's yes, 2026-12-24. Still not listed on Game Night."
     },
     {
-      "id": "R-174",
+      "id": "R-175",
       "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
       "source": "owner ask 2026-12-23",
       "scope": "all",

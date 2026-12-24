@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { std, mesh, out, clamp } from './kit.js';
 
 // Same order as the scorecard rows and the key in site.css (.key).
-const COLOURS = ['#14955a', '#2563d9', '#eb9500', '#d81e3a', '#68707d'];
+const COLOURS = ['#14955a', '#2563d9', '#eb9500', '#d81e3a', '#68707d', '#b4bac3'];
 const COLS = 12, SIZE = 0.21, STEP = 0.25;
 
 export function tally({ rows = [] }) {
