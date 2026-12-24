@@ -490,6 +490,8 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Both lines of the sign stay in the picture when the strip is shallow. */
+  object-position: 50% 0;
 }
 .sign > * {
   opacity: 0;
@@ -969,6 +971,38 @@ kbd {
   }
   .setup .band {
     padding-bottom: var(--s4);
+  }
+}
+/* A small phone with the browser's bars showing: two rows of services stand clear of the buttons at the foot. */
+@media (max-width: 39.99rem) and (max-height: 42rem) {
+  .setup .sign {
+    height: 5.75rem;
+  }
+  .setup .band {
+    gap: var(--s2);
+  }
+  /* The tick shares its column with the padding, so a long name takes two lines and not three. */
+  .setup-services-q .tile {
+    padding-right: var(--s2);
+  }
+  .setup-services-q .tile-check {
+    align-self: end;
+    margin-left: calc(-1 * var(--s5));
+  }
+  .setup .hero {
+    padding-top: var(--s3);
+  }
+  .setup .hero-words {
+    gap: var(--s2);
+  }
+  .setup-services-q {
+    padding-top: var(--s2);
+  }
+  .setup .hero .page-h {
+    font-size: var(--nk-fs-h1);
+  }
+  .setup-intro {
+    font-size: var(--nk-fs-body);
   }
 }
 /* On a laptop the sign is a little shorter and the words stand side by side, so the first services show without scrolling. */

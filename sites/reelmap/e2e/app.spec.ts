@@ -33,6 +33,23 @@ test.describe('first run', () => {
     }
   });
 
+  test('the buttons at the foot never cover the services on the first screen', async ({ page }) => {
+    test.skip(!preview, 'uses sample services');
+    await page.evaluate(() => localStorage.clear());
+    // An iPhone SE with the browser's bars showing, a phone, and two short laptops, with how many services stand clear.
+    await page.goto('/');
+    await expect(page.locator('.setup-services-q .tile').first()).toBeVisible();
+    await page.evaluate(() => document.getElementById('banner')?.remove()); // only the preview build has this line
+    for (const [width, height, least] of [[375, 548, 4], [375, 667, 6], [430, 739, 6], [1280, 640, 12], [1280, 720, 12]] as const) {
+      await page.setViewportSize({ width, height });
+      const clear = await page.evaluate(() => {
+        const foot = document.querySelector('.setup-bar')!.getBoundingClientRect().top;
+        return [...document.querySelectorAll('.setup-services-q .tile')].filter((t) => t.getBoundingClientRect().bottom <= foot).length;
+      });
+      expect(clear, `${width}x${height}`).toBeGreaterThanOrEqual(least);
+    }
+  });
+
   test.skip(!preview, 'uses sample services');
 
   test('asks which services you pay for and your VPN, saves them, then shows the search', async ({ page }) => {
