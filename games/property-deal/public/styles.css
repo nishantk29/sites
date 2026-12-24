@@ -157,15 +157,14 @@
   .pd-goal__bar{display:none}
   .screen.pd-table{gap:var(--f-s2)}
   .pd-town:not(.pd-town--small){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pd-town:not(.pd-town--small) .pd-lot{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:var(--f-s1)}
-  .pd-lot > .pd-slots{justify-self:end}
-  .pd-lot .pd-head{grid-column:1 / -1;justify-self:stretch;padding:var(--f-s1)}
+  .pd-town:not(.pd-town--small) .pd-lot{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:var(--f-s1)}
+  .pd-lot .pd-head{flex:1 0 100%;padding:var(--f-s1)}
   .pd-town:not(.pd-town--small) .pd-art{display:none}
   .pd-town:not(.pd-town--small) .pd-lot > .pd-slots{padding:0}
   .pd-town:not(.pd-town--small) .pd-slot{width:7px;height:14px}
-  .pd-lot__rent{justify-self:start;padding:0}
+  .pd-lot__rent{padding:0}
   .pd-lot__rent .pd-big{font-size:var(--f-fs-h3)}
-  .pd-lot__built{grid-column:1 / -1}
+  .pd-lot__built{flex:1 0 100%}
 }
 /* the narrowest phones: the number says enough */
 @media (max-width:379px){
