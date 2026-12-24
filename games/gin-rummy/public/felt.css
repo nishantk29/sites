@@ -80,3 +80,6 @@
   .ft-felt{box-shadow:none;clip-path:none;border-radius:var(--f-r-card);padding:var(--f-s2)}
   .ft-grid--solo{grid-template-rows:1fr;grid-template-areas:"felt dock"}
 }
+
+/* the button that carries the game on stays on screen while a long score or setup screen scrolls under it */
+.ft-pin{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}

@@ -172,7 +172,7 @@ const screens = {
       h('label', { class: 'ew-field' }, h('span', { class: 'f-text' }, 'How many seats'), count),
       names,
       levelBox(),
-      btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`))));
+      h('div', { class: 'ft-pin' }, btn('Deal the cards', () => startGame(mode, inputs.map((i, k) => i.value.trim() || `Player ${k + 1}`)))));
   },
 
   table: () => {
