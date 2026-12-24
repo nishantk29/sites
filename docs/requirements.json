@@ -1539,6 +1539,15 @@
       "check": "scripts/kit.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-173",
+      "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/ink.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
