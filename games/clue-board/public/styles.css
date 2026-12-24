@@ -149,8 +149,6 @@ button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-r
 @media (min-width:100rem) and (min-height:50rem){html[data-tv] .f-wrap > *{zoom:1.35}}
 .role-screen .scores{gap:var(--f-s3)}
 .role-screen .score-val{font-size:var(--f-fs-xl)}
-.pwa-bar{border:0;border-radius:var(--f-r-inset);box-shadow:none}
-body{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
 
 /* The table look: Top Rung wears a slate blue at the top and the foot (table.css). */
 body.f-std{--f-band:#1F3247}
