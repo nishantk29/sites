@@ -1,0 +1,162 @@
+{
+ "id": "class-size",
+ "checked": "2026-12-24",
+ "line": "A State law requires smaller classes, so the mayor cannot drop the idea. Albany also sets the deadline.",
+ "what": {
+  "text": "A 2022 State law caps how many pupils can be in a class. The City must reach it in stages, with more teachers and more classroom space.",
+  "s": [
+   "delay"
+  ]
+ },
+ "route": [
+  {
+   "body": "legislature",
+   "does": "Wrote the law and agreed in 2026 to give two more years.",
+   "s": [
+    "delay",
+    "schools:sen"
+   ]
+  },
+  {
+   "body": "governor",
+   "does": "Signed off on the extension as part of the deal.",
+   "s": [
+    "delay"
+   ]
+  },
+  {
+   "body": "mayor",
+   "does": "Asked for more time, and decides how much money goes to it.",
+   "s": [
+    "delay",
+    "budget:charter236"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The school system hires teachers and builds or converts rooms.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts the budget that pays.",
+   "s": [
+    "budget:charter254"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The mayor’s May budget put $122 million into hiring 1,000 teachers, and added $1.5 billion for building space.",
+   "s": [
+    "delay"
+   ]
+  },
+  {
+   "text": "The delay was counted on to save hundreds of millions of dollars.",
+   "s": [
+    "delay"
+   ]
+  },
+  {
+   "text": "Officials had earlier said about 6,000 more teachers would be needed.",
+   "s": [
+    "delay"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "73.4% of classes met the limits in the count announced November 13, 2026, above the 70% required this school year. Full compliance is now due in 2029-30.",
+  "s": [
+   "nov",
+   "delay"
+  ]
+ },
+ "for": [
+  {
+   "text": "The city teachers’ union calls the extension the fastest way to make the law real, if the City commits.",
+   "s": [
+    "delay"
+   ]
+  },
+  {
+   "text": "Most classes that miss the limit are over by only one to three pupils, so the gap can be closed.",
+   "s": [
+    "plan"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Crowded schools in better-off areas stand to gain most, which raises fairness concerns.",
+   "s": [
+    "delay"
+   ]
+  },
+  {
+   "text": "A class size advocate says the City’s space plan names no school that will get more room.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "text": "The teachers’ union says there is no clear plan to hire enough staff.",
+   "s": [
+    "plan"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Whether the later steps can be met with the money set aside is not shown.",
+   "s": [
+    "plan",
+    "delay"
+   ]
+  }
+ ],
+ "parts": [
+  "schools",
+  "albany",
+  "budget"
+ ],
+ "sources": {
+  "delay": {
+   "title": "Lawmakers to give Mamdani a two-year extension on class sizes",
+   "publisher": "Chalkbeat",
+   "url": "https://www.chalkbeat.org/newyork/2026/06/01/nyc-class-size-law-delay-albany-uft-deal/",
+   "date": "2026-06-01"
+  },
+  "nov": {
+   "title": "Public schools surpass State class size target",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-announces-nyc-public-schools-surpass-state-class-s",
+   "date": "2026-11-13"
+  },
+  "plan": {
+   "title": "City’s class size plan delays full compliance to 2030",
+   "publisher": "News 12",
+   "url": "https://bronx.news12.com/2026/06/12/nyc-unveils-class-size-plan-delays-full-compliance-to-2030-amid-cost-and-space-challenges/2j9FW3zNtQwMZAPlx6tJnI",
+   "date": "2026-06-12"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "schools:sen": {
+   "title": "New law gives the city more time on class sizes",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/newsroom/press-releases/2026/joseph-p-addabbo-jr/addabbo-announces-new-law-provide-new-york-city",
+   "date": "2026-07-21"
+  },
+  "budget:charter236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  }
+ }
+}

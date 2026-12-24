@@ -7,7 +7,7 @@ import { rd, stripCss, ALL_CSS, inlineStyles } from './lib.mjs';
 test('no stylesheet, inline style or script mentions --dur-scale (removed 2026-10-29)', () => {
   for (const f of ALL_CSS) assert.doesNotMatch(rd(f), /--dur-scale/, f);
   assert.doesNotMatch(inlineStyles(rd('public/index.html')), /--dur-scale/);
-  for (const f of ['games.js', 'shelf.js', 'pwa-install.js', 'app.js']) assert.doesNotMatch(rd('public/' + f), /--dur-scale/, f);
+  for (const f of ['games.js', 'shelf.js', 'app.js']) assert.doesNotMatch(rd('public/' + f), /--dur-scale/, f);
 });
 test('the family durations are plain values', () => {
   assert.match(rd('public/family.css'), /--f-dur-fast:160ms/);

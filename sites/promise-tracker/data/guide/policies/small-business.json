@@ -1,0 +1,126 @@
+{
+ "id": "small-business",
+ "checked": "2026-12-24",
+ "line": "More than 50 reforms were announced. A December report found no public count of how many are done.",
+ "what": {
+  "text": "Cut fines and paperwork for small businesses, speed permits, and give them more one-on-one help.",
+  "s": [
+   "eo",
+   "report"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Signed Executive Order 18 and named a small business lead.",
+   "s": [
+    "eo",
+    "czar"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "Small Business Services runs the help program; other agencies change their rules.",
+   "s": [
+    "eo",
+    "report"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Must pass the changes that are written into law.",
+   "s": [
+    "report",
+    "laws-and-rules:leg"
+   ]
+  },
+  {
+   "body": "albany",
+   "does": "Some permit and license changes need the State.",
+   "s": [
+    "report"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "It announced $8.4 million in grants to community groups.",
+   "s": [
+    "report"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "More than 50 reforms were announced in July 2026 and some are in place. A December report found no public count of those done, or of progress on the pledge to halve fines and fees.",
+  "s": [
+   "eo",
+   "report"
+  ]
+ },
+ "for": [
+  {
+   "text": "Fewer permits and clearer help save owners time and fines.",
+   "s": [
+    "eo"
+   ]
+  },
+  {
+   "text": "The Manhattan Chamber of Commerce calls the package a strong start.",
+   "s": [
+    "report"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The head of a hospitality industry group says he was extremely underwhelmed by how few fines and hurdles were cut.",
+   "s": [
+    "report"
+   ]
+  },
+  {
+   "text": "A December news report notes that the package has no schedule for all of its reforms.",
+   "s": [
+    "report"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "No single definition of a small business has been set.",
+   "s": [
+    "report"
+   ]
+  }
+ ],
+ "parts": [
+  "agencies",
+  "council"
+ ],
+ "sources": {
+  "eo": {
+   "title": "Executive Order 18, Open for Small Business",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/07/executive-order-no--18",
+   "date": "2026-07-20"
+  },
+  "report": {
+   "title": "NYC’s 50 small business reforms face a measurement test",
+   "publisher": "Business News NYC",
+   "url": "https://businessnewsnyc.com/nycs-50-small-business-reforms-face-a-measurement-test/",
+   "date": "2026-12-01"
+  },
+  "czar": {
+   "title": "Mayor appoints Mom-and-Pop Czar",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-appoints-delia-awusi-as-mom-and-pop-czar",
+   "date": "2026-04-07"
+  },
+  "laws-and-rules:leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  }
+ }
+}

@@ -203,14 +203,6 @@ button:disabled{opacity:.5;cursor:default}
 
 .noscript{margin:var(--f-s4) 0 0;color:var(--muted);font-size:var(--f-fs-sm)}
 
-/* install banner (pwa-install.js injects its own style; these win on specificity): one card, the primary filled */
-:root{--pwa-bg:var(--f-bg);--pwa-fg:var(--f-ink);--pwa-accent:var(--f-accent)}
-.pwa-bar{flex-wrap:wrap;border:2px solid var(--f-ink);border-radius:var(--f-r-inset);box-shadow:none}
-.pwa-bar span{flex:1 1 12rem}
-.pwa-bar button{font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:700;white-space:nowrap;border-radius:var(--f-r-inset);min-height:var(--f-btn-h)}
-.pwa-bar button.pwa-go{background:var(--f-accent);color:var(--f-on-accent);border:2px solid var(--f-accent)}
-.pwa-bar button.pwa-x{background:transparent;color:var(--f-ink);border:0;text-decoration:underline;text-underline-offset:5px}
-
 /* reduced motion: the boxes and buttons do not move or ease at all (their hover and press lifts are only set with motion allowed) */
 @media (prefers-reduced-motion:reduce){.box,.f-btn{transition:none}}
 
