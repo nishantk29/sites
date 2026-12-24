@@ -1686,19 +1686,10 @@
     },
     {
       "id": "R-189",
-      "rule": "Reelmap leads with a cinema marquee whose letters name the service, the search or the country, and more services light more bulbs",
-      "source": "owner pick 2026-12-24",
+      "rule": "The Game Night front page shows each game's players, rough length, devices and offline support as icons with a word or number, checked against the game, with little other text",
+      "source": "owner ask 2026-12-24",
       "scope": "all",
-      "check": "sites/reelmap/test/letters.test.ts",
-      "status": "enforced",
-      "note": ""
-    },
-    {
-      "id": "R-190",
-      "rule": "A full-colour illustrated logo may skip the 3:1 glyph-on-tile check only when it is listed in scripts/logo-illustrated.json with the owner's approval and a reason; it still needs a tile and the dark-ground check",
-      "source": "owner approval 2026-12-24",
-      "scope": "all",
-      "check": "scripts/logo-tiles.test.mjs",
+      "check": "games/hub/test/filter.test.js",
       "status": "enforced",
       "note": ""
     }

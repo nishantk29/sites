@@ -10,7 +10,7 @@ const win = loadPage();
 
 test('every tile comes from one template: the same markup, colour arrives only as custom properties', () => {
   const html = visibleGames().map((g) => win.gnShelf.tile(g)).join('');
-  for (const part of ['class="item"', 'class="box"', 'class="cover"', 'class="art"', 'class="name"', 'class="note"', 'class="off"']) assert.ok(html.includes(part), part);
+  for (const part of ['class="item"', 'class="box"', 'class="cover"', 'class="art"', 'class="name"', 'class="glance"', 'class="fact"']) assert.ok(html.includes(part), part);
   assert.equal((html.match(/<li class="item">/g) || []).length, visibleGames().length);
   for (const g of visibleGames()) assert.match(html, new RegExp(`data-id="${g.id}" style="--cl:#[0-9A-F]{6};--tl:#[0-9A-F]{6};--cd:#[0-9A-F]{6};--td:#[0-9A-F]{6}"`), g.name);
   assert.deepEqual(rulesFor(css, /\.g-|\.mafia|\.quest|\.gilded|\.brass|\.odd/).map((r) => r.sel), [], 'no per-game rules');
