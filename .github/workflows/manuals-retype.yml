@@ -26,11 +26,29 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
         working-directory: .
+      - name: Which job is this
+        id: mode
+        run: echo "m=$(head -c 5 import/retype-batch.txt)" >> "$GITHUB_OUTPUT"
+      - name: Rebuild night 1 undo list
+        if: steps.mode.outputs.m == 'undo1'
+        run: |
+          npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model, type FROM docs" > all.json
+          node import/rebuild-undo.mjs all.json retype-undo-night1.sql
+          wc -l retype-undo-night1.sql
+      - uses: actions/upload-artifact@v4
+        if: steps.mode.outputs.m == 'undo1'
+        with:
+          name: retype-undo-night1
+          path: sites/manuals/retype-undo-night1.sql
+          retention-days: 90
       - name: Read the unsorted rows
+        if: steps.mode.outputs.m != 'undo1'
         run: npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model FROM docs WHERE type = 'Everything else'" > rows.json
       - name: Count what would be sorted
+        if: steps.mode.outputs.m != 'undo1'
         run: node import/retype.mjs rows.json retype.sql
       - name: Apply
+        if: steps.mode.outputs.m != 'undo1'
         run: |
           if grep -q '^apply' import/retype-batch.txt; then
             npx wrangler d1 execute manuals-library --remote --yes --json --file retype.sql > retype.json
@@ -38,7 +56,7 @@ jobs:
             npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
       - name: Keep the way back, undo.sql puts exactly these rows back
-        if: always()
+        if: always() && steps.mode.outputs.m != 'undo1'
         uses: actions/upload-artifact@v4
         with:
           name: retype-undo
