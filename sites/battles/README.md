@@ -7,7 +7,7 @@ A merge to `main` that changes this folder deploys it (`.github/workflows/deploy
 What is here:
 
 - **Cannae, 216 BC** (`/cannae/`): a Roman floor mosaic that plays the battle in six chapters. Play, pause, speed, a slider to any moment, Back and Next between chapters, drag to turn, pinch or Ctrl and wheel to zoom, name tags on or off, and a button that hands the camera back. Below the picture: how to read it, the numbers, what happened next, where historians disagree, a note on the art, and the sources.
-- **Home** (`/`): one full screen to each battle, painted by `public/js/scenes.js` in its own colours and light, with its strategy; then a map and list filtered by strategy, age and place.
+- **Home** (`/`): one full screen to each battle, with a moving picture made in a craft of its own place (`public/js/plates/`, played by `public/js/plates.js`) and its strategy; then a map and list filtered by strategy, age and place.
 - **Help** (`/help/`) and a 404 page.
 
 The other nine battles (Red Cliffs, Agincourt, First Panipat, Siege of Malta, Austerlitz, Ayacucho, Gettysburg, Adwa, Midway) each have their own page, art file and tests here, built the same way. `NOTES.md` says how a battle plugs in and who owns which file.
@@ -35,6 +35,7 @@ npm test                                     # node --test test/*.test.mjs
 
 - `npm test`: the Worker's headers, policy and address (`test/worker.test.mjs`), the timeline and Cannae's history (`test/battle.test.mjs`), each other battle's own test, and the home page (`test/home.test.mjs`: all ten battles listed, only ready ones linked, every map position inside its place's box).
 - `test/e2e/play.mjs`: plays the whole battle in Chromium at laptop and phone size with every control and saves screenshots of the opening, the encirclement and the end. It serves `public/` itself. Run it as `PW_DIR=<folder that holds node_modules/playwright> node test/e2e/play.mjs <screenshot folder> [light|dark]`; `QUICK=1` skips the full play. It takes about twelve minutes without a graphics card.
+- `test/e2e/plates.mjs`: takes the last moment of each home page picture (`public/plates/`: wide, square, and a strip for the opening). Run it after a picture changes.
 - `test/e2e/stills.mjs`: takes one still of each ready battle (`public/stills/<slug>.webp`) for its row on the home page. Run it after a battle's art changes, then `node pages.mjs`. A ready battle without a still is listed in words only.
 
 ## Not done
