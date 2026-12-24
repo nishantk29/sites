@@ -1,5 +1,5 @@
 {
   "name": "Power",
-  "desc": "What a new power plant has to charge",
+  "desc": "How the power system works, from the plant to your plug.",
   "descFrom": "public/index.html"
 }
