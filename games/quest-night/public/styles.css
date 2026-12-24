@@ -529,7 +529,7 @@ html,body{overflow-x:clip}
 
 /* The deal opens to the face-down card: on short phones it fits above the tab bar, so nobody scrolls to find it
    (playtest feedback, 2026-10-28). The card stays hidden; only its size changes. */
-.reveal-stage .rcard{width:min(100%, 360px, calc((100svh - var(--reveal-reserve, 17rem)) * 63 / 88))}
+.reveal-stage .rcard{width:min(100%, 360px, max(11.5rem, calc((100svh - var(--reveal-reserve, 17rem)) * 63 / 88)))}
 @media (max-height:700px){.reveal-stage{gap:var(--f-s2)}.reveal-stage .phase-title{font-size:var(--f-fs-xl)}.reveal-stage>.say{display:none}}
 
 /* The table look: Quest Night wears a royal blue at the top and the foot (table.css). */
@@ -549,3 +549,25 @@ body.f-std{--f-band:#17317E}
 .f-std .home .f-pane--lead .f-hero{min-height:0}
 .f-std .home .home-paths{width:min(100%,32rem)}
 @media (min-width:40rem){.f-std .home .home-hero .f-hero::before{max-width:min(24rem,60vh)}}
+
+/* Short phones (an iPhone with Safari's bars showing): the whole card and the pinned button fit on the first screen. */
+@media (max-height:760px) and (max-width:1099px){
+  .reveal-stage{--reveal-reserve:20rem}
+  .reveal-stage>.phase-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .layout .stage.reveal-stage{padding-block:var(--f-s2)}}
+.stage>.sticky-act.dock.is-two{grid-template-columns:1fr 1.4fr}
+/* ...and the front page shows its Host button without scrolling: a shorter picture, no sample game. */
+@media (max-height:760px) and (max-width:1099px){
+  .f-std .home .home-hero .f-hero::before{aspect-ratio:12 / 5}
+  .f-std .home .home-hero .home-art{display:none}}
+
+/* Card faces, quest numbers and the red and blue blocks stay dark in both themes, so their ink stays light. In light mode the
+   page ink is navy, which was unreadable on them. */
+.rcard-face,.seal,.chip.is-out,.tabbar .badge,.banner,.reveal-h,.choice{--f-ink:#F1F9F5;--f-muted:color-mix(in srgb,#F1F9F5 76%,transparent)}
+.rcard-face,.reveal-h,.choice{color:var(--f-ink)}
+/* narrow phones: both choices stay on the screen */
+.choice-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:389px){.choice-pair .choice{padding-inline:var(--f-s1);font-size:var(--f-fs-lg)}}
+/* very short phones: the two pinned buttons share a row so the table behind them stays in reach */
+@media (max-height:600px){.stage>.sticky-act:has(>button+button){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .stage>.sticky-act>button{min-width:0;white-space:normal}}
