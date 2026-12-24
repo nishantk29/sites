@@ -152,7 +152,7 @@ const LAST = {
 function fix(id, n) {
   const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
   const last = LAST[f.end] || LAST.ask, say1 = end ? t(f.told || last.say) : told1(step), note = !end && step.note ? t(step.note) : '';
-  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade}"></div><div class="side">
+  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade}"></div><div class="side${say1.length + note.length > 110 || (end && lang === 'ml') ? ' much' : ''}">
     ${(f.all && !f.kinds) || end ? '' : kinds()}
     ${end ? '' : `<p class="count" aria-label="${esc(t('step.of', { n, total: all.length }))}">${all.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('')}</p>`}
     <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
@@ -165,7 +165,7 @@ function fix(id, n) {
   main.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; store.set('phone', kind); location.hash === `#${id}` ? show() : location.replace(`#${id}`); }));
 }
 function roll(stage, step, look, g, end = false) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   film = play(stage, step, look, g, { still: still.matches || end, onstate: face });
   if (end) { film.seek(film.dur); return; }

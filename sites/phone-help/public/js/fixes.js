@@ -256,7 +256,7 @@ export const FIXES = {
     checked: { in: { on: day, urls: ['https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2022-0026&pageid=PUBVLNOTES02'] }, ae: { on: day, urls: ['https://csc.gov.ae/en/w/two-factor-authentication'] }, uk: { on: day, urls: ['https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/use-a-strong-and-separate-password-for-email'] } },
   },
   vpn: {
-    color: '#19b5c9', ink: '#00252b', shade: '#0a8fa1', hand: 0, end: 'know',
+    color: '#5a2742', ink: '#ffffff', shade: '#3d1529', hand: 0, end: 'know',
     all: [tell('vpn.1', 'tunnel'), tell('vpn.2', 'watcher'), tell({ ae: 'vpn.ae3', in: 'vpn.any3', none: 'vpn.any3' }, 'lawful'), tell('vpn.4', 'waithome')],
     checked: { ae: { on: day, urls: ['https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines', 'https://www.uaelegislation.gov.ae/en/legislations/1526/download'] }, sg: { on: day, urls: ['https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2024-011'] } },
   },
