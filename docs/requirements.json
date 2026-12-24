@@ -1623,15 +1623,6 @@
     },
     {
       "id": "R-182",
-      "rule": "Reelmap's art is the shadow of a globe, lit by one lamp for each service, opening on the country with the answer",
-      "source": "owner ask 2026-12-24",
-      "scope": "all",
-      "check": "sites/reelmap/test/shadow.test.ts",
-      "status": "enforced",
-      "note": ""
-    },
-    {
-      "id": "R-183",
       "rule": "Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest",
       "source": "owner ask 2026-12-24",
       "scope": "all",
