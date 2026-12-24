@@ -15,6 +15,8 @@ export const h = (tag, attrs = {}, ...kids) => {
   return el;
 };
 export const btn = (label, onclick, look = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${look}`, onclick, ...extra }, label);
+// The address as it is shown, cut where a line may break (after a slash or "="), so a narrow card never splits the room code.
+export const linkParts = (url) => url.replace(/^https?:\/\//, '').split(/(?<=[/=])/);
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // Every message a host or joiner can meet, worded once. Games with their own room rules use these strings too.
@@ -120,7 +122,7 @@ export function codeCard({ code, url, gameName = document.title, note = 'Scan th
     h('p', { class: 'rm-big', 'aria-hidden': 'true' }, code),
     qr,
     h('p', { class: 'rm-note' }, note),
-    h('p', { class: 'rm-link' }, url.replace(/^https?:\/\//, '')),
+    h('p', { class: 'rm-link' }, linkParts(url).map((part, i) => (i ? [h('wbr'), part] : part))),
     h('div', { class: 'f-btn-row rm-share' }, btn('Copy link', copy), navigator.share ? btn('Share link', share) : null));
 }
 
