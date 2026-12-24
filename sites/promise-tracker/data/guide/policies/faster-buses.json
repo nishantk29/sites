@@ -1,0 +1,174 @@
+{
+ "id": "faster-buses",
+ "checked": "2026-12-24",
+ "line": "Unlike free fares, most of this is in City Hall’s hands, because the City controls the streets even though the MTA runs the buses.",
+ "what": {
+  "text": "Bus lanes, signals that favor buses and better loading rules on 50 busy corridors, plus a new rapid route on Flatbush Avenue by 2030.",
+  "s": [
+   "plan"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Sets the priority and backs each street plan.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The Transportation Department designs and paints the lanes and sets the signals.",
+   "s": [
+    "plan",
+    "transit:dot"
+   ]
+  },
+  {
+   "body": "mta",
+   "does": "Runs the buses and plans the corridors with the City.",
+   "s": [
+    "plan",
+    "transit:nyct"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Funds the Transportation Department.",
+   "s": [
+    "transit:council"
+   ]
+  },
+  {
+   "body": "community-board",
+   "does": "Is consulted on street changes in its district.",
+   "s": [
+    "borough-neighborhood:cau"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The bus plan’s public summary gives no total price or funding source.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "text": "The mayor’s first budget put new money into Transportation Department staff, according to a transit news site.",
+   "s": [
+    "blog"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "Lanes on Flatbush Avenue, 116th Street and Fordham Road were finished by December 2026. Most of the 50 corridors are not done. The average city bus still moved at 8.2 miles an hour in November.",
+  "s": [
+   "flat",
+   "fordham",
+   "speed"
+  ]
+ },
+ "for": [
+  {
+   "text": "The City’s target is 20% faster buses on those corridors, cutting some trips by up to six minutes.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "text": "Better lanes help riders without anyone paying more at the farebox.",
+   "s": [
+    "plan"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Some Flatbush Avenue shop owners say lost curb space hurts pickups and deliveries, with business down about 30%. That is their own figure.",
+   "s": [
+    "shops"
+   ]
+  },
+  {
+   "text": "The citywide speed figure has not yet moved.",
+   "s": [
+    "speed"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "How much faster the 50 corridors are has not been published.",
+   "s": [
+    "speed",
+    "plan"
+   ]
+  }
+ ],
+ "parts": [
+  "transit",
+  "agencies",
+  "borough-neighborhood"
+ ],
+ "sources": {
+  "plan": {
+   "title": "Next Stop: fast buses, better service (overview)",
+   "publisher": "NYC Department of Transportation and MTA",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/next-stop-fast-buses-better-service-overview.pdf",
+   "date": "2026-07-08"
+  },
+  "flat": {
+   "title": "Faster buses on Flatbush Avenue",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-delivers-faster-buses-on-flatbush-avenue--laying-g",
+   "date": "2026-11-17"
+  },
+  "fordham": {
+   "title": "Fordham Road project completed",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/12/fast-buses--mayor-mamdani-completes-long-delayed-fordham-road-of",
+   "date": "2026-12-11"
+  },
+  "speed": {
+   "title": "MTA bus speed figures, November 2026",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://www.mta.info/document/228881",
+   "date": "2026-12-11"
+  },
+  "blog": {
+   "title": "Mamdani’s streets plan",
+   "publisher": "Streetsblog NYC",
+   "url": "https://nyc.streetsblog.org/2026/12/01/zohran-mamdani-streets-master-plan",
+   "date": "2026-12-01"
+  },
+  "shops": {
+   "title": "Park Slope store owners blame Flatbush Avenue redesign for struggles",
+   "publisher": "News 12",
+   "url": "https://bronx.news12.com/faster-buses-slower-business-park-slope-store-owners-blame-flatbush-avenue-redesign-for-struggles",
+   "date": "2026-08-19"
+  },
+  "transit:dot": {
+   "title": "Ferries and buses",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/html/ferrybus/ferrybus.shtml"
+  },
+  "transit:nyct": {
+   "title": "New York City Transit",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://www.mta.info/agency/new-york-city-transit"
+  },
+  "transit:council": {
+   "title": "Department of Transportation: fiscal 2027 executive plan",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/budget/wp-content/uploads/sites/54/2026/05/Department-of-Transportation.pdf",
+   "date": "2026-05-28"
+  },
+  "borough-neighborhood:cau": {
+   "title": "About community boards",
+   "publisher": "NYC Mayor’s Community Affairs Unit",
+   "url": "https://www.nyc.gov/site/cau/community-boards/about-commmunity-boards.page"
+  }
+ }
+}

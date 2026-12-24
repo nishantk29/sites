@@ -1,0 +1,192 @@
+{
+ "id": "build-homes",
+ "checked": "2026-12-24",
+ "line": "City Hall can finance and rezone on its own budget, with the Council. Reaching the full goal leans on tax breaks, credits and borrowing limits set in Albany and Washington.",
+ "what": {
+  "text": "200,000 new affordable homes and 200,000 existing ones preserved over ten years. The City calls the plan Block by Block.",
+  "s": [
+   "plan"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Wrote the plan and proposes the money.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts the budget that funds it, and votes on most rezonings.",
+   "s": [
+    "budget:charter254",
+    "housing:ulurp"
+   ]
+  },
+  {
+   "body": "planning",
+   "does": "Reviews zoning changes before they reach the Council.",
+   "s": [
+    "housing:ulurp"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Controls the property tax breaks that much new rental building depends on.",
+   "s": [
+    "mi"
+   ]
+  },
+  {
+   "body": "washington",
+   "does": "Federal low-income housing tax credits pay for part of many projects.",
+   "s": [
+    "plan"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City’s capital budget puts more than $22 billion into housing over five years, including public housing.",
+   "s": [
+    "plan"
+   ]
+  },
+  {
+   "text": "A policy group counts about $10 billion of that as new construction of affordable, supportive and senior housing, with most of the rest going to repairs and NYCHA.",
+   "s": [
+    "step"
+   ]
+  },
+  {
+   "text": "City money is paid for by borrowing, repaid from the City budget. Projects also use federal tax credits and private lenders.",
+   "s": [
+    "plan",
+    "step"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The plan came out on May 26, 2026. The City counts 13,121 new affordable homes in the year to June 2026, most of it before the plan.",
+  "s": [
+   "plan",
+   "mmr"
+  ]
+ },
+ "for": [
+  {
+   "text": "A nonprofit housing group strongly supports the goal and the plan for a new public loan fund that lends again as it is repaid.",
+   "s": [
+    "enterprise"
+   ]
+  },
+  {
+   "text": "The City calls these the largest housing goals in its modern history.",
+   "s": [
+    "plan"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "A policy group argues the budget is tens of billions of dollars short, and that borrowing enough would break the City’s debt limits.",
+   "s": [
+    "step"
+   ]
+  },
+  {
+   "text": "A Manhattan Institute writer argues costs, including wage rules tied to tax breaks, will hold back private building.",
+   "s": [
+    "mi"
+   ]
+  },
+  {
+   "text": "The Coalition for the Homeless says far too few of the homes are for people now in shelters.",
+   "s": [
+    "cfth"
+   ]
+  },
+  {
+   "text": "The real estate industry’s main group objects to requiring union labor agreements, saying they raise costs.",
+   "s": [
+    "rebny"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The City says it is confident of State help. The limits it would need raised have not all been raised.",
+   "s": [
+    "cnn",
+    "step"
+   ]
+  }
+ ],
+ "parts": [
+  "housing",
+  "land-use",
+  "budget"
+ ],
+ "sources": {
+  "plan": {
+   "title": "Block by Block: the housing plan",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/content/dam/nycgov/nyc-main/pdf/2026/block-by-block-report.pdf",
+   "date": "2026-05-26"
+  },
+  "mmr": {
+   "title": "Mayor’s Management Report, fiscal 2026: Housing Preservation and Development",
+   "publisher": "City of New York",
+   "url": "https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf",
+   "date": "2026-09-16"
+  },
+  "step": {
+   "title": "The big hole in Mamdani’s housing plan",
+   "publisher": "Step Two Policy",
+   "url": "https://www.steptwopolicy.org/post/the-big-hole-in-mamdani-s-housing-plan",
+   "date": "2026-07-31"
+  },
+  "enterprise": {
+   "title": "Testimony on the Block by Block housing plan",
+   "publisher": "Enterprise Community Partners",
+   "url": "https://www.enterprisecommunity.org/news/enterprise-testimony-new-york-citys-block-block-housing-plan",
+   "date": "2026-09-09"
+  },
+  "mi": {
+   "title": "Mamdani’s housing plan runs into the limits of its own politics",
+   "publisher": "Manhattan Institute",
+   "url": "https://thebiggerapple.manhattan.institute/p/mamdanis-housing-plan-runs-into-the",
+   "date": "2026-05-28"
+  },
+  "cfth": {
+   "title": "Testimony to the Council Housing Committee",
+   "publisher": "Coalition for the Homeless",
+   "url": "https://www.coalitionforthehomeless.org/wp-content/uploads/2026/09/Testimony_HB_Hearing.pdf",
+   "date": "2026-09-16"
+  },
+  "rebny": {
+   "title": "Mamdani rolls out $22B housing plan",
+   "publisher": "Bisnow",
+   "url": "https://www.bisnow.com/new-york/news/multifamily/mamdani-unveils-sweeping-housing-plan-eyes-more-property-takeovers-134725",
+   "date": "2026-05-26"
+  },
+  "cnn": {
+   "title": "Transcript: Mayor Mamdani on CNN’s The Source",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/05/transcript--mayor-mamdani-appears-on-cnn-s-the-source-with-kaitl",
+   "date": "2026-05-27"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "housing:ulurp": {
+   "title": "Public review",
+   "publisher": "NYC Department of City Planning",
+   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step5-ulurp-process.page"
+  }
+ }
+}

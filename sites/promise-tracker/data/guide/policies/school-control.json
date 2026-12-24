@@ -1,0 +1,123 @@
+{
+ "id": "school-control",
+ "checked": "2026-12-24",
+ "line": "Only Albany can change who runs the schools. The mayor campaigned on ending mayoral control, then asked to keep it.",
+ "what": {
+  "text": "Who runs the public schools. Under mayoral control the mayor picks the chancellor and most of the school board. This also covers help for homeless pupils.",
+  "s": [
+   "deal"
+  ]
+ },
+ "route": [
+  {
+   "body": "legislature",
+   "does": "Extends or changes mayoral control by State law.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "body": "governor",
+   "does": "Agreed the 2026 extension in the budget deal.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "body": "mayor",
+   "does": "Appoints the chancellor and a majority of the board while the law lasts.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The school system runs the program for pupils in shelter.",
+   "s": [
+    "shelter"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "Keeping or ending mayoral control has no price tag of its own in what we read.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "text": "The program for homeless pupils is paid for in school budgets and listed for 188 schools in 2026-27.",
+   "s": [
+    "shelter"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "In May 2026 the State budget deal extended mayoral control to June 2028 with no changes to the board. The homeless pupils’ program grew from 125 schools to 188. The campaign had named 230 in year one.",
+  "s": [
+   "deal",
+   "shelter"
+  ]
+ },
+ "for": [
+  {
+   "text": "A former City schools official argues one accountable mayor can coordinate agencies and act at scale.",
+   "s": [
+    "vital"
+   ]
+  },
+  {
+   "text": "The mayor and governor had sought four years of it.",
+   "s": [
+    "deal"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "A Brooklyn parent council president wanted more local say over school closures and mergers, and called the session deeply disappointing.",
+   "s": [
+    "deal"
+   ]
+  },
+  {
+   "text": "The teachers’ union president is a critic and wants more parent and educator voices.",
+   "s": [
+    "deal"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "What the mayor will ask for before June 2028 is not known.",
+   "s": [
+    "deal"
+   ]
+  }
+ ],
+ "parts": [
+  "schools",
+  "albany",
+  "mayor"
+ ],
+ "sources": {
+  "deal": {
+   "title": "Albany budget deal gives Mamdani a two-year mayoral control extension",
+   "publisher": "Chalkbeat",
+   "url": "https://www.chalkbeat.org/newyork/2026/05/20/ny-budget-deal-mayoral-control-school-funding-foundation-aid-mamdani-2026/",
+   "date": "2026-05-20"
+  },
+  "shelter": {
+   "title": "School budget memo for students in temporary housing, 2026-27",
+   "publisher": "NYC Public Schools",
+   "url": "https://www.nycenet.edu/offices/finance_schools/budget/DSBPO/allocationmemo/fy26_27/fy27_docs/fy2027_sam052.htm"
+  },
+  "vital": {
+   "title": "Mayoral control, parents and community schools (opinion by Christopher Caruso)",
+   "publisher": "Vital City",
+   "url": "https://www.vitalcitynyc.org/mamdani-mayoral-control-parents-community-schools.md",
+   "date": "2026-04-24"
+  }
+ }
+}

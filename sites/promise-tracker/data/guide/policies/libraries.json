@@ -1,0 +1,133 @@
+{
+ "id": "libraries",
+ "checked": "2026-12-24",
+ "line": "This one is City money, decided each year by the mayor and Council. No approval from Albany is needed.",
+ "what": {
+  "text": "Give the three public library systems half a percent of the City budget.",
+  "s": [
+   "base"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Proposes library funding.",
+   "s": [
+    "base",
+    "budget:charter236"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Negotiates and adopts the final amount.",
+   "s": [
+    "budget:charter254"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The adopted fiscal 2027 budget has $538 million for libraries, about 0.4% of the total.",
+   "s": [
+    "cs"
+   ]
+  },
+  {
+   "text": "Half a percent of an adopted budget of about $126 billion would be about $630 million.",
+   "s": [
+    "cs",
+    "comp"
+   ]
+  },
+  {
+   "text": "$31.7 million of the funding was made permanent, so it need not be fought for again each year.",
+   "s": [
+    "base"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The budget adopted in June 2026 raised library funding and stopped short of half a percent. The mayor says he is committed to reaching it.",
+  "s": [
+   "cs",
+   "base"
+  ]
+ },
+ "for": [
+  {
+   "text": "Permanent funding lets libraries hire and plan without an annual fight.",
+   "s": [
+    "pol"
+   ]
+  },
+  {
+   "text": "Library supporters have long asked for this share of the budget.",
+   "s": [
+    "base"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Budget watchdogs warn that the City already faces billions of dollars in future gaps. Their warning is about the whole budget, not libraries in particular.",
+   "s": [
+    "watch"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "No date has been set for reaching half a percent.",
+   "s": [
+    "base",
+    "cs"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "council"
+ ],
+ "sources": {
+  "base": {
+   "title": "Mayor baselines $31.7 million for public libraries",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-baselines--31-7-million-for-new-york-city-s-public",
+   "date": "2026-05-15"
+  },
+  "cs": {
+   "title": "What’s not in the New York City budget",
+   "publisher": "City & State",
+   "url": "https://www.cityandstateny.com/policy/2026/07/whats-not-new-york-city-budget/414581",
+   "date": "2026-07-01"
+  },
+  "comp": {
+   "title": "Comments on the fiscal 2027 adopted budget",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-fiscal-year-2027-adopted-budget"
+  },
+  "pol": {
+   "title": "Mamdani baselines library funding but falls short of campaign goal",
+   "publisher": "PoliticsNY",
+   "url": "https://politicsny.com/2026/05/15/book-it-mamdani-baselines-funding-in-budget-for-nyc-public-libraries-but-falls-short-of-campaign-goal/",
+   "date": "2026-05-15"
+  },
+  "watch": {
+   "title": "Budget watchdogs warn of a deeper crisis",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/politics/budget-watchdogs-crisis-mamdani-budget/",
+   "date": "2026-06-09"
+  },
+  "budget:charter236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  }
+ }
+}

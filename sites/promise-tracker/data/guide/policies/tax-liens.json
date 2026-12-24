@@ -1,0 +1,126 @@
+{
+ "id": "tax-liens",
+ "checked": "2026-12-24",
+ "line": "The campaign said end the sale. City Hall now plans one more in 2027 while a land bank is set up to replace the current system.",
+ "what": {
+  "text": "Each year or so the City sells the unpaid property tax and water debts of some buildings to a trust, which collects with interest. The promise was to stop doing that.",
+  "s": [
+   "ibo"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Decides whether to hold a sale while the law allows one. Paused it for 2026.",
+   "s": [
+    "ibo",
+    "news"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Wrote the laws that allow the sale, and passed 2026 laws creating a land bank.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The Finance Department sends notices and runs the sale.",
+   "s": [
+    "ibo"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "Sales brought the City $59 million to $129 million in years that had one, going back to 2017.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "For scale, property taxes were expected to bring about $35.3 billion in 2026.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "Skipping 2026 took about $80 million out of the expected revenue.",
+   "s": [
+    "ibo"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "There was no sale in 2026. On November 10 the City confirmed one for mid-2027, with more warning and outreach to owners. A land bank is meant to take over from 2029.",
+  "s": [
+   "news",
+   "ibo"
+  ]
+ },
+ "for": [
+  {
+   "text": "City officials say debts owed to the City need collecting, and most owners pay or make a plan once warned.",
+   "s": [
+    "news",
+    "ibo"
+   ]
+  },
+  {
+   "text": "The Finance Department says the trust pushes collection rather than foreclosure.",
+   "s": [
+    "ibo"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Sales in 2025 fell heavily on majority Black and Hispanic neighborhoods: 72% of the one to three family home liens.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "Critics say interest and fees can push owners far past what they first owed, and speed displacement.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "A coalition that wants the sale abolished says the promise has been dropped.",
+   "s": [
+    "news"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The land bank is new. How it will treat a home with unpaid debt will depend on rules not yet written or tested.",
+   "s": [
+    "ibo",
+    "news"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "council",
+  "agencies"
+ ],
+ "sources": {
+  "ibo": {
+   "title": "New York City’s tax lien sale",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-april-nycs-tax-lien-sale.pdf",
+   "date": "2026-04-01"
+  },
+  "news": {
+   "title": "Veering from campaign pledge, Mamdani brings back property lien sale for 2027",
+   "publisher": "Brownstoner",
+   "url": "https://www.brownstoner.com/real-estate-market/tax-lien-sale-foreclosure-debt-2027-sale-nyc-homeowner/",
+   "date": "2026-11-10"
+  }
+ }
+}

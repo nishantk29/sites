@@ -1,0 +1,148 @@
+{
+ "id": "home-insurance",
+ "checked": "2026-12-24",
+ "line": "The City can set this up largely through its own agencies, but it needs a partner to carry the risk and the Council to agree the money.",
+ "what": {
+  "text": "A City-backed insurance program for affordable and rent-stabilized buildings, meant to cost less than private cover.",
+  "s": [
+   "launch",
+   "june"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Announced it and puts City money behind it.",
+   "s": [
+    "launch",
+    "june"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The City’s housing and economic development agencies pick partners and design it.",
+   "s": [
+    "trade"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Has to approve the City’s money through the budget.",
+   "s": [
+    "critic",
+    "budget:charter254"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City has spoken of $100 million for the fund.",
+   "s": [
+    "amny"
+   ]
+  },
+  {
+   "text": "City officials expect about $500 million in savings for buildings over five years. That is an estimate, not a result.",
+   "s": [
+    "critic"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "In September 2026 the City told the Council it had 22 responses and would pick partners by the end of the year. No policy has been written.",
+  "s": [
+   "hearing"
+  ]
+ },
+ "for": [
+  {
+   "text": "Insurance is now a leading cost for affordable housing. One housing group reports a 169% rise in New York City projects since 2017.",
+   "s": [
+    "enterprise"
+   ]
+  },
+  {
+   "text": "The City says the program could issue policies for 20,000 homes in its first year and 100,000 by 2030.",
+   "s": [
+    "june"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "One industry writer argues the promised discount is untested, with no loss limit or reinsurance plan made public.",
+   "s": [
+    "critic"
+   ]
+  },
+  {
+   "text": "The same writer warns it could take the safer buildings and leave private insurers the harder ones.",
+   "s": [
+    "critic"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Who carries the loss after a bad year is not settled in what has been published.",
+   "s": [
+    "critic",
+    "hearing"
+   ]
+  }
+ ],
+ "parts": [
+  "housing",
+  "mayor"
+ ],
+ "sources": {
+  "launch": {
+   "title": "First of its kind insurance program announced",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/04/mamdani-administration-unveils-first-of-its-kind-insurance-progr",
+   "date": "2026-04-16"
+  },
+  "june": {
+   "title": "The administration takes on rising insurance costs",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/06/mamdani-administration-takes-on-skyrocketing-insurance-costs-wit",
+   "date": "2026-06-24"
+  },
+  "hearing": {
+   "title": "Council Housing Committee hearing on Block by Block",
+   "publisher": "Hearing Hearings (hearing summary)",
+   "url": "https://hearinghearings.nyc/hearings/committee-on-housing-and-buildings-block-by-block-mamdanis-housing-plan-2026-09-09",
+   "date": "2026-09-09"
+  },
+  "amny": {
+   "title": "Mamdani’s new rental agenda draws landlord backlash",
+   "publisher": "amNewYork",
+   "url": "https://amny.com/news/mamdanis-new-rental-agenda-landlord-backlash",
+   "date": "2026-07-17"
+  },
+  "critic": {
+   "title": "New York City plans to use taxpayer dollars to undercut private insurance market",
+   "publisher": "InvestmentNews",
+   "url": "https://www.investmentnews.com/life-insurance-and-annuities/new-york-city-plans-to-use-taxpayer-dollars-to-undercut-private-insurance-market/266182",
+   "date": "2026-04-16"
+  },
+  "enterprise": {
+   "title": "Testimony on the Block by Block housing plan",
+   "publisher": "Enterprise Community Partners",
+   "url": "https://www.enterprisecommunity.org/news/enterprise-testimony-new-york-citys-block-block-housing-plan",
+   "date": "2026-09-09"
+  },
+  "trade": {
+   "title": "NYC mayor eyes city-run insurance program for affordable housing",
+   "publisher": "Insurance Journal",
+   "url": "https://www.insurancejournal.com/news/east/2026/04/17/866400.htm",
+   "date": "2026-04-17"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  }
+ }
+}
