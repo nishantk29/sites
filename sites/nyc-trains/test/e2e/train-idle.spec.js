@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-// The trains are drawn on a canvas every frame. Scrolled out of view they must not be: nothing is there to see.
-test('the train canvas is not redrawn while the map is scrolled out of view, and is again when it returns', async ({ page }) => {
+// The trains are drawn on a canvas every frame. Scrolled out of view they are only looked at about four times a second (so none jumps
+// when the map returns), not every frame.
+test('the train canvas is drawn about four times a second at most while the map is scrolled out of view, and at full rate when it returns', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.clear(); localStorage.setItem('nyc-tab', 'map'); localStorage.setItem('nyc-trains:map3d', '0');
     window.__clears = 0;
@@ -17,7 +18,7 @@ test('the train canvas is not redrawn while the map is scrolled out of view, and
   const hide = (on) => page.evaluate((v) => { document.querySelector('[data-testid=trains-canvas]').parentElement.style.display = v ? 'none' : ''; }, on);
   await hide(true);
   await page.waitForTimeout(500);
-  expect(await rate(1000)).toBeLessThanOrEqual(1); // off screen: not drawn
+  expect(await rate(1000)).toBeLessThanOrEqual(6); // off screen: a few a second, not every frame
   await hide(false);
   await expect.poll(() => rate(500), { timeout: 5000 }).toBeGreaterThan(2); // back: drawn again
 });

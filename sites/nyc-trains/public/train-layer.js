@@ -9,6 +9,7 @@ import { consistOf, carSpans, MODELS } from './cars.js';
 const POLL_MS = 15000;
 const SAVED_KEY = 'nyc-trains:live';
 const FRESH_S = 90; // a feed that fails keeps its trains this long; after a longer break trains are placed afresh
+const IDLE_MS = 250; // how often every train is looked at while the map is out of view
 const FADE_MS = 400; // a train that appears, ends or is somewhere else altogether fades instead of popping
 const CARS_ZOOM = 14; // from here a train is drawn car by car; further out it is just its bullet
 const STEEL = '#C9CDD2', STEEL_EDGE = '#22262B', BLACK_END = '#111317'; // a car looks the same in light and dark
@@ -291,7 +292,10 @@ export function initTrainLayer(opts) {
 
   function loop() {
     S.raf = 0;
-    if (!S.visible || document.hidden || S.onscreen === false) return; // scrolled out of view: nothing to draw
+    if (!S.visible || document.hidden) return;
+    // Scrolled out of view: nothing to see, so only look at every train four times a second. That keeps each one within a
+    // quarter second of where it should be, so none is seen to jump when the map comes back, at a fraction of the cost.
+    if (S.onscreen === false) { if (S.idle) return; S.idle = setTimeout(() => { S.idle = 0; if (S.visible && !document.hidden && S.onscreen === false) { S.all = true; draw(true); loop(); } }, IDLE_MS); return; }
     // While the camera moves, the trains are drawn right after the map draws (below), so they never trail it by a frame.
     if (!S.moving || performance.now() - S.mapDrew > 50) draw();
     S.raf = requestAnimationFrame(loop);
@@ -302,11 +306,11 @@ export function initTrainLayer(opts) {
   }
 
   // Scrolled off the page, the map is not drawn at all; it starts again the moment any of it shows.
-  new IntersectionObserver(([e]) => { S.onscreen = e.isIntersecting; if (S.onscreen && S.visible && !document.hidden) { S.all = true; start(); } }).observe(stage);
+  new IntersectionObserver(([e]) => { S.onscreen = e.isIntersecting; if (S.onscreen && S.visible && !document.hidden) { clearTimeout(S.idle); S.idle = 0; S.all = true; start(); } }).observe(stage);
   map.on('movestart', () => { S.moving = true; });
   map.on('moveend', () => { S.moving = false; S.all = true; });
   map.on('render', () => { if (S.moving || opts.reduce.matches) { S.mapDrew = performance.now(); draw(true); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; clearTimeout(S.timer); } else if (S.visible) { poll(); start(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; clearTimeout(S.timer); clearTimeout(S.idle); S.idle = 0; } else if (S.visible) { poll(); start(); } });
 
   restore();
   const ready = Promise.all([loadJson('/data/segments.json'), loadJson('/data/routes.json')]).then(([seg, routes]) => {
@@ -317,7 +321,7 @@ export function initTrainLayer(opts) {
 
   return {
     show() { S.visible = true; ready.then(() => { poll(); start(); }); status(); },
-    hide() { S.visible = false; clearTimeout(S.timer); cancelAnimationFrame(S.raf); S.raf = 0; },
+    hide() { S.visible = false; clearTimeout(S.timer); clearTimeout(S.idle); S.idle = 0; cancelAnimationFrame(S.raf); S.raf = 0; },
     setLines(list) { S.lines = list && list.length < LINES.length ? list : null; status(); draw(true); poll(); },
     set3d(on) { S.three = on; draw(true); },
     hit(pt, maxPx = 24) {
