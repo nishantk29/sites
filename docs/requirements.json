@@ -1650,6 +1650,15 @@
     },
     {
       "id": "R-185",
+      "rule": "The Battles front page gives each battle a moving picture in a craft of its own place, no two alike, with a still under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/plates.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-186",
       "rule": "Reelmap leads with a cinema marquee whose letters name the service, the search or the country, and more services light more bulbs",
       "source": "owner pick 2026-12-24",
       "scope": "all",
