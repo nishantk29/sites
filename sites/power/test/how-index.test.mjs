@@ -54,7 +54,7 @@ test('the landing page has a key sources note with https links', () => {
   for (const h of links) assert.match(h, /^https:\/\//);
 });
 
-const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/', 'grid/index.html': '/grid/', 'grid/wires/index.html': null };
+const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/', 'grid/index.html': '/grid/', 'grid/wires/index.html': null, 'grid/connect/index.html': null };
 test('every page carries the same section links, marking the current one', () => {
   for (const [file, cur] of Object.entries(PAGES)) {
     const page = read(file);

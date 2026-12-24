@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public');
-const PAGES = ['grid/index.html', 'grid/wires/index.html'];
+const PAGES = ['grid/index.html', 'grid/wires/index.html', 'grid/connect/index.html'];
 const read = (p) => fs.readFileSync(path.join(PUBLIC, p), 'utf8');
 const all = fs.readdirSync(PUBLIC, { recursive: true }).filter((f) => f.endsWith('.html'));
 
@@ -37,6 +37,7 @@ test('the grid pages reach all seven machines, the calculator and each other', (
   for (const m of ['gas-simple-cycle', 'gas-combined-cycle', 'nuclear', 'wind', 'solar', 'hydro', 'battery']) assert.ok(grid.includes(`href="/how/${m}/"`), m);
   assert.ok(grid.includes('href="/cost/"') && grid.includes('href="/grid/wires/"'));
   assert.ok(read('grid/wires/index.html').includes('href="/grid/"'));
+  assert.ok(grid.includes('href="/grid/connect/"') && read('grid/connect/index.html').includes('href="/grid/"'));
 });
 
 test('the slider works out current as 1 over voltage and heat as current squared', async () => {

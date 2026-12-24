@@ -428,6 +428,15 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .volts__stops a:focus-visible{outline:3px solid #fff}
 .volts__stops span,.volts figcaption{font-size:var(--fs-sub);color:var(--on-brand-2)}
 /* the voltage slider */
+.queue{margin:var(--s4) 0 0;display:grid;gap:var(--s3);max-width:24rem}
+.queue svg{display:block;width:100%;height:auto}
+.queue__run{fill:#9ce0c8;background:#9ce0c8}
+.queue__wait{fill:#ffe08a;background:#ffe08a}
+.queue__gone{fill:#ffb08a;background:#ffb08a}
+.queue__rest{fill:rgb(255 255 255 / .25)}
+.queue figcaption{font-size:var(--fs-sub);color:var(--on-brand-2)}
+.queue__key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);list-style:none;margin:0 0 var(--s2);padding:0;color:var(--on-brand)}
+.queue__key i{display:inline-block;width:.8em;height:.8em;margin-right:var(--s2)}
 .slide{display:grid;gap:var(--s3);margin-block:var(--s4)}
 .slide label{font-weight:600}
 .slide output{font-family:var(--font-display);font-size:var(--fs-title2);margin-left:var(--s2)}
@@ -446,8 +455,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
   .dash>.stop{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--s7);align-content:start}
   .stop>*{grid-column:2}
   .stop>h2{grid-column:1;grid-row:1/span 3;align-self:start}
-  .lesson .dash__head:has(.slide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-content:start}
-  .dash__head:has(.slide)>*{grid-column:1}
-  .dash__head>.slide{grid-column:2;grid-row:1/span 3;margin:0}
+  .lesson .dash__head:has(.slide,.queue){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-content:start}
+  .dash__head:has(.slide,.queue)>*{grid-column:1}
+  .dash__head>.slide,.dash__head>.queue{grid-column:2;grid-row:1/span 3;margin:0}
   .dash__head>.volts{max-width:none}
 }
