@@ -51,7 +51,7 @@ describe('content security policy (MapLibre)', () => {
   it('allows only our own workers and the OpenFreeMap tile host, with no eval and no blob', () => {
     expect(directives['worker-src']).toEqual(["'self'"]);
     expect(directives['child-src']).toEqual(["'self'"]);
-    expect(directives['connect-src']).toEqual(["'self'", 'https://tiles.openfreemap.org']);
+    expect(directives['connect-src']).toEqual(["'self'", 'https://tiles.openfreemap.org', 'https://geosearch.planninglabs.nyc']);
     expect(directives['img-src']).toEqual(["'self'", 'data:', 'https://tiles.openfreemap.org']);
     expect(CSP).not.toMatch(/unsafe-eval|blob:|\*/);
   });

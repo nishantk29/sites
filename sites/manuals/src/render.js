@@ -79,6 +79,7 @@ function searchForm({ q = '', names = null, focus = false, compact = false } = {
 }
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const manuals = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? 'manual' : 'manuals'}`;
 
 // Other places to look, carrying the current search where the address allows it. The data layer can pass its own list.
 const archivesFor = (q) => {
@@ -95,7 +96,7 @@ function searchElsewhere(q = '', archives = archivesFor(q)) {
 
 // Brands in a plain list: the name and how many models it has. The whole row is the link.
 export function brandList(brands) {
-  return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count}</span></a></li>`).join('')}</ul>`;
+  return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count.toLocaleString('en-US')}</span></a></li>`).join('')}</ul>`;
 }
 
 // The thumb index down the side of a reference book: every letter, the ones with brands are links.
@@ -111,11 +112,9 @@ function letters(brands, current = '') {
 const ink = (name, cls, w = 400, h = 300) => `<svg class="${cls}" data-ink="${name}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><use href="/art/${name}.svg#ink"/></svg>`;
 const art = (slug) => ink(slug, 'art');
 
-// The device types, each with its object.
-function typePlate(entries) {
-  const count = new Map();
-  for (const e of entries) count.set(groupOf(e).slug, (count.get(groupOf(e).slug) ?? 0) + 1);
-  return `<ul class="types">${GROUPS.filter((g) => count.get(g.slug)).map((g) => `<li><a href="/t/${g.slug}">${art(g.slug)}<span class="types__name">${g.name}</span><span class="count">${plural(count.get(g.slug), 'model')}</span></a></li>`).join('')}</ul>`;
+// The device types, each with its object. `types` is directory.typeSummary: manuals per type, catalog and library together.
+function typePlate(types) {
+  return `<ul class="types">${GROUPS.filter((g) => types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('')}</ul>`;
 }
 
 // The doc that gets the page's one filled button: English user manual first, then any English doc, then the first doc.
@@ -156,24 +155,13 @@ function brandRow(b) {
   return `<li><a class="row" href="/b/${b.slug}">
   <span class="row__name">${esc(b.name)}</span>
   <span class="row__kind">Brand</span>
-  <span class="row__docs">${plural(b.count, 'model')}</span>${CHEVRON}
+  <span class="row__docs">${manuals(b.count)}</span>${CHEVRON}
 </a></li>`;
 }
 
 const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 
-// The imported library by brand. Each link lists that brand's manuals, from the Internet Archive.
-function libraryBrands(library) {
-  if (!library) return '';
-  const items = library.brands.map((b) => `<li><a href="/library/${esc(b.slug)}">${esc(b.brand)} <span class="count">${b.n.toLocaleString('en-US')}</span></a></li>`);
-  return `<section class="block" aria-labelledby="lib-h">
-  <h2 id="lib-h">More from the Internet Archive</h2>
-  <p class="sub">${library.total.toLocaleString('en-US')} more manuals, by brand.</p>
-  <ul class="links links--cols">${items.join('')}</ul>
-</section>`;
-}
-
-export function home({ entries, brands, library = null }) {
+export function home({ entries, brands, library = null, types = new Map() }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
   ${ink('hero', 'hero__art', 640, 400)}
@@ -181,31 +169,30 @@ export function home({ entries, brands, library = null }) {
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${new Set([...library.brands.map((b) => b.slug), ...brands.map((b) => b.slug)]).size} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
+  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${brands.length} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
 </div></div>`;
   const body = `<section class="block" aria-labelledby="types-h">
   <h2 id="types-h">What is it?</h2>
-  ${typePlate(entries)}
+  ${typePlate(types)}
 </section>
 <section class="block" aria-labelledby="brands-h">
   <h2 id="brands-h">Who made it?</h2>
   ${letters(brands)}
 </section>
-${libraryBrands(library)}
 ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
 
-export function typePage({ group, entries, brands }) {
+export function typePage({ group, entries, brands, count }) {
   const body = `<section class="top top--art">
   <div><h1>${group.name}</h1>
-  <p class="sub">${plural(entries.length, 'model')} from ${plural(brands.length, 'brand')}</p></div>
-  ${art(group.slug)}
+  <p class="sub">${manuals(count)} from ${plural(brands.length, 'brand')}</p></div>
+  ${art(group.drawing)}
 </section>
 <section class="block" aria-labelledby="t-brands"><h2 id="t-brands">Brands</h2>${brandList(brands)}</section>
-<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models</h2>${rows(entries.map(modelRow))}</section>`;
-  return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals as PDFs from their makers.`, body };
+${entries.length ? `<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
+  return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body };
 }
 
 // Narrowing a long result: each choice is a link, the chosen one says how to undo it.
@@ -294,14 +281,25 @@ ${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
   return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
 
-export function brandPage({ name, models }) {
+// One library manual as a row: the whole row opens its reading page.
+const libraryRow = (r) => `<li><a class="row" href="/read/${esc(r.url.split('/details/')[1])}">
+  <span class="row__name">${esc(r.title)}</span>
+  <span class="row__kind">${esc(TYPE_LABEL[r.kind] ?? r.kind)}</span>
+  <span class="row__from">Internet Archive scan</span>${CHEVRON}
+</a></li>`;
+
+// library: { rows, next } is the library's share for this brand (null when it has none), `slug` for the next-page link.
+export function brandPage({ name, slug, models, library = null, docs = 0 }) {
+  const total = models.length + docs;
+  const more = library?.next ? `<p class="more"><a class="nk-btn nk-btn--secondary" href="/b/${esc(slug)}?after=${encodeURIComponent(library.next)}">Show more</a></p>` : '';
   const body = `<section class="top">
   <p class="crumbs"><a href="/brands">All brands</a></p>
   <h1>${esc(name)}</h1>
-  <p class="sub">${plural(models.length, 'model')}</p>
+  <p class="sub">${manuals(total)}${models.length && docs ? `: ${plural(models.length, 'model')} with the maker's own PDF, ${docs.toLocaleString('en-US')} Internet Archive scans` : ''}</p>
 </section>
-<section class="block">${rows(models.map(modelRow))}</section>`;
-  return { title: `${name} manuals | ${SITE}`, description: `${name} manuals as PDFs, from ${name}'s own site.`, body };
+${models.length ? `<section class="block"><h2>With the maker's own PDF</h2>${rows(models.map(modelRow))}</section>` : ''}
+${library?.rows.length ? `<section class="block"><h2>From the Internet Archive</h2>${rows(library.rows.map(libraryRow))}${more}</section>` : ''}`;
+  return { title: `${name} manuals | ${SITE}`, description: `${name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body, noindex: Boolean(library?.after) };
 }
 
 export function brandsPage({ brands, letter = '' }) {
@@ -312,7 +310,7 @@ export function brandsPage({ brands, letter = '' }) {
   <p class="sub">${plural(letter ? shown.length : brands.length, 'brand')}</p>
 </section>
 <section class="block">${letters(brands, letter)}${letter ? brandList(shown) : ''}</section>`;
-  return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand in the catalog, by first letter.', body, current: letter ? '' : '/brands' };
+  return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand, by first letter.', body, current: letter ? '' : '/brands' };
 }
 
 const THEMES = [

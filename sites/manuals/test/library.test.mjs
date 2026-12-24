@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { parseQuery, findInLibrary, titleFor, libraryStats, brandDocs } from '../src/lib/library.js';
+import { parseQuery, findInLibrary, titleFor, brandDocs } from '../src/lib/library.js';
+import { libraryDirectory, mergeBrands, typeSummary, groupForLibraryType } from '../src/lib/directory.js';
+import { GROUPS, groupOf } from '../src/groups.js';
 import { libraryResults, readPage } from '../src/library-pages.js';
 import { toSql } from '../import/sync.mjs';
 
@@ -57,16 +59,23 @@ test('the sync adds only new rows, within the day and the total, and the databas
   assert.equal((await findInLibrary(d, 'sony x1'))[0].title, "Sony's X-1");
 });
 
-test('the home page counts come from brand_stats, and a brand lists its manuals by id range', async () => {
+test('the directory joins catalog and library by brand and type, and a brand lists its manuals by id range', async () => {
   const d = d1();
-  assert.equal(await libraryStats(d), null);
-  const put = (id, brand, slug, url) => d.db.prepare('INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, brand, slug, 'M', 'm', 'Everything else', 'user-manual', `${brand} ${id}`, 'internet-archive', url);
-  for (let i = 0; i < 3; i += 1) put(`sony/m${i}|user-manual|internet-archive`, 'Sony', 'sony', `https://archive.org/details/s${i}`);
-  put('sonyx/m|user-manual|internet-archive', 'Sonyx', 'sonyx', 'https://archive.org/details/x');
+  assert.equal((await libraryDirectory(d, { fresh: true })).total, 0);
+  const put = (id, brand, slug, type, url) => d.db.prepare('INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, brand, slug, 'M', 'm', type, 'user-manual', `${brand} ${id}`, 'internet-archive', url);
+  for (let i = 0; i < 3; i += 1) put(`sony/m${i}|user-manual|internet-archive`, 'Sony', 'sony', 'TVs and video', `https://archive.org/details/s${i}`);
+  put('sonyx/m|user-manual|internet-archive', 'Sonyx', 'sonyx', 'Everything else', 'https://archive.org/details/x');
   d.db.exec(readFileSync(new URL('../db/stats.sql', import.meta.url), 'utf8'));
-  const stats = await libraryStats(d);
-  assert.equal(stats.total, 4);
-  assert.deepEqual(stats.brands.map((b) => [b.slug, b.n]), [['sony', 3], ['sonyx', 1]]);
+  const lib = await libraryDirectory(d, { fresh: true });
+  assert.equal(lib.total, 4);
+  const merged = mergeBrands([{ slug: 'sony', name: 'Sony', count: 2 }, { slug: 'zed', name: 'Zed', count: 1 }], lib);
+  assert.deepEqual(merged.map((b) => [b.slug, b.count]), [['sony', 5], ['sonyx', 1], ['zed', 1]]);
+  const catalog = [{ brandSlug: 'sony', brand: 'Sony', category: 'OLED TV' }];
+  const types = typeSummary(GROUPS, catalog, groupOf, lib);
+  assert.equal(types.get('tv').count, 4);
+  assert.equal(types.get('other').count, 1);
+  assert.equal(groupForLibraryType('Furniture'), 'furniture');
+  assert.equal(groupForLibraryType('Something new'), 'other');
   const first = await brandDocs(d, 'sony', '', 2);
   assert.equal(first.rows.length, 2);
   assert.ok(first.next);
@@ -75,13 +84,18 @@ test('the home page counts come from brand_stats, and a brand lists its manuals 
   assert.equal(rest.next, '');
 });
 
-test('the home page shows the library size and links each brand; a catalog result lists library files', async () => {
-  const { home, results } = await import('../src/render.js');
-  const lib = { total: 56138, brands: [{ brand: 'Sony', slug: 'sony', n: 8152 }] };
-  const h = home({ entries: [], brands: [], library: lib }).hero;
-  assert.match(h, /56,138 manuals from 1 brands/);
-  assert.match(home({ entries: [], brands: [], library: lib }).body, /href="\/library\/sony"/);
-  assert.doesNotMatch(home({ entries: [], brands: [] }).body, /More from the Internet Archive/);
+test('the home page shows the one directory; a catalog result lists library files', async () => {
+  const { home, results, brandPage } = await import('../src/render.js');
+  const lib = { total: 56138, brands: [{ name: 'Sony', slug: 'sony', n: 8152 }], byGroup: new Map([['tv', new Map([['sony', 8152]])]]) };
+  const types = typeSummary(GROUPS, [], groupOf, lib);
+  const page = home({ entries: [], brands: [{ slug: 'sony', name: 'Sony', count: 8152 }], library: lib, types });
+  assert.match(page.hero, /56,138 manuals from 1 brands/);
+  assert.match(page.body, /8,152 manuals/);
+  assert.doesNotMatch(page.body, /More from the Internet Archive/);
   const r = results({ q: 'x', hits: [{ brand: 'B', brandSlug: 'b', model: 'M', modelSlug: 'm', type: 'TV', docs: [] }], suggestions: [], library: [{ url: 'https://archive.org/details/abc', title: 'B M manual' }] });
   assert.match(r.body, /href="\/read\/abc"/);
+  const b = brandPage({ name: 'Sony', slug: 'sony', models: [], docs: 3, library: { rows: [{ url: 'https://archive.org/details/s0', title: 'Sony A', kind: 'user-manual' }], next: 'sony/m1', after: '' } });
+  assert.match(b.body, /href="\/read\/s0"/);
+  assert.match(b.body, /Internet Archive scan/);
+  assert.match(b.body, /href="\/b\/sony\?after=sony%2Fm1"/);
 });

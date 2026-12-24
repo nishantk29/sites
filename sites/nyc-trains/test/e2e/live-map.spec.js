@@ -11,6 +11,8 @@ function trainsNow() {
   return { now, feeds: { nqrw: now - 5 }, trains: recorded.trains.map((t) => [t[0], t[1], t[2], t[3], t[4].map((x) => x + shift), t[5], t[6]]) };
 }
 const count = (page) => page.evaluate(() => Number(document.getElementById('map-stage').dataset.trains || 0));
+// Lines, Bikes and 3D live in the Layers panel: open it, then tap.
+const tap = async (page, id) => { const b = page.getByTestId('map-layers'); if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click(); await page.getByTestId(id).click(); };
 const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
 
 test.beforeEach(async ({ page }) => {
@@ -107,7 +109,7 @@ test('3D tilts the map, raises buildings from zoom 14 and keeps the trains; the 
   await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9877, 40.7506], zoom: 14.5 }));
   // The trains' canvas is drawn under the map buttons (3D and zoom) and the status line, never across them.
   expect(await page.evaluate(() => { const z = (q) => Number(getComputedStyle(document.querySelector(q)).zIndex) || 0; return z('.mapzoom') > z('.trains-canvas') && z('.map-live') > z('.trains-canvas'); })).toBe(true);
-  await page.getByTestId('map-3d').click();
+  await tap(page, 'map-3d');
   await expect(page.getByTestId('map-3d')).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => page.evaluate(() => document.getElementById('net-map').map.getPitch())).toBeGreaterThan(40);
   expect(await page.evaluate(() => !!document.getElementById('net-map').map.getLayer('buildings-3d'))).toBe(true);
@@ -117,7 +119,7 @@ test('3D tilts the map, raises buildings from zoom 14 and keeps the trains; the 
   await page.reload();
   await ready(page);
   await expect(page.getByTestId('map-3d')).toHaveAttribute('aria-pressed', 'true');
-  await page.getByTestId('map-3d').click();
+  await tap(page, 'map-3d');
   await expect.poll(() => page.evaluate(() => document.getElementById('net-map').map.getPitch())).toBe(0);
   expect(await page.evaluate(() => !!document.getElementById('net-map').map.getLayer('buildings-3d'))).toBe(false);
 });
@@ -127,7 +129,7 @@ test('the line picker shows only the lines you pick', async ({ page }) => {
   await ready(page);
   await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.985, 40.735], zoom: 12 }));
   await expect.poll(() => count(page), { timeout: 10000 }).toBeGreaterThan(10);
-  await page.getByTestId('map-lines').click();
+  await tap(page, 'map-lines');
   await page.getByTestId('line-pick').getByRole('button', { name: 'None' }).click();
   await expect.poll(() => count(page)).toBe(0);
   await page.getByRole('button', { name: 'Q train' }).click();

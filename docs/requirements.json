@@ -1605,6 +1605,24 @@
     },
     {
       "id": "R-180",
+      "rule": "NYC Trains shows a route as a transfer or arrival at a station only when it is regular daytime service there; late-night, evening and track-work detours are left out (Q line shows only Q at 72, 86 and 96 St; DeKalb Av shows B, Q and R)",
+      "source": "coordinator report 2026-12-23, checked against the MTA",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/regular-service.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-181",
+      "rule": "NYC Trains directions send only what a person typed (an address) to NYC Planning Labs' GeoSearch; a visitor's location is used in the page and never stored or sent; entrances are saved into the site at build time",
+      "source": "owner ask 2026-12-22 (no collecting visitors' locations)",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/directions.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-182",
       "rule": "Power: the front page is the whole system from plant to plug in named parts in order (making, moving, keeping it on, paying, running it), and each page says which part it is in and links what comes next",
       "source": "owner ask 2026-12-24",
       "scope": "all",
