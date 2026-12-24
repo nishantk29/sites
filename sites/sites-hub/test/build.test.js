@@ -126,8 +126,8 @@ test('the 3D keeps scrolling light: it starts after the page, and shadows are re
   assert.match(scene, /compileAsync/);
 });
 
-test('the homepage foot says why the site is called Hate the Spurs, in the short wording', () => {
-  assert.match(html, /<p class="why"><strong>Why the name\?<\/strong> I’m an Arsenal fan\.<\/p>/);
+test('the homepage foot says COYG, drawn as letters with a name a screen reader can say', () => {
+  assert.match(html, /<p class="why"><svg [^>]*role="img" aria-label="COYG">/);
 });
 
 test('the Receipts words and blocks count every promise, Unknown included, and name what it means', () => {
