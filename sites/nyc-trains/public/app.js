@@ -3,6 +3,7 @@ import { initTips } from './tip.js';
 import { initNearby, MSG } from './near.js';
 import { initBrowse } from './browse.js';
 import { tripBlock, setTripFrom, wireHandoff } from './handoff.js';
+import { initStationWall } from './station-wall.js';
 import { initDockCards } from './docks.js';
 import { orderStops, orderNote } from './order.js';
 import { bulletHtml, esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
@@ -167,7 +168,7 @@ function cardInner(id, o) {
   const line = routeFor(sys, station?.routes?.[0]);
   const head = (extra = '') => `<div class="card-head" data-bg="${esc(line?.color || '0039A6')}" data-fg="${esc(line?.text || 'FFFFFF')}"><h2>${esc(name)}</h2>
       ${o.actions ?? removeBtn}<div class="sign-lines">${sys === 'path' || sys === 'lirr' ? '' : (station?.routes || []).map((r) => bulletHtml(sys, r, routeFor(sys, r))).join('')}</div></div>${extra}`;
-  const open = (status, source) => `<section class="card" data-testid="${o.testid || 'card'}" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
+  const open = (status, source) => `<section class="card ${o.cls || ''}" data-testid="${o.testid || 'card'}" data-station-id="${esc(id)}" data-status="${status}" data-source="${source}">`;
 
   if (!st) {
     if (src.payload && !src.failed) return open('unavailable', 'none') + head() + `<p class="unavailable" data-testid="unavailable">${NO_TIMES}</p></section>`;
@@ -227,12 +228,31 @@ function render() {
     ? `Couldn’t update arrivals, so these times may be out of date. ${why} Trying again every 20 seconds.`
     : `Couldn’t load arrivals. ${why} Trying again every 20 seconds.`;
   $('clear-row').hidden = state.stops.length === 0;
-  layoutCards(orderedStops().map((id) => cardHtml(id)));
+  layoutCards(orderedStops().map((id, i) => cardHtml(id, i ? {} : { cls: 'is-first' })));
   paint(els.cards);
   if (expandKey) els.cards.querySelector(`[data-expand="${CSS.escape(expandKey)}"]`)?.focus({ preventScroll: true });
   else if (active) els.cards.querySelector(`[data-remove="${CSS.escape(active)}"]`)?.focus({ preventScroll: true });
   else if (link?.id) els.cards.querySelector(`[data-station-id="${CSS.escape(link.id)}"] a[href="${CSS.escape(link.href)}"]`)?.focus({ preventScroll: true });
   if (!detail.id) renderDetail(); // the map's front page lists the same stops
+  showWall();
+}
+
+// ---------- the tiled wall ----------
+const stationWall = initStationWall(document.querySelector('.hero'));
+function showWall() {
+  const id = orderedStops()[0], s = state.stations.get(id);
+  const colorOf = (sys, r) => `#${routeFor(sys, r)?.color || '0039a6'}`.toLowerCase();
+  const colors = [...new Set((s?.routes || []).map((r) => colorOf(s.sys, r)))];
+  document.body.classList.toggle('on-wall', !!s);
+  stationWall.show({ id, name: s?.name || 'New York', colors: colors.length ? colors : ['#0039a6'] }, () => {
+    const st = state.payload?.stations?.find((x) => x.id === id);
+    let best = null;
+    for (const g of st?.groups || []) for (const at of g.times || []) {
+      const abs = state.payload.now + at;
+      if (abs > nowS() - 10 && (!best || abs < best.at)) best = { at: abs, key: `${id}${g.route}${g.dir}${Math.round(abs / 60)}`, color: colorOf(s.sys, g.route), dir: /(S|W|out)$/i.test(g.dir) ? 1 : -1 };
+    }
+    return best;
+  });
 }
 
 // ---------- fetching ----------

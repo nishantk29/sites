@@ -3,11 +3,28 @@
 // One buffer and one draw call; nothing is drawn while the wall is at rest.
 import { cut, layTiles, seeded, signedDistance } from './lay.js';
 
+// Laying ten thousand tiles takes about half a second on a phone, so it happens off the page's own thread.
+let hand = null, asked = 0;
+const waiting = new Map();
+function lay(job) {
+  if (hand === null) {
+    try {
+      hand = new Worker(new URL('./lay-worker.js', import.meta.url), { type: 'module' });
+      hand.onmessage = ({ data }) => { waiting.get(data.id)?.[0](data.tiles); waiting.delete(data.id); };
+      hand.onerror = () => { hand = false; for (const [, no] of waiting.values()) no(); waiting.clear(); };
+    } catch { hand = false; }
+  }
+  const here = () => layTiles({ ...job, d: signedDistance(job.alpha, job.across, job.down), random: seeded(job.seed) });
+  if (!hand) return Promise.resolve(here());
+  const id = ++asked;
+  return new Promise((yes, no) => { waiting.set(id, [yes, no]); hand.postMessage({ ...job, id }); }).catch(here);
+}
+
 const FACE = '"Chau Philomene One", "Barlow Semi Condensed", sans-serif';
 const DAY = {
   grout: '#cfdde3', sky: ['#5fb4e0', '#8fcdeb', '#c4e5f3', '#e9f4f6'], halo: ['#eaf6fa', '#f4fafb', '#dff0f7'],
   letter: ['#0a3aa6', '#0d47bd', '#08318c', '#1553c9'], disc: ['#ffd23d', '#ffc21f', '#ffdc66'], ring: ['#fff0b8', '#ffeaa0'],
-  far: ['#8dbdd6', '#9cc8dd'], near: ['#3f7fa8', '#35719a', '#4c8cb3'], pane: ['#bfe0ee', '#d9eef6'], lit: 0.4,
+  far: ['#86b7d1', '#93c1d8'], near: ['#3f7fa8', '#35719a', '#4c8cb3'], pane: ['#bfe0ee', '#d9eef6'], lit: 0.4,
   water: ['#1f78a4', '#2a88b3', '#176893', '#6fbad6'], steel: ['#1d5fa8', '#184f90', '#2a6fba'], bead: ['#1d5fa8'], glass: '#1c2f3f', body: ['#f2f6f8', '#cfd9df', '#a3b1ba'], ambient: 1.06, sheen: 0.3, head: 0.42,
 };
 const NIGHT = {
@@ -17,8 +34,18 @@ const NIGHT = {
   water: ['#0a1c44', '#0e2452', '#081638', '#2b3f7d'], steel: ['#2c62ad', '#24549a', '#3670bf'], bead: ['#ffd98a'], glass: '#ffd98c', body: ['#97a6b8', '#75859a', '#55647a'], ambient: 0.84, sheen: 0.42, head: 1.1,
 };
 
+// Bikes get their own weather: a green park morning, or a street under lamps.
+const DOCK_DAY = { sky: ['#8ad3b4', '#a9dfc6', '#cdeedd', '#e4f6ec'], frame: ['#0b57b8', '#0a4aa0', '#1a69cf'], tyre: ['#17232e', '#22303d'], rim: ['#f7fafb', '#dfe7ea'], basket: ['#0b57b8', '#3b83dc'], steel: ['#2d6b55', '#367b63'], full: ['#0b57b8', '#1a69cf'], electric: ['#ffc21f', '#ffb000'], empty: ['#e4efe9', '#d9e7e0'] };
+const DOCK_NIGHT = { sky: ['#07231f', '#0a2f29', '#0f3f36', '#175246'], frame: ['#8cc2ff', '#76b3fb', '#a5d0ff'], tyre: ['#eef3f3', '#fffdf2'], rim: ['#8fb0ad', '#a3c2be'], basket: ['#8cc2ff', '#a5d0ff'], steel: ['#2f7a67', '#266756'], full: ['#4e97ee', '#6aabf6'], electric: ['#ffd23d', '#ffc21f'], empty: ['#12332d', '#163b34'] };
+
+// One station a long way from here is laid in red and white.
+const AWAY = { grout: '#4a0006', sky: ['#a8000c', '#bf0410', '#d3101b', '#e0333a'], halo: ['#7c0009', '#8a000b', '#6e0008'], letter: ['#ffffff', '#f4f6f7', '#fffdf6', '#e8edf0'], disc: ['#ffffff', '#f3f5f6'], ring: ['#e8595e', '#ee7377'], far: ['#b8101a', '#c21822'], near: ['#7c0009', '#8a000b', '#6e0008'], pane: ['#ffffff', '#ffd9a0'], water: ['#6e0008', '#7c0009', '#5f0007', '#c21822'], steel: ['#ffffff', '#f0f3f5', '#e3e9ec'], bead: ['#ffffff'] };
+
 const rgb = (c) => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+
+// How many of the row ends fall on a hyphen or slash, the natural places to break a station's name.
+const cuts = (rows, name) => { let n = 0, at = 0; for (const r of rows.slice(0, -1)) { at = name.indexOf(r, at) + r.length; if (/[-/]/.test(name[at] || name[at - 1])) n++; } return rows.length > 1 ? n : -1; };
 
 /** Splits a long name where it reads best, so letters stay large on a phone. */
 export function lines(name, measure, width, most) {
@@ -33,15 +60,17 @@ export function lines(name, measure, width, most) {
   }
   for (const rows of sets) {
     const size = Math.min(width.max, width.w / Math.max(...rows.map(measure)), width.h / rows.length / 0.98);
-    if (!best || size > best.size * 1.04) best = { rows, size };
+    const good = size * (1 + 0.12 * (rows.length - 1 === cuts(rows, name) ? 1 : 0));
+    if (!best || good > best.good * 1.04) best = { rows, size, good };
   }
   return best;
 }
 
 // What the straight courses show: sky, towers across the river, water. Drawn once, then read back a tile at a time.
-function view(ctx, w, h, deck, t, pal, random) {
+function view(ctx, w, h, deck, t, pal, random, city) {
   const sky = pal.sky.map(rgb);
   for (let y = 0; y < deck; y++) { const k = (y / deck) ** 1.15 * (sky.length - 1.001), c = mix(sky[k | 0], sky[(k | 0) + 1], k % 1); ctx.fillStyle = `rgb(${c.map(Math.round)})`; ctx.fillRect(0, y, w, 1); }
+  if (!city) return;
   const snap = (v) => Math.round(v / t) * t;
   const towers = (colors, low, high, wide, windows, open) => {
     for (let x = -snap(random() * 30); x < w;) {
@@ -140,32 +169,47 @@ function program(gl) {
   gl.linkProgram(p); return p;
 }
 
+// A city bicycle standing on the road, as rows of tile. (x, y) is the point midway between the wheels, on the ground.
+function bicycle(x, y, r, t) {
+  const at = (u, v) => [x + u * r, y - r - t * 0.5 + v * r], rows = [], hubs = [at(-1.52, 0), at(1.52, 0)];
+  const ring = ([a, b], q, size, zone) => rows.push({ path: Array.from({ length: 61 }, (_, i) => [a + Math.cos((i / 60) * 6.2832) * q, b + Math.sin((i / 60) * 6.2832) * q]), size, zone });
+  const bar = (size, zone, ...p) => rows.push({ path: p.map(([u, v]) => at(u, v)), size, zone });
+  bar(t, 'frame', [-1.52, 0], [-0.28, 0.12]); bar(t, 'frame', [-1.52, 0], [-0.62, -0.86]);
+  bar(t * 1.25, 'frame', [-0.28, 0.12], [-0.5, -0.5], [-0.78, -1.34]);
+  bar(t * 1.6, 'frame', [-0.28, 0.12], [0.2, -0.12], [0.62, -0.52], [0.98, -1.2]);
+  bar(t * 1.1, 'frame', [1.52, 0], [1.3, -0.62], [0.92, -1.55]); bar(t, 'tyre', [0.92, -1.58], [0.7, -1.72], [0.42, -1.66]);
+  bar(t * 1.2, 'tyre', [-1.12, -1.42], [-0.5, -1.38]);
+  bar(t, 'basket', [1.14, -1.42], [1.9, -1.42]); bar(t, 'basket', [1.22, -1.42], [1.32, -0.98], [1.76, -0.98], [1.86, -1.42]);
+  for (const c of hubs) { ring(c, r - t * 0.1, t, 'tyre'); ring(c, r - t * 1.1, t * 0.8, 'rim'); ring(c, t * 0.6, t, 'tyre'); for (let i = 0; i < 7; i++) { const a = (i / 7) * 6.2832 + 0.3; rows.push({ path: [[c[0] + Math.cos(a) * t * 1.2, c[1] + Math.sin(a) * t * 1.2], [c[0] + Math.cos(a) * (r - t * 1.6), c[1] + Math.sin(a) * (r - t * 1.6)]], size: t * 0.42, long: t * 1.4, zone: 'rim' }); } }
+  return rows;
+}
+
 /**
- * Tiles `canvas` with a station's name. o: { name, colors: ['#ee352e', …], night, picture (show the train's view), align }.
- * Returns { pass({ dir, color }), light(x, y), draw(state), destroy } or null when the browser cannot draw it.
+ * Tiles `canvas` with a station's name. o: { name, colors: ['#ee352e', …], night, picture }.
+ * With o.dock = { bikes, electric, free } it is a bike dock instead: the name is the count, beside a bicycle,
+ * over one tile for each space. Resolves to { pass, light, draw, destroy }, or null when the browser cannot draw it.
  */
-export function tileWall(canvas, o) {
+export async function tileWall(canvas, o) {
   const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
   if (!w || !h) return null;
   const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
   if (!gl) return null;
-  const pal = o.night ? NIGHT : DAY, random = seeded(o.name), scale = 2;
+  const pal = { ...(o.night ? NIGHT : DAY), ...(o.dock ? (o.night ? DOCK_NIGHT : DOCK_DAY) : o.away ? AWAY : {}) }, random = seeded(o.name), scale = 2;
   const narrow = w < 640, margin = o.margin ?? (narrow ? 20 : 48);
 
   // The name stands in the sky; the bridge, the river and one line of the station's colours run below it.
-  const small = Math.max(3.7, Math.min(6.4, w / 180)), trim = small * 2, rows = narrow ? 5 : 6;
-  const foot = h - trim, deck = o.picture ? foot - rows * small : foot, sky = o.picture ? (narrow ? h * 0.56 : h * 0.7) : foot;
+  const small = Math.max(3.7, Math.min(6.4, w / 180)), trim = o.dock ? 0 : small * 2, rows = narrow ? 5 : 6;
+  const foot = h - trim, deck = o.picture ? foot - rows * small : foot, sky = o.picture ? (narrow ? h * 0.56 : h * 0.7) : o.dock ? foot - small * 3 : foot;
   const text = document.createElement('canvas'); text.width = Math.round(w * scale); text.height = Math.round(h * scale);
   const t = text.getContext('2d', { willReadFrequently: true });
   t.font = `100px ${FACE}`;
-  const wide = narrow || !o.picture ? w - 2 * margin : w * 0.62 - margin, high = sky * (narrow ? 0.86 : 0.74);
-  const set = lines(o.name, (s) => t.measureText(s).width / 100, { w: wide, h: high, max: narrow ? 120 : 210 }, narrow ? 3 : 2);
+  const wide = o.dock ? w * 0.42 - margin : narrow || !o.picture ? w - 2 * margin : w * 0.62 - margin, high = sky * (narrow ? 0.86 : 0.74);
+  const set = lines(o.name, (s) => t.measureText(s).width / 100, { w: wide, h: high, max: narrow && !o.dock ? 120 : 210 }, narrow ? 3 : 2);
   t.scale(scale, scale); t.fillStyle = '#fff'; t.textBaseline = 'alphabetic'; t.font = `${set.size}px ${FACE}`;
   const lead = set.size * 0.94, capH = set.size * 0.7, block = capH + lead * (set.rows.length - 1);
   set.rows.forEach((r, i) => t.fillText(r, margin - set.size * 0.03, sky * 0.5 - block / 2 + capH + i * lead));
   const bits = t.getImageData(0, 0, text.width, text.height).data, alpha = new Uint8Array(text.width * text.height);
   for (let i = 0; i < alpha.length; i++) alpha[i] = bits[i * 4 + 3];
-  const d = signedDistance(alpha, text.width, text.height);
   const size = Math.max(2.9, Math.min(8.4, (set.size * 0.137) / (set.size > 95 ? 3 : 2)));
 
   let strands = [], split = foot;
@@ -178,20 +222,24 @@ export function tileWall(canvas, o) {
     for (let k = 1; k <= 2; k++) strands.push(ring(r + k * small, 'ring'));
     strands.push(...b.rows.filter((q) => q.zone === 'steel' && q.size <= small * 0.6), { path: [[-small, deck + small * 0.5], [w + small, deck + small * 0.5]], size: small, zone: 'steel' });
   }
-  const courses = [{ from: 0, to: split, size: size * 1.08, zone: 'view' }];
+  if (o.dock) { const r = Math.min(sky * 0.245, w * 0.115); strands = bicycle(w - margin - r * 2.65, foot - small * 3, r, small * 0.92); strands.push({ path: [[-small, foot - small * 2.5], [w + small, foot - small * 2.5]], size: small, zone: 'steel' }); }
+  const courses = [{ from: 0, to: o.dock ? foot - small * 3 : split, size: size * 1.08, zone: 'view' }];
+  const spaces = o.dock ? o.dock.bikes + o.dock.free : 0;
+  if (o.dock) courses.push({ from: foot - small * 2, to: foot, size: small * 2, long: w / Math.max(1, spaces), zone: 'space', even: true, stack: true });
   if (o.picture) courses.push({ from: split, to: deck, size: small, zone: 'view', even: true, stack: true }, { from: deck, to: foot, size: small, zone: 'view', even: true });
-  courses.push({ from: foot, to: h, size: trim / 2, zone: 'trim', even: true });
-  const tiles = layTiles({ w, h, d, scale, size, courses, strands, random });
+  if (trim) courses.push({ from: foot, to: h, size: trim / 2, zone: 'trim', even: true });
+  const tiles = await lay({ w, h, alpha, across: text.width, down: text.height, scale, size, courses, strands, seed: o.name });
 
   const pic = document.createElement('canvas'); pic.width = w; pic.height = Math.round(h);
   const p2 = pic.getContext('2d', { willReadFrequently: true });
-  view(p2, w, h, o.picture ? deck : h * 1.6, small, o.picture ? pal : { ...pal, far: [], near: [] }, random);
+  view(p2, w, h, o.picture ? deck : h, small, pal, random, !!o.picture);
   const picBits = p2.getImageData(0, 0, pic.width, pic.height).data;
   const lineColors = (o.colors?.length ? o.colors : ['#0039a6']);
   const pick = (list) => rgb(list[(random() * list.length) | 0]);
   const colorOf = (q) => {
     if (q.zone === 'view') { const i = (Math.min(pic.height - 1, Math.max(0, Math.floor(q.y))) * w + Math.min(w - 1, Math.max(0, Math.floor(q.x)))) * 4; return [picBits[i], picBits[i + 1], picBits[i + 2]]; }
     if (q.zone === 'trim') return rgb(lineColors[Math.min(lineColors.length - 1, Math.floor((Math.max(0, q.x) / w) * lineColors.length))]);
+    if (q.zone === 'space') { const n = Math.floor((q.x / w) * spaces); return pick(n < o.dock.electric ? pal.electric : n < o.dock.bikes ? pal.full : pal.empty); }
     if (q.zone === 'cable') return pick(q.nth % 4 === 1 ? pal.bead : pal.steel);
     return pick(pal[q.zone]);
   };

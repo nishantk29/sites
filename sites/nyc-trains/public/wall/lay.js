@@ -195,7 +195,7 @@ export function layTiles({ w, h, d, scale, size, halo = 2, courses, strands = []
       }
     }
   }
-  patch(tiles, { w, h, at, slope, size, lay, want: (x, y) => { const e = at(x, y); return e > 0.4 && y < courses.at(-1).from; }, zone: 'halo' });
+  patch(tiles, { w, h, at, slope, size, lay, want: (x, y) => { const e = at(x, y); return e > 0.4 && y < courses[0].to; }, zone: (x, y) => (at(x, y) < reach ? 'halo' : 'view') });
   return tiles;
 }
 
@@ -223,7 +223,7 @@ function patch(tiles, { w, h, slope, size, lay, want, zone }) {
   for (const i of spots) {
     if (full[i]) continue;
     const x = (i % W) / s, y = ((i / W) | 0) / s, [gx, gy] = slope(x, y, size * 0.3);
-    const t = lay(square(x, y, Math.atan2(gx, -gy), size, size), x, y, zone, 0.06);
+    const t = lay(square(x, y, Math.atan2(gx, -gy), size, size), x, y, typeof zone === 'function' ? zone(x, y) : zone, 0.06);
     if (t) fill(t.poly); else full[i] = 1;
   }
 }
