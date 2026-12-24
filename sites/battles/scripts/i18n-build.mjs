@@ -26,6 +26,7 @@ export function build(slug, lang, english = pageHtml(slug)) {
     ...all.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${address(slug, l.code)}">`),
     `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${address(slug, 'en')}">`,
     '<link rel="stylesheet" href="/i18n/i18n.css">',
+    ...(existsSync(join(root, `i18n/client/fonts/${lang.code}.css`)) ? [`<link rel="stylesheet" href="/i18n/fonts/${lang.code}.css">`] : []),
   ].join('\n');
   // A figure with no words beside it (a table cell) still has to read right: 3,155 is three point one in German.
   const figures = new Intl.NumberFormat(`${lang.code}-u-nu-latn`);

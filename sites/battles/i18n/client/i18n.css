@@ -1,4 +1,4 @@
-/* The language switcher, on every page that has one. Device fonts carry the other scripts, so nothing is downloaded. */
+/* The language switcher, on every page that has one. Its names use device fonts, so no script is downloaded just to list it. */
 .langs { position: relative; margin-inline-start: auto; font-family: system-ui, sans-serif; }
 .langs ~ .nk-nav-btn { margin-inline-start: 0; }
 .langs summary { display: flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--s2); cursor: pointer; list-style: none; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }

@@ -1,6 +1,7 @@
 // Translations: every language on a page is complete, keeps its links and numbers, and builds; English stays as it was.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { build, dictionary, done, languages, pages } from '../scripts/i18n-build.mjs';
 import { translatePage } from '../scripts/i18n-lib.mjs';
 import { pageHtml, strings } from '../scripts/i18n-strings.mjs';
@@ -52,4 +53,18 @@ test('changed English falls back to English', () => {
 test('read-along counts words in a language written without spaces', () => {
   assert.equal(countWords('Hold the line.'), 3);
   assert.ok(countWords('守住山脊，等待援军。', 'zh-Hans') >= 4);
+});
+
+test('each script its own fonts cannot draw ships matching faces, and Chinese has every character used', () => {
+  for (const code of ['ar', 'hi', 'zh-Hans']) {
+    const css = readFileSync(new URL(`../i18n/client/fonts/${code}.css`, import.meta.url), 'utf8');
+    for (const family of ['Literata', 'Besley', 'Geist']) assert.match(css, new RegExp(`font-family: ${family};`), `${code} ${family}`);
+    assert.match(build('gettysburg', languages.find((l) => l.code === code)), new RegExp(`/i18n/fonts/${code}\\.css`));
+  }
+  assert.doesNotMatch(build('gettysburg', languages[0]), /i18n\/fonts/);
+  const have = new Set(readFileSync(new URL('../i18n/client/fonts/zh-Hans.txt', import.meta.url), 'utf8'));
+  for (const slug of pages()) {
+    const missing = Object.values(dictionary(slug, 'zh-Hans')).join('').match(/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/g).filter((c) => !have.has(c));
+    assert.deepEqual([...new Set(missing)], [], `${slug}: run scripts/i18n-fonts.py again`);
+  }
 });
