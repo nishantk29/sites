@@ -618,7 +618,9 @@ export function create(canvas, army) {
         const a1 = A1, a2 = A2;
         a1.fill(0); a2.fill(0);
         const tint = [coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)), coat[1] * (0.9 + 0.2 * f.luck), coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1))];
-        const st = PI2 * (pathAt(paths[ui], Math.max(0, t - lag)) / cycle) + f.phase * (fleeing ? 1 : 0.3);
+        // Ranks step off one after another, like thread laid row on row; the order comes apart as a line breaks.
+        const rankStep = foot && !fleeing ? f.v * 4.4 * (1 - Math.min(1, p.wild * 2.5)) : 0;
+        const st = PI2 * (pathAt(paths[ui], Math.max(0, t - lag)) / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
         a1[0] = st;
         if (fallen) {
           const h = fall(since), pr = (p.a * Math.PI) / 180;
