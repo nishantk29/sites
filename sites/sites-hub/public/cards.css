@@ -1,0 +1,8 @@
+/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
+:root{--t-manuals:#ffd21e;--m-manuals:#111314}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t-manuals:#372b00;--m-manuals:#ffd21e}
+:root:not([data-theme="light"]) .site--manuals .site__art,:root:not([data-theme="light"]) .jump--manuals .jump__art{filter:invert(1)}
+}
+:root[data-theme="dark"]{--t-manuals:#372b00;--m-manuals:#ffd21e}
+:root[data-theme="dark"] .site--manuals .site__art,:root[data-theme="dark"] .jump--manuals .jump__art{filter:invert(1)}
+.site--manuals .site__name{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:var(--w-strong)}

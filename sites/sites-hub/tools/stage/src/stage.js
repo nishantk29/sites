@@ -42,6 +42,8 @@ export async function mount(canvas, sections, { still = false, only = null, show
   for (const [i, el] of sections.entries()) {
     if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
+    // a site's own drawing (its card.json), where the thing shows one; without it the thing draws its own
+    if (el.dataset.art) data.art = await new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = el.dataset.art; });
     const thing = MAKE[el.dataset.site](data);
     const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
     turn.visible = !only || only === el.dataset.site;

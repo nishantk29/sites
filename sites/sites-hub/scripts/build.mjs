@@ -7,7 +7,15 @@ import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
 import { STATUS_ORDER, STATUS_LABEL } from '../../promise-tracker/src/score.js';
-const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+import { readCard, cardsCss } from './cards.mjs';
+// A site with a card.json of its own (scripts/cards.mjs) speaks for itself; data/sites.json covers the rest.
+const cards = JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).map((s) => [s, readCard(s.host)]);
+const sites = cards.map(([s, c]) => (c ? { ...s, name: c.name, desc: c.desc, art: c.art } : s));
+fs.rmSync('public/art/cards', { recursive: true, force: true });
+fs.mkdirSync('public/art/cards', { recursive: true });
+for (const s of sites) if (s.art) fs.writeFileSync(`public/art/cards/${s.host}.svg`, s.art.svg);
+fs.writeFileSync('public/cards.css', cardsCss(cards.filter(([, c]) => c).map(([s, c]) => [s.host, c])));
+const still = (s) => (s.art ? `/art/cards/${s.host}.svg` : `/art/${s.host}.webp`);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
 // One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
@@ -102,6 +110,7 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cards.css">
 ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
@@ -119,8 +128,8 @@ const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who
 const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}${label === STATUS_LABEL.unknown ? '<span class="key__why">: an AI found no record either way</span>' : ''}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
 const section = (s, i) => {
   const f = fact(s);
-  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}>
-  <img class="site__art" src="/art/${s.host}.webp" width="1200" height="900" alt="${esc(ART[s.host] || '')}"${i ? ' loading="lazy"' : ''}>
+  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}${s.art ? ` data-art="${still(s)}"` : ''}>
+  <img class="site__art" src="${still(s)}" width="1200" height="900" alt="${esc(s.art ? s.art.alt : ART[s.host] || '')}"${i ? ' loading="lazy"' : ''}>
   <div class="site__words">
     <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
     <p class="site__desc">${esc(s.desc)}</p>
@@ -130,7 +139,7 @@ const section = (s, i) => {
 };
 // The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
-const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}"><img class="jump__art" src="/art/${s.host}.webp" width="1200" height="900" alt=""><span>${esc(s.name)}</span></a></li>`);
+const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}"><img class="jump__art" src="${still(s)}" width="1200" height="900" alt=""><span>${esc(s.name)}</span></a></li>`);
 // Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
 const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 

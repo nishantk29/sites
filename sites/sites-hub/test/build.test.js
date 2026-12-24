@@ -30,7 +30,7 @@ test('the page lists every site once, in file order, with only the shared script
 
 test('every site has its own picture with words for it, so the page works without the 3D scene', () => {
   for (const [body, host] of sections()) {
-    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp)" width="1200" height="900" alt="([^"]{20,})"/);
+    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp|art\/cards\/[a-z]+\.svg)" width="1200" height="900" alt="([^"]{20,})"/);
     assert.ok(img, host);
     assert.ok(fs.statSync(`public/${img[1]}`).size < 200_000, `${img[1]} is small enough to load on a phone`);
   }
@@ -86,7 +86,7 @@ test('the copy follows the writing rules: no em dashes, no all-caps words, no ex
   const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /!/);
-  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH|VPN)\b/g, ''), /\b[A-Z]{3,}\b/);
+  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH|VPN|PDF)\b/g, ''), /\b[A-Z]{3,}\b/);
 });
 
 test('the credits page has one section per site in docs/credits.json, and each site footer anchor exists', () => {

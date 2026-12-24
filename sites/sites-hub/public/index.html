@@ -39,6 +39,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cards.css">
 <script type="module" src="/stage.js"></script>
 </head>
 <body class="home">
@@ -51,7 +52,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <li><a class="jump jump--receipts" href="#receipts"><img class="jump__art" src="/art/receipts.webp" width="1200" height="900" alt=""><span>Policy Receipts</span></a></li>
 <li><a class="jump jump--nyctrains" href="#nyctrains"><img class="jump__art" src="/art/nyctrains.webp" width="1200" height="900" alt=""><span>NYC Trains</span></a></li>
 <li><a class="jump jump--reelmap" href="#reelmap"><img class="jump__art" src="/art/reelmap.webp" width="1200" height="900" alt=""><span>Reelmap</span></a></li>
-<li><a class="jump jump--manuals" href="#manuals"><img class="jump__art" src="/art/manuals.webp" width="1200" height="900" alt=""><span>Manuals</span></a></li>
+<li><a class="jump jump--manuals" href="#manuals"><img class="jump__art" src="/art/cards/manuals.svg" width="1200" height="900" alt=""><span>Manuals</span></a></li>
 <li><a class="jump jump--power" href="#power"><img class="jump__art" src="/art/power.webp" width="1200" height="900" alt=""><span>Power</span></a></li>
 <li><a class="jump jump--gamenight" href="#gamenight"><img class="jump__art" src="/art/gamenight.webp" width="1200" height="900" alt=""><span>Game Night</span></a></li>
 <li><a class="jump jump--battles" href="#battles"><img class="jump__art" src="/art/battles.webp" width="1200" height="900" alt=""><span>Battles</span></a></li>
@@ -88,22 +89,22 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
     <a class="go" href="https://reelmap.hatethespurs.com/" data-name="Reelmap" data-desc="Watch any show with the streaming subscriptions and VPN you already have.">Open Reelmap</a>
   </div>
 </section>
-<section class="site site--manuals" id="manuals" data-site="manuals" aria-labelledby="manuals-name">
-  <img class="site__art" src="/art/manuals.webp" width="1200" height="900" alt="An instruction booklet on a stand, open at an exploded drawing of a speaker." loading="lazy">
+<section class="site site--manuals" id="manuals" data-site="manuals" aria-labelledby="manuals-name" data-art="/art/cards/manuals.svg">
+  <img class="site__art" src="/art/cards/manuals.svg" width="1200" height="900" alt="An ink drawing from the Manuals site." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="manuals-name">Manuals</h2>
-    <p class="site__desc">Finds the maker's own manual for a device and saves it with a clear file name.</p>
+    <p class="site__desc">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
     <p class="site__fact">Official manuals, sorted by brand</p>
-    <a class="go" href="https://manuals.hatethespurs.com/" data-name="Manuals" data-desc="Finds the maker's own manual for a device and saves it with a clear file name.">Open Manuals</a>
+    <a class="go" href="https://manuals.hatethespurs.com/" data-name="Manuals" data-desc="Type a brand or model. You get the maker's own PDF, saved with a name you can find later.">Open Manuals</a>
   </div>
 </section>
 <section class="site site--power" id="power" data-site="power" aria-labelledby="power-name">
   <img class="site__art" src="/art/power.webp" width="1200" height="900" alt="The rotor of a gas turbine on two bearings, with rows of steel and copper blades." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="power-name">Power</h2>
-    <p class="site__desc">Estimates what a new power plant costs to build in two US power markets, and what its power sells for.</p>
+    <p class="site__desc">What a new power plant has to charge</p>
     <p class="site__fact">7 plant types, costs last checked 13 Dec 2026</p>
-    <a class="go" href="https://power.hatethespurs.com/" data-name="Power" data-desc="Estimates what a new power plant costs to build in two US power markets, and what its power sells for.">Open Power</a>
+    <a class="go" href="https://power.hatethespurs.com/" data-name="Power" data-desc="What a new power plant has to charge">Open Power</a>
   </div>
 </section>
 <section class="site site--gamenight" id="gamenight" data-site="gamenight" aria-labelledby="gamenight-name">
