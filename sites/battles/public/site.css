@@ -60,8 +60,51 @@
 .chapter__count { margin: 0; }
 .prose h2 { margin-top: var(--s6); }
 .prose a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
-.key { list-style: none; padding: 0; }
-.k { display: inline-block; width: 14px; height: 14px; margin-right: var(--s2); border: 1px solid var(--ink); }
+/* The reading section's shared parts. Headings get room above them, so each part reads as its own; the key to the picture lines
+   its swatches up; "points" are short labelled paragraphs (the label on its own line); a table that holds sentences becomes one
+   block per row on a phone; the sources are a name and, under it, what it is. */
+.prose h2 { margin-top: var(--s7); }
+.prose h3 { margin: var(--s5) 0 var(--s2); font-family: Literata, serif; font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.key { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s3); }
+.prose .key li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); margin: 0; }
+.k { display: block; width: 14px; height: 14px; margin-top: var(--s1); border: 1px solid var(--ink); }
+.points { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); }
+.prose .points li { margin: 0; }
+.points strong { display: block; }
+.prose .takeaway { margin-top: var(--s5); padding-left: var(--s4); border-left: 4px solid var(--link); font-size: 20px; line-height: 1.4; }
+.prose .note { color: var(--ink-2); }
+.prose .table-wrap { max-width: none; margin-top: var(--s3); }
+.compare { width: 100%; max-width: none; margin: 0; }
+.compare th, .compare td { padding: var(--s3) var(--s4) var(--s3) 0; white-space: normal; }
+.compare thead th { font-size: 15px; font-weight: 400; color: var(--ink-3); border-bottom-width: 2px; }
+.compare tbody th { font-weight: 600; }
+.compare .num { font-weight: 600; font-variant-numeric: tabular-nums; }
+.compare .none { color: var(--ink-3); font-style: italic; }
+.compare ul { list-style: none; margin: 0; padding: 0; }
+.prose .compare li { margin: 0; }
+.prose .compare li + li { margin-top: var(--s1); }
+/* Always one block per row (a name, the two sides' figures side by side, then the how): */
+.compare--cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.compare--cards, .compare--cards tbody, .compare--cards th, .compare--cards td { display: block; }
+.compare--cards tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+.compare--cards th, .compare--cards td.wide { grid-column: 1 / -1; }
+.compare--cards th, .compare--cards td { padding: var(--s1) 0; border: 0; }
+.compare--cards tbody th { font-size: 20px; padding-bottom: var(--s2); }
+.compare--cards td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 15px; font-weight: 400; font-style: normal; }
+@media (min-width: 640px) { .compare--cards tr { grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); } .compare--cards th { grid-column: auto; } .compare--cards td.wide { grid-row: 2; } }
+/* On a phone only: */
+@media (max-width: 639px) {
+  .compare--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare--stack, .compare--stack tbody, .compare--stack th, .compare--stack td { display: block; }
+  .compare--stack tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+  .compare--stack th, .compare--stack td.wide { grid-column: 1 / -1; }
+  .compare--stack th, .compare--stack td { padding: var(--s1) 0; border: 0; }
+  .compare--stack tbody th { font-size: 20px; padding-bottom: var(--s2); }
+  .compare--stack td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 15px; font-weight: 400; font-style: normal; }
+}
+.sources { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
+.prose .sources li { margin: 0; }
+.sources .note { display: block; }
 .k--red { background: #9e2b1e; } .k--purple { background: #6d2c55; } .k--teal { background: #1d6a68; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; max-width: 560px; }
