@@ -1602,6 +1602,15 @@
       "check": "packages/hosts/test/hosts.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-180",
+      "rule": "NYC Trains learn pages: every fact about a train or station carries a source and a checked date, and a train is never presented as the actual one unless the live feed names it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/learn.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

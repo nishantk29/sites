@@ -1,0 +1,51 @@
+/* The learn pages: big tiled pictures, then plain words. No boxes around things. */
+.learn { --tower: #7fb2cc; --wall: #cfe6ee; --grout: #eef6f8; --steel0: #eef2f4; --steel1: #c5ced5; --steel2: #9aa7b1; --glass: #24384c; --frame: #5d6b76; --roof: #7b8892; --under: #3b444c; --wheel: #1d2329; --rail: #6d7a83; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .learn { --tower: #1d2d52; --wall: #0f1d33; --grout: #07101f; --steel0: #b7c2cd; --steel1: #8c99a7; --steel2: #67748a; --glass: #ffd98c; --frame: #39475a; --roof: #58667a; --under: #2a3340; --wheel: #9aa7b8; --rail: #56657d; } }
+:root[data-theme="dark"] .learn { --tower: #1d2d52; --wall: #0f1d33; --grout: #07101f; --steel0: #b7c2cd; --steel1: #8c99a7; --steel2: #67748a; --glass: #ffd98c; --frame: #39475a; --roof: #58667a; --under: #2a3340; --wheel: #9aa7b8; --rail: #56657d; }
+.glaze { position: absolute; }
+.t-grout { fill: none; stroke: var(--grout, #888); stroke-width: 0.12; stroke-opacity: 0.55; }
+.glaze .t-grout { stroke: #7f8f99; }
+.t-bg { fill: var(--wall); }
+.t-c { fill: var(--tower); } .t-o { fill: var(--glass); }
+.t-s0 { fill: var(--steel0); } .t-s1 { fill: var(--steel1); } .t-s2 { fill: var(--steel2); }
+.t-p { fill: var(--p); } .t-a { fill: var(--a); } .t-n { fill: var(--n); } .t-d { fill: var(--frame); }
+.t-f { fill: var(--frame); } .t-g { fill: var(--glass); } .t-r { fill: var(--roof); } .t-u { fill: var(--under); } .t-w { fill: var(--wheel); } .t-l { fill: var(--rail); }
+.car { display: block; width: 100%; height: auto; }
+
+.learn h1 { font-size: var(--fs-title1); line-height: var(--lh-title1); margin: 0 0 var(--s3); }
+.learn h2 { font-size: var(--fs-title2); line-height: var(--lh-title2); margin: var(--s7) 0 var(--s3); }
+.learn h3 { font-size: var(--fs-title3); margin: 0 0 var(--s2); }
+.learn p { margin: 0 0 var(--s3); max-width: 62ch; }
+.learn-nav, .jump { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin: 0 0 var(--s4); }
+.learn-nav a, .jump a { display: inline-flex; align-items: center; min-height: 52px; color: var(--ink); font-weight: 700; }
+.learn-nav a[aria-current="page"] { text-decoration-thickness: 4px; }
+.learn-hero p { font-size: var(--fs-lead); }
+.hero__wall { margin: var(--s4) 0; }
+.hero__wall .car__body { animation: arrive 1.4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes arrive { from { transform: translateX(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__wall .car__body { animation: none; } }
+
+.train { margin: 0 0 var(--s6); }
+.train .car { margin: 0 0 var(--s3); }
+.learn .train__facts, .learn .train__lines { font-size: var(--fs-sub); color: var(--ink-3); }
+.learn .train__lines { font-weight: 700; color: var(--ink); }
+.learn .note, .sources { color: var(--ink-3); font-size: var(--fs-sub); }
+.sources ul { padding-left: var(--s5); margin: 0; }
+.sources li a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 60rem) {
+  .hero__wall { max-width: 52rem; }
+  .train { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s6); align-items: center; }
+  .train .car { margin: 0; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s7); }
+}
+
+/* A station sign as the old mosaic ones were laid: white letters on a coloured field with a tiled border. */
+.sign { display: grid; place-items: center; min-height: 11rem; padding: var(--s5); margin: 0 0 var(--s4); color: #fff; text-align: center; text-decoration: none;
+  background: var(--tile) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='54' height='54'><rect x='0' y='0' width='9' height='9' fill='%23000' opacity='0.039'/><rect x='9' y='0' width='9' height='9' fill='%23000' opacity='0.077'/><rect x='18' y='0' width='9' height='9' fill='%23fff' opacity='0.033'/><rect x='27' y='0' width='9' height='9' fill='%23000' opacity='0.094'/><rect x='36' y='0' width='9' height='9' fill='%23fff' opacity='0.008'/><rect x='45' y='0' width='9' height='9' fill='%23000' opacity='0.030'/><rect x='0' y='9' width='9' height='9' fill='%23000' opacity='0.097'/><rect x='9' y='9' width='9' height='9' fill='%23fff' opacity='0.002'/><rect x='18' y='9' width='9' height='9' fill='%23000' opacity='0.102'/><rect x='27' y='9' width='9' height='9' fill='%23000' opacity='0.015'/><rect x='36' y='9' width='9' height='9' fill='%23000' opacity='0.095'/><rect x='45' y='9' width='9' height='9' fill='%23000' opacity='0.090'/><rect x='0' y='18' width='9' height='9' fill='%23000' opacity='0.017'/><rect x='9' y='18' width='9' height='9' fill='%23fff' opacity='0.072'/><rect x='18' y='18' width='9' height='9' fill='%23000' opacity='0.083'/><rect x='27' y='18' width='9' height='9' fill='%23000' opacity='0.061'/><rect x='36' y='18' width='9' height='9' fill='%23fff' opacity='0.028'/><rect x='45' y='18' width='9' height='9' fill='%23fff' opacity='0.098'/><rect x='0' y='27' width='9' height='9' fill='%23fff' opacity='0.017'/><rect x='9' y='27' width='9' height='9' fill='%23000' opacity='0.023'/><rect x='18' y='27' width='9' height='9' fill='%23fff' opacity='0.105'/><rect x='27' y='27' width='9' height='9' fill='%23000' opacity='0.100'/><rect x='36' y='27' width='9' height='9' fill='%23fff' opacity='0.079'/><rect x='45' y='27' width='9' height='9' fill='%23000' opacity='0.046'/><rect x='0' y='36' width='9' height='9' fill='%23000' opacity='0.078'/><rect x='9' y='36' width='9' height='9' fill='%23000' opacity='0.084'/><rect x='18' y='36' width='9' height='9' fill='%23000' opacity='0.042'/><rect x='27' y='36' width='9' height='9' fill='%23fff' opacity='0.070'/><rect x='36' y='36' width='9' height='9' fill='%23000' opacity='0.070'/><rect x='45' y='36' width='9' height='9' fill='%23fff' opacity='0.018'/><rect x='0' y='45' width='9' height='9' fill='%23fff' opacity='0.031'/><rect x='9' y='45' width='9' height='9' fill='%23000' opacity='0.028'/><rect x='18' y='45' width='9' height='9' fill='%23fff' opacity='0.011'/><rect x='27' y='45' width='9' height='9' fill='%23000' opacity='0.096'/><rect x='36' y='45' width='9' height='9' fill='%23000' opacity='0.097'/><rect x='45' y='45' width='9' height='9' fill='%23000' opacity='0.065'/><path d='M0 0v54M0 0h54M9 0v54M0 9h54M18 0v54M0 18h54M27 0v54M0 27h54M36 0v54M0 36h54M45 0v54M0 45h54' stroke='%23fff' stroke-opacity='.16' fill='none'/></svg>");
+  border: 9px solid #e8d9ae; outline: 9px solid var(--tile); outline-offset: -18px; }
+.sign h1, .sign span { font-family: var(--font-display); font-size: var(--fs-title1); line-height: 1.05; font-weight: 700; margin: 0; }
+.signs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+@media (min-width: 60rem) { .signs { grid-template-columns: repeat(3, 1fr); } }
+.door { display: block; margin: 0 0 var(--s6); color: var(--ink); font: 700 var(--fs-title2)/1.2 var(--font-display); }
+.door span { display: flex; align-items: center; min-height: 52px; }
+@media (min-width: 60rem) { .door { display: inline-block; width: calc(50% - var(--s6)); margin-right: var(--s5); vertical-align: top; } }
