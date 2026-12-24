@@ -554,7 +554,7 @@ Reused code, fonts and data:
 
 Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted.
 
-## Policy Receipts
+## Upstream
 
 `sites/promise-tracker`
 
@@ -564,13 +564,15 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Politician photos (Wikimedia Commons and the NYC Mayor's Office)](https://commons.wikimedia.org), CC BY 4.0 and CC BY 2.0, depending on the photo. Files: `public/img/CREDITS.md`, `public/img/mamdani-portrait.jpg`, `public/img/mamdani-inauguration.jpg`, `public/img/adams-portrait.jpg`, `public/img/deblasio-portrait.jpg`
-- [Geist (typeface of the shared top bar and footer files in public/ds; this site's own pages use Public Sans)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Source Serif 4 Italic (typeface for headings; cut down to Latin letters and renamed inside the file)](https://github.com/adobe-fonts/source-serif), SIL Open Font License 1.1. Files: `public/fonts/source-serif-4-italic-var.woff2`, `public/fonts/source-serif-4-OFL.txt`
+- [Schibsted Grotesk (typeface for text; cut down to Latin letters)](https://github.com/schibsted/schibsted-grotesk), SIL Open Font License 1.1. Files: `public/fonts/schibsted-grotesk-var.woff2`, `public/fonts/schibsted-grotesk-OFL.txt`
+- [Politician photos for the older promise pages (Wikimedia Commons and the NYC Mayor's Office)](https://commons.wikimedia.org), CC BY 4.0 and CC BY 2.0, depending on the photo. Files: `public/img/CREDITS.md`, `public/img/mamdani-portrait.jpg`, `public/img/mamdani-inauguration.jpg`, `public/img/adams-portrait.jpg`, `public/img/deblasio-portrait.jpg`
+- [Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Schibsted Grotesk)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
-- [Newsreader (typeface for headings)](https://github.com/productiontype/Newsreader), SIL Open Font License 1.1. Files: `public/fonts/newsreader-var.woff2`, `public/fonts/newsreader-OFL.txt`
-- [Public Sans (typeface for text)](https://github.com/uswds/public-sans), SIL Open Font License 1.1. Files: `public/fonts/public-sans-var.woff2`, `public/fonts/public-sans-OFL.txt`
+- [Newsreader (headings of the older promise pages, kept but not shown)](https://github.com/productiontype/Newsreader), SIL Open Font License 1.1. Files: `public/fonts/newsreader-var.woff2`, `public/fonts/newsreader-OFL.txt`
+- [Public Sans (text of the older promise pages, kept but not shown)](https://github.com/uswds/public-sans), SIL Open Font License 1.1. Files: `public/fonts/public-sans-var.woff2`, `public/fonts/public-sans-OFL.txt`
 
-Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth.
+The guide shows no photos. The photo licences in data/ cover the promise pages, which are kept but not shown.
 
 ## Reelmap
 

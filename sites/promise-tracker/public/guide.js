@@ -1,29 +1,174 @@
-// Home page: picking a policy numbers the bodies on its route. Without JavaScript each pick is a link to its page.
-(function () {
-  'use strict';
-  var ladder = document.querySelector('.gd-ladder');
-  var picks = document.querySelectorAll('[data-route]');
-  if (!ladder || !picks.length) return;
-  var note = document.querySelector('[data-pick-note]');
-  function show(pick) {
-    var route = pick.getAttribute('data-route').split(' ');
-    Array.prototype.forEach.call(picks, function (p) { p.setAttribute('aria-pressed', String(p === pick)); });
-    Array.prototype.forEach.call(ladder.querySelectorAll('[data-body]'), function (el) {
-      var n = route.indexOf(el.getAttribute('data-body'));
-      el.classList.toggle('is-on', n >= 0);
-      el.querySelector('.gd-step').textContent = n >= 0 ? n + 1 : '';
-    });
-    ladder.classList.add('is-lit');
-    note.textContent = '';
-    var link = document.createElement('a');
-    link.href = pick.getAttribute('href');
-    link.textContent = 'Read what it would take';
-    note.appendChild(link);
+// Puts a river on every page of the guide. Each page is complete without it: the front page's plans are links and its
+// gates a plain list, and the other pages are words on coloured land.
+import { River } from './river.js';
+
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const put = (el, style) => Object.assign(el.style, style);
+const make = (tag, props, ...kids) => {
+  const el = Object.assign(document.createElement(tag), props);
+  el.append(...kids);
+  return el;
+};
+
+const hero = $('[data-hero]');
+if (hero) frontPage(hero);
+$$('[data-course]').forEach(course);
+
+/** The front page: pick a plan, open its gates, and see how far the water gets. */
+function frontPage(box) {
+  const plans = JSON.parse($('#plans-data').textContent);
+  const picks = $$('[data-plan]', box);
+  const gates = $('[data-gates]', box);
+  const told = $('[data-told]', box);
+  const north = $('[data-north]', box);
+  let plan;
+  let open = [];
+  box.classList.add('is-live');
+
+  const river = new River($('canvas', box), { measure, place });
+
+  function measure(r) {
+    const n = plan ? plan.route.length : 0;
+    if (r.phone) {
+      const top = box.getBoundingClientRect().top;
+      const space = $('.up-space', box).getBoundingClientRect();
+      const a = space.top - top + 128;
+      const b = space.bottom - top - 134;
+      Object.assign(r, { len: r.h, base: r.w * 0.26, half: 42, amp: r.w * 0.05, mouth: 1e6, turn: [a - 6, b + 6] });
+      r.gates = Array.from({ length: n }, (_, i) => a + (b - a) * (n < 2 ? 0.5 : i / (n - 1)));
+      return;
+    }
+    const first = Math.max(110, (r.w - 1240) / 2 + 80);
+    Object.assign(r, { len: r.w, base: r.h * 0.55, half: Math.min(66, r.h * 0.085), amp: r.h * 0.045, mouth: r.w * 0.8, turn: null });
+    r.gates = Array.from({ length: n }, (_, i) => first + (r.w * 0.79 - first) * (n < 3 ? 0.7 : 1) * (i / Math.max(1, n - 1)));
   }
-  Array.prototype.forEach.call(picks, function (pick) {
-    pick.setAttribute('role', 'button');
-    pick.addEventListener('click', function (e) { e.preventDefault(); show(pick); });
-    pick.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); show(pick); } });
+
+  function place(r) {
+    if (!plan) return;
+    const outer = gates.getBoundingClientRect();
+    const inner = box.getBoundingClientRect();
+    const dx = inner.left - outer.left;
+    const dy = inner.top - outer.top;
+    const labels = $$('.up-gate', gates);
+    const leaves = $$('.up-leaf', gates);
+    r.gates.forEach((s, i) => {
+      const p = r.point(s);
+      const above = !r.vertical && i % 2 === 0;
+      labels[i].classList.toggle('is-above', above);
+      const left = r.vertical ? p.x + p.half + 24 : p.x;
+      const top = r.vertical ? p.y : p.y + (above ? -1 : 1) * (p.half + 15);
+      put(labels[i], { left: `${left + dx}px`, top: `${top + dy}px`, maxWidth: r.vertical ? `${r.w - left - 16}px` : '' });
+      r.leaves(s, open[i] ? 1 : 0).forEach((style, k) => {
+        put(leaves[i * 2 + k], { ...style, left: `${parseFloat(style.left) + dx}px`, top: `${parseFloat(style.top) + dy}px` });
+      });
+    });
+  }
+
+  function flow() {
+    const shut = open.indexOf(false);
+    river.goal = shut < 0 ? Infinity : shut;
+    river.touched = performance.now();
+    place(river);
+    river.wake();
+  }
+
+  function say(title, text, link) {
+    told.replaceChildren(make('b', { textContent: title }), make('p', { textContent: text }));
+    if (link) told.append(make('a', link));
+  }
+  const readOn = () => ({ href: plan.href, textContent: 'Read what it would take' });
+
+  function press(i) {
+    open[i] = !open[i];
+    const step = plan.route[i];
+    const label = $$('.up-gate', gates)[i];
+    label.setAttribute('aria-pressed', open[i]);
+    $('small', label).textContent = `${step.place}, ${open[i] ? 'open' : 'shut'}`;
+    flow();
+    if (open.includes(false)) say(step.name, step.does, readOn());
+    else say('Every gate is open', `This is what it would take. Where it stood on ${plan.asOf} is on its page.`, readOn());
+  }
+
+  function pick(id) {
+    plan = plans[id];
+    open = plan.route.map(() => false);
+    picks.forEach((a) => a.setAttribute('aria-pressed', a.dataset.plan === id));
+    gates.replaceChildren(...plan.route.map((step, i) => {
+      const button = make('button', { type: 'button', className: 'up-gate', onclick: () => press(i) }, step.name, make('small', { textContent: `${step.place}, shut` }));
+      button.setAttribute('aria-pressed', 'false');
+      return make('li', {}, make('i', { className: 'up-leaf' }), make('i', { className: 'up-leaf' }), button);
+    }));
+    say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
+    river.front = -200;
+    river.resize();
+    flow();
+  }
+
+  picks.forEach((a) => {
+    a.setAttribute('role', 'button');
+    a.addEventListener('click', (e) => { e.preventDefault(); pick(a.dataset.plan); });
+    a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); pick(a.dataset.plan); } });
   });
-  show(picks[0]);
-})();
+
+  // North, but whose north?
+  north.hidden = false;
+  north.onclick = () => {
+    const on = north.getAttribute('aria-pressed') !== 'true';
+    north.setAttribute('aria-pressed', on);
+    river.red = on ? 1 : 0;
+    river.touched = performance.now();
+    river.wake();
+    if (on) say('North London', 'The New River opened in 1613 to carry water to London. Its old course runs through Canonbury, next door to Highbury. Here it runs red.', { href: 'https://en.wikipedia.org/wiki/New_River_(London)', textContent: 'About the New River' });
+    else say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
+  };
+  pick(picks[0].dataset.plan);
+}
+
+/** A river down the page. The page's own sections say where the gates stand, where the land changes and where it divides. */
+function course(box) {
+  const fix = $('.up-fix', box);
+  box.classList.add('is-live');
+  const marks = $$('[data-gate]', box);
+  const leaves = marks.flatMap(() => [make('i', { className: 'up-leaf' }), make('i', { className: 'up-leaf' })]);
+  fix.append(...leaves);
+  const divide = $('[data-share]', box);
+  // Each page's river bends its own way, and the same way every time.
+  const phase = [...box.dataset.course].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 628, 7) / 100;
+  const bar = parseFloat(getComputedStyle(fix).top) || 0;
+
+  const river = new River($('canvas', fix), { long: true, phase, measure });
+
+  function measure(r) {
+    const top = box.getBoundingClientRect().top;
+    const span = (el) => { const b = el.getBoundingClientRect(); return [b.top - top, b.bottom - top]; };
+    Object.assign(r, { len: 1500, base: r.phone ? r.w * 0.115 : r.w / 2, half: r.phone ? r.w * 0.085 : Math.min(130, r.w * 0.085), amp: r.w * (r.phone ? 0.03 : 0.032) });
+    r.gates = marks.map((el) => { const [a, b] = span(el); return (a + b) / 2; });
+    const zones = [];
+    $$('[data-zone]', box).forEach((el) => {
+      const land = el.dataset.zone;
+      const [a, b] = span(el);
+      if (zones.length && zones.at(-1).land === land) zones.at(-1).to = b;
+      else { if (zones.length) zones.at(-1).to = a; zones.push({ land, to: b }); }
+    });
+    r.zones = zones;
+    const leave = $('.up-leave', box);
+    r.slide = r.phone && leave ? [span(leave)[0] - 230, r.w * 0.125] : null;
+    r.split = divide && !r.phone ? [span(divide)[0] - 60, span(divide)[1] + 60] : null;
+    if (divide) r.share = Number(divide.dataset.share);
+    scrolled();
+  }
+
+  function scrolled() {
+    const r = river;
+    if (!r || !r.w) return;
+    r.off = Math.max(0, bar - box.getBoundingClientRect().top);
+    r.gates.forEach((s, i) => {
+      const open = Math.max(0, Math.min(1, (r.h * 0.62 - (s - r.off)) / 190));
+      r.leaves(s, open).forEach((style, k) => put(leaves[i * 2 + k], style));
+    });
+    r.wake();
+  }
+  addEventListener('scroll', scrolled, { passive: true });
+  new ResizeObserver(() => river.resize()).observe(box);
+}

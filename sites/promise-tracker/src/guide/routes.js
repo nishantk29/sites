@@ -1,10 +1,13 @@
-import { renderAbout, renderHome, renderPart, renderPolicy } from './render.js';
+import { renderSettings } from '../render.js';
+import { GUIDE_SITE, renderAbout, renderGuideCredits, renderHome, renderPart, renderPolicy } from './render.js';
+
+const TEXT_PAGES = { '/about': renderAbout, '/credits': renderGuideCredits, '/settings': () => renderSettings(GUIDE_SITE) };
 
 /** { body } for a guide page, { to } for an address that moved, or null to let the app carry on. */
 export function guideRoute(guide, path) {
   if (path === '/') return { body: renderHome(guide) };
   const bare = path.replace(/\/$/, '');
-  if (bare === '/about') return path.endsWith('/') ? { body: renderAbout() } : { to: '/about/' };
+  if (TEXT_PAGES[bare]) return path.endsWith('/') ? { body: TEXT_PAGES[bare]() } : { to: `${bare}/` };
   const m = /^\/(government|policies)\/([a-z0-9-]+)(\/?)$/.exec(path);
   if (m) {
     const body = (m[1] === 'government' ? renderPart : renderPolicy)(guide, m[2]);

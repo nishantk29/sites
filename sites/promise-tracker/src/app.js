@@ -6,6 +6,7 @@ import { handleReview } from './review.js';
 import { runJob } from './job.js';
 import { AUTORATE_CRON, runAutoRate } from './autorate.js';
 import { withOverlays } from './overlays.js';
+import { GUIDE_SITE } from './guide/render.js';
 import { guideRoute } from './guide/routes.js';
 import { servePhoto } from './photos.js';
 
@@ -27,7 +28,7 @@ const html = (body, status = 200, extra = {}) =>
  */
 export function createApp(politicians, { checks = { items: {} }, guide = null, today = () => new Date().toISOString().slice(0, 10) } = {}) {
   const overlayIds = politicians.map((p) => p.id);
-  const notFound = () => html(renderNotFound(), 404);
+  const notFound = () => html(renderNotFound(guide ? GUIDE_SITE : {}), 404);
   const redirect = (to, url) => Response.redirect(new URL(to, url).toString(), 301);
   const PAGES = { '/methodology': renderMethodology, '/credits': renderCredits, '/settings': renderSettings };
   const MOVED = { '/about-the-score': '/methodology/#score', '/about-the-score/': '/methodology/#score', '/help': '/methodology/', '/help/': '/methodology/' };

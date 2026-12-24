@@ -1557,6 +1557,15 @@
       "check": "sites/promise-tracker/test/guide.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-175",
+      "rule": "The New York government guide is named Upstream and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "source": "owner choice 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

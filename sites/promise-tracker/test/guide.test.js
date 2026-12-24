@@ -64,4 +64,42 @@ describe('city guide', () => {
     expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://receipts.hatethespurs.com/');
     expect((await get('/policies/nothing/')).status).toBe(404);
   });
+
+  it('wears one name everywhere, including the settings, credits and missing pages', async () => {
+    for (const path of ['/', '/about/', '/credits/', '/settings/', '/nothing/', '/policies/jails/']) {
+      const text = await (await get(path)).text();
+      expect(text, path).toContain('<span class="nk-top__name">Upstream</span>');
+      expect(text, path).toContain('href="/upstream.css"');
+      expect(text.replace(/<ul class="nk-notfound__list">[\s\S]*?<\/ul>/, ''), path).not.toMatch(/Policy Receipts|How New York Runs/);
+    }
+  });
+
+  it('puts a gate on the river for every body on a plan, furthest first', async () => {
+    const levels = ['washington', 'albany', 'authority', 'city', 'neighborhood', 'voters'];
+    for (const p of Object.values(guide.policyPages)) {
+      const text = await (await get(`/policies/${p.id}/`)).text();
+      const gates = [...text.matchAll(/data-gate data-zone="([a-z]+)"/g)].map((m) => levels.indexOf(m[1]));
+      expect(gates.length, p.id).toBe(p.route.length);
+      expect(gates, p.id).toEqual([...gates].sort((a, b) => a - b));
+    }
+  });
+
+  it('links the front page to every plan and every part once in its lists, and each page to another', async () => {
+    const home = await (await get('/')).text();
+    const lists = home.slice(home.indexOf('id="policies"'));
+    for (const [path] of written) {
+      expect(lists.split(`href="${path}"`).length - 1, path).toBe(1);
+      const to = /class="up-next"[\s\S]*?href="([^"]+)"/.exec(await (await get(path)).text())?.[1];
+      expect(to, path).not.toBe(path);
+      expect((await get(to)).status, path).toBe(200);
+    }
+  });
+
+  it('keeps inline styles out, which the security policy would drop', async () => {
+    for (const [path] of [['/'], ...written]) expect(await (await get(path)).text(), path).not.toMatch(/ style="|<style/);
+  });
+
+  it('divides the river in proportion where a cost divides', async () => {
+    expect(await (await get('/policies/free-buses/')).text()).toContain('data-share="0.823"');
+  });
 });
