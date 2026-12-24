@@ -659,13 +659,15 @@ main .nk-filters.browse-views button:not([aria-pressed="true"]):not([aria-select
 /* ---------- The tiled wall (wall/): the first stop's name laid in glazed tile over the bridge ---------- */
 .hero { position: relative; }
 body.on-wall .hero, body.is-away .hero { display: grid; background: #8fcdeb; }
-body.on-wall .hero-train { height: clamp(300px, 46svh, 420px); background: none; }
+/* As tall as leaves the next trains on the first screen, from a small phone to a laptop. */
+body { --wall: clamp(132px, 31svh, 340px); }
+body.on-wall .hero-train { height: var(--wall); background: none; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s var(--ease); touch-action: pan-y; }
 .hero canvas.is-laid { opacity: 1; }
 .wall-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
 body.on-wall:has(#tab-map[aria-selected="true"]):not(.is-away) .hero { display: none; }
-body.is-away .hero-train { height: clamp(300px, 46svh, 420px); background: none; }
-body.is-away .hero canvas { height: auto; bottom: auto; height: clamp(300px, 46svh, 420px); }
+body.is-away .hero-train { height: var(--wall); background: none; }
+body.is-away .hero canvas { height: auto; bottom: auto; height: var(--wall); }
 body.is-away .wall-note { position: static; width: min(var(--maxw), calc(100% - 2 * var(--margin))); height: auto; clip: auto; margin: 0 auto; padding: var(--s3) 0; color: #fff; font-weight: 700; }
 body.is-away .hero { background: #8a0009; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.on-wall:not(.is-away) .hero { background: #12265e; } }
