@@ -12,6 +12,8 @@ permissions:
 concurrency: manuals-load
 jobs:
   retype:
+    # Belt and braces: whatever the trigger says, this job writes to the live library only from its own sorting branches.
+    if: startsWith(github.ref_name, 'claude/manuals-sort-types-') || startsWith(github.ref_name, 'claude/manuals-organize-')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
