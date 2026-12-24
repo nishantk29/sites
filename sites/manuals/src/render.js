@@ -117,7 +117,10 @@ const art = (slug) => ink(slug, 'art');
 
 // The device types, each with its object. `types` is directory.typeSummary: manuals per type, catalog and library together.
 function typePlate(types) {
-  return `<ul class="types">${GROUPS.filter((g) => types.get(g.slug)?.count).sort((a, b) => (a.slug === 'other') - (b.slug === 'other')).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('')}</ul>`;
+  const tiles = GROUPS.filter((g) => g.slug !== 'other' && types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('');
+  // What we could not sort yet comes last and small: a plain line, not a picture.
+  const rest = types.get('other')?.count;
+  return `<ul class="types">${tiles}</ul>${rest ? `<p class="sub"><a href="/t/other">Not sorted yet</a>: ${manuals(rest)} that do not fit a group above. Search finds them too.</p>` : ''}`;
 }
 
 // The doc that gets the page's one filled button: English user manual first, then any English doc, then the first doc.
