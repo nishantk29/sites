@@ -1650,6 +1650,15 @@
     },
     {
       "id": "R-185",
+      "rule": "The Battles front page gives each battle a moving picture in a craft of its own place, no two alike, with a still under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/plates.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-186",
       "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1658,7 +1667,7 @@
       "note": ""
     },
     {
-      "id": "R-186",
+      "id": "R-187",
       "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
       "source": "owner ask 2026-12-24",
       "scope": "all",

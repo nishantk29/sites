@@ -42,7 +42,8 @@ The rules below this section describe the older pages, which the other nine batt
 
 ## Home page
 
-- The ten battles are shown twice: as dots on a world map and as a list in order of date. The filters (by age, by place) narrow both, and the map glides to the chosen place.
+- Each battle's screen leads with a picture made in one craft of its own place, or of the people who fought there, and no two share a material. It shows the battle's one deciding move, plays once, then rests. The words sit under it on a laptop (name on the left, the move on the right) and on a phone; beside it on a phone held sideways. The craft is named in one short line.
+- The ten battles are shown again below, twice: as dots on a world map and as a list in order of date. The filters (by age, by place) narrow both, and the map glides to the chosen place.
 - The map is drawn with the Americas on the right, cut in the Atlantic at 30 degrees west, so the Pacific is one piece and Midway sits in the middle of its ocean.
 - A battle that is not ready is listed with its date and place and the word "Planned". It has no link, so nothing leads to an empty page.
 
@@ -50,7 +51,7 @@ The rules below this section describe the older pages, which the other nine batt
 
 - Light and dark follow the device, with the shared switch in the top bar. The picture keeps its own colours in both; the panel beside it is the same in both.
 - Text contrast is 4.5:1 or better. Tags use fixed paper and ink colours so they stay readable over any part of the picture; the panel's words are light on the battle's deep colour.
-- Under reduced motion the camera does not drift, the home picture is a still, and the map jumps instead of gliding. The battle still plays when the visitor presses Play, because that is the content they asked for.
+- Under reduced motion the camera does not drift, the home pictures are stills, and the map jumps instead of gliding. The battle still plays when the visitor presses Play, because that is the content they asked for.
 - If the browser cannot draw the picture, the page says so and the chapters still read as text.
 
 ## Words
