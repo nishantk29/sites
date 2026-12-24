@@ -98,6 +98,12 @@
    "s": [
     "blog"
    ]
+  },
+  {
+   "text": "Some drivers told CBS News that 15 mph is too slow.",
+   "s": [
+    "cbs"
+   ]
   }
  ],
  "unclear": [
@@ -153,6 +159,11 @@
    "title": "Fordham Road project presentation to Bronx Community Board 6",
    "publisher": "NYC Department of Transportation",
    "url": "https://www.nyc.gov/html/dot/downloads/pdf/fordham-rd-sedgwick-ave-bronx-river-pkwy-cb6-may2026.pdf"
+  },
+  "cbs": {
+   "title": "NYC schools get 15 mph zones",
+   "publisher": "CBS News New York",
+   "url": "https://www.cbsnews.com/newyork/news/nyc-schools-15-mph-zones-zohran-mamdani"
   }
  }
 }

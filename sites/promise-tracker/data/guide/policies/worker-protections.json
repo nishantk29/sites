@@ -86,9 +86,10 @@
  ],
  "unclear": [
   {
-   "text": "Two bills to ban non-compete clauses sit in committee, and we found no City Hall position on them.",
+   "text": "Two bills to limit or ban non-compete clauses sit in committee, and we found no City Hall position on them.",
    "s": [
-    "noncompete"
+    "noncompete",
+    "noncompete127"
    ]
   }
  ],
@@ -124,6 +125,11 @@
    "title": "Legislation and the legislative process",
    "publisher": "New York City Council",
    "url": "https://council.nyc.gov/legislation"
+  },
+  "noncompete127": {
+   "title": "Int. 127, covenants not to compete for low-wage workers",
+   "publisher": "New York City Council (intro.nyc)",
+   "url": "https://intro.nyc/0127-2026+"
   }
  }
 }

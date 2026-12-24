@@ -44,12 +44,6 @@
  ],
  "money": [
   {
-   "text": "The City added $4 million a year to its advisor program from fiscal 2027.",
-   "s": [
-    "advisor"
-   ]
-  },
-  {
    "text": "It announced $8.4 million in grants to community groups.",
    "s": [
     "report"
@@ -116,12 +110,6 @@
    "publisher": "Business News NYC",
    "url": "https://businessnewsnyc.com/nycs-50-small-business-reforms-face-a-measurement-test/",
    "date": "2026-12-01"
-  },
-  "advisor": {
-   "title": "Small business advisors expanded",
-   "publisher": "Office of the Mayor",
-   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-takes-aim-at-red-tape--delivers-one-on-one-support",
-   "date": "2026-11-05"
   },
   "czar": {
    "title": "Mayor appoints Mom-and-Pop Czar",
