@@ -1629,6 +1629,15 @@
       "check": "sites/power/test/how-index.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-183",
+      "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

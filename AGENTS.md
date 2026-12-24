@@ -85,6 +85,8 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 ## Run and test
 
+Before showing or releasing a page, run the layout check and open every sheet it makes: `node scripts/layout-check.mjs --out /tmp/layout <url>` (live or local; small and large iPhone with Safari's bars, iPad, laptop; WebKit and Chromium; light and dark). Give `--steps` the buttons a visitor taps in order: an automated click scrolls to a button by itself, so it never shows that the button was off the screen. In a cloud thread, get WebKit first with `source scripts/layout-check-webkit.sh`.
+
 Each app has its own scripts. Read that app's `package.json` and README first. For example, in `games/hub`:
 
 ```sh
