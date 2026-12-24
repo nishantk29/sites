@@ -1507,7 +1507,7 @@
     {
       "id": "R-169",
       "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
-      "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
+      "source": "owner asks 2026-12-23 and 2026-12-24",
       "scope": "all",
       "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
@@ -1515,7 +1515,7 @@
     },
     {
       "id": "R-170",
-      "rule": "The homepage says why the site is called Hate the Spurs in one short line: \"Why the name? I'm an Arsenal fan.\"",
+      "rule": "The foot of the homepage says \"COYG\", centred, in hand-drawn three-line Art Deco letters (replaces the \"Why the name?\" line).",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "sites/sites-hub/test/build.test.js",
