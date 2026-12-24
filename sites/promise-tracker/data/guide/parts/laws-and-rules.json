@@ -2,7 +2,7 @@
  "id": "laws-and-rules",
  "checked": "2026-12-24",
  "intro": {
-  "text": "There are two main city routes: a local law passed by the Council, and a rule written by an agency under powers a law gave it.",
+  "text": "A City rule can bind you without any Council vote: agencies write them under powers a law gives.",
   "s": [
    "leg",
    "capa"

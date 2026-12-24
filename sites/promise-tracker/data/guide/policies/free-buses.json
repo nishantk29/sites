@@ -1,7 +1,7 @@
 {
  "id": "free-buses",
  "checked": "2026-12-24",
- "line": "City Hall cannot do this alone. The buses belong to a State authority, so the money and the vote are outside the mayor’s hands.",
+ "line": "The mayor cannot make buses free. They belong to a State authority, and the money is not in City Hall’s hands.",
  "what": {
   "text": "Riders would pay nothing to board any city bus. The fare being replaced is $3.00.",
   "s": [
@@ -50,13 +50,13 @@
  ],
  "money": [
   {
-   "text": "The City’s Independent Budget Office puts the net cost at about $1.1 billion a year for 2027, counting express buses and assuming 25% more riders. Its range runs from about $900 million to $1.3 billion.",
+   "text": "The City’s budget office puts the net cost at about $1.1 billion a year in 2027, with a range of $900 million to $1.3 billion. It counts express buses and 25% more riders.",
    "s": [
     "ibo"
    ]
   },
   {
-   "text": "Most of it, $945 million, is fare money the MTA would no longer collect. Running more service adds about $203 million.",
+   "text": "$945 million of that is lost fares. Extra service adds about $203 million.",
    "s": [
     "ibo"
    ]
@@ -68,7 +68,7 @@
    ]
   },
   {
-   "text": "The MTA has promised its lenders that fares, together with other money it can expect, including government subsidies, will cover its debts and running costs. Lost fares would need a replacement.",
+   "text": "The MTA has promised its lenders that its income will cover its debts and running costs, so lost fares need a replacement.",
    "s": [
     "disclosure"
    ]
@@ -76,7 +76,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "No bus route is free. The State budget passed in May 2026 funded neither free buses nor a new trial. In December the mayor asked again, as part of a tax plan aimed at Albany. The MTA’s chair said he is still not persuaded.",
+  "text": "No bus route is free. The May 2026 State budget paid for neither free buses nor a new trial. The mayor asked again in December, and the MTA’s chair is still not persuaded.",
   "s": [
    "focus",
    "release",
@@ -131,7 +131,7 @@
  ],
  "unclear": [
   {
-   "text": "State law lets the mayor have fares reduced for chosen groups of riders if the City pays the difference. We found nothing official saying whether that could be used to make every bus free.",
+   "text": "The mayor can ask for reduced fares for chosen groups if the City pays. Nothing official says whether that could make every bus free.",
    "s": [
     "pba1205"
    ]

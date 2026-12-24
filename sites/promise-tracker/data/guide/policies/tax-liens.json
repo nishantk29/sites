@@ -1,7 +1,7 @@
 {
  "id": "tax-liens",
  "checked": "2026-12-24",
- "line": "The campaign said end the sale. City Hall now plans one more in 2027 while a land bank is set up to replace the current system.",
+ "line": "The campaign said end the sale of unpaid debts. City Hall now plans one more, in 2027.",
  "what": {
   "text": "Each year or so the City sells the unpaid property tax and water debts of some buildings to a trust, which collects with interest. The promise was to stop doing that.",
   "s": [
@@ -54,7 +54,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "There was no sale in 2026. In November the City confirmed one for mid-2027, with more warning and outreach to owners. Newer City laws end this kind of sale by 2029 and let debts go to a land bank, a new body for holding them that is still being set up.",
+  "text": "No sale was held in 2026. One is set for mid-2027, with more warning to owners. Newer City laws end this kind of sale by 2029 and hand debts to a land bank still being set up.",
   "s": [
    "news",
    "ibo"

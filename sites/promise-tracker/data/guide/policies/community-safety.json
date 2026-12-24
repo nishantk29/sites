@@ -1,7 +1,7 @@
 {
  "id": "community-safety",
  "checked": "2026-12-24",
- "line": "The mayor made an office by executive order. Turning it into a full department needs the Council to change the City Charter by law.",
+ "line": "The new office exists. Making it a department takes a vote of the City Council.",
  "what": {
   "text": "A Department of Community Safety to handle crisis response, prevent gun violence and hate violence, and take some work off the police.",
   "s": [
@@ -56,7 +56,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "The office exists. The bill to make it a department was heard on October 30, 2026 and has not been voted on. Hate crime prevention funding rose from about $3 million to about $29 million. A promise of outreach workers in 100 subway stations is still being explored.",
+  "text": "The office exists, but the bill to make it a department has not had a vote. Hate crime prevention money rose from about $3 million to $29 million. Subway ambassadors are still only being explored.",
   "s": [
    "hearing",
    "subway"

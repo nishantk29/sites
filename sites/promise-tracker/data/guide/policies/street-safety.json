@@ -1,7 +1,7 @@
 {
  "id": "street-safety",
  "checked": "2026-12-24",
- "line": "A 2024 State law let the City set lower speed limits itself. The pace now depends on City money, staff and local arguments over each street.",
+ "line": "City Hall could not set these limits on its own until a 2024 State law let it.",
  "what": {
   "text": "Slower speeds and redesigned streets, especially around schools: 15 mph school zones, and streets closed to cars outside some schools.",
   "s": [
@@ -65,7 +65,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "Hundreds of new 15 mph school zones were announced by September 2026. The City aims to cover every eligible school by the end of 2029. The new streets plan sets 250 school streets by the end of 2031.",
+  "text": "Hundreds of school zones had moved to 15 mph by September 2026, with every eligible school due by the end of 2029. The streets plan sets 250 school streets by 2031.",
   "s": [
    "sept",
    "zones",

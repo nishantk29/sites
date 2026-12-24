@@ -2,7 +2,7 @@
  "id": "transit",
  "checked": "2026-12-24",
  "intro": {
-  "text": "The City owns and runs the streets. The State’s MTA runs the subways and buses on them and under them.",
+  "text": "The City owns the streets. The State’s MTA runs the buses and subways on and under them.",
   "s": [
    "dot",
    "nyct"

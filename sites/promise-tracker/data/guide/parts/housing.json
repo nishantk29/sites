@@ -2,7 +2,7 @@
  "id": "housing",
  "checked": "2026-12-24",
  "intro": {
-  "text": "Rents, public housing and new building each have a different decider.",
+  "text": "The mayor appoints the board that sets stabilized rents, but State law writes the rules.",
   "s": [
    "rgb",
    "nycha"

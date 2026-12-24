@@ -1,7 +1,7 @@
 {
  "id": "immigrants",
  "checked": "2026-12-24",
- "line": "The City can decide what its own staff and property are used for. It cannot stop federal agents enforcing federal law.",
+ "line": "The City cannot stop federal agents enforcing federal law. It can decide what its own staff and property are used for.",
  "what": {
   "text": "Keep federal immigration agents (ICE) out of City facilities, keep City data from them except where the law requires, and pay for more legal help.",
   "s": [
@@ -34,7 +34,7 @@
   },
   {
    "body": "washington",
-   "does": "Enforces immigration law. It sued the City over its sanctuary laws in 2025, and a federal judge dismissed that suit on October 15, 2026.",
+   "does": "Enforces immigration law. Its 2025 lawsuit against the City’s sanctuary laws was dismissed in October 2026.",
    "s": [
     "doj",
     "ruling"
@@ -57,7 +57,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "Executive Order 13 bars outside enforcement agents from staging in City lots unless an exception applies, such as a court warrant. In November 2026 the mayor wrote that federal agents were still using City lots, and threatened to sue.",
+  "text": "Outside agents may not stage in City lots without an exception such as a court warrant. In November 2026 the mayor said federal agents still were, and threatened to sue.",
   "s": [
    "eo",
    "lots"

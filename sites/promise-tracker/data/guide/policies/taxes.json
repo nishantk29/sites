@@ -1,7 +1,7 @@
 {
  "id": "taxes",
  "checked": "2026-12-24",
- "line": "The City cannot raise these taxes itself. Albany has to pass a law, and the governor has said no.",
+ "line": "The City cannot raise these taxes itself. Albany must pass a law, and the governor opposes the mayor’s version.",
  "what": {
   "text": "Higher City income tax on people earning over $1 million a year and higher City taxes on larger business profits.",
   "s": [
@@ -54,7 +54,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "The State budget passed in May 2026 raised no income or business taxes, though it added a charge on second homes worth $5 million or more. The mayor asked again on December 8. The governor proposed smaller State tax changes for child care instead.",
+  "text": "Albany raised no income or business taxes in May 2026, but added a charge on second homes worth $5 million or more. The mayor asked again on December 8.",
   "s": [
    "budget",
    "ask",

@@ -1,7 +1,7 @@
 {
  "id": "jails",
  "checked": "2026-12-24",
- "line": "City law says Rikers must close in 2027. That will not happen, and only the Council can move the date.",
+ "line": "The law still says Rikers must close in 2027. The City’s own plan now says 2032.",
  "what": {
   "text": "Close the jails on Rikers Island and replace them with four smaller jails in the boroughs, with better care inside.",
   "s": [
@@ -49,11 +49,11 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "The November 2026 plan puts the Brooklyn jail in 2029, the Bronx and Queens in 2031 and Manhattan in 2032. Rikers still holds people. A 104-bed hospital unit opened in April, and staff are back on eight-hour shifts.",
+  "text": "The November 2026 plan opens the Brooklyn jail in 2029, the Bronx and Queens jails in 2031 and Manhattan’s in 2032. Rikers still holds people. A 104-bed hospital jail unit opened in April.",
   "s": [
    "plan",
    "beds",
-   "monitor"
+   "dates"
   ]
  },
  "for": [
@@ -138,6 +138,11 @@
    "title": "Legislation and the legislative process",
    "publisher": "New York City Council",
    "url": "https://council.nyc.gov/legislation"
+  },
+  "dates": {
+   "title": "Mamdani unveils plan to close Rikers Island by 2032, five years after deadline",
+   "publisher": "6sqft",
+   "url": "https://www.6sqft.com/mamdani-unveils-plan-to-close-rikers-island-by-2032-five-years-after-deadline/"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "id": "property-tax",
  "checked": "2026-12-24",
- "line": "The assessment rules are written in State law. City Hall can design a reform, but Albany has to pass it.",
+ "line": "Similar homes can pay very different property tax, and City Hall cannot rewrite the assessment rules alone.",
  "what": {
   "text": "Make property taxes fairer between kinds of homes and neighborhoods.",
   "s": [
@@ -36,7 +36,7 @@
  ],
  "money": [
   {
-   "text": "The mayor’s budget director said the plan will follow a 2021 City commission that called for ending the caps on assessment increases. No City proposal with figures has appeared.",
+   "text": "The mayor’s budget director said the plan will follow a 2021 City commission that wanted the caps on assessment increases ended. No plan with figures has appeared.",
    "s": [
     "focus"
    ]

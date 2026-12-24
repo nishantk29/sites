@@ -1,7 +1,7 @@
 {
  "id": "health",
  "checked": "2026-12-24",
- "line": "The City runs public hospitals and can fund outreach. Most health coverage rules come from Washington and Albany.",
+ "line": "The City runs public hospitals, but the biggest rules on who is covered come from Washington and Albany.",
  "what": {
   "text": "Get more New Yorkers health care: outreach workers, more money for the public hospitals and no closures, and support for reproductive care.",
   "s": [
@@ -41,7 +41,7 @@
  ],
  "money": [
   {
-   "text": "The May 2026 budget plan put NYC Health + Hospitals at about $1.75 billion for fiscal 2027, about $1.62 billion of it City money. The year before, about $1.67 billion was adopted in all. These are not the final 2027 figures.",
+   "text": "In May 2026 the City planned about $1.75 billion for its public hospitals in fiscal 2027, $1.62 billion of it City money. These are not final figures.",
    "s": [
     "budget"
    ]

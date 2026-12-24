@@ -2,7 +2,7 @@
  "id": "police",
  "checked": "2026-12-24",
  "intro": {
-  "text": "The mayor appoints the police commissioner. Prosecutors are separate: each borough elects its own district attorney.",
+  "text": "The mayor picks the police commissioner but not the prosecutors. Each borough elects its own district attorney.",
   "s": [
    "c431",
    "da"

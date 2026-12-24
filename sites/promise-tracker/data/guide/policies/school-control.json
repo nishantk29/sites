@@ -1,7 +1,7 @@
 {
  "id": "school-control",
  "checked": "2026-12-24",
- "line": "Only Albany can change who runs the schools. The mayor campaigned on ending mayoral control, then asked to keep it.",
+ "line": "The mayor campaigned to end mayoral control of schools, then asked to keep it. Only Albany can change it.",
  "what": {
   "text": "Who runs the public schools. Under mayoral control the mayor picks the chancellor and most of the school board. This also covers help for homeless pupils.",
   "s": [
@@ -57,7 +57,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "In May 2026 the State budget deal extended mayoral control to June 2028 with no changes to the board. The homeless pupils’ program grew from 125 schools to 188. The campaign had named 230 in year one.",
+  "text": "In May 2026 Albany extended mayoral control to June 2028. The homeless pupils’ program grew from 125 schools to 188, short of the 230 the campaign named for year one.",
   "s": [
    "deal",
    "shelter"

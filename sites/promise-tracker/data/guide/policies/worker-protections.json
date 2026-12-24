@@ -1,7 +1,7 @@
 {
  "id": "worker-protections",
  "checked": "2026-12-24",
- "line": "The City can license businesses and enforce its own labor laws. Wider employment rules often need the Council or Albany.",
+ "line": "Big delivery warehouses will need a City license, after the Council passed it 41 to 8.",
  "what": {
   "text": "Stronger rules and enforcement for workers and buyers, including licensing delivery operators and support for delivery workers.",
   "s": [
@@ -50,7 +50,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "The Council passed the act, which covers warehouses with at least 3,000 delivery stops a month. Most of it starts 360 days after it becomes law. A first hub for delivery workers opened in April 2026.",
+  "text": "The act covers warehouses with at least 3,000 delivery stops a month, and most of it starts 360 days after it becomes law. A first hub for delivery workers opened in April 2026.",
   "s": [
    "act",
    "hub"

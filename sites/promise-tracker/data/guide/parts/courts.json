@@ -2,7 +2,7 @@
  "id": "courts",
  "checked": "2026-12-24",
  "intro": {
-  "text": "City courts are part of the State’s court system. Some judges are elected and some are appointed by the mayor.",
+  "text": "Judges get their jobs two ways: some are elected, some are appointed by the mayor.",
   "s": [
    "courts",
    "bar"

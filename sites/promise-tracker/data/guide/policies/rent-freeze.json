@@ -1,7 +1,7 @@
 {
  "id": "rent-freeze",
  "checked": "2026-12-24",
- "line": "The mayor does not set rents. A nine-member board does, one year at a time, and every member is a mayoral appointee.",
+ "line": "The mayor cannot freeze a single rent. A nine-member board does it, one year at a time, and the mayor appoints all nine.",
  "what": {
   "text": "No rent increase for people in rent-stabilized apartments. It does not touch market-rate rents.",
   "s": [
