@@ -3,7 +3,7 @@
 // canvas above the map with map.project() each frame, so only pixels move (no map source is rebuilt per frame).
 import { readableOn } from './contrast.js';
 import { segmentIndex, bulletOf, lineOf, statusText } from './trains.js';
-import { planOf, placeTrain, takePlan, stepTrain, pointAt } from './motion.js';
+import { planOf, placeTrain, takePlan, stepTrain, pointAt, due } from './motion.js';
 import { consistOf, carSpans, MODELS } from './cars.js';
 
 const POLL_MS = 15000;
@@ -33,7 +33,7 @@ export function initTrainLayer(opts) {
   const S = {
     seg: null, routes: new Map(), data: null, skew: null, skews: [], offline: false, failed: 0,
     lines: null, three: false, visible: false, timer: 0, raf: 0, lastDraw: 0, moving: false,
-    live: new Map(), gone: [], sel: null, pts: [], mapDrew: 0, bullets: new Map(), colors: null,
+    live: new Map(), drawN: 0, gone: [], sel: null, pts: [], mapDrew: 0, bullets: new Map(), colors: null,
   };
 
   const serverNow = () => Date.now() / 1000 + (S.skew || 0);
@@ -128,13 +128,15 @@ export function initTrainLayer(opts) {
   }
 
   function size() {
-    const dpr = Math.min(devicePixelRatio || 1, S.three ? 1.5 : 2);
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const dpr = S.dpr = Math.min(devicePixelRatio || 1, S.three ? 1.5 : 2);
+    // The stage's size is kept by a ResizeObserver: reading clientWidth every frame, right after the map has changed the page, makes the browser lay it out again.
+    const w = S.cw ?? (S.cw = stage.clientWidth), h = S.ch ?? (S.ch = stage.clientHeight);
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     return [w, h];
   }
 
+  new ResizeObserver(() => { S.cw = stage.clientWidth; S.ch = stage.clientHeight; }).observe(stage);
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   // Read once per look, not per frame: asking the page for a style makes the browser work out its styles again.
   const colors = () => S.colors ??= { ink: css('--ink'), paper: css('--surface'), accent: css('--accent') };
@@ -145,7 +147,7 @@ export function initTrainLayer(opts) {
 
   // A line's bullet, drawn once per size and then stamped. Stamps land between pixels, where drawn letters jitter.
   function bullet(route, r, small) {
-    const dpr = cv.width / (stage.clientWidth || 1), key = `${route}/${r}/${dpr}`;
+    const dpr = S.dpr || 1, key = `${route}/${r}/${dpr}`;
     let b = S.bullets.get(key);
     if (!b) {
       const { ink, paper } = colors(), { bg, fg } = color(route);
@@ -222,6 +224,8 @@ export function initTrainLayer(opts) {
     if (t0 - S.lastDraw < every) return;
     const dt = (t0 - S.lastDraw) / 1000;
     S.lastDraw = t0;
+    S.drawN++;
+    const everyone = S.all; S.all = false; // right after the camera stops, look at every train once so none shows up late
     const [w, h] = size();
     g.clearRect(0, 0, w, h);
     const now = serverNow();
@@ -236,11 +240,12 @@ export function initTrainLayer(opts) {
     S.pts = [];
     g.font = `700 ${r + 2}px Barlow, system-ui, sans-serif`;
     let selPt = null;
-    const paint = (train, alpha) => {
+    const paint = (train, alpha, step = dt) => {
       const p = pointAt(train.plan, train.s), route = train.info[1];
-      turn(train, p.bearing, dt);
+      turn(train, p.bearing, step);
       let q = map.project([p.lon, p.lat]);
-      if (q.x < -20 - margin || q.y < -40 - margin || q.x > w + 20 + margin || q.y > h + 20 + margin) return null;
+      train.off = Math.max(-20 - margin - q.x, -40 - margin - q.y, q.x - w - 20 - margin, q.y - h - 20 - margin);
+      if (train.off > 0) return null;
       g.globalAlpha = alpha;
       const asCars = close && cars(train, route, carW, lift);
       if (asCars) q = aside(q, p.bearing, carW / 2 + 1);
@@ -265,8 +270,16 @@ export function initTrainLayer(opts) {
     for (const train of S.gone) if (shown(train.info)) paint(train, (train.until - t0) / FADE_MS);
     for (const [id, train] of S.live) {
       if (!shown(train.info)) continue;
-      if (opts.reduce.matches) { if (force === 'step') Object.assign(train, placeTrain(train.plan, now)); } else stepTrain(train, now, dt);
-      const at = paint(train, opts.reduce.matches ? 1 : Math.min(1, (t0 - train.since) / FADE_MS));
+      let step = dt;
+      if (opts.reduce.matches) { if (force === 'step') Object.assign(train, placeTrain(train.plan, now)); }
+      else {
+        // A train far off screen is only worked out now and then (motion.js due()); the time it missed is added to the next step.
+        train.n ??= [...String(id)].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+        if (!everyone && !due(train.off, train.n, S.drawN, S.moving)) { train.missed = (train.missed || 0) + dt; continue; }
+        step = dt + (train.missed || 0); train.missed = 0;
+        stepTrain(train, now, step);
+      }
+      const at = paint(train, opts.reduce.matches ? 1 : Math.min(1, (t0 - train.since) / FADE_MS), step);
       if (!at) continue;
       S.pts.push({ ...at, t: train.info });
       if (S.sel === id) selPt = at;
@@ -278,7 +291,7 @@ export function initTrainLayer(opts) {
 
   function loop() {
     S.raf = 0;
-    if (!S.visible || document.hidden) return;
+    if (!S.visible || document.hidden || S.onscreen === false) return; // scrolled out of view: nothing to draw
     // While the camera moves, the trains are drawn right after the map draws (below), so they never trail it by a frame.
     if (!S.moving || performance.now() - S.mapDrew > 50) draw();
     S.raf = requestAnimationFrame(loop);
@@ -288,8 +301,10 @@ export function initTrainLayer(opts) {
     if (!S.raf) S.raf = requestAnimationFrame(loop);
   }
 
+  // Scrolled off the page, the map is not drawn at all; it starts again the moment any of it shows.
+  new IntersectionObserver(([e]) => { S.onscreen = e.isIntersecting; if (S.onscreen && S.visible && !document.hidden) { S.all = true; start(); } }).observe(stage);
   map.on('movestart', () => { S.moving = true; });
-  map.on('moveend', () => { S.moving = false; });
+  map.on('moveend', () => { S.moving = false; S.all = true; });
   map.on('render', () => { if (S.moving || opts.reduce.matches) { S.mapDrew = performance.now(); draw(true); } });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; clearTimeout(S.timer); } else if (S.visible) { poll(); start(); } });
 
