@@ -331,3 +331,12 @@ test('pages have no em dash, no NaN and no all-caps styling; every page has a se
   assert.equal(missing.status, 404);
   assert.match(await missing.text(), /Page not found/);
 });
+
+test('the collection size is offered to the hub as JSON, and says so when the library cannot be read', async () => {
+  const brand = { brand: 'Sony', slug: 'sony', n: 1000 };
+  const DB = { prepare: () => ({ all: async () => ({ results: [brand] }) }) };
+  const res = await worker.fetch(new Request(`${base}/count.json`), { ...env, DB });
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.match((await res.json()).words, new RegExp(`^${(1000 + catalog.length).toLocaleString('en-US')} manuals from \\d+ brands$`));
+  assert.equal((await get('/count.json')).status, 503);
+});

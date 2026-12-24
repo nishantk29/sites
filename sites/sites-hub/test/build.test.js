@@ -137,3 +137,8 @@ test('the Receipts words and blocks count every promise, Unknown included, and n
   assert.equal(rows.at(-1)[0], 'Unknown');
   assert.match(home, /<li>\d+ unknown<span class="key__why">: an AI found no record either way<\/span><\/li>/);
 });
+
+test('the Manuals line carries no typed number: the library size comes from Manuals when the page is open', () => {
+  assert.match(html, /<p class="site__fact">Official manuals, sorted by brand<\/p>/);
+  assert.match(fs.readFileSync('public/pick.js', 'utf8'), /manuals\.hatethespurs\.com\/count\.json/);
+});

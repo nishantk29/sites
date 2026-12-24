@@ -124,6 +124,12 @@ export default {
     const [a, b, c, d] = parts;
 
     if (!a) return html(pages.home({ entries: catalog, brands, library: env.DB ? await libraryStats(env.DB) : null }));
+    // The size of the collection, for the hub's front page to show. Public numbers, so any page may read them.
+    if (a === 'count.json' && parts.length === 1) {
+      const library = env.DB ? await libraryStats(env.DB) : null;
+      if (!library) return secure(new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } }));
+      return secure(new Response(JSON.stringify({ words: pages.sizeWords(library, catalog, brands) }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }));
+    }
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
       // A query that is exactly one model, or exactly one brand, goes straight to its page.

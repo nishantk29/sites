@@ -173,6 +173,9 @@ function libraryBrands(library) {
 </section>`;
 }
 
+// How big the whole collection is, the imported library and the catalog together. The hub's front page reads it too.
+export const sizeWords = (library, entries, brands) => `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${new Set([...library.brands.map((b) => b.slug), ...brands.map((b) => b.slug)]).size} brands`;
+
 export function home({ entries, brands, library = null }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
@@ -181,7 +184,7 @@ export function home({ entries, brands, library = null }) {
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${new Set([...library.brands.map((b) => b.slug), ...brands.map((b) => b.slug)]).size} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
+  <p class="hero__count">${library ? `${sizeWords(library, entries, brands)}.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
 </div></div>`;
   const body = `<section class="block" aria-labelledby="types-h">

@@ -35,11 +35,8 @@ const FACTS = {
     return `${c.total} promises tracked for ${c.name}, last checked ${day(c.checked)}`;
   },
   nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
-  manuals() {
-    const dir = '../../sites/manuals/data/catalog';
-    const all = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => read(`sites/manuals/data/catalog/${f}`));
-    return `${num(all.length)} models from ${new Set(all.map((d) => d.brand)).size} brands so far`;
-  },
+  // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
+  manuals: () => 'Official manuals, sorted by brand',
   power() {
     const d = read('sites/power/public/data/inputs.json');
     return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
