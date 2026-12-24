@@ -26,8 +26,14 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
         working-directory: .
-      - name: Read the unsorted rows
-        run: npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model FROM docs WHERE type = 'Everything else'" > rows.json
+      - name: Read the rows to sort (on apply, the kind column is added first; a second run says it exists, which is fine)
+        run: |
+          if grep -q '^apply' import/retype-batch.txt; then
+            npx wrangler d1 execute manuals-library --remote --yes --command "ALTER TABLE docs ADD COLUMN device TEXT" || true
+            npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model, type, device FROM docs WHERE type = 'Everything else' OR device IS NULL" > rows.json
+          else
+            npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model, type, NULL AS device FROM docs" > rows.json
+          fi
       - name: Count what would be sorted
         run: node import/retype.mjs rows.json retype.sql
       - name: Apply
@@ -35,7 +41,8 @@ jobs:
           if grep -q '^apply' import/retype-batch.txt; then
             npx wrangler d1 execute manuals-library --remote --yes --json --file retype.sql > retype.json
             jq '[.[].meta.rows_written // 0] | add' retype.json
-            npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
+            npx wrangler d1 execute manuals-library --remote --yes --file db/schema.sql
+          npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
       - name: Keep the way back (undo.sql: sets exactly these rows back to Everything else)
         uses: actions/upload-artifact@v4

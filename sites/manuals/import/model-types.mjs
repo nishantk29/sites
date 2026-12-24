@@ -79,11 +79,51 @@ const SUBJECTS = [
 
 const squash = (model) => String(model).toUpperCase().replace(/[\s.-]/g, '');
 
-export function typeFromEvidence({ brand, model, subjects = [] }) {
+// Which kind of device inside the type (src/lib/kinds.js), from the same evidence. null when the type is known but
+// the kind is not; those rows show under "Other" in their group.
+const has = (list, brand) => list.includes(brand);
+export function deviceFor(type, brand, model) {
+  const m = squash(model);
+  if (type === TV) return /^(SLV|SLX|SLO|RDR|MDP|DVP|BDP|DVD|HR|SV|VR|BD|CLD|LD|DV)/.test(m) ? 'video-players' : 'televisions';
+  if (type === 'Games consoles') return 'consoles';
+  if (type === CAM) return 'cameras';
+  if (type === PHONE) return 'phones';
+  if (type === 'Health, fitness and watches') return 'watches';
+  if (type === PC) {
+    if (has(['Brother', 'Lexmark', 'Xerox', 'Datamax'], brand) || /^(CLP|CLX|ML|SCX|SF)\d/.test(m)) return 'printers';
+    return has(['TP-Link', 'Netgear', 'Linksys', 'D-Link', 'Cisco', 'Belkin'], brand) ? 'network' : 'computers';
+  }
+  if (type === AUDIO) {
+    if (has(['Sennheiser', 'Behringer', 'Numark', 'Pioneer DJ', 'Denon DJ'], brand) || /^(MG|EMX)\d/.test(m)) return 'pro-audio';
+    if (/^(CTK|WK|LK|PX|CDP|AP|CT|MZ\d|CLP|CVP|CP|DGX|PSR|PSS|YPG|MOTIF)\d?/.test(m) && has(['Casio', 'Yamaha'], brand)) return 'instruments';
+    if (/^(CDX|XR|XM|DEH|DEX|DEQ|DNX|DDX|KDC|KVT|KMM|KRC|KAC|DPX|AVIC|FH|MVH|KEH|GT|GX)/.test(m) && (has(['Sony', 'Pioneer', 'Kenwood', 'JBL'], brand))) return 'car-audio';
+    if (brand === 'Sony' && /^(WM|NW|NWZ|MZ|MDR|ICF|CFD|SRS)/.test(m)) return 'portable-audio';
+    return 'home-audio';
+  }
+  if (type === KITCHEN) {
+    if (has(['Hamilton Beach', 'Cuisinart', 'Breville'], brand)) return 'small-kitchen';
+    if (/^\d?(ADG|ADP|DU|DW|MDB|KUD|KDR|GU|DP)\w*\d/.test(m)) return 'dishwashers';
+    if (/^\d?(ED|ET|ER|EL|EB|ES|GR|GS|GC|GX|GB|RS|RF|RSH)\d/.test(m)) return 'refrigerators';
+    if (/^(WD|WM|WT|WF|GHW|AWZ|AWT|AWM|MED|MHW|MVW|YWF)/.test(m)) return 'laundry';
+    if (/^\d?(CE|MW|AMW|AKR|JMV|KEB|GFG|GJC|GLT|AGR|BFG|CEX)/.test(m)) return 'cooking';
+    return 'kitchen-appliances';
+  }
+  if (type === AIR) return has(['Bissell', 'Hoover', 'Shark', 'iRobot'], brand) ? 'vacuums' : 'air-conditioners';
+  return null;
+}
+
+function typeOf({ brand, model, subjects = [] }) {
   const m = squash(model);
   for (const [b, re, type] of LINES) if (b === brand && re.test(m)) return type;
   if (BRAND_TYPES[brand]) return BRAND_TYPES[brand];
   const text = [].concat(subjects).join(' ; ');
   const found = new Set(SUBJECTS.filter(([, re]) => re.test(text)).map(([t]) => t));
   return found.size === 1 ? [...found][0] : null;
+}
+
+export const typeFromEvidence = (x) => typeOf(x);
+// { type, device } or null.
+export function classify(x) {
+  const type = typeOf(x);
+  return type ? { type, device: deviceFor(type, x.brand, x.model) } : null;
 }

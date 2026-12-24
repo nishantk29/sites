@@ -15,10 +15,10 @@ export function group(rawItems, { limit = 250_000 } = {}) {
       const key = `${slugify(c.brand)}/${normalize(model)}`;
       let p = products.get(key);
       if (!p) {
-        p = { key, brand: c.brand, priority: c.priority, model, type: c.type, docs: [], seen: new Set() };
+        p = { key, brand: c.brand, priority: c.priority, model, type: c.type, device: c.device, docs: [], seen: new Set() };
         products.set(key, p);
       }
-      if (p.type === 'Everything else') p.type = c.type;
+      if (p.type === 'Everything else') { p.type = c.type; p.device = c.device; }
       // The same kind from the same source is the same manual uploaded twice. Items arrive most-downloaded first.
       const same = `${raw.source}|${c.kind}|${raw.lang ?? ''}`;
       if (p.seen.has(same)) continue;

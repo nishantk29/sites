@@ -36,12 +36,45 @@ export async function findInLibrary(db, q) {
   return [];
 }
 
+// A half-typed or slightly wrong number: drop characters off the end (up to three, never below three left) until
+// something starts with what is left. Returns { rows, tried } so the page can say what it matched.
+export async function findNear(db, q) {
+  const { brand, keys } = parseQuery(q);
+  for (const key of keys) {
+    for (let cut = 1; cut <= 3 && key.length - cut >= 3; cut += 1) {
+      const part = key.slice(0, key.length - cut);
+      const { results } = await db.prepare("SELECT brand, model, kind, title, source, url FROM docs WHERE model_key >= ?1 AND model_key < ?2 AND (?3 = '' OR brand_slug = ?3) ORDER BY model_key, kind LIMIT ?4")
+        .bind(part, `${part}{`, brand, LIMIT).all();
+      if (results.length) return { rows: results, tried: part.toUpperCase() };
+    }
+  }
+  return { rows: [], tried: '' };
+}
+
 export const titleFor = async (db, url) => (await db.prepare('SELECT title FROM docs WHERE url = ?1 LIMIT 1').bind(url).first())?.title ?? null;
 
 // One brand's manuals, in id order. Ids start with "<brand slug>/", so this is a range on the primary key; "0" sorts just after "/".
-export async function brandDocs(db, slug, after = '', limit = 50) {
+export async function brandDocs(db, slug, after = '', limit = 50, device = null) {
   const from = after > `${slug}/` ? after : `${slug}/`;
-  const { results } = await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 ORDER BY id LIMIT ?3')
-    .bind(from, `${slug}0`, limit + 1).all();
+  // A kind narrows inside the brand's own id range. Brands are a few thousand rows at most, so this stays small.
+  const { results } = device === null
+    ? await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, limit + 1).all()
+    : await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 AND COALESCE(device, \'\') = ?4 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, limit + 1, device).all();
   return { rows: results.slice(0, limit), next: results.length > limit ? results[limit - 1].id : '' };
+}
+
+// Where a long list can be entered: the first three characters of the model numbers in a brand (inside one kind when
+// given), with how many each has. The three-letter groups are the model lines (KDL, KV, WM). Kept in the Worker for a few minutes.
+const jumps = new Map();
+export async function brandJumps(db, slug, device = null, now = Date.now()) {
+  const key = `${slug}|${device}`;
+  const have = jumps.get(key);
+  if (have && now - have.at < 10 * 60 * 1000) return have.list;
+  const from = slug.length + 2;
+  const sql = `SELECT substr(id, ?3, 3) AS p, COUNT(*) AS n FROM docs WHERE id > ?1 AND id < ?2${device === null ? '' : " AND COALESCE(device, '') = ?4"} GROUP BY p HAVING n >= 5 ORDER BY p LIMIT 40`;
+  const stmt = db.prepare(sql);
+  const { results } = await (device === null ? stmt.bind(`${slug}/`, `${slug}0`, from) : stmt.bind(`${slug}/`, `${slug}0`, from, device)).all();
+  const list = results.map((r) => ({ prefix: r.p, n: r.n }));
+  jumps.set(key, { at: now, list });
+  return list;
 }

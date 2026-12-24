@@ -136,7 +136,10 @@ test('every brand is reachable from its letter, and every model from its device 
   const pagesAt = async (re) => Promise.all([...home.matchAll(re)].map(async (m) => (await get(m[1])).text()));
   const byLetter = (await pagesAt(/href="(\/brands\/[^"]+)"/g)).join('');
   for (const e of catalog) assert.match(byLetter, new RegExp(`<a href="/b/${e.brandSlug}">`), e.brandSlug);
-  const byType = (await pagesAt(/href="(\/t\/[^"]+)"/g)).join('');
+  // Home, then a group, then one of its kinds: a model is on the kind page it belongs to (or the group's "other").
+  const groups = await Promise.all([...home.matchAll(/href="(\/t\/[^"]+)"/g)].map(async (m) => (await get(m[1])).text()));
+  const kindPages = await Promise.all([...new Set(groups.flatMap((g) => [...g.matchAll(/href="(\/t\/[^"/]+\/[^"]+)"/g)].map((m) => m[1])))].map(async (p) => (await get(p)).text()));
+  const byType = [...groups, ...kindPages].join('');
   for (const e of catalog) assert.ok(byType.includes(`href="/m/${e.brandSlug}/${e.modelSlug}"`), `${e.brand} ${e.model}`);
   assert.equal((await get('/brands/q1')).status, 404);
   assert.equal((await get('/t/nothing')).status, 404);
