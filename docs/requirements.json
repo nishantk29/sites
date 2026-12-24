@@ -1686,6 +1686,15 @@
     },
     {
       "id": "R-189",
+      "rule": "The Game Night front page shows each game's players, rough length, devices and offline support as icons with a word or number, checked against the game, with little other text",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-190",
       "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1694,7 +1703,7 @@
       "note": ""
     },
     {
-      "id": "R-190",
+      "id": "R-191",
       "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
       "source": "owner ask 2026-12-24",
       "scope": "all",
