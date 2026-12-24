@@ -1,5 +1,5 @@
 /* Manuals: a reference book you search. A safety-yellow band with the search in it, a thumb index of letters,
-   and one glossy object per device type. Dark is a deep shade of the same yellow. See DESIGN.md. The device's own
+   and one ink drawing per device type. Dark is a deep shade of the same yellow. See DESIGN.md. The device's own
    fonts; no web font is loaded. */
 :root{
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -47,7 +47,7 @@ h1,h2{text-wrap:pretty}
 
 .hero{background:var(--band);color:var(--band-ink)}
 .hero__in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:center;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s2) 0 var(--s7)}
-.hero__art{display:block;width:100%;height:auto;max-height:36svh;object-fit:contain}
+.hero__art{max-height:36svh}
 .hero__words{display:grid;gap:var(--s4)}
 .hero h1{margin:0;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display);font-weight:var(--nk-w-black)}
 .hero__lead{margin:0;max-width:34em;font-size:var(--fs-lead);line-height:var(--lh-lead)}
@@ -83,8 +83,9 @@ h1,h2{text-wrap:pretty}
 .crumbs a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 .icon{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* The objects: one picture each, made by tools/art, the same in both themes. */
-.art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+/* The drawings: ink in the page's own text colour, so dark mode is light ink on the dark ground. */
+.art,.hero__art{display:block;width:100%;height:auto;fill:currentColor}
+.art{aspect-ratio:4/3}
 
 /* Device types: the objects in open space, named underneath. */
 .types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4)}
@@ -93,8 +94,6 @@ h1,h2{text-wrap:pretty}
 .types a{display:grid;justify-items:center;gap:var(--s1);text-align:center;color:var(--ink);text-decoration:none}
 .types__name{font-weight:var(--w-strong);font-size:var(--fs-lead)}
 .types a:hover .types__name{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:5px}
-.types .art{transition:transform .18s ease-out}
-.types a:hover .art{transform:translateY(-4px)}
 
 /* The thumb index. */
 .letters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr));gap:var(--s1)}
@@ -190,7 +189,8 @@ h1,h2{text-wrap:pretty}
 .nk-foot .nk-foot__made{margin-left:auto}
 .nk-foot a:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:var(--nk-ix-ring-offset)}
 body{--page-bottom:0px}
-@media (prefers-reduced-motion:reduce){.nk-btn,.row,.types .art{transition:none}.nk-btn:active,.types a:hover .art{transform:none}}
+@media (prefers-reduced-motion:reduce){.nk-btn,.row{transition:none}.nk-btn:active{transform:none}}
 
 /* a link inside a sentence is underlined: colour alone does not set it apart in dark mode */
 main p a{text-decoration-line:underline}
+.links--cols{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:var(--s4)}

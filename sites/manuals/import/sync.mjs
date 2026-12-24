@@ -44,7 +44,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const have = new Set(readFileSync(haveFile, 'utf8').split('\n').filter(Boolean));
   const raw = [];
   for (const brand of BRANDS) {
-    for await (const item of ia.items(brand, { limit: 10_000 })) raw.push(item);
+    for await (const item of ia.allItems(brand)) raw.push(item);
     console.log(brand.name, raw.length);
   }
   const lines = toSql(group(raw).products, have, { perRun: Number(process.env.PER_RUN) || PER_RUN });
