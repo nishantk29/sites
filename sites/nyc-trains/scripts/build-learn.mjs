@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fill, header, footer } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { CHECKED, SOURCES, GROUPS } from '../content/trains.mjs';
+import { CHAPTERS, SOURCES as CHAPTER_SOURCES } from '../content/chapters.mjs';
 import { car, glaze } from './learn/tiles.mjs';
 import { lirrModel } from '../public/learn/which-train.js';
 import timesSq from '../content/stations/times-sq.mjs';
@@ -19,7 +20,7 @@ const link = ([label, url]) => `<a href="${esc(url)}" rel="noopener">${esc(label
 const themeHead = () => fs.readFileSync(path.join(APP, 'public/help.html'), 'utf8').match(/<!-- nk-theme \{\} -->.*?<!-- \/nk-theme -->/s)[0];
 
 function page({ title, description, body, current }) {
-  const nav = [['/learn/', 'Learn'], ['/learn/trains', 'The trains'], ['/learn/stations/', 'Stations'], ['/', 'Live times']]
+  const nav = [['/learn/', 'Learn'], ['/learn/trains', 'The trains'], ...CHAPTERS.map((c) => [`/learn/${c.slug}`, c.nav]), ['/learn/stations/', 'Stations'], ['/', 'Live times']]
     .map(([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const bar = { name: 'NYC Trains', help: { href: '/help' } }, foot = { credits: 'nyc-trains' };
   return fill(`<!doctype html>
@@ -74,6 +75,16 @@ ${sourceList(keys, SOURCES)}`;
   return page({ title: 'The trains', description: 'Every train car on the New York subway, LIRR, Metro-North and PATH, old and new, drawn to scale.', body, current: '/learn/trains' });
 }
 
+const artOf = (id) => GROUPS.flatMap((g) => g.trains).find((t) => t.id === id).art;
+
+function chapterPage(c) {
+  const body = `<div class="lead"><div class="learn-hero"><h1>${c.title}</h1><p>${c.lede}</p></div>
+<div class="hero__wall">${car(artOf(c.art), { hero: true })}</div></div>
+<div class="story">${c.sections.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('\n')}</div>
+${sourceList([...new Set(c.sections.flatMap((x) => x[2]))], CHAPTER_SOURCES)}`;
+  return page({ title: c.title, description: c.description, body, current: `/learn/${c.slug}` });
+}
+
 // keep "42 St" on one line
 const whole = (name) => name.replace(/ (St|Sq)$/, '&nbsp;$1');
 const sign = (s) => `<div class="sign" style="--tile:${s.tile}"><h1>${whole(s.name)}</h1></div>`;
@@ -94,9 +105,12 @@ function stationsPage() {
 }
 
 function indexPage() {
-  const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>The trains themselves and the stories of the stations you pass through.</p></div>
-<div class="doors"><a class="door" href="/learn/trains">${car(GROUPS[0].trains.at(-1).art, { hero: true })}<span>The trains</span></a>
-<a class="door" href="/learn/stations/">${car(GROUPS[2].trains.find((t) => t.id === 'redbird').art, { hero: true })}<span>Station stories</span></a></div>`;
+  const door = (href, label, art) => `<a class="door" href="${href}">${car(artOf(art), { hero: true })}<span>${label}</span></a>`;
+  const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>The trains, the railways that run them, how they were built and the stories of the stations you pass through.</p></div>
+<div class="doors">${door('/learn/trains', 'The trains', 'r211')}
+${CHAPTERS.map((c) => door(`/learn/${c.slug}`, c.title, c.door || c.art)).join('\n')}
+${door('/learn/stations/', 'Station stories', 'redbird')}
+${door('/', 'Live times', 'r188')}</div>`;
   return page({ title: 'Learn', description: 'The trains and stations of New York, explained.', body, current: '/learn/' });
 }
 
@@ -104,6 +118,7 @@ export function pages() {
   return {
     'public/learn/index.html': indexPage(),
     'public/learn/trains.html': trainsPage(),
+    ...Object.fromEntries(CHAPTERS.map((c) => [`public/learn/${c.slug}.html`, chapterPage(c)])),
     'public/learn/stations/index.html': stationsPage(),
     ...Object.fromEntries(STATIONS.map((s) => [`public/learn/stations/${s.slug}.html`, stationPage(s)])),
   };

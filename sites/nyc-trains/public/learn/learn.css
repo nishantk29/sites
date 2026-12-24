@@ -31,6 +31,7 @@
 .learn .train__lines { font-weight: 700; color: var(--ink); }
 .learn .note, .sources { color: var(--ink-3); font-size: var(--fs-sub); }
 .sources ul { padding-left: var(--s5); margin: 0; }
+.sources li { margin-bottom: var(--s2); }
 .sources li a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 60rem) {
   .lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s6); align-items: center; }
@@ -50,4 +51,5 @@
 .door { display: block; margin: 0 0 var(--s6); color: var(--ink); font: 700 var(--fs-title2)/1.2 var(--font-display); }
 .door span { display: flex; align-items: center; min-height: 52px; }
 @media (min-width: 48rem) { .doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); } }
+@media (min-width: 60rem) { .doors { grid-template-columns: repeat(3, 1fr); } .door { margin: 0 0 var(--s4); font-size: var(--fs-title3); } }
 .learn a.nk-btn { text-decoration: none; }

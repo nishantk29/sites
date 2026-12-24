@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { pages, STATIONS } from '../../scripts/build-learn.mjs';
 import { GROUPS, SOURCES } from '../../content/trains.mjs';
+import { CHAPTERS, SOURCES as CHAPTER_SOURCES } from '../../content/chapters.mjs';
 import { lirrModel } from '../../public/learn/which-train.js';
 
 const root = new URL('../../', import.meta.url);
@@ -17,6 +18,13 @@ describe('learn pages', () => {
       for (const k of t.src) expect(SOURCES[k], `${t.id}: ${k}`).toBeTruthy();
     }
     for (const s of STATIONS) for (const [h, , src] of s.story) for (const k of src) expect(s.sources[k], `${s.slug} ${h}: ${k}`).toBeTruthy();
+  });
+
+  it('give every chapter paragraph a source', () => {
+    for (const c of CHAPTERS) for (const [h, , src] of c.sections) {
+      expect(src.length, `${c.slug} ${h}`).toBeGreaterThan(0);
+      for (const k of src) expect(CHAPTER_SOURCES[k], `${c.slug} ${h}: ${k}`).toBeTruthy();
+    }
   });
 
   it('use station ids the live site knows', () => {
