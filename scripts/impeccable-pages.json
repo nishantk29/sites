@@ -1,7 +1,7 @@
 {
   "sites/manuals": ["/", "/search?q=flx4", "/search?q=zzqq", "/brands", "/b/pioneer-dj", "/m/pioneer-dj/ddj-flx4", "/settings", "/help"],
   "sites/nyc-trains": ["/", "/help", "/line/F", "/line/A"],
-  "sites/power": ["/", "/grid/", "/grid/wires/", "/cost/", "/how/", "/how/solar/", "/help/", "/settings/"],
+  "sites/power": ["/", "/grid/", "/grid/wires/", "/grid/connect/", "/cost/compare/", "/cost/", "/cost/invest/", "/keep/", "/run/", "/how/", "/how/solar/", "/help/", "/settings/"],
   "sites/promise-tracker": ["/", "/zohran-mamdani/", "/zohran-mamdani/freeze-the-rent/", "/zohran-mamdani/fare-free-buses/", "/methodology/", "/credits/"],
   "sites/reelmap": ["/", "/about", "/search?q=dune", "/settings"],
   "sites/sites-hub": ["/", "/credits/", "/help/"]

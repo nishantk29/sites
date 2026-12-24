@@ -8,8 +8,9 @@ import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
 import { howBySlug } from './how.js';
-import { libraryResults, readPage, brandLibraryPage } from './library-pages.js';
-import { libraryStats, findInLibrary } from './lib/library.js';
+import { libraryResults, readPage } from './library-pages.js';
+import { findInLibrary, brandDocs } from './lib/library.js';
+import { libraryDirectory, mergeBrands, typeSummary } from './lib/directory.js';
 import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
@@ -124,13 +125,17 @@ export default {
     if (!parts) return html(pages.notFound(), 404);
     const [a, b, c, d] = parts;
 
-    if (!a) return html(pages.home({ entries: catalog, brands, library: env.DB ? await libraryStats(env.DB) : null }));
+    // One directory: the catalog and the library's index, joined (src/lib/directory.js).
+    const lib = await libraryDirectory(env.DB);
+    const everyBrand = mergeBrands(brands, lib);
+
+    if (!a) return html(pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }));
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
       // A query that is exactly one model, or exactly one brand, goes straight to its page.
       const one = exactModel(prepared, q);
       if (one) return redirect(`/m/${one.brandSlug}/${one.modelSlug}`);
-      const named = matchBrands(brands, q);
+      const named = matchBrands(everyBrand, q);
       if (named.length === 1 && named[0].exact) return redirect(`/b/${named[0].slug}`);
       const hits = search(prepared, q);
       // No catalog model: the imported library (once its database is bound), or the right place for a car and the like.
@@ -147,11 +152,9 @@ export default {
       const res = await readPage(b, { db: env.DB, theme });
       return res ? secure(res) : html(pages.notFound(), 404);
     }
+    // The library's own brand list moved into the one directory: old /library/<brand> links go to /b/<brand>.
     if (a === 'library' && b && parts.length === 2) {
-      const stats = env.DB ? await libraryStats(env.DB) : null;
-      const brand = stats?.brands.find((x) => x.slug === b);
-      const res = brand ? await brandLibraryPage(b, url.searchParams.get('after'), { db: env.DB, brand: brand.brand, theme }) : null;
-      return res ? secure(res) : html(pages.notFound(), 404);
+      return secure(new Response(null, { status: 301, headers: { location: `/b/${encodeURIComponent(b)}${url.search}` } }));
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'how' && parts.length === 2) {
@@ -159,12 +162,16 @@ export default {
       return how ? html(pages.how(how, catalog.filter((e) => e.category === how.category))) : html(pages.notFound(), 404);
     }
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
-    if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands }));
-    if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && brands.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands, letter: b }));
+    if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands: everyBrand }));
+    if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && everyBrand.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands: everyBrand, letter: b }));
     if (a === 't' && parts.length === 2) {
       const group = GROUPS.find((g) => g.slug === b);
-      const entries = group ? catalog.filter((e) => groupOf(e) === group) : [];
-      if (entries.length) return html(pages.typePage({ group, entries, brands: brandsOf(entries) }));
+      const summary = group ? typeSummary(GROUPS, catalog, groupOf, lib).get(group.slug) : null;
+      if (summary?.count) {
+        const entries = catalog.filter((e) => groupOf(e) === group);
+        const inType = [...summary.brands.values()].sort((x, y) => x.name.localeCompare(y.name));
+        return html(pages.typePage({ group, entries, brands: inType, count: summary.count }));
+      }
       return html(pages.notFound(), 404);
     }
     // A brand that was renamed keeps its old links: brand, model, download and view paths all move for good.
@@ -173,7 +180,11 @@ export default {
     }
     if (a === 'b' && b && parts.length === 2) {
       const models = catalog.filter((e) => e.brandSlug === b);
-      return models.length ? html(pages.brandPage({ name: models[0].brand, models })) : html(pages.notFound(), 404);
+      const mine = lib.brands.find((x) => x.slug === b);
+      const after = String(url.searchParams.get('after') ?? '').slice(0, 200);
+      const library = mine && env.DB ? await brandDocs(env.DB, b, after).catch(() => null) : null;
+      if (!models.length && !library?.rows.length) return html(pages.notFound(), 404);
+      return html(pages.brandPage({ name: models[0]?.brand ?? mine.name, slug: b, models: after ? [] : models, library: library && { ...library, after }, docs: mine?.n ?? 0 }));
     }
     if (a === 'm' && b && c && parts.length === 3) {
       const entry = byKey.get(`${b}/${c}`);
