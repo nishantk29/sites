@@ -41,7 +41,7 @@ test('per-site variables are set on :root: violet ground, ink, one ink accent, d
 });
 test('the page opens on its question under the kit top bar, which names Game Night', () => {
   const idx = rd('public/index.html');
-  assert.match(idx, /<main class="page" id="main">\s*<div class="top">\s*<img class="lead-art"[^>]*>\s*<h1>What are we playing\?<\/h1>/);
+  assert.match(idx, /<main class="page" id="main">\s*<div class="top">\s*<div class="stage" id="stage"><img class="lead-art"[^>]*><\/div>\s*<h1>What are we playing\?<\/h1>/);
   assert.match(idx, /<!-- gk-header \{"name":"Game Night","family":"sites","menu":true\} -->/);
 });
 test('hub spacing and type use family tokens (notes, tile text, the pick)', () => {
