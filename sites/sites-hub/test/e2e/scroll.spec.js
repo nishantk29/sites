@@ -123,3 +123,12 @@ for (const [width, height] of [[390, 664], [360, 560], [844, 390], [768, 1024], 
     });
   });
 }
+
+test('the pick button is whole on the first screen, above the dots bar', async ({ page }) => {
+  await page.goto(`${ORIGIN}/`);
+  for (const [width, height] of [[1280, 720], [820, 1106], [375, 548]]) {
+    await page.setViewportSize({ width, height });
+    const gap = await page.evaluate(() => { scrollTo(0, 0); return document.querySelector('.where').getBoundingClientRect().top - document.querySelector('#pick').getBoundingClientRect().bottom; });
+    expect(gap, `${width}x${height}`).toBeGreaterThanOrEqual(0);
+  }
+});

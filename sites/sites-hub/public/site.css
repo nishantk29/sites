@@ -54,7 +54,8 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
 /* The first screen: how many there are, then every one of them as a band of its own colour with its picture. Rows on a phone held
    upright, columns where the screen is wide. */
-.intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
+/* The dots bar sits over the foot of the first screen, so the screen keeps its height free. */
+.intro{display:flex;flex-direction:column;gap:var(--s3);padding-bottom:var(--where-h);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
 .intro__line{margin:0;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance;color:var(--ink)}
 .index{flex:1;display:grid;grid-auto-rows:minmax(var(--control-h),1fr);margin:0;padding:0;list-style:none}
 .index li{display:grid;min-width:0}
