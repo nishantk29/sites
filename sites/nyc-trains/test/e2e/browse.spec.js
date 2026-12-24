@@ -285,19 +285,19 @@ test.describe('map', () => {
     expect(await zoom(page)).toBeCloseTo(city, 1);
   });
 
-  test('dots and labels are on the map, and the key sits under it (on a laptop, on its bottom edge)', async ({ page }) => {
+  test('dots and labels are on the map, and the key is in the Layers panel', async ({ page }) => {
     await page.goto('/#map');
     await ready(page);
     expect(await page.evaluate(() => { const m = document.getElementById('net-map').map; return ['dot-0', 'dot-4', 'tracks', 'label-4'].every((id) => !!m.getLayer(id)); })).toBe(true);
-    const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('#map-view .maplegend').boundingBox();
-    if (page.viewportSize().width < 1000) expect(key.y).toBeGreaterThanOrEqual(stage.y + stage.height - 1);
-    else { expect(key.y + key.height).toBeLessThanOrEqual(stage.y + stage.height); expect(key.y).toBeGreaterThan(stage.y + stage.height - 80); expect(key.x + key.width).toBeLessThanOrEqual(stage.x + stage.width); }
-    await expect(page.locator('#map-view .maplegend')).toContainText('Subway');
-    await expect(page.locator('#map-view .maplegend')).toContainText('LIRR');
-    await expect(page.locator('#map-view .maplegend')).toContainText('PATH');
     const h = page.locator('#map-title');
     await expect(h).toBeFocused(); // focus still moves to the heading for screen readers
     expect(await h.evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('none');
+    await page.getByTestId('map-layers').click();
+    const stage = await page.locator('#map-stage').boundingBox(), key = await page.locator('#map-view .maplegend').boundingBox();
+    expect(key.x >= stage.x && key.x + key.width <= stage.x + stage.width && key.y >= stage.y && key.y + key.height <= stage.y + stage.height).toBe(true);
+    await expect(page.locator('#map-view .maplegend')).toContainText('Subway');
+    await expect(page.locator('#map-view .maplegend')).toContainText('LIRR');
+    await expect(page.locator('#map-view .maplegend')).toContainText('PATH');
   });
 
   test('with the tiles blocked, stations and lines still draw and a short line says so', async ({ page }) => {

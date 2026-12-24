@@ -87,3 +87,17 @@ test('line page: text 15px or more, controls 52px', async ({ page }) => {
   expect(small).toEqual([]);
   expect((await page.locator('.stn').first().boundingBox()).height).toBeGreaterThanOrEqual(52);
 });
+
+test('on a laptop the line name stays beside the stations, and each station is one row', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/line/F');
+  await expect(rows(page).first()).toBeVisible();
+  const h = await page.getByRole('heading', { level: 1 }).boundingBox(), first = await page.locator('.stn').first().boundingBox(), list = await page.locator('.stns').first().boundingBox();
+  expect(h.x + h.width).toBeLessThanOrEqual(first.x);
+  expect(list.width).toBeLessThanOrEqual(40 * 16 + 1); // a list that reads, not a strip across the screen
+  const rowH = await page.locator('.stn').evaluateAll((els) => Math.max(...els.slice(0, 12).map((e) => e.getBoundingClientRect().height)));
+  expect(rowH).toBeLessThanOrEqual(64);
+  await page.mouse.wheel(0, 1500);
+  await page.waitForTimeout(300);
+  expect((await page.getByRole('heading', { level: 1 }).boundingBox()).y).toBeGreaterThanOrEqual(0); // the name scrolls along
+});
