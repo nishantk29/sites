@@ -1,0 +1,33 @@
+# Temporary: removed as soon as the pictures are read.
+name: tmp-webkit-check
+on:
+  push:
+    branches: [claude/project-thread-4e37pc]
+    paths: ['.github/workflows/tmp-webkit-check.yml']
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 20 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci >/dev/null
+      - run: |
+          mkdir /tmp/pw && cd /tmp/pw && npm i playwright@1 >/dev/null && npx playwright install --with-deps webkit chromium >/dev/null
+      - run: |
+          shoot() {
+            cd sites/manuals
+            npx wrangler dev --port 8788 >/tmp/dev.log 2>&1 &
+            sleep 20
+            cd ../..
+            PW_DIR=/tmp/pw node /tmp/shots.mjs "$1"
+            pkill -f 'wrangler dev'; pkill -f workerd; sleep 3
+          }
+          cp .github/webkit-check/shots.mjs /tmp/shots.mjs
+          shoot new
+          git checkout -q e36fbc8f87211bf7a76c86abd3fdb72aea24ddd9 -- sites/manuals
+          shoot old
