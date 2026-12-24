@@ -54,13 +54,13 @@ test('the landing page has a key sources note with https links', () => {
   for (const h of links) assert.match(h, /^https:\/\//);
 });
 
-const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/' };
+const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/', 'grid/index.html': '/grid/', 'grid/wires/index.html': null };
 test('every page carries the same section links, marking the current one', () => {
   for (const [file, cur] of Object.entries(PAGES)) {
     const page = read(file);
     const nav = page.match(/<nav class="pw-sections" aria-label="Power sections">([\s\S]*?)<\/nav>/);
     assert.ok(nav, `${file} has the section links`);
-    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/cost/', '/how/'], file);
+    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/grid/', '/cost/', '/how/'], file);
     const current = [...nav[1].matchAll(/href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
     assert.deepEqual(current, cur ? [cur] : [], `${file} current`);
   }

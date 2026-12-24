@@ -1587,6 +1587,24 @@
     },
     {
       "id": "R-178",
+      "rule": "Power is a place to learn about the grid, power and everything related, with new policies and how things work placed within the content rather than as separate sections; every fact has a source link and date",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-179",
+      "rule": "Retire secrethitler.hatethespurs.com; The Gilded Chamber answers only at gildedchamber and gilded.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/hosts/test/hosts.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-180",
       "rule": "The homepage shows the Manuals library size live, never a number typed or built into the page.",
       "source": "owner ask 2026-12-24",
       "scope": "all",
