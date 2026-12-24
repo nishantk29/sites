@@ -1,6 +1,27 @@
 // "How it works": one explainer per kind of device, linked from every catalog model of that kind. A new kind is one
 // entry in HOW, its drawing in public/ink/how-<slug>.js and a line in tools/ink/how.mjs.
-import { MARKS as ESPRESSO } from '../public/ink/how-espresso.js';
+import { MARKS as ESPRESSO, espresso } from '../public/ink/how-espresso.js';
+
+// A 3 by 2 box, with a little room, round everything a drawing inked. The pen writes moves from where it is in small
+// letters, so the path is walked to find where it goes.
+function frame(path) {
+  const xs = [], ys = [];
+  let x = 0, y = 0, sx = 0, sy = 0;
+  for (const [, cmd, rest] of path.matchAll(/([a-z])([^a-z]*)/gi)) {
+    const n = (rest.match(/-?(\d+(\.\d+)?|\.\d+)/g) || []).map(Number), rel = cmd !== cmd.toUpperCase();
+    if (cmd === 'z' || cmd === 'Z') { [x, y] = [sx, sy]; continue; }
+    const size = { m: 2, l: 2, q: 4, c: 6 }[cmd.toLowerCase()];
+    for (let i = 0; i < n.length; i += size) {
+      const [ox, oy] = rel ? [x, y] : [0, 0];
+      for (let k = 0; k < size; k += 2) { xs.push(ox + n[i + k]); ys.push(oy + n[i + k + 1]); }
+      [x, y] = [xs.at(-1), ys.at(-1)];
+      if (cmd.toLowerCase() === 'm') [sx, sy] = [x, y];
+    }
+  }
+  const left = Math.min(...xs), top = Math.min(...ys), across = Math.max(...xs) - left, down = Math.max(...ys) - top;
+  const wide = Math.max(across, down * 1.5, 110) + 14;
+  return [left + across / 2 - wide / 2, top + down / 2 - wide / 3, wide, wide / 1.5].map(Math.round).join(' ');
+}
 
 const HOW = [
   {
@@ -11,6 +32,9 @@ const HOW = [
     marks: ESPRESSO,
     // The part of the 640 by 480 sheet the drawing fills, so it shows as large as it can.
     view: [66, 44, 540, 428],
+    // Which part's close look goes with each fault, counting the steps from 0.
+    close: ESPRESSO.map((_, i) => frame(espresso(0, 0, i).path)),
+    fixClose: [5, 4, 3],
     label: 'A pump espresso machine with its side cut away, showing the tank, pump, valve, heating coil, coffee, cup and steam wand.',
     lead: 'It pushes very hot water through finely ground coffee, hard and fast. This is the common home machine with an electric pump.',
     steps: [
@@ -49,28 +73,32 @@ export const howFor = (category) => HOW.find((h) => h.category === category) ?? 
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
 export const howTitle = (h) => `How ${h.name} works`;
 
-// The drawing with its numbers on it. The ink is the still; public/ink/how-play.js moves it.
+// The whole drawing with its numbers on it, each a link to its step. public/ink/how-play.js moves the ink.
 function figure(h) {
-  const marks = h.marks.map(([x, y], i) => `<g class="how__mark"><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}" font-size="27">${i + 1}</text></g>`).join('');
+  const marks = h.marks.map(([x, y], i) => `<a class="how__mark" href="#step-${i + 1}" aria-label="${i + 1}. ${h.steps[i][0]}"><circle class="how__hit" cx="${x}" cy="${y}" r="36"/><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}" font-size="27">${i + 1}</text></a>`).join('');
   return `<figure class="how__fig">
-  <svg class="how__art" data-how="${h.art}" viewBox="${h.view.join(' ')}" role="img" aria-label="${h.label}"><use href="/art/${h.art}.svg#ink"/>${marks}</svg>
+  <svg class="how__art" data-how="${h.art}" viewBox="${h.view.join(' ')}" aria-label="${h.label}"><use href="/art/${h.art}.svg#ink"/>${marks}</svg>
   <button class="nk-btn nk-btn--secondary how__replay" type="button" hidden>Watch it work</button>
 </figure>`;
 }
 
+// One part by itself, close up, framed on its own ink.
+const close = (h, i) => `<svg class="how__close" viewBox="${h.close[i]}" aria-hidden="true" focusable="false"><use href="/art/${h.art}.svg#p${i + 1}"/></svg>`;
+
 export function howPage(h, models, esc) {
-  const list = (items) => items.map(([a, b]) => `<li><strong>${a}</strong> <span>${b}</span></li>`).join('');
-  const body = `<section class="top">
+  const words = ([a, b]) => `<strong>${a}</strong> <span>${b}</span>`;
+  const manuals = models.length ? `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}</ul></li>` : '';
+  const body = `<div class="how__top">
+<section class="top">
   <h1>${howTitle(h)}</h1>
   <p class="lead">${h.lead}</p>
+  ${models.length ? `<p class="how-link"><a href="#how-man">Find your manual</a></p>` : ''}
 </section>
-<div class="how">
 ${figure(h)}
-<ol class="how__steps">${list(h.steps)}</ol>
 </div>
-<section class="block" aria-labelledby="how-wrong"><h2 id="how-wrong">If your coffee comes out wrong</h2><ul class="how__notes">${list(h.fixes)}</ul></section>
-<section class="block" aria-labelledby="how-first"><h2 id="how-first">Who made it first</h2><ol class="how__dates">${list(h.history)}</ol><p class="sub">${h.others}</p></section>
-${models.length ? `<section class="block" aria-labelledby="how-man"><h2 id="how-man">Find your manual</h2><ul class="links">${models.map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}</ul></section>` : ''}
-<section class="block" aria-labelledby="how-src"><h2 id="how-src">Sources</h2><ul class="links">${h.sources.map(([name, url]) => `<li><a href="${url}" rel="noopener noreferrer">${name}</a></li>`).join('')}</ul></section>`;
+<ol class="how__steps">${h.steps.map((step, i) => `<li id="step-${i + 1}">${close(h, i)}<p data-n="${i + 1}">${words(step)}</p></li>`).join('')}${manuals}</ol>
+<section class="block" aria-labelledby="how-wrong"><h2 id="how-wrong">If your coffee comes out wrong</h2><ul class="how__fixes">${h.fixes.map((fix, i) => `<li>${close(h, h.fixClose[i])}<p>${words(fix)}</p></li>`).join('')}</ul></section>
+<section class="block" aria-labelledby="how-first"><h2 id="how-first">Who made it first</h2><ol class="how__dates">${h.history.map((d) => `<li>${words(d)}</li>`).join('')}</ol><p class="sub">${h.others}</p></section>
+<details class="how__sources"><summary>Sources</summary><ul class="links">${h.sources.map(([name, url]) => `<li><a href="${url}" rel="noopener noreferrer">${name}</a></li>`).join('')}</ul></details>`;
   return { title: `${howTitle(h)} | Manuals`, description: `${howTitle(h)}: a drawing with each part explained in plain words.`, body };
 }

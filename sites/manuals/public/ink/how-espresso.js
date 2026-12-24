@@ -32,27 +32,42 @@ function along(path, s) {
 }
 const part = (s) => ((s % 1) + 1) % 1;
 
-export function espresso(when, take) {
+// The pipe ends shown on a part seen by itself: [path, half width, pen weight].
+const STUBS = {
+  0: [[[[-1.06, -0.66], [-1.06, -0.8], [-0.82, -0.8]]]],
+  1: [[[[-0.66, -0.46], [-0.46, -0.46]]], [[[0.06, -0.46], [0.26, -0.46]]]],
+  2: [[[[-0.5, -0.12], [-0.3, -0.12]]], [[[-0.04, -0.12], [0.16, -0.12]]]],
+};
+
+// With `only`, one step's part is drawn by itself (0 is the tank), with a short length of the pipes that reach it,
+// for the close looks beside the words.
+export function espresso(when, take, only = null) {
   const t = when % 1;
   const pen = new Pen({ seed: 41, take, weight: 3, loose: 0.7 });
-  const draw = (p, o) => pen.draw(p, o);
+  let on = true;
+  const section = (i) => { on = only === null || only === i; };
+  const draw = (p, o) => { if (on) pen.draw(p, o); };
+  const dot = (p, r) => { if (on) pen.dot(p, r); };
+  const cover = (p, r) => { if (on) pen.cover(p, r); };
   const tau = Math.PI * 2;
 
   // The portafilter's handle comes toward us.
+  section(4);
   const handle = P(bend([[0.76, 0.14], [0.5, 0.09], [0.18, 0.03], [0.08, -0.05], [0.17, -0.14], [0.52, -0.06], [0.76, 0.02]], 0.06));
   draw(handle, { w: 1.5, round: 0.35, open: 0 });
   draw(P([[0.5, 0.09], [0.52, -0.06]]), { w: 0.9 });
   for (let i = 0; i < 4; i++) draw(P([[0.22 + i * 0.065, 0.015 + i * 0.012], [0.23 + i * 0.065, -0.095 + i * 0.012]]), { w: 0.55, sway: 0.2 });
-  pen.cover([...handle, handle[0]], 2);
+  cover([...handle, handle[0]], 2);
 
   // cup, the coffee in it and its crema
+  section(5);
   const cupTop = -0.56, cupX = 0.95;
   draw(P([[0.72, cupTop], [0.77, -0.86], [0.84, -0.9], [1.06, -0.9], [1.13, -0.86], [1.18, cupTop]]), { w: 1.4 });
   draw(see.all(arc([cupX, cupTop, 0], X, Z, 0.23)), { w: 0.9 });
   draw(see.all(curve([1.16, -0.63, 0], [1.3, -0.64, 0], [1.29, -0.77, 0], [1.13, -0.8, 0])), { w: 1.1 });
   draw(see.all(arc([cupX, -0.66, 0], X, Z, 0.2)), { w: 0.8 });
-  for (let i = 0; i < 9; i++) pen.dot(see([cupX + 0.13 * Math.cos(i * 2.4), -0.66, 0.11 * Math.sin(i * 2.4)]), 1.3 + 0.7 * Math.sin(tau * (t * 3 + i / 9)) ** 2);
-  pen.cover(P([[0.72, cupTop], [0.77, -0.9], [1.13, -0.9], [1.18, cupTop], [0.72, cupTop]]), 1.6);
+  for (let i = 0; i < 9; i++) dot(see([cupX + 0.13 * Math.cos(i * 2.4), -0.66, 0.11 * Math.sin(i * 2.4)]), 1.3 + 0.7 * Math.sin(tau * (t * 3 + i / 9)) ** 2);
+  cover(P([[0.72, cupTop], [0.77, -0.9], [1.13, -0.9], [1.18, cupTop], [0.72, cupTop]]), 1.6);
 
   // two thin streams from the spouts
   for (const [i, x] of [0.87, 1.03].entries()) {
@@ -60,23 +75,25 @@ export function espresso(when, take) {
     draw(P(curve([x, -0.2], [x + w, -0.36], [x - w, -0.52], [x, -0.66])), { w: 0.9, p: [1.2, 0.8, 1.1], sway: 0.3, lift: 3 });
   }
 
+  section(4);
   // portafilter: a basket of packed coffee over two spouts
   const basket = P([[0.72, 0.18], [0.76, -0.04], [0.84, -0.1], [1.06, -0.1], [1.14, -0.04], [1.18, 0.18]]);
   draw(basket, { w: 1.5 });
   draw(see.all(arc([cupX, 0.18, 0], X, Z, 0.23, 0, 0.5)), { w: 0.8 });
   draw(P([[0.76, 0.1], [1.14, 0.1]]), { w: 0.8 });
-  for (let i = 0; i < 46; i++) pen.dot(see([0.78 + 0.34 * part(i * 0.618), -0.05 + 0.13 * part(i * 0.311), 0]), 1.5);
+  for (let i = 0; i < 46; i++) dot(see([0.78 + 0.34 * part(i * 0.618), -0.05 + 0.13 * part(i * 0.311), 0]), 1.5);
   for (const x of [0.87, 1.03]) draw(P([[x - 0.035, -0.1], [x - 0.02, -0.19], [x + 0.02, -0.19], [x + 0.035, -0.1]]), { w: 0.9 });
-  pen.cover([...basket, basket[0]], 1.6);
+  cover([...basket, basket[0]], 1.6);
 
   // group head
   const head = P(bend([[0.7, 0.54], [1.2, 0.54], [1.2, 0.34], [1.16, 0.22], [0.74, 0.22], [0.7, 0.34]], 0.04, true));
   draw(head, { w: 1.3, round: 0.3, open: 0 });
   draw(P([[0.72, 0.34], [1.18, 0.34]]), { w: 0.8 });
   for (let i = 0; i < 5; i++) draw(P([[0.8 + i * 0.075, 0.34], [0.8 + i * 0.075, 0.24]]), { w: 0.55, sway: 0.2 });
-  pen.cover(head, 1.6);
+  cover(head, 1.6);
 
   // steam wand, outside the case, with its puffs
+  section(6);
   draw(P(curve([1.27, 0.36], [1.32, 0.14], [1.47, -0.12], [1.56, -0.42])), { w: 1.3 });
   draw(P(curve([1.34, 0.36], [1.39, 0.16], [1.54, -0.1], [1.63, -0.4])), { w: 1.3 });
   draw(P([[1.54, -0.42], [1.65, -0.4], [1.63, -0.49], [1.56, -0.5], [1.54, -0.42]]), { w: 0.9 });
@@ -86,10 +103,12 @@ export function espresso(when, take) {
   }
 
   // drops of water moving along the pipes
+  section(null);
   for (const [path, n, turns] of [[TO_PUMP, 6, 1], [TO_HEAT, 9, 1], [BACK, 5, 1], [TO_GROUP, 6, 1]]) {
-    for (let i = 0; i < n; i++) pen.dot(P([along(path, part((i + t * turns * 6) / n))])[0], 3.4);
+    for (let i = 0; i < n; i++) dot(P([along(path, part((i + t * turns * 6) / n))])[0], 3.4);
   }
-  for (let i = 0; i < 9; i++) pen.dot(P([along(COIL, part((i + t * 6) / 9))])[0], 3);
+  section(3);
+  for (let i = 0; i < 9; i++) dot(P([along(COIL, part((i + t * 6) / 9))])[0], 3);
 
   // pipes: two walls each
   const pipe = (path, r = 0.045, w = 0.7) => {
@@ -105,20 +124,23 @@ export function espresso(when, take) {
       draw(P(bend(pts, 0.03)), { w, sway: 0.3, land: 2, lift: 4 });
     }
   };
+  section(2);
   // relief valve: a spring holding a plug, on the way back to the tank
   const valve = P(bend([[-0.3, -0.03], [-0.04, -0.03], [-0.04, -0.21], [-0.3, -0.21]], 0.02, true));
   draw(valve, { w: 1.1 });
   draw(P([[-0.28, -0.12], [-0.24, -0.06], [-0.2, -0.18], [-0.16, -0.06], [-0.12, -0.18], [-0.08, -0.12]]), { w: 0.7, sway: 0.2 });
-  pen.cover(valve, 1);
+  cover(valve, 1);
 
+  section(1);
   // pump: a coil of wire round a piston that it flicks to and fro
   const shake = 0.018 * Math.sin(tau * t * 24);
   for (let i = 0; i < 6; i++) draw(see.all(arc([-0.36 + i * 0.06, -0.46, 0], Y, Z, 0.17, -0.25, 0.25)), { w: 1.2, sway: 0.3 });
   draw(P([[-0.46 + shake, -0.42], [-0.02 + shake, -0.42], [-0.02 + shake, -0.5], [-0.46 + shake, -0.5], [-0.46 + shake, -0.42]]), { w: 0.6, sway: 0.2 });
   const pump = P(bend([[-0.46, -0.27], [0.06, -0.27], [0.06, -0.65], [-0.46, -0.65]], 0.07, true));
   draw(pump, { w: 1.25, round: 0.3, open: 0 });
-  pen.cover(pump, 1);
+  cover(pump, 1);
 
+  section(3);
   // heating coil, with the heat coming off it
   draw(P(COIL), { w: 1, sway: 0.2 });
   draw(P(COIL.map(([x, y]) => [x + 0.02, y - 0.05])), { w: 0.7, sway: 0.2 });
@@ -127,14 +149,18 @@ export function espresso(when, take) {
     draw(P(curve([x, y], [x + 0.035, y + 0.05], [x - 0.02, y + 0.1], [x + 0.02, y + 0.15])), { w: 0.6, p: [0.3, 1, 0.3] });
   }
 
+  section(null);
   pipe(TO_PUMP); pipe(TO_HEAT); pipe(BACK); pipe(TO_GROUP); pipe(STEAM, 0.03, 0.55);
+  if (only !== null) { on = true; for (const [path, r, w] of STUBS[only] || []) pipe(path, r, w); }
 
+  section(0);
   // water tank, its lid and the water in it
   draw(P(bend([[-1.34, 0.98], [-1.34, -0.66], [-0.8, -0.66], [-0.8, 0.98]], 0.07)), { w: 1.3 });
   draw(P([[-1.38, 1.0], [-0.76, 1.0]]), { w: 1.6 });
   draw(P(curve(...Array.from({ length: 7 }, (_, i) => [-1.33 + i * 0.087, 0.62 + 0.018 * Math.sin(tau * (t * 2 + i / 3))]))), { w: 0.9 });
   for (const [x, y] of [[-1.22, 0.45], [-0.98, -0.2], [-1.16, -0.45]]) draw(P([[x, y], [x + 0.14, y]]), { w: 0.6, p: [0.3, 1, 0.3] });
 
+  section(null);
   // the case, cut open: its near edge is heavy and hatched, the far side shows the depth
   const shell = [[-1.46, -1.16], [1.46, -1.16], [1.46, -0.92], [0.52, -0.92], [0.52, 0.34], [1.42, 0.34], [1.42, 1.16], [-1.46, 1.16]];
   draw(NEAR(bend(shell, 0.07, true)), { w: 1.6, sway: 0.5 });

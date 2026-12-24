@@ -7,7 +7,7 @@ const FPS = 12;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 for (const svg of document.querySelectorAll('svg[data-how]')) {
-  const { draw, seconds } = DRAWINGS[svg.dataset.how], still = svg.querySelector('use');
+  const { draw, seconds } = DRAWINGS[svg.dataset.how], still = svg.querySelector(':scope > use');
   const button = svg.parentElement.querySelector('.how__replay');
   let timer = 0, path = null;
   const stop = () => { clearInterval(timer); timer = 0; if (path) path.replaceWith(still); path = null; };
