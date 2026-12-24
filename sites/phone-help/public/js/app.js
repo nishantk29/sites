@@ -1,7 +1,8 @@
-import { FIXES, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS } from './fixes.js';
+import { FIXES, GROUPS, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from './fixes.js';
 import { play, scene } from './player.js';
 import { icon, ICONS } from './draw.js';
-import { buildIndex, decide, setConcepts, clean, normalise, SHOWN } from './search.js';
+import { TILES, tile } from './tiles.js';
+import { buildIndex, decide, setConcepts, clean, normalise } from './search.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -22,10 +23,12 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 
 // --- The phone in the picture ---------------------------------------------------------------------------------------------
 // It speaks the visitor's language only when the maker's own pages gave us every word on its screens; else English.
-const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...t(s.say).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
+// A step's own words. Many steps share a sentence ("Tap …") and bring the word (w) with them.
+const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
+const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 function glass(fix) {
   const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
-  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (ok && own[w]) || w, sample: t('end.good'), big: ['ml'].includes(lang) ? 26 : 32 };
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), big: ['ml'].includes(lang) ? 26 : 32 };
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture.
 const rich = (s, g) => esc(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
@@ -60,7 +63,8 @@ function frameArt(box, svg, top) {
   svg.setAttribute('viewBox', `${138 - vw / 2} ${top} ${vw} ${vh}`); box.style.backgroundColor = 'transparent';
 }
 function drawArt(box) {
-  const id = box.dataset.art, a = ART[id], g = { ...glass(id), rtl: false, say: () => ' ', sample: ' ' };
+  const id = box.dataset.art; if (TILES[id]) { if (!box.firstElementChild) box.innerHTML = tile(id); return; }
+  const a = ART[id], g = { ...glass(id), rtl: false, say: () => ' ', sample: ' ' };
   const s = scene(box, a.step, LOOK[id], g); s.frame(a.at);
   const svg = box.firstElementChild;
   svg.querySelector('[data-body]').setAttribute('transform', 'rotate(-7 138 250)');
@@ -71,7 +75,10 @@ function drawArt(box) {
 }
 const pic = (id) => `<a class="pic" href="#${id}" style="--c:${LOOK[id].color};--k:${LOOK[id].ink};--s:${LOOK[id].shade}"><span class="name">${esc(t(`${id}.name`))}</span><span class="art" data-art="${id}"></span></a>`;
 const wall = (ids, few) => `<div class="wall${few ? ' few' : ''}">${ids.map(pic).join('')}</div>`;
-const paint = (el = main) => el.querySelectorAll('[data-art]').forEach(drawArt);
+const walls = () => Object.entries(GROUPS).map(([g, ids]) => `<section id="${g}" class="set"><h2 class="wrap" tabindex="-1">${esc(t(`group.${g}`))}</h2>${wall(ids)}</section>`).join('');
+// Pictures are drawn as they come near the screen: twenty-seven at once would hold up an old phone.
+const nearby = 'IntersectionObserver' in window ? new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) { nearby.unobserve(e.target); drawArt(e.target); } }), { rootMargin: '400px' }) : null;
+const paint = (el = main) => { nearby?.disconnect(); el.querySelectorAll('[data-art]').forEach((b) => (nearby && !b.firstElementChild ? nearby.observe(b) : drawArt(b))); };
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
 const placeName = () => `${L().name}${country ? ` · ${t(`place.${country}`)}` : ''}`;
@@ -81,8 +88,13 @@ function home() {
     <div class="hello"><h1>${esc(t('home.ask'))}</h1></div>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${esc(t('search.private'))}</p></div></div></div><div id="found" aria-live="polite">${wall([...SHOWN, 'ask'])}</div>`;
+      <p class="quiet">${esc(t('search.private'))}</p></div>
+    <nav class="jump" aria-label="${esc(t('nav.home'))}">${Object.keys(GROUPS).slice(1).map((g) => `<button class="link" type="button" data-jump="${g}">${esc(t(`group.${g}`))}</button>`).join('')}</nav></div></div><div id="found" aria-live="polite">${walls()}</div>`;
   paint();
+  main.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
+    if (main.querySelector('#q').value) { main.querySelector('#q').value = ''; vis(); document.getElementById('found').innerHTML = walls(); paint(); }
+    const to = document.getElementById(b.dataset.jump); to.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); to.firstElementChild.focus({ preventScroll: true });
+  }));
   const form = main.querySelector('form'), q = form.querySelector('#q'), clear = form.querySelector('.clear'), go = form.querySelector('.go'), mic = form.querySelector('.mic');
   let timer; const shape = () => { clear.hidden = !q.value; go.hidden = !q.value; mic.hidden = !!q.value; };
   mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; }; vis();
@@ -102,7 +114,7 @@ let loading; const loadSearch = () => (loading ||= Promise.all([json('data/phras
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
 async function answer(text, final) {
   const box = document.getElementById('found'); if (!box) return;
-  if (normalise(text).length < 3) { box.innerHTML = wall([...SHOWN, 'ask']); paint(); return; }
+  if (normalise(text).length < 3) { box.innerHTML = walls(); paint(); return; }
   if (COYG.test(normalise(text))) { egg(box); return; }
   await loadSearch();
   const r = decide(index, text), c = clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
@@ -122,18 +134,31 @@ function egg(box) {
   art.querySelector('[data-face]').innerHTML = '<circle cx="138" cy="122" r="50" fill="#db0007"/><text x="138" y="140" font-size="50" font-weight="800" fill="#fff" text-anchor="middle">49</text>'; frameArt(art, art.firstElementChild, innerWidth < 740 ? -130 : -26); film = p;
 }
 
-const stepsOf = (id) => { const f = FIXES[id]; if (!f.lesson) return f[kind]; return f.all.filter((s) => typeof s.say === 'string' || country).map((s) => (typeof s.say === 'string' ? s : { ...s, say: s.say[country] })); };
+const stepsOf = (id) => {
+  const f = FIXES[id]; if (!f.all) return f[kind];
+  return f.all.map((s) => (typeof s.say === 'string' ? s : { ...s, say: s.say[country || 'none'] })).filter((s) => s.say);
+};
 const kinds = () => `<div class="kinds" role="group" aria-label="${esc(t('phone.which'))}">${[['google', t('phone.other')], ['samsung', 'Samsung'], ['iphone', 'iPhone']].sort((a) => (a[0] === 'google' ? 1 : -1)).map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${esc(n)}</button>`).join('')}</div>`;
+// What comes after the last step: did it work, did you already tell someone, or simply well done.
+const go = (to, key, plain = '', mark = '', extra = '') => `<button class="big ${plain}" type="button" data-go="${to}" ${extra}>${mark}${esc(t(key))}</button>`;
+const mailLinks = () => `<div class="group"><h2>${esc(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul></div>`;
+const LAST = {
+  ask: { say: 'end.ask', moves: (id) => go('ask', 'end.no', 'plain', '', `data-tried="${id}"`) + go('good', 'end.yes', '', YES) },
+  told: { say: 'scam.told', moves: () => go('told', 'end.yes', 'plain') + go('', 'end.no') },
+  know: { say: 'end.know', moves: () => go('', 'end.more') },
+  mail: { say: 'end.know', more: mailLinks, moves: () => go('', 'end.more', 'plain') },
+  try: { say: 'end.know', moves: () => go('', 'end.more', 'plain') + go('ask', 'end.try') },
+};
 function fix(id, n) {
   const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
-  const say1 = end ? t(f.lesson ? 'scam.told' : 'end.ask') : t(step.say), note = !end && step.note ? t(step.note) : '';
+  const last = LAST[f.end] || LAST.ask, say1 = end ? t(f.told || last.say) : told1(step), note = !end && step.note ? t(step.note) : '';
   main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade}"></div><div class="side">
-    ${f.lesson || end ? '' : kinds()}
+    ${(f.all && !f.kinds) || end ? '' : kinds()}
     ${end ? '' : `<p class="count" aria-label="${esc(t('step.of', { n, total: all.length }))}">${all.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('')}</p>`}
     <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
     ${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}
-    <div class="moves">${end ? `<button class="big plain" type="button" data-go="${f.lesson ? 'told' : 'ask'}" data-tried="${id}">${esc(t(f.lesson ? 'end.yes' : 'end.no'))}</button><button class="big" type="button" data-go="${f.lesson ? '' : 'good'}">${f.lesson ? '' : YES}${esc(t(f.lesson ? 'end.no' : 'end.yes'))}</button>`
-    : `<button class="big plain small" type="button" data-go="${n > 1 ? `${id}-${n - 1}` : ''}" aria-label="${esc(t('step.back'))}">${PREV}</button><button class="big" type="button" data-go="${id}-${n + 1}">${esc(t(n === all.length && !f.lesson ? 'step.done' : 'step.next'))}${NEXT}</button>`}</div></div></div>`;
+    ${end && last.more ? last.more() : ''}<div class="moves">${end ? last.moves(id)
+    : `<button class="big plain small" type="button" data-go="${n > 1 ? `${id}-${n - 1}` : ''}" aria-label="${esc(t('step.back'))}">${PREV}</button><button class="big" type="button" data-go="${id}-${n + 1}">${esc(t(n < all.length || f.end === 'told' ? 'step.next' : f.end ? 'end.last' : 'step.done'))}${NEXT}</button>`}</div></div></div>`;
   const stage = main.querySelector('.stage');
   roll(stage, step, f, g, end);
   main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [spoken(say1, g), spoken(note, g)].filter(Boolean).join(' ')));

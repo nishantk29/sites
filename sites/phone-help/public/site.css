@@ -13,9 +13,9 @@
 
 /* Arabic has its own name: browsers only join files under one name when their weights match, and Arabic ships as two. */
 :root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#1d1a52;--ground:#fff;--words:#15132e;--soft:#55526f;--go:#2c21b4;--on-go:#fff;
-  --si:#17162b;--sp:#fff;--on:#2b7de9;--off:#c9cede;--hit:#ffe08a;--tall:1.2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#100e26;--words:#f6f4ff;--soft:#bdb8dc;--go:#ffc64a;--on-go:#231200;--si:#f4f3ff;--sp:#1c1a30;--off:#5a5775;--hit:#5c4a14}}
-:root[data-theme="dark"]{--ground:#100e26;--words:#f6f4ff;--soft:#bdb8dc;--go:#ffc64a;--on-go:#231200;--si:#f4f3ff;--sp:#1c1a30;--off:#5a5775;--hit:#5c4a14}
+  --si:#17162b;--sp:#fff;--on:#2b7de9;--off:#c9cede;--no:#b3201a;--hit:#ffe08a;--tall:1.2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#100e26;--words:#f6f4ff;--soft:#bdb8dc;--go:#ffc64a;--on-go:#231200;--si:#f4f3ff;--sp:#1c1a30;--off:#5a5775;--no:#ff9c94;--hit:#5c4a14}}
+:root[data-theme="dark"]{--ground:#100e26;--words:#f6f4ff;--soft:#bdb8dc;--go:#ffc64a;--on-go:#231200;--si:#f4f3ff;--sp:#1c1a30;--off:#5a5775;--no:#ff9c94;--hit:#5c4a14}
 /* Indian scripts and Arabic stand taller than Latin letters, so their lines need more room. */
 :lang(ar),:lang(hi),:lang(ml),:lang(gu){--tall:1.42}
 
@@ -53,17 +53,20 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .tell{font-size:20px;line-height:1.4;font-weight:700}
 
 /* Pictures: whole fields of colour, side by side with nothing between them. */
-.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.pic{position:relative;display:flex;flex-direction:column;min-height:226px;background:var(--c);color:var(--k);text-decoration:none;overflow:hidden;--shade:var(--s);--ring:#fff}
-.pic .name{order:-1;position:relative;z-index:1;padding:var(--s4) var(--s4) var(--s1);font-size:clamp(19px,5.2vw,26px);line-height:var(--tall);font-weight:800;text-wrap:balance}
-.pic .art{flex:1;min-height:150px;position:relative;overflow:hidden}
+.jump{display:flex;flex-wrap:wrap;gap:0 var(--s5)}.jump .link{font-size:18px;min-height:44px}
+.set{scroll-margin-top:var(--bar-h)}.set h2{padding-block:var(--s5) var(--s3);font-size:clamp(24px,6vw,34px);line-height:var(--tall);font-weight:800;outline:0}.set:first-child h2{padding-block-start:0}
+/* The last row grows to fill its line, whatever the number of pictures. */
+.wall{--n:2;display:flex;flex-wrap:wrap}
+.pic{flex:1 0 calc(100% / var(--n));max-width:100%;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:196px;background:var(--c);color:var(--k);text-decoration:none;overflow:hidden;--shade:var(--s);--ring:#fff}
+.pic .name{order:-1;position:relative;z-index:1;padding:var(--s4) var(--s4) var(--s1);font-size:clamp(18px,4.8vw,24px);line-height:var(--tall);font-weight:800;text-wrap:balance}
+.pic .art{flex:1;min-height:126px;position:relative;overflow:hidden}
 .stage svg,.art svg{direction:ltr}
 .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .art svg svg,.stage svg svg{position:static;width:auto;height:auto}
 .pic:focus-visible{outline-offset:-8px;outline-color:currentColor}
 .pic .art>svg{transition:transform .45s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
 @media (hover:hover){.pic:hover .art>svg{transform:scale(1.05) translateY(-2%)}}
-.wall.few{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.wall.few .pic{flex:1 0 min(100%,260px)}
 .wall.few .pic{min-height:clamp(240px,42vh,460px)}
 .wall.few .pic .name{font-size:clamp(24px,6vw,36px)}
 .egg .art{position:absolute;inset:0}.egg .name{z-index:2}
@@ -121,10 +124,10 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
   .top .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
   .top .ask{grid-column:1}.top .place{justify-self:end;grid-column:2;grid-row:1}
   .top .hello{grid-column:1;grid-row:1 / span 2}.top .seek{grid-column:2}
-  .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .pic{min-height:clamp(230px,calc((100svh - var(--bar-h) - 236px) / 2),420px)}.pic .name{padding:var(--s5) var(--s5) var(--s1)}
+  .wall{--n:3}.pic{min-height:240px}.pic .name{padding:var(--s4) var(--s5) var(--s1)}
+  .top .jump{grid-column:1 / -1}
 }
-@media (min-width:740px) and (orientation:landscape){.pic{flex-direction:row}.pic .name{flex:0 0 42%;box-sizing:border-box}.pic .art{min-height:0}}
+@media (min-width:1100px){.wall{--n:6}.pic{min-height:250px}.pic .name{font-size:21px;padding:var(--s4)}}
 /* On a laptop or a phone on its side, the picture and the words sit side by side. */
 @media (min-width:900px),(min-width:600px) and (orientation:landscape){
   .fix{flex-direction:row;height:calc(100svh - var(--bar-h));min-height:min(330px,calc(100svh - var(--bar-h)))}

@@ -1,6 +1,6 @@
 // Plays one step: a clock, a hand and a screen. frame(t) draws any moment, so the same code gives the film, the pause, the
 // still picture for reduced motion, and a recording.
-import { W, H, screens, phone, shadow, hand, cardFront, cardBack, icon } from './draw.js';
+import { W, H, screens, phone, shadow, hand, cardFront, cardBack, icon, BUTTONS } from './draw.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => 1 - (1 - v) ** 3;
@@ -10,15 +10,25 @@ const mix = (a, b, v) => a + (b - a) * v;
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const blend = (a, b, v) => { const x = rgb(a), y = rgb(b); return `rgb(${x.map((n, i) => Math.round(mix(n, y[i], v))).join(' ')})`; };
 
+// A story's drawings, and where each one is at a moment (stories.js).
+const parts = (list) => list.map(([svg]) => `<g data-part>${svg}</g>`).join('');
+function moment(keys, t) {
+  const n = keys.findIndex((k) => k[0] > t), a = keys[n < 0 ? keys.length - 1 : Math.max(0, n - 1)], b = keys[n < 0 ? keys.length - 1 : n];
+  const v = a === b ? 1 : both(clamp((t - a[0]) / (b[0] - a[0]))), all = (k) => [k[1], k[2], k[3] ?? 1, k[4] ?? 0, k[5] ?? 1];
+  const x = all(a), y = all(b);
+  return x.map((q, i) => mix(q, y[i], v));
+}
+
 // step: from fixes.js. look: the fix (its colours and hand). ctx: { os, rtl, uiRtl, say, sample }.
 export function scene(stage, step, look, ctx) {
   const [name, args] = step.on;
   const s = screens[name](ctx, args);
   const next = step.to && screens[step.to[0]](ctx, step.to[1]);
   const friend = step.then === 'rings' && screens.call(ctx, { friend: true });
-  const flat = step.do === 'flip';
+  const story = step.do === 'story' ? args : null;
+  const flat = step.do === 'flip' || !!story?.flat;
   const inner = `<g data-now>${s.svg}</g>${next ? `<g data-next transform="translate(${W} 0)">${next.svg}</g>` : ''}${friend ? `<g data-friend opacity="0">${friend.svg}</g>` : ''}`;
-  stage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g data-waves></g><g data-body>${flat ? '<g data-card></g>' : `${shadow()}${phone(ctx, inner)}`}</g><g data-coins></g><circle data-ripple r="30" fill="none" stroke="#fff" stroke-width="6" opacity="0"/><g data-trail></g><g data-hand transform="translate(900 900)">${hand(look.hand, { two: step.button === 'both' })}</g><g data-hold></g></svg>`;
+  stage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g data-waves></g><g data-body>${flat ? `${story ? '<circle cx="138" cy="132" r="158" fill="var(--shade)" opacity=".55"/>' : ''}<g data-card>${story?.card ? `<g transform="translate(138 130) rotate(-7)">${cardFront()}</g>` : ''}</g>` : `${shadow()}${phone(ctx, inner)}`}</g>${story ? `<g data-props>${story.under || ''}${parts(story.layers)}</g>` : ''}<g data-coins></g><circle data-ripple r="30" fill="none" stroke="#fff" stroke-width="6" opacity="0"/><g data-trail></g><g data-hand transform="translate(900 900)">${hand(look.hand, { two: step.button === 'both' })}</g><g data-hold></g>${story?.tops ? `<g data-tops>${parts(story.tops)}</g>` : ''}</svg>`;
   const svg = stage.firstElementChild;
   const $ = (q) => svg.querySelector(`[data-${q}]`), set = (q, a, v) => { const e = typeof q === 'string' ? $(q) : q; if (e) e.setAttribute(a, v); };
   const place = (x, y, r = -24, press = 0, flip = 1) => set('hand', 'transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${(flip * (1 - press * 0.05)).toFixed(3)} ${(1 - press * 0.05).toFixed(3)})`);
@@ -59,12 +69,12 @@ export function scene(stage, step, look, ctx) {
     switch: () => { const p = s.at.switch; return { dur: 3300, pose: 1500, y: 190, frame(t) {
       const [x, y] = t < 1900 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 1900, 2700);
       place(x, y, -36, seg(t, 1300, 1450) - seg(t, 1600, 1750)); ripple(p.x, p.y, clamp((t - 1420) / 600));
-      const v = seg(t, 1450, 1750); set('knob', 'cx', mix(p.from, p.to, v)); set('track', 'fill', v > 0.5 ? 'var(--off)' : 'var(--on)');
+      const v = seg(t, 1450, 1750); set('knob', 'cx', mix(p.from, p.to, v)); set('track', 'fill', (v > 0.5) !== p.on ? 'var(--on)' : 'var(--off)');
     } }; },
-    choose: () => { const p = s.at.choice0; return { dur: 3300, pose: 1500, y: 200, frame(t) {
+    choose: () => { const want = step.pick || 0, was = args.parts[0].pick, p = s.at[`choice${want}`]; return { dur: 3300, pose: 1500, y: 200, frame(t) {
       const [x, y] = t < 1900 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 1900, 2700);
       place(x, y, -36, seg(t, 1300, 1450) - seg(t, 1600, 1750)); ripple(p.x, p.y, clamp((t - 1420) / 600));
-      const on = t > 1500; svg.querySelectorAll('[data-pip]').forEach((e, i) => e.setAttribute('opacity', +(on ? i === 0 : i === 1))); svg.querySelectorAll('[data-ring]').forEach((e, i) => e.setAttribute('stroke', (on ? i === 0 : i === 1) ? 'var(--on)' : 'var(--off)'));
+      const on = t > 1500; svg.querySelectorAll('[data-pip]').forEach((e, i) => e.setAttribute('opacity', +(i === (on ? want : was)))); svg.querySelectorAll('[data-ring]').forEach((e, i) => e.setAttribute('stroke', (i === (on ? want : was)) ? 'var(--on)' : 'var(--off)'));
     } }; },
     slide: () => { const k = s.at.slider; return { dur: 6800, pose: 1900, y: 210, frame(t) {
       const [x] = slideTo(t, k, 1450, 2600), [hx, hy] = t < 1300 ? inFrom(t, x, k.y) : t < 2750 ? [x, k.y] : outTo(t, x, k.y, 2750, 3400);
@@ -120,12 +130,35 @@ export function scene(stage, step, look, ctx) {
       $('coins').innerHTML = t > 2900 ? [...Array(9)].map((_, i) => { const p = clamp((t - 2900 - i * 190) / 1500); return p > 0 ? `<g transform="translate(${138 + p * (330 + i * 8)} ${120 + i * 6 - Math.sin(p * Math.PI) * (120 - i * 9) + p * 40}) rotate(${p * 260})"><circle r="24" fill="#e0a526"/><circle r="17" fill="none" stroke="#fff1c2" stroke-width="3"/><path d="M-7 0H7M0-7V7" stroke="#fff1c2" stroke-width="4" stroke-linecap="round"/></g>` : ''; }).join('') : ''; } }),
     voice: () => { const p = s.at.mic; return { dur: 6000, pose: 4300, y: 235, frame(t) { const [x, y] = t < 2600 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 2600, 3300); place(x, y, -24, seg(t, 1300, 1450) - seg(t, 2500, 2600)); const q = Math.max(0, (t - 1450) % 600) / 600; act.y = 340 - 150 * seg(t, 2500, 3200); fit(); set('pulse', 'r', 25 + q * 34); set('pulse', 'opacity', t > 1450 && t < 2600 ? 1 - q : 0); set('q', 'opacity', seg(t, 2300, 2600)); svg.querySelectorAll('[data-line]').forEach((e, i) => e.setAttribute('opacity', seg(t, 3300 + i * 450, 3600 + i * 450))); } }; },
   };
+  // The rest: stories, switching off and on, the torch, and choosing from a list.
+  Object.assign(acts, {
+    story: () => { const groups = [['props', story.layers], ['tops', story.tops || []]].map(([q, list]) => [[...(($(q) && $(q).querySelectorAll(':scope > [data-part]')) || [])], list]); return { dur: story.dur, pose: story.pose, y: story.y, x: 0, low: story.low, frame(t) {
+      for (const [els, list] of groups) list.forEach(([, keys], i) => { const [x, y, sc, r, o] = moment(keys, t); els[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${Math.max(0.001, sc).toFixed(3)})`); els[i].setAttribute('opacity', clamp(o).toFixed(2)); });
+      if (story.hand) { const [x, y] = moment(story.hand, t), at = story.tap; place(x, y, -26, at ? seg(t, at - 150, at) - seg(t, at + 200, at + 350) : 0); if (at) { const [rx, ry] = moment(story.hand, at); ripple(rx, ry, clamp((t - at) / 600)); } }
+      if (story.level) { const v = seg(t, ...story.level), h = 28 + 118 * v; set('level', 'y', 78 - h); set('level', 'height', h); set('level', 'fill', v > 0.35 ? '#1fc77e' : v > 0.12 ? '#ffb81c' : '#e3342f'); }
+      if (story.minute) set('minute', 'transform', `rotate(${180 * seg(t, ...story.minute, (v) => v)})`);
+      if (story.lift) { const v = seg(t, story.lift[0], story.lift[1]) - (story.lift[2] ? seg(t, story.lift[2], story.lift[2] + 300) : 0); set('lid', 'transform', story.lift[2] ? `rotate(${-38 * v} -56 -34)` : `translate(0 ${-52 * v})`); set('buds', 'transform', `translate(0 ${-22 * v})`); }
+      if (story.blink) set('blink', 'opacity', t > story.blink ? +(((t - story.blink) % 500) < 270) : 0);
+      if (story.look) set('iris', 'transform', `translate(${(-34 + 68 * seg(t, 1300, 2700, (v) => v)).toFixed(1)} 6)`);
+      if (story.talk) set('mouth', 'd', `M-9-12Q2 ${(-3 + 9 * Math.abs(Math.sin(t / 130))).toFixed(1)} 13-12`);
+    } }; },
+    row: () => { const p = s.at[step.at]; return { dur: 3300, pose: 1500, y: step.y || 210, frame(t) { const [x, y] = t < 1900 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 1900, 2700); place(x, y, -30, seg(t, 1300, 1450) - seg(t, 1600, 1750)); ripple(p.x, p.y, clamp((t - 1420) / 600)); set('hit', 'opacity', seg(t, 1400, 1500)); set('tile', 'fill', t > 1500 ? '#ffc64a' : 'rgba(255,255,255,.2)');
+      if (step.then === 'beam') { const v = seg(t, 1500, 1900); set('phone', 'data-lit', 1); $('waves').innerHTML = v > 0 ? `<path d="M96 -8L${mix(96, -130, v)} -330H${mix(180, 406, v)}L180 -8z" fill="#fff3c9" opacity="${(0.9 * v).toFixed(2)}"/>` : ''; }
+      if (step.then === 'over') { set('over', 'opacity', seg(t, 1900, 2200)); } } }; },
+    restart: () => { const p = s.at.again; return { dur: 6400, pose: 1500, y: 215, frame(t) { const [x, y] = t < 1900 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 1900, 2700); place(x, y, -30, seg(t, 1300, 1450) - seg(t, 1600, 1750)); ripple(p.x, p.y, clamp((t - 1420) / 600)); if (t > 2200) restart(t, 2500); else { set('off', 'opacity', 0); set('back', 'opacity', 0); } } }; },
+    slideoff: () => { const k = s.at.knob; return { dur: 4400, pose: 1700, y: 190, frame(t) { const v = seg(t, 1450, 2500), x = mix(k.x0, k.x1, v), [hx, hy] = t < 1300 ? inFrom(t, x, k.y) : t < 2650 ? [x, k.y] : outTo(t, x, k.y, 2650, 3350); place(hx + 6, hy + 6, -26, seg(t, 1250, 1400) - seg(t, 2550, 2700)); set('knobs', 'transform', `translate(${(x - k.x0).toFixed(1)} 0)`); set('off', 'opacity', seg(t, 2700, 3300)); } }; },
+    // Two buttons at once, or one: they light up and push in, then the menu comes.
+    squeeze: () => { const names = step.buttons, at = (n) => { const [side, y, h] = BUTTONS[ctx.os].find((b) => b[3] === n); return [side === 'l' ? -14 : W + 14, step.top && n === 'long' ? y + 22 : y + h / 2, side === 'l' ? 1 : -1]; }; return { dur: 4600, pose: 2100, y: 190, x: 0, frame(t) { place(900, 900); const p = seg(t, 900, 1200), beat = p * (6 + 4 * Math.sin(t / 160));
+      names.forEach((n) => { const b = $(`btn="${n}"`); b.setAttribute('fill', '#ffffff'); b.setAttribute('transform', `translate(${at(n)[2] * p * 5} 0)`); });
+      $('hold').innerHTML = names.map((n) => { const [x, y, d] = at(n); return `<g transform="translate(${(x - d * (34 + 60 * (1 - p) - beat)).toFixed(1)} ${y}) scale(${d} 1)"><path d="M-40-13H-8V-32L30 0L-8 32V13H-40z" fill="#fff" stroke="#17162b" stroke-width="6" stroke-linejoin="round"/></g>`; }).join('');
+      if (next) { set('next', 'transform', 'translate(0 0)'); set('next', 'opacity', seg(t, 2700, 3100)); } if (step.then === 'start') { set('off', 'opacity', 1); if (t > 2400) restart(t, 2400); } } }; },
+  });
   const act = acts[step.do]();
 
   function fit() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     const k = Math.min(w / 336, h / 330, 1.45), vw = w / k, vh = h / k;
-    const top = Math.max(-34, act.y - vh / 2), y = vh > H + 40 ? (H - vh) / 2 : Math.min(top, H + 60 - vh);
+    const top = flat ? act.y - vh / 2 : Math.max(-34, act.y - vh / 2), y = vh > H + 40 && !act.low ? (H - vh) / 2 : flat ? top : Math.min(top, H + (act.low || 60) - vh);
     svg.setAttribute('viewBox', `${(138 + (act.x || 0) * (vw < 460 ? 1 : 0.4) - vw / 2).toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
   }
   field(0); fit();

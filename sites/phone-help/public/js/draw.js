@@ -40,9 +40,9 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0 } = {}) => {
   const est = [...s].length * size * 0.56;
   const z = max && est > max ? Math.max(12, (size * max) / est) : size;
-  if (rtl) {
-    const w = max || 220, left = anchor === 'middle' ? x - w / 2 : x - w;
-    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${fill === '#fff' ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : 'right'}">${esc(s)}</div></foreignObject>`;
+  if (rtl || /[\u0600-\u06ff]/.test(s)) {
+    const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
+    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${fill === '#fff' ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
   }
   return `<text x="${x}" y="${y}" font-size="${z.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 };
@@ -71,9 +71,9 @@ export const screens = {
   home(ctx, { mark = 'settings' } = {}) {
     const id = `w${++uid}`, cell = (i) => [mx(ctx, 26 + (i % 3) * 82, 60), 92 + Math.floor(i / 3) * 104];
     const apps = [['phone', '#1fa463'], ['chat', '#2b7de9'], ['photo', '#c2418f'], ['clock', '#1d1b3a'], ['settings', '#6d7480'], ['sun', '#e88a1a']];
-    const [gx, gy] = cell(4);
+    const [gx, gy] = cell(Math.max(0, apps.findIndex(([n]) => n === mark)));
     return { svg: wallpaper(id) + status(ctx, true) + apps.map(([n, c], i) => { const [x, y] = cell(i); return `<g>${tile(ctx, n, x, y, 60, c)}${n === mark ? '' : `<rect x="${x + 12}" y="${y + 69}" width="36" height="7" rx="3.5" fill="#fff" opacity=".6"/>`}</g>`; }).join('')
-      + (mark ? text(ctx.say('Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92 }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38 } } };
+      + (mark ? text(ctx.say({ phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92 }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38 }, app: { x: gx + 46, y: gy + 38 } } };
   },
   // rows: ['Label', icon, colour] or null for a row that doesn't matter here (drawn as a quiet bar).
   list(ctx, { title, rows }) {
@@ -82,10 +82,27 @@ export const screens = {
       const y = 104 + i * 64;
       if (!r) return `<rect x="${mx(ctx, 20, 36)}" y="${y}" width="36" height="36" rx="${TILE[ctx.os]}" fill="var(--si)" opacity=".13"/>${bar(ctx, 70, y + 13, 86 + ((i * 47) % 60), 10)}`;
       at.row = { x: ctx.rtl ? 60 : 236, y: y + 24 };
-      return `<rect data-hit x="8" y="${y - 12}" width="${W - 16}" height="60" rx="14" fill="var(--hit)" opacity="0"/>${r[1] ? tile(ctx, r[1], mx(ctx, 20, 36), y, 36, r[2]) : ''}${label(ctx, ctx.say(r[0]), r[1] ? 70 : 24, y + 25, 19, { max: r[1] ? 180 : 226 })}`;
+      return `<rect data-hit x="8" y="${y - 12}" width="${W - 16}" height="60" rx="14" fill="var(--hit)" opacity="0"/>${r[1] ? tile(ctx, r[1], mx(ctx, 20, 36), y, 36, r[2]) : ''}${r[0] === ' ' ? bar(ctx, 70, y + 11, 118, 14, 0.5) : label(ctx, ctx.say(r[0]), r[1] ? 70 : 24, y + 25, 19, { max: r[1] ? 180 : 226 })}`;
     }).join('');
-    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 236 }) + body), at };
+    return { svg: page(status(ctx) + (title === ' ' ? bar(ctx, 20, 60, 120, 18, 0.5) : label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 })) + body), at };
   },
+  // Calls that came in. The marked one is from a number nobody knows.
+  calls(ctx, { title = 'Recents', stage = 0 }) {
+    const y = 104, at = { row: { x: ctx.rtl ? 60 : 226, y: y + 88 }, block: { x: 200, y: 462 } };
+    const list = [0, 1, 2, 3, 4].map((i) => { const yy = y + i * 72, odd = i === 1; return `${odd ? `<rect data-hit x="8" y="${yy - 10}" width="${W - 16}" height="66" rx="16" fill="var(--hit)" opacity="0"/>` : ''}<circle cx="${mx(ctx, 42)}" cy="${yy + 22}" r="22" fill="${odd ? '#e3342f' : 'var(--si)'}" opacity="${odd ? 1 : 0.16}"/>${odd ? icon('person', mx(ctx, 28, 28), yy + 8, 28, '#fff') + `<g fill="var(--si)">${[...Array(9)].map((_, n) => `<rect x="${mx(ctx, 78 + n * 15, 10)}" y="${yy + 14}" width="10" height="15" rx="3"/>`).join('')}</g>` : bar(ctx, 78, yy + 10, 90 + ((i * 37) % 50), 10) + bar(ctx, 78, yy + 28, 56, 8, 0.1)}`; }).join('');
+    const one = `<circle cx="138" cy="150" r="46" fill="#e3342f"/>${icon('person', 108, 120, 60, '#fff')}<g fill="var(--si)">${[...Array(9)].map((_, n) => `<rect x="${61 + n * 17.5}" y="218" width="13" height="19" rx="3.500"/>`).join('')}</g>${bar(ctx, 24, 280, 160)}${bar(ctx, 24, 316, 200)}${bar(ctx, 24, 352, 130)}<rect data-hit x="14" y="428" width="248" height="62" rx="16" fill="var(--hit)" opacity="0"/>${icon('stop', mx(ctx, 26, 30), 444, 30, '#c4231c')}${label(ctx, ctx.say(title), 66, 466, 19, { max: 186, fill: 'var(--no)' })}`;
+    return { svg: page(status(ctx) + (stage ? one : label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 }) + list)), at };
+  },
+  // The menu for switching off and on again: a slider on iPhone, round buttons elsewhere.
+  powermenu(ctx) {
+    const slide = ctx.os === 'iphone', x = 138, y = 236;
+    return { svg: `${screens.home(ctx, { mark: '' }).svg}<rect width="${W}" height="${H}" fill="#0c0a22" opacity=".82"/>` + (slide
+      ? `<rect x="24" y="96" width="228" height="68" rx="34" fill="#fff" opacity=".24"/><g fill="#fff" opacity=".6"><path d="M116 118l12 12-12 12M146 118l12 12-12 12M176 118l12 12-12 12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g data-knobs><circle cx="58" cy="130" r="29" fill="#fff"/>${icon('power', 41, 113, 34, '#e3342f')}</g>`
+      : `<circle cx="138" cy="120" r="38" fill="#fff" opacity=".25"/>${icon('power', 118, 100, 40, '#fff')}<circle data-again cx="${x}" cy="${y}" r="42" fill="#1fa463"/>${icon('again', x - 22, y - 22, 44, '#fff')}${text(ctx.say('Restart'), x, y + 70, 20, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl })}`)
+      + `<g data-off opacity="0"><rect width="${W}" height="${H}" fill="#05050a"/><g data-logo opacity="0" fill="none" stroke="#fff" stroke-linecap="round"><circle cx="138" cy="200" r="34" stroke-width="7"/><circle cx="138" cy="200" r="9" fill="#fff" stroke="none"/><path d="M98 290h80" stroke-width="6" opacity=".3"/><path data-load d="M98 290h1" stroke-width="6"/></g></g><g data-back opacity="0">${screens.home(ctx, { mark: '' }).svg}</g>`,
+    at: { again: { x: x + 6, y: y + 6 }, knob: { x0: 58, x1: 218, y: 130 } } };
+  },
+  story(ctx, { inner }) { return { svg: inner ? inner(ctx) : '', at: {} }; },
   // A page of switches and sliders. parts: { switch: 'Label', on }, { slider: 'Label', v, icon }, { choice: [...], pick }, null
   controls(ctx, { title, parts }) {
     const at = {}; let y = 108, svg = '';
@@ -93,8 +110,8 @@ export const screens = {
       if (!p) { svg += bar(ctx, 20, y + 6, 150, 10) + bar(ctx, 20, y + 26, 96, 8, 0.1); y += 62; continue; }
       if (p.switch) {
         const x = mx(ctx, 204, 54);
-        svg += `<g>${p.icon ? icon(p.icon, mx(ctx, 20, 26), y + 4, 26, 'var(--si)') : ''}${label(ctx, ctx.say(p.switch), p.icon ? 56 : 20, y + 25, 19, { max: 142 })}<rect data-track x="${x}" y="${y + 1}" width="54" height="32" rx="16" fill="${p.on ? 'var(--on)' : 'var(--off)'}"/><circle data-knob cx="${x + (p.on !== ctx.rtl ? 38 : 16)}" cy="${y + 17}" r="13" fill="#fff"/></g>`;
-        at.switch = { x: x + 27, y: y + 20, from: x + (p.on !== ctx.rtl ? 38 : 16), to: x + (p.on !== ctx.rtl ? 16 : 38) }; y += 76;
+        svg += `<g>${p.icon ? icon(p.icon, mx(ctx, 20, 26), y + 4, 26, 'var(--si)') : ''}${label(ctx, ctx.say(p.switch), p.icon ? 56 : 20, y + 25, 19, { max: 130 })}<rect data-track x="${x}" y="${y + 1}" width="54" height="32" rx="16" fill="${p.on ? 'var(--on)' : 'var(--off)'}"/><circle data-knob cx="${x + (p.on !== ctx.rtl ? 38 : 16)}" cy="${y + 17}" r="13" fill="#fff"/></g>`;
+        at.switch = { on: !!p.on, x: x + 27, y: y + 20, from: x + (p.on !== ctx.rtl ? 38 : 16), to: x + (p.on !== ctx.rtl ? 16 : 38) }; y += 76;
       }
       if (p.slider) {
         const x0 = ctx.rtl ? W - 56 : 56, x1 = ctx.rtl ? 40 : W - 40, kx = x0 + (x1 - x0) * p.v;
@@ -110,25 +127,25 @@ export const screens = {
         y += p.choice.length * 60 + 16;
       }
     }
-    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 236 }) + svg), at };
+    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 }) + svg), at };
   },
   // The letter-size slider under words that grow with it.
   letters(ctx, { title, v = 0.08 }) {
     const x0 = ctx.rtl ? W - 44 : 44, x1 = ctx.rtl ? 44 : W - 44, y = 330;
-    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 236 }) + `<foreignObject x="18" y="100" width="${W - 36}" height="190"><div xmlns="http://www.w3.org/1999/xhtml" data-sample style="font-size:11px;line-height:1.3;font-weight:600;color:var(--si);overflow-wrap:break-word" dir="${ctx.uiRtl ? 'rtl' : 'ltr'}">${esc(ctx.sample)}</div></foreignObject>
+    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 }) + `<foreignObject x="18" y="100" width="${W - 36}" height="190"><div xmlns="http://www.w3.org/1999/xhtml" data-sample style="font-size:11px;line-height:1.3;font-weight:600;color:var(--si);overflow-wrap:break-word" dir="${ctx.uiRtl ? 'rtl' : 'ltr'}">${esc(ctx.sample)}</div></foreignObject>
       <path d="M${x0} ${y}H${x1}" stroke="var(--off)" stroke-width="9" stroke-linecap="round"/><path data-fill d="M${x0} ${y}H${x0 + (x1 - x0) * v}" stroke="var(--on)" stroke-width="9" stroke-linecap="round"/><circle data-dot cx="${x0 + (x1 - x0) * v}" cy="${y}" r="15" fill="#fff" stroke="var(--on)" stroke-width="3"/>${text('A', x0, y + 46, 15, { anchor: 'middle' })}${text('A', x1, y + 50, 30, { anchor: 'middle' })}`), at: { slider: { x0, x1, y, v } } };
   },
   // The panel that comes down from the top, over a screen that is too dark.
-  panel(ctx, { open = 1, twice = false } = {}) {
+  panel(ctx, { open = 1, twice = false, tile: want = '', veil = !want } = {}) {
     const id = `p${++uid}`, tall = ctx.os === 'iphone';
     const bx = mx(ctx, 172, 70), y0 = 292, y1 = 118;
     const quick = tall
-      ? `<rect x="${mx(ctx, 24, 132)}" y="98" width="132" height="132" rx="30" fill="#fff" opacity=".2"/>${[['wifi', 0], ['phone', 1], ['moon', 2], ['battery', 3]].map(([n, i]) => { const x = mx(ctx, 24, 132) + 14 + (i % 2) * 56, y = 112 + Math.floor(i / 2) * 56; return `<circle cx="${x + 24}" cy="${y + 24}" r="23" fill="${i === 0 ? '#2b7de9' : 'rgba(255,255,255,.22)'}"/>${icon(n, x + 11, y + 11, 26, '#fff')}`; }).join('')}<rect x="${mx(ctx, 24, 132)}" y="246" width="132" height="62" rx="26" fill="#fff" opacity=".2"/>
+      ? `<rect x="${mx(ctx, 24, 132)}" y="98" width="132" height="132" rx="30" fill="#fff" opacity=".2"/>${[['wifi', 0], ['phone', 1], ['moon', 2], [want || 'battery', 3]].map(([n, i]) => { const x = mx(ctx, 24, 132) + 14 + (i % 2) * 56, y = 112 + Math.floor(i / 2) * 56; return `<circle cx="${x + 24}" cy="${y + 24}" r="23" ${want && i === 3 ? 'data-tile ' : ''}fill="${i === 0 ? '#2b7de9' : 'rgba(255,255,255,.22)'}"/>${icon(n, x + 11, y + 11, 26, '#fff')}`; }).join('')}<rect x="${mx(ctx, 24, 132)}" y="246" width="132" height="62" rx="26" fill="#fff" opacity=".2"/>
          <g><rect x="${bx}" y="98" width="70" height="210" rx="26" fill="#fff" opacity=".24"/><clipPath id="${id}c"><rect x="${bx}" y="98" width="70" height="210" rx="26"/></clipPath><rect data-tall clip-path="url(#${id}c)" x="${bx}" y="268" width="70" height="60" fill="#fff"/>${icon('sun', bx + 19, 262, 32, '#ef8f00')}</g>`
-      : `${[0, 1, 2, 3].map((i) => `<rect x="${20 + (i % 2) * 122}" y="${190 + Math.floor(i / 2) * 74}" width="114" height="62" rx="${ctx.os === 'samsung' ? 24 : 31}" fill="${i ? 'rgba(255,255,255,.2)' : '#2b7de9'}"/>${icon(['wifi', 'moon', 'bell', 'battery'][i], 32 + (i % 2) * 122, 206 + Math.floor(i / 2) * 74, 30, '#fff')}<rect x="${70 + (i % 2) * 122}" y="${217 + Math.floor(i / 2) * 74}" width="44" height="8" rx="4" fill="#fff" opacity=".5"/>`).join('')}
+      : `${[0, 1, 2, 3].map((i) => `<rect x="${20 + (i % 2) * 122}" y="${190 + Math.floor(i / 2) * 74}" width="114" height="62" rx="${ctx.os === 'samsung' ? 24 : 31}" ${want && i === 1 ? 'data-tile ' : ''}fill="${i ? 'rgba(255,255,255,.2)' : '#2b7de9'}"/>${icon(['wifi', want || 'moon', 'bell', 'battery'][i], 32 + (i % 2) * 122, 206 + Math.floor(i / 2) * 74, 30, '#fff')}<rect x="${70 + (i % 2) * 122}" y="${217 + Math.floor(i / 2) * 74}" width="44" height="8" rx="4" fill="#fff" opacity=".5"/>`).join('')}
          <g><rect x="20" y="112" width="236" height="52" rx="26" fill="#fff" opacity=".24"/><clipPath id="${id}c"><rect x="20" y="112" width="236" height="52" rx="26"/></clipPath><rect data-wide clip-path="url(#${id}c)" x="${ctx.rtl ? 256 - 56 : 20}" y="112" width="56" height="52" fill="#fff"/>${icon('sun', mx(ctx, 32, 32), 122, 32, '#ef8f00')}</g>`;
-    return { svg: `${screens.home(ctx, { mark: '' }).svg}<g data-panel transform="translate(0 ${open ? 0 : -H})"><rect width="${W}" height="${H}" fill="#171532" opacity=".82"/>${status(ctx, true)}${quick}</g><rect data-shade width="${W}" height="${H}" fill="#04030d" opacity=".74" style="pointer-events:none"/>`,
-      at: { corner: { x: mx(ctx, 232), y: 14 }, top: { x: 150, y: 14 }, tall: { x: bx + 40, y0, y1 }, wide: { x0: ctx.rtl ? 256 - 40 : 60, x1: ctx.rtl ? 40 : 238, y: 144 } }, twice };
+    return { svg: `${screens.home(ctx, { mark: '' }).svg}<g data-panel transform="translate(0 ${open ? 0 : -H})"><rect width="${W}" height="${H}" fill="#171532" opacity=".82"/>${status(ctx, true)}${quick}</g><rect data-shade width="${W}" height="${H}" fill="#04030d" opacity="${veil ? 0.74 : 0}" style="pointer-events:none"/>`,
+      at: { tile: tall ? { x: mx(ctx, 24, 132) + 100, y: 198 } : { x: 210, y: 224 }, corner: { x: mx(ctx, 232), y: 14 }, top: { x: 150, y: 14 }, tall: { x: bx + 40, y0, y1 }, wide: { x0: ctx.rtl ? 256 - 40 : 60, x1: ctx.rtl ? 40 : 238, y: 144 } }, twice };
   },
   // Android's sound bar, which comes in at the side when a volume button is pressed.
   volume(ctx, { stage }) {
