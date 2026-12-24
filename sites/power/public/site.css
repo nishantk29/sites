@@ -522,3 +522,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 @media (min-width:760px){.plate__box.is-laid{aspect-ratio:12.8/4.9}}
 @media (prefers-reduced-motion:reduce){.is-laid .plate__names a{transition:none}}
 .bal input:focus-visible{outline-color:var(--on-brand)}
+/* Narrow links keep a full tap width. */
+.pw-sections a,.pw-steps a,.part__pages a,.plate__names a{min-width:var(--tap)}
+/* On a phone the front picture is the way in, so the section tabs step aside and it starts on the first screen. */
+@media (max-width:759px){.dash.start>.pw-sections{display:none}}
