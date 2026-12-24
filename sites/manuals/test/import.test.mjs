@@ -102,3 +102,19 @@ test('toSql shares a day between brands and skips rows already there', async () 
   const have = new Set(['a1|Manual|internet-archive']);
   assert.equal(toSql(products, have, { perRun: 10 }).length, 4);
 });
+
+test('a brand with more than 10,000 items is read in date windows that together cover every item', async () => {
+  const { allItems } = await import('../import/adapters/internet-archive.mjs');
+  // 20,000 fake items, one per half day from 2010-01-01; the fake archive answers counts and pages for any window.
+  const start = Date.parse('2010-01-01'); const all = Array.from({ length: 20_000 }, (_, i) => ({ identifier: `i${i}`, title: `Sony M${i}`, t: start + i * 43_200_000 }));
+  const fetchFn = async (url) => {
+    const q = new URL(url).searchParams;
+    const m = /publicdate:\[(\S+) TO (\S+)\]/.exec(q.get('q'));
+    const inside = m ? all.filter((d) => d.t >= Date.parse(m[1]) && d.t <= Date.parse(m[2])) : all;
+    const rows = Number(q.get('rows')); const page = Number(q.get('page') || 1);
+    return { ok: true, json: async () => ({ response: { numFound: inside.length, docs: inside.slice((page - 1) * rows, page * rows).slice(0, rows) } }) };
+  };
+  const seen = new Set();
+  for await (const it of allItems({ name: 'Sony', also: [] }, { fetchFn, from: '2010-01-01', to: '2040-01-01' })) seen.add(it.url);
+  assert.equal(seen.size, 20_000);
+});

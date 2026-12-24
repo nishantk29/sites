@@ -1533,6 +1533,15 @@
     },
     {
       "id": "R-172",
+      "rule": "In play, the shared table look tints secondary buttons but never a chosen option (pressed, checked or selected), so a game's own chosen style stays readable in light and dark.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-173",
       "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
       "source": "owner ask 2026-12-24",
       "scope": "all",

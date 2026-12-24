@@ -193,3 +193,4 @@ body{--page-bottom:0px}
 
 /* a link inside a sentence is underlined: colour alone does not set it apart in dark mode */
 main p a{text-decoration-line:underline}
+.links--cols{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:var(--s4)}
