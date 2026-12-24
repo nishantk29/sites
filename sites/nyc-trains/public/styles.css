@@ -321,6 +321,8 @@ main { flex: 1; width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin:
 /* The heading takes focus when the map opens, for screen readers; it is not a control, so it gets no ring. */
 .mapv .title:focus, .mapv .title:focus-visible { outline: none; }
 .mapdetail { min-width: 0; }
+.detail-link { margin: 0; }
+.detail-link a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; }
 .detail-empty { margin: 0; padding: var(--s4); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); background: var(--surface); color: var(--ink-2); }
 .detail-foot { display: grid; gap: var(--s2); margin-top: var(--s4); }
 .detail-foot .note { margin: 0; }

@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import { pages, STATIONS } from '../../scripts/build-learn.mjs';
 import { GROUPS, SOURCES } from '../../content/trains.mjs';
 import { CHAPTERS, SOURCES as CHAPTER_SOURCES } from '../../content/chapters.mjs';
+import { MODELS } from '../../public/cars.js';
+import { decodeFeed } from '../../src/lib/decode.js';
+import { arrivalsFor } from '../../src/lib/arrivals.js';
 import { lirrModel } from '../../public/learn/which-train.js';
 
 const root = new URL('../../', import.meta.url);
@@ -30,6 +33,33 @@ describe('learn pages', () => {
   it('use station ids the live site knows', () => {
     const ids = new Set(JSON.parse(fs.readFileSync(new URL('public/data/stations.json', root), 'utf8')).stations.map((s) => s.id));
     for (const s of STATIONS) expect(ids.has(s.id), s.slug).toBe(true);
+  });
+});
+
+describe('links from the live pages', () => {
+  it('have a learn entry for every car the map can name', () => {
+    const ids = new Set(GROUPS.flatMap((g) => g.trains.map((t) => t.id)));
+    for (const m of Object.keys(MODELS)) expect(ids.has(m.toLowerCase().replace(/a$/, '')), m).toBe(true);
+  });
+  it('list the same station stories as content/', () => {
+    const app = fs.readFileSync(new URL('public/app.js', root), 'utf8');
+    const list = app.match(/const STORIES = \{(.*)\};/)[1];
+    for (const s of STATIONS) expect(list).toContain(`'${s.id}': '${s.slug}'`);
+    expect(list.split(':').length - 1).toBe(STATIONS.length * 2);
+  });
+});
+
+describe('LIRR car numbers', () => {
+  const feed = decodeFeed(fs.readFileSync(new URL('test/fixtures/lirr.pbf', root)));
+  const rows = Object.values(feed.arrivals).flat();
+  it('come through from the recorded feed', () => {
+    expect(rows.some((r) => lirrModel(r[3])?.model === 'M7')).toBe(true);
+  });
+  it('are the soonest train\'s, never a later one\'s', () => {
+    const station = { sys: 'lirr', stopIds: ['1'] };
+    const at = (list) => arrivalsFor([{ ts: 0, arrivals: { 1: list } }], station, 1000, () => 'X')[0].car;
+    expect(at([['6', 1600, '9', '7001'], ['6', 1200, '9', '9001']])).toBe('9001');
+    expect(at([['6', 1600, '9', '7001'], ['6', 1200, '9']])).toBeUndefined();
   });
 });
 
