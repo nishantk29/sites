@@ -1,0 +1,230 @@
+import { FIXES, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS } from './fixes.js';
+import { play, scene } from './player.js';
+import { icon, ICONS } from './draw.js';
+import { buildIndex, decide, setConcepts, clean, normalise, SHOWN } from './search.js';
+
+const main = document.getElementById('main'), root = document.documentElement;
+const base = new URL('..', import.meta.url);
+const json = (p) => fetch(new URL(p, base)).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const line = (d, cls = '', s = 28) => `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const NEXT = line('<path d="M4 12h15M13 5.500l6.5 6.5-6.5 6.5"/>', 'arrow'), PREV = line('<path d="M20 12H5M11 5.500L4.5 12l6.5 6.5"/>', 'arrow');
+const AGAIN = line('<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.500M19.5 3v5h-5"/>'), PAUSE = line('<path d="M8.5 6v12M15.5 6v12"/>'), CROSS = line('<path d="M6 6l12 12M18 6L6 18"/>', '', 24);
+const GLOBE = line('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>', '', 24).replace('stroke-width="3"', 'stroke-width="2.2"');
+const YES = line('<path d="M4.5 12.500l5 5L19.5 7"/>');
+
+let langs = [], words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null;
+const L = () => langs.find((l) => l.code === lang);
+const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+// --- The phone in the picture ---------------------------------------------------------------------------------------------
+// It speaks the visitor's language only when the maker's own pages gave us every word on its screens; else English.
+const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...t(s.say).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
+function glass(fix) {
+  const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (ok && own[w]) || w, sample: t('end.good'), big: ['ml'].includes(lang) ? 26 : 32 };
+}
+// [[Word]] becomes the word as printed on that phone, with its small picture.
+const rich = (s, g) => esc(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
+const spoken = (s, g) => s.replace(/\[\[(.+?)\]\]/g, (_, w) => g.say(w));
+
+// --- Reading aloud ------------------------------------------------------------------------------------------------------------
+const synth = window.speechSynthesis;
+function voiceFor() { const list = synth?.getVoices() || [], want = L().voice.toLowerCase(), short = want.split('-')[0], alt = short === 'fil' ? 'tl' : short; return list.find((v) => v.lang.toLowerCase().replace('_', '-') === want) || list.find((v) => [short, alt].includes(v.lang.toLowerCase().split(/[-_]/)[0])) || (list.length ? null : undefined); }
+function hear(btn, text) {
+  if (!synth) return say(btn, t('step.novoice'));
+  if (synth.speaking) { synth.cancel(); btn.classList.remove('on'); return; }
+  const v = voiceFor(); if (v === null) return say(btn, t('step.novoice'));
+  const u = new SpeechSynthesisUtterance(text); u.lang = L().voice; if (v) u.voice = v; u.rate = 0.88;
+  u.onend = u.onerror = () => btn.classList.remove('on'); btn.classList.add('on'); synth.speak(u);
+}
+function say(near, text) { let p = main.querySelector('.told'); if (!p) { p = document.createElement('p'); p.className = 'told quiet'; p.setAttribute('role', 'status'); near.closest('.line,.group,.seek').after(p); } p.textContent = text; }
+
+// --- Pictures on the front page ---------------------------------------------------------------------------------------------
+const LOOK = { ...FIXES, ask: ASK };
+const GLASSES = '<g data-extra><circle cx="96" cy="146" r="74" fill="#fff" opacity=".001"/><path d="M150 206l62 74" stroke="#2a0a00" stroke-width="26" stroke-linecap="round"/><circle cx="100" cy="150" r="72" fill="#fff" stroke="#2a0a00" stroke-width="14"/><path d="M66 184l34-78 34 78M78 160h44" fill="none" stroke="#2a0a00" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>';
+const BELL = `<g data-extra transform="translate(20 210)">${icon('belloff', 0, 0, 236, '#231200')}</g>`;
+const ART = {
+  ring: { step: { on: ['call', { friend: true }], do: 'calling' }, at: 0, extra: BELL },
+  text: { step: { on: ['letters', { title: 'Text Size' }], do: 'grow' }, at: 0, extra: GLASSES },
+  dark: { step: { on: ['panel', { open: 0 }], do: 'pull', from: 'corner' }, at: 0 },
+  frozen: { step: { on: ['stuck', {}], do: 'calling' }, at: 0, hand: [168, 232] },
+  scam: { step: { on: ['call', { asks: true }], do: 'calling' }, at: 0 },
+  ask: { step: { on: ['chat', {}], do: 'voice' }, at: 5000 },
+};
+function frameArt(box, svg, top) {
+  const w = box.clientWidth, h = box.clientHeight, k = Math.min(w / 372, Math.max(h / 440, w / 560)), vw = w / k, vh = h / k;
+  svg.setAttribute('viewBox', `${138 - vw / 2} ${top} ${vw} ${vh}`); box.style.backgroundColor = 'transparent';
+}
+function drawArt(box) {
+  const id = box.dataset.art, a = ART[id], g = { ...glass(id), rtl: false, say: () => ' ', sample: ' ' };
+  const s = scene(box, a.step, LOOK[id], g); s.frame(a.at);
+  const svg = box.firstElementChild;
+  svg.querySelector('[data-body]').setAttribute('transform', 'rotate(-7 138 250)');
+  if (a.extra) svg.querySelector('[data-body]').insertAdjacentHTML('afterend', a.extra);
+  if (a.hand) svg.querySelector('[data-hand]').setAttribute('transform', `translate(${a.hand}) rotate(-26)`);
+  svg.style.setProperty('--cut', '#ffb81c');
+  frameArt(box, svg, -26);
+}
+const pic = (id) => `<a class="pic" href="#${id}" style="--c:${LOOK[id].color};--k:${LOOK[id].ink};--s:${LOOK[id].shade}"><span class="name">${esc(t(`${id}.name`))}</span><span class="art" data-art="${id}"></span></a>`;
+const wall = (ids, few) => `<div class="wall${few ? ' few' : ''}">${ids.map(pic).join('')}</div>`;
+const paint = (el = main) => el.querySelectorAll('[data-art]').forEach(drawArt);
+
+// --- Pages -----------------------------------------------------------------------------------------------------------------------
+const placeName = () => `${L().name}${country ? ` · ${t(`place.${country}`)}` : ''}`;
+function home() {
+  const can = window.SpeechRecognition || window.webkitSpeechRecognition;
+  main.innerHTML = `<div class="top"><div class="wrap"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button>
+    <div class="hello"><h1>${esc(t('home.ask'))}</h1></div>
+    <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
+      <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
+      <p class="quiet">${esc(t('search.private'))}</p></div></div></div><div id="found" aria-live="polite">${wall([...SHOWN, 'ask'])}</div>`;
+  paint();
+  const form = main.querySelector('form'), q = form.querySelector('#q'), clear = form.querySelector('.clear'), go = form.querySelector('.go'), mic = form.querySelector('.mic');
+  let timer; const shape = () => { clear.hidden = !q.value; go.hidden = !q.value; mic.hidden = !!q.value; };
+  mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; }; vis();
+  q.addEventListener('input', () => { vis(); clearTimeout(timer); timer = setTimeout(() => answer(q.value, false), 350); });
+  clear.addEventListener('click', () => { q.value = ''; vis(); answer('', false); q.focus(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); q.blur(); answer(q.value, true); });
+  mic.addEventListener('click', () => {
+    if (!can) { say(mic, t('search.novoice')); q.focus(); return; }
+    const r = new can(); r.lang = L().voice; r.interimResults = true; mic.classList.add('on'); say(mic, t('search.listening'));
+    r.onresult = (e) => { q.value = [...e.results].map((x) => x[0].transcript).join(' '); if (e.results[e.results.length - 1].isFinal) { vis(); main.querySelector('.told')?.remove(); answer(q.value, true); } };
+    r.onerror = () => { say(mic, t('search.novoice')); }; r.onend = () => mic.classList.remove('on');
+    try { r.start(); } catch { mic.classList.remove('on'); }
+  });
+  loadSearch();
+}
+let loading; const loadSearch = () => (loading ||= Promise.all([json('data/phrases.json'), json('data/concepts.json')]).then(([p, c]) => { setConcepts(c); index = buildIndex(p); }));
+const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
+async function answer(text, final) {
+  const box = document.getElementById('found'); if (!box) return;
+  if (normalise(text).length < 3) { box.innerHTML = wall([...SHOWN, 'ask']); paint(); return; }
+  if (COYG.test(normalise(text))) { egg(box); return; }
+  await loadSearch();
+  const r = decide(index, text), c = clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
+  if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
+  if (r.kind === 'none') { if (final) location.hash = 'ask'; else { box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`; paint(); } return; }
+  const ids = r.kind === 'one' ? [r.intent] : r.intents;
+  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask">${esc(t('search.none'))}</a></p>`;
+  paint();
+  if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+}
+// Someone typed the name of a football club. A red phone with white sides, and nothing else changes.
+function egg(box) {
+  box.innerHTML = `<div class="wall few"><div class="pic egg" style="--c:#db0007;--k:#fff;--s:#9c0005"><span class="name">${esc(t('egg.title'))}<br><span style="font-weight:600;font-size:.72em">${esc(t('egg.line'))}</span></span><span class="art"></span></div></div>`;
+  const art = box.querySelector('.art');
+  const p = play(art, { on: ['call', { friend: true }], do: 'calling' }, { color: '#db0007', ink: '#fff', hand: 0 }, { ...glass('ring'), say: () => ' ' }, { still: still.matches });
+  art.querySelectorAll('[data-phone] > rect[fill^="url"]').forEach((e) => { e.setAttribute('fill', '#fff'); });
+  art.querySelector('[data-face]').innerHTML = '<circle cx="138" cy="122" r="50" fill="#db0007"/><text x="138" y="140" font-size="50" font-weight="800" fill="#fff" text-anchor="middle">49</text>'; frameArt(art, art.firstElementChild, innerWidth < 740 ? -130 : -26); film = p;
+}
+
+const stepsOf = (id) => { const f = FIXES[id]; if (!f.lesson) return f[kind]; return f.all.filter((s) => typeof s.say === 'string' || country).map((s) => (typeof s.say === 'string' ? s : { ...s, say: s.say[country] })); };
+const kinds = () => `<div class="kinds" role="group" aria-label="${esc(t('phone.which'))}">${[['google', t('phone.other')], ['samsung', 'Samsung'], ['iphone', 'iPhone']].sort((a) => (a[0] === 'google' ? 1 : -1)).map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${esc(n)}</button>`).join('')}</div>`;
+function fix(id, n) {
+  const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
+  const say1 = end ? t(f.lesson ? 'scam.told' : 'end.ask') : t(step.say), note = !end && step.note ? t(step.note) : '';
+  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade}"></div><div class="side">
+    ${f.lesson || end ? '' : kinds()}
+    ${end ? '' : `<p class="count" aria-label="${esc(t('step.of', { n, total: all.length }))}">${all.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('')}</p>`}
+    <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
+    ${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}
+    <div class="moves">${end ? `<button class="big plain" type="button" data-go="${f.lesson ? 'told' : 'ask'}" data-tried="${id}">${esc(t(f.lesson ? 'end.yes' : 'end.no'))}</button><button class="big" type="button" data-go="${f.lesson ? '' : 'good'}">${f.lesson ? '' : YES}${esc(t(f.lesson ? 'end.no' : 'end.yes'))}</button>`
+    : `<button class="big plain small" type="button" data-go="${n > 1 ? `${id}-${n - 1}` : ''}" aria-label="${esc(t('step.back'))}">${PREV}</button><button class="big" type="button" data-go="${id}-${n + 1}">${esc(t(n === all.length && !f.lesson ? 'step.done' : 'step.next'))}${NEXT}</button>`}</div></div></div>`;
+  const stage = main.querySelector('.stage');
+  roll(stage, step, f, g, end);
+  main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [spoken(say1, g), spoken(note, g)].filter(Boolean).join(' ')));
+  main.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; store.set('phone', kind); location.hash === `#${id}` ? show() : location.replace(`#${id}`); }));
+}
+function roll(stage, step, look, g, end = false) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
+  film = play(stage, step, look, g, { still: still.matches || end, onstate: face });
+  if (end) { film.seek(film.dur); return; }
+  b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest');
+}
+const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${n}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
+const here = () => (country ? [country] : Object.keys(COUNTRIES));
+function told() {
+  main.innerHTML = `<div class="page"><div class="stage" style="background:${FIXES.scam.color};--s:${FIXES.scam.shade}"></div><div class="read"><h1>${esc(t('scam.told.bank'))}</h1>
+    ${here().map((c) => `<div class="group"><p class="steps">${esc(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(t(`place.${c}`))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('')}
+    <p class="steps">${esc(t('scam.told.trust'))}</p><a class="link" href="#">${esc(t('end.more'))}</a></div></div>`;
+  roll(main.querySelector('.stage'), FIXES.scam.all[3], FIXES.scam, glass('scam'));
+}
+const alarm = () => `<h1>${esc(t('danger.title'))}</h1><div class="group">${here().map((c) => `${callBtn(COUNTRIES[c].emergency)}${country ? '' : `<p>${esc(t(`place.${c}`))}</p>`}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
+function danger() { main.innerHTML = `<div class="read alarm" style="min-height:calc(100svh - var(--bar-h));align-content:center;padding-inline:max(var(--margin),12vw)">${alarm()}</div>`; }
+function good() {
+  main.innerHTML = `<div class="fix"><div class="stage" style="background:#ffb81c;--s:#d99200"></div><div class="side"><div class="line"><h1 class="say">${esc(t('end.good'))}</h1></div><div class="moves"><a class="big" href="#">${esc(t('end.more'))}${NEXT}</a></div></div></div>`;
+  const g = glass('ring'); film = play(main.querySelector('.stage'), { on: ['stuck', {}], do: 'release', button: 'power', then: 'restart' }, FIXES.ring, g, { still: true }); film.seek(film.dur);
+}
+function ask() {
+  const phone = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android' }[kind];
+  const first = tried ? t(`ask.q.${tried}`) : asked?.text ? (/[.?!।؟]$/.test(asked.text) ? asked.text : `${asked.text}.`) : t('ask.q.blank');
+  const q = [first, t('ask.q.phone', { phone }), tried ? t('ask.q.tried') : '', t('ask.q.how')].filter(Boolean).join(' ');
+  const shop = kind === 'iphone' ? 'App Store' : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
+  const list = kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS;
+  main.innerHTML = `<div class="page"><div class="stage" style="background:${ASK.color};--s:${ASK.shade}"></div><div class="read"><div class="group"><h1>${esc(t('ask.title'))}</h1><p>${esc(asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
+    <div class="group"><h2>${esc(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried ? `<p class="quiet">${esc(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
+    <div class="group"><h2>${esc(t('ask.pick'))}</h2><ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${esc(t('ask.how'))}</p><p class="quiet">${esc(t('ask.official', { store: shop }))}</p></div>
+    <p class="warn">${ico('dots', 44)}<span>${esc(t('ask.safe'))}</span></p>
+    <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
+  roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
+  const b = main.querySelector('#copy');
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(q); b.innerHTML = `${YES}${esc(t('ask.copied'))}`; } catch { getSelection().selectAllChildren(main.querySelector('#yours')); b.textContent = t('ask.copyfail'); } });
+}
+function place() {
+  const opt = (k, v, name, on, extra = '') => `<li><button type="button" data-${k}="${v}" aria-pressed="${on}" ${extra}>${esc(name)}</button></li>`;
+  main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('place.title'))}</h1><div class="group"><h2>${esc(t('place.language'))}</h2><ul class="names">${langs.map((l) => opt('lang', l.code, l.name, l.code === lang, `lang="${l.code}"`)).join('')}</ul></div>
+    <div class="group"><h2>${esc(t('place.country'))}</h2><ul class="names wide">${Object.keys(COUNTRIES).map((c) => opt('country', c, t(`place.${c}`), c === country)).join('')}</ul></div><div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div></div>`;
+  main.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', async () => { await speak(b.dataset.lang); store.set('lang', lang); place(); main.querySelector(`[data-lang="${lang}"]`).focus(); }));
+  main.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => { country = b.dataset.country; store.set('country', country); place(); main.querySelector(`[data-country="${country}"]`).focus(); }));
+}
+function about() {
+  const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android' };
+  const src = Object.entries(FIXES).map(([id, f]) => `<div class="group"><h2>${esc(t(`${id}.name`))}</h2><ul class="checked">${Object.entries(f.checked).map(([k, c]) => `<li><strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`);
+  main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-24T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${src.join('')}</div>`;
+}
+
+// --- Getting about -----------------------------------------------------------------------------------------------------------------
+let first = true;
+function show() {
+  film?.stop(); film = null; synth?.cancel();
+  const h = decodeURIComponent(location.hash.slice(1)), [id, n] = h.split('-');
+  const pages = { ask, told, danger, good, place, about };
+  if (FIXES[id]) fix(id, Math.min(Math.max(1, +n || 1), stepsOf(id).length + 1)); else if (pages[id]) pages[id](); else if (h !== 'main') home();
+  document.title = 'Phone Help';
+  if (!first) { scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false;
+}
+document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-go]'); if (!b) return; if (b.dataset.tried) { tried = b.dataset.tried; } else if (b.dataset.go === 'ask') tried = null; location.hash = b.dataset.go; });
+document.querySelectorAll('.nk-top__brand,.nk-nav__home').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); a.closest('[popover]')?.hidePopover?.(); if (location.hash && location.hash !== '#') location.hash = ''; else show(); }));
+document.querySelectorAll('.nk-nav a[href="#about"]').forEach((a) => a.addEventListener('click', () => a.closest('[popover]')?.hidePopover?.()));
+main.addEventListener('click', (e) => { if (e.target.closest('a[href="#ask"]') && !document.querySelector('#q')?.value) { asked = null; tried = null; } });
+addEventListener('hashchange', show);
+addEventListener('resize', () => { film?.fit?.(); paint(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) film?.pause?.(); });
+
+async function speak(code) {
+  lang = langs.some((l) => l.code === code) ? code : 'en';
+  words = lang === 'en' ? english : await json(`lang/${lang}.json`).catch(() => ({}));
+  root.lang = lang; root.dir = L().dir;
+}
+// The phone in the hand, when the browser says; Android first otherwise.
+async function guessPhone() {
+  const ua = navigator.userAgent; if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iphone';
+  if (/Android/.test(ua)) { if (/SM-|Samsung/i.test(ua)) return 'samsung'; try { const m = await navigator.userAgentData?.getHighEntropyValues(['model']); if (/^SM-/i.test(m?.model || '')) return 'samsung'; } catch { /* the browser keeps it to itself */ } return 'google'; }
+  return 'samsung';
+}
+const start = async () => {
+  [langs, english] = await Promise.all([json('lang/languages.json'), json('lang/en.json')]);
+  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code === s)?.code || (b === 'tl' ? 'fil' : langs.find((l) => l.code === b)?.code); };
+  await speak(has(q.get('lang')) || has(store.get('lang')) || (navigator.languages || []).map(has).find(Boolean) || 'en');
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  country = [q.get('country'), store.get('country')].find((c) => COUNTRIES[c]) || Object.keys(COUNTRIES).find((c) => COUNTRIES[c].zones.test(zone)) || null;
+  kind = [q.get('phone'), store.get('phone')].find((k) => ['iphone', 'samsung', 'google'].includes(k)) || await guessPhone();
+  show();
+};
+start();
+export { ICONS };

@@ -1,0 +1,8 @@
+{
+  "name": "phone-help",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Common phone problems, fixed in moving pictures, in the visitor's language.",
+  "scripts": { "test": "node --test test/*.test.mjs", "hit-rate": "node test/hit-rate.mjs questions-2.json --misses" }
+}

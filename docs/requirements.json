@@ -1647,6 +1647,33 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-185",
+      "rule": "Phone Help: every fix is a moving picture checked against the maker's own help page with its date, no step erases the phone, and every language has every sentence",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-186",
+      "rule": "Phone Help: the search understands misspelled and mixed-language questions in every language it offers, and a question with no pictures leads to an AI app with the question ready to copy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-187",
+      "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

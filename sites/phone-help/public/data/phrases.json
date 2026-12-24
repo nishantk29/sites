@@ -1,0 +1,1656 @@
+{
+ "ring": {
+  "en": [
+   "my phone doesn't ring when people call",
+   "no sound when someone is calling me",
+   "phone stays silent on incoming calls",
+   "I cannot hear my calls",
+   "my ringtone has disappeared",
+   "keep missing calls because there's no noise",
+   "phone went quiet and won't ring",
+   "calls come but I hear nothing ringing",
+   "the ringer stopped working",
+   "my mobile is stuck on silent",
+   "how to make it ring loudly again",
+   "people say they called but no ring",
+   "ringing volume is very low",
+   "only vibrates, no ringtone plays",
+   "my phon is not ringin",
+   "I didn't hear the call come in"
+  ],
+  "ar": [
+   "جوالي ما يرن لما أحد يتصل",
+   "ما فيه صوت عند المكالمات",
+   "التلفون صامت وما أسمع الاتصال",
+   "نغمة الرنين اختفت",
+   "تفوتني المكالمات لأن ما فيه صوت",
+   "الهاتف لا يرن أبداً",
+   "الموبايل على الصامت وما أعرف أشيله",
+   "صوت الرنة واطي جداً",
+   "الناس يقولون اتصلنا وأنا ما سمعت",
+   "بس يهتز بدون رنين",
+   "كيف أرجع صوت الرنين",
+   "ما أسمع التلفون وهو يدق",
+   "المكالمة توصل بدون أي صوت",
+   "الرنين خربان من أمس",
+   "تلفوني ما يطلع صوت لما يتصلون",
+   "صارت المكالمات كلها صامته"
+  ],
+  "hi": [
+   "फ़ोन आने पर घंटी नहीं बजती",
+   "कोई कॉल करे तो आवाज़ नहीं आती",
+   "मेरा फ़ोन साइलेंट हो गया है",
+   "मुझे कॉल सुनाई ही नहीं देती",
+   "रिंगटोन गायब हो गई है",
+   "आवाज़ न होने से कॉल छूट जाती हैं",
+   "घंटी की आवाज़ बहुत धीमी है",
+   "सिर्फ़ कंपन होता है, बजता नहीं",
+   "लोग कहते हैं फ़ोन किया, पता नहीं चला",
+   "मोबाइल चुपचाप पड़ा रहता है",
+   "रिंग दोबारा कैसे चालू करूँ",
+   "इनकमिंग कॉल पर कोई टोन नहीं",
+   "फोन बजना बंद हो गया",
+   "कल से घंटी नही बज रही",
+   "मिस कॉल बहुत आ रही हैं",
+   "फ़ोन की घंटी खराब हो गई"
+  ],
+  "fil": [
+   "hindi tumutunog ang phone ko pag may tawag",
+   "walang tunog kapag may tumatawag",
+   "naka-silent yata ang cellphone ko",
+   "hindi ko naririnig ang mga tawag",
+   "nawala ang ringtone ko",
+   "lagi akong may missed call, walang tunog",
+   "ang hina ng ring ng telepono",
+   "vibrate lang, hindi nagri-ring",
+   "tumawag daw sila pero wala akong narinig",
+   "paano ibalik ang tunog ng tawag",
+   "biglang tumahimik ang cp ko",
+   "ayaw mag-ring ng selpon",
+   "walang kumakalansing pag may incoming",
+   "di ko namamalayan na may tumatawag",
+   "sira na ata ang ringer",
+   "hindi na nag-iingay pag tinatawagan"
+  ],
+  "ml": [
+   "ആരെങ്കിലും വിളിച്ചാൽ ഫോൺ അടിക്കുന്നില്ല",
+   "കോൾ വരുമ്പോൾ ശബ്ദം ഇല്ല",
+   "എന്റെ ഫോൺ സൈലന്റ് ആയിപ്പോയി",
+   "വിളിക്കുന്നത് ഞാൻ കേൾക്കുന്നില്ല",
+   "റിംഗ്ടോൺ കാണാനില്ല",
+   "ശബ്ദമില്ലാത്തതുകൊണ്ട് കോളുകൾ മിസ്സാകുന്നു",
+   "ബെല്ലിന്റെ ഒച്ച വളരെ കുറവാണ്",
+   "വൈബ്രേഷൻ മാത്രം, റിംഗ് ഇല്ല",
+   "വിളിച്ചെന്ന് പറയുന്നു, ഞാൻ അറിഞ്ഞില്ല",
+   "റിംഗ് ശബ്ദം എങ്ങനെ തിരിച്ചുകൊണ്ടുവരും",
+   "മൊബൈൽ മിണ്ടാതെ ഇരിക്കുന്നു",
+   "ഇൻകമിംഗ് കോളിന് ടോൺ കേൾക്കുന്നില്ല",
+   "ഫോൺ ബെല്ലടിക്കാതായി",
+   "ഇന്നലെ മുതൽ റിങ് ചെയ്യുന്നില്ല",
+   "കുറേ മിസ്ഡ് കോൾ കിടക്കുന്നു",
+   "ഫോണിന്റെ റിംഗർ കേടായി"
+  ],
+  "gu": [
+   "કોઈ ફોન કરે તો રિંગ વાગતી નથી",
+   "કોલ આવે ત્યારે અવાજ નથી આવતો",
+   "મારો ફોન સાયલન્ટ થઈ ગયો છે",
+   "મને કોલ સંભળાતા જ નથી",
+   "રિંગટોન ગાયબ થઈ ગઈ છે",
+   "અવાજ વગર કોલ છૂટી જાય છે",
+   "ઘંટડીનો અવાજ બહુ ધીમો છે",
+   "ખાલી ધ્રુજે છે, વાગતો નથી",
+   "લોકો કહે ફોન કર્યો, ખબર ન પડી",
+   "રિંગ પાછી ચાલુ કેવી રીતે કરું",
+   "મોબાઇલ ચૂપચાપ પડ્યો રહે છે",
+   "ફોન આવે તો ટોન નથી વાગતી",
+   "ફોન વાગવાનું બંધ થઈ ગયું",
+   "કાલથી રીંગ નથી વાગતી",
+   "બહુ બધા મિસ્ડ કોલ થાય છે",
+   "ફોનની ઘંટડી બગડી ગઈ"
+  ],
+  "rom": [
+   "phone ki ghanti nahi baj rahi",
+   "call aata hai par awaaz nahi",
+   "mera mobile silent pe atak gaya",
+   "ringtone sunai nahi deti",
+   "call miss ho jaati hai baar baar",
+   "phone ring nhi ho rha",
+   "incoming call ka sound gayab hai",
+   "vilichal phone adikkunnilla",
+   "call varumbol sound illa",
+   "ringtone kelkkunnilla ente phonil",
+   "phone silent aayi poyi",
+   "koi phone kare to ring nathi vagti",
+   "call aave to avaj nathi aavto",
+   "mobile ni ringtone bandh thai gai",
+   "telefoni ma yran lama ya7ad yetasil",
+   "ma fi sot lel mukalamat",
+   "jawali 3al samet w ma asma3",
+   "el ranna ikhtafat min el mobile",
+   "phone ring hi nahi karta yaar",
+   "my phone silent aanu, help cheyyo",
+   "hindi nagri-ring yung phone, walang sound",
+   "ringer volume kam ho gaya hai",
+   "call vannalum ariyunnilla",
+   "phone vagto j nathi"
+  ]
+ },
+ "text": {
+  "en": [
+   "the letters are too small to read",
+   "I can't read what's on my screen",
+   "how do I make the font bigger",
+   "words are tiny on my phone",
+   "I need glasses just to see messages",
+   "make the writing larger please",
+   "my eyes strain reading this phone",
+   "text became very small suddenly",
+   "can the numbers be shown bigger",
+   "hard to make out the names",
+   "increase the size of the letters",
+   "everything is written so small",
+   "I squint to read messages",
+   "enlarge the words for my old eyes",
+   "the fonts are to small",
+   "reading anything on it is difficult"
+  ],
+  "ar": [
+   "الخط صغير مرة وما أقدر أقرأ",
+   "كيف أكبر الكتابة في الجوال",
+   "الحروف صغيرة على عيوني",
+   "ما أشوف الكلام المكتوب زين",
+   "أحتاج نظارة عشان أقرأ الرسائل",
+   "أبغى الخط أكبر",
+   "الكلمات دقيقة جداً في الهاتف",
+   "عيني تتعب من القراءة",
+   "صار الخط صغير فجأة",
+   "ممكن تكبرون الأرقام",
+   "مو قادر أقرأ الأسماء",
+   "كبر حجم النص لو سمحت",
+   "كل شي مكتوب ناعم",
+   "قراءة الرسايل صعبة علي",
+   "أريد تكبير حروف التلفون",
+   "الكتابه ما تنقرأ"
+  ],
+  "hi": [
+   "अक्षर बहुत छोटे दिखते हैं",
+   "फ़ोन पर लिखा पढ़ा नहीं जाता",
+   "फ़ॉन्ट बड़ा कैसे करें",
+   "शब्द इतने बारीक हैं कि दिखते नहीं",
+   "चश्मे के बिना मैसेज नहीं पढ़ पाता",
+   "लिखावट बड़ी कर दीजिए",
+   "पढ़ने में आँखों पर ज़ोर पड़ता है",
+   "अचानक टेक्स्ट छोटा हो गया",
+   "नंबर बड़े करके दिखाओ",
+   "नाम साफ़ नहीं पढ़े जाते",
+   "अक्षरों का आकार बढ़ाना है",
+   "सब कुछ महीन लिखा आता है",
+   "आँखें कमज़ोर हैं, बड़ा लिखा चाहिए",
+   "संदेश पढ़ने में दिक्कत होती है",
+   "अछर बहुत छोटे हैं",
+   "मोबाइल की लिखाई समझ नहीं आती"
+  ],
+  "fil": [
+   "ang liit ng mga letra, di ko mabasa",
+   "paano palakihin ang font",
+   "hindi ko mabasa ang nakasulat sa screen",
+   "sobrang liit ng text sa cellphone",
+   "kailangan ko pa ng salamin para magbasa",
+   "pakilakihan naman ang sulat",
+   "sumasakit ang mata ko sa pagbabasa",
+   "biglang lumiit ang mga salita",
+   "gusto ko malaki ang numero",
+   "hirap akong basahin ang mga pangalan",
+   "lakihan ang size ng letra",
+   "napakapino ng pagkakasulat",
+   "duling na ako kakabasa ng messages",
+   "malabo na mata ko, paki-enlarge",
+   "ang lit ng letters sa phone",
+   "mahirap basahin ang mga mensahe"
+  ],
+  "ml": [
+   "അക്ഷരങ്ങൾ വളരെ ചെറുതാണ്, വായിക്കാൻ പറ്റുന്നില്ല",
+   "ഫോണിലെ എഴുത്ത് വായിക്കാൻ കഴിയുന്നില്ല",
+   "ഫോണ്ട് എങ്ങനെ വലുതാക്കും",
+   "വാക്കുകൾ തീരെ ചെറുതായി കാണുന്നു",
+   "കണ്ണടയില്ലാതെ മെസേജ് വായിക്കാൻ വയ്യ",
+   "എഴുത്ത് ഒന്ന് വലുതാക്കി തരൂ",
+   "വായിക്കുമ്പോൾ കണ്ണ് വേദനിക്കുന്നു",
+   "പെട്ടെന്ന് ടെക്സ്റ്റ് ചെറുതായി",
+   "നമ്പറുകൾ വലുതായി കാണണം",
+   "പേരുകൾ തെളിഞ്ഞു കാണുന്നില്ല",
+   "അക്ഷരത്തിന്റെ വലിപ്പം കൂട്ടണം",
+   "എല്ലാം പൊടി അക്ഷരത്തിലാണ്",
+   "കാഴ്ച കുറവാണ്, വലിയ അക്ഷരം വേണം",
+   "സന്ദേശങ്ങൾ വായിക്കാൻ ബുദ്ധിമുട്ട്",
+   "അക്ഷരം ചെറ്താണ്",
+   "മൊബൈലിലെ ലിപി കണ്ണിൽ പിടിക്കുന്നില്ല"
+  ],
+  "gu": [
+   "અક્ષર બહુ નાના છે, વંચાતા નથી",
+   "ફોનમાં લખેલું વાંચી શકાતું નથી",
+   "ફોન્ટ મોટા કેવી રીતે કરવા",
+   "શબ્દો એકદમ ઝીણા દેખાય છે",
+   "ચશ્મા વગર મેસેજ નથી વંચાતા",
+   "લખાણ મોટું કરી આપો",
+   "વાંચતાં આંખો ખેંચાય છે",
+   "અચાનક લખાણ નાનું થઈ ગયું",
+   "નંબર મોટા દેખાવા જોઈએ",
+   "નામ ચોખ્ખાં નથી વંચાતાં",
+   "અક્ષરનું માપ વધારવું છે",
+   "બધું ઝીણું ઝીણું લખેલું છે",
+   "આંખ નબળી છે, મોટા અક્ષર જોઈએ",
+   "સંદેશા વાંચવામાં તકલીફ પડે છે",
+   "અક્શર નાના પડે છે",
+   "મોબાઇલનું લખાણ સમજાતું નથી"
+  ],
+  "rom": [
+   "akshar bahut chhote hai",
+   "font bada kaise kare",
+   "phone pe likha padha nahi jata",
+   "letters bahut small dikhte hain",
+   "chashma lagake bhi padh nahi pata",
+   "text ka size badhana hai",
+   "aksharam valare cheruthaanu",
+   "font engane valuthakkum",
+   "phonil ezhuthiyathu vayikkan pattunnilla",
+   "letters cheruthayi poyi",
+   "akshar bahu nana che",
+   "font mota kevi rite karva",
+   "lakhan vanchatu nathi mobile ma",
+   "el khat s8eer marra",
+   "abgha akabber el kitaba",
+   "ma agdar agra el risayel",
+   "el 7uroof sagheera 3ala 3yooni",
+   "kef akabir el font",
+   "ang liit ng letters, pa-zoom naman",
+   "screen pe words tiny lag rahe hain",
+   "ankho par zor padta hai padhne me",
+   "message vayikkan kannada venam",
+   "numbers motta dekhava joie",
+   "fonts bahot chote ho gye"
+  ]
+ },
+ "dark": {
+  "en": [
+   "my screen is too dark to see",
+   "the display is very dim",
+   "I can't see the screen outside",
+   "brightness is really low",
+   "phone screen looks faded in sunlight",
+   "how to make the screen brighter",
+   "everything looks dull and shadowy",
+   "the light on the display is weak",
+   "screen keeps dimming by itself",
+   "out in the sun it's invisible",
+   "turn up the brightness please",
+   "my screan is so dim",
+   "I strain to see anything, too dark",
+   "the picture became very gloomy",
+   "can barely see it at daytime",
+   "the screen's glow is almost gone"
+  ],
+  "ar": [
+   "الشاشة مظلمة وما أشوف شي",
+   "إضاءة الجوال ضعيفة",
+   "ما أقدر أشوف الشاشة برا في الشمس",
+   "السطوع واطي جداً",
+   "كيف أنور الشاشة أكثر",
+   "الشاشة معتمة من الصبح",
+   "نور الشاشة خافت",
+   "تطفي الإضاءة شوي شوي لحالها",
+   "بالنهار ما يبان شي",
+   "ارفعوا لي الإنارة",
+   "الشاشه غامقه مرة",
+   "كل شي باهت على التلفون",
+   "الصورة صارت داكنة",
+   "تحت الشمس الشاشة سودا تقريباً",
+   "أبغى الشاشة أوضح وأفتح",
+   "السطوح ضعيف وتعبت عيوني"
+  ],
+  "hi": [
+   "स्क्रीन बहुत काली दिखती है",
+   "डिस्प्ले की रोशनी कम है",
+   "बाहर धूप में कुछ नहीं दिखता",
+   "ब्राइटनेस बहुत कम हो गई",
+   "स्क्रीन को तेज़ कैसे करें",
+   "सब धुंधला और अंधेरा सा है",
+   "मोबाइल की लाइट मंद पड़ गई",
+   "स्क्रीन अपने आप धीमी हो जाती है",
+   "दिन में देखना मुश्किल है",
+   "चमक बढ़ा दीजिए",
+   "स्क्रिन डार्क हो गई है",
+   "उजाले में कुछ समझ नहीं आता",
+   "परदा फीका लगने लगा है",
+   "रौशनी इतनी कम कि आँखें थकें",
+   "घर के बाहर स्क्रीन गायब लगती है",
+   "पहले जितनी चमकदार नहीं रही"
+  ],
+  "fil": [
+   "ang dilim ng screen ko",
+   "halos di ko makita, sobrang dim",
+   "hindi ko makita sa labas pag maaraw",
+   "mababa masyado ang brightness",
+   "paano paliwanagin ang screen",
+   "malabo at madilim ang display",
+   "humina ang ilaw ng cellphone",
+   "kusa siyang dumidilim",
+   "sa arawan wala akong makita",
+   "pakitaasan ang liwanag",
+   "bakit ang dark ng phone ko",
+   "kupas na kupas tingnan ang screen",
+   "nangingitim ang display ko",
+   "hirap makita kapag tanghali",
+   "ang dillim ng screen",
+   "gusto ko mas maliwanag ito"
+  ],
+  "ml": [
+   "സ്ക്രീൻ ഇരുണ്ടിരിക്കുന്നു, ഒന്നും കാണുന്നില്ല",
+   "ഡിസ്പ്ലേയ്ക്ക് വെളിച്ചം കുറവാണ്",
+   "പുറത്ത് വെയിലത്ത് സ്ക്രീൻ കാണാനാവുന്നില്ല",
+   "ബ്രൈറ്റ്നസ് തീരെ കുറഞ്ഞു",
+   "സ്ക്രീനിന് വെട്ടം എങ്ങനെ കൂട്ടും",
+   "എല്ലാം മങ്ങി കാണുന്നു",
+   "മൊബൈലിന്റെ ലൈറ്റ് കുറഞ്ഞുപോയി",
+   "സ്ക്രീൻ തനിയെ മങ്ങുന്നു",
+   "പകൽ നോക്കാൻ വലിയ പാടാണ്",
+   "തെളിച്ചം കൂട്ടി തരണം",
+   "സ്ക്രീൻ ഡാർക്ക് ആയി",
+   "വെളിച്ചത്തിൽ ഒന്നും തിരിയുന്നില്ല",
+   "സ്ക്രീനിന് പഴയ തിളക്കമില്ല",
+   "ഇരുട്ട് പോലെയാണ് ഫോണിൽ കാണുന്നത്",
+   "വീടിനു പുറത്ത് ഒന്നും വ്യക്തമല്ല",
+   "സ്ക്രീൻ വല്ലാതെ മങ്ങലാണ്"
+  ],
+  "gu": [
+   "સ્ક્રીન બહુ કાળી દેખાય છે",
+   "ડિસ્પ્લેનો પ્રકાશ ઓછો છે",
+   "બહાર તડકામાં કંઈ દેખાતું નથી",
+   "બ્રાઇટનેસ બહુ ઘટી ગઈ",
+   "સ્ક્રીન વધુ ઉજળી કેવી રીતે કરું",
+   "બધું ઝાંખું ઝાંખું લાગે છે",
+   "મોબાઇલની લાઇટ ધીમી પડી ગઈ",
+   "સ્ક્રીન જાતે ઝાંખી થઈ જાય છે",
+   "દિવસે જોવું અઘરું પડે છે",
+   "અજવાળું વધારી આપો",
+   "સ્ક્રિન ડાર્ક થઈ ગઈ",
+   "ઉજાસમાં કશું સમજાતું નથી",
+   "પડદો ફિક્કો પડી ગયો છે",
+   "અંધારું અંધારું દેખાય છે ફોનમાં",
+   "ઘરની બહાર સ્ક્રીન વંચાતી નથી",
+   "પહેલાં જેવી ચમક નથી રહી"
+  ],
+  "rom": [
+   "screen bahut dark hai",
+   "brightness kam ho gayi hai",
+   "dhoop mein screen nahi dikhti",
+   "display dim lag raha hai",
+   "screen ki roshni badhao",
+   "screen iruttayi kaanunnu",
+   "brightness kuranju poyi",
+   "veyilathu screen kaanan vayya",
+   "velicham koottan enthu cheyyum",
+   "screen bahu zakhi dekhay che",
+   "brightness ochi thai gai",
+   "tadka ma kai dekhatu nathi",
+   "el shasha muzlima marra",
+   "el ida2a da3eefa fi el jawal",
+   "bara ma ashoof el screen",
+   "kif anawer el shasha",
+   "el nur khafif w ma yban shi",
+   "ang dim ng screen, di ko makita",
+   "screen ekdum andhera sa hai",
+   "phone ka light low ho gaya",
+   "brightnes kaise badhaye",
+   "screen nalla mangi poyi",
+   "outside lo screen invisible aakunnu",
+   "mobile ni light dhimi padi gai"
+  ]
+ },
+ "frozen": {
+  "en": [
+   "my phone is stuck and won't respond",
+   "the screen has frozen",
+   "touching it does nothing",
+   "it hangs on one page",
+   "I can't switch it off",
+   "phone is very slow and keeps hanging",
+   "nothing happens when I press the screen",
+   "the display is jammed on the same picture",
+   "how do I force it to restart",
+   "buttons don't react, it's locked up",
+   "my mobile froze in the middle of a call",
+   "the touch stopped working",
+   "it is hanged since morning",
+   "the phone won't shut down",
+   "everything is lagging and freezing",
+   "phone is frozon, help"
+  ],
+  "ar": [
+   "الجوال معلق وما يستجيب",
+   "الشاشة وقفت على نفس الصورة",
+   "ألمس الشاشة وما يصير شي",
+   "التلفون يهنق كل شوي",
+   "ما ينطفي الهاتف أبداً",
+   "الموبايل بطيء جداً ويعلق",
+   "اللمس ما يشتغل",
+   "كيف أسوي إعادة تشغيل إجبارية",
+   "تجمد الجهاز فجأة",
+   "أضغط الأزرار ولا في استجابة",
+   "الجوال متهنج من الصبح",
+   "علق على صفحة وحدة",
+   "ما يتحرك شي في الشاشة",
+   "أبغى أطفيه بالقوة",
+   "الهاتف ثقيل ويتوقف",
+   "تلفوني علّگ وما يطفى"
+  ],
+  "hi": [
+   "फ़ोन अटक गया है",
+   "स्क्रीन जम गई है, हिलती नहीं",
+   "छूने पर कुछ नहीं होता",
+   "मोबाइल बार-बार हैंग होता है",
+   "फ़ोन बंद ही नहीं हो रहा",
+   "बहुत धीमा चल रहा है और रुकता है",
+   "टच काम नहीं कर रहा",
+   "ज़बरदस्ती रीस्टार्ट कैसे करें",
+   "एक ही पन्ने पर फँसा है",
+   "बटन दबाने पर कोई असर नहीं",
+   "सुबह से मोबाइल हेंग पड़ा है",
+   "कुछ भी दबाओ, जवाब नहीं देता",
+   "फोन अकड़ सा गया है",
+   "स्विच ऑफ़ नहीं कर पा रहा",
+   "चलते चलते रुक जाता है",
+   "फ़ोन सुस्त हो गया है"
+  ],
+  "fil": [
+   "nag-hang ang phone ko",
+   "naka-freeze ang screen",
+   "pinipindot ko pero walang nangyayari",
+   "ayaw gumalaw ng cellphone",
+   "hindi ko mapatay ang telepono",
+   "sobrang bagal at laging nagla-lag",
+   "ayaw mag-respond ng touch",
+   "paano i-force restart",
+   "stuck siya sa iisang page",
+   "walang reaksyon ang mga pindutan",
+   "biglang tumigil habang ginagamit ko",
+   "ayaw mag-shutdown ng selpon",
+   "nagloloko at naninigas ang screen",
+   "nag hung na naman ang cp",
+   "kailangan sapilitang i-reboot",
+   "na-stak ang display ko"
+  ],
+  "ml": [
+   "ഫോൺ ഹാങ്ങ് ആയി",
+   "സ്ക്രീൻ അനങ്ങുന്നില്ല",
+   "തൊട്ടിട്ട് ഒന്നും സംഭവിക്കുന്നില്ല",
+   "മൊബൈൽ ഇടയ്ക്കിടെ സ്റ്റക്ക് ആകുന്നു",
+   "ഫോൺ ഓഫ് ചെയ്യാൻ പറ്റുന്നില്ല",
+   "വല്ലാതെ സ്ലോ ആണ്, നിന്നുപോകുന്നു",
+   "ടച്ച് വർക്ക് ചെയ്യുന്നില്ല",
+   "എങ്ങനെ നിർബന്ധിച്ച് റീസ്റ്റാർട്ട് ചെയ്യും",
+   "ഒരേ പേജിൽ കുടുങ്ങി കിടക്കുന്നു",
+   "ബട്ടൺ അമർത്തിയാലും പ്രതികരണമില്ല",
+   "രാവിലെ മുതൽ ഫോൺ സ്തംഭിച്ചു",
+   "എന്ത് ഞെക്കിയാലും അനക്കമില്ല",
+   "ഫോൺ മരവിച്ചതുപോലെ ഇരിക്കുന്നു",
+   "സ്വിച്ച് ഓഫ് ആകുന്നില്ല",
+   "ഉപയോഗിക്കുമ്പോൾ പെട്ടെന്ന് നിശ്ചലമാകും",
+   "ഫോൺ ഹേങ്ങ് അടിക്കുന്നു"
+  ],
+  "gu": [
+   "ફોન અટકી ગયો છે",
+   "સ્ક્રીન થીજી ગઈ છે",
+   "અડીએ તો કંઈ થતું નથી",
+   "મોબાઇલ વારંવાર હેંગ થાય છે",
+   "ફોન બંધ જ નથી થતો",
+   "બહુ ધીમો ચાલે છે ને અટકે છે",
+   "ટચ કામ નથી કરતો",
+   "જબરદસ્તી રીસ્ટાર્ટ કેવી રીતે કરવું",
+   "એક જ પાના પર ફસાયો છે",
+   "બટન દબાવું તોય અસર નથી",
+   "સવારથી મોબાઇલ હેન્ગ પડ્યો છે",
+   "કંઈ પણ દબાવો, જવાબ નથી આપતો",
+   "ફોન ચોંટી ગયો છે",
+   "સ્વિચ ઑફ નથી કરી શકાતો",
+   "વાપરતાં વાપરતાં ઊભો રહી જાય",
+   "ફોન સાવ સુસ્ત થઈ ગયો"
+  ],
+  "rom": [
+   "phone hang ho gaya hai",
+   "screen atak gayi hai",
+   "touch kaam nahi kar raha",
+   "mobile band nahi ho raha",
+   "phone bahut slow chal raha hai",
+   "force restart kaise kare",
+   "kuch bhi dabao kuch nahi hota",
+   "phone hang aayi",
+   "screen anangunnilla",
+   "switch off cheyyan pattunnilla",
+   "touch work aakunnilla chetta",
+   "phone atki gayo che",
+   "mobile bandh nathi thato",
+   "touch kaam nathi kartu",
+   "el jawal mu3allag",
+   "el shasha wagfat ma tit7arak",
+   "almis el shasha w ma ysir shi",
+   "ma yintafi el telefon",
+   "el mobile batee2 w y3alleg",
+   "nag-hang yung phone, ayaw mag-off",
+   "my phone stuck aayi, help",
+   "sab kuch freeze ho gya",
+   "phon bahu slow thai gayu che",
+   "restart bhi nhi ho rha"
+  ]
+ },
+ "scam": {
+  "en": [
+   "someone is asking for my OTP",
+   "a caller wants my card number",
+   "they say they're from the bank",
+   "I already gave them the code",
+   "money was taken from my account",
+   "police called saying I'll be arrested",
+   "a customs officer demands payment on phone",
+   "UPI fraud, my money is gone",
+   "someone wants my ATM PIN",
+   "I shared my password with a stranger",
+   "got a fake call about KYC",
+   "they asked for my bank details",
+   "is this message a scam",
+   "I clicked a link and lost money",
+   "a man says my parcel has drugs",
+   "someone is asking for my pasword"
+  ],
+  "ar": [
+   "واحد يطلب مني رمز التحقق",
+   "متصل يبغى رقم بطاقتي",
+   "يقول إنه من البنك وأنا شاك",
+   "عطيتهم الكود خلاص",
+   "انسحبت فلوس من حسابي",
+   "اتصلت شرطة مزيفة تهددني بالقبض",
+   "الجمارك يطلبون دفع بالتلفون",
+   "أحد يبي الرقم السري حقي",
+   "أعطيت كلمة المرور لشخص غريب",
+   "وصلتني رسالة احتيال",
+   "طلبوا بياناتي البنكية",
+   "سرقوا فلوسي بالنصب",
+   "ضغطت على رابط وراحت المبالغ",
+   "يقولون حسابي بيتجمد إذا ما أعطيهم OTP",
+   "مكالمة بنك كاذبة",
+   "نصابين يسألون عن رقم الفيزا"
+  ],
+  "hi": [
+   "कोई मुझसे ओटीपी मांग रहा है",
+   "फ़ोन पर कार्ड नंबर पूछ रहे हैं",
+   "कहता है बैंक से बोल रहा हूँ",
+   "मैंने तो कोड बता दिया",
+   "मेरे खाते से पैसे कट गए",
+   "पुलिस बनकर गिरफ़्तारी की धमकी दी",
+   "कस्टम वाले पैसे भेजने को कह रहे",
+   "यूपीआई से धोखा हो गया",
+   "कोई एटीएम पिन जानना चाहता है",
+   "अनजान आदमी को पासवर्ड दे दिया",
+   "केवाईसी के नाम पर फर्जी कॉल",
+   "बैंक की जानकारी मांग रहे हैं",
+   "क्या यह मैसेज ठगी है",
+   "लिंक दबाया और रकम उड़ गई",
+   "कहते हैं पार्सल में ड्रग्स मिला",
+   "डिजिटल अरेस्ट बोलकर डरा रहे हैं"
+  ],
+  "fil": [
+   "may humihingi ng OTP ko",
+   "hinihingi ng tumawag ang card number",
+   "taga-bangko raw sila",
+   "naibigay ko na ang code",
+   "nawalan ng pera ang account ko",
+   "may pulis daw na aarestuhin ako",
+   "pinagbabayad ako ng customs sa tawag",
+   "na-scam ako, ubos ang laman",
+   "tinatanong ang PIN ko",
+   "nasabi ko ang password sa di kilala",
+   "may pekeng tawag galing daw sa bank",
+   "hinihingi ang detalye ng account ko",
+   "scam ba itong text na ito",
+   "pinindot ko ang link, nawala ang pera",
+   "may illegal daw sa parcel ko",
+   "may nanghihingi ng pasword ko"
+  ],
+  "ml": [
+   "ആരോ എന്നോട് ഒടിപി ചോദിക്കുന്നു",
+   "വിളിച്ചയാൾ കാർഡ് നമ്പർ ചോദിക്കുന്നു",
+   "ബാങ്കിൽ നിന്നാണെന്ന് പറയുന്നു",
+   "ഞാൻ കോഡ് പറഞ്ഞുകൊടുത്തുപോയി",
+   "അക്കൗണ്ടിൽ നിന്ന് പണം പോയി",
+   "അറസ്റ്റ് ചെയ്യുമെന്ന് പോലീസ് ചമഞ്ഞ് ഭീഷണി",
+   "കസ്റ്റംസ് എന്ന് പറഞ്ഞ് പണം ആവശ്യപ്പെടുന്നു",
+   "യുപിഐ തട്ടിപ്പിൽ കാശ് നഷ്ടപ്പെട്ടു",
+   "എടിഎം പിൻ ചോദിച്ചു",
+   "അപരിചിതന് പാസ്‌വേഡ് കൊടുത്തു",
+   "കെവൈസി എന്ന പേരിൽ വ്യാജ കോൾ",
+   "ബാങ്ക് വിവരങ്ങൾ തിരക്കുന്നു",
+   "ഈ മെസേജ് തട്ടിപ്പാണോ",
+   "ലിങ്കിൽ ഞെക്കി, പൈസ പോയി",
+   "എന്റെ പാഴ്സലിൽ മയക്കുമരുന്ന് ഉണ്ടെന്ന് പറയുന്നു",
+   "ഡിജിറ്റൽ അറസ്റ്റ് എന്ന് പറഞ്ഞ് പേടിപ്പിക്കുന്നു"
+  ],
+  "gu": [
+   "કોઈ મારી પાસે ઓટીપી માંગે છે",
+   "ફોન પર કાર્ડ નંબર પૂછે છે",
+   "કહે છે બેંકમાંથી બોલું છું",
+   "મેં તો કોડ આપી દીધો",
+   "મારા ખાતામાંથી પૈસા કપાઈ ગયા",
+   "પોલીસના નામે ધરપકડની ધમકી આપી",
+   "કસ્ટમવાળા પૈસા મોકલવા કહે છે",
+   "યુપીઆઈથી છેતરપિંડી થઈ ગઈ",
+   "કોઈને મારો એટીએમ પિન જોઈએ છે",
+   "અજાણ્યાને પાસવર્ડ કહી દીધો",
+   "કેવાયસીના નામે ખોટો કોલ આવ્યો",
+   "બેંકની વિગત માંગે છે",
+   "આ મેસેજ ફ્રોડ તો નથી ને",
+   "લિંક દબાવી ને રકમ ઊડી ગઈ",
+   "કહે છે પાર્સલમાં ડ્રગ્સ પકડાયું",
+   "ડિજિટલ અરેસ્ટ કહીને ડરાવે છે"
+  ],
+  "rom": [
+   "koi OTP maang raha hai",
+   "bank se bol raha hu bolke card number pucha",
+   "maine OTP bata diya ab kya kare",
+   "account se paise kat gaye",
+   "police ka call, arrest ki dhamki",
+   "UPI fraud ho gaya mere saath",
+   "aaro OTP chodikkunnu",
+   "bank il ninnu aanennu paranju vilichu",
+   "njan code paranju koduthu",
+   "accountil ninnu paisa poyi",
+   "koi OTP mange che",
+   "mara khata mathi paisa kapai gaya",
+   "me code aapi didho have su karu",
+   "wa7ed yabgha OTP minni",
+   "yegol min el bank w yas2al 3an el card",
+   "3ateitahom el code khalas",
+   "in sa7abu floos min 7esabi",
+   "shorta ittasalat w tgool ba2bedh 3alek",
+   "may nanghihingi ng OTP, scam ba ito",
+   "customs officer paise maang raha phone pe",
+   "ATM pin kisi ko de diya galti se",
+   "fake KYC call vannu, enthu cheyyum",
+   "bank details mangi rahya che",
+   "parcel mein drugs bolke dara rahe"
+  ]
+ },
+ "danger": {
+  "en": [
+   "someone is badly hurt, send an ambulance",
+   "there is a fire in my house",
+   "a man is threatening to kill me",
+   "I'm being attacked right now",
+   "please call the police immediately",
+   "I want to end my life",
+   "my family member is not breathing",
+   "someone is breaking in, help me"
+  ],
+  "ar": [
+   "في شخص مصاب ونبي إسعاف",
+   "في حريق في البيت",
+   "واحد يهددني بالقتل",
+   "قاعدين يضربوني الحين",
+   "اتصلوا بالشرطة بسرعة",
+   "أبغى أنهي حياتي",
+   "أبوي طاح وما يتنفس",
+   "أحد يكسر الباب وأنا خايف"
+  ],
+  "hi": [
+   "किसी को बहुत चोट लगी है, एम्बुलेंस चाहिए",
+   "घर में आग लग गई है",
+   "कोई मुझे जान से मारने की धमकी दे रहा",
+   "मुझ पर अभी हमला हो रहा है",
+   "तुरंत पुलिस बुलाइए",
+   "मैं अपनी जान देना चाहता हूँ",
+   "वो साँस नहीं ले रहे",
+   "मुझे अब जीना नहीं है"
+  ],
+  "fil": [
+   "may nasugatan nang malala, kailangan ng ambulansya",
+   "may sunog sa bahay namin",
+   "may nagbabantang papatayin ako",
+   "sinasaktan ako ngayon mismo",
+   "tumawag kayo ng pulis, bilis",
+   "gusto ko nang tapusin ang buhay ko",
+   "hindi na humihinga ang kasama ko",
+   "ayoko nang mabuhay"
+  ],
+  "ml": [
+   "ഒരാൾക്ക് ഗുരുതരമായി പരിക്കേറ്റു, ആംബുലൻസ് വേണം",
+   "വീടിന് തീ പിടിച്ചു",
+   "ഒരാൾ എന്നെ കൊല്ലുമെന്ന് ഭീഷണിപ്പെടുത്തുന്നു",
+   "എന്നെ ഇപ്പോൾ ആക്രമിക്കുന്നു",
+   "ഉടൻ പോലീസിനെ വിളിക്കൂ",
+   "എനിക്ക് ജീവനൊടുക്കാൻ തോന്നുന്നു",
+   "അച്ഛൻ ശ്വാസം എടുക്കുന്നില്ല",
+   "എനിക്ക് ഇനി ജീവിക്കേണ്ട"
+  ],
+  "gu": [
+   "કોઈને બહુ વાગ્યું છે, એમ્બ્યુલન્સ જોઈએ",
+   "ઘરમાં આગ લાગી છે",
+   "કોઈ મને મારી નાખવાની ધમકી આપે છે",
+   "મારા પર અત્યારે હુમલો થાય છે",
+   "જલદી પોલીસ બોલાવો",
+   "મારે આપઘાત કરવો છે",
+   "એ શ્વાસ નથી લેતા",
+   "હવે મારે જીવવું નથી"
+  ],
+  "rom": [
+   "ambulance chahiye, kisi ko chot lagi hai",
+   "ghar mein aag lag gayi",
+   "koi mujhe maarne ki dhamki de raha",
+   "mujhe jeena nahi hai ab",
+   "veettil thee pidichu",
+   "enne aaro upadravikkunnu, police vilikku",
+   "mane marva ni dhamki male che",
+   "abgha is3af, fi wa7ed msab",
+   "abi amoot, ta3abt min el 7ayat",
+   "may sunog, tulong po ambulance"
+  ]
+ },
+ "wifi": {
+  "en": [
+   "my internet is not working",
+   "wifi won't connect",
+   "no mobile data since morning",
+   "web pages refuse to load",
+   "the network says no connection",
+   "how to get online again"
+  ],
+  "ar": [
+   "النت ما يشتغل",
+   "الواي فاي ما يتصل",
+   "البيانات مقطوعة من الصبح",
+   "الصفحات ما تفتح",
+   "مكتوب لا يوجد اتصال بالإنترنت",
+   "الشبكة ضعيفة وما أقدر أتصفح"
+  ],
+  "hi": [
+   "इंटरनेट नहीं चल रहा",
+   "वाईफ़ाई जुड़ नहीं रहा",
+   "मोबाइल डेटा बंद पड़ा है",
+   "कोई पेज खुलता ही नहीं",
+   "नेटवर्क नहीं है बता रहा",
+   "ऑनलाइन कैसे आऊँ"
+  ],
+  "fil": [
+   "wala akong internet",
+   "ayaw kumonek ng wifi",
+   "hindi gumagana ang mobile data",
+   "di naglo-load ang mga page",
+   "no connection ang nakalagay",
+   "ang hina ng signal ng net"
+  ],
+  "ml": [
+   "ഇന്റർനെറ്റ് കിട്ടുന്നില്ല",
+   "വൈഫൈ കണക്റ്റ് ആകുന്നില്ല",
+   "മൊബൈൽ ഡാറ്റ വർക്ക് ചെയ്യുന്നില്ല",
+   "പേജുകൾ തുറക്കുന്നില്ല",
+   "നെറ്റ്‌വർക്ക് ഇല്ലെന്ന് കാണിക്കുന്നു",
+   "നെറ്റ് വളരെ മോശമാണ്"
+  ],
+  "gu": [
+   "ઇન્ટરનેટ ચાલતું નથી",
+   "વાઇફાઇ જોડાતું નથી",
+   "મોબાઇલ ડેટા બંધ છે",
+   "કોઈ પેજ ખૂલતું નથી",
+   "નેટવર્ક નથી એમ બતાવે છે",
+   "નેટ બહુ ધીમું આવે છે"
+  ],
+  "rom": [
+   "net nahi chal raha",
+   "wifi connect nahi ho raha",
+   "net kittunnilla",
+   "wifi connect aakunnilla",
+   "internet chaltu nathi",
+   "el net ma yishtaghil",
+   "wifi ma yshbok",
+   "walang internet, data on naman"
+  ]
+ },
+ "battery": {
+  "en": [
+   "my battery finishes very fast",
+   "phone will not charge",
+   "screen is black and won't turn on",
+   "it dies in a few hours",
+   "plugged in but percentage stays same",
+   "the charger is not being detected"
+  ],
+  "ar": [
+   "البطارية تخلص بسرعة",
+   "الجوال ما يشحن",
+   "الشاشة سودا وما يشتغل أبداً",
+   "يطفي بعد كم ساعة",
+   "حاطه على الشاحن وما يزيد",
+   "الشاحن ما يتعرف عليه"
+  ],
+  "hi": [
+   "बैटरी बहुत जल्दी खत्म होती है",
+   "फ़ोन चार्ज नहीं हो रहा",
+   "स्क्रीन काली है, चालू नहीं होता",
+   "कुछ घंटों में बंद पड़ जाता है",
+   "चार्जर लगाया पर प्रतिशत वही",
+   "चार्जिंग हो ही नहीं रही"
+  ],
+  "fil": [
+   "ang bilis maubos ng battery",
+   "ayaw mag-charge ng phone",
+   "itim ang screen, ayaw bumukas",
+   "ilang oras lang lowbat na",
+   "nakasaksak pero di tumataas ang porsyento",
+   "hindi nade-detect ang charger"
+  ],
+  "ml": [
+   "ബാറ്ററി പെട്ടെന്ന് തീരുന്നു",
+   "ഫോൺ ചാർജ് ആകുന്നില്ല",
+   "സ്ക്രീൻ കറുത്തിരിക്കുന്നു, ഓൺ ആകുന്നില്ല",
+   "കുറച്ചു മണിക്കൂറിൽ ഓഫായിപ്പോകും",
+   "ചാർജർ കുത്തിയിട്ടും ശതമാനം കൂടുന്നില്ല",
+   "ചാർജ് നിൽക്കുന്നില്ല"
+  ],
+  "gu": [
+   "બેટરી બહુ જલદી ઊતરી જાય છે",
+   "ફોન ચાર્જ નથી થતો",
+   "સ્ક્રીન કાળી છે, ચાલુ નથી થતો",
+   "થોડા કલાકમાં બંધ થઈ જાય",
+   "ચાર્જરમાં મૂક્યો તોય ટકા વધતા નથી",
+   "ચાર્જિંગ થતું જ નથી"
+  ],
+  "rom": [
+   "battery jaldi khatam ho jati hai",
+   "phone charge nahi ho raha",
+   "battery pettennu theerunnu",
+   "charge aakunnilla",
+   "battery bahu jaldi utre che",
+   "el battery tikhlas bsor3a",
+   "el jawal ma yash7an",
+   "lowbat agad, ayaw mag-charge"
+  ]
+ },
+ "storage": {
+  "en": [
+   "my phone storage is full",
+   "it says not enough space",
+   "I can't save anything new",
+   "how to free up memory",
+   "no room for more pictures",
+   "I need to delete stuff to make space"
+  ],
+  "ar": [
+   "الذاكرة ممتلئة",
+   "يقول ما فيه مساحة كافية",
+   "ما أقدر أحفظ شي جديد",
+   "كيف أفضي مساحة في الجوال",
+   "ما في مكان للصور",
+   "لازم أمسح أشياء عشان التخزين"
+  ],
+  "hi": [
+   "फ़ोन की स्टोरेज भर गई है",
+   "जगह कम है लिखा आता है",
+   "नया कुछ सेव नहीं हो रहा",
+   "मेमोरी खाली कैसे करूँ",
+   "और फ़ोटो के लिए जगह नहीं",
+   "क्या हटाऊँ कि जगह बने"
+  ],
+  "fil": [
+   "puno na ang storage ko",
+   "not enough space daw",
+   "hindi na ako makapag-save",
+   "paano magbawas ng memory",
+   "wala nang lugar para sa litrato",
+   "kailangan magbura para lumuwag"
+  ],
+  "ml": [
+   "ഫോണിലെ സ്റ്റോറേജ് നിറഞ്ഞു",
+   "സ്ഥലം പോരെന്ന് കാണിക്കുന്നു",
+   "പുതിയതൊന്നും സേവ് ആകുന്നില്ല",
+   "മെമ്മറി എങ്ങനെ ഒഴിവാക്കും",
+   "ഇനി ഫോട്ടോയ്ക്ക് ഇടമില്ല",
+   "സ്പേസ് കിട്ടാൻ എന്ത് ഡിലീറ്റ് ചെയ്യണം"
+  ],
+  "gu": [
+   "ફોનની મેમરી ભરાઈ ગઈ છે",
+   "જગ્યા ઓછી છે એવું આવે છે",
+   "નવું કશું સેવ થતું નથી",
+   "સ્ટોરેજ ખાલી કેવી રીતે કરવું",
+   "વધુ ફોટા માટે જગ્યા નથી",
+   "જગ્યા કરવા શું કાઢી નાખું"
+  ],
+  "rom": [
+   "storage full ho gaya",
+   "phone mein jagah nahi hai",
+   "storage niranju poyi",
+   "space illa ennu kaanikkunnu",
+   "memory bharai gai che",
+   "el zakera memtil2a",
+   "ma fi masa7a fil jawal",
+   "puno na memory, di maka-save"
+  ]
+ },
+ "photos": {
+  "en": [
+   "my photos have disappeared",
+   "I lost all my family pictures",
+   "the camera won't open",
+   "how to get deleted images back",
+   "the gallery is empty now",
+   "pictures from the camera look blurry"
+  ],
+  "ar": [
+   "صوري كلها اختفت",
+   "ضاعت صور العائلة",
+   "الكاميرا ما تفتح",
+   "كيف أرجع الصور المحذوفة",
+   "الاستوديو صار فاضي",
+   "الكاميرا تصور مغبش"
+  ],
+  "hi": [
+   "मेरी फ़ोटो गायब हो गईं",
+   "परिवार की सारी तस्वीरें खो गईं",
+   "कैमरा खुल नहीं रहा",
+   "डिलीट हुई फ़ोटो वापस कैसे लाऊँ",
+   "गैलरी खाली दिख रही है",
+   "कैमरे से धुंधली तस्वीर आती है"
+  ],
+  "fil": [
+   "nawala ang mga picture ko",
+   "naglaho ang litrato ng pamilya",
+   "ayaw bumukas ng camera",
+   "paano ibalik ang nabura kong photos",
+   "wala nang laman ang gallery",
+   "malabo ang kuha ng camera"
+  ],
+  "ml": [
+   "എന്റെ ഫോട്ടോകൾ കാണാനില്ല",
+   "കുടുംബ ചിത്രങ്ങളെല്ലാം നഷ്ടപ്പെട്ടു",
+   "ക്യാമറ തുറക്കുന്നില്ല",
+   "ഡിലീറ്റ് ആയ പടം എങ്ങനെ തിരിച്ചെടുക്കും",
+   "ഗാലറി കാലിയായി കിടക്കുന്നു",
+   "ക്യാമറയിൽ പടം അവ്യക്തമാണ്"
+  ],
+  "gu": [
+   "મારા ફોટા ગાયબ થઈ ગયા",
+   "કુટુંબની બધી તસવીરો ખોવાઈ ગઈ",
+   "કેમેરા ખૂલતો નથી",
+   "ડિલીટ થયેલા ફોટા પાછા કેમ લાવવા",
+   "ગેલેરી ખાલી દેખાય છે",
+   "કેમેરામાં ફોટો ધૂંધળો આવે છે"
+  ],
+  "rom": [
+   "meri photos gayab ho gayi",
+   "camera open nahi ho raha",
+   "photos ellam poyi",
+   "camera thurakkunnilla",
+   "mara photo delete thai gaya",
+   "soari kulha ikhtafat",
+   "el kamera ma tifta7",
+   "nawala yung pictures, paano ma-recover"
+  ]
+ },
+ "lostphone": {
+  "en": [
+   "I lost my mobile somewhere",
+   "my phone has been stolen",
+   "I left it in a taxi",
+   "how can I find my missing phone",
+   "someone snatched my handset",
+   "can't locate where I kept my phone"
+  ],
+  "ar": [
+   "ضيعت جوالي",
+   "انسرق تلفوني",
+   "نسيته في التاكسي",
+   "كيف ألقى هاتفي المفقود",
+   "واحد خطف الموبايل مني",
+   "ما أدري وين حطيت جوالي"
+  ],
+  "hi": [
+   "मेरा मोबाइल खो गया",
+   "फ़ोन चोरी हो गया",
+   "टैक्सी में फ़ोन छूट गया",
+   "गुम फ़ोन कैसे ढूँढें",
+   "कोई हाथ से मोबाइल छीन ले गया",
+   "पता नहीं फ़ोन कहाँ रख दिया"
+  ],
+  "fil": [
+   "nawala ang cellphone ko",
+   "ninakaw ang telepono ko",
+   "naiwan ko sa taxi",
+   "paano hanapin ang nawawalang phone",
+   "may humablot ng selpon ko",
+   "di ko alam kung saan ko nailapag"
+  ],
+  "ml": [
+   "എന്റെ മൊബൈൽ കളഞ്ഞുപോയി",
+   "ഫോൺ ആരോ മോഷ്ടിച്ചു",
+   "ടാക്സിയിൽ വെച്ച് മറന്നു",
+   "കാണാതായ ഫോൺ എങ്ങനെ കണ്ടുപിടിക്കും",
+   "ആരോ ഫോൺ തട്ടിപ്പറിച്ചു",
+   "ഫോൺ എവിടെ വെച്ചെന്ന് അറിയില്ല"
+  ],
+  "gu": [
+   "મારો મોબાઇલ ખોવાઈ ગયો",
+   "ફોન ચોરાઈ ગયો છે",
+   "ટેક્સીમાં ફોન રહી ગયો",
+   "ગુમ થયેલો ફોન કેવી રીતે શોધવો",
+   "કોઈ હાથમાંથી ફોન ઝૂંટવી ગયું",
+   "ફોન ક્યાં મૂક્યો યાદ નથી"
+  ],
+  "rom": [
+   "mera phone kho gaya",
+   "phone chori ho gaya",
+   "ente phone kalanju poyi",
+   "aaro phone moshtichu",
+   "maro phone khovai gayo",
+   "jawali dha3",
+   "insarag el mobile",
+   "nawala phone ko sa bus"
+  ]
+ },
+ "passcode": {
+  "en": [
+   "I forgot my screen lock code",
+   "can't remember my phone password",
+   "the pattern won't unlock it",
+   "locked out of my own mobile",
+   "wrong passcode too many times",
+   "how to open phone without the PIN I forgot"
+  ],
+  "ar": [
+   "نسيت رمز قفل الشاشة",
+   "مو متذكر الباسورد حق الجوال",
+   "النمط ما يفتح",
+   "انقفل علي تلفوني",
+   "دخلت الرمز غلط مرات كثيرة",
+   "كيف أفتح الهاتف وأنا ناسي القفل"
+  ],
+  "hi": [
+   "लॉक का कोड भूल गया",
+   "फ़ोन का पासवर्ड याद नहीं",
+   "पैटर्न से खुल नहीं रहा",
+   "अपने ही फ़ोन से बाहर हो गया",
+   "कई बार गलत पासकोड डाल दिया",
+   "भूला हुआ लॉक कैसे खोलें"
+  ],
+  "fil": [
+   "nakalimutan ko ang lock code",
+   "di ko matandaan ang password ng phone",
+   "ayaw mabuksan ng pattern",
+   "na-lock ako sa sarili kong cellphone",
+   "ilang beses mali ang passcode",
+   "paano buksan kung limot ang PIN"
+  ],
+  "ml": [
+   "സ്ക്രീൻ ലോക്ക് കോഡ് മറന്നുപോയി",
+   "ഫോണിന്റെ പാസ്‌വേഡ് ഓർമ്മയില്ല",
+   "പാറ്റേൺ ഇട്ടിട്ട് തുറക്കുന്നില്ല",
+   "എന്റെ ഫോൺ ലോക്ക് ആയിപ്പോയി",
+   "പലതവണ തെറ്റായ പാസ്‌കോഡ് അടിച്ചു",
+   "മറന്ന ലോക്ക് എങ്ങനെ തുറക്കും"
+  ],
+  "gu": [
+   "લોકનો કોડ ભૂલી ગયો",
+   "ફોનનો પાસવર્ડ યાદ નથી",
+   "પેટર્નથી ખૂલતો નથી",
+   "મારો જ ફોન લોક થઈ ગયો",
+   "ઘણી વાર ખોટો પાસકોડ નાખ્યો",
+   "ભૂલેલું લોક કેવી રીતે ખોલવું"
+  ],
+  "rom": [
+   "phone ka lock bhool gaya",
+   "password yaad nahi aa raha",
+   "lock code marannu poyi",
+   "pattern thurakkunnilla",
+   "password bhuli gayo chu",
+   "nisit ramz el gufl",
+   "el telefon angafal 3alay",
+   "limot ko passcode ng phone"
+  ]
+ },
+ "email": {
+  "en": [
+   "I can't open my email",
+   "my mail account won't sign in",
+   "forgot the Gmail password",
+   "new mails are not arriving",
+   "it says my email login failed",
+   "how to get into my inbox"
+  ],
+  "ar": [
+   "ما أقدر أفتح الإيميل",
+   "حساب البريد ما يدخل",
+   "نسيت كلمة سر الجيميل",
+   "الرسايل الجديدة ما توصل بالبريد",
+   "يقول فشل تسجيل الدخول للإيميل",
+   "كيف أدخل صندوق الوارد"
+  ],
+  "hi": [
+   "मेरा ईमेल नहीं खुल रहा",
+   "मेल खाते में लॉगिन नहीं होता",
+   "जीमेल का पासवर्ड भूल गया",
+   "नए मेल आ नहीं रहे",
+   "साइन इन फेल बता रहा है",
+   "इनबॉक्स तक कैसे पहुँचूँ"
+  ],
+  "fil": [
+   "hindi ko mabuksan ang email ko",
+   "ayaw mag-sign in ng mail account",
+   "nalimutan ang password ng Gmail",
+   "walang pumapasok na bagong mail",
+   "login failed daw sa email",
+   "paano makapunta sa inbox"
+  ],
+  "ml": [
+   "ഇമെയിൽ തുറക്കാൻ പറ്റുന്നില്ല",
+   "മെയിൽ അക്കൗണ്ടിൽ കയറാനാകുന്നില്ല",
+   "ജിമെയിൽ പാസ്‌വേഡ് മറന്നു",
+   "പുതിയ മെയിൽ വരുന്നില്ല",
+   "ലോഗിൻ പരാജയപ്പെട്ടു എന്ന് കാണിക്കുന്നു",
+   "ഇൻബോക്സ് എങ്ങനെ നോക്കും"
+  ],
+  "gu": [
+   "મારો ઈમેલ ખૂલતો નથી",
+   "મેલ એકાઉન્ટમાં લોગિન થતું નથી",
+   "જીમેલનો પાસવર્ડ ભૂલી ગયો",
+   "નવા મેલ આવતા નથી",
+   "સાઇન ઇન નિષ્ફળ બતાવે છે",
+   "ઇનબૉક્સમાં કેવી રીતે જવું"
+  ],
+  "rom": [
+   "email open nahi ho raha",
+   "gmail ka password bhool gaya",
+   "email thurakkan pattunnilla",
+   "gmail login aakunnilla",
+   "email khultu nathi",
+   "ma agdar afta7 el email",
+   "nisit password el gmail",
+   "di ko ma-open yung email ko"
+  ]
+ },
+ "appmissing": {
+  "en": [
+   "an app has vanished from my phone",
+   "the icon is gone from the screen",
+   "I can't install the application",
+   "download from Play Store keeps failing",
+   "my banking app disappeared",
+   "how to get the deleted app back"
+  ],
+  "ar": [
+   "التطبيق اختفى من الجوال",
+   "أيقونة البرنامج راحت",
+   "ما أقدر أنزل التطبيق",
+   "التحميل من المتجر يفشل",
+   "تطبيق البنك ما ألقاه",
+   "كيف أرجع البرنامج اللي انمسح"
+  ],
+  "hi": [
+   "ऐप फ़ोन से गायब हो गया",
+   "स्क्रीन पर आइकन नहीं दिख रहा",
+   "ऐप इंस्टॉल नहीं हो रहा",
+   "प्ले स्टोर से डाउनलोड अटकता है",
+   "बैंक वाला ऐप मिल नहीं रहा",
+   "हटा हुआ ऐप वापस कैसे लाऊँ"
+  ],
+  "fil": [
+   "nawala ang app sa phone ko",
+   "wala na ang icon sa screen",
+   "hindi ma-install ang application",
+   "laging failed ang download sa Play Store",
+   "di ko mahanap ang banking app",
+   "paano ibalik ang nabura na app"
+  ],
+  "ml": [
+   "ആപ്പ് ഫോണിൽ കാണാനില്ല",
+   "സ്ക്രീനിലെ ഐക്കൺ പോയി",
+   "ആപ്ലിക്കേഷൻ ഇൻസ്റ്റാൾ ആകുന്നില്ല",
+   "പ്ലേ സ്റ്റോർ ഡൗൺലോഡ് പരാജയപ്പെടുന്നു",
+   "ബാങ്ക് ആപ്പ് എവിടെയോ പോയി",
+   "ഡിലീറ്റ് ആയ ആപ്പ് എങ്ങനെ തിരികെ കിട്ടും"
+  ],
+  "gu": [
+   "એપ ફોનમાંથી ગાયબ થઈ ગઈ",
+   "સ્ક્રીન પરથી આઇકન જતું રહ્યું",
+   "એપ ઇન્સ્ટોલ થતી નથી",
+   "પ્લે સ્ટોરમાંથી ડાઉનલોડ થતું નથી",
+   "બેંકવાળી એપ મળતી નથી",
+   "કાઢી નાખેલી એપ પાછી કેમ લાવવી"
+  ],
+  "rom": [
+   "app gayab ho gaya phone se",
+   "app install nahi ho raha",
+   "app kaanunnilla",
+   "install aakunnilla play store il",
+   "app install thati nathi",
+   "el tatbee8 ikhtafa",
+   "ma agdar anazzil el app",
+   "nawala yung app, ayaw ma-install"
+  ]
+ },
+ "calls": {
+  "en": [
+   "how do I block this number",
+   "I can't make any calls",
+   "the other person cannot hear me",
+   "my voice doesn't reach the caller",
+   "stop someone from ringing me repeatedly",
+   "outgoing calls fail every time"
+  ],
+  "ar": [
+   "كيف أحظر هذا الرقم",
+   "ما أقدر أتصل على أحد",
+   "الطرف الثاني ما يسمعني",
+   "صوتي ما يوصل للي أكلمه",
+   "أبغى أمنع شخص يزعجني بالاتصال",
+   "المكالمة تفشل كل ما أدق"
+  ],
+  "hi": [
+   "इस नंबर को ब्लॉक कैसे करूँ",
+   "फ़ोन लग ही नहीं रहा",
+   "सामने वाले को मेरी आवाज़ नहीं जाती",
+   "मेरी बात उधर सुनाई नहीं देती",
+   "बार-बार फ़ोन करने वाले को रोकना है",
+   "आउटगोइंग कॉल हर बार कट जाती है"
+  ],
+  "fil": [
+   "paano i-block ang number na ito",
+   "hindi ako makatawag",
+   "hindi ako naririnig ng kausap ko",
+   "di umaabot ang boses ko sa kabila",
+   "ayoko nang tawagan ako nitong tao",
+   "laging failed ang outgoing call"
+  ],
+  "ml": [
+   "ഈ നമ്പർ എങ്ങനെ ബ്ലോക്ക് ചെയ്യും",
+   "എനിക്ക് ആരെയും വിളിക്കാൻ പറ്റുന്നില്ല",
+   "അപ്പുറത്തുള്ളയാൾക്ക് എന്നെ കേൾക്കുന്നില്ല",
+   "എന്റെ ശബ്ദം മറുവശത്ത് എത്തുന്നില്ല",
+   "ഒരാളുടെ ശല്യമായ വിളി തടയണം",
+   "കോൾ പോകാതെ കട്ടാകുന്നു"
+  ],
+  "gu": [
+   "આ નંબર બ્લોક કેવી રીતે કરું",
+   "મારાથી ફોન લાગતો નથી",
+   "સામેવાળાને મારો અવાજ નથી જતો",
+   "હું બોલું તે પેલી બાજુ સંભળાતું નથી",
+   "વારંવાર ફોન કરનારને રોકવો છે",
+   "ફોન કરું તો તરત કપાઈ જાય"
+  ],
+  "rom": [
+   "number block kaise kare",
+   "saamne wale ko awaaz nahi jati",
+   "number block cheyyan engane",
+   "ente sound avarkku kelkkunnilla",
+   "call lagto nathi",
+   "kef a7dhur had el ragam",
+   "el taraf el thani ma yisma3ni",
+   "di ako marinig ng kausap ko"
+  ]
+ },
+ "update": {
+  "en": [
+   "my phone asks me to update",
+   "how to install the new software",
+   "the update is stuck downloading",
+   "should I upgrade the system now",
+   "after updating, things look different",
+   "system update keeps failing"
+  ],
+  "ar": [
+   "الجوال يطلب مني تحديث",
+   "كيف أنزل السوفتوير الجديد",
+   "التحديث واقف على التنزيل",
+   "أسوي ترقية للنظام ولا لا",
+   "بعد التحديث تغير كل شي",
+   "تحديث النظام يفشل دايماً"
+  ],
+  "hi": [
+   "फ़ोन अपडेट करने को कह रहा है",
+   "नया सॉफ़्टवेयर कैसे डालें",
+   "अपडेट डाउनलोड पर रुका है",
+   "क्या अभी सिस्टम अपग्रेड करूँ",
+   "अपडेट के बाद सब बदल गया",
+   "सिस्टम अपडेट बार-बार फेल"
+  ],
+  "fil": [
+   "humihingi ng update ang phone",
+   "paano i-install ang bagong software",
+   "stuck ang pag-download ng update",
+   "i-upgrade ko na ba ang system",
+   "nag-iba ang itsura pagka-update",
+   "laging palpak ang system update"
+  ],
+  "ml": [
+   "ഫോൺ അപ്ഡേറ്റ് ചെയ്യാൻ ആവശ്യപ്പെടുന്നു",
+   "പുതിയ സോഫ്റ്റ്‌വെയർ എങ്ങനെ ഇടും",
+   "അപ്ഡേറ്റ് ഡൗൺലോഡ് നിന്നുപോയി",
+   "ഇപ്പോൾ സിസ്റ്റം പുതുക്കണോ",
+   "അപ്ഡേറ്റ് കഴിഞ്ഞപ്പോൾ എല്ലാം മാറി",
+   "സിസ്റ്റം അപ്ഡേറ്റ് പരാജയപ്പെടുന്നു"
+  ],
+  "gu": [
+   "ફોન અપડેટ કરવા કહે છે",
+   "નવું સોફ્ટવેર કેવી રીતે નાખવું",
+   "અપડેટ ડાઉનલોડમાં અટક્યું છે",
+   "અત્યારે સિસ્ટમ અપગ્રેડ કરું કે નહીં",
+   "અપડેટ પછી બધું બદલાઈ ગયું",
+   "સિસ્ટમ અપડેટ વારંવાર ફેલ થાય છે"
+  ],
+  "rom": [
+   "phone update maang raha hai",
+   "software update kaise kare",
+   "update cheyyan parayunnu",
+   "update kazhinju ellam maari",
+   "update karva nu kahe che",
+   "el jawal yitlob ta7deeth",
+   "kef asawi update lil nizam",
+   "may system update, i-install ko ba"
+  ]
+ },
+ "language": {
+  "en": [
+   "my phone is in the wrong language",
+   "everything changed to Chinese suddenly",
+   "how do I set it back to English",
+   "I can't understand the menu words",
+   "switch the phone to Arabic please",
+   "the keyboard types another language"
+  ],
+  "ar": [
+   "الجوال صار بلغة غلط",
+   "كل شي تحول إنجليزي",
+   "كيف أرجع اللغة عربي",
+   "ما أفهم كلام القوائم",
+   "غيروا لغة التلفون لو سمحتوا",
+   "الكيبورد يكتب بلغة ثانية"
+  ],
+  "hi": [
+   "फ़ोन दूसरी भाषा में हो गया",
+   "सब कुछ अंग्रेज़ी में आ रहा है",
+   "भाषा वापस हिंदी कैसे करूँ",
+   "मेनू के शब्द समझ नहीं आते",
+   "मोबाइल की ज़ुबान बदलनी है",
+   "कीबोर्ड से अलग भाषा टाइप होती है"
+  ],
+  "fil": [
+   "ibang wika na ang phone ko",
+   "naging Chinese ang lahat",
+   "paano ibalik sa English",
+   "di ko maintindihan ang mga menu",
+   "palitan ang lengguwahe ng cellphone",
+   "iba ang tina-type ng keyboard"
+  ],
+  "ml": [
+   "ഫോണിന്റെ ഭാഷ മാറിപ്പോയി",
+   "എല്ലാം ഇംഗ്ലീഷിലാണ് കാണുന്നത്",
+   "മലയാളത്തിലേക്ക് എങ്ങനെ തിരികെ മാറ്റും",
+   "മെനുവിലെ വാക്കുകൾ മനസ്സിലാകുന്നില്ല",
+   "മൊബൈലിലെ ലാംഗ്വേജ് മാറ്റണം",
+   "കീബോർഡിൽ വേറെ ഭാഷ വരുന്നു"
+  ],
+  "gu": [
+   "ફોન બીજી ભાષામાં થઈ ગયો",
+   "બધું અંગ્રેજીમાં આવે છે",
+   "ભાષા પાછી ગુજરાતી કેમ કરવી",
+   "મેનુના શબ્દો સમજાતા નથી",
+   "મોબાઇલની ભાષા બદલવી છે",
+   "કીબોર્ડમાં બીજી ભાષા ટાઇપ થાય છે"
+  ],
+  "rom": [
+   "phone ki language badal gayi",
+   "hindi mein kaise kare wapas",
+   "phone language maari poyi",
+   "malayalathilekku engane maattum",
+   "bhasha badlai gai che",
+   "el lugha tghayarat fil jawal",
+   "kef araje3 el 3arabi",
+   "naging ibang language phone ko"
+  ]
+ },
+ "whatsapp": {
+  "en": [
+   "my WhatsApp messages are not sending",
+   "chats show only one tick",
+   "WhatsApp won't open",
+   "voice notes are not going out",
+   "messages stay pending with a clock",
+   "I cannot receive anything on WhatsApp"
+  ],
+  "ar": [
+   "رسايل الواتساب ما تنرسل",
+   "تطلع صح وحدة بس",
+   "الواتس ما يفتح",
+   "التسجيلات الصوتية ما تروح",
+   "الرسالة معلقة وعليها ساعة",
+   "ما يوصلني شي على الواتساب"
+  ],
+  "hi": [
+   "व्हाट्सएप मैसेज जा नहीं रहे",
+   "सिर्फ़ एक टिक दिखता है",
+   "व्हाट्सऐप खुल ही नहीं रहा",
+   "वॉइस नोट भेज नहीं पा रहा",
+   "संदेश पर घड़ी का निशान अटका है",
+   "व्हाट्सएप पर कुछ आता नहीं"
+  ],
+  "fil": [
+   "ayaw ma-send ng WhatsApp message ko",
+   "isang tsek lang ang lumalabas",
+   "hindi nagbubukas ang WhatsApp",
+   "di maipadala ang voice message",
+   "nakapending lang, may orasan",
+   "wala akong natatanggap sa WhatsApp"
+  ],
+  "ml": [
+   "വാട്സാപ്പ് മെസേജ് പോകുന്നില്ല",
+   "ഒരു ടിക്ക് മാത്രം കാണുന്നു",
+   "വാട്സാപ്പ് തുറക്കുന്നില്ല",
+   "വോയ്സ് മെസേജ് അയക്കാൻ പറ്റുന്നില്ല",
+   "സന്ദേശം ക്ലോക്ക് അടയാളത്തിൽ കിടക്കുന്നു",
+   "വാട്സാപ്പിൽ ഒന്നും വരുന്നില്ല"
+  ],
+  "gu": [
+   "વોટ્સએપ મેસેજ જતા નથી",
+   "એક જ ટિક દેખાય છે",
+   "વોટ્સએપ ખૂલતું નથી",
+   "વોઇસ નોટ મોકલાતી નથી",
+   "મેસેજ પર ઘડિયાળ અટકેલી રહે છે",
+   "વોટ્સએપ પર કંઈ આવતું નથી"
+  ],
+  "rom": [
+   "whatsapp message nahi ja raha",
+   "ek hi tick aa raha hai",
+   "whatsapp message pokunnilla",
+   "whatsapp thurakkunnilla",
+   "whatsapp ma message jato nathi",
+   "el whatsapp ma yirsil",
+   "el risala mu3allaga fil wats",
+   "ayaw ma-send sa WhatsApp"
+  ]
+ },
+ "printer": {
+  "en": [
+   "my printer won't print from phone",
+   "how to connect Bluetooth earphones",
+   "cast the phone video to TV",
+   "the car speaker will not pair",
+   "my smartwatch isn't linking",
+   "send this document to the printer"
+  ],
+  "ar": [
+   "الطابعة ما تطبع من الجوال",
+   "كيف أوصل سماعة البلوتوث",
+   "أبغى أعرض الفيديو على التلفزيون",
+   "سماعة السيارة ما تقترن",
+   "الساعة الذكية ما تشبك",
+   "أرسل الملف للطابعة"
+  ],
+  "hi": [
+   "फ़ोन से प्रिंट नहीं निकल रहा",
+   "ब्लूटूथ ईयरफ़ोन कैसे जोड़ें",
+   "मोबाइल का वीडियो टीवी पर चलाना है",
+   "गाड़ी का स्पीकर कनेक्ट नहीं होता",
+   "स्मार्ट घड़ी जुड़ नहीं रही",
+   "प्रिंटर को फ़ाइल कैसे भेजें"
+  ],
+  "fil": [
+   "ayaw mag-print galing sa phone",
+   "paano ikonekta ang Bluetooth earphones",
+   "gusto kong ipalabas sa TV",
+   "ayaw mag-pair ng speaker sa kotse",
+   "hindi kumakabit ang smartwatch",
+   "ipadala ang file sa printer"
+  ],
+  "ml": [
+   "ഫോണിൽ നിന്ന് പ്രിന്റ് വരുന്നില്ല",
+   "ബ്ലൂടൂത്ത് ഇയർഫോൺ എങ്ങനെ ഘടിപ്പിക്കും",
+   "ഫോണിലെ വീഡിയോ ടിവിയിൽ കാണണം",
+   "കാറിലെ സ്പീക്കർ കണക്റ്റ് ആകുന്നില്ല",
+   "സ്മാർട്ട് വാച്ച് ഫോണുമായി ചേരുന്നില്ല",
+   "ഫയൽ പ്രിന്ററിലേക്ക് എങ്ങനെ അയക്കും"
+  ],
+  "gu": [
+   "ફોનમાંથી પ્રિન્ટ નીકળતી નથી",
+   "બ્લૂટૂથ ઇયરફોન કેમ જોડવા",
+   "મોબાઇલનો વીડિયો ટીવી પર ચલાવવો છે",
+   "ગાડીનું સ્પીકર કનેક્ટ થતું નથી",
+   "સ્માર્ટ ઘડિયાળ જોડાતી નથી",
+   "પ્રિન્ટરમાં ફાઇલ કેવી રીતે મોકલવી"
+  ],
+  "rom": [
+   "printer connect nahi ho raha",
+   "bluetooth earphone kaise jode",
+   "TV il phone connect cheyyanam",
+   "bluetooth pair aakunnilla",
+   "TV sathe phone jodvo che",
+   "kef awasil el bluetooth",
+   "el tabi3a ma titba3",
+   "paano i-connect sa TV ang phone"
+  ]
+ },
+ "broken": {
+  "en": [
+   "my screen is cracked",
+   "the phone fell in water",
+   "glass is shattered after dropping it",
+   "tea spilled on my mobile",
+   "the back cover glass broke",
+   "it got wet in the rain"
+  ],
+  "ar": [
+   "الشاشة انكسرت",
+   "طاح الجوال في الماي",
+   "القزاز تفتت بعد ما وقع",
+   "انكب الشاي على التلفون",
+   "الغطاء الخلفي مشروخ",
+   "تبلل الهاتف من المطر"
+  ],
+  "hi": [
+   "स्क्रीन टूट गई है",
+   "फ़ोन पानी में गिर गया",
+   "गिरने से काँच चटक गया",
+   "मोबाइल पर चाय गिर गई",
+   "पीछे का शीशा फूट गया",
+   "बारिश में भीग गया"
+  ],
+  "fil": [
+   "basag ang screen ko",
+   "nahulog sa tubig ang phone",
+   "nagkalamat ang salamin pagkabagsak",
+   "natapunan ng kape ang cellphone",
+   "nabiyak ang likod",
+   "nabasa sa ulan ang selpon"
+  ],
+  "ml": [
+   "സ്ക്രീൻ പൊട്ടിപ്പോയി",
+   "ഫോൺ വെള്ളത്തിൽ വീണു",
+   "താഴെ വീണ് ഗ്ലാസ് ചിതറി",
+   "മൊബൈലിൽ ചായ മറിഞ്ഞു",
+   "പുറകിലെ കവർ പിളർന്നു",
+   "മഴയത്ത് നനഞ്ഞു"
+  ],
+  "gu": [
+   "સ્ક્રીન તૂટી ગઈ છે",
+   "ફોન પાણીમાં પડી ગયો",
+   "પડવાથી કાચમાં તિરાડ પડી",
+   "મોબાઇલ પર ચા ઢોળાઈ",
+   "પાછળનો કાચ ફૂટી ગયો",
+   "વરસાદમાં પલળી ગયો"
+  ],
+  "rom": [
+   "screen toot gayi",
+   "phone paani mein gir gaya",
+   "screen potti poyi",
+   "phone vellathil veenu",
+   "phone pani ma padi gayo",
+   "el shasha inkasarat",
+   "ta7 el jawal fil mai",
+   "basag screen, nahulog kasi"
+  ]
+ },
+ "chat": {
+  "en": [
+   "what will the weather be tomorrow",
+   "give me a recipe for biryani",
+   "who won the cricket match",
+   "play some old songs",
+   "tell me a funny joke",
+   "how are you doing today"
+  ],
+  "ar": [
+   "كيف الطقس بكرة",
+   "عطني طريقة المجبوس",
+   "مين فاز في ماتش الكريكيت",
+   "شغل لي أغاني قديمة",
+   "قول لي نكتة",
+   "كيف حالك اليوم"
+  ],
+  "hi": [
+   "कल मौसम कैसा रहेगा",
+   "बिरयानी बनाने की विधि बताओ",
+   "क्रिकेट मैच किसने जीता",
+   "कोई पुराना गाना सुनाओ",
+   "एक चुटकुला सुनाइए",
+   "आज आप कैसे हैं"
+  ],
+  "fil": [
+   "ano ang panahon bukas",
+   "paano magluto ng adobo",
+   "sino ang nanalo sa cricket",
+   "magpatugtog ka ng lumang kanta",
+   "magkuwento ka ng nakakatawa",
+   "kumusta ka naman ngayon"
+  ],
+  "ml": [
+   "നാളെ കാലാവസ്ഥ എങ്ങനെയാണ്",
+   "മീൻ കറി ഉണ്ടാക്കുന്നത് എങ്ങനെ",
+   "ക്രിക്കറ്റ് കളി ആരു ജയിച്ചു",
+   "ഒരു പഴയ പാട്ട് കേൾപ്പിക്കൂ",
+   "ഒരു തമാശ പറയൂ",
+   "ഇന്ന് സുഖമാണോ"
+  ],
+  "gu": [
+   "કાલે હવામાન કેવું રહેશે",
+   "ઢોકળાં બનાવવાની રીત કહો",
+   "ક્રિકેટ મેચ કોણ જીત્યું",
+   "કોઈ જૂનું ગીત સંભળાવો",
+   "એક રમૂજી ટુચકો કહો",
+   "આજે કેમ છો"
+  ],
+  "rom": [
+   "aaj mausam kaisa hai",
+   "biryani ki recipe batao",
+   "innale cricket aaru jayichu",
+   "oru paattu paadamo",
+   "aaje match kon jityu",
+   "shlon el jaw bukra",
+   "goli nukta",
+   "ano ulam mamaya, may recipe ka"
+  ]
+ }
+}
