@@ -1587,7 +1587,7 @@
     },
     {
       "id": "R-178",
-      "rule": "NYC Trains' station sign is a wall of cut tile that spells the nearest saved station, with trains crossing as tile and a bike for a dock",
+      "rule": "NYC Trains' station sign is a wall of cut tile that spells the first saved station, with trains crossing as tile and a bike for a dock",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/nyc-trains/test/unit/wall.test.js",
