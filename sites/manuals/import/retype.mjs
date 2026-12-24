@@ -7,7 +7,7 @@ import { typeFromEvidence } from './model-types.mjs';
 
 const [rowsFile, outFile] = process.argv.slice(2);
 const rows = JSON.parse(readFileSync(rowsFile, 'utf8'))[0].results;
-const limit = Number(process.env.RETYPE_PER_RUN) || 8000;
+const limit = Number(process.env.RETYPE_PER_RUN) || 5000;
 const quote = (s) => `'${String(s).replace(/'/g, "''")}'`;
 
 const sorted = [];

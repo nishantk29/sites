@@ -17,7 +17,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      RETYPE_PER_RUN: '8000'
+      RETYPE_PER_RUN: '5000'
     defaults:
       run: { working-directory: sites/manuals }
     steps:
