@@ -1686,6 +1686,15 @@
     },
     {
       "id": "R-189",
+      "rule": "The Game Night front page shows each game's players, rough length, devices and offline support as icons with a word or number, checked against the game, with little other text",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-190",
       "rule": "Phone Help: every fix is a moving picture checked against the maker's own help page with its date, no step erases the phone, and every language has every sentence",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1694,7 +1703,7 @@
       "note": ""
     },
     {
-      "id": "R-190",
+      "id": "R-191",
       "rule": "Phone Help: the search understands misspelled and mixed-language questions in every language it offers, and a question with no pictures leads to an AI app with the question ready to copy",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1703,8 +1712,17 @@
       "note": ""
     },
     {
-      "id": "R-191",
+      "id": "R-192",
       "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-193",
+      "rule": "Phone Help: a question about a scam, a link, an account or a password is not sent to a phone fix, every answer shows or links to a safety lesson, and the search is scored on questions it never learned from",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
