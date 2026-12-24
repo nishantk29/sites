@@ -1539,6 +1539,15 @@
       "check": "scripts/kit.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-173",
+      "rule": "Policy Receipts becomes a guide to how New York City is governed and what each of the mayor's policies would take, with no scoreboard, every statement sourced and dated; the live tracker stays until the owner approves a preview",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
