@@ -7,6 +7,7 @@
   },
   {
     "host": "nyctrains",
+    "dir": "nyc-trains",
     "name": "NYC Trains",
     "desc": "Shows the next trains at the stations you save, for the subway, LIRR and PATH.",
     "fact": "Subway, LIRR and PATH stations"

@@ -9,7 +9,7 @@ import { BATTLES } from '../../battles/battles.mjs';
 import { STATUS_ORDER, STATUS_LABEL } from '../../promise-tracker/src/score.js';
 import { readCard, cardsCss } from './cards.mjs';
 // A site with a card.json of its own (scripts/cards.mjs) speaks for itself; data/sites.json covers the rest.
-const cards = JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).map((s) => [s, readCard(s.host)]);
+const cards = JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).map((s) => [s, readCard(s.dir ?? s.host)]);
 const sites = cards.map(([s, c]) => (c ? { ...s, name: c.name, desc: c.desc, art: c.art } : s));
 fs.rmSync('public/art/cards', { recursive: true, force: true });
 fs.mkdirSync('public/art/cards', { recursive: true });
