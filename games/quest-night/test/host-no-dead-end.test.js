@@ -2,7 +2,7 @@
 // and physical modes, on rulesVersion 1 and 2. At every step the Host's phone is driven ONLY through hostNav and the
 // same room messages the screen sends. Other players act as themselves when the Host chooses to wait for them.
 // Checked at every step: the big button is disabled only while a choice is missing and its label names it; every
-// disabled step has a skip the room accepts and that moves the game on (the one exception is the Assassin step of a
+// disabled step has a skip the room accepts and that moves the game on (the one exception is the Hunter step of a
 // rulesVersion 1 room, which has no skip in that version); steps with nothing to choose are enabled; every game ends.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -89,7 +89,7 @@ function playGame(g) {
     assert.equal(nav.disabled, !nav.send, 'disabled exactly when there is nothing to send');
     assert.equal(nav.disabled, !!nav.missing, 'disabled exactly while something is missing');
     const useSkipNow = () => rng() < 0.3;
-    const exempt = version === 1 && phase === 'assassin'; // no Assassin skip before rulesVersion 2
+    const exempt = version === 1 && phase === 'assassin'; // no the Hunter skip before rulesVersion 2
 
     if (!nav.disabled) { sendNav(nav); continue; }
     if (!exempt) assert.ok(nav.skip, `game ${g} v${version} ${phase}: disabled "${nav.label}" has no skip`);
@@ -163,10 +163,10 @@ function playGame(g) {
       assert.equal(n2.disabled, false); assert.match(n2.label, /^Check /);
       continue;
     }
-    // the Assassin
+    // the Hunter
     assert.equal(phase, 'assassin');
     if (nav.missing === 'assassin') {
-      assert.equal(nav.label, 'Waiting for the Assassin');
+      assert.equal(nav.label, 'Waiting for the Hunter');
       if (!exempt && useSkipNow()) { useSkip(nav, 'assassin'); if (room.phase === 'over') seen('assassin-skipped'); continue; }
       if (exempt) stats.v1AssassinWait++;
       const aid = Object.keys(room.game.roles).find((id) => room.game.roles[id] === 'assassin');
@@ -176,12 +176,12 @@ function playGame(g) {
     }
     if (!exempt && useSkipNow()) { if (!gm.appRoles) stats.physicalAssassinSkip++; useSkip(nav, 'assassin'); continue; }
     if (nav.missing === 'strike') {
-      assert.match(nav.label, /^Choose who (the Assassin named|to strike)$/);
+      assert.match(nav.label, /^Choose who (the Hunter named|to strike)$/);
       const pool = seats().map((p) => p.id).filter((id) => id !== hostId && !gm.evil?.includes(id));
       ui.strike = shuffled(rng, pool)[0];
       continue;
     }
-    assert.equal(nav.missing, 'hit'); assert.match(nav.label, /^Say if .* was Merlin$/);
+    assert.equal(nav.missing, 'hit'); assert.match(nav.label, /^Say if .* was the Watcher$/);
     ui.hit = rng() < 0.5;
     const n2 = hostNav(viewForPlayer(room, hostId), ui);
     assert.equal(n2.disabled, false); assert.match(n2.label, /^Record: /);
@@ -198,8 +198,8 @@ test('host flow never dead-ends: ~300 seeded games drive only through hostNav, e
   assert.equal(stats.finished, stats.games);
   for (const ph of ['reveal', 'propose', 'vote', 'quest', 'lantern', 'assassin']) assert.ok(stats.byPhase[ph] > 20, `${ph} was exercised`);
   assert.ok(stats.skips > 300, 'the skip chips ran');
-  assert.ok(stats.v1AssassinWait > 0, 'a rulesVersion 1 Assassin wait ran');
-  assert.ok(stats.physicalAssassinSkip > 0, 'a physical Assassin skip ran');
+  assert.ok(stats.v1AssassinWait > 0, 'a rulesVersion 1 the Hunter wait ran');
+  assert.ok(stats.physicalAssassinSkip > 0, 'a physical the Hunter skip ran');
 });
 
 test('host flow never dead-ends: steps with nothing to choose are enabled right away', () => {

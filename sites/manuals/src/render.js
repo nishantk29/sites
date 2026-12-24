@@ -1,5 +1,5 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
-// Worker reads, so nothing here needs a script.
+// Worker reads, so nothing here needs a script. The one it has only moves the drawings.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
@@ -61,7 +61,7 @@ ${icons}
 ${top({ current, q, front: !!hero, icon, theme })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${footer({ credits: 'manuals' })}${EGG_SCRIPT}
+${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -79,6 +79,7 @@ function searchForm({ q = '', names = null, focus = false, compact = false } = {
 }
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const manuals = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? 'manual' : 'manuals'}`;
 
 // Other places to look, carrying the current search where the address allows it. The data layer can pass its own list.
 const archivesFor = (q) => {
@@ -95,7 +96,7 @@ function searchElsewhere(q = '', archives = archivesFor(q)) {
 
 // Brands in a plain list: the name and how many models it has. The whole row is the link.
 export function brandList(brands) {
-  return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count}</span></a></li>`).join('')}</ul>`;
+  return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count.toLocaleString('en-US')}</span></a></li>`).join('')}</ul>`;
 }
 
 // The thumb index down the side of a reference book: every letter, the ones with brands are links.
@@ -107,13 +108,13 @@ function letters(brands, current = '') {
   }).join('')}</ul>`;
 }
 
-const art = (slug) => `<img class="art" src="/art/${slug}.webp" alt="" width="520" height="390" loading="lazy" decoding="async">`;
+// An ink drawing: the finished still from public/art, in the page's own ink. public/ink/play.js moves it.
+const ink = (name, cls, w = 400, h = 300) => `<svg class="${cls}" data-ink="${name}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><use href="/art/${name}.svg#ink"/></svg>`;
+const art = (slug) => ink(slug, 'art');
 
-// The device types, each with its object.
-function typePlate(entries) {
-  const count = new Map();
-  for (const e of entries) count.set(groupOf(e).slug, (count.get(groupOf(e).slug) ?? 0) + 1);
-  return `<ul class="types">${GROUPS.filter((g) => count.get(g.slug)).map((g) => `<li><a href="/t/${g.slug}">${art(g.slug)}<span class="types__name">${g.name}</span><span class="count">${plural(count.get(g.slug), 'model')}</span></a></li>`).join('')}</ul>`;
+// The device types, each with its object. `types` is directory.typeSummary: manuals per type, catalog and library together.
+function typePlate(types) {
+  return `<ul class="types">${GROUPS.filter((g) => types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('')}</ul>`;
 }
 
 // The doc that gets the page's one filled button: English user manual first, then any English doc, then the first doc.
@@ -154,26 +155,26 @@ function brandRow(b) {
   return `<li><a class="row" href="/b/${b.slug}">
   <span class="row__name">${esc(b.name)}</span>
   <span class="row__kind">Brand</span>
-  <span class="row__docs">${plural(b.count, 'model')}</span>${CHEVRON}
+  <span class="row__docs">${manuals(b.count)}</span>${CHEVRON}
 </a></li>`;
 }
 
 const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 
-export function home({ entries, brands }) {
+export function home({ entries, brands, library = null, types = new Map() }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
-  <img class="hero__art" src="/art/hero.webp" alt="" width="1280" height="800" fetchpriority="high">
+  ${ink('hero', 'hero__art', 640, 400)}
   <div class="hero__words">
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="hero__count">${entries.length} models from ${brands.length} brands.</p>
+  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${brands.length} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
 </div></div>`;
   const body = `<section class="block" aria-labelledby="types-h">
   <h2 id="types-h">What is it?</h2>
-  ${typePlate(entries)}
+  ${typePlate(types)}
 </section>
 <section class="block" aria-labelledby="brands-h">
   <h2 id="brands-h">Who made it?</h2>
@@ -183,15 +184,15 @@ ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
 
-export function typePage({ group, entries, brands }) {
+export function typePage({ group, entries, brands, count }) {
   const body = `<section class="top top--art">
   <div><h1>${group.name}</h1>
-  <p class="sub">${plural(entries.length, 'model')} from ${plural(brands.length, 'brand')}</p></div>
-  ${art(group.slug)}
+  <p class="sub">${manuals(count)} from ${plural(brands.length, 'brand')}</p></div>
+  ${art(group.drawing)}
 </section>
 <section class="block" aria-labelledby="t-brands"><h2 id="t-brands">Brands</h2>${brandList(brands)}</section>
-<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models</h2>${rows(entries.map(modelRow))}</section>`;
-  return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals as PDFs from their makers.`, body };
+${entries.length ? `<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
+  return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body };
 }
 
 // Narrowing a long result: each choice is a link, the chosen one says how to undo it.
@@ -209,7 +210,7 @@ function filterRow(label, key, options, chosen, params) {
   return `<div class="filter"><span class="filter__label">${label}</span><ul>${items.join('')}</ul></div>`;
 }
 
-export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null }) {
+export function results({ q, hits, brands = [], suggestions, elsewhere = [], filters = {}, chosen = {}, total = hits.length, page: at = 1, pages = 1, understood = '', best = null, library = [] }) {
   let list;
   const params = new URLSearchParams({ q, ...(chosen.type ? { type: chosen.type } : {}), ...(chosen.brand ? { brand: chosen.brand } : {}) });
   const narrow = filterRow('Type', 'type', filters.types ?? [], chosen.type, params) + filterRow('Brand', 'brand', filters.brands ?? [], chosen.brand, params);
@@ -217,7 +218,7 @@ export function results({ q, hits, brands = [], suggestions, elsewhere = [], fil
   const pager = pages > 1 ? `<nav class="pager" aria-label="Pages">${at > 1 ? step(at - 1, 'Previous') : ''}<span>Page ${at} of ${pages}</span>${at < pages ? step(at + 1, 'Next') : ''}</nav>` : '';
   if (hits.length || brands.length) {
     const found = [brands.length ? plural(brands.length, 'brand') : '', total ? plural(total, 'model') : ''].filter(Boolean).join(' and ');
-    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}`;
+    list = `${best ? `<p class="understood">Best place for this: <a href="${esc(best.url)}" rel="noopener noreferrer">${esc(best.name)}</a></p>` : ''}${understood ? `<p class="understood">Showing ${esc(understood)}</p>` : ''}<p class="sub">${found} found.</p>${narrow}${rows([...brands.map(brandRow), ...hits.map(modelRow)])}${pager}${library.length ? `<section class="block"><h2>More at the Internet Archive</h2><ul class="links">${library.map((r) => `<li><a href="/read/${esc(r.url.split('/details/')[1])}">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}`;
   } else {
     const enc = encodeURIComponent(q);
     const sug = suggestions.length
@@ -280,14 +281,25 @@ ${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
   return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
 
-export function brandPage({ name, models }) {
+// One library manual as a row: the whole row opens its reading page.
+const libraryRow = (r) => `<li><a class="row" href="/read/${esc(r.url.split('/details/')[1])}">
+  <span class="row__name">${esc(r.title)}</span>
+  <span class="row__kind">${esc(TYPE_LABEL[r.kind] ?? r.kind)}</span>
+  <span class="row__from">Internet Archive scan</span>${CHEVRON}
+</a></li>`;
+
+// library: { rows, next } is the library's share for this brand (null when it has none), `slug` for the next-page link.
+export function brandPage({ name, slug, models, library = null, docs = 0 }) {
+  const total = models.length + docs;
+  const more = library?.next ? `<p class="more"><a class="nk-btn nk-btn--secondary" href="/b/${esc(slug)}?after=${encodeURIComponent(library.next)}">Show more</a></p>` : '';
   const body = `<section class="top">
   <p class="crumbs"><a href="/brands">All brands</a></p>
   <h1>${esc(name)}</h1>
-  <p class="sub">${plural(models.length, 'model')}</p>
+  <p class="sub">${manuals(total)}${models.length && docs ? `: ${plural(models.length, 'model')} with the maker's own PDF, ${docs.toLocaleString('en-US')} Internet Archive scans` : ''}</p>
 </section>
-<section class="block">${rows(models.map(modelRow))}</section>`;
-  return { title: `${name} manuals | ${SITE}`, description: `${name} manuals as PDFs, from ${name}'s own site.`, body };
+${models.length ? `<section class="block"><h2>With the maker's own PDF</h2>${rows(models.map(modelRow))}</section>` : ''}
+${library?.rows.length ? `<section class="block"><h2>From the Internet Archive</h2>${rows(library.rows.map(libraryRow))}${more}</section>` : ''}`;
+  return { title: `${name} manuals | ${SITE}`, description: `${name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body, noindex: Boolean(library?.after) };
 }
 
 export function brandsPage({ brands, letter = '' }) {
@@ -298,7 +310,7 @@ export function brandsPage({ brands, letter = '' }) {
   <p class="sub">${plural(letter ? shown.length : brands.length, 'brand')}</p>
 </section>
 <section class="block">${letters(brands, letter)}${letter ? brandList(shown) : ''}</section>`;
-  return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand in the catalog, by first letter.', body, current: letter ? '' : '/brands' };
+  return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand, by first letter.', body, current: letter ? '' : '/brands' };
 }
 
 const THEMES = [

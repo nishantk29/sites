@@ -1,4 +1,4 @@
-// Clue Board shell: home, join, lobby, editor and rules screens, and the three ways to play:
+// Top Rung shell: home, join, lobby, editor and rules screens, and the three ways to play:
 //   room    the Host's device runs a room; players join on their own phones with a 6-letter code
 //   tv      a read-only screen for a laptop on the TV (shows the board, never an answer)
 //   local   one device, no network: the Host judges and taps who buzzed (works offline)
@@ -10,7 +10,7 @@ import { connect } from './net.js';
 import { session, local as localStore } from './store.js';
 import { loadStarter, pool, editorScreen } from './editor.js';
 import { gameScreen } from './game-ui.js';
-import { COLS } from './engine.js';
+import { COLS, VERSION } from './engine.js';
 import { deal } from './content.js';
 import { guardLeave } from './play.js';
 import { loadFresh, freshLine } from './fresh.js';
@@ -21,19 +21,21 @@ import * as device from '../rooms/device.js';
 
 const app = document.getElementById('app');
 const S = { screen: 'home', starter: { categories: [], finals: [] }, st: null, conn: null, localRoom: null, hostId: null, kind: null, error: '', net: 'online', joinCode: '', starterLoaded: false, fresh: [], freshState: 'idle', received: 0, cue: null };
-// Clue Board keeps its own room rules (the Host judges and doesn't play, teams, a TV screen), but its views use the
+// Top Rung keeps its own room rules (the Host judges and doesn't play, teams, a TV screen), but its views use the
 // same lobby fields as packages/rooms, so the shared room bar, code card and late-joiner note work on it.
 const shim = () => ({ S: { view: S.st, net: S.net, received: S.received }, send: (m) => S.conn?.send(m) });
 const PREFS = ['fx', 'buzz', 'awake']; // no timer here, so no sound setting
 // A short buzz when this phone may act: the buzzers just opened for me, or I just got control of the board.
 function cue(st) {
   const g = st?.game; const me = st?.me?.unit;
-  const now = !g || !me ? null : g.phase === 'clue' && g.cur?.open && !g.cur.buzzed && !g.cur.locked.includes(me) ? `open:${g.round}:${g.cur.col}:${g.cur.row}:${g.cur.locked.length}` : g.phase === 'board' && g.control === me ? `pick:${g.round}:${g.board.flat().filter((c) => c.used).length}` : null;
+  const mayBuzz = g?.cur?.open && !g.cur.buzzed && !g.cur.locked.includes(me) && (g.phase === 'tie' ? g.cur.tied.includes(me) : g.control !== me);
+  const used = () => g.board.flatMap((c) => c.cells).filter((c) => c.used).length;
+  const now = !g || !me ? null : mayBuzz ? `open:${g.round}:${g.cur.col}:${g.cur.row}:${g.cur.locked.length}` : g.phase === 'board' && g.control === me ? `turn:${g.round}:${used()}` : null;
   if (now && S.cue !== null && now !== S.cue) device.buzz([60, 40, 60]);
   S.cue = now || '';
 }
 
-// The starter clues hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
+// The starter questions hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
 const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
 // Fresh categories are a bonus: started in the background, never awaited, and the built-in set is what a game uses until they arrive.
 function needFresh() {
@@ -68,7 +70,7 @@ function newLocal() {
 }
 function resumeLocal() {
   const room = localStore.load();
-  if (!room) return false;
+  if (!room || (room.game && room.game.v !== VERSION)) return false;
   S.kind = 'local'; S.localRoom = room; S.hostId = room.players.find((p) => p.host)?.id;
   S.screen = room.game ? 'play' : 'lobby';
   return true;
@@ -130,11 +132,11 @@ function leave() {
 // ---- screens ----
 function home() {
   const saved = localStore.load();
-  const resume = saved?.game && saved.phase !== 'lobby';
+  const resume = saved?.game?.v === VERSION && saved.phase !== 'lobby';
   // Parsed from the kit's template with fixed text only (no player text), so the page never builds HTML from what someone typed.
   const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-    title: 'Clue Board',
-    tagline: 'A trivia game for a group. One person hosts and reads the clues. Everyone else buzzes in from their own phone.',
+    title: 'Top Rung',
+    tagline: 'A trivia game for a group. One person hosts and reads the questions. Everyone else buzzes in from their own phone.',
     players: `For up to ${MAX_PLAYERS} players, plus a Host`,
     mascot: MASCOT,
     primary: { label: 'Host a game', act: 'host', note: 'Run the game on this phone or a laptop. Everyone joins on their own phone.' },
@@ -142,7 +144,7 @@ function home() {
       { label: 'Join a game', act: 'join', note: 'Type the room code from the Host’s screen.' },
       { label: 'Play on one phone', act: 'local', note: 'No network needed. The Host taps who called out first.' },
       resume ? { label: 'Resume one-phone game', act: 'resume' } : null,
-      { label: 'Edit clues', act: 'editor', note: 'Write your own board, or change the starter clues.' },
+      { label: 'Edit questions', act: 'editor', note: 'Write your own ladders, or change the starter ones.' },
     ].filter(Boolean),
   }), 'text/html').body.firstElementChild);
   const acts = {
@@ -166,20 +168,19 @@ function how() {
   const b = (t) => h('strong', {}, t);
   const p = (...kids) => h('p', { class: 'lede' }, ...kids);
   return screen([title('How to play'),
-    h('p', { class: 'lede goal' }, 'Have the highest score after the final clue.'),
-    p('One person is the Host. The Host taps ', b('Host a game'), ', runs the game on a phone or laptop, reads the clues out loud and judges the answers, but doesn’t play.'),
-    p('Everyone else joins on their own phone: tap ', b('Join a game'), ' and type the room code from the Host’s screen. To play with just one phone, the Host taps ', b('Play on one phone'), ' and taps the name of whoever calls out first. When everyone is in, the Host taps ', b('Start game'), '.')],
+    h('p', { class: 'lede goal' }, 'Have the most points when every ladder has been climbed.'),
+    p('One person is the Host. The Host taps ', b('Host a game'), ', reads the questions out loud and judges the answers, but doesn’t play.'),
+    p('Everyone else joins on their own phone: tap ', b('Join a game'), ' and type the room code from the Host’s screen. To play with just one phone, the Host taps ', b('Play on one phone'), '. When everyone is in, the Host taps ', b('Start game'), '.')],
     [h('ol', { class: 'steps' },
-      h('li', {}, 'The player in control picks a clue from the board. A random player picks first.'),
-      h('li', {}, 'The Host reads the clue out loud, then taps ', b('Open buzzers'), '.'),
-      h('li', {}, 'Tap ', b('Buzz in'), ' on your phone. Whoever buzzes first answers out loud.'),
-      h('li', {}, 'If you’re right, the Host taps ', b('Right'), '. You win the clue’s value and pick the next clue.'),
-      h('li', {}, 'If you’re wrong, the Host taps ', b('Wrong'), '. You lose the clue’s value, and the buzzers open for everyone else.'),
-      h('li', {}, 'If nobody gets it, the Host taps ', b('Reveal answer'), '. Nobody scores.')),
-    h('p', { class: 'muted example' }, 'For example, Priya picks Space for $400: “Galileo spotted four big moons circling this gas giant.” Sam buzzes first and says Saturn. The Host taps ', b('Wrong'), ', so Sam loses $400 and the buzzers open again. Priya buzzes and says Jupiter. The Host taps ', b('Right'), ', so Priya wins $400 and picks next.'),
-    p('A few clues are secret wager clues. If you pick one, only you play it. You wager from $5 up to your score, or up to the board’s top value ($1,000, or $2,000 in round 2) if your score is lower. If you’re right you win your wager, and if you’re wrong you lose it.'),
-    p('Round 2 doubles every value, and the lowest score picks first. After the last round comes the final clue. Everyone with more than $0 makes a secret wager of up to their whole score and writes their answer on paper. The Host judges from the lowest score up, and the highest score wins. If nobody ends above $0, nobody wins. If the Host sets or changes a player’s wager, every phone shows it.'),
-    p('In teams, each team shares one score, and if one player misses, the whole team is locked out of that clue.'),
+      h('li', {}, 'There are six ladders, one for each subject, with five questions from easy at the bottom to hard at the top.'),
+      h('li', {}, 'On your turn, pick a ladder. The Host reads its next question, and you answer out loud.'),
+      h('li', {}, 'Right: the rung’s points go in your pot. Tap ', b('Bank'), ' to keep them, or ', b('Climb'), ' to try the next rung.'),
+      h('li', {}, 'Wrong: your pot is gone. Everyone else can ', b('Buzz in'), ', and the first right answer takes the pot and the rung.'),
+      h('li', {}, 'Answer the top rung and your whole pot is doubled.'),
+      h('li', {}, 'Then it is the next player’s turn. A wrong buzz costs nothing, but you can’t try that question again.')),
+    h('p', { class: 'muted example' }, 'For example, Priya climbs Space. She gets the 1 and the 2, so 3 points are in her pot. She climbs for 3 more and misses. Sam buzzes, gets it right and takes 6 points.'),
+    p('A short game is one board. A long game has two, and the second is worth double, starting with whoever is behind. A tie at the end is settled by one more question: the first right buzz wins.'),
+    p('In teams, each team shares one pot and one score.'),
     h('div', { class: 'spacer' }), btn('Back', () => { S.screen = S.back || 'home'; render(); }, 'primary')]);
 }
 
@@ -213,9 +214,9 @@ function roomLobby() {
     h('div', { class: 'f-btn-row' }, opt('Everyone for themselves', !teams, () => api.send({ type: 'settings', mode: 'players' })), opt('Teams', teams, () => api.send({ type: 'settings', mode: 'teams' }))),
     teams ? h('div', { class: 'f-btn-row' }, [2, 3, 4].filter((n) => n <= MAX_TEAMS).map((n) => opt(`${n} teams`, L.settings.teams === n, () => api.send({ type: 'settings', teams: n })))) : null,
     h('div', { class: 'f-btn-row' }, opt('Two rounds', rounds === 2, () => { S.rounds = 2; render(); }), opt('One round', rounds === 1, () => { S.rounds = 1; render(); })),
-    h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} final clues ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
+    h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} tie-break questions ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
     h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
-    btn('Edit clues', () => { S.screen = 'editor'; render(); }),
+    btn('Edit questions', () => { S.screen = 'editor'; render(); }),
     h('p', { class: 'muted' }, `To show the board on a TV, open ${location.origin}/#tv=${code} on a laptop connected to it. The TV never shows an answer.`));
   // The Host judges and does not play, so the Host is not listed: the heading counts exactly the rows below it.
   const seatedPlayers = L.players.filter((p) => !p.host);
@@ -224,7 +225,7 @@ function roomLobby() {
       [...Array(L.settings.teams).keys()].map((i) => h('option', { value: i + 1, selected: p.team === i + 1 }, `Team ${i + 1}`))) : null }));
   const seated = seatedPlayers.length;
   const view = lobbyView({
-    code, url: joinUrl(code), gameName: 'Clue Board', players, count: seated, min: 2, max: MAX_PLAYERS, isHost: host,
+    code, url: joinUrl(code), gameName: 'Top Rung', players, count: seated, min: 2, max: MAX_PLAYERS, isHost: host,
     settings: host ? settings : null, countLabel: `Players (${seated} of ${MAX_PLAYERS})`, bar: roomBar(shim()), error: S.error,
     blurb: host ? 'You judge the answers and don’t play, so you aren’t in the count.' : `You’re in room ${code}. The game starts when the Host taps Start game.`,
     startLabel: 'Start game', onStart: () => startGame(api, poolNow, rounds), onRemove: (p) => api.send({ type: 'kick', id: p.id }),
@@ -236,7 +237,7 @@ function roomLobby() {
 function tvLobby() {
   const st = S.st; const L = st.lobby;
   const seated = L.players.filter((p) => !p.host);
-  return screen([title('Lobby'), codeCard({ code: L.code, url: joinUrl(L.code), gameName: 'Clue Board' })],
+  return screen([title('Lobby'), codeCard({ code: L.code, url: joinUrl(L.code), gameName: 'Top Rung' })],
     [h('h3', { class: 'sub' }, `Players (${seated.length} of ${MAX_PLAYERS})`), seated.length ? playerRows(seated.map((p) => ({ id: p.id, name: p.name })), {}) : h('p', { class: 'muted' }, 'Nobody has joined yet.')], { cls: 'rm lobby' });
 }
 
@@ -271,9 +272,9 @@ function lobby() {
       h('div', { class: 'f-btn-row' }, opt('Everyone for themselves', !teams, () => api.send({ type: 'settings', mode: 'players' })), opt('Teams', teams, () => api.send({ type: 'settings', mode: 'teams' }))),
       teams ? h('div', { class: 'f-btn-row' }, [2, 3, 4].filter((n) => n <= MAX_TEAMS).map((n) => opt(`${n} teams`, L.settings.teams === n, () => api.send({ type: 'settings', teams: n })))) : null,
       h('div', { class: 'f-btn-row' }, opt('Two rounds', rounds === 2, () => { S.rounds = 2; localSettingRounds(2); }), opt('One round', rounds === 1, () => { S.rounds = 1; localSettingRounds(1); })),
-      h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} final clues ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
+      h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} tie-break questions ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
       h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
-      btn('Edit clues', () => { S.screen = 'editor'; render(); }));
+      btn('Edit questions', () => { S.screen = 'editor'; render(); }));
     if (S.error) out.push(h('p', { class: 'error', role: 'alert' }, S.error));
     out.push(h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: () => startGame(api, poolNow, rounds) }, 'Start game'));
   }
@@ -319,6 +320,7 @@ function build() {
 }
 function render() {
   keepFocus(() => app.replaceChildren(build()));
+  document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);
 }

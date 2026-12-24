@@ -42,7 +42,7 @@ async function table() {
   return { room, host, hostId: view(host).me.id, rev: () => view(host).rev };
 }
 
-// Walks a fresh table through an election the Host can see: a Chancellor, every voter Aye, so the room is in legislation.
+// Walks a fresh table through an election the Host can see: a Steward, every voter Aye, so the room is in legislation.
 async function toLegislation() {
   const t = await table();
   const g = () => t.room.room.game;
@@ -73,17 +73,17 @@ test('a Host tap with the current rev is accepted; with no rev it is still accep
   assert.equal(last(t.host, 'error'), undefined, 'no error for a tap with no rev');
 });
 
-test('double Random Discard: the Chancellor’s choice is skipped exactly once, one policy is enacted', async () => {
+test('double Random Discard: the Steward’s choice is skipped exactly once, one policy is enacted', async () => {
   const t = await toLegislation();
   assert.equal(t.g().cardsApp, true); assert.equal(t.g().leg, 'speaker');
   const enacted = () => t.g().reform + t.g().decree;
   const e0 = enacted();
   const r = t.rev();
   await send(t.room, t.host, { type: 'skip', rev: r }); // Random Discard, first tap: the Speaker's policy goes
-  assert.equal(t.g().leg, 'chancellor', 'the Chancellor now has the choice');
+  assert.equal(t.g().leg, 'chancellor', 'the Steward now has the choice');
   const mid = json(t.room.room);
   await send(t.room, t.host, { type: 'skip', rev: r }); // Random Discard, second tap on the old view
-  assert.equal(json(t.room.room), mid, 'the second tap did not act on the Chancellor’s step');
+  assert.equal(json(t.room.room), mid, 'the second tap did not act on the Steward’s step');
   assert.equal(enacted(), e0, 'nothing enacted yet');
   assert.equal(t.g().leg, 'chancellor');
   await send(t.room, t.host, { type: 'skip', rev: t.rev() }); // Random Enact, once, on the current view

@@ -47,3 +47,6 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 - [ ] 390px and 1280px: no horizontal overflow, nothing clipped (room code, header chips, buttons), taps 44px or more.
 - [ ] `npm test` here and at the repo root are green.
 - [ ] Screenshot review of home, lobby, rules, a sheet, 404 and print at phone and desktop widths.
+
+## The day vote on phones (2026-12-23)
+By day each player's phone leads with what to do now. At the vote step, living players on their own phones tap who they want out; picks stay hidden until everyone is in, or the Host shows them. The Host still taps who is out, and pointing works as before. The ballot lives beside the room (`src/ballot.js`), so it is not an Undo step, does not change saved rooms and never reaches the TV.

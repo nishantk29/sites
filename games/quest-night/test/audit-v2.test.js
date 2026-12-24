@@ -47,7 +47,7 @@ test('percival-order: the two candidates come in a per-game random order, stable
     firsts.add(t.room.game.roles[a[0]]);
     if (t.ids.indexOf(a[0]) < t.ids.indexOf(a[1])) seatOrder++; n++;
   }
-  assert.deepEqual([...firsts].sort(), ['merlin', 'morgana'], 'Merlin is not always first, nor Morgana');
+  assert.deepEqual([...firsts].sort(), ['merlin', 'morgana'], 'The Watcher is not always first, nor the Mimic');
   assert.ok(seatOrder > 10 && seatOrder < n - 10, `not seat order (${seatOrder}/${n})`);
 });
 
@@ -57,14 +57,14 @@ test('percival-order: the order key never reaches any view', () => {
   assert.ok(!JSON.stringify(viewForScreen(t.room)).includes('"order"'));
 });
 
-test('knowledge-order: Merlin and Evil lists are not in seat order either', () => {
+test('knowledge-order: the Watcher and Evil lists are not in seat order either', () => {
   let seatOrder = 0; let n = 0;
   for (let seed = 1; seed <= 60; seed++) {
     const t = started(10, { settings: { merlin: true }, seed });
     const m = viewForPlayer(t.room, roleOf(t, 'merlin')).me.sees.map((k) => k.id);
     if (m.every((id, i) => i === 0 || t.ids.indexOf(m[i - 1]) < t.ids.indexOf(id))) seatOrder++; n++;
   }
-  assert.ok(seatOrder < n * 0.5, `Merlin list sorted by seat ${seatOrder}/${n}`);
+  assert.ok(seatOrder < n * 0.5, `The Watcher list sorted by seat ${seatOrder}/${n}`);
 });
 
 test('old-game-order: a game dealt before the order key existed still shows its knowledge lists', () => {
@@ -73,22 +73,22 @@ test('old-game-order: a game dealt before the order key existed still shows its 
   assert.equal(viewForPlayer(t.room, roleOf(t, 'percival')).me.sees.length, 2);
 });
 
-test('assassin-phase-oberon: Evil never learn who Oberon is at the strike, and Oberon learns no one', () => {
+test('assassin-phase-oberon: Evil never learn who the Stray is at the strike, and the Stray learns no one', () => {
   const t = started(8, { settings: { merlin: true, oberon: true } });
   toAssassin(t);
   const ob = roleOf(t, 'oberon'); const as = roleOf(t, 'assassin');
   for (const id of t.ids) {
     const g = viewForPlayer(t.room, id).game;
-    if (t.room.game.roles[id] === 'oberon') assert.ok(!g.evil && !g.assassin, 'Oberon sees nobody');
+    if (t.room.game.roles[id] === 'oberon') assert.ok(!g.evil && !g.assassin, 'The Stray sees nobody');
     else if (['assassin', 'minion'].includes(t.room.game.roles[id])) {
-      assert.ok(!g.evil.includes(ob), 'Oberon is not listed to the team');
+      assert.ok(!g.evil.includes(ob), 'The Stray is not listed to the team');
       assert.ok(g.evil.includes(id) && g.evil.includes(as) && g.assassin === as);
     } else assert.ok(!g.evil, 'Loyal players see no Evil list');
   }
   assert.ok(!viewForScreen(t.room).game.evil);
 });
 
-test('strike-no-oracle: the Assassin may name any other player; a refusal never tells them a side', () => {
+test('strike-no-oracle: the Hunter may name any other player; a refusal never tells them a side', () => {
   const t = started(8, { settings: { merlin: true, oberon: true } });
   toAssassin(t);
   const as = roleOf(t, 'assassin'); const ob = roleOf(t, 'oberon');
@@ -99,14 +99,14 @@ test('strike-no-oracle: the Assassin may name any other player; a refusal never 
   assert.equal(t.room.game.winner, 'good');
 });
 
-test('assassin-skip: the host can move an absent Assassin along with a random strike (rulesVersion 2)', () => {
+test('assassin-skip: the host can move an absent the Hunter along with a random strike (rulesVersion 2)', () => {
   const t = started(7);
   toAssassin(t);
   assert.ok(act(t.room, t.ids[1], { type: 'skip', id: roleOf(t, 'assassin') }).error, 'host only');
   must(act(t.room, t.host, { type: 'skip', id: roleOf(t, 'assassin') }, seeded(5)));
   assert.equal(t.room.phase, 'over');
   assert.notEqual(t.room.game.target, roleOf(t, 'assassin'));
-  assert.ok(t.room.log.some((m) => m.kind === 'host' && /Assassin/.test(m.text)));
+  assert.ok(t.room.log.some((m) => m.kind === 'host' && /the Hunter/.test(m.text)));
 });
 
 test('assassin-skip: rooms still on rulesVersion 1 keep the old behaviour', () => {
@@ -114,7 +114,7 @@ test('assassin-skip: rooms still on rulesVersion 1 keep the old behaviour', () =
   assert.ok(act(t.room, t.host, { type: 'skip', id: roleOf(t, 'assassin') }).error);
 });
 
-test('assassin-skip: physical roles skip to no strike (the Servants survive); rooms on rulesVersion 1 refuse', () => {
+test('assassin-skip: physical roles skip to no strike (the Company survives); rooms on rulesVersion 1 refuse', () => {
   const t = lobby(7); must(act(t.room, t.host, { type: 'mode', mode: { play: 'physical' } }));
   must(act(t.room, t.host, { type: 'start' }, t.rng)); must(act(t.room, t.host, { type: 'skipReveal' }));
   for (let q = 0; q < 3; q++) {
@@ -181,7 +181,7 @@ test('good-never-sabotages: a Loyal phone that sends Sabotage counts as Success,
 });
 
 test('five-rejections: the fifth rejection in a row ends the game for Evil; a tie is a rejection', () => {
-  const t = started(6);
+  const t = started(6); t.room.rulesVersion = 2; // rooms made before the eight-days rule
   for (let i = 0; i < 5; i++) { propose(t); voteAll(t, (id) => t.ids.indexOf(id) < 3); } // 3-3 every time
   assert.equal(t.room.phase, 'over');
   assert.equal(t.room.game.winner, 'evil'); assert.equal(t.room.game.reason, 'rejects');
@@ -205,7 +205,7 @@ test('quest-four: two sabotage cards are needed at 7+, one at 6', () => {
   }
 });
 
-test('no-assassin: Good wins at once on three successes when Merlin is off', () => {
+test('no-assassin: Good wins at once on three successes when the Watcher is off', () => {
   const t = started(5, { settings: { merlin: false } });
   for (let q = 0; q < 3; q++) { propose(t); voteAll(t, true); for (const id of t.room.game.team) must(act(t.room, id, { type: 'play', sabotage: false })); }
   assert.equal(t.room.phase, 'over'); assert.equal(t.room.game.winner, 'good');
@@ -309,7 +309,7 @@ test('quest-cards-private: nobody sees who played what; players see counts only'
   for (const id of t.ids) { const g = viewForPlayer(t.room, id).game; assert.deepEqual(g.played, [a]); assert.ok(!JSON.stringify(g).includes('"cards"')); }
 });
 
-test('skip-every-phase: with the leader, a voter, a team member, the Lantern holder and the Assassin all opened, the host can always move on', () => {
+test('skip-every-phase: with the leader, a voter, a team member, the Lantern holder and the Hunter all opened, the host can always move on', () => {
   const t = started(7, { house: { lantern: true } });
   const { room } = t; const open = (id) => must(act(room, t.host, { type: 'kick', id }, t.rng));
   const L = room.game.lantern.holder;
@@ -342,7 +342,7 @@ test('undo-after-over: from the end screen the host can go back on purpose; ever
   assert.ok(viewForPlayer(t.room, t.ids[1]).game.roles, 'the end screen shows every role');
   assert.deepEqual(act(t.room, t.host, { type: 'undo' }), { error: 'Unknown action.' }, 'the reducer has no Undo of its own');
   assert.ok(t.L.history().canUndo);
-  assert.equal(t.L.undoStep(), 'The Assassin’s strike'); t.room = t.L.room;
+  assert.equal(t.L.undoStep(), 'The Hunter’s strike'); t.room = t.L.room;
   assert.equal(t.room.phase, 'assassin');
   for (const id of t.ids) assert.ok(!viewForPlayer(t.room, id).game.roles, 'roles are hidden again');
   assert.deepEqual(t.room.undo, []);

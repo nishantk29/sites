@@ -141,10 +141,10 @@ export function redoTarget(events, cursor) {
 const VERB = {
   start: () => 'The deal', restart: () => 'Restart', skipReveal: () => 'Skipping the reveal', ready: () => 'The reveal',
   propose: () => 'The party proposal', vote: () => 'The vote', tally: () => 'The vote count', play: () => 'The quest', questResult: () => 'The quest result',
-  examine: () => 'The Lantern', strike: () => 'The Assassin’s strike', strikeResult: () => 'The Assassin’s strike',
+  examine: () => 'The Lantern', strike: () => 'The Hunter’s strike', strikeResult: () => 'The Hunter’s strike',
   again: () => 'Play again', abandon: () => 'Ending the game',
 };
-const SKIP = { reveal: (n) => `${n}’s reveal`, propose: () => 'Passing the crown', vote: (n) => `Skipping ${n}’s vote`, quest: (n) => `Playing ${n}’s card`, lantern: () => 'Skipping the Lantern', assassin: () => 'Skipping the Assassin' };
+const SKIP = { reveal: (n) => `${n}’s reveal`, propose: () => 'Passing the crown', vote: (n) => `Skipping ${n}’s vote`, quest: (n) => `Playing ${n}’s card`, lantern: () => 'Skipping the Lantern', assassin: () => 'Skipping the Hunter' };
 export function stepLabel(ev, room) {
   if (!ev) return '';
   const name = room?.players?.find((p) => p.id === ev.m?.id)?.name || 'a player';

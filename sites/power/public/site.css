@@ -406,3 +406,102 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .dash>.fig__src{padding-right:max(var(--side),calc(100% - var(--side) - var(--measure)))}
 /* a link inside a sentence is underlined, so it does not rely on colour */
 .fig__src a,.note a,.foot a,.srcs__meta a{text-decoration:underline;text-underline-offset:3px}
+
+/* The grid pages: one full band of colour per stop along the way, words on the measure. */
+.dash>.stop{display:grid;gap:var(--s3);justify-items:start;background:var(--tint);padding-top:var(--s7);padding-bottom:var(--s7);scroll-margin-top:var(--bar-h)}
+.stop>*{max-width:44rem;margin:0;text-wrap:pretty}
+.stop h2{font-size:var(--fs-title2);line-height:var(--lh-title2)}
+.stop a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.stop .src{font-size:var(--fs-sub);color:var(--ink-2)}
+.lesson .next{margin-top:0}
+/* the voltage picture: each stretch of the line is a link */
+.dash__head>.volts{max-width:60rem;margin:var(--s5) 0 0;display:grid;gap:var(--s2)}
+.volts svg{display:block;width:100%;height:clamp(8rem,18vw,13rem);overflow:visible}
+.volts rect{fill:transparent}
+.volts path{fill:none;stroke:var(--on-brand);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.volts a:hover rect,.volts a:focus-visible rect{fill:rgb(255 255 255 / .14)}
+.volts a:focus-visible{outline:3px solid #fff}
+.volts__stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);list-style:none;margin:0;padding:0}
+@media (min-width:740px){.volts__stops{grid-template-columns:repeat(6,minmax(0,1fr));gap:0}}
+.volts__stops a{display:grid;justify-items:center;align-content:center;min-height:var(--control-h);text-align:center;color:var(--on-brand);text-decoration:none}
+.volts__stops a:hover b{text-decoration:underline;text-underline-offset:3px}
+.volts__stops a:focus-visible{outline:3px solid #fff}
+.volts__stops span,.volts figcaption{font-size:var(--fs-sub);color:var(--on-brand-2)}
+/* the voltage slider */
+.queue{margin:var(--s4) 0 0;display:grid;gap:var(--s3);max-width:24rem}
+.queue svg{display:block;width:100%;height:auto}
+.queue__run{fill:#9ce0c8;background:#9ce0c8}
+.queue__wait{fill:#ffe08a;background:#ffe08a}
+.queue__gone{fill:#ffb08a;background:#ffb08a}
+.queue__rest{fill:rgb(255 255 255 / .25)}
+.queue figcaption{font-size:var(--fs-sub);color:var(--on-brand-2)}
+.queue__key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);list-style:none;margin:0 0 var(--s2);padding:0;color:var(--on-brand)}
+.queue__key i{display:inline-block;width:.8em;height:.8em;margin-right:var(--s2)}
+.slide{display:grid;gap:var(--s3);margin-block:var(--s4)}
+.slide label{font-weight:600}
+.slide output{font-family:var(--font-display);font-size:var(--fs-title2);margin-left:var(--s2)}
+.slide input{width:100%;min-height:var(--control-h);accent-color:#fff}
+.slide__svg{display:block;width:100%;height:auto}
+.slide__bar{fill:#9ce0c8}
+.slide__bar--heat{fill:#ffb08a}
+.slide__nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:0;font-variant-numeric:tabular-nums}
+.slide__nums dt{font-size:var(--fs-sub);color:var(--on-brand-2)}
+.slide__nums dd{margin:0;font-family:var(--font-display);font-size:var(--fs-title1);font-weight:800}
+.slide__nums div:first-child dd{color:#9ce0c8}
+.slide__nums div:last-child dd{color:#ffb08a}
+.slide input:focus-visible{outline:3px solid #fff}
+/* on a laptop, use the width: the heading stands beside its words, and the slider beside the page's opening */
+@media (min-width:900px){
+  .dash>.stop{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--s7);align-content:start}
+  .stop>*{grid-column:2}
+  .stop>h2{grid-column:1;grid-row:1/span 3;align-self:start}
+  .lesson .dash__head:has(.slide,.queue){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-content:start}
+  .dash__head:has(.slide,.queue)>*{grid-column:1}
+  .dash__head>.slide,.dash__head>.queue{grid-column:2;grid-row:1/span 3;margin:0}
+  .dash__head>.volts{max-width:none}
+}
+
+/* Where you are inside a part */
+.pw-steps ol{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;margin:0;padding:0}
+.pw-steps li{font-size:var(--fs-sub);margin:0}
+.pw-steps a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--on-brand-2);text-decoration:none}
+.pw-steps a[aria-current]{color:var(--on-brand);font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.pw-steps a:hover{color:var(--on-brand)}
+.pw-steps a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dash>.pw-steps{background:var(--brand)}
+/* The start page: one full area of colour per part */
+.path{list-style:none;margin:0;padding:0;display:contents}
+.dash .part{display:grid;gap:var(--s5);background:var(--tint);color:var(--ink);padding:var(--s7) var(--side);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);margin:0;position:relative}
+.part__q{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:700}
+.part img{display:block;width:100%;max-width:36rem;height:clamp(10rem,30vw,18rem);object-fit:contain;margin:0 auto}
+.part__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
+.part__words>*{margin:0;max-width:36rem}
+.part__n{font-size:var(--fs-sub);color:var(--ink-2)}
+.part h2{font-size:var(--fs-title1);line-height:var(--lh-title1)}
+.part__pages{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;padding:0}
+.part__pages a,.part__go{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.part .nk-btn--primary{text-decoration:none}
+@media (min-width:900px){.dash .part{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-items:center}}
+@media (max-width:479px){.dash>.pw-sections ul,.nk-textpage>.pw-sections ul{gap:0 var(--s3)}.dash>.pw-sections a,.nk-textpage>.pw-sections li a{font-size:var(--fs-foot,.8125rem)}}
+
+/* Keeping it on: the balance needle, and the order plants are called in */
+.bal{margin:0;display:grid;gap:var(--s3);justify-items:start}
+.bal[hidden]{display:none}
+.bal input{margin:0;width:100%;max-width:30rem;height:52px;accent-color:var(--on-brand)}
+.bal svg{width:100%;max-width:26rem;fill:none;stroke-linecap:round}
+.bal__arc{stroke:var(--on-brand-2);stroke-width:8}
+.bal__ok{stroke:#9ce0c8;stroke-width:14}
+.bal__needle{stroke:var(--on-brand);stroke-width:6}
+.bal__hub{fill:var(--on-brand)}
+.bal output{font-weight:600}
+.bal figcaption{font-size:var(--fs-sub);color:var(--on-brand-2)}
+.stack,.who{list-style:none;padding:0;display:grid;gap:var(--s2);width:100%}
+.stack li{display:grid;gap:var(--s1);background:var(--tint);padding:var(--s3) var(--s4)}
+.stack li:nth-child(1){width:55%;min-width:14rem}.stack li:nth-child(2){width:70%}.stack li:nth-child(3){width:85%}
+.who li{display:grid;gap:var(--s1);padding:var(--s3) var(--s4);background:var(--on-brand);color:var(--brand);position:relative}
+.who li+li{margin-top:var(--s4)}
+.who li+li::before{content:"";position:absolute;left:var(--s6);bottom:100%;height:var(--s5);border-left:3px solid var(--on-brand)}
+.who--over li{background:none;color:var(--on-brand);border:2px solid var(--on-brand-2)}
+.who--over li+li{margin-top:0}
+.who--over li+li::before{content:none}
+@media (min-width:740px){.who{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s5)}.dash__head>.who{max-width:none}.who li+li{margin-top:0}.who li+li::before{left:auto;right:100%;bottom:auto;top:50%;width:var(--s5);height:0;border:0;border-top:3px solid var(--on-brand)}.who--over li+li::before{content:none}}

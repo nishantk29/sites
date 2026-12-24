@@ -1,15 +1,19 @@
-// Number Path for the seeded playthrough harness (packages/playthrough). Each seed generates a puzzle; the checks prove
-// it has exactly one solution, and a bot then plays it through checkMove: mostly the right cell, sometimes a wrong but
-// allowed one, backing up when stuck. Because the puzzle is unique, any full path checkMove accepts must be the answer.
-import { generate, countSolutions, neighbors, checkMove, isSolved, hashString } from '../public/js/engine.js';
+// Threestep for the seeded playthrough harness (packages/playthrough). Each seed makes a puzzle; the checks prove it has
+// exactly one solution, and a bot then plays it through checkMove: mostly the right square, sometimes a wrong but
+// allowed one, backing up when stuck.
+import { generate, solve, neighbors, checkMove, isSolved, hashString, LEVELS } from '../public/js/engine.js';
 import { pickOne } from '../../../packages/playthrough/index.mjs';
 
 const onTrack = (s) => s.path.every((cell, k) => cell === s.puzzle.solution[k]);
+const levels = Object.keys(LEVELS);
 
 export default {
   name: 'number-path',
   stepCap: 20000,
-  create: (seed) => ({ puzzle: generate(hashString(seed)), path: [] }),
+  create: (seed) => {
+    const puzzle = generate(hashString(seed), levels[hashString(`${seed}-level`) % levels.length]);
+    return { puzzle, path: [puzzle.start] };
+  },
   isOver: (s) => isSolved(s.puzzle, s.path),
   apply(s, m) {
     if (m.type === 'undo') return { ...s, path: s.path.slice(0, -1) };
@@ -28,15 +32,13 @@ export default {
   },
   result: (s) => ({ solved: true, difficulty: s.puzzle.difficulty }),
   check(s, { prev }) {
-    const { size, solution, clues, givens } = s.puzzle;
+    const { size, solution, shapes } = s.puzzle;
     const n = size * size;
     if (!prev) {
-      if (new Set(solution).size !== n) return 'the solution does not visit every cell once';
+      if (new Set(solution).size !== n) return 'the solution does not visit every square once';
       for (let k = 1; k < n; k += 1) if (!neighbors(solution[k - 1], size).includes(solution[k])) return `the solution jumps at ${k + 1}`;
-      if (clues.some((v, cell) => v && solution[v - 1] !== cell)) return 'a clue disagrees with the solution';
-      if (clues.filter(Boolean).length !== givens) return 'givens does not match the clues shown';
-      if (!clues[solution[0]] || !clues[solution[n - 1]]) return 'the first or last number is hidden';
-      const { count, limited } = countSolutions(size, clues, 2, 5_000_000);
+      if (solution.some((cell, k) => shapes[cell] !== k % 3)) return 'a shape is out of order';
+      const { count, limited } = solve(s.puzzle, 2, 5_000_000);
       if (limited) return 'the uniqueness search ran out of budget';
       if (count !== 1) return `the puzzle has ${count} solutions`;
     }

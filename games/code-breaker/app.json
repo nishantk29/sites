@@ -5,7 +5,7 @@
       "id": "breaker",
       "visible": true,
       "kind": "game",
-      "name": "Code Breaker",
+      "name": "Running Order",
       "href": "https://codebreaker.hatethespurs.com",
       "players": "1 player",
       "min": 1,
@@ -18,13 +18,13 @@
         "one-phone",
         "no-setup"
       ],
-      "tag": "Crack the secret code before you run out of guesses.",
-      "about": "A puzzle for one player. Guess the secret row of pegs. After each guess you see how many pegs are in the right place, and how many are right but in the wrong place. Pick a rank from Rookie to Mastermind, and ask for up to 3 hints if you get stuck. There's no account and no timer, and it works offline.",
+      "tag": "Put the freight cars in their secret order.",
+      "about": "A puzzle for one player. A train of freight cars has to leave in one secret order. Send it down and you learn how many cars are in place, how many belong nearer the engine and how many nearer the tail. Three levels, two tips if you're stuck, no account, no timer, and it works offline.",
       "alt": [
-        "Mastermind",
         "Puzzle",
         "Solo",
-        "Code",
+        "Order",
+        "Trains",
         "Logic"
       ],
       "color": "#FFC20E",
@@ -37,15 +37,8 @@
     "old": []
   },
   "credits": {
-    "title": "Code Breaker",
-    "inspiredBy": [
-      {
-        "name": "Mastermind (board game)",
-        "by": "Mordecai Meirowitz",
-        "url": "https://en.wikipedia.org/wiki/Mastermind_(board_game)",
-        "kind": "game"
-      }
-    ],
+    "title": "Running Order",
+    "inspiredBy": [],
     "reusedCode": [
       {
         "name": "Geist (typeface)",
@@ -57,9 +50,9 @@
         ]
       }
     ],
-    "note": "The solo code-breaking puzzle follows the Mastermind peg-guessing mechanic. Its ranks, hints and case file are original."
+    "note": "An original puzzle: the rules, the cars and their art were made for this game."
   },
-  "readme": "Live (solo Mastermind)",
+  "readme": "Live (freight yard puzzle, was Code Breaker)",
   "e2e": {
     "logoHome": true
   }

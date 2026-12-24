@@ -84,7 +84,7 @@ const adapter = {
     return r;
   },
   // What a viewer may legitimately tell apart: the "who you see" tags on their card, the sides their Lantern showed, and
-  // in the Assassin's turn, which known teammate is the Assassin. Everything else must look the same.
+  // in the Hunter's turn, which known teammate is the Hunter. Everything else must look the same.
   knowledgeClass(room, viewer, other) {
     const g = room.game; const me = room.players.find((p) => p.id === viewer);
     if (!me || me.watch || !g.roles[viewer]) return me?.host && me.watch && room.house.sitOut ? null : 'all';

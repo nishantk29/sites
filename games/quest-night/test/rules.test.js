@@ -34,7 +34,7 @@ test('player count limits', () => {
   assert.ok(roleList(5, {}).roles);
 });
 
-test('optional roles appear when switched on, Merlin brings the Assassin', () => {
+test('optional roles appear when switched on, the Watcher brings the Hunter', () => {
   const all = { merlin: true, percival: true, morgana: true, mordred: true, oberon: true };
   const r10 = roleList(10, all).roles;
   for (const id of ['merlin', 'percival', 'assassin', 'morgana', 'mordred', 'oberon']) assert.ok(r10.includes(id), id);
@@ -48,12 +48,12 @@ test('optional roles appear when switched on, Merlin brings the Assassin', () =>
 test('who sees whom', () => {
   const roles = { a: 'merlin', b: 'percival', c: 'servant', d: 'assassin', e: 'morgana', f: 'mordred', g: 'oberon', h: 'minion', i: 'servant', j: 'servant' };
   const ids = (p) => knowledgeFor(p, roles).map((x) => x.id).sort();
-  assert.deepEqual(ids('a'), ['d', 'e', 'g', 'h'], 'Merlin sees evil but not Mordred');
-  assert.deepEqual(ids('b'), ['a', 'e'], 'Percival sees Merlin and Morgana');
+  assert.deepEqual(ids('a'), ['d', 'e', 'g', 'h'], 'The Watcher sees evil but not the Shade');
+  assert.deepEqual(ids('b'), ['a', 'e'], 'The Guard sees the Watcher and the Mimic');
   assert.ok(knowledgeFor('b', roles).every((x) => x.tag === 'merlin?'));
   assert.deepEqual(ids('c'), []);
-  for (const s of ['d', 'e', 'f', 'h']) assert.deepEqual(ids(s), ['d', 'e', 'f', 'h'].filter((x) => x !== s), `${s} sees evil minus Oberon`);
-  assert.deepEqual(ids('g'), [], 'Oberon sees nobody');
+  for (const s of ['d', 'e', 'f', 'h']) assert.deepEqual(ids(s), ['d', 'e', 'f', 'h'].filter((x) => x !== s), `${s} sees evil minus the Stray`);
+  assert.deepEqual(ids('g'), [], 'The Stray sees nobody');
 });
 
 test('proposal needs a strict majority', () => {
@@ -77,18 +77,18 @@ test('shuffle keeps every item', () => {
 test('exactly what each Avalon role knows', () => {
   const roles = { mer: 'merlin', per: 'percival', ser: 'servant', ass: 'assassin', mor: 'morgana', mdr: 'mordred', obe: 'oberon', min: 'minion', s2: 'servant', s3: 'servant' };
   const k = (p) => Object.fromEntries(knowledgeFor(p, roles).map((x) => [x.id, x.tag]));
-  // Merlin: every evil player except Mordred, Oberon included, all tagged evil
+  // The Watcher: every evil player except the Shade, the Stray included, all tagged evil
   assert.deepEqual(k('mer'), { ass: 'evil', mor: 'evil', obe: 'evil', min: 'evil' });
-  // Percival: Merlin and Morgana under the same tag, so he cannot tell which is which
+  // The Guard: the Watcher and the Mimic under the same tag, so he cannot tell which is which
   assert.deepEqual(k('per'), { mer: 'merlin?', mor: 'merlin?' });
-  // Evil other than Oberon: each other, Mordred and Morgana included, never Oberon, never themselves
+  // Evil other than the Stray: each other, the Shade and the Mimic included, never the Stray, never themselves
   assert.deepEqual(k('ass'), { mor: 'evil', mdr: 'evil', min: 'evil' });
   assert.deepEqual(k('mor'), { ass: 'evil', mdr: 'evil', min: 'evil' });
   assert.deepEqual(k('mdr'), { ass: 'evil', mor: 'evil', min: 'evil' });
   assert.deepEqual(k('min'), { ass: 'evil', mor: 'evil', mdr: 'evil' });
-  // Oberon sees nobody; Loyal Servants see nobody
+  // The Stray sees nobody; Companions see nobody
   assert.deepEqual(k('obe'), {});
   for (const p of ['ser', 's2', 's3']) assert.deepEqual(k(p), {});
-  // Without Morgana Percival sees Merlin alone
+  // Without the Mimic the Guard sees the Watcher alone
   assert.deepEqual(knowledgeFor('per', { per: 'percival', mer: 'merlin', a: 'servant', b: 'assassin', c: 'minion' }).map((x) => x.id), ['mer']);
 });

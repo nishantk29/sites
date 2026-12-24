@@ -6,6 +6,8 @@ const now = () => Math.floor(Date.now() / 1000);
 // Made-up docks around Union Square (the real feed is not kept in the repo).
 const DOCKS = { v: 7, docks: [['6001.01', 'Test Dock & E 15 St', -73.98905, 40.73505, 30], ['6001.02', 'Sample Dock & E 17 St', -73.98980, 40.73690, 25], ['6001.03', 'Empty Dock & E 13 St', -73.98820, 40.73320, 20]] };
 const COUNTS = () => ({ now: now(), ts: now() - 20, v: 7, s: [6, 2, 20, 1, 0, 3, 18, 1, 0, 0, 20, 1] });
+// Lines, Bikes and 3D live in the Layers panel: open it, then tap.
+const tap = async (page, id) => { const b = page.getByTestId('map-layers'); if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click(); await page.getByTestId(id).click(); };
 const ready = (page) => page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
 
 test.beforeEach(async ({ page }) => {
@@ -29,7 +31,7 @@ test('Bikes shows docks with live counts; a dock can be saved to Your stops', as
   await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9893, 40.7350], zoom: 16 }));
   const face = () => page.getByTestId('map-bikes').evaluate((b) => getComputedStyle(b).backgroundColor);
   const off = await face();
-  await page.getByTestId('map-bikes').click();
+  await tap(page, 'map-bikes');
   await expect(page.getByTestId('map-bikes')).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(face, 'the button looks different while Bikes is on').not.toBe(off);
   await expect.poll(() => page.evaluate(() => !!document.getElementById('net-map').map.getLayer('bike-docks'))).toBe(true);
@@ -60,7 +62,7 @@ test('from here to there: a chosen start goes into every app link', async ({ pag
   await page.goto('/#map');
   await ready(page);
   await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9893, 40.7350], zoom: 16 }));
-  await page.getByTestId('map-bikes').click();
+  await tap(page, 'map-bikes');
   await expect.poll(() => page.evaluate(() => !!document.getElementById('net-map').map.getLayer('bike-docks'))).toBe(true);
   await page.waitForTimeout(500);
   await openDock(page, 0);
@@ -82,7 +84,7 @@ test('with Bikes on, Near me opens the nearest dock that has a bike, and search 
   await context.setGeolocation({ latitude: 40.7333, longitude: -73.9882 });
   await page.goto('/#map');
   await ready(page);
-  await page.getByTestId('map-bikes').click();
+  await tap(page, 'map-bikes');
   await page.getByTestId('map-near').click();
   // The closest dock (E 13 St) is empty, so the one with bikes (E 15 St) opens.
   await expect(page.locator('#map-status')).toContainText('Nearest bikes: Test Dock & E 15 St');
@@ -97,7 +99,7 @@ for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800],
     await page.goto('/#map');
     await ready(page);
     await page.evaluate(() => document.getElementById('net-map').map.jumpTo({ center: [-73.9893, 40.7350], zoom: 16 }));
-    if ((await page.getByTestId('map-bikes').getAttribute('aria-pressed')) !== 'true') await page.getByTestId('map-bikes').click();
+    if ((await page.getByTestId('map-bikes').getAttribute('aria-pressed')) !== 'true') await tap(page, 'map-bikes');
     await expect.poll(() => page.evaluate(() => document.getElementById('net-map').bikes.info().known)).toBe(true);
     await page.waitForTimeout(400);
     await openDock(page, 0);
@@ -121,17 +123,21 @@ for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1280, 800],
 }
 
 for (const width of [1000, 1280, 1680]) {
-  test(`on a laptop at ${width} the buttons and the key sit on the map, clear of each other`, async ({ page }) => {
+  test(`on a laptop at ${width} Layers sits on the map and its panel opens whole, clear of the zoom buttons`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/#map');
     await ready(page);
-    const [m, ctl, key, zoom] = await Promise.all(['#map-stage', '#map-view .mapctl', '#map-view .maplegend', '#map-view .mapzoom'].map((q) => page.locator(q).boundingBox()));
-    for (const b of [ctl, key]) expect(b.x >= m.x && b.x + b.width <= m.x + m.width && b.y >= m.y && b.y + b.height <= m.y + m.height).toBe(true);
-    expect(ctl.x + ctl.width).toBeLessThanOrEqual(key.x);
-    expect(zoom.y + zoom.height).toBeLessThanOrEqual(key.y);
+    const inside = (b, m) => b.x >= m.x && b.x + b.width <= m.x + m.width && b.y >= m.y && b.y + b.height <= m.y + m.height;
+    const m = await page.locator('#map-stage').boundingBox();
+    expect(inside(await page.getByTestId('map-layers').boundingBox(), m)).toBe(true);
     expect(m.height).toBeGreaterThan(500);
-    await page.getByTestId('map-lines').click();
+    await page.getByTestId('map-layers').click();
+    const [panel, zoom] = await Promise.all(['#layers-panel', '#map-view .mapzoom'].map((q) => page.locator(q).boundingBox()));
+    expect(inside(panel, m)).toBe(true);
+    expect(zoom.y + zoom.height).toBeLessThanOrEqual(panel.y);
+    await tap(page, 'map-lines');
     await expect(page.getByTestId('line-pick')).toBeVisible();
+    await expect(page.locator('#layers-panel')).toBeHidden();
     const p = await page.getByTestId('line-pick').boundingBox(), after = await page.locator('#map-stage').boundingBox();
     expect(p.y).toBeGreaterThanOrEqual(after.y + after.height);
   });
@@ -142,9 +148,13 @@ test('on a phone on its side every map button is whole, inside the map', async (
   await page.goto('/#map');
   await ready(page);
   const m = await page.locator('#map-stage').boundingBox(), live = await page.getByTestId('map-live').boundingBox();
-  for (const id of ['map-3d', 'zoom-in', 'zoom-out', 'zoom-fit']) {
+  for (const id of ['zoom-in', 'zoom-out', 'zoom-fit']) {
     const b = await page.locator(`#${id}`).boundingBox();
     expect(b.y + b.height, id).toBeLessThanOrEqual(m.y + m.height);
     expect(b.x, id).toBeGreaterThanOrEqual(live.x + live.width);
   }
+  await page.getByTestId('map-layers').click();
+  const p = await page.locator('#layers-panel').boundingBox();
+  expect(p.y).toBeGreaterThanOrEqual(m.y);
+  expect(p.y + p.height).toBeLessThanOrEqual(m.y + m.height);
 });

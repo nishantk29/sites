@@ -1507,7 +1507,7 @@
     {
       "id": "R-169",
       "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
-      "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
+      "source": "owner asks 2026-12-23 and 2026-12-24",
       "scope": "all",
       "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
@@ -1515,6 +1515,141 @@
     },
     {
       "id": "R-170",
+      "rule": "The foot of the homepage says \"COYG\", centred, in hand-drawn three-line Art Deco letters (replaces the \"Why the name?\" line).",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-171",
+      "rule": "Card games play on one screen: your hand, the table and your buttons are visible together, and Spades bidding happens with your hand in view (packages/card-table/felt.css)",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/spades/test/shape.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-172",
+      "rule": "In play, the shared table look tints secondary buttons but never a chosen option (pressed, checked or selected), so a game's own chosen style stays readable in light and dark.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-173",
+      "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/ink.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-174",
+      "rule": "Battles, the reading section under each page (all ten pages): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-175",
+      "rule": "Battles on a phone held sideways: Back, Play and Next are on the first screen, in a bar pinned to the foot of the picture's column, on every battle page.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-176",
+      "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/table-tools/test/shape.test.js",
+      "status": "enforced",
+      "note": "Released on the owner's yes, 2026-12-24. Still not listed on Game Night."
+    },
+    {
+      "id": "R-177",
+      "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/table-tools/test/games.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-178",
+      "rule": "Power is a place to learn about the grid, power and everything related, with new policies and how things work placed within the content rather than as separate sections; every fact has a source link and date",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-179",
+      "rule": "Retire secrethitler.hatethespurs.com; The Gilded Chamber answers only at gildedchamber and gilded.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/hosts/test/hosts.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-180",
+      "rule": "NYC Trains shows a route as a transfer or arrival at a station only when it is regular daytime service there; late-night, evening and track-work detours are left out (Q line shows only Q at 72, 86 and 96 St; DeKalb Av shows B, Q and R)",
+      "source": "coordinator report 2026-12-23, checked against the MTA",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/regular-service.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-181",
+      "rule": "NYC Trains directions send only what a person typed (an address) to NYC Planning Labs' GeoSearch; a visitor's location is used in the page and never stored or sent; entrances are saved into the site at build time",
+      "source": "owner ask 2026-12-22 (no collecting visitors' locations)",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/directions.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-182",
+      "rule": "Power: the front page is the whole system from plant to plug in named parts in order (making, moving, keeping it on, paying, running it), and each page says which part it is in and links what comes next",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/how-index.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-183",
+      "rule": "NYC Trains' station sign is a wall of cut tile that spells the first saved station, with trains crossing as tile and a bike for a dock",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/wall.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-184",
+      "rule": "Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-185",
       "rule": "A site explaining how the whole US medical system works, for insiders and outsiders, including how to become a doctor, dentist or nurse, the areas of study and the terms; not live until approved.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1523,7 +1658,7 @@
       "note": ""
     },
     {
-      "id": "R-171",
+      "id": "R-186",
       "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
       "source": "owner ask 2026-12-23",
       "scope": "all",

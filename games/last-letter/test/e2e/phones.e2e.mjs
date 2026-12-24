@@ -1,6 +1,6 @@
-// Own phones, in the browser: a Host and two joiners in separate browser contexts. The Host's Menu has the Host's items
-// (Game home, Settings, How to play, Room and players, End game); a joiner's has only Game home, How to play and Room and
-// players. Settings from the Host's menu change the turn length for the next game, and Back in a game opens the menu
+// Own phones, in the browser: a Host and two joiners in separate browser contexts. The header menu (the one-row header's
+// button) puts the game's own items on top: the Host's are Settings, Room and players, End game; a joiner's only Room and
+// players. Home, How to play and the family links are the header's own rows. Settings from the Host's menu change the turn length for the next game, and Back in a game opens the menu
 // instead of leaving. A reload rejoins the same room. Run: `npx wrangler dev` here, then
 // `node test/e2e/phones.e2e.mjs` (BASE, PW_CHROMIUM: see scripts/e2e-lib.mjs).
 import { launch, openPhone, tap, BASE, assert, reload, back } from '../../../../scripts/e2e-lib.mjs';
@@ -26,24 +26,33 @@ await tap(host, 'Start game');
 await host.waitForTimeout(600);
 
 const menu = async (page) => {
-  await tap(page, 'Menu');
-  return page.locator('dialog.f-menu [data-menu]').evaluateAll((els) => els.map((e) => e.dataset.menu));
+  await page.locator('.f-nav-btn').click();
+  await page.locator('#f-nav:popover-open').waitFor({ timeout: 4000 });
+  return page.locator('#f-nav .f-nav__game [data-menu]').evaluateAll((els) => els.map((e) => e.dataset.menu));
 };
-assert.deepEqual(await menu(host), ['home', 'settings', 'help', 'room', 'end']);
-await tap(host, /^Settings/, { within: 'dialog.f-menu' });
+assert.deepEqual(await menu(host), ['settings', 'room', 'end']);
+await tap(host, /^Settings/, { within: '#f-nav' });
 await host.selectOption('dialog.f-settings #rm-timer', '30');
 await tap(host, 'Done', { within: 'dialog.f-settings' });
 await host.waitForTimeout(500);
-assert.deepEqual(await menu(ben), ['home', 'help', 'room']);
+assert.deepEqual(await menu(ben), ['room']);
 await back(ben); // Back closes the menu first
-assert.equal(await ben.locator('dialog.f-menu[open]').count(), 0);
+assert.equal(await ben.locator('#f-nav:popover-open').count(), 0, 'Back closes the header menu');
 // Back in the game (no menu open) opens the menu rather than leaving
 await back(ben);
-assert.equal(await ben.locator('dialog.f-menu[open]').count(), 1, 'Back opens the menu in a game');
+assert.equal(await ben.locator('#f-nav:popover-open').count(), 1, 'Back opens the menu in a game');
 await ben.keyboard.press('Escape');
 // reload rejoins the same room
 await reload(ben);
-assert.match(await ben.locator('body').innerText(), new RegExp(code));
+assert.match(await ben.locator('body').innerText(), /players left/, 'the reload lands back in the running game');
+// the room code is behind "Room and players" now, not on the play screen
+await ben.locator('.f-nav-btn').click();
+await ben.locator('#f-nav [data-menu="room"]').click();
+await ben.getByRole('button', { name: /Back to the game/ }).waitFor({ timeout: 4000 });
+// the Room screen no longer prints the code: the same three names, with this phone still Ben, prove the same room
+const roomText = await ben.locator('body').innerText();
+for (const who of ['Asha', 'Ben', 'Cal']) assert.match(roomText, new RegExp(who), `the reload rejoined the same room (${who} is in it)`);
+assert.match(roomText, /Ben\s*\nThis phone/, 'this phone is still Ben');
 assert.deepEqual([host, ben, cal].flatMap((p) => p.errors), []);
 await browser.close();
 console.log('last-letter phones e2e: ok', code);
