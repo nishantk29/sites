@@ -7,6 +7,9 @@ import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
+import { libraryResults, readPage, brandLibraryPage } from './library-pages.js';
+import { libraryStats, findInLibrary } from './lib/library.js';
+import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
 
@@ -120,7 +123,7 @@ export default {
     if (!parts) return html(pages.notFound(), 404);
     const [a, b, c, d] = parts;
 
-    if (!a) return html(pages.home({ entries: catalog, brands }));
+    if (!a) return html(pages.home({ entries: catalog, brands, library: env.DB ? await libraryStats(env.DB) : null }));
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
       // A query that is exactly one model, or exactly one brand, goes straight to its page.
@@ -129,11 +132,25 @@ export default {
       const named = matchBrands(brands, q);
       if (named.length === 1 && named[0].exact) return redirect(`/b/${named[0].slug}`);
       const hits = search(prepared, q);
+      // No catalog model: the imported library (once its database is bound), or the right place for a car and the like.
+      if (q && !hits.length && (env.DB || bestPlace(q))) return secure(await libraryResults(q, { db: env.DB, theme }));
+      // A catalog model also shows the library's files for it.
+      const library = q && hits.length && env.DB ? await findInLibrary(env.DB, q).catch(() => []) : [];
       const found = hits.length || named.length;
       const elsewhere = found ? [] : await findElsewhere(q);
       const list = narrow(hits, url.searchParams);
       const filtered = list.chosen.type || list.chosen.brand;
-      return html(pages.results({ q, ...list, brands: filtered ? [] : named, suggestions: found ? [] : suggest(prepared, q), elsewhere }));
+      return html(pages.results({ q, ...list, brands: filtered ? [] : named, suggestions: found ? [] : suggest(prepared, q), elsewhere, library }));
+    }
+    if (a === 'read' && b && parts.length === 2) {
+      const res = await readPage(b, { db: env.DB, theme });
+      return res ? secure(res) : html(pages.notFound(), 404);
+    }
+    if (a === 'library' && b && parts.length === 2) {
+      const stats = env.DB ? await libraryStats(env.DB) : null;
+      const brand = stats?.brands.find((x) => x.slug === b);
+      const res = brand ? await brandLibraryPage(b, url.searchParams.get('after'), { db: env.DB, brand: brand.brand, theme }) : null;
+      return res ? secure(res) : html(pages.notFound(), 404);
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));

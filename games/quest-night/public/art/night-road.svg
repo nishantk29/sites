@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax slice">
+    <g class="bg-stars" fill="#F6E7B0"><circle cx="90" cy="60" r="1.6"/><circle cx="230" cy="120" r="1.2"/><circle cx="360" cy="48" r="1.8"/><circle cx="520" cy="96" r="1.3"/><circle cx="640" cy="40" r="1.5"/><circle cx="748" cy="132" r="1.2"/></g>
+    <g class="bg-stars bg-stars-b" fill="#FFFFFF"><circle cx="60" cy="150" r="1.2"/><circle cx="310" cy="190" r="1.5"/><circle cx="580" cy="30" r="1.1"/><circle cx="700" cy="230" r="1.6"/></g>
+    <g transform="translate(0 -80)">
+    <circle cx="700" cy="320" r="24" fill="#F6E7B0" opacity=".85"/>
+    <path d="M0 500V390L130 290l90 62 140-72 110 48 96-56 120 100 114-64v206z" fill="#1D1D68" opacity=".7"/>
+    <path d="M0 500V438l150-60 120 44 150-92 130 86 120-42 130 52v74z" fill="#1D1D68" opacity=".92"/>
+    <path d="M300 500c40-34 190-30 196-62 5-27-98-30-92-56 3-15 30-22 56-28-52 8-104 20-104 40 0 30 110 30 96 52-18 30-210 16-262 54z" fill="#E0AE52" opacity=".38"/>
+    <g class="bg-flag" transform="translate(462 352)"><path d="M0 0h2.4v-46H0z" fill="#B7A66C"/><path class="flag-cloth" d="M2.4-46l32 9-32 11z" fill="#E0AE52"/></g>
+    <path d="M592 466l26-40 26 40zM646 466l18-28 18 28z" fill="#2C2C86"/>
+    <g class="bg-win" fill="#F6D98A"><path d="M618 466l-7-15 7 4zM618 466l7-15-7 4z"/><circle cx="574" cy="462" r="5"/><circle cx="574" cy="462" r="13" opacity=".22"/></g>
+    <path d="M0 500h800v100H0z" fill="#1D1D68" opacity=".92"/>
+    </g>
+  </svg>

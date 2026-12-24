@@ -8,7 +8,7 @@ import { launch, openPhone, tap, buttons, back, reload, assert } from '../../../
 const browser = await launch();
 const page = await openPhone(browser);
 
-const meta = () => page.locator('.round-count').innerText();
+const meta = async () => `${(await page.locator('.round-count').innerText()).replace(' questions', '')} / ${await page.locator('.level[aria-pressed="true"]').innerText()}`;
 const question = () => page.locator('#question').innerText();
 const menuItems = () => page.locator('dialog.f-menu [data-menu]').evaluateAll((els) => els.map((e) => e.dataset.menu));
 
@@ -21,6 +21,7 @@ await tap(page, 'Start game');
 // the setup step: Friends, Stories and three names
 await tap(page, 'Friends');
 await tap(page, 'Stories');
+await page.locator('.who summary').click();
 await page.locator('textarea[name=names]').fill('Ana\nBen\nCal');
 await tap(page, 'Start game');
 assert.equal(await meta(), 'Friends / Stories');

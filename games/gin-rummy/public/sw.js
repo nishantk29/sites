@@ -15,6 +15,7 @@ const PRECACHE = [
   '/card-table.css',
   '/credits.html',
   '/family.css',
+  '/felt.css',
   '/fonts/geist-var.woff2',
   '/fonts/instrument-serif-400.woff2',
   '/help.html',

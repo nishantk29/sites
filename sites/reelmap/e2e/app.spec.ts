@@ -632,3 +632,58 @@ test.describe('look and layout', () => {
     expect(logo.height).toBeLessThanOrEqual(16);
   });
 });
+
+test.describe('settling and wide screens', () => {
+  test('the page does not shift while it loads, on a phone and on a laptop', async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { __cls: number }).__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __cls: number }).__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    for (const [width, height] of [[360, 640], [1280, 800], [1920, 1080]] as const) {
+      await page.setViewportSize({ width, height });
+      for (const path of ['/', '/about', '/settings']) {
+        await page.goto(path);
+        await expect(page.locator('main h1')).toBeVisible();
+        await page.waitForTimeout(600);
+        expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls), `${path} at ${width}px`).toBeLessThan(0.05);
+      }
+    }
+  });
+
+  test('a laptop uses the width: Settings and How it works are in two columns, a phone keeps one', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/settings');
+    const left = await page.locator('.settings > :nth-child(1)').boundingBox();
+    const right = await page.locator('.settings > :nth-child(3)').boundingBox();
+    expect(right!.x).toBeGreaterThan(left!.x + left!.width);
+    await page.goto('/about');
+    const a = await page.locator('.nk-textpage > :nth-child(1)').boundingBox();
+    const b = await page.locator('.nk-textpage > :nth-child(2)').boundingBox();
+    expect(b!.x).toBeGreaterThan(a!.x + a!.width);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto('/about');
+    const c = await page.locator('.nk-textpage > :nth-child(2)').boundingBox();
+    expect(c!.x).toBeLessThan(40);
+  });
+
+  test('watch sheet: one step is a plain instruction, with no tick box', async ({ page }) => {
+    test.skip(!preview, 'uses sample titles');
+    // The visitor is in the country being watched from, so no VPN is needed and there is a single step.
+    await page.route('**/api/meta', async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, json: { ...(await res.json()), country: 'US' } });
+    });
+    await setUp(page, [NETFLIX], 'protonvpn');
+    await page.goto(TITLE);
+    await page.getByTestId('watch-primary').click();
+    const sheet = page.getByTestId('watch-sheet');
+    await sheet.getByTestId('watch-country').selectOption('US');
+    const steps = sheet.getByTestId('manual-steps');
+    await expect(steps).toContainText('search for the title');
+    await expect(steps.locator('input[type="checkbox"]')).toHaveCount(0);
+    await sheet.getByTestId('watch-country').selectOption('JP');
+    await expect(steps.locator('input[type="checkbox"]').first()).toBeVisible();
+  });
+});

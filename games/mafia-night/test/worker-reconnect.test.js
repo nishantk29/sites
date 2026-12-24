@@ -19,6 +19,7 @@ function fakeRoom() {
 const sock = (att = null) => ({ sent: [], closed: false, att, send(m) { this.sent.push(JSON.parse(m)); }, close() { this.closed = true; }, serializeAttachment(a) { this.att = a; }, deserializeAttachment() { return this.att; } });
 const send = (f, ws, msg) => f.room.webSocketMessage(ws, JSON.stringify(msg));
 const view = (ws) => ws.sent.filter((m) => m.type === 'view').at(-1)?.view;
+const ballot = (ws) => ws.sent.filter((m) => m.type === 'ballot').at(-1)?.ballot;
 const gy = (ws) => ws.sent.filter((m) => m.type === 'graveyard').at(-1);
 
 // A started 6-player app-mode room: host key 'hk', players p0..p5 with tokens t0..t5, everyone with a socket after hello.
@@ -153,4 +154,20 @@ test('only the Host can restart; a player\'s restart is rejected and nothing cha
   await send(f, ps[0], { type: 'restart' });
   assert.equal(ps[0].sent.at(-1).type, 'error');
   assert.equal(r.gameNo || 1, 1);
+});
+
+test('the day vote travels through the room: hidden until everyone is in, never on the TV or in the room', async () => {
+  const { f, host, ps, r, id } = await setup();
+  await send(f, host, { type: 'submitNight', actions: {} });
+  await send(f, host, { type: 'dayStage', stage: 'vote' });
+  const rev = f.room.log.rev;
+  await send(f, ps[0], { type: 'vote', target: id(1) });
+  assert.equal(ballot(ps[1]).cast, 1); assert.equal(ballot(ps[1]).picks, null); assert.equal(ballot(host).picks, null);
+  assert.equal(f.room.log.rev, rev, 'a vote is not an Undo step');
+  assert.ok(!('votes' in f.room.room) && !('ballot' in f.room.room));
+  const tv = sock(); f.sockets.push(tv); await send(f, tv, { type: 'hello', tv: true });
+  assert.equal(ballot(tv), undefined);
+  await send(f, host, { type: 'showVotes' });
+  assert.deepEqual(ballot(ps[2]).picks, { [id(0)]: id(1) });
+  assert.ok(r);
 });

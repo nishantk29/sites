@@ -73,12 +73,14 @@ const nextProblem = (f, step) => { // reason Next is disabled on `step`
 const chip = (name, { phone, onX, label }) => `<li class="pchip"><span class="ini" aria-hidden="true">${esc(initial(name))}</span><span class="nm">${esc(name)}</span>${phone ? `<span class="tint" title="On their phone">${icons.phone()}<span class="sr">On their phone</span></span>` : ''}${onX ? `<button class="chx" data-su="${onX}" ${label} aria-label="Remove ${esc(name)}">${icons.close()}</button>` : '<span class="chpad"></span>'}</li>`;
 
 function playersPanel(f) {
+  const mine = F.names[0] === 'Host' ? '' : F.names[0];
   const rows = [
     chip(F.names[0], {}),
     ...f.locals.map((n, i) => chip(n, { onX: 'rmlocal', label: `data-i="${i + 1}"` })),
   ].join('');
   return `<h1 class="disp" tabindex="-1">Who’s at the table?</h1>
     <section class="plist2"><p class="grp">${f.total} ${plural(f.total, 'player', 'players')}. The first name is the Host, who plays too.</p><ul class="pchips" aria-label="Players">${rows}</ul>
+    <label class="su-me"><span class="grp">Your name</span><input class="f-input" data-su-in="host" value="${esc(mine)}" maxlength="20" placeholder="Host" autocomplete="nickname" autocapitalize="words" enterkeyhint="done"></label>
     <form class="su-add" data-su-form="add"><input class="f-input" id="su-add" data-su-in="add" value="${esc(T.add)}" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="f-btn f-btn--secondary" type="submit" ${f.total >= E.MAX_PLAYERS ? 'disabled' : ''}>Add player</button></form>
     ${T.addErr ? `<p class="perr2" role="alert">${esc(T.addErr)}</p>` : ''}
     <p class="callout">${icons.lock()}Names are saved only on this device.</p></section>`;
@@ -130,9 +132,9 @@ function startPanel(f) {
       ${seatingHTML(f.table, { attr: 'data-su="seatmove"' })}</section>
     <details class="adv" ${F.adv ? 'open' : ''} data-su-adv><summary>Advanced</summary>
       <div class="advin"><p class="grp" id="su-play-h">How you play</p><div class="chiprow" role="radiogroup" aria-labelledby="su-play-h" aria-describedby="su-help-play">${play('full', 'Full game')}${play('deal', 'Deal only')}</div>
-      ${helpHTML('su-help-play', dealOnly ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.', 'Deal only works in Classic and Grid, on one phone or on many. The app deals the secret word, picks the Odd Card and shows the grid, then you give clues, vote and keep score the way you like.', 'how you play')}
-      <p class="grp" id="su-mode-h">Mode</p><div class="chiprow" role="radiogroup" aria-labelledby="su-mode-h" aria-describedby="su-help-mode">${mode('classic', 'Classic')}${mode('grid', 'Grid')}</div>
-      ${helpHTML('su-help-mode', cur.mode === 'grid' ? 'Everyone sees the same 16 words, and the secret word is one of them.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Grid, the accused Odd Card taps one of the 16 words to guess. In Classic, the Host says whether the guess was right.', 'mode')}
+      ${helpHTML('su-help-play', dealOnly ? 'The app deals the cards. You give clues and vote at the table, and the app keeps no score.' : 'The app runs the clues, the vote and the score.', 'Deal only works with either mode, on one phone or on many. The app deals the secret word and picks the Odd Card, then you give clues, vote and keep score the way you like.', 'how you play')}
+      <p class="grp" id="su-mode-h">Mode</p><div class="chiprow" role="radiogroup" aria-labelledby="su-mode-h" aria-describedby="su-help-mode">${mode('classic', 'Classic')}${mode('grid', 'Six to pick')}</div>
+      ${helpHTML('su-help-mode', cur.mode === 'grid' ? 'A caught Odd Card picks the secret word from six.' : 'The Odd Card sees only the category. Everyone else sees the word.', 'In Six to pick, the app shows a caught Odd Card six words and checks the tap. In Classic, they say a word and the Host judges it.', 'mode')}
       ${dealOnly ? '' : `<p class="grp" id="su-laps-h">Clue laps</p><div class="f-stepper" role="group" aria-labelledby="su-laps-h" aria-describedby="su-help-laps"><button class="f-stepper__btn" data-su="lminus" aria-label="Fewer laps" ${cur.laps <= E.MIN_LAPS ? 'disabled' : ''}>−</button><output class="f-stepper__value" aria-live="polite">${cur.laps} ${lapsWord(cur.laps)}</output><button class="f-stepper__btn" data-su="lplus" aria-label="More laps" ${cur.laps >= E.MAX_LAPS ? 'disabled' : ''}>+</button></div>
       ${helpHTML('su-help-laps', 'How many times the clues go round the table.', 'A lap is one clue from every player. More laps give everyone more to go on, and make the round longer. Pick as many as you like. Two is the default. During the clues you can also add a lap or go to the vote early.', 'clue laps')}
       <p class="grp" id="su-target-h">Play to</p><div class="f-stepper" role="group" aria-labelledby="su-target-h" aria-describedby="su-help-target"><button class="f-stepper__btn" data-su="tminus" aria-label="Lower target" ${cur.target <= E.MIN_TARGET ? 'disabled' : ''}>−</button><output class="f-stepper__value" aria-live="polite">${cur.target} points</output><button class="f-stepper__btn" data-su="tplus" aria-label="Raise target" ${cur.target >= E.MAX_TARGET ? 'disabled' : ''}>+</button></div>
@@ -170,7 +172,7 @@ function presetsPage() {
   const built = PR.PRESETS.filter(p => p.id !== rec.id);
   const saved = PR.savedPresets();
   const savedCard = (p) => `<li class="pre${PR.fits(p, n) ? '' : ' off'}${p.id === sel ? ' cur' : ''}"><button class="f-row pre-row" data-su="preview" data-id="${esc(p.id)}"><h2 class="disp">${esc(p.name)}</h2><span class="sel star">${icons.star()}Saved${p.id === sel ? ', picked' : ''}</span><p class="vibe">${esc(p.vibe)}</p>
-    <p class="meta"><span>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(PR.norm(p.settings).laps)}`}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
+    <p class="meta"><span>${E.modeName(p.settings.mode)}</span><span>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}${PR.norm(p.settings).laps === E.DEFAULT_LAPS ? '' : `, ${E.lapsLabel(PR.norm(p.settings).laps)}`}`}</span></p></button><button class="more" data-su="more" data-id="${esc(p.id)}" aria-label="Rename or delete ${esc(p.name)}">${icons.more()}</button></li>`;
   const cur = PR.findPreset(sel) || rec;
   return `<main id="main" class="su pg"><div class="mast"><h1 class="disp" tabindex="-1">Presets</h1><p class="sub">${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.</p></div>
     <div class="pgbody"><p class="grp">Recommended for ${n}</p><ul class="presets">${presetCard(rec, n, { cur: rec.id === sel, tag: tag(rec.id), tap: true })}</ul>
@@ -193,7 +195,7 @@ export function sheetHTML() {
     const fit = PR.fits(p, n), k = PR.oddCards(n);
     return wrap(`<h2 class="disp">${esc(p.name)}</h2>${p.saved ? `<span class="sel star">${icons.star()}Saved</span>` : ''}
       <p class="vibe">${esc(p.vibe)}</p><p class="meta"><span>${p.min} to ${p.max} players</span><span class="diff">${esc(p.difficulty)} ${pips(p.difficulty)}</span></p>
-      <ul class="sets"><li><b>${p.settings.mode === 'grid' ? 'Grid' : 'Classic'}</b><span>${p.settings.mode === 'grid' ? 'Everyone sees 16 words. The Odd Card guesses by tapping one.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
+      <ul class="sets"><li><b>${E.modeName(p.settings.mode)}</b><span>${p.settings.mode === 'grid' ? 'A caught Odd Card picks the word from six.' : 'One secret word. The Odd Card sees only the category.'}</span></li>
       <li><b>${PR.norm(p.settings).play === 'deal' ? 'Deal only' : `First to ${p.settings.target}`}</b><span>${PR.norm(p.settings).play === 'deal' ? 'The app deals the cards. You give clues and vote at the table.' : 'Points to win the game.'}</span></li>
       ${PR.norm(p.settings).play === 'deal' ? '' : lapsItem(PR.norm(p.settings).laps)}
       <li><b>${fit ? `${k} Odd ${plural(k, 'Card', 'Cards')}` : `${n} players`}</b><span>${fit ? `Set by the number of players, not the preset.` : esc(PR.needs(p, n))}</span></li></ul>
@@ -305,6 +307,13 @@ export function init(d) {
   });
   document.addEventListener('submit', e => { const f = e.target.closest?.('[data-su-form]'); if (f && isOpen()) { e.preventDefault(); composing.on = false; composing.submit = ''; forms[f.dataset.suForm]?.(); } });
   document.addEventListener('input', e => { const k = e.target.dataset?.suIn; if (k) T[k] = e.target.value; });
+  // The Host's own name saves when the field is left; a blank or taken name stays "Host".
+  document.addEventListener('change', e => {
+    if (e.target.dataset?.suIn !== 'host' || !F) return;
+    const name = e.target.value.trim().replace(/\s+/g, ' ').slice(0, 20);
+    F.names[0] = name && !F.names.slice(1).some(n => n.toLowerCase() === name.toLowerCase()) ? name : 'Host';
+    commit();
+  });
   // Enter in a setup field sends its form, even on phone keyboards that hold the word back (composing) or show Done.
   // The form is sent here rather than by the browser, so it never goes twice.
   document.addEventListener('keydown', e => {

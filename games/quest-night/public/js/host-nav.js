@@ -82,14 +82,14 @@ export function hostNav(view, uiIn = {}) {
   if (!g.appRoles) {
     if (!host) return null;
     const t = ui.strike && seatIds.includes(ui.strike) ? ui.strike : null;
-    if (!t) return need('Choose who the Assassin named', 'strike', skipA);
-    if (ui.hit == null) return need(`Say if ${nameOf(view, t)} was Merlin`, 'hit', skipA);
-    return ready(`Record: ${nameOf(view, t)} ${ui.hit ? 'was Merlin' : 'was not Merlin'}`, { type: 'strikeResult', id: t, hit: !!ui.hit });
+    if (!t) return need('Choose who the Hunter named', 'strike', skipA);
+    if (ui.hit == null) return need(`Say if ${nameOf(view, t)} was the Watcher`, 'hit', skipA);
+    return ready(`Record: ${nameOf(view, t)} ${ui.hit ? 'was the Watcher' : 'was not the Watcher'}`, { type: 'strikeResult', id: t, hit: !!ui.hit });
   }
   if (g.assassin === me.id) {
     const t = ui.strike && seatIds.includes(ui.strike) && ui.strike !== me.id && !g.evil?.includes(ui.strike) ? ui.strike : null;
     if (!t) return need('Choose who to strike', 'strike', skipA);
     return ready(`Strike ${nameOf(view, t)}`, { type: 'strike', id: t });
   }
-  return host ? waiting('Waiting for the Assassin', 'assassin', skipA) : null;
+  return host ? waiting('Waiting for the Hunter', 'assassin', skipA) : null;
 }

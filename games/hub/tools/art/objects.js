@@ -2,9 +2,14 @@
 // draw.js photographs them. A new game gets an entry here; until it has a picture its tile shows the flat mark.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { creatureSvg } from '../../../slack-tide/public/js/art.js';
 
 const HALF = Math.PI / 2;
 const WHITE = '#f6f5f2', INK = '#1d1b26', RED = '#d3202f', GOLD = '#e8b23c', STEEL = '#c9ced8';
+
+// The tile colours in games/slack-tide/public/styles.css.
+const SEA = { kelp: { ground: '#1C6647', ink: '#CDEB9A' }, mussel: { ground: '#2C3A8C', ink: '#C3CDF8' }, star: { ground: '#C9432B', ink: '#FFE4BF' },
+  urchin: { ground: '#5B2A6E', ink: '#F3BEEB' }, crab: { ground: '#EDA62B', ink: '#3F1305' } };
 
 const gloss = new Map();
 export function mat(color, o = {}) {
@@ -122,6 +127,37 @@ const fan = (cards, spread = 0.26) => group(...cards.map((c, i) => {
   const a = (i - (cards.length - 1) / 2) * spread;
   return at(c, -Math.sin(a) * -2.4, Math.cos(a) * 2.4 - 2.4, i * 0.09, 0, 0, -a);
 }));
+// A Slack Tide tile: a thick rounded square with its creature (the game's own drawing, games/slack-tide/public/js/art.js)
+// painted on the front.
+function seaTile(kind) {
+  const { ground, ink } = SEA[kind];
+  const tex = paint(512, 512, (ctx) => {
+    ctx.fillStyle = ground; ctx.fillRect(0, 0, 512, 512);
+    ctx.translate(40, 40); ctx.scale(9, 9);
+    const doc = new DOMParser().parseFromString(creatureSvg(kind), 'image/svg+xml');
+    const walk = (el, look) => {
+      const get = (n) => { const v = el.getAttribute(n) ?? look[n]; return v === 'currentColor' ? ink : v === 'var(--tile)' ? ground : v; };
+      const mine = Object.fromEntries(['fill', 'stroke', 'stroke-width'].map((n) => [n, get(n)]));
+      const tag = el.localName;
+      let p = null;
+      if (tag === 'path') p = new Path2D(el.getAttribute('d'));
+      if (tag === 'circle') { p = new Path2D(); p.arc(+el.getAttribute('cx'), +el.getAttribute('cy'), +el.getAttribute('r'), 0, 7); }
+      if (tag === 'ellipse') { p = new Path2D(); p.ellipse(+el.getAttribute('cx'), +el.getAttribute('cy'), +el.getAttribute('rx'), +el.getAttribute('ry'), 0, 0, 7); }
+      if (p) {
+        if (mine.fill !== 'none') { ctx.fillStyle = mine.fill || ink; ctx.fill(p); }
+        if (mine.stroke && mine.stroke !== 'none') { ctx.strokeStyle = mine.stroke; ctx.lineWidth = +(mine['stroke-width'] || 1); ctx.lineCap = ctx.lineJoin = 'round'; ctx.stroke(p); }
+      }
+      for (const kid of el.children) walk(kid, mine);
+    };
+    walk(doc.documentElement, {});
+  });
+  const w = 1, r = 0.18, shape = new THREE.Shape(), a = -w / 2;
+  shape.moveTo(a + r, a); shape.lineTo(-a - r, a); shape.absarc(-a - r, a + r, r, -HALF, 0); shape.lineTo(-a, -a - r);
+  shape.absarc(-a - r, -a - r, r, 0, HALF); shape.lineTo(a + r, -a); shape.absarc(a + r, -a - r, r, HALF, Math.PI); shape.lineTo(a, a + r); shape.absarc(a + r, a + r, r, Math.PI, Math.PI * 1.5);
+  const front = new THREE.ShapeGeometry(shape, 24), uv = front.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) - a, uv.getY(i) - a);
+  return group(solid(shape, 0.26, ground, 0.03), at(mesh(front, face(tex)), 0, 0, 0.17));
+}
 // A cube with a character on the front.
 function block(text, c, ink = WHITE, size = 1) {
   const tex = paint(256, 256, (ctx) => { ctx.fillStyle = c; ctx.fillRect(0, 0, 256, 256); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 170px system-ui, Arial'; ctx.fillText(text, 128, 140); });
@@ -171,19 +207,34 @@ export const OBJECTS = {
   propertydeal(c) { return { g: group(at(house(WHITE, c), -0.75, 0, 0.2, 0, 0.3), at(house(c, INK), 0.95, 0, -0.45, 0, -0.15), at(coin(), 0.55, 0.12, 1.0)), view: [0.3, 0.55, 1.55] }; },
   fourgroups(c) { return { g: group(at(box(1.1, 1.1, 0.6, c, 0.16), -0.6, 0.6), at(box(1.1, 1.1, 0.6, GOLD, 0.16), 0.6, 0.6), at(box(1.1, 1.1, 0.6, '#3aa6a0', 0.16), -0.6, -0.6), at(box(1.1, 1.1, 0.6, WHITE, 0.16), 0.6, -0.6)), view: [0.45, 0.35, 1.6] }; },
   whodunit(c) {
-    const glass = mat('#bfe3ff', { transparent: true, opacity: 0.45, roughness: 0.05 });
-    const g = group(mesh(new THREE.TorusGeometry(1.05, 0.17, 32, 128), c), at(cyl(1.02, 0.08, glass, 0.03), 0, 0, 0, HALF), at(cyl(0.14, 0.35, STEEL, 0.04), 0, -1.32), at(cyl(0.23, 1.15, INK, 0.1), 0, -2.02));
-    return { g: group(at(g, 0, 0, 0, 0, -0.35, 0.7)), view: [0.1, 0.2, 1.7] };
+    // False Alibi: five people who agree, and one in red who does not.
+    const g = group();
+    [[-1.7, WHITE], [-0.85, c], [0, '#e2543f'], [0.85, c], [1.7, WHITE]].forEach(([x, tone], i) => {
+      const odd = i === 2;
+      g.add(at(group(at(cyl(0.34, 0.9, tone, 0.16), 0, 0), at(ball(0.3, tone), 0, 0.78)), x, odd ? 0.45 : 0, odd ? 0.5 : 0, 0, 0, odd ? -0.18 : 0));
+    });
+    return { g: group(at(g, 0, 0, 0, 0, -0.25)), view: [0.25, 0.4, 1.7] };
   },
-  numberpath(c) { return { g: group(at(block('1', WHITE, INK), -1.05, 0, 0.75), at(block('2', c, WHITE), 0, 0, 0.75), at(block('3', WHITE, INK), 0, 1.01, 0.75), at(block('4', c, WHITE), 1.05, 1.01, 0.75)), view: [0.35, 0.45, 1.6] }; },
+  numberpath(c) {
+    // Threestep: a circle, a triangle and a square joined by one ribbon.
+    const tri = new THREE.Shape([new THREE.Vector2(0, 0.62), new THREE.Vector2(0.6, -0.42), new THREE.Vector2(-0.6, -0.42)]);
+    const prism = mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.1, bevelSegments: 8 }), WHITE);
+    const ribbon = new THREE.CatmullRomCurve3([[-1.55, -0.75, 0], [-0.2, -0.75, 0], [0.05, 0.1, 0], [0.3, 0.8, 0], [1.6, 0.8, 0]].map((p) => new THREE.Vector3(...p)));
+    const g = group(mesh(new THREE.TubeGeometry(ribbon, 80, 0.2, 24), c), at(cyl(0.56, 0.4, '#e2543f', 0.12), -1.55, -0.75, 0, HALF), at(prism, 0.05, 0.1, -0.15), at(box(1, 1, 0.45, '#2aa79d', 0.18), 1.6, 0.8));
+    return { g: group(at(g, 0, 0, 0, -0.25, 0.35)), view: [0.3, 0.45, 1.6] };
+  },
   wordladder(c) {
     const g = group(at(box(0.28, 3.4, 0.28, c, 0.13), -0.8, 0), at(box(0.28, 3.4, 0.28, c, 0.13), 0.8, 0));
     for (let i = 0; i < 4; i++) g.add(at(cyl(0.11, 1.5, WHITE, 0.03), 0, -1.2 + i * 0.8, 0, 0, 0, HALF));
     return { g: group(at(g, 0, 0, 0, -0.18, 0.45, -0.08)), view: [0.1, 0.25, 1.7] };
   },
+  // Running Order: an engine and three freight cars on a length of rail, one lifted out to be moved.
   breaker(c) {
-    const g = group(box(3.7, 0.36, 1.4, INK, 0.16));
-    [c, RED, '#3aa6a0', WHITE].forEach((p, i) => g.add(at(ball(0.36, p), -1.26 + i * 0.84, 0.44, 0)));
+    const g = group(box(5.6, 0.1, 0.12, INK, 0.04));
+    const wheels = (x, y) => { for (const dx of [-0.3, 0.3]) g.add(at(ball(0.16, INK), x + dx, y - 0.34, 0.34)); };
+    g.add(at(box(0.6, 0.55, 0.62, c, 0.1), -2.05, 0.5, 0), at(box(0.5, 0.95, 0.66, c, 0.1), -1.55, 0.72, 0), at(box(0.18, 0.3, 0.18, INK, 0.05), -2.2, 0.92, 0));
+    wheels(-1.8, 0.56);
+    [[RED, -0.55, 0.52], ['#3aa6a0', 0.55, 1.12], [WHITE, 1.65, 0.52]].forEach(([p, x, y]) => { g.add(at(box(0.92, 0.6, 0.64, p, 0.12), x, y, 0)); wheels(x, y); });
     return { g, view: [0.4, 0.75, 1.4] };
   },
   brass() {
@@ -210,6 +261,11 @@ export const OBJECTS = {
   waystone(c) {
     const stone = (r, y, x, p) => { const m = ball(r, p); m.scale.set(1.45, 0.62, 1.2); m.position.set(x, y, 0); return m; };
     return { g: group(stone(0.95, -0.9, 0, c), stone(0.7, 0.05, 0.12, WHITE), stone(0.5, 0.75, -0.05, c), stone(0.3, 1.22, 0.06, GOLD)), view: [0.2, 0.3, 1.7] };
+  },
+  // Slack Tide's front picture: the five creature tiles, the last two still sinking into place.
+  slacktideTable() {
+    const piece = (kind, x, y, z, turn = 0) => at(seaTile(kind), x, y, z, -0.06, -0.12, turn);
+    return { g: group(piece('kelp', -1.12, -1.1, 0), piece('mussel', 0, -1.1, 0), piece('star', 1.12, -1.1, 0), piece('urchin', -0.62, 0.12, 0.05, 0.14), piece('crab', 0.7, 0.78, 0.1, -0.2)), view: [0.22, 0.3, 1.7] };
   },
   // Hearts' own front picture (games/hearts/tools/art.mjs): a fanned hand with the Queen of Spades, and one big heart.
   heartsTable(c) {

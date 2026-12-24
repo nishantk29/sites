@@ -19,7 +19,7 @@
         "own-phones"
       ],
       "tag": "Pick quest parties and catch the traitors.",
-      "about": "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Assassin then names Merlin. Everyone plays on their own phone.",
+      "about": "Each round, a leader picks a party and everyone votes on it. Any traitor in the party can secretly sabotage the quest. Three clean quests win it for Good, unless the Hunter then names the Watcher. Everyone plays on their own phone.",
       "alt": [
         "Avalon",
         "The Resistance"
@@ -72,7 +72,7 @@
         ]
       }
     ],
-    "note": "RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
+    "note": "The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
   },
   "readme": "Live",
   "e2e": {

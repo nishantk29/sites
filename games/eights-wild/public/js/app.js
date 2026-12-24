@@ -230,7 +230,7 @@ function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
 
 // Place the fan from the box's real width. Runs on load and on every resize, so phone, tablet and laptop all get a layout that
 // keeps every card's exposed strip at 44px or more (wrapping onto a second row rather than squeezing).
-const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
+const ROW_GAP = 16; // a lifted (selected) card must clear the row above it
 function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
@@ -239,7 +239,10 @@ function placeFan(box, nodes) {
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
-    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+    // each row sits in the middle of the table, not against its left edge
+    const row = layout.positions.filter((q) => q.y === p.y);
+    const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
+    Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
 }
 
@@ -252,6 +255,8 @@ function handFan(seat, resting) {
     selected: session.selected === card.id,
     state: resting ? '' : mine.has(card.id) ? 'ok' : 'rest',
     onTap: resting ? null : (id) => {
+      // One tap lifts a card, a second tap on it plays it (an eight then asks for its suit).
+      if (session.selected === id && mine.has(id)) return playSelected(seat);
       session.selected = session.selected === id ? null : id;
       session.message = '';
       draw();
@@ -288,7 +293,7 @@ function playerRow() {
   return h('ul', { class: 'ew-players', 'aria-label': 'Players' },
     ...session.names.map((name, seat) => h('li', { class: `ew-player${seat === g.turn ? ' ew-player--turn' : ''}`, 'aria-current': seat === g.turn ? 'true' : null, 'data-zone': seatZone(seat) },
       h('span', { class: 'ew-player__name' }, name),
-      h('span', { class: 'ew-player__meta' }, `${plural(v.counts[seat], 'card')} in hand`),
+      h('span', { class: 'ew-player__meta' }, plural(v.counts[seat], 'card')),
       h('span', { class: 'ew-player__meta', 'data-count': `score-${seat}` }, plural(g.scores[seat], 'point')))));
 }
 
@@ -314,25 +319,25 @@ function tableScreen() {
   const hint = resting ? `${session.names[g.turn]} is thinking. Computers: ${LEVEL_WORD[level()]}.`
     : canDraw ? 'Nothing in your hand matches. Draw a card.'
     : canPass ? 'Nothing to play and the stock is empty. Pass.'
-    : canPlay ? 'Press Play, or tap another card.'
-    : 'Tap a card that matches the suit or the rank. Eights match anything.';
+    : canPlay ? 'Tap it again to play it.'
+    : 'Match the suit or the rank. Eights match anything.';
   const actions = h('div', { class: 'ew-actions' },
     btn('Play', () => playSelected(seat), 'primary', { disabled: canPlay ? null : true }),
     btn('Draw a card', () => dispatch({ type: 'draw' }), 'secondary', { disabled: canDraw ? null : true }),
     canPass ? btn('Pass', () => dispatch({ type: 'pass' }), 'secondary') : null);
 
-  return h('main', { class: 'screen ew-table', id: 'main' },
+  return h('main', { class: 'screen ew-table ft-screen', id: 'main' },
     bar,
-    h('div', { class: 'ew-layout' },
-      h('section', { class: 'ew-centre', 'aria-label': 'The table' },
-        h('h1', { class: 'ew-h1 ew-turn' }, resting ? `${session.names[g.turn]} is playing` : `${session.names[g.turn]} to play`),
-        session.lastMove ? h('p', { class: 'ew-last', role: 'status' }, session.lastMove) : null,
+    h('div', { class: 'ft-grid ft-grid--solo' },
+      h('section', { class: 'ft-felt', 'aria-label': 'The table' },
+        playerRow(),
         board(),
-        playerRow()),
-      h('section', { class: 'ew-mine' },
-        h('h2', { class: 'ew-h2' }, `${session.names[seat]}, your hand (${g.hands[seat].length})`),
+        h('p', { class: 'ft-note', role: 'status' }, session.lastMove || `First to ${TARGET} points.`)),
+      h('div', { class: 'ft-dock' },
+        h('div', { class: 'ft-status' },
+          h('h1', { class: 'ew-h2 ew-turn' }, resting ? `${session.names[g.turn]} is playing` : session.mode === 'pass' ? `${session.names[g.turn]}, your turn` : 'Your turn'),
+          session.message ? h('p', { class: 'ew-message', role: 'alert' }, session.message) : h('p', { class: 'ew-hint', role: 'status' }, hint)),
         handFan(seat, resting),
-        session.message ? h('p', { class: 'ew-message', role: 'alert' }, session.message) : h('p', { class: 'ew-hint', role: 'status' }, hint),
         actions)));
 }
 

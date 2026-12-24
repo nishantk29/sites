@@ -4,7 +4,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 
 ## Needs review
 
-- `games/clue-board`
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
@@ -60,7 +59,7 @@ Reused code, fonts and data:
 
 An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/.
 
-## Clue Board
+## Top Rung
 
 `games/clue-board`
 
@@ -73,21 +72,21 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-A trivia board in the style of a TV quiz board. The repo does not name a source format, so no inspiration is recorded until the author confirms one.
+An original trivia game: the ladder, the pot and the steal were designed for it.
 
-## Code Breaker
+## Running Order
 
 `games/code-breaker`
 
 Inspired by:
 
-- [Mastermind (board game)](https://en.wikipedia.org/wiki/Mastermind_(board_game)) by Mordecai Meirowitz (game)
+- None recorded.
 
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 
-The solo code-breaking puzzle follows the Mastermind peg-guessing mechanic. Its ranks, hints and case file are original.
+An original puzzle: the rules, the cars and their art were made for this game.
 
 ## Code Duel
 
@@ -274,7 +273,7 @@ Reused code, fonts and data:
 
 Role names, the theme words and the rules are the Mafia and Werewolf family's own. The role-gap helper in scripts reads role names from mafia.gg and mafiarole.com, but copies none of their code. Some roles take ideas from the EpicMafia community, written in the app's own words. The Mafia and Werewolf origins are recorded from the repo's own description. Designer credits are left blank until they are checked against a source.
 
-## Number path
+## Threestep
 
 `games/number-path`
 
@@ -346,7 +345,21 @@ Reused code, fonts and data:
 - [Phosphor Icons and game-icons.net brand icons](https://phosphoricons.com), MIT (Phosphor); CC BY 3.0 (game-icons.net). Files: `public/js/ui_icons.js`
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 
-RULES.md refers to the Avalon roles (Merlin, Mordred, Oberon), so the Avalon game is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
+The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
+
+## Slack Tide
+
+`games/slack-tide`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+The name, theme, rules, scoring, drawings and code were made for this game.
 
 ## Spades
 
@@ -412,16 +425,15 @@ The storyteller's three statements, one lie, and the guessing round follow the p
 
 Inspired by:
 
-- Travel resource-trading card games (game)
-- [Information Set Monte Carlo Tree Search](https://ieeexplore.ieee.org/document/6203567) by Cowling, Powley and Whitehouse (2012) (library)
+- None recorded.
 
 Reused code, fonts and data:
 
 - None.
 
-Mechanics follow a classic travel card game of trading and building; the name, card names, events, wording and art are ours. Cards and the shuffle come from the card-table kit.
+An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit.
 
-## Whodunit grid
+## False Alibi
 
 `games/whodunit-grid`
 
@@ -434,7 +446,7 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original game. The puzzle generator, the solver, the clues and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
+An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
 
 ## Word ladder
 

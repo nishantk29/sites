@@ -7,7 +7,7 @@
 //   send:    the room message Next sends when enabled (null while disabled)
 //   skip:    { label, action, msgs } or null; msgs are the room messages the chip sends, in order
 // ui: { nominee: id|null, target: id|null, tally: {id: bool}, card: 0|1|2|null, policy: 'R'|'D'|null, answer: bool|null, veto: bool|null }
-// Three steps never have a skip (ruling 5, docs/logic-audit.md): the physical policy entry (Unrest tile, or what the Chancellor
+// Three steps never have a skip (ruling 5, docs/logic-audit.md): the physical policy entry (Unrest tile, or what the Steward
 // turned up) and the Boss question. They are facts at the table; the Host can always enter them, so nothing is stuck.
 const nameOf = (v, id) => v.players.find((p) => p.id === id)?.name || 'someone';
 const plural = (n, one, many) => (n === 1 ? one : many);
@@ -32,7 +32,7 @@ export function hostNav(view, uiIn = {}) {
     const pass = chip('Pass the gavel', [skipMsg()]);
     if (!mine && !forS) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to nominate`, 'speaker', pass) : null;
     const t = ui.nominee && g.alive.includes(ui.nominee) && ui.nominee !== g.speaker && !g.ineligible.includes(ui.nominee) ? ui.nominee : null;
-    if (!t) return need('Choose a Chancellor', 'nominee', pass);
+    if (!t) return need('Choose a Steward', 'nominee', pass);
     return ready(`Nominate ${nameOf(view, t)}`, { type: 'nominate', id: t });
   }
 
@@ -60,7 +60,7 @@ export function hostNav(view, uiIn = {}) {
     if (g.leg === 'speaker') {
       const rand = chip('Discard at random', [skipMsg()]);
       if (!sp) return host ? need(`Waiting for ${nameOf(view, g.speaker)} to discard`, 'speaker', rand) : null;
-      if (!Number.isInteger(ui.card) || ui.card < 0 || ui.card > 2) return need('Pick a policy to discard', 'card', rand);
+      if (!Number.isInteger(ui.card) || ui.card < 0 || ui.card > (view.rulesVersion >= 3 ? 1 : 2)) return need('Pick a policy to discard', 'card', rand);
       return ready('Discard this policy', { type: 'discard', i: ui.card });
     }
     if (g.leg === 'veto') {
@@ -90,7 +90,7 @@ export function hostNav(view, uiIn = {}) {
     if (!host) return null;
     const c = g.check;
     const no = null; // the Yes/No answer is the choice; a default "No" could hide a Boss win
-    if (ui.answer == null) return need(c.kind === 'chancellor' ? 'Answer: is the Chancellor the Boss?' : 'Answer: was the executed player the Boss?', 'answer', no);
+    if (ui.answer == null) return need(c.kind === 'chancellor' ? 'Answer: is the Steward the Boss?' : 'Answer: was the executed player the Boss?', 'answer', no);
     return ready(ui.answer ? 'Record: it was the Boss' : 'Record: not the Boss', { type: 'check', yes: !!ui.answer });
   }
 
