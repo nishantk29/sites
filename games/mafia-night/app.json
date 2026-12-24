@@ -16,6 +16,7 @@
       ],
       "styles": [
         "secret-roles",
+        "one-phone",
         "own-phones"
       ],
       "tag": "Find the Mafia before they take over the town.",
