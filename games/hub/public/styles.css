@@ -109,6 +109,17 @@ button:disabled{opacity:.5;cursor:default}
 @media (max-width:47.99rem) and (max-height:44rem){
   .lead-art{max-height:7svh}
   .cover--hero{display:none}
+  /* one-line question and tighter gaps, so Play is on the first screen even with Safari's bars showing (375x548) */
+  .top h1{font-size:var(--f-fs-h2)}
+  .top{padding-bottom:var(--f-s2)}
+  .top-row{margin-top:0}
+  .pick{padding-top:var(--f-s2)}
+}
+/* A large phone with the browser's bars showing (430x739): the picture and cover give up a little. The picture stays over
+   90px, the least at which the pieces can be pushed (app.js). */
+@media (max-width:47.99rem) and (min-height:44.01rem) and (max-height:50rem){
+  .lead-art{max-height:14svh}
+  .cover--hero{height:5rem}
 }
 
 /* shelves: a heading, then the games on open ground. On a phone the row scrolls sideways under the thumb, bleeds to the screen
