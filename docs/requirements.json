@@ -1659,6 +1659,33 @@
     },
     {
       "id": "R-186",
+      "rule": "Battles: the Speed dropdown on every battle page is drawn by the page (appearance none, its own dark background and caret), so Safari and iPhone do not paint it as a white box with unreadable words.",
+      "source": "layout check 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-187",
+      "rule": "Battles, Ayacucho (first of the movement and art pass): a soldier's feet land in step with the ground his unit covers and a unit that stands still does not walk; muskets are levelled, fired with a flash and reloaded in a drill; a man who is hit is thrown and goes down; horses' legs swing; officers, drummers, the camp and the village are scenery that is not counted in the armies. The battle's history, figures and sources are unchanged.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/ayacucho-motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-188",
+      "rule": "Game Night's front page: the lead picture's dice, cards, chips and pawns can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-189",
       "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1667,7 +1694,7 @@
       "note": ""
     },
     {
-      "id": "R-187",
+      "id": "R-190",
       "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
       "source": "owner ask 2026-12-24",
       "scope": "all",

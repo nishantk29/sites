@@ -106,12 +106,20 @@ function suit(x, ctx, cx, cy, s) {
   ctx.fill(); ctx.restore();
 }
 const face = (texture) => new THREE.MeshPhysicalMaterial({ map: texture, roughness: 0.35, clearcoat: 0.4 });
+// The back of a card that can fall face down: a violet field crossed by fine lines, inside a white margin.
+let backing;
+const cardBack = () => (backing ||= paint(500, 700, (ctx) => {
+  ctx.fillStyle = WHITE; ctx.fillRect(0, 0, 500, 700); ctx.fillStyle = '#4a37b8'; ctx.beginPath(); ctx.roundRect(38, 38, 424, 624, 26); ctx.fill(); ctx.clip();
+  ctx.strokeStyle = '#8f80ea'; ctx.lineWidth = 5; ctx.beginPath();
+  for (let i = -700; i < 1200; i += 53) { ctx.moveTo(i, 0); ctx.lineTo(i + 700, 700); ctx.moveTo(i + 700, 0); ctx.lineTo(i, 700); }
+  ctx.stroke();
+}));
 // A playing card: a thin rounded slab with the picture on its front.
-function card(rank, s, { ground = WHITE, ink } = {}) {
+function card(rank, s, { ground = WHITE, ink, back } = {}) {
   const colour = ink || (s === 'h' || s === 'd' ? RED : INK);
   const tex = paint(500, 700, (ctx) => {
     ctx.fillStyle = ground; ctx.fillRect(0, 0, 500, 700); ctx.fillStyle = colour;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 130px system-ui, Arial';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 130px Geist, system-ui, Arial';
     ctx.fillText(rank, 92, 96); suit(s, ctx, 92, 210, 80);
     suit(s, ctx, 280, 420, 260);
   });
@@ -120,7 +128,9 @@ function card(rank, s, { ground = WHITE, ink } = {}) {
   shape.absarc(x + w - r, y + h - r, r, 0, HALF); shape.lineTo(x + r, y + h); shape.absarc(x + r, y + h - r, r, HALF, Math.PI); shape.lineTo(x, y + r); shape.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
   const front = new THREE.ShapeGeometry(shape, 24), uv = front.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - x) / w, (uv.getY(i) - y) / h);
-  return group(solid(shape, 0.03, ground, 0.015), at(mesh(front, face(tex)), 0, 0, 0.032));
+  const kids = [solid(shape, 0.03, ground, 0.015), at(mesh(front, face(tex)), 0, 0, 0.032)];
+  if (back) kids.push(at(mesh(front, face(cardBack())), 0, 0, -0.032, 0, Math.PI));
+  return group(...kids);
 }
 // Cards held as a fan, turned about a point below them.
 const fan = (cards, spread = 0.26) => group(...cards.map((c, i) => {
@@ -166,8 +176,9 @@ function block(text, c, ink = WHITE, size = 1) {
 function die(c, dots, pips = WHITE) {
   const g = group(box(1.3, 1.3, 1.3, c, 0.26));
   const spots = { 1: [[0, 0]], 2: [[-1, 1], [1, -1]], 3: [[-1, 1], [0, 0], [1, -1]], 4: [[-1, 1], [1, 1], [-1, -1], [1, -1]], 5: [[-1, 1], [1, 1], [0, 0], [-1, -1], [1, -1]], 6: [[-1, 1], [1, 1], [-1, 0], [1, 0], [-1, -1], [1, -1]] };
-  const sides = [(x, y) => [x, y, 0.62], (x, y) => [x, 0.62, -y], (x, y) => [0.62, y, -x]];
-  const turn = [[HALF, 0, 0], [0, 0, 0], [0, 0, HALF]];
+  // Front, top and right, then the three behind them, which only a die that rolls needs.
+  const sides = [(x, y) => [x, y, 0.62], (x, y) => [x, 0.62, -y], (x, y) => [0.62, y, -x], (x, y) => [x, y, -0.62], (x, y) => [x, -0.62, -y], (x, y) => [-0.62, y, -x]];
+  const turn = [[HALF, 0, 0], [0, 0, 0], [0, 0, HALF], [HALF, 0, 0], [0, 0, 0], [0, 0, HALF]];
   dots.forEach((n, i) => spots[n].forEach(([x, y]) => { const d = cyl(0.12, 0.08, pips, 0.02); d.position.set(...sides[i](x * 0.32, y * 0.32)); d.rotation.set(...turn[i]); g.add(d); }));
   return g;
 }
@@ -296,3 +307,4 @@ export const OBJECTS = {
     return { g, view: [0.08, 0.42, 1.6] };
   },
 };
+export { card, coin, die, pawn };
