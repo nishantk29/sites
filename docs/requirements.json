@@ -1551,7 +1551,7 @@
     },
     {
       "id": "R-174",
-      "rule": "Battles, the reading section under each page (Agincourt first, then the other nine once Agincourt is approved): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
+      "rule": "Battles, the reading section under each page (all ten pages): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "sites/battles/test/layout.test.mjs",

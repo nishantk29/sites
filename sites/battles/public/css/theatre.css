@@ -82,7 +82,8 @@ main.battle { padding: 0; }
 @media (min-width: 900px) { .prose__side { border: 0; background: transparent; padding: 0; position: static; } }
 .prose__side td { white-space: normal; }
 .prose__side tbody th { width: 52%; }
-.k { border: 0; border-radius: 999px; }
+/* A ring in the page's ink round each key dot, so a faction colour close to the page colour (the French blue on Austerlitz's blue) still shows. */
+.k { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 999px; }
 
 /* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
    rule in the battle's colour. No art. */
