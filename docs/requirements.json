@@ -1629,6 +1629,15 @@
       "check": "sites/power/test/how-index.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-183",
+      "rule": "Every site can be read in the 50 most spoken languages; one site is previewed before the rest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

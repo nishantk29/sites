@@ -1,0 +1,55 @@
+// Translations: every language on a page is complete, keeps its links and numbers, and builds; English stays as it was.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { build, dictionary, done, languages, pages } from '../scripts/i18n-build.mjs';
+import { translatePage } from '../scripts/i18n-lib.mjs';
+import { pageHtml, strings } from '../scripts/i18n-strings.mjs';
+import { countWords } from '../public/js/engine/lessons.js';
+
+const marks = (s) => (s.match(/<\/?\d+\/?>|\{\d\}/g) || []).sort().join();
+const hrefs = (s) => (s.match(/href="https?:\/\/(?!battles\.)[^"]+"/g) || []).sort().join();
+
+test('the list is 50 languages, each with its own name and direction', () => {
+  assert.equal(languages.length, 50);
+  assert.equal(new Set(languages.map((l) => l.code)).size, 50);
+  for (const l of languages) assert.ok(l.name && /^(ltr|rtl)$/.test(l.dir), l.code);
+});
+
+test('every translated page has every string, with the same links and number slots', async () => {
+  assert.ok(pages().length);
+  for (const slug of pages()) {
+    const keys = await strings(slug);
+    for (const { code } of done(slug).filter((l) => l.code !== 'en')) {
+      const words = dictionary(slug, code);
+      assert.deepEqual(keys.filter((k) => !words[k]), [], `${slug} ${code}: not translated (the English may have changed)`);
+      assert.deepEqual(Object.keys(words).filter((k) => !keys.includes(k)), [], `${slug} ${code}: no longer on the page`);
+      for (const [en, to] of Object.entries(words)) assert.equal(marks(to), marks(en), `${slug} ${code}: ${en}`);
+    }
+  }
+});
+
+test('a built page sets language and direction, keeps the source links, and names its other addresses', () => {
+  for (const slug of pages()) {
+    for (const lang of done(slug)) {
+      const html = build(slug, lang);
+      assert.ok(html.includes(`<html lang="${lang.code}" dir="${lang.dir}">`), lang.code);
+      assert.equal(hrefs(html), hrefs(pageHtml(slug)), lang.code);
+      for (const other of done(slug)) assert.ok(html.includes(`hreflang="${other.code}"`));
+      assert.doesNotMatch(html, /<style[\s>]| style="| on[a-z]+="/);
+    }
+  }
+});
+
+test('a bare figure is written the way the language writes it', () => {
+  const de = languages.find((l) => l.code === 'de');
+  assert.ok(build('gettysburg', de).includes('>14.531<'));
+});
+
+test('changed English falls back to English', () => {
+  assert.equal(translatePage('<p>One <a href="/x">two</a></p><p>New</p>', (k) => ({ 'One <0>two</0>': 'Uno <0>dos</0>' })[k]), '<p>Uno <a href="/x">dos</a></p><p>New</p>');
+});
+
+test('read-along counts words in a language written without spaces', () => {
+  assert.equal(countWords('Hold the line.'), 3);
+  assert.ok(countWords('守住山脊，等待援军。', 'zh-Hans') >= 4);
+});

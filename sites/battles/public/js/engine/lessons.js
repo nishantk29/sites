@@ -26,6 +26,11 @@ export const quietNames = (field = document.getElementById('field')) => {
   if (innerWidth < 600 || field.clientWidth < field.clientHeight * 0.9) document.getElementById('names').checked = false;
 };
 
+// Chinese and Japanese put no spaces between words, so splitting on spaces would rush a translated page.
+export const countWords = (text, lang = 'en') => (lang.startsWith('en')
+  ? text.split(/\s+/).filter(Boolean).length
+  : [...new Intl.Segmenter(lang, { granularity: 'word' }).segment(text)].filter((s) => s.isWordLike).length);
+
 // "Read along" (the speed the page starts on): when the battle moves on by itself to the next step, the picture holds still for as
 // long as the words take to read, a thin line in the battle's gold running down the time left, and the play button says "Keep
 // going". Pressing it carries on at once; moving by hand (Next, Back, the slider, another speed) lets go of the hold.
@@ -51,7 +56,7 @@ export function readAlong({ player, chapters }) {
     // The words change in the same frame; count them two frames on.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!holding) return;
-      const words = [...document.querySelectorAll('.theatre .lesson dd, #why')].map((el) => el.textContent).join(' ').split(/\s+/).filter(Boolean).length;
+      const words = countWords([...document.querySelectorAll('.theatre .lesson dd, #why')].map((el) => el.textContent).join(' '), document.documentElement.lang);
       const seconds = Math.min(12, Math.max(4, 2 + words / 4));
       bar.style.setProperty('--hold', `${seconds}s`);
       bar.classList.remove('on'); void bar.offsetWidth; bar.classList.add('on');

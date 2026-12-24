@@ -23,6 +23,17 @@ Plain HTML, CSS and ES modules. No framework and no bundler.
 - `map-data.mjs`: the home page's coastline, made from Natural Earth by `scripts/build-map.mjs`.
 - Fonts ship in `public/fonts/` with their licences. Nothing loads from another site.
 
+## Other languages
+
+Gettysburg has draft translations (not live; `public/` holds English only).
+
+- `i18n/languages.json`: the 50 languages, from Unicode CLDR 49 by estimated speakers, one entry per written form (the spoken Arabics share `ar`).
+- `i18n/<battle>/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` names it.
+- `node scripts/i18n-strings.mjs gettysburg` lists a page's English strings.
+- `node scripts/i18n-build.mjs <folder>` writes a copy of the site with `/<code>/gettysburg/` pages, a language switcher and search-engine tags.
+- Adding a language is data only: one JSON file (and its row, if it is not one of the 50). Read a sample back against the English before using it.
+- Not translated on purpose: titles of sources, and the names lettered into the painted ground.
+
 ## Run it
 
 ```sh

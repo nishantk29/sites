@@ -1,0 +1,26 @@
+/* The language switcher, on every page that has one. Device fonts carry the other scripts, so nothing is downloaded. */
+.langs { position: relative; margin-inline-start: auto; font-family: system-ui, sans-serif; }
+.langs ~ .nk-nav-btn { margin-inline-start: 0; }
+.langs summary { display: flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--s2); cursor: pointer; list-style: none; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: "▾"; margin-inline-start: var(--s2); }
+.langs ul { position: absolute; inset-inline-end: 0; top: 100%; z-index: 5; margin: 0; padding: var(--s2) 0; list-style: none; min-width: 12rem; max-height: 70vh; overflow: auto; background: #241d17; border: 1px solid #6b5a45; }
+.langs li a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s4); color: #f6e9d4; text-decoration: none; }
+.langs li a:hover, .langs li a:focus-visible, .langs li a[aria-current] { background: #46382b; }
+
+/* Scripts without capitals or slanted forms, and ones that need more room between lines. */
+:lang(zh-Hans) :is(.title p, .prose, .chapter p, em, .tag span), :lang(ar) :is(.title p, .prose, .chapter p, em, .tag span), :lang(hi) :is(.title p, .prose, .chapter p, em, .tag span) { font-style: normal; }
+:lang(ar) * { letter-spacing: 0 !important; }
+:lang(ar) :is(.title p, .prose, .chapter p, .lesson), :lang(hi) :is(.title p, .prose, .chapter p, .lesson) { line-height: 1.75; }
+.prose { overflow-wrap: break-word; }
+:lang(de) :is(.prose, .chapter) { hyphens: auto; }
+
+/* Right to left. */
+[dir="rtl"] .theatre .title :is(.hour, .siege) { text-align: right; }
+[dir="rtl"] :is(th, td) { text-align: right; }
+[dir="rtl"] .prose .takeaway { border-left: 0; border-right: 4px solid var(--link); padding-left: 0; padding-right: var(--s4); }
+[dir="rtl"] .theatre .lesson dt { margin-right: 0; margin-left: var(--s2); }
+[dir="rtl"] .theatre :is(.lesson__try, .lesson__end) .nk-btn { text-align: right; }
+/* The names over the picture are placed from its left edge in every language. */
+[dir="rtl"] #labels { direction: ltr; }
+[dir="rtl"] #labels .tag { direction: rtl; }
