@@ -132,3 +132,7 @@ html.is-playing,html.is-playing body{overflow:hidden;overscroll-behavior:none}
 .ar-pager{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--f-s2);align-items:center}
 .ar-pager__n{font-size:15px;font-weight:600}
 .ar-panel__stars{margin:0;font-size:28px;letter-spacing:.1em}
+/* The pieces at the top can be thrown: play.js lays their canvas over the picture, and up and down still scrolls the page. It sits beside
+   the front, not in it: Safari's engine cuts the front's wide band at the page margins when a canvas lies inside. */
+.ar-home{position:relative}
+.ar-live{display:block;position:absolute;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
