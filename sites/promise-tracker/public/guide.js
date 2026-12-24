@@ -27,6 +27,7 @@ function frontPage(box) {
   box.classList.add('is-live');
 
   const river = new River($('canvas', box), { measure, place });
+  document.fonts?.ready.then(() => river.resize());
 
   function measure(r) {
     const n = plan ? plan.route.length : 0;
@@ -39,9 +40,14 @@ function frontPage(box) {
       r.gates = Array.from({ length: n }, (_, i) => a + (b - a) * (n < 2 ? 0.5 : i / (n - 1)));
       return;
     }
-    const first = Math.max(110, (r.w - 1240) / 2 + 80);
+    // The first name starts on the page's own left edge and the last one ends inside the right, in line with the bar.
+    const edge = gates.parentElement.getBoundingClientRect();
+    const inset = edge.left - box.getBoundingClientRect().left;
+    const names = $$('.up-gate', gates);
+    const first = Math.max(110, inset + (names[0]?.offsetWidth ?? 0) / 2);
+    const last = Math.min(r.w * 0.79, inset + edge.width - (names.at(-1)?.offsetWidth ?? 0) / 2);
     Object.assign(r, { len: r.w, base: r.h * 0.55, half: Math.min(66, r.h * 0.085), amp: r.h * 0.045, mouth: r.w * 0.8, turn: null });
-    r.gates = Array.from({ length: n }, (_, i) => first + (r.w * 0.79 - first) * (n < 3 ? 0.7 : 1) * (i / Math.max(1, n - 1)));
+    r.gates = Array.from({ length: n }, (_, i) => first + (last - first) * (n < 3 ? 0.7 : 1) * (i / Math.max(1, n - 1)));
   }
 
   function place(r) {
