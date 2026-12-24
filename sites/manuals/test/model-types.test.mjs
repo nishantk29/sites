@@ -11,6 +11,7 @@ const SORTED = [
   ['Samsung', '2243NWX', 'TVs and video'], ['Samsung', 'CE102KT', 'Kitchen and laundry'], ['Samsung', '1066MHZ', null],
   ['LG', '23LS7D', 'TVs and video'], ['LG', 'WD-10131F', 'Kitchen and laundry'], ['Whirlpool', 'ADG6966IX', 'Kitchen and laundry'],
   ['Whirlpool', 'BHAC0500BS0', 'Heating, cooling and cleaning'], ['Marantz', 'PM7200N1G', 'Audio and DJ'], ['Lenovo', '3629', 'Computers and printers'],
+  ['Amana', 'AGR3311WDW', 'Kitchen and laundry'], ['Amana', 'AAC051SRA', null],
   // Thin evidence stays unsorted.
   ['Kenmore', '153.336751', null], ['GE', '27933', null], ['Garmin', '2509', null], ['Sony', 'D33', null],
 ];

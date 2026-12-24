@@ -35,6 +35,8 @@ const LINES = [
   ['JVC', /^GR\w*\d/, CAM],
   ['Pioneer', /^(AVIC|DEH|DEX|DEQ|CDX|DNX|FH|MVH|KEH|SX|VSX|PD|PDR)\w*\d/, AUDIO],
   ['Pioneer', /^(CLD|LD|DV|DVL|PDP|KRP)\w*\d/, TV],
+  // Amana also makes air conditioners and furnaces (AAC051SRA), so only its appliance lines count.
+  ['Amana', /^(AGR|ASD|ABB|ADB|NTW|ARB|ARS|ARG|AFD|ARF|AER|ACR|ALW|AMV|ATW|ADW|AFF|AFI|ARI|ARU|ASU|ART|ATF|AUD)\w*\d/, KITCHEN],
   ['Whirlpool', /^(BHAC|BPAC|ACE|ACQ|AC[A-Z]\d|AD\d|AH\d)/, AIR],
   ['Frigidaire', /^(FFRA|FFRE|FFRH|FFTA|FFTH|FRA|FAC|FAH|FAD|FFAD|FFAP|FFAT|FFAC|FFAS|FHA)\w*\d/, AIR],
   ['Brother', /^(FAX|HL|MFC|DCP|QL|PT|INTELLIFAX)/, PC],
@@ -53,7 +55,7 @@ const LINES = [
 
 // Whole brands that make one sort of thing (every manual of theirs belongs to it).
 export const BRAND_TYPES = {
-  ...Object.fromEntries(['Hamilton Beach', 'KitchenAid', 'Frigidaire', 'Maytag', 'Whirlpool', 'Amana', 'Cuisinart', 'Breville'].map((b) => [b, KITCHEN])),
+  ...Object.fromEntries(['Hamilton Beach', 'KitchenAid', 'Frigidaire', 'Maytag', 'Whirlpool', 'Cuisinart', 'Breville'].map((b) => [b, KITCHEN])),
   ...Object.fromEntries(['Technics', 'JBL', 'Denon', 'Denon DJ', 'Marantz', 'Onkyo', 'Bose', 'Sennheiser', 'Behringer', 'Numark', 'Pioneer DJ'].map((b) => [b, AUDIO])),
   ...Object.fromEntries(['TP-Link', 'Netgear', 'Linksys', 'D-Link', 'Cisco', 'Belkin', 'Lexmark', 'Lenovo', 'Acer', 'ASUS', 'Dell', 'Xerox', 'Datamax', 'Brother'].map((b) => [b, PC])),
   ...Object.fromEntries(['Nokia', 'BlackBerry', 'HTC'].map((b) => [b, PHONE])),
