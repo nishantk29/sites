@@ -178,6 +178,29 @@ test('mountMenu with the one-row header: no second Menu button, the game\'s own 
   assert.deepEqual(ids, ['newRound', 'end'], 'Home and How to play are the header menu\'s own rows, so the game does not repeat them');
 });
 
+test('mountMenu with the one-row header holds a history entry while the header menu is open, so Back closes it and never leaves the game', async () => {
+  const doc = listenDoc();
+  const nav = Object.assign(doc.createElement('nav'), { shown: false, matches: () => nav.shown, showPopover() { nav.shown = true; }, hidePopover() { nav.shown = false; }, querySelector: () => null, prepend() {} });
+  const navBtn = Object.assign(doc.createElement('button'), { focus() {} });
+  doc.getElementById = (id) => (id === 'f-nav' ? nav : null);
+  doc.querySelector = (sel) => (sel === '.f-nav-btn' ? navBtn : null);
+  const layers = [];
+  const released = [];
+  const stack = { layer(close) { layers.push(close); return async () => { released.push(close); }; } };
+  mountMenu({ mount: { isConnected: true, append() {} }, config: { items: ['home', 'end'] }, stack, doc, win: {} });
+  const fire = (type, newState) => nav.listeners.find((l) => l.type === type).fn({ newState });
+  nav.shown = true; fire('toggle', 'open');
+  assert.equal(layers.length, 1, 'opening the header menu takes one history entry');
+  fire('toggle', 'open');
+  assert.equal(layers.length, 1, 'a second open event does not take another');
+  layers[0](); // the browser's Back
+  assert.equal(nav.shown, false, 'Back closes the header menu');
+  nav.shown = true; fire('toggle', 'open');
+  nav.shown = false; fire('toggle', 'closed'); // light dismiss, Escape or the button again
+  await Promise.resolve();
+  assert.equal(released.length, 1, 'closing it any other way gives the history entry back');
+});
+
 // guardLeave: the logo goes to the game's own home screen (a plain link to "/" does nothing in a single-page app that is
 // already at "/"), and asks first while a game is on.
 function leaveRig({ inProgress = false, host = false, answer = true, goHome = true } = {}) {

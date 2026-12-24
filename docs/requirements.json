@@ -1551,6 +1551,24 @@
     },
     {
       "id": "R-174",
+      "rule": "Battles, the reading section under each page (Agincourt first, then the other nine once Agincourt is approved): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-175",
+      "rule": "Battles on a phone held sideways: Back, Play and Next are on the first screen, in a bar pinned to the foot of the picture's column, on every battle page.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-176",
       "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1559,7 +1577,7 @@
       "note": "Released on the owner's yes, 2026-12-24. Still not listed on Game Night."
     },
     {
-      "id": "R-175",
+      "id": "R-177",
       "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
       "source": "owner ask 2026-12-23",
       "scope": "all",

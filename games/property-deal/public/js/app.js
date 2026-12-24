@@ -9,7 +9,7 @@ import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, e
 import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
-import { COLOURS, ACTION_NAMES, ACTION_TEXT, HAND_LIMIT, PLAYS_PER_TURN, roofsToWin } from './cards-data.js';
+import { COLOURS, ACTION_NAMES, ACTION_TEXT, HAND_LIMIT, PLAYS_PER_TURN, SHED_BONUS, TOWER_BONUS, roofsToWin } from './cards-data.js';
 import { SKIN_CHOICES, DEFAULT_SKIN, isSkin, loadSkin, saveSkin, cardName, setName } from './skins.js';
 
 const app = document.getElementById('app');
@@ -237,35 +237,59 @@ const pluralCards = (n) => `${n} ${n === 1 ? 'card' : 'cards'}`;
 // A building from art.js, as an element.
 const picture = (markup) => document.adoptNode(new DOMParser().parseFromString(markup, 'text/html').body.firstElementChild);
 
-// A card face: its picture on a field of its own colour, its name, and one line on what it is worth or does.
-function face(card, { selected = false, pressed = null, onclick = null, note = null, fresh = false } = {}) {
-  const colours = card.colours ?? [];
-  let a = '#2B3150'; let b = a; let art; let title = nm(card); let line = '';
-  if (card.kind === 'plot') {
-    a = HEX[colours[0]]; b = a; art = buildingArt(colours[0]); title = nm(card).replace(/ plot$/, ''); line = `${sn(colours[0])} plot`;
-    if (session.skin !== DEFAULT_SKIN) line = sn(colours[0]);
-  } else if (card.kind === 'wild') {
-    const any = colours.length > 2;
-    a = any ? '#3A3550' : HEX[colours[0]]; b = any ? a : HEX[colours[1]];
-    art = any ? cardArt('switch') : buildingArt(colours[0]) + buildingArt(colours[1]);
-    title = any ? 'Any colour' : `${sn(colours[0])} or ${sn(colours[1])}`; line = 'Wild plot';
-  } else if (card.kind === 'money') {
-    a = '#1D5C45'; b = a; art = `<span class="pd-sum">${card.value}</span>`; title = card.value === 1 ? 'Coin' : 'Coins'; line = 'Bank it';
-  } else if (card.kind === 'toll') {
-    a = HEX[colours[0]]; b = HEX[colours[1]]; art = cardArt('toll'); title = 'Rent'; line = `${sn(colours[0])} or ${sn(colours[1])}`;
-  } else {
-    a = card.kind === 'building' ? '#5B4A3A' : '#561E10'; b = a; art = cardArt(card.action);
-    title = ACTION_NAMES[card.action]; line = card.kind === 'building' ? `+${card.action === 'shed' ? 3 : 4} rent` : 'Action';
-  }
-  const attrs = { type: 'button', class: `pd-face${selected ? ' pd-face--selected' : ''}${note ? ' pd-face--idle' : ''}`, 'data-id': card.id, 'aria-label': `${nm(card)}, ${line}${fresh ? ', new' : ''}${note ? `, ${note}` : ''}` };
+// What an action does, in a few words that fit its face. The full wording shows under the hand once it is picked.
+const SHORT = { pocket: 'Draw 2 to 4', switch: 'Trade plots', takeover: 'Break a quarter', pickpocket: 'Take a plot', party: 'All pay 2', gift: 'One pays 3', veto: 'Stops a card', twice: 'Double rent' };
+
+const part = (cls, ...kids) => h('span', { class: cls }, ...kids);
+const style = (colour) => `--a:${HEX[colour]}`;
+
+// The rent ladder of a quarter: one rung for each plot you could hold, filled squares for the plots, the rent at the end.
+// The last rung is the finished quarter, which charges double.
+function ladder(colour) {
+  const { size } = COLOURS[colour];
+  return part('pd-ladder', part('pd-ladder__title', 'Rent'), ...Array.from({ length: size }, (_, i) => {
+    const n = i + 1;
+    return part(`pd-rung${n === size ? ' pd-rung--full' : ''}`, part('pd-slots', ...Array.from({ length: n }, () => part('pd-slot pd-slot--on'))), part('pd-rent', String(rentIf(colour, n))));
+  }));
+}
+const rentIf = (colour, n) => rentFor({ pieces: Array.from({ length: n }, () => ({ colour, card: { kind: 'plot' } })) }, colour);
+
+// The inside of each kind of card. `me` is whose hand it is, so a rent card can show what it would collect today.
+const FACES = {
+  plot: (card) => [
+    part('pd-head', picture(buildingArt(card.colours[0])), part('pd-name', nm(card).replace(/ plot$/, ''))),
+    ladder(card.colours[0]),
+  ],
+  money: (card) => [part('pd-plaque', part('pd-sum', String(card.value))), part('pd-unit', card.value === 1 ? 'coin' : 'coins')],
+  wild: (card) => (card.colours.length > 2
+    ? [part('pd-any', part('pd-name', 'Any colour'), part('pd-note', 'Wild plot'))]
+    : [...card.colours.map((c) => h('span', { class: 'pd-half', style: style(c) }, picture(buildingArt(c)), part('pd-name', sn(c)))), part('pd-badge', 'or')]),
+  toll: (card, me) => [
+    h('span', { class: 'pd-half', style: style(card.colours[0]) }, part('pd-name', sn(card.colours[0])), part('pd-big', String(rentFor(me, card.colours[0]) || '–'))),
+    part('pd-badge', 'Rent'),
+    h('span', { class: 'pd-half', style: style(card.colours[1]) }, part('pd-big', String(rentFor(me, card.colours[1]) || '–')), part('pd-name', sn(card.colours[1]))),
+  ],
+  action: (card) => [picture(cardArt(card.action)), part('pd-name', ACTION_NAMES[card.action]), part('pd-note', SHORT[card.action])],
+  building: (card) => [picture(cardArt(card.action)), part('pd-name', ACTION_NAMES[card.action]), part('pd-big', `+${card.action === 'shed' ? SHED_BONUS : TOWER_BONUS}`), part('pd-note', 'rent')],
+};
+
+// What a screen reader hears after the card's name.
+function faceLine(card, me) {
+  if (card.kind === 'money') return 'bank it';
+  if (card.kind === 'plot') return `rent ${Array.from({ length: COLOURS[card.colours[0]].size }, (_, i) => rentIf(card.colours[0], i + 1)).join(', ')}`;
+  if (card.kind === 'wild') return 'wild plot';
+  if (card.kind === 'toll') return `rent today ${card.colours.map((c) => `${sn(c)} ${rentFor(me, c)}`).join(', ')}`;
+  return card.kind === 'building' ? `+${card.action === 'shed' ? SHED_BONUS : TOWER_BONUS} rent` : SHORT[card.action];
+}
+
+// A card in the hand. Each kind has its own shape, so a fanned hand reads at a glance.
+function face(card, { me, selected = false, pressed = null, onclick = null, note = null, fresh = false } = {}) {
+  const kindClass = card.kind === 'action' && card.action === 'veto' ? ' pd-face--veto' : card.kind === 'money' && card.value === 10 ? ' pd-face--ten' : '';
+  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${kindClass}${selected ? ' pd-face--selected' : ''}${note ? ' pd-face--idle' : ''}`, 'data-id': card.id, 'aria-label': `${nm(card)}, ${faceLine(card, me)}${fresh ? ', new' : ''}${note ? `, ${note}` : ''}` };
+  if (card.kind === 'plot') attrs.style = style(card.colours[0]);
   if (pressed !== null) attrs['aria-pressed'] = String(pressed);
   if (onclick) attrs.onclick = onclick;
-  const top = h('span', { class: 'pd-pic', style: `--a:${a};--b:${b}` });
-  for (const piece of art.match(/<svg.*?<\/svg>|<span.*?<\/span>/g)) top.append(picture(piece));
-  return h('button', attrs, top,
-    h('span', { class: 'pd-face__name' }, title),
-    h('span', { class: 'pd-face__line' }, line),
-    fresh ? h('span', { class: 'pd-face__new' }, 'New') : null);
+  return h('button', attrs, ...FACES[card.kind](card, me), fresh ? part('pd-face__new', 'New') : null);
 }
 
 // The last few things that happened, newest last.
@@ -292,12 +316,16 @@ function town(seat, { detail = true } = {}) {
     const built = player.pieces.filter((x) => x.colour === c && x.card.kind === 'building').length;
     const size = COLOURS[c].size;
     const full = plots >= size;
-    const label = `${sn(c)}: ${plots} of ${size}${full ? ', full set' : ''}${built ? ', built on' : ''}, rent ${rentFor(player, c)}`;
-    return h('li', { class: `pd-lot${full ? ' pd-lot--full' : ''}`, style: `--a:${HEX[c]}`, 'aria-label': label },
-      picture(buildingArt(c)),
-      detail ? h('span', { class: 'pd-lot__name' }, sn(c)) : null,
-      h('span', { class: 'pd-lot__count' }, `${Math.min(plots, size)}/${size}`),
-      detail ? h('span', { class: 'pd-lot__rent' }, `Rent ${rentFor(player, c)}`) : null);
+    const rent = rentFor(player, c);
+    const label = `${sn(c)}: ${plots} of ${size}${full ? ', full set' : ''}${built ? ', built on' : ''}, rent ${rent}`;
+    const slots = part('pd-slots', ...Array.from({ length: size }, (_, i) => part(`pd-slot${i < plots ? ' pd-slot--on' : ''}`)));
+    const attrs = { class: `pd-lot${full ? ' pd-lot--full' : ''}`, style: style(c), 'aria-label': label };
+    if (!detail) return h('li', attrs, picture(buildingArt(c)), slots);
+    return h('li', attrs,
+      part('pd-head', picture(buildingArt(c)), part('pd-name', sn(c))),
+      slots,
+      part('pd-lot__rent', part('pd-lot__word', 'Rent'), part('pd-big', String(rent))),
+      built ? part('pd-lot__built', `${built} built`) : null);
   }));
 }
 
@@ -344,11 +372,11 @@ function handFan(seat) {
   return h('div', { class: 'pd-fan' }, ...hand.map((card) => {
     const fresh = session.fresh.has(card.id);
     if (mine && g.phase === 'discard') {
-      return face(card, { fresh, pressed: session.picks.has(card.id), selected: session.picks.has(card.id), onclick: () => togglePick(card.id, hand.length - HAND_LIMIT) });
+      return face(card, { me: g.players[seat], fresh, pressed: session.picks.has(card.id), selected: session.picks.has(card.id), onclick: () => togglePick(card.id, hand.length - HAND_LIMIT) });
     }
     const selected = session.selected === card.id;
     const idle = mine && g.phase === 'turn' && !moves.some((m) => m.id === card.id);
-    return face(card, { fresh, selected, pressed: selected, note: idle ? 'cannot be played now' : null, onclick: () => { session.selected = selected ? null : card.id; draw(); } });
+    return face(card, { me: g.players[seat], fresh, selected, pressed: selected, note: idle ? 'cannot be played now' : null, onclick: () => { session.selected = selected ? null : card.id; draw(); } });
   }));
 }
 
@@ -393,7 +421,9 @@ function dock(seat, mine) {
   const card = session.selected ? g.players[seat].hand.find((c) => c.id === session.selected) : null;
   const left = PLAYS_PER_TURN - g.plays;
   const pips = h('span', { class: 'pd-pips', 'aria-hidden': 'true' }, ...Array.from({ length: PLAYS_PER_TURN }, (_, i) => h('span', { class: `pd-pip${i < left ? ' pd-pip--on' : ''}` })));
-  box.append(h('p', { class: 'f-text pd-dock__title', role: 'status' }, `${seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`}: ${left} ${left === 1 ? 'play' : 'plays'} left`, pips));
+  const title = h('p', { class: 'f-text pd-dock__title', role: 'status' }, `${seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`}: ${left} ${left === 1 ? 'play' : 'plays'} left`, pips);
+  const end = btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); }, card ? 'secondary' : 'primary');
+  box.append(h('div', { class: 'pd-dock__row' }, title, end));
   if (card) {
     const options = legalMoves(g).filter((m) => m.id === card.id);
     box.append(say(`${nm(card)}. ${options.length ? explain(card) : whyNot(card)}`));
@@ -401,10 +431,11 @@ function dock(seat, mine) {
   } else {
     box.append(say(left ? 'Tap a card to play it.' : 'No plays left.'));
   }
-  box.append(h('div', { class: 'pd-options pd-bar__global' },
-    btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); }, card ? 'secondary' : 'primary'),
+  const extra = [
     session.history.length ? btn('Undo', undo, 'secondary') : null,
-    session.mode === 'pass' ? btn('Hide my cards', () => { session.shownFor = null; session.selected = null; draw(); }, 'secondary') : null));
+    session.mode === 'pass' ? btn('Hide my cards', () => { session.shownFor = null; session.selected = null; draw(); }, 'secondary') : null,
+  ].filter(Boolean);
+  if (extra.length) box.append(h('div', { class: 'pd-options pd-bar__global' }, ...extra));
   if (session.message) box.append(h('p', { class: 'f-text pd-error', role: 'alert' }, session.message));
   return box;
 }
