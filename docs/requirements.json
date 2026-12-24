@@ -1656,6 +1656,15 @@
       "check": "sites/battles/test/plates.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-186",
+      "rule": "Game Night's front page: the lead picture's dice, cards, chips and pawns can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
