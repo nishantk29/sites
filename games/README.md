@@ -34,6 +34,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `spades` | Built, not live yet (you and a computer partner against two computers, or pass the phone; rooms later; hub entry hidden until approved) |
 | `spark` | Placeholder (README only) |
 | `table-questions` | Live |
+| `table-tools` | Built, not live (score keeper, turn timer, first player picker; hidden until approved) |
 | `two-truths` | Live |
 | `waystone` | Built, not live yet (play the computers or pass the phone; hub entry hidden until approved) |
 | `whodunit-grid` | Solo daily liar puzzle (once called Whodunit grid) |
