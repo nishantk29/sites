@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
+function ok(t){return t==='light'||t==='dark'?t:null}
+function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
+function save(t){var h=location.hostname,dom=/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'';
+document.cookie=K+'='+t+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function cur(){return d.getAttribute('data-theme')||d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function apply(t){if(t&&t!==d.getAttribute('data-theme'))d.setAttribute('data-theme',t)}
+function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
+for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
+if(!o)return;
+s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',n===o?'all':'not all')}
+s=document.querySelectorAll('meta[name=theme-color]');var bg=getComputedStyle(d).backgroundColor;
+if(!s.length){var m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',bg);s[i].removeAttribute('media')}}
+var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
+document.addEventListener('DOMContentLoaded',sync);
+addEventListener('pageshow',function(e){if(e.persisted){apply(saved());sync()}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync()});
+})();</script><!-- /nk-theme -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Running it - Power</title>
+<meta name="description" content="Who runs the US power system and who works with whom: FERC, NERC, states, grid operators and utilities, and the rules changing now.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nk-header {"name":"Power","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"current":"/run/","theme":false} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Power</span></a><button type="button" class="nk-nav-btn" popovertarget="nk-nav" aria-label="Site menu" title="Menu"><svg class="nk-nav-btn__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nk-nav" id="nk-nav" popover aria-label="Site menu"><a class="nk-nav__home" href="/"><svg class="nk-nav__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span>Home</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span class="nk-family-link__label">All sites</span></a><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg><span>Help</span></a></nav></div></header><!-- /nk-header -->
+<div class="page">
+<main id="main" class="dash lesson">
+<nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/">Start</a></li><li><a href="/how/">Making power</a></li><li><a href="/grid/">Moving power</a></li><li><a href="/keep/">Keeping it on</a></li><li><a href="/cost/compare/">Paying for it</a></li><li><a href="/run/" aria-current="page">Running it</a></li></ul></nav>
+<div class="dash__head"><h1 class="dash__title">Who is in charge?</h1>
+<p class="dash__lede">No one body runs the US grid. Power passes from owner to operator to utility to you, and three kinds of referee watch over them.</p>
+<ol class="who"><li><b>Plant owners</b><span>make the power</span></li><li><b>Grid operator</b><span>picks who runs, keeps balance</span></li><li><b>Utility</b><span>delivers it and bills you</span></li><li><b>You</b><span>use it and pay</span></li></ol><ul class="who who--over"><li><b>FERC</b><span>wholesale sales and interstate lines</span></li><li><b>NERC</b><span>writes reliability standards</span></li><li><b>State commission</b><span>retail prices, new plants</span></li></ul></div>
+<section class="stop" id="federal" data-tint="wind" aria-labelledby="h-federal"><h2 id="h-federal">The federal referees</h2><p><b>FERC</b>, an independent agency, regulates wholesale sales and transmission between states, and licenses hydropower dams. It does not set the price on a home bill or approve most power plants.</p><p><b>NERC</b> is a non-profit that writes the reliability standards. They bind once FERC approves them, and breaking them can bring penalties.</p><p>The <b>Energy Department</b> has one direct power over plants: an emergency order that can force one to stay available.</p><p class="src">Source: <a href="https://www.ferc.gov/about/what-ferc-does">FERC, What FERC does</a> (June 2025); <a href="https://www.ferc.gov/reliable-operation-bulk-power-system">FERC, Reliable operation of the bulk power system</a> (Aug 2026); <a href="https://media.cadc.uscourts.gov/opinions/docs/2026/09/25-1159-2192454.pdf">D.C. Circuit, Michigan v. DOE</a> (Sept 11, 2026).</p></section><section class="stop" id="states" data-tint="solar" aria-labelledby="h-states"><h2 id="h-states">States and cities</h2><p>State utility commissions usually set the rates for-profit utilities charge homes, oversee local delivery and decide on new plants and lines. City-owned utilities answer to their city, and electric cooperatives to the members who own them.</p><p>By customers served: for-profit utilities about 66%, public power 15%, cooperatives 13%.</p><p class="src">Source: <a href="https://www.ferc.gov/about/what-ferc-does">FERC, What FERC does</a> (June 2025); <a href="https://www.publicpower.org/public-power/stats-and-facts">American Public Power Association, stats and facts</a> (checked Dec 24, 2026).</p></section><section class="stop" id="operators" data-tint="ccgt" aria-labelledby="h-operators"><h2 id="h-operators">Grid operators</h2><p>Seven regional operators serve about two-thirds of US electricity use: PJM, MISO, SPP, ISO New England, New York ISO, California ISO and ERCOT in Texas. They run the wires and the markets without owning the plants. Elsewhere, utilities do the operating themselves.</p><p class="src">Source: <a href="https://ferc.gov/OPP/western-markets-explainer">FERC, Western energy markets explainer</a> (April 2025).</p></section><section class="stop" id="orders" data-tint="ct" aria-labelledby="h-orders"><h2 id="h-orders">Fight over keeping old plants open</h2><p>The Energy Department has used emergency orders to stop coal and gas units retiring on schedule.</p><p><b>In court:</b> on September 11, 2026, a federal appeals court struck down the first order for the J.H. Campbell coal plant in Michigan, holding the emergency power is for risks that need immediate federal action. The department has since issued a new order for the same plant, running from November 15, 2026 to February 12, 2027.</p><p class="src">Source: <a href="https://media.cadc.uscourts.gov/opinions/docs/2026/09/25-1159-2192454.pdf">D.C. Circuit, Michigan v. DOE</a> (Sept 11, 2026); <a href="https://www.energy.gov/ceser/2026-doe-202c-orders">DOE, 2026 emergency orders</a> (checked Dec 24, 2026).</p></section><section class="stop" id="law" data-tint="nuclear" aria-labelledby="h-law"><h2 id="h-law">What Congress changed in December 2026</h2><p>The Bipartisan American Affordability and Jobs Act, signed December 3, 2026, widened FERC's power to permit some power lines, ordered planning between regions, asked for faster ways to connect new plants and said data centers, not other customers, bear the extra cost of serving them. The details sit with <a href="/grid/wires/">wires</a> and <a href="/grid/connect/">joining the grid</a>.</p><p class="src">Source: <a href="https://www.congress.gov/bill/119th-congress/house-bill/2347/text">H.R. 2347, the law's text</a> (signed Dec 3, 2026).</p></section><a class="next" href="/" data-tint="ccgt"><span class="next__k">That was the last part</span><span class="next__t">Back to the start</span></a>
+</main>
+</div>
+<!-- nk-footer {"credits":"power","note":"<a href=\"/settings/\">Settings</a>"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><p class="nk-foot__note"><a href="/settings/">Settings</a></p></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
+</body>
+</html>

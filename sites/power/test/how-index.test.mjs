@@ -55,20 +55,20 @@ test('the landing page has a key sources note with https links', () => {
 });
 
 // [section the page is in, whether the page is that section's first page]
-const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
+const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
 test('every page carries the same section links, marking the part it is in', () => {
   for (const [file, [section, first]] of Object.entries(PAGES)) {
     const page = read(file);
     const nav = page.match(/<nav class="pw-sections" aria-label="Power sections">([\s\S]*?)<\/nav>/);
     assert.ok(nav, `${file} has the section links`);
-    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/how/', '/grid/', '/cost/compare/'], file);
+    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/how/', '/grid/', '/keep/', '/cost/compare/', '/run/'], file);
     const current = [...nav[1].matchAll(/href="([^"]+)" aria-current="(page|true)"/g)].map((m) => `${m[1]} ${m[2]}`);
     assert.deepEqual(current, section ? [`${section} ${first ? 'page' : 'true'}`] : [], `${file} current`);
   }
 });
 
-test('the next links walk the written pages in order and end back at the start', () => {
-  const route = ['/how/', '/grid/', '/grid/wires/', '/grid/connect/', '/cost/compare/', '/cost/', '/'];
+test('the next links walk every page in order and end back at the start', () => {
+  const route = ['/how/', '/grid/', '/grid/wires/', '/grid/connect/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/', '/'];
   for (let i = 0; i < route.length - 1; i++) {
     const next = read(`${route[i].slice(1)}index.html`).match(/<a class="next"[^>]*>/g);
     assert.equal(next?.length, 1, route[i]);
@@ -90,10 +90,10 @@ test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone'
   }
 });
 
-test('the home page shows the five parts in order, links only what is written, and has one primary button', () => {
+test('the home page shows the five parts in order, each with a way in, and has one primary button', () => {
   const home = read('index.html');
   assert.deepEqual([...home.matchAll(/<li class="part" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
-  for (const h of ['/how/', '/grid/', '/cost/compare/', '/cost/']) assert.ok(home.includes(`href="${h}"`), h);
+  for (const h of ['/how/', '/grid/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/']) assert.ok(home.includes(`href="${h}"`), h);
   assert.equal([...home.matchAll(/nk-btn--primary/g)].length, 1);
 });
 
