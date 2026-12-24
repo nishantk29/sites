@@ -460,3 +460,26 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
   .dash__head>.slide,.dash__head>.queue{grid-column:2;grid-row:1/span 3;margin:0}
   .dash__head>.volts{max-width:none}
 }
+
+/* Where you are inside a part */
+.pw-steps ol{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;margin:0;padding:0}
+.pw-steps li{font-size:var(--fs-sub);margin:0}
+.pw-steps a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--on-brand-2);text-decoration:none}
+.pw-steps a[aria-current]{color:var(--on-brand);font-weight:600;text-decoration:underline;text-underline-offset:6px}
+.pw-steps a:hover{color:var(--on-brand)}
+.pw-steps a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.dash>.pw-steps{background:var(--brand)}
+/* The start page: one full area of colour per part */
+.path{list-style:none;margin:0;padding:0;display:contents}
+.dash .part{display:grid;gap:var(--s5);background:var(--tint);color:var(--ink);padding:var(--s7) var(--margin);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax);margin:0;position:relative}
+.part__q{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:700}
+.part img{display:block;width:100%;max-width:36rem;height:clamp(10rem,30vw,18rem);object-fit:contain;margin:0 auto}
+.part__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
+.part__words>*{margin:0;max-width:36rem}
+.part__n{font-size:var(--fs-sub);color:var(--ink-2)}
+.part h2{font-size:var(--fs-title1);line-height:var(--lh-title1)}
+.part__pages{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;padding:0}
+.part__pages a,.part__go{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.part .nk-btn--primary{text-decoration:none}
+@media (min-width:900px){.dash .part{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);align-items:center}}
+@media (max-width:479px){.dash>.pw-sections ul,.nk-textpage>.pw-sections ul{gap:0 var(--s3)}.dash>.pw-sections a,.nk-textpage>.pw-sections li a{font-size:var(--fs-foot,.8125rem)}}

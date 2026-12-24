@@ -2,13 +2,16 @@
 
 Live at https://power.hatethespurs.com (custom domain on the Worker; workers.dev is off).
 
-What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.
+How the power system works, from the plant to your plug.
 
 The site has no price data, so it cannot say what power goes for today. The empty Prices page that used to promise it was removed on 2026-12-21. If price data is added later, change `public/scope.txt` and the places the test names.
 
 ## Pages
 
-- `/` is the overview: one chart of the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).
+The site is planned in five parts, in the order power travels, and every page says which part it is in and links to what comes next: making power (`/how/`), moving power (`/grid/`), keeping it on (not written), paying for it (`/cost/compare/`, then `/cost/`), running it (not written).
+
+- `/` is the start: the five parts with their pages.
+- `/cost/compare/` charts the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).
 - `/cost/` is the calculator: inputs, the answer with its four parts, a summary table, one sources table switched between the eight markets (PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast), and folds for net CONE, reported deals and the method (`public/js/app.js`).
 - `/how/gas-simple-cycle/` is a live 3D gas turbine (see "The 3D gas turbine" below). The other six plant pages have not been rebuilt this way yet.
 - `/grid/` follows electricity from plant to socket, and `/grid/wires/` covers moving it (voltage, limits, new lines) and `/grid/connect/` how a new plant joins it. Rules sit beside the part of the grid they belong to, and each section ends with its sources and their dates. Current policy there goes stale: reread the linked sources before changing or trusting it (last read 2026-12-24).
@@ -16,7 +19,7 @@ The site has no price data, so it cannot say what power goes for today. The empt
 - `/settings/` holds the light or dark choice (`public/js/settings.js`). This site has no theme button in its header; `scripts/site-identity.json` at the repo root records that, and the shared theme test checks the settings page instead.
 - `/help/` and `404.html`.
 
-Every page opens with the same row of section links (`.pw-sections`) and ends with Settings, Help and the data file.
+Every page but the plant pages opens with the same row of section links (`.pw-sections`, plus `.pw-steps` inside moving power and paying for it) and ends with Settings, Help and the data file.
 
 ## Look
 
