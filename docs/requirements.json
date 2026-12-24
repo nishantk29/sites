@@ -1677,6 +1677,15 @@
     },
     {
       "id": "R-188",
+      "rule": "Game Night's front page: the lead picture's dice, cards, chips and pawns can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-189",
       "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. All ten pages have it.",
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
