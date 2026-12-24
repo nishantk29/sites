@@ -6,7 +6,7 @@ import { fvarAxes, cmapCodepoints } from './woff2-lib.mjs';
 
 const FONT = new URL('../public/fonts/geist-var.woff2', import.meta.url).pathname;
 const css = (f) => stripCss(rd(f));
-const everyCss = () => [...ALL_CSS.map((f) => [f, css(f)]), ['index.html <style>', inlineStyles(rd('public/index.html'))], ['pwa-install.js', rd('public/pwa-install.js')]];
+const everyCss = () => [...ALL_CSS.map((f) => [f, css(f)]), ['index.html <style>', inlineStyles(rd('public/index.html'))]];
 
 test('@font-face declares the full weight range the woff2 really supports (no clamping of 100 or 300 to a narrower range)', () => {
   const [axis] = fvarAxes(FONT).filter((a) => a.tag === 'wght');
@@ -42,8 +42,6 @@ test('all form controls inherit the page font (the browser default for buttons/i
   }
   const stylesCss = css('public/styles.css');
   assert.match(stylesCss, /summary/, 'summary (the credits expander) is covered too');
-  assert.match(rd('public/pwa-install.js'), /\.pwa-bar\{[^}]*font:inherit/);
-  assert.match(stylesCss, /\.pwa-bar button\{[^}]*font-family:var\(--f-ui-font\)/);
 });
 test('html sets Geist via the family UI font token and turns font synthesis off', () => {
   const html = rulesFor(css('public/styles.css'), /^html$/)[0].body;

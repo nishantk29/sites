@@ -9,12 +9,14 @@ import { isMineProvider } from '../../shared/types';
 import { vpnById } from '../../shared/watch';
 import { recentSection, skeletonGrid, titleGrid, titleHref } from './grid';
 import { hero } from './hero';
+import { sign, type Sign } from './sign';
 import { renderSetup } from './setup';
 
 const SHOWN_SERVICES = 5;
+const MOST_LETTERS = 26; // more than this and the letters on the sign get too small to read
 
 /** What Reelmap knows about you, under the search: your services and VPN, with the way to change them. */
-function yourSetup(): HTMLElement {
+function yourSetup(front: Sign): HTMLElement {
   const services = h('span', { class: 'setup-services' });
   const mine = prefs.myServices();
   if (!mine.size) services.textContent = 'No services picked';
@@ -25,6 +27,7 @@ function yourSetup(): HTMLElement {
       .then((ps) => {
         const list = mergeProviders(ps).filter((p) => isMineProvider(p, mine));
         if (!list.length) return;
+        front.light(list.length);
         clear(
           services,
           list.slice(0, SHOWN_SERVICES).map((p) => h('span', { class: 'setup-service' }, providerLogo(p.name, p.logo, getMode() === 'live'), h('span', { class: 'sr-only' }, p.name))),
@@ -51,6 +54,7 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     return () => {};
   }
   if (q) document.title = `${q} · Reelmap`;
+  const front = q ? null : sign(['Now showing', 'worldwide'], 1);
   const box = searchBox({
     initial: q,
     onPick: (it) => {
@@ -59,6 +63,20 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     },
     onSubmit: (text) => navigate(`/search?q=${encodeURIComponent(text)}`),
   });
+  // What you type goes up on the sign. Fever Pitch is an Arsenal story, and the sign knows it.
+  const say = 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.';
+  const lede = h('p', { class: 'lede', 'aria-live': 'polite' }, say);
+  if (front) {
+    box.addEventListener('input', (e) => {
+      const text = (e.target as HTMLInputElement).value.replace(/\s+/g, ' ').trim();
+      const egg = /^(fever pitch|arsenal|highbury)$/i.test(text);
+      if (egg) front.say('Anfield 26 May 1989', 'Up for grabs now');
+      else if (text.length < 2) front.say('Now showing', 'worldwide');
+      else if (text.length <= MOST_LETTERS) front.say('Looking for', text);
+      const words = egg ? 'Anfield, 26 May 1989. Arsenal needed to win by two. The second goal came in stoppage time.' : say;
+      if (lede.textContent !== words) lede.textContent = words;
+    });
+  }
   const ctrl = new AbortController();
   const below: (HTMLElement | null)[] = [];
   let status: HTMLElement | null = null;
@@ -103,12 +121,12 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
         'div',
         { class: 'band' },
         hero(
-          !q,
+          front,
           h('h1', { class: 'page-h', tabindex: -1 }, q ? 'Search' : 'Watch any show from anywhere'),
-          q ? null : h('p', { class: 'lede' }, 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.'),
+          q ? null : lede,
           box,
           status,
-          q ? null : yourSetup(),
+          front ? yourSetup(front) : null,
         ),
       ),
       h('div', { class: 'wrap below' }, below),

@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = 'a16858ba86';
+const VERSION = '9700ef38cb';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -89,7 +89,6 @@ const PRECACHE = [
   '/manifest.webmanifest',
   '/print.css',
   '/print.html',
-  '/pwa-install.js',
   '/redesign.css',
   '/rooms/device.js',
   '/rooms/qr.js',

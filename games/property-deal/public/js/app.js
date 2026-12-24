@@ -358,9 +358,8 @@ function tableScreen() {
         h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(me))} · ${g.stock.length} in the deck`)),
       town(seat)));
   const hand = h('div', { class: 'pd-side pd-side--hand' },
-    h('section', { class: 'pd-hand', 'aria-label': 'Your hand' }, handFan(seat)),
-    dock(seat, mine));
-  return h('main', { class: 'screen pd-table', id: 'main' }, table, hand);
+    h('section', { class: 'pd-hand', 'aria-label': 'Your hand' }, handFan(seat)));
+  return h('main', { class: 'screen pd-table', id: 'main' }, table, hand, dock(seat, mine));
 }
 
 function handFan(seat) {
@@ -406,31 +405,42 @@ function explain(card) {
   return ACTION_TEXT[card.action];
 }
 
-// The bar under your hand, always in reach: what the chosen card does and every way to play it, or your turn controls,
-// or the answer you owe to someone else's card.
+// The bar at the foot, always on screen: whose turn it is and what just happened, then whatever you can do now. A chosen
+// card opens it up into that card's own panel, over the foot of the screen, with every way to play it.
 function dock(seat, mine) {
   const g = session.game;
-  const box = h('div', { class: 'pd-dock' });
+  const card = mine && g.phase === 'turn' && session.selected ? g.players[seat].hand.find((c) => c.id === session.selected) : null;
+  const box = h('div', { class: `pd-dock${card ? ' pd-dock--card' : ''}${mine && g.phase !== 'turn' ? ' pd-dock--answer' : ''}` });
   const say = (text, cls = 'pd-dock__hint') => h('p', { class: `f-text ${cls}` }, text);
+  const title = (text, ...more) => h('p', { class: 'f-text pd-dock__title', role: 'status' }, text, ...more);
+  // the last thing anyone did, not just whose turn it became
+  const last = session.log.findLast((line) => !/(^Your|'s) turn\.$/.test(line));
   if (!mine) {
-    box.append(h('p', { class: 'f-text pd-dock__title', role: 'status' }, `${session.names[actorOf(g)]} is playing`), say('Watch the lines above to see each move.'));
+    box.append(title(`${session.names[actorOf(g)]} is playing\u2026`), say(last ?? 'Their move shows here.', 'pd-dock__last'));
     return box;
   }
   if (g.phase === 'respond') { box.append(responsePanel(seat)); return box; }
   if (g.phase === 'discard') { box.append(discardPanel(seat)); return box; }
-  const card = session.selected ? g.players[seat].hand.find((c) => c.id === session.selected) : null;
   const left = PLAYS_PER_TURN - g.plays;
-  const pips = h('span', { class: 'pd-pips', 'aria-hidden': 'true' }, ...Array.from({ length: PLAYS_PER_TURN }, (_, i) => h('span', { class: `pd-pip${i < left ? ' pd-pip--on' : ''}` })));
-  const title = h('p', { class: 'f-text pd-dock__title', role: 'status' }, `${seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`}: ${left} ${left === 1 ? 'play' : 'plays'} left`, pips);
-  const end = btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); }, card ? 'secondary' : 'primary');
-  box.append(h('div', { class: 'pd-dock__row' }, title, end));
+  const close = () => { session.selected = null; draw(); };
   if (card) {
     const options = legalMoves(g).filter((m) => m.id === card.id);
-    box.append(say(`${nm(card)}. ${options.length ? explain(card) : whyNot(card)}`));
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', nm(card));
+    box.append(
+      h('div', { class: 'pd-dock__row' }, title(nm(card)), btn('Close', close, 'secondary')),
+      say(options.length ? explain(card) : whyNot(card), 'pd-dock__what'));
     if (options.length) box.append(h('div', { class: 'pd-options pd-options--moves' }, ...options.map((m) => btn(moveLabel(m, g), () => { session.selected = null; dispatch(m); }, 'primary'))));
-  } else {
-    box.append(say(left ? 'Tap a card to play it.' : 'No plays left.'));
+    if (session.message) box.append(h('p', { class: 'f-text pd-error', role: 'alert' }, session.message));
+    return box;
   }
+  const pips = h('span', { class: 'pd-pips', 'aria-hidden': 'true' }, ...Array.from({ length: PLAYS_PER_TURN }, (_, i) => h('span', { class: `pd-pip${i < left ? ' pd-pip--on' : ''}` })));
+  const who = seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`;
+  box.append(h('div', { class: 'pd-dock__row' },
+    h('div', { class: 'pd-dock__state' }, title(who, pips),
+      say(left ? `Tap a card to play it. ${left} ${left === 1 ? 'play' : 'plays'} left.` : 'No plays left. End your turn.')),
+    btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); })));
+  if (last) box.append(say(last, 'pd-dock__last'));
   const extra = [
     session.history.length ? btn('Undo', undo, 'secondary') : null,
     session.mode === 'pass' ? btn('Hide my cards', () => { session.shownFor = null; session.selected = null; draw(); }, 'secondary') : null,
@@ -459,7 +469,7 @@ function discardPanel(seat) {
   return h('div', { class: 'pd-panel' },
     h('h2', { class: 'pd-h2' }, `Discard ${pluralCards(need)}`),
     h('p', { class: 'f-text pd-counter', role: 'status' }, `You can keep seven. Tap cards to throw away: ${have} of ${need} picked.`),
-    go);
+    h('div', { class: 'pd-options' }, go));
 }
 
 function responsePanel(seat) {
@@ -593,8 +603,17 @@ function draw() {
   if (log) log.scrollTop = log.scrollHeight;
   if (session.shownFor !== session.scrolledFor) window.scrollTo(0, 0);
   session.scrolledFor = session.shownFor;
-  // the bar at the foot must not cover the card just chosen
-  if (session.selected) app.querySelector(`[data-id="${session.selected}"]`)?.scrollIntoView({ block: 'nearest' });
+  // room at the foot of the page for an open panel, so every card can still be scrolled above it
+  const open = app.querySelector('.pd-dock--card');
+  const over = open && getComputedStyle(open).position === 'fixed' ? open.offsetHeight : 0;
+  if (over) app.querySelector('.pd-hand').style.paddingBottom = `${over}px`;
+  // and the chosen card moves up only as far as it takes to clear the panel, never off the top
+  const chosen = session.selected && app.querySelector(`[data-id="${session.selected}"]`);
+  if (chosen) {
+    const r = chosen.getBoundingClientRect();
+    const hidden = r.bottom - (window.innerHeight - over);
+    if (over && hidden > 0) window.scrollBy(0, Math.max(0, Math.min(hidden, r.top - 64)));
+  }
 }
 
 // The computer plays its seats on a short delay, so each move can be read.

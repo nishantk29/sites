@@ -6,7 +6,6 @@ import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-sy
 import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
-import { STATUS_ORDER, STATUS_LABEL } from '../../promise-tracker/src/score.js';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -15,24 +14,10 @@ const url = (h) => `https://${h}.hatethespurs.com/`;
 const read = (f) => JSON.parse(fs.readFileSync(`../../${f}`, 'utf8'));
 const num = (n) => n.toLocaleString('en-US');
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-// The current mayor's platform pledges and promises (recorded actions are not promises), as the Receipts scorecard counts them.
-function scorecard() {
-  const dir = '../../sites/promise-tracker/data/politicians';
-  const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
-  const now = people.reduce((a, p) => (p.termStart > a.termStart ? p : a));
-  const items = now.items.filter((i) => i.section === 'platform' || i.section === 'promise');
-  // one row for each status the Receipts site knows, so the blocks and the words always add up to the total
-  const stray = items.find((i) => !STATUS_ORDER.includes(i.status));
-  if (stray) throw new Error(`Policy Receipts has a promise with the status "${stray.status}", which the homepage has no row for`);
-  const rows = STATUS_ORDER.map((k) => [STATUS_LABEL[k], items.filter((i) => i.status === k).length]);
-  return { who: `${now.name}, Mayor`, name: now.name, total: String(items.length), rows, checked: now.reviewedThrough };
-}
-// Outside the try blocks below, so a status with no row stops the build instead of quietly dropping the words.
-scorecard();
 const FACTS = {
   receipts() {
-    const c = scorecard();
-    return `${c.total} promises tracked for ${c.name}, last checked ${day(c.checked)}`;
+    const count = (dir) => fs.readdirSync(`../../sites/promise-tracker/data/guide/${dir}`).filter((f) => f.endsWith('.json')).length;
+    return `${count('policies')} plans and ${count('parts')} parts of government, each with its sources`;
   },
   nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
   manuals() {
@@ -109,7 +94,7 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  receipts: 'A wall of small blocks, one for each promise, coloured by where it stands.',
+  receipts: 'A block of yellow land with a blue river winding down it through four pairs of red gates, all open.',
   nyctrains: 'A stainless steel 7 train car on a length of track, lights on.',
   reelmap: 'A globe on a brass stand with a loop of film around it.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
@@ -117,17 +102,14 @@ const ART = {
   gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
   battles: 'Two armies of small pieces, one closing round the other in a crescent.',
 };
-const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who, total, rows } = scorecard(); return ` data-print="${esc(JSON.stringify({ who, total, rows }))}"`; } catch { return ''; } };
-// The words that go with the wall of blocks: a count and a colour for each status (site.css .key).
-const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}${label === STATUS_LABEL.unknown ? '<span class="key__why">: an AI found no record either way</span>' : ''}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
 const section = (s, i) => {
   const f = fact(s);
-  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}>
+  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name">
   <img class="site__art" src="/art/${s.host}.webp" width="1200" height="900" alt="${esc(ART[s.host] || '')}"${i ? ' loading="lazy"' : ''}>
   <div class="site__words">
     <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
     <p class="site__desc">${esc(s.desc)}</p>
-    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}${key(s)}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
+    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
   </div>
 </section>`;
 };

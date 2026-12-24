@@ -1,0 +1,135 @@
+{
+ "id": "worker-protections",
+ "checked": "2026-12-24",
+ "line": "Big delivery warehouses will need a City license, after the Council passed it 41 to 8.",
+ "what": {
+  "text": "Stronger rules and enforcement for workers and buyers, including licensing delivery operators and support for delivery workers.",
+  "s": [
+   "act",
+   "hub"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Backed the Delivery Protection Act and directs enforcement.",
+   "s": [
+    "act"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Passed the act on December 17, 2026, by 41 to 8.",
+   "s": [
+    "act",
+    "laws-and-rules:leg"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "The Department of Consumer and Worker Protection issues licenses and pursues cases.",
+   "s": [
+    "act",
+    "dash"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "A warehouse license costs operators $390. The larger cost is in changing how drivers are managed.",
+   "s": [
+    "act"
+   ]
+  },
+  {
+   "text": "The City won a $131.5 million settlement from DoorDash for delivery workers in September 2026.",
+   "s": [
+    "dash"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The act covers warehouses with at least 3,000 delivery stops a month, and most of it starts 360 days after it becomes law. A first hub for delivery workers opened in April 2026.",
+  "s": [
+   "act",
+   "hub"
+  ]
+ },
+ "for": [
+  {
+   "text": "Backers say subcontracting pushes safety duties onto small firms while drivers face heavy quotas.",
+   "s": [
+    "act"
+   ]
+  },
+  {
+   "text": "A Comptroller study found injury crashes rose near 14 of 18 large delivery sites after they opened.",
+   "s": [
+    "act"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Amazon says it could move work out of the city, cost 5,000 jobs and add up to $5 to some orders. The Council Speaker disputes this.",
+   "s": [
+    "act"
+   ]
+  },
+  {
+   "text": "A Council member who voted no says it raises costs for small businesses and households.",
+   "s": [
+    "act"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Two bills to limit or ban non-compete clauses sit in committee, and we found no City Hall position on them.",
+   "s": [
+    "noncompete",
+    "noncompete127"
+   ]
+  }
+ ],
+ "parts": [
+  "council",
+  "agencies"
+ ],
+ "sources": {
+  "act": {
+   "title": "Council passes Delivery Protection Act",
+   "publisher": "amNewYork",
+   "url": "https://amny.com/politics/delivery-protection-act-council-passes-amazon",
+   "date": "2026-12-17"
+  },
+  "hub": {
+   "title": "First hub for delivery workers announced open",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--senator-schumer--worker-s-justice-project-announc",
+   "date": "2026-04-07"
+  },
+  "dash": {
+   "title": "City wins $131.5 million from DoorDash for delivery workers",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-wins-record--131-5-million-from-doordash-for-deliv",
+   "date": "2026-09-22"
+  },
+  "noncompete": {
+   "title": "Int 0115-2026, non-compete clauses",
+   "publisher": "New York City Council",
+   "url": "https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=EA786ABB-37E9-4966-8B67-FF930626E259&ID=7861687"
+  },
+  "laws-and-rules:leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  },
+  "noncompete127": {
+   "title": "Int. 127, covenants not to compete for low-wage workers",
+   "publisher": "New York City Council (intro.nyc)",
+   "url": "https://intro.nyc/0127-2026+"
+  }
+ }
+}

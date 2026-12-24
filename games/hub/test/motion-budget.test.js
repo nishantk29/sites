@@ -11,7 +11,7 @@ const pub = fileURLToPath(new URL('../public', import.meta.url));
 test('no animation or transition resolves above 400ms (duration, and delay + duration)', () => {
   assert.deepEqual(mb.overBudget(pub), []);
   const { rows } = mb.timings(mb.cssSources(pub));
-  assert.ok(rows.length >= 3, 'the scan found the stylesheets (the box transition and the install banner timings)');
+  assert.ok(rows.length >= 1, 'the scan found the stylesheets (the box transition)');
   const unknown = rows.filter((r) => r.ms == null).map((r) => r.value);
   assert.deepEqual(unknown, [], 'every timing resolves (the card stagger is checked below for the last card)');
 });

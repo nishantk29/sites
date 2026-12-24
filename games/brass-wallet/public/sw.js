@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'c0b1e5fe1b';
+const VERSION = '8936356904';
 const PREFIX = 'brass-wallet-';
 const CACHE = PREFIX + VERSION;
 
@@ -38,7 +38,6 @@ const PRECACHE = [
   '/js/table.js',
   '/js/wake.js',
   '/manifest.webmanifest',
-  '/pwa-install.js',
   '/rooms/client.js',
   '/rooms/device.js',
   '/rooms/lobby.js', '/rooms/views.js',

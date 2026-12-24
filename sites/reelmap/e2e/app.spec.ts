@@ -33,6 +33,23 @@ test.describe('first run', () => {
     }
   });
 
+  test('the buttons at the foot never cover the services on the first screen', async ({ page }) => {
+    test.skip(!preview, 'uses sample services');
+    await page.evaluate(() => localStorage.clear());
+    // An iPhone SE with the browser's bars showing, a phone, and two short laptops, with how many services stand clear.
+    await page.goto('/');
+    await expect(page.locator('.setup-services-q .tile').first()).toBeVisible();
+    await page.evaluate(() => document.getElementById('banner')?.remove()); // only the preview build has this line
+    for (const [width, height, least] of [[375, 548, 4], [375, 667, 6], [430, 739, 6], [1280, 640, 12], [1280, 720, 12]] as const) {
+      await page.setViewportSize({ width, height });
+      const clear = await page.evaluate(() => {
+        const foot = document.querySelector('.setup-bar')!.getBoundingClientRect().top;
+        return [...document.querySelectorAll('.setup-services-q .tile')].filter((t) => t.getBoundingClientRect().bottom <= foot).length;
+      });
+      expect(clear, `${width}x${height}`).toBeGreaterThanOrEqual(least);
+    }
+  });
+
   test.skip(!preview, 'uses sample services');
 
   test('asks which services you pay for and your VPN, saves them, then shows the search', async ({ page }) => {
@@ -96,6 +113,18 @@ test('home is a search with sample titles, and nothing else', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'How it works' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Recently viewed' })).toHaveCount(0);
   await expect(page.locator('footer')).not.toContainText('TMDB');
+});
+
+test('the cinema sign leads home, is hidden from screen readers, and the Fever Pitch surprise is said in words', async ({ page }) => {
+  await page.goto('/');
+  const sign = page.getByTestId('sign');
+  await expect(sign).toHaveAttribute('aria-hidden', 'true');
+  await expect(sign.locator('canvas, img')).toBeVisible();
+  const search = page.locator('.home input[type=search]');
+  await search.fill('Fever Pitch');
+  await expect(page.locator('.lede')).toContainText('Anfield, 26 May 1989');
+  await search.fill('Fever');
+  await expect(page.locator('.lede')).toContainText('Pick a show');
 });
 
 test('the TMDB notice and logo sit on the About page, not the footer', async ({ page }) => {
@@ -516,7 +545,7 @@ test.describe('look and layout', () => {
         poster: cs('.title-art .poster').boxShadow,
       };
     });
-    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '16px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
+    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '20px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
   });
 
   test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {
