@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { FIXES, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS } from '../public/js/fixes.js';
+import { FIXES, GROUPS, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
+import { TILES } from '../public/js/tiles.js';
 import { ICONS } from '../public/js/draw.js';
 import { SHOWN, clean } from '../public/js/search.js';
 import { questions, table } from './hit-rate.mjs';
@@ -27,15 +28,25 @@ test('no sentence tells anyone to erase the phone, except to warn against it', (
 });
 
 test('every step has its sentence, and every phone word that has a picture has a real one', () => {
-  const steps = Object.values(FIXES).flatMap((f) => (f.lesson ? f.all : ['iphone', 'samsung', 'google'].flatMap((k) => f[k])));
+  const steps = Object.values(FIXES).flatMap((f) => (f.all ? f.all : ['iphone', 'samsung', 'google'].flatMap((k) => f[k])));
   for (const s of steps) for (const key of [...(typeof s.say === 'string' ? [s.say] : Object.values(s.say)), ...(s.note ? [s.note] : [])]) assert.ok(en[key], key);
   for (const name of Object.values(WORD_ICONS)) assert.ok(ICONS[name], name);
+  for (const s of steps) if (/\{w\}/.test(en[typeof s.say === 'string' ? s.say : ''] || '')) assert.ok(s.w, `${s.say} has no word to put in`);
   for (const id of [...SHOWN, 'ask']) assert.ok(en[`${id}.name`], id);
+  for (const [id, f] of Object.entries(FIXES)) if (!f.end) assert.ok(en[`ask.q.${id}`], `${id} has no question for the AI app`);
   assert.ok(ASK.color);
 });
 
+test('every problem is on the front page once, in the search, and has a picture', () => {
+  const front = Object.values(GROUPS).flat();
+  assert.deepEqual([...front].sort(), [...Object.keys(FIXES), 'ask'].sort());
+  assert.deepEqual([...SHOWN].sort(), Object.keys(FIXES).sort());
+  for (const g of Object.keys(GROUPS)) assert.ok(en[`group.${g}`], g);
+  for (const id of Object.keys(TILES)) assert.ok(FIXES[id], id);
+});
+
 test('each fix says when and where it was checked, on the maker or government\'s own pages', () => {
-  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|gov\.ae|org\.in|u\.ae|npci\.org\.in)$/;
+  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|gov\.ae|org\.in|u\.ae|npci\.org\.in|yahoo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
   for (const [id, f] of Object.entries(FIXES)) for (const c of Object.values(f.checked)) { assert.match(c.on, /^2026-/, id); for (const u of c.urls) assert.match(new URL(u).hostname, official, u); }
 });
 
@@ -46,13 +57,16 @@ test('an English word stands for each phone word the makers have not confirmed',
 test('both countries have their emergency and fraud numbers, and every app has both store ids', () => {
   assert.deepEqual([COUNTRIES.in.emergency, COUNTRIES.in.report], ['112', '1930']);
   assert.equal(COUNTRIES.ae.emergency, '999');
+  for (const a of MAIL) assert.match(a.url, /^https:\/\/(accounts\.google|login\.yahoo)\.com\//);
   for (const a of APPS) { assert.match(a.play, /^com\./); assert.match(String(a.ios), /^\d+$/); }
 });
 
 test('the search still understands people, in every language', () => {
-  const marks = table(questions('questions-2.json'));
-  assert.deepEqual(Object.keys(marks).sort(), langs.map((l) => l.code).sort());
-  for (const [lang, m] of Object.entries(marks)) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
+  for (const file of ['questions-2.json', 'questions-3.json', 'questions-4.json']) {
+    const marks = table(questions(file));
+    assert.deepEqual(Object.keys(marks).sort(), langs.map((l) => l.code).sort());
+    for (const [lang, m] of Object.entries(marks)) assert.ok((m.right + m.offered) / m.of >= 0.85, `${file} ${lang}: ${JSON.stringify(m)}`);
+  }
 });
 
 test('numbers, addresses and links are taken out of a question before it is shown again', () => {

@@ -3,7 +3,7 @@
 // them by its words and by short runs of letters, so misspellings, mixed languages and Hindi, Malayalam, Gujarati or
 // Arabic typed in English letters still land close to an example.
 
-export const SHOWN = ['ring', 'text', 'dark', 'frozen', 'scam'];
+export const SHOWN = ['ring', 'text', 'dark', 'frozen', 'battery', 'charge', 'storage', 'slow', 'wifi', 'data', 'hot', 'sleep', 'torch', 'ear', 'language', 'update', 'block', 'scam', 'link', 'details', 'password', 'lost', 'vpn', 'ai', 'talk', 'email'];
 
 export function normalise(s) {
   return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
@@ -108,11 +108,11 @@ export function urgent(text) {
   const t = normalise(text);
   if (ALONE.test(t)) return true;
   const ideas = new Set(t.split(' ').map(roman).flatMap(conceptsIn));
-  return ideas.has('person') && (ideas.has('help') || GOES.test(t)) && !['sound', 'power', 'device', 'app', 'photo'].some((x) => ideas.has(x));
+  return ideas.has('person') && (ideas.has('help') || GOES.test(t)) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
 }
 
 // What the page should do: { kind: 'one', intent } | { kind: 'ask', intents } | { kind: 'none' } | { kind: 'danger' }
-export function decide(index, text, { sure = 1.2, floor = 0.09 } = {}) {
+export function decide(index, text, { sure = 1.2, floor = 0.05 } = {}) {
   const r = rank(index, text);
   const [a, b] = r;
   if (urgent(text)) return { kind: 'danger', ranked: r };
@@ -120,13 +120,21 @@ export function decide(index, text, { sure = 1.2, floor = 0.09 } = {}) {
   if (a.intent === 'danger') return a.score > 0.45 && !/phone|mobile|cp\b|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text)) ? { kind: 'danger', ranked: r } : decideRest(r.filter((x) => x.intent !== 'danger'), sure, floor);
   return decideRest(r, sure, floor);
 }
+const TWINS = { wifi: 'data', data: 'wifi', ai: 'talk', talk: 'ai' };
 function decideRest(r, sure, floor) {
   const [a, b] = r;
   if (a.score < floor) return { kind: 'none', ranked: r };
   const shown = r.filter((x) => SHOWN.includes(x.intent) && x.score >= floor);
-  if (SHOWN.includes(a.intent) && a.score >= sure * b.score) return { kind: 'one', intent: a.intent, ranked: r };
+  // Someone may be losing money right now: with a link, a card or a password, a likely scam is always offered as well.
+  const risk = ['link', 'details', 'password'].includes(a.intent) && r.find((x) => x.intent === 'scam');
+  if (risk && risk.score >= floor && risk.score >= 0.4 * a.score) return { kind: 'ask', intents: [a.intent, 'scam'], ranked: r };
+  // Two pairs that people ask about in the same words: Wi-Fi or mobile data, an AI app or talking to one.
+  const twin = r.find((x) => x.intent === TWINS[a.intent]);
+  if (twin && twin.score >= 0.4 * a.score) return { kind: 'ask', intents: [a.intent, twin.intent], ranked: r };
+  // A weak best guess has to be further ahead than a strong one before it is shown alone.
+  if (SHOWN.includes(a.intent) && a.score >= (a.score < 0.45 ? 1.75 : sure) * b.score) return { kind: 'one', intent: a.intent, ranked: r };
   // Close call: offer the likely pictures when any of them is near the top, else say plainly that we have none.
-  const near = shown.filter((x) => x.score * (SHOWN.includes(a.intent) ? 1.6 : 1.45) >= a.score).slice(0, 3);
+  const near = shown.filter((x) => x.score * (SHOWN.includes(a.intent) ? 2 : 1.8) >= a.score).slice(0, 3);
   if (near.length) return { kind: 'ask', intents: near.map((x) => x.intent), ranked: r };
   return { kind: 'none', ranked: r };
 }

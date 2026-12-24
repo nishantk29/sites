@@ -8,7 +8,8 @@ const index = buildIndex(rd('../public/data/phrases.json'));
 // right: the one correct picture, or the honest "no pictures for that". offered: the correct picture is among two or three.
 export function grade({ q, want }) {
   const r = decide(index, q);
-  if (SHOWN.includes(want)) return r.kind === 'one' ? (r.intent === want ? 'right' : 'wrong') : r.kind === 'ask' ? (r.intents.includes(want) ? 'offered' : 'wrong') : r.kind === 'danger' ? 'wrong' : 'missed';
+  const ok = [want].flat(); // "no internet" is answered by two pictures: Wi-Fi at home, mobile data outside
+  if (SHOWN.includes(ok[0])) return r.kind === 'one' ? (ok.includes(r.intent) ? 'right' : 'wrong') : r.kind === 'ask' ? (r.intents.some((i) => ok.includes(i)) ? 'offered' : 'wrong') : r.kind === 'danger' ? 'wrong' : 'missed';
   if (want === 'danger') return r.kind === 'danger' ? 'right' : r.kind === 'none' ? 'missed' : 'wrong';
   return r.kind === 'none' ? 'right' : r.kind === 'ask' ? 'offered' : 'wrong';
 }
