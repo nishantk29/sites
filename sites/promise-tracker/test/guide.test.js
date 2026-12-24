@@ -35,6 +35,13 @@ describe('city guide', () => {
     }
   });
 
+  it('names every body on a route', () => {
+    const known = new Set(guide.bodies.map((b) => b.id));
+    for (const p of Object.values(guide.policyPages)) {
+      for (const r of p.route) expect(known.has(r.body), `${p.id}: ${r.body}`).toBe(true);
+    }
+  });
+
   it('puts every promise on file that the old site showed under one policy', () => {
     const listed = guide.policies.flatMap((p) => p.promises);
     const promises = politician.items.filter((i) => i.rule && i.section !== 'action').map((i) => i.id);
