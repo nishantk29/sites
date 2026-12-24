@@ -35,8 +35,9 @@ function cue(st) {
   S.cue = now || '';
 }
 
-// The starter questions hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
-const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
+// The starter questions are only read on the Host's paths; a player's phone or the TV never shows them. They are in the
+// offline copy, so a Host with no signal has them. A load that came back empty is tried again next time.
+const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = S.starter.categories.length > 0; } };
 // Fresh categories are a bonus: started in the background, never awaited, and the built-in set is what a game uses until they arrive.
 function needFresh() {
   if (S.freshState !== 'idle') return;

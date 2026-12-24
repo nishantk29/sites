@@ -106,7 +106,8 @@ test('offline and install: manifest, icon, service worker keeps the build-time s
   const sw = read('sw.js');
   assert.match(sw, /\/api\//); assert.match(sw, /\/ws\//);
   for (const f of ['/js/app.js', '/js/engine.js', '/js/room.js', '/js/content.js', '/fonts/geist-var.woff2']) assert.ok(sw.includes(`'${f}'`), f);
-  assert.ok(!sw.includes('categories.json'), 'answers are not pushed to every visitor');
+  // Without this a Host with no signal had "0 categories". The file is public anyway; only the Host's screens read it.
+  assert.ok(sw.includes("'/data/categories.json'"), 'the starter questions work offline');
   for (const f of readdirSync(join(PUB, 'js'))) assert.ok(sw.includes(`'/js/${f}'`), `${f} is precached so one-phone mode works offline`);
   // The shared room pieces the page loads (core.js runs only on the server here, so it isn't).
   for (const f of readdirSync(join(PUB, 'rooms')).filter((x) => x !== 'core.js')) assert.ok(sw.includes(`'/rooms/${f}'`), `rooms/${f} is precached`);
