@@ -34,10 +34,11 @@ jobs:
         run: |
           if grep -q '^apply' import/retype-batch.txt; then
             npx wrangler d1 execute manuals-library --remote --yes --json --file retype.sql > retype.json
-            jq '[.[].meta.rows_written // 0] | add' retype.json
+            jq '[.[].meta.rows_written // 0] | add' retype.json || head -c 400 retype.json
             npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
       - name: Keep the way back, undo.sql puts exactly these rows back
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: retype-undo
