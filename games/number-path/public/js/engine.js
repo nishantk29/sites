@@ -1,8 +1,12 @@
-// Number path: pure game logic, no DOM. Draw one path that visits every cell of a grid once, numbered 1 to N in order.
-// Some cells show their number (the clues). The puzzle for a date is generated from that date, so every player gets
-// the same one, and a solver proves the clues leave exactly one path before the puzzle is offered.
+// Threestep: pure game logic, no DOM. Draw one path that covers every square of a grid, stepping circle, triangle,
+// square, circle and so on, from the start to the flag, never through a wall. The puzzle for a date is made from that
+// date, so every player gets the same one, and a solver proves there is exactly one path before it is offered.
+// (The folder and address keep the game's first name, Number path.)
 
-export const SIZE = 5;
+export const SHAPES = ['circle', 'triangle', 'square'];
+export const LEVELS = { small: 5, medium: 6, large: 7 };
+export const LEVEL_NAMES = { small: 'Small', medium: 'Medium', large: 'Large' };
+export const DAILY_LEVEL = 'medium';
 
 // FNV-1a over the string's UTF-16 code units: a stable 32-bit seed.
 export function hashString(s) {
@@ -26,7 +30,7 @@ export function rng(seed) {
   };
 }
 
-export const dailySeed = (dateKey) => hashString(`number-path|${dateKey}`);
+export const dailySeed = (dateKey) => hashString(`threestep|${dateKey}`);
 
 // UTC calendar day as YYYY-MM-DD.
 export const dateKey = (date = new Date()) => date.toISOString().slice(0, 10);
@@ -36,7 +40,7 @@ export function dayDiff(a, b) {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 }
 
-export function neighbors(cell, size = SIZE) {
+export function neighbors(cell, size) {
   const r = Math.floor(cell / size);
   const c = cell % size;
   const out = [];
@@ -56,111 +60,123 @@ function shuffle(list, rand) {
   return a;
 }
 
-// A random path through every cell (cells listed in visiting order), by randomised depth-first search.
-// The search budget is fixed, so the same seed always gives the same result.
+// A random path through every square (squares listed in visiting order). It starts as a snake and is reshuffled by
+// "backbite" moves: join an end to a neighbour, then cut the loop that makes. Every seed gives a path, at any size.
 export function randomPath(size, rand) {
   const n = size * size;
-  for (let attempt = 0; attempt < 50; attempt++) {
-    const path = [];
-    const used = new Array(n).fill(false);
-    let budget = 20000;
-    const dfs = (cell) => {
-      path.push(cell);
-      used[cell] = true;
-      if (path.length === n) return true;
-      // Out of budget: take this cell back off the path before giving up, or the search goes on from a stale tip and
-      // can "finish" a path with a diagonal jump in it (a puzzle nobody can solve).
-      if (--budget < 0) { path.pop(); used[cell] = false; return false; }
-      for (const j of shuffle(neighbors(cell, size).filter((k) => !used[k]), rand)) {
-        if (dfs(j)) return true;
-      }
-      path.pop();
-      used[cell] = false;
-      return false;
-    };
-    if (dfs(Math.floor(rand() * n))) return path;
+  const path = [];
+  for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) path.push(r * size + (r % 2 ? size - 1 - c : c));
+  for (let move = 0; move < n * 40; move++) {
+    if (rand() < 0.5) path.reverse();
+    const near = neighbors(path[0], size).filter((c) => c !== path[1]);
+    const at = path.indexOf(near[Math.floor(rand() * near.length)]);
+    path.splice(0, at, ...path.slice(0, at).reverse());
   }
-  throw new Error('no path found');
+  return path;
 }
 
-// Counts the paths that fit the clues, stopping at `cap`. clues[cell] is the number shown there, or 0 when hidden.
-// Returns { count, limited }: limited is true when the node budget ran out, so the count is not trustworthy.
-export function countSolutions(size, clues, cap = 2, nodeLimit = 300000) {
+export const edgeKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+
+// Counts the paths that solve a puzzle, stopping at `cap`. Returns { count, paths, limited }: limited is true when the
+// node budget ran out, so the count is not trustworthy.
+export function solve(puzzle, cap = 2, nodeLimit = 200000) {
+  const { size, shapes, start, end } = puzzle;
   const n = size * size;
-  const at = new Array(n + 1).fill(-1); // number -> cell, for clued numbers
-  clues.forEach((v, cell) => { if (v) at[v] = cell; });
+  const walls = new Set(puzzle.walls);
+  const next = Array.from({ length: n }, (_, a) => neighbors(a, size).filter((b) => !walls.has(edgeKey(a, b))));
   const used = new Array(n).fill(false);
-  let count = 0;
+  const path = [start];
+  const paths = [];
   let nodes = 0;
   let limited = false;
-  const dfs = (cell, k) => {
-    if (k === n) { count++; return; }
-    for (const j of neighbors(cell, size)) {
-      if (used[j]) continue;
-      const v = k + 1;
-      if (clues[j] && clues[j] !== v) continue;
-      if (at[v] !== -1 && at[v] !== j) continue;
+  used[start] = true;
+  // Every square still empty must be reachable from the head, or the path can never cover it.
+  const connected = (head, left) => {
+    const seen = new Set([head]);
+    const queue = [head];
+    while (queue.length) {
+      for (const j of next[queue.pop()]) {
+        if (!used[j] && !seen.has(j)) { seen.add(j); queue.push(j); }
+      }
+    }
+    return seen.size - 1 === left;
+  };
+  const dfs = (cell) => {
+    if (path.length === n) { if (cell === end) paths.push(path.slice()); return; }
+    const want = (shapes[cell] + 1) % 3;
+    for (const j of next[cell]) {
+      if (used[j] || shapes[j] !== want || (j === end && path.length !== n - 1)) continue;
       if (++nodes > nodeLimit) { limited = true; return; }
       used[j] = true;
-      dfs(j, v);
+      path.push(j);
+      if (path.length === n || connected(j, n - path.length)) dfs(j);
+      path.pop();
       used[j] = false;
-      if (count >= cap || limited) return;
+      if (paths.length >= cap || limited) return;
     }
   };
-  for (let s = 0; s < n && count < cap && !limited; s++) {
-    if (clues[s] && clues[s] !== 1) continue;
-    if (at[1] !== -1 && at[1] !== s) continue;
-    used[s] = true;
-    dfs(s, 1);
-    used[s] = false;
-  }
-  return { count, limited };
+  dfs(start);
+  return { count: paths.length, paths, limited };
 }
 
-export function rate(givens) {
-  if (givens >= 9) return 'Easy';
-  if (givens >= 7) return 'Medium';
-  return 'Hard';
-}
-
-// The puzzle for a seed: { size, seed, solution, clues, givens, difficulty }.
-// solution[k] is the cell holding number k+1. clues[cell] is the shown number (0 when hidden).
-// The first and last numbers are always shown so the path has a clear start and end.
-export function generate(seed, size = SIZE) {
-  const rand = rng(seed);
+// The puzzle for a seed and size. solution[k] is the k-th square of the path; shapes[cell] is 0, 1 or 2; walls are the
+// edge keys the path may not cross. Walls are added only where they are needed to leave a single path.
+export function generate(seed, level = DAILY_LEVEL) {
+  const size = LEVELS[level];
+  const rand = rng(seed ^ size);
   const n = size * size;
   const solution = randomPath(size, rand);
-  const clues = new Array(n).fill(0);
-  solution.forEach((cell, k) => { clues[cell] = k + 1; });
-  // Hide clues in a seeded order until the target count, keeping a hide only if the puzzle stays unique.
-  const target = 6 + Math.floor(rand() * 4);
-  let givens = n;
-  for (const v of shuffle(Array.from({ length: n - 2 }, (_, i) => i + 2), rand)) {
-    if (givens <= target) break;
-    const cell = solution[v - 1];
-    clues[cell] = 0;
-    const { count, limited } = countSolutions(size, clues, 2);
-    if (count === 1 && !limited) givens--;
-    else clues[cell] = v;
+  const shapes = new Array(n);
+  solution.forEach((cell, k) => { shapes[cell] = k % 3; });
+  const onPath = new Set(solution.slice(1).map((c, k) => edgeKey(solution[k], c)));
+  const puzzle = { size, level, seed, solution, shapes, start: solution[0], end: solution[n - 1], walls: [] };
+  const spare = [];
+  for (let a = 0; a < n; a++) {
+    for (const b of neighbors(a, size)) if (b > a && !onPath.has(edgeKey(a, b))) spare.push(edgeKey(a, b));
   }
-  return { size, seed, solution, clues, givens, difficulty: rate(givens) };
+  const order = shuffle(spare, rand);
+  for (;;) {
+    const { paths, limited } = solve(puzzle);
+    const other = paths.find((p) => p.some((c, k) => c !== solution[k]));
+    if (!other && !limited) break;
+    // A wall across a step the other path takes and the answer does not, or any spare wall if the search gave up.
+    const steps = other ? other.slice(1).map((c, k) => edgeKey(other[k], c)).filter((e) => !onPath.has(e)) : [];
+    const free = order.filter((e) => !puzzle.walls.includes(e));
+    puzzle.walls.push(steps.length ? steps[Math.floor(rand() * steps.length)] : free[0]);
+  }
+  // Then take down every wall the answer does not need.
+  for (const wall of shuffle(puzzle.walls, rand)) {
+    const fewer = puzzle.walls.filter((w) => w !== wall);
+    const { count, limited } = solve({ ...puzzle, walls: fewer });
+    if (count === 1 && !limited) puzzle.walls = fewer;
+  }
+  puzzle.difficulty = LEVEL_NAMES[level];
+  return puzzle;
 }
 
-// Checks a player's path (cells in order from number 1). Returns { ok, reason, complete }.
+// May the path (squares from the start) step onto `cell`? Returns { ok, reason, complete }.
 export function checkMove(puzzle, path, cell) {
-  const { size, clues } = puzzle;
-  const next = path.length + 1;
-  if (path.length && !neighbors(path[path.length - 1], size).includes(cell)) return { ok: false, reason: 'not-adjacent' };
+  const { size, shapes, walls, end } = puzzle;
+  const n = size * size;
+  if (!path.length) return cell === puzzle.start ? { ok: true, complete: false } : { ok: false, reason: 'start' };
+  const head = path[path.length - 1];
+  if (!neighbors(head, size).includes(cell)) return { ok: false, reason: 'not-adjacent' };
   if (path.includes(cell)) return { ok: false, reason: 'used' };
-  if (clues[cell] && clues[cell] !== next) return { ok: false, reason: 'wrong-number' };
-  if (path.length === 0 && clues[cell] !== 1) return { ok: false, reason: 'start' };
-  return { ok: true, complete: next === puzzle.solution.length };
+  if (walls.includes(edgeKey(head, cell))) return { ok: false, reason: 'wall' };
+  if (shapes[cell] !== (shapes[head] + 1) % 3) return { ok: false, reason: 'shape' };
+  if (cell === end && path.length !== n - 1) return { ok: false, reason: 'early' };
+  return { ok: true, complete: path.length + 1 === n };
 }
 
-// True when the path is the whole solution: every cell visited in order and every clue on its cell.
 export function isSolved(puzzle, path) {
-  if (path.length !== puzzle.solution.length) return false;
-  return path.every((cell, k) => cell === puzzle.solution[k]);
+  return path.length === puzzle.solution.length && path.every((cell, k) => cell === puzzle.solution[k]);
+}
+
+// A hint: cut the path back to the last right square and take one more right step.
+export function hint(puzzle, path) {
+  let right = 0;
+  while (right < path.length && path[right] === puzzle.solution[right]) right++;
+  return { path: puzzle.solution.slice(0, right + 1), cut: path.length - right };
 }
 
 export function formatTime(seconds) {
@@ -169,8 +185,8 @@ export function formatTime(seconds) {
 }
 
 // Spoiler-free share text: the puzzle number, difficulty, time and the streak. Never the path or the clues.
-export function shareText({ puzzleNo, difficulty, seconds, streak = 0, url = 'numberpath.hatethespurs.com' }) {
-  const lines = [`Number path #${puzzleNo} (${difficulty}): solved in ${formatTime(seconds)}`];
+export function shareText({ puzzleNo, difficulty, seconds, streak = 0, hints = 0, url = 'numberpath.hatethespurs.com' }) {
+  const lines = [`Threestep #${puzzleNo} (${difficulty}): solved in ${formatTime(seconds)}${hints ? `, ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''}`];
   if (streak > 1) lines.push(`Streak: ${streak} days`);
   lines.push(url);
   return lines.join('\n');

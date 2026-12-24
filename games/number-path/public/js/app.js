@@ -1,22 +1,24 @@
-// Number path UI. The rules and puzzles live in engine.js; this file draws the board and keeps the saved game.
-// Screens: home (kit template), play (board, status, undo, restart, share). Daily puzzle first; practice is unlimited.
+// Threestep UI. The rules and puzzles live in engine.js; this file draws the board and keeps the saved game.
+// Screens: home (kit template) and play. Draw by dragging from the start, tap square by square, or use the arrow keys.
+// The board is built once per puzzle and then only updated, so a drag is never interrupted.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
-import { SIZE, generate, dailySeed, dateKey, dayDiff, checkMove, isSolved, formatTime, shareText, nextStreak, neighbors } from './engine.js';
+import { LEVELS, LEVEL_NAMES, DAILY_LEVEL, SHAPES, generate, dailySeed, dateKey, dayDiff, checkMove, isSolved, hint, formatTime, shareText, nextStreak } from './engine.js';
 
 const LAUNCH = '2026-12-13'; // puzzle #1
 const app = document.getElementById('app');
-const saved = savedGame({ key: 'number-path', version: 1 });
+const saved = savedGame({ key: 'number-path', version: 2 });
 const store = safeStorage();
 const readJson = (k, d) => { try { return JSON.parse(store.getItem(k)) ?? d; } catch { return d; } };
 const writeJson = (k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } };
 
-let game = null; // { mode, seed, date, puzzle, path, elapsed, startedAt, solved }
+let game = null; // { mode, level, seed, date, puzzle, path, elapsed, startedAt, solved, hints }
 let tick = null;
 let message = '';
 
+let view = null; // the play screen's live parts, updated in place
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const SVG_TAGS = new Set(['svg', 'polyline']);
+const SVG_TAGS = new Set(['svg', 'polyline', 'circle', 'rect', 'path', 'line', 'g']);
 const h = (tag, attrs = {}, ...kids) => {
   const el = SVG_TAGS.has(tag) ? document.createElementNS(SVG_NS, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -39,14 +41,19 @@ const doneToday = () => readJson('numberpath.daily', {}).date === todayKey();
 
 function persist() {
   if (!game) return;
-  saved.save({ mode: game.mode, seed: game.seed, date: game.date, path: game.path, elapsed: elapsedNow(), solved: game.solved });
+  saved.save({ mode: game.mode, level: game.level, hints: game.hints, seed: game.seed, date: game.date, path: game.path, elapsed: elapsedNow(), solved: game.solved });
   game.startedAt = Date.now();
   game.elapsed = elapsedNow();
 }
 
-function startGame(mode, seedValue, date = null) {
-  const puzzle = generate(seedValue);
-  game = { mode, seed: seedValue, date, puzzle, path: [], elapsed: 0, startedAt: Date.now(), solved: false };
+const lastLevel = () => (LEVELS[store.getItem('numberpath.level')] ? store.getItem('numberpath.level') : DAILY_LEVEL);
+const fresh = (mode, level, seed, date) => {
+  const puzzle = generate(seed, level);
+  return { mode, level, seed, date, puzzle, path: [puzzle.start], elapsed: 0, startedAt: Date.now(), solved: false, hints: 0 };
+};
+
+function startGame(mode, level, seed, date = null) {
+  game = fresh(mode, level, seed, date);
   message = '';
   persist();
 }
@@ -54,112 +61,190 @@ function startGame(mode, seedValue, date = null) {
 function loadSaved() {
   const s = saved.load();
   if (!s) return false;
-  game = { mode: s.mode, seed: s.seed, date: s.date, puzzle: generate(s.seed), path: s.path || [], elapsed: s.elapsed || 0, startedAt: Date.now(), solved: !!s.solved };
+  game = { ...fresh(s.mode, s.level, s.seed, s.date), elapsed: s.elapsed || 0, solved: !!s.solved, hints: s.hints || 0 };
+  if (s.path?.length) game.path = s.path;
   return true;
 }
 
-function newPractice() {
+function newPractice(level = lastLevel(), push = true) {
   saved.clear();
-  startGame('practice', Math.floor(Math.random() * 4294967296));
-  go('play');
+  store.setItem('numberpath.level', level);
+  startGame('practice', level, Math.floor(Math.random() * 4294967296));
+  if (push) go('play');
+  else show('play');
 }
 
 function todayGame() {
   const done = readJson('numberpath.daily', null);
+  saved.clear();
+  startGame('daily', DAILY_LEVEL, dailySeed(todayKey()), todayKey());
   if (done?.date === todayKey()) {
     // Solved today: show the finished board, so the share text is there.
-    startGame('daily', dailySeed(todayKey()), todayKey());
-    game.path = game.puzzle.solution.slice();
-    game.elapsed = done.seconds;
-    game.solved = true;
+    Object.assign(game, { path: game.puzzle.solution.slice(), elapsed: done.seconds, hints: done.hints || 0, solved: true });
     saved.clear();
-  } else {
-    saved.clear();
-    startGame('daily', dailySeed(todayKey()), todayKey());
   }
   go('play');
 }
 
 function recordSolve() {
   const today = todayKey();
-  if (game.mode !== 'daily' || readJson('numberpath.daily', {}).date === today) return;
-  const seconds = Math.round(elapsedNow());
-  writeJson('numberpath.daily', { date: today, seconds });
+  if (game.mode !== 'daily' || game.date !== today || readJson('numberpath.daily', {}).date === today) return;
+  writeJson('numberpath.daily', { date: today, seconds: Math.round(game.elapsed), hints: game.hints });
   writeJson('numberpath.streak', nextStreak(readJson('numberpath.streak', null), today));
 }
 
-function move(cell) {
-  if (game.solved) return;
-  const path = game.path;
-  // Tapping the last cell steps back one move.
-  if (path.length && path[path.length - 1] === cell) {
-    path.pop();
-    message = '';
-    persist();
+const WHY = {
+  wall: 'A wall is in the way.',
+  early: 'The flag comes last. Cover every other square first.',
+  'not-adjacent': 'Move one square at a time: up, down, left or right.',
+  used: 'That square is already on your path. Tap it to go back to it.',
+};
+const nextShape = () => SHAPES[(game.puzzle.shapes[game.path[game.path.length - 1]] + 1) % 3];
+
+// Everything that changes the path ends here: save, finish if the board is full, and redraw.
+function changed() {
+  if (game.path.length === game.puzzle.solution.length && isSolved(game.puzzle, game.path)) {
+    game.elapsed = elapsedNow();
+    game.solved = true;
+    saved.clear();
+    recordSolve();
     return show('play');
   }
-  const r = checkMove(game.puzzle, path, cell);
-  if (!r.ok) {
-    const clue = game.puzzle.clues[cell];
-    message = {
-      'not-adjacent': 'Step to a cell next to the last number.',
-      used: 'That cell is already on the path. Tap the last cell to step back.',
-      'wrong-number': `That cell is number ${clue}. Your next number is ${path.length + 1}.`,
-      start: 'Start on number 1.',
-    }[r.reason];
-  } else {
-    path.push(cell);
+  persist();
+  update();
+}
+
+// One square: back up if it is already on the path, otherwise step onto it if the rules allow.
+// `dragging` passes over squares quietly, so a finger sliding about does not nag.
+function touch(cell, dragging = false) {
+  if (!game || game.solved) return;
+  const at = game.path.indexOf(cell);
+  if (at !== -1) {
+    if (at === game.path.length - 1 || (dragging && at !== game.path.length - 2)) return;
+    game.path.length = at + 1;
     message = '';
-    if (path.length === game.puzzle.solution.length && isSolved(game.puzzle, path)) {
-      game.solved = true;
-      game.elapsed = elapsedNow();
-      saved.clear();
-      recordSolve();
-      message = 'Solved.';
-    } else persist();
+    return changed();
   }
-  show('play');
+  const r = checkMove(game.puzzle, game.path, cell);
+  if (!r.ok) {
+    if (dragging && r.reason !== 'wall' && r.reason !== 'early') return;
+    message = r.reason === 'shape' ? `Next comes a ${nextShape()}.` : WHY[r.reason];
+    return update();
+  }
+  game.path.push(cell);
+  message = '';
+  navigator.vibrate?.(8);
+  changed();
 }
 
 function undo() {
-  if (game.solved || !game.path.length) return;
+  if (game.solved || game.path.length < 2) return;
   game.path.pop();
   message = '';
-  persist();
-  show('play');
+  changed();
 }
 
 function restart() {
   if (game.solved) return;
-  game.path = [];
+  game.path = [game.puzzle.start];
   message = '';
-  persist();
-  show('play');
+  changed();
 }
 
-// The board: cells as buttons (44px+ tap targets), the path as a line, and step numbers on visited cells.
+function takeHint() {
+  if (game.solved) return;
+  const h2 = hint(game.puzzle, game.path);
+  game.hints += 1;
+  game.path = h2.path;
+  message = h2.cut ? `Hint: went back ${h2.cut} ${h2.cut === 1 ? 'square' : 'squares'} and took one right step.` : 'Hint: took one right step.';
+  changed();
+}
+
+const shapeArt = (kind) => h('svg', { class: `np-shape np-shape--${kind}`, viewBox: '0 0 20 20', 'aria-hidden': 'true', focusable: 'false' },
+  kind === 'circle' ? h('circle', { cx: 10, cy: 10, r: 7 })
+    : kind === 'square' ? h('rect', { x: 3.5, y: 3.5, width: 13, height: 13, rx: 2 })
+      : h('path', { d: 'M10 2.5 18 16.5H2Z', 'stroke-linejoin': 'round' }));
+const flagArt = () => h('svg', { class: 'np-flag', viewBox: '0 0 20 20', 'aria-hidden': 'true', focusable: 'false' }, h('path', { d: 'M5 18V2.5l11 4-11 4' }));
+
+// The board: a square button per cell, with the path and the walls drawn over them.
 function board() {
-  const { puzzle, path } = game;
+  const { puzzle } = game;
+  const size = puzzle.size;
+  const cells = puzzle.shapes.map((shape, i) => h('button', {
+    type: 'button', class: `np-cell${i === puzzle.start ? ' is-start' : ''}${i === puzzle.end ? ' is-end' : ''}`,
+    'data-cell': i, tabindex: i === puzzle.start ? 0 : -1,
+    onclick: (e) => { if (e.detail === 0) touch(i); },
+  }, shapeArt(SHAPES[shape]), i === puzzle.end ? flagArt() : null));
+  const line = h('polyline', { points: '' });
+  const walls = puzzle.walls.map((w) => {
+    const [a, b] = w.split('-').map(Number);
+    const x = b % size;
+    const y = Math.floor(b / size);
+    return b - a === 1 ? h('line', { class: 'np-wall', x1: x, y1: y + 0.1, x2: x, y2: y + 0.9 }) : h('line', { class: 'np-wall', x1: x + 0.1, y1: y, x2: x + 0.9, y2: y });
+  });
+  const art = (cls, ...kids) => h('svg', { class: cls, viewBox: `0 0 ${size} ${size}`, 'aria-hidden': 'true', focusable: 'false' }, ...kids);
+  const cellAt = (e) => {
+    const box = el.getBoundingClientRect();
+    const fx = ((e.clientX - box.left) / box.width) * size;
+    const fy = ((e.clientY - box.top) / box.height) * size;
+    if (fx < 0 || fy < 0 || fx >= size || fy >= size) return null;
+    // Near a corner the finger is between two squares: wait until it is clearly in one.
+    if (e.type === 'pointermove' && Math.hypot(fx % 1 - 0.5, fy % 1 - 0.5) > 0.48) return null;
+    return Math.floor(fy) * size + Math.floor(fx);
+  };
+  let drawing = false;
+  const stop = () => { drawing = false; };
+  const el = h('div', {
+    class: 'np-board', role: 'group', 'aria-label': `Board, ${size} by ${size}. Arrow keys draw, Backspace steps back.`, style: `--np-size:${size}`,
+    onpointerdown: (e) => {
+      const cell = cellAt(e);
+      if (cell == null || e.button > 0) return;
+      drawing = true;
+      el.setPointerCapture?.(e.pointerId);
+      touch(cell);
+    },
+    onpointermove: (e) => { const cell = drawing ? cellAt(e) : null; if (cell != null) touch(cell, true); },
+    onpointerup: stop, onpointercancel: stop,
+    onkeydown: (e) => {
+      const dir = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+      if (e.key === 'Backspace') { e.preventDefault(); return undo(); }
+      if (!dir) return;
+      e.preventDefault();
+      const head = game.path[game.path.length - 1];
+      const x = (head % size) + dir[0];
+      const y = Math.floor(head / size) + dir[1];
+      if (x >= 0 && y >= 0 && x < size && y < size) touch(y * size + x);
+      cells[game.path[game.path.length - 1]]?.focus();
+    },
+  }, ...cells, art('np-line', line), art('np-walls', ...walls));
+  return { el, cells, line };
+}
+
+// Draws the current path, the next shape and the status line onto the screen already built.
+function update() {
+  if (!view) return;
+  const { puzzle, path, solved } = game;
   const size = puzzle.size;
   const step = new Map(path.map((c, k) => [c, k + 1]));
-  const cells = [];
-  for (let i = 0; i < size * size; i++) {
-    const clue = puzzle.clues[i];
-    const s = step.get(i);
-    const shown = clue || s || '';
-    const label = clue ? `number ${clue}` : s ? `step ${s}` : 'empty';
-    cells.push(h('button', {
-      type: 'button', class: `np-cell${clue ? ' is-clue' : ''}${s ? ' is-on' : ''}`,
-      'aria-label': `Row ${Math.floor(i / size) + 1}, column ${(i % size) + 1}, ${label}`,
-      'data-cell': i, disabled: game.solved,
-      onclick: () => move(i),
-    }, h('span', { class: 'np-num' }, shown)));
+  view.cells.forEach((cell, i) => {
+    const on = step.get(i);
+    cell.classList.toggle('is-on', !!on);
+    cell.classList.toggle('is-head', !solved && i === path[path.length - 1]);
+    cell.disabled = solved;
+    const what = [SHAPES[puzzle.shapes[i]], i === puzzle.start ? 'start' : '', i === puzzle.end ? 'flag' : '', on ? `step ${on}` : ''].filter(Boolean).join(', ');
+    cell.setAttribute('aria-label', `Row ${Math.floor(i / size) + 1}, column ${(i % size) + 1}, ${what}`);
+  });
+  const pts = path.map((c) => `${(c % size) + 0.5},${Math.floor(c / size) + 0.5}`);
+  view.line.setAttribute('points', (pts.length > 1 ? pts : [pts[0], pts[0]]).join(' '));
+  const left = puzzle.solution.length - path.length;
+  view.status.textContent = solved ? `Solved in ${formatTime(game.elapsed)}${game.hints ? ` with ${game.hints} ${game.hints === 1 ? 'hint' : 'hints'}` : ''}.`
+    : message || `${left} ${left === 1 ? 'square' : 'squares'} to go.`;
+  if (!solved) {
+    view.key.querySelectorAll('[data-shape]').forEach((el) => el.classList.toggle('is-next', el.dataset.shape === nextShape()));
+    view.key.setAttribute('aria-label', `The order is circle, triangle, square. Next: ${nextShape()}.`);
+    view.undo.disabled = path.length < 2;
+    view.restart.disabled = path.length < 2;
   }
-  // The path line through the centres of the visited cells.
-  const pts = path.map((c) => `${(c % size) + 0.5},${Math.floor(c / size) + 0.5}`).join(' ');
-  const svg = h('svg', { class: 'np-line', viewBox: `0 0 ${size} ${size}`, 'aria-hidden': 'true', focusable: 'false' },
-    path.length > 1 ? h('polyline', { points: pts }) : null);
-  return h('div', { class: 'np-board', style: `--np-size:${size}` }, ...cells, svg);
 }
 
 function timerText() { return formatTime(elapsedNow()); }
@@ -175,16 +260,21 @@ function startTick() {
 
 function shareButton() {
   const streak = readJson('numberpath.streak', null)?.count || 0;
-  const text = shareText({ puzzleNo: puzzleNo(game.date), difficulty: game.puzzle.difficulty, seconds: game.elapsed, streak });
+  const daily = game.mode === 'daily';
+  const text = daily
+    ? shareText({ puzzleNo: puzzleNo(game.date), difficulty: game.puzzle.difficulty, seconds: game.elapsed, streak, hints: game.hints })
+    : `Threestep (${game.puzzle.difficulty} practice): solved in ${formatTime(game.elapsed)}\nnumberpath.hatethespurs.com`;
   return h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: async () => {
     try {
       if (navigator.share) await navigator.share({ text });
       else await navigator.clipboard.writeText(text);
       message = 'Copied. It shows your time, not the path.';
     } catch { message = 'Could not share. Copy the time by hand.'; }
-    show('play');
+    view.note.textContent = message;
   } }, 'Share result');
 }
+
+const button = (label, act, cls = 'secondary') => h('button', { type: 'button', class: `f-btn f-btn--${cls}`, onclick: act }, label);
 
 const screens = {
   home: () => {
@@ -193,53 +283,54 @@ const screens = {
     const streak = readJson('numberpath.streak', null)?.count || 0;
     const primary = resume || { label: done ? 'View today’s result' : 'Today’s puzzle', act: 'today' };
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-      title: 'Number path',
-      tagline: 'Draw one path through every number, in order, from 1 to the end.',
+      title: 'Threestep',
+      tagline: 'Draw one path over every square: circle, triangle, square, and round again.',
       players: streak ? `Daily puzzle, ${streak}-day streak` : 'Daily puzzle, and practice',
       primary,
       secondary: [{ label: 'Practice puzzle', act: 'practice' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="today"]')?.addEventListener('click', todayGame);
-    main.querySelector('[data-act="practice"]')?.addEventListener('click', newPractice);
+    main.querySelector('[data-act="practice"]')?.addEventListener('click', () => newPractice());
     main.querySelector('[data-act="resume"]')?.addEventListener('click', () => { if (loadSaved()) go('play'); });
     return main;
   },
   play: () => {
     const modeLabel = game.mode === 'daily' ? `Puzzle #${puzzleNo(game.date)}` : 'Practice';
-    const timer = h('span', { class: 'f-text np-timer', 'data-timer': '' }, timerText());
+    const timer = h('span', { class: 'f-text np-timer', 'data-timer': '' }, game.solved ? formatTime(game.elapsed) : timerText());
     const bar = h('div', { class: 'f-playbar np-bar' }, h('p', { class: 'f-text' }, `${modeLabel} · ${game.puzzle.difficulty}`), timer);
     mountMenu({
       mount: bar, config: MENU, stack,
       ctx: () => ({ inProgress: !game.solved, roundOver: game.solved }),
       on: {
         home: () => { show('home'); stack.reset(); },
-        newRound: newPractice,
+        newRound: () => newPractice(lastLevel(), false),
         end: () => { saved.clear(); game = null; show('home'); stack.reset(); },
       },
     });
-    const left = game.puzzle.solution.length - game.path.length;
-    const status = game.solved
-      ? h('p', { class: 'f-text np-status', role: 'status' }, `Solved in ${formatTime(game.elapsed)}.`)
-      : h('p', { class: 'f-text np-status', role: 'status' }, message || `Next: number ${game.path.length + 1}. ${left} to go.`);
-    const side = h('div', { class: 'f-pane f-pane--side stack' },
-      status,
-      game.solved ? h('div', { class: 'f-btn-row' }, shareButton(),
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: newPractice }, 'Practice puzzle'))
-        : h('div', { class: 'f-btn-row' },
-          h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: undo, disabled: !game.path.length }, 'Undo'),
-          h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart, disabled: !game.path.length }, 'Restart')),
-      h('p', { class: 'f-help' }, game.solved ? 'Your path is saved on this device.' : 'Tap a cell to extend the path. Tap the last cell to step back.'));
+    const b = board();
+    const status = h('p', { class: 'f-text np-status', role: 'status' });
+    const note = h('p', { class: 'f-help np-note', role: 'status' }, game.solved ? '' : 'Drag from the last square, or tap the next one. Tap your path to go back.');
+    const key = h('div', { class: 'np-key', role: 'img' }, SHAPES.map((s) => h('span', { 'data-shape': s }, shapeArt(s))));
+    const undoBtn = button('Undo', undo);
+    const restartBtn = button('Restart', restart);
+    const sizes = game.mode === 'practice' ? h('div', { class: 'np-sizes', role: 'group', 'aria-label': 'New practice puzzle size' },
+      Object.keys(LEVELS).map((l) => h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-pressed': l === game.level ? 'true' : 'false',
+        onclick: () => { if (l !== game.level) newPractice(l, false); } }, LEVEL_NAMES[l]))) : null;
+    const actions = game.solved
+      ? h('div', { class: 'np-actions' }, shareButton(), button(game.mode === 'daily' ? 'Practice puzzle' : 'Next puzzle', () => newPractice(lastLevel(), false)))
+      : h('div', { class: 'np-actions' }, undoBtn, button('Hint', takeHint), restartBtn);
+    view = { cells: b.cells, line: b.line, status, note, key, undo: undoBtn, restart: restartBtn };
     startTick();
-    return h('main', { class: 'screen f-wrap--play np-play', id: 'main' },
-      h('div', { class: 'f-wrap f-wrap--play np-layout' },
-        h('div', { class: 'f-pane f-pane--lead' }, bar, board()),
-        side));
+    return h('main', { class: `screen f-wrap--play np-play${game.solved ? ' is-solved' : ''}`, id: 'main' },
+      h('div', { class: 'np-layout' }, bar, game.solved ? null : key, b.el, h('div', { class: 'np-side' }, status, actions, sizes, note)));
   },
 };
 
 function show(name) {
+  view = null;
   if (name === 'home') { game = null; clearInterval(tick); }
   app.replaceChildren(screens[name]());
+  if (name === 'play') update();
   window.scrollTo(0, 0);
 }
 function go(name) {

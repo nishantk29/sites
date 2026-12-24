@@ -1,10 +1,6 @@
-/* Code Breaker, in the Game Night hub look: warm paper, ink outlines, hard offset shadows, Geist 900 headings.
-   family.css is linked first and brings the Geist face and the button base; these are this game's per-site values.
-   Gold is the game's one accent: the fill of the one primary button and of the one hero surface, always outlined in ink.
-   --f-line is ink (the family's outlined button uses it). Dark mode follows the system (prefers-color-scheme); there is no toggle.
+/* Running Order, on the table look (table.css). These are the five per-game variables, the page shell and the yard.
    Every text pair is >= 4.5:1 in light and dark (test/design.test.js computes them).
-   Motion: transform and opacity only, 400ms or less, one ease, fully off under prefers-reduced-motion and when data-fx is off.
-   The one exception that loops is the Dial mascot's blink and needle sway (the page's one animated hero, AGENTS.md). */
+   Motion: transform and opacity only, 400ms or less, one ease, fully off under prefers-reduced-motion and when data-fx is off. */
 :root{
   --f-accent:#FFC20E;
   --f-on-accent:#1B1A17;
@@ -48,176 +44,81 @@ b{font-weight:700}
 .f-btn[disabled],.f-btn[aria-disabled="true"]{border-width:3px}
 
 /* ---- header: the kit's bar (family.css) sits above <main>; only the page body is styled here ---- */
-.cb-main{box-sizing:border-box;flex:1 0 auto;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:var(--f-s5) 0 var(--f-s6);outline:none}
+.cb-main{box-sizing:border-box;flex:1 0 auto;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:var(--f-s4) 0 var(--f-s6);outline:none}
 .cb-wide{width:100%}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
-/* ---- surfaces: 3px ink outline, 4px corners, hard offset shadow (no blur anywhere) ---- */
-.hero,.case-head,.result-hero,.casefile,.dossier,.board{border:0;border-radius:var(--f-r-inset);box-shadow:none}
-.hero,.case-head,.result-hero{background:var(--f-accent);color:var(--f-on-accent)}
-
-/* ---- home ---- */
-.home{display:grid;gap:var(--f-s5)}
-.hero{display:grid;gap:var(--f-s3);justify-items:start;padding:var(--f-s5) var(--f-s4)}
-.hero-top{display:flex;align-items:center;gap:var(--f-s4)}
-/* The mascot and four 44px pegs need 312px, more than a 360px phone gives the hero (290px inside), so the pegs may
-   shrink: otherwise the hero would widen the home grid and the page would scroll sideways. */
-.home>*{min-width:0}
-.hero-top{max-width:100%}
-.hero-pegs{display:flex;gap:var(--f-s2);min-width:0}
-.hero-peg{display:block;flex:0 1 44px;min-width:0;aspect-ratio:1}
-.hero-peg .peg-art{display:block;width:100%;height:100%}
-.hero-title,.result-title{font-weight:900;font-size:clamp(2.75rem,1.6rem + 6vw,4.25rem);line-height:.92;letter-spacing:-.045em;text-wrap:balance}
-.hero .lede{max-width:56ch}
-.levels{border:0;margin:0;padding:0;display:grid;gap:var(--f-s3)}
-.levels legend{padding:0;margin-bottom:var(--f-s3);font-weight:700;font-size:var(--f-fs-md)}
-.level{position:relative;display:flex;align-items:center;gap:var(--f-s3);min-height:64px;padding:var(--f-s3) var(--f-s4);border:2px solid transparent;border-radius:var(--f-r-inset);cursor:pointer;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
-.level:active{transform:scale(var(--f-press-scale))}
-.level input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.level .level-dot{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;border:3px solid var(--f-ink);border-radius:var(--f-r-round);background:var(--f-bg)}
-/* the chosen difficulty: a second ink ring inside the border (an outline, not a shadow), a filled gold mark with a check, and the row on the raised paper tone */
-.level:has(input:checked){background:var(--paper-2);outline:3px solid var(--f-ink);outline-offset:-6px}
-.level:has(input:checked) .level-dot{background:var(--f-accent)}
-.level:has(input:checked) .level-dot::after{content:"";width:.4rem;height:.75rem;border:solid var(--f-on-accent);border-width:0 .2rem .2rem 0;transform:rotate(45deg) translate(-.05rem,-.1rem)}
-.level:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:3px}
-.level-body{display:grid;gap:2px;min-width:0}
-.level-name{font-weight:900;font-size:var(--f-fs-md);letter-spacing:-.01em}
-.level-name small{margin-left:var(--f-s2);font-weight:600;font-size:var(--f-fs-xs)}
-.level-meta{font-size:var(--f-fs-sm);font-weight:500}
-.home-actions{display:grid;gap:var(--f-s3)}
-.home-actions .note{text-align:center;font-weight:600}
-
-/* ---- play ---- */
-.play{display:grid;gap:var(--f-s5)}
-.case-head{display:grid;gap:var(--f-s2);padding:var(--f-s4)}
-.case-title{font-weight:900;font-size:var(--f-fs-xl);line-height:1;letter-spacing:-.035em;text-wrap:balance}
-.vault{font-size:var(--f-fs-sm)}
-.vault span{display:block}
-.case-stats{display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s4);margin-top:var(--f-s1);font-size:var(--f-fs-sm);font-weight:600}
-.board{background:var(--f-bg);overflow:hidden}
-.row{display:flex;align-items:center;gap:var(--f-s2);padding:var(--f-s2)}
-.row+.row{border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
-.row-n{flex:none;width:22px;text-align:center;font-size:var(--f-fs-xs);font-weight:700}
-.row-pegs,.row-slots{display:flex;gap:4px;flex:1 1 auto;min-width:0}
-.rpeg{display:block;width:36px;height:36px}
-.row--active{background:var(--paper-2)}
-.slot{position:relative;flex:none;width:44px;height:44px;padding:0;border:2px solid transparent;border-radius:var(--f-r-inset);color:var(--muted);cursor:pointer;display:grid;place-items:center;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
-.slot:active{transform:scale(var(--f-press-scale))}
-.slot .peg-art{width:32px;height:32px}
-.slot.is-sel{background:var(--wash);box-shadow:none}
-.slot.is-locked{cursor:default}
-.lock{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);padding:0 4px;border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:.625rem;line-height:14px;font-weight:700}
-.fb{flex:none;display:grid;grid-template-columns:repeat(var(--cols,2),16px);gap:2px;align-content:center;justify-content:end;min-width:calc(var(--cols,2) * 18px)}
-.fb--ghost{visibility:hidden}
-.fb-art{display:block}
-/* feedback pegs: exact = solid ink disc, misplaced = paper ring with a dot, none = small muted dot. Shape and fill both differ. */
-.fb-exact circle{fill:var(--f-ink);stroke:var(--f-ink);stroke-width:1.4}
-.fb-misplaced circle:first-child{fill:var(--f-bg);stroke:var(--f-ink);stroke-width:1.8}
-.fb-misplaced circle+circle{fill:var(--f-ink)}
-.fb-none circle{fill:var(--muted)}
-
-/* palette tray: a full-width ink rule above it, drawn as a hard shadow so the tray needs no one-sided border */
-.tray{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);box-shadow:none}
-.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--f-s2) var(--f-s1);justify-items:center}
-.palette[data-n="8"]{grid-template-columns:repeat(4,1fr)}
-.peg-btn{position:relative;width:52px;height:48px;padding:0;border:3px solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
-.peg-btn:hover{background:var(--wash)}
-.peg-btn:active{transform:scale(var(--f-press-scale))}
-.peg-btn .peg-art{width:34px;height:34px}
-.peg-key{position:absolute;right:-5px;bottom:-5px;min-width:16px;height:16px;padding:0 3px;border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:.625rem;line-height:16px;font-weight:700;text-align:center}
-.peg-btn.is-out .peg-art{opacity:.4}
-.peg-btn.is-out::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:3px;background:var(--f-danger);transform:rotate(-35deg)}
-.peg-btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
-.tray-msg{text-align:center;font-size:var(--f-fs-sm);font-weight:600;min-height:1.4em}
-.tray-end{margin-top:var(--f-s2)}
-.tray-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--f-s2)}
-.tray-row .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-sm)}
-@media (min-width:34rem){.palette[data-n="8"]{grid-template-columns:repeat(8,1fr)}.tray{margin:0;border:0;border-radius:var(--f-r-inset);box-shadow:none}}
-@media (max-height:640px){.tray{position:static}}
-
-/* ---- case file ---- */
-.casefile{display:grid;gap:var(--f-s3);padding:var(--f-s4);background:var(--f-bg)}
-.casefile h2{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.03em}
-.log{display:grid;gap:var(--f-s3)}
-.log-item{display:grid;gap:var(--f-s1);padding-top:var(--f-s3);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
-.log-item:first-child{padding-top:0;border-top:0}
-.log-item p,.log-notes li{font-size:var(--f-fs-sm);color:var(--muted)}
-.log-tag{font-size:var(--f-fs-xs);font-weight:700}
-.log-top{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap}
-.log-top .fb{margin-left:auto}
-.mini-pegs{display:inline-flex;gap:2px}
-.mini{display:block;width:24px;height:24px}
-.log-poss{color:var(--f-ink)!important;font-weight:600}
-.log-end p{color:var(--f-ink)}
-.log-end--lost .log-tag{color:var(--f-danger)}
-
-/* ---- result ---- */
-.result{display:grid;gap:var(--f-s5)}
-.result-hero{display:grid;gap:var(--f-s3);justify-items:start;padding:var(--f-s5) var(--f-s4)}
-.reveal{display:flex;gap:var(--f-s2);flex-wrap:wrap}
-.reveal-peg{display:block;width:56px;height:56px}
-.dossier{display:grid;gap:var(--f-s1);padding:var(--f-s4);background:var(--f-bg)}
-.dossier-name{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.03em}
-.result-actions{display:grid;gap:var(--f-s3)}
-
-/* ---- help page (public/help.html, a kit text page): one body size; the rank table keeps that size, with tighter cells for 390px ---- */
-.f-textpage .f-table{font-size:var(--f-fs-body)}
-.f-textpage .f-table th,.f-textpage .f-table td{padding:var(--f-s2) var(--f-s3)}
-
-/* ---- toast ---- */
-.cb-toast{position:fixed;left:50%;top:calc(var(--f-header-h) + var(--f-s3) + env(safe-area-inset-top));z-index:30;max-width:min(22rem,calc(100vw - 32px));padding:var(--f-s3) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--f-ink);color:var(--f-bg);font-size:var(--f-fs-sm);font-weight:700;opacity:0;transform:translate(-50%,-8px);pointer-events:none}
-.cb-toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* ---- Dial, the safe mascot. Flat art in ink, paper and the gold accent. --m-line is the outline colour for the surface it sits on. ---- */
-.cb-mascot{--m-line:var(--f-ink);width:6rem;height:auto;flex:none;color:var(--m-line);cursor:pointer;touch-action:manipulation}
-.hero .cb-mascot{--m-line:var(--f-on-accent)}
-.cb-mascot .cb-body{fill:var(--paper-2);stroke:var(--m-line);stroke-width:4;transform-box:fill-box;transform-origin:center}
-.cb-mascot .cb-door{fill:none;stroke:var(--m-line);stroke-width:2;opacity:.6}
-.cb-mascot .cb-dial{fill:var(--f-accent);stroke:var(--m-line);stroke-width:3}
-.cb-mascot .cb-needle{fill:none;stroke:var(--f-on-accent);stroke-width:3;transform-box:view-box;transform-origin:60px 54px}
-.cb-mascot .cb-eye{fill:var(--f-ink);transform-box:fill-box;transform-origin:center}
-.cb-mascot .cb-foot{fill:var(--m-line)}
-/* poses: happy squints on a win, oops opens wide on a loss */
-.cb-mascot[data-mood="happy"] .cb-eye{transform:scaleY(.25)}
-.cb-mascot[data-mood="oops"] .cb-eye{transform:scaleY(1.35)}
-.cb-mascot[data-mood="happy"] .cb-needle{transform:rotate(0deg)}
-
-/* ---- motion: feedback only (a peg placed, a guess scored, the code revealed). No looping or
-   entrance motion: the mascot and the home and result screens hold still. Transform and opacity, 400ms or less, one ease. ---- */
-/* ---- laptop and a phone on its side: use the width ----
-   Same breakpoint as the kit's two panes. Home: the hero on the left, ranks and actions on the right. Play: the case,
-   board and tray on the left, the case file beside them. Result: the verdict on the left, the case file on the right. */
-@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .home,.play,.result{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);align-items:start}
-  .home>.hero{grid-column:1;grid-row:1 / span 2}
-  .home>.levels,.home>.home-actions{grid-column:2}
-  .play{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
-  .play>*{grid-column:1}
-  .play>#casefile-wrap{grid-column:2;grid-row:1 / span 4}
-  .result{align-content:start}
-  .result>*{grid-column:1}
-  .result>.casefile{grid-column:2;grid-row:1 / span 4}
-}
-
-@media (prefers-reduced-motion:no-preference){
-  .level,.slot,.peg-btn{transition:transform var(--f-release) var(--f-ease)}
-  html[data-fx="on"] .slot.pop .peg-art{animation:cb-pop 160ms var(--f-ease) both}
-  html[data-fx="on"] .row--fresh .rpeg{animation:cb-drop 200ms var(--f-ease) both;animation-delay:calc(var(--k) * 40ms)}
-  html[data-fx="on"] .row--fresh .fb{animation:cb-rise 240ms var(--f-ease) 220ms both}
-  html[data-fx="on"] .reveal-peg{animation:cb-drop 300ms var(--f-ease) both;animation-delay:calc(var(--i) * 100ms)}
-  .cb-toast{transition:opacity 160ms var(--f-ease),transform 160ms var(--f-ease)}
-}
-@keyframes cb-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes cb-drop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
-@keyframes cb-pop{from{transform:scale(.7);opacity:.4}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .cb-toast{transform:translate(-50%,0)}
-}
-html[data-fx="off"] *,html[data-fx="off"] *::before,html[data-fx="off"] *::after{animation:none!important;transition:none!important}
-html[data-fx="off"] .cb-toast{transform:translate(-50%,0)}
-
-/* The table look: Code Breaker wears a graphite blue at the top and the foot (table.css). */
 body.f-std{--f-band:#272C3F}
+.ro-play.cb-main{max-width:none}
+.ro-layout{max-width:40rem;margin:0 auto;display:grid;gap:var(--f-s5);grid-template-columns:minmax(0,1fr)}
+.ro-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
+.ro-title{margin:0;font-size:22px;font-weight:900}
+.ro-yard{display:grid;gap:var(--f-s4);min-width:0;align-content:start}
+.ro-yard p,.ro-log p{margin:0}
 
-/* The front page leads with the game's own picture, on the band, like the other games. */
+/* the train: cars share the width, engine first. The rail runs under the wheels. */
+.ro-train{display:grid;grid-template-columns:repeat(var(--ro-n),minmax(0,1fr));gap:var(--f-s1);border-bottom:4px solid color-mix(in srgb,var(--f-ink) 40%,transparent)}
+.ro-loco{display:none}
+.ro-art{display:block;width:100%}
+.ro-art svg{display:block;width:100%;height:auto}
+.ro-steel{fill:color-mix(in srgb,var(--f-ink) 70%,#6b7088)} /* wheels and frames read on either page */
+.ro-car{display:grid;gap:var(--f-s1);justify-items:center;align-content:end;min-width:0;min-height:72px;margin:0;padding:var(--f-s2) 0 0;border:0;border-radius:var(--f-r-inset);background:none;color:inherit;font:inherit}
+button.ro-car{cursor:pointer;touch-action:manipulation}
+.ro-car:focus-visible{outline:3px solid var(--f-ink);outline-offset:0}
+.ro-name{order:-1;font-size:15px;font-weight:700;line-height:1.2}
+.ro-car.is-picked{background:color-mix(in srgb,var(--f-ink) 14%,transparent)}
+.ro-car.is-picked .ro-art{transform:translateY(-6px)}
+.ro-car.is-pinned{cursor:default}
+.ro-car.is-pinned .ro-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+.ro-status{font-size:17px;min-height:3em}
+.ro-actions{display:grid;gap:var(--f-s3);justify-items:stretch}
+.ro-actions .f-btn{min-height:52px}
+.ro-actions .f-btn:disabled{opacity:.55}
+.ro-limit{color:color-mix(in srgb,var(--f-ink) 80%,var(--f-bg));font-size:15px}
+.ro-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
+.ro-levels .f-btn{display:grid;gap:0;justify-items:center;min-height:56px;padding:var(--f-s2)}
+.ro-levels b{font-size:15px}
+.ro-levels span{font-weight:400;font-size:15px}
+.f-std .ro-levels .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg);text-decoration:none}
+
+/* sent trains: newest first, cars in the same columns as the train above so they can be compared by eye */
+.ro-log{min-width:0;font-size:17px}
+.ro-log ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s5)}
+.ro-sent{display:grid;gap:var(--f-s2)}
+.ro-sent__head{display:flex;justify-content:space-between;gap:var(--f-s3);font-size:15px}
+.ro-chips{display:grid;grid-template-columns:repeat(var(--ro-n),minmax(0,1fr));gap:var(--f-s1)}
+.ro-chips .ro-art{max-width:56px;justify-self:center}
+.ro-counts{list-style:none;margin:0;padding:var(--f-s2) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.ro-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--f-s2);font-size:15px}
+.ro-count b{font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.ro-count.is-none{opacity:.7}
+
+/* room for the engine */
+@media (min-width:36rem){
+  .ro-train{grid-template-columns:repeat(calc(var(--ro-n) + 1),minmax(0,1fr))}
+  .ro-loco{display:grid;align-content:end;padding-top:var(--f-s2)}
+}
+/* a laptop, or a phone on its side: the yard on the left, what came back on the right */
+@media (min-width:60rem), (orientation:landscape) and (min-width:40rem) and (max-height:32rem){
+  .ro-layout{max-width:76rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--f-s6)}
+  .ro-bar{grid-column:1 / -1}
+}
+/* a phone on its side: everything you press stays on screen */
+@media (orientation:landscape) and (max-height:32rem){
+  .ro-layout{row-gap:var(--f-s2)}
+  .ro-yard{gap:var(--f-s3)}
+  .ro-status{min-height:0}
+  .ro-actions{grid-auto-flow:column;grid-auto-columns:1fr}
+  .ro-loco{display:none}
+  .ro-train{grid-template-columns:repeat(var(--ro-n),minmax(0,4rem));justify-content:space-between}
+}
+@media (min-width:100rem) and (min-height:56rem){
+  .ro-layout{max-width:100rem}
+}
+
+.ro-car .ro-art{transition:transform 160ms var(--f-ease)}
+.is-won .ro-train .ro-art{animation:ro-roll 400ms var(--f-ease)}
+@keyframes ro-roll{from{transform:translateX(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[data-fx="off"] *{animation:none!important;transition:none!important}

@@ -92,8 +92,9 @@ button,input,select,textarea,summary{font-family:inherit}
 .seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs);font-weight:600}
 .mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
 
-.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;padding:0}
-.counts li{min-height:var(--f-tap);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
+.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s1);margin:0;padding:0}
+.counts li{min-height:var(--f-s6);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
+.holding{display:block;font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:600}
 .counts .now{background:var(--paper-2);font-weight:900}
 
 /* dice keep a paper face and ink pips in both schemes; the pips are true dots */
@@ -173,3 +174,5 @@ body.f-std{--f-band:#4B221B}
 .rm-side > .rm-actions:has(.f-btn--primary){display:contents}
 .rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:sticky;bottom:var(--f-s3);z-index:5}
 @media (max-height:500px){.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:static}}
+/* a solid margin in the page colour, so rows do not show around the pinned button; focus keeps its ring */
+.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]):not(:focus-visible){outline:var(--f-s3) solid var(--f-bg)}

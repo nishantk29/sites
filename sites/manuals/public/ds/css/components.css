@@ -20,14 +20,14 @@
 .nk-footer__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; min-height: 32px; align-items: center; }
 .nk-footer__fine { border-top: 1px solid var(--rule); padding-top: var(--s5); margin-top: var(--s3); }
 
-/* Buttons: three looks only. Filled primary (one per view), outlined secondary, and the red-outlined danger.
-   The shared control: 52px tall, 3px ink outline, 4px corners, no shadow (cards keep theirs). Press sinks. */
+/* Buttons: three looks only. Filled primary (one per view), a soft-tint secondary, and the red-tint danger.
+   The shared control: 52px tall, 20px corners, no outline, no resting shadow (cards keep theirs). Press sinks. */
 .nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: var(--control-h); min-height: var(--control-h); padding: 0 var(--s5);
   border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; white-space: nowrap;
   box-shadow: none; }
-.nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: var(--ink); }
-.nk-btn--secondary { background: var(--surface); color: var(--ink); }
-.nk-btn--danger { background: var(--surface); color: var(--st-broken-text); border-color: var(--st-broken-text); }
+.nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.nk-btn--secondary { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); border-color: transparent; }
+.nk-btn--danger { background: color-mix(in srgb, var(--st-broken-text) 12%, transparent); color: var(--st-broken-text); border-color: transparent; }
 .nk-link-more { font-size: var(--fs-callout); }
 .nk-link-more::after { content: " \203A"; }
 
