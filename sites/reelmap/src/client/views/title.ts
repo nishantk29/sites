@@ -10,6 +10,7 @@ import { openServicesSheet } from '../services-sheet';
 import { openWatchSheet } from '../watch-sheet';
 import { recentSection } from './grid';
 import { hero } from './hero';
+import { globeLight, type Light } from './light';
 import { countryMatcher, groupAvailability, type ServiceGroup } from '../../shared/availability';
 import { otherServices, pickWatch, type WatchPick } from '../../shared/pick';
 import { OFFER_LABELS, OFFER_TYPES, type OfferType, type TitleDetail } from '../../shared/types';
@@ -179,6 +180,25 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
     );
   const countries = (n: number) => `${n} ${n === 1 ? 'country' : 'countries'}`;
 
+  /* The globe turns to the country with the answer, and the light comes through its shape. */
+  const lightBox = h('div', { class: 'title-light' });
+  let light: Light | null = null;
+  const shine = (cc: string | null, lamps: number) => {
+    if (!cc) {
+      lightBox.remove();
+      light = null;
+      return;
+    }
+    if (!light) {
+      light = globeLight(lamps, cc);
+      lightBox.replaceChildren(light.el);
+      watchCard.before(lightBox);
+    } else {
+      light.lamps(lamps);
+      light.country(cc);
+    }
+  };
+
   const renderWatch = () => {
     const heading = (text: string) => h('h2', { id: 'watch-h', class: 'watch-h' }, text);
     if (!d.regions.length) {
@@ -186,6 +206,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
       return;
     }
     const picks = pickWatch(d, ctx());
+    shine(picks[0]?.cc ?? null, picks.length);
     if (picks.length) {
       const best = picks[0]!;
       const name = countryName(best.cc);

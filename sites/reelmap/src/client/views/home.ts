@@ -9,12 +9,13 @@ import { isMineProvider } from '../../shared/types';
 import { vpnById } from '../../shared/watch';
 import { recentSection, skeletonGrid, titleGrid, titleHref } from './grid';
 import { hero } from './hero';
+import { globeLight, type Light } from './light';
 import { renderSetup } from './setup';
 
 const SHOWN_SERVICES = 5;
 
 /** What Reelmap knows about you, under the search: your services and VPN, with the way to change them. */
-function yourSetup(): HTMLElement {
+function yourSetup(light: Light): HTMLElement {
   const services = h('span', { class: 'setup-services' });
   const mine = prefs.myServices();
   if (!mine.size) services.textContent = 'No services picked';
@@ -25,6 +26,7 @@ function yourSetup(): HTMLElement {
       .then((ps) => {
         const list = mergeProviders(ps).filter((p) => isMineProvider(p, mine));
         if (!list.length) return;
+        light.lamps(list.length);
         clear(
           services,
           list.slice(0, SHOWN_SERVICES).map((p) => h('span', { class: 'setup-service' }, providerLogo(p.name, p.logo, getMode() === 'live'), h('span', { class: 'sr-only' }, p.name))),
@@ -51,6 +53,7 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     return () => {};
   }
   if (q) document.title = `${q} · Reelmap`;
+  const light = q ? null : globeLight();
   const box = searchBox({
     initial: q,
     onPick: (it) => {
@@ -59,6 +62,19 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
     },
     onSubmit: (text) => navigate(`/search?q=${encodeURIComponent(text)}`),
   });
+  // Fever Pitch is an Arsenal story, and the globe knows it.
+  const say = 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.';
+  const lede = h('p', { class: 'lede', 'aria-live': 'polite' }, say);
+  if (light) {
+    let on = false;
+    box.addEventListener('input', (e) => {
+      const is = /^\s*(fever pitch|arsenal|highbury)\s*$/i.test((e.target as HTMLInputElement).value);
+      if (is === on) return;
+      on = is;
+      light.ball(is);
+      lede.textContent = is ? 'Anfield, 26 May 1989. Two goals needed. Two scored, the second in stoppage time.' : say;
+    });
+  }
   const ctrl = new AbortController();
   const below: (HTMLElement | null)[] = [];
   let status: HTMLElement | null = null;
@@ -103,12 +119,12 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
         'div',
         { class: 'band' },
         hero(
-          !q,
+          light ?? false,
           h('h1', { class: 'page-h', tabindex: -1 }, q ? 'Search' : 'Watch any show from anywhere'),
-          q ? null : h('p', { class: 'lede' }, 'Pick a show. We find a country where a service you already pay for has it, and tell you how to switch your VPN there.'),
+          q ? null : lede,
           box,
           status,
-          q ? null : yourSetup(),
+          light ? yourSetup(light) : null,
         ),
       ),
       h('div', { class: 'wrap below' }, below),

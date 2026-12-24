@@ -1092,7 +1092,7 @@ kbd {
 .watch-card {
   display: grid;
   gap: var(--s4);
-  animation: settle 240ms var(--ease-out) both;
+  animation: settle 240ms var(--ease-out) backwards;
 }
 .watch-where {
   display: flex;
@@ -1671,5 +1671,78 @@ dialog.sheet::backdrop {
   }
   .nk-textpage > :last-child {
     grid-column: 1 / -1;
+  }
+}
+
+/* ---------- the globe's shadow ---------- */
+.hero-art.light {
+  position: relative;
+  aspect-ratio: 1.18;
+  max-width: none;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out);
+}
+.light.is-lit {
+  opacity: 1;
+}
+.light canvas,
+.light img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.light canvas:active {
+  cursor: grabbing;
+}
+@media (max-width: 55.99rem) {
+  .hero-art.light {
+    width: min(100%, 17rem);
+    margin-block: calc(-1 * var(--s4)) calc(-1 * var(--s2));
+  }
+}
+@media (min-width: 56rem) {
+  .hero-art.light {
+    margin-block: calc(-1 * var(--s5));
+  }
+}
+/* On a title, the light falls beside the answer on a laptop and above it on a phone. */
+.title-light {
+  grid-area: light;
+}
+.title-light .light {
+  width: 100%;
+  max-width: 15rem;
+  margin: calc(-1 * var(--s4)) auto calc(-1 * var(--s3));
+}
+.title-layout:has(.title-light) {
+  grid-template-areas:
+    'art head'
+    'light light'
+    'watch watch';
+}
+@media (min-width: 48rem) {
+  .title-layout:has(.title-light) {
+    grid-template-areas:
+      'art head'
+      'light watch';
+  }
+}
+@media (min-width: 72rem) {
+  .title-layout:has(.title-light) {
+    grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 26rem);
+    grid-template-areas:
+      'art head light'
+      'art watch light';
+  }
+  .title-light .light {
+    max-width: none;
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art.light {
+    transition: none;
   }
 }

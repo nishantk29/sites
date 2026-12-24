@@ -21,7 +21,7 @@ export interface ServicePicker {
  * Tiles for the most used services, plus a search for the rest. The ticked ones always stay in view.
  * `extra` adds services the full list may lack (the ones on the title being viewed).
  */
-export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<number>) => void = () => {}, extra: Provider[] = []): ServicePicker {
+export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<number>, count: number) => void = () => {}, extra: Provider[] = []): ServicePicker {
   const chosen = new Set(initial);
   const input = h('input', { class: 'nk-search__input', type: 'search', placeholder: 'Find another service', 'aria-label': 'Find another service', autocomplete: 'off', 'data-testid': 'services-search' });
   const count = h('p', { class: 'small tnum', role: 'status', 'data-testid': 'services-count' });
@@ -48,7 +48,7 @@ export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<
             else chosen.delete(id);
           }
           updateCount();
-          onChange(new Set(chosen));
+          onChange(new Set(chosen), all.filter((x) => isMineProvider(x, chosen)).length);
         });
         return h('li', null, h('label', { class: 'tile' }, box, providerLogo(p.name, p.logo, getMode() === 'live'), h('span', { class: 'tile-name' }, p.name), icon('check', 'icon tile-check')));
       }),

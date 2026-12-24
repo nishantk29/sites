@@ -38,11 +38,13 @@
         ]
       },
       {
-        "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
-        "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
+        "name": "Natural Earth country outlines (1:110m, via world-atlas), for the shadow of a globe wrapped in film",
+        "licence": "Public domain (Natural Earth); world-atlas ISC",
         "url": "https://github.com/topojson/world-atlas",
         "files": [
-          "public/img/globe-film.webp"
+          "src/client/world.json",
+          "public/img/globe-light.webp",
+          "public/img/globe-dark.webp"
         ]
       },
       {
