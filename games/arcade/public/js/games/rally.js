@@ -5,7 +5,8 @@ import { W, H, PAL, clamp, rng, label, levelSeed } from '../engine.js';
 
 export const meta = {
   id: 'rally', name: 'Rally', accent: PAL.barley,
-  how: ['Slide your finger or use the arrow keys to move the bottom paddle.', 'Send the ball past the computer at the top. Reach the level\'s target first to clear it; win by more for more stars.', 'The ball gets faster with every return, and the computer tires in a long rally. Hit it near the edge of the paddle to change its angle. Later levels add a post in mid-court.'],
+  how: ['Slide your finger to move the bottom paddle.', 'Send the ball past the computer at the top. Reach the level\'s target first to clear it; win by more for more stars.', 'The ball gets faster with every return, and the computer tires in a long rally. Hit it near the edge of the paddle to change its angle. Later levels add a post in mid-court.'],
+  keyHelp: 'Keys: the left and right arrows move the paddle.',
   levels: true,
   keys: { left: ['ArrowLeft', 'a'], right: ['ArrowRight', 'd'] },
   buttons: [{ act: 'left', label: 'Left', hold: true }, { act: 'right', label: 'Right', hold: true }],

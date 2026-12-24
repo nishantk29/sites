@@ -9,7 +9,8 @@ test('.f-wrap is border-box so the play screen never exceeds the viewport', () =
   assert.match(css, /\.f-wrap\s*\{[^}]*box-sizing:\s*border-box/);
 });
 
-test('on-path numbers use dark ink on a yellow disc in dark mode', () => {
+test('shapes on the path take the colour chosen to show against it, in both modes', () => {
   const css = readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
-  assert.match(css, /\[data-theme="dark"\]\s*\.np-cell\.is-on \.np-num\{[^}]*color:var\(--f-on-accent\)/);
+  assert.match(css, /\.np-cell\.is-on \.np-shape\{color:var\(--np-on\)\}/);
+  assert.match(css, /\[data-theme="dark"\]\{[^}]*--np-on:#1a1f0c/);
 });

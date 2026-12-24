@@ -12,7 +12,7 @@ const sorted = (a) => [...a].sort();
 const EXPECT = { 'round-table': [5, 10], 'plain-steel': [5, 10], 'seer-shield': [5, 10], outcast: [7, 10], 'mordreds-veil': [7, 10], 'full-court': [10, 10] };
 
 test('the six Quest presets, in the drawn order, names exactly as drawn', () => {
-  assert.deepEqual(PRESETS.map((p) => p.name), ['The Round Table', 'Plain Steel', 'Seer and Shield', 'The Outcast', 'Mordred’s Veil', 'Full Court']);
+  assert.deepEqual(PRESETS.map((p) => p.name), ['The Open Road', 'Plain Steel', 'Watch and Guard', 'The Outcast', 'In the Shade', 'Full Court']);
   assert.equal(PRESETS[0].id, DEFAULT_PRESET_ID);
   for (const p of PRESETS) assert.deepEqual([p.min, p.max], EXPECT[p.id]);
   assert.deepEqual(PRESETS.map((p) => p.difficulty), ['Beginner', 'Beginner', 'Classic', 'Classic', 'Veteran', 'Veteran']);
@@ -29,14 +29,14 @@ test('every preset is valid at every player count in its range, and null outside
       assert.deepEqual(sorted(mix), sorted(engine.roles), `${p.id} at ${n} matches the engine's deal`);
       const evil = mix.filter((r) => ROLES[r].side === 'evil').length;
       assert.equal(evil, EVIL_COUNT[n]);
-      if (mix.includes('percival')) assert.ok(mix.includes('merlin'), 'Percival only with Merlin');
-      assert.equal(mix.includes('merlin'), mix.includes('assassin'), 'Merlin with the Assassin');
+      if (mix.includes('percival')) assert.ok(mix.includes('merlin'), 'The Guard only with the Watcher');
+      assert.equal(mix.includes('merlin'), mix.includes('assassin'), 'The Watcher with the Hunter');
       for (const r of mix) assert.ok(ROLES[r]);
     }
   }
 });
 
-test('named roles come first and Loyal Servants and Minions fill the rest', () => {
+test('named roles come first and Companions and Turncoats fill the rest', () => {
   assert.deepEqual(PRESETS.find((p) => p.id === 'full-court').mix(10), ['merlin', 'percival', 'servant', 'servant', 'servant', 'servant', 'assassin', 'morgana', 'mordred', 'oberon']);
   assert.ok(!PRESETS.find((p) => p.id === 'plain-steel').mix(8).some((r) => ['merlin', 'assassin', 'percival'].includes(r)));
 });

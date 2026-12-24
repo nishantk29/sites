@@ -45,16 +45,11 @@
 .gr-bar{display:flex}
 .gr-setup{max-width:40rem}
 
-/* the two players: name, cards and points; whose turn it is gets the accent with ink text */
-.gr-seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.gr-seat{display:grid;gap:0;align-content:start;min-height:44px;padding:var(--f-s2) 0;border-bottom:4px solid transparent;min-width:0}
-.gr-seat--turn{border-bottom-color:var(--f-ink)}
-.gr-seat__name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gr-seat__meta{font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
 /* the stock and the discard pile */
-.gr-piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);padding:var(--f-s3) 0;--gr-tw:72px}
+.gr-piles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);width:100%;max-width:28rem;--gr-tw:var(--ft-tw)}
 .gr-piles--one{grid-template-columns:minmax(0,1fr)}
+.gr-piles--one .gr-pile{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch}
+.gr-piles--one .gr-pile .ct-card,.gr-piles--one .gr-pile .gr-cap{grid-column:1 / -1;justify-self:center}
 .gr-pile{display:grid;gap:var(--f-s2);justify-items:center;align-content:start;min-width:0}
 .gr-pile .gr-btn{width:100%}
 .gr-pile .ct-card{position:relative;width:var(--gr-tw);height:calc(var(--gr-tw) * 1.5)}
@@ -74,19 +69,20 @@
 .gr-hand .gr-card:last-child .gr-pip{display:block}
 .gr-hand .ct-card.gr-card--meld,.ct-card.gr-mini.gr-card--meld{--ct-face:#CDEBDA}
 .ct-card.gr-card.ct-card--selected{border:3px solid var(--f-accent);outline:3px solid var(--f-ink);outline-offset:0;transform:translateY(-8px)}
-.gr-hand{position:relative;width:100%;margin-top:var(--f-s4);--gr-cw:72px}
+.gr-hand{position:relative;width:100%;margin-top:var(--f-s2);--gr-cw:56px}
 .gr-hand .ct-card{position:absolute}
 .gr-mine,.gr-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
 .gr-layout{display:grid;gap:var(--f-s5)}
-.gr-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s3)}
+.gr-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:var(--f-s2)}
 
-/* the score side panel */
-.gr-board{display:grid;gap:var(--f-s3);align-content:start;padding:var(--f-s4) 0}
-.gr-teams{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.gr-team{display:grid;grid-template-columns:1fr auto;gap:0 var(--f-s3);padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
-.gr-team__name{font-size:17px;font-weight:700;overflow-wrap:anywhere}
-.gr-team__score{font-size:28px;font-weight:700;grid-row:span 2;align-self:center}
-.gr-team__meta{font-size:15px;line-height:1.3}
+/* the score: the two players side by side, one line each */
+.gr-board{display:grid;gap:var(--f-s2);align-content:start}
+.gr-board > .gr-cap{display:none}
+.gr-teams{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s4)}
+.gr-team{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--f-s2);align-items:center}
+.gr-team__name{font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.gr-team__score{font-size:28px;font-weight:700;grid-column:2;grid-row:1 / span 2}
+.gr-team__meta{font-size:15px;line-height:1.2}
 
 /* the showdown: both hands with melds and loose cards, then the score */
 .gr-panes{display:grid;gap:var(--f-s4)}
@@ -111,25 +107,41 @@
 .gr-curtain__panel{display:grid;gap:var(--f-s4);justify-items:center;text-align:center;padding:var(--f-s6) 0}
 .gr-curtain__panel .gr-btn{width:100%}
 
+@media (min-width:25rem){
+  .gr-hand{--gr-cw:64px}
+}
 @media (min-width:30rem){
-  .gr-piles{--gr-tw:88px}
-  .gr-seat{padding:var(--f-s2) var(--f-s3)}
   .gr-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (min-width:48rem){
-  .gr-table,.gr-result-screen,.gr-show{max-width:64rem}
-  .gr-hand{--gr-cw:88px}
+  .gr-result-screen,.gr-show{max-width:64rem}
   .gr-h1{font-size:40px}
   .gr-curtain__panel{max-width:36rem;margin:0 auto;padding:var(--f-s7) var(--f-s6)}
   .gr-panes{grid-template-columns:1fr 1fr}
-  .gr-piles{--gr-tw:104px}
+}
+@media (min-width:48rem) and (min-height:44rem){
+  .gr-hand{--gr-cw:80px}
 }
 @media (min-width:64rem){
-  .gr-table,.gr-result-screen,.gr-show{max-width:76rem}
-  .gr-layout{grid-template-columns:minmax(0,1fr) 22rem;gap:var(--f-s7);align-items:start;padding-top:var(--f-s4)}
-  .gr-hand{--gr-cw:104px}
-  .gr-side{position:sticky;top:calc(var(--f-header-h) + var(--f-s4))}
+  .gr-result-screen,.gr-show{max-width:76rem}
   .gr-mini{width:56px;height:84px}
+}
+@media (min-width:64rem) and (min-height:40rem){
+  .gr-teams{grid-template-columns:minmax(0,1fr)}
+  .gr-board > .gr-cap{display:block}
+}
+@media (min-width:100rem) and (min-height:56rem){
+  .gr-hand{--gr-cw:120px}
+}
+/* short screens: smaller cards, so the table, your hand and the buttons are all in view */
+@media (max-height:44rem){
+  .gr-hand{--gr-cw:48px;margin-top:var(--f-s1)}
+  .gr-table .gr-pile .gr-cap{display:none}
+  .gr-table .gr-actions .gr-btn{padding:0 var(--f-s2)}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
+  .gr-hand{--gr-cw:42px;margin-top:0}
+  .gr-table .ft-dock,.gr-table .ft-status{gap:var(--f-s1)}
 }
 @media (prefers-reduced-motion:reduce){
   .gr-btn{transition:none}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "printermanual-hp-laserjet-4550---4500-color-service-manual",
+    "pictureSlow": {
+      "seconds": 1.763,
+      "size": "1240x1651"
+    },
+    "pictureNormal": {
+      "seconds": 0.825,
+      "size": "1240x1651"
+    },
+    "readerSlow": {
+      "seconds": 8.707
+    },
+    "readerNormal": {
+      "seconds": 1.59
+    }
+  },
+  {
+    "id": "synthmanual-roland-juno-60-service-notes",
+    "pictureSlow": {
+      "seconds": 4.234,
+      "size": "2480x1753"
+    },
+    "pictureNormal": {
+      "seconds": 0.924,
+      "size": "2480x1753"
+    },
+    "readerSlow": {
+      "seconds": 19.89
+    },
+    "readerNormal": {
+      "seconds": 2.338
+    }
+  },
+  {
+    "id": "manualsbase-id-624128",
+    "pictureSlow": {
+      "seconds": 1.235,
+      "size": "885x1301"
+    },
+    "pictureNormal": {
+      "seconds": 1.027,
+      "size": "885x1301"
+    },
+    "readerSlow": {
+      "seconds": 8.489
+    },
+    "readerNormal": {
+      "seconds": 2.098
+    }
+  },
+  {
+    "id": "Sony_KV-27FS320_KV-32FS120_KV-32FS320_KV-34FS120_KV-36FS120_KV-36FS320_KV-38FS12",
+    "pictureSlow": {
+      "seconds": 2.441,
+      "size": "1275x1651"
+    },
+    "pictureNormal": {
+      "seconds": 1.427,
+      "size": "1275x1651"
+    },
+    "readerSlow": {
+      "seconds": 9.468
+    },
+    "readerNormal": {
+      "seconds": 2.581
+    }
+  },
+  {
+    "id": "manualsbase-id-460356",
+    "pictureSlow": {
+      "seconds": 2.224,
+      "size": "1339x1852"
+    },
+    "pictureNormal": {
+      "seconds": 0.823,
+      "size": "1339x1852"
+    },
+    "readerSlow": {
+      "seconds": 9.492
+    },
+    "readerNormal": {
+      "seconds": 1.68
+    }
+  }
+]

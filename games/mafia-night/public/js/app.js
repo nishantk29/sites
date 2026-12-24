@@ -105,7 +105,7 @@ function followCue() {
 // the screen opens at the top, where the face-down card is, instead of keeping the old screen's scroll position.
 // The Host's screen does the same when the phase changes (Deal roles, Start night, dawn), since its button sits at the bottom.
 const handKey = (mode, v) => (mode === 'play' ? `${v ? `${v.kind}|${v.gameNo}|${v.phase}|${v.me?.role?.id || ''}|${v.me?.card ? 1 : 0}|${v.me?.alive}` : 'join'}`
-  : (mode === 'host' || mode === 'local') && v ? `host|${v.gameNo}|${v.phase}|${v.night || 0}` : null);
+  : (mode === 'host' || mode === 'local') && v ? `host|${v.gameNo}|${v.phase}|${v.night || 0}|${v.phase === 'lobby' ? S.ui.setup?.step || 0 : ''}` : null);
 function paintScreen() {
   const a = document.activeElement;
   const sel = a && a !== document.body && $app.contains(a) ? focusSelector(a) : null;
@@ -116,6 +116,8 @@ function paintScreen() {
   const { phase, shell } = shellAttrs();
   $html.dataset.phase = phase;
   $html.dataset.shell = shell;
+  // No "Install app" pop-up while anyone is setting up, joining or playing (public/pwa-install.js reads this).
+  $html.dataset.pwaQuiet = S.mode === 'home' || S.mode === 'faq' ? '0' : '1';
   $html.dataset.world = shell === 'player' ? worldOf(phase) : 'neutral'; // follows the broadcast phase, dead players included
   const opened = S.ui.anim;
   const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (the hub handoff keeps playing)
@@ -270,7 +272,9 @@ function wsTransport(code, helloFn) {
     ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; const h = helloFn(); if (h) ws.send(JSON.stringify(h)); S.render(); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch { return; }
-      if (m.type === 'view') {
+      if (m.type === 'ballot') S.ballot = m.ballot; // the view that follows draws it
+      else if (m.type === 'view') {
+        if (m.view?.phase === 'day' && S.ballot) m.view = { ...m.view, ballot: S.ballot };
         // A new deal (different role) starts face down, so a phone left showing the old role doesn't flash the new one.
         if (m.view?.kind === 'player' && S.view?.kind === 'player' && m.view.me?.role?.id !== S.view.me?.role?.id) { S.ui.reveal = false; if (m.view.me?.role) S.ui.anim = 'deal'; }
         const prev = S.view; if (isNewGame(prev, m.view)) newGameUi(m.view); if (m.view?.phase === 'over' && prev?.phase !== 'over') S.ui.anim = 'roles'; S.view = m.view; S.rev = m.rev; S.hist = m.hist || null; S.paused = !!m.paused; adoptNightUi(m.view); adoptDayStage(m.view); leftOver(prev, m.view); if (m.view?.kind === 'player' && m.view.me?.alive) S.graveyard = null; autoDeclare(prev, m.view); S.render(); observe(prev, m.view);
@@ -615,6 +619,9 @@ const A = {
   condemn() { if (!S.ui.condemn) return; const id = S.ui.condemn; const name = S.view.players.find((p) => p.id === id)?.name || 'They'; S.ui.condemn = null; S.ui.dayResult = { day: S.view.day, text: `${name} was voted out` }; buzz([30, 40, 30]); send({ type: 'condemn', playerId: id }); },
   noCondemn() { S.ui.condemn = null; S.ui.dayResult = { day: S.view.day, text: 'No one was voted out' }; send({ type: 'noCondemn' }); },
   seeRoles() { markRolesSeen(S.view); S.render(); },
+  voteFor(el) { send({ type: 'vote', target: el.dataset.id }); },
+  showVotes() { send({ type: 'showVotes' }); },
+  clearVotes() { send({ type: 'clearVotes' }); },
   roleRules(el) { S.ui.rolesOpen = S.ui.rolesOpen === el.dataset.v ? null : el.dataset.v; S.render(); },
   pend(el) { send({ type: 'resolvePending', pendingId: el.dataset.pid, targetId: el.dataset.id || null }); },
   useDay(el) { send({ type: 'useDay', playerId: el.dataset.id }); },

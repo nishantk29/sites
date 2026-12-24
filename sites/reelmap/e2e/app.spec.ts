@@ -20,6 +20,19 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('first run', () => {
+  test('"Start searching" is on the first screen of a small phone and of a laptop', async ({ page }) => {
+    test.skip(!preview, 'uses sample services');
+    await page.evaluate(() => localStorage.clear());
+    for (const [width, height] of [[360, 640], [390, 844], [1280, 800]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const done = page.getByTestId('setup-done');
+      await expect(done).toBeVisible();
+      const b = (await done.boundingBox())!;
+      expect(b.y + b.height, `${width}px`).toBeLessThanOrEqual(height);
+    }
+  });
+
   test.skip(!preview, 'uses sample services');
 
   test('asks which services you pay for and your VPN, saves them, then shows the search', async ({ page }) => {
@@ -135,19 +148,30 @@ test('the design-system css links carry a content hash, so a cached old copy can
   for (const href of hrefs) expect(href).toMatch(/\.css\?v=[0-9a-f]{10}$/);
 });
 
-test('the help icon opens How Reelmap works; the settings icon opens Settings', async ({ page }) => {
+// The header is a logo, the name and one Menu button; Home, All sites, Settings and Help are the rows under it.
+const openMenu = async (page: Page) => {
+  await page.getByRole('button', { name: 'Site menu' }).click();
+  await expect(page.locator('.nk-nav')).toBeVisible();
+};
+
+test('the menu opens How Reelmap works and Settings', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.nk-top a[href="/about"]').click();
+  await expect(page.locator('.nk-top').getByRole('button')).toHaveCount(1);
+  await expect(page.locator('.nk-top .nk-top__in > a')).toHaveCount(1);
+  await openMenu(page);
+  await expect(page.locator('.nk-nav a')).toHaveText(['Home', 'All sites', 'Settings', 'Help']);
+  await page.locator('.nk-nav a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How Reelmap works');
   await expect(page.getByRole('heading', { level: 2, name: 'How it works' })).toBeVisible();
-  await expect(page.locator('.nk-top a[href="/about"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.nk-nav a[href="/about"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('link', { name: 'Search for a show' })).toHaveAttribute('href', '/');
-  await page.locator('.nk-top a[href="/settings"]').click();
+  await openMenu(page);
+  await page.locator('.nk-nav a[href="/settings"]').click();
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
-  await expect(page.locator('.nk-top a[href="/settings"]')).toHaveAttribute('aria-current', 'page');
-  await expect(page.locator('.nk-top a[href="/about"]')).not.toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.nk-nav a[href="/settings"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.nk-nav a[href="/about"]')).not.toHaveAttribute('aria-current', 'page');
 });
 
 test('search with keyboard: slash, arrows, escape, enter', async ({ page }) => {
@@ -387,7 +411,7 @@ test.describe('settings', () => {
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await expect(page.locator('[data-theme-toggle]')).toHaveCount(0);
-      await expect(page.locator('.nk-top').getByRole('button')).toHaveCount(0);
+      await expect(page.locator('.nk-nav [data-theme-toggle]')).toHaveCount(0);
       await expect(page.locator('html')).not.toHaveAttribute('data-theme');
       expect(await ground(page)).toBe(GROUND[scheme]);
     }
@@ -606,5 +630,60 @@ test.describe('look and layout', () => {
     const notice = (await page.getByText('This product uses the TMDB API').boundingBox())!;
     expect(logo.y + logo.height).toBeLessThanOrEqual(notice.y + 1);
     expect(logo.height).toBeLessThanOrEqual(16);
+  });
+});
+
+test.describe('settling and wide screens', () => {
+  test('the page does not shift while it loads, on a phone and on a laptop', async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { __cls: number }).__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) (window as unknown as { __cls: number }).__cls += e.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    for (const [width, height] of [[360, 640], [1280, 800], [1920, 1080]] as const) {
+      await page.setViewportSize({ width, height });
+      for (const path of ['/', '/about', '/settings']) {
+        await page.goto(path);
+        await expect(page.locator('main h1')).toBeVisible();
+        await page.waitForTimeout(600);
+        expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls), `${path} at ${width}px`).toBeLessThan(0.05);
+      }
+    }
+  });
+
+  test('a laptop uses the width: Settings and How it works are in two columns, a phone keeps one', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/settings');
+    const left = await page.locator('.settings > :nth-child(1)').boundingBox();
+    const right = await page.locator('.settings > :nth-child(3)').boundingBox();
+    expect(right!.x).toBeGreaterThan(left!.x + left!.width);
+    await page.goto('/about');
+    const a = await page.locator('.nk-textpage > :nth-child(1)').boundingBox();
+    const b = await page.locator('.nk-textpage > :nth-child(2)').boundingBox();
+    expect(b!.x).toBeGreaterThan(a!.x + a!.width);
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto('/about');
+    const c = await page.locator('.nk-textpage > :nth-child(2)').boundingBox();
+    expect(c!.x).toBeLessThan(40);
+  });
+
+  test('watch sheet: one step is a plain instruction, with no tick box', async ({ page }) => {
+    test.skip(!preview, 'uses sample titles');
+    // The visitor is in the country being watched from, so no VPN is needed and there is a single step.
+    await page.route('**/api/meta', async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, json: { ...(await res.json()), country: 'US' } });
+    });
+    await setUp(page, [NETFLIX], 'protonvpn');
+    await page.goto(TITLE);
+    await page.getByTestId('watch-primary').click();
+    const sheet = page.getByTestId('watch-sheet');
+    await sheet.getByTestId('watch-country').selectOption('US');
+    const steps = sheet.getByTestId('manual-steps');
+    await expect(steps).toContainText('search for the title');
+    await expect(steps.locator('input[type="checkbox"]')).toHaveCount(0);
+    await sheet.getByTestId('watch-country').selectOption('JP');
+    await expect(steps.locator('input[type="checkbox"]').first()).toBeVisible();
   });
 });

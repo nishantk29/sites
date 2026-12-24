@@ -87,7 +87,7 @@ test('the embedded build bundles the whole app into one worker file', async () =
   const mod = await import(`${ROOT}/dist-embedded/worker.js?${Date.now()}`);
   const home = await mod.default.fetch(req('/'), {});
   assert.equal(home.status, 200);
-  assert.match(await home.text(), /Code Breaker/);
+  assert.match(await home.text(), /Running Order/);
   const nf = await mod.default.fetch(req('/no/such/page'), {});
   assert.equal(nf.status, 404);
   assert.match(await nf.text(), /Page not found/);

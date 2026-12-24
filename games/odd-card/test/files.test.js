@@ -84,7 +84,7 @@ test('FAQ: steps and lists render as real <ol>/<ul> and are searchable', () => {
 
 test('FAQ covers setup, modes, pass-the-phone, clues, voting, scoring, offline and the card guide', () => {
   const qs = FAQ.map(f => f.q.toLowerCase()).join(' | ');
-  for (const w of ['set up', 'classic and grid', 'passing the phone', 'two cards look', 'clues', 'vote', 'scored', 'without internet']) assert.ok(qs.includes(w), w);
+  for (const w of ['set up', 'classic and six to pick', 'passing the phone', 'two cards look', 'clues', 'vote', 'scored', 'without internet']) assert.ok(qs.includes(w), w);
   const off = FAQ.find(f => /without internet/.test(f.q));
   assert.ok(off.steps.length >= 4);
   assert.ok(off.steps.some(x => /Add to Home Screen/.test(x)) && off.steps.some(x => /Install app/.test(x)));

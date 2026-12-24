@@ -93,6 +93,20 @@ button:disabled{opacity:.5;cursor:default}
   .cover--hero{height:18rem}
   .pick-actions .f-btn--primary{flex:0 0 14rem}
 }
+/* On a phone the picture and the pick's cover shrink so Play is on the first screen (navigation score, 2026-12-23). */
+@media (max-width:47.99rem){
+  .lead-art{max-height:18svh}
+  .cover--hero{height:6rem}
+  .top{padding-bottom:var(--f-s4)}
+  .pick{padding:var(--f-s4) 0 var(--f-s5)}
+  .pick-actions{margin-top:var(--f-s2)}
+  .pick .facts{display:none}
+}
+/* A short phone (360x640): drop the pick's cover and shrink the lead picture further so Play still shows. */
+@media (max-width:47.99rem) and (max-height:44rem){
+  .lead-art{max-height:7svh}
+  .cover--hero{display:none}
+}
 
 /* shelves: a heading, then the games on open ground. On a phone the row scrolls sideways under the thumb, bleeds to the screen
    edge and snaps game by game, with the next one peeking in. From 64rem the row lays out flat, six across. */
@@ -157,9 +171,10 @@ button:disabled{opacity:.5;cursor:default}
 :root[data-motion="reduce"] :is(.box,.f-btn):is(:hover,:active){transform:none}
 
 /* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
-.box{--f-ix-rest:5px 5px 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
-@media (hover:hover){.box:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
-.box:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) var(--f-ink);transition-duration:var(--f-press)}
+.box{--tile-lift:0 10px 22px -8px rgb(0 0 0 / .32);--tile-press:0 3px 8px -4px rgb(0 0 0 / .3);transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
+/* Tiles lift gently with a soft shadow, the same for every tile; the kit's hard offset edge is for buttons, not the grid. */
+@media (hover:hover){.box:hover{transform:translateY(-3px);box-shadow:var(--tile-lift)}}
+.box:active{transform:scale(var(--f-press-scale));box-shadow:var(--tile-press);transition-duration:var(--f-press)}
 @media (prefers-reduced-motion:reduce){.box{transition:none}.box:active{transform:none}}
 
 .noscript{margin:var(--f-s4) 0 0;color:var(--muted);font-size:var(--f-fs-sm)}

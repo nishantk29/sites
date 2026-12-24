@@ -2,16 +2,16 @@
 // The deck is 100 cards: 20 money, 30 plots (in 10 colour sets), 8 wilds, 10 toll cards, 32 action and building cards.
 
 export const COLOURS = {
-  brick: { name: 'Brick', size: 2 },
-  sky: { name: 'Sky', size: 3 },
-  moss: { name: 'Moss', size: 3 },
-  plum: { name: 'Plum', size: 3 },
-  sand: { name: 'Sand', size: 4 },
-  ink: { name: 'Ink', size: 2 },
-  rose: { name: 'Rose', size: 3 },
-  teal: { name: 'Teal', size: 3 },
-  ember: { name: 'Ember', size: 3 },
-  frost: { name: 'Frost', size: 4 },
+  brick: { name: 'Kiln', size: 2 },
+  sky: { name: 'Skyline', size: 3 },
+  moss: { name: 'Orchard', size: 3 },
+  plum: { name: 'Theatre', size: 3 },
+  sand: { name: 'Bazaar', size: 4 },
+  ink: { name: 'Museum', size: 2 },
+  rose: { name: 'Terrace', size: 3 },
+  teal: { name: 'Harbour', size: 3 },
+  ember: { name: 'Foundry', size: 3 },
+  frost: { name: 'Atrium', size: 4 },
 };
 export const ALL_COLOURS = Object.keys(COLOURS);
 
@@ -28,34 +28,37 @@ export const START_HAND = 5;
 export const DRAW_PER_TURN = 2;
 export const DRAW_EMPTY_HAND = 5;
 export const PLAYS_PER_TURN = 3;
-export const SETS_TO_WIN = 3;
+// Roofs needed to win: fewer at a crowded table, where each player sees less of the deck.
+export const roofsToWin = (players) => (players >= 5 ? 6 : players === 4 ? 7 : 8);
+export const SURVEY_MIN = 2;
+export const SURVEY_MAX = 4;
 export const MAX_TURNS = 300;
 
 export const ACTION_NAMES = {
-  pocket: 'Pocket Two',
-  switch: 'Switchboard',
-  takeover: 'Takeover',
-  pickpocket: 'Pickpocket',
-  party: 'Block Party',
-  gift: 'Gift Round',
-  veto: 'Veto',
+  pocket: 'Survey',
+  switch: 'Swap',
+  takeover: 'Landslide',
+  pickpocket: 'Poach',
+  party: 'Street Levy',
+  gift: 'Invoice',
+  veto: 'Refusal',
   twice: 'Twice Over',
   shed: 'Garden Shed',
-  tower: 'Lookout Tower',
+  tower: 'Lookout',
 };
 
 // Action text shown on the card and in help. Short, our own wording.
 export const ACTION_TEXT = {
-  pocket: 'Draw two more cards.',
-  switch: 'Swap one of your plots with one of theirs. Neither set may be full.',
-  takeover: 'Take a full colour set from another player. They may Veto.',
-  pickpocket: 'Take one plot from a player, if its set is not full. They may Veto.',
-  party: 'Every other player pays you 2. Each may Veto.',
-  gift: 'One player of your choice pays you 3. They may Veto.',
-  veto: 'Answer a card aimed at you. Cancels that card for you. Only when it is aimed at you.',
-  twice: 'Your next Toll Booth this turn collects double.',
-  shed: 'Add to a full set you own: +3 rent. One per set.',
-  tower: 'Add to a full set you own: +4 rent. One per set.',
+  pocket: 'Draw one card for each quarter you have started: at least two, at most four.',
+  switch: 'Swap one of your plots with one of theirs. Neither quarter may be finished.',
+  takeover: 'One plot slides out of a finished quarter, with its buildings, back into its owner\u2019s hand. They may refuse.',
+  pickpocket: 'Take one plot from a player, if its quarter is not finished. They may refuse.',
+  party: 'Every other player pays you 2 coins. Each may refuse.',
+  gift: 'One player of your choice pays you 3 coins. They may refuse.',
+  veto: 'Answer a card aimed at you. Cancels that card for you.',
+  twice: 'Your next rent this turn is doubled.',
+  shed: 'Add to a finished quarter you own: +3 rent and one more roof.',
+  tower: 'Add to a finished quarter you own: +4 rent and one more roof.',
 };
 
 const WILD_PAIRS = [['sky', 'teal'], ['moss', 'ember'], ['plum', 'rose'], ['sand', 'frost'], ['brick', 'ink'], ['teal', 'moss'], ['rose', 'sand']];
@@ -69,7 +72,7 @@ export function buildDeck() {
   const cards = [];
   let n = 0;
   for (const [value, count] of MONEY) {
-    for (let i = 0; i < count; i += 1) cards.push({ id: `m${String(++n).padStart(3, '0')}`, kind: 'money', value, name: `${value} million` });
+    for (let i = 0; i < count; i += 1) cards.push({ id: `m${String(++n).padStart(3, '0')}`, kind: 'money', value, name: `${value} ${value === 1 ? 'coin' : 'coins'}` });
   }
   for (const c of ALL_COLOURS) {
     for (let i = 0; i < COLOURS[c].size; i += 1) {
@@ -82,7 +85,7 @@ export function buildDeck() {
   cards.push({ id: 'w-any', kind: 'wild', colours: ALL_COLOURS.slice(), value: PLOT_VALUE, name: 'Any-colour wild' });
   for (const [a, b] of TOLL_PAIRS) {
     for (let i = 0; i < 2; i += 1) {
-      cards.push({ id: `t-${a}-${b}-${i + 1}`, kind: 'toll', colours: [a, b], name: `Toll: ${COLOURS[a].name} or ${COLOURS[b].name}` });
+      cards.push({ id: `t-${a}-${b}-${i + 1}`, kind: 'toll', colours: [a, b], name: `Rent: ${COLOURS[a].name} or ${COLOURS[b].name}` });
     }
   }
   for (const [action, count] of ACTIONS) {

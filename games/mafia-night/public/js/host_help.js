@@ -79,7 +79,7 @@ export function hostHelpOverlay(view) {
 // for good when dismissed or used.
 export function hostHelpHint(view) {
   if (view.phase !== 'lobby' || S.ui.hhHintGone || helpSeen(SEEN_KEY)) return '';
-  return `<p class="hh-hint" role="note"><span>First time hosting?</span><button type="button" class="f-btn f-btn--secondary" data-a="hhReplay">How hosting works</button><button type="button" class="f-btn f-btn--secondary icon-only" data-a="hhHintOff" aria-label="Dismiss this tip" title="Dismiss">${ui('x')}</button></p>`;
+  return `<button type="button" class="linkish hh-link" data-a="hhReplay">How hosting works</button>`;
 }
 export const hostHelpButton = () => helpButton(ui('question'));
 // A row for the settings sheet that replays the walkthrough.

@@ -43,7 +43,7 @@ test('who knows whom: Syndicate see each other and the Boss; the Boss sees the S
   assert.equal(partyOf('pretender'), 'cabal');
 });
 
-test('term limits: last Chancellor always barred; last Speaker barred only with more than five alive', () => {
+test('term limits: last Steward always barred; last Speaker barred only with more than five alive', () => {
   const six = ['a', 'b', 'c', 'd', 'e', 'f']; const last = { speaker: 'b', chancellor: 'c' };
   assert.deepEqual(eligibleChancellors('a', six, last, six), ['d', 'e', 'f']);
   const five = six.slice(0, 5);

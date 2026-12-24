@@ -126,8 +126,8 @@
   --f-logo-ring: 2px;
   --f-card-shadow: 5px 5px 0 var(--f-ink);
   --f-ix-ease: cubic-bezier(.2, .8, .2, 1);
-  --f-ix-hover-move: translate(-2px, -2px);
-  --f-ix-hover-offset: 6px 6px 0;
+  --f-ix-hover-move: translateY(-2px);
+  --f-ix-hover-offset: 0 6px 14px -6px;
   --f-ix-press-scale: .97;
   --f-ix-hover-ms: 160ms;
   --f-ix-press-ms: 120ms;
@@ -155,7 +155,6 @@
 .f-btn--primary{min-height:var(--f-btn-h);background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 .f-btn--secondary{background:transparent;border-color:var(--f-line);color:var(--f-ink)}
 .f-btn--danger{background:transparent;border-color:var(--f-danger);color:var(--f-danger)}
-.f-btn[disabled],.f-btn[aria-disabled="true"]{background:transparent;border:2px solid var(--f-line);color:var(--f-ink)}
 .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);container-type:inline-size}
 .f-btn-row > .f-btn{flex:1 1 auto}
 @container (max-width:30rem){.f-btn-row > .f-btn{flex-basis:100%}}
@@ -257,7 +256,6 @@
 .f-std .f-btn--primary,.f-std .f-btn--secondary{border-color:var(--f-ink)}
 .f-std .f-btn--secondary{color:var(--f-ink)}
 .f-std .f-btn--danger{color:var(--f-danger-ink);border-color:var(--f-danger-ink)}
-.f-std .f-btn[disabled],.f-std .f-btn[aria-disabled="true"]{border-width:var(--f-border);border-style:dashed;border-color:var(--f-ink)}
 .f-std .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
 
 /* card: a box (.f-box) or the page's one hero (.f-hero) with standard padding and spacing inside: class="f-box f-card". */
@@ -437,11 +435,12 @@
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
   .f-home{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-section-gap)}
 }
-/* on a laptop a short home screen sits in the middle of the space between the top bar and the footer, not under the
-   top bar with a blank band above the footer. The two columns stay top-aligned with each other. Phones are unchanged. */
+/* on a laptop a short home screen fills the space between the top bar and the footer. The hero band starts right under
+   the top bar (centring it left a pale stripe there at 1920x1080) and any spare height falls below the action panel,
+   which shares the page ground. The two columns stay top-aligned with each other. Phones are unchanged. */
 @media (min-width:60rem){
   .f-std:has(> .f-footer--game) :has(> .f-home),.f-std:has(> .f-footer--game) > :has(.f-home){flex:1 0 auto;display:flex;flex-direction:column}
-  .f-std:has(> .f-footer--game) .f-home{flex:1 0 auto;align-content:center}
+  .f-std:has(> .f-footer--game) .f-home{flex:1 0 auto;align-content:start}
 }
 @media (min-width:60rem){
   .f-home__mascot{width:7.5rem;height:7.5rem}
@@ -573,8 +572,8 @@
 .f-notfound__list{list-style:none;padding:0}
 .f-notfound__list a{display:inline-flex;align-items:center;min-height:var(--f-tap);font-weight:var(--f-w-bold)}
 
-/* interaction states (docs/design-standard.md): raised = lift and hard shadow, quiet = ink wash, field = ring only */
-:is(.f-tap){--f-ix-rest:5px 5px 0}
+/* interaction states (docs/design-standard.md): raised = lift and soft shadow, quiet = ink wash, field = ring only */
+:is(.f-tap){--f-ix-rest:0 2px 6px -2px}
 :is(.f-box--flat){--f-ix-rest:0 0 0}
 /* a control inside a card must not inherit the card's rest shadow */
 :is(.f-btn,.f-sheet__close,.f-toggle input){--f-ix-rest:0 0 0}
@@ -582,14 +581,19 @@
 :is(a[href],button,summary,label,select,input,[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=menuitem]){touch-action:manipulation}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){cursor:pointer;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
 .f-tap{text-decoration:none;color:inherit}
-@media (hover:hover){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) var(--f-ink)}}
-:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest,0 0 0) var(--f-ink);transition-duration:var(--f-press)}
+@media (hover:hover){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) rgb(0 0 0 / .36)}}
+:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest,0 0 0) rgb(0 0 0 / .36);transition-duration:var(--f-press)}
 :is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary){cursor:pointer}
 @media (hover:hover){:is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):hover{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-hover),transparent)}}
 :is(a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary):not(:disabled):not([aria-disabled="true"]):not(:has(input:checked)):active{background-color:color-mix(in srgb,var(--f-ink) var(--f-ix-wash-press),transparent)}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):focus-visible{outline:var(--f-ix-ring) var(--f-ink);outline-offset:var(--f-ix-ring-offset)}
 :is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input,a.f-row,button.f-row,.f-stepper__btn,.f-seg__opt,.f-header-help,.f-header-theme,.f-family-link,.f-help > summary,.f-input,.f-select,.f-textarea,.f-search__input):is(:disabled,[aria-disabled="true"]){opacity:var(--f-ix-disabled);cursor:not-allowed;transform:none;box-shadow:none}
+/* loading: aria-busy on a button keeps its label, ignores taps and adds a small ring after it. The ring turns a finite 75 times at 400ms (30 s), never forever (AGENTS.md: no endless motion). */
+.f-btn[aria-busy="true"]{pointer-events:none;cursor:progress}
+.f-btn[aria-busy="true"]::after{content:"";flex:none;width:18px;height:18px;margin-left:var(--f-space-s2);border:2px solid currentColor;border-right-color:transparent;border-radius:var(--f-r-round);animation:f-btn-spin .4s linear 75}
+@keyframes f-btn-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input){transition:none}:is(.f-btn,.f-tap,.f-sheet__close,.f-toggle input):not(:disabled):not([aria-disabled="true"]):active{transform:none}}
+@media (prefers-reduced-motion:reduce){.f-btn[aria-busy="true"]::after{animation:none}}
 /* Cross-document view transitions: a short cross-fade between pages, one ease, off under reduced motion (AGENTS.md, Motion). */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:var(--f-ix-hover-ms);animation-timing-function:var(--f-ix-ease)}

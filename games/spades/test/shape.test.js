@@ -55,7 +55,7 @@ test('every screen keeps controls inside the 16px inset: the screen pads its sid
   const css = read('public/styles.css');
   assert.match(css, /\.screen\{[^}]*padding:var\(--f-s5\) var\(--f-s4\) var\(--f-s7\)/);
   assert.doesNotMatch(css, /margin(-left|-right|-inline)?:\s*-/);
-  assert.match(css, /\.sp-bids\{[^}]*repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.sp-bids\{[^}]*repeat\(5,minmax\(0,1fr\)\)/);
 });
 
 test('type stays on the scale and controls are 52px', () => {

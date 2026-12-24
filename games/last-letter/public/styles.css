@@ -75,6 +75,10 @@ a{color:inherit;text-underline-offset:3px}
 .field::placeholder{color:var(--muted);opacity:1}
 .name-row .field{flex:1 1 auto}
 .name-row .f-btn{flex:0 0 auto}
+.ll-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3)}
+.ll-settings > .check-row{grid-column:1 / -1}
+/* Start stays on screen however long the list of players gets */
+.ll-setup .actions{position:sticky;bottom:0;background:var(--f-bg);padding-block:var(--f-s2);z-index:1}
 .setting{display:grid;gap:var(--f-s2)}
 .check-row{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-tap);font-size:var(--f-fs-md);font-weight:600;cursor:pointer}
 .check-row input{width:var(--f-s5);height:var(--f-s5);margin:0;accent-color:var(--f-ink)}
@@ -85,6 +89,8 @@ a{color:inherit;text-underline-offset:3px}
 /* the letter card is the page's hero surface: a kit .f-box filled with the accent, the letter centred */
 .letter-stage{display:grid;place-items:center;min-height:28svh;background:var(--f-accent);color:var(--f-on-accent)}
 .big-letter{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;letter-spacing:-.045em;margin:0;text-align:center}
+/* on your own turn the word box and its button matter more than a tall letter, so they fit above the keyboard */
+.f-wrap--play .letter-stage.mine{min-height:0;padding-block:var(--f-s2)}
 /* the one standout moment: the letter rises in, once per change, instant under reduced motion */
 .letter-in{animation:letter-in var(--f-dur-med) var(--f-ease) both}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--f-s3))}to{opacity:1;transform:none}}
@@ -96,8 +102,11 @@ a{color:inherit;text-underline-offset:3px}
 
 .chain{font-weight:900;color:var(--f-ink);letter-spacing:var(--f-s1)}
 /* a kit .f-box on the second paper */
-.lives{list-style:none;margin-top:0;padding:var(--f-s2) var(--f-s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s4);
+.lives{list-style:none;margin-top:0;padding:var(--f-s2) var(--f-s3);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:var(--f-s4);
   background:var(--paper-2)}
+/* a full area of colour, no outline: the lives panel and the letter band */
+.f-box.letter-stage,.lives.f-box,.ll-over .f-hero{border:0}
+.ll-over > *{width:100%}
 .life-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2);min-height:var(--f-btn-h-sm);min-width:0}
 .life-name{overflow-wrap:anywhere;min-width:0;font-size:var(--f-fs-sm);font-weight:600}
 .life-row.is-turn{background:var(--wash);box-shadow:none;border-radius:var(--f-r-inset)}
@@ -113,14 +122,31 @@ a{color:inherit;text-underline-offset:3px}
 .pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
 .pad .f-btn{min-height:var(--f-btn-h);padding:0;font-weight:700;font-size:var(--f-fs-md)}
 
-/* ---- every screen: the kit's .f-wrap and .f-pane give one column on phones and two panes on laptops and on a
-   phone held sideways. The letter stage fills the lead pane on the play screen. ---- */
-@media (min-width:60rem){
-  .f-wrap--play .letter-stage{flex:1 1 auto;min-height:24rem}
+/* ---- the referee's turn: the band, then the letters and rulings, then the table. One column on a phone, so a ruling
+   is one tap with nothing to scroll; two on a wide screen or a phone on its side. ---- */
+.ll-play .letter-stage{align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s3) var(--f-s4);text-align:center;min-height:0}
+.ll-play .letter-stage .turn-line{overflow-wrap:anywhere;font-size:var(--f-fs-lg)}
+.ll-kind{margin:0;font-weight:700}
+.ll-play .letter-stage .timer-wrap{width:100%;grid-template-columns:minmax(0,1fr) 3ch;align-items:center}
+.ll-play .letter-stage .timer{background:color-mix(in srgb,var(--f-on-accent) 18%,transparent)}
+.ll-play .letter-stage .timer-fill{background:var(--f-on-accent)}
+.ll-ask{margin:0;font-weight:700;text-align:center}
+.ll-play .pad{gap:var(--f-s1) calc(var(--f-s1) * .75)}
+.ll-rulings{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
+.ll-table{display:grid;gap:var(--f-s3);align-content:start}
+.f-wrap.ll-over{display:flex;flex-direction:column;max-width:32rem}
+@media (min-width:52rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .f-wrap.ll-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);grid-template-areas:"stage pad" "table pad";grid-template-rows:auto 1fr;column-gap:var(--f-s6);align-items:start;max-width:64rem}
+  .ll-play .letter-stage{grid-area:stage}
+  .ll-play .actions{grid-area:pad}
+  .ll-table{grid-area:table}
 }
-/* a phone on its side: short screen, so the letter shrinks to fit beside the controls */
+@media (min-width:52rem) and (min-height:44rem){
+  .ll-play .letter-stage{padding-block:var(--f-s5)}
+}
 @media (orientation:landscape) and (max-height:36rem){
-  .letter-stage{min-height:10rem}
+  .ll-play .letter-stage{gap:var(--f-s1);padding-block:var(--f-s2)}
+  .ll-ask{display:none}
 }
 
 /* motion: short, one ease, and none at all under reduced motion */

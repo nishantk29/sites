@@ -13,6 +13,7 @@ import { previewNight, checkCard, stepCues, doneStepLines, START_CUE, END_CUE, s
 import { roomFromView } from './room.js';
 import { THEMES } from './theme.js';
 import { graveyardPanel } from './graveyard.js';
+import { tally } from './player.js';
 import { toolsButton, toolsPanel, phaseBadge, timerRunning, turnRunning } from './tools.js';
 import { animOn, dur } from './fx.js';
 import { rolesModel, rolesChip, rolesLayer, rolesGateOpen } from './roles_sheet.js';
@@ -47,7 +48,9 @@ export function hostScreen(v, local) {
   registerRoles(v.config.customRoles);
   const tab = S.ui.tab;
   const side = S.ui.sideTab;
-  const title = local ? '' : `<button type="button" class="f-btn f-btn--secondary appbar-code" data-a="showCode" aria-label="Room code ${esc(v.code.split('').join(' '))}. Tap to show the code full screen">${ui('expand')}<b class="code">${esc(v.code)}</b></button>`;
+  // Step 1 of setup already shows the code on its card, so there the button only offers the full screen.
+  const onCodeStep = v.phase === 'lobby' && !(S.ui.setup?.step > 0);
+  const title = local ? '' : `<button type="button" class="f-btn f-btn--secondary appbar-code" data-a="showCode" aria-label="Room code ${esc(v.code.split('').join(' '))}. Tap to show the code full screen">${ui('expand')}${onCodeStep ? '<span>Full screen code</span>' : `<b class="code">${esc(v.code)}</b>`}</button>`;
   const [picon, plabel] = v.phase === 'night' ? ['moon', `Night ${v.night}`] : v.phase === 'day' ? ['sun', `Day ${v.day}`] : PHASE[v.phase];
   if (v.phase !== 'lobby') S.ui.deckShown = [];
   const ps = activePass(v);
@@ -56,8 +59,8 @@ export function hostScreen(v, local) {
   const { body, dock, bar = '' } = ({ lobby, dealt, night, day, over })[v.phase](v, local);
   const tabs = [['game', 'Game'], ['table', 'Table'], ['log', 'Log']];
   const hist = historyButtons(v); // during a game Undo and Redo take the Help spot (Help stays in the menu: How hosting works)
-  return `<div class="f-playbar">${local ? '<span class="f-playbar-title">On this device</span>' : ''}${`${title}${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
-    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`}</div>${bar}${hostHelpHint(v)}
+  return `<div class="f-playbar">${local ? '<span class="f-playbar-title">On this device</span>' : ''}${hostHelpHint(v)}${`${title}${['night', 'day'].includes(v.phase) ? '' : phaseBadge(picon, plabel, '')}${v.phase !== 'lobby' && (timerRunning() || turnRunning()) ? toolsButton() : ''}
+    ${v.phase !== 'lobby' ? rolesChip(rolesModel(v)) : ''}${hist}<button type="button" class="f-btn f-btn--secondary icon-only" data-a="openSettings" aria-label="Menu" title="Menu">${ui('gear')}</button>`}</div>${bar}
   <main id="main" class="console" data-tab="${tab}" data-side="${side}">
     <section class="pane pane-game" aria-label="Game">${v.stalemate ? `<section class="block stalemate"><p class="note">${ui('crown')} ${esc(v.stalemate.reason)}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="declare">Declare a winner</button></div></section>` : ''}${body}
       <div class="action-dock">${dock}</div>
@@ -447,7 +450,7 @@ function day(v) {
   } else if (m.stage === 'vote') {
     const sel = m.sel;
     current = card({ kicker: 'Vote', key: 'vote', say: m.say, todo: 'Tap who’s out.', dead: 'A tie? Tap No one, or vote again.',
-      body: tokens(alive.map((p) => ({ id: p.id, name: p.name })), { picked: sel && sel !== 'none' ? [sel] : [], action: 'selCondemn', none: { on: sel === 'none', attrs: 'data-a="selCondemn" data-id="none"' } }) });
+      body: tokens(alive.map((p) => ({ id: p.id, name: p.name })), { picked: sel && sel !== 'none' ? [sel] : [], action: 'selCondemn', none: { on: sel === 'none', attrs: 'data-a="selCondemn" data-id="none"' } }) + phoneVotes(v) });
   } else current = card({ kicker: `Night ${v.night + 1}`, key: 'night', todo: v.pending.length ? 'Answer the questions below first.' : `Tap Start night ${v.night + 1} when everyone is ready.` });
   const private_ = rep ? `${rep.info.length ? `<section class="whisper"><h3 class="whisper-title">${ui('ear')} Tell these players in private</h3>
         ${rep.info.map((i) => `<div class="whisper-item">${names(v, i.actorIds)} <span class="muted">${esc(rname(i.roleId))}</span><p>${esc(i.text)}</p>${i.note ? `<p class="note is-private">${esc(i.note)}</p>` : ''}</div>`).join('')}</section>` : ''}
@@ -559,4 +562,13 @@ function roleModal() {
     </div>
     <div class="f-btn-row modal-foot"><button type="button" class="f-btn f-btn--secondary" data-a="closeModal">Cancel</button><button type="button" class="f-btn f-btn--secondary" data-a="saveRole">Save</button></div>
   </div></div>`;
+}
+
+// What the phones have voted, under the Host's own picker. The Host still says who is out.
+function phoneVotes(v) {
+  const b = v.ballot; if (!b) return '';
+  const name = (id) => (id === 'none' ? 'No one' : v.players.find((p) => p.id === id)?.name || '');
+  const act = (a, label) => `<button type="button" class="linkish" data-a="${a}">${label}</button>`;
+  return `<div class="now now-host"><p class="now-line" role="status">${b.shown ? 'Votes from the phones' : `${b.cast} of ${b.total} have voted on their phones`}</p>
+    ${b.shown ? `${tally(b, name)}${act('clearVotes', 'Vote again')}` : b.cast ? act('showVotes', 'Show the votes now') : ''}</div>`;
 }
