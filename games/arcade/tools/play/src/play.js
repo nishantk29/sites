@@ -3,13 +3,16 @@ import { FRAME, arcade } from './scene.js';
 
 export { arcade };
 
-/** stage: the box the canvas goes in (the page's CSS says how far it reaches). still: the picture in it. Returns a function that takes it all away again. */
+/** How far the canvas reaches past the picture on each side, where there is room: a brick can slide off its edge. */
+const SPARE = 40;
+/** stage: the box the canvas goes in, laid over the still. still: the picture in it. Returns a function that takes it all away again. */
 export function play(stage, still) {
   const canvas = document.createElement('canvas'), table = arcade(canvas), { game, goal } = table;
   let last = 0, running = false, hold = null, start = null, seen = false, gone = false;
   const fit = () => {
-    const s = canvas.getBoundingClientRect(), i = still.getBoundingClientRect(), width = Math.min(i.width, i.height * FRAME[0] / FRAME[1]), height = width * FRAME[1] / FRAME[0]; if (!s.width || !width || gone) return;
-    table.size(Math.round(s.width), Math.round(s.height), { x: i.x - s.x + (i.width - width) / 2, y: i.y - s.y + (i.height - height) / 2, width }, Math.min(2, devicePixelRatio || 1)); table.draw();
+    const s = stage.getBoundingClientRect(), i = still.getBoundingClientRect(), side = Math.max(0, Math.min(SPARE, i.x - s.x)), width = Math.min(i.width, i.height * FRAME[0] / FRAME[1]), height = width * FRAME[1] / FRAME[0]; if (!width || gone) return;
+    const wide = Math.round(i.width + side * 2), high = Math.round(i.height); Object.assign(canvas.style, { left: `${i.x - s.x - side}px`, top: `${i.y - s.y}px`, width: `${wide}px`, height: `${high}px` });
+    table.size(wide, high, { x: side + (i.width - width) / 2, y: (i.height - height) / 2, width }, Math.min(2, devicePixelRatio || 1)); table.draw();
   };
   const tick = (now) => { if (gone) return; const more = table.run((now - last) / 1000, hold && pull); last = now; running = (more || !!hold) && !document.hidden && seen; if (running) requestAnimationFrame(tick); };
   const wake = () => { if (running || gone) return; running = true; last = performance.now(); requestAnimationFrame(tick); };
@@ -43,9 +46,9 @@ export function play(stage, still) {
   canvas.addEventListener('pointercancel', release);
 
   canvas.className = 'ar-live'; canvas.setAttribute('aria-hidden', 'true'); stage.append(canvas); fit(); still.style.backgroundImage = 'none';
-  const sized = new ResizeObserver(fit); sized.observe(canvas); document.addEventListener('visibilitychange', wake);
+  const sized = new ResizeObserver(fit); sized.observe(stage); document.addEventListener('visibilitychange', wake);
   // The piece in the air lands as you arrive, to say that these are real.
-  let landed = false; const sight = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) return; if (!landed) { landed = true; setTimeout(() => { game.drop(); wake(); }, 700); } else wake(); }, { threshold: 0.4 }); sight.observe(stage);
+  let landed = false; const sight = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) return; if (!landed) { landed = true; setTimeout(() => { game.drop(); wake(); }, 700); } else wake(); }, { threshold: 0.4 }); sight.observe(canvas);
   const stop = () => { gone = true; sized.disconnect(); sight.disconnect(); document.removeEventListener('visibilitychange', wake); canvas.remove(); still.style.backgroundImage = ''; canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); };
   return Object.assign(stop, { table });
 }

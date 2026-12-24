@@ -323,7 +323,7 @@ function putPieces() {
   const art = document.querySelector('.f-home__mascot');
   if (!art || art.clientHeight < 140 || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
   lively ??= quick();
-  if (lively) import('/js/pieces.js').then((m) => { if (art.isConnected) stopPieces = m.play(art, art); }).catch(() => {});
+  if (lively) import('/js/pieces.js').then((m) => { if (art.isConnected) stopPieces = m.play(document.querySelector('.ar-home'), art); }).catch(() => {});
 }
 const afterLoad = (then) => (document.readyState === 'complete' ? then() : addEventListener('load', () => (window.requestIdleCallback || setTimeout)(then), { once: true }));
 
