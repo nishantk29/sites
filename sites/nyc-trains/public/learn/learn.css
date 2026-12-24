@@ -33,7 +33,8 @@
 .sources ul { padding-left: var(--s5); margin: 0; }
 .sources li a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 60rem) {
-  .hero__wall { max-width: 52rem; }
+  .lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s6); align-items: center; }
+  .lead .hero__wall { margin: 0; }
   .train { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s6); align-items: center; }
   .train .car { margin: 0; }
   .story { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s7); }
@@ -48,4 +49,5 @@
 @media (min-width: 60rem) { .signs { grid-template-columns: repeat(3, 1fr); } }
 .door { display: block; margin: 0 0 var(--s6); color: var(--ink); font: 700 var(--fs-title2)/1.2 var(--font-display); }
 .door span { display: flex; align-items: center; min-height: 52px; }
-@media (min-width: 60rem) { .door { display: inline-block; width: calc(50% - var(--s6)); margin-right: var(--s5); vertical-align: top; } }
+@media (min-width: 48rem) { .doors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); } }
+.learn a.nk-btn { text-decoration: none; }

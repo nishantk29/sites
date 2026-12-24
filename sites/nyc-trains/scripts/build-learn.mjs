@@ -62,8 +62,8 @@ function trainsPage() {
   // A real reading from the LIRR feed on the morning these pages were written.
   const seen = lirrModel('7031');
   const keys = [...new Set(GROUPS.flatMap((g) => g.trains.flatMap((t) => t.src)))];
-  const body = `<div class="learn-hero"><h1>The trains</h1><p>Every kind of car you can board on the subway, the Long Island Rail Road, Metro-North and PATH, and some you can't any more. All are drawn to the same scale.</p></div>
-<div class="hero__wall">${car(GROUPS[0].trains.at(-1).art, { hero: true })}</div>
+  const body = `<div class="lead"><div class="learn-hero"><h1>The trains</h1><p>Every kind of car you can board on the subway, the Long Island Rail Road, Metro-North and PATH, and some you can't any more. All are drawn to the same scale.</p></div>
+<div class="hero__wall">${car(GROUPS[0].trains.at(-1).art, { hero: true })}</div></div>
 <nav class="jump" aria-label="On this page">${GROUPS.map((g) => `<a href="#${g.id}">${g.title}</a>`).join('')}</nav>
 <section class="which"><h2>Which one is coming for you?</h2>
 <p>Only the Long Island Rail Road says. Its live feed gives a car number for many trains. At 9:53 am on December 24, 2026, train 809 reported car ${seen.number}, which makes it an ${seen.model}.</p>
@@ -95,8 +95,8 @@ function stationsPage() {
 
 function indexPage() {
   const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>The trains themselves and the stories of the stations you pass through.</p></div>
-<a class="door" href="/learn/trains">${car(GROUPS[0].trains.at(-1).art)}<span>The trains</span></a>
-<a class="door" href="/learn/stations/">${car(GROUPS[2].trains.find((t) => t.id === 'redbird').art)}<span>Station stories</span></a>`;
+<div class="doors"><a class="door" href="/learn/trains">${car(GROUPS[0].trains.at(-1).art, { hero: true })}<span>The trains</span></a>
+<a class="door" href="/learn/stations/">${car(GROUPS[2].trains.find((t) => t.id === 'redbird').art, { hero: true })}<span>Station stories</span></a></div>`;
   return page({ title: 'Learn', description: 'The trains and stations of New York, explained.', body, current: '/learn/' });
 }
 

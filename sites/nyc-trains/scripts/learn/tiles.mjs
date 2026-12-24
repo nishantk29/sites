@@ -44,7 +44,7 @@ export function car(art, { hero = false } = {}) {
   }
   if (art.pole) { const c = x0 + Math.round(len * 0.7); put(c - 6, 0, 13, 1, 'w'); for (let i = 0; i < 4; i++) { put(c - 4 + i, 1 + i, 1, 1, 'w'); put(c + 4 - i, 1 + i, 1, 1, 'w'); } }
   put(0, 32, W, 1, 'l');
-  const up = hero ? 30 : 0, left = hero ? x0 - 5 : 0, wide = hero ? len + 10 : W;
+  const up = hero ? 30 : 0, wide = hero ? Math.max(130, len + 10) : W, left = Math.round((W - wide) / 2);
   if (hero) {
     let n = 11;
     const rnd = () => (n = (n * 48271) % 2147483647) / 2147483647;
