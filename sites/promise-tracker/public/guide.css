@@ -1,0 +1,49 @@
+/* The city guide. Colours and type come from /tokens.css; no raw colours, gradients or resting shadows. */
+.gd-hero { display: grid; gap: var(--s6); }
+.gd-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3); }
+body.rc .gd-picks a { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--s4); border: 2px solid var(--ink); border-radius: var(--r2, 8px); color: var(--ink); text-decoration: none; font-weight: var(--w-label); }
+body.rc .gd-picks a[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.gd-ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); align-content: start; }
+.gd-level { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s3); align-items: center; padding: var(--s3); background: var(--bg); }
+.gd-level h3 { font-family: var(--font-display); font-weight: var(--w-serif); font-size: var(--fs-body); margin: 0; }
+.gd-level ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--fs-sub); }
+.gd-step:empty { display: none; }
+.gd-step { display: inline-block; min-width: 1.6em; margin-right: var(--s2); text-align: center; background: var(--accent); color: var(--accent-ink); font-weight: var(--w-label); border-radius: 50%; line-height: 1.6em; }
+.gd-ladder.is-lit li[data-body] { color: var(--ink-3); }
+.gd-ladder.is-lit li[data-body].is-on { color: var(--ink); font-weight: var(--w-label); }
+
+.gd-band { padding: var(--s7) 0; }
+.gd-band:nth-of-type(even) { background: var(--bg-alt); }
+.gd-two, .gd-three, .gd-two > div, .gd-three > div { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
+.gd-index { list-style: none; margin: var(--s4) 0 0; padding: 0; columns: 18em; column-gap: var(--s7); }
+.gd-index li { break-inside: avoid; padding: var(--s2) 0; }
+body.rc .gd-index a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: var(--w-label); }
+.gd-index span { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--ink-2); }
+.gd-index p, .gd-index small { font-size: var(--fs-sub); color: var(--ink-3); margin: 0; }
+.gd-topics { columns: 20em; column-gap: var(--s7); margin-top: var(--s5); }
+.gd-topics > section { break-inside: avoid; margin-bottom: var(--s5); }
+.gd-topics .gd-index { columns: 1; margin-top: var(--s2); }
+
+.gd-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: var(--measure); }
+.gd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); max-width: var(--measure); }
+.gd-list p { margin: 0; }
+.gd-route { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: var(--s4); }
+.gd-route li { counter-increment: step; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: var(--s3); }
+.gd-route li::before { content: counter(step); grid-row: span 2; width: 2em; height: 2em; line-height: 2em; text-align: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: var(--w-label); }
+.gd-route b, .gd-year b { font-family: var(--font-display); font-size: var(--fs-title3); font-weight: var(--w-serif); }
+.gd-route p, .gd-year p { margin: 0; max-width: var(--measure); }
+.gd-year { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; gap: var(--s5); }
+.gd-year li { display: grid; gap: var(--s2); }
+.gd-when { font-weight: var(--w-label); color: var(--accent); font-size: var(--fs-sub); }
+.gd-figure { margin: var(--s5) 0 0; color: var(--ink-2); }
+.gd-figure b { display: block; font-family: var(--font-display); font-weight: var(--w-serif); font-size: var(--fs-display); line-height: 1.1; color: var(--ink); }
+.gd-cite { white-space: nowrap; font-size: var(--fs-sub); }
+body.rc .gd-cite a { display: inline-block; padding: 0 var(--s1); margin-left: var(--s1); }
+
+@media (min-width: 960px) {
+  .gd-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); }
+  .gd-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); }
+  .gd-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7); }
+  .gd-year li { grid-template-columns: 12em minmax(0, 1fr); gap: var(--s5); }
+}

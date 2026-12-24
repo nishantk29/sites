@@ -2,10 +2,11 @@
 // last record check (scripts/check-records.mjs) and decides what the public pages show.
 import { politicians } from './generated/registry.js';
 import checks from '../data/checks.json';
+import guide from './generated/guide.js';
 import { createApp } from './app.js';
 import { redirectOldHost } from '../../../packages/hosts/hosts.js';
 
-const app = createApp(politicians, { checks });
+const app = createApp(politicians, { checks, guide });
 
 export default {
   // A page load on an old address goes to the new name-matching address (packages/hosts).

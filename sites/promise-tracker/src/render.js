@@ -130,7 +130,7 @@ function ogTags(og) {
   return `${tags.join('\n')}\n`;
 }
 
-export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '' }) {
+export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '', name = SITE_NAME, help = { href: '/methodology/', label: 'How items are checked' }, styles = [], scripts = [] }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -147,17 +147,18 @@ ${ogTags(og)}<link rel="preload" href="/fonts/public-sans-var.woff2" as="font" t
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+${styles.map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 </head>
 <body class="rc">
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'How items are checked' }, current, theme: false, menu: true, settings: { href: '/settings/', label: 'Settings' } })}
+${siteHeader({ name, help, current, theme: false, menu: true, settings: { href: '/settings/', label: 'Settings' } })}
 <main id="main" tabindex="-1">
 ${body}
 </main>
 ${siteFooter({ credits: 'promise-tracker' })}${EGG_SCRIPT}
-<script src="/app.js" defer></script>
+<script src="/app.js" defer></script>${scripts.map((h) => `<script src="${h}" defer></script>`).join('')}
 </body>
 </html>`;
 }

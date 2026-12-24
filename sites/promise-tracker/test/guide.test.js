@@ -1,0 +1,60 @@
+// The city guide: every statement has a source, every source is used and reachable by https, and old addresses forward.
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from './helpers.js';
+import guide from '../src/generated/guide.js';
+import { createApp } from '../src/app.js';
+
+const politician = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
+const app = createApp([politician], { guide });
+const get = (path) => app.fetch(new Request(`https://receipts.hatethespurs.com${path}`));
+const written = [...Object.values(guide.policyPages).map((d) => [`/policies/${d.id}/`, d]), ...Object.values(guide.partPages).map((d) => [`/government/${d.id}/`, d])];
+
+/** Every object in a page that states something: it has `text`, `does` or `value`. */
+function claims(node, found = []) {
+  if (Array.isArray(node)) node.forEach((n) => claims(n, found));
+  else if (node && typeof node === 'object') {
+    if (node.text || node.does || node.value) found.push(node);
+    Object.values(node).forEach((n) => claims(n, found));
+  }
+  return found;
+}
+
+describe('city guide', () => {
+  it('cites a listed source for every statement and uses every source it lists', () => {
+    for (const [path, d] of written) {
+      const used = new Set();
+      for (const c of claims(d)) {
+        expect(c.s?.length, `${path}: ${c.text || c.does || c.value}`).toBeGreaterThan(0);
+        c.s.forEach((id) => { expect(d.sources[id], `${path}: ${id}`).toBeTruthy(); used.add(id); });
+      }
+      expect([...used].sort(), path).toEqual(Object.keys(d.sources).sort());
+      for (const s of Object.values(d.sources)) expect(s.url).toMatch(/^https:\/\//);
+      expect(d.checked, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('puts every promise on file that the old site showed under one policy', () => {
+    const listed = guide.policies.flatMap((p) => p.promises);
+    const promises = politician.items.filter((i) => i.rule && i.section !== 'action').map((i) => i.id);
+    expect(new Set(listed).size).toBe(listed.length);
+    expect(promises.filter((id) => !listed.includes(id))).toEqual([]);
+  });
+
+  it('serves the home page and every written page with no status counts or score', async () => {
+    for (const [path] of [['/'], ['/about/'], ...written]) {
+      const res = await get(path);
+      expect(res.status, path).toBe(200);
+      expect(await res.text(), path).not.toMatch(/out of 10|rc-status|NaN|undefined|—/);
+    }
+  });
+
+  it('forwards the old promise addresses', async () => {
+    const res = await get('/zohran-mamdani/fare-free-buses/');
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://receipts.hatethespurs.com/policies/free-buses/');
+    expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://receipts.hatethespurs.com/');
+    expect((await get('/policies/nothing/')).status).toBe(404);
+  });
+});

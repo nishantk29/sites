@@ -1,0 +1,216 @@
+{
+ "id": "budget",
+ "checked": "2026-12-24",
+ "figure": {
+  "value": "$125.8 billion",
+  "label": "adopted for the year from July 2026 to June 2027",
+  "s": [
+   "acfr"
+  ]
+ },
+ "intro": {
+  "text": "The budget says what the City will take in and spend in a year that runs from July 1 to June 30. A promise with no line in it usually has no money.",
+  "s": [
+   "ibo-guide",
+   "charter254"
+  ]
+ },
+ "steps": {
+  "h": "The year, step by step",
+  "items": [
+   {
+    "when": "Fall",
+    "who": "Community boards",
+    "text": "Send the City their spending priorities. They advise; they do not decide.",
+    "s": [
+     "islg"
+    ]
+   },
+   {
+    "when": "By January 16",
+    "who": "Mayor",
+    "text": "Publishes a first draft. In the year after a mayoral election the deadline is February 1.",
+    "s": [
+     "charter236"
+    ]
+   },
+   {
+    "when": "Within 50 days",
+    "who": "City Council",
+    "text": "Holds hearings with agencies and the public, then answers the draft.",
+    "s": [
+     "islg",
+     "acfr"
+    ]
+   },
+   {
+    "when": "By May 1",
+    "who": "Mayor",
+    "text": "Publishes the executive budget, the formal proposal. The Council can allow a later date.",
+    "s": [
+     "acfr"
+    ]
+   },
+   {
+    "when": "By May 13",
+    "who": "Borough presidents",
+    "text": "Respond to it.",
+    "s": [
+     "charter251"
+    ]
+   },
+   {
+    "when": "May and June",
+    "who": "Council and mayor",
+    "text": "Hold more hearings and bargain. The Council may raise, cut, add or drop spending lines.",
+    "s": [
+     "acfr",
+     "charter254"
+    ]
+   },
+   {
+    "when": "Due by June 5",
+    "who": "City Council",
+    "text": "Votes. If there is no budget by then, the old one and its tax rate carry over until there is. In 2026 the Council adopted it on June 30.",
+    "s": [
+     "charter254",
+     "sp"
+    ]
+   },
+   {
+    "when": "Within 5 days",
+    "who": "Mayor",
+    "text": "May veto what the Council added or changed. The Council can override with two-thirds of all members within 10 days.",
+    "s": [
+     "charter254",
+     "islg"
+    ]
+   }
+  ]
+ },
+ "sections": [
+  {
+   "h": "Where the money comes from",
+   "items": [
+    {
+     "text": "City taxes, State and federal grants, and charges such as licenses and permits.",
+     "s": [
+      "ibo-guide"
+     ]
+    },
+    {
+     "text": "The property tax is the City’s largest source. It raised $34.6 billion in the year to June 2025.",
+     "s": [
+      "ibo-tax"
+     ]
+    },
+    {
+     "text": "The City Council sets the property tax rate, the one major rate the City can set without Albany, within a limit in the State constitution. The State controls most other taxes, including the income tax.",
+     "s": [
+      "ibo-tax"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Rules the City cannot break",
+   "items": [
+    {
+     "text": "Under a State law passed in the 1975 fiscal crisis, the budget has to balance, and the City must keep a four-year financial plan.",
+     "s": [
+      "framework",
+      "fcb"
+     ]
+    },
+    {
+     "text": "The City may borrow with bonds for building and equipment, not for day-to-day costs.",
+     "s": [
+      "framework"
+     ]
+    },
+    {
+     "text": "A State board chaired by the governor watches the books. It can step in if, for example, the City runs a deficit of more than $100 million.",
+     "s": [
+      "fcb",
+      "framework"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Where it goes",
+   "items": [
+    {
+     "text": "Education, including the public schools and CUNY, is the largest share: $34.1 billion, or 27%.",
+     "s": [
+      "acfr"
+     ]
+    },
+    {
+     "text": "Social service agencies are next: $23.4 billion, or 19%.",
+     "s": [
+      "acfr"
+     ]
+    }
+   ]
+  }
+ ],
+ "policies": [
+  "free-buses"
+ ],
+ "sources": {
+  "charter236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "charter251": {
+   "title": "City Charter, section 251: borough presidents’ response",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-5571"
+  },
+  "charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "acfr": {
+   "title": "Comptroller’s letter with the fiscal 2026 annual report",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/wp-content/uploads/2026/11/1-Comptrollers-Letter-of-Transmittal-FY26-1.pdf",
+   "date": "2026-10-29"
+  },
+  "islg": {
+   "title": "Inside the New York City budget process",
+   "publisher": "CUNY Institute for State and Local Governance",
+   "url": "https://islg.cuny.edu/inside-new-york-city-budget-process"
+  },
+  "ibo-tax": {
+   "title": "IBO explains: the process for setting property tax rates",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-march-nycs-process-for-setting-property-tax-rates.pdf",
+   "date": "2026-03-10"
+  },
+  "ibo-guide": {
+   "title": "Understanding New York City’s budget",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/budget-guides/understandingthebudget.pdf",
+   "date": "2021-06-29"
+  },
+  "fcb": {
+   "title": "About the Financial Control Board",
+   "publisher": "New York State Financial Control Board",
+   "url": "https://fcb.ny.gov/about-us"
+  },
+  "framework": {
+   "title": "A stronger fiscal framework for New York City",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/reports/a-stronger-fiscal-framework-for-new-york-city"
+  },
+  "sp": {
+   "title": "Research update: New York City fiscal 2027 bonds",
+   "publisher": "S&P Global Ratings",
+   "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101699067"
+  }
+ }
+}

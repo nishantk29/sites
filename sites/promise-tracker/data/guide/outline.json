@@ -1,0 +1,437 @@
+{
+ "bodies": [
+  {
+   "id": "washington",
+   "name": "Congress and federal agencies",
+   "level": "washington"
+  },
+  {
+   "id": "governor",
+   "name": "Governor",
+   "level": "albany"
+  },
+  {
+   "id": "legislature",
+   "name": "State Legislature",
+   "level": "albany"
+  },
+  {
+   "id": "mta",
+   "name": "MTA Board",
+   "level": "authority"
+  },
+  {
+   "id": "capital-board",
+   "name": "Capital Program Review Board",
+   "level": "authority"
+  },
+  {
+   "id": "mayor",
+   "name": "Mayor",
+   "level": "city"
+  },
+  {
+   "id": "council",
+   "name": "City Council",
+   "level": "city"
+  },
+  {
+   "id": "comptroller",
+   "name": "Comptroller",
+   "level": "city"
+  },
+  {
+   "id": "agencies",
+   "name": "City agencies",
+   "level": "city"
+  },
+  {
+   "id": "rent-board",
+   "name": "Rent Guidelines Board",
+   "level": "city"
+  },
+  {
+   "id": "planning",
+   "name": "City Planning Commission",
+   "level": "city"
+  },
+  {
+   "id": "borough-president",
+   "name": "Borough presidents",
+   "level": "neighborhood"
+  },
+  {
+   "id": "community-board",
+   "name": "Community boards",
+   "level": "neighborhood"
+  },
+  {
+   "id": "voters",
+   "name": "Voters",
+   "level": "voters"
+  }
+ ],
+ "parts": [
+  {
+   "id": "mayor",
+   "title": "The mayor",
+   "line": "Runs the agencies, proposes the budget, signs or vetoes."
+  },
+  {
+   "id": "council",
+   "title": "The City Council",
+   "line": "Writes city law and passes the budget."
+  },
+  {
+   "id": "budget",
+   "title": "The budget",
+   "line": "How the City’s money is planned, argued over and spent."
+  },
+  {
+   "id": "laws-and-rules",
+   "title": "How a law or rule gets made",
+   "line": "The routes from an idea to something you must follow."
+  },
+  {
+   "id": "land-use",
+   "title": "Land use and zoning",
+   "line": "Who decides what gets built, and where."
+  },
+  {
+   "id": "comptroller-advocate",
+   "title": "Comptroller and public advocate",
+   "line": "The two citywide checks on the mayor."
+  },
+  {
+   "id": "borough-neighborhood",
+   "title": "Borough presidents and community boards",
+   "line": "The local voices, and what they can and cannot do."
+  },
+  {
+   "id": "agencies",
+   "title": "City agencies",
+   "line": "The departments that do the daily work."
+  },
+  {
+   "id": "authorities",
+   "title": "Authorities and boards",
+   "line": "The MTA, NYCHA and others that are not simply City Hall."
+  },
+  {
+   "id": "schools",
+   "title": "Schools",
+   "line": "Mayoral control, the State’s part and class size law."
+  },
+  {
+   "id": "police",
+   "title": "Police and public safety",
+   "line": "The NYPD, its oversight and the district attorneys."
+  },
+  {
+   "id": "housing",
+   "title": "Housing",
+   "line": "Rent rules, public housing and new building."
+  },
+  {
+   "id": "transit",
+   "title": "Streets and transit",
+   "line": "What the City controls and what the MTA does."
+  },
+  {
+   "id": "courts",
+   "title": "Courts",
+   "line": "Which courts hear what, and who picks the judges."
+  },
+  {
+   "id": "elections",
+   "title": "Elections",
+   "line": "How New York picks who holds each power."
+  },
+  {
+   "id": "albany",
+   "title": "What Albany controls",
+   "line": "The State powers that limit the City."
+  },
+  {
+   "id": "washington",
+   "title": "What Washington controls",
+   "line": "Federal money, law and agencies."
+  }
+ ],
+ "policies": [
+  {
+   "id": "rent-freeze",
+   "title": "Freeze the rent",
+   "topic": "Housing",
+   "promises": [
+    "freeze-the-rent"
+   ]
+  },
+  {
+   "id": "build-homes",
+   "title": "Build and keep 400,000 affordable homes",
+   "topic": "Housing",
+   "promises": [
+    "build-200k-affordable-homes",
+    "block-by-block-200k-homes",
+    "fast-track-100-percent-affordable",
+    "comprehensive-plan"
+   ]
+  },
+  {
+   "id": "tenant-protection",
+   "title": "Protect tenants and force repairs",
+   "topic": "Housing",
+   "promises": [
+    "overhaul-tenant-office",
+    "revamp-311-inspections",
+    "city-repairs-bill-landlords",
+    "take-over-worst-buildings",
+    "rental-ripoff-23-actions",
+    "office-deed-theft-prevention"
+   ]
+  },
+  {
+   "id": "tax-liens",
+   "title": "The tax lien sale",
+   "topic": "Housing",
+   "promises": [
+    "end-tax-lien-sale",
+    "tax-lien-study-pause"
+   ]
+  },
+  {
+   "id": "home-insurance",
+   "title": "City-backed housing insurance",
+   "topic": "Housing",
+   "promises": [
+    "city-backed-housing-insurance"
+   ]
+  },
+  {
+   "id": "free-buses",
+   "title": "Make city buses free",
+   "topic": "Transit",
+   "promises": [
+    "fare-free-buses"
+   ]
+  },
+  {
+   "id": "faster-buses",
+   "title": "Make buses faster",
+   "topic": "Transit",
+   "promises": [
+    "faster-buses",
+    "next-stop-50-corridors-20-percent",
+    "flatbush-brt-by-2030"
+   ]
+  },
+  {
+   "id": "street-safety",
+   "title": "Safer streets around schools",
+   "topic": "Transit",
+   "promises": [
+    "school-streets",
+    "promise-15-mph-school-zones"
+   ]
+  },
+  {
+   "id": "child-care",
+   "title": "Free child care",
+   "topic": "Schools and children",
+   "promises": [
+    "universal-free-childcare",
+    "childcare-worker-pay-parity",
+    "promise-2k-citywide-by-year-four",
+    "promise-3k-more-districts",
+    "baby-baskets"
+   ]
+  },
+  {
+   "id": "class-size",
+   "title": "Smaller classes and more teachers",
+   "topic": "Schools and children",
+   "promises": [
+    "class-size-compliance",
+    "promise-hire-1000-teachers",
+    "community-to-classroom"
+   ]
+  },
+  {
+   "id": "school-control",
+   "title": "Who runs the schools",
+   "topic": "Schools and children",
+   "promises": [
+    "end-mayoral-control",
+    "student-homelessness"
+   ]
+  },
+  {
+   "id": "cuny",
+   "title": "CUNY funding and tuition",
+   "topic": "Schools and children",
+   "promises": [
+    "cuny-investment"
+   ]
+  },
+  {
+   "id": "libraries",
+   "title": "Money for libraries",
+   "topic": "City services",
+   "promises": [
+    "libraries-half-percent-budget",
+    "promise-libraries-0-5-percent"
+   ]
+  },
+  {
+   "id": "community-safety",
+   "title": "A Department of Community Safety",
+   "topic": "Safety",
+   "promises": [
+    "department-of-community-safety",
+    "subway-station-outreach",
+    "expand-gun-violence-prevention",
+    "hate-violence-prevention-funding",
+    "use-of-force-review"
+   ]
+  },
+  {
+   "id": "jails",
+   "title": "Rikers and the jails",
+   "topic": "Safety",
+   "promises": [
+    "close-rikers-by-2032",
+    "jail-shift-and-commingling-plan",
+    "outposted-therapeutic-beds-236"
+   ]
+  },
+  {
+   "id": "immigrants",
+   "title": "Immigrants and federal enforcement",
+   "topic": "Safety",
+   "promises": [
+    "ice-out-of-city-facilities",
+    "immigrant-legal-support",
+    "protect-immigrant-data",
+    "eo13-audit-and-protocols"
+   ]
+  },
+  {
+   "id": "health",
+   "title": "Health care",
+   "topic": "Health",
+   "promises": [
+    "health-outreach-corps",
+    "fund-hh-end-hospital-closures",
+    "reject-medicare-advantage",
+    "reproductive-care-access"
+   ]
+  },
+  {
+   "id": "lgbtq",
+   "title": "LGBTQIA+ New Yorkers",
+   "topic": "Rights",
+   "promises": [
+    "office-lgbtqia-affairs",
+    "gender-affirming-care",
+    "lgbtqia-sanctuary-city"
+   ]
+  },
+  {
+   "id": "climate",
+   "title": "Climate, heat and floods",
+   "topic": "Climate",
+   "promises": [
+    "renewables-on-public-land",
+    "local-law-97-enforcement-assistance",
+    "climate-resiliency-flood-protection",
+    "extreme-heat-plan",
+    "oppose-con-ed-rate-hikes",
+    "green-schools-500",
+    "nycha-30mw-rooftop-solar",
+    "coastline-roadmap-520-miles",
+    "heat-worker-eo-deadlines"
+   ]
+  },
+  {
+   "id": "minimum-wage",
+   "title": "A $30 minimum wage",
+   "topic": "Work and business",
+   "promises": [
+    "minimum-wage-30-by-2030"
+   ]
+  },
+  {
+   "id": "worker-protections",
+   "title": "Worker and consumer protection",
+   "topic": "Work and business",
+   "promises": [
+    "dcwp-cchr-expansion",
+    "high-road-labor-standards",
+    "delivery-app-licensing",
+    "deliverista-support",
+    "ban-non-competes"
+   ]
+  },
+  {
+   "id": "fees-and-unfair-practices",
+   "title": "Hidden fees and unfair practices",
+   "topic": "Work and business",
+   "promises": [
+    "ban-hidden-fees",
+    "all-in-pricing-rule",
+    "power-act"
+   ]
+  },
+  {
+   "id": "small-business",
+   "title": "Small businesses",
+   "topic": "Work and business",
+   "promises": [
+    "cut-small-business-fines",
+    "faster-permitting-online",
+    "small-business-support-500",
+    "mom-and-pop-czar",
+    "open-small-business-reforms"
+   ]
+  },
+  {
+   "id": "grocery-stores",
+   "title": "City-owned grocery stores",
+   "topic": "Cost of living",
+   "promises": [
+    "city-owned-grocery-stores",
+    "grocery-store-every-borough",
+    "grocery-30-percent-discount"
+   ]
+  },
+  {
+   "id": "taxes",
+   "title": "Tax the wealthy and corporations",
+   "topic": "Money",
+   "promises": [
+    "corporate-tax-11-5",
+    "millionaire-tax-2-percent",
+    "end-secret-corporate-subsidies",
+    "procurement-reform-revenue"
+   ]
+  },
+  {
+   "id": "property-tax",
+   "title": "Property tax reform",
+   "topic": "Money",
+   "promises": [
+    "property-tax-reform"
+   ]
+  }
+ ],
+ "people": [
+  "zohran-mamdani",
+  "eric-adams",
+  "bill-de-blasio",
+  "michael-bloomberg",
+  "rudy-giuliani",
+  "david-dinkins",
+  "ed-koch"
+ ]
+}
