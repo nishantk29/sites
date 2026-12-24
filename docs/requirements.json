@@ -1602,6 +1602,15 @@
       "check": "packages/hosts/test/hosts.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-180",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
