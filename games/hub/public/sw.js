@@ -47,7 +47,6 @@ const PRECACHE = [
   '/icons/icon-maskable-512.png',
   '/js/egg.js',
   '/manifest.webmanifest',
-  '/pwa-install.js',
   '/shelf.js',
   '/signature.css',
   '/styles.css',
