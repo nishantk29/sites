@@ -208,7 +208,7 @@ function place() {
   main.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => { country = b.dataset.country; store.set('country', country); place(); main.querySelector(`[data-country="${country}"]`).focus(); }));
 }
 function about() {
-  const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android' };
+  const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
   const src = Object.entries(FIXES).map(([id, f]) => `<div class="group"><h2>${esc(t(`${id}.name`))}</h2><ul class="checked">${Object.entries(f.checked).map(([k, c]) => `<li><strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`);
   main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-24T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${src.join('')}</div>`;
 }
