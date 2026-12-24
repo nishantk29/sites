@@ -86,6 +86,31 @@ describe('planning a trip', () => {
   });
 });
 
+describe('a walk longer than the live board reaches', () => {
+  const from = { lat: 40.7309, lon: -73.9816 }, to = { lat: 40.7347, lon: -73.9899 };
+  const pairs = pairsFor(from, to, stations, entrances);
+  const a = byName('1 Av');
+
+  it('still plans a trip, marked as an estimate, when every listed train leaves before you can get there', () => {
+    const boards = { [a.id]: [{ route: 'L', headsign: '8 Av', times: [0, 10] }] };
+    const t = rank(pairs, boards, stations).find((x) => x.a.id === a.id && x.legs[0].route === 'L');
+    expect(t).toBeTruthy();
+    expect(t.legs[0].est).toBe(true);
+    expect(t.legs[0].boardIn * 60).toBeGreaterThan(10);
+  });
+
+  it('does not guess when the board is empty or the walk is far past it', () => {
+    expect(rank(pairs, { [a.id]: [] }, stations).filter((x) => x.a.id === a.id)).toHaveLength(0);
+    const far = { [a.id]: [{ route: 'L', headsign: '8 Av', times: [0] }] };
+    for (const x of rank(pairs, far, stations).filter((y) => y.a.id === a.id)) expect(x.legs[0].boardIn).toBeLessThan(40);
+  });
+
+  it('a listed train is never marked as an estimate', () => {
+    const t = rank(pairs, { [a.id]: [{ route: 'L', headsign: '8 Av', times: [400] }] }, stations).find((x) => x.a.id === a.id);
+    expect(t.legs[0].est).toBe(false);
+  });
+});
+
 describe('walking and addresses', () => {
   it('offers a walk only when it is short', () => {
     expect(walkOnly({ lat: 40.7309, lon: -73.9816 }, { lat: 40.7347, lon: -73.9899 }).minutes).toBeGreaterThan(5);
