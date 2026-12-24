@@ -2,6 +2,7 @@
 // Worker reads, so nothing here needs a script. The one it has only moves the drawings.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
+import { howFor, howPage, howTitle } from './how.js';
 import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
@@ -61,7 +62,7 @@ ${icons}
 ${top({ current, q, front: !!hero, icon, theme })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}
+${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}${body.includes('data-how=') ? '\n<script type="module" src="/ink/how-play.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -279,6 +280,7 @@ export function model(entry) {
     ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer"><span>${esc(entry.brand)} support page for ${esc(entry.model)}</span>${ARROW}</a></p>`
     : '';
   const group = groupOf(entry);
+  const how = howFor(entry.category);
   const body = `<section class="top top--art">
   <div><p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a> <a href="/t/${group.slug}">${group.name}</a></p>
   <h1>${esc(entry.brand)} ${esc(entry.model)}</h1>
@@ -288,11 +290,14 @@ export function model(entry) {
 <section class="block">
   <ul class="docs">${items}</ul>
   ${support}
+  ${how ? `<p class="how-link"><a href="/how/${how.slug}">${howTitle(how)} ${ARROW}</a></p>` : ''}
   <p class="sub">Files come from the maker when you ask for them. If the maker's server turns us away, you get the maker's own link instead.</p>
 </section>
 ${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
   return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
+
+export const how = (entry, models) => howPage(entry, models, esc);
 
 export function brandPage({ name, models }) {
   const body = `<section class="top">
