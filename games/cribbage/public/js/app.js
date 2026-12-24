@@ -460,7 +460,7 @@ function showScreen() {
               h('span', { class: 'cb-item__pts' }, `+${it.points}`)))))
           : h('p', { class: 'f-text cb-zero' }, 'Nothing here scores. No fifteens, pairs, runs or flush.'),
         h('p', { class: 'cb-hint' }, items.length ? `${plural(s.result.total, 'point')} pegged for ${seatWord}. Tap a score to see its cards.` : `No points for ${seatWord}.`),
-        h('div', { class: 'cb-actions' }, next))));
+        h('div', { class: 'cb-actions ft-pin' }, next))));
 }
 
 // ---------- game over ----------
