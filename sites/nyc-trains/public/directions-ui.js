@@ -90,12 +90,12 @@ export function initDirections(ctx) {
       const first = t.legs[0], routes = t.legs.map((l) => bullet(l.route)).join('<span class="dir-then" aria-hidden="true">›</span>');
       const steps = [`${t.leaveIn > 0 ? `Leave in ${t.leaveIn} min. ` : 'Leave now. '}Walk ${t.walkA} min to the ${way(t.entA)} at ${esc(t.a.name)}.`];
       t.legs.forEach((l, k) => {
-        steps.push(`${k ? 'Change here and take' : 'Take'} the ${bullet(l.route)} toward ${esc(l.headsign)}, due in ${l.boardIn} min.`);
+        steps.push(`${k ? 'Change here and take' : 'Take'} the ${bullet(l.route)} toward ${esc(l.headsign)}, ${l.est ? 'expected in about' : 'due in'} ${l.boardIn} min.`);
         steps.push(`Ride to ${esc(l.to.name)}, about ${l.ride} min.`);
       });
       steps.push(`Leave by the ${way(t.entB)} and walk ${t.walkB} min to ${esc(to.label)}.`);
       return `<li class="dir-trip" ${i === st.shown ? 'data-open="1"' : ''}>
-      <button type="button" class="dir-pick" data-dir-trip="${i}" aria-expanded="${i === st.shown}">${routes}<span class="dir-head"><strong>${t.total} min</strong>${t.legs.length > 1 ? ', one change' : ''}</span><span class="dir-sub">train in ${first.boardIn} min</span></button>
+      <button type="button" class="dir-pick" data-dir-trip="${i}" aria-expanded="${i === st.shown}">${routes}<span class="dir-head"><strong>${t.total} min</strong>${t.legs.length > 1 ? ', one change' : ''}</span><span class="dir-sub">train ${first.est ? 'in about' : 'in'} ${first.boardIn} min</span></button>
       <ol class="dir-steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol></li>`;
     }).join('');
     ctx.card(`<section class="dir-out"><h2>To ${esc(to.label)}</h2><ul class="dir-trips">${items}</ul>${walkLine}<p class="dir-fine">Times use the live trains. Ride and walking times are estimates.</p></section>`);

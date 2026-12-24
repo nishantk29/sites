@@ -220,6 +220,8 @@ Inspired by:
 Reused code, fonts and data:
 
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [three.js (draws the pieces on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/js/night.js`, `public/js/night-licences.txt`
+- [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/night.js`, `public/js/night-licences.txt`
 
 The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Geist ships. The README needs fixing. The hub's game marks are original SVG.
 
