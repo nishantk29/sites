@@ -1407,6 +1407,24 @@
     },
     {
       "id": "R-158",
+      "rule": "NYC Trains shows a route as a transfer or arrival at a station only when it is regular daytime service there; late-night, evening and track-work detours are left out (Q line shows only Q at 72, 86 and 96 St; DeKalb Av shows B, Q and R)",
+      "source": "coordinator report 2026-12-23, checked against the MTA",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/regular-service.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-159",
+      "rule": "NYC Trains directions send only what a person typed (an address) to NYC Planning Labs' GeoSearch; a visitor's location is used in the page and never stored or sent; entrances are saved into the site at build time",
+      "source": "owner ask 2026-12-22 (no collecting visitors' locations)",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/directions.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-160",
       "rule": "Four groups is now Gather, an original game: eighteen words in four sets of unknown size (3 to 6), built by linking; games saved on the old board still open",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1415,7 +1433,7 @@
       "note": ""
     },
     {
-      "id": "R-159",
+      "id": "R-161",
       "rule": "Mafia Night hosting step 1 shows only the room code with QR and link, who joined and Next; no Install app offer during setup or play",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1424,7 +1442,7 @@
       "note": ""
     },
     {
-      "id": "R-160",
+      "id": "R-162",
       "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1433,7 +1451,7 @@
       "note": ""
     },
     {
-      "id": "R-161",
+      "id": "R-163",
       "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by AI on with its own date and never Last checked",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1442,7 +1460,7 @@
       "note": "Run by hand with npm run check:records. The script's own behaviour is in check-records.test.js."
     },
     {
-      "id": "R-162",
+      "id": "R-164",
       "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
       "source": "owner decision 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1451,7 +1469,7 @@
       "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
     },
     {
-      "id": "R-163",
+      "id": "R-165",
       "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
       "source": "owner ask 2026-12-21",
       "scope": "sites/promise-tracker",
@@ -1460,7 +1478,7 @@
       "note": ""
     },
     {
-      "id": "R-164",
+      "id": "R-166",
       "rule": "Policy Receipts says an AI, not a person, set the statuses that no program checks, on every page that mentions who set them",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1469,7 +1487,7 @@
       "note": ""
     },
     {
-      "id": "R-165",
+      "id": "R-167",
       "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
       "source": "coordinator ask 2026-12-23 (navigation score)",
       "scope": "all",
@@ -1478,7 +1496,7 @@
       "note": ""
     },
     {
-      "id": "R-166",
+      "id": "R-168",
       "rule": "Last Letter: a good word is ruled with one tap on its last letter, the letter pad is always on the turn screen, and the last ruling can be undone",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1487,7 +1505,7 @@
       "note": ""
     },
     {
-      "id": "R-167",
+      "id": "R-169",
       "rule": "The homepage (sites.hatethespurs.com) scrolls smoothly: setup does not freeze the page, and speed work keeps its look and layout unchanged",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1496,7 +1514,7 @@
       "note": ""
     },
     {
-      "id": "R-168",
+      "id": "R-170",
       "rule": "The Arcade on a laptop gives the board the screen's height with the numbers and keys at its sides; on a phone on its side every setup card keeps Play on screen",
       "source": "coordinator ask 2026-12-23 (review of the Arcade redesign)",
       "scope": "all",
@@ -1505,7 +1523,7 @@
       "note": ""
     },
     {
-      "id": "R-169",
+      "id": "R-171",
       "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
       "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
       "scope": "all",
@@ -1514,7 +1532,7 @@
       "note": ""
     },
     {
-      "id": "R-170",
+      "id": "R-172",
       "rule": "The homepage says why the site is called Hate the Spurs in one short line: \"Why the name? I'm an Arsenal fan.\"",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1523,7 +1541,7 @@
       "note": ""
     },
     {
-      "id": "R-171",
+      "id": "R-173",
       "rule": "Card games play on one screen: your hand, the table and your buttons are visible together, and Spades bidding happens with your hand in view (packages/card-table/felt.css)",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1532,7 +1550,7 @@
       "note": ""
     },
     {
-      "id": "R-172",
+      "id": "R-174",
       "rule": "In play, the shared table look tints secondary buttons but never a chosen option (pressed, checked or selected), so a game's own chosen style stays readable in light and dark.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
