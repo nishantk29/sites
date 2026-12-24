@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { parseQuery, findInLibrary, titleFor } from '../src/lib/library.js';
+import { parseQuery, findInLibrary, titleFor, libraryStats, brandDocs } from '../src/lib/library.js';
 import { libraryResults, readPage } from '../src/library-pages.js';
 import { toSql } from '../import/sync.mjs';
 
@@ -12,7 +12,7 @@ function d1() {
   db.exec(readFileSync(new URL('../db/schema.sql', import.meta.url), 'utf8'));
   return {
     db,
-    prepare: (sql) => ({ bind: (...args) => ({ all: async () => ({ results: db.prepare(sql).all(...args) }), first: async () => db.prepare(sql).get(...args) ?? null }) }),
+    prepare: (sql) => ({ all: async () => ({ results: db.prepare(sql).all() }), bind: (...args) => ({ all: async () => ({ results: db.prepare(sql).all(...args) }), first: async () => db.prepare(sql).get(...args) ?? null }) }),
   };
 }
 const add = (d, model, key, url) => d.db.prepare('INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?)').run(url, 'Roland', 'roland', model, key, 'Audio and DJ', 'user-manual', `Roland ${model} user manual`, 'internet-archive', url);
@@ -55,4 +55,33 @@ test('the sync adds only new rows, within the day and the total, and the databas
   const d = d1();
   d.db.exec(lines.join('\n'));
   assert.equal((await findInLibrary(d, 'sony x1'))[0].title, "Sony's X-1");
+});
+
+test('the home page counts come from brand_stats, and a brand lists its manuals by id range', async () => {
+  const d = d1();
+  assert.equal(await libraryStats(d), null);
+  const put = (id, brand, slug, url) => d.db.prepare('INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, brand, slug, 'M', 'm', 'Everything else', 'user-manual', `${brand} ${id}`, 'internet-archive', url);
+  for (let i = 0; i < 3; i += 1) put(`sony/m${i}|user-manual|internet-archive`, 'Sony', 'sony', `https://archive.org/details/s${i}`);
+  put('sonyx/m|user-manual|internet-archive', 'Sonyx', 'sonyx', 'https://archive.org/details/x');
+  d.db.exec(readFileSync(new URL('../db/stats.sql', import.meta.url), 'utf8'));
+  const stats = await libraryStats(d);
+  assert.equal(stats.total, 4);
+  assert.deepEqual(stats.brands.map((b) => [b.slug, b.n]), [['sony', 3], ['sonyx', 1]]);
+  const first = await brandDocs(d, 'sony', '', 2);
+  assert.equal(first.rows.length, 2);
+  assert.ok(first.next);
+  const rest = await brandDocs(d, 'sony', first.next, 2);
+  assert.equal(rest.rows.length, 1);
+  assert.equal(rest.next, '');
+});
+
+test('the home page shows the library size and links each brand; a catalog result lists library files', async () => {
+  const { home, results } = await import('../src/render.js');
+  const lib = { total: 56138, brands: [{ brand: 'Sony', slug: 'sony', n: 8152 }] };
+  const h = home({ entries: [], brands: [], library: lib }).hero;
+  assert.match(h, /56,138 manuals from 1 brands/);
+  assert.match(home({ entries: [], brands: [], library: lib }).body, /href="\/library\/sony"/);
+  assert.doesNotMatch(home({ entries: [], brands: [] }).body, /More from the Internet Archive/);
+  const r = results({ q: 'x', hits: [{ brand: 'B', brandSlug: 'b', model: 'M', modelSlug: 'm', type: 'TV', docs: [] }], suggestions: [], library: [{ url: 'https://archive.org/details/abc', title: 'B M manual' }] });
+  assert.match(r.body, /href="\/read\/abc"/);
 });

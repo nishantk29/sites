@@ -105,3 +105,11 @@ test('buttons: a loading button keeps its label, ignores taps and spins a finite
     assert.doesNotMatch(css, /\.(f|nk)-btn\[disabled\],\.(f|nk)-btn\[aria-disabled="true"\]\{background:transparent/, `${file}: disabled is not a grey outline`);
   }
 });
+
+test('table look: the in-play tint never lands on a chosen option (pressed, checked, selected or a checked input inside)', () => {
+  const css = readFileSync(new URL('../packages/game-kit/table.css', import.meta.url), 'utf8');
+  const rule = css.match(/\.f-std main:not\(:has\(\.f-home\)\) \.f-btn--secondary[^{]*\{/)[0];
+  for (const chosen of ['[aria-pressed="true"]', '[aria-checked="true"]', '[aria-selected="true"]', ':has(input:checked)']) {
+    assert.ok(rule.includes(`:not(${chosen})`), `the tint must skip ${chosen}`);
+  }
+});

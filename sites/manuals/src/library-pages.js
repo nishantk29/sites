@@ -1,6 +1,6 @@
 // The two pages the bigger library adds: results when the catalog has no model, and the reading page.
 import { page, esc } from './render.js';
-import { findInLibrary, titleFor } from './lib/library.js';
+import { findInLibrary, titleFor, brandDocs } from './lib/library.js';
 import { findInArchive } from './lib/live.js';
 import { elsewhere, bestPlace } from './lib/elsewhere.js';
 import { reading } from './lib/reader.js';
@@ -64,4 +64,18 @@ export async function readPage(id, { db, theme, fetchFn = fetch }) {
   <iframe class="reader" src="${esc(doc.embedUrl)}" title="All pages of ${esc(doc.title)}" loading="lazy" allowfullscreen></iframe>
 </section>`;
   return respond({ title: `${title} | Manuals`, description: `Read ${title}.`, body, noindex: true }, theme, { headers: { 'content-security-policy': READ_CSP } });
+}
+
+// Everything the library holds for one brand, fifty at a time. `after` is the last id of the page before.
+export async function brandLibraryPage(slug, after, { db, brand, theme }) {
+  if (!db || !/^[a-z0-9-]{1,60}$/.test(slug)) return null;
+  const { rows, next } = await brandDocs(db, slug, String(after ?? '').slice(0, 200));
+  if (!rows.length) return null;
+  const more = next ? `<p class="more"><a class="nk-btn nk-btn--secondary" href="/library/${esc(slug)}?after=${encodeURIComponent(next)}">Show more</a></p>` : '';
+  const body = `<section class="top">
+  <h1>${esc(brand)} manuals</h1>
+  <p class="sub">From the Internet Archive. Each one opens a reading page.</p>
+</section>
+${block('Manuals', rows.map((r) => read(r.url, r.title)))}${more}`;
+  return respond({ title: `${brand} manuals | Manuals`, description: `${brand} manuals in the library.`, body, noindex: true }, theme);
 }
