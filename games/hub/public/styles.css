@@ -43,12 +43,16 @@ button:disabled{opacity:.5;cursor:default}
 /* the front: the band runs the width of the screen, straight on from the top bar, with the pieces of a game night */
 .top{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;position:relative;isolation:isolate;background:var(--band);margin-inline:calc(-1 * var(--f-margin));padding:0 var(--f-margin) var(--f-s6)}
 .lead-art{display:block;width:100%;height:auto;max-height:34svh;object-fit:contain}
+/* the pieces can be pushed: their canvas covers the stage from edge to edge, and up and down still scrolls the page */
+.stage{position:relative;margin-inline:calc(-1 * var(--f-margin));padding-inline:var(--f-margin)}
+.stage-live{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .top h1{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin-top:var(--f-s2)}
 @media (min-width:60rem){
   .top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);grid-template-rows:1fr auto auto auto 1fr;padding:var(--f-s6) var(--f-margin) var(--f-s7)}
   .top>*{grid-column:1}
   .top>h1{grid-row:2}.top>.players{grid-row:3}.top>.top-row{grid-row:4}
-  .top>.lead-art{grid-column:2;grid-row:1 / -1;align-self:center;max-height:26rem}
+  .top>.stage{grid-column:2;grid-row:1 / -1;align-self:stretch;display:grid;align-items:center;margin-block:calc(-1 * var(--f-s6)) calc(-1 * var(--f-s7));margin-left:0;padding-left:0}
+  .lead-art{max-height:26rem}
 }
 /* players: the one quick filter. The chosen one is filled, the rest are plain words. */
 .players{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1);margin-top:var(--f-s4)}
@@ -83,8 +87,7 @@ button:disabled{opacity:.5;cursor:default}
 .pick-top .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-small)}
 .pick-name{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em}
 .pick-tag{font-size:var(--f-fs-body);line-height:1.4}
-.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s1) var(--f-s5)}
-.facts li{font-size:var(--f-fs-small);line-height:1.3}
+.pick .glance{justify-content:flex-start;column-gap:var(--f-s4);color:var(--f-ink)}
 .pick-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s3)}
 .pick-actions .f-btn--primary{flex:1 1 auto;text-decoration:none}
 .tonight{margin-top:calc(-1 * var(--f-s6))}
@@ -100,7 +103,7 @@ button:disabled{opacity:.5;cursor:default}
   .top{padding-bottom:var(--f-s4)}
   .pick{padding:var(--f-s4) 0 var(--f-s5)}
   .pick-actions{margin-top:var(--f-s2)}
-  .pick .facts{display:none}
+  .pick .glance{order:1;margin-top:var(--f-s2)}
 }
 /* A short phone (360x640): drop the pick's cover and shrink the lead picture further so Play still shows. */
 @media (max-width:47.99rem) and (max-height:44rem){
@@ -125,6 +128,8 @@ button:disabled{opacity:.5;cursor:default}
 .shelf--rows{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:var(--f-s2)}
 @media (min-width:40rem){.shelf--rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:64rem){.shelf--rows{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:64rem){.shelf--rows .box--row .cover{width:4.5rem}}
+@media (min-width:64rem){[data-shelf="helpers"] .shelf--rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* a game: its object, its name and two quiet lines. No border and no box; the lift and shadow are the hover and press only. */
 .box{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--f-bg);color:var(--f-ink);border:0;border-radius:var(--f-r-inset);
@@ -132,11 +137,19 @@ button:disabled{opacity:.5;cursor:default}
 .box .cover{aspect-ratio:5/4}
 .box .cap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:var(--f-s2) var(--f-s1)}
 .box .name{font-weight:800;font-size:var(--f-fs-body);line-height:1.2;letter-spacing:-.01em;overflow-wrap:break-word}
-.box .note,.box .off{font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
+.box .note{font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
+/* at a glance: icon and a word or number, wrapping as the tile narrows */
+.glance{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s1) var(--f-s3);font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
+.box .glance{margin-top:var(--f-s1)}
+.fact{display:inline-flex;align-items:center;gap:var(--f-s1)}
+.ic{flex:none}
+/* on a tile the devices take their own line, so every tile reads in the same order */
+.box:not(.box--row) .fact--devices{flex-basis:100%;justify-content:center}
 .box--row{flex-direction:row;align-items:center}
 .box--row .cover{aspect-ratio:5/4;flex:none;width:6rem}
 .box--row .cover .mark{width:58%}
-.box--row .cap{align-items:flex-start;text-align:left;justify-content:center;padding:var(--f-s2) var(--f-s3)}
+.box--row .glance{justify-content:flex-start}
+.box--row .cap{min-width:0;flex:1;align-items:flex-start;text-align:left;justify-content:center;padding:var(--f-s2) var(--f-s3)}
 .box:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 /* the details sheet: the kit's <dialog class="f-sheet">, with the game's cover, the about line, the facts and Play */
