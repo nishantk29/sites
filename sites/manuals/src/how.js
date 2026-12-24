@@ -51,7 +51,7 @@ export const howTitle = (h) => `How ${h.name} works`;
 
 // The drawing with its numbers on it. The ink is the still; public/ink/how-play.js moves it.
 function figure(h) {
-  const marks = h.marks.map(([x, y], i) => `<g class="how__mark"><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}">${i + 1}</text></g>`).join('');
+  const marks = h.marks.map(([x, y], i) => `<g class="how__mark"><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}" font-size="27">${i + 1}</text></g>`).join('');
   return `<figure class="how__fig">
   <svg class="how__art" data-how="${h.art}" viewBox="${h.view.join(' ')}" role="img" aria-label="${h.label}"><use href="/art/${h.art}.svg#ink"/>${marks}</svg>
   <button class="nk-btn nk-btn--secondary how__replay" type="button" hidden>Watch it work</button>

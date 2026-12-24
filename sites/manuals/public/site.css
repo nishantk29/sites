@@ -201,10 +201,10 @@ main p a{text-decoration-line:underline}
 .how__art{display:block;width:100%;height:auto;aspect-ratio:540/428;fill:currentColor}
 .how__replay{border:2px solid var(--ink)}
 .how__mark circle{fill:var(--ink)}
-.how__mark text{fill:var(--bg);font-size:27px;font-weight:700;text-anchor:middle}
+.how__mark text{fill:var(--bg);font-weight:700;text-anchor:middle}
 .how__steps,.how__notes,.how__dates{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4);max-width:36rem}
 .how__steps{counter-reset:how}
-.how__steps li{counter-increment:how;position:relative;padding-left:2.75rem}
+.how__steps li{counter-increment:how;position:relative;padding-left:var(--tap)}
 .how__steps li::before{content:counter(how);position:absolute;left:0;top:0;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--w-strong)}
 .how__steps strong,.how__notes strong{display:block}
 .how__dates strong{margin-right:var(--s2)}
