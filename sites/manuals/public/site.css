@@ -143,8 +143,11 @@ h1,h2{text-wrap:pretty}
 .row__from{grid-area:from;justify-self:end;text-align:right}
 .row__go{grid-area:go;color:var(--ink-3)}
 @media (min-width:48rem){
-  .row{grid-template-columns:minmax(0,1fr) 14rem 5rem 12rem auto;grid-template-areas:"name kind docs from go";column-gap:var(--s5)}
+  .row{grid-template-columns:minmax(0,1fr) 8rem 4rem 9rem auto;grid-template-areas:"name kind docs from go";column-gap:var(--s4)}
   .row__from{justify-self:start;text-align:left}
+}
+@media (min-width:64rem){
+  .row{grid-template-columns:minmax(0,1fr) 14rem 5rem 12rem auto;column-gap:var(--s5)}
 }
 
 /* A manual: what it is, the name it saves as, and the buttons. */
@@ -204,3 +207,5 @@ main p a{text-decoration-line:underline}
 .chips a[aria-current]{font-weight:700;background:var(--go);color:var(--go-ink);text-decoration:none}
 .sub a{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 .narrow{max-width:40rem}.narrow .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name kind go"}
+.also{margin:0 0 var(--s3);color:var(--ink-3);font-size:var(--fs-sub)}
+.also a{display:inline-block;min-height:44px;line-height:44px;margin-left:var(--s3);color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}

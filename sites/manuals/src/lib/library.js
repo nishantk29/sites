@@ -56,11 +56,28 @@ export const titleFor = async (db, url) => (await db.prepare('SELECT title FROM 
 // One brand's manuals, in id order. Ids start with "<brand slug>/", so this is a range on the primary key; "0" sorts just after "/".
 export async function brandDocs(db, slug, after = '', limit = 50, device = null) {
   const from = after > `${slug}/` ? after : `${slug}/`;
-  // A kind narrows inside the brand's own id range. Brands are a few thousand rows at most, so this stays small.
+  // Ids run `brand/model|kind|source`, so one model's documents sit side by side. Read a little past the page so a
+  // model is never cut in half, then show one line per model with its other documents under it. Nothing is hidden or deleted.
+  const take = limit + 30;
   const { results } = device === null
-    ? await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, limit + 1).all()
-    : await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 AND COALESCE(device, \'\') = ?4 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, limit + 1, device).all();
-  return { rows: results.slice(0, limit), next: results.length > limit ? results[limit - 1].id : '' };
+    ? await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, take).all()
+    : await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 AND COALESCE(device, \'\') = ?4 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, take, device).all();
+  const groups = [];
+  for (const r of results) {
+    const key = r.id.split('|')[0];
+    const g = groups[groups.length - 1];
+    if (g && g.key === key) g.rows.push(r); else groups.push({ key, rows: [r] });
+  }
+  const cut = results.length === take; // the last model may continue past what we read
+  const whole = cut && groups.length > 1 ? groups.slice(0, -1) : groups;
+  const shown = whole.slice(0, limit);
+  const rows = shown.map((g) => {
+    const main = g.rows.find((r) => r.kind === 'user-manual') ?? g.rows[0];
+    return { ...main, also: g.rows.filter((r) => r !== main).map((r) => ({ kind: r.kind, url: r.url })) };
+  });
+  const lastRows = shown.length ? shown[shown.length - 1].rows : [];
+  const next = (whole.length > limit || cut) && lastRows.length ? lastRows[lastRows.length - 1].id : '';
+  return { rows, next };
 }
 
 // Where a long list can be entered: the first three characters of the model numbers in a brand (inside one kind when

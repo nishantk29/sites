@@ -307,11 +307,12 @@ ${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
 }
 
 // One library manual as a row: the whole row opens its reading page.
-const libraryRow = (r) => `<li><a class="row" href="/read/${esc(r.url.split('/details/')[1])}">
+const readHref = (url) => `/read/${esc(url.split('/details/')[1])}`;
+const libraryRow = (r) => `<li><a class="row" href="${readHref(r.url)}">
   <span class="row__name">${esc(r.title)}</span>
   <span class="row__kind">${esc(TYPE_LABEL[r.kind] ?? r.kind)}</span>
   <span class="row__from">Internet Archive scan</span>${CHEVRON}
-</a></li>`;
+</a>${r.also?.length ? `<p class="also">Also for this model: ${r.also.map((d) => `<a href="${readHref(d.url)}">${esc(TYPE_LABEL[d.kind] ?? d.kind)}</a>`).join(' ')}</p>` : ''}</li>`;
 
 // library: { rows, next } is the library's share for this brand (null when it has none), `slug` for the next-page link.
 // kinds: [{ slug, label, count }] the brand makes; kind: the one chosen ({ slug, label }) or null.

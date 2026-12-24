@@ -132,3 +132,19 @@ test('kinds: the group lists its kinds by size with the unsorted rest last, and 
   assert.equal(kindBySlug('dishwashers').group, 'kitchen');
   for (const [slug, , group, tip] of KINDS) assert.ok(GROUPS.some((g) => g.slug === group) && tip.length > 10, slug);
 });
+
+test('a brand lists one line per model, with the model\'s other documents under it, and nothing is dropped', async () => {
+  const d = d1();
+  const put = (id, kind, n) => d.db.prepare('INSERT INTO docs (id, brand, brand_slug, model, model_key, type, kind, title, source, url) VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, 'Aiwa', 'aiwa', 'M', 'm', 'Audio and DJ', kind, `Aiwa ${n} ${kind}`, 'internet-archive', `https://archive.org/details/${n}-${kind}`);
+  put('aiwa/a00|service-manual|internet-archive', 'service-manual', 'a00');
+  put('aiwa/a00|user-manual|internet-archive', 'user-manual', 'a00');
+  put('aiwa/a00|spec-sheet|internet-archive', 'spec-sheet', 'a00');
+  for (let i = 2; i <= 60; i += 1) put(`aiwa/a${String(i).padStart(2, '0')}|user-manual|internet-archive`, 'user-manual', `a${i}`);
+  const first = await brandDocs(d, 'aiwa', '', 50);
+  assert.equal(first.rows.length, 50);
+  assert.equal(first.rows[0].kind, 'user-manual');
+  assert.deepEqual(first.rows[0].also.map((x) => x.kind).sort(), ['service-manual', 'spec-sheet']);
+  const rest = await brandDocs(d, 'aiwa', first.next, 50);
+  assert.equal(first.rows.length + rest.rows.length, 60);
+  assert.equal(rest.next, '');
+});
