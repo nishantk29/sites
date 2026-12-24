@@ -36,8 +36,7 @@
    "body": "agencies",
    "does": "The school system hires teachers and builds or converts rooms.",
    "s": [
-    "plan",
-    "class"
+    "plan"
    ]
   },
   {
@@ -142,12 +141,6 @@
    "publisher": "News 12",
    "url": "https://bronx.news12.com/2026/06/12/nyc-unveils-class-size-plan-delays-full-compliance-to-2030-amid-cost-and-space-challenges/2j9FW3zNtQwMZAPlx6tJnI",
    "date": "2026-06-12"
-  },
-  "class": {
-   "title": "Annual report on the State class size caps",
-   "publisher": "NYC Public Schools",
-   "url": "https://infohub.nyced.org/docs/default-source/default-document-library/annual-report-on-implementation.pdf",
-   "date": "2026-11-16"
   },
   "budget:charter254": {
    "title": "City Charter, sections 254 and 255: adoption and veto",

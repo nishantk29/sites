@@ -116,7 +116,7 @@ const goBack = (fallback) => { if (stack.depth > 0) history.back(); else { S.scr
 // Where the browser's Back lands: the screen the history entry names.
 function backTo(screen) {
   // Back in an online game in progress opens its Host menu, so Back never drops the room.
-  if (inRoom() && S.screen === 'play' && S.st?.game) { stack.push('play'); document.querySelector('.f-menu-btn')?.click(); return; }
+  if (inRoom() && S.screen === 'play' && S.st?.game) { stack.push('play'); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); return; }
   const kept = { how: true, play: !!(S.game || S.st?.game), lobby: !!S.st, setup: !inRoom() };
   if (kept[screen]) { S.screen = screen; render(); return; }
   goHome();

@@ -25,24 +25,24 @@
   },
   {
    "body": "governor",
-   "does": "The State is CUNY’s other main funder.",
+   "does": "The State also funds CUNY, including the four-year colleges.",
    "s": [
-    "cuny"
+    "nys"
    ]
   },
   {
    "body": "legislature",
-   "does": "Would have to fund any tuition change at the four-year colleges.",
+   "does": "Writes the State law on tuition. CUNY’s trustees set the rate under it.",
    "s": [
-    "cuny"
+    "edn"
    ]
   }
  ],
  "money": [
   {
-   "text": "The fiscal 2027 budget added $39.4 million for community colleges, according to CUNY’s audited accounts.",
+   "text": "The CUNY faculty union reports that the City made $15 million permanent for community college operating budgets in the fiscal 2027 budget.",
    "s": [
-    "cuny"
+    "psc"
    ]
   },
   {
@@ -56,8 +56,7 @@
   "asOf": "2026-12-24",
   "text": "No law or budget makes tuition free. The transit card trial is small: about 54,000 students met the rules for it.",
   "s": [
-   "council",
-   "cuny"
+   "council"
   ]
  },
  "for": [
@@ -92,7 +91,6 @@
   {
    "text": "We found no current official estimate of what free tuition at CUNY would cost.",
    "s": [
-    "cuny",
     "council"
    ]
   }
@@ -108,12 +106,6 @@
    "url": "https://council.nyc.gov/press/2026/09/28/3264/",
    "date": "2026-09-28"
   },
-  "cuny": {
-   "title": "CUNY financial statements, fiscal 2026",
-   "publisher": "City University of New York",
-   "url": "https://www.cuny.edu/main/wp-content/uploads/sites/4/page-assets/about/administration/offices/budget-and-finance/2026-The-City-University-of-New-York-FS-Final.pdf",
-   "date": "2026-10-30"
-  },
   "rock": {
    "title": "Tuition-free SUNY and CUNY: who benefits, who doesn’t",
    "publisher": "Rockefeller Institute of Government",
@@ -124,6 +116,21 @@
    "title": "City Charter, section 236: the preliminary budget",
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "nys": {
+   "title": "City University of New York, executive budget for 2025-26",
+   "publisher": "New York State Division of the Budget",
+   "url": "https://www.budget.ny.gov/pubs/archive/fy26/ex/agencies/appropdata/CityUniversityofNewYork.html"
+  },
+  "edn": {
+   "title": "Education Law, section 6206",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/EDN/6206"
+  },
+  "psc": {
+   "title": "PSC statement on the fiscal 2027 New York City budget",
+   "publisher": "Professional Staff Congress, the CUNY faculty union",
+   "url": "https://psc-cuny.org/news-events/psc-statement-on-the-fy27-new-york-city-budget/"
   }
  }
 }

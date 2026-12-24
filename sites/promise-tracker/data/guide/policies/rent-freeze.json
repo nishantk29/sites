@@ -49,10 +49,9 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "The board voted on June 25, 2026 for 0% on one-year and two-year leases starting from October 1, 2026 to September 30, 2027. A judge upheld the vote on November 25. Owners have appealed.",
+  "text": "The board voted on June 25, 2026 for 0% on one-year and two-year leases starting from October 1, 2026 to September 30, 2027. A judge upheld the vote in November. Owners appealed on December 16.",
   "s": [
    "order",
-   "court",
    "appeal"
   ]
  },
@@ -127,12 +126,6 @@
    "title": "About the Rent Guidelines Board",
    "publisher": "Rent Guidelines Board",
    "url": "https://rentguidelinesboard.cityofnewyork.us/about"
-  },
-  "court": {
-   "title": "Court decision on the rent freeze, New York County",
-   "publisher": "New York State Unified Court System",
-   "url": "https://iapps.courts.state.ny.us/fbem/DocumentDisplayServlet?documentId=DleFpuB2%2FBIfs_PLUS_DyMNjitw==&system=prod",
-   "date": "2026-11-25"
   },
   "appeal": {
    "title": "Landlords appeal court ruling that upheld the rent freeze",

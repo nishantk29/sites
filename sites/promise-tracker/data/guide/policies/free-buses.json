@@ -66,12 +66,6 @@
    "s": [
     "ibo"
    ]
-  },
-  {
-   "text": "The MTA has promised its lenders that its income will cover its debts and running costs, so lost fares need a replacement.",
-   "s": [
-    "disclosure"
-   ]
   }
  ],
  "now": {
@@ -168,12 +162,6 @@
    "title": "Public Authorities Law, section 1205",
    "publisher": "New York State Senate",
    "url": "https://www.nysenate.gov/legislation/laws/PBA/1205"
-  },
-  "disclosure": {
-   "title": "2026 combined continuing disclosure filing for MTA bonds",
-   "publisher": "Metropolitan Transportation Authority, via MSRB",
-   "url": "https://emma.msrb.org/P22030963.pdf",
-   "date": "2026-07-20"
   },
   "pilot": {
    "title": "Fare-free bus pilot: one-year evaluation",

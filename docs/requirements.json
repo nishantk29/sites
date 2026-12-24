@@ -1507,7 +1507,7 @@
     {
       "id": "R-169",
       "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
-      "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
+      "source": "owner asks 2026-12-23 and 2026-12-24",
       "scope": "all",
       "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
@@ -1515,7 +1515,7 @@
     },
     {
       "id": "R-170",
-      "rule": "The homepage says why the site is called Hate the Spurs in one short line: \"Why the name? I'm an Arsenal fan.\"",
+      "rule": "The foot of the homepage says \"COYG\", centred, in hand-drawn three-line Art Deco letters (replaces the \"Why the name?\" line).",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "sites/sites-hub/test/build.test.js",
@@ -1551,6 +1551,78 @@
     },
     {
       "id": "R-174",
+      "rule": "Battles, the reading section under each page (all ten pages): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-175",
+      "rule": "Battles on a phone held sideways: Back, Play and Next are on the first screen, in a bar pinned to the foot of the picture's column, on every battle page.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-176",
+      "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/table-tools/test/shape.test.js",
+      "status": "enforced",
+      "note": "Released on the owner's yes, 2026-12-24. Still not listed on Game Night."
+    },
+    {
+      "id": "R-177",
+      "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/table-tools/test/games.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-178",
+      "rule": "Power is a place to learn about the grid, power and everything related, with new policies and how things work placed within the content rather than as separate sections; every fact has a source link and date",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-179",
+      "rule": "Retire secrethitler.hatethespurs.com; The Gilded Chamber answers only at gildedchamber and gilded.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/hosts/test/hosts.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-180",
+      "rule": "NYC Trains shows a route as a transfer or arrival at a station only when it is regular daytime service there; late-night, evening and track-work detours are left out (Q line shows only Q at 72, 86 and 96 St; DeKalb Av shows B, Q and R)",
+      "source": "coordinator report 2026-12-23, checked against the MTA",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/regular-service.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-181",
+      "rule": "NYC Trains directions send only what a person typed (an address) to NYC Planning Labs' GeoSearch; a visitor's location is used in the page and never stored or sent; entrances are saved into the site at build time",
+      "source": "owner ask 2026-12-22 (no collecting visitors' locations)",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/directions.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-182",
       "rule": "Policy Receipts becomes a guide to how New York City is governed and what each of the mayor's policies would take, with no scoreboard, every statement sourced and dated; the live tracker stays until the owner approves a preview",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1559,7 +1631,7 @@
       "note": ""
     },
     {
-      "id": "R-175",
+      "id": "R-183",
       "rule": "The New York government guide is named Upstream and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
       "source": "owner choice 2026-12-24",
       "scope": "all",

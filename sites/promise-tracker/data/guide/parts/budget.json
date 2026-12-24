@@ -71,10 +71,10 @@
    {
     "when": "Due by June 5",
     "who": "City Council",
-    "text": "Votes. If there is no budget by then, the old one and its tax rate carry over until there is. In 2026 the Council adopted it on June 30.",
+    "text": "Votes. If there is no budget by then, the old one and its tax rate carry over until there is. In 2026 the mayor and the Speaker reached their deal on June 30.",
     "s": [
      "charter254",
-     "sp"
+     "deal"
     ]
    },
    {
@@ -218,10 +218,11 @@
    "publisher": "NYC Comptroller",
    "url": "https://comptroller.nyc.gov/reports/a-stronger-fiscal-framework-for-new-york-city"
   },
-  "sp": {
-   "title": "Research update: New York City fiscal 2027 bonds",
-   "publisher": "S&P Global Ratings",
-   "url": "https://www.spglobal.com/ratings/en/regulatory/article/-/view/sourceId/101699067"
+  "deal": {
+   "title": "Mayor Mamdani and Speaker Menin reach handshake agreement on a balanced budget",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/06/mayor-mamdani--speaker-menin-reach-handshake-agreement-on-balanc",
+   "date": "2026-06-30"
   }
  }
 }

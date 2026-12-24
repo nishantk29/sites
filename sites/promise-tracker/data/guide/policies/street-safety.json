@@ -98,6 +98,12 @@
    "s": [
     "blog"
    ]
+  },
+  {
+   "text": "Some drivers told CBS News that 15 mph is too slow.",
+   "s": [
+    "cbs"
+   ]
   }
  ],
  "unclear": [
@@ -121,10 +127,10 @@
    "date": "2026-03-16"
   },
   "streets": {
-   "title": "NYC Streets Plan, 2027 to 2031",
-   "publisher": "NYC Department of Transportation",
-   "url": "https://www.nyc.gov/html/dot/downloads/pdf/nyc-streets-plan.pdf",
-   "date": "2026-11-30"
+   "title": "Mamdani unveils sweeping five-year NYC streets plan",
+   "publisher": "6sqft",
+   "url": "https://www.6sqft.com/mamdani-unveils-sweeping-five-year-nyc-streets-plan-inspired-by-cities-around-the-world/",
+   "date": "2026-12-01"
   },
   "sept": {
    "title": "Hundreds of new 15 mph slow zones",
@@ -153,6 +159,11 @@
    "title": "Fordham Road project presentation to Bronx Community Board 6",
    "publisher": "NYC Department of Transportation",
    "url": "https://www.nyc.gov/html/dot/downloads/pdf/fordham-rd-sedgwick-ave-bronx-river-pkwy-cb6-may2026.pdf"
+  },
+  "cbs": {
+   "title": "NYC schools get 15 mph zones",
+   "publisher": "CBS News New York",
+   "url": "https://www.cbsnews.com/newyork/news/nyc-schools-15-mph-zones-zohran-mamdani"
   }
  }
 }

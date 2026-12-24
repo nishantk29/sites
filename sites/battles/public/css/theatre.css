@@ -82,7 +82,8 @@ main.battle { padding: 0; }
 @media (min-width: 900px) { .prose__side { border: 0; background: transparent; padding: 0; position: static; } }
 .prose__side td { white-space: normal; }
 .prose__side tbody th { width: 52%; }
-.k { border: 0; border-radius: 999px; }
+/* A ring in the page's ink round each key dot, so a faction colour close to the page colour (the French blue on Austerlitz's blue) still shows. */
+.k { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 999px; }
 
 /* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
    rule in the battle's colour. No art. */
@@ -142,4 +143,19 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
   .theatre .title h1 { font-size: 22px; }
   .theatre .chapter h2 { font-size: 20px; }
   .theatre > .title { padding-block: var(--s2); }
+}
+/* A phone on its side: the page scrolls under the pinned picture, so the three buttons are a bar pinned to the foot of the column,
+   as on an upright phone, and Play is on the first screen however long the telling is. The bar spans the column and rests at its
+   end; the slider and the small row take a row each above it, and the small row leaves room for the bar. The column's rule is one line
+   down its left edge. */
+@media (min-width: 600px) and (max-height: 559px) {
+  .theatre { --play-bar: 70px; grid-template-rows: auto 1fr auto auto; }
+  .theatre > .stage { grid-area: 1 / 1 / 5 / 2; }
+  .theatre > .controls { display: contents; }
+  .theatre::before { content: ""; grid-area: 1 / 2 / 5 / 3; border-left: 2px solid var(--accent); pointer-events: none; }
+  .theatre .scrub, .theatre .controls__row--small { padding-inline: var(--pad); }
+  .theatre .scrub { grid-area: 3 / 2; padding-block: var(--s1) 0; }
+  .theatre .controls__row--small { grid-area: 4 / 2; padding-block: 0 calc(var(--play-bar) + var(--s2)); }
+  .theatre .controls__row:first-child { grid-area: 1 / 2 / 5 / 3; align-self: end; position: sticky; bottom: 0; z-index: 2; box-sizing: border-box; min-height: var(--play-bar);
+    padding: var(--s2) var(--pad); border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); background: var(--deep); }
 }
