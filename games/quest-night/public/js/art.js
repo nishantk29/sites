@@ -2,7 +2,7 @@
 // 64x64 viewBox, single colour (currentColor) so they take the side colours from CSS.
 const A = {
   crown: '<path d="M8 47 12 21l11 12 9-19 9 19 11-12 4 26z"/><rect x="8" y="50" width="48" height="6" rx="2"/><circle cx="12" cy="18" r="3.2"/><circle cx="32" cy="11" r="3.2"/><circle cx="52" cy="18" r="3.2"/><path d="M29 40h6v5h-6z" fill-opacity=".45"/>',
-  chalice: '<path d="M17 8h30c0 15-6 24-15 26C23 32 17 23 17 8zm5 4c.6 9 4 15 10 17-3-4-5-10-5-17z"/><rect x="29.5" y="33" width="5" height="12" rx="1.5"/><path d="M19 56c0-6 6-10 13-10s13 4 13 10z"/>',
+  chalice: '<rect x="14" y="6" width="5" height="52" rx="2"/><path d="M19 9l35 12-35 13z"/><path d="M6 58c3-7 7-10 11-10s8 3 11 10z"/>',
   broken: '<path d="M32 3l4.5 7-2 15-5-1.2L27.5 10z"/><path d="m29.6 27.4 5.6 1.3-1.1 9.6h-6.2z" transform="rotate(8 31 33)"/><rect x="17" y="39" width="30" height="5" rx="2.5"/><rect x="29.5" y="44" width="5" height="11" rx="1.5"/><circle cx="32" cy="58.5" r="3.5"/><path d="M24 24l-5 3 3-6zm16 5 6 1-5-4z" fill-opacity=".6"/>',
   lantern: '<circle cx="32" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M22 14h20l-3 6H25z"/><path d="M24 22h16l3 26H21z" fill-opacity=".35"/><path d="M24 22h16l3 26H21zm3 3-2 20h14l-2-20z" fill-rule="evenodd"/><path d="M32 29c4 5 4 9 0 12-4-3-4-7 0-12z"/><path d="M18 50h28v6H18z"/>',
   good: '<path d="M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12z" fill-opacity=".22"/><path d="M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12zm0 5L14 15v15c0 12 8 21 18 25 10-4 18-13 18-25V15z" fill-rule="evenodd"/><circle cx="32" cy="29" r="6"/><path d="M32 16v5M32 37v5M19 29h5M40 29h5M23 20l3.5 3.5M37.5 34.5 41 38M23 38l3.5-3.5M37.5 23.5 41 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',

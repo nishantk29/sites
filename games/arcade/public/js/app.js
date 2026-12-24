@@ -27,7 +27,7 @@ let updateWaiting = null;
 const stack = backStack({ onBack: () => { leaveRun(); show('home'); } });
 const toHome = () => { leaveRun(); stack.reset(); show('home'); };
 guardLeave({ inProgress: () => !!run && (run.state === 'playing' || run.state === 'paused'), goHome: toHome });
-const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { home: 'Arcade home', newRound: 'Restart', end: 'Quit game' } };
+const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { home: 'Arcade home', newRound: 'Restart', end: 'Quit game' }, hints: { home: '', newRound: '' } };
 
 function leaveRun() {
   if (run) { run.navAbort?.abort(); run.loop?.stop(); removeEventListener('keydown', run.onKey); removeEventListener('keyup', run.onKeyUp); }
@@ -46,7 +46,8 @@ function home() {
     return h('li', { class: 'ar-tile', style: `--tile:${d.accent}` },
       h('div', { class: 'ar-tile__top' }, h('span', { class: 'ar-emblem', 'aria-hidden': 'true' }, svg(d.emblem)),
         h('div', {}, h('h2', { class: 'ar-tile__name' }, d.name), h('p', { class: 'ar-tile__tag' }, d.tag))),
-      h('p', { class: 'ar-tile__best' }, lp ? (stars ? `Level ${lp.unlocked()} of ${LEVELS} · ${stars} stars` : `${LEVELS} levels`) : best ? `Best ${fmt(best)}` : 'No score yet', last === d.id ? ' · Last played' : ''),
+      // Progress shows once there is some; a new player sees the games, not nine copies of "300 levels".
+      (lp ? stars : best) || last === d.id ? h('p', { class: 'ar-tile__best' }, lp ? (stars ? `Level ${lp.unlocked()} of ${LEVELS} · ${stars} stars` : '') : best ? `Best ${fmt(best)}` : '', last === d.id ? `${stars || best ? ' · ' : ''}Last played` : '') : null,
       h('div', { class: 'ar-tile__acts' },
         h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-play': d.id, onclick: () => openGame(d.id) }, `Play ${d.name}`)));
   }));
@@ -55,8 +56,8 @@ function home() {
   const lastDef = byId(last);
   const pick = () => openGame(GAMES[Math.floor(Math.random() * GAMES.length)].id);
   const hero = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-    title: 'Arcade',
-    tagline: 'Nine original games. They save to your phone and play with no signal.',
+    title: 'Nine games for a spare minute',
+    tagline: 'All original. They save to this device and play with no signal.',
     emblem: '<span class="ar-art"></span>',
     facts: [`${GAMES.length} games`, `${LEVELS} levels each`],
     primary: lastDef ? { label: `Continue with ${lastDef.name}`, act: 'continue' } : { label: 'Pick a game for me', act: 'continue' },
@@ -141,7 +142,18 @@ function setOverlay(...kids) {
   // The game's keys wait while a card is up, so Play is the only live thing on screen.
   document.querySelector('.ar-game')?.toggleAttribute('data-card', kids.length > 0);
 }
-const howList = () => h('ol', { class: 'f-rules ar-rules' }, ...run.mod.meta.how.map((t) => h('li', {}, t)));
+// Rules lead with touch. The key line shows only where a keyboard is the likely input (a fine pointer).
+const finePointer = () => matchMedia('(pointer: fine)').matches;
+const howList = () => h('details', { class: 'ar-how' }, h('summary', {}, 'How to play'),
+  h('ol', { class: 'f-rules ar-rules' }, ...run.mod.meta.how.map((t) => h('li', {}, t)),
+    run.mod.meta.keyHelp && finePointer() ? h('li', {}, run.mod.meta.keyHelp) : null));
+// The rules stay open when they fit under the buttons; on a short screen they fold to one line instead of being cut off.
+function settleHow() {
+  const d = run.overlay.querySelector('.ar-how');
+  if (!d) return;
+  d.open = true;
+  if (run.overlay.scrollHeight > run.overlay.clientHeight + 1) d.open = false;
+}
 
 function ready() {
   const { def, mod } = run;
@@ -160,9 +172,12 @@ function ready() {
   setBest();
   const lv = run.prog;
   if (lv) bestEl.textContent = `Level ${run.level} of ${LEVELS}${lv.get().best[run.level] ? ` · best ${fmt(lv.get().best[run.level])}` : ''}`;
-  setOverlay(panel(h('h1', { class: 'ar-panel__title' }, def.name), ...rows, bestEl, howList(),
+  // The buttons come before the rules, so Play is on screen on the shortest phone and the rules scroll below it.
+  setOverlay(panel(h('h1', { class: 'ar-panel__title' }, def.name), ...rows, bestEl,
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-start', onclick: begin }, lv ? (lv.get().stars[1] || run.level > 1 ? `Continue: level ${run.level}` : 'Play level 1') : 'Play'),
-    lv ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-levels', onclick: () => levelSelect(Math.ceil(run.level / 30) - 1) }, 'Choose level') : null));
+    lv ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-levels', onclick: () => levelSelect(Math.ceil(run.level / 30) - 1) }, 'Choose level') : null,
+    howList()));
+  settleHow();
   document.getElementById('ar-score').textContent = 'Score 0';
   document.getElementById('ar-best').textContent = ''; paintInfo('');
   run.g = null; paintOnce();
@@ -213,9 +228,11 @@ function finish() {
       g.cleared ? h('p', { class: 'ar-panel__stars', 'aria-label': `${g.stars} of 3 stars` }, stars) : null,
       h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, g.cleared && g.score > was ? 'New best for this level' : was ? `Level best ${fmt(was)}` : 'Not cleared yet'),
       g.cleared && n < LEVELS ? h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-next', onclick: next }, `Next level ${n + 1}`) : null,
-      h('button', { type: 'button', class: `f-btn f-btn--${g.cleared ? 'secondary' : 'primary'}`, id: 'ar-again', onclick: begin }, g.cleared ? 'Replay' : 'Try again'),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+      // One main button; the others sit quietly in a row. "Back to the arcade" is the header logo and menu.
+      g.cleared ? null : h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-again', onclick: begin }, 'Try again'),
+      h('div', { class: 'ar-panel__row' },
+        g.cleared ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-again', onclick: begin }, 'Replay') : null,
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level')), updateWaiting ? updateBar() : null));
     return;
   }
   const record = db.submit(key, g.score);
@@ -234,26 +251,28 @@ function levelSelect(page = 0) {
   for (let n = page * 30 + 1; n <= Math.min(LEVELS, page * 30 + 30); n++) {
     const locked = n > open, st = Math.min(3, p.stars[n] || 0);
     const b = h('button', { type: 'button', class: 'ar-lv', 'data-level': n, disabled: locked, 'aria-label': locked ? `Level ${n}, locked` : `Level ${n}${st ? `, ${st} stars` : ''}`, 'data-state': locked ? 'locked' : st ? 'done' : 'open' },
-      h('span', { class: 'ar-lv__n' }, String(n)), h('span', { class: 'ar-lv__s', 'aria-hidden': 'true' }, locked ? '·' : '★'.repeat(st) || '–'));
+      h('span', { class: 'ar-lv__n' }, String(n)), h('span', { class: 'ar-lv__s', 'aria-hidden': 'true' }, '★'.repeat(locked ? 0 : st)));
     b.addEventListener('click', () => { run.level = n; ready(); });
     cells.push(h('li', {}, b));
   }
   setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Levels'), h('p', { class: 'ar-panel__best' }, `${Math.min(open, LEVELS)} open of ${LEVELS}`),
     h('ul', { class: 'ar-lvgrid' }, ...cells),
     h('div', { class: 'ar-pager' },
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', disabled: page === 0, onclick: () => levelSelect(page - 1) }, 'Back'),
-      h('span', { class: 'ar-pager__n' }, `${page * 30 + 1}-${Math.min(LEVELS, page * 30 + 30)}`),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary', disabled: page === pages - 1, onclick: () => levelSelect(page + 1) }, 'More')),
+      page === 0 ? h('span') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(page - 1) }, 'Back'),
+      h('span', { class: 'ar-pager__n' }, `${page * 30 + 1} to ${Math.min(LEVELS, page * 30 + 30)}`),
+      page === pages - 1 ? h('span') : h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(page + 1) }, 'More')),
     h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: ready }, `Play level ${run.level}`)));
+  run.overlay.scrollTop = 0; // the picker opens at its title, not wherever the last card was scrolled
 }
 
 function pause() {
   if (!run || run.state !== 'playing') return;
   run.release(); // a button or finger held now is let go, as its release will not reach a paused game
   run.state = 'paused'; run.loop.stop(); run.g.draw(run.ctx);
-  setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Paused'), howList(),
+  setOverlay(panel(h('h2', { class: 'ar-panel__title' }, 'Paused'),
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-resume', onclick: resume }, 'Resume'),
-    h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Quit to the arcade')));
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Quit to the arcade'), howList()));
+  settleHow();
 }
 function resume() { if (run?.state === 'paused') { run.state = 'playing'; setOverlay(); run.loop.start(); } }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });

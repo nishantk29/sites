@@ -3,8 +3,6 @@
     { "file": "docs/requirements.json", "reason": "The ledger entry for this rule lists the banned names." },
     { "file": "docs/requirements.md", "reason": "Generated from the ledger, which lists the banned names." },
     { "file": "scripts/banned-names.test.mjs", "reason": "The check itself holds the list." },
-    { "file": "games/property-deal/test/names.test.js", "reason": "Property Deal's own test bans these names; it has to spell them." },
-    { "file": "sites/promise-tracker/data/congress/bills.json", "reason": "Congressional bill titles from the public record; the word is not ours." },
-    { "file": "sites/promise-tracker/data/congress/bills-summaries/part-0.json", "reason": "Congressional bill summaries from the public record." }
+    { "file": "games/property-deal/test/names.test.js", "reason": "Property Deal's own test bans these names; it has to spell them." }
   ]
 }

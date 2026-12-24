@@ -30,6 +30,13 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 5. **Motion** uses the kit durations and easing, transform and opacity only, nothing over 400 ms, and none under reduced
    motion or with Animations off.
 
+## Hosting screens (2026-12-23)
+
+- Step 1 is the room code card (code, QR, link), who has joined, a line to seat someone without a phone, and Next. No table,
+  tabs or second copy of the code. On a laptop all of it shows without scrolling.
+- The table comes in from step 2, the log from night 1.
+- No "Install app" offer during setup, joining or play (`html[data-pwa-quiet="1"]`).
+
 ## TV view
 
 `#/tv/CODE` (`public/tv.css`, `public/js/tv.js`) is the one screen that leaves the kit's page shell: it hides the top bar, footer and scenery so the room fits, is always dark, has no controls, and uses only the 28 / 40 / 64px steps (20 / 28 / 40 under 700px). It draws only what `viewForTv` sends. Rules: `test/tv-view.test.js` (no secret) and `test/tv-layout.test.js`; measure it with `test/e2e/tv-layout.e2e.mjs`.
@@ -40,3 +47,6 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 - [ ] 390px and 1280px: no horizontal overflow, nothing clipped (room code, header chips, buttons), taps 44px or more.
 - [ ] `npm test` here and at the repo root are green.
 - [ ] Screenshot review of home, lobby, rules, a sheet, 404 and print at phone and desktop widths.
+
+## The day vote on phones (2026-12-23)
+By day each player's phone leads with what to do now. At the vote step, living players on their own phones tap who they want out; picks stay hidden until everyone is in, or the Host shows them. The Host still taps who is out, and pointing works as before. The ballot lives beside the room (`src/ballot.js`), so it is not an Undo step, does not change saved rooms and never reaches the TV.

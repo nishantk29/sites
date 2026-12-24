@@ -1,5 +1,5 @@
 // scripts/sim-games.mjs helpers: knowledge is compared as a set (the server uses the game's hidden order), and the
-// sim never asks for Percival without Merlin (the server rightly refuses that deal).
+// sim never asks for the Guard without the Watcher (the server rightly refuses that deal).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,10 +16,10 @@ test('sim: knowledge matches in any order, and a different list still fails', ()
   assert.ok(sameKnowledge([], []));
 });
 
-test('sim: Percival is only rolled when Merlin is on', () => {
+test('sim: the Guard is only rolled when the Watcher is on', () => {
   let percival = 0;
   for (let i = 0; i < 2000; i++) { const s = rollSettings(); assert.ok(!s.percival || s.merlin); percival += s.percival; }
-  assert.ok(percival > 200, 'Percival still comes up');
+  assert.ok(percival > 200, 'The Guard still comes up');
 });
 
 test('sim: start waits on the server answer, no fixed sleeps around settings and start', () => {

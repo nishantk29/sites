@@ -3,6 +3,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { errorResponse } from './error-page.js';
 import { newRoom, migrateRoleIds, messagesFor, justEnded, cleanName } from '../public/js/room.js';
 import { GameLog, KEY, LOG_VERSION, chunkOf, META } from '../public/js/event-log.js';
+import { BALLOT_MOVES, ballotFor, ballotMove } from './ballot.js';
 import { NOTIFY_ON_UNDO } from '../public/js/config-defaults.js';
 import { handleAiInternal } from './ai.js';
 import { askRule } from './ask.js';
@@ -84,6 +85,7 @@ export class Room extends DurableObject {
     this.log = null; // GameLog: every change to the room as an event (public/js/event-log.js)
     this.ready = ctx.blockConcurrencyWhile(async () => {
       this.room = migrateRoleIds((await ctx.storage.get('room')) || null);
+      this.ballot = (await ctx.storage.get('ballot')) || null;
       if (this.room) await this.loadLog();
     });
   }
@@ -230,7 +232,10 @@ export class Room extends DurableObject {
   viewsFor(ws, connected, announce, shown = null) {
     const att = ws.deserializeAttachment();
     const room = att?.who === 'host' ? this.room : (shown || this.shown());
-    return messagesFor(room, att, connected, announce && !this.log.hold).map((m) => this.stamp(m, att));
+    const out = messagesFor(room, att, connected, announce && !this.log.hold).map((m) => this.stamp(m, att));
+    // By day the phone vote goes ahead of the view, as its own message, so the view stays exactly the room's.
+    const seat = att?.who === 'host' || out.some((m) => m.view?.kind === 'player');
+    return room.phase === 'day' && seat ? [{ type: 'ballot', ballot: ballotFor(room, this.ballot, att.playerId) }, ...out] : out;
   }
 
   // `announce`: the game just ended, so each socket also gets the game-over event (see messagesFor).
@@ -348,6 +353,18 @@ export class Room extends DurableObject {
       if (att.who !== 'host') { this.send(ws, { type: 'error', error: 'Host only.' }); return; }
       if (msg.type === 'log') { this.send(ws, { type: 'log', ...this.log.eventsSince(msg.since) }); return; }
       await this.change(ws, msg);
+      return;
+    }
+
+    // ---- the day vote on players' phones (kept beside the room, see ballot.js) ----
+    if (BALLOT_MOVES.has(msg.type)) {
+      if (!att.who || att.who === 'tv') return;
+      if (this.log.hold) { this.send(ws, { type: 'error', error: PAUSED }); return; }
+      const r = ballotMove(this.room, this.ballot, att, msg);
+      if (r.error) { this.send(ws, { type: 'error', error: r.error }); return; }
+      this.ballot = r.ballot;
+      await this.ctx.storage.put('ballot', this.ballot);
+      this.broadcast();
       return;
     }
 

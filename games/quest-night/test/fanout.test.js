@@ -15,7 +15,7 @@ test('game over: every connected client (players and the table screen) receives 
   act(ids[0], { type: 'settings', settings: { merlin: true } });
   act(ids[0], { type: 'start' });
   for (const id of ids) act(id, { type: 'ready' });
-  for (let i = 0; i < 5; i++) { // five rejected parties in a row: the Minions of Mordred win
+  for (let i = 0; i < 8; i++) { // eight rejected parties: the days are gone and the Turncoats win
     const view = sockets[0].got.at(-1).view;
     act(view.game.leader, { type: 'propose', team: ids.slice(0, view.game.sizes[view.game.quest]) });
     for (const id of ids) act(id, { type: 'vote', approve: false });

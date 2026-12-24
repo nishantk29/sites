@@ -3,11 +3,13 @@
 // names of plots or card ids in it, so a hand is never on screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
 import { emblem } from './emblem.js';
+import { buildingArt, cardArt } from './art.js';
+import { tell } from './story.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
-import { newGame, apply, legalMoves, viewFor, actorOf, rentFor, InvalidMove } from './engine.js';
+import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
-import { COLOURS, ACTION_NAMES, HAND_LIMIT, PLAYS_PER_TURN, PLOT_VALUE } from './cards-data.js';
+import { COLOURS, ACTION_NAMES, ACTION_TEXT, HAND_LIMIT, PLAYS_PER_TURN, SHED_BONUS, TOWER_BONUS, roofsToWin } from './cards-data.js';
 import { SKIN_CHOICES, DEFAULT_SKIN, isSkin, loadSkin, saveSkin, cardName, setName } from './skins.js';
 
 const app = document.getElementById('app');
@@ -41,7 +43,7 @@ guardLeave({ inProgress: () => session !== null && !session.game.over });
 const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
 
 function persist() {
-  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, shownFor: null });
+  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, log: session.log, shownFor: null });
 }
 
 function startGame(mode, names, skin = DEFAULT_SKIN) {
@@ -56,6 +58,7 @@ function startGame(mode, names, skin = DEFAULT_SKIN) {
     humans: mode === 'bot' ? [0] : list.map((_, i) => i),
     shownFor: null,
     message: '',
+    log: [],
     ...freshUi(),
   };
   persist();
@@ -65,24 +68,40 @@ function startGame(mode, names, skin = DEFAULT_SKIN) {
 function resumeGame() {
   const rec = saved.load();
   if (!rec || !rec.game) return go('home');
-  session = { game: rec.game, mode: rec.mode, names: rec.names, skin: isSkin(rec.skin) ? rec.skin : DEFAULT_SKIN, humans: rec.mode === 'bot' ? [0] : rec.names.map((_, i) => i), shownFor: null, message: '', ...freshUi() };
+  session = { game: rec.game, mode: rec.mode, names: rec.names, skin: isSkin(rec.skin) ? rec.skin : DEFAULT_SKIN, humans: rec.mode === 'bot' ? [0] : rec.names.map((_, i) => i), shownFor: null, message: '', log: Array.isArray(rec.log) ? rec.log : [], ...freshUi() };
   go('play');
 }
 
 // Per-view state that is never saved: the selected card, discard picks, and undo history for this turn.
 function freshUi() {
-  return { selected: null, picks: new Set(), history: [] };
+  return { selected: null, picks: new Set(), history: [], fresh: new Set() };
+}
+
+const LOG_KEEP = 24;
+
+// Applies a move, keeps the story of it, and marks cards that have just arrived in the hand.
+function play(move) {
+  const before = session.game;
+  const next = apply(before, move);
+  const lines = tell(before, move, next, { card: nm, set: sn });
+  const seat = session.mode === 'bot' ? 0 : actorOf(before);
+  const had = new Set(before.players[seat].hand.map((c) => c.id));
+  const got = next.players[seat].hand.filter((c) => !had.has(c.id)).map((c) => c.id);
+  if (got.length) session.fresh = new Set(got);
+  session.game = next;
+  return { before, lines };
 }
 
 function dispatch(move) {
   if (!session) return;
   try {
-    const before = session.game;
-    const next = apply(before, move);
-    // Undo is for your own plays this turn: remember the state before each play, clear it when the turn ends or a card is answered.
-    if (before.phase === 'turn' && move.type !== 'end' && next.turn === before.turn) session.history.push(before);
+    session.fresh = new Set();
+    const { before, lines } = play(move);
+    // Undo is for your own plays this turn: remember the state before each play, clear it when the turn ends, a card is
+    // answered or new cards arrive.
+    if (before.phase === 'turn' && move.type !== 'end' && session.game.turn === before.turn && !session.fresh.size && session.game.phase === 'turn') session.history.push({ game: before, log: session.log });
     else session.history = [];
-    session.game = next;
+    session.log = [...session.log, ...lines].slice(-LOG_KEEP);
     session.selected = null;
     session.picks = new Set();
     session.message = '';
@@ -129,11 +148,11 @@ const screens = {
     const rec = resume && saved.load();
     const at = rec && rec.game && rec.names ? `Turn ${rec.game.turns}, ${esc(rec.names[rec.game.turn] ?? 'next player')} to play.` : 'Pick up where you left off.';
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-      title: 'Property Deal',
-      tagline: 'A property card game for two to five players: bank money, charge rent and be the first to finish three sets.',
+      title: 'Rooftops',
+      tagline: 'Build a town from cards, charge your neighbours rent, and be first to raise your roofs.',
       emblem: emblem('property-deal'),
-      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to three sets'],
-      steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank money and charge rent' }, { icon: 'house', text: 'Complete three sets to win' }],
+      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
+      steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank coins and charge rent' }, { icon: 'house', text: 'Finish quarters for roofs' }],
       primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
@@ -195,7 +214,6 @@ const screens = {
     const actor = actorOf(g);
     if (g.over) return resultScreen();
     if (session.mode === 'pass' && actor !== session.shownFor) return curtainScreen(actor);
-    if (session.mode === 'bot' && actor !== 0) return botWaitScreen();
     return tableScreen();
   },
 };
@@ -206,6 +224,7 @@ function curtainScreen(seat) {
     h('p', { class: 'f-text pd-eyebrow' }, 'Pass the phone'),
     h('h1', { class: 'pd-h1' }, `Hand to ${name}`),
     h('p', { class: 'f-text' }, 'Everyone else look away. The cards show once you lift the curtain.'),
+    session.log.length ? ticker(4) : null,
     btn(`I am ${name}, show my cards`, () => {
       session.shownFor = seat;
       draw();
@@ -213,134 +232,151 @@ function curtainScreen(seat) {
   );
 }
 
-function botWaitScreen() {
-  return h('main', { class: 'screen', id: 'main' },
-    h('h1', { class: 'pd-h1' }, `${session.names[actorOf(session.game)]} is thinking`),
-    h('p', { class: 'f-text', role: 'status' }, 'The computer is taking its turn.'));
+const HEX = { brick: '#A93226', sky: '#2562A0', moss: '#47702D', plum: '#6E3A86', sand: '#8A6420', ink: '#2B3150', rose: '#B03A6C', teal: '#14756A', ember: '#B4501B', frost: '#2F7590' };
+const pluralCards = (n) => `${n} ${n === 1 ? 'card' : 'cards'}`;
+// A building from art.js, as an element.
+const picture = (markup) => document.adoptNode(new DOMParser().parseFromString(markup, 'text/html').body.firstElementChild);
+
+// What an action does, in a few words that fit its face. The full wording shows under the hand once it is picked.
+const SHORT = { pocket: 'Draw 2 to 4', switch: 'Trade plots', takeover: 'Break a quarter', pickpocket: 'Take a plot', party: 'All pay 2', gift: 'One pays 3', veto: 'Stops a card', twice: 'Double rent' };
+
+const part = (cls, ...kids) => h('span', { class: cls }, ...kids);
+const style = (colour) => `--a:${HEX[colour]}`;
+
+// The rent ladder of a quarter: one rung for each plot you could hold, filled squares for the plots, the rent at the end.
+// The last rung is the finished quarter, which charges double.
+function ladder(colour) {
+  const { size } = COLOURS[colour];
+  return part('pd-ladder', part('pd-ladder__title', 'Rent'), ...Array.from({ length: size }, (_, i) => {
+    const n = i + 1;
+    return part(`pd-rung${n === size ? ' pd-rung--full' : ''}`, part('pd-slots', ...Array.from({ length: n }, () => part('pd-slot pd-slot--on'))), part('pd-rent', String(rentIf(colour, n))));
+  }));
+}
+const rentIf = (colour, n) => rentFor({ pieces: Array.from({ length: n }, () => ({ colour, card: { kind: 'plot' } })) }, colour);
+
+// The inside of each kind of card. `me` is whose hand it is, so a rent card can show what it would collect today.
+const FACES = {
+  plot: (card) => [
+    part('pd-head', picture(buildingArt(card.colours[0])), part('pd-name', nm(card).replace(/ plot$/, ''))),
+    ladder(card.colours[0]),
+  ],
+  money: (card) => [part('pd-plaque', part('pd-sum', String(card.value))), part('pd-unit', card.value === 1 ? 'coin' : 'coins')],
+  wild: (card) => (card.colours.length > 2
+    ? [part('pd-any', part('pd-name', 'Any colour'), part('pd-note', 'Wild plot'))]
+    : [...card.colours.map((c) => h('span', { class: 'pd-half', style: style(c) }, picture(buildingArt(c)), part('pd-name', sn(c)))), part('pd-badge', 'or')]),
+  toll: (card, me) => [
+    h('span', { class: 'pd-half', style: style(card.colours[0]) }, part('pd-name', sn(card.colours[0])), part('pd-big', String(rentFor(me, card.colours[0]) || '–'))),
+    part('pd-badge', 'Rent'),
+    h('span', { class: 'pd-half', style: style(card.colours[1]) }, part('pd-big', String(rentFor(me, card.colours[1]) || '–')), part('pd-name', sn(card.colours[1]))),
+  ],
+  action: (card) => [picture(cardArt(card.action)), part('pd-name', ACTION_NAMES[card.action]), part('pd-note', SHORT[card.action])],
+  building: (card) => [picture(cardArt(card.action)), part('pd-name', ACTION_NAMES[card.action]), part('pd-big', `+${card.action === 'shed' ? SHED_BONUS : TOWER_BONUS}`), part('pd-note', 'rent')],
+};
+
+// What a screen reader hears after the card's name.
+function faceLine(card, me) {
+  if (card.kind === 'money') return 'bank it';
+  if (card.kind === 'plot') return `rent ${Array.from({ length: COLOURS[card.colours[0]].size }, (_, i) => rentIf(card.colours[0], i + 1)).join(', ')}`;
+  if (card.kind === 'wild') return 'wild plot';
+  if (card.kind === 'toll') return `rent today ${card.colours.map((c) => `${sn(c)} ${rentFor(me, c)}`).join(', ')}`;
+  return card.kind === 'building' ? `+${card.action === 'shed' ? SHED_BONUS : TOWER_BONUS} rent` : SHORT[card.action];
 }
 
-
-const HEX = { brick: '#B23A2E', sky: '#2F6FB0', moss: '#4E7A35', plum: '#6E3A86', sand: '#B8914A', ink: '#2B3150', rose: '#C84C7E', teal: '#1F8A7D', ember: '#D0622A', frost: '#7FB8CF' };
-const LETTER = { brick: 'B', sky: 'S', moss: 'M', plum: 'P', sand: 'D', ink: 'I', rose: 'R', teal: 'T', ember: 'E', frost: 'F' };
-const PATTERN = ['pd-pat-stripes', 'pd-pat-dots', 'pd-pat-grid'];
-const pluralCards = (n) => `${n} ${n === 1 ? 'card' : 'cards'}`;
-const luminous = (hex) => {
-  const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
-};
-const patternOf = (colour) => PATTERN[Object.keys(COLOURS).indexOf(colour) % PATTERN.length];
-
-// A card face. Plots show their set letter, pattern and colour name; money shows its amount; every face shows its name.
-function face(card, { selected = false, pressed = null, onclick = null, extra = null } = {}) {
-  const colours = card.colours ?? (card.colour ? [card.colour] : []);
-  let band; let letter = ''; let label = '';
-  const fgFor = (hex) => (luminous(hex) > 0.35 ? '#111113' : '#FFFFFF');
-  if (card.kind === 'plot' || card.kind === 'wild') {
-    const a = colours[0];
-    const b = colours[1] ?? colours[0];
-    band = { a: HEX[a], b: HEX[b], fg: fgFor(HEX[a]) };
-    letter = card.kind === 'wild' ? 'W' : LETTER[a];
-    label = card.kind === 'wild' ? 'Wild' : (session?.skin && session.skin !== DEFAULT_SKIN ? sn(a) : 'Plot');
-  } else if (card.kind === 'money') {
-    band = { a: '#2B3150', b: '#2B3150', fg: '#FFFFFF' };
-    letter = String(card.value);
-    label = 'Money';
-  } else if (card.kind === 'toll') {
-    band = { a: HEX[colours[0]], b: HEX[colours[1]], fg: '#FFFFFF' };
-    letter = 'R';
-    label = 'Rent';
-  } else if (card.kind === 'building') {
-    band = { a: '#111113', b: '#111113', fg: '#F3F4F6' };
-    letter = card.action === 'shed' ? '+3' : '+4';
-    label = 'Building';
-  } else {
-    band = { a: '#F2C14E', b: '#F2C14E', fg: '#111113' };
-    letter = 'A';
-    label = 'Action';
-  }
-  const kindPattern = card.kind === 'plot' ? patternOf(colours[0]) : (card.kind === 'wild' || card.kind === 'toll') ? 'pd-pat-stripes' : '';
-  const amount = card.kind === 'plot' || card.kind === 'wild' ? `Worth ${card.value ?? 2}` : '';
-  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${selected ? ' pd-face--selected' : ''}`, 'aria-label': `${nm(card)}${amount ? `, ${amount}` : ''}` };
+// A card in the hand. Each kind has its own shape, so a fanned hand reads at a glance.
+function face(card, { me, selected = false, pressed = null, onclick = null, note = null, fresh = false } = {}) {
+  const kindClass = card.kind === 'action' && card.action === 'veto' ? ' pd-face--veto' : card.kind === 'money' && card.value === 10 ? ' pd-face--ten' : '';
+  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${kindClass}${selected ? ' pd-face--selected' : ''}${note ? ' pd-face--idle' : ''}`, 'data-id': card.id, 'aria-label': `${nm(card)}, ${faceLine(card, me)}${fresh ? ', new' : ''}${note ? `, ${note}` : ''}` };
+  if (card.kind === 'plot') attrs.style = style(card.colours[0]);
   if (pressed !== null) attrs['aria-pressed'] = String(pressed);
   if (onclick) attrs.onclick = onclick;
-  const bandEl = h('span', { class: `pd-band ${kindPattern}`, style: `--a:${band.a};--b:${band.b};--fg:${band.fg}`, 'aria-hidden': 'true' },
-    h('span', { class: 'pd-letter' }, letter));
-  return h('button', attrs, bandEl,
-    h('span', { class: 'pd-face__kind' }, label),
-    h('span', { class: 'pd-face__name' }, nm(card)),
-    amount ? h('span', { class: 'pd-face__amount' }, amount) : null,
-    extra);
+  return h('button', attrs, ...FACES[card.kind](card, me), fresh ? part('pd-face__new', 'New') : null);
 }
+
+// The last few things that happened, newest last.
+function ticker(count) {
+  const lines = session.log.slice(-count);
+  return h('div', { role: 'log', 'aria-label': 'What just happened' }, h('ol', { class: 'pd-ticker' },
+    ...(lines.length ? lines : [`Cards are dealt. First to ${roofsToWin(session.game.players.length)} roofs wins.`]).map((t) => h('li', {}, t))));
+}
+
+// How far to the goal: the number, and a thin bar that fills as roofs are raised.
+function goal(n) {
+  const need = roofsToWin(session.game.players.length);
+  const got = Math.min(n, need);
+  return h('span', { class: 'pd-goal' }, h('span', { class: 'pd-goal__bar', style: `--done:${got / need}`, 'aria-hidden': 'true' }), `${got}/${need} roofs`);
+}
+
+// The sets a player has on the table. Each one shows its building, how many plots it needs and what rent it charges.
+function town(seat, { detail = true } = {}) {
+  const player = session.game.players[seat];
+  const colours = Object.keys(COLOURS).filter((c) => player.pieces.some((x) => x.colour === c));
+  if (!colours.length) return detail && session.game.turns <= session.game.players.length ? h('p', { class: 'f-text pd-none' }, 'Play a plot card to start your town.') : null;
+  return h('ul', { class: `pd-town${detail ? '' : ' pd-town--small'}` }, ...colours.map((c) => {
+    const plots = player.pieces.filter((x) => x.colour === c && x.card.kind !== 'building').length;
+    const built = player.pieces.filter((x) => x.colour === c && x.card.kind === 'building').length;
+    const size = COLOURS[c].size;
+    const full = plots >= size;
+    const rent = rentFor(player, c);
+    const label = `${sn(c)}: ${plots} of ${size}${full ? ', full set' : ''}${built ? ', built on' : ''}, rent ${rent}`;
+    const slots = part('pd-slots', ...Array.from({ length: size }, (_, i) => part(`pd-slot${i < plots ? ' pd-slot--on' : ''}`)));
+    const attrs = { class: `pd-lot${full ? ' pd-lot--full' : ''}`, style: style(c), 'aria-label': label };
+    if (!detail) return h('li', attrs, picture(buildingArt(c)), slots);
+    return h('li', attrs,
+      part('pd-head', picture(buildingArt(c)), part('pd-name', sn(c))),
+      slots,
+      part('pd-lot__rent', part('pd-lot__word', 'Rent'), part('pd-big', String(rent))),
+      built ? part('pd-lot__built', `${built} built`) : null);
+  }));
+}
+
+const coins = (n) => `${n} ${n === 1 ? 'coin' : 'coins'}`;
+const bankOf = (p) => p.bank.reduce((n, c) => n + c.value, 0);
+
+function rival(seat) {
+  const g = session.game;
+  const p = g.players[seat];
+  const acting = actorOf(g) === seat;
+  return h('li', { class: `pd-opp${acting ? ' pd-opp--turn' : ''}` },
+    h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)),
+      h('span', { class: 'pd-opp__meta' }, `${coins(bankOf(p))} · ${pluralCards(p.hand.length)}`)),
+    town(seat, { detail: false }));
+}
+
+// The seat whose cards are on screen: you against the computer, otherwise whoever just lifted the curtain.
+const viewSeat = () => (session.mode === 'bot' ? 0 : session.shownFor ?? 0);
 
 function tableScreen() {
   const g = session.game;
-  const view = viewFor(g, session.shownFor ?? 0);
-  const seat = view.phase === 'respond' ? view.pending.target : g.turn;
+  const seat = viewSeat();
   const me = g.players[seat];
-  const withPrompt = view.phase === 'respond' || view.phase === 'discard';
-
-  const opps = h('ul', { class: 'pd-opps', 'aria-label': 'Other players' },
-    ...view.players.filter((p) => p.seat !== seat).map((p) => oppRow(p, g.turn)));
-  const centre = h('section', { class: 'pd-centre', 'aria-label': 'Table' },
-    h('div', { class: 'pd-pile' },
-      h('p', { class: 'f-text pd-pile__stock' }, `Stock ${view.stockCount}`),
-      view.discardTop ? face(g.discard[g.discard.length - 1], {}) : h('p', { class: 'f-text pd-pile__none' }, 'Discard is empty')),
-    h('p', { class: 'f-text pd-status', role: 'status' }, statusText(view, me, seat)),
-    h('div', { class: 'pd-own' }, h('p', { class: 'pd-own__title' }, me.name === 'You' ? 'Your sets' : `${me.name}'s sets`), trackerFor(view.players[seat])));
-  const parts = [opps, centre];
-  if (view.phase === 'respond') parts.push(h('section', { class: 'pd-prompt', 'aria-label': 'Answer' }, responsePanel(seat)));
-  if (view.phase === 'discard') parts.push(h('section', { class: 'pd-prompt', 'aria-label': 'Discard' }, discardPanel(seat)));
-  parts.push(h('section', { class: 'pd-hand', 'aria-label': 'Your hand' }, handFan(seat), view.phase === 'turn' ? actionBar(seat) : null));
-  if (session.message) parts.push(h('p', { class: 'f-text pd-error', role: 'alert' }, session.message));
-  if (session.mode === 'pass') parts.push(h('p', { class: 'pd-pass' }, btn('Pass the phone', () => { session.shownFor = null; session.selected = null; draw(); }, 'secondary')));
-  return h('main', { class: `screen pd-table${withPrompt ? ' pd-table--prompt' : ''}`, id: 'main' }, ...parts);
-}
-
-function statusText(view, me, seat) {
-  if (view.phase === 'respond') return `${me.name}, answer ${session.game.players[view.pending.from].name}'s card below.`;
-  if (view.phase === 'discard') return `${me.name}: discard ${pluralCards(me.hand.length - HAND_LIMIT)} to get down to seven.`;
-  const left = PLAYS_PER_TURN - session.game.plays;
-  return `${me.name}, ${left} ${left === 1 ? 'play' : 'plays'} left. Tap a card, then pick what to do with it.${session.mode === 'bot' ? ` Computers: ${LEVEL_WORD[level()]}.` : ''}`;
-}
-
-function oppRow(p, turn) {
-  return h('li', { class: `pd-opp${p.seat === turn ? ' pd-opp--turn' : ''}` },
-    h('p', { class: 'pd-opp__name' }, h('strong', {}, p.name), p.seat === turn ? ' (turn)' : ''),
-    h('p', { class: 'f-text pd-opp__meta' }, `${pluralCards(p.handCount)} · bank ${p.bankTotal} · ${p.full.length} of 3 full`),
-    trackerFor(p));
-}
-
-// Mini set tracker: one row per colour the player holds. Dots fill as plots arrive; a full set is marked.
-function trackerFor(p) {
-  const colours = Object.keys(COLOURS).filter((c) => p.pieces.some((x) => x.colour === c));
-  if (!colours.length) return h('p', { class: 'f-text pd-none' }, 'No sets yet');
-  return h('div', { class: 'pd-tracker' }, ...colours.map((c) => {
-    const plots = p.pieces.filter((x) => x.colour === c && x.kind !== 'building').length;
-    const built = p.pieces.some((x) => x.colour === c && x.kind === 'building');
-    const size = COLOURS[c].size;
-    const full = plots >= size;
-    const dots = Array.from({ length: size }, (_, i) => h('span', { class: `pd-dot${i < plots ? ' pd-dot--on' : ''}`, 'aria-hidden': 'true' }));
-    return h('span', { class: `pd-mini${full ? ' pd-mini--full' : ''}`, 'aria-label': `${sn(c)} ${plots} of ${size}${full ? ', full' : ''}${built ? ', built' : ''}` },
-      h('span', { class: 'pd-mini__letter', style: `--band:${HEX[c]};--fg:${luminous(HEX[c]) > 0.35 ? '#111113' : '#FFFFFF'}`, 'aria-hidden': 'true' }, LETTER[c]),
-      h('span', { class: 'pd-mini__name' }, sn(c)),
-      h('span', { class: 'pd-dots' }, ...dots),
-      h('span', { class: 'pd-mini__count' }, `${plots}/${size}${built ? ' +' : ''}`));
-  }));
+  const mine = actorOf(g) === seat;
+  const table = h('div', { class: 'pd-side pd-side--table' },
+    h('ul', { class: 'pd-opps', 'aria-label': 'Other players' }, ...g.players.map((_, i) => i).filter((i) => i !== seat).map(rival)),
+    ticker(3),
+    h('section', { class: 'pd-own', 'aria-label': 'Your sets' },
+      h('p', { class: 'pd-own__title' }, h('strong', {}, me.name === 'You' ? 'Your town' : `${me.name}'s town`), goal(roofsOf(me)),
+        h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(me))} · ${g.stock.length} in the deck`)),
+      town(seat)));
+  const hand = h('div', { class: 'pd-side pd-side--hand' },
+    h('section', { class: 'pd-hand', 'aria-label': 'Your hand' }, handFan(seat)),
+    dock(seat, mine));
+  return h('main', { class: 'screen pd-table', id: 'main' }, table, hand);
 }
 
 function handFan(seat) {
   const g = session.game;
   const hand = g.players[seat].hand;
-  const moves = legalMoves(g).filter((m) => m.type !== 'end');
-  if (!hand.length) return h('p', { class: 'f-text' }, 'Your hand is empty.');
-  const discarding = g.phase === 'discard';
+  if (!hand.length) return h('p', { class: 'f-text' }, 'Your hand is empty. You draw five at the start of your next turn.');
+  const mine = actorOf(g) === seat;
+  const moves = mine && g.phase === 'turn' ? legalMoves(g).filter((m) => m.type !== 'end') : [];
   return h('div', { class: 'pd-fan' }, ...hand.map((card) => {
-    if (discarding) {
-      return face(card, { pressed: session.picks.has(card.id), selected: session.picks.has(card.id), onclick: () => togglePick(card.id, hand.length - HAND_LIMIT) });
+    const fresh = session.fresh.has(card.id);
+    if (mine && g.phase === 'discard') {
+      return face(card, { me: g.players[seat], fresh, pressed: session.picks.has(card.id), selected: session.picks.has(card.id), onclick: () => togglePick(card.id, hand.length - HAND_LIMIT) });
     }
     const selected = session.selected === card.id;
-    const playable = moves.some((m) => m.id === card.id);
-    return face(card, { selected, pressed: selected, onclick: () => { session.selected = selected ? null : card.id; draw(); }, extra: playable ? null : h('span', { class: 'pd-face__note' }, 'No play') });
+    const idle = mine && g.phase === 'turn' && !moves.some((m) => m.id === card.id);
+    return face(card, { me: g.players[seat], fresh, selected, pressed: selected, note: idle ? 'cannot be played now' : null, onclick: () => { session.selected = selected ? null : card.id; draw(); } });
   }));
 }
 
@@ -350,32 +386,65 @@ function togglePick(id, need) {
   draw();
 }
 
-// One action bar for the selected card: every legal way to play it, plus end turn and undo.
-function actionBar(seat) {
-  const g = session.game;
-  const card = session.selected ? g.players[seat].hand.find((c) => c.id === session.selected) : null;
-  const options = card ? legalMoves(g).filter((m) => m.id === card.id) : [];
-  const bar = h('div', { class: 'pd-bar' });
-  if (!card) {
-    bar.append(h('p', { class: 'f-text pd-bar__hint' }, 'Tap a card to choose what to do with it.'));
-  } else if (!options.length) {
-    bar.append(h('p', { class: 'f-text pd-bar__hint' }, `${nm(card)} cannot be played right now.`));
-  } else {
-    bar.append(h('p', { class: 'f-text pd-bar__hint' }, `${nm(card)}:`));
-    const row = h('div', { class: 'pd-options' });
-    for (const m of options.slice(0, 12)) row.append(btn(moveLabel(m, g), () => { session.selected = null; dispatch(m); }, 'secondary'));
-    if (options.length > 12) row.append(h('p', { class: 'f-text' }, `${options.length - 12} more choices: pick a different target from the list.`));
-    bar.append(row);
+// Why a card cannot be played just now, in words.
+function whyNot(card) {
+  if (session.game.plays >= PLAYS_PER_TURN) return 'You have used your three plays. End your turn.';
+  if (card.action === 'veto') return 'Keep it: it stops a card played against you.';
+  if (card.kind === 'toll') return 'You need a plot in one of its colours before you can charge rent.';
+  if (card.kind === 'building') return 'Buildings go on a finished quarter you own.';
+  return 'Nothing to use it on yet.';
+}
+
+function explain(card) {
+  if (card.kind === 'money') return 'Bank it. Only coins in the bank can pay what you owe.';
+  if (card.kind === 'plot') {
+    const { size } = COLOURS[card.colours[0]];
+    return `${size} ${sn(card.colours[0])} plots finish the quarter, worth ${size} roofs.`;
   }
-  bar.append(h('div', { class: 'pd-options pd-bar__global' },
-    btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); }, 'primary'),
-    btn('Undo last play', undo, 'secondary', { disabled: session.history.length === 0 ? true : null })));
-  return bar;
+  if (card.kind === 'wild') return 'Counts as a plot in the colour you choose.';
+  if (card.kind === 'toll') return 'Charge one player the rent for one of these colours. Finished quarters charge double.';
+  return ACTION_TEXT[card.action];
+}
+
+// The bar under your hand, always in reach: what the chosen card does and every way to play it, or your turn controls,
+// or the answer you owe to someone else's card.
+function dock(seat, mine) {
+  const g = session.game;
+  const box = h('div', { class: 'pd-dock' });
+  const say = (text, cls = 'pd-dock__hint') => h('p', { class: `f-text ${cls}` }, text);
+  if (!mine) {
+    box.append(h('p', { class: 'f-text pd-dock__title', role: 'status' }, `${session.names[actorOf(g)]} is playing`), say('Watch the lines above to see each move.'));
+    return box;
+  }
+  if (g.phase === 'respond') { box.append(responsePanel(seat)); return box; }
+  if (g.phase === 'discard') { box.append(discardPanel(seat)); return box; }
+  const card = session.selected ? g.players[seat].hand.find((c) => c.id === session.selected) : null;
+  const left = PLAYS_PER_TURN - g.plays;
+  const pips = h('span', { class: 'pd-pips', 'aria-hidden': 'true' }, ...Array.from({ length: PLAYS_PER_TURN }, (_, i) => h('span', { class: `pd-pip${i < left ? ' pd-pip--on' : ''}` })));
+  const title = h('p', { class: 'f-text pd-dock__title', role: 'status' }, `${seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`}: ${left} ${left === 1 ? 'play' : 'plays'} left`, pips);
+  const end = btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); }, card ? 'secondary' : 'primary');
+  box.append(h('div', { class: 'pd-dock__row' }, title, end));
+  if (card) {
+    const options = legalMoves(g).filter((m) => m.id === card.id);
+    box.append(say(`${nm(card)}. ${options.length ? explain(card) : whyNot(card)}`));
+    if (options.length) box.append(h('div', { class: 'pd-options pd-options--moves' }, ...options.map((m) => btn(moveLabel(m, g), () => { session.selected = null; dispatch(m); }, 'primary'))));
+  } else {
+    box.append(say(left ? 'Tap a card to play it.' : 'No plays left.'));
+  }
+  const extra = [
+    session.history.length ? btn('Undo', undo, 'secondary') : null,
+    session.mode === 'pass' ? btn('Hide my cards', () => { session.shownFor = null; session.selected = null; draw(); }, 'secondary') : null,
+  ].filter(Boolean);
+  if (extra.length) box.append(h('div', { class: 'pd-options pd-bar__global' }, ...extra));
+  if (session.message) box.append(h('p', { class: 'f-text pd-error', role: 'alert' }, session.message));
+  return box;
 }
 
 function undo() {
   if (!session.history.length) return;
-  session.game = session.history.pop();
+  const last = session.history.pop();
+  session.game = last.game;
+  session.log = last.log;
   session.selected = null;
   session.message = '';
   persist();
@@ -388,8 +457,8 @@ function discardPanel(seat) {
   const have = session.picks.size;
   const go = btn('Discard', () => { const ids = [...session.picks]; session.picks = new Set(); dispatch({ type: 'discard', ids }); }, 'primary', { disabled: have === need ? null : true });
   return h('div', { class: 'pd-panel' },
-    h('h2', { class: 'pd-h2' }, 'Discard to seven'),
-    h('p', { class: 'f-text pd-counter', role: 'status' }, `Picked ${have} of ${need}. Tap cards in your hand to choose.`),
+    h('h2', { class: 'pd-h2' }, `Discard ${pluralCards(need)}`),
+    h('p', { class: 'f-text pd-counter', role: 'status' }, `You can keep seven. Tap cards to throw away: ${have} of ${need} picked.`),
     go);
 }
 
@@ -401,34 +470,46 @@ function responsePanel(seat) {
   const wrap = h('div', { class: 'pd-panel' });
   wrap.append(h('h2', { class: 'pd-h2' }, `${from} played ${cardLabel(pd.card)}`));
   const veto = t.hand.find((c) => c.action === 'veto');
-  const holds = veto ? [btn('Veto it', () => dispatch({ type: 'veto', id: veto.id }), 'secondary')] : [];
+  const holds = veto ? [btn('Refuse', () => dispatch({ type: 'veto', id: veto.id }), 'secondary')] : [];
   if (pd.kind === 'toll' || pd.kind === 'party' || pd.kind === 'gift') {
-    const assets = [...t.bank.map((c) => ({ id: c.id, value: c.value, card: c })), ...t.pieces.filter((x) => x.card.kind !== 'building').map((x) => ({ id: x.card.id, value: PLOT_VALUE, card: x.card }))];
+    const assets = t.bank.map((c) => ({ id: c.id, value: c.value }));
     const total = assets.reduce((n, a) => n + a.value, 0);
     const need = Math.min(pd.amount, total);
+    const loose = total < pd.amount ? loosePlots(t) : [];
+    let plot = null;
     const picked = new Set();
     const counter = h('p', { class: 'f-text pd-counter', role: 'status' });
-    const pay = btn('Pay', () => dispatch({ type: 'pay', ids: [...picked] }), 'primary', { disabled: true });
+    const pay = btn('Pay', () => dispatch({ type: 'pay', ids: [...picked, ...(plot ? [plot] : [])] }), 'primary', { disabled: true });
     const sync = () => {
       const sum = assets.filter((a) => picked.has(a.id)).reduce((n, a) => n + a.value, 0);
-      counter.textContent = `Picked ${sum} of ${need} owed${total < pd.amount ? ` (you hold ${total}, so you give everything)` : ''}.`;
-      pay.disabled = sum < need;
-      pay.toggleAttribute('disabled', sum < need);
+      const ready = sum >= need && (!loose.length || plot);
+      counter.textContent = `${need ? `Picked ${sum} of ${need} coins.` : 'You have no coins.'}${loose.length ? ` ${plot ? 'Plot picked.' : 'Now pick one plot.'}` : ''}`;
+      pay.textContent = need || loose.length ? 'Pay' : 'Carry on';
+      pay.disabled = !ready;
+      pay.toggleAttribute('disabled', !ready);
     };
-    const list = h('div', { class: 'pd-options' });
+    const list = h('div', { class: 'pd-options pd-options--moves' });
     for (const a of assets) {
       const b = h('button', { type: 'button', class: 'f-btn f-btn--secondary pd-btn pd-pick', 'aria-pressed': 'false', onclick: () => {
         if (picked.has(a.id)) picked.delete(a.id); else picked.add(a.id);
         b.setAttribute('aria-pressed', String(picked.has(a.id)));
         sync();
-      } }, a.card.kind === 'money' ? `${a.card.value} million` : nm(a.card));
+      } }, coins(a.value));
       list.append(b);
     }
+    const plotButtons = loose.map((x) => h('button', { type: 'button', class: 'f-btn f-btn--secondary pd-btn pd-pick', 'aria-pressed': 'false', onclick: (e) => {
+      plot = plot === x.card.id ? null : x.card.id;
+      for (const other of plotButtons) other.setAttribute('aria-pressed', String(other === e.currentTarget && plot !== null));
+      sync();
+    } }, nm(x.card)));
+    list.append(...plotButtons);
     sync();
-    wrap.append(h('p', { class: 'f-text' }, `Pay ${pd.amount} to ${from}. Overpaying is fine; no change is given.`), list, counter, pay, ...holds);
+    const why = total < pd.amount ? ` You hold ${total}, so you give it all, ${loose.length ? `and hand ${from} one plot` : `and ${from} draws a card`}.` : ' Tap what to hand over. No change is given.';
+    wrap.append(h('p', { class: 'f-text' }, `Pay ${coins(pd.amount)} to ${from}.${why}`), list, counter, h('div', { class: 'pd-options' }, pay, ...holds));
   } else {
-    wrap.append(h('p', { class: 'f-text' }, `${from} wants to ${pd.kind === 'takeover' ? 'take a full set' : 'take a plot'} from you.`));
-    wrap.append(btn('Let it happen', () => dispatch({ type: 'accept' }), 'secondary'), ...holds);
+    const taken = pd.kind === 'takeover' ? `a plot slide out of your finished ${sn(pd.arg.colour)} quarter, back into your hand` : nm(t.pieces.find((x) => x.card.id === pd.arg.piece)?.card);
+    wrap.append(h('p', { class: 'f-text' }, pd.kind === 'takeover' ? `${from} wants to make ${taken}.` : `${from} wants to take ${taken || 'a plot'}.`));
+    wrap.append(h('div', { class: 'pd-options' }, btn('Let it happen', () => dispatch({ type: 'accept' }), 'primary'), ...holds));
   }
   return wrap;
 }
@@ -443,24 +524,24 @@ function moveLabel(m, g) {
   const card = me.hand.find((c) => c.id === m.id);
   const name = (seat) => g.players[seat].name;
   switch (m.type) {
-    case 'bank': return `Bank ${card.value} million`;
+    case 'bank': return `Bank ${coins(card.value)}`;
     case 'play':
       return card.kind === 'building' ? `Build on ${sn(m.colour)}` : `Add to ${sn(m.colour)}`;
     case 'act': {
-      if (card.kind === 'toll') return `Collect ${sn(m.arg.colour)} rent (${rentFor(me, m.arg.colour) * (g.double ? 2 : 1)})`;
+      if (card.kind === 'toll') return `Charge ${name(m.arg.seat)} ${rentFor(me, m.arg.colour) * (g.double ? 2 : 1)} for ${sn(m.arg.colour)}`;
       switch (card.action) {
-        case 'pocket': return 'Draw two';
-        case 'twice': return 'Double your next toll';
-        case 'party': return 'Block Party: each pays 2';
-        case 'gift': return `Gift Round: ${name(m.arg.seat)} pays 3`;
-        case 'takeover': return `Take ${sn(m.arg.colour)} from ${name(m.arg.seat)}`;
+        case 'pocket': return `Draw ${surveyCount(me)}`;
+        case 'twice': return 'Double my next rent';
+        case 'party': return 'Everyone pays me 2';
+        case 'gift': return `${name(m.arg.seat)} pays 3`;
+        case 'takeover': return `Slide ${name(m.arg.seat)}'s ${sn(m.arg.colour)}`;
         case 'pickpocket': {
           const piece = g.players[m.arg.seat].pieces.find((x) => x.card.id === m.arg.piece);
           return `Take ${piece ? nm(piece.card) : 'a plot'} from ${name(m.arg.seat)}`;
         }
         case 'switch': {
           const theirs = g.players[m.arg.seat].pieces.find((x) => x.card.id === m.arg.theirs);
-          return `Swap with ${name(m.arg.seat)}'s ${theirs ? nm(theirs.card) : 'plot'}`;
+          return `Swap for ${name(m.arg.seat)}'s ${theirs ? nm(theirs.card) : 'plot'}`;
         }
         default: return ACTION_NAMES[card.action] ?? 'Play';
       }
@@ -472,12 +553,19 @@ function moveLabel(m, g) {
 function resultScreen() {
   const g = session.game;
   const w = g.players[g.winner];
-  const why = g.endReason === 'sets' ? `${w.name} completed three full sets.` : 'The turn limit was reached. Most full sets, then the most value, wins.';
-  return h('main', { class: 'screen', id: 'main' },
-    h('p', { class: 'f-text pd-eyebrow' }, 'Game over'),
-    h('h1', { class: 'pd-h1' }, `${w.name} wins`),
+  const you = w.name === 'You';
+  const why = g.endReason === 'turn-cap' ? 'The turn limit was reached. Most roofs, then the most value, wins.' : `${you ? 'You' : w.name} raised ${roofsOf(w)} roofs.`;
+  const again = () => startGame(session.mode, session.mode === 'bot' ? session.names.slice(1) : session.names, session.skin);
+  return h('main', { class: 'screen pd-result', id: 'main' },
+    h('p', { class: 'f-text pd-eyebrow' }, `Game over after ${g.turns} turns`),
+    h('h1', { class: 'pd-h1' }, you ? 'You win' : `${w.name} wins`),
     h('p', { class: 'f-text' }, why),
-    btn('New game', () => { saved.clear(); session = null; go('setup'); }));
+    h('ul', { class: 'pd-opps', 'aria-label': 'Final sets' }, ...g.players.map((p, i) => h('li', { class: `pd-opp${i === g.winner ? ' pd-opp--turn' : ''}` },
+      h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)), h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(p))}`)),
+      town(i, { detail: false })))),
+    h('div', { class: 'pd-options' },
+      btn('Play again', again),
+      btn('Change players', () => { saved.clear(); session = null; go('setup'); }, 'secondary')));
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
@@ -501,7 +589,12 @@ function draw() {
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: !session?.game.over, roundOver: session?.game.over }),
     on: { home: () => { session = null; show('home'); stack.reset(); }, newRound: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
   scheduleBot();
-  window.scrollTo(0, 0);
+  const log = app.querySelector('.pd-ticker');
+  if (log) log.scrollTop = log.scrollHeight;
+  if (session.shownFor !== session.scrolledFor) window.scrollTo(0, 0);
+  session.scrolledFor = session.shownFor;
+  // the bar at the foot must not cover the card just chosen
+  if (session.selected) app.querySelector(`[data-id="${session.selected}"]`)?.scrollIntoView({ block: 'nearest' });
 }
 
 // The computer plays its seats on a short delay, so each move can be read.
@@ -509,7 +602,7 @@ function scheduleBot() {
   if (!session || session.mode !== 'bot' || session.game.over) return;
   const actor = actorOf(session.game);
   if (actor === 0) return;
-  if (botTimer) clearTimeout(botTimer);
+  if (botTimer) return;
   botTimer = setTimeout(() => {
     botTimer = null;
     const game = session.game;
@@ -517,14 +610,15 @@ function scheduleBot() {
     computerMoveAsync(game, level()).then((m) => {
       if (!m || !session || session.game !== game) return;
       try {
-        session.game = apply(session.game, m);
+        const { lines } = play(m);
+        session.log = [...session.log, ...lines].slice(-LOG_KEEP);
       } catch (err) {
         if (!(err instanceof InvalidMove)) throw err;
       }
       persist();
       draw();
     });
-  }, 450);
+  }, 1100);
 }
 
 startMascot();

@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { newRoom, reduce, viewForPlayer } from '../public/js/room.js';
+import { newRoom, reduce, viewForPlayer, SPEAKER_SEES } from '../public/js/room.js';
 import { hostNav } from '../public/js/host-nav.js';
 import { MIN_PLAYERS, MAX_PLAYERS } from '../public/js/rules.js';
 
@@ -87,7 +87,7 @@ function playGame(g) {
     if (phase === 'nominate') {
       const eligible = (v) => v.game.alive.filter((id) => id !== v.game.speaker && !v.game.ineligible.includes(id));
       if (nav.missing === 'nominee') {
-        assert.equal(nav.label, 'Choose a Chancellor');
+        assert.equal(nav.label, 'Choose a Steward');
         ui.nominee = shuffled(rng, eligible(view))[0];
         const n2 = withUi(); assert.equal(n2.disabled, false); assert.match(n2.label, /^Nominate /);
         continue;
@@ -121,9 +121,9 @@ function playGame(g) {
         continue;
       }
       if (gm.leg === 'speaker') {
-        if (nav.missing === 'card') { assert.equal(nav.label, 'Pick a policy to discard'); ui.card = Math.floor(rng() * 3); const n2 = withUi(); assert.equal(n2.disabled, false); assert.equal(n2.label, 'Discard this policy'); continue; }
+        if (nav.missing === 'card') { assert.equal(nav.label, 'Pick a policy to discard'); ui.card = Math.floor(rng() * SPEAKER_SEES(room)); const n2 = withUi(); assert.equal(n2.disabled, false); assert.equal(n2.label, 'Discard this policy'); continue; }
         assert.match(nav.label, /^Waiting for .* to discard$/);
-        send(as(gm.speaker), { type: 'discard', i: Math.floor(rng() * 3) });
+        send(as(gm.speaker), { type: 'discard', i: Math.floor(rng() * SPEAKER_SEES(room)) });
         continue;
       }
       if (gm.leg === 'veto') {
@@ -161,7 +161,7 @@ function playGame(g) {
     }
     if (phase === 'check') {
       stats.check++;
-      assert.match(nav.label, /^Answer: (is the Chancellor|was the executed player) the Boss\?$/);
+      assert.match(nav.label, /^Answer: (is the Steward|was the executed player) the Boss\?$/);
       ui.answer = rng() < 0.15;
       const n2 = withUi(); assert.equal(n2.disabled, false); assert.match(n2.label, /^Record: /);
       continue;

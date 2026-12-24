@@ -32,8 +32,6 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/archivo-latin-wdth112-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
@@ -51,7 +49,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <h1 class="dash__title">What a new power plant has to charge</h1>
 <p class="dash__lede">What it costs to build a new power plant in PJM and ERCOT, and the price its power has to sell for to pay that back.</p>
 <p class="dash__meta">Cheapest first. PJM runs the grid across the mid-Atlantic and part of the Midwest; ERCOT runs most of the grid in Texas.</p>
-<p class="legend"><span><i class="key key--capital"></i>Build cost</span><span><i class="key key--fixed"></i>Fixed running cost</span><span><i class="key key--variable"></i>Variable running cost</span><span><i class="key key--fuel"></i>Fuel</span></p>
+<p class="legend legend--wide"><span><i class="key key--capital"></i>Build cost</span><span><i class="key key--fixed"></i>Fixed running cost</span><span><i class="key key--variable"></i>Variable running cost</span><span><i class="key key--fuel"></i>Fuel</span></p>
 </div>
 <noscript><p class="note">The prices need JavaScript. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
 <div class="run">
@@ -61,6 +59,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <div class="plant__words">
 <h2 class="plant__name">Combined-cycle gas</h2>
 <p class="plant__what">A gas turbine, then a second turbine run on its leftover heat.</p>
+<p class="legend legend--narrow"><span><i class="key key--capital"></i>Build cost</span><span><i class="key key--fixed"></i>Fixed running cost</span><span><i class="key key--variable"></i>Variable running cost</span><span><i class="key key--fuel"></i>Fuel</span></p>
 <dl class="prices"><div class="bar quote" data-market="pjm"><dt>PJM</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div><div class="bar quote" data-market="ercot"><dt>ERCOT</dt><dd><b class="num">&ndash;</b> <span class="quote__unit">$ per MWh</span><span class="est" hidden>est.</span></dd><dd class="quote__bar"></dd></div></dl>
 <p class="plant__go"><a href="/how/gas-combined-cycle/">See how it works</a><a href="/cost/?plant=ccgt">Change the numbers</a></p>
 </div>

@@ -22,15 +22,7 @@
         ]
       },
       {
-        "name": "Congressional member photos (unitedstates/images)",
-        "licence": "Public domain (U.S. Government Publishing Office Member Guide photos)",
-        "url": "https://github.com/unitedstates/images",
-        "files": [
-          "data/roster/"
-        ]
-      },
-      {
-        "name": "Geist (typeface, via the nk design system)",
+        "name": "Geist (typeface of the shared top bar and footer files in public/ds; this site's own pages use Public Sans)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/vercel/geist-font",
         "files": [
@@ -46,8 +38,26 @@
           "public/ds/fonts/instrument-serif-400.woff2",
           "public/ds/fonts/instrument-serif-OFL.txt"
         ]
+      },
+      {
+        "name": "Newsreader (typeface for headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/productiontype/Newsreader",
+        "files": [
+          "public/fonts/newsreader-var.woff2",
+          "public/fonts/newsreader-OFL.txt"
+        ]
+      },
+      {
+        "name": "Public Sans (typeface for text)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/uswds/public-sans",
+        "files": [
+          "public/fonts/public-sans-var.woff2",
+          "public/fonts/public-sans-OFL.txt"
+        ]
       }
     ],
-    "note": "The README says the design system includes the Inter font, but only Geist ships in public/ds. Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth."
+    "note": "Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth."
   }
 }

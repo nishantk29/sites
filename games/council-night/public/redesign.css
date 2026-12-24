@@ -169,3 +169,19 @@ html:not(.fx-off) .bg-scene .sun-spin{animation:gc-sun-sway 16s ease-in-out infi
 /* The help link under the table-screen button is a 52px target, one per line */
 .linkrow{display:grid;gap:var(--f-s1);margin:0}
 .linkrow a{display:flex;align-items:center;min-height:var(--f-btn-h);color:var(--f-ink);font-size:var(--f-fs-md);text-decoration:underline;text-underline-offset:.2em}
+
+/* No boxes: what you do, the last result and the side panes sit straight on the table colour. Only the two boards,
+   the winner and a role keep a filled block, because their colour says which side they are. */
+:is(.stage,.pane-sec,.join-code){background:transparent;border:0;padding-inline:0;margin-right:0}
+.stage{padding-block:var(--f-s2) var(--f-s4)}
+.layout .stage + .stage,.layout .col-main > .stage ~ .pane-sec{border-top:2px solid color-mix(in srgb,var(--f-ink) 22%,transparent);padding-top:var(--f-s5);border-radius:0}
+.col-log,.col-side{background:transparent;border:0}
+.col-main .reveal:not(.a-reform,.a-cabal){background:transparent;border-radius:0;border-top:2px solid color-mix(in srgb,var(--f-ink) 22%,transparent);padding-inline:0;margin-right:0}
+.col-log .pane-sec .f-card,.col-log .entry{background:transparent}
+/* a phone on its side: the cards you are choosing between must be on screen without scrolling */
+@media (orientation:landscape) and (max-height:36rem){
+  .duo .pane.side .phase-title{font-size:var(--f-fs-xl)}
+  .duo .pane.side .stage{gap:var(--f-s2);padding-block:0}
+  .duo .pane.side .say{font-size:var(--f-fs-sm)}
+  .duo .pane.side .dc{width:76px}
+}

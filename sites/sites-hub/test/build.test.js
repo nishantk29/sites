@@ -117,3 +117,23 @@ test('the hub serves its own typefaces: both files exist with their licences, ev
   const credited = JSON.parse(fs.readFileSync('app.json', 'utf8')).credits.reusedCode.flatMap((c) => c.files);
   for (const f of faces) assert.ok(credited.includes(`public${f}`), `${f} is credited in app.json`);
 });
+
+test('the 3D keeps scrolling light: it starts after the page, and shadows are redrawn only when they would change', () => {
+  const loader = fs.readFileSync('public/stage.js', 'utf8'), scene = fs.readFileSync('tools/stage/src/stage.js', 'utf8');
+  assert.match(loader, /addEventListener\('load'/);
+  assert.match(loader, /setTimeout\(later, 4000\)/, 'starts even if the page never finishes loading');
+  assert.match(scene, /shadowMap\.autoUpdate = false/);
+  assert.match(scene, /compileAsync/);
+});
+
+test('the homepage foot says why the site is called Hate the Spurs, in the short wording', () => {
+  assert.match(html, /<p class="why"><strong>Why the name\?<\/strong> I’m an Arsenal fan\.<\/p>/);
+});
+
+test('the Receipts words and blocks count every promise, Unknown included, and name what it means', () => {
+  const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const { total, rows } = JSON.parse(home.match(/data-print="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&'));
+  assert.equal(rows.reduce((n, [, c]) => n + c, 0), Number(total));
+  assert.equal(rows.at(-1)[0], 'Unknown');
+  assert.match(home, /<li>\d+ unknown<span class="key__why">: an AI found no record either way<\/span><\/li>/);
+});

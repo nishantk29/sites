@@ -1,0 +1,33 @@
+// Fetches a small real sample from the sources the owner allowed (2026-12-22), to judge the cleaning rules against.
+// Read-only, no sign-up. LG, IKEA and Ashley are left out: their terms forbid automated reading.
+// Usage: node import/fetch-sample.mjs (needs a network that reaches archive.org and vpic.nhtsa.dot.gov)
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { BRANDS } from './brands.mjs';
+import * as ia from './adapters/internet-archive.mjs';
+
+const PICK = ['Samsung', 'LG', 'Sony', 'Whirlpool', 'Canon', 'HP', 'Yamaha', 'Roland', 'GE', 'Garmin', 'Nintendo', 'Dyson', 'Apple', 'Bosch'];
+const dir = new URL('./sample/', import.meta.url);
+mkdirSync(dir, { recursive: true });
+const save = (name, rows) => writeFileSync(new URL(name, dir), `[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]\n`);
+
+const out = [];
+for (const brand of BRANDS.filter((b) => PICK.includes(b.name))) {
+  for await (const { title, url } of ia.items(brand, { limit: 100 })) out.push({ source: ia.id, title, url });
+  console.log(brand.name, out.length);
+}
+save('internet-archive.json', out);
+
+// Every LG washer item the archive holds, for the coverage count.
+const washers = [];
+let cursor;
+do {
+  const params = new URLSearchParams({ q: 'collection:manuals AND -subject:manualzilla AND title:(LG) AND title:(washer OR washing OR WM*)', fields: 'identifier,title', count: '1000' });
+  if (cursor) params.set('cursor', cursor);
+  const res = await fetch(`https://archive.org/services/search/v1/scrape?${params}`);
+  if (!res.ok) throw new Error(`LG washers: HTTP ${res.status}`);
+  const data = await res.json();
+  washers.push(...data.items.map((d) => ({ title: d.title, url: ia.pageUrl(d.identifier) })));
+  cursor = data.cursor;
+} while (cursor && washers.length < 5000);
+save('lg-washers.json', washers);
+console.log('LG washer items', washers.length);

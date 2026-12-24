@@ -2,7 +2,7 @@
 // players live in engine.js; this file draws the state and sends moves. The curtain draws no cards, so no hand is on
 // screen while the phone is passed.
 import { homeHtml, startMascot } from './home.js';
-import { computerMove, computerMoveAsync } from './ai.js';
+import { computerMove, computerMoveAsync, chooseBid } from './ai.js';
 import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { emblem } from './emblem.js';
@@ -241,7 +241,7 @@ function cardNode(card, { selected = false, state = '', onTap = null, extra = ''
   return node;
 }
 
-const ROW_GAP = 24; // a lifted (selected) card must clear the row above it
+const ROW_GAP = 16; // a lifted (selected) card must clear the row above it
 function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
@@ -250,7 +250,9 @@ function placeFan(box, nodes) {
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
-    Object.assign(node.style, { left: `${p.x}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
+    const row = layout.positions.filter((q) => q.y === p.y);
+    const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
+    Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
 }
 
@@ -261,7 +263,13 @@ function handFan(seat, mode) {
   const nodes = g.hands[seat].map((card) => cardNode(card, {
     selected: session.selected === card.id,
     state: mode === 'play' ? (ok.has(card.id) ? 'ok' : 'rest') : '',
-    onTap: mode === 'play' ? (id) => { session.selected = session.selected === id ? null : id; session.message = ''; draw(); } : null,
+    // One tap lifts a card, a second tap plays it. The Play button does the same for anyone who prefers it.
+    onTap: mode === 'play' ? (id) => {
+      if (session.selected === id && ok.has(id)) return dispatch({ type: 'play', id });
+      session.selected = session.selected === id ? null : id;
+      session.message = '';
+      draw();
+    } : null,
   }));
   box.append(...nodes);
   if (mode !== 'play') nodes.forEach((n) => { n.setAttribute('role', 'img'); });
@@ -273,41 +281,42 @@ function handFan(seat, mode) {
 // ---------- the table ----------
 
 
-function seatStrip(from) {
+// The table: one place per player, where they sit. Each place holds their name, bid and tricks, and the card they have
+// played to the trick. A finished trick stays until the next lead.
+const PLACES = ['s', 'w', 'n', 'e'];
+function tablePlaces(from) {
   const g = session.game;
   const v = publicView(g);
-  return h('ul', { class: 'sp-seats', 'aria-label': 'Players' },
+  const showing = g.trick.length ? g.trick : g.lastTrick && g.trickNo > 0 ? g.lastTrick.cards : [];
+  const done = !g.trick.length && showing.length > 0;
+  return h('div', { class: 'ft-places', role: 'list', 'aria-label': 'Players' },
     ...[0, 1, 2, 3].map((k) => {
       const seat = (from + k) % 4;
       const bid = v.bids[seat];
       const turn = live() && seat === g.turn;
-      const bidText = bid === null ? (g.phase === 'bid' ? 'Bid to come' : 'No bid') : bid === 0 ? 'Nil' : `Bid ${bid}`;
-      const role = seat === from ? (solo() ? 'You' : 'Seat') : seat === partnerOf(from) ? 'Partner' : 'Opponent';
-      return h('li', { class: `sp-seat${turn ? ' sp-seat--turn' : ''}${teamOf(seat) === teamOf(from) ? ' sp-seat--mine' : ''}`, 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
-        h('span', { class: 'sp-seat__name' }, session.names[seat]),
-        h('span', { class: 'sp-seat__meta' }, role + (dealerFor(g.hand) === seat ? ', deals' : '')),
-        h('span', { class: 'sp-seat__meta' }, bidText),
-        g.phase === 'bid' ? null : h('span', { class: 'sp-seat__meta' }, `Won ${v.taken[seat]}`));
+      const bidText = bid === null ? (g.phase === 'bid' ? (turn ? 'Bidding' : 'To bid') : 'No bid') : bid === 0 ? 'Nil' : `Bid ${bid}`;
+      const played = showing.find((p) => p.seat === seat);
+      const win = done && g.lastTrick.winner === seat;
+      return h('div', { class: `ft-place ft-place--${PLACES[k]}${turn ? ' ft-place--turn' : ''}${win ? ' sp-slot--win' : ''}`, role: 'listitem', 'aria-current': turn ? 'true' : null, 'data-zone': seatZone(seat) },
+        h('div', { class: 'ft-who' },
+          h('span', { class: 'ft-who__name' }, seat === from && solo() ? 'You' : session.names[seat]),
+          h('span', { class: 'ft-who__meta' }, g.phase === 'bid' || bid === null ? bidText : `${bidText}, won ${v.taken[seat]}`)),
+        h('div', { class: 'ft-slot' }, played ? cardNode(played.card, { extra: ' sp-trickcard' }) : h('span', { class: 'ft-slot__empty', 'aria-hidden': 'true' })));
     }));
 }
 
-// The trick on the table: one card per seat, placed where that player sits. A finished trick stays until the next lead.
-function trickArea(from) {
+function felt(from, panel) {
   const g = session.game;
-  const showing = g.trick.length ? g.trick : g.lastTrick && g.trickNo > 0 ? g.lastTrick.cards : [];
-  const done = !g.trick.length && showing.length > 0;
-  const slots = [0, 1, 2, 3].map((k) => {
-    const seat = (from + k) % 4;
-    const play = showing.find((p) => p.seat === seat);
-    const win = done && g.lastTrick.winner === seat;
-    return h('div', { class: `sp-slot${win ? ' sp-slot--win' : ''}` },
-      play ? cardNode(play.card, { extra: ' sp-trickcard' }) : h('span', { class: 'sp-slot__empty', 'aria-hidden': 'true' }),
-      h('span', { class: 'sp-slot__name' }, session.names[seat]));
-  });
-  const caption = done ? `${session.names[g.lastTrick.winner]} took the trick` : g.trick.length ? `Trick ${g.trickNo + 1} of 13` : g.phase === 'play' ? `${session.names[g.turn]} leads` : '';
-  return h('div', { class: `sp-trick${done ? ' sp-trick--done' : ''}`, role: 'group', 'aria-label': 'The trick', 'data-zone': 'deck' },
-    h('div', { class: 'sp-trick__cards' }, ...slots),
-    h('p', { class: 'sp-cap sp-trick__caption', 'aria-live': 'polite' }, caption));
+  const showing = g.trick.length || (g.lastTrick && g.trickNo > 0);
+  const done = !g.trick.length && g.lastTrick && g.trickNo > 0;
+  const caption = g.phase === 'bid' ? `Hand ${g.hand}: bidding. ${session.names[dealerFor(g.hand)]} dealt.`
+    : done ? `${session.names[g.lastTrick.winner]} took the trick`
+      : showing && g.trick.length ? `Trick ${g.trickNo + 1} of 13${g.broken ? ', spades are broken' : ''}`
+        : g.phase === 'play' ? `${session.names[g.turn]} leads` : '';
+  // While bidding nothing has been played, so the empty card places are left out and your bid sits in the middle of the table.
+  return h('section', { class: `ft-felt${done ? ' sp-trick--done' : ''}${g.phase === 'bid' ? ' ft-felt--bare' : ''}`, 'aria-label': 'The table', 'data-zone': 'deck' },
+    tablePlaces(from),
+    panel || h('p', { class: `ft-note${done ? ' ft-note--big' : ''}`, 'aria-live': 'polite' }, caption));
 }
 
 function scoreboard() {
@@ -321,30 +330,32 @@ function scoreboard() {
     return h('li', { class: `sp-team${mineTeam ? ' sp-team--mine' : ''}` },
       h('span', { class: 'sp-team__name' }, teamName(session.names, team)),
       h('span', { class: 'sp-team__score', 'data-count': `score-${team}` }, String(g.scores[team])),
-      h('span', { class: 'sp-team__meta' }, `Bags ${g.bags[team]} of ${BAG_LIMIT}`),
-      h('span', { class: 'sp-team__meta' }, done ? `This hand: bid ${contract}, won ${won}` : 'This hand: bidding'));
+      h('span', { class: 'sp-team__meta' }, `${done ? `Bid ${contract}, won ${won}. ` : ''}${plural(g.bags[team], 'bag')}`));
   });
-  return h('section', { class: 'sp-board', 'aria-label': 'Score' },
-    h('h2', { class: 'sp-h2' }, `Hand ${g.hand}`),
+  return h('section', { class: 'sp-board ft-score', 'aria-label': 'Score' },
     h('ul', { class: 'sp-teams' }, ...rows),
-    h('p', { class: 'sp-cap' }, `First to ${TARGET}. A side at ${LOSE_AT} or less loses.`),
-    h('p', { class: 'sp-cap' }, g.phase === 'play' ? (g.broken ? 'Spades are broken.' : 'Spades are not broken yet.') : 'Spades cannot lead until broken.'));
+    h('p', { class: 'sp-cap sp-board__rule' }, `First to ${TARGET}. A side at ${LOSE_AT} or less loses. ${BAG_LIMIT} bags cost 100.`));
+}
+
+// The bid starts on the computer's own reading of the hand, so a new player can simply press Bid.
+function suggestedBid(seat) {
+  const key = `${session.game.hand}:${seat}`;
+  if (session.suggest?.key !== key) session.suggest = { key, bid: chooseBid(session.game, seat, 'medium') };
+  return session.suggest.bid;
 }
 
 function bidPanel(seat) {
-  const g = session.game;
-  const partnerBid = g.bids[partnerOf(seat)];
+  const fair = suggestedBid(seat);
+  const chosen = session.bid ?? fair;
   const grid = h('div', { class: 'sp-bids', role: 'group', 'aria-label': 'Choose your bid' },
     ...Array.from({ length: 14 }, (_, n) => h('button', {
-      type: 'button', class: 'f-btn f-btn--secondary sp-btn sp-bidbtn', 'aria-pressed': String(session.bid === n),
+      type: 'button', class: 'f-btn f-btn--secondary sp-btn sp-bidbtn', 'aria-pressed': String(chosen === n),
       onclick: () => { session.bid = n; session.message = ''; draw(); },
     }, n === 0 ? 'Nil' : String(n))));
-  return h('section', { class: 'sp-bidpanel', 'aria-label': 'Your bid', 'data-zone': 'deck' },
-    h('h2', { class: 'sp-h2' }, `${session.names[seat]}, how many tricks will you take?`),
-    h('p', { class: 'f-text sp-hint' }, partnerBid === null ? 'Your partner bids after you. Your two bids add together.' : `${session.names[partnerOf(seat)]} bid ${partnerBid === 0 ? 'Nil' : partnerBid}. Your two bids add together.`),
-    grid,
-    h('p', { class: 'sp-cap' }, 'Nil means you take no tricks: +100 if you manage it, −100 if not. Blind nil is not in this game.'),
-    btn(session.bid === null ? 'Choose a bid' : session.bid === 0 ? 'Bid Nil' : `Bid ${session.bid}`, () => dispatch({ type: 'bid', bid: session.bid }), 'primary', { disabled: session.bid === null ? true : null }));
+  // On a narrow phone the confirm button fills the fifteenth square; wider, it runs under the numbers.
+  grid.append(btn(chosen === 0 ? 'Bid Nil' : `Bid ${chosen}`, () => dispatch({ type: 'bid', bid: chosen }), 'primary', { class: 'f-btn f-btn--primary sp-btn sp-bidgo' }));
+  return h('section', { class: 'sp-bidpanel', 'aria-label': 'Your bid' },
+    grid);
 }
 
 function tableScreen() {
@@ -363,37 +374,32 @@ function tableScreen() {
     end: () => { saved.clear(); session = null; stack.reset(); show('home'); },
   } });
 
-  const turnText = over ? 'The hand is over' : mine ? (solo() ? 'Your turn' : `${session.names[g.turn]}, your turn`) : `${session.names[g.turn]} is ${g.phase === 'bid' ? 'bidding' : 'playing'}`;
+  const turnText = over ? 'The hand is over' : mine ? (g.phase === 'bid' ? (solo() ? 'Your bid' : `${session.names[g.turn]}, your bid`) : solo() ? 'Your turn' : `${session.names[g.turn]}, your turn`) : `${session.names[g.turn]} is ${g.phase === 'bid' ? 'bidding' : 'playing'}`;
   const selected = session.selected;
   const canPlay = mine && g.phase === 'play' && selected && legalPlays(g, actor()).some((c) => c.id === selected);
-  const hint = over ? '' : mine && g.phase === 'play'
-    ? (canPlay ? 'Press Play, or tap another card.' : g.trick.length ? `Follow suit if you can. Cards that cannot be played are dimmed.` : g.broken ? 'Lead any card.' : 'Lead any card except a spade.')
-    : '';
+  const partnerBid = mine && g.phase === 'bid' ? g.bids[partnerOf(seat)] : null;
+  const hint = over ? '' : mine && g.phase === 'bid'
+    ? `How many tricks will you take? ${partnerBid === null ? 'Your partner adds theirs after.' : `${session.names[partnerOf(seat)]} bid ${partnerBid || 'Nil'}.`} A fair bid is ${suggestedBid(seat) || 'Nil'}.`
+    : mine && g.phase === 'play'
+      ? (canPlay ? 'Tap it again to play it.' : g.trick.length ? 'Follow suit if you can.' : g.broken ? 'Lead any card.' : 'Lead any card except a spade.')
+      : session.lastMove || '';
   const handBox = showHand ? handFan(seat, mine && g.phase === 'play' ? 'play' : 'show') : null;
-
-  let middle;
-  if (g.phase === 'bid') middle = mine ? bidPanel(actor()) : h('section', { class: 'sp-bidpanel', 'aria-label': 'Bidding', 'data-zone': 'deck' }, h('h2', { class: 'sp-h2' }, `${session.names[g.turn]} is bidding`), h('p', { class: 'f-text sp-hint' }, 'Each player bids once. Your two bids add together.'));
-  else middle = trickArea(from);
 
   const actions = over
     ? h('div', { class: 'sp-actions' }, btn(g.phase === 'game-over' ? 'See the final score' : 'See the hand score', () => { session.reveal = true; persist(); draw(); }))
     : mine && g.phase === 'play' ? h('div', { class: 'sp-actions' }, btn('Play', () => dispatch({ type: 'play', id: selected }), 'primary', { disabled: canPlay ? null : true })) : null;
 
-  return h('main', { class: 'screen sp-table', id: 'main' },
+  return h('main', { class: 'screen sp-table ft-screen', id: 'main' },
     bar,
-    h('div', { class: 'sp-layout' },
-      h('section', { class: 'sp-main', 'aria-label': 'The table' },
-        h('h1', { class: 'sp-h1 sp-turn' }, turnText),
-        humanCount() < 4 ? h('p', { class: 'sp-hint' }, `Computers: ${LEVEL_WORD[level()]}.`) : null,
-        session.lastMove ? h('p', { class: 'sp-last', role: 'status' }, session.lastMove) : null,
-        seatStrip(from),
-        middle,
-        showHand ? h('div', { class: 'sp-mine' },
-          h('h2', { class: 'sp-h2' }, `${solo() ? 'Your' : `${session.names[seat]}, your`} hand (${g.hands[seat].length})`),
-          handBox,
-          session.message ? h('p', { class: 'sp-message', role: 'alert' }, session.message) : hint ? h('p', { class: 'sp-hint', role: 'status' }, hint) : null,
-          actions) : (actions ? h('div', { class: 'sp-mine' }, actions) : null)),
-      h('aside', { class: 'sp-side' }, scoreboard())));
+    h('div', { class: 'ft-grid' },
+      scoreboard(),
+      felt(from, mine && g.phase === 'bid' ? bidPanel(actor()) : null),
+      h('div', { class: 'ft-dock' },
+        h('div', { class: 'ft-status' },
+          h('h1', { class: 'sp-h2 sp-turn' }, turnText),
+          session.message ? h('p', { class: 'sp-message', role: 'alert' }, session.message) : hint ? h('p', { class: 'sp-cap', role: 'status' }, hint) : null),
+        handBox,
+        actions)));
 }
 
 // ---------- the hand score and game over ----------

@@ -1,78 +1,61 @@
-// How to play, the rules and the FAQ: short grouped lists. Level numbers are read from the engine so they can never drift.
-import { DIFFICULTIES, DIFFICULTY_ORDER, MAX_HINTS, RECENT_WINDOW_MS, SYMBOLS } from './engine.js';
+// How to play and the FAQ. Level numbers are read from the engine so they can never drift.
+import { LEVELS, LEVEL_ORDER, MAX_HINTS, CARS } from './engine.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Button names are written **like this** in the text below and shown in bold.
 const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-const hours = RECENT_WINDOW_MS / 3600000;
 
-export const difficultyLine = (c) => `${c.slots} spots, ${c.symbols} colors, ${c.duplicates ? 'repeats allowed' : 'no repeats'}, ${c.guesses} tries`;
-
-// Read out loud before the first case: the goal, who plays, one round in steps, an example.
 export const HOW_TO_PLAY = {
-  goal: 'Work out the secret code before you run out of guesses.',
+  goal: 'Put the freight cars in their secret order before the yard runs out of trains.',
   steps: [
     'You play alone, on one phone.',
-    'Pick a difficulty and tap **Start game**. The game hides a code of 4 pegs (5 on Legend).',
-    'Tap a peg to put it in the next empty spot. To change a spot, tap it, then tap a peg.',
-    'When every spot is full, tap **Check guess**.',
-    'Read the dots beside your row. A solid dot means one peg is right and in the right spot. A ring means one peg is in the code but in the wrong spot.',
-    'Use the dots to make a better guess. Stuck? Tap **Hint**.',
-    'Get every spot right to win. If you use up your guesses, the game shows you the code.',
+    'Tap **Start game**. Your cars are waiting behind the engine in a jumbled order.',
+    'Tap a car, then tap another, to swap them. On a keyboard, the left and right arrows move the car you are on.',
+    'Tap **Send the train**. The signal box counts three things and tells you.',
+    'In place: how many cars are exactly where they belong.',
+    'Move forward: how many cars belong nearer the engine. Move back: how many belong nearer the tail.',
+    'The counts never say which car is which. Change the order and send again to find out.',
+    'Get every car in place to win.',
   ],
-  example: 'For example, the code is R G B Y and you guess R B P P. You get one solid dot for R and one ring for B. The two faint dots mean P is not in the code.',
+  example: 'For example, the secret order is Coal, Milk, Post, Logs and you send Coal, Post, Logs, Milk. Coal is in place. Post and Logs both belong one place further back, so two move back. Milk belongs nearer the engine, so one moves forward.',
 };
 
 export const FAQ_GROUPS = [
-  { title: 'Reading the dots', items: [
-    'Solid dot: one of your pegs is right and in the right spot.',
-    'Ring: one of your pegs is in the code, but in the wrong spot.',
-    'Faint dot: one of your pegs does not match.',
-    'The dots never say which peg they belong to. Working that out is the puzzle.',
-    'Each peg in the code matches only once. If the code has one R and you guess R three times, R earns one dot at most.',
+  { title: 'Working it out', items: [
+    'Swap just two cars and send again. How the counts change tells you about those two.',
+    'If nothing is in place, no car belongs where you put it.',
+    'Under each sent train you can see how many orders still fit everything you have learned.',
+    'You cannot send the same order twice, so no train is ever wasted on a repeat.',
   ] },
-  { title: 'Telling pegs apart', items: [
-    `Each peg has its own color, letter and shape: ${SYMBOLS.map((s) => `${s.letter} ${s.name.toLowerCase()} ${s.shape}`).join(', ')}.`,
-    'So you can play by letter or shape if the colors are hard to tell apart.',
-    'On a keyboard, press 1 to 8 or a peg\'s letter to place it. Backspace removes the last peg and Enter checks your guess.',
+  { title: 'Tips', items: [
+    `You get up to ${MAX_HINTS} tips in each game. You don't have to use them.`,
+    'A tip couples one car into its right place and pins it there.',
   ] },
-  { title: 'Hints', items: [
-    `You get up to ${MAX_HINTS} hints in each case. You don't have to use them.`,
-    'A hint either tells you one peg that is not in the code, or fills in one spot for you.',
-    'Hints show up in the case file, but they never count against you.',
-    'A spot filled by a hint is locked, so you can focus on the rest.',
-  ] },
-  { title: 'New cases', items: [
-    'Play as many cases as you like. Each one has a new random code.',
-    `A code you played in the last ${hours} hours won't come up again.`,
-    'Each case starts with a new vault and a short story.',
-    'Your case in progress stays on this device. Going home never loses it.',
-  ] },
-  { title: 'Case file', items: [
-    'The case file lists every guess and hint, with what each one tells you.',
-    'It also shows how many codes still fit your clues.',
+  { title: 'The cars', items: [
+    `Each car has its own name, letter, shape and color: ${CARS.map((c) => `${c.letter} ${c.name}`).join(', ')}.`,
+    'So you can play by name, letter or shape if colors are hard to tell apart.',
   ] },
 ];
 
-// The ranks table: one row per rank, read from the engine.
-export const RANK_HEAD = ['Difficulty', 'Spots', 'Colors', 'Repeats', 'Tries'];
-export const RANK_ROWS = DIFFICULTY_ORDER.map((id) => {
-  const c = DIFFICULTIES[id];
-  return [`${c.name} (${c.label.toLowerCase()})`, String(c.slots), String(c.symbols), c.duplicates ? 'Yes' : 'No', String(c.guesses)];
-});
+FAQ_GROUPS.push({ title: 'Playing', items: [
+  'Play as many games as you like. Each one has a new secret order.',
+  'Your game stays on this device. Going home never loses it.',
+] });
+
+export const LEVEL_HEAD = ['Level', 'Cars', 'Trains'];
+export const LEVEL_ROWS = LEVEL_ORDER.map((id) => [LEVELS[id].name, String(LEVELS[id].cars), String(LEVELS[id].sends)]);
 
 export const FAQ_QA = [
-  ['Can the code use the same peg twice?', 'Yes on Detective, Inspector and Legend. Never on Rookie.'],
-  ['Why did my guess get fewer dots than I expected?', 'Each peg in the code matches only once. If you guess R three times and the code has one R, you get one dot for it.'],
-  ['Is my case saved?', 'Yes. The case you are on stays on this device until you finish it or start a new one.'],
-  ['Can I change the difficulty in the middle of a game?', 'Tap Code Breaker at the top to go home. Pick another difficulty and tap **Start game**. You get a new code.'],
+  ['Is my game saved?', 'Yes. It stays on this device until you finish it or start a new one.'],
+  ['Can I change the level?', 'Yes. Pick a level under the buttons before your first train, or after a game ends.'],
+  ['Is there a new puzzle each day?', 'No. Play as many as you like, whenever you like.'],
 ];
 
 // The How to play page (public/help.html). scripts/build-help.mjs writes it into the page, and test/help.test.js
 // fails when that file is stale.
 export function renderHelpPage() {
-  const head = `    <tr>${RANK_HEAD.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr>`;
-  const rows = RANK_ROWS.map((r) => `    <tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n');
+  const head = `    <tr>${LEVEL_HEAD.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr>`;
+  const rows = LEVEL_ROWS.map((r) => `    <tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('\n');
   const groups = FAQ_GROUPS.map((g) => `  <section class="f-textpage__section">
     <h2>${esc(g.title)}</h2>
     <ul class="f-rules">
@@ -90,7 +73,7 @@ ${HOW_TO_PLAY.steps.map((s) => `      <li>${fmt(s)}</li>`).join('\n')}
     <p>${fmt(HOW_TO_PLAY.example)}</p>
   </section>
   <section class="f-textpage__section">
-    <h2>Ranks</h2>
+    <h2>Levels</h2>
     <div class="f-table-wrap"><table class="f-table">
       <thead>
 ${head}

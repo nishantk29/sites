@@ -597,12 +597,12 @@
     },
     {
       "id": "R-068",
-      "rule": "Policy Receipts shows one status per promise and no numeric score",
+      "rule": "Policy Receipts shows one status per item, and a score for the sitting mayor only by the plain formula over promises with a written rule (Done 1, Working on it 0.5, others 0, Unknown left out), withheld below 40 ruled promises",
       "source": "PRODUCT.md",
       "scope": "sites/promise-tracker",
       "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": "Charts and pages tests; ended-term rule is in second-politician.test.js."
+      "note": "Updated 2026-12-21 (owner: write rules, then publish). pages.test.js checks the formula, the methods page text and the threshold."
     },
     {
       "id": "R-069",
@@ -660,12 +660,12 @@
     },
     {
       "id": "R-075",
-      "rule": "Policy Receipts covers earlier NYC mayors (Koch to Adams) with sourced items, seat history and comparison, via data files only",
+      "rule": "Policy Receipts keeps the data files for earlier NYC mayors (Koch to Adams) in the repo; none of them is shown on the site",
       "source": "owner ask 2026-12-13",
       "scope": "all",
-      "check": "sites/promise-tracker/test/seats-og.test.js",
+      "check": "sites/promise-tracker/test/pages.test.js",
       "status": "enforced",
-      "note": ""
+      "note": "Updated 2026-12-21 (owner: drop past mayors). pages.test.js: their pages and share cards answer 404 and the files are still in the registry."
     },
     {
       "id": "R-076",
@@ -1407,6 +1407,168 @@
     },
     {
       "id": "R-158",
+      "rule": "Four groups is now Gather, an original game: eighteen words in four sets of unknown size (3 to 6), built by linking; games saved on the old board still open",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/four-groups/test/engine.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-159",
+      "rule": "Mafia Night hosting step 1 shows only the room code with QR and link, who joined and Next; no Install app offer during setup or play",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/mafia-night/test/host-step1.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-160",
+      "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-161",
+      "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by AI on with its own date and never Last checked",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": "Run by hand with npm run check:records. The script's own behaviour is in check-records.test.js."
+    },
+    {
+      "id": "R-162",
+      "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
+      "source": "owner decision 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
+    },
+    {
+      "id": "R-163",
+      "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
+      "source": "owner ask 2026-12-21",
+      "scope": "sites/promise-tracker",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-164",
+      "rule": "Policy Receipts says an AI, not a person, set the statuses that no program checks, on every page that mentions who set them",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/pages.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-165",
+      "rule": "Reelmap's first-run \"Start searching\" button is on the first screen of a 360x640 phone, a 390x844 phone and a laptop",
+      "source": "coordinator ask 2026-12-23 (navigation score)",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-166",
+      "rule": "Last Letter: a good word is ruled with one tap on its last letter, the letter pad is always on the turn screen, and the last ruling can be undone",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/last-letter/test/e2e/onephone.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-167",
+      "rule": "The homepage (sites.hatethespurs.com) scrolls smoothly: setup does not freeze the page, and speed work keeps its look and layout unchanged",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-168",
+      "rule": "The Arcade on a laptop gives the board the screen's height with the numbers and keys at its sides; on a phone on its side every setup card keeps Play on screen",
+      "source": "coordinator ask 2026-12-23 (review of the Arcade redesign)",
+      "scope": "all",
+      "check": "games/arcade/test/layout.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-169",
+      "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
+      "source": "owner ask 2026-12-23 (every size 360x640 to 1920x1080)",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-170",
+      "rule": "The homepage says why the site is called Hate the Spurs in one short line: \"Why the name? I'm an Arsenal fan.\"",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-171",
+      "rule": "Card games play on one screen: your hand, the table and your buttons are visible together, and Spades bidding happens with your hand in view (packages/card-table/felt.css)",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "games/spades/test/shape.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-172",
+      "rule": "In play, the shared table look tints secondary buttons but never a chosen option (pressed, checked or selected), so a game's own chosen style stays readable in light and dark.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "scripts/kit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-173",
+      "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/ink.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-174",
+      "rule": "Battles, the reading section under each page (all ten pages): long blocks are short labelled parts; figures from different historians sit side by side in a table that stacks on a phone; a picker shows its number, side and historian apart; the table of the dead has the same kind of figure in each cell; the labels 'More about this step' and 'After the battle' replace the two that sounded alike; sources are one style (a name, then what it is) in groups. No figure, claim or source changes with the layout.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-175",
+      "rule": "Battles on a phone held sideways: Back, Play and Next are on the first screen, in a bar pinned to the foot of the picture's column, on every battle page.",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-176",
       "rule": "NYC Trains shows a route as a transfer or arrival at a station only when it is regular daytime service there; late-night, evening and track-work detours are left out (Q line shows only Q at 72, 86 and 96 St; DeKalb Av shows B, Q and R)",
       "source": "coordinator report 2026-12-23, checked against the MTA",
       "scope": "all",
@@ -1415,7 +1577,7 @@
       "note": ""
     },
     {
-      "id": "R-159",
+      "id": "R-177",
       "rule": "NYC Trains directions send only what a person typed (an address) to NYC Planning Labs' GeoSearch; a visitor's location is used in the page and never stored or sent; entrances are saved into the site at build time",
       "source": "owner ask 2026-12-22 (no collecting visitors' locations)",
       "scope": "all",

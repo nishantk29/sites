@@ -233,7 +233,7 @@ const SCREENS = { table: () => !!A.view, log: () => !!A.view, help: () => true, 
 function backTo(depth, screen) {
   if (A.view && (!screen || depth === 0)) {
     // Back out of the table itself: a room stays open (its Menu opens), a one-phone table is saved and home offers it back.
-    if (A.mode === 'room') { A.page = 'table'; stack.push('table'); render(); document.querySelector('.f-menu-btn')?.click(); return; }
+    if (A.mode === 'room') { A.page = 'table'; stack.push('table'); render(); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); return; }
     return goHome();
   }
   A.page = screen && SCREENS[screen]?.() ? screen : 'start'; A.err = ''; render();

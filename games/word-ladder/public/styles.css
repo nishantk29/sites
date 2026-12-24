@@ -23,34 +23,62 @@
 /* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding (422px on a 390px phone). */
 .f-wrap{box-sizing:border-box}
 
-/* Type scale: 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls are 52px tall with a 3px border and 4px radius. */
+/* The play screen: the word to reach, your word as four big tiles, the letter pad, then the rungs climbed. */
 .wl-play .f-btn{min-height:52px}
-.wl-play .f-btn:disabled{opacity:.5}
-.wl-layout{padding-top:var(--f-s4)}
-.wl-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
+.wl-play .wl-layout{display:flex;flex-direction:column;padding-top:var(--f-s3);gap:var(--f-s3)}
+.wl-bar{display:flex;align-items:center;gap:var(--f-s3);width:100%;max-width:26rem;margin-inline:auto}
 .wl-bar .f-text{font-size:17px;margin:0}
 .wl-par{font-weight:700;font-variant-numeric:tabular-nums}
-.wl-ends{display:flex;align-items:center;gap:var(--f-s3);flex-wrap:wrap;margin:0}
-.wl-end-word{font-size:40px;line-height:1.1;letter-spacing:.08em}
-.wl-arrow{font-size:28px;font-weight:700;line-height:1}
-.wl-ladder{list-style:none;margin:0;display:grid;gap:var(--f-s2);border:0;border-radius:var(--f-r-card);padding:var(--f-s3) 0;max-height:60vh;overflow:auto;box-sizing:border-box}
-.wl-rung{display:flex;align-items:center;gap:var(--f-s3);min-height:44px}
-.wl-step{font-size:15px;min-width:2ch;text-align:right;opacity:.6;font-variant-numeric:tabular-nums}
+.wl-table{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"board" "pad" "ladder";gap:var(--f-s4);width:100%;max-width:26rem;margin-inline:auto}
+.wl-board{grid-area:board;display:grid;gap:var(--f-s2);justify-items:center;align-content:start;text-align:center}
+.wl-pad{grid-area:pad;display:grid;gap:var(--f-s3);align-content:start}
+.wl-goal{display:flex;align-items:center;gap:var(--f-s3);margin:0}
+.wl-goal__label{font-size:20px;font-weight:700}
+.wl-end-word{display:inline-flex;gap:var(--f-s1)}
+.wl-end-word span{display:grid;place-items:center;width:40px;height:44px;font-size:22px;border-radius:8px;background:var(--f-ink);color:var(--f-bg)}
+.wl-status{font-size:17px;font-weight:700;margin:0;min-height:2.8em;display:grid;place-items:center;max-width:24rem}
+.wl-current{display:grid;grid-template-columns:repeat(4,64px);gap:var(--f-s2)}
+.wl-tile{height:72px;padding:0;font:800 40px/1 var(--f-ui-font);color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent);border:4px solid transparent;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation}
+.wl-tile.is-home{background:var(--f-accent);color:var(--f-on-accent)}
+.wl-tile.is-picked{border-color:var(--f-ink)}
+.wl-tile:disabled{cursor:default}
+.wl-tile:focus-visible,.wl-key:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+.wl-current.is-wrong{animation:wl-shake .3s ease-out 1}
+@keyframes wl-shake{25%{transform:translateX(-6px)}65%{transform:translateX(6px)}100%{transform:none}}
+.wl-keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s1) calc(var(--f-s1) * .75)}
+.wl-key{height:52px;padding:0;font:700 20px/1 var(--f-ui-font);color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent);border:0;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation}
+.wl-key:active{background:var(--f-ink);color:var(--f-bg)}
+@media (hover:hover){.wl-key:hover,.wl-tile:not(:disabled):not(.is-home):hover{background:color-mix(in srgb,var(--f-ink) 22%,transparent)}}
+.wl-actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--f-s2)}
+.wl-actions .f-btn{padding-inline:var(--f-s2)}
+.wl-best{margin:0;font-size:17px;text-align:center}
+.wl-ladder{grid-area:ladder;list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2);justify-content:center;align-content:start}
+.wl-rung{display:flex;align-items:center;gap:var(--f-s3)}
+.wl-step{font-size:15px;min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}
 .wl-word{display:inline-flex;gap:var(--f-s1)}
-.wl-letter{display:inline-grid;place-items:center;width:44px;height:52px;font-size:28px;font-weight:700;border:0;border-radius:var(--f-r-card);box-sizing:border-box}
+.wl-letter{display:inline-grid;place-items:center;width:40px;height:40px;font-size:22px;font-weight:700;border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
 .wl-letter.is-changed{background:var(--f-accent);color:var(--f-on-accent)}
-.wl-form{display:flex;gap:var(--f-s2);flex-wrap:wrap}
-.wl-input{flex:1 1 9rem;min-width:0;min-height:52px;padding:0 var(--f-s3);font:700 28px/1 var(--f-ui-font);letter-spacing:.2em;text-transform:lowercase;color:var(--f-ink);background:var(--f-bg);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);box-sizing:border-box}
-.wl-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
-.wl-submit{min-width:9rem}
-.wl-status{font-size:20px;font-weight:700;margin:0;min-height:3em}
-@media (min-width:60rem){
-  .wl-letter{width:56px;height:64px;font-size:40px}
-  .wl-end-word{font-size:64px}
-  .wl-bar .f-text{font-size:20px}
-  .wl-input{font-size:40px}
+/* the rung number column is matched by an empty one on the right, so the words sit on the centre line */
+.wl-rung::after{content:"";min-width:5ch;font-size:15px}
+
+/* Wide screens and phones on their side: word and ladder on the left, letters on the right. */
+@media (min-width:52rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .wl-table{max-width:60rem;grid-template-columns:minmax(0,1fr) minmax(0,26rem);grid-template-areas:"board pad" "ladder pad";grid-template-rows:auto 1fr;column-gap:var(--f-s6)}
+  .wl-bar{max-width:60rem}
 }
-@media (prefers-reduced-motion:reduce){ .wl-letter{transition:none} }
+@media (min-width:52rem) and (min-height:44rem){
+  .wl-play .wl-layout{padding-top:var(--f-s5)}
+  .wl-current{grid-template-columns:repeat(4,88px)}
+  .wl-tile{height:96px;font-size:64px}
+  .wl-key{height:64px;font-size:22px}
+}
+@media (orientation:landscape) and (max-height:36rem){
+  .wl-key{height:44px}
+  .wl-table{row-gap:var(--f-s2)}
+  .wl-current{grid-template-columns:repeat(4,56px)}
+  .wl-tile{height:60px;font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){ .wl-current.is-wrong{animation:none} }
 
 /* The table look: Word ladder wears an ocean blue at the top and the foot (table.css). */
 body.f-std{--f-band:#123C54}
