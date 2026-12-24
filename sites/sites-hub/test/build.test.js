@@ -130,10 +130,9 @@ test('the homepage foot says COYG, drawn as letters with a name a screen reader 
   assert.match(html, /<p class="why"><svg [^>]*role="img" aria-label="COYG">/);
 });
 
-test('the Receipts words and blocks count every promise, Unknown included, and name what it means', () => {
+test('Upstream says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
   const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  const { total, rows } = JSON.parse(home.match(/data-print="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&'));
-  assert.equal(rows.reduce((n, [, c]) => n + c, 0), Number(total));
-  assert.equal(rows.at(-1)[0], 'Unknown');
-  assert.match(home, /<li>\d+ unknown<span class="key__why">: an AI found no record either way<\/span><\/li>/);
+  const count = (dir) => fs.readdirSync(new URL(`../../promise-tracker/data/guide/${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json')).length;
+  assert.ok(home.includes(`${count('policies')} plans and ${count('parts')} parts of government, each with its sources`));
+  assert.doesNotMatch(home, /Policy Receipts|promises tracked|class="key"|data-print/);
 });

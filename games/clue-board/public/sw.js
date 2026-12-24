@@ -39,7 +39,6 @@ const PRECACHE = [
   '/js/room.js',
   '/js/store.js',
   '/manifest.webmanifest',
-  '/pwa-install.js',
   '/rooms/client.js',
   '/rooms/core.js',
   '/rooms/device.js',
