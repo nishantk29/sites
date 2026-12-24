@@ -22,12 +22,10 @@ The workflows are kept in `docs/github-workflows/`. Copy them into `.github/work
 
 ## Domains
 
-- The live site is https://gildedchamber.hatethespurs.com (renamed in Dec 2026 to match the game's name). All three
+- The live site is https://gildedchamber.hatethespurs.com (renamed in Dec 2026 to match the game's name). Both
   hostnames are Worker custom domains listed under `routes` in `wrangler.jsonc`, the new one first.
   gilded.hatethespurs.com still answers: the Worker sends page loads there to gildedchamber with a 301 (path and query
-  kept) and serves room and API calls as before (`packages/hosts`). secrethitler.hatethespurs.com is answered by a
-  zone-level Single Redirect rule before the Worker runs; that rule still points at gilded, so it is two hops until
-  the rule is changed in the Cloudflare dashboard. The API deploy file (`scripts/build-deploy.mjs`) uploads the script
+  kept) and serves room and API calls as before (`packages/hosts`). The API deploy file (`scripts/build-deploy.mjs`) uploads the script
   only and does not touch domains.
 - `workers_dev: true` and `preview_urls: false` in `wrangler.jsonc` match the live worker.
   `test/deploy-workersdev.test.js` pins both values.
