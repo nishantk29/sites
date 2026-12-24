@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildArmy } from '../public/js/engine/timeline.js';
+import { UNITS, DURATION } from '../public/js/ayacucho/battle.js';
+import { pathTable, pathAt, gait, drill, fall, FIRE, CYCLE } from '../public/js/ayacucho/drill.js';
+import { footSoldier, mount, fieldGun, tuft, maguey, rock, tent, flagCloth, LIMB, FLOATS } from '../public/js/ayacucho/figures.js';
+
+const army = buildArmy(UNITS, 1824);
+const unit = (id) => army.find((u) => u.id === id);
+
+test('a unit that stands still is not walking, and one that moves takes steps as long as the ground it covers', () => {
+  const still = pathTable(unit('vargas').keys, DURATION);
+  assert.equal(pathAt(still, 20), 0, 'the reserve has not moved at 20 s');
+  const march = pathTable(unit('voltigeros').keys, DURATION);
+  const covered = pathAt(march, 56) - pathAt(march, 44);
+  assert.ok(covered > 20, `Córdova's column covers ground: ${covered}`);
+  assert.ok(covered / CYCLE.foot > 10, 'a dozen or more full strides in twelve seconds, never a slide');
+  // The path never runs backwards, so a stride never undoes itself.
+  for (let i = 1; i < march.length; i++) assert.ok(march[i] >= march[i - 1]);
+  assert.equal(gait(0), 0);
+  assert.equal(gait(2), 1);
+  assert.ok(gait(0.5) > 0 && gait(0.5) < 1);
+});
+
+test('the loading drill raises the musket, fires once with a flash, and lowers it to reload', () => {
+  const level = -Math.PI / 2;
+  assert.ok(Math.abs(drill(FIRE.raise).wp - level) < 1e-9, 'levelled at the top of the raise');
+  const flashes = [];
+  for (let c = 0; c < FIRE.cycle; c += 0.02) if (drill(c).flash > 0) flashes.push(c);
+  assert.ok(flashes.length > 0 && flashes[0] >= FIRE.shot && flashes.at(-1) < FIRE.shot + 0.2, 'one flash, at the shot');
+  assert.ok(drill(3).wp > -0.1, 'reloading, the musket is upright');
+  assert.ok(drill(FIRE.shot + 0.1).recoil > 0 && drill(0.2).recoil === 0);
+});
+
+test('a man who is hit is thrown, goes down and lies still', () => {
+  assert.deepEqual(fall(-1), { tilt: 0, bend: 0, arms: 0, drop: 0 });
+  assert.ok(fall(0.14).tilt > 0, 'thrown at first');
+  assert.ok(fall(1.5).tilt > 1.4 && fall(3).tilt === fall(5).tilt, 'down, then still');
+  assert.ok(fall(0.4).arms > 0.5 && fall(1.6).arms < 0.2, 'arms fly up, then rest');
+});
+
+test('every carved figure builds, uses only limbs the shader moves, and stays light enough for a phone', () => {
+  const known = new Set(Object.values(LIMB));
+  const meshes = {
+    line: footSoldier('line'), officer: footSoldier('officer'), drummer: footSoldier('drummer'), ensign: footSoldier('ensign'),
+    villager: footSoldier('villager'), woman: footSoldier('woman'), lancer: mount({ arm: 'lance' }), horse: mount(), general: mount({ hat: 'bicorne' }),
+    mule: mount({ rider: false, pack: true }), llama: mount({ rider: false, llama: true }), gun: fieldGun(), tuft: tuft(), maguey: maguey(), rock: rock(), tent: tent(),
+  };
+  for (const [name, mesh] of Object.entries(meshes)) {
+    assert.equal(mesh.length % (FLOATS * 3), 0, `${name} is whole triangles`);
+    assert.ok(mesh.every(Number.isFinite), `${name} has no NaN`);
+    for (let i = 0; i < mesh.length; i += FLOATS) assert.ok(known.has(mesh[i + 10]), `${name} limb ${mesh[i + 10]}`);
+    assert.ok(mesh.length / FLOATS < 2000, `${name}: ${mesh.length / FLOATS} corners`);
+  }
+  assert.ok(flagCloth().length % FLOATS === 0);
+  // Walking soldiers have two thighs, two shins and two arms; horses have four legs.
+  const limbs = (m) => new Set(Array.from({ length: m.length / FLOATS }, (_, i) => m[i * FLOATS + 10]));
+  for (const code of [LIMB.legL, LIMB.legR, LIMB.shinL, LIMB.shinR, LIMB.armL, LIMB.armR, LIMB.gun, LIMB.flash]) assert.ok(limbs(meshes.line).has(code), `soldier limb ${code}`);
+  for (const code of [LIMB.foreL, LIMB.foreR, LIMB.hindL, LIMB.hindR, LIMB.head, LIMB.tail]) assert.ok(limbs(meshes.horse).has(code), `horse limb ${code}`);
+});
+
+test('the officers, drummers and camp are scenery: the armies are counted as before', () => {
+  const men = (side) => army.filter((u) => u.side === side && u.kind !== 'gun').reduce((n, u) => n + u.figures.length, 0);
+  assert.ok(Math.abs(men('patriot') * 20 - 5780) < 200 && Math.abs(men('royalist') * 20 - 6906) < 200);
+});

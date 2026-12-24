@@ -2,153 +2,20 @@
 // carved soldiers that carry a little paint and gold, as the city's carvers made them in the 1820s. This file is the
 // only one that knows the style. It has its own small WebGL2 renderer: a carved ground, turned and cut figures drawn
 // many at a time, a shadow map, cloth flags and powder smoke. No library.
-import { rng, place, poseAt, smooth } from '../engine/timeline.js';
-import { SLAB, height, northZ, southZ, gullyX, gullyReach, mountain, onPlain } from './ground.js';
-import { VOLLEYS } from './battle.js';
+import { rng, place, poseAt, smooth, fallTime } from '../engine/timeline.js';
+import { SLAB, height, northZ, southZ, gullyX, gullyReach, mountain, onPlain, noise as noise2 } from './ground.js';
+import { VOLLEYS, DURATION } from './battle.js';
+import { STONE, COAT, TRIM, BLACK, GOLD, WOOD, TILE, LEAF, FLASH, LIMB, HIP, KNEE, GUN_GRIP, FLOATS,
+  footSoldier, mount, fieldGun, house, tree, tent, tuft, maguey, rock, flagCloth } from './figures.js';
+import { pathTable, pathAt, CYCLE, gait, drill, fall, FIRE } from './drill.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const HEAD = '"Ibarra Real Nova"';
 
-// Paint on a figure: 0 bare stone, 1 coat, 2 trim, 3 black, 4 gold leaf, 5 wood, 6 roof tile, 7 leaf green.
-const STONE = 0, COAT = 1, TRIM = 2, BLACK = 3, GOLD = 4, WOOD = 5, TILE = 6, LEAF = 7;
 const COLOURS = {
   patriot: { coat: rgb('#1d3a8c'), colombia: rgb('#d9a531'), peru: rgb('#b5382c') },
   royalist: { coat: rgb('#a8231f'), trim: rgb('#d2a23a') },
 };
-
-// ---------------------------------------------------------------------------------------------------------------
-// Carving: small meshes built from turned forms (a profile spun round an axis) and cut blocks.
-// Each corner is 7 numbers: place, the way the surface faces, and its paint.
-function carve() {
-  const out = [];
-  const put = (p, n, paint) => out.push(p[0], p[1], p[2], n[0], n[1], n[2], paint);
-  const unit = (n) => { const l = Math.hypot(n[0], n[1], n[2]) || 1; return [n[0] / l, n[1] / l, n[2] / l]; };
-  const api = {
-    // rings: [radius, height, paint] from the bottom up. sx and sz stretch the round into an oval.
-    // move(point, facing?) leans or lays the form over and sets it in place.
-    turn(rings, { seg = 8, sx = 1, sz = 1, move = (p) => p, cap = true } = {}) {
-      const at = (i, k) => {
-        const a = (k / seg) * Math.PI * 2, [r, y] = rings[i];
-        const lo = rings[Math.max(0, i - 1)], hi = rings[Math.min(rings.length - 1, i + 1)];
-        const dr = hi[0] - lo[0], dy = hi[1] - lo[1], l = Math.hypot(dr, dy) || 1;
-        const n = unit([(Math.cos(a) * dy) / l / sx, -dr / l, (Math.sin(a) * dy) / l / sz]);
-        return [move([Math.cos(a) * r * sx, y, Math.sin(a) * r * sz]), unit(move(n, true))];
-      };
-      for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < seg; k++) {
-        const paint = rings[i][2] || 0, a = at(i, k), b = at(i + 1, k), c = at(i + 1, k + 1), d = at(i, k + 1);
-        for (const q of [a, b, c, a, c, d]) put(q[0], q[1], paint);
-      }
-      if (cap) {
-        const top = rings.length - 1, [, y, paint = 0] = rings[top], up = unit(move([0, 1, 0], true)), mid = move([0, y, 0]);
-        for (let k = 0; k < seg; k++) { put(mid, up, paint); put(at(top, k)[0], up, paint); put(at(top, k + 1)[0], up, paint); }
-      }
-      return api;
-    },
-    // A cut block standing on y0: w wide (x), h high, d deep (z); the top is narrowed by tx and tz.
-    block(cx, y0, cz, w, h, d, paint, { tx = 1, tz = 1, move = (p) => p } = {}) {
-      const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-      const B = c.map(([i, j]) => move([cx + (i * w) / 2, y0, cz + (j * d) / 2]));
-      const T = c.map(([i, j]) => move([cx + (i * w * tx) / 2, y0 + h, cz + (j * d * tz) / 2]));
-      const mid = move([cx, y0 + h / 2, cz]);
-      const face = (a, b, c2, d2) => {
-        const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c2[0] - a[0], c2[1] - a[1], c2[2] - a[2]];
-        let n = unit([u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]);
-        if (n[0] * (a[0] - mid[0]) + n[1] * (a[1] - mid[1]) + n[2] * (a[2] - mid[2]) < 0) n = n.map((x) => -x);
-        for (const q of [a, b, c2, a, c2, d2]) put(q, n, paint);
-      };
-      face(T[0], T[1], T[2], T[3]); face(B[0], B[1], B[2], B[3]);
-      for (let i = 0; i < 4; i++) face(B[i], B[(i + 1) % 4], T[(i + 1) % 4], T[i]);
-      return api;
-    },
-    done: () => new Float32Array(out),
-  };
-  return api;
-}
-
-// Moves for turned forms. Figures face -z, as formations do in the timeline.
-const shift = (x, y, z) => (p, dir) => (dir ? p : [p[0] + x, p[1] + y, p[2] + z]);
-// Lean a form about the x axis by `a` (negative leans its top forwards), then set it at x, y, z.
-const lean = (a, x, y, z) => (p, dir) => {
-  const c = Math.cos(a), s = Math.sin(a), q = [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
-  return dir ? q : [q[0] + x, q[1] + y, q[2] + z];
-};
-// Lay a form along the figure's length: its axis runs forwards, at height y.
-const along = (y, z = 0) => (p, dir) => (dir ? [p[0], p[2], -p[1]] : [p[0], p[2] + y, -p[1] + z]);
-// Lay a form across the figure (an axle or a wheel), at x and height y.
-const across = (x, y, z = 0) => (p, dir) => (dir ? [p[1], p[0], p[2]] : [p[1] + x, p[0] + y, p[2] + z]);
-
-function footSoldier() {
-  return carve()
-    .turn([[0.5, 0], [0.5, 0.1], [0.44, 0.14]])
-    .turn([[0.2, 0.14, BLACK], [0.19, 0.44, STONE], [0.23, 1.0, STONE]], { sx: 1.2, sz: 0.85, cap: false })
-    .turn([[0.25, 1.0, COAT], [0.23, 1.2, COAT], [0.31, 1.62, COAT], [0.16, 1.8, COAT]], { sx: 1.25, sz: 0.8 })
-    .block(-0.4, 1.06, 0, 0.14, 0.58, 0.17, COAT, { tx: 0.9 }).block(0.4, 1.06, 0, 0.14, 0.58, 0.17, COAT, { tx: 0.9 })
-    .block(0, 1.22, 0.27, 0.36, 0.32, 0.15, WOOD)
-    .turn([[0.08, 1.79], [0.16, 1.87], [0.17, 1.95], [0.14, 2.04]], { cap: false })
-    .turn([[0.165, 2.02, GOLD], [0.17, 2.09, BLACK], [0.2, 2.4, BLACK]])
-    .turn([[0.05, 2.4, TRIM], [0.075, 2.53, TRIM], [0.03, 2.68, TRIM]], { seg: 6, move: shift(0, 0, -0.12) })
-    .block(0.36, 0.95, -0.06, 0.05, 1.5, 0.05, WOOD).block(0.36, 2.45, -0.06, 0.028, 0.36, 0.028, STONE)
-    .done();
-}
-
-// hat: shako or bicorne. arm: lance or sabre.
-function horseman(hat, arm) {
-  const m = carve()
-    .turn([[0.5, 0], [0.5, 0.09], [0.45, 0.12]], { sx: 0.8, sz: 2.5, seg: 10 })
-    .turn([[0.02, -0.98], [0.3, -0.86], [0.37, -0.4], [0.33, 0.2], [0.37, 0.56], [0.2, 0.9]], { sx: 0.85, move: along(1.15) })
-    .turn([[0.2, 0], [0.13, 0.78]], { sx: 0.8, move: lean(-0.85, 0, 1.3, -0.68), cap: false })
-    .turn([[0.125, 0], [0.11, 0.2], [0.07, 0.46]], { sx: 0.85, move: lean(-2.0, 0, 1.84, -1.2) })
-    .turn([[0.06, 0, BLACK], [0.09, 0.3, BLACK], [0.03, 0.72, BLACK]], { seg: 6, move: lean(2.6, 0, 1.3, 0.92) })
-    .block(0, 0.98, 0.08, 0.68, 0.4, 0.74, TRIM);
-  for (const [x, z] of [[-0.2, -0.62], [0.2, -0.62], [-0.2, 0.6], [0.2, 0.6]]) {
-    m.block(x, 0.26, z, 0.13, 0.62, 0.15, STONE, { tx: 1.25, tz: 1.25 }).block(x, 0.12, z, 0.16, 0.14, 0.18, BLACK);
-  }
-  m.turn([[0.2, 1.42, COAT], [0.26, 1.9, COAT], [0.14, 2.06, COAT]], { sx: 1.2, sz: 0.8, move: shift(0, 0, 0.06) })
-    .block(-0.33, 1.1, -0.05, 0.14, 0.42, 0.5, STONE).block(0.33, 1.1, -0.05, 0.14, 0.42, 0.5, STONE)
-    .block(-0.35, 0.72, -0.2, 0.12, 0.42, 0.16, BLACK).block(0.35, 0.72, -0.2, 0.12, 0.42, 0.16, BLACK)
-    .turn([[0.07, 2.05], [0.14, 2.12], [0.15, 2.2], [0.12, 2.28]], { cap: false, move: shift(0, 0, 0.06) });
-  if (hat === 'bicorne') {
-    m.turn([[0.15, 2.26, GOLD], [0.33, 2.33, BLACK], [0.06, 2.52, BLACK]], { sx: 0.55, sz: 1.5, move: shift(0, 0, 0.06) })
-      .turn([[0.04, 2.5, TRIM], [0.07, 2.62, TRIM], [0.02, 2.76, TRIM]], { seg: 6, move: shift(0, 0, 0.06) })
-      .block(-0.32, 1.9, 0.06, 0.16, 0.07, 0.2, GOLD).block(0.32, 1.9, 0.06, 0.16, 0.07, 0.2, GOLD);
-  } else {
-    m.turn([[0.145, 2.26, GOLD], [0.15, 2.32, BLACK], [0.18, 2.58, BLACK]], { move: shift(0, 0, 0.06) })
-      .turn([[0.045, 2.58, TRIM], [0.065, 2.7, TRIM], [0.025, 2.84, TRIM]], { seg: 6, move: shift(0, 0, -0.05) });
-  }
-  if (arm === 'lance') m.block(0.4, 1.25, -0.1, 0.045, 2.4, 0.045, WOOD).block(0.4, 3.28, 0.14, 0.025, 0.3, 0.46, TRIM, { tz: 0.3 });
-  else m.block(0.42, 1.7, -0.3, 0.03, 0.85, 0.06, STONE, { move: lean(-0.45, 0, 0, 0.5) });
-  return m.done();
-}
-
-function fieldGun() {
-  const wheel = [[0.02, -0.05, WOOD], [0.44, -0.05, WOOD], [0.44, 0.05, WOOD], [0.02, 0.05, WOOD]];
-  return carve()
-    .turn(wheel, { seg: 12, move: across(-0.44, 0.44), cap: false }).turn(wheel, { seg: 12, move: across(0.44, 0.44), cap: false })
-    .block(0, 0.3, 0.02, 0.9, 0.1, 0.12, WOOD)
-    .block(0, 0.12, 0.72, 0.2, 0.16, 1.5, WOOD, { move: lean(0.2, 0, 0.1, 0) })
-    .turn([[0.1, -0.5, GOLD], [0.135, -0.42, GOLD], [0.1, 0.6, GOLD], [0.125, 0.7, GOLD]], { move: along(0.62, -0.1) })
-    .done();
-}
-
-const house = (tower) => {
-  const m = carve().block(0, 0, 0, 1.7, 0.95, 1.25, STONE).block(0, 0.95, 0, 1.9, 0.6, 1.45, TILE, { tz: 0.06 });
-  if (tower) m.block(-1.1, 0, 0.1, 0.75, 1.9, 0.75, STONE).block(-1.1, 1.9, 0.1, 0.9, 0.55, 0.9, TILE, { tx: 0.08, tz: 0.08 });
-  return m.done();
-};
-const tree = () => carve().block(0, 0, 0, 0.16, 0.9, 0.16, WOOD)
-  .turn([[0.3, 0.7, LEAF], [0.62, 1.1, LEAF], [0.55, 1.6, LEAF], [0.2, 1.95, LEAF]], { seg: 7 }).done();
-
-function flagCloth() {
-  // A pole and a cloth of small squares, so the cloth can ripple. The cloth's corners carry (along, down) in place
-  // of a facing, and paint 9 marks them as cloth.
-  const m = carve().block(0, 0, 0, 0.07, 3.5, 0.07, WOOD);
-  const out = [...m.done()], N = 8, M = 4;
-  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
-    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]];
-    for (const [a, b] of c) out.push(0, 3.45 - (b / M) * 1.15, 0.04 + (a / N) * 1.7, a / N, b / M, 0, 9);
-  }
-  return new Float32Array(out);
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // The slab: the ground as a grid of points, with cut sides and a wooden board beneath.
@@ -156,6 +23,9 @@ function flagCloth() {
 function layGround() {
   const S = 0.7, nx = Math.round((SLAB.x1 - SLAB.x0) / S), nz = Math.round((SLAB.z1 - SLAB.z0) / S);
   const verts = [], index = [];
+  const STRAW = rgb('#b3a24c'), MEADOW = rgb('#47672a');
+  const mixc = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
+  const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
   const GRASS = rgb('#5e7a2c'), WATER = rgb('#1c6d8c'), ROCK = rgb('#7a5a6e'), EARTH = rgb('#b5762f');
   const rand = rng(1824);
   for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
@@ -171,9 +41,10 @@ function layGround() {
     const m = mountain(x, z), grow = x < 72 ? 1 : 0;
     const dn = Math.abs(z - northZ(x)), ds = Math.abs(z - southZ(x));
     let wash = GRASS, amount = 0;
+    const t1 = noise2(x * 0.06, z * 0.06), t2 = noise2(x * 0.17 + 4, z * 0.17);
     if (grow && (dn < 1.9 || ds < 2.1)) { wash = WATER; amount = Math.min(0.95, 1.5 * (1 - Math.min(dn, ds) / 2.1) + 0.15); }
-    else if (onPlain(x, z)) { amount = 0.78 + 0.12 * rand(); if (gullyReach(z) > 0.5 && Math.abs(x - gullyX(z)) < 2.2) { wash = EARTH; amount = 0.85; } }
-    else if (m > 0.02) { wash = ROCK; amount = Math.min(0.6, 0.5 - m * 0.42 + 0.12) * (0.7 + 0.3 * rand()); }
+    else if (onPlain(x, z)) { wash = mixc(mixc(GRASS, STRAW, ss(0.5, 0.8, t1)), MEADOW, ss(0.55, 0.85, t2) * 0.65); amount = 0.78 + 0.12 * rand(); if (gullyReach(z) > 0.5 && Math.abs(x - gullyX(z)) < 2.2) { wash = EARTH; amount = 0.85; } }
+    else if (m > 0.02) { wash = mixc(ROCK, STRAW, ss(0.2, 0.0, m) * 0.7); amount = Math.min(0.6, 0.5 - m * 0.42 + 0.12) * (0.7 + 0.3 * rand()); }
     else { wash = EARTH; amount = 0.62; }
     verts.push(x, h, z, n[0] / l, n[1] / l, n[2] / l, wash[0], wash[1], wash[2], amount, 0, hollow);
   }
@@ -313,18 +184,43 @@ void main(){
   o=vec4(lightStone(c,N,vW,stone,gold,vMore.y),1.);
 }`;
 
-// A figure: its mesh, then per figure where it stands, its turn, how far it has fallen and which way, size, two paints
-// and how much paint is left.
+// A figure: its mesh (each corner knows its limb and the point that limb swings about), then per figure where it
+// stands, its turn, how far it has fallen and which way, size, two paints and how much paint is left, and the figure's
+// moves: a1 is the stride (radians), how hard the legs work, how far the arms swing, and the weapon's pitch;
+// a2 is a lifted left arm, the flash of a shot, how far the knees have given way, and the right arm.
 const FIGURE_VS = `#version 300 es
-layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float paint;
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float paint; layout(location=7) in vec4 rig;
 layout(location=3) in vec3 at; layout(location=4) in vec4 pose; layout(location=5) in vec3 coat; layout(location=6) in vec4 trim;
+layout(location=8) in vec4 a1; layout(location=9) in vec4 a2;
 uniform mat4 vp; out vec3 vW; out vec3 vN; out float vPaint; out vec3 vCoat; out vec4 vTrim; out vec3 vL;
+vec3 rx(vec3 v, vec3 c, float a){ vec3 d=v-c; float s=sin(a), k=cos(a); return c+vec3(d.x, d.y*k-d.z*s, d.y*s+d.z*k); }
+vec3 rn(vec3 v, float a){ float s=sin(a), k=cos(a); return vec3(v.x, v.y*k-v.z*s, v.y*s+v.z*k); }
 void main(){
+  vec3 q=p, m=n;
+  int L=int(rig.w+.5);
+  float st=a1.x, leg=a1.y, swing=a1.z, wp=a1.w, armL=a2.x, flash=a2.y, bend=a2.z, armR=a2.w;
+  float raise=clamp(-wp/1.5708,0.,1.), PI=3.14159;
+  if(L==1||L==2){ float a=sin(st+(L==2?PI:0.))*leg+bend*.7; q=rx(q,rig.xyz,a); m=rn(m,a); }
+  else if(L==12||L==13){
+    float ph=st+(L==13?PI:0.);
+    float flex=-max(0.,cos(ph))*leg*1.3-bend*1.2; q=rx(q,rig.xyz,flex); m=rn(m,flex);
+    float a=sin(ph)*leg+bend*.7; q=rx(q,vec3(rig.x,rig.y+.44,rig.z),a); m=rn(m,a);
+  }
+  else if(L==3){ float a=-sin(st)*swing+armL; q=rx(q,rig.xyz,a); m=rn(m,a); }
+  else if(L==4){ float a=raise*1.2+armR; q=rx(q,rig.xyz,a); m=rn(m,a); }
+  else if(L==5||L==9){
+    if(L==9) q=rig.xyz+(q-rig.xyz)*flash;
+    q=rx(q,vec3(.36,1.2,-.06),wp)+vec3(-.1,.42,-.05)*raise; m=rn(m,wp);
+  }
+  else if(L==6){ q=rx(q,rig.xyz,wp); m=rn(m,wp); }
+  else if(L>=21&&L<=24){ float a=sin(st+(L==21?0.:L==22?.5:L==23?3.:3.5))*leg; q=rx(q,rig.xyz,a); m=rn(m,a); }
+  else if(L==25){ float a=sin(st*2.)*.12*leg; q=rx(q,rig.xyz,a); m=rn(m,a); }
+  else if(L==26){ float a=sin(st*2.+1.)*.3*leg+.15; q=rx(q,rig.xyz,a); m=rn(m,a); }
   float c=cos(pose.x), s=sin(pose.x);
   mat3 turn=mat3(c,0.,-s, 0.,1.,0., s,0.,c);
-  vec3 q=turn*(p*pose.w), m=turn*n;
-  vec3 ax=vec3(cos(pose.z),0.,sin(pose.z)); float ct=cos(pose.y), st=sin(pose.y);
-  q=q*ct+cross(ax,q)*st+ax*dot(ax,q)*(1.-ct); m=m*ct+cross(ax,m)*st+ax*dot(ax,m)*(1.-ct);
+  q=turn*(q*pose.w); m=turn*m;
+  vec3 ax=vec3(cos(pose.z),0.,sin(pose.z)); float ct=cos(pose.y), sn=sin(pose.y);
+  q=q*ct+cross(ax,q)*sn+ax*dot(ax,q)*(1.-ct); m=m*ct+cross(ax,m)*sn+ax*dot(ax,m)*(1.-ct);
   vW=q+at; vN=m; vPaint=paint; vCoat=coat; vTrim=trim; vL=p;
   gl_Position=vp*vec4(vW,1.);
 }`;
@@ -335,6 +231,7 @@ out vec4 o;
 ${LIGHT}
 void main(){
   int id=int(vPaint+.5);
+  if(id==8){ o=vec4(1.,.84,.5,1.); return; }
   vec3 stoneC=veined(${STONE_COLOUR}, vL.xy*9.+vW.xz*.3);
   vec3 paint = id==1?vCoat : id==2?vTrim.rgb : id==3?vec3(.12,.105,.10) : id==4?vec3(.80,.60,.22) : id==5?vec3(.34,.21,.13) : id==6?vec3(.66,.29,.19) : vec3(.33,.42,.24);
   // Paint wears thin in places, and a fallen figure loses it.
@@ -379,13 +276,15 @@ void main(){
 }`;
 
 const SMOKE_VS = `#version 300 es
-layout(location=0) in vec2 corner; layout(location=1) in vec4 at; layout(location=2) in float fade;
-uniform mat4 vp; uniform vec3 right; uniform vec3 up; out vec2 vC; out float vFade;
-void main(){ vC=corner; vFade=fade; gl_Position=vp*vec4(at.xyz+(right*corner.x+up*corner.y)*at.w,1.); }`;
+layout(location=0) in vec2 corner; layout(location=1) in vec4 at; layout(location=2) in float fade; layout(location=3) in float tint;
+uniform mat4 vp; uniform vec3 right; uniform vec3 up; out vec2 vC; out float vFade; out float vTint;
+void main(){ vC=corner; vFade=fade; vTint=tint; gl_Position=vp*vec4(at.xyz+(right*corner.x+up*corner.y)*at.w,1.); }`;
 const SMOKE_FS = `#version 300 es
 precision highp float;
-in vec2 vC; in float vFade; out vec4 o;
-void main(){ float r=length(vC); float a=smoothstep(1.,.15,r)*vFade; o=vec4(mix(vec3(.80,.77,.73),vec3(.97,.95,.91),.5+.5*vC.y)*a, a); }`;
+in vec2 vC; in float vFade; in float vTint; out vec4 o;
+void main(){ float r=length(vC); float a=smoothstep(1.,.15,r)*vFade;
+  vec3 smoke=mix(vec3(.80,.77,.73),vec3(.97,.95,.91),.5+.5*vC.y), dust=mix(vec3(.62,.50,.36),vec3(.82,.70,.52),.5+.5*vC.y);
+  o=vec4(mix(smoke,dust,vTint)*a, a); }`;
 
 // Shadow pass: the same shapes, seen from the sun, depth only.
 const DEPTH_FS = `#version 300 es
@@ -394,7 +293,7 @@ precision highp float; void main(){}`;
 const depthOf = (vs) => vs.replace(/\bout (?=vec|float)/g, '');
 
 // ---------------------------------------------------------------------------------------------------------------
-const FIG = 14; // numbers per figure: place 3, pose 4, coat 3, trim 4
+const FIG = 22; // numbers per figure: place 3, pose 4, coat 3, trim 4, moves 8
 
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
@@ -453,32 +352,89 @@ export function create(canvas, army) {
   if (document.fonts) Promise.all([document.fonts.load(`700 40px ${HEAD}`), document.fonts.load(`italic 600 40px ${HEAD}`)]).then(loadNames, () => {});
 
   // One batch per kind of figure: a mesh and a list of figures to draw with it.
-  function batch(mesh, capacity, stride = FIG, layout = [[3, 3, 0], [4, 4, 3], [5, 3, 7], [6, 4, 10]]) {
+  function batch(mesh, capacity, stride = FIG, layout = [[3, 3, 0], [4, 4, 3], [5, 3, 7], [6, 4, 10], [8, 4, 14], [9, 4, 18]]) {
     const vao = gl.createVertexArray(), buf = gl.createBuffer(), data = new Float32Array(capacity * stride);
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
-    for (const [i, n, off] of [[0, 3, 0], [1, 3, 3], [2, 1, 6]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, off * 4); }
+    for (const [i, n, off] of [[0, 3, 0], [1, 3, 3], [2, 1, 6], [7, 4, 7]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, FLOATS * 4, off * 4); }
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
     for (const [i, n, off] of layout) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(i, 1); }
     gl.bindVertexArray(null);
-    return { vao, buf, data, count: 0, corners: mesh.length / 7, stride };
+    return { vao, buf, data, count: 0, corners: mesh.length / FLOATS, stride };
   }
   const send = (b) => { gl.bindBuffer(gl.ARRAY_BUFFER, b.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, b.data, 0, b.count * b.stride); };
+
+  // Officers, drummers and standard-bearers march with their battalions. They are carvings for the eye: the armies
+  // in the history are counted without them.
+  const dice = rng(4242);
+  for (const u of army) {
+    u.extras = [];
+    if (u.kind !== 'foot' || u.figures.length < 12) continue;
+    const gone = fallTime(u.keys, 0.45);
+    const add = (role, across, deep) => u.extras.push({ role, u: across, v: deep, jx: 0, jz: 0, phase: dice() * 6.283, luck: dice(), falls: gone });
+    add('officer', 0.5, -0.2); add('drummer', 0.36, 1.12);
+    if (u.flag) add('ensign', 0.5, 0.04);
+  }
+  for (const u of army) u.all = u.extras.length ? u.figures.concat(u.extras) : u.figures;
+  const paths = army.map((u) => pathTable(u.keys, DURATION));
+
+  // The camp and the village: people and animals who belong to no army. They walk loops on the real clock, so they
+  // keep moving while the battle is paused, and stand still when the visitor asks for less motion.
+  const loop = (pts) => {
+    let total = 0;
+    const segs = pts.map((a, i) => { const b = pts[(i + 1) % pts.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), g = { a, b, l, at: total }; total += l; return g; });
+    return { segs, total };
+  };
+  const walkOn = (path, s) => {
+    s = ((s % path.total) + path.total) % path.total;
+    const g = path.segs.find((q) => s < q.at + q.l) || path.segs[path.segs.length - 1], u = (s - g.at) / g.l;
+    return [g.a[0] + (g.b[0] - g.a[0]) * u, g.a[1] + (g.b[1] - g.a[1]) * u, Math.atan2(-(g.b[0] - g.a[0]), -(g.b[1] - g.a[1]))];
+  };
+  const crowd = [];
+  const file = (kind, pts, n, gap, speed, size, colours) => {
+    const path = loop(pts);
+    for (let i = 0; i < n; i++) { const c = colours[i % colours.length]; crowd.push({ kind, path, at: -i * gap, speed, size, coat: rgb(c[0]), trim: rgb(c[1]), phase: dice() * 6.283 }); }
+  };
+  const MULE = [['#5b4331', '#2f6f9a'], ['#6a5440', '#a8412f'], ['#4c392b', '#c9a23a'], ['#74604a', '#3f7f57'], ['#58412f', '#a8412f']];
+  const LLAMA = [['#e8dfcc', '#e8dfcc'], ['#b39a76', '#b39a76'], ['#6b5238', '#6b5238'], ['#d4c7ad', '#d4c7ad']];
+  const FOLK = [['#a8412f', '#e2c36b'], ['#2f6f9a', '#e8dfcc'], ['#c9923a', '#7a2e4a'], ['#3f7f57', '#e8dfcc'], ['#7a2e4a', '#c9923a']];
+  const SKIRT = [['#b3306f', '#2f6f9a'], ['#d57a1e', '#3f7f57'], ['#2f6f9a', '#d9a531'], ['#3f7f57', '#b3306f'], ['#8a2f2f', '#e8dfcc']];
+  file('mule', [[-44, -27], [-33, -27], [-33, -20], [-44, -20]], 5, 2.3, 0.45, 0.62, MULE);
+  file('villager', [[-45.5, -26], [-32, -26], [-32, -21], [-45.5, -21]], 2, 9, 0.45, 0.95, FOLK);
+  file('woman', [[-44, 16], [-30, 16], [-30, 24], [-44, 24]], 5, 2.4, 0.5, 0.95, SKIRT);
+  file('llama', [[-41, -11], [-37, -11], [-37, -6], [-41, -6]], 4, 4.5, 0.1, 0.62, LLAMA);
+  file('mule', [[63, -18], [70, -18], [70, -12], [63, -12]], 4, 3, 0.4, 0.62, MULE);
+  file('villager', [[62, -17], [71, -17], [71, -13], [62, -13]], 2, 8, 0.4, 0.95, FOLK);
+  // Neighbours from Quinua stand at the edge of the village to watch.
+  for (let i = 0; i < 8; i++) {
+    const c = FOLK[i % FOLK.length], x = -66 + (i % 2) * 1.6, z = -9 + i * 2.5;
+    crowd.push({ kind: i % 3 === 2 ? 'woman' : 'villager', still: [x, z, -1.57 + (dice() - 0.5) * 0.6], speed: 0, size: i % 3 === 2 ? 0.92 : 0.95, coat: rgb(c[0]), trim: rgb(c[1]), phase: dice() * 6.283, at: 0 });
+  }
+  const kindOfCrowd = (k) => crowd.filter((c) => c.kind === k).length;
+
   const count = (kind) => army.filter((u) => u.kind === kind).reduce((n, u) => n + u.figures.length, 0);
+  const extrasOf = (role) => army.reduce((n, u) => n + u.extras.filter((e) => e.role === role).length, 0);
   const kinds = {
-    foot: batch(footSoldier(), count('foot')),
-    lancer: batch(horseman('shako', 'lance'), count('lancer')),
-    horse: batch(horseman('shako', 'sabre'), count('horse')),
-    general: batch(horseman('bicorne', 'sabre'), count('general')),
+    foot: batch(footSoldier('line'), count('foot')),
+    officer: batch(footSoldier('officer'), extrasOf('officer')),
+    drummer: batch(footSoldier('drummer'), extrasOf('drummer')),
+    ensign: batch(footSoldier('ensign'), extrasOf('ensign')),
+    lancer: batch(mount({ arm: 'lance' }), count('lancer')),
+    horse: batch(mount(), count('horse')),
+    general: batch(mount({ hat: 'bicorne' }), count('general')),
     gun: batch(fieldGun(), count('gun')),
+    mule: batch(mount({ rider: false, pack: true }), kindOfCrowd('mule')),
+    llama: batch(mount({ rider: false, llama: true }), kindOfCrowd('llama')),
+    villager: batch(footSoldier('villager'), kindOfCrowd('villager') + 1),
+    woman: batch(footSoldier('woman'), kindOfCrowd('woman')),
   };
   const flagged = army.filter((u) => u.flag);
   const flags = batch(flagCloth(), flagged.length, 8, [[3, 3, 0], [4, 4, 3]]);
 
-  // Things that never move: the house at the gully, Quinua's roofs at the western edge, a few molle trees.
+  // Things that never move: the house at the gully, Quinua's roofs at the western edge, a few molle trees, tents.
   const fixed = (mesh, list) => {
     const b = batch(mesh, list.length);
-    list.forEach(([x, z, turn, size], i) => b.data.set([x, height(x, z) - 0.05, z, turn, 0, 0, size, 0, 0, 0, 0, 0, 0, 1], i * FIG));
+    list.forEach(([x, z, turn, size, coat = [0, 0, 0], drop = 0.05], i) => b.data.set([x, height(x, z) - drop, z, turn, 0, 0, size, coat[0], coat[1], coat[2], coat[0] || 1, coat[1] || 1, coat[2] || 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], i * FIG));
     b.count = list.length; send(b);
     return b;
   };
@@ -489,22 +445,43 @@ export function create(canvas, army) {
     const nearRavine = Math.min(Math.abs(z - northZ(x)), Math.abs(z - southZ(x)));
     if ((nearRavine > 6.5 && nearRavine < 11 && !onPlain(x, z)) || (x < -66 && onPlain(x, z) && Math.abs(z) > 6)) trees.push([x, z, rand() * 6, 1.1 + rand() * 0.9]);
   }
+  // The lettering cut into the plain, and the ravines and the gully, are kept clear of grass and stones.
+  const clear = (x, z) => (x > -80 && x < -44 && Math.abs(z) < 30) || (x > 52 && Math.abs(z) < 20) || Math.abs(z - northZ(x)) < 3.4 || Math.abs(z - southZ(x)) < 3.6 || (gullyReach(z) > 0.4 && Math.abs(x - gullyX(z)) < 2.8);
+  const scatter = (n, test, make) => {
+    const out = [];
+    for (let tries = 0; out.length < n && tries < n * 30; tries++) {
+      const x = SLAB.x0 + 4 + rand() * (SLAB.x1 - SLAB.x0 - 8), z = SLAB.z0 + 4 + rand() * (SLAB.z1 - SLAB.z0 - 8);
+      if (!clear(x, z) && mountain(x, z) < 0.55 && test(x, z)) out.push(make(x, z));
+    }
+    return out;
+  };
+  const grass = [['#6d8a2e', 0], ['#7d8f34', 0], ['#a39a46', 0], ['#58762c', 0]].map(([c]) => rgb(c));
+  const tufts = scatter(900, (x, z) => noise2(x * 0.09, z * 0.09) > 0.4, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.7, grass[Math.floor(rand() * grass.length)], 0.02]);
+  const rocks = scatter(110, (x, z) => noise2(x * 0.05 + 9, z * 0.05) > 0.55 || rand() < 0.15, (x, z) => [x, z, rand() * 6.3, 0.2 + rand() * 0.55, [0, 0, 0], 0.12]);
+  const magueys = scatter(70, (x, z) => mountain(x, z) > 0.05 || noise2(x * 0.07, z * 0.07 + 5) > 0.62, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.6, rgb(rand() < 0.5 ? '#6f8f6a' : '#7e9a72'), 0.02]);
+  const camp = [[60, -24], [63.5, -26], [66, -22.5], [61.5, -20.5], [60, 20], [63.5, 23], [66, 19], [62, 17], [-40, -30], [-36, -31], [-32, -30.5]];
+  const tents = camp.map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);
   const scenery = [
     fixed(house(false), [[19.2, -15.6, 0.3, 1.25], [-74, 12, 0.2, 1.5], [-77, 6, 1.4, 1.4], [-71, 19, -0.3, 1.4], [-77, 16.5, 0.9, 1.3], [-70.5, 6.5, 0.1, 1.3]]),
     fixed(house(true), [[-75.5, -4, 1.57, 1.6]]),
     fixed(tree(), trees),
+    fixed(tent(), tents),
   ];
+  // Grass, stones and maguey are too small to throw a shadow worth drawing twice.
+  const small = [fixed(tuft(), tufts), fixed(rock(), rocks), fixed(maguey(), magueys)];
 
-  // Smoke: soft round puffs that always face the viewer.
+  // Smoke: soft round puffs that always face the viewer. The last number of each is its tint: 0 powder smoke, 1 dust.
   const puffs = [];
   { const r = rng(77); for (const v of VOLLEYS) { const n = v.gun ? 5 : Math.round(v.len * 2.4); for (let i = 0; i < n; i++) puffs.push({ v, a: r(), b: r(), c: r() }); } }
-  const smokeVao = gl.createVertexArray(), smokeBuf = gl.createBuffer(), smokeData = new Float32Array(puffs.length * 5);
+  const DUST = 420, HEARTHS = camp.length * 3, PUFF = 6;
+  const smokeVao = gl.createVertexArray(), smokeBuf = gl.createBuffer(), smokeData = new Float32Array((puffs.length + DUST + HEARTHS) * PUFF);
   gl.bindVertexArray(smokeVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.bindBuffer(gl.ARRAY_BUFFER, smokeBuf); gl.bufferData(gl.ARRAY_BUFFER, smokeData, gl.DYNAMIC_DRAW);
-  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 20, 0); gl.vertexAttribDivisor(1, 1);
-  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 20, 16); gl.vertexAttribDivisor(2, 1);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, PUFF * 4, 0); gl.vertexAttribDivisor(1, 1);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, PUFF * 4, 16); gl.vertexAttribDivisor(2, 1);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, PUFF * 4, 20); gl.vertexAttribDivisor(3, 1);
   gl.bindVertexArray(null);
 
   // The shadow map: the scene's depth as the sun sees it.
@@ -537,54 +514,136 @@ export function create(canvas, army) {
     lightVp[3] = lightVp[7] = lightVp[11] = 0; lightVp[15] = 1;
   }
 
-  // Where every figure stands at time t.
-  const at = [0, 0];
+  // Where every figure stands at time t, and what it is doing. Each figure: place (3), pose (4: turn, tilt, tilt axis,
+  // size), coat (3), trim (3) and paint left, then its moves (a1, a2: see the figure shader).
+  const at = [0, 0], PI2 = Math.PI * 2;
+  const dust = [];
+  const put = (b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2) => {
+    const o = b.count++ * FIG, d = b.data;
+    d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = spin; d[o + 4] = tilt; d[o + 5] = axis; d[o + 6] = size;
+    d[o + 7] = coat[0]; d[o + 8] = coat[1]; d[o + 9] = coat[2]; d[o + 10] = trim[0]; d[o + 11] = trim[1]; d[o + 12] = trim[2]; d[o + 13] = paint;
+    d[o + 14] = a1[0]; d[o + 15] = a1[1]; d[o + 16] = a1[2]; d[o + 17] = a1[3]; d[o + 18] = a2[0]; d[o + 19] = a2[1]; d[o + 20] = a2[2]; d[o + 21] = a2[3];
+  };
+  const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0];
+  const volleyAt = (pose, t, guns) => VOLLEYS.some((v) => !v.gun === !guns && t >= v.t0 && t <= v.t1 && Math.abs(pose.x - v.x) < 12 && Math.abs(pose.z - v.z) < v.len / 2 + 7);
+
   function setFigures(t, clock) {
     for (const k in kinds) kinds[k].count = 0;
-    flags.count = 0;
-    for (const unit of army) {
-      const b = kinds[unit.kind] || kinds.foot, side = COLOURS[unit.side];
+    flags.count = 0; dust.length = 0;
+    army.forEach((unit, ui) => {
+      const kind = unit.kind, side = COLOURS[unit.side];
       const pose = poseAt(unit.keys, t), before = poseAt(unit.keys, Math.max(0, t - 0.5));
-      const vx = pose.x - before.x, vz = pose.z - before.z, speed = Math.hypot(vx, vz);
+      const vx = pose.x - before.x, vz = pose.z - before.z, speed = Math.hypot(vx, vz), perSecond = speed * 2;
       // A formation faces its front; one that is running faces the way it runs.
       const r = (pose.a * Math.PI) / 180;
       let fx = Math.sin(r), fz = -Math.cos(r);
       const run = smooth(Math.min(1, Math.max(0, (speed - 0.3) / 0.25)));
       if (run > 0) { fx += (vx / speed - fx) * run; fz += (vz / speed - fz) * run; }
-      const turn = Math.atan2(-fx, -fz), marching = Math.min(1, speed * 2);
+      const turn = Math.atan2(-fx, -fz);
       const coat = side.coat, trim = unit.side === 'patriot' ? side[unit.flag === 'peru' || unit.division === 'lamar' ? 'peru' : 'colombia'] : side.trim;
-      const size = unit.kind === 'foot' ? 0.96 : unit.kind === 'general' ? 1.3 : unit.kind === 'gun' ? 1.4 : 1.05;
-      let standing = 0;
-      for (const f of unit.figures) {
-        const fallen = t >= f.falls, p = fallen ? poseAt(unit.keys, f.falls) : pose;
+      const foot = kind === 'foot', mounted = kind === 'lancer' || kind === 'horse' || kind === 'general';
+      const size = foot ? 0.96 : kind === 'general' ? 1.3 : kind === 'gun' ? 1.4 : 1.05;
+      // What the whole unit is doing: marching in order, charging, running away, firing, or standing.
+      const amp = gait(perSecond);
+      const fleeing = perSecond > 0.5 && pose.wild >= 0.5, charging = perSecond > 1.1 && !fleeing;
+      const firing = foot && perSecond < 0.7 && pose.wild < 0.85 && volleyAt(pose, t, false);
+      const serving = kind === 'gun' && volleyAt(pose, t, true);
+      const cycle = mounted ? CYCLE.horse : CYCLE.foot;
+      let standing = 0, bearer = null;
+      const list = unit.all;
+      for (const f of list) {
+        const b = kinds[f.role || kind] || kinds.foot, role = f.role || 'line';
+        const lag = (f.luck % 0.37) * 0.9;                       // ragged lines: nobody sets off or stops at the same instant
+        const live = poseAt(unit.keys, Math.max(0, t - lag));
+        const fallen = t >= f.falls, since = t - f.falls;
+        const p = fallen ? poseAt(unit.keys, f.falls) : live;
         place(p, f.u, f.v, at);
-        const spread = unit.kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
-        let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread;
-        let tilt = 0, paint = 1, y = 0, spin = turn + f.jx * p.wild * 1.5;
+        const spread = kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
+        let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread, y = 0;
+        let spin = turn + f.jx * p.wild * 1.5 + (f.luck - 0.5) * 0.12, tilt = 0, axis = spin + Math.PI, paint = 1, size_ = size * (0.95 + 0.1 * f.luck);
+        const a1 = A1, a2 = A2;
+        a1.fill(0); a2.fill(0);
+        const tint = [coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)), coat[1] * (0.9 + 0.2 * f.luck), coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1))];
+        const st = PI2 * (pathAt(paths[ui], Math.max(0, t - lag)) / cycle) + f.phase * (fleeing ? 1 : 0.3);
+        a1[0] = st;
         if (fallen) {
-          const down = smooth(Math.min(1, (t - f.falls) / 1.6));
-          tilt = down * 1.5; paint = 1 - down; y = down * 0.16 * size;
-          const pr = (p.a * Math.PI) / 180; spin = Math.atan2(-Math.sin(pr), Math.cos(pr)) + f.jx * 1.2;
+          const h = fall(since), pr = (p.a * Math.PI) / 180;
+          spin = Math.atan2(-Math.sin(pr), Math.cos(pr)) + f.jx * 1.2;
+          paint = 1 - smooth(Math.min(1, since / 1.6));
+          const down = mounted ? h.tilt : (f.luck > 0.35 ? -h.tilt : h.tilt);
+          tilt = down;
+          axis = mounted ? Math.atan2(-Math.cos(pr), Math.sin(pr)) : spin + Math.PI;
+          a2[2] = h.bend; a2[0] = h.arms * 2.4; a2[3] = h.arms * 2.6; a1[3] = h.drop * 1.7;
+          y = -h.drop * 0.05;
+          if (!foot && !mounted && kind !== 'gun') a2[2] = 0;
         } else {
           standing++;
           x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12;
-          y = Math.abs(Math.sin(clock * (unit.kind === 'foot' ? 6 : 8) + f.phase)) * 0.07 * marching;
-          tilt = marching * (unit.kind === 'foot' ? 0.05 : 0.03);
+          tilt = amp * (mounted ? 0.05 : 0.05);
+          if (foot || role !== 'line') {
+            const swing = fleeing ? 1 : 0.4;
+            a1[1] = (fleeing ? 0.62 : charging ? 0.55 : 0.42) * amp; a1[2] = swing * amp;
+            y = Math.abs(Math.cos(st)) * 0.05 * amp * size_;
+            if (role === 'ensign') { a2[3] = 0.9; }
+            else if (role === 'drummer') {
+              const beat = (firing || amp > 0.3 || p.wild > 0.1) ? Math.sin(clock * 15 + f.phase) * 0.3 : 0;
+              a2[0] = 0.5 + beat; a2[3] = 0.5 - beat; a1[3] = beat * 1.2;
+            } else if (role === 'officer') {
+              a1[3] = charging ? -1.3 : firing ? -0.2 + 0.2 * Math.sin(clock * 3 + f.phase) : fleeing ? 0.4 : 0.35;
+              a2[3] = charging ? 1.0 : 0;
+            } else if (fleeing) {
+              a1[3] = 0.9; a2[3] = Math.sin(st + Math.PI) * 0.9; a2[0] = 0.15;      // the musket trails behind, the arms pump
+              tilt = 0.28;
+            } else if (firing) {
+              const c = (t + f.luck * FIRE.cycle) % FIRE.cycle, d = drill(c);
+              a1[3] = d.wp; a2[1] = d.flash * (0.9 + 0.3 * f.luck); a2[0] = Math.max(0, -d.wp / 1.5708) * 1.35; a1[1] = 0; a1[2] = 0;
+              tilt = -d.recoil * 0.1; y = 0;
+            } else if (charging) {
+              a1[3] = -1.45; a2[0] = 1.2; tilt = 0.2;
+            } else {
+              a1[3] = 0.06 * Math.sin(f.phase) + 0.04 * Math.sin(st * 2) * amp;
+              if (amp < 0.05) { tilt = Math.sin(clock * 0.9 + f.phase) * 0.012; a1[1] = 0; a1[2] = 0; }
+            }
+          } else if (mounted) {
+            a1[0] = st; a1[1] = 0.75 * amp; tilt = 0.04 * amp * Math.sin(st * 2) + 0.05 * amp;
+            y = Math.abs(Math.sin(st)) * 0.07 * amp;
+            if (kind === 'lancer') a1[3] = charging ? -1.3 : fleeing ? 0.2 : 0.0;
+            else if (kind === 'horse') a1[3] = charging ? -0.7 : fleeing ? 0.6 : 0.3;
+            else a1[3] = amp > 0.2 ? -0.5 : 0.2;
+            if (fleeing) tilt += 0.06;
+          } else if (kind === 'gun' && serving) {
+            const c = (t + f.phase * 0.7) % 5.5, since_ = c - 1;
+            if (since_ >= 0 && since_ < 0.5) { a2[1] = since_ < 0.12 ? 1 - since_ / 0.12 : 0; const back = Math.sin((since_ / 0.5) * Math.PI) * 0.45; x += Math.sin(turn) * back; z += Math.cos(turn) * back; }
+          }
         }
-        const o = b.count++ * FIG, d = b.data;
-        d[o] = x; d[o + 1] = height(x, z) + y; d[o + 2] = z;
-        d[o + 3] = spin; d[o + 4] = tilt; d[o + 5] = fallen ? f.phase : spin + Math.PI; d[o + 6] = size;
-        d[o + 7] = coat[0]; d[o + 8] = coat[1]; d[o + 9] = coat[2];
-        d[o + 10] = trim[0]; d[o + 11] = trim[1]; d[o + 12] = trim[2]; d[o + 13] = paint;
+        if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
+        if (foot && !fallen && amp > 0.35 && !charging && dust.length < DUST && f.luck > 0.9) dust.push([x, z, perSecond, vx, vz]);
+        else if (mounted && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
+        put(b, x, height(x, z) + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
-      // The battalion's colour stands at the front of the middle file while a fifth of its men still do.
-      if (unit.flag && standing / unit.figures.length > 0.2) {
-        place(pose, 0.5, 0.08, at);
+      // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
+      if (unit.flag && standing / list.length > 0.2) {
+        const at2 = bearer || { x: place(pose, 0.5, 0.04, at)[0], z: at[1], spin: turn };
+        const px = at2.x + Math.cos(at2.spin) * 0.42, pz = at2.z - Math.sin(at2.spin) * 0.42;
         const o = flags.count++ * 8, d = flags.data;
-        d[o] = at[0]; d[o + 1] = height(at[0], at[1]); d[o + 2] = at[1];
+        d[o] = px; d[o + 1] = height(px, pz); d[o + 2] = pz;
         d[o + 3] = 0.6; d[o + 4] = smooth(Math.min(1, pose.wild)) * 0.45; d[o + 5] = unit.figures[0].phase;
         d[o + 6] = unit.flag === 'colombia' ? 0 : unit.flag === 'peru' ? 1 : 2; d[o + 7] = 0;
       }
+    });
+    // The camp and the village, on the real clock.
+    for (const c of crowd) {
+      const b = kinds[c.kind], s = c.speed;
+      let x, z, spin, a;
+      if (c.still) { [x, z, spin] = c.still; a = 0; }
+      else { const w = walkOn(c.path, clock * s + c.at); x = w[0]; z = w[1]; spin = w[2]; a = 1; }
+      const cyc = c.kind === 'mule' || c.kind === 'llama' ? CYCLE.beast : CYCLE.foot;
+      const st = PI2 * ((clock * s + c.at) / cyc) + c.phase;
+      A1.fill(0); A2.fill(0);
+      A1[0] = st; A1[1] = (c.kind === 'mule' || c.kind === 'llama' ? 0.55 : 0.38) * a; A1[2] = 0.3 * a;
+      if (c.kind === 'woman' || c.kind === 'villager') A2[2] = 0;
+      const sway = a ? Math.abs(Math.cos(st)) * 0.05 : 0;
+      put(b, x, height(x, z) + sway * c.size, z, spin + (a ? 0 : Math.sin(clock * 0.4 + c.phase) * 0.08), a ? 0.03 : Math.sin(clock * 0.8 + c.phase) * 0.012, spin + Math.PI, c.size, c.coat, c.trim, 1, A1, A2);
     }
     for (const k in kinds) send(kinds[k]);
     send(flags);
@@ -592,14 +651,28 @@ export function create(canvas, army) {
 
   function setSmoke(t, clock) {
     let n = 0;
+    const push = (x, y, z, size, fade, tint) => { smokeData.set([x, y, z, size, fade, tint], n++ * PUFF); };
     for (const { v, a, b, c } of puffs) {
       const period = v.gun ? 5.5 : 3.4, age = (((t - v.t0 + a * period) % period) + period) % period, born = t - age;
       if (born < v.t0 - 0.01 || born > v.t1) continue;
       const u = age / period;
       const x = v.x + (b - 0.5) * 1.6 + u * 2.2 + Math.sin(clock * 0.5 + a * 9) * 0.2, z = v.z + (c - 0.5) * v.len + Math.cos(clock * 0.4 + b * 9) * 0.2;
-      smokeData.set([x, height(x, z) + 1.3 + u * (v.gun ? 6 : 4.2), z, (v.gun ? 1.9 : 1.05) + u * (v.gun ? 4.2 : 2.6), smooth(Math.min(1, u * 7)) * (1 - u) * (1 - u) * 0.62], n++ * 5);
+      push(x, height(x, z) + 1.3 + u * (v.gun ? 6 : 4.2), z, (v.gun ? 1.9 : 1.05) + u * (v.gun ? 4.2 : 2.6), smooth(Math.min(1, u * 7)) * (1 - u) * (1 - u) * 0.62, 0);
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER, smokeBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, smokeData, 0, n * 5);
+    // Dust kicked up by marching and galloping men, low and tan, drifting back the way they came.
+    dust.forEach(([x, z, sp, vx, vz], i) => {
+      const age = (clock * 0.6 + i * 0.173) % 1, l = Math.hypot(vx, vz) || 1;
+      const px = x - (vx / l) * age * 1.8, pz = z - (vz / l) * age * 1.8;
+      push(px, height(px, pz) + 0.35 + age * 1.6, pz, 0.7 + age * 1.5, Math.min(1, sp * 0.4) * Math.sin(age * Math.PI) * 0.3, 1);
+    });
+    // Cook fires in the camps.
+    camp.forEach(([x, z], i) => {
+      for (let k = 0; k < 3; k++) {
+        const age = (clock * 0.22 + k / 3 + i * 0.37) % 1, px = x + 1.3 + age * 0.9 + Math.sin(clock * 0.5 + i) * 0.2;
+        push(px, height(x, z) + 1 + age * 5, z + 0.4, 0.45 + age * 1.4, Math.sin(Math.min(1, age * 3) * 1.57) * (1 - age) * 0.4, 0);
+      }
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, smokeBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, smokeData, 0, n * PUFF);
     return n;
   }
 
@@ -614,7 +687,7 @@ export function create(canvas, army) {
     const k = t / duration;
     let sun = [-0.22 + 0.1 * k, 0.62 + 0.2 * k, -0.62 + 0.14 * k]; const l = Math.hypot(...sun); sun = sun.map((x) => x / l);
     aimSun(sun);
-    const all = [...Object.values(kinds), ...scenery];
+    const casters = [...Object.values(kinds), ...scenery], all = [...casters, ...small];
 
     gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadeFbo);
@@ -623,7 +696,7 @@ export function create(canvas, army) {
     gl.useProgram(P.groundDepth.prog); gl.uniformMatrix4fv(P.groundDepth.loc.vp, false, lightVp);
     gl.bindVertexArray(groundVao); gl.drawElements(gl.TRIANGLES, ground.index.length, gl.UNSIGNED_INT, 0);
     gl.useProgram(P.figureDepth.prog); gl.uniformMatrix4fv(P.figureDepth.loc.vp, false, lightVp);
-    all.forEach(instanced);
+    casters.forEach(instanced);
     gl.useProgram(P.flagDepth.prog); gl.uniformMatrix4fv(P.flagDepth.loc.vp, false, lightVp); gl.uniform1f(P.flagDepth.loc.time, clock);
     instanced(flags);
     gl.disable(gl.POLYGON_OFFSET_FILL);
