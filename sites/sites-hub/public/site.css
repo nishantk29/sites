@@ -30,11 +30,14 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 /* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
 .key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
 .key li{display:flex;align-items:center;gap:var(--s2)}
+.key__why{margin-left:calc(-1 * var(--s2))}
+@media (max-height:44rem){.key__why{display:none}}
 .key li::before{content:"";width:.75em;height:.75em;background:#14955a}
 .key li:nth-child(2)::before{background:#2563d9}
 .key li:nth-child(3)::before{background:#eb9500}
 .key li:nth-child(4)::before{background:#d81e3a}
 .key li:nth-child(5)::before{background:#68707d}
+.key li:nth-child(6)::before{background:#b4bac3}
 
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .site{box-sizing:border-box}

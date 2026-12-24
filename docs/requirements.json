@@ -1542,6 +1542,15 @@
     },
     {
       "id": "R-173",
+      "rule": "Manuals uses one family of original pen and ink drawings, one per device type, each moving once and resting still; nothing moves under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/ink.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-174",
       "rule": "Power is a place to learn about the grid, power and everything related, with new policies and how things work placed within the content rather than as separate sections; every fact has a source link and date",
       "source": "owner ask 2026-12-23",
       "scope": "all",

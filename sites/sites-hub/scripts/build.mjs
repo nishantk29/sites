@@ -6,6 +6,7 @@ import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-sy
 import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
+import { STATUS_ORDER, STATUS_LABEL } from '../../promise-tracker/src/score.js';
 const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -20,10 +21,14 @@ function scorecard() {
   const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
   const now = people.reduce((a, p) => (p.termStart > a.termStart ? p : a));
   const items = now.items.filter((i) => i.section === 'platform' || i.section === 'promise');
-  const rows = [['kept', 'Done'], ['in_progress', 'Working on it'], ['stalled', 'Stuck'], ['broken', 'Broken'], ['not_started', 'Not started']]
-    .map(([k, label]) => [label, items.filter((i) => i.status === k).length]);
+  // one row for each status the Receipts site knows, so the blocks and the words always add up to the total
+  const stray = items.find((i) => !STATUS_ORDER.includes(i.status));
+  if (stray) throw new Error(`Policy Receipts has a promise with the status "${stray.status}", which the homepage has no row for`);
+  const rows = STATUS_ORDER.map((k) => [STATUS_LABEL[k], items.filter((i) => i.status === k).length]);
   return { who: `${now.name}, Mayor`, name: now.name, total: String(items.length), rows, checked: now.reviewedThrough };
 }
+// Outside the try blocks below, so a status with no row stops the build instead of quietly dropping the words.
+scorecard();
 const FACTS = {
   receipts() {
     const c = scorecard();
@@ -107,7 +112,7 @@ const ART = {
 };
 const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who, total, rows } = scorecard(); return ` data-print="${esc(JSON.stringify({ who, total, rows }))}"`; } catch { return ''; } };
 // The words that go with the wall of blocks: a count and a colour for each status (site.css .key).
-const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
+const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}${label === STATUS_LABEL.unknown ? '<span class="key__why">: an AI found no record either way</span>' : ''}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
 const section = (s, i) => {
   const f = fact(s);
   return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}>
