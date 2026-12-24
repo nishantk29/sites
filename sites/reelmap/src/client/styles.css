@@ -923,6 +923,42 @@ kbd {
     padding-bottom: var(--s4);
   }
 }
+/* A small phone with the browser's bars showing: two rows of services stand clear of the buttons at the foot. */
+@media (max-width: 39.99rem) and (max-height: 42rem) {
+  .setup .hero {
+    gap: var(--s2);
+    padding-top: var(--s3);
+  }
+  .setup .hero-art {
+    width: 4.5rem;
+  }
+  .setup .hero-words {
+    gap: var(--s2);
+  }
+  .setup .hero .page-h {
+    font-size: var(--nk-fs-h1);
+    line-height: 1.1;
+  }
+  .setup-intro {
+    font-size: var(--nk-fs-body);
+  }
+  .setup .setup-services-q {
+    padding-top: var(--s2);
+  }
+}
+/* A short laptop: a smaller picture, so both rows of services stand above the buttons. */
+@media (min-width: 56rem) and (max-height: 47rem) {
+  .setup .hero {
+    padding-block: var(--s4);
+  }
+  .setup .hero-art {
+    max-width: 24rem;
+    justify-self: center;
+  }
+  .setup .setup-services-q {
+    padding-top: var(--s3);
+  }
+}
 /* The way on stays at the foot of the screen, so "Start searching" is on the first screen however long the lists are. */
 .setup-bar {
   position: sticky;
