@@ -1,6 +1,6 @@
-// The home page. It paints each battle's picture, and lets a visitor narrow the ten by strategy, by age and by place,
+// The home page. It plays each battle's picture, and lets a visitor narrow the ten by strategy, by age and by place,
 // with a map that moves to the place.
-import { mountScenes } from './scenes.js';
+import { mountPlates } from './plates.js';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -14,6 +14,7 @@ let box = world, from = world, goal = world, began = 0;
 
 // Dots and names keep the same size on screen however far the map is zoomed.
 function dress() {
+  if (!map.clientWidth) return; // Not laid out yet; the observer below calls again once it is.
   const unit = Math.max(box[2] / map.clientWidth, box[3] / map.clientHeight) || 1;
   for (const dot of dots.values()) {
     const circle = dot.firstElementChild, name = dot.lastElementChild, hot = dot.classList.contains('is-hot');
@@ -47,7 +48,10 @@ function show() {
     // Names fit on the map only once it has moved in to one place.
     dot.classList.toggle('is-named', fits && Boolean(chosen.region));
   }
-  $('none').hidden = any;
+  // No battle in Europe in the 1900s is told here, but there was one night at Anfield.
+  const night = !any && chosen.region === 'europe' && chosen.era === 'c20' && !chosen.plan;
+  $('night').hidden = !night;
+  $('none').hidden = any || night;
 }
 
 filters.hidden = false;
@@ -76,4 +80,4 @@ show();
 for (const link of document.querySelectorAll('[data-pick]')) link.addEventListener('click', () => {
   filters.querySelector(`[data-filter="plan"] [data-value="${link.dataset.pick}"]`).click();
 });
-mountScenes();
+mountPlates();
