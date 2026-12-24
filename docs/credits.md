@@ -25,9 +25,10 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [three.js (draws the pieces on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/js/pieces.js`, `public/js/pieces-licences.txt`
+- [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/pieces.js`, `public/js/pieces-licences.txt`
 
-Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored.
+Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page.
 
 ## Bluff Dice
 

@@ -68,6 +68,7 @@ function home() {
 }
 
 async function openGame(id) {
+  stopPieces?.(); stopPieces = null;
   const def = byId(id);
   if (!def) return show('home');
   let mod;
@@ -308,8 +309,26 @@ function bindInput(canvas) {
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
+// The pieces at the top of home can be thrown. The still stays for reduced motion, a data saver, a small picture, and where 3D is drawn in software.
+function quick() {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info'), name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+}
+let lively = null, stopPieces = null;
+function putPieces() {
+  stopPieces?.(); stopPieces = null;
+  const art = document.querySelector('.f-home__mascot');
+  if (!art || art.clientHeight < 140 || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+  lively ??= quick();
+  if (lively) import('/js/pieces.js').then((m) => { if (art.isConnected) stopPieces = m.play(art, art); }).catch(() => {});
+}
+const afterLoad = (then) => (document.readyState === 'complete' ? then() : addEventListener('load', () => (window.requestIdleCallback || setTimeout)(then), { once: true }));
+
 function show(name) {
-  if (name === 'home') { leaveRun(); app.replaceChildren(home()); paintUpdate(); polls = 0; refreshStatus(); window.scrollTo(0, 0); }
+  if (name === 'home') { leaveRun(); app.replaceChildren(home()); afterLoad(putPieces); paintUpdate(); polls = 0; refreshStatus(); window.scrollTo(0, 0); }
 }
 
 // Offline status: asks the Cache API what is really saved; never assumes.
