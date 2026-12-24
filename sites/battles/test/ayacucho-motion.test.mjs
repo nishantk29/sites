@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildArmy } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION } from '../public/js/ayacucho/battle.js';
 import { pathTable, pathAt, gait, drill, fall, FIRE, CYCLE } from '../public/js/ayacucho/drill.js';
-import { footSoldier, mount, fieldGun, tuft, maguey, rock, tent, flagCloth, LIMB, FLOATS } from '../public/js/ayacucho/figures.js';
+import { footSoldier, lowSoldier, lowMount, mount, fieldGun, tuft, maguey, rock, tent, flagCloth, LIMB, FLOATS } from '../public/js/ayacucho/figures.js';
 
 const army = buildArmy(UNITS, 1824);
 const unit = (id) => army.find((u) => u.id === id);
@@ -42,7 +42,7 @@ test('a man who is hit is thrown, goes down and lies still', () => {
 test('every carved figure builds, uses only limbs the shader moves, and stays light enough for a phone', () => {
   const known = new Set(Object.values(LIMB));
   const meshes = {
-    line: footSoldier('line'), officer: footSoldier('officer'), drummer: footSoldier('drummer'), ensign: footSoldier('ensign'),
+    line: footSoldier('line'), far: lowSoldier(), farHorse: lowMount(), farLancer: lowMount({ arm: 'lance' }), officer: footSoldier('officer'), drummer: footSoldier('drummer'), ensign: footSoldier('ensign'),
     villager: footSoldier('villager'), woman: footSoldier('woman'), lancer: mount({ arm: 'lance' }), horse: mount(), general: mount({ hat: 'bicorne' }),
     mule: mount({ rider: false, pack: true }), llama: mount({ rider: false, llama: true }), gun: fieldGun(), tuft: tuft(), maguey: maguey(), rock: rock(), tent: tent(),
   };
@@ -56,6 +56,14 @@ test('every carved figure builds, uses only limbs the shader moves, and stays li
   // Walking soldiers have two thighs, two shins and two arms; horses have four legs.
   const limbs = (m) => new Set(Array.from({ length: m.length / FLOATS }, (_, i) => m[i * FLOATS + 10]));
   for (const code of [LIMB.legL, LIMB.legR, LIMB.shinL, LIMB.shinR, LIMB.armL, LIMB.armR, LIMB.gun, LIMB.flash]) assert.ok(limbs(meshes.line).has(code), `soldier limb ${code}`);
+  // The distant soldier keeps what can be seen from far off: legs that step, arms, the musket and the flash of a shot.
+  for (const code of [LIMB.legL, LIMB.legR, LIMB.armL, LIMB.armR, LIMB.gun, LIMB.flash]) assert.ok(limbs(meshes.far).has(code), `far soldier limb ${code}`);
+  for (const code of [LIMB.foreL, LIMB.foreR, LIMB.hindL, LIMB.hindR, LIMB.sword]) assert.ok(limbs(meshes.farLancer).has(code), `far horse limb ${code}`);
+  assert.ok(meshes.farHorse.length * 2 < meshes.horse.length, 'the distant horse costs under half of the near one');
+  assert.ok(meshes.far.length * 3 < meshes.line.length, 'the distant soldier costs well under a third of the near one');
+  // The flash is at the muzzle (right of centre, as the musket is), not on the man's chest.
+  const flash = Array.from({ length: meshes.line.length / FLOATS }, (_, i) => i).filter((i) => meshes.line[i * FLOATS + 10] === LIMB.flash);
+  assert.ok(flash.every((i) => meshes.line[i * FLOATS] > 0.1), 'the flash cone sits at the musket');
   for (const code of [LIMB.foreL, LIMB.foreR, LIMB.hindL, LIMB.hindR, LIMB.head, LIMB.tail]) assert.ok(limbs(meshes.horse).has(code), `horse limb ${code}`);
 });
 

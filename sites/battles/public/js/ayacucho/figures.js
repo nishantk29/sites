@@ -142,7 +142,7 @@ export function footSoldier(role = 'line') {
     m.rig(LIMB.gun, GUN_GRIP)
       .block(0.36, 0.95, -0.06, 0.05, 0.8, 0.06, WOOD).block(0.36, 1.75, -0.06, 0.035, 0.7, 0.035, BLACK)
       .block(0.36, 2.45, -0.06, 0.028, 0.36, 0.028, STONE);
-    m.rig(LIMB.flash, [0.36, 2.6, -0.06]).turn([[0.03, 2.45, FLASH], [0.2, 2.62, FLASH], [0.03, 2.95, FLASH]], { seg: 5 });
+    m.rig(LIMB.flash, [0.36, 2.6, -0.06]).turn([[0.03, 2.45, FLASH], [0.2, 2.62, FLASH], [0.03, 2.95, FLASH]], { seg: 5, move: shift(0.36, 0, -0.06) });
   } else if (role === 'officer') {
     m.rig(LIMB.gun, GUN_GRIP).block(0.36, 1.05, -0.06, 0.03, 1.2, 0.012, STONE).block(0.36, 1.0, -0.06, 0.14, 0.05, 0.05, GOLD);
   } else if (role === 'drummer') {
@@ -151,6 +151,22 @@ export function footSoldier(role = 'line') {
   } else if (role === 'ensign') {
     m.rig(LIMB.gun, GUN_GRIP);
   }
+  return m.done();
+}
+
+// The same man for a distance, and for every shadow: a few blocks and short turned forms with the same limbs, so he still
+// steps, levels his musket and flashes, at about a quarter of the cost. Drawn instead of footSoldier('line') where the
+// figure would be a few pixels high.
+export function lowSoldier() {
+  const m = carve();
+  for (const s of [-1, 1]) {
+    m.rig(s < 0 ? LIMB.legL : LIMB.legR, [s * 0.13, HIP, 0]).block(s * 0.13, 0, 0, 0.2, HIP + 0.04, 0.2, STONE, { tx: 0.8, tz: 0.8 });
+  }
+  m.rig(0).turn([[0.25, 0.98, COAT], [0.31, 1.62, COAT], [0.16, 1.8, COAT]], { sx: 1.25, sz: 0.8, seg: 4 })
+    .turn([[0.16, 1.8, STONE], [0.17, 2.02, STONE], [0.2, 2.04, BLACK], [0.2, 2.4, BLACK], [0.05, 2.62, TRIM]], { seg: 4 });
+  for (const s of [-1, 1]) m.rig(s < 0 ? LIMB.armL : LIMB.armR, [s * SHOULDER[0], SHOULDER[1], 0]).block(s * 0.4, 1.0, 0, 0.14, 0.62, 0.17, COAT, { tx: 0.85 });
+  m.rig(LIMB.gun, GUN_GRIP).block(0.36, 0.95, -0.06, 0.06, 1.55, 0.06, WOOD);
+  m.rig(LIMB.flash, [0.36, 2.6, -0.06]).turn([[0.03, 2.45, FLASH], [0.2, 2.62, FLASH], [0.03, 2.95, FLASH]], { seg: 3, move: shift(0.36, 0, -0.06) });
   return m.done();
 }
 
@@ -195,6 +211,27 @@ export function mount({ rider = true, hat = 'shako', arm = 'sabre', pack = false
   const grip = [0.4, 1.3, -0.1];
   m.rig(LIMB.sword, grip);
   if (arm === 'lance') m.block(0.4, 1.25, -0.1, 0.045, 2.4, 0.045, WOOD).block(0.4, 3.28, 0.14, 0.025, 0.3, 0.46, TRIM, { tz: 0.3 });
+  else m.block(0.42, 1.7, -0.3, 0.03, 0.85, 0.06, STONE, { move: lean(-0.45, 0, 0, 0.5) });
+  return m.done();
+}
+
+// The distant rider and horse, and the horse and rider seen from the sun: the same legs, head and weapon at about two
+// fifths of the cost.
+export function lowMount({ rider = true, arm = 'sabre' } = {}) {
+  const m = carve(), hide = rider ? STONE : COAT;
+  m.rig(0).turn([[0.02, -0.98], [0.3, -0.86], [0.37, -0.4], [0.33, 0.2], [0.37, 0.56], [0.2, 0.9]].map((r) => [...r, hide]), { sx: 0.85, seg: 5, move: along(1.15) });
+  m.rig(LIMB.head, [0, 1.3, -0.68])
+    .turn([[0.2, 0, hide], [0.13, 0.78, hide]], { sx: 0.8, seg: 4, cap: false, move: lean(-0.85, 0, 1.3, -0.68) })
+    .turn([[0.125, 0, hide], [0.07, 0.46, hide]], { sx: 0.85, seg: 4, move: lean(-2.0, 0, 1.84, -1.2) });
+  for (const [x, z, code] of [[-0.2, -0.62, LIMB.foreL], [0.2, -0.62, LIMB.foreR], [-0.2, 0.6, LIMB.hindL], [0.2, 0.6, LIMB.hindR]]) {
+    m.rig(code, [x, 0.88, z]).block(x, 0, z, 0.14, 0.9, 0.16, hide, { tx: 1.2, tz: 1.2 });
+  }
+  m.rig(0);
+  if (!rider) return m.done();
+  m.turn([[0.2, 1.42, COAT], [0.26, 1.9, COAT], [0.14, 2.06, COAT]], { sx: 1.2, sz: 0.8, seg: 4, move: shift(0, 0, 0.06) })
+    .turn([[0.15, 2.06, STONE], [0.17, 2.26, STONE], [0.18, 2.3, BLACK], [0.18, 2.58, BLACK], [0.05, 2.84, TRIM]], { seg: 4, move: shift(0, 0, 0.06) });
+  m.rig(LIMB.sword, [0.4, 1.3, -0.1]);
+  if (arm === 'lance') m.block(0.4, 1.25, -0.1, 0.045, 2.4, 0.045, WOOD);
   else m.block(0.42, 1.7, -0.3, 0.03, 0.85, 0.06, STONE, { move: lean(-0.45, 0, 0, 0.5) });
   return m.done();
 }

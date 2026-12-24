@@ -6,7 +6,7 @@ import { rng, place, poseAt, smooth, fallTime } from '../engine/timeline.js';
 import { SLAB, height, northZ, southZ, gullyX, gullyReach, mountain, onPlain, noise as noise2 } from './ground.js';
 import { VOLLEYS, DURATION } from './battle.js';
 import { STONE, COAT, TRIM, BLACK, GOLD, WOOD, TILE, LEAF, FLASH, LIMB, HIP, KNEE, GUN_GRIP, FLOATS,
-  footSoldier, mount, fieldGun, house, tree, tent, tuft, maguey, rock, flagCloth } from './figures.js';
+  footSoldier, mount, fieldGun, house, tree, tent, tuft, maguey, rock, flagCloth, lowSoldier, lowMount } from './figures.js';
 import { pathTable, pathAt, CYCLE, gait, drill, fall, FIRE } from './drill.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -113,7 +113,7 @@ float shadowAt(vec3 w, float facing){
   if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.;
   float bias=mix(.0042,.0014,clamp(facing,0.,1.)), s=0.;
   // Four soft taps (each already blends four texels) are enough and keep phones quick.
-  for(int i=0;i<2;i++) for(int j=0;j<2;j++) s+=texture(shade, vec3(q.xy+(vec2(i,j)-.5)*(1.7/2048.), q.z-bias));
+  for(int i=0;i<2;i++) for(int j=0;j<2;j++) s+=texture(shade, vec3(q.xy+(vec2(i,j)-.5)*(1.7/float(textureSize(shade,0).x)), q.z-bias));
   return s/4.;
 }
 // stone: 1 for bare alabaster, 0 for paint or wood. gold: 1 for gold leaf.
@@ -352,15 +352,23 @@ export function create(canvas, army) {
   if (document.fonts) Promise.all([document.fonts.load(`700 40px ${HEAD}`), document.fonts.load(`italic 600 40px ${HEAD}`)]).then(loadNames, () => {});
 
   // One batch per kind of figure: a mesh and a list of figures to draw with it.
-  function batch(mesh, capacity, stride = FIG, layout = [[3, 3, 0], [4, 4, 3], [5, 3, 7], [6, 4, 10], [8, 4, 14], [9, 4, 18]]) {
-    const vao = gl.createVertexArray(), buf = gl.createBuffer(), data = new Float32Array(capacity * stride);
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
-    for (const [i, n, off] of [[0, 3, 0], [1, 3, 3], [2, 1, 6], [7, 4, 7]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, FLOATS * 4, off * 4); }
+  function batch(mesh, capacity, stride = FIG, layout = [[3, 3, 0], [4, 4, 3], [5, 3, 7], [6, 4, 10], [8, 4, 14], [9, 4, 18]], shadowMesh = null) {
+    const buf = gl.createBuffer(), data = new Float32Array(capacity * stride);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
-    for (const [i, n, off] of layout) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(i, 1); }
-    gl.bindVertexArray(null);
-    return { vao, buf, data, count: 0, corners: mesh.length / FLOATS, stride };
+    // The same list of figures can be drawn with more than one mesh: the full one, and a cheaper one for the sun's view.
+    const wire = (m) => {
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, m, gl.STATIC_DRAW);
+      for (const [i, n, off] of [[0, 3, 0], [1, 3, 3], [2, 1, 6], [7, 4, 7]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, FLOATS * 4, off * 4); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      for (const [i, n, off] of layout) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(i, 1); }
+      gl.bindVertexArray(null);
+      return vao;
+    };
+    const b = { vao: wire(mesh), buf, data, count: 0, corners: mesh.length / FLOATS, stride };
+    if (shadowMesh) b.shadow = { vao: wire(shadowMesh), corners: shadowMesh.length / FLOATS };
+    return b;
   }
   const send = (b) => { gl.bindBuffer(gl.ARRAY_BUFFER, b.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, b.data, 0, b.count * b.stride); };
 
@@ -414,20 +422,24 @@ export function create(canvas, army) {
 
   const count = (kind) => army.filter((u) => u.kind === kind).reduce((n, u) => n + u.figures.length, 0);
   const extrasOf = (role) => army.reduce((n, u) => n + u.extras.filter((e) => e.role === role).length, 0);
+  // The men and horses who fill the field come in two meshes: the full carving, and a cheap one for when they are a few
+  // dots high and for every shadow. Both draw from the same list of figures.
+  const near = (hi, lo, n) => { const b = batch(hi, n, FIG, undefined, lo); b.far = batch(lo, n); return b; };
   const kinds = {
-    foot: batch(footSoldier('line'), count('foot')),
-    officer: batch(footSoldier('officer'), extrasOf('officer')),
-    drummer: batch(footSoldier('drummer'), extrasOf('drummer')),
-    ensign: batch(footSoldier('ensign'), extrasOf('ensign')),
-    lancer: batch(mount({ arm: 'lance' }), count('lancer')),
-    horse: batch(mount(), count('horse')),
-    general: batch(mount({ hat: 'bicorne' }), count('general')),
+    foot: near(footSoldier('line'), lowSoldier(), count('foot')),
+    officer: near(footSoldier('officer'), lowSoldier(), extrasOf('officer')),
+    drummer: near(footSoldier('drummer'), lowSoldier(), extrasOf('drummer')),
+    ensign: near(footSoldier('ensign'), lowSoldier(), extrasOf('ensign')),
+    lancer: near(mount({ arm: 'lance' }), lowMount({ arm: 'lance' }), count('lancer')),
+    horse: near(mount(), lowMount(), count('horse')),
+    general: near(mount({ hat: 'bicorne' }), lowMount(), count('general')),
     gun: batch(fieldGun(), count('gun')),
     mule: batch(mount({ rider: false, pack: true }), kindOfCrowd('mule')),
     llama: batch(mount({ rider: false, llama: true }), kindOfCrowd('llama')),
     villager: batch(footSoldier('villager'), kindOfCrowd('villager') + 1),
     woman: batch(footSoldier('woman'), kindOfCrowd('woman')),
   };
+  const far = Object.values(kinds).map((b) => b.far).filter(Boolean);
   const flagged = army.filter((u) => u.flag);
   const flags = batch(flagCloth(), flagged.length, 8, [[3, 3, 0], [4, 4, 3]]);
 
@@ -468,7 +480,7 @@ export function create(canvas, army) {
     fixed(tent(), tents),
   ];
   // Grass, stones and maguey are too small to throw a shadow worth drawing twice.
-  const small = [fixed(tuft(), tufts), fixed(rock(), rocks), fixed(maguey(), magueys)];
+  const grassBatch = fixed(tuft(), tufts), small = [grassBatch, fixed(rock(), rocks), fixed(maguey(), magueys)];
 
   // Smoke: soft round puffs that always face the viewer. The last number of each is its tint: 0 powder smoke, 1 dust.
   const puffs = [];
@@ -485,7 +497,7 @@ export function create(canvas, army) {
   gl.bindVertexArray(null);
 
   // The shadow map: the scene's depth as the sun sees it.
-  const SHADOW = 2048;
+  const SHADOW = Math.min(innerWidth, innerHeight) < 600 ? 1024 : 2048;       // a phone has a quarter of the pixels to fill
   const shadeTex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, shadeTex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SHADOW, SHADOW, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
@@ -527,8 +539,29 @@ export function create(canvas, army) {
   const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0];
   const volleyAt = (pose, t, guns) => VOLLEYS.some((v) => !v.gun === !guns && t >= v.t0 && t <= v.t1 && Math.abs(pose.x - v.x) < 12 && Math.abs(pose.z - v.z) < v.len / 2 + 7);
 
+  // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
+  // (nor near enough to throw a shadow into it) is not sent at all.
+  const LOW_PX = 34, REACH = 5, MAN = 2.4;
+  let seen = () => 1, perUnit = 0;
+  const looking = (vp) => {
+    const ax = Math.hypot(vp[0], vp[4], vp[8]), ay = Math.hypot(vp[1], vp[5], vp[9]), aw = Math.hypot(vp[3], vp[7], vp[11]);
+    perUnit = (ay * canvas.height) / 2;
+    // The clip-space w of a point, or 0 when a figure standing there cannot reach the picture.
+    seen = (x, y, z) => {
+      const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+      if (w + aw * REACH <= 0) return 0;
+      const cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12], cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
+      return Math.abs(cx) <= w + (ax + aw) * REACH && Math.abs(cy) <= w + (ay + aw) * REACH ? Math.max(w, 0.01) : 0;
+    };
+  };
+  const send_ = (b, x, y, z, ...rest) => {
+    const w = seen(x, y, z);
+    if (!w) return;
+    put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, y, z, ...rest);
+  };
+
   function setFigures(t, clock) {
-    for (const k in kinds) kinds[k].count = 0;
+    for (const k in kinds) { kinds[k].count = 0; if (kinds[k].far) kinds[k].far.count = 0; }
     flags.count = 0; dust.length = 0;
     army.forEach((unit, ui) => {
       const kind = unit.kind, side = COLOURS[unit.side];
@@ -619,7 +652,7 @@ export function create(canvas, army) {
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
         if (foot && !fallen && amp > 0.35 && !charging && dust.length < DUST && f.luck > 0.9) dust.push([x, z, perSecond, vx, vz]);
         else if (mounted && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
-        put(b, x, height(x, z) + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
+        send_(b, x, height(x, z) + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
       // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
       if (unit.flag && standing / list.length > 0.2) {
@@ -643,9 +676,9 @@ export function create(canvas, army) {
       A1[0] = st; A1[1] = (c.kind === 'mule' || c.kind === 'llama' ? 0.55 : 0.38) * a; A1[2] = 0.3 * a;
       if (c.kind === 'woman' || c.kind === 'villager') A2[2] = 0;
       const sway = a ? Math.abs(Math.cos(st)) * 0.05 : 0;
-      put(b, x, height(x, z) + sway * c.size, z, spin + (a ? 0 : Math.sin(clock * 0.4 + c.phase) * 0.08), a ? 0.03 : Math.sin(clock * 0.8 + c.phase) * 0.012, spin + Math.PI, c.size, c.coat, c.trim, 1, A1, A2);
+      send_(b, x, height(x, z) + sway * c.size, z, spin + (a ? 0 : Math.sin(clock * 0.4 + c.phase) * 0.08), a ? 0.03 : Math.sin(clock * 0.8 + c.phase) * 0.012, spin + Math.PI, c.size, c.coat, c.trim, 1, A1, A2);
     }
-    for (const k in kinds) send(kinds[k]);
+    for (const k in kinds) { send(kinds[k]); if (kinds[k].far) send(kinds[k].far); }
     send(flags);
   }
 
@@ -677,9 +710,13 @@ export function create(canvas, army) {
   }
 
   const root = document.documentElement, darkMode = matchMedia('(prefers-color-scheme: dark)');
-  const instanced = (b) => { gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.corners, b.count); };
+  const instanced = (b) => { if (b.count) { gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.corners, b.count); } };
+  const shadowed = (b) => { if (b.shadow && b.count) { gl.bindVertexArray(b.shadow.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.shadow.corners, b.count); } else instanced(b); };
 
   scene.draw = ({ t, clock, viewProj, eye, cam, duration }) => {
+    looking(viewProj);
+    // Far off, grass is a speck: show fewer tufts, a few at a time as the camera pulls back, so none pops in or out at once.
+    grassBatch.count = Math.round(tufts.length * Math.min(1, Math.max(0.35, 1.7 - cam.dist / 100)));
     setFigures(t, clock);
     const smokeCount = setSmoke(t, clock);
     // The light is a lamp over a carving more than a sun: it stands to the north-west so the mountain's face is lit,
@@ -687,7 +724,7 @@ export function create(canvas, army) {
     const k = t / duration;
     let sun = [-0.22 + 0.1 * k, 0.62 + 0.2 * k, -0.62 + 0.14 * k]; const l = Math.hypot(...sun); sun = sun.map((x) => x / l);
     aimSun(sun);
-    const casters = [...Object.values(kinds), ...scenery], all = [...casters, ...small];
+    const casters = [...Object.values(kinds), ...far, ...scenery], all = [...casters, ...small];
 
     gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadeFbo);
@@ -696,7 +733,7 @@ export function create(canvas, army) {
     gl.useProgram(P.groundDepth.prog); gl.uniformMatrix4fv(P.groundDepth.loc.vp, false, lightVp);
     gl.bindVertexArray(groundVao); gl.drawElements(gl.TRIANGLES, ground.index.length, gl.UNSIGNED_INT, 0);
     gl.useProgram(P.figureDepth.prog); gl.uniformMatrix4fv(P.figureDepth.loc.vp, false, lightVp);
-    casters.forEach(instanced);
+    casters.forEach(shadowed);
     gl.useProgram(P.flagDepth.prog); gl.uniformMatrix4fv(P.flagDepth.loc.vp, false, lightVp); gl.uniform1f(P.flagDepth.loc.time, clock);
     instanced(flags);
     gl.disable(gl.POLYGON_OFFSET_FILL);

@@ -72,3 +72,15 @@ renderer: the figure vertex shader moves the limbs, so a soldier is still one me
 - Cameras are closer (66 to 74 units in the chapter shots, down from about 90), so the figures read on a phone.
 
 Ideas not done: knees that kneel for a brace, a melee pose where the lines meet, a lower-detail mesh for far figures.
+
+### Draw cost (same day, after the first recording)
+Counted in vertices drawn a frame (software GL time is no guide: the ground and the 2048 shadow map dominate it there).
+Today's live version draws about 1.3 million (half in the shadow pass). The new figures drew about 1.5 million before this
+pass and now draw 0.56 to 0.85 million, depending on the camera.
+- Every soldier and horse has a second, cheap mesh (`lowSoldier`, `lowMount`: about a quarter and two fifths of the corners,
+  same limbs). It is used for the sun's view of every figure, and for the camera's view of any figure under 34 canvas pixels
+  tall (`LOW_PX`), so it takes over as the camera pulls back and on small screens. `near()` in `huamanga.js` pairs the two.
+- Figures that cannot reach the picture (nor throw a shadow into it) are not sent at all (`looking`, `REACH`).
+- The shadow map is 1024 square when the short side of the window is under 600 px, else 2048.
+- Grass thins from full at 70 units away to 35 per cent at 120 and beyond, a few tufts at a time.
+Not measured: real phone frame time.
