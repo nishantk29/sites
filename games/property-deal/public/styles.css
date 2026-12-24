@@ -22,7 +22,7 @@
 }
 
 /* Game tokens. Text on the disabled state keeps 4.5:1 against the background in both schemes. */
-.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:78px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
+.screen{--pd-paper:#FFFDF6;--pd-muted:#4B5160;--pd-w:100px;width:100%;max-width:1120px;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);box-sizing:border-box;font-size:17px;line-height:1.45}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .screen{--pd-paper:#1C1D21;--pd-muted:#A3A9B6}
 }
@@ -52,20 +52,54 @@
 .screen.pd-curtain,.screen.pd-result{max-width:40rem}
 .pd-curtain{justify-content:center;align-items:flex-start;min-height:70svh}
 
-/* Card faces: the picture on a full field of the card's colour, then its name. A set is told by its building as well as
-   its colour. */
+/* Cards are solid blocks of colour, each kind with its own shape: a quarter is a header over its rent ladder, money is a
+   gold field with one huge number, rent is two colours, actions are dark with one picture. Faces keep their colours in
+   light and dark; only a quarter's ladder follows the page. */
 .pd-fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pd-w),1fr));gap:var(--f-s3) var(--f-s2);padding:var(--f-s2) 0 var(--f-s1)}
-.pd-face{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 var(--f-s1);margin:0;background:var(--pd-paper);color:var(--f-ink);border:0;border-radius:var(--f-r-card);text-align:left;font:inherit;font-size:15px;line-height:1.15;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease}
+.pd-face{position:relative;min-width:0;min-height:calc(var(--pd-w) * 1.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);margin:0;background:var(--a);color:#fff;border:0;border-radius:var(--f-r-field);text-align:center;font:inherit;font-size:var(--f-fs-small);line-height:1.15;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease;box-shadow:none}
 .pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-8px);outline:3px solid var(--f-ink);outline-offset:2px}
 .pd-face{scroll-margin:var(--f-s2) 0 calc(var(--f-s8) * 4)}
-.pd-face--idle .pd-pic{filter:saturate(.35) brightness(.8)}
-.pd-pic{--pd-hole:var(--a);display:flex;justify-content:center;align-items:center;gap:var(--f-s1);height:56px;margin-bottom:var(--f-s1);padding:0 var(--f-s1);background:linear-gradient(105deg,var(--a) 50%,var(--b) 50%);color:#fff}
-.pd-pic .pd-art{width:44px;height:36px;min-width:0;flex:0 1 auto}
-.pd-pic .pd-art + .pd-art{--pd-hole:var(--b)}
-.pd-sum{font-family:var(--f-display-font);font-weight:900;font-size:28px;line-height:1}
-.pd-face__name{padding:0 var(--f-s1);font-weight:800;overflow-wrap:anywhere}
-.pd-face__line{padding:0 var(--f-s1);color:var(--pd-muted);overflow-wrap:anywhere}
-.pd-face__new{position:absolute;top:0;left:0;padding:0 var(--f-s1);background:var(--f-accent);color:var(--f-on-accent);font-weight:800;border-bottom-right-radius:var(--f-r-card)}
+.pd-face--idle{filter:saturate(.65) brightness(.92)}
+.pd-name{font-size:var(--f-fs-body);font-weight:var(--f-w-black);line-height:1.1;overflow-wrap:anywhere}
+.pd-note{font-weight:var(--f-w-bold)}
+.pd-big{font-size:var(--f-fs-h2);font-weight:var(--f-w-black);line-height:1}
+.pd-face .pd-art{width:48px;height:40px;flex:0 0 auto}
+
+.pd-face--plot{justify-content:flex-start;gap:0;padding:0;background:var(--pd-paper);color:var(--f-ink)}
+.pd-face--plot .pd-head{flex:1 0 auto;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);background:var(--a);color:#fff;--pd-hole:var(--a)}
+.pd-face--plot .pd-art{width:40px;height:32px}
+.pd-ladder{align-self:stretch;display:grid;padding:var(--f-s1) 0}
+.pd-ladder__title{font-weight:var(--f-w-bold);color:var(--pd-muted)}
+.pd-rung{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s1);padding:0 var(--f-s2);min-height:20px}
+.pd-rung .pd-rent{font-size:var(--f-fs-body);font-weight:var(--f-w-black);line-height:1.15}
+.pd-rung--full{background:var(--a);color:#fff}
+.pd-slots{display:inline-flex;gap:var(--f-s1)}
+.pd-slot{width:9px;height:12px;border-radius:2px;box-sizing:border-box;border:2px solid currentColor;opacity:.55}
+.pd-slot--on{background:currentColor;opacity:1}
+
+.pd-face--money{--a:#F4BE3F;color:#241A02}
+/* the value sits in a house-shaped plaque, so a coin card is this game's own */
+.pd-plaque{width:78%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding-top:12%;box-sizing:border-box;background:#FFF7DF;clip-path:polygon(50% 0,100% 34%,100% 100%,0 100%,0 34%)}
+.pd-face--ten{--a:#FF9F1C}
+.pd-sum{font-family:var(--f-display-font);font-size:var(--f-fs-display);font-weight:var(--f-w-black);line-height:1;letter-spacing:-.04em}
+.pd-unit{font-size:var(--f-fs-body);font-weight:var(--f-w-bold)}
+
+.pd-face--toll,.pd-face--wild{--a:#2B2440;justify-content:stretch;gap:0;padding:0}
+.pd-half{flex:1 1 50%;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s1);padding:var(--f-s1);background:var(--a);color:#fff;--pd-hole:var(--a)}
+.pd-face--wild .pd-art{width:36px;height:30px}
+.pd-face--toll .pd-name,.pd-face--wild .pd-name{font-size:var(--f-fs-small)}
+.pd-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:32px;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-pill);background:#fff;color:#1B1A17;font-size:var(--f-fs-body);font-weight:var(--f-w-black);line-height:1.2}
+/* every quarter's colour, side by side: the card that fits anywhere */
+.pd-any{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--f-s1);background:linear-gradient(115deg,#A93226 0 10%,#B4501B 0 20%,#8A6420 0 30%,#47702D 0 40%,#14756A 0 50%,#2F7590 0 60%,#2562A0 0 70%,#2B3150 0 80%,#6E3A86 0 90%,#B03A6C 0)}
+.pd-any .pd-name,.pd-any .pd-note{background:#fff;color:#1B1A17;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-inset)}
+
+.pd-face--action{--a:#2B2440;--pd-hole:#2B2440}
+.pd-face--action .pd-art{color:#FF8A70}
+.pd-face--veto{--a:#FF6B4A;--pd-hole:#FF6B4A;color:#1B1A17}
+.pd-face--veto .pd-art{color:#1B1A17}
+.pd-face--building{--a:#0F4C46;--pd-hole:#0F4C46}
+.pd-face--building .pd-art{color:#8FE3CF;height:32px}
+.pd-face__new{position:absolute;top:var(--f-s1);right:var(--f-s1);padding:0 var(--f-s2);border-radius:var(--f-r-pill);background:#fff;color:#1B1A17;font-size:var(--f-fs-small);font-weight:var(--f-w-black)}
 
 /* The table. Phone: rivals, what just happened, your town, your hand, then a bar that stays at the foot of the screen.
    Wide: the table on the left and your hand on the right. */
@@ -85,16 +119,26 @@
 .pd-ticker{list-style:none;margin:0;padding:var(--f-s2) var(--f-s3);border-left:4px solid var(--f-accent);font-size:15px;line-height:1.35;display:grid;gap:var(--f-s1);color:var(--pd-muted)}
 .pd-ticker li:last-child{color:var(--f-ink);font-weight:700;font-size:17px}
 .pd-own{display:grid;gap:var(--f-s2)}
-.pd-town{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.pd-lot{--pd-hole:var(--a);display:grid;justify-items:center;min-width:72px;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-card);background:var(--a);color:#fff;font-size:15px;line-height:1.2}
-.pd-lot .pd-art{width:36px;height:30px}
-.pd-lot__name,.pd-lot__count{font-weight:800}
-.pd-lot--full{outline:3px solid var(--f-ink);outline-offset:1px}
-.pd-town--small{gap:var(--f-s1)}
-.pd-town--small .pd-lot{display:flex;align-items:center;gap:var(--f-s1);min-width:0;padding:0 var(--f-s2)}
+.pd-town{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--f-s2)}
+.pd-lot{--pd-hole:var(--a);display:flex;flex-direction:column;align-items:center;border-radius:var(--f-r-field);overflow:hidden;background:var(--pd-paper);color:var(--f-ink);font-size:var(--f-fs-small);line-height:1.2;text-align:center}
+.pd-lot .pd-head{align-self:stretch;flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);background:var(--a);color:#fff}
+.pd-lot .pd-art{width:32px;height:26px}
+.pd-lot .pd-name{font-size:var(--f-fs-small)}
+.pd-lot > .pd-slots{padding-top:var(--f-s2);color:var(--f-ink)}
+.pd-lot .pd-slot{width:12px;height:16px}
+.pd-lot__rent{display:flex;align-items:baseline;gap:var(--f-s1);padding:var(--f-s1) 0;font-weight:var(--f-w-bold)}
+.pd-lot__built{padding-bottom:var(--f-s1);font-weight:var(--f-w-bold)}
+.pd-lot--full{background:var(--a);color:#fff;outline:3px solid var(--f-ink);outline-offset:1px}
+.pd-lot--full > .pd-slots{color:#fff}
+.pd-town--small{display:flex;flex-wrap:wrap;gap:var(--f-s1)}
+.pd-town--small .pd-lot{flex-direction:row;gap:var(--f-s2);min-height:36px;padding:0 var(--f-s2);background:var(--a);color:#fff}
+.pd-town--small .pd-lot > .pd-slots{padding:0;color:#fff}
+.pd-town--small .pd-lot .pd-slot{width:9px;height:14px}
 .pd-town--small .pd-art{width:22px;height:18px}
 .pd-dock{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
-.pd-dock__title{margin:0;font-weight:800;display:flex;align-items:center;gap:var(--f-s3)}
+.pd-dock__row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
+.pd-dock__title{margin:0;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s3)}
+.pd-dock__row .pd-btn{flex:0 0 auto}
 .pd-dock__hint{margin:0;font-size:15px}
 /* The bar stays at the foot only where there is room for it and the cards: never on a short screen. */
 @media (min-height:700px){.pd-dock{position:sticky;bottom:0;z-index:2}}
@@ -108,22 +152,41 @@
 .pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
 .pd-result .pd-opps{width:100%;max-width:40rem}
 
+/* On a phone the town above the hand stays short, so the cards are on screen: each quarter is a name over one line. */
+@media (max-width:699px){
+  .pd-goal__bar{display:none}
+  .screen.pd-table{gap:var(--f-s2)}
+  .pd-town:not(.pd-town--small){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pd-town:not(.pd-town--small) .pd-lot{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:var(--f-s1)}
+  .pd-lot > .pd-slots{justify-self:end}
+  .pd-lot .pd-head{grid-column:1 / -1;justify-self:stretch;padding:var(--f-s1)}
+  .pd-town:not(.pd-town--small) .pd-art{display:none}
+  .pd-town:not(.pd-town--small) .pd-lot > .pd-slots{padding:0}
+  .pd-town:not(.pd-town--small) .pd-slot{width:7px;height:14px}
+  .pd-lot__rent{justify-self:start;padding:0}
+  .pd-lot__rent .pd-big{font-size:var(--f-fs-h3)}
+  .pd-lot__built{grid-column:1 / -1}
+}
+/* the narrowest phones: the number says enough */
+@media (max-width:379px){
+  .pd-lot__word{display:none}
+  .pd-ticker{padding-block:0}
+}
 @media (min-width:900px),(orientation:landscape) and (min-width:700px){
   .screen.pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--f-s5);align-items:start;max-width:1180px;padding-top:var(--f-s4)}
   .pd-table > .f-playbar{grid-column:1 / -1}
-  .pd-fan{--pd-w:96px}
+  .pd-fan{--pd-w:112px}
 }
 @media (min-width:1600px){
   .screen.pd-table{max-width:1600px;gap:var(--f-s8);font-size:22px}
   .screen.pd-curtain,.screen.pd-result{max-width:56rem}
   .pd-fan{--pd-w:160px}
-  .pd-pic{height:104px}
-  .pd-pic .pd-art{width:72px;height:60px}
-  .pd-sum{font-size:44px}
-  .pd-table .pd-face{font-size:20px}
-  .pd-table .pd-goal,.pd-table .pd-opp__meta,.pd-table .pd-ticker,.pd-table .pd-dock__hint,.pd-table .pd-lot,.pd-table .pd-none{font-size:20px}
+  .pd-table .pd-face,.pd-table .pd-note{font-size:var(--f-fs-lead)}
+  .pd-table .pd-name,.pd-table .pd-unit,.pd-table .pd-rent{font-size:var(--f-fs-h3)}
+  .pd-table .pd-face .pd-art{width:72px;height:60px}
+  .pd-table .pd-goal,.pd-table .pd-opp__meta,.pd-table .pd-ticker,.pd-table .pd-dock__hint,.pd-table .pd-lot,.pd-table .pd-lot .pd-name,.pd-table .pd-none{font-size:20px}
   .pd-table .pd-ticker li:last-child{font-size:22px}
-  .pd-table .pd-lot{min-width:104px}
+  .pd-table .pd-town:not(.pd-town--small){grid-template-columns:repeat(auto-fill,minmax(144px,1fr))}
   .pd-table .pd-own .pd-art{width:56px;height:46px}
   .pd-h1{font-size:64px}
   .pd-h2{font-size:28px}
