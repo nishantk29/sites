@@ -91,3 +91,14 @@ test('a phone on its side keeps Back, Play and Next pinned to the foot of the co
   assert.match(block, /\.theatre \.controls__row:first-child \{[^}]*position: sticky; bottom: 0;/);
   assert.match(block, /\.theatre > \.stage \{ grid-area: 1 \/ 1 \/ 5 \/ 2; \}/);
 });
+
+// Safari and iPhone paint a native dropdown white and ignore its colours, which left the Speed choice as cream words on a
+// white box. The theatre draws the control itself, so it looks the same in every browser.
+test('the Speed dropdown is drawn by the page, not the browser', () => {
+  const css = read('../public/css/theatre.css');
+  const rule = css.match(/\.theatre \.pick select \{[^}]*appearance: none[^}]*\}/);
+  assert.ok(rule, 'the dropdown has appearance: none');
+  assert.match(rule[0], /background: #140e15 url\("\/caret\.svg"\)/, 'and its own dark background with a caret');
+  assert.ok(read('../public/caret.svg').includes('<path'), 'the caret is a file of the site');
+  assert.match(css, /\.theatre \.pick select option \{[^}]*color: #f6e9d4/, 'and readable options');
+});
