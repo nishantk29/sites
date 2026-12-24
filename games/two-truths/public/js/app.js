@@ -138,7 +138,7 @@ function openHelp() {
 // Where Back (the browser's, or a Back button) lands: the screen the history entry names.
 function backTo(screen) {
   if (state.view === 'online') {
-    if (online.inPlay) { stack.push('online'); document.querySelector('.f-menu-btn')?.click(); } else online.back();
+    if (online.inPlay) { stack.push('online'); document.querySelector('.f-nav-btn, .f-menu-btn')?.click(); } else online.back();
     return;
   }
   if (screen === 'online') return show('online');

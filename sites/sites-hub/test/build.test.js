@@ -126,6 +126,14 @@ test('the 3D keeps scrolling light: it starts after the page, and shadows are re
   assert.match(scene, /compileAsync/);
 });
 
-test('the homepage foot says why the site is called Hate the Spurs, in the short wording', () => {
-  assert.match(html, /<p class="why"><strong>Why the name\?<\/strong> I’m an Arsenal fan\.<\/p>/);
+test('the homepage foot says COYG, drawn as letters with a name a screen reader can say', () => {
+  assert.match(html, /<p class="why"><svg [^>]*role="img" aria-label="COYG">/);
+});
+
+test('the Receipts words and blocks count every promise, Unknown included, and name what it means', () => {
+  const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const { total, rows } = JSON.parse(home.match(/data-print="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&'));
+  assert.equal(rows.reduce((n, [, c]) => n + c, 0), Number(total));
+  assert.equal(rows.at(-1)[0], 'Unknown');
+  assert.match(home, /<li>\d+ unknown<span class="key__why">: an AI found no record either way<\/span><\/li>/);
 });

@@ -1,0 +1,19 @@
+{
+  "host": {
+    "canonical": "tabletools.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Table Tools",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live (score keeper, turn timer, first player picker; hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}

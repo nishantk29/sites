@@ -311,7 +311,18 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
     if (stack) rec.release = stack.layer(() => { rec.release = null; if (d.open) d.close(); rec.asking?.abort(); rec.button.focus(); });
   };
   const close = async () => { if (nav?.matches(':popover-open')) nav.hidePopover(); if (d.open) d.close(); await letGo(); rec.button.focus(); };
-  if (nav) { nav.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fillNav(); }, { signal }); if (nav.matches(':popover-open')) fillNav(); }
+  if (nav) {
+    nav.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fillNav(); }, { signal });
+    // The header's own button opens the popover, so open() never runs: hold the history entry here, so Back closes the menu
+    // instead of leaving the game. A pick keeps the entry until its action is settled (see the click handler); every other
+    // close (light dismiss, Escape, the menu's own close) lets it go.
+    nav.addEventListener('toggle', (e) => {
+      if (e.newState === 'open') {
+        if (stack && !rec.release) rec.release = stack.layer(() => { rec.release = null; if (nav.matches(':popover-open')) nav.hidePopover(); rec.button.focus(); });
+      } else if (!rec.picking) letGo();
+    }, { signal });
+    if (nav.matches(':popover-open')) fillNav();
+  }
   else button.addEventListener('click', open, { signal });
   d.addEventListener('cancel', (e) => { e.preventDefault(); close(); }, { signal });
   (nav || d).addEventListener('click', async (e) => {
@@ -319,6 +330,7 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
     const pick = e.target.closest('[data-menu]');
     if (!pick) return;
     const item = menuItems(config, ctx()).find((i) => i.id === pick.dataset.menu);
+    rec.picking = true; // the menu's history entry stays until the pick is settled
     if (nav?.matches(':popover-open')) nav.hidePopover();
     if (d.open) d.close();
     let go = !!(item && run[item.id]);
@@ -327,6 +339,7 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
       go = await confirm({ ...(CONFIRM[item.id] || { title: `${item.label}?`, ok: item.label, cancel: 'Cancel' }), ...config.confirm?.[item.id], signal: rec.asking.signal, doc });
       rec.asking = null;
     }
+    rec.picking = false;
     await letGo();
     if (go) run[item.id](); else rec.button.focus();
   }, { signal });
