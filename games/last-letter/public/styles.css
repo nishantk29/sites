@@ -127,6 +127,9 @@ a{color:inherit;text-underline-offset:3px}
 .ll-play .letter-stage{align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s3) var(--f-s4);text-align:center;min-height:0}
 .ll-play .letter-stage .turn-line{overflow-wrap:anywhere;font-size:var(--f-fs-lg)}
 .ll-kind{margin:0;font-weight:700}
+.ll-play .letter-stage .ll-mine{margin:0;gap:var(--f-s2)}
+.ll-play .letter-stage .ll-mine .pip{border:2px solid var(--f-on-accent)}
+.ll-play .letter-stage .ll-mine .pip.on{background:var(--f-on-accent)}
 .ll-play .letter-stage .timer-wrap{width:100%;grid-template-columns:minmax(0,1fr) 3ch;align-items:center}
 .ll-play .letter-stage .timer{background:color-mix(in srgb,var(--f-on-accent) 18%,transparent)}
 .ll-play .letter-stage .timer-fill{background:var(--f-on-accent)}
@@ -143,6 +146,16 @@ a{color:inherit;text-underline-offset:3px}
 }
 @media (min-width:52rem) and (min-height:44rem){
   .ll-play .letter-stage{padding-block:var(--f-s5)}
+}
+/* A small phone, upright: everything down to the two rulings stays on the screen. */
+@media (orientation:portrait) and (max-height:36rem){
+  .f-wrap.ll-play{gap:var(--f-s2);padding-top:0}
+  .ll-play .letter-stage{gap:0;padding-block:var(--f-s1)}
+  .ll-play .letter-stage .big-letter{font-size:3rem;line-height:1.05;margin:0}
+  .ll-play .letter-stage .turn-line{margin:0;line-height:1.2}
+  .ll-play .letter-stage .timer-wrap{margin:0}
+  .ll-kind{font-size:var(--f-fs-sm)}
+  .ll-play .pad .f-btn,.ll-play .ll-rulings .f-btn{min-height:44px}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .ll-play .letter-stage{gap:var(--f-s1);padding-block:var(--f-s2)}
