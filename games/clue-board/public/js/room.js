@@ -40,9 +40,8 @@ function start(room, msg, rng) {
   const content = clean(msg.content);
   const dealt = deal(content.categories, content.finals, { rounds, seed: Math.floor(rng() * 4294967296) });
   if (dealt.error) return err(dealt.error);
-  const seed = Math.floor(rng() * 4294967296);
   room.settings.rounds = rounds;
-  room.game = E.createGame({ units, boards: dealt.boards, final: dealt.final, seed, startUnit: Math.floor(rng() * units.length) });
+  room.game = E.createGame({ units, boards: dealt.boards, final: dealt.final, startUnit: Math.floor(rng() * units.length) });
   room.phase = 'play';
   return ok();
 }
@@ -51,6 +50,7 @@ function start(room, msg, rng) {
 // actor.connected (ids with an open socket) and actor.now come from the Worker; they decide when a player may take over as Host.
 export function reduce(room, actor, msg, rng = cryptoRng) {
   room.seen ||= {}; // rooms made before takeover existed
+  dropOldGame(room);
   const me = actor.playerId ? byId(room, actor.playerId) : null;
   const isHost = !!me?.host;
   const hostOnly = () => (isHost ? null : err('Only the Host can do that.'));
@@ -149,28 +149,26 @@ export function reduce(room, actor, msg, rng = cryptoRng) {
   const controls = isHost || (myUnit && myUnit === g.control);
 
   switch (msg.type) {
-    case 'pick': if (!controls) return err('Only the player in control can pick a clue.'); return run({ type: 'PICK', col: msg.col, row: msg.row });
-    case 'dd_wager': if (!controls) return err('Only the player in control can wager on this clue.'); return run({ type: 'DD_WAGER', wager: msg.wager });
+    case 'pick': if (!controls) return err('Wait for your turn.'); return run({ type: 'PICK', col: msg.col });
+    case 'climb': if (!controls) return err('Wait for your turn.'); return run({ type: 'CLIMB' });
+    case 'bank': if (!controls) return err('Wait for your turn.'); return run({ type: 'BANK' });
     case 'buzz': {
       if (isHost) return err('The Host does not buzz in.');
       return run({ type: 'BUZZ', unit: myUnit });
-    }
-    case 'final_wager': {
-      const unit = isHost ? msg.unit : myUnit;
-      // In a room, a wager the Host sets for a player is an override, which every screen is shown. On one phone the
-      // phone is the Host and each player types their own wager on it, so that stays secret.
-      return run({ type: 'FINAL_WAGER', unit, wager: msg.wager, override: isHost && room.code !== 'LOCAL' });
     }
     default: break;
   }
   const no = hostOnly(); if (no) return no;
   const map = {
     open: () => ({ type: 'OPEN' }), judge: () => ({ type: 'JUDGE', correct: msg.correct, out: unitsWithoutBuzzer(room) }), reveal: () => ({ type: 'REVEAL' }),
-    next: () => ({ type: 'NEXT' }), final_force: () => ({ type: 'FINAL_FORCE' }), final_judging: () => ({ type: 'FINAL_JUDGING' }),
-    final_judge: () => ({ type: 'FINAL_JUDGE', correct: msg.correct }), undo: () => ({ type: 'UNDO' }),
-    adjust: () => ({ type: 'ADJUST', unit: msg.unit, delta: msg.delta }), end: () => ({ type: 'END' }),
+    next: () => ({ type: 'NEXT' }), undo: () => ({ type: 'UNDO' }), adjust: () => ({ type: 'ADJUST', unit: msg.unit, delta: msg.delta }), end: () => ({ type: 'END' }),
   };
   return map[msg.type] ? run(map[msg.type]()) : err('Unknown move.');
+}
+
+// A room saved while a game of the old rules was on goes back to the lobby; nobody has to re-join.
+function dropOldGame(room) {
+  if (room.game && room.game.v !== E.VERSION) { room.game = null; room.phase = 'lobby'; for (const p of room.players) delete p.waiting; }
 }
 
 // Units on the board that nobody can buzz for any more: a player who took over as Host keeps their score but no longer
@@ -200,13 +198,14 @@ function lobbyOf(room, connected, now) {
 
 // One socket's whole picture. role: 'host' | 'player' | 'screen'.
 export function viewFor(room, who, connected = new Set(), now = Date.now()) {
+  dropOldGame(room);
   const me = who.playerId ? byId(room, who.playerId) : null;
   const role = who.screen ? 'screen' : me?.host ? 'host' : 'player';
   const unit = me ? unitFor(room, me) : null;
   return {
     type: 'state', now, role, phase: room.phase, lobby: lobbyOf(room, connected, now),
     me: me ? { id: me.id, name: me.name, host: !!me.host, team: me.team, unit, waiting: !!me.waiting } : null,
-    game: room.game ? E.viewOf(room.game, role, unit) : null,
+    game: room.game ? E.viewOf(room.game, role) : null,
   };
 }
 

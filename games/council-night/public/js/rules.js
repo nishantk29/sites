@@ -8,7 +8,7 @@ export const TEAMS = { 5: [3, 1], 6: [4, 1], 7: [4, 2], 8: [5, 2], 9: [5, 3], 10
 export const REFORM_TO_WIN = 5;
 export const DECREE_TO_WIN = 6;
 export const VETO_AT = 5;            // veto is unlocked once 5 Decrees are on the board
-export const PRETENDER_DANGER = 3;   // from 3 Decrees, electing the Boss as Chancellor wins for the Syndicate
+export const PRETENDER_DANGER = 3;   // from 3 Decrees, electing the Boss as Steward wins for the Syndicate
 export const TRACKER_MAX = 3;        // the third failed government in a row: the top policy is enacted
 export const DECK = { R: 6, D: 11 };
 
@@ -28,8 +28,8 @@ export const POWER_TEXT = {
 export const SIDES = { reform: { name: 'the Loyalists', short: 'Loyalists' }, cabal: { name: 'the Syndicate', short: 'Syndicate' } };
 export const ROLES = {
   reformer: { id: 'reformer', name: 'Loyalist', side: 'reform', blurb: 'Pass five Reforms, or find the Boss and remove them. Trust carefully.' },
-  cabal: { id: 'cabal', name: 'Syndicate member', side: 'cabal', blurb: 'You know the Syndicate and the Boss. Pass six Decrees, or put the Boss in the Chancellor’s chair.' },
-  pretender: { id: 'pretender', name: 'The Boss', side: 'cabal', blurb: 'Lead the Syndicate from the shadows. Look trustworthy: after three Decrees, being elected Chancellor wins the game.' },
+  cabal: { id: 'cabal', name: 'Syndicate member', side: 'cabal', blurb: 'You know the Syndicate and the Boss. Pass six Decrees, or put the Boss in the Steward’s chair.' },
+  pretender: { id: 'pretender', name: 'The Boss', side: 'cabal', blurb: 'Lead the Syndicate from the shadows. Look trustworthy: after three Decrees, being elected Steward wins the game.' },
 };
 export const partyOf = (role) => (role === 'reformer' ? 'reform' : 'cabal'); // the Boss's party card says Syndicate
 
@@ -69,7 +69,7 @@ export function knowledgeFor(id, roles, n) {
   return [];
 }
 
-// Term limits: the last elected Chancellor can't be nominated; nor the last elected Speaker, unless only five
+// Term limits: the last elected Steward can't be nominated; nor the last elected Speaker, unless only five
 // or fewer players are left. `office` = players allowed to hold office (alive, and not exiled).
 export function eligibleChancellors(speaker, office, lastGov, alive) {
   return office.filter((id) => id !== speaker && id !== lastGov?.chancellor && !(alive.length > 5 && id === lastGov?.speaker));

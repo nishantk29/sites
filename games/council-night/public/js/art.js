@@ -17,7 +17,7 @@ const A = {
   lens: '<circle cx="26" cy="26" r="17" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="26" cy="26" r="11" fill-opacity=".2"/><path d="m39 39 18 18" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>',
   // The Speaker: a lectern with a gavel
   speaker: '<path d="M14 22h36l-5 8H19z"/><path d="M22 32h20l-2 24H24z"/><path d="M16 58h32v4H16z"/><path d="M36 6l12 7-3 5-12-7z"/><path d="M41 13l-9 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
-  // The Chancellor: a seal ring
+  // The Steward: a seal ring
   seal: '<circle cx="32" cy="30" r="22" fill-opacity=".25"/><circle cx="32" cy="30" r="22" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 16l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><path d="M24 52h16l-3 9h-10z"/>',
   aye: '<circle cx="32" cy="32" r="27" fill-opacity=".2"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4"/><path d="m19 33 9 9 18-19" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   nay: '<circle cx="32" cy="32" r="27" fill-opacity=".2"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="4"/><path d="m21 21 22 22m0-22L21 43" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',

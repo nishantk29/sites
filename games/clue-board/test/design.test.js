@@ -34,7 +34,7 @@ test('the accent is distinct from every game already on the shelf', () => {
   for (const m of games.matchAll(/color: "(#[0-9A-Fa-f]{6})"/g)) {
     if (m[1].toUpperCase() === mine) continue;
     const d = hex(m[1]).reduce((t, v, i) => t + Math.abs(v - hex(mine)[i]), 0);
-    assert.ok(d > 90, `${m[1]} is too close to the Clue Board accent`);
+    assert.ok(d > 90, `${m[1]} is too close to the Top Rung accent`);
   }
 });
 

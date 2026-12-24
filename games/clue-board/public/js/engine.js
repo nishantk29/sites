@@ -1,12 +1,15 @@
-// Clue Board rules engine. Pure: no DOM, no network, no clock. The Worker's room and the one-phone mode both run it.
+// Top Rung rules engine. Pure: no DOM, no network, no clock. The Worker's room and the one-phone mode both run it.
 // A "unit" is whatever scores: a player, or a team in team mode. The engine never knows which.
 // play(state, action) -> { state } | { error }. State is plain JSON and is never mutated.
+//
+// The game: six ladders (categories) of five rungs. On your turn you climb one ladder, question by question. Each right
+// answer goes in your pot; bank it, or climb on and risk it. A miss drops the pot, and anyone else may buzz to take it.
 
 export const COLS = 6;
 export const ROWS = 5;
-export const ROUND_VALUES = [[200, 400, 600, 800, 1000], [400, 800, 1200, 1600, 2000]];
-export const MIN_WAGER = 5;
+export const ROUND_VALUES = [[1, 2, 3, 4, 5], [2, 4, 6, 8, 10]];
 export const MAX_UNITS = 10;
+export const VERSION = 2; // bumped when saved games changed shape; an older one is dropped, not misread
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -24,68 +27,63 @@ const unitOf = (s, id) => s.units.find((u) => u.id === id);
 const fail = (error) => ({ error });
 const isInt = (n) => Number.isInteger(n);
 
-// boards: one array of 6 categories per round; each category { name, clues: [{ q, a } x5] }. final: { category, q, a }.
-export function createGame({ units, boards, final, seed = 1, startUnit = 0 }) {
+// boards: one array of 6 categories per round; each category { name, clues: [{ q, a } x5] }. final: { category, q, a },
+// asked only to break a tie.
+export function createGame({ units, boards, final, startUnit = 0 }) {
   if (!Array.isArray(units) || units.length < 1 || units.length > MAX_UNITS) throw new Error('units out of range');
   if (!boards.length || boards.length > 2) throw new Error('one or two rounds');
-  const rng = mulberry32(seed);
   const built = boards.map((cats, r) => {
     if (cats.length !== COLS) throw new Error(`round ${r + 1} needs ${COLS} categories`);
-    const cols = cats.map((c) => {
-      if (c.clues.length !== ROWS) throw new Error(`${c.name} needs ${ROWS} clues`);
-      return { name: c.name, cells: c.clues.map((cl, i) => ({ q: cl.q, a: cl.a, value: ROUND_VALUES[r][i], used: false, dd: false })) };
+    return cats.map((c) => {
+      if (c.clues.length !== ROWS) throw new Error(`${c.name} needs ${ROWS} questions`);
+      return { name: c.name, cells: c.clues.map((cl, i) => ({ q: cl.q, a: cl.a, value: ROUND_VALUES[r][i], used: false })) };
     });
-    // Wager clues sit in rows 2 to 5 (never the top row), in different columns: one in round 1, two in round 2.
-    const want = r === 0 ? 1 : 2;
-    const colsLeft = [...Array(COLS).keys()];
-    for (let k = 0; k < want; k++) {
-      const col = colsLeft.splice(Math.floor(rng() * colsLeft.length), 1)[0];
-      cols[col].cells[1 + Math.floor(rng() * (ROWS - 1))].dd = true;
-    }
-    return cols;
   });
   return {
-    v: 1, phase: 'board', round: 0, rounds: boards.length,
+    v: VERSION, phase: 'board', round: 0, rounds: boards.length,
     units: units.map((u) => ({ id: u.id, name: u.name, score: 0 })),
     control: units[Math.min(Math.max(0, startUnit), units.length - 1)].id,
     boards: built, finalClue: { category: final.category, q: final.q, a: final.a },
-    cur: null, fin: null, prev: null,
+    cur: null, prev: null,
   };
 }
 
-const roundMax = (s) => ROUND_VALUES[s.round][ROWS - 1];
-export const wagerRange = (s, unitId) => {
-  const score = unitOf(s, unitId).score;
-  return { min: MIN_WAGER, max: Math.max(score, roundMax(s)) };
-};
+// The next rung still to be played on a ladder, or -1 when the ladder is finished.
+export const nextRung = (col) => col.cells.findIndex((c) => !c.used);
+const boardDone = (s) => s.boards[s.round].every((col) => nextRung(col) < 0);
+const cellOf = (s) => s.boards[s.round][s.cur.col].cells[s.cur.row];
 
 function lowestUnit(s) {
   return s.units.reduce((lo, u) => (u.score < lo.score ? u : lo), s.units[0]).id;
 }
 
-function reveal(s) {
-  const c = s.boards[s.round][s.cur.col].cells[s.cur.row];
-  c.used = true;
-  s.cur.open = false; s.cur.buzzed = null; s.cur.revealed = true;
-  s.phase = 'reveal';
-}
-
-function boardDone(s) {
-  return s.boards[s.round].every((col) => col.cells.every((c) => c.used));
-}
-
-function startFinal(s) {
-  const eligible = s.units.filter((u) => u.score > 0).map((u) => u.id);
-  s.fin = { eligible, wagers: {}, order: [...eligible].sort((x, y) => unitOf(s, x).score - unitOf(s, y).score), idx: 0, results: [] };
-  s.cur = null;
-  s.phase = eligible.length ? 'final-wager' : 'over';
-}
-
-// The highest score wins, and a tie is a shared win. If nobody ends above $0, nobody wins (as on the show).
+// The highest score wins; a tie still standing is shared. If nobody scored, nobody wins.
 export function winners(s) {
   const top = Math.max(...s.units.map((u) => u.score));
   if (top <= 0) return [];
   return s.units.filter((u) => u.score === top).map((u) => u.id);
+}
+
+function finish(s) {
+  const tied = winners(s);
+  if (tied.length > 1) {
+    s.phase = 'tie';
+    s.cur = { tied, open: false, buzzed: null, locked: [], revealed: false, last: null };
+  } else { s.phase = 'over'; s.cur = null; }
+}
+
+// Put the climber on the next rung of a ladder.
+function climb(s, col, pot) {
+  const row = nextRung(s.boards[s.round][col]);
+  s.cur = { col, row, value: s.boards[s.round][col].cells[row].value, pot, open: false, buzzed: null, locked: [], revealed: false, last: null };
+  s.phase = 'clue';
+}
+
+// The question is finished with: show the answer and what happened, then wait for NEXT.
+function close(s, last) {
+  cellOf(s).used = true;
+  Object.assign(s.cur, { open: false, buzzed: null, revealed: true, last });
+  s.phase = 'reveal';
 }
 
 export function play(state, action) {
@@ -96,105 +94,96 @@ export function play(state, action) {
 
   switch (a.type) {
     case 'PICK': {
-      if (s.phase !== 'board') return fail('Pick a clue from the board.');
-      const cell = s.boards[s.round][a.col]?.cells[a.row];
-      if (!cell) return fail('There is no such clue.');
-      if (cell.used) return fail('That clue was already played. Pick another one.');
-      s.cur = { col: a.col, row: a.row, value: cell.value, dd: cell.dd, wager: null, open: false, buzzed: null, locked: [], revealed: false, history: [] };
-      if (cell.dd) s.phase = 'dd-wager'; else s.phase = 'clue';
+      if (s.phase !== 'board') return fail('Pick a ladder from the board.');
+      const col = s.boards[s.round][a.col];
+      if (!col) return fail('There is no such ladder.');
+      if (nextRung(col) < 0) return fail('That ladder is finished. Pick another one.');
+      climb(s, a.col, 0);
       return done();
     }
-    case 'DD_WAGER': {
-      if (s.phase !== 'dd-wager') return fail('No wager is due.');
-      const { min, max } = wagerRange(s, s.control);
-      if (!isInt(a.wager) || a.wager < min || a.wager > max) return fail(`Pick a whole-dollar wager from $${min.toLocaleString('en-US')} to $${max.toLocaleString('en-US')}.`);
-      s.cur.wager = a.wager; s.cur.value = a.wager; s.cur.buzzed = s.control;
-      s.phase = 'clue';
-      return done();
-    }
-    case 'OPEN': {
-      if (s.phase !== 'clue' || s.cur.dd) return fail('Nothing to open.');
-      if (s.cur.open || s.cur.buzzed) return fail('Buzzers are already open.');
+    case 'OPEN': { // only the tie-break waits for the Host to open the buzzers
+      if (s.phase !== 'tie' || s.cur.open || s.cur.buzzed) return fail('Nothing to open.');
       s.cur.open = true;
       return done();
     }
     case 'BUZZ': {
-      if (s.phase !== 'clue' || s.cur.dd) return fail('Buzzers are closed.');
-      if (!s.cur.open) return fail('Buzzers are closed. Wait for the Host to open them.');
+      if ((s.phase !== 'steal' && s.phase !== 'tie') || !s.cur.open) return fail('Buzzers are closed.');
       const u = unitOf(s, a.unit);
       if (!u) return fail('Unknown player.');
+      if (s.phase === 'steal' && u.id === s.control) return fail('You already missed this one.');
+      if (s.phase === 'tie' && !s.cur.tied.includes(u.id)) return fail('Only the players who are tied can buzz.');
       if (s.cur.locked.includes(u.id)) return fail('You already missed this one.');
       s.cur.buzzed = u.id; s.cur.open = false; // first buzz wins; the lock is the state change itself
       return done();
     }
     case 'JUDGE': {
-      if (s.phase !== 'clue' || !s.cur.buzzed) return fail('Nobody is answering.');
       if (typeof a.correct !== 'boolean') return fail('Right or wrong?');
-      const u = unitOf(s, s.cur.buzzed);
-      const delta = a.correct ? s.cur.value : -s.cur.value;
-      u.score += delta;
-      s.cur.history.push({ unit: u.id, correct: a.correct, delta });
-      if (a.correct) { s.control = u.id; reveal(s); return done(); }
-      if (s.cur.dd) { reveal(s); return done(); }
-      s.cur.locked.push(u.id); s.cur.buzzed = null;
       // a miss reopens for everyone else; `out` lists units nobody can buzz for (in a room, a player who became Host)
       const out = Array.isArray(a.out) ? a.out : [];
-      if (s.units.every((x) => s.cur.locked.includes(x.id) || out.includes(x.id))) reveal(s); else s.cur.open = true;
+      const spent = (ids) => ids.every((id) => s.cur.locked.includes(id) || out.includes(id));
+      if (s.phase === 'clue') {
+        if (a.correct) {
+          const c = cellOf(s);
+          s.cur.pot += s.cur.value; c.used = true; s.cur.revealed = true;
+          const top = s.cur.row === ROWS - 1;
+          if (top || nextRung(s.boards[s.round][s.cur.col]) < 0) {
+            const points = top ? s.cur.pot * 2 : s.cur.pot;
+            unitOf(s, s.control).score += points;
+            close(s, { unit: s.control, how: top ? 'top' : 'banked', points });
+          } else { s.phase = 'choice'; s.cur.last = { unit: s.control, how: 'right', points: s.cur.value }; }
+          return done();
+        }
+        s.cur.last = { unit: s.control, how: 'missed', points: s.cur.pot };
+        const others = s.units.map((u) => u.id).filter((id) => id !== s.control);
+        if (spent(others)) close(s, s.cur.last);
+        else { s.phase = 'steal'; s.cur.open = true; }
+        return done();
+      }
+      if ((s.phase !== 'steal' && s.phase !== 'tie') || !s.cur.buzzed) return fail('Nobody is answering.');
+      const u = unitOf(s, s.cur.buzzed);
+      if (a.correct) {
+        const points = s.phase === 'tie' ? 1 : s.cur.pot + s.cur.value;
+        u.score += points;
+        if (s.phase === 'tie') { s.phase = 'over'; s.cur = null; } else close(s, { unit: u.id, how: 'stolen', points });
+        return done();
+      }
+      s.cur.locked.push(u.id); s.cur.buzzed = null;
+      if (s.phase === 'tie') {
+        if (spent(s.cur.tied)) { s.phase = 'over'; s.cur = null; } else s.cur.open = true;
+      } else if (spent(s.units.map((x) => x.id).filter((id) => id !== s.control))) close(s, s.cur.last);
+      else s.cur.open = true;
       return done();
     }
     case 'REVEAL': {
-      if (s.phase !== 'clue' || s.cur.dd) return fail('Judge the answer first.');
-      if (s.cur.buzzed) return fail('Judge the answer first.');
-      reveal(s);
+      if ((s.phase !== 'steal' && s.phase !== 'tie') || s.cur.buzzed) return fail('Judge the answer first.');
+      if (s.phase === 'tie') { s.phase = 'over'; s.cur = null; } else close(s, s.cur.last);
+      return done();
+    }
+    case 'CLIMB': {
+      if (s.phase !== 'choice') return fail('Answer a question first.');
+      climb(s, s.cur.col, s.cur.pot);
+      return done();
+    }
+    case 'BANK': {
+      if (s.phase !== 'choice') return fail('There is nothing to bank.');
+      const points = s.cur.pot;
+      unitOf(s, s.control).score += points;
+      s.cur.last = { unit: s.control, how: 'banked', points };
+      s.phase = 'reveal';
       return done();
     }
     case 'NEXT': {
       if (s.phase !== 'reveal') return fail('Nothing to move past.');
       s.cur = null;
+      s.control = s.units[(s.units.findIndex((u) => u.id === s.control) + 1) % s.units.length].id;
       if (!boardDone(s)) { s.phase = 'board'; return done(); }
       if (s.round + 1 < s.rounds) { s.round += 1; s.control = lowestUnit(s); s.phase = 'board'; return done(); }
-      startFinal(s);
-      return done();
-    }
-    case 'FINAL_WAGER': {
-      // override: the Host sets or changes a player's wager (a typo, a player who can't reach their phone). It may replace
-      // a locked wager until judging starts, and it is never secret: every screen is told who was changed and to what.
-      const override = a.override === true;
-      if (s.phase !== 'final-wager' && !(override && s.phase === 'final-clue')) return fail('No wager is due.');
-      if (!s.fin.eligible.includes(a.unit)) return fail('That player is not in the final.');
-      if (a.unit in s.fin.wagers && !override) return fail('That wager is locked in.');
-      const score = unitOf(s, a.unit).score;
-      if (!isInt(a.wager) || a.wager < 0 || a.wager > score) return fail(`Pick a whole-dollar wager from $0 to $${score.toLocaleString('en-US')}.`);
-      s.fin.wagers[a.unit] = a.wager;
-      if (override) s.fin.overrides = [...(s.fin.overrides || []).filter((o) => o.unit !== a.unit), { unit: a.unit, wager: a.wager }];
-      if (s.phase === 'final-wager' && s.fin.eligible.every((id) => id in s.fin.wagers)) s.phase = 'final-clue';
-      return done();
-    }
-    case 'FINAL_FORCE': { // the host moves on without a late wager: it counts as 0
-      if (s.phase !== 'final-wager') return fail('No wager is due.');
-      for (const id of s.fin.eligible) if (!(id in s.fin.wagers)) s.fin.wagers[id] = 0;
-      s.phase = 'final-clue';
-      return done();
-    }
-    case 'FINAL_JUDGING': {
-      if (s.phase !== 'final-clue') return fail('Not ready to judge.');
-      s.phase = 'final-judge';
-      return done();
-    }
-    case 'FINAL_JUDGE': {
-      if (s.phase !== 'final-judge') return fail('Not judging yet.');
-      if (typeof a.correct !== 'boolean') return fail('Right or wrong?');
-      const id = s.fin.order[s.fin.idx];
-      const wager = s.fin.wagers[id];
-      unitOf(s, id).score += a.correct ? wager : -wager;
-      s.fin.results.push({ unit: id, correct: a.correct, wager });
-      s.fin.idx += 1;
-      if (s.fin.idx >= s.fin.order.length) s.phase = 'over';
+      finish(s);
       return done();
     }
     case 'ADJUST': { // the host fixes a score after a dispute
       const u = unitOf(s, a.unit);
-      if (!u || !isInt(a.delta) || a.delta === 0 || Math.abs(a.delta) > 100000) return fail('Type a score change other than 0, no more than 100,000 either way.');
+      if (!u || !isInt(a.delta) || a.delta === 0 || Math.abs(a.delta) > 1000) return fail('Type a score change other than 0, no more than 1,000 either way.');
       u.score += a.delta;
       return done();
     }
@@ -212,45 +201,29 @@ export function play(state, action) {
   }
 }
 
-// What each kind of screen may see. 'host' and 'local' (one phone) see the current answer; 'player' and 'screen' only after the
-// reveal. Nobody sees the answer or the question of a clue that has not been picked, or the Wager clue's question before the wager,
-// or another unit's secret final wager before it is judged.
-export function viewOf(state, role = 'player', unitId = null) {
+// What each kind of screen may see. 'host' and 'local' (one phone) see the current answer; 'player' and 'screen' only after
+// it is revealed. Nobody sees the question or answer of a rung that nobody has climbed to.
+export function viewOf(state, role = 'player') {
   const host = role === 'host' || role === 'local';
   const s = state;
   const v = {
     phase: s.phase, round: s.round, rounds: s.rounds, control: s.control,
     units: s.units.map((u) => ({ id: u.id, name: u.name, score: u.score })),
-    board: s.boards[Math.min(s.round, s.boards.length - 1)].map((col) => ({ name: col.name, cells: col.cells.map((c) => ({ value: c.value, used: c.used })) })),
-    cur: null, final: null, winners: s.phase === 'over' ? winners(s) : null, canUndo: host && !!s.prev,
+    board: s.boards[s.round].map((col) => ({ name: col.name, cells: col.cells.map((c) => ({ value: c.value, used: c.used })) })),
+    cur: null, winners: s.phase === 'over' ? winners(s) : null, canUndo: host && !!s.prev,
   };
   if (s.cur) {
     const c = s.cur;
-    const showQ = !(c.dd && c.wager === null);
-    const cell = s.boards[s.round][c.col].cells[c.row];
+    const tie = s.phase === 'tie';
+    const source = tie ? s.finalClue : cellOf(s);
     v.cur = {
-      col: c.col, row: c.row, category: s.boards[s.round][c.col].name, value: c.value, dd: c.dd, wager: c.wager,
-      open: c.open, buzzed: c.buzzed, locked: [...c.locked], revealed: c.revealed, history: c.history.map((h) => ({ ...h })),
-      q: showQ ? cell.q : null,
-      a: (host && showQ) || c.revealed ? cell.a : null,
-    };
-    if (c.dd && c.wager === null) v.cur.range = wagerRange(s, s.control);
-  }
-  if (s.fin) {
-    const f = s.fin;
-    const judging = s.phase === 'final-judge' || s.phase === 'over';
-    v.final = {
-      eligible: [...f.eligible],
-      waiting: s.phase === 'final-wager' ? f.eligible.filter((id) => !(id in f.wagers)) : [],
-      mine: unitId && unitId in f.wagers ? f.wagers[unitId] : null,
-      category: s.phase === 'final-wager' || s.phase === 'final-clue' || judging ? s.finalClue.category : null,
-      q: s.phase === 'final-clue' || judging ? s.finalClue.q : null,
-      a: judging || (host && s.phase === 'final-clue') ? s.finalClue.a : null,
-      next: s.phase === 'final-judge' ? f.order[f.idx] : null,
-      nextWager: s.phase === 'final-judge' ? f.wagers[f.order[f.idx]] : null, // revealed only as that unit is judged
-      results: f.results.map((r) => ({ ...r })),
-      overrides: (f.overrides || []).map((o) => ({ ...o })), // Host-set wagers are public on every screen
-      max: unitId && f.eligible.includes(unitId) ? unitOf(s, unitId).score : null,
+      category: tie ? s.finalClue.category : s.boards[s.round][c.col].name,
+      col: tie ? null : c.col, row: tie ? null : c.row, value: tie ? null : c.value, pot: tie ? 0 : c.pot,
+      tied: tie ? [...c.tied] : null, open: c.open, buzzed: c.buzzed, locked: [...c.locked], revealed: c.revealed,
+      last: c.last ? { ...c.last } : null,
+      // a tie-break question stays hidden from players until the Host has read it and opened the buzzers
+      q: !tie || host || c.open || c.buzzed || c.locked.length ? source.q : null,
+      a: host || c.revealed ? source.a : null,
     };
   }
   return v;

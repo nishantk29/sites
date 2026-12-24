@@ -28,7 +28,7 @@ function guide() {
     <tr><td>Role cards</td><td>Hearts ${span(MAP.reformRoles)} = <b>Loyalist</b>, clubs ${span(MAP.cabalRoles)} = <b>Syndicate</b>, ${red(MAP.pretender)} = <b>the Boss</b></td></tr>
     <tr><td>Party cards</td><td>Diamonds ${span(MAP.reformParty)} = Loyalist, clubs ${span(MAP.cabalParty)} = Syndicate (the Boss’s party is Syndicate). Shown only for an Inquiry.</td></tr>
     <tr><td>Policy pile</td><td>Hearts ${span(MAP.reformPolicy)} = <b>Reform</b> (6), spades ${span(MAP.decreePolicy)} = <b>Decree</b> (11). 17 cards.</td></tr>
-    <tr><td>Placards</td><td>${red(MAP.speaker)} = the Speaker (passes left), ${red(MAP.chancellor)} = the Chancellor nominee</td></tr>
+    <tr><td>Placards</td><td>${red(MAP.speaker)} = the Speaker (passes left), ${red(MAP.chancellor)} = the Steward nominee</td></tr>
     <tr><td>Votes</td><td>Thumbs up = Aye, thumbs down = Nay, everyone on three. Or a red and a black card from a second deck for each player.</td></tr>
     <tr><td>Unrest and board</td><td>Track it on the Host’s phone, or with three coins. Lay enacted policies face up in two rows.</td></tr></table>
   <h2>What to pull for each table</h2>
@@ -38,7 +38,7 @@ function guide() {
   <li>Each player takes the party card that matches their role (a diamond for a heart, a club for a club or the K♠) and keeps it face down in front of them. Do this one by one, eyes closed if you like, or let the Host hand them out without looking.</li>
   <li>Shuffle the 17 policy cards face down: this is the draw pile.</li>
   <li>Choose the first Speaker at random (the app’s coin or picker works) and give them the red joker.</li>
-  <li>Read the eyes-closed script, then play: the Speaker hands the black joker to a nominee, everyone votes on three, and an elected government draws three, the Speaker discards one face down, the Chancellor discards one face down and lays the last face up.</li></ol>
+  <li>Read the eyes-closed script, then play: the Speaker hands the black joker to a nominee, everyone votes on three, and an elected government draws three: the Speaker looks at only two and discards one face down, then the Steward takes the other two, discards one face down and lays the last face up.</li></ol>
   <h2>Eyes-closed script (read aloud)</h2>
   <h3>5 or 6 players</h3><ol class="script">
    <li>Everyone, close your eyes and put your fist on the table.</li>
@@ -57,7 +57,7 @@ const card = (cls, icon, name, side, blurb) => `<div class="c ${cls}"><div class
 function cardsSheet() {
   const out = [];
   for (let i = 0; i < 6; i++) out.push(card('reform', art('torch'), 'Loyalist', 'Secret role', 'Pass five Reforms, or remove the Boss.'));
-  for (let i = 0; i < 3; i++) out.push(card('cabal', art('chain'), 'Syndicate', 'Secret role', 'Pass six Decrees, or seat the Boss as Chancellor.'));
+  for (let i = 0; i < 3; i++) out.push(card('cabal', art('chain'), 'Syndicate', 'Secret role', 'Pass six Decrees, or seat the Boss as Steward.'));
   out.push(card('cabal', art('mask'), 'The Boss', 'Secret role', 'Lead the Syndicate from the shadows.'));
   for (let i = 0; i < 6; i++) out.push(card('reform', art('torch'), 'Loyalist', 'Party', 'Shown only for an Inquiry.'));
   for (let i = 0; i < 4; i++) out.push(card('cabal', art('chain'), 'Syndicate', 'Party', 'Shown only for an Inquiry.'));
@@ -66,7 +66,7 @@ function cardsSheet() {
   for (let i = 0; i < 10; i++) out.push(card('paper', art('aye'), 'Aye', 'Vote', 'Elect this government.'));
   for (let i = 0; i < 10; i++) out.push(card('ink', art('nay'), 'Nay', 'Vote', 'Not this government.'));
   out.push(card('paper', art('speaker'), 'The Speaker', 'Placard', 'Nominates. Passes left.'));
-  out.push(card('paper', art('seal'), 'The Chancellor', 'Placard', 'Enacts one of two.'));
+  out.push(card('paper', art('seal'), 'The Steward', 'Placard', 'Enacts one of two.'));
   out.push(card('paper', art('table'), 'The Gilded Chamber', 'Reference', '5 Reforms or the Boss removed. 6 Decrees or the Boss elected after 3.'));
   const backs = Array.from({ length: 9 }, () => `<div class="c back"><div class="ci">${art('sun')}<b>The Gilded Chamber</b></div></div>`).join('');
   const pages = [];
