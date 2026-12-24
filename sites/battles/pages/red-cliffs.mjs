@@ -30,11 +30,20 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">Two fleets on the Yangzi</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>Winter of 208.</strong> The Yangzi river, in central China.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--indigo"></i><span><strong>Indigo:</strong> Cao Cao’s army and river fleet, many times larger. Estimates run from 150,000 to 800,000.</span></li>
+      <li><i class="k k--ochre"></i><span><strong>Orange and red:</strong> Zhou Yu’s fleet for Sun Quan, and Liu Bei’s men. About 50,000 in all.</span></li>
+    </ul>
+    <p class="opening__why">Cao Cao is close to uniting China. After his defeat it stays divided, and becomes the Three Kingdoms.</p>
+  </div>
   <p class="lesson__note" id="note" hidden>What if. A teaching aid, not history.</p>
   <dl class="lesson">
     <div><dt id="cao-h">Cao Cao wants</dt><dd id="cao">Cross the river and end the war.</dd></div>
     <div><dt id="zhou-h">The allies want</dt><dd id="allies">Stop him on the water, where his northern troops are weak.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> Cao Cao’s ships, moored bow to stern. The allies mean to send fire ships into them.</p>
   <p class="lesson__why" id="why">His men are tired, sick and not used to boats.</p>
   <div class="lesson__try" id="try" hidden>
     <button type="button" class="nk-btn nk-btn--secondary" data-whatif="wind" aria-pressed="false">What if the wind turned?</button>

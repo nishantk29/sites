@@ -21,9 +21,18 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">A wall of carts</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>April 1526.</strong> A flat plain at Panipat, north of Delhi, in India.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--warm"></i><span><strong>Red, orange and yellow:</strong> Babur’s army, 12,000 to 25,000 men.</span></li>
+      <li><i class="k k--cool"></i><span><strong>Blue, green and white:</strong> Sultan Ibrahim’s army, 30,000 to 50,000 men, with elephants. It arrives at first light.</span></li>
+    </ul>
+    <p class="opening__why">Babur wins, and it starts the Mughal Empire. Mughal rule in India lasts more than 300 years.</p>
+  </div>
   <dl class="lesson">
     <div><dt>Babur wants</dt><dd id="babur">Make the enemy come to a wall.</dd></div><div><dt>Ibrahim wants</dt><dd id="ibrahim">Charge the small army in front of him.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the wall of carts in Babur’s middle. The gaps in it are for his own horsemen.</p>
   <p class="lesson__why" id="why">Babur had fewer men. Carts tied together held his middle, with gaps for his own horsemen.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: hold the front with a wall, and send fast horsemen round both ends.</p>
