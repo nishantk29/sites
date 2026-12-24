@@ -35,9 +35,9 @@
   },
   {
    "body": "agencies",
-   "does": "The school system runs the program for pupils in shelter.",
+   "does": "The school system would carry out any added help for pupils in shelter.",
    "s": [
-    "shelter"
+    "deal"
    ]
   }
  ],
@@ -47,20 +47,13 @@
    "s": [
     "deal"
    ]
-  },
-  {
-   "text": "The program for homeless pupils is paid for in school budgets and listed for 188 schools in 2026-27.",
-   "s": [
-    "shelter"
-   ]
   }
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "In May 2026 Albany extended mayoral control to June 2028. The homeless pupils’ program grew from 125 schools to 188, short of the 230 the campaign named for year one.",
+  "text": "In May 2026 Albany extended mayoral control to June 2028. The campaign also promised more help for homeless pupils, and we could not confirm how far that has grown.",
   "s": [
-   "deal",
-   "shelter"
+   "deal"
   ]
  },
  "for": [
@@ -110,11 +103,6 @@
    "publisher": "Chalkbeat",
    "url": "https://www.chalkbeat.org/newyork/2026/05/20/ny-budget-deal-mayoral-control-school-funding-foundation-aid-mamdani-2026/",
    "date": "2026-05-20"
-  },
-  "shelter": {
-   "title": "School budget memo for students in temporary housing, 2026-27",
-   "publisher": "NYC Public Schools",
-   "url": "https://www.nycenet.edu/offices/finance_schools/budget/DSBPO/allocationmemo/fy26_27/fy27_docs/fy2027_sam052.htm"
   },
   "vital": {
    "title": "Mayoral control, parents and community schools (opinion by Christopher Caruso)",

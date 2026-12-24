@@ -49,7 +49,8 @@
     {
      "text": "The law requires 70% of classes under the caps in 2026-27, rising to all of them by September 2030.",
      "s": [
-      "class"
+      "class",
+      "sen"
      ]
     }
    ]
@@ -74,10 +75,10 @@
    "date": "2026-10-22"
   },
   "class": {
-   "title": "Annual report on the State class size caps",
-   "publisher": "NYC Public Schools",
-   "url": "https://infohub.nyced.org/docs/default-source/default-document-library/annual-report-on-implementation.pdf",
-   "date": "2026-11-16"
+   "title": "NYC public schools surpass the State class size target",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-announces-nyc-public-schools-surpass-state-class-s",
+   "date": "2026-11-13"
   },
   "chalk": {
    "title": "State budget deal extends mayoral control",

@@ -90,7 +90,7 @@
  ],
  "unclear": [
   {
-   "text": "Nothing from this term settles the campaign’s promise to reject moving City retirees to Medicare Advantage.",
+   "text": "The campaign promised to reject moving City retirees to Medicare Advantage. We found nothing from this term that settles it.",
    "s": [
     "retire"
    ]
@@ -138,10 +138,10 @@
    "url": "https://comptroller.nyc.gov/reports/comments-on-new-york-citys-executive-budget-for-fiscal-year-2027-and-financial-plan-for-fiscal-years-2026-2030/"
   },
   "retire": {
-   "title": "Medicare Advantage and City retirees",
-   "publisher": "The City Reporter",
-   "url": "https://www.thecityreporter.nyc/2026/08/13/medicare-advantage-ny-city-council-menin-mamdani",
-   "date": "2026-08-13"
+   "title": "Mayor Mamdani and city retiree medical benefits (editorial)",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/editorial/mayor-mamdani-nyc-retiree-medical-benefits",
+   "date": "2026-01-19"
   },
   "budget:charter254": {
    "title": "City Charter, sections 254 and 255: adoption and veto",
