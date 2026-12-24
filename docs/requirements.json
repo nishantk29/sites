@@ -1593,6 +1593,15 @@
       "check": "sites/power/test/grid.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-179",
+      "rule": "Retire secrethitler.hatethespurs.com; The Gilded Chamber answers only at gildedchamber and gilded.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/hosts/test/hosts.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
