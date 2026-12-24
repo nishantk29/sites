@@ -54,16 +54,27 @@ test('the landing page has a key sources note with https links', () => {
   for (const h of links) assert.match(h, /^https:\/\//);
 });
 
-const PAGES = { 'index.html': '/', 'cost/index.html': '/cost/', 'help/index.html': null, 'settings/index.html': null, 'how/index.html': '/how/', 'grid/index.html': '/grid/', 'grid/wires/index.html': null };
-test('every page carries the same section links, marking the current one', () => {
-  for (const [file, cur] of Object.entries(PAGES)) {
+// [section the page is in, whether the page is that section's first page]
+const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
+test('every page carries the same section links, marking the part it is in', () => {
+  for (const [file, [section, first]] of Object.entries(PAGES)) {
     const page = read(file);
     const nav = page.match(/<nav class="pw-sections" aria-label="Power sections">([\s\S]*?)<\/nav>/);
     assert.ok(nav, `${file} has the section links`);
-    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/grid/', '/cost/', '/how/'], file);
-    const current = [...nav[1].matchAll(/href="([^"]+)" aria-current="page"/g)].map((m) => m[1]);
-    assert.deepEqual(current, cur ? [cur] : [], `${file} current`);
+    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]), ['/', '/how/', '/grid/', '/keep/', '/cost/compare/', '/run/'], file);
+    const current = [...nav[1].matchAll(/href="([^"]+)" aria-current="(page|true)"/g)].map((m) => `${m[1]} ${m[2]}`);
+    assert.deepEqual(current, section ? [`${section} ${first ? 'page' : 'true'}`] : [], `${file} current`);
   }
+});
+
+test('the next links walk every page in order and end back at the start', () => {
+  const route = ['/how/', '/grid/', '/grid/wires/', '/grid/connect/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/', '/'];
+  for (let i = 0; i < route.length - 1; i++) {
+    const next = read(`${route[i].slice(1)}index.html`).match(/<a class="next"[^>]*>/g);
+    assert.equal(next?.length, 1, route[i]);
+    assert.ok(next[0].includes(`href="${route[i + 1]}"`), `${route[i]} leads to ${route[i + 1]}`);
+  }
+  assert.ok(read('how/hydro/index.html').includes('href="/grid/"><picture>'), 'the last plant leads on to moving power');
 });
 
 const walk = (dir) => fs.readdirSync(path.join(PUBLIC, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
@@ -79,10 +90,11 @@ test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone'
   }
 });
 
-test('the home page points to the calculator and the plant types', () => {
+test('the home page shows the five parts in order, each with a way in, and has one primary button', () => {
   const home = read('index.html');
-  assert.match(home, /<a href="\/cost\/"><span class="onward__t">Calculator<\/span>/);
-  assert.match(home, /<a href="\/how\/"><span class="onward__t">Plant types<\/span>/);
+  assert.deepEqual([...home.matchAll(/<li class="part" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
+  for (const h of ['/how/', '/grid/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/']) assert.ok(home.includes(`href="${h}"`), h);
+  assert.equal([...home.matchAll(/nk-btn--primary/g)].length, 1);
 });
 
 // One statement of what the site covers, used word for word wherever the site describes itself.
@@ -136,7 +148,7 @@ test('every plant picture sits on a colour of its own, in light and dark', () =>
     assert.ok(read(`how/${slug}/index.html`).includes(`<main id="main" class="gtp" data-tint="${tint}">`), `${slug} page`);
     assert.equal([...css.matchAll(new RegExp(`\\[data-tint="${tint}"\\]\\{--tint:`, 'g'))].length, 3, `${tint}: light, device dark, chosen dark`);
   }
-  assert.equal([...read('index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'home');
+  assert.equal([...read('cost/compare/index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'prices');
 });
 
 test('the old Prices address goes to the home page, where the prices are now', async () => {
