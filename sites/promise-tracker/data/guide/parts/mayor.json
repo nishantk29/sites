@@ -14,7 +14,6 @@
     {
      "text": "Appoints deputy mayors and the heads of city departments, and can remove them.",
      "s": [
-      "c7",
       "c6"
      ]
     },
@@ -93,11 +92,6 @@
   },
   "c6": {
    "title": "City Charter, section 6: heads of departments",
-   "publisher": "American Legal Publishing",
-   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-17"
-  },
-  "c7": {
-   "title": "City Charter, section 7: deputy mayors",
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-17"
   },

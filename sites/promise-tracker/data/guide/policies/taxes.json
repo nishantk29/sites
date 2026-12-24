@@ -28,7 +28,7 @@
    "does": "Signs or vetoes, and opposes the mayor’s version.",
    "s": [
     "cs",
-    "albany:home"
+    "home"
    ]
   }
  ],
@@ -91,7 +91,7 @@
  ],
  "unclear": [
   {
-   "text": "The legislature’s own position on the December request is not settled. The 2027 session has not acted on it.",
+   "text": "The legislature has not acted on the December request.",
    "s": [
     "cs"
    ]
@@ -127,12 +127,6 @@
    "date": "2026-01-28"
   },
   "home": {
-   "title": "Adopting local laws in New York State",
-   "publisher": "New York Department of State",
-   "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
-   "date": "2026-02-11"
-  },
-  "albany:home": {
    "title": "Adopting local laws in New York State",
    "publisher": "New York Department of State",
    "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",

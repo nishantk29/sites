@@ -37,8 +37,7 @@
    "does": "The school system hires teachers and builds or converts rooms.",
    "s": [
     "plan",
-    "class",
-    "schools:class"
+    "class"
    ]
   },
   {
@@ -165,12 +164,6 @@
    "title": "City Charter, section 236: the preliminary budget",
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
-  },
-  "schools:class": {
-   "title": "Annual report on the State class size caps",
-   "publisher": "NYC Public Schools",
-   "url": "https://infohub.nyced.org/docs/default-source/default-document-library/annual-report-on-implementation.pdf",
-   "date": "2026-11-16"
   }
  }
 }

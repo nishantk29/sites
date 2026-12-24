@@ -15,6 +15,9 @@ const LEVELS = [
   ['voters', 'You'],
 ];
 
+// The home picture shows a few plans with very different routes; the full list sits below it.
+const FEATURED = ['rent-freeze', 'free-buses', 'child-care', 'jails', 'grocery-stores', 'taxes'];
+
 const page = ({ title, description, path, body, current }) => layout({
   title: path === '/' ? title : `${title} | ${GUIDE_NAME}`, description, body, current, canonical: `${ORIGIN}${path}`,
   name: GUIDE_NAME, help: { href: '/about/', label: 'Where this comes from' }, styles: ['/guide.css'], scripts: path === '/' ? ['/guide.js'] : [],
@@ -45,13 +48,14 @@ function ladder(guide) {
 }
 
 export function renderHome(guide) {
-  const written = guide.policies.filter((p) => guide.policyPages[p.id]);
+  const featured = FEATURED.map((id) => guide.policies.find((p) => p.id === id)).filter((p) => p && guide.policyPages[p.id]);
   const topics = [...new Set(guide.policies.map((p) => p.topic))];
   const body = `<section class="rc-hero"><div class="wrap gd-hero">
   <div class="rc-hero__words">
     <h1 class="rc-h1">Who has the power in New York City?</h1>
     <p class="rc-lede">The mayor proposes. Many others decide. Pick one of the mayor’s plans and see who has to say yes.</p>
-    <ul class="gd-picks" data-picks>${written.map((p) => `<li><a href="/policies/${p.id}/" data-route="${esc(guide.policyPages[p.id].route.map((r) => r.body).join(' '))}">${esc(p.title)}</a></li>`).join('')}</ul>
+    <ul class="gd-picks" data-picks>${featured.map((p) => `<li><a href="/policies/${p.id}/" data-route="${esc(guide.policyPages[p.id].route.map((r) => r.body).join(' '))}">${esc(p.title)}</a></li>`).join('')}</ul>
+    <p class="rc-fine"><a href="#policies">All ${guide.policies.length} plans</a></p>
     <p class="rc-fine" data-pick-note role="status"></p>
   </div>
   ${ladder(guide)}
