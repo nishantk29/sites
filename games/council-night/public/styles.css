@@ -607,5 +607,7 @@ body.f-std{--f-band:#103F27}
 .f-std .home .f-pane--lead{position:static;width:100%}
 .f-std .home .f-pane--lead .f-hero{min-height:0}
 .f-std .home .home-paths{width:min(100%,32rem)}
-@media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh)}}
+/* The picture never takes more than a third of a tall screen, so Host a game is clear of the bottom edge (navigation score, 2026-12-23). */
+.f-std .home .home-hero::before{max-width:min(34rem,100%,calc(22svh * 1.2))}
+@media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh,calc(22svh * 1.2))}}
 .f-std main.home{padding-top:0}

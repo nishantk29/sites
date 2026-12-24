@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Code Breaker: a solo Mastermind puzzle for Game Night. Play anytime, pick a difficulty, crack a fresh code every game.",
+  "description": "Running Order: a solo freight yard puzzle for Game Night.",
   "scripts": {
     "dev": "wrangler dev --local",
     "test": "node --test test/*.test.js",

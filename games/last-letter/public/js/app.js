@@ -46,7 +46,7 @@ const setup = {
 
 let screen = 'home';   // home | setup | how | play | over | online (a room, drawn by online.js)
 let game = null;       // engine state while a game is on
-let step = 'listen';   // listen: timer running; pick: referee picks the last letter
+let before = null;     // the game as it stood before the last ruling, for Undo
 let clock = null;      // { elapsed, runningSince } for the current turn
 let ticker = null;
 let wakeLock = null;
@@ -61,7 +61,7 @@ const saved = savedGame({ key: 'last-letter', version: 1 });
 const persist = () => {
   if (!game) return;
   if (game.status !== 'playing') return saved.clear();
-  saved.save({ game, step, notice, elapsed: clock ? elapsedNow() : 0 });
+  saved.save({ game, notice, elapsed: clock ? elapsedNow() : 0 });
 };
 window.addEventListener('pagehide', persist);
 
@@ -103,7 +103,7 @@ function tick() {
   if (!game || game.status !== 'playing' || screen !== 'play') return stopTicker();
   // The clock stops while a sheet (the Menu, Settings, a confirm) is open, so opening the menu never costs a life.
   if (document.querySelector('dialog[open]')) pauseClock();
-  else if (step === 'listen') resumeClock();
+  else resumeClock();
   const left = E.turnTimeLeft(game.timer, elapsedNow());
   if (clock.runningSince != null && left === 0) return lifeLost('timeout');
   paintTimer(left);
@@ -118,37 +118,40 @@ function paintTimer(leftMs) {
 }
 
 // ---- actions ----
-function judgeGood() {
-  pauseClock();
-  step = 'pick';
-  render('.pad .f-btn');
-}
-
-function backToListen() {
-  step = 'listen';
-  resumeClock();
-  render('.turn-line');
-}
-
+// One tap rules a turn: the word's last letter means it was good.
 function pickLetter(letter) {
+  before = { game, notice };
   game = E.acceptWord(game, letter);
   afterTurn();
 }
 
 function lifeLost(reason) {
+  before = { game, notice };
   game = E.loseLife(game, reason);
   afterTurn();
 }
 
+// The referee slipped: the turn before comes back with a full clock.
+function undoRuling() {
+  if (!before) return;
+  ({ game, notice } = before);
+  before = null;
+  shownLetter = null;
+  screen = 'play';
+  startTurnClock();
+  acquireWakeLock();
+  render('.turn-line');
+}
+
 function afterTurn() {
-  step = 'listen';
   notice = eventText(game.last);
   if (game.status === 'over') {
     stopTicker();
     releaseWakeLock();
     cancelSpeech();
     screen = 'over';
-    return render('[data-focus]');
+    render('[data-focus]');
+    return window.scrollTo(0, 0);
   }
   startTurnClock();
   speak(E.speechLine(game));
@@ -173,7 +176,7 @@ function startGame() {
   setup.names = cleaned.names;
   remember.set(KEY_NAMES, cleaned.names);
   game = E.newGame({ names: cleaned.names, category: setup.category, timer: setup.timer });
-  step = 'listen';
+  before = null;
   notice = '';
   shownLetter = null;
   // home's history entry goes first, so Back from a game lands on home (with Resume), never on a page with no game
@@ -189,7 +192,7 @@ function startGame() {
 // Same players, with the settings as they stand now (the Settings sheet may have changed them since the game began).
 function playAgain() {
   game = E.newGame({ names: game.players.map((p) => p.name), category: setup.category, timer: setup.timer });
-  step = 'listen';
+  before = null;
   notice = '';
   shownLetter = null;
   startTurnClock();
@@ -203,11 +206,11 @@ function resume() {
   const s = saved.load();
   if (!s) return go('home');
   game = s.game;
-  step = s.step || 'listen';
+  before = null;
   notice = s.notice || '';
   shownLetter = null;
   stack.push('play');
-  startTurnClock(s.elapsed || 0, step === 'listen');
+  startTurnClock(s.elapsed || 0, true);
   acquireWakeLock();
   go('play');
 }
@@ -397,14 +400,13 @@ function setupPage() {
       setup.names.length < E.MAX_PLAYERS
         ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: addName }, 'Add player')
         : null),
-    h('div', { class: 'stack' }, settingRows()),
+    h('div', { class: 'll-settings' }, settingRows()),
     setup.error ? h('p', { class: 'error', role: 'alert' }, setup.error) : null,
     h('div', { class: 'actions' },
       h('button', { type: 'submit', class: 'f-btn f-btn--primary f-btn--block' }, 'Start game'),
       h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => goBack('home') }, 'Back')));
   return h('main', { id: 'main', class: 'f-page f-page--narrow' },
     h('h1', { class: 'screen-title', tabindex: '-1', 'data-focus': '' }, 'Who is playing?'),
-    h('p', { class: 'lede' }, `${E.MIN_PLAYERS} to ${E.MAX_PLAYERS} people can play. Pick a category and how long each turn lasts.`),
     form);
 }
 
@@ -418,7 +420,7 @@ function howPage() {
         h('li', {}, 'Add two to eight players and pick a category. Everyone starts with three lives.'),
         h('li', {}, 'Whoever holds the phone is the referee. They can play too.'),
         h('li', {}, 'The phone shows a letter. On your turn, say a word out loud that fits the category and starts with that letter, before time runs out.'),
-        h('li', {}, 'If the word counts, the referee taps ', h('strong', {}, 'Good word'), ', then taps its last letter. That is the next player\'s letter.'),
+        h('li', {}, 'If the word counts, the referee taps its last letter. That is the next player\'s letter. ', h('strong', {}, 'Undo'), ' takes back a slip.'),
         h('li', {}, 'If time runs out, or the referee taps ', h('strong', {}, 'Not a word'), ' or ', h('strong', {}, 'Already said'), ', you lose a life. The next player gets the same letter.'),
         h('li', {}, 'Lose all three lives and you are out.'),
         h('li', {}, 'To play on everyone’s phones, tap ', h('strong', {}, 'Play on everyone’s phones'), ' and tap ', h('strong', {}, 'Host a game'), '. Each player types their word on their own phone. Anyone still in the game can challenge a word that does not count. A player who is out cannot.')),
@@ -466,74 +468,62 @@ function playPage() {
   shownLetter = game.letter;
   view = {};
 
-  const letter = h('p', { class: `big-letter${changed ? ' letter-in' : ''}` },
-    h('span', { class: 'sr-only' }, 'Letter '), game.letter);
+  view.fill = h('div', { class: 'timer-fill' });
+  view.bar = h('div', {
+    class: 'timer', role: 'progressbar', 'aria-label': 'Time left in this turn',
+    'aria-valuemin': '0', 'aria-valuemax': String(game.timer), 'aria-valuenow': String(game.timer),
+  }, view.fill);
+  view.num = h('p', { class: 'timer-num', 'aria-hidden': 'true' }, String(game.timer));
 
-  let timerBlock;
-  if (step === 'listen') {
-    view.fill = h('div', { class: 'timer-fill' });
-    view.bar = h('div', {
-      class: 'timer', role: 'progressbar', 'aria-label': 'Time left in this turn',
-      'aria-valuemin': '0', 'aria-valuemax': String(game.timer), 'aria-valuenow': String(game.timer),
-    }, view.fill);
-    view.num = h('p', { class: 'timer-num', 'aria-hidden': 'true' }, String(game.timer));
-    timerBlock = h('div', { class: 'timer-wrap' }, view.bar, view.num);
-  } else {
-    timerBlock = h('p', { class: 'note' }, 'Timer paused. Tap the last letter of their word.');
-  }
+  // One band holds everything the player needs: whose turn, the letter, the kind of word and the time.
+  const stage = h('div', { class: 'f-box letter-stage' },
+    h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
+    h('p', { class: `big-letter${changed ? ' letter-in' : ''}` }, h('span', { class: 'sr-only' }, 'Letter '), game.letter),
+  h('p', { class: 'll-kind' }, `${game.category}, ${game.timer} seconds a turn`),
+    h('div', { class: 'timer-wrap' }, view.bar, view.num));
 
-  const actions = step === 'listen'
-    ? h('div', { class: 'actions' },
-      h('div', { class: 'f-btn-row' },
-        h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick: () => lifeLost('not-a-word') }, 'Not a word'),
-        h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick: () => lifeLost('already-said') }, 'Already said')),
-      SPEECH_OK && setup.readAloud
-        ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => speak(E.speechLine(game)) }, 'Say it again')
-        : null,
-      h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: judgeGood }, 'Good word'))
-    : h('div', { class: 'actions' },
-      h('div', { class: 'pad', role: 'group', 'aria-label': 'Last letter of the word' },
-        E.LETTERS.split('').map((L) => h('button', {
-          type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Last letter ${L}`,
-          onclick: () => pickLetter(L),
-        }, L))),
-      h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: backToListen }, 'Back'));
+  const actions = h('div', { class: 'actions' },
+    h('p', { class: 'll-ask' }, 'Good word? Tap its last letter.'),
+    h('div', { class: 'pad', role: 'group', 'aria-label': 'Last letter of the word' },
+      E.LETTERS.split('').map((L) => h('button', {
+        type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Last letter ${L}`,
+        onclick: () => pickLetter(L),
+      }, L))),
+    h('div', { class: 'f-btn-row ll-rulings' },
+      h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick: () => lifeLost('not-a-word') }, 'Not a word'),
+      h('button', { type: 'button', class: 'f-btn f-btn--danger', onclick: () => lifeLost('already-said') }, 'Already said')),
+    SPEECH_OK && setup.readAloud
+      ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: () => speak(E.speechLine(game)) }, 'Say it again')
+      : null);
 
   return h('div', { class: 'play-wrap' },
     playBar(),
-    h('main', { class: 'f-wrap f-wrap--play' },
-      h('div', { class: 'f-pane f-pane--lead' },
-        h('p', { class: 'note' }, `${game.category}, ${game.timer} seconds a turn`),
-        h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
-        h('div', { class: 'f-box letter-stage' }, letter)),
-      h('div', { class: 'f-pane f-pane--side' },
-        h('p', { class: 'lede' }, `${game.category}: say a word that starts with ${game.letter}.`),
-        timerBlock,
+    h('main', { class: 'f-wrap ll-play' },
+      stage,
+      actions,
+      h('div', { class: 'll-table' },
         h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, notice),
-        h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))),
+        before ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: undoRuling }, 'Undo') : null,
         livesList(),
-        h('div', { class: 'spacer' }),
-        actions)));
+        game.chain.length > 1 ? h('p', { class: 'note' }, 'Letters so far: ', h('span', { class: 'chain' }, game.chain.join(' '))) : null)));
 }
 
 function overPage() {
   const winner = E.winnerName(game);
   return h('div', { class: 'play-wrap' },
     playBar(),
-    h('main', { class: 'f-wrap f-wrap--play' },
-      h('div', { class: 'f-pane f-pane--lead' },
-        h('header', { class: 'f-hero' },
-          h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins` : 'No one wins'),
-          h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.'))),
-      h('div', { class: 'f-pane f-pane--side' },
-        livesList(),
-        h('div', { class: 'spacer' }),
-        h('div', { class: 'actions' },
-          h('button', {
-            type: 'button', class: 'f-btn f-btn--secondary f-btn--block',
-            onclick: () => stack.reset().then(() => { saved.clear(); game = null; stack.push('setup'); go('setup'); }),
-          }, 'Change players'),
-          h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again')))));
+    h('main', { class: 'f-wrap ll-over' },
+      h('header', { class: 'f-hero' },
+        h('h2', { class: 'wordmark', tabindex: '-1', 'data-focus': '' }, winner ? `${winner} wins` : 'No one wins'),
+        h('p', { class: 'lede' }, winner ? 'The last player with lives left.' : 'Everyone is out.')),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'f-btn f-btn--primary f-btn--block', onclick: playAgain }, 'Play again'),
+        h('button', {
+          type: 'button', class: 'f-btn f-btn--secondary f-btn--block',
+          onclick: () => stack.reset().then(() => { saved.clear(); game = null; stack.push('setup'); go('setup'); }),
+        }, 'Change players'),
+        before ? h('button', { type: 'button', class: 'f-btn f-btn--secondary f-btn--block', onclick: undoRuling }, 'Undo the last ruling') : null),
+      livesList()));
 }
 
 function render(focus) {

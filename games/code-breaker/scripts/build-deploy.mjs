@@ -1,5 +1,5 @@
 // usage: node scripts/build-deploy.mjs <outFile>   (builds dist-embedded/worker.js itself, after the gate)
-// Writes a Cloudflare-API deploy function file. Worker name, bindings (none for Code Breaker) and compatibility_date come from wrangler.jsonc only.
+// Writes a Cloudflare-API deploy function file. Worker name, bindings (none for Running Order) and compatibility_date come from wrangler.jsonc only.
 // test/pwa.test.js fails when public/sw.js is stale (run `node scripts/stamp-sw.mjs`), so the gate below covers it.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';

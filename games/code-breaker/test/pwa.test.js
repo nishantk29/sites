@@ -9,7 +9,7 @@ const dims = (f) => { const b = fs.readFileSync(`${ROOT}/${f}`); assert.ok(b.sub
 
 test('manifest is installable', () => {
   const m = JSON.parse(read('public/manifest.webmanifest'));
-  assert.equal(m.name, 'Code Breaker');
+  assert.equal(m.name, 'Running Order');
   assert.equal(m.display, 'standalone');
   assert.equal(m.start_url, '/');
   assert.equal(m.theme_color, '#EDEFF5'); // paper; the page's own theme-color meta follows the system

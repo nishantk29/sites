@@ -1,11 +1,15 @@
-// Whodunit grid engine: seeded generation, solver and clue text. Pure code, no DOM.
-// A mansion is a 5x5 plan split into five rooms of five cells. Five suspects each take one cell, with no two
-// suspects in the same row or column. Clues are true of the hidden answer; the puzzle keeps only the clues it needs.
+// False Alibi: pure game logic, no DOM. Each suspect was alone in one room of the house and says where people were.
+// Exactly one suspect is lying: every word of theirs is false, and every word of everyone else's is true. The player
+// puts everyone in their rooms and names the liar. A solver proves there is one answer before a puzzle is offered.
+// (The folder and address keep the game's first name, Whodunit grid.)
 
-export const SIZE = 5;
+export const LEVELS = ['easy', 'medium', 'hard'];
+export const LEVEL_NAMES = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+export const DAILY_LEVEL = 'medium';
+// Rooms are a plan of `cols` columns on two floors. Room 0 is top left; rooms read left to right.
+const PLANS = { easy: { suspects: 4, cols: 2 }, medium: { suspects: 5, cols: 3 }, hard: { suspects: 6, cols: 3 } };
 export const SUSPECT_POOL = ['Ada', 'Bram', 'Cy', 'Dorrie', 'Ezra', 'Freya', 'Gil', 'Hana', 'Imre', 'Jun', 'Kit', 'Lark', 'Mina', 'Nell', 'Oskar', 'Pia'];
-export const ROOM_POOL = ['Glasshouse', 'Clockroom', 'Scullery', 'Gallery', 'Boathouse', 'Attic', 'Orangery', 'Cellar', 'Stillroom', 'Morning room'];
-export const ROOM_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+export const ROOM_POOL = ['Library', 'Kitchen', 'Cellar', 'Attic', 'Gallery', 'Scullery', 'Study', 'Pantry', 'Parlour', 'Nursery'];
 
 export function hashSeed(str) {
   let h = 2166136261 >>> 0;
@@ -34,249 +38,163 @@ export function shuffle(arr, rng) {
 // The UTC calendar date, the only clock the daily puzzle uses.
 export const utcDay = (d = new Date()) => d.toISOString().slice(0, 10);
 
-const nbrs = (c) => {
-  const r = (c / SIZE) | 0, k = c % SIZE, out = [];
-  if (r > 0) out.push(c - SIZE);
-  if (r < SIZE - 1) out.push(c + SIZE);
-  if (k > 0) out.push(c - 1);
-  if (k < SIZE - 1) out.push(c + 1);
-  return out;
-};
-const onWall = (c) => { const r = (c / SIZE) | 0, k = c % SIZE; return r === 0 || r === SIZE - 1 || k === 0 || k === SIZE - 1; };
+const floor = (room, cols) => Math.floor(room / cols);
+const column = (room, cols) => room % cols;
+export const nextDoor = (a, b, cols) => Math.abs(floor(a, cols) - floor(b, cols)) + Math.abs(column(a, cols) - column(b, cols)) === 1;
 
-// Grow five connected rooms of five cells each from random seeds.
-export function makeRooms(rng) {
-  for (let attempt = 0; attempt < 500; attempt++) {
-    const room = new Array(25).fill(-1);
-    const size = [0, 0, 0, 0, 0];
-    shuffle([...Array(25).keys()], rng).slice(0, 5).forEach((c, i) => { room[c] = i; size[i] = 1; });
-    let grew = true;
-    while (grew) {
-      grew = false;
-      for (const i of shuffle([0, 1, 2, 3, 4], rng)) {
-        if (size[i] >= 5) continue;
-        const frontier = [];
-        for (let c = 0; c < 25; c++) if (room[c] === i) for (const d of nbrs(c)) if (room[d] === -1) frontier.push(d);
-        if (!frontier.length) continue;
-        room[frontier[Math.floor(rng() * frontier.length)]] = i;
-        size[i]++;
-        grew = true;
-      }
-    }
-    if (size.every((s) => s === 5)) return room;
-  }
-  throw new Error('could not build rooms');
-}
-
-export function adjacency(rooms) {
-  const t = new Uint8Array(25);
-  for (let c = 0; c < 25; c++) for (const d of nbrs(c)) if (rooms[c] !== rooms[d]) t[rooms[c] * 5 + rooms[d]] = 1;
-  return t;
-}
-
-const perms = (n) => {
-  const out = [];
-  const a = [...Array(n).keys()];
-  const go = (k) => {
-    if (k === n) { out.push(a.slice()); return; }
-    for (let i = k; i < n; i++) { [a[k], a[i]] = [a[i], a[k]]; go(k + 1); [a[k], a[i]] = [a[i], a[k]]; }
-  };
-  go(0);
-  return out;
-};
-
-// All 14,400 placements (5! rows x 5! columns), flattened: CELLS[k * 5 + s] is suspect s's cell in placement k.
-export const CELLS = (() => {
-  const P = perms(5), out = new Uint8Array(P.length * P.length * 5);
-  let k = 0;
-  for (const R of P) for (const C of P) {
-    for (let s = 0; s < 5; s++) out[k * 5 + s] = R[s] * 5 + C[s];
-    k++;
-  }
-  return out;
-})();
-export const PLACEMENTS = CELLS.length / 5;
-
-// Clue types. Level 1 is about one suspect, level 2 compares two, level 3 counts a room.
-export const LEVEL = { at: 1, in: 1, notin: 1, row: 1, col: 1, wall: 1, nowall: 1, same: 2, diff: 2, next: 2, apart: 2, left: 2, above: 2, count: 3 };
-
-export function holds(c, arr, off, rooms, adj) {
-  const ca = arr[off + c.a], cb = c.b != null ? arr[off + c.b] : -1;
-  switch (c.t) {
-    case 'at': return ca === c.v;
-    case 'in': return rooms[ca] === c.v;
-    case 'notin': return rooms[ca] !== c.v;
-    case 'row': return ((ca / SIZE) | 0) === c.v;
-    case 'col': return (ca % SIZE) === c.v;
-    case 'wall': return onWall(ca);
-    case 'nowall': return !onWall(ca);
-    case 'same': return rooms[ca] === rooms[cb];
-    case 'diff': return rooms[ca] !== rooms[cb];
-    case 'next': return rooms[ca] !== rooms[cb] && adj[rooms[ca] * 5 + rooms[cb]] === 1;
-    case 'apart': return rooms[ca] !== rooms[cb] && adj[rooms[ca] * 5 + rooms[cb]] === 0;
-    case 'left': return (ca % SIZE) < (cb % SIZE);
-    case 'above': return ((ca / SIZE) | 0) < ((cb / SIZE) | 0);
-    case 'count': {
-      let n = 0;
-      for (let s = 0; s < 5; s++) if (rooms[arr[off + s]] === c.r) n++;
-      return n === c.v;
-    }
-    default: throw new Error(`unknown clue ${c.t}`);
+// Is a statement true of an arrangement? where[s] is suspect s's room, or null while unplaced.
+// Returns true, false, or null when someone it talks about is not placed yet.
+export function truth(st, where, cols) {
+  const a = where[st.a];
+  const b = st.b == null ? null : where[st.b];
+  if (a == null || (st.b != null && b == null)) return null;
+  switch (st.t) {
+    case 'in': return a === st.v;
+    case 'notin': return a !== st.v;
+    case 'up': return floor(a, cols) === 0;
+    case 'down': return floor(a, cols) === 1;
+    case 'next': return nextDoor(a, b, cols);
+    case 'apart': return !nextDoor(a, b, cols);
+    case 'level': return floor(a, cols) === floor(b, cols);
+    case 'split': return floor(a, cols) !== floor(b, cols);
+    case 'left': return column(a, cols) < column(b, cols);
+    default: throw new Error(`unknown statement ${st.t}`);
   }
 }
 
-// Every clue that is true of the hidden answer.
-function trueClues(rooms, adj, sol) {
-  const off = sol * 5, out = [];
-  const add = (c) => { if (holds(c, CELLS, off, rooms, adj)) out.push(c); };
-  for (let s = 0; s < 5; s++) {
-    for (let r = 0; r < 5; r++) add({ t: 'in', a: s, v: r });
-    for (let i = 0; i < 5; i++) { add({ t: 'row', a: s, v: i }); add({ t: 'col', a: s, v: i }); }
-    add({ t: 'wall', a: s }); add({ t: 'nowall', a: s });
-    for (let u = 0; u < 5; u++) {
-      if (u === s) continue;
-      for (const t of ['same', 'diff', 'next', 'apart', 'left', 'above']) add({ t, a: s, b: u });
-    }
-  }
-  for (let r = 0; r < 5; r++) for (let v = 0; v <= 5; v++) add({ t: 'count', r, v });
-  return out;
-}
-
-const filterAll = (cands, clues, rooms, adj) => cands.filter((k) => clues.every((c) => holds(c, CELLS, k * 5, rooms, adj)));
-
-export function clueLevel(clues, maxLevel) {
-  return clues.filter((c) => LEVEL[c.t] <= maxLevel);
-}
-
-// Rating is the lowest clue level that already gives one answer: direct (single-suspect clues only),
-// linked (pairs of suspects needed) or counting (room counts needed). The labels say exactly that.
-export const DIFFICULTY_LABEL = { direct: 'Direct', linked: 'Linked', counting: 'Counting' };
-
-export function rate(clues, rooms) {
-  const adj = adjacency(rooms);
-  const all = [...Array(PLACEMENTS).keys()];
-  if (filterAll(all, clueLevel(clues, 1), rooms, adj).length === 1) return 'direct';
-  if (filterAll(all, clueLevel(clues, 2), rooms, adj).length === 1) return 'linked';
-  return 'counting';
-}
-
-// Build one puzzle from a seed string. Same seed, same puzzle, always.
-// level: 'hard' (every clue kind, the original generator and the daily puzzle), 'medium' (no room counts) or
-// 'easy' (one-suspect clues only, and two suspects are already placed for you as 'at' clues).
-export const LEVELS = ['easy', 'medium', 'hard'];
-export function generate(seedStr, level = 'hard') {
-  const maxLevel = level === 'easy' ? 1 : level === 'medium' ? 2 : 3;
-  const rng = rngFrom(hashSeed(seedStr));
-  for (let tries = 0; tries < 200; tries++) {
-    const rooms = makeRooms(rng);
-    const adj = adjacency(rooms);
-    const sol = Math.floor(rng() * PLACEMENTS);
-    let pool = shuffle(trueClues(rooms, adj, sol), rng);
-    if (maxLevel < 3) pool = pool.filter((c) => LEVEL[c.t] <= maxLevel);
-    const all = [...Array(PLACEMENTS).keys()];
-    let cur = all;
-    const kept = [];
-    if (level === 'easy') {
-      // Two suspects start on the board, so the player only has to find the other three.
-      for (const s of [0, 1]) kept.push({ t: 'at', a: s, v: CELLS[sol * 5 + s] });
-      cur = filterAll(cur, kept, rooms, adj);
-    }
-    const given = kept.length;
-    for (const c of pool) {
-      if (cur.length === 1) break;
-      const next = filterAll(cur, [c], rooms, adj);
-      if (next.length < cur.length) { kept.push(c); cur = filterAll(cur, [c], rooms, adj); }
-    }
-    if (cur.length !== 1) continue;
-    // Drop any clue the rest already make redundant.
-    for (let i = kept.length - 1; i >= given; i--) {
-      const others = kept.filter((_, j) => j !== i);
-      if (filterAll(all, others, rooms, adj).length === 1) kept.splice(i, 1);
-    }
-    // Keep the solver's answer as the one that matches the placement.
-    if (filterAll(all, kept, rooms, adj)[0] !== sol) continue;
-    const names = shuffle(SUSPECT_POOL.slice(), rng).slice(0, 5);
-    // Five distinct first letters, so each suspect has a clear one-letter mark.
-    if (new Set(names.map((n) => n[0])).size !== 5) continue;
-    const roomNames = shuffle(ROOM_POOL.slice(), rng).slice(0, 5);
-    return {
-      seed: seedStr,
-      rooms,
-      roomNames,
-      names,
-      clues: kept,
-      solution: Array.from(CELLS.subarray(sol * 5, sol * 5 + 5)),
-      level,
-      difficulty: rate(kept, rooms),
-      text: kept.map((c) => clueText(c, names, roomNames)),
-    };
-  }
-  throw new Error(`no puzzle for seed ${seedStr}`);
-}
-
-export function clueText(c, names, roomNames) {
-  const a = names[c.a], b = c.b != null ? names[c.b] : '';
-  switch (c.t) {
-    case 'at': return `${a} starts in row ${((c.v / SIZE) | 0) + 1}, column ${(c.v % SIZE) + 1}.`;
-    case 'in': return `${a} is in the ${roomNames[c.v]}.`;
-    case 'notin': return `${a} is not in the ${roomNames[c.v]}.`;
-    case 'row': return `${a} is in row ${c.v + 1}, counting from the top.`;
-    case 'col': return `${a} is in column ${c.v + 1}, counting from the left.`;
-    case 'wall': return `${a} is on an outside wall.`;
-    case 'nowall': return `${a} is not on an outside wall.`;
-    case 'same': return `${a} and ${b} are in the same room.`;
-    case 'diff': return `${a} and ${b} are in different rooms.`;
-    case 'next': return `${a} is in a room that touches ${b}'s room.`;
-    case 'apart': return `${a} is in a room that does not touch ${b}'s room.`;
-    case 'left': return `${a} is in a column to the left of ${b}.`;
-    case 'above': return `${a} is in a row above ${b}.`;
-    case 'count': {
-      const r = roomNames[c.r];
-      if (c.v === 0) return `No suspect is in the ${r}.`;
-      if (c.v === 1) return `Exactly one suspect is in the ${r}.`;
-      return `Exactly ${['zero', 'one', 'two', 'three', 'four', 'five'][c.v]} suspects are in the ${r}.`;
-    }
+export function statementText(st, names, roomNames) {
+  const who = (s) => (s === st.by ? 'I' : names[s]);
+  const was = (s) => (s === st.by ? 'I was' : `${names[s]} was`);
+  const both = () => (st.a === st.by ? `${names[st.b]} and I were` : st.b === st.by ? `${names[st.a]} and I were` : `${names[st.a]} and ${names[st.b]} were`);
+  switch (st.t) {
+    case 'in': return `${was(st.a)} in the ${roomNames[st.v]}.`;
+    case 'notin': return `${was(st.a)} not in the ${roomNames[st.v]}.`;
+    case 'up': return `${was(st.a)} upstairs.`;
+    case 'down': return `${was(st.a)} downstairs.`;
+    case 'next': return `${both()} in rooms that share a wall.`;
+    case 'apart': return `${both()} in rooms with no shared wall.`;
+    case 'level': return `${both()} on the same floor.`;
+    case 'split': return `${both()} on different floors.`;
+    case 'left': return `${was(st.a)} further left than ${who(st.b) === 'I' ? 'me' : who(st.b)}.`;
     default: return '';
   }
 }
 
-// Independent solver for tests: backtracking over suspects, counting full placements that satisfy every clue.
-export function countSolutions(rooms, clues, limit = 2) {
-  const adj = adjacency(rooms);
-  const cells = [0, 0, 0, 0, 0];
-  let found = 0;
-  const go = (s, usedR, usedC) => {
-    if (found >= limit) return;
-    if (s === 5) {
-      if (clues.every((c) => holds(c, cells, 0, rooms, adj))) found++;
-      return;
-    }
-    for (let cell = 0; cell < 25; cell++) {
-      const r = (cell / SIZE) | 0, k = cell % SIZE;
-      if (usedR & (1 << r) || usedC & (1 << k)) continue;
-      cells[s] = cell;
-      go(s + 1, usedR | (1 << r), usedC | (1 << k));
+// Every way of putting `suspects` in the plan's rooms, one to a room.
+function arrangements(suspects, rooms) {
+  const out = [];
+  const at = [];
+  const used = new Array(rooms).fill(false);
+  const go = () => {
+    if (at.length === suspects) { out.push(at.slice()); return; }
+    for (let r = 0; r < rooms; r++) {
+      if (used[r]) continue;
+      used[r] = true; at.push(r);
+      go();
+      at.pop(); used[r] = false;
     }
   };
-  go(0, 0, 0);
-  return found;
+  go();
+  return out;
 }
 
-// Check the player's marks. marks: array of 25 entries, each null or the suspect index placed in that cell.
-export function isSolved(puzzle, marks) {
-  const placed = [null, null, null, null, null];
-  for (let cell = 0; cell < 25; cell++) {
-    const s = marks[cell];
-    if (s == null) continue;
-    if (placed[s] != null) return false;
-    placed[s] = cell;
+// Does the arrangement fit with `liar` lying: all of the liar's statements false and everyone else's true?
+const fits = (statements, where, liar, cols) => statements.every((st) => truth(st, where, cols) === (st.by !== liar));
+
+// Every { liar, where } that fits, stopping at `cap`.
+export function solve(puzzle, cap = 2) {
+  const { cols, statements, names } = puzzle;
+  const out = [];
+  for (const where of arrangements(names.length, cols * 2)) {
+    for (let liar = 0; liar < names.length; liar++) {
+      if (fits(statements, where, liar, cols)) out.push({ liar, where });
+      if (out.length >= cap) return out;
+    }
   }
-  return placed.every((cell, s) => cell === puzzle.solution[s]);
+  return out;
 }
 
-export function shareText({ date, mode, difficulty, seconds, checks, streak, hints = 0 }) {
-  const mm = Math.floor(seconds / 60), ss = String(seconds % 60).padStart(2, '0');
-  const lines = [`Whodunit grid ${date}${mode === 'daily' ? '' : ' (practice)'}`, `${DIFFICULTY_LABEL[difficulty]} · ${mm}:${ss} · ${checks} ${checks === 1 ? 'check' : 'checks'}${hints ? ` · ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''}`];
+// Everything a suspect could say about an arrangement.
+function sayings(by, suspects, cols) {
+  const out = [];
+  for (let a = 0; a < suspects; a++) {
+    for (let v = 0; v < cols * 2; v++) out.push({ by, t: 'in', a, v }, { by, t: 'notin', a, v });
+    out.push({ by, t: 'up', a }, { by, t: 'down', a });
+    for (let b = 0; b < suspects; b++) {
+      if (b === a) continue;
+      if (a < b) for (const t of ['next', 'apart', 'level', 'split']) out.push({ by, t, a, b });
+      out.push({ by, t: 'left', a, b });
+    }
+  }
+  return out;
+}
+
+// A statement about the same thing already on the table adds nothing and reads as a repeat.
+const topic = (st) => (st.b == null ? `${st.a}-${st.v ?? 'floor'}` : `${Math.min(st.a, st.b)}+${Math.max(st.a, st.b)}`);
+// Easy leans on plain statements; harder levels on ones that compare two people.
+const WEIGHT = { easy: { in: 3, notin: 1, up: 2, down: 2, next: 2, level: 1, left: 1 }, medium: { in: 1, notin: 1, up: 2, down: 2, next: 3, apart: 1, level: 2, split: 1, left: 2 }, hard: { notin: 1, up: 1, down: 1, next: 3, apart: 2, level: 2, split: 2, left: 3 } };
+
+function pickSaying(pool, level, rng) {
+  const total = pool.reduce((sum, st) => sum + (WEIGHT[level][st.t] || 0), 0);
+  let at = rng() * total;
+  return pool.find((st) => (at -= WEIGHT[level][st.t] || 0) < 0);
+}
+
+// The puzzle for a seed. Same seed, same puzzle.
+export function generate(seedStr, level = DAILY_LEVEL) {
+  const { suspects, cols } = PLANS[level];
+  const rng = rngFrom(hashSeed(`${seedStr}|${level}`));
+  const all = arrangements(suspects, cols * 2).flatMap((where) => Array.from({ length: suspects }, (_, liar) => ({ liar, where })));
+  for (let tries = 0; tries < 200; tries++) {
+    const names = shuffle(SUSPECT_POOL.slice(), rng).slice(0, suspects);
+    if (new Set(names.map((n) => n[0])).size !== suspects) continue;
+    const roomNames = shuffle(ROOM_POOL.slice(), rng).slice(0, cols * 2);
+    const where = shuffle([...Array(cols * 2).keys()], rng).slice(0, suspects);
+    const liar = Math.floor(rng() * suspects);
+    const statements = [];
+    let left = all;
+    const keep = (st) => left.filter((w) => truth(st, w.where, cols) === (st.by !== w.liar));
+    const say = (by) => {
+      const taken = new Set(statements.map(topic));
+      const plain = statements.filter((st) => st.t === 'in').length;
+      const pool = sayings(by, suspects, cols).filter((st) => !taken.has(topic(st))
+        && truth(st, where, cols) === (by !== liar) && (st.t !== 'in' || plain === 0) && keep(st).length < left.length);
+      const st = pool.length ? pickSaying(pool, level, rng) : null;
+      if (st) { statements.push(st); left = keep(st); }
+    };
+    // Everyone speaks once; then second statements, in a shuffled order, until one answer is left.
+    for (let s = 0; s < suspects; s++) say(s);
+    for (const s of shuffle([...Array(suspects).keys()], rng)) if (left.length > 1) say(s);
+    if (left.length !== 1 || statements.filter((st) => st.by === liar).length === 0) continue;
+    if (new Set(statements.map((st) => st.by)).size !== suspects) continue;
+    // Drop any second statement the rest already make unnecessary.
+    for (const st of shuffle(statements.slice(), rng)) {
+      if (statements.filter((o) => o.by === st.by).length < 2) continue;
+      const rest = statements.filter((o) => o !== st);
+      if (solve({ cols, names, statements: rest }).length === 1) statements.splice(statements.indexOf(st), 1);
+    }
+    statements.sort((x, y) => x.by - y.by);
+    return { seed: seedStr, level, cols, names, roomNames, statements, solution: { liar, where }, text: statements.map((st) => statementText(st, names, roomNames)) };
+  }
+  throw new Error(`no puzzle for seed ${seedStr}`);
+}
+
+// Naming the liar is right only with everyone in the right room.
+export function isSolved(puzzle, where, liar) {
+  return liar === puzzle.solution.liar && puzzle.solution.where.every((r, s) => where[s] === r);
+}
+
+// A hint puts one suspect in the right room: the first who is missing or in the wrong one. Returns null when all are right.
+export function hint(puzzle, where) {
+  const s = puzzle.solution.where.findIndex((r, i) => where[i] !== r);
+  return s === -1 ? null : { suspect: s, room: puzzle.solution.where[s] };
+}
+
+export function shareText({ date, mode, level, seconds, wrong = 0, hints = 0, streak = 0 }) {
+  const mm = Math.floor(seconds / 60);
+  const ss = String(seconds % 60).padStart(2, '0');
+  const extras = `${wrong ? ` · ${wrong} wrong ${wrong === 1 ? 'guess' : 'guesses'}` : ''}${hints ? ` · ${hints} ${hints === 1 ? 'hint' : 'hints'}` : ''}`;
+  const lines = [`False Alibi ${date}${mode === 'daily' ? '' : ' (practice)'}`, `${LEVEL_NAMES[level]} · ${mm}:${ss}${extras}`];
   if (mode === 'daily') lines.push(`Streak: ${streak} ${streak === 1 ? 'day' : 'days'}`);
   return lines.join('\n');
 }

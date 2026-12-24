@@ -1,360 +1,220 @@
-// Code Breaker UI. Three screens (home, play, result). Game logic lives in engine.js.
+// Running Order UI. The rules live in engine.js and the wagons in cars.js; this file draws the yard and keeps the saved game.
+// Screens: home (kit template) and play. Tap two cars to swap them (or focus one and use the arrow keys), then send the train.
+import { homeHtml, startMascot } from './home.js';
+import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
 import {
-  DIFFICULTIES, DIFFICULTY_ORDER, DEFAULT_DIFFICULTY, MAX_HINTS, SYMBOLS, actionLog, applyHint, config, hintsLeft,
-  knownAbsent, loadGame, revealedSlots, saveGame, startCase, submitGuess, symbolsFor, validateGuess,
+  CARS, LEVELS, LEVEL_ORDER, DEFAULT_LEVEL, config, newGame, isOrder, swap, send, hint, hintsLeft, alreadySent, stillOpen, summary,
 } from './engine.js';
-import { emptyPegSvg, feedbackLabel, feedbackRow, pegSvg } from './pegs.js';
-import { difficultyLine } from './faq.js';
-import { guardLeave } from './play.js';
+import { carSvg, engineSvg } from './cars.js';
 
-const root = document.documentElement;
-const main = document.getElementById('main');
-const toastEl = document.getElementById('toast');
+const app = document.getElementById('app');
+const saved = savedGame({ key: 'code-breaker', version: 2 });
+const store = safeStorage();
 
-// ---- storage that never throws (private mode, blocked cookies) ----
-const memory = new Map();
-const storage = (() => {
-  try { localStorage.setItem('cb:probe', '1'); localStorage.removeItem('cb:probe'); return localStorage; } catch {
-    return { getItem: (k) => (memory.has(k) ? memory.get(k) : null), setItem: (k, v) => { memory.set(k, String(v)); }, removeItem: (k) => { memory.delete(k); } };
+let game = null;
+let picked = null; // the place of the car waiting to be swapped
+let message = '';
+
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
   }
-})();
+  el.append(...kids.flat().filter((x) => x != null && x !== false));
+  return el;
+};
+const art = (html) => { const s = h('span', { class: 'ro-art' }); s.innerHTML = html; return s; };
 
-// ---- motion: durations are as authored; data-fx="off" (set before first paint under reduced motion) makes them 0 ----
-const dur = (ms) => (root.dataset.fx === 'off' ? 0 : ms);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
+function goHome() {
+  if (location.pathname !== '/' || location.search || location.hash) history.replaceState(null, '', '/');
+  show('home');
+  stack.reset();
+}
+guardLeave({ inProgress: () => app.querySelector('.ro-play.is-playing') !== null && game.sends.length > 0, goHome });
 
-// ---- state ----
-const state = {
-  view: 'home',
-  difficulty: (() => { const d = storage.getItem('cb:difficulty'); return DIFFICULTIES[d] ? d : DEFAULT_DIFFICULTY; })(),
-  game: null,
-  draft: [],
-  selected: 0,
-  popSlot: -1,
-  freshRow: false,
-  timer: 0,
+const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New train', end: 'End game' } };
+
+const lastLevel = () => (LEVELS[store.getItem('cb:difficulty')] ? store.getItem('cb:difficulty') : DEFAULT_LEVEL);
+const persist = () => { if (game?.status === 'playing') saved.save(game); else saved.clear(); };
+
+function loadSaved() {
+  const s = saved.load();
+  if (!s || !LEVELS[s.level]) return false;
+  const n = config(s.level).cars;
+  if (!isOrder(s.secret, n) || !isOrder(s.order, n) || !Array.isArray(s.sends) || !Array.isArray(s.pins)) return false;
+  game = s;
+  return true;
+}
+
+function start(level = lastLevel()) {
+  store.setItem('cb:difficulty', level);
+  game = newGame({ level, last: game?.secret ?? null });
+  picked = null;
+  message = '';
+  persist();
+}
+const startOver = (level) => { start(level); show('play'); };
+
+function update(next, note = '') {
+  game = next;
+  picked = null;
+  message = note;
+  persist();
+  show('play');
+}
+
+function tap(i) {
+  if (game.status !== 'playing') return;
+  if (game.pins.includes(i)) { message = 'The signalman pinned that car. It is in its place.'; return show('play', i); }
+  if (picked === null || picked === i) {
+    picked = picked === i ? null : i;
+    message = '';
+    return show('play', i);
+  }
+  update(swap(game, picked, i));
+  focusCar(i);
+}
+
+function nudge(i, by) {
+  const j = i + by;
+  if (j < 0 || j >= game.order.length) return;
+  const next = swap(game, i, j);
+  if (next === game) return;
+  update(next);
+  focusCar(j);
+}
+const focusCar = (i) => app.querySelector(`[data-place="${i}"]`)?.focus();
+
+function dispatch() {
+  if (game.status !== 'playing' || alreadySent(game)) return;
+  const next = send(game);
+  const last = next.sends.at(-1);
+  update(next, next.status === 'playing' ? `${summary(last)}.` : '');
+  if (next.status !== 'playing') window.scrollTo(0, 0);
+}
+
+function car(id, i) {
+  const playing = game.status === 'playing';
+  const pinned = playing && game.pins.includes(i);
+  const inner = [art(carSvg(id)), h('span', { class: 'ro-name' }, CARS[id].name)];
+  if (!playing) return h('div', { class: 'ro-car' }, inner);
+  return h('button', {
+    type: 'button', class: `ro-car${picked === i ? ' is-picked' : ''}${pinned ? ' is-pinned' : ''}`, 'data-place': i,
+    'aria-pressed': picked === i ? 'true' : 'false',
+    'aria-label': `Place ${i + 1}: ${CARS[id].name}${pinned ? ', pinned in its place' : ''}`,
+    onclick: () => tap(i),
+    onkeydown: (e) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (by) { e.preventDefault(); nudge(i, by); }
+    },
+  }, inner);
+}
+
+const train = (order) => h('div', { class: 'ro-train', style: `--ro-n:${order.length}`, role: 'group', 'aria-label': 'Your train, engine first' },
+  h('div', { class: 'ro-loco', 'aria-hidden': 'true' }, art(engineSvg())), order.map((id, i) => car(id, i)));
+
+const COUNTS = [['home', 'in place'], ['forward', 'move forward'], ['back', 'move back']];
+const counts = (s) => h('ul', { class: 'ro-counts', 'aria-label': summary(s) },
+  COUNTS.map(([k, label]) => h('li', { class: `ro-count ro-count--${k}${s[k] ? '' : ' is-none'}` }, h('b', {}, String(s[k])), h('span', {}, label))));
+
+function log() {
+  const c = config(game.level);
+  if (!game.sends.length) {
+    return h('section', { class: 'ro-log ro-log--empty', 'aria-label': 'Sent trains' },
+      h('p', {}, 'Each train you send comes back with three numbers: cars in place, cars that belong nearer the engine, and cars that belong nearer the tail.'));
+  }
+  const open = stillOpen(game);
+  const rows = game.sends.map((s, k) => h('li', { class: 'ro-sent' },
+    h('p', { class: 'ro-sent__head' }, h('b', {}, `Train ${k + 1}`), s.home === c.cars ? null : h('span', {}, open[k] === 1 ? 'only 1 order fits' : `${open[k].toLocaleString('en-US')} orders still fit`)),
+    h('p', { class: 'ro-chips', style: `--ro-n:${s.order.length}`, role: 'img', 'aria-label': s.order.map((id) => CARS[id].name).join(', ') },
+      s.order.map((id) => art(carSvg(id)))),
+    counts(s))).reverse();
+  return h('section', { class: 'ro-log', 'aria-label': 'Sent trains' }, h('ol', { reversed: true }, rows));
+}
+
+const button = (label, act, cls = 'secondary', attrs = {}) => h('button', { type: 'button', class: `f-btn f-btn--${cls}`, onclick: act, ...attrs }, label);
+
+const levelPicker = () => h('div', { class: 'ro-levels', role: 'group', 'aria-label': 'Start a new train' }, LEVEL_ORDER.map((l) => button(
+  [h('b', {}, LEVELS[l].name), h('span', {}, `${LEVELS[l].cars} cars`)], () => startOver(l), 'secondary', { 'aria-pressed': l === game.level ? 'true' : 'false' })));
+
+function controls() {
+  const c = config(game.level);
+  if (game.status !== 'playing') {
+    const n = game.sends.length;
+    const text = game.status === 'won'
+      ? `Right order, in ${n} ${n === 1 ? 'train' : 'trains'}${game.pins.length ? ` with ${game.pins.length} ${game.pins.length === 1 ? 'tip' : 'tips'}` : ''}.`
+      : 'Out of trains. This was the order.';
+    return [h('p', { class: 'ro-status', role: 'status' }, text),
+      game.status === 'lost' ? train(game.secret) : null,
+      h('div', { class: 'ro-actions' }, button('Play again', () => startOver(game.level), 'primary')),
+      levelPicker()];
+  }
+  const sent = alreadySent(game);
+  const left = hintsLeft(game);
+  return [
+    h('p', { class: 'ro-status', role: 'status' }, message || (picked === null ? 'Tap two cars to swap them.' : 'Now tap the car to swap it with.')),
+    h('div', { class: 'ro-actions' },
+      button(sent ? 'Already sent: swap a car' : 'Send the train', dispatch, 'primary', { disabled: sent }),
+      button(left ? `Get a tip (${left} left)` : 'No tips left', () => update(hint(game), 'One car is pinned in its place.'), 'secondary', { disabled: !left })),
+    game.sends.length || game.pins.length ? null : levelPicker(),
+    h('p', { class: 'ro-limit' }, `${c.sends - game.sends.length} of ${c.sends} trains left.`),
+  ];
+}
+
+const screens = {
+  home: () => {
+    const resume = resumeAction(saved, { label: 'Resume game', note: 'Pick up where you left off.' });
+    const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
+      title: 'Running Order',
+      tagline: 'Put the freight cars in their secret order before the yard runs out of trains.',
+      players: '1 player',
+      primary: resume || { label: 'Start game', act: 'new' },
+      secondary: resume ? [{ label: 'New game', act: 'new' }] : [],
+    }), 'text/html').body.firstElementChild);
+    main.querySelector('[data-act="new"]')?.addEventListener('click', () => { start(); go('play'); });
+    main.querySelector('[data-act="resume"]')?.addEventListener('click', () => { if (loadSaved()) go('play'); });
+    return main;
+  },
+  play: () => {
+    const bar = h('div', { class: 'f-playbar ro-bar' }, h('h1', { class: 'ro-title' }, config(game.level).name));
+    mountMenu({
+      mount: bar, config: MENU, stack,
+      ctx: () => ({ inProgress: game.status === 'playing', roundOver: game.status !== 'playing' }),
+      on: {
+        home: goHome,
+        newRound: () => startOver(game.level),
+        end: () => { saved.clear(); game = null; show('home'); stack.reset(); },
+      },
+    });
+    return h('main', { class: `screen cb-main ro-play is-${game.status}`, id: 'main', tabindex: '-1' },
+      h('div', { class: 'ro-layout' }, bar,
+        h('div', { class: 'ro-yard' }, game.status === 'lost' ? null : train(game.status === 'won' ? game.secret : game.order), controls()),
+        log()));
+  },
 };
 
-function toast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(toast.t);
-  toast.t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+function show(name, focusPlace = null) {
+  const y = window.scrollY;
+  app.replaceChildren(screens[name]());
+  if (name === 'home') startMascot(app);
+  else window.scrollTo(0, y);
+  if (focusPlace !== null) focusCar(focusPlace);
+}
+function go(name) {
+  stack.push(name);
+  show(name);
+  window.scrollTo(0, 0);
 }
 
-// ---- draft row ----
-function resetDraft() {
-  const c = config(state.game.difficulty);
-  const locked = revealedSlots(state.game);
-  state.draft = Array.from({ length: c.slots }, (_, i) => (i in locked ? locked[i] : null));
-  state.selected = firstOpen(0);
-  state.popSlot = -1;
-}
-const isLocked = (i) => i in revealedSlots(state.game);
-function firstOpen(from) {
-  const n = state.draft.length;
-  for (let k = 0; k < n; k++) { const i = (from + k) % n; if (state.draft[i] === null && !isLocked(i)) return i; }
-  for (let k = 0; k < n; k++) { const i = (from + k) % n; if (!isLocked(i)) return i; }
-  return -1;
-}
-const draftFull = () => state.draft.every((s) => s !== null);
-
-// ---- views ----
-function levelCard(id) {
-  const c = DIFFICULTIES[id];
-  return `<label class="level"><input type="radio" name="level" value="${id}" data-act="pick"${state.difficulty === id ? ' checked' : ''}>
-    <span class="level-dot" aria-hidden="true"></span><span class="level-body"><span class="level-name">${c.name}<small>${c.label}</small></span><span class="level-meta">${difficultyLine(c)}</span></span></label>`;
-}
-
-/* Dial, the safe mascot. Its pose follows the game: idle, happy on a win, oops on a loss. A tap makes it wiggle. */
-function dial(mood = 'idle') {
-  return `<svg class="cb-mascot" data-mood="${mood}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <rect class="cb-body" x="18" y="14" width="84" height="92" rx="20"/>
-        <rect class="cb-door" x="30" y="26" width="60" height="68" rx="12"/>
-        <circle class="cb-dial" cx="60" cy="54" r="15"/>
-        <path class="cb-needle" d="M60 54V42" stroke-linecap="round"/>
-        <ellipse class="cb-eye" cx="48" cy="82" rx="4.2" ry="5"/>
-        <ellipse class="cb-eye" cx="72" cy="82" rx="4.2" ry="5"/>
-        <rect class="cb-foot" x="26" y="104" width="16" height="8" rx="4"/>
-        <rect class="cb-foot" x="78" y="104" width="16" height="8" rx="4"/>
-      </svg>`;
-}
-
-function poke(el) {
-  const rest = el.dataset.rest || el.dataset.mood;
-  el.dataset.rest = rest;
-  el.dataset.mood = 'poke';
-  clearTimeout(el._t);
-  el._t = setTimeout(() => { el.dataset.mood = rest; }, dur(380));
-}
-
-function renderHome() {
-  const saved = loadGame(storage);
-  const sc = saved && config(saved.difficulty);
-  const heroPegs = [0, 1, 2, 3].map((id, i) => `<span class="hero-peg" style="--i:${i}">${pegSvg(id, { size: 52 })}</span>`).join('');
-  main.innerHTML = `<section class="home" aria-labelledby="home-title">
-    <div class="hero"><div class="hero-top">${dial()}
-      <div class="hero-pegs" aria-hidden="true">${heroPegs}</div></div>
-      <h1 id="home-title" class="hero-title">Code Breaker</h1>
-      <p class="lede">Crack the secret color code. Each guess tells you how close you are.</p></div>
-    <div class="home-actions">
-      ${saved ? `<button class="f-btn f-btn--primary cb-wide" type="button" data-act="resume">Resume game</button>
-        <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="setup">Start game</button>
-        <p class="note">You have a ${sc.name} game going, on try ${saved.guesses.length + 1} of ${sc.guesses}.</p>`
-    : '<button class="f-btn f-btn--primary cb-wide" type="button" data-act="setup">Start game</button>'}
-    </div></section>`;
-}
-
-// Settings are their own step (design standard: none on the home screen).
-function renderSetup() {
-  main.innerHTML = `<section class="home" aria-labelledby="setup-title">
-    <h1 id="setup-title" class="f-h2">New game</h1>
-    <fieldset class="levels"><legend>Choose a difficulty</legend>${DIFFICULTY_ORDER.map(levelCard).join('')}</fieldset>
-    <div class="home-actions">
-      <button class="f-btn f-btn--primary cb-wide" type="button" data-act="start">Start game</button>
-      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Back</button>
-    </div></section>`;
-}
-
-function fbHtml(g, slots) {
-  return `<span class="fb" style="--cols:${Math.ceil(slots / 2)}" role="img" aria-label="${feedbackLabel(g.exact, g.misplaced)}">${feedbackRow(g.exact, g.misplaced, slots)}</span>`;
-}
-
-function boardHtml() {
-  const g = state.game, c = config(g.difficulty);
-  const rows = g.guesses.map((r, i) => {
-    const fresh = state.freshRow && i === g.guesses.length - 1;
-    return `<li class="row${fresh ? ' row--fresh' : ''}" aria-label="Guess ${i + 1}"><span class="row-n">${i + 1}</span>
-      <span class="row-pegs">${r.guess.map((s, k) => `<span class="rpeg" style="--k:${k}">${pegSvg(s, { size: 36 })}</span>`).join('')}</span>${fbHtml(r, c.slots)}</li>`;
-  }).join('');
-  if (g.status !== 'playing') return rows;
-  const slots = state.draft.map((s, i) => {
-    const locked = isLocked(i), sel = i === state.selected && !locked;
-    const name = s === null ? 'empty' : `${SYMBOLS[s].name} ${SYMBOLS[s].letter}`;
-    return `<button type="button" class="slot${sel ? ' is-sel' : ''}${locked ? ' is-locked' : ''}${i === state.popSlot ? ' pop' : ''}" data-act="slot" data-i="${i}"
-      aria-label="Spot ${i + 1}, ${name}${locked ? ', revealed by hint' : ''}" aria-pressed="${sel}"${locked ? ' aria-disabled="true"' : ''}>${s === null ? emptyPegSvg(40) : pegSvg(s, { size: 40 })}${locked ? '<span class="lock" aria-hidden="true">Hint</span>' : ''}</button>`;
-  }).join('');
-  return `${rows}<li class="row row--active" aria-label="Guess ${g.guesses.length + 1}, your turn"><span class="row-n">${g.guesses.length + 1}</span><span class="row-slots">${slots}</span><span class="fb fb--ghost" aria-hidden="true"></span></li>`;
-}
-
-function trayHtml() {
-  const g = state.game;
-  const out = knownAbsent(g);
-  const c = config(g.difficulty);
-  const used = new Set(state.draft.filter((s) => s !== null));
-  const palette = symbolsFor(g.difficulty).map((s) => {
-    const blocked = !c.duplicates && used.has(s.id);
-    return `<button type="button" class="peg-btn${out.has(s.id) ? ' is-out' : ''}" data-act="peg" data-sym="${s.id}"${blocked ? ' aria-disabled="true"' : ''}
-      aria-label="${s.name}, letter ${s.letter}, ${s.shape}${out.has(s.id) ? ', ruled out' : ''}${blocked ? ', already in this row' : ''}" title="${s.name} (${s.letter}), press ${s.id + 1}">${pegSvg(s.id, { size: 44 })}<span class="peg-key" aria-hidden="true">${s.id + 1}</span></button>`;
-  }).join('');
-  const empty = state.draft.filter((s) => s === null).length;
-  const msg = empty ? `Fill ${plural(empty, 'more spot')}.` : 'Your row is full. Tap <strong>Check guess</strong>.';
-  const left = hintsLeft(g);
-  return `<div class="palette" data-n="${c.symbols}" role="group" aria-label="Pegs">${palette}</div>
-    <p class="tray-msg" id="tray-msg" aria-live="polite">${msg}</p>
-    <button class="f-btn f-btn--primary cb-wide" type="button" data-act="submit"${draftFull() ? '' : ' disabled'}>Check guess</button>
-    <div class="tray-row"><button class="f-btn f-btn--secondary" type="button" data-act="undo">Remove last</button>
-      <button class="f-btn f-btn--secondary" type="button" data-act="clear">Clear row</button>
-      <button class="f-btn f-btn--secondary" type="button" data-act="hint"${left ? '' : ' disabled'} >Hint (${left} left)</button></div>`;
-}
-
-const miniPegs = (arr) => `<span class="mini-pegs">${arr.map((s) => `<span class="mini">${pegSvg(s, { size: 24 })}</span>`).join('')}</span>`;
-
-export function logHtml(game, { newestFirst = false } = {}) {
-  const c = config(game.difficulty);
-  const log = actionLog(game);
-  const poss = (n) => `<li class="log-poss">${n === 1 ? '1 code still fits all the clues.' : `${n.toLocaleString('en-US')} codes still fit all the clues.`}</li>`;
-  const items = log.map((e) => {
-    if (e.type === 'open') return `<li class="log-item log-open"><span class="log-tag">New case</span><p>${esc(e.text)}</p></li>`;
-    if (e.type === 'end') return `<li class="log-item log-end log-end--${e.result}"><span class="log-tag">${e.result === 'won' ? 'Cracked' : 'Unsolved'}</span><p>${esc(e.text)}</p></li>`;
-    if (e.type === 'hint') return `<li class="log-item log-hint"><span class="log-tag">Hint ${e.n}</span><p>${esc(e.text)}</p><ul class="log-notes">${poss(e.possibilities)}</ul></li>`;
-    return `<li class="log-item log-guess"><div class="log-top"><span class="log-tag">Guess ${e.n}</span>${miniPegs(e.guess)}${fbHtml(e, c.slots)}</div>
-      <ul class="log-notes">${e.notes.map((n) => `<li>${esc(n)}</li>`).join('')}${e.exact === c.slots ? '' : poss(e.possibilities)}</ul></li>`;
-  });
-  if (newestFirst) { const open = items.shift(); items.reverse(); items.push(open); }
-  return `<section class="casefile" aria-labelledby="cf-title"><h2 id="cf-title">Case file</h2><ol class="log">${items.join('')}</ol></section>`;
-}
-
-function renderPlay() {
-  const g = state.game, c = config(g.difficulty);
-  main.innerHTML = `<section class="play" aria-labelledby="case-title">
-    <div class="case-head"><p class="eyebrow">${c.name} (${c.label.toLowerCase()})</p><h1 id="case-title" class="case-title">${esc(g.dossier.codename)}</h1>
-      <p class="vault">${esc(g.dossier.vault)}. <span>${esc(g.dossier.brief)}</span></p>
-      <p class="case-stats"><span>Try <b id="stat-guess">${Math.min(g.guesses.length + 1, c.guesses)}</b> of ${c.guesses}</span><span>Hints used <b id="stat-hints">${g.hints.length}</b> of ${MAX_HINTS}</span></p></div>
-    <ol class="board" id="board" aria-label="Your guesses">${boardHtml()}</ol>
-    <div id="casefile-wrap">${logHtml(g, { newestFirst: true })}</div>
-    ${g.status === 'playing' ? `<div class="tray" id="tray">${trayHtml()}</div>` : `<p class="tray-msg tray-end" role="status">${g.status === 'won' ? 'You cracked it.' : 'Out of tries.'}</p>`}
-  </section>`;
-}
-
-function renderResult() {
-  const g = state.game, c = config(g.difficulty), won = g.status === 'won';
-  const reveal = g.secret.map((s, i) => `<span class="reveal-peg" style="--i:${i}">${pegSvg(s, { size: 56 })}</span>`).join('');
-  main.innerHTML = `<section class="result result--${g.status}" aria-labelledby="result-title">
-    <div class="result-hero">${dial(won ? 'happy' : 'oops')}
-    <p class="eyebrow">${c.name} (${c.label.toLowerCase()})</p>
-    <h1 id="result-title" class="result-title">${won ? 'Case closed' : 'The vault held'}</h1>
-    <p class="lede">${won ? `You cracked it in ${g.guesses.length} of ${c.guesses} tries.` : 'Out of tries. Here is the code.'} ${g.hints.length ? `${plural(g.hints.length, 'hint')} used.` : 'No hints used.'}</p></div>
-    <div class="reveal" role="img" aria-label="The code: ${g.secret.map((s) => SYMBOLS[s].name).join(', ')}">${reveal}</div>
-    <div class="dossier"><p class="dossier-name">${esc(g.dossier.codename)}</p><p class="vault">${esc(g.dossier.vault)}. ${esc(g.dossier.brief)}</p></div>
-    <div class="result-actions"><button class="f-btn f-btn--primary cb-wide" type="button" data-act="again">Play again</button>
-      <button class="f-btn f-btn--secondary cb-wide" type="button" data-act="home">Change difficulty</button></div>
-    ${logHtml(g)}
-  </section>`;
-}
-
-function render({ focus = true } = {}) {
-  clearTimeout(state.timer);
-  root.dataset.view = state.view;
-  if (state.view === 'home') renderHome();
-  else if (state.view === 'setup') renderSetup();
-  else if (state.view === 'play') renderPlay();
-  else renderResult();
-  if (focus) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
-  if (state.view === 'play') requestAnimationFrame(scrollActive);
-}
-
-function scrollActive() {
-  const row = main.querySelector('.row--active');
-  if (row) row.scrollIntoView({ block: 'center', behavior: dur(1) ? 'smooth' : 'auto' });
-}
-
-// Redraw just the board and tray so a tap on a peg keeps focus where it was.
-function refreshPlay() {
-  const active = document.activeElement;
-  const keep = active && active.closest && active.closest('#tray') ? (active.dataset.act === 'peg' ? `[data-sym="${active.dataset.sym}"]` : `[data-act="${active.dataset.act}"]`) : null;
-  document.getElementById('board').innerHTML = boardHtml();
-  const tray = document.getElementById('tray');
-  if (tray) tray.innerHTML = trayHtml();
-  state.popSlot = -1;
-  if (keep) { const el = tray && tray.querySelector(keep); if (el && !el.disabled) el.focus({ preventScroll: true }); }
-}
-
-// ---- actions ----
-function begin(difficulty) {
-  state.difficulty = difficulty;
-  try { storage.setItem('cb:difficulty', difficulty); } catch { /* ignore */ }
-  state.game = startCase({ difficulty, storage });
-  saveGame(storage, state.game);
-  state.view = 'play';
-  state.freshRow = false;
-  resetDraft();
-  render();
-}
-
-function goHome() {
-  state.view = 'home';
-  state.game = null;
-  if (location.pathname !== '/' || location.search || location.hash) history.replaceState(null, '', '/');
-  render();
-}
-
-function placePeg(id) {
-  const g = state.game, c = config(g.difficulty);
-  if (g.status !== 'playing') return;
-  if (!c.duplicates && state.draft.includes(id)) { toast(`${SYMBOLS[id].name} is already in this row. On Rookie, each peg can only be used once.`); return; }
-  let i = state.selected;
-  if (i < 0 || isLocked(i)) i = firstOpen(0);
-  if (i < 0) return;
-  state.draft[i] = id;
-  state.popSlot = i;
-  state.selected = firstOpen(i + 1);
-  refreshPlay();
-}
-
-function selectSlot(i) {
-  if (isLocked(i)) { toast('A hint filled this spot, so it can\'t be changed.'); return; }
-  if (state.draft[i] !== null && state.selected === i) state.draft[i] = null;
-  state.selected = i;
-  refreshPlay();
-}
-
-function undo() {
-  for (let i = state.draft.length - 1; i >= 0; i--) {
-    if (state.draft[i] !== null && !isLocked(i)) { state.draft[i] = null; state.selected = i; break; }
-  }
-  refreshPlay();
-}
-
-function clearRow() { resetDraft(); refreshPlay(); }
-
-function submit() {
-  const g = state.game;
-  if (g.status !== 'playing' || !draftFull()) return;
-  const v = validateGuess(g.difficulty, state.draft);
-  if (!v.ok) { toast(v.error); return; }
-  state.game = submitGuess(g, state.draft);
-  saveGame(storage, state.game);
-  state.freshRow = true;
-  const over = state.game.status !== 'playing';
-  if (!over) resetDraft();
-  render({ focus: false });
-  if (over) {
-    const game = state.game;
-    state.timer = setTimeout(() => { if (state.view === 'play' && state.game === game) { state.view = 'result'; render(); } }, dur(700) + 100);
-  }
-  state.freshRow = false;
-}
-
-function hint() {
-  const g = state.game;
-  const r = applyHint(g);
-  if (r.error) { toast(r.error); return; }
-  state.game = r.game;
-  saveGame(storage, state.game);
-  const s = SYMBOLS[r.hint.symbol];
-  toast(r.hint.kind === 'eliminate' ? `Hint: ${s.name} (${s.letter}) is not in the code.` : `Hint: spot ${r.hint.slot + 1} is ${s.name} (${s.letter}).`);
-  if (r.hint.kind === 'reveal') {
-    if (!config(g.difficulty).duplicates) state.draft = state.draft.map((x, i) => (x === r.hint.symbol && i !== r.hint.slot && !isLocked(i) ? null : x));
-    state.draft[r.hint.slot] = r.hint.symbol;
-    state.selected = firstOpen(0);
-  }
-  document.getElementById('stat-hints').textContent = String(r.game.hints.length);
-  document.getElementById('casefile-wrap').innerHTML = logHtml(r.game, { newestFirst: true });
-  refreshPlay();
-}
-
-main.addEventListener('click', (e) => {
-  const dialEl = e.target.closest('.cb-mascot');
-  if (dialEl) { poke(dialEl); return; }
-  const el = e.target.closest('[data-act]');
-  if (!el) return;
-  switch (el.dataset.act) {
-    case 'pick': state.difficulty = el.value; try { storage.setItem('cb:difficulty', el.value); } catch { /* ignore */ } return;
-    case 'setup': state.view = 'setup'; return render();
-    case 'start': return begin(state.difficulty);
-    case 'resume': { const g = loadGame(storage); if (!g) return render(); state.game = g; state.difficulty = g.difficulty; state.view = 'play'; resetDraft(); return render(); }
-    case 'again': return begin(state.game.difficulty);
-    case 'home': return goHome();
-    case 'peg': if (el.getAttribute('aria-disabled') === 'true') { const s = SYMBOLS[Number(el.dataset.sym)]; toast(`${s.name} is already in this row. On Rookie, each peg can only be used once.`); return; } return placePeg(Number(el.dataset.sym));
-    case 'slot': return selectSlot(Number(el.dataset.i));
-    case 'undo': return undo();
-    case 'clear': return clearRow();
-    case 'submit': return submit();
-    case 'hint': return hint();
-    default: return undefined;
-  }
-});
-
-// The header's logo goes home inside the app, and it and the Game Night link ask first while a case is open (the case is
-// saved, so home offers it again). The help icon is a plain link to /help.
-guardLeave({ inProgress: () => state.view === 'play' && state.game?.status === 'playing', goHome });
-
-// ---- keyboard ----
-const KEY_PEG = Object.fromEntries(SYMBOLS.flatMap((s) => [[String(s.id + 1), s.id], [s.letter.toLowerCase(), s.id]]));
+// Enter sends the train unless a button already has the key.
 document.addEventListener('keydown', (e) => {
-  if (state.view !== 'play' || e.metaKey || e.ctrlKey || e.altKey || state.game.status !== 'playing') return;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
-  const k = e.key.toLowerCase();
-  if (k in KEY_PEG && KEY_PEG[k] < config(state.game.difficulty).symbols) { e.preventDefault(); placePeg(KEY_PEG[k]); }
-  else if (k === 'backspace') { e.preventDefault(); undo(); }
-  // render() focuses <main>, so Enter must work from there too. A focused button or link keeps its own Enter.
-  else if (k === 'enter' && !e.target.closest?.('button, a, summary, [role="button"]')) { e.preventDefault(); submit(); }
+  if (e.key === 'Enter' && game && app.querySelector('.ro-play') && !e.target.closest?.('button, a, dialog')) dispatch();
 });
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
 }
 
-render({ focus: false });
+show('home');

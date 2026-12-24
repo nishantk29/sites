@@ -9,9 +9,6 @@ export const h = (tag, attrs = {}, ...kids) => {
   return el;
 };
 
-// Scores read as money with a plain hyphen for losses: -$400.
-export const money = (n) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('en-US')}`;
-
 const SVG = 'http://www.w3.org/2000/svg';
 // The flat mark: a 3 x 3 board of tiles, one lit. Drawn on a 48 x 48 grid like the hub's marks.
 export function mark(cls = 'mark') {
@@ -44,7 +41,7 @@ export function keepFocus(render) {
 // side by side on a laptop or a phone held sideways. A play screen has a row across the top and gives the lead pane
 // (the board, the clue) the wider column.
 export function screen(lead, side, { play = false, top = null, h1 = true, cls = '' } = {}) {
-  const heading = h1 ? h('h1', { class: 'f-sr-only' }, 'Clue Board') : null;
+  const heading = h1 ? h('h1', { class: 'f-sr-only' }, 'Top Rung') : null;
   return h('main', { id: 'main', class: `f-wrap${play ? ' f-wrap--play' : ''}${cls ? ` ${cls}` : ''}` },
     top ? h('div', { class: 'play-top' }, heading, top) : null,
     h('div', { class: 'f-pane f-pane--lead' }, top ? null : heading, lead),

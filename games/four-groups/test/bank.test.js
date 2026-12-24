@@ -80,14 +80,14 @@ test('at least 100 puzzles, each four distinct groups, one from every tier, none
   }
 });
 
-test('every puzzle builds with 16 unique words, 4 groups of 4, one solution, no accidental overlap', () => {
+test('every puzzle builds with 18 unique words, 4 sets of 3 to 6, one solution, no accidental overlap', () => {
   for (let i = 0; i < PUZZLES.length; i++) {
     for (const seed of [1, 2, 3, 4242, 99999]) {
       const p = buildPuzzle(i, seed);
-      assert.equal(p.tiles.length, 16, `puzzle ${i}`);
-      assert.equal(new Set(p.tiles.map((t) => keyOf(t.text))).size, 16, `puzzle ${i} repeats a word`);
+      assert.equal(p.tiles.length, 18, `puzzle ${i}`);
+      assert.equal(new Set(p.tiles.map((t) => keyOf(t.text))).size, 18, `puzzle ${i} repeats a word`);
       assert.equal(p.groups.length, 4);
-      for (const g of p.groups) assert.equal(g.words.length, 4);
+      for (const g of p.groups) assert.ok(g.words.length >= 3 && g.words.length <= 6, `puzzle ${i} set of ${g.words.length}`);
       // no word fits a second group of its own puzzle
       for (const t of p.tiles) {
         const homes = p.groups.filter((g) => fits(BY_ID.get(g.id), t.text)).map((g) => g.tier);
@@ -125,7 +125,7 @@ test('a year and a half of daily puzzles all build and are fair', () => {
   for (let i = 0; i < 550; i++) {
     const day = new Date(Date.UTC(2026, 11, 13 + i)).toISOString().slice(0, 10);
     const p = dailyPuzzle(day);
-    assert.equal(p.tiles.length, 16, day);
+    assert.equal(p.tiles.length, 18, day);
     assert.equal(countSolutions(p), 1, day);
   }
 });

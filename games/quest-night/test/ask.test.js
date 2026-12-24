@@ -47,8 +47,8 @@ test('ask: answers from the model, then from the cache', async () => {
 });
 
 test('ask: rule numbers and a Reason label are cleaned out', async () => {
-  const r = await askRule(fakeEnv({ ai: fakeAI('Yes, if Merlin is in play [2].\n\nReason: Rule [2] says so.') }).env, ARGS(RULES_INDEX[4].q));
-  assert.equal(r.answer, 'Yes, if Merlin is in play. Rule says so.');
+  const r = await askRule(fakeEnv({ ai: fakeAI('Yes, if the Watcher is in play [2].\n\nReason: Rule [2] says so.') }).env, ARGS(RULES_INDEX[4].q));
+  assert.equal(r.answer, 'Yes, if the Watcher is in play. Rule says so.');
 });
 
 test('ask: NOT_IN_RULES, a timeout or a long answer show the FAQ link instead', async () => {

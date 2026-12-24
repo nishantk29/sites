@@ -1,4 +1,4 @@
-/* The home page: one full screen to each battle, its picture painted edge to edge in its own colours and light, with
+/* The home page: one full screen to each battle, its picture painted edge to edge across the top in its own colours and light, with
    the words laid on the lower left where the picture is quiet. Then a plain way to find one. No boxes, no paper.
    Each battle's name is set in that battle's own typeface. */
 @font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
@@ -26,10 +26,12 @@ body .nk-top a, body .nk-top button { color: #f6ead6; }
 body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
 body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6ead6; }
 
-.scene { --ink: #f6ead6; --ink-2: #f6ead6; --ink-3: #e2d2bb; color: #f6ead6; padding-inline: var(--margin); position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(600px, 92svh); overflow: hidden; }
+.scene { --ink: #f6ead6; --ink-2: #f6ead6; --ink-3: #e2d2bb; color: #f6ead6; position: relative; display: grid; grid-template-rows: minmax(40svh, 1fr) auto; min-height: max(600px, 92svh); overflow: hidden; }
 .scene--open { min-height: max(640px, 100svh); }
-.scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.scene__words { position: relative; width: min(var(--maxw), 100%); margin: 0 auto; padding: var(--s8) 0 var(--s6); text-shadow: 0 1px 3px #000, 0 0 16px #000; font-family: Literata, serif; font-size: 17px; line-height: 1.5; }
+/* The moving picture keeps the upper part of each screen to itself; the words sit under it on a still band of the
+   picture's own ground colour (Nishant, 2026-12-23: words never lie on the moving picture). */
+.scene canvas { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: 0; display: block; width: 100%; height: 100%; }
+.scene__words { grid-area: 2 / 1; background: inherit; width: 100%; padding: var(--s5) max(var(--margin), calc((100% - var(--maxw)) / 2)) var(--s6); font-family: Literata, serif; font-size: 17px; line-height: 1.5; }
 .scene__words > * { margin: 0; max-width: 28em; }
 .scene__words > nav { max-width: 44em; }
 .scene__words h1, .scene__words h2 { font-family: var(--face, var(--battle-font)); font-size: 44px; line-height: 1.05; font-weight: var(--weight, 400); margin: var(--s1) 0 var(--s2); }
@@ -38,7 +40,7 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .scene__words p:last-child, .scene__words p:nth-last-child(2) { margin-top: var(--s3); }
 .scene__go { display: inline-flex; align-items: center; min-height: 52px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .scene__go:hover { text-decoration-color: var(--glint, #ffd27c); }
-.scene__words .nk-btn { height: 52px; box-shadow: none; text-decoration: none; text-shadow: none; border-radius: 999px; border-color: #c22f16; background: #c22f16; color: #fff6ea; }
+.scene__words .nk-btn { height: 52px; box-shadow: none; text-decoration: none; text-shadow: none; border-radius: var(--r-button); border-color: #c22f16; background: #c22f16; color: #fff6ea; }
 .plans { display: flex; flex-wrap: wrap; gap: 0 var(--s5); list-style: none; padding: 0; margin: var(--s2) 0 0; }
 .plans a { display: inline-flex; align-items: center; min-height: 44px; color: #f6ead6; text-underline-offset: 5px; }
 
@@ -47,7 +49,6 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .scene--panipat { --face: "Aref Ruqaa", serif; --weight: 700; }
 .scene--malta { --face: "Della Respira", serif; }
 .scene--austerlitz { --face: Prata, serif; --glint: #7a3b00; --ink: #17233b; --ink-2: #17233b; --ink-3: #17233b; color: #17233b; background: #bcd0e8; }
-.scene--austerlitz .scene__words { text-shadow: 0 0 10px #eaf1fa, 0 0 3px #eaf1fa; }
 .scene--ayacucho { --face: "Ibarra Real Nova", serif; --weight: 700; --glint: #ffe6ad; }
 .scene--gettysburg { --face: Besley, serif; --weight: 700; }
 .scene--adwa { --face: "Abyssinica SIL", serif; }
@@ -75,7 +76,7 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .atlas__filters { display: grid; gap: var(--s2); margin: var(--s3) 0 var(--s5); }
 /* The filters are words; the one chosen is filled. */
 .chips { display: flex; flex-wrap: wrap; column-gap: var(--s2); }
-.chips .nk-btn { height: 52px; min-width: 44px; padding: 0 var(--s2); box-shadow: none; border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); font-weight: 400; }
+.chips .nk-btn { height: 52px; min-width: 44px; padding: 0 var(--s2); box-shadow: none; border: 0; border-radius: var(--r-button); background: transparent; color: var(--ink-2); font-weight: 400; }
 .chips [aria-pressed="true"] { padding: 0 var(--s4); background: var(--pop); color: var(--pop-ink); font-weight: 700; }
 .atlas__panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6); }
 .atlas__map svg { display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; }
@@ -103,7 +104,7 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
   .scene__words > nav { max-width: 44em; }
   .scene__words { padding-bottom: var(--s8); }
 }
-@media (max-height: 559px) { .scene, .scene--open { min-height: 100svh; } .scene__words { padding: var(--s8) 0 var(--s3); } .scene__words h1, .scene__words h2 { font-size: 40px; } }
+@media (max-height: 559px) { .scene, .scene--open { min-height: 100svh; } .scene__words { padding-block: var(--s4) var(--s3); } .scene__words h1, .scene__words h2 { font-size: 40px; } }
 
 /* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
    rule in the battle's colour. No art. */

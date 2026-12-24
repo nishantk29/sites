@@ -1,78 +1,86 @@
 # Policy Receipts
 
-A public, non-partisan site that tracks a politician's **campaign platform**, **promises made in office** and **actions taken**. Every item has a status and links to the real sources behind it. Statuses are set by a person and reviewed weekly. An automated weekly job only *suggests* new evidence for review. It never changes a status. For each politician, a person approves a candidate on `/review`, which stores an overlay in KV, and the page shows it on the next load (about five minutes at most, from the page cache). No redeploy.
+A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://receipts.hatethespurs.com.
 
-The code is generic. Adding a politician means adding one JSON file (see [How to add a politician](#how-to-add-a-politician)). There are no per-politician code paths. It launches with New York City Mayor Zohran Mamdani.
+The site shows an item only when it has a written rule. There are two kinds.
+
+1. **Checked by program.** The item has `criteria` in its data file, and `data/checks.json` has a check that read the official source and agreed with the status on file. These pages say "Last checked" with the date from `data/checks.json`.
+2. **Set by AI** (`hand` in the code). The item has a `rule` block: what counts as Done, Working on it, Stuck, Broken and Not started, the public record that decides it, and `setOn`, the day an AI read that record and set the status. These pages say "Set by AI on" with that date. No program rechecks them.
+
+Today that is 91 items by Mayor Zohran Mamdani: all 83 of his promises (59 platform pledges, 24 made in office) and 8 executive orders. 14 are checked by program and 77 are set by hand. His other 74 items, all smaller actions, have no written rule yet. They stay in `data/politicians/zohran-mamdani.json` and are not shown.
+
+The score (`ruleScore` in `src/score.js`, explained on `/methodology/#score`) counts promises only: Done 1, Working on it 0.5, Stuck, Broken and Not started 0; the sum over the number of promises with a rule, times 10. It is shown only when at least 40 promises have a rule (`MIN_RULED`).
+
+Past mayors are not on the site. Their files are still in `data/politicians/`. `CLOSED_RECORDS` in `src/visible.js` is empty; adding an id there would show that file again as a closed record.
+
+## Updating the record
+
+No AI and no paid service is needed for any of this.
+
+**Recheck what is shown (run by hand whenever you like).**
+
+```sh
+npm run check:records      # reads each rule's official source and rewrites data/checks.json
+npm run test:quick
+```
+
+Commit `data/checks.json` and open a pull request. Merging it deploys the site with the new date. The script reads public pages only (today: executive order and release pages on nyc.gov, one Rent Guidelines Board order, one NYC Rules page and one City Council bill page). It does not fetch the sources of hand-set items. If any source cannot be read it writes nothing and exits with an error, so an outage never moves a date. If a source no longer supports a status, that item's check is saved as not agreeing and the item comes off the site until a person looks at it.
+
+Nothing runs it on a schedule: run it, then open a pull request with the change.
+
+**Change a hand-set status.** Read the record named in the item's `rule.source`. In `data/politicians/<id>.json` change `status`, `rationale`, add the source you read to `sources`, add a line to `history`, and set both `dates.lastUpdated` and `rule.setOn` to the day you read it (the two must match; `test/pages.test.js` checks). Never move `setOn` without reading the record. A new source must also be in `data/sources-log.json`: put `{ "<url>": { "title", "fetched_at", "http_status": 200 } }` in `.research/fetch-log.json` and run `npm run build`.
+
+**Write a rule for a promise.** Add a `rule` block (see `schema/politician.schema.json`). Each of the five statuses needs its own sentence that a reader could settle from the named record. If the City cannot do it alone, say so in `needsState`. If the record is a page that either says a thing or does not, also add `criteria` so the program checks it.
+
+**Bring a held-back item onto the site with a program check.** Add a `criteria` block to the item in `data/politicians/<id>.json` ([docs/auto-rating.md](docs/auto-rating.md) lists the sources and the fields). Run `npm run check:records`. If the source agrees with the item's status, the item appears. The public sources the rules can read: nyc.gov pages, NYC Open Data and NY Open Data (Socrata), Checkbook NYC, NYC Council Legistar, Congress.gov, MTA and NYCHA figures.
+
+**Change a status.** Edit `status`, `rationale` and `sources` on the item, then run the check. An item whose source disagrees with the new status is not shown.
+
+**Add a mayor.** Add `data/politicians/<id>.json` (format below). The person appears once one item has a rule and an agreeing check.
+
 
 ## Stack
 
 - One Cloudflare Worker (`src/worker.js`, ES modules, no framework) that renders HTML on the server from bundled JSON.
-- Static assets in `public/`: the shared design system copy in `public/ds/` (tokens, base and component CSS plus the Inter font; do not edit, it is synced from the shared package, see `public/ds/ds.lock`), the site stylesheet `styles.css` (tokens only), two small scripts, photos in `img/`, generated share cards in `og/` and a favicon, served through the `ASSETS` binding with `run_worker_first: true`. Because the Worker only calls `env.ASSETS.fetch(request)`, a thin entry wrapper can replace that binding later (for example with assets embedded as strings).
-- Workers KV (`QUEUE` binding) holds the review queue and the weekly job's state.
-- A Cron Trigger (`0 13 * * 1`, Mondays 13:00 UTC) runs the weekly job.
-- No runtime dependencies. Dev dependencies: wrangler, vitest, ajv, playwright-core, `@resvg/resvg-js` and `wawoff2` (share cards).
+- `src/visible.js` is the one place that decides what the public sees. Every public route, `data.json` and the share cards go through it.
+- Static assets in `public/`: the family's shared chrome in `public/ds/` (top bar, footer, controls; synced, do not edit), this site's own palette and type in `tokens.css` (Newsreader for headings, Public Sans for text, both OFL, files in `public/fonts/`), layout in `styles.css`, one small script `app.js`, photos in `img/`, generated share cards in `og/`.
+- Light or dark follows the device. The manual choice is on `/settings/`; there is no button in the header.
+- Workers KV (`QUEUE` binding) holds the private review queue. Two Cron Triggers feed it (see below). They never change what the site shows.
+- No runtime dependencies.
 
 ```
-data/politicians/<id>.json   one file per politician (the only thing you edit to add one)
-data/sources-log.json        generated: every cited URL with its fetch time and HTTP status
-data/seats/<seat>.json        who held each office, newest first (for the comparison)
-data/geo/                    NYC borough outlines and ZIP codes (NYC Open Data)
-data/roster/                  generated snapshot of sitting officials and seat history
-data/congress/                Congress votes and bills, kept for reference; not shipped or shown
-schema/politician.schema.json, schema/seat.schema.json
-scripts/                     build-registry, build-sources-log, build-og, validate, helpers
-scripts/roster/               build the official roster, seat history, channels and indexes
-scripts/congress/             offline tools for House/Senate roll calls and bills (no longer run or shipped)
-src/worker.js                Worker entry (fetch + scheduled)
-src/app.js                   routing
-src/render.js                HTML pages
-src/score.js                 promise score and status-as-of-date
-src/charts.js                inline SVG charts (server-side, no client JS)
-src/linkcheck.js             weekly dead-link check (adds review entries only)
-src/filters.js               search/filter logic (mirrored by public/app.js)
-src/job.js                   weekly job
-src/matcher.js               deterministic keyword matcher
-src/review.js                private review queue
-src/overlays.js              approved changes as KV overlays (all politicians), quote check
-src/photos.js                politician photos: Wikimedia Commons candidates, copied into KV on approval
-src/adapters/firecrawl-search.js  optional web search (Firecrawl), off without its key
-src/adapters/parallel-search.js  optional web search (Parallel), off without its key
-src/ingest.js                authenticated POST /ingest (roster + legislation into KV)
-src/roster-data.js           data interface for the roster and legislation layer
-src/adapters/*.js            source adapters
-src/generated/registry.js    generated: imports every data file
-public/                      ds/ (design system), styles.css, app.js, img/, og/, favicon.svg
-test/                        vitest suites + fixtures
-e2e/                         Playwright checks against wrangler dev
+data/politicians/<id>.json   one file per person: every item, shown or held back
+data/checks.json             what the last check found, per item; written by scripts/check-records.mjs
+scripts/check-records.mjs    the recheck
+src/visible.js               what is shown
+src/render.js                the pages
+src/app.js                   routes
+src/autorate*.js, src/metrics/  the rule engine and its sources (used by the recheck and by /review)
+src/job.js, src/adapters/    the private review queue's feed
+test/                        vitest suites and fixtures
+e2e/                         browser checks against wrangler dev
 ```
 
 ## Local development
 
 ```sh
 npm install
-npm run build      # validates data and seats, regenerates src/generated/registry.js and data/sources-log.json, renders public/og/<id>.png
-npm run dev        # wrangler dev on http://localhost:8787 (local KV is simulated)
+npm run build      # validates data, regenerates src/generated/registry.js and data/sources-log.json, renders public/og/<id>.png
+npm run dev        # wrangler dev on http://localhost:8787
 ```
 
-Routes: `/` (home: name search `?q=`, ZIP lookup `?zip=`, borough map), `/<id>/` (tracker, including roster members), `/<id>/data.json`, `/photo/<id>` (approved photos), `/methodology/`, `/about-the-score/`, `/review` and `/review.json` (private), `POST /review/approve` (private), `POST /ingest` (authenticated data ingest), and a 404 page.
-
-To trigger the cron locally against the real nyc.gov API:
-
-```sh
-npx wrangler dev --port 8787 --test-scheduled
-node e2e/cron-local.mjs   # hits /__scheduled, then saves the run log to CRON-LOCAL-RUN.json (untracked)
-```
-
-The live review queue is behind Cloudflare Access. Local `wrangler dev` uses the same `ACCESS_*` vars from `wrangler.jsonc`, so `/review` returns 401 without a valid Access JWT. Unit tests cover authenticated queue behavior with a generated RSA key.
+Routes: `/`, `/<id>/`, `/<id>/<item>/`, `/<id>/data.json`, `/methodology/`, `/settings/`, `/credits/`, `/photo/<id>`, and the private `/review` (Cloudflare Access). `/about-the-score/` and `/help` redirect to `/methodology/`.
 
 ## Tests
 
 ```sh
-npm test       # build + vitest: data/schema, matcher, adapters, weekly job, review auth, rendering, second politician, design guards, roster, ingest, legislation
-npm run e2e    # Playwright (playwright-core + Chrome at /usr/bin/google-chrome) against a running `wrangler dev --port 8787`
+npm run test:quick   # build + vitest
+npm run check        # scripts/guard.mjs
+npm run e2e          # browser checks against a running `wrangler dev --port 8787`
 ```
 
-The e2e suite covers 390x844 and 1280x800, in light and dark themes. It checks that pages return 200 with no console errors and no horizontal overflow at 390. It checks that search, topic, status and section filters change the visible rows, the announced count and the URL. It also checks deep links, visible keyboard focus with 44px targets, that the theme follows the system setting with no toggle, and the 404 page. Set `CHROME_PATH` or `BASE_URL` to override the defaults.
+`test/pages.test.js` holds the rules above: what is shown, that nothing held back appears on a page, in `data.json` or on a share card, and that the date comes from `data/checks.json`.
+
 
 ## Data model
 
@@ -98,7 +106,7 @@ Item fields:
 | `section` | `platform` \| `promise` \| `action` |
 | `title`, `summary` | summary is 1 to 2 sentences in our own words |
 | `topics` | at least 1, ids from `topics` |
-| `status` | `kept` \| `in_progress` \| `stalled` \| `broken` \| `not_started` |
+| `status` | `kept` \| `in_progress` \| `stalled` \| `broken` \| `not_started` \| `unknown` |
 | `dates` | `lastUpdated` (required), `promised`, `taken` (ISO dates) |
 | `rationale` | one line tied to the evidence |
 | `sources` | at least 1 `{ url (https), title, publisher, date? }` |
@@ -117,15 +125,18 @@ Item fields:
 |---|---|---|
 | `kept` | Done | evidence the promise is **fully** delivered |
 | `in_progress` | Working on it | real but partial progress |
-| `stalled` | Stuck | started, then stopped |
+| `stalled` | Stuck | a record names something blocking it |
 | `broken` | Broken | only with an explicit reversal or abandonment on record |
-| `not_started` | Not started | no evidence yet (the default) |
+| `not_started` | Not started | a record shows it has not begun |
+| `unknown` | Unknown | no record settles it; left out of the score |
 
 When the evidence is partial, use the lower status. The full text is on `/methodology/`. `data.json` keeps the stored values.
 
-Promise score (`src/score.js`, explained on `/about-the-score/`): platform + promise items only, as of `reviewedThrough`. Done 1, Working on it 0.5, Stuck and Broken 0; Not started weighted by w = min(1, day of term / term length). score = 10 x (D + 0.5W) / (D + W + S + B + w x NS), one decimal. No score when fewer than 5 promises have a status other than Not started.
+The older weighted formulas in `src/score.js` (`promiseScore`, `stagedScore`) are kept for closed records and the review queue. The site shows `ruleScore` only.
 
 ## Weekly job and review queue
+
+This feeds the private `/review` queue only. It does not change what the public site shows; `data/checks.json` does that.
 
 The weekly job runs every Monday at 13:00 UTC, through the `scheduled` handler. After the steps below it also runs a link check (`src/linkcheck.js`): 12 channel and source links per run, rotating through all of them (cursor in KV at `state:linkcheck:cursor`), HEAD then GET with a timeout. A 404, 410 or DNS failure adds a `dead-link` entry to the review queue (once per URL). It never edits or removes a link.
 
@@ -143,10 +154,6 @@ The job never edits items, statuses or data files. KV writes stay small: at most
 **Approving.** Each candidate has an Approve form: the item, the new status and stage, the date of the official action and a one-line rationale. `POST /review/approve` refuses the approval unless the headline appears word for word on the cited nyc.gov page, the status and stage are allowed values, and the date is real, not in the future, and inside the politician's term. Allowed source hosts are nyc.gov and legistar.council.nyc.gov. An approval is kept in the KV key `overlay:<politician id>` and an audit record is written to `audit:<time>:<candidate>`. Set the KV key `flag:overlays-off` to `1` to stop approvals from being shown (the approvals are kept). Reverting one is not built yet: delete its entry from the overlay array by hand.
 
 **Photos.** A weekly step looks for a photo on Wikimedia Commons for each politician who has none (the three current politicians all have one). It keeps only CC0, public-domain, CC BY and CC BY-SA files, JPEG or PNG, at least 400 pixels wide, and stores one candidate under `photocand:<id>`. On `/review`, **Use this photo** copies the image into KV (at most 2 MB) and serves it from `/photo/<id>` with its credit and licence. **Skip this photo** ends searching for that politician until the candidate key is deleted by hand.
-
-**Optional web search (Firecrawl).** Mamdani's data has a `firecrawl-search` source. It runs only when the Worker secret `FIRECRAWL_API_KEY` is set. Each result is only a candidate, and the approval headline check still applies. Setup, once, from `sites/promise-tracker` (paste the key when asked; never paste it in chat or commit it): `npx wrangler secret put FIRECRAWL_API_KEY`. Cost: one search a week at 10 results is 2 credits, about 9 credits a month, inside the free plan's 1,000 credits a month. Commons photos cost nothing.
-
-**Optional web search (Parallel).** Mamdani's data also has a `parallel-search` source. It runs only when the Worker secret `PARALLEL_API_KEY` is set. It keeps only results from nyc.gov and legistar.council.nyc.gov, and each one is a candidate that still needs the headline check. Setup, once, from `sites/promise-tracker`: `npx wrangler secret put PARALLEL_API_KEY`. Free tier (Parallel's pricing page): a $5 monthly allowance with a card on file, and up to $80 of credit at signup on the Launch tier. Launch rate limits are variable, described as enough for personal use. Search costs $5 per 1,000 requests in the default mode, or $1 per 1,000 in `fast` mode. This job makes about three calls a month, so the cost is a few cents at most. Use is subject to Parallel's customer terms.
 
 **Dismissing.** Each candidate has a Dismiss button, which sends `POST /review/dismiss` with form field `key` or JSON `{ "key": ... }`. Dismissing only marks the candidate. Use `/review?show=all` to see dismissed ones.
 
@@ -179,7 +186,6 @@ Each adapter is a pure function `(config, fetch, since, ctx) => [{ url, title, d
 | `legistar` | Legistar Web API `/v1/{client}/matters`, filtered on intro/last-modified date | **yes for NYC**: a token, free on request from the NYC Council. Secret name from `tokenSecret` (e.g. `LEGISTAR_TOKEN`). |
 | `rss` | any RSS 2.0 / Atom feed (`url`) | none |
 | `congress-gov` | Congress.gov API v3 sponsored legislation (`bioguideId`) | **yes**: an api.data.gov key, `apiKeySecret` (default `CONGRESS_GOV_API_KEY`) |
-| `openstates` | Open States API v3 bills (`jurisdiction`, `sponsor`) | **yes**: an Open States key, `apiKeySecret` (default `OPENSTATES_API_KEY`) |
 
 When a key is missing, the adapter returns no documents and the run log records `skipped: no token` or `skipped: no key`. The job keeps going.
 
@@ -188,7 +194,6 @@ Secrets are set on the Worker and never committed. Set them with:
 ```sh
 wrangler secret put LEGISTAR_TOKEN
 wrangler secret put CONGRESS_GOV_API_KEY
-wrangler secret put OPENSTATES_API_KEY
 ```
 
 The review queue namespace id is set in `wrangler.jsonc`; local dev uses a simulated namespace.
@@ -257,21 +262,13 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 `test/fixtures/politicians/dummy-official.json` is a second fake file used only by the tests. The test builds a registry that includes it and checks that `/dummy-official/` renders and that the index lists both politicians. That proves no code change is needed. The fixture is not shipped.
 
 
-## Roster data
-
-The site tracks New York City officials only: the mayor, citywide officials, borough presidents and Council members, from `data/roster/`. Members of the U.S. Congress are not shown anywhere: the Congress rows in `data/roster/` and everything in `data/congress/` stay in the repo for reference, but the build drops them and ships none of it. The ZIP lookup uses USPS ZIP ranges to name the borough president, plus the mayor and citywide officials; Council districts are not looked up because no district map is held.
-
-Build with `npm run build:roster`. A weekly GitHub Action (see `ci/weekly-ingest.yml`) rebuilds the roster and `POST`s the NYC part to `/ingest`. Details, sources and known gaps are in [docs/data-layer.md](docs/data-layer.md).
-
 ## Sourcing rules
 
 - **Never add an item without a fetched source.** Every cited URL must be in the fetch log and therefore in `data/sources-log.json`. Never invent items, dates, quotes or URLs.
-- **Primary sources first.** Use official sites, press releases, executive orders and legislative records (Legistar, Congress.gov, Open States). Cite campaign platforms from archived copies. Use major news outlets only when no primary source exists, or to add context.
-- **Be conservative on status.** Use `kept` only with evidence of full delivery. Partial delivery is `in_progress`. No evidence is `not_started`. Use `broken` only with an explicit reversal or abandonment on record.
+- **Primary sources first.** Use official sites, press releases, executive orders and legislative records (Legistar, Congress.gov). Cite campaign platforms from archived copies. Use major news outlets only when no primary source exists, or to add context.
+- **Be conservative on status.** Use `kept` only with evidence of full delivery. Partial delivery is `in_progress`. No evidence is `unknown`. `stalled` and `not_started` each need a record that says so. Use `broken` only with an explicit reversal or abandonment on record.
 - Write summaries and rationales in your own words. The rationale is one line that points at the evidence.
 
 ## Corrections
 
-Corrections: see the source links. The site is updated weekly.
-
-Independent project. Not affiliated with any government, campaign, or party.
+Each item links to its source. To report an error, open an issue on the repository.
