@@ -1,0 +1,136 @@
+{
+ "id": "cuny",
+ "checked": "2026-12-24",
+ "line": "The City can add money to CUNY, but free tuition at the four-year colleges would need Albany.",
+ "what": {
+  "text": "More money for the City University, including the idea of free tuition and free transit cards for students.",
+  "s": [
+   "council"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Proposes City funding.",
+   "s": [
+    "budget:charter236"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts it, and paid for a small free transit card trial.",
+   "s": [
+    "council"
+   ]
+  },
+  {
+   "body": "governor",
+   "does": "The State also funds CUNY, including the four-year colleges.",
+   "s": [
+    "nys"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Writes the State law on tuition. CUNY’s trustees set the rate under it.",
+   "s": [
+    "edn"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The CUNY faculty union reports that the City made $15 million permanent for community college operating budgets in the fiscal 2027 budget.",
+   "s": [
+    "psc"
+   ]
+  },
+  {
+   "text": "The Council put $700,000 into free unlimited transit cards for about 700 students.",
+   "s": [
+    "council"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "No law or budget makes tuition free. The transit card trial is small: about 54,000 students met the rules for it.",
+  "s": [
+   "council"
+  ]
+ },
+ "for": [
+  {
+   "text": "The Council Speaker says transit costs push some students to drop out.",
+   "s": [
+    "council"
+   ]
+  },
+  {
+   "text": "CUNY’s chancellor says getting to class is part of access to education.",
+   "s": [
+    "council"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "A 2017 Rockefeller Institute analysis of a State free tuition plan argued that the poorest students already have tuition covered by grants. It was not about this mayor’s idea.",
+   "s": [
+    "rock"
+   ]
+  },
+  {
+   "text": "The same analysis argued tuition is not the main barrier to finishing, and other aid might do more.",
+   "s": [
+    "rock"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "We found no current official estimate of what free tuition at CUNY would cost.",
+   "s": [
+    "council"
+   ]
+  }
+ ],
+ "parts": [
+  "budget",
+  "albany"
+ ],
+ "sources": {
+  "council": {
+   "title": "Council celebrates free OMNY cards for CUNY students",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/press/2026/09/28/3264/",
+   "date": "2026-09-28"
+  },
+  "rock": {
+   "title": "Tuition-free SUNY and CUNY: who benefits, who doesn’t",
+   "publisher": "Rockefeller Institute of Government",
+   "url": "https://www.rockinst.org/blog/tuition-free-suny-cuny-benefits-doesnt-free/",
+   "date": "2017-03-25"
+  },
+  "budget:charter236": {
+   "title": "City Charter, section 236: the preliminary budget",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7364"
+  },
+  "nys": {
+   "title": "City University of New York, executive budget for 2025-26",
+   "publisher": "New York State Division of the Budget",
+   "url": "https://www.budget.ny.gov/pubs/archive/fy26/ex/agencies/appropdata/CityUniversityofNewYork.html"
+  },
+  "edn": {
+   "title": "Education Law, section 6206",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/EDN/6206"
+  },
+  "psc": {
+   "title": "PSC statement on the fiscal 2027 New York City budget",
+   "publisher": "Professional Staff Congress, the CUNY faculty union",
+   "url": "https://psc-cuny.org/news-events/psc-statement-on-the-fy27-new-york-city-budget/"
+  }
+ }
+}

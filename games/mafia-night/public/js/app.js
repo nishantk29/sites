@@ -99,7 +99,15 @@ function followCue() {
   if (!cur || key === S.ui.lastCue) { if (!cur) S.ui.lastCue = null; return; }
   S.ui.lastCue = key;
   // A tall step (the line to read plus its picker) is aligned to its top, under the app bar, so the line to read stays on screen.
-  requestAnimationFrame(() => cur.scrollIntoView({ behavior: animOn() ? 'smooth' : 'auto', block: cur.offsetHeight > innerHeight * 0.55 ? 'start' : 'center' }));
+  requestAnimationFrame(() => {
+    const behavior = animOn() ? 'smooth' : 'auto';
+    // On a phone the pinned buttons cover the foot of the screen, so a step with names to tap puts the names just above them.
+    const names = cur.querySelector('.st-pick'); const dock = $app.querySelector('.action-dock');
+    if (names && dock && getComputedStyle(dock).position === 'fixed') {
+      const r = names.getBoundingClientRect(); const top = $app.querySelector('.appbar')?.getBoundingClientRect().bottom || 0;
+      window.scrollBy({ behavior, top: Math.min(r.bottom + 8 - dock.getBoundingClientRect().top, r.top - top) });
+    } else cur.scrollIntoView({ behavior, block: cur.offsetHeight > innerHeight * 0.55 ? 'start' : 'center' });
+  });
 }
 // The key of what a player's hand shows. When it changes (joined, dealt, card entered, a new phase, a new game, a death)
 // the screen opens at the top, where the face-down card is, instead of keeping the old screen's scroll position.
@@ -123,6 +131,8 @@ function paintScreen() {
   const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (the hub handoff keeps playing)
   const shown = enterKeys($app); // entrances already on screen do not replay on this repaint
   $app.innerHTML = screen();
+  // WebKit sends no click for a touch on a plain div unless it has a listener of its own, so "Tap to close" did nothing.
+  $app.querySelector('.check-card')?.addEventListener('click', () => {});
   mountViews($app);
   settle($app, shown);
   if (keepMark) $app.querySelector('.home-hero .wordmark')?.replaceWith(keepMark);
@@ -136,7 +146,7 @@ function paintScreen() {
   if (opened === 'restart') restartIn();
   gameAwake((S.mode === 'host' || S.mode === 'local') && ['dealt', 'night', 'day'].includes(S.view?.phase));
   if (opened === 'deal') buzz(18);
-  window.scrollTo(0, y);
+  if (toTop || window.scrollY !== y) window.scrollTo(0, y); // a needless call would stop followCue's smooth scroll
   // A dialog that just opened takes focus; otherwise focus goes back to the element that had it.
   const dialogClose = (opened === 'sheet' || opened === 'modal') && $app.querySelector('.sheet .f-sheet__close, .modal .f-sheet__close, .overlay-in .f-sheet__close');
   if (dialogClose) dialogClose.focus({ preventScroll: true });

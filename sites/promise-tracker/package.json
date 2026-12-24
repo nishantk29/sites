@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A public record of what New York City's mayor has done, shown only where a written rule and a public source agree.",
   "scripts": {
-    "build": "node scripts/build-registry.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs",
+    "build": "node scripts/build-registry.mjs && node scripts/build-guide.mjs && node scripts/build-sources-log.mjs && node scripts/build-og.mjs",
     "test": "npm run build && vitest run",
     "dev": "npm run build && wrangler dev --port 8787",
     "e2e": "node e2e/run.mjs",

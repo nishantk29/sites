@@ -1,0 +1,169 @@
+{
+ "id": "climate",
+ "checked": "2026-12-24",
+ "line": "The City can fine large buildings for their emissions. It cannot set your utility rates.",
+ "what": {
+  "text": "Solar on public land, enforcement of the building emissions law, flood and heat protection, and opposing utility rate rises.",
+  "s": [
+   "ll97",
+   "heat",
+   "rate"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Sets targets and signs executive orders, such as the worker heat order.",
+   "s": [
+    "heat"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "City agencies install solar, enforce the building law and build flood protection.",
+   "s": [
+    "ll97",
+    "solar",
+    "flood"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Wrote the emissions law, Local Law 97, and funds capital work.",
+   "s": [
+    "ll97"
+   ]
+  },
+  {
+   "body": "albany",
+   "does": "The State Public Service Commission decides utility rates. The City can argue a case but not set a price.",
+   "s": [
+    "rate"
+   ]
+  },
+  {
+   "body": "washington",
+   "does": "Federal money is part of large flood projects.",
+   "s": [
+    "flood"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "No single price covers these pledges. They are spread across capital and agency budgets.",
+   "s": [
+    "ll97",
+    "solar",
+    "flood"
+   ]
+  },
+  {
+   "text": "One project alone, a cloudburst project to manage heavy rain, is $95 million.",
+   "s": [
+    "cloud"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "City buildings had 35.3 megawatts of solar by June 2026. Public housing had 6.04 of a targeted 30. The City reports most large buildings meet the emissions limits, with penalties collected from some.",
+  "s": [
+   "solar",
+   "nycha",
+   "ll97"
+  ]
+ },
+ "for": [
+  {
+   "text": "The City says 95% of large buildings meet the climate limits, which shows the law is working.",
+   "s": [
+    "ll97"
+   ]
+  },
+  {
+   "text": "Flood protection guards homes and infrastructure; the first phase at the Battery is finished.",
+   "s": [
+    "flood"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Co-op owners call Local Law 97 an unfunded mandate, with costly upgrades falling on residents, some on fixed incomes.",
+   "s": [
+    "coop"
+   ]
+  },
+  {
+   "text": "The City itself signed a steam rate settlement that included an increase, short of the firm opposition promised.",
+   "s": [
+    "rate"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Money or direct help for middle-income homeowners to comply is not described in the City records we read.",
+   "s": [
+    "ll97",
+    "coop"
+   ]
+  }
+ ],
+ "parts": [
+  "agencies",
+  "albany",
+  "budget"
+ ],
+ "sources": {
+  "ll97": {
+   "title": "95% of large buildings meet climate emissions limits",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/09/95--of-large-buildings-meet-climate-emissions-limits-as-mamdani-",
+   "date": "2026-09-25"
+  },
+  "heat": {
+   "title": "Executive Order 17 on worker heat",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/content/dam/nycgov/mayors-office/downloads/pdf/executive-orders/2026/eo-17.pdf",
+   "date": "2026-06-22"
+  },
+  "rate": {
+   "title": "Commission adopts Con Edison steam rate plan",
+   "publisher": "New York State Department of Public Service",
+   "url": "https://dps.ny.gov/news/psc-adopts-three-year-rate-plan-con-ed-steam-customers",
+   "date": "2026-11-19"
+  },
+  "solar": {
+   "title": "Mayor’s Management Report, fiscal 2026: fleet and energy",
+   "publisher": "Department of Citywide Administrative Services",
+   "url": "https://home4.nyc.gov/assets/dcas/downloads/pdf/fleet/2026/mmr-dcas-fy26.pdf",
+   "date": "2026-09-16"
+  },
+  "nycha": {
+   "title": "NYCHA 2027 annual plan summary",
+   "publisher": "New York City Housing Authority",
+   "url": "https://www.nyc.gov/assets/nycha/downloads/pdf/annual-plan/2027/fy2027-annual-plan-exec-summary.pdf",
+   "date": "2026-10-17"
+  },
+  "flood": {
+   "title": "Groundbreaking on coastal flood protection",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/10/mayor-mamdani-and-governor-hochul-announce-groundbreaking-of--35",
+   "date": "2026-10-26"
+  },
+  "cloud": {
+   "title": "A $95 million cloudburst project",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani-announces--95-million-cloudburst-project-to-manage",
+   "date": "2026-04-30"
+  },
+  "coop": {
+   "title": "Co-op residents rally against unfunded mandates",
+   "publisher": "QNS",
+   "url": "https://qns.com/2026/04/co-op-residents-rally-unfunded-mandates/",
+   "date": "2026-04-21"
+  }
+ }
+}

@@ -21,12 +21,13 @@ export interface ServicePicker {
  * Tiles for the most used services, plus a search for the rest. The ticked ones always stay in view.
  * `extra` adds services the full list may lack (the ones on the title being viewed).
  */
-export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<number>) => void = () => {}, extra: Provider[] = []): ServicePicker {
+export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<number>, names: string[]) => void = () => {}, extra: Provider[] = []): ServicePicker {
   const chosen = new Set(initial);
   const input = h('input', { class: 'nk-search__input', type: 'search', placeholder: 'Find another service', 'aria-label': 'Find another service', autocomplete: 'off', 'data-testid': 'services-search' });
   const count = h('p', { class: 'small tnum', role: 'status', 'data-testid': 'services-count' });
   const list = h('ul', { class: 'tiles', 'aria-label': 'Services', 'data-testid': 'services-list' }, h('li', { class: 'empty' }, 'Loading services…'));
   let all: Provider[] = [];
+  let names: string[] = [];
 
   const updateCount = () => {
     const n = all.filter((p) => isMineProvider(p, chosen)).length;
@@ -48,7 +49,9 @@ export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<
             else chosen.delete(id);
           }
           updateCount();
-          onChange(new Set(chosen));
+          // The names in the order they were ticked, so the last one is the newest.
+          names = [...names.filter((n) => n !== p.name), ...(box.checked ? [p.name] : [])];
+          onChange(new Set(chosen), names);
         });
         return h('li', null, h('label', { class: 'tile' }, box, providerLogo(p.name, p.logo, getMode() === 'live'), h('span', { class: 'tile-name' }, p.name), icon('check', 'icon tile-check')));
       }),
@@ -59,6 +62,7 @@ export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<
     .providers()
     .then((ps) => {
       all = mergeProviders([...ps, ...extra]).sort(byPopularity);
+      names = all.filter((p) => isMineProvider(p, chosen)).map((p) => p.name);
       render();
       updateCount();
     })
