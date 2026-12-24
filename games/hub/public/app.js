@@ -12,7 +12,7 @@
   // The shelves are pre-rendered (scripts/prerender-games.mjs); re-render them from games.js so a stale cache never disagrees.
   $('shelves').innerHTML = S.shelves(visible).map(S.shelf).join('');
   const helpers = S.helpersOf(visible);
-  $('helpers').innerHTML = helpers.length ? S.shelf({ id: 'helpers', title: 'Helpers', blurb: 'For board games on your own table.', games: helpers }) : '';
+  $('helpers').innerHTML = helpers.length ? S.shelf({ id: 'helpers', title: 'Helpers', blurb: '', games: helpers }) : '';
 
   // ---- players: one row of chips filters every shelf and the pick; remembered on this device ----
   const state = { players: read('gn-players', 'any'), turn: 0 };

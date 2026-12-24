@@ -1620,6 +1620,15 @@
       "check": "sites/nyc-trains/test/e2e/directions.spec.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-182",
+      "rule": "The Game Night front page shows each game's players, rough length, devices and offline support as icons with a word or number, checked against the game, with little other text",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
