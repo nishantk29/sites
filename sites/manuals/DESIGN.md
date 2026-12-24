@@ -6,7 +6,7 @@ A reference book you search, built for a library far larger than today's (owner,
 - The front page leads with a picture of the things themselves, then the search.
 - Two ways in under it: the device type, each with its object, and the maker, by a letter index (`/brands/<letter>`). The front page never lists every brand.
 - The drawings are one set of pen and ink, original to this site: the front page's camera, taken apart along its lens, and one object per device type. A drawing is a list of strokes in `public/ink` (each with its own pressure, heavier away from the light, broken where the light falls), not an outline with a wobble added. Ink only: no fills, no paper, no colour. It takes the page's text colour, so dark mode is light ink on the dark ground.
-- Each drawing does the one thing its manual is about: the bonnet lifts, the shutter closes, the kettle pours. It is inked afresh for every frame, 12 a second, and rests still.
+- Each drawing does the one thing its manual is about: the bonnet lifts, the shutter closes, the thermostat turns up, the kettle pours. It is inked afresh for every frame, 12 a second, and rests still.
 - Rows, not cards. A result is one full-width link that says what it is, how many files it has and where they come from ("Maker's own" or "Internet Archive scan").
 - Long results can be narrowed by type and brand, and are paged at 40.
 - Every page about a search or a model offers other places to look.

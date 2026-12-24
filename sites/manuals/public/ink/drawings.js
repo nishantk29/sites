@@ -91,11 +91,34 @@ function cars(t, take) {
   return pen;
 }
 
-// Turned all the way round in the hand: glass, edge, back, edge, glass.
+// A watch on its closed strap, at eight past ten. sweep: how far round the second hand has gone.
+function watch(pen, sweep) {
+  const see = eye({ yaw: 0.5, pitch: 0.22, far: 11, scale: 92, at: [292, 178] });
+  const F = 0.13, U = X, w = 0.27, hand = (turns, r, o) => pen.draw(see.all([[0, 0, F], [Math.sin(turns * Math.PI * 2) * r, Math.cos(turns * Math.PI * 2) * r, F]]), { w: 1.2, land: 2, lift: 3, sway: 0.2, ...o });
+  hand(0.14, 0.3, { w: 1.15 }); hand(0.845, 0.2, { w: 1.6 }); hand(0.6 + sweep, 0.34, { w: 0.6 });
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, r = i % 3 ? 0.36 : 0.33; pen.draw(see.all([[Math.sin(a) * 0.4, Math.cos(a) * 0.4, F], [Math.sin(a) * r, Math.cos(a) * r, F]]), { w: i % 3 ? 0.6 : 1.05, land: 1, lift: 2, sway: 0.1 }); }
+  const dial = see.all(arc([0, 0, F], U, Y, 0.5)), body = hull([...dial, ...see.all(arc([0, 0, -0.06], U, Y, 0.52))]);
+  pen.draw(dial, { w: 0.95, round: 0.5, open: 0.02 }); pen.cover(dial, 1.6);
+  const crown = hull(see.all([...arc([0.52, 0, 0.04], Y, Z, 0.06), ...arc([0.6, 0, 0.04], Y, Z, 0.06)]));
+  pen.draw(body, { w: 1.6, round: 0.6, open: 0 }); pen.cover(body, 1.6);
+  pen.draw(crown, { w: 1, round: 0.4, open: 0 }); pen.cover(crown, 1.4);
+  // the strap: a loop standing behind the case, seen from its left edge
+  const loop = (x, k) => see.all(arc([x, -0.04, -0.62], Y, Z, 1).map(([, y, z]) => [x, -0.04 + (y + 0.04) * (0.86 - k), -0.62 + (z + 0.62) * (0.6 - k)]));
+  const outer = loop(-w, 0), inner = loop(-w, 0.07);
+  pen.draw(outer, { w: 1.2, round: 0.5, open: 0 });
+  pen.draw(inner, { w: 0.7, round: -0.4, open: 0 });
+  pen.draw(loop(w, 0.07), { w: 0.8, within: inner });
+  pen.cover(outer, 1.8);
+  pen.draw(hull([...outer, ...loop(w, 0)]), { w: 1.45, round: 0.6, open: 0 });
+}
+
+// The phone is turned all the way round: glass, edge, back, edge, glass. The second hand goes round once.
 function phones(t, take) {
   const pen = sheet(23, take), yaw = -0.52 - Math.PI * 2 * span(t, 0.02, 0.96), lean = 0.1 + 0.05 * Math.sin(Math.PI * span(t, 0, 1));
-  const see0 = eye({ yaw, pitch: 0.16, far: 11, scale: 99, at: [200, 150] });
-  const see = { all: (p) => turn(see0.all(p), [200, 150], lean) };
+  const see0 = eye({ yaw, pitch: 0.16, far: 11, scale: 100, at: [128, 150] });
+  const see = { all: (p) => turn(see0.all(p), [128, 150], lean) };
+  watch(pen, span(t, 0.02, 0.96));
+  pen.covers.length = 0;
   const W = 0.62, H = 1.25, D = 0.085, plate = (z, k = 0) => bend([[-W + k, H - k, z], [-W + k, -H + k, z], [W - k, -H + k, z], [W - k, H - k, z]], 0.19 - k, true);
   const front = Math.cos(yaw) > 0, z = front ? D : -D, face = see.all(plate(z)), flat = Math.abs(Math.cos(yaw));
   if (front) {
@@ -410,34 +433,44 @@ function cleaning(t, take) {
 // The vacuum's side profile at depth z.
 const shell3 = (b, z) => bend([[0.12, -0.8], [0.12, -0.4], [0.5, -0.04], [1.24, 0.0], [1.6, -0.36], [1.58, -0.8]].map(([x, y]) => [x + b, y, z]), 0.3);
 
-// Nudged, it swings to a stop; then the light comes up.
+// Numerals as a hand writes them, in a box one unit high.
+const NUMERAL = {
+  0: [curve([0.32, 0.98], [0.06, 0.8], [0.02, 0.4], [0.24, 0.02], [0.5, 0.2], [0.56, 0.66], [0.32, 0.98])],
+  6: [curve([0.48, 0.94], [0.2, 0.78], [0.05, 0.36], [0.22, 0.03], [0.5, 0.14], [0.5, 0.42], [0.28, 0.52], [0.07, 0.34])],
+  7: [curve([0.02, 0.93], [0.3, 0.96], [0.58, 0.95]), curve([0.58, 0.95], [0.36, 0.5], [0.24, 0])],
+  8: [curve([0.48, 0.84], [0.28, 0.98], [0.1, 0.82], [0.26, 0.56], [0.52, 0.28], [0.3, 0.02], [0.05, 0.22], [0.28, 0.54], [0.49, 0.8])],
+  9: [curve([0.52, 0.8], [0.32, 0.98], [0.08, 0.8], [0.14, 0.52], [0.4, 0.52], [0.53, 0.8]), curve([0.54, 0.86], [0.52, 0.4], [0.42, 0])],
+};
+
+// The ring of a wall thermostat turns up two degrees, and back.
 function smarthome(t, take) {
-  const pen = sheet(93, take), sway = t < 0.02 ? 0 : settle(t, 0.02, 2.5, 3) * 0.3, lit = 1 - visit(t, 0.0, 0.05, 0.72, 0.95);
-  const top = [200, 18], R = (p) => turn(p, top, sway), draw = (p, o) => pen.draw(R(p), o), U = [1, 0];
-  pen.draw(curve([176, 16], [200, 20], [224, 16]), { w: 1.5 });
-  draw(line([200, 22], [200, 84]), { w: 1, sway: 0.6 });
-  draw(bend([[191, 104], [193, 85], [207, 85], [209, 104]], 4), { w: 1.15 });
-  // shade: one line down each side, the mouth an open ellipse with the bulb in it
-  const mouth = arc([200, 172], U, [0, 0.2], 78);
-  const bulb = curve([190, 170], [184, 180], [181, 192], [188, 204], [200, 208], [212, 204], [219, 192], [216, 180], [210, 170]);
-  draw(bulb, { w: 1.1, p: [0.7, 0.8, 1.4, 0.8] });
-  draw(curve([194, 190], [197, 183], [200, 191], [203, 183], [206, 190]), { w: 0.6, land: 2, lift: 3, sway: 0.3 });
-  pen.cover(R([...bulb, bulb[0]]), 1.6);
-  // the dark inside of the shade
-  const dark = R(arc([200, 172], U, [0, 0.2], 76));
-  for (let i = 0; i < 17; i++) { const x = 132 + i * 8.6; draw([[x + 3, 154], [x - 3, 190]], { w: 0.55 + 0.5 * Math.abs(i - 8) / 8, within: dark, land: 3, lift: 7, sway: 0.3 }); }
-  draw(arc([200, 172], U, [0, 0.2], 78, 0.0, 0.5), { w: 1.7, p: [0.8, 1.3, 0.7], over: 1 });
-  draw(arc([200, 172], U, [0, 0.2], 78, 0.52, 0.98), { w: 0.75, p: [0.8, 0.5, 1] });
-  draw(curve([191, 103], [168, 108], [144, 126], [128, 150], [122, 172]), { w: 0.95, p: [0.9, 0.6, 1], over: 2 });
-  draw(curve([209, 103], [232, 108], [256, 126], [272, 150], [278, 172]), { w: 1.8, p: [0.7, 1.3, 1], over: 2 });
-  draw(curve([240, 126], [254, 144], [260, 162]), { w: 0.65, p: [0.3, 1, 0.3] });
-  draw(curve([230, 122], [244, 140], [250, 160]), { w: 0.5, p: [0.3, 1, 0.3] });
-  pen.cover(R(mouth), 0);
-  // light, as long strokes that leave the page
-  if (lit > 0.03) for (let i = 0; i < 7; i++) {
-    const a = -0.8 + (i / 6) * 1.6, r0 = i % 2 ? 58 : 50, r1 = r0 + [44, 30, 56, 38, 60, 28, 42][i] * lit, c = [200, 176];
-    if (r1 - r0 > 5) draw([[c[0] + Math.sin(a) * r0 * 1.12, c[1] + Math.cos(a) * r0], [c[0] + Math.sin(a) * r1 * 1.12, c[1] + Math.cos(a) * r1]], { w: i % 2 ? 0.5 : 0.7, p: [0.5, 1, 0.3], sway: 0.7 });
+  const pen = sheet(93, take), heat = 2 * visit(t, 0.06, 0.4, 0.62, 0.94), shown = String(68 + Math.round(heat)), spin = heat * 0.09;
+  const see = eye({ yaw: 0.62, pitch: 0.2, far: 13, scale: 91, at: [204, 151] });
+  const F = 0.56, ring = (r, z, a = 0, b = 1) => see.all(arc([0, 0, z], X, Y, r, a, b, 72)), polar = (r, a, z) => [Math.cos(a * Math.PI * 2) * r, Math.sin(a * Math.PI * 2) * r, z];
+  // the reading
+  [...shown].forEach((n, i) => { for (const stroke of NUMERAL[n]) pen.draw(see.all(stroke.map(([x, y]) => [-0.36 + i * 0.4 + x * 0.52, -0.24 + y * 0.52, F - 0.05])), { w: 1.35, land: 3, lift: 6, sway: 0.4 }); });
+  // the scale runs over the top, from low on the left to low on the right; it is inked darker up to the setting
+  const n = 27, at = (k) => 0.64 - 0.78 * k, set = 0.46 + heat * 0.115;
+  for (let i = 0; i < n; i++) { const k = i / (n - 1), a = at(k), on = k < set; pen.draw(see.all([polar(0.86, a, F - 0.05), polar(0.72, a, F - 0.05)]), { w: on ? 1.05 : 0.5, land: 2, lift: 4, sway: 0.15 }); }
+  pen.draw(see.all([polar(0.9, at(set), F - 0.05), polar(0.58, at(set), F - 0.05)]), { w: 2.1, land: 2, lift: 4, sway: 0.15 });
+  // glass, bezel, and the cut edge that the fingers turn
+  pen.draw(ring(0.96, F, 0.33, 1.35), { w: 0.8, round: -0.4, open: 0, lift: 22 });
+  const front = ring(1.13, F);
+  pen.draw(ring(1.13, F, 0.33, 1.35), { w: 1.1, round: 0.7, open: 0.04, lift: 26 }); pen.cover(front, 2.2);
+  const cuts = 64;
+  for (let i = 0; i < cuts; i++) {
+    const a = (((i / cuts - spin) % 1) + 1) % 1;
+    // seen only on the near flank, lighter where it turns up to the light
+    if (a > 0.3 && a < 0.72) pen.draw(see.all([polar(1.14, a, F - 0.08), polar(1.14, a, F - 0.27)]), { w: 0.45 + 0.75 * span(a, 0.42, 0.7), land: 2, lift: 4, sway: 0.2 });
   }
+  const barrel = hull([...front, ...ring(1.13, 0.24)]);
+  pen.draw(barrel, { w: 1.4, round: 0.8, open: 0.05, lift: 12 }); pen.cover(barrel, 2.2);
+  const neck = hull(ring(1.0, 0.24).concat(ring(1.0, 0.05)));
+  pen.draw(neck, { w: 1.2, round: 0.6, open: 0 }); pen.cover(neck, 2);
+  // the plate on the wall
+  const plate = (z) => bend([[-1.36, 1.3, z], [-1.36, -1.3, z], [1.36, -1.3, z], [1.36, 1.3, z]], 0.3, true), face = see.all(plate(0.05));
+  pen.draw(face, { w: 0.9, round: 0.55, open: 0.03 }); pen.cover(face, 1.8);
+  pen.draw(hull([...face, ...see.all(plate(-0.06))]), { w: 1.4, round: 0.7, open: 0.04 });
   return pen;
 }
 
