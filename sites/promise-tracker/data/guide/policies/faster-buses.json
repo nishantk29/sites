@@ -3,7 +3,7 @@
  "checked": "2026-12-24",
  "line": "Unlike free fares, most of this is in City Hall’s hands, because the City controls the streets even though the MTA runs the buses.",
  "what": {
-  "text": "Bus lanes, signals that favor buses and better loading rules on 50 busy corridors, plus a new rapid route on Flatbush Avenue by 2030.",
+  "text": "Bus lanes and other priority measures on 50 busy corridors, plus a new rapid route on Flatbush Avenue by 2030.",
   "s": [
    "plan"
   ]
@@ -18,10 +18,11 @@
   },
   {
    "body": "agencies",
-   "does": "The Transportation Department designs and paints the lanes and sets the signals.",
+   "does": "The Transportation Department designs and paints the lanes and runs the traffic signals.",
    "s": [
     "plan",
-    "transit:dot"
+    "transit:dot",
+    "transit:council"
    ]
   },
   {
@@ -41,9 +42,10 @@
   },
   {
    "body": "community-board",
-   "does": "Is consulted on street changes in its district.",
+   "does": "The Transportation Department presents street projects to it. Its view is advice.",
    "s": [
-    "borough-neighborhood:cau"
+    "borough-neighborhood:cau",
+    "cbdot"
    ]
   }
  ],
@@ -63,7 +65,7 @@
  ],
  "now": {
   "asOf": "2026-12-24",
-  "text": "Lanes on Flatbush Avenue, 116th Street and Fordham Road were finished by December 2026. Most of the 50 corridors are not done. The average city bus still moved at 8.2 miles an hour in November.",
+  "text": "Lanes on Flatbush Avenue, 116th Street and Fordham Road were finished by December 2026. Most of the 50 corridors are not done. The average city bus moved at 8.2 miles an hour in November.",
   "s": [
    "flat",
    "fordham",
@@ -78,7 +80,7 @@
    ]
   },
   {
-   "text": "Better lanes help riders without anyone paying more at the farebox.",
+   "text": "The City also aims to cut riders’ extra waiting at stops to under two minutes.",
    "s": [
     "plan"
    ]
@@ -92,9 +94,9 @@
    ]
   },
   {
-   "text": "The citywide speed figure has not yet moved.",
+   "text": "Some Council members have objected to bus and bike lanes in their own districts.",
    "s": [
-    "speed"
+    "sb"
    ]
   }
  ],
@@ -169,6 +171,17 @@
    "title": "About community boards",
    "publisher": "NYC Mayor’s Community Affairs Unit",
    "url": "https://www.nyc.gov/site/cau/community-boards/about-commmunity-boards.page"
+  },
+  "cbdot": {
+   "title": "Fordham Road project presentation to Bronx Community Board 6",
+   "publisher": "NYC Department of Transportation",
+   "url": "https://www.nyc.gov/html/dot/downloads/pdf/fordham-rd-sedgwick-ave-bronx-river-pkwy-cb6-may2026.pdf"
+  },
+  "sb": {
+   "title": "Mamdani’s streets plan",
+   "publisher": "Streetsblog NYC",
+   "url": "https://nyc.streetsblog.org/2026/12/01/zohran-mamdani-streets-master-plan",
+   "date": "2026-12-01"
   }
  }
 }

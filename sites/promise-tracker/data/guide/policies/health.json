@@ -41,7 +41,7 @@
  ],
  "money": [
   {
-   "text": "City funding for NYC Health + Hospitals in the adopted fiscal 2027 budget is about $1.75 billion, against $1.67 billion before.",
+   "text": "The May 2026 budget plan put NYC Health + Hospitals at about $1.75 billion for fiscal 2027, about $1.62 billion of it City money. The year before, about $1.67 billion was adopted in all. These are not the final 2027 figures.",
    "s": [
     "budget"
    ]
@@ -85,12 +85,6 @@
    "text": "The City Comptroller projects gaps of billions of dollars in coming years, which limits new spending. That concern is about the whole budget.",
    "s": [
     "comp"
-   ]
-  },
-  {
-   "text": "The City itself trimmed the hospital subsidy after adopting it.",
-   "s": [
-    "osc"
    ]
   }
  ],

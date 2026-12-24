@@ -33,7 +33,8 @@
     {
      "text": "Its board has seven members appointed by the mayor.",
      "s": [
-      "nycha"
+      "nycha",
+      "pbg402"
      ]
     },
     {
@@ -99,6 +100,11 @@
    "title": "About the Financial Control Board",
    "publisher": "New York State Financial Control Board",
    "url": "https://fcb.ny.gov/about-us"
+  },
+  "pbg402": {
+   "title": "Public Housing Law, section 402",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBG/402"
   }
  }
 }

@@ -34,9 +34,10 @@
   },
   {
    "body": "washington",
-   "does": "Enforces immigration law and has sued the City over its sanctuary laws.",
+   "does": "Enforces immigration law. It sued the City over its sanctuary laws in 2025, and a federal judge dismissed that suit on October 15, 2026.",
    "s": [
-    "doj"
+    "doj",
+    "ruling"
    ]
   }
  ],
@@ -92,9 +93,10 @@
  ],
  "unclear": [
   {
-   "text": "The federal lawsuit was filed in 2025. We have not checked for a final ruling.",
+   "text": "We found no report of whether the Justice Department has appealed the dismissal.",
    "s": [
-    "doj"
+    "doj",
+    "ruling"
    ]
   },
   {
@@ -144,6 +146,12 @@
    "publisher": "Hearing Hearings (hearing summary)",
    "url": "https://hearinghearings.nyc/hearings/committee-on-immigration-examining-the-current-state-of-immigration-enforcement-activity-in-new-2026-11-20",
    "date": "2026-11-20"
+  },
+  "ruling": {
+   "title": "Trump loses challenge to NYC sanctuary city laws",
+   "publisher": "Courthouse News Service",
+   "url": "https://www.courthousenews.com/articles/trump-loses-challenge-to-nyc-sanctuary-city-laws",
+   "date": "2026-10-15"
   }
  }
 }

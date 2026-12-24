@@ -88,6 +88,12 @@
    "s": [
     "plan"
    ]
+  },
+  {
+   "text": "The New York Housing Conference, a policy group, calls it a thoughtful vision that builds on proven approaches, and wants more detail on some parts.",
+   "s": [
+    "nyhc"
+   ]
   }
  ],
  "against": [
@@ -187,13 +193,19 @@
   "housing:ulurp": {
    "title": "Public review",
    "publisher": "NYC Department of City Planning",
-   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step5-ulurp-process.page"
+   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step-5-ulurp-process.page"
   },
   "albany:home": {
    "title": "Adopting local laws in New York State",
    "publisher": "New York Department of State",
    "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
    "date": "2026-02-11"
+  },
+  "nyhc": {
+   "title": "Mayor Mamdani announces housing plan",
+   "publisher": "New York Housing Conference",
+   "url": "https://thenyhc.org/2026/05/28/mayor-mamdani-announces-housing-plan/",
+   "date": "2026-05-28"
   }
  }
 }

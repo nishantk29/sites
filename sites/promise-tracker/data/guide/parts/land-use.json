@@ -18,7 +18,7 @@
      ]
     },
     {
-     "text": "The expedited procedure takes 90 days and ends at the City Planning Commission for the actions the Charter lists.",
+     "text": "The expedited procedure takes 90 days and ends at the City Planning Commission for certain kinds of project listed in the City Charter.",
      "s": [
       "elurp"
      ]
@@ -64,7 +64,7 @@
   "ulurp": {
    "title": "Public review",
    "publisher": "NYC Department of City Planning",
-   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step5-ulurp-process.page"
+   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step-5-ulurp-process.page"
   },
   "crc": {
    "title": "Charter Revision Commission adopts five ballot proposals",
@@ -77,9 +77,9 @@
    "url": "https://rules.cityofnewyork.us/wp-content/uploads/2026/10/ELURP-and-AHAB-Rulemaking-Notice-of-Adoption-Statement-of-Basis-and-Purpose-and-Final-Rule-Text.pdf"
   },
   "fast": {
-   "title": "Affordable Housing Fast Track",
-   "publisher": "NYC Department of City Planning",
-   "url": "https://www.nyc.gov/content/planning/pages/planning/public-review/fast-track"
+   "title": "12 community districts go on the Affordable Housing Fast Track",
+   "publisher": "NYC Mayor’s Office",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/10/mamdani-administration-puts-12-neighborhoods-on-fast-track-for-a"
   },
   "appeals": {
    "title": "City Charter, section 197-g: the appeals board",
@@ -127,7 +127,8 @@
     "who": "Mayor or appeals board",
     "text": "A mayoral veto can be overridden. Some affordable housing goes to the appeals board.",
     "s": [
-     "ulurp"
+     "ulurp",
+     "appeals"
     ]
    }
   ]

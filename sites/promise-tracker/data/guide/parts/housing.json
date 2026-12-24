@@ -39,7 +39,8 @@
     {
      "text": "NYCHA’s board is appointed by the mayor, and a federal monitor watches it under a 2019 agreement.",
      "s": [
-      "nycha"
+      "nycha",
+      "pbg402"
      ]
     }
    ]
@@ -93,12 +94,17 @@
   "ulurp": {
    "title": "Public review",
    "publisher": "NYC Department of City Planning",
-   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step5-ulurp-process.page"
+   "url": "https://www.nyc.gov/site/planning/applicants/applicant-portal/step-5-ulurp-process.page"
   },
   "fast": {
    "title": "Affordable Housing Fast Track",
    "publisher": "NYC Department of City Planning",
    "url": "https://www.nyc.gov/content/planning/pages/planning/public-review/fast-track"
+  },
+  "pbg402": {
+   "title": "Public Housing Law, section 402",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBG/402"
   }
  },
  "policies": [

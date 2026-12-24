@@ -70,7 +70,7 @@
   "c36": {
    "title": "City Charter, section 36: passage of local laws",
    "publisher": "American Legal Publishing",
-   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-390"
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-387"
   },
   "capa": {
    "title": "City Charter, section 1043: rulemaking",
@@ -98,6 +98,11 @@
    "publisher": "NYC Independent Budget Office",
    "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/taxes-and-other-revenues/2026/2026-march-nycs-process-for-setting-property-tax-rates.pdf",
    "date": "2026-03-10"
+  },
+  "igov": {
+   "title": "The City legislative process",
+   "publisher": "NYC Office of Intergovernmental Affairs",
+   "url": "https://www.nyc.gov/site/intergovernmental/city/city-legislative-process.page"
   }
  },
  "steps": {
@@ -133,7 +138,8 @@
     "text": "Passes it by a majority of all members.",
     "s": [
      "c36",
-     "leg"
+     "leg",
+     "igov"
     ]
    },
    {

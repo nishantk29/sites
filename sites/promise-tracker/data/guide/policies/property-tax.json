@@ -21,7 +21,8 @@
    "body": "council",
    "does": "Sets the City’s overall tax rates each year.",
    "s": [
-    "budget:charter254"
+    "budget:charter254",
+    "albany:tax"
    ]
   },
   {
@@ -35,7 +36,7 @@
  ],
  "money": [
   {
-   "text": "A reform can be designed to raise the same total, moving who pays. No City proposal with figures has appeared.",
+   "text": "The mayor’s budget director said the plan will follow a 2021 City commission that called for ending the caps on assessment increases. No City proposal with figures has appeared.",
    "s": [
     "focus"
    ]
@@ -71,7 +72,7 @@
  ],
  "against": [
   {
-   "text": "Any revenue-neutral change means some owners pay more, which has kept lawmakers from sponsoring past plans.",
+   "text": "A full reform would raise some homeowners’ bills by thousands of dollars, which some lawmakers will not accept.",
    "s": [
     "focus"
    ]

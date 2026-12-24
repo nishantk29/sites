@@ -76,9 +76,9 @@
    ]
   },
   {
-   "text": "Some of those opponents have gone to court.",
+   "text": "A coalition of ethnic grocers sued in August 2026, arguing the City had not reviewed the effects as State law requires.",
    "s": [
-    "fortune"
+    "suit"
    ]
   }
  ],
@@ -123,6 +123,12 @@
    "title": "City Charter, sections 254 and 255: adoption and veto",
    "publisher": "American Legal Publishing",
    "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "suit": {
+   "title": "Ethnic merchants sue over city-run grocery stores",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/law/ethnic-merchant-lawsuit-mamdani-city-run-grocery-store/",
+   "date": "2026-08-24"
   }
  }
 }
