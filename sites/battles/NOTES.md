@@ -93,8 +93,12 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
   age, place, longitude and latitude, and which side of its dot the name sits) and `PIECES` (the short "how it worked" pieces).
 - `pages/site.mjs` builds the home page, the help page and the 404 from those tables. `public/js/home.js` runs the filters,
   moves the map and starts the live picture; `public/css/home.css` styles it.
-- Each full screen is painted on a canvas by `public/js/scenes.js`: the land and armies once, then only what moves, for the
-  screen in view. Nothing moves under reduced motion. Strategies (`PLANS`, `PLAN`) are in `battles.mjs`.
+- Each battle's screen has a picture in one material (`CRAFT` in `battles.mjs`): stones, lacquer, wool, enamel, marble, cut
+  glass, cloth, a quilt, baskets, a plotting table. Each is a module in `public/js/plates/` exporting
+  `(canvas, { width, height, dpr }) => { frame(t), light(x, y), destroy() }`, drawn in hundredths of its height; over 200
+  wide it uses its laptop layout. `public/js/plates.js` loads one when its screen is near, plays it once, then lets the
+  pointer move the light. Stills in `public/plates` stand in under reduced motion, without WebGL, and where WebGL is drawn
+  in software; `test/e2e/plates.mjs` takes them. The opening is a strip of each. Strategies (`PLANS`, `PLAN`) are in `battles.mjs`.
   Each ready battle's row in the list shows `public/stills/<slug>.webp` when that file exists. `test/e2e/stills.mjs` takes
   them (640 by 400, at the moment `STILL_AT` in `battles.mjs` names, 0.6 of the way through without a line there).
 - The map: `scripts/build-map.mjs` turns Natural Earth's 110m land file into one SVG path in `map-data.mjs`

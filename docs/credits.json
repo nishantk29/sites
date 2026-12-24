@@ -1009,14 +1009,22 @@
      ]
     },
     {
-     "name": "Barlow and Barlow Semi Condensed (typefaces for the text and the headings)",
+     "name": "Barlow (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/jpt/barlow",
      "files": [
       "public/fonts/barlow-400.woff2",
       "public/fonts/barlow-700.woff2",
-      "public/fonts/barlow-semi-condensed-700.woff2",
       "public/fonts/barlow-OFL.txt"
+     ]
+    },
+    {
+     "name": "Chau Philomene One (typeface for the headings and the tiled wall)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
+     "files": [
+      "public/fonts/chau-philomene-one-400.woff2",
+      "public/fonts/chau-philomene-one-OFL.txt"
      ]
     },
     {
