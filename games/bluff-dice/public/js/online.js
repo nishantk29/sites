@@ -105,7 +105,7 @@ function bidder(g) {
   else if (locked) opening = `<p class="bid-now">Palifico: keep the face, bid more ${esc(faceName(2, locked))}.</p>`;
   const faces = [1, 2, 3, 4, 5, 6].map((face) => {
     const off = (locked && face !== locked) || (!g.bid && face === 1 && !g.palifico);
-    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="on-face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`;
+    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="on-face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}<span class="face-name">${esc(faceName(2, face))}</span></button>`;
   }).join('');
   return `<div class="bidder">
     ${opening}
@@ -208,11 +208,15 @@ function table(v) {
     dock = '<div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="on-continue">Next round</button></div>';
   }
   const palifico = g.palifico ? `<p class="lede palifico">Palifico round: ${esc(nameIn(g, g.palifico))} is down to one die. Ones aren’t wild, and every bid keeps the first face.</p>` : '';
+  const note = `<p class="note">${esc(line.note)}</p>`;
   const frag = document.createDocumentFragment();
   const side = [roomBar(client), waitingNote(client)];
   if (menu) side.push(menuSheet());
-  else side.push(node(`${counts(g)}${line.note ? `<p class="note">${esc(line.note)}</p>` : ''}${myTurn && canRaise ? bidder(g) : ''}<div class="spacer"></div>${dock}`));
-  frag.append(main([playBar(`Round ${g.round}`), node(`<section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}${palifico}</section>${dice}`)], side, true));
+  else side.push(node(`${counts(g)}${line.note && g.phase !== 'reveal' ? note : ''}${myTurn && canRaise ? bidder(g) : ''}<div class="spacer"></div>${dock}`));
+  const table = main([playBar(`Round ${g.round}`), node(`<section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}${palifico}</section>${line.note && g.phase === 'reveal' ? note : ''}${dice}`)], side, true);
+  if (!menu && myTurn) table.classList.add('is-bidding');
+  if (!menu && g.phase === 'reveal') table.classList.add('is-result');
+  frag.append(table);
   return frag;
 }
 
@@ -221,11 +225,13 @@ function over(v) {
   const winner = g.winnerId === v.me?.id ? 'You win' : `${nameIn(g, g.winnerId)} wins`;
   const cups = `<ul class="cups" aria-label="Final cups">${g.players.map((p) => `<li><span>${esc(p.name)}</span>${g.cups[p.id]?.length ? diceHtml(g.cups[p.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
   const scores = v.lobby.players.map((p) => `<li>${esc(p.name)} <b>${p.score}</b></li>`).join('');
-  return main(
+  const end = main(
     [playBar('Game over'), node(`<section class="f-hero"><h1 class="wordmark" tabindex="-1">${esc(winner)}</h1><p class="lede">Last cup still standing.</p></section>`)],
     [roomBar(client), node(`${cups}<p class="progress">Games won in this room</p><ul class="counts" aria-label="Games won">${scores}</ul><div class="spacer"></div>`),
       againRow(client, { againLabel: 'Play again' }), roomMenu(client, { onLeave: close })],
   );
+  end.classList.add('is-result');
+  return end;
 }
 
 // Which page is showing, so focus moves to the heading only when the page really changes.
@@ -262,6 +268,7 @@ function draw(root) {
   const back = !changed && focus && root.querySelector(focus);
   if (back && !back.disabled) back.focus({ preventScroll: true });
   else if (changed) root.querySelector('h1')?.focus({ preventScroll: true });
+  if (changed) scrollTo(0, 0); // a new turn or screen starts at the top, so its buttons are where they were laid out
 }
 
 function onClick(event) {
