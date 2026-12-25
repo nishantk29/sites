@@ -54,7 +54,7 @@ export function stage(army, sets, soften, lights) {
       const age = (clock * 0.085 + seed * 0.17 + k / 3) % 1, reach = age * 21;
       puff(fx + wind[0] * reach + Math.sin(seed + age * 5) * 1.6, size * 1.1 + age * 11, fz + wind[1] * reach, 3.2 + age * 11, seed + k, Math.sin(Math.PI * Math.sqrt(age)) * 0.72 * strength, SMOKE);
     }
-    for (let k = 0; k < (close ? 5 : 2); k++) {
+    for (let k = 0; k < (close ? 5 : 1); k++) {
       const age = (clock * (0.26 + k * 0.045) + seed * 0.31 + k * 0.37) % 1, gust = 1 + 0.5 * Math.sin(clock * 0.7 + seed + k);
       puff(fx + wind[0] * age * 15 * gust + Math.sin(seed * 9 + age * 9 + k) * (0.4 + age * 1.8), size * 0.7 + age * (5 + k) + Math.sin(age * 12 + k) * 0.5, fz + wind[1] * age * 15 * gust + Math.cos(seed * 4 + age * 7 + k) * 0.9, 0.16 + 0.1 * (k % 3), 1, (1 - age * age) * strength, GLOW);
     }
@@ -180,9 +180,9 @@ export function stage(army, sets, soften, lights) {
     tentsAndFolk();
     // The wind, drawn: pale streaks crossing the river the way it blows, while it matters.
     const gust = ramp(t, 30, 5) * (1 - ramp(t, 76, 6));
-    if (gust > 0) for (let i = 0; i < 26; i++) {
+    if (gust > 0) for (let i = 0; i < 18; i++) {
       const u = (clock * 0.16 + i * 0.618) % 1, x = -46 + ((i * 29.3) % 92), z = -wind[1] * 24 - 2, y = 1.5 + (i % 5) * 0.9;
-      for (let k = 0; k < 5; k++) { const v = u - k * 0.012; if (v > 0) puff(x + wind[0] * v * 48, y, z + wind[1] * v * 48, 0.3 - k * 0.04, 1, gust * Math.sin(Math.PI * v) * (0.5 - k * 0.08), GLOW); }
+      for (let k = 0; k < 4; k++) { const v = u - k * 0.012; if (v > 0) puff(x + wind[0] * v * 48, y, z + wind[1] * v * 48, 0.3 - k * 0.04, 1, gust * Math.sin(Math.PI * v) * (0.5 - k * 0.08), GLOW); }
     }
     for (const unit of army) if (unit.kind === 'warship' || unit.kind === 'fireship') fleets(unit, st, all); else troops(unit);
     // The first clash: arrows cross between the ships that have met, as short streaks of light, and haze hides the rest.
@@ -210,7 +210,7 @@ export function stage(army, sets, soften, lights) {
       puff(x, 0.7, RIVER.mid(x) + Math.sin(i * 5.3) * 12, 15 + (i % 4) * 5, i, 0.5, MIST, 0.16);
     }
     const ash = ramp(t, 66, 10) * (1 - ramp(t, 90, 8));
-    if (ash > 0) for (let i = 0; i < 50; i++) {
+    if (ash > 0) for (let i = 0; i < 36; i++) {
       const age = (clock * (0.03 + (i % 7) * 0.006) + i * 0.618) % 1;
       puff(-50 + ((i * 47.7) % 100) + wind[0] * age * 30, 0.6 + age * 16, 6 + Math.sin(i * 1.7) * 14 + wind[1] * age * 30, 0.16, 0, ash * Math.sin(Math.PI * age) * 0.8, GLOW);
     }
