@@ -27,7 +27,7 @@ const h = (tag, attrs = {}, ...kids) => {
   return el;
 };
 const btn = (label, onclick, kind = 'secondary', extra = {}) => h('button', { type: 'button', class: `f-btn f-btn--${kind} tt-btn`, onclick, ...extra }, label);
-const paintSeat = (el, p) => { const [bg, ink] = colourOf(p); el.style.setProperty('--seat', bg); el.style.setProperty('--seat-ink', ink); return el; };
+const paintSeat = (el, p) => { const [bg, ink] = colourOf(p); el.style.setProperty('--seat', bg); el.style.setProperty('--seat-ink', ink); el.style.setProperty('--seat-far', ink === '#FFFFFF' ? '#000' : '#FFF'); return el; };
 const signed = (v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0');
 const player = (id) => (id === 'team' ? { id: 0, name: sheet(state.game)?.team ?? 'The table' } : state.players.find((p) => p.id === id));
 
@@ -129,7 +129,7 @@ function addRound() {
   const form = h('form', { class: 'tt-round', onsubmit: save },
     inputs.map(([p, input]) => h('label', { class: 'tt-round__row' }, paintSeat(h('span', { class: 'tt-dot' }), p), h('span', {}, nameOf(p)), input)),
     note,
-    h('button', { type: 'submit', class: 'f-btn f-btn--primary tt-btn' }, 'Save the round'));
+    h('div', { class: 'tt-foot' }, h('button', { type: 'submit', class: 'f-btn f-btn--primary tt-btn' }, 'Save the round')));
   sheetDialog(() => 'Add a round', () => [h('p', { class: 'f-text' }, 'For a minus score, type a minus sign.'), form]);
   inputs[0]?.[1].focus();
 }
@@ -208,7 +208,7 @@ function playersSheet() {
       h('input', { class: 'tt-input', type: 'text', maxlength: 14, value: p.name, placeholder: `Player ${p.id + 1}`, 'aria-label': `Name of player ${p.id + 1}`, autocomplete: 'off', oninput: (e) => { p.name = e.target.value; persist(); } }),
       btn('Remove', () => removePlayer(p.id), 'secondary', { disabled: state.players.length <= MIN_PLAYERS, 'aria-label': `Remove ${nameOf(p)}` }))),
     btn('Add a player', () => { state.players = addPlayer(state.players); persist(); open.fill(); }, 'secondary', { disabled: state.players.length >= MAX_PLAYERS }),
-    btn('Done', closeDialog, 'primary'),
+    h('div', { class: 'tt-foot' }, btn('Done', closeDialog, 'primary')),
   ]);
 }
 
@@ -271,6 +271,8 @@ function paintFace() {
   text.setAttribute('x', String(Math.max(4, t.length) * 38));
   const over = !!c.limit && left <= 0;
   document.querySelector('.tt-face')?.classList.toggle('tt-face--over', over);
+  const level = document.querySelector('.tt-face__level');
+  if (level) level.style.transform = `scaleY(${c.limit ? Math.max(0, Math.min(1, left / c.limit)).toFixed(4) : 1})`;
   const word = document.querySelector('[data-state]');
   if (word) word.textContent = over ? 'Time is up. Tap for the next player.' : running(c) ? 'Tap for the next player' : c.held ? 'Paused. Tap to go on.' : 'Tap to start';
   if (over && running(c) && !rung) { rung = true; sound(); }
@@ -284,7 +286,7 @@ function timerScreen() {
   svg.setAttribute('class', 'tt-face__time');
   svg.innerHTML = '<text data-time x="152" y="96" text-anchor="middle" font-size="120"></text>';
   const faceEl = paintSeat(h('button', { type: 'button', class: `tt-face${turnedRound ? ' tt-face--round' : ''}`, onclick: tapFace },
-    h('span', { class: 'tt-face__name' }, nameOf(p)), svg, h('span', { class: 'tt-face__state', 'data-state': true })), p);
+    h('span', { class: 'tt-face__level', 'aria-hidden': 'true' }), h('span', { class: 'tt-face__name' }, nameOf(p)), svg, h('span', { class: 'tt-face__state', 'data-state': true })), p);
   const select = h('select', { class: 'tt-input tt-select', 'aria-label': 'Time for each turn', onchange: (e) => setClock({ ...state.clock, limit: Number(e.target.value) * 1000 }) },
     LIMITS.map(([v, label]) => h('option', { value: v }, label)));
   select.value = String(c.limit / 1000);
@@ -333,10 +335,13 @@ function pickName() {
   step();
 }
 
+const seatDots = (cls) => h('span', { class: cls, 'aria-hidden': 'true' }, state.players.map((p) => paintSeat(h('i', {}), p)));
+
 function fingerPad() {
   const pad = h('div', { class: 'tt-pad', 'data-pad': true });
   const hint = h('p', { class: 'tt-pad__hint', role: 'status' }, 'Everyone holds one finger here');
-  pad.append(hint);
+  // One ring per player shows how many fingers belong here.
+  pad.append(seatDots('tt-pad__rings'), hint);
   let done = false;
   const arm = () => {
     clearTimeout(holdTimer);
@@ -384,6 +389,7 @@ function fingerPad() {
 function firstScreen() {
   const result = h('div', { class: `tt-pick${picked ? ' tt-pick--on' : ''}`, role: 'status' },
     h('p', { class: 'tt-pick__name' }, picked ? nameOf(picked) : 'Who starts?'),
+    picked ? null : seatDots('tt-pick__dots'),
     h('p', { class: 'tt-pick__line' }, picked ? 'starts' : `${state.players.length} players, each as likely as the next`));
   if (picked) paintSeat(result, picked);
   const touch = matchMedia('(pointer: coarse)').matches;
@@ -418,6 +424,33 @@ function home() {
   return main;
 }
 
+// What just changed moves once: a total runs to its new number, and the timer's next colour washes in. Off under reduced motion.
+let shown = { totals: new Map(), turn: null };
+function settle() {
+  const was = shown;
+  const seats = [...app.querySelectorAll('.tt-seat')];
+  const faceEl = app.querySelector('.tt-face');
+  shown = { totals: new Map(seats.map((el) => [el.dataset.player, Number(el.querySelector('.tt-seat__total').textContent)])), turn: faceEl ? state.clock.turn : null };
+  if (calm()) return;
+  for (const el of seats) {
+    const from = was.totals.get(el.dataset.player), to = shown.totals.get(el.dataset.player);
+    if (from === undefined || from === to) continue;
+    const out = el.querySelector('.tt-seat__total'), t0 = performance.now();
+    const step = (t) => {
+      if (!out.isConnected) return;
+      const k = Math.min(1, Math.max(0, (t - t0) / 300));
+      out.textContent = String(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    out.textContent = String(from);
+    requestAnimationFrame(step);
+  }
+  if (faceEl && was.turn !== null && was.turn !== shown.turn) {
+    faceEl.querySelector('.tt-face__name').animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    faceEl.querySelector('.tt-face__level').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  }
+}
+
 function draw() {
   const focus = document.activeElement?.closest?.('#app [data-player], #app [data-undo], #app [data-run], #app [data-unpass], #app [data-pick]');
   const again = focus && [...focus.attributes].find((a) => a.name.startsWith('data-'));
@@ -431,6 +464,7 @@ function draw() {
     on: { home: () => { stack.reset().then(() => show('home')); }, newRound: () => { state.events = []; setClock(newClock(state.clock.limit)); }, players: playersSheet },
   });
   if (again) app.querySelector(`[${again.name}="${again.value}"]`)?.focus();
+  settle();
   if (screen === 'timer') {
     rung = !!state.clock.limit && face(state.clock, Date.now()) <= 0;
     paintFace();
