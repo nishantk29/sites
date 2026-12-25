@@ -45,15 +45,17 @@ describe('learn pages', () => {
     }
   });
 
-  it('cover every PATH stop too, each with a story, its sources and an opening', () => {
-    const live = JSON.parse(fs.readFileSync(new URL('public/data/stations.json', root), 'utf8')).stations.filter((s) => s.sys === 'path').map((s) => s.id);
-    expect(RAIL_STOPS.filter((s) => s.system === 'PATH').map((s) => s.id).sort()).toEqual(live.sort());
+  it('cover every PATH and Long Island Rail Road stop too, each with a story, its sources and an opening', () => {
+    const live = JSON.parse(fs.readFileSync(new URL('public/data/stations.json', root), 'utf8')).stations.filter((s) => ['path', 'lirr'].includes(s.sys) && s.id !== 'lirr:86').map((s) => s.id); // 86 is for staff only
+    expect(RAIL_STOPS.map((s) => s.id).sort()).toEqual(live.sort());
     const slugs = [...STATIONS, ...RAIL_STOPS].map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const s of RAIL_STOPS) {
       expect(s.platforms[0].opened, s.slug).toMatch(/\d{4}/);
-      expect(s.platforms[0].source, s.slug).toMatch(/^https:/);
-      for (const [h, , src] of s.story || []) for (const k of src) expect(s.sources[k]?.[1], `${s.slug} ${h}: ${k}`).toMatch(/^https?:/);
+      // Two railroad history sites are linked by the plain http address they are found under.
+      expect(s.platforms[0].source, s.slug).toMatch(/^https:|^http:\/\/(www\.)?(trainsarefun|arrts-arrchives)\.com\//);
+      expect(s.story?.length, s.slug).toBeGreaterThan(0);
+      for (const [h, , src] of s.story) for (const k of src) expect(s.sources[k]?.[1], `${s.slug} ${h}: ${k}`).toMatch(/^https?:/);
     }
   });
 
@@ -89,6 +91,11 @@ describe('/learn/stations/<slug> in the Worker', () => {
     for (const words of ['Grove Street', 'September 6, 1910', 'Jersey City', 'PA5']) expect(html).toContain(words);
     expect(html).not.toContain('data.ny.gov');
     expect((await get('/learn/stations/path:GRV')).headers.get('location')).toMatch(/grove-street-path$/);
+  });
+  it('draws a Long Island Rail Road stop, and sends its id from the live card there', async () => {
+    const html = await (await get('/learn/stations/oakdale-lirr')).text();
+    for (const words of ['Oakdale', 'Suffolk County', 'Montauk Branch', 'Long Island Rail Road']) expect(html).toContain(words);
+    expect((await get('/learn/stations/lirr:157')).headers.get('location')).toMatch(/oakdale-lirr$/);
   });
   it('sends a stop id from the live card to its page, and a wrong name to the 404 page', async () => {
     const res = await get('/learn/stations/127');
