@@ -1,0 +1,147 @@
+// The armies: where each man of battle.js stands at a moment and what he is doing there. Everything comes from the unit's
+// own keys: its speed (a unit that stands does not walk), how wild the fight is, how many are left, and who has fallen.
+import { place, poseAt } from '../engine/timeline.js';
+import { ground, heightAt, keepTo } from './harbour.js';
+import { RUINS, TOPS, stands } from './works.js';
+import { DO, stepTable, stepsAt } from './limbs.js';
+import { nightAt, ruinAt } from './battle.js';
+import { clamp, ease, set } from './tools.js';
+
+export const TALL = 1.3, GALLEY = 5, BOAT = 2.1, LIES = 16; // the fallen are taken away after some days (seconds here)
+const COATS = {
+  janissaries: set('#3f6f96', '#487ba1', '#356085', '#5c8aa8'), sipahis: set('#5f8049', '#6d8d50', '#4f6f44', '#c9963c', '#7c9455'),
+  volunteers: set('#e2d3b0', '#d3bf95', '#efe3c4', '#cdb88e'), sick: set('#e2d3b0', '#c9b48b'), dragut: set('#7d4b56', '#8b4f5e', '#6b4152'),
+  hasan: set('#7d4b56', '#8f5263', '#6b4152'), boats: set('#7d4b56', '#6b4152', '#5f8049'), tenBoats: set('#3f6f96', '#356085'),
+  order: set('#ad3d2b', '#b8432f', '#98352a', '#443a38'), shore: set('#e4d6b5', '#cdb88e', '#d9c08d'), mdina: set('#ad3d2b', '#98352a'),
+};
+const SECOND = { foot: set('#c9a24e', '#a6452f', '#cf9b41'), volunteer: set('#a6452f', '#8a5a3c', '#c9a24e'), garrison: set('#9aa1a3', '#7f868a'), militia: set('#a6452f', '#8a5a3c'), rider: set('#7a5238', '#5b3c2c', '#a07d55') };
+const HULL = set('#5d7257', '#52738a', '#8a4a38', '#6b7d5c');
+const KIND = { janissary: 'janissary', foot: 'sipahi', volunteer: 'volunteer', corsair: 'corsair', garrison: 'garrison', militia: 'militia' };
+
+// The assaults: who storms which wall, when, and where their ladders stand (along that wall, by share of its length).
+export const ASSAULTS = [
+  { from: 90, to: 99, wall: 'michael', ladders: [0.36, 0.44, 0.84, 0.92], units: ['hasan', 'sipahis'] },
+  { from: 110, to: 115.5, wall: 'michael', ladders: [0.34, 0.4, 0.46, 0.82, 0.9], units: ['janissaries', 'sipahis'] },
+  { from: 110, to: 115.5, wall: 'castile', ladders: [0.42, 0.5], units: ['volunteers'] },
+  { from: 123.4, to: 131, wall: 'castile', ladders: [0.2, 0.52, 0.62], units: ['janissaries', 'volunteers'] },
+];
+export const assaultOn = (t, id) => ASSAULTS.find((a) => t > a.from && t < a.to && (!id || a.units.includes(id) || a.wall === id));
+export const rungs = (a) => a.ladders.map((u) => TOPS[a.wall][Math.min(TOPS[a.wall].length - 1, Math.floor(u * TOPS[a.wall].length))]);
+/** How high the top of a wall stands here now. */
+export const topNow = (p, t) => p.base + (p.top - p.base) * stands(p.group, p.x, p.z, ruinAt(RUINS[p.group], t));
+
+// Which walls each garrison mans.
+const POSTS = { elmo: ['elmo'], crossing: ['elmo'], birgu: ['birguLand', 'castile', 'birguLand', 'castile', 'bay'], senglea: ['michael', 'michael', 'spur'] };
+const GUARDS = {};
+for (const id in POSTS) { const lists = POSTS[id]; GUARDS[id] = (i) => { const list = TOPS[lists[i % lists.length]], n = Math.floor(i / lists.length); return list[(n * 5 + (i % lists.length) * 2) % list.length]; }; }
+
+export function makeCrowd(army, cast) {
+  const steps = new Map(army.map((u) => [u.id, stepTable(poseAt, u.keys, -1, 170)]));
+  const spot = [0, 0], ahead = [0, 0], behind = [0, 0], kept = [0, 0], pace = { beat: 0, speed: 0 };
+  // Where each man fell, worked out once: he stays there when his unit moves on.
+  for (const u of army) for (const f of u.figures) if (f.falls < 1e6) { place(poseAt(u.keys, f.falls - 0.01), f.u, f.v, spot); f.lies = [spot[0] + f.jx, spot[1] + f.jz]; }
+
+  function ship(u, f, i, x, z, turn, speed, dead, grow, t, clock) {
+    const sink = dead < 0 ? 0 : clamp(dead / 2.4); if (sink >= 1) return;
+    const under = t < 15 ? 1 : ease((speed - 0.4) / 1.6), open = t < 15 ? 1 : ease((x - 26) / 10), size = GALLEY * (0.94 + f.luck * 0.12) * grow, bob = Math.sin(clock * 0.9 + f.phase);
+    cast.prop(cast.close(x, z, 60) ? 'galley' : 'galleyFar', x, bob * 0.05 - sink, z, turn, size, { tilt: bob * 0.018, phase: clock * 3 + (i % 5) * 0.18, stride: under, a: HULL[i % 4], b: SECOND.foot[i % 3], extra: open });
+    if (under > 0.2) cast.prop('wake', x, 0.05, z, turn, size * (0.6 + under * 0.4), { phase: f.phase });
+  }
+  function craft(u, f, i, x, z, turn, speed, dead, grow, t, clock) {
+    const wet = ground(x, z) < 0.4, sink = dead < 0 ? 0 : clamp(dead / 3), night = nightAt(t);
+    if (sink < 1) {
+      const y = wet ? Math.sin(clock * 1.1 + f.phase) * 0.05 : heightAt(x, z) + 0.14, coat = COATS[u.id][i % COATS[u.id].length], go = ease((speed - 0.3) / 1);
+      cast.prop(wet ? 'boat' : 'hull', x, y - sink * 1.3, z, turn + sink * 0.8, BOAT * (wet ? 1 : 1.3) * grow, { tilt: sink * 0.75, phase: clock * 4 + f.phase * 0.2, stride: wet ? Math.max(0.35, go) : 0, a: coat, b: SECOND.foot[i % 3] });
+      if (wet && go > 0.2 && !sink) cast.prop('wake', x, 0.05, z, turn, BOAT * 0.9, { phase: f.phase });
+      if (!wet && dead < 0) { // hauled overland on rollers by gangs of men, with torches at night
+        const fx = Math.sin(turn), fz = -Math.cos(turn); stepsAt(steps.get(u.id), t, pace);
+        for (const o of [-0.7, 0, 0.7]) cast.prop('roller', x + fx * o, heightAt(x + fx * o, z + fz * o) + 0.02, z + fz * o, turn, 1);
+        for (let k = 0; k < 4; k++) { const d = 2.2 + (k >> 1) * 0.8, s = k % 2 ? 0.42 : -0.42, hx = x + fx * d - fz * s, hz = z + fz * d + fx * s; cast.man(k % 2 ? 'hand' : 'volunteer', hx, heightAt(hx, hz), hz, turn, TALL * 0.97, DO.haul, pace.beat + k * 1.3 + f.phase, go, { a: COATS.sick[k % 2], b: SECOND.volunteer[k % 3], own: (f.luck + k * 0.21) % 1 }); }
+        cast.prop('rope', x + fx * 1.1, y + 0.45, z + fz * 1.1, turn, 2.4);
+        if (i % 5 === 0) { const hx = x + fz * 1.2, hz = z - fx * 1.2, y1 = heightAt(hx, hz); cast.man('volunteer', hx, y1, hz, turn, TALL, DO.cheer, clock * 1.5 + i, go, { a: COATS.sick[0], b: SECOND.volunteer[0], own: 0.2 }); if (night > 0.05) cast.torch(hx + 0.3, y1 + TALL * 1.25, hz, 0.3, i, night * 0.62); }
+      }
+    }
+    if (dead >= 0 && dead < 13) { // spray, planks, men in the water
+      for (let p = 0; p < 7; p++) { const v = dead / (1.2 + (p % 4) * 0.25), a = p * 2.4; cast.puff(x + Math.cos(a) * v * (0.5 + (p % 3) * 0.5), 0.2 + (4.6 + (p % 4) * 1.1) * v * (1 - v), z + Math.sin(a) * v * (0.5 + (p % 3) * 0.5), 0.22 + v * 0.3, v * 0.9, f.phase + p, 'spray'); }
+      const out = 1 - ease((dead - 11) / 2);
+      for (let p = 0; p < 4; p++) { const a = p * 1.7 + f.phase, r = 0.5 + Math.min(dead, 4) * 0.24; cast.man('swimmer', x + Math.cos(a) * r, -0.72 * TALL - (1 - out) * 0.5 + Math.sin(clock * 2 + p) * 0.05, z + Math.sin(a) * r, a, TALL, p % 2 ? DO.cheer : DO.fight, clock * 5 + p * 2, 0, { a: COATS.tenBoats[p % 2], b: SECOND.foot[0], own: (p * 0.37 + f.luck) % 1 }); }
+      cast.prop('slab', x + 0.6, 0.02, z - 0.5, f.phase, 0.7 * out, {}); cast.prop('roller', x - 0.8, -0.05, z + 0.3, f.phase * 2, 0.9 * out, {});
+    }
+  }
+
+  return function people(t, clock) {
+    const stormed = ASSAULTS.filter((a) => t > a.from - 0.6 && t < a.to + 0.8).map((a) => TOPS[a.wall][0].group);
+    for (const u of army) {
+      const span = u.show ? u.show.find(([a, b]) => t >= a && t <= b) : [-1, 1e3], gone = !span;
+      if (gone && !u.figures.some((f) => t - f.falls > 0 && t - f.falls < LIES)) continue;
+      const [first, last] = span || [0, t], grow = Math.min(first ? ease((t - first) / 0.9) : 1, ease((last - t) / 0.9));
+      const back = Math.max(first, t - 0.2), on = Math.min(last, t + 0.2), gap = Math.max(0.05, on - back);
+      const pose = poseAt(u.keys, t), was = poseAt(u.keys, back), next = poseAt(u.keys, on), turned = (pose.a * Math.PI) / 180;
+      const boats = u.kind === 'boat', fleet = u.kind === 'galley', coats = COATS[u.id] || COATS.order, second = SECOND[u.kind] || SECOND.foot, storm = assaultOn(t, u.id), marks = storm && rungs(storm), manned = GUARDS[u.id];
+      const far = stepsAt(steps.get(u.id), t, pace).beat, unitSpeed = pace.speed;
+      for (let i = 0; i < u.figures.length; i++) {
+        const f = u.figures[i], dead = t - f.falls, coat = coats[Math.floor(f.luck * 97) % coats.length], extra = second[Math.floor(f.luck * 53) % second.length], look = { a: coat, b: extra, own: f.luck, fall: 0 };
+        const size = TALL * (0.93 + f.luck * 0.14) * grow;
+        if (dead >= 0 && !boats && !fleet) {
+          if (dead > LIES) continue;
+          let [x, z] = f.lies, y = 0;
+          if (manned) { const p = manned(i); x = p.x - p.nx * 0.2; z = p.z - p.nz * 0.2; y = topNow(p, t); } else { if (!u.ferry) keepTo(1, x, z, 0.8, kept); else kept[0] = x, kept[1] = z; [x, z] = kept; y = heightAt(x, z); }
+          const down = ease(dead / 0.55); look.fall = (f.jx > 0 ? 1.5 : -1.5) * down;
+          cast.man(KIND[u.kind] || 'volunteer', x, y - ease((dead - LIES + 2) / 2) * 0.5, z, f.phase, TALL * (0.93 + f.luck * 0.14), down > 0.5 ? DO.dead : DO.charge, f.phase, 0, look);
+          continue;
+        }
+        if (boats && dead >= 0) { craft(u, f, i, f.lies[0], f.lies[1], f.phase, 0, dead, 1, t, clock); continue; }
+        if (gone || grow <= 0.02) continue;
+        const posted = manned && (u.id !== 'crossing' || t > 50); if (posted && !cast.close(manned(i).x, manned(i).z, 90)) continue;
+        if (!posted) { place(pose, f.u, f.v, spot); place(was, f.u, f.v, behind); place(next, f.u, f.v, ahead); }
+        const vx = (ahead[0] - behind[0]) / gap, vz = (ahead[1] - behind[1]) / gap, speed = Math.hypot(vx, vz);
+        const loose = fleet ? 0.9 : boats ? 0.8 : 0.6 + pose.wild * 1.1;
+        let x = spot[0] + f.jx * loose, z = spot[1] + f.jz * loose;
+        // Face the way you walk; standing still, face the front.
+        const go = ease((speed - 0.25) / 0.9), way = Math.atan2(vx, -vz);
+        let turn = turned + (f.jx + f.jz) * (fleet ? 0.12 : 0.45) * (1 - go * 0.6); turn += Math.atan2(Math.sin(way - turn), Math.cos(way - turn)) * go;
+        if (fleet) { if (speed < 6 || x < 40) { keepTo(-1, x, z, 1.7, kept); [x, z] = kept; } ship(u, f, i, x, z, turn, speed, dead, grow, t, clock); continue; }
+        if (boats) { if (ground(x, z) > 0.4) { x = pose.x + (x - pose.x) * 1.4; z = pose.z + (z - pose.z) * 1.25; } craft(u, f, i, x, z, turn, speed, dead, grow, t, clock); continue; }
+        const beat = far + f.phase * 0.35, swing = clock * (4.4 + f.luck * 2.2) + f.phase;
+
+        if (posted) { // men on the walls
+          const p = manned(i), hot = stormed.includes(p.group) || (u.id !== 'birgu' && u.id !== 'senglea' && t > 53 && t < 68);
+          const stagger = (f.jx + 0.5) * 0.4, y = topNow(p, t), gun = f.luck < 0.36, k = ease((y - p.base) / 0.8);
+          x = p.x + p.nx * (0.1 - (1 - k) * 0.5) - p.nz * stagger; z = p.z + p.nz * (0.1 - (1 - k) * 0.5) + p.nx * stagger; turn = Math.atan2(p.nx, -p.nz) + f.jz * 0.5;
+          let what = DO.stand; const shot = (clock + f.phase * 3) % (3.4 + f.luck * 3);
+          if (hot) what = gun ? (shot < 2.2 ? DO.load : DO.aim) : f.luck > 0.72 ? DO.throw : DO.thrust; else if (t > 116 && t < 118.6 || t > 142) what = f.luck > 0.45 ? DO.cheer : DO.stand; else if (gun) what = shot < 2.4 ? DO.load : DO.aim;
+          cast.man(gun ? 'shooter' : 'garrison', x, y, z, turn, size, what, swing, 0, look);
+          if (gun && shot > 2.4 && (hot || t > 74 && t < 135)) cast.shot(x, y + size * 0.86, z, turn, shot - 2.4, f.phase + Math.floor((clock + f.phase * 3) / (3.4 + f.luck * 3)), size);
+          continue;
+        }
+        if (u.kind === 'militia') { // the Maltese at the stakes: some on the shore, some in the water with knives
+          const swim = f.luck < 0.45 && t > 90 && t < 100; if (swim) { x -= 2.1 + f.jx; z += 0.5; }
+          const y = swim ? -0.62 * TALL + Math.sin(clock * 2.2 + f.phase) * 0.06 : (keepTo(1, x, z, 0.3, kept), x = kept[0], z = kept[1], heightAt(x, z));
+          cast.man('militia', x, y, z, swim || t > 90 ? -1.6 + f.jx : turn, size, t > 91 && t < 100 ? (f.luck > 0.7 ? DO.throw : DO.fight) : DO.stand, swing, 0, look); continue;
+        }
+        if (!u.ferry) { keepTo(1, x, z, 0.8, kept); [x, z] = kept; }
+        const wet = ground(x, z) <= 0, y0 = wet && u.ferry ? 0.26 : heightAt(x, z);
+        if (wet && u.ferry) { // rowed across
+          const seat = i % 5; if (seat) { place(pose, u.figures[i - seat].u, u.figures[i - seat].v, kept); x = kept[0]; z = kept[1]; } else { x = spot[0]; z = spot[1]; }
+          if (!seat) { cast.prop('skiff', x, Math.sin(clock + i) * 0.04, z, turn, BOAT * grow, { phase: clock * 4 + i * 0.3, stride: Math.max(go, 0.4), a: coat, b: SECOND.militia[0] }); cast.prop('wake', x, 0.05, z, turn, BOAT * 0.8, { phase: i }); cast.torch(x + Math.sin(turn) * 1.2, 1.3, z - Math.cos(turn) * 1.2, 0.2, i, nightAt(t) * 0.55); }
+          const along = (seat - 2) * 0.42, off = seat % 2 ? 0.13 : -0.13; cast.man(seat % 2 ? 'garrison' : 'shooter', x - Math.sin(turn) * along - Math.cos(turn) * off, y0 - 0.12, z + Math.cos(turn) * along - Math.sin(turn) * off, turn, size * 0.92, seat % 2 ? DO.sit : DO.stand, 0, 0, look); continue;
+        }
+        if (u.kind === 'rider') { const run = clock * 9 + f.phase; cast.man('rider', x + Math.sin(clock * 0.9 + f.phase) * 1.2 * pose.wild, y0 + Math.abs(Math.sin(run)) * 0.12, z + Math.cos(clock * 0.8 + f.phase * 2) * pose.wild, turn + Math.sin(clock * 0.7 + f.phase) * 0.7 * pose.wild, 1.42 * grow, DO.march, run, Math.max(go, 0.75 * pose.wild), look); if (i % 2) cast.torch(x + 0.4, y0 + 2.1, z, 0.34, i, 1); continue; }
+        if (marks && f.luck < 0.2) { // up the ladders, and off them
+          const p = marks[i % marks.length], high = topNow(p, t) - p.base, u1 = (clock * 0.16 + f.phase) % 1, up = Math.min(1, u1 * 1.35), off = u1 > 0.74 && f.jx > -0.1 ? (u1 - 0.74) * 3.8 : 0, lx = p.x + p.nx * (0.62 + (1 - up) * 0.75 + off * 1.3), lz = p.z + p.nz * (0.62 + (1 - up) * 0.75 + off * 1.3);
+          cast.man(KIND[u.kind], lx, heightAt(p.x + p.nx * 1.4, p.z + p.nz * 1.4) + up * high * 0.86 * (1 - off * off), lz, Math.atan2(-p.nx, p.nz), size, off > 0 ? DO.dead : DO.climb, clock * 5 + f.phase, 0, { ...look, fall: off > 0 ? -off * 1.4 : 0 }); continue;
+        }
+        let what = DO.march, gait = go, now = beat;
+        if (pose.wild > 0.3 && go < 0.6) {
+          const shot = (clock + f.phase * 2) % (3.8 + f.luck * 2), gunner = u.kind === 'janissary' && f.luck < 0.62;
+          what = gunner ? (shot < 2.4 ? DO.load : DO.aim) : DO.fight; gait = 0; now = swing;
+          if (gunner && shot > 2.6) cast.shot(x, y0 + size * 0.86, z, turn, shot - 2.6, f.phase + i, size);
+          if (!gunner) { x += Math.sin(clock * 1.3 + f.phase) * 0.18; z += Math.cos(clock * 1.1 + f.phase * 1.7) * 0.18; }
+        } else if (pose.wild > 0.08) { what = DO.charge; gait = Math.max(go, 0.2); }
+        else if (go < 0.05) { what = f.luck > 0.8 && unitSpeed < 0.1 ? DO.sit : DO.stand; }
+        cast.man(KIND[u.kind] || 'volunteer', x, y0, z, turn, size, what, now, gait, look);
+        if (u.side === 'ottoman' && (i === 2 || (i === (u.figures.length >> 1) && u.figures.length > 40))) cast.prop(i === 2 ? 'redFlag' : 'sultanFlag', x + 0.3, y0, z, 0.35, 3 * grow, { phase: f.phase });
+      }
+    }
+  };
+}
