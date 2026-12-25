@@ -16,6 +16,12 @@
     "thing": "globe"
   },
   {
+    "host": "phonehelp",
+    "dir": "sites/phone-help",
+    "thing": "phone",
+    "fact": "Each fix checked against the phone maker’s own help pages"
+  },
+  {
     "host": "manuals",
     "thing": "booklet",
     "fact": "Manuals from the makers themselves"
@@ -23,7 +29,7 @@
   {
     "host": "power",
     "thing": "rotor",
-    "fact": "Plant types with sourced costs"
+    "fact": "Making, moving and paying for power"
   },
   {
     "host": "gamenight",

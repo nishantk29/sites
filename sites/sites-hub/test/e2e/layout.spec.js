@@ -7,6 +7,7 @@ import path from 'node:path';
 const ROOT = path.resolve('public');
 const ORIGIN = 'http://hub.test';
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain', '.js': 'text/javascript', '.avif': 'image/avif', '.webp': 'image/webp' };
+const SITES = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
 const PAGES = ['/', '/help/', '/credits/', '/nope'];
 
 test.beforeEach(async ({ page }) => {
@@ -66,8 +67,8 @@ test('the hub is the family itself: its chrome never says "Game Night" or links 
 
 test('home: every site shows its picture or the 3D scene, and Pick one for me moves focus to its link', async ({ page }) => {
   await page.goto(`${ORIGIN}/`);
-  await expect(page.locator('.site__desc')).toHaveCount(7);
-  await expect(page.locator('.site__art')).toHaveCount(7);
+  await expect(page.locator('.site__desc')).toHaveCount(SITES.length);
+  await expect(page.locator('.site__art')).toHaveCount(SITES.length);
   await page.locator('#pick').click();
   await expect(page.locator('#pick-out')).toContainText('How about');
   await expect(page.locator('.go:focus')).toHaveCount(1);
