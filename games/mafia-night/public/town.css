@@ -234,10 +234,12 @@ html:has(.setup) .console,html:has(.setup[data-step="0"]) .console{padding-top:0
 
 @media (min-width:768px){
   .action-dock{padding-inline:0}
-  .cues .cue.is-current{scroll-margin-top:calc(var(--f-header-h) + 76px)}
+  .cues .cue.is-current{scroll-margin-top:calc(var(--f-header-h) + 92px)}
   html[data-shell="host"] .side{padding-top:var(--f-s4);top:calc(var(--f-header-h) + 52px)}
   .console .win,.pane-game .phase-head.is-stage{margin-right:0;padding-right:var(--f-s6)}
-  .st-stage{padding:var(--f-s5) var(--f-s6) 116px var(--edge);margin-right:0;--roofs:108px;--orb-size:88px}
+  .st-stage{padding:var(--f-s5) var(--f-s6) 116px var(--edge);margin-right:0;--roofs:108px;--orb-size:80px}
+  /* low behind the roofs, so its top never reaches the last line of the cue */
+  .st-stage .town-orb{bottom:calc(var(--roofs) * .28)}
   .st-say{font-size:clamp(2.25rem,3.6vw,3.5rem)}
   .st-pick{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   .st-disc{width:56px;height:76px}
