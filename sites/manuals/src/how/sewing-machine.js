@@ -1,0 +1,35 @@
+export default {
+  slug: 'sewing-machine',
+  name: 'a sewing machine',
+  title: 'Sewing machine',
+  group: 'cleaning',
+  categories: ['Sewing Machine'],
+  label: 'A sewing machine with its working parts pulled off: a spool of thread on top, the needle and foot at the left, the toothed strips and the bobbin in its hook below, and the wheel, belt and motor at the right.',
+  lead: 'The needle goes down and comes straight back up, leaving a loop of thread under the cloth. A hook passes a second thread through the loop, and the two lock together.',
+  steps: [
+    ['Top thread', 'It runs from the spool, between two small discs that pinch it, and down to the needle. The dial for the discs sets the tension, which is how hard the thread is held back.'],
+    ['Needle and foot', 'The hole is at the point, not the blunt end. That lets the needle carry thread through and come straight back. The foot presses the cloth flat while it does.'],
+    ['Feed teeth', 'Two toothed strips under the cloth. They rise, push the cloth along one stitch, drop, and go back for the next. You only need to steer.'],
+    ['Bobbin and hook', 'The bobbin is a small spool with the second thread. As the needle starts back up, the thread makes a loop. The hook catches the loop and carries it right around the bobbin.'],
+    ['Motor and wheel', 'One motor drives everything through a belt, shafts and gears, so the needle, hook and teeth always keep in step. You can turn the wheel by hand to make one stitch.'],
+  ],
+  wrong: 'If the stitches go wrong',
+  fixes: [
+    ['A nest of thread under the cloth', 'It looks like a bobbin problem, but it is usually the top thread. Lift the foot, which opens the discs, and thread the top again from the start.', 1],
+    ['It skips stitches', 'Put in a new needle, pushed all the way up, with the flat side facing the way your manual shows. Singer says to change it after 6 to 8 hours of sewing. Stretchy cloth needs a ballpoint needle.', 2],
+    ['The cloth does not move', 'Make sure the foot is down and the stitch length is not zero. Then unplug the machine, take off the metal plate and brush the lint out of the teeth.', 3],
+  ],
+  history: [
+    ['1830', 'Barthélemy Thimonnier patented a machine in France and made army uniforms with it. Tailors who feared for their jobs broke into his workshop and smashed all 80.'],
+    ['1846', 'Elias Howe patented a machine that locked two threads together, with a needle that had its hole at the point.'],
+    ['1851', 'Isaac Singer patented a better one, and let people pay for it bit by bit. Howe took him to court and won a fee on every machine sold.'],
+  ],
+  others: 'Switch it off before you thread the needle or change the foot. A serger is a different machine. It uses three or more threads, trims the edge of the cloth and wraps it so it cannot fray.',
+  sources: [
+    ['HowStuffWorks: how sewing machines work', 'https://home.howstuffworks.com/sewing-machine.htm'],
+    ['Explain that Stuff: sewing machines', 'https://www.explainthatstuff.com/sewingmachines.html'],
+    ['Singer: tips and troubleshooting', 'https://www.singer.com/pages/singer-machine-faqs-helpful-tips-and-troubleshooting-guide'],
+    ['Smithsonian: the many designs of the sewing machine', 'https://www.smithsonianmag.com/arts-culture/the-many-many-designs-of-the-sewing-machine-2142740/'],
+    ['Wikipedia: lockstitch', 'https://en.wikipedia.org/wiki/Lockstitch'],
+  ],
+};
