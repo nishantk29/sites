@@ -22,25 +22,25 @@ ${top('padlock', 'Who makes the rules in US health care', 'No single body runs i
 
 ${part('rules', 'Who does what', `<p class="hc-intro">Open one to see what it decides.</p>
 ${opens([
-  ['Centers for Medicare &amp; Medicaid Services (CMS)', '<p>Part of the Department of Health and Human Services (HHS). Medicare, federal Medicaid rules, Marketplaces, conditions hospitals must meet to be paid.</p>'],
-  ['Food and Drug Administration (FDA)', '<p>Drugs, biologics, medical devices.</p>'],
-  ['CDC and state or local health departments', '<p>Protecting against infectious and other diseases. States hold the main responsibility for public health.</p>'],
-  ['National Institutes of Health (NIH)', '<p>The largest public funder of biomedical research in the world.</p>'],
-  ['Drug Enforcement Administration (DEA)', '<p>Prescribing and handling of controlled drugs.</p>'],
-  ['State licensing boards', '<p>Who may practice medicine, nursing, dentistry and pharmacy, and what each may do.</p>'],
-  ['State insurance departments', '<p>Insurers and the plans they sell. Self-funded employer plans are generally exempt and fall under federal law (ERISA), enforced by the Labor Department.</p>'],
-  ['The Joint Commission and other accreditors', '<p>Private quality and safety surveys that can stand in for government inspection.</p>'],
-  ['Courts', '<p>Malpractice claims, and challenges to federal rules.</p>'],
+  ['Centers for Medicare &amp; Medicaid Services (CMS)', '<p>Part of the Department of Health and Human Services (HHS). Medicare, federal Medicaid rules, Marketplaces, conditions hospitals must meet to be paid.</p>', 'Public insurance'],
+  ['Food and Drug Administration (FDA)', '<p>Drugs, biologics, medical devices.</p>', 'Drugs and devices'],
+  ['CDC and state or local health departments', '<p>Protecting against infectious and other diseases. States hold the main responsibility for public health.</p>', 'Outbreaks and prevention'],
+  ['National Institutes of Health (NIH)', '<p>The largest public funder of biomedical research in the world.</p>', 'Research money'],
+  ['Drug Enforcement Administration (DEA)', '<p>Prescribing and handling of controlled drugs.</p>', 'Controlled drugs'],
+  ['State licensing boards', '<p>Who may practice medicine, nursing, dentistry and pharmacy, and what each may do.</p>', 'Who may practice'],
+  ['State insurance departments', '<p>Insurers and the plans they sell. Self-funded employer plans are generally exempt and fall under federal law (ERISA), enforced by the Labor Department.</p>', 'Insurance companies'],
+  ['The Joint Commission and other accreditors', '<p>Private quality and safety surveys that can stand in for government inspection.</p>', 'Hospital inspections'],
+  ['Courts', '<p>Malpractice claims, and challenges to federal rules.</p>', 'Lawsuits'],
 ])}
 ${src(['CDC', 'https://www.cdc.gov/about/cdc/index.html'], ['NIH funding', 'https://www.nih.gov/grants-funding'], ['NAIC on ERISA', 'https://content.naic.org/insurance-topics/employee-retirement-income-security-act'], ['CMS on accreditation', 'https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/accreditation'])}`)}
 
 ${part('laws', 'Laws clinicians work under', `${opens([
-  ['HIPAA', '<p>Privacy and security of health information, and a patient\'s right to see their records.</p>'],
-  ['EMTALA', '<p>Emergency screening and stabilizing care at hospitals in Medicare, whatever the patient can pay.</p>'],
-  ['Anti-Kickback Statute', '<p>No paying or receiving anything of value for referrals of federally funded care.</p>'],
-  ['Stark law', '<p>Bars physicians from referring certain services to businesses they or their family have a financial tie to, unless an exception applies.</p>'],
-  ['False Claims Act', '<p>Large penalties for false bills to the government. Whistleblowers can share in what is recovered.</p>'],
-  ['Certificate of need', '<p>35 states and DC require approval for some new facilities or services.</p>'],
+  ['HIPAA', '<p>Privacy and security of health information, and a patient\'s right to see their records.</p>', 'Privacy of health records'],
+  ['EMTALA', '<p>Emergency screening and stabilizing care at hospitals in Medicare, whatever the patient can pay.</p>', 'Emergency care for anyone'],
+  ['Anti-Kickback Statute', '<p>No paying or receiving anything of value for referrals of federally funded care.</p>', 'No paying for referrals'],
+  ['Stark law', '<p>Bars physicians from referring certain services to businesses they or their family have a financial tie to, unless an exception applies.</p>', 'No referring to your own business'],
+  ['False Claims Act', '<p>Large penalties for false bills to the government. Whistleblowers can share in what is recovered.</p>', 'No false bills to the government'],
+  ['Certificate of need', '<p>35 states and DC require approval for some new facilities or services.</p>', 'Permission to build or expand'],
 ])}
 ${src(['HHS on HIPAA', 'https://www.hhs.gov/hipaa/index.html'], ['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['HHS OIG on fraud and abuse laws', 'https://oig.hhs.gov/compliance/physician-education/fraud-abuse-laws/'], ['HFMA on certificate of need', 'https://www.hfma.org/fast-finance/certificate-of-need-legislation-2026-states/'])}`)}
 

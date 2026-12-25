@@ -179,7 +179,7 @@ def hospital():
         r = turn(0, 0, lean); p = lambda a, b: np.array([x, y, 0]) + r @ np.array([a, b, 0])
         f.solid(egg(0.55, 0.66, 0.5), 1.5, p(0, 4.35)); f.solid(capsule(0.75, 0.52), 0.8, p(0, 2.85), r); f.solid(capsule(0.7, 0.07), 4, p(0, 2.9), r)
         for s in (-1, 1): f.solid(capsule(0.8, 0.22), 1.2, p(s * 0.26, 1.05), r); f.solid(capsule(0.7, 0.16), 1.2, p(s * 0.68, 2.8), r @ turn(0, 0, s * 12))
-    for x, y, s in ((-22, 2.9, 1), (-14, 2.9, 1), (-22, -4.1, 1), (0.8, 2.9, 1), (0.8, 9.3, 1), (-6.4, 9.3, 1), (15.6, -4.1, -1), (23.2, -4.1, -1)): bed(x, y, s)
+    for x, y, s in ((-22, 2.9, 1), (-14, 2.9, 1), (-22, -4.1, 1), (0.8, 2.9, 1), (0.8, 9.3, 1), (-6.4, 9.3, 1), (23.2, -4.1, -1)): bed(x, y, s)
     person(-12.6, -4.1); person(-16.2, -4.1); person(2.4, -11.4); person(-24, -18.7); person(22.6, -18.7, 3); person(25, -18.7); person(-6.6, 3); person(-1.4, -4.1); person(8, 14.3)
     # the operating room: a table and its lamp. The scanner: a ring with a bed through it
     bed(-1.0, -11.4, 1); f.tube([(-0.6, -4.8, 0), (-0.6, -6.2, 0)], 0.12, 3, smooth=False); f.solid(egg(1.5, 0.45, 1), 1.3, (-0.6, -6.5, 0))
