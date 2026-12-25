@@ -6,6 +6,7 @@ import { emblem } from './emblem.js';
 import { buildingArt, cardArt } from './art.js';
 import { streetArt } from './street.js';
 import { tell } from './story.js';
+import { arrive, moveOn } from './moved.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
@@ -679,7 +680,9 @@ function scheduleBot() {
   }, 1100);
 }
 
+arrive();
 startMascot();
 show('home');
+moveOn({ idle: () => session === null && stack.depth === 0 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
