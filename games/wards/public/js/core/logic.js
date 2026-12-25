@@ -192,7 +192,8 @@ export function enter(p, L, x, y) {
 export const special = (p, L, c, all = true) => c.i >= 0 && ((!L.done[c.i] && (p.coins.includes(c.i) || (all && p.labels.includes(c.i)) || c.t?.type === 'tool')) || c.t?.type === 'plate' || c.t?.type === 'letter');
 
 // ---- the search. Finds the shortest run of deeds from where someone stands to a square that satisfies `goal`.
-// Clocks move by waiting, which costs a step. Gives back a list of { x, y, d, do } or null.
+// Clocks move by waiting, which costs a step. Gives back a list of { x, y, d, do }, null if
+// there is no way, or undefined if it gave up looking after `most` places.
 export function search(p, L0, at, goal, { most = 150000, all = null, labels = false } = {}) {
   const settle = (L, x, y) => { for (let k = 0; k < 12; k++) { const w = wants(p, L, [x, y]); if (!w) return [x, y]; [x, y] = dial(p, L, w[0], w[1], [x, y]); } return null; };
   const start = copy(L0); let here = settle(start, at[0], at[1]); if (!here) return null;
@@ -226,6 +227,6 @@ export function search(p, L0, at, goal, { most = 150000, all = null, labels = fa
       }
     }
   }
-  return null;
+  return list.length < most ? null : undefined;
 }
 const gated = (c) => c.t?.type === 'gate'; // nobody waits in a doorway

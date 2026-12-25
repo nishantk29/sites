@@ -13,7 +13,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/odd-one-out`
 - `games/spark`
 - `games/table-questions`
-- `games/wards`
 - `sites/nyc-trains`
 
 ## Arcade
@@ -499,13 +498,13 @@ The storyteller's three statements, one lie, and the guessing round follow the p
 
 Inspired by:
 
-- None recorded.
+- Top-down adventure games with dungeons (game)
 
 Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.
 
 ## Waystone
 

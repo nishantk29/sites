@@ -7,7 +7,7 @@ import { makeInput } from './input.js';
 import { WARDENS } from './core/wardens.js';
 import { TOOLS, TIPS, DEEDS, LABELS } from './words.js';
 
-const STEP = 1000 / 60;
+const STEP = 1000 / 60, JAMMED = 'The lock has jammed. Pause and go back to the last mat.';
 export const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -37,8 +37,8 @@ export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, s
   const card = h('section', { class: 'wd-card', 'aria-labelledby': 'wd-card-title', hidden: true }), root = h('main', { class: 'wd-play', id: 'main', tabindex: '-1' }, canvas, field, stick, bar, corner, foe, title, sign, pad, card);
 
   const pins = () => (progress.all.easy ? 10 : 5), fresh = () => { const q = begin(p, { pins: pins(), from }); for (const n of kept.keys) q.L.done[p.labels[n]] = 1; q.save = from ? q.save : freeze(q); return q; };
-  let stage = null, s = fresh(), was = { x: s.odo.x, y: s.odo.y }, input = null, raf = 0, last = 0, acc = 0, time = 0, played = time0;
-  let state = 'play', hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = {}, said = null, note = null, ended = 0, thinker = null, walked = 0, beaten = 0;
+  let stage = null, s = fresh(); const setOut = s.save; let was = { x: s.odo.x, y: s.odo.y }, input = null, raf = 0, last = 0, acc = 0, time = 0, played = time0;
+  let state = 'play', hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = {}, said = null, note = null, ended = 0, thinker = null, checker = null, good = null, walked = 0, beaten = 0;
   let ratio = Math.min(2, globalThis.devicePixelRatio || 1);
   const watch = { n: 0, sum: 0, before: 0, full: ratio, plain: false, settled: false }, gaps = [], work = [];
   const edges = ['.f-header', '.f-footer', '.f-skip'].map((q) => document.querySelector(q)).filter(Boolean), look = new ResizeObserver(() => { size(); if (stage && state !== 'play') paint(1, 0); });
@@ -80,7 +80,7 @@ export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, s
       if (e.k === 'label') { progress.found(lock.id, e.n); say(`The label says: ${LABELS[lock.id][e.n]}`, 420); }
       if (e.k === 'tool') say(`${TOOLS[e.tool][0]}. ${TOOLS[e.tool][1]}`, 460);
       if (e.k === 'coin') say('A small key. It opens any one clasp.', 200);
-      if (e.k === 'bench') { progress.stop(lock.id, s.save, played); if (s.t > 60) say('Saved. Your pins are back.', 130); }
+      if (e.k === 'bench') { progress.stop(lock.id, s.save, played); if (s.t > 60 && e.news) say('Saved. Your pins are back.', 130); check(s.save); }
       if (e.k === 'warden') { title.querySelector('h1').textContent = WARDENS[e.kind].name; title.querySelector('p').textContent = WARDENS[e.kind].line; delete title.dataset.gone; ended = 0; sound.mood(1); foe.hidden = false; }
       if (e.k === 'lost') { if (s.boss) beaten++; } if (e.k === 'again') { sound.mood(0); foe.hidden = true; say(beaten ? TIPS[lock.warden] : 'Back to the last mat. What you found, you keep.', 420); }
       if (e.k === 'spelled') say('That’s the word. The door is open.', 200);
@@ -113,12 +113,25 @@ export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, s
   // ---- a hint: the shortest way on from here, worked out in the background
   function hint() {
     if (state !== 'play' || s.mode !== 'play') return; if (s.boss) return say(TIPS[lock.warden], 420); if (thinker) return;
-    say('Thinking', 3600); const { grid: _g, ...L } = s.L, at = [Math.round(s.odo.x), Math.round(s.odo.y)];
-    thinker = new Worker('/js/hint.js', { type: 'module' }); thinker.onerror = () => { stopThinking(); say('No hint this time.', 200); };
-    thinker.onmessage = ({ data }) => { stopThinking(); if (state === 'off') return; if (data.stuck) { say('It can’t be opened from here. Pause and go back to the last mat.', 460); return; } say(data.deed.do === 'enter' && lock.fields?.some((f) => { const [a, b, w, g] = f.box; return data.deed.x >= a && data.deed.y >= b && data.deed.x < a + w && data.deed.y < b + g; }) ? 'The next letter is here.' : DEEDS[data.deed.do], 420); stage.point(data, s); };
-    thinker.postMessage({ id: lock.id, L, at });
+    say('Thinking', 3600); thinker = think(s.L, (r) => {
+      thinker = null; if (state === 'off') return; if (!r || r.lost) return say('No hint from here.', 200); if (r.stuck) return say(JAMMED, 460);
+      const { x, y, do: deed } = r.deed, letter = deed === 'enter' && lock.fields?.some(({ box: [a, b, w, g] }) => x >= a && y >= b && x < a + w && y < b + g);
+      say(letter ? 'The next letter is here.' : DEEDS[deed], 420); stage.point(r, s);
+    });
   }
-  function stopThinking() { thinker?.terminate(); thinker = null; }
+  function think({ grid: _g, ...L }, done) {
+    const w = new Worker('/js/hint.js', { type: 'module' }), end = (r) => { w.terminate(); done(r); };
+    w.onerror = () => end(null); w.onmessage = ({ data }) => end(data); w.postMessage({ id: lock.id, L, at: [Math.round(s.odo.x), Math.round(s.odo.y)] }); return w;
+  }
+  // A few locks can be jammed, by shutting yourself in or shoving a block into a corner. A mat reached after that must not
+  // be the one you go back to, so each save is tried in the background and put back to the one before if it leads nowhere.
+  function check(save) {
+    checker?.terminate(); checker = think(save.L, (r) => {
+      checker = null; if (state === 'off' || s.save !== save) return; if (!r?.stuck) { good = save; return; }
+      s.save = good || setOut; progress.stop(lock.id, s.save, played); say(JAMMED, 600);
+    });
+  }
+  function stopThinking() { thinker?.terminate(); checker?.terminate(); thinker = checker = null; }
 
   // ---- cards
   const act = (label, kind, onclick) => h('button', { class: `f-btn f-btn--${kind}`, type: 'button', onclick }, label);
@@ -133,7 +146,7 @@ export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, s
       h('div', { class: 'wd-actions' }, act('Keep going', 'primary', resume), act('Back to the last mat', 'secondary', back), act('Start this lock again', 'secondary', on.again), act('Choose lock', 'secondary', on.levels))]);
   }
   function resume() { if (state !== 'paused') return; shut(); state = 'play'; input.clear(); last = 0; acc = 0; sound.wake(); }
-  function back() { s = rewind(p, s); was = { x: s.odo.x, y: s.odo.y }; foe.hidden = true; note = null; stage.point(null); stage.happen({ k: 'again' }, s); sound.mood(0); resume(); }
+  function back() { checker?.terminate(); checker = null; s = rewind(p, s); was = { x: s.odo.x, y: s.odo.y }; foe.hidden = true; note = null; stage.point(null); stage.happen({ k: 'again' }, s); sound.mood(0); resume(); }
   function finished() {
     const n = kept.keys.length;
     open([h('h2', { id: 'wd-card-title' }, `${lock.name} is open`),

@@ -173,7 +173,7 @@ export function step(p, s, hands) {
   if (key !== s.tile) {
     s.tile = key; s.check = true; const [x, y] = tile(o), c = look(p, L, x, y);
     for (const e of enter(p, L, x, y)) { s.events.push({ k: e.say, x, y, ...e }); if (e.dial) change(p, s, e.dial); }
-    if (c.kind === 'bench' && s.mode === 'play' && !s.boss) { const fresh1 = s.mark !== c.i; s.mark = c.i; if (s.pins < s.max || fresh1) s.events.push({ k: 'bench', x, y }); s.pins = s.max; s.save = freeze(s); }
+    if (c.kind === 'bench' && s.mode === 'play' && !s.boss) { s.events.push({ k: 'bench', x, y, news: s.mark !== c.i || s.pins < s.max }); s.mark = c.i; s.pins = s.max; s.save = freeze(s); }
     if (!s.boss && inArena(p, x, y, p.lock.keeper ? 0 : 1)) { L.bar = null; L.grid = null; wake(p, s); }
   }
   if (s.check && s.mode === 'play' && !s.boss) { s.check = false; const w = wants(p, L, tile(o)); if (w) { s.events.push({ k: w[1] ? 'press' : 'release', dial: w[0] }); change(p, s, [w]); } }

@@ -34,7 +34,9 @@ void main(){
     vec2 p = uv * 3.4; p.x += mod(floor(p.y), 2.) * .5; vec2 i = floor(p), d = fract(p) - .5; float f = clamp(1.5 - fwidth(p.x) * 5., 0., 1.), r = length(d), a = atan(d.y, d.x), wedge = pow(abs(cos(a - .9 + i.x * .13 + i.y * .21)), 3.); base *= .58 + (.62 * wedge * smoothstep(.62, .1, r) + .07 * sin(r * 70.)) * f + .22 * (1. - f); base *= 1. - .30 * f * smoothstep(.44, .52, r); n = normalize(n + vec3(d.x, 0., d.y) * .05 * f); vec2 t = abs(fract(uv - .5) - .5); base *= 1. - .45 * smoothstep(.022, .0, min(t.x, t.y)); met = 1.; g = .7; }
   else if (made == 4) { met = 1.; g = max(g, .55); }
   else if (made == 5) extra += base * glow;
-  else if (made == 6) { float a = vn(uv * 2.1 + vec2(time * .35, time * .2)), b = vn(uv * 3.7 - vec2(time * .3, -time * .24)); n = normalize(vec3((a - .5) * .5, 1., (b - .5) * .5)); base *= .55 + .5 * a * b; extra += base * smoothstep(.02, .0, abs(a - b)) * .35; g = 1.25; }
+  else if (made == 6) { // still water: a thin bright net of light that drifts and never closes up
+    vec2 q = uv * .9 + .35 * vec2(vn(uv * .8 + time * .12), vn(uv * .8 + 9. - time * .1)); float a = vn(q * 1.6 + time * .10), b = vn(q * 1.6 + 5. - time * .08), net = pow(1. - abs(a - b), 14.);
+    n = normalize(vec3((a - .5) * .03, 1., (b - .5) * .03)); base *= .62 + .2 * a; extra += base * net * .55; g = 1.; }
   else if (made == 7) { float s = vn(vec2(uv.x * 2.2, uv.y * 26.)); base *= .72 + .5 * s; g = .5; }
   else if (made == 8) base *= .93 + .14 * vn(uv * 40.);
   else if (made == 10) { // a floor that carries you: arrows run along it, uv.y the way it goes

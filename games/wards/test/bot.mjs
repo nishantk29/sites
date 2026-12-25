@@ -64,10 +64,14 @@ export function fight(p, s, mind) {
   return best.m;
 }
 
-export function play(n, { most = 60 * 60 * 14, pins = 5 } = {}) {
+// what it would do now: { x, y, use, tool }. mind: an empty object at the start, then its own notes
+export const hands = (p, s, mind) => ({ x: 0, y: 0, ...(s.mode !== 'play' ? {} : s.boss ? fight(p, s, mind) : rooms(p, s, mind)) });
+
+// each: called after every step with the state and what was pressed; true stops it
+export function play(n, { most = 60 * 60 * 14, pins = 5, each } = {}) {
   const p = read(LOCKS[n - 1]), s = begin(p, { pins }), mind = {}; let k = 0, met = 0, wounds = 0, falls = 0;
-  for (; k < most && s.mode !== 'won' && !mind.lost; k++) { if (s.boss && !met) met = s.t; const h = s.mode !== 'play' ? {} : s.boss ? fight(p, s, mind) : rooms(p, s, mind); step(p, s, { x: 0, y: 0, ...h }); for (const e of s.events) { if (e.k === 'hurt') wounds++; if (e.k === 'lost') falls++; if (e.k === 'again') { mind.plan = null; } } if (process.env.TRACE && s.t % process.env.TRACE === 0) console.log(s.t, s.odo.x.toFixed(1), s.odo.y.toFixed(1), s.pins, s.boss ? `${s.boss.as || s.boss.kind} ${s.boss.hp} ${s.boss.mode} ${s.boss.t}` : JSON.stringify(mind.plan?.[0])); }
+  for (; k < most && s.mode !== 'won' && !mind.lost; k++) { if (s.boss && !met) met = s.t; const h = hands(p, s, mind); step(p, s, h); if (each?.(s, h)) break; for (const e of s.events) { if (e.k === 'hurt') wounds++; if (e.k === 'lost') falls++; if (e.k === 'again') { mind.plan = null; } } if (globalThis.process?.env.TRACE && s.t % process.env.TRACE === 0) console.log(s.t, s.odo.x.toFixed(1), s.odo.y.toFixed(1), s.pins, s.boss ? `${s.boss.as || s.boss.kind} ${s.boss.hp} ${s.boss.mode} ${s.boss.t}` : JSON.stringify(mind.plan?.[0])); }
   return { name: p.lock.name, won: s.mode === 'won', time: Math.round(s.t / 60), rooms: Math.round(met / 60), wounds, falls, hp: s.boss?.hp, stuck: mind.lost, plans: mind.plans, at: tile(s.odo), next: mind.plan?.[0] };
 }
 void copy;
-if (process.argv[1].endsWith('bot.mjs')) for (const n of process.argv.slice(2)) console.log(n, JSON.stringify(play(+n)));
+if (globalThis.process?.argv[1]?.endsWith('bot.mjs')) for (const n of process.argv.slice(2)) console.log(n, JSON.stringify(play(+n)));

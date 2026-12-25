@@ -13,10 +13,12 @@ const MARK = ['M32 12a20 20 0 1 0 .1 0z', 'M32 10 54 52H10z', 'M14 14h36v36H14z'
 
 function sheet() {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `700 100px Geist, system-ui, sans-serif`;
-  for (let i = 0; i < 26; i++) g.fillText(String.fromCharCode(65 + i), (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 100);
+  for (let i = 0; i < 26; i++) { g.setTransform(0.84, 0, 0, 1.2, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 106); g.fillText(String.fromCharCode(65 + i), 0, 0); } g.setTransform(1, 0, 0, 1, 0, 0); // drawn tall, since the floor is seen at a slant
   MARK.forEach((d, k) => { const i = 26 + k; g.save(); g.translate((i % 8) * 128, Math.floor(i / 8) * 128); g.scale(2, 2); g.fill(new Path2D(d)); if (k === 0) { g.fillStyle = '#000'; g.fill(new Path2D('M32 23a9 9 0 1 0 .1 0z')); } g.restore(); }); return c;
 }
 
+// keeps the view (that reaches `half` each way) from looking far past the edge of a lock
+const within = (v, half, before, after, n) => { const a = half - 0.5 - before, b = n - 0.5 + after - half; return a > b ? (a + b) / 2 : Math.min(b, Math.max(a, v)); };
 export function makeStage(canvas, { calm = false } = {}) {
   const gfx = painter(canvas, sheet()); if (!gfx) return null;
   const mine = new Shape(9000); let p = null, parts = [], things = null, light = null, wide = 1, tall = 1, under = 0, cam = null, sparks = [], jolt = 0, blob = null, gears = [], hoop = null, water = null, waters = [], go = 0, level = 1, last = null, sign = null;
@@ -59,7 +61,7 @@ export function makeStage(canvas, { calm = false } = {}) {
 
   function view(s, x, y, h, dt) {
     const b = s.boss && !s.boss.dead ? s.boss : null, port = tall > wide, half = b ? 6.7 : port ? 4.7 : 5.4, asp = wide / Math.max(1, tall - under), D = 24; let tx = x, ty = y; if (b) { const [ax, ay, aw, ah] = p.lock.arena, cx = ax + (aw - 1) / 2, cy = ay + (ah - 1) / 2; tx = near(x, cx, port ? 0.72 : 0.55); ty = near(y, cy, 0.5); }
-    const lens = Math.min(D * Math.max(0.42, asp) / half, D / (b ? 6.2 : 5.2)); if (!cam) cam = { x: tx, y: ty, h, lens }; const v = 1 - 0.90 ** dt; cam.x += (tx - cam.x) * v; cam.y += (ty - cam.y) * v; cam.h += (h - cam.h) * (1 - 0.93 ** dt); cam.lens += ((s.mode === 'turn' ? lens * 0.93 : lens) - cam.lens) * (1 - 0.95 ** dt); jolt *= 0.86 ** dt;
+    const lens = Math.min(D * Math.max(0.42, asp) / half, D / (b ? 6.2 : 5.2)); if (!b) { tx = within(tx, D * asp / lens, 1.2, 1.2, p.w); ty = within(ty, D / lens / 0.84, 2.4, 1.6, p.h); } if (!cam) cam = { x: tx, y: ty, h, lens }; const v = 1 - 0.90 ** dt; cam.x += (tx - cam.x) * v; cam.y += (ty - cam.y) * v; cam.h += (h - cam.h) * (1 - 0.93 ** dt); cam.lens += ((s.mode === 'turn' ? lens * 0.93 : lens) - cam.lens) * (1 - 0.95 ** dt); jolt *= 0.86 ** dt;
     const pitch = 1.0, sp = Math.sin(pitch), cp = Math.cos(pitch), X = cam.x + Math.sin(jolt * 61) * jolt * 0.10, Z = cam.y + Math.cos(jolt * 53) * jolt * 0.10, at = [X, cam.h + 0.3 + sp * D, Z + cp * D], f = [0, -sp, -cp], u = [0, cp, -sp];
     const V = new Float32Array([1, u[0], 0, 0, 0, u[1], -f[1], 0, 0, u[2], -f[2], 0, -at[0], -(u[1] * at[1] + u[2] * at[2]), f[1] * at[1] + f[2] * at[2], 1]), n = 8, z = 60, a = wide / tall, k = cam.lens * (tall - under) / tall, P = new Float32Array([k / a, 0, 0, 0, 0, k, 0, 0, 0, -under / tall, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
     return { eye: mat.mul(P, V), at, k };
