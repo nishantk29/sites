@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
+    "e2e": "node test/e2e/world-one.mjs",
     "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
