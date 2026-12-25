@@ -1,0 +1,56 @@
+{
+ "id": "sub:A33",
+ "story": [
+  [
+   "The name",
+   "Spring Street is named for a real spring of fresh water. It flowed into Lispenard’s Meadow, a swampy place near what is now Canal Street. In 1799, Aaron Burr’s water company dug the spring out to make a well.",
+   [
+    "mcny",
+    "song"
+   ]
+  ],
+  [
+   "The wrong station",
+   "A big mosaic by the stairs to the uptown platform shows a subway station, but a different one. Edith Kramer’s “New York Subway Station,” put up in 1994, shows the Lexington Avenue line at Union Square. She made a mosaic for the Union Square station too.",
+   [
+    "nycs",
+    "nyu",
+    "wiki"
+   ]
+  ],
+  [
+   "Closed exits",
+   "The station opened on September 10, 1932, with the city’s first Eighth Avenue trains. It once had exits at its north end, up to Prince and Charlton Streets. They are closed now. Under some of the old name signs, you can see where the exit arrows were tiled over.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "mcny": [
+   "Museum of the City of New York, What lies beneath New York",
+   "https://blog.mcny.org/2013/09/03/what-lies-beneath-new-york-the-minetta-brook"
+  ],
+  "song": [
+   "New York Songlines, Spring Street",
+   "http://www.nysonglines.com/spring.htm"
+  ],
+  "nycs": [
+   "nycsubway.org, New York Subway Station by Edith Kramer",
+   "http://www.nycsubway.org/perl/artwork_show?43"
+  ],
+  "nyu": [
+   "NYU Special Collections, Edith Kramer Papers",
+   "https://findingaids.library.nyu.edu/archives/mc_215"
+  ],
+  "wiki": [
+   "Wikipedia, Spring Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/Spring_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Spring Street (C, E)",
+   "https://subwaynut.com/ind/springc/index.php"
+  ]
+ }
+}

@@ -193,6 +193,15 @@ export function chooseMove(g, level = 'hard', opts = {}) {
 // freezes while the computer thinks. It is the same tree and the same random stream as chooseMove, so with `timed: false`
 // (an iteration limit) the two give the same move for the same seed.
 export async function chooseMoveAsync(g, level = 'hard', { yieldTo = (fn) => setTimeout(fn, 0), sliceMillis = 40, ...opts } = {}) {
+  // The slow part of a discard is the crib estimate of each pair it could throw. They are remembered, so making them one at a
+  // time first, with a yield between, gives the same answer without a freeze in the middle of the deal.
+  if (g.phase === 'discard' && level === 'hard') {
+    const ints = g.hands[g.turn].map(intOf);
+    for (let i = 0; i < ints.length; i += 1) for (let j = i + 1; j < ints.length; j += 1) {
+      cribEstimate(ints[i], ints[j]);
+      await new Promise((res) => yieldTo(res));
+    }
+  }
   const p = prepare(g, level, opts);
   if (p.move) return p.move;
   const s = createSearch(adapter, p.state, p.opts);

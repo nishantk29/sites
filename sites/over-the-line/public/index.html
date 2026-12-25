@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
+function ok(t){return t==='light'||t==='dark'?t:null}
+function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
+function put(v,age){var h=location.hostname;document.cookie=K+'='+v+(/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'')+'; Path=/; '+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}
+function save(t){put(t,'Max-Age=31536000');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function forget(){put('','Max-Age=0');if(ls)try{ls.removeItem(K)}catch(e){}d.removeAttribute('data-theme')}
+function dev(){return d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function cur(){return d.getAttribute('data-theme')||dev()}
+function apply(t){if(t)d.setAttribute('data-theme',t)}
+function bar(){var e=document.querySelector('.nk-top,.f-header'),s=document.querySelectorAll('meta[name=theme-color]'),c,i,x;
+for(;e;e=e.parentElement){c=getComputedStyle(e).backgroundColor;if(!/^transparent|, 0\)$|\/ 0\)$/.test(c))break}
+if(!e){if(!d.getAttribute('data-theme'))return;c=getComputedStyle(d).backgroundColor}
+if(c[0]!=='r'){x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);c='rgb('+x.getImageData(0,0,1,1).data.slice(0,3)+')'}
+if(!s.length){x=document.head.appendChild(document.createElement('meta'));x.name='theme-color';s=[x]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',c);s[i].removeAttribute('media')}}
+function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
+for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
+s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',o?(n===o?'all':'not all'):'(prefers-color-scheme: '+n+')')}
+bar()}
+function later(){sync();setTimeout(bar,400)}
+var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
+document.addEventListener('DOMContentLoaded',later);
+addEventListener('pageshow',function(e){if(e.persisted){d.removeAttribute('data-theme');apply(saved());later()}});
+try{new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('data-theme',n);save(n)}sync()});
+})();</script><!-- /nk-theme -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Over the Line: check a football claim</title>
+<meta name="description" content="Type a Premier League claim and see if it is true, with the numbers drawn on a pitch.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d4427">
+<meta name="theme-color" content="#06240f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nk-header {"name":"Over the Line","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"menu":true} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/favicon-dark.svg"><img class="nk-top__icon" src="/favicon.svg" alt="" width="32" height="32"></picture><span class="nk-top__name">Over the Line</span></a><button type="button" class="nk-nav-btn" popovertarget="nk-nav" aria-label="Site menu" title="Menu"><svg class="nk-nav-btn__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nk-nav" id="nk-nav" popover aria-label="Site menu"><a class="nk-nav__home" href="/"><svg class="nk-nav__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span>Home</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span class="nk-family-link__label">All sites</span></a><button type="button" class="nk-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><svg class="nk-theme-toggle__moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><svg class="nk-theme-toggle__sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg></button><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg><span>Help</span></a></nav></div></header><!-- /nk-header -->
+<main id="main">
+<div id="home">
+<section class="top">
+  <div class="top__say">
+    <h1>Is that true, or just loud?</h1>
+    <p class="lead">Type a Premier League claim. Every result since 1992 decides it.</p>
+    <form class="ask" id="ask1">
+      <label for="q1" class="visually-hidden">The claim</label>
+      <div class="ask__row"><input id="q1" name="q" type="text" maxlength="160" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" placeholder="City will win the league"><button class="nk-btn nk-btn--primary" type="submit">Check it</button></div>
+    </form>
+    <noscript><p>The checking happens in your browser, so this page needs JavaScript switched on.</p></noscript>
+  </div>
+  <div class="cam"><canvas id="cam1" role="slider" tabindex="0" aria-label="The ball and the goal line" aria-valuemin="-75" aria-valuemax="62" aria-valuenow="0"></canvas><p id="call"></p></div>
+</section>
+<section class="off"><div class="in stack">
+  <h2>Start an argument</h2>
+  <ul class="claims claims--big">
+    <li><a href="/?q=Man+United+will+win+the+league">Man United will win the league</a></li>
+    <li><a href="/?q=The+team+top+at+Christmas+always+wins+the+league">The team top at Christmas always wins the league</a></li>
+    <li><a href="/?q=Arsenal+will+win+the+league">Arsenal will win the league</a></li>
+    <li><a href="/?q=Teams+bottom+at+Christmas+go+down">Teams bottom at Christmas go down</a></li>
+  </ul>
+</div></section>
+<section class="band"><div class="in band__in band__in--two" id="now"></div></section>
+<section class="off"><div class="in stack">
+  <h2>More to argue about</h2>
+  <div class="topics">
+  <div><h3>Titles</h3><ul class="claims">
+    <li><a href="/?q=Man+United+have+won+the+most+league+titles">Man United have won the most league titles</a></li>
+    <li><a href="/?q=You+need+90+points+to+win+the+league">You need 90 points to win the league</a></li>
+    <li><a href="/?q=Defence+wins+titles">Defence wins titles</a></li>
+    <li><a href="/?q=Leicester+were+bottom+at+Christmas">Leicester were bottom at Christmas</a></li>
+  </ul></div>
+  <div><h3>Going down</h3><ul class="claims">
+    <li><a href="/?q=40+points+keeps+you+up">40 points keeps you up</a></li>
+    <li><a href="/?q=Teams+bottom+at+Christmas+go+down">Teams bottom at Christmas go down</a></li>
+    <li><a href="/?q=Promoted+teams+go+straight+back+down">Promoted teams go straight back down</a></li>
+    <li><a href="/?q=Ipswich+will+be+relegated">Ipswich will be relegated</a></li>
+  </ul></div>
+  <div><h3>Rivals</h3><ul class="claims">
+    <li><a href="/?q=Arsenal+always+beat+Spurs">Arsenal always beat Spurs</a></li>
+    <li><a href="/?q=Chelsea+have+won+more+titles+than+Arsenal">Chelsea have won more titles than Arsenal</a></li>
+    <li><a href="/?q=Liverpool+will+finish+above+Man+United">Liverpool will finish above Man United</a></li>
+    <li><a href="/?q=Man+City+beat+Man+United+6-1">Man City beat Man United 6-1</a></li>
+  </ul></div>
+  <div><h3>Players</h3><ul class="claims">
+    <li><a href="/?q=Kane+has+scored+more+goals+than+Rooney">Kane has scored more goals than Rooney</a></li>
+    <li><a href="/?q=Haaland+will+win+the+Golden+Boot">Haaland will win the Golden Boot</a></li>
+    <li><a href="/?q=Salah+stays+on+the+right+wing">Salah stays on the right wing</a></li>
+    <li><a href="/?q=Salah+scores+against+everyone">Salah scores against everyone</a></li>
+  </ul></div>
+  <div><h3>Managers</h3><ul class="claims">
+    <li><a href="/?q=Klopp+won+the+league+with+Liverpool">Klopp won the league with Liverpool</a></li>
+    <li><a href="/?q=Ferguson+won+13+Premier+League+titles">Ferguson won 13 Premier League titles</a></li>
+    <li><a href="/?q=Fergie+time+was+real">Fergie time was real</a></li>
+    <li><a href="/?q=A+new+manager+bounce+is+real">A new manager bounce is real</a></li>
+  </ul></div>
+  <div><h3>Old sayings</h3><ul class="claims">
+    <li><a href="/?q=2-0+is+the+most+dangerous+lead">2-0 is the most dangerous lead</a></li>
+    <li><a href="/?q=Home+advantage+is+a+myth">Home advantage is a myth</a></li>
+    <li><a href="/?q=The+first+goal+wins+the+game">The first goal wins the game</a></li>
+    <li><a href="/?q=VAR+has+led+to+more+penalties">VAR has led to more penalties</a></li>
+  </ul></div>
+  </div>
+</div></section>
+</div>
+<div id="answer" class="answer" hidden>
+<section class="top">
+  <div class="top__say">
+    <form class="ask" id="ask2">
+      <label for="q2" class="visually-hidden">The claim</label>
+      <div class="ask__row"><input id="q2" name="q" type="text" maxlength="160" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" placeholder="City will win the league"><button class="nk-btn nk-btn--primary" type="submit">Check it</button></div>
+    </form>
+    <h1 class="verdict" id="verdict" tabindex="-1" aria-live="polite"></h1>
+    <p class="say" id="say"></p>
+    <p class="read" id="read"></p>
+  </div>
+  <div class="cam"><canvas id="cam2" aria-hidden="true"></canvas></div>
+</section>
+<section class="tune" aria-label="How to tell it"><div class="in">
+  <fieldset><legend>Football</legend><label><input type="radio" name="football" value="1"><span>New to it</span></label><label><input type="radio" name="football" value="2"><span>I follow it</span></label><label><input type="radio" name="football" value="3"><span>Obsessed</span></label></fieldset>
+  <fieldset><legend>Detail</legend><label><input type="radio" name="detail" value="1"><span>Short</span></label><label><input type="radio" name="detail" value="2"><span>Normal</span></label><label><input type="radio" name="detail" value="3"><span>Everything</span></label></fieldset>
+</div></section>
+<div id="body"></div>
+</div>
+</main>
+<script type="module" src="/js/app.js"></script>
+<!-- nk-footer {"credits":"over-the-line"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#over-the-line">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
+</body>
+</html>

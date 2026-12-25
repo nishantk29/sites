@@ -1,0 +1,59 @@
+{
+ "id": "sub:221",
+ "story": [
+  [
+   "The Hub",
+   "The streets around this station are called the Hub. Two train lines, one above the street and one below, met trolley lines at this corner in the early 1900s. Shops followed, and the name stuck.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ],
+  [
+   "Up to the El",
+   "The subway station opened on July 10, 1905. Elevated trains had stopped above it since 1887, and riders could change between the two for free. The elevated line closed in April 1973. In 1999, two tiled signs pointing to it were still down here, behind a locked door.",
+   [
+    "wiki",
+    "el",
+    "fny"
+   ]
+  ],
+  [
+   "Tickets worth 50 cents",
+   "A bus took over from the elevated trains. Riders got a free paper transfer between the bus and the subway, which was rare then. Some people sold their transfers to others for 50 cents. The paper ones ended in 1997, after the MetroCard arrived.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Suns, earths and faces",
+   "The bright mosaics are by José Ortega, from 1996. They are called “Una Raza, Un Mundo, Universo,” which means “One Race, One World, One Universe.” Ortega used circles again and again, for the sun, the earth and the human face.",
+   [
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Third Avenue–149th Street station",
+   "https://en.wikipedia.org/wiki/Third_Avenue%E2%80%93149th_Street_station"
+  ],
+  "el": [
+   "The New York Times, Third Ave. El Reaches the End, 1973",
+   "https://www.nytimes.com/1973/04/29/archives/third-ave-e1-reaches-the-end-of-its-long-noisy-blighted-nostalgic.html"
+  ],
+  "fny": [
+   "Forgotten New York, Remains of the Third Ave. El, 1999",
+   "https://forgotten-ny.com/1999/01/remains-of-the-third-ave-el-gone-in-manhattan-since-1955-and-in-the-bronx-since-1973-a-couple-of-artifacts-are-still-there-to-remind-us-it-was-once-there"
+  ],
+  "nut": [
+   "The SubwayNut, 3 Av-149 St",
+   "https://subwaynut.com/irt/3n2/index.php"
+  ],
+  "mta": [
+   "MTA Arts & Design, Una Raza, Un Mundo, Universo",
+   "https://www.mta.info/agency/arts-design/collection/una-raza-un-mundo-universo"
+  ]
+ }
+}

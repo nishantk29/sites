@@ -106,6 +106,54 @@ body.f-std{--f-band:#3A0F08}
   .tt-face__time{height:14rem}
   .tt-pad,.tt-pick--on{min-height:22rem}
 }
+/* ---- the timer's colour drains with the time left, so the other side of the table sees it without reading ---- */
+.tt-face{position:relative;isolation:isolate;overflow:hidden;background:color-mix(in srgb,var(--seat) 68%,var(--seat-far))}
+.tt-face__level{position:absolute;inset:0;z-index:-1;background:var(--seat);transform-origin:50% 100%}
+.tt-face--over{background:var(--seat-ink)} .tt-face--over .tt-face__level{display:none}
+
+/* ---- who starts: every player's colour, on the band ---- */
+.tt-pick:not(.tt-pick--on),.tt-pad:not(.tt-pad--won){background:var(--f-band);color:#FFF}
+.tt-pick{box-sizing:border-box}
+.tt-pick__dots,.tt-pad__rings{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s3);max-width:22rem}
+.tt-pick__dots{margin-top:var(--f-s4)} .tt-pick__dots i{width:44px;height:44px;border-radius:var(--f-r-round);background:var(--seat)}
+.tt-pad{align-content:center;gap:var(--f-s5);padding:var(--f-s4);box-sizing:border-box}
+.tt-pad__rings{pointer-events:none} .tt-pad__rings i{width:64px;height:64px;border-radius:var(--f-r-round);border:6px solid var(--seat);box-sizing:border-box}
+.tt-pad:has(.tt-finger) .tt-pad__rings{visibility:hidden}
+.tt-pad__hint{font-size:var(--f-fs-h3)}
+
+/* ---- sheets: rounded, no frame, and the button that saves stays in view ---- */
+.tt-sheet.f-sheet{border:0;border-radius:var(--f-r-sheet) var(--f-r-sheet) 0 0}
+.tt-sheet::backdrop{background:rgb(0 0 0 / .6)}
+.tt-sheet .f-sheet__close{border:0;border-radius:var(--f-r-card);background:color-mix(in srgb,var(--f-ink) 12%,transparent);padding:0 var(--f-s4)}
+/* The foot covers the sheet's own bottom padding, so no row shows under the button. */
+.tt-foot{--foot:calc(var(--f-s5) + env(safe-area-inset-bottom));display:grid;position:sticky;bottom:calc(-1 * var(--foot));margin-bottom:calc(-1 * var(--foot));padding:var(--f-s2) 0 var(--foot);background:var(--f-bg)}
+@media (min-width:48rem){.tt-sheet.f-sheet{border-radius:var(--f-r-sheet)}}
+.tt-quick .tt-btn{font-size:var(--f-fs-h3)}
+
+/* ---- every size uses its height: the bands, the clock and the pad grow to fill it ---- */
+@media (max-width:59.99rem) and (orientation:portrait){
+  .tt-face{min-height:max(15rem,calc(100svh - var(--f-header-h) - 13rem));border-radius:0;margin-inline:calc(-1 * var(--f-s4));width:auto}
+  .tt-pad,.tt-pick,.tt-pick--on{min-height:max(15rem,calc(100svh - var(--f-header-h) - 13rem));border-radius:0;margin-inline:calc(-1 * var(--f-s4))}
+}
+@media (orientation:portrait) and (max-height:40rem){.tt-face{padding-block:var(--f-s4)} .tt-face__time{height:24svh}}
+@media (min-width:48rem) and (max-width:59.99rem) and (min-height:60rem){
+  .tt-seat{min-height:min(9rem,8svh)}
+  .tt--timer .tt-face,.tt--first :is(.tt-pad,.tt-pick,.tt-pick--on){min-height:56svh}
+  .tt-face__time{height:18rem}
+  .tt--score .tt-side{grid-template-columns:repeat(3,1fr)} .tt--first .tt-side{grid-template-columns:1fr 1fr} .tt--score .tt-side > :is(.tt-label,.tt-note,.f-btn--primary,.tt-history),.tt--first .tt-side > :is(.f-btn--primary,.tt-order,.tt-note){grid-column:1 / -1}
+}
+@media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .tt-seat{padding-inline:var(--f-s3)} .tt-seat__name{font-size:var(--f-fs-lead)} .tt-seat__total{font-size:var(--f-fs-h1)}
+  .tt-pad,.tt-pick,.tt-pick--on{min-height:max(12rem,calc(100svh - var(--f-header-h) - 7rem));gap:var(--f-s3);padding:var(--f-s3)}
+  .tt-pad__rings{gap:var(--f-s2)} .tt-pad__rings i{width:44px;height:44px}
+}
+@media (min-width:60rem) and (min-height:36.01rem) and (max-width:104.99rem){
+  .tt{min-height:calc(100svh - var(--f-header-h));grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+  .tt-seats{align-content:stretch;grid-auto-rows:minmax(120px,1fr)} .tt-seats li{display:grid}
+  .tt-face,.tt-main > *{min-height:0;height:100%} .tt-main{align-content:stretch} .tt-pick--on{min-height:0}
+  .tt-face__time{height:min(44svh,24rem);max-width:none}
+  .tt--timer .tt-used li{min-height:28px}
+}
 @media (prefers-reduced-motion:no-preference){
   .tt-finger{animation:tt-land .28s var(--f-ease)}
   .tt-finger--lost{transition:opacity .28s var(--f-ease)}

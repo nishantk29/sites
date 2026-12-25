@@ -52,10 +52,18 @@ export function screen(lead, side, { play = false, top = null, h1 = true, cls = 
     h('div', { class: 'f-pane f-pane--side' }, side));
 }
 
+// A closed panel (Host tools, Phone settings) is only filled when someone opens it: every move redraws the screen, and
+// building panels nobody is looking at made a new question hitch on a slow phone.
+export function panel(label, fill) {
+  let filled = false;
+  const box = h('details', { class: 'tools' }, h('summary', { onclick: () => { if (!filled) { filled = true; box.append(...[fill()].flat()); } } }, label));
+  return box;
+}
+
 // The in-game screens are a scene and what to press: the scene is the night-blue wall the ladders lean on, running straight
 // on from the top bar; the buttons are on the page below it, or beside it on a laptop. `more` is what is seldom needed.
 export function scene(stage, ground, { cls = '', more = null } = {}) {
-  return h('main', { id: 'main', class: `tr${cls ? ` ${cls}` : ''}` },
+  return h('main', { id: 'main', class: `tr${ground ? '' : ' no-ground'}${cls ? ` ${cls}` : ''}` },
     h('div', { class: 'tr-stage' }, h('h1', { class: 'f-sr-only' }, 'Top Rung'), stage),
     ground ? h('div', { class: 'tr-ground' }, ground) : null,
     more ? h('div', { class: 'tr-more' }, more) : null);

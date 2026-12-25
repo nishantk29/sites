@@ -1,0 +1,66 @@
+{
+ "id": "sub:232",
+ "story": [
+  [
+   "Brooklyn’s first subway",
+   "The platforms for the 4 and 5 were the first subway station in Brooklyn. Early on January 9, 1908, just before 1 a.m., the first regular train came through the new tunnel under the East River. A crowd pushed down the stairs to ride the first public train back to Manhattan.",
+   [
+    "nyt08",
+    "nycsub14"
+   ]
+  ],
+  [
+   "Two bronze tablets",
+   "Look for two metal plaques on the mezzanine, set in mosaics of flowers. One marks the day the subway joined Manhattan and Brooklyn. On the platform walls below, blue, green and yellow plaques carry the letters BH inside a wreath. The city made these walls a landmark in 1979.",
+   [
+    "nps",
+    "lpc"
+   ]
+  ],
+  [
+   "Holding up the hall",
+   "The platforms for the 2 and 3 opened in 1919. New elevators opened in 2026 after a $106 million job. One street stair shared a wall with the supports of Borough Hall itself, so crews had to hold up the old building while they rebuilt it.",
+   [
+    "nycsub",
+    "eagle"
+   ]
+  ],
+  [
+   "The mosaic passage",
+   "In 2025 the artist ruby onyinyechi amanze covered 110 feet of the passage between the lines with mosaic. A being who is half leopard and half human dives, dances and rides along the walls with an alien. Some bits are mirrored.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt08": [
+   "The New York Times, Subway to Brooklyn Opened for Traffic, 1908",
+   "https://www.nytimes.com/1908/01/09/archives/subway-to-brooklyn-opened-for-traffic-first-regular-passenger-train.html"
+  ],
+  "nycsub14": [
+   "nycsubway.org, Ten Years of the Subway (1914)",
+   "https://www.nycsubway.org/wiki/Ten_Years_of_the_Subway_(1914)"
+  ],
+  "nps": [
+   "National Register of Historic Places, Borough Hall Subway Station (IRT)",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001022.pdf"
+  ],
+  "lpc": [
+   "NYC Landmarks Preservation Commission, IRT Subway System Underground Interior, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "nycsub": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "http://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "eagle": [
+   "Brooklyn Eagle, Borough Hall subway station is now fully ADA accessible, 2026",
+   "https://brooklyneagle.com/404020/brooklyns-borough-hall-subway-station-is-now-fully-ada-accessible"
+  ],
+  "art": [
+   "MTA Arts & Design, May Your Road Be Light and Fun",
+   "https://www.mta.info/agency/arts-design/collection/be-light-and-fun"
+  ]
+ }
+}

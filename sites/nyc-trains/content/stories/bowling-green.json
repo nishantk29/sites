@@ -1,0 +1,73 @@
+{
+ "id": "sub:420",
+ "story": [
+  [
+   "The name",
+   "The park upstairs really was a place for bowling. In 1733 the city leased the land for a green, at a rent of one peppercorn a year. A statue of King George III went up there in 1770. A crowd pulled it down on July 9, 1776. The fence built around it in 1771 is still standing.",
+   [
+    "plaque",
+    "parks",
+    "fence"
+   ]
+  ],
+  [
+   "The little house",
+   "A small brick and stone building in Battery Park leads down to the station. It opened with the subway here in 1905. Heins & LaFarge, who designed the first subway stations, drew it in a grand French style. The city made it a landmark on November 20, 1973.",
+   [
+    "lpc",
+    "hdc",
+    "wiki"
+   ]
+  ],
+  [
+   "The unused platform",
+   "From the south end of the downtown platform, you can see another platform across a track. From 1909 a train of two or three cars went back and forth from there to South Ferry, one stop away. The shuttle ended in February 1977. Its platform has been empty since.",
+   [
+    "brennan",
+    "fny"
+   ]
+  ],
+  [
+   "Red all over",
+   "The station is one of the oldest in the city, but it does not look it. In the 1970s, builders took out the first mosaic walls and put up bright red tile. A new platform for uptown trains was added in 1978.",
+   [
+    "wiki",
+    "brennan"
+   ]
+  ]
+ ],
+ "sources": {
+  "plaque": [
+   "NYC Parks, Bowling Green Fence plaque",
+   "https://www.nycgovparks.org/parks/bowling-green/monuments/139"
+  ],
+  "parks": [
+   "NYC Parks, The Oldest Parks",
+   "https://www.nycgovparks.org/about/history/timeline/oldest-parks"
+  ],
+  "fence": [
+   "Landmarks Preservation Commission, Bowling Green Fence",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0548.pdf"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Battery Park Control House, 1973",
+   "http://s-media.nyc.gov/agencies/lpc/lp/0829.pdf"
+  ],
+  "hdc": [
+   "Historic Districts Council, Battery Park Control House",
+   "https://hdc.org/buildings/interborough-rapid-transit-system-battery-park-control-house"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Bowling Green",
+   "https://www.columbia.edu/~brennan/abandoned/bowling.html"
+  ],
+  "fny": [
+   "Forgotten New York, Greenwich Street Part 1",
+   "https://forgotten-ny.com/2018/02/greenwich-street-part-1"
+  ],
+  "wiki": [
+   "Wikipedia, Bowling Green station",
+   "https://en.wikipedia.org/wiki/Bowling_Green_station"
+  ]
+ }
+}

@@ -12,6 +12,7 @@ import {
   TARGET, KNOCK_MAX, GIN_BONUS, UNDERCUT_BONUS, LINE_BONUS,
 } from './engine.js';
 import { snapshot, play, dealDelays, STAGGER } from './card-table/motion.js';
+import { dress, arcHand, lifted, lift } from './card-table/faces.js';
 
 const app = document.getElementById('app');
 // Player-typed names go into the home's HTML, so they are escaped.
@@ -180,12 +181,12 @@ const screens = {
       startGame(mode, list);
     };
     paint();
-    return h('main', { class: 'screen gr-setup', id: 'main' },
+    return h('main', { class: 'screen gr-setup ft-setup', id: 'main' },
       h('h1', { class: 'gr-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, last ? 'Set up as last time. Change anything, or deal.' : `Ten cards each. First to ${TARGET} points wins the game.`),
       modeRow, note, names,
       levelBox(),
-      btn('Deal the cards', deal));
+      h('div', { class: 'ft-pin' }, btn('Deal the cards', deal)));
   },
 
   table: () => {
@@ -198,8 +199,9 @@ const screens = {
 
 function curtainScreen(seat) {
   const name = session.names[seat];
-  return h('main', { class: 'screen gr-curtain', id: 'main' },
+  return h('main', { class: 'screen gr-curtain ft-curtain', id: 'main' },
     h('div', { class: 'gr-curtain__panel' },
+      h('div', { class: 'ft-curtain__cards', 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div', { class: 'ct-card ct-card--back ct-card--static' }))),
       h('p', { class: 'gr-cap' }, 'Pass the phone'),
       h('h1', { class: 'gr-h1' }, `Hand to ${name}`),
       h('p', { class: 'f-text' }, 'Your opponent looks away. Your cards show once you lift the curtain.'),
@@ -276,7 +278,7 @@ function cardNode(card, { selected = false, tint = false, onTap = null, extra = 
   const corner = (cls) => h('span', { class: `ct-card__corner ${cls}`, 'aria-hidden': 'true' },
     h('span', { class: 'ct-card__rank' }, card.rank), h('span', { class: 'ct-card__suit' }, SUIT_GLYPH[card.suit]));
   node.append(corner('ct-card__corner--top'), h('span', { class: 'gr-pip', 'aria-hidden': 'true' }, SUIT_GLYPH[card.suit]), corner('ct-card__corner--bottom'));
-  return node;
+  return dress(node, card);
 }
 
 const backNode = (extra = '', attrs = {}) => h('div', { class: `ct-card ct-card--back ct-card--static gr-card gr-back${extra}`, role: 'img', 'aria-label': 'Face-down card', ...attrs });
@@ -286,7 +288,8 @@ function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
   const cw = parseFloat(getComputedStyle(box).getPropertyValue('--gr-cw')) || 72;
-  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: ROW_GAP });
+  const gap = parseFloat(getComputedStyle(box).getPropertyValue('--ct-gap'));
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: Number.isNaN(gap) ? ROW_GAP : gap });
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
@@ -294,6 +297,7 @@ function placeFan(box, nodes) {
     const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
     Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
+  arcHand(box, nodes, layout);
 }
 
 // The hand, melds first and then the loose cards. Cards in a meld are tinted so you can see what you have.
@@ -559,9 +563,10 @@ function scoreScreen() {
 
   return h('main', { class: 'screen gr-result-screen', id: 'main' },
     bar,
-    h('p', { class: 'gr-cap' }, over ? `Game over after ${plural(g.deals, 'deal')}` : `Deal ${g.deals} scored`),
+    h('div', { class: 'ft-headline' },
+      h('p', { class: 'gr-cap' }, over ? `Game over after ${plural(g.deals, 'deal')}` : `Deal ${g.deals} scored`),
     h('h1', { class: 'gr-h1' }, over ? `${youName(g.final.winner)} ${solo() && g.final.winner === 0 ? 'win' : 'wins'} the game` : headline),
-    h('p', { class: 'f-text' }, over ? `${headline}. ${why}` : why),
+    h('p', { class: 'f-text' }, over ? `${headline}. ${why}` : why)),
     panes,
     h('section', { class: 'gr-result', 'aria-label': 'Score' },
       h('dl', { class: 'gr-dl' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
@@ -575,6 +580,7 @@ function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
   const snap = snapshot(app);
+  const up = lifted(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
@@ -582,6 +588,7 @@ function show(name) {
   const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   play(app, snap, hints);
+  if (!hints) lift(app, up);
 }
 
 function go(name) {

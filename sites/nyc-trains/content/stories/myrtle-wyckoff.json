@@ -1,0 +1,59 @@
+{
+ "id": "sub:L17",
+ "story": [
+  [
+   "Trees and a family",
+   "Myrtle Avenue is named for the myrtles that once grew along it. Wyckoff Avenue is named for a Dutch family that came to Brooklyn in the 1600s. The two parts of the station used to split the name. The elevated stop was called Wyckoff Avenue and the underground one was called Myrtle Avenue.",
+   [
+    "myrtle",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Two boroughs",
+   "The border between Brooklyn and Queens runs along this part of Wyckoff Avenue. The L platform underground lies partly in each borough. The M platform overhead is entirely in Brooklyn.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Trains since 1889",
+   "Elevated trains first stopped at Wyckoff Avenue on July 20, 1889, a little east of the present M station. Trains moved to the present elevated tracks in the 1910s. The L platform underneath opened on July 14, 1928.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A sky in the ceiling",
+   "The round station house opened its doors on April 19, 2007. Light comes through its roof and reaches three floors down. Look up to see a mosaic of leaves, birds and butterflies by Cadence Giersbach. In the middle is a map of the city seen from above, with this station marked.",
+   [
+    "press",
+    "wiki",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "myrtle": [
+   "Myrtle Avenue Brooklyn Partnership, neighborhood history",
+   "https://myrtleavenue.org/about/history"
+  ],
+  "fny": [
+   "Forgotten New York, Wyckoff Avenue",
+   "https://forgotten-ny.com/2008/05/wyckoff-avenue-where-you-must-paint-fair"
+  ],
+  "wiki": [
+   "Wikipedia, Myrtle-Wyckoff Avenues station",
+   "https://en.wikipedia.org/wiki/Myrtle%E2%80%93Wyckoff_Avenues_station"
+  ],
+  "press": [
+   "MTA press release, April 19, 2007",
+   "https://web.archive.org/web/20190909001050/http://www.mta.info/press-release/nyc-transit/station-grows-brooklyn-new-myrtle-wyckoff-avenue-complex-opens"
+  ],
+  "art": [
+   "MTA Arts & Design, From Earth to Sky",
+   "https://mta.info/agency/arts-design/collection/from-earth-to-sky"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "sub:R13",
+ "story": [
+  [
+   "A misleading name",
+   "The station has no exit at the corner of Fifth Avenue and 59th Street. It lies at a slant under Grand Army Plaza. Trains come in under 59th Street and leave under 60th Street, so the platforms cross from one street to the other.",
+   [
+    "wiki",
+    "fny19",
+    "nycs"
+   ]
+  ],
+  [
+   "When it opened",
+   "The first trains came on September 1, 1919, and went only one stop farther, to Lexington Avenue. The tunnel to Queens was not ready. Trains began running through it on August 1, 1920.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Animals from the park",
+   "The glass mosaics of penguins, polar bears, parrots and monkeys are “Urban Oasis,” made by Ann Schaumburger in 1997. The Central Park Zoo is close by, and Schaumburger took photographs there to plan them. The animals are grouped in families.",
+   [
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "The hotel door",
+   "At the west end, a sign in the passage points to the Plaza Hotel. Beside the stairs is a locked double door, which the public cannot use. Hotel workers have a smaller door close by.",
+   [
+    "fny25"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Fifth Avenue–59th Street station",
+   "https://en.wikipedia.org/wiki/Fifth_Avenue%E2%80%9359th_Street_station"
+  ],
+  "fny19": [
+   "Forgotten New York, 5th Avenue station (reader’s comment on the layout)",
+   "https://forgotten-ny.com/2019/07/5th-avenue-station-bmt"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Broadway Line",
+   "https://nycsubway.org/wiki/BMT_Broadway_Line"
+  ],
+  "nut": [
+   "The SubwayNut, 5 Avenue/59 Street",
+   "http://subwaynut.com/bmt/5n/index.php"
+  ],
+  "mta": [
+   "MTA Arts & Design, Urban Oasis",
+   "https://www.mta.info/agency/arts-design/collection/urban-oasis"
+  ],
+  "fny25": [
+   "Forgotten New York, Subway to the Plaza, 2025",
+   "https://forgotten-ny.com/2025/07/subway-to-the-plaza"
+  ]
+ }
+}

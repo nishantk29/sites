@@ -1,0 +1,46 @@
+{
+ "id": "sub:706",
+ "story": [
+  [
+   "The crown",
+   "This area was first called West Flushing. People mixed it up with Flushing, the older town to the east. In 1872, it became Corona, the Latin word for crown. The plaza below the tracks took the name Corona Plaza in 1928.",
+   [
+    "parks",
+    "fny"
+   ]
+  ],
+  [
+   "The end of the line",
+   "When this station opened on April 21, 1917, the trains went no farther. Its name was Alburtis Avenue, after a street nearby. Stations along the new line were decorated, and 10,000 people came to hear a band in a Corona park. The next stop, 111th Street, opened in 1925.",
+   [
+    "dna",
+    "fny"
+   ]
+  ],
+  [
+   "Three names",
+   "The station has had three names. After Alburtis Avenue it was called 104th Street, and later 103rd Street-Corona Plaza. Some signs saying Alburtis Avenue were left in place and covered up.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Corona Plaza historical sign",
+   "https://www.nycgovparks.org/parks/corona-plaza/history"
+  ],
+  "fny": [
+   "Forgotten New York, Flushing Line Centennial, Part 4",
+   "https://forgotten-ny.com/2017/05/flushing-line-centennial-part-4"
+  ],
+  "dna": [
+   "DNAinfo, Happy 100th Birthday, 7 Train, 2017",
+   "https://www.dnainfo.com/new-york/20170421/corona/7-train-100th-birthday-extension-corona-grand-central"
+  ],
+  "wiki": [
+   "Wikipedia, 103rd Street-Corona Plaza station",
+   "https://en.wikipedia.org/wiki/103rd_Street%E2%80%93Corona_Plaza_station"
+  ]
+ }
+}

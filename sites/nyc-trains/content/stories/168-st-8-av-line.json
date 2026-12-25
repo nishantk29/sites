@@ -1,0 +1,50 @@
+{
+ "id": "sub:A09",
+ "story": [
+  [
+   "Built on top",
+   "The A and C station opened on September 10, 1932, on the first day of the city’s own subway. The 1 train had already been running far below for 26 years. The new station sits close to the street, so its builders had to make it above the older line.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "Swapped tracks",
+   "At most express stops, the local trains run on the outside tracks. Here they run on the inside ones, and the express uses the outside. South of the station, the express tracks drop down and pass below the local tracks.",
+   [
+    "wiki",
+    "museum"
+   ]
+  ],
+  [
+   "Color as a map",
+   "The maroon stripe on the walls was part of a code. On the new subway, the tile color changed at each express stop to help riders know where they were. This was the last express stop going uptown, so stations north of here were given maroon too.",
+   [
+    "wiki",
+    "tiles"
+   ]
+  ],
+  [
+   "The closed end",
+   "The passages at the south end once led out to 167th Street and to Mitchel Square Park. The park side closed in the 1980s for safety reasons, and the other side closed in 1992. Only subway workers use the space now.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 168th Street station",
+   "https://en.wikipedia.org/wiki/168th_Street_station_(New_York_City_Subway)"
+  ],
+  "tiles": [
+   "The New York Times, August 22, 1932 (headline)",
+   "https://www.nytimes.com/1932/08/22/archives/tile-colors-a-guide-in-the-new-subway-decoration-scheme-changes-at.html"
+  ]
+ }
+}

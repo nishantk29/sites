@@ -1,0 +1,41 @@
+{
+ "id": "sub:A28",
+ "story": [
+  [
+   "The buried stream",
+   "Workers digging this station found what was left of an old stream. It had started at Herald Square and flowed through the area. They sent the water into a sewer and laid waterproof concrete under the mezzanine. The new subway also had to cross above the tracks of Penn Station.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Why expresses stand apart",
+   "At most express stops you can step across the platform to change trains. Here the local trains have their own platforms at the sides, and the expresses share one in the middle. Planners expected big crowds, so they made changing trains harder on purpose.",
+   [
+    "nys",
+    "wiki"
+   ]
+  ],
+  [
+   "The circus downstairs",
+   "Eric Fischl’s mosaics from 2001 show a commuter who gets pulled into a circus of acrobats, animals and fire-breathers. The circus grows stranger, and then he comes out the other side. Fischl chose the subject because Madison Square Garden, right above, had hosted the circus for years.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 34th Street-Penn Station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Penn_Station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nys": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, The Garden of Circus Delights",
+   "https://mta.info/agency/arts-design/collection/garden-of-circus-delights"
+  ]
+ }
+}
