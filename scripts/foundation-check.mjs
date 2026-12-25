@@ -155,7 +155,8 @@ export function isSharedChrome(el, app = '') {
     if (el.startsWith('<footer class="nk-foot">')) {
       const credits = attr(el, /href="https:\/\/sites\.hatethespurs\.com\/credits\/#([^"]*)"/);
       const note = /<p class="nk-foot__note">([\s\S]*)<\/p><\/div><\/footer>$/.exec(el)?.[1] || '';
-      return sites.footer({ credits, note }) === el;
+      const name = attr(el, /<p class="nk-foot__name">([^<]*)<\/p>/) ?? '';
+      return sites.footer({ credits, note, name }) === el;
     }
   } catch { return false; }
   return false;

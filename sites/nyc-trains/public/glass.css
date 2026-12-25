@@ -1,0 +1,12 @@
+/* NYC Trains in glass (ds/css/glass.css has the shared part): glazed cobalt tile for the name and the menu, and at the page's end
+   the round lenses set in iron that let daylight through a New York sidewalk. */
+:root { --glass: #0a3192; --glass-deep: #0a2d87; --glass-r: 9px; }
+.nk-top .nk-top__name { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; }
+/* The tiled wall runs up to the top of the screen; --inset keeps the station's name clear of the glass. */
+body[data-glass="over"] { --inset: 60; --wall: calc(clamp(132px, 31svh, 340px) + 64px); }
+body[data-glass="over"]:not(.on-wall, .is-away) .hero { padding-top: var(--s8); }
+body[data-glass="over"] .browse-top { top: calc(env(safe-area-inset-top) + var(--s8)); }
+.nk-foot { background: #11151b; color: #eef3f8; }
+.nk-foot .nk-foot__art { height: clamp(168px, 25vw, 250px); }
+.nk-foot :is(.nk-foot__name, .nk-foot__made) { font-family: var(--font-display); font-weight: 400; }
+.nk-foot :is(.nk-foot__credit-link, .nk-foot__made) { color: #eef3f8; }

@@ -54,8 +54,10 @@ export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\
 // One compact row: Credits on the left (the app's anchor on the shared credits page), Made by hatethespurs on the right.
 // credits: the app's folder name, like "nyc-trains". note: an optional one-line attribution (trusted HTML written by
 // the app, may hold a link) shown at 15px under the row. Longer data-source notes belong on the credits page.
-export function footer({ credits, note = '' }) {
+// name: the site's name again above the row, for a site whose footer is its own picture in glass (css/glass.css).
+export function footer({ credits, note = '', name = '' }) {
   return `<footer class="nk-foot"><div class="nk-foot__in">`
+    + (name ? `<p class="nk-foot__name">${esc(name)}</p>` : '')
     + `<a class="nk-foot__credit-link" href="${CREDITS_URL}#${esc(credits)}">Credits</a>`
     + `<a class="nk-foot__made" href="${SITES_URL}">Made by hatethespurs</a>`
     + (note ? `<p class="nk-foot__note">${note}</p>` : '')
