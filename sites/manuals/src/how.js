@@ -26,16 +26,20 @@ import bulb from './how/smart-bulb.js';
 import mic from './how/microphone.js';
 import gameConsole from './how/game-console.js';
 import door from './how/door-sensor.js';
+import engine from './how/car-engine.js';
+import cooker from './how/pressure-cooker.js';
+import mower from './how/lawn-mower.js';
+import robot from './how/robot-vacuum.js';
 import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, gameConsole, phone, watch, laptop, printer, router, headphones, speaker, mic, camera, vacuum, microwave, cooler, thermostat, doorbell, door, bulb, plug, drill, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, fridge, dishwasher, television, gameConsole, phone, watch, laptop, printer, router, headphones, speaker, mic, camera, engine, vacuum, robot, microwave, cooker, cooler, thermostat, doorbell, door, bulb, plug, drill, mower, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
 export const howTitle = (h) => `How ${h.name} works`;
 
 // Group names that do not read well in the middle of a sentence as they are, and how many models a page lists.
-const KINDS = { tv: 'TV and game', dj: 'DJ and music', phones: 'phone and wearable' };
+const KINDS = { cars: 'car', tv: 'TV and game', dj: 'DJ and music', phones: 'phone and wearable' };
 const SHOWN = 8;
 
 // The whole drawing with its numbers on it, each a link to its step. public/ink/how-play.js moves the ink.
