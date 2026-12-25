@@ -70,7 +70,7 @@ void main(){
     g+=(vec2(noise(q*13.+time*2.3), noise(q*12.-time*2.1))-.5)*vec2(.02,.04)*fade*fade;
     vec3 N=normalize(vec3(-g.x,1.,-g.y)), r=reflect(d,N); r.y=abs(r.y)+.002;
     float fres=.2+.8*pow(1.-max(dot(-d,N),0.),4.);
-    c=mix(vec3(.03,.05,.11), vec3(.2,.23,.24), dawn)+sky(normalize(r))*min(fres*1.7,1.);
+    c=mix(vec3(.03,.05,.11)+vec3(.035,.06,.12)*smoothstep(30.,160.,dist), vec3(.2,.23,.24), dawn)+sky(normalize(r))*min(fres*1.7,1.);
     // The moon's road on the water: a soft gold wash, and broken coins of light where a ripple faces it.
     float mr=max(dot(r,MOON),0.), coin=smoothstep(.55,.8,noise(q*vec2(2.2,5.)+vec2(time*.7,-time*1.3)));
     c+=vec3(1.,.78,.42)*(pow(mr,300.)*1.6*(.3+coin)+pow(mr,40.)*.3*coin+pow(mr,9.)*.05)*night;
@@ -83,7 +83,7 @@ void main(){
     c+=vec3(.08,.07,.09)*smoothstep(half_-1.6,half_,across)*(.4+noise(q*2.5+vec2(time,0.)));
   } else {
     float grain=fbm(p.xz*.23), reed=noise(p.xz*vec2(5.,1.6)), wet=smoothstep(.5,.62,fbm(p.xz*.11+4.));
-    c=mix(vec3(.075,.07,.1), vec3(.2,.21,.17), dawn)*(.8+.9*grain)+vec3(.03,.045,.03)*reed*reed*(1.+2.*dawn);
+    c=mix(vec3(.08,.085,.14), vec3(.2,.21,.17), dawn)*(.7+1.1*grain)+vec3(.03,.045,.03)*reed*reed*(1.+2.*dawn);
     c+=vec3(.06,.05,.06)*smoothstep(half_+1.6,half_,across);
     // The road to Huarong: trodden mud through the marsh, with ruts and standing water that holds the sky.
     float road=abs((p.x+49.)*.6-(p.z+54.5)*.8), on=smoothstep(3.2,1.6,road)*smoothstep(-22.,-30.,p.z);
@@ -197,7 +197,7 @@ void main(){
   else if(m==40){ if(distance(eye,vW)<5.) discard; // the Red Cliffs: banded rock, a little redder where the fire shows it
     float st=noise(vec2(vW.x*.12, vW.y*2.2+noise(vW.xz*.35)*1.6)), crack=smoothstep(.025,.0,abs(noise(vec2(vW.x*1.3,vW.y*.12+vW.z*.2))-.5));
     base=mix(vec3(.08,.024,.02), vec3(.17,.05,.03), st)*(1.-crack*.5)*(.7+.3*noise(vW.xy*3.)); base=mix(base, vec3(.035,.05,.045), smoothstep(.6,.95,N.y)); }
-  else if(m==42){ base=vec3(.03,.04,.045)*(.6+.8*noise(vW.xz*.4)); }
+  else if(m==42){ base=vec3(.05,.06,.09)*(.4+1.2*fbm(vW.xz*.18)); }
   else if(m==41){ base=vec3(.1,.13,.09)*(.6+.8*noise(vW.xz*3.)); }
   base=mix(base,gold,gild);
   base=mix(base,vec3(.012,.008,.008),clamp(burn,0.,1.)*.85);
@@ -253,7 +253,7 @@ void main(){
   } else if(k==1||k==3){ // smoke, lit from below by what it comes from; and dust or spray kicked up
     float r=length(uv), n=fbm(uv*1.9+seed+vec2(0.,-time*.16)), n2=noise(uv*5.+seed*2.+vec2(time*.1,-time*.3));
     float a=smoothstep(1.,.1,r+(n-.5)*1.1+(n2-.5)*.25)*power;
-    vec3 under=vec3(.85,.26,.05)*smoothstep(.5,-1.,uv.y+(n-.5)*.8)*clamp(power*1.8,0.,1.);
+    vec3 under=vec3(.85,.26,.05)*smoothstep(.5,-1.,uv.y+(n-.5)*.8)*clamp(power*1.8,0.,1.)*(1.-dawn);
     vec3 col=k==1?(vec3(.05,.04,.06)*(.5+n)+under*(.5+.9*n2)+vec3(.1,.11,.16)*smoothstep(-.2,.9,uv.y)*n):mix(vec3(.2,.13,.11), vec3(.4,.4,.42), dawn)*(.6+.8*n);
     c=vec4(col*a,a*(k==1?.92:.8));
   } else if(k==2){ // a point of light and its halo; in the water, a streak broken by the ripples

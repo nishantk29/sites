@@ -163,7 +163,7 @@ export function stage(army, sets, soften, lights) {
     const strike = mode === 'wind' ? 0 : ramp(t, 62.5, 1.2) * (1 - ramp(t, 64, 4));
     if (strike > 0) for (let i = 0; i < 5; i++) { const x = -30 + i * 12; puff(x, 2, -9, 14 * strike, 0, 0.5 * strike, GLOW); kindle(x, -9, strike * 1.6); }
     // One great bank of smoke rolls north-west off the burning fleet and across the moon.
-    const pall = ramp(t, 63, 6) * (1 - 0.6 * ramp(t, 84, 12)) * (mode === 'wind' ? 0 : mode ? 0.3 : 1);
+    const pall = ramp(t, 63, 6) * (1 - ramp(t, 82, 7)) * (mode === 'wind' ? 0 : mode ? 0.3 : 1);
     if (pall > 0) for (let i = 0; i < 22; i++) {
       const age = (i / 22 + clock * 0.02) % 1, x0 = -46 + ((i * 37) % 92);
       puff(x0 + wind[0] * age * 70, 7 + age * 22 + (i % 3) * 3, -16 + wind[1] * age * 60, 16 + age * 26, i * 1.7, pall * 0.62 * Math.sin(Math.PI * age), SMOKE);
