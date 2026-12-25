@@ -44,7 +44,7 @@ function drive(T, s, c, h) {
 
   if (!c.air) {
     // ---- the engine, the hill and the brake
-    const top = topOf(c) * (c.tune || 1) + (c.push ? 7 : 0) + (c.tow > 40 ? 2.2 : 0), p = spot(road, c.s), along = (p.tx * fx + p.tz * fz), hill = p.slope * along;
+    const top = topOf(c) * (c.tune || 1) + (c.push ? 9 : 0) + (c.tow > 40 ? 2.2 : 0), p = spot(road, c.s), along = (p.tx * fx + p.tz * fz), hill = p.slope * along;
     if (s.t >= 0) {
       if (h.brake) v = v > 0.5 ? v - 24 * DT : Math.max(-5, v - 8 * DT);
       else if (!c.stun) v += (v < top ? K.pull * (c.push ? 1.9 : 1) * (1 - Math.max(0, v / top) ** 2.2) + (c.push ? 4 : 0) : Math.max(-9, (top - v) * 1.4)) * DT / (0.72 + heft(c) * 0.24);
@@ -54,7 +54,7 @@ function drive(T, s, c, h) {
     // ---- steering, and sliding: hold it into a bend and the cart turns harder than its tyres would; let go and it
     // shoots off. skid is only for the picture: how far the back has swung out
     if (!c.slide && h.slide && Math.abs(st) > 0.25 && v > 11 && !c.stun) { c.slide = Math.sign(st); c.charge = 0; ev('slide'); }
-    if (c.slide && (!h.slide || v < 9 || c.stun)) { const q = c.charge; if (!h.slide && q >= 34 && v > 9) { c.push = Math.max(c.push, q >= 80 ? 84 : 44); ev('push', { big: q >= 80 }); } c.slide = 0; c.charge = 0; }
+    if (c.slide && (!h.slide || v < 9 || c.stun)) { const q = c.charge; if (!h.slide && q >= 34 && v > 9) { c.push = Math.max(c.push, q >= 80 ? 104 : 56); ev('push', { big: q >= 80 }); } c.slide = 0; c.charge = 0; }
     const nimble = K.turn * (1 - full * 0.12) * clamp(v / 8, -0.6, 1) / (1 + Math.max(0, v) * 0.012);
     let w = st * 1.85 * nimble; if (c.slide) { w = (c.slide * 1.55 + st * 0.95) * nimble; c.charge += 1 + (st * c.slide > 0 ? 0.5 : 0); if (c.charge >= 34 && c.charge < 35.5) ev('spark'); }
     if (c.slip) w = w * 0.4 + Math.sin(s.t * 0.31 + c.n) * 1.5; if (frozen) w *= 0.92;
@@ -150,7 +150,7 @@ function use(T, s, c, ev) {
   if (id === 'flowers') put({ k: 'petals', s: on(-3.5), life: 330, r: 3.6 });
   if (id === 'ice') put({ k: 'ice', s: on(15), life: 560, r: 8, w: 3.6, d: clamp(c.d, -2, 2) });
   if (id === 'papers') put({ k: 'paper', s: on(2), life: 95, r: 1.3, v: Math.max(20, speed(c)) + 17, y: 1 });
-  if (id === 'coffee') { c.push = Math.max(c.push, 62); ev('push', { big: true, coffee: true }); }
+  if (id === 'coffee') { c.push = Math.max(c.push, 48); ev('push', { big: true, coffee: true }); }
   if (id === 'oranges') for (let i = 0; i < 5; i++) put({ k: 'orange', s: on(-2.2 - i * 0.5), d: c.d + (i - 2) * 0.75, life: 640, r: 0.95, v: 4 + (i % 3) * 1.4, vd: (i - 2) * 1.1 });
 }
 function drops(T, s, hands) {
@@ -162,10 +162,10 @@ function drops(T, s, hands) {
     for (const c of s.carts) {
       if (c.out || c.air || c.road !== q.road || (c.n === q.by && (q.k === 'paper' || q.k === 'ice' || q.age < 70))) continue;
       const u = past(road, c.s, q.s), l = c.d - q.d; if (q.k === 'ice' ? Math.abs(u) > q.r || Math.abs(l) > q.w : u * u + l * l > (q.r + 0.5) ** 2) continue; const mine = !!hands[c.n], ev = (k, o) => s.events.push({ k, n: c.n, by: q.by, x: c.x, y: c.y, z: c.z, ...o });
-      if (q.k === 'milk' && mine && !c.slip) { c.slip = 46; c.slide = 0; ev('slip'); }
+      if (q.k === 'milk' && mine && !c.slip) { c.slip = 46; c.slide = 0; ev('slip', { by: q.by }); }
       if (q.k === 'ice' && mine) { if (!c.iced && CARTS[c.kind].id !== 'ice') ev('iced'); c.iced = 6; }
       if (q.k === 'petals' && mine) { if (!c.blind) ev('petals'); c.blind = 110; c.vx *= 0.9965; c.vz *= 0.9965; }
-      if (q.k === 'paper') { if (mine) { c.stun = 40; c.slide = 0; c.charge = 0; c.push = 0; c.vx *= 0.72; c.vz *= 0.72; } ev('hit'); q.age = q.life; }
+      if (q.k === 'paper') { if (mine) { c.stun = 40; c.slide = 0; c.charge = 0; c.push = 0; c.vx *= 0.72; c.vz *= 0.72; } ev('hit', { by: q.by }); q.age = q.life; }
       if (q.k === 'orange') { if (mine) { c.slip = 26; c.slide = 0; c.vx *= 0.86; c.vz *= 0.86; } ev('squash'); q.age = q.life; }
     }
   }

@@ -5,7 +5,7 @@ import { savedGame } from './play.js';
 const YEARS = 20 * 365 * 24 * 3600 * 1000;
 export function makeProgress(storage) {
   const box = savedGame({ key: 'early-round', version: 1, maxAgeMs: YEARS, ...(storage ? { storage } : {}) });
-  const all = { tracks: {}, cart: 'milk', pace: 'steady', sound: true, music: true, help: true, ...(box.load() || {}) };
+  const all = { tracks: {}, cart: 'milk', pace: 'gentle', sound: true, music: true, help: true, ...(box.load() || {}) };
   const write = () => box.save(all);
   const of = (id) => (all.tracks[id] ||= { done: false, place: 0, time: 0, clean: false, own: 0, run: null });
   return {

@@ -10,7 +10,7 @@ export function readCart(T, l) {
   if (!T.roads[c.road] || Math.abs(c.x) > 2000 || Math.abs(c.z) > 2000 || Math.hypot(c.vx, c.vz) > 60) return null;
   c.s = Math.max(0, Math.min(T.roads[c.road].len - 0.01, c.s)); c.safe = Math.max(0, Math.min(T.len - 0.01, c.safe)); c.lap = Math.floor(c.gone / T.len); c.items = Math.max(0, Math.min(6, c.items)); return c;
 }
-export function readDrop(T, l) { if (!good(l, D.length + 3) || !KINDS[l[2]]) return null; const q = { id: l[0], by: l[1], k: KINDS[l[2]] }; D.forEach(([k, m], i) => { q[k] = l[i + 3] / m; }); if (!T.roads[q.road] || q.s < 0 || q.s > T.roads[q.road].len || q.life > 1300 || q.r > 9) return null; return q; }
+export function readDrop(T, l) { if (!good(l, D.length + 3) || !KINDS[l[2]]) return null; const q = { id: l[0], by: l[1], k: KINDS[l[2]] }; D.forEach(([k, m], i) => { q[k] = l[i + 3] / m; }); if (!T.roads[q.road] || q.s < 0 || q.s > T.roads[q.road].len || q.life > 1300 || q.r > 9) return null; if (q.k === 'paper') q.y = 1; return q; }
 // somebody else's cart: keep what we draw, and note how far it is from where they say, so that it slides over
 export function take(c, got) {
   const jump = Math.hypot(got.x - c.x, got.z - c.z) > 9 || got.out || c.out, { x, y, z, a } = c; Object.assign(c, got);

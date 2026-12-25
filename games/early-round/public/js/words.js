@@ -13,4 +13,4 @@ export const ICONS = {
 };
 export const nth = (n) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 export const time = (t) => { const s = t / 60, m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, '0')}`; };
-export const PACES = { gentle: { name: 'Gentle', tune: 0.88, skill: 0.35 }, steady: { name: 'Steady', tune: 0.945, skill: 0.75 }, quick: { name: 'Quick', tune: 1, skill: 1 } };
+export const PACES = { gentle: { name: 'Gentle', tune: 0.88, skill: 0.35, wait: 0.07 }, steady: { name: 'Steady', tune: 0.945, skill: 0.75, wait: 0.04 }, quick: { name: 'Quick', tune: 1, skill: 1, wait: 0 } };

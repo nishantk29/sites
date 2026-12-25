@@ -22,12 +22,12 @@ export function makeRace({ spec, mode = 'race', kinds, me = 0, names = [], host 
   const canvas = h('canvas', { class: 'er-view', role: 'img', 'aria-label': `${T.name}, seen from behind your cart` });
   const place = h('span', { class: 'er-place' }), lap = h('span', { class: 'er-lap' }), bar = h('div', { class: 'er-hud', role: 'status' }, place, lap);
   const pauseBtn = h('button', { class: 'er-pause', type: 'button', 'aria-label': 'Pause', onclick: () => pause() }, icon(ICONS.pause));
-  const mine = me == null ? null : CARTS[kinds[me]], how = h('p', { class: 'er-how' }), title = h('div', { class: 'er-title' }, h('h1', {}, T.name), h('p', {}, spec.line), how), count = h('div', { class: 'er-count', 'aria-live': 'assertive' }), sign = h('p', { class: 'er-sign', 'aria-live': 'polite' });
+  const mine = me == null ? null : CARTS[kinds[me]], how = h('p', { class: 'er-how' }), title = h('div', { class: 'er-title' }, h('h1', {}, T.name), how), count = h('div', { class: 'er-count', 'aria-live': 'assertive' }), sign = h('p', { class: 'er-sign', 'aria-live': 'polite' });
   const left = h('span', { class: 'er-left' }), useBtn = h('div', { class: 'er-use' }, mine ? icon(ICONS[mine.id]) : null, left, h('span', { class: 'er-word' }, mine?.item || '')), slideBtn = h('div', { class: 'er-slide' }, icon(ICONS.slide), h('span', {}, 'Slide')), wheel = h('div', { class: 'er-wheel', 'aria-hidden': 'true' }, h('i')), hint = h('div', { class: 'er-hint', 'aria-hidden': 'true' }, 'Steer here');
   const pads = h('div', { class: 'er-pads', 'aria-hidden': 'true' }, slideBtn, useBtn), card = h('section', { class: 'er-card', 'aria-labelledby': 'er-card-title', hidden: true }), map = plan(), list = me == null ? h('ol', { class: 'er-list' }) : null;
   const root = h('main', { class: 'er-play', id: 'main', tabindex: '-1' }, canvas, bar, map.el, list, pauseBtn, title, count, sign, wheel, hint, pads, card); if (me == null) { pads.hidden = hint.hidden = true; }
 
-  let s = begin(T, { kinds, wait: bench ? 60 : WAIT }), was = clone(s), stage = null, input = null, raf = 0, last = 0, acc = 0, clock = 0, state = 'play', hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', said = '', words = '', until = 0, ended = 0, padDown = false, focus = me ?? 0, focusAt = 0, finals = null, away = new Set(), left1 = '', since = 0, asked = false, heard = null;
+  let s = begin(T, { kinds, wait: bench ? 60 : WAIT }), was = clone(s), stage = null, input = null, raf = 0, last = 0, acc = 0, clock = 0, state = 'play', hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', said = '', words = '', until = 0, ended = 0, padDown = false, focus = me ?? 0, focusAt = 0, finals = null, away = new Set(), left1 = '', asking = 0, askAt = 0, heard = null;
   let ratio = Math.min(2, globalThis.devicePixelRatio || 1); const pacer = { n: 0, sum: 0, before: 0, full: ratio, settled: false }, gaps = [], work = [], fresh = [];
   const bots = kinds.map((_, n) => makeBot(T, n, { skill: P.skill, seed: seed + n * 31 })), guide = me == null ? null : makeBot(T, me, { skill: 0.7, seed: 5 }), run = mode === 'alone' ? makeRun() : null, best = mode === 'alone' ? openRun(progress.of(T.id).run) : null;
   s.carts.forEach((c) => { if (!human(c.n) && c.n !== me) c.tune = P.tune; });
@@ -48,36 +48,44 @@ export function makeRace({ spec, mode = 'race', kinds, me = 0, names = [], host 
   function frame(now) {
     raf = requestAnimationFrame(frame); const gap = last ? now - last : STEP; last = now;
     if (state === 'paused' || state === 'over') { const p = input.read().press; if (hands === 'pad' && p && !padDown) card.querySelector('.f-btn--primary')?.click(); padDown = p; if (state === 'paused' && !room) return; }
-    const t0 = performance.now(); acc += gap > 250 && !room ? STEP : Math.abs(gap - STEP) < 1.6 ? STEP : Math.min(gap, room ? 6000 : 250); let n = 0; const most = room ? 400 : 6; while (acc >= STEP - 0.01 && n++ < most) { acc -= STEP; advance(); } if (acc > STEP) acc = 0; if (state === 'off') return;
+    if (room && gap > 5000) asking = now + 1500; const t0 = performance.now(); acc += gap > 250 && !room ? STEP : Math.abs(gap - STEP) < 1.6 ? STEP : Math.min(gap, room ? 6000 : 250); let n = 0; const most = room ? 400 : 6; while (acc >= STEP - 0.01 && n++ < most) { acc -= STEP; advance(); } if (acc > STEP) acc = 0; if (state === 'off') return;
     clock += Math.min(gap, 100) / 1000; paint(Math.max(0, Math.min(1, acc / STEP)), Math.min(gap, 100) / STEP); keepPace(gap); if (bench) { gaps.push(gap); work.push(performance.now() - t0); }
   }
   function ask() {
-    const out = []; if (me != null) {
+    const out = []; if (me != null && !asking) {
       const c = s.carts[me], live = state === 'play' || !room && state !== 'paused' ? input?.read() || { ...REST } : { ...REST };
       if (c.done || room && state === 'paused') out[me] = bots[me](s); else { const g = all.help || hands === 'touch' && all.help !== false ? guide(s) : null; if (g && !c.slide && !live.slide) { live.steer += g.steer * 0.34 * (1 - Math.abs(live.steer)); if (g.brake && speed(c) > 14) live.brake = true; } out[me] = live; }
     }
-    if (host) s.carts.forEach((c) => { if (c.n !== me && (!human(c.n) || away.has(c.n))) { out[c.n] = bots[c.n](s); if (pace !== 'quick' && human(c.n)) out[c.n].use = false; } }); return out;
+    s.carts.forEach((c) => { if (drives(c.n)) { out[c.n] = bots[c.n](s); if (pace !== 'quick' && human(c.n)) out[c.n].use = false; } }); return out;
   }
+  // the computer's drivers ease off a little when they are a long way ahead of the people, except at quick
+  function ease() { const lead = Math.max(...s.carts.filter((c) => c.n === me || human(c.n)).map((c) => c.gone)); for (const c of s.carts) if (c.n !== me && !human(c.n)) c.tune = P.tune - Math.max(0, Math.min(1, (c.gone - lead) / 160)) * P.wait; }
   function advance() {
+    if (P.wait && s.t % 30 === 0 && s.t > 0) ease();
     was = clone(s); const h1 = ask(); step(T, s, h1); if (run && !s.carts[0].done) run.keep(s.carts[0], s.t);
     for (const e of s.events) {
       stage?.happen(e, s, focus); const near = e.n === focus || e.m === focus || e.n == null; if (near || ['hit', 'fall', 'push', 'wall'].includes(e.k) && Math.hypot(e.x - s.carts[focus].x, e.z - s.carts[focus].z) < 26) sound.hear(e); if (e.k === 'drop' && h1[e.n]) fresh.push(e.drop);
       if (e.n === me && ['hit', 'wall', 'fall'].includes(e.k)) navigator.vibrate?.(e.k === 'wall' ? 20 : 60); tellOf(e);
     }
     if (s.t === 1) title.dataset.gone = ''; if (s.events.some((e) => e.k === 'wake')) sound.parts(s.phase); if (s.t === 30) sound.parts(1);
-    const c = s.carts[focus]; sound.run(c.out ? 0 : speed(c), !!c.slide, groundKind(T, T.roads[c.road], c.s), !!c.air); if (room && s.t % SEND === 0) share(); watch(); tell();
+    const c = s.carts[focus]; sound.run(c.out ? 0 : speed(c), !!c.slide, groundKind(T, T.roads[c.road], c.s), !!c.air); if (room && s.t % (asking ? 1 : SEND) === 0) share(); watch(); tell();
     if (room && host && !finals) referee(); else if (!room && s.carts[me].done && ++ended === 130) finish();
   }
 
   // ---- with friends
-  function share(extra) { pass?.({ type: 'cart', d: [s.t, s.carts.filter((c) => c.n === me || host && (!human(c.n) || away.has(c.n))).map(packCart), fresh.splice(0, 12).map(packDrop), extra || 0] }); }
+  // A phone that has just opened the race, or slept through some of it, first asks the others how it stands.
+  const others = () => s.carts.filter((c) => c.n === me || drives(c.n)), drives = (n) => n !== me && (host || quiet()) && (!human(n) || away.has(n)), quiet = () => heard != null && s.t - heard > 150;
+  function share() { const at = performance.now(); if (asking) { if (at > asking) asking = 0; else if (at > askAt) { askAt = at + 250; pass?.({ type: 'cart', d: [s.t, [], [], 1] }); } return; } pass?.({ type: 'cart', d: [s.t, others().filter((c) => c.n === me || host).map(packCart), fresh.splice(0, 12).map(packDrop), 0] }); }
   function hear(m, from, isHost) {
-    const d = m.d; if (!Array.isArray(d) || !Array.isArray(d[1]) || !Array.isArray(d[2])) return; if (isHost && Number.isFinite(d[0]) && Math.abs(d[0] - s.t) > 24 && d[0] < 60 * 900) { const skip = d[0] - s.t; s.t = d[0]; if (skip > 180 && !asked && me != null) { asked = true; share(1); } }
-    if (isHost) heard = s.t;
-    for (const l of d[1]) { const got = readCart(T, l); if (!got || !s.carts[got.n]) continue; if (got.n === me) { if (isHost && asked && since++ === 0) { Object.assign(s.carts[me], got, { ex: 0, ez: 0, ea: 0 }); stage?.cut(); } continue; } if (got.n !== from && !(isHost && (!human(got.n) || away.has(got.n) || d[3] === 2))) continue; const c = s.carts[got.n], fin = !c.done && got.done; take(c, got); if (fin) s.done++; }
-    for (const l of d[2]) { const q = readDrop(T, l); if (q && (q.by === from || isHost) && !s.drops.some((o) => o.id === q.id && o.by === q.by) && s.drops.length < 90) { s.drops.push(q); s.next = Math.max(s.next, q.id + 1); stage && sound.hear({ k: 'drop', drop: q }); } }
-    // somebody who lost their page asks the Host where they were
-    if (host && d[3] === 1 && s.carts[from]) pass?.({ type: 'cart', d: [s.t, [packCart({ ...s.carts[from], lap: 0 })], [], 2] });
+    const d = m.d; if (!Array.isArray(d) || !Array.isArray(d[1]) || !Array.isArray(d[2]) || !Number.isFinite(d[0]) || d[0] < -WAIT || d[0] > 60 * 900) return;
+    if (d[3] === 1) { if (!asking && s.t > 0) pass?.({ type: 'cart', d: [s.t, s.carts.map(packCart), s.drops.slice(-40).map(packDrop), 2] }); return; }
+    const all = d[3] === 2; if (all && !asking) return; if (all) asking = 0; else if (asking) return;
+    if (all || isHost && Math.abs(d[0] - s.t) > 24 && s.t - d[0] < 240) s.t = d[0]; if (isHost) heard = s.t;
+    for (const l of d[1]) {
+      const got = readCart(T, l), c = got && s.carts[got.n]; if (!c || !all && (got.n === me || got.n !== from && !(isHost && (!human(got.n) || away.has(got.n))))) continue;
+      if (got.done && !c.done) s.done++; if (all) { Object.assign(c, got, { ex: 0, ez: 0, ea: 0 }); if (c.n === focus) stage?.cut(); } else take(c, got);
+    }
+    for (const l of d[2]) { const q = readDrop(T, l); if (q && (all || q.by === from || isHost) && !s.drops.some((o) => o.id === q.id && o.by === q.by) && s.drops.length < 90) { s.drops.push(q); s.next = Math.max(s.next, q.id + 1); } }
   }
   function referee() {
     const people = s.carts.filter((c) => human(c.n) && !away.has(c.n)); const first = Math.min(...people.map((c) => c.done || 1e9)); if (!people.length || people.every((c) => c.done && s.t > c.done + 100) || s.t > first + 60 * 45) { finals = true; pass?.({ type: 'end', order: s.order.map((n) => [n, s.carts[n].done]) }); }
@@ -93,12 +101,12 @@ export function makeRace({ spec, mode = 'race', kinds, me = 0, names = [], host 
   const say = (w, long = 130) => { words = w; until = s.t + long; };
   function tellOf(e) {
     if (e.k === 'lap' && e.n === me && e.lap === s.laps - 1) say('Last lap'); else if (e.k === 'wake' && me != null && s.t > 0) { const what = T.things.some((q) => q.wake === e.phase && q.k !== 'post') || T.roads.some((r) => r.wake === e.phase); if (what && words === '') say(e.phase === 2 ? 'The city is waking up' : 'It’s getting light. Mind the road'); }
-    if (e.n !== me || me == null) return; if (e.k === 'hit') say(`${who(e.by)}’s papers got you`); if (e.k === 'slip') say(`${who(e.by)}’s milk`, 80); if (e.k === 'petals') say('Petals', 70); if (e.k === 'fall') say('Back on the road in a moment', 70); if (e.k === 'push' && !e.coffee && !all.slid) { all.slid = true; progress.write(); say('That’s it. Let go of a slide to shoot off'); }
+    if (e.n !== me || me == null) return; if (e.k === 'done' && room) say(`Home ${nth(s.order.indexOf(me) + 1)}. Waiting for the others`, 60 * 60); if (e.k === 'hit') say(`${who(e.by)}’s papers got you`); if (e.k === 'slip') say(`${who(e.by)}’s milk`, 80); if (e.k === 'petals') say('Petals', 70); if (e.k === 'fall') say('Back on the road in a moment', 70); if (e.k === 'push' && !e.coffee && !all.slid) { all.slid = true; progress.write(); say('That’s it. Let go of a slide to shoot off'); }
   }
   const who = (n) => names[n] ?? (n == null ? 'Somebody' : CARTS[kinds[n]].driver);
   function tell() {
-    const c = s.carts[focus], at = s.order.indexOf(focus) + 1, l = Math.max(1, Math.min(s.laps, c.lap + 1)), now = `${at}/${l}/${c.items}/${s.t < 0}`;
-    if (now !== shown) { shown = now; place.textContent = mode === 'alone' ? '' : nth(at); place.hidden = mode === 'alone'; lap.textContent = s.laps > 1 ? `Lap ${l} of ${s.laps}` : 'One long lap'; left.textContent = c.items; useBtn.toggleAttribute('data-empty', !c.items); }
+    const c = s.carts[focus], at = s.order.indexOf(focus) + 1, l = Math.max(1, Math.min(s.laps, c.lap + 1)), now = `${at}/${l}/${c.items}/${focus}`;
+    if (now !== shown) { shown = now; place.textContent = mode === 'alone' ? '' : me == null ? who(focus) : nth(at); place.hidden = mode === 'alone'; lap.textContent = s.laps > 1 ? `Lap ${l} of ${s.laps}` : 'One long lap'; left.textContent = c.items; useBtn.toggleAttribute('data-empty', !c.items); }
     if (mode === 'alone' && s.t % 6 === 0) lap.textContent = `${s.laps > 1 ? `Lap ${l} of ${s.laps}, ` : ''}${time(Math.max(0, c.done || s.t))}`;
     const n = s.t < 0 && s.t >= -180 ? String(Math.ceil(-s.t / 60)) : s.t >= 0 && s.t < 50 ? 'Go' : ''; if (count.textContent !== n) count.textContent = n;
     let w = s.t < until ? words : ''; if (!w) { words = ''; if (me != null && s.t > 60 && s.t < 60 * 9 && !all.slid) w = hands === 'touch' ? 'In a bend, hold Slide. Let go to shoot off' : hands === 'pad' ? 'In a bend, hold A. Let go to shoot off' : 'In a bend, hold Space. Let go to shoot off'; } if (w !== said) { said = w; if (w) sign.textContent = w; sign.toggleAttribute('data-on', !!w); }
@@ -135,10 +143,10 @@ export function makeRace({ spec, mode = 'race', kinds, me = 0, names = [], host 
     if (!ready()) { on.noPicture(); return false; } root.dataset.hands = hands; input = makeInput({ root, wheel, slideBtn, useBtn, onPause: () => pause(), onKind: (k) => { hands = k; root.dataset.hands = k; } });
     look.observe(root); document.addEventListener('visibilitychange', hide); addEventListener('blur', blur); for (const n of ['pointerdown', 'keydown', 'touchend']) addEventListener(n, first);
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (state === 'off') return; pause(); cancelAnimationFrame(raf); }); canvas.addEventListener('webglcontextrestored', () => { if (state === 'off') return; ready(); paint(1, 1); raf = requestAnimationFrame(frame); });
-    for (const e of edges) e.inert = true; sound.open(); sound.wake(); sound.start(spec.hour); tell(); map.move(); paint(1, 1); root.focus({ preventScroll: true }); if (bench !== 'step') raf = requestAnimationFrame(frame); return true;
+    if (room) asking = performance.now() + 1500; for (const e of edges) e.inert = true; sound.open(); sound.wake(); sound.start(spec.hour); tell(); map.move(); paint(1, 1); root.focus({ preventScroll: true }); if (bench !== 'step') raf = requestAnimationFrame(frame); return true;
   }
   function close() { state = 'off'; cancelAnimationFrame(raf); look.disconnect(); input?.close(); sound.stop(); document.removeEventListener('visibilitychange', hide); removeEventListener('blur', blur); for (const n of ['pointerdown', 'keydown', 'touchend']) removeEventListener(n, first); for (const e of edges) e.inert = false; canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); }
   // For the browser checks (?bench): take n steps by hand, or read how long each picture took.
   const hand = { T, get s() { return s; }, get state() { return state; }, get focus() { return focus; }, bots, gaps, work, ratio: () => ratio, step(n, draw = true) { for (let i = 0; i < n && (state === 'play' || state === 'over' || room); i++) { advance(); clock += 1 / 60; } if (draw) paint(1, n); } };
-  return { root, bar, start, close, pause, hand, hear, over, gone(l) { away = new Set(l); }, lead(is) { host = is; }, me, busy: () => state === 'play' || state === 'paused', silent: () => room && !host && heard != null && s.t - heard > 150 };
+  return { root, bar, start, close, pause, hand, hear, over, gone(l) { away = new Set(l); }, lead(is) { host = is; }, me, busy: () => state === 'play' || state === 'paused' };
 }

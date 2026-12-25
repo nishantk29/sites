@@ -34,23 +34,23 @@ export function makeStage(canvas, { calm = false } = {}) {
     if (['wall', 'bump', 'hit', 'land'].includes(e.k) && (e.n === me || e.m === me)) jolt = calm ? 0 : Math.min(1, (e.hard || 8) / 14);
   }
 
-  // behind the cart and a little above it, turning a moment after it does
-  function view(c, s, dt, wideShot) {
+  // behind the cart and a little above it, turning a moment after it does. pose: a camera set by hand, for the pictures
+  function view(c, s, dt, wideShot, pose) {
     const v = Math.hypot(c.vx, c.vz), way = v > 3 && !c.out ? turnTo(c.a, Math.atan2(c.vz, c.vx), 0.45) : c.a; if (!cam || Math.hypot(cam.x - c.x, cam.z - c.z) > 40) cam = { x: c.x, y: c.y, z: c.z, a: way, far: 0, up: 0 };
     cam.a = turnTo(cam.a, way, 1 - 0.90 ** dt); cam.x = c.x; cam.z = c.z; cam.y += (c.y - cam.y) * (1 - (c.air ? 0.93 : 0.80) ** dt); cam.far += (clamp(v / 26, 0, 1.35) - cam.far) * (1 - 0.95 ** dt); jolt *= 0.86 ** dt;
-    const back = (upright ? 6.6 : 5.6) + cam.far * 1.3 + (wideShot ? 4 : 0), high = (upright ? 3.7 : 2.75) + (wideShot ? 2.5 : 0), cx = Math.cos(cam.a), cz = Math.sin(cam.a), p = spot(T.roads[c.road], c.s + 0), slope = p.slope * (cx * p.tx + cz * p.tz), shake = Math.sin(jolt * 40) * jolt * 0.22;
-    const at = [cam.x - cx * back, Math.max(cam.y + high - slope * back * 0.4, city.land(cam.x - cx * back, cam.z - cz * back) + 1.2) + shake, cam.z - cz * back], look = [cam.x + cx * 7, cam.y + (upright ? 0.9 : 1.15) + slope * 7, cam.z + cz * 7];
+    const way1 = pose ? c.a + pose.turn : cam.a, back = pose ? pose.back : (upright ? 6.6 : 5.6) + cam.far * 1.3 + (wideShot ? 4 : 0), high = pose ? pose.high : (upright ? 3.7 : 2.75) + (wideShot ? 2.5 : 0), cx = Math.cos(way1), cz = Math.sin(way1), p = spot(T.roads[c.road], c.s + 0), slope = p.slope * (cx * p.tx + cz * p.tz), shake = Math.sin(jolt * 40) * jolt * 0.22;
+    const at = [cam.x - cx * back, Math.max(cam.y + high - slope * back * 0.4, city.land(cam.x - cx * back, cam.z - cz * back) + 1.2) + shake, cam.z - cz * back], look = pose ? [cam.x + cx * pose.past, cam.y + pose.look, cam.z + cz * pose.past] : [cam.x + cx * 7, cam.y + (upright ? 0.9 : 1.15) + slope * 7, cam.z + cz * 7];
     const f = unit([look[0] - at[0], look[1] - at[1], look[2] - at[2]]), r = unit(cross(f, [0, 1, 0])), u = cross(r, f), V = new Float32Array([r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, at), -dot(u, at), dot(f, at), 1]);
-    const asp = wide / tall, k = (upright ? 1.12 : asp < 1.5 ? 1.35 : 1.42) - cam.far * 0.16, n = 0.4, z = 620, P = new Float32Array([k / asp, 0, 0, 0, 0, k, 0, 0, 0, -under / tall, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
+    const asp = wide / tall, k = (upright ? 1.12 : asp < 1.5 ? 1.35 : 1.42) - cam.far * 0.16 + (pose?.zoom || 0), n = 0.4, z = 620, P = new Float32Array([k / asp, 0, 0, 0, 0, k, 0, 0, 0, -under / tall, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
     return { eye: mat.mul(P, V), back: turned(r, u, f, at, k / asp, k, under / tall), at, f, r, u, k, kx: k / asp };
   }
   // from a place on the picture back to a direction: all the sky needs
   function turned(r, u, f, at, kx, ky, sh) { const o = new Float32Array(16); for (let i = 0; i < 3; i++) { o[i] = r[i] / kx; o[4 + i] = u[i] / ky; o[8 + i] = 0; o[12 + i] = f[i] + at[i] - u[i] * sh / ky; } o[15] = 1; return o; }
   function sunBox(L, x, y, z, half) { const f = L.sun.map((v) => -v), r = unit([-f[2], 0, f[0]]), u = cross(r, f), step = half * 2 / 1024, c = [x, y, z], cx = Math.round(dot(r, c) / step) * step, cy = Math.round(dot(u, c) / step) * step, cz = dot(f, c), D = 90, k = 0.5 / half, q = 0.5 / D; return new Float32Array([r[0] * k, u[0] * k, f[0] * q, 0, r[1] * k, u[1] * k, f[1] * q, 0, r[2] * k, u[2] * k, f[2] * q, 0, 0.5 - cx * k, 0.5 - cy * k, 0.5 - cz * q, 1]); }
 
-  function draw(s, was, part, time, dt, me, { wideShot = false, ghost = null } = {}) {
+  function draw(s, was, part, time, dt, me, { wideShot = false, ghost = null, pose = null } = {}) {
     const now = s.carts.map((c, n) => { const w = was.carts[n]; return Math.hypot(c.x - w.x, c.z - w.z) > 4 ? c : { ...c, x: mix(w.x, c.x, part), y: mix(w.y, c.y, part), z: mix(w.z, c.z, part), a: turnTo(w.a, c.a, part), skid: mix(w.skid || 0, c.skid || 0, part) }; });
-    const c = now[me], v = view(c, s, dt, wideShot), t = mix(was.t, s.t, part), list = [], clear = [], dots = [], puffs = [];
+    const c = now[me], v = view(c, s, dt, wideShot, pose), t = mix(was.t, s.t, part), list = [], clear = [], dots = [], puffs = [];
     const lead = clamp(Math.max(...s.carts.map((q) => q.gone)) / (T.len * s.laps), 0, 1), L = lightAt(sky = mix(sky || T.spec.hour, T.spec.hour + lead * (T.spec.look.last ? 0.16 : 0.3), 0.05)), tunnel = T.spec.look.mark === 'under' && c.y < -3.4;
     for (const f of kept.values()) { const d = [f.at[0] - v.at[0], f.at[1] - v.at[1], f.at[2] - v.at[2]], z = dot(d, v.f), side = Math.abs(dot(d, v.r)), far = Math.hypot(d[0], d[2]); if (z < -f.r || far > 380 + f.r || side * v.kx > z + f.r * Math.hypot(1, v.kx)) { if (far < 70) list.push({ f, near: true, hide: true }); continue; } list.push({ f, near: far < 92 }); }
     things.place(list, clear, puffs, s, t, v.at);
