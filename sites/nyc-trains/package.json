@@ -5,6 +5,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "wrangler dev --port 8787",
+    "learn": "node scripts/build-learn.mjs",
     "data": "node scripts/build-data.mjs && node scripts/build-lines.mjs && node scripts/build-shapes.mjs && node scripts/build-segments.mjs",
     "data:lines": "node scripts/build-lines.mjs && node scripts/build-shapes.mjs",
     "e2e": "playwright test",

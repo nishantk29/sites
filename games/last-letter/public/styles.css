@@ -70,8 +70,9 @@ a{color:inherit;text-underline-offset:3px}
 /* ---- setup ---- */
 .field-label{font-size:var(--f-fs-sm);font-weight:700;margin:0}
 .name-row{display:flex;gap:var(--f-s2);align-items:center}
-.field{display:block;width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;border-radius:var(--f-r-inset);color:var(--f-ink);
+.field{display:block;width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;background:color-mix(in srgb,var(--f-ink) 9%,var(--f-bg));border-radius:var(--f-r-inset);color:var(--f-ink);
   font:500 var(--f-fs-md)/1.2 var(--f-ui-font)}
+select.field{appearance:none;padding-right:var(--f-s7);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E9099' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--f-s3) center;background-size:var(--f-s5)}
 .field::placeholder{color:var(--muted);opacity:1}
 .name-row .field{flex:1 1 auto}
 .name-row .f-btn{flex:0 0 auto}
@@ -84,84 +85,157 @@ a{color:inherit;text-underline-offset:3px}
 .check-row input{width:var(--f-s5);height:var(--f-s5);margin:0;accent-color:var(--f-ink)}
 .error{color:var(--f-danger);font-size:var(--f-fs-sm);font-weight:700;margin:0}
 
-/* ---- play ---- */
-.turn-line{font-size:var(--f-fs-xl);font-weight:900;letter-spacing:-.03em;line-height:1}
-/* the letter card is the page's hero surface: a kit .f-box filled with the accent, the letter centred */
-.letter-stage{display:grid;place-items:center;min-height:28svh;background:var(--f-accent);color:var(--f-on-accent)}
-.big-letter{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;letter-spacing:-.045em;margin:0;text-align:center}
-/* on your own turn the word box and its button matter more than a tall letter, so they fit above the keyboard */
-.f-wrap--play .letter-stage.mine{min-height:0;padding-block:var(--f-s2)}
+/* ---- the road ----
+   Every in-game screen is a scene and the things to press. The scene (js/scene.js) is a road in the deep cyan, running
+   straight on from the top bar: who is playing, a road sign with the letter, and a car that drives the length of the road
+   as the turn's time runs out. On a phone or tablet it takes the height the letters leave; on a laptop, the left side. */
+.ll-road{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;min-height:calc(100svh - var(--f-header-h))}
+.ll-stage{--f-ink:#F5F9FA;--ll-far:#1D5966;--ll-near:#0F3841;--ll-road:#07181C;position:relative;isolation:isolate;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(5.5rem,1fr) auto;justify-items:center;
+  margin:0;padding:0;background:#154751;color:var(--f-ink);overflow:hidden}
+.ll-stage > *{box-sizing:border-box;width:100%;max-width:40rem;padding-inline:var(--f-margin)}
+.f-box.letter-stage{border:0;border-radius:0;margin:0;padding:0}
+.ll-stage .ll-hills{position:absolute;z-index:-1;inset:0 0 2.5rem;max-width:none;padding:0}
+.ll-hills svg{position:absolute;bottom:0;width:100%;height:min(70%,18rem)}
+.ll-hill{fill:var(--ll-far)}
+.ll-hill--near{fill:var(--ll-near)}
+.play-bar{display:flex;margin:0;padding-block:var(--f-s2) 0}
+.round-count{margin:0;font-size:var(--f-fs-sm);font-weight:600}
+.ll-turn{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3);padding-block:var(--f-s2)}
+.turn-line{font-size:var(--f-fs-xl);font-weight:900;letter-spacing:-.03em;line-height:1.1;min-width:0}
+.ll-kind{margin:0;flex:none;font-size:var(--f-fs-md);font-weight:700}
+
+/* everyone's lives, four to a row */
+.lives{list-style:none;margin:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:var(--f-s1)}
+.lives.f-box{border:0;background:none;padding-block:0}
+.life-row{display:grid;justify-items:center;align-content:center;gap:var(--f-s1);min-height:var(--f-btn-h-sm);min-width:0;padding:var(--f-s1);border-radius:var(--f-r-inset);background:color-mix(in srgb,var(--f-ink) 12%,#154751)}
+.life-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f-fs-sm);line-height:1.2;font-weight:600}
+.life-row.is-turn{background:var(--f-ink);color:#07333C}
+.life-row.is-turn .life-name{font-weight:900}
+.life-row.is-out{background:none}
+.life-row.is-out .life-name{text-decoration:line-through}
+.ll-stage .note{color:inherit}
+.pips{display:flex;gap:var(--f-s1);flex:0 0 auto}
+/* true dots: the only place a round shape is used */
+.pip{width:var(--f-s3);height:var(--f-s3);border-radius:var(--f-r-round);border:2px solid currentColor}
+.pip.on{background:currentColor}
+
+/* the sign stands on the road's edge */
+.ll-sign{position:relative;align-self:stretch;min-height:0}
+.ll-board{position:absolute;inset:var(--f-s2) 0 0;display:grid;justify-items:center}
+.ll-board svg{display:block;width:100%;height:100%;max-height:26rem;align-self:end}
+.big-letter{margin:0}
+.ll-panel{fill:var(--f-accent)}
+.ll-line{fill:none;stroke:var(--f-on-accent);stroke-width:4}
+.ll-post{fill:#ACC8CD}
+.ll-glyph{fill:var(--f-on-accent);font-family:var(--f-ui-font);font-weight:900}
 /* the one standout moment: the letter rises in, once per change, instant under reduced motion */
 .letter-in{animation:letter-in var(--f-dur-med) var(--f-ease) both}
 @keyframes letter-in{from{opacity:0;transform:translateY(var(--f-s3))}to{opacity:1;transform:none}}
 
-.timer-wrap{display:grid;gap:var(--f-s2)}
-.timer{background:color-mix(in srgb,var(--f-ink) 12%,transparent);height:var(--f-s4);border:0;border-radius:var(--f-r-inset);overflow:hidden}
-.timer-fill{height:100%;background:var(--f-ink);transform-origin:left center;transform:scaleX(1)}
-.timer-num{font-weight:900;font-size:var(--f-fs-lg);font-variant-numeric:tabular-nums;margin:0;text-align:right}
+/* the road, with the seconds left at its end */
+.ll-stage .timer-wrap,.ll-stage > .ll-lane{max-width:none;background:var(--ll-road)}
+.ll-stage .timer-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--f-s3)}
+.ll-lane{position:relative;height:2.5rem}
+.ll-lane::before{content:"";position:absolute;left:0;right:0;bottom:var(--f-s2);border-bottom:3px dashed color-mix(in srgb,var(--f-ink) 45%,var(--ll-road))}
+.ll-drive{position:absolute;left:0;bottom:var(--f-s1);width:calc(100% - 4.5rem);transition:transform .1s linear}
+.ll-stage > .ll-lane .ll-drive{left:var(--f-margin);width:calc(100% - 4.5rem - 2 * var(--f-margin))}
+.ll-drive svg{display:block;width:4.5rem;height:2rem}
+.ll-car{fill:var(--f-accent)}
+.ll-glass{fill:var(--ll-road)}
+.ll-tyre{fill:var(--f-ink)}
+.ll-hub{fill:var(--ll-road)}
+.timer-num{margin:0;min-width:2ch;text-align:right;font-size:var(--f-fs-xl);font-weight:900;font-variant-numeric:tabular-nums}
 
-.chain{font-weight:900;color:var(--f-ink);letter-spacing:var(--f-s1)}
-/* a kit .f-box on the second paper */
-.lives{list-style:none;margin-top:0;padding:var(--f-s2) var(--f-s3);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));column-gap:var(--f-s4);
-  background:var(--paper-2)}
-/* a full area of colour, no outline: the lives panel and the letter band */
-.f-box.letter-stage,.lives.f-box,.ll-over .f-hero{border:0}
-.ll-over > *{width:100%}
-.life-row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s2);min-height:var(--f-btn-h-sm);min-width:0}
-.life-name{overflow-wrap:anywhere;min-width:0;font-size:var(--f-fs-sm);font-weight:600}
-.life-row.is-turn{background:var(--wash);box-shadow:none;border-radius:var(--f-r-inset)}
-.life-row.is-turn .life-name{font-weight:900}
-.life-row.is-out .life-name{color:var(--muted);text-decoration:line-through}
-.pips{display:flex;gap:var(--f-s2);flex:0 0 auto}
-/* true dots: the only place a round shape is used */
-.pip{width:var(--f-s3);height:var(--f-s3);border-radius:var(--f-r-round);border:0}
-.pip.on{background:var(--f-ink)}
-
+/* what to press */
+.ll-panel-side{box-sizing:border-box;width:100%;max-width:40rem;margin-inline:auto;padding:var(--f-s2) var(--f-margin);display:grid;gap:var(--f-s3);align-content:center}
 .actions{display:grid;gap:var(--f-s2)}
 .actions .f-btn--primary{min-height:var(--f-btn-h)}
-.pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s2)}
+.ll-pair{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.pad{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s1)}
 .pad .f-btn{min-height:var(--f-btn-h);padding:0;font-weight:700;font-size:var(--f-fs-md)}
-
-/* ---- the referee's turn: the band, then the letters and rulings, then the table. One column on a phone, so a ruling
-   is one tap with nothing to scroll; two on a wide screen or a phone on its side. ---- */
-.ll-play .letter-stage{align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s3) var(--f-s4);text-align:center;min-height:0}
-.ll-play .letter-stage .turn-line{overflow-wrap:anywhere;font-size:var(--f-fs-lg)}
-.ll-kind{margin:0;font-weight:700}
-.ll-play .letter-stage .ll-mine{margin:0;gap:var(--f-s2)}
-.ll-play .letter-stage .ll-mine .pip{border:2px solid var(--f-on-accent)}
-.ll-play .letter-stage .ll-mine .pip.on{background:var(--f-on-accent)}
-.ll-play .letter-stage .timer-wrap{width:100%;grid-template-columns:minmax(0,1fr) 3ch;align-items:center}
-.ll-play .letter-stage .timer{background:color-mix(in srgb,var(--f-on-accent) 18%,transparent)}
-.ll-play .letter-stage .timer-fill{background:var(--f-on-accent)}
 .ll-ask{margin:0;font-weight:700;text-align:center}
-.ll-play .pad{gap:var(--f-s1) calc(var(--f-s1) * .75)}
-.ll-rulings{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s2)}
-.ll-table{display:grid;gap:var(--f-s3);align-content:start}
-.f-wrap.ll-over{display:flex;flex-direction:column;max-width:32rem}
-@media (min-width:52rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .f-wrap.ll-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);grid-template-areas:"stage pad" "table pad";grid-template-rows:auto 1fr;column-gap:var(--f-s6);align-items:start;max-width:64rem}
-  .ll-play .letter-stage{grid-area:stage}
-  .ll-play .actions{grid-area:pad}
-  .ll-table{grid-area:table}
-}
-@media (min-width:52rem) and (min-height:44rem){
-  .ll-play .letter-stage{padding-block:var(--f-s5)}
-}
-/* A small phone, upright: everything down to the two rulings stays on the screen. */
+.ll-ask--lost{color:var(--f-danger);animation:letter-in var(--f-dur-med) var(--f-ease) both}
+.ll-rulings{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,3fr);gap:var(--f-s1)}
+.ll-rulings .f-btn{padding-inline:var(--f-s1)}
+.ll-trail{text-align:center}
+.ll-room .ll-panel-side .lede{font-size:var(--f-fs-lg);font-weight:700}
+.f-hero{border:0}
+.chain{font-weight:900;color:var(--f-ink);letter-spacing:var(--f-s1)}
+.chain.words{letter-spacing:0;font-weight:700}
+
+/* setup: the same road, waiting for its first letter */
+.ll-start .ll-stage{grid-template-rows:auto minmax(7rem,1fr) auto}
+.ll-start .screen-title{padding-top:var(--f-s4);text-align:center}
+.ll-start .ll-panel-side{padding-block:var(--f-s4)}
+
+/* the end: the winner's name is on the sign */
+.ll-over .ll-stage{grid-template-rows:auto auto minmax(12rem,1fr) auto}
+.ll-over .f-hero{position:relative;align-self:end;width:min(100% - 2 * var(--f-margin),30rem);margin:var(--f-s5) 0 var(--f-s7);padding:var(--f-s5) var(--f-s4);display:grid;gap:var(--f-s2);text-align:center;min-height:0;border:0;border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);outline:4px solid var(--f-on-accent);outline-offset:-12px;animation:letter-in var(--f-dur-med) var(--f-ease) both}
+.ll-over .f-hero::before,.ll-over .f-hero::after{content:"";position:absolute;top:100%;height:var(--f-s7);width:12px;background:#ACC8CD}
+.ll-over .f-hero::before{left:22%}
+.ll-over .f-hero::after{right:22%}
+.ll-over .ll-panel-side{padding-block:var(--f-s5)}
+
+/* A small phone, upright: the sign stands beside the names, so the letter stays large and the rulings stay on the screen. */
 @media (orientation:portrait) and (max-height:36rem){
-  .f-wrap.ll-play{gap:var(--f-s2);padding-top:0}
-  .ll-play .letter-stage{gap:0;padding-block:var(--f-s1)}
-  .ll-play .letter-stage .big-letter{font-size:40px;line-height:1.05;margin:0}
-  /* "2 players left" gives its row to the keys; the table below still lists everyone. */
-  .play-wrap:has(.ll-play) .round-count{display:none}
-  .play-wrap:has(.ll-play) .play-bar{margin:0;padding-block:0;min-height:0}
-  .ll-play .letter-stage .turn-line{margin:0;line-height:1.2}
-  .ll-play .letter-stage .timer-wrap{margin:0}
-  .ll-kind{font-size:15px}
+  .ll-play .round-count{display:none}
+  .ll-play .play-bar{position:absolute}
+  .ll-play .ll-stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto minmax(4.25rem,1fr) auto}
+  .ll-play .ll-sign{grid-column:1;grid-row:1 / span 2;padding-right:0}
+  .ll-play .ll-turn{grid-column:2;grid-row:1;display:block;padding-block:var(--f-s1) var(--f-s2)}
+  .ll-play .turn-line{font-size:var(--f-fs-lg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ll-play .lives{grid-column:2;grid-row:2;align-content:start}
+  .ll-play .timer-wrap{grid-column:1 / -1}
+  .ll-play .ll-lane{height:2rem}
+  .ll-play .ll-drive{bottom:0}
+  .ll-play .ll-panel-side{padding-block:var(--f-s1)}
+  .ll-play .actions{gap:var(--f-s1)}
+  .ll-play .ll-board{inset-block-start:var(--f-s1)}
+}
+/* On your own phone, on your turn, it does so at any height: the word box has to clear the keyboard. */
+@media (orientation:portrait) and (max-width:43.99rem){
+  .ll-road.is-mine{grid-template-rows:auto 1fr}
+  .is-mine .ll-panel-side{align-content:start}
+  .is-mine .round-count{display:none}
+  .is-mine .play-bar{position:absolute}
+  .is-mine .ll-stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto minmax(4.25rem,1fr) auto}
+  .is-mine .ll-sign{grid-column:1;grid-row:1 / span 2;padding-right:0}
+  .is-mine .ll-turn{grid-column:2;grid-row:1;display:block;padding-block:var(--f-s1) var(--f-s2)}
+  .is-mine .turn-line{font-size:var(--f-fs-lg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .is-mine .lives{grid-column:2;grid-row:2;align-content:start}
+  .is-mine .timer-wrap{grid-column:1 / -1}
+}
+@media (min-width:44rem) and (min-height:44rem){
+  .play-bar{padding-top:var(--f-s4)}
+  .turn-line,.timer-num{font-size:var(--f-fs-2xl)}
+  .ll-kind{font-size:var(--f-fs-lg)}
+  .life-name{font-size:var(--f-fs-md)}
+  .life-row{padding:var(--f-s2)}
+  .ll-lane{height:4rem}
+  .ll-hills{inset-block-end:4rem}
+  .ll-drive,.ll-stage > .ll-lane .ll-drive{bottom:var(--f-s2)}
+  .ll-drive svg{width:7rem;height:3.11rem}
+  .ll-drive{width:calc(100% - 7rem)}
+  .ll-stage > .ll-lane .ll-drive{width:calc(100% - 7rem - 2 * var(--f-margin))}
+  .ll-panel-side{padding-block:var(--f-s5)}
+  .ll-ask{font-size:var(--f-fs-lg)}
+  .ll-over .f-hero{width:min(100% - 2 * var(--f-margin),40rem);padding-block:var(--f-s7)}
+  .ll-over .wordmark{font-size:64px}
+  .ll-over .lede{font-size:var(--f-fs-lg)}
+}
+/* A laptop, or a phone on its side: the road on the left, the letters beside it. */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .ll-road{grid-template-rows:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .ll-panel-side{max-width:34rem}
+  .ll-stage{position:sticky;top:var(--f-header-h);height:calc(100svh - var(--f-header-h))}
 }
 @media (orientation:landscape) and (max-height:36rem){
-  .ll-play .letter-stage{gap:var(--f-s1);padding-block:var(--f-s2)}
-  .ll-ask{display:none}
+  .ll-stage{grid-template-rows:auto auto auto minmax(4rem,1fr) auto}
+  .ll-play .round-count,.is-mine .round-count,.ll-ask{display:none}
+  .ll-turn{padding-block:var(--f-s1)}
+  .ll-road{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .ll-panel-side{max-width:none;padding-block:var(--f-s1)}
+  .pad{grid-template-columns:repeat(9,minmax(0,1fr))}
 }
 
 /* motion: short, one ease, and none at all under reduced motion */
@@ -169,7 +243,11 @@ a{color:inherit;text-underline-offset:3px}
   .f-btn{transition:none}
   .f-btn:active{transform:none}
   .letter-in{animation:none}
+  .ll-ask--lost,.ll-over .f-hero{animation:none}
+  .ll-drive{transition:none}
 }
+html[data-fx="off"] .letter-in,html[data-fx="off"] .ll-ask--lost,html[data-fx="off"] .ll-over .f-hero{animation:none}
+html[data-fx="off"] .ll-drive{transition:none}
 .steps{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s2);font-size:var(--f-fs-md);font-weight:500;line-height:1.45}
 .steps strong{font-weight:800}
 .goal{font-weight:700}
@@ -179,7 +257,6 @@ a{color:inherit;text-underline-offset:3px}
 .ll-letter{fill:none;stroke:var(--f-ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .ll-eye,.ll-leg{fill:var(--f-ink)}
 .ll-setup{display:grid;gap:var(--f-s4)}
-.play-bar{display:flex;justify-content:flex-end;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:var(--f-s3) auto 0}
 
 /* the Settings sheet body: groups a section gap apart, like the setup step */
 .f-settings__body{display:grid;gap:var(--f-s4);margin:var(--f-s4) 0}

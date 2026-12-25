@@ -12,6 +12,8 @@ permissions:
 concurrency: manuals-load
 jobs:
   retype:
+    # Belt and braces: whatever the trigger says, this job writes to the live library only from its own sorting branches.
+    if: startsWith(github.ref_name, 'claude/manuals-sort-types-') || startsWith(github.ref_name, 'claude/manuals-organize-')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -34,10 +36,11 @@ jobs:
         run: |
           if grep -q '^apply' import/retype-batch.txt; then
             npx wrangler d1 execute manuals-library --remote --yes --json --file retype.sql > retype.json
-            jq '[.[].meta.rows_written // 0] | add' retype.json
+            jq '[.[].meta.rows_written // 0] | add' retype.json || head -c 400 retype.json
             npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
-      - name: Keep the way back (undo.sql: sets exactly these rows back to Everything else)
+      - name: Keep the way back undo.sql puts exactly these rows back
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: retype-undo

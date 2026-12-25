@@ -179,6 +179,25 @@ void main(){
     float edge=min(min(vW.x-slab.z, slab.w-vW.x), min(vW.z-slab.x, slab.y-vW.z));
     float band=1.-smoothstep(3.3,3.4,edge), line=(smoothstep(.5,.6,edge)-smoothstep(.95,1.05,edge))+(smoothstep(2.75,2.85,edge)-smoothstep(3.2,3.3,edge));
     c=mix(c, vec3(.50,.10,.09)*(.9+.2*noise(vW.xz*.8)), band*.94);
+    // Between the gold lines a stepped band is inlaid in the colours of the cloth woven in this region: indigo ground,
+    // orange stairs edged in cream, and a stepped diamond in each corner. Each step is one small square with a seam.
+    vec2 dd=vec2(min(vW.x-slab.z, slab.w-vW.x), min(vW.z-slab.x, slab.y-vW.z));
+    float across=(edge-1.05)/.34, along=(max(dd.x,dd.y)-1.05)/.34;
+    float inner=step(0.,across)*step(across,5.);
+    float row=floor(across), col=floor(along);
+    vec3 indigo=vec3(.10,.17,.42), orange=vec3(.90,.47,.12), cream=vec3(.93,.87,.72);
+    vec3 inlay=indigo;
+    if(col<5.){
+      float ax=abs(col-2.), ay=abs(row-2.); float reach=ax+ay;
+      inlay = reach<.5?cream : reach<2.5?orange : indigo;
+    } else {
+      float k=mod(col-5.,10.); float tooth=(k<5.?k:9.-k)+1.;
+      inlay = row<tooth-1.?orange : row<tooth?cream : indigo;
+    }
+    vec2 cell=fract(vec2(along,across));
+    float seam=smoothstep(.0,.1,min(cell.x,cell.y));
+    inlay*=(.8+.2*seam)*(.9+.2*noise(vW.xz*6.));
+    c=mix(c, inlay, inner*band);
     c=mix(c, vec3(.80,.60,.22), line); gold=max(gold,line); stone=min(stone,1.-band);
   }
   o=vec4(lightStone(c,N,vW,stone,gold,vMore.y),1.);
@@ -269,6 +288,8 @@ void main(){
     else if(vKind<1.5){ c = (u.x<.33||u.x>.67)?vec3(.72,.19,.17):vec3(.93,.90,.84);                           // Peru, 1822
       if(length((u-vec2(.5,.5))*vec2(1.48,1.))<.13) c=vec3(.84,.62,.2); }
     else { float d=min(abs(u.x-u.y), abs(u.x+u.y-1.)); c=mix(vec3(.68,.16,.15), vec3(.93,.90,.84), smoothstep(.07,.1,d)); } // Cross of Burgundy
+    // Woven cloth: fine threads show in the dye. The colours themselves stay as the real flags were.
+    c*=.9+.06*sin(u.x*170.)+.06*sin(u.y*120.);
   }
   vec3 N=normalize(vN); if(dot(N,eye-vW)<0.) N=-N;
   vec3 lit=lightStone(c,N,vW,0.,0.,0.);
@@ -597,7 +618,9 @@ export function create(canvas, army) {
         const a1 = A1, a2 = A2;
         a1.fill(0); a2.fill(0);
         const tint = [coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)), coat[1] * (0.9 + 0.2 * f.luck), coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1))];
-        const st = PI2 * (pathAt(paths[ui], Math.max(0, t - lag)) / cycle) + f.phase * (fleeing ? 1 : 0.3);
+        // Ranks step off one after another, like thread laid row on row; the order comes apart as a line breaks.
+        const rankStep = foot && !fleeing ? f.v * 4.4 * (1 - Math.min(1, p.wild * 2.5)) : 0;
+        const st = PI2 * (pathAt(paths[ui], Math.max(0, t - lag)) / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
         a1[0] = st;
         if (fallen) {
           const h = fall(since), pr = (p.a * Math.PI) / 180;
@@ -650,7 +673,7 @@ export function create(canvas, army) {
           }
         }
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
-        if (foot && !fallen && amp > 0.35 && !charging && dust.length < DUST && f.luck > 0.9) dust.push([x, z, perSecond, vx, vz]);
+        if (foot && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
         else if (mounted && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
         send_(b, x, height(x, z) + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
@@ -696,7 +719,9 @@ export function create(canvas, army) {
     dust.forEach(([x, z, sp, vx, vz], i) => {
       const age = (clock * 0.6 + i * 0.173) % 1, l = Math.hypot(vx, vz) || 1;
       const px = x - (vx / l) * age * 1.8, pz = z - (vz / l) * age * 1.8;
-      push(px, height(px, pz) + 0.35 + age * 1.6, pz, 0.7 + age * 1.5, Math.min(1, sp * 0.4) * Math.sin(age * Math.PI) * 0.3, 1);
+      // A line at a run kicks up more than one that marches: a little bigger, and it hangs lower behind them so the men stay clear.
+      const run = Math.min(1, Math.max(0, (sp - 0.9) / 1.2));
+      push(px, height(px, pz) + 0.25 + age * (1.2 + run * 0.4), pz, (0.7 + age * 1.5) * (1 + run * 0.3), Math.min(1, sp * 0.4) * Math.sin(age * Math.PI) * 0.27, 1);
     });
     // Cook fires in the camps.
     camp.forEach(([x, z], i) => {

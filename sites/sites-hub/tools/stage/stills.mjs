@@ -17,7 +17,8 @@ await tab.setContent(`<html data-theme="light"><style>${font('young-serif-400.wo
 await tab.addScriptTag({ content: bundle.outputFiles[0].text });
 await tab.evaluate(async () => { window.studio = await window.studio; });
 fs.mkdirSync(at('../../public/art'), { recursive: true });
-for (const [, name] of sections) {
+for (const [tag, name] of sections) {
+  if (tag.includes('data-art')) continue; // that site's own drawing is its still (card.json)
   const url = await tab.evaluate((n) => { window.studio.shoot(n); return document.getElementById('stage').toDataURL('image/webp', 0.86); }, name);
   fs.writeFileSync(at(`../../public/art/${name}.webp`), Buffer.from(url.split(',')[1], 'base64'));
   console.log(name, Math.round(fs.statSync(at(`../../public/art/${name}.webp`)).size / 1024), 'KB');
