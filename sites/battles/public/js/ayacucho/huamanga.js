@@ -165,7 +165,7 @@ float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
 float range(float a, float seed, float wide){ return .55*noise(vec2(a*wide,seed))+.28*noise(vec2(a*wide*2.7,seed+7.))+.12*noise(vec2(a*wide*7.,seed+3.)); }
 // A ridge where the noise folds over: sharp crests, wide flanks.
 float sharp(vec2 p){ return 1.-abs(2.*noise(p)-1.); }
-float crag(vec2 p){ return .62*sharp(p)+.27*sharp(p*2.3+7.)+.11*sharp(p*5.1+3.); }
+float crag(vec2 p){ return .66*sharp(p)+.25*sharp(p*vec2(2.3,3.1)+7.)+.09*sharp(p*vec2(5.1,9.)+3.); }
 void main(){
   vec3 d=normalize(ray); float up=d.y/max(.15,length(d.xz)), a=atan(d.x,d.z)*3.;
   vec3 c=mix(haze, vec3(.30,.50,.74)*(.86+.2*day), smoothstep(.0,.62,up));
@@ -176,8 +176,8 @@ void main(){
   for(int i=2;i>=0;i--){ float k=float(i), wide=1.5+k*.8, seed=k*13.+2.;
     float top=.17-.045*k+(.13-.03*k)*(range(a,seed,wide)-.45)+(.03-.009*k)*(sharp(vec2(a*(5.+k*2.),seed))-.5)+.008*(sharp(vec2(a*19.,seed+5.))-.5);
     float on=smoothstep(top+.0015,top-.0015,up); if(on<=0.) continue;
-    float deep=top-up; vec2 q=vec2(a*(8.+k*2.), deep*(26.+k*8.)+seed);
-    float cut=crag(q), side=(crag(q+vec2(.12,0.))-cut)*3.2, lie=clamp(.5+side,0.,1.);
+    float deep=top-up, f=6.+k*1.5, bend=noise(vec2(a*f*.9,deep*9.+seed))-.5; vec2 q=vec2(a*f+deep*(sharp(vec2(a*1.7,seed))-.5)*14.+bend*1.1, deep*(9.+k*3.)+seed);
+    float cut=crag(q), side=(crag(q+vec2(.06,0.))-cut)*3.8, lie=clamp(.5+side,0.,1.);
     vec3 m=k>1.5?mix(vec3(.40,.43,.32),vec3(.66,.62,.42),lie) : k>.5?mix(vec3(.38,.43,.46),vec3(.62,.62,.56),lie) : mix(vec3(.40,.45,.58),vec3(.66,.67,.72),lie);
     if(i==0) m=mix(m, mix(vec3(.66,.76,.93),vec3(1.,.99,.97),lie), smoothstep(-.012,.012,.075-deep+(cut-.5)*.09));
     c=mix(c, mix(m, haze, clamp(.42-.13*k+smoothstep(.0,.16,deep)*(.42-.1*k),0.,1.)), on); if(on>.99) break; }
@@ -577,7 +577,7 @@ export function create(canvas, army) {
   // The men and horses who fill the field come in two meshes: the full carving, and a cheap one for when they are a few
   // dots high and for every shadow. Both draw from the same list of figures.
   // Those who stand tall in the picture get a third, the closest carving, up to CLOSE of each kind.
-  const CLOSE = 90, near = (hi, lo, n, best) => { const b = batch(hi, n, FIG, undefined, lo); b.far = batch(lo, n); b.close = batch(best, Math.min(n, CLOSE), FIG, undefined, lo); b.wanted = []; b.cut = Infinity; return b; };
+  const CLOSE = 48, near = (hi, lo, n, best) => { const b = batch(hi, n, FIG, undefined, lo); b.far = batch(lo, n); b.close = batch(best, Math.min(n, CLOSE), FIG, undefined, lo); b.wanted = []; b.cut = Infinity; return b; };
   const kinds = {
     foot: near(footSoldier('line'), lowSoldier(), count('foot'), closeSoldier('line')),
     officer: near(footSoldier('officer'), lowSoldier(), extrasOf('officer'), closeSoldier('officer')),
@@ -701,7 +701,7 @@ export function create(canvas, army) {
 
   // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
   // (nor near enough to throw a shadow into it) is not sent at all.
-  const LOW_PX = 60, CLOSE_SHARE = 0.2, REACH = 5, MAN = 2.4;
+  const LOW_PX = 76, CLOSE_SHARE = 0.2, REACH = 5, MAN = 2.4;
   let seen = () => 1, perUnit = 0, reach = 0;
   const looking = (vp) => {
     const ax = Math.hypot(vp[0], vp[4], vp[8]), ay = Math.hypot(vp[1], vp[5], vp[9]), aw = Math.hypot(vp[3], vp[7], vp[11]);
@@ -791,7 +791,7 @@ export function create(canvas, army) {
         if (fallen) {
           const h = fall(since), pr = (p.a * Math.PI) / 180;
           spin = Math.atan2(-Math.sin(pr), Math.cos(pr)) + f.jx * 1.2;
-          paint = 1 - 0.62 * smooth(Math.min(1, since / 1.6));    // worn, not bare: a fallen man is still a man in a coat
+          paint = 1 - 0.3 * smooth(Math.min(1, since / 1.6));    // a little worn: a fallen man is still a man in a coat
           const down = mounted ? h.tilt : (f.luck > 0.35 ? -h.tilt : h.tilt);
           tilt = down;
           axis = mounted ? Math.atan2(-Math.cos(pr), Math.sin(pr)) : spin + Math.PI;
@@ -879,8 +879,8 @@ export function create(canvas, army) {
     const push = (x, y, z, size, fade, tint) => { smokeData.set([x, y, z, size, fade, tint], n++ * PUFF); };
     for (const [x, y, z, fx, fz, age, luck, big] of shots) {
       const out = big * (0.25 + 1.15 * (1 - Math.exp(-age * 3.4))), wind = age * 0.35;
-      push(x + fx * out + wind, y + age * 0.22 * big, z + fz * out, big * (0.16 + 0.5 * (1 - Math.exp(-age * 3)) + age * 0.16), Math.min(1, age * 14) * Math.max(0, 1 - age / SHOT_SMOKE) ** 1.4 * 0.8, luck * 0.98);
-      if (age < 0.16) push(x + fx * 0.18 * big, y, z + fz * 0.18 * big, big * (0.55 + luck * 0.25), 1 - age / 0.16, 2 + luck * 0.98);
+      push(x + fx * out + wind, y + age * 0.22 * big, z + fz * out, big * (0.2 + 0.62 * (1 - Math.exp(-age * 3)) + age * 0.2), Math.min(1, age * 14) * Math.max(0, 1 - age / SHOT_SMOKE) ** 1.2 * 0.95, luck * 0.98);
+      if (age < 0.16) push(x + fx * 0.18 * big, y, z + fz * 0.18 * big, big * (0.75 + luck * 0.35), 1 - (age / 0.16) ** 2, 2 + luck * 0.98);
     }
     for (const { v, a, b, c } of puffs) {
       const period = v.gun ? 5.5 : 3.4, age = (((t - v.t0 + a * period) % period) + period) % period, born = t - age;

@@ -244,7 +244,7 @@ export function mount({ rider = true, hat = 'shako', arm = 'sabre', pack = false
     m.block(0, 1.46, 0.1, 0.9, 0.12, 1.1, TRIM).block(-0.34, 1.58, 0.1, 0.4, 0.5, 0.8, WOOD).block(0.34, 1.58, 0.1, 0.4, 0.5, 0.8, WOOD);
   }
   if (!rider) return m.done();
-  m.block(0, 1.02, 0.2, 0.7, 0.44, 0.98, TRIM, { tx: 0.8 }).block(0, 1.06, 0.2, 0.712, 0.41, 0.78, COAT, { tx: 0.8 }).turn([[0.08, 0, COAT], [0.08, 0.58, COAT]], { seg: 6, move: across(-0.29, 1.63, 0.42) });
+  m.block(0, 1.02, 0.2, 0.7, 0.44, 0.98, TRIM, { tx: 0.8 }).block(0, 1.06, 0.2, 0.712, 0.41, 0.78, COAT, { tx: 0.8 }).turn([[0.08, 0, COAT], [0.08, 0.58, COAT]], { seg: 5, move: across(-0.29, 1.63, 0.42) });
   m.rig(0, [0, 1.8, 0.06]).turn([[0.18, 1.46, FRONT], [0.2, 1.66, FRONT], [0.24, 1.95, FRONT], [0.17, 2.12, FRONT], [0.105, 2.2, TRIM]], { sx: 1.25, sz: 0.82, seg: 6, cap: false, move: shift(0, 0, 0.06) }).rig(0);
   for (const s of [-1, 1]) m.block(s * 0.31, 2.03, 0.06, 0.19, 0.06, 0.2, TRIM, { tx: 0.5, tz: 0.5 }).block(s * 0.35, 1.66, 0.03, 0.12, 0.38, 0.14, COAT).block(s * 0.3, 1.58, -0.12, 0.12, 0.12, 0.3, COAT);
   m.block(-0.33, 1.14, -0.07, 0.15, 0.36, 0.44, STONE).block(0.33, 1.14, -0.07, 0.15, 0.36, 0.44, STONE)
