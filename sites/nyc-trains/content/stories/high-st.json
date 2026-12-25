@@ -1,0 +1,38 @@
+{
+ "id": "sub:A40",
+ "story": [
+  [
+   "Trains that did not stop",
+   "The A train line reached Jay Street on February 1, 1933, but this station was not ready. The money to finish its escalators had run out. For nearly five months, trains rolled through without stopping. High St opened on June 24, 1933.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "A station like a tube",
+   "The platforms are 70 feet below the street. Workers dug the station out the way miners would, instead of opening up the road. It sits at the end of the iron tubes that carry trains under the East River, so it has a tube shape too.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The missing street",
+   "High Street is only one block long, and no exit leads straight to it. The tracks pass under it on the way to Jay Street. The name comes from an older map, when High Street met Washington Street here.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, High Street station",
+   "https://en.wikipedia.org/wiki/High_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ]
+ }
+}

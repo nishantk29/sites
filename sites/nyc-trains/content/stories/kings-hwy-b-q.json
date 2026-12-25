@@ -1,0 +1,52 @@
+{
+ "id": "sub:D35",
+ "story": [
+  [
+   "The name",
+   "People used this road long before the city existed. It began as a Native American trail. In colonial times “King’s Highway” was a common term for any public road. This one was officially given the name in 1704, but for years people just called it “lane” or “road”.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The British march",
+   "On August 26, 1776, the British general Lord Cornwallis led his troops along Kings Highway. They were on their way to the Battle of Brooklyn, a major American defeat in the Revolutionary War. George Washington came down the same road in 1792, as president, to look at the farms.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Up from the street",
+   "The Brighton line started in 1878 as a steam railroad running along the ground. The tracks were later raised, so that trains could pass over Kings Highway on a steel bridge. The two platforms do not line up. The northbound one sits roughly 75 feet farther north.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Brooklyn in hieroglyphs",
+   "The bright enamel panels date from 1987. Artist Rhoda Yohai Andors made her own version of Egyptian picture writing. Large figures walk across a blue background, with symbols of the subway and the nearby beach around them.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Kings Highway Malls historical sign",
+   "https://www.nycgovparks.org/parks/kings-highway-malls/history"
+  ],
+  "fny": [
+   "Forgotten New York, Kings Highway: Brooklyn's Mother Road",
+   "https://forgotten-ny.com/2002/11/kings-highway-brooklyns-mother-road/"
+  ],
+  "wiki": [
+   "Wikipedia, Kings Highway station",
+   "https://en.wikipedia.org/wiki/Kings_Highway_station_(BMT_Brighton_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Kings Highway Hieroglyphs",
+   "https://www.mta.info/agency/arts-design/collection/Kings-Highway-Hieroglyphs"
+  ]
+ }
+}

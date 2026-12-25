@@ -4,7 +4,6 @@
 .st-levels__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
 .rm .st-level{padding:0 var(--f-s2)}
 .rm .st-level[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
-.rm-player.st-open{border-style:dashed}
 .rm-player.st-open .rm-dot{background:transparent;border:2px solid var(--f-ink)}
 .rm-player.st-open .rm-name{font-weight:600}
 .rm-field input{height:var(--f-btn-h)}

@@ -1,0 +1,61 @@
+{
+ "id": "sub:709",
+ "story": [
+  [
+   "The name",
+   "This was a marsh called Trains Meadow until a company set out to build a neighborhood on it. In 1909 Edward A. MacDougall’s Queensboro Corporation bought 325 acres. It named the land Jackson Heights after John C. Jackson, a well-known Queens businessman.",
+   [
+    "gorman"
+   ]
+  ],
+  [
+   "Once 25th Street",
+   "The station opened on April 21, 1917, as 25th Street. In 1921 “Jackson Heights” was added to the name. Then Queens gave its streets new numbers to match the rest of the borough, and in 1925 the station became 82nd Street.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Twenty minutes to Manhattan",
+   "The train sold the neighborhood. It cut the trip to Manhattan to 20 minutes, and the builders offered families a greener place to live near the city. A nine-hole golf course opened in 1919 to keep the area feeling like the suburbs.",
+   [
+    "hud"
+   ]
+  ],
+  [
+   "Food in the windows",
+   "The 24 glass panels on the platforms are full of food from around the world. Kira Nam Greene asked people in Jackson Heights about their cooking before she drew them. Look for pork dumplings beside a chocolate glazed donut. The work, Feasts in Motion, dates from 2025.",
+   [
+    "art",
+    "press"
+   ]
+  ]
+ ],
+ "sources": {
+  "gorman": [
+   "NYC Parks, Gorman Playground historical sign",
+   "https://www.nycgovparks.org/parks/gorman-playground/history"
+  ],
+  "wiki": [
+   "Wikipedia, 82nd Street-Jackson Heights station",
+   "https://en.wikipedia.org/wiki/82nd_Street%E2%80%93Jackson_Heights_station"
+  ],
+  "fny": [
+   "Forgotten New York, Andrew Jackson (reader comment)",
+   "https://forgotten-ny.com/2020/08/the-andrew-jackson-jackson-heights"
+  ],
+  "hud": [
+   "U.S. Department of Housing and Urban Development, Cityscape, 1998",
+   "https://www.huduser.gov/periodicals/cityscpe/vol4num2/ch8.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Feasts in Motion",
+   "https://www.mta.info/agency/arts-design/collection/feasts-in-motion"
+  ],
+  "press": [
+   "MTA Arts & Design, new artworks in Queens, 2025",
+   "https://www.mta.info/document/192516"
+  ]
+ }
+}
