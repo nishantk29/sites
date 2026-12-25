@@ -75,7 +75,7 @@ export const howTitle = (h) => `How ${h.name} works`;
 
 // The whole drawing with its numbers on it, each a link to its step. public/ink/how-play.js moves the ink.
 function figure(h) {
-  const marks = h.marks.map(([x, y], i) => `<a class="how__mark" href="#step-${i + 1}" aria-label="${i + 1}. ${h.steps[i][0]}"><circle class="how__hit" cx="${x}" cy="${y}" r="36"/><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}" font-size="27">${i + 1}</text></a>`).join('');
+  const marks = h.marks.map(([x, y], i) => `<a class="how__mark" href="#step-${i + 1}" aria-label="${i + 1}. ${h.steps[i][0]}"><circle class="how__hit" cx="${x}" cy="${y}" r="44"/><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}" font-size="27">${i + 1}</text></a>`).join('');
   return `<figure class="how__fig">
   <svg class="how__art" data-how="${h.art}" viewBox="${h.view.join(' ')}" aria-label="${h.label}"><use href="/art/${h.art}.svg#ink"/>${marks}</svg>
   <button class="nk-btn nk-btn--secondary how__replay" type="button" hidden>Watch it work</button>

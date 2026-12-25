@@ -202,7 +202,8 @@ main p a{text-decoration-line:underline}
 .how__top,.how__steps,.how__fixes,.how__dates{display:grid;gap:var(--s6);align-items:start}
 .how__steps,.how__fixes,.how__dates{list-style:none;margin:0;padding:0}
 .how__fig{margin:0;display:grid;gap:var(--s3);justify-items:center}
-.how__art{display:block;width:100%;max-width:44rem;height:auto;aspect-ratio:540/428;fill:currentColor}
+/* Never so tall that the button under it falls off the first screen: --above is the room the bar, title and button take. */
+.how__art{--above:15rem;display:block;width:100%;max-width:clamp(15rem,(100svh - var(--above)) * 540 / 428,44rem);height:auto;aspect-ratio:540/428;fill:currentColor}
 .how__replay{border:2px solid var(--ink)}
 .how__mark circle{fill:var(--ink)}
 .how__mark .how__hit{fill:transparent}
@@ -212,7 +213,7 @@ main p a{text-decoration-line:underline}
 .how__close{display:block;width:100%;height:auto;aspect-ratio:3/2;fill:currentColor;border-bottom:4px solid var(--mark);padding-bottom:var(--s2)}
 .how__fixes li{grid-template-columns:minmax(0,2fr) minmax(0,5fr);align-items:start}
 .how__man{display:grid;gap:var(--s3);align-content:end}
-.how__man h2{margin:0}
+.how__man h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);letter-spacing:-0.01em;font-weight:var(--nk-w-black)}
 .how__steps p,.how__fixes p{margin:0}
 .how__steps p{position:relative;padding-left:var(--tap)}
 .how__steps p::before{content:attr(data-n);position:absolute;left:0;top:0;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--w-strong)}
@@ -228,6 +229,7 @@ main p a{text-decoration-line:underline}
   .how__top > .top{display:contents}
   .how__top .lead,.how__top .how-link{order:1}
   .how__top{gap:var(--s4)}
+  .how__art{--above:21rem}
   .how__steps .how__close{aspect-ratio:2/1}
 }
 @media (min-width:64rem){
