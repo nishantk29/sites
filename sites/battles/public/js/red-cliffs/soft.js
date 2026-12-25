@@ -31,11 +31,11 @@ void main(){
     float x=q.x+(fbm(vec2(seed*3.1, y*1.3-t*.8))-.5)*1.15*y+(noise(vec2(q.x*2.+seed*5., y*3.-t*1.9))-.5)*.55*y*y;
     float n=fbm(vec2(x*2.6+seed*9., y*2.3-t*2.1)), n2=noise(vec2(x*7.+seed*4., y*6.-t*4.4));
     float part=abs(sin(x*(2.2+fract(seed*2.3)*2.4)+seed*6.+n*2.6));
-    float heat=(1.-abs(x)/mix(.86,.14,pow(y,.75)))*(1.15-.5*y)+(n-.5)*(.5+1.6*y)+(n2-.5)*.45*y-smoothstep(.3,1.,y)*part*.75*(1.-n)-y*y*.55;
+    float heat=(1.-abs(x)/(.8*(1.-pow(y,1.9))+.07))*(1.-.45*y)+(n-.5)*(.55+1.7*y)+(n2-.5)*.5*y-smoothstep(.22,.9,y)*part*.95*(1.-n)-y*y*.6;
     float f=clamp(heat*smoothstep(0.,.05,y),0.,1.4);
-    vec3 col=mix(vec3(.3,.02,.0), vec3(.86,.15,.02), smoothstep(.02,.3,f)); col=mix(col, vec3(1.,.5,.08), smoothstep(.25,.6,f));
-    col=mix(col, vec3(1.,.82,.4), smoothstep(.55,.95,f)); col=mix(col, vec3(1.,.96,.84), smoothstep(.9,1.25,f)*smoothstep(.5,.0,y));
-    float fa=smoothstep(0.,.2,f)*power; c=vec4(col*fa*(.7+.5*f), fa*(.3+.45*smoothstep(0.,.35,f)*(1.-smoothstep(.55,1.,f))));
+    vec3 col=mix(vec3(.3,.02,.0), vec3(.86,.15,.02), smoothstep(.02,.3,f)); col=mix(col, vec3(1.,.46,.06), smoothstep(.3,.7,f));
+    col=mix(col, vec3(1.,.78,.34), smoothstep(.7,1.05,f)*smoothstep(.85,.2,y)); col=mix(col, vec3(1.,.95,.82), smoothstep(1.,1.3,f)*smoothstep(.4,.0,y));
+    float fa=smoothstep(0.,.22,f)*power; c=vec4(col*fa*(.62+.42*f), fa*(.42+.4*smoothstep(0.,.35,f)*(1.-smoothstep(.6,1.1,f))));
   } else if(k==7){ // a burning scrap of sail or matting, tumbling: charred, with a bright edge
     float a=seed*40.+time*(3.+fract(seed*9.)*4.), cs=cos(a), sn=sin(a); vec2 u=vec2(uv.x*cs-uv.y*sn, uv.x*sn+uv.y*cs)*vec2(1.,1.8+sin(a*.7));
     float d=max(abs(u.x),abs(u.y))+(noise(uv*5.+seed*30.)-.5)*.5, in_=smoothstep(.8,.6,d);

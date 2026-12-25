@@ -21,9 +21,10 @@ function hull(g, beam, free, sheer, n = 8) {
 // Cloth on a pole, five pieces long so a wave can run down it, cut to a swallow tail. The facing slot carries what the
 // shader needs: where the pole is, how far up the cloth the corner lies, and the cloth's length.
 function cloth(g, x, y0, y1, long, m) {
-  for (let i = 0; i < 5; i++) {
-    const a = i / 5, b = (i + 1) / 5, cut = (u) => (u > 0.8 ? (u - 0.8) * 1.6 : 0), p = (u, v) => [x + u * long, y0 + (y1 - y0) * (v ? 1 - cut(u) : cut(u)), 0];
-    for (const [u, v] of [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]]) g.raw([p(u, v)], m, [x, v, long]);
+  for (let i = 0; i < 5; i++) for (const [v0, v1] of [[0, 0.5], [0.5, 1]]) {
+    // The fly end is notched: the middle of the last piece is cut back.
+    const a = i / 5, b = (i + 1) / 5, p = (u, v) => [x + (u === 1 && v === 0.5 ? 0.74 : u) * long, y0 + (y1 - y0) * v, 0];
+    for (const [u, v] of [[a, v0], [b, v0], [b, v1], [a, v0], [b, v1], [a, v1]]) g.raw([p(u, v)], m, [x, v, long]);
   }
 }
 // The mast stands at x 0.2 (the shader lets it fall from there), with a battened sail set across the ship and a long

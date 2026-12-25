@@ -88,9 +88,9 @@ vec3 figure(int m, int k, vec2 own, float luck, out float gild){
     return vec3(.5,.44,.2)*(.6+.6*noise(vL.zy*vec2(14.,90.)));
   }
   // horses in the colours horses come in, and their riders
-  vec3 coat=luck<.3?vec3(.28,.15,.07):luck<.55?vec3(.4,.21,.09):luck<.7?vec3(.07,.06,.06):luck<.86?vec3(.5,.4,.25):vec3(.46,.46,.48);
+  vec3 coat=luck<.3?vec3(.28,.15,.07):luck<.55?vec3(.4,.21,.09):luck<.7?vec3(.07,.06,.06):luck<.9?vec3(.5,.4,.25):vec3(.4,.4,.42);
   coat*=.85+.25*noise(vL.xy*9.);
-  if(m==35||m==67) return luck>.86?vec3(.6,.6,.6):vec3(.05,.04,.04);
+  if(m==35||m==67) return luck>.9?vec3(.5,.5,.5):vec3(.05,.04,.04);
   if(m>=60&&m<64) return vL.y<.075?vec3(.04,.035,.03):coat*.6;
   if(m==66&&vL.x>.7) return coat*.5;
   if(m==36){ vec3 c=vL.y<1.19?plates(iron,30.,ang):cloth; if(vL.y>.9&&vL.y<.94){ c=vec3(.07,.05,.05); gild=.6; } return c; }

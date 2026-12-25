@@ -6,7 +6,7 @@
 import { rng, place, poseAt, smooth } from '../engine/timeline.js';
 import { RIVER, DURATION } from './battle.js';
 import { LIGHTS } from './shaders.js';
-import { distanceTable, walkedAt, poseFor, STAND, WALK, ROW, CARRY, LIE, RUN, HAUL, WADE } from './march.js';
+import { distanceTable, walkedAt, poseFor, STAND, WALK, ROW, CARRY, LIE, RUN, HAUL, WADE, poseInto } from './march.js';
 import { fleets, moor } from './fleet.js';
 import { ROAD } from './land.js';
 
@@ -21,11 +21,11 @@ const turnTo = (from, to, by) => from + Math.atan2(Math.sin(to - from), Math.cos
 
 export function stage(army, sets, soften, lights) {
   const { tents, land, skiff, crows } = sets, puff = soften.puff, spot = [0, 0];
-  const rand = rng(208), camp = [], sums = new Float32Array(LIGHTS * 3);
+  const rand = rng(208), camp = [], sums = new Float32Array(LIGHTS * 3), now = {}, was = {};
   const st = { t: 0, clock: 0, eye: [0, 0, 0], mode: null, wind: WIND, puff, kindle, burn, crew, near: (x, z) => Math.hypot(x - st.eye[0], z - st.eye[2]) };
   // Figures near the eye get the fine drawing, the rest the plain one; nobody is drawn so close that he would walk
   // through the reader.
-  const lod = (fine, far, within, clear) => ({ add: (...v) => { const d = st.near(v[0], v[2]); if (d > clear) (d < within ? fine : far).add(...v); } });
+  const lod = (fine, far, within, clear) => ({ add(x, y, z, a, b, c, d, e, f, g, h, i, j, k, l, m) { const off = st.near(x, z); if (off > clear) (off < within ? fine : far).add(x, y, z, a, b, c, d, e, f, g, h, i, j, k, l, m); } });
   const men = lod(sets.men, sets.menFar, 14, 2.6), horses = lod(sets.horses, sets.horsesFar, 24, 3.6), all = { ...sets, men };
   for (const unit of army) { unit.walked = distanceTable(unit.keys, DURATION); moor(unit); }
   // Cao Cao's camp: rows of tents behind the moored fleet, each with the moment the fire reaches it.
@@ -46,9 +46,9 @@ export function stage(army, sets, soften, lights) {
     if (strength <= 0) return strength;
     const close = st.near(x, z) < 36, flick = 0.88 + 0.12 * Math.sin(clock * 7 + seed * 7), own = Math.abs(seed * 0.731) % 1, off = (own - 0.5) * 0.5 * long;
     const fx = x + hx * off, fz = z + hz * off;
-    puff(fx, 0.1, fz, size * (0.8 + own * 0.45) * strength * flick, seed, strength, FLAME, 1.2 + own * 0.75);
+    puff(fx, 0.1, fz, size * (0.72 + own * 0.36) * strength * flick, seed, strength, FLAME, 0.95 + own * own * 0.95);
     if (close && long) { const o2 = off + (own > 0.5 ? -0.42 : 0.42) * long; puff(x + hx * o2, 0.1, z + hz * o2 + 0.1, size * (0.5 + (1 - own) * 0.35) * strength, seed + 3.7, 0.9 * strength, FLAME, 1 + (1 - own) * 0.6); }
-    if (close) puff(fx, size * 0.22, fz, size * 1.7, 1, 0.5 * strength * flick, GLOW);
+    if (close) puff(fx, size * 0.2, fz, size * 1.3, 1, 0.3 * strength * flick, GLOW);
     kindle(x, z, strength * size * 0.075 * flick);
     if (plume) for (let k = 0; k < 3; k++) {
       const age = (clock * 0.085 + seed * 0.17 + k / 3) % 1, reach = age * 21;
@@ -76,7 +76,7 @@ export function stage(army, sets, soften, lights) {
       // What if: with the fleet still whole, the army stays in its camp.
       const te = mode ? Math.min(t, cao ? 62 : 72) : t;
       const lag = f.luck * 2.2 + f.v * 1.4, fallen = te >= f.falls, when = fallen ? f.falls : Math.max(0, te - lag * ramp(te, 0, 3));
-      const pose = poseAt(unit.keys, when), before = poseAt(unit.keys, Math.max(0, when - 0.7));
+      const pose = poseInto(unit.keys, when, now), before = poseInto(unit.keys, Math.max(0, when - 0.7), was);
       const dx = pose.x - before.x, dz = pose.z - before.z, pace = fallen ? 0 : Math.min(1, Math.hypot(dx, dz) * 1.1);
       place(pose, f.u, f.v, spot);
       const flee = pose.wild;
@@ -171,7 +171,7 @@ export function stage(army, sets, soften, lights) {
   }
 
   return function compose(t, clock, eye) {
-    soften.count = 0; sums.fill(0);
+    soften.count = 0; soften.lights = 0; sums.fill(0);
     st.t = t; st.clock = clock; st.eye = eye; st.mode = lesson.mode; st.wind = st.mode === 'wind' ? [-WIND[0], -WIND[1]] : WIND;
     const { mode, wind } = st;
     for (const s of Object.values(sets)) s.n = 0;
@@ -191,7 +191,7 @@ export function stage(army, sets, soften, lights) {
         const u = (t * 0.6 + i * 0.137) % 1, way = i % 2 ? 1 : -1, x0 = ((i * 7.93) % 9) - 4.5 - way * 5.5;
         for (let k = 0; k < 4; k++) { const v = u - k * 0.014; if (v > 0) puff(x0 + way * 11 * v, 0.9 + Math.sin(v * Math.PI) * 1.7, ((i * 3.1) % 7) - 3.5, 0.2 - k * 0.035, 1, duel * Math.sin(v * Math.PI) * (1 - k * 0.22), GLOW); }
       }
-      for (let i = 0; i < 7; i++) puff(-22 + i * 7 + Math.sin(clock * 0.1 + i) * 2, 1.3, -8 - (i % 3) * 3, 15, i * 2.1, duel * 0.55, MIST, 0.3);
+      for (let i = 0; i < 12; i++) { const a = i * 0.524 + 0.2, x = Math.cos(a) * 10.5 + Math.sin(clock * 0.1 + i), z = Math.sin(a) * 10; if (st.near(x, z) > 7) puff(x, 1.5, z, 13, i * 2.1, duel * 0.6, MIST, 0.36); }
     }
     // Lanterns of the allied camp at the foot of the cliff (the cliff's own shader shows their light on the rock).
     if (t < 86) for (let j = 0; j < 10; j++) { const x = -5 + j * 6; puff(x, 1, RIVER.mid(x) + RIVER.half + 2.2, 0.8, 1, 0.85, GLOW); }
@@ -218,12 +218,12 @@ export function stage(army, sets, soften, lights) {
     let blaze = 0;
     for (let i = 0; i < LIGHTS; i++) {
       const w = sums[i * 3 + 2];
-      lights.set(w > 0.02 ? [sums[i * 3] / w, 2, sums[i * 3 + 1] / w, Math.min(2.6, Math.sqrt(w) * 0.85)] : [0, 0, 0, 0], i * 4);
+      lights.set(w > 0.02 ? [sums[i * 3] / w, 2, sums[i * 3 + 1] / w, Math.min(2.6, Math.sqrt(w) * 0.85) * (1 - 0.85 * ramp(t, 84, 9))] : [0, 0, 0, 0], i * 4);
       blaze += w;
     }
     // The moon stands low downstream on the first night and has gone round to the north by the night of the fire.
     const round = ramp(t, 9.5, 4), az = -0.1 - 1.053 * round;
-    moon[0] = Math.cos(az) * 0.996; moon[1] = 0.088; moon[2] = Math.sin(az) * 0.996;
+    moon[0] = Math.cos(az) * 0.996; moon[1] = 0.102 - 0.016 * round; moon[2] = Math.sin(az) * 0.996;
     return { blaze: Math.min(1, blaze / 30), dawn: ramp(t, 84, 11) * (mode ? 0 : 1), wind, rain: dawn, moon };
   };
 }

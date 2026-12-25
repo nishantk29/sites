@@ -10,7 +10,7 @@ import { SOFT_VS, SOFT_FS, SHADE_FS } from './soft.js';
 import { TOWER, COVERED, SKIFF, FIRESHIP, TENT } from './shapes.js';
 import { MAN, MAN_FAR, HORSE, HORSE_FAR } from './figures.js';
 import { LAND, CROW, ROPE } from './land.js';
-import { stage, WAKE } from './scene.js';
+import { stage, WAKE, GLOW, RAIN } from './scene.js';
 export { lesson } from './scene.js';
 
 function inverse(m) {
@@ -53,45 +53,54 @@ export function create(canvas, army) {
     for (const [i, n, off] of [[0, 3, 0], [1, 3, 3], [2, 1, 6]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, off * 4); }
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
     for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(3 + i); gl.vertexAttribPointer(3 + i, 4, gl.FLOAT, false, 64, i * 16); gl.vertexAttribDivisor(3 + i, 1); }
-    const set = { vao, buf, data, n: 0, wet, verts: geometry.length / 7, add(...v) { if (set.n < capacity) data.set(v, set.n++ * 16); } };
+    const set = { vao, buf, data, n: 0, wet, verts: geometry.length / 7, add(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p) { if (set.n >= capacity) return; const q = set.n++ * 16;
+      data[q] = a; data[q + 1] = b; data[q + 2] = c; data[q + 3] = d; data[q + 4] = e; data[q + 5] = f; data[q + 6] = g; data[q + 7] = h;
+      data[q + 8] = i; data[q + 9] = j; data[q + 10] = k; data[q + 11] = l; data[q + 12] = m; data[q + 13] = n; data[q + 14] = o; data[q + 15] = p; } };
     return set;
   }
   const sets = { tower: solid(TOWER, 60), covered: solid(COVERED, 170), skiff: solid(SKIFF, 60), fireship: solid(FIRESHIP, 12), men: solid(MAN, 320, false), menFar: solid(MAN_FAR, 900, false),
     horses: solid(HORSE, 40, false), horsesFar: solid(HORSE_FAR, 40, false), tents: solid(TENT, 60, false), land: solid(LAND, 1), crows: solid(CROW, 12, false), ropes: solid(ROPE, 4, false) };
   const solids = Object.values(sets);
 
-  const MAX = 4200, raw = new Float32Array(MAX * 8), sorted = new Float32Array(MAX * 8), depth = new Float32Array(MAX), order = new Uint16Array(MAX);
+  // Soft things come in two lots. Flame, smoke, mist and wakes hide what is behind them, so they are sorted far to near.
+  // Points of light only add to the picture, so their order does not matter: they are written from the far end of the
+  // same list and drawn after, unsorted.
+  const MAX = 4200, raw = new Float32Array(MAX * 8), sorted = new Float32Array(MAX * 8), keys = new Float64Array(MAX);
   const softVao = gl.createVertexArray(), softBuf = gl.createBuffer();
   gl.bindVertexArray(softVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, softBuf); gl.bufferData(gl.ARRAY_BUFFER, sorted.byteLength, gl.DYNAMIC_DRAW);
   for (const [i, off] of [[0, 0], [1, 16]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, off); gl.vertexAttribDivisor(i, 1); }
   gl.bindVertexArray(null);
-  const soften = { count: 0, puff(x, y, z, size, seed, power, kind, stretch = 1) { if (power > 0.004 && soften.count < MAX) raw.set([x, y, z, size, seed, power, kind, stretch], soften.count++ * 8); } };
+  const soften = { count: 0, lights: 0, puff(x, y, z, size, seed, power, kind, stretch = 1) {
+    if (power <= 0.004 || soften.count + soften.lights >= MAX) return;
+    const o = (kind === GLOW || kind === RAIN ? MAX - ++soften.lights : soften.count++) * 8;
+    raw[o] = x; raw[o + 1] = y; raw[o + 2] = z; raw[o + 3] = size; raw[o + 4] = seed; raw[o + 5] = power; raw[o + 6] = kind; raw[o + 7] = stretch;
+  } };
   const lights = new Float32Array(LIGHTS * 4);
   const compose = stage(army, sets, soften, lights);
   let look = { blaze: 0, dawn: 0, wind: [0, -1], moon: [1, 0.09, 0] };
 
   function sort(eye, forward) {
-    const count = soften.count;
+    const count = soften.count, view = keys.subarray(0, count);
     for (let i = 0; i < count; i++) {
       const o = i * 8;
-      order[i] = i;
-      // Wakes lie on the water, so they are laid first.
-      depth[i] = (raw[o] - eye[0]) * forward[0] + (raw[o + 1] - eye[1]) * forward[1] + (raw[o + 2] - eye[2]) * forward[2] + (raw[o + 6] === WAKE ? 4000 : 0);
+      // Wakes lie on the water, so they are laid first. The key holds the distance and, below it, which sheet it is.
+      const depth = (raw[o] - eye[0]) * forward[0] + (raw[o + 1] - eye[1]) * forward[1] + (raw[o + 2] - eye[2]) * forward[2] + (raw[o + 6] === WAKE ? 4000 : 0);
+      keys[i] = Math.round((6000 - depth) * 64) * 8192 + i;
     }
-    const view = order.subarray(0, count);
-    view.sort((a, b) => depth[b] - depth[a]);
-    for (let i = 0; i < count; i++) sorted.set(raw.subarray(view[i] * 8, view[i] * 8 + 8), i * 8);
+    view.sort();
+    for (let i = 0; i < count; i++) { const from = (view[i] % 8192) * 8, to = i * 8; for (let k = 0; k < 8; k++) sorted[to + k] = raw[from + k]; }
+    sorted.set(raw.subarray((MAX - soften.lights) * 8), count * 8);
+    return count + soften.lights;
   }
 
   function draw({ t, clock, viewProj, eye, cam }) {
     look = compose(t, clock, eye);
-    const count = soften.count;
     const forward = [cam.x - eye[0], -eye[1], cam.z - eye[2]], l = Math.hypot(...forward);
     forward.forEach((v, i) => { forward[i] = v / l; });
     const rl = Math.hypot(forward[0], forward[2]) || 1, right = [-forward[2] / rl, 0, forward[0] / rl];
     const up = [right[1] * forward[2] - right[2] * forward[1], right[2] * forward[0] - right[0] * forward[2], right[0] * forward[1] - right[1] * forward[0]];
-    sort(eye, forward);
+    const count = sort(eye, forward);
     const use = (prog) => {
       gl.useProgram(prog.p);
       gl.uniform1f(prog.at('time'), clock % 1000);
@@ -136,5 +145,5 @@ export function create(canvas, army) {
     gl.depthMask(true); gl.bindVertexArray(null);
   }
   // Phones draw fewer points than they show, to keep the water and fire moving smoothly.
-  return { draw, maxRatio: 1.5, counts: () => ({ soft: soften.count, ships: sets.tower.n + sets.covered.n + sets.fireship.n, men: sets.men.n + sets.menFar.n + sets.horses.n + sets.horsesFar.n }) };
+  return { draw, maxRatio: 1.5, counts: () => ({ soft: soften.count + soften.lights, ships: sets.tower.n + sets.covered.n + sets.fireship.n, men: sets.men.n + sets.menFar.n + sets.horses.n + sets.horsesFar.n }) };
 }

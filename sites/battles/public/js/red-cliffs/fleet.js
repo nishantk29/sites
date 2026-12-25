@@ -4,9 +4,9 @@
 import { place, poseAt } from '../engine/timeline.js';
 import { RIVER } from './battle.js';
 import { LIT, LOADED, GLOW, WAKE, DUST, ramp } from './scene.js';
-import { STAND, ROW, DRUM, LIE, SWIM, RUN, AIM, FIGHT } from './march.js';
+import { STAND, ROW, DRUM, LIE, SWIM, RUN, AIM, FIGHT, poseInto } from './march.js';
 
-const clamp = (v) => Math.min(1, Math.max(0, v)), spot = [0, 0];
+const clamp = (v) => Math.min(1, Math.max(0, v)), spot = [0, 0], now = {}, was = {};
 const turnTo = (from, to, by) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * by;
 
 /** A moored fleet lies in ranks along the bank, bow to stern: each ship gets its place in the rank once. */
@@ -34,7 +34,7 @@ export function fleets(unit, st, sets) {
     let spared = false;
     if (mode === 'spread' && cao) { place(poseAt(unit.keys, 60), f.u, f.v, spot); spared = Math.abs(spot[0] + 6) > 13; if (spared) te = Math.min(t, 61); }
     const fallen = !spared && !(mode === 'wind' && cao) && te >= f.falls, when = fallen ? f.falls : Math.max(0, te - lag * ramp(te, 0, 3));
-    const pose = poseAt(unit.keys, when), before = poseAt(unit.keys, Math.max(0, when - 0.7));
+    const pose = poseInto(unit.keys, when, now), before = poseInto(unit.keys, Math.max(0, when - 0.7), was);
     const dx = pose.x - before.x, dz = pose.z - before.z;
     let pace = Math.min(1, Math.hypot(dx, dz) * 1.1);
     place(pose, f.u, f.v, spot);
@@ -61,8 +61,8 @@ export function fleets(unit, st, sets) {
     const met = fire ? -1 : unit.duel.indexOf(i), held = met >= 0 && !mode ? st.duel : 0;
     // The water round them is cleared, and a ship that would lie across the reader's view gives way.
     if (st.duel > 0 && met < 0) {
-      const d = Math.hypot(x, z) || 1, out = Math.max(0, 7 - d) * st.duel; x += (x / d) * out; z += (z / d) * out;
-      const ex = x - st.eye[0], ez = z - st.eye[2], e = Math.hypot(ex, ez) || 1, give = Math.max(0, 5 - e) * st.duel; x += (ex / e) * give; z += (ez / e) * give;
+      const d = Math.hypot(x, z) || 1, out = Math.max(0, 10.5 - d) * st.duel; x += (x / d) * out; z += (z / d) * out;
+      const ex = x - st.eye[0], ez = z - st.eye[2], e = Math.hypot(ex, ez) || 1, give = Math.max(0, 8 - e) * st.duel; x += (ex / e) * give; z += (ez / e) * give;
     }
     if (held > 0) { const [mx, mz, ma] = MET[unit.side][met]; x += (mx - x) * held; z += (mz - z) * held + Math.sin(clock * 1.3 + met) * 0.04; turn = turnTo(turn, ma, held); pace *= 1 - held; }
     // A strip of water either side of the middle line keeps every hull off the bank.

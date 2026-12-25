@@ -39,7 +39,7 @@ export const LAND = shape((g) => {
   // The marsh: sedge in clumps off the road, thicker at its edges.
   for (let i = 0; i < 520; i++) {
     const s = -34 + rand() * 62, off = (rand() < 0.5 ? -1 : 1) * (3.6 + rand() * rand() * 26), [x, z] = ROAD.at(s, off);
-    if (z < -27) blades(x, z, 0.5 + rand() * 0.7, 4, 0.9);
+    if (z < -27) blades(x, z, 0.28 + rand() * 0.42, 4, 0.9);
   }
   // Bare willows: a leaning trunk, boughs that rise and then hang.
   const willow = (x, z, h, turn) => {
@@ -62,7 +62,7 @@ export const LAND = shape((g) => {
       g.quad(p(0, 0, 1), p(1, 0, 1), p(1, 1, 1), p(0, 1, 1), 47); g.quad(p(1, 0, 0), p(0, 0, 0), p(0, 1, 0), p(1, 1, 0), 47); g.quad(p(1, 0, 1), p(1, 0, 0), p(1, 1, 0), p(1, 1, 1), 47); g.quad(p(0, 0, 0), p(0, 0, 1), p(0, 1, 1), p(0, 1, 0), 47); g.quad(p(0, 1, 1), p(1, 1, 1), p(1, 1, 0), p(0, 1, 0), 47); };
     slab(-0.9, 0.9, 0.62, 0.72, -0.5, 0.5); slab(-0.9, 0.9, 0.72, 1.0, -0.5, -0.44); slab(-0.9, 0.9, 0.72, 1.0, 0.44, 0.5); slab(-0.9, -0.84, 0.72, 1.0, -0.5, 0.5);
     for (const sd of [-1, 1]) { slab(0.9, 2.3, 0.64 + 0.2, 0.7 + 0.2, sd * 0.4 - 0.03, sd * 0.4 + 0.03);
-      for (let a = 0; a < 10; a++) { const p = (j, r) => at(Math.cos(j * 0.6283) * r, 0.62 + Math.sin(j * 0.6283) * r, sd * 0.6); g.quad(p(a, 0.5), p(a + 1, 0.5), p(a + 1, 0.62), p(a, 0.62), 47); if (a % 2 === 0) g.tri(p(a, 0.56), p(a + 0.25, 0.56), at(0, 0.62, sd * 0.6), 47); } }
+      for (let a = 0; a < 10; a++) { const p = (j, r) => at(Math.cos(j * 0.6283) * r, 0.62 + Math.sin(j * 0.6283) * r, sd * 0.6); g.quad(p(a, 0.46), p(a + 1, 0.46), p(a + 1, 0.62), p(a, 0.62), 47); if (a % 2 === 0) g.tri(p(a, 0.5), p(a + 0.3, 0.5), at(0, 0.62, sd * 0.6), 47); } }
   };
   cart(4.5, 3.1, 0.9); cart(-9, -3.4, 0.2);
 });
