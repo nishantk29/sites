@@ -1,0 +1,41 @@
+{
+ "id": "sub:G33",
+ "story": [
+  [
+   "The names",
+   "Bedford Avenue took its name from the village of Bedford, which stood near today’s Fulton Street. Nostrand Avenue is named for a family. Their ancestor, Hans Hansen, came to Flatbush in 1638 from the island of Norstrand, now in Germany. His children took the island’s name.",
+   [
+    "bedford",
+    "nyt"
+   ]
+  ],
+  [
+   "The spare track",
+   "There is a third track in the middle, but G trains do not normally use it. In 1930 the city proposed another line, from here along Lafayette Avenue toward Queens. The track was meant for it. The line was never built, and trains are stored there now.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Why it is green",
+   "Tile colors on the city’s Independent subway lines helped riders tell where they were as they traveled away from Lower Manhattan. The G does not run into Manhattan at either end, so every station on the line got green.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "bedford": [
+   "Brownstoner, How Bedford Avenue Got Its Name, 2016",
+   "https://www.brownstoner.com/history/bedford-avenue-brooklyn-bed-stuy-history-name-origins"
+  ],
+  "nyt": [
+   "The New York Times, answers from the Brooklyn by Name authors, 2007",
+   "https://cityroom.blogs.nytimes.com/2007/07/03/answers-from-brooklyn-by-name-authors-part-1"
+  ],
+  "wiki": [
+   "Wikipedia, Bedford-Nostrand Avenues station",
+   "https://en.wikipedia.org/wiki/Bedford%E2%80%93Nostrand_Avenues_station"
+  ]
+ }
+}
