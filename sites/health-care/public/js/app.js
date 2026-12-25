@@ -1,5 +1,4 @@
-// The things to explore: payer buttons, Maya's situation, the starting age, the training comparison, the year-of-care slider and the
-// word search. Every page reads fine without this.
+// The things to explore: payer buttons, Maya's situation, the starting age, the year-of-care slider and the word search. Every page reads fine without this.
 const picker = (root, key, apply) => {
   const first = root?.querySelector(`button[${key}]`);
   if (!first) return;
@@ -29,8 +28,6 @@ if (time) {
   ask.querySelector('input').addEventListener('input', (e) => show(Number(e.target.value)));
   show(18);
 }
-const cmp = document.querySelector('[data-cmp]');
-picker(cmp, 'data-route-set', (v) => { cmp.dataset.only = v; });
 
 const year = document.querySelector('[data-year]');
 if (year) {
@@ -45,9 +42,6 @@ if (year) {
     row.querySelector('[data-care]').textContent = usd(care);
     row.querySelector('[data-you]').textContent = usd(you);
     row.querySelector('[data-plan]').textContent = usd(care - you);
-    const [a, b] = row.querySelectorAll('.hc-split i');
-    a.style.setProperty('--w', care ? (you / care) * 100 : 0);
-    b.style.setProperty('--w', care ? ((care - you) / care) * 100 : 0);
   });
 }
 
@@ -75,7 +69,7 @@ if (find) {
     let n = 0;
     document.querySelectorAll('[data-term]').forEach((t) => { t.hidden = !t.textContent.toLowerCase().includes(q); if (!t.hidden) n++; });
     document.querySelectorAll('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-term]:not([hidden])'); });
-    // the results come right under the box, not under the group tiles
+    // the results come right under the box, not under the links to each group
     document.querySelector('.hc-jump').hidden = !!q;
     count.textContent = q ? (n ? `${n} ${n === 1 ? 'term' : 'terms'}` : 'No term matches. Try a shorter word.') : '';
     if (q === 'heart') count.textContent = 'Finding: Arsenal. Chronic. No treatment advised.';
