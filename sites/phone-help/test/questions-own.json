@@ -1278,5 +1278,435 @@
   "q": "me conta uma piada",
   "lang": "pt",
   "want": "chat"
+ },
+ {
+  "q": "别人打过来我都不知道，一点声音也没有",
+  "lang": "zh-Hans",
+  "want": "ring"
+ },
+ {
+  "q": "字跟蚂蚁一样，看不见",
+  "lang": "zh-Hans",
+  "want": "text"
+ },
+ {
+  "q": "太阳底下完全看不清屏幕",
+  "lang": "zh-Hans",
+  "want": "dark"
+ },
+ {
+  "q": "按什么都没用，画面定住了",
+  "lang": "zh-Hans",
+  "want": "frozen"
+ },
+ {
+  "q": "早上充满中午就没电了",
+  "lang": "zh-Hans",
+  "want": "battery"
+ },
+ {
+  "q": "插了一晚上还是没电",
+  "lang": "zh-Hans",
+  "want": "charge"
+ },
+ {
+  "q": "说内存不够了怎么办",
+  "lang": "zh-Hans",
+  "want": "storage"
+ },
+ {
+  "q": "打开什么都要转半天圈",
+  "lang": "zh-Hans",
+  "want": "slow"
+ },
+ {
+  "q": "家里的无线网络连接失败",
+  "lang": "zh-Hans",
+  "want": "wifi"
+ },
+ {
+  "q": "出了家门微信就收不到消息",
+  "lang": "zh-Hans",
+  "want": "data"
+ },
+ {
+  "q": "拿在手里烫手",
+  "lang": "zh-Hans",
+  "want": "hot"
+ },
+ {
+  "q": "看菜谱的时候屏幕自己就黑了",
+  "lang": "zh-Hans",
+  "want": "sleep"
+ },
+ {
+  "q": "晚上走路想照个亮",
+  "lang": "zh-Hans",
+  "want": "torch"
+ },
+ {
+  "q": "蓝牙耳机没有反应",
+  "lang": "zh-Hans",
+  "want": "ear"
+ },
+ {
+  "q": "手机突然全是英文了",
+  "lang": "zh-Hans",
+  "want": "language"
+ },
+ {
+  "q": "天天弹出来让我升级系统",
+  "lang": "zh-Hans",
+  "want": "update"
+ },
+ {
+  "q": "有个人天天打电话骚扰我",
+  "lang": "zh-Hans",
+  "want": "block"
+ },
+ {
+  "q": "自称银行的人问我要短信里的数字",
+  "lang": "zh-Hans",
+  "want": "scam"
+ },
+ {
+  "q": "短信说快递有问题让我点网址",
+  "lang": "zh-Hans",
+  "want": "link"
+ },
+ {
+  "q": "卡号能不能告诉别人",
+  "lang": "zh-Hans",
+  "want": "details"
+ },
+ {
+  "q": "密码怎么设才安全",
+  "lang": "zh-Hans",
+  "want": "password"
+ },
+ {
+  "q": "手机落在出租车上了",
+  "lang": "zh-Hans",
+  "want": "lost"
+ },
+ {
+  "q": "别人叫我装个vpn安全吗",
+  "lang": "zh-Hans",
+  "want": "vpn"
+ },
+ {
+  "q": "人工智能到底是干什么的",
+  "lang": "zh-Hans",
+  "want": "ai"
+ },
+ {
+  "q": "能不能直接跟机器人讲话不打字",
+  "lang": "zh-Hans",
+  "want": "talk"
+ },
+ {
+  "q": "怎么弄一个电子邮箱",
+  "lang": "zh-Hans",
+  "want": "email"
+ },
+ {
+  "q": "孙子的照片被我误删了",
+  "lang": "zh-Hans",
+  "want": "photosback"
+ },
+ {
+  "q": "以前那个图标找不着了",
+  "lang": "zh-Hans",
+  "want": "missing"
+ },
+ {
+  "q": "图标和按钮能不能都变大",
+  "lang": "zh-Hans",
+  "want": "bigger"
+ },
+ {
+  "q": "睡觉前看手机眼睛疼",
+  "lang": "zh-Hans",
+  "want": "nightlight"
+ },
+ {
+  "q": "我不识字，能不能念给我听",
+  "lang": "zh-Hans",
+  "want": "readme"
+ },
+ {
+  "q": "手机一直在说话，烦死了",
+  "lang": "zh-Hans",
+  "want": "talking"
+ },
+ {
+  "q": "躺着看屏幕就歪了",
+  "lang": "zh-Hans",
+  "want": "rotate"
+ },
+ {
+  "q": "想把全家福放在桌面上",
+  "lang": "zh-Hans",
+  "want": "wallpaper"
+ },
+ {
+  "q": "接电话听不见对方讲什么",
+  "lang": "zh-Hans",
+  "want": "speaker"
+ },
+ {
+  "q": "半夜老是叮叮响吵醒我",
+  "lang": "zh-Hans",
+  "want": "quiet"
+ },
+ {
+  "q": "推销的电话太多了",
+  "lang": "zh-Hans",
+  "want": "unknown"
+ },
+ {
+  "q": "明天六点要起来",
+  "lang": "zh-Hans",
+  "want": "alarm"
+ },
+ {
+  "q": "点开银行软件就闪退",
+  "lang": "zh-Hans",
+  "want": "badapp"
+ },
+ {
+  "q": "手机时间慢了一小时",
+  "lang": "zh-Hans",
+  "want": "clock"
+ },
+ {
+  "q": "动不动就蹦出广告来",
+  "lang": "zh-Hans",
+  "want": "popups"
+ },
+ {
+  "q": "买了新的，旧的里面的东西怎么弄过去",
+  "lang": "zh-Hans",
+  "want": "newphone"
+ },
+ {
+  "q": "显示无卡",
+  "lang": "zh-Hans",
+  "want": "nosim"
+ },
+ {
+  "q": "让老伴的手机用我的流量",
+  "lang": "zh-Hans",
+  "want": "hotspot"
+ },
+ {
+  "q": "去医院怎么走",
+  "lang": "zh-Hans",
+  "want": "map_go"
+ },
+ {
+  "q": "照片太多了想清理",
+  "lang": "zh-Hans",
+  "want": "photosdel"
+ },
+ {
+  "q": "怎么把现在的画面保存下来",
+  "lang": "zh-Hans",
+  "want": "screenshot"
+ },
+ {
+  "q": "不玩这个游戏了想去掉",
+  "lang": "zh-Hans",
+  "want": "delapp"
+ },
+ {
+  "q": "打字太慢，想用嘴说",
+  "lang": "zh-Hans",
+  "want": "dictate"
+ },
+ {
+  "q": "饭店要我扫那个方块点菜",
+  "lang": "zh-Hans",
+  "want": "qr"
+ },
+ {
+  "q": "谷歌账号登不上，密码记不得了",
+  "lang": "zh-Hans",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "谷歌提示空间不足，邮件收不了",
+  "lang": "zh-Hans",
+  "want": "gm_full"
+ },
+ {
+  "q": "怎么注册whatsapp",
+  "lang": "zh-Hans",
+  "want": "wa_get"
+ },
+ {
+  "q": "在whatsapp上跟孙女视频",
+  "lang": "zh-Hans",
+  "want": "wa_call"
+ },
+ {
+  "q": "whatsapp里怎么发一段话音",
+  "lang": "zh-Hans",
+  "want": "wa_voice"
+ },
+ {
+  "q": "whatsapp发错了能撤回吗",
+  "lang": "zh-Hans",
+  "want": "wa_delete"
+ },
+ {
+  "q": "怀疑老公在电脑上看我的whatsapp",
+  "lang": "zh-Hans",
+  "want": "wa_linked"
+ },
+ {
+  "q": "我的whatsapp被别人登走了",
+  "lang": "zh-Hans",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "不想待在那个whatsapp群里了",
+  "lang": "zh-Hans",
+  "want": "wa_group"
+ },
+ {
+  "q": "怎么让手机打开要输密码",
+  "lang": "zh-Hans",
+  "want": "setpin"
+ },
+ {
+  "q": "想用指纹解锁",
+  "lang": "zh-Hans",
+  "want": "finger"
+ },
+ {
+  "q": "会不会有软件偷听我讲话",
+  "lang": "zh-Hans",
+  "want": "spying"
+ },
+ {
+  "q": "卡里的钱被人转走了",
+  "lang": "zh-Hans",
+  "want": "sc_money"
+ },
+ {
+  "q": "女儿打电话哭着要我汇款，声音怪怪的",
+  "lang": "zh-Hans",
+  "want": "sc_voice"
+ },
+ {
+  "q": "穿警服的人视频说我犯法了",
+  "lang": "zh-Hans",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "客服让我下载软件看我屏幕",
+  "lang": "zh-Hans",
+  "want": "sc_remote"
+ },
+ {
+  "q": "刷单赚钱是真的吗",
+  "lang": "zh-Hans",
+  "want": "sc_job"
+ },
+ {
+  "q": "网贷的人威胁要告诉我所有亲戚",
+  "lang": "zh-Hans",
+  "want": "sc_loan"
+ },
+ {
+  "q": "通知我抽中了大奖要先交税",
+  "lang": "zh-Hans",
+  "want": "sc_prize"
+ },
+ {
+  "q": "有人拿我的裸照要钱",
+  "lang": "zh-Hans",
+  "want": "sc_photo"
+ },
+ {
+  "q": "网上买东西付了钱不发货",
+  "lang": "zh-Hans",
+  "want": "sc_shop"
+ },
+ {
+  "q": "我的脸书被盗了",
+  "lang": "zh-Hans",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "医院寄来的信看不懂",
+  "lang": "zh-Hans",
+  "want": "ai_letter"
+ },
+ {
+  "q": "冰箱里只有鸡蛋和土豆，晚饭吃什么",
+  "lang": "zh-Hans",
+  "want": "ai_cook"
+ },
+ {
+  "q": "明天去看病要跟大夫说什么",
+  "lang": "zh-Hans",
+  "want": "ai_health"
+ },
+ {
+  "q": "药瓶上的字是什么意思",
+  "lang": "zh-Hans",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "想找份工作不会写简历",
+  "lang": "zh-Hans",
+  "want": "ai_cv"
+ },
+ {
+  "q": "老人能领什么补贴",
+  "lang": "zh-Hans",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "我爸倒在地上没有呼吸了",
+  "lang": "zh-Hans",
+  "want": "danger"
+ },
+ {
+  "q": "厨房着火了",
+  "lang": "zh-Hans",
+  "want": "danger"
+ },
+ {
+  "q": "我不想活了",
+  "lang": "zh-Hans",
+  "want": "danger"
+ },
+ {
+  "q": "胸口疼得厉害喘不上气",
+  "lang": "zh-Hans",
+  "want": "danger"
+ },
+ {
+  "q": "开机密码想不起来，进不去了",
+  "lang": "zh-Hans",
+  "want": "passcode"
+ },
+ {
+  "q": "屏幕碎了一条缝",
+  "lang": "zh-Hans",
+  "want": "broken"
+ },
+ {
+  "q": "拍出来的照片糊糊的",
+  "lang": "zh-Hans",
+  "want": "camerabad"
+ },
+ {
+  "q": "讲个笑话给我听",
+  "lang": "zh-Hans",
+  "want": "chat"
  }
 ]

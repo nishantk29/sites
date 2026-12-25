@@ -10,5 +10,6 @@
   { "code": "ta", "name": "தமிழ்", "english": "Tamil", "dir": "ltr", "voice": "ta-IN", "font": "tamil" },
   { "code": "es", "name": "Español", "english": "Spanish", "dir": "ltr", "voice": "es-MX", "font": "latin", "own": true },
   { "code": "fr", "name": "Français", "english": "French", "dir": "ltr", "voice": "fr-FR", "font": "latin", "own": true },
-  { "code": "pt", "name": "Português", "english": "Portuguese", "dir": "ltr", "voice": "pt-BR", "font": "latin", "own": true }
+  { "code": "pt", "name": "Português", "english": "Portuguese", "dir": "ltr", "voice": "pt-BR", "font": "latin", "own": true },
+  { "code": "zh-Hans", "name": "简体中文", "english": "Simplified Chinese", "dir": "ltr", "voice": "zh-CN", "font": "han", "own": true }
 ]

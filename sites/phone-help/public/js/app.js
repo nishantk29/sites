@@ -32,7 +32,7 @@ function glass(fix) {
   return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
-const tie = (html) => html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>');
+const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese break anywhere
 const head = (s) => tie(esc(s));
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];

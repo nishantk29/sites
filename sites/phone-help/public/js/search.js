@@ -18,13 +18,15 @@ const roman = (w) => (/^[a-z0-9]+$/.test(w)
   ? w.replace(/ph/g, 'f').replace(/w/g, 'v').replace(/ee|ii|y$/g, 'i').replace(/oo|uu/g, 'u').replace(/(.)\1+/g, '$1').replace(/z/g, 'j').replace(/(?<=[bcdgjkt])h/g, '').replace(/in$/, 'i')
   : w);
 
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/u; // written without spaces
+
 // Ideas shared by all the languages (data/concepts.json): "awaaz", "صوت" and "noise" all mean sound. A listed beginning is
 // enough, because Hindi, Malayalam, Gujarati and Arabic words take endings.
 let CONCEPTS = [];
 export function setConcepts(json, own = {}) { // own: a language's words for the same ideas, kept in its own search file
   CONCEPTS = Object.entries(json).map(([name, list]) => {
     const all = [...new Set(normalise(`${list} ${own[name] || ''}`).split(' ').filter(Boolean).map(roman))];
-    return { name, exact: new Set(all), starts: all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))) };
+    return { name, exact: new Set(all), starts: all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))), inside: all.filter((w) => UNSPACED.test(w)) };
   });
 }
 const near = (a, b) => { // one letter wrong, missing or swapped
@@ -34,12 +36,12 @@ const near = (a, b) => { // one letter wrong, missing or swapped
   return x - i < 1 && y - i < 1 || (x - i === 1 && y - i === 1 && a[i] === b[y] && a[x] === b[i]);
 };
 const conceptsIn = (w) => {
+  if (UNSPACED.test(w)) return CONCEPTS.filter((c) => c.inside.some((s) => w.includes(s)) || c.exact.has(w)).map((c) => c.name); // a whole sentence is one "word" here
   const bare = /^(ال|وال|بال)/.test(w) && w.length > 5 ? w.replace(/^(وال|بال|ال)/, '') : w;
   const hit = CONCEPTS.filter((c) => c.exact.has(w) || c.exact.has(bare) || c.starts.some((s) => w.startsWith(s) || bare.startsWith(s))).map((c) => c.name);
   return hit.length || w.length < 5 ? hit : CONCEPTS.filter((c) => c.starts.some((s) => s.length > 4 && near(w, s))).map((c) => c.name);
 };
 
-const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/u; // written without spaces
 export function features(text) {
   const f = new Map();
   const add = (k, v) => f.set(k, (f.get(k) || 0) + v);
@@ -109,10 +111,12 @@ const ALONE_MORE = [
   /desmay|inconsciente|no respira|no puede respirar|no puedo respirar|me quiero (matar|morir)|quiero (matarme|morirme)|quitarme la vida|incendio|(casa|cocina|ropa) se (esta quemando|quema|incendia)|se esta (quemando|incendiando) la (casa|cocina)|ahogando|dolor (fuerte )?(de|en el) pecho|entraron (ladrones|a robar)|me (quiere|va a) matar|sangra mucho|electrocut/, // es
   /evanoui|inconscient|(ne|n|plus) (respire|respirer)\b|respire (plus|pas)|arrive (pas|plus) a respirer|(veux|envie de) mourir|envie de vivre|en finir avec la vie|veux en finir|suicid|me tuer|incendie|(il y a|prend|pris) (le |du )?feu|au feu\b|etouffe|se noie|noyade|(mal|douleur) (a|dans) la poitrine|cambriol|saigne beaucoup|electrocut/, // fr
   /desmai|inconsciente|(nao|sem|parou de) (\w+ )?respira|quer(o|ia) morrer|(nao|sem) (quero |vontade de )(mais )?viver|suicid|me matar|incendio|pegando fogo|(tem|pegou) fogo|engasg|se afogando|afogou|dor (forte )?no peito|entrou ladrao|sangra(ndo)? muito|eletrocut|tomei choque/, // pt
+  /救护车|自杀|(不想|活着没意思|不想再)活|想死|去死|杀我|杀了我|晕倒|昏倒|昏迷|没有?呼吸|不呼吸|不能呼吸|喘不[上过]气|噎住|呛住|着火|起火|失火|溺水|淹死|胸口?(很|好|非常)?[疼痛闷]|触电|被电到|流血不止|流了?很多血|大出血|有贼|小偷进|闯进/, // zh-Hans
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
   /\bcaiu\b(?!.*(agua|ligacao|celular|telefone|internet|wifi|vaso|golpe))|nao acorda|convuls|\bbatendo\b/, // pt
+  /摔倒|跌倒|倒在地|叫不醒|抽搐|打我|打人|发疯/, // zh-Hans
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -138,7 +142,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|手机|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -158,6 +162,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha)\s*(?:is|es|est|é|=|:)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|密码|验证码)\s*(?:is|es|est|é|是|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }

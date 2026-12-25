@@ -110,6 +110,17 @@ test('the front page and the pages that differ by country say which countries ar
   for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
 });
 
+test('an added language has its own word for every button a step names, so no answer falls back to English', () => {
+  for (const { code } of langs.filter((l) => l.own)) {
+    const w = json(`lang/${code}.json`), none = new Set();
+    for (const f of Object.values(FIXES)) for (const os of ['iphone', 'samsung', 'google']) for (const s of f[os] || f.all || []) {
+      const line = (w[s.say] || '').replace(/\{w\}/g, s.w?.[os] || s.w || '');
+      for (const [, word] of line.matchAll(/\[\[(.+?)\]\]/g)) if (!(w._phone[os][word] || w._phone.all[word])) none.add(word);
+    }
+    assert.deepEqual([...none], [], code);
+  }
+});
+
 test('the language picker is the one every site shares, and lists every language here', async () => {
   const { parts } = await import('../scripts/picker.mjs'), { js, css } = parts();
   const read = (p) => readFileSync(new URL(p, pub), 'utf8');
