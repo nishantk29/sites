@@ -117,7 +117,7 @@ ${course('home', BANKS.map(([land, title, ids], i) => {
   <button class="up-north" type="button" data-north aria-pressed="false" aria-label="North"><svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 6l13 52-13-9-13 9z" fill="currentColor"/><path d="M25 80V64l14 16V64" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></button>
   <p data-north-says role="status">Which way is north?</p>
 </div></section>`;
-  return page({ title: `${GUIDE_NAME}: who decides what in New York City`, description: 'How New York City is governed, and what each of the mayor’s policies would take.', path: '/', body, current: '/' });
+  return page({ title: `${GUIDE_NAME}: who decides what in New York City`, description: 'A guide to who decides what in New York, and what the mayor’s plans would take.', path: '/', body, current: '/' });
 }
 
 const items = (cite, list) => `<ul class="up-list">${list.map((x) => `<li><p>${esc(x.text)}${cite.mark(x.s)}</p></li>`).join('')}</ul>`;
