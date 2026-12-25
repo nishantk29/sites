@@ -105,7 +105,7 @@ function humanParts(mounted) {
   tool(TOOL.staff, [[[0, -30, 0], 1.3, [0, 22, 0], 1.3, 'white']]);
   tool(TOOL.sack, [[[-4, 10, -15], 9, [4, 26, -14], 7, 'wood', J.chest, 0]]);
   const curve = [-1, -0.62, 0, 0.62, 1].map((k) => [0, k * 50, (1 - k * k) * 11 - 6]);
-  for (let i = 0; i < 4; i++) add(J.bow, curve[i], 1.4, J.bow, curve[i + 1], 1.4, 'wood', { shape: 'thread', when: TOOL.bow, nudge: 3 });
+  for (let i = 0; i < 4; i++) add(J.bow, curve[i], 1.8, J.bow, curve[i + 1], 1.8, 'wood', { shape: 'thread', when: TOOL.bow, nudge: 3 });
   for (const k of [0, 4]) add(J.bow, curve[k], 0.35, J.nock, O, 0.35, 'white', { shape: 'thread', when: TOOL.bow, nudge: 2 });
   add(J.nock, O, 0.7, J.hand[0], [0, 3, 10], 0.7, 'white', { shape: 'thread', when: TOOL.drawn, nudge: 5 });
   return out;

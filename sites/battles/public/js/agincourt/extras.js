@@ -19,12 +19,12 @@ export function walk(path, t, beat = 0) {
 }
 
 const HERALDS = [[0, [[97, -41, 6], [110, -9, 3], [120, -7, 2.5]]], [1, [[98, -42, 8], [111, -12.5, 5.5], [120, -11, 5]]], [0, [[99, 40, 0], [111, 13, 1], [120, 12, 1]]], [1, [[97.5, 41, 3], [111, 16.5, 4], [120, 15, 4]]]];
-const PRIESTS = [[-7, 55.5], [-3.6, 56.6], [0, 55.2], [3.8, 56.4]];
+const PRIESTS = [[-6.5, 57, 70], [-3, 58.4, 30], [0.5, 57.4, -24], [4, 58, -66]]; // x, z, which way they kneel
 
 export function company(add, t, clock) {
   const m = fresh(), put = (kind, look, x, z, yaw, more) => add(kind, look, Object.assign(m, fresh(), { x, z, yaw, c: P.stand, a: P.stand, b: P.stand }, more));
-  PRIESTS.forEach(([x, z], i) => put('priest', i % 2, x, z, i * 9 - 14, { a: P.kneel, b: P.bow, k: 0, w: 1, turn: Math.sin(clock * 0.5 + i * 2) * 0.12, neck: 0 }));
-  put('priest', 0, -10.5, 54.8, 0, { c: P.stand, tool: TOOL.cross, turn: Math.sin(clock * 0.4) * 0.2 });
+  PRIESTS.forEach(([x, z, yaw], i) => put('priest', i % 2, x, z, yaw, { a: P.kneel, b: P.bow, k: 0, w: 1, turn: Math.sin(clock * 0.5 + i * 2) * 0.12, neck: 0 }));
+  put('priest', 0, -9.5, 55.6, 24, { c: P.stand, tool: TOOL.cross, turn: Math.sin(clock * 0.4) * 0.2 });
   // The boy leads a horse up and down with loads until the raid; then he gets down behind the carts.
   const round = [[0, 13, 55], [9, 26, 53], [11, 26, 53], [21, 12, 56], [23, 12, 56], [34, 27, 53], [37, 27, 53], [48, 13, 56], [82, 13, 56], [87, 20, 60.5], [106, 20, 60.5], [116, 12, 55], [120, 11, 55]], boy = walk(round, t), hide = ramp(t, 87, 88) * (1 - ramp(t, 104, 106));
   put('boy', 0, boy.x, boy.z, boy.yaw, { ...boy, tool: TOOL.sack, a: P.sit, b: P.sit, w: hide, small: 0.8 });
@@ -45,6 +45,6 @@ export function crows(put, t, clock) {
     const gx = home ? c.x2 : c.x, gz = home ? c.z2 : c.z, ax = Math.cos(a) * (18 + c.r), az = -14 + Math.sin(a) * c.r, x = gx + (ax - gx) * up, z = gz + (az - gz) * up, y = (11 + 9 * c.s) * up;
     const beat = (clock * (1.9 + c.s) + c.s * 9) % 1, peck = Math.sin(clock * 1.1 + c.s * 50) > 0.35;
     const frame = up > 0.02 ? (beat < 0.3 ? 0 : beat < 0.5 ? 1 : beat < 0.8 ? 2 : 1) : peck ? 4 : 3;
-    put(`crow/${frame}`, x, y, z, 0.034 + 0.008 * c.s, { flip: up > 0.02 ? Math.sin(a) > 0 : c.s > 0.5 });
+    put(`crow/${frame}`, x, y, z, 0.024 + 0.007 * c.s, { flip: up > 0.02 ? Math.sin(a) > 0 : c.s > 0.5 });
   }
 }

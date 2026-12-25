@@ -9,13 +9,16 @@ import { viewFor } from './mud.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
-  { x: 0, z: 26, dist: 74, yaw: 0, pitch: 0.4 },
-  { x: -15, z: 26, dist: 62, yaw: 0.25, pitch: 0.42, to: { x: -17, z: 8, dist: 56, yaw: 0.12 } },
-  { x: -32, z: -2, dist: 58, yaw: -0.2, pitch: 0.46, to: { x: -27, z: -2, dist: 60, yaw: 0.1 } },
-  { x: -6, z: -8, dist: 60, yaw: 0.12, pitch: 0.5 },
-  { x: 0, z: 12, dist: 62, yaw: -0.15, pitch: 0.55 },
-  { x: -3, z: 32, dist: 76, yaw: 0.1, pitch: 0.5, to: { x: 0, z: 22, dist: 62, yaw: -0.08 } },
-  { x: 0, z: 8, dist: 58, yaw: 0.12, pitch: 0.46, to: { x: 0, z: 0, dist: 104, yaw: 0, pitch: 0.5 } },
+  // Over the shoulders of the priests and the English line to the wall of the French, across the wet furrows.
+  { x: -2, z: 30, dist: 70, yaw: 0.16, pitch: 0.4, to: { x: 0, z: 26, dist: 66, yaw: -0.04 } },
+  // Along the English line as it goes forward, then in beside the archers as the stakes go down.
+  { x: -14, z: 34, dist: 60, yaw: 0.45, pitch: 0.42, to: { x: -29, z: 13, dist: 44, yaw: 1.15, pitch: 0.55 } },
+  // From the open field, looking west: the archers on the left, the horsemen coming down the wood's edge from the right.
+  { x: -31, z: 5, dist: 46, yaw: 1.28, pitch: 0.56, to: { x: -29, z: -1, dist: 52, yaw: 1.12, pitch: 0.54 } },
+  { x: -14, z: -9, dist: 54, yaw: 1.0, pitch: 0.54 },
+  { x: 0, z: 12, dist: 62, yaw: 0.5, pitch: 0.55 },
+  { x: -4, z: 36, dist: 68, yaw: 0.24, pitch: 0.5, to: { x: 0, z: 27, dist: 52, yaw: -0.12, pitch: 0.46 } },
+  { x: -5, z: 7, dist: 46, yaw: 1.2, pitch: 0.55, to: { x: 0, z: 6, dist: 84, yaw: 0.42, pitch: 0.48 } },
 ];
 const whole = { x: 0, z: -2, dist: 285, yaw: 0, pitch: 1.0 };
 

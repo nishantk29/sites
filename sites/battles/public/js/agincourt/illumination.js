@@ -146,7 +146,7 @@ function plantWoods() {
     out.push(['tree/' + Math.floor(rand() * 5), px, pz, 0.05 + rand() * 0.02, rand() < 0.5, -0.2 - rand()]);
   }
   out.push(['castle/0', -56, -6, 0.056], ['church/0', 57, 1, 0.056], ['house/0', 50.5, 4.5, 0.05], ['house/1', 61, 6, 0.05, true],
-    ['house/1', -31, 57, 0.05], ['house/0', -23.5, 58.5, 0.05, true], ['cart/0', -7, 58, 0.045], ['cart/1', 0, 59.5, 0.045], ['cart/0', 7, 57.6, 0.045, true]);
+    ['house/1', -31, 57, 0.05], ['house/0', -23.5, 58.5, 0.05, true], ['cart/0', -14.5, 59.6, 0.05], ['cart/1', 11.5, 60.6, 0.05], ['cart/0', 19.5, 58.4, 0.05, true]);
   return out;
 }
 

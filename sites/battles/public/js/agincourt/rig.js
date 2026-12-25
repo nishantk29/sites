@@ -46,7 +46,7 @@ vec3 man(int j,vec3 p){
   if(j==2) return chest(vec3(0,35,0))+rx(ry(p,twist*.4+i5.z),lean*.55+nod);
   if(j==15) return vec3(0,hipY,0)+p;
   if(j>=3&&j<=6){ int s=(j-3)%2; vec3 f=(s==0?fL:fR)+vec3(0,5,0),k=bend(socket(s),f,23.,21.,vec3(s==0?.25:-.25,0,1)); return (j<5?k:f)+p; }
-  if(j==14){ float l=texelFetch(dye,ivec2(20,int(i4.x)),0).z*255.; vec3 f=(fL+fR)*.5; return vec3(0,hipY-l*(1.-.25*step(.5,abs(lean))),0)+vec3(0,0,f.z*.3+lean*4.)+p; }
+  if(j==14){ float l=texelFetch(dye,ivec2(20,int(i4.x)),0).z*255.; vec3 f=(fL+fR)*.5; return vec3(0,max(hipY-l*(1.-.25*step(.5,abs(lean))),l>40.?2.:-9.),f.z*.3+lean*4.)+p; }
   vec3 l=hL,r=hR,el=bend(chest(vec3(14,30,0)),l,21.,21.,vec3(.55,-1,-.5)),er=bend(chest(vec3(-14,30,0)),r,21.,21.,vec3(-.55,-1,-.5));
   if(j==7) return el+p; if(j==8) return er+p; if(j==9) return l+p; if(j==10) return r+p;
   bool carries=i4.y==14.||i4.y==13.; vec3 y=j==11?w:carries?normalize(vec3(.2,.95,.3)):w; vec3 x=normalize(cross(y,vec3(.001,.3,1))),z=cross(x,y);
@@ -110,7 +110,7 @@ void main(){
     d=max(x-r,max(-y-(shape==4?9.:1.),y-hem)); }
   else { float k=(ra-rb)/max(L,.001); if(L<=abs(ra-rb)+.01){ d=length(vec2(x,y-(ra>rb?0.:L)))-max(ra,rb); r=max(ra,rb); }
     else { float g=sqrt(1.-k*k),o=-k*x+g*y; d=o<0.?length(vec2(x,y))-ra:o>g*L?length(vec2(x,y-L))-rb:x*g+y*k-ra; r=mix(ra,rb,clamp(y/L,0.,1.)); } }
-  float ink=max(shape==2?.5:.68,.42*e),cover=clamp(.5-(d-ink)/e,0.,1.)*mood.w; if(cover<.03) discard;
+  float ink=max(shape==2?.5:.68,.33*e),bold=clamp(1.5/e,.3,1.),cover=clamp(.5-(d-ink)/e,0.,1.)*mood.w; if(cover<.03) discard;
   vec3 col=dyeA.rgb; float u=q.x/max(r,.5)*side.x,fine=smoothstep(.34,.12,e/r),px=e/r;
   #define STROKE(at,w,to,k) col=mix(col,to,(1.-smoothstep(w,w+px*1.2,abs(u-(at))))*(k)*fine)
   if(shape==1||shape==4){ float f=q.x/max(r,1.);
@@ -132,8 +132,8 @@ void main(){
   if(dyeA.a>.3){ float g=pow(max(0.,sin(gl_FragCoord.x*.012-gl_FragCoord.y*.02+time*.9)),18.); col+=(dyeA.a>.8?vec3(.55,.45,.2):vec3(.16,.17,.18))*g*(1.-mood.y); }
   // Mud climbs from the feet, in dabs. A painted man who falls loses his colour and keeps his drawing.
   float splash=mood.x*78.-hy+30.*(noise(vec2(q.x*.35+mood.z*50.,hy*.3))-.5); col=mix(col,MUD*(.85+.4*noise(q*.5)),smoothstep(-2.,5.,splash)*.86);
-  col=mix(col,mix(VELLUM,col,.30),mood.y);
-  col*=mood.z; col=mix(col,mix(INK,INK*1.5,mood.y),smoothstep(-ink-e*.5,-ink+e*.5,d));
+  col=mix(col,mix(VELLUM,col,.42),mood.y);
+  col*=mood.z; col=mix(col,mix(INK,INK*1.5,mood.y),bold*smoothstep(-ink-e*.5,-ink+e*.5,d));
   c=vec4(col*day,cover); }`;
 // A shadow of wet earth under each figure, laid before the figures.
 const SHADOW_VS = HEAD + `

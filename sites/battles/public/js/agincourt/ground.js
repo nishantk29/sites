@@ -13,7 +13,7 @@ export function trodden(army, tables, duration) {
     const reach = u.kind === 'knight' || u.kind === 'rider' ? 2 : 1;
     for (let t = u.from ?? 0; t <= duration; t += 0.5) {
       const pose = poseAt(u.keys, t);
-      if (read(tables[i].speed, t) < 0.15 && pose.wild < 0.25) continue;
+      if (read(tables[i].speed, t) < 0.15 && !(pose.wild > 0.25 && pose.z > -20 && u.kind !== 'servant')) continue;
       for (const f of u.figures) {
         if (t > f.falls) continue;
         const [x, z] = standing(pose, f), cx = Math.round((x + PICTURE.x) * GRAIN), cz = Math.round((z - PICTURE.hinge) * GRAIN);
@@ -26,8 +26,11 @@ export function trodden(army, tables, duration) {
       }
     }
   });
+  // Soften both maps: trodden ground has no straight edges, though the men who trod it stood in ranks.
+  const soft = (src, clean) => { const out = new Float32Array(src.length), R = 3; for (let z = 0; z < TALL; z++) for (let x = 0; x < WIDE; x++) { let sum = 0, n = 0; for (let b = -R; b <= R; b += 1.5) for (let a = -R; a <= R; a += 1.5) { const px = Math.round(x + a), pz = Math.round(z + b); if (px < 0 || pz < 0 || px >= WIDE || pz >= TALL) continue; const v = src[pz * WIDE + px]; if (clean && v === Infinity) continue; sum += v; n++; } out[z * WIDE + x] = n ? sum / n : Infinity; } return out; };
+  const when = soft(first, true), heavy = soft(weight);
   const map = new Uint8Array(WIDE * TALL * 2);
-  for (let k = 0; k < WIDE * TALL; k++) { map[k * 2] = first[k] === Infinity ? 255 : Math.round((first[k] / duration) * 254); map[k * 2 + 1] = Math.round(255 * (1 - Math.exp(-weight[k] / 14))); }
+  for (let k = 0; k < WIDE * TALL; k++) { map[k * 2] = when[k] === Infinity ? 255 : Math.round((when[k] / duration) * 254); map[k * 2 + 1] = Math.round(255 * (1 - Math.exp(-heavy[k] / 12))); }
   return { map, wide: WIDE, tall: TALL };
 }
 
@@ -38,10 +41,11 @@ const canvas = (w, h) => { const c = document.createElement('canvas'); c.width =
 export function paintWater(scale) {
   const c = canvas(PICTURE.x * 2 * scale, (PICTURE.foot - PICTURE.hinge) * scale), g = c.getContext('2d'), rand = rng(88);
   g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.setTransform(scale, 0, 0, scale, PICTURE.x * scale, -PICTURE.hinge * scale);
-  const pool = (x, z, r, long, tone) => { g.fillStyle = tone; g.beginPath(); for (let i = 0; i <= 14; i++) { const a = (i / 14) * Math.PI * 2, q = 0.8 + 0.3 * Math.sin(a * 3 + x) * Math.cos(a * 2 + z); g.lineTo(x + Math.cos(a) * r * q, z + Math.sin(a) * r * long * q); } g.fill(); };
-  for (let i = 0; i < 900; i++) { const z = -32 + rand() * 66, x = (rand() - 0.5) * 84; if (Math.abs(x) < woodEdge(z, x < 0 ? 0 : 1) - 2) pool(x, z, 0.18 + rand() * 0.34, 0.7 + rand() * 0.6, '#6e6e6e'); }
-  for (let i = 0; i < 210; i++) { const z = -30 + rand() * 62, x = Math.round(((rand() + rand() - 1) * 40) / 1.5) * 1.5 + 0.1; pool(x, z, 0.22 + rand() * 0.5, 2 + rand() * 3.5, '#fff'); }
-  for (let i = 0; i < 26; i++) { const z = 36 + rand() * 24, x = (rand() - 0.5) * 70; pool(x, z, 0.4 + rand() * 0.7, 0.7, '#fff'); }
+  // Each pool is laid in rings, deeper towards the middle, so its edge is a slope the shader can cut cleanly at any size.
+  const pool = (x, z, r, long, tone) => { for (let ring = 0; ring < 6; ring++) { const k = 1.35 - ring * 0.17; g.fillStyle = `rgba(${tone},${tone},${tone},.34)`; g.beginPath(); for (let i = 0; i <= 22; i++) { const a = (i / 22) * Math.PI * 2, q = k * (0.85 + 0.2 * Math.sin(a * 3 + x) * Math.cos(a * 2 + z)); g.lineTo(x + Math.cos(a) * r * q, z + Math.sin(a) * r * long * q); } g.fill(); } };
+  for (let i = 0; i < 900; i++) { const z = -32 + rand() * 66, x = (rand() - 0.5) * 84; if (Math.abs(x) < woodEdge(z, x < 0 ? 0 : 1) - 2) pool(x, z, 0.18 + rand() * 0.34, 0.7 + rand() * 0.6, 118); }
+  for (let i = 0; i < 170; i++) { const z = -30 + rand() * 62, x = Math.round(((rand() + rand() - 1) * 40) / 1.5) * 1.5 + 0.1; pool(x, z, 0.16 + rand() * 0.34, 3 + rand() * 6, 255); }
+  for (let i = 0; i < 26; i++) { const z = 36 + rand() * 24, x = (rand() - 0.5) * 70; pool(x, z, 0.4 + rand() * 0.7, 0.7, 255); }
   return c;
 }
 
@@ -70,13 +74,13 @@ float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix
 void main(){
   vec2 p=w.xz; vec3 col=texture(paint,q).rgb; float n=noise(p*1.3)*.6+noise(p*3.7)*.4, fine=noise(p*vec2(17.,5.))*.5+noise(p*vec2(39.,13.))*.5;
   col*=.84+.32*fine; // the grain of the earth, for when the reader is close
-  vec2 tr=texture(trod,q).rg; float since=t-tr.r*duration, k=smoothstep(-.5,3.5,since+(n-.5)*3.)*smoothstep(.10,.62,tr.g+(n-.5)*.5);
+  vec2 tr=texture(trod,q+(vec2(noise(p*.45),noise(p*.45+7.))-.5)*vec2(.03,.045)).rg; float since=t-tr.r*duration, k=smoothstep(-.5,3.5,since+(n-.5)*3.)*smoothstep(.10,.62,tr.g+(n-.5)*.5);
   vec3 churn=mix(texture(mud,p/${MUD}.).rgb,texture(mud,p.yx/${MUD}.*.61+.37).rgb,smoothstep(.35,.65,noise(p*.17)));
   col=mix(col,churn*(1.06-.3*tr.g),k*.93); col=mix(col,vec3(.2,.13,.09),k*(1.-k)*.7);
   float rain=1.-smoothstep(4.,34.,t); col*=mix(vec3(1.),vec3(.70,.74,.84),rain*.62); // wet earth is dark; it pales as the morning goes on
-  float pool=texture(water,q).r; pool+=step(.12,pool)*k*.34-(1.-rain)*.04; float in_=smoothstep(.55,.62,pool), rim=in_*(1.-smoothstep(.62,.86,pool));
-  vec3 sky=mix(mix(vec3(.76,.84,.88),vec3(.62,.73,.83),n),vec3(.96,.76,.50),dusk*.8); float shine=smoothstep(.80,.97,sin(p.y*2.6+p.x*.8+sin(time*.6+p.x*.9)*1.1+n*2.));
-  sky=mix(sky,vec3(1.,.985,.93),shine*.75); col=mix(col,sky,in_*.9); col=mix(col,vec3(.2,.13,.1),rim*.55);
+  float pool=texture(water,q+(vec2(noise(p*2.3),noise(p*2.3+9.))-.5)*vec2(.0022,.004)).r; pool+=step(.12,pool)*k*.34-(1.-rain)*.04; float in_=smoothstep(.52,.60,pool), rim=in_*(1.-smoothstep(.60,.72,pool));
+  vec3 sky=mix(mix(vec3(.72,.77,.78),vec3(.55,.64,.71),n),vec3(.96,.76,.50),dusk*.8); float shine=smoothstep(.80,.97,sin(p.y*2.6+p.x*.8+sin(time*.6+p.x*.9)*1.1+n*2.));
+  sky=mix(sky,vec3(1.,.985,.93),shine*.75); col=mix(col,sky,in_*.82); col=mix(col,vec3(.2,.13,.1),rim*.55);
   c=vec4(col*day,1.); }`;
 
 export function field(gl, program, texture, { army, tables, duration, painted, fine }) {
