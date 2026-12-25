@@ -1,0 +1,34 @@
+// The glass header and footer (docs/design-standard.md, "Glass"): every page of a glass site loads the shared part and the site's own,
+// the site's name ends the page, and the plain version and the reduced-motion paths are still there.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const sites = fs.readdirSync(path.join(ROOT, 'sites')).filter((s) => fs.existsSync(path.join(ROOT, 'sites', s, 'public/ds/css/glass.css')));
+
+test('NYC Trains and Battles have the glass header and footer', () => assert.ok(sites.includes('nyc-trains') && sites.includes('battles')));
+
+for (const site of sites) {
+  const pub = path.join(ROOT, 'sites', site, 'public');
+  for (const file of walk(pub).filter((f) => f.endsWith('.html') && fs.readFileSync(f, 'utf8').includes('class="nk-top"'))) {
+    test(`${site}: ${path.relative(pub, file)} loads its glass`, () => {
+      const html = fs.readFileSync(file, 'utf8'), at = (s) => html.indexOf(s);
+      const own = html.match(/<link rel="stylesheet" href="(?!\/ds\/)([^"]*glass\.css)">/)?.[1], script = html.match(/<script type="module" src="([^"]*glass\.js)">/)?.[1];
+      assert.ok(at('/ds/css/glass.css') > at('/ds/css/chrome.css'), 'the shared glass comes after the shared chrome');
+      assert.ok(own && at(own) > at('/ds/css/glass.css'), 'the site\'s own glass comes after the shared part');
+      for (const f of [own, script]) assert.ok(f && fs.existsSync(path.join(pub, f)), `${f} is served`);
+      assert.match(html, /<p class="nk-foot__name">[^<]+<\/p>/, 'the site\'s name ends the page');
+    });
+  }
+}
+
+test('the shared glass keeps its plain version and holds still for reduced motion', () => {
+  const js = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/js/glass.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/glass.css'), 'utf8');
+  for (const q of ['prefers-reduced-transparency: reduce', 'prefers-contrast: more', 'prefers-reduced-motion: reduce', "'Solid header'"]) assert.ok(js.includes(q), q);
+  assert.ok(css.includes('forced-colors: active'));
+  assert.ok(!/backdrop-filter/.test(css), 'no browser blur: it is slow on phones and words never pass behind the glass');
+});

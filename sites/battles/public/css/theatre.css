@@ -2,11 +2,8 @@
    phone like a caption bar and beside it on a laptop, so nothing written ever lies over the moving picture. One filled button,
    one-row header, short footer. A battle sets --deep (its darkest colour), --gold, --accent and --battle-font in its own
    stylesheet. */
-/* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
-body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
-body .nk-top a, body .nk-top button { color: #f6e9d4; }
-body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
-body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6e9d4; }
+/* The glass header (glass.css) on one solid band in the battle's deep colour; it scrolls away with the page. */
+body .nk-top.nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; --bg: var(--deep); }
 
 main.battle { padding: 0; }
 /* A phone: the title band, the picture, then the caption bar (the telling, then the buttons). The picture stays pinned at the top
@@ -90,10 +87,6 @@ main.battle { padding: 0; }
 
 /* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
    rule in the battle's colour. No art. */
-body .nk-foot { border: 0; border-top: 2px solid var(--accent); background: var(--deep); color: #f6e9d4; margin-top: 0; padding-block: var(--s5); }
-body .nk-foot a { color: #f6e9d4; }
-body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px; }
-body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 
 /* The lesson: short lines. What each side wants, one under the other, and why it worked. */
 .theatre .lesson { display: grid; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font-family: Literata, serif; }
