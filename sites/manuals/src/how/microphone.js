@@ -1,0 +1,36 @@
+export default {
+  slug: 'microphone',
+  name: 'a microphone',
+  title: 'Microphone',
+  group: 'audio',
+  categories: ['Microphone'],
+  label: 'A hand-held microphone pulled apart along its length: wire ball, thin diaphragm, coil, magnet, handle, and the plug with its cable.',
+  lead: 'It is a loudspeaker run backward. Sound shakes a thin skin, the skin moves a coil past a magnet, and out comes a small electric copy of the sound.',
+  steps: [
+    ['Grille', 'Woven steel with a layer of foam inside. It takes the knocks, and it breaks up the puff of air from a P or a B.'],
+    ['Diaphragm', 'A disc of plastic thinner than a hair. It moves in and out exactly as the air does.'],
+    ['Coil', 'Fine wire glued to the back of the diaphragm, so the two move as one.'],
+    ['Magnet', 'Stays still. When a coil moves near a magnet, a current starts to flow in the wire. A quick wobble makes a high note and a big one makes a loud note.'],
+    ['Handle', 'The working parts sit in soft rubber so that you do not hear the hand. Small openings behind the diaphragm let in sound from the back in a way that cancels it, so the microphone mostly hears what is in front.'],
+    ['Plug', 'Three pins. Two carry the same signal, one upside down. Hum picked up along the cable lands on both, and the mixer subtracts it away.'],
+  ],
+  wrong: 'If it sounds wrong',
+  fixes: [
+    ['It is muffled', 'Unscrew the grille and wash it in mild soapy water with a soft brush. Let it dry completely before it goes back on.', 1],
+    ['It howls', 'It can hear its own loudspeaker. Stand behind the speaker, sing closer, and do not cup your hand around the ball, because that covers the openings.', 5],
+    ['It cuts out or crackles', 'Try another cable first. Cables fail far more often than microphones do.', 6],
+  ],
+  history: [
+    ['1870s', 'David Edward Hughes, Emile Berliner and Thomas Edison all worked on microphones made with loose carbon. Telephones needed them.'],
+    ['1916', 'E.C. Wente of Bell Labs patented the condenser microphone, which is still the kind most used in studios.'],
+    ['1939', 'Shure sold the Unidyne, the first to hear mostly from the front with only one moving part. Ben Bauer, who worked it out, was 25.'],
+  ],
+  others: 'A condenser microphone has no coil. Its skin sits next to a charged metal plate, and the gap between them changes. It hears more detail but needs power from a battery or down the cable. The ones in phones are the same idea cut into a chip.',
+  sources: [
+    ['Shure: how microphones turn sound into signal', 'https://www.shure.com/en-US/performance-production/louder/mic-basics-transducers'],
+    ['Shure: cleaning a wired microphone', 'https://www.shure.com/en-US/support/mic-cleaning/wired-microphone'],
+    ['Shure: history of carbon microphones', 'https://www.shure.com/en-US/performance-production/louder/the-history-of-carbon-microphones-and-artifacts-from-the-shure-archives'],
+    ['Shure: history of condenser microphones', 'https://www.shure.com/en-US/insights/the-history-of-condenser-microphones-and-artifacts-from-the-shure-archives'],
+    ['Engineering history wiki: the Unidyne, 1939', 'https://ethw.org/Milestones:Single-element_Unidirectional_Microphone_-_Shure_Unidyne%2C_1939'],
+  ],
+};

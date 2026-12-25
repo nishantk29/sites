@@ -1,0 +1,54 @@
+{
+ "id": "sub:F25",
+ "story": [
+  [
+   "Doors in the park wall",
+   "Two of the entrances are built right into the stone wall of Prospect Park. The builders used sandstone to match it and put a pair of iron lamps on top of each. They stand on either side of the traffic circle upstairs. The station opened on October 7, 1933.",
+   [
+    "nr",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Two friends",
+   "That circle is called Bartel-Pritchard Square. Emil Bartel, who lived nearby on Windsor Place, and William Pritchard, from Bushwick, were close friends. They enlisted in Brooklyn, served together, and both died in France in World War I. The city named the spot for them in 1923.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The express shortcut",
+   "The line has four tracks, but only two come through this station. The express tracks take a shorter path under Prospect Park and cannot be seen from the platform. The tunnels there were an early use of ready-made concrete pieces, in place of cast iron, for the lining.",
+   [
+    "nr",
+    "wiki"
+   ]
+  ],
+  [
+   "In the movies",
+   "If this station looks familiar, it may be from the film Pi. Several of its dream scenes happen in an empty, ordinary-looking subway station, and they were shot here.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nr": [
+   "National Register of Historic Places, 15th Street-Prospect Park station nomination",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000748.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, subway entrance on Prospect Park West",
+   "https://forgotten-ny.com/2015/09/subway-entrance-prospect-park-west"
+  ],
+  "parks": [
+   "NYC Parks, Bartel-Pritchard Square history",
+   "https://www.nycgovparks.org/parks/bartel-pritchard-square/history"
+  ],
+  "wiki": [
+   "Wikipedia, 15th Street-Prospect Park station",
+   "https://en.wikipedia.org/wiki/15th_Street%E2%80%93Prospect_Park_station"
+  ]
+ }
+}

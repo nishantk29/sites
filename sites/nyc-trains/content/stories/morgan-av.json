@@ -1,0 +1,45 @@
+{
+ "id": "sub:L14",
+ "story": [
+  [
+   "The name",
+   "Morgan Avenue was probably named for the Morgan brothers. They were surveyors who mapped East Williamsburg and laid out its streets in the 1800s. The street is not thought to be named for the famous banker, J. P. Morgan.",
+   [
+    "fny",
+    "fny2"
+   ]
+  ],
+  [
+   "A party in 1928",
+   "The station opened on July 14, 1928, with six others on the way to Broadway Junction. Officials and neighborhood groups filled the first train from Union Square. Crowds cheered at stations along the way, and a band met the train at Canarsie.",
+   [
+    "nyt"
+   ]
+  ],
+  [
+   "Names on the columns",
+   "The platforms lie under buildings, so big square columns hold up the roof. Each has the station name set into it in small tiles, black on white. Most subway stations only have a sign fixed to the column.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Morgan Avenue station, 2017",
+   "https://forgotten-ny.com/2017/02/morgan-avenue-station-east-williamsburg"
+  ],
+  "fny2": [
+   "Forgotten New York, Morning on Morgan, 2026",
+   "https://forgotten-ny.com/2026/11/morning-on-morgan"
+  ],
+  "nyt": [
+   "The New York Times, July 15, 1928, on the new line",
+   "https://www.nytimes.com/1928/07/15/archives/celebrate-opening-of-new-b-m-t-line-officials-and-civic-association.html"
+  ],
+  "wiki": [
+   "Wikipedia, Morgan Avenue station",
+   "https://en.wikipedia.org/wiki/Morgan_Avenue_station"
+  ]
+ }
+}

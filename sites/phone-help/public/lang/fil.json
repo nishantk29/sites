@@ -11,7 +11,7 @@
   "search.unsure": "Isa ba sa mga ito?",
   "search.none": "Wala sa mga ito",
   "search.private": "Huwag ilagay ang password, code o numero ng card. Walang sine-save sa tina-type mo rito.",
-  "search.sent": "Huwag ilagay ang password, code o numero ng card. Ipinapadala ang tanong mo sa Cloudflare para mahanap ang sagot. Hindi namin ito sine-save.",
+  "search.sent": "Huwag isama ang mga pangalan, password at numero ng card. Tumutulong ang Cloudflare sa paghahanap ng sagot. Itinatago namin ang tanong mo nang 90 araw, pero hindi kung sino ang nagtanong, para maidagdag ang mga kulang na sagot.",
   "ring.name": "Hindi nagri-ring",
   "text.name": "Masyadong maliit ang letra",
   "dark.name": "Masyadong madilim ang screen",

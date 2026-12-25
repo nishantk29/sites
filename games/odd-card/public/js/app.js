@@ -1,6 +1,6 @@
 // The Odd Card: host UI. All rules live in engine.js; this file renders state and dispatches actions.
 import * as E from './engine.js';
-import { esc, icons, oddMascot, oddBubbles, SHORTLIST_NOTE, oddRoleLine, confetti } from './art.js';
+import { esc, icons, oddMascot, SHORTLIST_NOTE, oddRoleLine, confetti, folk, suspect, lineup, art, speaking, wordCard, dealt, fieldOf, scoreRow, endRow } from './art.js';
 import { faqResults } from './faq.js';
 import { holdCard, holdEnd, initHold, ODD_TEXT } from './holdcard.js';
 import * as P from './phones.js';
@@ -68,7 +68,7 @@ function dispatch(action) {
 
 // ---- small view helpers ------------------------------------------------
 const lines = list => `<div class="lines">${list.map(l => `<p class="line"><b>${esc(l.text)}</b></p>`).join('')}</div>`;
-const stage = (cls, inner) => `<div class="stack3"><section class="stage ${cls}">${inner}</section></div>`;
+const stage = (cls, inner) => `<section class="stage ${cls}">${inner}</section>`;
 const nameOf = i => esc(G().names[i]);
 const spiesText = g => g.round.spies.map(i => esc(g.names[i])).join(' and ');
 const plural = (n, one, many) => (n === 1 ? one : many);
@@ -106,83 +106,83 @@ function dealBody(g) {
   const r = g.round;
   const tb = g.tiebreak ? `<p class="note"><b>Tiebreak round.</b> ${g.tiebreak.map(i => nameOf(i)).join(' and ')} are tied on top. Everyone still plays.</p>` : '';
   const k = r.spyCount;
-  return stage('felt', `<span class="eyebrow">Round ${r.no}, ${E.modeName(r.mode).toLowerCase()}</span>${tb}
-    <h1 class="mid">Pass the phone around the table</h1>
+  return dealt() + stage('deal', `<h1 class="mid">Pass the phone around the table</h1>${tb}
     <ol class="steps"><li>Each player looks at a secret card. The screen shows whose turn it is.</li>
-    <li>Press and hold the card to look. Let go to hide it, then tap the button below to pass it on.</li>
+    <li>Press and hold the card to look. Let go to hide it, then pass the phone on.</li>
     <li>${g.names.length} players, ${k} Odd ${plural(k, 'Card', 'Cards')}. The Odd Card sees only the category.${r.mode === 'grid' ? ' If caught, they pick the word from six.' : ''}</li></ol>`);
 }
 
 function passBody(g) {
   const r = g.round;
-const who = E.passSeat(g);
-    return `<div class="cardslot"><p class="cardfor">Pass the phone to <b>${nameOf(who)}</b> (${r.pass + 1} of ${g.names.length})</p>${holdCard('pass')}</div>`
-    + stage('spy', `<p class="note">Only ${nameOf(who)} looks. Press and hold the card to see it. Let go to hide it, then tap the button below.</p>`);
+  const who = E.passSeat(g);
+  return `<div class="cardslot">${holdCard('pass')}</div>`
+    + stage('pass', `<p class="passto">Pass the phone to (${r.pass + 1} of ${g.names.length})</p><h1 class="big">${nameOf(who)}</h1><p class="note">Only ${nameOf(who)} looks. Let go to hide the card.</p>`);
 }
 
 function gridBody(g) {
   const r = g.round;
-  return stage('felt', `<span class="eyebrow">Round ${r.no}</span><h1 class="mid">${esc(r.category)}</h1>${lines(E.cueFor(g))}${wordGrid(g)}
+  return art(wordGrid(g), 'art-words') + stage('grid', `<h1 class="big">${esc(r.category)}</h1>${lines(E.cueFor(g))}
     <p class="note">${SHORTLIST_NOTE}</p>`);
 }
 
 function tableBody(g) {
   const r = g.round;
-  const tb = `<span class="eyebrow">Round ${r.no}, deal only</span>`;
-  if (!r.tableRevealed) return stage('felt', `${tb}<h1 class="mid">Play it out at the table</h1>${lines(E.cueFor(g))}
-    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${gridBox(g)}`);
-  return stage('teal', `${tb}<h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.spies.length, spiesText(g), r.word, r.category)}</p>`);
+  if (!r.tableRevealed) return dealt() + stage('table', `<h1 class="mid">Play it out at the table</h1>
+    <p class="note">Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${gridBox(g)}`);
+  return wordCard(r.category, r.word) + stage('table', `<h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.spies.length, spiesText(g), r.word, r.category)}</p>`);
 }
 
 function cluesBody(g) {
   const r = g.round, n = g.names.length, seat = E.clueSeat(r, n, r.turn);
-  const laps = E.roundLaps(g), turns = E.clueTurns(g), lap = Math.floor(r.turn / n) + 1;
+  const laps = E.roundLaps(g), lap = Math.floor(r.turn / n) + 1;
   const first = (lap - 1) * n;
-  const order = Array.from({ length: n }, (_, i) => first + i).map(t => `<li${t === r.turn ? ' class="now" aria-current="true"' : t < r.turn ? ' class="done"' : ''}>${nameOf(E.clueSeat(r, n, t))}</li>`).join('');
-  return stage('teal', `<span class="eyebrow">${laps === 1 ? 'Clues' : `Clues, lap ${lap} of ${laps}`}</span><p class="angle">This lap, every clue is <b>${E.angleFor(r, lap - 1)}</b></p><div class="big">${nameOf(seat)}</div>${lines(E.cueFor(g))}
-    <p class="note">One word that fits the secret word. Don’t say the word itself.</p><ol class="turns" aria-label="Order this lap">${order}</ol>
+  const order = Array.from({ length: n }, (_, i) => g.names[E.clueSeat(r, n, first + i)]);
+  return speaking(g.names[seat], E.angleFor(r, lap - 1)) + stage('clues', `<span class="eyebrow">${laps === 1 ? 'Clues' : `Clues, lap ${lap} of ${laps}`}</span><h1 class="big">${nameOf(seat)}’s clue</h1>
+    <p class="note">One word that fits the secret word. Don’t say the word itself.</p>${lineup(order, r.turn - first)}
     <div class="row2"><button class="pbtn" data-act="morelap" ${laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-act="tovote">Go to the vote</button></div>`);
 }
 
+const suspects = (inner) => `<div class="players art">${inner}</div>`;
 function voteBody(g) {
   if (T.tie) { // the Host marks who is tied for the most fingers; the dealer then picks one of them
     const n = T.tie.length;
-    return stage('gold', `<span class="eyebrow">Tie vote</span><div class="lines"><p class="line"><b>Who is tied for the most fingers?</b></p></div>
+    return stage('vote', `<h1 class="mid">Who is tied for the most fingers?</h1>
       <p class="note"><b>Host:</b> tap everyone in the tie, then tap <b>Next</b>. ${nameOf(E.dealerOf(g))} gave the first clue, so they pick who is accused.</p>
-      <div class="players">${E.seatsOf(g).map(i => `<button class="pbtn${T.tie.includes(i) ? ' on' : ''}" data-act="tiepick" data-seat="${i}" aria-pressed="${T.tie.includes(i)}">${esc(g.names[i])}</button>`).join('')}</div>
-      <div class="row2"><button class="pbtn" data-act="tiecancel">Back</button><button class="pbtn" data-act="tiedone" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Pick 2 or more' : `Next: ${n} tied`}</button></div>`);
+      <div class="row2"><button class="pbtn" data-act="tiecancel">Back</button><button class="pbtn" data-act="tiedone" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Pick 2 or more' : `Next: ${n} tied`}</button></div>`)
+      + suspects(E.seatsOf(g).map(i => suspect(g.names[i], `data-act="tiepick" data-seat="${i}"`, T.tie.includes(i))).join(''));
   }
-  return stage('gold', `<span class="eyebrow">Vote</span>${lines(E.cueFor(g))}<p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. If two or more are tied for the most, tap <b>Tie</b>.</p>
-    <div class="players">${E.seatsOf(g).map(i => `<button class="pbtn" data-act="vote" data-seat="${i}">${esc(g.names[i])}</button>`).join('')}<button class="pbtn tie" data-act="tie">Tie</button></div>`);
+  return stage('vote', `<h1 class="mid">Count to three, then point at the Odd Card</h1><p class="note"><b>Host:</b> tap the player with the most fingers pointing at them. No clear leader? Tap <b>Tie</b>.</p>`)
+    + suspects(`${E.seatsOf(g).map(i => suspect(g.names[i], `data-act="vote" data-seat="${i}"`)).join('')}<button class="pbtn tie" data-act="tie">Tie</button>`);
 }
 
 function tieVoteBody(g) {
   const d = E.dealerOf(g);
-  return stage('gold', `<span class="eyebrow">Tie vote</span><div class="big">${nameOf(d)}</div>${lines(E.cueFor(g))}
-    <p class="note">Pass the phone to ${nameOf(d)}. They tap one of the tied players.</p>
-    <div class="players">${g.round.tied.map(i => `<button class="pbtn" data-act="breaktie" data-seat="${i}">${esc(g.names[i])}</button>`).join('')}</div>`);
+  return stage('vote', `<span class="eyebrow">Tie vote</span><h1 class="big">${nameOf(d)} picks</h1>
+    <p class="note">${nameOf(d)} gave the first clue. Pass them the phone. They tap one of the tied players.</p>`)
+    + suspects(g.round.tied.map(i => suspect(g.names[i], `data-act="breaktie" data-seat="${i}"`)).join(''));
 }
 
 function revealBody(g) {
   const r = g.round;
-  if (r.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">No one</div>${lines(E.cueFor(g))}`);
+  if (r.accused === null) return art(oddMascot('reveal'), 'art-big') + stage('reveal', `<h1 class="big">No one is accused</h1><p class="note">No votes. Every Odd Card escapes.</p>`);
   const odd = r.spies.includes(r.accused);
   const tie = r.tied ? `<p class="note">Tie vote. ${nameOf(E.dealerOf(g))} picked ${nameOf(r.accused)}.</p>` : '';
-  return stage(odd ? 'felt' : 'red', `<span class="eyebrow">Reveal</span><div class="big">${nameOf(r.accused)}</div>
-    <p class="mid">${odd ? 'Odd Card' : 'Word Holder'}</p>${tie}${lines(E.cueFor(g))}`);
+  return art(odd ? oddMascot('reveal') : folk(g.names[r.accused], { mood: 'sad', cls: 'od-mascot' }), 'art-big')
+    + stage('reveal', `<h1 class="big">${nameOf(r.accused)} is ${odd ? 'an' : 'not an'} Odd Card</h1>${tie}<p class="note">${odd ? 'They get one guess at the secret word.' : 'They held the word all along.'}</p>`);
 }
 
 function guessBody(g) {
   const r = g.round;
-  const check = r.mode === 'grid' ? `${wordGrid(g, true)}<p class="note">You get one tap. The app checks it.</p>`
-    : `<p class="note"><b>Host:</b> did ${nameOf(r.accused)} say the secret word? Anyone else can press and hold the card to check. Then tap <b>Right</b> or <b>Wrong</b>.</p>${holdCard('word', 'Secret word. Press and hold to check it.')}`;
-  return stage('spy', `<span class="eyebrow">Guess</span><div class="big">${nameOf(r.accused)}</div>${lines(E.cueFor(g))}${check}`);
+  if (r.mode === 'grid') return art(wordGrid(g, true), 'art-words') + stage('guess', `<span class="eyebrow">The guess</span><h1 class="big">${nameOf(r.accused)}, tap the word</h1><p class="note">You get one tap. The app checks it.</p>`);
+  return `<div class="cardslot">${holdCard('word', 'Secret word. Press and hold to check it.')}</div>`
+    + stage('guess', `<span class="eyebrow">The guess</span><h1 class="big">${nameOf(r.accused)}, what is the word?</h1>
+    <p class="note"><b>Host:</b> they say one word out loud. Anyone else can press and hold the card to check it. Then tap <b>Right</b> or <b>Wrong</b>.</p>`);
 }
 
 function flipBody(g) {
   const r = g.round;
   const guess = r.mode === 'grid' && r.guess ? ` ${nameOf(r.accused)} tapped <b>${esc(r.guess)}</b>.` : '';
-  return stage('felt', `<span class="eyebrow">Round ${r.no} result</span>${lines(E.cueFor(g))}
+  return wordCard(r.category, r.word) + stage('flip', `<h1 class="mid">${E.OUTCOME_TEXT[r.outcome]}</h1>
     <p class="note">${oddRoleLine(r.spies.length, spiesText(g), r.word, r.category)}${guess}</p>`);
 }
 
@@ -191,16 +191,14 @@ function scoreBody(g) {
   const prev = g.scores.map((s, i) => s - r.delta[i]);
   const top = Math.max(g.target, ...g.scores);
   const order = g.names.map((_, i) => i).sort((a, b) => g.scores[b] - g.scores[a] || a - b);
-  const rows = order.map(i => `<div class="srow"><span class="nm"><span class="nt">${esc(g.names[i])}</span>${r.spies.includes(i) ? '<span>Odd Card</span>' : ''}</span>
-    <span class="pts"><span class="cnt" data-i="${i}" data-from="${prev[i]}" data-to="${g.scores[i]}">${g.scores[i]}</span>${r.delta[i] ? `<span class="gain">+${r.delta[i]}</span>` : ''}</span>
-    <span class="track"><span class="fill" data-i="${i}" data-from="${prev[i] / top}" data-to="${g.scores[i] / top}" style="transform:scaleX(${g.scores[i] / top})"></span></span></div>`).join('');
-  return stage('felt', `<span class="eyebrow">Scores after round ${r.no}</span><p class="mid">${E.OUTCOME_TEXT[r.outcome]}</p>
-    <p class="note">First to ${g.target} wins. Odd ${plural(r.spies.length, 'Card', 'Cards')}: <b>${spiesText(g)}</b>.</p><div class="score">${rows}</div>`);
+  const rows = order.map(i => scoreRow({ name: g.names[i], odd: r.spies.includes(i), points: g.scores[i], gain: r.delta[i], share: g.scores[i] / top,
+    count: ` data-i="${i}" data-from="${prev[i]}" data-to="${g.scores[i]}"`, fill: ` data-i="${i}" data-from="${prev[i] / top}" data-to="${g.scores[i] / top}"` })).join('');
+  return stage('scores', `<h1 class="mid">Scores after round ${r.no}</h1><p class="note">${E.OUTCOME_TEXT[r.outcome]} First to ${g.target} wins the game.</p>`) + `<div class="score art">${rows}</div>`;
 }
 
 function gameHTML() {
   const g = G(), r = g.round, p = g.phase;
-  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, table: tableBody, vote: voteBody, tievote: tieVoteBody, reveal: (g) => `${oddMascot(g.round.accused !== null && g.round.spies.includes(g.round.accused) ? 'reveal' : 'idle')}${revealBody(g)}`, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
+  const body = { deal: dealBody, pass: passBody, grid: gridBody, clues: cluesBody, table: tableBody, vote: voteBody, tievote: tieVoteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody }[p](g);
   let dock = '';
   const next = (label, cls = '', dis = false) => `<button class="next ${cls}" data-act="next" ${dis ? 'disabled' : ''}>${label}</button>`;
   if (p === 'deal') dock = next('Start passing');
@@ -212,7 +210,8 @@ function gameHTML() {
   else if (p === 'guess' && r.mode === 'classic') dock = `<div class="row2"><button class="next teal" data-act="guess" data-right="1">Right</button><button class="next red" data-act="guess" data-right="0">Wrong</button></div>`;
   else if (p === 'flip') dock = next('Show scores');
   else if (p === 'score') dock = next(g.win.status === 'win' ? 'Show the winner' : g.win.status === 'tie' ? 'Next: Tiebreak round' : `Next: Round ${r.no + 1}`);
-  return `<main id="main" class="wrap"><div class="bar"><span class="pill gold">Round ${r.no}</span>${E.playOf(g) === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}</div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
+  const field = fieldOf(p, { accused: r.accused, odd: r.accused !== null && r.spies.includes(r.accused) });
+  return `<main id="main" class="wrap play" data-field="${field}" data-step="${p}"><div class="bar"><span class="pill gold">Round ${r.no}</span>${E.playOf(g) === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}</div><div class="screen">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
 // ---- sheets ------------------------------------------------------------
@@ -275,18 +274,16 @@ function winPopup() {
   const spyWon = leaders.every(i => r.spies.includes(i));
   const names = leaders.map(i => esc(g.names[i])).join(' and ');
   const pts = g.scores[leaders[0]];
-  const reveal = g.names.map((n, i) => {
-    const spy = r.spies.includes(i);
-    return `<div class="rv${leaders.includes(i) ? ' me' : ''}"><span class="nm">${esc(n)}</span><span class="tag ${spy ? 'black' : 'red'}">${spy ? 'Odd Card' : 'Word Holder'}${r.delta[i] ? ` +${r.delta[i]}` : ''}</span><span class="tot">${g.scores[i]}</span></div>`;
-  }).join('');
+  const order = g.names.map((_, i) => i).sort((a, b) => g.scores[b] - g.scores[a] || a - b);
+  const reveal = order.map(i => endRow({ name: g.names[i], odd: r.spies.includes(i), gain: r.delta[i], points: g.scores[i], won: leaders.includes(i) })).join('');
   const paper = isFlat() ? '' : confetti();
-  return `<div class="win ${spyWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${paper}<div class="win-in">
-    <span class="eyebrow">Game over after round ${r.no}</span>
+  return `<div class="win ${spyWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${paper}<div class="win-in"><div class="win-top">
+    <div class="winners">${leaders.map(i => folk(g.names[i], { mood: 'glad', cls: 'od-mascot' })).join('')}</div>
     <h1 class="headline">${names} win${leaders.length > 1 ? '' : 's'}!</h1>
-    <p class="reason">${esc(g.names[leaders[0]])} reached ${pts} points (target ${g.target}). ${E.OUTCOME_TEXT[r.outcome]} The word was <b>${esc(r.word)}</b>.</p>
+    <p class="reason">${esc(g.names[leaders[0]])} reached ${pts} points first. The word was <b>${esc(r.word)}</b>.</p></div>
     <div class="reveal">${reveal}</div>
-    <button class="next" data-act="again" style="margin-top:8px">Play again</button>
-    <button class="mbtn" data-act="winhome" style="justify-content:center">Game home</button></div></div>`;
+    <div class="win-do"><button class="next" data-act="again">Play again</button>
+    <button class="mbtn" data-act="winhome">Game home</button></div></div></div>`;
 }
 
 function sheetsHTML() {
@@ -499,8 +496,6 @@ function pulse(el, cls) {
   el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
   el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
 }
-// the scenery behind the page: speech bubbles, the one-word clues (decorative, hidden from assistive tech)
-document.body.insertAdjacentHTML('afterbegin', `<div class="bg-scene" aria-hidden="true">${oddBubbles()}</div>`);
 setInterval(() => document.querySelectorAll('.od-mascot:not(.blink)').forEach((m) => pulse(m, 'blink')), 4200);
 
 document.addEventListener('click', e => {
@@ -548,7 +543,7 @@ async function wake() {
 document.addEventListener('visibilitychange', () => { wake(); });
 
 mq.addEventListener?.('change', render);
-Su.init({ render, legacy: S.setup, home: () => stack.reset().then(goHome), startLocal: (names, settings) => { startGame(names, settings); save(); enter('game', () => {}); } });
+Su.init({ render, legacy: S.setup, home: () => stack.reset().then(goHome), startLocal: (names, settings) => { startGame(names, settings); save(); enter('game', () => {}); window.scrollTo(0, 0); } });
 P.init({ render, haptics: () => S.haptics, stack, faq: openFaq, phoneSheet: openPhone, onLeft() { S.view = 'home'; stack.reset(); } });
 // Leaving a game in progress from the header logo or the Game Night link asks first; the game is saved, so home offers Resume.
 guardLeave({

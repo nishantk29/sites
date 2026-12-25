@@ -1,0 +1,50 @@
+{
+ "id": "sub:M04",
+ "story": [
+  [
+   "The missing ponds",
+   "There were once real ponds near Fresh Pond Road. They were drained and filled in during the 1900s. The road itself is much older. It began as a trail that Native Americans walked between Maspeth and Jamaica Bay, where they fished and dug clams.",
+   [
+    "qns"
+   ]
+  ],
+  [
+   "The wide platform",
+   "The platform is much wider than most. The station opened on February 22, 1915, and crowds changed here for the trolley to Flushing. Buses took over the trolley route in 1949, and the old trolley depot next door is now a bus depot.",
+   [
+    "wiki",
+    "nycs",
+    "juniper"
+   ]
+  ],
+  [
+   "A bedroom in the station",
+   "Across from the mezzanine entrance is a mosaic of a bedroom, with a neat bed, a floor lamp and clothes left lying about. The artist, Laura F. Gibellini, made it in 2013. The pattern on the wallpaper comes from a map.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "qns": [
+   "QNS, Exploring the history of Fresh Pond Road, 2024",
+   "https://qns.com/2024/09/exploring-history-fresh-pond-road-ridgewood-maspeth-neighborhood-way"
+  ],
+  "wiki": [
+   "Wikipedia, Fresh Pond Road station",
+   "https://en.wikipedia.org/wiki/Fresh_Pond_Road_station"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Myrtle Avenue Line",
+   "https://www.nycsubway.org/wiki/BMT_Myrtle_Avenue_Line"
+  ],
+  "juniper": [
+   "Juniper Park Civic Association, A Grand Tale of Two Trolley Lines",
+   "https://junipercivic.com/history/a-grand-tale-of-two-trolley-lines"
+  ],
+  "art": [
+   "MTA Arts & Design, Dom (Variations)",
+   "https://mta.info/agency/arts-design/collection/dom-variations"
+  ]
+ }
+}

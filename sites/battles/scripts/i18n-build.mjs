@@ -4,13 +4,14 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { translatePage } from './i18n-lib.mjs';
+import { translatePage } from '../../../scripts/i18n/lib.mjs';
 import { pageHtml, strings } from './i18n-strings.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const shared = fileURLToPath(new URL('../../../scripts/i18n/', import.meta.url));
 const json = (f) => JSON.parse(readFileSync(join(root, f), 'utf8'));
-export const languages = json('i18n/languages.json');
-export const pages = () => readdirSync(join(root, 'i18n'), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== 'client').map((e) => e.name);
+export const languages = JSON.parse(readFileSync(join(shared, 'languages.json'), 'utf8'));
+export const pages = () => readdirSync(join(root, 'i18n'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
 export const done = (slug) => languages.filter((l) => l.code === 'en' || existsSync(join(root, `i18n/${slug}/${l.code}.json`)));
 export const dictionary = (slug, code) => json(`i18n/${slug}/${code}.json`);
 
@@ -26,13 +27,13 @@ export function build(slug, lang, english = pageHtml(slug)) {
     ...all.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${address(slug, l.code)}">`),
     `<link rel="alternate" hreflang="x-default" href="${ORIGIN}${address(slug, 'en')}">`,
     '<link rel="stylesheet" href="/i18n/i18n.css">',
-    ...(existsSync(join(root, `i18n/client/fonts/${lang.code}.css`)) ? [`<link rel="stylesheet" href="/i18n/fonts/${lang.code}.css">`] : []),
+    ...(existsSync(join(shared, `client/fonts/${lang.code}.css`)) ? [`<link rel="stylesheet" href="/i18n/fonts/${lang.code}.css">`] : []),
   ].join('\n');
   // A figure with no words beside it (a table cell) still has to read right: 3,155 is three point one in German.
   const figures = new Intl.NumberFormat(`${lang.code}-u-nu-latn`);
   if (lang.code !== 'en') html = html.replace(/>(\d{1,3}(?:,\d{3})+)</g, (m, n) => `>${figures.format(Number(n.replaceAll(',', '')))}<`);
   // Nobody who speaks the language has read it, and the page says so, with the way back to the English.
-  const note = lang.code === 'en' ? null : json('i18n/notes.json')[lang.code];
+  const note = lang.code === 'en' ? null : JSON.parse(readFileSync(join(shared, 'notes.json'), 'utf8'))[lang.code];
   if (note) html = html.replace('<aside class="prose__side">', `<aside class="prose__side">\n<p class="i18n-note">${note.note} <a href="${address(slug, 'en')}?lang=en" hreflang="en">${note.english}</a></p>`);
   // A link to another battle goes to it in the same language, where there is one.
   if (lang.code !== 'en') for (const other of pages()) if (done(other).some((l) => l.code === lang.code)) html = html.replaceAll(`<a href="/${other}/">`, `<a href="${address(other, lang.code)}">`);
@@ -50,7 +51,7 @@ export function build(slug, lang, english = pageHtml(slug)) {
 export async function write(out) {
   rmSync(out, { recursive: true, force: true });
   cpSync(join(root, 'public'), out, { recursive: true });
-  cpSync(join(root, 'i18n/client'), join(out, 'i18n'), { recursive: true });
+  cpSync(join(shared, 'client'), join(out, 'i18n'), { recursive: true });
   for (const slug of pages()) {
     const keys = await strings(slug);
     for (const lang of done(slug)) {

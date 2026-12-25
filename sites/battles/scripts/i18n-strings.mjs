@@ -1,6 +1,6 @@
 // Every English string one battle page can show: the words in the built page, then the ones its scripts write in.
 import { readFileSync } from 'node:fs';
-import { translatePage } from './i18n-lib.mjs';
+import { translatePage } from '../../../scripts/i18n/lib.mjs';
 
 const root = new URL('../', import.meta.url);
 // Written by public/js/engine/player.js, lessons.js and the battle's main.js. {0} and {1} stand for numbers.

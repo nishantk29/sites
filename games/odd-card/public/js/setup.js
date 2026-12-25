@@ -2,7 +2,7 @@
 // Pure UI over the Host's names on this phone and presets.js. Hosting on everyone's phones has its own lobby (phones.js).
 // Nothing here can block: every disabled Next names its reason and links to the step that fixes it.
 import * as E from './engine.js';
-import { esc, icons } from './art.js';
+import { esc, icons, folk } from './art.js';
 import * as PR from './presets.js';
 import { helpHTML, stepLaps, lapsWord, seatingHTML, afterSeatingRender } from './controls.js';
 import { moveSeat } from './seat-order.js';
@@ -10,7 +10,6 @@ import { DEFAULT_PRESET_ID, SLIDE_MS, FADE_MS, SETUP_KEY } from './config-defaul
 
 const LAST = 2; // the last step
 const STEPS = ['Players', 'Round', 'Start'];
-const initial = (name) => `${(name || '').trim().charAt(0).toUpperCase() || '?'}`;
 const plural = (n, one, many) => (n === 1 ? one : many);
 const hostName = () => { try { return (localStorage.getItem('oddcard.name') || '').trim().slice(0, 20) || 'Host'; } catch { return 'Host'; } };
 
@@ -70,7 +69,7 @@ const nextProblem = (f, step) => { // reason Next is disabled on `step`
 };
 
 // ---- html -----------------------------------------------------------------------------------------------
-const chip = (name, { phone, onX, label }) => `<li class="pchip"><span class="ini" aria-hidden="true">${esc(initial(name))}</span><span class="nm">${esc(name)}</span>${phone ? `<span class="tint" title="On their phone">${icons.phone()}<span class="sr">On their phone</span></span>` : ''}${onX ? `<button class="chx" data-su="${onX}" ${label} aria-label="Remove ${esc(name)}">${icons.close()}</button>` : '<span class="chpad"></span>'}</li>`;
+const chip = (name, { phone, onX, label }) => `<li class="pchip"><span class="nm">${esc(name)}</span>${phone ? `<span class="tint" title="On their phone">${icons.phone()}<span class="sr">On their phone</span></span>` : ''}${onX ? `<button class="chx" data-su="${onX}" ${label} aria-label="Remove ${esc(name)}">${icons.close()}</button>` : '<span class="chpad"></span>'}</li>`;
 
 function playersPanel(f) {
   const mine = F.names[0] === 'Host' ? '' : F.names[0];
@@ -160,7 +159,8 @@ export function html() {
     `<section class="panel" data-step="${i}" aria-label="Step ${i + 1} of 3, ${STEPS[i]}" ${i === F.step ? '' : 'inert aria-hidden="true"'}>${fn(f)}</section>`).join('');
   const from = T.slideFrom === null ? F.step : T.slideFrom;
   const dots = STEPS.map((s, i) => `<li><button class="dot2${i === F.step ? ' now' : i < F.step ? ' done' : ''}" data-su="step" data-i="${i}" ${i > F.step ? 'disabled' : ''} aria-label="Step ${i + 1}, ${s}" ${i === F.step ? 'aria-current="step"' : ''}>${i + 1}</button></li>`).join('');
-  return `<main id="main" class="su" data-step="${F.step}"><div class="prog"><ol aria-label="Steps" data-su-dots>${dots}</ol><span>Step ${F.step + 1} of 3: ${STEPS[F.step]}</span></div>
+  return `<main id="main" class="su" data-step="${F.step}"><div class="su-lead"><div class="prog"><ol aria-label="Steps" data-su-dots>${dots}</ol><span>Step ${F.step + 1} of 3: ${STEPS[F.step]}</span></div>
+    <div class="cast" style="--n:${f.total}" aria-hidden="true">${f.table.map(x => folk(x.name)).join('')}</div></div>
     <div class="viewport" data-su-view><div class="track" style="--tx:${-from * 100}%" data-to="${F.step}">${panels}</div></div>${dockFor(f)}
     <div class="sr" aria-live="polite" id="su-live">${esc(T.live)}</div></main>`;
 }
@@ -217,6 +217,7 @@ function go(step, { announce = true } = {}) {
   if (announce) T.live = `Step ${step + 1} of 3, ${STEPS[step]}`;
   T.focusStep = true;
   commit();
+  window.scrollTo(0, 0); // a new step starts at its top
 }
 function commit() { persist(); deps.render(); }
 

@@ -1,0 +1,52 @@
+{
+ "id": "sub:406",
+ "story": [
+  [
+   "The king’s bridge",
+   "In 1693 a rich landowner named Frederick Philipse built a bridge over Spuyten Duyvil Creek. It was called the King’s Bridge, and it was the first to join Manhattan to the mainland. The neighborhood and this road took its name.",
+   [
+    "hdc"
+   ]
+  ],
+  [
+   "First end of the line",
+   "When the elevated line opened on June 2, 1917, trains went no farther north than this. Only the southbound platform was in use. On April 15, 1918, the line reached Woodlawn, and this became an ordinary stop.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The castle next door",
+   "The huge brick building beside the tracks is the Kingsbridge Armory. It was built for the National Guard between 1912 and 1917, with towers like a medieval fortress. The city made it a landmark in 1974 and called it reputedly the largest armory in the world.",
+   [
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Shadows in glass",
+   "The glass panels show dark shapes of people crowding the streets nearby. Mario M. Muller made them in 2007 and called them Urban Motif. The glass is in layers, so it shimmers as people walk past.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "hdc": [
+   "Historic Districts Council, Six to Celebrate: Kingsbridge",
+   "http://6tocelebrate.org/wp-content/uploads/2023/04/Kingsbridge_web2.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Kingsbridge Road station (4)",
+   "https://en.wikipedia.org/wiki/Kingsbridge_Road_station_(IRT_Jerome_Avenue_Line)"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Kingsbridge Armory report, 1974",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0823.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Urban Motif",
+   "https://www.mta.info/agency/arts-design/collection/urban-motif"
+  ]
+ }
+}
