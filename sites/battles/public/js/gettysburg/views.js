@@ -3,6 +3,7 @@
 // itself: ['e', seconds, eye x, eye z, height above the ground, the point looked toward (x, z), tip]. A few are given as
 // the player wants them (['r', seconds, x, z, dist, yaw, tip]) or aimed at men on a hill (['o', ...]). A repeated time is a cut.
 import { heightAt } from './land.js';
+import { eyeOf, legs } from '../engine/glide.js';
 
 const on = (x, z, dist, yaw, pitch) => { const y = heightAt(x, z), back = y / Math.tan(pitch); return { x: x - Math.sin(yaw) * back, z: z - Math.cos(yaw) * back, dist: dist + y / Math.sin(pitch), yaw, pitch }; };
 const from = (ex, ez, h, lx, lz, pitch) => { const H = heightAt(ex, ez) + h, back = H / Math.tan(pitch), l = Math.hypot(lx - ex, lz - ez) || 1, dx = (lx - ex) / l, dz = (lz - ez) / l; return { x: ex + dx * back, z: ez + dz * back, dist: H / Math.sin(pitch), yaw: Math.atan2(-dx, -dz), pitch }; };
@@ -23,11 +24,12 @@ export const VIEWS = [
   ['e', 70, -8.2, 43.6, 1.45, -30, 41.6, 0.13], ['e', 78, -8.9, 43.2, 1.4, -30, 40, 0.13], ['e', 78, -7.3, 43.5, 2.0, -30, 41, 0.15], ['e', 87, -7.6, 43.2, 2.0, -30, 41, 0.15],
   // Little Round Top: above and behind Vincent's men, looking down the bare face at Hood's men among the boulders.
   ['r', 87, -10.1, 54.6, 21, 2.1, 0.46], ['r', 95.5, -10.1, 54.6, 20.7, 2.07, 0.47], ['r', 104, -10.6, 55.6, 21.5, 1.92, 0.5],
-  // Dusk: the guns on Cemetery Hill as Early's men reach them; then Culp's Hill along Greene's log wall on the steep face, Johnson's men coming up through their own smoke.
-  ['o', 104, 15.2, -9.4, 18, -0.6, 0.27], ['o', 109, 15.2, -9.4, 17, -0.45, 0.26],
-  ['o', 109, 28.1, -4.6, 8, 0.46, 0.24], ['o', 117, 28.1, -4.6, 8.4, 0.34, 0.24],
-  // Morning, the same walls; then along the row of Confederate guns as they open.
-  ['o', 122, 28.1, -4.6, 9, 0.2, 0.26],
+  // Dusk, both hills from the foot with the attackers, the defenders against the last of the light: behind Early's men as they
+  // cross the stream and go up to the guns on Cemetery Hill; then below Culp's Hill, Johnson's men at Greene's log wall.
+  ['e', 104, 25, -26, 1.9, 14, -7, 0.09], ['e', 109, 20.4, -19.8, 1.7, 14, -7, 0.09],
+  ['e', 109, 35.5, -14, 1.9, 27, -4.5, 0.09], ['e', 117, 34.2, -12.6, 1.7, 27, -4.5, 0.09],
+  // Morning, gliding along to the trenches Johnson's men took in the night; then along the row of Confederate guns as they open.
+  ['e', 122, 34.4, -9.2, 1.6, 28, 0.6, 0.09],
   ['o', 122, -17.25, 11, 12, -0.42, 0.17], ['o', 131.6, -17.2, 12.4, 11, -0.52, 0.17],
   // Behind the stone wall at the Angle, looking west, as the close-up does.
   ['o', 131.6, -0.4, 10.5, 18, 1.5, 0.25], ['o', 133, -1, 10.5, 19, 1.5, 0.25], ['o', 150, -2, 10.5, 21, 1.5, 0.26], ['o', 157, -3.5, 10.5, 20, 1.5, 0.25], ['o', 160, -7, 7, 14, 1.45, 0.2],
@@ -44,8 +46,6 @@ export function viewAt(t, out = {}) {
   out.yaw = a.yaw + Math.atan2(Math.sin(b.yaw - a.yaw), Math.cos(b.yaw - a.yaw)) * u;
   return out;
 }
-/** The same view with its turn given the short way round from where the camera is now. */
-export function steer(t, cam, out = {}) {
-  viewAt(t, out); if (cam) out.yaw = cam.yaw + Math.atan2(Math.sin(out.yaw - cam.yaw), Math.cos(out.yaw - cam.yaw));
-  return out;
-}
+const cam = {}, legAt = legs(VIEWS.map((v) => v.t));
+/** The eye at a moment, for engine/glide.js, which keeps to the path and flies over the heads where it breaks. */
+export function eyeAt(t, out = {}) { return Object.assign(out, eyeOf(viewAt(t, cam)), { leg: legAt(t) }); }
