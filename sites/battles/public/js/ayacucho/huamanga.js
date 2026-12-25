@@ -554,6 +554,9 @@ export function create(canvas, army) {
   };
   const grass = [['#6d8a2e', 0], ['#7d8f34', 0], ['#a39a46', 0], ['#58762c', 0]].map(([c]) => rgb(c));
   const tufts = scatter(900, (x, z) => noise2(x * 0.09, z * 0.09) > 0.4, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.7, grass[Math.floor(rand() * grass.length)], 0.02]);
+  // Small puna flowers among the ichu: low clumps of yellow, white and violet, with their own dice so nothing else moves.
+  { const r = rng(57), petals = ['#e6c63c', '#f0ead8', '#9273b8', '#e6c63c'].map(rgb);
+    for (let i = 0; i < 900 && tufts.length < 1180; i++) { const x = -40 + r() * 80, z = -30 + r() * 60, c = petals[Math.floor(r() * 4)], size = 0.38 + r() * 0.3; if (!clear(x, z) && onPlain(x, z) && noise2(x * 0.21 + 3, z * 0.21) > 0.52) tufts.push([x, z, r() * 6.3, size, c, 0.02]); } }
   const rocks = scatter(110, (x, z) => noise2(x * 0.05 + 9, z * 0.05) > 0.55 || rand() < 0.15, (x, z) => [x, z, rand() * 6.3, 0.2 + rand() * 0.55, [0, 0, 0], 0.12]);
   // The gully is a cut in the plain: stones lie along both lips and down its walls, where the water left them.
   { const r = rng(91); for (let z = -30; z < 9.5; z += 0.55) for (const side of [-1, 1]) { const x = gullyX(z) + side * (0.7 + r() * 1.5); if (gullyReach(z) > 0.3 && z > northZ(x) + 1) rocks.push([x, z + r() * 0.5, r() * 6.3, 0.22 + r() * 0.55, [0, 0, 0], 0.12]); } }
