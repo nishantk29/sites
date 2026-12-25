@@ -4,7 +4,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --frost: #c3c9e6; } }
 :root[data-theme="dark"] { --frost: #c3c9e6; }
 .nk-top.nk-top { background: var(--film); }
-.nk-top.nk-top .nk-top__brand { color: var(--frost-ink); background: var(--frost); padding: 0 58px 0 var(--s4); min-height: 48px; }
+.nk-top.nk-top .nk-top__brand { color: var(--frost-ink); background: var(--frost); padding: 0 calc(var(--s7) + var(--s2)) 0 var(--s4); min-height: 48px; }
 .nk-top.nk-top .nk-nav { --accent: #aab4ff; }
 .nk-top.nk-top .nk-top__name { font-weight: 700; }
 .nk-top.nk-top .nk-top__brand:focus-visible { outline: 3px solid var(--frost-ink); outline-offset: -6px; }
