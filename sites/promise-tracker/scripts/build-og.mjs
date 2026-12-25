@@ -40,7 +40,7 @@ export function ogSvg(p, { photoDataUri = null } = {}) {
   const small = p.closed ? `${countPhrase(p.items)} on file. Term ended ${short(p.termEnd)}.` : rs.score == null ? 'Each has a written rule.' : `Each has a written rule. Score ${rs.score.toFixed(1)} out of 10.`;
   parts.push(`<text x="80" y="${y + 110}" font-size="64" font-weight="600" letter-spacing="-1" fill="${C.ink}">${esc(big)}</text>`);
   parts.push(`<text x="80" y="${y + 160}" font-size="28" fill="${C.ink2}">${esc(small)}</text>`);
-  parts.push(`<text x="80" y="582" font-size="24" fill="${C.ink2}">receipts.hatethespurs.com · ${p.closed ? 'closed record' : (p.lastChecked ? `last checked ${esc(short(p.lastChecked))}` : 'each status dated')}</text>`);
+  parts.push(`<text x="80" y="582" font-size="24" fill="${C.ink2}">cityhall.hatethespurs.com · ${p.closed ? 'closed record' : (p.lastChecked ? `last checked ${esc(short(p.lastChecked))}` : 'each status dated')}</text>`);
   if (photoDataUri) {
     parts.push(`<defs><clipPath id="ph"><rect x="840" y="80" width="280" height="350" rx="4"/></clipPath></defs>`);
     parts.push(`<rect x="840" y="80" width="280" height="350" rx="4" fill="${C.fill}"/>`);

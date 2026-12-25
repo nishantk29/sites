@@ -1704,7 +1704,7 @@
     },
     {
       "id": "R-191",
-      "rule": "The New York government guide is named City Hall Explained (not Upstream; the address receipts.hatethespurs.com stays) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
       "source": "owner choice 2026-12-24",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",

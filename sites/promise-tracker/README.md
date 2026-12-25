@@ -9,7 +9,7 @@ The public site is City Hall Explained, a guide to who decides what in New York 
 
 ## The promise tracker (kept, not shown)
 
-A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://receipts.hatethespurs.com.
+A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://cityhall.hatethespurs.com.
 
 The site shows an item only when it has a written rule. There are two kinds.
 

@@ -8,7 +8,7 @@ import { SECTIONS, esc, formatDate, formatShortDate, statusLabel } from './lib.j
 import { MIN_RULED, PROMISE_SECTIONS, STATUS_ORDER, dayOfTerm, ruleScore, stagedScore, termLength } from './score.js';
 
 export const SITE_NAME = 'Policy Receipts';
-export const SITE_ORIGIN = 'https://receipts.hatethespurs.com';
+export const SITE_ORIGIN = 'https://cityhall.hatethespurs.com';
 
 const time = (iso, fmt = formatDate) => (iso ? `<time datetime="${esc(iso)}">${esc(fmt(iso))}</time>` : '');
 const num = (n) => Number(n).toLocaleString('en-US');
