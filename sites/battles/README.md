@@ -25,7 +25,7 @@ Plain HTML, CSS and ES modules. No framework and no bundler.
 
 ## Other languages
 
-Gettysburg, Ayacucho, Panipat and Malta have draft translations. `public/` holds English only; a deploy builds `dist/` (public plus the translated pages) and serves that. Each translated page says no native speaker has read it.
+All ten battles have draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` (public plus the translated pages) and serves that. Each translated page says no native speaker has read it.
 
 - `scripts/i18n/languages.json` (at the repo root): the 50 languages, from Unicode CLDR 49 by estimated speakers, one entry per written form (the spoken Arabics share `ar`).
 - `i18n/<battle>/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count; `node scripts/i18n-build.mjs <folder>` warns too.
