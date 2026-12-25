@@ -2,8 +2,9 @@
    going down by day, deep blue with the moon at night, so a glance across the room says which it is. The roofs are the
    colour of the ground under them, so the page grows out of the town. Drawn by js/town.js; loaded last. */
 body{--sky:#46101A;--far:#350B14;--ground:var(--f-bg);--lit:#E0AE52;--orb:#D9793F;--orb-mark:transparent;--sky-ink:#FBEDE8}
-html[data-phase="night"] body{--sky:#1A2654;--far:#121B3E;--orb:#F3E8D2;--orb-mark:#DCCDB2}
-html[data-phase="night"] body.f-std{--f-band:#1A2654}
+/* on body, not the root: the root keeps to the kit's five variables */
+:where(html[data-phase="night"]) body{--sky:#1A2654;--far:#121B3E;--orb:#F3E8D2;--orb-mark:#DCCDB2}
+:where(html[data-phase="night"]) body.f-std{--f-band:#1A2654}
 /* the sky is dark in either theme, so what stands on it keeps the light ink */
 .stage,.st-stage,.win,.gy-hero,.town-strip,.setup-progress,.pass,.phase-head.is-stage,.rs-top{--f-ink:var(--sky-ink);--f-muted:color-mix(in srgb,var(--sky-ink) 80%,var(--sky));--edge:max(var(--f-margin),(100vw - var(--f-maxw)) / 2);color:var(--sky-ink)}
 .town{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--sky);pointer-events:none}
@@ -131,13 +132,12 @@ html[data-fx="off"] .st-disc{transition:none}
 .rm-entrypage [data-mount],.rm-lobbypage [data-mount]{max-width:60rem;margin-inline:auto}
 .rm-entrypage [data-mount]{max-width:30rem}
 .f-std .rm-code{border:0}
-.f-std .rm-player{border:0;background:color-mix(in srgb,var(--f-ink) 8%,transparent)}
 .setup-progress{position:relative;isolation:isolate;margin:0;padding:0 0 52px;--roofs:52px;justify-content:space-between}
 .setup-progress .town{left:calc(-1 * var(--edge));right:auto;width:100vw}
 .setup-progress .town-orb,.town-strip .town-orb{--orb-x:max(16px,(100vw - var(--f-maxw)) / 2)}
 .setup-progress .town-orb{display:none}
 .setup-page,.setup{max-width:none}
-html:has(.setup[data-step="0"]) .setup-progress{--edge:max(var(--f-margin),(100vw - 56rem) / 2)}
+:where(html:has(.setup[data-step="0"])) .setup-progress{--edge:max(var(--f-margin),(100vw - 56rem) / 2)}
 .setup .setup-h{margin:var(--f-s3) 0 var(--f-s4)}
 html:has(.setup) .console,html:has(.setup[data-step="0"]) .console{padding-top:0}
 .setup-count{color:var(--f-muted)}
