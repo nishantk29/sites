@@ -1,0 +1,179 @@
+// The men nearest the reader, drawn round: the same joints as men.js, so they march, load and fall the same way, with a real coat,
+// straps and pack, hands and a head. Faces, buttons and the folds of the cloth are drawn on by strokes.js, not built.
+// Kit of 1863 as in men.js: Union forage cap, sack coat, belt with an oval plate, cartridge-box sling, haversack, knapsack and blanket;
+// Confederate slouch hat, short jacket, blanket roll across the body, haversack and canteen.
+import { JOINT, BADGE, maker } from './men.js';
+
+const SKIN = '#dfae8a', FAIR = '#e3b594', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c';
+
+// Rings round the trunk, foot to neck: height, half width, half depth. The straps are laid on these too.
+const SACK = [[0.37, 0.138, 0.112], [0.42, 0.137, 0.108], [0.5, 0.121, 0.092], [0.58, 0.124, 0.093], [0.68, 0.142, 0.1], [0.75, 0.151, 0.099], [0.795, 0.138, 0.087], [0.825, 0.092, 0.068], [0.845, 0.05, 0.05]];
+const JACKET = [[0.47, 0.126, 0.097], ...SACK.slice(2)];
+const FROCK = [[0.27, 0.15, 0.125], [0.37, 0.14, 0.115], ...SACK.slice(1)];
+const girth = (y) => { let i = 0; while (i < SACK.length - 2 && SACK[i + 1][0] < y) i++; const a = SACK[i], b = SACK[i + 1], k = Math.min(1, Math.max(0, (y - a[0]) / (b[0] - a[0]))); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
+
+function shaper() {
+  const m = maker(), hyp = Math.hypot;
+  const unit = (v) => { const l = hyp(...v) || 1; return v.map((q) => q / l); };
+  // A skin over rings of points: neighbours share a normal, so the crayon shades it round.
+  m.skin = (rings, colour, j, { cap = false, foot = false } = {}) => {
+    const n = rings[0].length, R = rings.length, at = (r, k) => rings[r][((k % n) + n) % n];
+    const normal = (r, k) => {
+      const a = at(r, k - 1), b = at(r, k + 1), c = at(Math.max(0, r - 1), k), d = at(Math.min(R - 1, r + 1), k);
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - c[0], d[1] - c[1], d[2] - c[2]];
+      return unit([v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0]]);
+    };
+    const N = rings.map((ring, r) => ring.map((p, k) => normal(r, k)));
+    // Outward is away from the middle of the ring, whichever way round the points were given.
+    const mid = [0, 1, 2].map((q) => rings[R >> 1].reduce((s, p) => s + p[q], 0) / n), probe = at(R >> 1, 0), away = N[R >> 1][0].reduce((s, q, i) => s + q * (probe[i] - mid[i]), 0) < 0 ? -1 : 1;
+    const nn = (r, k) => N[r][((k % n) + n) % n].map((q) => q * away);
+    for (let r = 0; r < R - 1; r++) for (let k = 0; k < n; k++) m.face(at(r, k), at(r, k + 1), at(r + 1, k + 1), nn(r, k), nn(r, k + 1), nn(r + 1, k + 1), colour, j).face(at(r, k), at(r + 1, k + 1), at(r + 1, k), nn(r, k), nn(r + 1, k + 1), nn(r + 1, k), colour, j);
+    const lid = (r, towards) => { const c = [0, 1, 2].map((q) => rings[r].reduce((s, p) => s + p[q], 0) / n), o = [0, 1, 2].map((q) => rings[towards].reduce((s, p) => s + p[q], 0) / n), up = unit(c.map((q, i) => q - o[i])); for (let k = 0; k < n; k++) m.face(c, at(r, k), at(r, k + 1), up, up, up, colour, j); };
+    if (cap) lid(R - 1, R - 2); if (foot) lid(0, 1);
+    return m;
+  };
+  // Rings [x, y, z, half width, half depth] along y; `square` pulls the round towards a box.
+  m.round = (rings, sides, colour, j, opts = {}) => {
+    const e = opts.square || 1, pull = (q) => Math.sign(q) * Math.abs(q) ** e;
+    return m.skin(rings.map(([x, y, z, w, d]) => Array.from({ length: sides }, (_, k) => { const a = ((k + 0.5) / sides) * Math.PI * 2; return [x + pull(Math.cos(a)) * w, y, z + pull(Math.sin(a)) * d]; })), colour, j, opts);
+  };
+  // A pipe through points [x, y, z, r]: blanket rolls, straps in the round, a sabre, a barrel.
+  m.pipe = (points, sides, colour, j, opts = {}) => {
+    const rings = points.map((p, i) => {
+      const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)], t = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
+      const s = unit(Math.abs(t[1]) > 0.9 ? [t[1], -t[0], 0] : [t[2], 0, -t[0]]), u = [t[1] * s[2] - t[2] * s[1], t[2] * s[0] - t[0] * s[2], t[0] * s[1] - t[1] * s[0]];
+      return Array.from({ length: sides }, (_, k) => { const q = ((k + 0.5) / sides) * Math.PI * 2, c = Math.cos(q) * p[3], d = Math.sin(q) * (p[4] ?? p[3]); return [0, 1, 2].map((i) => p[i] + s[i] * c + u[i] * d); });
+    });
+    return m.skin(rings, colour, j, opts);
+  };
+  // A strap laid on the trunk from one shoulder to the other hip, `side` -1 in front and 1 behind.
+  m.strap = ([x0, y0], [x1, y1], width, colour, side, lift = 0.006) => {
+    const S = 6, on = (x, y) => { const [w, d] = girth(y); return [x, y, side * (d + lift) * Math.sqrt(Math.max(0.02, 1 - (x / (w + lift)) ** 2))]; }, l = hyp(x1 - x0, y1 - y0), px = (-(y1 - y0) / l) * width * 0.5, py = ((x1 - x0) / l) * width * 0.5;
+    for (let i = 0; i < S; i++) { const p = (k, e) => { const u = (i + k) / S; return on(x0 + (x1 - x0) * u + px * e, y0 + (y1 - y0) * u + py * e); }, a = p(0, -1), b = p(1, -1), c = p(1, 1), d = p(0, 1); m.quad(a, b, c, d, unit([a[0] * 5, 0.2, side]), colour, 0); }
+    return m;
+  };
+  m.box = (x, y, z, w, h, d, colour, j) => m.round([[x, y - h / 2, z, w * 0.46, d * 0.46], [x, y - h * 0.46, z, w / 2, d / 2], [x, y + h * 0.46, z, w / 2, d / 2], [x, y + h / 2, z, w * 0.46, d * 0.46]], 8, colour, j, { square: 0.3, cap: true, foot: true });
+  return m;
+}
+
+function cap(m, o) {
+  const J = JOINT.head;
+  // The forage cap: a leather band, a tall crown that has slumped forward, and a visor.
+  m.round([[0, 0.95, 0.002, 0.0635, 0.0715], [0, 0.972, 0.001, 0.0645, 0.0725]], 14, BLACK, J)
+    .round([[0, 0.97, 0.001, 0.0635, 0.0715], [0, 1.0, -0.002, 0.062, 0.069], [0, 1.03, -0.012, 0.056, 0.06], [0, 1.045, -0.022, 0.05, 0.052], [0, 1.049, -0.024, 0.044, 0.046]], 14, o.hat, J, { cap: true });
+  const S = 8, rim = (a, r, y) => [Math.sin(a) * r * 0.9, y, -Math.cos(a) * r];
+  for (let i = 0; i < S; i++) {
+    const a = (i / S - 0.5) * 2.3, b = ((i + 1) / S - 0.5) * 2.3, out = (q) => 0.072 + 0.046 * Math.cos(q * 1.25) ** 0.6, low = (q) => 0.952 - 0.016 * Math.cos(q);
+    m.quad(rim(a, 0.07, 0.956), rim(b, 0.07, 0.956), rim(b, out(b), low(b)), rim(a, out(a), low(a)), [0, 1, -0.4], BLACK, J);
+  }
+}
+function slouch(m, o) {
+  const J = JOINT.head, n = 16, ring = (r, y, wave) => Array.from({ length: n }, (_, k) => { const a = ((k + 0.5) / n) * Math.PI * 2; return [Math.cos(a) * r, y + wave * Math.cos(a * 2) - 0.4 * wave * Math.max(0, -Math.sin(a)), Math.sin(a) * r * 1.06]; });
+  m.skin([ring(0.128, 0.953, 0.016), ring(0.1, 0.956, 0.01), ring(0.062, 0.962, 0)], o.hat, J).skin([ring(0.128, 0.953, 0.016), ring(0.128, 0.948, 0.016), ring(0.06, 0.955, 0)], o.hat, J);
+  m.round([[0, 0.958, 0, 0.0655, 0.0725], [0, 0.976, 0, 0.0645, 0.0715]], 14, BLACK, J)
+    .round([[0, 0.974, 0, 0.0635, 0.0705], [0, 1.02, 0, 0.058, 0.064], [0, 1.048, 0.002, 0.05, 0.057], [0, 1.056, 0.004, 0.038, 0.046], [0, 1.044, 0.004, 0.018, 0.03]], 14, o.hat, J, { cap: true });
+}
+
+// A white day cap, gathered behind, over hair in a knot.
+function bonnet(m, o) {
+  m.round([[0, 0.925, 0.022, 0.066, 0.058], [0, 0.955, 0.012, 0.07, 0.074], [0, 0.985, 0.01, 0.062, 0.066], [0, 1.005, 0.014, 0.036, 0.04]], 12, o.hat, JOINT.head, { cap: true }).pipe([[0, 0.9, 0.06, 0.02], [0, 0.915, 0.078, 0.03], [0, 0.93, 0.09, 0.018]], 8, o.hat, JOINT.head, { cap: true, foot: true });
+}
+
+function head(m, o, skin = SKIN) {
+  const J = JOINT.head;
+  m.round([[0, 0.82, 0.006, 0.036, 0.038], [0, 0.85, 0.004, 0.036, 0.04], [0, 0.856, -0.008, 0.036, 0.046], [0, 0.868, -0.008, 0.046, 0.058], [0, 0.888, -0.005, 0.054, 0.065], [0, 0.91, -0.002, 0.0585, 0.068], [0, 0.935, 0, 0.061, 0.069], [0, 0.965, 0, 0.061, 0.069]], 14, skin, J);
+  // Nose and ears.
+  const tip = [0, 0.9035, -0.089], top = [0, 0.929, -0.067];
+  for (const s of [-1, 1]) {
+    m.tri(top, tip, [s * 0.0125, 0.9, -0.066], [s * 0.8, 0.25, -0.6], skin, J).tri(tip, [0, 0.8975, -0.066], [s * 0.0125, 0.9, -0.066], [0, -1, -0.3], skin, J);
+    m.round([[s * 0.062, 0.898, 0.008, 0.004, 0.006], [s * 0.066, 0.908, 0.01, 0.006, 0.011], [s * 0.067, 0.922, 0.012, 0.006, 0.013], [s * 0.063, 0.931, 0.012, 0.004, 0.008]], 6, skin, J, { cap: true });
+  }
+  if (o.kepi) cap(m, o); else if (skin === FAIR) bonnet(m, o); else slouch(m, o);
+}
+
+function musket(m) {
+  const J = JOINT.musket;
+  m.pipe([[0, -0.3, 0.036, 0.013, 0.042], [0, -0.285, 0.034, 0.015, 0.042], [0, -0.17, 0.018, 0.014, 0.03], [0, -0.08, 0.004, 0.012, 0.018], [0, 0, 0, 0.014, 0.018], [0, 0.12, 0, 0.012, 0.014], [0, 0.42, 0, 0.0095, 0.011]], 6, WOOD, J, { cap: true, foot: true });
+  m.pipe([[0, -0.03, -0.014, 0.011], [0, 0.2, -0.013, 0.0095], [0, 0.62, -0.012, 0.008]], 5, '#9aa0a2', J, { cap: true });
+  for (const y of [0.1, 0.25, 0.4]) m.pipe([[0, y, -0.004, 0.0145, 0.019], [0, y + 0.018, -0.004, 0.014, 0.0185]], 6, STEEL, J);
+  m.pipe([[0.014, -0.035, -0.002, 0.004, 0.011], [0.014, 0.035, -0.004, 0.004, 0.01]], 6, '#9aa0a2', J, { cap: true, foot: true }).pipe([[0.018, -0.01, -0.012, 0.004], [0.018, 0.004, -0.032, 0.004], [0.016, 0.014, -0.034, 0.003]], 4, '#8a8f90', J);
+  m.pipe([[0, -0.07, 0.018, 0.003], [0, -0.05, 0.036, 0.003], [0, -0.02, 0.036, 0.003], [0, 0, 0.018, 0.003]], 4, BRASS, J);
+  m.pipe([[0, 0.585, -0.012, 0.0125], [0, 0.625, -0.012, 0.0125]], 6, STEEL, J).pipe([[0.012, 0.61, -0.012, 0.005], [0.018, 0.65, -0.012, 0.0085, 0.005], [0.017, 0.8, -0.012, 0.0065, 0.004], [0.016, 0.88, -0.012, 0.001]], 4, '#f1f4f3', J);
+  m.pipe([[0, 0, 0, 0.005], [0, 0.5, 0, 0.005]], 5, STEEL, JOINT.rod);
+}
+
+// The colours of the nearest regiment: thirteen stripes and thirty-four stars, as carried until 4 July 1863. The other side's is plain red cloth.
+function colours(m, side) {
+  m.pipe([[0.1, 0.36, -0.18, 0.013], [0.1, 1.95, -0.18, 0.011]], 8, WOOD, 0).pipe([[0.1, 1.94, -0.18, 0.02], [0.1, 1.965, -0.18, 0.024, 0.01], [0.1, 2.06, -0.18, 0.002]], 6, BRASS, 0);
+  const W = 16, H = 13, w = 0.92, h = 0.7, at = (i, k, x = 0) => [0.1 + x, 1.22 + (k / H) * h, -0.17 + (i / W) * w];
+  for (let i = 0; i < W; i++) for (let k = 0; k < H; k++) m.quad(at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1), [1, 0, 0], side !== 'union' ? (k % 5 === 2 ? '#a93628' : RED) : i < 7 && k > 5 ? '#2f4f86' : k % 2 ? '#f1e8d2' : RED, JOINT.cloth);
+  if (side === 'union') [7, 7, 6, 7, 7].forEach((n, r) => { for (let q = 0; q < n; q++) for (const x of [-0.003, 0.003]) { const i = 0.55 + (q + (7 - n) / 2) * 0.98, k = 6.75 + r * 1.36, e = 0.26, f = 0.36; m.quad(at(i - e, k, x), at(i, k - f, x), at(i + e, k, x), at(i, k + f, x), [1, 0, 0], '#f1e8d2', JOINT.cloth); } });
+}
+
+/** One man of the front ranks. role: 'rank', 'officer', 'drum', 'flag', and 'town' or 'woman' for the people who live there, as in men.js. */
+export function nearMan(o, role) {
+  const m = shaper(), union = o.kepi, J = JOINT, officer = role === 'officer', woman = role === 'woman', local = woman || role === 'town', trunk = woman ? JACKET : officer || local ? FROCK : union ? SACK : JACKET;
+  for (const s of [-1, 1]) {
+    const L = s < 0 ? 0 : 1;
+    m.round([[s * 0.06, 0.5, 0, 0.066, 0.084], [s * 0.07, 0.42, 0, 0.066, 0.078], [s * 0.069, 0.34, -0.002, 0.058, 0.066], [s * 0.068, 0.275, -0.004, 0.051, 0.057], [s * 0.068, 0.245, -0.002, 0.036, 0.042]], 10, o.legs, J.thigh + L);
+    m.round([[s * 0.068, 0.3, -0.002, 0.036, 0.042], [s * 0.068, 0.272, -0.002, 0.05, 0.056], [s * 0.067, 0.19, 0.006, 0.047, 0.055], [s * 0.066, 0.1, 0.004, 0.043, 0.05], [s * 0.066, 0.045, 0, 0.049, 0.059]], 10, o.legs, J.shin + L);
+    m.pipe([[s * 0.066, 0.026, 0.056, 0.024, 0.022], [s * 0.066, 0.036, 0.034, 0.034, 0.034], [s * 0.067, 0.036, -0.02, 0.036, 0.036], [s * 0.069, 0.026, -0.075, 0.037, 0.026], [s * 0.071, 0.019, -0.112, 0.025, 0.018]], 8, BLACK, J.shin + L, { cap: true, foot: true });
+    m.round([[s * 0.135, 0.815, 0, 0.018, 0.03], [s * 0.15, 0.803, 0, 0.042, 0.052], [s * 0.163, 0.775, 0, 0.049, 0.056], [s * 0.174, 0.7, 0, 0.045, 0.05], [s * 0.184, 0.625, 0.004, 0.041, 0.045], [s * 0.185, 0.6, 0.004, 0.026, 0.03]], 9, o.coat, J.arm + L);
+    m.round([[s * 0.185, 0.65, 0.004, 0.026, 0.03], [s * 0.185, 0.625, 0.004, 0.041, 0.045], [s * 0.182, 0.55, 0.002, 0.039, 0.043], [s * 0.179, 0.475, 0, 0.034, 0.038], [s * 0.179, 0.462, 0, 0.026, 0.03]], 9, o.coat, J.fore + L);
+    if (officer || !(union || local)) m.round([[s * 0.179, 0.465, 0, 0.036, 0.04], [s * 0.18, 0.505, 0, 0.038, 0.042]], 9, officer && !union ? BRASS : union ? BRASS : '#8c8576', J.fore + L);
+    // A hand: palm, closed fingers and a thumb to the front.
+    m.round([[s * 0.178, 0.468, 0, 0.018, 0.022], [s * 0.178, 0.445, -0.003, 0.02, 0.028], [s * 0.176, 0.415, -0.006, 0.019, 0.029], [s * 0.174, 0.395, -0.008, 0.014, 0.022]], 7, SKIN, J.fore + L, { cap: true })
+      .pipe([[s * 0.172, 0.45, -0.024, 0.008], [s * 0.168, 0.425, -0.036, 0.0075], [s * 0.166, 0.41, -0.036, 0.005]], 5, SKIN, J.fore + L, { cap: true });
+  }
+  if (woman) m.round([[0, 0.025, 0, 0.25, 0.23], [0, 0.06, 0, 0.252, 0.232], [0, 0.25, 0, 0.215, 0.195], [0, 0.42, 0, 0.158, 0.138], [0, 0.505, 0, 0.115, 0.09]], 18, o.legs, 0).round([[0, 0.12, -0.03, 0.17, 0.215], [0, 0.3, -0.02, 0.15, 0.178], [0, 0.5, 0, 0.1, 0.096]], 14, WHITE, 0);
+  else if (!union) m.round([[0, 0.4, 0, 0.124, 0.1], [0, 0.49, 0, 0.12, 0.092]], 14, o.legs, 0);
+  m.round(trunk.map(([y, w, d]) => [0, y, 0, w, d]), 14, o.coat, 0);
+  m.round([[0, 0.832, 0.002, 0.056, 0.056], [0, 0.862, 0.002, 0.047, 0.05]], 12, officer && !union ? BRASS : o.coat, 0); // collar
+  if (officer) {
+    m.round([[0, 0.478, 0, 0.134, 0.104], [0, 0.5, 0, 0.129, 0.1], [0, 0.535, 0, 0.128, 0.099]], 14, union ? '#a23a34' : '#c9a24a', 0);
+    m.pipe([[-0.1, 0.5, -0.07, 0.02, 0.012], [-0.115, 0.42, -0.085, 0.018, 0.012], [-0.115, 0.33, -0.095, 0.026, 0.012]], 6, union ? '#a23a34' : '#c9a24a', 0, { cap: true });
+    for (const s of [-1, 1]) m.box(s * 0.112, 0.826, 0, 0.075, 0.012, 0.036, union ? '#d9b75c' : BRASS, 0);
+    m.pipe([[-0.15, 0.48, 0.02, 0.012], [-0.17, 0.3, 0.09, 0.012], [-0.18, 0.1, 0.2, 0.009]], 6, '#7c8791', 0, { cap: true });
+    // The sabre, drawn, with its curve and guard.
+    m.pipe([[0.176, 0.425, 0.03, 0.009], [0.176, 0.42, -0.05, 0.009]], 6, BLACK, J.fore + 1).pipe([[0.176, 0.42, -0.05, 0.005, 0.012], [0.176, 0.408, -0.25, 0.004, 0.011], [0.176, 0.41, -0.45, 0.004, 0.009], [0.176, 0.44, -0.64, 0.001]], 6, '#eef1f0', J.fore + 1);
+    m.pipe([[0.176, 0.42, -0.052, 0.006], [0.176, 0.385, -0.04, 0.005], [0.176, 0.38, 0, 0.005], [0.176, 0.41, 0.03, 0.005]], 5, BRASS, J.fore + 1);
+  } else if (!local) {
+    m.round([[0, 0.488, 0, 0.128, 0.098], [0, 0.518, 0, 0.126, 0.096]], 14, BLACK, 0);
+    m.pipe([[0, 0.503, -0.094, 0.021, 0.0135], [0, 0.503, -0.101, 0.019, 0.012]], 8, BRASS, 0, { cap: true }); // the belt plate
+  }
+  if (role === 'rank' || role === 'flag') {
+    if (union) {
+      m.box(0, 0.665, 0.142, 0.215, 0.2, 0.085, o.pack, 0).pipe([[-0.135, 0.795, 0.14, 0.041], [0.135, 0.795, 0.14, 0.041]], 10, o.roll, 0, { cap: true, foot: true });
+      for (const s of [-1, 1]) {
+        m.pipe([[s * 0.07, 0.795, 0.14, 0.0425], [s * 0.088, 0.795, 0.14, 0.0425]], 10, BLACK, 0).pipe([[s * 0.079, 0.75, 0.187, 0.009, 0.004], [s * 0.079, 0.57, 0.187, 0.009, 0.004]], 4, BLACK, 0);
+        m.strap([s * 0.088, 0.808], [s * 0.104, 0.6], 0.02, BLACK, -1);
+      }
+    } else {
+      // The blanket roll, left shoulder to right hip, round the body and tied at the hip.
+      const loop = Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2, u = 0.5 - 0.5 * Math.cos(a), y = 0.825 - 0.33 * u, [w, d] = girth(y), x = -0.115 + 0.255 * u; return [x, y, -Math.sin(a) * (d + 0.03), 0.036]; });
+      m.pipe(loop, 8, o.roll, 0);
+      for (const i of [2, 9]) m.pipe([0, 1].map((k) => { const p = loop[i], q = loop[i + 1]; return [p[0] + (q[0] - p[0]) * k * 0.25, p[1] + (q[1] - p[1]) * k * 0.25, p[2] + (q[2] - p[2]) * k * 0.25, 0.038]; }), 8, BLACK, 0);
+    }
+    if (role === 'rank') {
+      m.strap([-0.1, 0.8], [0.115, 0.53], 0.022, BLACK, -1).strap([-0.1, 0.8], [0.115, 0.53], 0.022, BLACK, 1, union ? 0.004 : 0.006);
+      if (union) m.pipe([[0.004, 0.67, -0.1, 0.0155], [0.004, 0.67, -0.108, 0.014]], 8, BRASS, 0, { cap: true }); // the round plate on the sling
+      m.box(0.128, 0.455, 0.062, 0.05, 0.085, 0.09, BLACK, 0).box(0.07, 0.49, -0.098, 0.035, 0.036, 0.02, BLACK, 0); // cartridge box, cap pouch
+      m.pipe([[-0.125, 0.5, 0.07, 0.011], [-0.14, 0.3, 0.1, 0.006]], 6, BLACK, 0, { cap: true }); // the bayonet's scabbard
+    }
+    m.strap([0.095, 0.805], [-0.12, 0.52], 0.018, WHITE, -1, 0.008).strap([0.095, 0.805], [-0.12, 0.52], 0.018, WHITE, 1, 0.004);
+    m.box(-0.148, 0.415, 0.008, 0.04, 0.11, 0.12, union ? '#3d3732' : '#d8cfb8', 0); // haversack
+    m.pipe([[-0.166, 0.445, 0.04, 0.045], [-0.176, 0.445, 0.042, 0.048], [-0.192, 0.445, 0.044, 0.04]], 10, union ? '#7c8791' : '#8b6b48', 0, { cap: true, foot: true }).pipe([[-0.18, 0.488, 0.042, 0.007], [-0.18, 0.505, 0.042, 0.007]], 6, BLACK, 0, { cap: true }); // canteen
+  }
+  if (role === 'rank') musket(m);
+  if (role === 'drum') {
+    const body = union ? '#2f5788' : '#8a5a3a', x = 0.02, z = -0.215;
+    m.round([[x, 0.345, z, 0.122, 0.122], [x, 0.535, z, 0.122, 0.122]], 18, body, 0).round([[x, 0.33, z, 0.128, 0.128], [x, 0.355, z, 0.128, 0.128]], 18, RED, 0).round([[x, 0.525, z, 0.128, 0.128], [x, 0.55, z, 0.128, 0.128]], 18, RED, 0).round([[x, 0.54, z, 0.12, 0.12], [x, 0.546, z, 0.12, 0.12]], 18, WHITE, 0, { cap: true });
+    for (let k = 0; k < 12; k++) { const a = (k / 12) * 6.2832, b = ((k + (k % 2 ? 1 : 1)) / 12) * 6.2832, p = (q, y) => [x + Math.cos(q) * 0.126, y, z + Math.sin(q) * 0.126, 0.0035]; m.pipe([p(a, k % 2 ? 0.35 : 0.53), p(b, k % 2 ? 0.53 : 0.35)], 4, WHITE, 0); } // the ropes
+    m.strap([0.095, 0.805], [-0.03, 0.54], 0.028, WHITE, -1, 0.008);
+    for (const s of [-1, 1]) m.pipe([[s * 0.176, 0.42, 0.03, 0.007], [s * 0.1, 0.43, -0.21, 0.005], [s * 0.098, 0.43, -0.222, 0.008]], 6, WOOD, J.fore + (s < 0 ? 0 : 1), { cap: true });
+  }
+  if (role === 'flag') colours(m, union ? 'union' : 'confederate');
+  head(m, o, woman ? FAIR : SKIN);
+  if (union && !officer) m.quad([-0.022, 1.0505, -0.045], [0.022, 1.0505, -0.045], [0.022, 1.0515, -0.005], [-0.022, 1.0515, -0.005], [0, 1, 0], BADGE, J.head); // the corps badge
+  return m.v;
+}

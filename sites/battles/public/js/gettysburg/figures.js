@@ -12,12 +12,14 @@ export const FLOATS = 12, REC = 16;       // numbers in one drawing from the she
 export const SIZE = 0.85;                 // a man's height in field units: far larger than life, or a division would be a hair-line
 export const STRIDE = { foot: 1.15, horse: 2.3 }; // one full stride (two paces), for figures as tall as these
 export const KINDS = ['union-rank', 'union-officer', 'union-drum', 'union-flag', 'union-far', 'union-rider', 'union-crew',
-  'confederate-rank', 'confederate-officer', 'confederate-drum', 'confederate-flag', 'confederate-far', 'confederate-rider', 'confederate-crew', 'horse', 'gun', 'limber', 'wagon', 'cow', 'townsman', 'townswoman'];
+  'confederate-rank', 'confederate-officer', 'confederate-drum', 'confederate-flag', 'confederate-far', 'confederate-rider', 'confederate-crew', 'horse', 'gun', 'limber', 'wagon', 'cow', 'townsman', 'townswoman',
+  ...['union', 'confederate'].flatMap((side) => ['rank', 'officer', 'drum', 'flag'].map((role) => `${side}-${role}-near`))]; // the same men, drawn round, for those right in front of the reader
 const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 const LAGS = [0, 0.14, 0.3, 0.5];         // seconds behind the unit: how a line gets ragged as it moves
 const DRILL = 5.2, HELD = 9;              // seconds of battle to load and fire once; and of the reader's own clock while a step is held
 const WIND = [0.42, -0.13];               // which way all the smoke drifts, field units a second
 const NEAR = 24, MOST = 170;              // how far the full model is drawn, and how many at once
+const CLOSE = 9.5, FEW = 54;              // and the round one, with a face
 const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, two deep, companies of eight files with a gap between
 const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 158; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -44,7 +46,7 @@ export function underFire(pose, t) {
 
 export function buildFigures(army, scenery = []) {
   const count = army.reduce((n, u) => n + u.figures.length, 0), spot = [0, 0];
-  const room = (k) => (/rank|far/.test(k) ? count + 40 : /gun|limber|cow|town/.test(k) ? 80 : 420);
+  const room = (k) => (/near/.test(k) ? FEW + 20 : /rank|far/.test(k) ? count + 40 : /gun|limber|cow|town/.test(k) ? 80 : 420);
   const lists = KINDS.map((k) => new Float32Array(room(k) * REC)), fill = new Int32Array(KINDS.length);
   const PUFFS = FIRES.reduce((n, f) => n + thick(f) * 2 + banks(f) * 2, 0) + count * 2, smoke = new Float32Array(PUFFS * FLOATS);
   const put = (kind, x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick) => {
@@ -82,7 +84,7 @@ export function buildFigures(army, scenery = []) {
 
   /** Fills the lists for this moment. `trace`, when given, collects one line a figure for the tests. */
   function men(t, clock, eye = [0, 60, 60], trace) {
-    fill.fill(0); muzzles.length = 0; let near = 0;
+    fill.fill(0); muzzles.length = 0; let near = 0, close = 0;
     army.forEach((u, i) => { const p = poseAt(u.keys, t); gap2[i] = (p.x - eye[0]) ** 2 + (p.z - eye[2]) ** 2; }); turns.sort((a, b) => gap2[a] - gap2[b]);
     const high = clamp(eye[1] / 20, 1, 3.2); // from far above, men are drawn larger still, so a line reads as a line
     for (const ui of turns) {
@@ -141,7 +143,7 @@ export function buildFigures(army, scenery = []) {
         else if (unit.kind === 'horse') { kneel = luck < 0.5 ? 1 : 0; aim = luck < 0.3 ? 1 : 0; head = facing + f.jx * 0.12; } // dismounted and waiting: down behind the rails, carbines up
         else head = facing + f.jx * 0.3;
         const fade = fallen ? smooth(Math.min(1, (since - 0.5) / 1.5)) : 0;
-        if (full) { near++; put(K[`${side}-${role}`], x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick); }
+        if (full) { near++; const round = d < CLOSE && close < FEW; if (round) close++; put(K[round ? `${side}-${role}-near` : `${side}-${role}`], x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick); }
         else put(K[`${side}-far`], x, y, z, size * (fallen ? 1 : high), head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick);
         if (trace) trace.push({ id: unit.id, i, x, z, step: step / (2 * Math.PI), gait, aim, ram, fell, kneel });
       });
@@ -150,9 +152,9 @@ export function buildFigures(army, scenery = []) {
     // Dawn: more of the troopers than the unit's own figures show, close along the rails where the reader stands, with an officer and the guidon.
     if (t < 14) {
       const fa = 285 * rad, sn = Math.sin(fa), cs = Math.cos(fa), at = (s, back) => { spot[0] = -26 + cs * s - sn * back; spot[1] = -41 + sn * s + cs * back; return heightAt(spot[0], spot[1]); };
-      for (let k = 0; k < 16; k++) { const luck = (k * 0.618) % 1, y = at(-1.5 + k * 0.5 + luck * 0.2, luck * 0.3 - 0.1); put(K['union-rank'], spot[0], y, spot[1], SIZE * (0.94 + luck * 0.1), fa + (luck - 0.5) * 0.3, 0, 0, 0, k % 3 ? 1 : 0, 0, k % 2, 0, luck, 0, 0, 0); }
-      let y = at(2.1, 1.1); put(K['union-officer'], spot[0], y, spot[1], SIZE, fa + 0.2, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, 0);
-      y = at(3.9, 0.9); put(K['union-flag'], spot[0], y, spot[1], SIZE, fa, 0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0);
+      for (let k = 0; k < 16; k++) { const luck = (k * 0.618) % 1, y = at(-1.5 + k * 0.5 + luck * 0.2, luck * 0.3 - 0.1); put(K['union-rank-near'], spot[0], y, spot[1], SIZE * (0.94 + luck * 0.1), fa + (luck - 0.5) * 0.3, 0, 0, 0, k % 3 ? 1 : 0, 0, k % 2, 0, luck, 0, 0, 0); }
+      let y = at(2.1, 1.1); put(K['union-officer-near'], spot[0], y, spot[1], SIZE, fa + 0.2, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, 0);
+      y = at(3.9, 0.9); put(K['union-flag-near'], spot[0], y, spot[1], SIZE, fa, 0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0);
     }
     // 4 July: what the army left beside the pike, a gun without its team.
     if (t >= 160) { put(K.gun, -29.6, heightAt(-29.6, -40.6), -40.6, SIZE * 1.15, 2.2, 0, 0, 0, 0, 0, 0, 0, 0.2, 0, 0, 0); }
