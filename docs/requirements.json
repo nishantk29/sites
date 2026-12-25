@@ -2286,6 +2286,24 @@
       "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-256",
+      "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-257",
+      "rule": "Game Night's front page is one violet table top with the pieces out on it, not bands of colour",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

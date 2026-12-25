@@ -7,8 +7,8 @@
     "public/styles.css"
   ],
   "colours": {
-    "tint": "--band",
-    "ink": "--band-ink",
+    "tint": "--f-bg",
+    "ink": "--f-ink",
     "mark": "#CFC9F2"
   },
   "font": "--f-display-font"

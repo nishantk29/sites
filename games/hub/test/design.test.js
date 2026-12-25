@@ -25,14 +25,18 @@ test('no emoji in anything the page prints or ships (the shelf is flat marks, no
 test('one accent: the per-site accent token is defined once per stylesheet, as the ink colour', () => {
   // The light :root sets the accent once; dark-mode overrides (prefers-color-scheme and data-theme) set it again on purpose.
   for (const f of OWN) assert.equal((stripCss(rd(f)).match(/:root\{[^}]*--f-accent:/g) || []).length, 1, f);
-  assert.match(rd('public/styles.css'), /--f-accent:#17123A/);
+  assert.match(rd('public/styles.css'), /--f-accent:#F6F4FF/);
 });
 test('hidden games never reach the page: the runtime filters on visible and the prerender skips hidden games', () => {
   assert.match(rd('public/app.js'), /\(window\.GAMES \|\| \[\]\)\.filter\(\(g\) => g\.visible\)/);
   assert.match(rd('scripts/prerender-games.mjs'), /win\.GAMES\.filter\(\(g\) => g\.visible\)/);
 });
-test('the violet ground and ink are the approved hub colours', () => {
+test('the front page is one table: neither the top nor the pick paints a band of its own', () => {
   const css = stripCss(rd('public/styles.css'));
-  assert.match(css, /--f-bg:#EFECFF/);
-  assert.match(css, /--f-ink:#17123A/);
+  for (const sel of ['.top', '.pick']) for (const [, body] of css.matchAll(new RegExp(`(?:^|[}\\n])\\s*\\${sel}(?:::before)?\\{([^}]*)\\}`, 'g'))) assert.doesNotMatch(body, /background/, sel);
+});
+test('the table and its ink are the hub colours', () => {
+  const css = stripCss(rd('public/styles.css'));
+  assert.match(css, /--f-bg:#3B2E99/);
+  assert.match(css, /--f-ink:#F6F4FF/);
 });
