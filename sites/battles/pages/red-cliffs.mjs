@@ -21,7 +21,7 @@ page({
   preload: '/fonts/zcool-xiaowei-latin.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi. The strategy: attack with fire.</p></div>
+<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. The strategy: attack with fire.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A wide river at night, seen from low over the water, with a camp and dark hills on the far bank. Fleets sail across it and one of them burns. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>

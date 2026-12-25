@@ -2235,6 +2235,51 @@
     },
     {
       "id": "R-250",
+      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-251",
+      "rule": "Phone Help looks and reads as if a person made it: pen drawings on one ground, no tiles or cards, no slogans, praise or repeated question openings",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-252",
+      "rule": "Health Care says on every page that it covers the United States only, in the heading of each section page and at the end",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-253",
+      "rule": "Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-254",
+      "rule": "Every battle page names the country or sea the battle was fought in, in the line under its title",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-255",
       "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
       "source": "owner ask 2026-12-25",
       "scope": "all",
