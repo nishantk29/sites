@@ -57,7 +57,8 @@ export function sailing(ships, duration) {
     // Under attack a ship throws her helm over, one way and then the other; `wild` is how far off her course she goes.
     const base = rounded(headings(xs, zs, STEP, 6, 0.05), 6), wild = rounded(Float32Array.from({ length: n }, (_, i) => levelAt(s.keys.map((q) => [q.t, q.wild]), i * STEP)), 6);
     for (let i = 0; i < n; i++) { const off = Math.sin(i * STEP * 0.3 + phase) * 3 * wild[i]; xs[i] += Math.cos(base[i]) * off; zs[i] -= Math.sin(base[i]) * off; }
-    const yaw = rounded(headings(xs, zs, STEP, 5, 0.09), 5);
+    const helm = headings(xs, zs, STEP, 5, 0.09); for (let i = 1; i < n; i++) helm[i] = helm[i - 1] + clamp(helm[i] - helm[i - 1], -0.1, 0.1);
+    const yaw = rounded(helm, 5);
     const speed = rounded(Float32Array.from({ length: n }, (_, i) => { const a = Math.max(0, i - 2), b = Math.min(n - 1, i + 2); return Math.hypot(xs[b] - xs[a], zs[b] - zs[a]) / ((b - a) * STEP); }), 5);
     return [s, { xs, zs, yaw, speed, phase }];
   }));

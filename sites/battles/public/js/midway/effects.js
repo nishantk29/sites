@@ -98,7 +98,7 @@ export function effectsOf({ ships, sea, air, duration }) {
       // It drops, throws up a splash, and draws its line of bubbles.
       if (s < 0.3) { const y = f.h * (1 - (s / 0.3) ** 2) - 0.2; streak(f.x + f.dx * s * 5, y, f.z + f.dz * s * 5, f.x + f.dx * (s * 5 + 0.9), y - 0.12, f.z + f.dz * (s * 5 + 0.9), 4, DARK); continue; }
       const q = clamp((s - 0.3) / (f.t1 - f.t - 0.3)), old = clamp((t - f.t1) / 4), x0 = f.x + f.dx * 1.6, z0 = f.z + f.dz * 1.6;
-      if (s < 1.6) card(x0, 0.7, z0, 0.85, COLUMN, (s - 0.3) / 1.3, frac(f.seed), 0);
+      if (s < 1.6) { const a = (s - 0.3) / 1.3; card(x0, 0.95, z0, 0.85, COLUMN, a, frac(f.seed), 0); for (let i = 0; i < 4; i++) { const c = f.seed + i * 1.6, r = 0.3 + a * 0.9; card(x0 + Math.cos(c) * r, 0.15, z0 + Math.sin(c) * r, 0.5 * (1 - a * 0.4), FOAM, a, frac(c), 1); } }
       ribbon.start(); for (let k = 0; k <= 8; k++) { const d = 1.6 + (f.long - 1.6) * q * (1 - k / 8); ribbon.add(f.x + f.dx * d, f.z + f.dz * d, f.dz, -f.dx, 0.13 + k * 0.035, d, 10, clamp(k / 11 + old)); }
       if (f.hit && t > f.t1) { const a = (t - f.t1) / 3.2, x = f.x + f.dx * f.long, z = f.z + f.dz * f.long; if (a < 1) { card(x, 3.1, z, 2.9, COLUMN, a, 0.3 + frac(f.seed) * 0.3, 0); card(x + 0.8, 2.1, z + 0.4, 2, COLUMN, a, frac(f.seed), 0); } if (a < 0.4) card(x, 1.4, z, 1.6 + a * 2, FIRE, a * 2, 0.4, 1); }
     }
