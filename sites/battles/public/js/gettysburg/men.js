@@ -2,10 +2,10 @@
 // guns, limbers. Every part names the joint it hangs from and strokes.js swings it. A figure stands on y = 0 facing north (-z);
 // a man is 1 high to the crown of his head. Dress of 1863: Union in dark blue sack coats, sky-blue trousers and kepis;
 // Confederates in grey and butternut with slouch hats and a blanket roll worn across the body.
-import { nearMan } from './near.js';
+import { nearMan, nearHorse } from './near.js';
 
 export const VERT = 10; // place, normal, colour, joint
-export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, leg: 26, wheel: 34, kick: 35 };
+export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, rider: 23, leg: 26, wheel: 34, kick: 35 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 export const BADGE = '#ff00ff'; // not a colour: strokes.js gives each man his corps badge here
 const SKIN = '#dfae8a', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c', LEATHER = '#6a4a33';
@@ -189,12 +189,12 @@ export function buildModels() {
   for (const side of ['union', 'confederate']) {
     const o = DRESS[side];
     for (const role of ['rank', 'officer', 'drum', 'flag']) { add(`${side}-${role}`, man(o, role)); add(`${side}-${role}-near`, nearMan(o, role)); }
-    add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#a36a3c' : '#8e7350', o));
+    add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#a36a3c' : '#8e7350', o)); add(`${side}-rider-near`, nearHorse(side === 'union' ? '#a36a3c' : '#8e7350', o));
   }
   // A cow is the horse's frame with the head carried low and a pale hide.
   const cow = horse('#e6dcc6'); for (let i = 0; i < cow.length; i += VERT) { if (cow[i + 9] === JOINT.neck) { cow[i + 1] = 0.8 + (cow[i + 1] - 0.8) * 0.25; cow[i + 2] *= 1.02; } if (cow[i + 9] === JOINT.horse && cow[i + 1] > 0.6) cow[i] *= 1.25; }
   add('cow', cow); add('townsman', nearMan(TOWN.man, 'town')); add('townswoman', nearMan(TOWN.woman, 'woman'));
-  add('horse', horse('#9c7248')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
+  add('horse', horse('#9c7248')); add('horse-near', nearHorse('#9c7248')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
   const data = new Float32Array(n * VERT); let at = 0;
   for (const v of all) { data.set(v, at); at += v.length; }
   return { data, parts };

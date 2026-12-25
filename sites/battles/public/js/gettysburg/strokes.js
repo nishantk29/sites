@@ -177,7 +177,7 @@ void main(){
   if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); w=vec3(w.x+away.x*h*min(1.15,length(sun.xz)/max(sun.y,.12)),at.y+.03,w.z+away.y*h*min(1.15,length(sun.xz)/max(sun.y,.12))); }
   // For the hand that draws the face, the buttons and the folds: the place on the still model, and what is there (head, coat front, cloth).
   bool coat=distance(c0,vec3(.184,.341,.533))<.02||distance(c0,vec3(.659,.627,.573))<.02, legs=distance(c0,vec3(.561,.69,.8))<.02||distance(c0,vec3(.612,.541,.424))<.02;
-  raw=p0; kind=vec3(j!=1?0.:distance(c0,vec3(.875,.682,.541))<.012?1.:distance(c0,vec3(.89,.71,.58))<.012?2.:0., j==0&&coat?1.:0., j<10&&(coat||legs)?1.:0.);
+  raw=j==23?p0-vec3(0.,.53,.06):p0; kind=vec3(j!=1&&j!=23?0.:distance(c0,vec3(.875,.682,.541))<.012?1.:distance(c0,vec3(.89,.71,.58))<.012?2.:0., j==0&&coat?1.:0., j<10&&(coat||legs)?1.:0.);
   tint=dress(c0); N=n; pos=w; look=vec3(own.y,own.x,own.w*step(joint,13.));
   gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=.004*gl_Position.w;
 }`;

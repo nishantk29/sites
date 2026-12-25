@@ -6,10 +6,12 @@ import { JOINT, BADGE, maker } from './men.js';
 
 const SKIN = '#dfae8a', FAIR = '#e3b594', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c';
 
+export const SEAT = [0.53, 0.06]; // how far up and back a mounted man sits from where he would stand; strokes.js knows it too
+
 // Rings round the trunk, foot to neck: height, half width, half depth. The straps are laid on these too.
-const SACK = [[0.37, 0.138, 0.112], [0.42, 0.137, 0.108], [0.5, 0.121, 0.092], [0.58, 0.124, 0.093], [0.68, 0.142, 0.1], [0.75, 0.151, 0.099], [0.795, 0.138, 0.087], [0.825, 0.092, 0.068], [0.845, 0.05, 0.05]];
+const SACK = [[0.36, 0.152, 0.136], [0.42, 0.14, 0.114], [0.5, 0.121, 0.092], [0.58, 0.124, 0.093], [0.68, 0.142, 0.1], [0.75, 0.151, 0.099], [0.795, 0.138, 0.087], [0.825, 0.092, 0.068], [0.845, 0.05, 0.05]];
 const JACKET = [[0.47, 0.126, 0.097], ...SACK.slice(2)];
-const FROCK = [[0.27, 0.15, 0.125], [0.37, 0.14, 0.115], ...SACK.slice(1)];
+const FROCK = [[0.26, 0.172, 0.168], [0.36, 0.156, 0.142], ...SACK.slice(1)];
 const girth = (y) => { let i = 0; while (i < SACK.length - 2 && SACK[i + 1][0] < y) i++; const a = SACK[i], b = SACK[i + 1], k = Math.min(1, Math.max(0, (y - a[0]) / (b[0] - a[0]))); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
 
 function shaper() {
@@ -115,7 +117,7 @@ export function nearMan(o, role) {
   const m = shaper(), union = o.kepi, J = JOINT, officer = role === 'officer', woman = role === 'woman', local = woman || role === 'town', trunk = woman ? JACKET : officer || local ? FROCK : union ? SACK : JACKET;
   for (const s of [-1, 1]) {
     const L = s < 0 ? 0 : 1;
-    m.round([[s * 0.06, 0.5, 0, 0.066, 0.084], [s * 0.07, 0.42, 0, 0.066, 0.078], [s * 0.069, 0.34, -0.002, 0.058, 0.066], [s * 0.068, 0.275, -0.004, 0.051, 0.057], [s * 0.068, 0.245, -0.002, 0.036, 0.042]], 10, o.legs, J.thigh + L);
+    m.round([[s * 0.058, 0.5, 0, 0.054, 0.062], [s * 0.067, 0.42, 0, 0.062, 0.072], [s * 0.069, 0.34, -0.002, 0.058, 0.066], [s * 0.068, 0.275, -0.004, 0.051, 0.057], [s * 0.068, 0.245, -0.002, 0.036, 0.042]], 10, o.legs, J.thigh + L);
     m.round([[s * 0.068, 0.3, -0.002, 0.036, 0.042], [s * 0.068, 0.272, -0.002, 0.05, 0.056], [s * 0.067, 0.19, 0.006, 0.047, 0.055], [s * 0.066, 0.1, 0.004, 0.043, 0.05], [s * 0.066, 0.045, 0, 0.049, 0.059]], 10, o.legs, J.shin + L);
     m.pipe([[s * 0.066, 0.026, 0.056, 0.024, 0.022], [s * 0.066, 0.036, 0.034, 0.034, 0.034], [s * 0.067, 0.036, -0.02, 0.036, 0.036], [s * 0.069, 0.026, -0.075, 0.037, 0.026], [s * 0.071, 0.019, -0.112, 0.025, 0.018]], 8, BLACK, J.shin + L, { cap: true, foot: true });
     m.round([[s * 0.135, 0.815, 0, 0.018, 0.03], [s * 0.15, 0.803, 0, 0.042, 0.052], [s * 0.163, 0.775, 0, 0.049, 0.056], [s * 0.174, 0.7, 0, 0.045, 0.05], [s * 0.184, 0.625, 0.004, 0.041, 0.045], [s * 0.185, 0.6, 0.004, 0.026, 0.03]], 9, o.coat, J.arm + L);
@@ -175,5 +177,51 @@ export function nearMan(o, role) {
   if (role === 'flag') colours(m, union ? 'union' : 'confederate');
   head(m, o, woman ? FAIR : SKIN);
   if (union && !officer) m.quad([-0.022, 1.0505, -0.045], [0.022, 1.0505, -0.045], [0.022, 1.0515, -0.005], [-0.022, 1.0515, -0.005], [0, 1, 0], BADGE, J.head); // the corps badge
+  return m.v;
+}
+
+/** A horse near the reader, saddled and bridled, with a trooper up when `o` is given. The joints are those of men.js. */
+export function nearHorse(hide, o) {
+  const m = shaper(), dark = '#2c2420', H = JOINT.horse, N = JOINT.neck, strap = '#3a2c24';
+  const ribs = (rings, sides, colour, j, opts) => m.skin(rings.map(([x, y, z, w, h]) => Array.from({ length: sides }, (_, k) => { const a = ((k + 0.5) / sides) * Math.PI * 2, s = Math.sin(a); return [x + Math.cos(a) * w * (s < 0 ? 1 : 1 - 0.18 * s), y + s * h, z]; })), colour, j, opts);
+  // Rump, quarters, the belly tucked up behind, a deep girth, shoulder and breast.
+  ribs([[0, 0.83, 0.6, 0.03, 0.04], [0, 0.82, 0.57, 0.1, 0.11], [0, 0.815, 0.48, 0.155, 0.165], [0, 0.805, 0.34, 0.178, 0.18], [0, 0.785, 0.16, 0.168, 0.168], [0, 0.765, -0.04, 0.17, 0.182], [0, 0.765, -0.22, 0.165, 0.2], [0, 0.79, -0.36, 0.148, 0.195], [0, 0.82, -0.46, 0.11, 0.155], [0, 0.84, -0.52, 0.05, 0.08]], 14, hide, H, { cap: true, foot: true });
+  // The neck, deep at the shoulder and arched to the poll; a long head, cheek, face and muzzle.
+  m.pipe([[0, 0.84, -0.34, 0.1, 0.17], [0, 0.96, -0.46, 0.08, 0.145], [0, 1.09, -0.555, 0.064, 0.115], [0, 1.2, -0.62, 0.055, 0.09], [0, 1.27, -0.66, 0.045, 0.07]], 12, hide, N, { cap: true });
+  m.pipe([[0, 1.29, -0.635, 0.035, 0.04], [0, 1.265, -0.69, 0.054, 0.075], [0, 1.215, -0.76, 0.053, 0.078], [0, 1.15, -0.835, 0.041, 0.058], [0, 1.085, -0.905, 0.035, 0.045]], 12, hide, N, { foot: true });
+  m.pipe([[0, 1.09, -0.9, 0.035, 0.045], [0, 1.045, -0.95, 0.038, 0.043], [0, 1.015, -0.975, 0.032, 0.034]], 10, dark, N, { cap: true });
+  for (const s of [-1, 1]) {
+    m.pipe([[s * 0.032, 1.29, -0.655, 0.018, 0.012], [s * 0.04, 1.33, -0.662, 0.019, 0.01], [s * 0.042, 1.385, -0.672, 0.002]], 6, hide, N);
+    m.pipe([[s * 0.046, 1.235, -0.765, 0.013, 0.011], [s * 0.054, 1.235, -0.767, 0.009, 0.008]], 7, '#171210', N, { cap: true });                                  // the eye
+    m.pipe([[s * 0.05, 1.31, -0.645, 0.006], [s * 0.058, 1.23, -0.72, 0.006], [s * 0.044, 1.085, -0.88, 0.006]], 4, strap, N);                                      // cheek strap
+    m.pipe([[s * 0.044, 1.085, -0.885, 0.0055], [s * 0.1, 1.03, -0.62, 0.005], [s * 0.05, 1.08, -0.25, 0.005]], 4, strap, N);                                       // rein
+  }
+  m.pipe([[0, 1.15, -0.885, 0.006], [0.043, 1.125, -0.86, 0.006], [0, 1.07, -0.835, 0.006], [-0.043, 1.125, -0.86, 0.006], [0, 1.15, -0.885, 0.006]], 4, strap, N);
+  m.pipe([[0, 1.0, -0.3, 0.014, 0.04], [0, 1.12, -0.42, 0.02, 0.055], [0, 1.25, -0.525, 0.02, 0.05], [0, 1.335, -0.61, 0.018, 0.036], [0, 1.3, -0.69, 0.016, 0.018], [0, 1.24, -0.735, 0.006]], 7, dark, N, { cap: true, foot: true }); // mane and forelock
+  m.pipe([[0, 0.9, 0.55, 0.025], [0, 0.84, 0.62, 0.038], [0, 0.62, 0.675, 0.05], [0, 0.4, 0.69, 0.042], [0, 0.24, 0.7, 0.01]], 8, dark, JOINT.tail);
+  [[-1, -0.33], [1, -0.33], [-1, 0.42], [1, 0.42]].forEach(([s, z], i) => {
+    const x = s * 0.098, J = JOINT.leg + i;
+    const up = i > 1 ? [[x, 0.86, z, 0.055, 0.12], [x, 0.74, z, 0.075, 0.14], [x, 0.6, z + 0.005, 0.056, 0.095], [x, 0.49, z + 0.045, 0.036, 0.055], [x, 0.41, z + 0.075, 0.034, 0.05], [x, 0.36, z + 0.068, 0.027, 0.036]]
+      : [[x, 0.84, z, 0.055, 0.1], [x, 0.72, z, 0.066, 0.098], [x, 0.58, z - 0.005, 0.047, 0.062], [x, 0.46, z - 0.012, 0.036, 0.043], [x, 0.4, z - 0.018, 0.038, 0.043], [x, 0.35, z - 0.012, 0.028, 0.032]];
+    const last = up[5], foot = i > 1 ? z + 0.03 : z - 0.02;
+    m.round(up, 10, hide, J).round([[x, 0.37, last[2], 0.028, 0.034], [x, 0.2, foot + 0.012, 0.022, 0.026], [x, 0.12, foot + 0.008, 0.029, 0.034], [x, 0.07, foot - 0.008, 0.026, 0.029], [x, 0.055, foot - 0.012, 0.034, 0.04], [x, 0, foot - 0.024, 0.043, 0.052]], 8, dark, J, { cap: true });
+  });
+  ribs([[0, 0.8, 0.27, 0.183, 0.19], [0, 0.785, 0.1, 0.18, 0.187], [0, 0.78, -0.13, 0.181, 0.2]], 14, o ? '#27466f' : '#8f8a80', H);                                 // blanket
+  ribs([[0, 0.785, -0.02, 0.186, 0.196], [0, 0.782, -0.06, 0.186, 0.2]], 14, strap, H);                                                                               // girth
+  m.pipe([[0, 1.02, 0.2, 0.075, 0.022], [0, 0.985, 0.12, 0.1, 0.03], [0, 0.97, 0.02, 0.095, 0.03], [0, 1.0, -0.08, 0.05, 0.03], [0, 1.045, -0.13, 0.02, 0.02]], 10, '#6a4a33', H, { cap: true, foot: true }); // a McClellan saddle, high before and behind
+  if (!o) return m.v;
+  m.pipe([[-0.16, 1.0, 0.27, 0.05], [0.16, 1.0, 0.27, 0.05]], 10, o.roll, H, { cap: true, foot: true });
+  for (const s of [-1, 1]) {
+    m.pipe([[s * 0.06, 1.0, 0.09, 0.07, 0.07], [s * 0.15, 0.97, -0.01, 0.065, 0.068], [s * 0.212, 0.885, -0.14, 0.052, 0.054], [s * 0.216, 0.85, -0.13, 0.04, 0.04]], 10, o.legs, H, { cap: true });
+    m.round([[s * 0.216, 0.9, -0.125, 0.046, 0.05], [s * 0.222, 0.78, -0.095, 0.044, 0.05], [s * 0.226, 0.63, -0.07, 0.034, 0.038], [s * 0.226, 0.575, -0.07, 0.034, 0.042]], 10, BLACK, H).pipe([[s * 0.226, 0.565, -0.03, 0.026, 0.024], [s * 0.226, 0.558, -0.1, 0.03, 0.022], [s * 0.228, 0.55, -0.17, 0.018, 0.014]], 8, BLACK, H, { cap: true, foot: true });
+    m.pipe([[s * 0.222, 0.94, -0.07, 0.004, 0.009], [s * 0.232, 0.6, -0.09, 0.004, 0.009]], 4, strap, H).pipe([[s * 0.19, 0.545, -0.09, 0.008, 0.02], [s * 0.262, 0.545, -0.09, 0.008, 0.02]], 5, WOOD, H);
+  }
+  // The trooper is the foot soldier from the hips up, his hands brought forward to the reins; his head keeps a joint of its own so it gets a face.
+  const up = nearMan(o, 'trooper'), bend = (i, y0, a) => { for (const k of [1, 4]) { const y = up[i + k] - (k === 1 ? y0 : 0), z = up[i + k + 1]; up[i + k] = y * Math.cos(a) - z * Math.sin(a) + (k === 1 ? y0 : 0); up[i + k + 1] = y * Math.sin(a) + z * Math.cos(a); } };
+  for (let i = 0; i < up.length; i += 10) {
+    const j = up[i + 9]; if (j > 1 && j < 6) continue;
+    if (j === JOINT.fore || j === JOINT.fore + 1) bend(i, 0.62, 1.25); if (j >= JOINT.arm && j < JOINT.fore + 2) { up[i] *= 0.92; bend(i, 0.79, 0.25); }
+    up[i + 1] += SEAT[0]; up[i + 2] += SEAT[1]; up[i + 9] = j === JOINT.head ? JOINT.rider : H; for (let k = 0; k < 10; k++) m.v.push(up[i + k]);
+  }
   return m.v;
 }
