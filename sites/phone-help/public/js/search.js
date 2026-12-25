@@ -1,9 +1,11 @@
 // Finds the right help from everyday words, on the page itself: no server, nothing sent, nothing saved.
 // A question is broken into words, short runs of letters and shared ideas, so misspellings, mixed languages and Hindi,
 // Malayalam, Gujarati or Arabic typed in English letters all leave familiar pieces. Each piece has learned how strongly it
-// points at each problem (data/search.json, made by search/train.mjs from thousands of example questions).
+// points at each problem (data/search-*.json, made by search/train.mjs from thousands of example questions).
 
-export const SHOWN = ['ring', 'text', 'dark', 'frozen', 'battery', 'charge', 'storage', 'slow', 'wifi', 'data', 'hot', 'sleep', 'torch', 'ear', 'language', 'update', 'block', 'scam', 'link', 'details', 'password', 'lost', 'vpn', 'ai', 'talk', 'email'];
+// Problems the search knows by name but has no pictures for. Naming them keeps "my screen is cracked" away from a wrong answer.
+export const HIDDEN = ['danger', 'passcode', 'calls', 'whatsapp', 'printer', 'broken', 'camerabad', 'chat'];
+const shows = (id) => !HIDDEN.includes(id);
 
 export function normalise(s) {
   return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
@@ -56,13 +58,19 @@ export function features(text) {
 }
 const W = { idea: 7, pair: 5, not: 1 };
 
-// data/search.json: the problems, and for each piece its rarity and the problems it points at, as "piece\trarity\tproblem weight …".
-export function loadIndex({ names, pieces }) {
-  const map = new Map();
+// What was learned is kept in one file for each way of writing, so a phone loads only what a question needs. Latin letters and
+// the shared ideas are always loaded: every language here is also typed that way.
+export const SCRIPTS = { arab: /\p{Script=Arabic}/u, deva: /\p{Script=Devanagari}/u, mlym: /\p{Script=Malayalam}/u, gujr: /\p{Script=Gujarati}/u };
+export const scriptOf = (piece) => (piece.startsWith('c:') ? 'latn' : Object.keys(SCRIPTS).find((k) => SCRIPTS[k].test(piece)) || 'latn');
+export const scriptsIn = (text) => ['latn', ...Object.keys(SCRIPTS).filter((k) => SCRIPTS[k].test(text))];
+
+// data/search-latn.json and the rest: the problems, and for each piece its rarity and the problems it points at, as
+// "piece\trarity\tproblem weight …". Later files are added to the first.
+export function loadIndex({ names, pieces }, { map } = { map: new Map() }) {
   for (const line of pieces.split('\n')) {
     const [piece, rarity, list] = line.split('\t');
     const n = list ? list.split(' ').map(Number) : [];
-    map.set(piece, [rarity / 10, n]);
+    map.set(piece, [rarity / 10, n.map((x, i) => (i % 2 ? x / 5 : x))]);
   }
   return { names, map };
 }
@@ -102,7 +110,7 @@ export function urgent(text) {
 }
 
 // Money or an account may be at stake. When a question might be about one of these, it is always among the choices.
-export const RISKY = ['scam', 'link', 'details', 'password'];
+export const RISKY = ['scam', 'link', 'details', 'password', 'upi_wrong', 'wa_stolen', 'sc_money', 'sc_voice', 'sc_arrest', 'sc_remote', 'sc_care', 'sc_job', 'sc_loan', 'sc_prize', 'sc_file', 'sc_sim', 'sc_photo', 'sc_shop', 'sc_invest', 'sc_dial', 'sc_hacked'];
 // The learned scores can miss a new trick, so the words themselves are read too: talk of cheating, police or a prize, a link,
 // something private, or someone asking for a code, a card or money.
 function risky(text) {
@@ -110,8 +118,8 @@ function risky(text) {
   return ['cheat', 'link', 'secret'].some((x) => has.has(x)) || (has.has('ask') && !has.has('wifi') && ['bank', 'card', 'code'].some((x) => has.has(x)));
 }
 // Pairs that people ask about in the same words: Wi-Fi or mobile data, an AI app or talking to one.
-const TWINS = { wifi: 'data', data: 'wifi', ai: 'talk', talk: 'ai' };
-export const LIMITS = { sure: 0.65, offer: 0.05, risk: 0.03, twin: 0.03 };
+const TWINS = { wifi: 'data', data: 'wifi', ai: 'talk', talk: 'ai', dark: 'nightlight' };
+export const LIMITS = { sure: 0.65, offer: 0.02, risk: 0.03, twin: 0.03 };
 
 // What the page should do: { kind: 'one', intent } | { kind: 'ask', intents } | { kind: 'none' } | { kind: 'danger' }
 export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = rank(index, text)) {
@@ -120,15 +128,15 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (!r.length) return out('none');
   if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
-  const [a] = r, shown = r.filter((x) => SHOWN.includes(x.intent)), at = (id) => r.find((x) => x.intent === id);
+  const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
   const unsure = a.score < 0.5;
   const danger = shown.filter((x) => RISKY.includes(x.intent)).filter((x, i) => x.score >= risk || (i === 0 && (unsure || risky(text))));
-  if (!SHOWN.includes(a.intent) && a.score >= sure && !danger.length) return out('none');
-  const picks = shown.filter((x) => x.score >= offer).slice(0, 3).map((x) => x.intent);
+  if (!shows(a.intent) && a.score >= sure && !danger.length) return out('none');
+  const picks = shown.filter((x) => x.score >= offer).slice(0, 4).map((x) => x.intent);
   if (a.score >= sure && !(TWINS[a.intent] && at(TWINS[a.intent]).score >= twin)) picks.length = 1;
   // With a link, a card or a password someone may be losing money right now, so a likely scam is offered as well.
-  for (const x of danger.slice(0, 2)) if (!picks.includes(x.intent)) { if (picks.length > 2) picks.pop(); picks.push(x.intent); }
+  for (const x of danger.slice(0, 2)) if (!picks.includes(x.intent)) { if (picks.length > 3) picks.pop(); picks.push(x.intent); }
   if (!picks.length) return out('none');
   return picks.length === 1 && picks[0] === a.intent && a.score >= sure ? out('one', { intent: picks[0] }) : out('ask', { intents: picks });
 }
