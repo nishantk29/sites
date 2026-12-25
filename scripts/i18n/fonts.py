@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-"""Makes the fonts for translated pages whose script the site's own faces don't draw.
+"""Makes the fonts every translated site shares, for scripts the sites' own faces don't draw.
 
 Each script joins the English family names (Literata and the battle face take a serif, Geist a sans) for its own
 letters only, so the stylesheets don't change, digits and Latin names stay in the English face, and English pages
 download nothing. Run after a translation changes; Chinese keeps only the characters the pages use.
 
-    pip install fonttools brotli && python3 scripts/i18n-fonts.py <folder to keep the downloads in>
+    pip install fonttools brotli && python3 scripts/i18n/fonts.py <folder to keep the downloads in>
 """
 import io, json, pathlib, sys, urllib.parse, urllib.request
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'i18n/client/fonts'
+HERE = pathlib.Path(__file__).resolve().parent
+SITES = HERE.parent.parent / 'sites'
+OUT = HERE / 'client/fonts'
 SOURCE = 'https://raw.githubusercontent.com/google/fonts/main/ofl/'
 SCRIPTS = {
-    # Naskh and its sans read small beside Latin at one size, so Arabic is drawn a step larger.
-    'ar': dict(size='115%', serif='notonaskharabic/NotoNaskhArabic[wght].ttf', sans='notosansarabic/NotoSansArabic[wdth,wght].ttf',
+    # Amiri for all of it, not Noto's Arabic: some engines misplace Noto's dots and marks. Amiri reads small beside
+    # Latin at one size, so it is drawn a step larger.
+    'ar': dict(size='115%', regular='amiri/Amiri-Regular.ttf', bold='amiri/Amiri-Bold.ttf',
                range='U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF'),
     'hi': dict(serif='notoserifdevanagari/NotoSerifDevanagari[wdth,wght].ttf', sans='notosansdevanagari/NotoSansDevanagari[wdth,wght].ttf',
                range='U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF'),
@@ -26,7 +28,9 @@ SCRIPTS = {
 }
 # The English family and the weights it really has, so a translated page is exactly as heavy as the English one.
 FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
-            "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900'])}
+            "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900']),
+            # Power
+            'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700'])}
 
 
 def numbers(spec):
@@ -36,7 +40,7 @@ def numbers(spec):
 
 
 def used(code):
-    text = ''.join(v for f in ROOT.glob(f'i18n/*/{code}.json') for v in json.loads(f.read_text()).values())
+    text = ''.join(v for f in SITES.glob(f'*/i18n/**/{code}.json') for v in json.loads(f.read_text()).values())
     return sorted({c for c in text if ord(c) in set(numbers(SCRIPTS[code]['range']))})
 
 
@@ -45,12 +49,12 @@ def main(cache):
     OUT.mkdir(parents=True, exist_ok=True)
     for code, s in SCRIPTS.items():
         chars = used(code) if s.get('pages_only') else None
-        for kind in ('serif', 'sans'):
+        for kind in [k for k in ('serif', 'sans', 'regular', 'bold') if k in s]:
             src = cache / s[kind].split('/')[1]
             if not src.exists():
                 urllib.request.urlretrieve(SOURCE + urllib.parse.quote(s[kind]), src)
             font = TTFont(src)
-            if any(a.axisTag == 'wdth' for a in font['fvar'].axes):
+            if 'fvar' in font and any(a.axisTag == 'wdth' for a in font['fvar'].axes):
                 # Saved and read again: subsetting the half-loaded instance fails.
                 narrowed = io.BytesIO()
                 instancer.instantiateVariableFont(font, {'wdth': 100}).save(narrowed)
@@ -63,9 +67,14 @@ def main(cache):
         if chars:
             (OUT / f'{code}.txt').write_text(''.join(chars) + '\n')
         adjust = f" size-adjust: {s['size']};" if 'size' in s else ''
+        # The descriptors must be the English faces' own, or a browser keeps the English one and falls back for these
+        # letters. A script cut in two weights picks one per face: bold for headings.
+        cuts = [(name, kind, w) for name, (kind, weights) in FAMILIES.items() for w in weights]
+        if 'bold' in s:
+            cuts = [(name, 'bold' if int(w.split()[0]) >= 500 else 'regular', w) for name, (_, weights) in FAMILIES.items() for w in weights]
         faces = [f"@font-face {{ font-family: {name}; src: url({code}-{kind}.woff2) format('woff2'); font-weight: {w}; font-display: swap; unicode-range: {s['range']};{adjust} }}"
-                 for name, (kind, weights) in FAMILIES.items() for w in weights]
-        (OUT / f'{code}.css').write_text('/* Made by scripts/i18n-fonts.py. Noto fonts, SIL Open Font License. */\n' + '\n'.join(faces) + '\n')
+                 for name, kind, w in cuts]
+        (OUT / f'{code}.css').write_text('/* Made by scripts/i18n/fonts.py. Noto and Amiri fonts, SIL Open Font License. */\n' + '\n'.join(faces) + '\n')
 
 
 if __name__ == '__main__':

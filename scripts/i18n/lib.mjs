@@ -1,7 +1,7 @@
 // Finds the words on a built page and puts translated ones in their place. A unit is a whole run of text with its
 // links and emphasis, keyed by the English itself: when the English changes, the key no longer matches, the page
 // shows the new English, and `missing` names it. Tags inside a unit appear as <0>…</0> so addresses are never translated.
-const INLINE = new Set(['a', 'strong', 'em', 'span', 'i', 'b', 'br', 'sup', 'sub']);
+const INLINE = new Set(['a', 'strong', 'em', 'span', 'i', 'b', 'br', 'sup', 'sub', 'small', 'abbr']);
 const SKIP = new Set(['script', 'style', 'svg']);
 const VOID = new Set(['br', 'meta', 'link', 'input', 'img', 'source', 'path', 'circle']);
 const ATTRS = /\s(aria-label|title|alt|data-label)="([^"]+)"/g;

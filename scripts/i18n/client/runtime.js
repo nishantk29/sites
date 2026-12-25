@@ -5,7 +5,7 @@ const ATTRS = ['aria-label', 'aria-valuetext', 'title'];
 export function start(words) {
   const patterns = Object.entries(words).filter(([en]) => /\{\d\}/.test(en)).map(([en, to]) => {
     const order = [...en.matchAll(/\{(\d)\}/g)].map((m) => m[1]);
-    const re = new RegExp(`^${en.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(\\d+)')}$`);
+    const re = new RegExp(`^${en.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(\\d+(?:[.,]\\d+)*)')}$`);
     // {1+} and {1-} turn a pm or am clock figure into the 24-hour one, for languages that write time that way.
     return (text) => { const m = re.exec(text); return m && to.replace(/\{(\d)([+-]?)\}/g, (_, n, half) => {
       const figure = m[order.indexOf(n) + 1];
