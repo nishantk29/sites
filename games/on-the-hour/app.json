@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 300,
+      "id": "onthehour",
+      "visible": false,
+      "kind": "game",
+      "name": "On the Hour",
+      "href": "https://onthehour.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Run the right time across the city.",
+      "about": "Run the right time across the city.",
+      "color": "#C8472B",
+      "ink": "#111113",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "onthehour.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "On the Hour",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Game rules and code are original.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}

@@ -8,6 +8,7 @@
   "games/imposter-night",
   "games/odd-card",
   "games/odd-one-out",
+  "games/on-the-hour",
   "games/spark",
   "games/table-questions",
   "sites/nyc-trains"
@@ -548,6 +549,13 @@
    "inspiredBy": [],
    "reusedCode": [],
    "note": "Placeholder: the folder has only a README, with no game code yet."
+  },
+  {
+   "app": "games/on-the-hour",
+   "title": "On the Hour",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Game rules and code are original."
   },
   {
    "app": "games/property-deal",

@@ -11,6 +11,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/imposter-night`
 - `games/odd-card`
 - `games/odd-one-out`
+- `games/on-the-hour`
 - `games/spark`
 - `games/table-questions`
 - `sites/nyc-trains`
@@ -346,6 +347,20 @@ Reused code, fonts and data:
 - None.
 
 Placeholder: the folder has only a README, with no game code yet.
+
+## On the Hour
+
+`games/on-the-hour`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Rooftops
 
