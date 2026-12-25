@@ -46,7 +46,7 @@ void main(){
   float age=t-a.w; if(age<0.) return; vec3 P,Q; float ra,rb; vec3 col;
   if(k.z<.5){ if(k.w>.5&&t<80.) return; float u=age/b.w; if(u>1.&&k.x<.5) return; u=min(u,1.); vec3 p=path(u),d=normalize(path(u+.015)-path(u-.015));
     if(u>=1.){ d=normalize(vec3(d.x*.8+(k.y-.5)*.5,-1.,d.z*.8)); p-=d*.45; }
-    P=p-d*(u>=1.?.55:.95); Q=p+d*(u>=1.?.5:.95); ra=rb=.04; col=vec3(.80,.60,.36); if(part==1){ Q=P+d*.42; ra=rb=.062; col=vec3(.90,.86,.76); } if(part==2) return; }
+    P=p-d*(u>=1.?.55:.95); Q=p+d*(u>=1.?.5:.95); ra=rb=.04; col=vec3(.93,.83,.60); if(part==1){ Q=P+d*.5; ra=.05; rb=.085; col=vec3(.98,.96,.90); } if(part==2) return; }
   else { float down=clamp(age/b.w,0.,1.),s=.45+.55*(1.-pow(1.-down,2.)); vec3 up=(b.xyz-a.xyz)*1.25; P=a.xyz-vec3(0,.2,0)-up*.12*s; Q=P+up*(1.35-.35*s);
     ra=.17; rb=.15; col=vec3(.69,.52,.33); if(part==1){ P=Q-up*.02; Q=Q+normalize(up)*.75; ra=.15; rb=.02; col=vec3(.93,.87,.72); } if(part==2) return; }
   vec4 A=vp*vec4(P,1.),B=vp*vec4(Q,1.); if(A.w<1.||B.w<1.) return; vec2 ea=A.xy/A.w/lens,eb=B.xy/B.w/lens; float w=(A.w+B.w)*.5; ea*=w; eb*=w;
