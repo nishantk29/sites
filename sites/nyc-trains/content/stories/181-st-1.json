@@ -1,0 +1,56 @@
+{
+ "id": "sub:111",
+ "story": [
+  [
+   "A cave in the rock",
+   "This station is a cave cut into solid rock, about 120 feet below the street. The ceiling in the middle is about three stories high. Heins & LaFarge, the architects, covered the walls with brick, glass tile, marble and glazed clay. It opened on May 30, 1906.",
+   [
+    "nrhp",
+    "wiki"
+   ]
+  ],
+  [
+   "The ceiling falls",
+   "On the night of August 16, 2009, a large piece of the brick ceiling crashed onto the tracks and platforms. No one was hurt. Managers had known since 1999 that the ceiling was at risk, an official report found. The station opened again on August 31.",
+   [
+    "ig"
+   ]
+  ],
+  [
+   "The new arch",
+   "Later repairs here and at 168th Street took the old brick off the ceilings. Workers put up panels of concrete mixed with glass fiber in its place.",
+   [
+    "jbc"
+   ]
+  ],
+  [
+   "Great Waves of Immigration",
+   "The three glass mosaics upstairs are by Carmen Lizardo, from 2023. They honor people who came to Washington Heights from other countries. The largest shows a crowded yola, a small boat that Dominicans used to reach the United States.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nrhp": [
+   "National Register of Historic Places, 181st Street station, 2005",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000224.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 181st Street station (IRT Broadway-Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/181st_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "ig": [
+   "MTA Inspector General, report on station inspections, 2010",
+   "https://mtaig.ny.gov/Reports/10-05.pdf"
+  ],
+  "jbc": [
+   "Jablonski Building Conservation, 168th and 181st stations",
+   "https://www.jbconservation.com/projects/168-181-subway"
+  ],
+  "art": [
+   "MTA Arts & Design, Great Waves of Immigration",
+   "https://mta.info/agency/arts-design/collection/great-waves-of-immigration"
+  ]
+ }
+}

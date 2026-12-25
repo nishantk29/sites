@@ -1,0 +1,50 @@
+{
+ "id": "sub:F23",
+ "story": [
+  [
+   "Over the canal",
+   "The F and G platforms are up in the air because of the Gowanus Canal. The city first wanted a deep tunnel under the canal. A bridge was cheaper, so the tracks climb over it instead. This station and Smith-9 Streets are the only two elevated stations in the city’s first Independent subway.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The glass arch",
+   "The F and G cross Fourth Avenue on a steel arch, with glass walls beside the platforms. For decades the windows were painted over and billboards hung outside. Workers took the billboards down and restored the arch in a big repair job that finished here in April 2013.",
+   [
+    "wiki",
+    "civic"
+   ]
+  ],
+  [
+   "The east side door",
+   "The entrance on the east side of Fourth Avenue was locked for more than 40 years, so riders from that side had to cross the busy avenue. It opened again in February 2012. The rebuilt station houses have their old storefronts too.",
+   [
+    "wiki",
+    "civic",
+    "sagas"
+   ]
+  ],
+  [
+   "Hidden mosaics",
+   "The R train platforms downstairs are older. They opened on June 22, 1915, with fancy mosaic walls. When the platforms were made longer in 1970, those walls were covered with plain white blocks. The same thing was done at 15 other stations, and people complained.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Fourth Avenue/Ninth Street station",
+   "https://en.wikipedia.org/wiki/Fourth_Avenue/Ninth_Street_station"
+  ],
+  "civic": [
+   "Park Slope Civic Council, on the east side entrance, 2012",
+   "https://parkslopeciviccouncil.org/now-reopened-the-east-side-of-the-fourth-avenue-station"
+  ],
+  "sagas": [
+   "Second Avenue Sagas, on the reopened entrance, 2012",
+   "https://secondavenuesagas.com/2012/02/23/closed-for-decades-brooklyns-4th-ave-station-entrances-reopen"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "sub:716",
+ "story": [
+  [
+   "The name",
+   "33rd Street used to be Rawson Street. The name came from Moore & Rawson, a firm of the 1800s that developed Thomson Avenue nearby. The MTA took the old name off the signs in 1998. Neighbors objected, and in 2003 it agreed to put the name back.",
+   [
+    "access",
+    "wiki"
+   ]
+  ],
+  [
+   "The concrete arches",
+   "Most elevated lines in New York are plain steel. Along Queens Boulevard, the builders used concrete over a steel frame. They shaped it into wide, curving arches and added green, blue and yellow tile. The arches run for 4,300 feet, from 32nd Street to 48th Street.",
+   [
+    "nyt"
+   ]
+  ],
+  [
+   "A through J",
+   "The colored glass here is the start of an alphabet of Queens by the illustrator Yumi Heo, made in 1999. This station has the letters A through J, beginning with Aqueduct racetrack. Another panel shows a Redbird, one of the old red subway cars. The next two stations finish the alphabet.",
+   [
+    "art",
+    "access"
+   ]
+  ]
+ ],
+ "sources": {
+  "access": [
+   "Access Queens, 33 St-Rawson St",
+   "http://accessqueens.org/survival-guide.php?p=52"
+  ],
+  "wiki": [
+   "Wikipedia, 33rd Street-Rawson Street station",
+   "https://en.wikipedia.org/wiki/33rd_Street%E2%80%93Rawson_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, Along the Subway, a Feat in Concrete, 1995",
+   "https://www.nytimes.com/1995/10/09/nyregion/along-the-subway-a-feat-in-concrete.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Q is for Queens",
+   "https://mta.info/agency/arts-design/collection/q-is-for-queens"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "sub:R01",
+ "story": [
+  [
+   "The names",
+   "Astoria was named for John Jacob Astor, then the richest man in America, in the hope that he would invest here. He put in only $500 and never set foot in the place. Ditmars is a local family. Abram Ditmars became the first mayor of Long Island City in 1870.",
+   [
+    "hdc",
+    "ditmars"
+   ]
+  ],
+  [
+   "Two railroads, one corner",
+   "The station opened on February 1, 1917. Its south end sits under a big viaduct built for another railroad. That one leads to the Hell Gate Bridge, and Amtrak trains between cities still use it. The tracks here stop at the north end of the platform.",
+   [
+    "wiki",
+    "ditmars"
+   ]
+  ],
+  [
+   "Sunrise to sunset",
+   "The 36 glass panels in the mezzanine are Urban Idyll, made by the painter Elisabeth Condon in 2019. They follow the day. On the east side, yellow turns to orange and red as the sun comes up. The whole set is meant to be read from right to left, like a scroll.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "hdc": [
+   "Historic Districts Council, Astoria",
+   "https://hdc.org/borough/astoria"
+  ],
+  "ditmars": [
+   "Wikipedia, Ditmars Boulevard",
+   "https://en.wikipedia.org/wiki/Ditmars_Boulevard"
+  ],
+  "wiki": [
+   "Wikipedia, Astoria-Ditmars Boulevard station",
+   "https://en.wikipedia.org/wiki/Astoria%E2%80%93Ditmars_Boulevard_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Urban Idyll",
+   "https://www.mta.info/agency/arts-design/collection/urban-idyll"
+  ]
+ }
+}
