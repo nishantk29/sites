@@ -1,4 +1,4 @@
-// The things to explore: payer buttons, Maya's situation, the training comparison, the year-of-care slider and the
+// The things to explore: payer buttons, Maya's situation, the starting age, the training comparison, the year-of-care slider and the
 // word search. Every page reads fine without this.
 const picker = (root, key, apply) => {
   const first = root?.querySelector(`button[${key}]`);
@@ -13,6 +13,22 @@ const picker = (root, key, apply) => {
 };
 const example = document.querySelector('[data-example]');
 picker(example, 'data-set', (v) => { example.dataset.scn = v; });
+const time = document.querySelector('[data-time]');
+if (time) {
+  const ask = time.querySelector('[data-age]');
+  ask.hidden = false;
+  const show = (age) => {
+    ask.querySelector('b').textContent = age;
+    time.querySelectorAll('[data-min]').forEach((li) => {
+      const from = age + Number(li.dataset.min);
+      const to = li.dataset.max && age + Number(li.dataset.max);
+      li.querySelector('[data-done]').textContent = `, done at ${from}${!to ? ' or later' : to === from ? '' : ` to ${to}`}`;
+    });
+  };
+  time.querySelectorAll('[data-total]').forEach((t) => t.insertAdjacentHTML('beforeend', '<span data-done></span>'));
+  ask.querySelector('input').addEventListener('input', (e) => show(Number(e.target.value)));
+  show(18);
+}
 const cmp = document.querySelector('[data-cmp]');
 picker(cmp, 'data-route-set', (v) => { cmp.dataset.only = v; });
 
@@ -57,8 +73,10 @@ if (find) {
   find.querySelector('input').addEventListener('input', (e) => {
     const q = e.target.value.trim().toLowerCase();
     let n = 0;
-    document.querySelectorAll('[data-term]').forEach((t) => { t.hidden = !t.textContent.toLowerCase().includes(q); t.open = !!q && !t.hidden && t.querySelector('summary').textContent.toLowerCase().includes(q); if (!t.hidden) n++; });
+    document.querySelectorAll('[data-term]').forEach((t) => { t.hidden = !t.textContent.toLowerCase().includes(q); if (!t.hidden) n++; });
     document.querySelectorAll('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-term]:not([hidden])'); });
+    // the results come right under the box, not under the group tiles
+    document.querySelector('.hc-jump').hidden = !!q;
     count.textContent = q ? (n ? `${n} ${n === 1 ? 'term' : 'terms'}` : 'No term matches. Try a shorter word.') : '';
     if (q === 'heart') count.textContent = 'Finding: Arsenal. Chronic. No treatment advised.';
   });

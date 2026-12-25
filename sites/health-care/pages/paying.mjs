@@ -12,6 +12,9 @@ const yearChart = `<div class="hc-year" data-year>
 <p class="hc-slider" data-slider hidden><label for="care">Care used in the year, at the plan's prices</label><input id="care" type="range" min="0" max="40000" step="500" value="6000"></p>
 <ul>${[1000, 6000, 40000].map((c, i) => `<li${i === 1 ? ' data-live' : ''}><p><b data-care>${usd(c)}</b> of care: you pay <b data-you>${usd(youPay(c))}</b>, the plan pays <b data-plan>${usd(c - youPay(c))}</b></p><div class="hc-split" aria-hidden="true"><i class="s-you" style="--w:${(youPay(c) / c * 100).toFixed(2)}"></i><i class="s-plan" style="--w:${((c - youPay(c)) / c * 100).toFixed(2)}"></i></div></li>`).join('')}</ul></div>`;
 
+// Sign-up windows on one line of months, October to September. [name, dates, first month (0 is October), months long]
+const WINDOWS = [['Medicare plans', 'October 15 to December 7', 0.5, 1.72], ['Marketplace plans', 'November 1 to January 15 (January 31 this winter)', 1, 3], ['Medicaid and CHIP', 'any day of the year', 0, 12]];
+const calendar = `<div class="hc-cal"><ol aria-hidden="true">${[...'ONDJFMAMJJAS'].map((m) => `<li>${m}</li>`).join('')}</ol><ul>${WINDOWS.map(([n, when, from, len]) => `<li><p><b>${n}</b> <span>${when}</span></p><div aria-hidden="true"><i style="--x:${(from / 12 * 100).toFixed(2)};--w:${(len / 12 * 100).toFixed(2)}"></i></div></li>`).join('')}</ul></div>`;
 
 // The loop a claim makes, as three stops and the money between them.
 const node = (x, y, c, t, s) => `<g><circle cx="${x}" cy="${y}" r="52" class="${c}"/><text x="${x}" y="${y - 2}" text-anchor="middle" class="hc-nodet">${t}</text><text x="${x}" y="${y + 18}" text-anchor="middle" class="hc-nodes">${s}</text></g>`;
@@ -33,42 +36,36 @@ export default {
   description: 'Public programs, private insurance, how a claim is priced and paid, and how to appeal a denial.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<div class="hc-lead"><div class="hc-words"><h1>Follow a bill</h1>
-<p class="hc-lede">Money mostly moves in a loop: premiums and taxes go to a payer, and the payer pays whoever gave the care.</p></div>
+<div class="hc-lead"><div class="hc-words"><h1>Who pays, and how</h1>
+<p class="hc-lede">Most people pay into a plan, and the plan pays the doctor. The plan can be private or public, and the money comes from workers, employers and taxes.</p></div>
 ${loop}</div>
 </div></section>
 
-${band('plain', 'programs', 'The public programs', `${opens([
-  ['Medicare', '<p><b>For:</b> People 65 and older, and some younger people with certain disabilities or conditions.</p><p><b>Run and paid by:</b> Federal. Part A hospital, Part B doctors, Part D drugs; Part C is the private-plan alternative.</p>'],
-  ['Medicaid', '<p><b>For:</b> Eligible people with low incomes, including children, pregnant people, older people and people with disabilities.</p><p><b>Run and paid by:</b> States run it; the federal government pays 50% to 83% of most costs.</p>'],
-  ['CHIP', '<p><b>For:</b> Children in families that earn too much for Medicaid but need help.</p><p><b>Run and paid by:</b> States, with federal funding.</p>'],
-  ['VA', '<p><b>For:</b> Veterans who qualify and enroll (more than 9.1 million).</p><p><b>Run and paid by:</b> Federal, with its own hospitals and clinics.</p>'],
-  ['TRICARE', '<p><b>For:</b> Service members, retirees and their families.</p><p><b>Run and paid by:</b> Department of Defense.</p>'],
-  ['Indian Health Service', '<p><b>For:</b> American Indians and Alaska Natives.</p><p><b>Run and paid by:</b> Federal (HHS).</p>'],
-])}
-<p>Medicare does not generally cover long-term help with daily living. Part A may cover up to 100 days of skilled care in a nursing home after a hospital stay. Medigap is private insurance that helps with Original Medicare's cost sharing.</p>
-${src(['Medicare: parts', 'https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/parts-of-medicare'], ['Medicare: nursing home care', 'https://www.medicare.gov/coverage/nursing-home-care'], ['MACPAC Medicaid 101', 'https://www.macpac.gov/medicaid-101'], ['VA health system', 'https://department.va.gov/vha/about-us/'], ['TRICARE', 'https://tricare.mil/about'], ['Indian Health Service', 'https://www.ihs.gov/aboutihs'])}`)}
-
-${band('plain', 'players', 'Five players', `<p class="hc-intro">There is no single American system. There are several, sharing the same hospitals and doctors.</p>
-${opens([
-  ['Patients', '<p>Receive care and pay part of it: premiums, deductibles, copays and taxes.</p>'],
-  ['Providers', '<p>Clinicians and the places they work: practices, hospitals, pharmacies, labs, nursing homes. More than half of community hospitals are nonprofit.</p>'],
-  ['Payers', '<p>Whoever pays the provider: a private insurer, Medicare, a state Medicaid program, or the patient.</p>'],
-  ['Sponsors', '<p>Whoever funds the coverage: employers, households, the federal government and states.</p>'],
-  ['Rule makers', '<p>Congress, federal agencies, state boards and insurance departments, and private accreditors.</p>'],
-])}`)}
-
-${band('plain', 'coverage', 'Who is covered, and by what', `<p class="hc-intro">Share of people with each kind of coverage at some point in 2025. People can hold more than one, so the bars add up to more than 100%.</p>
+${band('plain', 'coverage', 'Who is covered, and by what', `<p class="hc-intro">Share of people with each kind of coverage at some point in 2025. Some people have two, so the bars add up to more than 100%.</p>
 ${coverBars}
-${defs([
-  ['Employer plans', 'The usual way to be insured. In 2026 a family plan averaged $28,303 a year, with workers paying $7,471 of it. A single plan averaged $9,804, and the average single deductible was $1,955 among workers who have one. 71% of covered workers are in "self-funded" plans: the employer pays the claims and hires an insurer to run them.'],
-  ['Medicare', 'Federal insurance from age 65, and for some younger people with disabilities or kidney failure. Part A covers hospital stays, Part B doctors and outpatient care, Part D drugs. Part C, Medicare Advantage, is a private plan that replaces A and B; 55% of eligible people chose one in 2026.'],
-  ['Medicaid and CHIP', 'Joint federal and state coverage for people with low incomes, and for many children. Each state runs its own, mostly through private managed care plans (78% of enrollees in 2024). About 72.8 million people were enrolled in August 2026. It is the main payer for long nursing home stays.'],
-  ['Marketplace plans', 'Plans people buy for themselves on HealthCare.gov or a state exchange, under the Affordable Care Act. Tax credits lower the premium for incomes from 100% to 400% of the poverty level. The larger temporary credits ended after 2025.'],
-  ['Military, veterans, tribes', 'TRICARE insures military families. The Veterans Health Administration runs its own system, with 170 medical centers and 1,193 outpatient sites. The Indian Health Service provides care to American Indians and Alaska Natives, rooted in the federal government\'s relationship with federally recognized tribes.'],
-  ['Uninsured', 'About 26.7 million people had no coverage for all of 2025. They can still get emergency screening and stabilizing care, but they are billed for it. Community health centers charge on a sliding scale.'],
+${opens([
+  ['Through a job', '<p>The usual way to be insured. In 2026 a family plan cost $28,303 a year on average, and workers paid $7,471 of it. A plan for one person averaged $9,804.</p><p>71% of covered workers are in self-funded plans. The employer pays the claims itself and hires an insurer to run the paperwork.</p>'],
+  ['Medicare', '<p>Federal insurance from age 65, and for some younger people with disabilities or kidney failure. Its four parts are below. Private Medigap policies help with the costs that Parts A and B leave to you.</p><p>Medicare does not generally cover long-term help with daily living. Part A may cover up to 100 days of skilled care in a nursing home after a hospital stay.</p>'],
+  ['Medicaid and CHIP', '<p>For people with low incomes, and for many children. About 72.8 million people were enrolled in August 2026. Each state runs its own program, mostly through private plans, and the federal government pays 50% to 83% of most costs. CHIP covers children whose families earn too much for Medicaid.</p><p>Medicaid is the main payer for long nursing home stays.</p>'],
+  ['Marketplace plans', '<p>Plans people buy for themselves on HealthCare.gov or a state marketplace, under the Affordable Care Act. Tax credits lower the premium for incomes from 100% to 400% of the poverty level. The larger temporary credits ended after 2025.</p>'],
+  ['Military, veterans and tribes', '<p>TRICARE insures service members, retirees and their families. The Veterans Health Administration runs its own hospitals: 170 medical centers and 1,193 outpatient sites, for more than 9.1 million enrolled veterans. The Indian Health Service cares for American Indians and Alaska Natives.</p>'],
+  ['No insurance', '<p>About 26.7 million people had none for all of 2025. An emergency room must still screen and stabilize them, and can still bill them. Community health centers charge on a sliding scale.</p>'],
 ])}
-${src(CENSUS, KFF_EHBS, ['KFF Medicare Advantage 2026', 'https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends/'], ['KFF Medicaid enrollment tracker', 'https://kff.org/medicaid/medicaid-enrollment-tracker'], ['KFF on Medicaid managed care', 'https://www.kff.org/medicaid/issue-brief/10-things-to-know-about-medicaid-managed-care/'], ['KFF on Marketplace tax credits', 'https://www.kff.org/facade/7eff4ca'], ['VA health system', 'https://department.va.gov/vha/about-us/'], ['Indian Health Service', 'https://www.ihs.gov/aboutihs'], ['TRICARE', 'https://tricare.mil/about'])}`)}
+<h3>The four parts of Medicare</h3>
+<ul class="hc-four hc-parts"><li><b>A</b><span>Hospital stays</span></li><li><b>B</b><span>Doctors and outpatient care</span></li><li><b>C</b><span>Medicare Advantage: a private plan in place of A and B. 55% of eligible people chose one in 2026.</span></li><li><b>D</b><span>Drugs from the pharmacy</span></li></ul>
+${src(CENSUS, KFF_EHBS, ['Medicare: parts', 'https://www.medicare.gov/basics/get-started-with-medicare/medicare-basics/parts-of-medicare'], ['Medicare: nursing home care', 'https://www.medicare.gov/coverage/nursing-home-care'], ['KFF Medicare Advantage 2026', 'https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends/'], ['MACPAC Medicaid 101', 'https://www.macpac.gov/medicaid-101'], ['KFF Medicaid enrollment tracker', 'https://kff.org/medicaid/medicaid-enrollment-tracker'], ['KFF on Medicaid managed care', 'https://www.kff.org/medicaid/issue-brief/10-things-to-know-about-medicaid-managed-care/'], ['KFF on Marketplace tax credits', 'https://www.kff.org/facade/7eff4ca'], ['VA health system', 'https://department.va.gov/vha/about-us/'], ['Indian Health Service', 'https://www.ihs.gov/aboutihs'], ['TRICARE', 'https://tricare.mil/about'])}`)}
+
+${band('amber', 'enroll', 'When you can sign up', `<p class="hc-intro">Miss the window and you usually wait for the next one, unless something in your life changes.</p>
+${calendar}
+${defs([
+  ['You lose a job', 'You have 60 days to pick a Marketplace plan. Or keep the old plan through COBRA, usually for up to 18 months, at up to 102% of its full cost. COBRA generally applies to employers with 20 or more workers.'],
+  ['You turn 26', 'You can stay on a parent\'s plan until then. Losing that coverage opens a 60-day window. If the parent\'s plan came from the Marketplace, you stay on it until December 31.'],
+  ['You marry or have a baby', 'Each opens a 60-day window for a Marketplace plan. A baby\'s coverage can start on the day of birth.'],
+  ['Your income is low', 'Apply for Medicaid or CHIP on any day of the year.'],
+  ['You turn 65', 'Medicare gives you 7 months: the 3 before your birthday month, that month, and the 3 after. Sign up late for Part B without other qualifying coverage and you pay 10% more for each full year you waited, for as long as you have it.'],
+  ['You start a job with a plan', 'Your employer sets the dates. Ask when you are hired, because the next chance may be a year away.'],
+])}
+${src(['HealthCare.gov dates', 'https://www.healthcare.gov/quick-guide/dates-and-deadlines/'], ['HealthCare.gov on life changes', 'https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/'], ['HealthCare.gov on turning 26', 'https://www.healthcare.gov/young-adults/children-under-26/'], ['HealthCare.gov on losing a job plan', 'https://www.healthcare.gov/have-job-based-coverage/if-you-lose-job-based-coverage/'], ['Labor Department on COBRA', 'https://www.dol.gov/general/topic/health-plans/cobra'], ['Medicare: when to sign up', 'https://www.medicare.gov/basics/get-started-with-medicare/sign-up/when-does-medicare-coverage-start'], ['Medicare: joining a plan', 'https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan'], ['Medicare: late penalties', 'https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties'])}`)}
 
 ${band('sky', 'year', 'A year of care: who pays what', `<p class="hc-intro">Example plan: a $1,955 deductible, then 20% coinsurance, with your share capped at $6,000. Slide to change how much care you use.</p>
 ${yearChart}
@@ -81,7 +78,7 @@ ${defs([
 <p>A plan's <b>network</b> is the list of providers that agreed to its prices. An HMO generally covers only the network. A PPO also pays something outside it.</p>
 ${src(['KFF employer survey 2026', 'https://www.kff.org/health-costs/2026-employer-health-benefits-survey/'], ['HealthCare.gov out-of-pocket limit', 'https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/'], ['HealthCare.gov plan types', 'https://www.healthcare.gov/choose-a-plan/plan-types/'])}`)}
 
-${band('mint', 'bill', 'From a visit to a paid bill', `<p class="hc-intro">Nobody pays the price on the chart. A claim is coded, priced by a contract or a fee schedule, checked, and split between the payer and the patient.</p>
+${band('mint', 'bill', 'From a visit to a paid bill', `<p class="hc-intro">Six things happen between seeing a doctor and owing money.</p>
 ${steps([
   ['Eligibility and prior authorization', 'The office checks your coverage. Some services need the plan to approve them first. Since 2026, Medicare Advantage, Medicaid and CHIP plans must answer urgent requests within 72 hours and others within 7 days.'],
   ['Care and documentation', 'The clinician records what was done and why. The record is what justifies the bill.'],
@@ -93,7 +90,7 @@ ${steps([
 <p>The No Surprises Act stops most surprise out-of-network bills for emergency care and for out-of-network clinicians at in-network facilities. Ground ambulances are not covered by it.</p>
 ${src(['CMS No Surprises Act rules', 'https://www.cms.gov/nosurprises/Policies-and-Resources/Overview-of-rules-fact-sheets'], ['CMS prior authorization rule', 'https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f'], ['CMS 2027 fee schedule', 'https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule'], ['CMS code sets', 'https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/coding/overview-coding-classification-systems'], ['CMS hospital payment', 'https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps'], ['CMS hospital price transparency', 'https://cms.gov/priorities/key-initiatives/hospital-price-transparency/hospitals'], ['CMS on ground ambulances', 'https://www.cms.gov/files/document/nsa-keyprotections.pdf'])}`)}
 
-${band('mint', 'price', 'How a price is set', `${steps([
+${band('coral', 'price', 'How a price is set', `${steps([
   ['The service gets a code', 'Diagnoses use ICD-10-CM codes. Services and supplies use CPT and other HCPCS codes.'],
   ['Medicare groups or weighs it', 'A hospital stay is put in a diagnosis-related group, weighted by the usual resources it needs and adjusted for local wages. Hospital outpatient care is grouped into ambulatory payment classifications. A physician service has relative value units.'],
   ['A rate is applied', 'For physicians, the units times the conversion factor: $32.63 in 2027 for most, $32.95 for those in qualifying alternative payment models.'],
@@ -108,7 +105,6 @@ ${steps([
   ['External review', 'If the plan says no, ask an independent reviewer within 4 months. A standard review takes up to 45 days, an urgent one 72 hours or less.'],
   ['Medicare', 'Has five levels: the plan or contractor, an independent reviewer, a judge at the Office of Medicare Hearings and Appeals, the Medicare Appeals Council, then federal court.'],
 ])}
-${src(['HealthCare.gov internal appeals', 'https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals'], ['HealthCare.gov external review', 'https://healthcare.gov/appeal-insurance-company-decision/external-review/'], ['HHS on Medicare appeals', 'https://www.hhs.gov/about/agencies/omha/the-appeals-process/index.html'])}
-<p>This site explains the system. It is not medical, legal or insurance advice.</p>`)}
+${src(['HealthCare.gov internal appeals', 'https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals'], ['HealthCare.gov external review', 'https://healthcare.gov/appeal-insurance-company-decision/external-review/'], ['HHS on Medicare appeals', 'https://www.hhs.gov/about/agencies/omha/the-appeals-process/index.html'])}`)}
 </main>`,
 };

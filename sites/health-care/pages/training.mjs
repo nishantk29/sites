@@ -2,14 +2,14 @@ import { src, band, defs, steps, table, deep, opens } from './kit.mjs';
 
 // Years after high school, typical full-time route. Each bar is a list of [stage, years].
 const PATHS = [
-  ['Doctor', [['college', 4], ['school', 4], ['train', 3], ['more', 4]], '11 to 15 years'],
-  ['Dentist', [['college', 4], ['school', 4], ['more', 6]], '8 years, more to specialize'],
-  ['Nurse anesthetist', [['school', 4], ['work', 1], ['train', 3]], 'about 8 years'],
-  ['Nurse practitioner', [['school', 4], ['train', 2]], 'about 6 years or more'],
-  ['Registered nurse', [['school', 2], ['more', 2]], '2 to 4 years'],
-  ['Practical nurse', [['school', 1]], 'about 1 year'],
+  ['Doctor', [['college', 4], ['school', 4], ['train', 3], ['more', 4]], '11 to 15 years', 11, 15],
+  ['Dentist', [['college', 4], ['school', 4], ['more', 6]], '8 years, more to specialize', 8, ''],
+  ['Nurse anesthetist', [['school', 4], ['work', 1], ['train', 3]], 'about 8 years', 8, ''],
+  ['Nurse practitioner', [['school', 4], ['train', 2]], 'about 6 years or more', 6, ''],
+  ['Registered nurse', [['school', 2], ['more', 2]], '2 to 4 years', 2, 4],
+  ['Practical nurse', [['school', 1]], 'about 1 year', 1, 1],
 ];
-const chart = `<figure class="hc-time"><ul>${PATHS.map(([name, parts, total]) => `<li><p><b>${name}</b><span>${total}</span></p><div class="hc-track" aria-hidden="true">${parts.map(([k, y]) => `<i class="t-${k}" style="--y:${y}"></i>`).join('')}</div></li>`).join('')}</ul>
+const chart = `<figure class="hc-time" data-time><p class="hc-slider" data-age hidden><label for="age">Starting at age <b>18</b></label><input id="age" type="range" min="17" max="50" value="18"></p><ul>${PATHS.map(([name, parts, total, min, max]) => `<li data-min="${min}" data-max="${max}"><p><b>${name}</b><span data-total>${total}</span></p><div class="hc-track" aria-hidden="true">${parts.map(([k, y]) => `<i class="t-${k}" style="--y:${y}"></i>`).join('')}</div></li>`).join('')}</ul>
 <figcaption><ul class="hc-key"><li class="t-college">College first</li><li class="t-school">Professional or nursing school</li><li class="t-work">Required work</li><li class="t-train">Residency or graduate training</li><li class="t-more">Added years for longer routes</li></ul>Years after high school, on the usual full-time route.</figcaption></figure>`;
 
 const ROUTES = [
@@ -45,13 +45,13 @@ ${band('plain', 'doctor', 'Doctor (MD or DO)', `${steps([
   ['Medical school, 4 years', 'MD schools and DO (osteopathic) schools both make fully licensed physicians. DO training adds hands-on manipulation. Roughly the first half is classroom science, the second half clinical rotations.'],
   ['Exams during school', 'MD students take USMLE Step 1 (pass or fail) and Step 2 CK. DO students take COMLEX-USA Levels 1 and 2, and some take both sets.'],
   ['The Match', 'In the fourth year, students apply to residencies and both sides rank each other. An algorithm pairs them, and the result is binding.'],
-  ['Residency, 3 years or more', 'Paid, supervised practice in one specialty. The first year is the intern year. Step 3 (or Level 3) is taken here, and a full state license follows. Total residency length runs from 3 to 9 years.'],
+  ['Residency, 3 years or more', 'Paid, supervised practice in one specialty. The first year is the intern year. Step 3 (or Level 3) is taken here. Every state wants at least one year of residency before a full license, and some want two or three. Total residency length runs from 3 to 9 years.'],
   ['Board certification and fellowship', 'Boards certify specialists after residency. A fellowship adds 1 to 3 years for a subspecialty.'],
 ])}
 <h3>The 2026 Match</h3>
 ${table(['Applicants', 'Matched to a first-year position'], [['US MD seniors', '93.5%'], ['US DO seniors', '93.2%'], ['US citizens from schools abroad', '70.0%'], ['Other international graduates', '56.4%']], 'Match rates, 2026')}
-<p><b>Trained abroad?</b> International graduates need certification by ECFMG (now part of Intealth), USMLE passes, usually a US residency even if they have practiced for years, and a visa if they are not citizens or residents. As of October 2025, 18 states had passed laws letting some qualifying doctors get a full license without US or Canadian residency.</p>
-${src(['NRMP 2026 Match', 'https://www.nrmp.org/about/news/2026/05/new-reports-2026-main-residency-match-outcome-and-demographic-reports'], ['BLS on physicians', 'https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm'], ['USMLE', 'https://www.usmle.org/scores-transcripts/examination-results-and-scoring'], ['AAMC on MCAT scores', 'https://students-residents.aamc.org/mcat-scores/mcat-exam-score-scale'], ['AMA on DO training', 'https://ama-assn.org/medical-students/preparing-medical-school/what-osteopathic-medicine'], ['NBOME on COMLEX', 'https://www.nbome.org/assessments/comlex-usa/'], ['ECFMG certification', 'https://www.ecfmg.org/certification/'], ['FSMB state chart', 'https://inte.fsmb.org/siteassets/advocacy/policies/states-with-enacted-and-proposed-additional-img-licensure-pathways-key-issue-chart.pdf'])}`)}
+<p><b>Trained abroad?</b> International graduates, who since July 2025 include new graduates of Canadian schools, need certification by ECFMG (now part of Intealth), USMLE passes, usually a US residency even if they have practiced for years, and a visa if they are not citizens or residents. As of October 2025, 18 states had passed laws letting some qualifying doctors get a full license without US or Canadian residency.</p>
+${src(['NRMP 2026 Match', 'https://www.nrmp.org/about/news/2026/05/new-reports-2026-main-residency-match-outcome-and-demographic-reports'], ['BLS on physicians', 'https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm'], ['USMLE', 'https://www.usmle.org/scores-transcripts/examination-results-and-scoring'], ['AAMC on MCAT scores', 'https://students-residents.aamc.org/mcat-scores/mcat-exam-score-scale'], ['AMA on DO training', 'https://ama-assn.org/medical-students/preparing-medical-school/what-osteopathic-medicine'], ['NBOME on COMLEX', 'https://www.nbome.org/assessments/comlex-usa/'], ['FSMB on licensing', 'https://www.fsmb.org/guide-to-medical-regulation-in-the-united-states/about-physician-licensure'], ['ECFMG certification', 'https://www.ecfmg.org/certification/'], ['FSMB state chart', 'https://inte.fsmb.org/siteassets/advocacy/policies/states-with-enacted-and-proposed-additional-img-licensure-pathways-key-issue-chart.pdf'])}`)}
 
 ${band('mint', 'dentist', 'Dentist (DDS or DMD)', `${steps([
   ['College, usually 4 years', 'Science prerequisites and the Dental Admission Test (DAT).'],
@@ -67,14 +67,14 @@ ${band('plain', 'nurse', 'Nurse', `<p class="hc-intro">"Nurse" covers several li
 ${opens([
   ['Nursing assistant (CNA)', '<p>Bathing, moving, feeding, vital signs. Not a licensed nurse.</p><p><b>Training:</b> State-approved program. <b>Exam:</b> State test.</p>'],
   ['Licensed practical nurse (LPN or LVN)', '<p>Basic nursing care under an RN or physician.</p><p><b>Training:</b> About 1 year. <b>Exam:</b> NCLEX-PN.</p>'],
-  ['Registered nurse (RN)', '<p>Assesses patients, plans and gives care, gives medicines.</p><p><b>Training:</b> Associate degree, bachelor\'s (BSN, 4 years) or hospital diploma (2 to 3). <b>Exam:</b> NCLEX-RN.</p>'],
+  ['Registered nurse (RN)', '<p>Assesses patients, plans and gives care, gives medicines.</p><p><b>Training:</b> Associate degree, bachelor\'s (BSN, 4 years) or hospital diploma (2 to 3). A bachelor\'s is now the typical way in. <b>Exam:</b> NCLEX-RN.</p>'],
   ['Nurse practitioner', '<p>Diagnoses, treats and prescribes, in primary or specialty care.</p><p><b>Training:</b> RN, then a master\'s or doctorate. <b>Exam:</b> National certification.</p>'],
-  ['Nurse anesthetist (CRNA)', '<p>Gives anesthesia.</p><p><b>Training:</b> RN, critical care experience, then a graduate degree. <b>Exam:</b> National certification.</p>'],
+  ['Nurse anesthetist (CRNA)', '<p>Gives anesthesia.</p><p><b>Training:</b> RN with a bachelor\'s, at least 1 year in critical care, then a program of at least 3 years. Everyone who started since 2022 finishes with a doctorate. <b>Exam:</b> National certification.</p>'],
   ['Nurse midwife (CNM)', '<p>Pregnancy, birth and women\'s health.</p><p><b>Training:</b> RN, then a graduate degree. <b>Exam:</b> National certification.</p>'],
   ['Clinical nurse specialist', '<p>Expert practice and improving care on a unit or for a group of patients.</p><p><b>Training:</b> RN, then a graduate degree. <b>Exam:</b> National certification.</p>'],
 ])}
 <p>In 2025, 86.7% of US-trained first-time candidates passed the NCLEX-RN. Accelerated bachelor's programs take 12 to 18 months (including prerequisites) for people who already hold a degree, and RN-to-BSN programs let working nurses finish one. Under the <b>Nurse Licensure Compact</b>, with 43 member jurisdictions in the 2025 annual report, one license can work across member states. How much nurse practitioners may do without a physician's agreement differs by state.</p>
-${src(['NACNS on clinical nurse specialists', 'https://nacns.org/wp-content/uploads/2022/05/NACNS-CNS-Job-Template-2022.pdf'], ['NCSBN 2025 exam statistics', 'https://www.ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf'], ['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['BLS on practical nurses', 'https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm'], ['BLS on advanced practice nurses', 'https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm'], ['BLS on nursing assistants', 'https://www.bls.gov/ooh/healthcare/nursing-assistants.htm'], ['AACN on accelerated programs', 'https://www.aacnnursing.org/Portals/0/PDFs/Fact-Sheets/Accelerated-Programs-Fact-Sheet.pdf'], ['NCSBN compact report', 'https://www.ncsbn.org/public-files/fy25-nlc-annualreport.pdf'], ['AANP on practice laws', 'https://www.aanp.org/advocacy/state/state-practice-environment'])}`)}
+${src(['Accreditation standards for nurse anesthesia', 'https://www.coacrna.org/about-coa/requirements-to-practice-as-a-nurse-anesthetist-in-the-united-states'], ['NACNS on clinical nurse specialists', 'https://nacns.org/wp-content/uploads/2022/05/NACNS-CNS-Job-Template-2022.pdf'], ['NCSBN 2025 exam statistics', 'https://www.ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf'], ['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['BLS on practical nurses', 'https://www.bls.gov/ooh/healthcare/licensed-practical-and-licensed-vocational-nurses.htm'], ['BLS on advanced practice nurses', 'https://www.bls.gov/ooh/healthcare/nurse-anesthetists-nurse-midwives-and-nurse-practitioners.htm'], ['BLS on nursing assistants', 'https://www.bls.gov/ooh/healthcare/nursing-assistants.htm'], ['AACN on accelerated programs', 'https://www.aacnnursing.org/Portals/0/PDFs/Fact-Sheets/Accelerated-Programs-Fact-Sheet.pdf'], ['NCSBN compact report', 'https://www.ncsbn.org/public-files/fy25-nlc-annualreport.pdf'], ['AANP on practice laws', 'https://www.aanp.org/advocacy/state/state-practice-environment'])}`)}
 
 ${band('sky', 'cost', 'Side by side: years, exams, cost, pay', `<p class="hc-intro">Four routes compared. Pick one to bring it forward.</p>
 ${compare}

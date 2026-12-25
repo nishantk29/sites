@@ -2,7 +2,7 @@ import { src, band, defs, opens } from './kit.mjs';
 
 // Minimum years of training after medical school for board eligibility, including a first preliminary year.
 const RES = [
-  ['Family medicine', 3, 'All ages, primary care'], ['Internal medicine', 3, 'Adult illness; the door to many subspecialties'], ['Pediatrics', 3, 'Children and adolescents'],
+  ['Family medicine', 3, 'All ages, primary care'], ['Internal medicine', 3, 'Adult illness, and the way into many subspecialties'], ['Pediatrics', 3, 'Children and adolescents'],
   ['Emergency medicine', '3 to 4', 'Anything that arrives at the emergency department'], ['Physical medicine and rehabilitation', '3 to 4', 'Function after injury, stroke and disability'],
   ['Anesthesiology', 4, 'Anesthesia, pain, critical care'], ['Dermatology', 4, 'Skin, hair and nails'], ['Neurology', 4, 'Brain and nerves, without surgery'], ['Obstetrics and gynecology', 4, 'Pregnancy, birth, reproductive health and its surgery'],
   ['Ophthalmology', 4, 'Eyes, medical and surgical'], ['Pathology', 4, 'Diagnosis from tissue, blood and lab work'], ['Psychiatry', 4, 'Mental illness'],

@@ -20,6 +20,12 @@ const SECTIONS = [['/', 'Map'], ['/visit/', 'Patient'], ['/paying/', 'Bills'], [
 const nav = (current) => `<nav class="hc-sections" aria-label="Pages"><ul>${SECTIONS
   .map(([href, name]) => `<li><a href="${href}"${href === current ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul></nav>`;
 
+// Each page ends with what the site is not, and a way on to the next page.
+const NEXT = { '/': ['/visit/', 'coral', 'One broken wrist, from visit to bill'], '/visit/': ['/paying/', 'sky', 'Who pays, and how'], '/paying/': ['/care/', 'mint', 'Where care happens'], '/care/': ['/drugs/', 'amber', 'Follow a drug'], '/drugs/': ['/rules/', 'coral', 'Rules and cost'], '/rules/': ['/training/', 'lilac', 'Becoming a doctor, dentist or nurse'], '/training/': ['/fields/', 'sky', 'Areas of study'], '/fields/': ['/words/', 'mint', 'The words'], '/words/': ['/visit/', 'coral', 'One broken wrist, from visit to bill'] };
+const ending = (path) => { const n = NEXT[path]; return n ? `<p class="hc-note">This site explains how the system works. It is not medical, legal or insurance advice. In an emergency, call 911.</p>
+<a class="hc-next m-${n[1]}" href="${n[0]}"><span>Next</span><b>${n[2]}</b></a>
+</main>` : '</main>'; };
+
 function page({ file, path, title, description, main, script }) {
   const header = { name: 'Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
   if (path === '/help/') header.current = '/help/';
@@ -47,7 +53,7 @@ ${theme}
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header ${JSON.stringify(header)} --><!-- /nk-header -->
 ${path && path !== '/help/' ? nav(path) : ''}
-${main}
+${main.replace('</main>', () => ending(path))}
 ${script || path ? '<script type="module" src="/js/app.js"></script>\n' : ''}<!-- nk-footer {"credits":"health-care"} --><!-- /nk-footer -->
 </body>
 </html>

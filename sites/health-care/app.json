@@ -1,4 +1,8 @@
 {
+  "host": {
+    "canonical": "health.hatethespurs.com",
+    "old": []
+  },
   "credits": {
     "title": "Health Care",
     "attribution": "Each page links its sources. The diagrams are drawn by the site's own code from US government and published survey figures.",

@@ -30,7 +30,7 @@ const story = `<ol class="hc-route">${STOPS.map(([when, where, c, what, lines]) 
 
 const hero = `<div class="hc-ex" data-example data-scn="new">
 <div class="hc-pick" role="group" aria-label="Maya's situation" hidden data-scnpick>${SCENARIOS.map(([k, name], i) => `<button type="button" data-set="${k}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
-<div class="hc-total" aria-live="polite">${each((k) => { const t = totals(k); return `<p><b>${money(t.you)}</b> is what Maya owes${k === 'none' ? '' : `, the plan pays ${money(t.plan)}, and ${money(t.off)} of the list price is written off`}.</p>${split(t, totals('none').billed)}`; })}
+<div class="hc-total" aria-live="polite">${each((k) => { const t = totals(k); return `<p><b>${money(t.you)}</b> is what Maya owes${k === 'none' ? '' : `, the plan pays ${money(t.plan)}, and ${money(t.off)} of the list price is written off`}${k === 'none' ? ', before any discount or financial help' : ''}.</p>${split(t, totals('none').billed)}`; })}
 <ul class="hc-key"><li class="s-you">Maya</li><li class="s-plan">Plan</li><li class="s-off">Written off by contract</li></ul></div>
 ${story}
 </div>`;
@@ -54,18 +54,17 @@ ${band('plain', 'after', 'What happens after each visit', `${defs([
   ['Explanation of benefits', 'The plan tells you what it paid and what you may owe. It is not a bill.'],
   ['Bills', 'Each provider bills you for your share. Expect more than one for one trip to the emergency room.'],
 ])}
-${deep('Why the list price is not what anyone pays', `<p>A hospital keeps a list of full charges. A network contract replaces them with an agreed price, and the difference is written off. Most licensed hospitals must publish their charges, cash prices and each insurer's negotiated rates.</p>
+${deep('Why the list price is rarely what gets paid', `<p>A hospital keeps a list of full charges. A network contract replaces them with an agreed price, and the difference is written off. Most licensed hospitals must publish their charges, cash prices and each insurer's negotiated rates.</p>
 <p>Medicare does not negotiate this way: it pays hospitals by diagnosis-related group for inpatient stays and by ambulatory payment classification for outpatient care.</p>
 ${src(['CMS price transparency', 'https://cms.gov/priorities/key-initiatives/hospital-price-transparency/hospitals'], ['CMS outpatient payment', 'https://cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/opps'])}`)}`)}
 
 ${band('sky', 'emergency', 'If this is you', `${defs([
   ['An emergency', 'Call 911. A hospital in Medicare must screen anyone who asks and give stabilizing care or arrange a transfer. You can still be billed.'],
   ['A surprise bill', 'The No Surprises Act protects insured patients from most out-of-network bills for emergency care and air ambulances. It does not cover ground ambulances.'],
-  ['No insurance', 'Ask for a good faith estimate and about discounts and financial help.'],
+  ['No insurance', 'Ask the hospital for its financial assistance policy. Nonprofit hospitals must have one, and must take applications for at least 240 days after the first bill. For care booked at least 3 business days ahead, you can also get a good faith estimate of the price.'],
   ['A wrong or denied bill', '<a href="/paying/#appeal">You can appeal</a>.'],
 ])}
-${src(['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS surprise billing', 'https://www.cms.gov/files/document/nsa-keyprotections.pdf'], ['CMS No Surprises overview', 'https://www.cms.gov/nosurprises/Policies-and-Resources/Overview-of-rules-fact-sheets'])}
-<p>This site explains the system. It is not medical, legal or insurance advice.</p>`)}
+${src(['IRS on hospital financial assistance', 'https://www.irs.gov/charities-non-profits/financial-assistance-policy-and-emergency-medical-care-policy-section-501r4'], ['IRS on hospital billing', 'https://www.irs.gov/charities-non-profits/billing-and-collections-section-501r6'], ['CMS on good faith estimates', 'https://www.cms.gov/medical-bill-rights/help/guides/good-faith-estimate'], ['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS surprise billing', 'https://www.cms.gov/files/document/nsa-keyprotections.pdf'], ['CMS No Surprises overview', 'https://www.cms.gov/nosurprises/Policies-and-Resources/Overview-of-rules-fact-sheets'])}`)}
 
 ${band('plain', 'who', 'Who Maya met', `${defs([
   ['Emergency room', 'Emergency physician, nurses, imaging technologist, registration staff.'],

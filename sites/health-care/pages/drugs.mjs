@@ -11,7 +11,7 @@ export default {
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
 <div class="hc-lead"><div class="hc-words"><h1>Follow a drug</h1>
-<p class="hc-lede">Before testing in people, the maker asks the FDA, which has 30 days to stop the trial. Then the groups get bigger.</p></div>
+<p class="hc-lede">Before a drug is tested in people, the FDA gets 30 days to object. Then it is tried on larger and larger groups.</p></div>
 ${funnel}</div>
 ${src(['FDA on clinical research', 'https://www.fda.gov/patients/drug-development-process/step-3-clinical-research'])}
 </div></section>
@@ -38,14 +38,19 @@ ${band('coral', 'money', 'Who handles the money', `${steps([
   ['Pharmacy benefit manager', 'Runs the drug benefit for a plan: the covered list (formulary), payments to pharmacies and rebates from makers. The three largest managed 79% of claims in 2023.'],
   ['You', 'Pay what your plan sets for that drug.'],
 ])}
-<p>A February 2026 law makes PBMs in Medicare Part D take flat service fees from 2028 and pass all rebates to employer plans covered by ERISA. Medicare now negotiates prices for some high-spending drugs. Part D out-of-pocket costs for covered drugs are capped at $2,400 in 2027. The 340B program lets certain safety-net providers buy outpatient drugs at a discount.</p>
-${src(['KFF on PBMs', 'https://www.kff.org/medicare/issue-brief/what-to-know-about-pharmacy-benefit-managers-pbms-and-federal-efforts-at-regulation/'], ['CMS negotiated prices', 'https://www.cms.gov/files/document/infographic-negotiated-prices-ipay-2028.pdf'], ['CMS 2027 Part D limits', 'https://www.cms.gov/files/document/cy2027-lis-resource-limits-memo-g-pdf.pdf'], ['HRSA 340B', 'https://hrsa.gov/opa/eligibility-and-registration'])}`)}
+<h3>What is changing</h3>
+${defs([
+  ['Medicare negotiates', 'Ten drugs got negotiated prices in January 2026. Fifteen more, including Ozempic and Wegovy, follow on January 1, 2027.'],
+  ['A cap for people on Medicare', 'Part D plans stop charging you once you have spent $2,400 on covered drugs in 2027.'],
+  ['New rules for PBMs', 'Under a February 2026 law, PBMs must pass all rebates on to employer plans covered by ERISA. In Medicare Part D they move to flat service fees from 2028.'],
+  ['340B', 'Certain clinics and hospitals that serve many low-income patients can buy outpatient drugs at a discount.'],
+])}
+${src(['KFF on PBMs', 'https://www.kff.org/medicare/issue-brief/what-to-know-about-pharmacy-benefit-managers-pbms-and-federal-efforts-at-regulation/'], ['KFF on Medicare drug negotiation', 'https://www.kff.org/medicare/key-facts-about-medicare-drug-price-negotiation/'], ['CMS 2027 Part D limits', 'https://www.cms.gov/files/document/cy2027-lis-resource-limits-memo-g-pdf.pdf'], ['HRSA 340B', 'https://hrsa.gov/opa/eligibility-and-registration'])}`)}
 
 ${band('plain', 'watch', 'Who else watches', `${defs([
   ['DEA', 'Prescribers need DEA registration to prescribe controlled substances.'],
   ['State boards of pharmacy', 'License pharmacists and pharmacies.'],
 ])}
-${src(['ADA on DEA registration', 'https://www.ada.org/en/resources/practice/legal-and-regulatory/18_registering-with-the-dea'])}
-<p>This site explains the system. It is not medical, legal or insurance advice.</p>`)}
+${src(['ADA on DEA registration', 'https://www.ada.org/en/resources/practice/legal-and-regulatory/18_registering-with-the-dea'])}`)}
 </main>`,
 };

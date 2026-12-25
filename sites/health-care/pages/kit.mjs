@@ -1,5 +1,9 @@
 // Small shared pieces: the source line under a section, and a band of full colour.
-export const src = (...links) => `<p class="hc-src">Sources: ${links.map(([name, url]) => `<a href="${url}">${name}</a>`).join(', ')}</p>`;
+// More than three fold away, so a long list never outweighs the text it supports.
+export const src = (...links) => {
+  const list = links.map(([name, url]) => `<a href="${url}">${name}</a>`).join('');
+  return links.length > 3 ? `<details class="hc-src"><summary>${links.length} sources</summary><p>${list}</p></details>` : `<p class="hc-src"><span>${links.length > 1 ? 'Sources' : 'Source'}</span>${list}</p>`;
+};
 
 export const band = (tone, id, title, body) => `<section class="hc-band hc-${tone}" id="${id}" aria-labelledby="${id}-h"><div class="hc-in">
 <h2 id="${id}-h">${title}</h2>

@@ -56,7 +56,6 @@ ${opens([
   ['Community health centers', '<p>Federally funded nonprofit clinics (FQHCs) that charge on a sliding scale.</p>'],
   ['Public hospitals and free clinics', '<p>They serve people whatever their ability to pay.</p>'],
 ])}
-${src(['KFF on US public health', 'https://www.kff.org/other-health/health-policy-101-u-s-public-health/'], ['HealthCare.gov on health centers', 'https://www.healthcare.gov/glossary/federally-qualified-health-center-fqhc/'])}
-<p>This site explains the system. It is not medical, legal or insurance advice.</p>`)}
+${src(['KFF on US public health', 'https://www.kff.org/other-health/health-policy-101-u-s-public-health/'], ['HealthCare.gov on health centers', 'https://www.healthcare.gov/glossary/federally-qualified-health-center-fqhc/'])}`)}
 </main>`,
 };
