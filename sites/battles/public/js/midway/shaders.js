@@ -77,7 +77,9 @@ void main(){
     float az=atan(rd.x,rd.z), d=length(vec2(acos(clamp(toward,-1.,1.))*sign(dir.x*sunFlat.y-dir.y*sunFlat.x),e-asin(uSun.y)));
     c=mix(c,uSunCol,uGlow*.5*exp(-d*5.)); c=mix(c,uSunCol*1.12,uGlow*smoothstep(.052,.05,d));
     // Long bars of cloud low in the sky, sharp above and wiped away below.
-    for(int i=0;i<4;i++){ float y=.022+.034*float(i)+.012*noise(vec2(az*2.+float(i)*9.,1.)); float n=fbm(vec2(az*(5.-float(i)*.7)+float(i)*13.+uClock*.003,2.));
+    // The bearing jumps from one end of its range to the other due north, so the bars are blended into themselves there.
+    float join=smoothstep(2.5,3.1416,az), az2=az-6.28318;
+    for(int i=0;i<4;i++){ float y=.022+.034*float(i)+.012*mix(noise(vec2(az*2.+float(i)*9.,1.)),noise(vec2(az2*2.+float(i)*9.,1.)),join), k5=5.-float(i)*.7, n=mix(fbm(vec2(az*k5+float(i)*13.+uClock*.003,2.)),fbm(vec2(az2*k5+float(i)*13.+uClock*.003,2.)),join);
       float w=max(0.,n-.47)*.13; float k=smoothstep(y+w+.0012,y+w-.0012,e)*smoothstep(y-.022*min(1.,w*40.),y+.004,e)*smoothstep(.0,.012,w); c=mix(c,mix(uHor,uFoam,.45),k*.8); }
     if(uNight>0.){ vec2 g=vec2(az*34.,e*46.), id=floor(g); vec2 f=fract(g)-.5; float h=hash(id); c+=uNight*.7*smoothstep(.09,.03,length(f-.6*(vec2(h,hash(id+9.))-.5)))*step(.82,h)*smoothstep(.05,.2,e); }
   }

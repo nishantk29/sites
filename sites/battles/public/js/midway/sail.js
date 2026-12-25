@@ -43,6 +43,7 @@ const OPEN = { japan: 1.42, america: 1.3 }, MIDDLE = { japan: [-55, -30], sixtee
 const roomFor = (s) => {
   if (s.id === 'yorktown') return [0, 0];
   if (s.id === 'arashi') return [-8, 8];
+  if (s.id === 'tone') return [7, 13];
   const c = MIDDLE[s.side === 'japan' ? 'japan' : /17/.test(s.id) ? 'seventeen' : 'sixteen'], k = OPEN[s.side] - 1;
   return [(s.keys[0].x - c[0]) * k, (s.keys[0].z - c[1]) * k];
 };
