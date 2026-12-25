@@ -45,6 +45,18 @@
    "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page."
   },
   {
+   "app": "games/beeswax",
+   "title": "Beeswax",
+   "inspiredBy": [
+    {
+     "name": "Maze chase arcade games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
+  },
+  {
    "app": "games/bluff-dice",
    "title": "Bluff Dice",
    "inspiredBy": [

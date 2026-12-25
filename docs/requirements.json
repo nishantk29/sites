@@ -2133,6 +2133,15 @@
       "check": "games/lines-down/test/levels.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-239",
+      "rule": "Beeswax is a full original maze chase friends can play together: every floor can be finished, two or more can share a screen or use their own phones, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/beeswax/test/floors.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
