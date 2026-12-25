@@ -1,5 +1,5 @@
-// Quest Night animations: spring pops, flips, tiny particle bursts, stamps, number rolls, the victory
-// card. CSS 3D transforms only; only transform and opacity are animated; will-change exists only while
+// Quest Night animations: spring pops, flips, tiny particle bursts, stamps, number rolls, the burst over
+// the winners. CSS 3D transforms only; only transform and opacity are animated; will-change exists only while
 // something is animating; nothing loops (tilt reacts to pointer/device events through one rAF).
 // Everything here is cosmetic and runs on public information (or the viewer's own card on their own phone).
 // Off only when the OS asks for reduced motion or the host switches animations off (no core-count check: iPhones
@@ -116,44 +116,8 @@ document.addEventListener('pointermove', (e) => {
 }, { passive: true });
 document.addEventListener('pointerout', (e) => { const el = e.target.closest?.(CARDS); if (el && !el.contains(e.relatedTarget)) queueTilt(el, 0, 0); }, { passive: true });
 
-// ---------------------------------------------------------------- the victory card
-let vic = null;
-function closeVictory() {
-  if (!vic) return;
-  const v = vic; vic = null;
-  removeEventListener('keydown', v.key);
-  v.el.remove();
-}
-// o = { side, title, text (reason), status ('You won!' | 'You lost' | ''), crest (trusted svg html), roles [{name, role, side, icon(html)}], onAgain (host only), }
-function victory(o) {
-  closeVictory();
-  const el = document.createElement('div'); el.className = `fx-victory a-${o.side}`;
-  el.innerHTML = `<div class="vc-wrap"><div class="vc-tilt glass" role="dialog" aria-labelledby="vc-title">
-      <div class="vc-crest">${o.crest}</div>
-      <h2 id="vc-title"></h2><p class="vc-text"></p>${o.status ? `<p class="vc-status"></p>` : ''}
-      <ul class="vc-roles"></ul>
-      <div class="vc-btns">${o.onRestart ? '<button type="button" class="f-btn f-btn--primary" data-vc="restart">Play again</button>' : ''}${o.onAgain ? `<button type="button" class="f-btn ${o.onRestart ? "f-btn--secondary" : "f-btn--primary"}" data-vc="again">${o.onRestart ? 'Change setup first' : 'Play again'}</button>` : ''}<button type="button" class="f-btn ${o.onAgain || o.onRestart ? "f-btn--secondary" : "f-btn--primary"}" data-vc="close">Close</button></div></div></div>`;
-  el.querySelector('#vc-title').textContent = o.title; el.querySelector('.vc-text').textContent = o.text;
-  if (o.status) el.querySelector('.vc-status').textContent = o.status;
-  const ul = el.querySelector('.vc-roles');
-  (o.roles || []).forEach((r, i) => { const li = document.createElement('li'); li.className = `a-${r.side}`; li.style.setProperty('--i', i); li.innerHTML = r.icon; const s = document.createElement('span'); const b = document.createElement('b'); b.textContent = r.name; const sm = document.createElement('small'); sm.textContent = r.role; s.append(b, sm); li.append(s); ul.append(li); });
-  if (!o.roles?.length) ul.remove();
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-vc]'); if (!b) return; if (b.dataset.vc === 'again') o.onAgain(); if (b.dataset.vc === 'restart') o.onRestart(); closeVictory(); });
-  const key = (e) => { if (e.key === 'Escape') closeVictory(); };
-  addEventListener('keydown', key);
-  $layer().appendChild(el);
-  vic = { el, key, tilt: el.querySelector('.vc-tilt') };
-  const on_ = enabled();
-  el.classList.toggle('is-fx', on_);
-  if (on_) {
-    raf(() => { const [x, y] = centre(vic?.tilt); burst(x, y - 60, 'gold', 20); });
-    setTimeout(() => el.classList.remove('is-fx'), dur(400)); // will-change (in the .is-fx rules) ends with the pop
-  }
-  if (!o.noFocus) el.querySelector('[data-vc]')?.focus({ preventScroll: true });
-}
-
 export const fx = {
-  enabled, mark, on, st, cue, burst, burstAt, stamp, glow, rolls, victory, closeVictory,
+  enabled, mark, on, st, cue, burst, burstAt, stamp, glow, rolls,
   resetMarks: () => marks.clear(),
   isUserOn: () => userOn,
   setUserOn(v) { userOn = !!v; store.set(v ? '1' : '0'); sync(); },
