@@ -555,6 +555,8 @@ export function create(canvas, army) {
   const grass = [['#6d8a2e', 0], ['#7d8f34', 0], ['#a39a46', 0], ['#58762c', 0]].map(([c]) => rgb(c));
   const tufts = scatter(900, (x, z) => noise2(x * 0.09, z * 0.09) > 0.4, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.7, grass[Math.floor(rand() * grass.length)], 0.02]);
   const rocks = scatter(110, (x, z) => noise2(x * 0.05 + 9, z * 0.05) > 0.55 || rand() < 0.15, (x, z) => [x, z, rand() * 6.3, 0.2 + rand() * 0.55, [0, 0, 0], 0.12]);
+  // The gully is a cut in the plain: stones lie along both lips and down its walls, where the water left them.
+  { const r = rng(91); for (let z = -30; z < 9.5; z += 0.55) for (const side of [-1, 1]) { const x = gullyX(z) + side * (0.7 + r() * 1.5); if (gullyReach(z) > 0.3 && z > northZ(x) + 1) rocks.push([x, z + r() * 0.5, r() * 6.3, 0.22 + r() * 0.55, [0, 0, 0], 0.12]); } }
   const magueys = scatter(70, (x, z) => mountain(x, z) > 0.05 || noise2(x * 0.07, z * 0.07 + 5) > 0.62, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.6, rgb(rand() < 0.5 ? '#6f8f6a' : '#7e9a72'), 0.02]);
   const camp = [[60, -24], [63.5, -26], [66, -22.5], [61.5, -20.5], [60, 20], [63.5, 23], [66, 19], [62, 17], [-40, -30], [-36, -31], [-32, -30.5]];
   const tents = camp.map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);

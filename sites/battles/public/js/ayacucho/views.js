@@ -21,7 +21,7 @@ export const VIEWS = [
   // After the cloth: behind Lara's reserve as it goes in, then by the house as Valdés's men run for the mountain.
   [68, 'vargas', -17, 6, 1.95, 3.3, 0.09], [75, 'vargas', -15, 7, 1.9, 3.2, 0.085], [80, null, 2, -7, 1.84, 3.3, 0.09], [84, null, 5, -9, 1.86, 3.3, 0.085],
   // The end: from the side, so that Sucre and Canterac meet in profile, the lines and the mountain behind them.
-  [84, null, 41, 17, 3.75, 3.3, 0.09], [93, null, 37, 20.5, 3.15, 3, 0.09], [100, null, 33.5, 22, 2.897, 2.6, 0.1],
+  [84, null, 41, 17, 3.75, 3.3, 0.09], [93, null, 37, 20.5, 3.15, 3, 0.09], [100, null, 33.5, 22, 2.897, 3.6, 0.07],
 ];
 const smooth = (u) => u * u * (3 - 2 * u), a = [0, 0, 0, 0, 0], b = [0, 0, 0, 0, 0];
 function row(v, t, army, out) {
