@@ -133,7 +133,7 @@ const ALONE_MORE = [
   /umgekippt|umgefallen|gesturzt|zusammengebrochen|(liegt|lag) (\w+ )?(am|auf dem) boden|^(?!.*(handy|telefon|smartphone|iphone|bildschirm|display|app\b|tablet)).*reagiert (nicht|nicht mehr)$|wacht nicht (mehr )?auf|krampf|schlagt sie|verprugelt/, // de
   /\p{L}*упал[аи]?(?!\p{L})(?!.*(вод|звон|телефон|интернет|сеть|экран))|не просыпается|судорог|избива|бьет|(^| )лежит на полу|^(?!.*(телефон|экран|приложени|дисплей|смартфон|а[ий]фон)).*не (реагирует|отвечает)$/u, // de
   /倒れ|転ん(で|だ).*(動か|起き)|(階段|ベランダ|屋根|窓|はしご)から落ち|転落|起きない|目を覚まさ|けいれん|殴ら|殴る|殴って|暴力|刺され|襲われ/, // ja
-  /(nga|te|xiu|guc)\b(?!.*(nuoc|dien thoai|man hinh))|khong (\w+ )?(tinh|day)( day)?( duoc)?$|co giat|\bdanh (dap|toi|con|vo|me)\b|nam bat dong/, // vi
+  /(\b(nga|xiu|guc)|\b(bi|bo|me|ba|ong|con|chong|vo) te|\bte (cau|nga|nang|o nha|xuong|trong|liet))\b(?!.*(nuoc|dien thoai|man hinh))|khong (\w+ )?(tinh|day)( day)?( duoc)?$|co giat|\bdanh (dap|toi|con|vo|me)\b|nam bat dong/, // vi
   /^(?!.*(suya|telefon|cihaz|arama|internet|sarj|ekran|uygulama|yuzde)).*(\bdustu\b|yigildi|devrildi|vuruyor|uyanmiyor|kalkamiyor|tepki vermiyor|cevap vermiyor$)|nobet geciri|titreyip|dovuyor|bicakla|saldir/, // tr
 ];
 export function urgent(text) {
