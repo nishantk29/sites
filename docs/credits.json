@@ -1339,21 +1339,22 @@
    "note": "Figures and rules come from the public sources linked on each page. The site explains the system and gives no medical, legal or insurance advice.",
    "reusedCode": [
     {
-     "name": "Bricolage Grotesque (typeface)",
+     "name": "B612 Mono (typeface for headings)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/ateliertriay/bricolage",
+     "url": "https://github.com/polarsys/b612",
      "files": [
-      "public/fonts/bricolage-grotesque-latin-wght-normal.woff2",
-      "public/fonts/bricolage-grotesque-OFL.txt"
+      "public/fonts/b612-mono-700.woff2",
+      "public/fonts/b612-mono-OFL.txt"
      ]
     },
     {
-     "name": "Source Sans 3 (typeface)",
+     "name": "B612 (typeface for text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/adobe-fonts/source-sans",
+     "url": "https://github.com/polarsys/b612",
      "files": [
-      "public/fonts/source-sans-3-latin-wght-normal.woff2",
-      "public/fonts/source-sans-3-OFL.txt"
+      "public/fonts/b612-400.woff2",
+      "public/fonts/b612-700.woff2",
+      "public/fonts/b612-OFL.txt"
      ]
     },
     {
@@ -1399,9 +1400,27 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Jost (typeface for headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/indestructible-type/Jost",
+     "files": [
+      "public/fonts/jost-700.woff2",
+      "public/fonts/jost-OFL.txt"
+     ]
+    },
+    {
+     "name": "Atkinson Hyperlegible Mono (typeface for reading)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
+     "files": [
+      "public/fonts/atkinson-mono-var.woff2",
+      "public/fonts/atkinson-mono-OFL.txt"
+     ]
     }
    ],
-   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party."
+   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site."
   },
   {
    "app": "sites/nyc-trains",
@@ -1706,6 +1725,16 @@
      ]
     },
     {
+     "name": "Noto Sans Thai (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/thai",
+     "files": [
+      "public/fonts/noto-thai.woff2",
+      "public/fonts/names-th.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
      "name": "Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/kannada",
@@ -1818,21 +1847,21 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Source Serif 4 Italic (typeface for headings; cut down to Latin letters and renamed inside the file)",
+     "name": "Gloock (typeface for headings; cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/adobe-fonts/source-serif",
+     "url": "https://github.com/duartp/gloock",
      "files": [
-      "public/fonts/source-serif-4-italic-var.woff2",
-      "public/fonts/source-serif-4-OFL.txt"
+      "public/fonts/gloock-400.woff2",
+      "public/fonts/gloock-OFL.txt"
      ]
     },
     {
-     "name": "Schibsted Grotesk (typeface for text; cut down to Latin letters)",
+     "name": "Libre Franklin (typeface for text; cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/schibsted/schibsted-grotesk",
+     "url": "https://github.com/impallari/Libre-Franklin",
      "files": [
-      "public/fonts/schibsted-grotesk-var.woff2",
-      "public/fonts/schibsted-grotesk-OFL.txt"
+      "public/fonts/libre-franklin-var.woff2",
+      "public/fonts/libre-franklin-OFL.txt"
      ]
     },
     {
@@ -1848,7 +1877,7 @@
      ]
     },
     {
-     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Schibsted Grotesk)",
+     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Libre Franklin)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -1900,17 +1929,25 @@
      ]
     },
     {
-     "name": "Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)",
+     "name": "Josefin Sans (the text typeface, variable weight, cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Instrument/instrument-sans",
+     "url": "https://github.com/googlefonts/josefinsans",
      "files": [
-      "public/fonts/instrument-sans-latin-var.woff2",
-      "public/fonts/instrument-sans-latin-ext-var.woff2",
-      "public/fonts/instrument-sans-OFL.txt"
+      "public/fonts/josefin-sans-var.woff2",
+      "public/fonts/josefin-sans-OFL.txt"
      ]
     },
     {
-     "name": "Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
+     "name": "Stint Ultra Condensed (the heading typeface, cut down to Latin letters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/google/fonts/tree/main/ofl/stintultracondensed",
+     "files": [
+      "public/fonts/stint-ultra-condensed.woff2",
+      "public/fonts/stint-ultra-condensed-OFL.txt"
+     ]
+    },
+    {
+     "name": "Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/xotypeco/big_shoulders",
      "files": [
@@ -1937,21 +1974,21 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Young Serif (typeface for the headings)",
+     "name": "Shrikhand (typeface for the headings)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/noirblancrouge/YoungSerif",
+     "url": "https://fontsource.org/fonts/shrikhand",
      "files": [
-      "public/fonts/young-serif-400.woff2",
-      "public/fonts/young-serif-OFL.txt"
+      "public/fonts/shrikhand-400.woff2",
+      "public/fonts/shrikhand-OFL.txt"
      ]
     },
     {
-     "name": "Familjen Grotesk (typeface for the text)",
+     "name": "Gabarito (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+     "url": "https://fontsource.org/fonts/gabarito",
      "files": [
-      "public/fonts/familjen-grotesk-var.woff2",
-      "public/fonts/familjen-grotesk-OFL.txt"
+      "public/fonts/gabarito-var.woff2",
+      "public/fonts/gabarito-OFL.txt"
      ]
     },
     {

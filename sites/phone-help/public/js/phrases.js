@@ -24,3 +24,10 @@ export function phrases(text, lang) {
   if (out.length > 1 && [...out.at(-1)].length < 3) out.push(out.splice(-2).join('')); // nothing tiny left for the last line
   return out.join(GAP).replace(/-(?=\p{L})/gu, '-\u2060'); // Wi-Fi stays in one piece
 }
+
+// Thai has no spaces between words either, and there the browser knows where words end, but it takes many everyday ones for two:
+// มือ|ถือ, a mobile phone. An unseen joiner keeps those whole, and keeps a little word that opens a phrase with what follows it.
+const THAI = 'มือ ถือ|หน้า จอ|รหัส ผ่าน|รหัส ยืนยัน|ตัว หนังสือ|คำ ตอบ|ค่าย มือ ถือ|โทร หา|ด้าน ข้าง|ด้าน บน|เด็ด ขาด|เกิน ไป|เบอร์ โทร|ตั้ง ค่า|แป้น พิมพ์|ช่วย เหลือ|คน เดียว|จ่าย เงิน|เลข บัตร|เก็บ ไว้|พร้อม กัน|ไม่รู้ จัก|ถ่าย รูป|ปุ่ม เสียง|ยู เอ อี|หาไม่ เจอ|วาง สาย|เดี๋ยว นี้|ความ ช่วย เหลือ|กลาง คืน|หรือ เปล่า|คัด ลอก|ลงชื่อ เข้า ใช้|กล โกง|ย้อน กลับ|สบาย ตา|เล็ก น้อย|หู ฟัง|ไฟ ฉาย|อีก ครั้ง|ซิ มการ์ด|ต่าง กัน|ใบ หน้า|ลาย นิ้ว มือ|โฮม กลม|ที ละ|ข้าง กัน|พื้นที่ เต็ม|เปิด ปิด เครื่อง|หน้า จอ บอก|แอป นั้น|คน นั้น|จุด สาม จุด|สี่ เหลี่ยม|ที่ ชาร์จ|ทั้ง หมด|ทั้ง สอง'
+  .split('|').map((w) => w.split(' ')).sort((a, b) => b.join('').length - a.join('').length);
+const GLUE = new RegExp(THAI.map((w) => w.join('')).join('|'), 'g'), JOINED = Object.fromEntries(THAI.map((w) => [w.join(''), w.join('\u2060')]));
+export const thai = (text) => text.replace(GLUE, (w) => JOINED[w]).replace(/(^|\s)(ให้|แล้ว|ถ้า|อย่า|หรือ|และ)(?=[\u0e01-\u0e5b])/g, '$1$2\u2060');

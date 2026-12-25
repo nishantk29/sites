@@ -643,8 +643,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Bricolage Grotesque (typeface)](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Files: `public/fonts/bricolage-grotesque-latin-wght-normal.woff2`, `public/fonts/bricolage-grotesque-OFL.txt`
-- [Source Sans 3 (typeface)](https://github.com/adobe-fonts/source-sans), SIL Open Font License 1.1. Files: `public/fonts/source-sans-3-latin-wght-normal.woff2`, `public/fonts/source-sans-3-OFL.txt`
+- [B612 Mono (typeface for headings)](https://github.com/polarsys/b612), SIL Open Font License 1.1. Files: `public/fonts/b612-mono-700.woff2`, `public/fonts/b612-mono-OFL.txt`
+- [B612 (typeface for text)](https://github.com/polarsys/b612), SIL Open Font License 1.1. Files: `public/fonts/b612-400.woff2`, `public/fonts/b612-700.woff2`, `public/fonts/b612-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
@@ -662,8 +662,10 @@ Reused code, fonts and data:
 
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Jost (typeface for headings)](https://github.com/indestructible-type/Jost), SIL Open Font License 1.1. Files: `public/fonts/jost-700.woff2`, `public/fonts/jost-OFL.txt`
+- [Atkinson Hyperlegible Mono (typeface for reading)](https://github.com/googlefonts/atkinson-hyperlegible-next-mono), SIL Open Font License 1.1. Files: `public/fonts/atkinson-mono-var.woff2`, `public/fonts/atkinson-mono-OFL.txt`
 
-Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party.
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site.
 
 ## NYC Trains
 
@@ -731,6 +733,7 @@ Reused code, fonts and data:
 - [Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gujarati), SIL Open Font License 1.1. Files: `public/fonts/noto-gujarati.woff2`, `public/fonts/names-gu.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/bengali), SIL Open Font License 1.1. Files: `public/fonts/noto-bengali.woff2`, `public/fonts/names-bn.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Telugu (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/telugu), SIL Open Font License 1.1. Files: `public/fonts/noto-telugu.woff2`, `public/fonts/names-te.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Thai (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/thai), SIL Open Font License 1.1. Files: `public/fonts/noto-thai.woff2`, `public/fonts/names-th.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/kannada), SIL Open Font License 1.1. Files: `public/fonts/noto-kannada.woff2`, `public/fonts/names-kn.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Gurmukhi (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gurmukhi), SIL Open Font License 1.1. Files: `public/fonts/noto-gurmukhi.woff2`, `public/fonts/names-pa.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Oriya (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/oriya), SIL Open Font License 1.1. Files: `public/fonts/noto-oriya.woff2`, `public/fonts/names-or.woff2`, `public/fonts/noto-OFL.txt`
@@ -767,10 +770,10 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Source Serif 4 Italic (typeface for headings; cut down to Latin letters and renamed inside the file)](https://github.com/adobe-fonts/source-serif), SIL Open Font License 1.1. Files: `public/fonts/source-serif-4-italic-var.woff2`, `public/fonts/source-serif-4-OFL.txt`
-- [Schibsted Grotesk (typeface for text; cut down to Latin letters)](https://github.com/schibsted/schibsted-grotesk), SIL Open Font License 1.1. Files: `public/fonts/schibsted-grotesk-var.woff2`, `public/fonts/schibsted-grotesk-OFL.txt`
+- [Gloock (typeface for headings; cut down to Latin letters)](https://github.com/duartp/gloock), SIL Open Font License 1.1. Files: `public/fonts/gloock-400.woff2`, `public/fonts/gloock-OFL.txt`
+- [Libre Franklin (typeface for text; cut down to Latin letters)](https://github.com/impallari/Libre-Franklin), SIL Open Font License 1.1. Files: `public/fonts/libre-franklin-var.woff2`, `public/fonts/libre-franklin-OFL.txt`
 - [Politician photos for the older promise pages (Wikimedia Commons and the NYC Mayor's Office)](https://commons.wikimedia.org), CC BY 4.0 and CC BY 2.0, depending on the photo. Files: `public/img/CREDITS.md`, `public/img/mamdani-portrait.jpg`, `public/img/mamdani-inauguration.jpg`, `public/img/adams-portrait.jpg`, `public/img/deblasio-portrait.jpg`
-- [Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Schibsted Grotesk)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Libre Franklin)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [Newsreader (headings of the older promise pages, kept but not shown)](https://github.com/productiontype/Newsreader), SIL Open Font License 1.1. Files: `public/fonts/newsreader-var.woff2`, `public/fonts/newsreader-OFL.txt`
 - [Public Sans (text of the older promise pages, kept but not shown)](https://github.com/uswds/public-sans), SIL Open Font License 1.1. Files: `public/fonts/public-sans-var.woff2`, `public/fonts/public-sans-OFL.txt`
@@ -788,8 +791,9 @@ Inspired by:
 Reused code, fonts and data:
 
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
-- [Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)](https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1. Files: `public/fonts/instrument-sans-latin-var.woff2`, `public/fonts/instrument-sans-latin-ext-var.woff2`, `public/fonts/instrument-sans-OFL.txt`
-- [Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
+- [Josefin Sans (the text typeface, variable weight, cut down to Latin letters)](https://github.com/googlefonts/josefinsans), SIL Open Font License 1.1. Files: `public/fonts/josefin-sans-var.woff2`, `public/fonts/josefin-sans-OFL.txt`
+- [Stint Ultra Condensed (the heading typeface, cut down to Latin letters)](https://github.com/google/fonts/tree/main/ofl/stintultracondensed), SIL Open Font License 1.1. Files: `public/fonts/stint-ultra-condensed.woff2`, `public/fonts/stint-ultra-condensed-OFL.txt`
+- [Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
 Uses TMDB data and image.tmdb.org images through a validated proxy.
@@ -804,8 +808,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Young Serif (typeface for the headings)](https://github.com/noirblancrouge/YoungSerif), SIL Open Font License 1.1. Files: `public/fonts/young-serif-400.woff2`, `public/fonts/young-serif-OFL.txt`
-- [Familjen Grotesk (typeface for the text)](https://github.com/Familjen-Sthlm/Familjen-Grotesk), SIL Open Font License 1.1. Files: `public/fonts/familjen-grotesk-var.woff2`, `public/fonts/familjen-grotesk-OFL.txt`
+- [Shrikhand (typeface for the headings)](https://fontsource.org/fonts/shrikhand), SIL Open Font License 1.1. Files: `public/fonts/shrikhand-400.woff2`, `public/fonts/shrikhand-OFL.txt`
+- [Gabarito (typeface for the text)](https://fontsource.org/fonts/gabarito), SIL Open Font License 1.1. Files: `public/fonts/gabarito-var.woff2`, `public/fonts/gabarito-OFL.txt`
 - [Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [three.js (draws the 3D scene on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/stage-3d.js`, `public/stage-LICENSES.txt`
