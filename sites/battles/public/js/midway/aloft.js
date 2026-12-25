@@ -123,7 +123,8 @@ export function aloftOf(army, sea, duration) {
     const left = landed(u, f) - t;
     if (left < 9) {
       const b = base(u.to[0], t), k = ease((9 - left) / 6);
-      onDeck(b, 0, left > 0 ? -5 - left * 4.4 : -5 + (1 - (1 + left) ** 2) * 2.6, A, left > 0 ? left * 0.5 : 0);
+      // They come round on to the deck in a curve, from one side and the other.
+      onDeck(b, ((Math.round(f.rank * u.figures.length - 0.5) % 2) * 2 - 1) * Math.max(0, left - 1.6) ** 2 * 0.42, left > 0 ? -5 - left * 4.4 : -5 + (1 - (1 + left) ** 2) * 2.6, A, left > 0 ? left * 0.5 : 0);
       for (let i = 0; i < 3; i++) out[i] = mix(out[i], A[i], k);
     }
   }
