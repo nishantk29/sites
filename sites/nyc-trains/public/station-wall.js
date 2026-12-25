@@ -27,7 +27,7 @@ export function initStationWall(box) {
     let wall = null;
     try {
       await document.fonts.load('100px "Chau Philomene One"');
-      wall = await tileWall(canvas, { name: at.name, colors: at.colors, night: dark(), picture: true, away: S.away });
+      wall = await tileWall(canvas, { name: at.name, colors: at.colors, night: dark(), picture: true, inset: parseFloat(getComputedStyle(box).getPropertyValue('--inset')) || 0, away: S.away });
     } catch { /* no WebGL: the plain drawing stays */ }
     if (mine !== S.seq || !wall) { wall?.destroy(); canvas.remove(); return; }
     S.wall?.destroy();
@@ -35,6 +35,7 @@ export function initStationWall(box) {
     S.wall = wall;
     canvas.classList.add('is-laid');
     box.classList.add('has-wall');
+    canvas.dispatchEvent(new Event('laid'));
     // The first train shows what the wall does; after that they run on the real timetable.
     if (document.visibilityState === 'visible') setTimeout(() => S.wall === wall && wall.pass({ color: at.colors[0] }), 700);
   }

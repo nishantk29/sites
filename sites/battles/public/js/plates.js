@@ -24,9 +24,12 @@ export function canPlay() {
   return !/swiftshader|llvmpipe|software|basic render/i.test(name);
 }
 
+// While the page is scrolled, a phone that is falling behind draws the picture on every other frame, so the scroll stays smooth.
+let scrolled = -1e3; globalThis.addEventListener?.('scroll', () => { scrolled = performance.now(); }, { passive: true });
+
 function plate(box, [name, end]) {
   const canvas = box.querySelector('canvas');
-  let art = null, asked = false, began = 0, now = 0, near = false, on = false, size = null, slow = 0;
+  let art = null, asked = false, began = 0, now = 0, near = false, on = false, size = null, slow = 0, behind = 0, skip = false, last = 0;
   const rest = () => { on = false; box.classList.remove('is-live'); };
   function build() {
     const next = fit(box.clientWidth, box.clientHeight); if (!next.width || (art && next.width === size.width && next.height === size.height)) return true;
@@ -38,6 +41,8 @@ function plate(box, [name, end]) {
   }
   function step(at) {
     if (!on || !art) return;
+    behind += (((at - last) > 21 ? 1 : 0) - behind) * 0.1; last = at;
+    skip = !skip && behind > 0.2 && at - scrolled < 120; if (skip) { requestAnimationFrame(step); return; }
     const seconds = Math.min(0.25, (at - began) / 1000); began = at; now = Math.min(end, now + Math.min(seconds, 0.05));
     // Too slow to be worth watching: go to the last moment.
     slow = seconds > 0.09 ? slow + 1 : 0; if (slow > 12) now = end;
