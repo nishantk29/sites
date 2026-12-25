@@ -151,6 +151,11 @@ test('a Korean button name takes the particle that fits its last sound', () => {
   for (const [k, v] of Object.entries(json('lang/ko.json'))) if (typeof v === 'string') assert.doesNotMatch(v.replace(/\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)/g, ''), /[을은이]\([를는가]\)|\([이으]\)[라로]|\]\][을를은는이가로]/, k);
 });
 
+test('the top bar follows the page direction, so in Arabic and Urdu the menu button sits at the edge', () => {
+  // the shared bar mirrors itself for right-to-left pages; forcing a direction here left the button in the middle of it
+  assert.doesNotMatch(readFileSync(new URL('site.css', pub), 'utf8'), /\.nk-top\s*\{[^}]*direction/);
+});
+
 test('everyday Thai words stay on one line, and every letter is kept', () => {
   assert.equal(thai('ถ้าหามือถือไม่เจอ').replaceAll('\u2060', '|'), 'ถ้า|หามือ|ถือไม่เจอ');
   for (const v of Object.values(json('lang/th.json'))) if (typeof v === 'string') { assert.equal(thai(v).replaceAll('\u2060', ''), v); assert.doesNotMatch(thai(v), /มือถือ|หน้าจอ|รหัสผ่าน/); }

@@ -59,7 +59,7 @@ button,input,a{font:inherit;color:inherit}
 h1,h2,p{margin:0}
 .nk-top,.nk-foot{--bg:var(--deep);--ink:#fff;--ink-2:#fff;--ink-3:#e8e0c4;background:var(--deep);color:#fff}
 .nk-top{box-shadow:none}
-.nk-foot{border:0;margin:0;direction:ltr}.nk-top{direction:ltr}
+.nk-foot{border:0;margin:0;direction:ltr}
 body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:17px;margin-left:auto}
 :focus-visible{outline:4px solid var(--words);outline-offset:3px}
