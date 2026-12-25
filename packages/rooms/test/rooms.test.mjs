@@ -218,3 +218,14 @@ test('the shown join link can break after a slash or "=", never inside the room 
   assert.deepEqual(linkParts('https://a.example.com/#/play/ABCDEF'), ['a.example.com/', '#/', 'play/', 'ABCDEF']);
   assert.deepEqual(linkParts('https://a.example.com/?room=ABCDEF'), ['a.example.com/', '?room=', 'ABCDEF']);
 });
+
+test('the lobby keeps the players on a small phone\'s first screen, as plain rows', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../public/rooms/rooms.css', import.meta.url), 'utf8');
+  const rule = (sel) => css.match(new RegExp(`(?:^|\\n)\\s*${sel.replace(/[.]/g, '\\.')}\\{([^}]*)\\}`))?.[1] || '';
+  assert.match(rule('.rm-player'), /border:0;border-bottom:1px/);
+  assert.match(rule('.rm-prefs'), /border:0/);
+  assert.doesNotMatch(rule('.rm-badge'), /background|border/);
+  const upright = css.slice(css.indexOf('(orientation:portrait)'));
+  assert.match(upright, /\.rm-code \.rm-qr\{grid-column:2/, 'the QR is beside the code');
+});
