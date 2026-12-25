@@ -23,7 +23,7 @@ for (const game of games) {
   const svg = fs.readFileSync(path.join(dir, 'favicon.svg'), 'utf8').replace(/<svg ([^>]*)>/, (m, attrs) => `<svg width="100%" height="100%" ${attrs.replace(/\s(width|height)="[^"]*"/g, '')}>`);
   // A tile logo is its own background. A mark has none, so its phone icon sits on the colour in scripts/logo-phone-bg.json (phones crop to a square).
   const tiled = hasTile(svg);
-  const tile = tiled ? resolve(svg, 'light')[0].fill : phoneBg[game];
+  const tile = tiled ? resolve(svg, 'light')[0].fill : phoneBg[site ? game : 'games/' + game];
   if (!tile) throw new Error(`${game}: a mark needs a phone background in scripts/logo-phone-bg.json`);
   const inset = tiled ? 1 : 0.74;
   const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
