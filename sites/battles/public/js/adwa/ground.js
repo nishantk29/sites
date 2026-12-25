@@ -61,7 +61,7 @@ void main(){
   lit+=c*vec3(1.25,.62,.2)*exp(-dot(d,d))*(.62+.1*flicker);
   c=mix(c,lit,night);
   float east=smoothstep(-70.,75.,q.x);
-  c=mix(c,c*vec3(1.16,.8,.74)+vec3(.1,.02,.0)*east,dawn*(.35+.45*east));
+  c=mix(c,c*vec3(1.08,.86,.82)+vec3(.07,.02,.03)*east,dawn*(.25+.35*east));
   c=mix(c,c*vec3(1.02,.74,.56),dusk*.7);
   // The painted frame: red, yellow with black lozenges, green.
   float e=max(abs(q.x)-field.x, abs(q.y)-field.y);

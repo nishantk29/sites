@@ -188,14 +188,15 @@ export function create(canvas, army) {
     for (const [x, z, angle] of roads) put(UV.track, x, heightAt(x, z) + 0.1, z, 2, 3.6, 0, 1, angle, 0, 0.5, 4.6e6);
     for (const mark of worn) {
       if (mark.t > t) break;
-      put(UV.track, mark.x, heightAt(mark.x, mark.z) + 0.12, mark.z, mark.wide, mark.wide * 1.25, 0, 1, mark.angle, 0, Math.min(1, (t - mark.t) / 2) * 0.75, 4.5e6);
+      put(UV.track, mark.x, heightAt(mark.x, mark.z) + 0.12, mark.z, mark.wide, mark.wide * 1.25, 0, 1, mark.angle, 0, Math.min(1, (t - mark.t) / 2) * 0.42, 4.5e6);
     }
     // The painted peaks stand on their mountains; trees bend a little in the wind off the plateau.
-    for (const [cell, x, z, tall, wide] of high) { const y = heightAt(x, z) * 0.45; put(UV[cell], x, y, z, wide, tall, 0, 0, 0, 0, 1, depth(x, y, z)); }
+    for (const [cell, x, z, tall, wide] of high) { const y = heightAt(x, z) * 0.3; put(UV[cell], x, y, z, wide, tall, 0, 0, 0, 0, 1, depth(x, y, z)); }
     for (const [cell, x, z, h, sways] of still) {
       const y = heightAt(x, z);
       if (cell === 'fire') { const lick = 1 + 0.16 * Math.sin(clock * 9 + x * 3) + 0.1 * Math.sin(clock * 13.7 + z); put(UV.fire, x, y, z, h * ASPECT, h * lick, 0, 0, 0, 0, 1, depth(x, y, z), 0, 1); continue; }
-      put(UV[cell], x, y, z, h * ASPECT * 1.4, h * 1.4, 0, 0, 0, 0, 1, depth(x, y, z), sways ? Math.sin(clock * 0.9 + x * 0.3 + z * 0.2) * 0.035 + Math.sin(clock * 2.3 + x) * 0.012 : 0);
+      const big = sways ? 1.05 : 1.45;
+      put(UV[cell], x, y, z, h * ASPECT * big, h * big, 0, 0, 0, 0, 1, depth(x, y, z), sways ? Math.sin(clock * 0.9 + x * 0.3 + z * 0.2) * 0.035 + Math.sin(clock * 2.3 + x) * 0.012 : 0);
     }
 
     army.forEach((unit, ui) => {

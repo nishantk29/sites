@@ -24,7 +24,7 @@ export function scenery() {
     out.push(['fire', cx + 1, cz + 2, 2.2], ['woman', cx - 2 + rand() * 4, cz + 4, 4.2], ['zebu', cx + 4, cz - 3 + rand() * 6, 3.2]);
   }
   // Flat-topped acacias and candelabra trees on the low ground and the lower slopes; junipers higher up.
-  for (let i = 0; i < 260 && out.length < 330; i++) {
+  for (let i = 0; i < 150 && out.length < 250; i++) {
     const x = (rand() - 0.5) * 2 * (FIELD.x - 3), z = (rand() - 0.5) * 2 * (FIELD.z - 3), h = heightAt(x, z), r = rand();
     if (streamDistance(x, z) < 3 || h > 6) continue;
     if (h > 0.8 || r < 0.45) out.push([h > 3 ? 'tree2' : r < 0.25 ? 'euphorbia' : 'tree', x, z, 4.6 + rand() * 2.4, 1]);
@@ -39,7 +39,7 @@ export function peaks() {
     if (m.h < 7) return;
     const n = m.rx > 16 ? 3 : m.rx > 11 ? 2 : 1;
     for (let k = 0; k < n; k++) {
-      const x = m.x + (n === 1 ? 0 : (k / (n - 1) - 0.5) * m.rx * 1.3), z = m.z + (k % 2 ? -1.5 : 0.5), tall = (m.h + 3) * (k % 2 ? 0.8 : 1);
+      const x = m.x + (n === 1 ? 0 : (k / (n - 1) - 0.5) * m.rx * 1.3), z = m.z + (k % 2 ? -1.5 : 0.5), tall = (m.h + 3) * (k % 2 ? 1 : 1.3);
       out.push([`peak${(i + k) % 3}`, x, z, tall, tall * 0.74]);
     }
   });
