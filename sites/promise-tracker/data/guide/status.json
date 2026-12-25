@@ -1,0 +1,185 @@
+{
+ "checked": "2026-12-25",
+ "plans": {
+  "free-buses": {
+   "now": "No bus route is free yet.",
+   "gates": {
+    "legislature": {
+     "yes": false,
+     "note": "The State budget of May 2026 paid for neither free buses nor a trial.",
+     "url": "https://nysfocus.com/2026/05/29/new-york-final-state-budget-2026-funding-guide-hochul",
+     "by": "New York Focus",
+     "date": "2026-05-29"
+    },
+    "governor": {
+     "yes": false,
+     "note": "Agreed that budget without money for free buses.",
+     "url": "https://nysfocus.com/2026/05/29/new-york-final-state-budget-2026-funding-guide-hochul",
+     "by": "New York Focus",
+     "date": "2026-05-29"
+    },
+    "mta": {
+     "yes": false,
+     "note": "No vote on the fare. Its chair said in December he was still not persuaded.",
+     "url": "https://www.amny.com/nyc-transit/mta-lieber-free-bus-push-mamdani",
+     "by": "amNewYork",
+     "date": "2026-12-17"
+    },
+    "capital-board": {
+     "yes": null,
+     "note": "We found no filing or vote either way."
+    },
+    "mayor": {
+     "yes": true,
+     "note": "Asked Albany again on December 8, 2026.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--",
+     "by": "Office of the Mayor",
+     "date": "2026-12-08"
+    }
+   }
+  },
+  "rent-freeze": {
+   "now": "The freeze is in force for leases starting through September 30, 2027. Owners have appealed the ruling that upheld it.",
+   "gates": {
+    "legislature": {
+     "yes": true,
+     "note": "The State law that lets the board set these rents is in place.",
+     "url": "https://rentguidelinesboard.cityofnewyork.us/rent-guidelines/explanation-of-the-rent-guidelines-process",
+     "by": "Rent Guidelines Board"
+    },
+    "rent-board": {
+     "yes": true,
+     "note": "Voted 0% for one and two year leases on June 25, 2026.",
+     "url": "https://rentguidelinesboard.cityofnewyork.us/2026-27-apartment-loft-order-58/",
+     "by": "Rent Guidelines Board",
+     "date": "2026-06-25"
+    },
+    "mayor": {
+     "yes": true,
+     "note": "Appointed members of the board that voted. A judge found no improper pressure.",
+     "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-judge-upholds-mamdani-rent-freeze",
+     "by": "The Guardian",
+     "date": "2026-11-25"
+    }
+   }
+  },
+  "child-care": {
+   "now": "Free seats for two-year-olds are open in five school districts, not yet citywide.",
+   "gates": {
+    "governor": {
+     "yes": true,
+     "note": "Agreed State money for the first steps.",
+     "url": "https://www.governor.ny.gov/news/governor-hochul-announces-agreement-fy-2027-state-budget",
+     "by": "Office of the Governor",
+     "date": "2026-05-07"
+    },
+    "legislature": {
+     "yes": true,
+     "note": "The State budget deal carried that money. It has not voted on the mayor’s proposed taxes.",
+     "url": "https://www.governor.ny.gov/news/governor-hochul-announces-agreement-fy-2027-state-budget",
+     "by": "Office of the Governor",
+     "date": "2026-05-07"
+    },
+    "agencies": {
+     "yes": false,
+     "note": "Seats opened in five districts in September 2026. The Bronx and Staten Island follow in fall 2027.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/12/promises-made--promises-kept--mayor-mamdani-delivers-free-2-k--f",
+     "by": "Office of the Mayor",
+     "date": "2026-12-18"
+    },
+    "council": {
+     "yes": true,
+     "note": "Adopted the City budget on June 30, 2026.",
+     "url": "https://council.nyc.gov/press/2026/06/30/3166",
+     "by": "New York City Council",
+     "date": "2026-06-30"
+    },
+    "mayor": {
+     "yes": true,
+     "note": "Is running the rollout and reported the first seats on December 18, 2026.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/12/promises-made--promises-kept--mayor-mamdani-delivers-free-2-k--f",
+     "by": "Office of the Mayor",
+     "date": "2026-12-18"
+    }
+   }
+  },
+  "grocery-stores": {
+   "now": "No store is open. The first is expected in late 2027.",
+   "gates": {
+    "agencies": {
+     "yes": false,
+     "note": "Two of five sites are named. No operator has been announced.",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-14/new-york-is-waiting-on-mamdani-s-first-supermarket-and-its-price-tag",
+     "by": "Bloomberg",
+     "date": "2026-12-14"
+    },
+    "council": {
+     "yes": true,
+     "note": "The budget adopted on June 30, 2026 carries capital money for the stores.",
+     "url": "https://www.fpwa.org/nyc-budget-watch-fy27-adopted-budget",
+     "by": "FPWA",
+     "date": "2026-08-20"
+    },
+    "mayor": {
+     "yes": true,
+     "note": "Set the plan and announced the 30% discount.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/07/mayor-mamdani-unveils-30--discount---including-all-produce--all-",
+     "by": "Office of the Mayor",
+     "date": "2026-07-27"
+    }
+   }
+  },
+  "jails": {
+   "now": "Rikers still holds people. The city’s plan now ends jailing there by the end of 2032.",
+   "gates": {
+    "agencies": {
+     "yes": false,
+     "note": "The new borough jails are not built. Brooklyn’s is due in 2029, the last in 2032.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-releases-city-s-first-comprehensive-plan-to-close-",
+     "by": "Office of the Mayor",
+     "date": "2026-11-19"
+    },
+    "council": {
+     "yes": false,
+     "note": "Held a hearing on December 16, 2026. It has not changed the 2027 deadline.",
+     "url": "https://bushwickdaily.com/politics/council-takes-up-rikers-closing-as-replacement-jails-run-to-2032-years-past-the-legal-deadline",
+     "by": "Bushwick Daily",
+     "date": "2026-12-23"
+    },
+    "mayor": {
+     "yes": true,
+     "note": "Published a plan with new dates on November 19, 2026.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/11/mayor-mamdani-releases-city-s-first-comprehensive-plan-to-close-",
+     "by": "Office of the Mayor",
+     "date": "2026-11-19"
+    }
+   }
+  },
+  "taxes": {
+   "now": "No city income or business tax has gone up.",
+   "gates": {
+    "legislature": {
+     "yes": false,
+     "note": "Has not voted on the mayor’s request.",
+     "url": "https://www.cityandstateny.com/policy/2026/12/hochul-will-tax-rich-less-mamdani-wants/417648/",
+     "by": "City & State",
+     "date": "2026-12-08"
+    },
+    "governor": {
+     "yes": false,
+     "note": "Proposes smaller State taxes of her own and has signaled she is unlikely to approve his.",
+     "url": "https://www.cityandstateny.com/policy/2026/12/hochul-will-tax-rich-less-mamdani-wants/417648/",
+     "by": "City & State",
+     "date": "2026-12-08"
+    },
+    "mayor": {
+     "yes": true,
+     "note": "Asked for the higher taxes on December 8, 2026.",
+     "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--",
+     "by": "Office of the Mayor",
+     "date": "2026-12-08"
+    }
+   }
+  }
+ }
+}

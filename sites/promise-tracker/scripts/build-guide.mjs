@@ -12,7 +12,7 @@ const folder = (name) => Object.fromEntries(readdirSync(join(dir, name)).filter(
   return [doc.id, doc];
 }));
 
-const guide = { ...read(join(dir, 'outline.json')), partPages: folder('parts'), policyPages: folder('policies') };
+const guide = { ...read(join(dir, 'outline.json')), partPages: folder('parts'), policyPages: folder('policies'), status: read(join(dir, 'status.json')) };
 mkdirSync(join(root, 'src', 'generated'), { recursive: true });
 writeFileSync(join(root, 'src', 'generated', 'guide.js'), `// Built by scripts/build-guide.mjs. Do not edit.\nexport default ${JSON.stringify(guide)};\n`);
 console.log(`guide: ${Object.keys(guide.partPages).length} of ${guide.parts.length} parts, ${Object.keys(guide.policyPages).length} of ${guide.policies.length} policies written`);
