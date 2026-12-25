@@ -1794,12 +1794,12 @@
     },
     {
       "id": "R-201",
-      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.",
+      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion).",
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
       "check": null,
       "status": "gap",
-      "note": ""
+      "note": "Done in Ayacucho, Cannae, Gettysburg and Red Cliffs. Agincourt, Panipat, Malta, Austerlitz, Adwa and Midway still have their first soldiers."
     },
     {
       "id": "R-202",
@@ -2037,6 +2037,15 @@
     },
     {
       "id": "R-228",
+      "rule": "Battles: each of the ten battles has one deciding moment, drawn a second time close up in the material of its picture on the home page. No two use the same material or trick; it comes from the battle's own units and clock, Next lands inside it, one sentence beside it says what it shows, and notes/moments.md records what was arranged.",
+      "source": "owner ask 2026-12-24 7:15 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/moment.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-229",
       "rule": "The NYC government guide is called City Hall Explained everywhere the name shows; the address receipts.hatethespurs.com stays",
       "source": "owner ask 2026-12-24",
       "scope": "all",

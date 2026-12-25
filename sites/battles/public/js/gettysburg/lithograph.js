@@ -1,9 +1,10 @@
 // Gettysburg's art: a hand-coloured lithograph, the kind of print sold in the United States in 1863. The land is a surveyed relief
 // with crayon shading; every soldier, tree and puff of smoke is a small ink drawing (paint.js) stood up on it.
-import { rng, place, poseAt, smooth } from '../engine/timeline.js';
+import { smooth } from '../engine/timeline.js';
 import { HALF, BUILDINGS, TREES, heightAt } from './land.js';
-import { FIRES, hourAt } from './battle.js';
-import { SHEET, CELLS, DRAW, paintGround, letterGround, paintDrawings } from './paint.js';
+import { hourAt } from './battle.js';
+import { SHEET, CELLS, ROWS, DRAW, paintGround, letterGround, paintDrawings } from './paint.js';
+import { FLOATS, buildFigures } from './figures.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
@@ -29,8 +30,8 @@ layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 vp; out
 void main(){ vN=n; vW=p; gl_Position=vp*vec4(p,1.); }`;
 const LAND_FS = `#version 300 es
 precision highp float; in vec3 vN; in vec3 vW; uniform sampler2D map; ${CRAYON} out vec4 o;
-void main(){ vec3 c=texture(map,vW.xz/${(SHEET * 2).toFixed(1)}+.5).rgb; float bare=step(max(abs(vW.x)-72.,abs(vW.z)-70.),0.);
-  c*=mix(vec3(1.),mix(vec3(.9,.97,.94),vec3(1.1,1.05,.98),smoothstep(.6,4.6,vW.y)),bare); o=vec4(crayon(c,normalize(vN),vW.xz,max(bare,.35)),1.); }`;
+void main(){ vec3 c=texture(map,vW.xz/${(SHEET * 2).toFixed(1)}+.5).rgb; if(max(abs(vW.x)-72.,abs(vW.z)-70.)>0.){o=vec4(c,1.);return;} // off the map: the dark of the stage
+  c*=mix(vec3(.9,.97,.94),vec3(1.1,1.05,.98),smoothstep(.6,4.6,vW.y)); o=vec4(crayon(c,normalize(vN),vW.xz,1.),1.); }`;
 
 const HOUSE_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 face;
@@ -50,7 +51,7 @@ layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) 
 uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; uniform float lie; uniform float pull; out vec2 uv; out vec4 vT;
 void main(){ float w=at.w*look.y, h=at.w*look.z; vec3 a=lie>.5?vec3(1.,0.,0.):right, b=lie>.5?vec3(0.,0.,-1.):up;
   vec3 p=at.xyz+a*(q.x-.5)*w+b*(lie>.5?q.y-.5:q.y-look.w)*h;
-  vec2 c=vec2(mod(look.x,${CELLS}.),floor(look.x/${CELLS}.)); uv=(c+vec2(q.x,1.-q.y))/${CELLS}.; vT=tint;
+  vec2 c=vec2(mod(look.x,${CELLS}.),floor(look.x/${CELLS}.)); uv=(c+vec2(q.x,1.-q.y))/vec2(${CELLS}.,${ROWS}.); vT=tint;
   gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull,1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
 const DRAWING_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 vT; uniform sampler2D map; uniform vec3 wash; uniform float cut; out vec4 o;
@@ -75,7 +76,7 @@ function landMesh() {
     v.push(x, heightAt(x, z), z, -gx / l, 1 / l, -gz / l);
     if (i < nx - 1 && j < nz - 1) { const k = j * nx + i; ix.push(k, k + nx, k + 1, k + 1, k + nx, k + nx + 1); }
   }
-  // The margin of the sheet: four strips round the print.
+  // Four strips round the map, as dark as the stage, to carry the word North.
   for (const [x0, z0, x1, z1] of [[-SHEET, -SHEET, SHEET, -HALF.z], [-SHEET, HALF.z, SHEET, SHEET], [-SHEET, -HALF.z, -HALF.x, HALF.z], [HALF.x, -HALF.z, SHEET, HALF.z]]) {
     const k = v.length / 6;
     for (const [x, z] of [[x0, z0], [x0, z1], [x1, z0], [x1, z1]]) v.push(x, 0, z, 0, 1, 0);
@@ -93,76 +94,6 @@ export function lightAt(hour) {
   const warm = smooth(Math.min(1, Math.max(0, hour > 12 ? (hour - 16.5) / 3 : (8 - hour) / 3)));
   const noon = [1, 1, 1], gold = [1.02, 0.91, 0.76], dark = [0.45, 0.53, 0.68];
   return { sun: sun.map((s) => s / l), wash: noon.map((n, i) => { const lit = n + (gold[i] - n) * warm; return dark[i] + (lit - dark[i]) * day; }), night: 1 - day };
-}
-
-const FLOATS = 12;
-export function buildFigures(army) {
-  const count = army.reduce((n, u) => n + u.figures.length, 0), spot = [0, 0];
-  const troops = new Float32Array(count * FLOATS), dabs = new Float32Array(count * FLOATS);
-  const PUFFS = FIRES.reduce((n, f) => n + f.n * 2, 0), smoke = new Float32Array(PUFFS * FLOATS);
-  const put = (data, n, x, y, z, size, cell, sx, sy, foot, r, g, b, a) => { data.set([x, y, z, size, cell, sx, sy, foot, r, g, b, a], n * FLOATS); };
-  const SIDE = { union: [0.16, 0.36, 0.72], confederate: [0.74, 0.2, 0.13] };
-  const scatter = FIRES.map((f, i) => { const rand = rng(500 + i); return Array.from({ length: f.n * 9 }, () => [rand(), rand(), rand(), rand()]); });
-
-  function men(t, clock, camYaw) {
-    let n = 0, m = 0;
-    for (const unit of army) {
-      const pose = poseAt(unit.keys, t);
-      if (pose.z > 200) continue;
-      const soon = poseAt(unit.keys, t + 0.35), before = poseAt(unit.keys, t - 0.35), jump = Math.abs(soon.z) > 200 || Math.abs(before.z) > 200;
-      const vx = jump ? 0 : soon.x - before.x, vz = jump ? 0 : soon.z - before.z, speed = Math.hypot(vx, vz), moving = speed > 0.35;
-      const firing = unit.kind === 'foot' && pose.wild > 0.12;
-      const row = unit.side === 'union' ? 0 : 1, side = SIDE[unit.side], middle = Math.floor(unit.figures.length / 2);
-      // Which way a drawing should look, seen from the camera: 0 away, 90 right, 180 towards us, 270 left.
-      const way = moving && !firing ? Math.atan2(vx, -vz) : (pose.a * Math.PI) / 180, seen = ((((way + camYaw) * 180) / Math.PI) % 360 + 360) % 360;
-      unit.figures.forEach((f, i) => {
-        const fallen = t >= f.falls, p = fallen ? poseAt(unit.keys, f.falls) : pose, loose = 0.25 + p.wild * 1.5;
-        place(p, f.u, f.v, spot);
-        const x = spot[0] + f.jx * loose, z = spot[1] + f.jz * loose, y = heightAt(x, z);
-        if (Math.abs(x) > HALF.x - 0.6 || Math.abs(z) > HALF.z - 0.6) return;
-        if (fallen) {
-          const gone = smooth(Math.min(1, (t - f.falls) / 1.5)), pale = 0.78 + 0.22 * (1 - gone);
-          put(troops, n++, x, y + 0.02, z, 1.25, row * 8 + DRAW.down, f.phase > 3 ? 1 : -1, 1, 0.1, pale, pale, pale * 0.97, 1);
-          return;
-        }
-        const turn = (seen + f.jx * 30 + 360) % 360, flip = turn > 180 ? -1 : 1, across = turn > 180 ? 360 - turn : turn; // 0 away .. 180 towards
-        let cell, size = 1.6, foot = 0.06;
-        if (unit.kind === 'gun') { cell = across > 45 && across < 135 ? DRAW.gun : DRAW.gunToward; size = 1.9; foot = 0.08; }
-        else if (unit.kind === 'horse') { cell = DRAW.horse + row * 4 + (across < 40 ? 3 : across > 140 ? 2 : moving ? Math.floor(t * 5 + f.phase) % 2 : 0); size = 1.9; }
-        else if (i === middle || (unit.figures.length > 45 && i === middle >> 1)) { cell = DRAW.colours + row; size = 2.1; }
-        else if (moving && !firing) cell = row * 8 + (across < 35 ? DRAW.away : across > 145 ? DRAW.toward : DRAW.march + Math.floor(t * 7 + f.phase * 2) % 4);
-        else if (firing) cell = row * 8 + (across < 30 ? DRAW.away : across > 150 ? DRAW.toward : f.luck > 0.35 ? DRAW.fire : DRAW.march + Math.floor(f.phase) % 4);
-        else cell = row * 8 + (across < 50 ? DRAW.away : across > 130 ? DRAW.toward : DRAW.march + 2);
-        const bob = moving ? Math.abs(Math.sin(t * 11 + f.phase)) * 0.09 : 0, tone = 0.92 + f.luck * 0.16;
-        put(troops, n++, x, y + bob, z, size * (0.95 + f.luck * 0.1), cell, flip, 1, foot, tone, tone, tone, 1);
-        put(dabs, m++, x, y + 0.05, z, unit.kind === 'foot' ? 1.15 : 1.9, DRAW.dab, 1, 0.8, 0.5, ...side, 0.5);
-      });
-    }
-    return [n, m];
-  }
-
-  // Every puff is worked out from battle time alone, so the slider can run the smoke backwards.
-  function fire(t, eye) {
-    const list = [];
-    FIRES.forEach((f, fi) => {
-      if (t < f.from || t > f.to + 7) return;
-      const life = f.big ? 6 : 4, c = Math.cos((f.a * Math.PI) / 180), s = Math.sin((f.a * Math.PI) / 180);
-      for (let k = 0; k < f.n; k++) {
-        const clock = t / life + k / f.n + scatter[fi][k][3] * 0.4, round = Math.floor(clock), age = (clock - round) * life, born = t - age;
-        if (born < f.from || born > f.to) continue;
-        const [a, b, d, e] = scatter[fi][(k + round * 7) % scatter[fi].length], u = (a - 0.5) * f.w, out = f.big ? 0.9 : 0.5;
-        const x = f.x + u * c + s * (out + b * 0.8), z = f.z + u * s - c * (out + b * 0.8), y = heightAt(x, z) + (f.big ? 0.7 : 0.8);
-        if (age < 0.16) list.push([x, y, z, f.big ? 1.5 : 0.8, DRAW.flash, 1]);
-        const grow = 1 - Math.exp(-age * 1.1), size = (f.big ? 1.3 + 3.4 * grow : 0.7 + 1.9 * grow) * (0.8 + d * 0.5);
-        list.push([x + age * 0.32 + s * grow * 0.8, y + grow * (f.big ? 1.3 : 0.9) + age * 0.12, z - age * 0.1 - c * grow * 0.8, size, DRAW.smoke + Math.floor(e * 4), Math.min(1, age * 6) * smooth(Math.min(1, (life - age) / (life * 0.55))) * 0.93]);
-      }
-    });
-    const far = (p) => (p[0] - eye[0]) ** 2 + (p[1] - eye[1]) ** 2 + (p[2] - eye[2]) ** 2;
-    list.sort((p, q) => far(q) - far(p));
-    list.forEach(([x, y, z, size, cell, a], i) => put(smoke, i, x, y, z, size, cell, 1, 1, 0.5, 1, 1, 1, a));
-    return list.length;
-  }
-  return { count, troops, dabs, smoke, men, fire, PUFFS };
 }
 
 export function create(canvas, army) {
@@ -243,7 +174,7 @@ export function create(canvas, army) {
       gl.useProgram(drawing.p); gl.uniformMatrix4fv(drawing.at.vp, false, viewProj); gl.uniform3fv(drawing.at.eye, eye); gl.uniform3fv(drawing.at.wash, now.wash);
       gl.uniform3f(drawing.at.right, cy, 0, -sy); gl.uniform3f(drawing.at.up, -sy * Math.sin(tip), Math.cos(tip), -cy * Math.sin(tip));
       gl.bindTexture(gl.TEXTURE_2D, sheet);
-      const [men, marks] = figures.men(t, clock, cam.yaw), puffs = figures.fire(t, eye);
+      const puffs = figures.fire(t, eye), [men, marks] = figures.men(t, clock, cam.yaw);
 
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
       gl.uniform1f(drawing.at.lie, 1); gl.uniform1f(drawing.at.pull, 0.5); gl.uniform1f(drawing.at.cut, 0); send(dabs, figures.dabs, marks);

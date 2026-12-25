@@ -12,6 +12,7 @@ import { graveyardPanel } from './graveyard.js';
 import { castList } from './world.js';
 import { toolsButton, toolsPanel, phaseBadge } from './tools.js';
 import { mafiaMarkSvg } from './flair.js';
+import { town } from './town.js';
 import { entryMain, mount } from './lobby.js';
 
 const PHASE = { lobby: ['cards', 'Setting up'], dealt: ['cards', 'Roles dealt'], over: ['crown', 'Game over'] };
@@ -28,17 +29,17 @@ export function playerScreen(v) {
   if (v.phase === 'over') hand = over(v);
   else if (v.phase === 'lobby') {
     return `${appbar(esc(me.name), phaseBadge(picon, plabel, ''))}
-  <main id="main" class="f-wrap rm-lobbypage">${mount('playerlobby')}</main>`;
+  <main id="main" class="f-wrap rm-lobbypage"><div class="town-strip">${town()}</div>${mount('playerlobby')}</main>`;
   } else hand = playing(v);
   const dead = !me.alive && v.phase !== 'lobby';
   const handHtml = `<section class="hand${dead ? ' is-ghost' : ''}" aria-label="Your role">${hand}</section>`;
   const gy = !me.alive && S.graveyard ? graveyardPanel(me.id) : '';
   const now = dead ? '' : v.ballot ? ballot(v) : nowLine(v);
   // The dead see the Graveyard first; the living get exactly the old layout with no graveyard markup at all.
-  const top = dead && v.phase !== 'over' ? `<div class="gy-hero"><h1 class="gy-hero-title">You’re in the Graveyard</h1><p class="muted">You’re out of the game. You can still watch and talk with the other dead.</p></div>${gy}${handHtml}` : `${handHtml}${gy}`;
+  const top = dead && v.phase !== 'over' ? `<div class="gy-hero stage">${town()}<h1 class="gy-hero-title">You’re in the Graveyard</h1><p class="muted">You’re out of the game. You can still watch and talk with the other dead.</p></div>${gy}${handHtml}` : gy;
   return `${appbar(esc(me.name), `${phaseBadge(picon, plabel, v.phase === 'night' ? v.night : v.phase === 'day' ? v.day : '')}${toolsButton()}${v.phase === 'lobby' ? '' : rolesChip(rolesModel(v))}`)}
   <main id="main" class="wrap seat-view">
-    ${now}${top}
+    ${v.phase === 'over' ? handHtml : dead ? '' : `<div class="stage">${town()}${now}${handHtml}</div>`}${top}
     <section class="table-side" aria-label="The table">${tableSide(v)}</section>
     <p class="leave-row"><button type="button" class="linkish" data-a="leaveGame">${ui('back')} Leave game</button></p>
   </main>${S.ui.tools ? toolsPanel(v, false) : ''}${rolesLayer(v)}`;
@@ -109,7 +110,7 @@ function roleCard(v) {
         <div class="rcard-face rcard-back" aria-hidden="true"><span class="rcard-back-mark">${mafiaMarkSvg()}</span></div>
       </div>
     </div>
-    <button type="button" class="secret-hold" data-hold aria-label="Hold to reveal your role. Press and hold, or hold Space or Enter. It hides again after 3 seconds."><span class="secret-veil" aria-hidden="true">${ui('eye')}<span>Hold to reveal</span><small>Make sure nobody is looking</small></span></button></div>
+    <button type="button" class="secret-hold" data-hold aria-label="Hold to reveal your role. Press and hold, or hold Space or Enter. It hides again after 3 seconds."><span class="secret-veil" aria-hidden="true">${ui('brand')}<span>Hold to reveal</span><small>Make sure nobody is looking</small></span></button></div>
     <div class="secret-rest" ${hid}>${me.target || team || me.knows.length ? `<div class="dossier">
       ${me.target ? `<p class="note">Your target: <b>${esc(me.target)}</b></p>` : ''}${team}
       ${me.knows.length ? `<p class="note">The Mafia are: ${me.knows.map((t) => `<b>${esc(t.name)}</b>`).join(', ')}</p>` : ''}</div>` : ''}
@@ -193,7 +194,7 @@ function over(v) {
   const me = v.me; const w = v.winner;
   const side = { town: 'Town wins', mafia: 'Mafia wins', killer: 'Serial Killer wins', cult: 'Cult wins', none: 'Nobody wins' }[w?.side] || `${esc(w?.side || 'Nobody')} wins`;
   const ink = { town: 'a-town', mafia: 'a-mafia', none: '' }[w?.side] ?? 'a-third';
-  return `<section class="win ${ink}"><span class="win-mark">${ui(me.won ? 'trophy' : 'crown')}</span><h2 class="phase-title">${me.won ? 'You won' : side}</h2>
+  return `<section class="win ${ink}">${town()}<span class="win-mark">${ui(me.won ? 'trophy' : 'crown')}</span><h2 class="phase-title">${me.won ? 'You won' : side}</h2>
       ${me.won ? `<p class="muted">${side}.</p>` : ''}<p class="muted">${esc(w?.reason || '')}</p>
       <p class="muted win-wait">Waiting for the host to restart.</p></section>
     <div class="cast-wrap${S.ui.anim === 'roles' ? ' reveal-rows' : ''}">${castList(v.players, (p) => p.role)}</div>`;

@@ -31,6 +31,9 @@
 .stage canvas:active { cursor: grabbing; }
 .stage canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
 #labels { position: absolute; inset: 0; pointer-events: none; }
+/* A battle's deciding moment, drawn a second time in another material over the usual picture (js/engine/moment.js). */
+.moment { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.stage.has-moment #labels { visibility: hidden; }
 .tag { position: absolute; left: 0; top: 0; padding: 0 var(--s2); background: #f1e8d2; color: #1b1a17; border-left: 4px solid #8e2a1d; line-height: 1.3; white-space: nowrap; }
 .tag--carthage { border-left-color: #17474a; }
 .tag b { display: block; font-family: Literata, serif; font-weight: 600; font-size: 15px; }
