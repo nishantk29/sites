@@ -56,10 +56,9 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <main id="main" class="battle">
 <div class="theatre">
 <div class="title"><h1>Midway</h1><p>4 June 1942, off Midway Atoll in the Pacific Ocean. The strategy: set a trap.</p><div class="watch">
-  <svg id="chart" viewBox="-66 -70 136 138" role="img" aria-label="A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.">
-    <rect class="sea" x="-66" y="-70" width="136" height="138"/>
-    <circle class="land" cx="36" cy="58" r="2.6"/><text x="30" y="61" text-anchor="end">Midway</text>
-    <circle id="here" r="6.5"/>
+  <svg id="chart" viewBox="-87 -84 180 164" role="img" aria-label="A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.">
+    <rect class="sea" x="-87" y="-84" width="180" height="164"/>
+    <g transform="scale(1.2)"><circle class="land" cx="36" cy="58" r="2.6"/><circle id="here" r="6.5"/></g><text x="36" y="75" text-anchor="end">Midway</text>
   </svg>
   <p class="hour" id="hour" aria-hidden="true">4:30 am</p>
   <p id="where">On Akagi’s flight deck</p>

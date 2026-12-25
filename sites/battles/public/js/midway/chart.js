@@ -17,7 +17,7 @@ export function standing(t) { const { stage } = stageAt(t), by = stage.by(t); re
 
 export function mountChart(player) {
   const svg = document.getElementById('chart'), hour = document.getElementById('hour'), where = document.getElementById('where'), here = document.getElementById('here'); if (!svg) return;
-  const marks = MARKED.map((u) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('class', `mark mark--${u.side}`); g.setAttribute('d', SHAPES[u.kind]); svg.insertBefore(g, here); return { u, g }; });
+  const marks = MARKED.map((u) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('class', `mark mark--${u.side}`); g.setAttribute('d', SHAPES[u.kind]); here.before(g); return { u, g }; });
   const say = (el, words) => { if (el.textContent !== words) el.textContent = words; }; let last = NaN;
   (function follow() {
     requestAnimationFrame(follow); const { t } = player; if (t === last) return; last = t; const { where: words, at } = standing(t); say(hour, clockAt(t)); say(where, words);

@@ -28,11 +28,12 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .k--red { background: #c22a22; } .k--blue { background: #1f3f73; } .k--foam { background: #f3ead6; }
 
 /* The clock, where the reader stands, and the small chart sit in the title band, never on the picture. A phone: the clock to
-   the right of the name and the place under both. A laptop: under the title. Where there is height to spare the chart stands beside them. */
+   the right of the name and the place under both. A laptop: under the title. Where there is height to spare the chart stands beside them,
+   180px wide like its own drawing, so its one word is as large as it says. */
 .watch svg { display: none; width: 100%; height: auto; }
 .theatre .title .watch p { margin: 0; }
 .theatre .title .watch #where { display: block; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f0dcc6; }
-#chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 10px; fill: #f3ead6; }
+#chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 15px; fill: #f3ead6; }
 #chart #here { fill: none; stroke: #ffd98a; stroke-width: 1.6; }
 .mark--japan { fill: #ff8a7a; } .mark--america { fill: #cfe0ff; }
 /* The place has a row of its own on a phone, so the picture does not move when the words get longer. */
@@ -44,7 +45,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
   .theatre .title .watch { order: 4; flex: 1 0 100%; margin-top: var(--s2); text-align: left; }
 }
 @media (min-width: 900px) and (min-height: 900px) {
-  .theatre .title .watch { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
+  .theatre .title .watch { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
   .watch svg { display: block; grid-row: 1 / span 3; }
   .theatre .title .watch #hour { order: 0; }
 }
