@@ -22,11 +22,12 @@ const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script
 
 // Ideas shared by all the languages (data/concepts.json): "awaaz", "صوت" and "noise" all mean sound. A listed beginning is
 // enough, because Hindi, Malayalam, Gujarati and Arabic words take endings.
-let CONCEPTS = [], SYLLABLES = false;
+let CONCEPTS = [], SYLLABLES = false, PREFIXES = false;
 export function setConcepts(json, own = {}) { // own: a language's words for the same ideas, kept in its own search file
   SYLLABLES = !!own._syllables; // Vietnamese writes each syllable apart: a word is often two (man_hinh), the marks change the meaning, and short words of other languages only confuse
+  PREFIXES = !!own._prefixes; // Swahili puts who, when and whom in front of the verb: ni-me-i-poteza, "I have lost it"
   CONCEPTS = Object.entries(json).map(([name, list]) => {
-    const others = SYLLABLES ? list.split(' ').filter((w) => w.length > 5).join(' ') : list;
+    const others = SYLLABLES || PREFIXES ? list.split(' ').filter((w) => w.length > 5).join(' ') : list;
     const all = [...new Set(`${others} ${own[name] || ''}`.split(' ').flatMap((w) => (w.includes('_') ? [plain(w.replace(/_/g, ' '))] : plain(w).split(' '))).filter(Boolean))];
     return { name, exact: new Set(all), starts: SYLLABLES ? [] : all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))), inside: all.filter((w) => UNSPACED.test(w)), ends: own._joined ? all.filter((w) => w.length > 3) : [] }; // German joins words: Urlaubsbilder ends in Bilder
   });
@@ -38,7 +39,11 @@ const near = (a, b) => { // one letter wrong, missing or swapped
   let x = a.length - 1, y = b.length - 1; while (x >= i && y >= i && a[x] === b[y]) { x--; y--; }
   return x - i < 1 && y - i < 1 || (x - i === 1 && y - i === 1 && a[i] === b[y] && a[x] === b[i]);
 };
+// What is left of a Swahili word when the little parts in front are taken off, one at a time.
+const LITTLE = ['ni', 'na', 'li', 'le', 'me', 'ta', 'ki', 'ka', 'ku', 'tu', 'mu', 'va', 'vi', 'ji', 'ha', 'hu', 'si', 'ya', 'ja', 'pa', 'i', 'u', 'a', 'm']; // as roman() leaves them
+const behind = (w, all = new Set([w])) => { for (const p of LITTLE) { const rest = w.slice(p.length); if (w.startsWith(p) && rest.length > 2 && !all.has(rest)) { all.add(rest); behind(rest, all); } } return [...all]; };
 const conceptsIn = (w) => {
+  if (PREFIXES) { const forms = behind(w); const hit = CONCEPTS.filter((c) => forms.some((x) => c.exact.has(x)) || c.starts.some((s) => w.startsWith(s) || (s.length > 4 && forms.some((x) => x.startsWith(s))))).map((c) => c.name); if (hit.length) return hit; }
   if (UNSPACED.test(w)) return CONCEPTS.filter((c) => c.inside.some((s) => w.includes(s)) || c.exact.has(w)).map((c) => c.name); // a whole sentence is one "word" here
   const bare = /^(ال|وال|بال)/.test(w) && w.length > 5 ? w.replace(/^(وال|بال|ال)/, '') : w;
   const hit = CONCEPTS.filter((c) => c.exact.has(w) || c.exact.has(bare) || c.starts.some((s) => w.startsWith(s) || bare.startsWith(s)) || c.ends.some((s) => w.endsWith(s))).map((c) => c.name);
@@ -126,6 +131,7 @@ const ALONE_MORE = [
   /imdat|bayildi|bayilmis|baygin|kendinden gecti|bilinci (kapali|yerinde degil|gitti)|nefes (al(a)?m(iyor|adi)|darligi)|nefesim? (kesil|daral)|^(?!.*oyun).*(kendimi|kendini|canima|beni) (oldur|kiy)|intihar|(olmek|olmeyi) isti|yasamak istem|yangin|^(?!.*(telefon|cihaz|ekran|sarj|isik|lamba|goz|fener)).*\b(ev|mutfak|oda|araba|bina|perde|elbise)\w* (\w+ )?yaniyor|alev aldi|tutustu|boguluyor|boguldu|bogazina|bogazinda|(gogs|gogus|kalb|kalp)\w* (\w+ )?(agri|sanci|sikis|aciyor)|kalp krizi|felc gecir|inme indi|(eve|evimize|iceri) (\w+ )?hirsiz|hirsiz (var|girdi)|cok kan|kan kaybed|kani dur|kanamasi|elektrik carp|cereyan carp|(zehir|hap) icti|zehirlen/, // tr
   /रुग्णवाहिका|अम्बुलन्स|अँब्युलन्स|ॲम्ब्युलन्स|बेशुद्ध|शुद्ध (हरप|नाही)|शुद्धीत नाही|आत्महत्या|जीव (द्याव|देणार|देत|संपव)|(माझ्यावर|आमच्यावर) (\S+ )?हल्ला|(जगायचे|जगावेसे|जगणे) (\S+ )?(नाही|नको)|जगण्यात (\S+ )?अर्थ|मर(ायचे|ावेसे) (आहे|वाट)|(^| )श्वास|दम लाग|गुदमर|घशात.*अडक|^(?!.*(फोन|मोबाइल|चार्जर|दिवा|लाइट|टॉर्च)).*(आग लाग|पेटल|पेट घेत|जळत आहे)|(घर|स्वयंपाकघर)\S* (\S+ )?(आग|पेट|जळ)|बुडत|बुडाल|छाती.*(दुख|दाब|कळ)|हृदयविकार|हार्ट ?अटॅक|पक्षाघात|शॉक (लाग|बस)|(रक्त|रक्तस्राव).*(थांबत नाही|खूप|वाहत)|खूप रक्त|विष (प्याय|घेत|खा)|(चोर|दरोडेखोर) (\S+ )?(घुस|शिर)|घरात (\S+ )?चोर|वाचवा वाचवा/, // mr
   /అంబులెన్స్|ఆంబులెన్స్|స్పృహ|ఆత్మహత్య|(చచ్చి|చని)పోవాల|చావాల|బతకాలని (\S+ )?(లేదు|అనిపించ)|బతకాలనిపించడం లేదు|ప్రాణం తీసుకో|(ఊపిరి|శ్వాస) (\S+ )?(ఆడ|అంద|తీసుకో|రావడం)|ఉక్కిరి|గొంతు\S* .*(ఇరుక్కు|అడ్డు)|^(?!.*(ఫోన్|మొబైల్|చార్జర్|లైటు|టార్చ్|బ్యాటరీ)).*(నిప్పు|మంటలు|తగలబడ|కాలిపోతో)|(ఇల్లు|ఇంట్లో|ఇంటి|వంటగది|వంటింట్లో) (\S+ )*(మంటలు|నిప్పు|తగలబడ|కాలిపో)|మునిగిపో|(ఛాతీ|ఛాతి|గుండె)\S* (\S+ )*(నొప్పి|పట్టేస)|గుండెపోటు|హార్ట్ ?(ఎ|అ)టాక్|పక్షవాతం|షాక్ (కొట్ట|తగిల)|రక్తం (\S+ )*(ఆగ|కారు|పోతో)|చాలా రక్తం|విషం|దొంగ(లు)? (\S+ )?(ఉన్నా|చొరబడ|వచ్చా|దూర)|చంపేస్తా|చంపుతా|కాపాడండి|రక్షించండి/, // te
+  /\bamb(u|i)lensi\b|\b(ame|nime|ana)zimia\b|\b(ha|si)pumui\b|(hawezi|siwezi|shida ya|anashindwa|nashindwa|vigumu) kupumua|kujiua\b|\bnijiue\b|kujinyonga|(nataka|natamani|bora|afadhali) (nife|kufa)\b|sitaki (\w+ )?kuishi|(sina|hakuna) (hamu|sababu|haja) ya kuishi|\b(kuniua|ataniua|wataniua|ananiua)\b|^(?!.*\b(simu|betri|chaja|chaji|tochi|kompyuta)\b).*(\bmoto\b.* (jikoni|nyumba\w*|chumba\w*|ndani|umewaka|unawaka|mkubwa)|\bmoto (umeshika|umezuka|unateketeza)|\b(nyumba|jiko|duka|gari|chumba)\b (\w+ )?(\w+ungua|\w+teketea|\w+shika moto))|\b(ana|ame|na|nime)kabwa\b|\b(ame|nime)paliwa\b|(ame|nime)meza (sumu|sarafu|betri|kifungo|vidonge vingi)|\bsumu\b|\b(ana|ame|na|wana)zama\b|maumivu (\w+ )*(ya |kwenye )?(kifua|moyo)|\b(kifua|moyo)\b (\w+ )?\w*(uma|bana)\b|mshtuko wa moyo|kiharusi|damu (nyingi|inatoka|inavuja|hai\w+)|(tokwa|toka|vuja) damu|(pigwa|naswa) (na )?(umeme|shoti)|^(?!.*(akaunti|benki|whatsapp|facebook|simu)).*\b(mwizi|wezi|majambazi|jambazi)\b.* (ndani|nyumbani|\w+meingia|\w+mevamia)|\b\w+mevamiwa\b/, // sw
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
@@ -139,6 +145,7 @@ const ALONE_MORE = [
   /^(?!.*(suya|telefon|cihaz|arama|internet|sarj|ekran|uygulama|yuzde)).*(\bdustu\b|yigildi|devrildi|vuruyor|uyanmiyor|kalkamiyor|tepki vermiyor|cevap vermiyor$)|nobet geciri|titreyip|dovuyor|bicakla|saldir/, // tr
   /कोसळ|(जिन्यावरून|छतावरून|बाथरूममध्ये|खाली) (\S+ )?पडल|पडली आहे|उठत नाही|जाग येत नाही|(जागा|जागी) होत नाही|झटके|फिट आल|मारहाण|मारत आहे|मारतो|मारते|मारतात|मारून टाक|चाकू|भोसक|हल्ला/, // mr
   /కుప్పకూల|(మెట్ల|మేడ|బాత్)\S* (\S+ )*పడిపో|పడిపో\S* (\S+ )*లేవ|స్పందించడం లేదు మనిషి|మూర్ఛ|ఫిట్స్|కొడుతున్నా(డు|రు)|కొట్టాడు|చంపేస్తా|చంపుతా|కత్తి|దాడి/, // te
+  /\b(ame|nime)anguka\b|\b(haamki|hazinduki|haongei)\b|degedege|kifafa|\b(ana|ame|wana|wame)(ni|m|tu)piga\b(?! (simu|picha|video))|\bkisu\b|bunduki|shambuli|\b(nime|ame)bakwa\b|\bajali\b(?!.*(pesa|hela))/, // sw
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -164,7 +171,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|फोन|मोबाइल|ఫోన్|మొబైల్|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|\bsimu\b|फोन|मोबाइल|ఫోన్|మొబైల్|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
