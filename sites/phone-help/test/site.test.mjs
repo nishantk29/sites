@@ -109,3 +109,10 @@ test('the front page and the pages that differ by country say which countries ar
   const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
 });
+
+test('the language picker is the one every site shares, and lists every language here', async () => {
+  const { parts } = await import('../scripts/picker.mjs'), { js, css } = parts();
+  const read = (p) => readFileSync(new URL(p, pub), 'utf8');
+  assert.equal(read('js/picker-html.js'), js, 'run node scripts/picker.mjs'); assert.equal(read('picker.css'), css, 'run node scripts/picker.mjs');
+  for (const l of langs) assert.ok(js.includes(`data-lang=\\"${l.code}\\"`), l.code);
+});

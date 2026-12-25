@@ -168,3 +168,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .nk-btn--primary{background:var(--go);border-color:var(--go);color:var(--on-go)}
 .quiet.by { padding-block: var(--s3); }
 .read.column{padding-inline:0}.read.column>*{max-width:52rem;margin-top:0!important}.read.column ul{padding-inline-start:0}
+
+/* The shared language picker (picker.css) on this site's own white sheet and typeface. */
+.lang-sheet{--bg:var(--sheet);--ink:var(--words)}
+.lang-row,.lang-foot,.lang-sheet .lang-head h2,.lang-sheet .lang-find{font-family:var(--font)}

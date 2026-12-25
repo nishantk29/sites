@@ -1,13 +1,14 @@
 [
-  { "code": "en", "name": "English", "dir": "ltr", "voice": "en-IN", "font": "latin" },
-  { "code": "ar", "name": "العربية", "dir": "rtl", "voice": "ar-AE", "font": "arabic" },
-  { "code": "hi", "name": "हिन्दी", "dir": "ltr", "voice": "hi-IN", "font": "devanagari" },
-  { "code": "fil", "name": "Filipino", "dir": "ltr", "voice": "fil-PH", "font": "latin" },
-  { "code": "ml", "name": "മലയാളം", "dir": "ltr", "voice": "ml-IN", "font": "malayalam" },
-  { "code": "gu", "name": "ગુજરાતી", "dir": "ltr", "voice": "gu-IN", "font": "gujarati" },
-  { "code": "ur", "name": "اردو", "dir": "rtl", "voice": "ur-PK", "font": "urdu" },
-  { "code": "bn", "name": "বাংলা", "dir": "ltr", "voice": "bn-IN", "font": "bengali" },
-  { "code": "ta", "name": "தமிழ்", "dir": "ltr", "voice": "ta-IN", "font": "tamil" },
-  { "code": "es", "name": "Español", "dir": "ltr", "voice": "es-MX", "font": "latin", "own": true },
-  { "code": "fr", "name": "Français", "dir": "ltr", "voice": "fr-FR", "font": "latin", "own": true }
+  { "code": "en", "name": "English", "english": "English", "dir": "ltr", "voice": "en-IN", "font": "latin" },
+  { "code": "ar", "name": "العربية", "english": "Arabic", "dir": "rtl", "voice": "ar-AE", "font": "arabic" },
+  { "code": "hi", "name": "हिन्दी", "english": "Hindi", "dir": "ltr", "voice": "hi-IN", "font": "devanagari" },
+  { "code": "fil", "name": "Filipino", "english": "Filipino", "dir": "ltr", "voice": "fil-PH", "font": "latin" },
+  { "code": "ml", "name": "മലയാളം", "english": "Malayalam", "dir": "ltr", "voice": "ml-IN", "font": "malayalam" },
+  { "code": "gu", "name": "ગુજરાતી", "english": "Gujarati", "dir": "ltr", "voice": "gu-IN", "font": "gujarati" },
+  { "code": "ur", "name": "اردو", "english": "Urdu", "dir": "rtl", "voice": "ur-PK", "font": "urdu" },
+  { "code": "bn", "name": "বাংলা", "english": "Bengali", "dir": "ltr", "voice": "bn-IN", "font": "bengali" },
+  { "code": "ta", "name": "தமிழ்", "english": "Tamil", "dir": "ltr", "voice": "ta-IN", "font": "tamil" },
+  { "code": "es", "name": "Español", "english": "Spanish", "dir": "ltr", "voice": "es-MX", "font": "latin", "own": true },
+  { "code": "fr", "name": "Français", "english": "French", "dir": "ltr", "voice": "fr-FR", "font": "latin", "own": true },
+  { "code": "pt", "name": "Português", "english": "Portuguese", "dir": "ltr", "voice": "pt-BR", "font": "latin", "own": true }
 ]

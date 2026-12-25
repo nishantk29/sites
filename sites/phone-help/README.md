@@ -1,6 +1,6 @@
 # Phone Help
 
-Help with phones, WhatsApp, tricks and AI apps in moving pictures, for people who find phones hard: 144 answers in eleven languages. Live at phonehelp.hatethespurs.com; merging to main deploys it.
+Help with phones, WhatsApp, tricks and AI apps in moving pictures, for people who find phones hard: 144 answers in twelve languages. Live at phonehelp.hatethespurs.com; merging to main deploys it.
 
 - `public/js/fixes.js`: the first answers, step by step, per kind of phone, with the maker's help page and the date each was checked.
   Steps that only open menus are written by `menu()`. A lesson has one list for every phone (`all`) and says how it ends (`end`). `GROUPS` is the subjects and `TOP` the front page's most asked.
@@ -46,6 +46,7 @@ Each added language has its own search file, so adding one never changes how the
 
 1. Copy `en.json` and translate every value. Take the names of buttons and menus from the maker's own help pages in that language (Apple's iPhone guide, Google's help pages with `?hl=`, Samsung's manuals, Android's own strings) and put them under `_phone`, by phone where they differ. A remembered name is often wrong.
 2. Add a line to `languages.json` with `"own": true`, and a font in `public/fonts/`, `site.css` and `app.json` when the letters are new.
+   Then run `node scripts/picker.mjs`, which adds it to the language list in the menu and footer (the shared picker, `scripts/i18n/picker.mjs`).
 3. Write example questions and idea words in `search/own/<code>.json`, words for an emergency in `ALONE_MORE` and `GOES_MORE` in `search.js`, and at least 75 test questions in `test/questions-own.json`, written before the examples.
 4. Run `node search/train.mjs --own <code>`, then `node test/hit-rate.mjs --own --misses`.
 

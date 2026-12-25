@@ -108,6 +108,8 @@
  "danger.call": "Llame al {number} para pedir ayuda de emergencia.",
  "place.title": "Idioma y país",
  "place.language": "Idioma",
+ "place.search": "Buscar idioma",
+ "place.close": "Cerrar",
  "place.country": "País",
  "place.in": "India",
  "place.ae": "Emiratos Árabes Unidos",

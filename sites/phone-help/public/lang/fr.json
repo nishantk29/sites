@@ -108,6 +108,8 @@
  "danger.call": "Appelez le {number} pour une urgence.",
  "place.title": "Langue et pays",
  "place.language": "Langue",
+ "place.search": "Chercher une langue",
+ "place.close": "Fermer",
  "place.country": "Pays",
  "place.in": "Inde",
  "place.ae": "Émirats arabes unis",
