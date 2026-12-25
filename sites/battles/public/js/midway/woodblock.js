@@ -21,7 +21,7 @@ vec3 haze(vec3 c, float far) { return mix(c, mix(uFar, uHor, 0.35), smoothstep(u
 // The colour of the light, and what lamps and fires add to it.
 vec3 lit(vec3 c, vec3 p, vec3 n) {
   vec3 o = c * mix(uLight, vec3(0.50, 0.52, 0.60), uIn);
-  for (int i = 0; i < ${LAMPS}; i++) { if (uLamp[i].w <= 0.0) continue; vec3 d = uLamp[i].xyz - p; float r = length(d), k = uLamp[i].w / (1.0 + r * r / (uLamp[i].w * uLamp[i].w * 30.0)) * (0.35 + 0.65 * smoothstep(-0.25, 0.5, dot(n, d / r))); o += c * vec3(1.0, 0.62, 0.30) * floor(min(k, 1.6) * 6.0 + 0.5) / 6.0; }
+  for (int i = 0; i < ${LAMPS}; i++) { if (uLamp[i].w <= 0.0) continue; vec3 d = uLamp[i].xyz - p; float r = length(d), k = uLamp[i].w / (1.0 + r * r / (uLamp[i].w * uLamp[i].w * 30.0)) * (0.35 + 0.65 * smoothstep(-0.25, 0.5, dot(n, d / r))); k = max(0.0, min(k, 1.6) - 0.05) * 5.0; o += c * vec3(1.15, 0.62, 0.26) * (floor(k) + smoothstep(0.1, 0.9, fract(k))) / 5.0; }
   return o;
 }
 `;

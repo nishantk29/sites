@@ -13,7 +13,7 @@ import { inksAt, sunAt } from './day.js';
 import { MAN, POSES, moveMan } from './drill.js';
 import { PROPS, prop } from './props.js';
 import { ESCORT, DECKS, SHIPS, ship } from './ships.js';
-import { stageAt } from './stages.js';
+import { eyeAt, stageAt } from './stages.js';
 import { PLANES, STANCE, plane } from './wings.js';
 import * as W from './woodblock.js';
 
@@ -25,19 +25,16 @@ const first = (name) => HULL.has(name) || GROUND.has(name); // what shadows fall
 export const BANDS = { akagi: [0.78, 0.14, 0.12], kaga: [0.78, 0.14, 0.12], soryu: [0.18, 0.36, 0.66], hiryu: [0.18, 0.36, 0.66], none: [0.72, 0.74, 0.70] };
 const share = (n) => { const s = sin(n * 127.1) * 43758.5453; return s - floor(s); };
 
-export function create(canvas) {
-  const shop = studio(canvas, { carve, carved: CARVED, shape: MADE }); if (!shop) return null;
-  const { gl, small, program, texture, painted, bind, send, put, near } = shop;
-  const sky = program(W.SKY_V, W.SKY_F), things = program(W.PROP_V, W.PROP_F), men = program(W.MAN_V, W.MAN_F), ink = program(W.INK_V, W.INK_F); if (![sky, things, men, ink].every(Boolean)) return null;
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); const clouds = painted(paintClouds(small ? 0.5 : 1), false, gl.REPEAT); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-  const dyes = dyeTable(), dye = texture(gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, dyes.wide, dyes.tall, 0, gl.RGBA, gl.UNSIGNED_BYTE, dyes.data);
-  const poses = new Float32Array(POSES.length * 20); POSES.forEach((q, i) => poses.set([...q.fL, q.lean, ...q.fR, q.drop, ...q.hL, q.nod, ...q.hR, q.twist, ...q.w, 0], i * 20));
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-
-  // ---- What a picture is made with ----
+/**
+ * What a picture is made with. It is told how to put a thing down (`put`), how to send a man (`send`) and how far off a place is
+ * (`near`, 0 when it is out of the picture), so test/midway-stages.test.mjs can ask what is in a picture without drawing it.
+ */
+export function kit({ near, put, send, small }) {
   const one = new Float32Array(FIGURE), m = fresh(), hulls = new Float32Array(W.HULLS * 4), trails = new Float32Array(W.HULLS * 4), lamps = new Float32Array(W.LAMPS * 4); let hullsUsed = 0, lampsUsed = 0, tallness = 1;
   const k = {
-    t: 0, clock: 0, eye: [0, 0, 0], hour: 0, share,
+    t: 0, clock: 0, eye: [0, 0, 0], hour: 0, share, hulls, trails, lamps,
+    /** An empty picture: when it is, where the eye stands and how many dots tall the picture is. */
+    clear(tall, more) { tallness = tall; hulls.fill(0); lamps.fill(0); hullsUsed = lampsUsed = 0; return Object.assign(k, more); },
     /** A thing at a place. `room` is how far it reaches, so that what is off to one side is left out. */
     put(name, x, y, z, { size = 1, turn = 0, lean = 0, roll = 0, tall = 1, tint = WHITE, spare = 0, room = 2, fine = 45 } = {}) { const w = GROUND.has(name) ? 1 : near(x, y, z, room * size); if (w) put(name, x, y, z, size, turn, lean, roll, tall, tint, spare, w < fine * max(1, size * 0.5)); return w; },
     /** A ship afloat, with the white water she throws. `own`: the one underfoot, whose island throws a shadow on her deck. */
@@ -70,14 +67,26 @@ export function create(canvas) {
     streaks(x, y, z, turn, up, reach, seed = 0, rate = 9) { for (let i = 0; i < 4; i++) { const c = k.clock * rate / 4 + i / 4 + seed, u = c - floor(c), d = u * reach + 2; k.put('streak', x + sin(turn) * cos(up) * d, y + sin(up) * d, z - cos(turn) * cos(up) * d, { size: 9, turn, lean: up, room: 1 }); } },
     lamp(x, y, z, strength) { if (lampsUsed < W.LAMPS) lamps.set([x, y, z, strength], lampsUsed++ * 4); },
   };
+  return k;
+}
+
+export function create(canvas) {
+  const shop = studio(canvas, { carve, carved: CARVED, shape: MADE }); if (!shop) return null;
+  const { gl, small, program, texture, painted, bind, send, put, near } = shop;
+  const sky = program(W.SKY_V, W.SKY_F), things = program(W.PROP_V, W.PROP_F), men = program(W.MAN_V, W.MAN_F), ink = program(W.INK_V, W.INK_F); if (![sky, things, men, ink].every(Boolean)) return null;
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); const clouds = painted(paintClouds(small ? 0.5 : 1), false, gl.REPEAT); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  const dyes = dyeTable(), dye = texture(gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, dyes.wide, dyes.tall, 0, gl.RGBA, gl.UNSIGNED_BYTE, dyes.data);
+  const poses = new Float32Array(POSES.length * 20); POSES.forEach((q, i) => poses.set([...q.fL, q.lean, ...q.fR, q.drop, ...q.hL, q.nod, ...q.hR, q.twist, ...q.w, 0], i * 20));
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), k = kit({ near, put, send, small }), { hulls, trails, lamps } = k;
 
   // ---- One frame ----
-  let shown = null, wiped = -1, sheet = null;
+  const at = {}; let shown = null, wiped = -1, sheet = null;
   function draw({ t, clock, viewProj, eye }) {
-    if (gl.isContextLost()) return; const { stage } = stageAt(t), now = performance.now();
-    if (shown && shown !== stage && !still.matches) { sheet = shop.keep(ink, (at) => { gl.uniform1f(at.uWipe, 1); bind(3, clouds, at.uOld); }); wiped = now; } shown = stage;
+    if (gl.isContextLost()) return; const { stage } = stageAt(t), { leg } = eyeAt(t, at), now = performance.now();
+    // A new sheet for a new picture, and for each new place the reader is set down in within one.
+    if (shown !== null && shown !== leg && !still.matches) { sheet = shop.keep(ink, (at) => { gl.uniform1f(at.uWipe, 1); bind(3, clouds, at.uOld); }); wiped = now; } shown = leg;
     const h = hourAt(t), inks = inksAt(stage.hour ? stage.hour(h) : h), sun = stage.indoors?.(eye) ? [0.16, 0.97, 0.18] : sunAt(stage.hour ? stage.hour(h) : h, stage.turn), inside = stage.indoors?.(eye) ? 1 : 0;
-    tallness = canvas.clientHeight || 340; hulls.fill(0); lamps.fill(0); hullsUsed = lampsUsed = 0; Object.assign(k, { t, clock, eye, hour: h, inside, on: stage.on }); shop.start(viewProj); stage.draw(k);
+    k.clear(canvas.clientHeight || 340, { t, clock, eye, hour: h, inside, on: stage.on }); shop.start(viewProj); stage.draw(k);
     const day = (at) => { gl.uniform3fv(at.uSun, sun); for (const [name, n] of [['uZen', 'zen'], ['uMid', 'mid'], ['uHor', 'hor'], ['uDeep', 'deep'], ['uSea', 'sea'], ['uFar', 'far'], ['uFoam', 'foam'], ['uSunCol', 'sun'], ['uShade', 'shade'], ['uLight', 'light']]) if (at[name]) gl.uniform3fv(at[name], inks[n]); if (at.uLamp) gl.uniform4fv(at.uLamp, lamps); gl.uniform1f(at.uIn, inside); gl.uniform1f(at.uNight, ramp(h, 19, 20.4) + 0.7 * (1 - ramp(h, 4.6, 5.0))); gl.uniform1f(at.uClear, stage.clear ?? 320); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); gl.uniform3fv(at.uEye, eye); gl.uniform1f(at.uClock, clock); gl.uniform1f(at.uFloor, stage.floor ?? 1e5); gl.uniform4fv(at.uDeck, stage.deck ?? [-1e5, 1e5, -1e5, 1e5]); };
     shop.lay(sky, (at) => { day(at); bind(0, clouds, at.uClouds); gl.uniform2fv(at.uWay, stage.way ?? [0, 0]); gl.uniform1f(at.uCloud, stage.cloud ?? 1); gl.uniform1f(at.uShoal, stage.shoal ?? 0); gl.uniform4fv(at.uHull, hulls); gl.uniform4fv(at.uTrail, trails); });
     shop.hand(); gl.useProgram(men.p); day(men.at); gl.uniform4fv(men.at.uPose, poses); bind(0, dye, men.at.uDye); gl.useProgram(things.p); day(things.at);

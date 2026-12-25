@@ -124,7 +124,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
       for (const { u, el } of tags) {
         const pose = poseAt(u.keys, t);
         const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const named = names.checked && left > 0.3 && (!focus || focus.includes(u.id));
+        const named = names.checked && left > (scene.nameAt ? 0 : 0.3) && (!focus || focus.includes(u.id));
         // A scene whose places are not those of the map says itself where a name goes, or null for a unit out of the picture.
         const spot = named && scene.nameAt ? scene.nameAt(u, t) : null, x0 = spot ? spot[0] : pose.x + u.tag[0], z0 = spot ? spot[2] : pose.z + u.tag[1];
         const high = !named || (scene.nameAt && !spot) ? null : spot ? spot[1] : scene.nameHeight ? scene.nameHeight(u, x0, z0) : 3;   // null: a scene may leave a unit unnamed

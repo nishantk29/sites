@@ -168,9 +168,9 @@ export const PLANES = [
   air('hornetFighters', 'america', 'wildcat', 10, { from: ['hornet', 34, 37], lost: 10, keys: [
     { t: 33, x: 60, z: -56, w: 6, d: 3, h: 12, alive: 1 }, { t: 45, x: 52, z: -57 }, { t: 60, x: -8, z: -52 }, { t: 66, x: -14, z: -58, gone: 0 }, { t: 82, x: 26, z: -58, gone: 10 } ] }),
   air('vt8', 'america', 'devastator', 15, { from: ['hornet', 40, 43], lost: 15, label: 'Torpedo Squadron 8', who: 'Waldron', keys: [
-    { t: 39, x: 50, z: -36, w: 8, d: 3, h: 3, alive: 1 }, { t: 45, x: 46, z: -34 }, { t: 62, x: 2, z: -24, gone: 0 }, { t: 65, x: -6, z: -16, h: 1.2, gone: 4 }, { t: 69, x: -14, z: -4, gone: 14 }, { t: 70.5, x: -18, z: 1, gone: 15 } ] }),
+    { t: 39, x: 50, z: -36, w: 8, d: 3, h: 3, alive: 1 }, { t: 45, x: 46, z: -34 }, { t: 62, x: 2, z: -24 }, { t: 65, x: -6, z: -16, h: 1.2, gone: 0 }, { t: 69, x: -14, z: -4, gone: 9 }, { t: 72.2, x: -20, z: 3, gone: 15 } ] }),
   air('vt6', 'america', 'devastator', 14, { from: ['enterprise', 41, 45], to: ['enterprise', 100, 103], lost: 10, label: 'Torpedo Squadron 6', who: 'Lindsey', keys: [
-    { t: 40, x: 50, z: -31, w: 8, d: 3, h: 3, alive: 1 }, { t: 47, x: 44, z: -28 }, { t: 67, x: 4, z: 20, gone: 0 }, { t: 71, x: -5, z: 15, h: 1.2, gone: 3 }, { t: 76, x: -14, z: 2, gone: 9 }, { t: 79, x: -20, z: -8, gone: 10 }, { t: 84, x: -8, z: -24, h: 3 }, { t: 101, x: 44, z: -34 } ] }),
+    { t: 40, x: 50, z: -31, w: 8, d: 3, h: 3, alive: 1 }, { t: 47, x: 44, z: -28 }, { t: 67, x: 4, z: 20 }, { t: 71, x: -5, z: 15, h: 1.2, gone: 0 }, { t: 76, x: -14, z: 2, gone: 7 }, { t: 79, x: -20, z: -8, gone: 10 }, { t: 84, x: -8, z: -24, h: 3 }, { t: 101, x: 44, z: -34 } ] }),
   // Yorktown, launched from 8:38.
   air('leslie', 'america', 'dauntless', 17, { from: ['yorktown', 53, 57], to: ['enterprise', 102, 105], lost: 2, dive: ['soryu', 87.2, 89.8], hits: 3, label: 'Yorktown dive bombers', who: 'Leslie', keys: [
     { t: 52, x: 40, z: -50, w: 8, d: 4, h: 11, alive: 1 }, { t: 59, x: 36, z: -46 }, { t: 82, x: 2, z: -16 }, { t: 87, x: -4, z: -14, gone: 0 }, { t: 91, x: 0, z: -24, h: 4 }, { t: 103, x: 44, z: -36, gone: 2 } ] }),

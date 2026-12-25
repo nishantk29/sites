@@ -3,7 +3,7 @@ import { mountPlayer } from '../engine/player.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as print from './scene.js';
-import { eyeAt, floorAt, stageAt } from './stages.js';
+import { eyeAt, floorAt } from './stages.js';
 import { camOf, pathShot } from '../engine/glide.js';
 import { mountMoment, drawn } from '../engine/moment.js';
 import { mountChart } from './chart.js';
@@ -20,7 +20,7 @@ const LEFT = { Akagi: 10.77, Yorktown: 13.25 }, art = {
     const scene = print.create(canvas, army); if (!scene) return null; const { draw } = scene;
     return Object.assign(scene, { draw(frame) {
       // A reader who holds the camera is set down in the new place too, unless they are looking from far above.
-      const { i } = stageAt(frame.t); if (i !== held) { if (held >= 0 && player && follow.getAttribute('aria-pressed') !== 'true' && player.cam.dist < 200) Object.assign(player.cam, camOf(eyeAt(frame.t), {}, AHEAD)); held = i; }
+      const { stage } = eyeAt(frame.t); if (stage !== held) { if (held >= 0 && player && follow.getAttribute('aria-pressed') !== 'true' && player.cam.dist < 200) Object.assign(player.cam, camOf(eyeAt(frame.t), {}, AHEAD)); held = stage; }
       const hour = battle.hourAt(frame.t); for (const tag of document.querySelectorAll('.tag')) { const left = LEFT[tag.firstChild.textContent.split(' ')[0]]; if (left) tag.lastChild.hidden = hour > left; }
       draw(frame);
     } });

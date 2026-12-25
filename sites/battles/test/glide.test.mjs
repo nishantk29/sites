@@ -19,6 +19,8 @@ import * as agincourt from '../public/js/agincourt/battle.js';
 import { eyeAt as agincourtEye, floorAt as agincourtFloor } from '../public/js/agincourt/views.js';
 import * as panipat from '../public/js/panipat/battle.js';
 import { eyeAt as panipatEye, floorAt as panipatFloor } from '../public/js/panipat/views.js';
+import * as midway from '../public/js/midway/battle.js';
+import { eyeAt as midwayEye, floorAt as midwayFloor } from '../public/js/midway/stages.js';
 import { view } from '../public/js/engine/camera.js';
 import { drawBack } from '../public/js/engine/player.js';
 
@@ -57,6 +59,12 @@ test('on a device that needs most of a second for each picture, Next still arriv
     cam = { ...cam, dist: cam.dist + 60, pitch: 0.8 }; const before = eyeOf(cam); cam = { ...glide(t, cam, 9000) }; const after = eyeOf(cam);
     assert.ok(Math.hypot(after.x - before.x, after.y - before.y, after.z - before.z) < 1e-6, `${name}: Follow starts from where the reader left the camera`);
   }
+});
+
+test('Midway is told in separate places: Next sets the reader down in the next one at once, and the eye moves smoothly inside each', () => {
+  const { CHAPTERS, DURATION } = midway, stops = [0, ...CHAPTERS.slice(1).map((c) => c.t - 1), DURATION], glide = glider(midwayEye, midwayFloor, 6), off = (cam, goal) => { const e = eyeOf(cam); return Math.hypot(e.x - goal.x, e.y - goal.y, e.z - goal.z); }; let cam = camOf(midwayEye(0), {}, 6), ms = 0;
+  cam = { ...glide(0, cam, ms) }; for (const t of stops.slice(1)) { cam = { ...glide(t, cam, ms += 16) }; assert.ok(off(cam, midwayEye(t)) < 1e-6, `at ${t}s the reader is still on the way`); }
+  for (let t = 0; t < DURATION; t += 0.05) { const a = midwayEye(t), b = midwayEye(t + 0.05); if (a.leg === b.leg) assert.ok(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 0.4, `the eye jumps at ${t.toFixed(2)}s`); }
 });
 
 test('looking at a point ahead gives the same eye, on ground below zero too, and a narrow screen steps back only a little', () => {

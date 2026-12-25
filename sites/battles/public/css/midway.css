@@ -17,6 +17,8 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .tag { border-bottom-color: #ff7a70; }
 .tag--america { border-bottom-color: #8fb0ff; }
 .tag b { font-family: var(--battle-font); font-weight: 400; }
+/* Names stand on bright cloud as often as on dark smoke, so each letter is cut out in ink. */
+.tag b, .tag span { -webkit-text-stroke: 4px #0b1a2e; paint-order: stroke fill; text-shadow: none; }
 /* Without WebGL the frame holds a still of the turning point, printed from the scene itself. */
 .stage.is-flat { background: #14365a url(/midway/still.jpg) 60% 50% / cover; }
 .prose__side td { white-space: normal; }
@@ -37,4 +39,6 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 @media (min-width: 900px) and (min-height: 900px) {
   .theatre .title .watch { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
   .watch svg { display: block; grid-row: 1 / span 3; }
+  .theatre .title .watch #hour { order: 0; }
+
 }

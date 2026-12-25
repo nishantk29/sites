@@ -4,7 +4,7 @@ import { page } from '../build.mjs';
 page({
   file: 'midway/index.html',
   title: 'Midway, 1942 - Battles',
-  description: 'Watch the carrier battle of 4 June 1942 hour by hour, as a Japanese woodblock print you can play, pause and turn.',
+  description: 'Stand on the flight decks and fly beside the squadrons in the carrier battle of 4 June 1942, hour by hour, in a Japanese woodblock print you can play, pause and turn.',
   script: '/js/midway/main.js',
   css: ['/css/theatre.css', '/css/midway.css'],
   preload: '/fonts/zen-antique-subset-400-normal.woff2',
@@ -13,7 +13,7 @@ page({
 <div class="title"><h1>Midway</h1><p>4 June 1942, off Midway Atoll in the Pacific Ocean. The strategy: set a trap.</p><div class="watch">
   <svg id="chart" viewBox="-66 -70 136 138" role="img" aria-label="A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.">
     <rect class="sea" x="-66" y="-70" width="136" height="138"/>
-    <circle class="land" cx="36" cy="58" r="2.6"/><text x="7" y="60.5">Midway</text>
+    <circle class="land" cx="36" cy="58" r="2.6"/><text x="30" y="61" text-anchor="end">Midway</text>
     <circle id="here" r="6.5"/>
   </svg>
   <p class="hour" id="hour" aria-hidden="true">4:30 am</p>

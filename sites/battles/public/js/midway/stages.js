@@ -99,7 +99,7 @@ export const STAGES = [
     draw(k) { if (!k.inside) { k.ship('akagi', 0, 0, 0, { own: true }); return; } hangar(k); } },
   { id: 'torpedoes', where: (t) => (t < 72 ? 'Beside Torpedo Squadron 8' : 'Beside Torpedo Squadron 6'), by: (t) => (t < 72 ? 'vt8' : 'vt6'), from: 64, turn: 235 * DEG, way: [0, -52], clear: 420,
     eye: [[64, -11, 25.6, -21, 5, 21.6, 3], [72, -9, 25.0, -24, 6, 21.4, 3], [72, 14, 18.4, 30, -8, 21.4, -30], [80.4, 12, 17.6, 31, -9, 22.6, -30]],
-    names: (t) => (t < 70 ? { vt8: [0, 27, 0] } : t >= 72 ? { vt6: [0, 23, 2], kaga: [-176, 52, -470] } : {}),
+    names: (t) => (t < 70 ? { vt8: [0, 27, 0] } : t >= 72 ? { vt6: [0, 25.4, 2], kaga: [-176, 52, -470] } : {}),
     draw(k) { torpedoPlanes(k); } },
   { id: 'overhead', where: () => 'High above the Japanese carriers', by: (t) => (t < 85 ? 'mcclusky' : 'kaga'), from: 80.4, turn: 45 * DEG, way: [0, -50], clear: 1500,
     eye: [[80.4, 11, 570.5, 27, -5, 541, -16], [83.4, 9, 570, 25, -6, 540, -16], [98, 9, 570, 25, -6, 540, -16]],
@@ -197,7 +197,10 @@ function island(k) {
   if (busy) for (const [gx, gz, a, s] of [[-0.5, -0.6, aim, 1], [1.2, -0.9, aim + 0.16, 2]]) { if (sin(k.clock * 23 + s * 2) > 0) k.put('flash', gx + sin(a) * 1.2, Y + 2.3, gz - cos(a) * 1.2, { size: 0.55, turn: a, lean: 0.67, room: 1 }); k.streaks(gx + sin(a) * 1.2, Y + 2.3, gz - cos(a) * 1.2, a, 0.62, 170, s * 0.4); }
   // Level bombers in a vee, high up; Marine fighters, outnumbered, among the Zeros; shells bursting.
   const fly = (t - 17) * 11; vees(18, 15, 17).forEach(([x, y, z], i) => k.plane('kate', -96 + x + fly * 0.5, 104 + y, -330 + z * -1 + fly, 2.72, { tint: BLUE })); [0, 1, 2, 3, 4].forEach((i) => { const w = k.clock * 0.55 + i * 1.3, r = 26 + i * 5; k.plane(i % 2 ? 'zero' : 'wildcat', -46 + i * 13 + r * cos(w), 34 + i * 7 + 5 * sin(w * 1.7), -132 + r * sin(w), w + PI, { roll: 0.75, tint: BLUE }); });
-  k.flak(17, 26.5, 6, [-140, 20, 52, 104, -300, -150], 6); if (t > 19.4 && t < 27) { const s = t - 19.4; k.plane('wildcat', -40 - s * 9, max(-6, 50 - s * s * 5), -150 - s * 7, -0.9, { up: -0.6, roll: s * 1.1 }); for (let j = 0; j < 8; j++) k.puff(-40 - (s - j * 0.25) * 9, 50 - max(0, s - j * 0.25) ** 2 * 5, -150 - (s - j * 0.25) * 7, s - j * 0.25, 5, 3 + j * 0.4, DARK, j); }
+  k.flak(17, 26.5, 6, [-140, 20, 52, 104, -300, -150], 6); if (t < 27) {
+    // One of the Marines comes in from the right, is hit, and goes down trailing smoke.
+    const s = t - 19.8, at = (q) => [-20 - q * 40, 52 - max(0, q) ** 2 * 5, -140 - q * 32]; const [X, H, Z] = at(s); if (H > -5) k.plane('wildcat', X, H, Z, -0.9, { up: -0.2 * clamp(s), roll: max(0, s) * 1.1 }); for (let j = 0; j < 14; j++) { const q = s - j * 0.16; if (q > 0) k.puff(...at(q), q, 5, 3 + j * 0.3, DARK, j); }
+  }
   // The bombs, and what burned.
   const near = (x, z, when, size) => { const a = t - when; if (a < 0) return; if (a < 0.28) k.put('fire', x, Y, z, { size: size * 0.8, room: 2 }); for (let i = 0; i < 9; i++) { const h = noise(i + x) * size * 1.7; k.puff(x + (noise(i * 3 + z) - 0.5) * size * (0.5 + a * 0.3), Y + h * min(1, a * 2.4), z + (noise(i * 5 + x) - 0.5) * size * 0.8, a - i * 0.03, 5.5, size * 0.42, i % 3 ? SANDY : BROWN, i + x); } };
   [[-22, -60, 23.7, 9], [12, -78, 24.3, 10], [-64, -112, 24.7, 13], [-40, -140, 25.1, 14], [44, -128, 25.5, 11], [-6, -112, 25.9, 9], [70, -160, 26.2, 13]].forEach((b) => near(...b));
@@ -237,6 +240,7 @@ function yorktownHit(k) {
   k.flak(103, 111.6, 8, [-120, 50, 60, 140, -260, 0], 5);
   for (const z of [52, -58, 74]) crewU(k, -1, z, t < 111.4, z);
   // Seven of the eighteen got through. They come down one behind another.
+  k.put('cloud', -108, 180, -452, { size: 64, turn: 2, tall: 0.6, room: 2, fine: 14 }); k.put('cloud', -40, 232, -640, { size: 80, turn: 5, tall: 0.5, room: 2, fine: 14 });
   for (let i = 0; i < 7; i++) { const s = t - 104.6 - i * 0.8, u = s / 4.2; if (u < -0.5 || u > 1.7) continue; const low = max(0, u - 1); k.plane('val', mix(-70, 0, u) - i * 4 + low * 60, max(34, mix(160, 40, u)) + low * low * 60, mix(-330, -20, u) + low * 110, 2.85, { up: u < 1 ? -0.95 : 0.1, roll: 0.1 * sin(i), tint: BLUE }); }
   [[106.4, -34, 10], [107.6, 40, -40], [108.3, -28, 64], [110.2, -40, -14]].forEach(([at, x, z]) => k.splash(x, z, (t - at) / 4, 40));
   if (!hurt) { k.man('sailor', 1, { path: [[102, 2, 40], [106.6, -8.6, 56], [130, -9, 56.6]], x: 0, z: 0, yaw: -1, job: 'carry', seed: 0.4 }, Y); k.man('officerU', 0, { x: -7.6, z: 53.6, yaw: facing(0.1, -1), job: 'point', seed: 0.6 }, Y); k.man('deckU', 2, { x: -5.6, z: 51.0, yaw: facing(0.1, -1), job: 'watch', seed: 0.3 }, Y); k.line('gunnerU', 4, [9.6, 2], [9.8, -26], -0.6, 'watch', Y + 5.6, 5); if (t > 108.6) blast(k, 5, Y, -6, t - 108.6, 9); return; }
@@ -279,10 +283,10 @@ function fourth(k) {
 // ---- Where the reader is ----
 STAGES.forEach((s, i) => { s.to = STAGES[i + 1]?.from ?? Infinity; });
 export function stageAt(t) { let i = 0; while (i < STAGES.length - 1 && STAGES[i + 1].from <= t) i++; return { stage: STAGES[i], i }; }
-/** The eye at a moment, for engine/glide.js: `stage` changes where one picture gives way to the next. */
+/** The eye at a moment, for engine/glide.js. Every break in the path is a new place to stand, with a new sheet, so `stage` changes at each. */
 export function eyeAt(t, out = {}) {
   const { stage, i } = stageAt(t), q = stage.eye; let n = 0; while (n < q.length - 2 && q[n + 1][0] <= t) n++; const a = q[n], b = q[n + 1], u = b[0] > a[0] ? ease(clamp((t - a[0]) / (b[0] - a[0]))) : 1, v = a.map((x, j) => x + (b[j] - x) * u);
-  out.x = v[1]; out.y = v[2]; out.z = v[3]; const dx = v[4] - v[1], dy = v[5] - v[2], dz = v[6] - v[3]; out.look = atan2(dx, dz); out.tilt = -atan2(dy, hypot(dx, dz)); out.leg = i * 10 + q.filter((p, j) => j && p[0] === q[j - 1][0] && p[0] <= t).length; out.stage = i; return out;
+  out.x = v[1]; out.y = v[2]; out.z = v[3]; const dx = v[4] - v[1], dy = v[5] - v[2], dz = v[6] - v[3]; out.look = atan2(dx, dz); out.tilt = -atan2(dy, hypot(dx, dz)); out.leg = i * 10 + q.filter((p, j) => j && p[0] === q[j - 1][0] && p[0] <= t).length; out.stage = out.leg; return out;
 }
 /** What the eye may not go below: the deck underfoot, the ground, or the sea. */
 export const floorAt = () => 0;
