@@ -124,8 +124,8 @@ export function buildFigures(army, scenery = []) {
         if (fallen) fell = smooth(Math.min(1, since / 0.6));
         else if (unit.kind === 'horse' && i % 4 === 3) {
           // Every fourth trooper holds the horses behind the line.
-          const sn = Math.sin(facing), cs = Math.cos(facing); x -= sn * 2.4; z += cs * 2.4; head = facing + 0.4;
-          if (d < 70) for (const k of [-1, 1]) { const hx = x + cs * 0.55 * k - sn * 0.5, hz = z + sn * 0.55 * k + cs * 0.5; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI + k * 0.3, 0, 0, 0, 0, 0, 0, 0, (luck + k * 0.31 + 1) % 1, 0, 0, 0); }
+          const sn = Math.sin(facing), cs = Math.cos(facing); x -= sn * 5.2; z += cs * 5.2; head = facing + 0.4;
+          if (d < 70 && i % 8 === 3) for (const k of [-1, 1]) { const hx = x + cs * 0.55 * k - sn * 0.5, hz = z + sn * 0.55 * k + cs * 0.5; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI + k * 0.3, 0, 0, 0, 0, 0, 0, 0, (luck + k * 0.31 + 1) % 1, 0, 0, 0); }
         } else if (moving) {
           step = (gone / stride + f.jx * 0.35 + f.phase * 0.03) * 2 * Math.PI; gait = pace; carry = charging || routed ? 1 : 0;
           const ahead = heightAt(x + Math.sin(way) * 0.8, z - Math.cos(way) * 0.8) - y; lean = clamp(ahead * 0.55, 0, 0.4) + (charging ? 0.14 : 0);
@@ -136,6 +136,7 @@ export function buildFigures(army, scenery = []) {
           const shot = (beat - 0.84 + 1) % 1; kick = Math.max(0, 1 - shot / 0.05) * (shot < 0.05 ? 1 : 0);
           if (shot < 0.5) { const sn = Math.sin(head), cs = Math.cos(head), up = kneel ? 0.5 : 0.69; muzzles.push(x + sn * 0.75, y + up, z - cs * 0.75, shot * 6.5, luck); }
         } else if (firing && role === 'officer') aim = 1;
+        else if (unit.kind === 'horse') { kneel = luck < 0.5 ? 1 : 0; aim = luck < 0.3 ? 1 : 0; head = facing + f.jx * 0.12; } // dismounted and waiting: down behind the rails, carbines up
         else head = facing + f.jx * 0.3;
         const fade = fallen ? smooth(Math.min(1, (since - 0.5) / 1.5)) : 0;
         if (full) { near++; put(K[`${side}-${role}`], x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick); }
@@ -144,6 +145,15 @@ export function buildFigures(army, scenery = []) {
       });
     }
     for (const [kind, x, z, a, luck] of scenery) put(K[kind], x, heightAt(x, z), z, SIZE * (kind === 'wagon' ? 1.2 : kind === 'cow' ? 0.8 : 1), a, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
+    // Dawn: more of the troopers than the unit's own figures show, close along the rails where the reader stands, with an officer and the guidon.
+    if (t < 14) {
+      const fa = 285 * rad, sn = Math.sin(fa), cs = Math.cos(fa), at = (s, back) => { spot[0] = -26 + cs * s - sn * back; spot[1] = -41 + sn * s + cs * back; return heightAt(spot[0], spot[1]); };
+      for (let k = 0; k < 16; k++) { const luck = (k * 0.618) % 1, y = at(-7 + k * 0.5 + luck * 0.2, luck * 0.3 - 0.1); put(K['union-rank'], spot[0], y, spot[1], SIZE * (0.94 + luck * 0.1), fa + (luck - 0.5) * 0.3, 0, 0, 0, k % 3 ? 1 : 0, 0, k % 2, 0, luck, 0, 0, 0); }
+      let y = at(-3.4, 1.1); put(K['union-officer'], spot[0], y, spot[1], SIZE, fa + 0.2, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, 0);
+      y = at(-1.6, 0.9); put(K['union-flag'], spot[0], y, spot[1], SIZE, fa, 0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0);
+    }
+    // 4 July: what the army left beside the pike, a gun without its team.
+    if (t >= 160) { put(K.gun, -29.6, heightAt(-29.6, -40.6), -40.6, SIZE * 1.15, 2.2, 0, 0, 0, 0, 0, 0, 0, 0.2, 0, 0, 0); }
     // When the charge is over, ambulances come out onto the field for the wounded.
     if (t > 156.5) for (const [x, z, a] of [[-4.6, 8.6, 1.9], [-7.4, 12.8, -1.2], [-2.2, 14.6, 1.5]]) { put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0); for (const q of [-0.3, 0.3]) { const hx = x + Math.sin(a) * 1.75 + Math.cos(a) * q, hz = z - Math.cos(a) * 1.75 + Math.sin(a) * q; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, 0, 0, 0, 0, 0, 0, 0, 0.5 + q, 0, 0, 0); } }
     // 4 July: the wagons of wounded go west along the pike, and men who can still walk go beside them.

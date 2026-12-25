@@ -8,8 +8,8 @@ const on = (x, z, dist, yaw, pitch) => { const y = heightAt(x, z), back = y / Ma
 const from = (ex, ez, h, lx, lz, pitch) => { const H = heightAt(ex, ez) + h, back = H / Math.tan(pitch), l = Math.hypot(lx - ex, lz - ez) || 1, dx = (lx - ex) / l, dz = (lz - ez) / l; return { x: ex + dx * back, z: ez + dz * back, dist: H / Math.sin(pitch), yaw: Math.atan2(-dx, -dz), pitch }; };
 
 export const VIEWS = [
-  // Dawn: behind the south end of Buford's line, looking along the troopers and their held horses to the pike and the column on it.
-  ['e', 0, -24.5, -26.0, 1.6, -32, -47, 0.15], ['e', 13, -24.7, -27.0, 1.5, -32.4, -47, 0.15], ['e', 14, -24.7, -27.0, 1.5, -32.4, -47, 0.15],
+  // Dawn: behind the troopers at their rail fence, looking over their caps along the pike to the ridge and the column coming down it.
+  ['e', 0, -22.3, -37.1, 1.3, -50, -49, 0.12], ['e', 13, -22.7, -38.0, 1.25, -50, -48.5, 0.12], ['e', 14, -22.7, -38.0, 1.25, -50, -48.5, 0.12],
   // The firing line from behind its southern shoulder, the smoke rolling east; the grey line across the hollow on the left.
   ['e', 14, -25.2, -27.6, 1.5, -24.5, -41, 0.14], ['e', 22, -22.2, -27.2, 1.35, -20.6, -40, 0.13], ['e', 33, -21.9, -28.6, 1.25, -20.9, -40, 0.12],
   // North of the town, behind the Eleventh Corps's line as Early's men come down on it.
@@ -20,7 +20,7 @@ export const VIEWS = [
   // The fishhook, the one wide view.
   ['o', 54, 10, 6, 92, 0.45, 0.66], ['o', 63, 9, 8, 80, 0.2, 0.6], ['o', 70, 8, 8, 66, 0.12, 0.52],
   // The Peach Orchard from behind the Third Corps's line, the grey lines coming out of the woods beyond.
-  ['e', 70, -7.6, 40.6, 1.5, -22, 42.5, 0.13], ['e', 78, -13.0, 40.6, 1.3, -26, 39.5, 0.12], ['e', 87, -9.4, 40.3, 1.8, -25, 38, 0.15],
+  ['e', 70, -8.2, 43.6, 1.45, -30, 41.6, 0.13], ['e', 78, -8.9, 43.2, 1.4, -30, 40, 0.13], ['e', 78, -9.9, 42.5, 1.5, -30, 37, 0.14], ['e', 87, -10.3, 42.7, 1.5, -30, 37, 0.14],
   // Little Round Top: above and behind Vincent's men, looking down the bare face at Hood's men among the boulders.
   ['r', 87, -10.1, 54.6, 21, 2.1, 0.46], ['r', 95.5, -10.1, 54.6, 20.7, 2.07, 0.47], ['r', 104, -10.6, 55.6, 21.5, 1.92, 0.5],
   // Dusk: the guns on Cemetery Hill as Early's men reach them; then Culp's Hill from its north foot, level with Greene's log walls on the steep face.
@@ -31,8 +31,8 @@ export const VIEWS = [
   ['o', 122, -17.25, 11, 12, -0.42, 0.17], ['o', 131.6, -17.2, 12.4, 11, -0.52, 0.17],
   // Behind the stone wall at the Angle, looking west, as the close-up does.
   ['o', 131.6, -0.4, 10.5, 18, 1.5, 0.25], ['o', 133, -1, 10.5, 19, 1.5, 0.25], ['o', 150, -2, 10.5, 21, 1.5, 0.26], ['o', 157, -3.5, 10.5, 20, 1.5, 0.25], ['o', 160, -7, 7, 14, 1.45, 0.2],
-  // 4 July, rain: beside the pike on Seminary Ridge as the wagons of wounded go west past us.
-  ['e', 160, -23.6, -41.0, 1.4, -40, -50, 0.13], ['e', 170, -24.8, -41.8, 1.15, -40, -50, 0.115],
+  // 4 July, rain: back from the pike on Seminary Ridge, a gun left behind in front, as the wagons of wounded go west over the ridge.
+  ['e', 160, -28.2, -37.8, 1.6, -36, -50, 0.14], ['e', 170, -27.6, -38.4, 1.3, -40, -52, 0.13],
 ].map(([kind, t, ...v]) => ({ t, ...(kind === 'e' ? from(...v) : kind === 'o' ? on(...v) : { x: v[0], z: v[1], dist: v[2], yaw: v[3], pitch: v[4] }) }));
 
 const NAMES = ['x', 'z', 'dist', 'pitch'], smooth = (u) => u * u * (3 - 2 * u);
