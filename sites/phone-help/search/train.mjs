@@ -1,9 +1,9 @@
-// Teaches the search: reads the example questions beside this file and writes public/data/search.json.
-//   node search/train.mjs          learn from every example and write the file (about 15 seconds)
+// Teaches the search: reads the example questions beside this file and writes public/data/search-*.json.
+//   node search/train.mjs          learn from every example and write the file (about two minutes)
 //   node search/train.mjs --check  hide a fifth of the questions at a time, to choose the limits in search.js without
 //                                  looking at test/questions.json, which nothing here ever reads
 import { readFileSync, writeFileSync } from 'node:fs';
-import { decide, features, LIMITS, loadIndex, setConcepts } from '../public/js/search.js';
+import { decide, features, LIMITS, loadIndex, SCRIPTS, scriptOf, setConcepts } from '../public/js/search.js';
 
 const at = (p) => new URL(p, import.meta.url);
 const rd = (p) => JSON.parse(readFileSync(at(p)));
@@ -14,7 +14,7 @@ const names = Object.keys(phrases);
 const examples = names.flatMap((n) => Object.values(phrases[n]).flat().map((q) => ({ q, want: [n] })));
 const asked = [1, 2, 3, 4].flatMap((i) => rd(`questions-${i}.json`)).map((x) => ({ ...x, want: [x.want].flat() }));
 
-export function learn(list, { rounds = 250, step = 0.3, shrink = 1e-3, sharp = 10 } = {}) {
+export function learn(list, { rounds = 250, step = 0.3, shrink = 1e-3, sharp = 10, least = 3 } = {}) {
   const docs = list.flatMap(({ q, want }) => want.filter((w) => names.includes(w)).map((w) => ({ f: features(q), y: names.indexOf(w) })));
   const seen = new Map();
   for (const d of docs) for (const k of d.f.keys()) seen.set(k, (seen.get(k) || 0) + 1);
@@ -47,11 +47,11 @@ export function learn(list, { rounds = 250, step = 0.3, shrink = 1e-3, sharp = 1
       W[j] -= rate * (m[j] / a) / (Math.sqrt(v2[j] / b) + 1e-4);
     }
   }
-  // One decimal is enough for the weights, and most then round to nothing.
+  // Whole fifths are enough for the weights. Anything under two fifths changes no answer and doubles the file.
   const pieces = kept.map((k, i) => {
-    const w = []; for (let c = 0; c < K; c++) { const n = Math.round(W[i * K + c] * sharp * 5) / 5; if (n) w.push(c, n); }
+    const w = []; for (let c = 0; c < K; c++) { const n = Math.round(W[i * K + c] * sharp * 5); if (Math.abs(n) >= least) w.push(c, n); }
     return `${k}\t${Math.round(rarity[i] * 10)}\t${w.join(' ')}`;
-  });
+  }).sort();
   return { names, pieces: pieces.join('\n') };
 }
 
@@ -69,7 +69,11 @@ if (process.argv.includes('--check')) {
   }
   console.log(JSON.stringify(marks));
 } else if (process.argv[1]?.endsWith('train.mjs')) {
-  const file = learn([...examples, ...asked]);
-  writeFileSync(at('../public/data/search.json'), JSON.stringify(file) + '\n');
-  console.log(`${file.pieces.split('\n').length} pieces learned from ${examples.length + asked.length} examples`);
+  const { pieces } = learn([...examples, ...asked]), all = pieces.split('\n');
+  for (const s of ['latn', ...Object.keys(SCRIPTS)]) {
+    const mine = all.filter((l) => scriptOf(l.split('\t')[0]) === s);
+    writeFileSync(at(`../public/data/search-${s}.json`), JSON.stringify({ names, pieces: mine.join('\n') }) + '\n');
+    console.log(`${s}: ${mine.length} pieces`);
+  }
+  console.log(`learned from ${examples.length + asked.length} examples`);
 }

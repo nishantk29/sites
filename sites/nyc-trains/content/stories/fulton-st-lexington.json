@@ -1,0 +1,62 @@
+{
+ "id": "sub:418",
+ "story": [
+  [
+   "The steamboat tiles",
+   "Look for the small ship pictures on the platform walls. They show the Clermont, the steamboat built by Robert Fulton, whose name is on the street and the station. Below each ship is a blue and green plaque with the letter F.",
+   [
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Half a station",
+   "This was the first of the Fulton Street stations. It opened on January 16, 1905, one stop past Brooklyn Bridge, and only the uptown side was in use. The downtown platform opened on June 12, when the line reached Wall Street.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Upside-down arches",
+   "The escalators from John Street run down through the Corbin Building, put up in 1889. They pass beneath rows of brick arches built upside down. The arches spread the building’s weight across the soil. They came into view when workers dug out the space for the escalators.",
+   [
+    "mta",
+    "record"
+   ]
+  ],
+  [
+   "The forgotten well",
+   "While making the Corbin Building’s foundations stronger, workers came upon an old well. In and around it they found a clay pipe with an eagle on the bowl, a case for eyeglasses, newspapers from 1889 and two books of stock trades from the 1880s.",
+   [
+    "nyt",
+    "arch"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, IRT Subway System Underground Interior, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Fulton Street station",
+   "https://en.wikipedia.org/wiki/Fulton_Street_station_(New_York_City_Subway)"
+  ],
+  "mta": [
+   "MTA, Fulton Transit Center project page",
+   "https://www.mta.info/project/fulton-transit-center"
+  ],
+  "record": [
+   "Architectural Record, Fulton Center, 2015",
+   "https://www.architecturalrecord.com/articles/7990-fulton-center-by-arup-grimshaw-page-ayres-cowley-and-hdr"
+  ],
+  "nyt": [
+   "The New York Times, on the Corbin Building, 2013",
+   "https://archive.nytimes.com/cityroom.blogs.nytimes.com/2013/06/02/spared-the-wreckers-an-ornate-1889-building-gets-a-second-life-downtown"
+  ],
+  "arch": [
+   "NYC Landmarks Preservation Commission, archaeology collections",
+   "https://archaeology.cityofnewyork.us/collection/map/john-street/project/fulton-street-transit-center-project-new-york-ny-2010"
+  ]
+ }
+}

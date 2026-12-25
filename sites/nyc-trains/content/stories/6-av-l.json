@@ -1,0 +1,35 @@
+{
+ "id": "sub:L02",
+ "story": [
+  [
+   "The first last stop",
+   "When the 14th Street tunnel opened in 1924, this was the end of the line. Trains ran from here under the East River to Montrose Avenue in Brooklyn. Local business groups asked for more, and in 1931 the line was carried on to 8th Avenue.",
+   [
+    "wiki",
+    "wiki8"
+   ]
+  ],
+  [
+   "Colors on the wall",
+   "The mosaic bands are the originals. They mix olive green, brown, ochre and tan with touches of blue, and small tablets show the number 6. Each underground stop from here to Bushwick-Aberdeen has its own color pattern.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 14th Street/Sixth Avenue station",
+   "https://en.wikipedia.org/wiki/14th_Street/Sixth_Avenue_station"
+  ],
+  "wiki8": [
+   "Wikipedia, 14th Street/Eighth Avenue station",
+   "https://en.wikipedia.org/wiki/14th_Street/Eighth_Avenue_station"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

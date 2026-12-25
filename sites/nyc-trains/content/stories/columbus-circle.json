@@ -1,0 +1,61 @@
+{
+ "id": "sub:125",
+ "story": [
+  [
+   "Ships on the walls",
+   "The 1 train platforms opened on October 27, 1904, with the city’s first subway. Look for the tile pictures of a sailing ship with a rope border. They stand for Christopher Columbus, whose name is on the circle above. The Grueby Faience Company made them.",
+   [
+    "lpc",
+    "museum"
+   ]
+  ],
+  [
+   "The test wall",
+   "This was one of the first stations to take shape. In 1901 tile companies put samples on its walls so officials could choose the subway’s decorations. The samples were later covered up. In 2010 a gap in the uptown wall showed one again, a mosaic made three years before the subway opened.",
+   [
+    "goth",
+    "padwee"
+   ]
+  ],
+  [
+   "The spare platform",
+   "When the Eighth Avenue platforms opened in 1932, the middle one was not used for trains. Subway workers sometimes played Christmas music on it. In the renovation that ended in 2012, it became a passage between the two sides of the 1 train.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Whirls and twirls",
+   "Sol LeWitt designed the bright wall of curves and stripes by the wide stairs. It is 53 feet wide and made of 250 porcelain tiles in six colors, each cut to fit. LeWitt approved the color samples before he died in 2007. The wall was finished in 2009.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, IRT Subway System Underground Interior, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "museum": [
+   "New York Transit Museum, Miles of Tiles",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2019/12/Miles-of-TilesPreandPost_COMBINED.pdf"
+  ],
+  "goth": [
+   "Gothamist, 1901 Subway Mosaic Unearthed, 2010",
+   "https://gothamist.com/arts-entertainment/1901-subway-mosaic-unearthed"
+  ],
+  "padwee": [
+   "Michael Padwee, Architectural Tiles in New York, 2012",
+   "https://tilesinnewyork.blogspot.com/2012/08"
+  ],
+  "wiki": [
+   "Wikipedia, 59th Street-Columbus Circle station",
+   "https://en.wikipedia.org/wiki/59th_Street%E2%80%93Columbus_Circle_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Whirls and Twirls",
+   "https://mta.info/agency/arts-design/collection/whirls-and-twirls-mta"
+  ]
+ }
+}

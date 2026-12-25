@@ -1,0 +1,48 @@
+{
+ "id": "sub:A32",
+ "story": [
+  [
+   "Why West",
+   "Most numbered stops in Manhattan do not say East or West. This one does because of Brooklyn. The city also planned a station at South 4th Street in Williamsburg, and did not want riders to mix up the two. Only an empty shell of that station was built.",
+   [
+    "vp",
+    "vp2",
+    "wiki",
+    "nyc"
+   ]
+  ],
+  [
+   "No door on 4th Street",
+   "You cannot leave the station onto West 4th Street. The ways out are at West 3rd and West 8th Streets. There were once entrances on West 4th too. A city photo from 1940 shows one, but it was removed some decades ago.",
+   [
+    "vp"
+   ]
+  ],
+  [
+   "The level that waited",
+   "The station has eight tracks on two levels. Trains began using the upper level on September 10, 1932. The lower level was built for a Sixth Avenue line that was not ready. It got its first trains on January 1, 1936, and trains heading uptown on December 15, 1940.",
+   [
+    "vp",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "vp": [
+   "Village Preservation, Mystery on West 4th Street, 2021",
+   "https://villagepreservation.org/2021/07/13/mystery-on-west-4th-street"
+  ],
+  "vp2": [
+   "Village Preservation, Mass transit history in our communities, 2022",
+   "https://villagepreservation.org/2022/09/15/moving-locals-aboveground-and-below"
+  ],
+  "nyc": [
+   "NYCuriosity, A century of New York above and below West 4th Street, 2026",
+   "https://www.nycuriosity.com/p/west-4th-street-station"
+  ],
+  "wiki": [
+   "Wikipedia, West Fourth Street-Washington Square station",
+   "https://en.wikipedia.org/wiki/West_Fourth_Street%E2%80%93Washington_Square_station"
+  ]
+ }
+}

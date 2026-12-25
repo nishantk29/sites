@@ -1,0 +1,64 @@
+{
+ "id": "sub:621",
+ "story": [
+  [
+   "The corkscrew",
+   "At most two-level stops on Lexington Avenue, one level is local and the other is express. Here the tracks twist. All uptown trains use the upper level and all downtown trains use the lower one. That helps sort the trains before the line splits in the Bronx.",
+   [
+    "corkscrew",
+    "wiki",
+    "ch4"
+   ]
+  ],
+  [
+   "Why downtown is deeper",
+   "The station opened on July 17, 1918. Scientific American explained that month why downtown trains got the deeper level. Most people rode downtown in the morning, it said, and walking down two flights of stairs was no great hardship.",
+   [
+    "corkscrew",
+    "wiki"
+   ]
+  ],
+  [
+   "Time capsules",
+   "The bronze triangles on the mezzanine are The Open Secret, by Houston Conwill. Installed in 1986, it was the first work the MTA’s art program ordered for the subway. Two of the pieces are time capsules about life in Harlem in the 1980s.",
+   [
+    "art",
+    "met"
+   ]
+  ],
+  [
+   "The Q is coming",
+   "The Second Avenue subway is being extended to a new station here, far below the platforms you use now. In September 2026 the state said it expects to finish the work by the fall of 2032.",
+   [
+    "gov",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "corkscrew": [
+   "Scientific American, July 27, 1918, on nycsubway.org",
+   "https://www.nycsubway.org/wiki/Opening_a_New_Link_of_New_York's_Vast_Subway_System_(1918)"
+  ],
+  "wiki": [
+   "Wikipedia, 125th Street station (IRT Lexington Avenue Line)",
+   "https://en.wikipedia.org/wiki/125th_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "ch4": [
+   "nycsubway.org, Progress of Construction; Features of New Work",
+   "https://www.nycsubway.org/wiki/Chapter_4:_Progress_of_Construction;_Features_of_New_Work"
+  ],
+  "art": [
+   "MTA Arts & Design, The Open Secret",
+   "https://mta.info/agency/arts-design/collection/open-secret"
+  ],
+  "met": [
+   "The Metropolitan Museum of Art, Reclaiming Ancient Egypt in Harlem, 2025",
+   "https://www.metmuseum.org/en/perspectives/reclaiming-ancient-egypt-in-harlem"
+  ],
+  "gov": [
+   "Governor of New York, press release, September 14, 2026",
+   "https://www.governor.ny.gov/news/governor-hochul-announces-mta-advances-final-construction-contract-second-avenue-subway-phase"
+  ]
+ }
+}
