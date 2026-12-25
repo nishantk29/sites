@@ -585,7 +585,7 @@ Reused code, fonts and data:
 
 An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Rubik and Instrument Serif are the only third-party faces.
 
-## Word ladder
+## Word Ladder
 
 `games/word-ladder`
 

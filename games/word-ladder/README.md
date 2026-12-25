@@ -1,4 +1,4 @@
-# Word ladder
+# Word Ladder
 
 Change one letter at a time, from a start word to an end word. Every step must be a real word from the list. Solo, daily plus unlimited practice, offline PWA.
 
