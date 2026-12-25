@@ -13,7 +13,7 @@ const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public')
 const front = { turn: 2.6, back: 5.2, high: 1.6, look: 1.2, past: 6, zoom: 0.15 };
 // the file, the track, the second it is taken, which place in the race it looks at, and where the camera stands
 const SHOTS = [
-  { file: 'table', id: 'market', at: 12, w: 1200, h: 1000, pose: { ...front, zoom: 0.5, look: 1.5 } },
+  { file: 'table', id: 'crescent', at: 12, place: 1, w: 1200, h: 1000, pose: { ...front, zoom: 0.5, look: 1.35 } },
   { id: 'dairy', at: 12 }, { id: 'market', at: 24 }, { id: 'crescent', at: 12 }, { id: 'canal', at: 10, place: 1 }, { id: 'yard', at: 6 }, { id: 'hill', at: 24 }, { id: 'roof', at: 12 }, { id: 'icehouse', at: 6 }, { id: 'under', at: 12 }, { id: 'tram', at: 30 }, { id: 'pier', at: 6 }, { id: 'ring', at: 12 },
 ].map((q) => ({ file: q.id, w: 960, h: 600, place: 2, pose: front, ...q }));
 for (const [i, c] of CARTS.entries()) SHOTS.push({ file: `cart-${c.id}`, id: 'pier', at: 9, until: 70, cart: i, w: 640, h: 480, pose: { turn: 2.35, back: 3.7, high: 1.35, look: 0.85, past: 3, zoom: 0.35 } });

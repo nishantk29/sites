@@ -88,10 +88,10 @@ const stable = (value, onpick, has = {}) => h('fieldset', { class: 'er-carts' },
   h('img', { src: `/art/cart-${c.id}.webp`, alt: '', width: 480, height: 360 }), h('span', { class: 'er-cart__name' }, c.name), h('span', { class: 'er-cart__words' }, has[i] ? `${has[i]} has this one` : `${c.item} ${c.what}.`))));
 
 function roomScreen() {
-  const S = party.S, v = S.view, wrap = (...kids) => h('main', { class: 'er-page er-room', id: 'main', tabindex: '-1' }, ...kids), back = async () => { party.clearError(); await stack.reset(); show('home'); };
+  const S = party.S, v = S.view, wrap = (...kids) => h('main', { class: 'er-page er-room', id: 'main', tabindex: '-1' }, ...kids), back = async () => { party.clearError(); await stack.reset(); show('friends'); stack.push('friends'); };
   if (!v) {
-    if (partyMode === 'join') return wrap(h('h1', {}, 'Join a race'), joinStep({ code: linkCode, name: party.savedName(), busy: S.busy, error: S.error, onSubmit: (c, n) => party.join(c, n), onBack: back }), button('Host a race instead', 'secondary', () => { partyMode = 'host'; show('room'); }));
-    return wrap(h('h1', {}, 'Race your friends'), hostStep({ title: 'Your name', name: party.savedName(), busy: S.busy, error: S.error, note: 'Everyone drives on their own phone and joins with a code. It needs an internet connection.', submitLabel: 'Make a room', onSubmit: (n) => party.host(n), onBack: back }), button('Join with a code', 'secondary', () => { partyMode = 'join'; show('room'); }));
+    if (partyMode === 'join') return wrap(h('h1', {}, 'Join a race'), joinStep({ code: linkCode, name: party.savedName(), busy: S.busy, error: S.error, onSubmit: (c, n) => party.join(c, n), onBack: back }));
+    return wrap(h('h1', {}, 'Host a race'), hostStep({ title: 'Your name', name: party.savedName(), busy: S.busy, error: S.error, note: 'Everyone drives on their own phone and joins with a code. It needs an internet connection.', submitLabel: 'Make a room', onSubmit: (n) => party.host(n), onBack: back }));
   }
   const g = v.game, seat = g?.seats.find((q) => q.id === v.me.id);
   if (v.phase === 'play' && g && !g.kinds && !v.me.waiting) {
@@ -118,7 +118,7 @@ const screens = {
       primary: { label: !begun ? 'Start' : all ? 'Race again' : `Race ${TRACKS[i].name}`, act: 'play' }, secondary: [{ label: 'Race your friends', act: 'friends' }, { label: 'Choose a track', act: 'tracks' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="play"]').addEventListener('click', () => { track = i; alone = false; go('carts'); });
-    main.querySelector('[data-act="friends"]').addEventListener('click', () => { partyMode = 'host'; linkCode = null; go('room'); });
+    main.querySelector('[data-act="friends"]').addEventListener('click', () => go('friends'));
     main.querySelector('[data-act="tracks"]').addEventListener('click', () => go('tracks'));
     return main;
   },
@@ -137,6 +137,10 @@ const screens = {
     const t = TRACKS[track], q = progress.of(t.id), all = progress.all, words = h('p', {}), tell = () => { words.textContent = alone ? (q.own ? `Just you and your best run, ${time(q.own)}.` : 'Just you and the road. Your best run is kept to race against.') : t.line; paceRow.hidden = alone; };
     const paceRow = paces(all.pace, (k) => { all.pace = k; progress.write(); }), who = choose('Against', 'er-against', [['race', 'Five drivers'], ['alone', 'My own best run']], alone ? 'alone' : 'race', (k) => { alone = k === 'alone'; tell(); }); tell();
     return h('main', { class: 'er-page er-setup', id: 'main', tabindex: '-1' }, h('div', { class: 'er-setup__head' }, h('h1', {}, t.name), words), stable(cartOf(all.cart), (i) => { all.cart = CARTS[i].id; progress.write(); }), h('div', { class: 'er-setup__go' }, who, paceRow, button('Race', 'primary', () => race(track))));
+  },
+  friends() {
+    const room = (mode) => { partyMode = mode; linkCode = null; go('room'); };
+    return h('main', { class: 'er-page er-friends', id: 'main', tabindex: '-1' }, h('img', { class: 'er-wait', src: '/art/under.webp', alt: '', width: 960, height: 600 }), h('div', { class: 'er-friends__words' }, h('h1', {}, 'Race your friends'), h('p', {}, 'Up to four of you, each driving on your own phone. Put the race on a TV or a laptop as well if you have one.'), h('div', { class: 'er-actions' }, button('Host a race', 'primary', () => room('host')), button('Join with a code', 'secondary', () => room('join')))));
   },
   room: roomScreen,
 };
