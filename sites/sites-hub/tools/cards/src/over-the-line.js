@@ -8,7 +8,7 @@ export function mount(canvas) {
   return card((width, height) => {
     let box = { left: 0, top: 0, width, height };
     canvas.getBoundingClientRect = () => box; // the canvas is not on the page, so it has no size there
-    const scene = createScene(canvas);
+    const scene = createScene(canvas, { turf: true });
     let done = -1;
     return {
       draw(t) {

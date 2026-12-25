@@ -10,7 +10,7 @@ page({
   preload: '/fonts/zen-antique-subset-400-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Midway</h1><p>4 June 1942, Pacific Ocean. The strategy: set a trap.</p><p class="hour" id="hour" aria-hidden="true">4:30 am</p></div>
+<div class="title"><h1>Midway</h1><p>4 June 1942, off Midway Atoll in the Pacific Ocean. The strategy: set a trap.</p><p class="hour" id="hour" aria-hidden="true">4:30 am</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print of the open sea. Two fleets and their aircraft move across it from before sunrise to night. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>

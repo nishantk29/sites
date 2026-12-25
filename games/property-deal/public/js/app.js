@@ -41,10 +41,19 @@ const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
 guardLeave({ inProgress: () => session !== null && !session.game.over });
 
-const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
+// New game is in the menu from the first card to the last. It opens the setup screen; the game on the table stays saved
+// until the new cards are dealt, so changing your mind loses nothing.
+const menuFor = (over) => ({
+  items: ['home', 'help', 'end'],
+  labels: { end: 'End game' },
+  extra: [{ id: 'fresh', label: 'New game', confirm: !over }],
+  confirm: { fresh: { title: 'Start a new game?', body: 'This game stays saved until you deal the new one.', ok: 'New game', cancel: 'Keep playing' } },
+});
 
+// A finished game is over, not something to resume.
 function persist() {
-  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, log: session.log, shownFor: null });
+  if (session?.game.over) saved.clear();
+  else if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, log: session.log, shownFor: null });
 }
 
 function startGame(mode, names, skin = DEFAULT_SKIN) {
@@ -66,12 +75,14 @@ function startGame(mode, names, skin = DEFAULT_SKIN) {
   go('play');
 }
 
-function resumeGame() {
+// Picks the saved game up again. False when there is none.
+function restore() {
   const rec = saved.load();
-  if (!rec || !rec.game) return go('home');
+  if (!rec || !rec.game) return false;
   session = { game: rec.game, mode: rec.mode, names: rec.names, skin: isSkin(rec.skin) ? rec.skin : DEFAULT_SKIN, humans: rec.mode === 'bot' ? [0] : rec.names.map((_, i) => i), shownFor: null, message: '', log: Array.isArray(rec.log) ? rec.log : [], ...freshUi() };
-  go('play');
+  return true;
 }
+function resumeGame() { go(restore() ? 'play' : 'home'); }
 
 // Per-view state that is never saved: the selected card, discard picks, and undo history for this turn.
 function freshUi() {
@@ -152,7 +163,8 @@ const screens = {
       title: 'Rooftops',
       tagline: 'Build a town from cards, charge your neighbours rent, and be first to raise your roofs.',
       emblem: emblem('property-deal'),
-      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
+      // With a game to resume there are two ways in; the facts step aside so both are on a small phone's first screen.
+      facts: resume ? [] : ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
       steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank coins and charge rent' }, { icon: 'house', text: 'Finish quarters for roofs' }],
       primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
@@ -202,7 +214,8 @@ const screens = {
     drawNames();
     return h('main', { class: 'screen pd-setup', id: 'main' },
       h('h1', { class: 'pd-h1' }, 'Set up the game'),
-      last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
+      saved.has() ? h('p', { class: 'f-text' }, 'Dealing replaces your saved game.')
+        : last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
       modeButtons,
       h('div', { class: 'pd-field' }, h('span', { class: 'f-text', id: 'pd-seats-label' }, 'How many seats'), count),
       levelBox(),
@@ -594,19 +607,22 @@ function resultScreen() {
       h('p', { class: 'f-text' }, why),
       h('div', { class: 'pd-options' },
         btn('Play again', again),
-        btn('Change players', () => { saved.clear(); session = null; go('setup'); }, 'secondary'))),
+        btn('Change players', () => { saved.clear(); go('setup'); }, 'secondary'))),
     h('ul', { class: 'pd-opps', 'aria-label': 'Final sets' }, ...g.players.map((p, i) => h('li', { class: `pd-opp${i === g.winner ? ' pd-opp--turn' : ''}` },
       h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)), h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(p))}`)),
       town(i, { detail: false })))));
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
+// Away from the table there is no game in hand (it is saved after every move), so a computer still thinking can't draw its
+// move over the setup screen, and Back to the table picks the saved game up again.
 function show(name) {
-  if (name === 'home') session = null;
+  if (name !== 'play') session = null;
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
-  app.replaceChildren(screens[name]());
+  if (name === 'play' && !session) restore();
+  if (name === 'play') draw();
+  else app.replaceChildren(screens[name]());
   window.scrollTo(0, 0);
-  if (name === 'play') scheduleBot();
 }
 function go(name) {
   show(name);
@@ -619,8 +635,8 @@ function draw() {
   screen.prepend(bar);
   app.replaceChildren(screen);
   markSeen();
-  mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: !session?.game.over, roundOver: session?.game.over }),
-    on: { home: () => { session = null; show('home'); stack.reset(); }, newRound: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
+  mountMenu({ mount: bar, config: menuFor(session.game.over), stack, ctx: () => ({ inProgress: !session?.game.over }),
+    on: { home: () => { session = null; show('home'); stack.reset(); }, fresh: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
   scheduleBot();
   const log = app.querySelector('.pd-ticker');
   if (log) log.scrollTop = log.scrollHeight;

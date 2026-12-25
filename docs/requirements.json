@@ -2169,6 +2169,78 @@
       "check": "games/early-round/test/tracks.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-243",
+      "rule": "Build a Dubai driving stretch first, after the five new games, drivable on phone and laptop",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/drive.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-244",
+      "rule": "Keep the driving game off the Game Night front page until the owner says",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/app.json",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-245",
+      "rule": "Leave the Burj Khalifa out of the driving game until the owner decides",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/data.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-246",
+      "rule": "Homepage pictures sit straight on their panel's colour: no frame, card edge or filled rectangle",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-247",
+      "rule": "Each homepage panel says which country or place its site covers where that matters; Health Care says United States only",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-248",
+      "rule": "Power's front page is one line of current: one cable runs from the magnet past every section to the wall socket, clear of the words, on phones and laptops",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/filings.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-249",
+      "rule": "Over the Line's page is one goal line from top to bottom, and pressing a claim rolls its ball short of the line, onto it or over it to match the answer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-250",
+      "rule": "Every battle page names the country or sea the battle was fought in, in the line under its title",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

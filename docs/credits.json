@@ -659,6 +659,46 @@
    "note": "The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
   },
   {
+   "app": "games/right-of-way",
+   "title": "Right of Way",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Map data © OpenStreetMap contributors",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "Overture Maps Foundation, map release 2026-12-16",
+     "url": "https://docs.overturemaps.org/attribution/",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "Microsoft Global ML Building Footprints",
+     "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "TomTom road data, through Overture",
+     "url": "https://www.tomtom.com/",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    }
+   ],
+   "note": "The game, its drawing, rules and code are original. The city is built from the free map data listed here; the map file the game loads (/data/dubai.json) is shared under the same Open Database License."
+  },
+  {
    "app": "games/slack-tide",
    "title": "Slack Tide",
    "inspiredBy": [],

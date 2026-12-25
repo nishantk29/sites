@@ -363,5 +363,16 @@ window.GAMES = [
     about: "Six delivery carts, twelve tracks and a city that wakes up as you race through it. What you carry is what you race with, and it weighs you down until you use it. Race the computer, your own best run, or up to three friends on their own phones.",
     color: "#2C3368", ink: "#FFF6E6",
     mark: '<path d="M9 33a15 15 0 0 1 30 0M24 33V22M24 33l-8-7M24 33l8-7M5 36h38M16 43h16M24 11V5M11 17l-5-4M37 17l5-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  },
+  {
+    id: "rightofway", visible: false, kind: "game",
+    name: "Right of Way",
+    href: "https://rightofway.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Drive Sheikh Zayed Road past the towers of Dubai.",
+    about: "A driving game. Take your car down Sheikh Zayed Road from the Trade Centre to the Downtown turn-off, through traffic, in a city built from free maps.",
+    color: "#F0A23B", ink: "#1B1A17",
+    mark: '<path d="M19 12h10l13 28H6z"/><path d="M22.800 17h2.400l.4 6h-3.200zM22.300 28h3.400l.6 9h-4.600z" fill="#F0A23B"/>'
   }
 ];

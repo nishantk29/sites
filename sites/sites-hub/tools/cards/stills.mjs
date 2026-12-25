@@ -8,13 +8,13 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 // the second to photograph, and whether the art has a dark look of its own, and the quality (thousands of tiles need less)
-const SHOTS = { 'nyc-trains': [5.4, true, 0.6], reelmap: [1, true], battles: [9, false, 0.5], power: [1, true], 'over-the-line': [8.5, true] };
+const SHOTS = { 'nyc-trains': [5.4, true, 0.5], reelmap: [1, true], battles: [9, false, 0.5], power: [1, false, 0.6], 'over-the-line': [8.5, true], 'health-care': [8.6, false, 0.86] };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 
 const server = http.createServer((ask, answer) => {
-  const site = ask.url.match(/^\/([a-z-]+)\.js$/)?.[1];
+  const [, site, file] = ask.url.match(/^\/([a-z-]+)\/([a-z-]+\.js)$/) ?? [];
   answer.writeHead(200, { 'content-type': SHOTS[site] ? 'text/javascript' : 'text/html' });
-  answer.end(SHOTS[site] ? fs.readFileSync(at(`../../../${site}/public/art/card.js`)) : '<!doctype html>');
+  answer.end(SHOTS[site] ? fs.readFileSync(at(`../../../${site}/public/art/${file}`)) : '<!doctype html>');
 }).listen(0);
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const tab = await browser.newPage();
@@ -31,11 +31,11 @@ await tab.goto(`http://localhost:${server.address().port}/`);
 for (const site of wanted) for (const dark of SHOTS[site][1] ? [false, true] : [true]) {
   const url = await tab.evaluate(async ([name, night, seconds, quality]) => {
     document.documentElement.dataset.theme = night ? 'dark' : 'light';
-    const canvas = document.createElement('canvas'), show = (await import(`/${name}.js`)).mount(canvas, { dark: night }), out = document.createElement('canvas');
+    const canvas = document.createElement('canvas'), show = (await import(`/${name}/card.js`)).mount(canvas, { dark: night }), out = document.createElement('canvas');
     show.size(1024, 683, 1);
-    if (!(await show.start())) throw new Error(`${name} did not draw`);
+    if ((await show.start()) === false) throw new Error(`${name} did not draw`);
     turnTo(performance.now() + seconds * 1000);
-    out.width = 960; out.height = 640; out.getContext('2d').drawImage(canvas, 0, 0, 960, 640);
+    out.width = 720; out.height = 480; out.getContext('2d').drawImage(canvas, 0, 0, 720, 480); // the clear parts make a file heavy, so no larger than it is shown
     show.destroy();
     return out.toDataURL('image/webp', quality);
   }, [site, dark, SHOTS[site][0], SHOTS[site][2] ?? 0.84]);
