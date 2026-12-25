@@ -39,7 +39,7 @@ test('deploy is blocked until the tests pass', () => {
 test('wears the kit top bar and footer, and builds home from the kit template', () => {
   for (const page of ['public/index.html', 'public/help.html', 'public/404.html']) {
     const html = read(page);
-    assert.match(html, /<!-- gk-header \{"name":"Beeswax","menu":true\} -->/, page);
+    assert.match(html, /<!-- gk-header \{"name":"Early Round","menu":true\} -->/, page);
     assert.match(html, /<!-- gk-footer \{"sites":true\} -->/, page);
     assert.doesNotMatch(html, /All games/, page);
   }

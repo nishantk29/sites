@@ -343,14 +343,25 @@ window.GAMES = [
     mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
   },
   {
+    id: "wards", visible: false, kind: "game",
+    name: "Wards",
+    href: "https://wards.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Solve twelve great locks from the inside.",
+    about: "An adventure inside twelve great locks. Pull levers, turn whole floors, find your tools and face the warden at the heart of each lock.",
+    color: "#2A1218", ink: "#FFF6E0",
+    mark: '<path d="M24 5a13 13 0 0 1 7.500 23.600L35.500 43h-23l4-14.400A13 13 0 0 1 24 5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 14v12M19 18h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+  },
+  {
     id: "earlyround", visible: false, kind: "game",
     name: "Early Round",
     href: "https://earlyround.hatethespurs.com",
-    players: "2-8 players", min: 2, max: 8,
-    situations: ["living-room"], styles: ["one-phone"],
+    players: "1-4 players", min: 1, max: 4,
+    situations: ["on-the-go", "living-room"], styles: ["one-phone", "own-phones"],
     tag: "Race your delivery cart home before the city wakes.",
-    about: "Race your delivery cart home before the city wakes.",
-    color: "#E2643C", ink: "#111113",
-    mark: '<circle cx="24" cy="24" r="16"/>'
+    about: "Six delivery carts, twelve tracks and a city that wakes up as you race through it. What you carry is what you race with, and it weighs you down until you use it. Race the computer, your own best run, or up to three friends on their own phones.",
+    color: "#2C3368", ink: "#FFF6E6",
+    mark: '<path d="M9 33a15 15 0 0 1 30 0M24 33V22M24 33l-8-7M24 33l8-7M5 36h38M16 43h16M24 11V5M11 17l-5-4M37 17l5-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
   }
 ];

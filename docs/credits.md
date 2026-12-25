@@ -7,7 +7,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
-- `games/early-round`
 - `games/four-groups`
 - `games/imposter-night`
 - `games/odd-card`
@@ -172,13 +171,13 @@ Placeholder: the folder has only a README, with no game code yet.
 
 Inspired by:
 
-- None recorded.
+- Kart racing games (game)
 
 Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
 ## Eights Wild
 
@@ -506,6 +505,20 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The storyteller's three statements, one lie, and the guessing round follow the party game.
+
+## Wards
+
+`games/wards`
+
+Inspired by:
+
+- Top-down adventure games with dungeons (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.
 
 ## Waystone
 

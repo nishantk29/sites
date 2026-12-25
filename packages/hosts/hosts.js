@@ -34,6 +34,7 @@ export const APPS = {
   'games/table-questions': { canonical: 'tablequestions.hatethespurs.com', old: ['table.hatethespurs.com'] },
   'games/table-tools': { canonical: 'tabletools.hatethespurs.com', old: [] },
   'games/two-truths': { canonical: 'twotruths.hatethespurs.com', old: ['truths.hatethespurs.com'] },
+  'games/wards': { canonical: 'wards.hatethespurs.com', old: [] },
   'games/waystone': { canonical: 'waystone.hatethespurs.com', old: [] },
   'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },
   'games/word-ladder': { canonical: 'wordladder.hatethespurs.com', old: [] },

@@ -4,7 +4,6 @@
   "games/code-duel",
   "games/council-night",
   "games/deduce",
-  "games/early-round",
   "games/four-groups",
   "games/imposter-night",
   "games/odd-card",
@@ -265,9 +264,14 @@
   {
    "app": "games/early-round",
    "title": "Early Round",
-   "inspiredBy": [],
+   "inspiredBy": [
+    {
+     "name": "Kart racing games",
+     "kind": "game"
+    }
+   ],
    "reusedCode": [],
-   "note": "Game rules and code are original."
+   "note": "A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
    "app": "games/eights-wild",
@@ -745,6 +749,18 @@
     }
    ],
    "note": "The storyteller's three statements, one lie, and the guessing round follow the party game."
+  },
+  {
+   "app": "games/wards",
+   "title": "Wards",
+   "inspiredBy": [
+    {
+     "name": "Top-down adventure games with dungeons",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks."
   },
   {
    "app": "games/waystone",
