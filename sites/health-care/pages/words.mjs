@@ -84,7 +84,7 @@ export default {
   description: 'Plain definitions of insurance, billing, hospital and legal terms used in American health care.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<h1>The words</h1>
+<h1>US health care words</h1>
 <p class="hc-lede">What the terms on a bill, a plan and a ward round mean. Search, or read down the list.</p>
 <p class="hc-find" data-find hidden><label for="q">Find a term</label><input id="q" type="search" autocomplete="off" placeholder="deductible, DRG, fellow"></p>
 <p data-count role="status"></p>

@@ -35,7 +35,7 @@ export default {
   description: 'The routes into medicine, dentistry and nursing in the US: years, exams, licenses, costs and loan limits.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<h1>Becoming a doctor, dentist or nurse</h1>
+<h1>Becoming a doctor, dentist or nurse in the US</h1>
 <p class="hc-lede">Each route ends the same way: an accredited program, a national exam, and a license from a state.</p>
 ${chart}
 </div></section>

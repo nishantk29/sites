@@ -41,7 +41,7 @@ export default {
   description: 'An invented example that follows one injury through the emergency room, a specialist and the bill, with every sum shown.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<h1>One broken wrist, from visit to bill</h1>
+<h1>One broken wrist in the US, from visit to bill</h1>
 <p class="hc-lede">Maya is invented, and so are the prices. They are round numbers to show how a bill is worked out. Change the situation and watch the sums move.</p>
 ${hero}
 <p>Plan used: a ${money(DEDUCTIBLE)} deductible (the 2026 average for workers with a single plan that has one), then 20% coinsurance. All providers are in the network.</p>

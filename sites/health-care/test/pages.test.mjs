@@ -49,3 +49,10 @@ test('the example year of care follows its stated plan', () => {
   assert.equal(youPay(6000), 2764);
   assert.equal(youPay(40000), 6000);
 });
+
+test('every section page names the United States in its main heading', () => {
+  for (const path of ['', 'visit/', 'paying/', 'care/', 'drugs/', 'rules/', 'training/', 'fields/', 'words/']) {
+    const html = readFileSync(new URL(`../public/${path}index.html`, import.meta.url), 'utf8');
+    assert.match(html.match(/<h1>(.*?)<\/h1>/s)[1], /\bUS\b|United States/, `/${path}`);
+  }
+});

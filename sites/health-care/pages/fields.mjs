@@ -17,7 +17,7 @@ export default {
   description: 'What students study, the medical and dental specialties with their training lengths, nursing specialties, and the other health professions.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<h1>Areas of study</h1>
+<h1>Areas of medical study in the US</h1>
 <p class="hc-lede">First the shared sciences, then a field. Physicians choose a specialty; the longest training is more than twice the shortest.</p>
 ${chart}
 <p>Bars show the minimum years after medical school. Preventive medicine, medical genetics, nuclear medicine, allergy and immunology, colon and rectal surgery and thoracic surgery have their own boards and routes. The 24 member boards of the American Board of Medical Specialties certify 38 specialties and 90 subspecialties; osteopathic boards certify too.</p>

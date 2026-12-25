@@ -22,7 +22,7 @@ const nav = (current) => `<nav class="hc-sections" aria-label="Pages"><ul>${SECT
 
 // Each page ends with what the site is not, and a way on to the next page.
 const NEXT = { '/': ['/visit/', 'coral', 'One broken wrist, from visit to bill'], '/visit/': ['/paying/', 'sky', 'Who pays, and how'], '/paying/': ['/care/', 'mint', 'Where care happens'], '/care/': ['/drugs/', 'amber', 'Follow a drug'], '/drugs/': ['/rules/', 'coral', 'Rules and cost'], '/rules/': ['/training/', 'lilac', 'Becoming a doctor, dentist or nurse'], '/training/': ['/fields/', 'sky', 'Areas of study'], '/fields/': ['/words/', 'mint', 'The words'], '/words/': ['/visit/', 'coral', 'One broken wrist, from visit to bill'] };
-const ending = (path) => { const n = NEXT[path]; return n ? `<p class="hc-note">This site explains how the system works. It is not medical, legal or insurance advice. In an emergency, call 911.</p>
+const ending = (path) => { const n = NEXT[path]; return n ? `<p class="hc-note">This site covers the United States only. It is not medical, legal or insurance advice. In an emergency, call 911.</p>
 <a class="hc-next m-${n[1]}" href="${n[0]}"><span>Next</span><b>${n[2]}</b></a>
 </main>` : '</main>'; };
 
@@ -61,4 +61,4 @@ ${script || path ? '<script type="module" src="/js/app.js"></script>\n' : ''}<!-
 }
 
 for (const p of [home, visit, paying, care, drugs, rules, training, fields, words, help]) page(p);
-page({ file: '404.html', title: 'Page not found - Health Care', description: 'This page is not here.', main: '<main id="main" class="nk-textpage"><h1>Page not found</h1><p>There is nothing at this address. <a href="/">See how the system works</a>.</p></main>' });
+page({ file: '404.html', title: 'Page not found - US Health Care', description: 'This page is not here.', main: '<main id="main" class="nk-textpage"><h1>Page not found</h1><p>There is nothing at this address. <a href="/">See how the system works</a>.</p></main>' });
