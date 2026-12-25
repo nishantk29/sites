@@ -75,6 +75,15 @@ These pieces are not, because they are zone or account settings rather than Work
 
 Changing any of these is a dashboard change, so it needs Nishant's yes first.
 
+## The daily request limit
+
+The Cloudflare account is on the free plan: 100,000 Worker requests a day across every site and game together, reset at midnight UTC. Over it, any address that runs a Worker answers with Cloudflare's error 1027 until the reset (this took most sites down on 2026-12-25). Files served without running a Worker are free, unlimited and keep working.
+
+- A site with no server code has no `main` in `wrangler.jsonc`. Its headers are in `public/_headers` and its old addresses in `public/_redirects`.
+- An app that needs code for some paths lists only those in `assets.run_worker_first`, such as `["/api/*", "/ws/*"]`, with `"not_found_handling": "404-page"` so that requests for files that don't exist don't run it either. Never `true`.
+- `_headers` applies to files only. An answer made by the Worker sets its own headers.
+- Test on `wrangler dev`, not the live site, and keep live checks to a few page loads.
+
 ## Service-worker stamps
 
 A game's service worker names its cache after `VERSION`. When any file changes, `VERSION` must change, or installed apps keep the old files.

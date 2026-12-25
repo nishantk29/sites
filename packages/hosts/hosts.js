@@ -1,6 +1,7 @@
 // Every app's public address, in one place. Each app's canonical host matches its name (Nishant, 2026-12-09).
 // The old hosts stay attached to the same Worker so saved links, QR codes and installed home-screen apps keep
-// working: a page load on an old host gets a 301 to the same path on the new host, while room, API and
+// working: a page load on an old host goes to the same path on the new host (a line in the page itself where the page
+// is served as a file, a 301 from redirectOldHost where the Worker answers), while room, API and
 // WebSocket calls are still served on the old host so a game already running there doesn't drop.
 
 export const APPS = {

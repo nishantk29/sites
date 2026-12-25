@@ -10,7 +10,7 @@ A one-page directory of small sites by Hate the Spurs, served at https://sites.h
 - 3D scene: `tools/stage/src` holds one file per object, and `panel.js` for a site that shows its own art, laid straight on the panel's colour with no frame or card behind it. `tools/cards` bundles that art, moving, into each site's `public/art/card.js` (`node tools/cards/build.mjs`, then `stills.mjs`); `scripts/card-art.test.mjs` fails when a site changes its art and the copy is stale. `node tools/stage/build.mjs` (after `npm i` in `tools/stage`) writes `public/stage-3d.js`, and `node tools/stage/stills.mjs` renders the pictures in `public/art`. The pictures are what you see without JavaScript, without WebGL or with reduced motion; `public/stage.js` fetches the scene only otherwise.
 - `npm run build`: writes `public/index.html` from the data. `npm test` builds first, then runs the checks.
 - `public/ds/`: a pinned copy of the shared nk design system (see `public/ds/ds.lock`). Don't edit it here; change the design-system repo, tag it, then copy it in.
-- `src/worker.js`: serves the assets with security headers (strict CSP: everything is self-hosted).
+- `public/_headers`: the security headers (strict CSP: everything is self-hosted). No Worker code runs.
 - Deploy: `npx wrangler deploy` (workers.dev and preview URLs are off; custom domain in `wrangler.jsonc`).
 
 ## Add a site

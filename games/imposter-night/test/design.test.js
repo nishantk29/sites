@@ -151,7 +151,7 @@ test('Worker config: a SQLite Durable Object room, the imposternight domain (imp
   assert.deepEqual(j.migrations, [{ tag: 'v1', new_sqlite_classes: ['Room'] }]);
   assert.deepEqual(j.routes, [{ pattern: 'imposternight.hatethespurs.com', custom_domain: true }, { pattern: 'imposter.hatethespurs.com', custom_domain: true }]);
   assert.equal(j.workers_dev, false);
-  assert.equal(j.assets.not_found_handling, undefined, 'the Worker must see /api and /ws');
+  assert.deepEqual(j.assets.run_worker_first, ['/api/*', '/ws/*'], 'the Worker must see /api and /ws, and nothing else');
   // The room server is the shared one (packages/rooms), around this game's room.js; the old address still redirects.
   const w = readFileSync(join(ROOT, 'src/worker.js'), 'utf8');
   assert.match(w, /roomWorker\(\{ routes: \(request\) => redirectOldHost\(request\) \}\)/);

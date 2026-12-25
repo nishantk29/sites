@@ -1,6 +1,6 @@
 # Power
 
-Live at https://power.hatethespurs.com (custom domain on the Worker; workers.dev is off).
+Live at https://power.hatethespurs.com (custom domain; workers.dev is off). The site is files only, with no Worker code, so visits don't count toward the daily request limit (`docs/deploying.md`): `public/_headers` holds the security headers and `public/_redirects` the old addresses.
 
 How the US power system works, from the plant to your plug.
 
@@ -23,7 +23,7 @@ Every page but the plant pages opens with the same row of section links (`.pw-se
 
 ## Other languages
 
-The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.json` says so with `englishOnly`; a deploy builds `dist/` from `public/` alone, and the Worker sends old `/es/`, `/de/`, `/zh-Hans/`, `/ar/` and `/hi/` addresses to the English page. The draft translations stay in `i18n/`, unused; remove `englishOnly` and the Worker's redirect to bring them back.
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.json` says so with `englishOnly`; a deploy builds `dist/` from `public/` alone, and `public/_redirects` sends old `/es/`, `/de/`, `/zh-Hans/`, `/ar/` and `/hi/` addresses to the English page. The draft translations stay in `i18n/`, unused; remove `englishOnly` and those redirects to bring them back.
 
 - `i18n/site.json`: which pages are translated. `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
 - After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` at the repo root rebuilds the Arabic, Hindi and Chinese fonts.

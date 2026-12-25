@@ -35,8 +35,8 @@ test('the head script is the one place that reads the choice: cookie first, loca
   assert.doesNotMatch(themeButton('nk-').replace(/<svg[\s\S]*?<\/svg>/g, ''), /[A-Za-z]{3,}\s*<\/button>/, 'icon only: no label text');
 });
 
-test('the Workers whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
-  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js']) {
+test('the sites whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
+  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/public/_headers', 'sites/promise-tracker/public/_headers', 'sites/reelmap/public/_headers']) {
     assert.ok(read(f).includes(THEME_SCRIPT_HASH), `${f} needs ${THEME_SCRIPT_HASH} in script-src (packages/foundation/theme-hash.mjs)`);
   }
 });

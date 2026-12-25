@@ -120,7 +120,7 @@ test('Worker config: a SQLite Durable Object room, the clueboard domain, no work
   assert.deepEqual(j.durable_objects.bindings, [{ name: 'ROOM', class_name: 'Room' }]);
   assert.deepEqual(j.migrations, [{ tag: 'v1', new_sqlite_classes: ['Room'] }]);
   assert.equal(j.routes[0].pattern, 'clueboard.hatethespurs.com'); assert.equal(j.workers_dev, false);
-  assert.equal(j.assets.not_found_handling, undefined, 'the Worker must see /api and /ws');
+  assert.deepEqual(j.assets.run_worker_first, ['/api/*', '/ws/*'], 'the Worker must see /api and /ws, and nothing else');
   const w = readFileSync(join(ROOT, 'src/worker.js'), 'utf8');
   assert.match(w, /acceptWebSocket/); assert.match(w, /\/404\.html/); assert.match(w, /status: 404/);
   assert.match(w, /serializeAttachment/);

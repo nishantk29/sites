@@ -9,5 +9,6 @@
     { "pattern": "codebreaker.hatethespurs.com", "custom_domain": true }
   ],
   // Solo game: static files only, no Durable Object, no database.
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" }
+  // Only this path runs the Worker (and counts toward the free request limit, docs/deploying.md).
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/healthz"] }
 }
