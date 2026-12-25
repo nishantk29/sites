@@ -37,7 +37,7 @@ export function stage(army, sets, soften, lights) {
   function burn(x, z, since, lasts, size, seed, plume, long = 0, hx = 1, hz = 0) {
     const strength = ramp(since, 0, 1.6) * (1 - ramp(since, lasts, 6)), { clock, wind } = st;
     if (strength <= 0) return strength;
-    const flick = 0.86 + 0.14 * Math.sin(clock * 11 + seed * 7), close = st.near(x, z) < 48;
+    const flick = 0.86 + 0.14 * Math.sin(clock * 11 + seed * 7), close = st.near(x, z) < 34;
     puff(x, 0.12, z, size * 0.8 * strength * flick, seed, 0.95 * strength, FLAME, 1.35);
     if (close) for (const [along, tall] of [[-0.36, 0.42], [0.3, 0.55]]) {
       puff(x + hx * long * along + Math.sin(seed * 5 + along) * 0.2, 0.1, z + hz * long * along + 0.15, size * tall * strength, seed + along * 9, 0.85 * strength, FLAME, 1.15 + along);
@@ -47,7 +47,7 @@ export function stage(army, sets, soften, lights) {
       const age = (clock * 0.1 + seed * 0.17 + k / 3) % 1, reach = age * 19;
       puff(x + wind[0] * reach + Math.sin(seed + age * 5) * 1.4, size * 0.9 + age * 9, z + wind[1] * reach, 2.6 + age * 9, seed + k, Math.sin(Math.PI * Math.sqrt(age)) * 0.55 * strength, SMOKE);
     }
-    for (let k = 0; k < (close ? 7 : 3); k++) {
+    for (let k = 0; k < (close ? 4 : 2); k++) {
       const age = (clock * (0.3 + k * 0.05) + seed * 0.31 + k * 0.37) % 1;
       puff(x + wind[0] * age * 11 + Math.sin(seed * 9 + age * 9 + k) * (0.5 + age * 1.6), size * 0.6 + age * (5 + k), z + wind[1] * age * 11 + Math.cos(seed * 4 + age * 7 + k) * 0.8, 0.2 + 0.12 * (k % 3), 0, (1 - age) * strength, GLOW);
     }
@@ -174,7 +174,7 @@ export function stage(army, sets, soften, lights) {
       puff(x, 0.7, RIVER.mid(x) + Math.sin(i * 5.3) * 12, 15 + (i % 4) * 5, i, 0.5, MIST, 0.16);
     }
     const ash = ramp(t, 66, 10) * (1 - ramp(t, 90, 8));
-    if (ash > 0) for (let i = 0; i < 90; i++) {
+    if (ash > 0) for (let i = 0; i < 50; i++) {
       const age = (clock * (0.03 + (i % 7) * 0.006) + i * 0.618) % 1;
       puff(-50 + ((i * 47.7) % 100) + wind[0] * age * 30, 0.6 + age * 16, 6 + Math.sin(i * 1.7) * 14 + wind[1] * age * 30, 0.16, 0, ash * Math.sin(Math.PI * age) * 0.8, GLOW);
     }

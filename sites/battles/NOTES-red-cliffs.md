@@ -58,3 +58,17 @@ The battle of the Red Cliffs (winter of 208) as a moving ink painting, in seven 
 
 - A larger brush sheet on big screens, for when the visitor zooms right in.
 - Sound: none, on purpose so far.
+
+## Second pass: the night from close to the water (25 December)
+
+The files named at the top are older than the picture. It is now `public/js/red-cliffs/`: `night.js` (draws), `shaders.js` (paint),
+`shapes.js` (tower ship, covered boat, small boat, fire ship, man, horse, tent, the cliff), `scene.js` and `fleet.js` (what is where),
+`march.js` (stride and pose, pure, tested), `views.js` (one camera path, a few ship lengths off, ridden with a unit).
+
+- Moored fleets are re-ranked by the renderer (`moor` in `fleet.js`): three ranks bow to stern for Cao Cao, two for Zhou Yu, following
+  the bank. `UNITS` is untouched. No chains and no ropes are drawn between ships: the chained fleet is the novel's.
+- Crews, camp sentries and sleepers, swimmers, grass carriers, stragglers and small boats are scenery outside `UNITS`.
+- Men lying on Cao Cao's moored decks stand for "tired and sick" in step one's words; nothing more is claimed.
+- The camera's eye must stay north of the cliff (`test/red-cliffs-motion.test.mjs`); the cliff hides anything behind it.
+- Cost at the fire (75 to 83 s, 4 times slowdown) is at the limit; flames, embers and crews are only drawn in full near the eye.
+- Not done: films, the wide opening frame is still dull, tents are plain cones, land figures are box men, no rain on the river.
