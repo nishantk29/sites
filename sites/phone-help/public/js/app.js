@@ -30,8 +30,16 @@ function glass(fix) {
   const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
   return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
+// No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
+const tie = (html) => html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>');
+const head = (s) => tie(esc(s));
+function mend() {
+  const ties = [...main.querySelectorAll('.tie, .untied')];
+  ties.forEach((e) => { e.className = 'tie'; });
+  ties.map((e) => e.offsetWidth > e.parentElement.clientWidth).forEach((over, i) => { if (over) ties[i].className = 'untied'; });
+}
 // [[Word]] becomes the word as printed on that phone, with its small picture.
-const rich = (s, g) => esc(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
+const rich = (s, g) => head(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
 const spoken = (s, g) => s.replace(/\[\[(.+?)\]\]/g, (_, w) => g.say(w));
 
 // --- Reading aloud ------------------------------------------------------------------------------------------------------------
@@ -50,15 +58,15 @@ function say(near, text) { let p = main.querySelector('.told'); if (!p) { p = do
 const LOOK = { ...FIXES, ask: ASK };
 // An answer for one country only is left out when the visitor has said they are in the other.
 const suits = (id) => !FIXES[id]?.only || !country || FIXES[id].only === country;
-const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}</span><span class="name">${esc(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span></a>`;
+const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}</span><span class="name">${head(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span></a>`;
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
-const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g)}</span><span class="name">${esc(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span></a>`;
-const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${esc(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask')}</span><span class="name">${esc(t('ask.name'))}</span></a></div></section>`;
-const walls = () => `<section class="set"><h2>${esc(t('top.most'))}</h2>${wall(TOP)}</section>${subjects()}`;
+const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span></a>`;
+const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask')}</span><span class="name">${head(t('ask.name'))}</span></a></div></section>`;
+const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}</section>${subjects()}`;
 // Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
 const LOCAL = ['scams', 'mail'];
 function topic(g) {
-  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${esc(t(`group.${g}`))}</h1>${LOCAL.includes(g) ? `<p class="quiet">${esc(t('covers.here'))}</p>` : ''}</div></div>${wall(GROUPS[g])}${translated('wrap')}`;
+  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1>${LOCAL.includes(g) ? `<p class="quiet">${esc(t('covers.here'))}</p>` : ''}</div></div>${wall(GROUPS[g])}${translated('wrap')}`;
 }
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
@@ -68,7 +76,7 @@ const placeName = () => `${L().name}${country ? ` · ${t(`place.${country}`)}` :
 function home() {
   const can = window.SpeechRecognition || window.webkitSpeechRecognition;
   main.innerHTML = `<div class="top"><div class="wrap"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button>
-    <div class="hello"><h1>${esc(t('home.ask'))}</h1><p class="covers">${esc(t('home.covers'))}</p></div>
+    <div class="hello"><h1>${head(t('home.ask'))}</h1><p class="covers">${esc(t('home.covers'))}</p></div>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
       <p class="quiet">${esc(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
@@ -150,7 +158,7 @@ const stepsOf = (id) => {
 const kinds = () => `<div class="kinds" role="group" aria-label="${esc(t('phone.which'))}">${[['google', t('phone.other')], ['samsung', 'Samsung'], ['iphone', 'iPhone']].sort((a) => (a[0] === 'google' ? 1 : -1)).map(([k, n]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${esc(n)}</button>`).join('')}</div>`;
 // What comes after the last step: did it work, did you already tell someone, or simply well done.
 const go = (to, key, plain = '', mark = '', extra = '') => `<button class="big ${plain}" type="button" data-go="${to}" ${extra}>${mark}${esc(t(key))}</button>`;
-const mailLinks = () => `<div class="group"><h2>${esc(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul></div>`;
+const mailLinks = () => `<div class="group"><h2>${head(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul></div>`;
 // Ready words for an AI app. The question goes along to the page with the apps.
 const readyAsk = (id) => `<p class="bubble" dir="auto">${esc(t(`${id}.ask`))}</p>`;
 const LAST = {
@@ -187,15 +195,15 @@ function roll(stage, step, look, g, end = false) {
 const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${n}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
 const here = () => (country ? [country] : Object.keys(COUNTRIES));
 function told() {
-  main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${esc(t('scam.told.bank'))}</h1>
+  main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${head(t('scam.told.bank'))}</h1>
     ${here().map((c) => `<div class="group"><p class="steps">${esc(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(t(`place.${c}`))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('')}
     <p class="steps">${esc(t('scam.told.trust'))}</p><a class="link" href="#">${esc(t('end.more'))}</a></div></div>`;
   roll(main.querySelector('.stage'), FIXES.scam.all[3], FIXES.scam, glass('scam'));
 }
-const alarm = () => `<h1>${esc(t('danger.title'))}</h1><div class="group">${here().map((c) => `${callBtn(COUNTRIES[c].emergency)}${country ? '' : `<p>${esc(t(`place.${c}`))}</p>`}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
+const alarm = () => `<h1>${head(t('danger.title'))}</h1><div class="group">${here().map((c) => `${callBtn(COUNTRIES[c].emergency)}${country ? '' : `<p>${esc(t(`place.${c}`))}</p>`}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
 function danger() { main.innerHTML = `<div class="read alarm" style="min-height:calc(100svh - var(--bar-h));align-content:center;padding-inline:max(var(--margin),12vw)">${alarm()}</div>`; }
 function good() {
-  main.innerHTML = `<div class="fix"><div class="stage"></div><div class="side"><div class="line"><h1 class="say">${esc(t('end.good'))}</h1></div><div class="moves"><a class="big" href="#">${esc(t('end.more'))}${NEXT}</a></div></div></div>`;
+  main.innerHTML = `<div class="fix"><div class="stage"></div><div class="side"><div class="line"><h1 class="say">${head(t('end.good'))}</h1></div><div class="moves"><a class="big" href="#">${esc(t('end.more'))}${NEXT}</a></div></div></div>`;
   const g = glass('ring'); film = play(main.querySelector('.stage'), { on: ['stuck', {}], do: 'release', button: 'power', then: 'restart' }, FIXES.ring, g, { still: true }); film.seek(film.dur);
 }
 function ask() {
@@ -204,9 +212,9 @@ function ask() {
   const q = ready ? t(`${ready}.ask`) : [first, t('ask.q.phone', { phone }), tried ? t('ask.q.tried') : '', t('ask.q.how')].filter(Boolean).join(' ');
   const shop = kind === 'iphone' ? 'App Store' : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
   const list = kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS;
-  main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${esc(t('ask.title'))}</h1><p>${esc(ready ? t('ask.ready') : asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
-    <div class="group"><h2>${esc(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${esc(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
-    <div class="group"><h2>${esc(t('ask.pick'))}</h2><ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${esc(t('ask.how'))}</p><p class="quiet">${esc(t('ask.official', { store: shop }))}</p></div>
+  main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1><p>${esc(ready ? t('ask.ready') : asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
+    <div class="group"><h2>${head(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${esc(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
+    <div class="group"><h2>${head(t('ask.pick'))}</h2><ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${esc(t('ask.how'))}</p><p class="quiet">${esc(t('ask.official', { store: shop }))}</p></div>
     <p class="warn"><span class="art">${tile('password')}</span><span>${esc(t('ask.safe'))}</span></p>
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
@@ -215,8 +223,8 @@ function ask() {
 }
 function place() {
   const opt = (k, v, name, on, extra = '') => `<li><button type="button" data-${k}="${v}" aria-pressed="${on}" ${extra}>${esc(name)}</button></li>`;
-  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${esc(t('place.title'))}</h1><div class="group"><h2>${esc(t('place.language'))}</h2><ul class="names">${langs.map((l) => opt('lang', l.code, l.name, l.code === lang, `lang="${l.code}"`)).join('')}</ul></div>
-    <div class="group"><h2>${esc(t('place.country'))}</h2><p>${esc(t('home.covers'))}</p><ul class="names wide">${Object.keys(COUNTRIES).map((c) => opt('country', c, t(`place.${c}`), c === country)).join('')}</ul></div><div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div></div>`;
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('place.title'))}</h1><div class="group"><h2>${head(t('place.language'))}</h2><ul class="names">${langs.map((l) => opt('lang', l.code, l.name, l.code === lang, `lang="${l.code}"`)).join('')}</ul></div>
+    <div class="group"><h2>${head(t('place.country'))}</h2><p>${esc(t('home.covers'))}</p><ul class="names wide">${Object.keys(COUNTRIES).map((c) => opt('country', c, t(`place.${c}`), c === country)).join('')}</ul></div><div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div></div>`;
   main.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', async () => { await speak(b.dataset.lang); store.set('lang', lang); place(); main.querySelector(`[data-lang="${lang}"]`).focus(); }));
   main.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => { country = b.dataset.country; store.set('country', country); place(); main.querySelector(`[data-country="${country}"]`).focus(); }));
 }
@@ -224,7 +232,7 @@ function about() {
   const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
   const one = (id) => `<div class="group"><h3>${esc(t(`${id}.name`))}</h3><ul class="checked">${Object.entries(FIXES[id].checked).map(([k, c]) => `<li>${k === 'official' ? '' : `<strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>`}${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`;
   const src = Object.entries(GROUPS).map(([g, ids]) => `<details class="sources"><summary>${esc(t(`group.${g}`))}</summary>${ids.filter((id) => FIXES[id]).map(one).join('')}</details>`);
-  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-25T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-25T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
 }
 
 // --- Getting about -----------------------------------------------------------------------------------------------------------------
@@ -249,7 +257,9 @@ main.addEventListener('click', (e) => {
 });
 main.addEventListener('click', (e) => { if (e.target.closest('a[href="#ask"]') && !document.querySelector('#q')?.value) { asked = null; tried = null; } if (e.target.closest('a[href="#ask"]')) ready = null; });
 addEventListener('hashchange', show);
-addEventListener('resize', () => { film?.fit?.();});
+addEventListener('resize', () => { film?.fit?.(); mend(); });
+new MutationObserver(() => { mend(); document.fonts.ready.then(mend); }).observe(main, { childList: true });
+document.fonts.addEventListener('loadingdone', mend);
 document.addEventListener('visibilitychange', () => { if (document.hidden) film?.pause?.(); });
 
 async function speak(code) {

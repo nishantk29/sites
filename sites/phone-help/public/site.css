@@ -75,7 +75,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .art svg{direction:ltr;display:block;height:100%;width:auto;max-width:100%;overflow:visible}.stage svg{direction:ltr}
 .name{font-size:clamp(19px,5vw,23px);line-height:var(--tall);font-weight:750;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .name small{display:block;font-size:16px;font-weight:500;color:var(--soft)}
-:is(:lang(ml),:lang(ta)) .name{font-size:clamp(16px,4.3vw,20px)}/* the longest words */
+:is(:lang(ml),:lang(ta)) .name{font-size:clamp(15px,4.3vw,20px)}/* the longest words */
+.tie{white-space:nowrap}
 @media (hover:hover){:is(.pic,.subject):hover .name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
 .subjects{display:grid;gap:var(--s4) var(--s6);padding-block-end:var(--s6)}
 .subject{display:flex;align-items:center;gap:var(--s5);min-height:76px}.subject .art{flex:none;width:76px;height:76px}.subject .art svg{margin-inline:auto}
@@ -141,8 +142,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .alarm{background:#c4231c;color:#fff}.alarm .big{background:#fff;color:#7d100b}
 .plain{padding:var(--s5) var(--margin);max-width:40rem}
 
-@media (min-width:640px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.wall.few{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
-@media (min-width:1000px){.wall{grid-template-columns:repeat(6,minmax(0,1fr))}.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.wall.few{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
+@media (min-width:640px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.wall.few{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}:is(:lang(ml),:lang(ta)) .wall:not(.few){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.wall{grid-template-columns:repeat(6,minmax(0,1fr))}.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.wall.few{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}:is(:lang(ml),:lang(ta)) .wall:not(.few){grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* On a laptop or a phone on its side, the picture and the words sit side by side. */
 @media (min-width:900px),(min-width:600px) and (orientation:landscape){
   .fix{flex-direction:row;height:calc(100svh - var(--bar-h));min-height:min(330px,calc(100svh - var(--bar-h)))}
