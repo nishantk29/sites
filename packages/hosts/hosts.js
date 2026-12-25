@@ -27,7 +27,7 @@ export const APPS = {
   'games/number-path': { canonical: 'numberpath.hatethespurs.com', old: [] },
   'games/odd-card': { canonical: 'oddcard.hatethespurs.com', old: [] },
   'games/on-the-hour': { canonical: 'onthehour.hatethespurs.com', old: [] },
-  'games/property-deal': { canonical: 'propertydeal.hatethespurs.com', old: [] },
+  'games/property-deal': { canonical: 'rooftops.hatethespurs.com', old: ['propertydeal.hatethespurs.com'] },
   'games/quest-night': { canonical: 'questnight.hatethespurs.com', old: ['avalon.hatethespurs.com'] },
   'games/right-of-way': { canonical: 'rightofway.hatethespurs.com', old: [] },
   'games/slack-tide': { canonical: 'slacktide.hatethespurs.com', old: [] },

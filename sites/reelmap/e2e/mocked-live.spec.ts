@@ -18,3 +18,23 @@ test('live mode: no preview banner, search and title through the proxy', async (
   const res = await page.request.get('/api/title/tv/900105');
   expect(res.headers()['cache-control']).toBe('public, max-age=43200');
 });
+
+test('the front has this week’s posters under the search', async ({ page }) => {
+  await setUp(page, [8]);
+  await page.goto('/');
+  const posters = page.getByTestId('popular-grid').getByRole('link');
+  await expect(posters.first()).toBeVisible();
+  await posters.first().click();
+  await expect(page.getByTestId('title-heading')).toBeVisible();
+});
+
+test.describe('without the posters', () => {
+  test.use({ allowConsole: /502/ });
+  test('the search still stands when they do not load', async ({ page }) => {
+    await setUp(page, [8]);
+    await page.route('**/api/popular', (r) => r.fulfill({ status: 502, json: { error: 'upstream' } }));
+    await page.goto('/');
+    await expect(page.getByRole('combobox')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Popular this week' })).toHaveCount(0);
+  });
+});

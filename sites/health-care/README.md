@@ -14,7 +14,7 @@ How the US medical system works: who pays, where care happens, how a drug arrive
 
 ## Other languages
 
-Every page has draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` with `scripts/i18n/site.mjs` (at the repo root) and serves that. Each translated page says no native speaker has read it, and keeps the "not medical advice" line.
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.json` says so with `englishOnly`; a deploy builds `dist/` from `public/` alone, and the Worker sends old `/es/`, `/de/`, `/zh-Hans/`, `/ar/` and `/hi/` addresses to the English page. The draft translations stay in `i18n/`, unused; remove `englishOnly` and the Worker's redirect to bring them back.
 
 - `i18n/site.json`: which pages are translated, and the lines scripts and drawings write (`svg:` marks a drawing's own). `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
 - Have any changed figure, deadline or emergency line read against the English before it ships.

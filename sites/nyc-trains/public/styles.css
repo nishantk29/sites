@@ -668,3 +668,6 @@ body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head:has(.sign-li
 @media (min-width: 900px) { .dock-cards { grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s5); } .docks-title { grid-column: 1 / -1; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dock-wall { background: #0a2f29; } }
 :root[data-theme="dark"] .dock-wall { background: #0a2f29; }
+
+/* Lines break evenly, so no single word is left alone under a heading or a station's name. */
+h1, h2, h3, .dest, .branch, .pick-name, .source-list a { text-wrap: balance; }
