@@ -98,8 +98,8 @@
 
 /* The cards (faces.js draws the pictures). The corner index sits in the strip that stays uncovered in a hand; the picture shows
    on a card nothing covers. Shades: --fc-robe, --fc-trim and --fc-face are the court cards' colours, from the game's own two. */
-.ct-card.ct-face{container-type:inline-size;--fc-robe:var(--f-band);--fc-trim:var(--f-accent);--fc-face:color-mix(in srgb,var(--f-accent) 24%,#FFFFFF);padding:5px;border:0;border-radius:7px;outline:1px solid color-mix(in srgb,var(--f-band) 26%,#FFFFFF);outline-offset:-1px;overflow:hidden;transition:none}
-.ct-face .ct-card__corner{position:relative;align-items:center;width:max(24px,30cqi);gap:2px}
+.ct-card.ct-face{container-type:inline-size;--fc-robe:var(--f-band);--fc-trim:var(--f-accent);--fc-face:color-mix(in srgb,var(--f-accent) 24%,#FFFFFF);padding:var(--f-s1);border:0;border-radius:7px;outline:1px solid color-mix(in srgb,var(--f-band) 26%,#FFFFFF);outline-offset:-1px;overflow:hidden;transition:none}
+.ct-face .ct-card__corner{position:relative;align-items:center;width:max(24px,30cqi);row-gap:calc(var(--f-s1) / 2)}
 .ct-face .ct-card__corner--bottom,.ct-face > [class$="-pip"]{display:none!important}
 .ct-face .ct-card__rank{font-size:20px;line-height:1;letter-spacing:-.04em}
 @container (min-width:84px){.ct-face .ct-card__rank{font-size:28px}}
@@ -154,7 +154,8 @@
 @media (min-width:48rem) and (min-height:60rem){.ft-setup::before{height:42svh;margin-bottom:var(--f-s5)}}
 /* a laptop: the picture fills the left half, the choices sit beside it */
 @media (min-width:64rem) and (min-height:32rem) and (orientation:landscape){
-  .screen.ft-setup{position:relative;max-width:none;justify-content:center;padding:var(--f-s5) max(var(--f-s6),calc(50% - 36rem)) var(--f-s5) calc(50% + var(--f-s7))}
+  .screen.ft-setup{position:relative;max-width:none;justify-content:center;padding:var(--f-s5) var(--f-s7) var(--f-s5) calc(50% + var(--f-s7))}
+  .ft-setup > *{width:100%;max-width:36rem;margin-inline:0}
   .ft-setup::before{content:"";position:absolute;inset:0 50% 0 0;height:auto;margin:0;background:var(--f-band) url(/art/table.webp) center / 84% auto no-repeat;box-shadow:none;clip-path:none}
   .ft-setup .ft-pin{position:static;padding:0}
 }

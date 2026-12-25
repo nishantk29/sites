@@ -38,7 +38,7 @@ test('a held hand curves evenly: level in the middle, mirrored at the ends, neve
 
 // On a short phone the second row lies over the foot of the first. A card lifted there must still not hide the rank and suit above it.
 test('where rows of a hand overlap, a lifted card leaves the corner index above it clear', () => {
-  const INDEX = 5 + 20 + 2 + 15; // card padding, rank, gap, suit
+  const INDEX = 4 + 20 + 2 + 15; // card padding, rank, gap, suit
   const read = (p) => readFileSync(new URL(`../../../${p}`, import.meta.url), 'utf8');
   const felt = Number(/\.ct-hand\{--ct-gap:(-\d+);--ct-lift:\d+px\}/.exec(read('packages/card-table/felt.css'))?.[1]);
   for (const [game, x] of [['hearts', 'ht'], ['spades', 'sp'], ['gin-rummy', 'gr'], ['cribbage', 'cb'], ['eights-wild', 'ew']]) {
