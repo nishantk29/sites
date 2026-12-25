@@ -94,7 +94,7 @@ void main(){
   if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); vec2 q=w.xz+away*h*min(3.4,length(sun.xz)/max(sun.y,.12)); w=vec3(q.x,groundAt(q)+.045,q.y); }
   tint=c0; N=n; pos=w; look=vec3(light,own.w,own.x);
   fog=thin(casts>.5?at.xyz:w);
-  gl_Position=vp*vec4(w,1.); gl_Position.z-=(casts>.5?.0009:.0)*gl_Position.w;
+  gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=3.6/gl_Position.w; // 0.9 of a unit nearer, so the bulge of a slope does not swallow a long shadow
 }`;
 
 export const TROOP_FS = `#version 300 es

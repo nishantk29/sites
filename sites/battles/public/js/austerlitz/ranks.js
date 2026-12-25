@@ -42,11 +42,15 @@ export function drillBook(unit) {
   return book;
 }
 
+// Three units share their ground with foot soldiers for a while. They are drawn a little to one side then, so that guns roll beside
+// the column and not through it, and the Guards' horses meet clear of the infantry: how far, from, fully, until, over, and which way.
+const ASIDE = { russianGuns: [3.6, -2, -1, 27, 38, 0.5, 0.87], guardHorse: [4.2, 95, 99.5, 107, 112, 0.05, 1], tsarHorse: [4.2, 93, 98, 107, 112, 0.05, 1] };
 // What a unit is doing at a moment, worked out once for all its men: its ground, and the two orders it is between.
 export function orders(unit, t) {
   const { keys, book } = unit; let i = 0;
   while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
-  const j = Math.min(i + 1, keys.length - 1), a = keys[i], b = keys[j], pose = poseAt(keys, t), r = (pose.a * Math.PI) / 180;
+  const j = Math.min(i + 1, keys.length - 1), a = keys[i], b = keys[j], pose = poseAt(keys, t), r = (pose.a * Math.PI) / 180, side = ASIDE[unit.id];
+  if (side) { const [by, on, full, off, gone] = side, k = by * smooth(Math.min(1, Math.max(0, Math.min((t - on) / (full - on), (gone - t) / (gone - off))))); pose.x += k * side[5]; pose.z += k * side[6]; }
   return { pose, from: book[i].at, to: book[j].at, k: b.t > a.t ? smooth(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)))) : 0, c: Math.cos(r), s: Math.sin(r), room: mounted(unit.kind) ? 1.35 : 1 };
 }
 /** Where man i stands: his place in the order, a little ragged, and more so the wilder the fight. */
@@ -118,9 +122,9 @@ export function trodden(army, duration, size, wide = 200) {
     }
   }
   // Soften the edge: a patch beside trodden ground is half trodden, from the same time on.
-  for (let z = 2; z < size - 2; z++) for (let x = 2; x < size - 2; x++) {
-    let first = 255, sum = 0; for (let b = -2; b < 3; b++) for (let a = -2; a < 3; a++) { const w = when[(z + b) * size + x + a]; if (w < 255) { sum++; if (w < first) first = w; } }
-    const k = z * size + x; out[k * 2] = when[k] < 255 ? when[k] : first; out[k * 2 + 1] = (sum / 25) * 255;
+  for (let z = 3; z < size - 3; z++) for (let x = 3; x < size - 3; x++) {
+    let first = 255, sum = 0; for (let b = -3; b < 4; b++) for (let a = -3; a < 4; a++) { const w = when[(z + b) * size + x + a]; if (w < 255) { sum++; if (w < first) first = w; } }
+    const k = z * size + x; out[k * 2] = when[k] < 255 ? when[k] : first; out[k * 2 + 1] = (sum / 49) * 255;
   }
   return out;
 }

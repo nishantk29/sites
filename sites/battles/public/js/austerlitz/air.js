@@ -12,7 +12,7 @@ export function weather({ fires, chimneys, heightAt }) {
   // Mist lies where the ground is low, so that is where its loose shreds are.
   while (wisps.length < 74) { const x = rand() * 84 - 74, z = rand() * 128 - 62, y = heightAt(x, z); if (y < 1.5) wisps.push({ x, z, seed: rand() * 10, wide: 4 + rand() * 5, pace: 0.5 + rand() * 0.7, beat: rand() }); }
   // The fires the French lit along their line when it grew dark.
-  const camp = [[-12, 29], [-17, 33.5], [-6.5, 27], [-26, 27], [-31, 26.5], [-21, 31], [-36, 33], [-3, 23], [-13, 24.5], [-22, 24], [-8, 34.5], [-15.5, 39.5]];
+  const camp = [[-13.5, 24], [-22.5, 23.5], [-10, 18], [-17, 14], [-4.5, 26.5], [-11.5, 27.5], [-17, 27.5], [-26, 27], [-31, 26.5], [-21, 31], [-36, 33], [-8, 23.5], [-15, 18.5], [-24.5, 18], [-13, 33], [-17, 36]];
   const pool = [], list = [];
   const put = (x, y, z, size, seed, strong, age, flash) => { const p = pool[list.length] ?? (pool[list.length] = new Array(9)); p[0] = x; p[1] = y; p[2] = z; p[3] = size; p[4] = seed; p[5] = strong; p[6] = age; p[7] = flash; list.push(p); };
 
@@ -33,7 +33,7 @@ export function weather({ fires, chimneys, heightAt }) {
     });
     if (dusk > 0) camp.forEach(([x, z], i) => {
       const up = Math.min(1, dusk * 3 - i * 0.12), y = heightAt(x, z), lick = 0.85 + 0.15 * Math.sin(clock * 9 + i * 2) * Math.sin(clock * 5.3 + i); if (up <= 0) return;
-      put(x, y + 0.02, z, 0.62 * up * lick, i, 0.01, 0.1, up);
+      put(x, y - 0.4, z, 4.4 * lick, i + 0.5, 0.06, 0.1, up * 0.5); put(x, y + 0.02, z, 0.78 * up * lick, i, 0.06, 0.1, up);
       for (let j = 0; j < 4; j++) { const age = (clock * 0.13 + i * 0.37 + j / 4) % 1; put(x + age * 2.4 * WIND[0] * 2, y + 0.7 + age * 2.6, z + age * 2.4 * WIND[1] * 2, 0.25 + age * 0.9, i * 3 + j, 0.4 * up * Math.min(1, age * 5) * (1 - age), 0.4, 0); }
     });
     if (mist[1] > 0.02) for (const w of wisps) {

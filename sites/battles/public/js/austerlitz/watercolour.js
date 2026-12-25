@@ -30,7 +30,7 @@ const LIGHT = [
 // How white the fields are with frost. It goes as the sun gets up, and stays in the shade.
 const FROST = [[7, 1], [9.2, 0.95], [10.5, 0.6], [12, 0.38], [15, 0.34], [16, 0.5], [16.6, 0.75]];
 // The top of the mist in metres, and its thickness. It fills the valleys at dawn and is gone by eleven.
-const MIST = [[7, 248, 0.8], [7.8, 246, 0.6], [8.1, 240, 0.34], [8.75, 238, 0.36], [9.05, 238, 0.7], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
+const MIST = [[7, 248, 0.8], [7.9, 248, 0.75], [8.15, 240, 0.34], [8.75, 238, 0.36], [9.05, 238, 0.7], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
 const mixAt = (table, h) => {
   let i = 0;
   while (i < table.length - 2 && table[i + 1][0] <= h) i++;

@@ -20,19 +20,22 @@ const art = {
   },
 };
 
-// Where the camera stands in each chapter. At the great moments it comes down among the men and looks where they looked:
-// up at the heights with the rising sun behind them, and south over the ice into the setting one.
+// Where the camera stands in each chapter. It comes down among the men and glides on while the reader reads. It always looks
+// into the low sun when the ground allows: over the mist to the heights at dawn, and south over the ice at dusk.
+// The player's camera turns about a point at height 0, so to look at men on a hill `y` high the same view is aimed past them.
+const on = ({ x, z, y = 0, dist, yaw, pitch }) => { const back = y / Math.tan(pitch); return { x: x - Math.sin(yaw) * back, z: z - Math.cos(yaw) * back, dist: dist + y / Math.sin(pitch), yaw, pitch }; };
+const glide = (from, to) => ({ ...on(from), to: on(to) });
 const shots = [
-  { x: -9, z: 27, dist: 25, yaw: -1.25, pitch: 0.24, to: { x: -12, z: 8, dist: 54, yaw: -2.1, pitch: 0.36 } },
-  { x: -42, z: 41, dist: 23, yaw: 0.8, pitch: 0.28, to: { x: -42, z: 36.5, dist: 32, yaw: 0.35, pitch: 0.34 } },
-  { x: -7, z: 5, dist: 30, yaw: -1.7, pitch: 0.26 },
-  { x: -4, z: 9, dist: 24, yaw: -1.4, pitch: 0.28, to: { x: -2, z: 8, dist: 27, yaw: -0.4, pitch: 0.32 } },
-  { x: 11, z: -16, dist: 42, yaw: 0.1, pitch: 0.34, to: { x: 11, z: -11.5, dist: 23, yaw: 0.75, pitch: 0.26 } },
-  { x: -17, z: 24, dist: 34, yaw: -3.6, pitch: 0.32, to: { x: -26, z: 28, dist: 40, yaw: -3.35, pitch: 0.34 } },
-  { x: -29, z: 51, dist: 32, yaw: -3.75, pitch: 0.25, to: { x: -34, z: 54, dist: 27, yaw: -3.6, pitch: 0.25 } },
-  { x: -13, z: 33, dist: 24, yaw: -3.8, pitch: 0.22, to: { x: -18, z: 35, dist: 44, yaw: -3.95, pitch: 0.26 } },
+  glide({ x: -7.5, z: 23.5, y: 3.6, dist: 15, yaw: -1.05, pitch: 0.27 }, { x: -14, z: 6, y: 1, dist: 46, yaw: -2.1, pitch: 0.37 }),
+  glide({ x: -42, z: 41, y: -1, dist: 21, yaw: 0.8, pitch: 0.28 }, { x: -41, z: 36.5, y: -1, dist: 30, yaw: 0.35, pitch: 0.34 }),
+  on({ x: -7, z: 6, y: 3, dist: 27, yaw: -1.7, pitch: 0.27 }),
+  glide({ x: -7, z: 10, y: 3.6, dist: 20, yaw: -1.4, pitch: 0.28 }, { x: -3, z: 9, y: 3, dist: 24, yaw: -0.35, pitch: 0.32 }),
+  glide({ x: 11, z: -15, y: 2.4, dist: 36, yaw: 0.1, pitch: 0.34 }, { x: 9, z: -8.6, y: 2.6, dist: 17, yaw: -0.12, pitch: 0.3 }),
+  glide({ x: -14, z: 24, y: 2, dist: 27, yaw: -3.6, pitch: 0.32 }, { x: -27, z: 27, y: -0.5, dist: 36, yaw: -3.35, pitch: 0.34 }),
+  glide({ x: -28, z: 48, y: -1.6, dist: 28, yaw: -3.95, pitch: 0.27 }, { x: -34, z: 54, y: -1.6, dist: 25, yaw: -3.72, pitch: 0.26 }),
+  glide({ x: -10, z: 28.5, y: 4, dist: 15, yaw: -4.05, pitch: 0.24 }, { x: -20, z: 29, y: 1, dist: 32, yaw: -3.9, pitch: 0.34 }),
 ];
-const whole = { x: -9, z: 18, dist: 95, yaw: -1.4, pitch: 0.4 };
+const whole = { x: -9, z: 18, dist: 90, yaw: -1.4, pitch: 0.4 };
 
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, closest: 18, lowest: 0.17 });

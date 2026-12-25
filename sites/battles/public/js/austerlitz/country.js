@@ -55,7 +55,7 @@ export function drawCountry(heightAt, isWet) {
     for (let r = 0; r < rows; r++) for (let k = 0; k < long; k++) trees.push([x + cx * (k - long / 2) * 1.5 - cz * (r - rows / 2) * 1.2, z + cz * (k - long / 2) * 1.5 + cx * (r - rows / 2) * 1.2, 0.56 + rand() * 0.16, SORT.vine]);
   }
   const dry = (n, size, sort) => { for (let i = 0; i < n; i++) { const x = rand() * 130 - 72, z = rand() * 126 - 56; if (!isWet(x, z)) trees.push([x, z, size * (0.8 + rand() * 0.5), sort]); } };
-  dry(46, 1.05, SORT.hay); dry(420, 0.75, SORT.scrub);
+  dry(30, 0.95, SORT.hay); dry(420, 0.75, SORT.scrub);
   for (let i = 0; i < 2600; i++) { const x = rand() * 60 - 66, z = 42 + rand() * 32; if (!isWet(x, z) && (isWet(x + 1.1, z) || isWet(x - 1.1, z) || isWet(x, z + 1.1) || isWet(x, z - 1.1)) && rand() < 0.5) trees.push([x, z, 0.9 + rand() * 0.4, SORT.reed]); }
   return { pen, trees, houses, chimneys, extras: folk() };
 }

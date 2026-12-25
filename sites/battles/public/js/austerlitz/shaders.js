@@ -119,7 +119,7 @@ void main(){
   float n1=noise(w.xz*1.3), n2=noise(w.xz*4.1+9.);
   vec2 trod=texture(tread,uv).rg; float been=smoothstep(.02,.98,trod.g+(n1-.5)*.55+(n2-.5)*.5+(noise(w.xz*11.)-.5)*.25)*smoothstep(0.,.025,now-trod.r+(n2-.5)*.012);
   vec3 base=g.rgb; float rime=frost*smoothstep(.18,.75,n1*.45+n2*.25+.45*(1.-sh)+.28)*(1.-.35*step(.5,g.a));
-  base=mix(base,vec3(.945,.95,.955),rime*.62*(1.-been)); base=mix(base,base*vec3(.80,.73,.66)+(n2-.5)*.10,been*(.55+.35*n1));
+  base=mix(base,vec3(.945,.95,.955),rime*.52*(1.-been)); base=mix(base,base*vec3(.86,.80,.74)+(n2-.5)*.10,been*(.5+.4*n1));
   vec3 c=base*mix(shadeTint,sunTint,clamp(lit,0.,1.15));
   // Frozen ponds: the sky lying on grey ice, with a darker shore. Near the dyke the ice breaks.
   if(g.a>.01){
@@ -132,7 +132,7 @@ void main(){
     if(near>.01){ vec2 cp=w.xz*.42+vec2(noise(w.xz*.7),noise(w.xz*.7+7.))*1.1;
     ice=mix(ice,vec3(.25,.32,.36),near*smoothstep(.25,.6,noise(w.xz*.35+2.))*(1.-smoothstep(.0,.035,cracks(cp)))); }
     for(int i=0;i<7;i++){ vec2 r=(w.xz-holes[i].xy); float R=holes[i].z; if(R>.01){
-      float e=length(r)+(noise(r*2.2+float(i)*5.)-.5)*.9; ice=mix(ice,vec3(.95,.96,.95),smoothstep(R+.5,R+.1,e)*.8); ice=mix(ice,vec3(.13,.19,.23)+.10*noise(r*4.+drift*6.),smoothstep(R+.05,R-.15,e)); } }
+      float e=length(r)+(noise(r*2.2+float(i)*5.)-.5)*.9; ice=mix(ice,vec3(.95,.96,.95),smoothstep(R+.7,R+.05,e+(noise(r*7.)-.5)*.5)*.5); ice=mix(ice,mix(vec3(.30,.40,.45),vec3(.12,.18,.23),smoothstep(0.,.9,R-e))+.12*noise(r*4.+drift*6.),smoothstep(R+.05,R-.15,e)); } }
     c=mix(c,ice,smoothstep(.4,.6,g.a)); c=mix(c,vec3(.33,.33,.30),shore*.55);
   }
   c=far(c,w);
@@ -218,7 +218,7 @@ void main(){
 // Powder smoke: soft, lit from the sun's side, thinning as it drifts.
 export const SMOKE_VS = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 how; uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; out vec2 uv; out vec4 k;
-void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; k.y*=mix(.25,1.,smoothstep(14.,34.,length(eye-at.xyz))); vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
+void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; k.y*=mix(at.w>1.3?.25:.8,1.,smoothstep(12.,30.,length(eye-at.xyz))); vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
 export const SMOKE_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 k; out vec4 o; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec2 sunSide; uniform vec3 mistLight; uniform vec3 mistShade; uniform float tick;
 ${NOISE}
