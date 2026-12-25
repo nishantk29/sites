@@ -1,0 +1,40 @@
+export default {
+  slug: 'espresso-machine',
+  name: 'an espresso machine',
+  title: 'Espresso machine',
+  group: 'kitchen',
+  categories: ['Espresso Machine'],
+  label: 'A pump espresso machine with its side cut away, showing the tank, pump, valve, heating coil, coffee, cup and steam wand.',
+  lead: 'It pushes very hot water through finely ground coffee, hard and fast. This is the common home machine with an electric pump.',
+  steps: [
+    ['Water tank', 'Cold water waits here.'],
+    ['Pump', 'A magnet flicks a small piston back and forth 50 or 60 times a second. That is the hum you hear.'],
+    ['Relief valve', 'The pump can push harder than coffee needs, often up to 15 bar. This spring valve opens and sends the extra back to the tank, so the coffee gets about 9 bar. That is nine times the pressure of the air around you.'],
+    ['Heating coil', 'Water warms as it runs through a hot tube, to about 90 to 96 °C (195 to 205 °F). Just below boiling, so it does not scorch the coffee.'],
+    ['Coffee', 'Fine grounds are pressed into a metal basket with a handle, called the portafilter. The packed coffee pushes back against the water, and that builds the pressure.'],
+    ['Cup', 'A shot takes about 20 to 30 seconds. The pressure leaves a tan foam on top, called crema.'],
+    ['Steam wand', 'For milk, the heater runs hotter and turns water into steam. The steam heats the milk and whips air into it.'],
+  ],
+  wrong: 'If your coffee comes out wrong',
+  // The last number is the step whose part is shown beside the fault.
+  fixes: [
+    ['It runs out fast and tastes thin or sour', 'The water is getting through too easily. Grind finer, or use a little more coffee.', 5],
+    ['It only drips and tastes bitter', 'The water is stuck. Grind coarser, or press less hard.', 5],
+    ['It has slowly got weaker over months', 'Minerals from tap water can coat the inside of the heater and narrow the pipes. Descale it the way your manual says.', 4],
+  ],
+  history: [
+    ['1884', 'Angelo Moriondo of Turin patented a steam coffee machine. It made coffee in bulk, not cup by cup.'],
+    ['1901', 'Luigi Bezzera of Milan patented a machine that made single cups.'],
+    ['1947', 'Achille Gaggia patented a lever and spring that pushed water through much harder. That brought the crema.'],
+    ['1961', 'The Faema E61 let an electric pump do the pushing.'],
+  ],
+  others: 'Café machines use bigger boilers and a different pump. Lever machines, pod machines and stovetop moka pots work in other ways. Your manual has the details of yours.',
+  sources: [
+    ['Specialty Coffee Association: water heat, pressure and shot time', 'https://sca.coffee/sca-news/25-magazine/issue-3/defining-ever-changing-espresso-25-magazine-issue-3-zyx36'],
+    ['Kaffeemacher: how a vibration pump works', 'https://kaffeemacher.ch/en/blogs/kaffeewissen/vibration-pump-rotary-pump'],
+    ['Isegoria: the pump and the relief valve', 'https://theisegoria.github.io/espresso-machines'],
+    ['Smithsonian: the long history of the espresso machine', 'https://www.smithsonianmag.com/arts-culture/the-long-history-of-the-espresso-machine-126012814/'],
+    ['Gaggia: our history', 'https://www.gaggia.com/our-history'],
+    ['Koku Coffee: espresso machines from 1884 to today', 'https://kokucoffee.com/history-of-espresso-machines/'],
+  ],
+};

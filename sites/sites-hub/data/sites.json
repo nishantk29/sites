@@ -1,43 +1,39 @@
 [
   {
     "host": "receipts",
-    "name": "Upstream",
-    "desc": "Shows who decides what in New York City, and what each of the mayor’s plans would take.",
+    "dir": "sites/promise-tracker",
+    "thing": "gates",
     "fact": "The mayor’s plans and the parts of city government, with sources"
   },
   {
     "host": "nyctrains",
-    "name": "NYC Trains",
-    "desc": "Shows the next trains at the stations you save, for the subway, LIRR and PATH.",
+    "dir": "sites/nyc-trains",
+    "thing": "train",
     "fact": "Subway, LIRR and PATH stations"
   },
   {
     "host": "reelmap",
-    "name": "Reelmap",
-    "desc": "Watch any show with the streaming subscriptions and VPN you already have."
+    "thing": "globe"
   },
   {
     "host": "manuals",
-    "name": "Manuals",
-    "desc": "Finds the maker's own manual for a device and saves it with a clear file name.",
+    "thing": "booklet",
     "fact": "Manuals from the makers themselves"
   },
   {
     "host": "power",
-    "name": "Power",
-    "desc": "Estimates what a new power plant costs to build in two US power markets, and what its power sells for.",
+    "thing": "rotor",
     "fact": "Plant types with sourced costs"
   },
   {
     "host": "gamenight",
-    "name": "Game Night",
-    "desc": "Party games for people in the same room. Most run on one phone passed around.",
+    "dir": "games/hub",
+    "thing": "games",
     "fact": "Party games for one shared phone"
   },
   {
     "host": "battles",
-    "name": "Battles",
-    "desc": "Ten famous battles as moving pictures, each drawn in the art of its own place and time.",
+    "thing": "battle",
     "fact": "Battles from 216 BC to 1942"
   }
 ]

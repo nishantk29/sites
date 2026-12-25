@@ -34,6 +34,7 @@ const PRECACHE = [
   '/js/game-ui.js',
   '/js/home.js',
   '/js/mascot.js',
+  '/js/motion.js',
   '/js/net.js',
   '/js/play.js',
   '/js/prefetch.js',

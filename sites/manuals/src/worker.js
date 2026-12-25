@@ -7,6 +7,7 @@ import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
+import { howBySlug } from './how.js';
 import { libraryResults, readPage } from './library-pages.js';
 import { findInLibrary, brandDocs } from './lib/library.js';
 import { libraryDirectory, mergeBrands, typeSummary } from './lib/directory.js';
@@ -129,6 +130,11 @@ export default {
     const everyBrand = mergeBrands(brands, lib);
 
     if (!a) return html(pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }));
+    // The size of the collection, for the hub's front page to show. Public numbers, so any page may read them.
+    if (a === 'count.json' && parts.length === 1) {
+      if (!lib.total) return secure(new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } }));
+      return secure(new Response(JSON.stringify({ words: pages.sizeWords(lib, catalog, everyBrand) }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }));
+    }
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
       // A query that is exactly one model, or exactly one brand, goes straight to its page.
@@ -156,6 +162,11 @@ export default {
       return secure(new Response(null, { status: 301, headers: { location: `/b/${encodeURIComponent(b)}${url.search}` } }));
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
+    if (a === 'how' && parts.length === 1) return html(pages.howIndex());
+    if (a === 'how' && parts.length === 2) {
+      const how = howBySlug(b);
+      return how ? html(pages.how(how, catalog.filter((e) => how.categories.includes(e.category)))) : html(pages.notFound(), 404);
+    }
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands: everyBrand }));
     if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && everyBrand.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands: everyBrand, letter: b }));

@@ -1,0 +1,56 @@
+// "How it works": one explainer per kind of device, linked from every catalog model of that kind. A new kind is its words
+// in src/how/<slug>.js, a line here, and its drawing in public/ink/how-<slug>.js; then run `npm run build-ink`.
+import { GROUPS } from './groups.js';
+import { FRAMES } from './generated/how-frames.js';
+import espresso from './how/espresso-machine.js';
+import washer from './how/washing-machine.js';
+import fridge from './how/refrigerator.js';
+import dishwasher from './how/dishwasher.js';
+import television from './how/television.js';
+
+export const HOW = [washer, fridge, dishwasher, television, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+
+export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
+export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
+export const howTitle = (h) => `How ${h.name} works`;
+
+// The whole drawing with its numbers on it, each a link to its step. public/ink/how-play.js moves the ink.
+function figure(h) {
+  const marks = h.marks.map(([x, y], i) => `<a class="how__mark" href="#step-${i + 1}" aria-label="${i + 1}. ${h.steps[i][0]}"><circle class="how__hit" cx="${x}" cy="${y}" r="44"/><circle cx="${x}" cy="${y}" r="21"/><text x="${x}" y="${y + 9}" font-size="27">${i + 1}</text></a>`).join('');
+  return `<figure class="how__fig">
+  <svg class="how__art" data-how="${h.slug}" viewBox="${h.view}" aria-label="${h.label}"><use href="/art/${h.art}.svg#ink"/>${marks}</svg>
+  <button class="nk-btn nk-btn--secondary how__replay" type="button" hidden>Watch it work</button>
+</figure>`;
+}
+
+// One part by itself, close up, framed on its own ink.
+const close = (h, i) => `<svg class="how__close" viewBox="${h.close[i]}" aria-hidden="true" focusable="false"><use href="/art/${h.art}-parts.svg#p${i + 1}"/></svg>`;
+
+export function howPage(h, models, esc) {
+  const words = ([a, b]) => `<strong>${a}</strong> <span>${b}</span>`;
+  const group = GROUPS.find((g) => g.slug === h.group);
+  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${group.slug === 'tv' ? 'TV and game' : group.name.toLowerCase()} manuals</a></li></ul></li>`;
+  const body = `<div class="how__top">
+<section class="top">
+  <h1>${howTitle(h)}</h1>
+  <p class="lead">${h.lead}</p>
+  <p class="how-link"><a href="#how-man">Find your manual</a></p>
+</section>
+${figure(h)}
+</div>
+<ol class="how__steps">${h.steps.map((step, i) => `<li id="step-${i + 1}">${close(h, i)}<p data-n="${i + 1}">${words(step)}</p></li>`).join('')}${manuals}</ol>
+<section class="block" aria-labelledby="how-wrong"><h2 id="how-wrong">${h.wrong}</h2><ul class="how__fixes">${h.fixes.map((fix) => `<li>${close(h, fix[2] - 1)}<p>${words(fix)}</p></li>`).join('')}</ul></section>
+<section class="block" aria-labelledby="how-first"><h2 id="how-first">Who made it first</h2><ol class="how__dates">${h.history.map((d) => `<li>${words(d)}</li>`).join('')}</ol><p class="sub">${h.others}</p></section>
+<details class="how__sources"><summary>Sources</summary><ul class="links">${h.sources.map(([name, url]) => `<li><a href="${url}" rel="noopener noreferrer">${name}</a></li>`).join('')}</ul></details>`;
+  return { title: `${howTitle(h)} | Manuals`, description: `${howTitle(h)}: a drawing with each part explained in plain words.`, body };
+}
+
+// Every explainer, as pictures with their names.
+export const howList = (list = HOW) => `<ul class="types how__list">${list.map((h) => `<li><a href="/how/${h.slug}"><svg class="art" viewBox="${h.view}" aria-hidden="true" focusable="false"><use href="/art/${h.art}.svg#ink"/></svg><span class="types__name">${h.title}</span></a></li>`).join('')}</ul>`;
+
+export const howIndex = () => ({
+  title: 'How things work | Manuals',
+  description: 'What is inside the machines at home, drawn part by part and explained in plain words.',
+  body: `<section class="top"><h1>How things work</h1><p class="lead">Pick a machine and watch it come apart. Each part is numbered and explained in plain words, with what to try when it goes wrong.</p></section>
+<section class="block" aria-label="Machines">${howList()}</section>`,
+});
