@@ -219,7 +219,7 @@ function ask() {
 }
 function place() {
   const opt = (k, v, name, on, extra = '') => `<li><button type="button" data-${k}="${v}" aria-pressed="${on}" ${extra}>${esc(name)}</button></li>`;
-  main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('place.title'))}</h1><div class="group"><h2>${esc(t('place.language'))}</h2><ul class="names">${langs.map((l) => opt('lang', l.code, l.name, l.code === lang, `lang="${l.code}"`)).join('')}</ul></div>
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${esc(t('place.title'))}</h1><div class="group"><h2>${esc(t('place.language'))}</h2><ul class="names">${langs.map((l) => opt('lang', l.code, l.name, l.code === lang, `lang="${l.code}"`)).join('')}</ul></div>
     <div class="group"><h2>${esc(t('place.country'))}</h2><ul class="names wide">${Object.keys(COUNTRIES).map((c) => opt('country', c, t(`place.${c}`), c === country)).join('')}</ul></div><div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div></div>`;
   main.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', async () => { await speak(b.dataset.lang); store.set('lang', lang); place(); main.querySelector(`[data-lang="${lang}"]`).focus(); }));
   main.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => { country = b.dataset.country; store.set('country', country); place(); main.querySelector(`[data-country="${country}"]`).focus(); }));
@@ -227,7 +227,7 @@ function place() {
 function about() {
   const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
   const src = Object.entries(FIXES).map(([id, f]) => `<div class="group"><h2>${esc(t(`${id}.name`))}</h2><ul class="checked">${Object.entries(f.checked).map(([k, c]) => `<li><strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`);
-  main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-24T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-24T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
 }
 
 // --- Getting about -----------------------------------------------------------------------------------------------------------------

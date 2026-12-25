@@ -56,7 +56,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .jump{display:flex;flex-wrap:wrap;gap:0 var(--s5)}.jump .link{font-size:18px;min-height:44px}
 .set{scroll-margin-top:var(--bar-h)}.set h2{padding-block:var(--s5) var(--s3);font-size:clamp(24px,6vw,34px);line-height:var(--tall);font-weight:800;outline:0}.set:first-child h2{padding-block-start:0}
 /* The last row grows to fill its line, whatever the number of pictures. */
-.wall{--n:2;display:flex;flex-wrap:wrap}
+.wall{--n:2;display:flex;flex-wrap:wrap;overflow:hidden}
 .pic{flex:1 0 calc(100% / var(--n));max-width:100%;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:196px;background:var(--c);color:var(--k);text-decoration:none;overflow:hidden;--shade:var(--s);--ring:#fff}
 .pic .name{order:-1;position:relative;z-index:1;padding:var(--s4) var(--s4) var(--s1);font-size:clamp(18px,4.8vw,24px);line-height:var(--tall);font-weight:800;text-wrap:balance}
 .pic .art{flex:1;min-height:126px;position:relative;overflow:hidden}
@@ -150,3 +150,4 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .nk-btn--primary{background:var(--go);border-color:var(--go);color:var(--on-go)}
 .quiet.by { padding-block: var(--s3); }
+.read.column{padding-inline:0}.read.column>*{max-width:52rem;margin-top:0!important}.read.column ul{padding-inline-start:0}
