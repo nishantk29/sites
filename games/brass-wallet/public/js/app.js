@@ -376,7 +376,7 @@ function setupScreen(v) {
 const eraName = (v) => (v.era === 'canal' ? 'Canal era' : 'Rail era');
 const actsHtml = (v, s, ctl) => {
   const dots = Array.from({ length: v.maxActions }, (_, i) => `<i class="${i < s.actions ? 'u' : ''}"></i>`).join('');
-  const label = s.actions >= v.maxActions ? `All ${v.maxActions} actions used` : `Action ${Math.min(s.actions + 1, v.maxActions)} of ${v.maxActions}`;
+  const label = s.actions >= v.maxActions ? (v.maxActions === 1 ? 'Action used' : 'Both actions used') : `Action ${Math.min(s.actions + 1, v.maxActions)} of ${v.maxActions}`;
   return ctl && v.phase === 'turns' && !s.done
     ? `<button class="acts" data-act="action" data-seat="${s.id}" aria-label="${label}. Tap to count an action.">${dots}${label}</button>`
     : `<span class="acts">${dots}${s.done ? 'Turn ended' : label}</span>`;
@@ -387,7 +387,7 @@ function coinsHtml(v, s) {
     ? c('cu', '£' + R.CANAL_COST, 'Canal link', 'spend', `data-amount="${R.CANAL_COST}" data-kind="canal"`)
     : c('cu', '£' + R.RAIL_COST, 'Rail link', 'spend', `data-amount="${R.RAIL_COST}" data-kind="rail"`) + c('cu', '£' + R.DOUBLE_RAIL_COST, 'Two rail links', 'spend', `data-amount="${R.DOUBLE_RAIL_COST}" data-kind="rail2"`);
   return `<div class="coins">${links}${c('cu', '£…', 'Other cost', 'other')}${c('', '+' + R.LOAN_AMOUNT, 'Take a loan', 'loan')}${c('', '+' + R.MERCHANT_BONUS_MONEY, 'Warrington bonus', 'merchant')}</div>
-<div style="display:flex;gap:var(--s5);flex-wrap:wrap"><button class="link" data-act="incomeSheet" data-seat="${s.id}">${icon('up', 'sm')}Change income</button><button class="link" data-act="vpSheet" data-seat="${s.id}">${icon('star', 'sm')}Add VP</button><button class="link" data-act="oxford" data-seat="${s.id}">${icon('up', 'sm')}Oxford bonus: income +${R.MERCHANT_BONUS_SPACES} spaces</button></div>`;
+<div class="quick"><button class="quick__b" data-act="incomeSheet" data-seat="${s.id}">${icon('up', 'sm')}Change income</button><button class="quick__b" data-act="vpSheet" data-seat="${s.id}">${icon('star', 'sm')}Add VP</button><button class="quick__b quick__b--wide" data-act="oxford" data-seat="${s.id}">${icon('up', 'sm')}Oxford bonus: income +${R.MERCHANT_BONUS_SPACES} spaces</button></div>`;
 }
 function logRows(v, filterId, limit) {
   const rows = v.log.filter((l) => !filterId || l.seat === filterId).slice(0, limit);
@@ -406,15 +406,15 @@ function walletScreen(v) {
   const where = s.where === 'local' ? (m.host ? ', on this phone' : '') : ', on their phone';
   const label = own ? `${esc(s.name)}’s money` : `${esc(s.name)}’s money${where}`;
   const acts = m.host ? actsHtml(v, s, ctl) : '';
-  const stats = `<div class="sub2" style="margin-top:var(--s3)"><span>Spent <b>${money(s.spent)}</b></span><span>Income <b>${money(s.level)}</b></span><span>Loans <b>${s.loans}</b></span><span>VP <b>${s.vp}</b></span></div>`;
+  const stats = `<div class="sub2"><span>Spent <b>${money(s.spent)}</b></span><span>Income <b>${money(s.level)}</b></span><span>Loans <b>${s.loans}</b></span><span>VP <b>${s.vp}</b></span></div>`;
   // A shortfall from income waits on the wallet until it is settled: tiles first, then VP (RULES.md, Turn order and income).
   const owed = s.owed && (ctl || m.host)
     ? `<section class="f-box" style="display:grid;gap:var(--s2)"><p class="sm"><b>${esc(s.name)} is ${money(s.owed)} short from income.</b> Sell industry tiles at the board for half their cost, rounded down. Each £1 still owed costs 1 VP.</p><button class="f-btn f-btn--secondary" data-act="shortSheet" data-seat="${s.id}">Settle the shortfall</button></section>` : '';
   const below = ctl ? owed + coinsHtml(v, s)
     : owed + `<p class="xs tint">${esc(s.name)} plays on their own phone. ${m.host ? 'You can see and fix their wallet.' : ''}</p>`;
-  const rowLabel = m.host ? `<p class="sm tint" style="display:flex;justify-content:space-between;align-items:center;min-height:44px">${label} ${acts}</p>` : `<p class="sm tint">${label}</p>`;
-  const hostLinks = m.host ? `<p class="sm" style="display:flex;gap:var(--s5);flex-wrap:wrap"><button class="link" data-act="fixSheet" data-seat="${s.id}">${icon('pen', 'sm')}Fix wallet</button>${s.where === 'remote' && R.ALLOW_SEAT_TAKEOVER ? `<button class="link" data-act="takeSheet" data-seat="${s.id}">Move to this phone</button>` : ''}${A.mode === 'room' && s.where === 'remote' && !s.open && s.online ? `<button class="link" data-act="handoverSheet" data-seat="${s.id}">Make them the Host</button>` : ''}</p>` : '';
-  const ledger = `<section class="ledger" style="padding:var(--s2) 0"><p class="lg-row" style="font-weight:600;align-items:center">${esc(s.name)}’s log${s.canUndo && (ctl || m.host) ? `<button class="link" style="margin-left:auto" data-act="undo" data-seat="${s.id}">Undo last change</button>` : ''}</p>${logRows(v, s.id, 4)}</section>`;
+  const rowLabel = m.host ? `<div class="purse__top"><p class="sm">${label}</p>${acts}</div>` : `<p class="sm">${label}</p>`;
+  const hostLinks = m.host ? `<p class="sm wallet-links"><button class="link" data-act="fixSheet" data-seat="${s.id}">${icon('pen', 'sm')}Fix wallet</button>${s.where === 'remote' && R.ALLOW_SEAT_TAKEOVER ? `<button class="link" data-act="takeSheet" data-seat="${s.id}">Move to this phone</button>` : ''}${A.mode === 'room' && s.where === 'remote' && !s.open && s.online ? `<button class="link" data-act="handoverSheet" data-seat="${s.id}">Make them the Host</button>` : ''}</p>` : '';
+  const ledger = `<section class="ledger"><p class="lg-row lg-row--head">${esc(s.name)}’s log${s.canUndo && (ctl || m.host) ? `<button class="link" style="margin-left:auto" data-act="undo" data-seat="${s.id}">Undo last change</button>` : ''}</p>${logRows(v, s.id, 4)}</section>`;
   let dockHtml = '';
   if (ctl && v.phase === 'turns') {
     const waiting = v.seats.filter((x) => !x.done && x.id !== s.id);
@@ -422,7 +422,7 @@ function walletScreen(v) {
       ? `<p class="why" id="why">${esc(s.name)} ended their turn. ${waiting.length ? 'Waiting for ' + waiting.map((x) => esc(x.name)).join(', ') + '.' : ''} ${m.host ? '<button class="link" data-act="endRound">End the round now</button>' : ''}</p><button class="f-btn f-btn--primary" disabled aria-describedby="why">Turn ended</button>`
       : `<button class="f-btn f-btn--primary" data-act="endTurn" data-seat="${s.id}">${own ? 'End my turn' : `End ${esc(s.name)}’s turn`}</button>`;
   } else if (m.host && v.phase === 'turns') dockHtml = `<p class="why">${esc(s.name)} ends their turn on their own phone. <button class="link" data-act="endRound">End the round now</button></p>`;
-  return `${head}${chips}${panes(`<section>${rowLabel}<p class="bal" aria-label="Money ${money(s.money)}">${money(s.money)}</p>${stats}</section>${below}`, `${hostLinks}${ledger}${m.host && v.seats.some((x) => x.where === 'remote') ? remoteNote(v.seats.filter((x) => x.where === 'remote').map((x) => esc(x.name))) : ''}`)}${tableDock(dockHtml)}`;
+  return `${head}${chips}${panes(`<section class="purse" style="--c:${colourCss(s)}">${rowLabel}<p class="bal" data-bal="${s.id}" data-n="${s.money}" aria-label="Money ${money(s.money)}">${money(s.money)}</p>${stats}</section>${below}`, `${hostLinks}${ledger}${m.host && v.seats.some((x) => x.where === 'remote') ? remoteNote(v.seats.filter((x) => x.where === 'remote').map((x) => esc(x.name))) : ''}`)}${tableDock(dockHtml)}`;
 }
 
 function roundScreen(v) {
@@ -433,10 +433,10 @@ function roundScreen(v) {
   const cell = (s) => { const p = plan[s.id]; if (lastGame) return 'no income'; return p.level >= 0 ? `+${money(p.level)}` : `pays ${money(-p.level)}${p.short ? `, short ${money(p.short)}` : ''}`; };
   const cta = lastGame ? 'Score the game' : last ? `Pay income, score the ${v.era} era` : `Pay income, start round ${v.round + 1}`;
   return `${barHtml(`End of round ${v.round}`, `${eraName(v)}, ${v.rounds - v.round} round${v.rounds - v.round === 1 ? '' : 's'} left`)}
-${panes(`<section><h2 class="disp" style="font-size:var(--xl)">Next round’s order</h2><p class="sm tint" style="margin:6px 0 var(--s3)">Least spent goes first. Ties keep the current order.</p>
- <ol class="rows">${order.map((s, i) => `<li><span class="disp num" style="font-size:var(--xl);width:28px">${i + 1}</span>${tok(s)}<span class="t"><b>${esc(s.name)}</b></span><span class="tint sm">${note(s, i)}</span></li>`).join('')}</ol></section>`,
- `<section class="ledger" style="padding:var(--s2) 0"><p class="lg-row" style="font-weight:600">Income</p>${v.seats.map((s) => `<p class="lg-row" style="justify-content:space-between"><span>${esc(s.name)}</span><b style="font-variant-numeric:tabular-nums">${cell(s)}</b></p>`).join('')}
- <p class="lg-row" style="font-size:var(--xs);color:var(--tint)">${lastGame ? 'This was the last round, so no income is paid. ' : ''}Can’t pay? Sell an industry tile for half its cost, rounded down. If that’s still not enough, lose 1 VP for each £1 short.</p></section>`)}${tableDock(m.host ? `<button class="f-btn f-btn--primary" data-act="collect">${cta}</button>` : `<p class="why" id="why">The Host closes the round.</p><button class="f-btn f-btn--primary" disabled aria-describedby="why">${cta}</button>`)}`;
+${panes(`<section class="purse purse--list"><h2 class="disp">Next round’s order</h2><p class="sm">Least spent goes first. Ties keep the current order.</p>
+ <ol class="rows">${order.map((s, i) => `<li><span class="disp num place">${i + 1}</span>${tok(s, 's')}<span class="t"><b>${esc(s.name)}</b><span>${note(s, i)}</span></span></li>`).join('')}</ol></section>`,
+ `<section class="ledger"><p class="lg-row lg-row--head">Income</p>${v.seats.map((s) => `<p class="lg-row lg-row--sum"><span>${esc(s.name)}</span><b class="num">${cell(s)}</b></p>`).join('')}
+ <p class="lg-row lg-row--note">${lastGame ? 'This was the last round, so no income is paid. ' : ''}Can’t pay? Sell an industry tile for half its cost, rounded down. If that’s still not enough, lose 1 VP for each £1 short.</p></section>`)}${tableDock(m.host ? `<button class="f-btn f-btn--primary" data-act="collect">${cta}</button>` : `<p class="why" id="why">The Host closes the round.</p><button class="f-btn f-btn--primary" disabled aria-describedby="why">${cta}</button>`)}`;
 }
 
 function scoringScreen(v) {
@@ -444,10 +444,10 @@ function scoringScreen(v) {
   const missing = v.seats.find((s) => scoreTotal(v.scores[s.id]) === null);
   const cell = (s, k) => { const val = v.scores[s.id][k]; return m.host ? `<input inputmode="numeric" pattern="[0-9]*" value="${val ?? ''}" aria-label="${esc(s.name)} ${k}" data-in="score" data-seat="${s.id}" data-k="${k}" id="sc-${s.id}-${k}">` : `${val ?? '…'}`; };
   const name = (s) => (m.host ? `<button class="link" data-act="fixSheet" data-seat="${s.id}" aria-label="Fix ${esc(s.name)}’s wallet">${esc(s.name)}</button>` : esc(s.name));
-  const rows = v.seats.map((s) => { const t = scoreTotal(v.scores[s.id]); return `<tr><td style="display:flex;align-items:center;gap:8px;min-height:56px">${tok(s)}${name(s)}</td><td>${cell(s, 'links')}</td><td>${cell(s, 'tiles')}</td><td><b>${t ?? '…'}</b></td></tr>`; }).join('');
+  const rows = v.seats.map((s) => { const t = scoreTotal(v.scores[s.id]); return `<tr><td><span class="sc__who">${tok(s)}${name(s)}</span></td><td>${cell(s, 'links')}</td><td>${cell(s, 'tiles')}</td><td><b>${t ?? '…'}</b></td></tr>`; }).join('');
   const why = missing ? `Type ${esc(missing.name)}’s totals to continue.` : '';
   return `${barHtml(`End of the ${v.era} era`, 'Count on the board, then type the totals')}
-${panes(`<div class="ledger" style="padding:var(--s2) var(--s3)"><table class="sc"><tr><th>Player</th><th>Links</th><th>Tiles</th><th>Total VP</th></tr>${rows}</table></div>`,
+${panes(`<div class="score-sheet"><table class="sc"><tr><th>Player</th><th>Links</th><th>Tiles</th><th>Total VP</th></tr>${rows}</table></div>`,
  `${canal ? `<section><h2 class="disp" style="font-size:var(--lg)">Before the rail era</h2><ol style="margin-top:var(--s2);display:grid;gap:6px" class="sm tint"><li>1. Score your canal links, then your flipped industry tiles.</li><li>2. Take every canal link and level 1 industry tile off the board.</li><li>3. Refill the merchant beer, shuffle the cards and draw 8 each.</li></ol></section>`
     : `<p class="sm tint">After this, the game is over. Most VP wins. Ties go to income first, then money.</p>`}
   ${m.host ? `<p class="xs tint">Tap a name to fix that wallet, or undo the last fix.</p>` : ''}`)}${tableDock(m.host ? `${why ? `<p class="why" id="why">${why} <button class="link" data-act="fillZero">Count blanks as 0</button></p>` : ''}<button class="f-btn f-btn--primary" data-act="continue"${why ? ' disabled aria-describedby="why"' : ''}>${canal ? 'Start the rail era' : 'Finish the game'}</button>`
@@ -458,9 +458,9 @@ function overScreen(v) {
   const ranked = v.final.map(seatOf); const win = ranked[0];
   const tie = ranked.length > 1 && ranked[1].vp === win.vp;
   return `${barHtml('Game over', `${v.seats.length} players`)}
-${panes(`<div><p class="sm tint">${tie ? 'Tied on VP, so income decides, then money' : 'Winner'}</p><h2 class="disp win">${esc(win.name)} wins</h2></div>
- <ol class="rows">${ranked.map((s, i) => `<li><span class="disp num" style="font-size:var(--xl);width:28px">${i + 1}</span>${tok(s)}<span class="t"><b>${esc(s.name)}</b><span>Income ${money(s.level)}, money ${money(s.money)}</span></span><span class="n">${s.vp} VP</span></li>`).join('')}</ol>`,
- `<section class="ledger" style="padding:var(--s2) 0"><p class="lg-row" style="font-weight:600">Table log</p>${logRows(v, null, 6)}</section>`)}${tableDock(me().host ? `<button class="f-btn f-btn--primary" data-act="again">Play again</button>` : `<p class="why">${v.hostAway != null ? 'The Host’s phone has dropped. Take over as Host to start another game.' : 'The Host can start another game.'}</p>`)}`;
+${panes(`<div class="purse purse--win" style="--c:${colourCss(win)}"><p class="sm">${tie ? 'Tied on VP, so income decides, then money' : 'Winner'}</p><h2 class="disp win">${esc(win.name)} wins</h2><p class="purse__vp num">${win.vp} VP</p></div>
+ <ol class="rows">${ranked.map((s, i) => `<li><span class="disp num place">${i + 1}</span>${tok(s, 's')}<span class="t"><b>${esc(s.name)}</b><span>Income ${money(s.level)}, money ${money(s.money)}</span></span><span class="n">${s.vp} VP</span></li>`).join('')}</ol>`,
+ `<section class="ledger"><p class="lg-row lg-row--head">Table log</p>${logRows(v, null, 6)}</section>`)}${tableDock(me().host ? `<button class="f-btn f-btn--primary" data-act="again">Play again</button>` : `<p class="why">${v.hostAway != null ? 'The Host’s phone has dropped. Take over as Host to start another game.' : 'The Host can start another game.'}</p>`)}`;
 }
 
 // How to play: the top bar's Help and the home screen's link open it in place, so a game in progress keeps its socket.
@@ -496,7 +496,7 @@ function helpScreen() {
 
 function logScreen(v) {
   return `${barHtml('Table log', 'Every change, newest first', `<button class="link q" data-act="back">Back</button>`, false)}
-<main id="main" class="f-page"><section class="ledger" style="padding:var(--s2) 0">${logRows(v, null, R.LOG_MAX)}</section></main>`;
+<main id="main" class="f-page"><section class="ledger">${logRows(v, null, R.LOG_MAX)}</section></main>`;
 }
 
 // ---- sheets ------------------------------------------------------------------------------------------------------------
@@ -512,37 +512,37 @@ function sheetHtml(v) {
   const sh = A.sheet; if (!sh) return '';
   const s = sh.seat && v ? seatOf(sh.seat) : null;
   const fresh = !sh.shown; sh.shown = true;
-  const wrap = (label, body, cls = '') => `<div class="${[fresh ? 'anim' : '', cls].join(' ').trim()}"><div class="scrim" data-act="closeSheet"></div><dialog open class="sheet" style="color:var(--ink);width:auto;margin:0" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${body}</dialog></div>`;
+  const wrap = (label, body, cls = '') => `<div class="${[fresh ? 'anim' : '', cls].join(' ').trim()}"><div class="scrim" data-act="closeSheet"></div><dialog open class="sheet" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${body}</dialog></div>`;
   if (sh.kind === 'overwrite') {
     const saved = (() => { try { return describeTable(JSON.parse(store.get(K.local))); } catch { return 'the saved table'; } })();
-    return wrap('Start a new table', `<h2 class="disp" style="font-size:var(--xl)">Start a new table?</h2><p class="sm tint">This phone has a saved table: ${esc(saved)}. A new table replaces it, and the saved wallets and log are lost.</p>
+    return wrap('Start a new table', `<h2 class="disp sheet__h">Start a new table?</h2><p class="sm tint">This phone has a saved table: ${esc(saved)}. A new table replaces it, and the saved wallets and log are lost.</p>
    <div style="display:grid;gap:var(--s2)"><button class="f-btn f-btn--primary" data-act="resume">Pick up the saved table</button><button class="f-btn f-btn--secondary" data-act="localConfirm">Start a new table</button><button class="link" style="justify-self:center" data-act="closeSheet">Cancel</button></div>`);
   }
-  if (sh.kind === 'other') return wrap('Other cost', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} spends</h2><p class="sm tint">Type the cost in £. It goes back to the bank.</p>
+  if (sh.kind === 'other') return wrap('Other cost', `<h2 class="disp sheet__h">${esc(s.name)} spends</h2><p class="sm tint">Type the cost in £. It goes back to the bank.</p>
    <form data-form="other" style="display:grid;gap:var(--s3)"><input id="amt" class="well big-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Cost in pounds" placeholder="£0" value="${esc(sh.amount ?? '')}" data-in="amount"><button class="f-btn f-btn--primary" type="submit">Spend</button></form>`);
   if (sh.kind === 'short') {
-    return wrap('Settle the shortfall', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)} is ${money(s.owed)} short</h2><p class="sm tint">Type what the sold tiles raised in £. Type 0 if there are no tiles to sell.</p>
+    return wrap('Settle the shortfall', `<h2 class="disp sheet__h">${esc(s.name)} is ${money(s.owed)} short</h2><p class="sm tint">Type what the sold tiles raised in £. Type 0 if there are no tiles to sell.</p>
    <form data-form="short" style="display:grid;gap:var(--s3)"><input id="tiles" class="well big-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Tiles sold for, in pounds" placeholder="£0" value="${esc(sh.amount ?? '')}" data-in="amount"><p class="sm" id="short-preview" aria-live="polite">${esc(shortPreview(s, sh.amount ?? ''))}</p><button class="f-btn f-btn--primary" type="submit">Settle</button></form>`);
   }
   if (sh.kind === 'income') {
     const to = R.clampSpace(s.space + sh.n);
-    return wrap('Income spaces', `<h2 class="disp" style="font-size:var(--xl)">Move ${esc(s.name)}’s income</h2><p class="sm tint">Income is £${s.level} now. Count the spaces on the board.</p>
+    return wrap('Income spaces', `<h2 class="disp sheet__h">Move ${esc(s.name)}’s income</h2><p class="sm tint">Income is £${s.level} now. Count the spaces on the board.</p>
    <ul class="rows">${stepper('n', sh.n, (n) => (n > 0 ? '+' + n : String(n).replace('-', '−')), 'spaces')}</ul><p class="sm">New income <b>${money(R.incomeOfSpace(to))}</b></p><button class="f-btn f-btn--primary" data-act="saveIncome"${sh.n === 0 ? ' disabled' : ''}>Move income</button>`);
   }
-  if (sh.kind === 'vp') return wrap('Add VP', `<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)}’s VP</h2><p class="sm tint">${esc(s.name)} has ${s.vp} VP now. Tap minus to take VP away.</p>
+  if (sh.kind === 'vp') return wrap('Add VP', `<h2 class="disp sheet__h">${esc(s.name)}’s VP</h2><p class="sm tint">${esc(s.name)} has ${s.vp} VP now. Tap minus to take VP away.</p>
    <ul class="rows">${stepper('n', sh.n, (n) => (n > 0 ? '+' + n : String(n).replace('-', '−')), 'VP')}</ul><button class="f-btn f-btn--primary" data-act="saveVp"${sh.n === 0 ? ' disabled' : ''}>Save VP</button>`);
-  if (sh.kind === 'fix') return wrap(`Fix ${s.name}’s wallet`, `<div style="display:flex;gap:var(--s3);align-items:center">${tok(s, 's')}<h2 class="disp" style="font-size:var(--xl)">Fix ${esc(s.name)}’s wallet</h2></div>
+  if (sh.kind === 'fix') return wrap(`Fix ${s.name}’s wallet`, `<div style="display:flex;gap:var(--s3);align-items:center">${tok(s, 's')}<h2 class="disp sheet__h">Fix ${esc(s.name)}’s wallet</h2></div>
    <p class="sm tint">${s.where === 'remote' ? `${esc(s.name)} plays on their own phone. ` : ''}The fix goes in their log and the table log.</p>
    <ul class="rows">${stepper('money', sh.money, money, 'money')}${stepper('space', sh.space, (n) => `space ${n}, ${money(R.incomeOfSpace(n))}`, 'income space')}${stepper('vp', sh.vp, String, 'VP')}</ul>
    <input class="well" maxlength="80" placeholder="Reason for the log (optional)" aria-label="Reason" value="${esc(sh.reason || '')}" data-in="reason">
    <div style="display:grid;gap:2px"><button class="f-btn f-btn--primary" data-act="saveFix">Save fix</button>${s.canUndo ? `<button class="link" style="justify-self:center" data-act="undoHost" data-seat="${s.id}">Undo ${esc(s.name)}’s last change</button>` : ''}</div>`);
-  if (sh.kind === 'take') return wrap('Move seat', `<h2 class="disp" style="font-size:var(--xl)">Move ${esc(s.name)} to this phone?</h2><p class="sm tint">Use this if ${esc(s.name)}’s phone dropped. Their wallet and log stay as they are, and the old phone loses this seat.</p>
+  if (sh.kind === 'take') return wrap('Move seat', `<h2 class="disp sheet__h">Move ${esc(s.name)} to this phone?</h2><p class="sm tint">Use this if ${esc(s.name)}’s phone dropped. Their wallet and log stay as they are, and the old phone loses this seat.</p>
    <div style="display:grid;gap:var(--s2)"><button class="f-btn f-btn--primary" data-act="takeConfirm" data-seat="${s.id}">Move ${esc(s.name)} here</button><button class="f-btn f-btn--secondary" data-act="closeSheet">Cancel</button></div>`);
-  if (sh.kind === 'handover') return wrap('Make host', `<h2 class="disp" style="font-size:var(--xl)">Make ${esc(s.name)} the Host?</h2><p class="sm tint">${esc(s.name)}’s phone gets every seat on this phone, yours included, and runs the table from now on. This phone leaves the table.</p>
+  if (sh.kind === 'handover') return wrap('Make host', `<h2 class="disp sheet__h">Make ${esc(s.name)} the Host?</h2><p class="sm tint">${esc(s.name)}’s phone gets every seat on this phone, yours included, and runs the table from now on. This phone leaves the table.</p>
    <div style="display:grid;gap:var(--s2)"><button class="f-btn f-btn--primary" data-act="handoverConfirm" data-seat="${s.id}">Make ${esc(s.name)} the Host</button><button class="f-btn f-btn--secondary" data-act="closeSheet">Cancel</button></div>`);
   if (sh.kind === 'menu') {
     const online = A.mode === 'room';
-    return wrap('Seat options', `<div style="display:flex;gap:var(--s3);align-items:center">${tok(s, 's')}<h2 class="disp" style="font-size:var(--xl)">${esc(s.name)}</h2></div>
+    return wrap('Seat options', `<div style="display:flex;gap:var(--s3);align-items:center">${tok(s, 's')}<h2 class="disp sheet__h">${esc(s.name)}</h2></div>
    <form data-form="rename" style="display:grid;gap:var(--s2)"><input id="rn" class="well" maxlength="${R.NAME_MAX}" aria-label="Name" value="${esc(sh.name)}" data-in="rename"><button class="f-btn f-btn--secondary" type="submit">Save name</button></form>
    <div><p class="grp">Colour</p><div class="sw">${R.COLOURS.map((c) => `<button style="--c:${c.css}" data-act="colour" data-seat="${s.id}" data-colour="${c.id}" aria-label="${c.label}" aria-pressed="${s.colour === c.id}"></button>`).join('')}</div></div>
    <div style="display:grid;gap:2px">${s.where === 'remote' ? `<button class="link" data-act="toLocal" data-seat="${s.id}">Play on this phone instead</button>` : ''}${online && s.where === 'local' && !s.host ? `<button class="link" data-act="release" data-seat="${s.id}">Let them join on their own phone</button>` : ''}${online && s.where === 'remote' && !s.open && s.online ? `<button class="link" data-act="handoverSheet" data-seat="${s.id}">Make them the Host</button>` : ''}${!s.host ? `<button class="link" data-act="remove" data-seat="${s.id}">Remove this seat</button>` : ''}</div>
@@ -605,6 +605,22 @@ function body() {
   if (v.phase === 'over') return overScreen(v);
   return walletScreen(v);
 }
+// The balance runs to its new number when this wallet changed, so a tap on a coin is seen to land. Off with animations.
+let lastBal = null;
+function tally() {
+  const el = $app.querySelector('[data-bal]');
+  const was = lastBal; lastBal = el ? { seat: el.dataset.bal, n: Number(el.dataset.n) } : null;
+  if (!el || !was || was.seat !== lastBal.seat || was.n === lastBal.n) return;
+  if (document.documentElement.dataset.fx === 'off' || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const to = lastBal.n; const t0 = performance.now();
+  const step = (t) => {
+    if (!el.isConnected) return;
+    const k = Math.min(1, Math.max(0, (t - t0) / 320));
+    el.textContent = money(Math.round(was.n + (to - was.n) * (1 - (1 - k) ** 3)));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  el.textContent = money(was.n); requestAnimationFrame(step);
+}
 const isHome = () => A.page === 'start' || (!A.view && !['join', 'help', 'host', 'joinstep', 'wait'].includes(A.page));
 function render() {
   const active = document.activeElement;
@@ -612,9 +628,10 @@ function render() {
   const v = A.view;
   slots = {};
   const html = body();
-  $app.innerHTML = `${A.mode === 'room' && !A.conn && A.page !== 'wait' ? `<p class="banner" role="status" id="reconnecting">${MSG.lost}</p>` : ''}<div class="screen${isHome() ? ' screen--home' : ''}"${A.sheet ? ' inert' : ''}>${['start', 'join', 'help', 'host', 'joinstep', 'wait'].includes(A.page) ? '' : hostBar(v)}${html}</div>${v || A.sheet?.kind === 'overwrite' ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
+  $app.innerHTML = `${A.mode === 'room' && !A.conn && A.page !== 'wait' ? `<p class="banner" role="status" id="reconnecting">${MSG.lost}</p>` : ''}<div class="screen${isHome() ? ' screen--home' : v && v.phase !== 'setup' && A.page === 'table' ? ' screen--table' : ''}"${A.sheet ? ' inert' : ''}>${['start', 'join', 'help', 'host', 'joinstep', 'wait'].includes(A.page) ? '' : hostBar(v)}${html}</div>${v || A.sheet?.kind === 'overwrite' ? sheetHtml(v) : ''}${A.flash ? `<p class="flash" role="status">${esc(A.flash)}</p>` : ''}`;
   for (const [id, make] of Object.entries(slots)) { const at = $app.querySelector(`[data-slot="${id}"]`); const node = make(); if (node) at?.replaceWith(node); else at?.remove(); }
   if (isHome() && A.err) { const panel = $app.querySelector('.f-home__panel'); if (panel) panel.prepend(h('p', { class: 'f-notice f-notice--error', role: 'alert' }, A.err)); }
+  tally();
   const menuSlot = $app.querySelector('[data-menu-slot]');
   if (menuSlot && v) mountMenu({ mount: menuSlot, config: menuConfig(), ctx: menuCtx, on: menuOn(), stack });
   device.awake(!!v && ['turns', 'endround', 'scoring'].includes(v.phase) && A.page !== 'start');
