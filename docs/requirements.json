@@ -2016,6 +2016,24 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-226",
+      "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": "Reading them weekly without being asked still needs the owner's yes"
     }
   ]
 }
