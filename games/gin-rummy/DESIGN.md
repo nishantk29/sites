@@ -22,6 +22,6 @@ shades. Owner, 2026-12-22: games stay one family, with a new and less boxy share
 ## Cards and cloth (Dec 25)
 
 - `js/card-table/faces.js` draws every face: pips as printed decks lay them out, and our own king, queen and jack in this game's colours. In a hand only a card that nothing covers shows its picture; the rest show the corner index.
-- The hand curves like a held hand on phones upright, tablets and laptops. On a short phone the rows stay level and the second lies over the foot of the first, so the button stays on screen.
+- The hand curves like a held hand on phones upright, tablets and laptops. On a short phone (under 640px of page) the rows stay level and the second lies over the foot of the first, so the button stays on screen.
 - The table is one full cloth in this game's colour (`--ft-cloth`) with its mark woven in (`--ft-mark`). Setup wears the game's picture, and a result opens on the cloth with the winner's name.
 - A picked card rises 160ms, has a 3px outline in the band colour and a tint, and is still under reduced motion.

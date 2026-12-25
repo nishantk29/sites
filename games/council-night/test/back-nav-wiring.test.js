@@ -17,3 +17,11 @@ test('Back also closes the Tools sheet (inside #app, so paint() syncs it), after
   assert.match(app, /function paint\(\) \{[\s\S]*?backNav\.sync\(\);\n\}/);
   assert.ok(sw.includes("'/js/more-pill.js'"));
 });
+test('Back in the setup goes one step back (or out of the presets), and only the first step leaves the room', () => {
+  assert.match(app, /S\.view\?\.phase === 'lobby' \? setup\.backStep\(S\.view\) : null/);
+  const flow = readFileSync(new URL('../public/js/setup_flow.js', import.meta.url), 'utf8');
+  assert.match(flow, /function backStep\(v\) \{[\s\S]*?st\.page = null[\s\S]*?st\.step > 0 \?[\s\S]*?setStep\(v, st\.step - 1\)[\s\S]*?: null;/);
+});
+test('pressing Add keeps the name field focused, so the Next button cannot come back under the finger', () => {
+  assert.match(app, /addEventListener\('mousedown', \(e\) => \{ if \(e\.target\.closest\?\.\('\[data-a="addSeat"\]'\)\) e\.preventDefault\(\); \}\)/);
+});
