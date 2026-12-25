@@ -218,7 +218,7 @@ void main(){
 // Powder smoke: soft, lit from the sun's side, thinning as it drifts.
 export const SMOKE_VS = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 how; uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; out vec2 uv; out vec4 k;
-void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; k.y*=mix(at.w>1.3?.25:.8,1.,smoothstep(12.,30.,length(eye-at.xyz))); vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
+void main(){ uv=q*vec2(2.,2.)-vec2(0.,1.); k=how; float near=length(eye-at.xyz); k.y*=at.w>1.3?mix(.10,1.,smoothstep(15.,42.,near)):mix(.8,1.,smoothstep(12.,30.,near)); vec3 p=at.xyz+right*uv.x*at.w+up*(uv.y*.8+.5)*at.w; gl_Position=vp*vec4(p,1.); gl_Position.z-=.02*gl_Position.w; }`;
 export const SMOKE_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 k; out vec4 o; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec2 sunSide; uniform vec3 mistLight; uniform vec3 mistShade; uniform float tick;
 ${NOISE}

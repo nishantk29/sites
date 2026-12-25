@@ -303,7 +303,7 @@ function build(gl, canvas, army, img, redraw) {
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
     const open = HOLES.filter(([h]) => hour > h).map(([h, x, z, r]) => [x, z, r * Math.min(1, (hour - h) / 0.12) + 0.6]);
-    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock); letter(viewProj, eye, away);
+    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock, eye); letter(viewProj, eye, away);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, rough); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);

@@ -92,7 +92,10 @@ void main(){
   turn(go.x); vec3 w=p*at.w+at.xyz;
   vec2 g=at.xz/200.+.5; float light=mix(.30,1.,texture(shade,g).r)*day;
   if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); vec2 q=w.xz+away*h*min(3.4,length(sun.xz)/max(sun.y,.12)); w=vec3(q.x,groundAt(q)+.045,q.y); }
-  tint=c0; N=n; pos=w; look=vec3(light,own.w,own.x);
+  tint=c0;
+  // No two horses of a team are the same bay: some chestnut, some near black, a grey now and then. Only the hide changes, not the cloth.
+  if(j>19&&j<34&&c0.r>c0.g&&c0.g>=c0.b*.98&&c0.r-c0.b<.42&&j!=24&&j!=25){ float k=fract(own.x*17.3+at.w*3.); tint=k>.90?mix(c0,vec3(.72,.70,.68),.75):c0*mix(vec3(.72,.70,.74),vec3(1.65,1.42,1.18),k); }
+  N=n; pos=w; look=vec3(light,own.w,own.x);
   fog=thin(casts>.5?at.xyz:w);
   gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=3.6/gl_Position.w; // 0.9 of a unit nearer, so the bulge of a slope does not swallow a long shadow
 }`;

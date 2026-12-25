@@ -46,10 +46,11 @@ export function weather({ fires, chimneys, heightAt }) {
     out.n = 0; for (const p of list) out.add(p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); out.send();
   }
   // A few flocks of crows that turn over the fields and beat their wings now and then.
-  function crows(out, clock) {
+  function crows(out, clock, eye) {
     out.n = 0;
     for (const [x, z, r, n, high] of [[-20, 30, 11, 9, 5.5], [2, -12, 14, 8, 6.5], [-30, 50, 12, 9, 5], [-6, 8, 9, 6, 7]]) for (let i = 0; i < n; i++) {
       const a = clock * (0.16 + (i % 3) * 0.012) + i * 0.33 + x, far = r * (0.8 + 0.25 * Math.sin(i * 2.4)), px = x + Math.cos(a) * far, pz = z + Math.sin(a) * far * 0.7;
+      if (Math.hypot(px - eye[0], pz - eye[2]) < 17) continue; // one that crosses close by would fill the picture
       out.add(px, heightAt(px, pz) + high + Math.sin(clock * 0.6 + i * 1.7) * 0.6, pz, 0.62, SORT.crow + (Math.sin(clock * 9 + i * 2.1) * Math.sin(clock * 0.7 + i) > 0 ? 1 : 0), 1, 0.85, 0);
     }
     out.send();

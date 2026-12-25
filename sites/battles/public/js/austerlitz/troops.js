@@ -119,7 +119,7 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   const steps = new Uint16Array(24);
   function pick() {
     steps.fill(0); for (let i = 0; i < n; i++) steps[Math.min(23, big[i] / 6 | 0)]++;
-    let cut = 138, near = steps[23]; while (cut > 24 && near + steps[cut / 6 - 1] <= NEAR) near += steps[(cut -= 6) / 6];
+    let cut = 138, near = steps[23]; while (cut > 12 && near + steps[cut / 6 - 1] <= NEAR) near += steps[(cut -= 6) / 6];
     for (let i = 0; i < n; i++) if (big[i] <= cut && !(rough[i * EACH + 13] === TRADE.flag && big[i] > 9)) part[i] = distant[i];
   }
   function send() {

@@ -38,8 +38,9 @@ export function paintSheet() {
   inCell(SORT.vine, () => { for (let k = 0; k < 7; k++) { const x = 20 + k * 36 + wob(6), y = 250 + wob(3); stroke([[x, y], [x + wob(5), y - 120 - rand() * 20]], '#9a7a56', 4.5); stroke([[x + 4, y], [x - 5, y - 26], [x + 7, y - 52], [x + wob(8), y - 78]], '#4a3429', 5.5); for (let q = 0; q < 3; q++) stroke([[x, y - 66], [x + wob(34), y - 88 - rand() * 28]], 'rgba(120,76,50,.85)', 2.2); } stroke([[14, 186], [246, 184]], 'rgba(120,96,70,.5)', 1.6); });
   // A stack of hay round its pole, thatched so the strokes run down it.
   inCell(SORT.hay, () => {
-    stroke([[128, 120], [130, 74]], '#6d5138', 5); c.beginPath(); c.moveTo(52, 250); c.bezierCurveTo(46, 180, 96, 128, 128, 104); c.bezierCurveTo(162, 128, 210, 182, 204, 250); c.fillStyle = '#cdb583'; c.fill();
-    for (let k = 0; k < 90; k++) { const u = rand() * 2 - 1, y = 120 + rand() * 90; stroke([[128 + u * (y - 96) * 0.52, y], [128 + u * (y - 62) * 0.52, Math.min(250, y + 40)]], u > 0.1 ? 'rgba(118,92,66,.32)' : 'rgba(240,222,176,.42)', 2.6); }
+    stroke([[128, 120], [130, 74]], '#6d5138', 5); c.beginPath(); c.moveTo(52, 250); c.bezierCurveTo(46, 180, 96, 128, 128, 104); c.bezierCurveTo(162, 128, 210, 182, 204, 250); c.fillStyle = '#b39f78'; c.fill();
+    for (let k = 0; k < 90; k++) { const u = rand() * 2 - 1, y = 120 + rand() * 90; stroke([[128 + u * (y - 96) * 0.52, y], [128 + u * (y - 62) * 0.52, Math.min(250, y + 40)]], u > 0.1 ? 'rgba(118,92,66,.32)' : 'rgba(216,202,166,.42)', 2.6); }
+    for (let k = 0; k < 26; k++) dab(122 + wob(46) * (0.5 + k * 0.03), 116 + k * 2.2, 15, 5, 'rgba(238,238,234,.34)', 0.5);
   });
   inCell(SORT.scrub, () => { for (let k = 0; k < 46; k++) { const x = 128 + wob(170), y = 250 - rand() * 14; stroke([[x, y], [x + wob(26), y - 26 - rand() * 52]], ['rgba(110,78,56,.8)', 'rgba(150,104,66,.7)', 'rgba(92,82,64,.7)'][k % 3], 2.4); } for (let k = 0; k < 16; k++) dab(128 + wob(150), 214 + wob(40), 15, 10, 'rgba(158,122,82,.2)'); });
   inCell(SORT.reed, () => { for (let k = 0; k < 60; k++) { const x = 128 + wob(210), h = 60 + rand() * 70, b = wob(26) + 8; stroke([[x, 252], [x + b * 0.4, 252 - h * 0.6], [x + b, 252 - h]], ['#b99d64', '#9a8252', '#d2ba86'][k % 3], 2); if (k % 5 === 0) dab(x + b, 252 - h, 3, 9, '#6a4a34', 0.2); } });
