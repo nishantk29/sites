@@ -60,7 +60,7 @@
 :lang(ko){--tall:1.34}:is(:lang(zh),:lang(ja)){--tall:1.34;line-break:strict}
 :is(:lang(zh),:lang(ja)) :is(h1,h2,.say,.name){word-break:keep-all;overflow-wrap:anywhere}/* large text breaks only between phrases (js/phrases.js) */
 :is(:lang(zh),:lang(ja)) .say{text-wrap:wrap}/* so short a last line is still a whole phrase */
-@media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(tr),:lang(sw),:lang(pa),:lang(it),:lang(pl),:lang(uk),:lang(ms),:lang(nl),:lang(ro),:lang(el),:lang(he)) .top h1{font-size:clamp(30px,5.4vw,60px)}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or),:lang(fi),:lang(hr),:lang(cs),:lang(hu),:lang(sv),:lang(no),:lang(sk),:lang(bg)) .top h1{font-size:clamp(30px,4.4vw,52px)}}
+@media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(tr),:lang(sw),:lang(pa),:lang(it),:lang(pl),:lang(uk),:lang(ms),:lang(nl),:lang(ro),:lang(el),:lang(he),:lang(sr)) .top h1{font-size:clamp(30px,5.4vw,60px)}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or),:lang(fi),:lang(hr),:lang(cs),:lang(hu),:lang(sv),:lang(no),:lang(sk),:lang(bg)) .top h1{font-size:clamp(30px,4.4vw,52px)}}
 @media (max-width:420px){:is(:lang(hr),:lang(fr),:lang(da)) .top h1{font-size:clamp(26px,7.6vw,32px)}}/* long words beside the picture, or on a small phone */
 :is(:lang(zh),:lang(ja)) .say :is(b,b>bdi){white-space:normal;display:inline}:lang(zh) b>bdi{quotes:"“" "”"}:lang(zh-Hant) b>bdi{quotes:"「" "」"}:lang(ja) b>bdi{quotes:"「" "」"}:lang(ko) b>bdi{quotes:"‘" "’"}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::before{content:open-quote}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::after{content:close-quote}/* no capital letter shows that a word is a button's name */
 
