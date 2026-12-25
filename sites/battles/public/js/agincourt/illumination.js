@@ -258,7 +258,7 @@ export function create(canvas, army) {
     const everything = (flat) => { gl.useProgram(prop.p); gl.uniform1f(prop.at.uFlat, flat); for (const k in things) { const b = things[k]; if (!b.n || (flat && NO_SHADE.has(k))) continue; if (!flat) gl.uniform1f(prop.at.uWeight, WEIGHT[k.replace('-', '')] ?? 0.75); gl.bindVertexArray(b.vao); gl.drawElementsInstanced(gl.TRIANGLES, b.mesh.count, gl.UNSIGNED_SHORT, 0, b.n); } };
     // Shadows first: each spot is darkened once, however many shadows cross it.
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -40);
-    bind(0, dye, foot.at.uDye); everything(1); everyone(1);
+    everything(1); everyone(1);
     gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST); gl.disable(gl.POLYGON_OFFSET_FILL); gl.depthMask(true);
     everything(0); everyone(0);
     if (eye[1] < 14) { // shoots and clods, only for a reader who stands on the ground
