@@ -28,6 +28,10 @@
 [data-glass="over"] .nk-top::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top) + 78px); background: linear-gradient(var(--ground, var(--bg)) 76%, transparent); opacity: 0; transition: opacity .18s ease-out; pointer-events: none; }
 [data-glass="over"] .nk-top.over-words::before { opacity: 1; }
 
+/* A phone on its side: every row of the menu fits, and a very short window scrolls it. */
+.nk-top.nk-top .nk-nav[popover] { max-height: calc(100dvh - var(--s8) - var(--s2)); overflow-y: auto; }
+@media (max-height: 420px) { .nk-top.nk-top .nk-nav[popover] { gap: 0; padding: var(--s1) var(--s3); } }
+
 @media (prefers-reduced-motion: reduce) { [data-glass="over"] .nk-top::before { transition: none; } }
 @media (forced-colors: active) { .nk-top .nk-glass { display: none; } .nk-top.nk-top :is(.nk-top__brand, .nk-nav-btn) { border: 1px solid; background: Canvas; color: CanvasText; } }
 @media print { .nk-top .nk-glass { display: none; } .nk-top.nk-top :is(.nk-top__brand, .nk-nav-btn) { color: #000; } }
