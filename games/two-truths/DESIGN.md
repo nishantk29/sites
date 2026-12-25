@@ -58,3 +58,7 @@ Play on everyone’s phones uses the shared room screens from `packages/rooms` (
 
 Two Truths wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a pine green: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+
+## One card through the round
+
+The olive card holds the prompt, then the clock with the prompt above it, then the prompt again while people vote (left out on a short phone), so what the round is about never leaves the screen. The front page's three cubes stand in its corner (`public/js/art.js`). On an upright phone it runs edge to edge. The final standings open on the winners' blocks, with the full list beside or below.

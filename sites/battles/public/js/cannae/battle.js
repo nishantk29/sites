@@ -14,6 +14,13 @@ export const CHAPTERS = [
   { t: 82, focus: ['legions', 'heavyHorse', 'centre', 'africaWest', 'africaEast'], title: 'The end', text: 'Polybius says about 70,000 Roman and allied soldiers died; Livy counts about 48,000. The consul Paullus was among them. The other consul, Varro, got away with a few dozen horsemen.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 40, to: 82, scale: '200',
+  says: 'The stones of the floor slide out of their straight rows and into a ring as Hannibal’s army closes round the legions. Where men fall, stones are missing.',
+};
+
 // A chapter's `focus` lists the units whose names show during it (all of them when it is left out).
 // side: rome | carthage. kind picks how a figure is drawn. n: soldiers, as the ancient figures suggest (approximate).
 export const UNITS = [

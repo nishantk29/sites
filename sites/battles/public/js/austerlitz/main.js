@@ -3,6 +3,9 @@ import { mountPlayer } from '../engine/player.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import { create } from './watercolour.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { crystal } from './crystal.js';
+import { viewFor } from './mist.js';
 
 // The hour of the day, painted in the corner as the army's artists wrote it under their views.
 const hour = document.getElementById('hour');
@@ -34,4 +37,6 @@ const whole = { x: -4, z: 0, dist: 180, yaw: 0, pitch: 0.6 };
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, closest: 30, lowest: 0.17 });
 window.battle = player;
+// Out of the mist, in cut and frosted glass (mist.js, crystal.js). The picture opens from where the sun will come up.
+mountMoment({ player, ...battle.MOMENT, art: drawn(crystal, viewFor), reveal: (box, k) => { box.style.clipPath = k < 1 ? `circle(${k * 120}% at 57% 46%)` : ''; } });
 mountLessons({ player, battle, sides: ['napoleon', 'allies'], again: 0 });

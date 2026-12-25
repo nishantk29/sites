@@ -1,0 +1,53 @@
+{
+ "id": "sub:L15",
+ "story": [
+  [
+   "The missing middle",
+   "The subway from Manhattan reached only as far as Montrose Avenue in 1924. The city could not agree on the next stretch. A plan for elevated tracks was dropped after local factories objected, so the line went underground. This station opened with that section on July 14, 1928.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A band and a crowd",
+   "City officials and neighborhood groups filled the first train, which left from Union Square. Crowds cheered it at the new stations along the way. A band was waiting at the other end, in Canarsie.",
+   [
+    "nyt"
+   ]
+  ],
+  [
+   "Little brick houses",
+   "Most subway entrances are just stairs in the sidewalk. At Jefferson Street and Wyckoff Avenue, the stairs come up inside two small brick buildings, one for each platform. The entrance at Starr Street is the usual kind.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Letters in the tile",
+   "The mosaic bands along the walls have a J for Jefferson. Their tiles were cut and set by hand, in blue and brown with bits of yellow and tan. Some new mosaic was added in the summer of 2000.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Jefferson Street station",
+   "https://en.wikipedia.org/wiki/Jefferson_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, Celebrate Opening of New B.M.T. Line, 1928",
+   "https://www.nytimes.com/1928/07/15/archives/celebrate-opening-of-new-b-m-t-line-officials-and-civic-association.html"
+  ],
+  "fny": [
+   "Forgotten New York, Wyckoff Avenue, 2008",
+   "https://forgotten-ny.com/2008/05/wyckoff-avenue-where-you-must-paint-fair"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

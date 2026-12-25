@@ -12,6 +12,7 @@ import { clampMinutes, dayStageOf, loadDayStage, forgetDayStage } from './day-ta
 const seatNames = () => [...(S.view?.players || []).map((p) => p.name), S.view?.me?.name].filter(Boolean);
 import { ico } from './art.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { teamName } from './board.js';
 import { hostScreen, checkCardFor } from './host.js';
 import { rolesGateKey, markRolesSeen } from './roles_sheet.js';
@@ -216,7 +217,7 @@ function home() {
   const resume = (href, label, c, key) => `<p class="resume-row"><a class="resume" href="${href}">${label} <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary icon-only resume-x" data-a="forgetRoom" data-k="${key}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`;
   return `<main id="main" class="f-wrap home${intro}">
     <div class="f-pane f-pane--lead home-lead">
-      <section class="f-box f-card home-hero">
+      <section class="f-box f-card home-hero">${town()}
         <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
         <h1 class="f-h1 wordmark">${wordmark()}</h1>
         <p class="f-lede">Secret roles for Mafia and Werewolf, dealt to each phone. Choose how you want to play.</p>

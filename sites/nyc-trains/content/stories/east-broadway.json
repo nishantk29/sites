@@ -1,0 +1,51 @@
+{
+ "id": "sub:F16",
+ "story": [
+  [
+   "The name",
+   "The street upstairs used to be Harman Street, after Harmanus Rutgers, who owned a farm here. In the early 19th century, people selling smart new houses wanted a grander name, and Broadway had prestige. By 1840 the old name was gone. The two Broadways do not connect.",
+   [
+    "nyt",
+    "leshp"
+   ]
+  ],
+  [
+   "The unopened station",
+   "Part of the mezzanine was built to be a second station. A line under East Broadway was meant to cross over the F train here, with two tracks and side platforms. The line was never built. A locked door at the north end hides more of the unfinished platform.",
+   [
+    "brennan",
+    "wiki"
+   ]
+  ],
+  [
+   "Cooling pipes overhead",
+   "In 2026 the MTA picked this station to test a new way to cool the air. Loops of pipe filled with chilled water go in the ceiling arches and soak up heat. There are no fans. The test is planned to last until the end of 2027.",
+   [
+    "cbc",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, On East Broadway, a Wide World Unfolds, 2003",
+   "http://www.nytimes.com/2003/07/11/arts/my-manhattan-on-east-broadway-a-wide-world-unfolds.html"
+  ],
+  "leshp": [
+   "LESHP, Why Is East Broadway Called East Broadway?",
+   "https://www.leshp.org/why-is-east-broadway-called-east-broadway"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations",
+   "https://www.columbia.edu/~brennan/abandoned/indsecsys.html"
+  ],
+  "wiki": [
+   "Wikipedia, East Broadway station",
+   "https://en.wikipedia.org/wiki/East_Broadway_station"
+  ],
+  "cbc": [
+   "CBC News, Cooling hot subways in NYC, 2026",
+   "https://www.cbc.ca/news/climate/what-on-earth-subway-cooling-9.7290286"
+  ]
+ }
+}

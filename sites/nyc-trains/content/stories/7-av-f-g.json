@@ -1,0 +1,46 @@
+{
+ "id": "sub:F24",
+ "story": [
+  [
+   "Under a hill",
+   "The next stop toward Manhattan, 4 Av, is up on a bridge in the air. This one is underground, yet it sits higher than 4 Av. The land climbs steeply here, so the trains run straight into the hillside. That slope gave Park Slope its name.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Tracks that split",
+   "The station opened on October 7, 1933, with room for local and express trains. Just south of here the two sets of tracks part. Local trains curve through the neighborhood, while the express tracks take a shortcut under Prospect Park and join up again later.",
+   [
+    "wiki",
+    "culver"
+   ]
+  ],
+  [
+   "Turtles from the park",
+   "In 2023 the artist Ferreira filled twelve niches and a passageway with mosaics. They were inspired by the turtles in Prospect Park nearby, such as snapping turtles and red-eared sliders. The work is called Landscapes Adrift.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Seventh Avenue station",
+   "https://en.wikipedia.org/wiki/Seventh_Avenue_station_(IND_Culver_Line)"
+  ],
+  "culver": [
+   "Wikipedia, IND Culver Line",
+   "https://en.wikipedia.org/wiki/IND_Culver_Line"
+  ],
+  "fny": [
+   "Forgotten New York, 4th Avenue IND station",
+   "https://forgotten-ny.com/2018/11/4th-avenue-ind-station"
+  ],
+  "art": [
+   "MTA Arts & Design, Landscapes Adrift",
+   "https://www.mta.info/agency/arts-design/collection/landscapes-adrift"
+  ]
+ }
+}
