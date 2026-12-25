@@ -6,7 +6,8 @@ import { rng, place, poseAt, smooth, fallTime } from '../engine/timeline.js';
 import { SLAB, height, northZ, southZ, gullyX, gullyReach, mountain, onPlain, noise as noise2 } from './ground.js';
 import { VOLLEYS, DURATION } from './battle.js';
 import { STONE, COAT, TRIM, BLACK, GOLD, WOOD, TILE, LEAF, FLASH, LIMB, HIP, KNEE, GUN_GRIP, FLOATS,
-  footSoldier, mount, fieldGun, house, tree, tent, tuft, maguey, rock, flagCloth, lowSoldier, lowMount } from './figures.js';
+  footSoldier, mount, fieldGun, tent, tuft, maguey, rock, flagCloth, lowSoldier, lowMount } from './figures.js';
+import { house, tree, FARM, sideOf, roundFarm, trodden } from './country.js';
 import { closeSoldier, closeMount } from './carving.js';
 import { pathTable, pathAt, CYCLE, gait, drill, fall, FIRE } from './drill.js';
 
@@ -345,7 +346,21 @@ void main(){
   vec3 stoneC=veined(${STONE_COLOUR}, vL.xy*9.+vW.xz*.3);
   // Hides: bay, chestnut, dark bay, dapple grey, black; a mane goes with each.
   float coat=fract(vLuck*3.3); vec3 hide=coat<.34?vec3(.40,.22,.13):coat<.6?vec3(.52,.27,.14):coat<.78?vec3(.24,.15,.11):coat<.92?vec3(.70,.67,.63)*(.82+.3*noise(vL.zy*16.)):vec3(.13,.11,.105);
-  vec3 paint = id==1||id==13?vCoat : id==2?vTrim.rgb : id==10?faceAt(vL) : id==11?hide*(.92+.14*noise(vL.zy*7.)) : id==12?(coat>.34&&coat<.6?vec3(.40,.20,.10):vec3(.09,.075,.07))*(.75+.6*noise(vec2(vL.y*5.,vL.z*42.))) : id==14?vec3(.60,.62,.66) : id==3?vec3(.12,.105,.10) : id==4?vec3(.80,.60,.22) : id==5?vec3(.34,.21,.13) : id==6?vec3(.66,.29,.19) : vec3(.33,.42,.24);
+  vec3 paint = id==1||id==13?vCoat : id==2?vTrim.rgb : id==10?faceAt(vL) : id==11?hide*(.92+.14*noise(vL.zy*7.)) : id==12?(coat>.34&&coat<.6?vec3(.40,.20,.10):vec3(.09,.075,.07))*(.75+.6*noise(vec2(vL.y*5.,vL.z*42.))) : id==14?vec3(.60,.62,.66) : id==3?vec3(.12,.105,.10) : id==4?vec3(.80,.60,.22) : id==5?vec3(.34,.21,.13) : id==6?vec3(.66,.29,.19) : id==15?vec3(.90,.86,.77) : vec3(.33,.42,.24);
+  if(id==6){ // Tiles lie in courses up the slope, each fired a little differently.
+    float up=abs(vL.z)*8.6, row=floor(up), run=floor((vL.x+.98)/.115); paint*=(.82+.36*fract(sin(row*37.1+run*91.7+sign(vL.z)*13.)*437.5))*(1.-.45*mark(fract(up)-.10,.05));
+  }
+  if(id==7){ // Leaves: dark within and below, lit on top, dabbed on; here and there the pink berries of the molle.
+    float dab=noise(vL.xy*26.+vL.z*19.)*.6+noise(vL.zy*61.+vL.x*40.)*.4;
+    paint=mix(vec3(.17,.26,.13), vec3(.45,.55,.25), clamp(smoothstep(.75,1.95,vL.y)*.75+(dab-.45)*1.1,0.,1.));
+    paint=mix(paint, vec3(.72,.33,.30), smoothstep(.80,.88,noise(vL.xz*17.+vL.y*23.+vLuck*40.))*.55);
+  }
+  if(id==15){ // Lime wash over adobe: it has come away at the foot and in patches, and the courses of mud brick show.
+    vec2 b=vec2(vL.x+vL.z, vL.y); float row=floor(b.y/.085), bare=smoothstep(.50,.62, noise(b*vec2(3.1,4.3)+vLuck*9.)*.62+noise(b*15.)*.22+.34*(1.-smoothstep(.08,.42,b.y)));
+    vec2 k=vec2(fract((b.x+mod(row,2.)*.11)/.22)*.22, fract(b.y/.085)*.085); float joint=1.-mark(.008-min(min(k.x,.22-k.x),min(k.y,.085-k.y))+.004,.004);
+    vec3 mud=vec3(.60,.43,.28)*(.86+.26*noise(vec2(row*7.1,floor((b.x+mod(row,2.)*.11)/.22)*3.3)))*(.72+.28*joint);
+    paint*=.90+.13*noise(b*vec2(9.,2.5)); paint=mix(paint, mud, bare);
+  }
   if(id==13){
     // The coat front: white belts crossed on chest and back with a brass plate, a row of buttons, a piped edge.
     float x=vL.x, y=vL.y, front=step(vL.z,0.), belt=min(abs(x-.6*y),abs(x+.6*y))*.857-.031;
@@ -391,7 +406,9 @@ void main(){
       if(length((u-vec2(.5,.5))*vec2(1.48,1.))<.13) c=vec3(.84,.62,.2); }
     else { float d=min(abs(u.x-u.y), abs(u.x+u.y-1.)); c=mix(vec3(.68,.16,.15), vec3(.93,.90,.84), smoothstep(.07,.1,d)); } // Cross of Burgundy
     // Woven cloth: fine threads show in the dye. The colours themselves stay as the real flags were.
-    c*=.9+.06*sin(u.x*170.)+.06*sin(u.y*120.);
+    // Far off they blend, or they would draw a false check over the cloth.
+    vec2 w=u*vec2(520.,360.), f=1.-smoothstep(vec2(.8),vec2(2.2),fwidth(w)); c*=.94+.045*sin(w.x)*f.x+.045*sin(w.y)*f.y;
+    c*=1.-.16*(1.-smoothstep(.0,.03,min(min(u.y,1.-u.y),1.-u.x)))-.10*noise(u*vec2(3.,2.)+vKind*5.);   // hems, and a season of rain and sun
   }
   vec3 N=normalize(vN); if(dot(N,eye-vW)<0.) N=-N;
   vec3 lit=lightStone(c,N,vW,0.,0.,0.);
@@ -597,8 +614,8 @@ export function create(canvas, army) {
   const flags = batch(flagCloth(), flagged.length, 8, [[3, 3, 0], [4, 4, 3]]);
 
   // Things that never move: the house at the gully, Quinua's roofs at the western edge, a few molle trees, tents.
-  const fixed = (mesh, list) => {
-    const b = batch(mesh, list.length);
+  const fixed = (mesh, list, plain) => {
+    const b = batch(mesh, list.length, undefined, undefined, plain);
     list.forEach(([x, z, turn, size, coat = [0, 0, 0], drop = 0.05], i) => b.data.set([x, height(x, z) - drop, z, turn, 0, 0, size, coat[0], coat[1], coat[2], coat[0] || 1, coat[1] || 1, coat[2] || 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], i * FIG));
     b.count = list.length; send(b);
     return b;
@@ -632,11 +649,20 @@ export function create(canvas, army) {
   const camp = [[60, -24], [63.5, -26], [66, -22.5], [61.5, -20.5], [60, 20], [63.5, 23], [66, 19], [62, 17], [-40, -30], [-36, -31], [-32, -30.5]];
   const tents = camp.map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);
   const scenery = [
-    fixed(house(false), [[19.6, -16.4, 0.3, 2.3], [-74, 12, 0.2, 1.5], [-77, 6, 1.4, 1.4], [-71, 19, -0.3, 1.4], [-77, 16.5, 0.9, 1.3], [-70.5, 6.5, 0.1, 1.3]]),
+    fixed(house(false), [[...FARM, [0, 0, 0], 0], [-74, 12, 0.2, 1.5], [-77, 6, 1.4, 1.4], [-71, 19, -0.3, 1.4], [-77, 16.5, 0.9, 1.3], [-70.5, 6.5, 0.1, 1.3]]),
     fixed(house(true), [[-75.5, -4, 1.57, 1.6]]),
-    fixed(tree(), trees),
     fixed(tent(), tents),
   ];
+  // The molles near the reader are hung with leaves; those further off, and all their shadows, are masses of green. Which are which,
+  // and which are in the picture at all, is asked again every frame.
+  const over = trodden(army), standing = trees.filter(([x, z]) => !over(x, z)), LEAFY = 38;
+  const leafy = fixed(tree(true), standing, tree(false)), plain = fixed(tree(false), standing), molles = leafy.data.slice();
+  const setTrees = () => {
+    leafy.count = plain.count = 0;
+    for (let i = 0; i < standing.length; i++) { const o = i * FIG, w = seen(molles[o], molles[o + 1], molles[o + 2]); if (!w) continue; const b = w < LEAFY ? leafy : plain; b.data.set(molles.subarray(o, o + FIG), b.count++ * FIG); }
+    send(leafy); send(plain);
+  };
+  scenery.push(leafy, plain);
   // Grass, stones and maguey are too small to throw a shadow worth drawing twice.
   const grassBatch = fixed(tuft(), tufts), small = [grassBatch, fixed(rock(), rocks), fixed(maguey(), magueys)];
 
@@ -772,6 +798,7 @@ export function create(canvas, army) {
         place(p, f.u, f.v, at);
         const spread = kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
         let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread, y = 0;
+        if (Math.abs(x - FARM[0]) < 12 && Math.abs(z - FARM[1]) < 9) { roundFarm(x, z, f.end ?? (f.end = sideOf(unit, f)), at); x = at[0]; z = at[1]; }
         let spin = turn + f.jx * p.wild * 1.5 + (f.luck - 0.5) * 0.12, tilt = 0, axis = spin + Math.PI, paint = 1, size_ = size * (0.95 + 0.1 * f.luck);
         // Nothing below is worked out for a man the picture cannot show: only what the unit's count, colour and dust need.
         if (!fallen) { x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12; }
@@ -916,7 +943,7 @@ export function create(canvas, army) {
     looking(viewProj);
     // Far off, grass is a speck: show fewer tufts, a few at a time as the camera pulls back, so none pops in or out at once.
     grassBatch.count = Math.round(tufts.length * Math.min(1, Math.max(0.35, 1.7 - cam.dist / 100)));
-    setFigures(t, clock); if (recut()) setFigures(t, clock);
+    setFigures(t, clock); if (recut()) setFigures(t, clock); setTrees();
     const smokeCount = setSmoke(t, clock);
     // The light is a lamp over a carving more than a sun: it stands to the north-west so the mountain's face is lit,
     // and climbs a little as the morning goes on (the battle ran from about ten o'clock to one).

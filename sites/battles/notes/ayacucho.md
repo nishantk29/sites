@@ -123,3 +123,10 @@ Not measured: real phone frame time.
 - Load at the busiest view (50 s): 1.17 million corners with the shadow pass (0.75 before this, 1.3 in the first version).
 - Between 75 and 84 s the eye stays north and west of Sucre's ride, so he crosses the picture whole. It used to stand on his path, and his
   back filled the picture for two seconds. No step stops there: look at the seconds between the steps as well.
+
+### Country pass, 2026-12-25
+- `country.js` holds the farmhouse, the molle trees and the rules about them. The farmhouse is at a soldier's scale now (its door takes a man), with
+  round tiles, worn lime wash over adobe and a stone footing. `roundFarm` bends every file round it; before, Valdés's men walked through it.
+- Trees that would stand where a battalion marches are left out (`trodden`). Leafy trees are drawn within 38 units of the eye, plain ones beyond and for shadows.
+- Gun wheels have spokes. The weave of the flags fades with distance, because it drew a false check over the cloth.
+- Corners a frame at phone size: 555,000 at 14 s, 1.00 million at 27 s, 1.18 million at 50 s (before: 503,000, 931,000, 1.13 million).

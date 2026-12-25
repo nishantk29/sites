@@ -5,7 +5,8 @@
 // No drawing code and no DOM here, so tests can build every mesh.
 
 // Paint on a figure: 0 bare stone, 1 coat, 2 trim, 3 black, 4 gold leaf, 5 wood, 6 roof tile, 7 leaf green, 8 muzzle flash
-// (9 marks the cloth of a flag), 10 a painted face and hair, 11 a horse's hide, 12 its mane, 13 a coat front with its belts, 14 steel.
+// (9 marks the cloth of a flag), 10 a painted face and hair, 11 a horse's hide, 12 its mane, 13 a coat front with its belts, 14 steel,
+// 15 a lime-washed wall (country.js).
 export const STONE = 0, COAT = 1, TRIM = 2, BLACK = 3, GOLD = 4, WOOD = 5, TILE = 6, LEAF = 7, FLASH = 8, FACE = 10, HIDE = 11, MANE = 12, FRONT = 13, STEEL = 14;
 
 // Limb codes. A thigh swings about the hip, a shin about the knee, an arm about the shoulder. A head looks a little to one
@@ -286,30 +287,18 @@ export function lowMount({ rider = true, arm = 'sabre' } = {}) {
 }
 
 export function fieldGun() {
-  const wheel = [[0.02, -0.05, WOOD], [0.44, -0.05, WOOD], [0.44, 0.05, WOOD], [0.02, 0.05, WOOD]];
-  return carve()
-    .turn(wheel, { seg: 12, move: across(-0.44, 0.44), cap: false }).turn(wheel, { seg: 12, move: across(0.44, 0.44), cap: false })
-    .block(0, 0.3, 0.02, 0.9, 0.1, 0.12, WOOD)
+  const m = carve(), rim = [[0.35, -0.045, WOOD], [0.44, -0.045, STEEL], [0.44, 0.045, WOOD], [0.35, 0.045, WOOD], [0.35, -0.045, WOOD]];
+  for (const x of [-0.44, 0.44]) {
+    m.turn(rim, { seg: 14, move: across(x, 0.44), cap: false }).turn([[0.05, -0.08, WOOD], [0.085, 0, WOOD], [0.05, 0.08, WOOD]], { seg: 7, move: across(x, 0.44) });
+    for (let i = 0; i < 4; i++) m.block(0, -0.38, 0, 0.04, 0.76, 0.05, WOOD, { move: lean((i * Math.PI) / 4 + 0.2, x, 0.44, 0) }); // each bar is two spokes
+  }
+  return m
+    .block(0, 0.39, 0, 0.9, 0.1, 0.12, WOOD)
     .block(0, 0.12, 0.72, 0.2, 0.16, 1.5, WOOD, { move: lean(0.2, 0, 0.1, 0) })
     .turn([[0.1, -0.5, GOLD], [0.135, -0.42, GOLD], [0.1, 0.6, GOLD], [0.125, 0.7, GOLD]], { move: along(0.62, -0.1) })
     .rig(LIMB.flash, [0, 0.62, -0.8]).turn([[0.04, 0.72, FLASH], [0.34, 0.95, FLASH], [0.04, 1.6, FLASH]], { seg: 5, move: along(0.62, -0.1) })
     .done();
 }
-
-export const house = (tower) => {
-  const m = carve().block(0, 0, 0, 1.7, 0.95, 1.25, STONE).block(0, 0.95, 0, 1.9, 0.6, 1.45, TILE, { tz: 0.06 });
-  // A plank door and small shuttered windows, front and back, and beam ends under the eaves, as the adobe houses of the valley have.
-  for (const z of [-0.63, 0.63]) {
-    m.block(0.12, 0, z, 0.3, 0.62, 0.03, WOOD); m.block(0.12, 0.62, z, 0.4, 0.05, 0.05, WOOD);
-    for (const x of [-0.48, 0.58]) { m.block(x, 0.38, z, 0.2, 0.22, 0.03, BLACK); m.block(x - 0.13, 0.36, z, 0.07, 0.26, 0.05, WOOD); m.block(x + 0.13, 0.36, z, 0.07, 0.26, 0.05, WOOD); }
-    for (let i = 0; i < 6; i++) m.block(-0.7 + i * 0.28, 0.85, z * 1.06, 0.06, 0.06, 0.12, WOOD);
-  }
-  for (const x of [-0.86, 0.86]) m.block(x, 0.42, -0.1, 0.03, 0.2, 0.2, BLACK);
-  if (tower) m.block(-1.1, 0, 0.1, 0.75, 1.9, 0.75, STONE).block(-1.1, 1.9, 0.1, 0.9, 0.55, 0.9, TILE, { tx: 0.08, tz: 0.08 });
-  return m.done();
-};
-export const tree = () => carve().block(0, 0, 0, 0.16, 0.9, 0.16, WOOD)
-  .turn([[0.3, 0.7, LEAF], [0.62, 1.1, LEAF], [0.55, 1.6, LEAF], [0.2, 1.95, LEAF]], { seg: 7 }).done();
 
 // A tent of the camp: a ridge of cloth over two poles.
 export const tent = () => carve().block(0, 0, 0, 1.5, 0.9, 1.9, TRIM, { tx: 0.04 }).block(0, 0, 0.96, 0.5, 0.7, 0.04, BLACK).done();
