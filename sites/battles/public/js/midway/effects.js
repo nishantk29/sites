@@ -68,7 +68,7 @@ export function effectsOf({ ships, sea, air, duration }) {
     // What the raid set alight: the oil tanks above all, and a hangar.
     const hurt = clamp((t - 21.4) / 2) * clamp(1 - (t - 34) / 60), [mx, mz] = [PLACES.midway.x, PLACES.midway.z];
     if (hurt > 0.02) for (const [x, z, level, since] of [[TANKS[1][0], TANKS[1][1], 0.85, 21.6], [-1.5, 3.4, 0.32, 23.4], [2.4, 3.8, 0.28, 24.6]]) if (t > since) burn(card, mx + x * ISLE, 0.5, mz + z * ISLE, level * hurt, t - since, clock, t, 0.9, x, 0.85);
-    for (const b of raid) { const a = (t - b.t) / 1.7; if (a > 0 && a < 1) { card(b.x, 0.5 + a * 1.6, b.z, b.s * (0.45 + a * 0.55), SMOKE, 0.05 + a * 0.6, b.seed, 0); if (a < 0.35) card(b.x, 0.5 + a, b.z, b.s * (0.4 + a), FIRE, a * 1.6, b.seed, 1); } else if (a > -0.4 && a <= 0) streak(b.x, -a * 15, b.z, b.x, -a * 15 + 0.32, b.z, 1.5, DARK); }
+    for (const b of raid) { const a = (t - b.t) / 1.7; if (a > 0 && a < 1) { card(b.x, 0.5 + a * 1.6, b.z, b.s * (0.32 + a * 0.45), SMOKE, 0.05 + a * 0.6, b.seed, 0); if (a < 0.35) card(b.x, 0.5 + a, b.z, b.s * (0.35 + a * 0.8), FIRE, a * 1.6, b.seed, 1); } else if (a > -0.4 && a <= 0) streak(b.x, -a * 15, b.z, b.x, -a * 15 + 0.32, b.z, 1.5, DARK); }
 
     for (const { u, f, t: t0, end, by, hit } of air.deaths) {
       if (t < t0 - 1.6 || t > end + 3.4) continue;
@@ -90,7 +90,7 @@ export function effectsOf({ ships, sea, air, duration }) {
     for (const b of air.bombs) {
       const a = (t - b.t) / 2; if (a < -0.14 || a > 1) continue;
       if (a < 0) { const q = 1 + a / 0.14; air.place(b.u, b.f, b.t - 0.28, at); const y = at[1] + (b.y - at[1]) * q; streak(at[0] + (b.x - at[0]) * q, y, at[2] + (b.z - at[2]) * q, at[0] + (b.x - at[0]) * q, y + 0.45, at[2] + (b.z - at[2]) * q, 3, DARK); continue; }
-      card(b.x, b.hit ? 1.6 + a * 1.6 : b.size * 1.25, b.z, b.size * (b.hit ? 0.7 + a * 1.1 : 0.85 + a * 0.35), b.hit ? FIRE : COLUMN, a, frac(b.seed), 1);
+      card(b.x, b.hit ? 1.6 + a * 1.6 : b.size * 1.25, b.z, b.size * (b.hit ? 0.65 + a * 0.6 : 0.85 + a * 0.35), b.hit ? FIRE : COLUMN, a, frac(b.seed), 1);
       if (!b.hit) for (let i = 0; i < 4; i++) { const c = b.seed + i * 1.6, r = 0.5 + a * 1.6; card(b.x + Math.cos(c) * r, 0.25, b.z + Math.sin(c) * r, 0.65 * (1 - a * 0.4), FOAM, a, frac(c), 1); }
     }
     for (const f of fish) {

@@ -114,9 +114,9 @@ export function aloftOf(army, sea, duration) {
     if (u.dive) diving(u, f, t, out);
     const q = t - start(u, f);
     if (q < 7) {
-      const b = base(u.from[0], t - q + Math.min(q, 1.5)), [across, along] = spot(u, f), roll = 4.4 * q * q, run = q < 1.4 ? roll : 4.4 * 1.96 + (q - 1.4) * 8;
+      const b = base(u.from[0], t - q + Math.min(q, 1.5)), [across, along] = spot(u, f), roll = 4.4 * q * q, run = q < 1.4 ? roll : 4.4 * 1.96 + (q - 1.4) * (7 + f.luck * 2);
       // Once clear of the bow they swing out to one side and the other by turns.
-      const fan = ((Math.round(f.rank * u.figures.length - 0.5) % 2) * 2 - 1) * Math.max(0, q - 1.5) ** 2 * 0.55;
+      const fan = ((Math.round(f.rank * u.figures.length - 0.5) % 2) * 2 - 1) * Math.max(0, q - 1.5) ** 2 * (0.7 + f.luck * 0.7);
       onDeck(b, across * (1 - ease(q)) + fan, along + run, A, q > 1.3 ? (q - 1.3) * 0.8 - Math.sin(clamp((q - 1.3) / 0.9) * Math.PI) * 0.35 : 0);
       const k = ease((q - 1.6) / (u.spotted ? 5.4 : 3.8)); for (let i = 0; i < 3; i++) out[i] = mix(A[i], out[i], k);
     }
