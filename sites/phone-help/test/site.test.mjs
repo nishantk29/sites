@@ -7,6 +7,7 @@ import { TILES, tile } from '../public/js/tiles.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS } from '../public/js/draw.js';
+import { phrases } from '../public/js/phrases.js';
 import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
@@ -131,4 +132,10 @@ test('the language picker is the one every site shares, and lists every language
   const read = (p) => readFileSync(new URL(p, pub), 'utf8');
   assert.equal(read('js/picker-html.js'), js, 'run node scripts/picker.mjs'); assert.equal(read('picker.css'), css, 'run node scripts/picker.mjs');
   for (const l of langs) assert.ok(js.includes(`data-lang=\\"${l.code}\\"`), l.code);
+});
+
+test('big Japanese and Chinese text can break between phrases, never inside a word, and keeps every letter', () => {
+  const cut = (s, l) => phrases(s, l).split('\u200b');
+  assert.deepEqual(cut('スマホのことで、何に困っていますか？', 'ja'), ['スマホのことで、', '何に', '困っていますか？']);
+  for (const l of ['ja', 'zh-Hans']) for (const v of Object.values(json(`lang/${l}.json`))) if (typeof v === 'string') assert.equal(cut(v, l).join('').replaceAll('\u2060', ''), v);
 });

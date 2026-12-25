@@ -3198,5 +3198,435 @@
   "q": "расскажи анекдот",
   "lang": "ru",
   "want": "chat"
+ },
+ {
+  "q": "電話が来ても気づかない、うんともすんとも言わない",
+  "lang": "ja",
+  "want": "ring"
+ },
+ {
+  "q": "老眼で字が読めない",
+  "lang": "ja",
+  "want": "text"
+ },
+ {
+  "q": "外に出ると画面が全然見えない",
+  "lang": "ja",
+  "want": "dark"
+ },
+ {
+  "q": "どこを押してもうんともすんとも言わない",
+  "lang": "ja",
+  "want": "frozen"
+ },
+ {
+  "q": "朝満タンだったのに昼にはもうない",
+  "lang": "ja",
+  "want": "battery"
+ },
+ {
+  "q": "一晩さしておいたのに増えてない",
+  "lang": "ja",
+  "want": "charge"
+ },
+ {
+  "q": "もう保存できませんって言われる",
+  "lang": "ja",
+  "want": "storage"
+ },
+ {
+  "q": "何を開くにもぐるぐる回って待たされる",
+  "lang": "ja",
+  "want": "slow"
+ },
+ {
+  "q": "家のネットにつながらなくなった",
+  "lang": "ja",
+  "want": "wifi"
+ },
+ {
+  "q": "家を出るとLINEが届かない",
+  "lang": "ja",
+  "want": "data"
+ },
+ {
+  "q": "持っていられないくらい熱い",
+  "lang": "ja",
+  "want": "hot"
+ },
+ {
+  "q": "レシピを見ているとすぐ真っ暗になる",
+  "lang": "ja",
+  "want": "sleep"
+ },
+ {
+  "q": "夜道を照らしたい",
+  "lang": "ja",
+  "want": "torch"
+ },
+ {
+  "q": "買ったばかりのワイヤレスイヤホンがつながらない",
+  "lang": "ja",
+  "want": "ear"
+ },
+ {
+  "q": "孫がいじって英語になってしまった",
+  "lang": "ja",
+  "want": "language"
+ },
+ {
+  "q": "アップデートしろとしつこく出る",
+  "lang": "ja",
+  "want": "update"
+ },
+ {
+  "q": "同じ人が何度もかけてくる",
+  "lang": "ja",
+  "want": "block"
+ },
+ {
+  "q": "銀行の人にSMSの数字を教えてと言われた",
+  "lang": "ja",
+  "want": "scam"
+ },
+ {
+  "q": "宅配の不在通知にURLが付いてた",
+  "lang": "ja",
+  "want": "link"
+ },
+ {
+  "q": "カードの写真を送っても平気？",
+  "lang": "ja",
+  "want": "details"
+ },
+ {
+  "q": "破られにくいパスワードってどんなの",
+  "lang": "ja",
+  "want": "password"
+ },
+ {
+  "q": "タクシーにスマホを置いてきた",
+  "lang": "ja",
+  "want": "lost"
+ },
+ {
+  "q": "VPNを入れろと言われたけど大丈夫？",
+  "lang": "ja",
+  "want": "vpn"
+ },
+ {
+  "q": "人工知能って結局何なの",
+  "lang": "ja",
+  "want": "ai"
+ },
+ {
+  "q": "文字を打たずにAIとしゃべりたい",
+  "lang": "ja",
+  "want": "talk"
+ },
+ {
+  "q": "メルアドがほしい",
+  "lang": "ja",
+  "want": "email"
+ },
+ {
+  "q": "孫の写真をうっかり消してしまった",
+  "lang": "ja",
+  "want": "photosback"
+ },
+ {
+  "q": "いつものマークが見当たらない",
+  "lang": "ja",
+  "want": "missing"
+ },
+ {
+  "q": "ボタンも絵も全部でかくしたい",
+  "lang": "ja",
+  "want": "bigger"
+ },
+ {
+  "q": "寝る前に見ると目がチカチカする",
+  "lang": "ja",
+  "want": "nightlight"
+ },
+ {
+  "q": "字が読めないので聞かせてほしい",
+  "lang": "ja",
+  "want": "readme"
+ },
+ {
+  "q": "さわるたびにしゃべってうるさい",
+  "lang": "ja",
+  "want": "talking"
+ },
+ {
+  "q": "寝転がると画面が傾く",
+  "lang": "ja",
+  "want": "rotate"
+ },
+ {
+  "q": "孫の写真を待ち受けにしたい",
+  "lang": "ja",
+  "want": "wallpaper"
+ },
+ {
+  "q": "通話の声が小さくて聞き取れない",
+  "lang": "ja",
+  "want": "speaker"
+ },
+ {
+  "q": "夜中にピコピコ鳴って起こされる",
+  "lang": "ja",
+  "want": "quiet"
+ },
+ {
+  "q": "セールスの電話ばかりかかってくる",
+  "lang": "ja",
+  "want": "unknown"
+ },
+ {
+  "q": "明日5時に起きたい",
+  "lang": "ja",
+  "want": "alarm"
+ },
+ {
+  "q": "銀行のアプリがすぐ落ちる",
+  "lang": "ja",
+  "want": "badapp"
+ },
+ {
+  "q": "時計が1時間ずれてる",
+  "lang": "ja",
+  "want": "clock"
+ },
+ {
+  "q": "勝手に広告が飛び出してくる",
+  "lang": "ja",
+  "want": "popups"
+ },
+ {
+  "q": "買い替えたので中身を移したい",
+  "lang": "ja",
+  "want": "newphone"
+ },
+ {
+  "q": "SIMなしって出てる",
+  "lang": "ja",
+  "want": "nosim"
+ },
+ {
+  "q": "パソコンをスマホの電波でつなぎたい",
+  "lang": "ja",
+  "want": "hotspot"
+ },
+ {
+  "q": "病院までの行き方が知りたい",
+  "lang": "ja",
+  "want": "map_go"
+ },
+ {
+  "q": "写真がたまりすぎたので整理したい",
+  "lang": "ja",
+  "want": "photosdel"
+ },
+ {
+  "q": "今の画面を撮っておきたい",
+  "lang": "ja",
+  "want": "screenshot"
+ },
+ {
+  "q": "もうやらないゲームを片づけたい",
+  "lang": "ja",
+  "want": "delapp"
+ },
+ {
+  "q": "打つのが遅いのでしゃべって書きたい",
+  "lang": "ja",
+  "want": "dictate"
+ },
+ {
+  "q": "レストランで四角い模様を読んでと言われた",
+  "lang": "ja",
+  "want": "qr"
+ },
+ {
+  "q": "グーグルに入れない、パスワードが思い出せない",
+  "lang": "ja",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "容量不足でGmailが届かない",
+  "lang": "ja",
+  "want": "gm_full"
+ },
+ {
+  "q": "WhatsAppを登録したい",
+  "lang": "ja",
+  "want": "wa_get"
+ },
+ {
+  "q": "WhatsAppで娘の顔を見ながら話したい",
+  "lang": "ja",
+  "want": "wa_call"
+ },
+ {
+  "q": "WhatsAppで声を録音して送るには",
+  "lang": "ja",
+  "want": "wa_voice"
+ },
+ {
+  "q": "WhatsAppで違う人に送ってしまった",
+  "lang": "ja",
+  "want": "wa_delete"
+ },
+ {
+  "q": "夫が私のWhatsAppをパソコンで見ているかも",
+  "lang": "ja",
+  "want": "wa_linked"
+ },
+ {
+  "q": "WhatsAppを誰かに取られて友達にお金をねだられた",
+  "lang": "ja",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "WhatsAppのグループをやめたい",
+  "lang": "ja",
+  "want": "wa_group"
+ },
+ {
+  "q": "開くときに番号を聞くようにしたい",
+  "lang": "ja",
+  "want": "setpin"
+ },
+ {
+  "q": "親指で開けるようにしたい",
+  "lang": "ja",
+  "want": "finger"
+ },
+ {
+  "q": "誰かに盗み聞きされていないか心配",
+  "lang": "ja",
+  "want": "spying"
+ },
+ {
+  "q": "口座からお金が抜かれている",
+  "lang": "ja",
+  "want": "sc_money"
+ },
+ {
+  "q": "孫から事故を起こしたから振り込んでと泣いて電話",
+  "lang": "ja",
+  "want": "sc_voice"
+ },
+ {
+  "q": "ビデオで警察官に逮捕すると言われた",
+  "lang": "ja",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "サポートの人に画面を見るアプリを入れてと言われた",
+  "lang": "ja",
+  "want": "sc_remote"
+ },
+ {
+  "q": "いいねを押すだけで稼げるって本当？",
+  "lang": "ja",
+  "want": "sc_job"
+ },
+ {
+  "q": "取り立ての人が家族にばらすと言ってくる",
+  "lang": "ja",
+  "want": "sc_loan"
+ },
+ {
+  "q": "車が当たったと連絡が来た",
+  "lang": "ja",
+  "want": "sc_prize"
+ },
+ {
+  "q": "裸の写真をばらまくと言われた",
+  "lang": "ja",
+  "want": "sc_photo"
+ },
+ {
+  "q": "ネットで買ったのに商品が来ない",
+  "lang": "ja",
+  "want": "sc_shop"
+ },
+ {
+  "q": "フェイスブックが乗っ取られた",
+  "lang": "ja",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "役所から来た手紙が難しくてわからない",
+  "lang": "ja",
+  "want": "ai_letter"
+ },
+ {
+  "q": "冷蔵庫に卵とじゃがいもしかない、何作ろう",
+  "lang": "ja",
+  "want": "ai_cook"
+ },
+ {
+  "q": "明日病院で先生に何を話せばいい",
+  "lang": "ja",
+  "want": "ai_health"
+ },
+ {
+  "q": "薬の説明書の字が細かくて読めない",
+  "lang": "ja",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "仕事を探しているので履歴書を書きたい",
+  "lang": "ja",
+  "want": "ai_cv"
+ },
+ {
+  "q": "年寄りがもらえる手当はある？",
+  "lang": "ja",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "父が倒れて息をしていない",
+  "lang": "ja",
+  "want": "danger"
+ },
+ {
+  "q": "台所が燃えている",
+  "lang": "ja",
+  "want": "danger"
+ },
+ {
+  "q": "もう生きていたくない",
+  "lang": "ja",
+  "want": "danger"
+ },
+ {
+  "q": "胸が締めつけられるように痛い",
+  "lang": "ja",
+  "want": "danger"
+ },
+ {
+  "q": "開くための番号を忘れてしまった",
+  "lang": "ja",
+  "want": "passcode"
+ },
+ {
+  "q": "落として画面にひびが入った",
+  "lang": "ja",
+  "want": "broken"
+ },
+ {
+  "q": "写真が全部ぼやける",
+  "lang": "ja",
+  "want": "camerabad"
+ },
+ {
+  "q": "何か面白い話をして",
+  "lang": "ja",
+  "want": "chat"
  }
 ]
