@@ -22,7 +22,7 @@ void main(){vec2 c=(uv*size-origin);vec2 p=vec2(dot(c,turn.xy),dot(c,turn.zw));f
   for(int i=0;i<${WRIST.length};i++){vec2 q=p-small[i].xy;vec2 u=smallTurn[i];q=vec2(q.x*u.x+q.y*u.y,-q.x*u.y+q.y*u.x);float a=atan(q.y,q.x);float k=length(q/small[i].zw)*(1.+.07*sin(a*3.+float(i)*2.)+.05*sin(a*5.+float(i)));if(k<1.){float o=sqrt(1.-k*k),n=sqrt(max(0.,1.-k*k/.80));bone+=small[i].w*((o-n*.72)*1.3+n*(lattice(p,vec2(.8,.6))-.4)*.5);}}
   float m=9.;for(int i=0;i<${flesh.length};i++){vec2 a=skin[i].xy,b=skin[i].zw,d=b-a;float t=clamp(dot(p-a,d)/dot(d,d),0.,1.);float s=length(p-a-d*t)-mix(skinWide[i].x,skinWide[i].y,t);float h=max(.62-abs(m-s),0.)/.62;m=min(m,s)-h*h*.62*.25;}
   float depth=max(0.,-m);float soft=sqrt(depth*(1.6))*.62;soft+=smoothstep(0.,.10,depth)*.10;soft*=.90+.2*noise(p*vec2(.7,1.6));gl_FragColor=vec4(clamp(bone*.42,0.,1.),clamp(soft*.42,0.,1.),0.,1.);}`;
-const FILM = `precision highp float;varying vec2 uv;uniform sampler2D plate,flow,late;uniform vec2 size,origin,lamp,px;uniform vec4 turn;uniform float t,ratio;
+const FILM = `precision highp float;varying vec2 uv;uniform sampler2D plate,flow,late;uniform vec2 size,origin,lamp,px;uniform vec4 turn;uniform float t,ratio,alone;
 ${NOISE}
 void main(){vec2 c=uv*size-origin;vec2 p=vec2(dot(c,turn.xy),dot(c,turn.zw));vec4 d=texture2D(plate,uv);vec2 f=vec2(uv.x,uv.y);float vessel=texture2D(flow,f).r,when=texture2D(late,f).r;
   float beam=mix(-15.,19.,clamp((t-.2)/2.6,0.,1.));float done=smoothstep(.9,-.9,p.x-beam);float line=exp(-abs(p.x-beam)*3.2)*step(.2,t)*(1.-step(2.8,t));
@@ -34,7 +34,9 @@ void main(){vec2 c=uv*size-origin;vec2 p=vec2(dot(c,turn.xy),dot(c,turn.zw));vec
   vec3 base=vec3(.1098,.102,.3529);vec3 col=mix(base,vec3(.42,.47,.80),smoothstep(.0,.55,value));col=mix(col,vec3(.80,.87,.985),smoothstep(.38,.92,value));col=mix(col,vec3(1.),smoothstep(.85,1.35,value));
   float reach=(t-2.9)/4.6*1.08;float in_=smoothstep(0.,.018,reach-when)*step(2.9,t);float head=exp(-max(0.,reach-when)*13.);float dye=vessel*smoothstep(0.,.16,dot(uv,turn.xy))*in_*(.72+.5*head);
   col=mix(col,vec3(1.,.40,.33),clamp(dye*1.05,0.,.96));col+=vec3(1.,.55,.42)*vessel*in_*head*.35;
-  float grain=(hash(floor(gl_FragCoord.xy/ratio))-.5);col+=grain*.04*value;gl_FragColor=vec4(col,1.);}`;
+  float grain=(hash(floor(gl_FragCoord.xy/ratio))-.5);col+=grain*.04*value;
+  // Alone, the film ends where the hand does.
+  float a=mix(1.,smoothstep(.02,.16,soft)*smoothstep(0.,.16,dot(uv,turn.xy)),alone);gl_FragColor=vec4(col*a,a);}`;
 
 /** How the hand lies: upright beside the words, or along a phone's width with the fingers to the right. */
 export function pose(width, height) {
@@ -56,9 +58,10 @@ function vessels(width, height, { size, turn, origin }) {
   return [flow.canvas, late.canvas];
 }
 
-export function xray(canvas, { width, height, dpr = 1 }) {
+/** `alone` leaves out the film, so the hand lies on whatever is behind the canvas. */
+export function xray(canvas, { width, height, dpr = 1, alone = false }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
+  const gl = canvas.getContext('webgl', { alpha: alone, antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
   const build = (text) => { const program = gl.createProgram(); for (const [kind, body] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, text]]) { const s = gl.createShader(kind); gl.shaderSource(s, body); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(program, s); } gl.bindAttribLocation(program, 0, 'p'); gl.linkProgram(program); return program; };
   const at = pose(width, height), W = canvas.width, H = canvas.height, common = (program) => { gl.useProgram(program); const U = (n) => gl.getUniformLocation(program, n); gl.uniform2f(U('size'), ...at.size); gl.uniform2f(U('origin'), ...at.origin); gl.uniform4f(U('turn'), ...at.turn); return U; };
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.viewport(0, 0, W, H);
@@ -68,7 +71,7 @@ export function xray(canvas, { width, height, dpr = 1 }) {
   gl.uniform4fv(P('small'), WRIST.flatMap(([x, y, a, b]) => [x, y, a, b])); gl.uniform2fv(P('smallTurn'), WRIST.flatMap(([, , , , r]) => [Math.cos((r * Math.PI) / 180), Math.sin((r * Math.PI) / 180)]));
   gl.uniform4fv(P('skin'), flesh.flatMap(([a, b]) => [...a, ...b])); gl.uniform2fv(P('skinWide'), flesh.flatMap(([, , a, b]) => [a, b])); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   const [flow, late] = vessels(W, H, at); texture(1, flow); texture(2, late);
-  const F = common(build(FILM)); gl.uniform1i(F('plate'), 0); gl.uniform1i(F('flow'), 1); gl.uniform1i(F('late'), 2); gl.uniform1f(F('ratio'), Math.max(1, dpr)); let lamp = [at.size[0] * 0.5, at.size[1] * 0.62];
+  const F = common(build(FILM)); gl.uniform1i(F('plate'), 0); gl.uniform1i(F('flow'), 1); gl.uniform1i(F('late'), 2); gl.uniform1f(F('ratio'), Math.max(1, dpr)); gl.uniform1f(F('alone'), alone ? 1 : 0); let lamp = [at.size[0] * 0.5, at.size[1] * 0.62];
   return {
     frame(t) { gl.uniform1f(F('t'), t); gl.uniform2f(F('lamp'), ...lamp); gl.drawArrays(gl.TRIANGLES, 0, 3); },
     /** Where the pointer is, in pixels from the top left. */
