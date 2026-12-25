@@ -184,7 +184,7 @@ export const FIXES = {
     checked: seen(['en-in/109323', 'en-ae/109323'], ['pixelphone/answer/14116080'], ['au/support/mobile-devices/troubleshoot-mobile-data-connection-issues-samsung-galaxy-device']),
   },
   hot: {
-    color: '#e3342f', ink: '#ffffff', shade: '#a81f1b', hand: 0,
+    color: '#d82a26', ink: '#ffffff', shade: '#a81f1b', hand: 0,
     all: [tell('hot.1', 'shade'), tell('hot.2', 'unplug'), tell('hot.3', 'caseoff'), tell('hot.4', 'coolrest', { note: 'hot.4.note' })],
     checked: { iphone: { on: day, urls: [`${apple}en-us/118431`] }, google: { on: day, urls: [`${goog}android/answer/7664692`] }, samsung: { on: day, urls: [`${sam}uk/support/mobile-devices/stop-phone-heating-in-hot-weather`, `${sam}us/support/troubleshoot/TSG10013287`] } },
   },
@@ -289,7 +289,7 @@ export const GROUPS = {
 export const TOP = ['ring', 'text', 'battery', 'wifi', 'storage', 'frozen', 'sc_money', 'scam', 'wa_photo', 'gm_forgot', 'lost', 'ai'];
 
 // The answers in more.js, made into steps.
-const PAINTS = [['#ffb81c', '#231200', '#d99200'], ['#2c5be0', '#ffffff', '#1d3fa6'], ['#ff6b4a', '#2a0a00', '#d9482a'], ['#0e7c5a', '#ffffff', '#085a40'], ['#ff9ec4', '#3a0a20', '#e8749f'], ['#6a45d8', '#ffffff', '#4a2aa8'], ['#b7d84b', '#1b2600', '#8fb021'], ['#7a1450', '#ffffff', '#560b37'], ['#19b5c9', '#00252b', '#0a8fa1'], ['#e3342f', '#ffffff', '#a81f1b'], ['#8fd0ff', '#06223a', '#5cabe2']];
+const PAINTS = [['#ffb81c', '#231200', '#d99200'], ['#2c5be0', '#ffffff', '#1d3fa6'], ['#ff6b4a', '#2a0a00', '#d9482a'], ['#0e7c5a', '#ffffff', '#085a40'], ['#ff9ec4', '#3a0a20', '#e8749f'], ['#6a45d8', '#ffffff', '#4a2aa8'], ['#b7d84b', '#1b2600', '#8fb021'], ['#7a1450', '#ffffff', '#560b37'], ['#19b5c9', '#00252b', '#0a8fa1'], ['#d82a26', '#ffffff', '#9f1b18'], ['#8fd0ff', '#06223a', '#5cabe2']];
 const makers = { iphone: 'iOS 27', google: 'Android and Pixel help pages', samsung: 'One UI' };
 // On the front page these stand beside older pictures of the same colour.
 const ASIDE = { sc_money: 9, wa_photo: 2, gm_forgot: 4 };
