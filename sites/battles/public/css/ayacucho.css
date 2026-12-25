@@ -19,3 +19,9 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .tag--royalist { border-bottom-color: #ff7a70; }
 .k--blue { background: #27407d; } .k--carmine { background: #9a2d29; } .k--stone { background: #f1e9db; }
 .theatre .title h1 { letter-spacing: 0.01em; }
+
+/* Chapter 5 is shown on a woven cloth laid over the stone; the shuttle's line runs along the top of the cloth as it is laid in. */
+.gully { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.gully canvas { cursor: default; touch-action: auto; }
+.gully__edge { position: absolute; left: 0; right: 0; height: var(--s1); background: var(--gold); }
+.stage.is-woven #labels { visibility: hidden; }

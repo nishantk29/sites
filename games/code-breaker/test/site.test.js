@@ -138,7 +138,7 @@ test('the 404 page is the shared not-found page: kit header, both ways out, noin
 
 test('every sent train and its answer stay on screen, during play and after', () => {
   assert.match(app, /function log\(\)/);
-  assert.match(app, /controls\(\)\),\n\s*log\(\)\)\);/);
+  assert.match(app, /class: 'ro-yard' \}, buttons\), log\(\)\)\);/);
   assert.match(app, /'Sent trains'/);
 });
 
