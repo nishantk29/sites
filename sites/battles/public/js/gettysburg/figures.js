@@ -20,6 +20,7 @@ const DRILL = 5.2, HELD = 9;              // seconds of battle to load and fire 
 const WIND = [0.42, -0.13];               // which way all the smoke drifts, field units a second
 const NEAR = 24, MOST = 170;              // how far the full model is drawn, and how many at once
 const LAP = 2.45, CLOSE = 9.5, FEW = 54, STABLE = 14;              // too near to draw, and how far the round model with a face goes, and how many at once
+const REACH = 2.6;                        // how far outside the picture a figure can stand and still have his shadow fall in it
 const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, two deep, companies of eight files with a gap between
 const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 158; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -49,8 +50,16 @@ export function buildFigures(army, scenery = []) {
   const room = (k) => (/near/.test(k) ? FEW + 20 : /rank|far/.test(k) ? count + 40 : /gun|limber|cow|town/.test(k) ? 80 : 420);
   const lists = KINDS.map((k) => new Float32Array(room(k) * REC)), fill = new Int32Array(KINDS.length);
   const PUFFS = FIRES.reduce((n, f) => n + thick(f) * 2 + banks(f) * 2, 0) + count * 2, smoke = new Float32Array(PUFFS * FLOATS);
+  // Is any of a figure, or of the shadow beside him, in the picture? `lens` is the camera's matrix for this moment; without one everything counts.
+  let lens = null;
+  const seen = (x, y, z) => {
+    if (!lens) return true;
+    const w = lens[3] * x + lens[7] * y + lens[11] * z + lens[15]; if (w < -REACH) return false;
+    const cx = lens[0] * x + lens[4] * y + lens[8] * z + lens[12], cy = lens[1] * x + lens[5] * y + lens[9] * z + lens[13];
+    return Math.abs(cx) < w + REACH * (1 + Math.hypot(lens[0], lens[4], lens[8])) && Math.abs(cy) < w + REACH * (1 + Math.hypot(lens[1], lens[5], lens[9]));
+  };
   const put = (kind, x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick) => {
-    const data = lists[kind]; if (fill[kind] * REC >= data.length) return; const o = fill[kind]++ * REC;
+    const data = lists[kind]; if (fill[kind] * REC >= data.length || !seen(x, y, z)) return; const o = fill[kind]++ * REC;
     data[o] = x; data[o + 1] = y; data[o + 2] = z; data[o + 3] = size; data[o + 4] = head; data[o + 5] = step; data[o + 6] = gait; data[o + 7] = lean;
     data[o + 8] = aim; data[o + 9] = ram; data[o + 10] = kneel; data[o + 11] = fell; data[o + 12] = luck; data[o + 13] = fade; data[o + 14] = carry; data[o + 15] = kick;
   };
@@ -86,8 +95,8 @@ export function buildFigures(army, scenery = []) {
   const turns = army.map((u, i) => i), gap2 = new Float32Array(army.length); // the nearest unit is filled first, so the full models go to the men in front
 
   /** Fills the lists for this moment. `trace`, when given, collects one line a figure for the tests. */
-  function men(t, clock, eye = [0, 60, 60], trace) {
-    fill.fill(0); muzzles.length = 0; for (let i = 0; i < 3; i++) from[i] = eye[i]; let near = 0, close = 0;
+  function men(t, clock, eye = [0, 60, 60], trace, camera = null) {
+    fill.fill(0); lens = camera; muzzles.length = 0; for (let i = 0; i < 3; i++) from[i] = eye[i]; let near = 0, close = 0;
     army.forEach((u, i) => { const p = poseAt(u.keys, t); gap2[i] = (p.x - eye[0]) ** 2 + (p.z - eye[2]) ** 2; }); turns.sort((a, b) => gap2[a] - gap2[b]);
     const high = clamp(eye[1] / 20, 1, 3.2); // from far above, men are drawn larger still, so a line reads as a line
     for (const ui of turns) {
@@ -147,6 +156,7 @@ export function buildFigures(army, scenery = []) {
         else head = facing + f.jx * 0.3;
         const fade = fallen ? smooth(Math.min(1, (since - 0.5) / 1.5)) : 0;
         if (d < LAP) { /* the picture starts two units from the eye: nearer than that only a hand or a boot would show */ }
+        else if (!seen(x, y, z)) { /* behind the reader or off to the side */ }
         else if (full) { near++; const round = d < CLOSE && close < FEW; if (round) close++; put(K[round ? `${side}-${role}-near` : `${side}-${role}`], x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick); }
         else put(K[`${side}-far`], x, y, z, size * (fallen ? 1 : high), head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick);
         if (trace) trace.push({ id: unit.id, i, x, z, step: step / (2 * Math.PI), gait, aim, ram, fell, kneel });

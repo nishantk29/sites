@@ -28,7 +28,8 @@ function shaper() {
     const N = rings.map((ring, r) => ring.map((p, k) => normal(r, k)));
     // Outward is away from the middle of the ring, whichever way round the points were given.
     const mid = [0, 1, 2].map((q) => rings[R >> 1].reduce((s, p) => s + p[q], 0) / n), probe = at(R >> 1, 0), away = N[R >> 1][0].reduce((s, q, i) => s + q * (probe[i] - mid[i]), 0) < 0 ? -1 : 1;
-    const nn = (r, k) => N[r][((k % n) + n) % n].map((q) => q * away);
+    if (away < 0) for (const ring of N) for (const q of ring) { q[0] = -q[0]; q[1] = -q[1]; q[2] = -q[2]; }
+    const nn = (r, k) => N[r][k % n];
     for (let r = 0; r < R - 1; r++) for (let k = 0; k < n; k++) m.face(at(r, k), at(r, k + 1), at(r + 1, k + 1), nn(r, k), nn(r, k + 1), nn(r + 1, k + 1), colour, j).face(at(r, k), at(r + 1, k + 1), at(r + 1, k), nn(r, k), nn(r + 1, k + 1), nn(r + 1, k), colour, j);
     const lid = (r, towards) => { const c = [0, 1, 2].map((q) => rings[r].reduce((s, p) => s + p[q], 0) / n), o = [0, 1, 2].map((q) => rings[towards].reduce((s, p) => s + p[q], 0) / n), up = unit(c.map((q, i) => q - o[i])); for (let k = 0; k < n; k++) m.face(c, at(r, k), at(r, k + 1), up, up, up, colour, j); };
     if (cap) lid(R - 1, R - 2); if (foot) lid(0, 1);

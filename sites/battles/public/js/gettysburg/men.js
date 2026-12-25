@@ -6,7 +6,8 @@ import { nearMan, nearHorse, nearDriver, nearWagon, nearGun, nearLimber } from '
 
 export const VERT = 10; // place, normal, colour, joint
 export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, rider: 23, leg: 26, wheel: 34, kick: 35 };
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const INKS = new Map(); // each colour is read once
+const hex = (h) => { let c = INKS.get(h); if (!c) INKS.set(h, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); return c; };
 export const BADGE = '#ff00ff'; // not a colour: strokes.js gives each man his corps badge here
 const SKIN = '#dfae8a', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c', LEATHER = '#6a4a33';
 

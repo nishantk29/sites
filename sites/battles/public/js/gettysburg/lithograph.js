@@ -186,7 +186,7 @@ export function create(canvas, army) {
       air(prop, now, eye, viewProj); gl.bindVertexArray(propVao); gl.drawArrays(gl.TRIANGLES, 0, props.length / 9);
 
       // The men: each list is sent once and drawn twice, first as shadows pressed on the ground, then standing.
-      const puffs = figures.fire(t, clock, eye), fill = figures.men(t, clock, eye);
+      const puffs = figures.fire(t, clock, eye), fill = figures.men(t, clock, eye, null, viewProj);
       air(man, now, eye, viewProj); gl.uniform1f(man.at.tick, clock); gl.bindVertexArray(manVao); gl.bindBuffer(gl.ARRAY_BUFFER, ranks);
       gl.stencilFunc(gl.NOTEQUAL, 1, 1); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE); gl.blendFunc(gl.DST_COLOR, gl.ZERO);
       KIND.forEach((k, i) => {

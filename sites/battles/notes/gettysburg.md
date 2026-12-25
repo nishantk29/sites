@@ -82,3 +82,22 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
   131 s and 126 s is still mid-morning, so nothing fires earlier.
 - Speed: a CPU profile of 126 to 131 s shows under one percent of the time in this battle's script (about 30 ms in 5 s); the rest is the
   software drawing itself. Per-frame script work is not what the cost figure measures here.
+
+## Up close (25 Dec)
+
+- Three grades of figure now. `near.js` draws a man round (5,400 to 8,100 corners) when he is within 9.5 units of the eye, at most 54 at once;
+  then the full model of `men.js` out to 24; then the cheap one. Horses, riders, guns and limbers are drawn round within 14 (`STABLE`). Nobody
+  is drawn nearer than 2.45 (`LAP`): the camera's near plane is at 2, and a man it cuts leaves only a hand or a boot in the picture.
+- Faces, hair, beards, buttons and folds are drawn by the shader (`faceAt` in `strokes.js`) on every head, from the man's `luck`, in the
+  print's flat colours. Heads are joints 1 (on foot) and 23 (in the saddle or on a wagon seat).
+- The national flag has 34 stars and 13 stripes. The thirty-fifth star, for West Virginia, was added on 4 July 1863, the day after the battle.
+- The retreat: wagons with canvas on hoops, wheels that turn with the ground covered (the last number of the record), a driver, and walking
+  wounded with an arm in a sling (`confederate-hurt`, role 6). The last view stays south of the pike; it used to cross it, through the wagons.
+- From 44 to 50 s the reader stands in front of the first houses, not among them. From the old place a wall filled the picture for four
+  seconds while the slider ran. No step stops there, so no still of the steps showed it: look at the seconds between the steps too.
+- `men()` takes the camera's matrix and leaves out whoever is outside the picture (2.6 units of margin for shadows). At 130 s that took the
+  load from 2,117k corners to 1,241k. The same count on the version before this one was 856k. At 53 s it is 1,025k, and script time for 50 to
+  53 s at 4 times slowdown is 6.4 ms middle and 9.9 ms at the 95th (before: 7.0 and 12.3).
+- Grass that has been walked on springs back to 70 percent of its height, and corn and wheat stay down; nothing grows in a road (`TRACKS` in
+  `country.js`). Tufts are pulled toward the eye much less than trees, or they are drawn over a man's coat.
+- Horses are bay, brown, dark, chestnut or grey, by `luck` (`dress` in `strokes.js`).

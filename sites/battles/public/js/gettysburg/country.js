@@ -113,21 +113,22 @@ export const SCENERY = (() => {
 
 // Where the reader stands for a while, and so where the grass is drawn blade by blade: [x, z, reach].
 const STANDS = [[-26, -41, 17], [-21, -37, 12], [8, -46, 13], [10, -15, 11], [12.5, -8, 12], [1, 10, 15], [-8, 11, 15], [-16.5, 13, 13], [-13.5, 41, 12], [-9, 45, 10], [-1.5, 52.5, 10], [28, -4, 10], [27.6, 4.6, 10], [-14, -33, 14]];
-// Nothing grows in the wheel tracks: is a place clear of one road or lane?
-const WAYS = [...ROADS, ...LANES], offWay = (w, x, z) => {
-  for (let i = 0; i + 3 < w.length; i += 2) { const dx = w[i + 2] - w[i], dz = w[i + 3] - w[i + 1], u = Math.min(1, Math.max(0, ((x - w[i]) * dx + (z - w[i + 1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(w[i] + dx * u - x, w[i + 1] + dz * u - z) < 0.52) return false; }
-  return true;
-};
+// Nothing grows in the wheel tracks: the stretches of road and lane that come near one stand, and whether a place is clear of them.
+const TRACKS = [...ROADS, ...LANES].flatMap((w) => Array.from({ length: w.length / 2 - 1 }, (_, i) => w.slice(i * 2, i * 2 + 4)));
+const gap = ([ax, az, bx, bz], x, z) => { const dx = bx - ax, dz = bz - az, u = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(ax + dx * u - x, az + dz * u - z); };
 /** Standing wheat, a patch of corn, and tufts of grass and weeds where the camera comes down: the drawings' twelve numbers each. */
 export function buildGrowth() {
-  const out = [], rand = rng(41), clear = (x, z) => BUILDINGS.every((b) => Math.hypot(b[0] - x, b[1] - z) > 1.2) && WAYS.every((w) => offWay(w, x, z));
+  const out = [], rand = rng(41), clear = (x, z) => BUILDINGS.every((b) => Math.hypot(b[0] - x, b[1] - z) > 1.2);
   const put = (x, z, size, cell, tone) => out.push(x, heightAt(x, z), z, size, cell, rand() < 0.5 ? 1 : -1, 1, cell === GROW.wheat || cell === GROW.corn ? 0.01 : 0.02, tone, tone, tone * (0.94 + rand() * 0.1), 2);
   const xs = WHEAT.map((p) => p[0]), zs = WHEAT.map((p) => p[1]);
   for (let z = Math.min(...zs); z < Math.max(...zs); z += 0.15) for (let x = Math.min(...xs); x < Math.max(...xs); x += 0.2) { const px = x + (rand() - 0.5) * 0.14, pz = z + (rand() - 0.5) * 0.1; if (inside(WHEAT, px, pz)) put(px, pz, 0.5 + rand() * 0.1, GROW.wheat, 0.92 + rand() * 0.16); }
   for (let z = -37.4; z < -33.6; z += 0.24) for (let x = -34; x < -30.6; x += 0.3) put(x + (rand() - 0.5) * 0.06, z, 0.62 + rand() * 0.1, GROW.corn, 0.9 + rand() * 0.2);
-  for (const [cx, cz, reach] of STANDS) for (let i = 0, n = reach * reach * 6; i < n; i++) {
-    const a = rand() * 6.283, q = Math.sqrt(rand()) * reach, x = cx + Math.cos(a) * q, z = cz + Math.sin(a) * q, pick = rand();
-    if (!inside(WHEAT, x, z) && clear(x, z)) put(x, z, pick < 0.07 ? 0.55 + rand() * 0.25 : 0.22 + rand() * 0.2, pick < 0.07 ? GROW.scrub : pick < 0.3 ? GROW.weed : GROW.grass, 0.95 + rand() * 0.2);
+  for (const [cx, cz, reach] of STANDS) {
+    const tracks = TRACKS.filter((s) => gap(s, cx, cz) < reach + 1);
+    for (let i = 0, n = reach * reach * 6; i < n; i++) {
+      const a = rand() * 6.283, q = Math.sqrt(rand()) * reach, x = cx + Math.cos(a) * q, z = cz + Math.sin(a) * q, pick = rand();
+      if (!inside(WHEAT, x, z) && clear(x, z) && tracks.every((s) => gap(s, x, z) > 0.52)) put(x, z, pick < 0.07 ? 0.55 + rand() * 0.25 : 0.22 + rand() * 0.2, pick < 0.07 ? GROW.scrub : pick < 0.3 ? GROW.weed : GROW.grass, 0.95 + rand() * 0.2);
+    }
   }
   return new Float32Array(out);
 }
