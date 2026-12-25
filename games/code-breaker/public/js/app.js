@@ -38,7 +38,7 @@ guardLeave({ inProgress: () => app.querySelector('.ro-play.is-playing') !== null
 
 const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New train', end: 'End game' } };
 
-const lastLevel = () => (LEVELS[store.getItem('cb:difficulty')] ? store.getItem('cb:difficulty') : DEFAULT_LEVEL);
+const lastLevel = () => (LEVELS[store?.getItem('cb:difficulty')] ? store?.getItem('cb:difficulty') : DEFAULT_LEVEL);
 const persist = () => { if (game?.status === 'playing') saved.save(game); else saved.clear(); };
 
 function loadSaved() {
@@ -51,7 +51,7 @@ function loadSaved() {
 }
 
 function start(level = lastLevel()) {
-  store.setItem('cb:difficulty', level);
+  try { store?.setItem('cb:difficulty', level); } catch { /* storage full: only the choice is forgotten */ }
   game = newGame({ level, last: game?.secret ?? null });
   picked = null;
   message = '';
