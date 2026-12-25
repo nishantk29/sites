@@ -32,3 +32,15 @@ for (const slug of slugs) {
     if (IDEA) assert.equal(idea, IDEA[0].toLowerCase() + IDEA.slice(1));
   });
 }
+
+// The panel colours each side's name. A reader matches that to the soldiers, so it has to be the side's own colour in the key.
+const KEY = {
+  adwa: ['shamma', 'khaki'], agincourt: ['england', 'france'], ayacucho: ['blue', 'carmine'], cannae: ['teal', 'red'], gettysburg: ['union', 'confederate'],
+  malta: ['red', 'blue'], midway: ['blue', 'red'], panipat: ['warm', 'cool'],
+};
+for (const [slug, sides] of Object.entries(KEY)) test(`${slug}: what each side wants is written in that side's own colour`, () => {
+  const css = ['../public/css/' + slug + '.css', '../public/site.css'].map((path) => readFileSync(new URL(path, import.meta.url), 'utf8')).join('\n');
+  const warm = (rule) => { const hex = css.match(new RegExp(`${rule} \\{[^}]*?#([0-9a-f]{6})`))[1]; return parseInt(hex.slice(0, 2), 16) > parseInt(hex.slice(4), 16); };
+  assert.equal(warm('\\.theatre \\.lesson div:first-child dt'), warm(`\\.k--${sides[0]}`), sides[0]);
+  assert.equal(warm('\\.theatre \\.lesson dt'), warm(`\\.k--${sides[1]}`), sides[1]);
+});

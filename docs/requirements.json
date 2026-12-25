@@ -1798,8 +1798,8 @@
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
       "check": null,
-      "status": "gap",
-      "note": "Done in Ayacucho, Cannae, Gettysburg, Red Cliffs, Adwa, Austerlitz and Midway. Agincourt, Panipat and Malta still have their first soldiers."
+      "status": "manual",
+      "note": "Done in all ten battles. Tests hold the movement to the ground covered and the dead to where they fell; how good it looks is judged by eye, at phone and laptop size."
     },
     {
       "id": "R-202",
