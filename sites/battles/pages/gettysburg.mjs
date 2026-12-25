@@ -12,7 +12,7 @@ page({
   preload: '/fonts/besley-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
+<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania, United States. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -22,7 +22,7 @@ page({
   <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">A war over slavery</h2>
   <div class="opening" data-opening>
-    <p class="opening__when"><strong>1 to 3 July 1863.</strong> A crossroads town in Pennsylvania, ringed by low ridges.</p>
+    <p class="opening__when"><strong>1 to 3 July 1863.</strong> A crossroads town in Pennsylvania, in the United States, ringed by low ridges.</p>
     <ul class="opening__sides">
       <li><i class="k k--union"></i><span><strong>Blue:</strong> the Union army under Meade, 83,000 to 94,000 men.</span></li>
       <li><i class="k k--confederate"></i><span><strong>Red:</strong> Lee’s Confederate army, 69,000 to 75,000 men.</span></li>
