@@ -20,7 +20,7 @@ const PER = 16; // numbers for each thing drawn: place and turn, size tilt phase
 const NONE = [0.5, 0.5, 0.5], PLAIN = {};
 const PUFFS = { smoke: 0, dust: 1, spray: 2, flame: 3, dark: 4 };
 const OUTLINE = { tree: 0.45, shrub: 0.3, mound: 0.35, tent: 0.75, ridgeTent: 0.75, ball: 0.3, wake: 0, gull: 0.5, scar: 0, rope: 0.3, stone: 0.5 };
-const UNSHADED = ['ball', 'wake', 'gull', 'rope', 'stake', 'ladder', 'scar'];
+const UNSHADED = ['ball', 'wake', 'gull', 'rope', 'stake', 'ladder', 'scar', 'pot', 'hoop', 'cauldron', 'hearth', 'roller', 'sacks', 'mound', 'tug'];
 
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -134,7 +134,7 @@ export function create(canvas, army) {
       if (size <= 0.02) return;
       const w = near(x, y + size * 0.5, z, size * 1.2); if (!w) return;
       const [fine, plain] = folk[kind];
-      put(plain && (size * tallness * 1.74) / w < 24 ? plain : fine, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
+      put(plain && (size * tallness * 1.74) / w < 27 ? plain : fine, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
     },
     puff(x, y, z, size, age, seed, kind) {
       if (!(age >= 0 && age < 1) || size < 0.03 || !near(x, y, z, size)) return;

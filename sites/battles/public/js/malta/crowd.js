@@ -70,6 +70,7 @@ export function makeCrowd(army, cast) {
   }
 
   return function people(t, clock) {
+    const stormed = ASSAULTS.filter((a) => t > a.from - 0.6 && t < a.to + 0.8).map((a) => TOPS[a.wall][0].group);
     for (const u of army) {
       const span = u.show ? u.show.find(([a, b]) => t >= a && t <= b) : [-1, 1e3], gone = !span;
       if (gone && !u.figures.some((f) => t - f.falls > 0 && t - f.falls < LIES)) continue;
@@ -91,7 +92,8 @@ export function makeCrowd(army, cast) {
         }
         if (boats && dead >= 0) { craft(u, f, i, f.lies[0], f.lies[1], f.phase, 0, dead, 1, t, clock); continue; }
         if (gone || grow <= 0.02) continue;
-        place(pose, f.u, f.v, spot); place(was, f.u, f.v, behind); place(next, f.u, f.v, ahead);
+        const posted = manned && (u.id !== 'crossing' || t > 50); if (posted && !cast.close(manned(i).x, manned(i).z, 90)) continue;
+        if (!posted) { place(pose, f.u, f.v, spot); place(was, f.u, f.v, behind); place(next, f.u, f.v, ahead); }
         const vx = (ahead[0] - behind[0]) / gap, vz = (ahead[1] - behind[1]) / gap, speed = Math.hypot(vx, vz);
         const loose = fleet ? 0.9 : boats ? 0.8 : 0.6 + pose.wild * 1.1;
         let x = spot[0] + f.jx * loose, z = spot[1] + f.jz * loose;
@@ -102,8 +104,8 @@ export function makeCrowd(army, cast) {
         if (boats) { if (ground(x, z) > 0.4) { x = pose.x + (x - pose.x) * 1.4; z = pose.z + (z - pose.z) * 1.25; } craft(u, f, i, x, z, turn, speed, dead, grow, t, clock); continue; }
         const beat = far + f.phase * 0.35, swing = clock * (4.4 + f.luck * 2.2) + f.phase;
 
-        if (manned && (u.id !== 'crossing' || t > 50)) { // men on the walls
-          const p = manned(i), hot = ASSAULTS.some((a) => TOPS[a.wall][0].group === p.group && t > a.from - 0.6 && t < a.to + 0.8) || (u.id !== 'birgu' && u.id !== 'senglea' && t > 53 && t < 68);
+        if (posted) { // men on the walls
+          const p = manned(i), hot = stormed.includes(p.group) || (u.id !== 'birgu' && u.id !== 'senglea' && t > 53 && t < 68);
           const stagger = (f.jx + 0.5) * 0.4, y = topNow(p, t), gun = f.luck < 0.36, k = ease((y - p.base) / 0.8);
           x = p.x + p.nx * (0.1 - (1 - k) * 0.5) - p.nz * stagger; z = p.z + p.nz * (0.1 - (1 - k) * 0.5) + p.nx * stagger; turn = Math.atan2(p.nx, -p.nz) + f.jz * 0.5;
           let what = DO.stand; const shot = (clock + f.phase * 3) % (3.4 + f.luck * 3);
