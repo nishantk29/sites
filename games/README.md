@@ -9,6 +9,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | Folder | Status |
 | --- | --- |
 | `arcade` | Built, not live yet (nine offline arcade games, 300 levels each; hub entry hidden until approved) |
+| `beeswax` | Built, not live yet (hidden until approved) |
 | `bluff-dice` | Live |
 | `brass-wallet` | Live |
 | `clue-board` | Live |
@@ -30,6 +31,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `number-path` | Solo daily path puzzle (once called Number path) |
 | `odd-card` | Live |
 | `odd-one-out` | Placeholder (README only) |
+| `on-the-hour` | Built, not live yet (hub entry hidden until deploy) |
 | `property-deal` | Built, not live yet (pass the phone or play the computer; rooms come later; hub entry hidden until deploy) |
 | `quest-night` | Live |
 | `slack-tide` | Built, not live yet (hidden until approved) |

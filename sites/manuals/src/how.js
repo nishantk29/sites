@@ -42,9 +42,20 @@ import hub from './how/smart-hub.js';
 import display from './how/smart-display.js';
 import monitor from './how/monitor.js';
 import bank from './how/power-bank.js';
+import audio from './how/audio-interface.js';
+import drums from './how/drum-machine.js';
+import thermometer from './how/thermometer.js';
+import blender from './how/blender.js';
+import coffee from './how/coffee-maker.js';
+import oven from './how/oven.js';
+import dryer from './how/clothes-dryer.js';
+import receiver from './how/receiver.js';
+import disc from './how/disc-player.js';
+import projector from './how/projector.js';
+import camcorder from './how/camcorder.js';
 import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, stick, display, gameConsole, phone, reader, watch, bank, laptop, monitor, keys, board, printer, router, headphones, speaker, mic, camera, engine, vacuum, robot, purifier, styler, microwave, cooker, cooler, thermostat, hub, doorbell, door, bulb, plug, tracker, drill, mower, dj, mixer, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, dryer, fridge, dishwasher, television, projector, disc, stick, display, gameConsole, phone, reader, watch, bank, laptop, monitor, keys, board, printer, router, headphones, speaker, receiver, mic, audio, camera, camcorder, engine, vacuum, robot, purifier, styler, microwave, oven, cooker, blender, coffee, cooler, thermostat, thermometer, hub, doorbell, door, bulb, plug, tracker, drill, mower, dj, mixer, drums, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;

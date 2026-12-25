@@ -60,3 +60,10 @@ test('panipat: each side wears the colours of the page key, Babur warm and the S
   assert.equal(warm(men.filter((d) => d[10] === 1)), 1);
   assert.ok(warm(men.filter((d) => d[10] === 0)) < 0.25, 'white leans a little warm; the rest are blue');
 });
+
+test('with motion turned off, a change made under a close-up is still drawn when the close-up lifts', () => {
+  const player = readFileSync(new URL('../public/js/engine/player.js', import.meta.url), 'utf8');
+  const draw = player.slice(player.indexOf('covered() ||'));
+  assert.ok(draw.length < player.length && draw.indexOf('dirty = false;') > 0, 'the stage forgets a change only once it has drawn it');
+  assert.equal(draw.split('covered()').length, 2, 'and asks whether it is covered in that one place');
+});

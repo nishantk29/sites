@@ -30,6 +30,20 @@ Reused code, fonts and data:
 
 Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page.
 
+## Beeswax
+
+`games/beeswax`
+
+Inspired by:
+
+- Maze chase arcade games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Bluff Dice
 
 `games/bluff-dice`
@@ -346,6 +360,20 @@ Reused code, fonts and data:
 - None.
 
 Placeholder: the folder has only a README, with no game code yet.
+
+## On the Hour
+
+`games/on-the-hour`
+
+Inspired by:
+
+- Side-scrolling running games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940.
 
 ## Rooftops
 

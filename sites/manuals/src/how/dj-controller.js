@@ -3,7 +3,7 @@ export default {
   name: 'a DJ controller',
   title: 'DJ controller',
   group: 'dj',
-  categories: ['DJ controller', 'All-in-one DJ system', 'Standalone DJ system'],
+  categories: ['DJ controller', 'All-in-one DJ system', 'Standalone DJ system', 'DJ media player'],
   label: 'A DJ controller with one jog wheel lifted off: the wheel, the slotted ring that counts its turning, crossfader, level faders and knobs, pads, sound chip and headphone socket.',
   lead: 'It looks like two record players and a mixer, but most controllers never touch the music. They tell a computer what your hands are doing, and software on the computer mixes the songs.',
   steps: [

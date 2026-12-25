@@ -1798,8 +1798,8 @@
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
       "check": null,
-      "status": "gap",
-      "note": "Done in Ayacucho, Cannae, Gettysburg, Red Cliffs, Adwa, Austerlitz and Midway. Agincourt, Panipat and Malta still have their first soldiers."
+      "status": "manual",
+      "note": "Done in all ten battles. Tests hold the movement to the ground covered and the dead to where they fell; how good it looks is judged by eye, at phone and laptop size."
     },
     {
       "id": "R-202",
@@ -2131,6 +2131,24 @@
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "games/lines-down/test/levels.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-239",
+      "rule": "Beeswax is a full original maze chase friends can play together: every floor can be finished, two or more can share a screen or use their own phones, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/beeswax/test/floors.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-240",
+      "rule": "On the Hour is a full original running game: an ordinary player can finish every level, every door can be reached, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/on-the-hour/test/levels.test.js",
       "status": "enforced",
       "note": ""
     }
