@@ -1,0 +1,37 @@
+export default {
+  slug: 'landline-phone',
+  name: 'a landline phone',
+  title: 'Landline phone',
+  group: 'phones',
+  categories: ['Landline Phone', 'Telephone', 'Corded Phone'],
+  label: 'A push-button desk telephone pulled apart: the handset on its curly cord, the body with two hook buttons, the keypad, and a base plate with a bell and a circuit board.',
+  lead: 'Two copper wires do everything. They bring the power, ring the bell and carry both voices at the same time, one on top of the other.',
+  steps: [
+    ['Handset', 'The mouthpiece turns your voice into a changing current. The earpiece is a small speaker that turns the other person\'s current back into sound.'],
+    ['Hook', 'Two buttons under the handset. Lift it and they pop up and close a switch. Current starts to flow, and that is how the phone company knows you want to make a call.'],
+    ['Keypad', 'Each key plays two notes at once. The 8 is 852 and 1,336 hertz, one note for its row and one for its column. A machine at the other end listens for the pair.'],
+    ['Bell', 'To ring you, the phone company sends about 90 volts that switch back and forth 20 times a second. A magnet swings a small hammer between two bells. Newer phones chirp from a speaker instead.'],
+    ['Circuit', 'Both voices share the same pair of wires. This part takes most of your own voice out of your ear. It leaves a little, because with none at all people start to shout.'],
+  ],
+  wrong: 'If the phone does not work',
+  fixes: [
+    ['There is no dial tone', 'Unplug everything on the line, then try one phone in one jack. If it works, plug the rest back in one at a time until the trouble returns. One phone left off the hook can block them all.', 2],
+    ['It is dead in every room', 'Look for a gray box on the outside of the house. Many have a test jack inside. Plug a corded phone in there. If there is no dial tone, the fault is the phone company\'s to fix.', 5],
+    ['You hear static', 'If you have internet over the phone line, turn the modem off. If the noise stops, one of the small filters on your phone jacks is probably bad. Unplug them one at a time to find it.', 1],
+  ],
+  history: [
+    ['1876', 'Alexander Graham Bell got his patent in March and made the first successful call three days later.'],
+    ['1892', 'An automatic exchange opened in La Porte, Indiana, using Almon Strowger\'s switch. Callers no longer needed an operator.'],
+    ['1919', 'The Bell System began to change over to dial phones. It took about 40 years.'],
+    ['1963', 'Push buttons went on sale in two Pennsylvania towns, Carnegie and Greensburg. They cost extra.'],
+  ],
+  others: 'A corded phone on copper wires still works when the lights go out, because the phone company has its own batteries. A cordless phone does not. Neither does a phone plugged into an internet box with no battery.',
+  sources: [
+    ['HowStuffWorks: how telephones work', 'https://www.howstuffworks.com/telephone.htm'],
+    ['British Telephones: how telephones work', 'https://www.britishtelephones.com/howtele.htm'],
+    ['HowStuffWorks: phones in a power cut', 'https://electronics.howstuffworks.com/question62.htm'],
+    ['AT&T: static or no dial tone', 'https://www.att.com/support/article/home-phone/KM1123854'],
+    ['Engineering and Technology History Wiki: telephone dials', 'https://ethw.org/Telephone_Dials'],
+    ['History.com: phone history', 'https://www.history.com/articles/phone-history'],
+  ],
+};
