@@ -1,23 +1,15 @@
 // The painting programs: Paris about 1410, seen from inside the picture. Egg colours modelled from a deep tone to a pale one with
 // fine strokes, blue skies paling to the horizon, burnished gold, polished steel. The scene is laid down first (colour, and beside
 // it which way each surface faces and how strongly to outline it); the last program goes round the shapes with brown ink.
-import { SKELETON } from './bones.js';
-import { SLOTS } from './figures.js';
+import { HORSE, skeleton } from '../engine/bones.js';
+import { SLOTS, TOOL } from './figures.js';
+import { POSES } from './moves.js';
 import { MAT } from './near.js';
 import { STUFF } from './country.js';
+import { FOLIAGE, HEAD, NOISE, OUT } from '../engine/brush.js';
 
-const HEAD = `#version 300 es
-precision highp float;
-precision highp sampler2D;
-`;
-const NOISE = `
-float hash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-}
-float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.03 + 7.1) * 0.29 + noise(p * 4.1 + 3.7) * 0.16; }
-`;
+export { INK_V } from '../engine/brush.js';
+
 // The day: rain clouds going off in the morning, a clear cold noon, a gold evening. uSun is the way to the sun, uRain and uDusk how
 // much there is of each, uSunny how strongly the sun itself shines.
 const DAY = `
@@ -51,8 +43,6 @@ vec3 polished(vec3 base, vec3 n, vec3 toEye, float h) { // steel shows the sky a
   c = mix(c, vec3(0.13, 0.15, 0.21), exp(-pow((y + 0.06) * 6.5, 2.0)) * 0.72);
   c = mix(c, c * base * 1.7, 0.55); c = mix(c, vec3(0.99, 0.98, 0.93), smoothstep(0.80, 0.93, dot(r, uSun) + (h - 0.5) * 0.06) * (0.25 + 0.75 * uSunny)); return c;
 }
-`;
-const OUT = `layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
 `;
 
 // ---- The sky, the sun and the blue country beyond ----
@@ -215,17 +205,6 @@ void main() {
   if (uFlat > 0.5) { vP.xz -= uSun.xz / max(uSun.y, 0.30) * max(vP.y, 0.0); vP.y = 0.03; }
   gl_Position = uView * vec4(vP, 1.0);
 }`;
-// One layer of painted leaves, each a pointed oval lying its own way: how much of a leaf is here, which leaf, and which side of its rib.
-const FOLIAGE = `
-vec3 foliage(vec2 q) {
-  vec2 g = floor(q - 0.5); vec3 best = vec3(0.0); float top = -1.0;
-  for (int k = 0; k < 4; k++) {
-    vec2 id = g + vec2(k & 1, k >> 1); float r = hash(id * 1.7 + 0.3), s = hash(id + 4.1); vec2 v = q - id - 0.5 - (vec2(s, fract(r * 7.3)) - 0.5) * 0.45; float t = r * 6.28; v = mat2(cos(t), -sin(t), sin(t), cos(t)) * v;
-    float e = 1.0 - v.y * v.y / 0.46, d = abs(v.x) - 0.40 * max(e, 0.0), f = fwidth(q.x) + fwidth(q.y);
-    if (d < 0.0 && e > 0.0 && s > top) { top = s; best = vec3(smoothstep(0.0, 0.04 + f * 0.5, -d), s, sign(v.x)); }
-  }
-  return best;
-}`;
 export const PROP_F = `${HEAD}${NOISE}${DAY}${TEMPERA}${FOLIAGE}
 in vec3 vP; in vec3 vN; in vec3 vC; in vec3 vR; flat in vec3 vS; uniform vec3 uEye; uniform float uFlat, uWeight, uBanners; uniform sampler2D uArms; ${OUT}
 void main() {
@@ -262,8 +241,8 @@ void main() {
 }`;
 
 // ---- Men and horses ----
-const horse = (on) => (on ? '#define HORSE\n' : '');
-export const manV = (mounted) => `${HEAD}${horse(mounted)}${SKELETON}
+const BONES = { poses: POSES.length, hold: [TOOL.spear, TOOL.axe, TOOL.stake, TOOL.mallet], busy: [TOOL.stake, TOOL.mallet], drawn: TOOL.drawn };
+export const manV = (mounted) => `${HEAD}${skeleton(BONES, mounted ? HORSE : null)}
 uniform mat4 uView; uniform float uFlat; uniform vec3 uSun; uniform sampler2D uDye;
 out vec3 vP; out vec3 vN; out vec3 vRaw; flat out vec4 vDye; flat out vec4 vWho; flat out vec4 vMore;
 void main() {
@@ -367,9 +346,6 @@ in vec3 vC; in vec3 vP; uniform vec3 uEye; ${OUT}
 void main() { oColour = vec4(haze(daylight(vC), distance(vP, uEye) * 0.6, uEye.y), 1.0); oForm = vec4(0.5, 0.5, 0.25, 0.0); }`;
 
 // ---- The last hand: brown ink round the shapes, finer the further off ----
-export const INK_V = `${HEAD}
-layout(location=0) in vec2 aAt; out vec2 vUv;
-void main() { vUv = aAt * 0.5 + 0.5; gl_Position = vec4(aAt, 0.0, 1.0); }`;
 export const INK_F = `${HEAD}${NOISE}
 in vec2 vUv; out vec4 oColour; uniform sampler2D uColour, uForm, uDepth; uniform vec2 uPx; uniform float uUnit;
 float dist(vec2 uv) { float z = texture(uDepth, uv).r * 2.0 - 1.0; return 2.0 * 2.0 * 1200.0 / (1202.0 - z * 1198.0); }

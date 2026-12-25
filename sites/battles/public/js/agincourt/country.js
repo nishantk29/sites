@@ -2,17 +2,15 @@
 // baggage carts behind the English, the stakes, the crows. Shapes are carved once here and drawn many times by illumination.js.
 import { rng } from '../engine/timeline.js';
 import { carver } from '../engine/chisel.js';
+import { box, finished } from '../engine/things.js';
 
 // The painted ground: x to either side, and from the French end (hinge) to the English end (foot).
 export const PICTURE = { x: 66, hinge: -60, foot: 64 };
 // The inner edge of the woods: the open ground narrows from the French side to the English side.
 export const woodEdge = (z, s) => 45 - 0.1 * (z + 30) + 2.2 * Math.sin(z / 9 + s * 2) + 1.2 * Math.sin(z / 3.7 + s);
 export const STUFF = { plain: 0, wall: 1, stone: 2, tile: 3, thatch: 4, wood: 5, leaf: 6, gold: 7, flag: 8, wing: 9, dark: 10, earth: 11, canvas: 12 };
-export const PIN = 10; // numbers a corner: place, facing, colour, stuff
 const { sin, cos, PI, max } = Math, S = STUFF;
 
-function pack(m) { const v = m.v; for (let i = 0; i < v.length; i += PIN) { const l = Math.hypot(v[i + 3], v[i + 4], v[i + 5]) || 1; v[i + 3] /= l; v[i + 4] /= l; v[i + 5] /= l; } return { v: new Float32Array(v), count: v.length / PIN }; }
-const box = (m, x0, x1, y0, y1, z0, z1, colour, stuff) => { const P = (a, b, c) => [a ? x1 : x0, b ? y1 : y0, c ? z1 : z0]; for (const [q, n] of [[[[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], [0, 0, 1]], [[[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]], [0, 0, -1]], [[[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]], [1, 0, 0]], [[[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]], [-1, 0, 0]], [[[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]], [0, 1, 0]]]) m.quad(...q.map((c) => P(...c)), n, colour, stuff); };
 // A roof with a ridge along x (or z), and its two gables.
 function gable(m, x0, x1, y0, y1, z0, z1, colour, stuff, wall, over = 0.35) {
   const mid = (z0 + z1) / 2, h = y1 - y0, d = (z1 - z0) / 2, drop = (over * h) / d;
@@ -70,7 +68,7 @@ const SHAPES = {
   clod() { const m = carver(); m.round([[0, -0.5, 0, 0.05, 0.05], [0.05, -0.2, 0, 0.42, 0.36], [0, 0.2, 0.05, 0.38, 0.44], [0, 0.5, 0, 0.05, 0.05]], 6, '#4d3420', S.earth); return m; },
 };
 export const NAMES = Object.keys(SHAPES);
-export const shape = (name, near = true) => pack(SHAPES[name](near));
+export const shape = (name, near = true) => finished(SHAPES[name](near));
 
 // Where everything that never moves stands: [shape, x, z, turn, size, leaf colour or nothing].
 const LEAVES = [[0.42, 0.50, 0.22], [0.62, 0.55, 0.20], [0.76, 0.56, 0.17], [0.72, 0.38, 0.14], [0.30, 0.42, 0.22], [0.58, 0.28, 0.14]];

@@ -20563,5 +20563,1035 @@
   "q": "mobitel ne prihvaća moj prst",
   "lang": "hr",
   "want": "finger"
+ },
+ {
+  "q": "ľudia mi volajú a ja si to nikdy nevšimnem",
+  "lang": "sk",
+  "want": "ring"
+ },
+ {
+  "q": "z kuchyne nepočujem, že zvoní",
+  "lang": "sk",
+  "want": "ring"
+ },
+ {
+  "q": "musím si dať mobil až k očiam, aby som to prečítal",
+  "lang": "sk",
+  "want": "text"
+ },
+ {
+  "q": "chcem hrubšie a väčšie písmená",
+  "lang": "sk",
+  "want": "text"
+ },
+ {
+  "q": "vonku v záhrade na slnku nevidím na displeji nič",
+  "lang": "sk",
+  "want": "dark"
+ },
+ {
+  "q": "od včera je obrazovka nejaká bledá",
+  "lang": "sk",
+  "want": "dark"
+ },
+ {
+  "q": "stláčam a stláčam a on nič",
+  "lang": "sk",
+  "want": "frozen"
+ },
+ {
+  "q": "mobil zostal stáť na jednom obrázku",
+  "lang": "sk",
+  "want": "frozen"
+ },
+ {
+  "q": "ráno sto percent a na obed už iba desať",
+  "lang": "sk",
+  "want": "battery"
+ },
+ {
+  "q": "prečo tá šťava tak rýchlo zmizne",
+  "lang": "sk",
+  "want": "battery"
+ },
+ {
+  "q": "celú noc bol na nabíjačke a stojí na nule",
+  "lang": "sk",
+  "want": "charge"
+ },
+ {
+  "q": "zastrčím konektor a nič sa nestane",
+  "lang": "sk",
+  "want": "charge"
+ },
+ {
+  "q": "nemôžem fotiť, lebo sa minula pamäť",
+  "lang": "sk",
+  "want": "storage"
+ },
+ {
+  "q": "ako dostanem v mobile viac miesta",
+  "lang": "sk",
+  "want": "storage"
+ },
+ {
+  "q": "stihnem si uvariť kávu, kým sa otvorí kalendár",
+  "lang": "sk",
+  "want": "slow"
+ },
+ {
+  "q": "môj starý mobil je ako slimák",
+  "lang": "sk",
+  "want": "slow"
+ },
+ {
+  "q": "všetci v dome majú internet, iba ja nie",
+  "lang": "sk",
+  "want": "wifi"
+ },
+ {
+  "q": "vnuk mi dal heslo na wifi, ale neberie ho",
+  "lang": "sk",
+  "want": "wifi"
+ },
+ {
+  "q": "len čo vyjdem z dverí, internet je preč",
+  "lang": "sk",
+  "want": "data"
+ },
+ {
+  "q": "vo vlaku sa neotvorí ani jedna stránka",
+  "lang": "sk",
+  "want": "data"
+ },
+ {
+  "q": "je taký horúci, že ho neudržím",
+  "lang": "sk",
+  "want": "hot"
+ },
+ {
+  "q": "sčernie skôr, ako dočítam správu",
+  "lang": "sk",
+  "want": "sleep"
+ },
+ {
+  "q": "vzadu svieti a neviem to dať preč",
+  "lang": "sk",
+  "want": "torch"
+ },
+ {
+  "q": "vypadla elektrina, chcem si svietiť mobilom",
+  "lang": "sk",
+  "want": "torch"
+ },
+ {
+  "q": "kúpili mi bezdrôtové slúchadlá, ale nie je v nich zvuk",
+  "lang": "sk",
+  "want": "ear"
+ },
+ {
+  "q": "vnuk sa v tom hral a teraz je všetko po čínsky",
+  "lang": "sk",
+  "want": "language"
+ },
+ {
+  "q": "chcem naspäť slovenčinu",
+  "lang": "sk",
+  "want": "language"
+ },
+ {
+  "q": "každý večer sa pýta, či chcem nový systém",
+  "lang": "sk",
+  "want": "update"
+ },
+ {
+  "q": "nejaký predajca volá päťkrát za deň, nech prestane",
+  "lang": "sk",
+  "want": "block"
+ },
+ {
+  "q": "bývalý manžel mi už nesmie zavolať",
+  "lang": "sk",
+  "want": "block"
+ },
+ {
+  "q": "pán z banky chce čísla zo správy",
+  "lang": "sk",
+  "want": "scam"
+ },
+ {
+  "q": "vraj si niekto zobral úver na moje meno a potrebujú kód",
+  "lang": "sk",
+  "want": "scam"
+ },
+ {
+  "q": "píše, že mám zaplatiť clo za balík, a potom nejaký modrý text",
+  "lang": "sk",
+  "want": "link"
+ },
+ {
+  "q": "syn hovorí, nech neklikám, čo je to za adresu",
+  "lang": "sk",
+  "want": "link"
+ },
+ {
+  "q": "stránka chce číslo karty a tri čísla zozadu",
+  "lang": "sk",
+  "want": "details"
+ },
+ {
+  "q": "prenajímateľ chce kópiu môjho vodičáku",
+  "lang": "sk",
+  "want": "details"
+ },
+ {
+  "q": "je meno psa dobré heslo",
+  "lang": "sk",
+  "want": "password"
+ },
+ {
+  "q": "mám priveľa hesiel a pletú sa mi",
+  "lang": "sk",
+  "want": "password"
+ },
+ {
+  "q": "myslím, že mobil zostal u kaderníčky",
+  "lang": "sk",
+  "want": "lost"
+ },
+ {
+  "q": "celý byt je prehľadaný a telefón nikde",
+  "lang": "sk",
+  "want": "lost"
+ },
+ {
+  "q": "kamarát vraví, že potrebujem vpn, je to bezpečné",
+  "lang": "sk",
+  "want": "vpn"
+ },
+ {
+  "q": "všetci hovoria o chatgpt, čo to vlastne je",
+  "lang": "sk",
+  "want": "ai"
+ },
+ {
+  "q": "pomaly píšem, môžem sa chatgpt opýtať nahlas",
+  "lang": "sk",
+  "want": "talk"
+ },
+ {
+  "q": "na úrade chceli e-mailovú adresu a ja ju nemám",
+  "lang": "sk",
+  "want": "email"
+ },
+ {
+  "q": "fotky zo svadby išli omylom do koša",
+  "lang": "sk",
+  "want": "photosback"
+ },
+ {
+  "q": "letné fotky sú preč, dajú sa zachrániť",
+  "lang": "sk",
+  "want": "photosback"
+ },
+ {
+  "q": "včera tu bolo počasie, dnes tá ikonka chýba",
+  "lang": "sk",
+  "want": "missing"
+ },
+ {
+  "q": "lekár povedal, že potrebujem aplikáciu na recepty",
+  "lang": "sk",
+  "want": "getapp"
+ },
+ {
+  "q": "mobil mi spadol do jazera",
+  "lang": "sk",
+  "want": "wet"
+ },
+ {
+  "q": "vyliala sa naň polievka",
+  "lang": "sk",
+  "want": "wet"
+ },
+ {
+  "q": "zostala mi mrkva a kura, čo z toho",
+  "lang": "sk",
+  "want": "ai_cook"
+ },
+ {
+  "q": "obrázky na obrazovke sú primalé",
+  "lang": "sk",
+  "want": "bigger"
+ },
+ {
+  "q": "večer v posteli ma displej oslepuje",
+  "lang": "sk",
+  "want": "nightlight"
+ },
+ {
+  "q": "chcem čierny podklad a biele písmená",
+  "lang": "sk",
+  "want": "darkmode"
+ },
+ {
+  "q": "obrazovka je zrazu obrovská a vidím iba jeden roh",
+  "lang": "sk",
+  "want": "magnify"
+ },
+ {
+  "q": "môže mi čítať noviny",
+  "lang": "sk",
+  "want": "readme"
+ },
+ {
+  "q": "telefón na mňa hovorí, čohokoľvek sa dotknem",
+  "lang": "sk",
+  "want": "talking"
+ },
+ {
+  "q": "som nedoslýchavý, dá sa mať napísané, čo vo videu hovoria",
+  "lang": "sk",
+  "want": "captions"
+ },
+ {
+  "q": "obraz sa prevráti, keď si ľahnem",
+  "lang": "sk",
+  "want": "rotate"
+ },
+ {
+  "q": "chcem fotku našej mačky za ikonami",
+  "lang": "sk",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ako si dám vnúčatá na úvodnú obrazovku",
+  "lang": "sk",
+  "want": "wallpaper"
+ },
+ {
+  "q": "chcem pesničku namiesto tohto zvonenia",
+  "lang": "sk",
+  "want": "ringtone"
+ },
+ {
+  "q": "sotva počujem toho, s kým telefonujem",
+  "lang": "sk",
+  "want": "speaker"
+ },
+ {
+  "q": "film na mobile ide, ale je nemý",
+  "lang": "sk",
+  "want": "novideo"
+ },
+ {
+  "q": "chcem mať pokoj od desiatej večer do rána",
+  "lang": "sk",
+  "want": "quiet"
+ },
+ {
+  "q": "obchod stále pípa s ponukami",
+  "lang": "sk",
+  "want": "appquiet"
+ },
+ {
+  "q": "volajú čísla, ktoré nemám uložené",
+  "lang": "sk",
+  "want": "unknown"
+ },
+ {
+  "q": "chcem si zapísať susedovo číslo",
+  "lang": "sk",
+  "want": "contact"
+ },
+ {
+  "q": "musím vstávať o piatej ráno",
+  "lang": "sk",
+  "want": "alarm"
+ },
+ {
+  "q": "ak spadnem, ako rýchlo privolám pomoc mobilom",
+  "lang": "sk",
+  "want": "emergencycall"
+ },
+ {
+  "q": "lekár má vidieť moju alergiu, aj keď je mobil zamknutý",
+  "lang": "sk",
+  "want": "sosinfo"
+ },
+ {
+  "q": "banka sa otvorí a hneď zmizne",
+  "lang": "sk",
+  "want": "badapp"
+ },
+ {
+  "q": "mobil ide o hodinu dopredu",
+  "lang": "sk",
+  "want": "clock"
+ },
+ {
+  "q": "stále mi pred očami vyskakujú ponuky",
+  "lang": "sk",
+  "want": "popups"
+ },
+ {
+  "q": "na vianoce prišiel nový mobil, čo so starým obsahom",
+  "lang": "sk",
+  "want": "newphone"
+ },
+ {
+  "q": "ako prenesiem čísla zo starého telefónu",
+  "lang": "sk",
+  "want": "newphone"
+ },
+ {
+  "q": "píše, že mám vložiť sim kartu",
+  "lang": "sk",
+  "want": "nosim"
+ },
+ {
+  "q": "už v polovici mesiaca nie sú dáta",
+  "lang": "sk",
+  "want": "datause"
+ },
+ {
+  "q": "na chate chcem dať notebooku internet z mobilu",
+  "lang": "sk",
+  "want": "hotspot"
+ },
+ {
+  "q": "cestujem do Španielska, budem tam mať internet",
+  "lang": "sk",
+  "want": "roaming"
+ },
+ {
+  "q": "na chate ma nepočujú, taký zlý signál",
+  "lang": "sk",
+  "want": "wificall"
+ },
+ {
+  "q": "taxík nevie nájsť, kde stojím",
+  "lang": "sk",
+  "want": "location"
+ },
+ {
+  "q": "idem pešo k zubárovi, ukáž mi ako",
+  "lang": "sk",
+  "want": "map_go"
+ },
+ {
+  "q": "v horách nie je sieť, a potrebujem mapu",
+  "lang": "sk",
+  "want": "map_off"
+ },
+ {
+  "q": "sú fotky ešte tam, keď sa mobil pokazí",
+  "lang": "sk",
+  "want": "photosave"
+ },
+ {
+  "q": "je tam tisíc fotiek, ktoré nepotrebujem",
+  "lang": "sk",
+  "want": "photosdel"
+ },
+ {
+  "q": "chcem vnučke poslať fotku torty",
+  "lang": "sk",
+  "want": "sendphoto"
+ },
+ {
+  "q": "chcem si nechať to, čo je teraz na obrazovke",
+  "lang": "sk",
+  "want": "screenshot"
+ },
+ {
+  "q": "ako sa zbavím tej hry s balónikmi",
+  "lang": "sk",
+  "want": "delapp"
+ },
+ {
+  "q": "banka píše, že mám starú aplikáciu",
+  "lang": "sk",
+  "want": "appupdate"
+ },
+ {
+  "q": "lístok sa stiahol, ale neviem, kde skončil",
+  "lang": "sk",
+  "want": "download"
+ },
+ {
+  "q": "chcem youtube povedať, akú pesničku hľadám",
+  "lang": "sk",
+  "want": "yt_find"
+ },
+ {
+  "q": "chcem čítať, čo hovoria na youtube",
+  "lang": "sk",
+  "want": "yt_caps"
+ },
+ {
+  "q": "na klávesnici chýba písmeno ľ",
+  "lang": "sk",
+  "want": "keyboard"
+ },
+ {
+  "q": "nechce sa mi ťukať, píš to, čo poviem",
+  "lang": "sk",
+  "want": "dictate"
+ },
+ {
+  "q": "v reštaurácii je kockovaný štvorec namiesto jedálneho lístka",
+  "lang": "sk",
+  "want": "qr"
+ },
+ {
+  "q": "som v Taliansku a nerozumiem nápisu",
+  "lang": "sk",
+  "want": "translate"
+ },
+ {
+  "q": "ako dám fotku do mailu pre poisťovňu",
+  "lang": "sk",
+  "want": "gm_attach"
+ },
+ {
+  "q": "chodí mi dvadsať reklamných mailov denne",
+  "lang": "sk",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail chce heslo a ja ho neviem",
+  "lang": "sk",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "je niekto cudzí v mojom účte google",
+  "lang": "sk",
+  "want": "gm_who"
+ },
+ {
+  "q": "google píše, že nie je miesto na nové maily",
+  "lang": "sk",
+  "want": "gm_full"
+ },
+ {
+  "q": "kamarátky majú whatsapp, chcem aj ja",
+  "lang": "sk",
+  "want": "wa_get"
+ },
+ {
+  "q": "chcem vidieť vnuka, keď sa rozprávame",
+  "lang": "sk",
+  "want": "wa_call"
+ },
+ {
+  "q": "ako pošlem sestre nahovorenú správu",
+  "lang": "sk",
+  "want": "wa_voice"
+ },
+ {
+  "q": "chcem poslať účet cez whatsapp",
+  "lang": "sk",
+  "want": "wa_photo"
+ },
+ {
+  "q": "ako pošlem dcére, kde stojím",
+  "lang": "sk",
+  "want": "wa_place"
+ },
+ {
+  "q": "píše mi neznámy chlap na whatsappe, nechcem to",
+  "lang": "sk",
+  "want": "wa_block"
+ },
+ {
+  "q": "som v skupine nášho paneláka a už nechcem",
+  "lang": "sk",
+  "want": "wa_group"
+ },
+ {
+  "q": "správa odišla nesprávnej osobe, dá sa vrátiť",
+  "lang": "sk",
+  "want": "wa_delete"
+ },
+ {
+  "q": "moje správy z whatsappu nesmú v novom mobile zmiznúť",
+  "lang": "sk",
+  "want": "wa_move"
+ },
+ {
+  "q": "bojím sa, že mi niekto ukradne whatsapp",
+  "lang": "sk",
+  "want": "wa_pin"
+ },
+ {
+  "q": "myslím, že mi manželka číta whatsapp",
+  "lang": "sk",
+  "want": "wa_linked"
+ },
+ {
+  "q": "niekto pýta peniaze od mojich kamarátov z môjho whatsappu",
+  "lang": "sk",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "hocikto môže otvoriť môj mobil, chcem ho zamknúť",
+  "lang": "sk",
+  "want": "setpin"
+ },
+ {
+  "q": "chcem mobil otvárať palcom",
+  "lang": "sk",
+  "want": "finger"
+ },
+ {
+  "q": "čo mám nastaviť vopred, keby raz zmizol",
+  "lang": "sk",
+  "want": "findset"
+ },
+ {
+  "q": "spomeniem gauč a chodia reklamy na gauče, odpočúva ma",
+  "lang": "sk",
+  "want": "spying"
+ },
+ {
+  "q": "manželka nemá vidieť, čo sa hľadalo",
+  "lang": "sk",
+  "want": "history"
+ },
+ {
+  "q": "z účtu zmizlo tisíc eur",
+  "lang": "sk",
+  "want": "sc_money"
+ },
+ {
+  "q": "vnuk volal s plačom a pýtal dvetisíc",
+  "lang": "sk",
+  "want": "sc_voice"
+ },
+ {
+  "q": "policajt na videu hovorí, že pôjdem do basy",
+  "lang": "sk",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "technik chce, aby som nainštaloval anydesk",
+  "lang": "sk",
+  "want": "sc_remote"
+ },
+ {
+  "q": "vraj mám vyhratý telefón a platím iba dopravu",
+  "lang": "sk",
+  "want": "sc_prize"
+ },
+ {
+  "q": "objednané topánky nikdy neprišli",
+  "lang": "sk",
+  "want": "sc_shop"
+ },
+ {
+  "q": "chce peniaze, inak pošle nahé fotky všetkým",
+  "lang": "sk",
+  "want": "sc_photo"
+ },
+ {
+  "q": "niekto iný píše v mojom mene na facebooku",
+  "lang": "sk",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "syn je na mobile do polnoci",
+  "lang": "sk",
+  "want": "sc_kids"
+ },
+ {
+  "q": "prišiel papier z daňového, nerozumiem ani slovo",
+  "lang": "sk",
+  "want": "ai_letter"
+ },
+ {
+  "q": "potrebujem pekné prianie k šesťdesiatke",
+  "lang": "sk",
+  "want": "ai_write"
+ },
+ {
+  "q": "chcem s niekým cvičiť angličtinu",
+  "lang": "sk",
+  "want": "ai_english"
+ },
+ {
+  "q": "potrebujem životopis na prácu v sklade",
+  "lang": "sk",
+  "want": "ai_cv"
+ },
+ {
+  "q": "práčka sa po mesiaci pokazila, píšeme obchodu",
+  "lang": "sk",
+  "want": "ai_complain"
+ },
+ {
+  "q": "vnuk nechápe zlomky",
+  "lang": "sk",
+  "want": "ai_school"
+ },
+ {
+  "q": "idem k lekárovi, čo sa ho mám opýtať",
+  "lang": "sk",
+  "want": "ai_health"
+ },
+ {
+  "q": "nakresli pohľadnicu s tulipánmi",
+  "lang": "sk",
+  "want": "ai_picture"
+ },
+ {
+  "q": "nespomeniem si na čísla, ktoré otvárajú mobil",
+  "lang": "sk",
+  "want": "passcode"
+ },
+ {
+  "q": "vypadol mi a sklo je samá prasklina",
+  "lang": "sk",
+  "want": "broken"
+ },
+ {
+  "q": "ako dostanem fotku z mobilu na papier",
+  "lang": "sk",
+  "want": "printer"
+ },
+ {
+  "q": "povedz niečo smiešne",
+  "lang": "sk",
+  "want": "chat"
+ },
+ {
+  "q": "manžel leží na zemi a neodpovedá",
+  "lang": "sk",
+  "want": "danger"
+ },
+ {
+  "q": "dedko sotva dýcha",
+  "lang": "sk",
+  "want": "danger"
+ },
+ {
+  "q": "horí v kuchyni",
+  "lang": "sk",
+  "want": "danger"
+ },
+ {
+  "q": "už nechcem žiť",
+  "lang": "sk",
+  "want": "danger"
+ },
+ {
+  "q": "babka spadla na schodoch a krváca",
+  "lang": "sk",
+  "want": "danger"
+ },
+ {
+  "q": "zviera ma na hrudi a tŕpne mi ruka",
+  "lang": "sk",
+  "want": "danger"
+ },
+ {
+  "q": "keď je mobil v bunde, zmeškám hovory",
+  "lang": "sk",
+  "want": "ring"
+ },
+ {
+  "q": "písmenká sú ako mravce",
+  "lang": "sk",
+  "want": "text"
+ },
+ {
+  "q": "sotva ho dám z nabíjačky a už chce znova",
+  "lang": "sk",
+  "want": "battery"
+ },
+ {
+  "q": "čo mám dať preč, aby sa zmestili nové veci",
+  "lang": "sk",
+  "want": "storage"
+ },
+ {
+  "q": "telefón zatuhol, nedá sa ani vypnúť",
+  "lang": "sk",
+  "want": "frozen"
+ },
+ {
+  "q": "v hoteli sa nedostanem na wifi",
+  "lang": "sk",
+  "want": "wifi"
+ },
+ {
+  "q": "prečo tak rýchlo sčernie",
+  "lang": "sk",
+  "want": "sleep"
+ },
+ {
+  "q": "potrebujem v noci na schodoch trochu svetla z mobilu",
+  "lang": "sk",
+  "want": "torch"
+ },
+ {
+  "q": "nejaký muž chce, aby som mu prečítal čísla zo správy",
+  "lang": "sk",
+  "want": "scam"
+ },
+ {
+  "q": "asi mi mobil vypadol z vrecka v parku",
+  "lang": "sk",
+  "want": "lost"
+ },
+ {
+  "q": "ako si dám aplikáciu poisťovne",
+  "lang": "sk",
+  "want": "getapp"
+ },
+ {
+  "q": "vie mobil nahlas prečítať moje správy",
+  "lang": "sk",
+  "want": "readme"
+ },
+ {
+  "q": "chcem iný obrázok vzadu",
+  "lang": "sk",
+  "want": "wallpaper"
+ },
+ {
+  "q": "táto hra stále niečo posiela",
+  "lang": "sk",
+  "want": "appquiet"
+ },
+ {
+  "q": "musím každý deň vstávať o šiestej",
+  "lang": "sk",
+  "want": "alarm"
+ },
+ {
+  "q": "bojím sa, že prídem o fotky, keď sa pokazí",
+  "lang": "sk",
+  "want": "photosave"
+ },
+ {
+  "q": "ako si odfotím to, čo vidím na displeji",
+  "lang": "sk",
+  "want": "screenshot"
+ },
+ {
+  "q": "ukáž cestu do nemocnice pešo",
+  "lang": "sk",
+  "want": "map_go"
+ },
+ {
+  "q": "ako sa píše veľké písmeno Š",
+  "lang": "sk",
+  "want": "keyboard"
+ },
+ {
+  "q": "ako zastavím reklamné listy v maile",
+  "lang": "sk",
+  "want": "gm_junk"
+ },
+ {
+  "q": "môže niekto iný čítať moje správy na svojom počítači",
+  "lang": "sk",
+  "want": "wa_linked"
+ },
+ {
+  "q": "píšu, že mám auto zo súťaže",
+  "lang": "sk",
+  "want": "sc_prize"
+ },
+ {
+  "q": "dcéra mala vraj nehodu a treba peniaze",
+  "lang": "sk",
+  "want": "sc_voice"
+ },
+ {
+  "q": "napíš ospravedlnenie susede",
+  "lang": "sk",
+  "want": "ai_write"
+ },
+ {
+  "q": "zabudnutý kód a mobil je zamknutý",
+  "lang": "sk",
+  "want": "passcode"
+ },
+ {
+  "q": "chýba ikona fotoaparátu",
+  "lang": "sk",
+  "want": "missing"
+ },
+ {
+  "q": "otec potrebuje jednoduchšiu obrazovku",
+  "lang": "sk",
+  "want": "bigger"
+ },
+ {
+  "q": "ako to zosilním, nech aj manžel počuje rozhovor",
+  "lang": "sk",
+  "want": "speaker"
+ },
+ {
+  "q": "v piatok idem k doktorovi a chcem sa pripraviť",
+  "lang": "sk",
+  "want": "ai_health"
+ },
+ {
+  "q": "jedálny lístok je po nemecky",
+  "lang": "sk",
+  "want": "translate"
+ },
+ {
+  "q": "suseda volala trikrát a mobil ani nepípol",
+  "lang": "sk",
+  "want": "ring"
+ },
+ {
+  "q": "nevidím dobre číslice a písmená na mobile",
+  "lang": "sk",
+  "want": "text"
+ },
+ {
+  "q": "na terase je displej úplne čierny",
+  "lang": "sk",
+  "want": "dark"
+ },
+ {
+  "q": "za dve hodiny nie je v telefóne žiadna šťava",
+  "lang": "sk",
+  "want": "battery"
+ },
+ {
+  "q": "konektor sa kýve a prúd nejde dnu",
+  "lang": "sk",
+  "want": "charge"
+ },
+ {
+  "q": "po každom stlačení rozmýšľa niekoľko minút",
+  "lang": "sk",
+  "want": "slow"
+ },
+ {
+  "q": "v obchode sa nedostanem na internet, iba doma",
+  "lang": "sk",
+  "want": "data"
+ },
+ {
+  "q": "telefón ma páli vo vrecku",
+  "lang": "sk",
+  "want": "hot"
+ },
+ {
+  "q": "telefón je po nemecky, chcem po slovensky",
+  "lang": "sk",
+  "want": "language"
+ },
+ {
+  "q": "čo mám stlačiť, aby prišla nová verzia",
+  "lang": "sk",
+  "want": "update"
+ },
+ {
+  "q": "mám dosť toho čísla, stále ma otravuje",
+  "lang": "sk",
+  "want": "block"
+ },
+ {
+  "q": "kuriér píše, že mám kliknúť sem kvôli balíku",
+  "lang": "sk",
+  "want": "link"
+ },
+ {
+  "q": "aké heslo sa ľahko pamätá",
+  "lang": "sk",
+  "want": "password"
+ },
+ {
+  "q": "vyhodila sa fotka, ktorá sa nemala",
+  "lang": "sk",
+  "want": "photosback"
+ },
+ {
+  "q": "ako dostanem vlastnú mailovú adresu",
+  "lang": "sk",
+  "want": "email"
+ },
+ {
+  "q": "vylial sa naň pohár vody",
+  "lang": "sk",
+  "want": "wet"
+ },
+ {
+  "q": "všetko je v telefóne príliš malé pre moju sedemdesiatročnú mamu",
+  "lang": "sk",
+  "want": "bigger"
+ },
+ {
+  "q": "podklad nech je čierny a text biely",
+  "lang": "sk",
+  "want": "darkmode"
+ },
+ {
+  "q": "v noci nesmie nič zvoniť",
+  "lang": "sk",
+  "want": "quiet"
+ },
+ {
+  "q": "stále volajú nejaké nové neznáme čísla",
+  "lang": "sk",
+  "want": "unknown"
+ },
+ {
+  "q": "hodiny sa neprestavili na zimný čas",
+  "lang": "sk",
+  "want": "clock"
+ },
+ {
+  "q": "na každej stránke mi vyskočí reklama",
+  "lang": "sk",
+  "want": "popups"
+ },
+ {
+  "q": "potrebujem staré fotky a čísla v novom telefóne",
+  "lang": "sk",
+  "want": "newphone"
+ },
+ {
+  "q": "na víkend idem do Viedne, koľko stoja dáta",
+  "lang": "sk",
+  "want": "roaming"
+ },
+ {
+  "q": "ako dostane brat túto fotku",
+  "lang": "sk",
+  "want": "sendphoto"
+ },
+ {
+  "q": "chcem vyhodiť túto kartovú hru",
+  "lang": "sk",
+  "want": "delapp"
+ },
+ {
+  "q": "ja hovorím a on nech píše",
+  "lang": "sk",
+  "want": "dictate"
+ },
+ {
+  "q": "ako sa uvidím so synom v Anglicku, keď voláme",
+  "lang": "sk",
+  "want": "wa_call"
+ },
+ {
+  "q": "bicykel je zaplatený a predajca zmizol",
+  "lang": "sk",
+  "want": "sc_shop"
+ },
+ {
+  "q": "mobil neberie môj prst",
+  "lang": "sk",
+  "want": "finger"
  }
 ]
