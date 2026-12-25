@@ -1,0 +1,38 @@
+export default {
+  slug: 'disc-player',
+  name: 'a disc player',
+  title: 'CD, DVD and Blu-ray player',
+  group: 'tv',
+  categories: ['DVD Player', 'CD Player', 'Blu-ray Player', 'Disc Player'],
+  label: 'A disc player with its lid off, pulled apart upward: the shiny disc, the tray with a slot in it, the motor that spins the disc, the laser on two rails, a circuit board, and the box with its display.',
+  lead: 'Under the shine is one long line of tiny bumps, wound in a spiral. A laser follows the line and watches the light bounce back. Bump or flat, that is all it needs.',
+  steps: [
+    ['Disc', 'On a CD the line runs from the middle to the edge and is about 3 miles long. The bumps sit under clear plastic, so the laser reads from below, through it. The label side is the thin side.'],
+    ['Tray', 'Carries the disc in and sets it on the motor. The slot lets the laser see the disc from underneath.'],
+    ['Motor', 'Spins a CD up to 500 times a minute at the middle and slows to about 200 at the edge. That way the line always passes the laser at the same speed.'],
+    ['Laser', 'A lens focuses the beam to a spot smaller than a speck of dust. Coils nudge the lens to stay on the line, while the whole sled creeps outward along its rails. A sensor sees the light flicker as bumps go by.'],
+    ['Chips', 'Turn the flicker into numbers, and the numbers into music or a picture. The disc holds extra numbers for checking, spread far apart, so the chips can fill in what a small scratch hides.'],
+  ],
+  wrong: 'If it skips or will not play',
+  fixes: [
+    ['One disc skips', 'Wipe it with a soft, dry cloth in straight lines from the middle to the edge. A scratch along the line does more harm than one across it.', 1],
+    ['It says there is no disc', 'Check that the label is facing up. If you brought the player in from the cold, open the tray and wait an hour for the damp to dry. If no disc plays, the lens may be dirty, which is a job for a repair shop.', 4],
+    ['The tray will not open', 'Unplug it for a minute, plug it in and try again. Look for something caught in the slot. Do not pull hard, because the tray is moved by small plastic gears.', 2],
+  ],
+  history: [
+    ['1978', 'The LaserDisc put movies on a disc as big as an LP. It sold poorly, but showed that a laser could do the job.'],
+    ['1982', 'Philips and Sony, who had agreed on one kind of disc, brought CD players to Japan and Europe. The United States got them in 1983.'],
+    ['1996', 'DVD players went on sale in Japan. The bumps are about half the size and the lines closer together, so a DVD holds about seven times as much as a CD.'],
+  ],
+  others: 'A Blu-ray player uses a blue-violet laser. Its light waves are shorter, so it can see even smaller bumps. A player can usually read older kinds of disc, but not newer ones. The laser is safe while the case is shut, so do not run it open.',
+  sources: [
+    ['HowStuffWorks: how CDs work', 'https://electronics.howstuffworks.com/cd.htm'],
+    ['Scientific American: what is a DVD and how does it work?', 'https://www.scientificamerican.com/article/whats-a-dvd-and-how-does/'],
+    ['Sony: the CD will not play', 'https://www.sony.ca/en/electronics/support/articles/00027417'],
+    ['Sony: the sound skips', 'https://www.sony.ca/en/electronics/support/articles/00024797'],
+    ['iFixit: disc drive has trouble loading discs', 'https://www.ifixit.com/Wiki/Optical_Disc_Troubleshooting'],
+    ['EBSCO: compact disc players are introduced', 'https://www.ebsco.com/research-starters/history/compact-disc-players-are-introduced'],
+    ['Wikipedia: DVD', 'https://en.wikipedia.org/wiki/DVD'],
+    ['Computer History Museum: blue laser disc', 'https://www.computerhistory.org/storageengine/prototype-blue-laser-disc-stores-hd-video/'],
+  ],
+};
