@@ -42,9 +42,12 @@ import hub from './how/smart-hub.js';
 import display from './how/smart-display.js';
 import monitor from './how/monitor.js';
 import bank from './how/power-bank.js';
+import audio from './how/audio-interface.js';
+import drums from './how/drum-machine.js';
+import thermometer from './how/thermometer.js';
 import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, stick, display, gameConsole, phone, reader, watch, bank, laptop, monitor, keys, board, printer, router, headphones, speaker, mic, camera, engine, vacuum, robot, purifier, styler, microwave, cooker, cooler, thermostat, hub, doorbell, door, bulb, plug, tracker, drill, mower, dj, mixer, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, fridge, dishwasher, television, stick, display, gameConsole, phone, reader, watch, bank, laptop, monitor, keys, board, printer, router, headphones, speaker, mic, audio, camera, engine, vacuum, robot, purifier, styler, microwave, cooker, cooler, thermostat, thermometer, hub, doorbell, door, bulb, plug, tracker, drill, mower, dj, mixer, drums, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
