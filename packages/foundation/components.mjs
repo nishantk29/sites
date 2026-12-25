@@ -14,6 +14,7 @@ export const SITES = [
   { name: 'Upstream', url: 'https://receipts.hatethespurs.com/' },
   { name: 'NYC Trains', url: 'https://nyctrains.hatethespurs.com/' },
   { name: 'Reelmap', url: 'https://reelmap.hatethespurs.com/' },
+  { name: 'Phone Help', url: 'https://phonehelp.hatethespurs.com/' },
   { name: 'Manuals', url: 'https://manuals.hatethespurs.com/' },
   { name: 'Power', url: 'https://power.hatethespurs.com/' },
   { name: 'Battles', url: 'https://battles.hatethespurs.com/' },

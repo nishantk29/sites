@@ -1,0 +1,12 @@
+{
+  "name": "Phone Help",
+  "desc": "Fix common phone problems with moving pictures, in your own language.",
+  "descFrom": "public/index.html",
+  "css": "public/site.css",
+  "colours": {
+    "tint": "--deep",
+    "ink": "#fff",
+    "mark": "#ffc64a"
+  },
+  "font": "--font-display"
+}
