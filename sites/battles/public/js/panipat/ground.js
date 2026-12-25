@@ -52,14 +52,16 @@ export function paintGround(rand, { CARTS, DITCH }, lettering, size = 2048) {
   }
 
   // Sky and far hills along the north edge, the high horizon of the painters.
-  const sky = c.createLinearGradient(0, -PICTURE.z, 0, SKY + 4);
-  sky.addColorStop(0, '#d2aa45'); sky.addColorStop(1, '#e3c873');
-  c.fillStyle = sky; c.fillRect(-PICTURE.x, -PICTURE.z, 2 * PICTURE.x, SKY + 5 + PICTURE.z);
-  for (let i = 0; i < 5; i++) {
-    const x = -62 + i * 30 + rand() * 8, z = -73.4 + rand() * 1.6;
-    for (const [dx, r] of [[0, 1.5], [1.9, 1.1], [-1.9, 1.2], [3.4, 0.8]]) { disc(x + dx, z, r + 0.14, 'rgba(53,37,26,0.7)'); }
-    for (const [dx, r] of [[0, 1.5], [1.9, 1.1], [-1.9, 1.2], [3.4, 0.8]]) { disc(x + dx, z, r, '#efe7d6'); }
-    line(`M${x - 0.8} ${z + 0.2} c0.2 -1.2 1.6 -1.2 1.6 0 c0 0.7 -0.9 0.7 -0.9 0.1`, '#8fa0b4', 0.14);
+  // Two flat bands, blue over gold, with a ruled line between, and curling clouds across both.
+  c.fillStyle = '#e0c15e'; c.fillRect(-PICTURE.x, -PICTURE.z, 2 * PICTURE.x, SKY + 5 + PICTURE.z);
+  c.fillStyle = '#3f6aa6'; c.fillRect(-PICTURE.x, -PICTURE.z, 2 * PICTURE.x, 4.2);
+  line(`M${-PICTURE.x} ${-PICTURE.z + 4.2} L${PICTURE.x} ${-PICTURE.z + 4.2}`, INK, 0.12);
+  for (let i = 0; i < 9; i++) {
+    const x = -70 + i * 17 + rand() * 6, z = -72.6 + (i % 2) * 1.5 + rand(), lobes = [[0, 1.7], [2.2, 1.3], [-2.2, 1.4], [4, 0.9], [-4, 0.8], [1, 1.2, -1.1]];
+    for (const [dx, r, dz = 0] of lobes) disc(x + dx, z + dz, r + 0.14, 'rgba(53,37,26,0.75)');
+    for (const [dx, r, dz = 0] of lobes) disc(x + dx, z + dz, r, i % 3 ? '#f3ecdc' : '#f1d9cf');
+    for (const [dx, r, dz = 0] of lobes) line(`M${x + dx - r * 0.5} ${z + dz + 0.1} c0.1 ${-r * 0.8} ${r} ${-r * 0.8} ${r} 0 c0 ${r * 0.5} ${-r * 0.6} ${r * 0.5} ${-r * 0.6} 0.1`, '#8fa0b4', 0.13);
+    line(`M${x - 4.6} ${z + 0.6} c-1.4 0.2 -2.2 1 -3 0.4 M${x + 4.8} ${z + 0.5} c1.2 0.3 2 1.1 3.2 0.2`, 'rgba(53,37,26,0.7)', 0.14);
   }
   const hues = ['#b9a6c9', '#dcb3a8', '#d9bd84', '#9fb2c0', '#c7c0a0', '#c79aa6', '#a9bfa6'];
   for (const [base, tall, step] of [[SKY - 1.5, 5.2, 6.5], [SKY + 1, 4.2, 5.2], [SKY + 3.4, 3, 4.4]]) {
@@ -84,6 +86,19 @@ export function paintGround(rand, { CARTS, DITCH }, lettering, size = 2048) {
     line(`M${x - 1} ${z} c0.3 -1.3 2 -1.3 2 0 c0 0.8 -1.1 0.8 -1.1 0.1`, i % 2 ? '#e9ecea' : '#5f6a70', 0.16);
   }
 
+  // A stream down the west side of the plain, past the town, and the road out of the town gate.
+  const stream = 'M-49 -76 C-45 -58 -40 -44 -47 -30 C-52 -18 -47 -8 -54 6 C-62 22 -70 30 -66 48 C-63 60 -72 68 -76 78';
+  line(stream, INK, 2.9); line(stream, '#8f9a9e', 2.6); line(stream, '#b4bdbf', 1.5);
+  for (let i = 0; i < 40; i++) { const z = -64 + i * 3.4, x = -47 - Math.max(0, z + 20) * 0.3 + Math.sin(z * 0.2) * 3; line(`M${x - 0.6} ${z} c0.2 -0.8 1.2 -0.8 1.2 0 c0 0.5 -0.7 0.5 -0.7 0.1`, i % 2 ? '#e9ecea' : '#5f6a70', 0.12); }
+  const road = 'M-57 -20 C-58 -6 -62 20 -60 44 C-59 58 -50 70 -44 80';
+  line(road, 'rgba(120,92,56,0.35)', 2.5); line(road, '#dccb9f', 2.2);
+  for (let i = 0; i < 70; i++) { const u = rand(), x = -57 - 5 * Math.sin(u * 3) + (rand() - 0.5) * 1.6 + u * u * 12, z = -20 + u * 96; disc(x, z, 0.09, 'rgba(120,92,56,0.5)'); }
+  // Ploughed plots by the town, in the ruled furrows a painter gives a field.
+  for (const [x, z, w, d, hue] of [[-74, -8, 10, 8, '#c9b888'], [-75, 2, 11, 7, '#aebf8e'], [-36, -40, 12, 7, '#c9b888'], [60, 6, 9, 12, '#b5c596'], [58, 40, 12, 9, '#cdbd90']]) {
+    c.fillStyle = hue; c.fillRect(x, z, w, d); c.lineWidth = 0.1; c.strokeStyle = 'rgba(53,37,26,0.6)'; c.strokeRect(x, z, w, d);
+    for (let k = 0.8; k < d; k += 0.8) line(`M${x + 0.3} ${z + k} L${x + w - 0.3} ${z + k}`, 'rgba(90,110,70,0.45)', 0.08);
+  }
+
   // Worn earth where the carts stand.
   for (let i = 0; i < 5; i++) { c.fillStyle = 'rgba(216,198,152,0.2)'; c.beginPath(); c.ellipse(0, CARTS.z - 1, 40 - i * 1.4, 6.4 - i * 0.9, 0, 0, 7); c.fill(); }
 
@@ -105,7 +120,9 @@ export function paintGround(rand, { CARTS, DITCH }, lettering, size = 2048) {
   // The rawhide ropes that tie each cart to the next.
   for (const spot of cartLine(CARTS)) if (spot.tied) {
     const d = `M${spot.x - 2.2} ${CARTS.z + 0.2} Q${spot.x} ${CARTS.z + 1.1} ${spot.x + 2.2} ${CARTS.z + 0.2}`;
-    line(d, INK, 0.3); line(d, P.rope, 0.17);
+    line(d, INK, 0.42); line(d, P.rope, 0.26);
+    const low = `M${spot.x - 2.2} ${CARTS.z + 0.7} Q${spot.x} ${CARTS.z + 1.9} ${spot.x + 2.2} ${CARTS.z + 0.7}`;
+    line(low, INK, 0.36); line(low, '#b99a62', 0.2);
   }
 
   // The ditch on Babur's left, and the cut branches heaped along it.
