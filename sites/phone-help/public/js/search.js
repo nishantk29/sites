@@ -8,7 +8,7 @@ export const HIDDEN = ['danger', 'passcode', 'calls', 'whatsapp', 'printer', 'br
 const shows = (id) => !HIDDEN.includes(id);
 
 export function normalise(s) {
-  return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
+  return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640\u0a3c\u0a71]/g, '').normalize('NFC').toLowerCase()
     .replace(/[أإآٱ]/g, 'ا').replace(/ß/g, 'ss').replace(/đ/g, 'd').replace(/ı/g, 'i').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 }
@@ -133,6 +133,7 @@ const ALONE_MORE = [
   /అంబులెన్స్|ఆంబులెన్స్|స్పృహ|ఆత్మహత్య|(చచ్చి|చని)పోవాల|చావాల|బతకాలని (\S+ )?(లేదు|అనిపించ)|బతకాలనిపించడం లేదు|ప్రాణం తీసుకో|(ఊపిరి|శ్వాస) (\S+ )?(ఆడ|అంద|తీసుకో|రావడం)|ఉక్కిరి|గొంతు\S* .*(ఇరుక్కు|అడ్డు)|^(?!.*(ఫోన్|మొబైల్|చార్జర్|లైటు|టార్చ్|బ్యాటరీ)).*(నిప్పు|మంటలు|తగలబడ|కాలిపోతో)|(ఇల్లు|ఇంట్లో|ఇంటి|వంటగది|వంటింట్లో) (\S+ )*(మంటలు|నిప్పు|తగలబడ|కాలిపో)|మునిగిపో|(ఛాతీ|ఛాతి|గుండె)\S* (\S+ )*(నొప్పి|పట్టేస)|గుండెపోటు|హార్ట్ ?(ఎ|అ)టాక్|పక్షవాతం|షాక్ (కొట్ట|తగిల)|రక్తం (\S+ )*(ఆగ|కారు|పోతో)|చాలా రక్తం|విషం|దొంగ(లు)? (\S+ )?(ఉన్నా|చొరబడ|వచ్చా|దూర)|చంపేస్తా|చంపుతా|కాపాడండి|రక్షించండి/, // te
   /\bamb(u|i)lensi\b|\b(ame|nime|ana)zimia\b|\b(ha|si)pumui\b|(hawezi|siwezi|shida ya|anashindwa|nashindwa|vigumu) kupumua|kujiua\b|\bnijiue\b|kujinyonga|(nataka|natamani|bora|afadhali) (nife|kufa)\b|sitaki (\w+ )?kuishi|(sina|hakuna) (hamu|sababu|haja) ya kuishi|\b(kuniua|ataniua|wataniua|ananiua)\b|^(?!.*\b(simu|betri|chaja|chaji|tochi|kompyuta)\b).*(\bmoto\b.* (jikoni|nyumba\w*|chumba\w*|ndani|umewaka|unawaka|mkubwa)|\bmoto (umeshika|umezuka|unateketeza)|\b(nyumba|jiko|duka|gari|chumba)\b (\w+ )?(\w+ungua|\w+teketea|\w+shika moto))|\b(ana|ame|na|nime)kabwa\b|\b(ame|nime)paliwa\b|(ame|nime)meza (sumu|sarafu|betri|kifungo|vidonge vingi)|\bsumu\b|\b(ana|ame|na|wana)zama\b|maumivu (\w+ )*(ya |kwenye )?(kifua|moyo)|\b(kifua|moyo)\b (\w+ )?\w*(uma|bana)\b|mshtuko wa moyo|kiharusi|damu (nyingi|inatoka|inavuja|hai\w+)|(tokwa|toka|vuja) damu|(pigwa|naswa) (na )?(umeme|shoti)|^(?!.*(akaunti|benki|whatsapp|facebook|simu)).*\b(mwizi|wezi|majambazi|jambazi)\b.* (ndani|nyumbani|\w+meingia|\w+mevamia)|\b\w+mevamiwa\b/, // sw
   /ಆ್ಯಂಬುಲೆನ್ಸ್|[ಆಅ]ಂಬ(್ಯು|ು|್ಯೂ)ಲೆನ್ಸ್|ಪ್ರಜ್ಞೆ|ಆತ್ಮಹತ್ಯೆ|(^| )(ಸಾಯ|ಸತ್ತು ?ಹೋಗ)(ಬೇಕ|ೋಣ|ಲು (ಇಷ್ಟ|ಬಯಸ))|ಬದುಕ(ಲು|ುವ|ಬೇಕ)\S* (\S+ )*(ಇಷ್ಟವಿಲ್ಲ|ಇಷ್ಟ ಇಲ್ಲ|ಆಸೆ ಇಲ್ಲ|ಆಸೆಯಿಲ್ಲ|ಅನಿಸ(ುತ್ತಿಲ್ಲ|ಲ್ಲ)|ಬೇಡ|ಮನಸ್ಸಿಲ್ಲ)|ಬದುಕು ಸಾಕಾ|ಪ್ರಾಣ (\S+ )?(ತೆಗೆದು|ಕಳೆದು)|ಉಸಿರಾಡ|ಉಸಿರಾಟ\S* (\S+ )?(ಇಲ್ಲ|ನಿಂತ|ಕಷ್ಟ|ತೊಂದರೆ)|ಉಸಿರು ?(ಗಟ್ಟ|(\S+ )?(ಕಟ್ಟ|ನಿಂತ|ಬರು))|ಗಂಟಲ\S* .*(ಸಿಕ್ಕಿ|ಸಿಲುಕ)|^(?!.*(ಫೋನ್|ಮೊಬೈಲ್|ಚಾರ್ಜರ್|ಲೈಟ್|ಟಾರ್ಚ್|ಬ್ಯಾಟರಿ)).*(ಬೆಂಕಿ|ಹೊತ್ತಿ ಉರಿ)|(ಮನೆ|ಅಡುಗೆಮನೆ|ಅಡುಗೆ ಮನೆ)\S* (\S+ )*(ಬೆಂಕಿ|ಹೊತ್ತಿ ಉರಿ)|^(?!.*(ಫೋನ್|ಮೊಬೈಲ್)).*ಮುಳುಗ|(ಎದೆ|ಹೃದಯ)\S* (\S+ )*(ನೋವು|ನೋಯ|ಬಿಗಿ)|ಹೃದಯಾಘಾತ|ಹಾರ್ಟ್ ?ಅಟ್ಯಾಕ್|ಪಾರ್ಶ್ವವಾಯು|ಲಕ್ವ|(ಶಾಕ್|ಕರೆಂಟ್) (\S+ )?(ಹೊಡೆ|ತಗುಲ)|ರಕ್ತ (\S+ )*(ನಿಲ್ಲ|ಸೋರ|ಹರಿ|ಸುರಿ|ಬರು)|ತುಂಬಾ ರಕ್ತ|(^| )ವಿಷ( |$)|ಕಳ್ಳ(ರು)? (\S+ )?(ಇದ್ದಾ|ನುಗ್ಗಿ|ಬಂದಿದ್ದಾ|ಹೊಕ್ಕ)|ಕೊಲ್ಲುತ್ತೇ|ಕೊಂದು ?(ಹಾಕ|ಬಿಡ)|ಸಾಯಿಸುತ್ತೇ|(^|ನನ್ನನ್ನು |ನಮ್ಮನ್ನು |ಯಾರಾದರೂ )(ಕಾಪಾಡಿ|ರಕ್ಷಿಸಿ)/, // kn
+  /ਐਂ?ਬੂਲੈਂਸ|ਐਂ?ਬੁਲੈਂਸ|ਬੇਹੋਸ|ਖੁਦਕੁਸੀ|ਆਤਮ ?ਹਤਿਆ|(^| )ਮਰ(ਨਾ| ਜਾਣਾ|ਨ ਨੂੰ) (\S+ )?(ਚਾਹੁੰ|ਜੀ |ਦਿਲ )|ਮਰ ਜਾਵਾਂ|(ਜਿਉਣ|ਜਿਊਣ|ਜੀਣ|ਜੀਉਣ|ਜਿਉਂਣ)\S* (\S+ )*(ਨਹੀਂ|ਨਈ|ਨਹੀ|ਕੀ ਫਾਇਦਾ)|(^| )(ਆਪਣੀ )?ਜਾਨ (ਦੇਣੀ|ਲੈਣੀ|ਦੇ ਦਿ|ਦੇ ਦੇ)|(^| )ਸਾਹ (\S+ )*(ਨਹੀਂ|ਨਹੀ|ਰੁਕ|ਔਖਾ|ਘੁਟ|ਤਕਲੀਫ|ਬੰਦ)|(^| )ਦਮ ਘੁਟ|(^| )(ਗਲੇ (ਵਿਚ|ਚ) (\S+ )*(ਫਸ|ਅਟਕ)|ਗਲ (ਵਿਚ|ਚ) (\S+ )*ਫਸ)|^(?!.*(ਫੋਨ|ਮੋਬਾ|ਚਾਰਜਰ|ਲਾਈਟ|ਟਾਰਚ|ਬੈਟਰੀ)).*(^| )ਅਗ (\S+ )?ਲਗ|(ਘਰ|ਰਸੋਈ|ਕਮਰ)\S* (\S+ )*ਅਗ ਲਗ|^(?!.*(ਫੋਨ|ਮੋਬਾ)).*(^| )ਡੁਬ (ਗ|ਰਿ|ਰਹ|ਜਾ)|(ਛਾਤੀ|ਸੀਨੇ|(^| )ਦਿਲ)\S* (\S+ )*(ਦਰਦ|ਦੁਖ|ਪੀੜ|ਜਕੜ)|ਦਿਲ ਦਾ ਦੌਰਾ|ਹਾਰਟ ?ਅਟੈਕ|ਅਧਰੰਗ|ਲਕਵਾ|(ਕਰੰਟ|ਬਿਜਲੀ ਦਾ ਝਟਕਾ) (\S+ )?(ਲਗ|ਪੈ|ਵਜ)|(^| )ਖੂਨ (\S+ )*(ਨਹੀਂ ਰੁਕ|ਰੁਕ ਨਹੀਂ|ਵਗ|ਵਹਿ|ਨਿਕਲ)|ਬਹੁਤ ਖੂਨ|(^| )ਜਹਿਰ|(ਬਹੁਤ|ਸਾਰੀਆਂ|ਨੀਂਦ ਦੀਆਂ) (\S+ )*ਗੋਲੀਆਂ (\S+ )?ਖਾ |(^| )(ਚੋਰ|ਡਾਕੂ|ਲੁਟੇਰੇ|ਲੁਟੇਰਾ) (\S+ )*(ਵੜ|ਆ ਗਏ|ਆ ਗਿਆ|ਅੰਦਰ)|(^| )ਮਾਰ (ਦੇਵੇ|ਦੇਊ|ਦੇਣਗੇ|ਦੇਗਾ|ਮੁਕਾ)|ਮੈਨੂੰ (\S+ )?(ਕੁਟ|ਮਾਰਦਾ|ਮਾਰ ਰਿਹਾ)|^ਬਚਾਓ( ਬਚਾਓ)*$|(ਮੈਨੂੰ|ਸਾਨੂੰ|ਕੋਈ) ਬਚਾਓ/, // pa, without the doubling mark and the dot, as normalise() leaves it
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
@@ -148,6 +149,7 @@ const ALONE_MORE = [
   /కుప్పకూల|(మెట్ల|మేడ|బాత్)\S* (\S+ )*పడిపో|పడిపో\S* (\S+ )*లేవ|స్పందించడం లేదు మనిషి|మూర్ఛ|ఫిట్స్|కొడుతున్నా(డు|రు)|కొట్టాడు|చంపేస్తా|చంపుతా|కత్తి|దాడి/, // te
   /\b(ame|nime)anguka\b|\b(haamki|hazinduki|haongei)\b|degedege|kifafa|\b(ana|ame|wana|wame)(ni|m|tu)piga\b(?! (simu|picha|video))|\bkisu\b|bunduki|shambuli|\b(nime|ame)bakwa\b|\bajali\b(?!.*(pesa|hela))/, // sw
   /ಕುಸಿದು|(ಮೆಟ್ಟಿಲ|ಮಹಡಿ|ಬಾತ್|ಬಚ್ಚಲ)\S* (\S+ )*ಬಿದ್ದ|ಬಿದ್ದ\S* (\S+ )*(ಏಳು|ಎದ್ದೇಳು|ಎಚ್ಚರ)|ಮೂರ್ಛೆ|ಫಿಟ್ಸ್|ಅಪಸ್ಮಾರ|ಹೊಡೆ(ಯುತ್ತಿದ್ದಾ|ಯುತ್ತಾ|ದನು|ದರು)|ಕೊಲ್ಲುತ್ತೇ|ಸಾಯಿಸುತ್ತೇ|ಚಾಕು|ಹಲ್ಲೆ|(^| )ದಾಳಿ/, // kn
+  /(ਪੌੜੀ|ਛਤ|ਬਾਥਰੂਮ)\S* (\S+ )*ਡਿਗ|^(?!.*(ਫੋਨ|ਮੋਬਾ|ਕਾਲ)).*(^| )ਡਿਗ (ਪ|ਗ)|(^| )(ਉਠਦ\S*|ਉਠ) ਨਹੀਂ|(^| )ਦੌਰ[ਾੇ] ਪ|ਮਿਰਗੀ|(^| )ਕੁਟ(ਦ| )|ਮਾਰ ਰਿਹਾ|ਚਾਕੂ|(^| )ਹਮਲਾ|^(?!.*ਪੈਸ).*ਐਕਸੀਡੈਂਟ ਹੋ/, // pa
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -173,7 +175,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|\bsimu\b|फोन|मोबाइल|ఫోన్|మొబైల్|ಫೋನ್|ಮೊಬೈಲ್|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|\bsimu\b|फोन|मोबाइल|ఫోన్|మొబైల్|ಫೋನ್|ಮೊಬೈಲ್|ਫੋਨ|ਮੋਬਾਈਲ|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -194,6 +196,6 @@ export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
     .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码|mật khẩu|mat khau|mã|şifrem|şifre|sifrem|sifre|parolam|parola|pinim|kodum|パスワード|暗証番号|認証コード)\s*(?:is|es|est|é|adalah|ist|это|là|la|是|は|=|:|：)\s*)\S+/gi, '$1…')
-    .replace(/((?:पासवर्ड|पिन|ओटीपी|कोड|పాస్\u200c?వర్డ్|పిన్|ఓటీపీ|కోడ్|ಪಾಸ್\u200c?ವರ್ಡ್|ಪಿನ್|ಒಟಿಪಿ|ಕೋಡ್)\s*[=:]?\s*)(?=\S*\p{Nd})\S+/gu, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:पासवर्ड|पिन|ओटीपी|कोड|పాస్\u200c?వర్డ్|పిన్|ఓటీపీ|కోడ్|ಪಾಸ್\u200c?ವರ್ಡ್|ಪಿನ್|ಒಟಿಪಿ|ಕೋಡ್|ਪਾਸਵਰਡ|ਪਿੰ?ਨ|ਓਟੀਪੀ|ਕੋਡ)\s*[=:]?\s*)(?=\S*\p{Nd})\S+/gu, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
