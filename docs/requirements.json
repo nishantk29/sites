@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2383,6 +2383,15 @@
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-267",
+      "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
       "status": "enforced",
       "note": ""
     }

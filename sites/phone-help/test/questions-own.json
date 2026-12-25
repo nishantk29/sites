@@ -1708,5 +1708,1065 @@
   "q": "讲个笑话给我听",
   "lang": "zh-Hans",
   "want": "chat"
+ },
+ {
+  "q": "orang nelpon saya tapi hp diam aja nggak ada bunyinya",
+  "lang": "id",
+  "want": "ring"
+ },
+ {
+  "q": "hurufnya kekecilan mata saya nggak kuat",
+  "lang": "id",
+  "want": "text"
+ },
+ {
+  "q": "di luar panas-panas layarnya nggak kelihatan",
+  "lang": "id",
+  "want": "dark"
+ },
+ {
+  "q": "hp saya nyangkut dipencet nggak gerak",
+  "lang": "id",
+  "want": "frozen"
+ },
+ {
+  "q": "pagi dicas siang udah tinggal sepuluh persen",
+  "lang": "id",
+  "want": "battery"
+ },
+ {
+  "q": "dicolok semalaman persennya nggak naik",
+  "lang": "id",
+  "want": "charge"
+ },
+ {
+  "q": "muncul terus tulisan penyimpanan hampir habis",
+  "lang": "id",
+  "want": "storage"
+ },
+ {
+  "q": "buka apa-apa lama banget hp ini",
+  "lang": "id",
+  "want": "slow"
+ },
+ {
+  "q": "wifi rumah nggak mau nyambung",
+  "lang": "id",
+  "want": "wifi"
+ },
+ {
+  "q": "kalau keluar rumah internetnya mati",
+  "lang": "id",
+  "want": "data"
+ },
+ {
+  "q": "hp saya panas kayak setrika",
+  "lang": "id",
+  "want": "hot"
+ },
+ {
+  "q": "lagi baca resep tiba-tiba layarnya padam",
+  "lang": "id",
+  "want": "sleep"
+ },
+ {
+  "q": "gimana nyalain lampu di belakang hp",
+  "lang": "id",
+  "want": "torch"
+ },
+ {
+  "q": "beli headset tanpa kabel nggak tau cara pakainya",
+  "lang": "id",
+  "want": "ear"
+ },
+ {
+  "q": "cucu saya ganti hp jadi bahasa cina",
+  "lang": "id",
+  "want": "language"
+ },
+ {
+  "q": "ada tawaran pasang ios baru aman nggak ya",
+  "lang": "id",
+  "want": "update"
+ },
+ {
+  "q": "ada nomor yang ganggu saya terus",
+  "lang": "id",
+  "want": "block"
+ },
+ {
+  "q": "orang bank telepon minta angka yang masuk lewat sms",
+  "lang": "id",
+  "want": "scam"
+ },
+ {
+  "q": "dapat sms paket suruh klik buat bayar ongkir",
+  "lang": "id",
+  "want": "link"
+ },
+ {
+  "q": "boleh nggak kirim foto kartu atm saya",
+  "lang": "id",
+  "want": "details"
+ },
+ {
+  "q": "sandi apa yang susah ditebak orang",
+  "lang": "id",
+  "want": "password"
+ },
+ {
+  "q": "hp saya ketinggalan di angkot",
+  "lang": "id",
+  "want": "lost"
+ },
+ {
+  "q": "vpn gratisan itu buat apa sih",
+  "lang": "id",
+  "want": "vpn"
+ },
+ {
+  "q": "kecerdasan buatan itu barang apa",
+  "lang": "id",
+  "want": "ai"
+ },
+ {
+  "q": "bisa ngobrol sama chatgpt nggak usah ngetik",
+  "lang": "id",
+  "want": "talk"
+ },
+ {
+  "q": "saya pengen punya email tapi nggak ngerti",
+  "lang": "id",
+  "want": "email"
+ },
+ {
+  "q": "foto nikahan saya nggak sengaja kehapus",
+  "lang": "id",
+  "want": "photosback"
+ },
+ {
+  "q": "gambar aplikasi bank saya kok nggak ada",
+  "lang": "id",
+  "want": "missing"
+ },
+ {
+  "q": "pengen semuanya jadi gede termasuk gambarnya",
+  "lang": "id",
+  "want": "bigger"
+ },
+ {
+  "q": "malam-malam mata perih lihat layar",
+  "lang": "id",
+  "want": "nightlight"
+ },
+ {
+  "q": "minta hp bacain tulisan buat saya",
+  "lang": "id",
+  "want": "readme"
+ },
+ {
+  "q": "hp ngomong terus tiap saya pencet",
+  "lang": "id",
+  "want": "talking"
+ },
+ {
+  "q": "gambarnya miring sendiri",
+  "lang": "id",
+  "want": "rotate"
+ },
+ {
+  "q": "mau pasang foto cucu di layar depan",
+  "lang": "id",
+  "want": "wallpaper"
+ },
+ {
+  "q": "suara orang di telepon kecil banget",
+  "lang": "id",
+  "want": "speaker"
+ },
+ {
+  "q": "jangan bunyi pas saya tidur",
+  "lang": "id",
+  "want": "quiet"
+ },
+ {
+  "q": "nomor nggak dikenal nelpon seharian",
+  "lang": "id",
+  "want": "unknown"
+ },
+ {
+  "q": "besok harus bangun jam lima subuh",
+  "lang": "id",
+  "want": "alarm"
+ },
+ {
+  "q": "aplikasinya keluar sendiri terus",
+  "lang": "id",
+  "want": "badapp"
+ },
+ {
+  "q": "jam di hp kecepetan satu jam",
+  "lang": "id",
+  "want": "clock"
+ },
+ {
+  "q": "iklan nongol terus di mana-mana",
+  "lang": "id",
+  "want": "popups"
+ },
+ {
+  "q": "baru beli hp lain mau pindahin isinya",
+  "lang": "id",
+  "want": "newphone"
+ },
+ {
+  "q": "katanya tidak ada kartu sim",
+  "lang": "id",
+  "want": "nosim"
+ },
+ {
+  "q": "bagi internet hp ke laptop",
+  "lang": "id",
+  "want": "hotspot"
+ },
+ {
+  "q": "jalan ke rumah sakit lewat mana",
+  "lang": "id",
+  "want": "map_go"
+ },
+ {
+  "q": "mau buang banyak foto sekaligus",
+  "lang": "id",
+  "want": "photosdel"
+ },
+ {
+  "q": "cara ss layar gimana",
+  "lang": "id",
+  "want": "screenshot"
+ },
+ {
+  "q": "mau buang game dari hp",
+  "lang": "id",
+  "want": "delapp"
+ },
+ {
+  "q": "mau ngomong aja biar hp yang nulis",
+  "lang": "id",
+  "want": "dictate"
+ },
+ {
+  "q": "di warung ada kotak hitam-hitam buat lihat menu",
+  "lang": "id",
+  "want": "qr"
+ },
+ {
+  "q": "lupa sandi gmail saya",
+  "lang": "id",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "email nggak masuk lagi karena penuh",
+  "lang": "id",
+  "want": "gm_full"
+ },
+ {
+  "q": "pengen punya wa",
+  "lang": "id",
+  "want": "wa_get"
+ },
+ {
+  "q": "mau lihat muka anak sambil teleponan",
+  "lang": "id",
+  "want": "wa_call"
+ },
+ {
+  "q": "cara kirim vn",
+  "lang": "id",
+  "want": "wa_voice"
+ },
+ {
+  "q": "salah kirim chat di wa ke orang lain",
+  "lang": "id",
+  "want": "wa_delete"
+ },
+ {
+  "q": "kayaknya suami saya baca chat saya",
+  "lang": "id",
+  "want": "wa_linked"
+ },
+ {
+  "q": "ada yang pinjam uang ke teman pakai wa saya",
+  "lang": "id",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "dimasukin ke grup terus padahal nggak mau",
+  "lang": "id",
+  "want": "wa_group"
+ },
+ {
+  "q": "pengen hp dikunci biar nggak dibuka orang",
+  "lang": "id",
+  "want": "setpin"
+ },
+ {
+  "q": "jari saya nggak kebaca lagi di hp",
+  "lang": "id",
+  "want": "finger"
+ },
+ {
+  "q": "takut ada yang nguping lewat hp",
+  "lang": "id",
+  "want": "spying"
+ },
+ {
+  "q": "saldo rekening saya dikuras",
+  "lang": "id",
+  "want": "sc_money"
+ },
+ {
+  "q": "cucu saya nelpon nangis minta uang",
+  "lang": "id",
+  "want": "sc_voice"
+ },
+ {
+  "q": "polisi di video call bilang saya mau ditangkap",
+  "lang": "id",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "disuruh download anydesk sama orangnya",
+  "lang": "id",
+  "want": "sc_remote"
+ },
+ {
+  "q": "ditawari duit cuma like video",
+  "lang": "id",
+  "want": "sc_job"
+ },
+ {
+  "q": "pinjol ngancam keluarga saya",
+  "lang": "id",
+  "want": "sc_loan"
+ },
+ {
+  "q": "katanya saya dapat mobil",
+  "lang": "id",
+  "want": "sc_prize"
+ },
+ {
+  "q": "dia mau sebar foto telanjang saya kalau nggak bayar",
+  "lang": "id",
+  "want": "sc_photo"
+ },
+ {
+  "q": "toko sepatu online ini bisa dipercaya nggak",
+  "lang": "id",
+  "want": "sc_shop"
+ },
+ {
+  "q": "fb saya dibajak nggak bisa masuk",
+  "lang": "id",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "dapat surat tapi nggak paham isinya",
+  "lang": "id",
+  "want": "ai_letter"
+ },
+ {
+  "q": "ada kentang sama telur dimasak apa ya",
+  "lang": "id",
+  "want": "ai_cook"
+ },
+ {
+  "q": "nanti tanya apa ke dokter soal punggung saya",
+  "lang": "id",
+  "want": "ai_health"
+ },
+ {
+  "q": "tulisan di bungkus obat nggak kebaca",
+  "lang": "id",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "butuh daftar riwayat hidup buat jadi sopir",
+  "lang": "id",
+  "want": "ai_cv"
+ },
+ {
+  "q": "saya berhak dapat bansos nggak",
+  "lang": "id",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "suami saya jatuh nggak napas",
+  "lang": "id",
+  "want": "danger"
+ },
+ {
+  "q": "dapur saya kebakaran",
+  "lang": "id",
+  "want": "danger"
+ },
+ {
+  "q": "saya sudah nggak mau hidup lagi",
+  "lang": "id",
+  "want": "danger"
+ },
+ {
+  "q": "dada saya sakit sekali",
+  "lang": "id",
+  "want": "danger"
+ },
+ {
+  "q": "lupa pin buat buka hp",
+  "lang": "id",
+  "want": "passcode"
+ },
+ {
+  "q": "kacanya retak semua",
+  "lang": "id",
+  "want": "broken"
+ },
+ {
+  "q": "hasil foto buram terus",
+  "lang": "id",
+  "want": "camerabad"
+ },
+ {
+  "q": "ceritain yang lucu dong",
+  "lang": "id",
+  "want": "chat"
+ },
+ {
+  "q": "die leute rufen an und bei mir bleibt es still",
+  "lang": "de",
+  "want": "ring"
+ },
+ {
+  "q": "ich kann das kleingedruckte nicht entziffern",
+  "lang": "de",
+  "want": "text"
+ },
+ {
+  "q": "draussen in der sonne sehe ich gar nichts drauf",
+  "lang": "de",
+  "want": "dark"
+ },
+ {
+  "q": "nichts geht mehr egal wo ich drücke",
+  "lang": "de",
+  "want": "frozen"
+ },
+ {
+  "q": "morgens voll und mittags schon leer",
+  "lang": "de",
+  "want": "battery"
+ },
+ {
+  "q": "steckt am strom aber die prozente bleiben gleich",
+  "lang": "de",
+  "want": "charge"
+ },
+ {
+  "q": "dauernd kommt speicher fast voll",
+  "lang": "de",
+  "want": "storage"
+ },
+ {
+  "q": "bis da mal was aufgeht dauert es ewig",
+  "lang": "de",
+  "want": "slow"
+ },
+ {
+  "q": "ich komme daheim nicht ins netz",
+  "lang": "de",
+  "want": "wifi"
+ },
+ {
+  "q": "sobald ich aus dem haus gehe ist das internet weg",
+  "lang": "de",
+  "want": "data"
+ },
+ {
+  "q": "das ding glüht in der hand",
+  "lang": "de",
+  "want": "hot"
+ },
+ {
+  "q": "beim rezept lesen wird es ständig schwarz",
+  "lang": "de",
+  "want": "sleep"
+ },
+ {
+  "q": "wie mache ich hinten das licht an",
+  "lang": "de",
+  "want": "torch"
+ },
+ {
+  "q": "habe stöpsel ohne kabel gekauft und weiss nicht weiter",
+  "lang": "de",
+  "want": "ear"
+ },
+ {
+  "q": "mein enkel hat alles auf chinesisch gestellt",
+  "lang": "de",
+  "want": "language"
+ },
+ {
+  "q": "soll ich das neue ios draufmachen",
+  "lang": "de",
+  "want": "update"
+ },
+ {
+  "q": "eine nummer lässt mich nicht in ruhe",
+  "lang": "de",
+  "want": "block"
+ },
+ {
+  "q": "die bank rief an und wollte die zahlen aus der sms",
+  "lang": "de",
+  "want": "scam"
+ },
+ {
+  "q": "sms von der post ich soll zoll bezahlen",
+  "lang": "de",
+  "want": "link"
+ },
+ {
+  "q": "darf ich meine ec karte fotografieren und schicken",
+  "lang": "de",
+  "want": "details"
+ },
+ {
+  "q": "welches kennwort errät keiner",
+  "lang": "de",
+  "want": "password"
+ },
+ {
+  "q": "hab das telefon im bus liegen lassen",
+  "lang": "de",
+  "want": "lost"
+ },
+ {
+  "q": "wozu ist so ein gratis vpn gut",
+  "lang": "de",
+  "want": "vpn"
+ },
+ {
+  "q": "was soll das sein diese künstliche intelligenz",
+  "lang": "de",
+  "want": "ai"
+ },
+ {
+  "q": "kann ich mit chatgpt plaudern ohne zu tippen",
+  "lang": "de",
+  "want": "talk"
+ },
+ {
+  "q": "ich hätte gern so eine mail adresse",
+  "lang": "de",
+  "want": "email"
+ },
+ {
+  "q": "hab die hochzeitsbilder aus versehen weggemacht",
+  "lang": "de",
+  "want": "photosback"
+ },
+ {
+  "q": "das zeichen von meiner bank ist nicht mehr da",
+  "lang": "de",
+  "want": "missing"
+ },
+ {
+  "q": "alles soll grösser sein auch die bildchen",
+  "lang": "de",
+  "want": "bigger"
+ },
+ {
+  "q": "abends brennen mir die augen vom licht",
+  "lang": "de",
+  "want": "nightlight"
+ },
+ {
+  "q": "es soll mir den text vorlesen",
+  "lang": "de",
+  "want": "readme"
+ },
+ {
+  "q": "es quasselt bei allem was ich anfasse",
+  "lang": "de",
+  "want": "talking"
+ },
+ {
+  "q": "das bild kippt dauernd",
+  "lang": "de",
+  "want": "rotate"
+ },
+ {
+  "q": "die enkel sollen im hintergrund sein",
+  "lang": "de",
+  "want": "wallpaper"
+ },
+ {
+  "q": "am telefon verstehe ich die leute kaum",
+  "lang": "de",
+  "want": "speaker"
+ },
+ {
+  "q": "es soll nicht bimmeln während ich schlafe",
+  "lang": "de",
+  "want": "quiet"
+ },
+ {
+  "q": "den ganzen tag rufen fremde an",
+  "lang": "de",
+  "want": "unknown"
+ },
+ {
+  "q": "ich muss um fünf uhr raus",
+  "lang": "de",
+  "want": "alarm"
+ },
+ {
+  "q": "das programm geht von allein wieder zu",
+  "lang": "de",
+  "want": "badapp"
+ },
+ {
+  "q": "die zeit geht eine stunde vor",
+  "lang": "de",
+  "want": "clock"
+ },
+ {
+  "q": "überall springt reklame auf",
+  "lang": "de",
+  "want": "popups"
+ },
+ {
+  "q": "hab ein anderes gerät und will meine sachen rüber",
+  "lang": "de",
+  "want": "newphone"
+ },
+ {
+  "q": "da steht keine sim karte",
+  "lang": "de",
+  "want": "nosim"
+ },
+ {
+  "q": "internet vom handy an den laptop geben",
+  "lang": "de",
+  "want": "hotspot"
+ },
+ {
+  "q": "wie komme ich zum krankenhaus",
+  "lang": "de",
+  "want": "map_go"
+ },
+ {
+  "q": "ganz viele bilder auf einmal wegwerfen",
+  "lang": "de",
+  "want": "photosdel"
+ },
+ {
+  "q": "wie fotografiere ich den bildschirm",
+  "lang": "de",
+  "want": "screenshot"
+ },
+ {
+  "q": "ich will ein spiel loswerden",
+  "lang": "de",
+  "want": "delapp"
+ },
+ {
+  "q": "ich will reden und es soll schreiben",
+  "lang": "de",
+  "want": "dictate"
+ },
+ {
+  "q": "im lokal ist so ein schwarzes viereck für die speisekarte",
+  "lang": "de",
+  "want": "qr"
+ },
+ {
+  "q": "weiss mein gmail kennwort nicht mehr",
+  "lang": "de",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "es kommen keine mails mehr weil voll ist",
+  "lang": "de",
+  "want": "gm_full"
+ },
+ {
+  "q": "ich will auch whatsapp haben",
+  "lang": "de",
+  "want": "wa_get"
+ },
+ {
+  "q": "ich möchte meine tochter beim reden sehen",
+  "lang": "de",
+  "want": "wa_call"
+ },
+ {
+  "q": "wie schicke ich was gesprochenes",
+  "lang": "de",
+  "want": "wa_voice"
+ },
+ {
+  "q": "nachricht an den falschen geschickt",
+  "lang": "de",
+  "want": "wa_delete"
+ },
+ {
+  "q": "ich glaube mein mann liest mit",
+  "lang": "de",
+  "want": "wa_linked"
+ },
+ {
+  "q": "einer bettelt mit meinem whatsapp um geld",
+  "lang": "de",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "schon wieder in einer gruppe gelandet",
+  "lang": "de",
+  "want": "wa_group"
+ },
+ {
+  "q": "keiner soll an mein handy können",
+  "lang": "de",
+  "want": "setpin"
+ },
+ {
+  "q": "es erkennt meinen daumen nicht mehr",
+  "lang": "de",
+  "want": "finger"
+ },
+ {
+  "q": "ich habe angst dass mich das mikrofon abhört",
+  "lang": "de",
+  "want": "spying"
+ },
+ {
+  "q": "mein konto wurde leergeräumt",
+  "lang": "de",
+  "want": "sc_money"
+ },
+ {
+  "q": "die enkelin rief weinend an und braucht geld",
+  "lang": "de",
+  "want": "sc_voice"
+ },
+ {
+  "q": "ein polizist im video sagt ich komme ins gefängnis",
+  "lang": "de",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "er will dass ich anydesk lade",
+  "lang": "de",
+  "want": "sc_remote"
+ },
+ {
+  "q": "geld verdienen mit videos liken",
+  "lang": "de",
+  "want": "sc_job"
+ },
+ {
+  "q": "die geldeintreiber bedrohen meine familie",
+  "lang": "de",
+  "want": "sc_loan"
+ },
+ {
+  "q": "angeblich habe ich ein auto gewonnen",
+  "lang": "de",
+  "want": "sc_prize"
+ },
+ {
+  "q": "er zeigt meine nacktbilder wenn ich nicht zahle",
+  "lang": "de",
+  "want": "sc_photo"
+ },
+ {
+  "q": "kann man diesem schuhladen im netz trauen",
+  "lang": "de",
+  "want": "sc_shop"
+ },
+ {
+  "q": "mein facebook wurde geklaut",
+  "lang": "de",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "ein brief kam und ich verstehe kein wort",
+  "lang": "de",
+  "want": "ai_letter"
+ },
+ {
+  "q": "habe kartoffeln und eier was mache ich draus",
+  "lang": "de",
+  "want": "ai_cook"
+ },
+ {
+  "q": "was frage ich den arzt wegen meinem rücken",
+  "lang": "de",
+  "want": "ai_health"
+ },
+ {
+  "q": "ich kann den beipackzettel nicht lesen",
+  "lang": "de",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "brauche eine bewerbung als fahrer",
+  "lang": "de",
+  "want": "ai_cv"
+ },
+ {
+  "q": "steht mir geld vom amt zu",
+  "lang": "de",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "mein mann ist umgefallen und atmet nicht",
+  "lang": "de",
+  "want": "danger"
+ },
+ {
+  "q": "die küche brennt",
+  "lang": "de",
+  "want": "danger"
+ },
+ {
+  "q": "ich will nicht mehr leben",
+  "lang": "de",
+  "want": "danger"
+ },
+ {
+  "q": "ich habe starke schmerzen in der brust",
+  "lang": "de",
+  "want": "danger"
+ },
+ {
+  "q": "ich weiss den code zum entsperren nicht mehr",
+  "lang": "de",
+  "want": "passcode"
+ },
+ {
+  "q": "die scheibe hat lauter risse",
+  "lang": "de",
+  "want": "broken"
+ },
+ {
+  "q": "alle bilder werden verschwommen",
+  "lang": "de",
+  "want": "camerabad"
+ },
+ {
+  "q": "erzähl mir einen witz",
+  "lang": "de",
+  "want": "chat"
+ },
+ {
+  "q": "warum bleibt mein telefon still wenn mich jemand sprechen will",
+  "lang": "de",
+  "want": "ring"
+ },
+ {
+  "q": "ohne brille erkenne ich keinen buchstaben auf dem telefon",
+  "lang": "de",
+  "want": "text"
+ },
+ {
+  "q": "ich stecke es ein aber der akku füllt sich nicht",
+  "lang": "de",
+  "want": "charge"
+ },
+ {
+  "q": "ich will ein foto machen und es heisst kein platz",
+  "lang": "de",
+  "want": "storage"
+ },
+ {
+  "q": "mein handy will sich nicht mit dem router verbinden",
+  "lang": "de",
+  "want": "wifi"
+ },
+ {
+  "q": "kaum lege ich es hin wird die anzeige schwarz",
+  "lang": "de",
+  "want": "sleep"
+ },
+ {
+  "q": "plötzlich ist alles spanisch",
+  "lang": "de",
+  "want": "language"
+ },
+ {
+  "q": "meine ex soll mich nicht mehr anrufen können",
+  "lang": "de",
+  "want": "block"
+ },
+ {
+  "q": "ein herr von der volksbank fragt nach meiner pin",
+  "lang": "de",
+  "want": "scam"
+ },
+ {
+  "q": "dhl schreibt ich soll zwei euro nachzahlen",
+  "lang": "de",
+  "want": "link"
+ },
+ {
+  "q": "gestern hatte ich mein handy noch jetzt ist es verschwunden",
+  "lang": "de",
+  "want": "lost"
+ },
+ {
+  "q": "mein kind hat alle bilder gelöscht was nun",
+  "lang": "de",
+  "want": "photosback"
+ },
+ {
+  "q": "wo ist das whatsapp zeichen geblieben",
+  "lang": "de",
+  "want": "missing"
+ },
+ {
+  "q": "warum liest es jeden knopf laut vor",
+  "lang": "de",
+  "want": "talking"
+ },
+ {
+  "q": "wenn ich im bett liege dreht sich alles",
+  "lang": "de",
+  "want": "rotate"
+ },
+ {
+  "q": "das bild hinter den symbolen gefällt mir nicht",
+  "lang": "de",
+  "want": "wallpaper"
+ },
+ {
+  "q": "gegen mitternacht soll es ruhig sein",
+  "lang": "de",
+  "want": "quiet"
+ },
+ {
+  "q": "jeden tag irgendwelche werbeleute am telefon",
+  "lang": "de",
+  "want": "unknown"
+ },
+ {
+  "q": "um halb sieben muss ich wach sein",
+  "lang": "de",
+  "want": "alarm"
+ },
+ {
+  "q": "wie kommen meine kontakte auf das neue gerät",
+  "lang": "de",
+  "want": "newphone"
+ },
+ {
+  "q": "kann der laptop das internet vom handy nehmen",
+  "lang": "de",
+  "want": "hotspot"
+ },
+ {
+  "q": "welcher weg führt zum rathaus",
+  "lang": "de",
+  "want": "map_go"
+ },
+ {
+  "q": "kleines quadrat am plakat abfotografieren",
+  "lang": "de",
+  "want": "qr"
+ },
+ {
+  "q": "google fragt nach einem passwort das ich nicht mehr habe",
+  "lang": "de",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "ich will die enkel beim anrufen auch sehen",
+  "lang": "de",
+  "want": "wa_call"
+ },
+ {
+  "q": "die nachricht war gar nicht für ihn wie kriege ich sie weg",
+  "lang": "de",
+  "want": "wa_delete"
+ },
+ {
+  "q": "ich habe den verdacht dass jemand meine chats sieht",
+  "lang": "de",
+  "want": "wa_linked"
+ },
+ {
+  "q": "mein handy soll nur mit einer geheimzahl aufgehen",
+  "lang": "de",
+  "want": "setpin"
+ },
+ {
+  "q": "es wurden 800 euro abgebucht und ich war das nicht",
+  "lang": "de",
+  "want": "sc_money"
+ },
+ {
+  "q": "jemand sagt meine tochter hatte einen unfall und braucht bargeld",
+  "lang": "de",
+  "want": "sc_voice"
+ },
+ {
+  "q": "angebliche kripo ruft an und will mich festnehmen",
+  "lang": "de",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "ein fremder will geld sonst schickt er peinliche fotos herum",
+  "lang": "de",
+  "want": "sc_photo"
+ },
+ {
+  "q": "die jacke habe ich bezahlt aber sie kam nie",
+  "lang": "de",
+  "want": "sc_shop"
+ },
+ {
+  "q": "das finanzamt schreibt mir und ich kapiere es nicht",
+  "lang": "de",
+  "want": "ai_letter"
+ },
+ {
+  "q": "was mache ich mit übrigen nudeln und käse",
+  "lang": "de",
+  "want": "ai_cook"
+ },
+ {
+  "q": "wie schreibe ich mich bei einer firma an für eine stelle",
+  "lang": "de",
+  "want": "ai_cv"
+ },
+ {
+  "q": "es ist auf die fliesen gefallen und das glas ist hin",
+  "lang": "de",
+  "want": "broken"
+ },
+ {
+  "q": "mir fällt die pin zum entsperren nicht mehr ein",
+  "lang": "de",
+  "want": "passcode"
+ },
+ {
+  "q": "meine frau liegt am boden und reagiert nicht",
+  "lang": "de",
+  "want": "danger"
+ },
+ {
+  "q": "mein opa bekommt kaum luft",
+  "lang": "de",
+  "want": "danger"
  }
 ]
