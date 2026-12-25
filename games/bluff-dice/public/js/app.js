@@ -1,6 +1,6 @@
 import { qrSvg } from './qr.js';
-import { MAX_PLAYERS, MIN_PLAYERS, bidLegal, calza, challenge, continueRound, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
-import { bidWords, diceHtml, dieHtml, esc, faceName, holding, revealLines } from './dice.js';
+import { MAX_PLAYERS, MIN_PLAYERS, bidLegal, calza, challenge, continueRound, START_DICE, createGame, placeBid, suggestedBid, totalDice } from './rules.js';
+import { arrive, bidWords, bidderHtml, cupSvg, cupsRow, diceHtml, esc, icon, revealHtml, revealLines, standingBid } from './dice.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { online } from './online.js';
@@ -67,8 +67,8 @@ function homeScreen() {
 
 const STEP_TEXT = [
   { title: 'Who’s playing?', lede: `Add ${MIN_PLAYERS} to ${MAX_PLAYERS} players. If you’re holding the phone but not playing, turn off <strong>I’m playing too</strong>.` },
-  { title: 'Seat order', lede: 'Use <strong>Up</strong> and <strong>Down</strong> to match where everyone sits. Turns go in this order, starting with a random player.' },
-  { title: 'Ready to deal?', lede: 'Pass this phone to whoever’s turn it is. Their dice stay hidden until they tap <strong>Show my dice</strong>. Or tap <strong>Show a QR code</strong> so they see their dice on their own phone.' },
+  { title: 'Seat order', lede: 'Match where everyone sits. A random player starts, and turns go down this list.' },
+  { title: 'Ready to deal?', lede: 'Pass this phone to whoever’s turn it is. Their dice stay hidden until they tap <strong>Show my dice</strong>.' },
 ];
 
 function setupScreen() {
@@ -81,21 +81,24 @@ function setupScreen() {
     ? `<button type="button" class="f-btn f-btn--primary" data-act="setup-next" ${problem ? 'disabled' : ''}>${step === 0 ? 'Next: Seats' : 'Next: Deal'}</button>`
     : `<button type="button" class="f-btn f-btn--primary" data-act="deal" ${problem ? 'disabled' : ''}>Deal the dice</button>`;
   const text = STEP_TEXT[step];
-  return `<main id="main" class="f-wrap under-head">
-    <div class="f-pane f-pane--lead">
+  // the table being laid: a cup to start with, then one for each player
+  const table = step === 0 ? `<div class="big-cup">${cupSvg()}</div>` : cupsRow(setup.seats.map((seat) => ({ name: seat.name, count: START_DICE })), 'Dice each');
+  return `<main id="main" class="f-wrap under-head is-setup step-${step}">
+    <div class="f-pane f-pane--lead felt">
       <p class="progress">Step ${step + 1} of 3: ${STEPS[step]}</p>
       <h1 class="screen-title" tabindex="-1">${text.title}</h1>
       <p class="lede">${text.lede}</p>
+      ${table}
     </div>
     <div class="f-pane f-pane--side">
-      ${step === 0 ? namesStep(setup) : step === 1 ? orderStep(setup) : reviewStep(setup)}
+      ${step === 0 ? namesStep(setup) : step === 1 ? orderStep(setup) : ''}
       <div class="dock"><p class="why" id="why" aria-live="polite">${esc(why)}</p>${back}${next}</div>
     </div>
   </main>`;
 }
 
 function namesStep(setup) {
-  const guests = setup.guests.map((guest) => `<li class="seat pair"><span class="seat-name">${esc(guest.name)}</span><button type="button" class="f-btn f-btn--secondary mini" data-act="remove" data-id="${esc(guest.id)}" aria-label="Remove ${esc(guest.name)}">Remove</button></li>`).join('');
+  const guests = setup.guests.map((guest) => `<li class="seat pair"><span class="seat-name">${esc(guest.name)}</span><button type="button" class="f-btn f-btn--secondary mini" data-act="remove" data-id="${esc(guest.id)}" aria-label="Remove ${esc(guest.name)}">${icon('remove')}</button></li>`).join('');
   const hostField = setup.hostPlays
     ? `<label class="field" for="host-name">Your name<input id="host-name" data-field="host" maxlength="20" autocomplete="off" enterkeyhint="done" value="${esc(setup.hostName)}"></label>`
     : '';
@@ -111,31 +114,22 @@ function namesStep(setup) {
 function orderStep(setup) {
   const last = setup.seats.length - 1;
   const rows = setup.seats.map((seat, index) => `<li class="seat">
-      <span class="seat-name"><b>Seat ${index + 1}.</b> ${esc(seat.name)}${seat.host ? ' <small>You</small>' : ''}</span>
-      <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="-1" ${index === 0 ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} up">Up</button>
-      <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="1" ${index === last ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} down">Down</button>
+      <span class="seat-name"><b>${index + 1}</b> ${esc(seat.name)}${seat.host ? ' (you)' : ''}</span>
+      <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="-1" ${index === 0 ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} up">${icon('up')}</button>
+      <button type="button" class="f-btn f-btn--secondary mini" data-act="move" data-index="${index}" data-delta="1" ${index === last ? 'disabled' : ''} aria-label="Move ${esc(seat.name)} down">${icon('down')}</button>
     </li>`).join('');
   return `<ol class="seats" aria-label="Seats">${rows}</ol>`;
 }
 
-function reviewStep(setup) {
-  const names = setup.seats.map((seat, index) => `<li>Seat ${index + 1}: ${esc(seat.name)}${seat.host ? ' (you)' : ''}</li>`).join('');
-  return `<ol class="review" aria-label="Seats">${names}</ol>`;
-}
-
 function countsHtml(game) {
-  const items = game.players.map((player) => {
-    const now = game.phase === 'bid' && player.id === game.turn;
-    return `<li${now ? ' class="now"' : ''}>${esc(player.name)} <b>${game.dice[player.id].length}</b></li>`;
-  }).join('');
-  return `<ul class="counts" aria-label="Dice left">${items}</ul>`;
+  return cupsRow(game.players.map((player) => ({ name: player.name, count: game.dice[player.id].length, now: game.phase === 'bid' && player.id === game.turn })));
 }
 
 function script() {
   const game = view.game;
   const who = nameOf(game.turn);
   if (view.beat === 'handoff') {
-    return { say: `Pass the phone to ${who}.`, note: 'Their dice stay hidden until they tap Show my dice.', primary: 'Show my dice', act: 'have', secondary: 'Show a QR code', secondaryAct: 'show-qr' };
+    return { say: `Pass the phone to ${who}.`, note: game.bid ? 'Dice stay hidden until they tap Show my dice.' : 'New dice. They stay hidden until they tap Show my dice.', primary: 'Show my dice', act: 'have', secondary: 'Show a QR code', secondaryAct: 'show-qr' };
   }
   if (view.beat === 'qr') {
     return { say: `${who}, scan this code to see your dice.`, note: 'Once they’ve scanned it, cover the code and tap Enter their bid.', primary: 'Enter their bid', act: 'to-bid' };
@@ -149,9 +143,6 @@ function script() {
       act: 'raise',
     };
   }
-  if (view.beat === 'cover') {
-    return { say: 'Your bid is in. Pass the phone on.', note: 'Tap Next player once they have it.', primary: 'Next player', act: 'next-player' };
-  }
   const lines = revealLines(game, nameOf);
   return { say: lines.say, note: lines.note, primary: 'Next round', act: 'continue' };
 }
@@ -164,20 +155,18 @@ function playScreen() {
   const bidder = canRaise ? bidControls(game, handsToShow(view.beat, view.look) === 'own') : '';
   const legal = canRaise && bidLegal(game, view.pick?.qty, view.pick?.face);
   const show = handsToShow(view.beat, view.look);
+  const lines = view.beat === 'result';
   let dice = '';
-  if (show === 'own') dice = `<div class="cup-only">${diceHtml(game.dice[game.turn])}</div>`;
-  if (show === 'all' && view.beat === 'result') {
-    dice = `<ul class="cups" aria-label="Every cup">${game.players.map((player) => `<li><span>${esc(player.name)}</span>${game.reveal.cups[player.id].length ? diceHtml(game.reveal.cups[player.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
-  }
+  if (show === 'own') dice = `<div class="own">${diceHtml(game.dice[game.turn])}</div>`;
+  if (lines) dice = revealHtml(game, game.reveal.cups);
+  if (view.beat === 'handoff') dice = `<div class="big-cup">${cupSvg()}</div>`;
   let qr = '';
   if (view.beat === 'qr') {
     const who = nameOf(game.turn);
     const url = `${location.origin}/?cup=${cupParam(who, game.dice[game.turn], game.round)}`;
     qr = `<div class="qr-wrap">${qrSvg(url, `QR code with ${esc(who)}’s dice`)}<button type="button" class="f-btn f-btn--secondary" data-act="copy" data-url="${esc(url)}">Copy link</button><p class="note" id="copy-note" aria-live="polite"></p></div>`;
   }
-  const bidLine = game.bid && view.beat !== 'result'
-    ? `<p class="lede">${esc(nameOf(game.bid.playerId))} bid ${bidWords(game.bid)}.</p>`
-    : '';
+  const bidLine = game.bid && !lines ? standingBid(game.bid, nameOf(game.bid.playerId)) : '';
   const call = view.beat === 'turn' && game.bid
     ? `<div class="calls"><button type="button" class="f-btn ${line.act === 'raise' && suggestedBid(game) ? 'f-btn--secondary' : 'f-btn--primary'}" data-act="call">Call liar</button>
       <button type="button" class="f-btn f-btn--secondary" data-act="calza">Call exact</button></div>`
@@ -194,22 +183,21 @@ function playScreen() {
   const secondary = line.secondary
     ? `<button type="button" class="f-btn f-btn--secondary" data-act="${line.secondaryAct}">${esc(line.secondary)}</button>`
     : '';
-  const dock = `<div class="dock">${why}${primary}${call}${secondary}</div>`;
+  const dock = `<div class="dock">${view.beat === 'result' ? `<p class="note">${esc(line.note)}</p>` : ''}${why}${primary}${call}${secondary}</div>`;
   const palifico = game.palifico
     ? `<p class="lede palifico">Palifico round: ${esc(nameOf(game.palifico))} is down to one die. Ones aren’t wild, and every bid keeps the first face.</p>`
     : '';
   const note = `<p class="note">${esc(line.note)}</p>`;
-  return `<main id="main" class="f-wrap f-wrap--play under-head${turn ? ' is-bidding' : view.beat === 'result' ? ' is-result' : ''}">
-    <div class="f-pane f-pane--lead">
+  return `<main id="main" class="f-wrap f-wrap--play under-head${turn ? ' is-bidding' : lines ? ' is-result' : ' is-passing'}">
+    <div class="f-pane f-pane--lead felt">
       <div class="round-row f-playbar"><p class="progress">Round ${game.round}</p></div>
+      ${lines ? '' : countsHtml(game)}
       <section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}${palifico}</section>
-      ${view.beat === 'result' ? note : ''}
       ${dice}
       ${qr}
     </div>
     <div class="f-pane f-pane--side">
-      ${countsHtml(game)}
-      ${view.beat === 'result' ? '' : note}
+      ${turn && show === 'own' || lines ? '' : note}
       ${bidder}
       <div class="spacer"></div>
       ${dock}
@@ -220,40 +208,32 @@ function playScreen() {
 function bidControls(game, mine) {
   const pick = view.pick || suggestedBid(game) || { qty: 1, face: 2 };
   view.pick = pick;
-  const total = totalDice(game);
-  const locked = game.palifico && game.bid ? game.bid.face : 0; // a palifico round keeps the first face
-  let opening = '';
-  if (!game.bid) opening = `<p class="bid-now">${game.palifico ? 'You open this palifico round, so you pick the face. Ones aren’t wild.' : 'No bid yet. Start with any number and face except ones.'}</p>`;
-  else if (locked) opening = `<p class="bid-now">Palifico: keep the face, bid more ${esc(faceName(2, locked))}.</p>`;
-  const faces = [1, 2, 3, 4, 5, 6].map((face) => {
-    const off = (locked && face !== locked) || (!game.bid && face === 1 && !game.palifico);
-    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}<span class="face-name">${esc(faceName(2, face))}</span></button>`;
-  }).join('');
-  return `<div class="bidder">
-    ${opening}
-    <div class="stepper">
-      <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="-1" ${pick.qty <= 1 ? 'disabled' : ''} aria-label="Fewer dice">Fewer</button>
-      <b>${pick.qty}${mine ? `<small class="holding" aria-live="polite">${holding(game.dice[game.turn], pick.face, game.palifico, total)}</small>` : ''}</b>
-      <button type="button" class="f-btn f-btn--secondary mini" data-act="qty" data-delta="1" ${pick.qty >= total ? 'disabled' : ''} aria-label="More dice">More</button>
-    </div>
-    <div class="faces" role="group" aria-label="Face">${faces}</div>
-  </div>`;
+  return bidderHtml({
+    pick,
+    max: totalDice(game),
+    open: !game.bid,
+    locked: game.palifico && game.bid ? game.bid.face : 0, // a palifico round keeps the first face
+    palifico: game.palifico,
+    mine: mine ? game.dice[game.turn] : null,
+    act: { qty: 'qty', face: 'face' },
+  });
 }
 
 function overScreen() {
   const game = view.game;
   const winner = nameOf(game.winnerId);
-  const cups = `<ul class="cups" aria-label="Final cups">${game.players.map((player) => `<li><span>${esc(player.name)}</span>${game.dice[player.id].length ? diceHtml(game.dice[player.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
-  return `<main id="main" class="f-wrap f-wrap--play under-head is-result">
-    <div class="f-pane f-pane--lead">
-      <div class="round-row f-playbar"><p class="progress">Game over</p></div>
+  return `<main id="main" class="f-wrap f-wrap--play under-head is-over">
+    <div class="f-pane f-pane--lead felt">
+      <div class="round-row f-playbar"><p class="progress">Game over after ${game.round} ${game.round === 1 ? 'round' : 'rounds'}</p></div>
+      ${countsHtml(game)}
       <section class="f-hero">
         <h1 class="wordmark" tabindex="-1">${esc(winner)} wins</h1>
         <p class="lede">Last cup still standing.</p>
       </section>
+      <div class="big-cup">${cupSvg()}</div>
+      <div class="own">${diceHtml(game.dice[game.winnerId] || [])}</div>
     </div>
     <div class="f-pane f-pane--side">
-      ${cups}
       <div class="spacer"></div>
       <div class="dock">
         <button type="button" class="f-btn f-btn--primary" data-act="again">Play again</button>
@@ -264,9 +244,9 @@ function overScreen() {
 }
 
 function cupScreen(cup) {
-  const page = (title, lede, side) => `<main id="main" class="f-wrap cup-page">
-    <div class="f-pane f-pane--lead">
-      <section class="f-hero"><h1 class="wordmark" tabindex="-1">${title}</h1><p class="lede">${lede}</p></section>
+  const page = (title, lede, side, dice = '') => `<main id="main" class="f-wrap f-wrap--play cup-page">
+    <div class="f-pane f-pane--lead felt">
+      <section class="f-hero"><h1 class="wordmark" tabindex="-1">${title}</h1><p class="lede">${lede}</p></section>${dice}
     </div>
     <div class="f-pane f-pane--side">${side}</div>
   </main>`;
@@ -274,7 +254,8 @@ function cupScreen(cup) {
   if (cup.error) return page('Bluff Dice', 'This link has no dice in it. Ask for a new code.', home);
   if (cup.hidden) return page('Dice hidden', 'Scan a new code on your next turn.', home);
   return page(esc(cup.name), `Round ${cup.round}. Keep these to yourself.`,
-    `${diceHtml(cup.dice)}<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="hide-cup">Hide my dice</button></div>`);
+    '<div class="spacer"></div><div class="dock"><button type="button" class="f-btn f-btn--primary" data-act="hide-cup">Hide my dice</button></div>',
+    `<div class="own">${diceHtml(cup.dice)}</div>`);
 }
 
 // Which page is showing. Focus goes back to the pressed control only while this stays the same.
@@ -307,10 +288,14 @@ function render(focus) {
   root.innerHTML = cupOnly ? cupScreen(cupOnly) : screenHtml();
   if (!cupOnly) mountPlayMenu();
   shownPage = pageKey();
+  if (before !== shownPage) {
+    scrollTo(0, 0); // a new screen starts at its top, never part way down the last one
+    arrive(root);
+  }
   if (focus === 'none') return;
   const target = (focus && root.querySelector(focus)) || (key && before === shownPage && root.querySelector(key));
   if (target && !target.disabled) target.focus({ preventScroll: true });
-  else root.querySelector('h1')?.focus();
+  else if (before !== shownPage || !key) root.querySelector('h1')?.focus({ preventScroll: true });
 }
 
 // The rules to read out before the first round, one step per line. Home shows the short version; this page is
@@ -318,7 +303,7 @@ function render(focus) {
 const HOW_STEPS = [
   'Everyone starts with 5 dice. Only you can see yours.',
   'On your turn, guess how many dice on the whole table show one face. Ones are wild, so they count as that face too.',
-  'Pick a number with <strong>Fewer</strong> and <strong>More</strong>, tap a face, then tap the bid button, such as <strong>Bid 4 fives</strong>.',
+  'Pick a number with the minus and plus buttons, tap a die for the face, then tap the bid button, such as <strong>Bid 4 fives</strong>.',
   'Each bid must go higher: more dice, or the same number of a higher face. The first bid of a round can be any face except ones.',
   'If you think the last bid is too high, tap <strong>Call liar</strong> instead. Every cup is shown. If the table has fewer than the bid, the bidder loses a die. If not, the caller loses one.',
   'If you think the last bid is exactly right, tap <strong>Call exact</strong> (Calza in the real game). If the table has exactly that many, you win a die back, up to the 5 you started with. If it has more or fewer, you lose a die.',
@@ -469,6 +454,7 @@ function resume() {
   const data = saved.load();
   if (!data) { view.screen = 'setup'; return; }
   Object.assign(view, fresh(), data, { screen: 'play' });
+  if (view.beat === 'cover') view.beat = 'handoff'; // saves from before the two pass screens became one
   view.setup = { ...blankSetup(), ...data.setup };
   stack.push('play');
 }
@@ -563,7 +549,7 @@ function onClick(event) {
     if (raised.ok) {
       view.game = raised.state;
       view.pick = null;
-      view.beat = view.look === 'pass' ? 'cover' : 'handoff';
+      view.beat = 'handoff'; // the next player's screen hides these dice already
     }
   } else if (act === 'call' || act === 'calza') {
     const called = (act === 'calza' ? calza : challenge)(view.game, view.game.turn);
@@ -586,10 +572,6 @@ function onClick(event) {
         view.look = 'pass';
       }
     }
-  } else if (act === 'next-player') {
-    view.beat = 'handoff';
-    view.look = 'pass';
-    view.pick = null;
   } else if (act === 'how-back') {
     goBack(view.howFrom || 'home');
     return;

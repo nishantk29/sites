@@ -6,7 +6,12 @@ const can = () => { try { return !!document.createElement('canvas').getContext('
 
 if (canvas && sections.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && can()) {
   const off = () => document.documentElement.classList.remove('has-stage');
-  const show = () => document.documentElement.classList.add('has-stage');
+  // On a phone the picture band is pinned until the last site starts to move, so it needs that site's height (site.css, --last).
+  const last = sections.at(-1), band = canvas.closest('.walk');
+  const show = () => {
+    document.documentElement.classList.add('has-stage');
+    new ResizeObserver(() => band.style.setProperty('--last', `${last.getBoundingClientRect().height}px`)).observe(last);
+  };
   const start = () => import('./stage-3d.js').then((m) => m.mount(canvas, sections, { show })).catch(off);
   // the first screen is all words and pictures, so the 3D waits for them and for the page to be idle
   let queued = false;
