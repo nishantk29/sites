@@ -6,6 +6,7 @@ import { emblem } from './emblem.js';
 import { buildingArt, cardArt } from './art.js';
 import { streetArt } from './street.js';
 import { tell } from './story.js';
+import { arrive, moveOn } from './moved.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
@@ -264,7 +265,7 @@ function curtainScreen(seat) {
 }
 
 const HEX = { brick: '#A93226', sky: '#2562A0', moss: '#47702D', plum: '#6E3A86', sand: '#8A6420', ink: '#2B3150', rose: '#B03A6C', teal: '#14756A', ember: '#B4501B', frost: '#2F7590' };
-const pluralCards = (n) => `${n} ${n === 1 ? 'card' : 'cards'}`;
+const pluralCards = (n) => `${n}\u00a0${n === 1 ? 'card' : 'cards'}`;
 // A building from art.js, as an element.
 const picture = (markup) => document.adoptNode(new DOMParser().parseFromString(markup, 'text/html').body.firstElementChild);
 
@@ -360,7 +361,7 @@ function town(seat, { detail = true } = {}) {
   }));
 }
 
-const coins = (n) => `${n} ${n === 1 ? 'coin' : 'coins'}`;
+const coins = (n) => `${n}\u00a0${n === 1 ? 'coin' : 'coins'}`;
 const bankOf = (p) => p.bank.reduce((n, c) => n + c.value, 0);
 
 function rival(seat) {
@@ -471,7 +472,7 @@ function dock(seat, mine) {
   const who = seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`;
   box.append(h('div', { class: 'pd-dock__row' },
     h('div', { class: 'pd-dock__state' }, title(who, pips),
-      say(left ? `Tap a card to play it. ${left} ${left === 1 ? 'play' : 'plays'} left.` : 'No plays left. End your turn.')),
+      say(left ? `Tap a card to play it. ${left}\u00a0${left === 1 ? 'play' : 'plays'}\u00a0left.` : 'No plays left. End your turn.')),
     btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); })));
   if (last) box.append(say(last, 'pd-dock__last'));
   const extra = [
@@ -679,7 +680,9 @@ function scheduleBot() {
   }, 1100);
 }
 
+arrive();
 startMascot();
 show('home');
+moveOn({ idle: () => session === null && stack.depth === 0 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

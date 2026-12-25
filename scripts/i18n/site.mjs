@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { translatePage } from './lib.mjs';
+import { withPicker } from './picker.mjs';
 
 const shared = fileURLToPath(new URL('./', import.meta.url));
 const read = (f) => readFileSync(f, 'utf8');
@@ -15,7 +16,7 @@ export const languages = json(join(shared, 'languages.json'));
 const notes = json(join(shared, 'notes.json'));
 
 export function site(root) {
-  const { origin, pages, script = [] } = json(join(root, 'i18n/site.json'));
+  const { origin, pages, script = [], englishOnly = false } = json(join(root, 'i18n/site.json'));
   const done = languages.filter((l) => l.code === 'en' || existsSync(join(root, `i18n/${l.code}.json`)));
   const dictionary = (code) => json(join(root, `i18n/${code}.json`));
   const english = (page) => read(join(root, 'public', page, 'index.html'));
@@ -39,7 +40,6 @@ export function site(root) {
       '<link rel="stylesheet" href="/i18n/i18n.css">',
       ...(existsSync(join(shared, `client/fonts/${lang.code}.css`)) ? [`<link rel="stylesheet" href="/i18n/fonts/${lang.code}.css">`] : []),
     ].join('\n');
-    const switcher = `<details class="langs"><summary>${lang.name}</summary><ul>${done.map((l) => `<li><a href="${address(page, l.code)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}" data-lang="${l.code}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.name}</a></li>`).join('')}</ul></details>`;
     if (lang.code !== 'en') {
       // Links between translated pages stay in the language. Anything else goes to the English page.
       html = html.replace(/<a\b[^>]*?\shref="(\/[^"#?]*)([#?][^"]*)?"/g, (m, to, rest = '') => (pages.includes(to) ? m.replace(`href="${to}${rest}"`, `href="${address(to, lang.code)}${rest}"`) : m));
@@ -48,9 +48,8 @@ export function site(root) {
       if (note) html = html.replace(/<main\b[^>]*>/, (m) => `${m}\n<p class="i18n-note">${note.note} <a href="${page}?lang=en" hreflang="en">${note.english}</a></p>`);
     }
     const scripts = `${lang.code === 'en' ? '' : `<script type="module" src="/i18n/words.${lang.code}.js"></script>\n`}<script type="module" src="/i18n/lang.js"></script>\n`;
-    return html
+    return withPicker(html, { languages: done, code: lang.code, address: (code) => address(page, code) })
       .replace('<html lang="en">', `<html lang="${lang.code}" dir="${lang.dir}">`)
-      .replace(/(<span class="nk-top__name">[\s\S]*?<\/a>)/, `$1${switcher}`)
       // The words go in before the page's own scripts, so nothing they write is missed.
       .replace('</head>', () => `${head}\n${scripts}</head>`);
   }
@@ -58,6 +57,8 @@ export function site(root) {
   function write(out) {
     rmSync(out, { recursive: true, force: true });
     cpSync(join(root, 'public'), out, { recursive: true });
+    // An English-only site keeps its dictionaries, unused (owner, 2026-12-25: US-focused sites are).
+    if (englishOnly) return;
     cpSync(join(shared, 'client'), join(out, 'i18n'), { recursive: true });
     const keys = strings();
     for (const lang of done) {
