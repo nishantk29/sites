@@ -2313,6 +2313,15 @@
       "check": "sites/power/test/i18n.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-259",
+      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
