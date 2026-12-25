@@ -588,7 +588,7 @@ export function create(canvas, army) {
 
   // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
   // (nor near enough to throw a shadow into it) is not sent at all.
-  const LOW_PX = 34, REACH = 5, MAN = 2.4;
+  const LOW_PX = 60, REACH = 5, MAN = 2.4;
   let seen = () => 1, perUnit = 0;
   const looking = (vp) => {
     const ax = Math.hypot(vp[0], vp[4], vp[8]), ay = Math.hypot(vp[1], vp[5], vp[9]), aw = Math.hypot(vp[3], vp[7], vp[11]);
