@@ -75,9 +75,11 @@ export async function mount(canvas, sections, { still = false, only = null, show
     if (dark !== after) { after = dark; for (const it of items) it.thing.theme?.(dark); }
   };
 
-  let W = 0, H = 0, wide = false, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
+  let W = 0, H = 0, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
+    // on a wide screen the last site shares its screen with the foot, which pushes the top of the canvas out of view by this much
+    foot = wide && !still ? Math.max(0, H - items.at(-1).el.offsetHeight) / H : 0;
     // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
     sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H)));
     quick = sharp;
@@ -88,17 +90,17 @@ export async function mount(canvas, sections, { still = false, only = null, show
 
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
   const frame = (i) => {
-    const it = items[i], c = it.box.getCenter(new THREE.Vector3());
+    const it = items[i], c = it.box.getCenter(new THREE.Vector3()), gone = i === items.length - 1 ? foot : 0;
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
     const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 : 0.8;
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 * (1 - gone) : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
     const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
-    const lift = still ? 0.04 : wide ? -0.12 : -0.02;
+    const lift = still ? 0.04 : wide ? gone - 0.12 : -0.02;
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
