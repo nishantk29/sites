@@ -1,0 +1,63 @@
+{
+ "id": "sub:A11",
+ "story": [
+  [
+   "The last street",
+   "When planners drew Manhattan’s street grid in 1811, they stopped at 155th Street. It was the highest number on the map. The grid above it came later. On the old map at the New York Public Library, the neat lines simply end here.",
+   [
+    "nypl",
+    "street"
+   ]
+  ],
+  [
+   "Two stations, one name",
+   "There is another 155 St station, on the B and D lines, down the hill. This one is at the top of the slope. Past St. Nicholas Place the ground drops away steeply, and a long stairway joins the high part of the street to the low part.",
+   [
+    "street",
+    "fny"
+   ]
+  ],
+  [
+   "Hidden trains",
+   "The A train goes by without stopping for most of the day. You will not see it, because the express tracks run underneath this station.",
+   [
+    "rep",
+    "wiki"
+   ]
+  ],
+  [
+   "An arrow to nowhere",
+   "The station opened on September 10, 1932, with a way out at 153rd Street too. That end is closed now, and transit workers use the space. Under some of the name signs, a tile arrow still points to 153.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "nypl": [
+   "New York Public Library, Commissioners Map audio guide",
+   "https://www.nypl.org/events/tours/audio-guides/treasures-audio-guide/item/4113"
+  ],
+  "street": [
+   "Wikipedia, 155th Street (Manhattan)",
+   "https://en.wikipedia.org/wiki/155th_Street_(Manhattan)"
+  ],
+  "fny": [
+   "Forgotten New York, Sugar Hill to Highbridge Heights, 2019",
+   "https://forgotten-ny.com/2019/12/sugar-hill-to-highbridge-heights"
+  ],
+  "rep": [
+   "Station Reporter, C Train, saved 2013",
+   "https://web.archive.org/web/20130313005345/http:/www.stationreporter.net/ctrain.htm"
+  ],
+  "wiki": [
+   "Wikipedia, 155th Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/155th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, 155 Street (C)",
+   "https://subwaynut.com/ind/155c/index.php"
+  ]
+ }
+}

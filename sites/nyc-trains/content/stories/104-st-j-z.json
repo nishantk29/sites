@@ -1,0 +1,46 @@
+{
+ "id": "sub:J14",
+ "story": [
+  [
+   "Two streets over",
+   "This station was called 102nd Street until 1966. It had exits at both 102nd and 104th Streets, so for years the signs carried both numbers. The 102nd Street exit was closed, and in time that number came off the signs too.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Opened in 1917",
+   "Trains first stopped here on May 28, 1917. Another station, Brooklyn Manor, stood two blocks west. It belonged to the Long Island Rail Road’s line to the Rockaways, and it closed in 1962.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Copper heads",
+   "In 1990 the artist Kathleen McCarthy began a set of giant copper mesh heads for five stations in a row, this one among them. Each is six feet from top to chin. People on the platform could look out at the street through the face.",
+   [
+    "art",
+    "unt"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 104th Street station (Jamaica Line)",
+   "https://en.wikipedia.org/wiki/104th_Street_station_(BMT_Jamaica_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "https://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Points of Observation",
+   "https://mta.info/agency/arts-design/collection/five-points-of-observation"
+  ],
+  "unt": [
+   "Untapped Cities, NYC Subway Art: J, Z Lines, 2012",
+   "https://www.untappedcities.com/nyc-subway-art-j-z-lines"
+  ]
+ }
+}

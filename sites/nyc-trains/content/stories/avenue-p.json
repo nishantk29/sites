@@ -1,0 +1,52 @@
+{
+ "id": "sub:F34",
+ "story": [
+  [
+   "Trains under trains",
+   "Trolleys once ran along McDonald Avenue, right below these elevated tracks. Freight trains used the same rails in the street. The last trolley ran on October 31, 1956, and the freight trains kept going into the 1970s.",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "New trains by street",
+   "Some of the freight was brand new subway cars, on their way to the Coney Island yards. They rolled past here at street level, underneath the elevated trains. The rails were paved over in the late 1980s.",
+   [
+    "nycs",
+    "fny"
+   ]
+  ],
+  [
+   "A missing stair",
+   "The station opened on March 16, 1919. Four corners meet below it, but street stairs lead to only two of them, the northeast and southwest. Clues inside the mezzanine show there was once a third stair, to the southeast corner.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Trees in the glass",
+   "The glass above the platform stairs shows the branches of beech, dogwood and maple trees. Jackie Battenfield chose kinds that grow on the streets and in the yards nearby, then gave them colors no real tree has. Tree Canopy was made in 2018.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycs": [
+   "nycsubway.org, BMT Culver Line",
+   "http://www.nycsubway.org/wiki/bmt_culver_line"
+  ],
+  "fny": [
+   "Forgotten New York, South Brooklyn Railway, 2023",
+   "https://forgotten-ny.com/2023/04/south-brooklyn-railway-borough-park"
+  ],
+  "wiki": [
+   "Wikipedia, Avenue P station",
+   "https://en.wikipedia.org/wiki/Avenue_P_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Tree Canopy",
+   "https://mta.info/agency/arts-design/collection/tree-canopy"
+  ]
+ }
+}

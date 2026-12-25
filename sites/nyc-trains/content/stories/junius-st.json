@@ -1,0 +1,37 @@
+{
+ "id": "sub:254",
+ "story": [
+  [
+   "Why it is up here",
+   "The New Lots Line runs above the street because of water. The ground here sits just over the water table, and digging a subway would have cost far too much. Trains began on November 22, 1920, and for about a month this was the last stop.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Not on Junius Street",
+   "For many years the stairs did not lead to Junius Street at all. That exit was shut long ago, and the way in was a block off. In 2026 workers were rebuilding the Junius Street side, with three elevators.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The missing link",
+   "The L train’s Livonia Avenue station is so close that the 3 train runs over it. Changing trains meant going out to the street and paying again, until free transfers came for good in 2020. In 2026 the MTA was building a bridge between the two.",
+   [
+    "wiki",
+    "eagle"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Junius Street station",
+   "https://en.wikipedia.org/wiki/Junius_Street_station"
+  ],
+  "eagle": [
+   "Brooklyn Eagle, on the new bridge, 2026",
+   "https://brooklyneagle.com/384986/mta-building-new-bridge-between-junius-and-livonia-stations"
+  ]
+ }
+}

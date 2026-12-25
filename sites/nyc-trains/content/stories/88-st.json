@@ -1,0 +1,51 @@
+{
+ "id": "sub:A60",
+ "story": [
+  [
+   "The old street name",
+   "Look for a second name on the signs: Boyd Avenue. That is what 88th Street was called when the station opened on September 25, 1915. Queens later gave the street a number, but the station kept the old name.",
+   [
+    "wiki",
+    "fny",
+    "nycs"
+   ]
+  ],
+  [
+   "A piece of the old el",
+   "These tracks were built for the Fulton Street Elevated, which ran above the streets into Brooklyn. The city cut that link on April 26, 1956. Three days later, subway trains began climbing up to Liberty Avenue through a new tunnel.",
+   [
+    "wiki",
+    "fny11"
+   ]
+  ],
+  [
+   "Shifting steel shapes",
+   "The platforms hold 24 stainless steel panels, cut by laser in 2015. The artist, Haresh Lalvani, studied the geography of the neighborhood and used the numbers to work out each pattern. The shapes change little by little from one panel to the next.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 88th Street station",
+   "https://en.wikipedia.org/wiki/88th_Street_station"
+  ],
+  "fny": [
+   "Forgotten New York, on old street names in stations",
+   "https://forgotten-ny.com/2021/06/lost-streets-the-el-remembers"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Fulton Street Line",
+   "http://www.nycsubway.org/wiki/IND_Fulton_Street_Line"
+  ],
+  "fny11": [
+   "Forgotten New York, on the remains of the Fulton Street El",
+   "https://forgotten-ny.com/2011/01/woodhaven-queens-to-east-williamsburg-brooklyn"
+  ],
+  "art": [
+   "MTA Arts & Design, MORPHINGS88",
+   "https://mta.info/agency/arts-design/collection/morphings88"
+  ]
+ }
+}

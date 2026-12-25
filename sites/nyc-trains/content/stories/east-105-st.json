@@ -1,0 +1,52 @@
+{
+ "id": "sub:L28",
+ "story": [
+  [
+   "The last crossing",
+   "Cars once drove straight across the subway tracks here. East 105th Street had the only street crossing left in the whole subway system. A worker in a tower lowered black and white gates whenever a train came.",
+   [
+    "nyt",
+    "nycs"
+   ]
+  ],
+  [
+   "Closing the gates",
+   "In 1959 the city wanted to swap the hand-worked gates for automatic ones, and people in Canarsie objected. The crossing lasted until August 5, 1973. The street was cut in two and a footbridge went up over the tracks. The station entrance stands there now.",
+   [
+    "nyt59",
+    "wiki",
+    "nyt",
+    "nut"
+   ]
+  ],
+  [
+   "A steam train line",
+   "The railroad through Canarsie ran on steam before it was part of the subway. In 1906 the Brooklyn Rapid Transit company began running electric trains. On this flat stretch they drew power from overhead wires, using poles like a trolley’s.",
+   [
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, Last Grade Crossing on Subway System Is Closed, 1973",
+   "https://www.nytimes.com/1973/08/06/archives/last-grade-crossing-on-subway-system-is-closed-canarsie-towerman.html"
+  ],
+  "nyt59": [
+   "The New York Times, Yes, City Transit System Has a Grade Crossing, 1959",
+   "https://www.nytimes.com/1959/07/24/archives/yes-city-transit-system-has-a-grade-crossing-city-lets-canarsie.html"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "http://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ],
+  "wiki": [
+   "Wikipedia, East 105th Street station",
+   "https://en.wikipedia.org/wiki/East_105th_Street_station"
+  ],
+  "nut": [
+   "The SubwayNut, East 105 Street",
+   "http://www.subwaynut.com/bmt/e_105l/index.php"
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "sub:256",
+ "story": [
+  [
+   "Three with one name",
+   "Three subway stations are called Van Siclen Av. Each was built by a different company or agency, and they are on three separate lines. This is the middle one in age. All are named for a Dutch family who farmed around here from the 1600s.",
+   [
+    "fny",
+    "nyu"
+   ]
+  ],
+  [
+   "Finished but shut",
+   "The station was almost ready in 1921, but trains could not get to it. The track, a signal tower and some machinery were still missing. It opened at last on October 16, 1922. A single train of two cars went back and forth on one track.",
+   [
+    "struct",
+    "wiki"
+   ]
+  ],
+  [
+   "Gardens in steel",
+   "People in East New York turned many empty lots into gardens and farms. Saya Woolfalk put those gardeners into the painted steel panels along the platforms in 2017. Some of the real gardens are a short walk away, and one even has its own farmers’ market.",
+   [
+    "art",
+    "liv"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Van Sicklens, 2022",
+   "https://forgotten-ny.com/2022/10/van-sicklens-of-kings-county"
+  ],
+  "nyu": [
+   "NYU Special Collections, Van Siclen family papers",
+   "https://findingaids.library.nyu.edu/cbh/arc_110_van_siclen"
+  ],
+  "struct": [
+   "Structurae, Van Siclen Avenue station, from Wikipedia",
+   "https://structurae.net/en/structures/van-siclen-avenue-subway-station-new-lots-line"
+  ],
+  "wiki": [
+   "Wikipedia, Van Siclen Avenue station (New Lots Line)",
+   "https://en.wikipedia.org/wiki/Van_Siclen_Avenue_station_(IRT_New_Lots_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Urban Garden Rail",
+   "https://mta.info/agency/arts-design/collection/urban-garden-rail"
+  ],
+  "liv": [
+   "Forgotten New York, Livonia Avenue, 2016",
+   "https://forgotten-ny.com/2016/09/livonia-avenue-east-new-york/"
+  ]
+ }
+}

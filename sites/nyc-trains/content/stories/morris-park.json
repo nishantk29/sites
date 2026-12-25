@@ -1,0 +1,59 @@
+{
+ "id": "sub:505",
+ "story": [
+  [
+   "The name",
+   "Horses once raced in this neighborhood. John A. Morris opened the Morris Park Racecourse in 1889, and it ran until 1904. After a fire in 1910, the city sold the land to builders, who divided it into lots and streets.",
+   [
+    "sbs",
+    "nypl"
+   ]
+  ],
+  [
+   "A railroad that failed",
+   "The station was built in 1912 for a different railroad, the New York, Westchester and Boston. Its electric trains ran from the Bronx to White Plains and Port Chester. The company went broke, and the last trains ran in 1937. Subway trains arrived in 1941.",
+   [
+    "nps",
+    "wiki"
+   ]
+  ],
+  [
+   "The station house",
+   "The building looks like an old Spanish mission, with tall arched windows and a tiled roof. Two firms designed the stations on this line, Reed and Stem and Fellheimer and Long. Reed and Stem also worked on Grand Central Terminal.",
+   [
+    "nps",
+    "wiki",
+    "npg"
+   ]
+  ],
+  [
+   "Snakes on the wall",
+   "Find the front of the building that faces the Esplanade. A staff with snakes twisted around it is cast into the concrete in several places. It is a caduceus, an ancient sign of trade, and the railroad used it as its badge.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "sbs": [
+   "NYC Small Business Services, Morris Park report",
+   "https://www.nyc.gov/assets/sbs/downloads/pdf/neighborhoods/avenyc-cdna-morrispark-vannest.pdf"
+  ],
+  "nypl": [
+   "New York Public Library, The Morris Park Racecourse",
+   "https://www.nypl.org/blog/2019/03/14/bronx-history-morris-park-racecourse"
+  ],
+  "nps": [
+   "National Register of Historic Places, Morris Park Station",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000677.pdf"
+  ],
+  "npg": [
+   "National Park Service, Morris Park Station listing",
+   "https://npgallery.nps.gov/AssetDetail/NRIS/05000677"
+  ],
+  "wiki": [
+   "Wikipedia, Morris Park station",
+   "https://en.wikipedia.org/wiki/Morris_Park_station"
+  ]
+ }
+}

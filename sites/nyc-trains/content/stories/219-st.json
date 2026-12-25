@@ -1,0 +1,57 @@
+{
+ "id": "sub:207",
+ "story": [
+  [
+   "The name of the place",
+   "This part of the Bronx is called Williamsbridge. The name comes from John Williams, who had a farm in the 1700s beside a bridge over the Bronx River. Some people say he built the first bridge there, but nobody has proved it.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Last stop for a month",
+   "The first trains came on March 3, 1917, at 2:30 on a Saturday afternoon, with speeches and a lively crowd. This was the end of the line for four weeks. On March 31 the trains went on to 238th Street.",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "Short trains",
+   "There was not yet enough electric power for full service. At first, trains of only four cars ran back and forth between here and 177th Street. The cars were older ones that had been used in the first subway tunnels.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "People in glass",
+   "Look for outlines of people in the colored glass on the platforms. Joseph D’Alesandro made them in 2006 and called the work Homage. He used different colors to show feelings, and also the many cultures people come from.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, names of the Bronx neighborhoods, quoting NYC Parks",
+   "https://forgotten-ny.com/2014/02/the-names-of-the-neighborhoods-of-the-bronx"
+  ],
+  "nycs": [
+   "nycsubway.org, Public Service Record reports from 1917",
+   "https://www.nycsubway.org/wiki/Operation_of_the_White_Plains_Road_Line_(1917)"
+  ],
+  "line": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "https://nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 219th Street station",
+   "https://en.wikipedia.org/wiki/219th_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Homage",
+   "https://mta.info/agency/arts-design/collection/homage"
+  ]
+ }
+}
