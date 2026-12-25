@@ -1,11 +1,11 @@
 {
   "name": "sites-hub",
-  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": false,
   // The deployed site is public/ plus the translated pages, built into dist/ (not committed).
   "build": { "command": "node ../../scripts/i18n/site.mjs dist" },
-  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
+  // Files only, no Worker: visits don't count toward the daily request limit (docs/deploying.md). Headers: public/_headers.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "sites.hatethespurs.com", "custom_domain": true }]
 }

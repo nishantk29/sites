@@ -10,6 +10,9 @@ import { renderNotFound } from './views/notfound';
 import { renderAbout } from './views/about';
 import { renderSettings } from './views/settings';
 
+// A page opened on the site's old address goes on to the new one (packages/hosts).
+if (location.hostname === 'watch.hatethespurs.com') location.replace(`https://reelmap.hatethespurs.com${location.pathname}${location.search}${location.hash}`);
+
 const main = document.getElementById('main')!;
 const banner = document.getElementById('banner')!;
 

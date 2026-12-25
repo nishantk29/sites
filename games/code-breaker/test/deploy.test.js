@@ -14,7 +14,7 @@ test('wrangler.jsonc matches the Game Night spec for a solo game', () => {
   assert.equal(wrangler.main, 'src/worker.js');
   assert.equal(wrangler.workers_dev, true);
   assert.equal(wrangler.preview_urls, false);
-  assert.deepEqual(wrangler.assets, { directory: './public', binding: 'ASSETS', not_found_handling: '404-page' });
+  assert.deepEqual(wrangler.assets, { directory: './public', binding: 'ASSETS', not_found_handling: '404-page', run_worker_first: ['/healthz'] });
   for (const k of ['durable_objects', 'migrations', 'ai', 'kv_namespaces', 'd1_databases', 'r2_buckets', 'vars']) assert.equal(wrangler[k], undefined, `no ${k}`);
 });
 

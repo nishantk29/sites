@@ -8,6 +8,7 @@ Live at https://manuals.hatethespurs.com (custom domain on the Worker; the worke
 
 - `data/catalog/*.json` is the catalog: brand, model, aliases, category, a support page, and the maker's own PDF links. Every link is on the maker's own domain.
 - `scripts/build-catalog.mjs` checks the data and writes `src/generated/catalog.js`. It refuses duplicates, non-https links and unknown document types.
+- Files in `public/` are served without the Worker, so only the page itself counts toward the daily request limit (`docs/deploying.md`); `public/_headers` holds their security headers.
 - `src/worker.js` serves the pages. Search is a plain GET form (`/search?q=`), so it works without JavaScript. A query that names one model or one brand exactly goes straight to that page; anything else lists matching brands, then models.
 - Browsing: `/t/<type>` (device types, grouped in `src/groups.js`) and `/brands/<letter>`. Results can be narrowed by `type` and `brand` and are paged at 40. The drawings are strokes in `public/ink` (the pen, the drawings, the player); `npm run build-ink` writes their stills to `public/art`, and a test fails if they are stale.
 - `/settings` holds the light or dark choice (Automatic, Light, Dark). Saving sets or clears the family `theme` cookie; the Worker reads it and writes `data-theme` on `<html>`. There is no header button and no inline script, so the Content-Security-Policy needs no hash.

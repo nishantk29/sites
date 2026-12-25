@@ -9,7 +9,9 @@
     { "pattern": "oddcard.hatethespurs.com", "custom_domain": true }
   ],
   "preview_urls": false,
-  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Only these paths run the Worker (and count toward the daily request limit, docs/deploying.md); everything else is
+  // a file or the 404 page. A room game that leaves one out loses its rooms.
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/ws/*"] },
   "ai": { "binding": "AI" },
   // Rules helper is server-only ("dark") until a UI ships; free tier only.
   "vars": { "AI_MODE": "dark" },
