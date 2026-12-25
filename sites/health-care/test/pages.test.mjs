@@ -49,3 +49,18 @@ test('the example year of care follows its stated plan', () => {
   assert.equal(youPay(6000), 2764);
   assert.equal(youPay(40000), 6000);
 });
+
+test('every section page says in its heading and at its end that it is about the United States', () => {
+  for (const file of pages.filter((f) => !/^(404|help)/.test(f))) {
+    const html = read(file);
+    assert.match(html.match(/<h1[\s\S]*?<\/h1>/)[0], /\bUS\b|United States/, file);
+    assert.match(html, /This site covers the United States only\./, file);
+  }
+  assert.match(read('help/index.html'), /The United States only\./);
+});
+
+test('only two charts are left, and each says in words how to read it', () => {
+  const charts = pages.flatMap((f) => [...read(f).matchAll(/<figure class="(hc-[a-z]+)"[\s\S]*?<\/figure>/g)].map((m) => [f, m[1], m[0]]));
+  assert.deepEqual(charts.map(([f, c]) => [f, c]).sort(), [['cost/index.html', 'hc-money'], ['training/index.html', 'hc-time']]);
+  for (const [file, , html] of charts) assert.match(html, /<figcaption>[A-Z][^<]{40,}<\/figcaption>/, file);
+});
