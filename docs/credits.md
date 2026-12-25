@@ -662,8 +662,10 @@ Reused code, fonts and data:
 
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Jost (typeface for headings)](https://github.com/indestructible-type/Jost), SIL Open Font License 1.1. Files: `public/fonts/jost-700.woff2`, `public/fonts/jost-OFL.txt`
+- [Atkinson Hyperlegible Mono (typeface for reading)](https://github.com/googlefonts/atkinson-hyperlegible-next-mono), SIL Open Font License 1.1. Files: `public/fonts/atkinson-mono-var.woff2`, `public/fonts/atkinson-mono-OFL.txt`
 
-Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party.
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site.
 
 ## NYC Trains
 
