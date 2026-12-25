@@ -41,7 +41,7 @@ h1,h2,p{margin:0}
 .nk-top{box-shadow:none}.nk-top__icon{outline:0}
 .nk-foot{border:0;margin:0;direction:ltr}.nk-top{direction:ltr}
 body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
-.nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:17px}
+.nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:17px;margin-left:auto}
 :focus-visible{outline:4px solid var(--words);outline-offset:3px}
 .wrap{width:min(var(--frame) - 32px,100% - 2 * var(--margin));margin-inline:auto}
 
