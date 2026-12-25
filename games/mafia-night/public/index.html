@@ -31,6 +31,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
 var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('data-theme',n);save(n)}sync()});
 })();</script><!-- /gk-theme -->
+<script>/* old address, packages/hosts */(function(h,n,k){if(location.hostname!==h)return;try{k=Object.keys(localStorage).some(function(x){return x!=='theme'})}catch(e){}if(!k)location.replace('https://'+n+location.pathname+location.search+location.hash)})('mafia.hatethespurs.com','mafianight.hatethespurs.com')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mafia Night</title>
 <meta name="description" content="Secret roles for Mafia and Werewolf, dealt to each phone. The Host runs the night.">

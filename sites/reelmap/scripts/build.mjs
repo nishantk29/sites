@@ -65,6 +65,8 @@ const stamped = await Promise.all(
 );
 const stampedHtml = stamped.reduce((out2, [href, url]) => out2.replace(`href="${href}"`, `href="${url}"`), html);
 await writeFile(path.join(out, 'index.html'), stampedHtml);
+// An address the site doesn't have gets this page with status 404, and the app draws its not-found page.
+await writeFile(path.join(out, '404.html'), stampedHtml);
 
 let total = 0;
 for (const [file, o] of outputs) {
