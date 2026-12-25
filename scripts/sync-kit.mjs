@@ -96,7 +96,7 @@ export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts', 'spades', 'eights-wild'
 // Games that draw their cards with packages/card-table/faces.js.
 export const CARD_FACE_GAMES = CARD_MOTION_GAMES;
 // Puzzle games that glide their own pieces ([data-id]) with it, without the rest of the card kit (public/js/motion.js).
-export const PIECE_MOTION_GAMES = ['code-breaker', 'word-ladder'];
+export const PIECE_MOTION_GAMES = ['code-breaker', 'word-ladder', 'whodunit-grid'];
 // Games whose home hero shows a drawn emblem (packages/game-kit/emblem.js).
 export const EMBLEM_GAMES = ['property-deal', 'gin-rummy', 'hearts', 'spades', 'eights-wild', 'cribbage'];
 export const CARD_TABLE_AI_FULL = ['ismcts.js', 'levels.js', 'arena.js', 'index.js'];
