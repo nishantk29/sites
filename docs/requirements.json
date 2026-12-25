@@ -2214,6 +2214,15 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-248",
+      "rule": "Power's front page is one line of current: one cable runs from the magnet past every section to the wall socket, clear of the words, on phones and laptops",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/filings.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
