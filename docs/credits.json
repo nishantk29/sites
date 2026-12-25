@@ -1115,7 +1115,7 @@
   },
   {
    "app": "games/word-ladder",
-   "title": "Word ladder",
+   "title": "Word Ladder",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -1484,22 +1484,22 @@
      ]
     },
     {
-     "name": "Barlow (typeface for the text)",
+     "name": "Overpass (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/jpt/barlow",
+     "url": "https://fontsource.org/fonts/overpass",
      "files": [
-      "public/fonts/barlow-400.woff2",
-      "public/fonts/barlow-700.woff2",
-      "public/fonts/barlow-OFL.txt"
+      "public/fonts/overpass-400.woff2",
+      "public/fonts/overpass-700.woff2",
+      "public/fonts/overpass-OFL.txt"
      ]
     },
     {
-     "name": "Chau Philomene One (typeface for the headings and the tiled wall)",
+     "name": "Righteous (typeface for the headings and the tiled wall)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
+     "url": "https://fontsource.org/fonts/righteous",
      "files": [
-      "public/fonts/chau-philomene-one-400.woff2",
-      "public/fonts/chau-philomene-one-OFL.txt"
+      "public/fonts/righteous-400.woff2",
+      "public/fonts/righteous-OFL.txt"
      ]
     },
     {
@@ -1555,21 +1555,24 @@
      ]
     },
     {
-     "name": "Anybody (typeface)",
+     "name": "Russo One (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Etcetera-Type-Co/Anybody",
+     "url": "https://fontsource.org/fonts/russo-one",
      "files": [
-      "public/fonts/anybody-latin-wdth-normal.woff2",
-      "public/fonts/anybody-OFL.txt"
+      "public/fonts/russo-one-400.woff2",
+      "public/fonts/russo-one-OFL.txt"
      ]
     },
     {
-     "name": "Hanken Grotesk (typeface)",
+     "name": "Sofia Sans (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/marcologous/hanken-grotesk",
+     "url": "https://fontsource.org/fonts/sofia-sans",
      "files": [
-      "public/fonts/hanken-grotesk-latin-wght-normal.woff2",
-      "public/fonts/hanken-grotesk-OFL.txt"
+      "public/fonts/sofia-sans-400.woff2",
+      "public/fonts/sofia-sans-500.woff2",
+      "public/fonts/sofia-sans-600.woff2",
+      "public/fonts/sofia-sans-700.woff2",
+      "public/fonts/sofia-sans-OFL.txt"
      ]
     },
     {
@@ -1960,9 +1963,9 @@
      ]
     },
     {
-     "name": "Chau Philomene One (the letters in the tiled wall on the NYC Trains screen)",
+     "name": "Righteous (the letters in the tiled wall on the NYC Trains screen)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
+     "url": "https://fontsource.org/fonts/righteous",
      "files": [
       "public/art/cards/nyctrains.js"
      ]
