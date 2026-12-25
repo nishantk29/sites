@@ -96,7 +96,7 @@ button:disabled{opacity:.5;cursor:default}
 /* On a phone the picture and the pick's cover shrink so Play is on the first screen (navigation score, 2026-12-23). */
 @media (max-width:47.99rem){
   /* both pictures stand beside their words: larger than a strip above them, and they take no height of their own */
-  .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-bottom:var(--f-s4)}
+  .top{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;padding-bottom:var(--f-s4)}
   .top>*{grid-column:1 / -1}
   .top>h1{grid-column:1;grid-row:1;font-size:var(--f-fs-h2);margin-top:0}
   .top>.stage{grid-column:2;grid-row:1;margin-left:0;padding-left:0}
@@ -111,6 +111,7 @@ button:disabled{opacity:.5;cursor:default}
 @media (max-width:47.99rem) and (max-height:44rem){
   .players{margin-top:0}
   .top{padding-bottom:var(--f-s2)}
+  .top>h1{margin-top:var(--f-s3)}
   .top-row{margin-top:0}
   .pick{padding-top:var(--f-s2)}
   .cover--hero{top:calc(var(--f-s2) + var(--f-btn-h))}
