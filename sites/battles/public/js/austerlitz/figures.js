@@ -1,167 +1,213 @@
-// The small painted figures: every soldier, horse, gun and tree is drawn here with brush and pen strokes into one sheet,
-// which the renderer then stands up on the ground. Uniforms follow 1805: French in blue with cocked hats, Russians in dark
-// green with tall shakos, Austrians in white with crested helmets.
-import { rng } from '../engine/timeline.js';
+// The people of the picture as small jointed models: foot soldiers, horsemen, guns, flags. Every part names the joint it hangs
+// from, and troops.js swings it. A figure stands on y = 0 facing north (-z) and a man is 1 high to the crown. The dress is
+// 1805: French in blue with cocked hats, Russians in dark green with tall shakos, Austrians in white with crested helmets.
+export const FLOATS = 10; // place, normal, colour, joint
+// Joints. A man: body, head, thigh and shin of each side, arm and forearm of each side, weapon, flag. A horse: from 20 up.
+export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, weapon: 10, flag: 11, horse: 20, neck: 21, mane: 22, tail: 23, rider: 24, sword: 25, up: 26, low: 30, wheel: 34, kick: 35 };
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+const mixed = (a, b, k) => { const p = hex(a), q = hex(b); return `#${p.map((v, i) => Math.round((v + (q[i] - v) * k) * 255).toString(16).padStart(2, '0')).join('')}`; };
+const SKIN = '#dba886', LEATHER = '#8d6440', WOOD = '#6b452c', STEEL = '#c9d0d6', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a';
 
-// Drawn on a grid of 96 to a cell, at twice that size so they stay crisp when the camera comes close.
-export const CELL = 96, COLS = 15, ROWS = 6, FINE = 2;
-export const POSES = { walk: 0, step: 1, fire: 2, fallen: 3, captive: 4 };
-const INK = 'rgba(46,34,28,';
-
-const COATS = {
-  france: { coat: '#2f4a86', legs: '#efe9dc', trim: '#b5382c', hat: 'cocked' },
-  russia: { coat: '#3c5a40', legs: '#eee8da', trim: '#b5382c', hat: 'shako' },
-  austria: { coat: '#f1ecdf', legs: '#e9e2d2', trim: '#b4463a', hat: 'crest' },
-};
-const KINDS = [
-  ['france', 'foot'], ['france', 'light', { legs: '#2f4a86', hat: 'shako', trim: '#c9a13b' }], ['france', 'guardFoot', { hat: 'bearskin', plume: '#c23a2c' }],
-  ['france', 'horse', { coat: '#46694b', hat: 'brass', mount: '#7b4a2c' }], ['france', 'heavy', { hat: 'steel', plate: true, mount: '#2e2622' }], ['france', 'guardHorse', { coat: '#3f6446', hat: 'bearskin', plume: '#c23a2c', mount: '#6b4129' }],
-  ['russia', 'foot'], ['russia', 'guardFoot', { hat: 'mitre' }], ['russia', 'horse', { mount: '#8a5a37', lance: true }],
-  ['russia', 'guardHorse', { coat: '#f3eee2', hat: 'crest', mount: '#4a3022' }], ['austria', 'foot'], ['austria', 'horse', { coat: '#41583f', hat: 'shako', mount: '#6d452b' }],
-  ['austria', 'heavy', { mount: '#33291f' }], ['france', 'gun'], ['russia', 'gun'], ['france', 'staff', { coat: '#8d8b83', hat: 'cocked', mount: '#e8e2d6' }],
-];
-const index = new Map(KINDS.map(([side, kind], i) => [`${side}-${kind}`, i]));
-// First cell of a kind; its five poses follow. Sides that share a look (Austrian light infantry, say) fall back to foot.
-export const cellOf = (side, kind) => (index.get(`${side}-${kind}`) ?? index.get(`${side}-foot`)) * 5;
-export const TREES = KINDS.length * 5, TREE_KINDS = 6;
-
-export function paintSheet() {
-  const cv = document.createElement('canvas');
-  cv.width = CELL * COLS * FINE; cv.height = CELL * ROWS * FINE;
-  const c = cv.getContext('2d');
-  c.scale(FINE, FINE);
-  c.lineCap = 'round'; c.lineJoin = 'round';
-  const rand = rng(1805);
-  const wob = (n = 1) => (rand() - 0.5) * n;
-
-  const shape = (pts, fill, line = 0.55, w = 1) => {
-    c.beginPath();
-    pts.forEach(([x, y], i) => (i ? c.lineTo(x + wob(), y + wob()) : c.moveTo(x, y)));
-    c.closePath();
-    if (fill) { c.fillStyle = fill; c.fill(); }
-    if (line) { c.strokeStyle = `${INK}${line})`; c.lineWidth = w; c.stroke(); }
-  };
-  const stroke = (pts, colour, w) => {
-    c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-    c.strokeStyle = colour; c.lineWidth = w; c.stroke();
-  };
-  const dab = (x, y, rx, ry, fill, turn = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, turn, 0, 7); c.fillStyle = fill; c.fill(); };
-  const shade = (pts) => shape(pts, 'rgba(38,34,60,.26)', 0);
-
-  function hat(x, y, o) {
-    if (o.hat === 'cocked') { shape([[x - 7, y + 1], [x - 4, y - 5], [x + 3, y - 6], [x + 8, y], [x, y + 1.5]], '#26221f', 0.5); dab(x + 3, y - 3, 1.4, 1.4, o.trim); }
-    if (o.hat === 'shako') { shape([[x - 4.5, y + 1], [x - 5, y - 10], [x + 5, y - 10], [x + 4.5, y + 1]], '#23211f', 0.5); stroke([[x + 1, y - 10], [x + 1, y - 15]], o.trim, 2.4); stroke([[x + 4, y + 1], [x + 7, y + 2]], '#23211f', 1.6); }
-    if (o.hat === 'bearskin') { dab(x, y - 6, 6.4, 8.5, '#241c18'); stroke([[x - 4, y - 12], [x - 5, y - 19]], o.plume, 2.6); }
-    if (o.hat === 'mitre') { shape([[x - 5, y + 1], [x + 1, y - 15], [x + 5, y + 1]], '#c8973a', 0.6); stroke([[x + 1, y - 12], [x + 2, y - 1]], '#8c2c24', 1.6); }
-    if (o.hat === 'crest') { dab(x, y - 2, 5, 4, '#2a2623'); stroke([[x - 5, y - 1], [x - 4, y - 8], [x + 2, y - 9], [x + 5, y - 4]], '#c9a13b', 2.4); }
-    if (o.hat === 'brass' || o.hat === 'steel') { dab(x, y - 2, 5, 4.6, o.hat === 'brass' ? '#c79a3c' : '#aeb4b8'); stroke([[x + 2, y - 8], [x - 5, y - 6], [x - 9, y + 5]], '#241c18', 3); }
-  }
-
-  // One foot soldier facing right, h pixels tall to the crown of the head, standing at x, y.
-  function man(x, y, h, o, pose) {
-    const s = h / 60, at = (dx, dy) => [x + dx * s, y - dy * s];
-    const gait = pose === POSES.step ? 5 : pose === POSES.walk ? -3 : 7;
-    stroke([at(-1, 26), at(-3 - gait, 12), at(-4 - gait, 1)], INK + '.6)', 7.4 * s); stroke([at(1, 26), at(3 + gait, 12), at(4 + gait, 1)], INK + '.6)', 7.4 * s);
-    stroke([at(-1, 26), at(-3 - gait, 13)], o.legs, 5.6 * s); stroke([at(1, 26), at(3 + gait, 13)], o.legs, 5.6 * s);
-    stroke([at(-3 - gait, 12), at(-4 - gait, 2), at(-1 - gait, 1)], '#2a2421', 5 * s); stroke([at(3 + gait, 12), at(4 + gait, 2), at(7 + gait, 1)], '#2a2421', 5 * s);
-    shape([at(-9, 46), at(-14, 45), at(-15, 34), at(-9, 32)], '#8a6240', 0.6);
-    shape([at(-8, 47), at(6, 48), at(8, 38), at(7, 26), at(-3, 24), at(-12, 18), at(-9, 32)], o.coat, 0.7);
-    shade([at(-8, 47), at(-2, 47), at(-2, 25), at(-12, 18), at(-9, 32)]);
-    if (o.plate) shape([at(-5, 46), at(6, 46), at(7, 34), at(-4, 33)], '#b9bfc3', 0.6);
-    else { stroke([at(-6, 46), at(6, 32)], '#f6f1e4', 2.2 * s); stroke([at(5, 46), at(-6, 33)], '#f6f1e4', 2 * s); }
-    stroke([at(2, 47), at(6, 47)], o.trim, 2.4 * s);
-    if (pose === POSES.fire) {
-      stroke([at(0, 44), at(12, 43), at(17, 46)], INK + '.7)', 6 * s); stroke([at(0, 44), at(12, 43), at(17, 46)], o.coat, 4.4 * s);
-      stroke([at(2, 46), at(36, 49)], '#3a2a20', 2.4 * s); stroke([at(20, 48), at(42, 50)], '#d8dadb', 1.3 * s);
-    } else if (pose === POSES.captive) {
-      stroke([at(3, 43), at(8, 34), at(6, 26)], INK + '.7)', 5.6 * s); stroke([at(3, 43), at(8, 34), at(6, 26)], o.coat, 4 * s);
-    } else {
-      stroke([at(3, 43), at(9, 35), at(5, 30)], INK + '.7)', 5.6 * s); stroke([at(3, 43), at(9, 35), at(5, 30)], o.coat, 4 * s);
-      stroke([at(6, 30), at(-3, 66)], '#3a2a20', 2.4 * s); stroke([at(-3, 66), at(-6, 78)], '#d8dadb', 1.4 * s);
-    }
-    const hy = pose === POSES.captive ? 51 : 54, hx = pose === POSES.captive ? 4 : 1;
-    dab(...at(hx, hy), 4.6 * s, 5.4 * s, '#d9a987'); dab(...at(hx - 2, hy + 1), 2.4 * s, 4.6 * s, 'rgba(60,34,30,.35)');
-    if (pose !== POSES.captive) { c.save(); c.translate(...at(hx, hy + 4)); c.scale(s, s); hat(0, 0, o); c.restore(); } else dab(...at(hx - 1, hy + 4), 4.8 * s, 2.6 * s, '#4a3326');
-  }
-
-  function horse(x, y, o, pose, rider = true) {
-    const far = pose === POSES.step ? 1 : -1, m = o.mount;
-    const leg = (dx, k, tone) => { stroke([[x + dx, y - 26], [x + dx + k * 4, y - 13], [x + dx + k * 9, y - 1]], INK + '.6)', 5.6); stroke([[x + dx, y - 26], [x + dx + k * 4, y - 13], [x + dx + k * 9, y - 1]], tone, 4); };
-    leg(-15, far, '#4b382e'); leg(13, -far, '#4b382e'); leg(-18, -far, m); leg(16, far, m);
-    stroke([[x - 22, y - 36], [x - 30, y - 30], [x - 32, y - 15]], '#2b211c', 4.6);
-    shape([[x - 23, y - 38], [x - 12, y - 43], [x + 8, y - 41], [x + 19, y - 44], [x + 22, y - 32], [x + 16, y - 23], [x - 4, y - 21], [x - 18, y - 22], [x - 25, y - 29]], m, 0.7, 1.2);
-    shape([[x + 12, y - 42], [x + 24, y - 60], [x + 30, y - 62], [x + 40, y - 51], [x + 37, y - 47], [x + 29, y - 51], [x + 22, y - 34]], m, 0.7, 1.2);
-    stroke([[x + 13, y - 43], [x + 25, y - 61]], '#2b211c', 3.4);
-    shade([[x - 23, y - 31], [x + 18, y - 30], [x + 16, y - 23], [x - 4, y - 21], [x - 18, y - 22]]);
-    dab(x - 8, y - 38, 7, 2.4, 'rgba(255,246,225,.28)');
-    if (!rider) return;
-    shape([[x - 11, y - 42], [x + 6, y - 42], [x + 5, y - 33], [x - 13, y - 33]], o.trim, 0.5);
-    stroke([[x - 2, y - 42], [x + 6, y - 33], [x + 3, y - 22]], INK + '.6)', 6.8); stroke([[x - 2, y - 42], [x + 6, y - 33]], o.legs, 5.2); stroke([[x + 6, y - 33], [x + 3, y - 22], [x + 7, y - 21]], '#241d1a', 5);
-    shape([[x - 8, y - 63], [x + 3, y - 64], [x + 5, y - 52], [x + 3, y - 41], [x - 9, y - 41]], o.coat, 0.7, 1.1);
-    if (o.plate) shape([[x - 6, y - 62], [x + 4, y - 62], [x + 5, y - 48], [x - 6, y - 47]], '#c0c6ca', 0.6); else stroke([[x - 7, y - 62], [x + 3, y - 46]], '#f6f1e4', 2);
-    shade([[x - 8, y - 63], [x - 3, y - 63], [x - 3, y - 41], [x - 9, y - 41]]);
-    if (o.lance) stroke([[x + 2, y - 40], [x + 9, y - 92]], '#5b4330', 2);
-    else if (pose === POSES.fire) stroke([[x + 8, y - 58], [x + 30, y - 74]], '#e6e8e8', 2); else stroke([[x + 8, y - 52], [x + 6, y - 78]], '#dcdedf', 1.8);
-    stroke([[x + 1, y - 60], [x + 9, y - 53]], INK + '.7)', 5.4); stroke([[x + 1, y - 60], [x + 9, y - 53]], o.coat, 4);
-    dab(x - 1, y - 69, 4.3, 5, '#d9a987'); dab(x - 3, y - 68, 2.2, 4.2, 'rgba(60,34,30,.35)');
-    c.save(); c.translate(x - 1, y - 73); c.scale(0.9, 0.9); hat(0, 0, o); c.restore();
-  }
-
-  function gun(x, y) {
-    stroke([[x - 30, y - 5], [x - 2, y - 17]], INK + '.75)', 6); stroke([[x - 30, y - 5], [x - 2, y - 17]], '#6d7a63', 4);
-    shape([[x - 12, y - 24], [x + 28, y - 30], [x + 29, y - 24], [x - 11, y - 17]], '#a9853f', 0.8, 1.2);
-    stroke([[x - 8, y - 23], [x + 24, y - 28]], 'rgba(255,240,190,.7)', 1.6);
-    for (const [r, w, col] of [[13, 3.6, '#3b2f27'], [13, 1.6, '#7d8a72']]) { c.beginPath(); c.arc(x, y - 13, r, 0, 7); c.strokeStyle = col; c.lineWidth = w; c.stroke(); }
-    for (let i = 0; i < 5; i++) { const a = (i * Math.PI) / 5; stroke([[x - Math.cos(a) * 12, y - 13 - Math.sin(a) * 12], [x + Math.cos(a) * 12, y - 13 + Math.sin(a) * 12]], '#5c5a48', 1.5); }
-  }
-
-  const inCell = (n, draw) => {
-    c.save();
-    c.beginPath(); c.rect((n % COLS) * CELL + 1, Math.floor(n / COLS) * CELL + 1, CELL - 2, CELL - 2); c.clip();
-    c.translate((n % COLS) * CELL, Math.floor(n / COLS) * CELL);
-    draw();
-    // Loose washes over the whole figure, so no colour lies flat.
-    c.globalCompositeOperation = 'source-atop';
-    for (let k = 0; k < 16; k++) dab(rand() * CELL, 20 + rand() * 76, 5 + rand() * 11, 4 + rand() * 8, k % 2 ? 'rgba(255,244,218,.15)' : 'rgba(44,38,66,.13)', rand() * 3);
-    c.restore();
-  };
-
-  KINDS.forEach(([side, kind, extra], i) => {
-    const o = { ...COATS[side], ...extra };
-    for (let pose = 0; pose < 5; pose++) inCell(i * 5 + pose, () => {
-      const mounted = /horse|heavy|staff/i.test(kind);
-      if (kind === 'gun') {
-        if (pose !== POSES.fallen) { man(18, 90, 50, o, POSES.captive); man(78, 91, 50, o, POSES.walk); }
-        gun(48, 93);
-      } else if (pose === POSES.fallen) {
-        // A fallen figure is kept small and quiet: a coat on the ground, nothing more.
-        c.save(); c.globalAlpha = 0.85;
-        if (mounted) shape([[24, 90], [30, 80], [52, 77], [68, 82], [80, 76], [84, 80], [72, 91]], o.mount, 0.5);
-        else { shape([[28, 91], [34, 84], [54, 83], [60, 90]], o.coat, 0.5); stroke([[58, 88], [72, 90]], o.legs, 5); dab(26, 88, 4, 3.6, '#c99a7a'); }
-        c.restore();
-      } else if (mounted) {
-        if (pose === POSES.captive) man(48, 92, 62, o, pose); else horse(46, 92, o, pose);
-      } else {
-        // Three men to a dab, as a surveyor would paint a rank.
-        man(24, 88, 58, o, pose); man(48, 91, 59, o, pose === POSES.fire || pose === POSES.captive ? pose : 1 - pose); man(71, 93, 58, o, pose);
+function maker() {
+  const v = [];
+  const corner = (p, n, c, j) => v.push(...p, ...n, ...c, j);
+  const tri = (a, b, c, na, nb, nc, col, j) => { corner(a, na, col, j); corner(b, nb, col, j); corner(c, nc, col, j); };
+  return {
+    v,
+    // A limb or trunk: rings [x, y, z, width, depth] joined by `sides` faces, along y or (for a horse's back) along z.
+    tube(rings, sides, colour, j, { along = 'y', cap = false, turn = 0 } = {}) {
+      const col = hex(colour), at = (r, k) => {
+        const a = ((k + turn) / sides) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+        return along === 'y' ? [[r[0] + c * r[3], r[1], r[2] + s * r[4]], [c, 0.12, s]] : along === 'z' ? [[r[0] + c * r[3], r[1] + s * r[4], r[2]], [c, s, 0]] : [[r[0], r[1] + s * r[3], r[2] + c * r[4]], [0, s, c]];
+      };
+      for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < sides; k++) {
+        const [a, na] = at(rings[i], k), [b, nb] = at(rings[i], k + 1), [c, nc] = at(rings[i + 1], k + 1), [d, nd] = at(rings[i + 1], k);
+        tri(a, b, c, na, nb, nc, col, j); tri(a, c, d, na, nc, nd, col, j);
       }
-    });
-  });
+      if (cap) { const r = rings[rings.length - 1], n = along === 'y' ? [0, 1, 0] : along === 'z' ? [0, 0, Math.sign(r[2] - rings[0][2]) || 1] : [1, 0, 0]; for (let k = 1; k < sides - 1; k++) tri(at(r, 0)[0], at(r, k)[0], at(r, k + 1)[0], n, n, n, col, j); }
+    },
+    quad(a, b, c, d, n, colour, j) { const col = hex(colour); tri(a, b, c, n, n, n, col, j); tri(a, c, d, n, n, n, col, j); },
+    // A square of cloth whose colours run into each other from corner to corner.
+    cloth(p, n, c, j) { for (const i of [0, 1, 2, 0, 2, 3]) corner(p[i], n, hex(c[i]), j); },
+    tri(a, b, c, n, colour, j) { tri(a, b, c, n, n, n, hex(colour), j); },
+  };
+}
 
-  // Bare winter trees, some with a little rust-brown leaf left, and dark conifers for the northern hills.
-  for (let n = 0; n < TREE_KINDS; n++) inCell(TREES + n, () => {
-    if (n >= 4) {
-      for (let k = 0; k < 7; k++) { const y = 84 - k * 11, w = 21 - k * 2.6; shape([[48 - w, y], [48, y - 20], [48 + w, y + wob(4)]], k % 2 ? '#4d6a5c' : '#5b7766', 0.35); }
-      stroke([[48, 94], [48, 82]], '#4c392d', 4); return;
-    }
-    if (n % 2) for (let k = 0; k < 14; k++) dab(48 + wob(50), 38 + wob(38), 7 + wob(5), 5 + wob(3), `rgba(${150 + wob(30) | 0},${106 + wob(26) | 0},66,.34)`);
-    const twig = (x, y, a, l, w) => {
-      const x2 = x + Math.cos(a) * l, y2 = y - Math.sin(a) * l;
-      stroke([[x, y], [(x + x2) / 2 + wob(3), (y + y2) / 2], [x2, y2]], w > 2 ? '#54402f' : 'rgba(70,52,42,.82)', w);
-      if (w < 0.9) return;
-      for (let k = 0; k < 3; k++) twig(x2, y2, a + (k - 1) * 0.52 + wob(0.4), l * (0.66 + rand() * 0.16), w * 0.6);
-    };
-    twig(48, 94, Math.PI / 2 + wob(0.2), 25 + rand() * 6, 5);
+// Hats, with the crown of the head at y, z forward negative. `few` draws the far-off version.
+function hat(m, kind, o, y, z, j, few) {
+  const n = few ? 4 : 6;
+  if (kind === 'cocked') { // worn across, as the French line did for the last time that year
+    m.tri([-0.17, y - 0.05, z], [0.17, y - 0.05, z], [0, y + 0.13, z - 0.01], [0, 0.3, -1], BLACK, j); m.tri([-0.17, y - 0.05, z + 0.02], [0.17, y - 0.05, z + 0.02], [0, y + 0.13, z + 0.01], [0, 0.3, 1], BLACK, j);
+    if (!few) { m.tube([[0, y - 0.06, z, 0.075, 0.09], [0, y + 0.06, z, 0.05, 0.05]], 5, BLACK, j, { cap: true }); m.quad([0.05, y - 0.01, z - 0.05], [0.09, y - 0.01, z - 0.05], [0.09, y + 0.1, z - 0.02], [0.05, y + 0.1, z - 0.02], [0, 0, -1], o.trim, j); }
+  } else if (kind === 'shako') {
+    m.tube([[0, y - 0.05, z, 0.07, 0.075], [0, y + 0.13, z, 0.078, 0.083]], n, BLACK, j, { cap: true });
+    m.tube([[0, y + 0.13, z - 0.06, 0.016, 0.016], [0, y + 0.29, z - 0.06, 0.024, 0.024]], 3, o.plume ?? o.trim, j);
+    if (!few) m.quad([-0.03, y, z - 0.09], [0.03, y, z - 0.09], [0.03, y + 0.07, z - 0.095], [-0.03, y + 0.07, z - 0.095], [0, 0, -1], GOLD, j);
+  } else if (kind === 'bearskin') {
+    m.tube([[0, y - 0.06, z, 0.075, 0.08], [0, y + 0.08, z, 0.1, 0.105], [0, y + 0.2, z + 0.01, 0.05, 0.05]], n, '#33261f', j, { cap: true });
+    m.tube([[-0.08, y + 0.05, z, 0.018, 0.018], [-0.09, y + 0.26, z, 0.024, 0.024]], 3, RED, j);
+  } else if (kind === 'mitre') {
+    m.tube([[0, y - 0.06, z, 0.075, 0.075], [0, y + 0.26, z - 0.02, 0.012, 0.012]], n, GOLD, j); if (!few) m.tube([[0, y + 0.24, z - 0.02, 0.03, 0.03], [0, y + 0.29, z - 0.02, 0.01, 0.01]], 4, RED, j);
+  } else { // a helmet with a comb: Austrian felt, or French and Russian brass and steel with a mane down the back
+    const metal = kind === 'steel' ? STEEL : kind === 'brass' ? GOLD : BLACK;
+    m.tube([[0, y - 0.06, z, 0.07, 0.078], [0, y + 0.06, z, 0.045, 0.055]], n, metal, j, { cap: true });
+    const comb = kind === 'crest' ? (o.comb ?? GOLD) : BLACK;
+    m.quad([0, y + 0.03, z - 0.1], [0, y + 0.03, z + 0.1], [0, y + 0.13, z + 0.1], [0, y + 0.15, z - 0.07], [1, 0.4, 0], comb, j);
+    if (kind !== 'crest') m.quad([0.025, y + 0.11, z + 0.07], [-0.025, y + 0.11, z + 0.07], [-0.03, y - 0.2, z + 0.14], [0.03, y - 0.2, z + 0.14], [0, 0.3, 1], BLACK, j);
+  }
+}
+
+// A foot soldier. role: 'rank', 'officer' (sword, sash, no pack), 'drum', 'flag', 'gunner'.
+function man(o, role = 'rank', m = maker()) {
+  const { coat, legs, trim } = o, boots = o.boots ?? BLACK, dark = mixed(coat, '#1c1830', 0.25);
+  for (const s of [-1, 1]) {
+    const L = s < 0 ? 0 : 1;
+    m.tube([[s * 0.07, 0.49, 0, 0.066, 0.075], [s * 0.066, 0.25, 0, 0.048, 0.055]], 4, legs, JOINT.thigh + L);
+    m.tube([[s * 0.066, 0.27, 0, 0.05, 0.055], [s * 0.064, 0.04, 0, 0.036, 0.042]], 4, boots, JOINT.shin + L);
+    m.tube([[s * 0.066, 0.035, 0.05, 0.036, 0.034], [s * 0.07, 0.025, -0.1, 0.03, 0.022]], 3, BLACK, JOINT.shin + L, { along: 'z' });
+    m.tube([[s * 0.16, 0.8, 0, 0.05, 0.055], [s * 0.185, 0.61, 0.01, 0.038, 0.042]], 4, coat, JOINT.arm + L);
+    m.tube([[s * 0.185, 0.63, 0.01, 0.038, 0.04], [s * 0.175, 0.46, 0, 0.034, 0.036]], 4, mixed(coat, trim, 0.35), JOINT.fore + L);
+    m.tube([[s * 0.175, 0.47, 0, 0.03, 0.03], [s * 0.172, 0.41, -0.01, 0.02, 0.02]], 3, SKIN, JOINT.fore + L);
+  }
+  m.tube([[0, 0.43, 0, 0.13, 0.1], [0, 0.58, 0, 0.115, 0.088], [0, 0.78, 0, 0.15, 0.095], [0, 0.85, 0, 0.055, 0.055]], 6, coat, 0);
+  for (const s of [-1, 1]) m.quad([s * 0.02, 0.5, 0.09], [s * 0.12, 0.5, 0.075], [s * 0.1, 0.27, 0.13], [s * 0.03, 0.27, 0.14], [0, 0.2, 1], dark, 0); // the tails of the coat
+  m.quad([-0.055, 0.56, -0.098], [0.055, 0.56, -0.098], [0.075, 0.79, -0.1], [-0.075, 0.79, -0.1], [0, 0.2, -1], o.lapel ?? coat, 0);
+  if (o.plate) m.tube([[0, 0.54, 0, 0.125, 0.1], [0, 0.78, 0, 0.155, 0.108]], 6, STEEL, 0);
+  m.tube([[0, 0.79, 0, 0.068, 0.068], [0, 0.84, 0, 0.055, 0.055]], 5, trim, 0);
+  if (role === 'rank' || role === 'gunner') {
+    m.quad([-0.13, 0.76, -0.1], [-0.1, 0.8, -0.1], [0.12, 0.52, -0.107], [0.09, 0.49, -0.107], [0, 0.2, -1], WHITE, 0);
+    m.quad([0.13, 0.76, -0.103], [0.1, 0.8, -0.103], [-0.12, 0.52, -0.11], [-0.09, 0.49, -0.11], [0, 0.2, -1], WHITE, 0);
+  }
+  if (role === 'rank') {
+    m.tube([[0, 0.55, 0.14, 0.105, 0.062], [0, 0.75, 0.14, 0.105, 0.062]], 4, LEATHER, 0, { turn: 0.5, cap: true });
+    m.tube([[-0.12, 0.79, 0.14, 0.04, 0.04], [0.12, 0.79, 0.14, 0.04, 0.04]], 4, o.roll ?? '#b9ad98', 0, { along: 'x' });
+    // The musket, upright from the hand; the bayonet is fixed.
+    m.tube([[0, -0.12, 0.02, 0.024, 0.04], [0, 0.12, 0, 0.02, 0.026], [0, 0.6, 0, 0.012, 0.012]], 3, WOOD, JOINT.weapon);
+    m.tube([[0, 0.1, -0.014, 0.011, 0.011], [0, 0.78, -0.014, 0.01, 0.01]], 3, '#8f979e', JOINT.weapon); m.tri([-0.012, 0.76, -0.01], [0.012, 0.76, -0.01], [0, 1.06, -0.012], [0, 0.2, -1], '#f3f6f8', JOINT.weapon);
+  }
+  if (role === 'officer') { m.tube([[0, 0.49, 0, 0.136, 0.108], [0, 0.54, 0, 0.128, 0.1]], 6, o.sash ?? GOLD, 0); m.tube([[0.172, 0.44, -0.02, 0.02, 0.02], [0.172, 0.42, -0.62, 0.008, 0.008]], 3, '#eef2f5', JOINT.fore + 1, { along: 'z' }); }
+  if (role === 'drum') { m.tube([[0.03, 0.36, -0.2, 0.12, 0.12], [0.03, 0.56, -0.2, 0.12, 0.12]], 7, o.drum ?? GOLD, 0); m.tube([[0.03, 0.53, -0.2, 0.125, 0.125], [0.03, 0.57, -0.2, 0.125, 0.125]], 7, WHITE, 0, { cap: true }); for (const s of [-1, 1]) m.tube([[s * 0.17, 0.42, -0.01, 0.01, 0.01], [s * 0.1, 0.42, -0.2, 0.008, 0.008]], 3, WHITE, JOINT.fore + (s < 0 ? 0 : 1), { along: 'z' }); }
+  if (role === 'flag') flag(m, o.flag);
+  m.tube([[0, 0.83, 0, 0.05, 0.05], [0, 0.9, -0.005, 0.062, 0.068], [0, 0.99, 0, 0.055, 0.06]], 5, SKIN, JOINT.head);
+  m.quad([-0.055, 0.86, 0.06], [0.055, 0.86, 0.06], [0.05, 0.98, 0.065], [-0.05, 0.98, 0.065], [0, 0, 1], '#5a4032', JOINT.head);
+  hat(m, role === 'officer' && o.hat !== 'crest' ? 'cocked' : o.hat, o, 0.99, 0, JOINT.head, false);
+  return m.v;
+}
+
+// The same man for far away and for the shadows: the same joints, far fewer faces, and the coat laid on in his army's own colour.
+function farMan(o, m = maker()) {
+  for (const s of [-1, 1]) m.tube([[s * 0.07, 0.48, 0, 0.075, 0.08], [s * 0.066, 0, 0, 0.05, 0.07]], 3, mixed(o.legs, o.coat, 0.12), JOINT.thigh + (s < 0 ? 0 : 1));
+  m.tube([[0, 0.38, 0, 0.16, 0.13], [0, 0.8, 0, 0.19, 0.12]], 4, o.far, 0, { cap: true, turn: 0.5 });
+  m.tube([[0, 0.8, 0, 0.07, 0.07], [0, 0.98, 0, 0.07, 0.07]], 3, SKIN, JOINT.head);
+  hat(m, o.hat, o, 0.99, 0, JOINT.head, true);
+  m.tri([-0.018, 0, 0], [0.018, 0, 0], [0, 1.02, 0], [0, 0.3, -1], '#8d8f92', JOINT.weapon); m.tri([0, 0, -0.018], [0, 0, 0.018], [0, 1.02, 0], [1, 0.3, 0], '#8d8f92', JOINT.weapon);
+  return m.v;
+}
+
+// The flag: a pole and a cloth of small squares, coloured square by square.
+const FLAGS = {
+  // France in 1804: a white lozenge, blue and red corners. Russia in 1797: a cross to the corners. Austria: white, with the eagle.
+  france: (u, v) => { const d = Math.abs(u - 0.5) + Math.abs(v - 0.5); return d < 0.2 ? '#e0b23c' : d < 0.52 ? '#fbf7ea' : (u < 0.5) === (v < 0.5) ? '#2d55b0' : '#c33228'; },
+  russia: (u, v) => (Math.hypot(u - 0.5, v - 0.5) < 0.2 ? '#e8892c' : Math.min(Math.abs(u - v), Math.abs(u + v - 1)) < 0.2 ? '#fbf7ea' : '#2f6a38'),
+  austria: (u, v) => (Math.hypot((u - 0.5) * 1.3, v - 0.5) < 0.27 ? '#2b2526' : Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5)) > 0.4 ? '#d8a52f' : '#fbf6e6'),
+};
+function flag(m, side, y = 0.95) {
+  m.tube([[0.1, 0.35, -0.2, 0.016, 0.016], [0.1, y + 0.86, -0.2, 0.013, 0.013]], 3, '#2f4a86', 0);
+  m.tube([[0.1, y + 0.84, -0.2, 0.04, 0.02], [0.1, y + 0.98, -0.2, 0.02, 0.01]], 4, GOLD, 0);
+const W = 9, H = 7, w = 0.80, h = 0.66, at = (i, k) => [0.1, y + 0.12 + (k / H) * h, -0.19 + (i / W) * w], dye = (i, k) => FLAGS[side](i / W, k / H);
+  for (let i = 0; i < W; i++) for (let k = 0; k < H; k++) { const q = [[i, k], [i + 1, k], [i + 1, k + 1], [i, k + 1]]; m.cloth(q.map((c) => at(...c)), [1, 0, 0], q.map((c) => dye(...c)), JOINT.flag); }
+}
+
+// A horse, with a rider unless it draws a gun.
+function horse(o, ridden = true, m = maker()) {
+  const hide = o.mount, dark = mixed(hide, '#17121a', 0.5), H = JOINT.horse;
+  m.tube([[0, 0.76, 0.56, 0.06, 0.08], [0, 0.76, 0.44, 0.17, 0.18], [0, 0.73, 0.1, 0.175, 0.17], [0, 0.75, -0.3, 0.16, 0.19], [0, 0.78, -0.47, 0.07, 0.1]], 6, hide, H, { along: 'z' });
+  m.tube([[0, 0.76, -0.34, 0.1, 0.15], [0, 1.06, -0.6, 0.06, 0.09], [0, 1.2, -0.68, 0.055, 0.075]], 5, hide, JOINT.neck);
+  m.tube([[0, 1.17, -0.62, 0.062, 0.075], [0, 1.1, -0.8, 0.05, 0.055], [0, 1.02, -0.93, 0.035, 0.038]], 4, hide, JOINT.neck, { along: 'z', cap: true });
+  for (const s of [-1, 1]) m.tri([s * 0.02, 1.22, -0.66], [s * 0.055, 1.22, -0.64], [s * 0.04, 1.32, -0.66], [0, 0.4, -1], hide, JOINT.neck);
+  for (let i = 0; i < 4; i++) { const y = 0.9 + i * 0.09, z = -0.4 - i * 0.065; m.tri([0, y, z], [0, y + 0.1, z - 0.07], [0, y + 0.02 - i * 0.01, z + 0.17], [1, 0.4, 0], dark, JOINT.mane); }
+  for (let i = 0; i < 3; i++) { const y = [0.84, 0.72, 0.52, 0.3], z = [0.54, 0.64, 0.7, 0.74], w = [0.03, 0.05, 0.055, 0.01]; m.quad([-w[i], y[i], z[i]], [w[i], y[i], z[i]], [w[i + 1], y[i + 1], z[i + 1]], [-w[i + 1], y[i + 1], z[i + 1]], [0, 0.3, 1], dark, JOINT.tail); m.quad([0, y[i], z[i] - w[i]], [0, y[i], z[i] + w[i]], [0, y[i + 1], z[i + 1] + w[i + 1]], [0, y[i + 1], z[i + 1] - w[i + 1]], [1, 0.2, 0], dark, JOINT.tail); }
+  [[-1, -0.33], [1, -0.33], [-1, 0.42], [1, 0.42]].forEach(([s, z], i) => {
+    m.tube([[s * 0.1, 0.72, z, 0.06, i > 1 ? 0.12 : 0.09], [s * 0.1, 0.36, z + (i > 1 ? 0.03 : 0), 0.034, 0.042]], 4, hide, JOINT.up + i);
+    m.tube([[s * 0.1, 0.38, z + (i > 1 ? 0.03 : 0), 0.034, 0.04], [s * 0.1, 0.02, z, 0.026, 0.032]], 3, i % 3 ? dark : (o.sock ?? dark), JOINT.low + i);
   });
-  return cv;
+  if (!ridden) { m.tube([[0, 0.78, -0.36, 0.12, 0.2], [0, 0.78, -0.43, 0.11, 0.19]], 6, LEATHER, H, { along: 'z' }); return m.v; }
+  const R = JOINT.rider;
+  for (const s of [-1, 1]) {
+    m.quad([s * 0.185, 0.62, 0.3], [s * 0.185, 0.62, -0.16], [s * 0.1, 0.93, -0.12], [s * 0.1, 0.93, 0.3], [s, 0.4, 0], o.cloth ?? o.trim, H);
+    m.tube([[s * 0.1, 0.98, 0.06, 0.06, 0.07], [s * 0.2, 0.76, -0.1, 0.05, 0.055]], 4, o.legs, R); m.tube([[s * 0.2, 0.79, -0.1, 0.05, 0.055], [s * 0.2, 0.5, -0.03, 0.036, 0.05]], 4, BLACK, R);
+  }
+  m.tube([[0, 0.92, 0.06, 0.115, 0.1], [0, 1.08, 0.05, 0.11, 0.085], [0, 1.27, 0.03, 0.145, 0.095], [0, 1.33, 0.03, 0.055, 0.055]], 6, o.plate ? STEEL : o.coat, R);
+  if (!o.plate) { m.quad([-0.13, 1.25, -0.07], [-0.1, 1.29, -0.07], [0.12, 1.02, -0.05], [0.09, 0.99, -0.05], [0, 0.2, -1], WHITE, R); }
+  m.tube([[0, 0.99, 0.19, 0.1, 0.06], [0, 1.08, 0.19, 0.1, 0.06]], 4, o.roll ?? o.coat, R, { cap: true });
+  m.tube([[-0.15, 1.27, 0.03, 0.05, 0.05], [-0.18, 1.1, -0.02, 0.04, 0.04], [-0.06, 1.04, -0.22, 0.03, 0.03]], 4, o.coat, R);
+  m.tube([[0.15, 1.27, 0.03, 0.05, 0.05], [0.2, 1.1, 0, 0.042, 0.042]], 4, o.coat, JOINT.sword); m.tube([[0.2, 1.12, 0, 0.04, 0.04], [0.19, 1.05, -0.17, 0.03, 0.03]], 4, mixed(o.coat, o.trim, 0.4), JOINT.sword);
+  if (o.lance) { m.tube([[0.19, 0.6, -0.17, 0.012, 0.012], [0.19, 2.2, -0.3, 0.01, 0.01]], 3, WOOD, JOINT.sword); m.tri([0.19, 2.1, -0.29], [0.19, 1.94, -0.27], [0.19, 1.98, 0.02], [1, 0, 0], RED, JOINT.sword); } else { m.quad([0.185, 1.03, -0.17], [0.2, 1.03, -0.21], [0.19, 1.74, -0.3], [0.185, 1.7, -0.27], [1, 0, -0.3], '#f3f7fa', JOINT.sword); }
+  m.tube([[0, 1.32, 0.03, 0.05, 0.05], [0, 1.39, 0.02, 0.062, 0.068], [0, 1.47, 0.03, 0.055, 0.06]], 5, SKIN, R);
+  hat(m, o.hat, o, 1.48, 0.03, R, false);
+  return m.v;
+}
+function farHorse(o, ridden = true, m = maker()) {
+  const hide = o.mount, dark = mixed(hide, '#17121a', 0.5);
+  m.tube([[0, 0.75, 0.52, 0.15, 0.17], [0, 0.75, -0.44, 0.14, 0.17]], 4, hide, JOINT.horse, { along: 'z', turn: 0.5 });
+  m.tube([[0, 0.8, -0.36, 0.08, 0.14], [0, 1.2, -0.68, 0.05, 0.08]], 3, hide, JOINT.neck); m.tube([[0, 1.18, -0.62, 0.05, 0.07], [0, 1.02, -0.93, 0.03, 0.03]], 3, hide, JOINT.neck, { along: 'z' });
+  m.tri([0, 0.86, 0.5], [0, 0.72, 0.52], [0, 0.35, 0.76], [1, 0.2, 0], dark, JOINT.tail); m.tri([-0.05, 0.8, 0.54], [0.05, 0.8, 0.54], [0, 0.35, 0.76], [0, 0.2, 1], dark, JOINT.tail);
+  [[-1, -0.33], [1, -0.33], [-1, 0.42], [1, 0.42]].forEach(([s, z], i) => m.tube([[s * 0.1, 0.7, z, 0.05, 0.08], [s * 0.1, 0, z, 0.025, 0.035]], 3, i % 2 ? dark : hide, JOINT.up + i));
+  if (!ridden) return m.v;
+  const R = JOINT.rider;
+  m.tube([[0, 0.72, 0.04, 0.22, 0.16], [0, 0.98, 0.05, 0.13, 0.11]], 4, o.cloth ?? o.trim, R, { turn: 0.5 }); m.tube([[0, 0.96, 0.05, 0.13, 0.11], [0, 1.3, 0.03, 0.17, 0.11]], 4, o.plate ? mixed(o.far, STEEL, 0.35) : o.far, R, { cap: true, turn: 0.5 });
+  m.tube([[0, 1.3, 0.03, 0.065, 0.065], [0, 1.47, 0.03, 0.065, 0.065]], 3, SKIN, R); hat(m, o.hat, o, 1.48, 0.03, R, true);
+  m.tri([0.17, 1.03, -0.17], [0.21, 1.03, -0.19], [0.19, o.lance ? 2.2 : 1.74, -0.3], [0, 0.2, -1], '#e6ebef', JOINT.sword);
+  return m.v;
+}
+
+function wheel(m, x, r, colour, z = 0, y = r) {
+  const n = 10, col = colour; for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832, b = ((i + 1) / n) * 6.2832, p = (q, k) => [x, y + Math.sin(q) * k, z + Math.cos(q) * k]; m.quad(p(a, r), p(b, r), p(b, r * 0.82), p(a, r * 0.82), [Math.sign(x), 0.2, 0], col, JOINT.wheel); if (i % 2) m.quad(p(a - 0.07, r * 0.85), p(a + 0.07, r * 0.85), p(a + 0.5, r * 0.08), p(a - 0.5, r * 0.08), [Math.sign(x), 0.2, 0], col, JOINT.wheel); }
+}
+// A field gun with its muzzle to the front: brass barrel, and a carriage in the army's paint.
+function gun(o, m = maker()) {
+  m.tube([[0, 0.5, 0.34, 0.075, 0.075], [0, 0.54, -0.1, 0.066, 0.066], [0, 0.58, -0.6, 0.048, 0.048], [0, 0.585, -0.66, 0.062, 0.062]], 6, '#c39a45', JOINT.kick, { along: 'z', cap: true });
+  for (const s of [-1, 1]) { m.quad([s * 0.08, 0.5, -0.2], [s * 0.08, 0.36, -0.2], [s * 0.05, 0.03, 0.95], [s * 0.05, 0.14, 0.95], [s, 0.3, 0], o.carriage, JOINT.kick); wheel(m, s * 0.27, 0.35, o.carriage); }
+  m.tube([[-0.27, 0.35, 0, 0.03, 0.03], [0.27, 0.35, 0, 0.03, 0.03]], 4, WOOD, JOINT.kick, { along: 'x' });
+  return m.v;
+}
+// A peasant's cart and its load, for the roads behind the armies.
+function cart(m = maker()) {
+  for (const s of [-1, 1]) for (const z of [-0.4, 0.4]) wheel(m, s * 0.32, 0.24, '#6f5138', z);
+  m.tube([[0, 0.45, 0.62, 0.3, 0.12], [0, 0.45, -0.62, 0.3, 0.12]], 4, '#8a6a4a', JOINT.kick, { along: 'z', turn: 0.5, cap: true });
+  m.tube([[0, 0.56, 0.6, 0.24, 0.2], [0, 0.6, 0, 0.3, 0.36], [0, 0.56, -0.6, 0.24, 0.2]], 6, '#e9dfc6', JOINT.kick, { along: 'z', cap: true });
+  return m.v;
+}
+
+// What each kind wears. `far` is the coat seen from a long way off: each army in the colour the page's key gives it, so all the
+// French horse are in blue here, though its dragoons wore green.
+const FRANCE = { coat: '#3c62b0', far: '#3c68c6', legs: '#f4eee0', trim: RED, lapel: WHITE, hat: 'cocked', flag: 'france', carriage: '#6f7f5c', roll: '#c9bda6', mount: '#7d4c2e' };
+const RUSSIA = { coat: '#4a7b49', far: '#4d8a47', legs: '#f1ebdc', trim: RED, hat: 'shako', plume: '#e9e0c8', flag: 'russia', carriage: '#58783f', roll: '#a59a84', mount: '#8a5a37', sash: '#e0c27a' };
+const AUSTRIA = { coat: '#f3eddd', far: '#fbf4e2', legs: '#ece4d2', trim: RED, lapel: '#f3eddd', hat: 'crest', flag: 'austria', carriage: '#c9a13b', roll: '#8d867a', mount: '#6d452b', sash: '#e8bd3e' };
+export const KINDS = {
+  'france-foot': FRANCE, 'france-light': { ...FRANCE, legs: '#3a5da6', lapel: '#3c62b0', hat: 'shako', plume: '#4f8a3f' }, 'france-guardFoot': { ...FRANCE, hat: 'bearskin' },
+  'france-horse': { ...FRANCE, hat: 'brass', cloth: '#3c62b0', roll: WHITE }, 'france-heavy': { ...FRANCE, hat: 'steel', plate: true, mount: '#352a28', cloth: '#3c62b0' }, 'france-guardHorse': { ...FRANCE, hat: 'bearskin', cloth: '#27478f', mount: '#2e2524', roll: WHITE },
+  'france-staff': { ...FRANCE, hat: 'cocked', cloth: RED, roll: GOLD, mount: '#6b4129' }, 'france-chief': { ...FRANCE, coat: '#9b978c', far: '#9b978c', hat: 'cocked', cloth: RED, mount: '#f1ece1', sock: '#cfc6b6', roll: '#9b978c' },
+  'russia-foot': RUSSIA, 'russia-guardFoot': { ...RUSSIA, hat: 'mitre' }, 'russia-horse': { ...RUSSIA, lance: true, cloth: '#3e7040' }, 'russia-guardHorse': { ...RUSSIA, coat: '#f3eee2', far: '#cfe0bf', hat: 'crest', comb: '#241f1f', cloth: '#3e7040', mount: '#4a3022' },
+  'austria-foot': AUSTRIA, 'austria-horse': { ...AUSTRIA, hat: 'shako', cloth: '#b4463a' }, 'austria-heavy': { ...AUSTRIA, cloth: '#b4463a', mount: '#3b2e26' },
+  // Country people, who belong to no army.
+  'village-foot': { ...AUSTRIA, coat: '#8a6b52', far: '#8a6b52', legs: '#6d6255', trim: '#7a4a3a', lapel: '#8a6b52', hat: 'cocked', boots: '#4c3a2f' },
+};
+export const mounted = (kind) => /horse|heavy|staff|chief/i.test(kind);
+
+/** Every model, end to end in one list of numbers, and where each begins: { data, parts: { name: [first, count] } }. */
+export function buildModels() {
+  const parts = {}, all = []; let n = 0;
+  const add = (name, v) => { parts[name] = [n, v.length / FLOATS]; n += v.length / FLOATS; all.push(v); };
+  for (const name in KINDS) {
+    const o = KINDS[name];
+    if (mounted(name)) { add(name, horse(o)); add(`${name}:far`, farHorse(o)); continue; }
+    add(name, man(o)); add(`${name}:far`, farMan(o));
+    if (name.startsWith('village')) continue;
+    for (const role of ['officer', 'drum', 'flag', 'gunner']) if (role !== 'gunner' || /-foot/.test(name)) add(`${name}:${role}`, man(o, role));
+  }
+  for (const [side, o] of [['france', FRANCE], ['russia', RUSSIA]]) add(`${side}-gun`, gun(o));
+  add('team', horse({ ...FRANCE, mount: '#70462c' }, false)); add('team:far', farHorse({ ...FRANCE, mount: '#70462c' }, false)); add('cart', cart());
+  const data = new Float32Array(n * FLOATS); let k = 0; for (const v of all) { data.set(v, k); k += v.length; }
+  return { data, parts };
 }

@@ -20,22 +20,25 @@ const art = {
   },
 };
 
-// Where the camera stands in each chapter. At the great moments it comes down among the men and looks where they looked:
-// up at the heights with the rising sun behind them, and south over the ice into the setting one.
+// Where the camera stands in each chapter. It comes down among the men and glides on while the reader reads. It always looks
+// into the low sun when the ground allows: over the mist to the heights at dawn, and south over the ice at dusk.
+// The player's camera turns about a point at height 0, so to look at men on a hill `y` high the same view is aimed past them.
+const on = ({ x, z, y = 0, dist, yaw, pitch }) => { const back = y / Math.tan(pitch); return { x: x - Math.sin(yaw) * back, z: z - Math.cos(yaw) * back, dist: dist + y / Math.sin(pitch), yaw, pitch }; };
+const glide = (from, to) => ({ ...on(from), to: on(to) });
 const shots = [
-  { x: -8, z: 16, dist: 86, yaw: -0.25, pitch: 0.31 },
-  { x: -37, z: 36, dist: 44, yaw: 0.55, pitch: 0.34 },
-  { x: -7, z: 3, dist: 46, yaw: -2.42, pitch: 0.17 },
-  { x: 0, z: 7, dist: 32, yaw: -1.15, pitch: 0.29 },
-  { x: 10, z: -13, dist: 44, yaw: -0.9, pitch: 0.28 },
-  { x: -26, z: 33, dist: 58, yaw: -2.9, pitch: 0.28 },
-  { x: -29, z: 53, dist: 36, yaw: -3.9, pitch: 0.2 },
-  { x: -18, z: 34, dist: 78, yaw: -3.9, pitch: 0.225 },
+  glide({ x: -9.5, z: 25, y: 4.9, dist: 13, yaw: -1.05, pitch: 0.27 }, { x: -13, z: 22, y: 3.2, dist: 19, yaw: -1.3, pitch: 0.27 }),
+  glide({ x: -42, z: 41, y: -1, dist: 21, yaw: 0.8, pitch: 0.28 }, { x: -41, z: 36.5, y: -1, dist: 30, yaw: 0.35, pitch: 0.34 }),
+  on({ x: -7, z: 6, y: 3, dist: 27, yaw: -1.7, pitch: 0.27 }),
+  glide({ x: -7, z: 10, y: 3.6, dist: 20, yaw: -1.4, pitch: 0.28 }, { x: -3, z: 9, y: 3, dist: 24, yaw: -0.35, pitch: 0.32 }),
+  glide({ x: 11, z: -15, y: 2.4, dist: 36, yaw: 0.1, pitch: 0.34 }, { x: 9, z: -8.6, y: 2.6, dist: 17, yaw: -0.12, pitch: 0.3 }),
+  glide({ x: -14, z: 24, y: 2, dist: 27, yaw: -3.6, pitch: 0.32 }, { x: -27, z: 27, y: -0.5, dist: 36, yaw: -3.35, pitch: 0.34 }),
+  glide({ x: -25, z: 44.5, y: -1.4, dist: 27, yaw: -3.95, pitch: 0.31 }, { x: -32, z: 52, y: -1.6, dist: 26, yaw: -3.78, pitch: 0.28 }),
+  glide({ x: -10, z: 28.5, y: 4, dist: 15, yaw: -4.05, pitch: 0.24 }, { x: -20, z: 29, y: 1, dist: 32, yaw: -3.9, pitch: 0.34 }),
 ];
-const whole = { x: -4, z: 0, dist: 180, yaw: 0, pitch: 0.6 };
+const whole = { x: -9, z: 18, dist: 90, yaw: -1.4, pitch: 0.4 };
 
 quietNames();
-const player = mountPlayer({ battle, art, shots, whole, closest: 30, lowest: 0.17 });
+const player = mountPlayer({ battle, art, shots, whole, closest: 18, lowest: 0.17 });
 window.battle = player;
 // Out of the mist, in cut and frosted glass (mist.js, crystal.js). The picture opens from where the sun will come up.
 mountMoment({ player, ...battle.MOMENT, art: drawn(crystal, viewFor), reveal: (box, k) => { box.style.clipPath = k < 1 ? `circle(${k * 120}% at 57% 46%)` : ''; } });

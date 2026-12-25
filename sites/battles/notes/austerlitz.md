@@ -14,9 +14,28 @@
 ## How it fits together
 - `tools/austerlitz-ground.py` makes `public/austerlitz/ground.webp` (heights, ponds) and `js/austerlitz/land.js` (dyke, streams). The Pratzeberg comes
   out at 322 m (published: 324 m). Pond shores and stream lines are reconstructions.
-- `js/austerlitz/battle.js`: chapters, units by the hour, firing, ice holes, places. `figures.js`: the sheet of painted figures.
-- `shaders.js`: all the paint (washes, mist, ice, smoke, paper). `watercolour.js`: sets it up and draws a frame. Light and mist by the hour are the two
-  tables at the top. Everything but the drifting mist and the marching step depends only on `t`.
+- `js/austerlitz/battle.js`: chapters, units by the hour, firing, ice holes, places.
+- `shaders.js`: the paint (washes, mist, frost, ice, smoke, paper). `watercolour.js`: sets it up and draws a frame. Light, mist and frost by the hour are
+  the tables at the top.
+- `ranks.js` (no drawing, tested in `test/austerlitz-motion.test.mjs`): where each man stands, looks and how far he has walked. `figures.js`: the
+  jointed models. `troops.js`: what each man is doing, and the drawing. `strokes.js`: the shader that swings the joints.
+- `country.js`: roads, villages, vineyards, trees, country people. `trees.js`: the painted sheet of cut-outs. `air.js`: smoke, chimneys, mist shreds, crows, fires.
+
+## Movement and art pass
+- The flat painted soldiers became small jointed models, washed like the ground: thin colour and bare paper on the sunny side, violet in the shade, darker at
+  the drying edge. The last pass (`PAPER_FS`) settles the whole picture into flat dabs, which is what keeps the models from looking like models.
+- A stride is the ground covered (`track`, `walked`), so a unit that waits stands. Men look where they go, face the enemy when they step back slowly, and turn
+  round when driven off. Volleys go by companies inside the `FIRE` windows; part of a unit that is `wild` uses the bayonet instead.
+- `slots` draws a unit up in companies with gaps, inside the ground `UNITS` gives it, and `drillBook` sends each man to the nearest place when that ground changes
+  shape. Each group of about 36 figures has colours, a drummer and an officer; they are among the unit's own figures, not extra ones.
+- Coats far away are the colours of the page's key. French horse are all in blue for that reason, though the dragoons wore green.
+- Three units are drawn beside their written place for a while (`ASIDE` in `ranks.js`): the Russian guns 360 m from the column they march with, and both
+  Guards' horse 420 m south of it from about 12:20 to 2 pm. At the size figures are drawn they would otherwise ride through the infantry.
+- Frost lies on the fields until men tread it: `trodden` works out once when each patch was first walked on. It thins as the sun gets up. Fires on the French
+  side at dusk, country people with carts, vineyards, stacks and crows are scenery, not sources.
+- The camera turns about a point at height 0, so `on()` in `main.js` aims it at men who stand on a hill.
+- Cost (`tools/motion-check.mjs`): 0.3 to 0.6 million vertices a frame in the chapter shots, up to 0.85 zoomed out, against 0.05 for the flat cards before.
+  `NEAR` in `troops.js` caps how many figures get the full model.
 - On slow devices the hidden sheet shrinks to half size (`pace`); the paper stays sharp.
 - Browser check: `PW_DIR=<folder with playwright> node test/e2e/austerlitz.mjs <out> <laptop|phone> <light|dark>`. Without a graphics chip it runs at
   2 to 4 frames a second, so allow about six minutes.
