@@ -585,7 +585,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .split p{margin:0;font-weight:600;min-height:calc(var(--lh-body)*3em)}
 
 /* Who works with whom: nine parties, and the call between two of them */
-.dash>.web{background:var(--brand);color:var(--on-brand);display:grid;gap:var(--s4);padding-bottom:var(--s7)}
+.dash>.web{padding-top:var(--s3);background:var(--brand);color:var(--on-brand);display:grid;gap:var(--s4);padding-bottom:var(--s7)}
 .dash>.web[hidden]{display:none}
 .web__pick{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s4)}
 .web__pick label{display:flex;align-items:center;gap:var(--s2);min-height:var(--tap)}
@@ -601,7 +601,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .web__n:is(.is-from,.is-to) text{fill:#fff;font-weight:600}
 .web__link{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round}
 .web marker path{fill:#fff}
-.web__say{display:grid;gap:var(--s2);align-content:center}
+.web__say{display:grid;gap:var(--s2);align-content:start}
 .web__say p{margin:0}
 .web__count{font-size:var(--fs-sub);color:var(--on-brand-2)}
 .web__text{font-size:var(--fs-lead);line-height:var(--lh-lead);min-height:calc(var(--lh-lead)*4em);text-wrap:pretty}
@@ -610,7 +610,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .web__go{display:flex;gap:var(--s3)}
 .web .nk-btn--primary{background:#ffdf70;color:#10201a}
 .web .nk-btn--secondary{background:rgb(255 255 255 / .14);color:#fff}
-@media (min-width:900px){.dash>.web{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7)}.web__pick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 var(--s6)}}
+@media (min-width:900px){.dash>.web{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7)}.web__say{padding-top:var(--s6)}.web__pick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 var(--s6)}}
 .turns{list-style:none;counter-reset:turn;padding:0;display:grid;gap:var(--s3)}
 .turns li{counter-increment:turn;display:block;position:relative;padding-left:var(--s6);margin:0}
 .turns li::before{content:counter(turn);position:absolute;left:0;font-family:var(--font-display);font-weight:800}
