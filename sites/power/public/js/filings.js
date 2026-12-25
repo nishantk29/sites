@@ -8,7 +8,7 @@ const WIRES = 13, MAGNETS = 3, HOLES = 15;
 const FILING_VS = `precision highp float;
 attribute vec4 seed;attribute vec4 wire;attribute vec4 place;attribute vec2 corner;
 uniform vec3 wires[${WIRES}];uniform vec4 magnets[${MAGNETS}];uniform float sizes[${MAGNETS}];uniform vec3 holes[${HOLES}];uniform vec4 slab;
-uniform vec2 half_;uniform float px,drop,egg,t,power;varying vec2 q;varying float tone,thin;
+uniform vec2 half_,eye;uniform float px,drop,egg,t,power,fine;varying vec2 q;varying float tone,thin;
 const float PI=3.14159265;
 // The potential and its slope. Its contours are the field lines, so filings that slide to a contour join into threads.
 vec3 potential(vec2 p){float a=0.;vec2 g=vec2(0.);
@@ -23,19 +23,20 @@ void main(){vec2 p=seed.xy;vec3 f=potential(p);float a=f.x;float gl=max(length(f
  // The hidden number: each filing has a place in its strokes, or lets go.
  if(egg>0.){float k=smoothstep(seed.w*.45,seed.w*.45+.55,egg);at=mix(at,place.xy,k*step(.5,place.w));vec2 way=vec2(cos(place.z),sin(place.z));dir=normalize(mix(dir,dot(way,dir)<0.?-way:way,k)+1e-4);gone=k*(1.-step(.5,place.w))*step(.05,seed.z);}
  float strong=clamp(gl*.8,0.,1.);float wob=(seed.z-.5)*mix(.75,.16,strong);dir=vec2(dir.x*cos(wob)-dir.y*sin(wob),dir.x*sin(wob)+dir.y*cos(wob));
- float len=(.036+.04*seed.w)*mix(.75,1.3,strong);float wid=max((.0065+.005*seed.z),.6*px);
+ float len=(.036+.04*seed.w)*mix(.75,1.3,strong)*fine;float wid=max((.0065+.005*seed.z)*fine*fine,.6*px);
  float show=1.-step(.5,gone);for(int i=0;i<${HOLES};i++)show*=step(holes[i].z,mix(distance(at,holes[i].xy),9.,step(.45,egg)));
  {vec2 e=abs(at-slab.xy)-slab.zw;show*=mix(step(0.,max(e.x,e.y)),1.,step(.45,egg));}
  vec2 c=corner*vec2(len+px,wid+px);thin=wid;q=vec2(max(abs(c.x)-(len-wid),0.)*sign(c.x),c.y);
  vec2 o=at+dir*c.x+vec2(-dir.y,dir.x)*c.y+vec2(.012,-.018)*drop;
  // A filing shines when it lies across the light, as a scratch in steel does.
  float across=abs(dir.x*.62+dir.y*.78);tone=mix(.40,1.,pow(max(0.,1.-across*across),1.6))*(.72+.4*seed.w);
- gl_Position=show<.5?vec4(9.):vec4(o/half_,0.,1.);}`;
-const FILING_FS = `precision highp float;uniform float px,drop;varying vec2 q;varying float tone,thin;
-void main(){float a=1.-smoothstep(-px*.6,px*.6,length(q)-thin);if(drop>0.){gl_FragColor=vec4(0.,0.,0.,a*.34);return;}
- gl_FragColor=vec4(vec3(.93,.96,.94)*tone*(1.-.5*pow(abs(q.y)/thin,2.)),1.)*a;}`;
+ gl_Position=show<.5?vec4(9.):vec4((o-eye)/half_,0.,1.);}`;
+const FILING_FS = `precision highp float;uniform float px,drop,day;varying vec2 q;varying float tone,thin;
+void main(){float a=1.-smoothstep(-px*.6,px*.6,length(q)-thin);if(drop>0.){gl_FragColor=vec4(0.,0.,0.,a*mix(.34,.16,day));return;}
+ // By day they are dark iron on a pale plate, and only the ones across the light shine.
+ vec3 c=mix(vec3(.93,.96,.94)*tone,vec3(.13,.18,.17)+.62*max(0.,tone-.55),day);gl_FragColor=vec4(c*(1.-.5*pow(abs(q.y)/thin,2.)),1.)*a;}`;
 
-const PART_VS = `attribute vec2 corner;varying vec2 v;uniform vec2 half_,at,reach;void main(){v=corner*reach;gl_Position=vec4((at+v)/half_,0.,1.);}`;
+const PART_VS = `attribute vec2 corner;varying vec2 v;uniform vec2 half_,at,reach,eye;void main(){v=corner*reach;gl_Position=vec4((at+v-eye)/half_,0.,1.);}`;
 const SHARED = `precision highp float;varying vec2 v;uniform float px,fade,t,angle,power,amp;
 const float PI=3.14159265;const vec3 L=vec3(-.46,.70,.55);
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}
@@ -108,7 +109,7 @@ const FACES = {
 };
 // The figure on the dial, 60, drawn from two rings and a stroke.
 const GLYPH = `float glyph(vec2 p){p.x+=.004;vec2 a=p-vec2(-.075,-.026),z=p-vec2(.078,0.);float six=abs(length(a*vec2(1.,1.))-.046)-.0135;vec2 s=turn(p-vec2(-.079,.047),-.50);six=min(six,box(s,vec2(.0135,.062),.004));float o=abs(box(z,vec2(.05,.083),.05))-.0135;return aa(min(six,o));}`;
-const ROPE_VS = `attribute vec4 rope;uniform vec2 half_;varying vec2 k;void main(){k=rope.zw;gl_Position=vec4(rope.xy/half_,0.,1.);}`;
+const ROPE_VS = `attribute vec4 rope;uniform vec2 half_,eye;varying vec2 k;void main(){k=rope.zw;gl_Position=vec4((rope.xy-eye)/half_,0.,1.);}`;
 // Bare copper rope between the parts. A brighter stretch runs along it with the current.
 const ROPE_FS = `precision highp float;varying vec2 k;uniform float px,t,power,fade;
 void main(){float y=k.y;float a=1.-smoothstep(1.-px/.05,1.,abs(y)*1.9);float yy=y*1.9;float lay=fract(k.x*7.5+yy*.42)-.5;float w=sqrt(max(0.,1.-4.*lay*lay));float body=sqrt(max(0.,1.-yy*yy));
@@ -135,7 +136,7 @@ function spell(text, count, [cx, cy], wide) {
   return out;
 }
 
-const bySoftware = (gl) => {
+export const bySoftware = (gl) => {
   const info = gl.getExtension('WEBGL_debug_renderer_info');
   return /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
 };
@@ -171,6 +172,23 @@ export function scatter(layout, count, seed = 7) {
   }
   return data;
 }
+/** Down a page only what is on screen is drawn, so its filings are laid from the foot up, in bands one unit deep. */
+export function scatterPage(layout, dense, seed = 7) {
+  const runs = copper(layout), [W, H] = layout.size, out = [], bands = [];
+  let s = seed; const random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let foot = -H / 2; foot < H / 2; foot++) {
+    bands.push(out.length / 60);
+    const beside = runs.map((run) => run.filter((q) => Math.abs(q.y - foot - 0.5) < 2.6)).filter((run) => run.length), close = beside.length ? beside : runs;
+    for (let i = 0; i < W * dense; i++) {
+      const x = (random() - 0.5) * W, y = foot + random(), k = nearest(close, x, y);
+      if (random() > thickness(layout, x, y, k)) continue;
+      const a = random(), b = random();
+      for (const c of CORNERS) out.push(x, y, a, b, k.along, k.far, k.tx, k.ty, c[0], c[1]);
+    }
+  }
+  bands.push(out.length / 60);
+  return { data: new Float32Array(out), bands };
+}
 function rope(layout) {
   const out = [], half = 0.095;
   for (const run of copper(layout)) for (let i = 0; i < run.length - 1; i++) {
@@ -181,7 +199,7 @@ function rope(layout) {
 }
 
 /** Draws on `canvas`; `loose` gives one part no edge and no cable. Returns { draw(state), size(w, h, dpr) }, or null where the graphics are missing or too slow. */
-export function plate(canvas, { slowToo = false, thin = 1, only = null, loose = false } = {}) {
+export function plate(canvas, { slowToo = false, thin = 1, only = null, loose = false, page = null, shape } = {}) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl || (!slowToo && bySoftware(gl))) return null;
   const filing = program(gl, FILING_VS, FILING_FS), rail = program(gl, ROPE_VS, ROPE_FS), faces = {};
@@ -189,24 +207,29 @@ export function plate(canvas, { slowToo = false, thin = 1, only = null, loose = 
   const grains = gl.createBuffer(), quad = gl.createBuffer(), line = gl.createBuffer(), places = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(CORNERS.flat()), gl.STATIC_DRAW);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  let layout = null, half = [1, 1], px = 0.01, count = 0, ropes = 0, spelled = false, holes = null;
+  let layout = null, half = [1, 1], px = 0.01, count = 0, ropes = 0, spelled = false, holes = null, bands = null;
   const attribute = (at, size, stride, offset) => { if (at < 0) return; gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride, offset); };
   function lay(next) {
     layout = next; count = Math.round(layout.size[0] * layout.size[1] * (only ? 560 : 300) * thin);
-    gl.bindBuffer(gl.ARRAY_BUFFER, grains); gl.bufferData(gl.ARRAY_BUFFER, scatter(layout, count), gl.STATIC_DRAW);
+    let filings;
+    if (layout.page) { ({ data: filings, bands } = scatterPage(layout, page.dense)); count = filings.length / 60; } else filings = scatter(layout, count);
+    gl.bindBuffer(gl.ARRAY_BUFFER, grains); gl.bufferData(gl.ARRAY_BUFFER, filings, gl.STATIC_DRAW);
     const r = loose ? new Float32Array(0) : rope(layout); ropes = r.length / 4; gl.bindBuffer(gl.ARRAY_BUFFER, line); gl.bufferData(gl.ARRAY_BUFFER, r, gl.STATIC_DRAW);
     const { magnet: m, cables: c } = layout;
     holes = [[...m, 0.63], ...COILS.map(([x, y]) => [m[0] + x, m[1] + y, 0.19]), ...CABLES.map(([x, y]) => [c[0] + x, c[1] + y, 0.375]), [...layout.dial, 0.8], [...layout.meter, 0.79], [layout.meter[0] - 0.12, layout.meter[1] + 0.72, 0.36], [layout.meter[0] + 0.12, layout.meter[1] + 0.72, 0.36], [...layout.socket, 0.44]].flat();
     spelled = false;
   }
+  // Which filings can be on the canvas: all of them, but for a page only the bands in view.
+  const inView = ([, y], egg) => { if (!bands || egg > 0) return [0, count]; const band = (v) => bands[Math.max(0, Math.min(bands.length - 1, Math.floor(v + layout.size[1] / 2)))], first = band(y - half[1] - 1); return [first, band(y + half[1] + 2) - first]; };
   const part = (kind, at, reach, st, amp = 0) => {
-    const f = faces[kind]; gl.useProgram(f.p); gl.uniform2fv(f.u('half_'), half); gl.uniform2fv(f.u('at'), at); gl.uniform2fv(f.u('reach'), reach);
+    if (Math.abs(at[1] - st.eye[1]) > half[1] + reach[1]) return;
+    const f = faces[kind]; gl.useProgram(f.p); gl.uniform2fv(f.u('half_'), half); gl.uniform2fv(f.u('eye'), st.eye); gl.uniform2fv(f.u('at'), at); gl.uniform2fv(f.u('reach'), reach);
     for (const [k, v] of [['px', px], ['fade', st.fade], ['t', st.time], ['angle', st.angle], ['power', st.power], ['amp', amp]]) gl.uniform1f(f.u(k), v);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad); attribute(f.a('corner'), 2, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 6);
   };
   const off = ([x, y], [a, b]) => [x + a, y + b];
   function parts(st, wires) {
-    gl.useProgram(rail.p); gl.uniform2fv(rail.u('half_'), half); for (const [k, v] of [['px', px], ['t', st.time], ['power', st.power], ['fade', st.fade]]) gl.uniform1f(rail.u(k), v);
+    gl.useProgram(rail.p); gl.uniform2fv(rail.u('half_'), half); gl.uniform2fv(rail.u('eye'), st.eye); for (const [k, v] of [['px', px], ['t', st.time], ['power', st.power], ['fade', st.fade]]) gl.uniform1f(rail.u(k), v);
     gl.bindBuffer(gl.ARRAY_BUFFER, line); attribute(rail.a('rope'), 4, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, ropes);
     part('magnet', layout.magnet, [0.85, 0.85], st);
     COILS.forEach((c, k) => part('coil', off(layout.magnet, c), [0.5, 0.5], st, wires[k][2] / 0.16));
@@ -215,37 +238,40 @@ export function plate(canvas, { slowToo = false, thin = 1, only = null, loose = 
     part('switch', layout.switch, [1.6, 1.75], st, st.open); part('socket', layout.socket, [0.55, 0.6], st);
   }
   return {
+    /** Hands the graphics memory back before another plate takes over. */
+    free: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
     /** Where a point of the canvas lies on the plate. */
     at: (x, y) => [(x * 2 - 1) * half[0], (1 - y * 2) * half[1]],
     layout: () => layout,
     size(w, h, dpr = 1) {
-      const next = only ? layout ?? { ...closeUp(only), loose } : layoutFor(w, h); if (next !== layout) lay(next);
+      const next = page ? page.layout : only ? layout ?? { ...closeUp(only, shape), loose } : layoutFor(w, h); if (next !== layout) lay(next);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      const unit = Math.min(w / layout.size[0], h / layout.size[1]);
+      const unit = page ? page.unit : Math.min(w / layout.size[0], h / layout.size[1]);
       half = [w / 2 / unit, h / 2 / unit]; px = 1 / unit / dpr; gl.viewport(0, 0, canvas.width, canvas.height);
     },
     /** time in seconds; angle and disc in radians; power 0 to 1; needle and open in radians; hand [x, y, pull] in plate units; egg 0 to 1. */
-    draw({ time = 0, angle = 0, disc = 0, power = 1, needle = 0, open = 0, hand = null, egg = 0 }) {
-      const st = { time, angle, disc, power, needle, open, fade: 1 - Math.min(1, egg * 1.7) };
+    draw({ time = 0, angle = 0, disc = 0, power = 1, needle = 0, open = 0, hand = null, egg = 0, eye = [0, 0], day = 0 }) {
+      const st = { time, angle, disc, power, needle, open, eye, fade: 1 - Math.min(1, egg * 1.7) };
       if (egg > 0 && !spelled) {
-        const tall = layout.size[1] > layout.size[0];
-        gl.bindBuffer(gl.ARRAY_BUFFER, places); gl.bufferData(gl.ARRAY_BUFFER, spell('49', count, tall ? [0, 0.6] : [0, 0.45], tall ? 5.2 : 6.6), gl.STATIC_DRAW); spelled = true;
+        const tall = layout.size[1] > layout.size[0], [mid, wide] = page ? page.egg : tall ? [[0, 0.6], 5.2] : [[0, 0.45], 6.6];
+        gl.bindBuffer(gl.ARRAY_BUFFER, places); gl.bufferData(gl.ARRAY_BUFFER, spell('49', count, mid, wide), gl.STATIC_DRAW); spelled = true;
       }
       const { wires, magnets } = sources(layout, { angle, power, sway: needle }), pull = hand ? hand[2] : 0;
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (st.fade > 0) parts(st, wires);
       gl.useProgram(filing.p); const u = (n) => filing.u(n);
       gl.uniform3fv(u('wires'), wires.flat()); gl.uniform4fv(u('magnets'), [...magnets.map((m) => m.slice(0, 4)).flat(), hand?.[0] ?? 0, hand?.[1] ?? 0, 0, 0.8 * pull]); gl.uniform1fv(u('sizes'), [...magnets.map((m) => m[4]), pull > 0.01 ? 0.42 : 0]);
-      gl.uniform3fv(u('holes'), holes); gl.uniform4f(u('slab'), layout.switch[0], layout.switch[1], 0.87, 0.55); gl.uniform2fv(u('half_'), half);
-      for (const [k, v] of [['px', px], ['egg', egg], ['t', time], ['power', power]]) gl.uniform1f(u(k), v);
+      gl.uniform3fv(u('holes'), holes); gl.uniform4f(u('slab'), layout.switch[0], layout.switch[1], 0.87, 0.55); gl.uniform2fv(u('half_'), half); gl.uniform2fv(u('eye'), eye);
+      for (const [k, v] of [['px', px], ['egg', egg], ['day', day], ['fine', page ? page.fine : 1], ['t', time], ['power', power]]) gl.uniform1f(u(k), v);
       gl.bindBuffer(gl.ARRAY_BUFFER, grains); attribute(filing.a('seed'), 4, 40, 0); attribute(filing.a('wire'), 4, 40, 16); attribute(filing.a('corner'), 2, 40, 32);
       const place = filing.a('place');
       if (spelled) { gl.bindBuffer(gl.ARRAY_BUFFER, places); attribute(place, 4, 0, 0); } else if (place >= 0) gl.disableVertexAttribArray(place);
-      for (const drop of [1, 0]) { gl.uniform1f(u('drop'), drop); gl.drawArrays(gl.TRIANGLES, 0, count * 6); }
+      const [first, some] = inView(eye, egg);
+      for (const drop of [1, 0]) { gl.uniform1f(u('drop'), drop); gl.drawArrays(gl.TRIANGLES, first * 6, some * 6); }
     },
   };
 }
 
-const TURN = 0.9, EGG_SECONDS = 6.5;
+export const TURN = 0.9, EGG_SECONDS = 6.5;
 const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** The start: the switch swings shut, the magnet comes up to speed, and the needle settles on sixty. */
 export function start(t) {
@@ -254,9 +280,9 @@ export function start(t) {
 }
 export const eggAt = (since) => (since < 0 || since > EGG_SECONDS ? 0 : Math.min(smooth(0, 1.5, since), 1 - smooth(EGG_SECONDS - 1.4, EGG_SECONDS, since)));
 
-const place = (el, css) => { for (const k in css) el.style[k] = css[k]; };
+export const place = (el, css) => { for (const k in css) el.style[k] = css[k]; };
 /** The wall socket at the end of the line is a real button, so the surprise works by touch and by keyboard. */
-function socketButton(box, press) {
+export function socketButton(box, press) {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'filings-socket'; b.setAttribute('aria-label', 'Wall socket');
   place(b, { position: 'absolute', transform: 'translate(-50%, -50%)', padding: '0', border: '0', background: 'none', cursor: 'pointer', borderRadius: '8px', minWidth: '44px', minHeight: '44px' });
