@@ -1,0 +1,72 @@
+{
+ "id": "sub:R30",
+ "story": [
+  [
+   "The name",
+   "Johann Kalb was a German officer who fought in George Washington’s army during the American Revolution. People called him Baron de Kalb. He was fatally wounded at the Battle of Camden, in South Carolina, in 1780. The avenue is named after him.",
+   [
+    "nyt",
+    "trust"
+   ]
+  ],
+  [
+   "Untangling the tracks",
+   "The station opened on June 22, 1915. Trains crossed in front of each other just north of it, which caused delays. Starting in 1956, workers rebuilt the junction so that trains pass over and under one another. The old curved ends of the platforms were closed in 1960.",
+   [
+    "wiki",
+    "brennan",
+    "annual"
+   ]
+  ],
+  [
+   "The cartoon tunnel",
+   "The rebuilding closed the next station, Myrtle Avenue, in 1956. In 1980 the artist Bill Brand put 228 painted panels on its empty platform. From a Q train to Manhattan, look out the right side. The moving train makes the pictures play like a short cartoon.",
+   [
+    "brennan",
+    "myrtle",
+    "mass"
+   ]
+  ],
+  [
+   "A king and queen",
+   "The glass mosaic in the station is DeKalb Improvisation, made by Stephen Johnson in 2005. It looks like layers of torn posters. Look for a king, a queen, a basketball player and piano keys.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, Avenue Named for a Hero, 2000",
+   "https://www.nytimes.com/2000/02/03/nyregion/avenue-named-for-a-hero-perhaps-even-for-a-baron.html"
+  ],
+  "trust": [
+   "American Battlefield Trust, Johann de Kalb",
+   "https://www.battlefields.org/learn/biographies/johann-de-kalb"
+  ],
+  "wiki": [
+   "Wikipedia, DeKalb Avenue station (BMT lines)",
+   "https://en.wikipedia.org/wiki/DeKalb_Avenue_station_(BMT_lines)"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Myrtle Ave, and De Kalb Ave platforms",
+   "http://www.columbia.edu/~brennan/abandoned/myrtle.html"
+  ],
+  "annual": [
+   "New York City Transit Authority, annual report",
+   "https://images.cf.nycsubway.org/images/pdf/nyct_annual_report_1967.pdf"
+  ],
+  "myrtle": [
+   "Wikipedia, Myrtle Avenue station (BMT Fourth Avenue Line)",
+   "https://en.wikipedia.org/wiki/Myrtle_Avenue_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "mass": [
+   "MTA Arts & Design, Masstransiscope",
+   "https://www.mta.info/agency/arts-design/collection/masstransiscope"
+  ],
+  "art": [
+   "MTA Arts & Design, DeKalb Improvisation",
+   "https://mta.info/agency/arts-design/collection/dekalb-improvisation"
+  ]
+ }
+}

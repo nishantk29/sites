@@ -1,0 +1,58 @@
+{
+ "id": "sub:N07",
+ "story": [
+  [
+   "The name",
+   "Bay Parkway used to be 22nd Avenue. The state approved the new name in 1892 to make land along the road easier to sell. The subway was slow to let go: the stations here on three different lines were all once called 22nd Avenue.",
+   [
+    "road",
+    "fny17",
+    "fny24"
+   ]
+  ],
+  [
+   "Dressed as a shop",
+   "Most stations on this line have a building of their own. This one, which opened in June 1915, is tucked in among the stores on Bay Parkway and looks like a storefront. The tracks behind it lie in a long open cut.",
+   [
+    "fny24",
+    "wiki"
+   ]
+  ],
+  [
+   "A wooden platform",
+   "In January 2016 workers closed the Manhattan side to rebuild it. Trains still stopped, because crews built a temporary wooden platform over an unused express track. The Coney Island side had its turn next, and the work ended on July 1, 2019.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Beach and city",
+   "Eamon Ore-Giron made 24 glass mosaics for the platforms in 2019. On the side toward Coney Island, he used curves and warm colors that suggest the beach. On the side toward Manhattan, the shapes move like gears in a machine.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "road": [
+   "Wikipedia, Bay Parkway",
+   "https://en.wikipedia.org/wiki/Bay_Parkway_(Brooklyn)"
+  ],
+  "fny17": [
+   "Forgotten New York, Streets That Shouldn't Have Their Names, 2017",
+   "https://forgotten-ny.com/2017/10/streets-shouldnt-names-part-2"
+  ],
+  "fny24": [
+   "Forgotten New York, Bay Parkway, 2024",
+   "https://forgotten-ny.com/2024/05/bay-parkway-bensonhurst"
+  ],
+  "wiki": [
+   "Wikipedia, Bay Parkway station",
+   "https://en.wikipedia.org/wiki/Bay_Parkway_station_(BMT_Sea_Beach_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, People's Instinctive Travels: Homage to the Tribe",
+   "https://mta.info/agency/arts-design/collection/peoples-instinctive-travels"
+  ]
+ }
+}

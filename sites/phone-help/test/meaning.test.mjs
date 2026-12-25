@@ -9,7 +9,8 @@ const rd = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const table = unpack(rd('../src/meaning.json'));
 const post = (body, headers = {}) => new Request('https://help.test/api/meaning', { method: 'POST', body: JSON.stringify(body), headers: { origin: 'https://help.test', ...headers } });
 const vector = () => Array.from({ length: table.size }, (_, i) => Math.sin(i));
-const env = (seen = []) => ({ AI: { run: async (model, input) => { seen.push([model, input]); return { data: [vector()] }; } } });
+const db = { prepare: () => ({ bind: () => ({ first: async () => ({ sent: 1, kept: 1 }) }) }) };
+const env = (seen = []) => ({ DB: db, ASKS: { limit: async () => ({ success: true }) }, AI: { run: async (model, input) => { seen.push([model, input]); return { data: [vector()] }; } } });
 
 test('a question goes out without its numbers, codes and addresses, and comes back as scores that add up to 1', async () => {
   const seen = [], r = await meaning(post({ text: 'code is 482913 mail sam@example.com my phone is hot' }), env(seen), table);
@@ -25,15 +26,16 @@ test('other sites, long bodies, a full allowance and a broken model all get an e
   assert.equal((await meaning(post({ text: '123456' }), env(), table)).status, 400);
   assert.equal((await meaning(post({ text: 'hot' }), { ...env(), ASKS: { limit: async () => ({ success: false }) } }, table)).status, 429);
   for (const run of [async () => { throw new Error('4006: allowance used'); }, async () => ({ data: [[1, 2, 3]] }), async () => ({})]) {
-    const r = await meaning(post({ text: 'hot' }), { AI: { run } }, table);
+    const r = await meaning(post({ text: 'hot' }), { ...env(), AI: { run } }, table);
     assert.equal(r.status, 503); assert.deepEqual(await r.json(), {});
   }
 });
 
-test('the two searches know the same problems, and together still put someone in danger first', () => {
+test('matching by meaning stays off until it knows the same problems as the page, and together still put someone in danger first', () => {
   setConcepts(rd('../public/data/concepts.json'));
-  const index = loadIndex(rd('../public/data/search.json')), far = weigh(table, vector());
-  assert.deepEqual([...table.names].sort(), [...index.names].sort());
+  const index = loadIndex(rd('../public/data/search-latn.json')), far = weigh(table, vector());
+  const page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  if (/name="meaning"/.test(page)) assert.deepEqual([...table.names].sort(), [...index.names].sort(), 'train src/meaning.json again first');
   assert.equal(blend([], far).length, table.names.length);
   const q = 'my husband fell and is not breathing';
   assert.equal(decide(index, q, undefined, blend(rank(index, q), far)).kind, 'danger');

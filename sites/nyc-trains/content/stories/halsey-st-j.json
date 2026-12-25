@@ -1,0 +1,57 @@
+{
+ "id": "sub:J29",
+ "story": [
+  [
+   "A very early stop",
+   "Halsey Street has had trains since August 19, 1885. Brooklyn’s first elevated railroad had opened only that May, and steam engines pulled the cars. The line here was completely rebuilt from 1916 to 1918, so today’s structure is newer than the stop.",
+   [
+    "wiki",
+    "th",
+    "nycs"
+   ]
+  ],
+  [
+   "The name",
+   "A book on Brooklyn place names says the street is named for James Halsey, a developer in colonial times. The street is long and runs all the way to the Queens border. The L train has a Halsey Street station too.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Glass on the platform",
+   "The colored glass panels are by the artist Sol’Sax and date from 2008. He mixed scenes of city life with ancient African symbols, and drew on the music of his own Brooklyn neighborhood. He meant them to guide and protect everyone who passes through.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "The shut end",
+   "The station once had a second way out, at Jefferson Avenue. It closed in the 1980s because of crime and is now for emergencies only. The old station house is still there, partway up the stairs.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Halsey Street station",
+   "https://en.wikipedia.org/wiki/Halsey_Street_station_(BMT_Jamaica_Line)"
+  ],
+  "th": [
+   "Transportation History, the start of elevated service in Brooklyn",
+   "https://transportationhistory.org/2026/05/13/1885-our-common-desire-the-start-of-elevated-transit-service-in-brooklyn"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "fny": [
+   "Forgotten New York, Halsey Street station, 2016",
+   "https://forgotten-ny.com/2016/02/halsey-street-station-canarsie-line-l"
+  ],
+  "art": [
+   "MTA Arts & Design, SOL'SCRYPT",
+   "https://mta.info/agency/arts-design/collection/sol-scrypt"
+  ]
+ }
+}

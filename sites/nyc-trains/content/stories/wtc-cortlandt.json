@@ -1,0 +1,68 @@
+{
+ "id": "sub:138",
+ "story": [
+  [
+   "The name",
+   "Oloff Van Cortlandt came from Holland in 1637 and grew rich as a brewer. Cortlandt Street was named for his family. A radio shop opened there in 1921, and so many more followed that people called the area Radio Row. The shops were cleared in the 1960s to build the World Trade Center.",
+   [
+    "street",
+    "fny"
+   ]
+  ],
+  [
+   "The ferry pictures",
+   "The first station opened on July 1, 1918. Its walls had mosaics of a ferryboat, because boats to New Jersey left from the end of Cortlandt Street. Workers took the old tile away in later rebuilding. One of the ferry pictures is kept at the New York Transit Museum.",
+   [
+    "ferry",
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Seventeen years closed",
+   "On September 11, 2001, the twin towers fell onto the station and destroyed it. Trains began passing through again a year later, but they could not stop. The station you see now is new. It opened on September 8, 2018, almost 17 years after the attack.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Words in marble",
+   "The white walls are covered in raised words. They come from the Declaration of Independence and from the United Nations declaration of human rights of 1948. The artist, Ann Hamilton, called the work CHORUS. It is made of marble mosaic, and riders are invited to touch it.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "street": [
+   "Wikipedia, Cortlandt Street (Manhattan)",
+   "https://en.wikipedia.org/wiki/Cortlandt_Street_(Manhattan)"
+  ],
+  "fny": [
+   "Forgotten New York, Cortlandt Street",
+   "https://forgotten-ny.com/2018/09/cortlandt-street-lower-manhattan"
+  ],
+  "ferry": [
+   "Forgotten New York, Cortlandt Street mosaic, 2025",
+   "https://forgotten-ny.com/2025/05/cortlandt-street-mosaic"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT West Side Line",
+   "http://www.nycsubway.org/irt/westside/wtc-damage"
+  ],
+  "nyt": [
+   "The New York Times, September 8, 2018",
+   "https://www.nytimes.com/2018/09/08/nyregion/cortlandt-street-subway-station-911.html"
+  ],
+  "wiki": [
+   "Wikipedia, WTC Cortlandt station",
+   "https://en.wikipedia.org/wiki/WTC_Cortlandt_station"
+  ],
+  "art": [
+   "MTA Arts & Design, CHORUS",
+   "https://mta.info/agency/arts-design/collection/chorus"
+  ]
+ }
+}

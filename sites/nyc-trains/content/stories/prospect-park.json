@@ -1,0 +1,61 @@
+{
+ "id": "sub:D26",
+ "story": [
+  [
+   "Before the subway",
+   "Trains came here long before the subway did. The first station opened on July 2, 1878, as the temporary end of a railroad to Brighton Beach. The subway tunnel under Flatbush Avenue came much later. It opened on August 1, 1920, and took trains straight to Broadway in Manhattan.",
+   [
+    "wiki",
+    "smith"
+   ]
+  ],
+  [
+   "The Malbone Street wreck",
+   "On November 1, 1918, a crowded wooden train left the rails in a sharp curve just north of the station. The limit was 6 miles an hour, and it was going about 30. Nearly 100 people died. It is still the worst accident in the subway’s history.",
+   [
+    "museum",
+    "bpl"
+   ]
+  ],
+  [
+   "The plaque",
+   "Malbone Street was soon renamed Empire Boulevard. For a century, no marker told people what had happened. A bronze plaque went up at the north entrance on November 1, 2019. The south end of the old tunnel can be seen from the southbound platform.",
+   [
+    "atlas"
+   ]
+  ],
+  [
+   "Leaves in clay",
+   "The clay leaves on the walls are by Susan Tunick, from 1994. The idea came from her childhood memories of Prospect Park and the Brooklyn Botanic Garden. She made her tiles to go with the station’s own tilework, which dates from 1919.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Prospect Park station",
+   "https://en.wikipedia.org/wiki/Prospect_Park_station_(BMT_lines)"
+  ],
+  "smith": [
+   "Smithsonian Magazine, The Malbone Street Wreck",
+   "https://www.smithsonianmag.com/history/malbone-street-wreck-1918-180970675"
+  ],
+  "museum": [
+   "New York Transit Museum, Malbone St Wreck",
+   "http://nytransitmuseum.org/malbone-st-wreck"
+  ],
+  "bpl": [
+   "Brooklyn Public Library, The Brooklyn Rapid Transit Book",
+   "https://static.bklynlibrary.org/prod/public/documents/brooklyn-collection/connections/PS%20282%202019%20Young%20Scholars1.pdf"
+  ],
+  "atlas": [
+   "Atlas Obscura, Site of the Malbone Street Wreck",
+   "https://www.atlasobscura.com/places/site-of-the-malbone-street-wreck"
+  ],
+  "art": [
+   "MTA Arts & Design, Brighton Clay Re-Leaf",
+   "https://mta.info/agency/arts-design/collection/brighton-clay-re-leafs-nos-1-4"
+  ]
+ }
+}

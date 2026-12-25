@@ -8,12 +8,10 @@
   {
     "host": "nyctrains",
     "dir": "sites/nyc-trains",
-    "thing": "train",
     "fact": "Subway, LIRR and PATH stations"
   },
   {
-    "host": "reelmap",
-    "thing": "globe"
+    "host": "reelmap"
   },
   {
     "host": "phonehelp",
@@ -28,8 +26,12 @@
   },
   {
     "host": "power",
-    "thing": "rotor",
     "fact": "Making, moving and paying for power"
+  },
+  {
+    "host": "health",
+    "dir": "sites/health-care",
+    "fact": "One broken wrist, from visit to bill"
   },
   {
     "host": "gamenight",
@@ -39,7 +41,11 @@
   },
   {
     "host": "battles",
-    "thing": "battle",
     "fact": "Battles from 216 BC to 1942"
+  },
+  {
+    "host": "overtheline",
+    "dir": "sites/over-the-line",
+    "fact": "Says yes, no or it depends"
   }
 ]

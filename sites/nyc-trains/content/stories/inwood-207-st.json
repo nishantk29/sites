@@ -1,0 +1,57 @@
+{
+ "id": "sub:A02",
+ "story": [
+  [
+   "Once Tubby Hook",
+   "This corner of Manhattan used to be called Tubby Hook. In 1864 the railroad changed the sign at its local stop to Inwood, and the new name stuck. Nobody is sure why Inwood was picked. The subway station was first called Washington Heights-207th Street.",
+   [
+    "myinwood",
+    "wiki"
+   ]
+  ],
+  [
+   "End of the line",
+   "The A train has ended here since the Eighth Avenue subway opened on September 10, 1932. That first day, 171,267 people rode the new line. It had 28 stations and was 12 miles long, from the top of Manhattan to the bottom.",
+   [
+    "museum",
+    "nyt"
+   ]
+  ],
+  [
+   "The sealed exit",
+   "There was once another way out, to the northwest corner of 207th Street and Broadway. Its stairs were inside a building and were badly damaged after a fire. In June 1994 the MTA agreed to close it for good and brick up the passage.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Words and a song",
+   "Large silver mosaic letters tell riders they are at the start, or at long last at the end. The artist, Sheila Levrant de Bretteville, also had words from the song Take the A Train etched into a steel stair railing. Her work dates from 1999.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "myinwood": [
+   "My Inwood, Tubby Hook: Now Known as Inwood",
+   "http://myinwood.net/tubby-hook-now-known-as-inwood"
+  ],
+  "wiki": [
+   "Wikipedia, Inwood-207th Street station",
+   "https://en.wikipedia.org/wiki/Inwood%E2%80%93207th_Street_station"
+  ],
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "nyt": [
+   "The New York Times, on 75 years of the A train, 2007",
+   "https://www.nytimes.com/2007/09/10/nyregion/10atrain.html"
+  ],
+  "art": [
+   "MTA Arts & Design, At the Start... At Long Last",
+   "https://new.mta.info/agency/arts-design/collection/at-the-start-at-long-last"
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "sub:R41",
+ "story": [
+  [
+   "Tunnels to Staten Island",
+   "Just south of the platforms, two short tunnels run straight ahead and stop. They were meant to lead to Staten Island, under the water of the Narrows. The city began digging a Narrows tunnel in Bay Ridge in 1923, but the work was halted in 1925. Staten Island still has no subway.",
+   [
+    "wiki",
+    "nycsubway",
+    "simuseum",
+    "amny"
+   ]
+  ],
+  [
+   "The way to the beach",
+   "This station opened on June 22, 1915, the first day of the Fourth Avenue subway. Trains ran from Chambers Street in Manhattan, over the Manhattan Bridge and on to Coney Island. The line to the beach still splits off just past this station. N trains use it today.",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 59th Street station (Fourth Avenue Line)",
+   "https://en.wikipedia.org/wiki/59th_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT 4th Avenue Line",
+   "https://nycsubway.org/wiki/BMT_4th_Avenue_Line"
+  ],
+  "simuseum": [
+   "Staten Island Museum, The (Almost) Subway",
+   "https://www.statenislandmuseum.org/statenisland_history/the-almost-subway"
+  ],
+  "amny": [
+   "amNewYork, on Staten Island and the subway, 2018",
+   "https://www.amny.com/nyc-transit/nyc-subways-staten-island-1-22789344"
+  ]
+ }
+}

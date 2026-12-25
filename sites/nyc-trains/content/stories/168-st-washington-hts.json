@@ -1,0 +1,69 @@
+{
+ "id": "sub:112",
+ "story": [
+  [
+   "A cavern for trains",
+   "The ground rises here, but the subway stays nearly level, so the station lies deep in the rock. Workers sank two shafts to dig the tunnel. Later the same shafts held the elevators. The platforms sit under a wide arched ceiling, and footbridges cross above the tracks.",
+   [
+    "fny",
+    "loc",
+    "wiki"
+   ]
+  ],
+  [
+   "Before the Yankees",
+   "The station opened on April 14, 1906. Next to it on Broadway was Hilltop Park, home of a baseball team called the Highlanders from 1903 to 1912. The team later became the New York Yankees. A hospital stands there now, and a bronze plaque in its garden marks home plate.",
+   [
+    "wiki",
+    "hill"
+   ]
+  ],
+  [
+   "Lights that are gone",
+   "Look for the colored clay medallions along the middle of the ceiling. Light fixtures once hung from them. The ceiling and its medallions were replaced with copies in the 2010s.",
+   [
+    "nyt",
+    "wiki",
+    "cit"
+   ]
+  ],
+  [
+   "Closed for elevators",
+   "The first station had just two elevators and a stair of 119 steps, and it was crowded from its first day. In 2019, the station closed for nearly a year while every elevator was replaced. It reopened in December.",
+   [
+    "wiki",
+    "col"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Unusual subway stations",
+   "https://forgotten-ny.com/2004/06/crazy-train-some-of-the-more-unusual-subway-stations"
+  ],
+  "loc": [
+   "Library of Congress, Historic American Engineering Record, IRT subway",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny0300/ny0387/data/ny0387data.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 168th Street station",
+   "https://en.wikipedia.org/wiki/168th_Street_station_(New_York_City_Subway)"
+  ],
+  "hill": [
+   "Columbia University, on the Hilltop Park plaque",
+   "https://www.vagelos.columbia.edu/about-us/columbia-medicine-magazine/archives/fall-winter-2018/vp-s-news/plaque-commemorating-highlanders-baseball-stadium-returns"
+  ],
+  "nyt": [
+   "The New York Times, Streetscapes: The 168th Street IRT Station, 1991",
+   "https://www.nytimes.com/1991/04/21/realestate/streetscapes-the-168th-street-irt-station-vaulted-grandeur-deep-underground.html"
+  ],
+  "cit": [
+   "Citnalta, the contractor, on its station work",
+   "https://www.citnalta.com/masstransit"
+  ],
+  "col": [
+   "Columbia Neighbors, 168 St station reopens, 2019",
+   "https://neighbors.columbia.edu/news/168-st-1-train-station-reopens"
+  ]
+ }
+}

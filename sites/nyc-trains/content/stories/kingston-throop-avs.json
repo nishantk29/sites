@@ -1,0 +1,56 @@
+{
+ "id": "sub:A47",
+ "story": [
+  [
+   "Two streets, one stop",
+   "No avenue here runs straight across Fulton Street. Kingston Avenue starts at Fulton and goes south, while Throop Avenue leaves it and goes north. Trains toward Euclid Avenue stop by Kingston. Trains toward Manhattan stop by Throop. The station took both names, and its two platforms do not quite line up.",
+   [
+    "nut",
+    "wiki"
+   ]
+  ],
+  [
+   "Who they were",
+   "Kingston is a city up the Hudson River. The avenues east of it follow a route upstate: Albany, Troy, Schenectady and Utica. Throop is a person. Enos Throop became governor of New York in 1829, when Martin Van Buren left the job to join President Jackson’s cabinet.",
+   [
+    "untapped",
+    "lpc",
+    "hall"
+   ]
+  ],
+  [
+   "The yellow code",
+   "The station opened on April 9, 1936. Its yellow tile band is part of a color code on the city’s own subway. The color changed at each express stop, and the local stops after it matched. Nostrand Avenue, the express stop before this one, is yellow too.",
+   [
+    "wiki",
+    "tiles"
+   ]
+  ]
+ ],
+ "sources": {
+  "nut": [
+   "The SubwayNut, Kingston-Throop Avenues",
+   "https://subwaynut.com/ind/kingston_throopc/index.php"
+  ],
+  "wiki": [
+   "Wikipedia, Kingston–Throop Avenues station",
+   "https://en.wikipedia.org/wiki/Kingston%E2%80%93Throop_Avenues_station"
+  ],
+  "untapped": [
+   "Untapped New York, thematic street names",
+   "http://untappedcities.com/history-of-streets-10-nyc-neighborhoods-with-thematic-street-names"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Stuyvesant Heights",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0695.pdf"
+  ],
+  "hall": [
+   "Empire State Plaza, Hall of Governors",
+   "https://empirestateplaza.ny.gov/hall-governors/enos-t-throop"
+  ],
+  "tiles": [
+   "nycsubway.org, IND Station Tile Colors",
+   "https://www.nycsubway.org/wiki/IND_Station_Tile_Colors"
+  ]
+ }
+}

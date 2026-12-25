@@ -52,3 +52,4 @@ th{background:#E9EEF6}
   .ci small{font-size:7.5cqi;max-width:92cqi}
   .ci .side{font-size:6cqi;letter-spacing:.16em}
 }
+@media screen{.f-std .f-header.f-header--game{background:#17317E}}

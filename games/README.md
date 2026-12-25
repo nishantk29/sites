@@ -19,6 +19,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `deduce` | Placeholder (README only) |
 | `eights-wild` | Built, not live yet (pass the phone or play the computer; rooms later; hub entry hidden until deploy) |
 | `four-groups` | Built, not live yet (solo daily word-grouping puzzle; hub entry hidden until approved) |
+| `front-room` | Built, not live yet (hidden until approved) |
 | `gin-rummy` | Built, not live yet (you against the computer or pass the phone; rooms later; hub entry hidden until approved) |
 | `hearts` | Live (three computers, pass the phone, or a room on everyone's own phones) |
 | `hub` | Live: Game Night front page |

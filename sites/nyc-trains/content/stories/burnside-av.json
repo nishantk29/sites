@@ -1,0 +1,50 @@
+{
+ "id": "sub:409",
+ "story": [
+  [
+   "The name",
+   "Burnside Avenue is named for Ambrose Burnside, a Union general in the Civil War. His record in battle was mixed, but his whiskers were famous. He wore them so large down his cheeks that the word “sideburns” was made from his name.",
+   [
+    "parks",
+    "fny"
+   ]
+  ],
+  [
+   "The college stop",
+   "The station opened on June 2, 1917, as Burnside Avenue-New York University, because the school had a campus nearby. NYU sold the campus in 1973 and it became Bronx Community College. The station dropped the university from its name in 1974.",
+   [
+    "wiki",
+    "fnyuh"
+   ]
+  ],
+  [
+   "How to get to the moon",
+   "Laura Battle’s eight glass panels from 2008 are full of circles and spheres. She took ideas from the phases of the moon and from the way sailors steer by the sky. The blue and yellow stand for day turning into night.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Mount Hope Garden history",
+   "https://www.nycgovparks.org/parks/mount-hope-garden/history"
+  ],
+  "fny": [
+   "Forgotten New York, Burnside Avenue station, 2017",
+   "https://forgotten-ny.com/2017/06/burnside-avenue-station-tremont"
+  ],
+  "wiki": [
+   "Wikipedia, Burnside Avenue station",
+   "https://en.wikipedia.org/wiki/Burnside_Avenue_station"
+  ],
+  "fnyuh": [
+   "Forgotten New York, University Heights, 2008",
+   "https://forgotten-ny.com/2008/03/university-heights-bronx"
+  ],
+  "art": [
+   "MTA Arts & Design, How to get to the moon...",
+   "https://mta.info/agency/arts-design/collection/how-to-get-to-the-moon"
+  ]
+ }
+}

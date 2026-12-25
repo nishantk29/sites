@@ -1,12 +1,12 @@
 // Every fix, as data. A step names its words (lang/*.json), the screen it starts on, what the finger does, and the screen
 // that follows. checked: where the maker says so, and for which version. scripts and tests read this too.
 import { STORIES } from './stories.js';
+import { MORE } from './more.js';
+import { flip, list, page, row, rowOf, walk } from './steps.js';
 
 const S = { // the screens in use, by short name
   home: ['home', {}],
 };
-const row = (label, ic, color) => [label, ic, color];
-const list = (title, r, at = 2, n = 6) => ['list', { title, rows: Array.from({ length: n }, (_, i) => (i === at ? r : null)) }];
 
 const iSounds = (on, v = 0.08) => ['controls', { title: 'Sounds & Haptics', parts: [{ switch: 'Silent mode', on, icon: 'belloff' }, null, { slider: 'Ringtone', v, icon: 'bell' }] }];
 const sModes = (pick) => ['controls', { title: 'Sounds and vibration', parts: [{ choice: [['Sound', 'sound'], ['Vibrate', 'buzz'], ['Mute', 'mute']], pick }] }];
@@ -14,15 +14,11 @@ const sVolume = ['controls', { title: 'Volume', parts: [{ slider: 'Ringtone', v:
 
 // Most fixes walk down the menus: open Settings, tap a row, tap a row. menu() writes those steps from the rows alone.
 const say = { tap: 'do.tap', on: 'do.on', off: 'do.off' };
-const COLORS = ['#2b7de9', '#3aa655', '#7a5af0', '#e0457b', '#e88a1a'];
-const rowOf = ([label, ic], i) => row(label, ic, COLORS[(label.length + i) % COLORS.length]);
 function menu(rows, last, title = 'Settings') {
   const pages = rows.map((r, i) => list(i ? rows[i - 1][0] : title, rowOf(r, i), i ? 1 : 2));
   return [{ say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: pages[0] },
     ...rows.map((r, i) => ({ say: r[2] || say.tap, w: r[0], note: r[3], on: pages[i], do: pages[i + 1] || last ? 'tap' : 'row', at: 'row', to: pages[i + 1] || last }))];
 }
-const page = (title, ...parts) => ['controls', { title, parts }];
-const flip = (label, ic, on) => ({ switch: label, on, icon: ic });
 const turn = (key, on, w, note) => ({ say: key, w, note, on, do: 'switch' });
 const tell = (id, story, more = {}) => ({ say: id, on: ['story', STORIES[story]], do: 'story', ...more });
 const TIMES = (title) => page(title, { choice: [['30 s', 'clock'], ['2 min', 'clock'], ['5 min', 'clock']], pick: 0 });
@@ -188,7 +184,7 @@ export const FIXES = {
     checked: seen(['en-in/109323', 'en-ae/109323'], ['pixelphone/answer/14116080'], ['au/support/mobile-devices/troubleshoot-mobile-data-connection-issues-samsung-galaxy-device']),
   },
   hot: {
-    color: '#e3342f', ink: '#ffffff', shade: '#a81f1b', hand: 0,
+    color: '#d82a26', ink: '#ffffff', shade: '#a81f1b', hand: 0,
     all: [tell('hot.1', 'shade'), tell('hot.2', 'unplug'), tell('hot.3', 'caseoff'), tell('hot.4', 'coolrest', { note: 'hot.4.note' })],
     checked: { iphone: { on: day, urls: [`${apple}en-us/118431`] }, google: { on: day, urls: [`${goog}android/answer/7664692`] }, samsung: { on: day, urls: [`${sam}uk/support/mobile-devices/stop-phone-heating-in-hot-weather`, `${sam}us/support/troubleshoot/TSG10013287`] } },
   },
@@ -276,11 +272,38 @@ export const FIXES = {
     checked: { gemini: { on: day, urls: [`${goog}gemini/answer/15274899`, `${goog}gemini/answer/14579026`] } },
   },
 };
+// The subjects, each with its own page of pictures, and the twelve pictures on the front page.
 export const GROUPS = {
-  phone: ['ring', 'text', 'dark', 'frozen', 'battery', 'charge', 'storage', 'slow', 'wifi', 'data', 'hot', 'sleep', 'torch', 'ear', 'language', 'update', 'block'],
-  safe: ['scam', 'link', 'details', 'password', 'lost', 'vpn'],
-  free: ['ai', 'talk', 'email', 'ask'],
+  see: ['text', 'dark', 'sleep', 'bigger', 'nightlight', 'darkmode', 'magnify', 'readme', 'talking', 'captions', 'rotate', 'wallpaper'],
+  calls: ['ring', 'speaker', 'ringtone', 'novideo', 'quiet', 'alarm', 'contact', 'block', 'unknown', 'emergencycall', 'sosinfo'],
+  fix: ['frozen', 'slow', 'battery', 'charge', 'hot', 'storage', 'update', 'wet', 'badapp', 'missing', 'clock', 'popups'],
+  net: ['wifi', 'data', 'nosim', 'datause', 'hotspot', 'roaming', 'wificall', 'location', 'map_go', 'map_off'],
+  apps: ['photosave', 'photosdel', 'photosback', 'sendphoto', 'screenshot', 'getapp', 'delapp', 'appupdate', 'download', 'yt_find', 'yt_caps'],
+  day: ['torch', 'ear', 'language', 'keyboard', 'dictate', 'qr', 'translate', 'newphone', 'appquiet'],
+  wa: ['wa_get', 'wa_call', 'wa_voice', 'wa_photo', 'wa_place', 'wa_block', 'wa_group', 'wa_delete', 'wa_move', 'wa_pin', 'wa_linked', 'wa_stolen'],
+  safe: ['lost', 'details', 'password', 'vpn', 'setpin', 'finger', 'findset', 'spying', 'history'],
+  scams: ['sc_money', 'scam', 'link', 'sc_voice', 'sc_arrest', 'sc_remote', 'sc_care', 'sc_job', 'sc_loan', 'sc_prize', 'sc_file', 'sc_sim', 'sc_photo', 'sc_shop', 'sc_invest', 'sc_dial', 'sc_hacked', 'sc_kids'],
+  mail: ['email', 'gm_forgot', 'gm_junk', 'gm_attach', 'gm_full', 'gm_who', 'upi_pay', 'upi_wrong', 'digilocker', 'uaepass'],
+  aiapps: ['ai', 'talk', 'ai_which', 'ai_real', 'ai_signin', 'ai_ask', 'ai_letter', 'ai_translate', 'ai_write', 'ai_health', 'ai_medicine', 'ai_cook', 'ai_english', 'ai_form', 'ai_cv', 'ai_complain', 'ai_school', 'ai_trip', 'ai_scam', 'ai_check', 'ai_camera', 'ai_picture', 'ai_scheme', 'ai_phone', 'ai_slow', 'ai_limit', 'ai_meta', 'ai_private', 'ai_delete', 'ai_train'],
 };
+export const TOP = ['ring', 'text', 'battery', 'wifi', 'storage', 'frozen', 'sc_money', 'scam', 'wa_photo', 'gm_forgot', 'lost', 'ai'];
+
+// The answers in more.js, made into steps.
+const PAINTS = [['#ffb81c', '#231200', '#d99200'], ['#2c5be0', '#ffffff', '#1d3fa6'], ['#ff6b4a', '#2a0a00', '#d9482a'], ['#0e7c5a', '#ffffff', '#085a40'], ['#ff9ec4', '#3a0a20', '#e8749f'], ['#6a45d8', '#ffffff', '#4a2aa8'], ['#b7d84b', '#1b2600', '#8fb021'], ['#7a1450', '#ffffff', '#560b37'], ['#19b5c9', '#00252b', '#0a8fa1'], ['#d82a26', '#ffffff', '#9f1b18'], ['#8fd0ff', '#06223a', '#5cabe2']];
+const makers = { iphone: 'iOS 27', google: 'Android and Pixel help pages', samsung: 'One UI' };
+// On the front page these stand beside older pictures of the same colour.
+const ASIDE = { sc_money: 9, wa_photo: 2, gm_forgot: 4 };
+// Pictures that touch, side by side or one above the other, never share a colour, at two, three, four or six in a row.
+const APART = [1, 2, 3, 4, 6];
+for (const ids of Object.values(GROUPS)) ids.forEach((id, i) => {
+  const m = MORE[id]; if (!m) return;
+  const near = APART.flatMap((n) => [ids[i - n], ids[i + n]]).map((x) => FIXES[x]?.color || PAINTS[ASIDE[x]]?.[0]);
+  const free = PAINTS.map((_, k) => PAINTS[(k * 4 + i * 3) % PAINTS.length]).find((p) => !near.includes(p[0]));
+  const [color, ink, shade] = PAINTS[ASIDE[id]] || free || PAINTS[i % PAINTS.length], { urls, android } = m;
+  const steps = m.all ? { all: walk(m.all) } : { iphone: walk(m.iphone), google: walk(m.google || android), samsung: walk(m.samsung || android) };
+  const checked = Array.isArray(urls) ? { official: { on: '2026-12-25', urls } } : Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, { version: makers[k], on: '2026-12-25', urls: u }]));
+  FIXES[id] = { color, ink, shade, hand: i % 4, end: m.end, only: m.only, ...steps, checked };
+});
 export const ASK = { color: '#0e7c5a', ink: '#ffffff', shade: '#085a40', hand: 1 };
 
 // The words printed on the phone, only where the maker's own help page shows them in that language. A fix is drawn in a

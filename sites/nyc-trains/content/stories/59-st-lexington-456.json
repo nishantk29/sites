@@ -1,0 +1,50 @@
+{
+ "id": "sub:629",
+ "story": [
+  [
+   "An express stop at last",
+   "For 44 years only local trains stopped here. In August 1959 workers began cutting two new platforms out of the rock beside the express tracks, about 73 feet under Lexington Avenue. The first express train left on November 15, 1962, after a ribbon cutting.",
+   [
+    "map",
+    "nyt"
+   ]
+  ],
+  [
+   "A gift from a store",
+   "Bloomingdale’s, the department store upstairs, paid for the passage under the local tracks. It joined the uptown and downtown platforms and was dedicated on November 11, 1930.",
+   [
+    "wiki",
+    "nyt30"
+   ]
+  ],
+  [
+   "Shoes and coffee cups",
+   "The giant red shoes and yellow coffee mugs on the walls belong to Blooming, a 1996 mosaic by Elizabeth Murray. She said shoes and coffee are part of everyone’s morning and evening trip. The title comes from the name of the store.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "map": [
+   "Geographicus, 1962 Transit Authority leaflet on the new station",
+   "https://www.geographicus.com/P/AntiqueMap/59thexpressstation-irt-1962"
+  ],
+  "nyt": [
+   "The New York Times, IRT Express Stop Opens at 59th St., 1962",
+   "https://www.nytimes.com/1962/11/16/archives/irt-express-stop-opens-at-59th-st-east-side-station-had-been-local.html"
+  ],
+  "wiki": [
+   "Wikipedia, Lexington Avenue/59th Street station",
+   "https://en.wikipedia.org/wiki/Lexington_Avenue/59th_Street_station"
+  ],
+  "nyt30": [
+   "The New York Times, Tunnel Opened by Smith, 1930",
+   "https://www.nytimes.com/1930/11/12/archives/tunnel-opened-by-smith-city-takes-over-lexington-av-cross-ing.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Blooming",
+   "https://mta.info/agency/arts-design/collection/blooming"
+  ]
+ }
+}

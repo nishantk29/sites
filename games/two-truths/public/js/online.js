@@ -2,6 +2,7 @@
 // statements), the clock runs on every phone, and each guesser votes on their own phone, so nobody has to count
 // hands. The room screens (host, join, lobby, room bar, phone settings) come from ../rooms; this file draws the
 // rounds and sends moves. The server checks every move with the same rules (room.js).
+import { cubes, podium } from './art.js';
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
@@ -157,7 +158,8 @@ function promptCard(g) {
   dealt = g.round;
   return h('section', { class: `prompt-card${deal ? ' deal' : ''}`, 'aria-label': 'Prompt' },
     h('p', { class: 'card-kicker' }, g.prompt.category),
-    h('p', { class: 'card-text' }, g.prompt.text));
+    h('p', { class: 'card-text' }, g.prompt.text),
+    cubes());
 }
 
 function writeStep(v, g) {
@@ -201,7 +203,8 @@ function askStep(v, g) {
     title(teller ? 'Answer their questions' : 'Time to ask questions'),
     h('p', { class: 'lede' }, teller ? 'Keep a straight face. Only your phone knows the lie.' : `Ask ${g.tellerName} anything. Only ${g.tellerName} knows the lie.`),
     statementList(g),
-    h('div', { class: 'timer' },
+    h('div', { class: 'prompt-card timer' },
+      h('p', { class: 'card-kicker' }, g.prompt.text),
       h('p', { id: 'clock', class: 'clock', role: 'timer', 'aria-label': 'Time left' }, formatClock(ms)),
       h('div', { class: 'track' }, h('div', { id: 'fill', class: 'fill', style: `transform:scaleX(${ms / (g.seconds * 1000)})` }))),
   ], [
@@ -271,6 +274,7 @@ function doneStep(v, g) {
   return [[
     title('Final standings'),
     h('p', { class: 'lede' }, g.winner || 'The game has ended.'),
+    g.standings ? podium(g.standings) : null,
   ], [
     g.standings ? h('ol', { class: 'list' }, g.standings.map((row) => h('li', {},
       h('span', { class: 'place' }, String(row.place)),

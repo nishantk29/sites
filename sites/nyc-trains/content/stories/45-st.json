@@ -1,0 +1,38 @@
+{
+ "id": "sub:R39",
+ "story": [
+  [
+   "The race to the beach",
+   "The line through here opened on June 22, 1915, with a race. Two trains left Chambers Street in Manhattan for Coney Island by different routes, the West End line and the Sea Beach line. The Sea Beach train got there first.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Shut for dirt",
+   "Trains ran through this station that day, but none stopped. The station was finished, yet a contractor was still using it to carry out dirt. Riders had to wait until September 22, 1915, to use it.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The last mosaics",
+   "The platforms once had walls of white tile and marble. In a renovation finished in 1970, workers covered them with big white blocks. Some of the first mosaics survive upstairs. Look for the arrow signs to the Up Town and Down Town trains.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 45th Street station",
+   "https://en.wikipedia.org/wiki/45th_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT 4th Avenue Line",
+   "https://www.nycsubway.org/wiki/BMT_4th_Avenue_Line"
+  ]
+ }
+}

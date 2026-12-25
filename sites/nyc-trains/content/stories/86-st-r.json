@@ -1,0 +1,57 @@
+{
+ "id": "sub:R44",
+ "story": [
+  [
+   "Yellow Hook",
+   "Bay Ridge was once called Yellow Hook, after the yellow clay in the ground. Then yellow fever broke out, and the name sounded like the disease. In 1853 the villagers picked a new one, from the bay and the ridge above it.",
+   [
+    "cb10",
+    "lpc"
+   ]
+  ],
+  [
+   "A party for the subway",
+   "The subway reached 86th Street on January 15, 1916, and this was the end of the line. The first train carried 600 guests from Manhattan. Bay Ridge spent the day on dancing, a feast and a pageant about its history. The last scene showed Yellow Hook becoming Bay Ridge.",
+   [
+    "heyridge",
+    "wiki"
+   ]
+  ],
+  [
+   "Tiles lost and restored",
+   "The station opened with mosaic tile on its walls. Workers stripped it off in a renovation around 1970. Another renovation, in 2011, restored the mosaic on the walls across the tracks.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Model houses",
+   "The glass mosaic on the mezzanine is Heydays, by Amy Bennett. She built small, detailed models of Bay Ridge houses, made paintings of them, and the mosaic was made from the paintings. Part of it was rearranged in 2021 when the station was made accessible.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "cb10": [
+   "Brooklyn Community Board 10, Bay Ridge",
+   "https://cbbrooklyn.cityofnewyork.us/cb10/about/neighborhoods/bay-ridge"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Bay Ridge Parkway report, 2019",
+   "http://s-media.nyc.gov/agencies/lpc/lp/2631.pdf"
+  ],
+  "heyridge": [
+   "Hey Ridge, on the subway’s 100th birthday, 2016",
+   "https://www.heyridge.com/2016/01/crappy-100th-birthday-bay-ridge-subway"
+  ],
+  "wiki": [
+   "Wikipedia, 86th Street station (BMT Fourth Avenue Line)",
+   "https://en.wikipedia.org/wiki/86th_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Heydays",
+   "https://mta.info/agency/arts-design/collection/heydays"
+  ]
+ }
+}

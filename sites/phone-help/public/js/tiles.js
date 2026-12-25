@@ -2,6 +2,8 @@
 // [drawing, x, y, size, turn] on a field 276 wide whose middle is 138, 132.
 import { big, props as P } from './props.js';
 import { cardFront } from './draw.js';
+import { MORE } from './more.js';
+import { draw } from './shows.js';
 
 const WHITE = '#fff', INK = '#17162b';
 const slash = (c, edge) => `<path d="M-78-78L78 78" stroke="${edge}" stroke-width="40"/><path d="M-78-78L78 78" stroke="${c}" stroke-width="17" stroke-linecap="round"/>`;
@@ -30,4 +32,10 @@ export const TILES = {
   ai: [[P.bubble(WHITE, big('gem', 84, '#6a45d8')), 128, 106, 1.150], [P.person('#8a5a3b', '#1d3fa6'), 226, 214, 0.6]],
   talk: [[big('mic', 170, WHITE), 100, 134, 1], [P.sound('#ffc64a'), 196, 134, 1.050]],
 };
-export const tile = (id) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 264" aria-hidden="true" focusable="false"><circle cx="138" cy="132" r="128" fill="var(--shade)" opacity=".6"/>${TILES[id].map(([d, x, y, s = 1, r = 0]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${d}</g>`).join('')}</svg>`;
+// The answers in more.js: a big drawing, and a small one on a round of the darker colour, turned a little each time.
+const made = (id, ink) => {
+  const [a, b] = MORE[id].tile.split(' '), turn = [-7, 6, -4, 8][id.length % 4];
+  return b ? `<g transform="translate(112 112) rotate(${turn})">${draw(a, 176, ink, 'var(--shade)')}</g><g transform="translate(212 204)"><circle r="54" fill="${ink}"/>${draw(b, 66, 'var(--c)', ink)}</g>` : `<g transform="translate(138 132) rotate(${turn})">${draw(a, 206, ink, 'var(--shade)')}</g>`;
+};
+const frame = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 264" aria-hidden="true" focusable="false"><circle cx="138" cy="132" r="128" fill="var(--shade)" opacity=".6"/>${inner}</svg>`;
+export const tile = (id, ink = INK) => frame(TILES[id] ? TILES[id].map(([d, x, y, s = 1, r = 0]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${d}</g>`).join('') : made(id, ink));

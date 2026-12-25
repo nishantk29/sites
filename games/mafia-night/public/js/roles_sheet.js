@@ -7,6 +7,7 @@ import { roleGuide } from './role_guide.js';
 import { DEFAULT_RULES } from './engine.js';
 import { ico } from './art.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { TYPE_ORDER, typeOf, TEAM_TITLE } from './role-types.js';
 import { S, esc, store } from './state.js';
 import { HIDDEN_SETUP_SHOWS_BALANCE, HIDDEN_CHIP_LABEL, ROLES_BLURB_MAX, ROLES_GATE_KEY } from './config-defaults.js';
@@ -86,7 +87,7 @@ export function rolesPanel(m, { gate = false, button = 'See my role', openId = n
   const foot = m.hidden ? '' : '<p class="rs-foot">This is what’s in the game, not who has what. Tap a role for its full rules.</p>';
   const act = gate ? `<button type="button" class="f-btn f-btn--primary" data-a="seeRoles">${esc(button)}</button>` : `<button type="button" class="f-btn f-btn--primary" data-a="closeRoles">Close</button>`;
   const inner = `<div class="sheet-grab"></div>
-    <h2 class="f-sheet__title sheet-title" id="roles-title">Roles in this game</h2>${lead}<div class="rs-body">${body}${foot}</div><div class="rs-act">${act}</div>`;
+    <div class="rs-top">${gate ? town() : ''}<h2 class="f-sheet__title sheet-title" id="roles-title">Roles in this game</h2>${lead}</div><div class="rs-body">${body}${foot}</div><div class="rs-act">${act}</div>`;
   return gate
     ? `<div class="roles-gate" role="dialog" aria-modal="true" aria-labelledby="roles-title" data-gate>${inner}</div>`
     : `<div class="sheet-bg" data-a="closeRoles"><div class="sheet roles-sheet is-entering" role="dialog" aria-modal="true" aria-labelledby="roles-title" data-stop>${inner}</div></div>`;

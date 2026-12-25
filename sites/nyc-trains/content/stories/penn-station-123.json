@@ -1,0 +1,62 @@
+{
+ "id": "sub:128",
+ "story": [
+  [
+   "Eight blocks long",
+   "This station opened on June 3, 1917, before the rest of its line was finished. A shuttle ran only eight blocks, from Times Square to here, in two minutes. Piles of building rubble were still lying around. Trains began running farther south on July 1, 1918.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The name",
+   "Penn is short for Pennsylvania. The Pennsylvania Railroad picked the name Pennsylvania Station for its great new terminal on March 1, 1909. The building opened to the public on November 27, 1910, and more than 100,000 people came to look around.",
+   [
+    "pbs"
+   ]
+  ],
+  [
+   "The station that vanished",
+   "Workers began tearing down the old Penn Station on October 28, 1963. Diana Al-Hadid’s glass mosaic from 2018, near the turnstiles, shows its huge hall. The picture seems to drip and fade. Another of her mosaics, from 2023, shows the clock that hung there.",
+   [
+    "pbs",
+    "art",
+    "clock"
+   ]
+  ],
+  [
+   "Animals on the platform",
+   "The artist Elizabeth Grajales came through here on shopping trips as a child and found the station dull. In 1998 she gave it ceramic mosaics of wild animals. One has a pair of lions with birds, and the Hudson River and its cliffs behind them.",
+   [
+    "animals"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, June 4, 1917",
+   "https://www.nytimes.com/1917/06/04/archives/open-subway-spur-to-34th-street-pennsylvania-station-now-accessible.html"
+  ],
+  "wiki": [
+   "Wikipedia, 34th Street-Penn Station (IRT)",
+   "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Penn_Station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "pbs": [
+   "PBS American Experience, The Construction of Penn Station",
+   "https://www.pbs.org/wgbh/americanexperience/features/the-rise-and-fall-of-penn-station-construction-penn-station"
+  ],
+  "art": [
+   "MTA Arts & Design, The Arches of Old Penn Station",
+   "https://mta.info/agency/arts-design/collection/arches-of-old-penn-station"
+  ],
+  "clock": [
+   "MTA Arts & Design, The Time Telling",
+   "https://www.mta.info/agency/arts-design/collection/time-telling"
+  ],
+  "animals": [
+   "MTA Arts & Design, When the Animals Speak",
+   "https://mta.info/agency/arts-design/collection/when-animals-speak"
+  ]
+ }
+}

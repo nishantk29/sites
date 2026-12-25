@@ -1,6 +1,7 @@
 // Plays one step: a clock, a hand and a screen. frame(t) draws any moment, so the same code gives the film, the pause, the
 // still picture for reduced motion, and a recording.
 import { W, H, screens, phone, shadow, hand, cardFront, cardBack, icon, BUTTONS } from './draw.js';
+import { show } from './shows.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => 1 - (1 - v) ** 3;
@@ -21,7 +22,7 @@ function moment(keys, t) {
 
 // step: from fixes.js. look: the fix (its colours and hand). ctx: { os, rtl, uiRtl, say, sample }.
 export function scene(stage, step, look, ctx) {
-  const [name, args] = step.on;
+  const name = step.on[0], args = step.on[1].show ? show(step.on[1].show) : step.on[1];
   const s = screens[name](ctx, args);
   const next = step.to && screens[step.to[0]](ctx, step.to[1]);
   const friend = step.then === 'rings' && screens.call(ctx, { friend: true });
@@ -134,7 +135,7 @@ export function scene(stage, step, look, ctx) {
   Object.assign(acts, {
     story: () => { const groups = [['props', story.layers], ['tops', story.tops || []]].map(([q, list]) => [[...(($(q) && $(q).querySelectorAll(':scope > [data-part]')) || [])], list]); return { dur: story.dur, pose: story.pose, y: story.y, x: 0, low: story.low, frame(t) {
       for (const [els, list] of groups) list.forEach(([, keys], i) => { const [x, y, sc, r, o] = moment(keys, t); els[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${Math.max(0.001, sc).toFixed(3)})`); els[i].setAttribute('opacity', clamp(o).toFixed(2)); });
-      if (story.hand) { const [x, y] = moment(story.hand, t), at = story.tap; place(x, y, -26, at ? seg(t, at - 150, at) - seg(t, at + 200, at + 350) : 0); if (at) { const [rx, ry] = moment(story.hand, at); ripple(rx, ry, clamp((t - at) / 600)); } }
+      if (story.hand) { const taps = [story.tap || []].flat(), [x, y] = moment(story.hand, t), at = taps.filter((n) => t >= n - 150).pop(); place(x, y, -26, at ? seg(t, at - 150, at) - seg(t, at + 200, at + 350) : 0); if (at) { const [rx, ry] = moment(story.hand, at); ripple(rx, ry, clamp((t - at) / 600)); } }
       if (story.level) { const v = seg(t, ...story.level), h = 28 + 118 * v; set('level', 'y', 78 - h); set('level', 'height', h); set('level', 'fill', v > 0.35 ? '#1fc77e' : v > 0.12 ? '#ffb81c' : '#e3342f'); }
       if (story.minute) set('minute', 'transform', `rotate(${180 * seg(t, ...story.minute, (v) => v)})`);
       if (story.lift) { const v = seg(t, story.lift[0], story.lift[1]) - (story.lift[2] ? seg(t, story.lift[2], story.lift[2] + 300) : 0); set('lid', 'transform', story.lift[2] ? `rotate(${-38 * v} -56 -34)` : `translate(0 ${-52 * v})`); set('buds', 'transform', `translate(0 ${-22 * v})`); }

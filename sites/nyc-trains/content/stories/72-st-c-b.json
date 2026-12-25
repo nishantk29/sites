@@ -1,0 +1,47 @@
+{
+ "id": "sub:A22",
+ "story": [
+  [
+   "One train above another",
+   "Uptown trains stop on the upper level and downtown trains stop below them. The builders stacked the tracks this way from 72nd to 103rd Street. All the buildings are on the west side of Central Park West, so stairs were needed on only that side.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "The missing exit",
+   "The station once had a third exit, at 71st Street. During the 2018 repairs, workers opened it up again and used it to haul out rubble. Then they sealed the street stairs and closed the staircase between the platforms.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Yoko Ono’s sky",
+   "Six mosaics by Yoko Ono show clouds in a blue sky, with handwritten messages such as \"Remember\" and \"Imagine Peace\". They were installed in 2018, near her home. She also created Strawberry Fields, the nearby memorial to her late husband, John Lennon.",
+   [
+    "art",
+    "rag",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, The IND 8th Avenue Lines, 2026",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 72nd Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/72nd_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, SKY",
+   "https://mta.info/agency/arts-design/collection/sky"
+  ],
+  "rag": [
+   "West Side Rag, on the station's reopening, 2018",
+   "https://www.westsiderag.com/2018/10/04/72nd-street-subway-station-reopens-with-yoko-ono-sky-mosaic"
+  ]
+ }
+}

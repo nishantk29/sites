@@ -1,0 +1,46 @@
+{
+ "id": "sub:R21",
+ "story": [
+  [
+   "The store next door",
+   "Wanamaker’s was a big department store beside this station. Glass doors on the platform opened right into its basement, so shoppers could go in without climbing to the street. The station had opened on September 4, 1917, as part of the first piece of the subway under Broadway.",
+   [
+    "report",
+    "wiki"
+   ]
+  ],
+  [
+   "The flood",
+   "On July 14, 1956, the empty Wanamaker’s building caught fire while it was being torn down. Firefighters poured on 50 million gallons of water, and it filled the basement. Workers piled sandbags against the glass doors in this station. Late on Sunday the doors burst, and water flooded in.",
+   [
+    "report",
+    "nyt"
+   ]
+  ],
+  [
+   "Forty round windows",
+   "Timothy Snell’s mosaics show the streets above in 40 circles, like portholes on a ship. Look for Grace Church, Cooper Union and the arch in Washington Square. A cyclist appears in several of them. Snell called the work Broadway Diary. It dates from 2002.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "report": [
+   "New York City Transit Authority, Annual Report 1956-1957",
+   "https://images.cf.nycsubway.org/images/pdf/nyct_annual_report_1957.pdf"
+  ],
+  "nyt": [
+   "The New York Times, July 17, 1956",
+   "https://www.nytimes.com/1956/07/17/archives/bmt-tieup-ended-full-irt-repairs-may-take-3-weeks-train-stalled-by.html"
+  ],
+  "wiki": [
+   "Wikipedia, Eighth Street-New York University station",
+   "https://en.wikipedia.org/wiki/Eighth_Street%E2%80%93New_York_University_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Broadway Diary",
+   "https://mta.info/agency/arts-design/collection/broadway-diary"
+  ]
+ }
+}

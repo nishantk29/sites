@@ -16,7 +16,7 @@ The other nine battles (Red Cliffs, Agincourt, First Panipat, Siege of Malta, Au
 
 Plain HTML, CSS and ES modules. No framework and no bundler.
 
-- `public/js/engine/`: the shared player. `timeline.js` (where every unit is at any moment; pure and tested), `camera.js`, `gl.js` (WebGL2 tiles with shadows) and `player.js` (clock, camera, controls, name tags).
+- `public/js/engine/`: the shared player. `timeline.js` (where every unit is at any moment; pure and tested), `camera.js`, `gl.js` (WebGL2 tiles with shadows) `player.js` (clock, camera, controls, name tags) and `moment.js` (the one stretch of each battle that is drawn a second time, close up, in the material of its home page picture; `notes/moments.md` lists all ten and what was arranged in each).
 - `public/js/<slug>/`: one battle. `battle.js` is the history (units, keyframes, chapters), the art file draws it, `main.js` mounts the player.
 - `battles.mjs`: the list of ten, with each one's age, place and map position. The home page is built from it.
 - `pages/*.mjs` and `build.mjs`: the pages are written to `public/` by `node pages.mjs`. Then `npm run sync-ds` at the repo root fills the shared top bar and footer.
@@ -27,12 +27,12 @@ Plain HTML, CSS and ES modules. No framework and no bundler.
 
 Gettysburg, Ayacucho, Panipat and Malta have draft translations. `public/` holds English only; a deploy builds `dist/` (public plus the translated pages) and serves that. Each translated page says no native speaker has read it.
 
-- `i18n/languages.json`: the 50 languages, from Unicode CLDR 49 by estimated speakers, one entry per written form (the spoken Arabics share `ar`).
+- `scripts/i18n/languages.json` (at the repo root): the 50 languages, from Unicode CLDR 49 by estimated speakers, one entry per written form (the spoken Arabics share `ar`).
 - `i18n/<battle>/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count; `node scripts/i18n-build.mjs <folder>` warns too.
 - `node scripts/i18n-strings.mjs gettysburg` lists a page's English strings.
 - `node scripts/i18n-build.mjs <folder>` writes a copy of the site with `/<code>/<battle>/` pages, a language switcher and search-engine tags.
 - Adding a language is data only: one JSON file (and its row, if it is not one of the 50). Read a sample back against the English before using it.
-- Fonts: the battle's own faces wherever they cover the script. Arabic, Devanagari and Chinese get Noto (serif for reading text, sans for controls) joined to the same family names for those letters only, so weights and digits match English and only the script on screen downloads. After changing a translation, `python3 scripts/i18n-fonts.py <download folder>` (needs `fonttools` and `brotli`) rebuilds `i18n/client/fonts/`.
+- Fonts: the battle's own faces wherever they cover the script. Devanagari and Chinese get Noto (serif for reading text, sans for controls) and Arabic gets Amiri (some engines misplace the dots of Noto Arabic), joined to the same family names for those letters only, so weights and digits match English and only the script on screen downloads. After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` (needs `fonttools` and `brotli`) rebuilds `scripts/i18n/client/fonts/` (shared by every translated site).
 - Not translated on purpose: titles of sources, and the names lettered into the painted ground.
 
 ## Run it

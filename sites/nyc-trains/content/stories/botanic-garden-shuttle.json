@@ -1,0 +1,74 @@
+{
+ "id": "sub:S04",
+ "story": [
+  [
+   "Named for a brewery",
+   "The first station was a few blocks south and was called Consumers Park, after a brewery with a hotel and gardens. The brewery stopped working in 1918. The station was renamed Botanic Garden in 1919, then replaced by this one in 1928.",
+   [
+    "bpl",
+    "wiki",
+    "shut"
+   ]
+  ],
+  [
+   "The oldest tunnel",
+   "Just north of the platforms, the tracks go through a brick tunnel under Eastern Parkway. It was built in 1878 for a steam railroad that took people to Coney Island. It is the oldest tunnel the subway still uses.",
+   [
+    "lj",
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Saved from closing",
+   "By the 1990s, the line was falling apart, and the city thought about closing it. Neighbors fought to keep it. The line was rebuilt for $74 million and reopened on October 18, 1999, three months early. The free transfer to the 2, 3, 4 and 5 trains was new.",
+   [
+    "mta1",
+    "news",
+    "wiki"
+   ]
+  ],
+  [
+   "Fences like plants",
+   "The tall, wavy metal fences at the street entrance are “IL7/Square,” made by Millie Burns in 1999. Burns drew the shapes from the trees, shrubs and vines of the neighborhood. The Brooklyn Botanic Garden is two blocks away.",
+   [
+    "mta2",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "bpl": [
+   "Brooklyn Public Library, The nine lives of the Franklin Avenue Shuttle",
+   "https://www.bklynlibrary.org/blog/2026/02/24/nine-lives-franklin"
+  ],
+  "wiki": [
+   "Wikipedia, Botanic Garden station",
+   "https://en.wikipedia.org/wiki/Botanic_Garden_station_(BMT_Franklin_Avenue_Line)"
+  ],
+  "shut": [
+   "Wikipedia, Franklin Avenue Shuttle",
+   "https://en.wikipedia.org/wiki/Franklin_Avenue_Shuttle"
+  ],
+  "lj": [
+   "LJ News Opinions, Franklin Ave. Shuttle returns to full service, 2024",
+   "https://ljnewsopinions.com/franklin-ave-shuttle-returns-to-full-service-after-st-marks-ave-bridge-replacement"
+  ],
+  "fny": [
+   "Forgotten New York, The lore of the Franklin Avenue Shuttle",
+   "https://forgotten-ny.com/1998/10/franklin-avenue-shuttle-the-city-has-closed-this-line-for-reconstruction-but-while-it-was-open-it-was-probably-the-most-decrepit-route-in-the-city-here-are-some-pictures-from-just-before-the-renov"
+  ],
+  "mta1": [
+   "MTA, New Franklin Avenue Shuttle Makes Early Debut, 1999",
+   "https://web.archive.org/web/20160729142557/http://www.mta.info/press-release/mta-headquarters/new-franklin-avenue-shuttle-makes-early-debut"
+  ],
+  "news": [
+   "New York Daily News, New Franklin Ave. shuttle reopens, 1999",
+   "https://www.nydailynews.com/1999/10/19/new-franklin-ave-shuttle-reopens-after-74m-overhaul"
+  ],
+  "mta2": [
+   "MTA Arts & Design, IL7/Square",
+   "https://www.mta.info/agency/arts-design/collection/il7-square"
+  ]
+ }
+}

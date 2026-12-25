@@ -1,5 +1,6 @@
 // Setup carousel, presets page and customize page: markup only. app.js owns state, events and sending.
 // Everything returns HTML strings; every user-supplied string goes through esc().
+import { court, seatingArt } from './art.js';
 import { ROLES, MIN_PLAYERS, MAX_PLAYERS, EVIL_COUNT, QUEST_SIZES } from './rules.js';
 import { SETUP_STEPS } from './config-defaults.js';
 import { SEATING, SEATING_IDS, seatingLabel, nextLabel } from './setup.js';
@@ -33,6 +34,9 @@ export function progress(step) {
   return `<div class="cs-top">${step > 0 ? `<button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="csBack">${CHEV_L}Back</button>` : '<span></span>'}<div class="cs-prog"><ol>${dots}</ol><span>${step + 1} of ${SETUP_STEPS.length}</span></div></div>`;
 }
 
+// Each step is a picture on the field (lead) with the choices under it, or beside it on a laptop (rest).
+const pane = (lead, rest) => `<div class="cs-lead field">${lead}</div><div class="cs-rest">${rest}</div>`;
+const shields = (roles, { glyph, esc }) => { const c = countsOf(roles); return court(ROLE_ORDER.filter((id) => c.has(id)).map((id) => ({ side: ROLES[id].side, icon: glyph(ROLES[id].icon), name: esc(ROLES[id].name), note: c.get(id) > 1 ? `×${c.get(id)}` : '' })), 'Roles'); };
 const hd = (t, sub, esc) => `<div class="cs-head"><h1 class="cs-h" tabindex="-1" id="cs-h">${esc(t)}</h1>${sub ? `<p class="cs-sub">${esc(sub)}</p>` : ''}</div>`;
 
 // ---- step 1: Players
@@ -41,44 +45,33 @@ const hd = (t, sub, esc) => `<div class="cs-head"><h1 class="cs-h" tabindex="-1"
 function stepPlayers(c) {
   const { v, esc, ui, draft } = c;
   const n = v.players.filter((p) => !p.watch).length;
-  return `${hd('Who’s playing?', '', esc)}
-    <div class="rm rm-step">
-      <div class="rm-slot" data-slot="code"></div>
+  return pane(`${hd('Who’s playing?', '', esc)}<div class="rm rm-step"><div class="rm-slot" data-slot="code"></div></div>`, `<div class="rm rm-step">
       <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
       <div class="rm-slot" data-slot="players"></div>
       <p class="rm-status" id="cs-why" role="status">${esc(c.status)}</p>
       <div class="cs-add"><input id="cs-name" class="f-input" data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" enterkeyhint="done" autocomplete="off" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="addSeat">Add</button></div>
     <p class="cs-callout">${ui('phone')} A name you add here plays on this phone.</p>
-    </div>
-    <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
+    <div class="rm-slot" data-slot="leave"></div></div>`);
 }
 
 // ---- step 2: Preset
-export function presetCard(p, n, c, current) {
-  const { esc, glyph } = c;
-  const mix = p.mix(n) || p.mix(p.min) || [];
-  return `<article class="cs-vellum"><div class="cs-vhead"><h2>${esc(p.name)}</h2><span class="cs-diff">${p.difficulty} ${pips(p.difficulty)}</span></div>
-    <p>${esc(p.vibe)}</p>${tokens(mix, glyph)}
-    <p class="cs-small">${current.list?.error ? esc(current.list.error) : `${n - EVIL_COUNT[n]} Loyal and ${EVIL_COUNT[n]} Evil, as the rules set for ${n} players.`}</p></article>`;
-}
 function stepPreset(c) {
   const { esc, glyph, st, n } = c;
   const p = st.preset; const nn = Math.max(MIN_PLAYERS, Math.min(10, n));
-  let card;
-  if (p) card = presetCard(p, nn, c, st);
-  else card = `<article class="cs-vellum"><div class="cs-vhead"><h2>Custom setup</h2></div><p>Your own mix of roles.</p>${tokens(st.list.roles || [], glyph)}<p class="cs-small">${st.list.error ? esc(st.list.error) : `${nn - EVIL_COUNT[nn]} Loyal and ${EVIL_COUNT[nn]} Evil, as the rules set for ${nn} players.`}</p></article>`;
   const roles = st.list.roles || [];
-  return `${hd('Pick the roles', `For ${n} ${plural(n, 'player', 'players')}`, esc)}${card}
-    <div class="cs-links"><button type="button" class="cs-link big" data-a="presetsOpen">Change preset ${CHEV}</button><button type="button" class="cs-link big" data-a="customize">Customize ${CHEV}</button></div>
-    ${roles.length ? roleRows(roles, glyph, esc) : ''}`;
+  const sides = `${nn - EVIL_COUNT[nn]} Loyal and ${EVIL_COUNT[nn]} Evil`;
+  return pane(`${hd('Pick the roles', '', esc)}${shields(roles, c)}
+      <div class="cs-pick"><h2>${p ? esc(p.name) : 'Custom setup'}</h2><p>${p ? esc(p.vibe) : 'Your own mix of roles.'}</p><p class="cs-small">${st.list.error ? esc(st.list.error) : `${p ? `${p.difficulty}. ` : ''}${sides} for ${nn} players.`}</p></div>`,
+  `<div class="cs-links"><button type="button" class="f-btn f-btn--secondary" data-a="presetsOpen">Change preset</button><button type="button" class="f-btn f-btn--secondary" data-a="customize">Customize</button></div>
+    ${roles.length ? roleRows(roles, glyph, esc) : ''}`);
 }
 
 // ---- step 3: Seating
 function stepSeating(c) {
   const { esc, ui, seating, v } = c;
   const ico = { own: 'phone', one: 'user', mixed: 'cards' };
-  return `${hd('How is everyone playing?', '', esc)}<div class="cs-opts" role="radiogroup" aria-label="How everyone plays">${SEATING_IDS.map((id) => `<button type="button" role="radio" aria-checked="${seating === id}" class="cs-opt ${seating === id ? 'on' : ''}" data-a="seating" data-v="${id}"><span class="cs-oi">${ui(ico[id])}</span><span class="cs-t"><b>${SEATING[id].label}</b><span>${SEATING[id].blurb}</span></span><span class="cs-radio" aria-hidden="true"></span></button>`).join('')}</div>
-    ${seating === 'mixed' ? '<p class="cs-callout">Mixed uses real cards for roles, votes and quest cards. People on their own phones still see the board.</p>' : ''}`;
+  return pane(`${hd('How is everyone playing?', '', esc)}${seatingArt(seating)}`, `<div class="cs-opts" role="radiogroup" aria-label="How everyone plays">${SEATING_IDS.map((id) => `<button type="button" role="radio" aria-checked="${seating === id}" class="cs-opt ${seating === id ? 'on' : ''}" data-a="seating" data-v="${id}"><span class="cs-oi">${ui(ico[id])}</span><span class="cs-t"><b>${SEATING[id].label}</b><span>${SEATING[id].blurb}</span></span><span class="cs-radio" aria-hidden="true"></span></button>`).join('')}</div>
+    ${seating === 'mixed' ? '<p class="cs-callout">Mixed uses real cards for roles, votes and quest cards. People on their own phones still see the board.</p>' : ''}`);
 }
 
 // ---- step 4: Review and deal
@@ -88,11 +81,9 @@ function stepDeal(c) {
   const who = names.length > 3 ? `${esc(names.slice(0, 3).join(', '))} and ${names.length - 3} more` : esc(names.join(', '));
   const preset = st.preset ? st.preset.name : 'Custom setup';
   const row = (k, val, step) => `<li class="cs-sum"><span class="cs-k">${k}</span><span class="cs-v">${val}</span><button type="button" class="cs-link" data-a="csGo" data-s="${step}" aria-label="Edit ${k.toLowerCase()}">Edit</button></li>`;
-  return `${hd('Ready to deal?', '', esc)}
-    <p class="cs-roomline">Room <b>${esc(v.code)}</b></p>
+  return pane(`${hd('Ready to deal?', '', esc)}${c.table()}`, `
     <ul class="cs-sums">${row('Players', `${names.length}: ${who}`, 0)}${row('Roles', esc(preset), 1)}${row('Seating', esc(seatingLabel(seating, v.players)), 2)}</ul>
-    ${st.list.roles ? `<div class="cs-mini"><span>Roles in this game</span>${tokens(st.list.roles, glyph, 8)}</div>` : ''}
-    <details class="cs-adv" data-adv ${advanced ? 'open' : ''}><summary><span>Advanced</span><small>${esc(c.advSummary)}</small></summary><div class="cs-adv-body">${advancedHtml}</div></details>`;
+    <details class="cs-adv" data-adv ${advanced ? 'open' : ''}><summary><span>Advanced</span><small>${esc(c.advSummary)}</small></summary><div class="cs-adv-body">${advancedHtml}</div></details>`);
 }
 
 // The whole carousel for the host. ctx: { v, S, esc, ui, glyph, st, step, seating, advanced, advancedHtml, advSummary, draft, link, dir }
@@ -119,10 +110,9 @@ export function presetsPage(c) {
   const rec = PRESETS[0];
   const rest = PRESETS.slice(1);
   return `<section class="cs cs-page" aria-label="Presets"><div class="cs-top"><button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
-    <div class="cs-view"><div class="cs-card">${hd('Presets', `${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.`, esc)}
-    <h2 class="pr-group">Recommended for ${n}</h2><ul class="pr-list">${presetRow(rec, n, c, pickedId === rec.id)}</ul>
+    <div class="cs-view"><div class="cs-card">${pane(`${hd('Presets', `${n} ${plural(n, 'player', 'players')}. Tap one to see what it sets.`, esc)}${shields(c.st.list.roles || [], c)}`, `<h2 class="pr-group">Recommended for ${n}</h2><ul class="pr-list">${presetRow(rec, n, c, pickedId === rec.id)}</ul>
     <h2 class="pr-group">Built in</h2><ul class="pr-list">${rest.map((p) => presetRow(p, n, c, pickedId === p.id)).join('')}</ul>
-    ${saved.length ? `<h2 class="pr-group">Saved on this phone</h2><ul class="pr-list">${c.savedList.map((p) => presetRow(p, n, c, pickedId === p.id)).join('')}</ul><p class="cs-callout">Saved presets stay on this phone only.</p>` : ''}</div></div></section>`;
+    ${saved.length ? `<h2 class="pr-group">Saved on this phone</h2><ul class="pr-list">${c.savedList.map((p) => presetRow(p, n, c, pickedId === p.id)).join('')}</ul><p class="cs-callout">Saved presets stay on this phone only.</p>` : ''}`)}</div></div></section>`;
 }
 
 // The preview sheet body (outside #app, so it is built once and static).
@@ -137,9 +127,8 @@ export function previewBody(p, n, { esc, glyph }) {
 export function customizePage(c) {
   const { esc, n, steppers, draft, st } = c;
   return `<section class="cs cs-page" aria-label="Customize"><div class="cs-top"><button type="button" class="f-btn f-btn--secondary sm cs-back" data-a="presetsBack">${CHEV_L}Back</button></div>
-    <div class="cs-view"><div class="cs-card">${hd('Customize', `For ${n} ${plural(n, 'player', 'players')}. Turn roles on or off.`, esc)}
-    <div class="cs-add cs-save"><input class="f-input" data-i="presetName" maxlength="24" placeholder="Name this setup" aria-label="Name this setup" autocomplete="off" value="${esc(draft.presetName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="savePreset" ${st.list.error ? 'aria-disabled="true"' : ''}>Save preset</button></div>
+    <div class="cs-view"><div class="cs-card">${pane(`${hd('Customize', `For ${n} ${plural(n, 'player', 'players')}. Turn roles on or off.`, esc)}${shields(st.list.roles || [], c)}`, `<div class="cs-add cs-save"><input class="f-input" data-i="presetName" maxlength="24" placeholder="Name this setup" aria-label="Name this setup" autocomplete="off" value="${esc(draft.presetName || '')}"><button type="button" class="f-btn f-btn--secondary" data-a="savePreset" ${st.list.error ? 'aria-disabled="true"' : ''}>Save preset</button></div>
     ${steppers}
-    <p class="cs-callout">Saved presets stay on this phone only.</p></div></div>
+    <p class="cs-callout">Saved presets stay on this phone only.</p>`)}</div></div>
     <div class="cs-dock"><button type="button" class="f-btn f-btn--primary cs-go" data-a="presetsBack">Done</button></div></section>`;
 }

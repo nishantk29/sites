@@ -1,6 +1,7 @@
 // Table Questions in a room: every phone at the table shows the same card. Anyone can tap Next question, Pass or
 // Pick someone; the Host changes the level. Keep saves to this phone only. The room screens (host, join, lobby,
 // room bar, phone settings) come from ../rooms; this file draws the cards and sends taps.
+import { levelArt } from './art.js';
 import { codeFromLink, roomClient } from '../rooms/client.js';
 import { h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, settingsPanel } from '../rooms/lobby.js';
 import * as device from '../rooms/device.js';
@@ -177,7 +178,7 @@ function play(v) {
   const lead = [
     // A sheet (Change level, Room) brings its own heading, so the page heading is only there for the cards.
     sheet ? null : h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
-    h('article', { class: 'f-box qcard' }, question),
+    h('article', { class: 'f-box qcard', 'data-level': g.level }, question, levelArt(g.level)),
   ];
   let side;
   if (sheet === 'level') side = levelSheet(g, host);

@@ -1794,12 +1794,12 @@
     },
     {
       "id": "R-201",
-      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.",
+      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion).",
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
       "check": null,
       "status": "gap",
-      "note": ""
+      "note": "Done in Ayacucho, Cannae, Gettysburg and Red Cliffs. Agincourt, Panipat, Malta, Austerlitz, Adwa and Midway still have their first soldiers."
     },
     {
       "id": "R-202",
@@ -1943,6 +1943,186 @@
       "scope": "all",
       "check": null,
       "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-218",
+      "rule": "Phone Help: every fix is a moving picture checked against the maker's own help page with its date, no step erases the phone, and every language has every sentence",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-219",
+      "rule": "Phone Help: the search understands misspelled and mixed-language questions in every language it offers, and a question with no pictures leads to an AI app with the question ready to copy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-220",
+      "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-221",
+      "rule": "Phone Help: a question about a scam, a link, an account or a password is not sent to a phone fix, every answer shows or links to a safety lesson, and the search is scored on questions it never learned from",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-222",
+      "rule": "Phone Help: once live, a question may go to Cloudflare to be matched by meaning (owner yes), with numbers, codes and addresses taken out first, a note beside the box that says so, nothing kept, and the search on the phone answering whenever that fails",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/meaning.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-223",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-224",
+      "rule": "Phone Help: matching by meaning stays off until it knows every answer and stays inside the free allowance",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/meaning.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-225",
+      "rule": "Phone Help: every page in a translated language says that no native speaker has read it yet",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-226",
+      "rule": "No install pop-up on Game Night or any game",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/buttons.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-228",
+      "rule": "Battles: each of the ten battles has one deciding moment, drawn a second time close up in the material of its picture on the home page. No two use the same material or trick; it comes from the battle's own units and clock, Next lands inside it, one sentence beside it says what it shows, and notes/moments.md records what was arranged.",
+      "source": "owner ask 2026-12-24 7:15 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/moment.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-229",
+      "rule": "NYC Trains learn pages: every fact about a train or station carries a source and a checked date, and a train is never presented as the actual one unless the live feed names it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/learn.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-230",
+      "rule": "The homepage shows the Manuals library size live, never a number typed or built into the page.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-231",
+      "rule": "The homepage shows each site from that site's own card (card.json): words, colours, type and art; a card that no longer matches its site fails the checks",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/site-cards.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-232",
+      "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-233",
+      "rule": "Every site has an Arsenal surprise of its own: on Manuals, a search for Arsenal opens a hidden manual for the unbeaten season",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/football.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-234",
+      "rule": "Front Room: party games on one TV with every phone as the controller. A group joins by room code, plays any of its games to the end and plays again; a phone that drops out comes back to its seat.",
+      "source": "owner ask 2026-12-21, 2026-12-25",
+      "scope": "all",
+      "check": "games/front-room/test/e2e/party.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-235",
+      "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/front-room/test/room.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-236",
+      "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-237",
+      "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
       "note": ""
     }
   ]
