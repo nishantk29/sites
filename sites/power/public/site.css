@@ -28,10 +28,6 @@
   --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
   --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}
 
-/* the shared top bar, in this site's hand: a thin rule under it and the name in the serif */
-.nk-top{border-bottom-width:1px;border-bottom-color:var(--rule)}
-/* The shared top bar keeps the family wordmark, so the logo reads the same on every site. */
-.nk-top__name{font-family:"Geist",system-ui,sans-serif;font-weight:700}
 /* One gap above the footer (the body's), not the page's, the footer's and the body's stacked up. */
 .nk-textpage{padding-bottom:0}
 /* The sign-off in the site's own face here (the games keep the serif). */
@@ -325,24 +321,9 @@ main .wnd-chart,main .sol-svg{background:none;border:0;border-radius:0}
 
 /* top and foot */
 .nk-top,.nk-foot{background:var(--brand);color:var(--on-brand);--ink:#fff;--ink-2:#e6f3ee;--ink-3:#c4e4d9;--nk-ground-ink:#fff;--link:#fff;--bg:var(--brand)}
-/* the top is one piece with what is under it: the same colour, no strip and no line, the name large */
-.nk-top{border:0;backdrop-filter:none}
-.nk-top .nk-top__name{font-family:var(--font-display);font-size:var(--fs-title2);font-weight:800}
 body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--nk-ground-ink:#0f141b;--link:#0f141b;--bg:var(--tint)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}}
 :root[data-theme="dark"] body[data-tint] .nk-top{color:#eceef1;--ink:#eceef1;--ink-2:#c9ced6;--ink-3:#aab1bc;--nk-ground-ink:#eceef1;--link:#eceef1}
-/* the close: one quiet row on the brand green with a fine rule above it; the sign-off keeps Power's heading face, small */
-.nk-foot{border:0;margin:0}
-.nk-foot .nk-foot__in{position:relative}
-.nk-foot .nk-foot__in::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgb(255 255 255 / .28)}
-.nk-foot a{color:var(--on-brand)}
-.nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700;font-size:var(--fs-body)}
-/* Settings sits in the same row, after Credits; the shared footer's note line is moved up beside it */
-.nk-foot .nk-foot__note{flex:0 0 auto;order:1;margin:0 auto 0 var(--s5);font-size:var(--nk-fs-small)}
-.nk-foot .nk-foot__made{order:2}
-@media (max-width:739px){.nk-foot .nk-foot__made{font-size:var(--fs-sub)}.nk-foot .nk-foot__note{margin-left:var(--s4)}}
-.nk-foot .nk-foot__note a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--on-brand);font-weight:var(--nk-w-bold);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* pages run edge to edge, so colour can; words keep to the measure */
 .page{width:100%;padding:0}

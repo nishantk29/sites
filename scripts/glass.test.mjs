@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const sites = fs.readdirSync(path.join(ROOT, 'sites')).filter((s) => fs.existsSync(path.join(ROOT, 'sites', s, 'public/ds/css/glass.css')));
 
-test('NYC Trains and Battles have the glass header and footer', () => assert.ok(sites.includes('nyc-trains') && sites.includes('battles')));
+test('NYC Trains, Battles and Power have the glass header and footer', () => { for (const s of ['nyc-trains', 'battles', 'power']) assert.ok(sites.includes(s), s); });
 
 for (const site of sites) {
   const pub = path.join(ROOT, 'sites', site, 'public');
