@@ -710,6 +710,7 @@ Reused code, fonts and data:
 - [Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gujarati), SIL Open Font License 1.1. Files: `public/fonts/noto-gujarati.woff2`, `public/fonts/names-gu.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/bengali), SIL Open Font License 1.1. Files: `public/fonts/noto-bengali.woff2`, `public/fonts/names-bn.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Telugu (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/telugu), SIL Open Font License 1.1. Files: `public/fonts/noto-telugu.woff2`, `public/fonts/names-te.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/kannada), SIL Open Font License 1.1. Files: `public/fonts/noto-kannada.woff2`, `public/fonts/names-kn.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/tamil), SIL Open Font License 1.1. Files: `public/fonts/noto-tamil.woff2`, `public/fonts/names-ta.woff2`, `public/fonts/noto-OFL.txt`
 
 iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them.
