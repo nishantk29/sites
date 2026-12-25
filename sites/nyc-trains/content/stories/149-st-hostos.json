@@ -1,0 +1,47 @@
+{
+ "id": "sub:222",
+ "story": [
+  [
+   "First in the Bronx",
+   "This was the first subway station in the Bronx. It opened on July 10, 1905, and was called Mott Avenue, after the street above. The street became the Grand Concourse, so the station changed its name too, on March 13, 1934.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Named for a teacher",
+   "The newest name honors Hostos Community College. A state law signed on June 30, 2022, added it. The college is named after Eugenio María de Hostos, a philosopher, teacher and writer from Puerto Rico who lived from 1839 to 1903.",
+   [
+    "wiki",
+    "hostos"
+   ]
+  ],
+  [
+   "Elevators came back",
+   "At first, two elevators were the only way out of the station. They held up to 20 people each and closed in 1975. Three new ones opened on September 11, 2026. You reach them through the old station house, which still has the first name on it.",
+   [
+    "wiki",
+    "w2b"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 149th Street–Hostos station",
+   "https://en.wikipedia.org/wiki/149th_Street%E2%80%93Hostos_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "https://www.nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ],
+  "hostos": [
+   "Hostos Community College, The History of Hostos",
+   "https://www.hostos.cuny.edu/About-Hostos/The-History-of-Hostos"
+  ],
+  "w2b": [
+   "Welcome2TheBronx, 2026 report on the new elevators",
+   "https://www.welcome2thebronx.com/2026/09/elevators-finally-operational-at-149th-street-grand-concourse-station-after-123-million-upgrade"
+  ]
+ }
+}

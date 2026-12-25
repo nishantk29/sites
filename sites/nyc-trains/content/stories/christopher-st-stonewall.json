@@ -1,0 +1,67 @@
+{
+ "id": "sub:133",
+ "story": [
+  [
+   "The new name",
+   "The mosaics on the walls still say Sheridan Square. On June 28, 2024, a new state law renamed the station after the Stonewall Inn, a bar close by. Police raided it in June 1969 and people fought back. Those protests launched the modern LGBTQ+ rights movement.",
+   [
+    "mta",
+    "gothamist",
+    "wiki"
+   ]
+  ],
+  [
+   "The old name",
+   "Christopher Street is one of the city’s oldest streets. It was called Skinner Road in the 18th century. In 1799 a landowner named Charles Christopher Amos gave it his own middle name.",
+   [
+    "three"
+   ]
+  ],
+  [
+   "A very small protest",
+   "Hundreds of buildings were knocked down to bring Seventh Avenue and the subway through the Village. The Hess family lost an apartment house, but the city missed a tiny triangle of their land. On July 17, 1922, they set tiles in it, saying it was never given to the public. It is on the southwest corner upstairs.",
+   [
+    "hess",
+    "triangle"
+   ]
+  ],
+  [
+   "Village faces",
+   "The platform mosaics tell the story of Greenwich Village. Lee Brozgol made them in 1994, using drawings by students at P.S. 41, a local school. He sorted the people into groups: founders, providers, bohemians and rebels.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA, Pride Month station renaming, 2024",
+   "https://www.mta.info/press-release/photos-mta-celebrates-lgbtq-pride-month-historic-subway-station-renaming-christopher"
+  ],
+  "gothamist": [
+   "Gothamist, station renamed for Stonewall riots, 2024",
+   "https://gothamist.com/news/christopher-street-subway-station-renamed-for-stonewall-riots-ahead-of-nyc-pride-march"
+  ],
+  "wiki": [
+   "Wikipedia, Christopher Street-Stonewall station",
+   "https://en.wikipedia.org/wiki/Christopher_Street%E2%80%93Stonewall_station"
+  ],
+  "three": [
+   "Village Preservation, Three Stops on Christopher Street",
+   "https://villagepreservation.org/2023/11/30/three-stops-on-christopher-street"
+  ],
+  "hess": [
+   "Village Preservation, Little Tiles, Big Words: The Hess Triangle",
+   "https://www.villagepreservation.org/2024/02/22/little-tiles-big-words-the-hess-triangle"
+  ],
+  "triangle": [
+   "Village Preservation, Hess Triangle",
+   "https://villagepreservation.org/2015/09/25/hess-triangle-what-was-once-the-smallest-piece-of-property-in-new-york-city"
+  ],
+  "art": [
+   "MTA Arts & Design, The Greenwich Village Murals",
+   "https://www.mta.info/agency/arts-design/collection/the-greenwich-village-murals"
+  ]
+ }
+}

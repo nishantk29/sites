@@ -1,0 +1,55 @@
+{
+ "id": "sub:B10",
+ "story": [
+  [
+   "Lunch on the platform",
+   "A few days before it opened, this station held a lunch for about 300 guests. They ate cold box lunches and drank champagne on the platform and in two subway trains. The tables had red and white checked cloths. Regular riders got in on July 1, 1968.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The end of the line",
+   "For 21 years this was the last stop, at the end of a new piece of tunnel under Sixth Avenue. That changed in October 1989, when the tracks were carried on through a new tunnel to Queens. Trains now go on from here to Lexington Avenue, Roosevelt Island and Queensbridge.",
+   [
+    "nyt2",
+    "nycsubway"
+   ]
+  ],
+  [
+   "Faces on the wall",
+   "The big faces and flowers upstairs are by the painter Alex Katz. There are 19 panels of painted glass, made in Germany from his pictures. Katz, a New Yorker for over 90 years, rides the subway himself. “It is a privilege to make art for all people,” he said.",
+   [
+    "art",
+    "katz"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, Luncheon in Subway Opens Station, 1968",
+   "https://www.nytimes.com/1968/06/27/archives/luncheon-in-subway-opens-station.html"
+  ],
+  "wiki": [
+   "Wikipedia, 57th Street station (Sixth Avenue Line)",
+   "https://en.wikipedia.org/wiki/57th_Street_station_(IND_Sixth_Avenue_Line)"
+  ],
+  "nyt2": [
+   "The New York Times, Skip-Stop Subway Begins Run Today, 1968",
+   "https://www.nytimes.com/1968/07/01/archives/skipstop-subway-begins-run-today-kk-line-links-3-boroughs-other.html"
+  ],
+  "nycsubway": [
+   "nycsubway.org, 63rd Street Tunnel and the Second Avenue Subway",
+   "https://www.nycsubway.org/wiki/63rd_Street_Tunnel_and_the_Second_Avenue_Subway"
+  ],
+  "art": [
+   "MTA Arts & Design, Metropolitan Faces",
+   "https://mta.info/agency/arts-design/collection/metropolitan-faces"
+  ],
+  "katz": [
+   "Alex Katz, 57th Street Station",
+   "https://www.alexkatz.com/projects/public_art/57th_street_station"
+  ]
+ }
+}

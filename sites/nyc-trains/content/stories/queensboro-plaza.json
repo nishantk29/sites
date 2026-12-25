@@ -1,0 +1,56 @@
+{
+ "id": "sub:718",
+ "story": [
+  [
+   "Half a station",
+   "This station used to be twice as big. It had eight tracks on two levels, shared by two rival companies. The BMT ran the northern half and the IRT ran the southern half. Only the IRT’s side is left.",
+   [
+    "astoria",
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "The north side goes",
+   "In October 1949 the trains were sorted out. The IRT kept the Flushing line and the BMT took the Astoria line. Both now fit in the southern half, so the northern half was abandoned. It was torn down in 1964.",
+   [
+    "astoria",
+    "wiki"
+   ]
+  ],
+  [
+   "Across the platform",
+   "Before 1949, changing lines here meant climbing stairs between the upper and lower platforms. Now you walk across. This is the only place in the subway where a numbered train and a lettered train share a platform like this. A track switch on the upper level is the 7 line’s only link to the rest of the system.",
+   [
+    "nyt",
+    "wiki",
+    "astoria"
+   ]
+  ],
+  [
+   "Planet of the Apes",
+   "In the film Beneath the Planet of the Apes, an astronaut finds an underground ruin with “Queensboro Plaza” on its tiles. That is how he learns he is in New York. The real station is up in the air and has no tile signs.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "astoria": [
+   "nycsubway.org, BMT Astoria Line",
+   "https://nycsubway.org/wiki/BMT_Astoria_Line"
+  ],
+  "museum": [
+   "New York Transit Museum, World's Fair Tour Guide, 2024",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2024/04/Worlds-Fair-Tour-Guide.pdf"
+  ],
+  "nyt": [
+   "The New York Times, Direct Subway Runs to Flushing, Astoria, 1949",
+   "https://www.nytimes.com/1949/10/15/archives/direct-subway-runs-to-flushing-astoria.html"
+  ],
+  "wiki": [
+   "Wikipedia, Queensboro Plaza station",
+   "https://en.wikipedia.org/wiki/Queensboro_Plaza_station"
+  ]
+ }
+}
