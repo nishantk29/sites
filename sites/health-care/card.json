@@ -1,6 +1,6 @@
 {
   "name": "Health Care",
-  "desc": "How American health care works: who pays, who treats you, and how people train to do it.",
+  "desc": "How health care works in the United States: who pays, who treats you, and how people train to do it.",
   "descFrom": "public/index.html",
   "css": "public/site.css",
   "colours": {

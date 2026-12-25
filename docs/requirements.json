@@ -2235,19 +2235,37 @@
     },
     {
       "id": "R-250",
-      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
+      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "scripts/i18n-picker.test.mjs",
+      "check": "sites/phone-help/test/site.test.mjs",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-251",
-      "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
+      "rule": "Phone Help looks and reads as if a person made it: pen drawings on one ground, no tiles or cards, no slogans, praise or repeated question openings",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "sites/power/test/i18n.test.mjs",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-252",
+      "rule": "Health Care says on every page that it covers the United States only, in the heading of each section page and at the end",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-253",
+      "rule": "Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
       "status": "enforced",
       "note": ""
     }
