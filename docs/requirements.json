@@ -2172,6 +2172,33 @@
     },
     {
       "id": "R-243",
+      "rule": "Build a Dubai driving stretch first, after the five new games, drivable on phone and laptop",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/drive.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-244",
+      "rule": "Keep the driving game off the Game Night front page until the owner says",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/app.json",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-245",
+      "rule": "Leave the Burj Khalifa out of the driving game until the owner decides",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/data.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-246",
       "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
       "source": "owner ask 2026-12-25",
       "scope": "all",
@@ -2180,7 +2207,7 @@
       "note": ""
     },
     {
-      "id": "R-244",
+      "id": "R-247",
       "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
       "source": "owner ask 2026-12-25",
       "scope": "all",
