@@ -19,3 +19,15 @@ for (const name of SITES) {
     show.stop(); show.destroy();
   });
 }
+
+// The homepage lays each picture straight on its panel's colour. A still with a ground of its own would show as a box there.
+for (const name of [...SITES, 'health-care']) {
+  test(`${name}: its homepage stills are clear round the edges, not a filled rectangle`, () => {
+    const { still } = JSON.parse(fs.readFileSync(new URL(`../sites/${name}/card.json`, import.meta.url), 'utf8')).art;
+    for (const file of typeof still === 'string' ? [still] : Object.values(still)) {
+      const b = fs.readFileSync(new URL(`../sites/${name}/${file}`, import.meta.url));
+      assert.equal(b.toString('latin1', 12, 16), 'VP8X', file);
+      assert.ok(b[20] & 0x10, `${file} has no clear parts: rebuild it with sites/sites-hub/tools/cards/stills.mjs`);
+    }
+  });
+}

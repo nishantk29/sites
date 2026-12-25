@@ -55,16 +55,17 @@ h1,h2{text-wrap:pretty}
   .hero__in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);padding:var(--s6) 0 var(--s8)}
   .hero__art{order:2;max-height:30rem}
 }
-@media (max-width:29.99rem){.hero .find{flex-wrap:wrap}.hero .find .nk-btn{flex-basis:100%}}
+@media (max-width:29.99rem){.hero .find{flex-wrap:wrap;row-gap:var(--s4)}.hero .find .nk-btn{flex-basis:100%}}
 /* A very short phone gives the drawing less room, so the Search button stays whole on the first screen. */
 @media (max-width:29.99rem) and (max-height:36rem){.hero__art{max-height:28svh}}
 
 /* Search: the box and its button. */
-.find{display:flex;gap:var(--s2);min-width:0;margin:0}
+.find{display:flex;gap:var(--s3);min-width:0;margin:0}
 .hero .find{max-width:48rem}
 .find__box{flex:1;min-width:0;display:flex}
 .find__box input{box-sizing:border-box;width:100%;min-width:0;height:var(--control-h);padding:0 var(--s4);border:2px solid var(--field-ink);border-radius:var(--r-control);background:var(--field);color:var(--field-ink);font:inherit;font-size:var(--fs-lead)}
-.find__box input:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:var(--nk-ix-ring-offset)}
+/* One heavy edge, not a ring floating beside the border: it stays inside the page margins and clear of the button. */
+.find__box input:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:0}
 .find__go{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--control-h);height:var(--control-h);border:0;border-radius:var(--r-button);background:var(--go);color:var(--go-ink);cursor:pointer}
 .find__go svg{width:22px;height:22px}
 .hero .nk-btn--primary{background:var(--go);border-color:var(--go);color:var(--go-ink)}

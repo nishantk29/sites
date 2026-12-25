@@ -10,7 +10,7 @@ export function mount(canvas) {
   };
   const show = {
     done: false,
-    size(width, height) { if (!art) art = xray(canvas, { width, height }); art?.frame(END); },
+    size(width, height) { if (!art) art = xray(canvas, { width, height, alone: true }); art?.frame(END); },
     start() { if (!art) return; cancelAnimationFrame(frame); show.done = false; now = 0; last = performance.now(); art.frame(0); frame = requestAnimationFrame(step); },
     stop() { cancelAnimationFrame(frame); },
     destroy() { cancelAnimationFrame(frame); art?.destroy(); art = null; },

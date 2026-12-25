@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { PARTS, POINTS, REACH, TALL, WIDE, closeUp, copper, layoutFor, nearest, sources, thickness } from '../public/js/filings-scene.js';
-import { eggAt, start } from '../public/js/filings.js';
+import { PARTS, POINTS, REACH, TALL, WIDE, closeUp, copper, layoutFor, nearest, pagePlate, sources, thickness } from '../public/js/filings-scene.js';
+import { eggAt, scatterPage, start } from '../public/js/filings.js';
+import { layFrom } from '../public/js/line.js';
 
 test('the wide and tall pictures hold five parts in the order of the sections, each with room for its name', () => {
   for (const [name, layout] of [['wide', WIDE], ['tall', TALL]]) {
@@ -47,4 +48,31 @@ test('the surprise comes and goes', () => {
   assert.equal(eggAt(0), 0);
   assert.equal(eggAt(3), 1);
   assert.equal(eggAt(7), 0);
+});
+
+// The front page: parts down a phone screen, words under each, the cable in the gutter on the left.
+const phone = () => {
+  const spots = {}, words = [];
+  [...PARTS, 'socket'].forEach((name, i) => { spots[name] = [195, 200 + i * 600]; words.push([60, 360 + i * 600, 370, 600 + i * 600]); });
+  return layFrom({ width: 390, height: 3700, unit: 105, spots, words, gutter: 34 });
+};
+
+test('down the front page the cable runs past every block of words and never through one', () => {
+  const layout = phone(), runs = copper(layout);
+  assert.equal(runs.length, 5);
+  for (const q of runs.flat()) for (const [x, y, w, h] of layout.clear) assert.ok(Math.abs(q.x - x) > w || Math.abs(q.y - y) > h, `${q.x} ${q.y}`);
+  for (const run of runs) run.reduce((a, b) => { assert.ok(Math.hypot(b.x - a.x, b.y - a.y) < 0.4 && b.y <= a.y + 1e-9, 'no gap, always downward'); return b; });
+});
+
+test('down the front page no filing lies on the words, and the bands cover every filing once', () => {
+  const layout = phone(), { data, bands } = scatterPage(layout, 60);
+  assert.equal(bands[bands.length - 1], data.length / 60);
+  bands.reduce((a, b) => { assert.ok(b >= a); return b; });
+  for (let i = 0; i < data.length; i += 60) for (const [x, y, w, h] of layout.clear) assert.ok(Math.abs(data[i] - x) > w || Math.abs(data[i + 1] - y) > h);
+});
+
+test('the page plate turns pixels into plate units with the middle at 0', () => {
+  const l = phone();
+  assert.ok(Math.abs(l.magnet[0]) < 1e-9 && l.magnet[1] > 0 && l.socket[1] < 0);
+  assert.deepEqual(l.size, pagePlate({ size: [390 / 105, 3700 / 105], spots: {}, clear: [] }).size);
 });

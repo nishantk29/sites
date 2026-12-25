@@ -31,7 +31,7 @@ test('the page lists every site once, in file order, with only the shared script
 
 test('every site has its own picture with words for it, so the page works without the 3D scene', () => {
   for (const [body, host] of sections()) {
-    const img = body.match(/<img class="site__art(?: print)?" src="\/(art\/[a-z]+\.webp|art\/cards\/[a-z]+\.(?:svg|webp))" width="(?:1200" height="900|960" height="640)" alt="([^"]{20,})"/);
+    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp|art\/cards\/[a-z]+\.(?:svg|webp))" width="(?:1200" height="900|720" height="480)" alt="([^"]{20,})"/);
     assert.ok(img, host);
     assert.ok(fs.statSync(`public/${img[1]}`).size < 200_000, `${img[1]} is small enough to load on a phone`);
   }
@@ -134,7 +134,7 @@ test('the homepage foot says COYG, drawn as letters with a name a screen reader 
 test('City Hall Explained says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
   const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const count = (dir) => fs.readdirSync(new URL(`../../promise-tracker/data/guide/${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json')).length;
-  assert.ok(home.includes(`${count('policies')} plans and ${count('parts')} parts of government, each with its sources`));
+  assert.ok(home.includes(`New York City only: ${count('policies')} plans and ${count('parts')} parts of government`));
   assert.doesNotMatch(home, /Policy Receipts|promises tracked|class="key"|data-print/);
 });
 
@@ -156,4 +156,10 @@ test('every site wears its own ground, ink and lettering, in light and in dark',
     if (s.font?.file) assert.ok(fs.statSync(`public/fonts/names/${s.host}.woff2`).size < 6000, `${s.host}: only the letters of its name`);
   }
   assert.match(html, /<link rel="stylesheet" href="\/cards\.css">/);
+});
+
+test('the stage floor is as long as the row of sites, so the last ones keep their shadows', () => {
+  const scene = fs.readFileSync('tools/stage/src/stage.js', 'utf8');
+  assert.match(scene, /PlaneGeometry\(GAP \* \(sections\.length \+ 4\), 30\)/);
+  assert.match(scene, /floor\.position\.x = GAP \* \(sections\.length - 1\) \/ 2/);
 });

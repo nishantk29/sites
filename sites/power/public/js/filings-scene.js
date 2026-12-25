@@ -12,13 +12,15 @@ export const TALL = {
 };
 export const PARTS = ['magnet', 'cables', 'dial', 'meter', 'switch'];
 export const REACH = { magnet: 1.19, cables: 0.98, dial: 0.8, meter: 0.8, switch: 0.86, socket: 0.42 };
+// Down a page the cable runs on beneath each part, so no end of it shows.
+const UNDER = { magnet: 0.5, cables: 0.3, dial: 0.7, meter: 0.7, switch: 0.4, socket: 0.3 };
 export const CABLES = [[0, 0.5], [-0.56, -0.38], [0.56, -0.38]];
 export const COILS = Array.from({ length: 6 }, (_, k) => [Math.cos(k * 60 * DEG), Math.sin(k * 60 * DEG)]);
 
-/** One part on its own, filling a 3 by 2 picture. The others stand far away on each side, so its copper still runs through. */
-export function closeUp(name) {
-  const layout = { size: [3.9, 2.6], labels: [], label: [0, 0], alone: name }, at = PARTS.indexOf(name);
-  [...PARTS, 'socket'].forEach((p, i) => (layout[p] = i === at ? [0, name === 'cables' ? -0.05 : 0] : [(i - at) * 40, 0]));
+/** One part on its own, filling a 3 by 2 picture unless `size` says otherwise. The others stand far away on each side, so its copper still runs through. */
+export function closeUp(name, size = [3.9, 2.6]) {
+  const layout = { size, labels: [], label: [0, 0], alone: name }, all = [...PARTS, 'socket'], at = all.indexOf(name);
+  all.forEach((p, i) => (layout[p] = i === at ? [0, name === 'cables' ? -0.05 : 0] : [(i - at) * 40, 0]));
   return layout;
 }
 
@@ -33,26 +35,46 @@ const named = (layout) => PARTS.map((name, i) => ({ name, ...toPercent(layout[na
 /** The middle of each part and of the clear space kept for its name, in the order of the five sections. */
 export const POINTS = { wide: named(WIDE), tall: named(TALL) };
 
+/**
+ * The whole front page as one plate. `spots` says where each part and the socket stand, `clear` lists the blocks of words
+ * [x, y, half width, half height] the filings keep off, and `gutter`, on a phone, is where the copper runs past the words.
+ */
+export const pagePlate = ({ size, spots, clear, gutter = null }) => ({ size, ...spots, labels: [], label: [0, 0], clear, gutter, page: true });
+
+const cubic = (a, c, d, b, steps) => Array.from({ length: steps + 1 }, (_, k) => { const t = k / steps, s = 1 - t; return [0, 1].map((n) => s * s * s * a[n] + 3 * s * s * t * c[n] + 3 * s * t * t * d[n] + t * t * t * b[n]); });
+/** A bend that leaves `a` and reaches `b` straight up and down. */
+const drop = (a, b, steps) => { const mid = (a[1] + b[1]) / 2; return cubic(a, [a[0], mid - 0.35], [b[0], mid + 0.35], b, steps); };
+/** Down a page: straight from part to part, or out to the gutter, past the words, and back. */
+function downPage(a, b, { gutter, clear }) {
+  if (gutter == null) return drop(a, b, 90);
+  const words = clear.find(([, y]) => y < a[1] && y > b[1]);
+  if (!words) return drop(a, b, 60);
+  const out = [gutter, words[1] + words[3] + 0.05], back = [gutter, words[1] - words[3] - 0.05];
+  return [...drop(a, out, 40), ...cubic(out, [gutter, out[1] - 0.1], [gutter, back[1] + 0.1], back, 60).slice(1), ...drop(back, b, 40).slice(1)];
+}
+
+/** Where the copper meets a part: its middle, but down a page the top one of the three cables, which hides the end. */
+const joint = (layout, name) => (layout.page && name === 'cables' ? [layout.cables[0], layout.cables[1] + CABLES[0][1]] : layout[name]);
+
 /** The copper that joins one part to the next: points along it, each with its distance from the start. */
 export function copper(layout) {
   const stops = [...PARTS, 'socket'], runs = [];
+  const reach = layout.page ? UNDER : REACH;
   let along = 0;
   for (let i = 0; i < stops.length - 1; i++) {
-    const a = layout[stops[i]], b = layout[stops[i + 1]], tall = layout.size[1] > layout.size[0];
+    const a = joint(layout, stops[i]), b = joint(layout, stops[i + 1]), tall = layout.size[1] > layout.size[0];
     const bend = tall ? [[a[0], (a[1] + b[1]) / 2 - 0.35], [b[0], (a[1] + b[1]) / 2 + 0.35]] : [[(a[0] + b[0]) / 2, a[1]], [(a[0] + b[0]) / 2, b[1]]];
     const line = [];
-    const steps = layout.alone ? 800 : 48;
-    for (let k = 0; k <= steps; k++) {
-      const t = k / steps, s = 1 - t, p = [0, 1].map((n) => s * s * s * a[n] + 3 * s * s * t * bend[0][n] + 3 * s * t * t * bend[1][n] + t * t * t * b[n]);
+    for (const p of layout.page ? downPage(a, b, layout) : cubic(a, ...bend, b, layout.alone ? 800 : 48)) {
       const from = Math.hypot(p[0] - a[0], p[1] - a[1]), to = Math.hypot(p[0] - b[0], p[1] - b[1]);
-      if (from < REACH[stops[i]] - 0.06 || to < REACH[stops[i + 1]] - 0.06) continue;
+      if (from < reach[stops[i]] - 0.06 || to < reach[stops[i + 1]] - 0.06) continue;
       const last = line[line.length - 1];
       if (last) along += Math.hypot(p[0] - last.x, p[1] - last.y);
       line.push({ x: p[0], y: p[1], along });
     }
     line.forEach((q, k) => { const m = line[Math.max(0, k - 1)], n = line[Math.min(line.length - 1, k + 1)], l = Math.hypot(n.x - m.x, n.y - m.y) || 1; q.tx = (n.x - m.x) / l; q.ty = (n.y - m.y) / l; });
     runs.push(line);
-    along += REACH[stops[i + 1]] * 2;
+    along += reach[stops[i + 1]] * 2;
   }
   return runs;
 }
@@ -70,10 +92,11 @@ export function thickness(layout, x, y, wire) {
   let near = wire.far + 0.25;
   for (const name of [...PARTS, 'socket']) near = Math.min(near, Math.hypot(x - layout[name][0], y - layout[name][1]) - REACH[name]);
   const [w, h] = layout.label;
-  const clear = layout.labels.reduce((k, [lx, ly]) => k * smooth(0, 0.3, Math.max(Math.abs(x - lx) - w, Math.abs(y - ly) - h)), 1);
+  const clear = (layout.clear ?? layout.labels.map(([lx, ly]) => [lx, ly, w, h])).reduce((k, [lx, ly, a, b]) => k * smooth(0, 0.3, Math.max(Math.abs(x - lx) - a, Math.abs(y - ly) - b)), 1);
   const edge = smooth(0, layout.alone ? 0.5 : 0.9, layout.size[1] / 2 - Math.abs(y));
   if (Math.abs(x - layout.switch[0]) < 0.9 && Math.abs(y - layout.switch[1]) < 0.56) return 0;
-  return Math.min(1, Math.exp(-((Math.max(0, near - 0.1) / 0.62) ** 2)) + 0.02) * clear * edge;
+  const stray = layout.page ? 0 : 0.02; // down a page a lone filing looks like dirt
+  return Math.min(1, Math.exp(-((Math.max(0, near - 0.1) / 0.62) ** 2)) + stray) * clear * edge;
 }
 
 /** Everything that makes a magnetic field at one moment. Wires: x, y, current. Magnets: x, y, pull along x, pull along y, size. */

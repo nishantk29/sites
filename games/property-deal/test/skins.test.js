@@ -61,3 +61,18 @@ test('the chosen skin is remembered, and unknown or refused storage falls back t
   assert.equal(loadSkin(broken), DEFAULT_SKIN);
   saveSkin('paris', broken);
 });
+
+// Where storage is blocked, reading localStorage itself throws. That used to kill the setup screen, so New game did nothing.
+test('a browser that refuses storage still gets a skin and a computer level', async () => {
+  const { loadLevel, saveLevel, DEFAULT_LEVEL } = await import('../public/js/card-table/ai/levels.js');
+  const was = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('The operation is insecure.'); } });
+  try {
+    assert.equal(loadSkin(), DEFAULT_SKIN);
+    assert.doesNotThrow(() => saveSkin('london'));
+    assert.equal(loadLevel('property-deal'), DEFAULT_LEVEL);
+    assert.equal(saveLevel('property-deal', 'easy'), false);
+  } finally {
+    if (was) Object.defineProperty(globalThis, 'localStorage', was); else delete globalThis.localStorage;
+  }
+});

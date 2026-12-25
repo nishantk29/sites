@@ -10,7 +10,7 @@ const HOLD = 4.6, WIDE = 620;
 export function mount(canvas, { dark }) {
   return card(async (w, h) => {
     await face('Big Shoulders', letters, '800');
-    const sign = marquee(dress(canvas, WIDE, Math.round((WIDE * h) / w)), { night: dark, lines: SIGNS[0], services: 4 });
+    const sign = marquee(dress(canvas, WIDE, Math.round((WIDE * h) / w)), { night: dark, alone: true, lines: SIGNS[0], services: 4 });
     if (!sign) return null;
     let up = 0;
     return { draw(t) { const n = Math.floor(t / HOLD) % SIGNS.length; if (n !== up) sign.say(SIGNS[up = n]); }, destroy: sign.destroy, rest: () => sight(false), wake: () => sight(true) };

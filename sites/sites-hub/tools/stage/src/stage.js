@@ -29,10 +29,11 @@ export async function mount(canvas, sections, { still = false, only = null, show
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
   const sun = new THREE.DirectionalLight('#ffffff', 2.6), rim = new THREE.DirectionalLight('#bcd4ff', 1.1), sky = new THREE.HemisphereLight('#ffffff', '#4a5160', 0.5);
   sun.castShadow = true; sun.shadow.mapSize.set(512, 512); sun.shadow.radius = 3.5; sun.shadow.blurSamples = 8; sun.shadow.bias = -0.0004;
-  Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
+  Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 40 }); // at 20 the light ended in view, as a dotted line on the floor
   scene.add(sun, sun.target, rim, sky);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(GAP * 8, 30), new THREE.ShadowMaterial({ opacity: 0.2 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * 2.5; floor.receiveShadow = true; scene.add(floor);
+  // as long as the row of sites, so each one has a shadow
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(GAP * (sections.length + 4), 30), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * (sections.length - 1) / 2; floor.receiveShadow = true; scene.add(floor);
 
   // the canvas faces the sites' own type, so wait for it before drawing on canvases
   await Promise.allSettled([document.fonts.load('400 40px "Young Serif"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('700 40px "Familjen Grotesk"')]);
@@ -94,7 +95,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
     const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 * (1 - gone) : 0.8;
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.98 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.96 : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
@@ -167,6 +168,8 @@ export async function mount(canvas, sections, { still = false, only = null, show
       if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
       if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = stale = true; }
+      // a flat picture leans a little when dragged, then comes back to face you: it has no other side to show
+      if (it.thing.flat && !drag && it.turn.rotation.y) { const y = it.turn.rotation.y * (1 - Math.min(1, dt * 6)); it.turn.rotation.y = Math.abs(y) < 0.002 ? 0 : y; vel = 0; moving = true; }
       if (!drag && Math.abs(vel) > 0.0004) { it.turn.rotation.y += vel; vel *= 0.92; moving = stale = true; }
       // things left behind settle back to their good side and replay when you return
       items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { if (o.turn.rotation.y) stale = true; o.turn.rotation.y = 0; o.age = 0; } });
@@ -184,7 +187,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   // the slow parts of a first drawing, done ahead: pictures sent to the graphics chip one at a time, then the shaders
   theme();
   const pictures = new Set();
-  scene.traverse((o) => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'alphaMap', 'emissiveMap']) if (m?.[k]) pictures.add(m[k]); });
+  scene.traverse((o) => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'alphaMap', 'emissiveMap']) if (m?.[k]) pictures.add(m[k]); if (o.material?.uniforms?.map) pictures.add(o.material.uniforms.map.value); });
   for (const picture of pictures) { await pause(); renderer.initTexture(picture); }
   for (const it of items) { await pause(); await renderer.compileAsync(it.turn, camera, scene); } // one thing at a time, for browsers that cannot compile in the background
   await pause();
@@ -198,7 +201,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; document.documentElement.classList.remove('has-stage'); });
   // drag sideways to turn the thing in front of you; up and down still scrolls the page
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; vel = 0; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; items[Math.round(at)].turn.rotation.y += vel; dirty = stale = true; });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; const { turn, thing } = items[Math.round(at)]; turn.rotation.y += vel; if (thing.flat) turn.rotation.y = clamp(turn.rotation.y, -0.5, 0.5); dirty = stale = true; });
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
   draw(at);
   requestAnimationFrame(tick);
