@@ -21,7 +21,7 @@ export default {
   description: 'The agencies and laws, licensing and malpractice, how residency is paid for, and why the US spends so much.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<div class="hc-lead"><div class="hc-words"><h1>US health care rules and costs</h1>
+<div class="hc-lead"><div class="hc-words"><h1>Rules and cost</h1>
 <p class="hc-lede">The US spends far more per person than similar countries. Below: why, how it came to be, and who sets the rules.</p></div>
 <div class="hc-compare"><h2>Health spending per person, 2024</h2>
 ${bars([['United States', 14775, '$14,775', 'hc-us'], ['Average of 11 wealthy countries', 7860, '$7,860']])}

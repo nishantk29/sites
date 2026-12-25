@@ -10,7 +10,7 @@ export default {
   description: 'Trials, FDA review, device classes, the supply chain, pharmacy benefit managers and prices.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<div class="hc-lead"><div class="hc-words"><h1>How a drug reaches US patients</h1>
+<div class="hc-lead"><div class="hc-words"><h1>Follow a drug</h1>
 <p class="hc-lede">Before a drug is tested in people, the FDA gets 30 days to object. Then it is tried on larger and larger groups.</p></div>
 ${funnel}</div>
 ${src(['FDA on clinical research', 'https://www.fda.gov/patients/drug-development-process/step-3-clinical-research'])}

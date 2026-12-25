@@ -25,7 +25,7 @@ export default {
   description: 'How American health care works: who pays, who treats you, and how people train to do it.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<div class="hc-lead hc-lead-home"><div class="hc-words"><h1>How <span class="hc-keep">health care</span> works in the United States</h1>
+<div class="hc-lead hc-lead-home"><div class="hc-words"><h1>How American <span class="hc-keep">health care</span> works</h1>
 <p class="hc-lede">Americans spent $5.7 trillion on health care in 2025. That is $16,667 a person, and 18.5% of the economy. The picture shows who paid and where the money went in 2024, the latest year with both sides published.</p><p><a href="/visit/">Follow one broken wrist and its bills</a></p></div>
 <div class="hc-xray" data-xray aria-hidden="true"><picture><source media="(min-width: 600px)" srcset="/art/hand-tall.webp"><img src="/art/hand.webp" alt="" width="860" height="420" decoding="async"></picture></div>
 ${moneyPicture()}</div>

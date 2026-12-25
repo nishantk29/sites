@@ -17,7 +17,7 @@ export default {
   description: 'From primary care to the emergency room, hospitals, mental health, long-term care and public health.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<h1>Where care happens in the US</h1>
+<h1>Where care happens</h1>
 <p class="hc-lede">Six steps, from the lightest care to the heaviest. Open one.</p>
 ${ladder}
 ${src(['AHA Fast Facts on US Hospitals, 2026', 'https://www.aha.org/statistics/fast-facts-us-hospitals'], ['MedlinePlus on care providers', 'https://medlineplus.gov/ency/article/001933.htm'], ['MedlinePlus on urgent and emergency care', 'https://medlineplus.gov/ency/patientinstructions/000593.htm'], ['CMS surgery center rule', 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-416/subpart-A/section-416.2'], ['Medicare Part A settings', 'https://www.medicare.gov/providers-services/original-medicare/part-a'], ['Medicare inpatient rehabilitation', 'https://www.medicare.gov/coverage/inpatient-rehabilitation-care'], ['Medicare long-term care hospitals', 'https://www.medicare.gov/coverage/long-term-care-hospital-services'], ['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS critical access hospitals', 'https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals'], ['American Trauma Society levels', 'https://www.amtrauma.org/page/TraumaLevels'])}

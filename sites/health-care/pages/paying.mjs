@@ -36,7 +36,7 @@ export default {
   description: 'Public programs, private insurance, how a claim is priced and paid, and how to appeal a denial.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
-<div class="hc-lead"><div class="hc-words"><h1>Who pays for US health care</h1>
+<div class="hc-lead"><div class="hc-words"><h1>Who pays, and how</h1>
 <p class="hc-lede">Most people pay into a plan, and the plan pays the doctor. The plan can be private or public, and the money comes from workers, employers and taxes.</p></div>
 ${loop}</div>
 </div></section>

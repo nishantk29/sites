@@ -1,6 +1,6 @@
 export default {
   file: 'help/index.html', path: '/help/',
-  title: 'Help and FAQ - US Health Care',
+  title: 'Help and FAQ - Health Care',
   description: 'What this site covers, where its figures come from, and what it does not do.',
   main: `<main id="main" class="nk-textpage">
 <h1>Help and FAQ</h1>

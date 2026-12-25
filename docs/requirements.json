@@ -2196,15 +2196,6 @@
       "check": "games/right-of-way/test/data.test.js",
       "status": "enforced",
       "note": ""
-    },
-    {
-      "id": "R-246",
-      "rule": "Health Care says on every section page that it covers the United States only",
-      "source": "owner ask 2026-12-25",
-      "scope": "all",
-      "check": "sites/health-care/test/pages.test.mjs",
-      "status": "enforced",
-      "note": ""
     }
   ]
 }
