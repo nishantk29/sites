@@ -4,15 +4,16 @@ import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './lithograph.js';
 
+// Close enough to see what the soldiers do; a shot with a `to` glides towards it over its step.
 const shots = [
   { x: -14, z: -8, dist: 178, yaw: 0.1, pitch: 0.86 },
-  { x: -26, z: -36, dist: 88, yaw: -0.5, pitch: 0.62 },
-  { x: -1, z: -36, dist: 104, yaw: 0.22, pitch: 0.72 },
+  { x: -28, z: -37, dist: 64, yaw: -0.5, pitch: 0.6, to: { x: -24, z: -36, dist: 54, yaw: -0.3, pitch: 0.55 } },
+  { x: -4, z: -44, dist: 84, yaw: 0.22, pitch: 0.66, to: { x: 2, z: -28, dist: 88, yaw: 0.1, pitch: 0.7 } },
   { x: 4, z: 13, dist: 150, yaw: 0.28, pitch: 0.82 },
-  { x: -13, z: 40, dist: 92, yaw: 0.5, pitch: 0.62 },
-  { x: -9, z: 43, dist: 70, yaw: -0.8, pitch: 0.52 },
-  { x: 24, z: -4, dist: 78, yaw: 0.45, pitch: 0.62 },
-  { x: -3, z: 9, dist: 104, yaw: 0.5, pitch: 0.62 },
+  { x: -16, z: 40, dist: 84, yaw: 0.5, pitch: 0.6, to: { x: -13, z: 40, dist: 60, yaw: 0.35, pitch: 0.52 } },
+  { x: -9, z: 44, dist: 62, yaw: -0.8, pitch: 0.5, to: { x: -5, z: 43, dist: 50, yaw: -0.62, pitch: 0.5 } },
+  { x: 25, z: -5, dist: 60, yaw: 0.45, pitch: 0.56 },
+  { x: 14, z: 6, dist: 92, yaw: 0.5, pitch: 0.62, to: { x: -8, z: 14, dist: 72, yaw: 0.3, pitch: 0.5 } },
   { x: -6, z: 7, dist: 62, yaw: -0.5, pitch: 0.5 },
   { x: -4, z: 6, dist: 172, yaw: 0, pitch: 0.95 },
 ];
