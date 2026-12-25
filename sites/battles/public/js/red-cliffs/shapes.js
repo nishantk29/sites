@@ -35,9 +35,9 @@ function rig(g, top, half) {
     const y0 = 0.3 + i * 0.1, y1 = y0 + 0.1, w = (y) => half * (1 - Math.max(0, y - 0.7) * 1.1);
     for (const [z0, z1] of [[-1, 0], [0, 1]]) g.raw([[0.212, y0, z0 * w(y0)], [0.212, y0, z1 * w(y0)], [0.212, y1, z1 * w(y1)], [0.212, y0, z0 * w(y0)], [0.212, y1, z1 * w(y1)], [0.212, y1, z0 * w(y1)]], 1, [1, 0, 0]);
   }
-  cloth(g, 0.2, top - 0.06, top, 0.24, 13);
+  cloth(g, 0.2, top - 0.05, top, 0.19, 13);
 }
-const banner = (g, x, y0, y1, z = 0, long = 0.2) => { g.box(x, y0, z, 0.008, y1 - y0, 0.008, 12); cloth(g, x, y1 - 0.085, y1, long, 3); };
+const banner = (g, x, y0, y1, z = 0, long = 0.15) => { g.box(x, y0, z, 0.008, y1 - y0, 0.008, 12); cloth(g, x, y1 - 0.07, y1, long, 3); };
 // A paper lantern: two crossed leaves, so it shows from every side.
 const lantern = (g, x, y, z, r = 0.012) => {
   g.quad([x - r, y - r, z], [x + r, y - r, z], [x + r, y + r, z], [x - r, y + r, z], 6);

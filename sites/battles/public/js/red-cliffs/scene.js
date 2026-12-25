@@ -26,7 +26,7 @@ export function stage(army, sets, soften, lights) {
   // Figures near the eye get the fine drawing, the rest the plain one; nobody is drawn so close that he would walk
   // through the reader.
   const lod = (fine, far, within, clear) => ({ add(x, y, z, a, b, c, d, e, f, g, h, i, j, k, l, m) { const off = st.near(x, z); if (off > clear) (off < within ? fine : far).add(x, y, z, a, b, c, d, e, f, g, h, i, j, k, l, m); } });
-  const men = lod(sets.men, sets.menFar, 14, 2.6), horses = lod(sets.horses, sets.horsesFar, 24, 3.6), all = { ...sets, men };
+  const men = lod(sets.men, sets.menFar, 14, 4), horses = lod(sets.horses, sets.horsesFar, 24, 3.6), all = { ...sets, men };
   for (const unit of army) { unit.walked = distanceTable(unit.keys, DURATION); moor(unit); }
   // Cao Cao's camp: rows of tents behind the moored fleet, each with the moment the fire reaches it.
   for (let row = 0; row < 3; row++) for (let x = -46 + row * 3; x <= 48; x += 7.5) {
@@ -118,7 +118,7 @@ export function stage(army, sets, soften, lights) {
     if (up <= 0) return;
     camp.forEach((s, i) => {
       const gone = mode ? 0 : ramp(t, s.at, 7);
-      const aflame = !mode && t > s.at - 1.5 ? burn(s.x, s.z, t - s.at + 1.5, 9, s.size * 1.5, i * 2.3, i % 3 === 0) : 0;
+      const aflame = !mode && t > s.at - 1.5 ? burn(s.x, s.z, t - s.at + 1.5, Math.min(9, 80 - s.at), s.size * 1.5, i * 2.3, i % 3 === 0) : 0;
       tents.add(s.x, 0, s.z, i, s.turn, s.size * up * (1 - gone * 0.55), 3, 0, clamp(aflame + gone * 0.6), 0, 0, 0, 0, 0, 0, 0.85 * (1 - gone));
       if (up < 1 || t > 86 || st.near(s.x, s.z) > 60) return;
       const fx = s.x + 1.6, fz = s.z + 1.8, alarm = mode ? 0 : t - (s.at - 4 - s.luck * 2), away = Math.max(0, alarm) * 1.5;
@@ -218,12 +218,12 @@ export function stage(army, sets, soften, lights) {
     let blaze = 0;
     for (let i = 0; i < LIGHTS; i++) {
       const w = sums[i * 3 + 2];
-      lights.set(w > 0.02 ? [sums[i * 3] / w, 2, sums[i * 3 + 1] / w, Math.min(2.6, Math.sqrt(w) * 0.85) * (1 - 0.85 * ramp(t, 84, 9))] : [0, 0, 0, 0], i * 4);
+      lights.set(w > 0.02 ? [sums[i * 3] / w, 2, sums[i * 3 + 1] / w, Math.min(2.6, Math.sqrt(w) * 0.85) * (1 - 0.85 * ramp(t, 83, 7))] : [0, 0, 0, 0], i * 4);
       blaze += w;
     }
     // The moon stands low downstream on the first night and has gone round to the north by the night of the fire.
     const round = ramp(t, 9.5, 4), az = -0.1 - 1.053 * round;
     moon[0] = Math.cos(az) * 0.996; moon[1] = 0.102 - 0.016 * round; moon[2] = Math.sin(az) * 0.996;
-    return { blaze: Math.min(1, blaze / 30), dawn: ramp(t, 84, 11) * (mode ? 0 : 1), wind, rain: dawn, moon };
+    return { blaze: Math.min(1, blaze / 30), dawn: ramp(t, 83, 7.5) * (mode ? 0 : 1), wind, rain: dawn, moon };
   };
 }

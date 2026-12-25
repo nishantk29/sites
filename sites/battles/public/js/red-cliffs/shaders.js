@@ -182,7 +182,7 @@ void main(){
     if(edge>.8){ if(cao) gild=.95; else base=vec3(.22,.1,.04); } else if(abs(vL.y-.5)<.09&&vL.x>.25&&vL.x<.6) gild=cao?0.:.9;
     if(m==13&&k==2) base=mix(base, red*1.4, load);
   } else if(m==4){ // a fighting deck's wall: lacquered boards, a gold rail, and the top cut into merlons
-    base=mix(side*.62, side*.34, step(.5,fract(vL.x*11.+vL.z*11.))); gild=step(.8,fract(vL.y*17.))*(cao?.8:.55);
+    base=cao?side*.62:vec3(.34,.17,.05); base=mix(base, base*.8, step(.5,fract(vL.x*11.+vL.z*11.))); gild=step(.8,fract(vL.y*17.))*(cao?.8:.5);
   } else if(m==15){ if(fract(vL.x*24.+vL.z*24.)>.55) discard; base=side*.5; }
   else if(m==6){ base=vec3(.9,.45,.1); glow=1.; }
   else if(m==7){ base=vec3(.42,.33,.14)*(.6+.6*noise(vL.xz*vec2(60.,14.))); }
@@ -195,10 +195,10 @@ void main(){
     if(abs(a)<.28&&vL.y<.34) base=vec3(.03,.025,.03); if(vL.y>.66) base=side*.6; }
   else if(m==40){ if(distance(eye,vW)<5.) discard; // the Red Cliffs: standing rock, streaked down its faces, split by cracks and beds
     float u=vW.x+vW.z*.6, y=vW.y, cx=u*.42+noise(vec2(u*.9,y*.09))*.3, col=floor(cx);
-    float joint=smoothstep(.07,.0,abs(fract(cx)-.5))*step(.25,hash(vec2(col,3.)));   // upright joints between columns of rock
-    float by=y*.5+noise(vec2(u*.15,y*.2))*.8+hash(vec2(col,9.))*3., bed=smoothstep(.06,.0,abs(fract(by)-.5))*.7; // beds, stepped from column to column
+    float joint=smoothstep(.07,.0,abs(fract(cx)-.5))*step(.45,hash(vec2(col,3.)))*(.5+noise(vec2(u,y*.7)));   // upright joints between columns of rock
+    float by=y*.24+noise(vec2(u*.15,y*.2))*.8+hash(vec2(col,9.))*3., bed=smoothstep(.03,.0,abs(fract(by)-.5))*.4*noise(vec2(u*.8,y)); // beds, stepped from column to column
     float tone=hash(vec2(col,floor(by))), streak=noise(vec2(u*2.6, y*.2));          // each block its own tone; stains run down
-    base=mix(vec3(.075,.03,.025), vec3(.2,.075,.05), tone*.6+streak*.4); base=mix(base, vec3(.12,.1,.095), noise(vec2(u*.4,y*.6))*.45);
+    base=mix(vec3(.075,.03,.025), vec3(.2,.075,.05), tone*.25+streak*.75); base=mix(base, vec3(.12,.1,.095), noise(vec2(u*.4,y*.6))*.45);
     base*=(1.-max(joint,bed)*.75)*(.5+.5*smoothstep(0.,3.5,y))*(.8+.3*noise(vec2(u,y)*4.));
     base=mix(base, vec3(.045,.06,.04)*(.6+.8*noise(vW.xz*4.)), smoothstep(.45,.8,N.y));
     // lanterns of the allied camp at its foot
@@ -222,7 +222,7 @@ void main(){
     vec3 l=lights[i].xyz-vW; float d2=dot(l,l); l*=inversesqrt(d2+.01);
     c+=(base*1.5+.014)*FIRE*pw*max(dot(N,l)*.75+.25,0.)*3.4/(1.+d2*(m>=40&&m<46?.006:.02)); }
   if(k<3&&m!=6){ // lantern light on her own decks, and the fire eating her: seams and scorched patches glow from inside
-    c+=base*vec3(1.4,.6,.2)*vE.w*smoothstep(.5,.1,vL.y)*(cao?1.:.55);
+    c+=base*vec3(1.4,.6,.2)*vE.w*smoothstep(.5,.1,vL.y)*(cao?1.:.4);
     if(burn>0.){ float f=fbm(vec2(vL.x*9.+vL.z*7., vL.y*7.-time*2.2));
       c+=mix(vec3(1.,.16,.01), vec3(1.,.7,.22), f)*(smoothstep(.5,.85,f+vL.y*.2)+ember*(.45+.4*f))*burn*(1.-burn*.35)*1.5; } }
   if(k==3){ c+=vec3(.6,.28,.07)*vE.w*(.8+.2*sin(time*5.+vW.x*3.))*step(.02,vL.y)*(1.-vL.y*1.1);

@@ -44,7 +44,7 @@ void main(){
     float r=length(uv), n=fbm(uv*1.9+seed+vec2(0.,-time*.16)), n2=noise(uv*5.+seed*2.+vec2(time*.1,-time*.3));
     float a=smoothstep(.98,.3,r+(n-.5)*1.15+(n2-.5)*.4)*power;
     vec3 under=vec3(.85,.26,.05)*smoothstep(.5,-1.,uv.y+(n-.5)*.8)*clamp(power*1.8,0.,1.)*(1.-dawn);
-    vec3 col=k==1?(vec3(.05,.04,.06)*(.5+n)+under*(.5+.9*n2)+vec3(.1,.11,.16)*smoothstep(-.2,.9,uv.y)*n):mix(vec3(.2,.13,.11), vec3(.4,.4,.42), dawn)*(.6+.8*n);
+    vec3 col=k==1?(vec3(.05,.04,.06)*(.5+n)+under*(.5+.9*n2)+vec3(.17,.17,.24)*smoothstep(-.2,.9,uv.y)*n):mix(vec3(.2,.13,.11), vec3(.4,.4,.42), dawn)*(.6+.8*n);
     c=vec4(col*a,a*(k==1?.92:.8));
   } else if(k==2){ // a point of light and its halo; in the water, a streak broken by the ripples
     if(mirror<0.){ float y=uv.y*.5+.5, br=smoothstep(.35,.6,noise(vec2(vW.x*2.+vW.z*3., y*9.-time*1.6+seed*7.)));

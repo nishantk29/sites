@@ -62,8 +62,9 @@ export function fleets(unit, st, sets) {
     // The water round them is cleared, and a ship that would lie across the reader's view gives way.
     if (st.duel > 0 && met < 0) {
       const d = Math.hypot(x, z) || 1, out = Math.max(0, 10.5 - d) * st.duel; x += (x / d) * out; z += (z / d) * out;
-      const ex = x - st.eye[0], ez = z - st.eye[2], e = Math.hypot(ex, ez) || 1, give = Math.max(0, 8 - e) * st.duel; x += (ex / e) * give; z += (ez / e) * give;
     }
+    // A ship under way that would cross right in front of the reader gives way, so no sail fills the picture.
+    if (met < 0 && moored < 0.5) { const ex = x - st.eye[0], ez = z - st.eye[2], e = Math.hypot(ex, ez) || 1, give = Math.max(0, (st.duel > 0 ? 8 : t > 73 ? 11 : 6.5) - e) * (1 - moored * 2); x += (ex / e) * give; z += (ez / e) * give; }
     if (held > 0) { const [mx, mz, ma] = MET[unit.side][met]; x += (mx - x) * held; z += (mz - z) * held + Math.sin(clock * 1.3 + met) * 0.04; turn = turnTo(turn, ma, held); pace *= 1 - held; }
     // A strip of water either side of the middle line keeps every hull off the bank.
     const mid = RIVER.mid(x); z = Math.min(mid + RIVER.half - 1.2, Math.max(mid - RIVER.half + 1.2, z));
@@ -83,7 +84,7 @@ export function fleets(unit, st, sets) {
     const mast = fallen ? ramp(t, f.falls + 1 + f.luck * 3, 3.5) : mode === 'wind' && fire ? ramp(t, 62 + f.luck * 4, 4) : 0;
     // Huang Gai's ships are open boats from the start; the heap of reeds grows on their decks while they are filled.
     const set = fire ? fireship : big ? tower : covered;
-    set.add(x, y, z, f.phase, turn, size * (1 - gone * 0.1), fire ? 2 : cao ? 0 : 1, way, clamp(aflame), roll + held * (met ? 0.05 : -0.04), pitch, Math.max(moored * (1 - way), held * 0.6), mast, f.luck, fire ? ramp(t, LOADED - 5, 5) : 0, lamp);
+    set.add(x, y, z, f.phase, turn, size * (1 - gone * 0.1), fire ? 2 : cao ? 0 : 1, way, clamp(aflame), roll + held * (met ? 0.05 : -0.04), pitch, Math.max(moored * (1 - way), held * 0.6, cao || fire ? 0 : 0.55 * ramp(t, 70, 4)), mast, f.luck, fire ? ramp(t, LOADED - 5, 5) : 0, lamp);
     if (!fallen && pace > 0.12) {
       puff(x - hx * size * 0.95, 0.04, z - hz * size * 0.95, size * 0.42, turn, pace * (fire ? 1 : 0.75), WAKE, 3.2);
       // The bow wave: foam thrown off the stem, more of it the faster she goes.
