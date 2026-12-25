@@ -35,13 +35,13 @@ export function makeScenes(army, cast) {
     cast.put('banner', 4, 0, -61, 0, 6, DO.stand, 0, 0, P.red, 0, NONE, 0.2); cast.put('banner', 6, 0, 62, 0, 6, DO.stand, 0, 0, P.purple, 0, NONE, 0.7);
     cast.put('town', HILL_AT.x, 0, HILL_AT.z, 0.3, 13, DO.stand, 0, 0, NONE, 0, NONE, 0.5);
     // Hannibal rode with the centre (Polybius 3.114): a white horse, a purple cloak, two standards beside him.
-    const c = poseAt(by.centre.keys, t), back = c.z + c.d / 2 + 3.2, moved = Math.hypot(c.z - poseAt(by.centre.keys, t - 0.5).z) * 2;
+    const c = poseAt(by.centre.keys, t), back = c.z + c.d / 2 + 2.6 - c.b * 0.85, moved = Math.hypot(c.z - poseAt(by.centre.keys, t - 0.5).z) * 2;
     cast.put('general', c.x + 1, 0, back, Math.PI + Math.sin(clock * 0.3) * 0.15, 2.05, DO.beast, t * 3, clamp(moved), P.purple, 0, P.white, 0.3);
     for (const s of [-1, 1]) { cast.put('banner', c.x + 1 + s * 2.3, 0, back + 0.5, 0, 4.4, DO.stand, 0, 0, s > 0 ? P.purple : P.teal, 0, NONE, 0.4 + s * 0.2); cast.put('gaul', c.x + 1 + s * 2.3, 0, back + 0.95, Math.PI, 1.75, DO.stand, 0, 0, P.purple, 0, P.ochre, 0.5 + s * 0.3); }
     // The dog of the house, set in the border as Roman floors have him, watching.
     cast.put('dog', 26, 0, 77.5, 2.5 + Math.sin(clock * 0.4) * 0.2, 2.6, DO.beast, 0, 0, NONE, 0, NONE, 0.3);
     // Birds turn over the field, and come lower when it is over.
-    for (let i = 0; i < 7; i++) { const a = clock * (0.22 + i * 0.02) + i * 2.1, r = 16 + i * 5, low = ease((t - 84) / 10); cast.put('bird', 4 + Math.cos(a) * r, 15 + i * 1.5 - low * (8 + i), -8 + Math.sin(a) * r * 0.8, -a, 1.5, DO.stand, 0, 0, NONE, 0, NONE, chance(i, 4)); }
+    for (let i = 0; i < 7; i++) { const a = clock * (0.22 + i * 0.02) + i * 2.1, r = 16 + i * 5, low = ease((t - 84) / 10); cast.put('bird', 4 + Math.cos(a) * r, 13 + i * 1.5 - low * (5 + i), -8 + Math.sin(a) * r * 0.8, -a, 0.9, DO.stand, 0, 0, NONE, 0, NONE, chance(i, 4)); }
 
     // Stones kicked loose: wherever men tread or fight, chips of the floor jump and fall back.
     army.forEach((unit, ui) => {

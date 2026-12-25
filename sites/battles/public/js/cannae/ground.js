@@ -100,7 +100,7 @@ in vec3 vP; in vec3 vN; in vec3 vC; in vec3 vS; in vec2 vOwn; out vec4 oC;
 uniform float uFlat;
 void main() {
   if (uFlat > 0.5) { oC = vec4(0.16, 0.09, 0.07, 0.36); return; }
-  vec3 n = normalize(gl_FrontFacing ? vN : -vN), base = vC;
+  vec3 n = normalize(gl_FrontFacing ? vN : -vN), base = vC; if (vOwn.y > 0.5) n.y = abs(n.y);
   // The fallen lose their colour and lie as grey stone.
   base = mix(base, vec3(dot(base, vec3(0.3, 0.5, 0.2))) * vec3(0.78, 0.76, 0.72) + 0.12, vOwn.y * 0.82);
   oC = vec4(setStone(base, vS.xy, vS.z * (1.0 - vOwn.y), n, vP, vOwn.x, 1.0, 0.7), 1.0);
