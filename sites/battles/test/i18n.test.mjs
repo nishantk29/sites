@@ -60,7 +60,7 @@ test('read-along counts words in a language written without spaces', () => {
 test('each script its own fonts cannot draw ships matching faces, and Chinese has every character used', () => {
   for (const code of ['ar', 'hi', 'zh-Hans']) {
     const css = readFileSync(new URL(`../../../scripts/i18n/client/fonts/${code}.css`, import.meta.url), 'utf8');
-    for (const family of ['Literata', 'Besley', 'Geist']) assert.match(css, new RegExp(`font-family: ${family};`), `${code} ${family}`);
+    for (const family of ['Alegreya', 'Besley', 'Geist']) assert.match(css, new RegExp(`font-family: ${family};`), `${code} ${family}`);
     assert.match(build('gettysburg', languages.find((l) => l.code === code)), new RegExp(`/i18n/fonts/${code}\\.css`));
   }
   assert.doesNotMatch(build('gettysburg', languages[0]), /i18n\/fonts/);

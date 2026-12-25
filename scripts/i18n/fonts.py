@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the fonts every translated site shares, for scripts the sites' own faces don't draw.
 
-Each script joins the English family names (Literata and the battle face take a serif, Geist a sans) for its own
+Each script joins the English family names (Alegreya and the battle face take a serif, Geist a sans) for its own
 letters only, so the stylesheets don't change, digits and Latin names stay in the English face, and English pages
 download nothing. Run after a translation changes; Chinese keeps only the characters the pages use.
 
@@ -56,7 +56,7 @@ OWN = {
            ("'Familjen Grotesk'", FAMILJEN, 'familjen', '400 700', 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01B0, U+0300-0323, U+1EA0-1EF9, U+20AB')],
 }
 # The English family and the weights it really has, so a translated page is exactly as heavy as the English one.
-FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
+FAMILIES = {'Alegreya': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
             "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900']),
             # Power
             'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700']),

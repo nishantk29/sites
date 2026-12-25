@@ -89,7 +89,7 @@ main.battle { padding: 0; }
    rule in the battle's colour. No art. */
 
 /* The lesson: short lines. What each side wants, one under the other, and why it worked. */
-.theatre .lesson { display: grid; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font-family: Literata, serif; }
+.theatre .lesson { display: grid; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font-family: Alegreya, serif; }
 .theatre .lesson div { display: block; }
 .theatre .lesson dt, .theatre .lesson dd { display: inline; font-size: 17px; }
 .theatre .lesson dt { font-family: var(--battle-font); color: #ff9a6a; margin-right: var(--s2); }
@@ -97,7 +97,7 @@ main.battle { padding: 0; }
 .theatre .lesson dd { margin: 0; line-height: 1.4; }
 .theatre .lesson { gap: var(--s2); }
 /* The opening, in the first step only: when and where, who is fighting, why it matters, what to watch for. */
-.theatre .opening { margin: var(--s2) 0 0; font-family: Literata, serif; }
+.theatre .opening { margin: var(--s2) 0 0; font-family: Alegreya, serif; }
 .theatre .chapter .opening p, .theatre .chapter .opening__watch { margin: 0; font-size: 17px; line-height: 1.4; }
 .theatre .chapter .opening__watch { margin-top: var(--s2); color: #ffe2a8; }
 .theatre .opening strong { color: #fff4e2; font-weight: 700; }
