@@ -1,13 +1,15 @@
 // The armies on the ground: finds what every man is doing at a moment (ranks.js), picks the full or the far-off model for him
 // and draws them all, first their long shadows and then themselves. strokes.js swings the joints.
-import { buildModels, FLOATS } from './figures.js';
+import { buildModels, near as carve, FLOATS } from './figures.js';
 import { orders, stand, drillBook, track, walked, gait, heading, volley, roles, mounted, CYCLE, ROUND } from './ranks.js';
-import { TROOP_VS, TROOP_FS } from './strokes.js';
+import { TROOP_VS, TROOP_FS, SPAN } from './strokes.js';
 
 const EACH = 16; // numbers for one figure: place and size, way and stride, act, own
 const SIZE = { foot: 1.2, light: 1.15, guardFoot: 1.3, horse: 1.12, heavy: 1.18, guardHorse: 1.2, gun: 1.25, staff: 1.3 };
 const TRADE = { '': 0, taken: 1, drum: 2, officer: 3, flag: 4, gunner: 5, lance: 6 };
-const NEAR = 420; // how many figures a frame may be drawn in full
+const NEAR = 420;      // how many figures a frame may be drawn in full
+const CLOSE = 260000;  // how many corners the carved ones nearest the reader may take, and from what part of the picture's height
+const TALL = 0.105;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), PI = Math.PI;
 
 export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, fires, taken, duration }) {
@@ -17,7 +19,7 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   const model = (side, kind, role = '') => number.get(`${side}-${kind}${role && `:${role}`}`) ?? number.get(`${side}-foot${role && `:${role}`}`);
   const most = army.reduce((n, u) => n + u.figures.length * (u.kind === 'gun' ? 8 : 1), extras.length + 8);
   const rough = new Float32Array(most * EACH), sorted = new Float32Array(most * EACH), big = new Float32Array(most), part = new Uint16Array(most), distant = new Uint16Array(most);
-  const tally = new Uint16Array(names.length), start = new Uint16Array(names.length), fill = new Uint16Array(names.length), xy = [0, 0], next = [0, 0];
+  const kinds = names.length, tally = new Uint16Array(kinds * 2), start = new Uint16Array(kinds * 2), fill = new Uint16Array(kinds * 2), xy = [0, 0], next = [0, 0];
 
   for (const u of army) {
     u.book = drillBook(u); u.path = track(u, duration); u.roles = roles(u); u.horse = mounted(u.kind);
@@ -36,11 +38,24 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   }
 
   const buffer = (data, use) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, use); return b; };
-  const vao = gl.createVertexArray(); gl.bindVertexArray(vao); buffer(shape, gl.STATIC_DRAW);
-  [[0, 3, 0], [1, 3, 3], [2, 3, 6], [3, 1, 9]].forEach(([i, n, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, FLOATS * 4, at * 4); });
-  const men = buffer(sorted, gl.DYNAMIC_DRAW);
-  for (let i = 4; i < 8; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); }
-  gl.bindVertexArray(null);
+  // Models go to the graphics chip in 16 bytes a corner: place as three short numbers, then the normal, the colour and the joint.
+  const load = (v) => {
+    const n = v.length / FLOATS, bytes = new ArrayBuffer(n * 16), place = new Int16Array(bytes), way = new Int8Array(bytes), dye = new Uint8Array(bytes);
+    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { const at = i * FLOATS + k; place[i * 8 + k] = Math.round((v[at] / SPAN) * 32767); way[i * 16 + 8 + k] = Math.round(clamp(v[at + 3], -1, 1) * 127); dye[i * 16 + 12 + k] = Math.round(v[at + 6] * 255); if (!k) dye[i * 16 + 15] = v[at + 9]; }
+    const vao = gl.createVertexArray(); gl.bindVertexArray(vao); buffer(dye, gl.STATIC_DRAW);
+    [[0, 3, gl.SHORT, true, 0], [1, 3, gl.BYTE, true, 8], [2, 3, gl.UNSIGNED_BYTE, true, 12], [3, 1, gl.UNSIGNED_BYTE, false, 15]].forEach(([i, size, type, whole, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, type, whole, 16, at); });
+    for (let i = 4; i < 8; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); }
+    gl.bindVertexArray(null); return vao;
+  };
+  const vao = load(shape), men = buffer(sorted, gl.DYNAMIC_DRAW);
+  // The carved models, each made the first time a man of its kind comes close: its own list of corners, or null where there is none.
+  // Only one is made in a frame, so that arriving in a crowd of many kinds never holds the picture up.
+  let made = false, waiting = false;
+  const carved = names.map(() => undefined), carvedOf = (i) => { if (carved[i] === undefined && !made) { made = !names[i].endsWith(':far'); const v = names[i].endsWith(':far') ? null : carve(names[i]); carved[i] = v && { vao: load(v), count: v.length / FLOATS }; } return carved[i]; };
+  // The rest are made ahead of time, one in every quiet moment while the opening is read.
+  const wanted = [...new Set(army.flatMap((u) => u.models))], quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
+  const prepare = () => { const i = wanted.find((k) => carved[k] === undefined); if (i === undefined) return; made = false; carvedOf(i); setTimeout(() => quiet(prepare), 120); };
+  setTimeout(() => quiet(prepare), 600);
   const paint = program(TROOP_VS, TROOP_FS);
 
   let n = 0, vp = null, tallness = 1; const shots = []; let shotCount = 0;
@@ -54,7 +69,9 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15]; if (w < 1 || n >= most) return;
     const k = n * EACH; rough[k] = x; rough[k + 1] = y; rough[k + 2] = z; rough[k + 3] = size; rough[k + 4] = way; rough[k + 5] = stride; rough[k + 6] = legs; rough[k + 7] = slope;
     rough[k + 8] = aim; rough[k + 9] = thrust; rough[k + 10] = ram; rough[k + 11] = fell; rough[k + 12] = luck; rough[k + 13] = trade; rough[k + 14] = kick; rough[k + 15] = ink;
-    part[n] = kind; distant[n] = far; big[n] = (size * tallness) / w; n++;
+    // One who only throws a shadow into the picture, from beside or behind the eye, needs no fine drawing.
+    const beside = Math.abs(vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) - w > size * Math.hypot(vp[0], vp[4], vp[8]) || w < 1.6;
+    part[n] = kind; distant[n] = far; big[n] = beside ? 0 : (size * tallness) / w; n++;
   }
   const shot = (x, y, z, dx, dz, age, seed, size) => { const s = shots[shotCount] ?? (shots[shotCount] = {}); shotCount++; s.x = x; s.y = y; s.z = z; s.dx = dx; s.dz = dz; s.age = age; s.seed = seed; s.size = size; };
 
@@ -115,28 +132,33 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     pick(); send();
     shots.length = Math.max(shotCount, Math.min(shots.length, 400)); return shotCount;
   }
-  // The biggest on the screen get the full model, as many as the budget allows; the colours are always drawn in full.
-  const steps = new Uint16Array(24);
+  // The biggest on the screen are carved, the next get the full model and the rest the far one, as many as the budgets allow. The
+  // colours are always drawn in full. A part numbered past the names is the carved model of the name that far back.
+  const steps = new Uint16Array(24), row = [], byHeight = (a, b) => big[b] - big[a];
   function pick() {
     steps.fill(0); for (let i = 0; i < n; i++) steps[Math.min(23, big[i] / 6 | 0)]++;
     let cut = 138, near = steps[23]; while (cut > 12 && near + steps[cut / 6 - 1] <= NEAR) near += steps[(cut -= 6) / 6];
-    for (let i = 0; i < n; i++) if (big[i] <= cut && !(rough[i * EACH + 13] === TRADE.flag && big[i] > 9)) part[i] = distant[i];
+    row.length = 0;
+    for (let i = 0; i < n; i++) { if (big[i] > tallness * TALL) row.push(i); if (big[i] <= cut && !(rough[i * EACH + 13] === TRADE.flag && big[i] > 9)) part[i] = distant[i]; }
+    row.sort(byHeight); let corners = 0; made = waiting = false;
+    for (const i of row) { const c = carvedOf(part[i]); if (c === undefined) waiting = true; if (!c) continue; if ((corners += c.count) > CLOSE) break; part[i] += kinds; }
   }
   function send() {
     tally.fill(0); for (let i = 0; i < n; i++) tally[part[i]]++;
-    for (let i = 0, k = 0; i < names.length; i++) { start[i] = fill[i] = k; k += tally[i]; }
+    for (let i = 0, k = 0; i < kinds * 2; i++) { start[i] = fill[i] = k; k += tally[i]; }
     for (let i = 0; i < n; i++) { const to = fill[part[i]]++ * EACH, from = i * EACH; for (let k = 0; k < EACH; k++) sorted[to + k] = rough[from + k]; }
     gl.bindBuffer(gl.ARRAY_BUFFER, men); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sorted, 0, n * EACH);
   }
   function draw(uniforms, casts) {
-    paint.set({ ...uniforms, casts }); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, men);
-    for (let i = 0; i < names.length; i++) {
+    for (let i = 0; i < kinds * 2; i++) {
+      if (i === 0 || i === kinds) paint.set({ ...uniforms, casts, close: i ? 1 : 0 });
       if (!tally[i]) continue;
-      const [first, count] = casts ? thrown[i] : parts[names[i]];
+      const model = i < kinds ? null : carved[i - kinds], [first, count] = casts ? thrown[i % kinds] : model ? [0, model.count] : parts[names[i]];
+      gl.bindVertexArray(casts || !model ? vao : model.vao); gl.bindBuffer(gl.ARRAY_BUFFER, men);
       for (let k = 0; k < 4; k++) gl.vertexAttribPointer(4 + k, 4, gl.FLOAT, false, EACH * 4, start[i] * EACH * 4 + k * 16);
       gl.drawArraysInstanced(gl.TRIANGLES, first, count, tally[i]);
     }
     gl.bindVertexArray(null);
   }
-  return { muster, draw, shots };
+  return { muster, draw, shots, get waiting() { return waiting; } };   // waiting: some of the men near by are still to be carved
 }

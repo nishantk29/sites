@@ -12,7 +12,7 @@ page({
 <div class="theatre">
 <div class="title"><h1>Austerlitz</h1><p>2 December 1805, Moravia, now in the Czech Republic. The strategy: set a trap.</p><p class="hour" id="hour">7:00 am</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A watercolour of the battlefield seen from the air, looking north. Mist lies in the valleys and three armies move across the hills. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A watercolour of the battle seen from among the soldiers. Mist lies in the valleys and three armies move across the hills. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving watercolour. The battle is still told here, step by step.</p>
 </div>
@@ -60,13 +60,13 @@ page({
 <aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One painted figure stands for about <span id="scale">50</span> soldiers. Those lying down have been killed or wounded. Those standing apart without weapons were taken prisoner.</p>
-<p>The view starts from the French side, looking east at the Allies coming down the heights. Later it turns north over the villages, up the heights, and south over the ponds. Figures, houses and trees are drawn many times larger than life so you can make them out.</p>
+<p>You stand among the soldiers, a little above their heads. The view starts below the heights, with the first Russian column coming down toward you out of the sunrise. Later it goes from the villages up to the heights, then to the north, and last to the ponds at dusk. Figures, houses and trees are drawn many times larger than life so you can make them out.</p>
 <ul class="key">
   <li><i class="k k--french"></i><span>Blue coats: the French</span></li>
   <li><i class="k k--russian"></i><span>Green coats: the Russians</span></li>
   <li><i class="k k--austrian"></i><span>White coats: the Austrians</span></li>
 </ul>
-<p>The hills are real, built from satellite height measurements, but drawn about five times taller than they are so they can be read from the air. The Pratzen heights rise only about 100 m above the streams.</p>
+<p>The hills are real, built from satellite height measurements, but drawn about five times taller than they are so you can see how the ground rises. The Pratzen heights rise only about 100 m above the streams.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table class="compare">
   <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">France</th><th scope="col">Allies</th></tr></thead>
@@ -121,7 +121,7 @@ page({
 <h2>About the art</h2>
 <ul class="points">
   <li><strong>The army’s artists.</strong> Napoleon’s army had its own artists. Surveyors of the war ministry’s map office walked the battlefields and painted them from above in watercolour, each view fixed to an hour of the day.</li>
-  <li><strong>This picture.</strong> This picture is our own work in that manner. It does <em>not</em> copy any one painting.</li>
+  <li><strong>This picture.</strong> This picture is our own work in that manner, except that you stand among the men instead of looking down on them. It does <em>not</em> copy any one painting.</li>
   <li><strong>The best-known paintings.</strong> The best-known <a href="https://collections.louvre.fr/en/ark:/53355/cl020212309">watercolours of Austerlitz, by Siméon Fort</a>, were made about 30 years after the battle.</li>
   <li><strong>The glass picture.</strong> At nine o’clock the picture changes to cut and frosted glass. That is our own design too. The slope looks steeper and nearer than the real one, and one foot soldier there stands for about 85 men.</li>
   <li><strong>How to read it.</strong> It is also the winner’s way of seeing the day.</li>

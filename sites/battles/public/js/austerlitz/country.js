@@ -45,7 +45,9 @@ export function drawCountry(heightAt, isWet) {
     if (name === 'Sokolnitz') houses.push([-36.6, heightAt(-36.6, 24.4), 24.4, 0.1, 0.8, 0.8, 2.2, 1, 0.58, 0.34, 0.26], [-38.2, heightAt(-38.2, 23), 23, 1.6, 0.7, 0.85, 2.4, 1, 0.46, 0.36, 0.30]);
   }
   // Chapels on the Santon and above Augezd, the woods the accounts name, and scattered trees.
-  for (const [x, z] of [[-9, -54.2], [-9.5, 34.6]]) houses.push([x, heightAt(x, z) - 0.05, z, 0.4, 0.4, 0.42, 0.6, 1, 0.58, 0.34, 0.26], [x + 0.35, heightAt(x, z), z - 0.2, 0.4, 0.22, 0.8, 0.22, 0.02, 0.38, 0.38, 0.4]);
+  const chapels = [[-9, -54.2], [-10.4, 36.6]], clear = (list) => list.filter((h) => !chapels.some(([x, z]) => Math.hypot(h[0] - x, h[2] - z) < 1.5));
+  houses.splice(0, houses.length, ...clear(houses)); chimneys.splice(0, chimneys.length, ...clear(chimneys));
+  for (const [x, z] of chapels) houses.push([x, heightAt(x, z) - 0.05, z, 0.4, 0.4, 0.42, 0.6, 1, 0.58, 0.34, 0.26], [x + 0.35, heightAt(x, z), z - 0.2, 0.4, 0.22, 0.8, 0.22, 0.02, 0.38, 0.38, 0.4]);
   for (const [x, z, r, n] of [[-36.5, 17.5, 3.4, 70], [-55, -4, 6, 110], [58, -48, 5, 60], [38, 40, 6, 60], [66, 48, 7, 60]]) { for (let i = 0; i < 4; i++) blot(x + (rand() - 0.5) * r, z + (rand() - 0.5) * r, r * 0.8, 'rgba(104,98,74,.34)'); for (let i = 0; i < n; i++) { const a = rand() * 6.3, d = Math.sqrt(rand()) * r; trees.push([x + Math.cos(a) * d, z + Math.sin(a) * d, 1.5 + rand() * 1.1, rand() * 4 | 0]); } }
   for (let i = 0; i < 1500; i++) { const x = rand() * 176 - 88, z = -88 + rand() * 42, h = heightAt(x, z); if (h > 5.1 + rand() * 2) trees.push([x, z, 1.6 + rand() * 1.2, rand() < 0.45 ? 4 + (rand() * 2 | 0) : rand() * 4 | 0]); }
   for (let i = 0; i < 260; i++) trees.push([rand() * 160 - 80, rand() * 150 - 72, 0.9 + rand() * 0.8, rand() * 4 | 0]);

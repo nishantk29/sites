@@ -2,40 +2,13 @@
 // guns, limbers. Every part names the joint it hangs from and strokes.js swings it. A figure stands on y = 0 facing north (-z);
 // a man is 1 high to the crown of his head. Dress of 1863: Union in dark blue sack coats, sky-blue trousers and kepis;
 // Confederates in grey and butternut with slouch hats and a blanket roll worn across the body.
+import { maker, VERT } from '../engine/shaper.js';
 import { nearMan, nearHorse, nearDriver, nearWagon, nearGun, nearLimber } from './near.js';
 
-export const VERT = 10; // place, normal, colour, joint
+export { VERT };
 export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, rider: 23, leg: 26, wheel: 34, kick: 35 };
-const INKS = new Map(); // each colour is read once
-const hex = (h) => { let c = INKS.get(h); if (!c) INKS.set(h, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); return c; };
 export const BADGE = '#ff00ff'; // not a colour: strokes.js gives each man his corps badge here
 const SKIN = '#dfae8a', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c', LEATHER = '#6a4a33';
-
-export function maker() {
-  const v = [];
-  const corner = (p, n, c, j) => v.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], j);
-  const tri = (a, b, c, na, nb, nc, col, j) => { corner(a, na, col, j); corner(b, nb, col, j); corner(c, nc, col, j); };
-  const m = {
-    v,
-    // A limb or trunk: rings [x, y, z, half width, half depth] joined by `sides` faces, along y, or along z for a horse or a barrel.
-    tube(rings, sides, colour, j, { along = 'y', cap = false } = {}) {
-      const col = hex(colour), at = (r, k) => {
-        const a = ((k + 0.5) / sides) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-        return along === 'y' ? [[r[0] + c * r[3], r[1], r[2] + s * r[4]], [c, 0.1, s]] : along === 'z' ? [[r[0] + c * r[3], r[1] + s * r[4], r[2]], [c, s, 0]] : [[r[0], r[1] + s * r[3], r[2] + c * r[4]], [0, s, c]];
-      };
-      for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < sides; k++) {
-        const [a, na] = at(rings[i], k), [b, nb] = at(rings[i], k + 1), [c, nc] = at(rings[i + 1], k + 1), [d, nd] = at(rings[i + 1], k);
-        tri(a, b, c, na, nb, nc, col, j); tri(a, c, d, na, nc, nd, col, j);
-      }
-      if (cap) { const r = rings[rings.length - 1], n = along === 'y' ? [0, 1, 0] : along === 'z' ? [0, 0, Math.sign(r[2] - rings[0][2]) || 1] : [1, 0, 0]; for (let k = 1; k < sides - 1; k++) tri(at(r, 0)[0], at(r, k)[0], at(r, k + 1)[0], n, n, n, col, j); }
-      return m;
-    },
-    quad(a, b, c, d, n, colour, j) { const col = hex(colour); tri(a, b, c, n, n, n, col, j); tri(a, c, d, n, n, n, col, j); return m; },
-    tri(a, b, c, n, colour, j) { tri(a, b, c, n, n, n, hex(colour), j); return m; },
-    face(a, b, c, na, nb, nc, colour, j) { tri(a, b, c, na, nb, nc, hex(colour), j); return m; }, // a normal to each corner
-  };
-  return m;
-}
 
 export const DRESS = {
   union: { coat: '#2f5788', far: '#2f5fa0', legs: '#8fb0cc', hat: '#27466f', kepi: true, roll: '#8d8778', pack: '#3a3430' },

@@ -2,7 +2,8 @@
 // straps and pack, hands and a head. Faces, buttons and the folds of the cloth are drawn on by strokes.js, not built.
 // Kit of 1863 as in men.js: Union forage cap, sack coat, belt with an oval plate, cartridge-box sling, haversack, knapsack and blanket;
 // Confederate slouch hat, short jacket, blanket roll across the body, haversack and canteen.
-import { JOINT, BADGE, maker } from './men.js';
+import { JOINT, BADGE } from './men.js';
+import { shaper as carver } from '../engine/shaper.js';
 
 const SKIN = '#dfae8a', FAIR = '#e3b594', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c';
 
@@ -12,52 +13,7 @@ export const SEAT = [0.53, 0.06]; // how far up and back a mounted man sits from
 const SACK = [[0.36, 0.152, 0.136], [0.42, 0.14, 0.114], [0.5, 0.121, 0.092], [0.58, 0.124, 0.093], [0.68, 0.142, 0.1], [0.75, 0.151, 0.099], [0.795, 0.138, 0.087], [0.825, 0.092, 0.068], [0.845, 0.05, 0.05]];
 const JACKET = [[0.47, 0.126, 0.097], ...SACK.slice(2)];
 const FROCK = [[0.26, 0.172, 0.168], [0.36, 0.156, 0.142], ...SACK.slice(1)];
-const girth = (y) => { let i = 0; while (i < SACK.length - 2 && SACK[i + 1][0] < y) i++; const a = SACK[i], b = SACK[i + 1], k = Math.min(1, Math.max(0, (y - a[0]) / (b[0] - a[0]))); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
-
-function shaper() {
-  const m = maker(), hyp = Math.hypot;
-  const unit = (v) => { const l = hyp(...v) || 1; return v.map((q) => q / l); };
-  // A skin over rings of points: neighbours share a normal, so the crayon shades it round.
-  m.skin = (rings, colour, j, { cap = false, foot = false } = {}) => {
-    const n = rings[0].length, R = rings.length, at = (r, k) => rings[r][((k % n) + n) % n];
-    const normal = (r, k) => {
-      const a = at(r, k - 1), b = at(r, k + 1), c = at(Math.max(0, r - 1), k), d = at(Math.min(R - 1, r + 1), k);
-      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - c[0], d[1] - c[1], d[2] - c[2]];
-      return unit([v[1] * u[2] - v[2] * u[1], v[2] * u[0] - v[0] * u[2], v[0] * u[1] - v[1] * u[0]]);
-    };
-    const N = rings.map((ring, r) => ring.map((p, k) => normal(r, k)));
-    // Outward is away from the middle of the ring, whichever way round the points were given.
-    const mid = [0, 1, 2].map((q) => rings[R >> 1].reduce((s, p) => s + p[q], 0) / n), probe = at(R >> 1, 0), away = N[R >> 1][0].reduce((s, q, i) => s + q * (probe[i] - mid[i]), 0) < 0 ? -1 : 1;
-    if (away < 0) for (const ring of N) for (const q of ring) { q[0] = -q[0]; q[1] = -q[1]; q[2] = -q[2]; }
-    const nn = (r, k) => N[r][k % n];
-    for (let r = 0; r < R - 1; r++) for (let k = 0; k < n; k++) m.face(at(r, k), at(r, k + 1), at(r + 1, k + 1), nn(r, k), nn(r, k + 1), nn(r + 1, k + 1), colour, j).face(at(r, k), at(r + 1, k + 1), at(r + 1, k), nn(r, k), nn(r + 1, k + 1), nn(r + 1, k), colour, j);
-    const lid = (r, towards) => { const c = [0, 1, 2].map((q) => rings[r].reduce((s, p) => s + p[q], 0) / n), o = [0, 1, 2].map((q) => rings[towards].reduce((s, p) => s + p[q], 0) / n), up = unit(c.map((q, i) => q - o[i])); for (let k = 0; k < n; k++) m.face(c, at(r, k), at(r, k + 1), up, up, up, colour, j); };
-    if (cap) lid(R - 1, R - 2); if (foot) lid(0, 1);
-    return m;
-  };
-  // Rings [x, y, z, half width, half depth] along y; `square` pulls the round towards a box.
-  m.round = (rings, sides, colour, j, opts = {}) => {
-    const e = opts.square || 1, pull = (q) => Math.sign(q) * Math.abs(q) ** e;
-    return m.skin(rings.map(([x, y, z, w, d]) => Array.from({ length: sides }, (_, k) => { const a = ((k + 0.5) / sides) * Math.PI * 2; return [x + pull(Math.cos(a)) * w, y, z + pull(Math.sin(a)) * d]; })), colour, j, opts);
-  };
-  // A pipe through points [x, y, z, r]: blanket rolls, straps in the round, a sabre, a barrel.
-  m.pipe = (points, sides, colour, j, opts = {}) => {
-    const rings = points.map((p, i) => {
-      const a = points[Math.max(0, i - 1)], b = points[Math.min(points.length - 1, i + 1)], t = unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
-      const s = unit(Math.abs(t[1]) > 0.9 ? [t[1], -t[0], 0] : [t[2], 0, -t[0]]), u = [t[1] * s[2] - t[2] * s[1], t[2] * s[0] - t[0] * s[2], t[0] * s[1] - t[1] * s[0]];
-      return Array.from({ length: sides }, (_, k) => { const q = ((k + 0.5) / sides) * Math.PI * 2, c = Math.cos(q) * p[3], d = Math.sin(q) * (p[4] ?? p[3]); return [0, 1, 2].map((i) => p[i] + s[i] * c + u[i] * d); });
-    });
-    return m.skin(rings, colour, j, opts);
-  };
-  // A strap laid on the trunk from one shoulder to the other hip, `side` -1 in front and 1 behind.
-  m.strap = ([x0, y0], [x1, y1], width, colour, side, lift = 0.006) => {
-    const S = 6, on = (x, y) => { const [w, d] = girth(y); return [x, y, side * (d + lift) * Math.sqrt(Math.max(0.02, 1 - (x / (w + lift)) ** 2))]; }, l = hyp(x1 - x0, y1 - y0), px = (-(y1 - y0) / l) * width * 0.5, py = ((x1 - x0) / l) * width * 0.5;
-    for (let i = 0; i < S; i++) { const p = (k, e) => { const u = (i + k) / S; return on(x0 + (x1 - x0) * u + px * e, y0 + (y1 - y0) * u + py * e); }, a = p(0, -1), b = p(1, -1), c = p(1, 1), d = p(0, 1); m.quad(a, b, c, d, unit([a[0] * 5, 0.2, side]), colour, 0); }
-    return m;
-  };
-  m.box = (x, y, z, w, h, d, colour, j) => m.round([[x, y - h / 2, z, w * 0.46, d * 0.46], [x, y - h * 0.46, z, w / 2, d / 2], [x, y + h * 0.46, z, w / 2, d / 2], [x, y + h / 2, z, w * 0.46, d * 0.46]], 8, colour, j, { square: 0.3, cap: true, foot: true });
-  return m;
-}
+const shaper = () => carver(SACK);
 
 function cap(m, o) {
   const J = JOINT.head;
@@ -158,7 +114,7 @@ export function nearMan(o, role) {
       }
     } else {
       // The blanket roll, left shoulder to right hip, round the body and tied at the hip.
-      const loop = Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2, u = 0.5 - 0.5 * Math.cos(a), y = 0.825 - 0.33 * u, [w, d] = girth(y), x = -0.115 + 0.255 * u; return [x, y, -Math.sin(a) * (d + 0.03), 0.036]; });
+      const loop = Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI * 2, u = 0.5 - 0.5 * Math.cos(a), y = 0.825 - 0.33 * u, [w, d] = m.girth(y), x = -0.115 + 0.255 * u; return [x, y, -Math.sin(a) * (d + 0.03), 0.036]; });
       m.pipe(loop, 8, o.roll, 0);
       for (const i of [2, 9]) m.pipe([0, 1].map((k) => { const p = loop[i], q = loop[i + 1]; return [p[0] + (q[0] - p[0]) * k * 0.25, p[1] + (q[1] - p[1]) * k * 0.25, p[2] + (q[2] - p[2]) * k * 0.25, 0.038]; }), 8, BLACK, 0);
     }
