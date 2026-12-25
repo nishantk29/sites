@@ -17,7 +17,6 @@
   {
     "host": "phonehelp",
     "dir": "sites/phone-help",
-    "thing": "phone",
     "fact": "Each fix checked against the phone maker’s own help pages"
   },
   {
