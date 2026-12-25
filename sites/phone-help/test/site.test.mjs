@@ -1,7 +1,7 @@
 // What a visitor would notice if it broke: a missing word, a step that points at nothing, a search that stops understanding.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
 import { TILES, tile } from '../public/js/tiles.js';
 import { MORE } from '../public/js/more.js';
@@ -97,6 +97,11 @@ test('a question about a scam, a link, an account or a password is not sent to a
 test('numbers, addresses and links are taken out of a question before it is shown again', () => {
   const c = clean('my otp is 482913 and mail me at sam@example.com');
   assert.ok(c.removed); assert.doesNotMatch(c.text, /482913|example/);
+});
+
+test('the scripts still load on an older iPhone, which stops at a regular expression that looks behind', () => {
+  const dir = new URL('../public/js/', import.meta.url);
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.js'))) assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8'), /\(\?<[=!]/, f);
 });
 
 test('one script is loaded at a time, so an Arabic page never waits for Malayalam', () => {
