@@ -3,7 +3,7 @@
   "name": "health-care",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-18",
-  // The deployed site is public/ plus the translated pages, built into dist/ (not committed).
+  // The deployed site is public/, copied into dist/ (not committed). Translations are kept in i18n/ and not built.
   "build": { "command": "node ../../scripts/i18n/site.mjs dist" },
   "assets": {
     "directory": "./dist",

@@ -38,6 +38,7 @@ const PRECACHE = [
   '/js/emblem.js',
   '/js/engine.js',
   '/js/home.js',
+  '/js/moved.js',
   '/js/play.js',
   '/js/prefetch.js',
   '/js/skins.js',
