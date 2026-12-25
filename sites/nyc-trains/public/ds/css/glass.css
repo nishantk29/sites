@@ -11,7 +11,9 @@
 .nk-top.nk-top .nk-top__brand { padding: 0 var(--glass-pad, calc(var(--s4) + var(--s1))); }
 .nk-top.nk-top .nk-nav-btn { width: 52px; }
 .nk-top .nk-top__brand picture { display: none; }
-.nk-top.nk-top .nk-top__name { white-space: nowrap; font-size: var(--nk-fs-h3); line-height: 1; }
+/* A name is one line; one too long for a small phone wraps inside its piece rather than running off it. */
+.nk-top.nk-top .nk-top__brand { height: auto; flex: 0 1 auto; }
+.nk-top.nk-top .nk-top__name { font-size: var(--nk-fs-h3); line-height: 1; }
 .nk-top.nk-top .nk-nav[popover] { background: var(--glass-deep); color: #fff; border: 0; border-radius: var(--glass-r, 0); clip-path: var(--glass-cut, none); padding: var(--s3); }
 .nk-top.nk-top .nk-nav[popover] :is(a, button) { color: #fff; background: none; }
 .nk-top.nk-top .nk-nav[popover] :is(a, button):hover { background: rgb(255 255 255 / .14); }
