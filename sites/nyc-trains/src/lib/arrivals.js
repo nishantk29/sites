@@ -29,7 +29,7 @@ export function subwayDir(route, d) {
  * @param {number} now epoch seconds
  * @param {(stopId: string, sys: 'subway'|'lirr') => string} nameOf stop_id in that system -> station name ('' if unknown)
  * @param {(stopId: string) => number|undefined} [lonOf] LIRR stop_id -> longitude, to split trains west and east
- * @returns {Array<{ route: string, dir: string, dirLabel: string, headsign: string, times: number[] }>}
+ * @returns {Array<{ route: string, dir: string, dirLabel: string, headsign: string, times: number[], car?: string }>}
  */
 export function arrivalsFor(feeds, station, now, nameOf, lonOf = () => undefined) {
   const here = station.sys === 'lirr' ? station.lon : undefined;
@@ -40,7 +40,7 @@ export function arrivalsFor(feeds, station, now, nameOf, lonOf = () => undefined
   for (const feed of feeds) {
     if (!feed || !feed.arrivals) continue;
     for (const stopId of wanted) {
-      for (const [route, t, last] of feed.arrivals[stopId] || []) {
+      for (const [route, t, last, car] of feed.arrivals[stopId] || []) {
         const secs = t - now;
         if (secs < -GRACE_S || secs > MAX_AHEAD_S) continue;
         let dir = '', dirLabel = '';
@@ -53,7 +53,10 @@ export function arrivalsFor(feeds, station, now, nameOf, lonOf = () => undefined
         const headsign = nameOf(station.sys === 'subway' ? last.replace(/[NS]$/, '') : last, station.sys) || last;
         const key = `${route}|${dir}|${headsign}`;
         if (!groups.has(key)) groups.set(key, { route, dir, dirLabel, headsign, times: [] });
-        groups.get(key).times.push(Math.max(0, secs));
+        const g = groups.get(key), wait = Math.max(0, secs);
+        g.times.push(wait);
+        // The car number of the soonest train only; a later train's number must not stand in for it.
+        if (station.sys === 'lirr' && wait <= Math.min(...g.times)) { if (car) g.car = car; else delete g.car; }
       }
     }
   }
