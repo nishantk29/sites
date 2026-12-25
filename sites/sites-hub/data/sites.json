@@ -8,12 +8,10 @@
   {
     "host": "nyctrains",
     "dir": "sites/nyc-trains",
-    "thing": "train",
     "fact": "Subway, LIRR and PATH stations"
   },
   {
-    "host": "reelmap",
-    "thing": "globe"
+    "host": "reelmap"
   },
   {
     "host": "manuals",
@@ -22,7 +20,6 @@
   },
   {
     "host": "power",
-    "thing": "rotor",
     "fact": "Plant types with sourced costs"
   },
   {
@@ -33,7 +30,6 @@
   },
   {
     "host": "battles",
-    "thing": "battle",
     "fact": "Battles from 216 BC to 1942"
   }
 ]

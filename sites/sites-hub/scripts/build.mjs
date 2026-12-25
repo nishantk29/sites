@@ -15,7 +15,7 @@ fs.writeFileSync('public/cards.css', cardsCss(sites, placed));
 const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed.get(s.host) : null);
 const still = (s, attrs, alt) => {
   const own = shows(s);
-  return `<img ${attrs} src="${own?.light ?? `/art/${s.host}.webp`}" width="1200" height="900" alt="${esc(alt)}"`;
+  return `<img ${attrs} src="${own?.light ?? `/art/${s.host}.webp`}" ${own?.light.endsWith('.webp') ? 'width="960" height="640"' : 'width="1200" height="900"'} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;

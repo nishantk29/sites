@@ -57,12 +57,12 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
   <p class="intro__line">Seven small websites I built.</p>
   <ol class="index">
 <li><a class="jump jump--receipts" href="#receipts"><img class="jump__art" src="/art/receipts.webp" width="1200" height="900" alt=""><span>Upstream</span></a></li>
-<li><a class="jump jump--nyctrains" href="#nyctrains"><img class="jump__art" src="/art/nyctrains.webp" width="1200" height="900" alt=""><span>NYC Trains</span></a></li>
-<li><a class="jump jump--reelmap" href="#reelmap"><img class="jump__art" src="/art/reelmap.webp" width="1200" height="900" alt=""><span>Reelmap</span></a></li>
+<li><a class="jump jump--nyctrains" href="#nyctrains"><img class="jump__art" src="/art/cards/nyctrains.webp" width="960" height="640" alt=""><span>NYC Trains</span></a></li>
+<li><a class="jump jump--reelmap" href="#reelmap"><img class="jump__art" src="/art/cards/reelmap.webp" width="960" height="640" alt=""><span>Reelmap</span></a></li>
 <li><a class="jump jump--manuals" href="#manuals"><img class="jump__art" src="/art/cards/manuals.svg" width="1200" height="900" alt=""><span>Manuals</span></a></li>
-<li><a class="jump jump--power" href="#power"><img class="jump__art" src="/art/power.webp" width="1200" height="900" alt=""><span>Power</span></a></li>
+<li><a class="jump jump--power" href="#power"><img class="jump__art" src="/art/cards/power.webp" width="960" height="640" alt=""><span>Power</span></a></li>
 <li><a class="jump jump--gamenight" href="#gamenight"><img class="jump__art" src="/art/gamenight.webp" width="1200" height="900" alt=""><span>Game Night</span></a></li>
-<li><a class="jump jump--battles" href="#battles"><img class="jump__art" src="/art/battles.webp" width="1200" height="900" alt=""><span>Battles</span></a></li>
+<li><a class="jump jump--battles" href="#battles"><img class="jump__art" src="/art/cards/battles.webp" width="960" height="640" alt=""><span>Battles</span></a></li>
   </ol>
   <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
 </div>
@@ -78,8 +78,8 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <a class="go" href="https://receipts.hatethespurs.com/" data-name="Upstream" data-desc="A guide to who decides what in New York, and what the mayor’s plans would take.">Open Upstream</a>
   </div>
 </section>
-<section class="site site--nyctrains" id="nyctrains" data-site="nyctrains" aria-labelledby="nyctrains-name" data-thing="train">
-  <img class="site__art" src="/art/nyctrains.webp" width="1200" height="900" alt="A stainless steel 7 train car on a length of track, lights on." loading="lazy">
+<section class="site site--nyctrains" id="nyctrains" data-site="nyctrains" aria-labelledby="nyctrains-name" data-thing="panel" data-art="/art/cards/nyctrains.webp" data-art-dark="/art/cards/nyctrains-dark.webp" data-motion="/art/cards/nyctrains.js">
+  <img class="site__art" src="/art/cards/nyctrains.webp" width="960" height="640" alt="A wall of glazed tile that spells Brooklyn Bridge, with a subway train crossing the bridge below the name" loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="nyctrains-name">NYC Trains</h2>
     <p class="site__desc">Live arrival times for the subway, LIRR and PATH stations you save.</p>
@@ -87,8 +87,8 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <a class="go" href="https://nyctrains.hatethespurs.com/" data-name="NYC Trains" data-desc="Live arrival times for the subway, LIRR and PATH stations you save.">Open NYC Trains</a>
   </div>
 </section>
-<section class="site site--reelmap" id="reelmap" data-site="reelmap" aria-labelledby="reelmap-name" data-thing="globe">
-  <img class="site__art" src="/art/reelmap.webp" width="1200" height="900" alt="A globe on a brass stand with a loop of film around it." loading="lazy">
+<section class="site site--reelmap" id="reelmap" data-site="reelmap" aria-labelledby="reelmap-name" data-thing="panel" data-art="/art/cards/reelmap.webp" data-art-dark="/art/cards/reelmap-dark.webp" data-motion="/art/cards/reelmap.js">
+  <img class="site__art" src="/art/cards/reelmap.webp" width="960" height="640" alt="A cinema marquee ringed with lit bulbs, its letters reading Now showing worldwide" loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="reelmap-name">Reelmap</h2>
     <p class="site__desc">Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.</p>
@@ -104,8 +104,8 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <a class="go" href="https://manuals.hatethespurs.com/" data-name="Manuals" data-desc="Type a brand or model. You get the maker's own PDF, saved with a name you can find later.">Open Manuals</a>
   </div>
 </section>
-<section class="site site--power" id="power" data-site="power" aria-labelledby="power-name" data-thing="rotor">
-  <img class="site__art" src="/art/power.webp" width="1200" height="900" alt="The rotor of a gas turbine on two bearings, with rows of steel and copper blades." loading="lazy">
+<section class="site site--power" id="power" data-site="power" aria-labelledby="power-name" data-thing="panel" data-art="/art/cards/power.webp" data-art-dark="/art/cards/power-dark.webp" data-motion="/art/cards/power.js">
+  <img class="site__art" src="/art/cards/power.webp" width="960" height="640" alt="A turning magnet inside a ring of copper coils, with iron filings lined up along its field" loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="power-name">Power</h2>
     <p class="site__desc">How the power system works, from the plant to your plug.</p>
@@ -122,8 +122,8 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <a class="go" href="https://gamenight.hatethespurs.com/" data-name="Game Night" data-desc="Games to play together in the same room, most on one phone, all working offline.">Open Game Night</a>
   </div>
 </section>
-<section class="site site--battles" id="battles" data-site="battles" aria-labelledby="battles-name" data-thing="battle">
-  <img class="site__art" src="/art/battles.webp" width="1200" height="900" alt="Two armies of small pieces, one closing round the other in a crescent." loading="lazy">
+<section class="site site--battles" id="battles" data-site="battles" aria-labelledby="battles-name" data-thing="panel" data-art="/art/cards/battles.webp" data-motion="/art/cards/battles.js">
+  <img class="site__art" src="/art/cards/battles.webp" width="960" height="640" alt="A floor mosaic of the battle of Cannae: Roman soldiers packed together with Carthaginians closing in from both sides" loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="battles-name">Battles</h2>
     <p class="site__desc">Ten famous fights, and the move that won each one.</p>
