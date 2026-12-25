@@ -106,6 +106,8 @@
   "danger.call": "तुरंत मदद के लिए {number} पर कॉल करें।",
   "place.title": "भाषा और देश",
   "place.language": "भाषा",
+  "place.search": "भाषा खोजें",
+  "place.close": "बंद करें",
   "place.country": "देश",
   "place.in": "भारत",
   "place.ae": "संयुक्त अरब अमीरात",

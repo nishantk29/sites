@@ -2,6 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import worker from '../src/worker.js';
 import { site } from '../../../scripts/i18n/site.mjs';
 
 const power = site(fileURLToPath(new URL('../', import.meta.url)));
@@ -29,5 +33,19 @@ test('a built page sets its language, keeps source links, says it is unread and 
       assert.equal(html.includes('class="i18n-note"'), lang.code !== 'en', `${page} ${lang.code}`);
       if (lang.code !== 'en') assert.ok(!page.startsWith('/grid') || html.includes(`href="/${lang.code}/grid/`), `${page} ${lang.code}`);
     }
+  }
+});
+
+// English only (owner, 2026-12-25): nothing translated is built, and an old translated address goes to the English page.
+test('serves no translation, and sends each old translated address to its English page', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  power.write(out);
+  for (const code of ['es', 'de', 'zh-Hans', 'ar', 'hi', 'i18n']) assert.ok(!existsSync(join(out, code)), code);
+  assert.doesNotMatch(readFileSync(join(out, 'index.html'), 'utf8'), /hreflang|lang-sheet|\/i18n\//);
+  rmSync(out, { recursive: true, force: true });
+  for (const code of ['es', 'de', 'zh-Hans', 'ar', 'hi']) for (const [from, to] of [[`/${code}/`, '/'], [`/${code}`, '/'], [`/${code}/words/`, '/words/']]) {
+    const res = await worker.fetch(new Request(`https://x.example${from}`), {});
+    assert.equal(res.status, 302, from);
+    assert.equal(res.headers.get('location'), `https://x.example${to}`, from);
   }
 });

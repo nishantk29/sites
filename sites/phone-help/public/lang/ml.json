@@ -106,6 +106,8 @@
   "danger.call": "അടിയന്തര സഹായത്തിന് {number}-ൽ വിളിക്കുക.",
   "place.title": "ഭാഷയും രാജ്യവും",
   "place.language": "ഭാഷ",
+  "place.search": "ഭാഷ തിരയുക",
+  "place.close": "അടയ്ക്കുക",
   "place.country": "രാജ്യം",
   "place.in": "ഇന്ത്യ",
   "place.ae": "യുണൈറ്റഡ് അറബ് എമിറേറ്റ്സ്",

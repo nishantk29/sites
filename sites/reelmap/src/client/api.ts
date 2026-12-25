@@ -10,6 +10,8 @@ export interface DataSource {
   title(type: MediaType, id: number, signal?: AbortSignal): Promise<TitleDetail>;
   regions(): Promise<Region[]>;
   providers(): Promise<Provider[]>;
+  /** What people looked up most this week. The preview has none. */
+  popular(): Promise<SearchItem[]>;
   featured?(): Promise<SearchItem[]>;
 }
 
@@ -91,6 +93,7 @@ export const api: DataSource = {
     ),
   regions: () => once('regions', () => liveOrPreview(() => getJson<Region[]>('/api/regions'), (p) => p.regions())),
   providers: () => once('providers', () => liveOrPreview(() => getJson<Provider[]>('/api/providers'), (p) => p.providers())),
+  popular: () => once('popular', () => liveOrPreview(() => getJson<SearchItem[]>('/api/popular'), (p) => p.popular())),
   featured: () => (mode === 'preview' ? usePreview().then((p) => p.featured?.() ?? []) : Promise.resolve([])),
 };
 

@@ -7,7 +7,7 @@
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/nyc-trains.js"
     ],
-    "mark": "7b37c0797ba9ab81"
+    "mark": "98a5f1a788787931"
   },
   "reelmap": {
     "files": [
@@ -18,7 +18,7 @@
       "sites/sites-hub/tools/cards/src/off-page.js",
       "sites/sites-hub/tools/cards/src/reelmap.js"
     ],
-    "mark": "f9377d548e421225"
+    "mark": "9a0655f3415032c9"
   },
   "battles": {
     "files": [
@@ -46,5 +46,15 @@
       "sites/sites-hub/tools/cards/src/over-the-line.js"
     ],
     "mark": "c5409c204b5ca0a9"
+  },
+  "phone-help": {
+    "files": [
+      "sites/phone-help/public/js/draw.js",
+      "sites/phone-help/public/js/drawings.js",
+      "sites/phone-help/public/js/pen.js",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/phone-help.js"
+    ],
+    "mark": "74c5616809b1f39b"
   }
 }

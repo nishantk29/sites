@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { ROOT, resolve } from './logos.mjs';
+import { ROOT, resolve, hasTile } from './logos.mjs';
 
 const require = createRequire((process.env.PW_DIR || ROOT) + '/');
 let pw; for (const n of ['playwright', 'playwright-core']) { try { pw = require(n); break; } catch { /* try next */ } }
@@ -15,12 +15,17 @@ if (!pw) throw new Error('Set PW_DIR to a folder that has playwright installed.'
 
 const games = process.argv.slice(2);
 if (!games.length) { console.error('usage: node scripts/make-app-icons.mjs <game> ...'); process.exit(1); }
-const browser = await pw.webkit.launch();
+const browser = await (process.env.PW_BROWSER === 'chromium' ? pw.chromium : pw.webkit).launch();
+const phoneBg = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/logo-phone-bg.json'), 'utf8'));
 for (const game of games) {
   const site = game.startsWith('sites/');
   const dir = site ? path.join(ROOT, game, 'public') : path.join(ROOT, 'games', game, 'public/icons');
   const svg = fs.readFileSync(path.join(dir, 'favicon.svg'), 'utf8').replace(/<svg ([^>]*)>/, (m, attrs) => `<svg width="100%" height="100%" ${attrs.replace(/\s(width|height)="[^"]*"/g, '')}>`);
-  const tile = resolve(svg, 'light')[0].fill;
+  // A tile logo is its own background. A mark has none, so its phone icon sits on the colour in scripts/logo-phone-bg.json (phones crop to a square).
+  const tiled = hasTile(svg);
+  const tile = tiled ? resolve(svg, 'light')[0].fill : phoneBg[game];
+  if (!tile) throw new Error(`${game}: a mark needs a phone background in scripts/logo-phone-bg.json`);
+  const inset = tiled ? 1 : 0.74;
   const uri = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
   const make = async (file, size, { bg, scale = 1 }) => {
     const page = await browser.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
@@ -30,11 +35,11 @@ for (const game of games) {
     await page.screenshot({ path: path.join(dir, file), omitBackground: !bg });
     await page.close();
   };
-  await make('apple-touch-icon.png', 180, { bg: tile });
+  await make('apple-touch-icon.png', 180, { bg: tile, scale: inset });
   if (site) { console.log(game, tile); continue; }
   await make('icon-192.png', 192, {});
   await make('icon-512.png', 512, {});
-  await make('icon-maskable-512.png', 512, { bg: tile, scale: 0.62 });
+  await make('icon-maskable-512.png', 512, { bg: tile, scale: tiled ? 0.62 : 0.5 });
   await make('favicon-32.png', 32, {});
   console.log(game, tile);
 }

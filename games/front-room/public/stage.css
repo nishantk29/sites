@@ -28,7 +28,9 @@ body.fr-tv-on > header,body.fr-tv-on > footer,body.fr-tv-on > .f-skip{display:no
 
 .fr-strip{display:flex;justify-content:space-between;align-items:baseline;gap:var(--f-s5);margin-bottom:calc(var(--f-s1) * 7);font-size:20px}
 .fr-strip__game{font-weight:700}
+.fr-strip > *{white-space:nowrap}
 .fr-strip__join{display:flex;gap:var(--f-s3);align-items:baseline}
+.fr-strip__join span{font-size:17px}
 .fr-strip__join b{font-weight:800;letter-spacing:.08em}
 
 /* names that fill in as people finish */

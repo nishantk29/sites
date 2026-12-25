@@ -32,9 +32,8 @@ function head(theme) {
 
 // The family's one-row top bar: the name and one menu. Light or dark is a page here, not a button, so no script is needed.
 // Away from the front page a search row sits under it, in the same band.
-function top({ current, q = '', front = false, icon, theme }) {
-  const darkIcon = theme ? icon : '/favicon-dark.svg';
-  const bar = header({ name: SITE, icon, darkIcon, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
+function top({ current, q = '', front = false }) {
+  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
   return front ? bar : `${bar}\n<div class="finder">${searchForm({ q, compact: true })}</div>`;
 }
 
@@ -59,7 +58,7 @@ ${icons}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${top({ current, q, front: !!hero, icon, theme })}
+${top({ current, q, front: !!hero })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
 ${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}${body.includes('data-how=') ? '\n<script type="module" src="/ink/how-play.js"></script>' : ''}
@@ -142,10 +141,13 @@ export function fileNameFor(entry, doc) {
 // Where a file comes from, said on every row.
 export const sourceLabel = (entry) => (entry.docs.some((d) => d.source === 'internet-archive') ? 'Internet Archive scan' : "Maker's own");
 
+// Some models carry their maker's name already ("Apple Watch"): don't say it twice.
+export const fullName = ({ brand, model }) => (model.startsWith(`${brand} `) ? model : `${brand} ${model}`);
+
 // One model as a row. The whole row opens the model's page, where the files are.
 function modelRow(entry) {
   return `<li><a class="row" href="/m/${entry.brandSlug}/${entry.modelSlug}">
-  <span class="row__name">${esc(entry.brand)} ${esc(entry.model)}</span>
+  <span class="row__name">${esc(fullName(entry))}</span>
   <span class="row__kind">${esc(entry.category)}</span>
   <span class="row__docs">${plural(entry.docs.length, 'file')}</span>
   <span class="row__from">${sourceLabel(entry)}</span>${CHEVRON}
@@ -280,7 +282,7 @@ export function model(entry) {
   const how = howFor(entry.category);
   const body = `<section class="top top--art">
   <div><p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a> <a href="/t/${group.slug}">${group.name}</a></p>
-  <h1>${esc(entry.brand)} ${esc(entry.model)}</h1>
+  <h1>${esc(fullName(entry))}</h1>
   <p class="sub">${esc([entry.category, sourceLabel(entry)].filter(Boolean).join('. '))}</p></div>
   ${art(group.slug)}
 </section>
@@ -290,8 +292,8 @@ export function model(entry) {
   ${how ? `<p class="how-link"><a href="/how/${how.slug}">${howTitle(how)} ${ARROW}</a></p>` : ''}
   <p class="sub">Files come from the maker when you ask for them. If the maker's server turns us away, you get the maker's own link instead.</p>
 </section>
-${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
-  return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
+${searchElsewhere(fullName(entry))}`;
+  return { title: `${fullName(entry)} manual | ${SITE}`, description: `Download the ${fullName(entry)} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
 
 export const how = (entry, models) => howPage(entry, models, esc);

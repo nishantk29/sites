@@ -151,8 +151,6 @@
   --nk-control-h: 52px;
   --nk-border-w: 2px;
   --nk-radius: 4px;
-  --nk-logo-r: 7px;
-  --nk-logo-ring: 2px;
   --nk-card-shadow: 5px 5px 0 var(--ink);
   --nk-ix-ease: cubic-bezier(.2, .8, .2, 1);
   --nk-ix-hover-move: translateY(-2px);

@@ -13,7 +13,6 @@
   --mark:#ffd21e;--band:#ffd21e;--band-ink:#111314;--field:#ffffff;--field-ink:#111314;--go:#111314;--go-ink:#ffd21e;
   --glass:var(--bg);--glass-line:var(--rule);
   --line:1px;--r-control:6px;--r-panel:6px;
-  --nk-logo-ring:0px;
   --press:80ms;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -77,13 +76,15 @@ h1,h2{text-wrap:pretty}
 .top{display:grid;gap:var(--s3)}
 .top h1,.nk-textpage h1{margin:0;font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:-0.02em;font-weight:var(--nk-w-black);overflow-wrap:anywhere}
 .top--art{grid-template-columns:minmax(0,1fr) minmax(0,7.5rem);align-items:center;column-gap:var(--s4)}
-@media (min-width:48rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,22rem)}}
+@media (max-width:29.99rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,5rem)}.top--art h1{font-size:var(--fs-title2);line-height:var(--lh-title2)}}
+@media (min-width:48rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,18rem)}}
+@media (min-width:64rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,22rem)}}
 .block{display:grid;gap:var(--s4);align-content:start}
 .block h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);letter-spacing:-0.01em;font-weight:var(--nk-w-black)}
 .nk-textpage h2{font-size:var(--fs-lead);letter-spacing:0}
 .sub{color:var(--ink-3);margin:0}
 .crumbs{margin:0;display:flex;flex-wrap:wrap;gap:var(--s4)}
-.crumbs a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
+.crumbs a{display:inline-flex;align-items:center;min-width:var(--tap);min-height:var(--tap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 .icon{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* The drawings: ink in the page's own text colour, so dark mode is light ink on the dark ground. */
@@ -146,7 +147,7 @@ h1,h2{text-wrap:pretty}
 .row__from{grid-area:from;justify-self:end;text-align:right}
 .row__go{grid-area:go;color:var(--ink-3)}
 @media (min-width:48rem){
-  .row{grid-template-columns:minmax(0,1fr) 14rem 5rem 12rem auto;grid-template-areas:"name kind docs from go";column-gap:var(--s5)}
+  .row{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) 4rem 8rem auto;grid-template-areas:"name kind docs from go";column-gap:var(--s5)}
   .row__from{justify-self:start;text-align:left}
 }
 
@@ -253,3 +254,6 @@ main p a{text-decoration-line:underline}
   .how__dates{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}
+
+/* Lines break evenly, so no single word is left alone under a heading or a product's name. */
+h1, h2, h3, .row__name, .types__name, .brands__name { text-wrap: balance; }

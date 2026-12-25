@@ -9,7 +9,7 @@ The public site is City Hall Explained, a guide to who decides what in New York 
 
 ## The promise tracker (kept, not shown)
 
-A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://receipts.hatethespurs.com.
+A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://cityhall.hatethespurs.com.
 
 The site shows an item only when it has a written rule. There are two kinds.
 
@@ -281,3 +281,7 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 ## Corrections
 
 Each item links to its source. To report an error, open an issue on the repository.
+
+## Translations (not served)
+
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/<code>.json` holds Spanish, German, Chinese, Arabic and Hindi, keyed by the exact English, unused. The code that served them is in pull request 592's first commit.

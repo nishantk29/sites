@@ -1,14 +1,15 @@
 // What a visitor would notice if it broke: a missing word, a step that points at nothing, a search that stops understanding.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
 import { TILES, tile } from '../public/js/tiles.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS } from '../public/js/draw.js';
+import { phrases } from '../public/js/phrases.js';
 import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
-import { first, questions, table, unsafe } from './hit-rate.mjs';
+import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, pub), 'utf8'));
@@ -44,7 +45,7 @@ test('every step has its sentence, and every phone word that has a picture has a
 
 test('every answer is in one subject, in the search, and has a picture', () => {
   assert.deepEqual(Object.values(GROUPS).flat().sort(), Object.keys(FIXES).sort());
-  for (const s of ['latn', ...Object.keys(SCRIPTS)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
+  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
   for (const id of TOP) assert.ok(FIXES[id], id);
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
   for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
@@ -81,8 +82,11 @@ test('both countries have their emergency and fraud numbers, and every app has b
 
 test('the search still understands people, in every language, on questions it never learned from', () => {
   const marks = table([...questions(), ...questions('questions-more.json')]);
-  assert.deepEqual(Object.keys(marks).sort(), langs.map((l) => l.code).sort());
-  for (const [lang, m] of Object.entries(marks)) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
+  assert.deepEqual(Object.keys(marks).sort(), langs.filter((l) => !l.own).map((l) => l.code).sort());
+  const mine = owned();
+  assert.deepEqual(Object.keys(mine).sort(), langs.filter((l) => l.own).map((l) => l.code).sort());
+  for (const [lang, m] of Object.entries(mine)) assert.ok(m.unsafe === 0 && m.of >= 75 && m.first >= 60, `${lang}: ${JSON.stringify(m)}`);
+  for (const [lang, m] of Object.entries({ ...marks, ...mine })) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
   assert.ok(first([...questions(), ...questions('questions-more.json')]) >= 0.7);
 });
 
@@ -96,6 +100,11 @@ test('numbers, addresses and links are taken out of a question before it is show
   assert.ok(c.removed); assert.doesNotMatch(c.text, /482913|example/);
 });
 
+test('the scripts still load on an older iPhone, which stops at a regular expression that looks behind', () => {
+  const dir = new URL('../public/js/', import.meta.url);
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.js'))) assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8'), /\(\?<[=!]/, f);
+});
+
 test('one script is loaded at a time, so an Arabic page never waits for Malayalam', () => {
   const css = readFileSync(new URL('site.css', pub), 'utf8');
   for (const [, file] of css.matchAll(/url\((fonts\/[^)]+)\)/g)) { assert.ok(existsSync(new URL(file, pub)), file); assert.ok(statSync(new URL(file, pub)).size < 90_000, file); }
@@ -105,4 +114,28 @@ test('one script is loaded at a time, so an Arabic page never waits for Malayala
 test('the front page and the pages that differ by country say which countries are covered', () => {
   const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
+});
+
+test('an added language has its own word for every button a step names, so no answer falls back to English', () => {
+  for (const { code } of langs.filter((l) => l.own)) {
+    const w = json(`lang/${code}.json`), none = new Set();
+    for (const f of Object.values(FIXES)) for (const os of ['iphone', 'samsung', 'google']) for (const s of f[os] || f.all || []) {
+      const line = (w[s.say] || '').replace(/\{w\}/g, s.w?.[os] || s.w || '');
+      for (const [, word] of line.matchAll(/\[\[(.+?)\]\]/g)) if (!(w._phone[os][word] || w._phone.all[word])) none.add(word);
+    }
+    assert.deepEqual([...none], [], code);
+  }
+});
+
+test('the language picker is the one every site shares, and lists every language here', async () => {
+  const { parts } = await import('../scripts/picker.mjs'), { js, css } = parts();
+  const read = (p) => readFileSync(new URL(p, pub), 'utf8');
+  assert.equal(read('js/picker-html.js'), js, 'run node scripts/picker.mjs'); assert.equal(read('picker.css'), css, 'run node scripts/picker.mjs');
+  for (const l of langs) assert.ok(js.includes(`data-lang=\\"${l.code}\\"`), l.code);
+});
+
+test('big Japanese and Chinese text can break between phrases, never inside a word, and keeps every letter', () => {
+  const cut = (s, l) => phrases(s, l).split('\u200b');
+  assert.deepEqual(cut('スマホのことで、何に困っていますか？', 'ja'), ['スマホのことで、', '何に', '困っていますか？']);
+  for (const l of ['ja', 'zh-Hans']) for (const v of Object.values(json(`lang/${l}.json`))) if (typeof v === 'string') assert.equal(cut(v, l).join('').replaceAll('\u2060', ''), v);
 });

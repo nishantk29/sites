@@ -13,14 +13,14 @@ export { GAMES_URL, SITES_URL, THEME_HEAD };
 export const GN_ICON = homeIcon('f-family-link__icon');
 export const HELP_ICON = helpIcon('f-help-link__icon');
 
-// name: the game's name. logo: its icon (default /icons/favicon.svg); darkLogo: the same logo drawn for the dark ground (default the
-// logo with -dark before .svg, written by `npm run sync-logos`; Safari ignores the dark block inside an SVG, so the header picks it with <picture>). The logo and name link to the game's home.
+// name: the game's name, in the game's own lettering; it links to the game's home. The top bar carries no logo (owner, 2026-12-25: "Yes, take them out"):
+// the logo lives in the tab, the phone's home screen and the homepage list.
 // family: false leaves out the Game Night link (the Game Night hub itself, which would link to itself);
 // family: 'sites' swaps it for the sites link ("All sites"), which is what the Game Night hub shows.
 // The Game Night link is the shared family link: an outlined house and the visible label "Game Night" (hidden under
 // 360px, where it stays the link's accessible name). Help is an icon with an accessible name.
 // menu: the one-row bar, with the family link, light/dark and help behind one button (games move to it one at a time).
-export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.replace(/\.svg$/, '-dark.svg'), family = true, menu = true }) {
+export function header({ name, family = true, menu = true }) {
   const fam = family === 'sites' ? FAMILY.sites : FAMILY.games;
   const famIcon = menu ? allIcon('f-family-link__icon') : GN_ICON;
   const famLink = family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${famIcon}<span class="f-family-link__label">${fam.label}</span></a>` : '';
@@ -29,7 +29,7 @@ export function header({ name, logo = '/icons/favicon.svg', darkLogo = logo.repl
     ? navMenu({ p: 'f-', items: [`<a class="f-nav__home" href="/">${homeIcon('f-nav__icon')}<span>Home</span></a>`, famLink, themeButton('f-'), help] })
     : famLink + themeButton('f-') + help;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
-    + `<a class="f-header-home" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkLogo)}"><img class="f-header-logo" src="${esc(logo)}" alt="" width="32" height="32"></picture><span class="f-header-title">${esc(name)}</span></a>`
+    + `<a class="f-header-home" href="/"><span class="f-header-title">${esc(name)}</span></a>`
     + rest
     + `</div></header>`;
 }

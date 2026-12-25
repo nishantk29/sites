@@ -1,6 +1,7 @@
 // Puts a river on every page of the guide. Each page is complete without it: the front page's plans are links and its
 // gates a plain list, and the other pages are words on coloured land.
 import { River } from './river.js';
+import { WORDS, start, the, today } from './flow.js';
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -11,9 +12,26 @@ const make = (tag, props, ...kids) => {
   return el;
 };
 
+const compass = $('[data-compass]');
+if (compass) north(compass);
 const hero = $('[data-hero]');
 if (hero) frontPage(hero);
 $$('[data-course]').forEach(course);
+
+/** North, but whose north? Everything it does happens where it is tapped. */
+function north(box) {
+  const button = $('[data-north]', box);
+  const says = $('[data-north-says]', box);
+  const asks = says.textContent;
+  box.hidden = false;
+  button.onclick = () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', on);
+    box.classList.toggle('is-north', on);
+    if (!on) return says.replaceChildren(asks);
+    says.replaceChildren(make('b', { textContent: 'North London. ' }), 'The New River opened in 1613 to carry water to London. Its old course runs through Canonbury, next door to Highbury. ', make('a', { href: 'https://en.wikipedia.org/wiki/New_River_(London)', textContent: 'About the New River' }));
+  };
+}
 
 /** The front page: pick a plan, open its gates, and see how far the water gets. */
 function frontPage(box) {
@@ -21,12 +39,14 @@ function frontPage(box) {
   const picks = $$('[data-plan]', box);
   const gates = $('[data-gates]', box);
   const told = $('[data-told]', box);
-  const north = $('[data-north]', box);
+  const street = $('[data-street]', box);
   let plan;
   let open = [];
-  box.classList.add('is-live');
 
   const river = new River($('canvas', box), { measure, place });
+  // With no drawing the page stays as it was served: a plain line of gates, and plans that are links.
+  if (!river.g) return;
+  box.classList.add('is-live');
   document.fonts?.ready.then(() => river.resize());
 
   function measure(r) {
@@ -36,6 +56,7 @@ function frontPage(box) {
       const space = $('.up-space', box).getBoundingClientRect();
       const a = space.top - top + (r.w > 600 ? 158 : 128);
       const b = space.bottom - top - (r.w > 600 ? 154 : 134);
+      // The gates and "Your street" are evenly spaced, with the street where the river leaves.
       Object.assign(r, { len: r.h, base: r.w * (r.w > 600 ? 0.38 : 0.26), half: r.w > 600 ? 54 : 42, amp: r.w * 0.05, mouth: 1e6, turn: [a - 6, b + 6] });
       r.gates = Array.from({ length: n }, (_, i) => a + (b - a) * (n < 2 ? 0.5 : i / (n - 1)));
       return;
@@ -59,17 +80,31 @@ function frontPage(box) {
     const dy = inner.top - outer.top;
     const labels = $$('.up-gate', gates);
     const leaves = $$('.up-leaf', gates);
+    // On a phone every name starts on one line down the page, clear of the river at its widest.
+    const bank = r.vertical ? Math.max(...r.gates.map((s) => r.point(s).x + r.point(s).half)) + 22 : 0;
     r.gates.forEach((s, i) => {
       const p = r.point(s);
       const above = !r.vertical && i % 2 === 0;
       labels[i].classList.toggle('is-above', above);
-      const left = r.vertical ? p.x + p.half + 24 : p.x;
+      const left = r.vertical ? bank : p.x;
       const top = r.vertical ? p.y : p.y + (above ? -1 : 1) * (p.half + 15);
       put(labels[i], { left: `${left + dx}px`, top: `${top + dy}px`, maxWidth: r.vertical ? `${r.w - left - 16}px` : '' });
       r.leaves(s, open[i] ? 1 : 0).forEach((style, k) => {
         put(leaves[i * 2 + k], { ...style, left: `${parseFloat(style.left) + dx}px`, top: `${parseFloat(style.top) + dy}px` });
       });
     });
+    // The street is where the river ends: below the last gate on a phone, past its mouth on a wide screen.
+    if (r.vertical) {
+      // ...and stays inside the space above the words that follow.
+      const last = r.gates.at(-1);
+      const room = $('.up-space', box).getBoundingClientRect().bottom - inner.top - last;
+      put(street, { maxWidth: `${Math.min(190, r.w - bank - 12)}px`, left: `${bank + dx}px`, top: `${last + Math.min(100, room - street.offsetHeight / 2 - 2) + dy}px` });
+    } else {
+      const p = r.point(r.w * 0.9);
+      // Centred past the mouth, and never past the page's right edge.
+      street.style.maxWidth = '';
+      put(street, { left: `${Math.min(r.w * 0.9 + dx, outer.width - street.offsetWidth / 2)}px`, top: `${p.y + p.half * 2.4 + dy}px` });
+    }
   }
 
   function flow() {
@@ -80,33 +115,61 @@ function frontPage(box) {
     river.wake();
   }
 
-  function say(title, text, link) {
+  function say(title, text, ...links) {
     told.replaceChildren(make('b', { textContent: title }), make('p', { textContent: text }));
-    if (link) told.append(make('a', link));
+    told.append(...links.filter(Boolean).map((link) => make('a', link)));
   }
   const readOn = () => ({ href: plan.href, textContent: 'Read what it would take' });
 
-  function press(i) {
-    open[i] = !open[i];
-    const step = plan.route[i];
-    const label = $$('.up-gate', gates)[i];
-    label.setAttribute('aria-pressed', open[i]);
-    $('small', label).textContent = `${step.place}, ${open[i] ? 'open' : 'shut'}`;
+  // A gate that really opened is a link to where that is recorded; a shut one is a button you can try.
+  const state = (step, i) => `${step.place}: ${step.yes ? `${WORDS.true}, see source` : open[i] ? 'your try' : WORDS[step.yes]}`;
+  const source = (step) => (step.url ? { href: step.url, textContent: `Source: ${step.from}` } : readOn());
+  const tried = () => open.some((o, i) => o !== (plan.route[i].yes === true));
+  function intro() {
+    const now = today(plan.route);
+    say(now.title, `${plan.now} ${now.also} Checked ${plan.checked}.`.replace(/ +/g, ' '), readOn());
+  }
+
+  /** Draws the gates as open[] has them: real yeses solid, your own tries hollow. */
+  function show() {
+    $$('.up-gate', gates).forEach((gate, i) => {
+      const step = plan.route[i];
+      if (!step.yes) gate.setAttribute('aria-pressed', open[i]);
+      gate.parentElement.classList.toggle('is-try', open[i] && !step.yes);
+      $('small', gate).textContent = state(step, i);
+    });
+  }
+
+  function back() {
+    open = start(plan.route);
+    show();
     flow();
-    if (open.includes(false)) say(step.name, step.does, readOn());
-    else say('Every gate is open', `This is what it would take. Where it stood on ${plan.asOf} is on its page.`, readOn());
+    intro();
+  }
+
+  function press(i) {
+    const step = plan.route[i];
+    open[i] = !open[i];
+    show();
+    flow();
+    const held = plan.route[open.indexOf(false)];
+    const undo = tried() ? { href: plan.href, textContent: 'Back to today', role: 'button', onclick: (e) => { e.preventDefault(); back(); } } : null;
+    if (!open[i]) say(`${step.name}: ${WORDS[step.yes]}`, step.note, source(step), undo);
+    else if (!held) say('Every gate is open', 'This is your try, not what has happened. The plan would reach your street.', source(step), undo);
+    else say(`${step.name}: your try`, `It has not said yes. The water would go on to ${the(held.name)}.`, source(step), undo);
   }
 
   function pick(id) {
     plan = plans[id];
-    open = plan.route.map(() => false);
+    open = start(plan.route);
     picks.forEach((a) => a.setAttribute('aria-pressed', a.dataset.plan === id));
     gates.replaceChildren(...plan.route.map((step, i) => {
-      const button = make('button', { type: 'button', className: 'up-gate', onclick: () => press(i) }, step.name, make('small', { textContent: `${step.place}, shut` }));
-      button.setAttribute('aria-pressed', 'false');
+      const tag = step.yes ? ['a', { className: 'up-gate', href: step.url, rel: 'noopener' }] : ['button', { type: 'button', className: 'up-gate', onclick: () => press(i) }];
+      const button = make(...tag, step.name, make('small', { textContent: state(step, i) }));
       return make('li', {}, make('i', { className: 'up-leaf' }), make('i', { className: 'up-leaf' }), button);
     }));
-    say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
+    show();
+    intro();
     river.front = -200;
     river.resize();
     flow();
@@ -118,17 +181,6 @@ function frontPage(box) {
     a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); pick(a.dataset.plan); } });
   });
 
-  // North, but whose north?
-  north.hidden = false;
-  north.onclick = () => {
-    const on = north.getAttribute('aria-pressed') !== 'true';
-    north.setAttribute('aria-pressed', on);
-    river.red = on ? 1 : 0;
-    river.touched = performance.now();
-    river.wake();
-    if (on) say('North London', 'The New River opened in 1613 to carry water to London. Its old course runs through Canonbury, next door to Highbury. Here it runs red.', { href: 'https://en.wikipedia.org/wiki/New_River_(London)', textContent: 'About the New River' });
-    else say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
-  };
   pick(picks[0].dataset.plan);
 }
 
@@ -144,6 +196,7 @@ function course(box) {
   const phase = [...box.dataset.course].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 628, 7) / 100;
 
   const river = new River($('canvas', fix), { long: true, phase, measure });
+  if (!river.g) return box.classList.remove('is-live');
 
   function measure(r) {
     const top = box.getBoundingClientRect().top;
@@ -170,10 +223,8 @@ function course(box) {
     if (!r || !r.w) return;
     // Measured from the canvas itself: near the end of the page it stops sticking and moves up with the words.
     r.off = Math.max(0, fix.getBoundingClientRect().top - box.getBoundingClientRect().top);
-    r.gates.forEach((s, i) => {
-      const open = Math.max(0, Math.min(1, (r.h * 0.62 - (s - r.off)) / 190));
-      r.leaves(s, open).forEach((style, k) => put(leaves[i * 2 + k], style));
-    });
+    // Open only where the body has said yes.
+    r.gates.forEach((s, i) => r.leaves(s, 'yes' in marks[i].dataset ? 1 : 0).forEach((style, k) => put(leaves[i * 2 + k], style)));
     r.wake();
   }
   addEventListener('scroll', scrolled, { passive: true });

@@ -1,5 +1,5 @@
 import { getMode, visitorCountry } from './api';
-import { countryName, flag } from './countries';
+import { countryName, flag, place } from './countries';
 import { clear, h } from './dom';
 import { icon } from './icons';
 import { providerLogo } from './poster';
@@ -68,7 +68,7 @@ export function openWatchSheet(t: WatchTarget): void {
         const types = OFFER_TYPES.filter((ty) => region?.offers[ty]?.includes(provider.id)).map((ty) => OFFER_LABELS[ty].toLowerCase());
         const link = serviceLink(provider.id, provider.name, d.title, region?.link ?? null);
         const target = link.url || region?.link || `https://www.themoviedb.org/${d.type}/${d.id}`;
-        const steps = manualSteps(vpn.id, name, provider.name, needsVpn);
+        const steps = manualSteps(vpn.id, place(cc), provider.name, needsVpn);
 
         // One step is just the instruction: a lone tick box would read as a setting to change before the button.
         const checklist = steps.length === 1 ? h('p', { class: 'watch-one', 'data-testid': 'manual-steps' }, steps[0]) : h(

@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "R-001",
-      "rule": "Header: app logo and name on the left, linking to the app home",
+      "rule": "Header: the app's name on the left in its own lettering, linking to the app home (no logo in the bar, owner 2026-12-25)",
       "source": "design standard (Page shell)",
       "scope": "all",
       "check": "scripts/site-chrome.test.mjs",
@@ -255,8 +255,8 @@
     },
     {
       "id": "R-029",
-      "rule": "Every logo is a full-bleed dark-safe tile with enough glyph contrast",
-      "source": "design standard (Logo tile)",
+      "rule": "Every logo is dark-safe: a game draws a full-bleed tile with enough glyph contrast, a site draws a mark with nothing behind it (see the ledger entry on site marks)",
+      "source": "design standard (Logo)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
@@ -615,7 +615,7 @@
     },
     {
       "id": "R-070",
-      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (logo, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
+      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (the name, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
       "source": "owner ask 2026-12-13 (why is the logo misaligned and inconsistent)",
       "scope": "all",
       "check": "scripts/header-align.e2e.mjs",
@@ -1290,7 +1290,7 @@
     },
     {
       "id": "R-145",
-      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "rule": "The top bar is one row: the name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
       "source": "owner ask 2026-12-22",
       "scope": "all",
       "check": "scripts/foundation-check.mjs",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "R-152",
-      "rule": "Every app, game and site wears one header: a 56px bar, the same logo tile and menu button in the same place, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+      "rule": "Every app, game and site wears one header: a 56px bar, the name and menu button in the same place, no logo, and a menu of Home, the family link, light/dark and help; only colour and font differ",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "scripts/header-consistency.test.mjs",
@@ -1704,7 +1704,7 @@
     },
     {
       "id": "R-191",
-      "rule": "The New York government guide is named City Hall Explained (not Upstream; the address receipts.hatethespurs.com stays) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
       "source": "owner choice 2026-12-24",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2275,6 +2275,141 @@
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-255",
+      "rule": "Reelmap looks like the front of a cinema on every page: one fluted wall, services as light cases that light when picked, posters in the sign's red frames",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-256",
+      "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-257",
+      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/i18n-picker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-258",
+      "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-259",
+      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-260",
+      "rule": "A game's first button does something on tap, also where the browser refuses storage",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/home-buttons.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-261",
+      "rule": "Rooftops: New game can be reached and works from every state, and the game on the table stays saved until the new one is dealt",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-262",
+      "rule": "Rooftops' address matches its name; the old address keeps working and saved games come along",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-263",
+      "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-264",
+      "rule": "Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-265",
+      "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-266",
+      "rule": "City Hall Explained draws each featured plan as it stands today: a gate is open only with a yes on record that links to its source, unconfirmed says so, tries look different, and the date checked is shown (data in sites/promise-tracker/data/guide/status.json)",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-267",
+      "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-268",
+      "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
+      "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-269",
+      "rule": "A site's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the site's colour",
+      "source": "owner ask 2026-12-25 (I dont like the square logos / I think we can do better)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
       "note": ""
     }
