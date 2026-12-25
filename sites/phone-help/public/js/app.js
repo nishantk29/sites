@@ -125,7 +125,8 @@ const have = {};
 const part = (s) => (have[s] ||= json(`data/${s}.json`).catch((e) => { delete have[s]; throw e; }));
 async function loadSearch(text = L().name) {
   const need = scriptsIn(text), [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
-  setConcepts(c); parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
+  if (!index) setConcepts(c);
+  parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
 }
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
