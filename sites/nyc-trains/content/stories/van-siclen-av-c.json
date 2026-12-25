@@ -1,0 +1,51 @@
+{
+ "id": "sub:A53",
+ "story": [
+  [
+   "The name",
+   "The Van Siclens were one of the first Dutch families to settle on Long Island, in the 1600s. They farmed in New Lots, the district around this station. The avenue took their name. Three separate stations now carry it, on the C, the 3, and the J and Z.",
+   [
+    "nyu",
+    "fny",
+    "eny"
+   ]
+  ],
+  [
+   "Stopped by the war",
+   "Work on this station began in 1938. By the end of 1942 it was more than 99 percent built, but key equipment was missing, and the war had halted the job. Building started again in November 1946. The first riders came on November 28, 1948.",
+   [
+    "wiki",
+    "ind"
+   ]
+  ],
+  [
+   "Late tiles",
+   "Because it was finished so late, this station does not match older ones on the line. It got different wall tiles, with a pale blue band and darker blue borders. It also got fluorescent lights.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyu": [
+   "NYU Special Collections, Van Siclen family papers",
+   "https://findingaids.library.nyu.edu/cbh/arc_110_van_siclen"
+  ],
+  "fny": [
+   "Forgotten New York, Van Sicklens",
+   "https://forgotten-ny.com/2022/10/van-sicklens-of-kings-county"
+  ],
+  "eny": [
+   "Brooklyn Genealogy, East New York in the 1890s",
+   "https://bklyn-genealogy-info.stevemorse.org/Town/1890s.ENY.html"
+  ],
+  "wiki": [
+   "Wikipedia, Van Siclen Avenue station (Fulton Street Line)",
+   "https://en.wikipedia.org/wiki/Van_Siclen_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "ind": [
+   "Wikipedia, IND Fulton Street Line",
+   "https://en.wikipedia.org/wiki/IND_Fulton_Street_Line"
+  ]
+ }
+}

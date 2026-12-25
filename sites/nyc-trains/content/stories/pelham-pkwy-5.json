@@ -1,0 +1,60 @@
+{
+ "id": "sub:504",
+ "story": [
+  [
+   "Not built as a subway",
+   "This is the only underground station in the system that was not built for the subway. It opened on May 29, 1912, on the New York, Westchester and Boston Railway, a line that ran to the suburbs. The railway went broke and closed in 1937.",
+   [
+    "wiki",
+    "sub",
+    "bren"
+   ]
+  ],
+  [
+   "Why it is underground",
+   "Trains had to stay out of the way of the big road above. No railroad was allowed to cross over Pelham Parkway, so the builders put the tracks in a tunnel under it. A wide street called the Esplanade was laid on top.",
+   [
+    "bid",
+    "fny"
+   ]
+  ],
+  [
+   "The city buys it",
+   "New York City bought the Bronx part of the dead railway in 1940 for $1.8 million. Subway trains began running on May 15, 1941, at first only as a shuttle. Trains have run through to Manhattan since 1957.",
+   [
+    "wiki",
+    "sub"
+   ]
+  ],
+  [
+   "Four tracks",
+   "Look across the platform for more tracks. The railway’s express trains used the middle pair. Today the 5 train uses the outer tracks, and the subway has used the others to try out new trains.",
+   [
+    "sub",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Pelham Parkway station (Dyre Avenue Line)",
+   "https://en.wikipedia.org/wiki/Pelham_Parkway_station_(IRT_Dyre_Avenue_Line)"
+  ],
+  "sub": [
+   "The SubwayNut, Pelham Parkway",
+   "https://subwaynut.com/irt/pelhamn5/index.php"
+  ],
+  "bren": [
+   "Joseph Brennan, Abandoned Stations, Bronx railroads",
+   "http://www.columbia.edu/~brennan/abandoned/bronx.html"
+  ],
+  "bid": [
+   "White Plains Road Business Improvement District, History",
+   "https://pelhamparkway.com/history"
+  ],
+  "fny": [
+   "Forgotten New York, New York, Westchester & Boston Railroad, 2012",
+   "https://forgotten-ny.com/2012/04/new-york-westchester-boston-railroad-part-1"
+  ]
+ }
+}

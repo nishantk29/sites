@@ -1,0 +1,50 @@
+{
+ "id": "sub:201",
+ "story": [
+  [
+   "The name",
+   "Wakefield is named for the Virginia plantation where George Washington was born. The city of Mount Vernon, just over the line in Westchester, is named for his later home. Wakefield was part of Westchester too, until New York City annexed it in 1895.",
+   [
+    "sbs",
+    "nyt"
+   ]
+  ],
+  [
+   "Top of the map",
+   "No subway station is farther north than this one. It opened on December 13, 1920, one stop past the old end of the line. Building the train yard at 239th Street had held it up, because the tracks had to be changed so trains would not cross in each other’s way.",
+   [
+    "wiki",
+    "ny1"
+   ]
+  ],
+  [
+   "Birds in the glass",
+   "Gulls, ducks, blue jays, cardinals and crows fly across the glass panels on the platform. Alfredo Ceibal, an artist from Guatemala, made them in 2010. He called the work Permanent Residents and Visitors, because some of the birds live in the city and others only pass through.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "sbs": [
+   "NYC Small Business Services, Wakefield neighborhood report",
+   "https://www.nyc.gov/assets/sbs/downloads/pdf/neighborhoods/Wakefield.pdf"
+  ],
+  "nyt": [
+   "The New York Times, Living in Wakefield, 1999",
+   "https://www.nytimes.com/1999/01/31/realestate/if-you-re-thinking-living-wakefield-bronx-hugging-westchester-subway-s-end.html"
+  ],
+  "wiki": [
+   "Wikipedia, Wakefield-241st Street station",
+   "https://en.wikipedia.org/wiki/Wakefield%E2%80%93241st_Street_station"
+  ],
+  "ny1": [
+   "NY1, End of the line for the 2 train, 2020",
+   "https://ny1.com/nyc/all-boroughs/news/2020/06/29/exploring-the--end-of-the-line--for-the-2-train-in-the-bronx"
+  ],
+  "art": [
+   "MTA Arts & Design, Permanent Residents and Visitors",
+   "https://mta.info/agency/arts-design/collection/permanent-residents-and-visitors"
+  ]
+ }
+}

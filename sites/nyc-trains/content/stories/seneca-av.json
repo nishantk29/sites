@@ -1,0 +1,57 @@
+{
+ "id": "sub:M06",
+ "story": [
+  [
+   "The name",
+   "Seneca is the name of a Native American nation from western New York. This part of the street had an older name, Covert Avenue. The Coverts were a Dutch family who had a farmhouse nearby until the early 1900s.",
+   [
+    "fny17",
+    "fny26"
+   ]
+  ],
+  [
+   "Off the street",
+   "Trains used to cross this part of Ridgewood at street level. The Brooklyn Rapid Transit Company raised them onto an elevated line, and this station opened with it on February 22, 1915.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Laundry in the windows",
+   "The windows of the entrance hall look as if someone hung washing outside. It is art, printed and painted by hand on glass by Laura F. Gibellini in 2013. Branches and trees show through behind the clothes.",
+   [
+    "art",
+    "fny17"
+   ]
+  ],
+  [
+   "A missing entrance",
+   "A second entrance hall once hung below the south end of the platform. It has been removed. The metal brackets that held it up were left behind, under the edge of the platform.",
+   [
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny17": [
+   "Forgotten New York, Ridgewood, 2017",
+   "https://forgotten-ny.com/2017/05/ridgewood-2017"
+  ],
+  "fny26": [
+   "Forgotten New York, Seneca Avenue, 2026",
+   "https://forgotten-ny.com/2026/08/seneca-avenue-ridgewood/"
+  ],
+  "wiki": [
+   "Wikipedia, Seneca Avenue station",
+   "https://en.wikipedia.org/wiki/Seneca_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Dom (Variations)",
+   "https://www.mta.info/agency/arts-design/collection/dom-variations"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Myrtle Avenue Line",
+   "http://nycsubway.org/wiki/BMT_Myrtle_Avenue_Line"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "sub:J21",
+ "story": [
+  [
+   "Trains to the beach",
+   "A ramp once left the tracks just east of here, at Chestnut Street. It led down to the Long Island Rail Road, one block south. From July 1898, elevated trains rolled down it and ran on to the beach at Rockaway. The service ended in 1917.",
+   [
+    "early",
+    "bmt",
+    "brt"
+   ]
+  ],
+  [
+   "A stretch east",
+   "The station opened on May 30, 1893. It was one of four new stops that carried the Brooklyn elevated from Van Siclen Avenue out to Cypress Hills.",
+   [
+    "wiki",
+    "bmt"
+   ]
+  ],
+  [
+   "Culture Swirl",
+   "Margaret Lanzetta made colored glass panels for this station in 2007. She mixed old Dutch and English designs with patterns from African cloth and from iron gates. She lined them up so that they seem to move for riders on passing trains.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "early": [
+   "nycsubway.org, Early Rapid Transit in Brooklyn",
+   "https://www.nycsubway.org/wiki/Early_Rapid_Transit_in_Brooklyn,_1878-1913"
+  ],
+  "bmt": [
+   "nycsubway.org, Nassau Street-Jamaica Line",
+   "https://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "brt": [
+   "Tracks of New York, on the Brooklyn elevated in 1910",
+   "https://ia801507.us.archive.org/28/items/combinepdf_201909/combinepdf.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Norwood Avenue station",
+   "https://en.wikipedia.org/wiki/Norwood_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Culture Swirl",
+   "https://mta.info/agency/arts-design/collection/culture-swirl"
+  ]
+ }
+}
