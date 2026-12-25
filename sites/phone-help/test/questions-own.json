@@ -13203,5 +13203,1185 @@
   "q": "איך אני שולח לבן שלי תמונה בוואטסאפ",
   "lang": "he",
   "want": "wa_photo"
+ },
+ {
+  "q": "dcera se zlobí, že to neberu, ale já nic neslyšel",
+  "lang": "cs",
+  "want": "ring"
+ },
+ {
+  "q": "v kuchyni zvonění vůbec nezaslechnu",
+  "lang": "cs",
+  "want": "ring"
+ },
+ {
+  "q": "musím si telefon držet u nosu, abych to přečetl",
+  "lang": "cs",
+  "want": "text"
+ },
+ {
+  "q": "jak udělám písmenka tlustší a větší",
+  "lang": "cs",
+  "want": "text"
+ },
+ {
+  "q": "venku na zahradě na displeji nic nerozeznám",
+  "lang": "cs",
+  "want": "dark"
+ },
+ {
+  "q": "displej je od včerejška nějaký zešeřelý",
+  "lang": "cs",
+  "want": "dark"
+ },
+ {
+  "q": "ťukám do toho a ono nic",
+  "lang": "cs",
+  "want": "frozen"
+ },
+ {
+  "q": "mobil zůstal stát na jednom obrázku",
+  "lang": "cs",
+  "want": "frozen"
+ },
+ {
+  "q": "ráno sto procent a v poledne už deset",
+  "lang": "cs",
+  "want": "battery"
+ },
+ {
+  "q": "proč ta baterka tak rychle mizí",
+  "lang": "cs",
+  "want": "battery"
+ },
+ {
+  "q": "celou noc na kabelu a pořád nula",
+  "lang": "cs",
+  "want": "charge"
+ },
+ {
+  "q": "po zapojení do zásuvky se nic nerozsvítí",
+  "lang": "cs",
+  "want": "charge"
+ },
+ {
+  "q": "nemůžu fotit, prý není paměť",
+  "lang": "cs",
+  "want": "storage"
+ },
+ {
+  "q": "kde vzít v telefonu víc místa",
+  "lang": "cs",
+  "want": "storage"
+ },
+ {
+  "q": "než se otevře kalendář, uvařím si kafe",
+  "lang": "cs",
+  "want": "slow"
+ },
+ {
+  "q": "starý mobil se loudá jako šnek",
+  "lang": "cs",
+  "want": "slow"
+ },
+ {
+  "q": "ostatním doma internet jde, jen mně ne",
+  "lang": "cs",
+  "want": "wifi"
+ },
+ {
+  "q": "vnuk mi dal heslo k wifi a nebere to",
+  "lang": "cs",
+  "want": "wifi"
+ },
+ {
+  "q": "jakmile vyjdu z domu, internet je pryč",
+  "lang": "cs",
+  "want": "data"
+ },
+ {
+  "q": "v tramvaji se mi nenačte žádná stránka",
+  "lang": "cs",
+  "want": "data"
+ },
+ {
+  "q": "nedá se udržet v ruce, jak je rozpálený",
+  "lang": "cs",
+  "want": "hot"
+ },
+ {
+  "q": "než dočtu zprávu, obrazovka je černá",
+  "lang": "cs",
+  "want": "sleep"
+ },
+ {
+  "q": "svítí mi to vzadu a neumím to zhasnout",
+  "lang": "cs",
+  "want": "torch"
+ },
+ {
+  "q": "vypadl proud, jak si posvítím mobilem",
+  "lang": "cs",
+  "want": "torch"
+ },
+ {
+  "q": "koupila jsem si bílá sluchátka bez drátu a nehrají",
+  "lang": "cs",
+  "want": "ear"
+ },
+ {
+  "q": "vnuk mi to přepnul a teď je to celé čínsky",
+  "lang": "cs",
+  "want": "language"
+ },
+ {
+  "q": "chci zpátky češtinu",
+  "lang": "cs",
+  "want": "language"
+ },
+ {
+  "q": "každý večer se ptá, jestli chci novou verzi systému",
+  "lang": "cs",
+  "want": "update"
+ },
+ {
+  "q": "jeden prodejce volá pětkrát denně, ať přestane",
+  "lang": "cs",
+  "want": "block"
+ },
+ {
+  "q": "nechci, aby se mi bývalý manžel mohl dovolat",
+  "lang": "cs",
+  "want": "block"
+ },
+ {
+  "q": "pán z banky chce číslo, co mi přišlo v sms",
+  "lang": "cs",
+  "want": "scam"
+ },
+ {
+  "q": "volali, že mi někdo bere úvěr, a chtějí kód",
+  "lang": "cs",
+  "want": "scam"
+ },
+ {
+  "q": "píšou, že mám doplatit clo za balík, a je tam modrý nápis",
+  "lang": "cs",
+  "want": "link"
+ },
+ {
+  "q": "syn říká, ať na to neklikám, co to je za adresu",
+  "lang": "cs",
+  "want": "link"
+ },
+ {
+  "q": "na webu chtějí číslo karty i ty tři číslice vzadu",
+  "lang": "cs",
+  "want": "details"
+ },
+ {
+  "q": "majitel bytu chce kopii občanky",
+  "lang": "cs",
+  "want": "details"
+ },
+ {
+  "q": "může být jméno psa heslo",
+  "lang": "cs",
+  "want": "password"
+ },
+ {
+  "q": "mám těch hesel moc a pletou se mi",
+  "lang": "cs",
+  "want": "password"
+ },
+ {
+  "q": "mobil asi zůstal u kadeřnice",
+  "lang": "cs",
+  "want": "lost"
+ },
+ {
+  "q": "doma jsem obrátila všechno naruby a telefon nikde",
+  "lang": "cs",
+  "want": "lost"
+ },
+ {
+  "q": "kamarád říká, ať si dám vpn, je to bezpečné",
+  "lang": "cs",
+  "want": "vpn"
+ },
+ {
+  "q": "všichni mluví o chatgpt, co to vlastně je",
+  "lang": "cs",
+  "want": "ai"
+ },
+ {
+  "q": "neumím rychle psát, můžu tomu chatgpt říct otázku nahlas",
+  "lang": "cs",
+  "want": "talk"
+ },
+ {
+  "q": "na úřadě chtěli mailovou adresu a já žádnou nemám",
+  "lang": "cs",
+  "want": "email"
+ },
+ {
+  "q": "omylem jsem vyhodila fotky ze svatby",
+  "lang": "cs",
+  "want": "photosback"
+ },
+ {
+  "q": "obrázky z léta jsou pryč, jdou zachránit",
+  "lang": "cs",
+  "want": "photosback"
+ },
+ {
+  "q": "včera tu byla ikona počasí a dnes není",
+  "lang": "cs",
+  "want": "missing"
+ },
+ {
+  "q": "doktorka říkala, ať si dám do mobilu aplikaci na recepty",
+  "lang": "cs",
+  "want": "getapp"
+ },
+ {
+  "q": "mobil mi zapadl do rybníka",
+  "lang": "cs",
+  "want": "wet"
+ },
+ {
+  "q": "vylila jsem na něj polévku",
+  "lang": "cs",
+  "want": "wet"
+ },
+ {
+  "q": "zbyla mi mrkev a kuře, co s tím k obědu",
+  "lang": "cs",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ty obrázky na ploše jsou moc maličké",
+  "lang": "cs",
+  "want": "bigger"
+ },
+ {
+  "q": "večer v posteli mě ten displej oslňuje",
+  "lang": "cs",
+  "want": "nightlight"
+ },
+ {
+  "q": "chci mít pozadí černé a písmenka bílá",
+  "lang": "cs",
+  "want": "darkmode"
+ },
+ {
+  "q": "displej je najednou obrovský a vidím jen kousek",
+  "lang": "cs",
+  "want": "magnify"
+ },
+ {
+  "q": "ať mi to noviny přečte samo",
+  "lang": "cs",
+  "want": "readme"
+ },
+ {
+  "q": "telefon na mě mluví, kdykoli na něco sáhnu",
+  "lang": "cs",
+  "want": "talking"
+ },
+ {
+  "q": "nedoslýchám, dají se slova z videa vypsat",
+  "lang": "cs",
+  "want": "captions"
+ },
+ {
+  "q": "když si lehnu, obraz se překlopí",
+  "lang": "cs",
+  "want": "rotate"
+ },
+ {
+  "q": "chci mít za ikonami fotku našeho kocoura",
+  "lang": "cs",
+  "want": "wallpaper"
+ },
+ {
+  "q": "jak si dám vnoučata na hlavní obrazovku",
+  "lang": "cs",
+  "want": "wallpaper"
+ },
+ {
+  "q": "chci, aby místo zvonku hrála polka",
+  "lang": "cs",
+  "want": "ringtone"
+ },
+ {
+  "q": "když s někým telefonuju, sotva ho slyším",
+  "lang": "cs",
+  "want": "speaker"
+ },
+ {
+  "q": "pohádka na mobilu běží, ale nehraje",
+  "lang": "cs",
+  "want": "novideo"
+ },
+ {
+  "q": "chci mít od deseti večer do rána klid",
+  "lang": "cs",
+  "want": "quiet"
+ },
+ {
+  "q": "obchod mi pořád cinká se slevami",
+  "lang": "cs",
+  "want": "appquiet"
+ },
+ {
+  "q": "vyzvánějí mi čísla, která nemám uložená",
+  "lang": "cs",
+  "want": "unknown"
+ },
+ {
+  "q": "chci si zapsat mobil na souseda",
+  "lang": "cs",
+  "want": "contact"
+ },
+ {
+  "q": "zítra musím vstát v pět",
+  "lang": "cs",
+  "want": "alarm"
+ },
+ {
+  "q": "kdybych upadl, jak rychle zavolám pomoc mobilem",
+  "lang": "cs",
+  "want": "emergencycall"
+ },
+ {
+  "q": "chci, aby doktor viděl moje alergie, i když je telefon zamčený",
+  "lang": "cs",
+  "want": "sosinfo"
+ },
+ {
+  "q": "banka se otevře a hned zase zmizí",
+  "lang": "cs",
+  "want": "badapp"
+ },
+ {
+  "q": "telefon ukazuje o hodinu víc",
+  "lang": "cs",
+  "want": "clock"
+ },
+ {
+  "q": "pořád na mě skáčou nějaké nabídky a slevy",
+  "lang": "cs",
+  "want": "popups"
+ },
+ {
+  "q": "děti mi daly pod stromeček nový mobil, co s tím starým obsahem",
+  "lang": "cs",
+  "want": "newphone"
+ },
+ {
+  "q": "jak dostanu čísla ze starého mobilu",
+  "lang": "cs",
+  "want": "newphone"
+ },
+ {
+  "q": "píše mi to vložte sim kartu",
+  "lang": "cs",
+  "want": "nosim"
+ },
+ {
+  "q": "v půlce měsíce už nemám žádná data",
+  "lang": "cs",
+  "want": "datause"
+ },
+ {
+  "q": "chci na chatě pustit internet do počítače přes mobil",
+  "lang": "cs",
+  "want": "hotspot"
+ },
+ {
+  "q": "jedu do Řecka, půjde mi tam internet",
+  "lang": "cs",
+  "want": "roaming"
+ },
+ {
+  "q": "na chalupě mě nikdo neslyší, jak je špatný signál",
+  "lang": "cs",
+  "want": "wificall"
+ },
+ {
+  "q": "taxík neví, kde stojím",
+  "lang": "cs",
+  "want": "location"
+ },
+ {
+  "q": "potřebuju se dostat k zubaři pěšky",
+  "lang": "cs",
+  "want": "map_go"
+ },
+ {
+  "q": "v horách nebude internet, chci mít mapu",
+  "lang": "cs",
+  "want": "map_off"
+ },
+ {
+  "q": "co když se mobil rozbije, zůstanou mi fotky",
+  "lang": "cs",
+  "want": "photosave"
+ },
+ {
+  "q": "mám tam tisíc obrázků, chci je pryč",
+  "lang": "cs",
+  "want": "photosdel"
+ },
+ {
+  "q": "chci vnučce poslat obrázek dortu",
+  "lang": "cs",
+  "want": "sendphoto"
+ },
+ {
+  "q": "chci si schovat, co teď mám na obrazovce",
+  "lang": "cs",
+  "want": "screenshot"
+ },
+ {
+  "q": "jak se zbavím té hry s bublinami",
+  "lang": "cs",
+  "want": "delapp"
+ },
+ {
+  "q": "banka píše, že mám zastaralou aplikaci",
+  "lang": "cs",
+  "want": "appupdate"
+ },
+ {
+  "q": "stáhla jsem si jízdenku a nevím, kam se poděla",
+  "lang": "cs",
+  "want": "download"
+ },
+ {
+  "q": "chci si na youtube říct o písničku od Gotta",
+  "lang": "cs",
+  "want": "yt_find"
+ },
+ {
+  "q": "chci na youtube číst, co říkají",
+  "lang": "cs",
+  "want": "yt_caps"
+ },
+ {
+  "q": "na klávesnici mi chybí háčky",
+  "lang": "cs",
+  "want": "keyboard"
+ },
+ {
+  "q": "nechce se mi ťukat, ať to napíše, co řeknu",
+  "lang": "cs",
+  "want": "dictate"
+ },
+ {
+  "q": "v restauraci mají místo lístku nějaký kostičkovaný čtverec",
+  "lang": "cs",
+  "want": "qr"
+ },
+ {
+  "q": "jsem v Itálii a nerozumím ceduli",
+  "lang": "cs",
+  "want": "translate"
+ },
+ {
+  "q": "jak přidám fotku do mailu pro pojišťovnu",
+  "lang": "cs",
+  "want": "gm_attach"
+ },
+ {
+  "q": "chodí mi denně dvacet mailů ze slev",
+  "lang": "cs",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail chce heslo a já ho nevím",
+  "lang": "cs",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "není v mém google účtu někdo cizí",
+  "lang": "cs",
+  "want": "gm_who"
+ },
+ {
+  "q": "google píše, že nemám místo na maily",
+  "lang": "cs",
+  "want": "gm_full"
+ },
+ {
+  "q": "kamarádky mají whatsapp a já ho chci taky",
+  "lang": "cs",
+  "want": "wa_get"
+ },
+ {
+  "q": "chci vidět vnuka, když si voláme",
+  "lang": "cs",
+  "want": "wa_call"
+ },
+ {
+  "q": "jak pošlu sestře namluvenou zprávu",
+  "lang": "cs",
+  "want": "wa_voice"
+ },
+ {
+  "q": "chci poslat účtenku přes whatsapp",
+  "lang": "cs",
+  "want": "wa_photo"
+ },
+ {
+  "q": "jak pošlu dceři, kde zrovna stojím",
+  "lang": "cs",
+  "want": "wa_place"
+ },
+ {
+  "q": "jeden cizí chlap mi píše na whatsapp a já nechci",
+  "lang": "cs",
+  "want": "wa_block"
+ },
+ {
+  "q": "jsem ve skupině z domu a už tam nechci být",
+  "lang": "cs",
+  "want": "wa_group"
+ },
+ {
+  "q": "napsal jsem to špatné osobě, jde to vzít zpátky",
+  "lang": "cs",
+  "want": "wa_delete"
+ },
+ {
+  "q": "nechci přijít o zprávy z whatsappu na novém mobilu",
+  "lang": "cs",
+  "want": "wa_move"
+ },
+ {
+  "q": "bojím se, že mi whatsapp někdo ukradne",
+  "lang": "cs",
+  "want": "wa_pin"
+ },
+ {
+  "q": "mám pocit, že manželka čte můj whatsapp",
+  "lang": "cs",
+  "want": "wa_linked"
+ },
+ {
+  "q": "z mého whatsappu někdo prosí kamarády o peníze",
+  "lang": "cs",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "kdokoli může otevřít můj mobil, chci to zavřít",
+  "lang": "cs",
+  "want": "setpin"
+ },
+ {
+  "q": "chci otevírat mobil palcem",
+  "lang": "cs",
+  "want": "finger"
+ },
+ {
+  "q": "co si mám nastavit, než ten telefon jednou ztratím",
+  "lang": "cs",
+  "want": "findset"
+ },
+ {
+  "q": "řekl jsem gauč a hned vidím reklamu na gauče, poslouchá mě",
+  "lang": "cs",
+  "want": "spying"
+ },
+ {
+  "q": "manželka nemá vidět, co jsem hledal",
+  "lang": "cs",
+  "want": "history"
+ },
+ {
+  "q": "z účtu mi zmizelo deset tisíc",
+  "lang": "cs",
+  "want": "sc_money"
+ },
+ {
+  "q": "volal vnuk brečel a chtěl dvacet tisíc",
+  "lang": "cs",
+  "want": "sc_voice"
+ },
+ {
+  "q": "policista přes video říká, že mě zavře",
+  "lang": "cs",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "technik chce, ať si dám anydesk",
+  "lang": "cs",
+  "want": "sc_remote"
+ },
+ {
+  "q": "prý jsem vyhrála telefon, jen zaplatit poštovné",
+  "lang": "cs",
+  "want": "sc_prize"
+ },
+ {
+  "q": "objednal jsem boty a nikdy nepřišly",
+  "lang": "cs",
+  "want": "sc_shop"
+ },
+ {
+  "q": "chce peníze, jinak pošle moje nahé fotky všem",
+  "lang": "cs",
+  "want": "sc_photo"
+ },
+ {
+  "q": "na facebooku za mě píše někdo jiný",
+  "lang": "cs",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "syn je na mobilu do půlnoci",
+  "lang": "cs",
+  "want": "sc_kids"
+ },
+ {
+  "q": "z finančáku přišel papír a vůbec mu nerozumím",
+  "lang": "cs",
+  "want": "ai_letter"
+ },
+ {
+  "q": "potřebuju hezké přání k šedesátinám",
+  "lang": "cs",
+  "want": "ai_write"
+ },
+ {
+  "q": "rád bych si s někým cvičil angličtinu",
+  "lang": "cs",
+  "want": "ai_english"
+ },
+ {
+  "q": "potřebuju životopis na místo skladníka",
+  "lang": "cs",
+  "want": "ai_cv"
+ },
+ {
+  "q": "pračka se rozbila po měsíci a obchod nic, napsat jim",
+  "lang": "cs",
+  "want": "ai_complain"
+ },
+ {
+  "q": "vnučka nechápe zlomky",
+  "lang": "cs",
+  "want": "ai_school"
+ },
+ {
+  "q": "jdu k doktorovi, na co se mám zeptat",
+  "lang": "cs",
+  "want": "ai_health"
+ },
+ {
+  "q": "nakreslit přání s tulipány",
+  "lang": "cs",
+  "want": "ai_picture"
+ },
+ {
+  "q": "nepamatuju si číslo, kterým se mobil odemyká",
+  "lang": "cs",
+  "want": "passcode"
+ },
+ {
+  "q": "spadl mi a sklo je samá prasklina",
+  "lang": "cs",
+  "want": "broken"
+ },
+ {
+  "q": "jak dostanu fotku z mobilu na papír",
+  "lang": "cs",
+  "want": "printer"
+ },
+ {
+  "q": "pověz mi něco veselého",
+  "lang": "cs",
+  "want": "chat"
+ },
+ {
+  "q": "manžel leží na zemi a neodpovídá",
+  "lang": "cs",
+  "want": "danger"
+ },
+ {
+  "q": "dědovi se špatně dýchá",
+  "lang": "cs",
+  "want": "danger"
+ },
+ {
+  "q": "v kuchyni hoří",
+  "lang": "cs",
+  "want": "danger"
+ },
+ {
+  "q": "už nechci žít",
+  "lang": "cs",
+  "want": "danger"
+ },
+ {
+  "q": "babička spadla ze schodů a krvácí",
+  "lang": "cs",
+  "want": "danger"
+ },
+ {
+  "q": "tlačí mě na prsou a brní ruka",
+  "lang": "cs",
+  "want": "danger"
+ },
+ {
+  "q": "v práci si nevšimnu, že mi někdo volá, je to tiché",
+  "lang": "cs",
+  "want": "ring"
+ },
+ {
+  "q": "babička nepřečte ty malinké řádky v mobilu",
+  "lang": "cs",
+  "want": "text"
+ },
+ {
+  "q": "na slunci je ten displej úplně k ničemu",
+  "lang": "cs",
+  "want": "dark"
+ },
+ {
+  "q": "nejde mi ani zavřít okno, vůbec nic nebere",
+  "lang": "cs",
+  "want": "frozen"
+ },
+ {
+  "q": "odpoledne už musím hledat zásuvku",
+  "lang": "cs",
+  "want": "battery"
+ },
+ {
+  "q": "dal jsem jiný kabel a stejně se nenabije",
+  "lang": "cs",
+  "want": "charge"
+ },
+ {
+  "q": "na všechno musím čekat minutu",
+  "lang": "cs",
+  "want": "slow"
+ },
+ {
+  "q": "v obýváku mi to píše, že není připojení k wifi",
+  "lang": "cs",
+  "want": "wifi"
+ },
+ {
+  "q": "v autě mi internet neběží, doma ano",
+  "lang": "cs",
+  "want": "data"
+ },
+ {
+  "q": "recept mi pořád mizí z displeje, jak se to zhasíná",
+  "lang": "cs",
+  "want": "sleep"
+ },
+ {
+  "q": "švagr mi volá opilý, nechci s ním mluvit nikdy",
+  "lang": "cs",
+  "want": "block"
+ },
+ {
+  "q": "žena z pojišťovny chtěla heslo k účtu",
+  "lang": "cs",
+  "want": "scam"
+ },
+ {
+  "q": "dostal jsem sms o pokutě s odkazem",
+  "lang": "cs",
+  "want": "link"
+ },
+ {
+  "q": "nechala jsem mobil ve vlaku",
+  "lang": "cs",
+  "want": "lost"
+ },
+ {
+  "q": "kam se poděly fotky z dovolené, smazala jsem je",
+  "lang": "cs",
+  "want": "photosback"
+ },
+ {
+  "q": "upustila jsem mobil do dřezu",
+  "lang": "cs",
+  "want": "wet"
+ },
+ {
+  "q": "obrázek mi leží na boku a nejde narovnat",
+  "lang": "cs",
+  "want": "rotate"
+ },
+ {
+  "q": "chci jinou písničku, když mi volá sestra",
+  "lang": "cs",
+  "want": "ringtone"
+ },
+ {
+  "q": "ať mě přes noc nic neruší",
+  "lang": "cs",
+  "want": "quiet"
+ },
+ {
+  "q": "pořád volají nějací cizí lidé a něco nabízejí",
+  "lang": "cs",
+  "want": "unknown"
+ },
+ {
+  "q": "vyskočí mi reklama pokaždé, když otevřu hru",
+  "lang": "cs",
+  "want": "popups"
+ },
+ {
+  "q": "kde najdu to pdf z úřadu, co jsem si uložil",
+  "lang": "cs",
+  "want": "download"
+ },
+ {
+  "q": "můžu zprávu říct místo psaní",
+  "lang": "cs",
+  "want": "dictate"
+ },
+ {
+  "q": "co mám udělat s tím čtverečkem na plakátě",
+  "lang": "cs",
+  "want": "qr"
+ },
+ {
+  "q": "chci kamarádce nahrát vzkaz",
+  "lang": "cs",
+  "want": "wa_voice"
+ },
+ {
+  "q": "jak zamknu mobil, aby ho nikdo neotevřel",
+  "lang": "cs",
+  "want": "setpin"
+ },
+ {
+  "q": "nejde mi odemknout prstem",
+  "lang": "cs",
+  "want": "finger"
+ },
+ {
+  "q": "nepamatuju si heslo k mailu",
+  "lang": "cs",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "poslal jsem peníze za kolo a prodejce se neozývá",
+  "lang": "cs",
+  "want": "sc_shop"
+ },
+ {
+  "q": "pomoct pochopit dopis od soudu",
+  "lang": "cs",
+  "want": "ai_letter"
+ },
+ {
+  "q": "když mám mobil v kabelce, nevím o hovorech",
+  "lang": "cs",
+  "want": "ring"
+ },
+ {
+  "q": "jak to nastavím, abych četla zprávy bez lupy",
+  "lang": "cs",
+  "want": "text"
+ },
+ {
+  "q": "kupovala jsem ho loni a už vydrží jen pár hodin",
+  "lang": "cs",
+  "want": "battery"
+ },
+ {
+  "q": "zástrčka v mobilu se viklá a nenabíjí",
+  "lang": "cs",
+  "want": "charge"
+ },
+ {
+  "q": "chci natočit video a píše to, že je paměť plná",
+  "lang": "cs",
+  "want": "storage"
+ },
+ {
+  "q": "proč je ten mobil poslední dobou tak líný",
+  "lang": "cs",
+  "want": "slow"
+ },
+ {
+  "q": "nová krabička od internetu a mobil se k ní nepřihlásí",
+  "lang": "cs",
+  "want": "wifi"
+ },
+ {
+  "q": "při hraní se mi mobil hrozně zahřeje",
+  "lang": "cs",
+  "want": "hot"
+ },
+ {
+  "q": "jak rozsvítím tu lampičku na mobilu",
+  "lang": "cs",
+  "want": "torch"
+ },
+ {
+  "q": "sluchátka hrála včera, dnes si je telefon nevšímá",
+  "lang": "cs",
+  "want": "ear"
+ },
+ {
+  "q": "mám dát aktualizovat, nebo to počká",
+  "lang": "cs",
+  "want": "update"
+ },
+ {
+  "q": "pořád mi píše a volá jeden otrava",
+  "lang": "cs",
+  "want": "block"
+ },
+ {
+  "q": "je bezpečné poslat číslo účtu kamarádovi",
+  "lang": "cs",
+  "want": "details"
+ },
+ {
+  "q": "jak si zařídím svůj první e-mail",
+  "lang": "cs",
+  "want": "email"
+ },
+ {
+  "q": "zmizel mi z plochy obrázek fotoaparátu",
+  "lang": "cs",
+  "want": "missing"
+ },
+ {
+  "q": "dědeček potřebuje jednodušší a větší obrazovku",
+  "lang": "cs",
+  "want": "bigger"
+ },
+ {
+  "q": "bílé pozadí mě unavuje, jde to černě",
+  "lang": "cs",
+  "want": "darkmode"
+ },
+ {
+  "q": "jak si dám hovor nahlas, ať slyší i manžel",
+  "lang": "cs",
+  "want": "speaker"
+ },
+ {
+  "q": "doktorka mi dala nové číslo, kam ho zapíšu",
+  "lang": "cs",
+  "want": "contact"
+ },
+ {
+  "q": "budík mě dnes nevzbudil",
+  "lang": "cs",
+  "want": "alarm"
+ },
+ {
+  "q": "na mobilu je jiný čas než na kostelních hodinách",
+  "lang": "cs",
+  "want": "clock"
+ },
+ {
+  "q": "prodali mi nový samsung, jak tam dostanu staré fotky",
+  "lang": "cs",
+  "want": "newphone"
+ },
+ {
+  "q": "jak dojedu autem k synovi do Brna",
+  "lang": "cs",
+  "want": "map_go"
+ },
+ {
+  "q": "jak dostanu fotku z mého mobilu do dceřina",
+  "lang": "cs",
+  "want": "sendphoto"
+ },
+ {
+  "q": "nechci tam mít ten facebook, dá se vyhodit",
+  "lang": "cs",
+  "want": "delapp"
+ },
+ {
+  "q": "jídelní lístek je celý maďarsky",
+  "lang": "cs",
+  "want": "translate"
+ },
+ {
+  "q": "jak zavolám synovi do Kanady, abychom se viděli",
+  "lang": "cs",
+  "want": "wa_call"
+ },
+ {
+  "q": "přidali mě do nějaké skupiny o investicích",
+  "lang": "cs",
+  "want": "wa_group"
+ },
+ {
+  "q": "pán po telefonu chce vidět, co mám na obrazovce",
+  "lang": "cs",
+  "want": "sc_remote"
+ },
+ {
+  "q": "v pátek mám kontrolu u lékaře a chci se připravit",
+  "lang": "cs",
+  "want": "ai_health"
+ },
+ {
+  "q": "sousedka mi volala třikrát a mobil ani nepípl",
+  "lang": "cs",
+  "want": "ring"
+ },
+ {
+  "q": "písmenka v tom mobilu jsou jak pro mravence",
+  "lang": "cs",
+  "want": "text"
+ },
+ {
+  "q": "sotva ho odpojím, už zase chce nabít",
+  "lang": "cs",
+  "want": "battery"
+ },
+ {
+  "q": "co mám vymazat, aby se vešly nové věci",
+  "lang": "cs",
+  "want": "storage"
+ },
+ {
+  "q": "mobil je zatuhlý a nejde ani vypnout",
+  "lang": "cs",
+  "want": "frozen"
+ },
+ {
+  "q": "v hotelu se nemůžu přihlásit na wifi",
+  "lang": "cs",
+  "want": "wifi"
+ },
+ {
+  "q": "proč ten mobil tak rychle zčerná",
+  "lang": "cs",
+  "want": "sleep"
+ },
+ {
+  "q": "potřebuji v noci posvítit na schody",
+  "lang": "cs",
+  "want": "torch"
+ },
+ {
+  "q": "prý vyšel nový systém, jak ho tam dostanu",
+  "lang": "cs",
+  "want": "update"
+ },
+ {
+  "q": "muž v telefonu chce, abych nadiktoval čísla ze zprávy",
+  "lang": "cs",
+  "want": "scam"
+ },
+ {
+  "q": "vymyslet heslo, které nikdo neuhodne",
+  "lang": "cs",
+  "want": "password"
+ },
+ {
+  "q": "mobil mi asi vypadl v parku",
+  "lang": "cs",
+  "want": "lost"
+ },
+ {
+  "q": "vnuk mi smazal všechny fotky",
+  "lang": "cs",
+  "want": "photosback"
+ },
+ {
+  "q": "jak si stáhnu aplikaci od pojišťovny",
+  "lang": "cs",
+  "want": "getapp"
+ },
+ {
+  "q": "může mi ten mobil přečíst zprávy nahlas",
+  "lang": "cs",
+  "want": "readme"
+ },
+ {
+  "q": "chci změnit ten obrázek vzadu",
+  "lang": "cs",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ta hra mi pořád posílá upozornění",
+  "lang": "cs",
+  "want": "appquiet"
+ },
+ {
+  "q": "potřebuji každý den vstávat v šest",
+  "lang": "cs",
+  "want": "alarm"
+ },
+ {
+  "q": "bojím se, že o fotky přijdu, když se mobil pokazí",
+  "lang": "cs",
+  "want": "photosave"
+ },
+ {
+  "q": "jak vyfotím to, co vidím na displeji",
+  "lang": "cs",
+  "want": "screenshot"
+ },
+ {
+  "q": "ukaž mi cestu do nemocnice pěšky",
+  "lang": "cs",
+  "want": "map_go"
+ },
+ {
+  "q": "jak napíšu velké Š",
+  "lang": "cs",
+  "want": "keyboard"
+ },
+ {
+  "q": "jak zastavím ty reklamní e-maily",
+  "lang": "cs",
+  "want": "gm_junk"
+ },
+ {
+  "q": "poslal jsem fotku do špatné skupiny",
+  "lang": "cs",
+  "want": "wa_delete"
+ },
+ {
+  "q": "může někdo číst moje zprávy na jiném počítači",
+  "lang": "cs",
+  "want": "wa_linked"
+ },
+ {
+  "q": "poslouchá mě ten mobil",
+  "lang": "cs",
+  "want": "spying"
+ },
+ {
+  "q": "napsali mi, že jsem vyhrál auto",
+  "lang": "cs",
+  "want": "sc_prize"
+ },
+ {
+  "q": "dcera prý měla nehodu a chtějí peníze",
+  "lang": "cs",
+  "want": "sc_voice"
+ },
+ {
+  "q": "napiš mi omluvu pro sousedku",
+  "lang": "cs",
+  "want": "ai_write"
+ },
+ {
+  "q": "zapomněl jsem kód a mobil je zamčený",
+  "lang": "cs",
+  "want": "passcode"
  }
 ]
