@@ -59,9 +59,9 @@ export function effectsOf({ ships, sea, air, duration }) {
       // The sea thrown up and curling over on both sides of the bow.
       if (p.speed > 0.15 && seen(p.x, 1, p.z, 9) > 16) {
         const long = { destroyer: 2.1, cruiser: 3.4, battleship: 4.6 }[s.hull] || 5.4, big = long > 4 ? 1 : 0.62, push = Math.min(1, p.speed * 1.1);
-        for (const e of [-1, 1]) for (let i = 0; i < 4; i++) {
-          const run = frac(clock * 0.5 + i / 4 + s.phase), back = long * SCALE - run * 3.4 * big, out = (0.12 + run * 1.05) * big, h = frac(Math.sin((i + 3) * 31.7 + s.phase + e + Math.floor(clock * 0.5 + i / 4 + s.phase) * 9.1) * 437.5);
-          card(p.x + sin * back + cos * e * out, (0.34 - run * 0.25) * big + p.y, p.z + cos * back - sin * e * out, (0.24 + 0.24 * Math.sin(run * Math.PI)) * big * (0.6 + 0.5 * push) * (0.8 + h * 0.5), FOAM, run, h, 1);
+        for (const e of [-1, 1]) for (let i = 0; i < 5; i++) {
+          const run = frac(clock * 0.34 + i / 5 + s.phase), back = long * SCALE - run * 3.4 * big, out = (0.12 + run * 1.05) * big, h = frac(Math.sin((i + 3) * 31.7 + s.phase + e + Math.floor(clock * 0.34 + i / 5 + s.phase) * 9.1) * 437.5);
+          card(p.x + sin * back + cos * e * out, 0.06 + p.y, p.z + cos * back - sin * e * out, (0.75 - 0.55 * run) * big * (0.55 + 0.5 * push) * (0.8 + h * 0.4), FOAM, run, h, 1);
         }
       }
     }

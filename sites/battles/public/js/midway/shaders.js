@@ -162,7 +162,7 @@ export const PUFF_FS = `${HEAD}
 in vec2 q; flat in vec4 vK; in float vH; uniform vec3 uFoam, uHor, uSunCol, uDeep; uniform vec2 uSide; uniform float uNight; out vec4 o;
 // vK: kind, age 0..1, seed, heat
 void main(){
-  float kind=vK.x, age=vK.y, seed=vK.z, heat=vK.w; vec2 p=q; if(vH<0.&&kind<4.5) discard;
+  float kind=vK.x, age=vK.y, seed=vK.z, heat=vK.w; vec2 p=q; if(vH<0.) discard;
   float d=1e3, inner=1e3, lit=0.;
   if(kind<1.5||kind>2.5){ float ragged=kind>3.5&&kind<4.5?.03*sin(atan(p.y,p.x)*11.+seed*40.):0.;
     // A clump of round lobes; each keeps part of its own edge as an inner curl.
@@ -173,13 +173,13 @@ void main(){
     if(kind>.5&&kind<1.5) d=max(d,-p.y-.42);
   } else {
     // A column of water: a thick stem that breaks into jets, each ending in a claw, with drops thrown off the top.
-    float rise=smoothstep(0.,.16,age)*(1.-.45*smoothstep(.5,1.,age)); vec2 g=vec2(p.x,(p.y+1.)/max(.12,rise)-1.);
+    float rise=smoothstep(0.,.16,age)*(1.-.8*smoothstep(.4,1.,age)); vec2 g=vec2(p.x,(p.y+1.)/max(.12,rise)-1.);
     for(int i=0;i<5;i++){ float u=float(i)-2., h=hash(vec2(float(i),seed*77.)), top=.86-.3*abs(u)-.25*h, lean=u*(.17+.12*smoothstep(-1.,1.,g.y)), w=(.17-.028*abs(u))*(1.+.25*sin(g.y*9.+h*30.))*smoothstep(-1.5,-.2,-g.y+top*.2);
       float e=max(abs(g.x-lean)-w,g.y-top); e=min(e,length((g-vec2(lean+.05*sign(u),top))*vec2(1.,.8))-(.13+.05*h)); if(e<d) d=e; if(e<0.) inner=min(inner,abs(abs(g.x-lean)-w*.45)); }
     for(int i=0;i<5;i++){ float h=hash(vec2(float(i)+9.,seed*51.)), a=float(i)*.62+.3; d=min(d,length(g-vec2(cos(a)*(.35+.5*h),-.1+sin(a)*(.6+.3*h)))-.035-.03*h); }
   }
   float fw=fwidth(d)+.004; float a=1.-smoothstep(-fw,fw,d); if(a<.01) discard;
-  float edge=smoothstep(-.055-fw,-.055+fw,d), curl=1.-smoothstep(.012,.012+fw*1.6,inner); float s=dot(p,uSide)+.18*(noise(p*3.+seed*20.)-.5);
+  float line=kind>1.5&&kind<2.5?.022:.055, edge=smoothstep(-line-fw,-line+fw,d), curl=1.-smoothstep(.012,.012+fw*1.6,inner); float s=dot(p,uSide)+.18*(noise(p*3.+seed*20.)-.5);
   vec3 c, ink=uInk;
   if(kind<.5){ vec3 dark=vec3(.105,.095,.11), mid=vec3(.24,.215,.225), pale=vec3(.47,.42,.4); mid=mix(mid,pale,age*.6);
     c=mix(dark,mid,smoothstep(-.12,-.06,s)); c=mix(c,mix(mid,pale,.75)*mix(vec3(1.),uLight,.8),smoothstep(.34,.4,s)); c*=mix(vec3(1.),uLight,.45); ink=vec3(.05,.045,.06);
@@ -187,11 +187,11 @@ void main(){
     a*=1.-smoothstep(.62,1.,age); }
   else if(kind<1.5){ c=mix(mix(uHor,uShade,.45),uFoam*uLight,smoothstep(-.32,.3,p.y+s*.35)); c=mix(c,uFoam*mix(vec3(1.),uLight,.6),smoothstep(.2,.25,s+p.y*.5)); ink=mix(uShade,uInk,.4);
     a*=smoothstep(-.42,.12,p.y)*heat; edge*=smoothstep(-.1,.3,p.y); curl*=smoothstep(-.1,.2,p.y)*.6; }
-  else if(kind<2.5){ c=mix(uFoam*mix(vec3(1.),uLight,.7),uShade,.22*step(s,-.05)); a*=1.-smoothstep(.55,1.,age); ink=mix(uShade,uInk,.6); }
+  else if(kind<2.5){ c=mix(uFoam*mix(vec3(1.),uLight,.7),uShade,.3*step(s,-.12)); a*=1.-smoothstep(.8,1.,age); ink=mix(uShade,uInk,.6); }
   else if(kind<3.5){ c=mix(vec3(.83,.18,.09),vec3(.97,.55,.16),smoothstep(-.1,-.16,d)); c=mix(c,vec3(1.,.88,.55),smoothstep(-.34,-.4,d)); a*=1.-smoothstep(.5,1.,age); ink=vec3(.35,.06,.05); }
   else if(kind<4.5){ c=mix(vec3(.1,.09,.11),vec3(.34,.31,.32)*mix(vec3(1.),uLight,.5),smoothstep(.02,.08,s)); c=mix(c,vec3(1.,.72,.28),heat); a*=(1.-smoothstep(.55,1.,age))*.94; }
   // Foam: white claws with a blue shade under them.
-  else { c=mix(uFoam*mix(vec3(1.),uLight,.6),mix(uShade,uDeep,.45),.6*step(p.y+.25*s,-.22)); a*=1.-smoothstep(.6,1.,age); ink=mix(uShade,uInk,.55); }
+  else { c=mix(uFoam*mix(vec3(1.),uLight,.6),mix(uShade,uDeep,.45),.6*step(p.y+.25*s,-.22)); a*=1.-smoothstep(.82,1.,age); ink=mix(uShade,uInk,.55); }
   // Smoke is one mass: its lobes are printed tone on tone, and only the young smoke by the fire keeps a firm line.
   float firm=kind<.5?mix(.55,.16,smoothstep(.05,.4,age)):1.;
   c=mix(c,ink,max(edge*.85,curl*.5)*firm); o=vec4(sheet(c),a);

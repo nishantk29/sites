@@ -181,7 +181,7 @@ export function aloftOf(army, sea, duration) {
     const over = u.figures.filter((f) => f.falls > dropAt(u, f)), target = byId.get(u.dive[0]);
     over.forEach((f, i) => { const t = dropAt(u, f) + 0.25, back = over.length - 1 - i, hit = u.hits > 0 && back % 2 === 0 && back / 2 < u.hits, p = sea.shipPose(target, t), a = f.phase, r = 2.6 + f.luck * 3.4;
       const across = hit ? f.jx * 1.2 : Math.cos(a) * r, along = hit ? f.jz * 8 : Math.sin(a) * r * 1.8, c = Math.cos(p.yaw), s = Math.sin(p.yaw);
-      bombs.push({ t, u, f, hit, x: p.x + across * c + along * s, y: hit ? DECK : 0, z: p.z - across * s + along * c, size: hit ? 2.1 : 1.5, seed: f.phase }); });
+      bombs.push({ t, u, f, hit, x: p.x + across * c + along * s, y: hit ? DECK : 0, z: p.z - across * s + along * c, size: hit ? 2.1 : 1.25, seed: f.phase }); });
   }
   return { planes, byId, planeAt, place, middle, start, landed, deaths, bombs, chases };
 }
