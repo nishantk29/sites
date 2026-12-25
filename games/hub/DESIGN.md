@@ -20,13 +20,13 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 | Variable | Hub value |
 | --- | --- |
-| `--f-accent` | `#F6F4FF` (light: the primary button, a pressed filter, the install banner's primary) |
-| `--f-on-accent` | `#2A1F6E` |
+| `--f-accent` | `#17123A` (ink: the primary button, a pressed filter, the install banner's primary) |
+| `--f-on-accent` | `#EFECFF` |
 | `--f-display-font` | `"Geist"` |
-| `--f-bg` | `#3B2E99` (the table) |
-| `--f-ink` | `#F6F4FF` |
+| `--f-bg` | `#D6CEFF` (the table; the light theme has to be a light page, scripts/theme-toggle.test.mjs) |
+| `--f-ink` | `#17123A` |
 
-`--f-line` is also set to the ink, because the family's outlined button uses it (the family default is white on black). Spacing `--f-s1..s8`, type `--f-fs-*`, the radius tokens and `--f-tap` come from the family file. The page's own muted text is `#D6D1F7`; the table's edge (`--band`: header and footer) is `#2A1F6E`.
+`--f-line` is also set to the ink, because the family's outlined button uses it (the family default is white on black). Spacing `--f-s1..s8`, type `--f-fs-*`, the radius tokens and `--f-tap` come from the family file. The page's own muted text is `#433D6B`; the table's edge (`--band`: header and footer) is `#2A1F6E`.
 
 ## Fonts
 

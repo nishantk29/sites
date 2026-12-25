@@ -9,7 +9,7 @@
   "colours": {
     "tint": "--f-bg",
     "ink": "--f-ink",
-    "mark": "#CFC9F2"
+    "mark": "--f-accent"
   },
   "font": "--f-display-font"
 }

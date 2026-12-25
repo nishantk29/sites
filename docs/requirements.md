@@ -286,5 +286,5 @@ Add a rule: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <d
 | R-258 | US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo | owner ask 2026-12-25 | all | enforced | `sites/power/test/i18n.test.mjs` |  |
 | R-259 | Headings and short names never leave a single word alone on the last line; lines break where a person would pause | owner ask 2026-12-25 | all | enforced | `scripts/layout-check.mjs` |  |
 | R-260 | NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer | owner ask 2026-12-25 | all | enforced | `sites/nyc-trains/test/e2e/browse.spec.js` |  |
-| R-261 | Game Night's front page is one violet table top with the pieces out on it, not bands of colour | owner ask 2026-12-25 | all | enforced | `games/hub/test/design.test.js` |  |
+| R-261 | Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour | owner ask 2026-12-25 | all | enforced | `games/hub/test/design.test.js` |  |
 | R-262 | Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces | owner ask 2026-12-25 | all | enforced | `scripts/card-art.test.mjs` |  |

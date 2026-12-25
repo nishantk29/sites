@@ -1,10 +1,10 @@
 /* family.css is linked first and brings the Geist face; these are the hub's own values: the whole page is one violet
-   table top with the pieces out on it, lit in light mode and in the dark at night; the header and the footer are its darker edge.
+   table top with the pieces out on it, lilac by day and deep violet at night; the header and the footer are its darker edge.
    Nothing is boxed: each game is its own glossy object (tools/art) on the table, with its name under it.
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
    Every pair stays at 4.5:1 or better. */
-:root{--f-accent:#F6F4FF;--f-on-accent:#2A1F6E;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#3B2E99;--f-ink:#F6F4FF;--f-line:#F6F4FF;
-  --band:#2A1F6E;--band-ink:#F6F4FF;--muted:#D6D1F7;--line-soft:rgba(246,244,255,.24);--wash:rgba(246,244,255,.12);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
+:root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
+  --band:#2A1F6E;--band-ink:#F6F4FF;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
     --band:#1F1757;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
@@ -16,6 +16,7 @@
 button,input,select,textarea,summary{font-family:inherit}
 html{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font);font-synthesis:none;-webkit-text-size-adjust:100%}
 body{overflow-x:clip;min-height:100vh;min-height:100svh;background:var(--f-bg);color:var(--f-ink);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+h2,h3{text-wrap:balance}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* the header and the foot are the edge of the table */
