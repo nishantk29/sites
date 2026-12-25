@@ -1,11 +1,11 @@
-// Upstream, the city guide: how New York City is run, and what each of the mayor's policies would take.
+// City Hall Explained, the city guide: how New York City is run, and what each of the mayor's policies would take.
 // Content is data/guide/*.json. Every statement carries the ids of the sources behind it.
 // Each page has one picture, a river that runs from the furthest place with a say (Washington) down to your street.
 // These functions write the words and say where the gates and the land are; public/guide.js draws the river from that.
 import { esc, formatDate } from '../lib.js';
 import { layout } from '../render.js';
 
-export const GUIDE_NAME = 'Upstream';
+export const GUIDE_NAME = 'City Hall Explained';
 const ORIGIN = 'https://receipts.hatethespurs.com';
 
 /** What every page of the guide shares: the settings and 404 pages (src/render.js) take it too. */
