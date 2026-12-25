@@ -1,0 +1,46 @@
+{
+ "id": "sub:A14",
+ "story": [
+  [
+   "Six tracks",
+   "Six tracks run between the two platforms. The New York Transit Museum says no other local station in the city is built this way. Local trains use the outside pair and express trains use the middle pair. The other two are for parking trains.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "Stone doorways",
+   "Some of the entrances look older than the subway. The one at 137th Street on the uptown side has cast stone from 1932, like something from a cathedral. At 135th Street, an extra-wide stair is set into St. Nicholas Park, where paths climb the hill to City College.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "The name of the park",
+   "The park and the avenue outside are both named for St. Nicholas, the patron saint of the Dutch town of New Amsterdam. His image was on the front of the ship that brought the first Dutch settlers here.",
+   [
+    "parks"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 135th Street station (Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/135th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, 135 Street (B, C)",
+   "https://subwaynut.com/ind/135b/index.php"
+  ],
+  "parks": [
+   "NYC Parks, St. Nicholas Park historical sign",
+   "https://www.nycgovparks.org/parks/st-nicholas-park/history"
+  ]
+ }
+}

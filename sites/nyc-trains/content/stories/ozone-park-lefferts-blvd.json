@@ -1,0 +1,52 @@
+{
+ "id": "sub:A65",
+ "story": [
+  [
+   "Ozone Park",
+   "Ozone once meant pure, fresh air. In 1882 Benjamin Hitchcock and Charles Denton bought farmland near here to sell as home lots. They named it Ozone Park to make people think of clean ocean breezes. The station is really just outside it, in South Ozone Park.",
+   [
+    "bowery",
+    "parks",
+    "wiki"
+   ]
+  ],
+  [
+   "A name that changed",
+   "Lefferts Boulevard was named for John Lefferts, who owned 200 acres of farmland in Queens. He sold it in 1868. The station opened as Lefferts Avenue on September 25, 1915. By 1959 the maps called it 119 St-Lefferts.",
+   [
+    "kew",
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "A change of trains",
+   "The station was built for the Fulton Street elevated, an older line from Brooklyn. In 1956 that line was cut off. The city dug a tunnel to join these tracks to its own subway, and the new trains began running here on April 29 of that year.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "bowery": [
+   "The Bowery Boys, The breezy story of Ozone Park, 2021",
+   "https://www.boweryboyshistory.com/2021/02/the-breezy-story-of-ozone-park-queens-the-harlem-of-brooklyn.html"
+  ],
+  "parks": [
+   "NYC Parks, Corporal Ruoff Square historical sign",
+   "https://www.nycgovparks.org/parks/corporal-ruoff-square/history"
+  ],
+  "wiki": [
+   "Wikipedia, Ozone Park-Lefferts Boulevard station",
+   "https://en.wikipedia.org/wiki/Ozone_Park%E2%80%93Lefferts_Boulevard_station"
+  ],
+  "kew": [
+   "Old Kew Gardens, Lefferts Boulevard",
+   "https://www.oldkewgardens.com/ss-beginning-0700.html"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Fulton Street Line",
+   "https://www.nycsubway.org/wiki/IND_Fulton_Street_Line"
+  ]
+ }
+}

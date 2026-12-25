@@ -1,0 +1,48 @@
+{
+ "id": "sub:236",
+ "story": [
+  [
+   "The name",
+   "Hans Hansen Bergen grew up in Bergen, Norway, and came to New Amsterdam in 1633. His family became big landowners in Brooklyn, and Bergen Street is named for them.",
+   [
+    "brown"
+   ]
+  ],
+  [
+   "Trains that didn’t stop",
+   "Subway trains first ran through here in August 1920, but they did not stop. The builder working on this station and the next two had gone broke partway through the job. All three opened that October.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Six tracks",
+   "Local trains stop at the platforms. Behind a wall are four more tracks that have no platforms here. Express trains use two of them, and the Brighton line uses the pair in the middle. All six were built at the same time.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Blue and gold",
+   "The old mosaic signs are still on the walls. They spell out Bergen St. in gold letters on blue, with a green border. The plain blocks at the ends of the platforms date from 1964 and 1965, when the station was made longer.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "brown": [
+   "Brownstoner, Brooklyn street names, 2016",
+   "https://www.brownstoner.com/history/brooklyn-street-name-history-bergen-street-carroll-hoyt-smith-lincoln-place"
+  ],
+  "wiki": [
+   "Wikipedia, Bergen Street station (IRT Eastern Parkway Line)",
+   "https://en.wikipedia.org/wiki/Bergen_Street_station_(IRT_Eastern_Parkway_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ]
+ }
+}

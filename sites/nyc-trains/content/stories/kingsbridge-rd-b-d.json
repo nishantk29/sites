@@ -1,0 +1,40 @@
+{
+ "id": "sub:D04",
+ "story": [
+  [
+   "The name",
+   "Kingsbridge grew up around a real bridge. Frederick Philipse built the King’s Bridge in 1693 across Spuyten Duyvil Creek. It was the first bridge to join Manhattan to the mainland, and the neighborhood took its name.",
+   [
+    "hdc"
+   ]
+  ],
+  [
+   "Poe’s house",
+   "The writer Edgar Allan Poe rented a small white farmhouse near here from 1846 to 1849, for $100 a year. He wrote “Annabel Lee” there. In 1913 the house was moved about 450 feet, to the park named for him. It still stands by the Grand Concourse.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The sealed corners",
+   "The station opened on July 1, 1933. At the Kingsbridge Road end, the exit hall is below the tracks. The road dips under the Grand Concourse here, and passages once led to all four corners. The ones to the south side are now sealed. Only the two north corners have open stairs.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "hdc": [
+   "Historic Districts Council, Kingsbridge guide, 2023",
+   "http://6tocelebrate.org/wp-content/uploads/2023/04/Kingsbridge_web2.pdf"
+  ],
+  "parks": [
+   "NYC Parks, Poe Park",
+   "https://www.nycgovparks.org/parks/poe-park"
+  ],
+  "wiki": [
+   "Wikipedia, Kingsbridge Road station (IND Concourse Line)",
+   "https://en.wikipedia.org/wiki/Kingsbridge_Road_station_(IND_Concourse_Line)"
+  ]
+ }
+}

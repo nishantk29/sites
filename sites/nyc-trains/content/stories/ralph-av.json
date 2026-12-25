@@ -1,0 +1,46 @@
+{
+ "id": "sub:A49",
+ "story": [
+  [
+   "The name",
+   "Ralph is a first name. The avenue is named for Ralph Patchen, an early landowner who held 150 acres in Brooklyn. A second avenue, running side by side with this one, took his last name. That is Patchen Avenue.",
+   [
+    "brown",
+    "fny"
+   ]
+  ],
+  [
+   "Trains above and below",
+   "The subway station opened on April 9, 1936. An older Ralph Avenue station was still standing right above it, on the Fulton Street elevated line. For four years riders could go up or down for a train. The elevated station closed on May 31, 1940.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The way to Howard Avenue",
+   "The station was built with a second entrance, at Howard Avenue on the east end. It closed long ago. Each platform still has a staircase up to that shut part of the mezzanine. A mosaic sign that pointed the way was found under a coat of paint.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "brown": [
+   "Brownstoner, Preserved Remnants of Ancient Queens Streets, 2013",
+   "https://www.brownstoner.com/history/preserved-remnants-of-ancient-queens-streets"
+  ],
+  "fny": [
+   "Forgotten New York, Sunset Park to Maspeth, 2025",
+   "https://forgotten-ny.com/2025/12/sunset-park-to-maspeth-part-3"
+  ],
+  "wiki": [
+   "Wikipedia, Ralph Avenue station (IND Fulton Street Line)",
+   "https://en.wikipedia.org/wiki/Ralph_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Fulton Street Line",
+   "https://www.nycsubway.org/wiki/IND_Fulton_Street_Line"
+  ]
+ }
+}

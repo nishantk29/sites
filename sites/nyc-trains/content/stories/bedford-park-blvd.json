@@ -1,0 +1,47 @@
+{
+ "id": "sub:D03",
+ "story": [
+  [
+   "The name",
+   "Bedford Park began in the 1880s as about 40 large suburban houses on 23 acres. The developers named it after Bedford Park, a planned garden community in London. Apartment houses followed in the 1920s, when builders came north along the Grand Concourse.",
+   [
+    "lehman",
+    "cb7"
+   ]
+  ],
+  [
+   "Nearly the last stop",
+   "The line was first planned to end just north of here. In 1929 planners chose to carry it on to 205th Street instead. Both stations opened on July 1, 1933. B trains still end their trips here, and D trains change crews here.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The lost passage",
+   "A passage once ran the full length of the station above the platforms. The middle of it is now closed, and holds the control center for the whole Concourse line. Look for the shut stairways in the middle of both platforms.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "lehman": [
+   "Lehman College, Public Art in the Bronx, Neighborhoods",
+   "https://lehman.edu/public-art-bronx/neighborhoods"
+  ],
+  "cb7": [
+   "Bronx Community Board 7, Bedford Park",
+   "https://www.nyc.gov/site/bronxcb7/about/bedford-park.page"
+  ],
+  "wiki": [
+   "Wikipedia, Bedford Park Boulevard station",
+   "https://en.wikipedia.org/wiki/Bedford_Park_Boulevard_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Concourse Line",
+   "https://www.nycsubway.org/wiki/IND_Concourse_Line"
+  ]
+ }
+}
