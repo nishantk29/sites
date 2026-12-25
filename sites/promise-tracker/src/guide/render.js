@@ -15,6 +15,7 @@ export const GUIDE_SITE = {
   help: { href: '/about/', label: 'Where this comes from' },
   styles: ['/upstream.css', '/guide.css'],
   bodyClass: 'rc up',
+  glass: true,
   preload: ['/fonts/gloock-400.woff2', '/fonts/libre-franklin-var.woff2'],
 };
 

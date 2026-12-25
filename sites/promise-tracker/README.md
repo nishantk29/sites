@@ -5,6 +5,7 @@ The public site is City Hall Explained, a guide to who decides what in New York 
 - Words and sources: `data/guide/` (`outline.json`, `parts/`, `policies/`). `npm run build` bundles them; `test/guide.test.js` fails on a statement with no source.
 - Pages: `src/guide/render.js` writes the words and marks where the gates (`data-gate`), the land (`data-zone`) and a divided cost (`data-share`) are.
 - The river: `public/river.js` draws it (one WebGL shader), `public/guide.js` reads those marks. Without WebGL or JavaScript a flat blue channel stands in and every page still reads in full.
+- The glass: `public/glass.js` and `glass.css` draw the bar, the name and menu as worn bottle glass, and the riverbed at the end of the page. They use the river's colours and move only with the page. Without WebGL the bar is plain deep blue. Kinds of glass and rules: `docs/design-standard.md`, "Glass".
 - Look: `public/upstream.css` (colours, type) and `public/guide.css` (layout). The land is coloured by how far upstream a place is: Washington, Albany, State authorities, City Hall, your street. The water rests after 25 seconds without input and does not move under reduced motion.
 
 ## The promise tracker (kept, not shown)
