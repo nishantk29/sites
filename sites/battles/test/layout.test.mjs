@@ -102,3 +102,16 @@ test('the Speed dropdown is drawn by the page, not the browser', () => {
   assert.ok(read('../public/caret.svg').includes('<path'), 'the caret is a file of the site');
   assert.match(css, /\.theatre \.pick select option \{[^}]*color: #f6e9d4/, 'and readable options');
 });
+
+// Not everyone knows where Moravia or the Yangzi is, so the line under each title names today's country, or the sea for Midway.
+// A phone has no room for that line and shows the opening's own first line instead, so that one names it too.
+test('the line under every title and the first line of every opening say which country the battle was fought in', () => {
+  const WHERE = { agincourt: 'France', 'red-cliffs': 'China', cannae: 'Italy', panipat: 'India', gettysburg: 'United States', adwa: 'Ethiopia',
+    ayacucho: 'Peru', austerlitz: 'Czech Republic', midway: 'Midway Atoll in the Pacific Ocean', malta: 'Malta' };
+  for (const slug of LAID_OUT) {
+    const page = read(`../public/${slug}/index.html`);
+    const title = text(page.match(/<div class="title">([\s\S]*?The strategy)/)[1]), opening = text(page.match(/opening__when">([\s\S]*?)<\/p>/)[1]);
+    assert.ok(title.includes(WHERE[slug]), `${slug}: ${title}`);
+    assert.ok(opening.includes(slug === 'midway' ? 'Midway' : WHERE[slug]), `${slug}: ${opening}`);
+  }
+});

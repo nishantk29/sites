@@ -32,3 +32,7 @@ export function flag(cc: string): string {
   if (!/^[A-Z]{2}$/.test(code)) return '';
   return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 }
+
+const THE = new Set(['US', 'GB', 'NL', 'AE', 'PH', 'BS', 'DO', 'CF', 'CD', 'CG', 'MV', 'SC', 'GM', 'KM', 'TC', 'VG', 'VI', 'FK', 'KY']);
+/** "Canada", "the United States". */
+export const place = (cc: string) => `${THE.has(cc) ? 'the ' : ''}${countryName(cc)}`;
