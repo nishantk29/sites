@@ -15,8 +15,8 @@ export const VIEWS = [
   ['e', 14, -25.2, -27.6, 1.5, -24.5, -41, 0.14], ['e', 22, -22.2, -27.2, 1.35, -20.6, -40, 0.13], ['e', 33, -21.9, -28.6, 1.25, -20.9, -40, 0.12],
   // North of the town, behind the Eleventh Corps's line as Early's men come down on it.
   ['e', 33, 12.4, -43.8, 2.0, 19, -55, 0.17], ['e', 44, 13.2, -43.2, 1.8, 16.5, -52, 0.17],
-  // In the way of the beaten men as they run for the town, past us; then behind them as they climb to the gatehouse and the guns.
-  ['e', 44, 10.6, -30.6, 1.3, 11, -42, 0.13], ['e', 50, 10.8, -29, 1.2, 11, -42, 0.13],
+  // In the way of the beaten men as they run for the town, past us, with the first houses at our back; then behind them as they climb to the gatehouse and the guns.
+  ['e', 44, 10.9, -33.4, 1.3, 11, -44, 0.13], ['e', 50, 10.4, -32.9, 1.35, 11.6, -44, 0.13],
   ['e', 50, 11.4, -16, 1.7, 13.4, -6.4, 0.11], ['e', 53, 10.2, -13.2, 1.7, 13.4, -6.4, 0.1], ['e', 54, 10.3, -13, 1.7, 13.4, -6.4, 0.1],
   // The fishhook, the one wide view.
   ['o', 54, 10, 6, 92, 0.45, 0.66], ['o', 63, 9, 8, 80, 0.2, 0.6], ['o', 70, 8, 8, 66, 0.12, 0.52],

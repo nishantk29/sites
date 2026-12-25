@@ -110,6 +110,7 @@ vec3 dress(vec3 c){ float a=fract(own.x*7.31), b=fract(own.x*13.7);
   else if(distance(c,vec3(.71,.341,.247))<.02) c=b<.62?vec3(.66,.22,.165):b<.82?vec3(.45,.36,.28):vec3(.74,.7,.6);
   else if(distance(c,vec3(.659,.22,.165))<.02) c=mix(b<.55?c:b<.8?vec3(.64,.47,.33):vec3(.58,.54,.5),c,smoothstep(16.,34.,eye.y));
   else if(distance(c,vec3(.184,.341,.533))<.02) c*=.8+.4*a;
+  else if(distance(c,vec3(.612,.447,.282))<.02) c=a<.36?c:a<.58?vec3(.45,.27,.17):a<.74?vec3(.36,.28,.22):a<.88?vec3(.7,.5,.3):vec3(.66,.64,.61); // bays, browns, a chestnut, a few greys
   else if(distance(c,vec3(1.,0.,1.))<.02) c=a<.34?vec3(.75,.16,.14):a<.67?vec3(.93,.9,.82):vec3(.2,.5,.3);
   return c; } out vec3 N; out vec3 pos; out vec3 look; out vec3 raw; out vec3 kind;
 vec3 p, n; const float PI=3.14159265;
@@ -229,7 +230,7 @@ out vec2 uv; out vec4 vT; out vec3 vW; out float keep;
 void main(){ float w=at.w*look.y, h=at.w*look.z, lean=0.; keep=1.;
   if(cut>.5){ vec2 rel=at.xz-eye.xz; float d=length(rel);
     if(tint.a>1.5){ // a crop or a tuft: it lies down where a division has crossed, and is not drawn far off
-      float first=texture(trod,at.xz/vec2(144.,140.)+.5).r*255.; if(first<254.) h*=1.-.78*smoothstep(first-.5,first+1.5,now);
+      float first=texture(trod,at.xz/vec2(144.,140.)+.5).r*255.; if(first<254.) h*=1.-(look.w<.015?.78:.3)*smoothstep(first-.5,first+1.5,now); // corn and wheat stay down, grass springs back
       keep=1.-smoothstep(24.,32.,d); lean=sin(tick*1.3+at.x*2.+at.z)*.02; }
     else { // a tree: none may stand between the artist and what he is drawing, nor right over his head
       float along=dot(rel,aim.xy), side=abs(rel.x*aim.y-rel.y*aim.x);
@@ -238,7 +239,7 @@ void main(){ float w=at.w*look.y, h=at.w*look.z, lean=0.; keep=1.;
       keep=mix(1.,open,min(aim.w,1.))*smoothstep(mix(5.,1.6,wood),mix(9.,3.2,wood),d); lean=sin(tick*.7+at.x+at.z*.7)*.012; } }
   vec3 p=at.xyz+right*((q.x-.5)*w+lean*(q.y-look.w)*h)+up*(q.y-look.w)*h;
   vec2 c=vec2(mod(look.x,grid.x),floor(look.x/grid.x)); uv=(c+vec2(q.x,1.-q.y))/grid; vT=tint; vW=p;
-  gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull,1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
+  gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull*(tint.a>1.5&&cut>.5?.1:1.),1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
 export const DRAWING_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 vT; in vec3 vW; in float keep; uniform sampler2D map; uniform float cut; ${CRAYON} out vec4 o;
 void main(){ vec4 c=texture(map,uv); float f=smoothstep(fogd.x,fogd.y,length(vW-eye))*.9;
