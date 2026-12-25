@@ -191,6 +191,8 @@ button:disabled{opacity:.5;cursor:default}
 .sheet-facts dt{font-size:var(--f-fs-small);color:var(--muted)}
 .sheet-facts dd{margin:0;font-size:var(--f-fs-small);font-weight:700;line-height:1.3}
 .sheet-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s5)}
+/* Play stays at the foot of the sheet while the facts scroll under it, so it is on the first screen of a small phone too */
+#sheet .sheet-actions{position:sticky;bottom:calc(-1 * var(--f-s5));margin-inline:calc(-1 * var(--f-s1));padding:var(--f-s3) var(--f-s1) var(--f-s5);margin-bottom:calc(-1 * var(--f-s5));background:var(--f-bg)}
 .sheet-actions .f-btn{flex:1 1 10rem;text-decoration:none}
 .sheet[open]{animation:sheet-in var(--f-dur-fast) var(--f-ease) both}
 @keyframes sheet-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}

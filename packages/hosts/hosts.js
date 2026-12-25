@@ -45,7 +45,7 @@ export const APPS = {
   'sites/over-the-line': { canonical: 'overtheline.hatethespurs.com', old: [] },
   'sites/phone-help': { canonical: 'phonehelp.hatethespurs.com', old: [] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
-  'sites/promise-tracker': { canonical: 'receipts.hatethespurs.com', old: ['promises.hatethespurs.com'] },
+  'sites/promise-tracker': { canonical: 'cityhall.hatethespurs.com', old: ['receipts.hatethespurs.com', 'promises.hatethespurs.com'] },
   'sites/reelmap': { canonical: 'reelmap.hatethespurs.com', old: ['watch.hatethespurs.com'] },
   'sites/sites-hub': { canonical: 'sites.hatethespurs.com', old: [] },
 };
