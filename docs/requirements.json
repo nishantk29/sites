@@ -2226,6 +2226,15 @@
     },
     {
       "id": "R-249",
+      "rule": "Over the Line's page is one goal line from top to bottom, and pressing a claim rolls its ball short of the line, onto it or over it to match the answer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-250",
       "rule": "Every battle page names the country or sea the battle was fought in, in the line under its title",
       "source": "owner ask 2026-12-25",
       "scope": "all",
