@@ -127,6 +127,17 @@ test('an added language has its own word for every button a step names, so no an
   }
 });
 
+test('a button name no maker page confirmed is listed, so the step shows the English name beside it', () => {
+  for (const { code } of langs.filter((l) => l.own)) {
+    const { unsure, ...names } = json(`lang/${code}.json`)._phone;
+    for (const os of ['iphone', 'samsung', 'google']) {
+      assert.ok(Array.isArray(unsure?.[os]), `${code} ${os}`);
+      for (const w of unsure[os]) assert.notEqual(names[os][w] || names.all[w] || w, w, `${code} ${os} ${w}`);
+    }
+  }
+  assert.match(readFileSync(new URL('js/app.js', pub), 'utf8'), /g\.doubt\(raw\) \? ` <span class="en" lang="en">/);
+});
+
 test('the language picker is the one every site shares, and lists every language here', async () => {
   const { parts } = await import('../scripts/picker.mjs'), { js, css } = parts();
   const read = (p) => readFileSync(new URL(p, pub), 'utf8');
