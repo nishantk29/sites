@@ -1,0 +1,61 @@
+{
+ "id": "sub:227",
+ "story": [
+  [
+   "The new name",
+   "This was Central Park North station until August 10, 2025. That day the governor signed a law naming it for Malcolm X, the civil rights leader, who lived in Harlem for more than ten years. One of his daughters, Ilyasah Shabazz, came to the ceremony.",
+   [
+    "gov",
+    "ny1"
+   ]
+  ],
+  [
+   "Malcolm’s words",
+   "His words were on the walls long before his name was. In 1998 the artist Maren Hassinger set them in mosaic along the stairs and on the platform. One line says, “Nobody’s going to straighten out Harlem but us.”",
+   [
+    "art"
+   ]
+  ],
+  [
+   "The hidden creek",
+   "Harlem Creek and other streams run under the ground here. For years their water flooded the tunnel and stopped trains, and the tunnel floor was cracked. Crews rebuilt it between March and October 1998. While they worked, many 2 trains had to use the Lexington Avenue line.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Garrett Goble",
+   "Early on March 27, 2020, a fire broke out on an uptown 2 train at this station. The train’s operator, Garrett Goble, died while helping riders get to safety. He was 36. Crews repaired the burned station, and it opened again ten days after the fire.",
+   [
+    "news",
+    "ny1fire"
+   ]
+  ]
+ ],
+ "sources": {
+  "gov": [
+   "Governor of New York, on the Harlem Week bill signing, August 10, 2025",
+   "https://www.governor.ny.gov/news/during-harlem-week-governor-hochul-signs-legislation-celebrate-history-and-community-harlem"
+  ],
+  "ny1": [
+   "Spectrum News NY1, on the renaming, August 11, 2025",
+   "https://ny1.com/nyc/all-boroughs/news/2025/08/11/central-park-station-renamed-in-honor-of-malcolm-x-"
+  ],
+  "art": [
+   "MTA Arts & Design, Message from Malcolm",
+   "https://mta.info/agency/arts-design/collection/message-from-malcom"
+  ],
+  "wiki": [
+   "Wikipedia, 110th Street-Malcolm X Plaza station",
+   "https://en.wikipedia.org/wiki/110th_Street%E2%80%93Malcolm_X_Plaza_station"
+  ],
+  "news": [
+   "New York Daily News, MTA reopens Harlem subway station, April 6, 2020",
+   "https://www.nydailynews.com/2020/04/06/mta-reopens-harlem-subway-station-10-days-after-tragic-fire"
+  ],
+  "ny1fire": [
+   "Spectrum News NY1, on Garrett Goble, April 3, 2020",
+   "https://ny1.com/nyc/all-boroughs/news/2020/04/03/graffiti-honors-motorman-killed-in-harlem-subway-fire"
+  ]
+ }
+}
