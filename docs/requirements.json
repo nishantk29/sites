@@ -1704,7 +1704,7 @@
     },
     {
       "id": "R-191",
-      "rule": "The New York government guide is named Upstream and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "rule": "The New York government guide is named City Hall Explained and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
       "source": "owner choice 2026-12-24",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -1713,7 +1713,7 @@
     },
     {
       "id": "R-192",
-      "rule": "The homepage shows Upstream by its new name, with its own river and gates and the size of its guide, and no promise scorecard",
+      "rule": "The homepage shows City Hall Explained by its name, with its own river and gates and the size of its guide, and no promise scorecard",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/sites-hub/test/build.test.js",
@@ -2032,6 +2032,15 @@
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-228",
+      "rule": "The NYC government guide is called City Hall Explained everywhere the name shows; the address receipts.hatethespurs.com stays",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
       "status": "enforced",
       "note": ""
     }

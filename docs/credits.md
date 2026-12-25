@@ -629,7 +629,7 @@ Reused code, fonts and data:
 
 Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted.
 
-## Upstream
+## City Hall Explained
 
 `sites/promise-tracker`
 

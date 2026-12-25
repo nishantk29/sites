@@ -131,7 +131,7 @@ test('the homepage foot says COYG, drawn as letters with a name a screen reader 
   assert.match(html, /<p class="why"><svg [^>]*role="img" aria-label="COYG">/);
 });
 
-test('Upstream says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
+test('City Hall Explained says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
   const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const count = (dir) => fs.readdirSync(new URL(`../../promise-tracker/data/guide/${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json')).length;
   assert.ok(home.includes(`${count('policies')} plans and ${count('parts')} parts of government, each with its sources`));
