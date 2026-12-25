@@ -59,6 +59,7 @@ const kinds = {
     m.style(GOLD, 0, L.head).turned(0, 0, [[0.905, 0.066], [0.95, 0.067]], fine ? 7 : 4);
     musket(m); return m;
   },
+  swimmer(fine) { const m = man(fine, { robe: 0.3, flare: 0.15, legs: LINEN, arm: SKIN }); turban(m, fine); return m; },
   sipahi(fine) { const m = man(fine, { robe: 0.2, flare: 0.18, legs: RED, shin: OCHRE, boot: BOOT, belt: RED }); turban(m, fine); shield(m, 0.17, GOLD, 2, fine); spear(m, 1.0); return m; },
   volunteer(fine) { const m = man(fine, { robe: 0.16, flare: 0.17, legs: LINEN, shin: SKIN, boot: SKIN, belt: RED, arm: SKIN }); turban(m, fine, RED, 2, CREAM); sabre(m); return m; },
   corsair(fine) { const m = man(fine, { robe: 0.36, flare: 0.13, legs: CREAM, shin: SKIN, boot: BOOT, belt: OCHRE, sleeve: CREAM, sleeveMat: 0 }); turban(m, fine, CREAM, 0, RED); shield(m, 0.13, WOOD, 0, fine); sabre(m); return m; },

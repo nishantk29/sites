@@ -53,7 +53,7 @@ export function makeCrowd(army, cast) {
       const y = wet ? Math.sin(clock * 1.1 + f.phase) * 0.05 : heightAt(x, z) + 0.14, coat = COATS[u.id][i % COATS[u.id].length], go = ease((speed - 0.3) / 1);
       cast.prop(wet ? 'boat' : 'hull', x, y - sink * 1.3, z, turn + sink * 0.8, BOAT * grow, { tilt: sink * 0.75, phase: clock * 4 + f.phase * 0.2, stride: wet ? Math.max(0.35, go) : 0, a: coat, b: SECOND.foot[i % 3] });
       if (wet && go > 0.2 && !sink) cast.prop('wake', x, 0.05, z, turn, BOAT * 0.9, { phase: f.phase });
-      if (!wet) { // hauled overland on rollers by gangs of men, with torches at night
+      if (!wet && dead < 0) { // hauled overland on rollers by gangs of men, with torches at night
         const fx = Math.sin(turn), fz = -Math.cos(turn); stepsAt(steps.get(u.id), t, pace);
         for (const o of [-0.7, 0, 0.7]) cast.prop('roller', x + fx * o, heightAt(x + fx * o, z + fz * o) + 0.02, z + fz * o, turn, 1);
         for (let k = 0; k < 5; k++) { const d = 1.9 + (k >> 1) * 0.75, s = k === 4 ? 0 : k % 2 ? 0.42 : -0.42, hx = x + fx * d - fz * s, hz = z + fz * d + fx * s; cast.man(k % 2 ? 'hand' : 'volunteer', hx, heightAt(hx, hz), hz, turn, TALL * 0.97, DO.haul, pace.beat + k * 1.3 + f.phase, go, { a: COATS.sick[k % 2], b: SECOND.volunteer[k % 3], own: (f.luck + k * 0.21) % 1 }); }
@@ -64,7 +64,7 @@ export function makeCrowd(army, cast) {
     if (dead >= 0 && dead < 13) { // spray, planks, men in the water
       for (let p = 0; p < 12; p++) { const v = dead / (1.2 + (p % 4) * 0.25), a = p * 2.4; cast.puff(x + Math.cos(a) * v * (0.5 + (p % 3) * 0.5), 0.2 + (4.6 + (p % 4) * 1.1) * v * (1 - v), z + Math.sin(a) * v * (0.5 + (p % 3) * 0.5), 0.3 + v * 0.4, v * 0.9, f.phase + p, 'spray'); }
       const out = 1 - ease((dead - 11) / 2);
-      for (let p = 0; p < 4; p++) { const a = p * 1.7 + f.phase, r = 0.5 + Math.min(dead, 4) * 0.24; cast.man('janissary', x + Math.cos(a) * r, -0.72 * TALL - (1 - out) * 0.5 + Math.sin(clock * 2 + p) * 0.05, z + Math.sin(a) * r, a, TALL, p % 2 ? DO.cheer : DO.fight, clock * 5 + p * 2, 0, { a: COATS.tenBoats[p % 2], b: SECOND.foot[0], own: (p * 0.37 + f.luck) % 1 }); }
+      for (let p = 0; p < 4; p++) { const a = p * 1.7 + f.phase, r = 0.5 + Math.min(dead, 4) * 0.24; cast.man('swimmer', x + Math.cos(a) * r, -0.72 * TALL - (1 - out) * 0.5 + Math.sin(clock * 2 + p) * 0.05, z + Math.sin(a) * r, a, TALL, p % 2 ? DO.cheer : DO.fight, clock * 5 + p * 2, 0, { a: COATS.tenBoats[p % 2], b: SECOND.foot[0], own: (p * 0.37 + f.luck) % 1 }); }
       cast.prop('slab', x + 0.6, 0.02, z - 0.5, f.phase, 0.7 * out, {}); cast.prop('roller', x - 0.8, -0.05, z + 0.3, f.phase * 2, 0.9 * out, {});
     }
   }
@@ -89,6 +89,7 @@ export function makeCrowd(army, cast) {
           cast.man(KIND[u.kind] || 'volunteer', x, y - ease((dead - LIES + 2) / 2) * 0.5, z, f.phase, TALL * (0.93 + f.luck * 0.14), down > 0.5 ? DO.dead : DO.charge, f.phase, 0, look);
           continue;
         }
+        if (boats && dead >= 0) { craft(u, f, i, f.lies[0], f.lies[1], f.phase, 0, dead, 1, t, clock); continue; }
         if (gone || grow <= 0.02) continue;
         place(pose, f.u, f.v, spot); place(was, f.u, f.v, behind); place(next, f.u, f.v, ahead);
         const vx = (ahead[0] - behind[0]) / gap, vz = (ahead[1] - behind[1]) / gap, speed = Math.hypot(vx, vz);
@@ -98,7 +99,7 @@ export function makeCrowd(army, cast) {
         const go = ease((speed - 0.25) / 0.9), way = Math.atan2(vx, -vz);
         let turn = turned + (f.jx + f.jz) * (fleet ? 0.12 : 0.45) * (1 - go * 0.6); turn += Math.atan2(Math.sin(way - turn), Math.cos(way - turn)) * go;
         if (fleet) { if (speed < 6 || x < 40) { keepTo(-1, x, z, 1.7, kept); [x, z] = kept; } ship(u, f, i, x, z, turn, speed, dead, grow, t, clock); continue; }
-        if (boats) { craft(u, f, i, x, z, turn, speed, dead, grow, t, clock); continue; }
+        if (boats) { if (ground(x, z) > 0.4) { x = pose.x + (x - pose.x) * 1.4; z = pose.z + (z - pose.z) * 1.25; } craft(u, f, i, x, z, turn, speed, dead, grow, t, clock); continue; }
         const beat = far + f.phase * 0.35, swing = clock * (4.4 + f.luck * 2.2) + f.phase;
 
         if (manned && (u.id !== 'crossing' || t > 50)) { // men on the walls

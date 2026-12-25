@@ -45,7 +45,7 @@ export function makeScenes(cast) {
     for (let n = 0; n < 4000 && list.length < camp.tents; n++) {
       const a = rand() * 6.283, r = Math.sqrt(rand()), grand = camp.grand && !list.length, x = grand ? -39 : camp.x + Math.cos(a) * r * camp.rx, z = grand ? 45.5 : camp.z + Math.sin(a) * r * camp.rz, size = grand ? 6 : 2.3 + rand() * 1.1;
       if (ground(x, z) < 2 || (!grand && inTheWay(x, z)) || list.some((t) => Math.hypot(t.x - x, t.z - z) < (t.size + size) * 0.62)) continue;
-      list.push({ camp, x, z, size, y: heightAt(x, z) - 0.04, turn: grand ? 2.8 : rand() * 6.283, trim: TRIM[grand ? 0 : (rand() * 4) | 0], late: rand(), burns: rand(), id: c * 100 + list.length, kind: grand ? 'pavilion' : rand() < 0.42 ? 'ridgeTent' : 'tent' });
+      list.push({ camp, x, z, size, y: heightAt(x, z) - 0.04, turn: grand ? 2.8 : rand() * 6.283, trim: TRIM[grand ? 0 : (rand() * 4) | 0], late: rand(), burns: Math.abs(x + 47) < 6.5 && z > 53 ? 0.99 : rand() * 0.9, id: c * 100 + list.length, kind: grand ? 'pavilion' : rand() < 0.42 ? 'ridgeTent' : 'tent' });
     }
     return list;
   });
@@ -130,7 +130,11 @@ export function makeScenes(cast) {
     if (t > 163) for (let i = 0; i < 9; i++) { const x = 22.4 + (i % 5) * 0.95, z = -39.7 - (i >> 2) * 0.9 - (i % 2) * 0.4, k = ease((t - 163) / 1.4); man(i % 3 ? 'militia' : 'garrison', x, heightAt(x, z), z, 0.5 + i, TALL * k, i % 2 ? DO.cheer : DO.stand, clock * 3 + i, 0, { a: i % 3 ? LINEN[i % 4] : RED[0], b: STEEL, own: chance(i, 4) }); }
   }
 
+  // When the riders strike, whoever can run runs.
+  const FLIGHT = road([[-52, 51], [-46, 55], [-37, 53], [-29, 57]]), FLIGHT2 = road([[-50, 47], [-42, 50], [-31, 49]]);
+  const running = (i, x, y, z, turn, grow, beat, own) => man(['volunteer', 'hand', 'swimmer'][i % 3], x, y, z, turn, TALL * grow, DO.charge, beat * 0.8, 1, { a: LINEN[i % 4], b: CLOTH[i % 4], own });
   function works(t, clock) {
+    if (t > 113.2 && t < 121) { const k = ease((t - 113.2) / 0.8) * (1 - ease((t - 119) / 2)); line(FLIGHT, 12, 2.6, running, clock, k); line(FLIGHT2, 8, 2.6, running, clock, k); }
     for (const m of mounds) { const k = ease((t - m.at) / 0.8); if (k <= 0 || !close(m.x, m.z, 90)) continue; prop('mound', m.x, m.y, m.z, m.turn, 1, { tall: k }); if (m.k % 5 === 2 && t - m.at < 26 && t < 140) man('digger', m.x - Math.sin(m.turn) * 0.9, m.y, m.z + Math.cos(m.turn) * 0.9, m.turn, TALL * 0.95 * k, DO.dig, clock * (2.4 + (m.k % 3) * 0.4) + m.k, 0, { a: LINEN[m.k % 4], b: LINEN[0], own: chance(m.k, 1) }); }
     if (t > 15 && t < 27) { train(ROADS.haul, (t - 14) * 1.5 + 9, 3, 8.2, clock, ease((t - 15) / 1)); line(ROADS.water, 8, 0.9, folk(['mason', 'mule', 'volunteer', 'water']), clock, ease((t - 16) / 1)); }
     if (t > 76 && t < 110) line(ROADS.siege, 8, 0.8, folk(['mason', 'mule', 'volunteer', 'ox']), clock);
@@ -151,7 +155,7 @@ export function makeScenes(cast) {
 
   function flags(t) {
     const taken = t > FLAGS.elmoTaken && t < 151, back = t > FLAGS.elmoBack;
-    for (const [x, z, up, size] of [[28.6, 1.3, 3.5, 4], [23.6, 23.4, 3, 3.6], [38.3, 18.6, 2.4, 3], [47, 15.6, 2.3, 3]]) prop('orderFlag', x, heightAt(x, z) + up * (size === 3 ? 1 - ruinAt('castile', t) * (x > 46 ? 0.8 : 0) : 1), z, 0.3, size, { phase: x });
+    for (const [x, z, up, size] of [[28.6, 1.3, 3.5, 4], [23.6, 23.4, 3, 3.6], [38.3, 18.6, 2.4, 3], [47, 15.6, 2.3, 3]]) if (x !== 47 || t < 119 || t > 141) prop('orderFlag', x, heightAt(x, z) + up * (size === 3 ? 1 - ruinAt('castile', t) * (x > 46 ? 0.8 : 0) : 1), z, 0.3, size, { phase: x });
     if (!taken && (t < FLAGS.elmoTaken || back)) prop('orderFlag', 24, heightAt(24, -42.2) + (back ? 0.5 : 1.6), -42.2, 0.3, (back ? ease((t - FLAGS.elmoBack) / 1.2) : 1) * 4, { phase: 2 });
     if (taken) prop('sultanFlag', 24, heightAt(24, -42.2) + 0.5, -42.2, 0.3, 4 * ease((t - FLAGS.elmoTaken) / 1), { phase: 2 });
   }
