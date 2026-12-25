@@ -150,6 +150,32 @@ vec3 veined(vec3 base, vec2 at){
 }`;
 const STONE_COLOUR = 'vec3(.94,.895,.815)';
 
+// The painted board behind the carving: a high clear sky, brushed cloud, and range behind range of the Andes, each paler
+// than the one in front, with snow on the farthest. It is one triangle over the whole picture, drawn first.
+const SKY_VS = `#version 300 es
+uniform vec3 f, s, u; out vec3 ray;
+void main(){ vec2 q=vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2))*2.-1.; ray=f+s*q.x+u*q.y; gl_Position=vec4(q,1.,1.); }`;
+const SKY_FS = `#version 300 es
+precision highp float;
+in vec3 ray; uniform float day; uniform vec3 haze; out vec4 o;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+float range(float a, float seed, float wide){ return .55*noise(vec2(a*wide,seed))+.28*noise(vec2(a*wide*2.7,seed+7.))+.12*noise(vec2(a*wide*7.,seed+3.)); }
+void main(){
+  vec3 d=normalize(ray); float up=d.y/max(.15,length(d.xz)), a=atan(d.x,d.z)*3.;
+  vec3 c=mix(haze, vec3(.30,.50,.74)*(.86+.2*day), smoothstep(.0,.62,up));
+  // Cloud laid on with a dry brush: long strokes, thicker low down.
+  float b=noise(vec2(a*1.6+noise(vec2(a*3.,up*9.))*.7, up*13.))*.65+noise(vec2(a*7.,up*46.))*.35;
+  c=mix(c, vec3(1.,.97,.92), smoothstep(.5,.78,b)*smoothstep(.03,.12,up)*smoothstep(.75,.2,up)*.8);
+  for(int i=0;i<3;i++){ float k=float(i), top=.17-.045*k+(.13-.03*k)*(range(a,k*13.+2.,1.5+k*.8)-.45);
+    float on=smoothstep(top+.003,top-.003,up), lie=noise(vec2(a*30.+up*60.,up*24.+k));
+    vec3 m=mix(vec3(.56,.62,.74), vec3(.47,.50,.44), k*.5); m=mix(m, haze, .5-.2*k)*(.9+.2*lie);
+    if(i==0) m=mix(m, vec3(.97,.97,1.), smoothstep(-.055,-.012,up-top)*smoothstep(.35,.6,lie+.2)*.9);
+    c=mix(c,m,on); }
+  o=vec4(c,1.);
+}`;
+
 const GROUND_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 wash; layout(location=3) in vec2 more;
 uniform mat4 vp; out vec3 vW; out vec3 vN; out vec4 vWash; out vec2 vMore;
@@ -181,6 +207,14 @@ void main(){
     // The paint is laid on by hand: uneven, and rubbed thin in places so the stone shows through.
     float wear=smoothstep(.25,.8,noise(vW.xz*.3)*.7+noise(vW.xz*1.6)*.5);
     c=mix(c, vWash.rgb*(.78+.34*noise(vW.xz*.6)+.12*noise(vW.xz*4.)), vWash.a*(.7+.3*wear));
+    // Close to the eye the carver's hand shows: gouge strokes through the paint, and chips where the bare stone looks out.
+    float hand=smoothstep(30.,5.,distance(eye,vW)); vec2 g=vW.xz;
+    if(hand>0.){
+      float stroke=noise(vec2(g.x*5.+noise(g*1.1)*4., g.y*1.5)), fine=noise(vec2(g.x*17.+noise(g*2.)*3., g.y*5.));
+      c*=1.-hand*(.34*smoothstep(.56,.82,stroke)+.16*fine-.12);
+      c=mix(c, ${STONE_COLOUR}*.92, hand*smoothstep(.86,.93,noise(g*2.7+9.))*.6);
+      N=normalize(N+vec3(stroke-.5,0.,fine-.5)*hand*.42);
+    }
     vec2 uv=vec2((vW.z-slab.x)/(slab.y-slab.x), (slab.w-vW.x)/(slab.w-slab.z));
     float a=texture(names,uv).r;
     float cut=a*(1.-a)*4.;
@@ -349,6 +383,7 @@ export function create(canvas, army) {
       figure: program(FIGURE_VS, FIGURE_FS, LIT),
       flag: program(FLAG_VS, FLAG_FS, [...LIT, 'time']),
       smoke: program(SMOKE_VS, SMOKE_FS, ['vp', 'right', 'up']),
+      sky: program(SKY_VS, SKY_FS, ['f', 's', 'u', 'day', 'haze']),
       groundDepth: program(depthOf(GROUND_VS), DEPTH_FS, ['vp']),
       figureDepth: program(depthOf(FIGURE_VS), DEPTH_FS, ['vp']),
       flagDepth: program(depthOf(FLAG_VS), DEPTH_FS, ['vp', 'time']),
@@ -533,6 +568,7 @@ export function create(canvas, army) {
   const puffs = [];
   { const r = rng(77); for (const v of VOLLEYS) { const n = v.gun ? 5 : Math.round(v.len * 2.4); for (let i = 0; i < n; i++) puffs.push({ v, a: r(), b: r(), c: r() }); } }
   const DUST = 420, HEARTHS = camp.length * 3, PUFF = 6;
+  const blankVao = gl.createVertexArray(); // the sky has no corners of its own
   const smokeVao = gl.createVertexArray(), smokeBuf = gl.createBuffer(), smokeData = new Float32Array((puffs.length + DUST + HEARTHS) * PUFF);
   gl.bindVertexArray(smokeVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -804,6 +840,13 @@ export function create(canvas, army) {
     // Seen from the saddle there is a sky: the pale blue-white of a clear Andean morning, warming towards noon.
     const sky = dark ? fog : [0.66 + 0.1 * k, 0.76 + 0.04 * k, 0.86];
     gl.clearColor(sky[0], sky[1], sky[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!dark) {
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), high = Math.tan(0.28), wide = high * canvas.width / canvas.height;
+      gl.useProgram(P.sky.prog); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.bindVertexArray(blankVao);
+      gl.uniform3f(P.sky.loc.f, -sy * cp, -sp, -cy * cp); gl.uniform3f(P.sky.loc.s, cy * wide, 0, -sy * wide); gl.uniform3f(P.sky.loc.u, -sy * sp * high, cp * high, -cy * sp * high);
+      gl.uniform1f(P.sky.loc.day, k); gl.uniform3fv(P.sky.loc.haze, sky); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+    }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadeTex);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, names);
     const lit = ({ prog, loc }) => {

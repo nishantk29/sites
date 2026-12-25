@@ -12,7 +12,7 @@ export const VIEWS = [
   // Valdés: from the end of La Mar's line, his column coming over the lip of the gully past the small house; then
   // from behind the Peruvians as the two lines fire.
   [10, null, 7, -3.5, 2.28, 3.3, 0.1], [17, null, 8.5, -4.5, 2.3, 3.1, 0.09], [22, null, 5, -3, 2.2, 3.2, 0.09],
-  [26, null, -9, 1, 2.3, 3.4, 0.1], [30, null, -10.5, 2.5, 2.4, 3.3, 0.095],
+  [26, null, -4, -3, 2.3, 3.4, 0.1], [30, null, -5.2, -2, 2.4, 3.3, 0.095],
   // Rubín de Celis: in his battalion's path as it runs in alone, then over the shoulders of Córdova's front rank.
   [30, 'celis', -17, -3, 1.4, 3.1, 0.09], [36, 'celis', -13, -2.5, 1.4, 3, 0.085], [39, null, -14, 23.5, 1.8, 3.3, 0.1], [44, null, -12.5, 22.5, 1.86, 3.2, 0.09],
   // Córdova: in front of the line as it comes on, the lancers on its flank.
