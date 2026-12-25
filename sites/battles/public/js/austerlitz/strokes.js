@@ -1,6 +1,9 @@
 // The shader that moves the people: every joint of a man, a horse or a gun is swung here, from what troops.js says each one is
 // doing. The same sum draws the figure and its shadow, so a shadow always takes the step its owner takes.
 import { NOISE, AIR } from './shaders.js';
+import { SEAT } from './near.js';
+
+export const SPAN = 2.4; // no part of a still figure is farther than this from his feet; places are sent as whole numbers out of it
 
 // Read the height of the ground between four samples of the height sheet, so that a long shadow lies along the slope it falls on.
 const GROUND = `
@@ -10,13 +13,14 @@ float groundAt(vec2 p){ vec2 g=(p+100.)*2.; ivec2 i=ivec2(floor(g)); vec2 f=g-fl
 `;
 
 export const TROOP_VS = `#version 300 es
-layout(location=0) in vec3 p0; layout(location=1) in vec3 n0; layout(location=2) in vec3 c0; layout(location=3) in float joint;
+layout(location=0) in vec3 q0; layout(location=1) in vec3 n0; layout(location=2) in vec3 c0; layout(location=3) in float joint;
 // at: place and size. go: way it faces, stride, how hard the legs work, slope it lies on. act: aim, thrust, ramrod, fallen. own: luck, trade, kick, how far his colours have faded.
 layout(location=4) in vec4 at; layout(location=5) in vec4 go; layout(location=6) in vec4 act; layout(location=7) in vec4 own;
-uniform mat4 vp; uniform vec3 sun; uniform float casts; uniform sampler2D shade; uniform float day; uniform float time; uniform float tick;
+uniform mat4 vp; uniform vec3 sun; uniform float casts; uniform sampler2D shade; uniform float day; uniform float time; uniform float tick; uniform float close;
 ${NOISE}${AIR}${GROUND}
 out vec3 tint; out vec3 N; out vec4 fog; out vec3 pos; out vec3 look; // look: light, faded, luck
-vec3 p, n;
+out vec3 raw; out vec3 kind; // raw: the place on the still model. kind: a face; a coat's front (1 French, 2 Russian, 3 Austrian); a flag (the same)
+vec3 p, n, p0;
 void tip(float y, float z, float a){ float c=cos(a), s=sin(a); vec2 q=p.yz-vec2(y,z); p.yz=vec2(y,z)+vec2(q.x*c-q.y*s,q.x*s+q.y*c); n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c); }
 void roll(float a){ float c=cos(a), s=sin(a); p.xy=vec2(p.x*c-p.y*s,p.x*s+p.y*c); n.xy=vec2(n.x*c-n.y*s,n.x*s+n.y*c); }
 void turn(float a){ float c=cos(a), s=sin(a); p.xz=vec2(p.x*c-p.z*s,p.x*s+p.z*c); n.xz=vec2(n.x*c-n.z*s,n.x*s+n.z*c); }
@@ -86,7 +90,7 @@ void horse(int j){
 }
 
 void main(){
-  p=p0; n=n0; int j=int(joint+.5);
+  p0=q0*${SPAN.toFixed(1)}; p=p0; n=n0; int j=int(joint+.5);
   if(j<20) man(j); else if(j<34) horse(j); else if(j==34&&go.y!=0.) tip(.35,0.,-go.y);
   float lay=j>33?go.w:0.; if(lay!=0.) tip(0.,0.,lay);
   turn(go.x); vec3 w=p*at.w+at.xyz;
@@ -95,23 +99,76 @@ void main(){
   tint=c0;
   // No two horses of a team are the same bay: some chestnut, some near black, a grey now and then. Only the hide changes, not the cloth.
   if(j>19&&j<34&&c0.r>c0.g&&c0.g>=c0.b*.98&&c0.r-c0.b<.42&&j!=24&&j!=25){ float k=fract(own.x*17.3+at.w*3.); tint=k>.90?mix(c0,vec3(.72,.70,.68),.75):c0*mix(vec3(.72,.70,.74),vec3(1.65,1.42,1.18),k); }
+  // Not a colour but a sign: a flag's pattern, or the pompon of the man's company (green, sky blue, orange or violet).
+  int code=c0.r>.99&&c0.g<.01&&c0.b>.9?int(c0.b*255.-239.5):0; if(code==15) tint=own.x<.25?vec3(.20,.42,.25):own.x<.5?vec3(.45,.67,.86):own.x<.75?vec3(.93,.52,.24):vec3(.45,.30,.56);
+  bool up=j==24||j==25; raw=up?p0-vec3(0.,${SEAT[0]},${SEAT[1]}):p0;
+  float dress=distance(c0,vec3(.235,.384,.690))<.02?1.:distance(c0,vec3(.290,.482,.286))<.02?2.:distance(c0,vec3(.953,.929,.867))<.02?3.:0.;
+  kind=vec3(close*((j==1||j==24)&&raw.y>.81&&distance(c0,vec3(.859,.659,.525))<.012?1.:0.),close*(j==0||j==24?dress:(up||j<10)&&dress>0.?4.:0.),code<4?float(code):0.);
   N=n; pos=w; look=vec3(light,own.w,own.x);
   fog=thin(casts>.5?at.xyz:w);
   gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=3.6/gl_Position.w; // 0.9 of a unit nearer, so the bulge of a slope does not swallow a long shadow
 }`;
 
 export const TROOP_FS = `#version 300 es
-precision highp float; in vec3 tint; in vec3 N; in vec4 fog; in vec3 pos; in vec3 look; out vec4 o;
-uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform vec3 paper; uniform float casts;
+precision highp float; in vec3 tint; in vec3 N; in vec4 fog; in vec3 pos; in vec3 look; in vec3 raw; in vec3 kind; out vec4 o;
+uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float casts; uniform float close;
 ${NOISE}${AIR}
+const vec3 INK=vec3(.20,.15,.15), GILT=vec3(.80,.60,.22);
+float mark(float d, float soft){ float w=max(length(vec2(dFdx(d),dFdy(d))),soft); return 1.-smoothstep(-w,w,d); }
+// A face: hair and moustache as the man's luck has them, brows, eyes, a mouth, a little red in the cheek from the cold.
+vec3 faceAt(vec3 skin, vec3 p, float luck){
+  float x=abs(p.x), y=p.y, front=smoothstep(.0,-.03,p.z), shade=fract(luck*5.7), cut=fract(luck*9.3);
+  vec3 hair=shade<.36?vec3(.20,.14,.11):shade<.68?vec3(.36,.24,.15):shade<.9?vec3(.60,.43,.26):vec3(.66,.63,.58); hair*=.78+.5*noise(vec2(atan(p.x,p.z)*22.,y*60.));
+  vec3 c=skin*mix(.94,1.08,fract(luck*3.1)); c=mix(c,vec3(.80,.42,.34),front*(1.-smoothstep(.004,.022,length(vec2(x-.034,(y-.903)*1.1))))*.5); c=mix(c,vec3(.80,.42,.34),front*(1.-smoothstep(.0,.013,length(vec2(x,y-.902))))*.4);
+  c=mix(c,c*.86,front*smoothstep(.888,.868,y)*.7);                                                                       // a chin that wants shaving
+  if(cut<.5) c=mix(c,hair,front*mark(max(abs(y-.8935-.12*x)-.0046,x-.023),.0006));
+  c=mix(c,hair,max(mark(max(.014-p.z-.02*smoothstep(.9,.94,y),.872-y),.001),mark(max(abs(p.z-.0)-.012,.892-y),.001)*step(.045,x)));
+  float eye=length(vec2((x-.0235)/.0112,(y-.9235)/.0052))-1.;
+  c=mix(c,c*.72,front*mark(length(vec2((x-.0235)/.017,(y-.9245)/.0095))*.01-.01,.0006)*.6);
+  c=mix(c,vec3(.95,.92,.86),front*mark(eye*.0052,.0004)); c=mix(c,vec3(.15,.13,.14),front*mark(max(length(vec2(x-.0225,y-.9238))-.0044,eye*.0052),.0004));
+  c=mix(c,INK,front*mark(abs(eye*.0052)-.0008,.0004)*smoothstep(.921,.925,y));
+  c=mix(c,hair*.8,front*mark(max(abs(y-.9365-.1*(x-.0235))-.0021,abs(x-.024)-.0125),.0005));
+  return mix(c,vec3(.52,.24,.21),front*mark(max(abs(y-.8845)-.0013,x-.0135),.0005)*.8); }
+// The front of a coat. French: white lapels edged in red, cut away over the waistcoat. Russian: two rows of buttons. Austrian: one.
+vec3 coatAt(vec3 c, vec3 p, float k){
+  float x=abs(p.x), y=p.y;
+  if(k<1.5){ float wide=mix(.036,.09,smoothstep(.57,.78,y)), lapel=max(x-wide,max(.59-y,y-.806)), vest=max(x-.034-max(0.,.6-y)*.75,y-.6);
+    c=mix(c,vec3(.96,.94,.88),mark(min(lapel,vest),.0008)); c=mix(c,vec3(.72,.21,.17),mark(max(abs(x-wide)-.0022,max(.59-y,y-.806)),.0007));
+    c=mix(c,INK,mark(max(abs(p.x)-.0011,max(y-.8,.505-y)),.0007)*.6); c=mix(c,INK,mark(max(abs(y-.505+x*.12)-.0013,x-.1),.0007)*.7); c=mix(c,INK,mark(abs(vest)-.001,.0007)*step(y,.592)*.6);
+    float b=mark(max(length(vec2(x-wide+.0125,mod(y-.6,.034)-.017))-.0052,max(.6-y,y-.8)),.0006); c=mix(c,GILT,b); return mix(c,GILT,mark(length(vec2(p.x-.006,mod(y-.47,.028)-.014))-.0036,.0006)*step(y,.585)); }
+  if(k<2.5){ float row=mix(.03,.056,smoothstep(.54,.78,y)); c=mix(c,INK,mark(max(abs(p.x-row-.012)-.001,y-.81),.0007)*.6); return mix(c,GILT,mark(max(length(vec2(x-row,mod(y-.53,.045)-.0225))-.0066,max(.53-y,y-.8)),.0006)); }
+  c=mix(c,INK,mark(max(abs(p.x-.012)-.0011,y-.81),.0007)*.6); return mix(c,GILT,mark(max(length(vec2(p.x,mod(y-.5,.038)-.019))-.0062,max(.5-y,y-.81)),.0006)); }
+// The colours, u from the pole and v up. France in 1804: a white lozenge lettered in gold, a gold wreath in each blue or red
+// corner. Russia in 1797: a cross to the corners, the eagle on orange within a wreath. Austria: white, the black eagle, a border of flames.
+float eagle(vec2 q){ q.x=abs(q.x); float body=length(q*vec2(1.5,.8))-.075, wing=max(length((q-vec2(.115,.035))*vec2(.62,1.))-.095,.02-q.x)+.02*step(.5,fract(q.x*28.))*step(q.y,.0), head=length(q-vec2(.034,.115))-.026, tail=max(abs(q.x)-.05*(-q.y)*5.,max(q.y,-.16-q.y)); return min(min(body,wing),min(head,tail)); }
+vec3 flagAt(vec3 p, float k){
+  vec2 u=vec2((p.z+.19)/.8,(p.y-1.07)/.66), q=u-.5; float e=max(length(vec2(dFdx(u.x),dFdy(u.x))),length(vec2(dFdx(u.y),dFdy(u.y)))), s=max(e,.004);
+  if(k<1.5){ float d=abs(q.x)+abs(q.y); vec3 c=(q.x<0.)==(q.y<0.)?vec3(.17,.33,.68):vec3(.77,.20,.16);
+    vec2 w=abs(abs(q)-.39); float ring=abs(length(abs(q)-vec2(.385))-.062)-.014-.006*sin(atan(abs(q.y)-.385,abs(q.x)-.385)*16.); c=mix(c,vec3(.90,.70,.25),1.-smoothstep(-s,s,ring));
+    c=mix(c,vec3(.98,.96,.90),1.-smoothstep(-s,s,d-.5)); c=mix(c,vec3(.88,.68,.25),(1.-smoothstep(-s,s,abs(d-.47)-.008))*.8);
+    float line=(q.y+.23)/.092, row=floor(line), f=fract(line), wide=.40-abs((row+.5)*.092-.23)*1.05, letter=step(.33,fract(q.x*21.+row*.37))*step(.22,f)*step(f,.76)*step(abs(q.x),wide)*step(0.,row)*step(row,4.);
+    letter*=.65+.35*step(.5,noise(vec2(q.x*70.,row*9.+f*4.))); return mix(c,vec3(.80,.58,.20),letter*(1.-smoothstep(.012,.05,e))*.95+letter*smoothstep(.012,.05,e)*.35); }
+  if(k<2.5){ float arm=min(abs(q.x-q.y),abs(q.x+q.y))-.15; vec3 c=mix(vec3(.19,.43,.23),vec3(.98,.96,.90),1.-smoothstep(-s,s,arm)); float r=length(q);
+    c=mix(c,vec3(.35,.52,.25),1.-smoothstep(-s,s,abs(r-.215)-.022-.008*sin(atan(q.y,q.x)*22.))); c=mix(c,vec3(.93,.56,.18),1.-smoothstep(-s,s,r-.19)); return mix(c,vec3(.16,.13,.14),1.-smoothstep(-s,s,eagle(q*1.05))); }
+  vec2 a=.5-abs(q); float edge=min(a.x,a.y), along=a.x<a.y?q.y:q.x, tooth=abs(fract(along*11.)-.5)*.10; vec3 c=vec3(.98,.96,.90);
+  c=mix(c,fract(along*5.5)<.5?vec3(.80,.24,.18):vec3(.88,.68,.22),1.-smoothstep(-s,s,edge-.035-tooth)); c=mix(c,vec3(.17,.14,.15),1.-smoothstep(-s,s,edge-.012-tooth*.6)); return mix(c,vec3(.15,.12,.13),1.-smoothstep(-s,s,eagle(q*.72)));
+}
 void main(){
   if(casts>.5){ float a=.42*look.x*(1.-look.y)*(1.-fog.a); if(a<.02) discard; o=vec4(mix(vec3(.30,.29,.47),shadeTint*.55,.4),a); return; }
-  vec3 n=normalize(N), V=normalize(eye-pos); float d=dot(n,sun), wet=noise(pos.xz*7.+pos.y*11.+look.z*50.);
+  vec3 n=normalize(N), V=normalize(eye-pos); float d=dot(n,sun), wet=noise(pos.xz*7.+pos.y*11.+look.z*50.), rim=1.-abs(dot(n,V));
   float lit=smoothstep(-.12,.46,d+(wet-.5)*.42)*look.x;
+  vec3 base=tint;
+  if(kind.x>.5) base=faceAt(tint,raw,look.z);
+  else if(kind.y>.5&&kind.y<3.5&&raw.z<.0&&raw.y<.82) base=coatAt(tint,raw,kind.y);
+  if(kind.z>.5) base=flagAt(raw,floor(kind.z+.5));
+  if(kind.y>.5){ // folds: short strokes of a loaded brush that follow the cloth round
+    float a=atan(raw.x-sign(raw.x)*.12*step(.13,abs(raw.x)),raw.z), f=noise(vec2(a*2.2+look.z*30.,raw.y*17.+a*1.3)); base*=1.-.26*(1.-smoothstep(.0,.07,abs(f-.5)))*smoothstep(.35,.65,noise(vec2(a*5.,raw.y*9.+look.z*50.))); }
   // The wash: thin on the sunny side, where the paper shows through; loaded with violet in the shade; darkest where it dries, at the edge.
-  vec3 c=tint*(1.+(look.z-.5)*.14); c=mix(c,vec3(1.,.985,.95),lit*(.10+.16*wet)); c*=mix(shadeTint*.98,sunTint*1.10,.10+.90*lit);
-  c*=1.-.30*smoothstep(.52,1.,1.-abs(dot(n,V)));
-  c+=glow*.16*pow(max(dot(-V,toSun),0.),4.)*smoothstep(.5,1.,1.-abs(dot(n,V)))*look.x;
+  vec3 c=base*(1.+(look.z-.5)*.14); c=mix(c,vec3(1.,.985,.95),lit*(.10+.16*wet)*mix(1.,.55,close)); c*=mix(shadeTint*.98,sunTint*1.10,.10+.90*lit);
+  c*=1.-.30*smoothstep(.52,1.,rim);
+  c+=glow*.16*pow(max(dot(-V,toSun),0.),4.)*smoothstep(.5,1.,rim)*look.x;
+  // Close to, the pen goes round the form first, and lifts here and there.
+  c=mix(c,INK*mix(shadeTint,sunTint,.5),close*smoothstep(.72,.93,rim)*(.45+.45*noise(pos.xz*9.+pos.y*7.))*step(kind.z,.5));
   c=mix(c,vec3(.84,.79,.68)*mix(shadeTint,sunTint,look.x),look.y);
   float far=clamp((length(eye-pos)-reach)/(reach*2.2),0.,.55); c=mix(c,aglow(haze,pos),far);
   o=vec4(mix(c,fog.rgb*mix(1.,.86,fog.a),fog.a*.84),1.);

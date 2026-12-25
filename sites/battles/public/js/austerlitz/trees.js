@@ -1,9 +1,9 @@
 // What grows and stands on the ground, painted with brush and pen on one sheet and stood up as cut-outs: bare winter trees,
-// firs for the northern hills, vines on their stakes, haycocks, scrub, reeds at the ponds, and the crows.
+// firs for the northern hills, vines on their stakes, haycocks, scrub, reeds at the ponds, the crows, and what lies underfoot.
 import { rng } from '../engine/timeline.js';
 
-export const CELL = 256, COLS = 4, ROWS = 3;
-export const SORT = { bare: 0, fir: 4, vine: 6, hay: 7, scrub: 8, reed: 9, crow: 10 };
+export const CELL = 256, COLS = 4, ROWS = 4;
+export const SORT = { bare: 0, fir: 4, vine: 6, hay: 7, scrub: 8, reed: 9, crow: 10, stubble: 12, grass: 13, dock: 14, clod: 15 };
 
 export function paintSheet() {
   const cv = document.createElement('canvas'); cv.width = CELL * COLS; cv.height = CELL * ROWS;
@@ -45,5 +45,10 @@ export function paintSheet() {
   inCell(SORT.scrub, () => { for (let k = 0; k < 46; k++) { const x = 128 + wob(170), y = 250 - rand() * 14; stroke([[x, y], [x + wob(26), y - 26 - rand() * 52]], ['rgba(110,78,56,.8)', 'rgba(150,104,66,.7)', 'rgba(92,82,64,.7)'][k % 3], 2.4); } for (let k = 0; k < 16; k++) dab(128 + wob(150), 214 + wob(40), 15, 10, 'rgba(158,122,82,.2)'); });
   inCell(SORT.reed, () => { for (let k = 0; k < 60; k++) { const x = 128 + wob(210), h = 60 + rand() * 70, b = wob(26) + 8; stroke([[x, 252], [x + b * 0.4, 252 - h * 0.6], [x + b, 252 - h]], ['#b99d64', '#9a8252', '#d2ba86'][k % 3], 2); if (k % 5 === 0) dab(x + b, 252 - h, 3, 9, '#6a4a34', 0.2); } });
   for (let n = 0; n < 2; n++) inCell(SORT.crow + n, () => { const y = 150, up = n ? 34 : -52; c.fillStyle = '#2f2a33'; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(128, y - 8); c.quadraticCurveTo(128 + s * 50, y + up * 0.9, 128 + s * 108, y + up); c.quadraticCurveTo(128 + s * 56, y + up * 0.4 + 14, 128, y + 14); c.fill(); } dab(128, y + 4, 13, 24, '#2f2a33'); });
+  // Underfoot: cut stubble, winter grass with the frost on it, a dead dock, and a clod turned up by the plough.
+  inCell(SORT.stubble, () => { for (let k = 0; k < 34; k++) { const x = 24 + rand() * 208, h = 60 + rand() * 90; stroke([[x, 254], [x + wob(26), 254 - h]], ['#c9ab6c', '#a98a54', '#e0c88f'][k % 3], 6); } for (let k = 0; k < 10; k++) { const x = 30 + rand() * 190; stroke([[x, 250], [x + wob(60), 214 + wob(20)]], '#8d7146', 4); } });
+  inCell(SORT.grass, () => { for (let k = 0; k < 70; k++) { const x = 128 + wob(120), lean = (x - 128) * 0.9 + wob(50), h = 70 + rand() * 120; stroke([[x, 254], [x + lean * 0.35, 254 - h * 0.6], [x + lean, 254 - h]], ['#8c8a5c', '#a79f6c', '#737750', '#c3b683'][k % 4], 4.5); if (k % 3 === 0) stroke([[x + lean * 0.5, 254 - h * 0.7], [x + lean, 254 - h]], 'rgba(240,242,244,.75)', 4); } });
+  inCell(SORT.dock, () => { for (let k = 0; k < 5; k++) { const x = 128 + wob(60), a = wob(70), h = 150 + rand() * 80; stroke([[x, 254], [x + a * 0.4, 254 - h * 0.5], [x + a, 254 - h]], '#6b452f', 5); for (let q = 0; q < 14; q++) { const u = 0.45 + q * 0.04; dab(x + a * u + wob(12), 254 - h * u, 7, 5, q % 2 ? '#7d4a30' : '#95603c', wob(2)); } } for (let k = 0; k < 6; k++) dab(128 + wob(130), 238 + wob(12), 30, 9, 'rgba(128,112,72,.8)', wob(0.7)); });
+  inCell(SORT.clod, () => { for (let k = 0; k < 7; k++) { const x = 60 + rand() * 136, r = 18 + rand() * 26; dab(x, 254 - r * 0.5, r, r * 0.62, '#6f5a48', wob(0.5)); dab(x - r * 0.15, 254 - r * 0.72, r * 0.72, r * 0.3, 'rgba(236,236,236,.7)', wob(0.4)); } });
   return cv;
 }
