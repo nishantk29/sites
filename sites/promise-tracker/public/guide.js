@@ -1,6 +1,7 @@
 // Puts a river on every page of the guide. Each page is complete without it: the front page's plans are links and its
 // gates a plain list, and the other pages are words on coloured land.
 import { River } from './river.js';
+import { WORDS, start, the, today } from './flow.js';
 
 const $ = (q, el = document) => el.querySelector(q);
 const $$ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -114,36 +115,60 @@ function frontPage(box) {
     river.wake();
   }
 
-  function say(title, text, link) {
+  function say(title, text, ...links) {
     told.replaceChildren(make('b', { textContent: title }), make('p', { textContent: text }));
-    if (link) told.append(make('a', link));
+    told.append(...links.filter(Boolean).map((link) => make('a', link)));
   }
   const readOn = () => ({ href: plan.href, textContent: 'Read what it would take' });
 
-  const state = (step, i) => `${step.place}: ${open[i] ? 'open, a yes' : 'shut, tap to open'}`;
-  const intro = () => say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
+  // A gate that really opened is a link to where that is recorded; a shut one is a button you can try.
+  const state = (step, i) => `${step.place}: ${step.yes ? `${WORDS.true}, see source` : open[i] ? 'your try' : WORDS[step.yes]}`;
+  const source = (step) => (step.url ? { href: step.url, textContent: `Source: ${step.from}` } : readOn());
+  const tried = () => open.some((o, i) => o !== (plan.route[i].yes === true));
+  function intro() {
+    const now = today(plan.route);
+    say(now.title, `${plan.now} ${now.also} Checked ${plan.checked}.`.replace(/ +/g, ' '), readOn());
+  }
+
+  /** Draws the gates as open[] has them: real yeses solid, your own tries hollow. */
+  function show() {
+    $$('.up-gate', gates).forEach((gate, i) => {
+      const step = plan.route[i];
+      if (!step.yes) gate.setAttribute('aria-pressed', open[i]);
+      gate.parentElement.classList.toggle('is-try', open[i] && !step.yes);
+      $('small', gate).textContent = state(step, i);
+    });
+  }
+
+  function back() {
+    open = start(plan.route);
+    show();
+    flow();
+    intro();
+  }
 
   function press(i) {
-    open[i] = !open[i];
     const step = plan.route[i];
-    const label = $$('.up-gate', gates)[i];
-    label.setAttribute('aria-pressed', open[i]);
-    $('small', label).textContent = state(step, i);
+    open[i] = !open[i];
+    show();
     flow();
     const held = plan.route[open.indexOf(false)];
-    if (!held) say('Every gate is open', `The plan reaches your street. This is your try, not what has happened: where it stood on ${plan.asOf} is on its page.`, readOn());
-    else say(`${step.name}: ${open[i] ? 'you opened this gate' : 'shut again'}`, `${step.does} The water is now held at ${held.name}.`, readOn());
+    const undo = tried() ? { href: plan.href, textContent: 'Back to today', role: 'button', onclick: (e) => { e.preventDefault(); back(); } } : null;
+    if (!open[i]) say(`${step.name}: ${WORDS[step.yes]}`, step.note, source(step), undo);
+    else if (!held) say('Every gate is open', 'This is your try, not what has happened. The plan would reach your street.', source(step), undo);
+    else say(`${step.name}: your try`, `It has not said yes. The water would go on to ${the(held.name)}.`, source(step), undo);
   }
 
   function pick(id) {
     plan = plans[id];
-    open = plan.route.map(() => false);
+    open = start(plan.route);
     picks.forEach((a) => a.setAttribute('aria-pressed', a.dataset.plan === id));
     gates.replaceChildren(...plan.route.map((step, i) => {
-      const button = make('button', { type: 'button', className: 'up-gate', onclick: () => press(i) }, step.name, make('small', { textContent: state(step, i) }));
-      button.setAttribute('aria-pressed', 'false');
+      const tag = step.yes ? ['a', { className: 'up-gate', href: step.url, rel: 'noopener' }] : ['button', { type: 'button', className: 'up-gate', onclick: () => press(i) }];
+      const button = make(...tag, step.name, make('small', { textContent: state(step, i) }));
       return make('li', {}, make('i', { className: 'up-leaf' }), make('i', { className: 'up-leaf' }), button);
     }));
+    show();
     intro();
     river.front = -200;
     river.resize();
@@ -198,8 +223,8 @@ function course(box) {
     if (!r || !r.w) return;
     // Measured from the canvas itself: near the end of the page it stops sticking and moves up with the words.
     r.off = Math.max(0, fix.getBoundingClientRect().top - box.getBoundingClientRect().top);
-    // Shut: an open gate means a yes, and these pages only say who is asked.
-    r.gates.forEach((s, i) => r.leaves(s, 0).forEach((style, k) => put(leaves[i * 2 + k], style)));
+    // Open only where the body has said yes.
+    r.gates.forEach((s, i) => r.leaves(s, 'yes' in marks[i].dataset ? 1 : 0).forEach((style, k) => put(leaves[i * 2 + k], style)));
     r.wake();
   }
   addEventListener('scroll', scrolled, { passive: true });
