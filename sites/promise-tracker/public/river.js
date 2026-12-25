@@ -123,7 +123,8 @@ export class River {
     new IntersectionObserver(([e]) => { this.on = e.isIntersecting; this.wake(); }).observe(canvas);
     new ResizeObserver(() => this.resize()).observe(this.box = canvas.parentElement);
     const recolour = () => { this.colours = null; this.wake(); };
-    night.addEventListener('change', recolour);
+    // Its own query: Chromium drops the change event on one whose .matches is read every frame, as isDark() reads night.
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolour);
     new MutationObserver(recolour).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     document.addEventListener('visibilitychange', () => this.wake());
     ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach((t) => addEventListener(t, () => { this.touched = performance.now(); this.wake(); }, { passive: true }));
