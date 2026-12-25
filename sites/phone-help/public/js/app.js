@@ -282,7 +282,7 @@ async function guessPhone() {
 }
 const start = async () => {
   [langs, english] = await Promise.all([json('lang/languages.json'), json('lang/en.json')]);
-  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
+  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = /^zh-(hant|tw|hk|mo)/.test(s) ? 'zh-Hant' : s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
   const device = (navigator.languages || []).map(has).find(Boolean);
   // A language chosen in the menu or footer changes the page where it stands, and wins over one in the address.
   said = picker(async (code) => {
