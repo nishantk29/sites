@@ -203,9 +203,12 @@ main p a{text-decoration-line:underline}
 .how__steps,.how__fixes,.how__dates{list-style:none;margin:0;padding:0}
 .how__fig{margin:0;display:grid;gap:var(--s3);justify-items:center}
 /* Never so tall that the button under it falls off the first screen: --above is the room the bar, title and button take. */
-.how__art{--above:15rem;display:block;width:100%;max-width:clamp(15rem,(100svh - var(--above)) * 540 / 428,44rem);height:auto;aspect-ratio:540/428;fill:currentColor}
+.how__art{--above:15rem;display:block;width:100%;height:auto;max-height:clamp(12rem,100svh - var(--above),36rem);fill:currentColor}
 .how__replay{border:2px solid var(--ink)}
 .how__mark circle{fill:var(--ink)}
+/* Where the parts move while it plays, the numbers step aside. */
+.how__mark{transition:opacity 150ms}
+.is-apart .how__mark{opacity:0}
 .how__mark .how__hit{fill:transparent}
 .how__mark text{fill:var(--bg);font-weight:700;text-anchor:middle}
 .how__mark:focus-visible circle:not(.how__hit){stroke:var(--link);stroke-width:8}
@@ -222,8 +225,18 @@ main p a{text-decoration-line:underline}
 .how__dates li{border-top:4px solid var(--mark);padding-top:var(--s3)}
 .how-link{margin:0}
 .how-link a{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);color:var(--ink);font-weight:var(--w-strong);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:5px}
+/* The front page's way in: one machine in pieces beside the names of the rest. */
+.how-home{display:grid;gap:var(--s5);align-items:center}
+.how-home__art{color:var(--ink)}
+.how-home__art svg{display:block;width:100%;height:auto;max-height:22rem;fill:currentColor}
+.how-home h2{margin-bottom:var(--s2)}
+.how-home p{margin:0 0 var(--s3)}
+.how-home .links{display:flex;flex-wrap:wrap;column-gap:var(--s5)}
+@media (min-width:40rem){.how-home{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .how__sources summary{padding-block:var(--s3);cursor:pointer;font-weight:var(--w-strong)}
 @media (min-width:40rem){.how__steps,.how__dates{grid-template-columns:repeat(2,minmax(0,1fr))}.how__fixes{grid-template-columns:repeat(3,minmax(0,1fr))}.how__fixes li{grid-template-columns:minmax(0,1fr)}}
+/* On the narrowest phones a long name would take three lines and push the button off. */
+@media (max-width:23.99rem){.how__top h1{font-size:var(--fs-title2);line-height:var(--lh-title2)}}
 /* A short phone shows the drawing and its button before the longer words. */
 @media (max-width:39.99rem){
   .how__top > .top{display:contents}
@@ -238,4 +251,4 @@ main p a{text-decoration-line:underline}
   .how__steps > li[id^=step]{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s4);align-items:center}
   .how__dates{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){.how__replay{display:none}}
+@media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}

@@ -2,7 +2,7 @@
 // TV. Rules live in engine.js; in a room the server has the game and this phone only draws what it is sent.
 import { homeHtml } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, settingsSheet } from './play.js';
-import { newGame, apply, publicView, InvalidMove } from './engine.js';
+import { newGame, apply, publicView, score, InvalidMove } from './engine.js';
 import { computerMove } from './ai.js';
 import { h, pool, results, winLine } from './draw.js';
 import { playScreen, replaceKeepingFocus, fresh } from './play-screen.js';
@@ -79,10 +79,12 @@ function leaveLocal() { clearTimeout(timer); local = null; }
 
 function resultScreen(players, actions, bar, names = null) {
   const list = names ? players.map((p, i) => ({ ...p, name: names[i] })) : players;
+  const best = Math.max(...list.map((p) => score(p.pool).total));
   return h('main', { class: 'sl-end', id: 'main', tabindex: '-1' }, bar,
-    h('h1', {}, winLine(list)), results(list),
-    h('div', { class: 'sl-endpools' }, list.map((p) => h('section', {}, h('h2', {}, p.name), pool(p.pool, { label: p.name })))),
-    h('div', { class: 'sl-actions' }, actions));
+    h('div', { class: 'sl-water sl-water--end', 'aria-hidden': 'true' }, pool(list.find((p) => score(p.pool).total === best).pool)),
+    h('div', { class: 'sl-end__head' }, h('h1', {}, winLine(list)), h('div', { class: 'sl-end__go' }, actions)),
+    results(list),
+    h('div', { class: 'sl-endpools' }, list.map((p) => h('section', {}, h('h2', {}, p.name), pool(p.pool, { label: p.name })))));
 }
 
 // ---------- screens ----------
