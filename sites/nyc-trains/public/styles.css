@@ -693,5 +693,29 @@ body.on-wall .hero.has-wall ~ main #cards .card.is-first .card-head:has(.sign-li
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dock-wall { background: #0a2f29; } }
 :root[data-theme="dark"] .dock-wall { background: #0a2f29; }
 
+/* ---------- The Map tab: the map is the page. The tabs hang on the black strip above it, and it runs to the edges of the screen. ---------- */
+body:has(#tab-map[aria-selected="true"]) { --out: max(var(--margin), calc((100vw - var(--maxw)) / 2)); overflow-x: clip; }
+body:has(#tab-map[aria-selected="true"]) .tabbar { position: relative; margin: 0 0 var(--s3); }
+body:has(#tab-map[aria-selected="true"]) .tabbar::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--out)); background: #101010; }
+body:has(#tab-map[aria-selected="true"]) .tab { position: relative; color: #d5d8de; }
+body:has(#tab-map[aria-selected="true"]) .tab:hover, body:has(#tab-map[aria-selected="true"]) .tab[aria-selected="true"] { color: #fff; }
+body:has(#tab-map[aria-selected="true"]) .tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 #fff; }
+body:has(#tab-map[aria-selected="true"]) .mapdetail .detail-empty { background: none; padding: 0; }
+body:has(#tab-map[aria-selected="true"]) main { margin-bottom: 0; padding-top: 0; }
+@media (min-width: 768px) {
+  /* The column keeps the page's left edge, for the notes under the map; the map fills its row and goes on to the edge of the screen. */
+  .views[data-tab="map"] .mapcol { position: relative; }
+  .views[data-tab="map"] .mapstage { position: absolute; inset: 0 0 0 calc(-1 * var(--out)); grid-row: 1 / 2; border-radius: 0; }
+  .views[data-tab="map"] > #map-view, .views[data-tab="map"] > #panel-stations { height: calc(100dvh - var(--bar-h) - var(--control-h) - var(--s3)); }
+}
+/* Nothing stands under the map until the line picker or the tile notice opens, so the map reaches the footer. */
+.views[data-tab="map"] .mapcol { row-gap: 0; }
+.views[data-tab="map"] :is(.line-pick, #map-tiles) { margin-top: var(--s2); }
+@media (min-width: 768px) {
+  .views[data-tab="map"] .line-pick { grid-row: 2; }
+  .views[data-tab="map"] #map-tiles { grid-row: 3; }
+}
+.map-found, .layers-panel { border-color: transparent; }
+
 /* Lines break evenly, so no single word is left alone under a heading or a station's name. */
 h1, h2, h3, .dest, .branch, .pick-name, .source-list a { text-wrap: balance; }

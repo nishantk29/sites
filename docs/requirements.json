@@ -2325,6 +2325,60 @@
     },
     {
       "id": "R-260",
+      "rule": "A game's first button does something on tap, also where the browser refuses storage",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/home-buttons.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-261",
+      "rule": "Rooftops: New game can be reached and works from every state, and the game on the table stays saved until the new one is dealt",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-262",
+      "rule": "Rooftops' address matches its name; the old address keeps working and saved games come along",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-263",
+      "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-264",
+      "rule": "Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-265",
+      "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-266",
       "rule": "City Hall Explained draws each featured plan as it stands today: a gate is open only with a yes on record that links to its source, unconfirmed says so, tries look different, and the date checked is shown (data in sites/promise-tracker/data/guide/status.json)",
       "source": "owner ask 2026-12-25",
       "scope": "all",

@@ -369,3 +369,24 @@ test.describe('map', () => {
     });
   });
 });
+
+test('on the Map tab the map runs to the left edge of the screen and down to the footer, and nothing scrolls sideways', async ({ page }) => {
+  await page.goto('/#map');
+  const stage = page.locator('#map-stage');
+  await expect(stage).toBeVisible();
+  for (const [width, height] of [[375, 548], [820, 1100], [1280, 720], [1920, 1000]]) {
+    await page.setViewportSize({ width, height });
+    // The page may still be settling into its new size.
+    await expect(async () => {
+      const at = await page.evaluate(() => {
+        const box = (s) => document.querySelector(s).getBoundingClientRect();
+        return { left: box('#map-stage').left, right: box('#map-stage').right, gap: box('.nk-foot').top - box('#map-stage').bottom, tabs: box('.tabbar').top - box('.nk-top').bottom, wide: document.documentElement.scrollWidth };
+      });
+      expect(Math.abs(at.left), `${width}: left edge`).toBeLessThanOrEqual(1);
+      if (width < 768) expect(Math.abs(at.right - width), `${width}: right edge`).toBeLessThanOrEqual(1);
+      else expect(Math.abs(at.gap), `${width}: down to the footer`).toBeLessThanOrEqual(1);
+      expect(at.tabs, `${width}: the tabs hang on the header`).toBeLessThanOrEqual(1);
+      expect(at.wide, `${width}: no sideways scroll`).toBeLessThanOrEqual(width);
+    }).toPass({ timeout: 3000 });
+  }
+});

@@ -108,7 +108,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .go:focus-visible,.tick:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
 @media (min-width:60rem),(orientation:landscape){
   .site{grid-template-columns:repeat(2,minmax(0,calc((var(--maxw) - var(--s4)) / 2)));justify-content:center;align-items:center}
-  .site__art{grid-column:2;grid-row:1}
+  .site__art{grid-column:2;grid-row:1;max-height:56svh}
   .site__words{grid-column:1;grid-row:1}
 }
 

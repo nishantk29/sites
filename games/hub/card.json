@@ -7,9 +7,9 @@
     "public/styles.css"
   ],
   "colours": {
-    "tint": "--band",
-    "ink": "--band-ink",
-    "mark": "#CFC9F2"
+    "tint": "--f-bg",
+    "ink": "--f-ink",
+    "mark": "--f-accent"
   },
   "font": "--f-display-font"
 }

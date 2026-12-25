@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 // the second to photograph, and whether the art has a dark look of its own, and the quality (thousands of tiles need less)
-const SHOTS = { 'nyc-trains': [5.4, true, 0.5], reelmap: [1, true], battles: [9, false, 0.5], power: [1, false, 0.6], 'over-the-line': [8.5, true], 'health-care': [8.6, false, 0.86] };
+const SHOTS = { 'nyc-trains': [5.4, true, 0.5], reelmap: [1, true], battles: [9, false, 0.5], power: [1, false, 0.6], 'over-the-line': [8.5, true], 'phone-help': [1.62, true], 'health-care': [8.6, false, 0.86] };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 
 const server = http.createServer((ask, answer) => {
