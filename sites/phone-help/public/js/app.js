@@ -33,7 +33,7 @@ function glass(fix) {
   return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), doubt: (w) => ok && own[w] !== w && !!words._phone?.unsure?.[kind]?.includes(w), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
-const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : /[\u0e01-\u0e5b]/.test(html) ? html.replace(/(\d) (?=\S)/g, '$1\u00a0') : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words. Thai has them only between phrases, and the browser knows its words
+const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words
 const head = (s) => tie(esc(s));
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
@@ -282,7 +282,7 @@ async function guessPhone() {
 }
 const start = async () => {
   [langs, english] = await Promise.all([json('lang/languages.json'), json('lang/en.json')]);
-  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
+  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = /^zh-(hant|tw|hk|mo)/.test(s) ? 'zh-Hant' : s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
   const device = (navigator.languages || []).map(has).find(Boolean);
   // A language chosen in the menu or footer changes the page where it stands, and wins over one in the address.
   said = picker(async (code) => {

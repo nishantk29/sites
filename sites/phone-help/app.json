@@ -51,7 +51,7 @@
         ]
       },
       {
-        "name": "Noto Sans Arabic (typeface for all text in Arabic and Urdu, cut down to the letters the site needs)",
+        "name": "Noto Sans Arabic (typeface for all text in Arabic, Urdu and Persian, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/arabic",
         "files": [

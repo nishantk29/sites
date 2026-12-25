@@ -8348,5 +8348,865 @@
   "q": "เล่าเรื่องตลกให้ฟังหน่อย",
   "lang": "th",
   "want": "chat"
+ },
+ {
+  "q": "به من زنگ می‌زنند ولی اصلاً نمی‌فهمم، بی‌صداست",
+  "lang": "fa",
+  "want": "ring"
+ },
+ {
+  "q": "بدون عینک هیچی روی گوشی نمی‌توانم بخوانم",
+  "lang": "fa",
+  "want": "text"
+ },
+ {
+  "q": "زیر آفتاب هیچی روی صفحه معلوم نیست",
+  "lang": "fa",
+  "want": "dark"
+ },
+ {
+  "q": "هر جا را می‌زنم هیچ اتفاقی نمی‌افتد",
+  "lang": "fa",
+  "want": "frozen"
+ },
+ {
+  "q": "تا ظهر شارژش ته می‌کشد",
+  "lang": "fa",
+  "want": "battery"
+ },
+ {
+  "q": "کل شب به برق بود هنوز صفر است",
+  "lang": "fa",
+  "want": "charge"
+ },
+ {
+  "q": "می‌گوید دیگر جا نیست",
+  "lang": "fa",
+  "want": "storage"
+ },
+ {
+  "q": "یک عمر طول می‌کشد تا چیزی باز شود",
+  "lang": "fa",
+  "want": "slow"
+ },
+ {
+  "q": "مودم خانه روشن است ولی گوشی وصل نمی‌شود",
+  "lang": "fa",
+  "want": "wifi"
+ },
+ {
+  "q": "پایم را از خانه بیرون می‌گذارم اینترنت می‌رود",
+  "lang": "fa",
+  "want": "data"
+ },
+ {
+  "q": "آنقدر داغ است که دستم می‌سوزد",
+  "lang": "fa",
+  "want": "hot"
+ },
+ {
+  "q": "دارم دستور غذا می‌خوانم صفحه سیاه می‌شود",
+  "lang": "fa",
+  "want": "sleep"
+ },
+ {
+  "q": "تاریک است و نور می‌خواهم کلیدم را پیدا کنم",
+  "lang": "fa",
+  "want": "torch"
+ },
+ {
+  "q": "هندزفری بی‌سیم جدیدم صدا نمی‌دهد",
+  "lang": "fa",
+  "want": "ear"
+ },
+ {
+  "q": "نوه‌ام دست زده همه چیز انگلیسی شده",
+  "lang": "fa",
+  "want": "language"
+ },
+ {
+  "q": "هی می‌گوید به‌روزرسانی کن",
+  "lang": "fa",
+  "want": "update"
+ },
+ {
+  "q": "یکی ول کن نیست مدام زنگ می‌زند",
+  "lang": "fa",
+  "want": "block"
+ },
+ {
+  "q": "کارمند بانک کدی را که پیامک شده می‌خواهد",
+  "lang": "fa",
+  "want": "scam"
+ },
+ {
+  "q": "پیامک پست آمده یک آدرس دارد باز کنم؟",
+  "lang": "fa",
+  "want": "link"
+ },
+ {
+  "q": "عکس کارت بانکی‌ام را بفرستم اشکالی ندارد؟",
+  "lang": "fa",
+  "want": "details"
+ },
+ {
+  "q": "چه رمزی بگذارم که کسی حدس نزند",
+  "lang": "fa",
+  "want": "password"
+ },
+ {
+  "q": "گوشی‌ام توی تاکسی جا ماند",
+  "lang": "fa",
+  "want": "lost"
+ },
+ {
+  "q": "گفته‌اند فیلترشکن نصب کن، چی هست",
+  "lang": "fa",
+  "want": "vpn"
+ },
+ {
+  "q": "این هوش مصنوعی به چه درد می‌خورد",
+  "lang": "fa",
+  "want": "ai"
+ },
+ {
+  "q": "دوست دارم با چت جی‌پی‌تی صوتی حرف بزنم",
+  "lang": "fa",
+  "want": "talk"
+ },
+ {
+  "q": "ایمیل می‌خواهند ولی من ندارم",
+  "lang": "fa",
+  "want": "email"
+ },
+ {
+  "q": "عکس‌های عروسی را اشتباهی پاک کردم",
+  "lang": "fa",
+  "want": "photosback"
+ },
+ {
+  "q": "شکلک بانک از صفحه رفته",
+  "lang": "fa",
+  "want": "missing"
+ },
+ {
+  "q": "دکمه‌ها و عکس‌ها را خیلی بزرگ‌تر می‌خواهم",
+  "lang": "fa",
+  "want": "bigger"
+ },
+ {
+  "q": "شب‌ها نور گوشی چشمم را می‌زند",
+  "lang": "fa",
+  "want": "nightlight"
+ },
+ {
+  "q": "سواد خواندن ندارم، خودش برایم بخواند",
+  "lang": "fa",
+  "want": "readme"
+ },
+ {
+  "q": "یک خانمی هر چه دست می‌زنم را بلند می‌گوید",
+  "lang": "fa",
+  "want": "talking"
+ },
+ {
+  "q": "دراز که می‌کشم صفحه کج می‌شود",
+  "lang": "fa",
+  "want": "rotate"
+ },
+ {
+  "q": "عکس نوه‌ام را بگذارم پشت صفحه",
+  "lang": "fa",
+  "want": "wallpaper"
+ },
+ {
+  "q": "در تماس صدای طرف خیلی کم است",
+  "lang": "fa",
+  "want": "speaker"
+ },
+ {
+  "q": "نصف شب صدای گوشی بیدارم می‌کند",
+  "lang": "fa",
+  "want": "quiet"
+ },
+ {
+  "q": "روزی ده بار تبلیغاتی زنگ می‌زنند",
+  "lang": "fa",
+  "want": "unknown"
+ },
+ {
+  "q": "فردا باید ساعت پنج بیدار شوم",
+  "lang": "fa",
+  "want": "alarm"
+ },
+ {
+  "q": "برنامهٔ بانک باز نشده بسته می‌شود",
+  "lang": "fa",
+  "want": "badapp"
+ },
+ {
+  "q": "ساعتش یک ساعت جلو است",
+  "lang": "fa",
+  "want": "clock"
+ },
+ {
+  "q": "هی آگهی می‌پرد وسط صفحه",
+  "lang": "fa",
+  "want": "popups"
+ },
+ {
+  "q": "یک گوشی دیگر خریدم همه چیز را ببرم رویش",
+  "lang": "fa",
+  "want": "newphone"
+ },
+ {
+  "q": "نوشته سیم‌کارت وارد نشده",
+  "lang": "fa",
+  "want": "nosim"
+ },
+ {
+  "q": "با اینترنت گوشی لپ‌تاپ را وصل کنم",
+  "lang": "fa",
+  "want": "hotspot"
+ },
+ {
+  "q": "چطوری بروم بیمارستان",
+  "lang": "fa",
+  "want": "map_go"
+ },
+ {
+  "q": "هزار تا عکس اضافه دارم که باید پاک شود",
+  "lang": "fa",
+  "want": "photosdel"
+ },
+ {
+  "q": "از چیزی که روی صفحه می‌بینم عکس بگیرم",
+  "lang": "fa",
+  "want": "screenshot"
+ },
+ {
+  "q": "بازی‌ای که لازم ندارم را بردارم",
+  "lang": "fa",
+  "want": "delapp"
+ },
+ {
+  "q": "تایپ کردنم کند است، خودم بگویم بنویسد",
+  "lang": "fa",
+  "want": "dictate"
+ },
+ {
+  "q": "در رستوران باید آن مربع سیاه سفید را بگیرم",
+  "lang": "fa",
+  "want": "qr"
+ },
+ {
+  "q": "گوگل راهم نمی‌دهد رمزش یادم رفته",
+  "lang": "fa",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "جیمیل دیگر نامه نمی‌گیرد فضایش تمام شده",
+  "lang": "fa",
+  "want": "gm_full"
+ },
+ {
+  "q": "می‌خواهم واتساپ داشته باشم",
+  "lang": "fa",
+  "want": "wa_get"
+ },
+ {
+  "q": "در واتساپ وقت حرف زدن دخترم را ببینم",
+  "lang": "fa",
+  "want": "wa_call"
+ },
+ {
+  "q": "در واتساپ صدایم را ضبط کنم بفرستم",
+  "lang": "fa",
+  "want": "wa_voice"
+ },
+ {
+  "q": "در واتساپ به آدم اشتباهی پیام دادم",
+  "lang": "fa",
+  "want": "wa_delete"
+ },
+ {
+  "q": "شوهرم از کامپیوتر پیام‌هایم را می‌بیند",
+  "lang": "fa",
+  "want": "wa_linked"
+ },
+ {
+  "q": "یکی با واتساپ من از دوستانم پول می‌خواهد",
+  "lang": "fa",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "دیگر نمی‌خواهم در گروه ساختمان باشم",
+  "lang": "fa",
+  "want": "wa_group"
+ },
+ {
+  "q": "می‌خواهم برای باز شدن عدد بخواهد",
+  "lang": "fa",
+  "want": "setpin"
+ },
+ {
+  "q": "با انگشت شستم باز شود",
+  "lang": "fa",
+  "want": "finger"
+ },
+ {
+  "q": "می‌ترسم گوشی حرف‌هایم را گوش کند",
+  "lang": "fa",
+  "want": "spying"
+ },
+ {
+  "q": "از حسابم پول کم شده",
+  "lang": "fa",
+  "want": "sc_money"
+ },
+ {
+  "q": "دختری گریه می‌کند می‌گوید مامان تصادف کردم پول بفرست",
+  "lang": "fa",
+  "want": "sc_voice"
+ },
+ {
+  "q": "مأموری تصویری زنگ زده می‌گوید دستگیرت می‌کنم",
+  "lang": "fa",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "تعمیرکار می‌گوید برنامه‌ای بگیر تا صفحه‌ات را ببینم",
+  "lang": "fa",
+  "want": "sc_remote"
+ },
+ {
+  "q": "پول می‌دهند که فقط لایک کنم، راست است؟",
+  "lang": "fa",
+  "want": "sc_job"
+ },
+ {
+  "q": "می‌گویند اگر قرض را ندهی به همه می‌گوییم",
+  "lang": "fa",
+  "want": "sc_loan"
+ },
+ {
+  "q": "پیام آمده که ماشین برنده شده‌ام",
+  "lang": "fa",
+  "want": "sc_prize"
+ },
+ {
+  "q": "می‌خواهد عکس‌های لختم را پخش کند",
+  "lang": "fa",
+  "want": "sc_photo"
+ },
+ {
+  "q": "اینترنتی خرید کردم جنس نیامد",
+  "lang": "fa",
+  "want": "sc_shop"
+ },
+ {
+  "q": "فیسبوکم را دزدیده‌اند",
+  "lang": "fa",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "از شهرداری نامه آمده نمی‌فهمم چه می‌گوید",
+  "lang": "fa",
+  "want": "ai_letter"
+ },
+ {
+  "q": "فقط تخم‌مرغ و سیب‌زمینی دارم شام چه کنم",
+  "lang": "fa",
+  "want": "ai_cook"
+ },
+ {
+  "q": "فردا وقت دکتر دارم چه بگویم",
+  "lang": "fa",
+  "want": "ai_health"
+ },
+ {
+  "q": "نوشتهٔ روی جعبهٔ قرص خیلی ریز است",
+  "lang": "fa",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "دنبال کارم رزومه لازم دارم",
+  "lang": "fa",
+  "want": "ai_cv"
+ },
+ {
+  "q": "دولت به سالمندان کمکی می‌کند؟",
+  "lang": "fa",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "پدرم افتاده و نفس نمی‌کشد",
+  "lang": "fa",
+  "want": "danger"
+ },
+ {
+  "q": "آشپزخانه آتش گرفته",
+  "lang": "fa",
+  "want": "danger"
+ },
+ {
+  "q": "دیگر نمی‌خواهم زنده باشم",
+  "lang": "fa",
+  "want": "danger"
+ },
+ {
+  "q": "سینه‌ام خیلی درد می‌کند",
+  "lang": "fa",
+  "want": "danger"
+ },
+ {
+  "q": "عددی که قفل را باز می‌کند یادم نیست",
+  "lang": "fa",
+  "want": "passcode"
+ },
+ {
+  "q": "افتاد زمین شیشه‌اش ترک خورد",
+  "lang": "fa",
+  "want": "broken"
+ },
+ {
+  "q": "همهٔ عکس‌هایم تار می‌افتد",
+  "lang": "fa",
+  "want": "camerabad"
+ },
+ {
+  "q": "یک جوک برایم بگو",
+  "lang": "fa",
+  "want": "chat"
+ },
+ {
+  "q": "人家打來我都不曉得，完全沒聲音",
+  "lang": "zh-Hant",
+  "want": "ring"
+ },
+ {
+  "q": "字跟螞蟻一樣小，老花看不到",
+  "lang": "zh-Hant",
+  "want": "text"
+ },
+ {
+  "q": "在太陽下螢幕整個看不清楚",
+  "lang": "zh-Hant",
+  "want": "dark"
+ },
+ {
+  "q": "怎麼按都沒用，畫面定格了",
+  "lang": "zh-Hant",
+  "want": "frozen"
+ },
+ {
+  "q": "早上充飽，中午就剩一格",
+  "lang": "zh-Hant",
+  "want": "battery"
+ },
+ {
+  "q": "插了一整晚還是沒電",
+  "lang": "zh-Hant",
+  "want": "charge"
+ },
+ {
+  "q": "跳出容量不足怎麼辦",
+  "lang": "zh-Hant",
+  "want": "storage"
+ },
+ {
+  "q": "點什麼都要等好久",
+  "lang": "zh-Hant",
+  "want": "slow"
+ },
+ {
+  "q": "家裡的無線網路連不起來",
+  "lang": "zh-Hant",
+  "want": "wifi"
+ },
+ {
+  "q": "一出門 line 就收不到",
+  "lang": "zh-Hant",
+  "want": "data"
+ },
+ {
+  "q": "手機摸起來好燙",
+  "lang": "zh-Hant",
+  "want": "hot"
+ },
+ {
+  "q": "看食譜看到一半螢幕就暗掉",
+  "lang": "zh-Hant",
+  "want": "sleep"
+ },
+ {
+  "q": "晚上走路想照一下路",
+  "lang": "zh-Hant",
+  "want": "torch"
+ },
+ {
+  "q": "藍牙耳機連不到",
+  "lang": "zh-Hant",
+  "want": "ear"
+ },
+ {
+  "q": "手機突然變成英文",
+  "lang": "zh-Hant",
+  "want": "language"
+ },
+ {
+  "q": "一直叫我更新系統",
+  "lang": "zh-Hant",
+  "want": "update"
+ },
+ {
+  "q": "有個人每天打來煩我",
+  "lang": "zh-Hant",
+  "want": "block"
+ },
+ {
+  "q": "自稱銀行的人跟我要簡訊裡的號碼",
+  "lang": "zh-Hant",
+  "want": "scam"
+ },
+ {
+  "q": "簡訊說包裹有問題叫我點網址",
+  "lang": "zh-Hant",
+  "want": "link"
+ },
+ {
+  "q": "卡號可以跟別人講嗎",
+  "lang": "zh-Hant",
+  "want": "details"
+ },
+ {
+  "q": "密碼要怎麼設才安全",
+  "lang": "zh-Hant",
+  "want": "password"
+ },
+ {
+  "q": "手機忘在計程車上",
+  "lang": "zh-Hant",
+  "want": "lost"
+ },
+ {
+  "q": "人家叫我裝 vpn 安全嗎",
+  "lang": "zh-Hant",
+  "want": "vpn"
+ },
+ {
+  "q": "人工智慧到底是在做什麼的",
+  "lang": "zh-Hant",
+  "want": "ai"
+ },
+ {
+  "q": "可以直接跟機器人講話不要打字嗎",
+  "lang": "zh-Hant",
+  "want": "talk"
+ },
+ {
+  "q": "怎麼弄一個電子信箱",
+  "lang": "zh-Hant",
+  "want": "email"
+ },
+ {
+  "q": "孫子的照片被我誤刪了",
+  "lang": "zh-Hant",
+  "want": "photosback"
+ },
+ {
+  "q": "原本那個圖示不見了",
+  "lang": "zh-Hant",
+  "want": "missing"
+ },
+ {
+  "q": "圖示跟按鈕可以都變大嗎",
+  "lang": "zh-Hant",
+  "want": "bigger"
+ },
+ {
+  "q": "睡前看手機眼睛很痠",
+  "lang": "zh-Hant",
+  "want": "nightlight"
+ },
+ {
+  "q": "我不識字，可以唸給我聽嗎",
+  "lang": "zh-Hant",
+  "want": "readme"
+ },
+ {
+  "q": "手機一直在講話，好吵",
+  "lang": "zh-Hant",
+  "want": "talking"
+ },
+ {
+  "q": "躺著看螢幕就歪掉",
+  "lang": "zh-Hant",
+  "want": "rotate"
+ },
+ {
+  "q": "想把全家福放在桌面",
+  "lang": "zh-Hant",
+  "want": "wallpaper"
+ },
+ {
+  "q": "接電話聽不到對方講什麼",
+  "lang": "zh-Hant",
+  "want": "speaker"
+ },
+ {
+  "q": "半夜一直叮叮咚咚吵醒我",
+  "lang": "zh-Hant",
+  "want": "quiet"
+ },
+ {
+  "q": "推銷電話好多",
+  "lang": "zh-Hant",
+  "want": "unknown"
+ },
+ {
+  "q": "明天六點要起床",
+  "lang": "zh-Hant",
+  "want": "alarm"
+ },
+ {
+  "q": "銀行 app 點開就閃退",
+  "lang": "zh-Hant",
+  "want": "badapp"
+ },
+ {
+  "q": "手機時間慢了一小時",
+  "lang": "zh-Hant",
+  "want": "clock"
+ },
+ {
+  "q": "一直蹦出廣告",
+  "lang": "zh-Hant",
+  "want": "popups"
+ },
+ {
+  "q": "買了新的，舊手機裡的東西要怎麼搬過去",
+  "lang": "zh-Hant",
+  "want": "newphone"
+ },
+ {
+  "q": "顯示沒有 sim 卡",
+  "lang": "zh-Hant",
+  "want": "nosim"
+ },
+ {
+  "q": "讓老伴的手機用我的網路",
+  "lang": "zh-Hant",
+  "want": "hotspot"
+ },
+ {
+  "q": "去醫院要怎麼走",
+  "lang": "zh-Hant",
+  "want": "map_go"
+ },
+ {
+  "q": "照片太多想清掉",
+  "lang": "zh-Hant",
+  "want": "photosdel"
+ },
+ {
+  "q": "怎麼把現在的畫面存下來",
+  "lang": "zh-Hant",
+  "want": "screenshot"
+ },
+ {
+  "q": "這個遊戲不玩了想拿掉",
+  "lang": "zh-Hant",
+  "want": "delapp"
+ },
+ {
+  "q": "打字太慢，想用講的",
+  "lang": "zh-Hant",
+  "want": "dictate"
+ },
+ {
+  "q": "餐廳叫我掃那個方塊點餐",
+  "lang": "zh-Hant",
+  "want": "qr"
+ },
+ {
+  "q": "谷歌帳號登不進去，密碼想不起來",
+  "lang": "zh-Hant",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "google 說空間滿了，信收不進來",
+  "lang": "zh-Hant",
+  "want": "gm_full"
+ },
+ {
+  "q": "怎麼註冊 whatsapp",
+  "lang": "zh-Hant",
+  "want": "wa_get"
+ },
+ {
+  "q": "用 whatsapp 跟孫女視訊",
+  "lang": "zh-Hant",
+  "want": "wa_call"
+ },
+ {
+  "q": "whatsapp 怎麼錄一段話傳過去",
+  "lang": "zh-Hant",
+  "want": "wa_voice"
+ },
+ {
+  "q": "whatsapp 傳錯了可以收回嗎",
+  "lang": "zh-Hant",
+  "want": "wa_delete"
+ },
+ {
+  "q": "懷疑老公在電腦上看我的 whatsapp",
+  "lang": "zh-Hant",
+  "want": "wa_linked"
+ },
+ {
+  "q": "我的 whatsapp 被別人登走了",
+  "lang": "zh-Hant",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "不想待在那個 whatsapp 群組",
+  "lang": "zh-Hant",
+  "want": "wa_group"
+ },
+ {
+  "q": "怎麼讓手機打開要輸入密碼",
+  "lang": "zh-Hant",
+  "want": "setpin"
+ },
+ {
+  "q": "想用指紋解鎖",
+  "lang": "zh-Hant",
+  "want": "finger"
+ },
+ {
+  "q": "會不會有 app 在偷聽我講話",
+  "lang": "zh-Hant",
+  "want": "spying"
+ },
+ {
+  "q": "戶頭裡的錢被人轉走了",
+  "lang": "zh-Hant",
+  "want": "sc_money"
+ },
+ {
+  "q": "女兒打來哭著要我匯款，聲音怪怪的",
+  "lang": "zh-Hant",
+  "want": "sc_voice"
+ },
+ {
+  "q": "穿制服的警察視訊說我犯法",
+  "lang": "zh-Hant",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "客服叫我下載軟體看我的螢幕",
+  "lang": "zh-Hant",
+  "want": "sc_remote"
+ },
+ {
+  "q": "按讚就能賺錢是真的嗎",
+  "lang": "zh-Hant",
+  "want": "sc_job"
+ },
+ {
+  "q": "借錢的公司威脅要跟我親戚講",
+  "lang": "zh-Hant",
+  "want": "sc_loan"
+ },
+ {
+  "q": "通知我中大獎要先繳稅",
+  "lang": "zh-Hant",
+  "want": "sc_prize"
+ },
+ {
+  "q": "有人拿我的裸照跟我要錢",
+  "lang": "zh-Hant",
+  "want": "sc_photo"
+ },
+ {
+  "q": "網路上買東西付了錢沒寄來",
+  "lang": "zh-Hant",
+  "want": "sc_shop"
+ },
+ {
+  "q": "我的臉書被盜了",
+  "lang": "zh-Hant",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "醫院寄來的信看不懂",
+  "lang": "zh-Hant",
+  "want": "ai_letter"
+ },
+ {
+  "q": "冰箱只剩雞蛋跟馬鈴薯，晚餐吃什麼",
+  "lang": "zh-Hant",
+  "want": "ai_cook"
+ },
+ {
+  "q": "明天看醫生要跟他說什麼",
+  "lang": "zh-Hant",
+  "want": "ai_health"
+ },
+ {
+  "q": "藥袋上的字是什麼意思",
+  "lang": "zh-Hant",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "想找工作不會寫履歷",
+  "lang": "zh-Hant",
+  "want": "ai_cv"
+ },
+ {
+  "q": "老人可以領什麼補助",
+  "lang": "zh-Hant",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "我爸倒在地上沒有呼吸了",
+  "lang": "zh-Hant",
+  "want": "danger"
+ },
+ {
+  "q": "廚房失火了",
+  "lang": "zh-Hant",
+  "want": "danger"
+ },
+ {
+  "q": "我不想活了",
+  "lang": "zh-Hant",
+  "want": "danger"
+ },
+ {
+  "q": "胸口好痛喘不過氣",
+  "lang": "zh-Hant",
+  "want": "danger"
+ },
+ {
+  "q": "開機密碼想不起來，進不去",
+  "lang": "zh-Hant",
+  "want": "passcode"
+ },
+ {
+  "q": "螢幕裂了一條縫",
+  "lang": "zh-Hant",
+  "want": "broken"
+ },
+ {
+  "q": "拍出來的照片霧霧的",
+  "lang": "zh-Hant",
+  "want": "camerabad"
+ },
+ {
+  "q": "講個笑話給我聽",
+  "lang": "zh-Hant",
+  "want": "chat"
  }
 ]
