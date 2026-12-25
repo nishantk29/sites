@@ -42,6 +42,7 @@ export function measure() {
     if (scrolled) continue;
     const r = e.getBoundingClientRect(); if (r.width < 24 || r.height < 8) continue;
     if (r.left <= 0.5 && r.right >= vw - 0.5) continue; // a full-bleed band: its content is measured instead
+    if (parseFloat(s.marginLeft) < 0 || parseFloat(s.marginRight) < 0) continue; // a band that bleeds past the margin on purpose and pads its words back in (Game Night's front): its content is measured instead
     minL = Math.min(minL, r.left); maxR = Math.max(maxR, r.right);
   }
   const cred = q('.f-footer-credits, .nk-foot__credit-link'); const cr = rect(cred);
@@ -114,8 +115,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
     try {
       const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', allowHttp); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400);
-        // a band that grows in on load (Game Night's front) is measured where it comes to rest, not on the way; ambient loops never end, so skip them
-        await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => x.effect?.getComputedTiming().iterations !== Infinity).map((x) => x.finished.catch(() => {})))).catch(() => {});
         return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
       // no header, or a game whose kit stylesheet did not load: nothing to measure here
