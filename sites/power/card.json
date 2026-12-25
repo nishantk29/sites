@@ -10,10 +10,7 @@
   },
   "font": "--font-display",
   "art": {
-    "still": {
-      "light": "public/art/card.webp",
-      "dark": "public/art/card-dark.webp"
-    },
+    "still": "public/art/card.webp",
     "motion": "public/art/card.js",
     "alt": "A magnet turning among iron filings"
   }

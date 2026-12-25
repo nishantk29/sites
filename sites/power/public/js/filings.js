@@ -152,13 +152,19 @@ function program(gl, vs, fs) {
 }
 const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
 
+/** For a plate with nothing round it: filings get fewer towards the rim, so there is no edge to see. */
+export function thinning({ size: [w, h] }, x, y) {
+  const far = Math.hypot(x / (w / 2), y / (h / 2)), k = Math.max(0, Math.min(1, (1.02 - far) / 0.42));
+  return k * k * (3 - 2 * k);
+}
+
 /** Scatter the filings once. Each keeps its place, two chances of its own, and the nearest copper. */
 export function scatter(layout, count, seed = 7) {
   const runs = copper(layout), [W, H] = layout.size, data = new Float32Array(count * 60);
   let s = seed, n = 0; const random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   while (n < count) {
     const x = (random() - 0.5) * (W + 1.6), y = (random() - 0.5) * H, k = nearest(runs, x, y);
-    if (random() > thickness(layout, x, y, k)) continue;
+    if (random() > thickness(layout, x, y, k) * (layout.loose ? thinning(layout, x, y) : 1)) continue;
     const a = random(), b = random();
     CORNERS.forEach((c, i) => data.set([x, y, a, b, k.along, k.far, k.tx, k.ty, c[0], c[1]], n * 60 + i * 10));
     n++;
@@ -174,8 +180,8 @@ function rope(layout) {
   return new Float32Array(out);
 }
 
-/** Draws on `canvas`. Returns { draw(state), size(w, h, dpr) }, or null where the graphics are missing or too slow. */
-export function plate(canvas, { slowToo = false, thin = 1, only = null } = {}) {
+/** Draws on `canvas`; `loose` gives one part no edge and no cable. Returns { draw(state), size(w, h, dpr) }, or null where the graphics are missing or too slow. */
+export function plate(canvas, { slowToo = false, thin = 1, only = null, loose = false } = {}) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl || (!slowToo && bySoftware(gl))) return null;
   const filing = program(gl, FILING_VS, FILING_FS), rail = program(gl, ROPE_VS, ROPE_FS), faces = {};
@@ -188,7 +194,7 @@ export function plate(canvas, { slowToo = false, thin = 1, only = null } = {}) {
   function lay(next) {
     layout = next; count = Math.round(layout.size[0] * layout.size[1] * (only ? 560 : 300) * thin);
     gl.bindBuffer(gl.ARRAY_BUFFER, grains); gl.bufferData(gl.ARRAY_BUFFER, scatter(layout, count), gl.STATIC_DRAW);
-    const r = rope(layout); ropes = r.length / 4; gl.bindBuffer(gl.ARRAY_BUFFER, line); gl.bufferData(gl.ARRAY_BUFFER, r, gl.STATIC_DRAW);
+    const r = loose ? new Float32Array(0) : rope(layout); ropes = r.length / 4; gl.bindBuffer(gl.ARRAY_BUFFER, line); gl.bufferData(gl.ARRAY_BUFFER, r, gl.STATIC_DRAW);
     const { magnet: m, cables: c } = layout;
     holes = [[...m, 0.63], ...COILS.map(([x, y]) => [m[0] + x, m[1] + y, 0.19]), ...CABLES.map(([x, y]) => [c[0] + x, c[1] + y, 0.375]), [...layout.dial, 0.8], [...layout.meter, 0.79], [layout.meter[0] - 0.12, layout.meter[1] + 0.72, 0.36], [layout.meter[0] + 0.12, layout.meter[1] + 0.72, 0.36], [...layout.socket, 0.44]].flat();
     spelled = false;
@@ -213,7 +219,7 @@ export function plate(canvas, { slowToo = false, thin = 1, only = null } = {}) {
     at: (x, y) => [(x * 2 - 1) * half[0], (1 - y * 2) * half[1]],
     layout: () => layout,
     size(w, h, dpr = 1) {
-      const next = only ? layout ?? closeUp(only) : layoutFor(w, h); if (next !== layout) lay(next);
+      const next = only ? layout ?? { ...closeUp(only), loose } : layoutFor(w, h); if (next !== layout) lay(next);
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       const unit = Math.min(w / layout.size[0], h / layout.size[1]);
       half = [w / 2 / unit, h / 2 / unit]; px = 1 / unit / dpr; gl.viewport(0, 0, canvas.width, canvas.height);

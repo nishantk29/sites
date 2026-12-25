@@ -2199,6 +2199,24 @@
     },
     {
       "id": "R-246",
+      "rule": "Homepage pictures sit straight on their panel's colour: no frame, card edge or filled rectangle",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-247",
+      "rule": "Each homepage panel says which country or place its site covers where that matters; Health Care says United States only",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-248",
       "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
       "source": "owner ask 2026-12-25",
       "scope": "all",
@@ -2207,7 +2225,7 @@
       "note": ""
     },
     {
-      "id": "R-247",
+      "id": "R-249",
       "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
       "source": "owner ask 2026-12-25",
       "scope": "all",

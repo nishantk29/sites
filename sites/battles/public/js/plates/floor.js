@@ -3,7 +3,7 @@
 import { HEIGHT, paint } from './floor-drawing.js';
 
 const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-const FRAG = `precision highp float;varying vec2 v;uniform sampler2D now,was;uniform float wide,t,mixed,cell,birth;uniform vec2 lamp;
+const FRAG = `precision highp float;varying vec2 v;uniform sampler2D now,was;uniform float wide,t,mixed,cell,birth,broken;uniform vec2 lamp;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 vec3 look(sampler2D s,vec2 q){vec3 c=texture2D(s,vec2(q.x/wide,q.y/100.)).rgb;return c;}
 void main(){vec2 q=vec2(v.x*wide,(1.-v.y)*100.);
@@ -20,10 +20,13 @@ void main(){vec2 q=vec2(v.x*wide,(1.-v.y)*100.);
   vec2 l=(lamp-q)*.012;float pool=exp(-dot(l,l)*.55);vec2 lean=vec2(h-.5,h2-.5)*.42+vec2(0.,tip);float face=dot(normalize(vec3(lean+r*.35,1.)),normalize(vec3(l,.8)));
   float rim=smoothstep(-.13,-.01,edge);vec2 side=r/max(length(r),.01);c*=(.52+.62*max(face,0.))*(.72+.5*pool);c+=c*rim*dot(side,normalize(l+vec2(.001)))*.55;c+=vec3(1.,.9,.7)*pow(max(face,0.),40.)*.13*pool;
   vec3 grout=vec3(.17,.105,.062)*(.7+.5*noise(q*4.))*(.7+.5*pool);float shadow=smoothstep(.0,.13,edge);grout*=.55+.45*shadow;vec3 col=mix(grout,c,stone);
-  float foot=smoothstep(0.,4.,100.-q.y);gl_FragColor=vec4(pow(col*1.32,vec3(.92)),1.)*foot;}`;
+  float foot=smoothstep(0.,4.,100.-q.y);
+  // A broken floor: past a ragged line the bed is gone, and only a few loose stones lie beyond it.
+  float bed=1.;if(broken>.5){vec2 o=abs((mid-vec2(wide*.5,46.))/vec2(wide*.5,46.));float far=pow(pow(o.x,2.6)+pow(o.y,2.6),1./2.6)+(noise(mid*.10+3.)-.5)*.26+(noise(mid*.33)-.5)*.12;bed=step(far,.86)*(1.-key);float loose=step(far,.86+.22*h*h2)*(1.-bed)*(1.-key);bed=max(bed,loose*stone);}
+  gl_FragColor=vec4(pow(col*1.32,vec3(.92)),1.)*foot*bed;}`;
 
-/** Lays the floor into a canvas. Returns { frame(t), light(x, y), destroy } or null. */
-export function floor(canvas, { width, height, dpr = 1 }) {
+/** Lays the floor into a canvas; `broken` leaves a piece of it with a ragged edge. Returns { frame(t), light(x, y), destroy } or null. */
+export function floor(canvas, { width, height, dpr = 1, broken = false }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
   const program = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(program, s); } gl.linkProgram(program); gl.useProgram(program);
@@ -33,7 +36,7 @@ export function floor(canvas, { width, height, dpr = 1 }) {
   const texture = (unit_) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit_); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, value); return x; };
   texture(0); texture(1); let step = NaN;
   const show = (unit_, t) => { paint(ctx, W, t); gl.activeTexture(gl.TEXTURE0 + unit_); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, sheet); };
-  gl.uniform1f(U('wide'), W); gl.uniform1f(U('cell'), Math.max(0.98, (dpr > 1.4 ? 3.3 : 4.9) / (height / HEIGHT)));
+  gl.uniform1f(U('wide'), W); gl.uniform1f(U('broken'), broken ? 1 : 0); gl.uniform1f(U('cell'), Math.max(0.98, (dpr > 1.4 ? 3.3 : 4.9) / (height / HEIGHT)));
   return {
     frame(t) {
       const n = Math.floor(t * RATE); if (n !== step) { show(1, (n - 1) / RATE); show(0, n / RATE); step = n; }
