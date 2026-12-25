@@ -1,6 +1,6 @@
 // The twelve wardens. Each one is part of the lock it lives in, and each is beaten by working it, not by hitting harder:
 // a warden only takes a blow while it is open, and what opens it is different every time.
-import { shift, wound, shoot, angle, toward, apart, roll, tile, inArena, R } from './step.js';
+import { shift, wound, shoot, angle, toward, apart, roll, inArena, R } from './step.js';
 
 const cx = (p) => p.lock.arena[0] + (p.lock.arena[2] - 1) / 2, cy = (p) => p.lock.arena[1] + (p.lock.arena[3] - 1) / 2;
 const say = (s, k, more = {}) => s.events.push({ k, x: s.boss.x, y: s.boss.y, ...more });
@@ -196,7 +196,7 @@ export function wardenStep(p, s) {
   if (b.intro > 0) { b.intro--; return; }
   b.t++; if (b.hurt > 0) b.hurt--; if (b.open > 0) b.open--; if (b.back) { shift(p, s, b, b.back[0], b.back[1], 0.45); if (--b.back[2] <= 0) b.back = null; }
   w.step(p, s, b, o); rings(s); drops(s);
+  const [ax, ay, aw, ah] = p.lock.arena; b.x = Math.max(ax, Math.min(ax + aw - 1, b.x)); b.y = Math.max(ay, Math.min(ay + ah - 1, b.y));
   // nobody walks through the furniture
   for (const q of b.props) if (!q.flat && !q.on && !q.vx) { const d = apart(q, o); if (d < 0.68) { const a = toward(q, o); shift(p, s, o, Math.cos(a) * (0.68 - d), Math.sin(a) * (0.68 - d)); } }
-  void tile;
 }

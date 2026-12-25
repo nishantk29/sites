@@ -52,7 +52,7 @@ export function shift(p, s, e, dx, dy, r = R) {
     if (!A && !B) { e.x = nx; e.y = ny; continue; }
     hit |= sx ? 1 : 2; const v = Math.min(0.05, Math.hypot(ax, ay));
     if (sx) e.x = ex - sx * (0.5 + r) - sx * 0.001; else e.y = ey - sy * (0.5 + r) - sy * 0.001;
-    if (A !== B) { const way = A ? 1 : -1; if (sx) e.y += way * v; else e.x += way * v; }
+    if (A !== B) { const way = (A ? 1 : -1) * v, X = sx ? e.x : e.x + way, Y = sx ? e.y + way : e.y; if (![[-r, -r], [r, -r], [-r, r], [r, r]].some(([i, j]) => stops(p, s, e, Math.round(X + i), Math.round(Y + j)))) { e.x = X; e.y = Y; } }
   }
   return hit;
 }

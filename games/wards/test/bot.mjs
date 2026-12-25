@@ -20,7 +20,7 @@ export function rooms(p, s, mind) {
   const f = s.foes.filter((q) => q.awake || q.kind === 'tumbler').sort((a, b) => apart(a, o) - apart(b, o))[0], d = f ? apart(f, o) : 99;
   if (f && d < 1.9 && !s.prompt.use) {
     const a = toward(o, f), face = Math.abs(angle(a - o.a)) < 0.9, to = { x: Math.cos(a), y: Math.sin(a) };
-    if (f.kind === 'sentry' && f.mode !== 'open' && f.mode !== 'rest') { if (arm && !s.prompt.tool) return face || o.guard ? { x: 0, y: 0, tool: ['raise', 'lunge'].includes(f.mode) } : { x: to.x * 0.3, y: to.y * 0.3 }; const b = a + 1.7; if (d < 1.6) return { x: Math.cos(b) - to.x * 0.1, y: Math.sin(b) - to.y * 0.1 }; }
+    if (f.kind === 'sentry' && f.mode !== 'open' && f.mode !== 'rest') { if (arm && !s.prompt.tool && (mind.hold = (mind.hold || 0) + 1) % 900 < 240) return face || o.guard ? { x: 0, y: 0, tool: ['raise', 'lunge'].includes(f.mode) } : { x: to.x * 0.3, y: to.y * 0.3 }; const b = a + 1.7; if (d < 1.6) return { x: Math.cos(b) - to.x * 0.1, y: Math.sin(b) - to.y * 0.1 }; }
     else if (d < 1.25) return { x: face ? 0 : to.x * 0.4, y: face ? 0 : to.y * 0.4, use: face && s.t % 10 < 3 };
   }
   if (!mind.plan?.length || mind.stuck > 420) { mind.plan = search(p, s.L, at, goal(p)); mind.stuck = 0; mind.was = null; mind.plans = (mind.plans || 0) + 1; if (!mind.plan) { mind.lost = true; return {}; } }
