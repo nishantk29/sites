@@ -2,7 +2,7 @@
 // place, facing, colour, [whose colour, limb, aux], [stone across, stone up, shine]. The stones themselves are never in
 // the mesh: each corner carries where it lies in the maker's courses, and the drawing program cuts the surface into
 // stones along them, so the courses run round an arm, up a spear and in rings on a shield as a mosaic maker lays them.
-export const STRIDE = 15, STONE = 0.044;
+export const STRIDE = 15, STONE = 0.037;
 export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 export const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 export const ease = (n) => { const u = clamp(n); return u * u * (3 - 2 * u); };
@@ -20,7 +20,7 @@ export class Mesh {
   tri(a, b, c, sa, sb, sc, n) { const f = n || unit(cross(sub(b, a), sub(c, a))); this.put(a, f, sa); this.put(b, f, sb); this.put(c, f, sc); return this; }
   // A round body turned about an upright line: profile is [[height, radius], ...] from the foot. Courses run round it.
   turned(x, z, profile, sides = 6, squash = 1) {
-    const S = this.stone, most = Math.max(...profile.map((p) => p[1])), round = Math.max(3, Math.round((6.2832 * most * (1 + squash) * 0.5) / S));
+    const S = this.stone, most = Math.max(...profile.map((p) => p[1])), round = Math.max(4, Math.round((6.2832 * most * (1 + squash) * 0.5 * 1.25) / S)); // a little narrower than tall, as stones round a curve are cut
     const at = (k, i) => { const [y, r] = profile[k], a = (i / sides) * 6.2832; return [x + Math.sin(a) * r, y, z + Math.cos(a) * r * squash]; };
     const out = (k, i) => { const a = (i / sides) * 6.2832, lo = profile[Math.max(0, k - 1)], hi = profile[Math.min(profile.length - 1, k + 1)], lean = -(hi[1] - lo[1]) / Math.max(0.001, Math.abs(hi[0] - lo[0])); return unit([Math.sin(a), lean, Math.cos(a) / squash]); };
     for (let k = 0; k < profile.length - 1; k++) for (let i = 0; i < sides; i++) {
