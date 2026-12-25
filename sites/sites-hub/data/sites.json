@@ -1,6 +1,7 @@
 [
   {
     "host": "receipts",
+    "address": "cityhall",
     "dir": "sites/promise-tracker",
     "thing": "gates",
     "fact": "New York City only"

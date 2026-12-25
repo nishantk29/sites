@@ -1704,7 +1704,7 @@
     },
     {
       "id": "R-191",
-      "rule": "The New York government guide is named City Hall Explained (not Upstream; the address receipts.hatethespurs.com stays) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
       "source": "owner choice 2026-12-24",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -2316,6 +2316,15 @@
     },
     {
       "id": "R-259",
+      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-260",
       "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
       "source": "owner ask 2026-12-25",
       "scope": "all",
@@ -2324,7 +2333,7 @@
       "note": ""
     },
     {
-      "id": "R-260",
+      "id": "R-261",
       "rule": "Game Night's front page is one violet table top with the pieces out on it, not bands of colour",
       "source": "owner ask 2026-12-25",
       "scope": "all",
@@ -2333,7 +2342,7 @@
       "note": ""
     },
     {
-      "id": "R-261",
+      "id": "R-262",
       "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
       "source": "owner ask 2026-12-25",
       "scope": "all",
