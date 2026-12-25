@@ -86,9 +86,10 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.equal(await text('title'), 'Guns and arrows');
   log('slider');
 
-  // Names on and off.
-  await page.waitForTimeout(400);
-  assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
+  // Names on and off, at the halt: the close-up at 74 covers the picture and its names. The camera needs time to get there.
+  await page.locator('#scrub').fill('41');
+  if (size === 'phone') await page.check('#names');
+  await page.locator('.tag:visible').first().waitFor({ timeout: 60000 });
   await page.uncheck('#names');
   await page.waitForTimeout(400);
   assert.equal(await page.locator('.tag:visible').count(), 0, 'names hide');

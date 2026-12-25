@@ -1,5 +1,5 @@
 // What the people of the picture wear: the painter's colours, and one row of a dye table for every look. The people
-// themselves are carved in near.js and bent at the joints by bones.js.
+// themselves are carved in near.js and bent at the joints by engine/bones.js.
 export const INK = '#2b1a14';
 export const C = {
   steel: '#9aa9b8', steelDark: '#5f6f82', blue: '#2447a0', deepBlue: '#1a2f73', red: '#c4341f', deepRed: '#8f1f1a', green: '#3f7a4b',

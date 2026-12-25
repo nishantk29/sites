@@ -2,50 +2,19 @@
 // horses have been: a small map holds the first moment each patch was trodden and how heavily, so the mud spreads with the
 // clock (and draws back when the slider does). tempera.js paints the field from it.
 import { poseAt, rng } from '../engine/timeline.js';
+import { troddenMap } from '../engine/trodden.js';
 import { PICTURE, woodEdge } from './country.js';
 import { read, standing } from './moves.js';
 
-const GRAIN = 1.5, WIDE = PICTURE.x * 2 * GRAIN, TALL = (PICTURE.foot - PICTURE.hinge) * GRAIN;
-
-export function trodden(army, tables, duration) {
-  const first = new Float32Array(WIDE * TALL).fill(Infinity), weight = new Float32Array(WIDE * TALL);
-  army.forEach((u, i) => {
-    const reach = u.kind === 'knight' || u.kind === 'rider' ? 2 : 1;
-    for (let t = u.from ?? 0; t <= duration; t += 0.5) {
-      const pose = poseAt(u.keys, t);
-      if (read(tables[i].speed, t) < 0.15 && !(pose.wild > 0.25 && pose.z > -20 && u.kind !== 'servant')) continue;
-      for (const f of u.figures) {
-        if (t > f.falls) continue;
-        const [x, z] = standing(pose, f, u.kind), cx = Math.round((x + PICTURE.x) * GRAIN), cz = Math.round((z - PICTURE.hinge) * GRAIN);
-        for (let a = -reach; a <= reach; a++) for (let b = -reach; b <= reach; b++) {
-          const px = cx + a, pz = cz + b, k = pz * WIDE + px;
-          if (px < 0 || pz < 0 || px >= WIDE || pz >= TALL) continue;
-          if (t < first[k]) first[k] = t;
-          weight[k] += reach;
-        }
-      }
-    }
-  });
-  // Soften both maps: trodden ground has no straight edges, though the men who trod it stood in ranks.
-  // For the first moment, only near neighbours in time count, or a later crossing would hold back an early one.
-  const soft = (src, early) => {
-    const out = new Float32Array(src.length), R = [-3, -1, 0, 1, 3], near = [];
-    for (let z = 0; z < TALL; z++) for (let x = 0; x < WIDE; x++) {
-      near.length = 0; let least = Infinity, sum = 0, n = 0;
-      for (const b of R) for (const a of R) { const px = x + a, pz = z + b; if (px < 0 || pz < 0 || px >= WIDE || pz >= TALL) continue; const v = src[pz * WIDE + px]; near.push(v); if (v < least) least = v; }
-      for (const v of near) if (!early || v < least + 6) { sum += v; n++; }
-      out[z * WIDE + x] = least === Infinity ? Infinity : sum / n;
-    }
-    return out;
-  };
-  const when = soft(first, true), heavy = soft(weight);
-  // Ground nobody reached borrows its neighbour's moment, so that the edge of the mud is drawn by its weight alone.
-  for (let pass = 0; pass < 5; pass++) { const now = when.slice(); for (let k = WIDE; k < when.length - WIDE; k++) if (now[k] === Infinity) when[k] = Math.min(now[k - 1], now[k + 1], now[k - WIDE], now[k + WIDE]); }
-  const edge = (k) => Math.min(1, Math.max(0, (Math.floor(k / WIDE) / GRAIN - 3) / 34)) ** 1.5; // lighter towards the far end of the page, where the French only stood
-  const map = new Uint8Array(WIDE * TALL * 2);
-  for (let k = 0; k < WIDE * TALL; k++) { map[k * 2] = when[k] === Infinity ? 255 : Math.round((when[k] / duration) * 254); map[k * 2 + 1] = Math.round(255 * (1 - Math.exp(-(heavy[k] / 12) * edge(k)))); }
-  return { map, wide: WIDE, tall: TALL };
-}
+export const trodden = (army, tables, duration) => troddenMap({
+  box: { x: PICTURE.x, north: PICTURE.hinge, south: PICTURE.foot }, duration,
+  edge: (z) => Math.min(1, Math.max(0, (z - PICTURE.hinge - 3) / 34)) ** 1.5, // lighter towards the far end of the page, where the French only stood
+  each: (t, tread) => army.forEach((u, i) => {
+    if (t < (u.from ?? 0)) return; const reach = u.kind === 'knight' || u.kind === 'rider' ? 2 : 1, pose = poseAt(u.keys, t);
+    if (read(tables[i].speed, t) < 0.15 && !(pose.wild > 0.25 && pose.z > -20 && u.kind !== 'servant')) return;
+    for (const f of u.figures) if (t <= f.falls) tread(...standing(pose, f, u.kind), reach);
+  }),
+});
 
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 

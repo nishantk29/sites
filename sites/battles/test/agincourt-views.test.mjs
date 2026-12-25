@@ -1,4 +1,4 @@
-// Where Agincourt's reader stands (public/js/agincourt/views.js) and the people carved for close to (near.js, bones.js): what must
+// Where Agincourt's reader stands (public/js/agincourt/views.js) and the people carved for close to (near.js, engine/bones.js): what must
 // stay true however the path is redrawn. test/glide.test.mjs holds the way from one stop to the next.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import { buildArmy } from '../public/js/engine/timeline.js';
 import { UNITS, CHAPTERS, DURATION, MOMENT } from '../public/js/agincourt/battle.js';
 import { tables, posesAt, figureMove, fresh } from '../public/js/agincourt/moves.js';
 import { company } from '../public/js/agincourt/extras.js';
-import { BONE } from '../public/js/agincourt/bones.js';
+import { BONE } from '../public/js/engine/bones.js';
 import { SLOTS, LOOKS, dyeTable } from '../public/js/agincourt/figures.js';
 import { CARVED, carve } from '../public/js/agincourt/near.js';
 import { VIEWS, eyeAt, floorAt } from '../public/js/agincourt/views.js';

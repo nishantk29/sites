@@ -1266,15 +1266,6 @@
      ]
     },
     {
-     "name": "Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)",
-     "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/notofonts/nastaliq",
-     "files": [
-      "public/fonts/noto-nastaliq-urdu-panipat.woff2",
-      "public/fonts/noto-nastaliq-urdu-OFL.txt"
-     ]
-    },
-    {
      "name": "Abyssinica SIL (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://software.sil.org/abyssinica/",
