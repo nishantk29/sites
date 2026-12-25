@@ -9,7 +9,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/deduce`
 - `games/four-groups`
 - `games/imposter-night`
-- `games/lines-down`
 - `games/odd-card`
 - `games/odd-one-out`
 - `games/spark`
@@ -263,13 +262,13 @@ Each word starts with the last letter of the one before, which is the shiritori 
 
 Inspired by:
 
-- None recorded.
+- Side-scrolling platform games (game)
 
 Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
 ## Mafia Night
 

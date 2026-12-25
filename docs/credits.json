@@ -6,7 +6,6 @@
   "games/deduce",
   "games/four-groups",
   "games/imposter-night",
-  "games/lines-down",
   "games/odd-card",
   "games/odd-one-out",
   "games/spark",
@@ -419,9 +418,14 @@
   {
    "app": "games/lines-down",
    "title": "Lines Down",
-   "inspiredBy": [],
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling platform games",
+     "kind": "game"
+    }
+   ],
    "reusedCode": [],
-   "note": "Game rules and code are original."
+   "note": "A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
    "app": "games/mafia-night",

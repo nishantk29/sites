@@ -302,11 +302,11 @@ window.GAMES = [
     id: "linesdown", visible: false, kind: "game",
     name: "Lines Down",
     href: "https://linesdown.hatethespurs.com",
-    players: "2-8 players", min: 2, max: 8,
-    situations: ["living-room"], styles: ["one-phone"],
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
     tag: "Ride the wires and light the towns back up.",
-    about: "Ride the wires and light the towns back up.",
-    color: "#F2A541", ink: "#111113",
-    mark: '<circle cx="24" cy="24" r="16"/>'
+    about: "A platform game. Ines rides the wires over a dark hillside, lights every bulb she touches and faces the birds that took the copper. Four levels so far.",
+    color: "#2A2147", ink: "#FFF4E2",
+    mark: '<path d="M6 11c13 10 23 10 36 0" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path d="M20 18h8v6h-8z"/><path d="M24 23c7 0 10.500 5 10.500 9.800S30.500 42 24 42s-10.500-4.500-10.500-9.200S17 23 24 23z"/>'
   }
 ];
