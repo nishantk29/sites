@@ -71,7 +71,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 }
 
 /* Maya's story: each part beside the thing it is about */
-.hc-story{box-sizing:border-box;width:100%;max-width:calc(var(--maxw) + 2*var(--margin));margin-inline:auto;padding:var(--s7) var(--margin) 0;display:grid;gap:var(--s8)}
+.hc-story{width:min(var(--maxw),100% - 2*var(--margin));margin-inline:auto;padding-top:var(--s7);display:grid;gap:var(--s8)}
 .hc-scene{display:grid;gap:var(--s5)}
 .hc-scene-words>*{margin:0}
 .hc-scene-words{display:grid;gap:var(--s3);max-width:34rem}
