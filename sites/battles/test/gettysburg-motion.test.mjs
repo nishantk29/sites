@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION } from '../public/js/gettysburg/battle.js';
-import { buildFigures, KINDS, REC, FLOATS, underFire } from '../public/js/gettysburg/figures.js';
+import { buildFigures, drill, KINDS, REC, FLOATS, underFire } from '../public/js/gettysburg/figures.js';
 import { CELLS, ROWS, DRAW, SMOKES, GROW } from '../public/js/gettysburg/paint.js';
 import { buildModels, VERT } from '../public/js/gettysburg/men.js';
 
@@ -62,4 +62,19 @@ test('smoke and muzzle flashes always fit their buffer, and the same moment look
   const lists = () => { figures.fire(131.5, 2, [0, 9, 20]); const fill = figures.men(131.5, 2, [0, 9, 20]); return KINDS.map((k, i) => Array.from(figures.lists[i].subarray(0, fill[i] * REC))); };
   const first = lists(); figures.fire(20, 0, [0, 60, 60]); figures.men(20, 0); assert.deepEqual(lists(), first);
   assert.equal(figures.smoke.length, figures.PUFFS * FLOATS);
+});
+
+test('foot stand in closed ranks: two deep, a shoulder apart, every man of the unit in a place of his own', () => {
+  const army = one('pickett'), { slots, files, ranks } = drill(army[0]);
+  assert.equal(slots.length, army[0].figures.length); assert.equal(ranks, 2); assert.equal(files, Math.ceil(slots.length / 2));
+  assert.equal(new Set(slots.map(([file, rank]) => `${file}/${rank}`)).size, slots.length, 'no two men in one place');
+  // Standing on Seminary Ridge before the charge, neighbours in a company are less than a man's height apart.
+  const men = seen(buildFigures(army), 128).filter((m) => !m.fell), gaps = men.map((m) => Math.min(...men.filter((q) => q !== m).map((q) => Math.hypot(q.x - m.x, q.z - m.z)))).sort((a, b) => a - b);
+  assert.ok(gaps[Math.floor(gaps.length / 2)] < 0.5, `middle gap ${gaps[Math.floor(gaps.length / 2)]}`);
+});
+
+test('the wagons of wounded leave on 4 July and not before, and smoke lies along a line only once it has fired', () => {
+  const figures = buildFigures(buildArmy(UNITS)), wagons = (t) => figures.men(t, 0)[KINDS.indexOf('wagon')];
+  assert.ok(wagons(168) > wagons(150) && wagons(150) === wagons(100));
+  figures.men(129, 0); const quiet = figures.fire(129, 0, [0, 60, 60]); figures.men(133, 0); assert.ok(figures.fire(133, 0, [0, 60, 60]) > quiet + 30);
 });

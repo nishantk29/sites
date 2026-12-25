@@ -25,6 +25,31 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
   gravestones, barns, and `trodden` (ground a division has crossed stays worn).
 - Men are 0.85 of a field unit tall, houses 1.5 and trees 1.35 times their surveyed size; the relief is unchanged (7 times).
 - Never put a `//` comment inside a one-line shader string: it swallows the rest of the program.
-- Cost on 25 Dec: up to about 0.95 million vertices before the near cap was lowered to 340 figures; measure again after any change to `NEAR` or `MOST`.
-- Not done: films, broken fences, wheat that stands up, townspeople and farm animals, a real phone.
+
+## The print (third pass, 25 Dec)
+- Ranks are closed. `drill()` in `figures.js` gives every foot soldier a file, a rank and a company: two ranks, files 0.4 apart, companies of eight
+  files with a gap, officers and drummers behind. The count is the unit's own. As `wild` rises past 0.3 the men spread back over the unit's
+  whole ground. Cavalry keep the engine's places (a thin dismounted line).
+- The nearest unit is filled first, so the 225 full models go to the men in front. Gun crews are full models only within 17 units.
+- Trees and crops are their own sheet (`paintTrees`, `GROW`): two oaks, two tall forest trees, a cedar, an orchard tree, scrub, a tree a shell
+  has gone through, a clump of wheat, grass, corn, weeds. No outline round a whole tree: stippled masses, dark underneath. The drawing shader
+  leaves out trees in a cone between the eye and where the line of sight meets the ground (`aim`), and any within 5 to 9 units of the eye.
+- `buildGrowth` in `country.js`: standing wheat in the Wheatfield (it lies down where `trodden` says a division has crossed), a patch of corn
+  west of McPherson's Ridge, and tufts round each standing place (`STANDS`; add a place there when a camera moves).
+- Smoke: besides each shot's puff, every `FIRES` line leaves a bank that thickens while it fires and thins for 11 s after. Puffs live in one
+  block of numbers and are sorted by index: nothing is allocated per frame.
+- The lettered names are their own texture and fade out as the eye comes below about 30 units. Lot lines on the ground are thin straight
+  lines now; the zigzags turned into cracks close to.
+- Light: mist in the low ground before about 8 am (`mist`); on 4 July rain from 8 am (`rain`: grey light, slanting strokes over the print).
+  That it rained on 4 July is not on the page; it is in every account of the retreat (Imboden, "The Confederate Retreat from Gettysburg",
+  Battles and Leaders vol. 3). The wagons of wounded on the Chambersburg pike from clock 164 are dressing, like the ambulances on the field
+  after 156.5, the hospital tents, the cattle at Culp's farm and the people at their doors in Baltimore Street.
+- Cameras: `from({ ex, ez, h, yaw, pitch })` in `main.js` places the eye itself; `raw` skips the lift for the target's height. The relief is
+  seven times too tall, so a low eye behind a crest sees only the crest. `/tmp` scripts are gone; to scout a place, march a ray from the eye
+  to each unit's ends against `heightAt` before rendering.
+- Town houses stand 1.02 back from their street (was 0.75), which leaves a street a man can stand in.
+- Cost on 25 Dec, third pass: 903k vertices at the peak sampled (131 s). `cost` at 4 times slowdown on a machine shared with two other
+  renders read 9.6 ms middle and 45 ms at the 95th for 126 to 133 s, and 8.8 and 12.7 ms for a quiet wide stretch (60 to 64 s) in the same
+  minute, so the number is the machine's as much as the page's. Measure again on a quiet machine.
+- Not done: chickens, men who keep out of houses in the town, a real phone.
 - Tests: `test/gettysburg-motion.test.mjs`.
