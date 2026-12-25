@@ -127,3 +127,6 @@ th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--ru
 @media (max-width: 639px) { .compare--stack td:empty { display: none; } }
 .compare--panel td:empty { display: none; }
 .compare--panel tbody th { font-size: 17px; }
+/* No single word alone on a last line: short lines are evened out, longer ones only keep their last words together. */
+main p, main li, main dd, main .note { text-wrap: pretty; }
+.line li p, .line li span, .opening__sides li > span, .theatre .title > p, .prose .note, .key li > span { text-wrap: balance; }
