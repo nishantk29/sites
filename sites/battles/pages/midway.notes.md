@@ -3,7 +3,7 @@
 ## State
 - Built and playable from start to finish; open on the home page (`ready` in `battles.mjs`).
 - `test/midway.test.mjs` checks the history; `test/e2e/play-midway.mjs` plays it in Chromium with every control.
-- `public/midway/still.jpg` is a screenshot of the scene at 93 s, shown where WebGL is missing. Take it again if the art changes.
+- `public/midway/still.jpg` is a screenshot of the scene at 3 s, shown where WebGL is missing. Take it again if the art changes.
 - Shots come closer than the visitor's usual limits, so `main.js` passes `closest` and `lowest` to the player.
 - The admirals' names leave the tags of Akagi (10:46) and Yorktown (about 1:15 pm) when they changed ship.
 - Not checked: frame rate on a real phone, Safari.
