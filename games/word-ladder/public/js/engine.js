@@ -1,4 +1,4 @@
-// Word ladder: pure game logic, no DOM. Change one letter at a time from the start word to the end word, and every step
+// Word Ladder: pure game logic, no DOM. Change one letter at a time from the start word to the end word, and every step
 // must be a real word from words.js. The daily pair comes from the UTC date, so every player gets the same one. A BFS
 // solver finds the shortest ladder (par) and the pair is only offered when it is between PAR_MIN and PAR_MAX steps.
 import { WORDS } from './words.js';
@@ -165,7 +165,7 @@ export function scoreText(steps, parSteps) {
 
 // Share text never shows any word; only the puzzle number, the steps, par and the streak.
 export function shareText({ puzzleNo, steps, parSteps, streak = 0, hints = 0 }) {
-  const lines = [`Word ladder #${puzzleNo}`, `${steps} steps, par ${parSteps} (${scoreText(steps, parSteps)})`];
+  const lines = [`Word Ladder #${puzzleNo}`, `${steps} steps, par ${parSteps} (${scoreText(steps, parSteps)})`];
   if (hints > 0) lines.push(hints === 1 ? '1 hint' : `${hints} hints`);
   if (streak > 1) lines.push(`${streak}-day streak`);
   lines.push('Play the daily puzzle at wordladder.hatethespurs.com');

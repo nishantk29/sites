@@ -1,6 +1,6 @@
 {
-  "name": "Word ladder",
-  "short_name": "Word ladder",
+  "name": "Word Ladder",
+  "short_name": "Word Ladder",
   "description": "Change one letter at a time, from one word to another.",
   "start_url": "/",
   "display": "standalone",

@@ -52,5 +52,5 @@
 .site--health .site__name{font-family:"health name","Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--gamenight .site__name{font-family:"gamenight name","Unbounded","Rubik",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--battles .site__name{font-family:"battles name","ZCOOL XiaoWei", Literata, serif;font-weight:400;font-style:normal}
-.site--overtheline .site__name{font-family:"overtheline name","Anybody","Arial Narrow",system-ui,sans-serif;font-weight:900;font-style:normal}
+.site--overtheline .site__name{font-family:"overtheline name","Russo One",system-ui,sans-serif;font-weight:900;font-style:normal}
 .home .nk-foot__in::before{background-image:url("/art/cards/stripe.svg")}
