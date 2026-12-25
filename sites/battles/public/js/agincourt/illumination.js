@@ -228,9 +228,9 @@ export function create(canvas, army) {
   }
   // Names stand over the men's heads, clear of the banners; a unit some way off is named above its own horizon.
   function nameHeight(u, x, z) {
-    const over = u.flags ? 8.6 : horsed(u.kind) ? 6.4 : 4.7, far = Math.hypot(x - stood[0], z - stood[2]);
+    const heads = horsed(u.kind) ? 6.4 : 4.7, over = u.flags ? 8.6 : heads, far = Math.hypot(x - stood[0], z - stood[2]);
     if (stood[1] - over > 5) return over;
-    return far > 105 ? null : Math.max(over, stood[1] + far * 0.05);
+    return far > 105 ? null : Math.max(heads, Math.min(over, stood[1] + far * 0.13), stood[1] + far * 0.05); // from close by, low enough to be in the picture
   }
   let first = true;
   const scene = { draw, nameHeight };

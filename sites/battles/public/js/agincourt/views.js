@@ -15,7 +15,7 @@ export const VIEWS = [
   [28, -28, 3.4, 9.4, -44, -20, 0.0], [34, -26, 3.3, 9.4, -40, -7, 0.0], [42, -21, 3.3, 10, -33, 1.2, 0.0],
   // The walk through the mud, towards the reader; then the shock, along the line where they meet.
   [42, 4.5, 3.0, 2, -2, -20, -0.01], [54.6, 6.5, 3.1, 19.6, -2, 2, 0.0],
-  [54.6, 10.6, 4.8, 22.4, -3, 19.4, 0.09], [64, 9.2, 4.6, 21.6, -3, 20.2, 0.08],
+  [54.6, 10.6, 4.8, 22.0, -3, 20.6, 0.09], [64, 9.2, 4.6, 21.2, -3, 21.6, 0.08],
   // The crush. The close-up in wool lies over it.
   [64, 11, 4.4, 20, 0, 10, 0.05], [86, 13, 4.6, 14, 0, 9, 0.06],
   // The raid on the baggage, then the prisoners.
