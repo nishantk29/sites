@@ -255,7 +255,7 @@
     },
     {
       "id": "R-029",
-      "rule": "Every logo is dark-safe: a game draws a full-bleed tile with enough glyph contrast, a site draws a mark with nothing behind it (see the ledger entry on site marks)",
+      "rule": "Every logo is dark-safe: a site or game draws a mark with nothing behind it (see the ledger entry on marks), and an app that still has a tile keeps enough glyph contrast",
       "source": "design standard (Logo)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",
@@ -2406,7 +2406,7 @@
     },
     {
       "id": "R-269",
-      "rule": "A site's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the site's colour",
+      "rule": "A site's or game's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the app's colour",
       "source": "owner ask 2026-12-25 (I dont like the square logos / I think we can do better)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",

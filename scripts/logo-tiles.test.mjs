@@ -1,7 +1,8 @@
 // Every app has a dark-safe logo (docs/design-standard.md, "Logo"). No browser, no network.
-// A logo is a MARK (a shape of its own with nothing behind it; owner ask 2026-12-25, "I dont like the square logos") or, until the
-// games are drawn as marks, a TILE (the first shape fills the whole viewBox). A mark shows in a tab, on a home screen and in the
-// homepage list, so some colour of it must keep 3:1 against the light page ground in light and against the dark ground in dark.
+// A logo is a MARK (a shape of its own with nothing behind it; owner ask 2026-12-25, "I dont like the square logos") or a TILE (the old
+// look: the first shape fills the whole viewBox, kept only so an app that has not been redrawn still passes; every app is a mark now).
+// A mark shows in a tab, on a home screen and in the homepage list, so some colour of it must keep 3:1 against the light page ground in
+// light and against the dark ground in dark.
 // Tiles, for each app's favicon.svg, resolved the way a browser would in light and in dark (the SVG's own @media block):
 //  - the tile is the first shape; every other colour in the glyph (fills and strokes, except cutouts in the tile's own colour
 //    and shapes marked class="x", which sit on another shape) keeps 3:1 against the tile, in dark and in light;
