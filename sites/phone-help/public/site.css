@@ -44,7 +44,8 @@
 :root:lang(or){--font:"Phone Help Odia","Phone Help",system-ui,sans-serif}:root:lang(pa){--font:"Phone Help Punjabi","Phone Help",system-ui,sans-serif}/* the same */
 :root:lang(ja){--font:"Phone Help","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,system-ui,sans-serif}/* the phone's own letters, as for Chinese below */
 :root:lang(ko){--font:"Phone Help","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}:lang(ko){word-break:keep-all;overflow-wrap:break-word}/* Korean breaks between words */
-:root:lang(zh-Hans){--font:"Phone Help","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}/* Chinese letters are megabytes, and every phone already has them (on Android it is this same Noto Sans) */
+:root:lang(zh-Hans){--font:"Phone Help","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+:root:lang(zh-Hant){--font:"Phone Help","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}/* Chinese letters are megabytes, and every phone already has them (on Android it is this same Noto Sans) */
 :root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#10161c;--ground:#94d5fb;--sheet:#fff;--words:#10161c;--soft:#2c4353;--go:#10161c;--on-go:#fff;
   --pen:#10161c;--paper:#fff;--pop:#ffd21f;--shell:#10161c;--mark:#d8261c;--good:#0b7a3b;--gold:#e0a526;--trick:#d8261c;--strip:#10161c;--on-strip:#fff;
   --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2}
@@ -57,7 +58,7 @@
 :is(:lang(zh),:lang(ja)) .say{text-wrap:wrap}/* so short a last line is still a whole phrase */
 @media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(tr),:lang(sw),:lang(pa),:lang(it)) .top h1{font-size:clamp(30px,5.4vw,60px)}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or)) .top h1{font-size:clamp(30px,4.4vw,52px)}}
 @media (max-width:420px){:lang(fr) .top h1{font-size:clamp(26px,7.6vw,32px)}}/* long words beside the picture, or on a small phone */
-:is(:lang(zh),:lang(ja)) .say :is(b,b>bdi){white-space:normal;display:inline}:lang(zh) b>bdi{quotes:"“" "”"}:lang(ja) b>bdi{quotes:"「" "」"}:lang(ko) b>bdi{quotes:"‘" "’"}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::before{content:open-quote}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::after{content:close-quote}/* no capital letter shows that a word is a button's name */
+:is(:lang(zh),:lang(ja)) .say :is(b,b>bdi){white-space:normal;display:inline}:lang(zh) b>bdi{quotes:"“" "”"}:lang(zh-Hant) b>bdi{quotes:"「" "」"}:lang(ja) b>bdi{quotes:"「" "」"}:lang(ko) b>bdi{quotes:"‘" "’"}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::before{content:open-quote}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::after{content:close-quote}/* no capital letter shows that a word is a button's name */
 
 body{background:var(--ground);color:var(--words);font-family:var(--font);font-size:18px;margin:0}
 main{display:block;outline:0}
