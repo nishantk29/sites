@@ -38,5 +38,13 @@
       "sites/sites-hub/tools/cards/src/power.js"
     ],
     "mark": "6e073761395c6ac5"
+  },
+  "over-the-line": {
+    "files": [
+      "sites/over-the-line/public/js/scene.js",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/over-the-line.js"
+    ],
+    "mark": "b413382c23cf7a59"
   }
 }
