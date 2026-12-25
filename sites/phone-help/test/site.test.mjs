@@ -7,7 +7,7 @@ import { TILES, tile } from '../public/js/tiles.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS } from '../public/js/draw.js';
-import { phrases } from '../public/js/phrases.js';
+import { phrases, particle } from '../public/js/phrases.js';
 import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
@@ -143,6 +143,12 @@ test('the language picker is the one every site shares, and lists every language
   const read = (p) => readFileSync(new URL(p, pub), 'utf8');
   assert.equal(read('js/picker-html.js'), js, 'run node scripts/picker.mjs'); assert.equal(read('picker.css'), css, 'run node scripts/picker.mjs');
   for (const l of langs) assert.ok(js.includes(`data-lang=\\"${l.code}\\"`), l.code);
+});
+
+test('a Korean button name takes the particle that fits its last sound', () => {
+  for (const [w, both, want] of [['설정', '을(를)', '을'], ['배터리', '을(를)', '를'], ['Wi-Fi', '을(를)', '를'], ['Google', '은(는)', '은'], ['PIN', '이(가)', '이'], ['알림', '(으)로', '으로'], ['연락처', '(이)라고', '라고'], ['구글', '(으)로', '로'], ['Settings', undefined, '']]) assert.equal(particle(w, both), want, w);
+  // Both forms are only written right after a button's name, where the page picks one.
+  for (const [k, v] of Object.entries(json('lang/ko.json'))) if (typeof v === 'string') assert.doesNotMatch(v.replace(/\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)/g, ''), /[을은이]\([를는가]\)|\([이으]\)[라로]|\]\][을를은는이가로]/, k);
 });
 
 test('big Japanese and Chinese text can break between phrases, never inside a word, and keeps every letter', () => {

@@ -6,19 +6,17 @@ import * as art from './lithograph.js';
 import { mountMoment, drawn } from '../engine/moment.js';
 import { cloth } from './cloth.js';
 import { viewFor } from './field.js';
-import { steer } from './views.js';
+import { pathShot } from '../engine/glide.js';
+import { eyeAt } from './views.js';
+import { heightAt } from './land.js';
 
 // The camera's path is in views.js: down on the ground where each step happens, and always walking on while the reader reads.
-// The player has no hook for a path, so the one shot reads the slider for the time.
-const seen = {}, shot = {};
+const whole = { now: 0, x: 2, z: 4, dist: 150, yaw: 0.3, pitch: 0.7 };
 let player = null;
-for (const name of ['now', 'x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => { if (name !== 'now') return seen[name]; steer(Number(document.getElementById('scrub')?.value || 0), player && player.cam, seen); return 0; } });
-steer(0, null, seen);
-const shots = battle.CHAPTERS.map(() => shot);
-const whole = { x: 2, z: 4, dist: 150, yaw: 0.3, pitch: 0.7 };
+const shot = pathShot({ eyeAt, heightAt, whole, player: () => player }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
-player = mountPlayer({ battle, art, shots, whole, closest: 5, lowest: 0.09 });
+player = mountPlayer({ battle, art, shots, whole, closest: 5, lowest: 0.09, keen: 60 });
 window.battle = player;
 // Pickett's Charge on a pieced quilt that unfolds as they walk (field.js, cloth.js). It is let down from the top of the picture.
 mountMoment({ player, ...battle.MOMENT, art: drawn(cloth, viewFor), reveal: (box, k) => { box.style.transform = k < 1 ? `translateY(${(k - 1) * 100}%)` : ''; } });

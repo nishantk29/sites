@@ -98,8 +98,8 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/gabarito-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">

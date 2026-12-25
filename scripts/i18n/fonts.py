@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Makes the fonts every translated site shares, for scripts the sites' own faces don't draw.
 
-Each script joins the English family names (Literata and the battle face take a serif, Geist a sans) for its own
+Each script joins the English family names (Alegreya and the battle face take a serif, Geist a sans) for its own
 letters only, so the stylesheets don't change, digits and Latin names stay in the English face, and English pages
 download nothing. Run after a translation changes; Chinese keeps only the characters the pages use.
 
@@ -45,35 +45,33 @@ SCRIPTS = {
     'ha': dict(serif='notoserif/NotoSerif[wdth,wght].ttf', sans='notosans/NotoSans[wdth,wght].ttf',
                range='U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257'),
 }
-# Latin letters a site's own file leaves out: the same family's full file, so a word stays in one face. Young Serif
-# has no Vietnamese, so Vietnamese headings are all set in Noto Serif.
-YOUNG, FAMILJEN = 'youngserif/YoungSerif-Regular.ttf', 'familjengrotesk/FamiljenGrotesk[wght].ttf'
-TURKISH = 'U+011E-011F, U+0130, U+015E-015F'
+# Latin letters a site's own file leaves out. Neither homepage face has Vietnamese, so Vietnamese is set whole in Noto.
+# Turkish letters come with the homepage's own files.
 LATIN = 'U+0020-024F, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+20AB'
 OWN = {
-    'tr': [("'Young Serif'", YOUNG, 'young', '400', TURKISH), ("'Familjen Grotesk'", FAMILJEN, 'familjen', '400 700', TURKISH)],
-    'vi': [("'Young Serif'", 'notoserif/NotoSerif[wdth,wght].ttf', 'serif', '400', LATIN),
-           ("'Familjen Grotesk'", FAMILJEN, 'familjen', '400 700', 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01B0, U+0300-0323, U+1EA0-1EF9, U+20AB')],
+    'vi': [("'Shrikhand'", 'notoserif/NotoSerif[wdth,wght].ttf', 'serif', '400', LATIN),
+           ("'Gabarito'", 'notosans/NotoSans[wdth,wght].ttf', 'sans', '400 900', LATIN)],
 }
 # The English family and the weights it really has, so a translated page is exactly as heavy as the English one.
-FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
+FAMILIES = {'Alegreya': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
             "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900']),
             # Power
             'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700']),
             # The homepage
-            "'Young Serif'": ('serif', ['400']), "'Familjen Grotesk'": ('sans', ['400 700']),
+            "'Shrikhand'": ('serif', ['400']), "'Gabarito'": ('sans', ['400 900']),
             # City Hall Explained: its headings are italic, and a face only joins a family at the same style
             "'Source Serif 4'": ('serif', ['400 700'], 'italic'), "'Schibsted Grotesk'": ('sans', ['400 800']),
             # Health Care
             "'Bricolage Grotesque'": ('sans', ['200 800']), "'Source Sans 3'": ('sans', ['200 900'])}
-# Game Night: reading face and title face
+# Game Night: reading face and title face. Neither file has Turkish or Vietnamese letters.
 FAMILIES.update({'Rubik': ('sans', ['300 900']), 'Unbounded': ('sans', ['100 900'])})
 RUBIK, UNBOUNDED = 'rubik/Rubik[wght].ttf', 'unbounded/Unbounded[wght].ttf'
-OWN['tr'] += [('Rubik', RUBIK, 'rubik', '300 900', TURKISH), ('Unbounded', UNBOUNDED, 'unbounded', '100 900', TURKISH)]
+TURKISH = 'U+011E-011F, U+0130, U+015E-015F'
+OWN['tr'] = [('Rubik', RUBIK, 'rubik', '300 900', TURKISH), ('Unbounded', UNBOUNDED, 'unbounded', '100 900', TURKISH)]
 # Rubik has no Vietnamese.
 OWN['vi'] += [('Rubik', 'notosans/NotoSans[wdth,wght].ttf', 'sans', '300 900', LATIN), ('Unbounded', UNBOUNDED, 'unbounded', '100 900', LATIN)]
 # Headline faces whose range starts light: they still take the bold cut where a script has only two.
-DISPLAY = {'Unbounded', "'Bricolage Grotesque'", "'Young Serif'", "'Source Serif 4'"}
+DISPLAY = {'Unbounded', "'Bricolage Grotesque'", "'Shrikhand'", "'Source Serif 4'"}
 
 
 def numbers(spec):

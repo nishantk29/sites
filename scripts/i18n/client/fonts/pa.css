@@ -1,6 +1,6 @@
 /* Made by scripts/i18n/fonts.py. Noto, Amiri and the sites' own fonts, SIL Open Font License. */
-@font-face { font-family: Literata; src: url(pa-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
-@font-face { font-family: Literata; src: url(pa-serif.woff2) format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Alegreya; src: url(pa-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Alegreya; src: url(pa-serif.woff2) format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: Besley; src: url(pa-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Ibarra Real Nova'; src: url(pa-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Aref Ruqaa'; src: url(pa-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
@@ -8,8 +8,8 @@
 @font-face { font-family: Geist; src: url(pa-sans.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: Archivo; src: url(pa-sans.woff2) format('woff2'); font-weight: 500 800; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'IBM Plex Sans'; src: url(pa-sans.woff2) format('woff2'); font-weight: 100 700; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
-@font-face { font-family: 'Young Serif'; src: url(pa-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
-@font-face { font-family: 'Familjen Grotesk'; src: url(pa-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Shrikhand'; src: url(pa-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Gabarito'; src: url(pa-sans.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Source Serif 4'; src: url(pa-serif.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Schibsted Grotesk'; src: url(pa-sans.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Bricolage Grotesque'; src: url(pa-sans.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC; }

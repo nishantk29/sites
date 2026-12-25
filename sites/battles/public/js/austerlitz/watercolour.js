@@ -206,7 +206,7 @@ function build(gl, canvas, army, img, redraw) {
     const c0 = document.createElement('canvas'); c0.width = 1024; c0.height = 1024; const c = c0.getContext('2d');
     c.textBaseline = 'middle'; c.lineJoin = 'round';
     labels.forEach((l, i) => {
-      c.font = `${l.kind === 'hill' ? 'italic ' : ''}400 ${l.kind === 'town' ? 36 : 32}px ${l.kind === 'hill' ? 'Literata' : 'Prata'}, serif`;
+      c.font = `${l.kind === 'hill' ? 'italic ' : ''}400 ${l.kind === 'town' ? 36 : 32}px ${l.kind === 'hill' ? 'Alegreya' : 'Prata'}, serif`;
       const x = (i % 3) * 340 + 8, y = Math.floor(i / 3) * 56 + 28; l.w = c.measureText(l.name).width + 16;
       c.strokeStyle = 'rgba(243,235,214,.92)'; c.lineWidth = 8; c.strokeText(l.name, x, y); c.fillStyle = '#33271f'; c.fillText(l.name, x, y);
       l.part = [(x - 8) / 1024, (y - 28) / 1024, l.w / 1024, 56 / 1024];
@@ -273,7 +273,7 @@ function build(gl, canvas, army, img, redraw) {
     words.send();
   }
 
-  if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Literata')]).then(() => { writeNames(); redraw(); }, () => {});
+  if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Alegreya')]).then(() => { writeNames(); redraw(); }, () => {});
   const night = matchMedia('(prefers-color-scheme: dark)');
   let shadeHour = -1, tagsWere = '', lastClock = -1, lastNow = 0, slow = 0, frames = 0;
   function pace(clock) {

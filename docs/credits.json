@@ -1190,15 +1190,24 @@
      ]
     },
     {
-     "name": "Literata (typeface)",
+     "name": "Alegreya (typeface for reading)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/googlefonts/literata",
+     "url": "https://fontsource.org/fonts/alegreya",
      "files": [
-      "public/fonts/literata-latin-400-normal.woff2",
-      "public/fonts/literata-latin-400-italic.woff2",
-      "public/fonts/literata-latin-600-normal.woff2",
-      "public/fonts/literata-macron-400-normal.woff2",
-      "public/fonts/literata-OFL.txt"
+      "public/fonts/alegreya-latin-400-normal.woff2",
+      "public/fonts/alegreya-latin-400-italic.woff2",
+      "public/fonts/alegreya-latin-600-normal.woff2",
+      "public/fonts/alegreya-macron-400-normal.woff2",
+      "public/fonts/alegreya-OFL.txt"
+     ]
+    },
+    {
+     "name": "Grenze (typeface for the site's title)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/grenze",
+     "files": [
+      "public/fonts/grenze-latin-800-normal.woff2",
+      "public/fonts/grenze-OFL.txt"
      ]
     },
     {
@@ -1928,21 +1937,21 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Young Serif (typeface for the headings)",
+     "name": "Shrikhand (typeface for the headings)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/noirblancrouge/YoungSerif",
+     "url": "https://fontsource.org/fonts/shrikhand",
      "files": [
-      "public/fonts/young-serif-400.woff2",
-      "public/fonts/young-serif-OFL.txt"
+      "public/fonts/shrikhand-400.woff2",
+      "public/fonts/shrikhand-OFL.txt"
      ]
     },
     {
-     "name": "Familjen Grotesk (typeface for the text)",
+     "name": "Gabarito (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+     "url": "https://fontsource.org/fonts/gabarito",
      "files": [
-      "public/fonts/familjen-grotesk-var.woff2",
-      "public/fonts/familjen-grotesk-OFL.txt"
+      "public/fonts/gabarito-var.woff2",
+      "public/fonts/gabarito-OFL.txt"
      ]
     },
     {

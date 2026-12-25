@@ -31,6 +31,8 @@ test('keys, chapters and the clock run forwards, and named units exist', () => {
   CLOCK.reduce((a, b) => (assert.ok(b[0] > a[0] && b[1] * 24 + b[2] > a[1] * 24 + a[2]), b));
   assert.deepEqual(hourAt(0), { day: 1, hour: 5.5 });
   assert.equal(hourAt(136).hour, 15);
+  // Next stops a second before the following step, so the clock there must still read the day the step is about.
+  CHAPTERS.forEach((c, i) => { const day = /^(\d) July/.exec(c.title)?.[1], stop = (CHAPTERS[i + 1]?.t ?? DURATION + 1) - 1; if (day) assert.equal(hourAt(stop).day, Number(day), `${c.title} ends on another day`); });
 });
 
 test('the high ground is high: hills stand in their real order', () => {
