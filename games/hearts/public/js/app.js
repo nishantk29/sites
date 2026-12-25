@@ -19,6 +19,7 @@ import { emblem } from './emblem.js';
 import { lastSetup, enterStarts } from './play.js';
 // Card motion (packages/card-table/motion.js). Kept apart from the imports above so card-drag (#326) merges cleanly.
 import { snapshot, play } from './card-table/motion.js';
+import { dress, arcHand, lifted, lift } from './card-table/faces.js';
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const level = () => loadLevel('hearts');
 
@@ -213,7 +214,9 @@ const screens = {
       startGame(mode, list);
     };
     const modeRow = h('div', { class: 'ht-modes', role: 'group', 'aria-label': 'How to play' });
+    const levels = levelBox();
     const paintModes = () => {
+      levels.hidden = mode === 'pass'; // people passing one phone have no computer to set
       modeRow.replaceChildren(
         btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, mode === 'bot' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'bot' }),
         btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, mode === 'pass' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'pass' }),
@@ -221,13 +224,13 @@ const screens = {
     };
     paintModes();
     drawNames();
-    return h('main', { class: 'screen', id: 'main' },
+    return h('main', { class: 'screen ft-setup', id: 'main' },
       h('h1', { class: 'ht-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, last ? 'Set up as last time. Change anything, or deal.' : 'Hearts is for four: you and three computers, or four people passing one phone.'),
       modeRow,
       h('details', { class: 'f-more' }, h('summary', {}, 'Names (optional)'), names),
-      levelBox(),
-      btn('Deal the cards', deal));
+      levels,
+      h('div', { class: 'ft-pin' }, btn('Deal the cards', deal)));
   },
 
   table: () => {
@@ -242,8 +245,9 @@ const screens = {
 function curtainScreen(seat) {
   const name = nameOf(seat);
   const passing = phase() === 'pass';
-  return h('main', { class: 'screen ht-curtain', id: 'main' },
+  return h('main', { class: 'screen ht-curtain ft-curtain', id: 'main' },
     h('div', { class: 'ht-curtain__panel' },
+      h('div', { class: 'ft-curtain__cards', 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div', { class: 'ct-card ct-card--back ct-card--static' }))),
       h('p', { class: 'ht-eyebrow' }, 'Pass the phone'),
       h('h1', { class: 'ht-h1' }, `Hand to ${name}`),
       h('p', { class: 'f-text' }, passing ? 'Everyone else look away. You will choose three cards to pass.' : 'Everyone else look away. Your cards show once you lift the curtain.'),
@@ -279,7 +283,7 @@ function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
   const corner = (cls) => h('span', { class: `ct-card__corner ${cls}`, 'aria-hidden': 'true' },
     h('span', { class: 'ct-card__rank' }, card.rank), h('span', { class: 'ct-card__suit' }, SUIT_GLYPH[card.suit]));
   node.append(corner('ct-card__corner--top'), h('span', { class: 'ht-pip', 'aria-hidden': 'true' }, SUIT_GLYPH[card.suit]), corner('ct-card__corner--bottom'));
-  return node;
+  return dress(node, card);
 }
 
 // Place the fan from the box's real width, on load and on every resize, so each card's exposed strip stays 44px or more
@@ -289,7 +293,8 @@ function placeFan(box, nodes) {
   const width = box.clientWidth;
   if (!width) return;
   const cw = parseFloat(getComputedStyle(box).getPropertyValue('--ht-cw')) || 72;
-  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: ROW_GAP });
+  const gap = parseFloat(getComputedStyle(box).getPropertyValue('--ct-gap'));
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: Number.isNaN(gap) ? ROW_GAP : gap });
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
@@ -297,6 +302,7 @@ function placeFan(box, nodes) {
     const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
     Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
+  arcHand(box, nodes, layout);
 }
 
 // mode 'pass' lets up to three cards be picked; mode 'play' picks one. resting draws the hand with no taps.
@@ -449,20 +455,21 @@ function resultScreen() {
   const lowest = Math.min(...g.scores);
   const tie = !over && Math.max(...g.scores) >= TARGET;
   const room = session.mode === 'room';
-  const beat = (seat) => (nameOf(seat) === 'You' && room ? 'You win' : `${nameOf(seat)} wins`);
-  return h('main', { class: 'screen ht-result', id: 'main' },
+  const beat = (seat) => (nameOf(seat) === 'You' ? 'You win' : `${nameOf(seat)} wins`);
+  return h('main', { class: 'screen ht-result ft-result', id: 'main' },
     room ? roomBar(h('div', { class: 'ht-bar' })) : null,
-    h('p', { class: 'ht-eyebrow' }, over ? `Game over after ${plural(g.round, 'hand')}` : `Hand ${g.round} over`),
+    h('div', { class: 'ft-headline' },
+      h('p', { class: 'ht-eyebrow' }, over ? `Game over after ${plural(g.round, 'hand')}` : `Hand ${g.round} over`),
     h('h1', { class: 'ht-h1' }, over ? `${beat(g.winner)} the game` : 'Scores so far'),
     moonLine ? h('p', { class: 'f-text' }, moonLine) : null,
     h('p', { class: 'f-text' }, over
-      ? `The game ends when someone reaches ${TARGET}. ${nameOf(g.winner)} ${room && g.winner === 0 && nameOf(0) === 'You' ? 'have' : 'has'} the lowest score, ${plural(lowest, 'point')}.`
+      ? `The game ends when someone reaches ${TARGET}. ${nameOf(g.winner)} ${nameOf(g.winner) === 'You' ? 'have' : 'has'} the lowest score, ${plural(lowest, 'point')}.`
       : tie ? `Someone passed ${TARGET}, but the lowest score is tied, so one more hand is played.`
-      : `Lowest score wins. The game ends when someone reaches ${TARGET}.`),
+      : `Lowest score wins. The game ends when someone reaches ${TARGET}.`)),
     rows,
-    room ? roomNext(over) : over
+    room ? roomNext(over) : h('div', { class: 'ft-pin' }, over
       ? btn('New game', () => { saved.clear(); session = null; go('setup'); })
-      : btn('Next hand', () => dispatch({ type: 'nextRound' })));
+      : btn('Next hand', () => dispatch({ type: 'nextRound' }))));
 }
 
 // ---------- rooms ----------
@@ -588,14 +595,17 @@ function show(name) {
   const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   const snap = snapshot(app);
+  const up = lifted(app);
   app.replaceChildren(build());
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   play(app, snap, hints);
+  if (!hints) lift(app, up);
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
 function go(name) {
+  window.scrollTo(0, 0); // a new screen starts at its top, not where the last one was scrolled to
   show(name);
   if (name !== 'home') stack.push(name);
 }

@@ -1929,20 +1929,20 @@
     },
     {
       "id": "R-216",
-      "rule": "No install pop-up on Game Night or any game",
+      "rule": "Over the Line (sites/over-the-line) answers a Premier League claim with yes, no or it depends, or says it cannot check it; the answers are checked by hand against the source data",
       "source": "owner ask 2026-12-24",
       "scope": "all",
-      "check": "games/hub/test/buttons.test.js",
+      "check": "sites/over-the-line/test/claims.test.js",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-217",
-      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
       "source": "owner ask 2026-12-24",
       "scope": "all",
-      "check": "packages/rooms/test/rooms.test.mjs",
-      "status": "enforced",
+      "check": null,
+      "status": "gap",
       "note": ""
     }
   ]
