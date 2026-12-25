@@ -23,8 +23,8 @@ void main(){
   c*=1.+.05*(hash(floor(w*5.))-.5)*clamp(.5/fw,0.,1.);
   // Where the Sultan's army has passed the grass is trodden to pale earth, pocked with hoof marks.
   float worn=smoothstep(trod.z-2.,trod.z+5.,w.y)*smoothstep(trod.w+6.,trod.w-4.,w.y)*smoothstep(trod.y+8.,trod.y-4.,abs(w.x-trod.x));
-  float mark=step(.62,hash(floor(w*vec2(2.6,3.4))))*clamp(.6/fw,0.,1.);
-  c=mix(c,vec3(.83,.76,.58)*(1.-.16*mark),worn*.5*step(max(abs(w.x)-edge.x,abs(w.y)-edge.y),-10.));
+  float mark=step(.8,hash(floor(w*vec2(5.,6.4))))*clamp(.25/fw,0.,1.);
+  c=mix(c,vec3(.83,.76,.58)*(1.-.1*mark),worn*.36*step(max(abs(w.x)-edge.x,abs(w.y)-edge.y),-10.));
   c*=light;
   // Beyond the page: a mount of dark blue paper sprinkled with gold.
   vec2 d=abs(w)-edge; float past=max(d.x,d.y);
@@ -215,11 +215,12 @@ function paint(canvas, gl, army) {
       let across = hx * right[0] + hz * right[2];
       if (Math.abs(across) < 0.15) across = u.side === 'babur' ? 0.15 : -0.15;
       const beast = u.kind === 'elephant' || u.kind === 'sultan';
+      const base = u.kind === 'elephant' ? 2.6 : u.kind === 'afghan' ? 0.9 : 0.5; // elephants keep no dressing
       u.figures.forEach((f, fi) => {
         const size = 0.92 + f.luck * 0.16, look = looks[ui][fi];
         if (t >= f.falls) {
           // The fallen lie where they fell and are not cleared away: the horse on its side, the rider beside it.
-          const lie = fell[ui][fi] || (fell[ui][fi] = lieAt(u.keys, f, [0, 0]));
+          const lie = fell[ui][fi] || (fell[ui][fi] = lieAt(u.keys, f, [0, 0], base));
           const k = smooth(Math.min(1, (t - f.falls) / 1.4)), flip = f.jx > 0 ? 1 : -1;
           if (beast) { put(look[-1], lie[0], 0.2, lie[1], size, flip * 1.45 * k, flip, 1, WASH * k, 5); return; }
           if (k < 1) put(look.stand || look.matchlock || look[0], lie[0], 0.2, lie[1], size, flip * 1.3 * k, flip, 1 - k, 0, 4);
@@ -228,7 +229,7 @@ function paint(canvas, gl, army) {
           return;
         }
         place(pose, f.u, f.v, at);
-        const loose = 0.5 + pose.wild * 2.2, stir = pose.wild * 0.3;
+        const loose = base + pose.wild * 2.2, stir = pose.wild * 0.3;
         const x = at[0] + f.jx * loose + Math.sin(clock * 3.1 + f.phase) * stir;
         const z = at[1] + f.jz * loose + Math.cos(clock * 2.7 + f.phase * 2) * stir;
         const flip = across + pose.wild * (1 - marching) * f.jx * 2.6 >= 0 ? 1 : -1;

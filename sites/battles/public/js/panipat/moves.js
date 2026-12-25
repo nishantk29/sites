@@ -33,10 +33,10 @@ export function matchlockPose(t, i) {
 }
 
 // Where a fallen figure lies: where it stood at the moment it fell. It does not depend on the clock after that.
-export function lieAt(keys, f, out = [0, 0]) {
+export function lieAt(keys, f, out = [0, 0], base = 0.5) {
   const p = poseAt(keys, f.falls);
   place(p, f.u, f.v, out);
-  const loose = 0.5 + p.wild * 2.2;
+  const loose = base + p.wild * 2.2;
   out[0] += f.jx * loose; out[1] += f.jz * loose;
   return out;
 }
@@ -44,5 +44,5 @@ export function lieAt(keys, f, out = [0, 0]) {
 // The light: early morning at the start, hard noon by the time the army breaks. A tint the whole page is washed with.
 export function lightAt(t) {
   const k = Math.min(1, Math.max(0, t / 76)), e = k * k * (3 - 2 * k);
-  return [0.98 + 0.06 * e, 0.87 + 0.17 * e, 0.8 + 0.22 * e];
+  return [0.97 + 0.07 * e, 0.93 + 0.11 * e, 0.87 + 0.15 * e];
 }
