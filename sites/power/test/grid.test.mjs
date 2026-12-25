@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public');
-const PAGES = ['grid/index.html', 'grid/wires/index.html', 'grid/connect/index.html', 'keep/index.html', 'cost/invest/index.html', 'run/index.html'];
+const PAGES = ['tech/index.html', 'words/index.html', 'grid/index.html', 'grid/wires/index.html', 'grid/connect/index.html', 'keep/index.html', 'keep/dispatch/index.html', 'cost/invest/index.html', 'run/index.html', 'run/together/index.html'];
 const read = (p) => fs.readFileSync(path.join(PUBLIC, p), 'utf8');
 const all = fs.readdirSync(PUBLIC, { recursive: true }).filter((f) => f.endsWith('.html'));
 
@@ -56,4 +56,16 @@ test('the slider works out current as 1 over voltage and heat as current squared
 
 test('no em dash and no company names', () => {
   for (const file of PAGES) assert.ok(!/—|NRG|LS Power|Entergy|Dominion|NV Energy/.test(read(file)), file);
+});
+
+test('who works with whom: every step names two parties that are in the picture', () => {
+  const page = read('run/together/index.html');
+  const known = new Set([...page.matchAll(/id="n-([a-z]+)"/g)].map((m) => m[1]));
+  const scenes = [...page.matchAll(/data-scene="([a-z]+)"([\s\S]*?)<\/ol>/g)];
+  assert.deepEqual(scenes.map((m) => m[1]), [...page.matchAll(/name="t-scene" value="([a-z]+)"/g)].map((m) => m[1]));
+  for (const [, id, list] of scenes) {
+    const calls = [...list.matchAll(/data-from="([a-z]+)" data-to="([a-z]+)"/g)];
+    assert.ok(calls.length >= 5, id);
+    for (const [, from, to] of calls) assert.ok(known.has(from) && known.has(to) && from !== to, `${id}: ${from} to ${to}`);
+  }
 });
