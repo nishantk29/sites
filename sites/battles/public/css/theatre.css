@@ -105,7 +105,7 @@ main.battle { padding: 0; }
 .theatre .opening__sides { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; gap: var(--s1); }
 .theatre .opening__sides li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); font-size: 17px; line-height: 1.4; max-width: 36em; }
 .theatre .opening__sides .k { margin-top: var(--s1); }
-.theatre .chapter .opening__why { margin-top: var(--s2); }
+.theatre .chapter .opening .opening__why { margin-top: var(--s2); }
 .opening[hidden], .opening__watch[hidden] { display: none; }
 .theatre .chapter .lesson__why, .theatre .chapter .moment-says { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; line-height: 1.4; }
 .theatre .chapter .lesson__note { font-size: 15px; color: #07050a; background: var(--gold); display: table; padding: 0 var(--s2); margin-top: var(--s1); }
