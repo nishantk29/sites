@@ -41,7 +41,9 @@
         "kind": "rules"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Berkshire Swash (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/berkshire-swash", "files": ["games/gin-rummy/public/fonts/berkshire-swash.woff2"]}
+    ],
     "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   "template": {

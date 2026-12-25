@@ -1,6 +1,6 @@
 # Front Room design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,12 +8,12 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `#3D7BFF` (the one primary action colour) |
 | `--f-on-accent` | `#0B0B0D` |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Rubik"` |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 
 ## The look
 
-- Sophisticated, not whimsical: big Geist type on full areas of one color, nothing in boxes, no gradients, no shadows, no emoji.
+- Sophisticated, not whimsical: big Rubik type on full areas of one color, nothing in boxes, no gradients, no shadows, no emoji.
 - The pack is blue (`#3D7BFF` on a deep navy band, `#0A1640`). Each game owns one color, set as `--g` and `--g-ink` on its scenes: Line by Line `#FF6A3D`, Show of Hands `#27C281`, Last Word `#FFC53D`.
 - A TV scene is two fields: the game color on the left (`.fr-field`) and the page ground on the right (`.fr-side`).
 - A phone screen has one job and its button on the first screen of a 375 by 548 phone. A good result floods the phone with the game color (`is-good`).
@@ -30,3 +30,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 ## Exceptions
 
 None. Record any deliberate difference from the family look here.
+
+## Title face (2026-12-25)
+
+Titles use Bagel Fat One, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

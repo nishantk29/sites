@@ -31,7 +31,9 @@
   "credits": {
     "title": "Slack Tide",
     "inspiredBy": [],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Fondamento (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/fondamento", "files": ["games/slack-tide/public/fonts/fondamento.woff2"]}
+    ],
     "note": "The name, theme, rules, scoring, drawings and code were made for this game."
   },
   "template": {

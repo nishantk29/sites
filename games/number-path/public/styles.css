@@ -2,7 +2,7 @@
 :root{
   --f-accent:#BFA600;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Comfortaa","Rubik",system-ui,sans-serif;
   --f-bg:#F5F9E9;
   --f-ink:#2B370C;
   color-scheme:light;
@@ -106,3 +106,6 @@ main.np-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows
   .np-end{font-size:22px}
   .np-side{padding-block:0}
 }
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Comfortaa";src:url("/fonts/comfortaa.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

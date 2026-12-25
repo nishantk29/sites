@@ -11,7 +11,7 @@
 .f-std .f-footer--game{border-top:0;margin-top:var(--f-s7);background:var(--f-band)}
 .f-std .f-footer--game .f-footer__in{padding-block:var(--f-s6)}
 .f-std .f-footer--game .f-footer__in::before{content:"";order:-2;flex:0 0 100%;height:2px;background:color-mix(in srgb,var(--f-accent) 55%,#F1F9F5)}
-.f-std .f-footer-made{order:1;margin-left:auto;font-family:var(--f-display-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-body);min-height:44px;display:inline-flex;align-items:center}
+.f-std .f-footer-made{order:1;margin-left:auto;font-family:var(--f-ui-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-body);min-height:44px;display:inline-flex;align-items:center}
 .f-std .f-footer-made,.f-std .f-footer-credits{color:#F1F9F5}
 .f-std .f-footer--game a:focus-visible{outline-color:#F1F9F5}
 .f-std details{border:0;background:none}

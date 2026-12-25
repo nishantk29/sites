@@ -2,7 +2,7 @@
 :root{
   --f-accent:#1FA2E1;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Young Serif","Rubik",system-ui,sans-serif;
   --f-bg:#E6F4FB;
   --f-ink:#07283C;
   color-scheme:light;
@@ -120,3 +120,6 @@ body.f-std{--f-band:#123C54}
 }
 @media (prefers-reduced-motion:reduce){.wl-play *{animation:none!important;transition:none!important}}
 html[data-fx="off"] .wl-play *{animation:none!important;transition:none!important}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Young Serif";src:url("/fonts/young-serif.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
