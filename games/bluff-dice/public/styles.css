@@ -176,3 +176,27 @@ body.f-std{--f-band:#4B221B}
 @media (max-height:500px){.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:static}}
 /* a solid margin in the page colour, so rows do not show around the pinned button; focus keeps its ring */
 .rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]):not(:focus-visible){outline:var(--f-s3) solid var(--f-bg)}
+
+/* a phone held upright: every face and the bid buttons share the first screen with your dice */
+@media (max-width:59.99rem) and (orientation:portrait){
+  .f-wrap.is-bidding{gap:var(--f-s2);padding-block:var(--f-s2) 0}
+  .is-bidding .f-pane{gap:var(--f-s2)}
+  .is-bidding .round-row,.is-bidding .note{display:none}
+  .is-bidding .f-hero{padding:var(--f-s2) var(--f-s3)}
+  .is-bidding .say{font-size:var(--f-fs-lg)}
+  .is-bidding .die:not(.small){width:44px;height:44px}
+  .is-bidding .bidder{gap:var(--f-s2)}
+  .is-bidding .bid-now{margin:0;font-size:var(--f-fs-sm)}
+  .is-bidding .dock{padding:var(--f-s2) 0 calc(var(--f-s2) + env(safe-area-inset-bottom))}
+  /* every cup makes a long screen: the next button stays pinned over all of it */
+  .is-result .f-pane--side{display:contents}
+}
+/* very short phones: the six faces go in one row, dice only */
+@media (max-width:59.99rem) and (orientation:portrait) and (max-height:600px){
+  .is-bidding .faces{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .is-bidding .face{gap:0;padding:0}
+  .is-bidding .face-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .is-bidding .die:not(.small){width:36px;height:36px}
+  .is-bidding .cup-only .pips i{width:5px;height:5px}
+  .is-bidding .counts,.is-bidding .bid-now{display:none}
+}

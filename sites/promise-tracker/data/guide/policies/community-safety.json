@@ -1,0 +1,161 @@
+{
+ "id": "community-safety",
+ "checked": "2026-12-24",
+ "line": "The new office exists. Making it a department takes a vote of the City Council.",
+ "what": {
+  "text": "A Department of Community Safety to handle crisis response, prevent gun violence and hate violence, and take some work off the police.",
+  "s": [
+   "beacon",
+   "hearing"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Created the Office of Community Safety by executive order in March 2026.",
+   "s": [
+    "beacon",
+    "mayor:c8"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Would have to pass a bill, Int 403, to make it a department.",
+   "s": [
+    "hearing",
+    "laws-and-rules:c36"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "Existing safety programs moved into the office. The Police Department is separate.",
+   "s": [
+    "hearing"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The office’s fiscal 2027 budget is $271 million, most of it existing programs moved from elsewhere.",
+   "s": [
+    "hearing"
+   ]
+  },
+  {
+   "text": "About $67 million of that is new money, including for hate crime work and neighborhood safety.",
+   "s": [
+    "hearing"
+   ]
+  },
+  {
+   "text": "The campaign had spoken of about $1.1 billion.",
+   "s": [
+    "beacon"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The office exists, but the bill to make it a department has not had a vote. Hate crime prevention money rose from about $3 million to $29 million. Subway ambassadors are still only being explored.",
+  "s": [
+   "hearing",
+   "subway"
+  ]
+ },
+ "for": [
+  {
+   "text": "Supporters, including the Public Advocate, say one department can coordinate problems that overlap.",
+   "s": [
+    "hearing"
+   ]
+  },
+  {
+   "text": "The City says 96% of surveyed participants in its mental health response teams’ program said it helped them.",
+   "s": [
+    "hearing"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "A Council member asked whether it adds a layer of managers over offices that already worked.",
+   "s": [
+    "hearing"
+   ]
+  },
+  {
+   "text": "A retired police chief warns that responders would be unprotected. One Republican Council member calls the office a watered-down version of the campaign plan; another fears it will weaken the police.",
+   "s": [
+    "beacon"
+   ]
+  },
+  {
+   "text": "A Manhattan Institute fellow says the money is large while the City faces a budget gap.",
+   "s": [
+    "beacon"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Which calls would move from police to the new office is not set out.",
+   "s": [
+    "beacon",
+    "hearing"
+   ]
+  }
+ ],
+ "parts": [
+  "police",
+  "mayor",
+  "council"
+ ],
+ "sources": {
+  "beacon": {
+   "title": "Mamdani puts $260 million into Office of Community Safety",
+   "publisher": "Washington Free Beacon",
+   "url": "https://freebeacon.com/democrats/mamdani-sinks-260-million-into-office-of-community-safety-where-social-workers-replace-cops-as-big-apple-faces-historic-budget-crisis/",
+   "date": "2026-03-31"
+  },
+  "hearing": {
+   "title": "Council Public Safety hearing on the Office of Community Safety",
+   "publisher": "Hearing Hearings (hearing summary)",
+   "url": "https://hearinghearings.nyc/hearings/committee-on-public-safety-the-office-of-community-safety-and-non-police-solutions-to-reducing-2026-10-30",
+   "date": "2026-10-30"
+  },
+  "subway": {
+   "title": "Transcript: plan on homelessness in the subway",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/12/transcript--mayor-mamdani-unveils-comprehensive-plan-to-bring-ho.html",
+   "date": "2026-12-09"
+  },
+  "mayor:c8": {
+   "title": "City Charter, section 8: general powers",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-22"
+  },
+  "laws-and-rules:c36": {
+   "title": "City Charter, section 36: passage of local laws",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-390"
+  }
+ },
+ "split": [
+  {
+   "value": "About $204 million",
+   "amount": 204,
+   "label": "for existing work, mostly moved from elsewhere",
+   "s": [
+    "hearing"
+   ]
+  },
+  {
+   "value": "About $67 million",
+   "amount": 67,
+   "label": "in new money",
+   "s": [
+    "hearing"
+   ]
+  }
+ ]
+}

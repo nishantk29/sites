@@ -8,10 +8,10 @@ const css = read('public/styles.css');
 const faces = [...css.matchAll(/@font-face \{[^}]*url\("([^"]+)"\)/g)].map((m) => m[1]);
 
 describe('fonts', () => {
-  it('uses Barlow for text and Barlow Semi Condensed for headings', () => {
-    expect(faces).toEqual(['/fonts/barlow-400.woff2', '/fonts/barlow-700.woff2', '/fonts/barlow-semi-condensed-700.woff2']);
+  it('uses Barlow for text and Chau Philomene One for headings', () => {
+    expect(faces).toEqual(['/fonts/barlow-400.woff2', '/fonts/barlow-700.woff2', '/fonts/chau-philomene-one-400.woff2']);
     expect(css).toMatch(/--font: "Barlow"/);
-    expect(css).toMatch(/--font-display: "Barlow Semi Condensed"/);
+    expect(css).toMatch(/--font-display: "Chau Philomene One"/);
   });
   it('ships each file with its licence, and credits them', () => {
     const credited = JSON.parse(read('app.json')).credits.reusedCode.flatMap((c) => c.files);

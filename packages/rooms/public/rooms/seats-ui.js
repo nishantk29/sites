@@ -161,7 +161,7 @@ export function seatTable({ key, gameName, seats, onScreen, onTable, onClosed, a
         n < seats ? levelPicker(v) : null,
         h('p', { class: 'rm-status', role: 'status' }, startNote({ count: n, min: 1, max: seats, isHost: host })),
         errorLine(refused),
-        host ? h('div', { class: 'rm-actions' }, btn('Start game', () => client.send({ type: 'start' }), 'primary')) : null,
+        host ? h('div', { class: 'rm-actions rm-start' }, btn('Start game', () => client.send({ type: 'start' }), 'primary')) : null,
         h('div', { class: 'rm-actions' }, btn('Leave game', leave))));
   }
 

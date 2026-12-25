@@ -1,0 +1,230 @@
+// Layout check: node scripts/layout-check.mjs --out DIR URL [URL...]
+// Opens each page at a small iPhone and a large iPhone (Safari's bars showing), an iPad and a laptop, in WebKit and
+// Chromium, light and dark. It saves pictures and lists what a script can see: sideways scroll, text cut off or
+// overlapping, controls off screen or too small, and the next button not reachable without scrolling.
+// A clean report is not a pass: a person still opens every sheet-*.jpg and judges spacing, balance and whether text
+// sits beside the picture it explains.
+//
+//   --out DIR        where pictures and report.md go (default ./layout-shots)
+//   --main SELECTOR  the button a first-time visitor needs; must be on the first screen
+//   --steps FILE     JSON list of button texts to tap in order, e.g. ["Play","Deal"]. Each must already be on screen:
+//                    Playwright's own click scrolls to a button by itself, which hides exactly this fault.
+//   --engines webkit,chromium   --schemes light,dark   --sizes se,max,ipad,laptop
+//
+// URL may be live or local. WebKit is not preinstalled in cloud threads: see scripts/layout-check-webkit.sh.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+const require = createRequire((process.env.PW_DIR || process.cwd()) + '/');
+let pw;
+try { pw = require('playwright'); } catch { pw = createRequire('/opt/node-tools/node_modules/')('playwright'); }
+
+export const SIZES = {
+  se: { label: 'small iPhone 375x548', width: 375, height: 548, phone: true },
+  max: { label: 'large iPhone 430x739', width: 430, height: 739, phone: true },
+  ipad: { label: 'iPad 820x1106', width: 820, height: 1106, phone: true },
+  laptop: { label: 'laptop 1280x720', width: 1280, height: 720, phone: false },
+};
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i < 0 ? fallback : args.splice(i, 2)[1]; };
+const out = path.resolve(opt('out', 'layout-shots'));
+const mainSel = opt('main', '');
+const stepsFile = opt('steps', '');
+const steps = stepsFile ? JSON.parse(fs.readFileSync(stepsFile, 'utf8')) : [];
+const engines = opt('engines', 'webkit,chromium').split(',');
+const schemes = opt('schemes', 'light,dark').split(',');
+const sizes = opt('sizes', Object.keys(SIZES).join(',')).split(',');
+const urls = args;
+if (!urls.length) { console.error('Usage: node scripts/layout-check.mjs --out DIR URL [URL...]'); process.exit(2); }
+fs.mkdirSync(out, { recursive: true });
+
+// Runs in the page. Returns [kind, what] pairs.
+function measure({ phone }) {
+  const found = [];
+  const vw = document.documentElement.clientWidth;
+  const sx = window.scrollX, sy = window.scrollY;
+  const name = (el) => {
+    const t = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('alt') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    const cls = typeof el.className === 'string' && el.className.trim() ? `.${el.className.trim().split(/\s+/)[0]}` : '';
+    return `${el.tagName.toLowerCase()}${cls}${t ? ` "${t}"` : ''}`;
+  };
+  const seen = (el) => {
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false; // visually-hidden helpers
+    for (let e = el; e; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.clipPath === 'inset(50%)' || (s.position === 'absolute' && e.offsetWidth <= 1)) return false;
+      if (e.matches('.sr-only, .visually-hidden, [aria-hidden="true"][inert]')) return false;
+    }
+    return true;
+  };
+  // An ancestor that scrolls or clips sideways keeps its children from widening the page.
+  const boxed = (el) => { for (let e = el.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') return true; return false; };
+
+  const over = document.documentElement.scrollWidth - vw;
+  if (over > 1) found.push(['sideways scroll', `page is ${over}px wider than the screen`]);
+
+  const all = [...document.body.querySelectorAll('*')].filter((e) => !(e instanceof SVGElement && e.tagName !== 'svg'));
+  const texts = [];
+  for (const el of all) {
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+    const control = el.matches('button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button]');
+    if (!own.length && !control) continue;
+    if (!seen(el)) continue;
+    const r = el.getBoundingClientRect();
+    if ((r.right > vw + 1 || r.left < -1) && !boxed(el) && r.right > 0 && r.left < vw) found.push([control ? 'control off screen' : 'text off screen', name(el)]);
+    const s = getComputedStyle(el);
+    if (own.length && /hidden|clip/.test(s.overflowX + s.overflowY)) {
+      if (el.scrollWidth > el.clientWidth + 1 && /hidden|clip/.test(s.overflowX)) found.push(['text cut off', `${name(el)}${s.textOverflow === 'ellipsis' ? ' (ends in …)' : ''}`]);
+      else if (el.scrollHeight > el.clientHeight + 4 && /hidden|clip/.test(s.overflowY)) found.push(['text cut off', `${name(el)} (bottom)`]);
+    }
+    if (control && phone) {
+      const inline = el.tagName === 'A' && s.display === 'inline' && el.parentElement.innerText.trim().length > el.innerText.trim().length + 10;
+      const label = el.closest('label'); const box = label ? label.getBoundingClientRect() : r;
+      if (!inline && (box.width < 43.5 || box.height < 43.5)) found.push(['control too small', `${name(el)} ${Math.round(box.width)}x${Math.round(box.height)}`]);
+    }
+    if (control) { // a button half hidden behind the edge of a box that does not scroll
+      let l = r.left, t = r.top, x = r.right, y = r.bottom;
+      for (let e = el.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+        const es = getComputedStyle(e), c = e.getBoundingClientRect();
+        if (/auto|scroll/.test(es.overflowX + es.overflowY)) break;
+        if (/hidden|clip/.test(es.overflowX)) { l = Math.max(l, c.left); x = Math.min(x, c.right); }
+        if (/hidden|clip/.test(es.overflowY)) { t = Math.max(t, c.top); y = Math.min(y, c.bottom); }
+      }
+      const shown = Math.max(0, x - l) * Math.max(0, y - t) / (r.width * r.height);
+      if (shown > 0.05 && shown < 0.9) found.push(['control cut off', `${name(el)} (${Math.round(shown * 100)}% showing)`]);
+    }
+    for (const node of own) {
+      const range = document.createRange(); range.selectNodeContents(node);
+      for (let q of range.getClientRects()) {
+        let box = { l: q.left, t: q.top, r: q.right, b: q.bottom };
+        for (let e = el; e; e = e.parentElement) { // only the part a clipping ancestor lets through
+          const es = getComputedStyle(e);
+          if (es.overflowX !== 'visible' || es.overflowY !== 'visible') { const c = e.getBoundingClientRect(); if (e !== document.documentElement && e !== document.body) box = { l: Math.max(box.l, c.left), t: Math.max(box.t, c.top), r: Math.min(box.r, c.right), b: Math.min(box.b, c.bottom) }; }
+        }
+        if (box.r - box.l < 3 || box.b - box.t < 3) continue;
+        let stuck = false; for (let e = el; e; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) stuck = true;
+        const lead = (box.b - box.t) * 0.18; // a line's box is taller than its letters, so tight headings are not a collision
+        texts.push({ el, stuck, ...box, t: box.t + lead, b: box.b - lead });
+      }
+    }
+  }
+  // Two pieces of text on top of each other. Line boxes touch by design, so ask for a third of the smaller one.
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+    const a = texts[i], b = texts[j];
+    if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el) || a.stuck !== b.stuck) continue;
+    const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+    if (w > 3 && h > 0.35 * Math.min(a.b - a.t, b.b - b.t)) found.push(['text overlapping', `${name(a.el)} on ${name(b.el)}`]);
+  }
+  window.scrollTo(sx, sy);
+  return found;
+}
+
+// Is this element wholly on the first screen and not under something else (a fixed bar, a pop-up)?
+function reach(el) {
+  const r = el.getBoundingClientRect();
+  if (r.bottom > innerHeight + 1 || r.top < -1) return `is off the first screen (ends at ${Math.round(r.bottom)}px of ${innerHeight})`;
+  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  if (top && top !== el && !el.contains(top) && !top.contains(el)) return `is covered by ${top.tagName.toLowerCase()}.${String(top.className).split(' ')[0]}`;
+  return '';
+}
+
+const slug = (url) => url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'page';
+const results = new Map(); // "url | kind | what" -> set of "engine size scheme"
+const shots = [];
+const add = (url, kind, what, where) => { const k = JSON.stringify([url, kind, what]); if (!results.has(k)) results.set(k, new Set()); results.get(k).add(where); };
+
+const browsers = {};
+for (const engine of engines) {
+  const launch = process.env.HTTPS_PROXY && urls.some((u) => !/localhost|127\.0\.0\.1/.test(u)) ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {};
+  browsers[engine] = await pw[engine].launch(launch);
+}
+
+for (const url of urls) for (const engine of engines) for (const scheme of schemes) for (const size of sizes) {
+  const z = SIZES[size], where = `${engine} ${size} ${scheme}`, id = `${slug(url)}--${engine}-${scheme}-${size}`;
+  const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => add(url, 'script error', e.message.slice(0, 120), where));
+  try {
+    const res = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+    if (res && res.status() >= 400 && !/404/.test(url)) add(url, 'did not load', `answered ${res.status()}`, where);
+    await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+    await page.waitForTimeout(800);
+    const first = `${id}.jpg`;
+    await page.screenshot({ path: path.join(out, first), type: 'jpeg', quality: 70 });
+    if (mainSel) {
+      const el = await page.$(mainSel);
+      if (!el) add(url, 'main button', `nothing matches ${mainSel}`, where);
+      else { const why = await el.evaluate(reach); if (why) add(url, 'main button', why, where); }
+    }
+    // Scroll to the end and back so things that appear on scroll are there for the full-page picture.
+    const tall = await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight && y < 30000; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); await new Promise((r) => setTimeout(r, 300)); return document.documentElement.scrollHeight; });
+    const full = `${id}--full.jpg`;
+    await page.screenshot({ path: path.join(out, full), type: 'jpeg', quality: 60, fullPage: true, ...(tall > 16000 ? { clip: { x: 0, y: 0, width: z.width, height: 16000 } } : {}) });
+    for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, what, where);
+    const scrolled = [];
+    const screens = Math.min(8, Math.ceil(tall / z.height));
+    for (let i = 1; i < screens; i += 1) {
+      await page.evaluate((y) => scrollTo(0, y), Math.round(i * (tall - z.height) / (screens - 1)));
+      await page.waitForTimeout(500);
+      const file = `${id}--scroll${i}.jpg`;
+      await page.screenshot({ path: path.join(out, file), type: 'jpeg', quality: 60 });
+      scrolled.push(file);
+    }
+    await page.evaluate(() => scrollTo(0, 0));
+    shots.push({ url, engine, scheme, size, first, full, scrolled });
+    let n = 0;
+    for (const text of steps) {
+      n += 1;
+      const el = page.locator('button:visible, a:visible, label:visible, [role=button]:visible').filter({ hasText: text }).first();
+      if (!(await el.count())) { add(url, 'next button', `step ${n} "${text}" not found`, where); break; }
+      const why = await el.evaluate(reach);
+      if (why) add(url, 'next button', `step ${n} "${text}" ${why}`, where);
+      await el.click();
+      await page.waitForTimeout(700);
+      const file = `${id}--step${n}.jpg`;
+      await page.screenshot({ path: path.join(out, file), type: 'jpeg', quality: 70 });
+      for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, `after step ${n}: ${what}`, where);
+      shots.push({ url, engine, scheme, size, step: n, first: file });
+    }
+  } catch (e) {
+    add(url, 'did not load', e.message.split('\n')[0].slice(0, 160), where);
+  }
+  await ctx.close();
+}
+
+// One sheet per page, engine and scheme: first screens side by side on top, whole pages below.
+const sheetBrowser = browsers[engines[0]];
+const data = (f) => `data:image/jpeg;base64,${fs.readFileSync(path.join(out, f)).toString('base64')}`;
+const sheets = [];
+for (const url of urls) for (const engine of engines) for (const scheme of schemes) {
+  const set = shots.filter((s) => s.url === url && s.engine === engine && s.scheme === scheme);
+  if (!set.length) continue;
+  const fig = (s, f, style) => `<figure><figcaption>${SIZES[s.size].label}${s.step ? ` step ${s.step}` : ''}</figcaption><img src="${data(f)}" style="${style}"></figure>`;
+  const html = `<body style="margin:0;padding:16px;background:#888;font:14px sans-serif;width:max-content"><style>div{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}figure{margin:0}img{display:block}</style><p>${url} · ${engine} · ${scheme}</p>
+<div>${set.map((s) => fig(s, s.first, `height:${Math.round(SIZES[s.size].height * 0.6)}px`)).join('')}</div>
+${set.filter((s) => s.scrolled?.length).map((s) => `<div>${[s.first, ...s.scrolled].map((f, i) => fig({ ...s, step: 0 }, f, `height:${s.size === 'laptop' ? 240 : 300}px`)).join('')}</div>`).join('')}
+<div>${set.filter((s) => s.full).map((s) => fig(s, s.full, `width:${s.size === 'laptop' ? 640 : s.size === 'ipad' ? 410 : 260}px`)).join('')}</div>`;
+  const page = await sheetBrowser.newPage({ viewport: { width: 1200, height: 800 } });
+  await page.setContent(html, { waitUntil: 'load' });
+  const file = `sheet-${slug(url)}--${engine}-${scheme}.jpg`;
+  await page.screenshot({ path: path.join(out, file), type: 'jpeg', quality: 65, fullPage: true });
+  sheets.push(file);
+  await page.close();
+}
+for (const b of Object.values(browsers)) await b.close();
+
+const total = engines.length * schemes.length * sizes.length;
+const lines = ['# Layout check', '', 'A script finds only some faults. Open every sheet below before calling a page good.', ''];
+for (const url of urls) {
+  lines.push(`## ${url}`, '');
+  const rows = [...results].map(([k, w]) => [...JSON.parse(k), [...w]]).filter((r) => r[0] === url).sort((a, b) => a[1].localeCompare(b[1]));
+  if (!rows.length) lines.push('The script found nothing.');
+  for (const [, kind, what, wheres] of rows) lines.push(`- **${kind}**: ${what} — ${wheres.length === total ? 'everywhere' : [...new Set(wheres.map((w) => w.split(' ')[1]))].join(', ') + ` (${wheres.length} of ${total})`}`);
+  lines.push('', ...sheets.filter((s) => s.startsWith(`sheet-${slug(url)}--`)).map((s) => `- [ ] ${s}`), '');
+}
+fs.writeFileSync(path.join(out, 'report.md'), lines.join('\n'));
+console.log(`${results.size} findings, ${sheets.length} sheets to look at: ${path.join(out, 'report.md')}`);

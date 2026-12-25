@@ -1,0 +1,221 @@
+{
+ "id": "free-buses",
+ "checked": "2026-12-24",
+ "line": "The mayor cannot make buses free. They belong to a State authority, and the money is not in City Hall’s hands.",
+ "what": {
+  "text": "Riders would pay nothing to board any city bus. The fare being replaced is $3.00.",
+  "s": [
+   "ibo"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Asks for it, and has to find or win the money.",
+   "s": [
+    "ibo",
+    "release"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Would need to agree funding, or let the City raise a tax to pay for it.",
+   "s": [
+    "ibo",
+    "focus"
+   ]
+  },
+  {
+   "body": "governor",
+   "does": "Takes part in the State budget deal, and picks the MTA’s board.",
+   "s": [
+    "focus",
+    "pba1263"
+   ]
+  },
+  {
+   "body": "mta",
+   "does": "Holds a public hearing, then changes the fare by a majority of all its members.",
+   "s": [
+    "pba1266"
+   ]
+  },
+  {
+   "body": "capital-board",
+   "does": "Would likely have to approve related changes to the MTA’s building plan.",
+   "s": [
+    "ibo"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The City’s budget office puts the net cost at about $1.1 billion a year in 2027, with a range of $900 million to $1.3 billion. It counts express buses and 25% more riders.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "$945 million of that is lost fares. Extra service adds about $203 million.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "Who pays is not decided. It would be negotiated between the MTA, the State and the City.",
+   "s": [
+    "ibo"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "No bus route is free. The May 2026 State budget paid for neither free buses nor a new trial. The mayor asked again in December, and the MTA’s chair is still not persuaded.",
+  "s": [
+   "focus",
+   "release",
+   "lieber"
+  ]
+ },
+ "trial": {
+  "text": "The State once required a trial: one free route in each borough, ending in August 2024. Ridership rose on all five, mostly from people who already rode. Speeds on those routes did not improve. Assaults on drivers fell by about 32%, against about 15% across the system.",
+  "s": [
+   "pilot"
+  ]
+ },
+ "for": [
+  {
+   "text": "It saves riders money. The mayor’s office puts the saving at $873 million.",
+   "s": [
+    "release"
+   ]
+  },
+  {
+   "text": "The mayor says free boarding speeds up buses and makes drivers safer.",
+   "s": [
+    "oped"
+   ]
+  },
+  {
+   "text": "The trial routes gained riders and saw fewer assaults on drivers.",
+   "s": [
+    "pilot"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "It costs about $1.1 billion a year, and no money has been set aside.",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "text": "The MTA’s chair says it mostly helps people who ride only the bus, adds costs and takes some fares away from the subway.",
+   "s": [
+    "lieber"
+   ]
+  },
+  {
+   "text": "The Citizens Budget Commission, a fiscal watchdog, says much of the money would go to people who can afford the fare. It favors bigger discounts for low-income riders instead.",
+   "s": [
+    "cbc"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "The mayor can ask for reduced fares for chosen groups if the City pays. Nothing official says whether that could make every bus free.",
+   "s": [
+    "pba1205"
+   ]
+  },
+  {
+   "text": "The trial did not settle speed. The mayor expects faster buses; the MTA’s trial did not show it.",
+   "s": [
+    "oped",
+    "pilot"
+   ]
+  }
+ ],
+ "parts": [
+  "budget"
+ ],
+ "sources": {
+  "ibo": {
+   "title": "Next Stop: an updated cost estimate for fare-free bus service",
+   "publisher": "NYC Independent Budget Office",
+   "url": "https://www.ibo.nyc.gov/assets/ibo/downloads/pdf/infrastructure/2026/2026-june-next-stop.pdf",
+   "date": "2026-06-03"
+  },
+  "pba1266": {
+   "title": "Public Authorities Law, section 1266",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1266"
+  },
+  "pba1263": {
+   "title": "Public Authorities Law, section 1263",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1263"
+  },
+  "pba1205": {
+   "title": "Public Authorities Law, section 1205",
+   "publisher": "New York State Senate",
+   "url": "https://www.nysenate.gov/legislation/laws/PBA/1205"
+  },
+  "pilot": {
+   "title": "Fare-free bus pilot: one-year evaluation",
+   "publisher": "Metropolitan Transportation Authority",
+   "url": "https://www.mta.info/document/177466",
+   "date": "2025-06-13"
+  },
+  "oped": {
+   "title": "Op-ed: Mayor Mamdani makes his case for free buses",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/oped/op-ed-mamdani-case-for-free-buses/",
+   "date": "2026-12-09"
+  },
+  "release": {
+   "title": "Mayor Mamdani calls to tax the rich to cut our costs",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/12/mayor-mamdani-calls-to-tax-the-rich-to-cut-our-costs--",
+   "date": "2026-12-08"
+  },
+  "focus": {
+   "title": "What’s in the 2026 State budget?",
+   "publisher": "New York Focus",
+   "url": "https://nysfocus.com/2026/05/29/new-york-final-state-budget-2026-funding-guide-hochul",
+   "date": "2026-05-29"
+  },
+  "lieber": {
+   "title": "MTA boss Lieber still not sold on free buses",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/nyc-transit/mta-lieber-free-bus-push-mamdani",
+   "date": "2026-12-17"
+  },
+  "cbc": {
+   "title": "More Aboard: expand Fair Fares NYC",
+   "publisher": "Citizens Budget Commission",
+   "url": "https://cbcny.org/research/more-aboard",
+   "date": "2026-05-06"
+  }
+ },
+ "split": [
+  {
+   "value": "$945 million",
+   "amount": 945,
+   "label": "in fares the MTA would no longer collect",
+   "s": [
+    "ibo"
+   ]
+  },
+  {
+   "value": "$203 million",
+   "amount": 203,
+   "label": "to run more bus service",
+   "s": [
+    "ibo"
+   ]
+  }
+ ]
+}
