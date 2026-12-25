@@ -1,0 +1,36 @@
+export default {
+  slug: 'turntable',
+  name: 'a turntable',
+  title: 'Turntable',
+  group: 'audio',
+  categories: ['Turntable', 'Record Player'],
+  label: 'A turntable pulled apart upward: the record, the platter, the motor with its belt, the base, the arm lifted at the side, and the cartridge with its needle taken off the end of the arm.',
+  lead: 'A record is a picture of sound, cut into plastic. The groove wiggles the way the air did. A diamond rides along it, and a tiny magnet and coil turn the wiggle into electricity.',
+  steps: [
+    ['Record', 'Each side has one long groove that winds in from the edge. On a stereo record the two walls of the groove are cut differently, one for the left speaker and one for the right.'],
+    ['Platter', 'A heavy plate that keeps turning evenly, because weight smooths out small bumps in speed. LPs turn 33⅓ times a minute and most singles turn 45. The mat stops the record from slipping.'],
+    ['Motor and belt', 'A small wheel on the motor turns a big ring with a rubber belt. The belt soaks up the shaking of the motor. On a direct-drive turntable the motor sits right under the platter, so it starts faster. DJs like that.'],
+    ['Arm', 'Holds the needle over the groove and lets it drift toward the middle. The weight on the back balances it, so only a gram or two presses on the record.'],
+    ['Cartridge and needle', 'The needle is a tiny diamond on a thin rod. When it shakes, a magnet moves next to a coil and makes a very weak signal. It needs an extra amplifier, called a phono stage, before a normal one can use it.'],
+  ],
+  wrong: 'If it does not sound right',
+  fixes: [
+    ['It skips', 'Clean the record and brush the fluff off the needle, from back to front. Make sure the turntable is level. If it still skips, set the weight on the arm again, as your manual shows.', 4],
+    ['It hums', 'Many turntables have a thin extra wire that goes to a screw marked GND on the amplifier. Check that it is tight. Then push the other plugs in firmly, and move it away from power strips.', 5],
+    ['Music plays too slow or wobbles', 'Check the speed setting first. Then look at the belt. Rubber stretches with age, and a new belt is cheap and easy to fit.', 3],
+  ],
+  history: [
+    ['1877', 'Thomas Edison recorded sound on tinfoil wrapped around a cylinder, turned by hand.'],
+    ['1887', 'Emile Berliner used a flat disc instead. Discs could be pressed by the thousand from one mold.'],
+    ['1948', 'Columbia brought out the LP, which held more than 20 minutes a side.'],
+    ['About 1970', 'The Technics SP-10 had no belt. It was the first direct-drive turntable, and DJ turntables grew out of it.'],
+  ],
+  others: 'Stand records upright, away from heat. A worn needle damages every record it plays, so change it when the sound turns harsh.',
+  sources: [
+    ['HowStuffWorks: how record players work', 'https://electronics.howstuffworks.com/record-player.htm'],
+    ['Live Science: how do record players work?', 'https://www.livescience.com/33793-record-players-work.html'],
+    ['Crutchfield: turntable troubleshooting', 'https://www.crutchfield.com/learn/turntable-troubleshooting-tips.html'],
+    ['What Hi-Fi: a brief history of the turntable', 'https://www.whathifi.com/features/a-brief-history-of-the-turntable-and-vinyl-records'],
+    ['IEEE Spectrum: the Technics SL-1200', 'https://spectrum.ieee.org/the-consumer-electronics-hall-of-fame-the-matsushitatechnics-sl1200'],
+  ],
+};
