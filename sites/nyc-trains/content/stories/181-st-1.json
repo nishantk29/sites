@@ -22,13 +22,6 @@
    [
     "jbc"
    ]
-  ],
-  [
-   "Great Waves of Immigration",
-   "The three glass mosaics upstairs are by Carmen Lizardo, from 2023. They honor people who came to Washington Heights from other countries. The largest shows a crowded yola, a small boat that Dominicans used to reach the United States.",
-   [
-    "art"
-   ]
   ]
  ],
  "sources": {
@@ -47,10 +40,6 @@
   "jbc": [
    "Jablonski Building Conservation, 168th and 181st stations",
    "https://www.jbconservation.com/projects/168-181-subway"
-  ],
-  "art": [
-   "MTA Arts & Design, Great Waves of Immigration",
-   "https://mta.info/agency/arts-design/collection/great-waves-of-immigration"
   ]
  }
 }

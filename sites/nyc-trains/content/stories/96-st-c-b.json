@@ -1,0 +1,37 @@
+{
+ "id": "sub:A19",
+ "story": [
+  [
+   "Two levels, one side",
+   "Uptown trains use the upper level here and downtown trains the lower one. Every exit is on the west side of Central Park West, because that is where the buildings are. The park is on the other side. The stops from 72nd to 103rd Street were all built this way.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "The lost 95th Street exit",
+   "When the city listed its new stations in 1928, this one was at 95th Street. It opened on September 10, 1932, with exits there too. Those were closed by 1940. New tile and doors on both levels now hide storage rooms where the exits were.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The moved stairs",
+   "The city later widened 97th Street. The stairs on its northwest corner had to move, so that exit now has a longer passage than it did before.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, The IND 8th Avenue Lines, 2026",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 96th Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/96th_Street_station_(IND_Eighth_Avenue_Line)"
+  ]
+ }
+}
