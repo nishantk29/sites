@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { site } from '../../../scripts/i18n/site.mjs';
 
 const power = site(fileURLToPath(new URL('../', import.meta.url)));
-const marks = (s) => (s.match(/<\/?\d+\/?>|\{\d\}/g) || []).sort().join();
+// {0+} and {0-} are the 24-hour forms of {0}.
+const marks = (s) => (s.match(/<\/?\d+\/?>|\{\d[+-]?\}/g) || []).map((m) => m.replace(/[+-]\}/, '}')).sort().join();
 const outside = (s) => (s.match(/href="https?:\/\/[^"]+"/g) || []).filter((h) => !h.includes('power.hatethespurs.com')).sort().join();
 
 // A line whose English has changed shows in English until it is translated again: reported, not failed.

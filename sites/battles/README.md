@@ -32,7 +32,7 @@ Gettysburg, Ayacucho, Panipat and Malta have draft translations. `public/` holds
 - `node scripts/i18n-strings.mjs gettysburg` lists a page's English strings.
 - `node scripts/i18n-build.mjs <folder>` writes a copy of the site with `/<code>/<battle>/` pages, a language switcher and search-engine tags.
 - Adding a language is data only: one JSON file (and its row, if it is not one of the 50). Read a sample back against the English before using it.
-- Fonts: the battle's own faces wherever they cover the script. Arabic, Devanagari and Chinese get Noto (serif for reading text, sans for controls) joined to the same family names for those letters only, so weights and digits match English and only the script on screen downloads. After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` (needs `fonttools` and `brotli`) rebuilds `scripts/i18n/client/fonts/` (shared by every translated site).
+- Fonts: the battle's own faces wherever they cover the script. Devanagari and Chinese get Noto (serif for reading text, sans for controls) and Arabic gets Amiri (some engines misplace the dots of Noto Arabic), joined to the same family names for those letters only, so weights and digits match English and only the script on screen downloads. After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` (needs `fonttools` and `brotli`) rebuilds `scripts/i18n/client/fonts/` (shared by every translated site).
 - Not translated on purpose: titles of sources, and the names lettered into the painted ground.
 
 ## Run it
