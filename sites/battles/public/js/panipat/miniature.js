@@ -216,11 +216,12 @@ function paint(canvas, gl, army) {
       if (Math.abs(across) < 0.15) across = u.side === 'babur' ? 0.15 : -0.15;
       const beast = u.kind === 'elephant' || u.kind === 'sultan';
       const base = u.kind === 'elephant' ? 2.6 : u.kind === 'afghan' ? 0.9 : 0.5; // elephants keep no dressing
+      const ranked = u.kind === 'elephant'; // they come on in two loose ranks, big ones and small ones together
       u.figures.forEach((f, fi) => {
-        const size = 0.92 + f.luck * 0.16, look = looks[ui][fi];
+        const size = ranked ? 0.84 + f.luck * 0.3 : 0.92 + f.luck * 0.16, back = ranked ? (fi % 2 - 0.5) * 6.4 : 0, look = looks[ui][fi];
         if (t >= f.falls) {
           // The fallen lie where they fell and are not cleared away: the horse on its side, the rider beside it.
-          const lie = fell[ui][fi] || (fell[ui][fi] = lieAt(u.keys, f, [0, 0], base));
+          const lie = fell[ui][fi] || (fell[ui][fi] = lieAt(u.keys, f, [0, 0], base).map((v, i) => v + i * back));
           const k = smooth(Math.min(1, (t - f.falls) / 1.4)), flip = f.jx > 0 ? 1 : -1;
           if (beast) { put(look[-1], lie[0], 0.2, lie[1], size, flip * 1.45 * k, flip, 1, WASH * k, 5); return; }
           if (k < 1) put(look.stand || look.matchlock || look[0], lie[0], 0.2, lie[1], size, flip * 1.3 * k, flip, 1 - k, 0, 4);
@@ -231,7 +232,7 @@ function paint(canvas, gl, army) {
         place(pose, f.u, f.v, at);
         const loose = base + pose.wild * 2.2, stir = pose.wild * 0.3;
         const x = at[0] + f.jx * loose + Math.sin(clock * 3.1 + f.phase) * stir;
-        const z = at[1] + f.jz * loose + Math.cos(clock * 2.7 + f.phase * 2) * stir;
+        const z = at[1] + back + f.jz * loose + Math.cos(clock * 2.7 + f.phase * 2) * stir;
         const flip = across + pose.wild * (1 - marching) * f.jx * 2.6 >= 0 ? 1 : -1;
         living(u, f, fi, look, pose, speed, dist, clock, t, x, z, size, flip);
       });

@@ -12,9 +12,9 @@ import { viewFor } from './press.js';
 // A wide screen lays the words over the left of a broad picture, and the camera looks at the lines fairly squarely.
 // Each shot stands close enough to see turbans and harness, and glides (`to`) through what its step describes.
 const wide = [
-  { x: -22, z: -15, dist: 44, yaw: 0.5, pitch: 0.56, to: { x: 4, z: -14, dist: 62, yaw: 0.7 } },
-  { x: -4, z: 32, dist: 50, yaw: 0.5, pitch: 0.6, to: { x: -12, z: -8, dist: 80, yaw: 0.62, pitch: 0.7 } },
-  { x: -8, z: -5, dist: 46, yaw: 0.6, pitch: 0.58, to: { x: -4, z: -4, dist: 58 } },
+  { x: -24, z: -24, dist: 66, yaw: 0.5, pitch: 0.3, to: { x: -4, z: -15, dist: 50, yaw: 0.68, pitch: 0.46 } },
+  { x: -4, z: 32, dist: 52, yaw: 0.5, pitch: 0.46, to: { x: -12, z: -4, dist: 76, yaw: 0.62, pitch: 0.42 } },
+  { x: -8, z: -3, dist: 48, yaw: 0.6, pitch: 0.46, to: { x: -4, z: -4, dist: 58, pitch: 0.5 } },
   { x: 0, z: 12, dist: 96, yaw: 0.4, pitch: 0.9 },
   { x: 5, z: -1, dist: 70, yaw: 0.76, pitch: 0.64 },
   { x: -3, z: 18, dist: 48, yaw: 0.5, pitch: 0.62, to: { x: -3, z: 20, dist: 62, yaw: 0.42 } },
@@ -23,9 +23,9 @@ const wide = [
 // A phone shows a nearly square picture, so the camera swings further round and the lines run from corner to corner,
 // which is the only way a long line of carts fits a narrow screen at a size worth looking at.
 const tall = [
-  { x: -16, z: -15, dist: 40, yaw: 0.95, pitch: 0.58, to: { x: 4, z: -15, dist: 52, yaw: 1.05 } },
-  { x: -3, z: 34, dist: 44, yaw: 0.9, pitch: 0.62, to: { x: -10, z: -6, dist: 70, yaw: 0.95, pitch: 0.72 } },
-  { x: -8, z: -5, dist: 42, yaw: 1.05, pitch: 0.6, to: { x: -5, z: -4, dist: 50 } },
+  { x: -24, z: -24, dist: 70, yaw: 0.7, pitch: 0.3, to: { x: -4, z: -15, dist: 46, yaw: 0.98, pitch: 0.48 } },
+  { x: -3, z: 34, dist: 46, yaw: 0.9, pitch: 0.48, to: { x: -10, z: -2, dist: 70, yaw: 0.92, pitch: 0.42 } },
+  { x: -8, z: -3, dist: 46, yaw: 1.0, pitch: 0.46, to: { x: -5, z: -4, dist: 52, pitch: 0.5 } },
   { x: 0, z: 14, dist: 100, yaw: 0.85, pitch: 0.95 },
   { x: 3, z: 0, dist: 70, yaw: 0.95, pitch: 0.7 },
   { x: -3, z: 19, dist: 42, yaw: 0.9, pitch: 0.64, to: { x: -3, z: 21, dist: 54, yaw: 0.8 } },
