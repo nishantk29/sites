@@ -54,7 +54,12 @@ test('the floor is trodden bare only where units have fought or gone', () => {
 test('the camera stays near the men, rises for the close-up, and keeps what a step speaks of in the picture', () => {
   for (let i = 1; i < VIEWS.length; i++) assert.ok(VIEWS[i][0] >= VIEWS[i - 1][0], 'views are in order');
   for (const t of [MOMENT.from - 0.5, MOMENT.to + 0.3]) { const v = viewAt(t); assert.ok(v.pitch > 1.1 && Math.abs(v.x) < 2 && Math.abs(v.z) < 3, `high over the legions at ${t}s, to join the close-up`); }
-  for (const t of [8, 16, 22, 28, 33, 36, 96]) assert.ok(viewAt(t).dist < 30 && viewAt(t).pitch < 0.4, `near the ground at ${t}s`);
+  // the first step speaks of horsemen on both wings and Africans at both ends: the opening holds the whole line
+  for (const [w, h] of [[390, 344], [375, 220], [1280, 560]]) for (const id of ['romanHorse', 'alliedHorse', 'heavyHorse', 'numidians', 'africaWest', 'africaEast', 'legions', 'centre']) {
+    const p = poseAt(unit(id).keys, 0), q = project(view(viewAt(0), w / h).viewProj, p.x, 1, p.z);
+    assert.ok(q && q[0] > 0.03 && q[0] < 0.97 && q[1] > 0.05 && q[1] < 0.95, `${id} is in the ${w} wide picture as the battle opens`);
+  }
+  for (const t of [9.5, 16, 22, 28, 33, 36, 96]) assert.ok(viewAt(t).dist < 30 && viewAt(t).pitch < 0.4, `near the ground at ${t}s`);
   for (const [w, h] of [[390, 344], [375, 220], [1280, 560]]) CHAPTERS.forEach((c, i) => {
     if (c.t >= MOMENT.from && c.t < MOMENT.to) return; // the close-up covers these
     const end = Math.min(MOMENT.from, i + 1 < CHAPTERS.length ? CHAPTERS[i + 1].t : DURATION), focus = c.focus || ['legions', 'centre'];
