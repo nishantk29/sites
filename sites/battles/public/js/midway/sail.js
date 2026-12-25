@@ -40,10 +40,10 @@ export function headings(xs, zs, step, gap, slow) {
 
 // Drawn this large, the ships of a fleet need more water between them: each stands this much further from its middle.
 const OPEN = { japan: 1.42, america: 1.3 }, MIDDLE = { japan: [-55, -30], sixteen: [63, -45], seventeen: [60, -61] };
+// Yorktown keeps her place among the fixes, and a few escorts are moved out of the way of a carrier the camera looks at.
+const ASIDE = { yorktown: [0, 0], arashi: [-8, 8], tone: [7, 13], chikuma: [14, -14], dd4: [14, 2] };
 const roomFor = (s) => {
-  if (s.id === 'yorktown') return [0, 0];
-  if (s.id === 'arashi') return [-8, 8];
-  if (s.id === 'tone') return [7, 13];
+  if (ASIDE[s.id]) return ASIDE[s.id];
   const c = MIDDLE[s.side === 'japan' ? 'japan' : /17/.test(s.id) ? 'seventeen' : 'sixteen'], k = OPEN[s.side] - 1;
   return [(s.keys[0].x - c[0]) * k, (s.keys[0].z - c[1]) * k];
 };

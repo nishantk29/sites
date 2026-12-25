@@ -180,9 +180,9 @@ export function create(canvas, army) {
   const tagged = [...air.planes, ...ships].filter((u) => u.label).map((u) => ({ u, home: [...u.tag] }));
   function tags(t) {
     for (const { u, home } of tagged) {
-      const plane = u.kind === 'air', away = plane && (t < u.from[1] + 1.5 || (u.to && t > u.to[1]) || (u.dive && t > u.dive[1] + 0.6) || (u.id === 'best' && t < 87));
+      const plane = u.kind === 'air', away = plane && (t < u.from[2] + 2.5 || (u.to && t > u.to[1]) || (u.dive && t > u.dive[1] + 0.6) || (u.id === 'best' && t < 87));
       if (away) { u.tag[0] = 1e5; continue; }
-      const key = poseAt(u.keys, t), ship = plane ? null : sea.shipAt(u, t), [x, y, z] = plane ? air.middle(u, t) : [ship[0], 2.6, ship[1]];
+      const key = poseAt(u.keys, t), ship = plane ? null : sea.shipAt(u, t), [x, y, z] = plane ? air.middle(u, t) : [ship[0], 1.5, ship[1]];
       // The player hangs a tag 3 above the water. Seen from the eye, that must fall on the squadron, however high it flies:
       // so the point is slid along the line of sight, or as far as it can go when the planes are above the eye.
       const top = Math.min(y + 1.2, eyeAt[1] * 0.86), k = (eyeAt[1] - 3) / Math.max(0.3, eyeAt[1] - top);
