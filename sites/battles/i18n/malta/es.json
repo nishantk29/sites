@@ -16,7 +16,7 @@
  "18 May 1565": "18 de mayo de 1565",
  "Day 1 of 119": "Día 1 de 119",
  "The fleet rounds the island": "La flota rodea la isla",
- "A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view.": "Una pintura mural del Gran Puerto de Malta visto desde arriba, con fuertes, campamentos, ejércitos y galeras que se mueven. Los mismos hechos se cuentan con palabras junto a la imagen. Arrastra o usa las teclas de flecha para girar la vista.",
+ "A wall painting of Malta’s Grand Harbour, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view.": "Una pintura mural del Gran Puerto de Malta, con fuertes, campamentos, ejércitos y galeras que se mueven. Los mismos hechos se cuentan con palabras junto a la imagen. Arrastra o usa las teclas de flecha para girar la vista.",
  "This browser cannot draw the moving picture. The siege is still told here, step by step.": "Este navegador no puede dibujar la imagen en movimiento. El asedio se cuenta igualmente aquí, paso a paso.",
  "1 of 10": "1 de 10",
  "The fleet arrives": "Llega la flota",
@@ -50,6 +50,7 @@
  "Farther": "Alejar",
  "Reading the picture": "Cómo leer la imagen",
  "One figure stands for about <0>50</0> men, one galley for about five ships, and one small boat for about four. A few small groups, such as the riders from Mdina, are drawn with extra figures so you can see them.": "Cada figura representa a unos <0>50</0> hombres, cada galera a unos cinco barcos y cada barca a unas cuatro. Algunos grupos pequeños, como los jinetes de Mdina, se dibujan con más figuras para que puedas verlos.",
+ "People at work in the camps and towns, gun crews and oxen are there for life and stand for no number.": "Las personas que trabajan en los campamentos y las ciudades, las dotaciones de los cañones y los bueyes están para dar vida y no representan ninguna cifra.",
  "Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep. North is at the top.": "Los hombres, los barcos y las murallas se dibujan mucho más grandes que en la realidad, y las colinas unas dos veces y media más empinadas. El norte está arriba.",
  "Blue coats and tall white caps: janissaries, the Sultan’s household infantry": "Casacas azules y gorros blancos altos: jenízaros, la infantería de la casa del sultán",
  "Gold and green: other Ottoman soldiers": "Oro y verde: otros soldados otomanos",
@@ -96,8 +97,9 @@
  "<0>Places.</0> The shoreline and hills come from modern height data, with later causeways removed. The walls are simplified, and where each body of men stood is an estimate.": "<0>Los lugares.</0> La costa y las colinas proceden de datos de altitud modernos, sin los terraplenes añadidos después. Las murallas están simplificadas, y la posición de cada cuerpo de tropas es una estimación.",
  "About the art": "Sobre el arte",
  "<0>The painter.</0> Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta.": "<0>El pintor.</0> Entre 1576 y 1581, de 11 a 16 años después del asedio, el pintor italiano Matteo Perez d’Aleccio lo pintó en las paredes de la sala del consejo del palacio del Gran Maestre, en La Valeta.",
- "<0>This picture.</0> This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.": "<0>Esta imagen.</0> Esta imagen es una obra nueva en ese estilo: una vista elevada del puerto, contornos a pincel en marrón y los pocos colores que se fijan sobre el enlucido de cal. No copia ninguna de sus escenas.",
+ "<0>This picture.</0> This picture is new work in that manner: a view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.": "<0>Esta imagen.</0> Esta imagen es una obra nueva en ese estilo: una vista del puerto, contornos a pincel en marrón y los pocos colores que se fijan sobre el enlucido de cal. No copia ninguna de sus escenas.",
  "<0>The edges.</0> At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.": "<0>Los bordes.</0> En los bordes la pintura se detiene y se ve el enlucido desnudo, con el dibujo en tiza roja y la cuadrícula con los que trabajaría un pintor.",
+ "<0>The star of stone.</0> For the fight at Fort St Elmo the picture changes to cut marble and brass, which is our own design too. About four weeks of nights are drawn as seven. The brass is not a real repair. It stands for the men the boats brought.": "<0>La estrella de piedra.</0> Para el combate en el fuerte de San Telmo, la imagen se convierte en mármol cortado y latón, que también es un diseño nuestro. Unas cuatro semanas de noches se dibujan como siete. El latón no es una reparación real. Representa a los hombres que traían las barcas.",
  "<0>The winners’ picture.</0> His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.": "<0>La imagen de los vencedores.</0> Sus pinturas se hicieron para los vencedores. Aquí no se usa ninguna imagen otomana del asedio, y el lado otomano de la historia se conoce sobre todo por órdenes y registros conservados en Estambul.",
  "Sources": "Fuentes",
  "The siege": "El asedio",
@@ -166,6 +168,7 @@
  "Fight the relief army, then go home.": "Combatir al ejército de socorro y volver a casa.",
  "Mustafa turned to fight and was driven back to the shore. A third of the knights, thousands of Maltese and at least 10,000 of the besiegers were dead.": "Mustafá dio la vuelta para combatir y fue rechazado hasta la orilla. Habían muerto un tercio de los caballeros, miles de malteses y al menos 10 000 sitiadores.",
  "Hold your strongest points as long as you can, until help arrives.": "Conservar tus puntos más fuertes todo el tiempo que puedas, hasta que llegue la ayuda.",
+ "The star is Fort St Elmo. By day the guns crack it. The brass that fills the cracks stands for the men the boats bring at night.": "La estrella es el fuerte de San Telmo. De día los cañones la agrietan. El latón que llena las grietas representa a los hombres que las barcas traen de noche.",
  "The Ottoman fleet": "La flota otomana",
  "Piyale Pasha": "Piyale Bajá",
  "Janissaries": "Jenízaros",
@@ -214,6 +217,5 @@
  "8,000 men land in the north": "8 000 hombres desembarcan en el norte",
  "The relief army is at Mdina": "El ejército de socorro está en Mdina",
  "The last fight, near Naxxar": "El último combate, cerca de Naxxar",
- "The fleet sails away": "La flota se marcha",
- "The star is Fort St Elmo. By day the guns crack it. The brass that fills the cracks stands for the men the boats bring at night.": "La estrella es el fuerte de San Telmo. De día los cañones la agrietan. El latón que llena las grietas representa a los hombres que las barcas traen de noche."
+ "The fleet sails away": "La flota se marcha"
 }

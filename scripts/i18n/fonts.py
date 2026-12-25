@@ -31,10 +31,12 @@ FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']),
             "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900']),
             # Power
             'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700']),
+            # The homepage
+            "'Young Serif'": ('serif', ['400']), "'Familjen Grotesk'": ('sans', ['400 700']),
             # Health Care
             "'Bricolage Grotesque'": ('sans', ['200 800']), "'Source Sans 3'": ('sans', ['200 900'])}
 # Headline faces whose range starts light: they still take the bold cut where a script has only two.
-DISPLAY = {"'Bricolage Grotesque'"}
+DISPLAY = {"'Bricolage Grotesque'", "'Young Serif'"}
 
 
 def numbers(spec):

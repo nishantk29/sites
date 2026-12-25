@@ -37,3 +37,6 @@
 .i18n-note a { display: inline-block; min-width: 44px; padding-block: var(--s3); }
 /* A translated footer link can be a very short word. */
 .nk-foot a { min-width: 44px; }
+/* German words are long; the homepage row of names gives each little room. */
+:lang(de) .jump span, :lang(es) .jump span { font-size: var(--fs-sub, 15px); line-height: 1.3; hyphens: auto; overflow-wrap: anywhere; }
+:lang(de) .jump, :lang(es) .jump { gap: var(--s2); padding-inline: var(--s1); }
