@@ -2232,6 +2232,24 @@
       "check": "sites/over-the-line/test/rows.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-250",
+      "rule": "Health Care says on every page that it covers the United States only, in the heading of each section page and at the end",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-251",
+      "rule": "Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
