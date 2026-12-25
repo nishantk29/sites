@@ -30,9 +30,9 @@ export function solve(L, { from = begin(L), want = (s) => s.done > 0, limit = 40
         step(L, s, MOVES[m]);
         for (const e of s.events) { if (e.k === 'bulb') seen.bulbs.add(e.i); if (e.k === 'glass') seen.glass.add(e.i); }
         if (s.falls > falls) { bad = true; break; }
-        if (want(s)) { const moves = [m]; for (let q = node; q.up; q = q.up) moves.push(q.m); return { moves: moves.reverse(), state: s, seen, n }; }
       }
       if (bad) continue;
+      if (want(s)) { const moves = [m]; for (let q = node; q.up; q = q.up) moves.push(q.m); return { moves: moves.reverse(), state: s, seen, n }; }
       const k = spot(s);
       if (been.has(k)) continue;
       been.add(k);
@@ -47,3 +47,20 @@ export function replay(L, moves, from = begin(L)) {
   for (const m of moves) for (let i = 0; i < HOLD; i++) step(L, s, MOVES[m]);
   return s;
 }
+
+// The whole of a level in one list of presses, boss and all, from a post (0 is the start).
+export function playThrough(L, post = 0) {
+  let from = begin(L, { post }), moves = [];
+  const on = (want, rate) => { const r = solve(L, { from, want, rate, limit: 600000 }); if (!r.moves) return false; moves = moves.concat(r.moves); from = r.state; return true; };
+  if (L.arena) {
+    if (!on((s) => s.boss.mode !== 'wait')) return null;
+    for (let hp = from.boss.hp - 1; hp >= 0; hp--) if (!on((s) => s.boss.hp === hp, bait(L))) return null;
+  }
+  return on((s) => s.done > 0) ? { moves, state: from } : null;
+}
+// Fighting the Bailiff: wait by a post until he is stuck in it, then get to him.
+export const bait = (L) => (s) => {
+  const b = s.boss, h = s.hero, near = Math.min(...L.arena.posts.map((p) => Math.abs(p - h.x)));
+  if (b.mode === 'stuck') return 2000 - Math.abs(b.x - h.x) + h.hp * 400;
+  return b.mode === 'drop' && b.post >= 0 ? 1000 + h.hp * 400 : -near + h.hp * 400 + s.t * 0.3;
+};
