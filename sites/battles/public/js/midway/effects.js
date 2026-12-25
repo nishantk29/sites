@@ -20,7 +20,7 @@ export function effectsOf({ ships, sea, air, duration }) {
   for (const [ids, t0, t1, rate] of GUNS) for (let i = 0; i < (t1 - t0) * rate; i++) {
     const t = t0 + (i + rand() * 0.8) / rate, u = air.byId.get(ids[Math.floor(rand() * ids.length)]), f = u.figures[Math.floor(rand() * u.figures.length)];
     const a = rand() * Math.PI * 2, r = 1.8 + rand() * 3; if (!flying(u, f, t)) continue;
-    air.place(u, f, t + 0.25, at); shells.push({ t, x: at[0] + Math.cos(a) * r, y: Math.max(1.2, at[1] + (rand() - 0.35) * 3), z: at[2] + Math.sin(a) * r, s: 0.55 + rand() * 0.5, seed: rand() });
+    air.place(u, f, t + 0.25, at); shells.push({ t, x: at[0] + Math.cos(a) * r, y: Math.max(1.2, at[1] + (rand() - 0.35) * 3), z: at[2] + Math.sin(a) * r, s: 0.36 + rand() * 0.4, seed: rand() });
   }
   // Bombs on the two islands, while the raid is overhead.
   const raid = Array.from({ length: 34 }, (_, i) => { const east = rand() > 0.6, a = rand() * Math.PI * 2, r = Math.sqrt(rand()); return { t: 21 + (i / 34) * 5 + rand() * 0.3, x: PLACES.midway.x + ((east ? 3 : -2.3) + Math.cos(a) * r * 2.1) * ISLE, z: PLACES.midway.z + (4.1 + Math.sin(a) * r * 1.35) * ISLE, s: 1.1 + rand() * 0.8, seed: rand() }; });

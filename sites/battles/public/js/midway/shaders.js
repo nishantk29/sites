@@ -103,7 +103,7 @@ export const SOLID_FS = `${HEAD}
 in vec3 vN; in vec3 vC; in vec3 vW; in vec3 vP; in float vY; flat in float vSpin; uniform float uLine, uFlat, uWarm; uniform vec4 uFires[5]; out vec4 o;
 void main(){
   bool prop=vC.z==0.&&vC.x>1.5&&vC.x<4.1&&vC.y>1.5; if(prop&&(uFlat>.5||uLine>0.)) discard;
-  if(uFlat>.5){ o=vec4(uInk*.7,.34*(1.-smoothstep(1.2,3.4,vY))); return; }
+  if(uFlat>.5){ if(vY<0.) discard; o=vec4(uInk*.7,.34*(1.-smoothstep(1.2,3.4,vY))); return; }
   if(vY<-.02) discard;
   if(uLine>0.){ o=vec4(uInk,1.); return; }
   if(prop){
@@ -164,7 +164,7 @@ in vec2 q; flat in vec4 vK; in float vH; uniform vec3 uFoam, uHor, uSunCol, uDee
 void main(){
   float kind=vK.x, age=vK.y, seed=vK.z, heat=vK.w; vec2 p=q; if(vH<0.) discard;
   float d=1e3, inner=1e3, lit=0.;
-  if(kind<1.5||kind>2.5){ float ragged=kind>3.5&&kind<4.5?.03*sin(atan(p.y,p.x)*11.+seed*40.):0.;
+  if(kind<1.5||kind>2.5){ float ragged=kind>3.5&&kind<4.5?.16*(noise(p*3.2+seed*50.)-.5):0.;
     // A clump of round lobes; each keeps part of its own edge as an inner curl.
     for(int i=0;i<7;i++){ float a=float(i)*.9+seed*7., h=hash(vec2(float(i),seed*91.)); vec2 m=i==0?vec2(0.):vec2(cos(a),sin(a))*(.42+.16*h); float r=i==0?.6:.3+.15*h;
       if(kind>.5&&kind<1.5){ m.y=m.y*.8-.05; }
@@ -189,7 +189,7 @@ void main(){
     a*=smoothstep(-.42,.12,p.y)*heat; edge*=smoothstep(-.1,.3,p.y); curl*=smoothstep(-.1,.2,p.y)*.6; }
   else if(kind<2.5){ c=mix(uFoam*mix(vec3(1.),uLight,.7),uShade,.3*step(s,-.12)); a*=1.-smoothstep(.8,1.,age); ink=mix(uShade,uInk,.6); }
   else if(kind<3.5){ c=mix(vec3(.83,.18,.09),vec3(.97,.55,.16),smoothstep(-.1,-.16,d)); c=mix(c,vec3(1.,.88,.55),smoothstep(-.34,-.4,d)); a*=1.-smoothstep(.5,1.,age); ink=vec3(.35,.06,.05); }
-  else if(kind<4.5){ c=mix(vec3(.1,.09,.11),vec3(.34,.31,.32)*mix(vec3(1.),uLight,.5),smoothstep(.02,.08,s)); c=mix(c,vec3(1.,.72,.28),heat); a*=(1.-smoothstep(.55,1.,age))*.94; }
+  else if(kind<4.5){ s+=.9*(noise(p*3.6+seed*31.)-.5); c=mix(vec3(.1,.09,.11),vec3(.27,.25,.26)*mix(vec3(1.),uLight,.5),smoothstep(.1,.16,s)); c=mix(c,vec3(1.,.72,.28),heat); a*=(1.-smoothstep(.55,1.,age))*.94; }
   // Foam: white claws with a blue shade under them.
   else { c=mix(uFoam*mix(vec3(1.),uLight,.6),mix(uShade,uDeep,.45),.6*step(p.y+.25*s,-.22)); a*=1.-smoothstep(.82,1.,age); ink=mix(uShade,uInk,.55); }
   // Smoke is one mass: its lobes are printed tone on tone, and only the young smoke by the fire keeps a firm line.

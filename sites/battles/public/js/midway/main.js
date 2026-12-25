@@ -7,7 +7,7 @@ import { cutBetween, viewAt } from './views.js';
 import { mountMoment, drawn } from '../engine/moment.js';
 import { glass } from './glass.js';
 
-// One camera runs through the whole battle (views.js). The player asks for its numbers one by one, x first, once a frame,
+// One camera runs through the whole battle (views.js). The player asks for its numbers one by one, once a frame,
 // and follows them a little late; so the camera is told where to be that much ahead, and is set down at once after a cut.
 let player, scene = null, at = null, was = NaN, asked = 0, pace = 0, clock = 0;
 const LATE = 1 / 1.2;
@@ -27,8 +27,9 @@ function aim() {
   if (cam) { here.yaw = cam.yaw + Math.atan2(Math.sin(here.yaw - cam.yaw), Math.cos(here.yaw - cam.yaw)); if (cut) Object.assign(cam, here); }
   was = t; asked = now; return here;
 }
+// `now` comes first and only marks the start of a frame: the player reads its old x before it asks for the new one.
 const shot = {};
-for (const name of ['x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => { if (name === 'x') at = aim(); return at[name]; } });
+for (const name of ['now', 'x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => { if (name === 'now') { at = aim(); return 0; } return at[name]; } });
 const shots = battle.CHAPTERS.map(() => shot);
 
 const clockEl = document.getElementById('hour');
