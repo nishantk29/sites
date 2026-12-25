@@ -9,7 +9,9 @@ import { phrases, thai, particle } from './phrases.js';
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
 const json = (p) => fetch(new URL(p, base)).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Polish never leaves a one-letter word (z, w, i) at the end of a line, so it is tied to the next one. A name in [[ ]] is looked up as it stands.
+const short = (s) => s.replace(/\[\[.+?\]\]|(^|[\s(„]|&nbsp;)([aiouwz]) (?=\S)/giu, (all, before, word) => (word ? `${before}${word}&nbsp;` : all));
+const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return lang === 'pl' ? short(short(out)) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');

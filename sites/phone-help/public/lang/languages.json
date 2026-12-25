@@ -19,6 +19,7 @@
   { "code": "ja", "name": "日本語", "english": "Japanese", "dir": "ltr", "voice": "ja-JP", "font": "han", "own": true },
   { "code": "ko", "name": "한국어", "english": "Korean", "dir": "ltr", "voice": "ko-KR", "font": "han", "own": true },
   { "code": "it", "name": "Italiano", "english": "Italian", "dir": "ltr", "voice": "it-IT", "font": "latin", "own": true },
+  { "code": "pl", "name": "Polski", "english": "Polish", "dir": "ltr", "voice": "pl-PL", "font": "latin", "own": true },
   { "code": "th", "name": "ไทย", "english": "Thai", "dir": "ltr", "voice": "th-TH", "font": "thai", "own": true },
   { "code": "fa", "name": "فارسی", "english": "Persian", "dir": "rtl", "voice": "fa-IR", "font": "arabic", "own": true },
   { "code": "vi", "name": "Tiếng Việt", "english": "Vietnamese", "dir": "ltr", "voice": "vi-VN", "font": "latin", "own": true },
