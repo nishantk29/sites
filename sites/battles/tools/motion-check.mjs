@@ -29,7 +29,8 @@ const STEPPED = () => {
   performance.now = () => window.__now;
   window.__step = (n, ms) => { for (let i = 0; i < n; i++) { window.__now += ms; for (const cb of window.__q.splice(0)) cb(window.__now); } };
 };
-const seek = (page, t) => page.evaluate((t) => { const s = document.getElementById('scrub'); s.value = String(t); s.dispatchEvent(new Event('input', { bubbles: true })); }, t);
+// The slider moves in tenths of a second, which makes a film stutter, so go through the player and only pause with the slider.
+const seek = (page, t) => page.evaluate((t) => { if (window.battle && !window.battle.playing) return window.battle.seek(t); const s = document.getElementById('scrub'); s.value = String(t); s.dispatchEvent(new Event('input', { bubbles: true })); }, t);
 const open = async (chromium, base, slug, [w, h]) => {
   const browser = await chromium.launch(LAUNCH);
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: process.env.SCHEME || 'light', deviceScaleFactor: 1 });
