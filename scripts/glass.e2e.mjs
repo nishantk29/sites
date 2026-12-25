@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pw = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 // Reelmap is built first (npm run build in its folder); the others are served as they are, and Manuals by its own Worker.
 const home = (s) => ['public', 'dist/public'].map((d) => path.join(ROOT, 'sites', s, d)).find((d) => fs.existsSync(path.join(d, 'ds/css/glass.css')) && (s === 'manuals' || fs.existsSync(path.join(d, 'index.html'))));
-const GLASS = ['nyc-trains', 'battles', 'power', 'over-the-line', 'reelmap', 'manuals', 'health-care'], only = process.argv[2], at = process.env.GLASS_URL, sites = at ? [only] : GLASS.filter((s) => (!only || s === only) && home(s));
+const GLASS = ['nyc-trains', 'battles', 'power', 'over-the-line', 'reelmap', 'manuals', 'health-care', 'phone-help'], only = process.argv[2], at = process.env.GLASS_URL, sites = at ? [only] : GLASS.filter((s) => (!only || s === only) && home(s));
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2' };
 const STEPS = 24, NEED = 4.5;
 
