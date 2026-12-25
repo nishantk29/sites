@@ -1,11 +1,15 @@
 // Red Cliffs' art: the river at night, seen from close to the water. A low moon and its road of light, cloud, blue
 // hills, the red cliff, mist; ships with decks, oars, sails, lanterns and crews; fire that climbs, throws embers and
 // lights everything near it; and a grey wet morning on the road to Huarong. The colours are the black, vermilion and
-// gold of Han lacquer. No library. shaders.js holds the paint, shapes.js the shapes, scene.js says what is where.
+// gold of Han lacquer. No library. shaders.js and soft.js hold the paint, shapes.js, figures.js and land.js the shapes,
+// scene.js and fleet.js say what is where.
 // `lesson.mode` plays one of the two "what if" versions: the wind turned, or the ships lying apart.
 import { RIVER } from './battle.js';
-import { LIGHTS, ENV_VS, ENV_FS, MESH_VS, MESH_FS, SOFT_VS, SOFT_FS, SHADE_FS } from './shaders.js';
-import { TOWER, COVERED, SKIFF, FIRESHIP, MAN, HORSE, TENT, LAND } from './shapes.js';
+import { LIGHTS, ENV_VS, ENV_FS, MESH_VS, MESH_FS } from './shaders.js';
+import { SOFT_VS, SOFT_FS, SHADE_FS } from './soft.js';
+import { TOWER, COVERED, SKIFF, FIRESHIP, TENT } from './shapes.js';
+import { MAN, MAN_FAR, HORSE, HORSE_FAR } from './figures.js';
+import { LAND, CROW, ROPE } from './land.js';
 import { stage, WAKE } from './scene.js';
 export { lesson } from './scene.js';
 
@@ -52,8 +56,8 @@ export function create(canvas, army) {
     const set = { vao, buf, data, n: 0, wet, verts: geometry.length / 7, add(...v) { if (set.n < capacity) data.set(v, set.n++ * 16); } };
     return set;
   }
-  const sets = { tower: solid(TOWER, 60), covered: solid(COVERED, 170), skiff: solid(SKIFF, 60), fireship: solid(FIRESHIP, 12), men: solid(MAN, 900, false),
-    horses: solid(HORSE, 40, false), tents: solid(TENT, 60, false), land: solid(LAND, 1) };
+  const sets = { tower: solid(TOWER, 60), covered: solid(COVERED, 170), skiff: solid(SKIFF, 60), fireship: solid(FIRESHIP, 12), men: solid(MAN, 320, false), menFar: solid(MAN_FAR, 900, false),
+    horses: solid(HORSE, 40, false), horsesFar: solid(HORSE_FAR, 40, false), tents: solid(TENT, 60, false), land: solid(LAND, 1), crows: solid(CROW, 12, false), ropes: solid(ROPE, 4, false) };
   const solids = Object.values(sets);
 
   const MAX = 4200, raw = new Float32Array(MAX * 8), sorted = new Float32Array(MAX * 8), depth = new Float32Array(MAX), order = new Uint16Array(MAX);
@@ -65,7 +69,7 @@ export function create(canvas, army) {
   const soften = { count: 0, puff(x, y, z, size, seed, power, kind, stretch = 1) { if (power > 0.004 && soften.count < MAX) raw.set([x, y, z, size, seed, power, kind, stretch], soften.count++ * 8); } };
   const lights = new Float32Array(LIGHTS * 4);
   const compose = stage(army, sets, soften, lights);
-  let look = { blaze: 0, dawn: 0, wind: [0, -1] };
+  let look = { blaze: 0, dawn: 0, wind: [0, -1], moon: [1, 0.09, 0] };
 
   function sort(eye, forward) {
     const count = soften.count;
@@ -93,7 +97,7 @@ export function create(canvas, army) {
       gl.uniform1f(prog.at('time'), clock % 1000);
       gl.uniform4fv(prog.at('lights'), lights);
       gl.uniform2fv(prog.at('wind'), look.wind);
-      gl.uniform1f(prog.at('dawn'), look.dawn);
+      gl.uniform1f(prog.at('dawn'), look.dawn); gl.uniform3fv(prog.at('moon'), look.moon);
     };
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -132,5 +136,5 @@ export function create(canvas, army) {
     gl.depthMask(true); gl.bindVertexArray(null);
   }
   // Phones draw fewer points than they show, to keep the water and fire moving smoothly.
-  return { draw, maxRatio: 1.5, counts: () => ({ soft: soften.count, ships: sets.tower.n + sets.covered.n + sets.fireship.n, men: sets.men.n + sets.horses.n }) };
+  return { draw, maxRatio: 1.5, counts: () => ({ soft: soften.count, ships: sets.tower.n + sets.covered.n + sets.fireship.n, men: sets.men.n + sets.menFar.n + sets.horses.n + sets.horsesFar.n }) };
 }

@@ -3,16 +3,17 @@
 import { mountPlayer } from '../engine/player.js';
 import { readAlong, mountOpening } from '../engine/lessons.js';
 import { chapterAt, buildArmy } from '../engine/timeline.js';
-import { steer } from './views.js';
+import { steer, VIEWS } from './views.js';
 import * as battle from './battle.js';
 import * as art from './night.js';
 import { mountMoment } from '../engine/moment.js';
 import { qiangjin } from './qiangjin.js';
 
-// The camera's path is in views.js: near the water, on one thing at a time. The first row here is the wide opening
-// shot, which stands far enough back to hold both fleets before the camera comes down to them.
+// The camera's path is in views.js: near the water, on one thing at a time. It opens low behind Cao Cao's fleet,
+// looking down the channel, with both fleets in the picture. The row here is the widest view the reader can pull back
+// to, which holds both fleets from above; `whole` is where the camera starts, the opening view itself.
 const WIDE = [{ x: 0, z: -3, dist: 190, yaw: 0.14, pitch: 0.5 }];
-const whole = { now: 0, x: 0, z: -4, dist: 160, yaw: -0.15, pitch: 0.34 };
+const whole = { now: 0, x: VIEWS[0][2], z: VIEWS[0][3], dist: VIEWS[0][4], yaw: VIEWS[0][5], pitch: VIEWS[0][6] };
 const still = matchMedia('(prefers-reduced-motion: reduce)'), seen = {}, shot = {};
 let player;
 // The player asks a shot for its numbers one by one, once a frame, and eases towards them. `now` comes first and only
@@ -26,7 +27,7 @@ const tall = () => field.clientWidth < field.clientHeight * 0.9;
 // Names would crowd a narrow picture, so a phone starts without them (the opening shows them until the battle starts).
 const quiet = innerWidth < 600 || tall();
 if (quiet) document.getElementById('names').checked = false;
-player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.09, closest: 9 });
+player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.05, closest: 9, farthest: WIDE[0].dist });
 readAlong({ player, chapters: battle.CHAPTERS });
 // Chapter 5 is drawn a second time, as gold cut into black lacquer. The two "what if" versions end differently, so they keep the night.
 mountMoment({ player, ...battle.MOMENT, when: () => !art.lesson.mode, art: qiangjin });

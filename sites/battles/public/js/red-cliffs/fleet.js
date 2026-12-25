@@ -4,7 +4,7 @@
 import { place, poseAt } from '../engine/timeline.js';
 import { RIVER } from './battle.js';
 import { LIT, LOADED, GLOW, WAKE, DUST, ramp } from './scene.js';
-import { STAND, ROW, DRUM, LIE, SWIM, RUN } from './march.js';
+import { STAND, ROW, DRUM, LIE, SWIM, RUN, AIM, FIGHT } from './march.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v)), spot = [0, 0];
 const turnTo = (from, to, by) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * by;
@@ -15,10 +15,14 @@ export function moor(unit) {
   const ranks = unit.side === 'cao' ? 3 : 2, order = unit.figures.map((f, i) => i).sort((a, b) => unit.figures[a].u - unit.figures[b].u || unit.figures[a].v - unit.figures[b].v);
   const cols = Math.ceil(order.length / ranks);
   order.forEach((i, k) => { const f = unit.figures[i]; f.along = (Math.floor(k / ranks) + 0.5) / cols - 0.5; f.rank = (k % ranks) - (ranks - 1) / 2; });
+  // The ships that meet bow to bow in the first clash: the ones nearest the middle of each fleet that live through it.
+  unit.duel = unit.figures.map((f, i) => i).filter((i) => unit.figures[i].falls > 30).sort((a, b) => Math.hypot(unit.figures[a].u, unit.figures[a].v) - Math.hypot(unit.figures[b].u, unit.figures[b].v)).slice(0, unit.side === 'cao' ? 2 : 1);
 }
+// Where they lie locked: place and heading. Two of Cao Cao's on one of Zhou Yu's, bow against bow and bow into her side.
+const MET = { cao: [[-1.85, 0.25, 0.1], [0.3, -1.5, 0.95]], allies: [[1.1, 0.55, Math.PI - 0.12]] };
 
 export function fleets(unit, st, sets) {
-  const { t, clock, mode, wind, puff, burn, crew } = st, { tower, covered, skiff, fireship, men } = sets;
+  const { t, clock, mode, wind, puff, burn, crew } = st, { tower, covered, skiff, fireship, men, ropes } = sets;
   const cao = unit.side === 'cao', fire = unit.kind === 'fireship', side = cao ? 4 : 5;
   unit.figures.forEach((f, i) => {
     // What if: with the wind turned the fire ships make no headway and nothing else moves on; with the ships lying
@@ -54,9 +58,16 @@ export function fleets(unit, st, sets) {
     if (pace > 0.05 && Math.hypot(dx, dz) > 0.01) turn = turnTo(turn, Math.atan2(dz, dx), Math.min(1, pace * 1.6));
     turn += f.jx * (0.06 + pose.wild * 2.6) * (1 - moored * 0.6) + Math.sin(clock * 0.5 + f.phase) * (0.02 + pose.wild * 0.5);
     if (pose.wild > 0 && !fallen) { x += Math.sin(clock * 0.9 + f.phase) * pose.wild * 1.1; z += Math.cos(clock * 0.7 + f.phase * 2) * pose.wild * 0.8; }
+    const met = fire ? -1 : unit.duel.indexOf(i), held = met >= 0 && !mode ? st.duel : 0;
+    // The water round them is cleared, and a ship that would lie across the reader's view gives way.
+    if (st.duel > 0 && met < 0) {
+      const d = Math.hypot(x, z) || 1, out = Math.max(0, 7 - d) * st.duel; x += (x / d) * out; z += (z / d) * out;
+      const ex = x - st.eye[0], ez = z - st.eye[2], e = Math.hypot(ex, ez) || 1, give = Math.max(0, 5 - e) * st.duel; x += (ex / e) * give; z += (ez / e) * give;
+    }
+    if (held > 0) { const [mx, mz, ma] = MET[unit.side][met]; x += (mx - x) * held; z += (mz - z) * held + Math.sin(clock * 1.3 + met) * 0.04; turn = turnTo(turn, ma, held); pace *= 1 - held; }
     // A strip of water either side of the middle line keeps every hull off the bank.
     const mid = RIVER.mid(x); z = Math.min(mid + RIVER.half - 1.2, Math.max(mid - RIVER.half + 1.2, z));
-    const big = !fire && f.luck < (cao ? 0.22 : 0.3), size = fire ? 2.8 : big ? 3 : 2.5 + f.luck * 0.3;
+    const big = !fire && (f.luck < (cao ? 0.22 : 0.3) || (met >= 0 && !cao)), size = fire ? 2.8 : big ? 3 : 2.5 + f.luck * 0.3;
     const gone = mode === 'wind' && fire ? ramp(t, 68 + f.luck * 3, 7) : fallen ? clamp((t - f.falls) / 9) : 0;
     const wave = Math.sin(clock * 1.25 + f.phase + x * 0.2), way = fallen ? 0 : pace;
     // Under way a hull lifts its bow, works in the swell and leans to the wind; moored, it only rides.
@@ -70,8 +81,9 @@ export function fleets(unit, st, sets) {
     const lamp = aflame > 0.05 || fallen ? 0 : 0.75 + 0.2 * Math.sin(clock * 3 + f.phase);
     // The mast burns through and comes down a few seconds after she catches.
     const mast = fallen ? ramp(t, f.falls + 1 + f.luck * 3, 3.5) : mode === 'wind' && fire ? ramp(t, 62 + f.luck * 4, 4) : 0;
-    const set = loaded ? fireship : big ? tower : covered;
-    set.add(x, y, z, f.phase, turn, size * (1 - gone * 0.1), fire && t > LOADED ? 2 : cao ? 0 : 1, way, clamp(aflame), roll, pitch, moored * (1 - way), mast, f.luck, 0, lamp);
+    // Huang Gai's ships are open boats from the start; the heap of reeds grows on their decks while they are filled.
+    const set = fire ? fireship : big ? tower : covered;
+    set.add(x, y, z, f.phase, turn, size * (1 - gone * 0.1), fire ? 2 : cao ? 0 : 1, way, clamp(aflame), roll + held * (met ? 0.05 : -0.04), pitch, Math.max(moored * (1 - way), held * 0.6), mast, f.luck, fire ? ramp(t, LOADED - 5, 5) : 0, lamp);
     if (!fallen && pace > 0.12) {
       puff(x - hx * size * 0.95, 0.04, z - hz * size * 0.95, size * 0.42, turn, pace * (fire ? 1 : 0.75), WAKE, 3.2);
       // The bow wave: foam thrown off the stem, more of it the faster she goes.
@@ -88,7 +100,14 @@ export function fleets(unit, st, sets) {
     // On Cao Cao's ships some men lie where they dropped: his army was tired and sick before the fight.
     if (!fallen && aflame < 0.3) {
       const busy = way > 0.1 || (t > 15 && t < 27);
-      if (loaded) { crew(x, y, z, turn, size, 0.4, 0.1, 0, 5, STAND, f); crew(x, y, z, turn, size, -0.42, 0.1, 0.03, 5, STAND, f); }
+      if (held > 0.5) {
+        // Locked together: spears and shields at the bow, crossbows along the rail, a grapnel thrown across.
+        const d = big ? 0.2 : 0.1;
+        crew(x, y, z, turn, size, 0.36, big ? 0.1 : d, 0.05, side, FIGHT, f); crew(x, y, z, turn, size, 0.3, big ? 0.1 : d, -0.06, side, FIGHT, f); crew(x, y, z, turn, size, 0.2, d, 0.09, side, FIGHT, f, 0.5);
+        crew(x, y, z, turn, size, 0.1, big ? 0.3 : 0.2, 0.05, side, AIM, f, 0.2); crew(x, y, z, turn, size, -0.05, big ? 0.3 : 0.2, -0.05, side, AIM, f, -0.2); crew(x, y, z, turn, size, -0.22, big ? 0.3 : 0.1, 0.06, side, AIM, f);
+        if (big) { crew(x, y, z, turn, size, 0.075, 0.2, 0, side, DRUM, f); crew(x, y, z, turn, size, -0.14, 0.39, 0.03, side, STAND, f); crew(x, y, z, turn, size, 0.24, 0.2, -0.1, side, AIM, f, -0.3); }
+        if (!cao) for (const [ya, len, up] of [[0.25, 1.5, 0.12], [-0.5, 1.7, -0.05]]) ropes.add(x + hx * size * 0.42, y + size * 0.24, z + hz * size * 0.42, 0, turn + ya, len, 8, 0, 0, 0, up, 0, 0, 0, 0, 0);
+      } else if (loaded) { crew(x, y, z, turn, size, 0.4, 0.1, 0, 5, STAND, f); crew(x, y, z, turn, size, -0.42, 0.1, 0.03, 5, STAND, f); }
       else if (big) {
         crew(x, y, z, turn, size, 0.075, 0.2, 0, side, busy ? DRUM : STAND, f);
         crew(x, y, z, turn, size, 0.25, 0.2, 0.09, side, STAND, f, 1.2); crew(x, y, z, turn, size, -0.3, 0.2, -0.1, side, STAND, f, -1.4);
@@ -107,7 +126,7 @@ export function fleets(unit, st, sets) {
       const since = t - f.falls + 2.5;
       for (let k = 0; k < 3; k++) {
         const a = f.phase + k * 2.1, r = 0.9 + Math.min(6, since * 0.35) + k * 0.4;
-        men.add(x + Math.cos(a) * r * 0.6, -0.2, z - 0.5 - Math.abs(Math.sin(a)) * r, f.phase + k, -1.6 + Math.cos(a) * 0.5, 0.36, 4, 0, 0, 0, 0, 0, 0, f.luck, SWIM, clock * 4 + k);
+        men.add(x + Math.cos(a) * r * 0.6, -0.03, z - 0.5 - Math.abs(Math.sin(a)) * r, f.phase + k, -1.6 + Math.cos(a) * 0.5, 0.36, 4, 0, 0, 0, 0, 0, 0, f.luck, SWIM, clock * 4 + k);
       }
       const leap = (clock * 0.45 + f.luck) % 1;
       men.add(x + hz * (0.4 + leap * 0.9), size * 0.2 * (1 - leap * leap) + 0.25 * Math.sin(Math.PI * leap), z - hx * (0.4 + leap * 0.9), f.phase, turn - 1.57, 0.34, 4, 0, 0, leap * 1.2, 0, 0, 0, f.luck, RUN, clock * 9);
