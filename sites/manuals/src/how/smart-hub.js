@@ -1,0 +1,35 @@
+export default {
+  slug: 'smart-hub',
+  name: 'a smart hub',
+  title: 'Smart hub',
+  group: 'smarthome',
+  categories: ['Smart hub'],
+  label: 'A smart home hub with its layers lifted apart: lid with a light ring, radio board with three antennas, main board, and a tray with a network socket and a power socket.',
+  lead: 'Small sensors and bulbs often skip Wi-Fi, because it would drain a coin battery. They use slower, simpler radios instead. The hub speaks those radios on one side and your home network on the other.',
+  steps: [
+    ['Lid and light', 'The case is plastic, because metal would block the radios. The light shows whether the hub is online.'],
+    ['Radios', 'One chip and one antenna for each kind of signal, such as Zigbee, Z-Wave or Thread. The antennas are bent tracks of copper on the board.'],
+    ['Main board', 'A small computer that remembers your devices and your rules: if this door opens after dark, turn on that lamp. Some hubs do this by themselves. Others have to ask a server.'],
+    ['Network socket', 'Links the hub to the router, so your phone can reach it. Some hubs use Wi-Fi for this and have no socket.'],
+    ['Power socket', 'The hub has to be on all the time. If it is off, the sensors have nobody to report to.'],
+  ],
+  wrong: 'If a device drops off',
+  fixes: [
+    ['One far device keeps dropping', 'Put a smart plug that uses the same radio halfway. Anything that is plugged in passes messages along, but battery sensors do not.', 2],
+    ['Many devices are slow or drop', 'Move the hub a few feet from the Wi-Fi router. Zigbee, Thread and Wi-Fi share the same band and can talk over each other.', 4],
+    ['Everything stopped at once', 'Check its light, then unplug it for ten seconds. If it comes back but the app does not, the maker\'s service may be down.', 1],
+  ],
+  history: [
+    ['1975', 'X10 let one control box switch lamps all over a house, by sending signals through the wiring in the walls. A neighbor\'s box could switch them too.'],
+    ['Early 2000s', 'Zigbee and Z-Wave moved the signals to radio, and let each device pass messages on to the next.'],
+    ['2012', 'After a power cut wrecked a family house in Colorado, its owner started SmartThings. About 5,700 people paid for the first hubs on Kickstarter.'],
+  ],
+  others: 'Many smart speakers and some Wi-Fi routers have these radios inside and can do the job of a hub. Matter is a newer set of rules meant to let devices from different makers work with any of them.',
+  sources: [
+    ['How-To Geek: what is a smart home hub?', 'https://www.howtogeek.com/730617/what-is-a-smart-home-hub/'],
+    ['The Home Depot: choosing a hub', 'https://www.homedepot.com/c/ab/smart-home-hub-buying-guide/9ba683603be9fa5395fab901734e46e4'],
+    ['Homey: fixing a weak Zigbee network', 'https://homey.app/en-ae/wiki/troubleshooting-zigbee-how-to-fix-connections/'],
+    ['Canonical: how the smart home started', 'https://canonical.com/blog/the-evolution-of-the-smart-home-how-it-started-part-1'],
+    ['SmartThings: the first ten years', 'https://blog.smartthings.com/roundups/celebrating-10-years-of-smartthings/'],
+  ],
+};

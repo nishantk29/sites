@@ -1,0 +1,56 @@
+{
+ "id": "sub:J24",
+ "story": [
+  [
+   "A street of states",
+   "Alabama Avenue is one of a group of East New York avenues named for states. Georgia, Louisiana, Pennsylvania, New Jersey and Vermont are nearby. John Pitkin, a merchant from Connecticut, began building the neighborhood in 1835. Nobody seems to know why these states were picked.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Older than the subway",
+   "Trains first came here on September 5, 1885, when the Brooklyn Elevated Railway was extended to this stop. About 1,500 people used it that first morning. A century later it was one of the quietest stations in the system, with only 321 paying riders on a typical weekday in 1985.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The track that never came",
+   "Look up and you can see a steel trackway rising above the station. No regular track was ever put there. It was probably meant for express trains that would pass over the platform, but nobody is certain.",
+   [
+    "subway",
+    "secrets"
+   ]
+  ],
+  [
+   "Farm windows",
+   "The colored glass on the platform shows the countryside. Scott Redden filled it with red barns, roosters, blue trees and a yellow truck on a country road. He made it in 2007 and left it untitled.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, East New York, 2024",
+   "https://forgotten-ny.com/2024/12/east-new-york"
+  ],
+  "wiki": [
+   "Wikipedia, Alabama Avenue station",
+   "https://en.wikipedia.org/wiki/Alabama_Avenue_station"
+  ],
+  "subway": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "secrets": [
+   "Secrets of the Subway, BMT Jamaica Line, 2020",
+   "https://secretsofthesubway.com/2020/08/26/jz-bmt-jamaica-line"
+  ],
+  "art": [
+   "MTA Arts & Design, Untitled by Scott Redden",
+   "https://mta.info/agency/arts-design/collection/untitled-redden"
+  ]
+ }
+}

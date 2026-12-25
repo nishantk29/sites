@@ -1,0 +1,35 @@
+{
+ "id": "sub:S23",
+ "story": [
+  [
+   "From Frenchtown to Grant",
+   "Many French immigrants lived here in the 1800s, and the place was called Frenchtown. It was renamed for Ulysses S. Grant, the Civil War general who became president.",
+   [
+    "town",
+    "fny"
+   ]
+  ],
+  [
+   "Moving the tracks",
+   "Trains crossed the streets at ground level here until the 1960s. Work to end that began in 1964. Crews moved the tracks onto South Railroad Avenue and shifted the station while they worked. Semler’s Hotel, a local landmark beside the tracks, was torn down in 1965.",
+   [
+    "wiki",
+    "town"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Grant City station",
+   "https://en.wikipedia.org/wiki/Grant_City_station"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 2",
+   "https://forgotten-ny.com/?p=24839"
+  ],
+  "town": [
+   "Forgotten New York, Grant City and New Dorp",
+   "https://forgotten-ny.com/?p=4169"
+  ]
+ }
+}

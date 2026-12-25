@@ -100,12 +100,12 @@ const trainsOf = (s) => [...new Set(s.platforms.flatMap((p) => p.trains.split(' 
 function stationsPage() {
   const told = STATIONS.filter((s) => s.story);
   const busiest = told.filter((s) => s.rank <= 9 && s.id !== 'sub:A27').sort((a, b) => a.rank - b.rank).slice(0, 6);
-  const row = (s) => `<li><a href="/learn/stations/${s.slug}">${whole(s.name)} <small>${trainsOf(s)}${s.story ? ', story' : ''}</small></a></li>`;
+  const row = (s) => `<li><a href="/learn/stations/${s.slug}">${whole(s.name)} <small>${trainsOf(s)}${s.story && told.length < STATIONS.length ? ', story' : ''}</small></a></li>`;
   const group = (b) => {
     const here = STATIONS.filter((s) => s.borough === b).sort((x, y) => x.name.localeCompare(y.name, 'en', { numeric: true }));
     return `<details class="stops"><summary>${b === 'Bronx' ? 'The Bronx' : b} <small>${here.length} stops</small></summary><ul>${here.map(row).join('')}</ul></details>`;
   };
-  const body = `<div class="learn-hero"><h1>Every subway stop</h1><p>Find out when a stop opened, which trains stop there and what art is on its walls. ${told.length} of the ${STATIONS.length} have a story too, and more are coming.</p></div>
+  const body = `<div class="learn-hero"><h1>Every subway stop</h1><p>Find out when a stop opened, which trains stop there and what art is on its walls. ${told.length === STATIONS.length ? `All ${STATIONS.length} have a story too.` : `${told.length} of the ${STATIONS.length} have a story too, and more are coming.`}</p></div>
 <label class="stop-find" hidden>Find a stop<input type="search" autocomplete="off" enterkeyhint="search" placeholder="Bedford Av"></label>
 <p class="note stop-none" role="status"></p>
 <ul class="signs stops-busy">${busiest.map((s) => `<li><a class="sign" style="--tile:${tileOf(s)}" href="/learn/stations/${s.slug}"><span>${whole(s.name)}</span></a></li>`).join('')}</ul>

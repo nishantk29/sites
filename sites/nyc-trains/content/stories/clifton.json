@@ -1,0 +1,37 @@
+{
+ "id": "sub:S28",
+ "story": [
+  [
+   "Vanderbilt’s Landing",
+   "This was once the north end of the line. The stop opened on April 23, 1860, as Vanderbilt’s Landing, and passengers changed here for ferries to Manhattan. A new terminal at St. George took over that job on March 7, 1886.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Doors that stay shut",
+   "The platform curves, which leaves a wide gap beside trains to St. George. Because of the gap, some doors on those trains stay closed here.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The train shop",
+   "The line’s train yard is right beside the station, next to the northbound track. Most of the work to keep the railway’s cars running is done at the Clifton Car Shop.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Clifton station",
+   "https://en.wikipedia.org/wiki/Clifton_station_(Staten_Island_Railway)"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 1",
+   "https://forgotten-ny.com/?p=20889"
+  ]
+ }
+}

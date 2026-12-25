@@ -1,0 +1,35 @@
+{
+ "id": "sub:S19",
+ "story": [
+  [
+   "The name",
+   "Kill is an old Dutch word for a creek or channel. The village took the name Great Kills in 1865, after the streams here. It had been known as Giffords, after Daniel Gifford, a road surveyor. Giffords Lane, beside the station, still has his name.",
+   [
+    "parks",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Springs and quicksand",
+   "Rebuilding the station in the early 1930s was hard. The aim was to stop trains and street traffic from crossing at the same level. Crews had to dig 30 feet down to get clear of underground springs and deep quicksand. The work was finished by 1933.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Great Kills station",
+   "https://en.wikipedia.org/wiki/Great_Kills_station"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 3",
+   "https://forgotten-ny.com/2007/01/stations-of-the-staten-island-railroad-part-3/amp"
+  ],
+  "parks": [
+   "NYC Parks, Crescent Beach Park history",
+   "https://www.nycgovparks.org/parks/crescent-beach-park/history"
+  ]
+ }
+}

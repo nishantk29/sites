@@ -1,0 +1,35 @@
+export default {
+  slug: 'monitor',
+  name: 'a monitor',
+  title: 'Monitor',
+  group: 'computers',
+  categories: ['Monitor'],
+  label: 'A computer monitor pulled apart from front to back: panel with a close look at its colored stripes, light sheet, control board, power board, and the back cover on its stand.',
+  lead: 'A white light shines all the time behind the picture. In front of it are millions of tiny shutters, and the monitor opens each one just enough to make the color of that dot.',
+  steps: [
+    ['Panel', 'Each dot is three stripes: red, green and blue. In each stripe, liquid crystals twist to let light through or hold it back. A full HD screen has about six million stripes.'],
+    ['Light', 'A row of white LEDs along an edge shines into a clear plate. The plate and the sheets on it spread the light evenly over the whole screen.'],
+    ['Control board', 'Your cables plug in here. A chip takes the picture from the computer and works out how far to open each shutter, 60 times a second or more.'],
+    ['Power board', 'Turns the power from the wall into the low voltages the rest needs. In many monitors this is a separate brick on the cord instead.'],
+    ['Stand', 'Holds it at eye level. Most come off, and leave four screw holes in a square that fit almost any wall mount or arm.'],
+  ],
+  wrong: 'If the picture is wrong',
+  fixes: [
+    ['It says there is no signal', 'Press the monitor\'s own button and pick the socket your cable is in. Then push both ends of the cable in again.', 3],
+    ['It flickers or looks blurry', 'In the computer\'s display settings, choose the size marked as recommended and a refresh rate that the monitor supports. Then try another cable.', 1],
+    ['It shuts off by itself', 'Plug it straight into the wall, not a power strip, and clear the dust from its vents. A brick that gets very hot needs replacing.', 4],
+  ],
+  history: [
+    ['1960s', 'A team at RCA in New Jersey, George Heilmeier among them, made the first displays from liquid crystals.'],
+    ['1972', 'The Tektronix 4010 put a glass picture tube in front of many people who worked on computers.'],
+    ['Mid-1990s', 'Flat monitors went on sale by themselves, at high prices.'],
+    ['2003', 'Flat monitors outsold tubes for the first time.'],
+  ],
+  others: 'An OLED monitor has no light behind it. Each dot makes its own, so black is truly black. A TV has the same parts plus a tuner, speakers and a computer of its own.',
+  sources: [
+    ['TechSpot: anatomy of a monitor', 'https://www.techspot.com/news/86393-anatomy-monitor.html'],
+    ['BGR: common monitor problems', 'https://bgr.com/2191171/common-monitor-problems-ways-fix-them/'],
+    ['SRI: the liquid crystal display', 'https://www.sri.com/hoi/liquid-crystal-display/'],
+    ['Wikipedia: computer monitor', 'https://en.wikipedia.org/wiki/Computer_monitor'],
+  ],
+};

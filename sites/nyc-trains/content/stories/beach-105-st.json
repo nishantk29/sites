@@ -1,0 +1,53 @@
+{
+ "id": "sub:H14",
+ "story": [
+  [
+   "Seaside",
+   "The other name here is Seaside. It comes from the Seaside House, one of the first resorts in the Rockaways, which opened in 1856. Guests had to come by boat, or by carriage from Far Rockaway. People began calling the whole area Seaside.",
+   [
+    "fny",
+    "nysub"
+   ]
+  ],
+  [
+   "Two fires",
+   "A railroad stop called Seaside opened in 1880 and was replaced by a new one in 1888. That one burned down on September 20, 1892. The next was built the same year, and it burned on August 29, 1893. The railroad built yet another in 1894.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Up in the air",
+   "The tracks were lifted off the ground in 1942, and the subway took over the station in 1956. The hall below the platforms is decorated in white and powder blue.",
+   [
+    "wiki",
+    "nysub"
+   ]
+  ],
+  [
+   "Life under water",
+   "Callie Hirsch filled the glass panels with strange sea creatures in 2011. As a child she loved to watch the family fish tank, which held creatures taken from the ocean. As a teenager she took up sailing and scuba diving.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Rockaway Freeway, 2018",
+   "https://forgotten-ny.com/2018/05/rockaway-freeway-queens"
+  ],
+  "nysub": [
+   "nycsubway.org, IND Rockaway Line",
+   "https://www.nycsubway.org/wiki/IND_Rockaway_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Beach 105th Street station",
+   "https://en.wikipedia.org/wiki/Beach_105th_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Vast",
+   "https://mta.info/agency/arts-design/collection/vast"
+  ]
+ }
+}

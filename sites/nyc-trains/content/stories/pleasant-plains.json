@@ -1,0 +1,41 @@
+{
+ "id": "sub:S14",
+ "story": [
+  [
+   "The railroad came first",
+   "The neighborhood grew up along Amboy Road after the trains arrived in 1860. Electric lights were added to the station and its signals in 1913.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "The orphanage branch",
+   "South of the station, a branch line once split off to the Mount Loretto Children’s Home. It was built in 1891 to bring in materials for the big buildings there. Every third Sunday, a special train ran from St. George so that relatives could visit. Those trains ended in 1939.",
+   [
+    "spur"
+   ]
+  ],
+  [
+   "The lost statue",
+   "Pleasant Plains put up a World War I statue in 1923. Cars kept hitting it. Some time after 1970 it was taken away to storage, and nobody has found it since. The sculptor Glenn Hines made a new one in 1996.",
+   [
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Pleasant Plains station",
+   "https://en.wikipedia.org/wiki/Pleasant_Plains_station"
+  ],
+  "spur": [
+   "Wikipedia, Mount Loretto Spur",
+   "https://en.wikipedia.org/wiki/Mount_Loretto_Spur"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 5",
+   "https://forgotten-ny.com/?p=25026"
+  ]
+ }
+}

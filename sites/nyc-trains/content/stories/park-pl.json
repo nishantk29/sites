@@ -1,0 +1,50 @@
+{
+ "id": "sub:S03",
+ "story": [
+  [
+   "Dirt platforms",
+   "The railroad here opened in 1878. Trains passed this spot for years before anyone could get on. A stop was added on June 19, 1899, for people who lived nearby. It was just two banks of packed earth beside the tracks.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "Nearly lost",
+   "Over the years the shuttle’s stations fell apart. Parts of the wooden platforms had burned or collapsed and were closed off. The city thought about shutting the line for good. People in Bedford-Stuyvesant and Crown Heights pushed to keep it, and it was rebuilt.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "One track",
+   "The rebuilt station opened on October 18, 1999, with one track and one platform. Trains in both directions use it. It is the only station in the subway with a single track that is not at the end of a line.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "The mask",
+   "A large African mask is worked into the iron railings. Isha Shabaka made it in 1999 and called it Units of the Free. Its curved lines can look awake or asleep. The artist said riders are like that too, sometimes alert and sometimes resting.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Park Place station",
+   "https://en.wikipedia.org/wiki/Park_Place_station_(BMT_Franklin_Avenue_Line)"
+  ],
+  "line": [
+   "Wikipedia, BMT Franklin Avenue Line",
+   "https://en.wikipedia.org/wiki/BMT_Franklin_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Units of the Free",
+   "https://mta.info/agency/arts-design/collection/units-of-free"
+  ]
+ }
+}
