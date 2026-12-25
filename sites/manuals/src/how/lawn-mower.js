@@ -1,0 +1,37 @@
+export default {
+  slug: 'lawn-mower',
+  name: 'a lawn mower',
+  title: 'Lawn mower',
+  group: 'tools',
+  categories: ['Lawn Mower'],
+  label: 'A walk-behind mower taken apart: engine lifted off the deck, the blade dropped out below, the handle, the bag and the wheels.',
+  lead: 'A flat blade spins under a steel hood. It cuts the grass and it is also a fan, pulling the blades of grass upright and blowing the clippings into the bag.',
+  steps: [
+    ['Engine', 'One cylinder, laid on its side so that its shaft points straight down at the grass. The pull cord on top gives it its first few turns.'],
+    ['Blade', 'Bolted to the end of that shaft. Only the tips are sharp. Their back edges bend up, and that is what moves the air.'],
+    ['Deck', 'The hood keeps the blade away from your feet and shapes the wind it makes, so the clippings swirl round and out the back.'],
+    ['Handle and stop bar', 'You hold the thin bar against the handle to keep the blade turning. Let go and the blade must stop within three seconds. That is the law in the United States.'],
+    ['Bag', 'The cloth lets the air out and keeps the grass in. Take it off and close the flap to leave the clippings on the lawn.'],
+    ['Wheels', 'A lever by the wheels raises or lowers the deck, which sets how short you cut. On a self-propelled mower the engine turns the back pair as well.'],
+  ],
+  wrong: 'If it will not start or cut',
+  fixes: [
+    ['It will not start in spring', 'Old gasoline is the usual reason. Drain it and put in fresh. Then look at the spark plug, and dry it, clean it or replace it.', 1],
+    ['It leaves clumps and the bag stays empty', 'Wet grass has clogged the deck. Stop the engine and pull the cap off the spark plug. Tip the mower with the air filter side up and clear it with a stick, never your hand.', 3],
+    ['The tips of the grass turn brown', 'A dull blade tears the grass and does not slice it. Have the blade sharpened or replaced.', 2],
+  ],
+  history: [
+    ['1830', 'Edwin Budding of Stroud, England, patented the first lawn mower. He got the idea from a machine that trimmed wool cloth, and tested his at night so that the neighbors would not laugh.'],
+    ['1930s', 'Rotoscythe in Britain was among the first to sell mowers with a flat spinning blade.'],
+    ['1964', 'The Flymo came out, a mower that floats on air blown down by its own fan.'],
+    ['1981', 'New walk-behind mowers in the United States had to stop the blade when you let go, from the last day of the year.'],
+  ],
+  others: 'A battery mower swaps the engine for an electric motor, and the rest is much the same. A reel mower has no spinning blade: curved knives on a drum snip the grass against a fixed bar, like scissors.',
+  sources: [
+    ['Honda: lawn mower maintenance and support', 'https://direct.powerequipment.honda.com/lawn-mowers/maintenance-and-support'],
+    ['Consumer Product Safety Commission: the mower safety standard', 'https://www.cpsc.gov/Newsroom/News-Releases/1979/Vote-For-Safety-Standard-for-Walk-Behind-Power-Lawn-Mowers'],
+    ['Country Life: who invented the lawnmower?', 'https://countrylife.co.uk/comment-opinion/curious-questions-who-invented-the-lawnmower-231635'],
+    ['Old Lawnmower Club: the rotary mower', 'https://oldlawnmowerclub.co.uk/node/1803'],
+    ['Wikipedia: lawn mower', 'https://en.wikipedia.org/wiki/Lawn_mower'],
+  ],
+};

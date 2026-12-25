@@ -1,11 +1,13 @@
 // Midway's art: a colour woodblock print of the open sea, drawn live. The whole picture is one sheet in the manner of
 // Japanese landscape prints of the 1920s to 1940s (shin-hanga): flat inks, wiped gradations, a dark key line, and the
 // colour of the hour. The light follows the real clock of 4 June 1942, from before sunrise to night.
-import { rng } from '../engine/timeline.js';
-import { PLACES, TORPEDOES, hourAt } from './battle.js';
+import { poseAt, rng } from '../engine/timeline.js';
+import { DURATION, PLACES, hourAt } from './battle.js';
 import { buildModels, FLOATS } from './models.js';
-import { fleetOf } from './flight.js';
-import { SKY_VS, SKY_FS, SOLID_VS, SOLID_FS, WAKE_VS, WAKE_FS, PUFF_VS, PUFF_FS } from './shaders.js';
+import { ISLE, SCALE, sailing } from './sail.js';
+import { aloftOf } from './aloft.js';
+import { CLOUD, effectsOf } from './effects.js';
+import { SKY_VS, SKY_FS, SOLID_VS, SOLID_FS, WAKE_VS, WAKE_FS, PUFF_VS, PUFF_FS, STREAK_VS, STREAK_FS } from './shaders.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 // The inks for each hour. zen, mid and hor are the sky from the top down; deep, sea and far the water from near to far.
@@ -66,7 +68,7 @@ export function create(canvas, army) {
     for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); at[n] = gl.getUniformLocation(p, n); }
     return { p, at };
   };
-  const sky = program(SKY_VS, SKY_FS), solid = program(SOLID_VS, SOLID_FS), wake = program(WAKE_VS, WAKE_FS), puff = program(PUFF_VS, PUFF_FS);
+  const sky = program(SKY_VS, SKY_FS), solid = program(SOLID_VS, SOLID_FS), wake = program(WAKE_VS, WAKE_FS), puff = program(PUFF_VS, PUFF_FS), streaks = program(STREAK_VS, STREAK_FS);
   const attrib = (i, n, stride, off, per = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(i, per); };
   const buffer = (data, usage) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); return b; };
 
@@ -74,153 +76,118 @@ export function create(canvas, army) {
   gl.bindVertexArray(skyVao); buffer(new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   { const i = gl.getAttribLocation(sky.p, 'p'); attrib(i, 2, 2, 0); }
 
-  const fleet = fleetOf(army);
-  // One batch for each kind of ship and plane: its shape once, then 7 numbers for every one in the picture.
-  const batches = Object.fromEntries(Object.entries(buildModels()).map(([name, mesh]) => {
+  const ships = army.filter((u) => u.kind === 'ship'); ships.forEach((s, i) => { s.phase = i * 1.7; s.sinks = s.figures[0].falls; });
+  for (const u of army) if (u.kind === 'air') u.figures.forEach((f, i) => { f.rank = (i + 0.5) / u.figures.length; });
+  const sea = sailing(ships, DURATION), air = aloftOf(army, sea, DURATION), effects = effectsOf({ ships, sea, air, duration: DURATION });
+
+  // One batch for each kind of ship and plane: its shape once, then 8 numbers for every one in the picture. Aircraft have
+  // three: the full cut near the eye, a plain one further off, and the plain one again as the shadow of those near the water.
+  const ROOM = 280, batches = {};
+  const addBatch = (name, mesh, more) => {
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     buffer(mesh, gl.STATIC_DRAW);
     for (let i = 0; i < 4; i++) attrib(i, 3, FLOATS, i * 3);
-    const data = new Float32Array(260 * 7), buf = buffer(data, gl.DYNAMIC_DRAW);
-    attrib(4, 3, 7, 0, 1); attrib(5, 3, 7, 3, 1); attrib(6, 1, 7, 6, 1);
-    return [name, { vao, buf, data, n: 0, size: mesh.length / FLOATS, air: false }];
-  }));
-  const modelOf = (u) => (u.kind === 'air' ? u.type : u.hull === 'cruiser' || u.hull === 'destroyer' ? u.hull + (u.side === 'japan' ? 'J' : 'A') : u.hull);
-  for (const u of fleet.planes) batches[u.type].air = true;
+    const data = new Float32Array(ROOM * 8), buf = buffer(data, gl.DYNAMIC_DRAW);
+    attrib(4, 3, 8, 0, 1); attrib(5, 3, 8, 3, 1); attrib(6, 2, 8, 6, 1);
+    batches[name] = { vao, buf, data, n: 0, size: mesh.length / FLOATS, air: false, solid: true, shade: true, ...more };
+  };
+  const kinds = new Set(air.planes.map((u) => u.type)), models = buildModels();
+  for (const [name, mesh] of Object.entries(models)) if (!name.endsWith('Far')) addBatch(name, mesh, { air: kinds.has(name), shade: !kinds.has(name) });
+  for (const k of kinds) { addBatch(k + 'Far', models[k + 'Far'], { air: true, shade: false }); addBatch(k + 'Low', models[k + 'Far'], { air: true, solid: false }); }
+  const modelOf = (u) => (u.hull === 'cruiser' || u.hull === 'destroyer' ? u.hull + (u.side === 'japan' ? 'J' : 'A') : u.hull);
+  const send = (b, pose) => { if (b.n < ROOM) b.data.set(pose, b.n++ * 8); };
 
-  const STEPS = 15, ribbon = new Float32Array((fleet.ships.length * STEPS + 60) * 6 * 5);
+  const RIBBON = 7, ribbonData = new Float32Array((ships.length * 24 + 40 * 10) * 6 * RIBBON);
   const wakeVao = gl.createVertexArray();
-  gl.bindVertexArray(wakeVao); const wakeBuf = buffer(ribbon, gl.DYNAMIC_DRAW); attrib(0, 4, 5, 0); attrib(1, 1, 5, 4);
+  gl.bindVertexArray(wakeVao); const wakeBuf = buffer(ribbonData, gl.DYNAMIC_DRAW); attrib(0, 4, RIBBON, 0); attrib(1, 3, RIBBON, 4);
+  // A strip of foam on the water, point by point: place, the way across, half width, distance run, strength, age.
+  let verts = 0, last = null;
+  const ribbon = {
+    start() { last = null; },
+    add(x, z, nx, nz, w, run, strength, age) {
+      const p = [x, z, nx, nz, w, run, strength, age], q = last; last = p; if (!q || (verts + 6) * RIBBON > ribbonData.length) return;
+      for (const [c, e] of [[q, -1], [q, 1], [p, 1], [q, -1], [p, 1], [p, -1]]) { const o = verts++ * RIBBON; ribbonData[o] = c[0] + c[2] * c[4] * e; ribbonData[o + 1] = c[1] + c[3] * c[4] * e; ribbonData[o + 2] = e; ribbonData[o + 3] = c[5]; ribbonData[o + 4] = c[6]; ribbonData[o + 5] = c[7]; ribbonData[o + 6] = c[4]; }
+    },
+  };
 
-  const MAX = 700, cards = new Float32Array(MAX * 8), sorted = new Float32Array(MAX * 8);
+  const MAX = 1200, cards = new Float32Array(MAX * 8), sorted = new Float32Array(MAX * 8), depth = new Float32Array(MAX), order = new Uint16Array(MAX);
+  const quad = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
   const puffVao = gl.createVertexArray();
-  gl.bindVertexArray(puffVao); buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); attrib(0, 2, 2, 0);
+  gl.bindVertexArray(puffVao); buffer(quad, gl.STATIC_DRAW); attrib(0, 2, 2, 0);
   const puffBuf = buffer(cards, gl.DYNAMIC_DRAW); attrib(1, 4, 8, 0, 1); attrib(2, 4, 8, 4, 1);
+  const LINES = 400, lines = new Float32Array(LINES * 8), lineVao = gl.createVertexArray();
+  gl.bindVertexArray(lineVao); buffer(quad, gl.STATIC_DRAW); attrib(0, 2, 2, 0);
+  const lineBuf = buffer(lines, gl.DYNAMIC_DRAW); attrib(1, 3, 8, 0, 1); attrib(2, 3, 8, 3, 1); attrib(3, 2, 8, 6, 1);
   gl.bindVertexArray(null);
 
   // Scattered cumulus, kept to the edges of the action.
   const rand = rng(642);
   const clouds = Array.from({ length: 46 }, () => ({ x: (rand() - 0.5) * 420, z: (rand() - 0.5) * 420, y: 9 + rand() * 9, s: 6 + rand() * 11, seed: rand() }))
-    .filter((c) => Math.abs(c.x) > 78 || Math.abs(c.z) > 74 || (Math.hypot(c.x + 58, c.z - 50) < 20) || Math.hypot(c.x - 12, c.z + 66) < 9);
+    .filter((c) => Math.abs(c.x) > 88 || Math.abs(c.z) > 84);
 
-  let count = 0;
+  let count = 0, dashes = 0, eyeAt = [0, 0, 0], M = null, tall = 1;
   const card = (x, y, z, size, kind, age, seed, heat) => {
-    if (count >= MAX) return;
+    // A puff that would fill the glass is let shrink away instead: the eye flies through smoke, not into a wall.
+    if (kind !== CLOUD) size *= Math.min(1, Math.max(0, (Math.hypot(x - eyeAt[0], y - eyeAt[1], z - eyeAt[2]) - 3) / (4 + size * 2.5)));
+    if (count >= MAX || size < 0.02 || (kind !== CLOUD && !seen(x, y, z, size * 2.4))) return;
     const o = count++ * 8;
     cards[o] = x; cards[o + 1] = y; cards[o + 2] = z; cards[o + 3] = size; cards[o + 4] = kind; cards[o + 5] = age; cards[o + 6] = seed; cards[o + 7] = heat;
   };
-  const frac = (v) => v - Math.floor(v);
-  // Smoke leans to the north-west: the wind was light and from the south-east.
-  function burn(x, y, z, level, since, clock, t, wide, seed) {
-    const n = Math.round(12 + 16 * level);
-    for (let i = 0; i < n; i++) {
-      const life = 9, run = clock * 0.55 + t * 0.35, age = frac(i / n + run / life);
-      if (age * life > since) continue;
-      const lap = Math.floor(i / n + run / life), h = frac(Math.sin((i + 1) * 12.99 + lap * 78.2 + seed) * 43758.5), g = frac(h * 57.3);
-      const up = age ** 0.8 * (9 + 7 * level), lean = age ** 1.35 * (11 + 6 * level);
-      card(x - lean * 0.75 + (h - 0.5) * (wide + age * 3), y + 0.2 + up, z - lean * 0.6 + (g - 0.5) * (wide + age * 3), (0.75 + age * 3.6) * (0.6 + 0.5 * level) * (0.8 + h * 0.4), 0, age, h, Math.max(0, 1 - age * 7) * level);
-    }
-  }
+  const streak = (ax, ay, az, bx, by, bz, wide, kind) => { if (dashes >= LINES || ay < 0 || by < 0) return; const o = dashes++ * 8; lines[o] = ax; lines[o + 1] = ay; lines[o + 2] = az; lines[o + 3] = bx; lines[o + 4] = by; lines[o + 5] = bz; lines[o + 6] = wide; lines[o + 7] = kind; };
+  // How many points of the screen something `size` across fills, or 0 when it is out of the picture.
+  const seen = (x, y, z, size) => {
+    const w = M[3] * x + M[7] * y + M[11] * z + M[15]; if (w < -size) return 0;
+    const px = (size * 1.74 * tall) / Math.max(w, 1), room = 1 + (size * 3.5) / Math.max(w, 1), cx = M[0] * x + M[4] * y + M[8] * z + M[12], cy = M[1] * x + M[5] * y + M[9] * z + M[13];
+    return w > 1 && (Math.abs(cx) > w * room || Math.abs(cy) > w * room) ? 0 : px;
+  };
 
-  const pose = new Float32Array(7), fires = new Float32Array(20);
-  // Where each ship is burning from, along its length.
-  const cache = { t: -1, clock: -1 };
+  const pose = new Float32Array(8), fires = new Float32Array(20), wakeOf = new Float32Array(24 * 4);
+  const NEAR = 30;                             // points across: anything smaller is drawn from the plain cut
 
   function gather(t, clock) {
     for (const b of Object.values(batches)) b.n = 0;
-    count = 0; fires.fill(0);
-    let verts = 0, fire = 0;
-    const put = (x, z, u, v, k) => { const o = verts++ * 5; ribbon[o] = x; ribbon[o + 1] = z; ribbon[o + 2] = u; ribbon[o + 3] = v; ribbon[o + 4] = k; };
-    const strip = (pts, strength) => {
-      for (let i = 0; i < pts.length - 1; i++) {
-        const [ax, az, aw, av, anx, anz] = pts[i], [bx, bz, bw, bv, bnx, bnz] = pts[i + 1];
-        put(ax - anx * aw, az - anz * aw, -1, av, strength); put(ax + anx * aw, az + anz * aw, 1, av, strength); put(bx + bnx * bw, bz + bnz * bw, 1, bv, strength);
-        put(ax - anx * aw, az - anz * aw, -1, av, strength); put(bx + bnx * bw, bz + bnz * bw, 1, bv, strength); put(bx - bnx * bw, bz - bnz * bw, -1, bv, strength);
-      }
-    };
-    for (const s of fleet.ships) {
-      const p = fleet.shipPose(s, t);
-      if (p.sink >= 1) continue;
-      const b = batches[modelOf(s)];
-      b.data.set([p.x, p.y + Math.sin(clock * 0.9 + s.phase) * 0.03, p.z, p.yaw, p.sink * 0.5, p.list + Math.sin(clock * 0.6 + s.phase) * 0.012, 1], b.n++ * 7);
-      const big = s.hull === 'destroyer' ? 0.45 : s.hull === 'cruiser' ? 0.65 : 1;
-      // The wake follows the ship's own track back through the last few seconds.
-      const pts = [], bow = 4.6 * big;
-      let px = p.x + Math.sin(p.yaw) * bow, pz = p.z + Math.cos(p.yaw) * bow;
-      let nx = Math.cos(p.yaw), nz = -Math.sin(p.yaw), run = 0;
-      pts.push([px, pz, 0.15, 0, nx, nz]);
-      for (let i = 1; i < STEPS && p.speed > 0.02; i++) {
-        const back = Math.max(0.55, Math.min(1.2, p.speed)) * 1.05, q = i * back * 1.1 * big;
-        // Near the ship the wake runs straight along the hull; further aft it bends with the track.
-        const [tx, tz] = fleet.shipAt(s, t - Math.max(0, (q - bow) / Math.max(0.25, p.speed)));
-        const aft = Math.min(q, bow), x = tx + Math.sin(p.yaw) * (bow - aft), z = tz + Math.cos(p.yaw) * (bow - aft);
-        const dx = px - x, dz = pz - z, l = Math.hypot(dx, dz);
-        if (l > 0.02) { nx = dz / l; nz = -dx / l; }
-        run += l; px = x; pz = z;
-        pts.push([x, z, (0.3 + run * 0.13) * (0.5 + big * 0.5), i / (STEPS - 1), nx, nz]);
-      }
-      if (pts.length > 2) strip(pts, Math.min(1, p.speed * 2.2) * (s.phase % 3 + 1));
-      if (p.fire > 0.01) {
-        const lit = s.fire.find(([, v], i) => v === 0 && s.fire[i + 1] && s.fire[i + 1][1] > 0)[0], relit = s.id === 'yorktown' && t > 126 ? 126 : lit;
-        for (const o of p.fire > 0.5 ? [-0.6, 2.4] : [0]) burn(p.x + Math.sin(p.yaw) * o, 1.1 + p.y, p.z + Math.cos(p.yaw) * o, p.fire * (o > 1 ? 0.6 : 1), t - relit, clock, t, 1.2, s.phase + o);
-        if (fire < 5) fires.set([p.x, p.z, p.fire * (0.85 + 0.15 * Math.sin(clock * 5 + s.phase)), 0], fire++ * 4);
-      }
-    }
-    // The raid's fires on Midway.
-    const raid = Math.min(1, Math.max(0, (t - 21) / 3)) * Math.max(0, 1 - Math.max(0, t - 34) / 60) * 0.42;
-    if (raid > 0.02) for (const [dx, dz] of [[-2.8, 3.6], [2.6, 4.3]]) burn(PLACES.midway.x + dx, 0.2, PLACES.midway.z + dz, raid, t - 21, clock, t, 1, dx);
-
-    for (const u of fleet.planes) {
-      const b = batches[u.type];
-      for (const f of u.figures) {
-        const doing = fleet.planeAt(u, f, t, clock, pose);
-        if (!doing) continue;
-        if (b.n < 260) b.data.set(pose, b.n++ * 7);
-        if (doing === 'falling') {
-          for (let i = 1; i < 6; i++) { const back = i * 0.45; card(pose[0] - Math.sin(pose[3]) * back * 1.5, pose[1] + back * 0.75, pose[2] - Math.cos(pose[3]) * back * 1.5, 0.22 + i * 0.1, 0, 0.1 + i * 0.12, frac(f.phase + i * 0.37), i < 3 ? 0.9 : 0); }
+    count = 0; dashes = 0; verts = 0; fires.fill(0);
+    for (const s of ships) {
+      const p = sea.shipPose(s, t); if (p.sink >= 1) continue;
+      const big = s.hull === 'destroyer' ? 0.45 : s.hull === 'cruiser' ? 0.65 : 1, near = seen(p.x, 1, p.z, 17 * big);
+      const swell = clock * 0.8 + s.phase;
+      pose.set([p.x, p.y + Math.sin(swell) * 0.05, p.z, p.yaw, p.sink * 0.5 + Math.sin(swell * 0.8 + 1) * 0.011 / big, p.list + p.heel + Math.sin(swell * 0.7) * 0.02, SCALE, 0.5 + (s.phase % 1) * 0.1]);
+      if (near) send(batches[modelOf(s)], pose);
+      // The wake is her own course, back through the last of it.
+      if (p.speed > 0.05 && seen(p.x, 0, p.z, 34)) {
+        const long = 30 * big, n = sea.trail(s, t, long, wakeOf), bow = 6.2 * big * SCALE / 1.3; ribbon.start();
+        for (let i = -1; i < n; i++) {
+          const o = Math.max(0, i) * 4, yaw = wakeOf[o + 2], run = i < 0 ? 0 : wakeOf[o + 3] + bow, x = wakeOf[o] + (i < 0 ? Math.sin(yaw) * bow : 0), z = wakeOf[o + 1] + (i < 0 ? Math.cos(yaw) * bow : 0);
+          ribbon.add(x, z, Math.cos(yaw), -Math.sin(yaw), (0.15 + Math.min(run, 9 * big) * 0.17 + run * 0.055), run, Math.min(1, p.speed * 1.8), run / (long + bow));
         }
       }
     }
-    for (const { u, f, end } of fleet.deaths) if (t > end && t < end + 1.6) {
-      fleet.planeAt(u, f, end - 0.001, clock, pose);
-      card(pose[0], 0.9, pose[2], 1.1, 2, (t - end) / 1.6, frac(f.phase), 0);
+    if (seen(PLACES.midway.x, 0, PLACES.midway.z, 24)) { pose.set([PLACES.midway.x, 0, PLACES.midway.z, 0, 0, 0, ISLE, 0.5]); send(batches.atoll, pose); }
+    const wanted = (x, y, z) => seen(x, y, z, 3) > 0;
+    for (const u of air.planes) for (const f of u.figures) {
+      const doing = air.planeAt(u, f, t, pose, wanted); if (!doing) continue;
+      const near = seen(pose[0], pose[1], pose[2], 2 * pose[6] * (u.type === 'b17' ? 1.8 : 1)); if (!near) continue;
+      // One that sweeps right past the eye is not let grow over the whole picture.
+      pose[6] *= Math.min(1, Math.hypot(pose[0] - eyeAt[0], pose[1] - eyeAt[1], pose[2] - eyeAt[2]) / 8.5);
+      send(batches[near > NEAR ? u.type : u.type + 'Far'], pose);
+      if (doing !== 'deck' && pose[1] < 3.4) send(batches[u.type + 'Low'], pose);
     }
-    for (const b of fleet.bursts) if (t > b.t && t < b.t + 2) {
-      const a = (t - b.t) / 2;
-      card(b.x, b.hit ? 1.4 + a : b.size * 1.2, b.z, b.size * (0.6 + a * 0.9), b.hit ? 3 : 2, a, frac(b.seed), 1);
-    }
-    // Torpedoes run out ahead of the planes that dropped them.
-    for (const [by, at, t0, t1, hits, n] of TORPEDOES) if (t > t0 && t < t1 + 3) {
-      const from = army.find((x) => x.id === by), target = fleet.byId.get(at), [sx, sz] = fleet.shipAt(target, t1);
-      for (let i = 0; i < n; i++) {
-        const f = from.figures[Math.floor(((i + 0.5) / n) * from.figures.length)];
-        fleet.planeAt({ ...from, to: undefined }, { ...f, falls: Infinity }, t0, 0, pose);
-        const hit = i < hits, miss = (i - (n - 1) / 2) * 4.2, dx = sx - pose[0], dz = sz - pose[2], l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;
-        const ex = hit ? sx + (i ? 1.4 : -1.4) * uz : sx + uz * (miss || 3) + ux * 5, ez = hit ? sz - (i ? 1.4 : -1.4) * ux : sz - ux * (miss || 3) + uz * 5;
-        const q = Math.min(1, (t - t0) / (t1 - t0)), pts = [];
-        for (let k = 0; k <= 5; k++) { const w = q * (1 - k * 0.14); pts.push([pose[0] + (ex - pose[0]) * w, pose[2] + (ez - pose[2]) * w, 0.16 + k * 0.03, k / 6 + Math.max(0, (t - t1) / 4), uz, -ux]); }
-        strip(pts, 1 + i);
-        if (hit && t > t1) card(ex, 1.6, ez, 1.7 + (t - t1) * 0.4, 2, (t - t1) / 3, 0.3 + i * 0.3, 1);
-      }
-    }
-    // Anti-aircraft shells over a ship under attack.
-    for (const [id, t0, t1] of [['hiryu', 34, 38], ['akagi', 34, 38], ['hiryu', 44, 49], ['soryu', 66, 71], ['kaga', 72, 78], ['kaga', 83.5, 88], ['soryu', 87, 91], ['yorktown', 107, 112], ['yorktown', 124, 128], ['hiryu', 141, 146]]) {
-      if (t < t0 || t > t1 + 1) continue;
-      const [x, z] = fleet.shipAt(fleet.byId.get(id), t);
-      for (let i = 0; i < 16; i++) {
-        const s = t0 + (i / 16) * (t1 - t0), a = (t - s) / 1.3, h = frac(Math.sin(i * 91.7 + t0) * 4375.5), g = frac(h * 37.1);
-        if (a > 0 && a < 1) card(x + (h - 0.5) * 15, 4 + frac(g * 19) * 5, z + (g - 0.5) * 15, 0.35 + a * 0.35, 4, a, h, 0);
-      }
-    }
-    return verts;
+    effects.gather(t, clock, { card, streak, ribbon, fires, seen }); effects.guns(t, streak);
   }
 
   // Name tags follow their squadron, and wait out of sight until it is in the air.
-  const tagged = fleet.planes.filter((u) => u.label).map((u) => ({ u, home: [...u.tag] }));
+  const tagged = [...air.planes, ...ships].filter((u) => u.label).map((u) => ({ u, home: [...u.tag] }));
   function tags(t) {
     for (const { u, home } of tagged) {
-      const away = t < u.from[1] + 1.5 || (u.to && t > u.to[1]) || (u.dive && t > u.dive[1] + 0.6) || (u.id === 'best' && t < 87);
-      u.tag[0] = away ? 1e5 : home[0]; u.tag[1] = home[1];
+      const plane = u.kind === 'air', away = plane && (t < u.from[2] + 2.5 || (u.to && t > u.to[1]) || (u.dive && t > u.dive[1] + 0.6) || (u.id === 'best' && t < 87));
+      if (away) { u.tag[0] = 1e5; continue; }
+      const key = poseAt(u.keys, t), ship = plane ? null : sea.shipAt(u, t), [x, y, z] = plane ? air.middle(u, t) : [ship[0], 1.5, ship[1]];
+      // The player hangs a tag 3 above the water. Seen from the eye, that must fall on the squadron, however high it flies:
+      // so the point is slid along the line of sight, or as far as it can go when the planes are above the eye.
+      const top = Math.min(y + 1.2, eyeAt[1] * 0.86), k = (eyeAt[1] - 3) / Math.max(0.3, eyeAt[1] - top);
+      const px = eyeAt[1] > 3.4 ? eyeAt[0] + (x - eyeAt[0]) * k : x, pz = eyeAt[1] > 3.4 ? eyeAt[2] + (z - eyeAt[2]) * k : z;
+      u.tag[0] = px - key.x; u.tag[1] = pz - key.z;
     }
   }
 
@@ -231,19 +198,20 @@ export function create(canvas, army) {
   };
 
   return {
-    fleet,
+    air, sea,
     draw({ t, clock, viewProj, eye }) {
       const h = hourAt(t), look = inksAt(h), sun = sunAt(h), night = Math.min(1, Math.max(0, (h - 18.9) / 1.4)), glow = Math.min(1, Math.max(0, 1 - Math.abs(sun[1] - 0.02) * 2.2)) * (1 - night);
-      const verts = gather(t, clock);
+      eyeAt = eye; M = viewProj; tall = canvas.clientHeight || 400;
+      gather(t, clock);
       tags(t);
       for (const c of clouds) {
         const x = ((c.x - clock * 0.12 + 630) % 420) - 210, far = Math.hypot(x - eye[0], c.y - eye[1], c.z - eye[2]);
-        card(x, c.y, c.z, c.s, 1, 0, c.seed, Math.min(1, Math.max(0, (far - 45) / 40)));
+        card(x, c.y, c.z, c.s, CLOUD, 0, c.seed, Math.min(1, Math.max(0, (far - 45) / 40)));
       }
       // Cards are painted from the back forwards.
-      const m = viewProj, order = Array.from({ length: count }, (_, i) => i), depth = order.map((i) => m[3] * cards[i * 8] + m[7] * cards[i * 8 + 1] + m[11] * cards[i * 8 + 2]);
-      order.sort((a, b) => depth[b] - depth[a]);
-      order.forEach((i, k) => sorted.set(cards.subarray(i * 8, i * 8 + 8), k * 8));
+      const m = viewProj; for (let i = 0; i < count; i++) { order[i] = i; depth[i] = m[3] * cards[i * 8] + m[7] * cards[i * 8 + 1] + m[11] * cards[i * 8 + 2]; }
+      order.subarray(0, count).sort((a, b) => depth[b] - depth[a]);
+      for (let k = 0; k < count; k++) { const from = order[k] * 8; for (let i = 0; i < 8; i++) sorted[k * 8 + i] = cards[from + i]; }
 
       const right = [m[0], m[4], m[8]], up = [m[1], m[5], m[9]], norm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
       const R = norm(right), U = norm(up), side = [sun[0] * R[0] + sun[1] * R[1] + sun[2] * R[2], sun[0] * U[0] + sun[1] * U[1] + sun[2] * U[2] + 0.25], sl = Math.hypot(...side) || 1;
@@ -255,26 +223,27 @@ export function create(canvas, army) {
       use(sky, look, sun, h, clock);
       gl.uniformMatrix4fv(sky.at.uInv, false, invert(viewProj)); gl.uniform3fv(sky.at.uEye, eye);
       for (const [n, k] of [['uZen', 'zen'], ['uMid', 'mid'], ['uHor', 'hor'], ['uDeep', 'deep'], ['uSea', 'sea'], ['uFar', 'far'], ['uFoam', 'foam'], ['uSunCol', 'sunCol']]) gl.uniform3fv(sky.at[n], look[k]);
-      gl.uniform1f(sky.at.uNight, night); gl.uniform1f(sky.at.uGlow, glow); gl.uniform3f(sky.at.uAtoll, PLACES.midway.x, PLACES.midway.z, 0); gl.uniform4fv(sky.at.uFires, fires);
+      gl.uniform1f(sky.at.uNight, night); gl.uniform1f(sky.at.uGlow, glow); gl.uniform3f(sky.at.uAtoll, PLACES.midway.x, PLACES.midway.z, ISLE); gl.uniform4fv(sky.at.uFires, fires);
       gl.bindVertexArray(skyVao); gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       use(wake, look, sun, h, clock);
-      gl.uniformMatrix4fv(wake.at.uVP, false, viewProj); gl.uniform3fv(wake.at.uFoam, look.foam);
-      gl.bindVertexArray(wakeVao); gl.bindBuffer(gl.ARRAY_BUFFER, wakeBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ribbon, 0, verts * 5); gl.drawArrays(gl.TRIANGLES, 0, verts);
+      gl.uniformMatrix4fv(wake.at.uVP, false, viewProj); gl.uniform3fv(wake.at.uFoam, look.foam); gl.uniform3fv(wake.at.uDeep, look.deep);
+      gl.bindVertexArray(wakeVao); gl.bindBuffer(gl.ARRAY_BUFFER, wakeBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ribbonData, 0, verts * RIBBON); gl.drawArrays(gl.TRIANGLES, 0, verts);
 
       use(solid, look, sun, h, clock);
       gl.uniformMatrix4fv(solid.at.uVP, false, viewProj); gl.uniform2f(solid.at.uView, canvas.width, canvas.height); gl.uniform4fv(solid.at.uFires, fires); gl.uniform1f(solid.at.uWarm, 0.25 + night * 0.75);
-      const each = (run) => { for (const b of Object.values(batches)) if (b.n) { gl.bindVertexArray(b.vao); run(b); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.size, b.n); } };
-      gl.uniform1f(solid.at.uLine, 0); gl.uniform1f(solid.at.uFlat, 1);
-      each((b) => { gl.bindBuffer(gl.ARRAY_BUFFER, b.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, b.data, 0, b.n * 7); });
+      const each = (which, run) => { for (const b of Object.values(batches)) if (b.n && b[which]) { gl.bindVertexArray(b.vao); run(b); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.size, b.n); } };
+      for (const b of Object.values(batches)) if (b.n) { gl.bindBuffer(gl.ARRAY_BUFFER, b.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, b.data, 0, b.n * 8); }
+      gl.uniform1f(solid.at.uLine, 0); gl.uniform1f(solid.at.uFlat, 1); each('shade', () => {});
       gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.uniform1f(solid.at.uFlat, 0);
-      gl.cullFace(gl.FRONT); each((b) => gl.uniform1f(solid.at.uLine, (b.air ? 1 : 1.25) * px));
-      gl.cullFace(gl.BACK); gl.uniform1f(solid.at.uLine, 0); each(() => {});
+      gl.cullFace(gl.FRONT); each('solid', (b) => gl.uniform1f(solid.at.uLine, (b.air ? 0.8 : 1) * px));
+      gl.cullFace(gl.BACK); gl.uniform1f(solid.at.uLine, 0); each('solid', () => {});
       gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.depthMask(false);
+      if (dashes) { use(streaks, look, sun, h, clock); gl.uniformMatrix4fv(streaks.at.uVP, false, viewProj); gl.uniform2f(streaks.at.uView, canvas.width, canvas.height); gl.bindVertexArray(lineVao); gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, lines, 0, dashes * 8); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, dashes); }
       use(puff, look, sun, h, clock);
       gl.uniformMatrix4fv(puff.at.uVP, false, viewProj); gl.uniform3fv(puff.at.uRight, R); gl.uniform3fv(puff.at.uUp, U); gl.uniform2f(puff.at.uSide, side[0] / sl, side[1] / sl);
-      gl.uniform3fv(puff.at.uFoam, look.foam); gl.uniform3fv(puff.at.uHor, look.hor); gl.uniform1f(puff.at.uNight, night);
+      gl.uniform3fv(puff.at.uFoam, look.foam); gl.uniform3fv(puff.at.uHor, look.hor); gl.uniform3fv(puff.at.uDeep, look.deep); gl.uniform1f(puff.at.uNight, night);
       gl.bindVertexArray(puffVao); gl.bindBuffer(gl.ARRAY_BUFFER, puffBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sorted, 0, count * 8); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
       gl.depthMask(true); gl.bindVertexArray(null);
     },

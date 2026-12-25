@@ -1,0 +1,37 @@
+export default {
+  slug: 'robot-vacuum',
+  name: 'a robot vacuum',
+  title: 'Robot vacuum',
+  group: 'cleaning',
+  categories: ['Robot Vacuum', 'Robot vacuum'],
+  label: 'A robot vacuum stacked apart: cover with its laser turret, bumper, dust bin and fan, battery, wheels, main brush and side brush.',
+  lead: 'It measures the room with a spinning laser, draws itself a map, and then drives up and down it in rows. The cleaning part is a small vacuum with brushes.',
+  steps: [
+    ['Laser turret', 'The laser spins and times how long its light takes to come back from the walls. That gives the robot a floor plan and its own place on it, even in the dark.'],
+    ['Bumper', 'The front edge is loose and sits on switches. If it meets a chair leg the laser missed, it feels the tap, backs up and goes round.'],
+    ['Dust bin and fan', 'The fan sucks air through the bin. A filter keeps the dust in and lets the air out, so tap it clean when you empty the bin.'],
+    ['Battery', 'A lithium-ion pack. When it runs low the robot drives back to its dock, charges, and goes back to where it stopped.'],
+    ['Wheels', 'Each has its own motor, so the robot can turn on the spot. Springs push them down to help it climb onto a rug.'],
+    ['Main brush', 'A roller across the middle that beats the dirt loose and lifts it into the path of the air.'],
+    ['Side brush', 'Reaches past the round edge into corners and flicks the crumbs in front of the main brush.'],
+  ],
+  wrong: 'If it stops or gets lost',
+  fixes: [
+    ['It stops and says something is stuck', 'Turn it over and take out the main brush. Cut away the hair, and look at both ends, where it winds up tightest.', 6],
+    ['It will not cross a dark rug', 'Sensors underneath look for the edge of a stair, and black can look like a drop. Wipe the small windows underneath with a dry cloth. If it still will not go, that rug needs another vacuum.', 2],
+    ['It drives in circles or loses the map', 'Check that nothing is caught in the turret and that it turns freely. Then tap the bumper all the way round, in case it is jammed.', 1],
+  ],
+  history: [
+    ['2001', 'Electrolux began selling the Trilobite, the first robot vacuum for homes.'],
+    ['2002', 'iRobot brought out the first Roomba. It had no map: it bounced off things and followed walls until it had covered most of the floor.'],
+    ['2010', 'Neato\'s XV-11 was the first to map rooms with a laser.'],
+  ],
+  others: 'Some robots, like the Roomba j7, use a camera instead of a laser and need a light on to see. Many also drag or spin a wet cloth to mop. The big docks have a vacuum of their own that empties the bin into a bag.',
+  sources: [
+    ['Explain That Stuff: how Roomba works', 'https://www.explainthatstuff.com/how-roomba-works.html'],
+    ['Roborock S7 manual: errors', 'https://manualslib.com/manual/2081030/Roborock-S7.html?page=36'],
+    ['Roborock: why a robot refuses dark carpet', 'https://support.roborock.com/hc/en-us/articles/360035369912-Why-does-robot-cleanner-refuse-to-clean-the-dark-carpet'],
+    ['Stanford AI100: vacuum cleaners', 'https://ai100.stanford.edu/2016-report/section-ii-ai-domain/homeservice-robots/vacuum-cleaners-annotated'],
+    ['Vacuum Wars: history of the robot vacuum', 'https://vacuumwars.com/history-of-the-robot-vacuum-cleaner/'],
+  ],
+};

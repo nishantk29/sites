@@ -1,5 +1,5 @@
 {
-  "name": "Upstream",
+  "name": "City Hall Explained",
   "desc": "A guide to who decides what in New York, and what the mayor’s plans would take.",
   "descFrom": "src/guide/render.js",
   "css": "public/upstream.css",

@@ -270,6 +270,20 @@ Reused code, fonts and data:
 
 Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it.
 
+## Lines Down
+
+`games/lines-down`
+
+Inspired by:
+
+- Side-scrolling platform games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Mafia Night
 
 `games/mafia-night`
@@ -645,7 +659,7 @@ Reused code, fonts and data:
 
 Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted.
 
-## Upstream
+## City Hall Explained
 
 `sites/promise-tracker`
 

@@ -12,14 +12,15 @@ export function start(words) {
       return half ? String((Number(figure) % 12) + (half === '+' ? 12 : 0)) : figure;
     }); };
   });
-  const look = (text) => {
+  const look = (text, drawn) => {
     const key = text.replace(/\s+/g, ' ').trim();
     if (!key) return null;
-    let to = Object.hasOwn(words, key) ? words[key] : null;
+    // A word broken over two lines of a drawing can also be a word elsewhere, so a drawing has its own entries.
+    let to = drawn && Object.hasOwn(words, `svg:${key}`) ? words[`svg:${key}`] : Object.hasOwn(words, key) ? words[key] : null;
     for (let i = 0; to == null && i < patterns.length; i++) to = patterns[i](key);
     return to == null || to === key ? null : to;
   };
-  const text = (node) => { const to = look(node.data); if (to != null) node.data = to; };
+  const text = (node) => { const to = look(node.data, node.parentNode?.namespaceURI === 'http://www.w3.org/2000/svg'); if (to != null) node.data = to; };
   const attr = (el, name) => { const v = el.getAttribute(name), to = v && look(v); if (to) el.setAttribute(name, to); };
   const walk = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return text(node);
