@@ -1,0 +1,69 @@
+// Writes a level down as plain data. Heights are in tiles above zero, lengths in tiles; everything the rules read is in
+// units (32 to a tile) with y growing downwards, so a height h becomes y = -h * 32.
+export const T = 32;
+const y = (h) => -h * T;
+
+// land: a list of stretches from left to right.
+//   [len, h]        flat ground at height h
+//   [len, h, h2]    a slope from h to h2
+//   [len]           a gap
+export function level(meta, land, place) {
+  const L = {
+    ...meta, land: [], blocks: [], shelves: [], movers: [], wheels: [], sheets: [], brambles: [], wires: [],
+    bulbs: [], glass: [], cells: [], boots: [], posts: [], mobs: [], props: [], signs: [], arena: null, end: null,
+  };
+  let x = 0;
+  for (const [len, h, h2 = h] of land) {
+    if (h !== undefined) L.land.push({ x0: x * T, x1: (x + len) * T, y0: y(h), y1: y(h2) });
+    x += len;
+  }
+  L.w = x * T;
+  const top = (tx) => { const s = L.land.find((g) => tx * T >= g.x0 && tx * T < g.x1); return s ? -(s.y0 + (s.y1 - s.y0) * (tx * T - s.x0) / (s.x1 - s.x0)) / T : 0; };
+  const bulb = (bx, bh) => L.bulbs.push({ x: bx * T, y: y(bh) });
+  const p = {
+    top,
+    // a solid thing: a cottage, a crate, a wall. h is its top, tall its height
+    block: (bx, h, len, tall, look = 'crate') => L.blocks.push({ x0: bx * T, x1: (bx + len) * T, y0: y(h), y1: y(h - tall), look }),
+    // a shelf you can jump up through
+    shelf: (bx, h, len, look = 'plank') => L.shelves.push({ x0: bx * T, x1: (bx + len) * T, y: y(h), look }),
+    // a shelf that travels dx, dh and back in `period` steps
+    mover: (bx, h, len, dx, dh, period, at = 0, look = 'cradle') => L.movers.push({ x: bx * T, y: y(h), len: len * T, dx: dx * T, dy: y(dh), period, at, look }),
+    wheel: (bx, h, r, n, period) => L.wheels.push({ x: bx * T, y: y(h), r: r * T, n, period, len: 2.1 * T }),
+    sheet: (bx, h, len, look = 0) => L.sheets.push({ x0: bx * T, x1: (bx + len) * T, y: y(h), look }),
+    bramble: (bx, len, h = top(bx + len / 2)) => L.brambles.push({ x0: bx * T, x1: (bx + len) * T, y: y(h) }),
+    // a wire from pole top to pole top; `n` bulbs hang along it
+    wire: (x0, h0, x1, h1, sag = 1, n = 0) => {
+      const w = { x0: x0 * T, y0: y(h0), x1: x1 * T, y1: y(h1), sag: sag * T };
+      L.wires.push(w);
+      for (let i = 1; i <= n; i++) { const wx = w.x0 + (w.x1 - w.x0) * i / (n + 1); L.bulbs.push({ x: wx, y: wireY(w, wx) + 30, hung: true }); }
+    },
+    row: (bx, h, n, gap = 1) => { for (let i = 0; i < n; i++) bulb(bx + i * gap, h); },
+    // bulbs along the path of a jump
+    arc: (x0, x1, h, rise, n = 5) => { for (let i = 0; i < n; i++) { const t = i / (n - 1); bulb(x0 + (x1 - x0) * t, h + rise * 4 * t * (1 - t)); } },
+    glass: (bx, h, colour) => L.glass.push({ x: bx * T, y: y(h), colour }),
+    cell: (bx, h) => L.cells.push({ x: bx * T, y: y(h) }),
+    boots: (bx, h) => L.boots.push({ x: bx * T, y: y(h) }),
+    // a junction pole: where you come back to
+    post: (bx, h = top(bx)) => L.posts.push({ x: bx * T, y: y(h) }),
+    snarl: (bx, a, b, h = top(bx)) => L.mobs.push({ kind: 'snarl', x: bx * T, y: y(h), a: a * T, b: b * T }),
+    magpie: (bx, h, reach = 8) => L.mobs.push({ kind: 'magpie', x: bx * T, y: y(h), reach: reach * T }),
+    sulk: (bx, h, period = 170, at = 0, span = 0) => L.mobs.push({ kind: 'sulk', x: bx * T, y: y(h), period, at, span: span * T }),
+    prop: (kind, bx, h = top(bx), o = {}) => L.props.push({ kind, x: bx * T, y: y(h), ...o }),
+    sign: (bx, touch, keys) => L.signs.push({ x: bx * T, touch, keys }),
+    arena: (x0, x1, h, posts) => { L.arena = { x0: x0 * T, x1: x1 * T, y: y(h), posts: posts.map((q) => q * T) }; },
+    end: (bx, h = top(bx)) => { L.end = { x: bx * T, y: y(h) }; },
+  };
+  place(p);
+  L.posts.sort((a, b) => a.x - b.x);
+  L.start = L.posts[0];
+  return L;
+}
+
+export function wireY(w, x) {
+  const t = Math.min(1, Math.max(0, (x - w.x0) / (w.x1 - w.x0)));
+  return w.y0 + (w.y1 - w.y0) * t + w.sag * 4 * t * (1 - t);
+}
+export function wireSlope(w, x) {
+  const t = Math.min(1, Math.max(0, (x - w.x0) / (w.x1 - w.x0)));
+  return (w.y1 - w.y0 + w.sag * 4 * (1 - 2 * t)) / (w.x1 - w.x0);
+}

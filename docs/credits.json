@@ -6,6 +6,7 @@
   "games/deduce",
   "games/four-groups",
   "games/imposter-night",
+  "games/lines-down",
   "games/odd-card",
   "games/odd-one-out",
   "games/spark",
@@ -414,6 +415,13 @@
     }
    ],
    "note": "Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it."
+  },
+  {
+   "app": "games/lines-down",
+   "title": "Lines Down",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Game rules and code are original."
   },
   {
    "app": "games/mafia-night",

@@ -9,6 +9,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/deduce`
 - `games/four-groups`
 - `games/imposter-night`
+- `games/lines-down`
 - `games/odd-card`
 - `games/odd-one-out`
 - `games/spark`
@@ -255,6 +256,20 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it.
+
+## Lines Down
+
+`games/lines-down`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Mafia Night
 
