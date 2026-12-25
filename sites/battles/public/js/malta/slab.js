@@ -55,11 +55,11 @@ function mesh() { const out = []; const put = (p, n, k) => out.push(...p, ...n, 
 const body = (k) => [[0, 0, k], [0.3, 0, k], [0.33, 0.04, k], [0.33, 0.1, k], [0.27, 0.16, k], [0.24, 0.2, 9], [0.23, 0.24, 9], [0.17, 0.44, k], [0.13, 0.78, k], [0.12, 0.96, k], [0.2, 1.0, 9], [0.2, 1.05, 9], [0.1, 1.08, k]], head = (k) => [[0.09, 1.06, k], [0.16, 1.14, k], [0.175, 1.23, k], [0.15, 1.33, k]];
 const cap = (k, ...rings) => rings.map(([r, y]) => [r, y, k]), TURBAN = [[0.14, 1.27], [0.23, 1.32], [0.255, 1.4], [0.21, 1.49], [0.1, 1.55], [0.06, 1.62], [0, 1.65]];
 const MAN = [
-  mesh().turned(body(M.porphyry)).turned(head(M.porphyry)).turned(cap(M.white, [0.16, 1.28], [0.165, 1.34], [0.13, 1.56], [0.155, 1.76], [0.12, 1.84], [0, 1.87]), { lean: -0.05 }),
+  mesh().turned(body(M.lapis)).turned(head(M.lapis)).turned(cap(M.white, [0.16, 1.28], [0.165, 1.34], [0.13, 1.56], [0.155, 1.76], [0.12, 1.84], [0, 1.87]), { lean: -0.05 }),
   mesh().turned(body(M.verde)).turned(head(M.verde)).turned(cap(M.white, ...TURBAN)).box(0.3, 0, 0.1, 0.04, 2.2, 0.04, M.brass),
-  mesh().turned(body(M.sienna)).turned(head(M.sienna)).turned(cap(M.white, ...TURBAN)),
+  mesh().turned(body(M.white)).turned(head(M.white)).turned(cap(M.white, ...TURBAN)),
   mesh().turned(body(M.bardiglio)).turned(head(M.bardiglio)).turned(cap(M.porphyry, ...TURBAN)),
-  mesh().turned(body(M.white)).turned(head(M.white)).turned(cap(M.porphyry, [0.22, 1.24], [0.235, 1.27], [0.16, 1.31], [0.15, 1.4], [0.09, 1.48], [0, 1.51])),
+  mesh().turned(body(M.porphyry)).turned(head(M.porphyry)).turned(cap(M.white, [0.22, 1.24], [0.235, 1.27], [0.16, 1.31], [0.15, 1.4], [0.09, 1.48], [0, 1.51])),
 ];
 const lying = (m) => { for (let i = 0; i < m.out.length; i += 7) { const [, y, z, , b, c] = m.out.slice(i, i + 6); m.out[i + 1] = z + 0.5; m.out[i + 2] = y - 0.8; m.out[i + 4] = c; m.out[i + 5] = b; } return m; };
 const GUN = lying(mesh().turned([[0, 0, 5], [0.25, 0, 5], [0.27, 0.1, 9], [0.27, 0.22, 9], [0.23, 0.24, 5], [0.2, 1.1, 5], [0.22, 1.12, 9], [0.22, 1.2, 9], [0.18, 1.22, 5], [0.16, 2.0, 5], [0.2, 2.04, 9], [0.2, 2.16, 9], [0.12, 2.17, 5], [0.0, 2.0, 5]])).box(0, 0, -0.35, 0.5, 0.36, 1.3, M.sienna), BASKET = mesh().turned([[0.42, 0, 1], [0.48, 0.4, 1], [0.44, 0.9, 1], [0.36, 0.92, 8], [0, 0.86, 8]], { sides: 10 });

@@ -7,6 +7,7 @@ one figure stands for and the sentence shown beside it are `MOMENT` in the battl
 What every one of them must do:
 - Come from the battle's own `UNITS` and clock (`poseAt`, `falls`), so the slider, Back and Next work. Nothing in a picture is a new claim about the history. What is arranged to fit (who is left out, what one figure stands for) is written down here.
 - Say what the page is teaching at that step. The trick of the material is the lesson: order is weaving, so disorder unravels.
+- Dress each side in the colours of the page's own key, or say plainly in `says` which side is which.
 - Arrive in its own way, using `k`, and cover the whole stage once it has arrived.
 - Read on a phone (about 390 by 390 points) and on a laptop (about 860 by 740). Compose twice; do not shrink one into the other.
 - Hold still, on a good frame, under reduced motion.

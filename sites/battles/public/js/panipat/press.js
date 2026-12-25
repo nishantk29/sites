@@ -7,8 +7,9 @@ import { buildArmy, poseAt, place, rng } from '../engine/timeline.js';
 
 export const KIND = { foot: 0, horse: 1, elephant: 2, cart: 3, gun: 4, sultan: 5 };
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
-const GLASS = { crimson: [0.86, 0.03, 0.10], saffron: [0.98, 0.58, 0.08], wine: [0.52, 0.02, 0.14], coral: [0.93, 0.27, 0.12], lapis: [0.06, 0.24, 0.86], turquoise: [0.13, 0.74, 0.76], white: [0.95, 0.93, 0.88], slate: [0.42, 0.50, 0.60], gold: [1, 0.74, 0.27], violet: [0.36, 0.10, 0.48] };
-const LODI = ['crimson', 'saffron', 'crimson', 'coral', 'wine', 'violet'], OURS = ['lapis', 'turquoise', 'lapis', 'white'];
+const GLASS = { crimson: [0.86, 0.03, 0.10], saffron: [0.98, 0.58, 0.08], coral: [0.93, 0.27, 0.12], lapis: [0.06, 0.24, 0.86], turquoise: [0.13, 0.74, 0.76], white: [0.95, 0.93, 0.88], slate: [0.42, 0.50, 0.60], gold: [1, 0.74, 0.27], navy: [0.05, 0.10, 0.52], sky: [0.24, 0.52, 0.93] };
+// The colours of the page's own key: Babur's men red, orange and yellow, the Sultan's blue, green and white.
+const LODI = ['lapis', 'turquoise', 'lapis', 'sky', 'navy', 'white'], OURS = ['crimson', 'saffron', 'crimson', 'coral'];
 const LOOK = { archer: ['horse', 1.5], babur: ['horse', 1.8], matchlock: ['foot', 1.15], gun: ['gun', 1.7], elephant: ['elephant', 2.9], afghan: ['foot', 1.42], foot: ['foot', 1.2], sultan: ['sultan', 2.1] };
 const army = buildArmy(UNITS, 1526), spot = [0, 0], rand = rng(1526);
 export const MOST = army.reduce((n, u) => n + u.figures.length, 0) + 60;
@@ -32,7 +33,7 @@ export function drops(view, t, out) {
       if (ours && z > view.top + view.high - 3) z = view.top + view.high - 3 + (z - view.top - view.high + 3) * 0.15; if (!seen(x, z, radius)) return;
       // Riders face the way they ride, and turn to the enemy when they halt; the Sultan's men face the carts.
       const toMass = Math.atan2(-3 - x, 14 - z), face = ours ? (kind === 'horse' ? toMass + Math.atan2(Math.sin(Math.atan2(dx, dz) - toMass), Math.cos(Math.atan2(dx, dz) - toMass)) * go : 0) : Math.PI + (f.luck - 0.5) * (0.5 + pose.wild * 2.6) + Math.sin(t * 1.3 + f.phase) * 0.4 * pose.wild;
-      const dye = GLASS[kind === 'elephant' ? 'slate' : kind === 'gun' ? 'gold' : kind === 'sultan' ? 'white' : (ours ? OURS : LODI)[Math.floor(f.luck * (ours ? 4 : 6))]];
+      const dye = GLASS[kind === 'elephant' ? 'slate' : kind === 'gun' ? 'gold' : kind === 'sultan' ? 'gold' : (ours ? OURS : LODI)[Math.floor(f.luck * (ours ? 4 : 6))]];
       out.push([x, z, face, radius * (1 - ease(gone / 1.6)), KIND[kind], 0, ...dye, (f.phase * 0.159) % 1, ours ? 1 : 0, f.phase]);
     });
   }

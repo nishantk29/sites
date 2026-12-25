@@ -53,3 +53,10 @@ for (const [slug, make] of Object.entries(DRAWS)) {
     }
   });
 }
+
+test('panipat: each side wears the colours of the page key, Babur warm and the Sultan cool', async () => {
+  const p = await load('panipat', 'press'), men = p.drops(p.viewFor(860, 740), 50, []).filter((d) => d[4] === p.KIND.foot || d[4] === p.KIND.horse);
+  const warm = (list) => list.filter((d) => d[6] > d[8]).length / list.length;
+  assert.equal(warm(men.filter((d) => d[10] === 1)), 1);
+  assert.ok(warm(men.filter((d) => d[10] === 0)) < 0.25, 'white leans a little warm; the rest are blue');
+});
