@@ -67,14 +67,14 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 .sl-play{display:grid;gap:var(--f-s4);width:100%;max-width:34rem;margin:0 auto;padding:0 var(--f-s4) var(--f-s7);box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
 .sl-play > .sl-bar,.sl-end > .sl-bar{position:absolute}
 .sl-bar{display:flex;gap:var(--f-s3);align-items:center}
-.sl-sea,.sl-mine{display:grid;gap:var(--f-s2)}
+.sl-sea,.sl-mine{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--f-s2)}
 .sl-name{display:flex;justify-content:space-between;gap:var(--f-s3);margin:0;font-size:17px;font-weight:700}
 .sl-actions{display:grid;grid-template-columns:1fr 2fr;gap:var(--f-s3)}
 .sl-actions .f-btn{min-height:52px}
 .sl-rivals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s3);align-items:start}
 .sl-rival p{margin:0;font-size:15px}
 .sl-rival .sl-name{font-size:15px}
-.sl-rival .sl-pool{gap:2px;padding:var(--f-s1);border-bottom-width:var(--f-s2)}
+.sl-rival .sl-pool{gap:calc(var(--f-s1) / 2);padding:var(--f-s1);border-bottom-width:var(--f-s2)}
 .sl-rival.is-turn .sl-name{border-bottom:4px solid var(--f-ink)}
 .sl-legend{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2);font-size:15px;line-height:1.3}
 .sl-legend li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:var(--f-s3);align-items:center}
@@ -84,7 +84,8 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 
 /* On a phone or an upright tablet the whole move is one screen: the pieces are sized from what is left of its height. */
 @media (max-width:59.99rem){
-  .sl-water{--piece:clamp(40px,calc((100svh - 17.5rem) / 7.4),76px);margin:0 calc(50% - 50vw);padding:var(--f-s2) max(var(--f-s4),calc(50vw - 17rem)) 0;gap:var(--f-s2)}
+  .sl-water{--piece:clamp(40px,min(calc((100svh - 17.5rem) / 7.4),calc((100vw - 4rem) / 5)),76px);width:100vw;justify-self:center;box-sizing:border-box;padding:var(--f-s2) var(--f-s4) 0;gap:var(--f-s2)}
+  .sl-water > *{width:min(100%,34rem);justify-self:center}
   .sl-water::before{height:calc(var(--piece) * 3 + 8.5rem)}
   .sl-turn{font-size:var(--f-fs-h3)}
   .sl-hint{min-height:1.35em}
@@ -105,7 +106,7 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 }
 /* a phone on its side: the currents beside the pool */
 @media (orientation:landscape) and (max-height:31rem) and (max-width:59.99rem){
-  .sl-water{--piece:clamp(38px,calc((100svh - 13rem) / 4.2),76px);grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding-inline:max(var(--f-s4),calc(50vw - 24rem))}
+  .sl-water{--piece:clamp(38px,calc((100svh - 13rem) / 4.2),76px);grid-template-columns:repeat(2,minmax(0,24rem));justify-content:center;align-items:start}
   .sl-water::before{height:55%}
   .sl-head,.sl-sea{grid-column:1}
   .sl-mine{grid-column:2;grid-row:1 / 3}
@@ -122,7 +123,7 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 .f-std main .sl-options .f-btn{min-width:52px;min-height:52px;text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent);color:var(--f-ink)}
 .f-std main .sl-options .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
 .sl-end{padding-top:0}
-.sl-end > .sl-water--end{margin:0 calc(50% - 50vw);padding:var(--f-s5) 0 0;justify-items:center;border-bottom:var(--f-s4) solid #E3BE84}
+.sl-end > .sl-water--end{width:100vw;justify-self:center;box-sizing:border-box;padding:var(--f-s5) 0 0;justify-items:center;border-bottom:var(--f-s4) solid #E3BE84}
 .sl-water--end .sl-pool{width:min(86vw,calc(30svh * 1.22));padding-block:0;background:none;border:0}
 .sl-water--end .sl-cell:empty{background:none}
 .sl-end__head,.sl-end__go{display:grid;gap:var(--f-s3);align-content:start}
@@ -140,7 +141,7 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 /* ---- a laptop: the currents and the legend on the left, pools on the right ---- */
 @media (min-width:60rem){
   .sl-play{max-width:72rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s5) var(--f-s7);align-items:start}
-  .sl-play > .sl-water{--piece:clamp(48px,calc((100svh - 20rem) / 4.4),92px);grid-column:1 / -1;margin:0 calc(50% - 50vw);padding:var(--f-s5) max(var(--f-s5),calc(50vw - 34rem)) 0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-s7);align-items:start;grid-template-rows:auto 1fr}
+  .sl-play > .sl-water{--piece:clamp(48px,calc((100svh - 20rem) / 4.4),92px);grid-column:1 / -1;justify-self:center;width:100vw;box-sizing:border-box;padding:var(--f-s5) var(--f-s5) 0;grid-template-columns:repeat(2,minmax(0,32rem));justify-content:center;column-gap:var(--f-s7);align-items:start;grid-template-rows:auto 1fr}
   .sl-water::before{height:58%}
   .sl-sea{grid-column:1}
   .sl-sea .sl-currents{width:calc(var(--piece) * 4 + 4rem);max-width:100%}
@@ -178,8 +179,7 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 .sl-tvcode b{display:block;font-size:28px;letter-spacing:.08em}
 .sl-tvpools{display:grid;gap:calc(var(--u) * 3);justify-content:center;align-content:center;grid-auto-flow:column;grid-auto-columns:minmax(0,calc(var(--u) * 34))}
 .sl-tvpool{display:grid;gap:calc(var(--u) * .6);padding:calc(var(--u) * 1);border-radius:var(--f-s4)}
-.sl-tvpool.is-turn{background:var(--f-ink);color:var(--f-bg)}
-.sl-tvpool.is-turn .sl-pool{background:var(--f-bg)}
+.sl-tvpool.is-turn{background:#126575;color:#fff}
 .sl-tvpool .sl-pool{gap:calc(var(--u) * .6);padding:calc(var(--u) * 1)}
 .sl-tvplay > .sl-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u) * .8) calc(var(--u) * 3);font-size:15px}
 .sl-tvplay > .sl-legend li{grid-template-columns:calc(var(--u) * 4.6) minmax(0,1fr);gap:var(--f-s2)}

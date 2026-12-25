@@ -98,12 +98,12 @@
 .ws-stone__kind,.ws-stone__none{line-height:1.1;font-size:var(--f-fs-small)}
 
 /* The end: the seven waystones on the hill, each topped with a stone of whoever took it. */
-.ws-road--end{align-self:stretch;margin:calc(var(--f-s5) * -1) calc(50% - 50vw) var(--f-s2);padding:var(--f-s5) max(var(--f-s4),calc(50vw - 22rem)) var(--f-s5);height:clamp(150px,32svh,280px);grid-template-columns:repeat(7,minmax(0,1fr));align-items:end}
+.ws-road--end{align-self:center;justify-self:center;width:100vw;justify-content:center;margin:calc(var(--f-s5) * -1) 0 var(--f-s2);padding:var(--f-s5) var(--f-s4);height:clamp(150px,32svh,280px);grid-template-columns:repeat(7,minmax(0,6rem));align-items:end}
 .ws-road--end::after{height:var(--f-s5)}
 .ws-won{justify-items:center;display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
 .ws-won--broad{height:80%}
 .ws-won--low{height:62%}
-.ws-won .ws-block{width:88%;max-width:min(4.5rem,9svh);aspect-ratio:5/3;border-radius:50%;container-type:normal;margin:0 auto;position:relative;z-index:1;margin-bottom:-6px}
+.ws-won .ws-block{width:88%;max-width:min(4.5rem,9svh);aspect-ratio:5/3;border-radius:50%;container-type:normal;margin:0 auto;position:relative;z-index:1;margin-bottom:calc(var(--f-s1) * -1)}
 .ws-won .ws-slab{height:100%}
 .ws-result__head{display:grid;gap:var(--f-s3)}
 #app{overflow-x:clip}
@@ -140,7 +140,7 @@
   .ws-stone{min-height:112px}
   .ws-stone__n{font-size:var(--f-fs-h1)}
   .ws-result{max-width:60rem;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--f-s7);align-content:start}
-  .ws-road--end{grid-column:1 / -1;grid-row:1;border-radius:0;margin:calc(var(--f-s5) * -1) calc(50% - 50vw) var(--f-s2);height:clamp(110px,32svh,280px)}
+  .ws-road--end{grid-column:1 / -1;grid-row:1;border-radius:0;margin:calc(var(--f-s5) * -1) 0 var(--f-s2);height:clamp(110px,32svh,280px)}
 }
 @media (orientation:landscape) and (max-height:31rem){
   .ws-table{padding-top:var(--f-s2);gap:var(--f-s2) var(--f-s4)}
