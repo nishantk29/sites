@@ -20,84 +20,89 @@
   color-scheme:dark;
 }
 
-/* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding (422px on a 390px phone). */
+/* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding. */
 .f-wrap{box-sizing:border-box}
 
-/* Type scale: 15 / 17 / 20 / 22 / 28 / 40 / 64. Controls are 52px tall (kit --f-btn-h). */
+/* The table look: Threestep wears an olive green at the top and the foot (table.css). */
+body.f-std{--f-band:#3E4B1B}
+
+/* The ground: the olive runs on from the top bar and fills the screen, with the squares sunk in it and the path laid over
+   them like a lit track. The buttons are on the page under it. It is the same by day and in the dark theme. */
+main.np-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - var(--f-header-h));max-width:none;margin:0;padding:0}
 .np-play .f-btn{min-height:52px}
-.np-play .f-btn:disabled{opacity:.5}
-
-/* The shapes and the path: each shape has its own colour as well as its outline, in both modes. */
-:root{--np-circle:#b73a2c;--np-triangle:#8f5e00;--np-square:#0b6f6a;--np-tile:#e7eed3;--np-path:#4d5a0e;--np-on:#ffffff}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--np-circle:#ff8f7c;--np-triangle:#f2bf4b;--np-square:#52d3c8;--np-tile:#2a3114;--np-path:#cddb55;--np-on:#1a1f0c}
-}
-:root[data-theme="dark"]{--np-circle:#ff8f7c;--np-triangle:#f2bf4b;--np-square:#52d3c8;--np-tile:#2a3114;--np-path:#cddb55;--np-on:#1a1f0c}
-
-/* One column on a phone: what it is, the order, the board, then what to do. The board is as big as the screen allows. */
-.np-layout{--np-board:min(100%,40rem,calc(100svh - 17rem));box-sizing:border-box;max-width:72rem;margin:0 auto;padding:var(--f-s4) var(--f-s4) 0;display:grid;gap:var(--f-s4);justify-items:center}
-.np-bar{width:100%;max-width:40rem;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
-.np-bar .f-text{font-size:17px;margin:0}
+.np-stage{--f-ink:#F8F9F0;--np-circle:#FF9582;--np-triangle:#F7CB55;--np-square:#62DDD1;--np-tile:#2B3511;--np-path:#D5E34C;--np-on:#1A1F0C;--np-board:min(100%,calc(100svh - var(--f-header-h) - 11.5rem));box-sizing:border-box;min-width:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);justify-items:center;gap:var(--f-s2);background:var(--f-band);color:var(--f-ink);padding:0 max(var(--f-margin),env(safe-area-inset-right)) var(--f-s3) max(var(--f-margin),env(safe-area-inset-left))}
+.np-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
+.np-bar .f-text{font-size:17px;margin:0;color:var(--f-ink)}
 .np-timer{font-variant-numeric:tabular-nums;font-weight:700}
-.np-key{display:flex;align-items:center;gap:var(--f-s4)}
-.np-key span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
-.np-key .np-shape{width:24px;height:24px}
-.np-key span.is-next{background:var(--f-ink)}
-.np-key span.is-next .np-shape{fill:var(--f-bg);stroke:var(--f-bg)}
-.np-board{position:relative;display:grid;grid-template-columns:repeat(var(--np-size),1fr);grid-template-rows:repeat(var(--np-size),1fr);width:var(--np-board);min-width:min(100%,308px);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
+.np-now{width:100%;min-height:48px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--f-s3)}
+.np-key{display:flex;align-items:center;gap:var(--f-s1)}
+.np-key span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.np-key .np-shape{width:22px;height:22px}
+.np-key span.is-next{background:var(--np-path)}
+.np-key span.is-next .np-shape{color:var(--np-on)}
+.np-status{margin:0;font-size:17px;line-height:1.25;font-weight:700;color:var(--f-ink);text-wrap:balance}
+.np-end{margin:0;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.is-solved .np-now{grid-template-columns:minmax(0,1fr);gap:0}
+
+.np-board{position:relative;align-self:center;display:grid;grid-template-columns:repeat(var(--np-size),1fr);grid-template-rows:repeat(var(--np-size),1fr);width:var(--np-board);aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none}
 .np-cell{position:relative;display:grid;place-items:center;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* the tile is drawn inside the button, so the whole square takes the finger */
 .np-cell::before{content:"";position:absolute;inset:2px;border-radius:22%;background:var(--np-tile)}
 .np-cell:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
 .np-cell:disabled{cursor:default}
+/* each shape has its own colour as well as its outline */
 .np-shape{fill:currentColor;stroke:currentColor;stroke-width:1.5}
 .np-shape--circle{color:var(--np-circle)}
 .np-shape--triangle{color:var(--np-triangle)}
 .np-shape--square{color:var(--np-square)}
-.np-cell .np-shape{position:relative;z-index:2;width:42%;height:42%;pointer-events:none}
+.np-cell .np-shape{position:relative;z-index:2;width:46%;height:46%;pointer-events:none}
 .np-cell.is-on .np-shape{color:var(--np-on)}
 .np-cell.is-start::after,.np-cell.is-head::after{content:"";position:absolute;z-index:2;inset:14%;border-radius:50%;border:3px solid var(--np-on);pointer-events:none}
-.np-cell.is-head::after{inset:6%;border-color:var(--f-ink);border-width:4px}
+.np-cell.is-head::after{inset:5%;border-color:var(--f-ink);border-width:4px}
 .np-flag{position:absolute;z-index:3;top:6%;right:8%;width:34%;height:34%;fill:var(--f-ink);stroke:var(--f-ink);stroke-width:2;stroke-linejoin:round;pointer-events:none}
-.np-cell.is-end::before{box-shadow:inset 0 0 0 3px var(--f-ink)}
+.is-solved .np-flag{fill:var(--np-on);stroke:var(--np-on)}
+.np-cell.is-end::before{border:3px solid var(--f-ink)}
 .np-line,.np-walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .np-line{z-index:1}
-.np-line polyline{fill:none;stroke:var(--np-path);stroke-width:.66;stroke-linecap:round;stroke-linejoin:round}
+.np-line polyline{fill:none;stroke:var(--np-path);stroke-width:.7;stroke-linecap:round;stroke-linejoin:round}
+.np-line polyline[pathLength]{stroke-dasharray:1}
+.np-line .np-gleam{stroke:#FFFFFF;stroke-width:.4;opacity:0}
 .np-walls{z-index:4}
 .np-wall{stroke:var(--f-ink);stroke-width:.13;stroke-linecap:round}
 
-.np-side{width:100%;max-width:40rem;display:grid;gap:var(--f-s4);justify-items:stretch;text-align:center}
-.np-status{font-size:20px;font-weight:700;margin:0;min-height:1.5em}
+.np-side{box-sizing:border-box;width:100%;max-width:40rem;margin-inline:auto;display:grid;align-content:center;gap:var(--f-s2);padding:var(--f-s2) max(var(--f-margin),env(safe-area-inset-right)) var(--f-s2) max(var(--f-margin),env(safe-area-inset-left));text-align:center}
 .np-actions,.np-sizes{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--f-s2)}
-.np-note{margin:0;min-height:1.5em}
+.np-sizes .f-btn,.np-actions .f-btn{padding-inline:var(--f-s2)}
+.np-note{margin:0;display:none}
+@media (min-height:44rem){.np-note{display:block}.np-stage{--np-board:min(100%,calc(100svh - var(--f-header-h) - 14rem))}}
 
-/* A wide or a sideways screen: the board on the left, everything else beside it. */
-@media (min-width:60rem),(orientation:landscape) and (min-width:40rem){
-  .np-layout{--np-board:min(40rem,calc(100svh - 8rem),56vw);grid-template-columns:var(--np-board) minmax(16rem,22rem);grid-template-rows:auto auto 1fr;column-gap:var(--f-s6);justify-content:center;align-items:start;justify-items:start}
-  .np-board{grid-column:1;grid-row:1 / span 3}
-  .np-bar,.np-key,.np-side{grid-column:2}
-  .np-side{text-align:left}
-  .np-actions{grid-auto-flow:row}
-}
-
-.np-play.is-solved .np-line polyline{stroke-width:.74}
-@media (prefers-reduced-motion:no-preference){
-  .np-play.is-solved .np-cell .np-shape{animation:np-cheer .4s cubic-bezier(.3,.7,.4,1) both}
-}
-@keyframes np-cheer{50%{transform:scale(1.3)}}
-
-/* A TV or a big monitor: a bigger board and words that read from a chair. */
-@media (min-width:100rem) and (min-height:56rem){
-  .np-layout{--np-board:min(52rem,calc(100svh - 10rem));max-width:88rem;grid-template-columns:var(--np-board) minmax(20rem,28rem)}
-  .np-bar .f-text,.np-note{font-size:20px}
+/* A tablet: the same column, larger. */
+@media (min-width:44rem) and (min-height:36.01rem){
+  .np-stage{gap:var(--f-s4);padding-inline:var(--f-s6);padding-bottom:var(--f-s5)}
+  .np-key span{width:64px;height:64px}
+  .np-key .np-shape{width:36px;height:36px}
   .np-status{font-size:28px}
+  .np-end{font-size:64px}
+  .np-side{padding-block:var(--f-s4)}
 }
-/* A phone on its side: the buttons share a row so all of it fits beside the board. */
-@media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .np-layout{--np-board:calc(100svh - 5.5rem);padding-top:var(--f-s3);row-gap:var(--f-s2)}
-  .np-actions{grid-auto-flow:column}
-  .np-side{gap:var(--f-s2)}
+/* A laptop, and a phone on its side: what to do next, then the board at full height, then the buttons. */
+@media (min-width:60rem),(orientation:landscape) and (min-width:36rem) and (max-height:36rem){
+  main.np-play{grid-template-columns:minmax(0,1fr) minmax(11rem,20rem);grid-template-rows:minmax(0,1fr)}
+  .np-stage{--np-board:min(calc(100svh - var(--f-header-h) - var(--f-s6)),52vw);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);justify-items:start;column-gap:var(--f-s5);padding-block:var(--f-s2) var(--f-s4)}
+  .np-bar{display:grid;justify-content:start;gap:var(--f-s1)}
+  .np-now{grid-column:1;grid-template-columns:minmax(0,1fr);align-content:center;gap:var(--f-s4)}
+  .np-board{grid-column:2;grid-row:1 / span 2}
+  .np-actions,.np-sizes{grid-auto-flow:row}
 }
-
-/* The table look: Threestep wears an olive green at the top and the foot (table.css). */
-body.f-std{--f-band:#3E4B1B}
+@media (min-width:60rem) and (min-height:36.01rem){
+  .np-timer{font-size:28px}
+  .np-side{gap:var(--f-s4)}
+}
+@media (orientation:landscape) and (min-width:36rem) and (max-height:36rem){
+  main.np-play{grid-template-columns:minmax(0,1fr) 12rem}
+  .np-stage{--np-board:calc(100svh - var(--f-header-h) - var(--f-s3));padding-block:0 var(--f-s2);column-gap:var(--f-s3)}
+  .np-now{gap:var(--f-s1)}
+  .np-status{font-size:15px}
+  .np-end{font-size:22px}
+  .np-side{padding-block:0}
+}
