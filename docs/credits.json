@@ -1115,7 +1115,7 @@
   },
   {
    "app": "games/word-ladder",
-   "title": "Word ladder",
+   "title": "Word Ladder",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -1564,21 +1564,24 @@
      ]
     },
     {
-     "name": "Anybody (typeface)",
+     "name": "Russo One (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Etcetera-Type-Co/Anybody",
+     "url": "https://fontsource.org/fonts/russo-one",
      "files": [
-      "public/fonts/anybody-latin-wdth-normal.woff2",
-      "public/fonts/anybody-OFL.txt"
+      "public/fonts/russo-one-400.woff2",
+      "public/fonts/russo-one-OFL.txt"
      ]
     },
     {
-     "name": "Hanken Grotesk (typeface)",
+     "name": "Sofia Sans (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/marcologous/hanken-grotesk",
+     "url": "https://fontsource.org/fonts/sofia-sans",
      "files": [
-      "public/fonts/hanken-grotesk-latin-wght-normal.woff2",
-      "public/fonts/hanken-grotesk-OFL.txt"
+      "public/fonts/sofia-sans-400.woff2",
+      "public/fonts/sofia-sans-500.woff2",
+      "public/fonts/sofia-sans-600.woff2",
+      "public/fonts/sofia-sans-700.woff2",
+      "public/fonts/sofia-sans-OFL.txt"
      ]
     },
     {
@@ -1719,6 +1722,16 @@
      "files": [
       "public/fonts/noto-gurmukhi.woff2",
       "public/fonts/names-pa.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Oriya (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/oriya",
+     "files": [
+      "public/fonts/noto-oriya.woff2",
+      "public/fonts/names-or.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     },

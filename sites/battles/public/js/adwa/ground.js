@@ -12,7 +12,7 @@ void main(){ vW=p; vN=n; vS=stream; gl_Position=vp*vec4(p,1.); }`;
 export const LAND_FS = `#version 300 es
 precision highp float;
 in vec3 vW; in vec3 vN; in float vS;
-uniform float night; uniform float dawn; uniform float dusk; uniform float flicker; uniform vec2 field; uniform vec2 camp;
+uniform float night; uniform float dawn; uniform float dusk; uniform float flicker; uniform vec2 field; uniform vec2 camp; uniform vec3 eye; uniform float near;
 out vec4 o;
 float hash(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 q){ vec2 i=floor(q), f=fract(q); f=f*f*(3.-2.*f);
@@ -29,10 +29,23 @@ void main(){
   if(pick<.5 && h<.9 && vS>3.2){
     vec3 crop=pick<.2?vec3(.56,.62,.27):pick<.36?vec3(.9,.74,.36):vec3(.68,.38,.2);
     float turn=hash(cell+3.)*3.14, rows=sin((q.x*cos(turn)+q.y*sin(turn))*3.4);
-    crop*=0.94+0.1*step(0.,rows);
-    float inside=smoothstep(.25,.6,border)*(1.-smoothstep(.5,.9,h));
-    c=mix(c,crop,inside*.9);
-    c=mix(c,INK*1.6,(1.-smoothstep(.0,.22,abs(border-.42)))*.5*(1.-smoothstep(.5,.9,h)));
+    crop*=0.94+0.1*smoothstep(-.3,.3,rows);
+    // Close by, each furrow is a brush line of its own, broken where the brush ran dry.
+    float ru=(q.x*cos(turn)+q.y*sin(turn))*1.05, rw=fwidth(ru), rv=-q.x*sin(turn)+q.y*cos(turn);
+    crop=mix(crop,crop*.62,(1.-smoothstep(.05,.05+rw*1.5,abs(fract(ru)-.5)))*step(.34,noise(vec2(rv*.7,floor(ru)*7.)))*(1.-smoothstep(.12,.4,rw)));
+    float bw=fwidth(border)+1e-4, flat_=1.-smoothstep(.5,.9,h);
+    c=mix(c,crop,smoothstep(.42-bw,.42+bw,border)*flat_*.95);
+    c=mix(c,INK*1.3,(1.-smoothstep(.055,.055+bw*1.6,abs(border-.42)))*mix(.55,.95,near)*flat_);
+  }
+  // Tufts of dry grass, pebbles and small red aloes, a few strokes each, only as far as strokes can be made out.
+  float fine=near*(1.-smoothstep(34.,62.,length(vW-eye)))*(1.-smoothstep(.6,1.,h))*step(1.8,vS);
+  if(fine>0.){
+    vec2 tq=q/1.9, ti=floor(tq); float th=hash(ti+11.); vec2 tf=(fract(tq)-.5-(vec2(hash(ti+2.),hash(ti+5.))-.5)*.6)*1.9; float tw=fwidth(q.x)+fwidth(q.y);
+    // The strokes stand up from the eye's side, so they read as growing.
+    vec2 away=normalize(q-eye.xz), s2=vec2(dot(tf,vec2(-away.y,away.x)),dot(tf,away));
+    if(th<.36){ float d=9.; for(int b=-1;b<=1;b++){ vec2 e=vec2(float(b)*.2,.62-.1*abs(float(b))), pr=e*clamp(dot(s2,e)/dot(e,e),0.,1.); d=min(d,length(s2-pr)); }
+      c=mix(c,th<.2?vec3(.42,.36,.12):GREEN*.8,(1.-smoothstep(.028,.028+tw*.5,d))*fine); }
+    else if(th<.46){ float d=length(s2*vec2(1.,2.2))-.17*(.6+hash(ti+8.)); c=mix(c,vec3(.78,.7,.58),(1.-smoothstep(0.,tw,d))*fine); c=mix(c,INK,(1.-smoothstep(.02,.02+tw*.5,abs(d)))*fine); }
   }
   // Mountains: bands of earth colours with a black line between, each band marked with dots or chevrons.
   float w=fwidth(h)+1e-4, k=(h-1.1+noise(q*.4)*.7)/1.9, f=fract(k), band=floor(k);
@@ -44,7 +57,8 @@ void main(){
     float ang=atan(vN.z,vN.x)*9., dots=length(vec2(fract(ang)-.5,(f-.5)*1.3));
     float zig=abs(abs(fract(ang*.5)-.5)*1.6-f);
     vec3 mark=m<1.5?WHITE:INK;
-    if(mod(band,2.)<.5) a=mix(mark,a,smoothstep(.13,.2,dots)); else a=mix(a,mark*.9,(1.-smoothstep(.05,.12,zig))*.8);
+    float dw=min(.12,fwidth(dots)), zw=min(.12,fwidth(zig)), clear=1.-smoothstep(.25,.6,fwidth(ang));
+    if(mod(band,2.)<.5) a=mix(a,mix(mark,a,smoothstep(.165-dw,.165+dw,dots)),clear); else a=mix(a,mark*.9,(1.-smoothstep(.085-zw,.085+zw,zig))*.8*clear);
     float edge=min(f,1.-f)*1.9;
     c=mix(INK,a,smoothstep(.5,1.5,edge/w));
   }
@@ -54,7 +68,7 @@ void main(){
   c=mix(c,GREEN*1.2,(1.-smoothstep(1.6,3.,vS))*.55);
   c=mix(c,INK,1.-smoothstep(1.25,1.45,vS)); c=mix(c,water,1.-smoothstep(.95,1.05,vS));
   // Cloth weave.
-  c*=0.965+0.035*sin(q.x*9.)*sin(q.y*9.);
+  float thread=1.-smoothstep(.25,1.1,fwidth(q.x+q.y)*24.); c*=.965+.035*mix(sin(q.x*9.)*sin(q.y*9.),0.,near)+near*thread*.03*(sin(q.x*24.)+sin(q.y*24.));
   // The hour. Moonlight is blue; the camps round the town burn through it. Dawn comes rose from the east.
   vec2 d=(q-camp)/vec2(17.,36.);
   float lum=dot(c,vec3(.35,.5,.15));
@@ -65,15 +79,19 @@ void main(){
   c=mix(c,c*vec3(1.08,.86,.82)+vec3(.07,.02,.03)*east,dawn*(.25+.35*east));
   c=mix(c,c*vec3(1.02,.74,.56),dusk*.7);
   // The painted frame: red, yellow with black lozenges, green.
-  float e=max(abs(q.x)-field.x, abs(q.y)-field.y);
-  if(e>0.){
+  // From among the men there is no frame: the land runs on to the foot of the sky, paler as it goes.
+  float e=max(abs(q.x)-field.x, abs(q.y)-field.y), off=length(vW-eye);
+  vec3 haze=mix(mix(mix(vec3(.9,.78,.5),vec3(.86,.6,.46),dawn),vec3(.74,.36,.2),dusk),vec3(.12,.18,.42),night);
+  c=mix(c,haze,near*smoothstep(50.,190.,off)*.8);
+  if(e>0.&&near<1.){
+    if(e>12.) discard;
     float s=abs(q.x)-field.x>abs(q.y)-field.y?q.y:q.x;
     vec3 b=e<2.8?RED:e<6.?YELLOW:e<8.8?GREEN:WHITE;
     float loz=abs(fract(s/3.2)-.5)*2.+abs(e-4.4)/1.25;
     if(e>2.8&&e<6.&&loz<.62) b=INK;
     float l=min(min(abs(e-.0),abs(e-2.8)),min(abs(e-6.),abs(e-8.8)));
     b=mix(INK,b,smoothstep(.16,.3,l));
-    c=b*(0.95+0.07*noise(q*2.))*mix(1.,.5,night)*mix(1.,.86,dusk);
+    c=mix(b*(0.95+0.07*noise(q*2.))*mix(1.,.5,night)*mix(1.,.86,dusk),c,near);
   }
   o=vec4(c,1.);
 }`;
@@ -91,12 +109,18 @@ export function landMesh() {
     const l = Math.hypot(dx, 1, dz);
     v.set([x, y, z, -dx / l, 1 / l, -dz / l, inside ? streamDistance(x, z) : 9], o);
   }
+  // Round the frame, the plain beyond it: one flat ring out to the horizon, drawn only from close by.
+  const ring = [], far = 420, edge = -x0, lip = -z0;
+  for (const [ax, az, bx, bz] of [[-far, -far, far, -lip], [-far, lip, far, far], [-far, -lip, -edge, lip], [edge, -lip, far, lip]]) ring.push([ax, az], [bx, az], [ax, bz], [bx, az], [bx, bz], [ax, bz]);
   const idx = new Uint32Array(nx * nz * 6);
   for (let j = 0, o = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
     idx.set([a, c, b, b, c, d], o); o += 6;
   }
-  return { v, idx };
+  const all = new Float32Array(v.length + ring.length * 7), more = new Uint32Array(idx.length + ring.length), first = v.length / 7;
+  all.set(v); more.set(idx);
+  ring.forEach(([x, z], i) => { all.set([x, 0, z, 0, 1, 0, 99], v.length + i * 7); more[idx.length + i] = first + (i % 6 === 1 ? i + 1 : i % 6 === 2 ? i - 1 : i % 6 === 4 ? i + 1 : i % 6 === 5 ? i - 1 : i); });
+  return { v: all, idx: more };
 }
 
 // How dark, how rosy and how red the light is at a moment of the battle: night until about five, dawn over the
