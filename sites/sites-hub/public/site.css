@@ -36,24 +36,25 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
   font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-title3);text-decoration:none}
 .jump__art{display:block;flex:none;width:5.5rem;height:3rem;object-fit:contain}
 /* A whole picture, not a cut-out, has soft corners. */
-.jump__art.print{width:3.75rem;height:auto;margin-inline:.875rem;border-radius:.375rem}
+.jump__art.print{width:4rem;height:auto;aspect-ratio:3/2;margin-inline:var(--s3);object-fit:cover;border-radius:.375rem}
 .site__art.print{width:auto;max-width:100%;border-radius:.75rem}
 .jump span{min-width:0;text-wrap:balance}
 .jump:hover span{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 @media (min-width:60rem),(orientation:landscape){
   .index{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));grid-auto-rows:auto;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
   .jump{flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s3) var(--s2);text-align:center}
-  /* equal room for each picture and two lines for each name */
-  .jump__art{width:100%;height:auto;aspect-ratio:4/3;max-height:min(9rem,30svh)}
-  .jump__art.print{width:88%;aspect-ratio:3/2;margin:8.17% 0;border-radius:.5rem}
+  /* every picture the same height (a cut-out has clear edges, so it is drawn larger), and two lines for each name */
+  .jump__art{width:100%;height:auto;aspect-ratio:75/44;scale:1.27}
+  .jump__art.print{width:88%;margin:0;border-radius:.5rem;scale:1}
   .jump span{min-height:2lh}
-  @media (max-width:75rem){.jump{padding-inline:.25rem;font-size:var(--fs-body);line-height:var(--lh-body)}}
+  @media (max-width:75rem){.jump{padding-inline:var(--s1);font-size:var(--fs-body);line-height:var(--lh-body)}}
 }
 /* A phone on its side: two rows of five. */
 @media (max-width:59.99rem) and (orientation:landscape){
   .index{grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr}
   .jump{flex-direction:row;justify-content:start;gap:var(--s2);padding:0 var(--s2);text-align:left}
-  .jump__art,.jump__art.print{width:2.75rem;margin:0}
+  .jump__art{width:2.75rem;aspect-ratio:4/3;scale:1}
+  .jump__art.print{width:2.75rem}
   .jump span{min-height:0}
   .index li:nth-child(5n+4):last-child{grid-column:span 2}
 }
@@ -97,8 +98,8 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .where{min-width:0;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:var(--s3);height:var(--where-h);
   box-sizing:border-box;padding:0 var(--s2) env(safe-area-inset-bottom,0px);margin-top:calc(-1 * var(--where-h));background:var(--tint,var(--bg));color:var(--ink)}
 .where ol{display:flex;justify-content:center;max-width:100%;margin:0;padding:0;list-style:none}
-.where li{width:2.75rem;min-width:0}
-.tick{display:grid;place-items:center;width:2.75rem;margin-inline:calc(50% - 1.375rem);height:var(--control-h)}
+.where li{display:grid;justify-content:center;width:2.75rem;min-width:0}
+.tick{display:grid;place-items:center;width:2.75rem;height:var(--control-h)}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
 .where__count{margin:0;min-width:3.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
