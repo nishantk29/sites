@@ -18,6 +18,7 @@ on:
           - battles
           - manuals
           - nyc-trains
+          - phone-help
           - power
           - promise-tracker
           - reelmap
