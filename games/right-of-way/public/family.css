@@ -122,8 +122,6 @@
   --f-control-h: 52px;
   --f-border-w: 2px;
   --f-radius: 4px;
-  --f-logo-r: 7px;
-  --f-logo-ring: 2px;
   --f-card-shadow: 5px 5px 0 var(--f-ink);
   --f-ix-ease: cubic-bezier(.2, .8, .2, 1);
   --f-ix-hover-move: translateY(-2px);
@@ -359,13 +357,10 @@
 /* the container every template part lines up with, as the sites' .wrap: --f-maxw wide at most, --f-margin from each edge */
 .f-header__in,.f-footer--game .f-footer__in,.f-home{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin-inline:auto}
 
-/* top bar: the game's logo and name on the left (to its home), Game Night and Help icons on the right. 56px, 2px ink rule. */
+/* top bar: the game's name on the left (to its home), Game Night and Help icons on the right. 56px, 2px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .f-header__in{display:flex;align-items:center;gap:var(--f-s1);min-height:var(--f-header-h)}
-.f-header--game .f-header-home{justify-content:flex-start;gap:var(--f-s2);min-width:0;margin-right:auto;padding-right:0}
-.f-header-home picture{display:flex;flex:none}
-/* the one logo tile (docs/design-standard.md, "Logo tile"): own colour, 7px corners, 2px ring in the page ink (cream in dark) */
-.f-header-logo{flex:none;width:32px;height:32px;border-radius:var(--f-logo-r);outline:var(--f-logo-ring) solid var(--f-ink)}
+.f-header--game .f-header-home{display:inline-flex;align-items:center;min-height:44px;min-width:0;margin-right:auto;padding-right:0}
 .f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 /* one size for every game and the hub: 15px (the scale's smallest) below 440px, so no word breaks at 360px; 17px from 440px */
 @media (max-width:27.49rem){.f-header--game .f-header-title{font-size:var(--f-fs-small)}}

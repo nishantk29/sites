@@ -46,5 +46,15 @@
       "sites/sites-hub/tools/cards/src/over-the-line.js"
     ],
     "mark": "c5409c204b5ca0a9"
+  },
+  "phone-help": {
+    "files": [
+      "sites/phone-help/public/js/draw.js",
+      "sites/phone-help/public/js/drawings.js",
+      "sites/phone-help/public/js/pen.js",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/phone-help.js"
+    ],
+    "mark": "74c5616809b1f39b"
   }
 }

@@ -1337,6 +1337,7 @@
      "url": "https://github.com/notofonts/latin-greek-cyrillic",
      "files": [
       "public/fonts/noto-latin.woff2",
+      "public/fonts/noto-latin-more.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     },

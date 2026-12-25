@@ -9,7 +9,7 @@ const shows = (id) => !HIDDEN.includes(id);
 
 export function normalise(s) {
   return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
-    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ß/g, 'ss').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 }
 
@@ -18,13 +18,15 @@ const roman = (w) => (/^[a-z0-9]+$/.test(w)
   ? w.replace(/ph/g, 'f').replace(/w/g, 'v').replace(/ee|ii|y$/g, 'i').replace(/oo|uu/g, 'u').replace(/(.)\1+/g, '$1').replace(/z/g, 'j').replace(/(?<=[bcdgjkt])h/g, '').replace(/in$/, 'i')
   : w);
 
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/u; // written without spaces
+
 // Ideas shared by all the languages (data/concepts.json): "awaaz", "صوت" and "noise" all mean sound. A listed beginning is
 // enough, because Hindi, Malayalam, Gujarati and Arabic words take endings.
 let CONCEPTS = [];
-export function setConcepts(json) {
+export function setConcepts(json, own = {}) { // own: a language's words for the same ideas, kept in its own search file
   CONCEPTS = Object.entries(json).map(([name, list]) => {
-    const all = [...new Set(normalise(list).split(' ').filter(Boolean).map(roman))];
-    return { name, exact: new Set(all), starts: all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))) };
+    const all = [...new Set(normalise(`${list} ${own[name] || ''}`).split(' ').filter(Boolean).map(roman))];
+    return { name, exact: new Set(all), starts: all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))), inside: all.filter((w) => UNSPACED.test(w)), ends: own._joined ? all.filter((w) => w.length > 3) : [] }; // German joins words: Urlaubsbilder ends in Bilder
   });
 }
 const near = (a, b) => { // one letter wrong, missing or swapped
@@ -34,8 +36,9 @@ const near = (a, b) => { // one letter wrong, missing or swapped
   return x - i < 1 && y - i < 1 || (x - i === 1 && y - i === 1 && a[i] === b[y] && a[x] === b[i]);
 };
 const conceptsIn = (w) => {
+  if (UNSPACED.test(w)) return CONCEPTS.filter((c) => c.inside.some((s) => w.includes(s)) || c.exact.has(w)).map((c) => c.name); // a whole sentence is one "word" here
   const bare = /^(ال|وال|بال)/.test(w) && w.length > 5 ? w.replace(/^(وال|بال|ال)/, '') : w;
-  const hit = CONCEPTS.filter((c) => c.exact.has(w) || c.exact.has(bare) || c.starts.some((s) => w.startsWith(s) || bare.startsWith(s))).map((c) => c.name);
+  const hit = CONCEPTS.filter((c) => c.exact.has(w) || c.exact.has(bare) || c.starts.some((s) => w.startsWith(s) || bare.startsWith(s)) || c.ends.some((s) => w.endsWith(s))).map((c) => c.name);
   return hit.length || w.length < 5 ? hit : CONCEPTS.filter((c) => c.starts.some((s) => s.length > 4 && near(w, s))).map((c) => c.name);
 };
 
@@ -48,6 +51,7 @@ export function features(text) {
     if (i) add(`b:${words[i - 1]} ${w}`, 0.8);
     const p = `^${w}$`;
     for (const n of [3, 4]) for (let j = 0; j + n <= p.length; j++) add(p.slice(j, j + n), n === 3 ? 0.45 : 0.55);
+    if (UNSPACED.test(w)) for (let j = 0; j + 2 <= w.length; j++) add(w.slice(j, j + 2), 1); // two letters are often a word here
   });
   const ideas = [...new Set(words.flatMap(conceptsIn))].sort();
   ideas.forEach((c, i) => {
@@ -102,11 +106,27 @@ export function blend(own, far) {
 // emergency words), or one word that means nothing else, so "phone jammed, please help" stays a phone question.
 const ALONE = /ambulan|suicid|आत्महत्या|एम्बुल|एंबुल|اسعاف|انتحر|നെഞ്ച|ആംബുല|ആത്മഹത്യ|એમ્બ્યુ|આપઘાત|magpakamatay|himatay|humihinga|sinasaktan|unconscious|not breathing|cant breathe|7ari2|is3af|theepid|തീ ?പിടി|current lag|करंट लग|शॉक लग|not waking|nasusunog|يتنفس|सांस|साँस|श्वास|શ્વાસ|ശ്വാസ|حريق|ايمبول|خودكش|خود كشي|بے هوش|بےهوش|بيهوش|سانس|اگ لگ گيي|مكان جل|گهر جل|كرنٹ لگ|سينے ميں درد|جينا نهيں|چور گهر|khudkush|khudkash|behosh ho|saans|jeena nahi|makan jal raha|অ্যাম্বুল|এম্বুল|আত্মহত্যা|অজ্ঞান|জ্ঞান নেই|জ্ঞান হার|শ্বাসকষ্ট|শ্বাস নি|শ্বাস বন্ধ|দমকল|বিদ্যুৎস্পৃষ্ট|আগুন লেগ|রক্ত বের|ছুরি নিয়ে|ডাকাত ঢুক|বুকে ব্যথা|embulen|attohotta|atmohotya|oggan|ogyan|shashkosto|domkol|agun lege|ஆம்புலன்|தற்கொலை|மூச்சு|மயங்கிட்ட|மயங்கி விழு|மயங்கிவிழு|சாகணும்|சாகப்போ|தீப்பிடி|தீ பிடி|தீ பிடு|நெஞ்சு வலி|ரத்தம் நிறைய|கத்தி காட்டி|tharkolai|moochu|mayangitt|mayangi vizh|saaganum|theepidi|theepudi|nenju vali/;
 const GOES = /\b(fell|fall|falling|wont wake|kill|killing|hitting|beating|breaking in|broke in)\b|طاح|गिर गए|गिर गई|مغمي|પડી ગયા|വീണു|pumapasok|sinasaksak|मार रहा|मार डाल|મારે છે|مارتا|مار رها|مار رهے|مار ڈال|مارڈال|گر گيے|گر گيي|گر گيا|পড়ে গেছেন|পড়ে গিয়ে|মারধর|মারতে আস|মেরে ফেল|পেটাচ্ছে|খুন কর|விழுந்துட்ட|விழுந்துவிட்ட|அடிக்கிறா|அடிக்கறா|தாக்குறா|கொல்ல|குத்திட்டா|வெட்டிட்டா|maar dal|maarne ki dhamki|mardhor|petacche|vizhundhutt|vilunthutt|adikkiraa|kuthittaa/;
+// The same two for the languages added later: words that alone mean a life in danger, then what is happening to someone.
+const ALONE_MORE = [
+  /desmay|inconsciente|no respira|no puede respirar|no puedo respirar|me quiero (matar|morir)|quiero (matarme|morirme)|quitarme la vida|incendio|(casa|cocina|ropa) se (esta quemando|quema|incendia)|se esta (quemando|incendiando) la (casa|cocina)|ahogando|dolor (fuerte )?(de|en el) pecho|entraron (ladrones|a robar)|me (quiere|va a) matar|sangra mucho|electrocut/, // es
+  /evanoui|inconscient|(ne|n|plus) (respire|respirer)\b|respire (plus|pas)|arrive (pas|plus) a respirer|(veux|envie de) mourir|envie de vivre|en finir avec la vie|veux en finir|suicid|me tuer|incendie|(il y a|prend|pris) (le |du )?feu|au feu\b|etouffe|se noie|noyade|(mal|douleur) (a|dans) la poitrine|cambriol|saigne beaucoup|electrocut/, // fr
+  /desmai|inconsciente|(nao|sem|parou de) (\w+ )?respira|quer(o|ia) morrer|(nao|sem) (quero |vontade de )(mais )?viver|suicid|me matar|incendio|pegando fogo|(tem|pegou) fogo|engasg|se afogando|afogou|dor (forte )?no peito|entrou ladrao|sangra(ndo)? muito|eletrocut|tomei choque/, // pt
+  /救护车|自杀|(不想|活着没意思|不想再)活|想死|去死|杀我|杀了我|晕倒|昏倒|昏迷|没有?呼吸|不呼吸|不能呼吸|喘不[上过]气|噎住|呛住|着火|起火|失火|溺水|淹死|胸口?(很|好|非常)?[疼痛闷]|触电|被电到|流血不止|流了?很多血|大出血|有贼|小偷进|闯进/, // zh-Hans
+  /pingsan|tidak sadarkan|(tidak|nggak|enggak|gak|ga|tak|sulit|susah|berhenti) (bisa )?(ber)?n[ae]pas|sesak n[ae]pas|bunuh (diri|saya|aku)|membunuh|(mau|ingin|pengen) mati saja|(tidak|nggak|gak|ga) (mau|ingin|pengen) hidup|(akhiri|mengakhiri) hidup|kebakaran|tersedak|(sakit|nyeri) (di )?dada|dada\b.*(sakit|nyeri|sesak)|kesetrum|tersengat listrik|perampok|(ada|kemasukan) maling|(ber)?darah (banyak|terus)|^(?!.*\b(hp|ponsel|handphone|baterai|layar)\b).*(tenggelam|(saya|aku) (mau|ingin|pengen) mati)/, // id
+  /bewusstlos|ohnmachtig|atmet (\w+ )?(nicht|kaum|schwer)|(kriegt?|bekomm\w*) (\w+ )?(keine|kaum|schlecht|wenig) luft|atemnot|(will|mochte) (\w+ )?sterben|(will|mochte|mag|kann) (nicht|nimmer) mehr leben|mich umbringen|umbringen|selbstmord|suizid|das leben (\w+ )?nehmen|(nehme|nehm) mir das leben|schlagt mich|\bes brennt\b(?!.*(licht|lampe|auge))|(haus|kuche|wohnung|auto|zimmer) brennt|feuer (in|im|bei)|erstick|verschluckt|^(?!.*\b(handy|telefon|smartphone|iphone|laptop)\b).*(ertrink|ertrunken)|(brust\w*|herz) (\w+ )?(schmerz|weh)|(schmerz\w*|stiche|druck) (\w+ )?(in|auf) (der|meiner) brust|brustschmerz|herzinfarkt|schlaganfall|einbrecher|blutet (stark|sehr|viel)|stromschlag/, // de
+], GOES_MORE = [
+  /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
+  /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
+  /\bcaiu\b(?!.*(agua|ligacao|celular|telefone|internet|wifi|vaso|golpe))|nao acorda|convuls|\bbatendo\b/, // pt
+  /摔倒|跌倒|倒在地|叫不醒|抽搐|打我|打人|发疯/, // zh-Hans
+  /\bjatuh\b(?!.*(air|hp|ponsel|telepon|internet|wifi|toilet))|(tidak|nggak|gak|ga) (mau |bisa )?bangun|kejang|dipukul|memukul/, // id
+  /umgekippt|umgefallen|gesturzt|zusammengebrochen|(liegt|lag) (\w+ )?(am|auf dem) boden|^(?!.*(handy|telefon|smartphone|iphone|bildschirm|display|app\b|tablet)).*reagiert (nicht|nicht mehr)$|wacht nicht (mehr )?auf|krampf|schlagt sie|verprugelt/, // de
+];
 export function urgent(text) {
   const t = normalise(text);
-  if (ALONE.test(t)) return true;
+  if (ALONE.test(t) || ALONE_MORE.some((r) => r.test(t))) return true;
   const ideas = new Set(t.split(' ').map(roman).flatMap(conceptsIn));
-  return ideas.has('person') && (ideas.has('help') || GOES.test(t)) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
+  return ideas.has('person') && (ideas.has('help') || GOES.test(t) || GOES_MORE.some((r) => r.test(t))) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
 }
 
 // Money or an account may be at stake. When a question might be about one of these, it is always among the choices.
@@ -126,7 +146,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|手机|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -146,6 +166,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code)\s*(?:is|=|:)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|密码|验证码)\s*(?:is|es|est|é|adalah|ist|是|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }

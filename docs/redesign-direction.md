@@ -13,7 +13,7 @@ The two worked examples are the sites front page (`sites/sites-hub`) and Gin Rum
 
 ## Header
 
-One row, one solid band in the site's own deep colour: the logo and name, modest, on the left; one menu button on the right; nothing else (Nishant, 2026-12-22: "I like the header tho", on the NYC Trains mock-up). The menu holds Home, the family link (games: Game Night), light or dark, and help. It is built once: `menu()` in `packages/foundation/components.mjs`, turned on with `"menu": true` in a kit or design-system header marker. A page has one headline and never repeats the name as a second title. Leave clear room before the first picture.
+One row, one solid band in the site's own deep colour: the name, modest, on the left (no logo since 2026-12-25); one menu button on the right; nothing else (Nishant, 2026-12-22: "I like the header tho", on the NYC Trains mock-up). The menu holds Home, the family link (games: Game Night), light or dark, and help. It is built once: `menu()` in `packages/foundation/components.mjs`, turned on with `"menu": true` in a kit or design-system header marker. A page has one headline and never repeats the name as a second title. Leave clear room before the first picture.
 
 ## Footer
 

@@ -3,6 +3,7 @@ import { play } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, normalise, RISKY } from './search.js';
+import { picker } from './picker.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -17,7 +18,7 @@ const AGAIN = line('<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.500M19.5 3v5h-5"/>'), 
 const GLOBE = line('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>', '', 24).replace('stroke-width="3"', 'stroke-width="2.2"');
 const YES = line('<path d="M4.5 12.500l5 5L19.5 7"/>');
 
-let langs = [], words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null, ready = null;
+let langs = [], said = () => {}, words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null, ready = null;
 const L = () => langs.find((l) => l.code === lang);
 const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
@@ -27,11 +28,11 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 function glass(fix) {
-  const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
+  const own = words._phone ? { ...words._phone.all, ...words._phone[kind] } : LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
   return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
-const tie = (html) => html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>');
+const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese break anywhere
 const head = (s) => tie(esc(s));
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
@@ -98,13 +99,15 @@ function home() {
   });
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
-// Latin letters first, then the writing of the visitor's language or of the question, each fetched once.
+// Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in
+// languages.json has one file with English and itself, so that adding a language leaves what the others learned as it was.
 const have = {};
 const part = (s) => (have[s] ||= json(`data/${s}.json`).catch((e) => { delete have[s]; throw e; }));
 async function loadSearch(text = L().name) {
-  const need = scriptsIn(text), [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
-  if (!index) setConcepts(c);
-  parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
+  const own = L().own && lang, need = own ? [own, ...scriptsIn(text).filter((s) => !scriptsIn(L().name).includes(s))] : scriptsIn(text);
+  const [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
+  if (index?.for !== (own || 'all')) { setConcepts(c, own ? parts[0].ideas : {}); index = { for: own || 'all' }; }
+  parts.forEach((p, i) => { if (!index.has?.[need[i]]) index = { ...loadIndex(p, index.map ? index : undefined), for: index.for, has: { ...index.has, [need[i]]: true } }; });
 }
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|ارسنل|आर्सेनल|ആഴ്സണൽ|આર્સેનલ|আর্সেনাল|ஆர்சனல்/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
@@ -266,6 +269,7 @@ async function speak(code) {
   lang = langs.some((l) => l.code === code) ? code : 'en';
   words = lang === 'en' ? english : await json(`lang/${lang}.json`).catch(() => ({}));
   root.lang = lang; root.dir = L().dir;
+  said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }
 // The phone in the hand, when the browser says; Android first otherwise.
 async function guessPhone() {
@@ -275,8 +279,15 @@ async function guessPhone() {
 }
 const start = async () => {
   [langs, english] = await Promise.all([json('lang/languages.json'), json('lang/en.json')]);
-  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code === s)?.code || (b === 'tl' ? 'fil' : langs.find((l) => l.code === b)?.code); };
-  await speak(has(q.get('lang')) || has(store.get('lang')) || (navigator.languages || []).map(has).find(Boolean) || 'en');
+  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
+  const device = (navigator.languages || []).map(has).find(Boolean);
+  // A language chosen in the menu or footer changes the page where it stands, and wins over one in the address.
+  said = picker(async (code) => {
+    await speak(code); store.set('lang', lang);
+    const u = new URL(location); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
+    first = true; show();
+  }, device);
+  await speak(has(q.get('lang')) || has(store.get('lang')) || device || 'en');
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   country = [q.get('country'), store.get('country')].find((c) => COUNTRIES[c]) || Object.keys(COUNTRIES).find((c) => COUNTRIES[c].zones.test(zone)) || null;
   kind = [q.get('phone'), store.get('phone')].find((k) => ['iphone', 'samsung', 'google'].includes(k)) || await guessPhone();

@@ -70,7 +70,6 @@
   /* shape and motion */
   --nk-radius: 16px;
   --nk-border-w: 0px;
-  --nk-logo-ring: 0px;
   --nk-card-shadow: 0 0 0 transparent;
   --nk-ix-hover-move: none;
   --nk-ix-hover-offset: 0 0 0;
@@ -1080,6 +1079,9 @@ kbd {
   z-index: 5;
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--tint);
+  /* Chrome skips the part of the sign's canvas hidden by a solid bar over its foot, and drops that strip from the wrong end: the
+     top of the sign goes missing. A bar that is not quite solid hides nothing, so the whole canvas is drawn. */
+  opacity: 0.999;
 }
 .setup-actions {
   display: flex;

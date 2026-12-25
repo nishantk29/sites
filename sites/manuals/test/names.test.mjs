@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalize, slugify, manualFilename, asciiFallback, contentDisposition, formatBytes, languageName, splitTitleLanguages } from '../src/lib/names.js';
+import { fullName } from '../src/render.js';
 
 test('normalize ignores case, spaces, dashes and accents', () => {
   for (const s of ['DDJ-FLX4', 'ddj flx4', 'DDJ_FLX4', ' ddj  FLX-4 ']) assert.equal(normalize(s), 'ddjflx4');
@@ -59,4 +60,9 @@ test('splitTitleLanguages takes language codes out of a title and keeps everythi
     assert.deepEqual(splitTitleLanguages(t), { title: t, langs: [] });
   }
   assert.equal(languageName('cn'), 'Chinese');
+});
+
+test('a model that starts with its maker\'s name is not named twice', () => {
+  assert.equal(fullName({ brand: 'Apple', model: 'Apple Watch Series 12' }), 'Apple Watch Series 12');
+  assert.equal(fullName({ brand: 'Apple', model: 'iPhone 16' }), 'Apple iPhone 16');
 });

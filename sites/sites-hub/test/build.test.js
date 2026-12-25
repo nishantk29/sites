@@ -13,7 +13,7 @@ test('every site has a host, a name and a description, with no duplicate hosts',
 });
 
 test('the built page links every site over https on the main domain', () => {
-  for (const s of sites) assert.ok(html.includes(`href="https://${s.host}.hatethespurs.com/"`), s.host);
+  for (const s of sites) assert.ok(html.includes(`href="https://${s.address ?? s.host}.hatethespurs.com/"`), s.host);
   // The shared footer also links the credits page, at its anchor for this site.
   for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/(credits\/#[a-z-]+)?$/);
 });
@@ -22,7 +22,7 @@ const sections = () => [...html.matchAll(/<section class="site site--([a-z]+)"[\
 
 test('the page lists every site once, in file order, with only the shared scripts plus pick.js and the stage', () => {
   const links = [...html.matchAll(/<a class="go" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, sites.map((s) => `https://${s.host}.hatethespurs.com/`));
+  assert.deepEqual(links, sites.map((s) => `https://${s.address ?? s.host}.hatethespurs.com/`));
   assert.deepEqual(sections().map((m) => m[1]), sites.map((s) => s.host));
   // Besides the light/dark script and the footer egg: pick.js, and the small loader that fetches the 3D scene.
   assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>|<script type="module" src="\/stage\.js"><\/script>/g, ''), /<script/);
@@ -72,7 +72,7 @@ test('the page is up to date with data/sites.json and credits the alias', () => 
 });
 
 test('the masthead holds the brand, and each site name is a heading', () => {
-  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><img class="nk-top__icon" src="\/favicon-dark\.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
+  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
   assert.equal((html.match(/<h2 class="site__name"/g) || []).length, sites.length);
 });
 
@@ -80,7 +80,7 @@ test('the not-found page is the shared one: a button home and every site, so a l
   const missing = fs.readFileSync('public/404.html', 'utf8');
   assert.match(missing, /<h1>Page not found<\/h1>/);
   assert.match(missing, /class="nk-btn nk-btn--primary" href="\/">Back to Hate the Spurs</);
-  for (const s of sites) assert.ok(missing.includes(`href="https://${s.host}.hatethespurs.com/"`), s.host);
+  for (const s of sites) assert.ok(missing.includes(`href="https://${s.address ?? s.host}.hatethespurs.com/"`), s.host);
 });
 
 test('the copy follows the writing rules: no em dashes, no all-caps words, no exclamation marks', () => {

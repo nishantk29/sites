@@ -1,6 +1,7 @@
 [
   {
     "host": "receipts",
+    "address": "cityhall",
     "dir": "sites/promise-tracker",
     "thing": "gates",
     "fact": "New York City only"
@@ -17,7 +18,6 @@
   {
     "host": "phonehelp",
     "dir": "sites/phone-help",
-    "thing": "phone",
     "fact": "Each fix checked against the phone maker’s own help pages"
   },
   {

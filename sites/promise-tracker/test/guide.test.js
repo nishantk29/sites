@@ -4,11 +4,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './helpers.js';
 import guide from '../src/generated/guide.js';
+import { start, today } from '../public/flow.js';
+import { renderHome, renderPolicy } from '../src/guide/render.js';
 import { createApp } from '../src/app.js';
 
 const politician = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
 const app = createApp([politician], { guide });
-const get = (path) => app.fetch(new Request(`https://receipts.hatethespurs.com${path}`));
+const get = (path) => app.fetch(new Request(`https://cityhall.hatethespurs.com${path}`));
 const written = [...Object.values(guide.policyPages).map((d) => [`/policies/${d.id}/`, d]), ...Object.values(guide.partPages).map((d) => [`/government/${d.id}/`, d])];
 
 /** Every object in a page that states something: it has `text`, `does` or `value`. */
@@ -60,8 +62,8 @@ describe('city guide', () => {
   it('forwards the old promise addresses', async () => {
     const res = await get('/zohran-mamdani/fare-free-buses/');
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe('https://receipts.hatethespurs.com/policies/free-buses/');
-    expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://receipts.hatethespurs.com/');
+    expect(res.headers.get('location')).toBe('https://cityhall.hatethespurs.com/policies/free-buses/');
+    expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://cityhall.hatethespurs.com/');
     expect((await get('/policies/nothing/')).status).toBe(404);
   });
 
@@ -78,7 +80,7 @@ describe('city guide', () => {
     const levels = ['washington', 'albany', 'authority', 'city', 'neighborhood', 'voters'];
     for (const p of Object.values(guide.policyPages)) {
       const text = await (await get(`/policies/${p.id}/`)).text();
-      const gates = [...text.matchAll(/data-gate data-zone="([a-z]+)"/g)].map((m) => levels.indexOf(m[1]));
+      const gates = [...text.matchAll(/data-gate(?: data-yes)? data-zone="([a-z]+)"/g)].map((m) => levels.indexOf(m[1]));
       expect(gates.length, p.id).toBe(p.route.length);
       expect(gates, p.id).toEqual([...gates].sort((a, b) => a - b));
     }
@@ -119,5 +121,37 @@ describe('the gates explain themselves', () => {
     expect(html).toContain('<b>Your street</b>');
     // The compass is out of the gate drawing, below the plans and the pages.
     expect(html.indexOf('data-north')).toBeGreaterThan(html.indexOf('id="government"'));
+  });
+});
+
+describe('the river shows where each plan stands', () => {
+  const read = (p) => JSON.parse(readFileSync(new URL(`../data/guide/${p}`, import.meta.url), 'utf8'));
+  const status = read('status.json');
+  const home = renderHome(guide);
+  const drawn = JSON.parse(/<script type="application\/json" id="plans-data">([\s\S]*?)<\/script>/.exec(home)[1]);
+
+  it('has a gate for every step of every plan the river draws, and no other', () => {
+    expect(Object.keys(status.plans)).toEqual(Object.keys(drawn));
+    for (const [id, plan] of Object.entries(status.plans)) {
+      expect(Object.keys(plan.gates).sort(), id).toEqual(read(`policies/${id}.json`).route.map((r) => r.body).sort());
+      for (const [body, g] of Object.entries(plan.gates)) {
+        expect([true, false, null], `${id} ${body}`).toContain(g.yes);
+        if (g.yes !== null) expect(g.url, `${id} ${body}`).toMatch(/^https:\/\//);
+        expect(g.note.length, `${id} ${body}`).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it('draws open exactly the gates with a yes on record, and holds the water at the first other one', () => {
+    for (const [id, plan] of Object.entries(drawn)) {
+      const gates = Object.values(status.plans[id].gates);
+      expect(plan.route.map((s) => s.yes).sort(), id).toEqual(gates.map((g) => g.yes).sort());
+      expect(start(plan.route), id).toEqual(plan.route.map((s) => s.yes === true));
+      const page = renderPolicy(guide, id);
+      expect((page.match(/data-gate data-yes/g) || []).length, id).toBe(gates.filter((g) => g.yes === true).length);
+      for (const g of gates.filter((x) => x.yes)) expect(page, id).toContain(g.url.replace(/&/g, '&amp;'));
+    }
+    expect(today(drawn['free-buses'].route)).toEqual({ title: 'Waiting on the State Legislature', also: 'Already said yes: Mayor.' });
+    expect(today(drawn['rent-freeze'].route).title).toBe('Every gate has said yes');
   });
 });

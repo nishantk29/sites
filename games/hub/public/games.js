@@ -158,7 +158,7 @@ window.GAMES = [
   {
     id: "propertydeal", visible: true, kind: "game",
     name: "Rooftops",
-    href: "https://propertydeal.hatethespurs.com",
+    href: "https://rooftops.hatethespurs.com",
     players: "1 to 5", min: 1, max: 5,
     situations: ["living-room", "dinner"], styles: ["one-phone", "no-setup"],
     tag: "Finish quarters of your town and be first to raise your roofs.",

@@ -11,7 +11,7 @@ export const GAMES_URL = 'https://gamenight.hatethespurs.com/';
 
 // Every site, for the sites' 404 page (Manuals included). Game Night is listed as the games' home.
 export const SITES = [
-  { name: 'City Hall Explained', url: 'https://receipts.hatethespurs.com/' },
+  { name: 'City Hall Explained', url: 'https://cityhall.hatethespurs.com/' },
   { name: 'NYC Trains', url: 'https://nyctrains.hatethespurs.com/' },
   { name: 'Reelmap', url: 'https://reelmap.hatethespurs.com/' },
   { name: 'Phone Help', url: 'https://phonehelp.hatethespurs.com/' },
