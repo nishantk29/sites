@@ -45,11 +45,12 @@ export function aloftOf(army, sea, duration) {
     const x = rounded(xs, 7), z = rounded(zs, 7);
     // A wide formation cannot spin round its leader: it comes about at its own pace.
     const yaw = headings(x, z, STEP, 3, 0.3); for (let i = 1; i < n; i++) yaw[i] = yaw[i - 1] + clamp(yaw[i] - yaw[i - 1], -0.075, 0.075);
-    return [u, { t0, n, x, z, h: rounded(ys, 7), wild, yaw: rounded(yaw, 5) }];
+    const deep = u.orbit ? 0 : u.figures.reduce((sum, f) => sum + f.slot[1], 0) / u.figures.length / 5.2;
+    return [u, { t0, n, deep, x, z, h: rounded(ys, 7), wild, yaw: rounded(yaw, 5) }];
   }));
   const read = (c, list, t) => { const q = clamp((t - c.t0) / STEP, 0, c.n - 1), i = Math.min(c.n - 2, Math.floor(q)); return list[i] + (list[i + 1] - list[i]) * (q - i); };
   /** The middle of a squadron: where its name tag and the camera look for it. */
-  const middle = (u, t) => { const c = courses.get(u); return [read(c, c.x, t), read(c, c.h, t), read(c, c.z, t), read(c, c.yaw, t)]; };
+  const middle = (u, t) => { const c = courses.get(u); t -= c.deep; return [read(c, c.x, t), read(c, c.h, t), read(c, c.z, t), read(c, c.yaw, t)]; };
 
   const start = (u, f) => {
     if (!u.spotted) return mix(u.from[1], u.from[2], f.rank);
@@ -89,10 +90,10 @@ export function aloftOf(army, sea, duration) {
     if (f.aim === undefined) {
       // Worked out once: where he tips over, where he lets go, and the way he leaves.
       const target = sea.shipPose(byId.get(u.dive[0]), drop), A = [0, 0, 0], B = [0, 0, 0]; formation(u, f, t0 - 0.3, A); formation(u, f, t0, B);
-      const low = [target.x + f.jx * 3, DECK + 1.5 + f.luck, target.z + f.jz * 5], dx = low[0] - B[0], dz = low[2] - B[2], l = Math.hypot(dx, dz) || 1;
-      f.aim = { from: [...B], run: B.map((v, i) => v + ((v - A[i]) / 0.3) * 0.9), low, way: [dx / l, dz / l] };
+      const low = [target.x + f.jx * 4.5, DECK + 1.6 + f.luck * 1.4, target.z + f.jz * 7], turn = Math.atan2(low[0] - B[0], low[2] - B[2]), off = turn + (f.jx + f.jz) * 0.9;
+      f.aim = { from: [...B], run: B.map((v, i) => v + ((v - A[i]) / 0.3) * 0.9), low, way: [Math.sin(turn), Math.cos(turn)], out: [Math.sin(off), Math.cos(off)] };
     }
-    const { from, run, low, way } = f.aim;
+    const { from, run, low, way, out: go } = f.aim;
     if (t < drop) {
       const u1 = ((t - t0) / DIVE) ** 1.2, v = 1 - u1, steep = [low[0] - way[0] * 2.2, low[1] + 5, low[2] - way[1] * 2.2];
       for (let i = 0; i < 3; i++) out[i] = from[i] * v * v * v + 3 * run[i] * v * v * u1 + 3 * steep[i] * v * u1 * u1 + low[i] * u1 * u1 * u1;
@@ -100,7 +101,7 @@ export function aloftOf(army, sea, duration) {
     }
     // Away flat over the wave tops, then up and round to join the others.
     const q = t - drop, k = ease((q - 1.2) / (AWAY - 1.2)), weave = Math.sin(q * 2.2 + f.phase) * q * 0.35;
-    out[0] = mix(low[0] + way[0] * 6.6 * q - way[1] * weave, out[0], k); out[1] = mix(1.15 + (low[1] - 1.15) * Math.exp(-q * 3.4), out[1], k); out[2] = mix(low[2] + way[1] * 6.6 * q + way[0] * weave, out[2], k);
+    out[0] = mix(low[0] + go[0] * 7.4 * q - go[1] * weave, out[0], k); out[1] = mix(1.3 + f.luck * 0.5 + (low[1] - 1.3) * Math.exp(-q * 1.9), out[1], k); out[2] = mix(low[2] + go[1] * 7.4 * q + go[0] * weave, out[2], k);
   }
 
   // Everything but the chase: a deck run, the squadron, a dive, a landing.
@@ -110,7 +111,9 @@ export function aloftOf(army, sea, duration) {
     const q = t - start(u, f);
     if (q < 7) {
       const b = base(u.from[0], t - q + Math.min(q, 1.5)), [across, along] = spot(u, f), roll = 4.4 * q * q, run = q < 1.4 ? roll : 4.4 * 1.96 + (q - 1.4) * 8;
-      onDeck(b, across * (1 - ease(q)), along + run, A, q > 1.3 ? (q - 1.3) * 0.8 - Math.sin(clamp((q - 1.3) / 0.9) * Math.PI) * 0.35 : 0);
+      // Once clear of the bow they swing out to one side and the other by turns.
+      const fan = ((Math.round(f.rank * u.figures.length - 0.5) % 2) * 2 - 1) * Math.max(0, q - 1.5) ** 2 * 0.55;
+      onDeck(b, across * (1 - ease(q)) + fan, along + run, A, q > 1.3 ? (q - 1.3) * 0.8 - Math.sin(clamp((q - 1.3) / 0.9) * Math.PI) * 0.35 : 0);
       const k = ease((q - 1.6) / 5.4); for (let i = 0; i < 3; i++) out[i] = mix(A[i], out[i], k);
     }
     const left = landed(u, f) - t;

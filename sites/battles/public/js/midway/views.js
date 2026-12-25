@@ -26,37 +26,39 @@ export const VIEWS = [
   [59, ['akagi', 15, 6.4, 3], ['akagi', -1, 2.2, 0]],
   [62, ['akagi', 14, 12, 12], [-14, 1, 4]],
   [64, [-2, 46, 34], [-8, 0, 2]],
-  [97, [-1, 44, 20], [-1, 0, -6]],
-  [99.6, ['hiryu', 8, 5.4, -14], ['hiryu', -1, 2.4, 2]],
-  [102, ['hiryuVals', 9, 1.8, -7], ['hiryuVals', -1, -0.4, 1]],
-  [106, ['hiryuVals', 6, 1.8, 10], ['hiryuVals', 2, -0.6, 0]],
-  [108.4, ['yorktown', 8, 5, 15], ['yorktown', -1, 4.6, 0]],
-  [112, ['yorktown', 13, 4.4, 9], ['yorktown', 0, 3.4, 0]],
-  [117, ['yorktown', 13, 4.8, -6], ['yorktown', 0, 2.8, 0]],
-  [117.6, ['tomonaga', -10, 2, 8], ['tomonaga', 0, -0.4, 0], 1],
-  [122.6, ['tomonaga', -8, 1.8, 7], ['tomonaga', 2, -0.4, 0]],
-  [124.6, ['tomonaga', -8, 2.6, 6], ['tomonaga', 4, 0, 0]],
-  [126.6, ['yorktown', -11, 3.8, 12], ['yorktown', 0, 2.6, 0]],
-  [130, ['yorktown', -13, 4.6, 7], ['yorktown', 0, 2.2, 0]],
-  [130.01, ['enterprise', -6, 5, -14], ['enterprise', 0, 2.6, 0], 1],
-  [134, ['gallaher', 10, 2, 8], ['gallaher', 0, -0.4, 0]],
-  [139.6, ['gallaher', 9, 2, 5], ['gallaher', -4, -1.4, 0]],
-  [141.6, ['hiryu', 15, 4.6, 7], ['hiryu', 0, 5, 0]],
-  [145, ['hiryu', 14, 4.4, 9], ['hiryu', 0, 4, 0]],
-  [149, ['hiryu', 9, 4.4, 15], ['hiryu', 0, 3.6, 0]],
-  [149.01, [16, 4.4, 1], [-8, 4, -9], 1],
-  [157, [9, 4.2, -3], [-9, 3, -13]],
-  [163, [12, 4.6, 14], [0, 3.4, -1]],
-  [172, [20, 5.4, 16], [6, 3.6, -1]],
+  [97.9, ['hiryu', 11, 5.6, -13], ['hiryu', -1, 3, 3], 1],
+  [101, ['hiryu', 9, 5.6, -15], ['hiryu', 0, 3, 2]],
+  [103.4, ['hiryuVals', 9, 2.2, -8], ['hiryuVals', -1, -0.4, 1]],
+  [106.4, ['hiryuVals', 4, 2, 12], ['hiryuVals', 1, -0.6, 0]],
+  [108.6, ['yorktown', 7, 4.8, 17], ['yorktown', -1, 4, 0]],
+  [112, ['yorktown', 14, 4.6, 10], ['yorktown', 0, 3.6, 0]],
+  [117, ['yorktown', 14, 5, -8], ['yorktown', 0, 3, 0]],
+  [117.6, ['tomonaga', -7, 2.4, 11], ['tomonaga', 0, -0.4, 0], 1],
+  [122, ['tomonaga', -9, 2.2, 9], ['tomonaga', 2, -0.4, 0]],
+  [124.4, ['tomonaga', -11, 3, 9], ['tomonaga', 4, 0.4, 0]],
+  [126.6, ['yorktown', -10, 4.2, 16], ['yorktown', 0, 2.6, 0]],
+  [130, ['yorktown', -15, 4.8, 9], ['yorktown', 0, 2.4, 0]],
+  [130.01, ['enterprise', 12, 4.6, 10], ['enterprise', 0, 2.8, -1], 1],
+  [133, ['enterprise', 9, 6, 12], ['enterprise', -3, 4, -1]],
+  [135.4, ['gallaher', 4, 2, 12], ['gallaher', 0, -0.4, 0]],
+  [139.6, ['gallaher', 9, 2.2, 8], ['gallaher', -3, -1.2, 0]],
+  [141.8, ['hiryu', 17, 5, 8], ['hiryu', 0, 4.6, 0]],
+  [145, ['hiryu', 16, 4.6, 11], ['hiryu', 0, 4, 0]],
+  [149, ['hiryu', 9, 4.6, 17], ['hiryu', 0, 3.6, 0]],
+  [149.01, [16, 4.6, 1], [-8, 4, -9], 1],
+  [156, [7, 4.4, -5], [-12, 3, -16]],
+  [161.5, [-1, 5, 22], [-3, 3, 0]],
+  [172, [21, 5.6, 19], [6, 3.6, 0]],
 ];
 
 /** The player's camera at a second: a point on the water, how far from it, turned and tipped. */
-export function viewAt(t, find) {
+export function viewAt(t, find, sway = 0) {
   let i = 0; while (i < VIEWS.length - 2 && VIEWS[i + 1][0] <= t) i++;
   const a = VIEWS[i], b = VIEWS[i + 1], u = b[3] ? 0 : smooth((t - a[0]) / (b[0] - a[0]));
   const point = (p) => { if (typeof p[0] !== 'string') return p; const [x, y, z] = find(p[0], t); return [x + p[1], y + p[2], z + p[3]]; };
   const mix = (k) => { const p = point(a[k]), q = point(b[k]); return p.map((v, j) => v + (q[j] - v) * u); };
-  const eye = mix(1), look = mix(2), dx = look[0] - eye[0], dz = look[2] - eye[2], flat = Math.hypot(dx, dz), up = Math.max(0.8, eye[1]);
+  const eye = mix(1), look = mix(2); eye[0] += sway * 0.7; eye[1] += sway * 0.25;
+  const dx = look[0] - eye[0], dz = look[2] - eye[2], flat = Math.hypot(dx, dz), up = Math.max(0.8, eye[1]);
   // The player looks at a point on the water, so a level view looks at one a long way off.
   const pitch = Math.max(0.035, Math.atan2(up - look[1], flat)), out = up / Math.tan(pitch);
   return { x: eye[0] + (dx / flat) * out, z: eye[2] + (dz / flat) * out, dist: up / Math.sin(pitch), yaw: Math.atan2(-dx, -dz), pitch };

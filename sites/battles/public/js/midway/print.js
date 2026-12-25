@@ -128,7 +128,9 @@ export function create(canvas, army) {
 
   let count = 0, dashes = 0, eyeAt = [0, 0, 0], M = null, tall = 1;
   const card = (x, y, z, size, kind, age, seed, heat) => {
-    if (count >= MAX) return;
+    // A puff that would fill the glass is let shrink away instead: the eye flies through smoke, not into a wall.
+    if (kind !== CLOUD) size *= Math.min(1, Math.max(0, (Math.hypot(x - eyeAt[0], y - eyeAt[1], z - eyeAt[2]) - 3) / (4 + size * 2.5)));
+    if (count >= MAX || size < 0.02) return;
     const o = count++ * 8;
     cards[o] = x; cards[o + 1] = y; cards[o + 2] = z; cards[o + 3] = size; cards[o + 4] = kind; cards[o + 5] = age; cards[o + 6] = seed; cards[o + 7] = heat;
   };
@@ -164,7 +166,7 @@ export function create(canvas, army) {
     if (seen(PLACES.midway.x, 0, PLACES.midway.z, 24)) { pose.set([PLACES.midway.x, 0, PLACES.midway.z, 0, 0, 0, ISLE, 0.5]); send(batches.atoll, pose); }
     for (const u of air.planes) for (const f of u.figures) {
       const doing = air.planeAt(u, f, t, pose); if (!doing) continue;
-      const near = seen(pose[0], pose[1], pose[2], 2 * pose[6] * (u.type === 'b17' ? 1.8 : 1)); if (!near) continue;
+      const near = seen(pose[0], pose[1], pose[2], 2 * pose[6] * (u.type === 'b17' ? 1.8 : 1)); if (!near || Math.hypot(pose[0] - eyeAt[0], pose[1] - eyeAt[1], pose[2] - eyeAt[2]) < 3.4) continue;
       send(batches[near > NEAR ? u.type : u.type + 'Far'], pose);
       if (doing !== 'deck' && pose[1] < 3.4) send(batches[u.type + 'Low'], pose);
     }
