@@ -23,7 +23,7 @@ export const GORGE = {
   water: shade('#3E7F78', '#0F3F50', { lit: 90, a: 232 }), waterDeep: shade('#173F45', '#071F2E', { lit: 40, a: 255 }),
 };
 
-function pine(m, k, k2, x, y, h, sway = 0, r = Math.random) {
+export function pine(m, k, k2, x, y, h, sway = 0, r = Math.random) {
   m.quad([x - h * 0.022, y - h * 0.5], [x + h * 0.022, y - h * 0.5], [x + h * 0.03, y + 4], [x - h * 0.03, y + 4], tone(k, 0.7));
   const n = 5;
   for (let i = 0; i < n; i++) { // boughs that droop, narrower toward the top
@@ -79,7 +79,7 @@ export function gorgeBackdrop({ far, mid, hills, near }, P, r, L) {
 }
 
 // Beds of pale rock, long and flat, with a dark seam under each, thinning out as they go down.
-function beds(m, P, r, x0, x1, Y, from, to) {
+export function beds(m, P, r, x0, x1, Y, from, to) {
   for (let d = from; d < to;) {
     const h = 15 + r() * 17, fade = Math.max(0.3, 1.04 - d / 520);
     for (let x = x0 + 1; x < x1 - 2;) {

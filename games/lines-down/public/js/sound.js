@@ -21,6 +21,15 @@ const GORGE = {
   // the heron's walk: one slow foot, then the other
   march: [31, 0, 0, 43, 0, 38, 32, 0, 0, 44, 41, 0], fight: 0.21,
 };
+// The Pass: E minor, slow, high and mostly empty, like something heard across snow.
+const PASS = {
+  beat: 0.36, walk: [0, 2, 3, 1, 2, 3, 2, 1],
+  bars: [[40, [64, 67, 71, 78]], [36, [60, 67, 71, 76]], [43, [62, 67, 71, 74]], [38, [62, 66, 69, 78]], [45, [60, 64, 69, 76]], [40, [59, 64, 67, 74]], [36, [60, 64, 67, 71]], [47, [59, 63, 66, 71]]],
+  air: [[4, 83, 4], [10, 81, 2], [12, 79, 6], [20, 78, 2], [22, 79, 2], [24, 74, 7], [36, 76, 4], [40, 79, 3], [43, 78, 1], [44, 76, 6], [52, 74, 2], [54, 71, 2], [56, 71, 7],
+    [68, 86, 4], [74, 83, 2], [76, 79, 6], [84, 81, 2], [86, 83, 2], [88, 81, 7], [100, 84, 4], [104, 83, 3], [107, 81, 1], [108, 79, 6], [116, 78, 3], [120, 75, 7]],
+  // a clock, for something that counts
+  march: [40, 0, 52, 0, 40, 0, 52, 51, 40, 0, 52, 0, 43, 0, 54, 47], fight: 0.24,
+};
 const TERRACES = { beat: 0.315, walk: WALK, bars: BARS, air: AIR, march: MARCH, fight: 0.2 };
 export function makeSound(settings) {
   let tune = TERRACES, ac = null, out, music, fx, echo, timer = 0, beat = 0, next = 0, part = 0, boss = false, rail = null, climb = 0, climbAt = 0, hiss = null;
@@ -77,6 +86,10 @@ export function makeSound(settings) {
     bulb: (t) => { if (t - climbAt > 1.4) climb = 0; climbAt = t; const n = [74, 77, 79, 81, 84, 86, 89, 91][Math.min(7, climb++)]; pluck(n, t, 0.36, 3, fx, 0.3); tone('sine', hz(n), t, 0.3, 0.07); },
     glass: (t) => [86, 90, 93, 98].forEach((n, i) => { tone('sine', hz(n), t + i * 0.07, 0.9, 0.12); tone('sine', hz(n) * 2.76, t + i * 0.07, 0.3, 0.025); }),
     cell: (t) => [62, 69, 74].forEach((n, i) => pluck(n, t + i * 0.08, 0.5, 5, fx)), boots: (t) => [57, 64, 69, 76].forEach((n, i) => pluck(n, t + i * 0.07, 0.5, 5, fx)),
+    dig: (t) => brush(t, 0.12, 1800, 0.26, fx, 'bandpass', 700), leap: (t) => { brush(t, 0.16, 900, 0.24, fx, 'bandpass', 2200); tone('sine', 1500, t, 0.09, 0.05, { end: 2100 }); },
+    chill: (t) => { for (const n of [88, 87, 84]) tone('sine', hz(n), t + (88 - n) * 0.05, 0.5, 0.07); brush(t, 0.4, 5200, 0.1, fx, 'highpass'); },
+    crack: (t) => { brush(t, 0.05, 4200, 0.3, fx, 'highpass'); tone('sine', 2600, t, 0.07, 0.06, { end: 1900 }); }, shatter: (t) => { brush(t, 0.18, 5200, 0.24, fx, 'highpass'); for (const n of [96, 101, 99]) tone('sine', hz(n), t + (n % 5) * 0.02, 0.16, 0.04); },
+    hoot: (t) => { tone('sine', 330, t, 0.22, 0.26, { end: 300, rise: 0.05 }); tone('triangle', 330, t, 0.2, 0.05, { end: 300, rise: 0.05 }); },
     kite: (t) => { brush(t, 0.3, 500, 0.3, fx, 'bandpass', 2600); [67, 71, 74, 79].forEach((n, i) => pluck(n, t + i * 0.07, 0.5, 5, fx)); },
     splash: (t) => { brush(t, 0.5, 900, 0.5, fx, 'bandpass', 260); brush(t + 0.05, 0.4, 3200, 0.16, fx, 'bandpass', 900); },
     sheet: (t) => { brush(t, 0.22, 700, 0.3, fx, 'bandpass', 2400); tone('sine', 150, t, 0.24, 0.24, { end: 420 }); },
@@ -98,7 +111,7 @@ export function makeSound(settings) {
     hear(e) { if (ac && ac.state === 'running' && settings.sound) on[e.k]?.(ac.currentTime + 0.002, e); },
     // how fast she is sliding along a wire
     slide(v) { if (rail) { rail.g.gain.setTargetAtTime(v ? Math.min(0.2, 0.03 + v * 0.02) : 0, ac.currentTime, 0.04); rail.band.frequency.setTargetAtTime(700 + v * 240, ac.currentTime, 0.05); } },
-    start(world) { tune = world === 'gorge' ? GORGE : TERRACES; beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
+    start(world) { tune = { gorge: GORGE, pass: PASS }[world] || TERRACES; beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
     parts(n, fight) { part = n; if (fight !== boss) { boss = fight; beat = 0; } },
     rest() { ac?.suspend(); }, wake() { ac?.resume(); },
   };

@@ -7,12 +7,13 @@ const y = (h) => -h * T;
 //   [len, h]        flat ground at height h
 //   [len, h, h2]    a slope from h to h2
 //   [len]           a gap
-//   [len, h, h, 'deck']  the boards of the iron bridge
+//   [len, h, h2, look]   'deck' is the boards of the iron bridge, 'ice' is slippery
 export function level(meta, land, place) {
   const L = {
     ...meta, land: [], blocks: [], shelves: [], movers: [], wheels: [], sheets: [], brambles: [], wires: [],
     bulbs: [], glass: [], cells: [], boots: [], posts: [], mobs: [], props: [], signs: [], arena: null, end: null,
     ropes: [], winds: [], kites: [], spans: [], water: null,
+    drifts: [], stoves: [], icicles: [], cold: 0, fog: 0,
   };
   let x = 0;
   for (const [len, h, h2 = h, look] of land) {
@@ -41,6 +42,14 @@ export function level(meta, land, place) {
     kite: (bx, h) => L.kites.push({ x: bx * T, y: y(h) }),
     // the iron bridge overhead: only a picture, the ropes hang from it
     span: (x0, x1, h) => L.spans.push({ x0: x0 * T, x1: x1 * T, y: y(h) }),
+    // deep snow, laid in tiles so the pole can clear it one stretch at a time
+    drift: (bx, len, h = top(bx + 0.5)) => { for (let i = 0; i < len; i++) L.drifts.push({ x0: (bx + i) * T, x1: (bx + i + 1) * T, y: y(h) }); },
+    // a stove in a hut keeps her warm; `cold` is how many seconds she lasts away from one
+    stove: (bx, h = top(bx)) => L.stoves.push({ x: bx * T, y: y(h) }),
+    cold: (seconds) => { L.cold = seconds; },
+    icicle: (bx, h) => L.icicles.push({ x: bx * T, y: y(h) }),
+    // how many tiles she can see in blowing snow
+    fog: (tiles) => { L.fog = tiles; },
     water: (h) => { L.water = y(h); },
     wheel: (bx, h, r, n, period) => L.wheels.push({ x: bx * T, y: y(h), r: r * T, n, period, len: 2.1 * T }),
     sheet: (bx, h, len, look = 0) => L.sheets.push({ x0: bx * T, x1: (bx + len) * T, y: y(h), look }),
@@ -64,11 +73,15 @@ export function level(meta, land, place) {
     sulk: (bx, h, period = 170, at = 0, span = 0) => L.mobs.push({ kind: 'sulk', x: bx * T, y: y(h), period, at, span: span * T }),
     // a swift flies the same figure of eight all night: `span` tiles to each side, `rise` up and down
     swift: (bx, h, span = 4, rise = 1.2, period = 200, at = 0) => L.mobs.push({ kind: 'swift', x: bx * T, y: y(h), span: span * T, rise: rise * T, period, at }),
+    // a stoat waits under the snow and leaps when she comes near
+    stoat: (bx, h = top(bx)) => L.mobs.push({ kind: 'stoat', x: bx * T, y: y(h) }),
     prop: (kind, bx, h = top(bx), o = {}) => L.props.push({ kind, x: bx * T, y: y(h), ...o }),
     sign: (bx, touch, keys) => L.signs.push({ x: bx * T, touch, keys }),
     arena: (x0, x1, h, posts) => { L.arena = { x0: x0 * T, x1: x1 * T, y: y(h), posts: posts.map((q) => q * T) }; },
     // the heron's bridge deck; its two ropes are ordinary ones, placed with rope()
     toll: (x0, x1, h) => { L.arena = { kind: 'heron', x0: x0 * T, x1: x1 * T, y: y(h), posts: [] }; },
+    // the owl's floor, with three lamps to light
+    audit: (x0, x1, h, lamps) => { L.arena = { kind: 'owl', x0: x0 * T, x1: x1 * T, y: y(h), posts: lamps.map((q) => q * T) }; },
     end: (bx, h = top(bx)) => { L.end = { x: bx * T, y: y(h) }; },
   };
   place(p);

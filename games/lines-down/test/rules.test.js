@@ -103,3 +103,39 @@ test('the heron can only be hurt while it swallows', () => {
   const knock = (mode) => { Object.assign(b, { mode, n: 5, fx: b.x, fy: b.y }); b.x = b.bx - 80; b.y = L.arena.y - 4.6 * T; Object.assign(s.hero, { hang: 0, x: b.x, safe: 60 }); s.ropes[0] = { a: 0.5, v: 0.02 }; const p = L.ropes[0]; b.x = p.x + Math.sin(0.5) * p.len + 10; b.bx = b.x + 80; b.y = p.y + Math.cos(0.5) * p.len + HERO.reach - 26; const hp = b.hp; step(L, s, press({ right: true })); at = b.mode; return hp - b.hp; };
   assert.equal(knock('watch'), 0); assert.equal(knock('gulp'), 1); assert.equal(at, 'cross');
 });
+
+// ---- the Pass
+const snow = (look) => (place, land = [[60, 4, 4, look]]) => yard(place, land);
+test('ice lets her slide on, and boots grip it', () => {
+  const glide = (look, boots) => { const L = snow(look)(), s = begin(L); s.hero.boots = boots; run(L, s, { right: true }, 60); const x = s.hero.x; run(L, s, {}, 60); return s.hero.x - x; };
+  assert.ok(glide('ice', 0) > glide(undefined, 0) + 2 * T); assert.ok(glide('ice', 900) < T);
+});
+test('deep snow slows her until the pole clears it', () => {
+  const L = yard((p) => p.drift(4, 10, 4)), wade = begin(L), dig = begin(L); run(L, wade, { right: true }, 120);
+  const seen = []; for (let i = 0; i < 120; i++) { step(L, dig, press({ right: true, swing: i % 24 === 0 })); seen.push(...dig.events.map((e) => e.k)); }
+  assert.ok(seen.includes('dig')); assert.ok(dig.hero.x > wade.hero.x + 2 * T);
+});
+test('the cold takes a bar when it runs out, and a stove warms her', () => {
+  const L = yard((p) => { p.cold(3); p.stove(30, 4); }), s = begin(L); s.hero.hp = 3;
+  assert.ok(!run(L, s, {}, 170).includes('chill')); assert.ok(run(L, s, {}, 20).includes('chill')); assert.equal(s.hero.hp, 2);
+  s.hero.x = L.stoves[0].x; run(L, s, {}, 60); assert.equal(s.hero.heat, 1);
+});
+test('an icicle creaks before it falls, breaks on the ground, and grows back', () => {
+  const L = yard((p) => p.icicle(6, 12)), s = begin(L); s.hero.x = L.icicles[0].x - 24;
+  assert.ok(run(L, s, {}, 1).includes('crack')); const y = s.ice[0].y; run(L, s, {}, 20); assert.equal(s.ice[0].y, y);
+  assert.ok(run(L, s, { left: true }, 90).includes('shatter')); s.hero.x = 40 * T; run(L, s, {}, 220); assert.equal(s.ice[0].n, 0);
+});
+test('a stoat stirs the snow before it leaps', () => {
+  const L = yard((p) => p.stoat(8, 4)), s = begin(L); s.hero.x = L.mobs[0].x - 3 * T; let at = -1;
+  for (let i = 0; i < 120 && at < 0; i++) { step(L, s, press({})); if (s.mobs[0].mode === 1 && !s.stir) s.stir = i + 1; if (s.events.some((e) => e.k === 'leap')) at = i; }
+  assert.ok(at - s.stir >= 20, `${s.stir} ${at}`);
+});
+test('the owl goes for what moves while it looks, and leaves what is still', () => {
+  const look = (input) => { const L = yard((p) => p.audit(2, 30, 4, [8, 16, 24])), s = begin(L); s.hero.x = 10 * T; s.hero.safe = 0; Object.assign(s.boss, { mode: 'look', n: 0 }); run(L, s, input, 20); return s.boss.mode; };
+  assert.equal(look({}), 'look'); assert.equal(look({ right: true }), 'swoop');
+});
+test('each lamp counts once against the owl, and the third sends it off', () => {
+  const L = yard((p) => p.audit(2, 30, 4, [8, 16, 24])), s = begin(L); let seen = [];
+  for (const [i, x] of L.arena.posts.entries()) for (const again of [0, 1]) { Object.assign(s.hero, { x: x - 20, y: L.arena.y, vx: 0, face: 1, ground: true, cool: 0, swing: 0 }); if (s.boss.mode !== 'gone') Object.assign(s.boss, { mode: 'away', n: 2 }); seen = run(L, s, { swing: true }, 12); run(L, s, {}, 20); assert.equal(s.boss.hp, 2 - i, `lamp ${i} ${again}`); }
+  assert.equal(s.boss.mode, 'gone');
+});

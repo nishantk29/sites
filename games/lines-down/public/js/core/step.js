@@ -15,7 +15,7 @@ export function begin(L, from = {}) {
   const s = {
     t: 0, lit: new Uint8Array(L.bulbs.length), glass: from.glass ? [...from.glass] : L.glass.map(() => 0),
     cells: L.cells.map(() => 0), bootsGot: L.boots.map(() => 0), kitesGot: L.kites.map(() => 0),
-    sink: L.movers.map(() => 0), sunk: L.movers.map(() => 0), ropes: null,
+    sink: L.movers.map(() => 0), sunk: L.movers.map(() => 0), ropes: null, dug: L.drifts.map(() => 0), ice: null,
     post: from.post || 0, falls: from.falls || 0, time: from.time || 0, far: 0, done: 0, hero: null, mobs: null, boss: null, was: press(), events: [],
   };
   for (const i of from.lit || []) s.lit[i] = 1;
@@ -31,16 +31,17 @@ export const keep = (s) => ({ post: s.post, falls: s.falls, time: s.time, glass:
 
 function place(L, s) {
   const p = L.posts[s.post];
-  s.hero = { x: p.x, y: p.y, vx: 0, vy: 0, face: 1, ground: true, on: -1, wire: -1, hang: -1, ox: 0, oy: 0, kite: 0, open: false, wv: 0, cool: 0, coyote: 0, buffer: 0, swing: 0, hp: 2, safe: 60, sore: false, boots: 0, stun: 0, run: 0, land: 0, held: false };
+  s.hero = { x: p.x, y: p.y, vx: 0, vy: 0, face: 1, ground: true, on: -1, wire: -1, hang: -1, ox: 0, oy: 0, kite: 0, open: false, heat: 1, wv: 0, cool: 0, coyote: 0, buffer: 0, swing: 0, hp: 2, safe: 60, sore: false, boots: 0, stun: 0, run: 0, land: 0, held: false };
   s.mobs = L.mobs.map((m) => ({ alive: 1, x: m.x, y: m.y, dir: -1, mode: 0, n: 0, fx: 0, fy: 0, tx: 0, ty: 0 }));
   s.ropes = L.ropes.map(() => ({ a: 0, v: 0 }));
-  s.sink.fill(0); s.sunk.fill(0);
-  s.boss = L.arena?.kind === 'heron' ? perch(L.arena) : L.arena ? { hp: 3, x: L.arena.x1 - 5 * T, y: L.arena.y - 9 * T, mode: 'wait', n: 0, aim: 0, post: -1, dir: -1, fx: 0, fy: 0 } : null;
+  s.ice = L.icicles.map((q) => ({ n: 0, y: q.y, v: 0 }));
+  s.sink.fill(0); s.sunk.fill(0); s.dug.fill(0);
+  s.boss = L.arena?.kind === 'heron' ? perch(L.arena) : L.arena?.kind === 'owl' ? roost(L.arena) : L.arena ? { hp: 3, x: L.arena.x1 - 5 * T, y: L.arena.y - 9 * T, mode: 'wait', n: 0, aim: 0, post: -1, dir: -1, fx: 0, fy: 0 } : null;
   s.cells.fill(0); s.bootsGot.fill(0); s.kitesGot.fill(0);
 }
 
 export function clone(s) {
-  return { ...s, lit: s.lit.slice(), glass: [...s.glass], cells: [...s.cells], bootsGot: [...s.bootsGot], kitesGot: [...s.kitesGot], sink: [...s.sink], sunk: [...s.sunk], ropes: s.ropes.map((q) => ({ ...q })), hero: { ...s.hero }, mobs: s.mobs.map((m) => ({ ...m })), boss: s.boss && { ...s.boss }, was: s.was, events: [] };
+  return { ...s, lit: s.lit.slice(), glass: [...s.glass], cells: [...s.cells], bootsGot: [...s.bootsGot], kitesGot: [...s.kitesGot], sink: [...s.sink], sunk: [...s.sunk], ropes: s.ropes.map((q) => ({ ...q })), dug: [...s.dug], ice: s.ice.map((q) => ({ ...q })), hero: { ...s.hero }, mobs: s.mobs.map((m) => ({ ...m })), boss: s.boss && { ...s.boss }, was: s.was, events: [] };
 }
 
 // ---- the ground ------------------------------------------------------------------------------------------------------
@@ -120,8 +121,9 @@ export function step(L, s, input) {
 
   s.far = Math.max(s.far, h.x);
   touch(L, s);
+  weather(L, s);
   creatures(L, s);
-  if (s.boss) (L.arena.kind === 'heron' ? heron : bailiff)(L, s);
+  if (s.boss) (L.arena.kind === 'heron' ? heron : L.arena.kind === 'owl' ? owl : bailiff)(L, s);
   if (h.y > s.floor) comeBack(L, s, 'fall');
   else if (h.hp <= 0) comeBack(L, s, 'out');
   return s;
@@ -132,8 +134,11 @@ function walk(L, s, dir, input) {
   // carried by what you stand on
   if (h.ground && h.on >= 0) { const was = carriers(L, s.t - 1, s.sunk)[h.on]; h.x += now[h.on].x0 - was.x0; h.y = now[h.on].y; }
 
-  const want = dir * HERO.run + (h.ground ? (dir ? air.push * 0.4 : 0) : air.push), grip = h.ground ? (dir ? 0.42 : 0.5) : (dir ? 0.3 : 0.06);
-  if (Math.abs(h.vx) > HERO.run && Math.sign(h.vx) === dir) h.vx += Math.sign(want - h.vx) * (h.ground ? 0.12 : 0.02); // speed off a wire fades slowly
+  const floor = h.ground && h.on < 0 ? seg(L, h.x) : null, ice = !!floor && floor.look === 'ice' && !h.boots && Math.abs(at(floor, h.x) - h.y) < 3;
+  const deep = h.ground && L.drifts.some((d, i) => !s.dug[i] && h.x > d.x0 && h.x < d.x1 && Math.abs(d.y - h.y) < 12);
+  if (ice && floor.y1 !== floor.y0) h.vx += (floor.y1 - floor.y0) / (floor.x1 - floor.x0) * 0.2;
+  const want = dir * HERO.run * (deep ? 0.4 : 1) + (h.ground ? (dir ? air.push * 0.4 : 0) : air.push), grip = ice ? (dir ? 0.12 : 0.03) : h.ground ? (dir ? 0.42 : 0.5) : (dir ? 0.3 : 0.06);
+  if (!deep && Math.abs(h.vx) > HERO.run && Math.sign(h.vx) === dir) h.vx += Math.sign(want - h.vx) * (h.ground && !ice ? 0.12 : 0.02); // speed off a wire fades slowly
   else if (h.vx < want) h.vx = Math.min(want, h.vx + grip);
   else if (h.vx > want) h.vx = Math.max(want, h.vx - grip);
 
@@ -281,7 +286,7 @@ function touch(L, s) {
   L.cells.forEach((g, i) => { if (!s.cells[i] && near(h, g, 21)) { s.cells[i] = 1; h.hp = Math.min(FULL, h.hp + 1); s.events.push({ k: 'cell', i }); } });
   L.boots.forEach((g, i) => { if (!s.bootsGot[i] && near(h, g, 21)) { s.bootsGot[i] = 1; h.boots = 720; s.events.push({ k: 'boots', i }); } });
   L.kites.forEach((g, i) => { if (!s.kitesGot[i] && near(h, g, 21)) { s.kitesGot[i] = 1; h.kite = 1; s.events.push({ k: 'kite', i }); } });
-  for (let i = s.post + 1; i < L.posts.length; i++) if (h.x > L.posts[i].x - 12 && Math.abs(h.y - L.posts[i].y) < 7 * T) { s.post = i; if (h.hp < 2) h.hp = 2; s.events.push({ k: 'post', i }); }
+  for (let i = s.post + 1; i < L.posts.length; i++) if (h.x > L.posts[i].x - 12 && Math.abs(h.y - L.posts[i].y) < 7 * T) { s.post = i; h.heat = 1; if (h.hp < 2) h.hp = 2; s.events.push({ k: 'post', i }); }
   if (!h.boots) for (const b of L.brambles) if (h.x + 6 > b.x0 && h.x - 6 < b.x1 && h.y > b.y - 13 && h.y < b.y + 20) hurt(s, h.vx > 0 ? -1 : 1);
   if (L.end && !(s.boss && s.boss.hp > 0) && Math.abs(h.x - L.end.x) < 16 && Math.abs(h.y - L.end.y) < 40) { s.done = 1; s.events.push({ k: 'done' }); }
 }
@@ -299,6 +304,28 @@ function comeBack(L, s, why) {
   const ev = s.events.slice();
   place(L, s);
   s.events = [...ev, { k: 'back', why }];
+}
+
+// ---- snow, cold and ice -----------------------------------------------------------------------------------------------
+
+function weather(L, s) {
+  const h = s.hero;
+  // the pole throws the snow in front of her aside
+  if (h.swing > 3 && h.swing < 14) L.drifts.forEach((d, i) => { const q = ((d.x0 + d.x1) / 2 - h.x) * h.face; if (!s.dug[i] && q > -18 && q < 56 && Math.abs(d.y - h.y) < 30) { s.dug[i] = 1; s.events.push({ k: 'dig', x: (d.x0 + d.x1) / 2, y: d.y }); } });
+  if (L.cold) {
+    const warm = L.stoves.some((q) => Math.abs(q.x - h.x) < 3 * T && Math.abs(q.y - h.y) < 3 * T);
+    h.heat = Math.min(1, h.heat + (warm ? 0.025 : -1 / (60 * L.cold)));
+    if (h.heat <= 0) { h.heat = 0.3; h.hp--; s.events.push({ k: 'chill' }); }
+  }
+  L.icicles.forEach((d, i) => {
+    const q = s.ice[i];
+    if (q.n < 0) { q.n++; if (!q.n) q.y = d.y; return; } // growing back
+    if (!q.n) { if (Math.abs(h.x + h.vx * 12 - d.x) < 30 && h.y > d.y && h.y < d.y + 13 * T) { q.n = 1; q.v = 0; s.events.push({ k: 'crack', x: d.x }); } return; }
+    if (++q.n < 24) return;
+    q.v = Math.min(10, q.v + 0.5); q.y += q.v;
+    let stop = support(L, d.x); for (const b of L.blocks) if (d.x > b.x0 && d.x < b.x1 && b.y0 > d.y) stop = Math.min(stop, b.y0);
+    if (hitBy(h, d.x, q.y + 34, 5, 34)) { hurt(s, h.x < d.x ? -1 : 1); q.n = -200; } else if (q.y + 30 > stop || q.y > s.floor) { q.n = -200; s.events.push({ k: 'shatter', x: d.x, y: Math.min(stop, s.floor) }); }
+  });
 }
 
 // ---- the birds and the weather ----------------------------------------------------------------------------------------
@@ -329,6 +356,11 @@ function creatures(L, s) {
         if (k >= 1) { m.mode = 0; m.n = 0; m.y = m.fy; m.dir = -m.dir; if (Math.abs(m.x - d.x) > 9 * T) { m.x = m.fx; } }
       }
       beat(s, m, i, 13, 22);
+    } else if (d.kind === 'stoat') {
+      if (m.mode === 0) { if (m.n > 40 && Math.abs(h.x - m.x) < 4.4 * T && Math.abs(h.y - m.y) < 3 * T) { m.mode = 1; m.n = 0; m.dir = h.x > m.x ? 1 : -1; } continue; }
+      if (m.mode === 1) { if (m.n > 24) { m.mode = 2; m.n = 0; m.fx = m.x; m.tx = Math.max(d.x - 5 * T, Math.min(d.x + 5 * T, h.x + h.vx * 16 + m.dir * T)); s.events.push({ k: 'leap', x: m.x, y: m.y }); } continue; } // the snow stirs first
+      if (m.mode === 2) { const k = m.n / 40; m.x = m.fx + (m.tx - m.fx) * k; m.y = d.y - 76 * 4 * k * (1 - k); if (k >= 1) { m.y = d.y; m.mode = 3; m.n = 0; } } else if (m.n > 46) { m.mode = 0; m.n = 0; continue; }
+      beat(s, m, i, 13, 18);
     } else if (d.kind === 'swift') {
       const k = (m.n + d.at) / d.period * 2 * Math.PI, x = d.x + Math.sin(k) * d.span;
       m.dir = x >= m.x ? 1 : -1; m.x = x; m.y = d.y + Math.sin(k * 2) * d.rise;
@@ -449,4 +481,37 @@ function heron(L, s) {
     to(b.bx - b.side * T, b.by - 3 * T, 0.2);
     if (b.n > 120) { b.bx = home(b.side); b.by = A.y - 3.4 * T; go('watch'); }
   }
+}
+
+// The Auditor. An owl sits over the floor and counts aloud with its back turned, then turns its head. Anything that moves
+// while it looks, it goes for. Three lamps stand on the floor, and each one she knocks on with the pole dazzles it.
+const COUNTS = [3, 4, 2, 5, 3, 2];
+export const TICK = 34; // steps between one hoot and the next, before it starts to hurry
+const roost = (A) => ({ hp: 3, x: (A.x0 + A.x1) / 2, y: A.y - 5.9 * T, mode: 'wait', n: 0, aim: 0, aimY: 0, fx: 0, fy: 0, on: 0, turn: 0, count: 3, dir: -1 });
+function owl(L, s) {
+  const b = s.boss, h = s.hero, A = L.arena, hard = 3 - b.hp, home = { x: (A.x0 + A.x1) / 2, y: A.y - 5.9 * T }, tick = TICK - hard * 5;
+  b.n++;
+  if (b.mode === 'gone') return;
+  if (b.mode === 'wait') { if (h.x > A.x0 + 2.5 * T) { b.mode = 'away'; b.n = 0; s.events.push({ k: 'boss' }); } return; }
+  const go = (mode) => { b.mode = mode; b.n = 0; b.fx = b.x; b.fy = b.y; };
+  for (let i = 0; i < A.posts.length; i++) if (!(b.on >> i & 1) && h.ground && struck(h, A.posts[i], A.y, 8, 60)) {
+    b.on |= 1 << i; b.hp--; go(b.hp ? 'dazzle' : 'gone'); s.events.push({ k: b.hp ? 'hit' : 'beaten', x: A.posts[i], y: A.y - 40 });
+    if (b.hp === 1 && s.cells.length) s.cells[s.cells.length - 1] = 0;
+    return;
+  }
+  if (b.mode === 'away') {
+    if (b.n % tick === 1 && b.n < b.count * tick) s.events.push({ k: 'hoot', n: Math.floor(b.n / tick) });
+    if (b.n >= b.count * tick) go('turn');
+  } else if (b.mode === 'turn') { if (b.n > 20) go('look'); } else if (b.mode === 'look') {
+    if (b.n > 6 && (Math.abs(h.vx) > 0.5 || !h.ground || h.swing) && !h.safe) { b.aim = h.x; b.aimY = h.y - 8; go('swoop'); s.events.push({ k: 'call' }); } else if (b.n > 62) { b.count = COUNTS[++b.turn % COUNTS.length]; go('away'); }
+  } else if (b.mode === 'swoop') {
+    const k = Math.min(1, b.n / (34 - hard * 4)); b.dir = b.aim < b.fx ? -1 : 1;
+    b.x = b.fx + (b.aim - b.fx) * k; b.y = b.fy + (b.aimY - b.fy) * k * k;
+    if (hitBy(h, b.x, b.y + 8, 20, 40)) hurt(s, b.dir);
+    if (k === 1) go('rise');
+  } else if (b.mode === 'rise') {
+    const k = Math.min(1, b.n / 50), e = k * k * (3 - 2 * k); b.x = b.fx + (home.x - b.fx) * e; b.y = b.fy + (home.y - b.fy) * e;
+    if (b.n < 8 && hitBy(h, b.x, b.y + 8, 18, 36)) hurt(s, b.dir);
+    if (k === 1) { b.count = COUNTS[++b.turn % COUNTS.length]; go('away'); }
+  } else if (b.mode === 'dazzle') { const k = Math.min(1, b.n / 40); b.x = b.fx + (home.x - b.fx) * k; b.y = b.fy + (home.y - b.fy) * k; if (b.n > 90) { b.count = COUNTS[++b.turn % COUNTS.length]; go('away'); } }
 }

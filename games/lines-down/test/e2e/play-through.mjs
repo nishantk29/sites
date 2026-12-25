@@ -55,7 +55,7 @@ async function whole(name, size, touch) {
   await press('[data-act="play"]');
   for (const [n, { L, moves }] of RUNS.entries()) {
     const hold = await hands(page, touch); let m = 0, last = [];
-    const half = ['mill-race', 'cable-cars', 'under-the-bridge', 'the-toll'].includes(L.id) ? Math.floor(moves.length / 2) : -1;
+    const half = ['mill-race', 'hut-to-hut', 'whiteout', 'the-auditor', 'cable-cars', 'under-the-bridge', 'the-toll'].includes(L.id) ? Math.floor(moves.length / 2) : -1;
     for (; m < moves.length; m++) {
       const want = HELD[moves[m]]; if (want.join() !== last.join()) await hold(want); last = want;
       await page.evaluate((draw) => window.linesDown.step(8, draw), m % 12 === 0);

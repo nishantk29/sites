@@ -8,9 +8,11 @@ const MOVES = [
   press({ left: true }), press({ left: true, jump: true }), press({ right: true, swing: true }), press({ swing: true }),
 ];
 
+// how warm she is, in tenths, and how much snow she has thrown aside
+const state = (s) => `${Math.ceil(s.hero.heat * 10)}/${s.dug.reduce((n, v) => n + v, 0)}/${s.boss?.on ?? ''}`;
 const spot = (s) => {
   const h = s.hero;
-  return [Math.round(h.x / 14), Math.round(h.y / 14), h.wire, h.hang, h.hang >= 0 ? `${Math.round(s.ropes[h.hang].a * 8)}/${Math.round(s.ropes[h.hang].v * 150)}` : '', h.kite, h.ground ? 1 : 0, Math.round(h.vx / 2.5), Math.round(h.vy / 4), h.hp, s.was.jump ? 1 : 0, Math.floor((s.t % 1200) / 60)].join();
+  return [Math.round(h.x / 14), Math.round(h.y / 14), h.wire, h.hang, h.hang >= 0 ? `${Math.round(s.ropes[h.hang].a * 8)}/${Math.round(s.ropes[h.hang].v * 150)}` : '', h.kite, state(s), h.ground ? 1 : 0, Math.round(h.vx / 2.5), Math.round(h.vy / 4), h.hp, s.was.jump ? 1 : 0, Math.floor((s.t % 1200) / 60)].join();
 };
 
 // Further along is better, but not without a kite that hangs on the way. With one, height is distance still to come.
@@ -72,7 +74,12 @@ export function playThrough(L, post = 0) {
   return on((s) => s.done > 0) ? { moves, state: from } : null;
 }
 // Fighting the Bailiff: wait by a post until he is stuck in it, then get to him.
-export const bait = (L) => (L.arena.kind === 'heron' ? swing(L) : post(L));
+export const bait = (L) => ({ heron: swing, owl: still })[L.arena.kind]?.(L) ?? post(L);
+// Getting past the owl: make for the nearest dark lamp, and be standing still when it looks.
+const still = (L) => (s) => {
+  const b = s.boss, h = s.hero, dark = L.arena.posts.filter((_, i) => !(b.on >> i & 1));
+  return h.hp * 600 - Math.min(...dark.map((x) => Math.abs(x - h.x))) - (b.mode === 'swoop' ? 200 : 0) + s.t * 0.4;
+};
 // Fighting the heron: get on the rope by its head, get some swing up, and be there when it swallows.
 const swing = (L) => (s) => {
   const b = s.boss, h = s.hero, q = h.hang >= 0 ? s.ropes[h.hang] : null, rope = Math.min(...L.ropes.map((r) => Math.abs(r.x - b.bx) + Math.abs(r.x - h.x) * 0.5));

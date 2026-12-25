@@ -16,6 +16,10 @@ const LINES = {
   'cable-cars': 'Built for mail and goats. They sink under a person.',
   'under-the-bridge': 'The painters left their ropes behind. So use them.',
   'the-toll': 'A heron has the bridge. Nobody crosses without paying.',
+  'snow-fence': 'Above the trees the snow has buried the posts.',
+  'hut-to-hut': 'Every hut has a stove. It’s a long way between them.',
+  whiteout: 'The only way over is through it.',
+  'the-auditor': 'An owl keeps the count up here. It dislikes changes.',
 };
 const progress = makeProgress(), sound = makeSound(progress.all);
 const bench = new URLSearchParams(location.search).get('bench') || '';
