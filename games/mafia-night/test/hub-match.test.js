@@ -19,8 +19,8 @@ test('More from Game Night is gone from every page and its CSS is gone', () => {
 });
 
 test('the UI is Rubik only in the web app (Mafia Deco is for print)', () => {
-  assert.doesNotMatch(strip(pub), /Limelight|Mafia Deco|Rubik/);
-  for (const f of ['styles.css', 'redesign.css', 'setup.css', 'story.css']) assert.doesNotMatch(strip(rd(`public/${f}`)), /Mafia Deco|Limelight|Rubik/, f);
+  assert.doesNotMatch(strip(pub), /Limelight|Mafia Deco|Geist/);
+  for (const f of ['styles.css', 'redesign.css', 'setup.css', 'story.css']) assert.doesNotMatch(strip(rd(`public/${f}`)), /Mafia Deco|Limelight|Geist/, f);
 });
 
 test('the logo is a plain Rubik wordmark: no drips, no outlined letters, no animation, the Mafia mark in a red box', () => {

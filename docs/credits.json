@@ -94,12 +94,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -135,12 +135,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -169,12 +169,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -203,12 +203,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -276,12 +276,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -389,12 +389,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -407,7 +407,7 @@
      ]
     }
    ],
-   "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "games/front-room",
@@ -485,12 +485,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -512,7 +512,7 @@
      ]
     }
    ],
-   "note": "The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Geist ships. The README needs fixing. The hub's game marks are original SVG."
+   "note": "The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Rubik ships. The README needs fixing. The hub's game marks are original SVG."
   },
   {
    "app": "games/imposter-night",
@@ -528,12 +528,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -569,12 +569,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -672,12 +672,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -697,12 +697,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -715,7 +715,7 @@
      ]
     }
    ],
-   "note": "An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The puzzle rules, generator and solver were written for this game. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "games/odd-card",
@@ -731,12 +731,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -791,12 +791,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -809,7 +809,7 @@
      ]
     }
    ],
-   "note": "An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Geist and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table)."
+   "note": "An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Rubik and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table)."
   },
   {
    "app": "games/quest-night",
@@ -848,12 +848,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -965,12 +965,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -1022,12 +1022,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -1093,12 +1093,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -1111,7 +1111,7 @@
      ]
     }
    ],
-   "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "games/word-ladder",
@@ -1127,12 +1127,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -1145,7 +1145,7 @@
      ]
     }
    ],
-   "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "sites/battles",

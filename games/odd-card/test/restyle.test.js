@@ -38,18 +38,18 @@ const darkBlock = (css) => {
 };
 const vars = (block) => Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*([^;}]+);/g)].map((m) => [m[1], m[2].trim()]));
 
-test('one display font: Rubik, from the kit; Rubik is gone from the game', () => {
+test('titles are Ribeye and text is the kit Rubik; Geist is gone from the game', () => {
   for (const f of walk()) {
     if (f.endsWith('sw.js')) continue;
-    assert.doesNotMatch(readFileSync(f, 'utf8'), /rubik/i, f.replace(PUB, ''));
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /geist/i, f.replace(PUB, ''));
   }
   const root = vars(rootBlock(CSS));
-  assert.equal(root['--f-display-font'], '"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif');
+  assert.equal(root['--f-display-font'], '"Ribeye","Rubik",system-ui,sans-serif');
   assert.equal(root['--f-ui-font'], undefined, 'the kit sets the UI font; the game names the display face only');
-  assert.match(read('family.css'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/geist-var\.woff2"\)/);
+  assert.match(read('family.css'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/rubik-var\.woff2"\)/);
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(read('index.html'), /<link[^>]+rel="preload"[^>]*as="font"/);
-  assert.doesNotMatch(CSS, /@font-face/, 'no game-level @font-face (the kit owns Rubik)');
+  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Ribeye'], 'the kit owns Rubik; the game adds its title face only');
 });
 
 test('the kit is linked first, and the game sets exactly the five per-site hooks on :root', () => {
@@ -127,8 +127,8 @@ test('desktop: one centred column on tablets and laptops', () => {
 test('service worker: the precache lists the kit font and stylesheet, and its VERSION matches the files', () => {
   const sw = read('sw.js');
   assert.match(sw, /'\/family\.css'/);
-  assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
-  assert.doesNotMatch(sw, /rubik/i);
+  assert.match(sw, /'\/fonts\/rubik-var\.woff2'/);
+  assert.doesNotMatch(sw, /geist/i);
   // The same method as the stamp: a SHA-256 over each precached path and its bytes, first 10 hex characters.
   const list = [...sw.matchAll(/^\s+'(\/[^']*)',?$/gm)].map((m) => m[1]);
   const h = createHash('sha256');

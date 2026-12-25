@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = '8609ae8a98';
+const VERSION = '9329f4fbfc';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 
@@ -17,8 +17,6 @@ const PRECACHE = [
   '/table.css',
   '/town.css',
   '/family.css',
-  '/fonts/LICENSE-federo.txt',
-  '/fonts/LICENSE-rubik.txt',
   '/fonts/federo.woff2',
   '/fonts/instrument-serif-400.woff2',
   '/fonts/rubik-var.woff2',

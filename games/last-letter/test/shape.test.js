@@ -22,10 +22,10 @@ test('follows the system colour scheme unless the shared light/dark choice is se
 });
 
 // Updated from "ships Rubik": the hub look is Rubik only, and the kit ships rubik-var.woff2 via /family.css.
-test('uses the family kit and ships Rubik only', () => {
+test('uses the family kit and ships the kit Rubik, not Geist', () => {
   assert.match(read('public/index.html'), /href="\/family\.css"/);
   assert.ok(existsSync('public/fonts/rubik-var.woff2'));
-  assert.ok(!existsSync('public/fonts/rubik-var.woff2'));
+  assert.ok(!existsSync('public/fonts/geist-var.woff2'));
 });
 
 test('works offline: manifest and service worker exist', () => {

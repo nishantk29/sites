@@ -226,7 +226,7 @@
 .f-skip:focus{top:var(--f-s2)}
 
 /* type: one scale; headings 900 with tight tracking, body 400, labels 700. Sentence case, never all caps. */
-.f-std h1,.f-std h2,.f-std h3{text-wrap:balance;font-family:var(--f-display-font);font-weight:var(--f-w-bold);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.f-std h1,.f-std h2,.f-std h3{font-family:var(--f-display-font);text-wrap:balance;font-weight:var(--f-w-bold);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .f-h1{font-size:var(--f-fs-2xl)} .f-h2{font-size:var(--f-fs-xl)} .f-h3{font-size:var(--f-fs-lg)}
 .f-lede{font-size:var(--f-fs-lead);line-height:var(--f-lh-body);margin:0;max-width:60ch;text-wrap:pretty}
 .f-text{font-size:var(--f-fs-body);line-height:var(--f-lh-body);margin:0}

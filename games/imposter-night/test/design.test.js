@@ -23,9 +23,9 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
   assert.equal(light['--f-accent'], MINE);
-  assert.match(light['--f-display-font'], /^"Rubik"/);
-  assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Rubik');
-  assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
+  assert.match(light['--f-display-font'], /^"Metamorphous","Rubik"/);
+  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Metamorphous'], 'the kit owns Rubik; the game adds its title face only');
+  assert.match(html, /<link rel="preload" href="\/fonts\/rubik-var\.woff2" as="font"/);
 });
 
 test('the accent is distinct from every game already on the shelf', () => {

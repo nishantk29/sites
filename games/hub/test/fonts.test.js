@@ -1,4 +1,4 @@
-// Rubik everywhere: no Arial/system fallback can render a text node.
+// Rubik for reading, Unbounded for titles: no Arial/system fallback can render a text node.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPage, rd, ALL_CSS, stripCss, inlineStyles, visibleGames, rulesFor } from './lib.mjs';
@@ -10,7 +10,7 @@ const everyCss = () => [...ALL_CSS.map((f) => [f, css(f)]), ['index.html <style>
 
 test('@font-face declares the full weight range the woff2 really supports (no clamping of 100 or 300 to a narrower range)', () => {
   const [axis] = fvarAxes(FONT).filter((a) => a.tag === 'wght');
-  assert.deepEqual([axis.min, axis.max], [100, 900]);
+  assert.deepEqual([axis.min, axis.max], [300, 900]);
   // The Rubik @font-face is declared once in the kit's family.css (the hub copy must match it).
   for (const f of ['public/family.css']) {
     const m = css(f).match(/@font-face\{font-family:"Rubik";[^}]*font-weight:(\d+) (\d+)/);
@@ -19,12 +19,12 @@ test('@font-face declares the full weight range the woff2 really supports (no cl
   }
 });
 test('every numeric font-weight in the CSS sits inside the declared range', () => {
-  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(+m[1] >= 100 && +m[1] <= 900, `${name}: ${m[0]}`);
-  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font:\s*(\d{3})\s/g)) assert.ok(+m[1] >= 100 && +m[1] <= 900, `${name}: ${m[0]}`);
+  for (const [name, raw] of everyCss()) for (const src of [raw.replace(/@font-face\{[^}]*\}/g, '')]) for (const m of src.matchAll(/font-weight:\s*(\d+)/g)) assert.ok(+m[1] >= 300 && +m[1] <= 900, `${name}: ${m[0]}`);
+  for (const [name, src] of everyCss()) for (const m of src.matchAll(/font:\s*(\d{3})\s/g)) assert.ok(+m[1] >= 300 && +m[1] <= 900, `${name}: ${m[0]}`);
 });
 test('font stacks: Rubik first (or inherit / a token), no Arial, Helvetica, serif, monospace or display faces', () => {
   for (const [name, raw] of everyCss()) {
-    const src = raw.replace(/--f-display-font:[^;]*;/, ''); // family.css's own default display face (Limelight) is overridden by the hub; every other mention is banned
+    const src = raw.replace(/@font-face\{font-family:"Unbounded"[^}]*\}/, '').replace(/--f-display-font:[^;]*;/, ''); // family.css's own default display face (Limelight) is overridden by the hub; every other mention is banned
     assert.doesNotMatch(src, /\b(Arial|Helvetica|Times|Georgia|Courier|Verdana|Tahoma|Limelight|Cinzel|Alegreya)\b/i, name);
     assert.doesNotMatch(src, /[^-\w]serif\b|monospace/, name + ' has a bare serif/monospace');
     for (const m of src.matchAll(/font-family:\s*([^;}]+)/g)) {
@@ -49,8 +49,8 @@ test('html sets Rubik via the family UI font token and turns font synthesis off'
   assert.match(html, /font-synthesis:none/);
   assert.match(rd('public/family.css'), /--f-ui-font:"Rubik"/);
 });
-test('the hub display font is Rubik (the family display-font hook points at it)', () => {
-  assert.match(css('public/styles.css'), /--f-display-font:"Rubik"/);
+test('the hub display font is Unbounded (the family display-font hook points at it)', () => {
+  assert.match(css('public/styles.css'), /--f-display-font:"Unbounded","Rubik"/);
 });
 test('SVG art text, if any, names Rubik first', () => {
   const src = rd('public/games.js') + rd('public/app.js') + rd('public/index.html');

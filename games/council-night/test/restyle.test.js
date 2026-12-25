@@ -16,13 +16,13 @@ const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x
 
 test('the five per-game variables are set on :root, with the Gilded Chamber colours', () => {
   const css = read('styles.css');
-  assert.match(css, /--f-accent:#E39A01; --f-on-accent:#0C2A1A; --f-display-font:"Rubik",system-ui,sans-serif; --f-bg:#E6F4EC; --f-ink:#0C2A1A;/); // paper and ink (2026-12-09)
+  assert.match(css, /--f-accent:#E39A01; --f-on-accent:#0C2A1A; --f-display-font:"Uncial Antiqua","Rubik",system-ui,sans-serif; --f-bg:#E6F4EC; --f-ink:#0C2A1A;/); // paper and ink (2026-12-09)
 });
 
-test('the display font is Rubik everywhere; no page names a third face', () => {
+test('titles are Uncial Antiqua and text is Rubik; no page names a third face', () => {
   for (const f of WEB_CSS) {
-    const css = read(f);
-    assert.doesNotMatch(css, /Big Shoulders|Rubik|Limelight|Poiret|Alegreya|Special Elite/, f);
+    const css = read(f).replace(/@font-face\{[^}]*\}/g, '');
+    assert.doesNotMatch(css, /Big Shoulders|Geist|Limelight|Poiret|Alegreya|Special Elite/, f);
   }
 });
 

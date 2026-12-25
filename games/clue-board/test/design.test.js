@@ -22,8 +22,8 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
   assert.equal(light['--f-accent'], '#4F6D8F');
-  assert.match(light['--f-display-font'], /^"Rubik"/);
-  assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Rubik');
+  assert.match(light['--f-display-font'], /^"Titan One","Rubik"/);
+  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Titan One'], 'the kit owns Rubik; the game adds its title face only');
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(html, /<link[^>]+rel="preload"[^>]*as="font"/);
 });

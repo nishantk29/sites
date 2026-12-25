@@ -15,21 +15,22 @@ test('no art deco face (Limelight, Poiret One) anywhere in the site; it belongs 
   assert.deepEqual(fs.readdirSync(path.join(pub, 'fonts')).filter((f) => /limelight|poiret/i.test(f)), []);
 });
 
-test('the one display and UI face is Rubik, self-hosted with font-display swap, and it is the one face preloaded', () => {
+test('the UI face is Rubik and titles are Uncial Antiqua, self-hosted with font-display swap, and it is the one face preloaded', () => {
   // the kit declares Rubik (family.css); the game declares no face of its own (design standard, 2026-12-10)
-  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/geist-var\.woff2"\) format\("woff2"\);font-weight:100 900;font-style:normal;font-display:swap\}/);
+  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/rubik-var\.woff2"\) format\("woff2"\);font-weight:300 900;font-style:normal;font-display:swap\}/);
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
-  for (const f of ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'print.css']) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /@font-face/, f);
-  assert.match(css, /--f-display-font:"Rubik",system-ui,sans-serif;/);
+  for (const f of ['transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'print.css']) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /@font-face/, f);
+  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Uncial Antiqua']);
+  assert.match(css, /--f-display-font:"Uncial Antiqua","Rubik",system-ui,sans-serif;/);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
-  assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font" type="font\/woff2" crossorigin>/);
+  assert.match(html, /<link rel="preload" href="\/fonts\/rubik-var\.woff2" as="font" type="font\/woff2" crossorigin>/);
   assert.equal((html.match(/rel="preload"[^>]+as="font"/g) || []).length, 1);
 });
 
-test('no page loads Rubik or Big Shoulders Display any more, the print page included (design standard, 2026-12-10)', () => {
+test('no page loads Geist or Big Shoulders Display any more, the print page included (design standard, 2026-12-10)', () => {
   const web = ['styles.css', 'transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'print.css', 'index.html', '404.html', 'help.html', 'print.html'];
-  for (const f of web) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /Rubik|Big Shoulders/, f);
-  assert.equal(fs.existsSync(path.join(pub, 'fonts/rubik-var.woff2')), false);
+  for (const f of web) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /Geist|Big Shoulders/, f);
+  assert.equal(fs.existsSync(path.join(pub, 'fonts/geist-var.woff2')), false);
 });
 
 test('the Rubik file has a glyph for every printable ASCII character and the punctuation the screens use', () => {

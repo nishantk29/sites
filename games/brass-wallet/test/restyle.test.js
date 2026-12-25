@@ -39,7 +39,7 @@ test('one font: Rubik is the only typeface named in the shipped CSS, markup and 
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(html, /<link[^>]+rel="preload"[^>]*as="font"/);
   assert.match(html, /<link rel="stylesheet" href="\/family\.css">\s*<link rel="stylesheet" href="\/styles\.css">/, 'the kit loads before the game');
-  assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
+  assert.match(sw, /'\/fonts\/rubik-var\.woff2'/);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/, 'every control inherits the page font');
 });
 

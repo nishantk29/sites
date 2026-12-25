@@ -97,7 +97,7 @@ test('every control is at least 44px: header buttons and links, slots, pegs, lev
 
 test('public/ ships only what is used: no stale font, no theme assets', () => {
   const files = walk('public').map((f) => f.slice('public/'.length));
-  assert.ok(!files.some((f) => /rubik|mafia-deco/i.test(f)), 'old font files removed');
+  assert.ok(!files.some((f) => /geist|mafia-deco/i.test(f)), 'old font files removed');
 });
 
 test('the chosen level is marked by more than colour', () => {

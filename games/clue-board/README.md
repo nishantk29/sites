@@ -16,7 +16,7 @@ Rules: [RULES.md](RULES.md). Look: [DESIGN.md](DESIGN.md).
 
 ```
 public/
-  index.html, styles.css      shell and the paper look (family.css and Geist come from the kit)
+  index.html, styles.css      shell and the paper look (family.css and Rubik come from the kit)
   js/engine.js                pure rules: play(state, action), viewOf(state, role) (shared by Worker and browser)
   js/room.js                  pure room reducer and per-viewer projections (who may do what, who sees what)
   js/fresh.js                 loads fresh categories from /api/fresh (3 s timeout, localStorage copy, never blocks a game)

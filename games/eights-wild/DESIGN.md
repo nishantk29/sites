@@ -1,6 +1,6 @@
 # Eights Wild design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `#3F36A8` (the one primary action colour) |
 | `--f-on-accent` | `#111113` |
-| `--f-display-font` | `var(--f-ui-font)` (Geist) |
+| `--f-display-font` | `var(--f-ui-font)` (Rubik) |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 
 ## Card table
@@ -30,3 +30,7 @@ Eights Wild wears the games' table look (`public/table.css`, the kit's copy) in 
 - The hand curves like a held hand on phones upright, tablets and laptops. On a short phone (under 640px of page) the rows stay level and the second lies over the foot of the first, so the button stays on screen.
 - The table is one full cloth in this game's colour (`--ft-cloth`) with its mark woven in (`--ft-mark`). Setup wears the game's picture, and a result opens on the cloth with the winner's name.
 - A picked card rises 160ms, has a 3px outline in the band colour and a tint, and is still under reduced motion.
+
+## Title face (2026-12-25)
+
+Titles use Chango, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

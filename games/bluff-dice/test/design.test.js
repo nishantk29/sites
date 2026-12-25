@@ -50,16 +50,17 @@ test('the hub paper and ink are used, and the game keeps its own brown accent', 
   assert.equal(light['f-line'], light['f-ink']);
 });
 
-test('five family variables are set on :root, with Rubik as the display face', () => {
+test('five family variables are set on :root, with the game title face over Rubik', () => {
   for (const name of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(rootBlock, new RegExp(`${name}:`));
-  assert.match(rootBlock, /--f-display-font:"Rubik"/);
+  assert.match(rootBlock, /--f-display-font:"Rye","Rubik"/);
 });
 
 // ---- fonts ----
 // Rubik for everything; the kit's footer signature ("Made by hatethespurs") is the one place Instrument Serif appears.
-test('Rubik only, plus the kit footer serif: no other face is named or shipped, and controls inherit the font', () => {
-  assert.doesNotMatch(sources, /Cinzel|Rubik|Limelight/i);
-  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-rubik.txt', 'LICENSE-instrument-serif.txt', 'rubik-var.woff2', 'instrument-serif-400.woff2']);
+test('Rubik, the game title face and the kit footer serif: no other face is named or shipped, and controls inherit the font', () => {
+  assert.doesNotMatch(sources.replace(css, css.replace(/\/\* The game's own title face[^\n]*\n@font-face\{[^}]*\}\n/, '').replace(/--f-display-font:[^;]*;/, '')), /Cinzel|Geist|Limelight/i);
+  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Rye']);
+  assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-rubik.txt', 'LICENSE-instrument-serif.txt', 'LICENSE-rye.txt', 'rubik-var.woff2', 'instrument-serif-400.woff2', 'rye.woff2'].sort());
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
   assert.match(css, /font-synthesis:none/);
 });
