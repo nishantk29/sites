@@ -9,12 +9,12 @@ export const LOOKS = {
   pins: { floor: '#266B75', wall: '#0E3F49', deep: '#061216' },
   wheel: { floor: '#374E94', wall: '#1A2A63', deep: '#080C1C' },
   padlock: { floor: '#3E7D6A', wall: '#1A463C', deep: '#071512' },
-  timelock: { floor: '#644274', wall: '#38204A', deep: '#0E0714' },
+  timelock: { floor: '#574069', wall: '#38204A', deep: '#0E0714' },
   box: { floor: '#944633', wall: '#55211A', deep: '#160806' },
   letters: { floor: '#474D58', wall: '#23262F', deep: '#0A0B0E' },
   magnet: { floor: '#2F55A1', wall: '#152C66', deep: '#070D1D' },
   skeleton: { floor: '#62485C', wall: '#352433', deep: '#0E090D', dark: true },
-  master: { floor: '#7F2530', wall: '#2B1A20', deep: '#100609' },
+  master: { floor: '#7A1D2A', wall: '#2B1A20', deep: '#100609' },
 };
 // Things that belong together share a colour: a lever's knob, the lamps on the doors it works and the rim of what it moves.
 // Doors also carry a mark for each key, so nobody has to go by colour alone.

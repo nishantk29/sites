@@ -6,26 +6,26 @@ import { buildPlan, STEP } from './plan.js';
 import { makeThings, IVORY, INK } from './things.js';
 import { odo, placeFoes, cog } from './folk.js';
 import { placeBoss } from './wardens.js';
-import { look, spun, grid } from '../core/logic.js';
+import { WAYS, look, spun, grid } from '../core/logic.js';
 
 const { move, turnX, turnY, turnZ, size, chain } = mat, near = (a, b, k) => a + (b - a) * k, soft = (t) => t * t * (3 - 2 * t);
 const MARK = ['M32 12a20 20 0 1 0 .1 0z', 'M32 10 54 52H10z', 'M14 14h36v36H14z', 'M25 10h14v15h15v14H39v15H25V39H10V25h15z']; // a ring, a peak, a square and a cross
 
 function sheet() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `700 100px ${getComputedStyle(document.body).fontFamily || 'sans-serif'}`;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `700 100px Geist, system-ui, sans-serif`;
   for (let i = 0; i < 26; i++) g.fillText(String.fromCharCode(65 + i), (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 100);
   MARK.forEach((d, k) => { const i = 26 + k; g.save(); g.translate((i % 8) * 128, Math.floor(i / 8) * 128); g.scale(2, 2); g.fill(new Path2D(d)); if (k === 0) { g.fillStyle = '#000'; g.fill(new Path2D('M32 23a9 9 0 1 0 .1 0z')); } g.restore(); }); return c;
 }
 
 export function makeStage(canvas, { calm = false } = {}) {
   const gfx = painter(canvas, sheet()); if (!gfx) return null;
-  const mine = new Shape(9000); let p = null, parts = [], things = null, light = null, wide = 1, tall = 1, under = 0, cam = null, sparks = [], jolt = 0, blob = null, gears = [], hoop = null, water = null, waters = [], go = 0, level = 1, last = null;
+  const mine = new Shape(9000); let p = null, parts = [], things = null, light = null, wide = 1, tall = 1, under = 0, cam = null, sparks = [], jolt = 0, blob = null, gears = [], hoop = null, water = null, waters = [], go = 0, level = 1, last = null, sign = null;
   const spray = (x, y, z, n, c, o = {}) => { const { up = 2, out = 2, big = 0.1, life = 1, puff = false } = o; if (calm) n = Math.ceil(n / 3); for (let i = 0; i < n && sparks.length < 260; i++) { const a = Math.random() * 6.28, v = Math.random() * out; sparks.push({ x, y, z, vx: Math.cos(a) * v, vy: Math.random() * up, vz: Math.sin(a) * v, t: 1, d: (0.02 + Math.random() * 0.025) / life, s: big * (0.6 + Math.random() * 0.8), c, puff }); } };
 
   function load(lock) {
     for (const f of parts) gfx.drop(f); things?.drop(); p = lock; const L = LOOKS[p.lock.id], metal = METAL[p.lock.metal]; parts = buildPlan(p).map((s) => gfx.keep(s)); things = makeThings(p, gfx); const kept = new Map(); things.ease = (k, to, v) => { const a = kept.get(k) ?? to, b = a + (to - a) * v; kept.set(k, b); return b; };
     const dark = !!L.dark; light = { sun: [-0.42, 0.80, 0.43], sunCol: dark ? [0.42, 0.44, 0.62] : [1.55, 1.36, 1.10], sky: dark ? [0.15, 0.17, 0.26] : [0.26, 0.31, 0.40], low: dark ? [0.05, 0.05, 0.08] : [0.075, 0.07, 0.085], deep: linear(hex(L.deep), 1), inlay: linear(metal, 0.9), back: hex(L.deep).map((v) => v / 255), dark };
-    cam = null; sparks = []; level = p.lock.dials?.w ? 1 : 0; last = null;
+    cam = null; sign = null; sparks = []; level = p.lock.dials?.w ? 1 : 0; last = null;
     if (!blob) { blob = gfx.keep(new Shape(200).with(turnX(-Math.PI / 2)).disc(1, 0, [10, 10, 16], M.shade, { sides: 20 }).done()); hoop = gfx.keep(new Shape(800).with(turnX(-Math.PI / 2)).ring(0.94, 1.04, 0, 0.05, hex('#FFD48A'), M.glow, { steps: 56 }).done()); water = gfx.keep(new Shape(8).quad([-0.5, 0, 0.5], [0.5, 0, 0.5], [0.5, 0, -0.5], [-0.5, 0, -0.5], hex('#2C8FA0'), M.water, [0, 0, 1, 1])); }
     for (const g of gears) gfx.drop(g.f); gears = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     // the works underneath, seen through every gap in the floor
@@ -87,6 +87,8 @@ export function makeStage(canvas, { calm = false } = {}) {
     for (const b of s.shots) { const c = b.ours ? [0.6, 0.9, 1] : b.kind === 'ink' ? [0.6, 0.4, 1] : [1, 0.5, 0.2]; const n = b.kind === 'paper' ? 'paper' : b.kind === 'shard' ? 'shard' : b.kind === 'ink' ? 'ink' : 'bolt'; list.push({ f: things.make(`s${n}`, (z) => (n === 'paper' ? z.box(-0.16, -0.012, -0.12, 0.16, 0.012, 0.12, IVORY, 0) : n === 'ink' ? z.ball(0.15, INK, M.lacquer, { sides: 12, rows: 8 }) : n === 'shard' ? z.with(turnZ(-Math.PI / 2)).lathe([[0.02, -0.16], [0.08, 0], [0, 0.2]], hex('#AEB8C1'), M.metal, { sides: 5 }).done() : z.ball(0.13, hex('#FF9A4A'), M.glow, { sides: 12, rows: 8 }))), m: chain(move(b.x, 0.42 + floor(s, b.x, b.y), b.y), turnY(-Math.atan2(b.vy, b.vx) + (n === 'paper' && !calm ? time * 9 : 0))), glow: n === 'bolt' ? 1.2 : 0.1 }); dots.push(b.x, 0.42 + floor(s, b.x, b.y), b.y, 1.1, ...c, 0.5); clear.push({ f: blob, m: chain(move(b.x, floor(s, b.x, b.y) + 0.03, b.y), size(0.2)), alpha: 0.6 }); }
     // water in the channels, and over the floor when the shackle floods its hall
     if (level > 0.02) for (const i of waters) clear.push({ f: water, m: move(i % p.w, -0.44 + level * 0.37, Math.floor(i / p.w)), alpha: 0.82 }); if (s.boss?.kind === 'shackle' && level > 0.02) { const [ax, ay, aw, ah] = p.lock.arena; clear.push({ f: things.make('flood', (z) => z.quad([-0.5, 0, ah - 0.5], [aw - 0.5, 0, ah - 0.5], [aw - 0.5, 0, -0.5], [-0.5, 0, -0.5], hex('#2C8FA0'), M.water, [0, 0, aw, ah])), m: move(ax, 0.02 + level * 0.14, ay), alpha: 0.62 }); }
+    // a hint: lights along the way, and a ring round the place
+    if (sign) { const { deed, path } = sign, f = calm ? 0.5 : (time * 1.6) % 1; path.forEach(([a, b], i) => { if (i) dots.push(a, floor(s, a, b) + 0.25, b, 0.75, 1, 0.85, 0.45, calm ? 0.6 : 0.35 + 0.6 * Math.max(0, Math.sin((i * 0.35 - time * 3)))); }); for (const [a, b] of [[deed.x + (deed.d >= 0 && deed.do !== 'aim' ? WAYS[deed.d][0] : 0), deed.y + (deed.d >= 0 && deed.do !== 'aim' ? WAYS[deed.d][1] : 0)]]) list.push({ f: hoop, m: chain(move(a, floor(s, a, b) + 0.06, b), size(0.45 + f * 0.35, 1.4, 0.45 + f * 0.35)), glow: 1.6 * (1 - f), flat: true }); }
     if (mine.n) list.push({ f: gfx.pour(mine), glow: light.dark ? 0.10 : 0.05 });
     sparks = sparks.filter((e) => (e.t -= e.d * dt) > 0); for (const e of sparks) { e.x += e.vx * dt / 60; e.y = Math.max(0.03, e.y + e.vy * dt / 60); e.z += e.vz * dt / 60; e.vy -= (e.puff ? 1 : 8) * dt / 60; (e.puff ? puffs : dots).push(e.x, e.y, e.z, e.s * (e.puff ? 2 - e.t : 2), e.c[0], e.c[1], e.c[2], e.t * (e.puff ? 0.35 : 1)); }
     const carry = s.L.tools.includes('lamp'), a = o.a; if (light.dark || carry) lamps.unshift([ox + Math.cos(a) * 0.3, last + 0.9, oy + Math.sin(a) * 0.3, light.dark ? (carry ? 6 : 3.6) : 3, ...[1, 0.72, 0.4].map((v) => v * (light.dark ? 2.3 : 0.5))]);
@@ -95,6 +97,6 @@ export function makeStage(canvas, { calm = false } = {}) {
     const v = view(s, ox, oy, last, dt), [ax, ay, aw, ah] = p.lock.arena, r = Math.max(9, Math.min(17, 24 / v.k * Math.max(1, wide / tall) + 2));
     gfx.draw({ eye: v.eye, at: v.at, shade: sunBox(cam.x, cam.y, r), list, clear, dots, puffs, zoom: v.k / 2, ...light, hall: [ax + (aw - 1) / 2, ay + (ah - 1) / 2, aw / 2, ah / 2], time: time % 1000, lampAt, lampCol });
   }
-  return { load, draw, size: resize, happen, shadows: gfx.shadows, near: () => cam };
+  return { load, draw, size: resize, happen, point: (h) => { sign = h; }, shadows: gfx.shadows, near: () => cam };
 }
 

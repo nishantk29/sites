@@ -5,7 +5,7 @@ import { IVORY, INK, RED, GOLD, TOOL, key, hook } from './things.js';
 
 const { move, turnX, turnY, turnZ, size, chain } = mat, mix = (a, b, t) => a + (b - a) * t;
 const ODO = { coat: IVORY, apron: hex('#A2522A'), legs: hex('#33406B'), boot: hex('#2A211F'), skin: hex('#C48A60'), hair: hex('#33201B'), scarf: RED };
-const COPY = { coat: hex('#2A2C36'), apron: hex('#5A606E'), legs: hex('#1B1D25'), boot: hex('#111218'), skin: hex('#D5DCE4'), hair: hex('#0F1014'), scarf: hex('#8E98A8') };
+const COPY = { coat: hex('#8FA6CC'), apron: hex('#3A4668'), legs: hex('#1B1D25'), boot: hex('#111218'), skin: hex('#D5DCE4'), hair: hex('#0F1014'), scarf: hex('#8E98A8') };
 
 // h: { walk, moving, swing (18 to 0), guard, reach, hurt, lost, has: tools carried }
 export function odo(s, h, t, calm, copy = false) {
