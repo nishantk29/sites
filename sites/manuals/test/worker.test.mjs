@@ -258,9 +258,10 @@ test('the help page says a file may be cached for a day, and does not claim noth
   assert.doesNotMatch(text, /Nothing is stored|no copies|sign-up/i);
 });
 
-test('no web font is asked for: the type is the device\'s own', async () => {
+test('the only fonts asked for are the site\'s own two, from this site', async () => {
   const text = await (await get('/')).text();
-  assert.doesNotMatch(text, /woff2|rel="preload"/);
+  const fonts = [...text.matchAll(/(?:https?:)?\/\/?[^"'\s]*\.woff2/g)].map((m) => m[0]);
+  assert.deepEqual(fonts, ['/fonts/atkinson-mono-var.woff2', '/fonts/jost-700.woff2']);
 });
 
 test('guide titles drop the language codes and name the languages in words', async () => {

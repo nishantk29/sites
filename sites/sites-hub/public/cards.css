@@ -3,6 +3,7 @@
 @font-face{font-family:"nyctrains name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/nyctrains.woff2") format("woff2")}
 @font-face{font-family:"reelmap name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/reelmap.woff2") format("woff2")}
 @font-face{font-family:"phonehelp name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/phonehelp.woff2") format("woff2")}
+@font-face{font-family:"manuals name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/manuals.woff2") format("woff2")}
 @font-face{font-family:"power name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/power.woff2") format("woff2")}
 @font-face{font-family:"health name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/health.woff2") format("woff2")}
 @font-face{font-family:"gamenight name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/gamenight.woff2") format("woff2")}
@@ -47,7 +48,7 @@
 .site--nyctrains .site__name{font-family:"nyctrains name","Righteous", "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;font-weight:700;font-style:normal}
 .site--reelmap .site__name{font-family:"reelmap name",'Stint Ultra Condensed', 'Avenir Next Condensed', 'Arial Narrow', 'Josefin Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;font-weight:700;font-style:normal}
 .site--phonehelp .site__name{font-family:"phonehelp name","Phone Help","Phone Help Arabic",system-ui,sans-serif;font-weight:700;font-style:normal}
-.site--manuals .site__name{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-style:normal}
+.site--manuals .site__name{font-family:"manuals name",'Jost',system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-style:normal}
 .site--power .site__name{font-family:"power name","Archivo",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--health .site__name{font-family:"health name","B612 Mono",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--gamenight .site__name{font-family:"gamenight name","Unbounded","Rubik",system-ui,sans-serif;font-weight:700;font-style:normal}
