@@ -1138,6 +1138,76 @@
    "note": "Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview."
   },
   {
+   "app": "sites/over-the-line",
+   "title": "Over the Line",
+   "attribution": "Match results: English Football League Data, compiled and maintained by Sean Elvidge. Goals, cards, players and managers: Matchday Nightly (matchdaynightly.com). Touch and shot maps: Pappalardo et al., Scientific Data 6:236 (2019). All CC BY 4.0, joined and summarised here.",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "English Football League Data (Sean Elvidge)",
+     "licence": "CC BY 4.0",
+     "url": "https://github.com/seanelvidge/England-football-results",
+     "files": [
+      "public/data/league.json"
+     ]
+    },
+    {
+     "name": "English Football Analytics Open Data (Matchday Nightly)",
+     "licence": "CC BY 4.0",
+     "url": "https://matchdaynightly.com",
+     "files": [
+      "public/data/people.json",
+      "public/data/forecast.json"
+     ]
+    },
+    {
+     "name": "Soccer match event dataset (Pappalardo et al., 2019)",
+     "licence": "CC BY 4.0",
+     "url": "https://doi.org/10.1038/s41597-019-0247-7",
+     "files": [
+      "public/data/pitch.json"
+     ]
+    },
+    {
+     "name": "Anybody (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Etcetera-Type-Co/Anybody",
+     "files": [
+      "public/fonts/anybody-latin-wdth-normal.woff2",
+      "public/fonts/anybody-OFL.txt"
+     ]
+    },
+    {
+     "name": "Hanken Grotesk (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/marcologous/hanken-grotesk",
+     "files": [
+      "public/fonts/hanken-grotesk-latin-wght-normal.woff2",
+      "public/fonts/hanken-grotesk-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/ds/fonts/geist-var.woff2",
+      "public/ds/fonts/geist-OFL.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (footer sign-off, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/ds/fonts/instrument-serif-400.woff2",
+      "public/ds/fonts/instrument-serif-OFL.txt"
+     ]
+    }
+   ],
+   "note": "The goal-line scene and every chart are drawn by the site's own code. Not connected with the Premier League or any club."
+  },
+  {
    "app": "sites/phone-help",
    "title": "Phone Help",
    "attribution": "All drawings are our own. Each fix is checked against the phone maker's help pages, listed under About these pictures.",

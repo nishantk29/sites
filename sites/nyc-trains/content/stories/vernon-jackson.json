@@ -1,0 +1,67 @@
+{
+ "id": "sub:721",
+ "story": [
+  [
+   "The tunnel that waited",
+   "The tubes under the East River were finished in 1907 for trolley cars. A few trolleys ran that September. But the owner, August Belmont, had no right to run a transit line there. The tunnel was closed and sat unused for almost eight years, until the city bought it and changed it for subway trains.",
+   [
+    "nycs",
+    "tunnel"
+   ]
+  ],
+  [
+   "The first Queens stop",
+   "Belmont gave a speech in this station on June 22, 1915, as the line opened. The first public train left at noon for Grand Central. The trip took about three minutes. At first there were only two stations, this one and Grand Central. The next stop in Queens came in 1916.",
+   [
+    "stein",
+    "dates",
+    "wiki"
+   ]
+  ],
+  [
+   "Mr. Jackson’s road",
+   "Jackson Avenue is named for John C. Jackson. He formed a company to build a road from the 34th Street ferry to Flushing Bay, and it charged tolls. The city ended the tolls after it took in western Queens in 1898.",
+   [
+    "jack",
+    "qc"
+   ]
+  ],
+  [
+   "The odd apostrophe",
+   "Read the old name signs in the wall tiles. They say “Vernon-Jackson Ave’s,” with an apostrophe before the s. Brown and gold mosaic runs around them. Vernon Boulevard was still called Vernon Avenue when the station opened.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycs": [
+   "nycsubway.org, IRT Flushing Line",
+   "http://www.nycsubway.org/wiki/IRT_Flushing_Line"
+  ],
+  "tunnel": [
+   "Wikipedia, Steinway Tunnel",
+   "https://en.wikipedia.org/wiki/Steinway_Tunnel"
+  ],
+  "stein": [
+   "nycsubway.org, The Steinway Tunnels (1960)",
+   "https://www.nycsubway.org/wiki/The_Steinway_Tunnels_%281960%29"
+  ],
+  "dates": [
+   "Forgotten New York, Vernon Avenue, Hunters Point",
+   "https://forgotten-ny.com/2019/02/vernon-avenue-hunters-point"
+  ],
+  "wiki": [
+   "Wikipedia, Vernon Boulevard-Jackson Avenue station",
+   "https://en.wikipedia.org/wiki/Vernon_Boulevard%E2%80%93Jackson_Avenue_station"
+  ],
+  "jack": [
+   "Forgotten New York, Hunters Point’s lost buildings",
+   "https://forgotten-ny.com/2007/01/cant-hackett-hunters-points-lost-buildings"
+  ],
+  "qc": [
+   "Queens Chronicle, Jackson Ave. and its namesake, 2013",
+   "https://www.qchron.com/qboro/i_have_often_walked/jackson-ave-and-its-namesake/article_42f46894-9278-5dc2-8fd9-4b50187633dd.html"
+  ]
+ }
+}

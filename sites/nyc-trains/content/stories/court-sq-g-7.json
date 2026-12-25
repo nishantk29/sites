@@ -1,0 +1,62 @@
+{
+ "id": "sub:719",
+ "story": [
+  [
+   "The name",
+   "The court is the Long Island City Courthouse, nearby on Court Square. The first building went up between 1872 and 1876. Fire gutted it in 1904, and the architect Peter Coco rebuilt it by 1908. The 7 train stop opened in 1916 and used to be called 45th Road-Court House Square.",
+   [
+    "dcas",
+    "eagle",
+    "wiki"
+   ]
+  ],
+  [
+   "Joining the lines",
+   "The G opened under the street in 1933, below the 7 train’s elevated tracks. For decades you had to walk outside to change between them. In 2001 the MTA made that walk free with a MetroCard. A glass building with escalators and an elevator joined the two stations on June 3, 2011.",
+   [
+    "wiki",
+    "senate",
+    "nut"
+   ]
+  ],
+  [
+   "The moving walkway",
+   "When G trains stopped running deeper into Queens on weekdays in 2001, riders lost an easy change to Manhattan trains. As a trade, the MTA put a moving walkway in the long passage to the E. It was the only one in the subway. It has since been taken out.",
+   [
+    "senate",
+    "gwiki",
+    "struct"
+   ]
+  ]
+ ],
+ "sources": {
+  "dcas": [
+   "NYC Citywide Administrative Services, Long Island City Courthouse",
+   "https://www.nyc.gov/site/dcas/business/dcasmanagedbuildings/long-island-city-courthouse.page"
+  ],
+  "eagle": [
+   "Queens Daily Eagle, How the LIC Courthouse intertwines with the creation of New York City",
+   "https://queenseagle.com/all/2023/2/6/how-the-lic-courthouse-intertwines-with-the-creation-of-new-york-city"
+  ],
+  "wiki": [
+   "Wikipedia, Court Square-23rd Street station",
+   "https://en.wikipedia.org/wiki/Court_Square%E2%80%9323rd_Street_station"
+  ],
+  "senate": [
+   "New York City Transit, G Line Review, 2013",
+   "https://www.nysenate.gov/sites/default/files/G%20Line%20Review%20Final%207.10.13_0.pdf"
+  ],
+  "nut": [
+   "The SubwayNut, Court Square (7)",
+   "https://www.subwaynut.com/flushing_line/court_square/index.php"
+  ],
+  "gwiki": [
+   "Wikipedia, G (New York City Subway service)",
+   "http://en.wikipedia.org/wiki/G_%28New_York_City_Subway_service%29"
+  ],
+  "struct": [
+   "Structurae, 45th Road-Court House Square station",
+   "https://structurae.net/en/structures/45th-road-court-house-square-subway-station-flushing-line"
+  ]
+ }
+}

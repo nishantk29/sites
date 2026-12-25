@@ -78,7 +78,7 @@ export function hostNav(view, uiIn = {}) {
   }
 
   // assassin
-  const skipA = v2 ? { label: 'Skip the assassin', action: 'skip', msgs: [skipMsg()] } : null;
+  const skipA = v2 ? { label: 'Skip the strike', action: 'skip', msgs: [skipMsg()] } : null;
   if (!g.appRoles) {
     if (!host) return null;
     const t = ui.strike && seatIds.includes(ui.strike) ? ui.strike : null;

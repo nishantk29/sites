@@ -1,0 +1,53 @@
+{
+ "id": "sub:A12",
+ "story": [
+  [
+   "A hard dig",
+   "Work on this station began in 1925 and turned St. Nicholas Avenue upside down. Two buildings collapsed. Many families and shops moved away. Some houses lost their front steps and got doors at street level.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "The lower level",
+   "A trains began stopping on the upper level on September 10, 1932. The lower level opened on July 1, 1933, with the new line to the Bronx. Keeping the two lines apart let trains move faster.",
+   [
+    "wiki",
+    "museum"
+   ]
+  ],
+  [
+   "The extra-wide platform",
+   "Go down to the uptown B and D platform and see how wide it is. The lower level has three tracks, in a space wide enough for the four tracks above. The platform fills the room that is left over.",
+   [
+    "museum"
+   ]
+  ],
+  [
+   "Police in the middle",
+   "A long hall once ran the whole length of the station above the platforms. The police now use the middle of it as the office for Transit District 3.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Hamilton Heights/Sugar Hill report, 2000",
+   "http://s-media.nyc.gov/agencies/lpc/lp/2064.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 145th Street station (IND lines)",
+   "https://en.wikipedia.org/wiki/145th_Street_station_(IND_lines)"
+  ],
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines, 2026",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "http://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ]
+ }
+}

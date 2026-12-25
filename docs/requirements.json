@@ -1902,6 +1902,51 @@
     },
     {
       "id": "R-213",
+      "rule": "Manuals has an explainer for one kind of device at a time (washing machine, refrigerator, dishwasher, television first), each with an inked drawing that comes apart, plain words and sources",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/how.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-214",
+      "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-215",
+      "rule": "Health Care site: its own art is a drawn X-ray of a hand with a broken wrist on the front page, with a still for reduced motion and no WebGL",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/health-care/test/xray.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-216",
+      "rule": "Over the Line (sites/over-the-line) answers a Premier League claim with yes, no or it depends, or says it cannot check it; the answers are checked by hand against the source data",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/over-the-line/test/claims.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-217",
+      "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-218",
       "rule": "Front Room: party games on one TV with every phone as the controller. A group joins by room code, plays any of its games to the end and plays again; a phone that drops out comes back to its seat.",
       "source": "owner ask 2026-12-21, 2026-12-25",
       "scope": "all",
@@ -1910,7 +1955,7 @@
       "note": ""
     },
     {
-      "id": "R-214",
+      "id": "R-219",
       "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
       "source": "owner ask 2026-12-25",
       "scope": "all",

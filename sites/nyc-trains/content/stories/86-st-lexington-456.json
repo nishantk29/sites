@@ -1,0 +1,55 @@
+{
+ "id": "sub:626",
+ "story": [
+  [
+   "Two levels",
+   "When the station opened on July 17, 1918, it had local tracks above and express tracks below. It still works that way. The 6 stops on the upper level. The 4 and 5 use the lower one, about 48 feet under the street.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The Gimbels fight",
+   "In 1969 the Gimbels department store was digging a hole for a new branch at this corner. Neighbors wrote an open letter asking the store to improve the crowded subway at the same time. After a long argument, Gimbels agreed in 1970 to build new entrances. The store opened in 1972.",
+   [
+    "nyt69",
+    "nyt70",
+    "nyt72"
+   ]
+  ],
+  [
+   "Four giant eyes",
+   "Peter Sis, who draws children’s books, put four big mosaic eyes above the stairs in 2004. Look closely at the pupils and eyelashes. They are drawn with real buildings from the neighborhood, including the Guggenheim Museum and Gracie Mansion. The work is called Happy City.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 86th Street station (IRT Lexington Avenue Line)",
+   "https://en.wikipedia.org/wiki/86th_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT East Side Line",
+   "http://nycsubway.org/wiki/IRT_East_Side_Line"
+  ],
+  "nyt69": [
+   "The New York Times, Gimbels Is Urged to Help Subway, 1969",
+   "https://www.nytimes.com/1969/08/17/archives/gimbels-is-urged-to-help-subway-86th-st-group-calls-on-store-to.html"
+  ],
+  "nyt70": [
+   "The New York Times, Gimbels Will Build Entrances to Subway, 1970",
+   "https://www.nytimes.com/1970/07/29/archives/gimbels-will-build-entrances-to-subway-at-yorkville-store.html"
+  ],
+  "nyt72": [
+   "The New York Times, Gimbels East Officially in Business, 1972",
+   "https://www.nytimes.com/1972/02/25/archives/gimbels-east-officially-in-business-gimbels-east-is-officially-in.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Happy City",
+   "https://www.mta.info/agency/arts-design/collection/happy-city"
+  ]
+ }
+}

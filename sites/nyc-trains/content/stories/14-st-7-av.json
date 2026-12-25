@@ -1,0 +1,46 @@
+{
+ "id": "sub:132",
+ "story": [
+  [
+   "The passage to 8th Avenue",
+   "You could once walk underground from this station to the one at 8th Avenue. The passage was closed in 1991 because people worried about safety. Mosaic signs at the southwest corner entrance still point the way to it.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The passage to 6th Avenue",
+   "The other long passage, to the F, M and L trains, opened on January 16, 1978. The MTA was linking stations that were close together but not joined. It closed for most of 2023, when workers added a new ramp, lights and wall tiles.",
+   [
+    "wiki",
+    "amny",
+    "mta"
+   ]
+  ],
+  [
+   "Birds by the stairs",
+   "The mosaics by the platform stairs are part of Wild Things, made in 2024 by the artist and bird watcher Fred Tomaselli. He chose animals that live in New York all year. In one, orioles gang up on a falcon. Another shows a cardinal.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 14th Street/Sixth Avenue station",
+   "https://en.wikipedia.org/wiki/14th_Street/Sixth_Avenue_station"
+  ],
+  "amny": [
+   "amNewYork, Dreaded 14th Street subway passageway to close, 2023",
+   "https://www.amny.com/nyc-transit/dreaded-14th-street-subway-passageway-close-december-accessibility-work"
+  ],
+  "mta": [
+   "MTA, press release on the 14 St passageway, 2023",
+   "https://www.mta.info/press-release/mta-begin-accessibility-improvements-14-st-passageway-connecting-sixth-and-seventh"
+  ],
+  "art": [
+   "MTA Arts & Design, Wild Things",
+   "https://www.mta.info/agency/arts-design/collection/wild-things"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "sub:123",
+ "story": [
+  [
+   "The little station house",
+   "The small house on the south side of 72nd Street has been the way into this station since 1904. Heins & LaFarge designed it in the style of old Flemish buildings. When the city made it a landmark in 1979, it was one of only three like it left.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "A mud fence",
+   "Many neighbors hated the new building in 1904. The New York Times called it a “miserable monstrosity as to architecture.” A member of a nearby club said its dark brown color looked like a mud fence. Money was set aside to tear it down in 1930 and again in 1945, but it survived.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The second house",
+   "The station was crowded, and for almost a century there was only one way in. In 2002 a second, larger station house opened across the street, on the north side of 72nd Street. The platforms at that end were made a little wider too.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "Music in the roof",
+   "The skylight of the newer house holds more than a million bits of glass, pressed between clear sheets by the artist Robert Hickman. The knots in the pattern are musical notes from Rigoletto, an opera by Giuseppe Verdi. The small park around the building is named for Verdi.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, 72nd Street Subway Kiosk, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1021.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 72nd Street station (IRT Broadway-Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/72nd_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "nyt": [
+   "The New York Times, Streetscapes/Subway Platforms, 2002",
+   "https://www.nytimes.com/2002/05/19/realestate/streetscapes-subway-platforms-letting-the-sun-shine-in.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Laced Canopy",
+   "https://www.mta.info/agency/arts-design/collection/laced-canopy"
+  ]
+ }
+}

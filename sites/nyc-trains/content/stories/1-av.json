@@ -1,0 +1,50 @@
+{
+ "id": "sub:L06",
+ "story": [
+  [
+   "Tiles from 1924",
+   "The station opened in 1924 with the first underground part of this line, between Sixth Avenue and Montrose Avenue in Brooklyn. Look at the mosaic bands, which are made of squares, diamonds, triangles and other shapes. Each stop from Sixth Avenue to Bushwick-Aberdeen has its own mix of colors.",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "The Avenue A doors",
+   "The original entrances are at First Avenue. The MTA added new ones farther east, at Avenue A, while it repaired the train tunnel under the river. The first opened on November 4, 2019, and the second in February 2020.",
+   [
+    "mtm",
+    "wiki"
+   ]
+  ],
+  [
+   "Queens and superheroes",
+   "Katherine Bradford’s glass mosaics went up in 2021. One shows a crowd of colorful figures under a huge moon. Others show heroes in capes on the Avenue A stairs. Bradford rode the L to her own studio and made the figures to stand for its riders.",
+   [
+    "art",
+    "six"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ],
+  "mtm": [
+   "Mass Transit magazine, MTA release on the 1 Av station, 2020",
+   "https://www.masstransitmag.com/rail/infrastructure/press-release/21141673/mta-new-york-city-transit-mta-completes-final-major-infrastructure-improvement-at-1-av-l-station-with-opening-of-newly-reconstructed-first-avenue-north-entrance"
+  ],
+  "wiki": [
+   "Wikipedia, First Avenue station (BMT Canarsie Line)",
+   "https://en.wikipedia.org/wiki/First_Avenue_station_(BMT_Canarsie_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Queens of the Night; Superhero Responds",
+   "https://mta.info/agency/arts-design/collection/queens-of-the-night"
+  ],
+  "six": [
+   "6sqft, on the new L train mosaics, 2021",
+   "https://www.6sqft.com/mta-unveils-colorful-new-subway-mosaics-at-bedford-and-1st-avenue-l-train-stations"
+  ]
+ }
+}

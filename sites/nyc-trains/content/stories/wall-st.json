@@ -1,0 +1,54 @@
+{
+ "id": "sub:230",
+ "story": [
+  [
+   "The wall",
+   "Wall Street is named for a real wall. The Dutch built it to protect New Amsterdam, their town at the tip of Manhattan. On the 4 and 5 platforms, colored plaques near the ceiling show the wall with a Dutch house behind it.",
+   [
+    "fny",
+    "nrhp"
+   ]
+  ],
+  [
+   "Digging past Trinity",
+   "The 4 and 5 station opened on June 12, 1905. Building it was tricky, because the tunnel ran just nine feet from the base of Trinity Church’s spire. The base stood on fine sand. Workers dug in short sections and left steel in the ground to hold the soil. The spire did not move.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The old ticket booth",
+   "An oak ticket booth stands on the downtown 4 and 5 platform. In 1905, riders paid five cents there for a paper ticket. Then they handed it to a worker, who fed it into a machine that chopped it up. No other original booth of this kind is left in the subway.",
+   [
+    "amny",
+    "nrhp"
+   ]
+  ],
+  [
+   "Blue walls, then white",
+   "Around 1980, thick blue tile went up over most of the uptown wall on the 4 and 5. Only the old signs and plaques showed through. A renovation that began in 2006 took the blue tile away and restored the original look.",
+   [
+    "nrhp",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Wall Street and South Ferry",
+   "https://forgotten-ny.com/2009/07/new-and-old-downtown-wall-street-and-south-ferry"
+  ],
+  "nrhp": [
+   "National Register of Historic Places, Wall Street Subway Station (IRT), 2004",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001011.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Wall Street station (IRT Lexington Avenue Line)",
+   "https://en.wikipedia.org/wiki/Wall_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "amny": [
+   "amNewYork, A Token to Ride exhibition, 2024",
+   "https://www.amny.com/nyc-transit/a-token-to-ride-relicts-120-years-subway-system"
+  ]
+ }
+}

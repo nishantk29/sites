@@ -1,0 +1,52 @@
+{
+ "id": "sub:R19",
+ "story": [
+  [
+   "Hats on the walls",
+   "The platforms have 120 mosaic hats, 60 on each side of the tracks. Keith Godard made them in 2002. They stand for well-known people who came to 23rd Street between the 1880s and the 1920s, when it was a district of theaters and big stores. Names on the tiles include Mark Twain, Nellie Bly and Houdini.",
+   [
+    "mta",
+    "news",
+    "nut"
+   ]
+  ],
+  [
+   "Set at head height",
+   "Each hat hangs about as high as its owner’s head. The one for Tom Thumb, a very small circus star, is just over 3 feet from the floor. The boxer Gentleman Jim’s is at 6 feet. Godard wanted riders to look across the tracks and picture the people opposite wearing them.",
+   [
+    "news",
+    "mta"
+   ]
+  ],
+  [
+   "The old tile returns",
+   "The station opened on January 5, 1918. In the 1970s, workers covered its first wall tiles with a plainer, modern design. A repair job in 2001 brought the old tile band and name signs back into view. At the 22nd Street end, a passage under the tracks is now closed.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA Arts & Design, Memories of Twenty-Third Street",
+   "https://mta.info/agency/arts-design/collection/memories-of-twenty-third-street"
+  ],
+  "news": [
+   "New York Daily News, on the hats at 23rd Street, 2016",
+   "https://www.nydailynews.com/2016/05/14/the-story-behind-the-floating-hats-inside-the-23rd-street-subway-station"
+  ],
+  "nut": [
+   "The SubwayNut, photos of the 23rd Street hats",
+   "https://subwaynut.com/bmt/23n/art/index.php"
+  ],
+  "wiki": [
+   "Wikipedia, 23rd Street station (BMT Broadway Line)",
+   "https://en.wikipedia.org/wiki/23rd_Street_station_(BMT_Broadway_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Broadway Line",
+   "http://www.nycsubway.org/wiki/BMT_Broadway_Line"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "sub:640",
+ "story": [
+  [
+   "The first night",
+   "The subway opened to the public at 7 p.m. on October 27, 1904. Before midnight, 17,800 people used this station. On the same night only 7,000 used the one at Times Square, and 7,100 used City Hall, the first stop on the line.",
+   [
+    "nyt97"
+   ]
+  ],
+  [
+   "Eagles behind the wall",
+   "Two more platforms are hidden behind the side walls. They were built for five-car local trains and closed within a few years, when trains got longer. The old name tablets are still there. So are clay eagles, each holding a pair of letter Bs set back to back.",
+   [
+    "nycsub",
+    "nps"
+   ]
+  ],
+  [
+   "Swallowing Worth Street",
+   "In 1962 the platforms were stretched north until they almost reached the next stop, Worth Street. That station closed on September 1. This one was renamed Brooklyn Bridge-Worth Street and kept that name into the 1990s. You can still spot the dark Worth Street platforms from a 6 train.",
+   [
+    "nyt62",
+    "brennan",
+    "nycsub"
+   ]
+  ],
+  [
+   "Cables overhead",
+   "Mark Gibian’s 1996 sculpture hangs under a skylight in the west mezzanine. It is a web of steel cable, like the ropes that hold up the Brooklyn Bridge. Three more cable panels stand by the turnstiles.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt97": [
+   "The New York Times, Old Subway Stop to Be a Museum, 1997",
+   "https://nytimes.com/1997/04/13/realestate/old-subway-stop-to-be-a-museum.html"
+  ],
+  "nycsub": [
+   "nycsubway.org, IRT East Side Line",
+   "http://www.nycsubway.org/wiki/IRT_East_Side_Line"
+  ],
+  "nps": [
+   "National Register of Historic Places, Brooklyn Bridge-City Hall Subway Station (IRT)",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000674.pdf"
+  ],
+  "nyt62": [
+   "The New York Times, New Platform for IRT Locals At Brooklyn Bridge, 1962",
+   "https://www.nytimes.com/1962/09/01/archives/new-platform-for-irt-locals-at-brooklyn-bridge-to-end-jams-sharp.html"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Worth St",
+   "http://www.columbia.edu/~brennan/abandoned/worth.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Cable Crossing",
+   "https://mta.info/agency/arts-design/collection/cable-crossing"
+  ]
+ }
+}

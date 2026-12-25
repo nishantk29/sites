@@ -1,0 +1,36 @@
+export default {
+  slug: 'vacuum-cleaner',
+  name: 'a vacuum cleaner',
+  title: 'Vacuum cleaner',
+  group: 'cleaning',
+  categories: ['Cordless Vacuum', 'Vacuum', 'Vacuum Cleaner'],
+  label: 'A cordless vacuum cleaner pulled apart in a line: brush head, clear bin, small cyclones, motor and fan, filter, and the handle with its battery.',
+  lead: 'It does not really suck. A fan throws air out of the back, and the air in the room rushes in at the front to fill the gap, carrying the dirt with it. This is a cordless one with no bag.',
+  steps: [
+    ['Motor and fan', 'The fan spins very fast, over 100,000 times a minute in some cordless models. That is the whine you hear. Everything else is there to clean the air on its way to the fan.'],
+    ['Brush head', 'A roller of bristles flicks grit out of the carpet so the moving air can lift it. Many heads have a small motor of their own.'],
+    ['Bin', 'Air comes in at the side and whirls around. Heavy dirt is flung to the wall and drops, the way you are pushed outward on a merry-go-round. The mesh in the middle stops fluff.'],
+    ['Small cyclones', 'The air then splits into a ring of narrow cones. It spins faster in a tight space, and that throws out much finer dust.'],
+    ['Filter', 'Folded material catches the last specks before the air goes back into your room. The folds fit a big sheet into a small ring.'],
+    ['Battery', 'Lithium-ion cells, like those in a laptop. Full power can empty them in minutes. The low setting makes them last many times longer.'],
+  ],
+  wrong: 'If it stops picking up',
+  fixes: [
+    ['The suction is weak', 'Wash the filter if your manual says you can, and let it dry for a full day. A wet filter can ruin the motor.', 5],
+    ['It pulses on and off', 'Something is blocking the air, and the machine is protecting itself. Take the tube off and look through it. Check the way into the bin too.', 3],
+    ['The brush has stopped', 'Hair and thread wrap around the ends. Turn the vacuum off, take the roller out and cut them away with scissors.', 2],
+  ],
+  history: [
+    ['1901', 'Hubert Cecil Booth patented a vacuum cleaner in London. It was the size of a coach, was pulled by horses and parked outside while hoses went in through the windows.'],
+    ['1908', 'James Murray Spangler, a janitor with asthma, patented a light electric one made from a soapbox, a pillowcase and a broom handle. The Hoover family bought the business.'],
+    ['1993', 'After 5,127 test models, James Dyson sold a vacuum under his own name that spun the dust out and needed no bag.'],
+  ],
+  others: 'A vacuum with a bag pushes the air through the bag itself, so it slows down as the bag fills. A robot vacuum works the same way as this one, with a much smaller fan.',
+  sources: [
+    ['Explain that Stuff: vacuum cleaners', 'https://www.explainthatstuff.com/vacuumcleaner.html'],
+    ['Dyson: the engineering behind its vacuums', 'https://www.dyson.com/discover/innovation/behind-the-invention/only-a-dyson-works-like-a-dyson'],
+    ['Smithsonian: the vacuum cleaner was harder to invent than you might think', 'https://www.smithsonianmag.com/smart-news/vacuum-cleaner-was-harder-invent-you-might-think-180964631/'],
+    ['History: who invented the vacuum cleaner?', 'https://www.history.com/articles/vacuum-cleaner-invention'],
+    ['Wikipedia: vacuum cleaner', 'https://en.wikipedia.org/wiki/Vacuum_cleaner'],
+  ],
+};

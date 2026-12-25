@@ -1,0 +1,51 @@
+{
+ "id": "sub:F01",
+ "story": [
+  [
+   "A long wait",
+   "The city was planning a station here as early as 1928. The Depression and World War II held it up. Digging finally began on March 5, 1947, and trains arrived in December 1950. The work cost more than $10 million.",
+   [
+    "wiki",
+    "nyt",
+    "nycs"
+   ]
+  ],
+  [
+   "Hidden train parking",
+   "Past the last platform, the tunnel splits into two levels with four tracks on each. Trains go there to turn around or wait. The top level was meant to carry the subway farther east under Hillside Avenue, to Queens Village. That part was never built.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Holding up the ceiling",
+   "On the level above the platforms, plywood figures dressed like comic book heroes seem to hold up the ceiling. Reginald Polynice made them in 1993. The work is called “Our Spectrum of Support.”",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "The tile stripes",
+   "The walls once had a purple band. In the 1980s, workers replaced it with blue and orange stripes that weave over and under each other. Those are two of the colors on New York City’s flag.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Jamaica–179th Street station",
+   "https://en.wikipedia.org/wiki/Jamaica%E2%80%93179th_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, Subway Extension in Queens Is Voted, 1946",
+   "https://www.nytimes.com/1946/08/02/archives/subway-extension-in-queens-is-voted-estimate-board-approves-the.html"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Queens Boulevard Line",
+   "https://www.nycsubway.org/wiki/IND_Queens_Boulevard_Line"
+  ]
+ }
+}

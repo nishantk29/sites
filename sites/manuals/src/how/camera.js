@@ -1,0 +1,38 @@
+export default {
+  slug: 'camera',
+  name: 'a digital camera',
+  title: 'Camera',
+  group: 'cameras',
+  categories: ['Mirrorless Camera', 'DSLR Camera', 'Digital Camera'],
+  label: 'A mirrorless camera pulled apart along its lens: lens, iris, body, shutter, sensor, processor board, screen, and the battery and memory card.',
+  lead: 'It bends light into a small, sharp picture and measures how bright every dot of it is. This is a mirrorless camera. The camera in a phone does the same thing in a tiny space.',
+  steps: [
+    ['Lens', 'Curved glass gathers the light from each point in front of you and brings it back to a point inside. To focus, some of the glass slides back or forth.'],
+    ['Iris', 'Thin blades make a hole that can open wide or close down, like the pupil of your eye. A wide hole lets in more light and blurs the background. A small one keeps more of the scene sharp.'],
+    ['Shutter', 'A curtain of thin slats. It opens for a moment, often 1/100 of a second or less, and then it covers the sensor again. A short time freezes movement.'],
+    ['Sensor', 'A chip with millions of tiny light meters under red, green and blue filters. The picture lands on it upside down and back to front, as it does in your eye.'],
+    ['Processor', 'Reads all those meters, works out the color of each dot, turns the picture the right way up and saves it. It also finds faces and steers the focus.'],
+    ['Viewfinder and screen', 'Both show what the sensor is seeing right now. You know how the photo will look before you take it.'],
+    ['Battery and memory card', 'The sensor and screen are always working, so the battery drains even when you are only looking. The card keeps the photos with the power off.'],
+  ],
+  wrong: 'If the photos come out wrong',
+  fixes: [
+    ['Everything is smeared', 'The shutter was open too long and your hands moved. Add light, or choose a shorter time. As a start, try 1/200 of a second.', 3],
+    ['The same dark spot is in every photo', 'Dust on the sensor. Use the cleaning option in the menu first. Never touch the sensor with a cloth or a finger.', 4],
+    ['The whole photo is soft', 'Look for a fingerprint on the front of the lens. Wipe it with a lens cloth. Then check that the focus switch is on AF.', 1],
+  ],
+  history: [
+    ['1888', 'George Eastman sold the first Kodak. It came loaded with film for 100 photos, and you mailed the whole camera back to have them printed.'],
+    ['1975', 'Steven Sasson at Kodak built the first digital camera that worked on its own. It used a movie camera lens and 16 batteries.'],
+    ['2008', 'Panasonic brought out the first mirrorless camera with lenses you could change.'],
+  ],
+  others: 'An older style, the DSLR, has a mirror behind the lens that sends the light up to the viewfinder. The mirror flips out of the way when you take the photo. That is the clack you hear.',
+  sources: [
+    ['Canon: how mirrorless cameras work', 'https://global.canon/en/technology/canon-tech/tech/mcamera'],
+    ['B&amp;H: how your digital camera works', 'https://www.bhphotovideo.com/explora/photography/tips-and-solutions/how-your-digital-camera-works'],
+    ['Britannica: digital camera', 'https://www.britannica.com/technology/digital-camera'],
+    ['Kodak: George Eastman', 'https://www.kodak.com/en/company/page/george-eastman-history'],
+    ['National Inventors Hall of Fame: Steven Sasson', 'https://www.invent.org/inductees/steven-sasson'],
+    ['Panasonic: how a mirrorless camera works', 'https://www.panasonic.com/uk/consumer/cameras-camcorders/lumix-g-compact-system-cameras-learn/article/how-mirrorless-camera-dslm-works.html'],
+  ],
+};
