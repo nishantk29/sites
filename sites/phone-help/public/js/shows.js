@@ -1,6 +1,6 @@
 // Small scenes that many steps share: tap this button, type here, hold this app, point the camera at that. A step names one
 // as "scene|part|part" and it is drawn only when the step is on the screen. The form is the same as in stories.js.
-import { W, H, screens, icon, ICONS, wide } from './draw.js';
+import { W, H, screens, icon, ICONS, wide, text, joined } from './draw.js';
 import { props as P, big as plain, ink } from './props.js';
 import { DRAWINGS } from './drawings.js';
 import './icons.js';
@@ -20,7 +20,7 @@ const big = (name, size, colour = INK, cut = '#fff') => `<g style="--cut:${cut}"
 export const draw = (name, size) => ink(DRAWINGS[name] ? name : 'apps', size);
 const col = (c) => COLOURS[c];
 // A word as printed on a button, small enough to fit.
-const label = (s, w, colour, y = 9) => { const z = Math.min(26, w / Math.max(2.2, wide(s))); return `<text text-anchor="middle" y="${y}" font-size="${z.toFixed(1)}" font-weight="750" fill="${colour}">${esc(s)}</text>`; };
+const label = (s, w, colour, y = 9) => { const z = Math.min(26, w / Math.max(2.2, wide(s))); return joined(s) ? text(s, 0, y, z, { weight: 750, fill: colour, anchor: 'middle', max: w * 1.1 }) : `<text text-anchor="middle" y="${y}" font-size="${z.toFixed(1)}" font-weight="750" fill="${colour}">${esc(s)}</text>`; };
 const KEYS = (y = 400) => `<rect y="${y}" width="${W}" height="220" fill="var(--si)" opacity=".1"/>${[10, 9, 7].map((n, r) => [...Array(n)].map((_, i) => `<rect x="${(W - n * 26) / 2 + i * 26 + 2}" y="${y + 14 + r * 42}" width="22" height="33" rx="6" fill="var(--sp)"/>`).join('')).join('')}<rect x="70" y="${y + 142}" width="136" height="33" rx="8" fill="var(--sp)"/>`;
 
 const S = {
