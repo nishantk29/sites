@@ -214,14 +214,14 @@ test('no theme button and no inline script: with no choice the page follows the 
   }
 });
 
-test('a saved choice is read from the cookie and set on <html> by the server, with the matching icon', async () => {
+test('a saved choice is read from the cookie and set on <html> by the server, with the matching tab icon', async () => {
   const dark = await (await themed('/', 'a=1; theme=dark')).text();
   assert.match(dark, /<html lang="en" data-theme="dark">/);
   assert.match(dark, /<meta name="color-scheme" content="dark">/);
-  assert.match(dark, /<img class="nk-top__icon" src="\/favicon-dark\.svg"/);
+  assert.match(dark, /<link rel="icon" href="\/favicon-dark\.svg" type="image\/svg\+xml">/);
   const light = await (await themed('/', 'theme=light')).text();
   assert.match(light, /<html lang="en" data-theme="light">/);
-  assert.match(light, /<source media="\(prefers-color-scheme: dark\)" srcset="\/favicon\.svg">/);
+  assert.match(light, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/);
   assert.match(await (await themed('/', 'theme=blue')).text(), /<html lang="en">/, 'anything else is ignored');
 });
 

@@ -1,13 +1,14 @@
-// Browser guard for "why is the logo misaligned and inconsistent" (owner ask 2026-12-13): on every app's home, help and credits page,
+// Browser guard for "why is the logo misaligned and inconsistent" (owner ask 2026-12-13; the logo left the top bar on 2026-12-25, so
+// the name's home link is what sits on the edge now): on every app's home, help and credits page,
 // in WebKit at 390, 768, 1280 and 1600 wide, the header, the page content and the footer share ONE left edge and ONE right edge, and
-// the logo is the same tile everywhere. Starts each app with `wrangler dev --local`, as scripts/no-resting-shadow.e2e.mjs.
+// the home link is at least a 44px tap target everywhere. Starts each app with `wrangler dev --local`, as scripts/no-resting-shadow.e2e.mjs.
 //   node scripts/header-align.e2e.mjs [games/two-truths sites/reelmap ...]     default: every app
 // Fails (exit 1) when, by more than 1px:
-//   - the header logo's left, the footer's "Credits" left, or the content's leftmost edge differs from the header container's left
+//   - the header's home link left (the name), the footer's "Credits" left, or the content's leftmost edge differs from the header container's left
 //     (a site may put its own link before "Credits" in that row, as Manuals does with Settings: then that link must sit on the edge)
 //   - the header's last icon (help), the footer's "Made by hatethespurs" right, or the content's rightmost edge differs from its right
 //     (a text page is one reading column: only its left edge and "never wider than the container" are checked)
-//   - the logo is not 32x32 with the 2px ring and 7px corners, or its gap to the title, or the title face, differs between apps
+//   - the home link is under 44px tall, or the title face differs between apps
 // The left/right edges must also be the same container in every app at one width (so the hub, a game and a site line up).
 // Env: PW_DIR (folder with playwright installed), SHOTS=/dir (a screenshot per page), ALIGN_TOL (px, default 1), SHARD=i/n.
 import fs from 'node:fs';
@@ -29,8 +30,8 @@ export function measure() {
   const q = (s) => document.querySelector(s);
   const rect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, w: r.width, h: r.height }; };
   const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
-  const logo = q('.f-header-logo, .nk-top__icon'); const title = q('.f-header .f-header-title, .nk-top__name');
-  const ls = logo && getComputedStyle(logo); const ts = title && getComputedStyle(title);
+  const home = q('.f-header-home, .nk-top__brand'); const title = q('.f-header .f-header-title, .nk-top__name');
+  const ts = title && getComputedStyle(title);
   const icons = [...document.querySelectorAll('.f-header-help, .nk-top__icon-link, .f-nav-btn, .nk-nav-btn')].filter(vis);
   // content: the leftmost and rightmost edge of what sits in <main> (not the full-bleed bands, not decoration taken out of the flow)
   const vw = document.documentElement.clientWidth; const main = q('main'); let minL = Infinity; let maxR = -Infinity;
@@ -49,10 +50,8 @@ export function measure() {
   const first = row.map(rect).sort((a, b) => a.l - b.l)[0];
   const made = q('.f-footer-made, .nk-foot__made');
   return {
-    hin: rect(q('.f-header__in, .nk-top__in')), logo: rect(logo), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
+    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
-    ring: ls && `${ls.outlineWidth} ${ls.outlineStyle}`, radius: ls && ls.borderRadius,
-    gap: logo && title ? title.getBoundingClientRect().left - logo.getBoundingClientRect().right : null,
     titleFace: ts && `${ts.fontFamily.split(',')[0]} ${ts.fontSize} ${ts.fontWeight}`,
     helpHref: [...document.querySelectorAll('.f-header-help, .nk-top__icon-link')].at(-1)?.getAttribute('href') ?? null, // in the menu when there is one, so not filtered by sight credHref: cred && cred.getAttribute('href'),
   };
@@ -61,9 +60,9 @@ export function measure() {
 // Pure: the problems in one page's measurements (unit-testable without a browser).
 export function problems(m, tol = TOL, { family = true } = {}) {
   const out = []; const off = (a, b) => Math.abs(a - b) > tol;
-  if (!m.hin || !m.logo) return ['no header container or logo found'];
+  if (!m.hin || !m.home) return ['no header container or home link found'];
   const L = m.hin.l; const R = m.hin.r;
-  if (off(m.logo.l, L)) out.push(`logo left ${m.logo.l} is not the header container's ${L}`);
+  if (off(m.home.l, L)) out.push(`home link left ${m.home.l} is not the header container's ${L}`);
   if (m.help && off(m.help.r, R)) out.push(`help icon right ${m.help.r} is not the container's ${R}`);
   if (m.fin && (off(m.fin.l, L) || off(m.fin.r, R))) out.push(`footer container ${m.fin.l}..${m.fin.r} is not ${L}..${R}`);
   // Sameness: a game's footer always starts with "Credits". A site may put its own link first; the row still starts on the edge.
@@ -75,8 +74,8 @@ export function problems(m, tol = TOL, { family = true } = {}) {
     if (m.content.r > R + tol) out.push(`content right ${m.content.r} runs past ${R}`);
     else if (!m.textPage && off(m.content.r, R)) out.push(`content right ${m.content.r} is not ${R}`);
   }
-  // Sameness (Game Night only, scripts/design-scope.json): one logo tile size across the family.
-  if (family && (Math.abs(m.logo.w - 32) > 0.5 || Math.abs(m.logo.h - 32) > 0.5)) out.push(`logo is ${m.logo.w}x${m.logo.h}, not 32x32`);
+  // The name is the way home: a 44px tap target on every app.
+  if (m.home.h < 43.5) out.push(`the home link is ${m.home.h}px tall, under the 44px tap target`);
   return out;
 }
 
@@ -117,7 +116,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', allowHttp); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
       // no header, or a game whose kit stylesheet did not load: nothing to measure here
-      if (!m0.logo || (sameness(app) && m0.ring !== '2px solid')) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
+      if (!m0.home || !m0.hin || m0.hin.h < 50) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
       const pages = { home: '/' }; if (m0.helpHref && !/^https?:/.test(m0.helpHref)) pages.help = m0.helpHref; if (m0.credHref && !/^https?:/.test(m0.credHref)) pages.credits = m0.credHref.split('#')[0];
       for (const [name, route] of Object.entries(pages)) for (const w of WIDTHS) {
         const { ctx, page } = await open(w, route); const m = await page.evaluate(measure);
@@ -129,14 +128,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         rows.push(`${app} ${name} ${w}`);
         if (!sameness(app)) continue;
         (seen[w] ??= {})[`${app} ${name}`] = `${m.hin.l.toFixed(1)}..${m.hin.r.toFixed(1)}`;
-        if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = [m.ring, m.radius, m.gap?.toFixed(1), m.titleFace].join(' | ');
+        if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = m.titleFace;
       }
     } finally { server.stop(); }
   }
   await browser.close();
   // one container in every app: all pages at one width share the same edges
   for (const w of WIDTHS) { const vals = new Set(Object.values(seen[w] || {})); if (vals.size > 1) { failures++; rep.fail(`every app at ${w}px`, `apps disagree on the header container: ${JSON.stringify(Object.entries(seen[w]).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); } }
-  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; rep.fail('every app, logo', `the logo treatment differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); }
+  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; rep.fail('every app, title', `the title face differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); }
   rep.done(`${rows.length} pages measured in WebKit.`);
   console.log(`${rows.length} pages measured in WebKit; ${failures ? failures + ' problem(s)' : 'header, content and footer share one left and one right edge everywhere'}`);
   process.exit(failures ? 1 : 0);

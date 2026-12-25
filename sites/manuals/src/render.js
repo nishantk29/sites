@@ -32,9 +32,8 @@ function head(theme) {
 
 // The family's one-row top bar: the name and one menu. Light or dark is a page here, not a button, so no script is needed.
 // Away from the front page a search row sits under it, in the same band.
-function top({ current, q = '', front = false, icon, theme }) {
-  const darkIcon = theme ? icon : '/favicon-dark.svg';
-  const bar = header({ name: SITE, icon, darkIcon, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
+function top({ current, q = '', front = false }) {
+  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
   return front ? bar : `${bar}\n<div class="finder">${searchForm({ q, compact: true })}</div>`;
 }
 
@@ -59,7 +58,7 @@ ${icons}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${top({ current, q, front: !!hero, icon, theme })}
+${top({ current, q, front: !!hero })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
 ${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}${body.includes('data-how=') ? '\n<script type="module" src="/ink/how-play.js"></script>' : ''}

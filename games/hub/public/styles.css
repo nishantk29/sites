@@ -21,7 +21,6 @@ body{overflow-x:clip;min-height:100vh;min-height:100svh;background:var(--f-bg);c
 /* the top and the foot are the band; inside them the ink is light in both modes */
 .f-std .f-header,.f-std .f-footer--game,.f-std .top{--f-ink:var(--band-ink);--f-bg:var(--band);--muted:#CFC9F2;color:var(--band-ink)}
 .f-std .f-header{background:var(--band);border-bottom:0}
-.f-std .f-header-logo{outline:0}
 .f-std .f-footer--game{border-top:0;background:var(--band)}
 .f-std .f-footer--game a{color:var(--band-ink)}
 .f-std .f-footer--game a:focus-visible,.f-std .f-header a:focus-visible,.f-std .f-header button:focus-visible{outline-color:var(--band-ink)}

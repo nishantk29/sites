@@ -27,7 +27,7 @@ const ending = (path) => { const n = NEXT[path]; return n ? `<p class="hc-note">
 </main>` : '</main>'; };
 
 function page({ file, path, title, description, main, script }) {
-  const header = { name: 'Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
+  const header = { name: 'US Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
   if (path === '/help/') header.current = '/help/';
   const out = new URL(`public/${file}`, import.meta.url);
   mkdirSync(new URL('.', out), { recursive: true });
