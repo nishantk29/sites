@@ -66,7 +66,7 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
 // The hub has its own top and bottom (scripts/site-identity.json): the name set as a masthead, no bar, and a large sign-off.
 // The class names, the theme button and the help link are the shared ones, so the family's checks still read them.
 const top = ({ h1 = false, current = '' } = {}) => {
-  const brand = `<a class="nk-top__brand" href="/"><img class="nk-top__icon" src="/favicon-dark.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs</span></a>`;
+  const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
   const rows = [
     `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
     themeButton('nk-'),

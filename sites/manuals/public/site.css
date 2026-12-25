@@ -13,7 +13,6 @@
   --mark:#ffd21e;--band:#ffd21e;--band-ink:#111314;--field:#ffffff;--field-ink:#111314;--go:#111314;--go-ink:#ffd21e;
   --glass:var(--bg);--glass-line:var(--rule);
   --line:1px;--r-control:6px;--r-panel:6px;
-  --nk-logo-ring:0px;
   --press:80ms;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
