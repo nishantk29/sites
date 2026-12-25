@@ -1,0 +1,47 @@
+{
+ "id": "sub:A07",
+ "story": [
+  [
+   "The tunnel to the buses",
+   "A passage links this station to the George Washington Bridge Bus Station, which opened on January 17, 1963. The Port Authority runs the passage. Officials proposed an underground link in 1952, when the bus station was still a plan. The bus station’s concrete roof, by the Italian engineer Pier Luigi Nervi, has 26 triangular sections.",
+   [
+    "wiki",
+    "panynj",
+    "thesis"
+   ]
+  ],
+  [
+   "Plain walls",
+   "Most stations on this line have a band of colored tile along the wall. This one has none, and it has no mosaic name sign either. The stops on both sides have maroon bands. The columns are unusual too: a single green row runs down the middle of the platform.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The sealed exit",
+   "A passage at the south end once led to 174th Street. Nobody watched over it, so it was closed to improve security. In June 1994 the MTA’s board agreed to shut it for good, with bricks across the passage and a slab over the stairs on the street.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 175th Street station",
+   "https://en.wikipedia.org/wiki/175th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "panynj": [
+   "Port Authority of New York and New Jersey, history of the bus station",
+   "https://www.panynj.gov/bus-terminals/en/george-washington/history.html"
+  ],
+  "thesis": [
+   "Columbia University, The Commuter's Cathedral, 2012",
+   "https://academiccommons.columbia.edu/doi/10.7916/D8G1671B/download"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ]
+ }
+}

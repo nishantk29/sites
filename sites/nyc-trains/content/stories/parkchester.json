@@ -1,0 +1,57 @@
+{
+ "id": "sub:608",
+ "story": [
+  [
+   "The name",
+   "The neighborhood is named for a housing complex. The Metropolitan Life Insurance Company built Parkchester between 1938 and 1942. It joined the names of two places nearby, Park Versailles and Westchester. By 1943 all 12,271 apartments were full.",
+   [
+    "coop",
+    "ceqr"
+   ]
+  ],
+  [
+   "Who could live there",
+   "Parkchester was built for the middle class, but it was for white people only. For its first 28 years, Black people and other people of color could not rent there.",
+   [
+    "coop",
+    "w2b"
+   ]
+  ],
+  [
+   "Older than the housing",
+   "The station came first. It opened on May 30, 1920, long before the housing, and it was the end of the line. Elevated cars ran a shuttle between here and Hunts Point Avenue, where riders changed trains. The station sits above Hugh J. Grant Circle, a traffic circle.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Sun and moon windows",
+   "The tall glass windows on the stairs show the neighborhood by day and by night. They are 11 feet high and made of 40 panels. The artist, William Low, was born and raised in the Bronx. He called the work A Day in Parkchester.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "coop": [
+   "CooperatorNews, The Evolution of Parkchester",
+   "https://cooperatornews.com/article/a-successful-experiment-in-living"
+  ],
+  "ceqr": [
+   "NYC Planning, Bronx Metro-North Station Study, 2024",
+   "https://zap-api-production.herokuapp.com/document/artifact/01QY2C5KLHNM3ZBQAX5VFYCK37SLWHEXKO"
+  ],
+  "w2b": [
+   "Welcome2TheBronx, Parkchester 80 Years Later, 2020",
+   "https://www.welcome2thebronx.com/2020/05/parkchester-80-years-later-a-brief-history-of-a-city-within-a-city"
+  ],
+  "wiki": [
+   "Wikipedia, Parkchester station",
+   "https://en.wikipedia.org/wiki/Parkchester_station"
+  ],
+  "art": [
+   "MTA Arts & Design, A Day in Parkchester",
+   "https://mta.info/agency/arts-design/collection/day-in-parkchester"
+  ]
+ }
+}

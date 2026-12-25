@@ -1,0 +1,58 @@
+{
+ "id": "sub:A06",
+ "story": [
+  [
+   "Inside the hill",
+   "The station lies deep in the ridge under Fort Washington Avenue. One entrance is across from Bennett Park, the highest natural point in Manhattan, at 265 feet above sea level. Elevators there travel 106 feet. Another entrance is at the bottom of the hill, on Overlook Terrace.",
+   [
+    "nrhp",
+    "wiki",
+    "parks",
+    "mta"
+   ]
+  ],
+  [
+   "Free elevators",
+   "At first, people had to pay a subway fare to use the elevators. Neighbors paid it even when they were not taking a train, to avoid climbing about eight stories up the hill. The rides became free on September 5, 1957.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The bomb shelter plan",
+   "In December 1950, the city studied turning five deep stations in Washington Heights into bomb shelters. This was one of them. They would have needed water supplies, first-aid rooms and more bathrooms. The program was never completed.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Families in a boat",
+   "Three mosaics by Carmen Lizardo were added in 2023. The largest, across from the turnstiles, shows an overfilled yola, a boat Dominicans have used to reach U.S. territory. A woman in another mosaic holds part of a certificate of citizenship.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 181st Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/181st_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nrhp": [
+   "National Register of Historic Places, 181st Street Subway Station (IND), 2005",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000233.pdf"
+  ],
+  "parks": [
+   "NYC Parks, Bennett Park",
+   "https://www.nycgovparks.org/parks/bennett-park/history"
+  ],
+  "mta": [
+   "MTA, rebuilt elevators at 181 St, 2020",
+   "https://www.mta.info/press-release/mta-opens-rebuilt-elevators-181-st-station"
+  ],
+  "art": [
+   "MTA Arts & Design, Great Waves of Immigration",
+   "https://mta.info/agency/arts-design/collection/great-waves-of-immigration"
+  ]
+ }
+}

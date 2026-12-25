@@ -2019,6 +2019,24 @@
     },
     {
       "id": "R-226",
+      "rule": "No install pop-up on Game Night or any game",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/buttons.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-228",
       "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
       "source": "owner ask 2026-12-24",
       "scope": "phone-help",
@@ -2027,7 +2045,7 @@
       "note": ""
     },
     {
-      "id": "R-227",
+      "id": "R-229",
       "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
       "source": "owner ask 2026-12-24",
       "scope": "phone-help",

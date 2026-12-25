@@ -1,0 +1,57 @@
+{
+ "id": "sub:R18",
+ "story": [
+  [
+   "Tin Pan Alley",
+   "From the 1890s until about 1910, the block of 28th Street between Broadway and Sixth Avenue was packed with sheet music publishers. People called it Tin Pan Alley, after the sound of all the pianos. “Take Me Out to the Ballgame” came from here. Five of the houses became city landmarks in 2019.",
+   [
+    "cpc",
+    "city"
+   ]
+  ],
+  [
+   "The bombs of 1927",
+   "In August 1927, bombs went off in this station and in the 28th Street station on the Lexington Avenue line. The one here blew out walls and threw the change booth onto the tracks, in front of a train. Many people were hurt, but nobody was killed. The bomber was never found.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Robots on the walls",
+   "The odd little figures on the platform walls are City Dwellers, made in glass mosaic by Mark Hadjipateras in 2002. They look like robots. He got the idea from two buildings nearby, the Toy Center and the Flatiron Building.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "Tiles uncovered",
+   "In the 1970s, workers hid the station’s first tiles behind a plain modern wall. A later renovation took that wall off again. The old trim and the mosaic signs that spell out 28th Street are back in view.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "cpc": [
+   "New York City Planning Commission, 53 West 28th Street, 2020",
+   "https://www.nyc.gov/assets/planning/download/pdf/about/cpc/200226.pdf"
+  ],
+  "city": [
+   "CityLand, Landmarks approves Tin Pan Alley, 2019",
+   "https://www.citylandnyc.org/landmarks-approves-tin-pan-alley-designation"
+  ],
+  "nyt": [
+   "The New York Times, on the subway bombs, August 6, 1927",
+   "https://nytimes.com/1927/08/06/archives/both-in-midtown-area-in-bmt-at-28th-street-and-east-side-irt-at.html"
+  ],
+  "wiki": [
+   "Wikipedia, 28th Street station (Broadway Line)",
+   "https://en.wikipedia.org/wiki/28th_Street_station_(BMT_Broadway_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, City Dwellers",
+   "https://mta.info/agency/arts-design/collection/city-dwellers"
+  ]
+ }
+}

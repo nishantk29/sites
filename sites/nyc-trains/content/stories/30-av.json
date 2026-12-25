@@ -1,0 +1,47 @@
+{
+ "id": "sub:R04",
+ "story": [
+  [
+   "The name",
+   "This street was Grand Avenue when the station opened on February 1, 1917. Queens was made of many old towns, and they often used the same street names. In the 1920s the borough switched to numbers. Grand Avenue became 30th Avenue, and for years the station was called by both names.",
+   [
+    "wiki",
+    "gahs",
+    "fny"
+   ]
+  ],
+  [
+   "A street of shops",
+   "The train changed the avenue fast. Soon after it came, Grand Avenue filled up with buildings, most of them three stories tall. Shops took the ground floors, and many of the shop owners lived upstairs, according to the Greater Astoria Historical Society.",
+   [
+    "gahs"
+   ]
+  ],
+  [
+   "Eight months shut",
+   "The station closed on October 23, 2017, for repairs to its old steel and concrete. It opened again on June 22, 2018. Upstairs, wooden walls had kept the waiting area dark. Glass panels by the artist Stephen Westfall, in bright geometric patterns, now let the daylight in.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 30th Avenue station",
+   "https://en.wikipedia.org/wiki/30th_Avenue_station"
+  ],
+  "gahs": [
+   "Bob Singleton, Greater Astoria Historical Society, interview, 2011",
+   "http://www.30thave.org/2011/01/25/bob-singleton-greater-astoria-historical-society"
+  ],
+  "fny": [
+   "Forgotten New York, Queens’ other Grand Avenue",
+   "https://forgotten-ny.com/2019/02/queens-other-grand-avenue-astoria"
+  ],
+  "mta": [
+   "MTA, Two Astoria Line stations reopen, June 22, 2018",
+   "https://apps.cio.ny.gov/apps/mediacontact/public/view.cfm?parm=A39F6ADE-5056-907F-6F0E8DAA4B2DEC95"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "sub:G10",
+ "story": [
+  [
+   "The name",
+   "Rego Park is short for “Real Good”. The Real Good Construction Company bought up farms here in the 1920s and built houses. Its owners took the first two letters of each word and named the area in 1923. Before that, Chinese farmers here grew vegetables to sell in Chinatown.",
+   [
+    "lost",
+    "nyt"
+   ]
+  ],
+  [
+   "Tunnels to nowhere",
+   "Watch the wall just east of the station. Two extra tunnels curl away from the tracks. They were built in the 1930s so that trains could one day turn off here and run to the Rockaways. The rest of that line was never built.",
+   [
+    "nycsubway",
+    "wiki",
+    "mta"
+   ]
+  ],
+  [
+   "Two names",
+   "The station opened on December 31, 1936, as plain 63rd Drive. That is all the mosaics on the platform walls say. The words Rego Park came later, on metal signs fixed above a few of them.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "lost": [
+   "NYC Parks, Lost Battalion Hall history",
+   "https://www.nycgovparks.org/parks/lost-battalion-hall-recreation-center/history"
+  ],
+  "nyt": [
+   "The New York Times, Yes, There Is a Place Named ‘Real Good’, 2007",
+   "https://www.nytimes.com/2007/07/22/realestate/22livi.html"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IND Queens Boulevard Line",
+   "https://www.nycsubway.org/wiki/IND_Queens_Boulevard_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 63rd Drive-Rego Park station",
+   "https://en.wikipedia.org/wiki/63rd_Drive%E2%80%93Rego_Park_station"
+  ],
+  "mta": [
+   "MTA, Rockaway Beach Branch white paper, 2018",
+   "https://www.mta.info/document/10941"
+  ]
+ }
+}

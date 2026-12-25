@@ -1,0 +1,40 @@
+{
+ "id": "sub:G28",
+ "story": [
+  [
+   "A midnight party",
+   "The first trains left just after midnight on August 19, 1933. Greenpoint had started celebrating at 10:30 the night before, with a parade, music and speeches. The trains ran under Newtown Creek to Queens Plaza, and Nassau Avenue was the last stop in Brooklyn.",
+   [
+    "green",
+    "nyt",
+    "wikig"
+   ]
+  ],
+  [
+   "No longer the end",
+   "Nassau Avenue was the end of the line for almost four years. Then the rest of the line through Brooklyn was finished, on July 1, 1937. The G is still the only full subway line that never goes to Manhattan.",
+   [
+    "wiki",
+    "wikig"
+   ]
+  ]
+ ],
+ "sources": {
+  "green": [
+   "Greenpointers, A history of transit in North Brooklyn, 2018",
+   "https://greenpointers.com/2018/03/07/l-pocalypse-history-transit-north-bk"
+  ],
+  "nyt": [
+   "The New York Times, New Subway Links Running Smoothly, 1933",
+   "https://www.nytimes.com/1933/08/20/archives/new-subway-links-running-smoothly-exact-schedules-maintained-on.html"
+  ],
+  "wiki": [
+   "Wikipedia, Nassau Avenue station",
+   "https://en.wikipedia.org/wiki/Nassau_Avenue_station"
+  ],
+  "wikig": [
+   "Wikipedia, IND Crosstown Line",
+   "https://en.wikipedia.org/wiki/IND_Crosstown_Line"
+  ]
+ }
+}
