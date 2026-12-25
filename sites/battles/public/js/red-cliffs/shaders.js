@@ -226,7 +226,7 @@ void main(){
     if(burn>0.){ float f=fbm(vec2(vL.x*9.+vL.z*7., vL.y*7.-time*2.2));
       c+=mix(vec3(1.,.16,.01), vec3(1.,.7,.22), f)*(smoothstep(.5,.85,f+vL.y*.2)+ember*(.45+.4*f))*burn*(1.-burn*.35)*1.5; } }
   if(k==3){ c+=vec3(.6,.28,.07)*vE.w*(.8+.2*sin(time*5.+vW.x*3.))*step(.02,vL.y)*(1.-vL.y*1.1);
-    if(burn>0.){ float f=fbm(vec2(vL.x*9.+vL.z*7., vL.y*7.-time*3.2)); c+=vec3(1.,.4,.06)*smoothstep(.5,.8,f)*burn*2.; } }
+    if(burn>0.){ float f=fbm(vec2(vL.x*9.+vL.z*7., vL.y*7.-time*3.2)); c+=vec3(1.,.4,.06)*smoothstep(.5,.8,f)*burn*2.*(1.-dawn); } }
   if(glow>0.) c+=vec3(1.,.6,.2)*glow*(1.6+.3*sin(time*3.+vW.x*5.))*(1.-clamp(burn*3.,0.,1.));
   c=c/(1.+c*.3);
   if(mirror<0.){ float a=.5/(1.+max(-vW.y,0.)*.9); o=vec4(c*a,a); } else o=vec4(c,1.);

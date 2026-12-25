@@ -64,7 +64,7 @@ export const LAND = shape((g) => {
     for (const sd of [-1, 1]) { slab(0.9, 2.3, 0.64 + 0.2, 0.7 + 0.2, sd * 0.4 - 0.03, sd * 0.4 + 0.03);
       for (let a = 0; a < 10; a++) { const p = (j, r) => at(Math.cos(j * 0.6283) * r, 0.62 + Math.sin(j * 0.6283) * r, sd * 0.6); g.quad(p(a, 0.46), p(a + 1, 0.46), p(a + 1, 0.62), p(a, 0.62), 47); if (a % 2 === 0) g.tri(p(a, 0.5), p(a + 0.3, 0.5), at(0, 0.62, sd * 0.6), 47); } }
   };
-  cart(4.5, 3.1, 0.9); cart(-9, -3.4, 0.2);
+  cart(4.5, 3.1, 2.5); cart(-9, -3.4, 1.9);
 });
 
 // A crow: a body and two wings that the shader beats.
