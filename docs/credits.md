@@ -788,8 +788,9 @@ Inspired by:
 Reused code, fonts and data:
 
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
-- [Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)](https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1. Files: `public/fonts/instrument-sans-latin-var.woff2`, `public/fonts/instrument-sans-latin-ext-var.woff2`, `public/fonts/instrument-sans-OFL.txt`
-- [Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
+- [Josefin Sans (the text typeface, variable weight, cut down to Latin letters)](https://github.com/googlefonts/josefinsans), SIL Open Font License 1.1. Files: `public/fonts/josefin-sans-var.woff2`, `public/fonts/josefin-sans-OFL.txt`
+- [Stint Ultra Condensed (the heading typeface, cut down to Latin letters)](https://github.com/google/fonts/tree/main/ofl/stintultracondensed), SIL Open Font License 1.1. Files: `public/fonts/stint-ultra-condensed.woff2`, `public/fonts/stint-ultra-condensed-OFL.txt`
+- [Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
 Uses TMDB data and image.tmdb.org images through a validated proxy.
