@@ -6,7 +6,10 @@ const root = new URL('../', import.meta.url);
 // Written by public/js/engine/player.js, lessons.js and the battle's main.js. {0} and {1} stand for numbers.
 export const ENGINE = ['Play the battle', 'Pause', 'Play again', 'Keep going', 'Switch to light mode', '{0} of {1}'];
 // What one battle's own scripts write and the others' don't.
-const EXTRA = { gettysburg: ['{0} July, {1} am', '{0} July, {1} pm'], ayacucho: ['65 to 145'] };
+const EXTRA = { gettysburg: ['{0} July, {1} am', '{0} July, {1} pm'], ayacucho: ['65 to 145'],
+  malta: ['May', 'June', 'July', 'August', 'September'].map((m) => `{0} ${m} 1565`).concat('Day {0} of {1}',
+    // The captions under the small map, read from the script that writes them.
+    [...readFileSync(new URL('public/js/malta/island.js', root), 'utf8').matchAll(/\[[\d.]+, '([^']+)'\]/g)].map((m) => m[1])) };
 
 export const pageHtml = (slug) => readFileSync(new URL(`public/${slug}/index.html`, root), 'utf8');
 
