@@ -10,7 +10,7 @@ export const CODE = { france: '#ff00f1', russia: '#ff00f2', austria: '#ff00f3', 
 export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, weapon: 10, flag: 11, horse: 20, neck: 21, mane: 22, tail: 23, rider: 24, sword: 25, up: 26, low: 30, wheel: 34, kick: 35 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 export const mixed = (a, b, k) => { const p = hex(a), q = hex(b); return `#${p.map((v, i) => Math.round((v + (q[i] - v) * k) * 255).toString(16).padStart(2, '0')).join('')}`; };
-const SKIN = '#dba886', LEATHER = '#8d6440', WOOD = '#6b452c', STEEL = '#c9d0d6', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a';
+const SKIN = '#dba886', LEATHER = '#8d6440', WOOD = '#6b452c', STEEL = '#9fadb9', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a';
 
 function maker() {
   const v = [];

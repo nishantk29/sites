@@ -56,7 +56,7 @@ export function create(canvas, army) {
   const scene = { draw: (frame) => stage && stage(frame), onchange: null, ready: false };
   const img = new Image();
   img.onload = () => {
-    try { ({ draw: stage, heightAt: scene.heightAt } = build(gl, canvas, army, img, () => scene.onchange && scene.onchange())); scene.ready = true; } catch (e) { console.error(e); canvas.parentNode.classList.add('is-flat'); }
+    try { ({ draw: stage, heightAt: scene.heightAt, nameHeight: scene.nameHeight } = build(gl, canvas, army, img, () => scene.onchange && scene.onchange())); scene.ready = true; } catch (e) { console.error(e); canvas.parentNode.classList.add('is-flat'); }
     if (scene.onchange) scene.onchange();
   };
   img.onerror = () => canvas.parentNode.classList.add('is-flat');
@@ -274,12 +274,13 @@ function build(gl, canvas, army, img, redraw) {
     }
     return boxes;
   }
-  function letter(m, eye, away) {
+  function letter(m, eye, away, low) {
     // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
     words.n = 0; const kept = tagBoxes(), size = (FW / nameRatio < 600 ? 0.46 : 0.54) * nameRatio;
     for (const l of labels) {
-      if (Math.hypot(l.x - eye[0], l.z - eye[2]) > away * 2.1) continue; // far places go unnamed
-      const p = project(m, l.x, l.y, l.z); if (!p) continue;
+      const far = Math.hypot(l.x - eye[0], l.z - eye[2]); if (far > away * (2.1 - 0.75 * low) || far < 9 * low) continue; // far places go unnamed
+      // From among the men a name stands just over the horizon, clear of their heads.
+      const level = low * Math.min(1, Math.max(0, (6 - (eye[1] - l.y)) / 3)), p = project(m, l.x, l.y + (eye[1] + far * 0.045 - l.y) * level, l.z); if (!p) continue;
       const w = l.w * size, h = 56 * size, x = p[0] * FW - w / 2, y = p[1] * FH - h;
       if (x < 12 * nameRatio || x + w > FW - 12 * nameRatio || y < 12 * nameRatio || y + h > FH - 12 * nameRatio) continue;
       if (kept.some((k) => x < k[0] + k[2] && x + w > k[0] && y < k[1] + k[3] * 0.7 && y + h * 0.7 > k[1])) continue;
@@ -290,7 +291,7 @@ function build(gl, canvas, army, img, redraw) {
 
   if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Alegreya')]).then(() => { writeNames(); redraw(); }, () => {});
   const night = matchMedia('(prefers-color-scheme: dark)');
-  let shadeHour = -1, tagsWere = '', lastClock = -1, lastNow = 0, slow = 0, frames = 0;
+  let stood = [0, 90, 0], shadeHour = -1, tagsWere = '', lastClock = -1, lastNow = 0, slow = 0, frames = 0;
   function pace(clock) {
     const now = performance.now(), ms = now - lastNow; lastNow = now;
     if (clock === lastClock) return;
@@ -301,8 +302,8 @@ function build(gl, canvas, army, img, redraw) {
   }
 
   function draw({ t, clock, viewProj, eye, cam }) {
-    const away = eye[1] / Math.sin(cam.pitch);
-    pace(clock); resize();
+    const away = Math.max(30, cam.dist, eye[1] / Math.sin(Math.max(0.06, cam.pitch)));
+    pace(clock); resize(); stood = eye;
     const hour = hourAt(t), sun = sunAt(hour), [sunTint, shadeTint, haze, skyTop, day, glare] = mixAt(LIGHT, hour), [top, mistThick] = mixAt(MIST, hour);
     const f = [viewProj[3], viewProj[7], viewProj[11]], fl = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= fl;
     const rl = Math.hypot(f[0], f[2]) || 1, right = [-f[2] / rl, 0, f[0] / rl], up = [-right[2] * f[1], right[2] * f[0] - right[0] * f[2], right[0] * f[1]];
@@ -319,7 +320,7 @@ function build(gl, canvas, army, img, redraw) {
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
     const open = HOLES.filter(([h]) => hour > h).map(([h, x, z, r]) => [x, z, r * Math.min(1, (hour - h) / 0.12) + 0.6]);
-    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock, eye); letter(viewProj, eye, away);
+    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock, eye); letter(viewProj, eye, away, low);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, rough); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
@@ -344,5 +345,12 @@ function build(gl, canvas, army, img, redraw) {
     // When the tags have moved since, one more drawing lets the place names step aside (this matters when nothing else moves).
     requestAnimationFrame(() => { const now = tagBoxes().join(); if (now !== tagsWere) { tagsWere = now; redraw(); } });
   }
-  return { draw, heightAt };
+  // How high an army's name stands: over its heads, and for one some way off over the horizon too, so that it doesn't lie on
+  // the men in front. From among the men, whoever is too far off to make out goes unnamed.
+  function nameHeight(unit, x, z) {
+    const over = heightAt(x, z) + (unit.horse ? 3 : 2.4), far = Math.hypot(x - stood[0], z - stood[2]), down = stood[1] - heightAt(stood[0], stood[2]);
+    if (down > 6 || stood[1] - over > 5) return over;
+    return far > 30 ? null : far > 9 ? Math.max(over, stood[1] + far * 0.06) : over;
+  }
+  return { draw, heightAt, nameHeight };
 }

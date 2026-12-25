@@ -5,7 +5,7 @@
 import { shaper as carver } from '../engine/shaper.js';
 import { JOINT, CODE, mixed } from './figures.js';
 
-const SKIN = '#dba886', WOOD = '#74492c', STEEL = '#c9d0d6', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a', HIDE = '#8d6440', BELT = '#e6dabd', FUR = '#33261f';
+const SKIN = '#dba886', WOOD = '#74492c', STEEL = '#aab6c0', PLATE = '#8796a4', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a', HIDE = '#8d6440', BELT = '#e6dabd', FUR = '#33261f';
 // Rings round the trunk, foot to neck: height, half width, half depth. The belts are laid on these too.
 const COAT = [[0.45, 0.13, 0.104], [0.5, 0.121, 0.092], [0.58, 0.122, 0.093], [0.68, 0.142, 0.101], [0.75, 0.152, 0.1], [0.795, 0.139, 0.088], [0.825, 0.092, 0.068], [0.845, 0.05, 0.05]];
 export const SEAT = [0.5, 0.045]; // how far up and back a mounted man sits from where he would stand; strokes.js knows it too
@@ -138,8 +138,8 @@ export function nearMan(o, role = 'rank') {
     }
   }
   if (role !== 'rider') m.round([[0, 0.4, 0, 0.122, 0.098], [0, 0.49, 0, 0.12, 0.09]], 14, o.legs, 0);
-  m.round(COAT.map(([y, w, d]) => [0, y, 0, w, d]), 16, o.plate ? STEEL : o.coat, 0);
-  if (o.plate) m.round([[0, 0.5, 0, 0.126, 0.099], [0, 0.55, 0, 0.127, 0.099], [0, 0.68, 0, 0.147, 0.108], [0, 0.76, 0, 0.15, 0.105], [0, 0.8, 0, 0.128, 0.088]], 16, STEEL, 0).round([[0, 0.488, 0, 0.13, 0.102], [0, 0.505, 0, 0.13, 0.102]], 14, RED, 0);
+  m.round(COAT.map(([y, w, d]) => [0, y, 0, w, d]), 16, o.plate ? PLATE : o.coat, 0);
+  if (o.plate) m.round([[0, 0.5, 0, 0.126, 0.099], [0, 0.55, 0, 0.127, 0.099], [0, 0.68, 0, 0.147, 0.108], [0, 0.76, 0, 0.15, 0.105], [0, 0.8, 0, 0.128, 0.088]], 16, PLATE, 0).round([[0, 0.488, 0, 0.13, 0.102], [0, 0.505, 0, 0.13, 0.102]], 14, RED, 0);
   m.round([[0, 0.828, 0.002, 0.058, 0.058], [0, 0.862, 0.002, 0.048, 0.051]], 12, o.collar ?? cuff, 0).round([[0, 0.85, 0.001, 0.044, 0.047], [0, 0.872, 0, 0.041, 0.046]], 10, BLACK, 0); // collar and stock
   if (officer) {
     m.round([[0, 0.478, 0, 0.134, 0.106], [0, 0.5, 0, 0.128, 0.1], [0, 0.535, 0, 0.127, 0.099]], 14, o.sash ?? GOLD, 0).pipe([[-0.1, 0.5, -0.07, 0.02, 0.012], [-0.115, 0.42, -0.085, 0.018, 0.012], [-0.115, 0.33, -0.095, 0.026, 0.012]], 6, o.sash ?? GOLD, 0, { cap: true });

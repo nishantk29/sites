@@ -23,9 +23,9 @@ const art = {
 };
 
 // The camera's path is in views.js: down among the men, gliding on while the reader reads. The ground comes with the picture.
-const whole = { now: 0, x: -9, z: 18, dist: 90, yaw: -1.4, pitch: 0.4 };
+const whole = { now: 0, x: -9, y: 0, z: 18, dist: 90, yaw: -1.4, pitch: 0.4 };
 let player = null, scene = null;
-const shot = pathShot({ eyeAt, heightAt: (x, z) => scene?.heightAt?.(x, z) ?? 0, whole, player: () => player }), shots = battle.CHAPTERS.map(() => shot);
+const shot = pathShot({ eyeAt, heightAt: (x, z) => scene?.heightAt?.(x, z) ?? 0, whole, player: () => player, ahead: 6 }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
 player = mountPlayer({ battle, art, shots, whole, closest: 5, lowest: 0.06, keen: 60 });

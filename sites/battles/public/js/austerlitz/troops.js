@@ -63,7 +63,9 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15]; if (w < 1 || n >= most) return;
     const k = n * EACH; rough[k] = x; rough[k + 1] = y; rough[k + 2] = z; rough[k + 3] = size; rough[k + 4] = way; rough[k + 5] = stride; rough[k + 6] = legs; rough[k + 7] = slope;
     rough[k + 8] = aim; rough[k + 9] = thrust; rough[k + 10] = ram; rough[k + 11] = fell; rough[k + 12] = luck; rough[k + 13] = trade; rough[k + 14] = kick; rough[k + 15] = ink;
-    part[n] = kind; distant[n] = far; big[n] = (size * tallness) / w; n++;
+    // One who only throws a shadow into the picture, from beside or behind the eye, needs no fine drawing.
+    const beside = Math.abs(vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) - w > size * Math.hypot(vp[0], vp[4], vp[8]) || w < 1.6;
+    part[n] = kind; distant[n] = far; big[n] = beside ? 0 : (size * tallness) / w; n++;
   }
   const shot = (x, y, z, dx, dz, age, seed, size) => { const s = shots[shotCount] ?? (shots[shotCount] = {}); shotCount++; s.x = x; s.y = y; s.z = z; s.dx = dx; s.dz = dz; s.age = age; s.seed = seed; s.size = size; };
 

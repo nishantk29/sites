@@ -6,10 +6,19 @@ const smooth = (u) => u * u * (3 - 2 * u), { sin, cos, hypot, max, min, abs, PI 
 
 /** Where the eye is for a camera given as a point on the ground, a distance and two angles. */
 export function eyeOf(cam) {
-  return { x: cam.x + sin(cam.yaw) * cos(cam.pitch) * cam.dist, y: sin(cam.pitch) * cam.dist, z: cam.z + cos(cam.yaw) * cos(cam.pitch) * cam.dist, look: cam.yaw - PI, tilt: cam.pitch };
+  return { x: cam.x + sin(cam.yaw) * cos(cam.pitch) * cam.dist, y: (cam.y ?? 0) + sin(cam.pitch) * cam.dist, z: cam.z + cos(cam.yaw) * cos(cam.pitch) * cam.dist, look: cam.yaw - PI, tilt: cam.pitch };
 }
-/** The same view as the player wants it. */
-export function camOf(eye, out = {}) {
+/**
+ * The same view as the player wants it: by the spot on the level ground plane the eye looks at, or, given `ahead`, by the
+ * point that far in front of the eye. That suits a battle whose ground runs up and down past the plane, and on a narrow
+ * screen, where the player steps back from the point looked at, it keeps the step short.
+ */
+export function camOf(eye, out = {}, ahead = 0) {
+  if (ahead) {
+    out.x = eye.x + sin(eye.look) * cos(eye.tilt) * ahead; out.z = eye.z + cos(eye.look) * cos(eye.tilt) * ahead; out.y = eye.y - sin(eye.tilt) * ahead;
+    out.dist = ahead; out.yaw = eye.look + PI; out.pitch = eye.tilt;
+    return out;
+  }
   const back = eye.y / Math.tan(eye.tilt);
   out.x = eye.x + sin(eye.look) * back; out.z = eye.z + cos(eye.look) * back;
   out.dist = eye.y / sin(eye.tilt); out.yaw = eye.look + PI; out.pitch = eye.tilt;
@@ -28,7 +37,7 @@ const FAR = 5;                                                 // a step this lo
  * Returns glide(t, cam, now, still, out): the camera for this frame, given the one on the screen. `now` is in milliseconds;
  * `still` skips every flight.
  */
-export function glider(eyeAt, heightAt) {
+export function glider(eyeAt, heightAt, ahead = 0) {
   const goal = {}, last = {}, eye = {};
   let from = null, began = 0, secs = 0, rise = 0, low = 0, seen = -Infinity;
   return function glide(t, cam, now, still = false, out = {}) {
@@ -40,13 +49,13 @@ export function glider(eyeAt, heightAt) {
       from = start; began = now; secs = min(3, 0.7 + far / 45 + round / 4); rise = min(14, far * 0.4); low = start.y - heightAt(start.x, start.z);
     }
     const u = from && !still ? min(1, (now - began) / 1000 / secs) : 1;
-    if (u >= 1) { from = null; return camOf(goal, out); }
+    if (u >= 1) { from = null; return camOf(goal, out, ahead); }
     const k = smooth(u), arc = sin(PI * k), turn = goal.look - from.look, mix = (key) => from[key] + (goal[key] - from[key]) * k;
     eye.x = mix('x'); eye.z = mix('z');
     eye.y = max(mix('y'), heightAt(eye.x, eye.z) + low + (goal.y - heightAt(goal.x, goal.z) - low) * k) + rise * arc;   // as far off the ground as at either end
     eye.look = from.look + Math.atan2(sin(turn), cos(turn)) * k;
     eye.tilt = mix('tilt') + rise * 0.016 * arc;
-    return camOf(eye, out);
+    return camOf(eye, out, ahead);
   };
 }
 
@@ -54,11 +63,11 @@ export function glider(eyeAt, heightAt) {
  * The one camera shot of such a battle, the same for every chapter. The player asks a shot for its numbers one by one, once
  * a frame; `now` comes first and only marks the start of a frame, which is when the camera is worked out. `player()` gives
  * the mounted player, or null before there is one, and `whole` is the view the page opens on. Pass `keen: 60` to mountPlayer
- * so that it keeps to what it is given.
+ * so that it keeps to what it is given. With `ahead` (see camOf) `whole` needs a `y` too.
  */
-export function pathShot({ eyeAt, heightAt, player, whole }) {
-  const seen = {}, shot = {}, glide = glider(eyeAt, heightAt), still = matchMedia('(prefers-reduced-motion: reduce)');
+export function pathShot({ eyeAt, heightAt, player, whole, ahead = 0 }) {
+  const seen = {}, shot = {}, glide = glider(eyeAt, heightAt, ahead), still = matchMedia('(prefers-reduced-motion: reduce)');
   const work = () => { const p = player(); glide(p ? p.t : 0, p ? p.cam : whole, performance.now(), still.matches, seen); return 0; };
-  for (const name of ['now', 'x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => (name === 'now' ? work() : seen[name]) });
+  for (const name of ['now', 'x', ...(ahead ? ['y'] : []), 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => (name === 'now' ? work() : seen[name]) });
   return shot;
 }

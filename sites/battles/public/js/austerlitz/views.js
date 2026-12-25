@@ -16,21 +16,21 @@ export const VIEWS = [
   // The heights: along the firing line from its right, Kamensky's Russians in front of it.
   [62, -12.4, 5.37, 20.6, -5.6, 12, 0.1], [74, -11.2, 5.36, 19.6, -5.6, 11.6, 0.1],
   // On the Pratzeberg with its colours, the fourth column going away east below.
-  [74, -13.4, 4.92, 14.6, 8, 5, 0.12], [84, -12.2, 5.06, 13.8, 10, 4, 0.12],
+  [74, -12.8, 3.76, 2.2, 9, 12.6, 0.06], [84, -10, 3.72, 4, 11, 15.4, 0.05],
   // The north: behind the cuirassiers as Murat and Lannes push Bagration back.
   [84, 2, 4.64, -45.6, 20, -42, 0.1], [94, 3.4, 4.48, -45, 22, -41.6, 0.1],
   // The Guards: behind the battalion that is ridden down, then beside the French Guard's horse as it goes in.
-  [94, -2.6, 3.91, -6.4, 12, -9.6, 0.11], [100, -1.4, 3.97, -6, 12, -9.4, 0.11],
+  [94, -1.6, 4.39, -2.6, 9, -9, 0.09], [100, -0.6, 4.33, -3, 9, -9, 0.08],
   [100, 9.6, 4.51, 0.6, 12.6, -7, 0.11], [106.4, 11, 4.47, 1, 14.6, -6, 0.1],
   // The one wide view: from the summit over the heads of the men going down, to the three columns in the valley and the ponds.
   [106.4, -8.4, 8.02, 12.6, -31, 40, 0.13], [118, -9.4, 7.59, 13.6, -32, 42, 0.12],
   // Przybyszewski's column with Legrand's men in front of it and Saint-Hilaire's behind.
-  [118, -26.6, 1.98, 12.6, -35, 22.6, 0.1], [128.2, -27.6, 1.51, 13.6, -35, 21.6, 0.09],
+  [118, -29, 1.43, 28.4, -34.4, 19, 0.1], [128.2, -29.6, 0.77, 27.4, -33.8, 18, 0.09],
   // The French guns above the ponds, then the shore of the ice, both into the evening sun.
   [128.2, -14.6, 0.72, 40.6, -28, 49, 0.1], [136, -15.4, 0.4, 41.4, -29, 51, 0.1],
-  [136, -19, 0.15, 48, -34, 57.5, 0.08], [146, -20.2, -0.15, 48.8, -35, 57.5, 0.075],
+  [136, -20.6, 0.45, 43.6, -29, 52.5, 0.12], [146, -21.6, 0.05, 44.6, -30, 53, 0.11],
   // Dark: with Napoleon and his staff, the fires along the French line and the last light on the ponds.
-  [146, -5.8, 2.44, 32.4, -18, 38, 0.07], [160, -6.6, 1.64, 33.2, -20, 40, 0.06],
+  [146, -4.6, 0.96, 35.2, -20, 37.6, 0.04], [160, -5.3, 1.21, 34.5, -21, 37.7, 0.03],
 ].map(([t, x, y, z, lx, lz, tilt]) => ({ t, x, y, z, look: Math.atan2(lx - x, lz - z), tilt }));
 
 const NAMES = ['x', 'y', 'z', 'tilt'], smooth = (u) => u * u * (3 - 2 * u), legAt = legs(VIEWS.map((v) => v.t));
