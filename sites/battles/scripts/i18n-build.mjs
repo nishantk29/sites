@@ -34,6 +34,8 @@ export function build(slug, lang, english = pageHtml(slug)) {
   // Nobody who speaks the language has read it, and the page says so, with the way back to the English.
   const note = lang.code === 'en' ? null : json('i18n/notes.json')[lang.code];
   if (note) html = html.replace('<aside class="prose__side">', `<aside class="prose__side">\n<p class="i18n-note">${note.note} <a href="${address(slug, 'en')}?lang=en" hreflang="en">${note.english}</a></p>`);
+  // A link to another battle goes to it in the same language, where there is one.
+  if (lang.code !== 'en') for (const other of pages()) if (done(other).some((l) => l.code === lang.code)) html = html.replaceAll(`<a href="/${other}/">`, `<a href="${address(other, lang.code)}">`);
   const switcher = `<details class="langs"><summary>${lang.name}</summary><ul>${all.map((l) => `<li><a href="${address(slug, l.code)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}" data-lang="${l.code}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.name}</a></li>`).join('')}</ul></details>`;
   // The words go in before the battle's own script, so nothing it writes is missed.
   const scripts = `${lang.code === 'en' ? '' : `<script type="module" src="/i18n/${slug}.${lang.code}.js"></script>\n`}<script type="module" src="/i18n/lang.js"></script>\n`;
