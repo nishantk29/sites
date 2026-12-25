@@ -92,7 +92,7 @@ test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone'
 
 test('the home page shows the five parts in order, each with a way in, and has one primary button', () => {
   const home = read('index.html');
-  assert.deepEqual([...home.matchAll(/<li class="part" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
+  assert.deepEqual([...home.matchAll(/<section class="leg" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
   for (const h of ['/how/', '/grid/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/']) assert.ok(home.includes(`href="${h}"`), h);
   assert.equal([...home.matchAll(/nk-btn--primary/g)].length, 1);
 });

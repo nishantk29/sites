@@ -219,9 +219,10 @@ export function cardName(card, id) {
 }
 
 // The skin chosen last time on this device (localStorage), or Classic where storage is refused or the id is unknown.
-export function loadSkin(store = globalThis.localStorage) {
-  try { const v = store?.getItem(KEY); return isSkin(v) ? v : DEFAULT_SKIN; } catch { return DEFAULT_SKIN; }
+// Reading globalThis.localStorage can itself throw (blocked storage), so it happens inside the try.
+export function loadSkin(store) {
+  try { const v = (store ?? globalThis.localStorage)?.getItem(KEY); return isSkin(v) ? v : DEFAULT_SKIN; } catch { return DEFAULT_SKIN; }
 }
-export function saveSkin(id, store = globalThis.localStorage) {
-  try { if (isSkin(id)) store?.setItem(KEY, id); } catch { /* private mode: the pick still applies to this game */ }
+export function saveSkin(id, store) {
+  try { if (isSkin(id)) (store ?? globalThis.localStorage)?.setItem(KEY, id); } catch { /* private mode: the pick still applies to this game */ }
 }
