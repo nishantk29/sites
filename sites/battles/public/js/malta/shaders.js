@@ -1,11 +1,11 @@
 // The drawing programs. The scene is drawn twice over: first as plain solids (colour, and beside it which way each
 // surface faces and how strongly to outline it), then the "wall" pass turns that into paint on old plaster.
 
-const HEAD = `#version 300 es
+export const HEAD = `#version 300 es
 precision highp float;
 precision highp sampler2D;
 `;
-const NOISE = `
+export const NOISE = `
 float hash(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -13,8 +13,18 @@ float noise(vec2 p) {
 }
 float fbm(vec2 p) { return noise(p) * 0.55 + noise(p * 2.03 + 7.1) * 0.29 + noise(p * 4.1 + 3.7) * 0.16; }
 `;
+// Cut stone, close to: courses of blocks with a darker joint, some blocks more worn than others.
+export const STONEWORK = `
+vec3 ashlar(vec3 c, vec3 p, vec3 n) {
+  float along = dot(p.xz, normalize(vec2(-n.z, n.x) + 1e-4)), row = p.y * 3.6, id = floor(row);
+  float x = along * 1.9 + hash(vec2(id, 5.0)) * 7.0, one = hash(vec2(floor(x), id)), fine = 1.0 - smoothstep(0.10, 0.45, fwidth(row));
+  vec2 f = abs(vec2(fract(x), fract(row)) - 0.5); float joint = max(smoothstep(0.445, 0.49, f.x), smoothstep(0.39, 0.47, f.y));
+  c *= 1.0 + (one - 0.5) * 0.22 * fine;
+  return mix(c, c * vec3(0.52, 0.42, 0.36), joint * 0.55 * fine * step(abs(n.y), 0.7) * (0.5 + noise(p.xz * 3.0 + p.y)));
+}
+`;
 // Night turns the pigments towards blue-green; fires and guns light what is near them.
-const LIGHT = `
+export const LIGHT = `
 uniform float uNight;
 uniform vec4 uFire[10]; uniform int uFires;
 vec3 lit(vec3 c, vec3 p) {
@@ -37,7 +47,7 @@ out vec3 vP;
 void main() {
   float g = texture(uGround, (aAt + uEdge) / (2.0 * uEdge)).r;
   float y = g <= 0.0 ? 0.0 : 0.3 * min(1.0, g / 1.5) + g * 0.085;
-  vec2 far = abs(aAt) - vec2(82.0, 78.0);
+  vec2 far = abs(aAt) - vec2(88.0, 84.0);
   y *= 1.0 - smoothstep(0.0, 12.0, max(far.x, far.y)); // the bare plaster past the edge is flat
   vP = vec3(aAt.x, y, aAt.y);
   gl_Position = uView * vec4(vP, 1.0);
@@ -45,7 +55,7 @@ void main() {
 
 export const LAND_F = `${HEAD}${NOISE}${LIGHT}
 in vec3 vP;
-uniform sampler2D uGround, uPaint, uNames; uniform vec2 uEdge, uPainted; uniform float uClock;
+uniform sampler2D uGround, uPaint, uNames; uniform vec2 uEdge, uPainted; uniform float uClock, uLetters;
 layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
 // The sea: smalt and green earth in long flat strokes, with short curved crests that drift slowly.
 vec3 sea(vec2 p, float shore) {
@@ -55,7 +65,7 @@ vec3 sea(vec2 p, float shore) {
   float streak = noise(vec2(p.x * 0.42 + p.y * 0.1, p.y * 2.3));
   c = mix(c, mix(vec3(0.17, 0.31, 0.39), vec3(0.58, 0.69, 0.64), streak), 0.34);
   float row = p.y * 1.25 + noise(vec2(p.x * 0.35, floor(p.y * 0.5))) * 0.9;
-  float id = floor(row), along = p.x * 0.62 + hash(vec2(id, 3.0)) * 17.0 + uClock * (0.05 + 0.04 * hash(vec2(id, 9.0)));
+  float id = floor(row), along = p.x * 0.62 + hash(vec2(id, 3.0)) * 17.0 + uClock * (0.16 + 0.12 * hash(vec2(id, 9.0)));
   float cell = floor(along), f = fract(along) - 0.5;
   float here = step(0.42, hash(vec2(cell, id)));
   float curve = fract(row) - 0.42 - f * f * 1.4;
@@ -65,9 +75,9 @@ vec3 sea(vec2 p, float shore) {
   c = mix(c, vec3(0.12, 0.25, 0.33), under * 0.5);
   // Strokes that follow the shore, and the foam at its foot.
   if (shore > 4.2) return c;
-  float ring = abs(fract(shore * 0.72 - uClock * 0.05 + noise(p * 0.7) * 0.5) - 0.5);
+  float ring = abs(fract(shore * 0.72 - uClock * 0.13 + noise(p * 0.7) * 0.5) - 0.5);
   c = mix(c, vec3(0.82, 0.86, 0.76), smoothstep(0.13, 0.03, ring) * smoothstep(4.2, 0.4, shore) * smoothstep(0.35, 0.6, noise(p * 1.3 + 4.0)) * 0.7);
-  c = mix(c, vec3(0.90, 0.88, 0.76), smoothstep(0.4, 0.12, shore + noise(p * 2.1) * 0.2));
+  c = mix(c, vec3(0.90, 0.88, 0.76), smoothstep(0.42, 0.12, shore + noise(p * 2.1) * 0.2 + sin(uClock * 0.9 + p.x * 0.5 + p.y * 0.7) * 0.09));
   return c;
 }
 
@@ -77,8 +87,9 @@ void main() {
   float g = lie.x, wet = step(g, 0.0);
   vec2 uv = (p + uPainted) / (2.0 * uPainted), wide = fwidth(p);
   // How far past the edge of the finished work this is. Each part below is worked out only where it can be seen.
-  vec2 q = abs(p) - vec2(76.0, 73.0);
-  float edge = max(q.x, q.y);
+  // The land stops at the edge of the finished work; the sea runs on to the north and east until it is lost in haze.
+  vec2 q = abs(p) - vec2(86.0, 82.0);
+  float edge = wet > 0.5 ? max(max(p.x - 190.0, -p.y - 170.0), max(-p.x - 86.0, p.y - 82.0)) : max(q.x, q.y);
   if (edge > -8.0 && edge < 8.0) edge += (fbm(p * 0.16) - 0.5) * 9.0 + (noise(vec2(p.x * 0.4, p.y * 2.6)) - 0.5) * 3.4;
   float bare = smoothstep(-0.7, 0.9, edge);
   vec2 slope = lie.yz;
@@ -87,7 +98,7 @@ void main() {
   vec3 land = texture(uPaint, uv).rgb;
   float name = texture(uNames, uv).r;
   if (bare < 1.0) {
-  if (wet > 0.5) c = sea(p, -g);
+  if (wet > 0.5) { c = sea(p, -g); c = mix(c, vec3(0.80, 0.80, 0.70), smoothstep(95.0, 185.0, max(p.x, -p.y)) * 0.9); }
   else {
   // Fine hatching with the tip of the brush, so the paint holds up close to.
   float shade = clamp((-slope.x * 0.75 - slope.y * 0.45) * 0.45, 0.0, 1.0);
@@ -95,10 +106,21 @@ void main() {
   float hatch = smoothstep(0.52, 0.9, noise(vec2(dot(lean, vec2(0.8, -0.6)) * 5.6, dot(lean, vec2(0.6, 0.8)) * 1.3)));
   land = mix(land, land * vec3(0.62, 0.52, 0.46), hatch * (0.12 + 0.3 * shade));
   land *= 0.93 + 0.14 * noise(p * 5.0);
+  // Close to, the brush gets smaller: short strokes, loose stones with a shadow under each, dry tufts on the green.
+  float near = 1.0 - smoothstep(0.05, 0.13, wide.x + wide.y);
+  if (near > 0.01) {
+    float stroke = noise(vec2(dot(lean, vec2(0.9, -0.44)) * 13.0, dot(lean, vec2(0.44, 0.9)) * 3.1)), lump = noise(p * 2.3 + 17.0);
+    land = mix(land, land * mix(vec3(0.74, 0.65, 0.56), vec3(1.13, 1.12, 1.07), smoothstep(0.25, 0.75, stroke)), near * 0.55);
+    vec2 k = p * 1.7, cell = floor(k); float luck = hash(cell + 3.0); vec2 o = (fract(k) - 0.5 - (vec2(hash(cell), hash(cell + 9.0)) - 0.5) * 0.55) * vec2(1.0, 1.5);
+    float size = 0.05 + 0.13 * hash(cell + 21.0), r = length(o) + (lump - 0.5) * 0.07;
+    if (luck > 0.62) { land = mix(land, vec3(0.42, 0.30, 0.21), smoothstep(0.04, 0.0, length(o - vec2(0.05, 0.045)) - size) * 0.6 * near); land = mix(land, mix(vec3(0.72, 0.58, 0.41), vec3(0.95, 0.88, 0.72), smoothstep(0.08, -0.12, o.x + o.y)), smoothstep(0.03, 0.0, r - size) * near); }
+    float green = smoothstep(0.02, 0.09, land.g - land.r * 0.93), tuft = smoothstep(0.62, 0.78, noise(vec2(p.x * 9.0 + p.y * 1.5, p.y * 2.2)));
+    land = mix(land, vec3(0.33, 0.36, 0.20), tuft * (0.15 + green * 0.5) * near);
+  }
   land = mix(land, vec3(0.36, 0.25, 0.18), smoothstep(0.55, 0.0, g) * 0.55); // the dark foot of the rocks
   c = land;
   }
-  name *= step(abs(p.x), uPainted.x) * step(abs(p.y), uPainted.y);
+  name *= uLetters * step(abs(p.x), uPainted.x) * step(abs(p.y), uPainted.y);
   c = mix(c, wet > 0.5 ? vec3(0.95, 0.91, 0.78) : vec3(0.30, 0.17, 0.12), name * (wet > 0.5 ? 0.85 : 0.78));
 
   c = lit(c, vP);
@@ -124,24 +146,29 @@ void main() {
 export const SOLID_V = `${HEAD}${NOISE}
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec3 aC; layout(location=3) in vec3 aM;
 layout(location=4) in vec4 iAt; layout(location=5) in vec4 iHow; layout(location=6) in vec4 iA; layout(location=7) in vec4 iB;
-uniform mat4 uView; uniform float uClock; uniform float uRuin[7]; uniform float uFlat;
-out vec3 vP; out vec3 vN; out vec3 vC; out vec2 vInk;
+uniform mat4 uView; uniform float uClock; uniform float uRuin[7]; uniform vec3 uHit[7]; uniform float uFlat;
+out vec3 vP; out vec3 vN; out vec3 vC; out vec2 vInk; out vec4 vStone;
 void main() {
   // iAt: place and turn. iHow: size, tilt (a fallen man), phase, stride or oar strength. iA.a: height scale, iB.a: extra.
   vec3 p = aP, n = aN;
   float move = aM.y, aux = aM.z;
   if (move > 9.5) {
-    float r = uRuin[int(move - 9.5)], base = aux, h = p.y - base;
-    float k = noise(p.xz * 0.9 + 11.0) * 0.7 + noise(p.xz * 2.7) * 0.5;
-    p.y = base + h * (1.0 - r * smoothstep(0.1, 0.95, k + r * 0.42 - 0.12) * 0.86);
-    p.xz += (vec2(noise(p.xz * 3.1), noise(p.zx * 3.3 + 5.0)) - 0.5) * r * 0.5 * step(0.1, h);
-  } else if (move > 4.5) { float a = uClock * 0.5 + iHow.z; p.xy = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xy; }
+    int id = int(move - 9.5); float r = uRuin[id], base = aux, h = p.y - base;
+    vec3 hit = uHit[id]; vec2 off = p.xz - hit.xy; // works.js holds the same rule: keep the two alike
+    float k = noise(p.xz * 0.9 + 11.0) * 0.55 + noise(p.xz * 2.7) * 0.4 + 0.75 * exp(-dot(off, off) / (hit.z * hit.z));
+    p.y = base + h * (1.0 - r * smoothstep(0.25, 1.05, k + r * 0.3 - 0.12) * 0.9);
+    p.xz += (vec2(noise(p.xz * 3.1), noise(p.zx * 3.3 + 5.0)) - 0.5) * r * 0.4 * step(0.1, h);
+  } else if (move > 7.5) p.y += (sin(uClock * 6.0 + iHow.z) * 0.8 + 0.1) * aux * aux * iHow.w; // a gull's wing
+  else if (move > 6.5) { float w = sin(uClock * 2.2 + aux * 9.0 + iHow.z); p.x += w * 0.02 * aux; p.y += 0.004 * w; }
+  else if (move > 5.5) p.z += cos(iHow.z) * 0.42 * (p.y - 0.09) * iHow.w * aux; // a rower leans on his oar
+  else if (move > 4.5) { float a = uClock * 0.5 + iHow.z; p.xy = mat2(cos(a), sin(a), -sin(a), cos(a)) * p.xy; }
   else if (move > 3.5) { // sail: iB.a is how far it is set
     float row = floor(aux + 0.001), belly = (aux - row) * 2.0, set = iB.a;
-    p.y += row / 3.0 * 0.27 * (1.0 - set) * step(0.5, row) ; p.x += belly * 0.16 * set + 0.004 * row;
-  } else if (move > 2.5) { float s = sin(iHow.z) * iHow.w * aux; p.z += s * 0.13 * (1.0 - clamp(p.y / 0.5, 0.0, 1.0)); }
-  else if (move > 1.5) { float a = aux * 5.0 - uClock * 2.6 + iHow.z; p.z += sin(a) * 0.12 * aux; p.y -= aux * aux * 0.06; n.x += cos(a) * 0.5; }
-  else if (move > 0.5) { float a = iHow.z; p.z += sin(a) * 0.05 * aux * iHow.w; p.y += (0.5 + 0.5 * cos(a)) * 0.055 * aux * iHow.w; }
+    p.y += row / 3.0 * 0.34 * (1.0 - set) * step(0.5, row); p.x += belly * (0.15 + 0.02 * sin(uClock * 1.7 + iHow.z + p.z * 9.0)) * set + 0.004 * row;
+  } else if (move > 1.5) { float a = aux * 5.0 - uClock * 2.6 + iHow.z; p.z += sin(a) * 0.12 * aux; p.x += sin(a) * 0.05 * aux * step(aM.x, 2.5) * step(1.5, aM.x); p.y -= aux * aux * 0.06; n.x += cos(a) * 0.5; }
+  else if (move > 0.5) { // oars: reach forward out of the water, dip, pull back; shipped when the vessel lies still
+    float a = iHow.z, pull = iHow.w; p.z += -cos(a) * 0.075 * aux * pull; p.y += (max(0.0, sin(a)) * 0.075 - 0.012) * aux * pull + 0.05 * aux * (1.0 - pull); p.x *= mix(0.62, 1.0, pull);
+  }
   p.y *= iA.a;
   float t = iHow.y, ct = cos(t), st = sin(t);
   p.yz = vec2(ct * p.y - st * p.z, st * p.y + ct * p.z); n.yz = vec2(ct * n.y - st * n.z, st * n.y + ct * n.z);
@@ -150,24 +177,27 @@ void main() {
   vP = p * iHow.x + iAt.xyz; vN = n;
   // The cast shadow: the same shape pressed onto the ground, away from the light.
   if (uFlat > 0.5) { float foot = move > 9.5 ? aux : iAt.y, h = max(0.0, vP.y - foot); vP = vec3(vP.x + h * 0.75, foot + 0.09, vP.z + h * 0.42); }
-  vC = aM.x < 0.5 ? aC : aM.x < 1.5 ? iA.rgb : iB.rgb;
+  vC = aM.x < 0.5 || aM.x > 2.5 ? aC : aM.x < 1.5 ? iA.rgb : iB.rgb;
   vInk = vec2(iHow.x, move > 1.5 && move < 2.5 ? 0.4 : 1.0);
+  vStone = vec4(step(2.5, aM.x), move > 6.5 && move < 7.5 ? 1.0 + aux : 0.0, 0.0, 0.0);
   gl_Position = uView * vec4(vP, 1.0);
 }`;
 
-export const SOLID_F = `${HEAD}${NOISE}${LIGHT}
-in vec3 vP; in vec3 vN; in vec3 vC; in vec2 vInk;
-uniform vec3 uEye; uniform float uFlat, uWeight;
+export const SOLID_F = `${HEAD}${NOISE}${LIGHT}${STONEWORK}
+in vec3 vP; in vec3 vN; in vec3 vC; in vec2 vInk; in vec4 vStone;
+uniform vec3 uEye; uniform float uFlat, uWeight, uClock;
 layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
 void main() {
   vec3 n = normalize(vN), toEye = normalize(uEye - vP);
   if (dot(n, toEye) < 0.0) n = -n;
-  if (uFlat > 0.5) { oColour = vec4(vec3(0.24, 0.17, 0.14), 0.42 * (1.0 - uNight * 0.6)); oForm = vec4(0.0); return; }
+  if (vStone.y > 0.5 && noise(vP.xz * 2.6 + vec2(0.0, uClock * 0.6)) < 0.18 + (vStone.y - 1.0) * 0.62) discard; // foam breaks up astern
+  if (uFlat > 0.5) { oColour = vec4(vec3(0.24, 0.17, 0.14), (uFlat > 1.5 ? 0.30 : 0.42) * (1.0 - uNight * 0.6)); oForm = vec4(0.0); return; }
   float l = dot(n, normalize(vec3(-0.62, 0.72, -0.18)));
   // Three tones, laid side by side with hatching between them, the way fresco is modelled.
   float h = noise(vec2(dot(vP, vec3(1.0, 0.4, -0.6)) * 9.0, dot(vP, vec3(0.5, 1.0, 0.7)) * 1.6));
   float tone = l + (h - 0.5) * 0.42;
   vec3 c = vC;
+  if (vStone.x > 0.5) c = ashlar(c, vP, n);
   c = mix(c, mix(c, vec3(1.0, 0.95, 0.82), 0.38), smoothstep(0.52, 0.72, tone));
   c = mix(c, c * vec3(0.66, 0.54, 0.50), smoothstep(0.24, 0.02, tone));
   c = mix(c, c * vec3(0.58, 0.50, 0.52), smoothstep(-0.18, -0.4, tone) * 0.8);
@@ -238,12 +268,14 @@ void main() {
 
 export const WALL_F = `${HEAD}${NOISE}
 in vec2 vUv; out vec4 oColour;
-uniform sampler2D uColour, uForm, uDepth, uPlaster; uniform vec2 uPx; uniform float uUnit, uNight;
+uniform sampler2D uColour, uForm, uDepth, uPlaster; uniform vec2 uPx; uniform float uUnit, uNight, uHeat, uClock;
 float dist(vec2 uv) { float z = texture(uDepth, uv).r * 2.0 - 1.0; return 2.0 * 2.0 * 1200.0 / (1202.0 - z * 1198.0); }
 void main() {
   vec2 s = vUv / uPx / uUnit; // the wall itself, in screen points
   // The hand is not a ruler: everything wavers by about a point.
   vec2 waver = vec2(noise(s * 0.06) + noise(s * 0.21) * 0.6, noise(s * 0.06 + 40.0) + noise(s * 0.21 + 9.0) * 0.6) - 0.8;
+  // The August air shakes over hot ground far off.
+  if (uHeat > 0.01) waver.x += sin(s.y * 0.42 + uClock * 3.4 + sin(s.x * 0.05 + uClock) * 2.0) * uHeat * smoothstep(34.0, 90.0, dist(vUv));
   vec2 uv = vUv + waver * uPx * uUnit * 1.5;
   vec4 base = texture(uColour, uv);
   vec3 c = base.rgb;

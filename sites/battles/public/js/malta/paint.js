@@ -2,7 +2,7 @@
 // the 3D land. A second canvas holds the place names, lettered on land and water as painters of siege maps did.
 import { rng } from '../engine/timeline.js';
 import { ground } from './harbour.js';
-import { WALLS } from './shapes.js';
+import { WALLS } from './works.js';
 
 export const PAINTED = { x: 90, z: 86 }; // the canvas covers -x to x, -z to z
 
