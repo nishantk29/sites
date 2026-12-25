@@ -2232,6 +2232,15 @@
       "check": "sites/over-the-line/test/rows.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-250",
+      "rule": "Reelmap looks like the front of a cinema on every page: one fluted wall, services as light cases that light when picked, posters in the sign's red frames",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
