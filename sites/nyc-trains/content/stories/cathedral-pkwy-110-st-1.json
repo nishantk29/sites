@@ -1,0 +1,54 @@
+{
+ "id": "sub:118",
+ "story": [
+  [
+   "The cathedral in the name",
+   "The street is named for the Cathedral of St. John the Divine. West 110th Street has also been called Cathedral Parkway since 1892. The architects Heins and LaFarge worked on both the cathedral and this station at the same time.",
+   [
+    "eph",
+    "st110",
+    "wiki"
+   ]
+  ],
+  [
+   "Little Coney Island",
+   "This block was once full of places to drink and have fun. Old wooden houses, bars and summer beer gardens lined 110th Street between Amsterdam Avenue and Broadway. A 1910 newspaper story recalled that people had called it Little Coney Island.",
+   [
+    "eph"
+   ]
+  ],
+  [
+   "Tiles from day one",
+   "This is one of the first 28 subway stations, opened on October 27, 1904. The large green and white name signs and the small blue plaques marked 110 are part of the old design. The city made the first part of the station a landmark in 1979.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Art they turned down",
+   "The subway later planned to set a small bronze track and train into these walls. Neighbors worried that the work would harm the old tiles. They spoke against it, and the plan was dropped.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "eph": [
+   "Ephemeral New York, Little Coney Island",
+   "https://ephemeralnewyork.wordpress.com/2022/04/18/step-into-the-morningside-heights-rowdy-resort-district-dubbed-little-coney-island/"
+  ],
+  "st110": [
+   "Wikipedia, 110th Street",
+   "https://en.wikipedia.org/wiki/110th_Street_(Manhattan)"
+  ],
+  "wiki": [
+   "Wikipedia, Cathedral Parkway–110th Street station",
+   "https://en.wikipedia.org/wiki/Cathedral_Parkway%E2%80%93110th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ]
+ }
+}

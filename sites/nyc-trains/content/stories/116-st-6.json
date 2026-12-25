@@ -1,0 +1,41 @@
+{
+ "id": "sub:622",
+ "story": [
+  [
+   "A last big project",
+   "The mosaics are by Robert Blackburn, who started a printmaking workshop in Harlem in 1948. The subway asked for the work in 2001, when Blackburn was in failing health. An artist from the workshop, Mei-Tei-Sing Smith, helped. Blackburn died in 2003, and the mosaics went up in 2005.",
+   [
+    "art",
+    "nad"
+   ]
+  ],
+  [
+   "Prints turned to glass",
+   "The designs began as small models, 30 by 40 inches. They were sent to Germany, where makers enlarged them and built them as big mosaics of glass and ceramic. The work is called In Everything There Is a Season.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "Trains under the trains",
+   "The local 6 stops here, but there are two more tracks below. Express trains use that lower level, so you cannot see them from the platform. The platforms do have emergency exits that come up from the express tracks.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "art": [
+   "MTA Arts & Design, In Everything There Is a Season",
+   "https://mta.info/agency/arts-design/collection/in-everything-there-is-a-season"
+  ],
+  "nad": [
+   "National Academy of Design, NAD Now review of the Blackburn workshop",
+   "https://www.nadnowjournal.org/reviews/robert-blackburn-workshop"
+  ],
+  "wiki": [
+   "Wikipedia, 116th Street station",
+   "https://en.wikipedia.org/wiki/116th_Street_station_(IRT_Lexington_Avenue_Line)"
+  ]
+ }
+}

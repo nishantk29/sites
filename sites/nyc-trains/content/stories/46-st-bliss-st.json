@@ -1,0 +1,50 @@
+{
+ "id": "sub:714",
+ "story": [
+  [
+   "The name",
+   "Bliss Street was named for Neziah Bliss, who built ships and steamboat engines in the 1800s. He bought up land on both sides of Newtown Creek and started a ferry to Manhattan. Queens later swapped most of its street names for numbers, and Bliss Street became 46th Street.",
+   [
+    "fny",
+    "nyc"
+   ]
+  ],
+  [
+   "Losing Bliss",
+   "In 1998 the MTA took the word Bliss off the signs and maps, because no street had that name anymore. Neighbors objected. Patricia Dorfman spent four years collecting 2,000 signatures. The City Council passed a law in 2003, and the old name came back to the station in 2004.",
+   [
+    "wiki",
+    "access"
+   ]
+  ],
+  [
+   "Q is for Queens",
+   "The colored glass here belongs to an alphabet of Queens by the illustrator Yumi Heo, made in 1999. A is for Aqueduct racetrack, and Z is for Zoo. It has 30 glass panes, spread over several stations on the 7 line.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Bliss Grocery",
+   "https://forgotten-ny.com/2020/09/bliss-grocery-sunnyside"
+  ],
+  "nyc": [
+   "New York City Emergency Management, on Queens street names",
+   "https://www.nyc.gov/assets/em/downloads/pdf/gis_day_2014.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 46th Street-Bliss Street station",
+   "https://en.wikipedia.org/wiki/46th_Street%E2%80%93Bliss_Street_station"
+  ],
+  "access": [
+   "Access Queens, 7 Train Survival Guide",
+   "https://accessqueens.org/survival-guide.php?p=51"
+  ],
+  "art": [
+   "MTA Arts & Design, Q is for Queens",
+   "https://mta.info/agency/arts-design/collection/q-is-for-queens"
+  ]
+ }
+}

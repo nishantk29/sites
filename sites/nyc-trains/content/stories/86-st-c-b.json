@@ -1,0 +1,50 @@
+{
+ "id": "sub:A20",
+ "story": [
+  [
+   "One track above another",
+   "Uptown trains stop on the upper level here, and downtown trains stop below them. All the buildings on Central Park West are on one side, with the park on the other. So the builders needed stairs on only one side. Stacking the tracks meant they could skip a separate level for the turnstiles.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "Seneca Village",
+   "A village once stood across the street, where the park is now. Free Black New Yorkers began buying land there in 1825. By 1855 it had about 225 people, three churches and a school. The city took the land for Central Park and made everyone leave by 1857.",
+   [
+    "cpc",
+    "britannica"
+   ]
+  ],
+  [
+   "Windows on the park",
+   "The six murals are Parkside Portals, by Joyce Kozloff, from 2018. They show Central Park West from the air, then zoom in on fancy details from its buildings. The trees change through the four seasons. The work also includes a map of Seneca Village.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, IND tour notes, 2023",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2023/09/Deep-Dive-IND-Tour-Backgrounder.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 86th Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/86th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "cpc": [
+   "Central Park Conservancy, Seneca Village",
+   "https://www.centralparknyc.org/locations/seneca-village-site"
+  ],
+  "britannica": [
+   "Britannica, Seneca Village",
+   "http://www.britannica.com/place/Seneca-Village"
+  ],
+  "art": [
+   "MTA Arts & Design, Parkside Portals",
+   "https://mta.info/agency/arts-design/collection/parkside-portals"
+  ]
+ }
+}

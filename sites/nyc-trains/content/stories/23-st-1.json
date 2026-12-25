@@ -1,0 +1,41 @@
+{
+ "id": "sub:130",
+ "story": [
+  [
+   "The street fell in",
+   "On the morning of September 22, 1915, workers digging this subway set off a blast near 25th Street. Seventh Avenue was only planks held up by timber. The supports gave way, and more than a block of the street fell in. A packed trolley slid 30 feet down. At least seven people died.",
+   [
+    "walker",
+    "bowery"
+   ]
+  ],
+  [
+   "Shuttles, then the 1",
+   "The station opened on July 1, 1918, with the rest of the line south of Penn Station. For the first month it had only a shuttle, running from Times Square to South Ferry. Through trains from the West Side began on August 1.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A map to touch",
+   "The mosaic name signs in brown and red are the originals. In April 2021 the MTA put up a braille map on the wall of the northbound platform. It was part of a test to help more people find their way around the subway.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "walker": [
+   "James Blaine Walker, Fifty Years of Rapid Transit, 1918",
+   "https://dn790008.ca.archive.org/0/items/fiftyyearsofrapi00walk/fiftyyearsofrapi00walk_bw.pdf"
+  ],
+  "bowery": [
+   "The Bowery Boys, Seventh Avenue collapsed under rush hour traffic",
+   "https://www.boweryboyshistory.com/2015/09/100-years-ago-today-seventh-avenue-collapsed-under-rush-hour-traffic.html"
+  ],
+  "wiki": [
+   "Wikipedia, 23rd Street station (Seventh Avenue)",
+   "https://en.wikipedia.org/wiki/23rd_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ]
+ }
+}

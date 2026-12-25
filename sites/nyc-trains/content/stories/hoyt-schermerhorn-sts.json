@@ -1,0 +1,54 @@
+{
+ "id": "sub:A42",
+ "story": [
+  [
+   "The empty platforms",
+   "The two outer platforms have no regular trains. A shuttle to Court Street once used them, but it stopped in 1946. From 1959 to 1981 the platforms were used again, for special trains to the Aqueduct horse races. The old Court Street station is now the New York Transit Museum.",
+   [
+    "brennan",
+    "wiki",
+    "untapped"
+   ]
+  ],
+  [
+   "The movie station",
+   "Film crews can run a train in and out here without stopping anyone’s commute. Scenes for The Warriors were shot in the station. In 1986 the director Martin Scorsese filmed Michael Jackson’s “Bad” here. After Jackson died in 2009, a councilwoman asked to rename the station for him, and the MTA refused.",
+   [
+    "brennan",
+    "wiki",
+    "nyt",
+    "untapped"
+   ]
+  ],
+  [
+   "The letter L",
+   "The big yellow L on blue tile upstairs has nothing to do with the L train. It stands for Loeser’s, once Brooklyn’s largest department store. In November 1937 the city approved a passage 250 feet long from the station to the store. The store is gone, and the passage is closed.",
+   [
+    "atlas",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations",
+   "https://www.columbia.edu/~brennan/abandoned/court.html"
+  ],
+  "wiki": [
+   "Wikipedia, Hoyt-Schermerhorn Streets station",
+   "https://en.wikipedia.org/wiki/Hoyt%E2%80%93Schermerhorn_Streets_station"
+  ],
+  "nyt": [
+   "The New York Times, Weird Subway Quirks, 2018",
+   "https://www.nytimes.com/2018/08/16/nyregion/weird-subway-quirks-addressed.html"
+  ],
+  "untapped": [
+   "Untapped New York, Hoyt-Schermerhorn’s disused platform",
+   "https://www.untappedcities.com/nyc-abandoned-subway-stations-hoyt-schermerhorns-disused-platform"
+  ],
+  "atlas": [
+   "Atlas Obscura, Hoyt-Schermerhorn Subway Station",
+   "https://www.atlasobscura.com/places/hoytschermerhorn-subway-station"
+  ]
+ }
+}

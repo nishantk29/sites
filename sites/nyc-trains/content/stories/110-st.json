@@ -1,0 +1,60 @@
+{
+ "id": "sub:623",
+ "story": [
+  [
+   "Tito Puente Way",
+   "The street above has a second name, Tito Puente Way. The bandleader and drummer Tito Puente grew up on East 110th Street. He died on June 1, 2000. That August, hundreds of people came to his childhood home to see the new street sign unveiled.",
+   [
+    "news",
+    "harlem"
+   ]
+  ],
+  [
+   "The garbage protest",
+   "In the summer of 1969, trash was piling up in East Harlem. A group of young activists, the Young Lords, swept the streets themselves. When no one came for the garbage, they piled it across Third Avenue at 110th Street and stopped the traffic.",
+   [
+    "history",
+    "mcny",
+    "uw"
+   ]
+  ],
+  [
+   "Saturday on 110th Street",
+   "The mosaics are by Manny Vega, from 1996. The four panels, Earth, Air, Fire and Water, come from his childhood memories of this street. Children play in the spray of a fire hydrant while a man shaves ice for snow cones. In another, a tiny lizard runs up a wall.",
+   [
+    "art",
+    "met"
+   ]
+  ]
+ ],
+ "sources": {
+  "news": [
+   "Daily News, Street Renamed for Puente, 2000",
+   "https://www.nydailynews.com/2000/08/21/street-renamed-for-puente"
+  ],
+  "harlem": [
+   "East-Harlem.com, Tito Puente Way",
+   "https://www.east-harlem.com/index.php/News/view/tito_puente_way"
+  ],
+  "history": [
+   "History.com, on the Young Lords, 2021",
+   "http://www.history.com/articles/young-lords-garbage-offensive"
+  ],
+  "mcny": [
+   "Museum of the City of New York, Young Lords",
+   "https://www.mcny.org/exhibition/young-lords"
+  ],
+  "uw": [
+   "University of Wisconsin, The Young Lords in El Barrio, 2024",
+   "https://thenonviolenceproject.wisc.edu/2024/03/11/the-young-lords-in-el-barrio-latino-revolutionaries-of-the-civil-rights-era"
+  ],
+  "art": [
+   "MTA Arts & Design, Sábado en la Ciento Diez",
+   "https://www.mta.info/agency/arts-design/collection/sabado-en-la-ciento-diez"
+  ],
+  "met": [
+   "Metropolitan Museum of Art, on Manny Vega, 2012",
+   "https://www.metmuseum.org/exhibitions/listings/2012/byzantium-and-islam/blog/cultural-connections/posts/byzantium-and-hip-hop"
+  ]
+ }
+}

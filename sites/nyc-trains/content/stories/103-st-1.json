@@ -1,0 +1,47 @@
+{
+ "id": "sub:119",
+ "story": [
+  [
+   "The house in the road",
+   "In 1904 you entered this station through a small brick house in the middle of Broadway. Heins & LaFarge designed it, and it had a glass skylight along the roof. Riders had to cross traffic to reach it. In 1969 the city planned new stairs on the sidewalk, and the house was later torn down.",
+   [
+    "wiki",
+    "nps"
+   ]
+  ],
+  [
+   "The 1904 tiles",
+   "103rd Street is one of the first 28 stations of the subway, opened on October 27, 1904. Look for the green tile name signs, and the blue plaques with the number 103. The plaques came from the Grueby Faience Company, which made glazed clay.",
+   [
+    "fram",
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The art that was refused",
+   "The MTA planned to add new art here when it renovated the station. In February 2003 the local community board voted against that. The station was not a protected landmark, and opponents feared that changes would put its old features at risk.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 103rd Street station (IRT Broadway-Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/103rd_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "nps": [
+   "National Register of Historic Places, subway control houses",
+   "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/64000566_text"
+  ],
+  "fram": [
+   "nycsubway.org, Architectural Designs for New York’s First Subway",
+   "https://www.nycsubway.org/wiki/Architectural_Designs_for_New_York%27s_First_Subway_(Framberger)"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT West Side Line",
+   "http://nycsubway.org/wiki/IRT_West_Side_Line"
+  ]
+ }
+}
