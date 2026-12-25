@@ -1,0 +1,37 @@
+export default {
+  slug: 'smart-bulb',
+  name: 'a smart bulb',
+  title: 'Smart bulb',
+  group: 'smarthome',
+  categories: ['Smart bulb', 'Light strip'],
+  label: 'A smart bulb pulled apart along its length: frosted globe, disc of LEDs, small radio board, ribbed metal body, power board and screw base.',
+  lead: 'There is no glowing wire in it. A ring of tiny chips makes the light, and a radio listens for your phone to say how bright and what color.',
+  steps: [
+    ['Globe', 'Frosted plastic. The LEDs are bright dots that all face forward, and the frosting spreads them into one soft light.'],
+    ['LEDs', 'Chips that glow when current passes through. A white one is really blue, under a yellow coating that turns part of the light yellow. Together they look white. Color bulbs add red, green and blue chips.'],
+    ['Radio and chip', 'Listens for your phone or hub. It dims the light by switching the LEDs off and on, far too fast to see. The longer the off, the dimmer it looks.'],
+    ['Metal body', 'LEDs waste much less heat than an old bulb, but heat is still what wears them out. The metal carries it away to the air.'],
+    ['Power board', 'LEDs run on a low, steady current. This turns the 120 volts from the socket into that.'],
+    ['Screw base', 'The thread is one side of the circuit and the point at the end is the other. The size is the same as on old bulbs, so it fits the same lamps.'],
+  ],
+  wrong: 'If the light misbehaves',
+  fixes: [
+    ['The app cannot find it', 'Look at the wall switch first. If someone turned it off, the radio has no power. Leave it on and use the app instead.', 3],
+    ['It flickers or buzzes', 'An old dimmer on the wall is the usual cause. Turn it all the way up, or have it changed for a plain switch. The bulb does its own dimming.', 5],
+    ['It dies early', 'It may be getting too hot. In a closed glass shade the heat has nowhere to go, so look for a bulb marked for enclosed fixtures.', 4],
+  ],
+  history: [
+    ['1962', 'Nick Holonyak, working at General Electric, made the first practical LED that gave light people could see. It was red.'],
+    ['1996', 'The Japanese company Nichia sold the first white LEDs. They needed a bright blue one, which had taken decades and later won three people a Nobel Prize.'],
+    ['2012', 'Philips Hue put a radio and colored LEDs in an ordinary bulb shape and sold it with an app.'],
+  ],
+  others: 'A light strip is the same LEDs in a row on a bendy tape, with the power board in a box at one end. Some bulbs use Wi-Fi, others use Zigbee or Thread and pass messages along from bulb to bulb.',
+  sources: [
+    ['Energy Star: about LED lighting', 'https://www.energystar.gov/products/learn-about-led-lighting'],
+    ['IEEE Spectrum: blue LEDs changed our world', 'https://spectrum.ieee.org/blue-leds-changed-our-world'],
+    ['Philips Hue: why a bulb flickers', 'https://www.philips-hue.com/en-us/explore-hue/faq/bulbs/why-is-my-led-bulb-flickering'],
+    ['How-To Geek: when Hue lights misbehave', 'https://www.howtogeek.com/247801/how-to-troubleshoot-your-philips-hue-lights/'],
+    ['GE: Nick Holonyak, 50 years later', 'https://www.ge.com/news/press-releases/led-inventor-nick-holonyak-reflects-discovery-50-years-later'],
+    ['Signify: the first Hue, 2012', 'https://www.signify.com/global/our-company/news/press-release-archive/2012/20121029-connected-lighting-system-for-the-home'],
+  ],
+};

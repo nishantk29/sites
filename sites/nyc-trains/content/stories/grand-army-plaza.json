@@ -1,0 +1,57 @@
+{
+ "id": "sub:237",
+ "story": [
+  [
+   "The name",
+   "The Grand Army of the Republic was a club for Union soldiers who fought in the Civil War. In 1926 the city named this plaza for them, on the group’s sixtieth anniversary. Before that it was Prospect Park Plaza, and so was the station.",
+   [
+    "plaza",
+    "wiki"
+   ]
+  ],
+  [
+   "The leftover P",
+   "Look for a small letter P in the old mosaics. It stands for Prospect Park Plaza, the name in use when the station opened in 1920.",
+   [
+    "nyt",
+    "nycs"
+   ]
+  ],
+  [
+   "A late start",
+   "Trains began running under Eastern Parkway in August 1920, but this station was not ready. The company building it and its two neighbors had gone bankrupt partway through the job. All three stations opened that October.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Winged victories",
+   "The arch upstairs honors the Union army, and winged figures of Victory stand on top. In 1995 Jane Greengold put them in the station too. In her large clay picture, two Victories lead a subway car, a play on the IRT company’s first logo, a train with wings.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "plaza": [
+   "Wikipedia, Grand Army Plaza",
+   "https://en.wikipedia.org/wiki/Grand_Army_Plaza"
+  ],
+  "wiki": [
+   "Wikipedia, Grand Army Plaza station",
+   "https://en.wikipedia.org/wiki/Grand_Army_Plaza_station"
+  ],
+  "nyt": [
+   "The New York Times, Answers to Questions About New York, 2011",
+   "https://nytimes.com/2011/05/08/nyregion/answers-to-questions-about-new-york.html"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "http://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Wings for the IRT",
+   "https://www.mta.info/agency/arts-design/collection/wings-for-the-irt"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+export default {
+  slug: 'smartwatch',
+  name: 'a smartwatch',
+  title: 'Smartwatch',
+  group: 'phones',
+  categories: ['Smartwatch', 'Fitness Tracker'],
+  label: 'A smartwatch in layers: screen, circuit board with its chip and buzzer, battery, the case with its crown and straps, and the heart sensor from the back.',
+  lead: 'It is a very small computer that touches your skin. It can count steps and feel your pulse because it never leaves your wrist.',
+  steps: [
+    ['Screen', 'Feels your finger like a phone does. On many, each dot makes its own light, so a mostly black face saves the battery.'],
+    ['Chip', 'Processor, memory and radio sealed in one block. Motion sensors on the board feel your arm swing, and that swing is how it counts steps.'],
+    ['Buzzer', 'A weight between two springs. A coil throws it from side to side, and you feel a tap on the wrist.'],
+    ['Battery', 'Tiny, often less than a tenth of the size of a phone\'s. This is why so many need charging every day or two.'],
+    ['Crown', 'The knob is left over from watches you had to wind. Now a sensor reads how far it turns, so you can scroll without covering the screen.'],
+    ['Heart sensor', 'Sits against your skin and shines green light into it. Blood soaks up green, so a little less comes back with every beat. The watch counts the dips.'],
+  ],
+  wrong: 'If it reads wrong',
+  fixes: [
+    ['The heart rate jumps around', 'Tighten the band a little and wear it above the wrist bone. Cold skin and dark tattoos can also hide the pulse.', 6],
+    ['The battery is flat by dinner', 'Turn off the screen that never sleeps, and stop apps you do not need from sending alerts. Long workouts with GPS use the most.', 4],
+    ['It will not charge', 'Wipe the back of the watch and the charger with a soft dry cloth. Sweat and sunscreen build up there. Then try another power adapter.', 6],
+  ],
+  history: [
+    ['1972', 'Hamilton sold the Pulsar, the first digital watch. It cost $2,100, and you pressed a button to see the time glow.'],
+    ['1983', 'Seiko\'s Data 2000 held short notes, typed on a keyboard that the watch clipped to.'],
+    ['2013', 'Pebble, paid for by thousands of people on Kickstarter, showed messages from your phone. Apple\'s watch followed in 2015.'],
+  ],
+  others: 'A fitness tracker is the same idea with a smaller screen and a simpler chip, so it can run for a week or more. None of them is a medical device unless its maker says so.',
+  sources: [
+    ['Apple: how the heart sensor works', 'https://support.apple.com/en-md/120277'],
+    ['Apple: getting accurate measurements', 'https://support.apple.com/105002'],
+    ['iFixit: inside the first Apple Watch', 'https://www.ifixit.com/Teardown/Apple+Watch+Teardown/40655'],
+    ['Wareable: a history of smartwatches', 'https://www.wareable.com/smartwatches/smartwatch-timeline-history-watches'],
+  ],
+};

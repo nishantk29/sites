@@ -109,8 +109,8 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  phonehelp: 'A phone in a thick amber case, its screen full of bright app buttons, with a big green tick on the corner.',
-  receipts: 'A block of yellow land with a blue river winding down it through four pairs of red gates, all open.',
+  phonehelp: 'A phone in an amber case, its screen full of app buttons, with a green tick.',
+  receipts: 'A block of yellow land with a blue river winding through four pairs of open red gates.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
   gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
 };

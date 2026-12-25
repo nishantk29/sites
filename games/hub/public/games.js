@@ -299,6 +299,17 @@ window.GAMES = [
     mark: '<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M9 19c5-4 10-4 15 0s10 4 15 0M9 29c5-4 10-4 15 0s10 4 15 0"/><circle cx="24" cy="39" r="4"/>'
   },
   {
+    id: "frontroom", visible: false, kind: "game",
+    name: "Front Room",
+    href: "https://frontroom.hatethespurs.com",
+    players: "2-8 players", min: 2, max: 8,
+    situations: ["living-room"], styles: ["own-phones"],
+    tag: "Party games for the TV. Phones are the controllers.",
+    about: "Three party games on one TV: draw and guess, guess the show of hands, and write the best ending. Everyone plays from their own phone.",
+    color: "#3D7BFF", ink: "#111113",
+    mark: '<rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 41h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+  },
+  {
     id: "linesdown", visible: false, kind: "game",
     name: "Lines Down",
     href: "https://linesdown.hatethespurs.com",

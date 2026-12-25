@@ -1,0 +1,55 @@
+{
+ "id": "sub:N03",
+ "story": [
+  [
+   "The name",
+   "The road upstairs runs to Fort Hamilton, an army base by the Narrows named for Alexander Hamilton, the first secretary of the treasury. It was Fort Hamilton Avenue until 1892, when it was made a parkway. Officials hoped the grander word would help sell homes along it.",
+   [
+    "boro",
+    "road"
+   ]
+  ],
+  [
+   "Trains to the beach",
+   "A steam railroad called the New York and Sea Beach began running in 1877, and reached a hotel at Coney Island two years later. The subway took over its route. The line was rebuilt in an open cut with four tracks, and this station opened on June 22, 1915.",
+   [
+    "early",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Magic on the walls",
+   "María Berrío’s mosaics from 2019 show musicians, cheetahs, swans, parrots and butterflies. She made the designs as collages of patterned paper, and a workshop turned them into 14 panels of glass and ceramic. She was thinking of people who came here from other places.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "boro": [
+   "Boro Park 24, It's All in the Name: Fort Hamilton Parkway",
+   "https://www.boropark24.com/news/it-s-all-in-the-name-fort-hamilton-parkway"
+  ],
+  "road": [
+   "Wikipedia, Fort Hamilton Parkway",
+   "https://en.wikipedia.org/wiki/Fort_Hamilton_Parkway"
+  ],
+  "early": [
+   "nycsubway.org, Early Rapid Transit in Brooklyn",
+   "https://www.nycsubway.org/wiki/Early_Rapid_Transit_in_Brooklyn,_1878-1913"
+  ],
+  "fny": [
+   "Forgotten New York, Fort Hamilton Parkway",
+   "https://forgotten-ny.com/2010/04/fort-hamilton-parkway"
+  ],
+  "wiki": [
+   "Wikipedia, Fort Hamilton Parkway station",
+   "https://en.wikipedia.org/wiki/Fort_Hamilton_Parkway_station_(BMT_Sea_Beach_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, There Is Magic Underneath It All",
+   "https://mta.info/agency/arts-design/collection/there-is-magic-underneath-it-all"
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "sub:G36",
+ "story": [
+  [
+   "The name",
+   "Fulton Street is named after Robert Fulton, who built steamboats. In 1814 he started a steam ferry across the East River with a boat called the Nassau. It ran from Fulton Street in Manhattan to Fulton Street in Brooklyn.",
+   [
+    "street",
+    "seaport"
+   ]
+  ],
+  [
+   "Why it’s green",
+   "The city gave its subway tiles colors to help riders going away from Lower Manhattan. The G line never joins a line into Manhattan, so all its stations got green. Here the stripe is lime green with a dark green border. The station opened on July 1, 1937.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The closed stairs",
+   "The stairs at South Portland Avenue were shut in the mid-1980s because of worries about cost and crime. Neighbors pushed to get them back. One side reopened in July 2005 and the other in 2009.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A view from the C",
+   "The C train’s Lafayette Avenue station is very close, but no passage for riders joins the two. People on Manhattan-bound A and C trains can still see these platforms. They show up in the right-hand windows a few seconds after Lafayette Avenue.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "street": [
+   "Wikipedia, Fulton Street (Brooklyn)",
+   "https://en.wikipedia.org/wiki/Fulton_Street_(Brooklyn)"
+  ],
+  "seaport": [
+   "South Street Seaport Museum, Naming New York Ferries",
+   "https://southstreetseaportmuseum.org/naming-new-york-ferries"
+  ],
+  "wiki": [
+   "Wikipedia, Fulton Street station (G)",
+   "https://en.wikipedia.org/wiki/Fulton_Street_station_(IND_Crosstown_Line)"
+  ]
+ }
+}

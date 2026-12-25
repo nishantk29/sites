@@ -1,0 +1,57 @@
+{
+ "id": "sub:412",
+ "story": [
+  [
+   "The street signs",
+   "The tracks here run above Jerome Avenue. In 1888 the city planned to name the road after an alderman. Kate Hall Jerome was furious. She paid for bronze signs that said “Jerome Avenue”, hired men to put them up, and the city gave in.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The racetrack",
+   "The Jerome on the signs was Leonard Jerome, a financier who loved horse racing. The avenue led to his Bronx racetrack, Jerome Park, which opened in 1866. The first Belmont Stakes was run there. Jerome was also the grandfather of Winston Churchill.",
+   [
+    "parks",
+    "ny1"
+   ]
+  ],
+  [
+   "Out the train window",
+   "Dina Bursztyn rode the elevated trains in the Bronx for many years. Her colored glass on the platforms, from 2006, shows the birds and trees she saw on the way. She said the ride almost felt like passing through the clouds.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "Elevators at last",
+   "The station opened on June 2, 1917, with stairs only. In January 2022 the MTA switched on three elevators, one up from the street and one to each platform. It also opened two new staircases on the north side of 170th Street.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Jerome Park history",
+   "https://www.nycgovparks.org/parks/jerome-park/history"
+  ],
+  "ny1": [
+   "NY1, The roots and history of Jerome Avenue, 2022",
+   "https://ny1.com/nyc/all-boroughs/human-interest/2022/07/12/the-roots-and-history-of-jerome-avenue-in-the-bronx"
+  ],
+  "art": [
+   "MTA Arts & Design, Views from Above",
+   "https://mta.info/agency/arts-design/collection/view-from-above"
+  ],
+  "wiki": [
+   "Wikipedia, 170th Street station",
+   "https://en.wikipedia.org/wiki/170th_Street_station_(IRT_Jerome_Avenue_Line)"
+  ],
+  "mta": [
+   "MTA, 170 St station made accessible, 2022",
+   "https://www.mta.info/press-release/mta-completes-renovations-170-st-jerome-av-station-making-station-accessible-all"
+  ]
+ }
+}
