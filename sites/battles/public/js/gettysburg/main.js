@@ -41,7 +41,7 @@ const shots = [
   // The Peach Orchard, then the Wheatfield.
   walk(4, [0, { x: -11, z: 40, dist: 26, yaw: 1.3, pitch: 0.28 }], [0.45, from({ ex: -7.5, ez: 40.3, h: 3.2, yaw: 1.5, pitch: 0.24 })], [1, { x: -10, z: 44.5, dist: 12, yaw: 1.95, pitch: 0.21 }]),
   // Little Round Top: above and behind Vincent's men, looking down the bare face at Hood's men among the boulders.
-  walk(5, [0, { raw: 1, x: -10.1, z: 54.6, dist: 21, yaw: 2.1, pitch: 0.46 }], [0.5, { raw: 1, x: -10.1, z: 54.6, dist: 18.1, yaw: 1.9, pitch: 0.5 }], [1, { raw: 1, x: -9.6, z: 54.4, dist: 17, yaw: 1.85, pitch: 0.5 }]),
+  walk(5, [0, { raw: 1, x: -10.1, z: 54.6, dist: 21, yaw: 2.1, pitch: 0.46 }], [0.5, { raw: 1, x: -10.1, z: 54.6, dist: 20.7, yaw: 2.07, pitch: 0.47 }], [1, { raw: 1, x: -10.2, z: 54.7, dist: 20.4, yaw: 2.04, pitch: 0.48 }]),
   // Culp's Hill at dusk, from the open ground at its north-west foot: Greene's log walls up the slope, Johnson's men coming at them; then with the guns on Cemetery Hill as Early's men reach them.
   walk(6, [0, from({ ex: 21.9, ez: -13.1, h: 4.7, yaw: -2.47, pitch: 0.29 })], [0.55, from({ ex: 22.1, ez: -12.9, h: 4.5, yaw: -2.47, pitch: 0.29 })], [0.64, { x: 19, z: -9, dist: 30, yaw: -1.5, pitch: 0.5 }], [0.75, { x: 15.2, z: -9.4, dist: 18, yaw: -0.6, pitch: 0.27 }], [1, { x: 15.2, z: -9.4, dist: 17, yaw: -0.45, pitch: 0.26 }]),
   // Culp's Hill again in the morning; then along the line of Confederate guns as they open, and up over
