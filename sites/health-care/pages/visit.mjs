@@ -30,7 +30,7 @@ const sum = (k) => { const t = totals(k); return { ...t, allowed: t.you + t.plan
 const SAY = {
   new: (t) => `The ${money(DEDUCTIBLE)} deductible comes first. After that Maya pays 20% of the other ${money(t.allowed - DEDUCTIBLE)}, which is ${money(t.you - DEDUCTIBLE)}. The plan pays ${money(t.plan)}.`,
   met: (t) => `Maya has already paid the year's deductible on earlier care, so only the 20% share is left. The plan pays ${money(t.plan)}.`,
-  none: () => 'With no plan there is no agreed price, so Maya is asked for all of it. Hospitals often lower a bill like this for people who ask.',
+  none: () => 'With no plan there is no agreed price, so Maya is asked for all of it, before any discount or financial help.',
 };
 const bill = `<div data-example data-scn="new">
 <div class="hc-pick" role="group" aria-label="Maya's situation" hidden data-scnpick>${SCENARIOS.map(([k, name], i) => `<button type="button" data-set="${k}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
@@ -44,7 +44,7 @@ export default {
   title: 'One broken wrist in the United States, from visit to bill',
   description: 'An invented example that follows one injury through the emergency room, a specialist and the bill, with every sum shown.',
   main: `<main id="main" class="hc">
-${top('bill', 'One broken wrist in the United States, from the fall to the bill', 'Maya falls off a bike. This page follows the care, then every line of the bill.')}
+${top('bill', 'One broken wrist in the United States, from the fall to the bill', 'This page follows an invented patient, Maya, from a fall off a bike to the last line of the bill.')}
 
 ${part('story', 'What happens', `${steps(STOPS.map(([when, where, what]) => [`${when}: ${where.toLowerCase()}`, what]))}
 <p>Maya and the prices are invented. They are round numbers, so you can follow the sums.</p>`)}

@@ -144,8 +144,9 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [data-example]>*+*{margin-top:var(--s5)}
 [data-scn="new"] [data-v]:not([data-v="new"]),[data-scn="met"] [data-v]:not([data-v="met"]),[data-scn="none"] [data-v]:not([data-v="none"]){display:none}
+.hc-total,.hc figcaption{text-wrap:pretty}
 .hc-total{font-size:var(--fs-body);line-height:var(--lh-body);max-width:42rem}
-.hc-total b{display:block;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);color:var(--bar-2)}
+.hc-total b{display:block;margin-bottom:var(--s2);font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);color:var(--bar-2)}
 .hc-bill :is(th,td):not(:first-child){text-align:right;padding-right:0;padding-left:var(--s3)}
 .hc-bill thead th{vertical-align:bottom;line-height:1.25}
 .hc-bill tbody th{padding-top:var(--s5)}
@@ -176,7 +177,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 @media (min-width:700px){.hc-wide{display:block!important}.hc-narrow{display:none!important}}
 
 /* years of training: one track is 15 years */
-.hc-time{margin:0;display:grid;gap:var(--s5);max-width:46rem}
+.hc-time{margin:0;display:grid;gap:var(--s5);max-width:42rem}
 .hc-time figcaption{font-size:var(--fs-body);line-height:var(--lh-body)}
 .hc-time>ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s5)}
 .hc-time li p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--s3)}

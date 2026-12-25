@@ -20,7 +20,7 @@ const ENDS = [['Hospitals', [0]], ['Doctors and clinics', [1]], ['Prescription d
   .map(([name, rows]) => [name, FROM.map((_, i) => rows.reduce((a, r) => a + TO[r][1][i], 0))]);
 const all = (v) => v.reduce((a, b) => a + b, 0);
 const share = (b) => `$${Math.round((b / total) * 100)}`;
-export const per100 = `Of every $100 spent in 2024, ${share(fromTotals[0])} came from private insurance, ${share(fromTotals[1])} from Medicare, ${share(fromTotals[2])} from Medicaid and CHIP, and ${share(fromTotals[3])} straight from patients. The other ${share(fromTotals[4])} came from other programs, such as those for veterans and public health. ${share(all(TO[0][1]))} of it went to hospitals and ${share(all(TO[1][1]))} to doctors and clinics.`;
+export const per100 = `Of every $100 spent in 2024, ${share(fromTotals[0])} came from private insurance, ${share(fromTotals[1])} from Medicare, ${share(fromTotals[2])} from Medicaid and CHIP, and ${share(fromTotals[3])} straight from patients. The other ${share(fromTotals[4])} came from other programs, such as those for veterans and public health. Hospitals got ${share(all(TO[0][1]))} of it, and doctors and clinics ${share(all(TO[1][1]))}.`;
 const short = (b) => (b >= 1000 ? `$${(b / 1000).toFixed(1)}T` : `$${Math.round(b)}B`);
 
 // Stacks one side. Labels need room even when a bar is thin, so each slot is at least `min` tall.
