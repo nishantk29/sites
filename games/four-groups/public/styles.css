@@ -33,7 +33,7 @@ body.f-std{--f-band:#491D41}
    four coloured trays. The buttons are on the page under it. It is the same by day and in the dark theme. */
 main.fg-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - var(--f-header-h));max-width:none;margin:0;padding:0}
 .fg-play .f-btn{min-height:52px}
-.fg-stage{--f-ink:#FBF3FA;--fg-wide:72rem;--fg-block:#F6E6F3;--fg-edge:#C7A4C0;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:var(--f-s2);background:var(--f-band);color:var(--f-ink);padding:0 max(var(--f-margin),env(safe-area-inset-left),env(safe-area-inset-right),calc((100% - var(--fg-wide)) / 2)) var(--f-s3)}
+.fg-stage{--f-ink:#FBF3FA;--fg-wide:72rem;--fg-block:#F6E6F3;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:var(--f-s2);background:var(--f-band);color:var(--f-ink);padding:0 max(var(--f-margin),env(safe-area-inset-left),env(safe-area-inset-right),calc((100% - var(--fg-wide)) / 2)) var(--f-s3)}
 .fg-bar{justify-content:space-between}
 .fg-label,.fg-status,.fg-mistakes{font-size:15px;font-weight:700;margin:0;color:var(--f-ink)}
 .fg-line{display:grid;gap:var(--f-s1)}
@@ -71,10 +71,7 @@ main.fg-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows
 
 /* The loose words: three across, filling the table. A long word is shrunk to fit (app.js, fitTiles). */
 .fg-grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:var(--f-s1);max-height:calc(var(--fg-rows) * 6rem)}
-.fg-tile{position:relative;overflow:hidden;min-width:0;margin:0;padding:0 var(--f-s1);box-sizing:border-box;font:700 15px/1.1 var(--f-ui-font);text-align:center;color:#350D2E;background:var(--fg-block);border:0;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation}
-/* the block's own thickness, gone when it is pressed in */
-.fg-tile::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--fg-edge)}
-.fg-tile.is-on::after{display:none}
+.fg-tile{min-width:0;margin:0;padding:0 var(--f-s1);box-sizing:border-box;font:700 15px/1.1 var(--f-ui-font);text-align:center;color:#350D2E;background:var(--fg-block);border:0;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation}
 .fg-tile.is-on{background:#A3278F;color:#FFFFFF;border:3px solid #FFFFFF}
 .fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 @media (hover:hover){.fg-tile:not(.is-on):hover{background:#FFFFFF}}
