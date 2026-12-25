@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 // the second to photograph, and whether the art has a dark look of its own, and the quality (thousands of tiles need less)
-const SHOTS = { 'nyc-trains': [5.4, true, 0.6], reelmap: [1, true], battles: [9, false, 0.5], power: [1, true] };
+const SHOTS = { 'nyc-trains': [5.4, true, 0.6], reelmap: [1, true], battles: [9, false, 0.5], power: [1, true], 'over-the-line': [8.5, true] };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 
 const server = http.createServer((ask, answer) => {
@@ -23,13 +23,14 @@ await tab.addInitScript(() => {
   const get = WebGLRenderingContext.prototype.getParameter;
   WebGLRenderingContext.prototype.getParameter = function named(k) { return k === 37446 || k === 7937 ? 'a graphics card' : get.call(this, k); };
   // a clock the photographer turns by hand
-  let now = 0, queue = [];
-  window.requestAnimationFrame = (f) => queue.push(f); window.cancelAnimationFrame = () => { queue = []; }; performance.now = () => now;
-  window.turnTo = (end) => { while (now < end) { now = Math.min(end, now + 34); const run = queue; queue = []; run.forEach((f) => f(now)); } };
+  let now = 0, last = 0, queue = new Map();
+  window.requestAnimationFrame = (f) => { queue.set(++last, f); return last; }; window.cancelAnimationFrame = (id) => queue.delete(id); performance.now = () => now;
+  window.turnTo = (end) => { while (now < end) { now = Math.min(end, now + 34); const run = queue; queue = new Map(); run.forEach((f) => f(now)); } };
 });
 await tab.goto(`http://localhost:${server.address().port}/`);
 for (const site of wanted) for (const dark of SHOTS[site][1] ? [false, true] : [true]) {
   const url = await tab.evaluate(async ([name, night, seconds, quality]) => {
+    document.documentElement.dataset.theme = night ? 'dark' : 'light';
     const canvas = document.createElement('canvas'), show = (await import(`/${name}.js`)).mount(canvas, { dark: night }), out = document.createElement('canvas');
     show.size(1024, 683, 1);
     if (!(await show.start())) throw new Error(`${name} did not draw`);

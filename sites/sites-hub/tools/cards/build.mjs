@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
-export const SITES = ['nyc-trains', 'reelmap', 'battles', 'power'];
+export const SITES = ['nyc-trains', 'reelmap', 'battles', 'power', 'over-the-line'];
 const WIDE = 660; // how wide the tile wall thinks it is (src/nyc-trains.js); its tiles are drawn sharp enough for 1024
 
 // One file has to do for the page and for the worker that lays the tiles, so the worker is the file itself.
@@ -20,7 +20,7 @@ export async function bundle(name) {
   const { build } = await import('esbuild');
   const out = await build({
     entryPoints: [at(`./src/${name}.js`)], bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, metafile: true, legalComments: 'none', loader: { '.woff2': 'binary' },
-    define: name === 'nyc-trains' ? { 'window.devicePixelRatio': String(1024 / WIDE) } : name === 'reelmap' ? { devicePixelRatio: String(1024 / 620) } : {},
+    define: name === 'nyc-trains' ? { 'window.devicePixelRatio': String(1024 / WIDE) } : name === 'reelmap' ? { devicePixelRatio: String(1024 / 620) } : name === 'over-the-line' ? { 'window.devicePixelRatio': '1' } : {},
     inject: name === 'reelmap' ? [at('./src/off-page.js')] : [], plugins: [ownWorker],
     banner: { js: `/* This site's front page art for its card on the homepage. Built by sites/sites-hub/tools/cards/build.mjs; don't edit it here. */` },
   });

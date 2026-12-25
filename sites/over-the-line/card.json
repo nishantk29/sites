@@ -1,0 +1,21 @@
+{
+  "name": "Over the Line",
+  "desc": "Type a Premier League claim. Every result since 1992 decides it.",
+  "descFrom": "public/index.html",
+  "css": "public/site.css",
+  "colours": {
+    "tint": "--far",
+    "ink": "--chalk",
+    "mark": "--ball"
+  },
+  "font": "--font-display",
+  "weight": 900,
+  "art": {
+    "still": {
+      "light": "public/art/card.webp",
+      "dark": "public/art/card-dark.webp"
+    },
+    "motion": "public/art/card.js",
+    "alt": "An orange ball on the goal line"
+  }
+}
