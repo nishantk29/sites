@@ -82,7 +82,7 @@ export function makeSmoke(cast) {
         const q = TOPS[s.wall][(TOPS[s.wall].indexOf(p) + 2 + i) % TOPS[s.wall].length], out = 0.4 + Math.max(0, u - 0.12) * 7.5, x = q.x + q.nx * out, z = q.z + q.nz * out, top = topNow(q, t) + 0.45, low = heightAt(x, z) + 0.45, v = clamp((u - 0.12) / 0.3), hy = u < 0.42 ? top + (low - top) * v * v : low + Math.abs(Math.sin((u - 0.42) * 14)) * 0.35 * (1 - u);
         const live = ease(u * 9) * ease((1 - u) * 6); // a burning hoop
         prop('hoop', x, hy, z, Math.atan2(q.nx, -q.nz), 1.05 * live, { tilt: -u * 22 });
-        for (let k = 0; k < 5; k++) { const a = k * 1.257 + u * 22; puff(x + q.nx * Math.cos(a) * 0.42, hy + 0.12 + Math.sin(a) * 0.45, z + q.nz * Math.cos(a) * 0.42, 0.27 * live, 0.15 + ((clock * 2 + k * 0.3) % 0.5), seed + k, 'flame'); }
+        for (let k = 0; k < 9; k++) { const a = k * 0.698 + u * 22; puff(x + q.nx * Math.cos(a) * 0.47, hy + 0.08 + Math.sin(a) * 0.49, z + q.nz * Math.cos(a) * 0.47, 0.2 * live, 0.15 + ((clock * 2 + k * 0.3) % 0.5), seed + k, 'flame'); }
         puff(x, hy + 0.9, z, 0.5 * live, 0.3 + (clock * 0.6 + seed) % 0.5, seed, 'dark'); glow(x, z, 0.5 * live, 3.4);
         const w = ((clock * 0.42 + seed * 2.3) % 1), fly = clamp(w / 0.42), px = p.x + p.nx * (0.4 + fly * 2.6) + p.nz * 0.8, pz = p.z + p.nz * (0.4 + fly * 2.6) - p.nx * 0.8, ground = heightAt(px, pz); // wildfire
         if (w < 0.42) { const py = topNow(p, t) + 1.1 + (ground - topNow(p, t) - 1.1) * fly * fly + fly * 0.5 * (1 - fly) * 4; prop('pot', px, py, pz, w * 9, 0.3, { tilt: w * 14 }); puff(px, py + 0.15, pz, 0.2, 0.2, seed, 'flame'); }

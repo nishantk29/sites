@@ -2,7 +2,7 @@
 // same way, but a real turn to every limb, hands, and the dress of 1565: the janissary's felt cap folded down his back, wound
 // turbans, morions with their comb, the Order's red war coat with the white cross. Faces, folds, crosses and the shine of
 // steel are painted on by MAN_F in shaders.js; the `mat` number here says which.
-import { atGrain, carver, faces } from './chisel.js';
+import { atGrain, byInk, carver, faces } from './chisel.js';
 import { LIMB as L } from './limbs.js';
 import { BEASTS, mounted } from './beasts.js';
 
@@ -18,13 +18,15 @@ const BODY = [[0.44, 0.118, 0.094], [0.5, 0.108, 0.085], [0.56, 0.107, 0.084], [
 const span = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n)), { sin, cos, PI } = Math;
 
 // The shapes go out in this picture's own layout: place, facing, colour, mat, limb, aux (for a skirt, how far down it is).
+const matOf = byInk(MATS, 0), isSkin = byInk({ [SKIN]: true, [TAN]: true }, false);
 function pack(m, face, low = 0.2, top = 0.53) {
-  const out = [], v = m.v, two = (n) => Math.round(n * 255).toString(16).padStart(2, '0');
-  for (let i = 0; i < v.length; i += 10) {
-    const limb = v[i + 9], ink = `#${two(v[i + 6])}${two(v[i + 7])}${two(v[i + 8])}`, l = Math.hypot(v[i + 3], v[i + 4], v[i + 5]) || 1;
-    out.push(v[i], v[i + 1], v[i + 2], v[i + 3] / l, v[i + 4] / l, v[i + 5] / l, v[i + 6], v[i + 7], v[i + 8], limb === L.head && (ink === SKIN || ink === TAN) ? face : MATS[ink] ?? 0, limb, limb === L.skirt ? Math.max(0, (top - v[i + 1]) / (top - low)) : 0);
+  const v = m.v, n = v.length / 10, out = new Float32Array(n * 12);
+  for (let i = 0, o = 0; i < v.length; i += 10, o += 12) {
+    const limb = v[i + 9], r = v[i + 6], g = v[i + 7], b = v[i + 8], l = Math.sqrt(v[i + 3] ** 2 + v[i + 4] ** 2 + v[i + 5] ** 2) || 1;
+    for (let k = 0; k < 9; k++) out[o + k] = k > 2 && k < 6 ? v[i + k] / l : v[i + k];
+    out[o + 9] = limb === L.head && isSkin(r, g, b) ? face : matOf(r, g, b); out[o + 10] = limb; out[o + 11] = limb === L.skirt ? Math.max(0, (top - v[i + 1]) / (top - low)) : 0;
   }
-  return { v: out, count: out.length / 12 };
+  return { v: out, count: n };
 }
 
 function head(m, skin) {

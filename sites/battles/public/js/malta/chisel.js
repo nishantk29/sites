@@ -11,3 +11,9 @@ export function carver(trunk) {
 }
 /** Carves something at this grain: 1 is the finest. */
 export function atGrain(fine, make) { grain = fine; try { return make(); } finally { grain = 1; } }
+const key = (r, g, b) => (Math.round(r * 255) << 16) | (Math.round(g * 255) << 8) | Math.round(b * 255);
+/** A table from colour to anything, made of { '#rrggbb': value }, that is asked with a corner's own three numbers. */
+export function byInk(table, otherwise) {
+  const m = new Map(Object.entries(table).map(([h, v]) => [parseInt(h.slice(1), 16), v]));
+  return (r, g, b) => m.get(key(r, g, b)) ?? otherwise;
+}

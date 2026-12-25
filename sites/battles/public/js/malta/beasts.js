@@ -1,6 +1,6 @@
 // The animals nearest the reader, carved round like the people in near.js: horses and their riders, draught oxen, mules under
 // packs, camels, goats. Their legs swing in pairs from the hip, at the height kept in `aux`, as limbs.js wants.
-import { carver } from './chisel.js';
+import { byInk, carver } from './chisel.js';
 import { LIMB as L, SEAT } from './limbs.js';
 
 const HIDE = '#050505', COAT = '#060606', PACK = '#010101', DARK = '#2e241f', HOOF = '#3a2f29', STRAP = '#3f2d23', CREAM = '#f0e6cd', HORN = '#e3d5b4', SAND = '#c9a670', DUN = '#8b7a68', LINEN = '#e9dfc8', RED = '#a63a2a', GOLD = '#c9a24e', WICKER = '#a98550';
@@ -8,13 +8,15 @@ const HIDE = '#050505', COAT = '#060606', PACK = '#010101', DARK = '#2e241f', HO
 const MATS = { [HIDE]: 11, [COAT]: 12, [SAND]: 13, [DUN]: 13, [CREAM]: 13, [DARK]: 13, [HOOF]: 13, [HORN]: 13, [PACK]: 1, [LINEN]: 5, [RED]: 5 };
 const { sin, cos, PI } = Math;
 
+const matOf = byInk(MATS, 0);
 function pack(m, pivot, scale = 1, seat = null) {
-  const out = [], v = m.v, two = (n) => Math.round(n * 255).toString(16).padStart(2, '0');
-  for (let i = 0; i < v.length; i += 10) {
-    const ink = `#${two(v[i + 6])}${two(v[i + 7])}${two(v[i + 8])}`, limb = v[i + 9], l = Math.hypot(v[i + 3], v[i + 4], v[i + 5]) || 1;
-    out.push(v[i] * scale, v[i + 1] * scale, v[i + 2] * scale, v[i + 3] / l, v[i + 4] / l, v[i + 5] / l, v[i + 6], v[i + 7], v[i + 8], MATS[ink] ?? 0, limb, limb === L.legA || limb === L.legB || limb === L.neck ? pivot * scale : 0);
+  const v = m.v, own = (v.length / 10) * 12, out = new Float32Array(own + (seat ? seat.length : 0));
+  for (let i = 0, o = 0; i < v.length; i += 10, o += 12) {
+    const limb = v[i + 9], l = Math.sqrt(v[i + 3] ** 2 + v[i + 4] ** 2 + v[i + 5] ** 2) || 1;
+    for (let k = 0; k < 9; k++) out[o + k] = k < 3 ? v[i + k] * scale : k < 6 ? v[i + k] / l : v[i + k];
+    out[o + 9] = matOf(v[i + 6], v[i + 7], v[i + 8]); out[o + 10] = limb; out[o + 11] = limb === L.legA || limb === L.legB || limb === L.neck ? pivot * scale : 0;
   }
-  if (seat) out.push(...seat);
+  if (seat) out.set(seat, own);
   return { v: out, count: out.length / 12 };
 }
 // Rings across the body, [height, z, half width, half depth], a little narrower along the back than at the belly.

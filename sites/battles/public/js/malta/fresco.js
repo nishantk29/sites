@@ -108,8 +108,9 @@ export function create(canvas, army) {
   // The round drawing of each kind is carved when it is first wanted, one a frame, and the rest in idle moments.
   const quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
   let carved = false, waiting = false;
-  const round = (kind) => { [1, 0.6].forEach((fine, i) => { const b = batch(carve(kind, fine), 0.5); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer); bodies.push(folk[kind][2 + i] = b); moving.push(b); }); };
-  const ahead = () => { if (gl.isContextLost()) return; const k = CARVED.find((n) => !folk[n][2]); if (k) { round(k); quiet(ahead); } };
+  // Twice over: 2 is the finest, 3 the one for a crowd. While one of them is still to be made the other stands in.
+  const round = (kind, which) => { const b = batch(carve(kind, which === 2 ? 1 : 0.6), 0.5); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer); bodies.push(folk[kind][which] = b); moving.push(b); };
+  const ahead = () => { if (gl.isContextLost()) return; for (const which of [3, 2]) { const k = CARVED.find((n) => !folk[n][which]); if (k) { round(k, which); quiet(ahead); return; } } };
   const sails = batch(millSails(), 0.6, false);
   for (const [x, z] of MILLS) put(sails, x - 0.4, heightAt(x, z) + 2, z - 0.5, 0.7, 1.7, 0, x, 0, NONE, 1, NONE, 0);
   // No tree where the reader's view passes: in front of any place the eye stands, or close about it.
@@ -140,10 +141,12 @@ export function create(canvas, army) {
     man(kind, x, y, z, turn, size, what, beat, gait, { a = NONE, b = NONE, own = 0.5, fall = 0 } = PLAIN) {
       if (size <= 0.02) return;
       const w = near(x, y + size * 0.5, z, size * 1.2); if (!w) return;
-      const [fine, plain, best] = folk[kind], tall = (size * tallness * 1.74) / w; // in screen points
+      const [fine, plain] = folk[kind], tall = (size * tallness * 1.74) / w; // in screen points
       if (w < TOO_NEAR) return;
-      if (!best && tall > ROUND && MAKES.has(kind)) { if (carved) waiting = true; else { carved = true; round(kind); } }
-      put(tall > ROUND && folk[kind][2] ? folk[kind][tall > CLOSE ? 2 : 3] : plain && tall < 27 ? plain : fine, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
+      const which = tall > CLOSE ? 2 : 3;
+      if (tall > ROUND && !folk[kind][which] && MAKES.has(kind)) { if (carved) waiting = true; else { carved = true; round(kind, which); } }
+      const best = tall > ROUND ? folk[kind][which] ?? folk[kind][5 - which] : null;
+      put(best ?? (plain && tall < 27 ? plain : fine), x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
     },
     puff(x, y, z, size, age, seed, kind) {
       const w = age >= 0 && age < 1 && size > 0.03 && near(x, y, z, size); if (!w) return;

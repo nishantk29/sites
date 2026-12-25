@@ -133,9 +133,11 @@ function ladder() { // one unit long, foot at 0, leaning towards -z when it is t
   const m = new Mesh().style(hex('#a9814f')); for (const s of [-1, 1]) m.bar([s * 0.07, 0, 0], [s * 0.06, 1, 0], 0.024); for (let i = 1; i < 10; i++) m.bar([-0.07, i / 10, 0], [0.07, i / 10, 0], 0.018, 0.018); return m;
 }
 function hoop() { // barrel hoops bound with rag and pitch, set alight and rolled at the ladders
-  const m = new Mesh(), n = 10; for (let i = 0; i < n; i++) { const a = (i / n) * 6.283, b = ((i + 1) / n) * 6.283; m.style(i % 2 ? DARK : hex('#b4572a')).bar([0, Math.cos(a) * 0.5, Math.sin(a) * 0.5], [0, Math.cos(b) * 0.5, Math.sin(b) * 0.5], 0.13); } return m;
+  const m = new Mesh(), n = 22, side = 6, at = (i, k) => { const a = (i / n) * Math.PI * 2, b = (k / side) * Math.PI * 2, r = 0.47 + Math.cos(b) * 0.036; return [Math.sin(b) * 0.06, Math.cos(a) * r, Math.sin(a) * r]; };
+  for (let i = 0; i < n; i++) { m.style(hex(['#3a2620', '#5a3524', '#8e4526', '#4a2c20'][(i * 3) % 4])); for (let k = 0; k < side; k++) m.quad(at(i, k), at(i, k + 1), at(i + 1, k + 1), at(i + 1, k)); }
+  return m;
 }
-const pot = () => new Mesh().style(hex('#a8593a')).turned(0, 0, [[-0.4, 0.15], [-0.1, 0.42], [0.25, 0.3], [0.42, 0.12]], 6);
+const pot = () => new Mesh().style(hex('#a8593a')).turned(0, 0, [[-0.42, 0.13], [-0.32, 0.27], [-0.14, 0.38], [0.04, 0.41], [0.2, 0.34], [0.32, 0.2], [0.38, 0.13], [0.46, 0.17], [0.47, 0.02]], 14);
 function cauldron() { const m = new Mesh(); m.style(hex('#3b3431')).turned(0, 0, [[0.3, 0.1], [0.42, 0.27], [0.62, 0.3]], 8); m.style(hex('#1f1a18')).turned(0, 0, [[0.6, 0.27], [0.61, 0.01]], 8); for (const a of [0, 2.1, 4.2]) m.style(DARK).bar([Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3], [Math.sin(a) * 0.2, 0.45, Math.cos(a) * 0.2], 0.04); return m; }
 const stone = () => new Mesh().style(STONE).turned(0, 0, [[-0.3, 0.3], [0.05, 0.52], [0.36, 0.28]], 5, 0.8);
 const slab = () => new Mesh().style(STONE_LIT, 3).box(0, -0.2, 0, 0.9, 0.42, 0.55, 0.3).style(STONE_DARK).box(0.3, -0.2, 0.4, 0.4, 0.3, 0.4, 1);
