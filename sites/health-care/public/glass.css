@@ -6,7 +6,8 @@
 .nk-top.nk-top { background: var(--film); }
 .nk-top.nk-top .nk-top__brand { color: var(--frost-ink); background: var(--frost); padding: 0 calc(var(--s7) + var(--s2)) 0 var(--s4); min-height: 48px; }
 .nk-top.nk-top .nk-nav { --accent: #aab4ff; }
-.nk-top.nk-top .nk-top__name { font-weight: 700; }
+/* The frost is painted under the name too, so the ink has its white even if the drawing behind it is lost. */
+.nk-top.nk-top .nk-top__name { font-weight: 700; background: var(--frost); box-shadow: 0 0 var(--s2) var(--s1) var(--frost); }
 .nk-top.nk-top .nk-top__brand:focus-visible { outline: 3px solid var(--frost-ink); outline-offset: -6px; }
 .nk-top.nk-top .nk-nav-btn { width: 48px; border-radius: 50%; }
 .nk-foot.nk-foot { background: var(--film); padding-block: 0 env(safe-area-inset-bottom); }
