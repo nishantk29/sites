@@ -172,9 +172,9 @@ void horse(int j){
 
 void main(){
   p=p0; n=n0; int j=int(joint+.5);
-  if(j<20) man(j); else if(j<34) horse(j); else p.z+=go.y;
+  if(j<20) man(j); else if(j<34) horse(j); else { p.z+=go.y; if(go.w!=0.) tip(.3,0.,-go.w); } // a gun stands on its slope, not level across it
   turn(go.x); vec3 w=p*at.w+at.xyz;
-  if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); w=vec3(w.x+away.x*h*min(2.6,length(sun.xz)/max(sun.y,.12)),at.y+.03,w.z+away.y*h*min(2.6,length(sun.xz)/max(sun.y,.12))); }
+  if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); w=vec3(w.x+away.x*h*min(1.15,length(sun.xz)/max(sun.y,.12)),at.y+.03,w.z+away.y*h*min(1.15,length(sun.xz)/max(sun.y,.12))); }
   tint=dress(c0); N=n; pos=w; look=vec3(own.y,own.x,own.w*step(joint,13.));
   gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=.004*gl_Position.w;
 }`;
@@ -182,7 +182,7 @@ void main(){
 export const MAN_FS = `#version 300 es
 precision highp float; in vec3 tint; in vec3 N; in vec3 pos; in vec3 look; uniform float casts; ${CRAYON} out vec4 o;
 void main(){
-  if(casts>.5){ o=vec4(mix(vec3(1.),vec3(.60,.60,.72),.8*(1.-smoothstep(fogd.x,fogd.y,length(pos-eye)))),1.); return; }
+  if(casts>.5){ o=vec4(mix(vec3(1.),vec3(.60,.60,.72),.62*(1.-smoothstep(fogd.x,fogd.y,length(pos-eye)))),1.); return; }
   vec3 n=normalize(N), V=normalize(eye-pos); float d=dot(n,sun), g=grain(gl_FragCoord.xy*.55+look.y*40.);
   float lit=smoothstep(-.2,.3,d+(g-.5)*.3);
   vec3 c=tint*(.9+look.y*.2); c=mix(c,vec3(.62,.6,.53),look.x*.72);
