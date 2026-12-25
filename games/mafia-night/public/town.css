@@ -274,5 +274,6 @@ html:has(.setup) .console,html:has(.setup[data-step="0"]) .console{padding-top:0
 .tv-night .town-orb{display:none}.tv-night .town-stars{opacity:.8}
 .tv-night .tv-moon{color:#F3E8D2}
 
-/* long names shorten rather than push Remove off the row */
+/* the note about where they sit shortens before the name, and Remove stays on the row */
 .setup .rm-players{grid-template-columns:minmax(0,1fr)}
+.setup .rm-player .rm-name{flex:0 1 auto;max-width:9rem}.setup .rm-player .rm-tag{flex:0 100 auto}
