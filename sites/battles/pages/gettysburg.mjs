@@ -14,7 +14,7 @@ page({
 <div class="theatre">
 <div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania, United States. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from among the soldiers. Two armies fight across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
@@ -61,10 +61,10 @@ page({
 <aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One soldier stands for about <span id="scale">100</span>, and one cannon for about six.</p>
-<p>A grey figure lying down stands for 100 soldiers killed, wounded, captured or missing. Most were not killed. North is at the top.</p>
+<p>A figure lying down stands for 100 soldiers killed, wounded, captured or missing. Most were not killed. In the wide view they are grey, and north is at the top.</p>
 <ul class="key">
   <li><i class="k k--union"></i><span>Blue: the Union, the army of the United States, under Meade</span></li>
-  <li><i class="k k--confederate"></i><span>Red: the Confederates, under Lee</span></li>
+  <li><i class="k k--confederate"></i><span>Red: the Confederates, under Lee. Up close many wear grey or brown, as they did, with a red blanket roll.</span></li>
   <li><i class="k k--down"></i><span>Grey: soldiers lost</span></li>
 </ul>
 <p>The hills are the real ones, from survey measurements, but drawn seven times too tall.</p>
