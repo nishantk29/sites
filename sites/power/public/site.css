@@ -166,6 +166,10 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .pick img{display:block;width:100%;height:var(--s8);object-fit:contain;opacity:.6;pointer-events:none}
 @media (min-width:740px){.picker{grid-template-columns:repeat(7,minmax(0,1fr))}.pick img{height:var(--s9)}}
 .pick span{padding-bottom:var(--s1);border-bottom:3px solid transparent;pointer-events:none}
+/* translated plant names run longer than the English they replace */
+.pick{min-width:0}
+.pick span{max-width:100%;hyphens:auto;overflow-wrap:anywhere}
+:lang(es) .plant__name,:lang(de) .plant__name{font-size:var(--fs-title1);line-height:var(--lh-title1);min-width:0;hyphens:auto;overflow-wrap:anywhere}
 .pick:hover img{opacity:1}
 .pick input:checked~picture img{opacity:1}
 .pick input:checked~span{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
