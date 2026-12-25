@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { buildArmy } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION } from '../public/js/ayacucho/battle.js';
 import { pathTable, pathAt, gait, drill, fall, FIRE, CYCLE } from '../public/js/ayacucho/drill.js';
+import { closeSoldier, closeMount } from '../public/js/ayacucho/carving.js';
 import { footSoldier, lowSoldier, lowMount, mount, fieldGun, tuft, maguey, rock, tent, flagCloth, LIMB, FLOATS } from '../public/js/ayacucho/figures.js';
 
 const army = buildArmy(UNITS, 1824);
@@ -65,6 +66,38 @@ test('every carved figure builds, uses only limbs the shader moves, and stays li
   const flash = Array.from({ length: meshes.line.length / FLOATS }, (_, i) => i).filter((i) => meshes.line[i * FLOATS + 10] === LIMB.flash);
   assert.ok(flash.every((i) => meshes.line[i * FLOATS] > 0.1), 'the flash cone sits at the musket');
   for (const code of [LIMB.foreL, LIMB.foreR, LIMB.hindL, LIMB.hindR, LIMB.head, LIMB.tail]) assert.ok(limbs(meshes.horse).has(code), `horse limb ${code}`);
+});
+
+test('the closest carvings are whole, move on the same limbs, and only a few dozen are ever drawn', async () => {
+  const known = new Set(Object.values(LIMB)), limbs = (m) => new Set(Array.from({ length: m.length / FLOATS }, (_, i) => m[i * FLOATS + 10]));
+  const close = { line: closeSoldier('line'), officer: closeSoldier('officer'), drummer: closeSoldier('drummer'), ensign: closeSoldier('ensign') };
+  const riders = { lancer: closeMount({ arm: 'lance' }), horse: closeMount({}), general: closeMount({ hat: 'bicorne' }) };
+  for (const [name, mesh] of Object.entries({ ...close, ...riders })) {
+    assert.equal(mesh.length % (FLOATS * 3), 0, `${name} is whole triangles`);
+    assert.ok(mesh.every(Number.isFinite), `${name} has no NaN`);
+    for (const code of limbs(mesh)) assert.ok(known.has(code), `${name} limb ${code}`);
+    assert.ok(mesh.length / FLOATS < (name in riders ? 12000 : 7000), `${name}: ${mesh.length / FLOATS} corners`);
+  }
+  for (const code of [LIMB.legL, LIMB.legR, LIMB.shinL, LIMB.shinR, LIMB.armL, LIMB.gun, LIMB.look]) assert.ok(limbs(close.line).has(code), `soldier limb ${code}`);
+  // A horse's leg bends at the knee.
+  for (const code of [LIMB.foreL, LIMB.foreShinL, LIMB.hindR, LIMB.hindShinR, LIMB.head, LIMB.tail]) assert.ok(limbs(riders.horse).has(code), `horse limb ${code}`);
+  const { readFileSync } = await import('node:fs');
+  const draw = readFileSync(new URL('../public/js/ayacucho/huamanga.js', import.meta.url), 'utf8');
+  assert.ok(Number(draw.match(/const CLOSE = (\d+)/)[1]) <= 60, 'at most 60 of a kind are drawn from the closest carving');
+});
+
+test('every carved face is lit from the outside', () => {
+  // The shader turns a normal round when it sees the back of a triangle, so the corners must run the way the normal points.
+  for (const [name, mesh] of Object.entries({ line: footSoldier('line'), horse: mount(), low: lowSoldier(), close: closeSoldier('line'), closeHorse: closeMount({}) })) {
+    let wrong = 0;
+    for (let i = 0; i < mesh.length; i += FLOATS * 3) {
+      const p = (k, a) => mesh[i + k * FLOATS + a], u = [0, 1, 2].map((a) => p(1, a) - p(0, a)), v = [0, 1, 2].map((a) => p(2, a) - p(0, a));
+      const cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const n = [3, 4, 5].map((a) => p(0, a) + p(1, a) + p(2, a));
+      if (cross[0] * n[0] + cross[1] * n[1] + cross[2] * n[2] < -1e-7) wrong++;
+    }
+    assert.equal(wrong, 0, `${name}: ${wrong} triangles face inward`);
+  }
 });
 
 test('the officers, drummers and camp are scenery: the armies are counted as before', () => {

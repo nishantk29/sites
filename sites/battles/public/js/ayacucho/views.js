@@ -22,7 +22,7 @@ export const VIEWS = [
   // After the cloth: behind Lara's reserve as it goes in, then by the house as Valdés's men run for the mountain.
   [68, 'vargas', -17, 6, 1.95, 3.3, 0.09], [75, 'vargas', -15, 7, 1.9, 3.2, 0.085], [80, null, 2, -7, 1.84, 3.3, 0.09], [84, null, 5, -9, 1.86, 3.3, 0.085],
   // The end: across the fallen, then round behind Sucre as Canterac and his officers ride down to him.
-  [84, null, 38, 23, 3.1, 3.5, 0.08], [90, null, 30.5, 15, 2.5, 3.3, 0.08], [95, null, 27, 6.4, 1.87, 3, 0.075], [100, null, 26.9, 5.9, 1.84, 3, 0.075],
+  [84, null, 38, 23, 3.1, 3.5, 0.08], [90, null, 30.5, 15, 2.5, 3.3, 0.08], [95, null, 27.3, 7.7, 2.1, 3, 0.075], [100, null, 26.6, 8.5, 2.13, 3, 0.075],
 ];
 const legAt = legs(VIEWS.map((v) => v[0])), smooth = (u) => u * u * (3 - 2 * u), a = [0, 0, 0, 0, 0], b = [0, 0, 0, 0, 0];
 function row(v, t, army, out) {

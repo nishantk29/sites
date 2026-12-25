@@ -183,7 +183,7 @@ void main(){
     c=mix(c, mix(m, haze, clamp(.42-.13*k+smoothstep(.0,.16,deep)*(.42-.1*k),0.,1.)), on); if(on>.99) break; }
   // The same sky late in the day, and by lamplight: deep blue, the snow still a little pale.
   c=mix(c, c*vec3(1.1,.9,.7)+vec3(.07,.03,.0), warm*smoothstep(.5,.0,up));
-  c=mix(c, c*c*vec3(.2,.27,.5)+vec3(.012,.018,.045), dusk);
+  c=mix(c, c*c*vec3(.25,.29,.41)+vec3(.012,.016,.034), dusk);
   o=vec4(c,1.);
 }`;
 
@@ -791,7 +791,7 @@ export function create(canvas, army) {
         if (fallen) {
           const h = fall(since), pr = (p.a * Math.PI) / 180;
           spin = Math.atan2(-Math.sin(pr), Math.cos(pr)) + f.jx * 1.2;
-          paint = 1 - 0.3 * smooth(Math.min(1, since / 1.6));    // a little worn: a fallen man is still a man in a coat
+          paint = 1 - 0.4 * smooth(Math.min(1, since / 1.6));    // a little worn: a fallen man is still a man in a coat
           const down = mounted ? h.tilt : (f.luck > 0.35 ? -h.tilt : h.tilt);
           tilt = down;
           axis = mounted ? Math.atan2(-Math.cos(pr), Math.sin(pr)) : spin + Math.PI;
@@ -820,7 +820,7 @@ export function create(canvas, army) {
               a1[3] = d.wp; a2[1] = d.flash * (0.9 + 0.3 * f.luck); a2[0] = Math.max(0, -d.wp / 1.5708) * 1.35; a1[1] = 0; a1[2] = 0;
               tilt = -d.recoil * 0.1; y = 0;
               const since_ = c - FIRE.shot;
-              if (since_ >= 0 && since_ < SHOT_SMOKE && w < NEAR_SHOT && shots.length < SHOTS) shots.push([x + (Math.cos(spin) * 0.26 - Math.sin(spin) * 1.55) * size_, ground + 1.63 * size_, z + (-Math.sin(spin) * 0.26 - Math.cos(spin) * 1.55) * size_, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 1]);
+              if (since_ >= 0 && since_ < SHOT_SMOKE && w < NEAR_SHOT && shots.length < SHOTS) { a2[1] = 0; shots.push([x + (Math.cos(spin) * 0.26 - Math.sin(spin) * 1.55) * size_, ground + 1.63 * size_, z + (-Math.sin(spin) * 0.26 - Math.cos(spin) * 1.55) * size_, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 1]); }
             } else if (charging) {
               a1[3] = -1.45; a2[0] = 1.2; tilt = 0.2;
             } else {
@@ -836,7 +836,7 @@ export function create(canvas, army) {
             if (fleeing) tilt += 0.06;
           } else if (kind === 'gun' && serving) {
             const c = (t + f.phase * 0.7) % 5.5, since_ = c - 1;
-            if (since_ >= 0 && since_ < 0.5) { a2[1] = 0; shots.push([x - Math.sin(spin) * 2.2, ground + 1.0, z - Math.cos(spin) * 2.2, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 2.6]); const back = Math.sin((since_ / 0.5) * Math.PI) * 0.45; x += Math.sin(turn) * back; z += Math.cos(turn) * back; }
+            if (since_ >= 0 && since_ < 0.5) { shots.push([x - Math.sin(spin) * 2.2, ground + 1.0, z - Math.cos(spin) * 2.2, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 2.6]); const back = Math.sin((since_ / 0.5) * Math.PI) * 0.45; x += Math.sin(turn) * back; z += Math.cos(turn) * back; }
           }
         }
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
