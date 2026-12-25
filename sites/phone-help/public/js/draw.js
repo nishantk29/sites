@@ -43,9 +43,24 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 // them (Kannada worst of all).
 export const joined = (s) => /[\u0600-\u06ff\u0900-\u0dff]/.test(s);
 export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : 0.56), 0); // about how many letters' height a word takes across
+const lines = (s, max) => { // cut into two or three lines, as even as the words allow
+  const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
+  for (let room = wide(s) / n; ; room += 0.5) {
+    const out = [];
+    for (const w of s.split(' ')) {
+      const longer = `${out[out.length - 1]} ${w}`;
+      if (out.length && wide(longer) <= room) out[out.length - 1] = longer; else out.push(w);
+    }
+    if (out.length <= n) return out;
+  }
+};
 export const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0, halo = false } = {}) => {
   const est = wide(s) * size;
   const z = max && est > max ? Math.max(12, (size * max) / est) : size;
+  if (max && wide(s) * 12 > max && s.includes(' ') && !rtl && !joined(s)) { // too long even at the smallest size: more lines
+    const l = lines(s, max), z2 = Math.max(11, Math.min(15, size, max / Math.max(...l.map(wide)))), top = y - size * 0.1 - ((l.length - 1) / 2) * z2 * 1.24;
+    return `<text font-size="${z2.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${l.map((t, i) => `<tspan x="${x}" y="${(top + i * z2 * 1.24).toFixed(1)}">${esc(t)}</tspan>`).join(' ')}</text>`;
+  }
   if (rtl || joined(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
     return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0600-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;

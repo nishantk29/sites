@@ -6,7 +6,7 @@ import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } fr
 import { TILES, tile } from '../public/js/tiles.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
-import { ICONS } from '../public/js/draw.js';
+import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
 import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
@@ -165,4 +165,15 @@ test('big Japanese and Chinese text can break between phrases, never inside a wo
   const cut = (s, l) => phrases(s, l).split('\u200b');
   assert.deepEqual(cut('スマホのことで、何に困っていますか？', 'ja'), ['スマホのことで、', '何に', '困っていますか？']);
   for (const l of ['ja', 'zh-Hans', 'zh-Hant']) for (const v of Object.values(json(`lang/${l}.json`))) if (typeof v === 'string') assert.equal(cut(v, l).join('').replaceAll('\u2060', ''), v);
+});
+
+test('a long button name is cut into lines that fit the drawn phone', () => {
+  for (const { code } of json('lang/languages.json')) {
+    const names = Object.values(json(`lang/${code}.json`)._phone || {}).flatMap((o) => (Array.isArray(o) ? [] : Object.values(o)));
+    for (const s of names.filter((n) => n && !joined(n) && n.includes(' '))) {
+      const svg = text(s, 0, 50, 19, { max: 150 }), size = Number(svg.match(/font-size="([\d.]+)"/)[1]);
+      const cut = [...svg.matchAll(/<tspan[^>]*>([^<]*)/g)].map((m) => m[1]);
+      for (const l of cut.length ? cut : [s]) assert.ok(wide(l.replace(/&#?\w+;/g, "'")) * size <= 165, `${code}: ${s}`);
+    }
+  }
 });
