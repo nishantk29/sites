@@ -31,7 +31,7 @@ export function panel({ art, artDark, motion, mark = '#1b1c1f' }) {
   g.add(slab);
 
   // The moving picture draws on a canvas of its own. Only the thing in front of you plays; the rest hold still.
-  let show = null, moving = null;
+  let show = null, moving = null, rested = false;
   const wear = (t) => { paint.map = paint.emissiveMap = t; paint.needsUpdate = true; };
   const load = (dark) => {
     show?.destroy(); moving?.dispose(); show = moving = null; wear(dark ? night : day);
@@ -46,8 +46,15 @@ export function panel({ art, artDark, motion, mark = '#1b1c1f' }) {
     group: g, height: TALL,
     act(t) { g.rotation.y = -1.25 + 1.0 * smooth(t); },
     theme: load,
-    play(on) { if (!show) return; if (on) { show.start(); wear(moving); } else show.stop(); },
-    // called before a frame is drawn: true while there is a new picture to show
-    live() { if (!show || paint.map !== moving) return false; moving.needsUpdate = true; return true; },
+    // The still stays up until start() has a picture to show. A start() that returns false keeps the still.
+    async play(on) {
+      if (!show) return;
+      if (!on) { show.stop(); return; }
+      const mine = show;
+      rested = false;
+      if (await mine.start() !== false && mine === show) wear(moving);
+    },
+    // called before a frame is drawn: true while there is a new picture to show. One that has played out says so with "done".
+    live() { if (!show || rested || paint.map !== moving) return false; rested = !!show.done; moving.needsUpdate = true; return true; },
   };
 }

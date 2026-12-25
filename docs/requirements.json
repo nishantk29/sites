@@ -2052,6 +2052,42 @@
       "check": "sites/nyc-trains/test/unit/learn.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-230",
+      "rule": "The homepage shows the Manuals library size live, never a number typed or built into the page.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-231",
+      "rule": "The homepage shows each site from that site's own card (card.json): words, colours, type and art; a card that no longer matches its site fails the checks",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/site-cards.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-232",
+      "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-233",
+      "rule": "Every site has an Arsenal surprise of its own: on Manuals, a search for Arsenal opens a hidden manual for the unbeaten season",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/football.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

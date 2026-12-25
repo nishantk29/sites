@@ -9,5 +9,10 @@
     "mark": "#ffd27c"
   },
   "font": "--battle-font",
-  "weight": 400
+  "weight": 400,
+  "art": {
+    "still": "public/art/card.webp",
+    "motion": "public/art/card.js",
+    "alt": "A mosaic of Cannae: Carthaginians closing on packed Romans"
+  }
 }

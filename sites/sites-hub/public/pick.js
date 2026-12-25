@@ -1,4 +1,4 @@
-// "Pick one for me" chooses a site at random, goes to it and moves focus to its link. Without this script the button stays hidden.
+// "Pick one for me" goes to a site at random and focuses its link.
 const button = document.getElementById('pick');
 const out = document.getElementById('pick-out');
 const links = [...document.querySelectorAll('.go')];
@@ -9,13 +9,13 @@ button.addEventListener('click', () => {
   let i;
   do i = Math.floor(Math.random() * links.length); while (links.length > 1 && i === last);
   last = i;
-  const link = links[i];
-  out.textContent = `How about ${link.dataset.name}? ${link.dataset.desc}`;
-  link.closest('.site').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  const link = links[i], site = sites[i], said = (part) => site.querySelector(part).textContent;
+  out.textContent = `How about ${said('.site__name')}? ${said('.site__desc')}`;
+  site.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   link.focus({ preventScroll: true });
 });
 
-// Marks the site crossing the middle of the screen in the row at the foot, and says which of how many it is.
+// Marks the site on show in the row at the foot.
 const sites = [...document.querySelectorAll('.site')];
 const where = document.querySelector('.where');
 const ticks = [...where.querySelectorAll('.tick')];
@@ -25,12 +25,12 @@ const seen = new IntersectionObserver((entries) => {
     if (!e.isIntersecting) continue;
     const i = sites.indexOf(e.target);
     ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-    where.className = `where jump--${e.target.dataset.site}`;
+    where.className = `where jump--${e.target.id}`;
     count.textContent = `${i + 1} of ${sites.length}`;
   }
 }, { rootMargin: '-50% 0px -50% 0px' });
 for (const s of sites) seen.observe(s);
 
-// On the live site, Manuals says how big its library is today; otherwise the line stays as built.
+// On the live site, Manuals says how big its library is today.
 const fact = document.querySelector('#manuals .site__fact');
 if (location.hostname === 'sites.hatethespurs.com') fetch('https://manuals.hatethespurs.com/count.json').then((r) => r.json()).then((c) => { fact.textContent = c.words; }).catch(() => {});

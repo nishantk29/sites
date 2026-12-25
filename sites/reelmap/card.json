@@ -8,5 +8,13 @@
     "ink": "--ink",
     "mark": "--accent"
   },
-  "font": "--font-display"
+  "font": "--font-display",
+  "art": {
+    "still": {
+      "light": "public/art/card.webp",
+      "dark": "public/art/card-dark.webp"
+    },
+    "motion": "public/art/card.js",
+    "alt": "A cinema marquee in lit bulbs that says Now showing worldwide"
+  }
 }
