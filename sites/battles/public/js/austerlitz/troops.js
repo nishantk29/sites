@@ -12,6 +12,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), PI = Math.PI;
 
 export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, fires, taken, duration }) {
   const { data: shape, parts } = buildModels(), names = Object.keys(parts), number = new Map(names.map((n, i) => [n, i]));
+  // Shadows are thrown by the far-off model, except that the colours throw their own.
+  const thrown = names.map((n) => (n.endsWith(':flag') ? parts[n] : parts[`${n.replace(/:(officer|drum|gunner)$/, '')}:far`] ?? parts[n]));
   const model = (side, kind, role = '') => number.get(`${side}-${kind}${role && `:${role}`}`) ?? number.get(`${side}-foot${role && `:${role}`}`);
   const most = army.reduce((n, u) => n + u.figures.length * (u.kind === 'gun' ? 8 : 1), extras.length + 8);
   const rough = new Float32Array(most * EACH), sorted = new Float32Array(most * EACH), big = new Float32Array(most), part = new Uint16Array(most), distant = new Uint16Array(most);
@@ -21,6 +23,7 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     u.book = drillBook(u); u.path = track(u, duration); u.roles = roles(u); u.horse = mounted(u.kind);
     u.models = u.figures.map((f, i) => (u.kind === 'gun' ? model(u.side, 'gun') : u.kind === 'staff' ? model('france', i ? 'staff' : 'chief') : model(u.side, u.kind, u.roles[i])));
     u.distant = u.kind === 'gun' ? model(u.side, 'gun') : model(u.side, u.kind, 'far');
+    u.lost = u.figures.filter((f, i) => { f.i = i; return f.falls !== Infinity; }).sort((a, b) => a.falls - b.falls);
     const from = u.taken ? taken(u.taken) : Infinity, tall = SIZE[u.kind];
     u.figures.forEach((f, i) => {
       if (f.falls === Infinity) return;
@@ -41,11 +44,14 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   const paint = program(TROOP_VS, TROOP_FS);
 
   let n = 0, vp = null, tallness = 1; const shots = []; let shotCount = 0;
-  // One figure. Anything that cannot reach the picture, or throw a shadow into it, is left out.
+  // Whether anything within `room` of a spot can reach the picture, or throw a shadow into it.
+  const seen = (x, y, z, room) => {
+    const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15] + room; if (w < 1) return false;
+    const cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13], far = room * 3.6;
+    return Math.abs(vp[0] * x + vp[4] * y + vp[8] * z + vp[12]) < w + far && cy < w + far && cy > -w - far;
+  };
   function add(kind, far, x, y, z, size, way, stride, legs, slope, aim, thrust, ram, fell, luck, trade, kick, ink) {
     const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15]; if (w < 1 || n >= most) return;
-    const cx = Math.abs(vp[0] * x + vp[4] * y + vp[8] * z + vp[12]), cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
-    if (cx > w + 9 || cy > w + 12 || cy < -w - 12) return;
     const k = n * EACH; rough[k] = x; rough[k + 1] = y; rough[k + 2] = z; rough[k + 3] = size; rough[k + 4] = way; rough[k + 5] = stride; rough[k + 6] = legs; rough[k + 7] = slope;
     rough[k + 8] = aim; rough[k + 9] = thrust; rough[k + 10] = ram; rough[k + 11] = fell; rough[k + 12] = luck; rough[k + 13] = trade; rough[k + 14] = kick; rough[k + 15] = ink;
     part[n] = kind; distant[n] = far; big[n] = (size * tallness) / w; n++;
@@ -75,17 +81,20 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
 
   /** Every figure for time t. Returns the shots whose smoke still hangs at a muzzle. */
   function muster(t, viewProj, high, open) {
-    n = shotCount = 0; vp = viewProj; tallness = high * 1.74;
+    n = shotCount = 0; vp = viewProj; tallness = high * 1.74; const live = fires.filter((f) => t >= f.t0 && t <= f.t1);
     for (const u of army) {
-      const o = orders(u, t), q = orders(u, Math.min(duration, t + 0.25)), { pose } = o, tall = SIZE[u.kind], face = (pose.a * PI) / 180, cycle = u.horse ? 2.3 : CYCLE.foot;
-      const stride = (walked(u.path, t) / cycle) * PI * 2, firing = u.kind !== 'staff' && fires.some((f) => t >= f.t0 && t <= f.t1 && Math.hypot(f.x - pose.x, f.z - pose.z) < f.r + 4 + Math.min(pose.w, 10) / 2);
+      for (const f of u.lost) { if (f.falls > t) break; if (seen(f.end.x, f.end.y, f.end.z, 2)) fallen(u, f, f.i, t, SIZE[u.kind]); }
+      const o = orders(u, t), ground = heightAt(o.pose.x, o.pose.z); if (!seen(o.pose.x, ground, o.pose.z, Math.hypot(o.pose.w, o.pose.d * o.room) / 2 + 4)) continue;
+      const q = orders(u, Math.min(duration, t + 0.25)), { pose } = o, tall = SIZE[u.kind], face = (pose.a * PI) / 180, cycle = u.horse ? 2.3 : CYCLE.foot;
+      const stride = (walked(u.path, t) / cycle) * PI * 2, firing = u.kind !== 'staff' && live.some((f) => Math.hypot(f.x - pose.x, f.z - pose.z) < f.r + 4 + Math.min(pose.w, 10) / 2);
       for (let i = 0; i < u.figures.length; i++) {
-        const f = u.figures[i], luck = f.luck; if (f.falls <= t) { fallen(u, f, i, t, tall); continue; }
-        stand(o, f, i, xy); stand(q, f, i, next); let x = xy[0], z = xy[1];
+        const f = u.figures[i], luck = f.luck; if (f.falls <= t) continue;
+        stand(o, f, i, xy); let x = xy[0], z = xy[1], y = heightAt(x, z); if (!seen(x, y, z, 3)) continue;
+        stand(q, f, i, next);
         const dx = next[0] - x, dz = next[1] - z, speed = Math.hypot(dx, dz) * 4, way = heading(face, dx, dz, speed, luck) + (luck - 0.5) * (0.16 + pose.wild * 0.7);
         // Nobody stands on open water: the living keep to the edge of a hole.
-        if (isWet(x, z)) for (const [hx, hz, r] of open) { const a = x - hx, b = z - hz, d = Math.hypot(a, b) || 1; if (d < r) { x = hx + (a / d) * r; z = hz + (b / d) * r; } }
-        const y = heightAt(x, z), front = Math.cos(way - face), v = o.from[i * 2 + 1] + (o.to[i * 2 + 1] - o.from[i * 2 + 1]) * o.k, across = o.from[i * 2] + (o.to[i * 2] - o.from[i * 2]) * o.k;
+        if (isWet(x, z)) for (const [hx, hz, r] of open) { const a = x - hx, b = z - hz, d = Math.hypot(a, b) || 1; if (d < r) { x = hx + (a / d) * r; z = hz + (b / d) * r; y = heightAt(x, z); } }
+        const front = Math.cos(way - face), v = o.from[i * 2 + 1] + (o.to[i * 2 + 1] - o.from[i * 2 + 1]) * o.k, across = o.from[i * 2] + (o.to[i * 2] - o.from[i * 2]) * o.k;
         if (u.kind === 'gun') { battery(u, f, i, t, x, z, way, speed, firing, stride); continue; }
         if (u.horse) {
           const legs = speed < 0.06 ? 0 : Math.min(1.6, 0.42 + speed * 0.42), thrust = u.kind === 'staff' ? 0 : clamp((pose.wild - 0.25) * 2) * clamp(front * 3);
@@ -102,14 +111,15 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
         add(u.models[i], u.distant, x, y, z, tall * (0.95 + luck * 0.1), way, stride + f.jx * 1.3, legs, 0, aim, thrust, ram, 0, luck, TRADE[role], kick, 0);
       }
     }
-    for (const e of extras) { const s = e.at(t); if (s) { const y = heightAt(s[0], s[1]); add(number.get(e.part), number.get(`${e.part}:far`) ?? number.get(e.part), s[0], y, s[1], e.size, s[2], s[3], s[4], 0, 0, 0, 0, 0, e.luck, e.trade ?? 1, 0, 0); } }
+    for (const e of extras) { const s = e.at(t); if (s) { const y = heightAt(s[0], s[1]); if (seen(s[0], y, s[1], 3)) add(number.get(e.part), number.get(`${e.part}:far`) ?? number.get(e.part), s[0], y, s[1], e.size, s[2], s[3], s[4], 0, 0, 0, 0, 0, e.luck, e.trade ?? 1, 0, 0); } }
     pick(); send();
     shots.length = Math.max(shotCount, Math.min(shots.length, 400)); return shotCount;
   }
   // The biggest on the screen get the full model, as many as the budget allows; the colours are always drawn in full.
+  const steps = new Uint16Array(24);
   function pick() {
-    let cut = 24;
-    for (; cut < 90; cut += 6) { let near = 0; for (let i = 0; i < n; i++) if (big[i] > cut) near++; if (near <= NEAR) break; }
+    steps.fill(0); for (let i = 0; i < n; i++) steps[Math.min(23, big[i] / 6 | 0)]++;
+    let cut = 138, near = steps[23]; while (cut > 24 && near + steps[cut / 6 - 1] <= NEAR) near += steps[(cut -= 6) / 6];
     for (let i = 0; i < n; i++) if (big[i] <= cut && !(rough[i * EACH + 13] === TRADE.flag && big[i] > 9)) part[i] = distant[i];
   }
   function send() {
@@ -120,10 +130,9 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   }
   function draw(uniforms, casts) {
     paint.set({ ...uniforms, casts }); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, men);
-    // Shadows are always thrown by the far-off model, so they are counted together with it.
     for (let i = 0; i < names.length; i++) {
       if (!tally[i]) continue;
-      const [first, count] = parts[casts && !names[i].endsWith(':flag') ? names[i].replace(/:(officer|drum|gunner)$/, '') + ':far' : names[i]] ?? parts[names[i]];
+      const [first, count] = casts ? thrown[i] : parts[names[i]];
       for (let k = 0; k < 4; k++) gl.vertexAttribPointer(4 + k, 4, gl.FLOAT, false, EACH * 4, start[i] * EACH * 4 + k * 16);
       gl.drawArraysInstanced(gl.TRIANGLES, first, count, tally[i]);
     }

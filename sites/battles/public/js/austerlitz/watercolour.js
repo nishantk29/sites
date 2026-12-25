@@ -177,7 +177,7 @@ function build(gl, canvas, army, img, redraw) {
     const data = new Float32Array(capacity * 8), buf = buffer(data, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     for (const i of [1, 2]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, (i - 1) * 16); gl.vertexAttribDivisor(i, 1); }
     gl.bindVertexArray(null);
-    const it = { data, n: 0, add(...v) { if (it.n < capacity) data.set(v, it.n++ * 8); }, send() { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, it.n * 8); }, draw() { gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, it.n); } };
+    const it = { data, n: 0, add(a, b, c, d, e, f, g, h) { if (it.n >= capacity) return; const k = it.n++ * 8; data[k] = a; data[k + 1] = b; data[k + 2] = c; data[k + 3] = d; data[k + 4] = e; data[k + 5] = f; data[k + 6] = g; data[k + 7] = h; }, send() { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, it.n * 8); }, draw() { gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, it.n); } };
     if (fill) { fill(it); it.send(); }
     return it;
   };
@@ -246,18 +246,22 @@ function build(gl, canvas, army, img, redraw) {
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
   // Where the player's name tags stand, so place names can keep clear of them.
+  const tagSizes = new WeakMap(); let tagWide = 0, tagEls = null;
   function tagBoxes() {
-    // A tag that has not been placed yet has no transform, so it is skipped for this frame.
-    const boxes = [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => {
-      const at = el.style.transform.match(/[\d.]+/g); if (!at) return null;
-      const [x, y] = at.map(Number);
-      return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7];
-    }).filter(Boolean);
-    return boxes.map((b) => b.map((v) => v * nameRatio));
+    // Sizes are read once for each width of the picture: asking for them every frame makes the browser lay the page out again.
+    if (!tagEls || !tagEls.length || tagWide !== canvas.width) { tagEls = [...canvas.parentNode.querySelectorAll('.tag')]; tagWide = canvas.width; for (const el of tagEls) tagSizes.delete(el); }
+    const boxes = [];
+    for (const el of tagEls) {
+      // A tag that has not been placed yet has no transform, so it is skipped for this frame.
+      const at = !el.hidden && el.style.transform.match(/[\d.]+/g); if (!at) continue;
+      let size = tagSizes.get(el); if (!size || !size[0]) tagSizes.set(el, size = [el.offsetWidth, el.offsetHeight]);
+      boxes.push([(at[0] - 4) * nameRatio, (at[1] - 10) * nameRatio, (size[0] + 8) * nameRatio, ((size[1] + 16) / 0.7) * nameRatio]);
+    }
+    return boxes;
   }
   function letter(m, eye, away) {
     // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
-    words.n = 0; const kept = tagBoxes(), size = (canvas.clientWidth < 600 ? 0.46 : 0.54) * nameRatio;
+    words.n = 0; const kept = tagBoxes(), size = (FW / nameRatio < 600 ? 0.46 : 0.54) * nameRatio;
     for (const l of labels) {
       if (Math.hypot(l.x - eye[0], l.z - eye[2]) > away * 2.1) continue; // far places go unnamed
       const p = project(m, l.x, l.y, l.z); if (!p) continue;
