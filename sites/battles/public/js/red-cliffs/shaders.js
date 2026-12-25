@@ -182,7 +182,7 @@ void main(){
     if(edge>.8){ if(cao) gild=.95; else base=vec3(.22,.1,.04); } else if(abs(vL.y-.5)<.09&&vL.x>.25&&vL.x<.6) gild=cao?0.:.9;
     if(m==13&&k==2) base=mix(base, red*1.4, load);
   } else if(m==4){ // a fighting deck's wall: lacquered boards, a gold rail, and the top cut into merlons
-    base=cao?side*.62:vec3(.34,.17,.05); base=mix(base, base*.8, step(.5,fract(vL.x*11.+vL.z*11.))); gild=step(.8,fract(vL.y*17.))*(cao?.8:.5);
+    base=cao?side*.62:vec3(.34,.17,.05); base=mix(base, base*.8, step(.5,fract(vL.x*11.+vL.z*11.))); gild=step(.8,fract(vL.y*17.))*(cao?.8:.38);
   } else if(m==15){ if(fract(vL.x*24.+vL.z*24.)>.55) discard; base=side*.5; }
   else if(m==6){ base=vec3(.9,.45,.1); glow=1.; }
   else if(m==7){ base=vec3(.42,.33,.14)*(.6+.6*noise(vL.xz*vec2(60.,14.))); }
@@ -222,7 +222,7 @@ void main(){
     vec3 l=lights[i].xyz-vW; float d2=dot(l,l); l*=inversesqrt(d2+.01);
     c+=(base*1.5+.014)*FIRE*pw*max(dot(N,l)*.75+.25,0.)*3.4/(1.+d2*(m>=40&&m<46?.006:.02)); }
   if(k<3&&m!=6){ // lantern light on her own decks, and the fire eating her: seams and scorched patches glow from inside
-    c+=base*vec3(1.4,.6,.2)*vE.w*smoothstep(.5,.1,vL.y)*(cao?1.:.4);
+    c+=base*vec3(1.4,.6,.2)*vE.w*smoothstep(.5,.1,vL.y)*(cao?1.:.25);
     if(burn>0.){ float f=fbm(vec2(vL.x*9.+vL.z*7., vL.y*7.-time*2.2));
       c+=mix(vec3(1.,.16,.01), vec3(1.,.7,.22), f)*(smoothstep(.5,.85,f+vL.y*.2)+ember*(.45+.4*f))*burn*(1.-burn*.35)*1.5; } }
   if(k==3){ c+=vec3(.6,.28,.07)*vE.w*(.8+.2*sin(time*5.+vW.x*3.))*step(.02,vL.y)*(1.-vL.y*1.1);
