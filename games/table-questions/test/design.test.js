@@ -146,3 +146,13 @@ test('sw.js keeps the build-time placeholder (stamped on deploy) and names the G
   assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
   assert.ok(readdirSync('public/fonts').includes('geist-var.woff2'));
 });
+
+test('each level has its own card colour with readable ink, and its own picture', () => {
+  const art = read('public/js/art.js');
+  for (const level of ['warmup', 'stories', 'deeper', 'silly']) {
+    const m = css.match(new RegExp(`\\.qcard\\[data-level="${level}"\\]\\{background:(#[0-9A-F]{6})\\}`));
+    assert.ok(m, level);
+    assert.ok(ratio(light['--f-on-accent'], m[1]) >= 4.5, level);
+    assert.match(art, new RegExp(`\\b${level}: `));
+  }
+});
