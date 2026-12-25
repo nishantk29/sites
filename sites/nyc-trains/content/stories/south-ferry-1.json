@@ -1,0 +1,67 @@
+{
+ "id": "sub:142",
+ "story": [
+  [
+   "The old loop",
+   "The first South Ferry station opened in 1905 on a tight curve, where trains turned around to go back uptown. Only five cars fit at the platform. When trains grew to ten cars, riders at the back had to walk forward. Anyone who didn’t was carried around the loop to Rector Street.",
+   [
+    "nyt09",
+    "ap"
+   ]
+  ],
+  [
+   "A wall in the way",
+   "In 2005 workers digging this station hit a stone wall under Battery Park, and then found three more pieces. The British had built it in the 1700s to protect the tip of Manhattan. One section is now set into the station’s tiled wall. Another is at Castle Clinton in the park.",
+   [
+    "lpc",
+    "mcny"
+   ]
+  ],
+  [
+   "The flood",
+   "This station opened on March 16, 2009. Three years later, Superstorm Sandy filled it with about 15 million gallons of water. The MTA reopened the old loop station in April 2013 so trains could still reach the ferry. Repairs took until June 27, 2017, and cost more than $340 million.",
+   [
+    "ap",
+    "joyce",
+    "nycsub"
+   ]
+  ],
+  [
+   "Trees in glass",
+   "The artists Doug and Mike Starn made a glass wall with the dark shapes of tree branches, based on photographs. A stone mosaic nearby lays a map of old New York over a map of Manhattan today.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt09": [
+   "The New York Times, New Station Opens at South Ferry, 2009",
+   "https://www.nytimes.com/2009/03/17/nyregion/17southferry.html"
+  ],
+  "ap": [
+   "AP News, NYC subway station reopens after Superstorm Sandy flooding, 2017",
+   "https://apnews.com/article/0caa1f0bea4d41edae46849ad38d19d8"
+  ],
+  "lpc": [
+   "NYC Landmarks Preservation Commission archive, Battery Walls, Sherds, and Clay Pipes",
+   "http://s-media.nyc.gov/agencies/lpc/arch_reports/1668.pdf"
+  ],
+  "mcny": [
+   "Museum of the City of New York, The Archaeology of Colonial New York's Battery Wall",
+   "https://blog.mcny.org/2015/12/29/the-archaeology-of-colonial-new-yorks-battery-wall"
+  ],
+  "joyce": [
+   "Dustin Tyler Joyce, Checking out the old South Ferry station",
+   "https://dtjoyce.com/2017/03/24/checking-out-the-old-south-ferry-station-before-it-closes-forever"
+  ],
+  "nycsub": [
+   "nycsubway.org, IRT West Side Line",
+   "https://nycsubway.org/wiki/IRT_West_Side_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, See it split, see it change",
+   "https://mta.info/agency/arts-design/collection/see-it-split-see-it-change"
+  ]
+ }
+}

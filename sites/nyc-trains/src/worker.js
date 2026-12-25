@@ -9,6 +9,9 @@ import { decodeTrips, mergeTrains } from './lib/trips.js';
 import { GBFS, compactInfo, compactStatus } from './lib/bikes.js';
 import stationsFile from '../public/data/stations.json';
 import linesFile from '../public/data/lines.json';
+import routesFile from '../public/data/routes.json';
+import stopPages from './data/station-pages.json';
+import { stationPage } from './lib/station-page.js';
 import names from './data/stop-names.json';
 import { CSP } from './lib/csp.js';
 import { redirectOldHost } from '../../../packages/hosts/hosts.js';
@@ -62,6 +65,7 @@ function route(request, env, ctx) {
   if (url.pathname === '/api/health') return json({ ok: true, now: Math.floor(Date.now() / 1000) }, 0);
   if (url.pathname.startsWith('/api/')) return json({ error: 'not found' }, 0, 404);
   if (url.pathname.startsWith('/line/')) return linePage(request, url, env);
+  if (/^\/learn\/station(s\/.+|\/?|\.html)$/.test(url.pathname)) return stopPage(request, url, env);
   return env.ASSETS.fetch(request);
 }
 
@@ -71,6 +75,26 @@ function linePage(request, url, env) {
   try { key = decodeURIComponent(url.pathname.slice('/line/'.length).replace(/\/+$/, '')); } catch { /* not a line */ }
   if (!LINE_KEYS.has(key)) return env.ASSETS.fetch(new Request(new URL('/no-such-page', url), request));
   return env.ASSETS.fetch(new Request(new URL('/line', url), request));
+}
+
+// /learn/stations/<slug> is one shell (public/learn/station.html) filled in for each stop. The live card links by stop id
+// (/learn/stations/127), which goes on to the slug. The bare shell and unknown stops get the shared 404 page.
+const STOPS = new Map(stopPages.stations.map((s) => [s.slug, s]));
+const STOP_IDS = new Map(stopPages.stations.map((s) => [s.id.replace('sub:', ''), s]));
+const ROUTES = Object.fromEntries(routesFile.routes.filter((r) => r.sys === 'subway').map((r) => [r.id, r]));
+async function stopPage(request, url, env) {
+  const key = url.pathname.replace(/^\/learn\/stations?\/?/, '').replace(/(\.html|\/+)$/, '');
+  if (!key && url.pathname.startsWith('/learn/stations')) return env.ASSETS.fetch(request);
+  if (key === 'index') return env.ASSETS.fetch(request);
+  if (STOP_IDS.has(key)) return Response.redirect(new URL(`/learn/stations/${STOP_IDS.get(key).slug}`, url), 302);
+  const stop = STOPS.get(key);
+  if (!stop) return env.ASSETS.fetch(new Request(new URL('/no-such-page', url), request));
+  // No request headers: a conditional request would be answered 304 for the shell, which is the same for every stop.
+  const shell = await env.ASSETS.fetch(new Request(new URL('/learn/station', url)));
+  if (!shell.ok) return shell;
+  return new Response(stationPage(await shell.text(), stop, { routes: ROUTES, checked: stopPages.checked }), {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate' },
+  });
 }
 
 async function board(request, url, env, ctx) {

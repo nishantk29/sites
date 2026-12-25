@@ -1,0 +1,67 @@
+{
+ "id": "sub:A41",
+ "story": [
+  [
+   "The name",
+   "Jay Street is named for John Jay, the first chief justice of the United States Supreme Court. George Washington picked him for the job in 1789. Jay left the court in 1795 and then became governor of New York.",
+   [
+    "byname",
+    "fjc"
+   ]
+  ],
+  [
+   "The money train",
+   "From 1951 to 2006, a special train carried the subway’s fares here. Guards unloaded it through a door beside the Brooklyn-bound tracks. The cash and tokens went along hidden passages to the Money Room on the second floor of 370 Jay Street, right above the station.",
+   [
+    "untapped",
+    "atlas",
+    "forgotten"
+   ]
+  ],
+  [
+   "The missing $600,000",
+   "One Monday morning in 1979, workers opened the vault in the Money Room and found $600,000 gone. The power had been cut on purpose that Saturday as part of a drill. Extra guards were on duty, but thieves got in anyway.",
+   [
+    "atlas"
+   ]
+  ],
+  [
+   "Two stations joined",
+   "The A, C and F trains stopped at Jay Street, and the R stopped a few steps away at Lawrence Street. From 1933 the two stations had no link. A 175-foot passage joined them on December 10, 2010, and both took the present name.",
+   [
+    "news",
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "byname": [
+   "Brooklyn by Name, by Leonard Benardo and Jennifer Weiss",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "fjc": [
+   "Federal Judicial Center, Jay, John",
+   "http://www.fjc.gov/history/judges/jay-john"
+  ],
+  "untapped": [
+   "Untapped New York, The MTA’s Special Armored Money Train, 2023",
+   "https://www.untappedcities.com/mta-armored-money-train-nyc/"
+  ],
+  "atlas": [
+   "Atlas Obscura, Inside the Brooklyn Building that Held the Subway’s Secrets, 2015",
+   "https://www.atlasobscura.com/articles/inside-the-brooklyn-building-that-held-the-subways-secrets"
+  ],
+  "forgotten": [
+   "Forgotten New York, Secrets of Jay St-MetroTech, 2026",
+   "https://forgotten-ny.com/2026/06/secrets-of-jay-street-metrotech"
+  ],
+  "news": [
+   "New York Daily News, on the new Brooklyn transfer, 2010",
+   "https://www.nydailynews.com/2010/12/10/35000-riders-set-to-use-new-brooklyn-transfer-option-between-several-lines"
+  ],
+  "mta": [
+   "MTA, Welcome to the New Jay Street/MetroTech Station, 2010",
+   "https://web.archive.org/web/20200129145145/http://www.mta.info/news/2010/12/10/welcome-new-jay-streetmetrotech-station"
+  ]
+ }
+}

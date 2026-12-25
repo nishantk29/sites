@@ -1,0 +1,43 @@
+{
+ "id": "sub:D14",
+ "story": [
+  [
+   "Trains facing both ways",
+   "Two platforms sit here, one above the other. Downtown trains use the upper one and uptown trains use the lower one. On each platform, the E stops on one side and the B and D stop on the other. The trains on the two sides run in opposite directions.",
+   [
+    "nut",
+    "wiki"
+   ]
+  ],
+  [
+   "Half a station",
+   "The E side opened first, on August 19, 1933. The other side had to wait more than seven years for its trains. The Sixth Avenue subway finally opened at 12:01 a.m. on December 15, 1940, 13 minutes after Mayor La Guardia cut a red, white and blue ribbon.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "Under two subways",
+   "The platforms lie three staircases below the street, because the tracks have to pass under other subways. One line runs under Broadway and another under Seventh Avenue. This station is beneath both. You can see one of the crossings in the ceiling and the columns.",
+   [
+    "nut",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nut": [
+   "The SubwayNut, 7 Avenue (B, D, E)",
+   "https://subwaynut.com/ind/7b/index.php"
+  ],
+  "wiki": [
+   "Wikipedia, Seventh Avenue station (IND lines)",
+   "https://en.wikipedia.org/wiki/Seventh_Avenue_station_(IND_lines)"
+  ],
+  "nyt": [
+   "New York Times, New subway line on 6th Ave. opens at midnight, 1940",
+   "https://nytimes.com/1940/12/15/archives/new-subway-line-on-6th-ave-opens-at-midnight-fete-mayor-and-2000.html"
+  ]
+ }
+}

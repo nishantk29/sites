@@ -1,0 +1,51 @@
+{
+ "id": "sub:F09",
+ "story": [
+  [
+   "The old name",
+   "Until 2011 this stop was called 23rd Street-Ely Avenue. That was the same street twice. Ely Avenue became 23rd Street under a plan from 1915 to give Queens streets numbers. The subway still used both names when the station opened in 1939.",
+   [
+    "gazette",
+    "wiki"
+   ]
+  ],
+  [
+   "Six years late",
+   "The line through here opened in 1933, but the city left this stop unfinished, and trains passed it by. In 1936 the city decided to add the tile and stairs because more businesses and factories were moving into the area. The doors opened to riders on August 28, 1939.",
+   [
+    "wiki",
+    "struct"
+   ]
+  ],
+  [
+   "Clay on the walls",
+   "Frank Olt made four big murals for the station in 1992 from clay and mosaic. They show pieces of buildings, such as archways and a Greek temple. In the long passage to the G, Elizabeth Murray’s bright mosaics from 2001 show giant steps and rising suns.",
+   [
+    "olt",
+    "murray"
+   ]
+  ]
+ ],
+ "sources": {
+  "gazette": [
+   "Queens Gazette, 23rd Street-Ely Station Becomes Court Square, 2011",
+   "https://www.qgazette.com/articles/23rd-street-ely-station-becomes-court-square"
+  ],
+  "wiki": [
+   "Wikipedia, Court Square-23rd Street station",
+   "https://en.wikipedia.org/wiki/Court_Square%E2%80%9323rd_Street_station"
+  ],
+  "struct": [
+   "Structurae, 45th Road-Court House Square station",
+   "https://structurae.net/en/structures/45th-road-court-house-square-subway-station-flushing-line"
+  ],
+  "olt": [
+   "MTA Arts & Design, Temple Quad Reliefs",
+   "https://mta.info/agency/arts-design/collection/temple-quad-reliefs"
+  ],
+  "murray": [
+   "MTA Arts & Design, Stream",
+   "https://mta.info/agency/arts-design/collection/stream"
+  ]
+ }
+}

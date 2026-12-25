@@ -512,8 +512,6 @@ async function sortNearest() {
 }
 
 // ---------- the map's station panel ----------
-// Stations with a story under /learn/stations/. A test keeps this in step with content/stations/.
-const STORIES = { 'sub:127': 'times-sq', 'sub:631': 'grand-central', 'sub:635': 'union-sq' };
 
 function renderDetail() {
   const box = $('map-detail');
@@ -534,7 +532,8 @@ function renderDetail() {
   const close = `<button type="button" class="nk-btn nk-btn--secondary icon-only" data-detail-close aria-label="Close ${esc(name)}" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
   const st = state.stations.get(detail.id);
   const trip = st ? tripBlock({ lat: st.lat, lon: st.lon, name: st.name }, esc) : '';
-  const story = STORIES[detail.id] ? `<p class="detail-link"><a href="/learn/stations/${STORIES[detail.id]}">Read the story of ${esc(name)}</a></p>` : '';
+  // Every subway stop has a page; the Worker turns the stop id into its address (test/unit/learn.test.js).
+  const story = detail.id.startsWith('sub:') ? `<p class="detail-link"><a href="/learn/stations/${esc(detail.id.slice(4))}">The history of ${esc(name)}</a></p>` : '';
   const foot = `${story}<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--primary'}" data-detail-toggle ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove stop' : 'Add stop'}</button>${full ? `<p class="note">You can save up to ${MAX_STOPS} stops. Remove one to add another.</p>` : ''}</div>${trip}`;
   const was = document.activeElement;
   const key = was && box.contains(was) ? (was.dataset.expand ? ['expand', was.dataset.expand] : was.hasAttribute('data-detail-toggle') ? ['detail-toggle', ''] : null) : null;
