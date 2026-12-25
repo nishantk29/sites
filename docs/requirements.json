@@ -2322,6 +2322,15 @@
       "check": "scripts/layout-check.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-260",
+      "rule": "City Hall Explained draws each featured plan as it stands today: a gate is open only with a yes on record that links to its source, unconfirmed says so, tries look different, and the date checked is shown (data in sites/promise-tracker/data/guide/status.json)",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
