@@ -1,7 +1,7 @@
 // Draws the jointed puppets of figures.js on the graphics card. The bones are worked out in the vertex shader from two or
 // three drawn poses, a stride and a fall; each part is then one painted stroke, shaded and outlined in ink by the fragment
 // shader, so a figure is as sharp close up as it is far away. Everything is seen at the painter's fixed tilt, not the camera's.
-import { PARTS, dyeTable } from './figures.js';
+import { PARTS, SLOTS, dyeTable } from './figures.js';
 import { POSES } from './moves.js';
 
 export const FIGURE = 28; // numbers per figure, in the order of the attributes i0 to i6 below
@@ -46,7 +46,7 @@ vec3 man(int j,vec3 p){
   if(j==2) return chest(vec3(0,35,0))+rx(ry(p,twist*.4+i5.z),lean*.55+nod);
   if(j==15) return vec3(0,hipY,0)+p;
   if(j>=3&&j<=6){ int s=(j-3)%2; vec3 f=(s==0?fL:fR)+vec3(0,5,0),k=bend(socket(s),f,23.,21.,vec3(s==0?.25:-.25,0,1)); return (j<5?k:f)+p; }
-  if(j==14){ float l=texelFetch(dye,ivec2(20,int(i4.x)),0).z*255.; vec3 f=(fL+fR)*.5; return vec3(0,max(hipY-l*(1.-.25*step(.5,abs(lean))),l>40.?2.:-9.),f.z*.3+lean*4.)+p; }
+  if(j==14){ float l=texelFetch(dye,ivec2(${SLOTS.length},int(i4.x)),0).z*255.; vec3 f=(fL+fR)*.5; return vec3(0,max(hipY-l*(1.-.25*step(.5,abs(lean))),l>40.?2.:-9.),f.z*.3+lean*4.)+p; }
   vec3 l=hL,r=hR,el=bend(chest(vec3(14,30,0)),l,21.,21.,vec3(.55,-1,-.5)),er=bend(chest(vec3(-14,30,0)),r,21.,21.,vec3(-.55,-1,-.5));
   if(j==7) return el+p; if(j==8) return er+p; if(j==9) return l+p; if(j==10) return r+p;
   bool carries=i4.y==14.||i4.y==13.; vec3 y=j==11?w:carries?normalize(vec3(.2,.95,.3)):w; vec3 x=normalize(cross(y,vec3(.001,.3,1))),z=cross(x,y);
@@ -78,7 +78,7 @@ float th; vec3 paint(vec3 p){ float c=cos(th),s=sin(th); p.y*=1.12; float near=p
 const FIGURE_VS = HEAD + BONES + `
 out vec2 q; out float hy; flat out vec4 form; flat out vec4 dyeA; flat out vec4 wear; flat out vec4 mood; flat out vec2 side;
 void main(){
-  int row=int(i4.x),when=int(jt.w),tool=int(i4.y); vec4 how=texelFetch(dye,ivec2(20,row),0)*255.; int extra=int(how.w+.5),helm=int(how.x+.5);
+  int row=int(i4.x),when=int(jt.w),tool=int(i4.y); vec4 how=texelFetch(dye,ivec2(${SLOTS.length},row),0)*255.; int extra=int(how.w+.5),helm=int(how.x+.5);
   bool on=when==0||(when<=5&&when==helm)||(when==6&&extra%2==1)||(when==7&&extra>=2)||(when==9&&helm>1&&helm<6)||(when==21&&i6.w>.5)||(when>=10&&when<21&&(when==tool||(when==11&&tool>=12&&tool<=14)));
 #ifdef HORSE
   bool person=int(jt.x)<20; if(when==8) on=true; if((person||when==8)&&i6.y<.5) on=false;

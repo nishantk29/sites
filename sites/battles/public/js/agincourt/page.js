@@ -126,7 +126,7 @@ export function paintField(scale) {
   // Darker, heavier ground in the middle. The standing water and the churned mud are laid over it in ground.js.
   for (let i = 0; i < 420; i++) {
     const x = (rand() + rand() - 1) * 36, z = 2 + (rand() + rand() - 1) * 30, r = 0.4 + rand() * 1.5;
-    g.beginPath(); g.ellipse(x, z, r, r * 0.45, rand() * 0.6 - 0.3, 0, TAU); g.fillStyle = i % 4 ? 'rgba(62,40,27,.3)' : 'rgba(150,116,72,.35)'; g.fill();
+    g.beginPath(); g.ellipse(x, z, r, r * 0.45, rand() * 0.6 - 0.3, 0, TAU); g.fillStyle = i % 4 ? 'rgba(62,40,27,.13)' : 'rgba(150,116,72,.2)'; g.fill();
   }
   // Grass, laid in short strokes with yellow lights, and small flowers near the foot of the page.
   for (let i = 0; i < 9000; i++) {

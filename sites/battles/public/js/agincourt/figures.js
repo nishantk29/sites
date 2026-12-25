@@ -12,7 +12,7 @@ export const mix = (a, b, k) => { const p = channels(a), q = channels(b); return
 
 // --- what each kind wears -------------------------------------------------------------------------------------------
 // A look is one row of the dye table: a colour per slot, then what kind of headgear, badge and skirt.
-export const SLOTS = ['coat', 'sleeve', 'legs', 'shoe', 'glove', 'hood', 'hair', 'belt', 'badge', 'skin', 'steel', 'steelDark', 'wood', 'white', 'gold', 'leg2', 'horse', 'cloth', 'mane', 'black'];
+export const SLOTS = ['coat', 'sleeve', 'legs', 'shoe', 'glove', 'hood', 'hair', 'belt', 'badge', 'skin', 'steel', 'steelDark', 'wood', 'white', 'gold', 'leg2', 'horse', 'cloth', 'mane', 'black', 'yew'];
 const HELM = { bascinet: 1, kettle: 2, hood: 3, bare: 4, crown: 5 };
 const BADGE = { none: 0, cross: 1, lilies: 2, small: 3, quarters: 4 };
 const SKIRT = { short: 15, long: 27, robe: 41 };
@@ -44,7 +44,7 @@ export function dyeTable() {
   for (const kind in LOOKS) { ROW[kind] = rows.length; rows.push(...LOOKS[kind]); }
   const wide = SLOTS.length + 1, data = new Uint8Array(rows.length * wide * 4);
   rows.forEach((l, r) => {
-    const base = { shoe: l.legs, glove: C.skin, hood: C.skin, hair: C.brown, belt: C.brown, skin: C.skin, steel: C.steel, steelDark: C.steelDark, wood: C.tan, white: C.white, gold: C.gold, black: C.black, horse: C.bay, sleeve: l.coat, badge: C.gold, ...l };
+    const base = { shoe: l.legs, glove: C.skin, hood: C.skin, hair: C.brown, belt: C.brown, skin: C.skin, steel: C.steel, steelDark: C.steelDark, wood: C.tan, white: C.white, gold: C.gold, black: C.black, yew: '#c8682a', horse: C.bay, sleeve: l.coat, badge: C.gold, ...l };
     base.leg2 = l.leg2 || l.legs; base.mane = '#2f201a'; base.cloth = l.cloth || base.horse;
     SLOTS.forEach((s, i) => { data.set([...channels(base[s]), base[s] === C.gold ? 255 : base[s] === C.steel ? 128 : 0], (r * wide + i) * 4); });
     data.set([HELM[l.helm] || 4, BADGE[l.arms] || 0, SKIRT[l.long] || 15, (l.bag ? 1 : 0) + (l.cloth ? 2 : 0)], (r * wide + SLOTS.length) * 4);
@@ -88,7 +88,9 @@ function humanParts(mounted) {
     add(J.head, [0, 17, 0], 8.6, J.head, [0, 23, 0], 5, 'steel', { when: WHEN.kettle, nudge: 5 }); add(J.head, [-13, 16, 5], 1.7, J.head, [13, 16, 5], 1.7, 'steel', { when: WHEN.kettle, nudge: 7 });
     add(J.head, [0, 15, -3], 9, J.head, [0, 0, -4], 10.5, 'hood', { when: WHEN.hood, nudge: -3 }); add(J.head, [0, 20, -5], 5, J.head, [3, 14, -17], 2, 'hood', { when: WHEN.hood, nudge: -4 });
     add(J.head, [0, 16, -3], 7.8, J.head, [0, 10, -5], 7, 'hair', { when: WHEN.bare, nudge: -1 });
-    for (const x of [-2.9, 2.9]) add(J.head, [x, 12, 9], 0.75, J.head, [x, 12.1, 9], 0.75, 'black', { when: WHEN.face, shape: 'thread', nudge: 8 });
+    add(J.head, [0, 11.5, 6.5], 1.7, J.head, [0, 9.4, 8.6], 1.5, 'skin', { when: WHEN.face, shape: 'thread', nudge: 7 });
+    for (const x of [-3.2, 3.2]) add(J.head, [x, 13, 6.6], 0.8, J.head, [x, 13.2, 6.6], 0.8, 'black', { when: WHEN.face, shape: 'thread', nudge: 9 });
+    add(J.head, [-1.8, 5.8, 7.2], 0.35, J.head, [1.8, 5.8, 7.2], 0.35, 'black', { when: WHEN.face, shape: 'thread', nudge: 8 });
   }
   // Arrows that found a man and stayed in his coat.
   if (!mounted) for (const [x, y, z] of [[7, 20, 12], [-6, 9, 12]]) add(J.chest, [x, y, z], 0.7, J.chest, [x * 1.5, y + 13, z + 13], 0.7, 'white', { shape: 'thread', when: WHEN.stuck, nudge: 8 });
@@ -105,7 +107,7 @@ function humanParts(mounted) {
   tool(TOOL.staff, [[[0, -30, 0], 1.3, [0, 22, 0], 1.3, 'white']]);
   tool(TOOL.sack, [[[-4, 10, -15], 9, [4, 26, -14], 7, 'wood', J.chest, 0]]);
   const curve = [-1, -0.62, 0, 0.62, 1].map((k) => [0, k * 50, (1 - k * k) * 11 - 6]);
-  for (let i = 0; i < 4; i++) add(J.bow, curve[i], 1.8, J.bow, curve[i + 1], 1.8, 'wood', { shape: 'thread', when: TOOL.bow, nudge: 3 });
+  for (let i = 0; i < 4; i++) add(J.bow, curve[i], 1.8, J.bow, curve[i + 1], 1.8, 'yew', { shape: 'thread', when: TOOL.bow, nudge: 3 });
   for (const k of [0, 4]) add(J.bow, curve[k], 0.35, J.nock, O, 0.35, 'white', { shape: 'thread', when: TOOL.bow, nudge: 2 });
   add(J.nock, O, 0.7, J.hand[0], [0, 3, 10], 0.7, 'white', { shape: 'thread', when: TOOL.drawn, nudge: 5 });
   return out;

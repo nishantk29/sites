@@ -212,7 +212,7 @@ export function create(canvas, army) {
         if (by) { at[0] = by[0] + 0.75; at[1] = by[1] + 0.05; } else place(pose, u, v, at);
         // Carried on the march a banner swings with the step; standing, it stirs; at the end of the day the English ones dip.
         const step = by ? by[2] * Math.sin(by[3] * Math.PI * 2) * 0.07 : 0, dip = unit.side === 'england' ? smooth(clamp((t - 106) / 6)) * 0.16 * (name === 'england' ? 0.3 : 1) : 0;
-        put(`flag/${name}`, at[0], 0, at[1], 0.058, { turn: step + 0.025 * Math.sin(clock * 0.7 + ui + k) - fall * 1.35 - dip, alpha: show * (1 - clamp((fall - 0.8) * 5)), wave: 1 + ui + k });
+        put(`flag/${name}`, at[0], 0, at[1], 0.05, { turn: step + 0.025 * Math.sin(clock * 0.7 + ui + k) - fall * 1.35 - dip, alpha: show * (1 - clamp((fall - 0.8) * 5)), wave: 1 + ui + k });
       });
     });
   }

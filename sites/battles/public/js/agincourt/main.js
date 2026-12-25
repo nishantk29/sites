@@ -12,7 +12,7 @@ const shots = [
   // Over the shoulders of the priests and the English line to the wall of the French, across the wet furrows.
   { x: -2, z: 30, dist: 70, yaw: 0.16, pitch: 0.4, to: { x: 0, z: 26, dist: 66, yaw: -0.04 } },
   // Along the English line as it goes forward, then in beside the archers as the stakes go down.
-  { x: -14, z: 34, dist: 60, yaw: 0.45, pitch: 0.42, to: { x: -29, z: 13, dist: 44, yaw: 1.15, pitch: 0.55 } },
+  { x: -14, z: 34, dist: 60, yaw: 0.45, pitch: 0.42, to: { x: -30, z: 10, dist: 45, yaw: 1.26, pitch: 0.56 } },
   // From the open field, looking west: the archers on the left, the horsemen coming down the wood's edge from the right.
   { x: -31, z: 5, dist: 46, yaw: 1.28, pitch: 0.56, to: { x: -29, z: -1, dist: 52, yaw: 1.12, pitch: 0.54 } },
   { x: -14, z: -9, dist: 54, yaw: 1.0, pitch: 0.54 },

@@ -14,12 +14,12 @@ export function flights(army) {
     const s = u.id.endsWith('West') ? -1 : 1, horse = unit(s < 0 ? 'horseWest' : 'horseEast');
     for (const f of u.figures) for (let n = 0; looseTime(u, f, n) < VOLLEY.to; n++) {
       const at = looseTime(u, f, n), late = at > SHOWN;
-      if (late && rand() > 0.09) continue;
+      if (late && rand() > 0.06) continue;
       const [x, z] = standing(poseAt(u.keys, at), f), lands = at + 1.75;
       const charge = lands > 29.5 && lands < 41 && u.id.startsWith('archers') && rand() < 0.7, aim = charge ? horse : unit(Math.abs(x) < 14 ? 'vanCentre' : s < 0 ? 'vanWest' : 'vanEast');
       const q = poseAt(aim.keys, lands), tx = q.x + (rand() - 0.5) * (q.w + 7), tz = q.z + (rand() - 0.5) * (q.d + 7) + (charge ? 1 : 3.5 * rand());
       const far = Math.hypot(tx - x, tz - z);
-      out.push(x - 0.35 * s, 4.7, z - 0.9, at, tx, 0, tz, 0.75 + far * 0.022, late || rand() < 0.2 ? 1 : 0, rand(), 0, late ? 1 : 0);
+      out.push(x - 0.35 * s, 4.7, z - 0.9, at, tx, 0, tz, 0.75 + far * 0.022, late || rand() < 0.15 ? 1 : 0, rand(), 0, late ? 1 : 0);
     }
   }
   return out;
