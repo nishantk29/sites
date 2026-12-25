@@ -8,18 +8,19 @@ import { height } from './ground.js';
 export const VIEWS = [
   // Morning: low behind Sucre and his staff, the blue lines beyond, the royal army on the face of Condorcunca.
   [0, null, -33, 1.5, 1.52, 3.3, 0.085], [4, null, -30, 2.5, 1.54, 3.4, 0.09], [5.2, null, -72, 0, 1.57, 46, 0.42], [7, null, -70, 0, 1.57, 44, 0.42],
-  [8.4, null, -29, -1, 1.6, 3.5, 0.09], [10, null, -27, -2, 1.62, 3.3, 0.085],
-  // Valdés: from beside the small house, his column coming over the lip of the gully; then between the two lines.
-  [10, null, 5, -8, 1.95, 3.3, 0.1], [17, null, 7, -9, 2.0, 3.1, 0.09], [22, null, 3, -6, 2.05, 3.2, 0.09],
+  [8.4, null, -30, 5, 1.66, 3.5, 0.09], [10, null, -28.5, 5.5, 1.68, 3.3, 0.085],
+  // Valdés: from the end of La Mar's line, his column coming over the lip of the gully past the small house; then
+  // from behind the Peruvians as the two lines fire.
+  [10, null, 7, -3.5, 2.28, 3.3, 0.1], [17, null, 8.5, -4.5, 2.3, 3.1, 0.09], [22, null, 5, -3, 2.2, 3.2, 0.09],
   [26, null, -9, 1, 2.3, 3.4, 0.1], [30, null, -10.5, 2.5, 2.4, 3.3, 0.095],
   // Rubín de Celis: in his battalion's path as it runs in alone, then over the shoulders of Córdova's front rank.
-  [30, 'celis', -20, 3.5, 1.4, 3.1, 0.09], [36, 'celis', -16, 4.5, 1.3, 3, 0.085], [39, null, -14, 23, 1.42, 3.3, 0.1], [44, null, -12.5, 22, 1.36, 3.2, 0.09],
+  [30, 'celis', -17, -3, 1.4, 3.1, 0.09], [36, 'celis', -13, -2.5, 1.4, 3, 0.085], [39, null, -14, 23.5, 1.8, 3.3, 0.1], [44, null, -12.5, 22.5, 1.86, 3.2, 0.09],
   // Córdova: in front of the line as it comes on, the lancers on its flank.
-  [44, 'voltigeros', 19, 5, -1.75, 3.1, 0.08], [50, 'voltigeros', 18, 7, -1.85, 3.1, 0.08], [56.6, 'voltigeros', 16, 9, -2.0, 3.2, 0.085],
+  [44, 'voltigeros', 14, 0, -1.6, 3.1, 0.08], [50, 'voltigeros', 13.5, 1.5, -1.75, 3.1, 0.08], [56.6, 'voltigeros', 12, 3, -2.07, 3.2, 0.085],
   // After the cloth: behind Lara's reserve as it goes in, then by the house as Valdés's men run for the mountain.
   [68, 'vargas', -17, 6, 1.95, 3.3, 0.09], [75, 'vargas', -15, 7, 1.9, 3.2, 0.085], [80, null, 2, -7, 1.75, 3.3, 0.09], [84, null, 5, -9, 1.7, 3.3, 0.085],
   // The end: among the fallen, Canterac riding down to the tent, the mountain over all.
-  [84, null, 12, 12, 1.35, 3.3, 0.1], [92, null, 15, 9, 1.48, 3.2, 0.09], [100, null, 16.5, 6.5, 1.55, 3.2, 0.08],
+  [84, null, 20, 14, 1.3, 3.3, 0.1], [92, null, 26.8, 9, 1.47, 3.2, 0.09], [100, null, 28.4, 5, 1.62, 3.2, 0.08],
 ];
 const smooth = (u) => u * u * (3 - 2 * u), a = [0, 0, 0, 0, 0], b = [0, 0, 0, 0, 0];
 function row(v, t, army, out) {
