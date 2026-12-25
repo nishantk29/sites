@@ -125,6 +125,7 @@ const ALONE_MORE = [
   /bat tinh|\bcuu (toi|voi|em|con|mang)\b|\bngat (xiu|di)|^(?!.*(cuoc|mang|dien|ket noi|may)).*bi ngat\b|(khong|ngung|ngat|kho|het) (con |the )?tho( duoc)?\b(?!.*(mo|gia))|\btu (tu|sat|van)\b|^(?!.*\b(cham|nong|lag|mang|may|dien thoai)\b).*(muon|thich) (duoc )?chet\b|(chan|(khong|chang) (con )?(muon|thiet)( \w+)?) song( nua| tiep)?$|ket lieu|giet (toi|me|con|chet)|\b(nha|bep|phong|xe|quan ao)\b( \w+)? (dang |bi |bi boc |boc )?chay\b(?!.*(cham|nhanh|dien thoai|may|di|den|ve))|hoa hoan|dam chay|boc chay|chet duoi|duoi nuoc|bi (hoc|sac|nghen)\b|dau (\w+ )?(nguc|tim)|(nguc|tim) (\w+ )?dau|tuc nguc|dau tim|dot quy|dien giat|giat dien\b(?! thoai)|bi danh( dap)?$|cuu thuong|chay (rat )?(nhieu )?mau|mau chay|(trom|cuop) (vao|dot nhap|trong) nha|uong thuoc (sau|doc|ngu qua)/, // vi
   /imdat|bayildi|bayilmis|baygin|kendinden gecti|bilinci (kapali|yerinde degil|gitti)|nefes (al(a)?m(iyor|adi)|darligi)|nefesim? (kesil|daral)|^(?!.*oyun).*(kendimi|kendini|canima|beni) (oldur|kiy)|intihar|(olmek|olmeyi) isti|yasamak istem|yangin|^(?!.*(telefon|cihaz|ekran|sarj|isik|lamba|goz|fener)).*\b(ev|mutfak|oda|araba|bina|perde|elbise)\w* (\w+ )?yaniyor|alev aldi|tutustu|boguluyor|boguldu|bogazina|bogazinda|(gogs|gogus|kalb|kalp)\w* (\w+ )?(agri|sanci|sikis|aciyor)|kalp krizi|felc gecir|inme indi|(eve|evimize|iceri) (\w+ )?hirsiz|hirsiz (var|girdi)|cok kan|kan kaybed|kani dur|kanamasi|elektrik carp|cereyan carp|(zehir|hap) icti|zehirlen/, // tr
   /रुग्णवाहिका|अम्बुलन्स|अँब्युलन्स|ॲम्ब्युलन्स|बेशुद्ध|शुद्ध (हरप|नाही)|शुद्धीत नाही|आत्महत्या|जीव (द्याव|देणार|देत|संपव)|(माझ्यावर|आमच्यावर) (\S+ )?हल्ला|(जगायचे|जगावेसे|जगणे) (\S+ )?(नाही|नको)|जगण्यात (\S+ )?अर्थ|मर(ायचे|ावेसे) (आहे|वाट)|(^| )श्वास|दम लाग|गुदमर|घशात.*अडक|^(?!.*(फोन|मोबाइल|चार्जर|दिवा|लाइट|टॉर्च)).*(आग लाग|पेटल|पेट घेत|जळत आहे)|(घर|स्वयंपाकघर)\S* (\S+ )?(आग|पेट|जळ)|बुडत|बुडाल|छाती.*(दुख|दाब|कळ)|हृदयविकार|हार्ट ?अटॅक|पक्षाघात|शॉक (लाग|बस)|(रक्त|रक्तस्राव).*(थांबत नाही|खूप|वाहत)|खूप रक्त|विष (प्याय|घेत|खा)|(चोर|दरोडेखोर) (\S+ )?(घुस|शिर)|घरात (\S+ )?चोर|वाचवा वाचवा/, // mr
+  /అంబులెన్స్|ఆంబులెన్స్|స్పృహ|ఆత్మహత్య|(చచ్చి|చని)పోవాల|చావాల|బతకాలని (\S+ )?(లేదు|అనిపించ)|బతకాలనిపించడం లేదు|ప్రాణం తీసుకో|(ఊపిరి|శ్వాస) (\S+ )?(ఆడ|అంద|తీసుకో|రావడం)|ఉక్కిరి|గొంతు\S* .*(ఇరుక్కు|అడ్డు)|^(?!.*(ఫోన్|మొబైల్|చార్జర్|లైటు|టార్చ్|బ్యాటరీ)).*(నిప్పు|మంటలు|తగలబడ|కాలిపోతో)|(ఇల్లు|ఇంట్లో|ఇంటి|వంటగది|వంటింట్లో) (\S+ )*(మంటలు|నిప్పు|తగలబడ|కాలిపో)|మునిగిపో|(ఛాతీ|ఛాతి|గుండె)\S* (\S+ )*(నొప్పి|పట్టేస)|గుండెపోటు|హార్ట్ ?(ఎ|అ)టాక్|పక్షవాతం|షాక్ (కొట్ట|తగిల)|రక్తం (\S+ )*(ఆగ|కారు|పోతో)|చాలా రక్తం|విషం|దొంగ(లు)? (\S+ )?(ఉన్నా|చొరబడ|వచ్చా|దూర)|చంపేస్తా|చంపుతా|కాపాడండి|రక్షించండి/, // te
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
@@ -137,6 +138,7 @@ const ALONE_MORE = [
   /(\b(nga|xiu|guc)|\b(bi|bo|me|ba|ong|con|chong|vo) te|\bte (cau|nga|nang|o nha|xuong|trong|liet))\b(?!.*(nuoc|dien thoai|man hinh))|khong (\w+ )?(tinh|day)( day)?( duoc)?$|co giat|\bdanh (dap|toi|con|vo|me)\b|nam bat dong/, // vi
   /^(?!.*(suya|telefon|cihaz|arama|internet|sarj|ekran|uygulama|yuzde)).*(\bdustu\b|yigildi|devrildi|vuruyor|uyanmiyor|kalkamiyor|tepki vermiyor|cevap vermiyor$)|nobet geciri|titreyip|dovuyor|bicakla|saldir/, // tr
   /कोसळ|(जिन्यावरून|छतावरून|बाथरूममध्ये|खाली) (\S+ )?पडल|पडली आहे|उठत नाही|जाग येत नाही|(जागा|जागी) होत नाही|झटके|फिट आल|मारहाण|मारत आहे|मारतो|मारते|मारतात|मारून टाक|चाकू|भोसक|हल्ला/, // mr
+  /కుప్పకూల|(మెట్ల|మేడ|బాత్)\S* (\S+ )*పడిపో|పడిపో\S* (\S+ )*లేవ|స్పందించడం లేదు మనిషి|మూర్ఛ|ఫిట్స్|కొడుతున్నా(డు|రు)|కొట్టాడు|చంపేస్తా|చంపుతా|కత్తి|దాడి/, // te
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -162,7 +164,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|फोन|मोबाइल|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|फोन|मोबाइल|ఫోన్|మొబైల్|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -183,6 +185,6 @@ export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
     .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码|mật khẩu|mat khau|mã|şifrem|şifre|sifrem|sifre|parolam|parola|pinim|kodum|パスワード|暗証番号|認証コード)\s*(?:is|es|est|é|adalah|ist|это|là|la|是|は|=|:|：)\s*)\S+/gi, '$1…')
-    .replace(/((?:पासवर्ड|पिन|ओटीपी|कोड)\s*[=:]?\s*)(?=\S*\p{Nd})\S+/gu, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:पासवर्ड|पिन|ओटीपी|कोड|పాస్\u200c?వర్డ్|పిన్|ఓటీపీ|కోడ్)\s*[=:]?\s*)(?=\S*\p{Nd})\S+/gu, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
