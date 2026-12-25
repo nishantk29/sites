@@ -4,7 +4,7 @@
 import { place, poseAt, rng, smooth } from '../engine/timeline.js';
 import { DURATION, ESTIMATES } from './battle.js';
 import { LOOKS, ROW } from './figures.js';
-import { FLAGS, PAGE, PICTURE, SKY, paintField, paintPage, paintPiece, paintSky, pieceCell, woodEdge } from './page.js';
+import { FLAGS, PAGE, PICTURE, SKY, VILLAGES, paintField, paintPage, paintPiece, paintSky, pieceCell, woodEdge } from './page.js';
 import { MAN, STRIDE, figureMove, fresh, posesAt, read, tables } from './moves.js';
 import { FIGURE, rig } from './rig.js';
 import { quiver } from './shafts.js';
@@ -114,6 +114,7 @@ function renderer(canvas) {
 function paintAtlas(q, wide) {
   const jobs = [];
   for (const [name, n] of [['tree', 5], ['castle', 1], ['church', 1], ['house', 2], ['cart', 2], ['crow', 5], ['splash', 3]]) for (let v = 0; v < n; v++) jobs.push([`${name}/${v}`, pieceCell(name), (g) => paintPiece(g, name, v)]);
+  for (const v of VILLAGES) jobs.push([`scroll/${v}`, pieceCell('scroll'), (g) => paintPiece(g, 'scroll', v)]);
   for (const f of FLAGS) jobs.push([`flag/${f}`, pieceCell('flag'), (g) => paintPiece(g, 'flag', f)]);
   jobs.sort((a, b) => b[1].h - a[1].h);
   const pad = 4; let x = pad, y = pad, row = 0;
@@ -147,7 +148,8 @@ function plantWoods() {
     out.push(['tree/' + Math.floor(rand() * 5), px, pz, 0.05 + rand() * 0.02, rand() < 0.5, -0.2 - rand()]);
   }
   out.push(['castle/0', -56, -6, 0.056], ['church/0', 57, 1, 0.056], ['house/0', 50.5, 4.5, 0.05], ['house/1', 61, 6, 0.05, true],
-    ['house/1', -31, 57, 0.05], ['house/0', -23.5, 58.5, 0.05, true], ['cart/0', -14.5, 59.6, 0.05], ['cart/1', 11.5, 60.6, 0.05], ['cart/0', 19.5, 58.4, 0.05, true]);
+    ['house/1', -31, 57, 0.05], ['house/0', -23.5, 58.5, 0.05, true], ['cart/0', -14.5, 59.6, 0.05], ['cart/1', 11.5, 60.6, 0.05], ['cart/0', 19.5, 58.4, 0.05, true],
+    ['scroll/Azincourt', -56, -1, 0.085], ['scroll/Tramecourt', 57, 10.6, 0.085], ['scroll/Maisoncelle', -27, 62.8, 0.085]);
   return out;
 }
 

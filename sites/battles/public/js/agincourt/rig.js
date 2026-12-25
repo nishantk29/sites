@@ -132,7 +132,7 @@ void main(){
   if(dyeA.a>.3){ float g=pow(max(0.,sin(gl_FragCoord.x*.012-gl_FragCoord.y*.02+time*.9)),18.); col+=(dyeA.a>.8?vec3(.55,.45,.2):vec3(.16,.17,.18))*g*(1.-mood.y); }
   // Mud climbs from the feet, in dabs. A painted man who falls loses his colour and keeps his drawing.
   float splash=mood.x*78.-hy+30.*(noise(vec2(q.x*.35+mood.z*50.,hy*.3))-.5); col=mix(col,MUD*(.85+.4*noise(q*.5)),smoothstep(-2.,5.,splash)*.86);
-  col=mix(col,mix(VELLUM,col,.42),mood.y);
+  col=mix(col,mix(VELLUM,col,.56),mood.y);
   col*=mood.z; col=mix(col,mix(INK,INK*1.5,mood.y),bold*smoothstep(-ink-e*.5,-ink+e*.5,d));
   c=vec4(col*day,cover); }`;
 // A shadow of wet earth under each figure, laid before the figures.

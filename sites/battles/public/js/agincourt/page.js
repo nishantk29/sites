@@ -142,8 +142,6 @@ export function paintField(scale) {
   }
   // The road to Calais.
   for (const [w, col] of [[4.2, 'rgba(94,66,42,.7)'], [3.2, '#cbb283'], [0.3, 'rgba(94,66,42,.6)']]) { g.beginPath(); for (let z = foot; z >= hinge; z -= 2) g.lineTo(46 - 0.13 * (z + 30) + Math.sin(z / 14) * 2.4 - 6, z); g.lineWidth = w; g.strokeStyle = col; g.stroke(); }
-  g.font = 'italic 600 3.6px Literata, serif'; g.textAlign = 'center'; g.fillStyle = '#7c1d13'; g.strokeStyle = 'rgba(234,223,196,.75)'; g.lineWidth = 0.9;
-  for (const [t, x, z] of [['Azincourt', -56, -1.2], ['Tramecourt', 56, 10.4], ['Maisoncelle', -27, 62.2]]) { g.strokeText(t, x, z); g.fillText(t, x, z); }
   return c;
 }
 
@@ -235,6 +233,13 @@ const PIECES = {
   } },
   stake: { w: 40, h: 80, ox: 20, oy: 72, paint(g, v) { const x = [0, 8, -8][v]; g.lineCap = 'round'; g.beginPath(); g.moveTo(20, 72); g.lineTo(20 + x, 14); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 3.8; g.strokeStyle = C.tan; g.stroke(); g.lineWidth = 1; g.strokeStyle = C.cream; g.beginPath(); g.moveTo(19, 68); g.lineTo(19 + x, 18); g.stroke(); } },
   arrow: { w: 64, h: 10, ox: 32, oy: 5, paint(g) { g.lineCap = 'butt'; g.lineWidth = 2.6; g.strokeStyle = INK; g.beginPath(); g.moveTo(4, 5); g.lineTo(60, 5); g.stroke(); g.lineWidth = 4; g.strokeStyle = C.white; g.beginPath(); g.moveTo(4, 5); g.lineTo(15, 5); g.stroke(); } },
+  // The name of a village on a scroll that stands beside it, as painters of the time lettered a view.
+  scroll: { w: 190, h: 64, ox: 95, oy: 60, paint(g, name) {
+    const band = new Path2D(); band.moveTo(16, 20); band.quadraticCurveTo(95, 4, 174, 20); band.lineTo(174, 50); band.quadraticCurveTo(95, 34, 16, 50); band.closePath();
+    for (const s of [-1, 1]) { const x = 95 + s * 79, end = poly([[x - s * 10, 26], [x + s * 13, 32], [x + s * 7, 44], [x + s * 13, 58], [x - s * 10, 53]]); g.fillStyle = '#cdb78c'; g.fill(end); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(end); }
+    g.fillStyle = '#efe3c6'; g.fill(band); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(band);
+    g.font = 'italic 600 27px Literata, serif'; g.textAlign = 'center'; g.fillStyle = '#7c1d13'; g.fillText(name, 95, 38);
+  } },
   // A crow: three wing beats, then standing, then with its beak in the ground.
   crow: { w: 90, h: 70, ox: 45, oy: 60, paint(g, v) {
     const ink = '#1d1a22', light = '#5a6080', shape = (pts, col = ink) => { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i += 2) g.quadraticCurveTo(...pts[i], ...pts[(i + 1) % pts.length]); g.closePath(); g.fillStyle = col; g.fill(); };
@@ -256,5 +261,6 @@ const PIECES = {
   } },
 };
 export const FLAGS = Object.keys(ARMS);
+export const VILLAGES = ['Azincourt', 'Tramecourt', 'Maisoncelle'];
 export const pieceCell = (name) => PIECES[name];
 export const paintPiece = (g, name, v) => { g.save(); g.translate(-PIECES[name].ox, -PIECES[name].oy); PIECES[name].paint(g, v); g.restore(); };
