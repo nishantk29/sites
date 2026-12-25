@@ -1,6 +1,6 @@
 // Power in glass: the name and the menu are glass fuses with copper ends, and the page ends on a line of green glass insulators.
 // Thick glass turns what is behind it upside down, so each one holds the hills and towers the wrong way up.
-import { mountGlass, night, sheet } from '../ds/js/glass.js';
+import { above, mountGlass, night, sheet } from '../ds/js/glass.js';
 mountGlass({ round: 8, caps: 9, tint: () => (night() ? [0.05, 0.22, 0.18, 0.9] : [0.05, 0.27, 0.22, 0.94]) });
 
 const FS = `precision highp float;uniform sampler2D pic;uniform vec2 size;uniform float dpr,at,many,dark;
@@ -58,18 +58,12 @@ function country(w, h, dark) {
 
 const canvas = document.createElement('canvas'); canvas.className = 'nk-foot__art'; canvas.setAttribute('aria-hidden', 'true'); const foot = document.querySelector('.nk-foot'); foot.prepend(canvas);
 const art = sheet(canvas, FS, ['size', 'dpr', 'at', 'many', 'dark']), still = matchMedia('(prefers-reduced-motion: reduce)');
-// The sky fades into whatever colour the page ends on, which differs from page to page.
-function above() {
-  let tone = ''; const clear = /^rgba\(.*, 0\)$|^transparent$/;
-  for (let e = foot.previousElementSibling; e; e = [...e.children].findLast((n) => n.offsetHeight)) { const c = getComputedStyle(e).backgroundColor; if (!clear.test(c)) tone = c; }
-  canvas.style.backgroundColor = tone || getComputedStyle(document.body).backgroundColor;
-}
 let W = 0, H = 0, inView = false, raf = 0, was = null, spot = 0.5, goal = 0.5;
 // The current is where you have scrolled to: it runs along the wire as the end of the page comes up, and rests in the middle.
 function draw() {
   raf = 0; if (!W || !inView) return; const r = canvas.getBoundingClientRect(), up = Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + 130)));
   const to = still.matches ? 0.5 : goal === 0.5 ? up * 1.2 - 0.5 : goal; spot += (to - spot) * (still.matches ? 1 : 0.18);
-  const dark = night(); if (dark !== was) { was = dark; above(); art.picture(country(W, H, dark)); art.gl.uniform1f(art.U.dark, dark ? 1 : 0); }
+  const dark = night(); if (dark !== was) { was = dark; above(canvas, foot); art.picture(country(W, H, dark)); art.gl.uniform1f(art.U.dark, dark ? 1 : 0); }
   art.gl.uniform1f(art.U.at, spot); art.draw(); if (Math.abs(to - spot) > 0.002) ask();
 }
 function ask() { raf ||= requestAnimationFrame(draw); }
