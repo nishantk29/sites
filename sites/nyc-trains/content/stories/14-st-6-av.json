@@ -1,0 +1,37 @@
+{
+ "id": "sub:D19",
+ "story": [
+  [
+   "The trains behind the wall",
+   "Another railroad runs behind the platform wall. PATH trains had used this stretch of Sixth Avenue since 1908, so the subway was fitted around them. Its two platforms stand on either side of the PATH station, which had to be rebuilt to make room.",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ],
+  [
+   "Doors on the left",
+   "Most subway stations with a platform on each side have the tracks in the middle. Here the tracks are on the outside, because PATH fills the middle. That is why train doors open on the left in both directions. The B and D trains pass by unseen on a lower level.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Testing new lights",
+   "In 1947 the city took out the old light bulbs here and put in fluorescent tubes. It was a test, to see if they could make subway stations brighter.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycsubway": [
+   "nycsubway.org, IND 6th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_6th_Avenue_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 14th Street/Sixth Avenue station",
+   "https://en.wikipedia.org/wiki/14th_Street/Sixth_Avenue_station"
+  ]
+ }
+}

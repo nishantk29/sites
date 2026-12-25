@@ -1,0 +1,52 @@
+{
+ "id": "sub:A27",
+ "story": [
+  [
+   "The first rider",
+   "This station opened just after midnight on September 10, 1932. The first person through the turnstiles was Billy Reilly, who was 7. Officials gave him a good place in line because he was born on March 14, 1925, the day digging began for the line.",
+   [
+    "nys"
+   ]
+  ],
+  [
+   "The bus terminal",
+   "The station is older than the bus terminal in its name. In September 1950 the city approved a ramp, 30 feet wide, to join the subway to the new Port Authority terminal. It was to cost $100,000.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The lost platform",
+   "A second platform was built below the downtown side, then left unfinished for years. From September 1959, special trains ran from it to Aqueduct Racetrack. That service ended in 1981. By January 2010, workers were demolishing the platform to make way for the 7 train’s extension to 34th Street.",
+   [
+    "brennan",
+    "wiki"
+   ]
+  ],
+  [
+   "Marbles on the wall",
+   "Look for giant glass marbles in a mosaic by Lisa Dinhofer, finished in 2003. It covers one big wall and two side walls, 44 feet in all. A painted-looking gold frame surrounds the main wall, and the marbles seem to float in space.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nys": [
+   "nycsubway.org, 1932 newspaper report of the opening night",
+   "https://www.nycsubway.org/wiki/Gay_Midnight_Crowds_Rides_First_Trains_in_New_Subway_(1932)"
+  ],
+  "wiki": [
+   "Wikipedia, 42nd Street-Port Authority Bus Terminal station",
+   "https://en.wikipedia.org/wiki/42nd_Street%E2%80%93Port_Authority_Bus_Terminal_station"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: 42 St lower level",
+   "http://www.columbia.edu/~brennan/abandoned/42st.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Losing My Marbles",
+   "https://mta.info/agency/arts-design/collection/losing-my-marbles"
+  ]
+ }
+}

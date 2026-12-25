@@ -1,6 +1,6 @@
 {
   "sites/manuals": ["/", "/search?q=flx4", "/search?q=zzqq", "/brands", "/b/pioneer-dj", "/m/pioneer-dj/ddj-flx4", "/settings", "/help"],
-  "sites/nyc-trains": ["/", "/help", "/line/F", "/line/A", "/learn/", "/learn/trains", "/learn/systems", "/learn/history", "/learn/how", "/learn/stations/", "/learn/stations/times-sq"],
+  "sites/nyc-trains": ["/", "/help", "/line/F", "/line/A", "/learn/", "/learn/trains", "/learn/systems", "/learn/history", "/learn/how", "/learn/stations/", "/learn/stations/times-sq", "/learn/stations/avenue-x"],
   "sites/power": ["/", "/grid/", "/grid/wires/", "/grid/connect/", "/cost/compare/", "/cost/", "/cost/invest/", "/keep/", "/keep/dispatch/", "/run/", "/run/together/", "/tech/", "/words/", "/how/", "/how/solar/", "/help/", "/settings/"],
   "sites/promise-tracker": ["/", "/policies/free-buses/", "/policies/climate/", "/government/budget/", "/government/council/", "/about/", "/credits/"],
   "sites/reelmap": ["/", "/about", "/search?q=dune", "/settings"],

@@ -1,0 +1,46 @@
+{
+ "id": "sub:724",
+ "story": [
+  [
+   "Under the library",
+   "The New York Public Library was already standing when this station was dug. Workers had to prop up the building and carry its foundation deeper. One entrance on 42nd Street went through the library’s own railing, and it was designed to match the building.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "Five years of digging",
+   "The subway builders took over part of Bryant Park on June 2, 1922. They put up a tight board fence to hide the work and stayed until July 5, 1927. Trains had started stopping here on March 22, 1926.",
+   [
+    "newyorker",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The end of the line",
+   "For almost a year this was the last stop for trains from Queens. Then the tunnel reached Times Square on March 14, 1927. The station’s decoration is simple. Look for the number 5 in the band of tile along the wall.",
+   [
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 42nd Street-Bryant Park/Fifth Avenue station",
+   "https://en.wikipedia.org/wiki/42nd_Street%E2%80%93Bryant_Park_station"
+  ],
+  "nyt": [
+   "The New York Times, Queens Tube Trains to 5th Av. in March, 1926",
+   "https://www.nytimes.com/1926/02/21/archives/queens-tube-trains-to-5th-av-in-march-subway-extension-completed.html"
+  ],
+  "newyorker": [
+   "The New Yorker, Park’s Progress, 1936",
+   "https://www.newyorker.com/magazine/1936/04/25/parks-progress"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT Flushing Line",
+   "https://nycsubway.org/wiki/IRT_Flushing_Line"
+  ]
+ }
+}

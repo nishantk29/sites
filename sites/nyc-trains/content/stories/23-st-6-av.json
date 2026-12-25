@@ -1,0 +1,59 @@
+{
+ "id": "sub:D18",
+ "story": [
+  [
+   "The older station inside",
+   "The Hudson and Manhattan Railroad, now called PATH, was here first. Its 23rd Street station opened on June 15, 1908. When the city dug the Sixth Avenue subway in the 1930s, it had to rebuild that station to make room, because both were to sit at the same depth. The subway opened on December 15, 1940.",
+   [
+    "wiki",
+    "path"
+   ]
+  ],
+  [
+   "Behind the wall",
+   "The PATH station is just behind the walls across the tracks. Its two tracks and platforms sit in the middle, with the subway on both sides. To reach a PATH train, riders walk down and pass under the subway tracks, then climb back up.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Room for more",
+   "The B and D run in deeper tunnels below all of this and do not stop. Those tunnels, in use since 1967, are round. Right under this station they turn square. The builders left space there in case the city ever wants to add platforms.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Dogs in raincoats",
+   "The dogs on the walls are Weimaraners named Flo and Topper. William Wegman, who has lived and worked nearby for decades, dressed them in ordinary clothes and took their pictures. A studio turned the photographs into 11 glass mosaics, which went up in 2018.",
+   [
+    "art",
+    "sixsqft"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 23rd Street station (IND Sixth Avenue Line)",
+   "https://en.wikipedia.org/wiki/23rd_Street_station_(IND_Sixth_Avenue_Line)"
+  ],
+  "path": [
+   "Wikipedia, 23rd Street station (PATH)",
+   "https://en.wikipedia.org/wiki/23rd_Street_station_(PATH)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 6th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_6th_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Stationary Figures",
+   "https://www.mta.info/agency/arts-design/collection/stationary-figures"
+  ],
+  "sixsqft": [
+   "6sqft, Wegman murals cheer up reopened 23rd St station, 2018",
+   "https://www.6sqft.com/william-wegmans-famous-dog-murals-cheer-up-the-newly-reopened-23rd-street-f-m-station"
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "id": "sub:F15",
+ "story": [
+  [
+   "The name",
+   "The De Lancey family owned a large farm here in the 1700s. James De Lancey laid out some of the streets and named Essex Street after the English county. He sided with Britain in the Revolution, so New York took his land and sold it off. The street names stayed.",
+   [
+    "leshp",
+    "essex",
+    "lpc"
+   ]
+  ],
+  [
+   "The hidden trolley station",
+   "Behind the Brooklyn-bound side of the J, M and Z platforms is an empty trolley station. It opened in May 1908. Trolleys came over the Williamsburg Bridge from Brooklyn, turned around on one of eight loops and went back. The last one ran in December 1948.",
+   [
+    "brennan",
+    "trolley",
+    "wiki"
+   ]
+  ],
+  [
+   "The park that stalled",
+   "In 2011 Dan Barasch and James Ramsey were behind a plan to turn the old trolley station into an underground park called the Lowline. They planned to pipe in sunlight so plants could grow. They could not raise enough money, and in February 2020 the project was put on hold.",
+   [
+    "ny1",
+    "sixsqft",
+    "trolley"
+   ]
+  ],
+  [
+   "Fish and cherry trees",
+   "Ming Fay’s glass mosaics from 2004 show giant shad, a fish once common in New York’s waters. Another wall shows cherry trees. They recall the De Lancey farm, which had a cherry orchard where Orchard Street is now.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "leshp": [
+   "Lower East Side History Project, The Lower East Side Before, During, and After the Revolution, 2026",
+   "https://www.leshp.org/blog/the-lower-east-side-before-during-and-after-the-revolution"
+  ],
+  "essex": [
+   "Wikipedia, Essex Street",
+   "https://en.wikipedia.org/wiki/Essex_Street"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission archive, 97 Orchard Street archaeology report",
+   "http://s-media.nyc.gov/agencies/lpc/arch_reports/1382.pdf"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Williamsburg Bridge Railway terminal",
+   "http://www.columbia.edu/~brennan/abandoned/willb.html"
+  ],
+  "trolley": [
+   "Wikipedia, Williamsburg Bridge Trolley Terminal",
+   "https://en.wikipedia.org/wiki/Williamsburg_Bridge_Trolley_Terminal"
+  ],
+  "wiki": [
+   "Wikipedia, Delancey Street/Essex Street station",
+   "https://en.wikipedia.org/wiki/Delancey_Street%E2%80%93Essex_Street_station"
+  ],
+  "ny1": [
+   "NY1, Low on Cash, the Lowline Park Is on Hold, 2020",
+   "https://ny1.com/nyc/all-boroughs/news/2020/02/22/low-on-cash--the-lowline-park-is-on-hold"
+  ],
+  "sixsqft": [
+   "6sqft, The Lowline goes into dormancy as funds dry up, 2020",
+   "https://www.6sqft.com/the-lowline-goes-into-dormancy-as-funds-dry-up"
+  ],
+  "art": [
+   "MTA Arts & Design, Shad Crossing, Delancey Orchard",
+   "https://www.mta.info/agency/arts-design/collection/shad-crossing-delancey-orchard"
+  ]
+ }
+}

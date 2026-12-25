@@ -1,0 +1,66 @@
+{
+ "id": "sub:G11",
+ "story": [
+  [
+   "Slattery Plaza",
+   "The signs in the wall tiles say “Slattery Plaza” under the station’s name. That was the big crossing above, where Queens Boulevard met Woodhaven Boulevard. A small group of stores stood there in the 1930s and 1940s. It disappeared when the Long Island Expressway was built.",
+   [
+    "nut",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "The colonel",
+   "John R. Slattery was an Army engineer who helped build the city’s own subway. He died on September 23, 1932, at 55, less than two weeks after its first line opened. The New York Times blamed overwork. The plaza was named in his honor, and this station opened four years later.",
+   [
+    "nyt",
+    "army",
+    "wiki",
+    "ind"
+   ]
+  ],
+  [
+   "A forest of columns",
+   "Nine columns on the mezzanine are wrapped in iron, steel and thick glass. Pablo Tauler made them in 1996 to remember the Lost Battalion, a group of World War I soldiers who were mostly New Yorkers. The shapes suggest the Argonne Forest, where they fought.",
+   [
+    "art",
+    "cat"
+   ]
+  ]
+ ],
+ "sources": {
+  "nut": [
+   "The SubwayNut, Woodhaven Blvd (M, R)",
+   "http://subwaynut.com/ind/woodhavenr/index.php"
+  ],
+  "fny": [
+   "Forgotten New York, Slattery Plaza",
+   "https://forgotten-ny.com/2024/03/slattery-plaza-rego-park"
+  ],
+  "wiki": [
+   "Wikipedia, Woodhaven Boulevard station (IND Queens Boulevard Line)",
+   "https://en.wikipedia.org/wiki/Woodhaven_Boulevard_station_(IND_Queens_Boulevard_Line)"
+  ],
+  "nyt": [
+   "New York Times, Col. Slattery obituary, September 24, 1932",
+   "https://www.nytimes.com/1932/09/24/archives/col-j-ft-slattery-dies-in-his-sleep-famous-engineer-is-victim-of.html"
+  ],
+  "army": [
+   "US Army Corps of Engineers, The Pacific Connection, 2005",
+   "https://www.poh.usace.army.mil/Portals/10/docs/pacificconnection/PC%20V39N02%202005-Su.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, In Memory of the Lost Battalion",
+   "https://www.mta.info/agency/arts-design/collection/in-memory-of-the-lost-battalion"
+  ],
+  "cat": [
+   "Untapped New York, NYC subway art: B, D, F, M lines",
+   "https://www.untappedcities.com/nyc-subway-art-b-d-f-m-lines"
+  ],
+  "ind": [
+   "Wikipedia, Canal Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/Canal_Street_station_(IND_Eighth_Avenue_Line)"
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "sub:G05",
+ "story": [
+  [
+   "Named after beavers",
+   "Jamaica, Queens, has nothing to do with the island. The name comes from Jameco, a Lenape word for the beavers that lived near Jamaica Bay. The Dutch called the town Rustdorp, or “rest town.” The English changed the name in the 1600s.",
+   [
+    "parks",
+    "nyt"
+   ]
+  ],
+  [
+   "From above to below",
+   "Elevated trains used to run above Jamaica Avenue. Three stops in downtown Jamaica closed in September 1977, and the tracks there were torn down. The subway that replaced them did not open until December 11, 1988, eleven years later.",
+   [
+    "mass",
+    "trb"
+   ]
+  ],
+  [
+   "The blue sculpture",
+   "Look above the entrance for a big painted aluminum oval by Sam Gilliam, made in 1991. Its colors match the subway lines that stop here, with extra blue. Gilliam said it made him think of movement and speed.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A new name",
+   "In October 2026 the MTA swapped the street names Parsons and Archer for York College, which is a short walk away. About 80 percent of the college’s students use public transportation.",
+   [
+    "mta",
+    "york"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Jamaica Playground historical sign",
+   "https://www.nycgovparks.org/parks/Q301/history"
+  ],
+  "nyt": [
+   "The New York Times, What Is Jamaica, Queens, Named After?, 2014",
+   "https://www.nytimes.com/2014/07/06/nyregion/what-is-jamaica-queens-named-after.html"
+  ],
+  "mass": [
+   "Mass Transit magazine, on the Archer Avenue extension, 2024",
+   "https://www.masstransitmag.com/rail/blog/55250675/op-ed-happy-26th-anniversary-nyc-transit-archer-avenue-subway-extension-opening"
+  ],
+  "trb": [
+   "Transportation Research Record, on the Archer Avenue line, 1990",
+   "https://onlinepubs.trb.org/Onlinepubs/trr/1990/1266/1266-020.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Jamaica Center Station Riders, Blue",
+   "https://www.mta.info/agency/arts-design/collection/jamaica-center-station-riders-blue"
+  ],
+  "mta": [
+   "MTA press release, October 23, 2026",
+   "https://www.mta.info/press-release/mta-unveils-station-renaming-jamaica-center-york-college-station"
+  ],
+  "york": [
+   "York College, news item, October 2026",
+   "https://www.york.cuny.edu/news/2026/york-college-is-officially-on-the-map-literally"
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "sub:R28",
+ "story": [
+  [
+   "Built as a tube",
+   "Trains first stopped here on August 1, 1920, the day the tunnel under the East River to Whitehall Street opened. The tracks have to dive below the river, so the station is deep. Builders bored it as two round tubes, which is why the walls beside the tracks curve.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Elevators from the start",
+   "The station is so deep that the engineers planned elevators for the Clinton Street end. The latest pair opened in June 2023. They replaced machines that had run for more than 50 years. That entrance was shut for 13 months while crews did the work.",
+   [
+    "plan",
+    "mta"
+   ]
+  ],
+  [
+   "Pictures in tile",
+   "Small mosaics of Borough Hall are set in the colored band along the platform walls. At the Montague and Clinton Street entrance, another mosaic shows the Church of the Holy Trinity and its stained glass. The real church is right up the steps.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The other Court Street",
+   "The New York Transit Museum is inside a different Court Street station nearby. That one opened in 1936 and closed in 1946 because hardly anyone used it. In 1976 it became a museum, for a show meant to last two months.",
+   [
+    "museum",
+    "brennan"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Borough Hall/Court Street station",
+   "https://en.wikipedia.org/wiki/Court_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Court Street (R)",
+   "https://subwaynut.com/ct/courtm/index.php"
+  ],
+  "plan": [
+   "nycsubway.org, Brooklyn Approaches to Downtown Tubes (1917)",
+   "https://www.nycsubway.org/wiki/Brooklyn_Approaches_to_Downtown_Tubes_(1917)"
+  ],
+  "mta": [
+   "MTA, Modern Elevators Now Open at Court St Station, 2023",
+   "https://www.mta.info/press-release/mta-announces-modern-elevators-now-open-court-st-station-brooklyn"
+  ],
+  "fny": [
+   "Forgotten New York, Day in Court Street BMT station",
+   "https://forgotten-ny.com/2008/01/day-in-court-street-bmt-station"
+  ],
+  "museum": [
+   "New York Transit Museum, Our Journey",
+   "https://www.nytransitmuseum.org/our-journey"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Court St",
+   "https://www.columbia.edu/~brennan/abandoned/court.html"
+  ]
+ }
+}

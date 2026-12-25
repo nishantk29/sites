@@ -1,0 +1,72 @@
+{
+ "id": "sub:636",
+ "story": [
+  [
+   "Beavers on the walls",
+   "The blue tile plaques show a beaver because of John Jacob Astor, whose name is on the street above. He began to make his fortune by trading furs, above all beaver skins. The station opened on October 27, 1904, with the first subway.",
+   [
+    "lpc",
+    "nps",
+    "nycs"
+   ]
+  ],
+  [
+   "The library door",
+   "On the downtown side, outside the turnstiles, a blocked doorway has “Clinton Hall” carved in the marble above it. It once led straight into the Mercantile Library, which held more than 120,000 books. White tile fills the doorway now.",
+   [
+    "atlas",
+    "nps"
+   ]
+  ],
+  [
+   "The iron kiosk",
+   "In 1959, a company was hired to remove the old iron entrances here, because they blocked drivers’ view of people walking. The kiosk on the uptown side is a copy from the 1980s. Its architect had photographed the originals as a student next door at Cooper Union.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "Beavers or rats?",
+   "The colored panels from the 1980s are by Milton Glaser, who designed the I ♥ New York logo. He enlarged bits of the old tile patterns and mixed them up like a puzzle. His first plan had big beavers, but it was turned down because they looked too much like rats.",
+   [
+    "mta",
+    "vp"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, IRT subway stations report, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT East Side Line",
+   "https://www.nycsubway.org/wiki/IRT_East_Side_Line"
+  ],
+  "atlas": [
+   "Atlas Obscura, The Forgotten Entrance to Clinton Hall",
+   "https://www.atlasobscura.com/places/the-forgotten-entrance-to-clinton-hall-new-york-new-york"
+  ],
+  "nps": [
+   "National Register of Historic Places, Astor Place Subway Station, 2004",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001013.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Astor Place station",
+   "https://en.wikipedia.org/wiki/Astor_Place_station"
+  ],
+  "nyt": [
+   "The New York Times, 2 Subway Projects, 2 Outcomes, 1986",
+   "https://www.nytimes.com/1986/10/18/nyregion/2-subway-projects-2-outcomes.html"
+  ],
+  "mta": [
+   "MTA Arts & Design, Milton Glaser at Astor Place",
+   "https://www.mta.info/agency/arts-design/collection/untitled-glaser-astor"
+  ],
+  "vp": [
+   "Village Preservation, Mass transit history in our communities",
+   "https://www.villagepreservation.org/2022/09/15/moving-locals-aboveground-and-below"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "sub:R11",
+ "story": [
+  [
+   "Really 60th Street",
+   "The name says 59th Street, but the platform is under 60th. The first plan was to send the trains over the Queensboro Bridge, with a one-track station under each street. When the city chose a tunnel to Queens, the 60th Street half was made wide enough for both tracks.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The half-built station",
+   "Work had already begun on the 59th Street half when the plan changed. It never saw a train. Part of it became the passage under the 4, 5 and 6 local tracks, so riders walk on the floor of a station that was never finished.",
+   [
+    "nycsubway",
+    "brennan"
+   ]
+  ],
+  [
+   "Shop windows below",
+   "Trains to Queens began running through the 60th Street Tunnel on August 1, 1920. The same day, an entrance opened from this station into Bloomingdale’s. The passage was 60 feet deep and had five display windows.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Lexington Avenue/59th Street station",
+   "https://en.wikipedia.org/wiki/Lexington_Avenue/59th_Street_station"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Broadway Line",
+   "https://www.nycsubway.org/wiki/BMT_Broadway_Line"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Lexington Ave unfinished platforms",
+   "http://www.columbia.edu/~brennan/abandoned/lexbmt.html"
+  ]
+ }
+}
