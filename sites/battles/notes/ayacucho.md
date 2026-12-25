@@ -84,3 +84,23 @@ pass and now draw 0.56 to 0.84 million, depending on the camera.
 - The shadow map is 1024 square when the short side of the window is under 600 px, else 2048.
 - Grass thins from full at 70 units away to 35 per cent at 120 and beyond, a few tufts at a time.
 Not measured: real phone frame time.
+
+## The view from the saddle (second pass)
+
+- One camera path, `public/js/ayacucho/views.js`: rows of seconds, a unit ridden with (or none), where the eye is, the way
+  it looks, how high it rides above the ground and how far it tips down. The eye is about 3.3 units up (a figure is 2.4),
+  so the reader sees the field as a rider does. `viewAt` turns that into the player's point, distance, turn and tip.
+  One wide view from above, two seconds long, shows the lettered border in the first step. `test/ayacucho-views.test.mjs`
+  keeps the eye out of the ravines and the gully and keeps each step's subject in the narrowest picture where Next stops.
+- Lines, not blocks: a battalion on foot is laid out three ranks deep in the renderer, inside the footprint its keys
+  give (`w`, `d`). `UNITS`, the counts and what a figure stands for are untouched; only where each man stands inside his
+  unit's rectangle changed, and only in the picture (`huamanga.js`), so the tests on places still read the timeline's own.
+- A sky (pale, warming to noon) instead of the dark room behind the slab, because the low camera now looks along the
+  ground. The dark theme keeps the dark room.
+- The ravines are dark rock with a thread of water where they are deep, and dry folds on the mountain's flank. The
+  mountain carries ichu straw and puna green low down and bare rock towards the crest.
+- The fallen keep about two fifths of their paint and lie with their legs out, so they read as men, not chips of stone.
+- Outside `UNITS`: three staff riders behind Sucre's place; Canterac and three officers who ride down between 84 and 98
+  to where Sucre ends, and halt facing him; the last view is from the side, across the pampa (the page says Canterac
+  comes down to ask for terms; no tent, table or signing is drawn). No camp women tend the wounded
+  in the picture: the notes hold no source for it.
