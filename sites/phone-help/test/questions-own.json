@@ -3628,5 +3628,435 @@
   "q": "何か面白い話をして",
   "lang": "ja",
   "want": "chat"
+ },
+ {
+  "q": "ai gọi tới máy cũng im re chẳng hay biết gì",
+  "lang": "vi",
+  "want": "ring"
+ },
+ {
+  "q": "mắt kém nhìn chữ không ra",
+  "lang": "vi",
+  "want": "text"
+ },
+ {
+  "q": "ra nắng là không thấy gì trên màn hình",
+  "lang": "vi",
+  "want": "dark"
+ },
+ {
+  "q": "bấm chỗ nào nó cũng trơ ra",
+  "lang": "vi",
+  "want": "frozen"
+ },
+ {
+  "q": "sáng đầy mà trưa đã hết sạch",
+  "lang": "vi",
+  "want": "battery"
+ },
+ {
+  "q": "cắm điện hoài mà phần trăm không nhúc nhích",
+  "lang": "vi",
+  "want": "charge"
+ },
+ {
+  "q": "cứ báo bộ nhớ sắp đầy",
+  "lang": "vi",
+  "want": "storage"
+ },
+ {
+  "q": "mở cái gì cũng phải chờ dài cổ",
+  "lang": "vi",
+  "want": "slow"
+ },
+ {
+  "q": "ở nhà không vào được mạng",
+  "lang": "vi",
+  "want": "wifi"
+ },
+ {
+  "q": "cứ ra khỏi nhà là mất mạng",
+  "lang": "vi",
+  "want": "data"
+ },
+ {
+  "q": "cầm máy mà bỏng cả tay",
+  "lang": "vi",
+  "want": "hot"
+ },
+ {
+  "q": "đang đọc dở thì màn hình tối thui",
+  "lang": "vi",
+  "want": "sleep"
+ },
+ {
+  "q": "bật cái đèn đằng sau kiểu gì",
+  "lang": "vi",
+  "want": "torch"
+ },
+ {
+  "q": "mới mua tai nghe không dây mà không biết dùng",
+  "lang": "vi",
+  "want": "ear"
+ },
+ {
+  "q": "cháu tôi chỉnh máy thành tiếng trung",
+  "lang": "vi",
+  "want": "language"
+ },
+ {
+  "q": "có nên lên ios mới không",
+  "lang": "vi",
+  "want": "update"
+ },
+ {
+  "q": "có một số cứ quấy rầy tôi mãi",
+  "lang": "vi",
+  "want": "block"
+ },
+ {
+  "q": "người xưng ngân hàng gọi hỏi mấy số trong tin nhắn",
+  "lang": "vi",
+  "want": "scam"
+ },
+ {
+  "q": "bưu điện nhắn tôi phải đóng thuế hàng",
+  "lang": "vi",
+  "want": "link"
+ },
+ {
+  "q": "có nên chụp thẻ atm gửi cho người ta không",
+  "lang": "vi",
+  "want": "details"
+ },
+ {
+  "q": "đặt mật khẩu sao cho không ai đoán ra",
+  "lang": "vi",
+  "want": "password"
+ },
+ {
+  "q": "tôi bỏ quên máy trên xe buýt",
+  "lang": "vi",
+  "want": "lost"
+ },
+ {
+  "q": "cái vpn miễn phí dùng để làm gì",
+  "lang": "vi",
+  "want": "vpn"
+ },
+ {
+  "q": "trí tuệ nhân tạo là cái gì vậy",
+  "lang": "vi",
+  "want": "ai"
+ },
+ {
+  "q": "nói chuyện với chatgpt mà khỏi phải gõ được không",
+  "lang": "vi",
+  "want": "talk"
+ },
+ {
+  "q": "tôi muốn có một cái địa chỉ mail",
+  "lang": "vi",
+  "want": "email"
+ },
+ {
+  "q": "lỡ tay xóa mất ảnh cưới rồi",
+  "lang": "vi",
+  "want": "photosback"
+ },
+ {
+  "q": "cái hình ngân hàng của tôi đâu mất rồi",
+  "lang": "vi",
+  "want": "missing"
+ },
+ {
+  "q": "muốn mọi thứ to lên cả hình lẫn chữ",
+  "lang": "vi",
+  "want": "bigger"
+ },
+ {
+  "q": "tối nhìn máy rát mắt quá",
+  "lang": "vi",
+  "want": "nightlight"
+ },
+ {
+  "q": "muốn nó đọc chữ cho mình nghe",
+  "lang": "vi",
+  "want": "readme"
+ },
+ {
+  "q": "đụng vào đâu nó cũng nói",
+  "lang": "vi",
+  "want": "talking"
+ },
+ {
+  "q": "hình cứ bị lật ngang hoài",
+  "lang": "vi",
+  "want": "rotate"
+ },
+ {
+  "q": "muốn để hình cháu nội ở phía sau",
+  "lang": "vi",
+  "want": "wallpaper"
+ },
+ {
+  "q": "nghe điện thoại mà tiếng người ta nhỏ xíu",
+  "lang": "vi",
+  "want": "speaker"
+ },
+ {
+  "q": "lúc ngủ đừng có kêu",
+  "lang": "vi",
+  "want": "quiet"
+ },
+ {
+  "q": "cả ngày toàn người lạ gọi",
+  "lang": "vi",
+  "want": "unknown"
+ },
+ {
+  "q": "năm giờ sáng tôi phải dậy",
+  "lang": "vi",
+  "want": "alarm"
+ },
+ {
+  "q": "vừa mở lên nó lại tự thoát ra",
+  "lang": "vi",
+  "want": "badapp"
+ },
+ {
+  "q": "đồng hồ chạy nhanh một tiếng",
+  "lang": "vi",
+  "want": "clock"
+ },
+ {
+  "q": "quảng cáo nhảy ra khắp nơi",
+  "lang": "vi",
+  "want": "popups"
+ },
+ {
+  "q": "mua máy khác rồi muốn đem đồ qua",
+  "lang": "vi",
+  "want": "newphone"
+ },
+ {
+  "q": "nó ghi là không có sim",
+  "lang": "vi",
+  "want": "nosim"
+ },
+ {
+  "q": "cho máy tính xài ké mạng điện thoại",
+  "lang": "vi",
+  "want": "hotspot"
+ },
+ {
+  "q": "đi tới bệnh viện đường nào",
+  "lang": "vi",
+  "want": "map_go"
+ },
+ {
+  "q": "bỏ bớt một đống ảnh cùng lúc",
+  "lang": "vi",
+  "want": "photosdel"
+ },
+ {
+  "q": "làm sao chụp lại cái đang hiện trên máy",
+  "lang": "vi",
+  "want": "screenshot"
+ },
+ {
+  "q": "muốn bỏ cái trò chơi này đi",
+  "lang": "vi",
+  "want": "delapp"
+ },
+ {
+  "q": "tôi nói để nó tự viết ra",
+  "lang": "vi",
+  "want": "dictate"
+ },
+ {
+  "q": "quán ăn có cái ô đen trắng để xem thực đơn",
+  "lang": "vi",
+  "want": "qr"
+ },
+ {
+  "q": "không nhớ mật khẩu gmail nữa",
+  "lang": "vi",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "không nhận được mail nữa vì đầy rồi",
+  "lang": "vi",
+  "want": "gm_full"
+ },
+ {
+  "q": "tôi cũng muốn có whatsapp",
+  "lang": "vi",
+  "want": "wa_get"
+ },
+ {
+  "q": "muốn vừa nói vừa thấy mặt con gái",
+  "lang": "vi",
+  "want": "wa_call"
+ },
+ {
+  "q": "gửi lời nói thay vì viết chữ",
+  "lang": "vi",
+  "want": "wa_voice"
+ },
+ {
+  "q": "nhắn nhầm người rồi",
+  "lang": "vi",
+  "want": "wa_delete"
+ },
+ {
+  "q": "nghi chồng tôi đọc trộm tin nhắn",
+  "lang": "vi",
+  "want": "wa_linked"
+ },
+ {
+  "q": "có người lấy whatsapp của tôi đi mượn tiền",
+  "lang": "vi",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "lại bị kéo vào một nhóm nữa",
+  "lang": "vi",
+  "want": "wa_group"
+ },
+ {
+  "q": "không muốn ai mở được máy của tôi",
+  "lang": "vi",
+  "want": "setpin"
+ },
+ {
+  "q": "nó không nhận ngón cái của tôi nữa",
+  "lang": "vi",
+  "want": "finger"
+ },
+ {
+  "q": "sợ micro nghe lén mình",
+  "lang": "vi",
+  "want": "spying"
+ },
+ {
+  "q": "tài khoản của tôi bị rút sạch",
+  "lang": "vi",
+  "want": "sc_money"
+ },
+ {
+  "q": "cháu gái gọi khóc lóc đòi tiền gấp",
+  "lang": "vi",
+  "want": "sc_voice"
+ },
+ {
+  "q": "công an gọi video nói tôi sắp bị bắt",
+  "lang": "vi",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "ông ta bảo tôi tải anydesk",
+  "lang": "vi",
+  "want": "sc_remote"
+ },
+ {
+  "q": "kiếm tiền bằng cách bấm thích video",
+  "lang": "vi",
+  "want": "sc_job"
+ },
+ {
+  "q": "bọn đòi nợ dọa cả nhà tôi",
+  "lang": "vi",
+  "want": "sc_loan"
+ },
+ {
+  "q": "nói là tôi trúng một chiếc xe hơi",
+  "lang": "vi",
+  "want": "sc_prize"
+ },
+ {
+  "q": "nó dọa đăng hình khỏa thân nếu không đưa tiền",
+  "lang": "vi",
+  "want": "sc_photo"
+ },
+ {
+  "q": "chỗ bán giày trên mạng này tin được không",
+  "lang": "vi",
+  "want": "sc_shop"
+ },
+ {
+  "q": "facebook của tôi bị cướp mất",
+  "lang": "vi",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "nhận được thư mà đọc không hiểu gì",
+  "lang": "vi",
+  "want": "ai_letter"
+ },
+ {
+  "q": "có khoai tây với trứng thì làm món gì",
+  "lang": "vi",
+  "want": "ai_cook"
+ },
+ {
+  "q": "đau lưng thì nên hỏi bác sĩ những gì",
+  "lang": "vi",
+  "want": "ai_health"
+ },
+ {
+  "q": "tờ hướng dẫn thuốc tôi đọc không nổi",
+  "lang": "vi",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "cần đơn xin việc lái xe",
+  "lang": "vi",
+  "want": "ai_cv"
+ },
+ {
+  "q": "nhà nước có trợ cấp gì cho tôi không",
+  "lang": "vi",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "chồng tôi ngã xuống và không thở",
+  "lang": "vi",
+  "want": "danger"
+ },
+ {
+  "q": "nhà bếp đang cháy",
+  "lang": "vi",
+  "want": "danger"
+ },
+ {
+  "q": "tôi không muốn sống nữa",
+  "lang": "vi",
+  "want": "danger"
+ },
+ {
+  "q": "tôi đau ngực dữ dội",
+  "lang": "vi",
+  "want": "danger"
+ },
+ {
+  "q": "quên mất mã mở máy rồi",
+  "lang": "vi",
+  "want": "passcode"
+ },
+ {
+  "q": "mặt kính nứt tùm lum",
+  "lang": "vi",
+  "want": "broken"
+ },
+ {
+  "q": "chụp hình nào cũng bị mờ",
+  "lang": "vi",
+  "want": "camerabad"
+ },
+ {
+  "q": "kể chuyện cười đi",
+  "lang": "vi",
+  "want": "chat"
  }
 ]

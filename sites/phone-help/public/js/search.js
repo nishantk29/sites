@@ -9,7 +9,7 @@ const shows = (id) => !HIDDEN.includes(id);
 
 export function normalise(s) {
   return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
-    .replace(/[أإآٱ]/g, 'ا').replace(/ß/g, 'ss').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ß/g, 'ss').replace(/đ/g, 'd').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 }
 
@@ -22,13 +22,16 @@ const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script
 
 // Ideas shared by all the languages (data/concepts.json): "awaaz", "صوت" and "noise" all mean sound. A listed beginning is
 // enough, because Hindi, Malayalam, Gujarati and Arabic words take endings.
-let CONCEPTS = [];
+let CONCEPTS = [], SYLLABLES = false;
 export function setConcepts(json, own = {}) { // own: a language's words for the same ideas, kept in its own search file
+  SYLLABLES = !!own._syllables; // Vietnamese writes each syllable apart: a word is often two (man_hinh), the marks change the meaning, and short words of other languages only confuse
   CONCEPTS = Object.entries(json).map(([name, list]) => {
-    const all = [...new Set(normalise(`${list} ${own[name] || ''}`).split(' ').filter(Boolean).map(roman))];
-    return { name, exact: new Set(all), starts: all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))), inside: all.filter((w) => UNSPACED.test(w)), ends: own._joined ? all.filter((w) => w.length > 3) : [] }; // German joins words: Urlaubsbilder ends in Bilder
+    const others = SYLLABLES ? list.split(' ').filter((w) => w.length > 5).join(' ') : list;
+    const all = [...new Set(`${others} ${own[name] || ''}`.split(' ').flatMap((w) => (w.includes('_') ? [plain(w.replace(/_/g, ' '))] : plain(w).split(' '))).filter(Boolean))];
+    return { name, exact: new Set(all), starts: SYLLABLES ? [] : all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))), inside: all.filter((w) => UNSPACED.test(w)), ends: own._joined ? all.filter((w) => w.length > 3) : [] }; // German joins words: Urlaubsbilder ends in Bilder
   });
 }
+const plain = (text) => normalise(text).split(' ').filter(Boolean).map(roman).join(' ');
 const near = (a, b) => { // one letter wrong, missing or swapped
   if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
   let i = 0; while (i < a.length && a[i] === b[i]) i++;
@@ -42,6 +45,8 @@ const conceptsIn = (w) => {
   return hit.length || w.length < 5 ? hit : CONCEPTS.filter((c) => c.starts.some((s) => s.length > 4 && near(w, s))).map((c) => c.name);
 };
 
+const ideasIn = (words) => [...new Set((SYLLABLES ? [...words, ...words.slice(1).map((w, i) => `${words[i]} ${w}`)] : words).flatMap(conceptsIn))];
+
 export function features(text) {
   const f = new Map();
   const add = (k, v) => f.set(k, (f.get(k) || 0) + v);
@@ -53,7 +58,8 @@ export function features(text) {
     for (const n of [3, 4]) for (let j = 0; j + n <= p.length; j++) add(p.slice(j, j + n), n === 3 ? 0.45 : 0.55);
     if (UNSPACED.test(w)) for (let j = 0; j + 2 <= w.length; j++) add(w.slice(j, j + 2), 1); // two letters are often a word here
   });
-  const ideas = [...new Set(words.flatMap(conceptsIn))].sort();
+  if (SYLLABLES) for (const w of String(text).normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu) || []) if (normalise(w) !== w) add(`m:${w}`, 1.4); // with its marks, when they were typed
+  const ideas = ideasIn(words).sort();
   ideas.forEach((c, i) => {
     add(`c:${c}`, c === 'not' ? W.not : W.idea);
     for (const d of ideas.slice(i + 1)) add(`c:${c}+${d}`, W.pair);
@@ -116,6 +122,7 @@ const ALONE_MORE = [
   /bewusstlos|ohnmachtig|atmet (\w+ )?(nicht|kaum|schwer)|(kriegt?|bekomm\w*) (\w+ )?(keine|kaum|schlecht|wenig) luft|atemnot|(will|mochte) (\w+ )?sterben|(will|mochte|mag|kann) (nicht|nimmer) mehr leben|mich umbringen|umbringen|selbstmord|suizid|das leben (\w+ )?nehmen|(nehme|nehm) mir das leben|schlagt mich|\bes brennt\b(?!.*(licht|lampe|auge))|(haus|kuche|wohnung|auto|zimmer) brennt|feuer (in|im|bei)|erstick|verschluckt|^(?!.*\b(handy|telefon|smartphone|iphone|laptop)\b).*(ertrink|ertrunken)|(brust\w*|herz) (\w+ )?(schmerz|weh)|(schmerz\w*|stiche|druck) (\w+ )?(in|auf) (der|meiner) brust|brustschmerz|herzinfarkt|schlaganfall|einbrecher|blutet (stark|sehr|viel)|stromschlag/, // de
   /без сознан|потеря\p{L}* сознан|сознание потеря|обморок|не дышит|не дышу|(трудно|тяжело|нечем|не могу|не может) (\p{L}+ )?дышать|задыха|(хочу|хочется|лучше) (\p{L}+ )?умереть|(не хочу|незачем|устала?|надоело) (\p{L}+ )?жить|покончить|самоубий|убить себя|убью себя|меня (\p{L}+ )?(убить|убьет|убивают)|пожар|(горит|загорел\p{L}*) (\p{L}+ )?(дом|кухн|квартир|машин|комнат|плита)|(дом|кухня|квартира|машина|комната|плита) (горит|загорел)|(дом|кухн|квартир)\p{L}* в огне|подавил(ся|ась)|поперхнул|(т|у)тонет|тонет|(боль|болит|давит|жжет|колет) (\p{L}+ )?(в )?(груд|сердц)|(груд|сердц)\p{L}* (\p{L}+ )?(болит|давит|жжет|колет)|плохо с сердцем|инфаркт|инсульт|грабят|вор(ы)? в (доме|квартире)|(сильно|много) (\p{L}+ )?кров|кровотечени|ударило током|током ударило/u, // de
   /救急車|自殺|死にたい|死んでしまいたい|^(?!.*(画面|写真|アプリ|スマホ)).*消えてしまいたい|(生き|いき)(て(い|ゆ)?(たくない|くのが(つら|辛))|るのが(つら|辛))|^(?!.*(ゲーム|アプリ|虫)).*(殺され|殺す|殺し)|^(?!.*(スマホ|携帯|画面|アプリ)).*(息|呼吸)(を|が|も)?(して(い)?ない|して(い)?ません|しない|しません|でき(ない|ません)|止ま|苦し)|意識(が|を)?(ない|なくな|失)|気を失|気絶|心臓発作|脳卒中|(喉|のど)に.*(詰ま|つま)|窒息|溺れ|おぼれ|火事|(家|台所|部屋|服|車)(が|で|に)?(燃え|火が)|(胸|心臓)(が|は|の|を)?(.{0,8})(痛|苦し|締めつけ|しめつけ)|感電|(血|出血)(が|は)?(止まら|たくさん|いっぱい|大量)|泥棒(が|に)(い|入|家)|強盗/, // ja
+  /bat tinh|\bcuu (toi|voi|em|con|mang)\b|\bngat (xiu|di)|^(?!.*(cuoc|mang|dien|ket noi|may)).*bi ngat\b|(khong|ngung|ngat|kho|het) (con |the )?tho( duoc)?\b(?!.*(mo|gia))|\btu (tu|sat|van)\b|^(?!.*\b(cham|nong|lag|mang|may|dien thoai)\b).*(muon|thich) (duoc )?chet\b|(chan|(khong|chang) (con )?(muon|thiet)( \w+)?) song( nua| tiep)?$|ket lieu|giet (toi|me|con|chet)|\b(nha|bep|phong|xe|quan ao)\b( \w+)? (dang |bi |bi boc |boc )?chay\b(?!.*(cham|nhanh|dien thoai|may|di|den|ve))|hoa hoan|dam chay|boc chay|chet duoi|duoi nuoc|bi (hoc|sac|nghen)\b|dau (\w+ )?(nguc|tim)|(nguc|tim) (\w+ )?dau|tuc nguc|dau tim|dot quy|dien giat|giat dien\b(?! thoai)|bi danh( dap)?$|cuu thuong|chay (rat )?(nhieu )?mau|mau chay|(trom|cuop) (vao|dot nhap|trong) nha|uong thuoc (sau|doc|ngu qua)/, // vi
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
@@ -125,11 +132,12 @@ const ALONE_MORE = [
   /umgekippt|umgefallen|gesturzt|zusammengebrochen|(liegt|lag) (\w+ )?(am|auf dem) boden|^(?!.*(handy|telefon|smartphone|iphone|bildschirm|display|app\b|tablet)).*reagiert (nicht|nicht mehr)$|wacht nicht (mehr )?auf|krampf|schlagt sie|verprugelt/, // de
   /\p{L}*упал[аи]?(?!\p{L})(?!.*(вод|звон|телефон|интернет|сеть|экран))|не просыпается|судорог|избива|бьет|(^| )лежит на полу|^(?!.*(телефон|экран|приложени|дисплей|смартфон|а[ий]фон)).*не (реагирует|отвечает)$/u, // de
   /倒れ|転ん(で|だ).*(動か|起き)|(階段|ベランダ|屋根|窓|はしご)から落ち|転落|起きない|目を覚まさ|けいれん|殴ら|殴る|殴って|暴力|刺され|襲われ/, // ja
+  /(nga|te|xiu|guc)\b(?!.*(nuoc|dien thoai|man hinh))|khong (\w+ )?(tinh|day)( day)?( duoc)?$|co giat|\bdanh (dap|toi|con|vo|me)\b|nam bat dong/, // vi
 ];
 export function urgent(text) {
   const t = normalise(text);
   if (ALONE.test(t) || ALONE_MORE.some((r) => r.test(t))) return true;
-  const ideas = new Set(t.split(' ').map(roman).flatMap(conceptsIn));
+  const ideas = new Set(ideasIn(t.split(' ').map(roman)));
   return ideas.has('person') && (ideas.has('help') || GOES.test(t) || GOES_MORE.some((r) => r.test(t))) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
 }
 
@@ -138,7 +146,7 @@ export const RISKY = ['scam', 'link', 'details', 'password', 'upi_wrong', 'wa_st
 // The learned scores can miss a new trick, so the words themselves are read too: talk of cheating, police or a prize, a link,
 // something private, or someone asking for a code, a card or money.
 function risky(text) {
-  const has = new Set(normalise(text).split(' ').map(roman).flatMap(conceptsIn));
+  const has = new Set(ideasIn(normalise(text).split(' ').map(roman)));
   return ['cheat', 'link', 'secret'].some((x) => has.has(x)) || (has.has('ask') && !has.has('wifi') && ['bank', 'card', 'code'].some((x) => has.has(x)));
 }
 // Pairs that people ask about in the same words: Wi-Fi or mobile data, an AI app or talking to one.
@@ -150,7 +158,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -170,6 +178,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码|パスワード|暗証番号|認証コード)\s*(?:is|es|est|é|adalah|ist|это|是|は|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码|mật khẩu|mat khau|mã|パスワード|暗証番号|認証コード)\s*(?:is|es|est|é|adalah|ist|это|là|la|是|は|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
