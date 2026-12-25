@@ -206,8 +206,8 @@ a {
 }
 
 /* ---------- shared chrome, in Reelmap's look ----------
-   The top and the foot are one deep teal, light ink on it in both modes (docs/redesign-direction.md): the logo and
-   name, one menu button; and a short foot with the sign-off in the marquee face. */
+   The top and the foot are one deep teal, light ink on it in both modes (docs/redesign-direction.md). Their glass is in
+   glass.css. */
 .nk-top,
 .nk-foot {
   --band: #0b2b2e;
@@ -226,16 +226,6 @@ a {
     --band: #061a1c;
   }
 }
-.nk-top__brand {
-  font-family: var(--font-display);
-}
-.nk-top__name {
-  font-size: var(--fs-title3);
-  line-height: var(--lh-title3);
-}
-.nk-top__icon {
-  border-radius: 8px;
-}
 .nk-foot {
   margin-top: var(--s8);
 }
@@ -248,31 +238,6 @@ a {
   body:has(#main > :not(noscript)) .nk-foot {
     visibility: visible;
   }
-}
-.nk-foot a {
-  color: inherit;
-}
-.nk-foot__in {
-  align-items: center;
-  justify-content: space-between;
-  padding-block: var(--s6);
-}
-/* the one fine detail: a thin rule in the colours of the film's frames */
-.nk-foot__in::before {
-  content: '';
-  flex: 0 0 100%;
-  height: 3px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 1' preserveAspectRatio='none'%3E%3Cpath fill='%23e7a13b' d='M0 0h1v1H0z'/%3E%3Cpath fill='%23c94f36' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233f7f8c' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e9d3a0' d='M3 0h1v1H3z'/%3E%3Cpath fill='%236b3f63' d='M4 0h1v1H4z'/%3E%3Cpath fill='%232f5a86' d='M5 0h1v1H5z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
-}
-.nk-foot .nk-foot__made {
-  margin-left: auto;
-  font-family: var(--font-display);
-  font-size: var(--fs-body);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  min-height: var(--control-h);
-  display: inline-flex;
-  align-items: center;
 }
 .nk-top__icon-link[aria-current='page'] {
   box-shadow: none;

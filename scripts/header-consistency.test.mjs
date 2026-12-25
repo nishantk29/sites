@@ -31,7 +31,7 @@ async function measure(page, openMenu) {
     if (!hd) return null;
     const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(innerWidth - r.right) }; };
     const btn = hd.querySelector('[popovertarget]');
-    return { glass: !!document.querySelector('link[href$="/ds/css/glass.css"]'), brand: box(hd.querySelector('.nk-top__brand')), height: Math.round(hd.getBoundingClientRect().height), logo: box(hd.querySelector('img, svg')), button: box(btn) };
+    return { glass: !!document.querySelector('link[href*="/ds/css/glass.css"]'), brand: box(hd.querySelector('.nk-top__brand')), height: Math.round(hd.getBoundingClientRect().height), logo: box(hd.querySelector('img, svg')), button: box(btn) };
   });
   if (!m || !m.button || !openMenu) return { ...m, items: [] };
   await page.locator('header [popovertarget]').first().click();

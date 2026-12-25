@@ -26,6 +26,13 @@ for (const site of sites) {
   }
 }
 
+test('Reelmap, which is built, loads its glass too', () => {
+  const src = path.join(ROOT, 'sites/reelmap/src/client'), html = fs.readFileSync(path.join(src, 'index.html'), 'utf8'), main = fs.readFileSync(path.join(src, 'main.ts'), 'utf8');
+  assert.ok(html.indexOf('/ds/css/glass.css') > html.indexOf('/ds/css/chrome.css'));
+  assert.match(html, /<p class="nk-foot__name">Reelmap<\/p>/);
+  assert.match(main, /import '\.\/glass\.css'/); assert.match(main, /import\('\.\/glass'\)/);
+});
+
 test('the shared glass keeps its plain version and holds still for reduced motion', () => {
   const js = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/js/glass.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/glass.css'), 'utf8');
   for (const q of ['prefers-reduced-transparency: reduce', 'prefers-contrast: more', 'prefers-reduced-motion: reduce', "'Solid header'"]) assert.ok(js.includes(q), q);
