@@ -121,18 +121,25 @@ function flag(m, side) {
 // A horse, saddled; with a trooper on it when `o` is given.
 function horse(hide, o) {
   const m = maker(), dark = '#2c2420', H = JOINT.horse;
-  m.tube([[0, 0.78, 0.56, 0.06, 0.08], [0, 0.78, 0.44, 0.17, 0.18], [0, 0.75, 0.1, 0.175, 0.17], [0, 0.77, -0.3, 0.16, 0.19], [0, 0.8, -0.47, 0.07, 0.1]], 6, hide, H, { along: 'z' });
-  m.tube([[0, 0.78, -0.34, 0.1, 0.15], [0, 1.08, -0.6, 0.06, 0.09], [0, 1.22, -0.68, 0.055, 0.075]], 5, hide, JOINT.neck);
-  m.tube([[0, 1.19, -0.62, 0.062, 0.075], [0, 1.12, -0.8, 0.05, 0.055], [0, 1.04, -0.93, 0.035, 0.038]], 4, hide, JOINT.neck, { along: 'z', cap: true });
-  for (const s of [-1, 1]) m.tri([s * 0.02, 1.24, -0.66], [s * 0.055, 1.24, -0.64], [s * 0.04, 1.34, -0.66], [0, 0.4, -1], hide, JOINT.neck);
-  m.quad([0, 1.26, -0.62], [0, 1.2, -0.52], [0, 0.86, -0.3], [0, 0.96, -0.42], [1, 0.3, 0], dark, JOINT.neck); // mane
-  m.tri([-0.04, 0.84, 0.54], [0.04, 0.84, 0.54], [0, 0.3, 0.72], [0, 0.3, 1], dark, JOINT.tail).tri([0, 0.86, 0.52], [0, 0.74, 0.58], [0, 0.3, 0.72], [1, 0.2, 0], dark, JOINT.tail);
+  // Rump, round quarters, belly, deep girth, shoulder, breast.
+  m.tube([[0, 0.82, 0.58, 0.05, 0.07], [0, 0.81, 0.5, 0.15, 0.165], [0, 0.79, 0.32, 0.19, 0.2], [0, 0.75, 0.06, 0.18, 0.18], [0, 0.75, -0.2, 0.178, 0.205], [0, 0.8, -0.4, 0.15, 0.2], [0, 0.84, -0.52, 0.07, 0.12]], 6, hide, H, { along: 'z' });
+  // The neck rises in an arch to the poll; the head hangs from it, long, down to the muzzle.
+  m.tube([[0, 0.82, -0.38, 0.1, 0.17], [0, 1.0, -0.5, 0.075, 0.13], [0, 1.15, -0.59, 0.06, 0.1], [0, 1.27, -0.68, 0.055, 0.08]], 5, hide, JOINT.neck);
+  m.tube([[0, 1.27, -0.64, 0.058, 0.075], [0, 1.21, -0.77, 0.06, 0.08], [0, 1.1, -0.9, 0.043, 0.052], [0, 1.03, -0.97, 0.04, 0.042]], 4, hide, JOINT.neck, { along: 'z' });
+  m.tube([[0, 1.03, -0.97, 0.04, 0.042], [0, 1.0, -1.0, 0.034, 0.036]], 4, dark, JOINT.neck, { along: 'z', cap: true });
+  for (const s of [-1, 1]) m.tri([s * 0.02, 1.3, -0.66], [s * 0.06, 1.3, -0.63], [s * 0.045, 1.4, -0.66], [0, 0.4, -1], hide, JOINT.neck);
+  m.tube([[0, 0.95, -0.33, 0.02, 0.05], [0, 1.13, -0.46, 0.028, 0.06], [0, 1.31, -0.6, 0.026, 0.05]], 4, dark, JOINT.neck); // mane
+  m.tube([[0, 0.86, 0.57, 0.03, 0.03], [0, 0.6, 0.68, 0.05, 0.05], [0, 0.26, 0.7, 0.018, 0.02]], 4, dark, JOINT.tail);
+  // Legs with their joints: forearm, knee, cannon and hoof in front; gaskin, hock set back, cannon and hoof behind. Black points.
   [[-1, -0.33], [1, -0.33], [-1, 0.42], [1, 0.42]].forEach(([s, z], i) => {
-    m.tube([[s * 0.1, 0.74, z, 0.06, i > 1 ? 0.12 : 0.09], [s * 0.1, 0.38, z + (i > 1 ? 0.03 : 0), 0.034, 0.042], [s * 0.1, 0.02, z, 0.028, 0.034]], 4, i % 3 ? dark : hide, JOINT.leg + i);
+    const x = s * 0.1, hind = i > 1;
+    m.tube(hind ? [[x, 0.78, z - 0.02, 0.075, 0.15], [x, 0.54, z - 0.02, 0.05, 0.075], [x, 0.4, z + 0.07, 0.038, 0.048]] : [[x, 0.76, z, 0.065, 0.1], [x, 0.52, z - 0.01, 0.042, 0.055], [x, 0.4, z - 0.02, 0.044, 0.048]], 4, hide, JOINT.leg + i);
+    m.tube(hind ? [[x, 0.4, z + 0.07, 0.038, 0.048], [x, 0.12, z + 0.04, 0.027, 0.03], [x, 0, z + 0.01, 0.042, 0.05]] : [[x, 0.4, z - 0.02, 0.044, 0.048], [x, 0.12, z, 0.027, 0.03], [x, 0, z - 0.03, 0.042, 0.05]], 4, dark, JOINT.leg + i);
   });
-  m.tube([[0, 0.82, 0.22, 0.15, 0.14], [0, 0.82, -0.16, 0.15, 0.14]], 6, o ? '#27466f' : LEATHER, H, { along: 'z' }); // saddle cloth
+  m.tube([[0, 0.79, 0.22, 0.197, 0.2], [0, 0.77, -0.14, 0.19, 0.2]], 6, o ? '#27466f' : '#8f8a80', H, { along: 'z' }); // blanket and girth
+  m.tube([[0, 0.96, 0.2, 0.09, 0.05], [0, 0.91, 0.04, 0.11, 0.05], [0, 0.95, -0.12, 0.06, 0.05]], 4, LEATHER, H, { along: 'z', cap: true }); // saddle
   if (!o) return m.v;
-  for (const s of [-1, 1]) { m.tube([[s * 0.1, 1.0, 0.06, 0.06, 0.07], [s * 0.2, 0.78, -0.1, 0.05, 0.055]], 4, o.legs, H); m.tube([[s * 0.2, 0.8, -0.1, 0.05, 0.055], [s * 0.2, 0.52, -0.03, 0.036, 0.05]], 4, BLACK, H); }
+  for (const s of [-1, 1]) { m.tube([[s * 0.1, 1.0, 0.08, 0.065, 0.07], [s * 0.215, 0.86, -0.13, 0.05, 0.055]], 4, o.legs, H); m.tube([[s * 0.215, 0.87, -0.13, 0.05, 0.055], [s * 0.225, 0.58, -0.06, 0.036, 0.05], [s * 0.225, 0.54, -0.12, 0.03, 0.03]], 4, BLACK, H); }
   m.tube([[0, 0.94, 0.06, 0.115, 0.1], [0, 1.1, 0.05, 0.11, 0.085], [0, 1.29, 0.03, 0.148, 0.095], [0, 1.35, 0.03, 0.055, 0.055]], 6, o.coat, H);
   for (const s of [-1, 1]) m.tube([[s * 0.15, 1.29, 0.03, 0.05, 0.05], [s * 0.18, 1.12, -0.02, 0.04, 0.04], [s * 0.07, 1.06, -0.22, 0.03, 0.03]], 4, o.coat, H);
   m.tube([[0, 1.34, 0.03, 0.05, 0.05], [0, 1.41, 0.02, 0.062, 0.068], [0, 1.49, 0.03, 0.055, 0.06]], 5, SKIN, H, { cap: true });
@@ -182,12 +189,12 @@ export function buildModels() {
   for (const side of ['union', 'confederate']) {
     const o = DRESS[side];
     for (const role of ['rank', 'officer', 'drum', 'flag']) add(`${side}-${role}`, man(o, role));
-    add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#7b4a2c' : '#5d4632', o));
+    add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#a36a3c' : '#8e7350', o));
   }
   // A cow is the horse's frame with the head carried low and a pale hide.
   const cow = horse('#e6dcc6'); for (let i = 0; i < cow.length; i += VERT) { if (cow[i + 9] === JOINT.neck) { cow[i + 1] = 0.8 + (cow[i + 1] - 0.8) * 0.25; cow[i + 2] *= 1.02; } if (cow[i + 9] === JOINT.horse && cow[i + 1] > 0.6) cow[i] *= 1.25; }
   add('cow', cow); add('townsman', man(TOWN.man, 'town')); add('townswoman', man(TOWN.woman, 'woman'));
-  add('horse', horse('#6f4a30')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
+  add('horse', horse('#9c7248')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
   const data = new Float32Array(n * VERT); let at = 0;
   for (const v of all) { data.set(v, at); at += v.length; }
   return { data, parts };

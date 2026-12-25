@@ -197,7 +197,7 @@ export function create(canvas, army) {
       air(drawing, now, eye, viewProj);
       gl.uniform3f(drawing.at.right, cy, 0, -sy); gl.uniform3f(drawing.at.up, -sy * Math.sin(tip), Math.cos(tip), -cy * Math.sin(tip));
       gl.uniform1i(drawing.at.map, 0); gl.uniform1i(drawing.at.trod, 1); gl.uniform1f(drawing.at.now, t); gl.uniform1f(drawing.at.tick, clock);
-      gl.uniform4f(drawing.at.aim, fx / reach, fz / reach, hit, low);
+      gl.uniform4f(drawing.at.aim, fx / reach, fz / reach, hit, low === 1 && t >= 109 && t < 122 && eye[0] > 20 ? 2 : low);
       gl.bindTexture(gl.TEXTURE_2D, grove); gl.uniform2f(drawing.at.grid, GROW.cols, GROW.rows);
       gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.uniform1f(drawing.at.cut, 1);
       gl.uniform1f(drawing.at.pull, 0.6); gl.bindVertexArray(trees.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, GROWN);

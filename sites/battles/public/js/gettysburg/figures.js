@@ -19,7 +19,7 @@ const DRILL = 5.2, HELD = 9;              // seconds of battle to load and fire 
 const WIND = [0.42, -0.13];               // which way all the smoke drifts, field units a second
 const NEAR = 30, MOST = 225;              // how far the full model is drawn, and how many at once
 const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, two deep, companies of eight files with a gap between
-const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 164; // the pike west, and when the wagons of wounded start along it
+const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 158; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const thick = (f) => (f.big ? Math.ceil(f.n * 1.7) : f.n);
 const banks = (f) => Math.ceil(f.w / (f.big ? 1.5 : 1.1));
@@ -147,12 +147,12 @@ export function buildFigures(army, scenery = []) {
     // When the charge is over, ambulances come out onto the field for the wounded.
     if (t > 156.5) for (const [x, z, a] of [[-4.6, 8.6, 1.9], [-7.4, 12.8, -1.2], [-2.2, 14.6, 1.5]]) { put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0); for (const q of [-0.3, 0.3]) { const hx = x + Math.sin(a) * 1.75 + Math.cos(a) * q, hz = z - Math.cos(a) * 1.75 + Math.sin(a) * q; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, 0, 0, 0, 0, 0, 0, 0, 0.5 + q, 0, 0, 0); } }
     // 4 July: the wagons of wounded go west along the pike, and men who can still walk go beside them.
-    if (t >= LEAVES) for (let k = 0; k < 14; k++) {
-      let s = 13 + k * 3.3 + (t - LEAVES) * 1.3, i = 0, len = 0;
+    if (t >= LEAVES) for (let k = -9; k < 14; k++) {
+      let s = 13 + k * 3.3 + (t - LEAVES) * 1.3, i = 0, len = 0; if (s < 0) continue;
       for (; i < 4; i += 2) { len = Math.hypot(TRAIN[i + 2] - TRAIN[i], TRAIN[i + 3] - TRAIN[i + 1]); if (s < len || i === 2) break; s -= len; }
       const dx = (TRAIN[i + 2] - TRAIN[i]) / len, dz = (TRAIN[i + 3] - TRAIN[i + 1]) / len, x = TRAIN[i] + dx * s, z = TRAIN[i + 1] + dz * s, a = Math.atan2(dx, -dz), step = ((t - LEAVES) * 1.3 / STRIDE.foot + k * 0.37) * 2 * Math.PI;
       if (Math.abs(x) > HALF.x - 2) continue;
-      put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, k / 14, 0, 0, 0);
+      put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, ((k + 14) % 14) / 14, 0, 0, 0);
       for (const q of [-0.3, 0.3]) { const hx = x + dx * 1.75 - dz * q, hz = z + dz * 1.75 + dx * q; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, step * 0.5 + q, 0.8, 0, 0, 0, 0, 0, (k * 0.31 + q + 1) % 1, 0, 0, 0); }
       for (const q of [-1, 1]) { const wx = x - dx * (0.4 + q * 0.5) - dz * q * 0.8, wz = z - dz * (0.4 + q * 0.5) + dx * q * 0.8; put(K['confederate-far'], wx, heightAt(wx, wz), wz, SIZE * 0.95, a, step + q, 0.8, 0.16, 0, 0, 0, 0, (k * 0.17 + q * 0.2 + 1) % 1, 0, 0, 0); }
     }

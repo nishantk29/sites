@@ -63,17 +63,17 @@ export function paintGround(size) {
   }
 
   // Hachures: short strokes running downhill, thicker where the slope is steeper, as mapmakers drew hills.
-  const bins = [0.16, 0.26, 0.38, 0.5].map((alpha) => ({ alpha, path: new Path2D() }));
+  const bins = [0.12, 0.19, 0.27, 0.36].map((alpha) => ({ alpha, path: new Path2D() }));
   for (let i = 0; i < 52000; i++) {
     let x = (rand() - 0.5) * HALF.x * 2, z = (rand() - 0.5) * HALF.z * 2;
     const e = 0.7, gx = heightAt(x + e, z) - heightAt(x - e, z), gz = heightAt(x, z + e) - heightAt(x, z - e), slope = Math.hypot(gx, gz) / (2 * e);
     if (slope < 0.055 + rand() * 0.16) continue;
-    const { path } = bins[Math.min(3, Math.floor(slope * 9))], len = 0.45 + rand() * 0.55;
+    const { path } = bins[Math.min(3, Math.floor(slope * 9))], len = 0.35 + rand() * 0.45;
     path.moveTo(x, z);
     x -= (gx / (slope * 2 * e)) * len; z -= (gz / (slope * 2 * e)) * len;
     path.lineTo(x + (rand() - 0.5) * 0.1, z + (rand() - 0.5) * 0.1);
   }
-  g.strokeStyle = '#4a3f2f'; g.lineWidth = 0.075;
+  g.strokeStyle = '#6a5f45'; g.lineWidth = 0.05; // fine and pale: seen from the ground a heavy hachure reads as a dirty shadow
   for (const { alpha, path } of bins) { g.globalAlpha = alpha; g.stroke(path); }
 
   // Lot lines: a thin pale line where a fence ran. The fences that matter stand on the ground as rails (country.js).

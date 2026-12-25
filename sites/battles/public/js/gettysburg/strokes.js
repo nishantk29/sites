@@ -60,11 +60,12 @@ void main(){ vec2 st=vW.xz/${(SHEET * 2).toFixed(1)}+.5; vec3 c=texture(map,st).
   float close=1.-smoothstep(7.,30.,d);
   if(close>0.){ vec2 p=vW.xz, a1=mat2(.8,.6,-.6,.8)*p, a2=mat2(.6,-.8,.8,.6)*p;
     float keepIt=close*(1.-smoothstep(.35,1.1,max(fwidth(a1.x),fwidth(a1.y))*24.));
-    float s1=smoothstep(.68,.76,noise(a1*vec2(24.,4.5))), s2=smoothstep(.7,.78,noise(a2*vec2(22.,5.)+31.)), s3=smoothstep(.6,.7,noise(p*vec2(30.,5.)+9.));
-    c=mix(c,c*vec3(.70,.80,.60),s1*keepIt*.6*turf); c=mix(c,c*vec3(1.13,1.14,.9),s2*keepIt*.55*turf);
+    float s1=smoothstep(.68,.76,noise(a1*vec2(34.,6.5))), s2=smoothstep(.7,.78,noise(a2*vec2(30.,7.)+31.)), s3=smoothstep(.6,.7,noise(p*vec2(30.,5.)+9.));
+    c=mix(c,c*vec3(.84,.9,.74),s1*keepIt*.55*turf); c=mix(c,c*vec3(1.13,1.14,.9),s2*keepIt*.55*turf);
     c=mix(c,mix(c*vec3(.74,.66,.5),c*vec3(1.12,1.08,.8),step(.5,noise(p*vec2(9.,40.)))),s3*keepIt*.7*ripe*(1.-.6*worn));
     vec2 cell=floor(p*2.4), in2=fract(p*2.4)-.5; float h=hash(cell), r=length(in2-(vec2(hash(cell+7.),hash(cell+13.))-.5)*.5);
     if(h>.78){ float stone=step(.972,h); c=mix(c,mix(c*vec3(.74,.9,.66),vec3(.80,.78,.72)*(.8+.4*smoothstep(-.1,.1,in2.y)),stone),(1.-smoothstep(.09,.13,r*(1.+stone)))*close*turf*.85); }
+    if(h>.6&&h<.7){ c=mix(c,mix(vec3(.97,.95,.84),vec3(.95,.8,.32),step(.655,h)),(1.-smoothstep(.028,.045,r))*close*turf*.9); } // daisies and buttercups
     c=mix(c,c*vec3(.84,.8,.74),smoothstep(.56,.68,noise(p*vec2(7.,11.)))*close*road*.7);
     c=mix(c,c*vec3(.86,.78,.6),step(.62,noise(p*vec2(28.,31.)))*keepIt*worn*.5); }
   c=mix(c,vec3(.72,.64,.47)*(.85+.3*noise(vW.xz*5.)),worn*(.34+.3*ripe));
@@ -203,8 +204,9 @@ void main(){ float w=at.w*look.y, h=at.w*look.z, lean=0.; keep=1.;
       keep=1.-smoothstep(24.,32.,d); lean=sin(tick*1.3+at.x*2.+at.z)*.02; }
     else { // a tree: none may stand between the artist and what he is drawing, nor right over his head
       float along=dot(rel,aim.xy), side=abs(rel.x*aim.y-rel.y*aim.x);
-      float open=max(smoothstep(1.,1.7,side/(1.4+max(along,0.)*.3)),smoothstep(aim.z+.8,aim.z+3.4,along)); if(along<0.) open=1.;
-      keep=mix(1.,open,aim.w)*smoothstep(5.,9.,d); lean=sin(tick*.7+at.x+at.z*.7)*.012; } }
+      float wood=step(1.5,aim.w); // in the woods on Culp's Hill he draws from among the trunks: only a narrow way is cleared
+      float open=max(smoothstep(1.,1.7,side/(mix(1.4,.6,wood)+max(along,0.)*mix(.3,.08,wood))),smoothstep(aim.z+.8,aim.z+3.4,along)); if(along<0.) open=1.;
+      keep=mix(1.,open,min(aim.w,1.))*smoothstep(mix(5.,1.6,wood),mix(9.,3.2,wood),d); lean=sin(tick*.7+at.x+at.z*.7)*.012; } }
   vec3 p=at.xyz+right*((q.x-.5)*w+lean*(q.y-look.w)*h)+up*(q.y-look.w)*h;
   vec2 c=vec2(mod(look.x,grid.x),floor(look.x/grid.x)); uv=(c+vec2(q.x,1.-q.y))/grid; vT=tint; vW=p;
   gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull,1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
