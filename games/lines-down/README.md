@@ -22,7 +22,7 @@ Add its picture to `tools/art.mjs` and its line of story to `app.js`.
 
 ```bash
 npm test                                        # rules, saving, and a search that finishes every level
-CHROMIUM_PATH=/path/to/chromium npm run e2e     # the first world in a browser, with touches and with keys
+CHROMIUM_PATH=/path/to/chromium npm run e2e     # every level in a browser, with touches and with keys. WORLD=2 plays only that world
 ```
 
 `npm run deploy` runs the tests first and will not call Wrangler if one fails. Merging to `main` deploys the game.

@@ -11,8 +11,19 @@ const AIR = [[2, 77, 3], [5, 76, 1], [6, 74, 4], [12, 69, 3], [15, 70, 1], [16, 
 // the Bailiff's march: a low, limping figure
 const MARCH = [38, 0, 38, 41, 0, 38, 44, 43, 38, 0, 38, 41, 0, 46, 45, 41];
 
+// The Gorge: G major with a flat seventh, in six, so it rocks like something hanging from a rope.
+const GORGE = {
+  beat: 0.235, walk: [0, 1, 2, 3, 2, 1],
+  bars: [[43, [59, 62, 67, 71]], [41, [57, 60, 65, 69]], [36, [55, 60, 64, 67]], [43, [59, 62, 67, 74]], [40, [59, 64, 67, 71]], [41, [57, 60, 65, 72]], [38, [57, 62, 66, 69]], [38, [57, 62, 65, 72]]],
+  // sixteen bars of six
+  air: [[0, 74, 3], [3, 71, 2], [5, 72, 1], [6, 69, 5], [12, 67, 2], [14, 69, 1], [15, 72, 2], [17, 74, 1], [18, 71, 5], [24, 76, 3], [27, 74, 2], [29, 71, 1], [30, 72, 3], [33, 69, 3], [36, 66, 2], [38, 69, 1], [39, 74, 3], [42, 72, 5],
+    [48, 79, 3], [51, 78, 2], [53, 74, 1], [54, 77, 5], [60, 76, 2], [62, 74, 1], [63, 72, 2], [65, 71, 1], [66, 74, 5], [72, 71, 2], [74, 74, 1], [75, 79, 3], [78, 77, 3], [81, 72, 3], [84, 74, 5], [90, 69, 2], [92, 66, 1], [93, 69, 3]],
+  // the heron's walk: one slow foot, then the other
+  march: [31, 0, 0, 43, 0, 38, 32, 0, 0, 44, 41, 0], fight: 0.21,
+};
+const TERRACES = { beat: 0.315, walk: WALK, bars: BARS, air: AIR, march: MARCH, fight: 0.2 };
 export function makeSound(settings) {
-  let ac = null, out, music, fx, echo, timer = 0, beat = 0, next = 0, part = 0, boss = false, rail = null, climb = 0, climbAt = 0, hiss = null;
+  let tune = TERRACES, ac = null, out, music, fx, echo, timer = 0, beat = 0, next = 0, part = 0, boss = false, rail = null, climb = 0, climbAt = 0, hiss = null;
   const strings = new Map();
 
   function open() { // browsers only allow sound after a touch or a key
@@ -46,18 +57,18 @@ export function makeSound(settings) {
 
   function bar8(i, at, e) { // one eighth note of the tune
     if (boss) {
-      const n = MARCH[i % 16]; if (n) { pluck(n, at, 0.62, 8, music, 0.1); tone('triangle', hz(n), at, e * 1.4, 0.2, { to: music, cut: 420 }); }
+      const n = tune.march[i % tune.march.length]; if (n) { pluck(n, at, 0.62, 8, music, 0.1); tone('triangle', hz(n), at, e * 1.4, 0.2, { to: music, cut: 420 }); }
       if (i % 4 === 0) brush(at, 0.12, 180, 0.5, music, 'lowpass', 60); if (i % 4 === 2) brush(at, 0.09, 2600, 0.12, music); if (i % 16 > 11) pluck(62 + (i % 4) * 3, at, 0.22, 3);
       return;
     }
-    const [root, chord] = BARS[(i >> 3) % 8], k = i % 8;
-    pluck(chord[WALK[k]], at, k % 4 ? 0.24 : 0.34, 6);
-    if (k === 0) for (const n of chord.slice(0, 3)) tone('triangle', hz(n - 12), at, e * 8.4, 0.035, { to: music, rise: 0.5, cut: 700 });
-    if (part > 0 && (k === 0 || k === 3 || k === 6)) pluck(k === 6 ? root + 7 : root, at, k ? 0.4 : 0.58, 8, music, 0);
-    if (part > 1) for (const [w, n, l] of AIR) if (w === i % 128) { tone('triangle', hz(n), at, e * l, 0.13, { to: music, rise: 0.07, shake: 3.4, cut: 1900 }); tone('sine', hz(n + 12), at, e * l, 0.02, { to: music, rise: 0.09 }); }
-    if (part > 2) { if (k % 2 === 1) brush(at, 0.05, 6200, 0.05, music); if (k === 4) brush(at, 0.13, 1900, 0.1, music); if (k === 0) brush(at, 0.12, 150, 0.34, music, 'lowpass', 60); }
+    const six = tune.walk.length, [root, chord] = tune.bars[Math.floor(i / six) % 8], k = i % six, half = six / 2;
+    pluck(chord[tune.walk[k]], at, k % half ? 0.24 : 0.34, 6);
+    if (k === 0) for (const n of chord.slice(0, 3)) tone('triangle', hz(n - 12), at, e * (six + 0.4), 0.035, { to: music, rise: 0.5, cut: 700 });
+    if (part > 0 && (k === 0 || k === 3 || k === 6 || (six === 6 && k === 5))) pluck(k > 3 ? root + 7 : root, at, k ? 0.4 : 0.58, 8, music, 0);
+    if (part > 1) for (const [w, n, l] of tune.air) if (w === i % (six * 16)) { tone('triangle', hz(n), at, e * l, 0.13, { to: music, rise: 0.07, shake: 3.4, cut: 1900 }); tone('sine', hz(n + 12), at, e * l, 0.02, { to: music, rise: 0.09 }); }
+    if (part > 2) { if (k % 2 === 1) brush(at, 0.05, 6200, 0.05, music); if (k === half) brush(at, 0.13, 1900, 0.1, music); if (k === 0) brush(at, 0.12, 150, 0.34, music, 'lowpass', 60); }
   }
-  function run() { if (!ac || ac.state !== 'running') return; const e = boss ? 0.2 : 0.315; if (next < ac.currentTime) next = ac.currentTime + 0.05; while (next < ac.currentTime + 0.25) { bar8(beat++, next, e); next += e; } }
+  function run() { if (!ac || ac.state !== 'running') return; const e = boss ? tune.fight : tune.beat; if (next < ac.currentTime) next = ac.currentTime + 0.05; while (next < ac.currentTime + 0.25) { bar8(beat++, next, e); next += e; } }
 
   const on = {
     jump: (t) => brush(t, 0.16, 520, 0.16, fx, 'bandpass', 1300),
@@ -66,6 +77,8 @@ export function makeSound(settings) {
     bulb: (t) => { if (t - climbAt > 1.4) climb = 0; climbAt = t; const n = [74, 77, 79, 81, 84, 86, 89, 91][Math.min(7, climb++)]; pluck(n, t, 0.36, 3, fx, 0.3); tone('sine', hz(n), t, 0.3, 0.07); },
     glass: (t) => [86, 90, 93, 98].forEach((n, i) => { tone('sine', hz(n), t + i * 0.07, 0.9, 0.12); tone('sine', hz(n) * 2.76, t + i * 0.07, 0.3, 0.025); }),
     cell: (t) => [62, 69, 74].forEach((n, i) => pluck(n, t + i * 0.08, 0.5, 5, fx)), boots: (t) => [57, 64, 69, 76].forEach((n, i) => pluck(n, t + i * 0.07, 0.5, 5, fx)),
+    kite: (t) => { brush(t, 0.3, 500, 0.3, fx, 'bandpass', 2600); [67, 71, 74, 79].forEach((n, i) => pluck(n, t + i * 0.07, 0.5, 5, fx)); },
+    splash: (t) => { brush(t, 0.5, 900, 0.5, fx, 'bandpass', 260); brush(t + 0.05, 0.4, 3200, 0.16, fx, 'bandpass', 900); },
     sheet: (t) => { brush(t, 0.22, 700, 0.3, fx, 'bandpass', 2400); tone('sine', 150, t, 0.24, 0.24, { end: 420 }); },
     swing: (t) => brush(t, 0.17, 900, 0.24, fx, 'bandpass', 3000),
     beat: (t) => { brush(t, 0.14, 1500, 0.4, fx, 'bandpass', 300); pluck(50, t, 0.6, 2, fx, 0.1); },
@@ -85,7 +98,7 @@ export function makeSound(settings) {
     hear(e) { if (ac && ac.state === 'running' && settings.sound) on[e.k]?.(ac.currentTime + 0.002, e); },
     // how fast she is sliding along a wire
     slide(v) { if (rail) { rail.g.gain.setTargetAtTime(v ? Math.min(0.2, 0.03 + v * 0.02) : 0, ac.currentTime, 0.04); rail.band.frequency.setTargetAtTime(700 + v * 240, ac.currentTime, 0.05); } },
-    start() { beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
+    start(world) { tune = world === 'gorge' ? GORGE : TERRACES; beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
     parts(n, fight) { part = n; if (fight !== boss) { boss = fight; beat = 0; } },
     rest() { ac?.suspend(); }, wake() { ac?.resume(); },
   };

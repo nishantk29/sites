@@ -1,7 +1,8 @@
-// Plays the first world from the front page to the last switch in a real browser, twice: with fingers on a phone-sized
+// Plays a world from the front page to its last switch in a real browser, twice: with fingers on a phone-sized
 // screen and with keys on a laptop-sized one. Then it reloads and checks that everything is still there, and reads how
 // long each picture takes. The presses come from the solver (test/solve.js); the browser gets real touches and key presses.
-//   CHROMIUM_PATH=/path/to/chromium node test/e2e/world-one.mjs [folder for screenshots]
+//   CHROMIUM_PATH=/path/to/chromium node test/e2e/play-through.mjs [folder for screenshots]
+//   WORLD=2 starts at the second world, with the first already finished. Without it every world is played, one after another.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -9,7 +10,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { playThrough } from '../solve.js';
-import { TERRACES } from '../../public/js/levels/terraces.js';
+import { LEVELS, WORLDS } from '../../public/js/levels/index.js';
 
 const pw = createRequire(import.meta.url)('playwright');
 const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../public'), out = process.argv[2];
@@ -22,7 +23,8 @@ const srv = http.createServer((q, r) => {
 await new Promise((ok) => srv.listen(0, ok));
 const URL0 = `http://localhost:${srv.address().port}/`;
 const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const RUNS = TERRACES.map((L) => ({ L, moves: playThrough(L).moves }));
+const world = +process.env.WORLD || 0, CHOSEN = world ? WORLDS[world - 1].levels : LEVELS, FIRST = LEVELS.indexOf(CHOSEN[0]);
+const RUNS = CHOSEN.map((L) => ({ L, moves: playThrough(L).moves }));
 const HELD = [['right'], ['right', 'jump'], [], ['jump'], ['left'], ['left', 'jump'], ['right', 'swing'], ['swing']]; // the solver's moves, in its order
 const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', jump: 'Space', swing: 'KeyX' };
 
@@ -46,11 +48,14 @@ async function whole(name, size, touch) {
   page.on('pageerror', (e) => faults.push(e.message));
   const shot = (n) => out && page.screenshot({ path: path.join(out, `${name}-${n}.png`) });
   const press = (sel) => (touch ? page.tap(sel) : page.click(sel));
+  if (FIRST) { // the worlds before this one are finished already
+    await page.goto(URL0); await page.evaluate(async (ids) => { const { makeProgress } = await import('/js/progress.js'); const q = makeProgress(); for (const id of ids) q.finish(id, { lit: [0], glass: [0, 0, 0], falls: 0, time: 3600, post: 0 }); }, LEVELS.slice(0, FIRST).map((L) => L.id));
+  }
   await page.goto(`${URL0}?bench=step`);
   await press('[data-act="play"]');
   for (const [n, { L, moves }] of RUNS.entries()) {
     const hold = await hands(page, touch); let m = 0, last = [];
-    const half = L.id === 'mill-race' ? Math.floor(moves.length / 2) : -1;
+    const half = ['mill-race', 'cable-cars', 'under-the-bridge', 'the-toll'].includes(L.id) ? Math.floor(moves.length / 2) : -1;
     for (; m < moves.length; m++) {
       const want = HELD[moves[m]]; if (want.join() !== last.join()) await hold(want); last = want;
       await page.evaluate((draw) => window.linesDown.step(8, draw), m % 12 === 0);
@@ -66,16 +71,16 @@ async function whole(name, size, touch) {
   }
   const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('gk:lines-down:save')).state), before = await read();
   await page.goto(URL0); await page.reload();
-  assert.deepEqual(await read(), before); assert.ok(TERRACES.every((L) => before.levels[L.id].done && before.levels[L.id].lit.length));
+  assert.deepEqual(await read(), before); assert.ok(CHOSEN.every((L) => before.levels[L.id].done && before.levels[L.id].lit.length));
   await press('[data-act="levels"]'); await page.waitForSelector('.ld-route');
-  assert.equal(await page.locator('.ld-stop[data-lit]').count(), 4); await shot('levels-after-reload');
+  assert.equal(await page.locator('.ld-stop[data-lit]').count(), FIRST + CHOSEN.length); await shot('levels-after-reload');
 
   // Closed in the middle of a level: the front page offers the last pole, and that is where she stands.
-  await page.goto(`${URL0}?bench=step`); await press('[data-act="levels"]'); await press('.ld-stop');
+  await page.goto(`${URL0}?bench=step`); await press('[data-act="levels"]'); await (touch ? page.locator('.ld-stop').nth(FIRST).tap() : page.locator('.ld-stop').nth(FIRST).click());
   const hold = await hands(page, touch); let pole = 0;
   for (const m of RUNS[0].moves) { await hold(HELD[m]); pole = await page.evaluate(() => { window.linesDown.step(8, false); return window.linesDown.s.post; }); if (pole) break; }
   await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]');
-  assert.deepEqual(await page.evaluate(() => [window.linesDown.s.post, window.linesDown.s.hero.x]), [pole, TERRACES[0].posts[pole].x]);
+  assert.deepEqual(await page.evaluate(() => [window.linesDown.s.post, window.linesDown.s.hero.x]), [pole, CHOSEN[0].posts[pole].x]);
   assert.deepEqual(faults, []); await context.close(); console.log(`${name}: progress and pole kept after a reload`);
 }
 

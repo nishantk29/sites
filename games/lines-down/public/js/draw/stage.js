@@ -1,10 +1,10 @@
 // Puts a moment of the game on the canvas: camera, dusk, light, and every layer in its order.
 import { Mesh, vary, shade } from './mesh.js';
 import { painter, Glows } from './gl.js';
-import { scenery, TERRACE, WARM } from './scenery.js';
+import { palette, scenery, WARM } from './scenery.js';
 import { things } from './things.js';
 import { makeInes } from './ines.js';
-import { T, wireSlope } from '../core/build.js';
+import { T } from '../core/build.js';
 
 const mix = (a, b, k) => a + (b - a) * k;
 const ease = (k) => k * k * (3 - 2 * k);
@@ -19,7 +19,7 @@ export function makeStage(canvas, { calm = false } = {}) {
 
   function load(level) {
     if (kept) for (const q of Object.values(kept)) gl.drop(q);
-    L = level; set = scenery(L, TERRACE); moving = things(L); ines = makeInes(); cam = null; ends = 0; flash = 0; jolt = 0;
+    L = level; set = scenery(L); moving = things(L); ines = makeInes(); cam = null; ends = 0; flash = 0; jolt = 0;
     kept = Object.fromEntries(['far', 'mid', 'hills', 'near', 'back', 'land', 'front'].map((n) => [n, gl.keep(set[n])]));
   }
   // How much of the world shows: about 13 tiles across on an upright phone, 13 and a half tiles high on anything wide.
@@ -43,15 +43,17 @@ export function makeStage(canvas, { calm = false } = {}) {
     const h = { ...now.hero }, a = was.hero, near = Math.abs(h.x - a.x) < 40 && Math.abs(h.y - a.y) < 40;
     if (near) { h.x = mix(a.x, h.x, part); h.y = mix(a.y, h.y, part); }
     const mobs = now.mobs.map((m, i) => { const q = was.mobs[i]; return q && Math.abs(m.x - q.x) < 40 ? { x: mix(q.x, m.x, part), y: mix(q.y, m.y, part) } : m; });
-    const boss = now.boss && { x: mix(was.boss.x, now.boss.x, part), y: mix(was.boss.y, now.boss.y, part) };
+    const boss = now.boss && Object.fromEntries(['x', 'y', 'bx', 'by'].map((q) => [q, mix(was.boss[q], now.boss[q], part)]));
+    const ropes = now.ropes.map((q, i) => ({ a: mix(was.ropes[i].a, q.a, part), v: q.v })), sink = now.sink.map((q, i) => mix(was.sink[i], q, part));
 
     // the camera looks where she is going, and keeps still for small hops
     const half = W / k / 2, tall = H / k, room = low / k;
-    const aimX = h.x + Math.max(-1, Math.min(1, h.vx / 3.9 + (h.wire >= 0 ? h.wv / 5 : 0))) * half * 0.36 + h.face * half * 0.12;
+    let aimX = h.x + Math.max(-1, Math.min(1, (h.hang >= 0 ? (L.ropes[h.hang].dx ? h.vx / 6 : 0) : h.vx / 3.9) + (h.wire >= 0 ? h.wv / 5 : 0))) * half * 0.36 + (h.hang >= 0 && !L.ropes[h.hang].dx ? 0.6 : h.face) * half * 0.12;
+    if (L.arena?.kind === 'heron' && now.boss.hp && now.boss.mode !== 'wait') aimX = h.x + Math.max(-half * 0.62, Math.min(half * 0.62, (boss.bx - h.x) * 0.5)); // keep the heron in the picture
     const wantY = h.y - tall * (W > H ? 0.17 : 0.13) + room * 0.5;
     if (!cam) cam = { x: aimX, y: wantY, v: 0 };
     cam.x += (aimX - cam.x) * (1 - Math.pow(0.945, dt));
-    const off = wantY - cam.y, slack = h.ground || h.wire >= 0 || now.done ? 0 : 58;
+    const off = wantY - cam.y, slack = h.ground || h.wire >= 0 || h.hang >= 0 || now.done ? 0 : 58;
     if (Math.abs(off) > slack) cam.y += (off - Math.sign(off) * slack) * (1 - Math.pow(Math.abs(off) > 130 ? 0.86 : 0.93, dt));
     if (L.arena && now.boss.hp && now.boss.mode !== 'wait' && 2 * half < L.arena.x1 - L.arena.x0) cam.x = Math.max(L.arena.x0 + half - 60, Math.min(L.arena.x1 - half + 60, cam.x));
     const cx = Math.max(half, Math.min(L.w - half, cam.x));
@@ -67,9 +69,9 @@ export function makeStage(canvas, { calm = false } = {}) {
     behind.clear(); hers.clear(); over.clear(); light.clear(); glow.clear();
     const x0 = shot.x - half - 20, x1 = shot.x + half + 20;
     for (const q of set.lamps) if (q.x > x0 - 240 && q.x < x1 + 240) { const on = Math.max(0, Math.min(1, (reach - q.from + 40) / 60)); if (on) { light.add(q.x, q.y, q.r, WARM, q.k * on); if (q.halo) glow.add(q.x, q.y, 46, WARM, 0.55 * on); } }
-    const m2 = { t, tick: now.t - 1 + part, dt, x0, x1, hero: h, mobs, boss };
+    const m2 = { t, tick: now.t - 1 + part, dt, x0, x1, hero: h, mobs, boss, ropes, sink };
     moving.draw(behind, over, light, glow, now, m2);
-    ines.draw(hers, h, t, dt, h.wire >= 0 ? wireSlope(L.wires[h.wire], h.x) : 0, now.done);
+    ines.draw(hers, h, t, dt, h.hang >= 0 ? ropes[h.hang].a : 0, now.done);
     const p = ines.lamp, power = [0, 0.4, 0.75, 1.1][h.hp] * (0.35 + night * 0.65) * (h.hp === 1 ? 0.75 + 0.25 * Math.sin(t * 9) : 1);
     light.add(p.x + p.face * 70, p.y + 14, 170, [1, 0.86, 0.6], power * 0.75, 90); light.add(h.x, h.y - 24, 90, [1, 0.8, 0.6], 0.28 * power);
     glow.add(p.x, p.y, 15, [1, 0.88, 0.6], power * 0.9);
@@ -77,7 +79,7 @@ export function makeStage(canvas, { calm = false } = {}) {
     if (!now.done) { beam(34, 34); beam(18, 34); }
 
     gl.lights(light);
-    gl.sky({ ...(L.storm ? TERRACE.storm : TERRACE.sky), base: 0.3, sun: [0.7, mix(0.74, 0.2, Math.min(1, night * 1.7))], moon: [W > H ? 0.24 : 0.26, mix(0.4, 0.86, Math.max(0, (night - 0.4) / 0.6))] });
+    gl.sky({ ...(L.storm ? palette(L).storm : palette(L).sky), base: 0.3, sun: [0.7, mix(0.74, 0.2, Math.min(1, night * 1.7))], moon: [W > H ? 0.24 : 0.26, mix(0.4, 0.86, Math.max(0, (night - 0.4) / 0.6))] });
     gl.shapes(kept.far, 0.05, 0); gl.shapes(kept.mid, 0.13, 0); gl.shapes(kept.hills, 0.28, 0.12); gl.shapes(kept.near, 0.52, 0.25);
     gl.shapes(kept.back); gl.shapes(kept.land); gl.shapes(behind); gl.shapes(hers, 1, 0.3); gl.shapes(over); gl.shapes(kept.front);
     gl.glows(glow);

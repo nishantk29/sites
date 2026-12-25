@@ -295,6 +295,7 @@ export function hurt(s, dir) {
 
 function comeBack(L, s, why) {
   s.falls++;
+  if (why === 'fall' && L.water !== null) s.events.push({ k: 'splash' });
   const ev = s.events.slice();
   place(L, s);
   s.events = [...ev, { k: 'back', why }];

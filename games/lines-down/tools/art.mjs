@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { solve, bait } from '../test/solve.js';
 import { begin } from '../public/js/core/step.js';
-import { TERRACES } from '../public/js/levels/terraces.js';
+import { LEVELS } from '../public/js/levels/index.js';
 
 const pw = createRequire(import.meta.url)('playwright');
 const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public');
@@ -16,12 +16,14 @@ const SHOTS = [
   { file: 'table', level: 0, x: 98, w: 880, h: 880, bulb: true },
   { file: 'low-terrace', level: 0, x: 104, w: 960, h: 540 }, { file: 'washing-day', level: 1, x: 40, w: 960, h: 540 },
   { file: 'mill-race', level: 2, x: 105, w: 960, h: 540 }, { file: 'the-bailiff', level: 3, boss: 'stuck', w: 960, h: 540, post: 2 },
+  { file: 'ferry-cable', level: 4, x: 29, w: 960, h: 540 }, { file: 'cable-cars', level: 5, x: 34, w: 960, h: 540 },
+  { file: 'under-the-bridge', level: 6, x: 33, w: 960, h: 540 }, { file: 'the-toll', level: 7, boss: 'gulp', w: 960, h: 540, post: 3 },
 ];
 const PAGE = `<!doctype html><canvas id="c"></canvas><script type="module">
-import { TERRACES } from '/js/levels/terraces.js'; import { begin, step, clone, press } from '/js/core/step.js'; import { makeStage } from '/js/draw/stage.js';
+import { LEVELS } from '/js/levels/index.js'; import { begin, step, clone, press } from '/js/core/step.js'; import { makeStage } from '/js/draw/stage.js';
 const M = [{ right: true }, { right: true, jump: true }, {}, { jump: true }, { left: true }, { left: true, jump: true }, { right: true, swing: true }, { swing: true }].map(press);
 window.shoot = ({ level, w, h, post = 0, moves, bulb }) => {
-  const c = document.getElementById('c'), stage = makeStage(c, {}), L = TERRACES[level]; stage.size(w, h, 1, 0); stage.load(L);
+  const c = document.getElementById('c'), stage = makeStage(c, {}), L = LEVELS[level]; stage.size(w, h, 1, 0); stage.load(L);
   const s = begin(L, { post }); let was, n = 0; const all = moves.length * 8;
   for (const m of moves) for (let i = 0; i < 8; i++) { was = clone(s); step(L, s, M[m]); for (const e of s.events) stage.happen(e, s); if (++n === all || (n > all - 200 && n % 8 === 0)) stage.draw(s, was, 1, n / 60, 8); }
   if (!bulb) return c.toDataURL('image/webp', 0.82);
@@ -49,7 +51,7 @@ const browser = await pw.chromium.launch({ executablePath: process.env.CHROMIUM_
 fs.mkdirSync(path.join(PUB, 'art'), { recursive: true });
 const asked = process.argv.slice(2);
 for (const s of SHOTS.filter((q) => !asked.length || asked.includes(q.file))) {
-  const L = TERRACES[s.level], { moves } = solve(L, { from: begin(L, { post: s.post || 0 }), want: (q) => (s.boss ? q.boss.mode === s.boss : q.hero.x > s.x * 32), ...(s.boss ? { rate: bait(L) } : {}) });
+  const L = LEVELS[s.level], { moves } = solve(L, { from: begin(L, { post: s.post || 0 }), want: (q) => (s.boss ? q.boss.mode === s.boss : q.hero.x > s.x * 32), ...(s.boss ? { rate: bait(L) } : {}) });
   const page = await browser.newPage(); await page.goto(`http://localhost:${srv.address().port}/`); await page.waitForFunction('window.ready');
   const url = await page.evaluate((a) => window.shoot(a), { ...s, moves }), bytes = Buffer.from(url.split(',')[1], 'base64');
   fs.writeFileSync(path.join(PUB, 'art', `${s.file}.webp`), bytes); console.log(s.file, Math.round(bytes.length / 1024), 'KB'); await page.close();

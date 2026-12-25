@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import test from 'node:test';
-import { TERRACES } from '../public/js/levels/terraces.js';
+import { LEVELS } from '../public/js/levels/index.js';
 
 const read = (p) => readFileSync(p, 'utf8');
 
@@ -50,6 +50,6 @@ test('wears the kit top bar and footer, and builds home from the kit template', 
 
 test('nothing in the page is fetched from anywhere else, and every level has its picture', () => {
   for (const f of readdirSync('public/js', { recursive: true }).filter((n) => n.endsWith('.js'))) assert.doesNotMatch(read(`public/js/${f}`), /https?:\/\/(?!sites\.|gamenight\.)|XMLHttpRequest|sendBeacon/, f);
-  for (const L of TERRACES) assert.ok(statSync(`public/art/${L.id}.webp`).size < 40 * 1024, L.id);
+  for (const L of LEVELS) assert.ok(statSync(`public/art/${L.id}.webp`).size < 40 * 1024, L.id);
   assert.ok(statSync('public/art/table.webp').size < 90 * 1024);
 });

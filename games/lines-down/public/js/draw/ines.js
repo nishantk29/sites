@@ -1,5 +1,6 @@
 // Ines, drawn new every frame from where her hands and feet have to be. Feet at 0, 0; she stands 46 units tall.
 import { shade, tone, smooth } from './mesh.js';
+import { canopy } from './things.js';
 
 const K = {
   coat: shade('#D8402B', '#C94534', { lit: 120 }), coatDark: shade('#A12C28', '#8C2F3C', { lit: 120 }), coatLit: shade('#F0694A', '#E2674C', { lit: 120 }),
@@ -19,11 +20,11 @@ export function makeInes() {
   let lean = 0, squash = 0, sx = 1, first = true;
   return { draw, lamp: { x: 0, y: 0, face: 1 } };
 
-  // h: the hero, x and y already placed between two steps; dt in sixtieths; wire: slope of the wire she hangs from
-  function draw(m, h, t, dt, slope = 0, done = 0) {
-    const on = h.wire >= 0, air = !h.ground && !on, speed = Math.abs(h.vx), run = Math.min(1, speed / 3.4);
+  // h: the hero, x and y already placed between two steps; dt in sixtieths; tilt: how far the rope she hangs from leans
+  function draw(m, h, t, dt, tilt = 0, done = 0) {
+    const on = h.wire >= 0 || h.hang >= 0 || h.open, tail = h.hang >= 0 ? tilt * 7 * h.face : h.open ? h.vx * h.face * 0.5 : h.wv * h.face, air = !h.ground && !on, speed = Math.abs(h.vx), run = Math.min(1, speed / 3.4);
     const k = 1 - Math.pow(0.78, dt);
-    lean += ((on ? Math.max(-0.5, Math.min(0.5, -h.wv * 0.055 * h.face)) : h.ground ? run * 0.17 : 0.06 + h.vy * 0.012) - lean) * k;
+    lean += ((on ? Math.max(-0.5, Math.min(0.5, -tail * 0.055)) : h.ground ? run * 0.17 : 0.06 + h.vy * 0.012) - lean) * k;
     squash += ((h.land ? 0.11 * (h.land / 10) : air ? -0.05 : 0) - squash) * (1 - Math.pow(0.55, dt));
     sx += (h.face - sx) * (1 - Math.pow(0.6, dt)); if (Math.abs(sx) < 0.2) sx = h.face * 0.2;
     if (h.sore && h.safe && !h.stun && h.hp && (h.safe >> 2) % 3 === 0 && h.safe < 88 && !done) return; // just hurt: she flickers
@@ -36,7 +37,7 @@ export function makeInes() {
 
     // feet
     let A, B;
-    if (on) { const s = Math.sin(t * 3) * 1.5, d = -h.wv * f * 1.1; A = [-2 + d + s, -1.5]; B = [4 + d * 0.7 - s, -5]; }
+    if (on) { const s = Math.sin(t * 3) * 1.5, d = -Math.max(-9, Math.min(9, tail)) * 1.1; A = [-2 + d + s, -1.5]; B = [4 + d * 0.7 - s, -5]; }
     else if (air) { const up = h.vy < 0; A = up ? [-9, -4.5] : [-6, -2]; B = up ? [8, -9.5] : [6, -4.5]; }
     else { const st = (p) => { const c = Math.cos(p), s = Math.sin(p); return [c * 10.5 * run - 0.5, -Math.max(0, s) * 8 * run]; }; A = st(ph); B = st(ph + Math.PI); if (run < 0.3) { A = [-4.6 + (A[0] + 0.5), A[1]]; B = [4.2 + (B[0] + 0.5), B[1]]; } }
     const leg = (hipAt, foot, c, boot) => { limb(m, hipAt, [foot[0], foot[1] - 3.4], 9.4, 9.4, -1, 6.4, 5, c); m.line([[foot[0] - 1.4, foot[1] - 5.6], [foot[0] - 0.8, foot[1] - 2.4]], [5.6, 5], boot, true); m.line([[foot[0] - 0.8, foot[1] - 2.2], [foot[0] + 4.2, foot[1] - 1.8]], [4.6, 3.6], boot, true); };
@@ -54,6 +55,9 @@ export function makeInes() {
     } else if (air) { hand = [sh[0] + 9, sh[1] - 3 - (h.vy < 0 ? 4 : 0)]; const a = -1.25; tip = [hand[0] + Math.cos(a) * 26, hand[1] + Math.sin(a) * 26]; butt = [hand[0] - Math.cos(a) * 16, hand[1] - Math.sin(a) * 16]; }
     else { const s = Math.sin(ph) * run; hand = [sh[0] + 7 + s * 1.6, sh[1] + 5]; const a = -2.62 + s * 0.05; tip = [hand[0] + Math.cos(a) * 34, hand[1] + Math.sin(a) * 34]; butt = [hand[0] - Math.cos(a) * 11, hand[1] - Math.sin(a) * 11]; } // carried on the shoulder
     if (done) { const q = Math.min(1, done / 24); hand = [sh[0] + 8, sh[1] + 6 - q * 4]; tip = [hand[0] + 1, hand[1] - 30]; butt = [hand[0] - 0.6, 0]; }
+
+    if (h.open) { canopy(m, t); tip = [4, -56]; }
+    else if (h.kite) for (const [q, c] of [[0, K.coatLit], [4.4, K.hat], [8.8, K.glove]]) m.line([[chest[0] - 9 - lean * 4, chest[1] - 4 + q], [chest[0] - 9 - lean * 6, chest[1] + q]], 6.4, c, true); // the kite rolled on her back
 
     // far arm
     const free = hand2 || (h.ground ? [sh[0] - 5 - Math.sin(ph) * 7 * run, sh[1] + 12 - Math.abs(Math.sin(ph)) * 2 * run] : [sh[0] - 11, sh[1] + 4]);

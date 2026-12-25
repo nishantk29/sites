@@ -9,6 +9,13 @@ One player. Ines is a lineworker. Each level runs from left to right, from a fir
 - Washing throws her up, higher if Jump is held.
 - Shelves can be jumped up through, and dropped through with Down. Cradles and wheel paddles carry her.
 
+## In the gorge
+- A ferry hook travels to and fro on its cable. The pole catches it in the air, as it does a wire. Jump lets go upwards, Pole or Down lets go and drops.
+- A hanging rope is caught by its end. Holding an arrow works up a swing, and Jump lets go with the speed of the swing.
+- A cable car carries her on its roof, sinks while she stands on it and climbs back when she leaves.
+- The kite is kept until she next goes back to a pole. Holding Jump on the way down opens it: she falls slowly, and rises where the air rises.
+- Wind pushes her sideways in the air, less on the ground, and mostly comes in gusts. Falling in the river counts as a fall.
+
 ## Lamp
 - The lamp has three bars and starts with two. Brambles, birds, snarls and lightning each take one. She can't be hurt again for a second and a half.
 - A spare battery gives one bar back, up to three. Passing a pole brings the lamp back up to two.
@@ -25,6 +32,9 @@ One player. Ines is a lineworker. Each level runs from left to right, from a fir
 - A magpie waits, then swoops at her. The pole or a landing beats it.
 - A sulk is a small storm cloud that strikes straight down in a steady rhythm. Nothing beats it.
 - The Bailiff, a rook, ends the first world. He hovers, calls, and drops where she stood. If that is on a post his beak sticks, and the pole hurts him while he is stuck. Three hits beat him, and he gets quicker with each.
+
+- A swift flies the same figure of eight all night. The pole or a landing beats it.
+- The Toll, a heron, ends the second world. It lays its neck down and runs its beak along the bridge from end to end. If she hangs on a rope it may stab at her there instead. Then it has to swallow, and only then a swing from a rope into its head, or the pole, hurts it. It crosses to the other end after each knock. Three knocks beat it.
 
 ## Saving
 - The place is saved on the device at every pole and at every finish: bulbs, insulators, falls, best time, the last pole, and the sound and music switches.

@@ -4,15 +4,18 @@ import { backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
 import { makePlay, insulator, clock, h } from './playing.js';
 import { makeProgress } from './progress.js';
 import { makeSound } from './sound.js';
-import { TERRACES } from './levels/terraces.js';
+import { LEVELS, WORLDS, worldOf } from './levels/index.js';
 
 const app = document.getElementById('app');
-const LEVELS = TERRACES;
 const LINES = {
   'low-terrace': 'A storm has put out the whole valley. Ines is the last lineworker on shift.',
   'washing-day': 'Nobody had time to bring the washing in.',
   'mill-race': 'The mill wheels never stopped turning. Ride them.',
   'the-bailiff': 'The birds have been taking the copper. This one calls it rent.',
+  'ferry-cable': 'The river took the road. The ferry hook still runs.',
+  'cable-cars': 'Built for mail and goats. They sink under a person.',
+  'under-the-bridge': 'The painters left their ropes behind. So use them.',
+  'the-toll': 'A heron has the bridge. Nobody crosses without paying.',
 };
 const progress = makeProgress(), sound = makeSound(progress.all);
 const bench = new URLSearchParams(location.search).get('bench') || '';
@@ -31,7 +34,7 @@ function play(i, { run = false, push = true } = {}) {
   const L = LEVELS[i], q = progress.of(L.id), saved = run ? progress.all.run : null;
   const next = i + 1 < LEVELS.length ? i + 1 : null;
   now = makePlay({
-    level: L, line: LINES[L.id], next, progress, sound, calm: calm(), bench,
+    level: L, line: LINES[L.id], next, ending: worldOf(L).ending(next !== null), progress, sound, calm: calm(), bench,
     from: { lit: q.lit, glass: q.glass.length ? q.glass : undefined, ...(saved ? { post: saved.post, falls: saved.falls, time: saved.time } : {}) },
     on: { next: () => play(next, { push: false }), again: () => { progress.drop(); play(i, { push: false }); }, levels: toLevels, noPicture: () => { now = null; app.replaceChildren(sorry()); } },
   });
@@ -75,9 +78,9 @@ const screens = {
         h('span', { class: 'ld-stop__name' }, L.name), h('span', { class: 'ld-stop__words' }, words),
         h('span', { class: 'ld-glasses', role: 'img', 'aria-label': `${q.glass.filter(Boolean).length} of ${L.glass.length} glass insulators` }, L.glass.map((g, n) => insulator(g.colour, q.glass[n])))));
     };
-    return h('main', { class: 'ld-page', id: 'main', tabindex: '-1' }, h('h1', {}, 'The terraces'),
+    return h('main', { class: 'ld-page', id: 'main', tabindex: '-1' }, h('h1', {}, 'Choose a level'),
       h('p', {}, 'Each level hides three glass insulators. Bulbs you light stay lit.'),
-      h('ol', { class: 'ld-route' }, LEVELS.map(stop)),
+      WORLDS.flatMap((w) => [h('h2', { class: 'ld-world' }, w.name), h('ol', { class: 'ld-route' }, w.levels.map((L) => stop(L, at(L.id))))]),
       progress.begun() ? h('button', { class: 'f-btn f-btn--secondary ld-erase', type: 'button', onclick: erase }, 'Erase my progress') : null);
   },
 };

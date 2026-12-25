@@ -65,3 +65,41 @@ test('a copy of a moment shares nothing with it', () => {
   const L = yard((p) => { p.row(6, 4.8, 3); p.snarl(20, 18, 22); }), s = begin(L), c = clone(s); run(L, s, { right: true }, 60);
   assert.equal(c.hero.x, 3 * T); assert.deepEqual([...c.lit], [0, 0, 0]);
 });
+
+// ---- the Gorge
+const until = (L, s, input, ok, most = 600) => { let n = 0; while (!ok(s) && n++ < most) step(L, s, press(typeof input === 'function' ? input(s) : input)); return ok(s); };
+test('the pole catches a ferry hook, and it carries her', () => {
+  const L = yard((p) => p.ferry(6, 20, 8.4, 300), [[8, 4], [12], [20, 4]]), s = begin(L);
+  assert.ok(until(L, s, (q) => ({ jump: q.t % 40 < 25, right: q.hero.x < 6 * T }), (q) => q.hero.hang === 0)); const falls = s.falls;
+  assert.ok(until(L, s, {}, (q) => q.hero.x > 18 * T)); assert.equal(s.falls, falls);
+  step(L, s, press({ down: true })); assert.equal(s.hero.hang, -1);
+});
+test('holding one arrow works a rope up, and a jump lets go with the speed', () => {
+  const L = yard((p) => p.rope(4, 13, 4.6)), s = begin(L);
+  assert.ok(until(L, s, (q) => ({ jump: q.t % 40 < 25, right: q.hero.x < 4 * T }), (q) => q.hero.hang === 0));
+  let far = 0; for (let i = 0; i < 700; i++) { step(L, s, press({ right: true })); far = Math.max(far, s.ropes[0].a); }
+  assert.ok(far > 0.75, String(far)); assert.ok(until(L, s, { right: true }, (q) => q.hero.vx > 4));
+  assert.ok(run(L, s, { jump: true }, 1).includes('jump')); assert.ok(s.hero.vx > 3.5 && s.hero.vy < 0);
+});
+test('a cable car sinks under her and climbs back when she leaves', () => {
+  const L = yard((p) => p.car(2, 12, 3, 2)), s = begin(L); s.hero.y = L.movers[0].y; s.hero.on = 0;
+  run(L, s, {}, 120); assert.equal(s.sink[0], 2 * T); assert.ok(s.hero.ground);
+  s.hero.x = 12 * T; s.hero.ground = false; s.hero.on = -1; run(L, s, {}, 120); assert.equal(s.sink[0], 0);
+});
+test('the kite slows a fall, and rises where the air rises', () => {
+  const fall = (kite, lift) => { const L = yard((p) => { if (lift) p.wind(0, 60, 4, 30, 0, 3.8); }), s = begin(L); Object.assign(s.hero, { y: -14 * T, ground: false, kite }); run(L, s, { jump: true }, 60); return -s.hero.y / T; };
+  assert.ok(fall(1) > fall(0) + 3); assert.ok(fall(1, true) > 14);
+});
+test('wind pushes her in the air and comes in gusts', () => {
+  const L = yard((p) => p.wind(0, 60, 0, 40, -2, 0, 100, 50)), s = begin(L); s.hero.x = 30 * T; s.hero.y = -30 * T; s.hero.ground = false;
+  run(L, s, {}, 45); const x = s.hero.x; assert.ok(x < 29 * T); run(L, s, {}, 40); assert.ok(Math.abs(s.hero.vx) < 0.3, String(s.hero.vx));
+});
+test('the river sends her back to the last pole', () => {
+  const L = yard((p) => p.water(0), [[8, 4], [30]]), s = begin(L), seen = []; while (!s.falls && s.t < 400) run(L, s, { right: true }, 1, seen);
+  assert.ok(seen.includes('splash')); assert.equal(s.hero.x, 3 * T);
+});
+test('the heron can only be hurt while it swallows', () => {
+  const L = yard((p) => { p.toll(6, 30, 4); p.rope(22, 14, 5); }), s = begin(L), b = s.boss; let at = null;
+  const knock = (mode) => { Object.assign(b, { mode, n: 5, fx: b.x, fy: b.y }); b.x = b.bx - 80; b.y = L.arena.y - 4.6 * T; Object.assign(s.hero, { hang: 0, x: b.x, safe: 60 }); s.ropes[0] = { a: 0.5, v: 0.02 }; const p = L.ropes[0]; b.x = p.x + Math.sin(0.5) * p.len + 10; b.bx = b.x + 80; b.y = p.y + Math.cos(0.5) * p.len + HERO.reach - 26; const hp = b.hp; step(L, s, press({ right: true })); at = b.mode; return hp - b.hp; };
+  assert.equal(knock('watch'), 0); assert.equal(knock('gulp'), 1); assert.equal(at, 'cross');
+});

@@ -1,10 +1,8 @@
 // Everything in a level that stands still, drawn once: far hills, villages, walls, houses, trees and poles.
 import { Mesh, shade, vary, tone, smooth } from './mesh.js';
-import { T, wireY } from '../core/build.js';
-
-export function dice(seed) { let a = 0; for (const c of String(seed)) a = (a * 31 + c.charCodeAt(0)) | 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-
-const rgb = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255);
+import { T } from '../core/build.js';
+import { cableRuns, dice, folds, range, rgb, ridge } from './shapes.js';
+import { GORGE, gorgeBackdrop, gorgeBlock, gorgeGround } from './gorge.js';
 
 // The Terraces: apricot evening over plum hills, going to ink. Warm walls, one red.
 export const TERRACE = {
@@ -21,18 +19,11 @@ export const TERRACE = {
   farWall: shade('#A97C78', '#2A3463'), farRoof: shade('#8A5463', '#232B58'),
   wood: shade('#6B4536', '#3A3553'), woodLit: shade('#8F6146', '#4E4766'), iron: shade('#3A3644', '#1B2142'),
   olive: shade('#77864F', '#2C5050'), oliveB: shade('#93A05C', '#3B645A'), cypress: shade('#3F5A46', '#17343E'), cypressB: shade('#54704D', '#21444A'),
+  girder: shade('#8E3B31', '#432643'), girderLit: shade('#B9523C', '#5A3350'),
   bramble: shade('#5E2B45', '#3B1F4A'), thorn: shade('#E0607A', '#D8567E'),
   copper: shade('#D07B45', '#C27A52'), glassware: shade('#8FD6CF', '#86CFE0'),
 };
 export const WARM = [1, 0.72, 0.36];
-
-const ridge = (r, amp, rough) => { const a = [r() * 9, r() * 9, r() * 9, r() * 9]; return (x) => -amp * (0.55 + 0.3 * Math.sin(x * 0.0024 * rough + a[0]) + 0.2 * Math.sin(x * 0.0061 * rough + a[1]) + 0.075 * Math.sin(x * 0.015 * rough + a[2]) + 0.018 * Math.sin(x * 0.037 * rough + a[3])); };
-function range(m, x0, x1, y, f, k, k2, gap = 5) { let px = x0, py = y + f(x0); for (let x = x0 + gap; x <= x1; x += gap) { const q = y + f(x); m.quad([px, py], [x, q], [x, y + 260], [px, y + 260], k, k2); m.quad([px, y + 260], [x, y + 260], [x, y + 1600], [px, y + 1600], k2); px = x; py = q; } }
-
-// the evening catches one side of every spur
-function folds(m, a, b, y, f, k, lift, size) {
-  for (let x = a; x < b; x += size * 1.5) { const s = f(x + 6) - f(x - 6), l = size * (1.6 + Math.sin(x * 0.7) * 0.7), w = size * (0.75 + 0.3 * Math.sin(x * 1.3)); if (s < -0.6) m.fill(smooth([[x, y + f(x) + 1.5], [x + w, y + f(x + w) + 2], [x + w * 0.5, y + f(x) + l * 0.7], [x - w * 0.7, y + f(x) + l * 1.5], [x - w * 0.25, y + f(x) + l * 0.6]], 4), tone(k, lift)); }
-}
 
 function village(m, P, r, x, y, n, size, reach) {
   // small houses stepping up a slope, each with a window or two that comes on when the line is mended this far
@@ -138,12 +129,8 @@ function crate(m, P, r, b) {
   m.box(b.x0, b.y0, w, 4, tone(P.woodLit, 1.2)); m.box(b.x0, b.y0, 5, h, P.woodLit, P.wood); m.box(b.x1 - 5, b.y0, 5, h, P.woodLit, P.wood);
 }
 
-export function scenery(L, P = TERRACE) {
-  const r = dice(L.id), far = new Mesh(), mid = new Mesh(), hills = new Mesh(), near = new Mesh(), back = new Mesh(), land = new Mesh(16384), front = new Mesh();
-  const lamps = []; // windows and posts that light the stones round them once they come on: { x, y, r, k, from }
+function terraceBackdrop({ far, mid, hills, near }, P, r, L) {
   const layer = (m, par, f) => f(m, -900, L.w * par + 900);
-  const first = -L.start.y; // how high the level begins, so the hills sit right behind it
-
   layer(far, 0.05, (m, a, b) => {
     for (let i = 0; i < 9; i++) { // long flat evening clouds
       const cx = a + (b - a) * r(), cy = -250 - r() * 330, w = 90 + r() * 190, k = vary(shade('#FFD9A6', '#4A4E80'), { a: 105, lit: 0 });
@@ -168,10 +155,8 @@ export function scenery(L, P = TERRACE) {
     for (let x = a; x < b; x += 420 + r() * 420) village(m, vary(P, { farWall: tone(P.farWall, 0.74), farRoof: tone(P.farRoof, 0.74) }), r, x, y, 2 + (r() * 3 | 0), 27, (q) => q / 0.52);
     for (let x = a; x < b; x += 40 + r() * 130) { if (r() < 0.55) cypress(m, P.nearTree, P.nearTree, x, y(x) + 4, 38 + r() * 40, 0.8); else for (const [u, v, w] of [[-9, -13, 11], [9, -14, 11], [0, -20, 13]]) m.disc(x + u, y(x) + v, w, P.nearTree, 14); }
   });
-
-  // ---- the ground itself
-  const deepY = Math.max(...L.land.map((g) => Math.max(g.y0, g.y1))) + 1500;
-  const clear = (x, pad) => ![...L.blocks, ...L.brambles, ...L.sheets].some((b) => x > b.x0 - pad && x < b.x1 + pad) && !L.posts.some((p) => Math.abs(p.x - x) < pad + 14) && !(L.end && Math.abs(L.end.x - x) < pad + 70) && !(L.arena && x > L.arena.x0 - 40 && x < L.arena.x1 + 40) && !L.signs.some((s) => Math.abs(s.x - x) < 20);
+}
+function terraceGround({ land, back, front }, P, r, L, deepY, clear) {
   L.land.forEach((g, i) => {
     const w = g.x1 - g.x0, A = [g.x0, g.y0], B = [g.x1, g.y1], dn = (p, d) => [p[0], p[1] + d];
     land.quad(A, B, dn(B, 95), dn(A, 95), P.mortar, P.earth);
@@ -199,7 +184,26 @@ export function scenery(L, P = TERRACE) {
       else if (q < 0.86 && g.y0 === g.y1) { const n = 5 + (r() * 5 | 0); for (let j = 0; j < n; j++) { const sx = x + j * 13; if (sx > g.x1 - 14) break; back.fillDown([[sx, y], [sx + 1, y - 13 - r() * 3], [sx + 10, y - 14 - r() * 3], [sx + 12, y]], tone(P.stoneC, 0.86), tone(P.stoneB, 0.8), y - 16, y); } }
     }
   });
-  for (const b of L.blocks) { const at = (b.x0 + b.x1) / 2; if (b.look === 'cottage') { house(land, P, r, b, at); lamps.push({ x: at, y: b.y0 + 60, r: 150, k: 0.4, from: at + 60 }); } else crate(land, P, r, b); }
+}
+
+const WORLDS = {
+  terraces: { P: TERRACE, backdrop: terraceBackdrop, ground: terraceGround, block: (m, P, r, b, at) => (b.look === 'cottage' ? house(m, P, r, b, at) : crate(m, P, r, b)) },
+  gorge: { P: GORGE, backdrop: gorgeBackdrop, ground: gorgeGround, block: (m, P, r, b, at) => (b.look === 'hut' ? gorgeBlock(m, P, r, b, at) : crate(m, P, r, b)) },
+};
+export const palette = (L) => WORLDS[L.world || 'terraces'].P;
+
+export function scenery(L) {
+  const W = WORLDS[L.world || 'terraces'], P = W.P, r = dice(L.id), far = new Mesh(), mid = new Mesh(), hills = new Mesh(), near = new Mesh(), back = new Mesh(), land = new Mesh(16384), front = new Mesh();
+  const lamps = []; // windows and posts that light the stones round them once they come on: { x, y, r, k, from }
+  const first = -L.start.y; // how high the level begins, so the hills sit right behind it
+
+  W.backdrop({ far, mid, hills, near }, P, r, L);
+
+  // ---- the ground itself
+  const deepY = Math.max(...L.land.map((g) => Math.max(g.y0, g.y1))) + 1500;
+  const clear = (x, pad) => ![...L.blocks, ...L.brambles, ...L.sheets].some((b) => x > b.x0 - pad && x < b.x1 + pad) && !L.posts.some((p) => Math.abs(p.x - x) < pad + 14) && !(L.end && Math.abs(L.end.x - x) < pad + 70) && !(L.arena && x > L.arena.x0 - 40 && x < L.arena.x1 + 40) && !L.signs.some((s) => Math.abs(s.x - x) < 20);
+  W.ground({ land, back, front }, P, r, L, deepY, clear);
+  for (const b of L.blocks) { const at = (b.x0 + b.x1) / 2; W.block(land, P, r, b, at); if (b.look !== 'crate') lamps.push({ x: at, y: b.y0 + 60, r: 150, k: 0.4, from: at + 60 }); }
   for (const s of L.shelves) {
     land.box(s.x0, s.y, s.x1 - s.x0, 8, P.woodLit, P.wood); land.box(s.x0, s.y, s.x1 - s.x0, 2.4, tone(P.woodLit, 1.25));
     const foot = groundUnder(L, (s.x0 + s.x1) / 2, s.y);
@@ -209,6 +213,11 @@ export function scenery(L, P = TERRACE) {
   for (const s of L.sheets) for (const x of [s.x0 - 7, s.x1 + 7]) { const foot = Math.min(groundUnder(L, x, s.y), s.y + 900); back.quad([x - 2.4, s.y - 13], [x + 2.4, s.y - 13], [x + 3, foot + 3], [x - 3, foot + 3], P.woodLit, P.wood); back.disc(x, s.y - 14, 3.6, P.copper, 10); }
   const seen = new Set();
   for (const w of L.wires) for (const [x, y] of [[w.x0, w.y0], [w.x1, w.y1]]) { const k = `${x},${y}`; if (seen.has(k)) continue; seen.add(k); pole(back, P, x, y, Math.min(groundUnder(L, x, y) + 4, y + 1300)); }
+  for (const run of cableRuns(L)) for (const [x, y] of [run.a, run.b]) pole(back, P, x, y, Math.min(groundUnder(L, x, y) + 4, y + 1300));
+  for (const q of L.ropes) {
+    if (q.dx) { const a = Math.min(q.x, q.x + q.dx) - 50, b = Math.max(q.x, q.x + q.dx) + 50; if (!under(L, a, q.y)) for (const x of [a, b]) pole(back, P, x, q.y - 6, Math.min(groundUnder(L, x, q.y) + 4, q.y + 1300)); } else if (!under(L, q.x, q.y)) gallows(back, P, q, Math.min(groundUnder(L, q.x + 74, q.y) + 4, q.y + 1300));
+  }
+  for (const b of L.spans) bridge(back, lamps, P, b, L);
   for (const b of L.brambles) thicket(land, front, P, r, b);
   for (const p of L.posts) { junction(back, P, p); lamps.push({ x: p.x + 13, y: p.y - 92, r: 210, k: 0.8, from: p.x, halo: true }); }
   if (L.arena) for (const x of L.arena.posts) bollard(back, P, x, L.arena.y);
@@ -247,4 +256,27 @@ function bollard(m, P, x, y) {
   for (const d of [-7, 1, 8]) m.line([[x + d, y - 60], [x + d * 1.15, y + 2]], 1.6, tone(P.wood, 0.75));
   m.box(x - 17, y - 74, 34, 11, P.copper, tone(P.copper, 0.75)); m.box(x - 17, y - 74, 34, 2.6, tone(P.copper, 1.3));
   m.box(x - 16.5, y - 24, 33, 5, P.iron);
+}
+
+const under = (L, x, y) => L.spans.some((b) => x > b.x0 && x < b.x1 && y >= b.y - 40);
+// a mast with an arm for one hanging line
+function gallows(m, P, q, foot) {
+  const x = q.x + 74, y = q.y - 4;
+  m.quad([x - 5, y - 16], [x + 5, y - 16], [x + 7, foot], [x - 7, foot], P.wood, tone(P.wood, 0.7)); m.quad([x - 5, y - 16], [x - 2.6, y - 16], [x - 4, foot], [x - 7, foot], P.woodLit, tone(P.woodLit, 0.7));
+  m.box(q.x - 12, y - 7, 98, 7, P.woodLit, P.wood); m.line([[x - 40, y], [x - 2, y + 40]], 4, P.wood); m.disc(q.x, y, 4.6, P.copper, 12);
+}
+
+// The iron bridge seen from below: two chords, a lattice between them, and lamps that come on with the line.
+function bridge(m, lamps, P, b, L) {
+  const deep = 74, n = Math.round((b.x1 - b.x0) / 92), w = (b.x1 - b.x0) / n, top = b.y - deep;
+  for (let i = 0; i < n; i++) { const x = b.x0 + i * w; m.line([[x, top], [x + w, b.y]], 5, tone(P.girder, 0.72)); m.line([[x + w, top], [x, b.y]], 5, tone(P.girder, 0.86)); }
+  for (let i = 0; i <= n; i++) { const x = b.x0 + i * w; m.box(x - 4, top, 8, deep, P.girder, tone(P.girder, 0.8)); for (const q of [top + 9, b.y - 5]) m.fill([[x - 13, q - 7], [x + 13, q - 7], [x + 13, q + 7], [x - 13, q + 7]], tone(P.girder, 0.92)); }
+  for (const [q, h] of [[top - 6, 14], [b.y - 12, 16]]) { m.box(b.x0 - 10, q, b.x1 - b.x0 + 20, h, tone(P.girder, 1.08), tone(P.girder, 0.76)); m.box(b.x0 - 10, q, b.x1 - b.x0 + 20, 3, P.girderLit); }
+  for (let x = b.x0 + 6; x < b.x1; x += 15) for (const q of [top + 2, b.y - 4]) m.disc(x, q, 1.6, tone(P.girder, 0.66), 6);
+  for (let x = b.x0; x < b.x1; x += 46) m.box(x, top - 44, 3, 40, tone(P.girder, 0.8)); m.box(b.x0 - 10, top - 47, b.x1 - b.x0 + 20, 4, P.girder);
+  for (let i = 1; i < n; i += 3) { const x = b.x0 + i * w; m.fill([[x - 9, b.y + 12], [x - 4, b.y + 3], [x + 4, b.y + 3], [x + 9, b.y + 12]], P.iron); m.disc(x, b.y + 13, 5, vary(P.frame, { sw: Math.max(1, x - 60), lit: 60 }), 12); lamps.push({ x, y: b.y + 14, r: 230, k: 0.55, from: x, halo: true }); }
+  for (const x of [b.x0 + 4, b.x1 - 4]) { // the towers it stands on
+    const foot = Math.min(groundUnder(L, x, b.y) + 30, b.y + 1400); for (const s of [-1, 1]) m.quad([x + s * 15 - 5, top], [x + s * 15 + 5, top], [x + s * 30 + 6, foot], [x + s * 30 - 6, foot], P.girder, tone(P.girder, 0.7));
+    for (let y = b.y + 10, j = 0; y < foot - 60; y += 74, j++) { const a = 15 + 15 * (y - top) / (foot - top), c = 15 + 15 * (y + 74 - top) / (foot - top); m.line([[x - a, y], [x + c, y + 74]], 4, tone(P.girder, 0.75)); m.line([[x + a, y], [x - c, y + 74]], 4, tone(P.girder, 0.75)); m.box(x - a, y - 3, a * 2, 6, tone(P.girder, 0.9)); }
+  }
 }

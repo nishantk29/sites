@@ -4,10 +4,10 @@ import test from 'node:test';
 import { T } from '../public/js/core/build.js';
 import { begin } from '../public/js/core/step.js';
 import { GLASS } from '../public/js/draw/things.js';
-import { TERRACES } from '../public/js/levels/terraces.js';
+import { LEVELS } from '../public/js/levels/index.js';
 import { playThrough, replay, solve, toward } from './solve.js';
 
-for (const L of TERRACES) {
+for (const L of LEVELS) {
   test(`${L.name} can be played from the first pole to the switch`, () => {
     const r = playThrough(L); assert.ok(r, 'no way through');
     const end = replay(L, r.moves); assert.ok(end.done); assert.equal(end.falls, 0);

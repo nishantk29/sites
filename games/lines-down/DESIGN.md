@@ -17,6 +17,9 @@ Uses the Game Night family kit (`packages/game-kit`) and the games' table look (
 - A level starts at dusk and ends at night. The colour of every shape is stored twice, once for each, and the page mixes them
   by how far Ines has come.
 - The light is the reward. A bulb, a lamp post or a window stays lit behind her and really lights what is near it.
+- Each world has its own land, colours and tune, and keeps the same lamp, poles and bulbs. The Terraces: apricot over plum hills,
+  farmhouses, a tune in four. The Gorge: pale jade sky, tall pale cliffs over a green river, pines and one iron-red bridge, a
+  tune in six. `draw/scenery.js` holds the first and the parts they share, `draw/gorge.js` the second.
 - Everything is drawn by the page (`public/js/draw`), with WebGL 2. There are no picture files in play. The pictures on the
   front page and in the list of levels are taken from the game by `tools/art.mjs`; run it again after changing the drawing.
 

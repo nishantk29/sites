@@ -23,7 +23,7 @@ export const clock = (steps) => { const s = Math.floor(steps / 60); return `${Ma
 const count = (list) => list.reduce((n, v) => n + (v ? 1 : 0), 0);
 
 // play({ level, from }): starts it. next: the level after this one, or null. on: { next, again, levels, noPicture }
-export function makePlay({ level: L, line, from, next, progress, sound, calm, bench = '', on }) {
+export function makePlay({ level: L, line, from, next, ending = '', progress, sound, calm, bench = '', on }) {
   const hud = {
     lamp: h('span', { class: 'ld-lamp', role: 'img' }, Array.from({ length: FULL }, () => h('i'))),
     bulbs: h('span'), glass: h('span', { class: 'ld-glasses', role: 'img' }),
@@ -136,7 +136,7 @@ export function makePlay({ level: L, line, from, next, progress, sound, calm, be
         h('li', {}, picture('ld-bulb', '0 0 20 20', BULB), h('span', {}, missing ? `${count(s.lit)} of ${L.bulbs.length} bulbs` : 'Every bulb lit')),
         h('li', {}, h('span', { class: 'ld-glasses' }, L.glass.map((g, i) => insulator(g.colour, s.glass[i]))), h('span', {}, `${glass} of ${L.glass.length} insulators`)),
         h('li', {}, h('span', {}, `Time ${clock(s.time)}`), h('span', {}, s.falls === 1 ? '1 fall' : `${s.falls} falls`))),
-      next ? null : h('p', {}, 'The terraces have their lights back. The gorge is next, and it is still being built.'),
+      L.arena && ending ? h('p', {}, ending) : null,
       h('div', { class: 'ld-actions' }, next ? button('Next level', 'primary', on.next) : button('Choose level', 'primary', on.levels),
         button('Play it again', 'secondary', on.again), next ? button('Choose level', 'secondary', on.levels) : null)].filter(Boolean));
   }
@@ -152,7 +152,7 @@ export function makePlay({ level: L, line, from, next, progress, sound, calm, be
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pause(); cancelAnimationFrame(raf); });
     canvas.addEventListener('webglcontextrestored', () => { ready(); paint(1, 1); raf = requestAnimationFrame(frame); });
     for (const e of edges) e.inert = true;
-    sound.open(); sound.wake(); sound.start(); tune(); tell(); paint(1, 1); root.focus({ preventScroll: true });
+    sound.open(); sound.wake(); sound.start(L.world); tune(); tell(); paint(1, 1); root.focus({ preventScroll: true });
     if (bench !== 'step') raf = requestAnimationFrame(frame);
     return true;
   }
