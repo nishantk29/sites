@@ -7,14 +7,16 @@ const y = (h) => -h * T;
 //   [len, h]        flat ground at height h
 //   [len, h, h2]    a slope from h to h2
 //   [len]           a gap
+//   [len, h, h, 'deck']  the boards of the iron bridge
 export function level(meta, land, place) {
   const L = {
     ...meta, land: [], blocks: [], shelves: [], movers: [], wheels: [], sheets: [], brambles: [], wires: [],
     bulbs: [], glass: [], cells: [], boots: [], posts: [], mobs: [], props: [], signs: [], arena: null, end: null,
+    ropes: [], winds: [], kites: [], spans: [], water: null,
   };
   let x = 0;
-  for (const [len, h, h2 = h] of land) {
-    if (h !== undefined) L.land.push({ x0: x * T, x1: (x + len) * T, y0: y(h), y1: y(h2) });
+  for (const [len, h, h2 = h, look] of land) {
+    if (h !== undefined) L.land.push({ x0: x * T, x1: (x + len) * T, y0: y(h), y1: y(h2), ...(look ? { look } : {}) });
     x += len;
   }
   L.w = x * T;
@@ -28,6 +30,18 @@ export function level(meta, land, place) {
     shelf: (bx, h, len, look = 'plank') => L.shelves.push({ x0: bx * T, x1: (bx + len) * T, y: y(h), look }),
     // a shelf that travels dx, dh and back in `period` steps
     mover: (bx, h, len, dx, dh, period, at = 0, look = 'cradle') => L.movers.push({ x: bx * T, y: y(h), len: len * T, dx: dx * T, dy: y(dh), period, at, look }),
+    // a cable car: like a mover, but it sinks up to `sink` tiles while she stands on it and climbs back when she leaves
+    car: (bx, h, len, sink, dx = 0, dh = 0, period = 240, at = 0) => L.movers.push({ x: bx * T, y: y(h), len: len * T, dx: dx * T, dy: y(dh), period, at, sink: sink * T, look: 'car' }),
+    // a line hanging from (bx, h) that the pole can catch by its end. With dx or dh its top travels, like a ferry's hook
+    rope: (bx, h, len, dx = 0, dh = 0, period = 240, at = 0) => L.ropes.push({ x: bx * T, y: y(h), len: len * T, dx: dx * T, dy: y(dh), period, at }),
+    // a ferry's hook: the pole catches it at height h and it goes from x0 to x1 and back
+    ferry: (x0, x1, h, period, at = 0) => L.ropes.push({ x: x0 * T, y: y(h + 1.4), len: 1.4 * T, dx: (x1 - x0) * T, dy: 0, period, at }),
+    // moving air between two heights: `push` sideways, `lift` upwards. With a period it blows for `on` steps of each
+    wind: (x0, len, h0, h1, push, lift = 0, period = 0, on = 0, at = 0) => L.winds.push({ x0: x0 * T, x1: (x0 + len) * T, y0: y(h1), y1: y(h0), push, lift, period, on, at }),
+    kite: (bx, h) => L.kites.push({ x: bx * T, y: y(h) }),
+    // the iron bridge overhead: only a picture, the ropes hang from it
+    span: (x0, x1, h) => L.spans.push({ x0: x0 * T, x1: x1 * T, y: y(h) }),
+    water: (h) => { L.water = y(h); },
     wheel: (bx, h, r, n, period) => L.wheels.push({ x: bx * T, y: y(h), r: r * T, n, period, len: 2.1 * T }),
     sheet: (bx, h, len, look = 0) => L.sheets.push({ x0: bx * T, x1: (bx + len) * T, y: y(h), look }),
     bramble: (bx, len, h = top(bx + len / 2)) => L.brambles.push({ x0: bx * T, x1: (bx + len) * T, y: y(h) }),
@@ -48,9 +62,13 @@ export function level(meta, land, place) {
     snarl: (bx, a, b, h = top(bx)) => L.mobs.push({ kind: 'snarl', x: bx * T, y: y(h), a: a * T, b: b * T }),
     magpie: (bx, h, reach = 8) => L.mobs.push({ kind: 'magpie', x: bx * T, y: y(h), reach: reach * T }),
     sulk: (bx, h, period = 170, at = 0, span = 0) => L.mobs.push({ kind: 'sulk', x: bx * T, y: y(h), period, at, span: span * T }),
+    // a swift flies the same figure of eight all night: `span` tiles to each side, `rise` up and down
+    swift: (bx, h, span = 4, rise = 1.2, period = 200, at = 0) => L.mobs.push({ kind: 'swift', x: bx * T, y: y(h), span: span * T, rise: rise * T, period, at }),
     prop: (kind, bx, h = top(bx), o = {}) => L.props.push({ kind, x: bx * T, y: y(h), ...o }),
     sign: (bx, touch, keys) => L.signs.push({ x: bx * T, touch, keys }),
     arena: (x0, x1, h, posts) => { L.arena = { x0: x0 * T, x1: x1 * T, y: y(h), posts: posts.map((q) => q * T) }; },
+    // the heron's bridge deck; its two ropes are ordinary ones, placed with rope()
+    toll: (x0, x1, h) => { L.arena = { kind: 'heron', x0: x0 * T, x1: x1 * T, y: y(h), posts: [] }; },
     end: (bx, h = top(bx)) => { L.end = { x: bx * T, y: y(h) }; },
   };
   place(p);

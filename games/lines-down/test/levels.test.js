@@ -5,7 +5,7 @@ import { T } from '../public/js/core/build.js';
 import { begin } from '../public/js/core/step.js';
 import { GLASS } from '../public/js/draw/things.js';
 import { TERRACES } from '../public/js/levels/terraces.js';
-import { playThrough, replay, solve } from './solve.js';
+import { playThrough, replay, solve, toward } from './solve.js';
 
 for (const L of TERRACES) {
   test(`${L.name} can be played from the first pole to the switch`, () => {
@@ -18,7 +18,7 @@ for (const L of TERRACES) {
       if (got[kind].has(i)) return;
       let post = 0; L.posts.forEach((p, j) => { if (p.x <= q.x - 2 * T) post = j; });
       const found = [post, Math.max(0, post - 1)].some((from) => {
-        const r = solve(L, { from: begin(L, { post: from }), limit: 150000, want: (s) => (kind === 'glass' ? s.glass[i] : s.lit[i]), rate: (s) => -Math.hypot(s.hero.x - q.x, (s.hero.y - 23 - q.y) * 1.2) });
+        const r = solve(L, { from: begin(L, { post: from }), limit: 150000, want: (s) => (kind === 'glass' ? s.glass[i] : s.lit[i]), rate: toward(L, q, from) });
         for (const k of ['bulbs', 'glass']) for (const n of r.seen[k]) got[k].add(n);
         return r.moves;
       });
