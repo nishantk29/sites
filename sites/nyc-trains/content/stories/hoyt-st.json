@@ -1,0 +1,64 @@
+{
+ "id": "sub:233",
+ "story": [
+  [
+   "The name",
+   "Charles Hoyt and Russell Nevins were business partners from Manhattan who bought land in Brooklyn in the 1830s. They split it into lots for houses. Each man had a street named after him, and Nevins Street is the next stop on this line.",
+   [
+    "lpc",
+    "lpc2",
+    "nycs"
+   ]
+  ],
+  [
+   "Doors into the stores",
+   "The station opened on May 1, 1908, in the middle of Brooklyn’s big shopping district, and stores built their own ways in. Namm’s opened one in 1914. In 1923 Martin’s added a staircase 44 feet wide, with two large display windows down at the platform.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Closed, then open again",
+   "Abraham & Straus had an entrance here too, with a passage under the tracks. The store became Macy’s and the entrance was shut. Macy’s paid to open a new one on September 21, 2023, with an elevator to the southbound platform.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Old and new tile",
+   "Much of the station was covered over when it was renovated. The older white tile, with Hoyt spelled out along the columns, survives at one end of the platforms. One of the first ceramic name plaques is now in the New York Transit Museum.",
+   [
+    "nut",
+    "nycs",
+    "rep"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Boerum Hill Historic District Extension report, 2018",
+   "https://s-media.nyc.gov/agencies/lpc/lp/2599.pdf"
+  ],
+  "lpc2": [
+   "Landmarks Preservation Commission, 290 State Street House report",
+   "http://s-media.nyc.gov/agencies/lpc/lp/0749.pdf"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Hoyt Street station",
+   "https://en.wikipedia.org/wiki/Hoyt_Street_station"
+  ],
+  "nut": [
+   "The SubwayNut, Hoyt Street",
+   "https://subwaynut.com/irt/hoytn2/index.php"
+  ],
+  "rep": [
+   "Station Reporter, 2 Train",
+   "https://web.archive.org/web/20141203073216/http://www.stationreporter.net/2train.htm"
+  ]
+ }
+}
