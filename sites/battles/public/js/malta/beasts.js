@@ -1,6 +1,6 @@
 // The animals nearest the reader, carved round like the people in near.js: horses and their riders, draught oxen, mules under
 // packs, camels, goats. Their legs swing in pairs from the hip, at the height kept in `aux`, as limbs.js wants.
-import { byInk, carver } from './chisel.js';
+import { byInk, carver } from '../engine/chisel.js';
 import { LIMB as L, SEAT } from './limbs.js';
 
 const HIDE = '#050505', COAT = '#060606', PACK = '#010101', DARK = '#2e241f', HOOF = '#3a2f29', STRAP = '#3f2d23', CREAM = '#f0e6cd', HORN = '#e3d5b4', SAND = '#c9a670', DUN = '#8b7a68', LINEN = '#e9dfc8', RED = '#a63a2a', GOLD = '#c9a24e', WICKER = '#a98550';

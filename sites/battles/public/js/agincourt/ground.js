@@ -1,8 +1,8 @@
-// The field itself. It starts the day dark with rain, furrows and puddles unbroken, and turns to mud where men and horses
-// have been: a small map holds the first moment each patch was trodden and how heavily, so the mud spreads with the clock
-// (and draws back when the slider does).
+// What the field remembers. It starts the day dark with rain, furrows and puddles unbroken, and turns to mud where men and
+// horses have been: a small map holds the first moment each patch was trodden and how heavily, so the mud spreads with the
+// clock (and draws back when the slider does). tempera.js paints the field from it.
 import { poseAt, rng } from '../engine/timeline.js';
-import { PICTURE, woodEdge } from './page.js';
+import { PICTURE, woodEdge } from './country.js';
 import { read, standing } from './moves.js';
 
 const GRAIN = 1.5, WIDE = PICTURE.x * 2 * GRAIN, TALL = (PICTURE.foot - PICTURE.hinge) * GRAIN;
@@ -77,37 +77,12 @@ export function paintMud(size) {
   return c;
 }
 
-const VS = `#version 300 es
-uniform mat4 vp; uniform vec4 box; out vec2 q; out vec3 w;
-void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1); w=vec3(mix(box.x,box.z,q.x),0.,mix(box.y,box.w,q.y)); gl_Position=vp*vec4(w,1.); }`;
-const FS = `#version 300 es
-precision highp float; in vec2 q; in vec3 w; uniform sampler2D paint,water,trod,mud; uniform float t,time,duration,dusk; uniform vec3 day; out vec4 c;
-float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
-float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
-void main(){
-  vec2 p=w.xz; vec3 col=texture(paint,q).rgb; float n=noise(p*1.3)*.6+noise(p*3.7)*.4, px=max(length(dFdx(p)),length(dFdy(p)));
-  float fine=(noise(p*vec2(11.,4.))-.5)*(1.-smoothstep(.02,.06,px))+(noise(p*vec2(34.,12.))-.5)*(1.-smoothstep(.007,.02,px));
-  col*=1.+.30*fine; // the grain of the earth, for when the reader is close; from further off it would only flicker
-  vec2 tr=texture(trod,q+(vec2(noise(p*.45),noise(p*.45+7.))-.5)*vec2(.03,.045)).rg; float since=t-tr.r*duration, k=smoothstep(-.5,3.5,since+(n-.5)*3.)*smoothstep(.10,.62,tr.g+(n-.5)*.5);
-  vec3 churn=mix(texture(mud,p/${MUD}.).rgb,texture(mud,p.yx/${MUD}.*.61+.37).rgb,smoothstep(.35,.65,noise(p*.17)));
-  col=mix(col,churn*(1.06-.3*tr.g),k*.93); col=mix(col,vec3(.2,.13,.09),k*(1.-k)*.7);
-  float rain=1.-smoothstep(4.,34.,t); col*=mix(vec3(1.),vec3(.70,.74,.84),rain*.62); // wet earth is dark; it pales as the morning goes on
-  float pool=texture(water,q+(vec2(noise(p*2.3),noise(p*2.3+9.))-.5)*vec2(.0022,.004)).r; pool+=step(.12,pool)*k*.34-(1.-rain)*.04; float in_=smoothstep(.52,.60,pool), rim=in_*(1.-smoothstep(.60,.72,pool));
-  vec3 sky=mix(mix(vec3(.72,.77,.78),vec3(.55,.64,.71),n),vec3(.96,.76,.50),dusk*.8); float shine=smoothstep(.80,.97,sin(p.y*2.6+p.x*.8+sin(time*.6+p.x*.9)*1.1+n*2.));
-  sky=mix(sky,vec3(1.,.985,.93),shine*.75); col=mix(col,sky,in_*.82); col=mix(col,vec3(.2,.13,.1),rim*.55);
-  c=vec4(col*day,1.); }`;
-
-export function field(gl, program, texture, { army, tables, duration, painted, fine }) {
-  const p = program(VS, FS, ['vp', 'box', 'paint', 'water', 'trod', 'mud', 't', 'time', 'duration', 'dusk', 'day']), vao = gl.createVertexArray();
-  const paint = texture(painted), water = texture(paintWater(fine ? 12 : 8), 'one'), mud = texture(paintMud(fine ? 1024 : 768), 'tile'), map = trodden(army, tables, duration), trod = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, trod); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, map.wide, map.tall, 0, gl.RG, gl.UNSIGNED_BYTE, map.map);
-  for (const f of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, f, gl.LINEAR);
-  for (const f of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, f, gl.CLAMP_TO_EDGE);
-  return { draw(light, t) {
-    gl.useProgram(p.p); gl.bindVertexArray(vao); gl.uniformMatrix4fv(p.vp, false, light.viewProj); gl.uniform4f(p.box, -PICTURE.x, PICTURE.hinge, PICTURE.x, PICTURE.foot);
-    gl.uniform1f(p.t, t); gl.uniform1f(p.time, light.time); gl.uniform1f(p.duration, duration); gl.uniform1f(p.dusk, light.dusk); gl.uniform3fv(p.day, light.day);
-    [['paint', paint], ['water', water], ['trod', trod], ['mud', mud]].forEach(([name, tex], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(p[name], i); });
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.activeTexture(gl.TEXTURE0);
-  } };
+// The villages' names, lying on the ground for the reader who has drawn back to see the whole field.
+const NAMES = [['Azincourt', -57, 11, 5], ['Tramecourt', 57, 19, 5], ['Maisoncelle', -27, 72, 5]]; // x, z, how tall
+export const NAMED = { x: 74, hinge: -64, foot: 80 };
+export function paintNames(scale, font) {
+  const c = canvas(NAMED.x * 2 * scale, (NAMED.foot - NAMED.hinge) * scale), g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const [text, x, z, tall] of NAMES) { g.font = `700 ${tall * scale}px ${font}`; g.fillText(text, (x + NAMED.x) * scale, (z - NAMED.hinge) * scale); }
+  return c;
 }

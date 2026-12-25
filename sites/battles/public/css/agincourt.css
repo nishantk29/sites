@@ -17,7 +17,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .tag--france { border-bottom-color: #8fb0ff; }
 .k--england { background: #f0e7d3; border: 4px solid #c4341f; }
 .k--france { background: #2447a0; }
-.k--fallen { background: #e6d8b8; }
+.k--fallen { background: #7d746c; }
 .readings { border: 0; margin: 0 0 var(--s5); padding: 0; min-width: 0; }
 .readings legend { padding: 0; margin-bottom: var(--s2); font-family: var(--battle-font); font-size: 22px; font-weight: 700; line-height: 1.3; }
 .readings legend small { display: block; margin-top: var(--s2); font-family: Alegreya, serif; font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--ink-2); }
