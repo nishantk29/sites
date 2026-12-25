@@ -107,8 +107,10 @@ const GOES = /\b(fell|fall|falling|wont wake|kill|killing|hitting|beating|breaki
 // The same two for the languages added later: words that alone mean a life in danger, then what is happening to someone.
 const ALONE_MORE = [
   /desmay|inconsciente|no respira|no puede respirar|no puedo respirar|me quiero (matar|morir)|quiero (matarme|morirme)|quitarme la vida|incendio|(casa|cocina|ropa) se (esta quemando|quema|incendia)|se esta (quemando|incendiando) la (casa|cocina)|ahogando|dolor (fuerte )?(de|en el) pecho|entraron (ladrones|a robar)|me (quiere|va a) matar|sangra mucho|electrocut/, // es
+  /evanoui|inconscient|(ne|n|plus) (respire|respirer)\b|respire (plus|pas)|arrive (pas|plus) a respirer|(veux|envie de) mourir|envie de vivre|en finir avec la vie|veux en finir|suicid|me tuer|incendie|(il y a|prend|pris) (le |du )?feu|au feu\b|etouffe|se noie|noyade|(mal|douleur) (a|dans) la poitrine|cambriol|saigne beaucoup|electrocut/, // fr
 ], GOES_MORE = [
-  /\bse cayo\b(?!.*(agua|llamada|celular|telefono|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
+  /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
+  /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -134,7 +136,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -154,6 +156,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código)\s*(?:is|es|=|:)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe)\s*(?:is|es|est|=|:)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }

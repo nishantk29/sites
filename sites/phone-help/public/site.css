@@ -1,7 +1,8 @@
 /* Phone Help. Open sky blue, drawings made with a brush pen, and a red pen that
    rings the thing to press. Very large targets and one thing per screen.
    One typeface in every language: Noto Sans, cut per script, so a page only loads the script it shows. */
-@font-face{font-family:"Phone Help";src:url(fonts/noto-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+2122}
+@font-face{font-family:"Phone Help";src:url(fonts/noto-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2026,U+2122}
+@font-face{font-family:"Phone Help";src:url(fonts/noto-latin-more.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-0151,U+0154-024F,U+1E00-1EFF,U+20A0-20C0}
 @font-face{font-family:"Phone Help Arabic";src:url(fonts/noto-arabic-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF}
 @font-face{font-family:"Phone Help Arabic";src:url(fonts/noto-arabic-700.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0600-06FF}
 @font-face{font-family:"Phone Help";src:url(fonts/noto-devanagari.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-097F}
