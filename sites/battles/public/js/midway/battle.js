@@ -1,7 +1,7 @@
 // Midway, 4 June 1942. North is -z, east is +x. Five nautical miles are three units, so the field is about 250 miles
 // wide. Tracks follow the bearings and distances in the US Naval War College analysis (Bates, 1948); between those
-// fixes they are estimates. Ships and aircraft are drawn far larger than the map, and the ships of a fleet are spread
-// out so they can be told apart. One aircraft drawn is one aircraft that flew. Sources are listed on the page.
+// fixes they are estimates. The map is drawn only on the small chart (chart.js) and in the close-up (dive.js), with ships far
+// larger than the sea they are on; the pictures (stages.js) are at true size. Sources are listed on the page.
 
 export const MEN_PER_FIGURE = 1;
 export const DURATION = 172;

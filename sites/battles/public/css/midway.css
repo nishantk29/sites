@@ -19,20 +19,27 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .tag b { font-family: var(--battle-font); font-weight: 400; }
 /* Names stand on bright cloud as often as on dark smoke, so each letter is cut out in ink. */
 .tag b, .tag span { -webkit-text-stroke: 4px #0b1a2e; paint-order: stroke fill; text-shadow: none; }
-/* Without WebGL the frame holds a still of the turning point, printed from the scene itself. */
-.stage.is-flat { background: #14365a url(/midway/still.jpg) 60% 50% / cover; }
+/* Without WebGL the frame holds one still, printed from the scene itself (42 s, the bombs beside Hiryū). It does not follow the
+   steps, so the line that says where the reader stands is left out, and the note has a strip of its own over the white water. */
+.stage.is-flat { background: #14365a url(/midway/still.jpg) 45% 60% / cover; }
+.stage.is-flat .flat-note { background: #0b1a2e; }
+.theatre:has(.is-flat) .title .watch #where { display: none; }
 .prose__side td { white-space: normal; }
 .k--red { background: #c22a22; } .k--blue { background: #1f3f73; } .k--foam { background: #f3ead6; }
 
-/* The clock, where the reader stands, and the small chart sit in the title band, never on the picture. A phone: the clock and
-   the place, to the right of the name. A laptop: under the title. Where there is height to spare the chart stands beside them. */
+/* The clock, where the reader stands, and the small chart sit in the title band, never on the picture. A phone: the clock to
+   the right of the name and the place under both. A laptop: under the title. Where there is height to spare the chart stands beside them. */
 .watch svg { display: none; width: 100%; height: auto; }
 .theatre .title .watch p { margin: 0; }
 .theatre .title .watch #where { display: block; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f0dcc6; }
 #chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 10px; fill: #f3ead6; }
 #chart #here { fill: none; stroke: #ffd98a; stroke-width: 1.6; }
 .mark--japan { fill: #ff8a7a; } .mark--america { fill: #cfe0ff; }
-@media (max-width: 899px) { .theatre .title .watch { text-align: right; } }
+/* The place has a row of its own on a phone, so the picture does not move when the words get longer. */
+@media (max-width: 899px) {
+  .theatre .title .watch { display: contents; }
+  .theatre .title .watch #where { order: 3; flex: 1 0 100%; }
+}
 @media (min-width: 900px) and (min-height: 560px) {
   .theatre .title .watch { order: 4; flex: 1 0 100%; margin-top: var(--s2); text-align: left; }
 }
@@ -40,5 +47,4 @@ body { position: relative; background: var(--bg); color: var(--ink); }
   .theatre .title .watch { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
   .watch svg { display: block; grid-row: 1 / span 3; }
   .theatre .title .watch #hour { order: 0; }
-
 }

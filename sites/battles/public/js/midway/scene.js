@@ -31,12 +31,13 @@ const share = (n) => { const s = sin(n * 127.1) * 43758.5453; return s - floor(s
  */
 export function kit({ near, put, send, small }) {
   const one = new Float32Array(FIGURE), m = fresh(), hulls = new Float32Array(W.HULLS * 4), trails = new Float32Array(W.HULLS * 4), lamps = new Float32Array(W.LAMPS * 4); let hullsUsed = 0, lampsUsed = 0, tallness = 1;
+  const keen = small ? 0.55 : 1; // how far off the fine cut of a thing is still used: nearer on a phone, where it is drawn smaller
   const k = {
     t: 0, clock: 0, eye: [0, 0, 0], hour: 0, share, hulls, trails, lamps,
     /** An empty picture: when it is, where the eye stands and how many dots tall the picture is. */
     clear(tall, more) { tallness = tall; hulls.fill(0); lamps.fill(0); hullsUsed = lampsUsed = 0; return Object.assign(k, more); },
     /** A thing at a place. `room` is how far it reaches, so that what is off to one side is left out. */
-    put(name, x, y, z, { size = 1, turn = 0, lean = 0, roll = 0, tall = 1, tint = WHITE, spare = 0, room = 2, fine = 45 } = {}) { const w = GROUND.has(name) ? 1 : near(x, y, z, room * size); if (w) put(name, x, y, z, size, turn, lean, roll, tall, tint, spare, w < fine * max(1, size * 0.5)); return w; },
+    put(name, x, y, z, { size = 1, turn = 0, lean = 0, roll = 0, tall = 1, tint = WHITE, spare = 0, room = 2, fine = 45 } = {}) { const w = GROUND.has(name) ? 1 : near(x, y, z, room * size); if (w) put(name, x, y, z, size, turn, lean, roll, tall, tint, spare, w < fine * keen * max(1, size * 0.5)); return w; },
     /** A ship afloat, with the white water she throws. `own`: the one underfoot, whose island throws a shadow on her deck. */
     ship(name, x, z, turn = 0, { roll = 0, lean = 0, y = 0, own = false, speed = 0.8, glare = 0, foam = true } = {}) {
       const q = DECKS[name] ?? ESCORT[name], w = own || near(x, 12, z, q.long * 0.55); if (!w) return; put(name, x, y, z, 1, turn, lean, roll, 1, WHITE, own ? 2 : 0, own || w < 420);
@@ -57,13 +58,13 @@ export function kit({ near, put, send, small }) {
     fire(x, y, z, size = 1, n = 1, spread = 1) { for (let i = 0; i < n; i++) { const a = i * 2.4, r = spread * sqrt(i / n); k.put('fire', x + cos(a) * r, y - 0.1, z + sin(a) * r, { size: size * (0.75 + 0.5 * share(i + x)), turn: i, room: 1.4 }); } },
     /** Smoke that keeps rising from one spot: `size` where it leaves and where it goes, `rise` how high, `drift` how far the wind takes it. */
     smoke(x, y, z, { from = 1.5, to = 9, rise = 60, drift = [30, 10], n = 22, rate = 0.05, colour = [0.24, 0.22, 0.26], seed = 1, thick = 1 } = {}) {
-      for (let i = 0; i < n; i++) { const c = k.clock * rate + i / n, u = c - floor(c), id = seed * 31 + i * 7 + floor(c) * 13, size = from + (to - from) * u ** 0.8, sway = (share(id) - 0.5) * size * 0.9, v = u ** 1.5; const X = x + drift[0] * v + sway, Y = y + rise * u ** 0.85, Z = z + drift[1] * v + (share(id + 5) - 0.5) * size * 0.9; if (share(id + 9) > thick) continue; const tone = 0.85 + 0.4 * share(id + 2), w = near(X, Y, Z, 1.4 * size); if (w) put('smoke', X, Y, Z, size, share(id) * 6.3, 0, share(id + 3) * 6, 0.85, colour.map((v2) => v2 * tone), clamp(u * 1.35 - 0.36), w < size * 24); }
+      for (let i = 0; i < n; i++) { const c = k.clock * rate + i / n, u = c - floor(c), id = seed * 31 + i * 7 + floor(c) * 13, size = from + (to - from) * u ** 0.8, sway = (share(id) - 0.5) * size * 0.9, v = u ** 1.5; const X = x + drift[0] * v + sway, Y = y + rise * u ** 0.85, Z = z + drift[1] * v + (share(id + 5) - 0.5) * size * 0.9; if (share(id + 9) > thick) continue; const tone = 0.85 + 0.4 * share(id + 2), w = near(X, Y, Z, 1.4 * size); if (w) put('smoke', X, Y, Z, size, share(id) * 6.3, 0, share(id + 3) * 6, 0.85, colour.map((v2) => v2 * tone), clamp(u * 1.35 - 0.36), w < size * 24 * keen); }
     },
     /** One burst that hangs and thins: a shell going off in the air, or the smoke of a bomb. */
-    puff(x, y, z, age, long, size, colour, seed = 1) { if (age < 0 || age > long) return; const u = age / long, w = near(x, y, z, size * 2); if (w) put('smoke', x + u * 2, y + u * size * 0.6, z, size * (0.35 + 0.65 * (1 - Math.exp(-age * 4))), seed * 3, 0, seed, 0.9, colour, clamp(u * 1.3 - 0.3), w < size * 24); },
+    puff(x, y, z, age, long, size, colour, seed = 1) { if (age < 0 || age > long) return; const u = age / long, w = near(x, y, z, size * 2); if (w) put('smoke', x + u * 2, y + u * size * 0.6, z, size * (0.35 + 0.65 * (1 - Math.exp(-age * 4))), seed * 3, 0, seed, 0.9, colour, clamp(u * 1.3 - 0.3), w < size * 24 * keen); },
     /** Shells bursting over a stretch of sky, from the first second to the last. `box`: x0, x1, y0, y1, z0, z1. */
     flak(from, to, rate, box, size = 3) { const n = floor(k.t * rate); for (let i = n; i > n - 5 * rate && i >= 0; i--) { const at = i / rate; if (at < from || at > to) continue; const age = k.t - at, x = box[0] + (box[1] - box[0]) * share(i * 1.7), y = box[2] + (box[3] - box[2]) * share(i * 2.9 + 1), z = box[4] + (box[5] - box[4]) * share(i * 4.3 + 2); if (age < 0.09) k.put('flash', x, y, z, { size: size * 0.7, room: 1 }); k.puff(x, y, z, age, 5, size, [0.20, 0.19, 0.23], i); } },
-    splash(x, z, age, tall = 30, y = 0) { if (age <= 0 || age >= 1) return; k.put('splash', x, y - 0.2, z, { size: tall, turn: x, spare: age, room: 1, fine: 220 / tall * 2 }); },
+    splash(x, z, age, tall = 30, y = 0) { if (age <= 0 || age >= 1) return; k.put('splash', x, y - 0.2, z, { size: tall, turn: x, spare: age, room: 1, fine: 440 / tall }); },
     streaks(x, y, z, turn, up, reach, seed = 0, rate = 9) { for (let i = 0; i < 4; i++) { const c = k.clock * rate / 4 + i / 4 + seed, u = c - floor(c), d = u * reach + 2; k.put('streak', x + sin(turn) * cos(up) * d, y + sin(up) * d, z - cos(turn) * cos(up) * d, { size: 9, turn, lean: up, room: 1 }); } },
     lamp(x, y, z, strength) { if (lampsUsed < W.LAMPS) lamps.set([x, y, z, strength], lampsUsed++ * 4); },
   };
