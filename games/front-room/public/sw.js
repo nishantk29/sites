@@ -18,6 +18,7 @@ const PRECACHE = [
   '/fonts/rubik-var.woff2',
   '/hands.css',
   '/help.html',
+  '/icons/apple-touch-icon.png',
   '/icons/favicon-dark.svg',
   '/icons/favicon.svg',
   '/js/app.js',

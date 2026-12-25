@@ -19,6 +19,7 @@ const PRECACHE = [
   '/fonts/instrument-serif-400.woff2',
   '/fonts/rubik-var.woff2',
   '/help.html',
+  '/icons/apple-touch-icon.png',
   '/icons/favicon-dark.svg',
   '/icons/favicon.svg',
   '/js/ai.js',
