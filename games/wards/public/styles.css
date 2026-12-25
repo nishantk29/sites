@@ -36,9 +36,9 @@ body.f-std{--f-band:#2A1218}
 @media (min-width:64rem){.wd-route{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .wd-key{display:inline-block;flex:none;width:22px;height:22px;color:var(--wd-brass)}
-:root{--wd-brass:#8A5F10}
-:root[data-theme="dark"]{--wd-brass:#E9B64C}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wd-brass:#E9B64C}}
+.wd-page{--wd-brass:#8A5F10}
+:root[data-theme="dark"] .wd-page{--wd-brass:#E9B64C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wd-page{--wd-brass:#E9B64C}}
 :is(.wd-key,.wd-icon,.wd-pin) svg{display:block;width:100%;height:100%;overflow:visible}
 
 /* ---- playing: the scene fills the screen, so its words sit on dark plates whatever the device is set to ---- */
@@ -51,20 +51,21 @@ html:has(.wd-play){overflow:hidden;overscroll-behavior:none}
 .wd-hud{position:absolute;top:calc(var(--f-s3) + env(safe-area-inset-top));left:calc(var(--f-s3) + env(safe-area-inset-left));height:var(--f-btn-h);display:flex;align-items:center;gap:var(--f-s4);padding-inline:var(--f-s4);border-radius:var(--f-r-field);background:var(--plate);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
 :is(.wd-hud,.wd-pad,.wd-corner,.wd-foe,.wd-sign,.wd-stick,.wd-press,.wd-card)[hidden]{display:none}
 .wd-count{display:inline-flex;align-items:center;gap:var(--f-s2)}
-.wd-pins{display:inline-flex;gap:3px}
+.wd-pins{display:inline-flex;gap:var(--f-s1)}
 .wd-pin{display:block;width:13px;height:24px;color:var(--wd-brass)}
 .wd-pin[data-out]{color:rgba(255,246,224,.24)}
-.wd-hud[data-many] .wd-pins{gap:1px}
+.wd-hud[data-many] .wd-pins{gap:0}
 .wd-hud[data-many] .wd-pin{width:9px}
 .wd-hud[data-low]{background:#A3202C}
 .wd-hud .wd-count{font-size:var(--f-fs-small)}
+@media (max-width:26rem){.wd-hud{gap:var(--f-s3);padding-inline:var(--f-s3)}.wd-hud .wd-pins{gap:0}.wd-hud .wd-count{gap:var(--f-s1)}.wd-hud[data-many] .wd-pin{width:7px}}
 .wd-small[hidden]{display:none}
 .wd-corner{position:absolute;top:calc(var(--f-s3) + env(safe-area-inset-top));right:calc(var(--f-s3) + env(safe-area-inset-right));display:flex;gap:var(--f-s2)}
 .wd-small-btn{width:52px;height:var(--f-btn-h);margin:0;padding:0;border:0;border-radius:var(--f-r-field);display:grid;place-items:center;background:var(--plate);color:inherit;cursor:pointer}
 .wd-small-btn:focus-visible{outline:3px solid #FFF6E0;outline-offset:2px}
 /* the warden's name, and a notch for every blow it has left */
 .wd-foe{position:absolute;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:var(--f-s3);padding:var(--f-s2) var(--f-s4);border-radius:var(--f-r-field);background:var(--plate);font-size:var(--f-fs-small);white-space:nowrap;pointer-events:none}
-.wd-foe span{display:inline-flex;gap:3px}
+.wd-foe span{display:inline-flex;gap:var(--f-s1)}
 .wd-foe i{width:9px;height:16px;border-radius:2px;background:#F0705E}
 .wd-foe i[data-out]{background:rgba(255,246,224,.24)}
 .wd-pause:focus-visible{outline:3px solid #FFF6E0;outline-offset:2px}
