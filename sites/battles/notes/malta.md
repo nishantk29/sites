@@ -30,7 +30,7 @@ seen as a map from high up. Now one camera goes from place to place among the me
 - The army lands in the south-east, also outside.
 
 ## Cost
-Corners a frame in the instanced draws (`motion-check.mjs verts`): 385 to 990 thousand before, 385 to 970 thousand now. Anything that cannot reach
+Corners a frame in the instanced draws (`motion-check.mjs verts`): 385 to 990 thousand before, 385 to 1,043 thousand now (the most at 93 s; the old picture had 990 at 95 s). Anything that cannot reach
 the picture is not sent.
 
 ## Checks
