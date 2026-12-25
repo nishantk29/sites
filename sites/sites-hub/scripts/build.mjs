@@ -110,10 +110,9 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  phonehelp: 'A phone in an amber case, its screen full of app buttons, with a green tick.',
   receipts: 'A block of yellow land with a blue river winding through four pairs of open red gates.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
-  gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
+  gamenight: 'Three cards standing in a fan, with two dice, two pawns and two coins in front of them.',
 };
 const section = (s, i) => {
   const f = fact(s);

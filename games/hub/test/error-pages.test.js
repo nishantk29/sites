@@ -34,7 +34,7 @@ for (const page of ['404.html', 'error.html']) {
     assert.match(html, /<body class="f-std">\s*<a class="f-skip" href="#main">Skip to content<\/a>/);
     assert.match(html, /<!-- gk-header \{"name":"Game Night","family":"sites","menu":true\} -->/);
     assert.match(html, /<!-- gk-footer \{\} -->/);
-    assert.match(html, /<style>html\{background:#EFECFF;color:#17123A;color-scheme:light\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme="light"\]\)\{background:#100C2B;color:#EFECFF;color-scheme:dark\}\}html\[data-theme="dark"\]\{background:#100C2B;color:#EFECFF;color-scheme:dark\}<\/style>/);
+    assert.match(html, /<style>html\{background:#D6CEFF;color:#17123A;color-scheme:light\}@media \(prefers-color-scheme:dark\)\{html:not\(\[data-theme="light"\]\)\{background:#100C2B;color:#EFECFF;color-scheme:dark\}\}html\[data-theme="dark"\]\{background:#100C2B;color:#EFECFF;color-scheme:dark\}<\/style>/);
     assert.match(html, /<link rel="stylesheet" href="\/family\.css">/);
     assert.doesNotMatch(html, /style="[^"]*font-family/);
   });

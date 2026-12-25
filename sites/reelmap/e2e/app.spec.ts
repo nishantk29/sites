@@ -39,6 +39,8 @@ test.describe('first run', () => {
     // An iPhone SE with the browser's bars showing, a phone, and two short laptops, with how many services stand clear.
     await page.goto('/');
     await expect(page.locator('.setup-services-q .tile').first()).toBeVisible();
+    // A fully solid bar over the foot of the sign's canvas makes Chrome drop the top of the sign.
+    expect(Number(await page.locator('.setup-bar').evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
     await page.evaluate(() => document.getElementById('banner')?.remove()); // only the preview build has this line
     for (const [width, height, least] of [[375, 548, 4], [375, 667, 6], [430, 739, 6], [1280, 640, 12], [1280, 720, 12]] as const) {
       await page.setViewportSize({ width, height });

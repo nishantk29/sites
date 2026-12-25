@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. A deep violet band carries the top bar, the lead picture (the pieces of a game night) and the footer; the games sit on a clean violet tint (a deeper violet in dark). Nothing is boxed: each game is its own glossy object in its own colour (`tools/art`), on open ground with its name under it. No resting shadows, Rubik for everything (redesign, owner 2026-12-22).
+The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. The whole page is one violet table top with the pieces out on it (owner, 2026-12-25: each site's design should match what it is for); in dark it is the same table at night. The header and footer are the table's darker edge. Nothing is boxed: each game is its own glossy object in its own colour (`tools/art`), standing on the table with its name under it. No resting shadows, Rubik for everything (redesign, owner 2026-12-22).
 
 ## Patterns borrowed (2026-12-21)
 
@@ -22,11 +22,11 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 | --- | --- |
 | `--f-accent` | `#17123A` (ink: the primary button, a pressed filter, the install banner's primary) |
 | `--f-on-accent` | `#EFECFF` |
-| `--f-display-font` | `"Rubik"` |
-| `--f-bg` | `#EFECFF` (violet tint) |
+| `--f-display-font` | `"Unbounded"` |
+| `--f-bg` | `#D6CEFF` (the table; the light theme has to be a light page, scripts/theme-toggle.test.mjs) |
 | `--f-ink` | `#17123A` |
 
-`--f-line` is also set to the ink, because the family's outlined button uses it (the family default is white on black). Spacing `--f-s1..s8`, type `--f-fs-*`, the radius tokens and `--f-tap` come from the family file. The page's own muted text is `#4A4570`; the band is `#2A1F6E`.
+`--f-line` is also set to the ink, because the family's outlined button uses it (the family default is white on black). Spacing `--f-s1..s8`, type `--f-fs-*`, the radius tokens and `--f-tap` come from the family file. The page's own muted text is `#433D6B`; the table's edge (`--band`: header and footer) is `#2A1F6E`.
 
 ## Fonts
 
@@ -42,7 +42,7 @@ One filled button per view and the rest are words (underlined), 4px corners, nev
 
 - One template, `tile()` in `public/shelf.js`, for every game and helper tool: a link (`a.box`, so the page works without JavaScript) holding the game's picture, the name and one row of icons with a word or number each (owner, 2026-12-24): players, length, devices, offline, TV. The icons are one set in `shelf.js` (24 grid, 2px strokes, `currentColor`); each has a full sentence for screen readers. Shelves have a title only. No pills, no borders. The lift and hard shadow appear only on hover and press.
 - Pictures are one set made by `tools/art` from rounded solids (`npm i` there, then `node tools/art/build.mjs`); each takes its colour from `games.js`. A new game needs an entry in `tools/art/objects.js`, in `ART` in `shelf.js` and in the `sw.js` precache list (`test/shelf.test.js` checks all three); until then it can only show its flat mark.
-- Colour: `tone()` in `shelf.js` moves each game's colour into one OKLab lightness band per theme, keeping the hue. It tints Tonight's pick. The tile carries both pairs (`--cl/--tl`, `--cd/--td`).
+- Colour: `tone()` in `shelf.js` moves each game's colour into one OKLab lightness band per theme, keeping the hue. It colours the flat mark of a game that has no picture yet. The tile carries both pairs (`--cl/--tl`, `--cd/--td`).
 - On a phone the two pictures (the pieces, the pick) stand beside their words, not above them, so they are larger and Play is on the first screen at 375x548. From 48rem the top is two columns.
 - A tile says its facts in two quiet lines: players, minutes and TV, then the phones and offline. Offline and TV are the icon alone on a tile (its title and hidden words say it); the pick spells them out. Below 40rem the phone icon gives way to its words.
 - A shelf on a phone scrolls sideways under the thumb: it bleeds to the screen edge, snaps tile by tile (`scroll-snap-type:x mandatory`) and shows 42% wide tiles so the next one peeks in. From 64rem it lies flat, six across. The Daily puzzles and Helpers shelves are compact rows (`box--row`): stacked on a phone, two across from 40rem, five across from 64rem.
