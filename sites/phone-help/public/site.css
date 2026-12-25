@@ -1,7 +1,8 @@
 /* Phone Help. Open sky blue, drawings made with a brush pen, and a red pen that
    rings the thing to press. Very large targets and one thing per screen.
    One typeface in every language: Noto Sans, cut per script, so a page only loads the script it shows. */
-@font-face{font-family:"Phone Help";src:url(fonts/noto-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+2122}
+@font-face{font-family:"Phone Help";src:url(fonts/noto-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2026,U+2122}
+@font-face{font-family:"Phone Help";src:url(fonts/noto-latin-more.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0100-0151,U+0154-024F,U+1E00-1EFF,U+20A0-20C0}
 @font-face{font-family:"Phone Help Arabic";src:url(fonts/noto-arabic-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0600-06FF}
 @font-face{font-family:"Phone Help Arabic";src:url(fonts/noto-arabic-700.woff2) format("woff2");font-weight:600 800;font-display:swap;unicode-range:U+0600-06FF}
 @font-face{font-family:"Phone Help";src:url(fonts/noto-devanagari.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-097F}
@@ -21,6 +22,7 @@
 /* Arabic has its own name: browsers only join files under one name when their weights match, and Arabic ships as two. */
 :root:lang(ur){--font:"Phone Help","Phone Help Urdu","Phone Help Arabic",system-ui,sans-serif}/* Urdu letters that Arabic does not have */
 :root:lang(bn){--font:"Phone Help Bengali","Phone Help",system-ui,sans-serif}/* its own name, so that its full stop does not load the Hindi file */
+:root:lang(zh-Hans){--font:"Phone Help","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}/* Chinese letters are megabytes, and every phone already has them (on Android it is this same Noto Sans) */
 :root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#10161c;--ground:#94d5fb;--sheet:#fff;--words:#10161c;--soft:#2c4353;--go:#10161c;--on-go:#fff;
   --pen:#10161c;--paper:#fff;--pop:#ffd21f;--shell:#10161c;--mark:#d8261c;--good:#0b7a3b;--gold:#e0a526;--trick:#d8261c;--strip:#10161c;--on-strip:#fff;
   --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2}
@@ -28,6 +30,8 @@
 :root[data-theme="dark"]{--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--strip:#8fd2fb;--on-strip:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}
 /* Indian scripts and Arabic stand taller than Latin letters, so their lines need more room. */
 :lang(ar),:lang(hi),:lang(ml),:lang(gu),:lang(ur),:lang(bn),:lang(ta){--tall:1.42}
+:lang(zh){--tall:1.34;line-break:strict}
+:lang(zh) .say b,:lang(zh) .say b>bdi{white-space:normal;display:inline}:lang(zh) b>bdi{quotes:"“" "”"}:lang(zh) b>bdi::before{content:open-quote}:lang(zh) b>bdi::after{content:close-quote}/* no capital letter shows that a word is a button's name */
 
 body{background:var(--ground);color:var(--words);font-family:var(--font);font-size:18px;margin:0}
 main{display:block;outline:0}
@@ -37,7 +41,7 @@ h1,h2,p{margin:0}
 .nk-top{box-shadow:none}
 .nk-foot{border:0;margin:0;direction:ltr}.nk-top{direction:ltr}
 body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
-.nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:17px}
+.nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:17px;margin-left:auto}
 :focus-visible{outline:4px solid var(--words);outline-offset:3px}
 .wrap{width:min(var(--frame) - 32px,100% - 2 * var(--margin));margin-inline:auto}
 
@@ -50,7 +54,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 @media (min-width:740px){.top:not(.topic) .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-content:center}.top .hero{grid-column:2;grid-row:1 / span 4;height:auto;min-height:min(460px,70svh);margin-inline:0}.found .top .wrap{grid-template-columns:minmax(0,1fr)}}
 .place{justify-self:start;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0;border:0;background:none;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .top h1{font-size:clamp(30px,8.4vw,60px);line-height:var(--tall);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-:is(:lang(ar),:lang(hi),:lang(ml),:lang(gu),:lang(ur),:lang(bn),:lang(ta)) :is(h1,h2,.say){letter-spacing:0}
+:is(:lang(ar),:lang(hi),:lang(ml),:lang(gu),:lang(ur),:lang(bn),:lang(ta),:lang(zh)) :is(h1,h2,.say){letter-spacing:0}
 .find{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:stretch}
 .find .field{position:relative;flex:99 1 180px;min-width:0;display:flex}
 .find input{box-sizing:border-box;width:100%;height:64px;padding-inline:var(--s4) var(--s2);border:3px solid var(--words);border-radius:8px;background:var(--sheet);font-size:19px;font-weight:600;appearance:none;text-overflow:ellipsis}
@@ -107,7 +111,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .kinds button[aria-pressed="true"]{color:var(--words);font-weight:800;border-block-end-color:var(--words)}
 .count{display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:17px;font-weight:600;color:var(--soft)}.count span{color:var(--words)}
 .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:start}
-.say{font-size:clamp(23px,6.1vw,34px);line-height:var(--tall);font-weight:750;letter-spacing:-.01em;text-wrap:pretty;overflow-wrap:break-word;min-width:0}
+.say{font-size:clamp(23px,6.1vw,34px);line-height:var(--tall);font-weight:750;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 :is(:lang(ml),:lang(ta)) .say{font-size:clamp(20px,5.4vw,32px);line-height:1.36;font-weight:700}
 .say b{font-weight:800;white-space:nowrap}.say b.long{white-space:normal;overflow-wrap:anywhere}.say b svg,.quiet b svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:var(--s1)}
 .hear{width:56px;height:56px;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 3px var(--words);cursor:pointer;display:grid;place-items:center}
@@ -167,3 +171,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .nk-btn--primary{background:var(--go);border-color:var(--go);color:var(--on-go)}
 .quiet.by { padding-block: var(--s3); }
 .read.column{padding-inline:0}.read.column>*{max-width:52rem;margin-top:0!important}.read.column ul{padding-inline-start:0}
+
+/* The shared language picker (picker.css) on this site's own white sheet and typeface. */
+.lang-sheet{--bg:var(--sheet);--ink:var(--words)}
+.lang-row,.lang-foot,.lang-sheet .lang-head h2,.lang-sheet .lang-find{font-family:var(--font)}

@@ -40,8 +40,9 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 // --- Words on the glass ------------------------------------------------------------------------------------------------
 // ctx: { rtl, say(label) } — say() gives the phone maker's own word in the phone's language.
 // Arabic goes in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles it.
+export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : 0.56), 0); // about how many letters' height a word takes across
 const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0 } = {}) => {
-  const est = [...s].length * size * 0.56;
+  const est = wide(s) * size;
   const z = max && est > max ? Math.max(12, (size * max) / est) : size;
   if (rtl || /[\u0600-\u06ff]/.test(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;

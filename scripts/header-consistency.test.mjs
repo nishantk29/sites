@@ -34,7 +34,9 @@ async function measure(page, openMenu) {
   if (!m || !m.button || !openMenu) return { ...m, items: [] };
   await page.locator('header [popovertarget]').first().click();
   await page.waitForTimeout(250);
-  m.items = await page.evaluate(() => [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')]
+  // The shared language picker (scripts/i18n/picker.mjs) puts one row at the very end of the menu, after help. It is checked by itself.
+  m.language = await page.evaluate(() => { const all = [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')]; return all.flatMap((el, i) => (el.matches('.lang-row') ? [all.length - 1 - i] : [])); });
+  m.items = await page.evaluate(() => [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')].filter((el) => !el.matches('.lang-row'))
     .map((el) => (el.textContent.trim() || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ')));
   return m;
 }
@@ -86,6 +88,7 @@ function same(app, w, m, ref) {
       const mid = m.items.slice(1, -1);
       assert.equal(m.items[0], 'Home', `${NOTE(app.id, w)}: the menu starts with ${JSON.stringify(m.items[0])}, not Home`);
       assert.match(m.items.at(-1), /^(How to play|Help)$/, `${NOTE(app.id, w)}: the menu ends with ${JSON.stringify(m.items.at(-1))}, not help`);
+      assert.ok(!m.language.length || (m.language.length === 1 && m.language[0] === 0), `${NOTE(app.id, w)}: the language row is not the one last thing in the menu`);
       assert.ok(mid.length >= 1 && mid.length <= 3, `${NOTE(app.id, w)}: the menu lists ${JSON.stringify(m.items)}`);
       for (const it of mid) assert.match(it, /^(Game Night|All sites|Settings|Light or dark|Switch to (dark|light) mode|)$/, `${NOTE(app.id, w)}: unexpected menu item ${JSON.stringify(it)}`);
     }

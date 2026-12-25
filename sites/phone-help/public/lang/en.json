@@ -109,6 +109,8 @@
   "danger.call": "Call {number} for emergency help.",
   "place.title": "Language and country",
   "place.language": "Language",
+  "place.search": "Search languages",
+  "place.close": "Close",
   "place.country": "Country",
   "place.in": "India",
   "place.ae": "United Arab Emirates",

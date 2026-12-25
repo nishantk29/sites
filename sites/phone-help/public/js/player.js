@@ -12,7 +12,7 @@ const mix = (a, b, v) => a + (b - a) * v;
 const loop = ([x, y, rx, ry]) => { let d = ''; for (let i = 0; i <= 44; i += 1) { const a = -2.3 + (i / 44) * 6.9, r = 0.95 + (i / 44) * 0.12; d += `${i ? 'L' : 'M'}${(x + Math.cos(a) * rx * r).toFixed(1)} ${(y + Math.sin(a) * ry * r + Math.sin(a * 2) * 2).toFixed(1)}`; } return d; };
 
 // A story's drawings, and where each one is at a moment (stories.js).
-const parts = (list) => list.map(([svg]) => `<g data-part>${svg}</g>`).join('');
+const parts = (list, ctx) => list.map(([svg]) => `<g data-part>${typeof svg === 'function' ? svg(ctx) : svg}</g>`).join('');
 function moment(keys, t) {
   const n = keys.findIndex((k) => k[0] > t), a = keys[n < 0 ? keys.length - 1 : Math.max(0, n - 1)], b = keys[n < 0 ? keys.length - 1 : n];
   const v = a === b ? 1 : both(clamp((t - a[0]) / (b[0] - a[0]))), all = (k) => [k[1], k[2], k[3] ?? 1, k[4] ?? 0, k[5] ?? 1];
@@ -29,7 +29,7 @@ export function scene(stage, step, look, ctx) {
   const story = step.do === 'story' ? args : null;
   const flat = step.do === 'flip' || !!story?.flat;
   const inner = `<g data-now>${s.svg}</g>${next ? `<g data-next transform="translate(${W} 0)">${next.svg}</g>` : ''}${friend ? `<g data-friend opacity="0">${friend.svg}</g>` : ''}`;
-  stage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g data-waves></g><g data-body>${flat ? `<g data-card>${story?.card ? `<g transform="translate(138 130) rotate(-7)">${cardFront()}</g>` : ''}</g>` : phone(ctx, inner)}</g>${story ? `<g data-props${flat ? '' : ' class="glass"'}>${story.under || ''}${parts(story.layers)}</g>` : ''}<g data-coins></g><path data-loop fill="none" stroke="var(--mark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 200" opacity="0"/><g data-trail></g><g data-hand transform="translate(900 900)">${hand(look.hand, { two: step.button === 'both' })}</g><g data-hold></g>${story?.tops ? `<g data-tops>${parts(story.tops)}</g>` : ''}</svg>`;
+  stage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g data-waves></g><g data-body>${flat ? `<g data-card>${story?.card ? `<g transform="translate(138 130) rotate(-7)">${cardFront()}</g>` : ''}</g>` : phone(ctx, inner)}</g>${story ? `<g data-props${flat ? '' : ' class="glass"'}>${story.under || ''}${parts(story.layers, ctx)}</g>` : ''}<g data-coins></g><path data-loop fill="none" stroke="var(--mark)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 200" opacity="0"/><g data-trail></g><g data-hand transform="translate(900 900)">${hand(look.hand, { two: step.button === 'both' })}</g><g data-hold></g>${story?.tops ? `<g data-tops>${parts(story.tops, ctx)}</g>` : ''}</svg>`;
   const svg = stage.firstElementChild;
   const $ = (q) => svg.querySelector(`[data-${q}]`), set = (q, a, v) => { const e = typeof q === 'string' ? $(q) : q; if (e) e.setAttribute(a, v); };
   const place = (x, y, r = -24, press = 0, flip = 1) => set('hand', 'transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${(flip * (1 - press * 0.05)).toFixed(3)} ${(1 - press * 0.05).toFixed(3)})`);

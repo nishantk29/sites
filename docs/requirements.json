@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2388,6 +2388,15 @@
     },
     {
       "id": "R-267",
+      "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-268",
       "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
       "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
       "scope": "all",
