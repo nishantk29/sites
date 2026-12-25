@@ -1,0 +1,53 @@
+{
+ "id": "sub:209",
+ "story": [
+  [
+   "Two builders",
+   "The city split this elevated line between two builders, and their work met at Burke Street. The Oscar Daniels Company built the part to the south. Alfred P. Roth built north to 241st Street. A report from 1917 still listed the stop as Burke Street.",
+   [
+    "report"
+   ]
+  ],
+  [
+   "A rushed opening",
+   "The station opened on March 3, 1917, but only just. Materials came late and workers were hard to find. Engineers worked almost without a break for the last 24 hours. The first train had four cars and left West Farms at 2:30 in the afternoon.",
+   [
+    "report",
+    "wiki"
+   ]
+  ],
+  [
+   "Four Bronx writers",
+   "The colored glass on the platforms shows scenes from books. Béatrice Coron made it in 2006 and called it Bronx Literature. She chose stories by Edgar Allan Poe, Sholem Aleichem, James Baldwin and Nicholasa Mohr.",
+   [
+    "art",
+    "wiki"
+   ]
+  ],
+  [
+   "Walls you could not see past",
+   "Before the repairs of the mid-2000s, solid ridged walls ran the full length of both platforms and hid the streets below. The new walls have open mesh sections, and the ends of the platforms have only a low fence, so you can look out over the Bronx.",
+   [
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "report": [
+   "nycsubway.org, a 1917 report on the opening of the White Plains Road line",
+   "https://www.nycsubway.org/wiki/Operation_of_the_White_Plains_Road_Line_(1917)"
+  ],
+  "wiki": [
+   "Wikipedia, Burke Avenue station",
+   "https://en.wikipedia.org/wiki/Burke_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Bronx Literature",
+   "https://mta.info/agency/arts-design/collection/bronx-literature"
+  ],
+  "nut": [
+   "The SubwayNut, Burke Avenue",
+   "https://subwaynut.com/irt/burken2/index.php"
+  ]
+ }
+}

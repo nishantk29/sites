@@ -1,0 +1,57 @@
+{
+ "id": "sub:H10",
+ "story": [
+  [
+   "Wavecrest",
+   "The station’s full name ends in Wavecrest. A developer named John Cheever thought up the name when he turned a private estate into a gated community for rich families. The gates are gone, along with most of the mansions and a pond.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "The bungalows",
+   "In the 1920s builders put up rows of small houses near the beach. Many of the people who came were Jewish immigrants from Russia and Germany. A cluster of 93 bungalows still stands on Beach 24th, 25th and 26th Streets. It is the largest left in the Rockaways.",
+   [
+    "hdc",
+    "ua"
+   ]
+  ],
+  [
+   "A short time at the end",
+   "Railroad trains stopped here before the subway did. When subway trains arrived on June 28, 1956, this was the last stop on its branch. That ended on January 16, 1958, when the Far Rockaway station opened.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Sand in your shoes",
+   "Mauricio Lopez made the colored glass in 2011 and called it Past/Present/Future. Its shapes and colors come from the streets, sky, ocean and bay. The work honors the people who have made their homes here. A local saying goes that once you get sand in your shoes, you’ll come back.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Secret Rockaway",
+   "https://forgotten-ny.com/?p=103599"
+  ],
+  "wiki": [
+   "Wikipedia, Beach 25th Street station",
+   "https://en.wikipedia.org/wiki/Beach_25th_Street_station"
+  ],
+  "hdc": [
+   "Historic Districts Council, Far Rockaway Beachside Bungalows",
+   "https://6tocelebrate.org/neighborhood-items/far-rockaway-beachside-bungalows-brooklyn/"
+  ],
+  "ua": [
+   "Urban Archive, Far Rockaway Beachside Bungalows",
+   "https://urbanarchive.org/city/ny/s/1d5c30d1-5345-484e-b443-aa91c2eff150"
+  ],
+  "art": [
+   "MTA Arts & Design, Past/Present/Future",
+   "https://mta.info/agency/arts-design/collection/past-present-future"
+  ]
+ }
+}

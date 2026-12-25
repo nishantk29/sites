@@ -1,0 +1,45 @@
+{
+ "id": "sub:603",
+ "story": [
+  [
+   "The name",
+   "Middletown was once a small town of its own. It got the name because it lay midway between two bridges. One was the Westchester Bridge, which American patriots destroyed in 1776 to slow the British army. The other was the Pelham Bridge, by what is now Pelham Bay Park.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The elevator case",
+   "The station closed for seven months of repairs in 2013 and 2014. Workers replaced the stairs but added no elevator, and disability groups sued. In 2019 a federal judge ruled that the work had triggered a duty to add elevators, whatever the cost, unless it could not be done.",
+   [
+    "doj",
+    "bxtimes"
+   ]
+  ],
+  [
+   "Crabs and old tires",
+   "The steel panels on the platforms show a river as if you were under the water looking up. Fish, crabs, kayaks, bottles and old tires float in it. Amanda Schachter and Alexander Levi made the eight panels in 2015 and called them Cross-Bronx Waterway.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Around Westchester Square, 2013",
+   "http://forgotten-ny.com/2013/04/around-westchester-square-bronx"
+  ],
+  "doj": [
+   "U.S. Department of Justice, on the Middletown Road ruling, 2019",
+   "https://www.justice.gov/usao-sdny/pr/district-court-rules-mta-s-renovation-subway-station-triggered-mta-s-obligation-under"
+  ],
+  "bxtimes": [
+   "Bronx Times, on the Middletown Road elevators, 2024",
+   "https://www.bxtimes.com/middletown-road-station-to-get-elevators"
+  ],
+  "art": [
+   "MTA Arts & Design, Cross-Bronx Waterway",
+   "https://mta.info/agency/arts-design/collection/cross-bronx-waterway"
+  ]
+ }
+}

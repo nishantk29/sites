@@ -1,0 +1,67 @@
+{
+ "id": "sub:J19",
+ "story": [
+  [
+   "The name",
+   "Cypress Hills Cemetery was dedicated on November 21, 1848. People often say the neighborhood was named after it. A Brooklyn Eagle writer thinks it more likely that both were named for the trees on the hills here.",
+   [
+    "cem",
+    "eagle"
+   ]
+  ],
+  [
+   "The end of the line",
+   "Trains first came here on May 30, 1893, and this was as far as they went. The first station was around the corner on Crescent Street. When the line was extended along Jamaica Avenue, today’s station replaced it on May 28, 1917.",
+   [
+    "wiki",
+    "secrets"
+   ]
+  ],
+  [
+   "The old track bed",
+   "A piece of the first station is still up there. Near the curve west of the platforms, the old steel structure runs straight on past the point where the tracks turn. The structure between Alabama Avenue and Cypress Hills is the oldest still in use in the subway.",
+   [
+    "secrets",
+    "nysub"
+   ]
+  ],
+  [
+   "A forest in glass",
+   "In 2025 Tatiana Arocha filled 24 glass panels with the forests of Colombia, where she comes from. The trees and plants are in shades of one color, and gold leaf marks the rivers. Egrets and herons fly on the Queens-bound side. Look closely for snakes, frogs and spiders.",
+   [
+    "mta",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "cem": [
+   "Cypress Hills Cemetery, History",
+   "https://cypresshillscemetery.org/about/history"
+  ],
+  "eagle": [
+   "Brooklyn Eagle, How Cypress Hills got its name, 2025",
+   "https://brooklyneagle.com/articles/2025/07/12/how-cypress-hills-history-got-its-name"
+  ],
+  "wiki": [
+   "Wikipedia, Cypress Hills station",
+   "https://en.wikipedia.org/wiki/Cypress_Hills_station"
+  ],
+  "secrets": [
+   "Secrets of the Subway, BMT Jamaica Line, 2020",
+   "https://secretsofthesubway.com/2020/08/26/jz-bmt-jamaica-line"
+  ],
+  "nysub": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "mta": [
+   "MTA Arts & Design announcement, December 2025",
+   "https://www.mta.info/document/194516"
+  ],
+  "art": [
+   "MTA Arts & Design, Selva adentro",
+   "https://www.mta.info/agency/arts-design/collection/selva-adentro"
+  ]
+ }
+}

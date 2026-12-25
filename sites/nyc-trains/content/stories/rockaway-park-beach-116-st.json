@@ -1,0 +1,62 @@
+{
+ "id": "sub:H15",
+ "story": [
+  [
+   "The giant hotel",
+   "A hotel 1,184 feet long once stood on the beach near here, from Beach 110th to Beach 116th Street. It was called the biggest in the world. Only one wing was ever used, in the summer of 1881. The rest never opened, and in 1889 it was torn down for its wood.",
+   [
+    "hotel",
+    "flung"
+   ]
+  ],
+  [
+   "The railroad's station",
+   "The first station here opened in 1882 and was called Rockaway Beach. It became Rockaway Park in 1899. The railroad put up a new building in 1917, and the subway moved in on June 28, 1956. The old ticket windows are still inside the station house.",
+   [
+    "wiki",
+    "fny",
+    "nysub"
+   ]
+  ],
+  [
+   "Plans to go further",
+   "This is the last stop, though it was not meant to be. In the 1920s the city planned a subway that would go on to Beach 149th Street. It was never built, and the tracks end here.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Day and night",
+   "KK Kozik made two windows high on the walls inside the building in 2008. In one, people spread their towels on a sunny beach. Across from it, families watch the fireworks that were a Wednesday night tradition in summer.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "hotel": [
+   "Wikipedia, Rockaway Beach Hotel",
+   "https://en.wikipedia.org/wiki/Rockaway_Beach_Hotel"
+  ],
+  "flung": [
+   "Flung Magazine, on the world's largest hotel, 2017",
+   "https://flungmagazine.com/2017/09/05/rockaway-once-boasted-the-worlds-largest-hotel/"
+  ],
+  "wiki": [
+   "Wikipedia, Rockaway Park-Beach 116th Street station",
+   "https://en.wikipedia.org/wiki/Rockaway_Park%E2%80%93Beach_116th_Street_station"
+  ],
+  "fny": [
+   "Forgotten New York, Beach 116th Street",
+   "https://forgotten-ny.com/?p=22356"
+  ],
+  "nysub": [
+   "nycsubway.org, IND Rockaway Line",
+   "https://www.nycsubway.org/wiki/IND_Rockaway_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, First on the Beach and Wednesday Night Fireworks",
+   "https://mta.info/agency/arts-design/collection/first-on-the-beach-and-wednesday-night-fireworks"
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "sub:H13",
+ "story": [
+  [
+   "Named for a park",
+   "The station signs still say Playland, but there is no Playland. The Rockaways’ amusement park stood here. The railroad stop was first called Steeplechase, after another park that George Tilyou opened. He asked the Long Island Rail Road for a stop to bring people to it.",
+   [
+    "sey",
+    "wiki"
+   ]
+  ],
+  [
+   "The Atom Smasher",
+   "The stop was renamed Playland on May 15, 1933. The park had a pool 165 feet long, and in 1938 it added a wooden roller coaster called the Atom Smasher. In 1952 the ride appeared in a film, This Is Cinerama, and thousands of people came to the park.",
+   [
+    "wiki",
+    "play"
+   ]
+  ],
+  [
+   "The last summer",
+   "Playland’s last season was 1985. The cost of insurance had shot up, and the park did not open again. Houses now fill the space. The station signs are the only trace of it left here.",
+   [
+    "play",
+    "fny"
+   ]
+  ],
+  [
+   "Be Good or Be Gone",
+   "Those words were on signs in local bars. Duke Riley spelled out phrases like it with ship flags in his glass panels from 2011. The panels also show a tugboat, houses on stilts and a piping plover, a rare bird that nests on the beach nearby.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "sey": [
+   "Vincent Seyfried, The Long Island Rail Road, Volume 5",
+   "http://www.trainsarefun.com/lirr/Seyfried/LIRR_Volume-5_Seyfried_Queens-Borough-Library.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Beach 98th Street station",
+   "https://en.wikipedia.org/wiki/Beach_98th_Street_station"
+  ],
+  "play": [
+   "Wikipedia, Rockaways' Playland",
+   "https://en.wikipedia.org/wiki/Rockaways%27_Playland"
+  ],
+  "fny": [
+   "Forgotten New York, Rockaway Freeway, 2018",
+   "https://forgotten-ny.com/2018/05/rockaway-freeway-queens"
+  ],
+  "art": [
+   "MTA Arts & Design, Be Good or Be Gone",
+   "https://mta.info/agency/arts-design/collection/be-good-or-be-gone"
+  ]
+ }
+}
