@@ -1764,6 +1764,33 @@
       "check": "scripts/first-screen.e2e.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-198",
+      "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. All ten pages have it.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/opening.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

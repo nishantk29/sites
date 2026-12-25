@@ -13,6 +13,7 @@ const PRECACHE = [
   '/404.html',
   '/art/table.webp',
   '/credits.html',
+  '/data/categories.json',
   '/family.css',
   '/fonts/geist-var.woff2',
   '/fonts/instrument-serif-400.woff2',
