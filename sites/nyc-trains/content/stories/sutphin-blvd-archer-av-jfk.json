@@ -1,0 +1,56 @@
+{
+ "id": "sub:G06",
+ "story": [
+  [
+   "The name",
+   "John H. Sutphin was a banker and politician in Jamaica, from a Dutch family. He lived from 1835 to 1907 and was Queens county clerk for ten terms. He gave land near the planned railroad station, and the boulevard was named for him. JFK Airport joined the name in 2003, when the AirTrain opened next door.",
+   [
+    "chron",
+    "wiki"
+   ]
+  ],
+  [
+   "The old elevated station",
+   "An elevated station called Sutphin Boulevard used to stand two blocks north, over Jamaica Avenue. It opened in 1918 and closed on September 10, 1977. Much of that line was torn down before the subway to replace it was ready. This station finally opened on December 11, 1988.",
+   [
+    "nycs",
+    "wiki",
+    "trb"
+   ]
+  ],
+  [
+   "New gates",
+   "In December 2023 this became the first station where a full row of low turnstiles was replaced with wide gates. The transit authority had tried out single gates earlier. The new ones have room for a wheelchair, a stroller or a suitcase. They were also meant to cut down on people skipping the fare.",
+   [
+    "mta",
+    "ledger"
+   ]
+  ]
+ ],
+ "sources": {
+  "chron": [
+   "Queens Chronicle, The story of Sutphin, 2012",
+   "https://www.qchron.com/qboro/i_have_often_walked/the-story-of-sutphin/article_8b460fdd-7402-593f-8358-5287395a2b79.html"
+  ],
+  "wiki": [
+   "Wikipedia, Sutphin Boulevard-Archer Avenue-JFK Airport station",
+   "https://en.wikipedia.org/wiki/Sutphin_Boulevard%E2%80%93Archer_Avenue%E2%80%93JFK_Airport_station"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "https://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "trb": [
+   "Transportation Research Record 1266, on the Archer Avenue line, 1990",
+   "https://onlinepubs.trb.org/Onlinepubs/trr/1990/1266/1266-020.pdf"
+  ],
+  "mta": [
+   "MTA, press release on wide-aisle fare gates, December 4, 2023",
+   "https://www.mta.info/press-release/mta-announces-installation-of-wide-aisle-fare-gates-and-new-customer-service-center"
+  ],
+  "ledger": [
+   "Queens Ledger, Fare Gates Replace Turnstiles at Sutphin Blvd, 2023",
+   "https://queensledger.com/2023/12/13/fare-gates-replace-turnstiles-at-sutphin-blvd-mta-hopes-new-gadgets-will-reduce-fare-evasion"
+  ]
+ }
+}

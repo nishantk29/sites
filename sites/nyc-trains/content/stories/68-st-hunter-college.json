@@ -1,0 +1,55 @@
+{
+ "id": "sub:628",
+ "story": [
+  [
+   "The name",
+   "While the station was still being built, Hunter College asked for its name to be added. The state’s Public Service Commission agreed on February 15, 1917. The college is named after Thomas Hunter, its founder and first president. It began as a school for women training to teach.",
+   [
+    "wiki",
+    "hunter",
+    "cuny"
+   ]
+  ],
+  [
+   "Fighting over an entrance",
+   "The MTA wanted an elevator here as far back as 2008. The plan also added stairs at 69th Street, and people living there objected. One said it would spoil the “pristine quality” of the block. Three elevators finally opened in December 2024.",
+   [
+    "patch",
+    "mta"
+   ]
+  ],
+  [
+   "Webs of color",
+   "The large glass mosaic in the 68th Street mezzanine is by Lisa Corinne Davis, and it dates from 2024. Lines cross bright patches of color, a little like a map. It fills a wall about 29 feet long. Davis studied at Hunter and is an art professor there.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 68th Street-Hunter College station",
+   "https://en.wikipedia.org/wiki/68th_Street%E2%80%93Hunter_College_station"
+  ],
+  "hunter": [
+   "Hunter College, department history page",
+   "https://www.hunter.cuny.edu/artsci/history/about/history-of-the-department"
+  ],
+  "cuny": [
+   "City University of New York, Origins and Formative Years",
+   "https://www.cuny.edu/about/history/origins-and-formative-years"
+  ],
+  "patch": [
+   "Patch, on the station’s accessibility upgrade, 2024",
+   "https://new.patch.com/new-york/upper-east-side-nyc/inside-ues-subway-stations-177-million-upgrade"
+  ],
+  "mta": [
+   "MTA press release, December 20, 2024",
+   "https://www.mta.info/press-release/mta-announces-68-st-hunter-college-station-now-fully-accessible"
+  ],
+  "art": [
+   "MTA Arts & Design, Tempestuous Terrain; Liminal Location",
+   "https://www.mta.info/agency/arts-design/collection/tempestuous-terrain-liminal-location"
+  ]
+ }
+}

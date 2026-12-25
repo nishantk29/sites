@@ -13,3 +13,23 @@ const A = {
 };
 export const art = (name, cls = '') => (A[name] ? `<svg class="ico art ${cls}" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true" focusable="false">${A[name]}</svg>` : '');
 export const ART_NAMES = Object.keys(A);
+
+
+// The shield behind each player and the banner behind each quest, drawn once and coloured by CSS.
+export const SHIELD = '<svg class="shield" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2C17 6 10 8 3 8v20c0 12 9 19 21 24 12-5 21-12 21-24V8c-7 0-14-2-21-6z"/></svg>';
+export const BANNER = '<svg class="banner-cloth" viewBox="0 0 48 62" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0h44v60L24 48 2 60z"/></svg>';
+// The table from above: one wedge for each player, in line with their seat. A wedge turns gold when its player joins the party.
+export function tableTop(n, on, lead) {
+  const pt = (r, a) => `${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)}`;
+  const step = (2 * Math.PI) / n; const at = (i) => Math.PI / 2 + (i - 0.5) * step;
+  const wedge = (i) => `M${pt(88, at(i))}A88 88 0 0 1 ${pt(88, at(i + 1))}L${pt(50, at(i + 1))}A50 50 0 0 0 ${pt(50, at(i))}z`;
+  return `<svg class="table-top" viewBox="0 0 200 200" aria-hidden="true"><circle class="tt-rim" cx="100" cy="100" r="98"/><circle class="tt-wood" cx="100" cy="100" r="92"/>${Array.from({ length: n }, (_, i) => `<path class="tt-w${i % 2 ? ' alt' : ''}${i === lead ? ' lead' : ''}" d="${wedge(i)}"/><path class="tt-on${on[i] ? ' is-on' : ''}" d="${wedge(i)}"/>`).join('')}<circle class="tt-hub" cx="100" cy="100" r="54"/><circle class="tt-ring" cx="100" cy="100" r="49"/></svg>`;
+}
+// A row of shields with a name under each: the roles in a setup, and who was who at the end.
+export const court = (items, label) => `<ul class="court" aria-label="${label}">${items.map((x, i) => `<li class="a-${x.side}" style="--i:${i}"><span class="sh">${SHIELD}${x.icon}</span><b>${x.name}</b>${x.note ? `<small>${x.note}</small>` : ''}</li>`).join('')}</ul>`;
+// How everyone plays, as a picture: a phone each, one phone in the middle, or phones and real cards.
+const phone = (x, y, k, tilt, cls = '') => `<g class="sa-phone ${cls}" transform="translate(${x} ${y}) rotate(${tilt}) scale(${k})"><rect x="-15" y="-27" width="30" height="54" rx="5"/><path d="M0 -14C-4-12-7-11-10-11v8c0 6 5 10 10 13 5-3 10-7 10-13v-8c-3 0-6-1-10-3z"/></g>`;
+const card = (x, y, k, tilt) => `<g class="sa-card" transform="translate(${x} ${y}) rotate(${tilt}) scale(${k})"><rect x="-16" y="-23" width="32" height="46" rx="4"/><path d="M0 -13C-4-11-7-10-10-10v8c0 6 5 10 10 13 5-3 10-7 10-13v-8c-3 0-6-1-10-3z"/></g>`;
+export const seatingArt = (kind) => `<svg class="seating-art" viewBox="0 0 300 130" aria-hidden="true">${kind === 'one' ? card(70, 78, 1, -16) + card(108, 70, 1, -8) + card(192, 70, 1, 8) + card(230, 78, 1, 16) + phone(150, 65, 2, 0, 'is-lit')
+  : kind === 'mixed' ? card(52, 78, 1.25, -14) + phone(102, 68, 1.35, -7) + card(150, 65, 1.25, 0) + phone(198, 68, 1.35, 7, 'is-lit') + card(248, 78, 1.25, 14)
+    : phone(46, 80, 1.3, -16) + phone(97, 69, 1.3, -8) + phone(150, 65, 1.45, 0, 'is-lit') + phone(203, 69, 1.3, 8) + phone(254, 80, 1.3, 16)}</svg>`;

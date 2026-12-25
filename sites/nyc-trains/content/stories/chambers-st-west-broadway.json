@@ -1,0 +1,62 @@
+{
+ "id": "sub:137",
+ "story": [
+  [
+   "The college on the wall",
+   "The tiles on the 1, 2 and 3 platforms show College Hall, the 1760 home of King’s College. It stood nearby at Murray and Church Streets. The school later became Columbia. It moved away in 1857, and the hall was torn down that year.",
+   [
+    "mag"
+   ]
+  ],
+  [
+   "Two Columbia stations",
+   "There are 60 copies of the college picture here, 30 on each wall. The subway’s architect, Squire Vickers, added them around 1918. Columbia’s name is also on the walls at 116th Street, where the university is now.",
+   [
+    "mag",
+    "untapped"
+   ]
+  ],
+  [
+   "The city’s own line",
+   "The A and C platforms opened just after midnight on September 10, 1932. They were the southern end of the first subway line that the city built and ran itself. Until then, private companies had run the subway.",
+   [
+    "wikiwtc",
+    "loc"
+   ]
+  ],
+  [
+   "The name",
+   "Chambers Street is named for John Chambers, a lawyer who lived from 1710 to 1764. He was an important member of Trinity Church, the same church that gave King’s College the land for its campus.",
+   [
+    "wikist",
+    "cc"
+   ]
+  ]
+ ],
+ "sources": {
+  "mag": [
+   "Columbia Magazine, Station Identification",
+   "https://magazine.columbia.edu/article/station-identification"
+  ],
+  "untapped": [
+   "Untapped New York, Mosaic at Chambers St. Subway Station",
+   "https://www.untappedcities.com/mosaic-at-chambers-st-subway-station-shows-columbia-university-formerly-kings-college/"
+  ],
+  "wikiwtc": [
+   "Wikipedia, Chambers Street-World Trade Center/Park Place/Cortlandt Street station",
+   "https://en.wikipedia.org/wiki/Chambers_Street%E2%80%93World_Trade_Center/Park_Place/Cortlandt_Street_station"
+  ],
+  "loc": [
+   "Library of Congress, New York City's Independent Subway System Opened",
+   "https://guides.loc.gov/this-month-in-business-history/september/new-york-city-independent-subway-system-opened"
+  ],
+  "wikist": [
+   "Wikipedia, Chambers Street (Manhattan)",
+   "https://en.wikipedia.org/wiki/Chambers_Street_(Manhattan)"
+  ],
+  "cc": [
+   "Columbia College, The History of Columbia College",
+   "https://college.columbia.edu/about/history"
+  ]
+ }
+}

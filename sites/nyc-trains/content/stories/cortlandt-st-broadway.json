@@ -1,0 +1,64 @@
+{
+ "id": "sub:R25",
+ "story": [
+  [
+   "The name",
+   "Cortlandt Street is named for the family of Oloff Van Cortlandt. He came from Holland in 1637, became a rich brewer and owned the land here. Two of his sons, Stephanus and Jacobus, were mayors of New York.",
+   [
+    "fny",
+    "wikist"
+   ]
+  ],
+  [
+   "September 11",
+   "The station opened on January 5, 1918. On September 11, 2001, the World Trade Center towers fell across the street and badly damaged it. Crews cleared the wreckage and repaired the flooded track beds. Trains stopped here again on September 15, 2002.",
+   [
+    "wiki",
+    "wnyc",
+    "senate"
+   ]
+  ],
+  [
+   "Ten years to finish",
+   "The station closed again in August 2005 for the building of a passage to Fulton Street. The uptown side reopened on November 25, 2009. The downtown side opened on September 6, 2011, five days before the tenth anniversary of the attack.",
+   [
+    "senate",
+    "wiki",
+    "wnyc"
+   ]
+  ],
+  [
+   "The treasure wall",
+   "Margie Hughto’s ceramic murals from 1997 came through the attack unharmed. They were later taken down and stored during the building work. Now they are in the underpass toward Fulton Center. Look for a bull, a bear, coins, ships and a large compass.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Cortlandt Street",
+   "https://forgotten-ny.com/2018/09/cortlandt-street-lower-manhattan"
+  ],
+  "wikist": [
+   "Wikipedia, Cortlandt Street (Manhattan)",
+   "https://en.wikipedia.org/wiki/Cortlandt_Street_(Manhattan)"
+  ],
+  "wiki": [
+   "Wikipedia, Cortlandt Street station (BMT Broadway Line)",
+   "https://en.wikipedia.org/wiki/Cortlandt_Street_station_(BMT_Broadway_Line)"
+  ],
+  "wnyc": [
+   "WNYC, September 6, 2011",
+   "https://wnyc.org/story/284935-subway-station-severely-damaged-on-911-now-fully-restored"
+  ],
+  "senate": [
+   "NY1 report, on the New York State Senate site, 2011",
+   "https://www.nysenate.gov/newsroom/in-the-news/2011/daniel-l-squadron/ny1-lower-manhattan-subway-stop-fully-reopened"
+  ],
+  "art": [
+   "MTA Arts & Design, Trade, Treasure and Travel",
+   "https://mta.info/agency/arts-design/collection/trade-treasure-travel"
+  ]
+ }
+}

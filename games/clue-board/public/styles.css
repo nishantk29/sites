@@ -137,6 +137,7 @@ div.tile{cursor:default}
 .clue{display:grid;gap:var(--f-s4);flex:1;grid-template-rows:1fr auto;box-shadow:none}
 .clue-words{display:grid;gap:var(--f-s3);align-content:center}
 .clue-words.is-new{animation:tr-rise .28s var(--f-ease) 1 backwards}
+.is-landing .tr-pawn{visibility:hidden}
 @keyframes tr-rise{from{opacity:0;transform:translateY(16px)}}
 .clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm);color:var(--muted)}
 .clue-text{margin:0;font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
@@ -218,7 +219,7 @@ div.tile{cursor:default}
   .tr{grid-template-rows:1fr auto}
   .tr:not(.is-board):not(.role-screen){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   .tr:not(.is-board):not(.role-screen) .tr-stage{grid-row:1 / span 2;padding-inline:var(--f-s6)}
-  .tr:not(.is-board):not(.role-screen):not(:has(.tr-ground)) .tr-more{grid-row:2}
+  .tr:not(.is-board):not(.role-screen).no-ground .tr-more{grid-row:2}
   .is-setup .tr-ground{align-content:center}
 }
 /* the TV uses the whole screen */

@@ -1,0 +1,54 @@
+{
+ "id": "sub:120",
+ "story": [
+  [
+   "Down, then up",
+   "Most big stations have a floor between the street and the tracks. This one could not, partly because a large sewer ran under 96th Street and cost too much to lower. So riders went down two flights to a tunnel under the tracks, then back up one to the train.",
+   [
+    "wiki",
+    "wnyc"
+   ]
+  ],
+  [
+   "The lost platforms",
+   "The station also had a short platform on the outside of each local track. Local trains opened their doors on both sides. Newer subway cars made that hard for the conductor, so the outer platforms closed. They later became offices and storage space.",
+   [
+    "brennan",
+    "wiki"
+   ]
+  ],
+  [
+   "A house on Broadway",
+   "In April 2010 a glass station house opened in the middle of Broadway. Stairs now lead straight down to the platforms. The street’s sidewalks were made narrower to fit it, and some neighbors complained. Elevators opened that November.",
+   [
+    "wiki",
+    "wnyc"
+   ]
+  ],
+  [
+   "Steel flowers",
+   "Inside the station house, 180 stainless steel flowers hang from the ceiling. The artists, Masamichi Udagawa and Sigi Moeslinger, called the work Bloemendaal. That is Dutch for vale of flowers, and it is where this area’s old name, Bloomingdale, comes from.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 96th Street station (IRT Broadway-Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/96th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "wnyc": [
+   "WNYC, NYC Transit Opens Renovated 96th St. Subway Station, 2010",
+   "https://wnyc.org/story/71885-nyc-transit-opens-renovated-96th-st-subway-station"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: 96 St platforms",
+   "http://www.columbia.edu/~brennan/abandoned/96st.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Bloemendaal",
+   "https://www.mta.info/agency/arts-design/collection/bloemendaal"
+  ]
+ }
+}

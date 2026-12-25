@@ -1,0 +1,50 @@
+{
+ "id": "sub:G08",
+ "story": [
+  [
+   "The name",
+   "This land was farms, and people called the area Whitepot. In 1906 the Cord Meyer Development Company bought about 600 acres to build homes. It picked the name Forest Hills because Forest Park was close and the ground was high.",
+   [
+    "hdc",
+    "cb6"
+   ]
+  ],
+  [
+   "Continental Avenue",
+   "Old enamel signs on the center pillars say “Continental Avenue.” You won’t find that name on the street above, which is 71st Avenue. In nearby Forest Hills Gardens, where the streets kept names instead of numbers, the same road is still Continental.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "What the subway changed",
+   "The station opened on December 31, 1936, along with seven others, and federal Public Works money helped pay for them. Until then, Forest Hills was mainly houses, with some apartments. After the trains came, builders put up many more big apartment buildings, most of them six stories tall.",
+   [
+    "newdeal",
+    "urban"
+   ]
+  ]
+ ],
+ "sources": {
+  "hdc": [
+   "Historic Districts Council, Forest Hills",
+   "https://hdc.org/borough/forest-hills"
+  ],
+  "cb6": [
+   "Queens Community Board 6, Forest Hills",
+   "https://www.nyc.gov/site/queenscb6/about/forest-hills.page"
+  ],
+  "fny": [
+   "Forgotten New York, Continental Avenue",
+   "https://forgotten-ny.com/2024/07/continental-avenue"
+  ],
+  "newdeal": [
+   "Living New Deal, Forest Hills-71st Ave Station",
+   "https://livingnewdeal.org/sites/ind-subway-queens-branch-forest-hills-71st-ave-station-forest-hills-ny"
+  ],
+  "urban": [
+   "Urban Archive, Six to Celebrate: Forest Close & Forest Hills",
+   "https://urbanarchive.org/city/ny/s/334394a5-2332-4ddd-b4e8-e0d47b7eed2a"
+  ]
+ }
+}

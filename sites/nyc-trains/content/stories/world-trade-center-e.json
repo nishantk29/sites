@@ -1,0 +1,58 @@
+{
+ "id": "sub:E01",
+ "story": [
+  [
+   "The first name",
+   "This station was called Hudson Terminal when it opened on September 10, 1932. That was the big railroad station next door, used by the trains now called PATH. The World Trade Center was built on the same land, and the subway stop was renamed in 1973.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Hidden letters",
+   "Some of the old wall tiles said H and M. The letters stood for the Hudson and Manhattan Railroad, which is now called PATH. New tiles were later put up on top, so the old ones are covered.",
+   [
+    "nys",
+    "wiki"
+   ]
+  ],
+  [
+   "The door",
+   "One door on the way to the Oculus has orange spray paint on it, under glass. It says MATF 1 and 9 13. A rescue team from Massachusetts wrote that on September 13, 2001, to show they had searched the area for people after the attack.",
+   [
+    "nyt",
+    "wtc"
+   ]
+  ],
+  [
+   "The old floor",
+   "The passage beside the door is a piece of the first World Trade Center. Its stone floor, ramp, signs and doors are the ones people used before September 11, 2001. It reopened on December 19, 2016, as a way into the new station.",
+   [
+    "wtc",
+    "cbs"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Chambers Street-World Trade Center/Park Place/Cortlandt Street station",
+   "https://en.wikipedia.org/wiki/Chambers_Street%E2%80%93World_Trade_Center/Park_Place/Cortlandt_Street_station"
+  ],
+  "nys": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ],
+  "nyt": [
+   "The New York Times, A Vestige of the Original World Trade Center Returns to Duty, 2016",
+   "https://www.nytimes.com/2016/12/18/nyregion/a-vestige-of-the-original-world-trade-center-returns-to-duty.html"
+  ],
+  "wtc": [
+   "World Trade Center, 9/11-related points of interest",
+   "https://www.explorewtc.com/en/local/learn-about-wtc/articles/tour-these-9-11-related-points-of-interest-at-the-wtc.html"
+  ],
+  "cbs": [
+   "CBS New York, December 19, 2016",
+   "https://www.cbsnews.com/newyork/news/e-train-entrance-wtc-hub"
+  ]
+ }
+}

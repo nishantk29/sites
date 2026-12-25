@@ -1,0 +1,62 @@
+{
+ "id": "sub:R14",
+ "story": [
+  [
+   "First train at midnight",
+   "The first passenger train ran to this station at midnight, as July 10, 1919 began. Earlier that evening, officials and invited guests had taken a special train over the new tracks and all the way to Coney Island.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The unused tunnels",
+   "North of the platforms, short tunnels lead off from the local tracks and stop. The company that built this line hoped to run it up Central Park West. It went bankrupt, and the city later planned its own line on that route. No passenger train ever used the stubs.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Next to Carnegie Hall",
+   "Zankel Hall, part of Carnegie Hall, opened in 2003 about three yards from this station and 40 feet under Seventh Avenue. Workers dug 6,300 cubic yards of rock out from under the old building to make room. At early concerts, people could hear the trains rumble by.",
+   [
+    "ny",
+    "obs",
+    "la"
+   ]
+  ],
+  [
+   "Famous names in tile",
+   "Josh Scharf’s 1994 mural shows people who appeared at Carnegie Hall. The Beatles and Martin Luther King, Jr. are both there. Hundreds of white wall tiles nearby give the names of others, with what they did and the date they were on stage.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, Broadway End of Subway Opened, July 10, 1919",
+   "https://nytimes.com/1919/07/10/archives/broadway-end-of-subway-opened-first-passenger-train-sent-at.html"
+  ],
+  "wiki": [
+   "Wikipedia, 57th Street-Seventh Avenue station",
+   "https://en.wikipedia.org/wiki/57th_Street%E2%80%93Seventh_Avenue_station"
+  ],
+  "ny": [
+   "The New Yorker, Take the N Train, 2003",
+   "https://www.newyorker.com/magazine/2003/09/29/take-the-n-train"
+  ],
+  "obs": [
+   "Observer, Carnegie Hall Digs Deeper, 2003",
+   "https://observer.com/2003/09/mixing-it-up-underground-carnegie-hall-digs-deeper/"
+  ],
+  "la": [
+   "Los Angeles Times, Uplifted by sound from down in the depths, 2003",
+   "https://www.latimes.com/archives/la-xpm-2003-sep-15-et-swed15-story.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Carnegie Hall Montage",
+   "https://www.mta.info/agency/arts-design/collection/carnegie-hall-montage"
+  ]
+ }
+}

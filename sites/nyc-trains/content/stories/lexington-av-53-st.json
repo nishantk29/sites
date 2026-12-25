@@ -1,0 +1,59 @@
+{
+ "id": "sub:F11",
+ "story": [
+  [
+   "The long escalators",
+   "This station opened on August 19, 1933, close to the tunnel under the East River, so it had to be deep. In 1954 the Transit Authority said an escalator here was 112.6 feet long, the longest in the United States.",
+   [
+    "nyct",
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "The first name",
+   "The station was first called Lexington-Third Avenues, after the avenues at the two ends of its platform. It was not joined to the 6 train until 1988. Before that, changing trains meant going up to the street and paying a second fare.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "No stopping",
+   "By the 2000s the platform was badly crowded. From November 2002, a $59 million rebuilding put a new 100-foot escalator in the middle. While that went on, morning rush trains to Queens passed without stopping. They began stopping again on October 20, 2003.",
+   [
+    "nyt"
+   ]
+  ],
+  [
+   "Shapes in space",
+   "The bright glass mosaic along the mezzanine is Passing Through, from 2004, by Al Held. He was curious about black holes and other ideas from physics. His floating shapes are a picture of the universe, and they also look like the towers overhead.",
+   [
+    "art",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyct": [
+   "New York City Transit Authority, Annual Report 1953-1954",
+   "https://images.cf.nycsubway.org/images/pdf/nyct_annual_report_1954.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Lexington Avenue/51st Street station",
+   "https://en.wikipedia.org/wiki/Lexington_Avenue/51st_Street_station"
+  ],
+  "nut": [
+   "The SubwayNut, Lexington Avenue/53 Street",
+   "https://subwaynut.com/ct/lexingtone/index.php"
+  ],
+  "nyt": [
+   "The New York Times, October 21, 2003",
+   "https://nytimes.com/2003/10/21/nyregion/a-break-for-e-and-v-riders-at-53rd-and-lexington-station.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Passing Through",
+   "https://mta.info/agency/arts-design/collection/passing-through"
+  ]
+ }
+}
