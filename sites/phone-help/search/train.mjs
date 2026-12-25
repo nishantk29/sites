@@ -1,4 +1,5 @@
 // Teaches the search: reads the example questions beside this file and writes public/data/search-*.json.
+//   node search/train.mjs --own es  only one language marked "own" in languages.json: English and search/own/es.json together
 //   node search/train.mjs          learn from every example and write the file (about two minutes)
 //   node search/train.mjs --check  hide a fifth of the questions at a time, to choose the limits in search.js without
 //                                  looking at test/questions.json, which nothing here ever reads
@@ -10,6 +11,7 @@ const rd = (p) => JSON.parse(readFileSync(at(p)));
 setConcepts(rd('../public/data/concepts.json'));
 const phrases = rd('phrases.json');
 const names = Object.keys(phrases);
+const own = process.argv.includes('--own') && process.argv.at(-1);
 // "No internet" belongs to two problems, so it teaches both. "other" is everything with no name here, and teaches nothing.
 const examples = names.flatMap((n) => Object.values(phrases[n]).flat().map((q) => ({ q, want: [n] })));
 const asked = [1, 2, 3, 4].flatMap((i) => rd(`questions-${i}.json`)).map((x) => ({ ...x, want: [x.want].flat() }));
@@ -55,7 +57,18 @@ export function learn(list, { rounds = 250, step = 0.3, shrink = 1e-3, sharp = 1
   return { names, pieces: pieces.join('\n') };
 }
 
-if (process.argv.includes('--check')) {
+// What one language says about each problem: its own phrases, and the title and the question already on the page.
+export function spoken(code) {
+  const page = rd(`../public/lang/${code}.json`), { phrases: mine } = rd(`own/${code}.json`);
+  return names.flatMap((n) => [...mine[n], page[`${n}.name`], page[`ask.q.${n}`]].filter(Boolean).map((q) => ({ q, want: [n] })));
+}
+
+if (own) {
+  const { ideas } = rd(`own/${own}.json`); setConcepts(rd('../public/data/concepts.json'), ideas);
+  const list = [...names.flatMap((n) => phrases[n].en.map((q) => ({ q, want: [n] }))), ...asked.filter((x) => x.lang === 'en'), ...spoken(own)];
+  writeFileSync(at(`../public/data/search-${own}.json`), JSON.stringify({ ...learn(list), ideas }) + '\n');
+  console.log(`${own}: learned from ${list.length} examples`);
+} else if (process.argv.includes('--check')) {
   const { grade } = await import('../test/hit-rate.mjs');
   const folds = [0, 1, 2, 3, 4].filter((f) => !process.env.FOLD || f === +process.env.FOLD);
   const marks = {}, grid = [0.55, 0.65, 0.75].flatMap((sure) => [0.03, 0.05].map((offer) => ({ ...LIMITS, sure, offer })));
