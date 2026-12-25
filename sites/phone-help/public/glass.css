@@ -15,5 +15,10 @@
 /* The language button lines up with the words above it, and its globe keeps its size beside a long name. */
 .nk-foot .lang-foot { margin-inline-start: calc(-1 * var(--s2)); }
 .nk-foot .lang-foot svg { flex: none; }
+/* On a phone the language has a row of its own: some names are long. */
+@media (max-width: 719px) { .nk-foot.nk-foot .lang-foot { grid-row: 3; grid-column: 1 / -1; } .nk-foot.nk-foot .nk-foot__credit-link, .nk-foot.nk-foot .nk-foot__made { grid-row: 2; } }
+@media (max-width: 22rem) { .nk-foot.nk-foot .nk-foot__in { column-gap: var(--s3); } }
+/* A tablet held upright has the name, the credits, the language and the sign-off on one row, whichever language it is. */
+@media (min-width: 720px) and (max-width: 960px) { .nk-foot.nk-foot .nk-foot__in { gap: var(--s4); } }
 /* Chrome can leave out the part of a drawn canvas that has been behind a solid bar held at the top. A bar that is not quite solid is spared that. */
 .nk-top { opacity: .999; }
