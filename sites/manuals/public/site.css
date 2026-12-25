@@ -253,3 +253,6 @@ main p a{text-decoration-line:underline}
   .how__dates{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}
+
+/* Lines break evenly, so no single word is left alone under a heading or a product's name. */
+h1, h2, h3, .row__name, .types__name, .brands__name { text-wrap: balance; }

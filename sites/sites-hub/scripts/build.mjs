@@ -21,7 +21,8 @@ const still = (s, kind, alt) => {
   return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="720" height="480"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const url = (h) => `https://${h}.hatethespurs.com/`;
+// `host` names a site's art and anchor here; `address` is its subdomain when that differs.
+const url = (s) => `https://${s.address ?? s.host}.hatethespurs.com/`;
 // One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
 // last hub build, not live). A missing or changed file falls back to the static "fact" in data/sites.json.
 const read = (f) => JSON.parse(fs.readFileSync(`../../${f}`, 'utf8'));
@@ -123,7 +124,7 @@ ${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="la
 <div class="site__words">
 <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
 <p class="site__desc">${esc(s.desc)}</p>
-${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s.host)}">Open ${esc(s.name)}</a>
+${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
 </div>
 </section>`;
 };

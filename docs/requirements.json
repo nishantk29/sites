@@ -1704,7 +1704,7 @@
     },
     {
       "id": "R-191",
-      "rule": "The New York government guide is named City Hall Explained (not Upstream; the address receipts.hatethespurs.com stays) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
       "source": "owner choice 2026-12-24",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -2316,6 +2316,15 @@
     },
     {
       "id": "R-259",
+      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-260",
       "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
       "source": "owner ask 2026-12-25",
       "scope": "all",

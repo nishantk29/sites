@@ -1,7 +1,8 @@
 {
   "host": {
-    "canonical": "receipts.hatethespurs.com",
+    "canonical": "cityhall.hatethespurs.com",
     "old": [
+      "receipts.hatethespurs.com",
       "promises.hatethespurs.com"
     ]
   },
