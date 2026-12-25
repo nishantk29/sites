@@ -15413,5 +15413,1035 @@
   "q": "nem fogadja el az ujjamat a mobil",
   "lang": "hu",
   "want": "finger"
+ },
+ {
+  "q": "folk ringer men jag märker aldrig något",
+  "lang": "sv",
+  "want": "ring"
+ },
+ {
+  "q": "från köket hör jag inte när det ringer",
+  "lang": "sv",
+  "want": "ring"
+ },
+ {
+  "q": "jag måste hålla telefonen tätt intill ögonen för att läsa",
+  "lang": "sv",
+  "want": "text"
+ },
+ {
+  "q": "jag vill ha tjockare och större bokstäver",
+  "lang": "sv",
+  "want": "text"
+ },
+ {
+  "q": "ute i trädgården i solen ser jag ingenting på skärmen",
+  "lang": "sv",
+  "want": "dark"
+ },
+ {
+  "q": "sedan i går är skärmen så blek på något vis",
+  "lang": "sv",
+  "want": "dark"
+ },
+ {
+  "q": "jag trycker och trycker men den gör ingenting",
+  "lang": "sv",
+  "want": "frozen"
+ },
+ {
+  "q": "mobilen fastnade på en bild",
+  "lang": "sv",
+  "want": "frozen"
+ },
+ {
+  "q": "hundra procent på morgonen och bara tio kvar vid lunch",
+  "lang": "sv",
+  "want": "battery"
+ },
+ {
+  "q": "varför går batteriet åt så snabbt",
+  "lang": "sv",
+  "want": "battery"
+ },
+ {
+  "q": "den satt i laddaren hela natten men står på noll",
+  "lang": "sv",
+  "want": "charge"
+ },
+ {
+  "q": "jag sätter i kontakten och inget händer",
+  "lang": "sv",
+  "want": "charge"
+ },
+ {
+  "q": "jag kan inte fotografera för att minnet är slut",
+  "lang": "sv",
+  "want": "storage"
+ },
+ {
+  "q": "hur får jag mer plats på telefonen",
+  "lang": "sv",
+  "want": "storage"
+ },
+ {
+  "q": "innan kalendern har öppnats har jag hunnit koka kaffe",
+  "lang": "sv",
+  "want": "slow"
+ },
+ {
+  "q": "min gamla telefon är som en snigel",
+  "lang": "sv",
+  "want": "slow"
+ },
+ {
+  "q": "alla andra hemma har internet men inte jag",
+  "lang": "sv",
+  "want": "wifi"
+ },
+ {
+  "q": "barnbarnet gav mig wifi-lösenordet men det godkänns inte",
+  "lang": "sv",
+  "want": "wifi"
+ },
+ {
+  "q": "så fort jag går ut genom dörren försvinner internet",
+  "lang": "sv",
+  "want": "data"
+ },
+ {
+  "q": "på spårvagnen laddas inga sidor",
+  "lang": "sv",
+  "want": "data"
+ },
+ {
+  "q": "den är så het att jag inte kan hålla i den",
+  "lang": "sv",
+  "want": "hot"
+ },
+ {
+  "q": "det slocknar innan jag har läst klart meddelandet",
+  "lang": "sv",
+  "want": "sleep"
+ },
+ {
+  "q": "det lyser på baksidan och jag får inte bort det",
+  "lang": "sv",
+  "want": "torch"
+ },
+ {
+  "q": "strömmen har gått, jag vill lysa med mobilen",
+  "lang": "sv",
+  "want": "torch"
+ },
+ {
+  "q": "jag har köpt trådlösa lurar men det hörs inget i dem",
+  "lang": "sv",
+  "want": "ear"
+ },
+ {
+  "q": "barnbarnet har ställt om och nu är allt på kinesiska",
+  "lang": "sv",
+  "want": "language"
+ },
+ {
+  "q": "jag vill ha tillbaka svenskan",
+  "lang": "sv",
+  "want": "language"
+ },
+ {
+  "q": "varje kväll frågar den om jag vill ha ett nytt system",
+  "lang": "sv",
+  "want": "update"
+ },
+ {
+  "q": "en försäljare ringer fem gånger om dagen, det ska sluta",
+  "lang": "sv",
+  "want": "block"
+ },
+ {
+  "q": "min exman ska inte kunna ringa mig mer",
+  "lang": "sv",
+  "want": "block"
+ },
+ {
+  "q": "mannen från banken vill ha siffrorna i sms:et",
+  "lang": "sv",
+  "want": "scam"
+ },
+ {
+  "q": "de sa att någon tagit ett lån i mitt namn och behöver koden",
+  "lang": "sv",
+  "want": "scam"
+ },
+ {
+  "q": "det står att jag ska betala tull för paketet och så finns det en blå text",
+  "lang": "sv",
+  "want": "link"
+ },
+ {
+  "q": "min son säger att jag inte ska klicka, vad är det för adress",
+  "lang": "sv",
+  "want": "link"
+ },
+ {
+  "q": "sidan vill ha kortnumret och de tre siffrorna på baksidan",
+  "lang": "sv",
+  "want": "details"
+ },
+ {
+  "q": "hyresvärden vill ha en kopia på mitt körkort",
+  "lang": "sv",
+  "want": "details"
+ },
+ {
+  "q": "är hundens namn ett bra lösenord",
+  "lang": "sv",
+  "want": "password"
+ },
+ {
+  "q": "jag har för många lösenord och blandar ihop dem",
+  "lang": "sv",
+  "want": "password"
+ },
+ {
+  "q": "jag tror att mobilen blev kvar hos frisören",
+  "lang": "sv",
+  "want": "lost"
+ },
+ {
+  "q": "jag har letat i hela huset, telefonen är ingenstans",
+  "lang": "sv",
+  "want": "lost"
+ },
+ {
+  "q": "en vän säger att jag behöver vpn, är det säkert",
+  "lang": "sv",
+  "want": "vpn"
+ },
+ {
+  "q": "alla pratar om chatgpt, vad är det egentligen",
+  "lang": "sv",
+  "want": "ai"
+ },
+ {
+  "q": "jag skriver långsamt, kan jag fråga chatgpt högt i stället",
+  "lang": "sv",
+  "want": "talk"
+ },
+ {
+  "q": "de ville ha en e-postadress på kontoret men jag har ingen",
+  "lang": "sv",
+  "want": "email"
+ },
+ {
+  "q": "jag råkade slänga bröllopsbilderna",
+  "lang": "sv",
+  "want": "photosback"
+ },
+ {
+  "q": "sommarens bilder är borta, går de att rädda",
+  "lang": "sv",
+  "want": "photosback"
+ },
+ {
+  "q": "i går fanns vädret här, i dag är ikonen borta",
+  "lang": "sv",
+  "want": "missing"
+ },
+ {
+  "q": "läkaren sa att jag ska lägga in en app för recept",
+  "lang": "sv",
+  "want": "getapp"
+ },
+ {
+  "q": "telefonen ramlade i sjön",
+  "lang": "sv",
+  "want": "wet"
+ },
+ {
+  "q": "jag spillde soppa på den",
+  "lang": "sv",
+  "want": "wet"
+ },
+ {
+  "q": "jag har morötter och kyckling kvar, vad blir det till lunch",
+  "lang": "sv",
+  "want": "ai_cook"
+ },
+ {
+  "q": "bilderna på skärmen är alldeles för pyttesmå",
+  "lang": "sv",
+  "want": "bigger"
+ },
+ {
+  "q": "skärmen bländar mig i sängen på kvällen",
+  "lang": "sv",
+  "want": "nightlight"
+ },
+ {
+  "q": "jag vill ha svart bakgrund och vita bokstäver",
+  "lang": "sv",
+  "want": "darkmode"
+ },
+ {
+  "q": "skärmen blev plötsligt jättestor och jag ser bara en del",
+  "lang": "sv",
+  "want": "magnify"
+ },
+ {
+  "q": "kan den läsa tidningen för mig",
+  "lang": "sv",
+  "want": "readme"
+ },
+ {
+  "q": "telefonen pratar med mig vad jag än rör vid",
+  "lang": "sv",
+  "want": "talking"
+ },
+ {
+  "q": "jag har nedsatt hörsel, går det att få videons ord i text",
+  "lang": "sv",
+  "want": "captions"
+ },
+ {
+  "q": "bilden välter när jag ligger ned",
+  "lang": "sv",
+  "want": "rotate"
+ },
+ {
+  "q": "jag vill ha en bild på vår katt bakom ikonerna",
+  "lang": "sv",
+  "want": "wallpaper"
+ },
+ {
+  "q": "hur sätter jag barnbarnen på startskärmen",
+  "lang": "sv",
+  "want": "wallpaper"
+ },
+ {
+  "q": "jag vill ha en låt i stället för det där ringandet",
+  "lang": "sv",
+  "want": "ringtone"
+ },
+ {
+  "q": "jag hör knappt den jag pratar med i telefon",
+  "lang": "sv",
+  "want": "speaker"
+ },
+ {
+  "q": "filmen går på mobilen men den är stum",
+  "lang": "sv",
+  "want": "novideo"
+ },
+ {
+  "q": "jag vill ha lugn och ro från tio på kvällen till morgonen",
+  "lang": "sv",
+  "want": "quiet"
+ },
+ {
+  "q": "affären plingar hela tiden om erbjudanden",
+  "lang": "sv",
+  "want": "appquiet"
+ },
+ {
+  "q": "det ringer nummer som jag inte har sparat",
+  "lang": "sv",
+  "want": "unknown"
+ },
+ {
+  "q": "jag vill skriva in grannens nummer",
+  "lang": "sv",
+  "want": "contact"
+ },
+ {
+  "q": "jag måste upp klockan fem i morgon",
+  "lang": "sv",
+  "want": "alarm"
+ },
+ {
+  "q": "om jag ramlar, hur ringer jag snabbt efter hjälp med mobilen",
+  "lang": "sv",
+  "want": "emergencycall"
+ },
+ {
+  "q": "läkaren ska se min allergi även när mobilen är låst",
+  "lang": "sv",
+  "want": "sosinfo"
+ },
+ {
+  "q": "banken öppnas och försvinner direkt",
+  "lang": "sv",
+  "want": "badapp"
+ },
+ {
+  "q": "mobilen går en timme före",
+  "lang": "sv",
+  "want": "clock"
+ },
+ {
+  "q": "det hoppar upp erbjudanden framför mig hela tiden",
+  "lang": "sv",
+  "want": "popups"
+ },
+ {
+  "q": "jag fick en ny mobil i julklapp, hur gör jag med det gamla innehållet",
+  "lang": "sv",
+  "want": "newphone"
+ },
+ {
+  "q": "hur får jag över numren från gamla telefonen",
+  "lang": "sv",
+  "want": "newphone"
+ },
+ {
+  "q": "det står sätt i ett sim-kort",
+  "lang": "sv",
+  "want": "nosim"
+ },
+ {
+  "q": "redan mitt i månaden är surfen slut",
+  "lang": "sv",
+  "want": "datause"
+ },
+ {
+  "q": "i stugan vill jag ge datorn internet från mobilen",
+  "lang": "sv",
+  "want": "hotspot"
+ },
+ {
+  "q": "jag åker till Spanien, har jag internet där",
+  "lang": "sv",
+  "want": "roaming"
+ },
+ {
+  "q": "i sommarstugan hör de mig inte, täckningen är så dålig",
+  "lang": "sv",
+  "want": "wificall"
+ },
+ {
+  "q": "taxin hittar inte var jag står",
+  "lang": "sv",
+  "want": "location"
+ },
+ {
+  "q": "jag ska gå till tandläkaren, visa mig hur",
+  "lang": "sv",
+  "want": "map_go"
+ },
+ {
+  "q": "i fjällen finns inget nät, jag behöver en karta",
+  "lang": "sv",
+  "want": "map_off"
+ },
+ {
+  "q": "finns bilderna kvar om mobilen går sönder",
+  "lang": "sv",
+  "want": "photosave"
+ },
+ {
+  "q": "det ligger tusen bilder här som jag inte behöver",
+  "lang": "sv",
+  "want": "photosdel"
+ },
+ {
+  "q": "jag vill skicka tårtbilden till barnbarnet",
+  "lang": "sv",
+  "want": "sendphoto"
+ },
+ {
+  "q": "jag vill spara det som står på skärmen just nu",
+  "lang": "sv",
+  "want": "screenshot"
+ },
+ {
+  "q": "hur blir jag av med bubbelspelet",
+  "lang": "sv",
+  "want": "delapp"
+ },
+ {
+  "q": "banken säger att min app är för gammal",
+  "lang": "sv",
+  "want": "appupdate"
+ },
+ {
+  "q": "jag laddade ner biljetten men vet inte var den hamnade",
+  "lang": "sv",
+  "want": "download"
+ },
+ {
+  "q": "jag vill säga till youtube vilken låt jag söker",
+  "lang": "sv",
+  "want": "yt_find"
+ },
+ {
+  "q": "jag vill läsa vad de säger på youtube",
+  "lang": "sv",
+  "want": "yt_caps"
+ },
+ {
+  "q": "det finns inget å på tangentbordet",
+  "lang": "sv",
+  "want": "keyboard"
+ },
+ {
+  "q": "jag orkar inte knappa, skriv det jag säger",
+  "lang": "sv",
+  "want": "dictate"
+ },
+ {
+  "q": "på restaurangen finns en rutig fyrkant i stället för meny",
+  "lang": "sv",
+  "want": "qr"
+ },
+ {
+  "q": "jag är i Italien och förstår inte skylten",
+  "lang": "sv",
+  "want": "translate"
+ },
+ {
+  "q": "hur lägger jag en bild i mejlet till försäkringsbolaget",
+  "lang": "sv",
+  "want": "gm_attach"
+ },
+ {
+  "q": "det kommer tjugo reklammejl om dagen",
+  "lang": "sv",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail vill ha lösenordet men jag vet inte det",
+  "lang": "sv",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "är det någon främmande inne på mitt google-konto",
+  "lang": "sv",
+  "want": "gm_who"
+ },
+ {
+  "q": "google säger att det inte finns plats för fler mejl",
+  "lang": "sv",
+  "want": "gm_full"
+ },
+ {
+  "q": "mina väninnor har whatsapp, jag vill också ha det",
+  "lang": "sv",
+  "want": "wa_get"
+ },
+ {
+  "q": "jag vill se barnbarnet när vi pratar",
+  "lang": "sv",
+  "want": "wa_call"
+ },
+ {
+  "q": "hur skickar jag ett inspelat meddelande till min syster",
+  "lang": "sv",
+  "want": "wa_voice"
+ },
+ {
+  "q": "jag vill skicka räkningen på whatsapp",
+  "lang": "sv",
+  "want": "wa_photo"
+ },
+ {
+  "q": "hur skickar jag till dottern var jag står",
+  "lang": "sv",
+  "want": "wa_place"
+ },
+ {
+  "q": "en främmande man skriver på whatsapp, jag vill inte",
+  "lang": "sv",
+  "want": "wa_block"
+ },
+ {
+  "q": "jag är med i husets grupp men vill inte längre",
+  "lang": "sv",
+  "want": "wa_group"
+ },
+ {
+  "q": "jag skrev till fel person, går det att ta tillbaka",
+  "lang": "sv",
+  "want": "wa_delete"
+ },
+ {
+  "q": "mina whatsapp-meddelanden får inte försvinna på nya mobilen",
+  "lang": "sv",
+  "want": "wa_move"
+ },
+ {
+  "q": "jag är rädd att någon stjäl mitt whatsapp",
+  "lang": "sv",
+  "want": "wa_pin"
+ },
+ {
+  "q": "jag tror att min fru läser mitt whatsapp",
+  "lang": "sv",
+  "want": "wa_linked"
+ },
+ {
+  "q": "någon ber mina vänner om pengar från mitt whatsapp",
+  "lang": "sv",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "vem som helst kan öppna min mobil, jag vill låsa den",
+  "lang": "sv",
+  "want": "setpin"
+ },
+ {
+  "q": "jag vill öppna mobilen med tummen",
+  "lang": "sv",
+  "want": "finger"
+ },
+ {
+  "q": "vad ska jag ställa in i förväg om den kommer bort någon gång",
+  "lang": "sv",
+  "want": "findset"
+ },
+ {
+  "q": "jag sa soffa och nu kommer soffreklam, avlyssnar den mig",
+  "lang": "sv",
+  "want": "spying"
+ },
+ {
+  "q": "min fru ska inte se vad jag har sökt på",
+  "lang": "sv",
+  "want": "history"
+ },
+ {
+  "q": "tiotusen kronor har försvunnit från mitt konto",
+  "lang": "sv",
+  "want": "sc_money"
+ },
+ {
+  "q": "barnbarnet ringde gråtande och ville ha tjugotusen",
+  "lang": "sv",
+  "want": "sc_voice"
+ },
+ {
+  "q": "en polis på video säger att jag ska i fängelse",
+  "lang": "sv",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "teknikern vill att jag installerar anydesk",
+  "lang": "sv",
+  "want": "sc_remote"
+ },
+ {
+  "q": "jag har visst vunnit en telefon och ska bara betala frakten",
+  "lang": "sv",
+  "want": "sc_prize"
+ },
+ {
+  "q": "jag beställde skor som aldrig kom",
+  "lang": "sv",
+  "want": "sc_shop"
+ },
+ {
+  "q": "han vill ha pengar annars skickar han nakenbilderna till alla",
+  "lang": "sv",
+  "want": "sc_photo"
+ },
+ {
+  "q": "någon annan skriver i mitt namn på facebook",
+  "lang": "sv",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "min son sitter med mobilen till midnatt",
+  "lang": "sv",
+  "want": "sc_kids"
+ },
+ {
+  "q": "det kom ett papper från skatteverket, jag förstår inte ett ord",
+  "lang": "sv",
+  "want": "ai_letter"
+ },
+ {
+  "q": "jag behöver en fin hälsning till en sextioårsdag",
+  "lang": "sv",
+  "want": "ai_write"
+ },
+ {
+  "q": "jag vill öva engelska med någon",
+  "lang": "sv",
+  "want": "ai_english"
+ },
+ {
+  "q": "jag behöver ett cv till ett lagerjobb",
+  "lang": "sv",
+  "want": "ai_cv"
+ },
+ {
+  "q": "tvättmaskinen gick sönder efter en månad, vi skriver till butiken",
+  "lang": "sv",
+  "want": "ai_complain"
+ },
+ {
+  "q": "barnbarnet förstår inte bråk i matten",
+  "lang": "sv",
+  "want": "ai_school"
+ },
+ {
+  "q": "jag ska till doktorn, vad ska jag fråga",
+  "lang": "sv",
+  "want": "ai_health"
+ },
+ {
+  "q": "rita ett kort med tulpaner",
+  "lang": "sv",
+  "want": "ai_picture"
+ },
+ {
+  "q": "jag minns inte siffrorna som öppnar mobilen",
+  "lang": "sv",
+  "want": "passcode"
+ },
+ {
+  "q": "jag tappade den och glaset är fullt av sprickor",
+  "lang": "sv",
+  "want": "broken"
+ },
+ {
+  "q": "hur får jag bilden i mobilen på papper",
+  "lang": "sv",
+  "want": "printer"
+ },
+ {
+  "q": "säg något roligt",
+  "lang": "sv",
+  "want": "chat"
+ },
+ {
+  "q": "min man ligger på golvet och svarar inte",
+  "lang": "sv",
+  "want": "danger"
+ },
+ {
+  "q": "farfar får knappt luft",
+  "lang": "sv",
+  "want": "danger"
+ },
+ {
+  "q": "det brinner i köket",
+  "lang": "sv",
+  "want": "danger"
+ },
+ {
+  "q": "jag vill inte leva längre",
+  "lang": "sv",
+  "want": "danger"
+ },
+ {
+  "q": "mormor ramlade i trappan och blöder",
+  "lang": "sv",
+  "want": "danger"
+ },
+ {
+  "q": "det trycker över bröstet och armen domnar",
+  "lang": "sv",
+  "want": "danger"
+ },
+ {
+  "q": "när mobilen ligger i jackan missar jag samtalen",
+  "lang": "sv",
+  "want": "ring"
+ },
+ {
+  "q": "bokstäverna är som myror",
+  "lang": "sv",
+  "want": "text"
+ },
+ {
+  "q": "jag har knappt dragit ur laddaren förrän den vill ha mer",
+  "lang": "sv",
+  "want": "battery"
+ },
+ {
+  "q": "vad ska jag ta bort så att nya saker får plats",
+  "lang": "sv",
+  "want": "storage"
+ },
+ {
+  "q": "telefonen har stelnat, den går inte ens att stänga av",
+  "lang": "sv",
+  "want": "frozen"
+ },
+ {
+  "q": "på hotellet kommer jag inte in på wifi",
+  "lang": "sv",
+  "want": "wifi"
+ },
+ {
+  "q": "varför blir det svart så snabbt",
+  "lang": "sv",
+  "want": "sleep"
+ },
+ {
+  "q": "jag behöver lite ljus i trappan på natten från mobilen",
+  "lang": "sv",
+  "want": "torch"
+ },
+ {
+  "q": "en man vill att jag läser upp siffrorna jag fick i ett meddelande",
+  "lang": "sv",
+  "want": "scam"
+ },
+ {
+  "q": "mobilen föll ur fickan i parken tror jag",
+  "lang": "sv",
+  "want": "lost"
+ },
+ {
+  "q": "hur får jag in försäkringsbolagets app",
+  "lang": "sv",
+  "want": "getapp"
+ },
+ {
+  "q": "kan mobilen läsa mina meddelanden högt",
+  "lang": "sv",
+  "want": "readme"
+ },
+ {
+  "q": "jag vill ha en annan bild där bak",
+  "lang": "sv",
+  "want": "wallpaper"
+ },
+ {
+  "q": "det här spelet skickar saker jämt",
+  "lang": "sv",
+  "want": "appquiet"
+ },
+ {
+  "q": "jag ska upp sex varje dag",
+  "lang": "sv",
+  "want": "alarm"
+ },
+ {
+  "q": "jag är rädd att bilderna försvinner om den pajar",
+  "lang": "sv",
+  "want": "photosave"
+ },
+ {
+  "q": "hur tar jag kort på det jag ser på skärmen",
+  "lang": "sv",
+  "want": "screenshot"
+ },
+ {
+  "q": "visa vägen till sjukhuset till fots",
+  "lang": "sv",
+  "want": "map_go"
+ },
+ {
+  "q": "hur skriver jag ett stort Ö",
+  "lang": "sv",
+  "want": "keyboard"
+ },
+ {
+  "q": "hur får jag stopp på reklambreven",
+  "lang": "sv",
+  "want": "gm_junk"
+ },
+ {
+  "q": "kan någon annan läsa mina meddelanden på sin dator",
+  "lang": "sv",
+  "want": "wa_linked"
+ },
+ {
+  "q": "de skrev att jag har vunnit en bil",
+  "lang": "sv",
+  "want": "sc_prize"
+ },
+ {
+  "q": "min dotter har visst krockat och behöver pengar",
+  "lang": "sv",
+  "want": "sc_voice"
+ },
+ {
+  "q": "skriv en ursäkt till grannfrun",
+  "lang": "sv",
+  "want": "ai_write"
+ },
+ {
+  "q": "jag har glömt koden och mobilen är låst",
+  "lang": "sv",
+  "want": "passcode"
+ },
+ {
+  "q": "kamerans ikon är borta",
+  "lang": "sv",
+  "want": "missing"
+ },
+ {
+  "q": "min pappa behöver en enklare skärm",
+  "lang": "sv",
+  "want": "bigger"
+ },
+ {
+  "q": "hur får jag upp ljudet så att min man också hör samtalet",
+  "lang": "sv",
+  "want": "speaker"
+ },
+ {
+  "q": "jag ska till läkaren på fredag och vill förbereda mig",
+  "lang": "sv",
+  "want": "ai_health"
+ },
+ {
+  "q": "menyn är på tyska",
+  "lang": "sv",
+  "want": "translate"
+ },
+ {
+  "q": "grannen ringde tre gånger och mobilen gav inte ett pip",
+  "lang": "sv",
+  "want": "ring"
+ },
+ {
+  "q": "jag ser inte siffrorna och bokstäverna bra på mobilen",
+  "lang": "sv",
+  "want": "text"
+ },
+ {
+  "q": "ute på altanen är skärmen kolsvart",
+  "lang": "sv",
+  "want": "dark"
+ },
+ {
+  "q": "på två timmar är strömmen slut i telefonen",
+  "lang": "sv",
+  "want": "battery"
+ },
+ {
+  "q": "kontakten glappar och ingen ström går in",
+  "lang": "sv",
+  "want": "charge"
+ },
+ {
+  "q": "den funderar i flera minuter efter varje tryck",
+  "lang": "sv",
+  "want": "slow"
+ },
+ {
+  "q": "jag kan inte surfa i affären, bara hemma",
+  "lang": "sv",
+  "want": "data"
+ },
+ {
+  "q": "telefonen bränner i fickan",
+  "lang": "sv",
+  "want": "hot"
+ },
+ {
+  "q": "telefonen talar tyska med mig, jag vill ha svenska",
+  "lang": "sv",
+  "want": "language"
+ },
+ {
+  "q": "vad ska jag trycka på för att få den nya versionen",
+  "lang": "sv",
+  "want": "update"
+ },
+ {
+  "q": "jag är trött på det där numret, det tjatar jämt",
+  "lang": "sv",
+  "want": "block"
+ },
+ {
+  "q": "budet skriver att jag ska klicka här för paketet",
+  "lang": "sv",
+  "want": "link"
+ },
+ {
+  "q": "vilket lösenord är lätt att komma ihåg",
+  "lang": "sv",
+  "want": "password"
+ },
+ {
+  "q": "jag slängde en bild som jag inte skulle ha slängt",
+  "lang": "sv",
+  "want": "photosback"
+ },
+ {
+  "q": "hur får jag en egen mejladress",
+  "lang": "sv",
+  "want": "email"
+ },
+ {
+  "q": "jag hällde ett glas vatten över den",
+  "lang": "sv",
+  "want": "wet"
+ },
+ {
+  "q": "allt är för litet på telefonen för min mamma som är sjuttio",
+  "lang": "sv",
+  "want": "bigger"
+ },
+ {
+  "q": "bakgrunden ska vara svart och texten vit",
+  "lang": "sv",
+  "want": "darkmode"
+ },
+ {
+  "q": "inget ska ringa på natten",
+  "lang": "sv",
+  "want": "quiet"
+ },
+ {
+  "q": "det är alltid nya okända nummer som söker mig",
+  "lang": "sv",
+  "want": "unknown"
+ },
+ {
+  "q": "klockan ställde inte om till vintertid",
+  "lang": "sv",
+  "want": "clock"
+ },
+ {
+  "q": "på varje sida hoppar en annons upp i ansiktet",
+  "lang": "sv",
+  "want": "popups"
+ },
+ {
+  "q": "jag behöver mina gamla bilder och nummer på den nya telefonen",
+  "lang": "sv",
+  "want": "newphone"
+ },
+ {
+  "q": "jag åker till Oslo i helgen, vad kostar surfen",
+  "lang": "sv",
+  "want": "roaming"
+ },
+ {
+  "q": "hur får min bror den här bilden",
+  "lang": "sv",
+  "want": "sendphoto"
+ },
+ {
+  "q": "jag vill slänga ut det här kortspelet",
+  "lang": "sv",
+  "want": "delapp"
+ },
+ {
+  "q": "jag säger det och den skriver åt mig",
+  "lang": "sv",
+  "want": "dictate"
+ },
+ {
+  "q": "hur videopratar jag med min son i England",
+  "lang": "sv",
+  "want": "wa_call"
+ },
+ {
+  "q": "jag betalade för en cykel och säljaren försvann",
+  "lang": "sv",
+  "want": "sc_shop"
+ },
+ {
+  "q": "mobilen godkänner inte mitt finger",
+  "lang": "sv",
+  "want": "finger"
  }
 ]
