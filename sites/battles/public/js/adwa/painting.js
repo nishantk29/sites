@@ -262,7 +262,7 @@ export function create(canvas, army) {
       put(UV.bird, x, y, z, 3.4, 3.4 * 1.5, Math.sin(a) > 0 ? 1 : 0, 0, 0, 0, smooth(Math.min(1, (t - 88 - k * 0.8) / 3)) * 0.85, depth(x, y, z), Math.sin(a * 2) * 0.2);
     }
     // The moon and the sun look down from the corners of the picture, as they do in the old paintings.
-    const tallNdc = 0.34, wideNdc = tallNdc * ASPECT * 1.5 * canvas.height / canvas.width, sun = Math.max(dawn * (1 - night), dusk);
+    const tallNdc = 0.34, wideNdc = tallNdc * ASPECT * 1.5 * canvas.height / canvas.width, sun = Math.max(dawn * (1 - night), Math.min(1, dusk * 2.6));
     if (night > 0.01) put(UV.moon, -0.74, 0.92 - tallNdc * 0.62, 0, wideNdc, tallNdc * 1.5, 0, 2, 0, 0, night, -1e6, 0, 1);
     if (sun > 0.01) put(UV.sun, 0.74, 0.92 - tallNdc * 0.62 - (dusk > 0 ? dusk * 0.12 : (1 - dawn) * 0.2), 0, wideNdc, tallNdc * 1.5, 0, 2, 0, 0, sun, -1e6, 0, 1);
 
