@@ -10,3 +10,5 @@ body[data-glass="over"] .browse-top { top: calc(env(safe-area-inset-top) + var(-
 .nk-foot .nk-foot__art { height: clamp(168px, 25vw, 250px); }
 .nk-foot :is(.nk-foot__name, .nk-foot__made) { font-family: var(--font-display); font-weight: 400; }
 .nk-foot :is(.nk-foot__credit-link, .nk-foot__made) { color: #eef3f8; }
+/* On the map the tabs are a black platform sign, and the bar above them is part of it. */
+body:has(#tab-map[aria-selected="true"]) .nk-top { --ground: #101010; }
