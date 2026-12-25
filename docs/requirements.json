@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in all six languages",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2086,6 +2086,42 @@
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/manuals/test/football.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-234",
+      "rule": "Front Room: party games on one TV with every phone as the controller. A group joins by room code, plays any of its games to the end and plays again; a phone that drops out comes back to its seat.",
+      "source": "owner ask 2026-12-21, 2026-12-25",
+      "scope": "all",
+      "check": "games/front-room/test/e2e/party.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-235",
+      "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/front-room/test/room.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-236",
+      "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-237",
+      "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
       "status": "enforced",
       "note": ""
     }

@@ -1,0 +1,10 @@
+{
+  "name": "Front Room",
+  "short_name": "Front Room",
+  "description": "Party games for the TV. Your phone is the controller.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
