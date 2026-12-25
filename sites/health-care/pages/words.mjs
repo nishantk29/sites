@@ -1,4 +1,4 @@
-import { src, band } from './kit.mjs';
+import { src, part, top } from './kit.mjs';
 
 const GROUPS = [
   ['Paying and insurance', `Allowed amount|The most a plan counts as the price of a covered service
@@ -83,15 +83,11 @@ export default {
   title: 'US health care terms, explained',
   description: 'Plain definitions of insurance, billing, hospital and legal terms used in American health care.',
   main: `<main id="main" class="hc">
-<section class="hc-hero"><div class="hc-in">
-<h1>The words</h1>
-<p class="hc-lede">What the terms on a bill, a plan and a ward round mean. Search, or read down the list.</p>
-<p class="hc-find" data-find hidden><label for="q">Find a term</label><input id="q" type="search" autocomplete="off" placeholder="deductible, DRG, fellow"></p>
+${top('glasses', 'What the words mean in US health care', 'The terms on a bill, an insurance plan or a hospital chart, in plain English.', `<p class="hc-find" data-find hidden><label for="q">Find a term</label><input id="q" type="search" autocomplete="off" placeholder="deductible, DRG, fellow"></p>
 <p data-count role="status"></p>
-<nav class="hc-jump" aria-label="Groups">${GROUPS.map(([title, text], i) => `<a href="#g${i}" style="--c:var(--c-${['priv', 'care', 'caid', 'oop'][i]})">${title}<span>${text.split('\n').length} terms</span></a>`).join('')}</nav>
-</div></section>
-${GROUPS.map(([title, text], i) => `<section class="hc-band hc-${['plain', 'sky', 'mint', 'plain'][i]}" data-group id="g${i}" aria-labelledby="h${i}"><div class="hc-in"><h2 id="h${i}">${title}</h2>
+<nav class="hc-jump" aria-label="Groups">${GROUPS.map(([title], i) => `<a href="#g${i}">${title}</a>`).join('')}</nav>`)}
+${GROUPS.map(([title, text], i) => `<section class="hc-part" data-group id="g${i}" aria-labelledby="h${i}"><div class="hc-in"><h2 id="h${i}">${title}</h2>
 <dl class="hc-terms">${text.split('\n').sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })).map((l) => { const [t, d] = l.split('|'); return `<div data-term><dt>${t}</dt><dd>${d}.</dd></div>`; }).join('')}</dl></div></section>`).join('\n')}
-${band('plain', 'from', 'Where these come from', src(['HealthCare.gov glossary', 'https://www.healthcare.gov/glossary/'], ['Medicare glossary', 'https://www.medicare.gov/glossary'], ['MedlinePlus', 'https://medlineplus.gov/']))}
+${part('from', 'Where these come from', src(['HealthCare.gov glossary', 'https://www.healthcare.gov/glossary/'], ['Medicare glossary', 'https://www.medicare.gov/glossary'], ['MedlinePlus', 'https://medlineplus.gov/']))}
 </main>`,
 };
