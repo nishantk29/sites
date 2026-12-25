@@ -282,6 +282,6 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 
 Each item links to its source. To report an error, open an issue on the repository.
 
-## Other languages
+## Translations (not served)
 
-The guide is also served in Spanish, German, Simplified Chinese, Arabic and Hindi at `/es/`, `/de/`, `/zh-Hans/`, `/ar/` and `/hi/`. The Worker translates each page as it serves it (`src/guide/i18n.js`) from `i18n/<code>.json`, keyed by the exact English. A line that changes in English shows in English until its entry is updated, so translate changed lines with the change. Source titles stay as written, and each page says no native speaker has read it. `npm run build` puts `public/` and the translation files into `dist/`, which is what is served. After translations change, run `python3 scripts/i18n/fonts.py` from the repository root.
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/<code>.json` holds Spanish, German, Chinese, Arabic and Hindi, keyed by the exact English, unused. The code that served them is in pull request 592's first commit.

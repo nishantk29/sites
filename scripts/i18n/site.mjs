@@ -16,7 +16,7 @@ export const languages = json(join(shared, 'languages.json'));
 const notes = json(join(shared, 'notes.json'));
 
 export function site(root) {
-  const { origin, pages, script = [] } = json(join(root, 'i18n/site.json'));
+  const { origin, pages, script = [], englishOnly = false } = json(join(root, 'i18n/site.json'));
   const done = languages.filter((l) => l.code === 'en' || existsSync(join(root, `i18n/${l.code}.json`)));
   const dictionary = (code) => json(join(root, `i18n/${code}.json`));
   const english = (page) => read(join(root, 'public', page, 'index.html'));
@@ -57,6 +57,8 @@ export function site(root) {
   function write(out) {
     rmSync(out, { recursive: true, force: true });
     cpSync(join(root, 'public'), out, { recursive: true });
+    // An English-only site keeps its dictionaries, unused (owner, 2026-12-25: US-focused sites are).
+    if (englishOnly) return;
     cpSync(join(shared, 'client'), join(out, 'i18n'), { recursive: true });
     const keys = strings();
     for (const lang of done) {
