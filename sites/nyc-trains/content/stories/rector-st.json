@@ -1,0 +1,58 @@
+{
+ "id": "sub:139",
+ "story": [
+  [
+   "The name",
+   "The graveyard of Trinity Church runs along this street, and rector is a church title. The street was first Robinson Street. Then it was named for Samuel Auchmuty, a rector of Trinity. By 1788 it was simply Rector Street.",
+   [
+    "geo",
+    "parviz"
+   ]
+  ],
+  [
+   "Two stations, one name",
+   "There are two Rector Street stations, a short walk apart. The R and W platforms opened on January 5, 1918, and the 1 train platforms on July 1. They belonged to different companies and are still separate. At the south end, their entrances face each other across the street.",
+   [
+    "wikir",
+    "wiki1"
+   ]
+  ],
+  [
+   "After September 11",
+   "The 1 train tunnel near the World Trade Center collapsed in the attack of September 11, 2001. This station was not badly damaged, but no trains could reach it. It was fixed up while it was shut. Trains came back on September 15, 2002.",
+   [
+    "news",
+    "wiki1"
+   ]
+  ],
+  [
+   "The basement door",
+   "The uptown 1 platform once had an exit straight into the basement of an office tower, 88 Greenwich Street. It opened in 1931 and was closed by 1941.",
+   [
+    "wiki1"
+   ]
+  ]
+ ],
+ "sources": {
+  "geo": [
+   "Geographic Guide, Rector Street",
+   "https://www.geographicguide.com/united-states/nyc/antique/broadway/both-sides-broadway/rector-street.htm"
+  ],
+  "parviz": [
+   "Parviz Real Estate, The Streets of Manhattan, Rector Street",
+   "https://parvizrealestate.com/blog/the-streets-of-manhattan-rector-street-financial-district"
+  ],
+  "wikir": [
+   "Wikipedia, Rector Street station (Broadway Line)",
+   "https://en.wikipedia.org/wiki/Rector_Street_station_(BMT_Broadway_Line)"
+  ],
+  "wiki1": [
+   "Wikipedia, Rector Street station (1 train)",
+   "https://en.wikipedia.org/wiki/Rector_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "news": [
+   "New York Daily News, Rector St. Stop Gets New Look, 2002",
+   "https://www.nydailynews.com/2002/09/08/rector-st-stop-gets-new-look"
+  ]
+ }
+}

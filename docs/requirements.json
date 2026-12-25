@@ -1794,12 +1794,12 @@
     },
     {
       "id": "R-201",
-      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.",
+      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion).",
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
       "check": null,
       "status": "gap",
-      "note": ""
+      "note": "Done in Ayacucho, Cannae, Gettysburg and Red Cliffs. Agincourt, Panipat, Malta, Austerlitz, Adwa and Midway still have their first soldiers."
     },
     {
       "id": "R-202",
@@ -2037,19 +2037,55 @@
     },
     {
       "id": "R-228",
-      "rule": "Front Room: party games on one TV with every phone as the controller. A group joins by room code, plays any of its games to the end and plays again; a phone that drops out comes back to its seat.",
-      "source": "owner ask 2026-12-21, 2026-12-25",
+      "rule": "Battles: each of the ten battles has one deciding moment, drawn a second time close up in the material of its picture on the home page. No two use the same material or trick; it comes from the battle's own units and clock, Next lands inside it, one sentence beside it says what it shows, and notes/moments.md records what was arranged.",
+      "source": "owner ask 2026-12-24 7:15 pm ET",
       "scope": "all",
-      "check": "games/front-room/test/e2e/party.mjs",
+      "check": "sites/battles/test/moment.test.mjs",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-229",
-      "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
-      "source": "owner ask 2026-12-25",
+      "rule": "NYC Trains learn pages: every fact about a train or station carries a source and a checked date, and a train is never presented as the actual one unless the live feed names it",
+      "source": "owner ask 2026-12-24",
       "scope": "all",
-      "check": "games/front-room/test/room.test.js",
+      "check": "sites/nyc-trains/test/unit/learn.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-230",
+      "rule": "The homepage shows the Manuals library size live, never a number typed or built into the page.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-231",
+      "rule": "The homepage shows each site from that site's own card (card.json): words, colours, type and art; a card that no longer matches its site fails the checks",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/site-cards.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-232",
+      "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-233",
+      "rule": "Every site has an Arsenal surprise of its own: on Manuals, a search for Arsenal opens a hidden manual for the unbeaten season",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/football.test.mjs",
       "status": "enforced",
       "note": ""
     }

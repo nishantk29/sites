@@ -1518,19 +1518,19 @@
      ]
     },
     {
-     "name": "topojson-client (reads the map on the globe)",
-     "licence": "ISC",
-     "url": "https://github.com/topojson/topojson-client",
+     "name": "Chau Philomene One (the letters in the tiled wall on the NYC Trains screen)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
      "files": [
-      "public/stage-3d.js"
+      "public/art/cards/nyctrains.js"
      ]
     },
     {
-     "name": "world-atlas, from Natural Earth (the land shapes on the globe)",
-     "licence": "ISC; Natural Earth data is public domain",
-     "url": "https://github.com/topojson/world-atlas",
+     "name": "Big Shoulders (the letters on the marquee on the Reelmap screen)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/xotypeco/big_shoulders",
      "files": [
-      "public/stage-3d.js"
+      "public/art/cards/reelmap.js"
      ]
     }
    ],

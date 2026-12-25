@@ -32,6 +32,16 @@ export const CHAPTERS = [
   { t: 149, title: 'Nightfall', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'yorktown'], text: 'Sōryū and Kaga sink at about sunset. Akagi and Hiryū burn through the night and are sunk by their own destroyers’ torpedoes. Yorktown stays afloat until 7 June. In the whole battle about 3,057 Japanese and 307 Americans died. Most of the Japanese dead were ships’ crew, many of them trapped below decks.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 64, to: 98, scale: '1',
+  says: 'You start above the plotting chart and fall with the dive bombers. Close to a deck you see through it, to the planes in the hangar below.',
+};
+
+// Three carriers are hit within minutes of each other, so the page slows down for them.
+export const PACE = [{ t0: 82, t1: 93, rate: 0.4 }];
+
 // --- ships --------------------------------------------------------------------------------------------------------
 // A ship is a unit of one. `fire` is how fiercely it burns, `list` how far it leans, both keyed by battle second.
 const shift = (track, dx, dz, more = []) => [...track.map((k) => ({ w: 1, d: 1, ...k, x: k.x + dx, z: k.z + dz })), ...more].sort((a, b) => a.t - b.t);

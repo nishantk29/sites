@@ -3,18 +3,14 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { gates } from './gates.js';
-import { train } from './train.js';
-import { globe } from './globe.js';
 import { booklet } from './booklet.js';
-import { rotor } from './rotor.js';
 import { games } from './games.js';
-import { battle } from './battle.js';
 import { phone } from './phone.js';
 import { panel } from './panel.js';
 import { clamp, smooth } from './kit.js';
 
 // data/sites.json names the thing for each site; a site without one gets a panel with its own art.
-const MAKE = { gates, train, globe, booklet, rotor, games, battle, phone, panel };
+const MAKE = { gates, booklet, games, phone, panel };
 const GAP = 14;
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
@@ -46,15 +42,17 @@ export async function mount(canvas, sections, { still = false, only = null, show
     if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
     // a site's own art (its card.json), for the things that show it; without it the thing draws its own
-    const { thing: kind = 'panel', art, artDark, motion } = el.dataset;
+    const { thing: kind = 'panel', art } = el.dataset, src = el.querySelector('.site__art')?.getAttribute('src');
     const load = (src) => new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = src; });
-    if (art) data.art = await load(art);
-    if (artDark) data.artDark = await load(artDark);
-    if (motion && !still) data.motion = await import(motion).catch(() => null);
+    if (art !== undefined && src) {
+      data.art = await load(src);
+      if (art.includes('dark')) data.artDark = await load(src.replace('.', '-dark.'));
+      if (art.includes('moves') && !still) data.motion = await import(src.replace(/\.\w+$/, '/card.js')).catch(() => null);
+    }
     data.mark = getComputedStyle(el).getPropertyValue('--mark').trim() || undefined;
     const thing = MAKE[kind](data);
     const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
-    turn.visible = !only || only === el.dataset.site;
+    turn.visible = !only || only === el.id;
     items.push({ el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) });
   }
   for (const it of items) { it.thing.act(1); it.box.setFromObject(it.thing.group); it.box.getSize(it.size); }
@@ -77,9 +75,11 @@ export async function mount(canvas, sections, { still = false, only = null, show
     if (dark !== after) { after = dark; for (const it of items) it.thing.theme?.(dark); }
   };
 
-  let W = 0, H = 0, wide = false, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
+  let W = 0, H = 0, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
+    // on a wide screen the last site shares its screen with the foot, which pushes the top of the canvas out of view by this much
+    foot = wide && !still ? Math.max(0, H - items.at(-1).el.offsetHeight) / H : 0;
     // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
     sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H)));
     quick = sharp;
@@ -90,17 +90,17 @@ export async function mount(canvas, sections, { still = false, only = null, show
 
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
   const frame = (i) => {
-    const it = items[i], c = it.box.getCenter(new THREE.Vector3());
+    const it = items[i], c = it.box.getCenter(new THREE.Vector3()), gone = i === items.length - 1 ? foot : 0;
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
     const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 : 0.8;
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 * (1 - gone) : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
     const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
-    const lift = still ? 0.04 : wide ? -0.12 : -0.02;
+    const lift = still ? 0.04 : wide ? gone - 0.12 : -0.02;
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
@@ -131,7 +131,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
   if (still) {
     resize(); theme();
-    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.dataset.site === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
+    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.id === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
   }
 
   // how far along the page we are, in sections: 0 is the first, 1.5 is half way from the second to the third
@@ -176,7 +176,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
       if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
       if (playing?.thing.live?.()) moving = true;
       pace(gap, moving, now);
-      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; theme(); dirty = true; } }
+      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.id; theme(); dirty = true; } }
     } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);
   };
@@ -202,7 +202,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
   draw(at);
   requestAnimationFrame(tick);
-  document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site; theme();
+  document.documentElement.dataset.showing = items[Math.round(at)].el.id; theme();
 
   // Draw each of the others once, into a single pixel, so none of them stops the page the first time it is scrolled to.
   // The real view is drawn again in the same task, so the pixel is never seen.

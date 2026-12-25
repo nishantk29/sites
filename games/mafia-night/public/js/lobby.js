@@ -7,6 +7,7 @@ import { hostStep, joinStep, codeCard, playerRows, startNote, lobbyView, MSG, h,
 import { joinUrl } from './qr.js';
 import { MIN_PLAYERS, MAX_PLAYERS } from './engine.js';
 import { whereOf } from './seat-model.js';
+import { town } from './town.js';
 
 export { MSG };
 const NAME_KEY = 'mafia.hostName';
@@ -78,7 +79,7 @@ export function mountViews(root) {
 }
 // What the page puts where a view goes.
 export const mount = (name) => `<div data-mount="${name}"></div>`;
-export const entryMain = (name) => `<main id="main" class="f-wrap rm-entrypage"><div class="f-pane f-pane--lead"><h1 class="f-sr-only">Mafia Night</h1>${mount(name)}</div></main>`;
+export const entryMain = (name) => `<main id="main" class="f-wrap rm-entrypage"><div class="f-pane f-pane--lead"><h1 class="f-sr-only">Mafia Night</h1><div class="town-strip">${town()}</div>${mount(name)}</div></main>`;
 
 // A typed value is kept as it is typed, so a repaint (an error line, a busy button) puts it back.
 export function trackTyping(root = document) {

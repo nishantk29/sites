@@ -1,0 +1,48 @@
+{
+ "id": "sub:R42",
+ "story": [
+  [
+   "A street with two names",
+   "Signs say Bay Ridge Avenue, but people in the neighborhood call it 69th Street. The next street up is 68th Street, and one of the station’s exits comes out there.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Room for more trains",
+   "The Manhattan-bound platform is wider than the other one and has few columns. The builders planned for two more tracks one day. That platform would have become the path for express trains, so they left space for a track underneath it. The extra tracks never came.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The lost letters",
+   "The station closed on April 29, 2017, for a big renovation, and opened again on October 13. One landing still had its first tiles, marked B.R. for Bay Ridge. They were taken out during the work, and plain blue tiles took their place.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Pretend treasures",
+   "The mosaic Strata, made by Katy Fischer in 2017, shows things that workers might have dug up while building the station. The shapes suggest Lenape fish hooks, broken Dutch pottery, shoe buckles and railroad spikes.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Bay Ridge 2024",
+   "https://forgotten-ny.com/2025/03/bay-ridge-2024"
+  ],
+  "wiki": [
+   "Wikipedia, Bay Ridge Avenue station",
+   "https://en.wikipedia.org/wiki/Bay_Ridge_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Strata",
+   "https://mta.info/agency/arts-design/collection/strata"
+  ]
+ }
+}
