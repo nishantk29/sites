@@ -1,0 +1,35 @@
+export default {
+  slug: 'cassette-deck',
+  name: 'a cassette deck',
+  title: 'Cassette deck',
+  group: 'audio',
+  categories: ['Cassette Deck', 'Cassette Player'],
+  label: 'A cassette deck pulled apart: the cassette in front, the pin and rubber roller, the play head and the erase head below, and the flywheel, belt and motor lifted out of the top.',
+  lead: 'Sound is stored on the tape as a pattern of tiny magnets. The tape slides past a small coil, and the changing magnetism makes a current that copies the sound.',
+  steps: [
+    ['Cassette', 'A thin plastic tape 0.15 inches wide, coated with magnetic powder and wound between two hubs. Its bottom edge is open so the deck can touch the tape.'],
+    ['Pin and roller', 'The steel pin turns at an exact speed. The rubber roller squeezes the tape against it. Together they pull the tape at 1⅞ inches a second. The hub only winds up the slack.'],
+    ['Play head', 'A ring-shaped magnet with a coil around it and a gap too thin to see. Stereo decks have two, one for each side. When you record, the same head works in reverse and writes the pattern.'],
+    ['Erase head', 'Works only when you record. The tape passes it first. It wipes the old sound away just before the new sound goes on.'],
+    ['Motor and flywheel', 'A belt drives a heavy wheel on the back of the pin. The weight smooths out small bumps in speed, which you would hear as a wobble in long notes.'],
+  ],
+  wrong: 'If a tape sounds wrong',
+  fixes: [
+    ['It sounds muffled', 'Brown powder from old tapes has coated the head. Turn the deck off. Wipe the head and the steel pin with a cotton swab and rubbing alcohol until the swab stays clean. Let it dry.', 3],
+    ['It chews the tape', 'Stop at once. The roller may be dirty, or the hub is not winding up the slack. Clean the roller with a drop of dish soap in warm water. If it still chews, the deck needs a new belt or a repair.', 2],
+    ['It plays slowly or wobbles', 'Try another tape first. If they all do it, the rubber belt has probably stretched, or the roller has gone hard and shiny. Both can be replaced.', 5],
+  ],
+  history: [
+    ['1963', 'Philips showed the cassette at a radio fair in Berlin. Lou Ottens led the team. It was meant for speech, and Philips let other companies use the design for free.'],
+    ['1970', 'Advent in the United States sold the first cassette deck good enough for serious music. It used a new kind of tape and Dolby noise reduction.'],
+    ['1979', 'Sony\'s Walkman could only play tapes, through headphones, and people took their music outside.'],
+  ],
+  others: 'The Dolby B switch cuts hiss. It makes quiet high notes louder on the tape and turns them back down when you play it. Set it the way it was set when the tape was made.',
+  sources: [
+    ['HowStuffWorks: how tape recorders work', 'https://electronics.howstuffworks.com/cassette.htm'],
+    ['The Register: 50 years of the compact cassette', 'https://www.theregister.com/Print/2013/08/30/50_years_of_the_compact_cassette/'],
+    ['Wikipedia: cassette deck', 'https://en.wikipedia.org/wiki/Cassette_deck'],
+    ['Sound on Sound: cassette deck maintenance', 'https://www.soundonsound.com/techniques/zen-and-art-cassette-deck-maintenance'],
+    ['Sam\'s Repair FAQ: audio equipment', 'https://repairfaq.org/REPAIR/F_audiofaq2.html'],
+  ],
+};

@@ -1,0 +1,35 @@
+export default {
+  slug: 'water-heater',
+  name: 'a water heater',
+  title: 'Water heater',
+  group: 'cleaning',
+  categories: ['Water Heater'],
+  label: 'A gas water heater with a window cut in its tank: a long pipe for cold water, a burner, the gas control, a metal rod that rusts in place of the tank, and a relief valve with a lever.',
+  lead: 'Hot water floats on cold. So the tank lets cold water in at the bottom, heats it there, and takes hot water off the top.',
+  steps: [
+    ['Cold water pipe', 'Cold water comes in at the top, but this long tube carries it to the bottom before letting it out. That way it does not cool the hot water waiting above.'],
+    ['Burner', 'A gas flame under the tank. The hot fumes rise through a pipe in the middle and warm the water on their way out. An electric heater has no flame. It has two metal rods in the water, one high and one low.'],
+    ['Thermostat', 'Feels the water and opens the gas when it cools. A small sensor sits in the pilot flame, the little one that lights the burner. If that flame goes out, the gas shuts off.'],
+    ['Metal rod', 'Made of magnesium or aluminum. Water eats these metals before it eats steel, so the rod rusts away and the tank does not. After a few years it needs a new one.'],
+    ['Relief valve', 'If the water gets too hot or the pressure climbs too high, this opens and lets some out through the pipe. It is what keeps the tank from bursting.'],
+  ],
+  wrong: 'If something is not right',
+  fixes: [
+    ['There is no hot water', 'If you smell gas, leave the house and call the gas company from outside. If not, and the pilot flame is out, follow the steps on the label to light it again. If the heater is electric, check its breaker.', 3],
+    ['It rumbles or pops', 'Grit from the water has settled on the bottom, and water boils under it. Draining the tank through a hose clears it. Your manual has the steps. The water can burn you, so let it cool first.', 2],
+    ['Water drips from the side pipe', 'Never plug that pipe. The valve may be worn out, or it may be doing its job because the tank is too hot. Turn the heat down and call a plumber.', 5],
+  ],
+  history: [
+    ['1868', 'Benjamin Waddy Maughan, a British decorative painter, heated bath water with gas as it ran. It had no tank and no pipe to take the fumes outside.'],
+    ['1889', 'Edwin Ruud in Pittsburgh designed a tank with a burner below and a valve that turned the gas on and off by itself. Most tanks still work this way.'],
+  ],
+  others: 'Set it to 120 °F. Hotter water can scald, and it costs more to keep hot. A tankless heater stores nothing and heats the water as you use it.',
+  sources: [
+    ['Penn State: storage tank water heaters', 'https://courses.ems.psu.edu/egee102/node/2348'],
+    ['iFixit: how water heaters work', 'https://www.ifixit.com/News/32668/how-water-heaters-work'],
+    ['This Old House: water heater care', 'https://www.thisoldhouse.com/plumbing/21016982/how-to-maintain-a-water-heater'],
+    ['Bob Vila: no hot water', 'https://www.bobvila.com/articles/no-hot-water/'],
+    ['Engineer Fix: who invented the water heater', 'https://engineerfix.com/who-invented-the-hot-water-heater/'],
+    ['Wikipedia: Edwin Ruud', 'https://en.wikipedia.org/wiki/Edwin_Ruud'],
+  ],
+};
