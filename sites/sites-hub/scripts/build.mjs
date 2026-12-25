@@ -106,6 +106,8 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/cards.css">
+<link rel="stylesheet" href="/glass.css">
+<script type="module" src="/glass.js"></script>
 ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
