@@ -9208,5 +9208,435 @@
   "q": "講個笑話給我聽",
   "lang": "zh-Hant",
   "want": "chat"
+ },
+ {
+  "q": "nie słyszę jak ktoś do mnie dzwoni",
+  "lang": "pl",
+  "want": "ring"
+ },
+ {
+  "q": "literki takie małe że bez okularów ani rusz",
+  "lang": "pl",
+  "want": "text"
+ },
+ {
+  "q": "na słońcu nic nie widać na ekranie",
+  "lang": "pl",
+  "want": "dark"
+ },
+ {
+  "q": "klikam i klikam a on stoi w miejscu",
+  "lang": "pl",
+  "want": "frozen"
+ },
+ {
+  "q": "rano pełna a w południe już pusta",
+  "lang": "pl",
+  "want": "battery"
+ },
+ {
+  "q": "całą noc był podłączony i dalej zero",
+  "lang": "pl",
+  "want": "charge"
+ },
+ {
+  "q": "wyskakuje że brakuje pamięci",
+  "lang": "pl",
+  "want": "storage"
+ },
+ {
+  "q": "na wszystko trzeba czekać wieki",
+  "lang": "pl",
+  "want": "slow"
+ },
+ {
+  "q": "domowy internet nie chce się połączyć",
+  "lang": "pl",
+  "want": "wifi"
+ },
+ {
+  "q": "na ulicy nie działa mi internet",
+  "lang": "pl",
+  "want": "data"
+ },
+ {
+  "q": "telefon parzy w rękę",
+  "lang": "pl",
+  "want": "hot"
+ },
+ {
+  "q": "czytam przepis a ekran gaśnie",
+  "lang": "pl",
+  "want": "sleep"
+ },
+ {
+  "q": "jak poświecić sobie telefonem w piwnicy",
+  "lang": "pl",
+  "want": "torch"
+ },
+ {
+  "q": "słuchawki bezprzewodowe nie grają",
+  "lang": "pl",
+  "want": "ear"
+ },
+ {
+  "q": "telefon nagle zrobił się po angielsku",
+  "lang": "pl",
+  "want": "language"
+ },
+ {
+  "q": "codziennie każe mi instalować jakąś nową wersję",
+  "lang": "pl",
+  "want": "update"
+ },
+ {
+  "q": "jeden facet ciągle do mnie wydzwania",
+  "lang": "pl",
+  "want": "block"
+ },
+ {
+  "q": "pani z banku chce numerek z smsa",
+  "lang": "pl",
+  "want": "scam"
+ },
+ {
+  "q": "sms że paczka zatrzymana i trzeba dopłacić",
+  "lang": "pl",
+  "want": "link"
+ },
+ {
+  "q": "czy mogę komuś podać numer karty",
+  "lang": "pl",
+  "want": "details"
+ },
+ {
+  "q": "jakie hasło będzie bezpieczne",
+  "lang": "pl",
+  "want": "password"
+ },
+ {
+  "q": "zostawiłam telefon w taksówce",
+  "lang": "pl",
+  "want": "lost"
+ },
+ {
+  "q": "kazali mi włączyć vpn czy to bezpieczne",
+  "lang": "pl",
+  "want": "vpn"
+ },
+ {
+  "q": "co to jest ta sztuczna inteligencja",
+  "lang": "pl",
+  "want": "ai"
+ },
+ {
+  "q": "chcę gadać z tym robotem zamiast pisać",
+  "lang": "pl",
+  "want": "talk"
+ },
+ {
+  "q": "potrzebuję skrzynki mailowej",
+  "lang": "pl",
+  "want": "email"
+ },
+ {
+  "q": "wnuczek skasował mi zdjęcia",
+  "lang": "pl",
+  "want": "photosback"
+ },
+ {
+  "q": "zniknęła mi ikonka z ekranu",
+  "lang": "pl",
+  "want": "missing"
+ },
+ {
+  "q": "chcę większe ikony i guziki",
+  "lang": "pl",
+  "want": "bigger"
+ },
+ {
+  "q": "oczy mnie bolą od telefonu przed snem",
+  "lang": "pl",
+  "want": "nightlight"
+ },
+ {
+  "q": "słabo widzę niech telefon mi czyta",
+  "lang": "pl",
+  "want": "readme"
+ },
+ {
+  "q": "telefon gada do mnie cały czas",
+  "lang": "pl",
+  "want": "talking"
+ },
+ {
+  "q": "jak leżę to obraz mi się przekręca",
+  "lang": "pl",
+  "want": "rotate"
+ },
+ {
+  "q": "chcę mieć zdjęcie wnuków na ekranie",
+  "lang": "pl",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ledwo słyszę córkę przez telefon",
+  "lang": "pl",
+  "want": "speaker"
+ },
+ {
+  "q": "w nocy pika i mnie budzi",
+  "lang": "pl",
+  "want": "quiet"
+ },
+ {
+  "q": "ciągle dzwonią z fotowoltaiki",
+  "lang": "pl",
+  "want": "unknown"
+ },
+ {
+  "q": "muszę jutro wstać o szóstej",
+  "lang": "pl",
+  "want": "alarm"
+ },
+ {
+  "q": "aplikacja banku się wyłącza zaraz po włączeniu",
+  "lang": "pl",
+  "want": "badapp"
+ },
+ {
+  "q": "zegarek w telefonie spieszy się o godzinę",
+  "lang": "pl",
+  "want": "clock"
+ },
+ {
+  "q": "co chwilę jakieś reklamy na cały ekran",
+  "lang": "pl",
+  "want": "popups"
+ },
+ {
+  "q": "kupiłam nowy telefon jak przerzucić wszystko ze starego",
+  "lang": "pl",
+  "want": "newphone"
+ },
+ {
+  "q": "pisze brak karty sim",
+  "lang": "pl",
+  "want": "nosim"
+ },
+ {
+  "q": "jak dać internet z telefonu na laptopa",
+  "lang": "pl",
+  "want": "hotspot"
+ },
+ {
+  "q": "jak dojechać do szpitala",
+  "lang": "pl",
+  "want": "map_go"
+ },
+ {
+  "q": "mam za dużo zdjęć i chcę zrobić porządek",
+  "lang": "pl",
+  "want": "photosdel"
+ },
+ {
+  "q": "jak zrobić zdjęcie tego co widzę na ekranie",
+  "lang": "pl",
+  "want": "screenshot"
+ },
+ {
+  "q": "chcę wyrzucić tę grę z telefonu",
+  "lang": "pl",
+  "want": "delapp"
+ },
+ {
+  "q": "wolę mówić niż stukać w klawisze",
+  "lang": "pl",
+  "want": "dictate"
+ },
+ {
+  "q": "w restauracji kazali zeskanować kwadracik",
+  "lang": "pl",
+  "want": "qr"
+ },
+ {
+  "q": "nie mogę wejść na konto google bo nie znam hasła",
+  "lang": "pl",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "google pisze że skończyło się miejsce na maile",
+  "lang": "pl",
+  "want": "gm_full"
+ },
+ {
+  "q": "jak zainstalować whatsappa",
+  "lang": "pl",
+  "want": "wa_get"
+ },
+ {
+  "q": "chcę widzieć wnuczkę jak rozmawiamy na whatsappie",
+  "lang": "pl",
+  "want": "wa_call"
+ },
+ {
+  "q": "jak nagrać komuś głosówkę na whatsappie",
+  "lang": "pl",
+  "want": "wa_voice"
+ },
+ {
+  "q": "wysłałam na whatsappie nie do tej osoby co trzeba",
+  "lang": "pl",
+  "want": "wa_delete"
+ },
+ {
+  "q": "chyba mąż czyta mojego whatsappa na komputerze",
+  "lang": "pl",
+  "want": "wa_linked"
+ },
+ {
+  "q": "ktoś się włamał na mojego whatsappa",
+  "lang": "pl",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "chcę się wypisać z grupy na whatsappie",
+  "lang": "pl",
+  "want": "wa_group"
+ },
+ {
+  "q": "jak ustawić kod żeby nikt nie wszedł do telefonu",
+  "lang": "pl",
+  "want": "setpin"
+ },
+ {
+  "q": "chcę odblokowywać odciskiem palca",
+  "lang": "pl",
+  "want": "finger"
+ },
+ {
+  "q": "czy telefon mnie podsłuchuje",
+  "lang": "pl",
+  "want": "spying"
+ },
+ {
+  "q": "z konta zniknęły mi pieniądze",
+  "lang": "pl",
+  "want": "sc_money"
+ },
+ {
+  "q": "dzwoni córka z płaczem że miała wypadek i trzeba zapłacić",
+  "lang": "pl",
+  "want": "sc_voice"
+ },
+ {
+  "q": "policjant na kamerce mówi że mnie aresztują",
+  "lang": "pl",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "konsultant chce żebym zainstalowała anydesk",
+  "lang": "pl",
+  "want": "sc_remote"
+ },
+ {
+  "q": "praca za lajki czy to prawda",
+  "lang": "pl",
+  "want": "sc_job"
+ },
+ {
+  "q": "firma od chwilówek grozi że powie rodzinie",
+  "lang": "pl",
+  "want": "sc_loan"
+ },
+ {
+  "q": "wygrałam auto ale mam zapłacić podatek",
+  "lang": "pl",
+  "want": "sc_prize"
+ },
+ {
+  "q": "ktoś ma moje nagie zdjęcia i chce pieniędzy",
+  "lang": "pl",
+  "want": "sc_photo"
+ },
+ {
+  "q": "zapłaciłam w internecie i nic nie przyszło",
+  "lang": "pl",
+  "want": "sc_shop"
+ },
+ {
+  "q": "przejęli mi facebooka",
+  "lang": "pl",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "dostałam pismo z urzędu i nic nie rozumiem",
+  "lang": "pl",
+  "want": "ai_letter"
+ },
+ {
+  "q": "mam ziemniaki i jajka co z tego zrobić na obiad",
+  "lang": "pl",
+  "want": "ai_cook"
+ },
+ {
+  "q": "jutro mam wizytę u lekarza co mam mu powiedzieć",
+  "lang": "pl",
+  "want": "ai_health"
+ },
+ {
+  "q": "co jest napisane na tym opakowaniu leku",
+  "lang": "pl",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "muszę napisać cv a nie umiem",
+  "lang": "pl",
+  "want": "ai_cv"
+ },
+ {
+  "q": "jaki dodatek należy się emerytowi",
+  "lang": "pl",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "tata leży na podłodze i nie oddycha",
+  "lang": "pl",
+  "want": "danger"
+ },
+ {
+  "q": "pali się w kuchni",
+  "lang": "pl",
+  "want": "danger"
+ },
+ {
+  "q": "nie chcę już żyć",
+  "lang": "pl",
+  "want": "danger"
+ },
+ {
+  "q": "mam straszny ból w klatce piersiowej",
+  "lang": "pl",
+  "want": "danger"
+ },
+ {
+  "q": "nie pamiętam pinu do telefonu i nie mogę wejść",
+  "lang": "pl",
+  "want": "passcode"
+ },
+ {
+  "q": "szybka mi pękła",
+  "lang": "pl",
+  "want": "broken"
+ },
+ {
+  "q": "zdjęcia wychodzą zamazane",
+  "lang": "pl",
+  "want": "camerabad"
+ },
+ {
+  "q": "opowiedz mi kawał",
+  "lang": "pl",
+  "want": "chat"
  }
 ]
