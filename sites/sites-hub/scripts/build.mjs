@@ -32,9 +32,13 @@ const FACTS = {
   nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
   // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
   manuals: () => 'Official manuals, sorted by brand',
+  phonehelp() {
+    const js = fs.readFileSync('../../sites/phone-help/public/js/fixes.js', 'utf8').split('export const FIXES = {')[1].split('\n};')[0];
+    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages`;
+  },
   power() {
-    const line = 'Five parts, in the order the power travels';
-    return fs.readFileSync('../../sites/power/public/index.html', 'utf8').includes(line) ? line : '';
+    const parts = [...fs.readFileSync('../../sites/power/public/index.html', 'utf8').matchAll(/class="part"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1].toLowerCase());
+    return parts.length > 1 ? `${parts.length} parts, from ${parts[0]} to ${parts.at(-1)}` : '';
   },
   battles() {
     const ready = BATTLES.filter((b) => b.ready);
@@ -102,6 +106,7 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
+  phonehelp: 'A phone in a thick amber case, its screen full of bright app buttons, with a big green tick on the corner.',
   receipts: 'A block of yellow land with a blue river winding down it through four pairs of red gates, all open.',
   nyctrains: 'A stainless steel 7 train car on a length of track, lights on.',
   reelmap: 'A globe on a brass stand with a loop of film around it.',
