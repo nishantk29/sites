@@ -8,7 +8,7 @@ import { createApp } from '../src/app.js';
 
 const politician = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
 const app = createApp([politician], { guide });
-const get = (path) => app.fetch(new Request(`https://receipts.hatethespurs.com${path}`));
+const get = (path) => app.fetch(new Request(`https://cityhall.hatethespurs.com${path}`));
 const written = [...Object.values(guide.policyPages).map((d) => [`/policies/${d.id}/`, d]), ...Object.values(guide.partPages).map((d) => [`/government/${d.id}/`, d])];
 
 /** Every object in a page that states something: it has `text`, `does` or `value`. */
@@ -60,8 +60,8 @@ describe('city guide', () => {
   it('forwards the old promise addresses', async () => {
     const res = await get('/zohran-mamdani/fare-free-buses/');
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe('https://receipts.hatethespurs.com/policies/free-buses/');
-    expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://receipts.hatethespurs.com/');
+    expect(res.headers.get('location')).toBe('https://cityhall.hatethespurs.com/policies/free-buses/');
+    expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://cityhall.hatethespurs.com/');
     expect((await get('/policies/nothing/')).status).toBe(404);
   });
 
