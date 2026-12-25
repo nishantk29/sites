@@ -127,6 +127,9 @@ export function stripe(sites) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sites.length} 1" preserveAspectRatio="none">${sites.map((s, i) => `<path fill="${lively(s)}" d="M${i} 0h1v1h-1z"/>`).join('')}</svg>\n`;
 }
 
+// The glass in the top and the foot has a pane for each site: its ground by day, or its mark where that ground is nearly black.
+const pane = ({ light: c }) => (Math.max(...channels(c.tint)) < 0.16 ? c.mark : c.tint);
+
 // The stylesheet that gives every site its own ground, ink, mark and lettering, in light and in dark.
 export function cardsCss(sites, placed = new Map()) {
   const set = (mode) => sites.map(({ host: h, [mode]: c }) => `--t-${h}:${c.tint};--i-${h}:${c.ink};--i2-${h}:${c.soft[0]};--i3-${h}:${c.soft[1]};--m-${h}:${c.mark};--d-${h}:${+c.deep}`).join(';');
@@ -137,7 +140,7 @@ export function cardsCss(sites, placed = new Map()) {
   const swapped = (scope) => sites.filter((s) => placed.get(s.host)?.dark).map(({ host: h }) => `${scope} .site--${h} .site__art,${scope} .jump--${h} .jump__art{content:url("${placed.get(h).dark}")}\n`).join('');
   // The thin rule at the foot: one stretch for each site, in whichever of its colours is the liveliest there.
   return `/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
-${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
+${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{--panes:${sites.map(pane).join(' ')};${set('light')}}
 @media (prefers-color-scheme:dark){${auto}{${set('dark')}}}
 ${chosen}{${set('dark')}}
 ${sites.map(({ host: h }) => `.site--${h},.jump--${h},:root[data-showing="${h}"] .walk{--tint:var(--t-${h});--ink:var(--i-${h});--ink-2:var(--i2-${h});--ink-3:var(--i3-${h});--mark:var(--m-${h});--stage-dark:var(--d-${h})}\n.tick--${h}{--mark:var(--m-${h})}`).join('\n')}
