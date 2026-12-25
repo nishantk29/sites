@@ -1,0 +1,55 @@
+{
+ "id": "sub:R35",
+ "story": [
+  [
+   "Color for a name",
+   "The station opened on June 22, 1915, with white tile and marble. Its marble trim had a color of its own. Regular riders could tell where they were from the color alone, without reading a sign.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Hidden mosaics",
+   "Around 1970 the city covered the old mosaic walls with plain white blocks. A spokesman said the mosaics had no “great artistic merit”. The same thing happened at 15 other stations on this line and under Broadway.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "A piece that survived",
+   "The workers did not cover everything. Near the turnstiles, behind the old token booth, a strip of the first tile still shows. It has small mosaic panels with the number 25.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The cemetery gate",
+   "This is the closest station to the main gate of Green-Wood Cemetery, one block uphill. Richard M. Upjohn designed the gate in brownstone, and it was built during the Civil War. Green parakeets from South America live at the cemetery.",
+   [
+    "wiki",
+    "gw",
+    "away"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 25th Street station (BMT Fourth Avenue Line)",
+   "https://en.wikipedia.org/wiki/25th_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, BMT 4th Ave Line Tiling, 2012",
+   "https://forgotten-ny.com/2012/01/bmt-4th-ave-line-tiling"
+  ],
+  "gw": [
+   "Green-Wood Cemetery, Plan a Visit",
+   "https://www.green-wood.com/visit"
+  ],
+  "away": [
+   "MTA Away, A Guide to Green-Wood Cemetery, 2024",
+   "https://away.mta.info/articles/guide-to-green-wood-cemetery-brooklyn-nyc"
+  ]
+ }
+}

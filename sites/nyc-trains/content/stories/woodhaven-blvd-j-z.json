@@ -1,0 +1,51 @@
+{
+ "id": "sub:J15",
+ "story": [
+  [
+   "The name",
+   "The neighborhood began in 1835 as a village for workers, and it was called Woodville. In 1853 the people who lived there agreed to change the name to Woodhaven. Part of the boulevard was once Trotting Course Lane, named for a horse racing track nearby.",
+   [
+    "sbs",
+    "qns"
+   ]
+  ],
+  [
+   "Heads in the walls",
+   "The big copper mesh heads are by Kathleen McCarthy. Each one is six feet tall. In 1990 she put one in each of five stations on this line. The heads from Cypress Hills and 75th Street were later moved here, and new glass panels joined them in 2024.",
+   [
+    "art",
+    "press"
+   ]
+  ],
+  [
+   "Straight to the platform",
+   "Two elevators opened here on January 24, 2025. They were the first in the subway to skip the level with the turnstiles and go from the street right up to the platforms. Riders need only one elevator for the trip, and the MTA had fewer to build.",
+   [
+    "press",
+    "city"
+   ]
+  ]
+ ],
+ "sources": {
+  "sbs": [
+   "NYC Small Business Services, Woodhaven Commercial District Needs Assessment",
+   "https://www.nyc.gov/assets/sbs/downloads/pdf/neighborhoods/avenyc-cdna-woodhaven.pdf"
+  ],
+  "qns": [
+   "QNS, A colonial road in Queens, 2025",
+   "https://qns.com/2025/12/colonial-road-queens-grows-traffic-machine-neighborhood-way"
+  ],
+  "art": [
+   "MTA Arts & Design, Points of Observation",
+   "https://mta.info/agency/arts-design/collection/five-points-of-observation"
+  ],
+  "press": [
+   "MTA, Opening of Fully Accessible Woodhaven Blvd JZ Station, 2025",
+   "https://www.mta.info/press-release/mta-announces-opening-of-fully-accessible-woodhaven-blvd-jz-station"
+  ],
+  "city": [
+   "The City, Straight to the Top, 2025",
+   "https://www.thecity.nyc/2025/02/05/mta-elevators-subway-stations-accessibility"
+  ]
+ }
+}

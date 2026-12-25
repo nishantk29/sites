@@ -1,0 +1,65 @@
+{
+ "id": "sub:N05",
+ "story": [
+  [
+   "Steam trains to the sea",
+   "A steam railroad called the New York and Sea Beach ran here before the subway. By 1879 it reached the Sea Beach Palace Hotel in Coney Island. That building had been made for the 1876 World’s Fair in Philadelphia and was moved to the shore.",
+   [
+    "nycs",
+    "coney"
+   ]
+  ],
+  [
+   "Into the trench",
+   "The old line ran mostly at street level. Between 1913 and 1915 it was rebuilt with four tracks in a long open trench, so streets could cross above on bridges. This station opened with the new line on June 22, 1915.",
+   [
+    "nycs",
+    "secrets",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "The spare tracks",
+   "The two middle tracks were built for express trains. A nonstop train called the NX used them at rush hour from 1967, but too few people rode it, and it ended in 1968. They are not normally used now, and one has been cut off from the line.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Swirls on the walls",
+   "The station was rebuilt between 2016 and 2019, one platform at a time. The work added 22 glass mosaic panels by Emilio Perez, called Fluxus/Rhythmus. To make his swirling shapes, Perez puts paint on a surface and then carves some away.",
+   [
+    "wiki",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycs": [
+   "nycsubway.org, BMT Sea Beach Line",
+   "https://www.nycsubway.org/wiki/BMT_Sea_Beach_Line"
+  ],
+  "coney": [
+   "Coney Island History Site, rail and steamboat lines",
+   "https://www.westland.net/coneyisland/articles/transportation.htm"
+  ],
+  "secrets": [
+   "Secrets of the Subway, BMT Broadway Line",
+   "https://secretsofthesubway.com/2020/09/09/nqrw-bmt-broadway-line"
+  ],
+  "fny": [
+   "Forgotten New York, Sea Beach Line, 18th Avenue",
+   "https://forgotten-ny.com/2017/11/sea-beach-line-18th-avenue"
+  ],
+  "wiki": [
+   "Wikipedia, 18th Avenue station (Sea Beach Line)",
+   "https://en.wikipedia.org/wiki/18th_Avenue_station_(BMT_Sea_Beach_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Fluxus/Rhythmus",
+   "https://www.mta.info/agency/arts-design/collection/fluxus-rhythmus"
+  ]
+ }
+}

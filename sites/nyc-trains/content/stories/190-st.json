@@ -1,0 +1,60 @@
+{
+ "id": "sub:A05",
+ "story": [
+  [
+   "Two ways in",
+   "This station is inside a steep hill, so it has a door at the top and another at the bottom. The top one is a stone building beside Fort Tryon Park. The bottom one, on Bennett Avenue, opens straight out of the rock. Neither is on 190th Street.",
+   [
+    "museum",
+    "eph",
+    "wiki"
+   ]
+  ],
+  [
+   "Paying for the elevator",
+   "The platforms are about 140 feet below the street. Neighbors used the elevators to skip a climb of about eight stories up the hill. Until 1957, that meant paying a subway fare. On September 5 of that year, the Transit Authority made the ride free.",
+   [
+    "wiki",
+    "nps"
+   ]
+  ],
+  [
+   "Science underground",
+   "Soon after the first atomic bombs, the physicist Victor Hess measured the radioactivity of the granite in the station. In 1951, New York University researchers measured cosmic rays in the deep stations of this area. They said this one would give people enough shelter from the fallout of a nuclear attack.",
+   [
+    "aps",
+    "wiki"
+   ]
+  ],
+  [
+   "The stone house",
+   "The elevator building was made of rough-cut stone, with arches and a slate roof. It was designed to match the entrance to the Cloisters, the museum in the park. The station opened on September 10, 1932, and joined the National Register of Historic Places in 2005.",
+   [
+    "nps",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines, 2026",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "eph": [
+   "Ephemeral New York, The cliffside subway entrance, 2024",
+   "https://ephemeralnewyork.wordpress.com/2024/11/04/the-cliffside-subway-entrance-that-cuts-through-the-rockface-of-upper-manhattan"
+  ],
+  "wiki": [
+   "Wikipedia, 190th Street station",
+   "https://en.wikipedia.org/wiki/190th_Street_station"
+  ],
+  "nps": [
+   "National Register of Historic Places, 190th Street Subway Station, 2005",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000225.pdf"
+  ],
+  "aps": [
+   "American Physical Society, Victor Hess’s balloon flight, 2010",
+   "https://www.aps.org/apsnews/2010/04/hess-balloon-flight-cosmic-rays"
+  ]
+ }
+}

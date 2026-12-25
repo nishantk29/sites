@@ -1,0 +1,54 @@
+{
+ "id": "sub:216",
+ "story": [
+  [
+   "The name",
+   "Norman K. Freeman was a doctor who visited the sick at St. John’s College, now Fordham University. He later spent 20 years as clerk of the Bronx Board of Education. He lived on West Farms Road, and after he died a road close by was named for him.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Trains came first",
+   "The tracks here were finished before the subway tunnel that was meant to feed them. So on November 26, 1904, trains from the older elevated lines began using the station. Subway trains arrived on July 10, 1905.",
+   [
+    "sub",
+    "wiki"
+   ]
+  ],
+  [
+   "The turnaround",
+   "Some elevated trains kept coming for four more decades. At rush hour they ended their runs at Freeman Street and turned around just north of it. A track link in the South Bronx let them get here. It was abandoned on November 5, 1946.",
+   [
+    "wiki",
+    "sub"
+   ]
+  ],
+  [
+   "The El",
+   "The bright glass on the platforms is by Daniel Hauben, who lives in the Bronx. He has long been drawn to the size of the elevated tracks beside the buildings around them. His pictures from 2007 show Bronx streets with the trains overhead.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Freeman Triangle historical sign",
+   "https://www.nycgovparks.org/parks/freeman-triangle"
+  ],
+  "sub": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "https://www.nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Freeman Street station",
+   "https://en.wikipedia.org/wiki/Freeman_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, The El",
+   "https://mta.info/agency/arts-design/collection/the-el"
+  ]
+ }
+}

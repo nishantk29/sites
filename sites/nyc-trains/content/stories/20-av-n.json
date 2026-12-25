@@ -1,0 +1,42 @@
+{
+ "id": "sub:N06",
+ "story": [
+  [
+   "Steam trains first",
+   "The line here began in 1877 as a steam railroad called the New York and Sea Beach. By 1879 its trains reached a big hotel at Coney Island, the Sea Beach Palace. The subway line in its open trench replaced it, and this station opened on June 22, 1915.",
+   [
+    "sea"
+   ]
+  ],
+  [
+   "The empty middle",
+   "Four tracks run through the station, but trains normally use only the outer two. The middle pair was built for expresses. In 1967 a rush-hour train called the NX ran nonstop from 59th Street to Coney Island. Few people rode it, and it ended in 1968.",
+   [
+    "sea",
+    "wiki"
+   ]
+  ],
+  [
+   "A line in glass",
+   "Fourteen glass mosaics by David Storey line the platforms. The work, Sea City Spin, dates from 2019. Storey based it on the changing view from a Sea Beach train. Look for hints of backyard windows and sidewalk market stands in the bright shapes.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "sea": [
+   "nycsubway.org, BMT Sea Beach Line",
+   "https://www.nycsubway.org/wiki/BMT_Sea_Beach_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 20th Avenue station (BMT Sea Beach Line)",
+   "https://en.wikipedia.org/wiki/20th_Avenue_station_(BMT_Sea_Beach_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Sea City Spin",
+   "https://mta.info/agency/arts-design/collection/sea-city-spin"
+  ]
+ }
+}
