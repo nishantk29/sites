@@ -1,0 +1,50 @@
+{
+ "id": "sub:L08",
+ "story": [
+  [
+   "A line on its own",
+   "Trains began running here on June 30, 1924, between Sixth Avenue in Manhattan and Montrose Avenue in Brooklyn. The new line touched no other part of its company’s system. Workers built a special ramp from a Long Island Rail Road yard in Bushwick to get the subway cars into the tunnel.",
+   [
+    "wiki",
+    "nyt28"
+   ]
+  ],
+  [
+   "Matching the old tile",
+   "The river tunnel west of here flooded in Superstorm Sandy in 2012. The repair job also gave this station more stairs and new elevators, which opened in August 2020. New walls got copies of the 1924 mosaic band, and you can see the lines where old tile meets new.",
+   [
+    "mta20",
+    "era"
+   ]
+  ],
+  [
+   "Sun and moon",
+   "Marcel Dzama’s mosaics from 2021 show a golden sun and a blue moon over dancers and odd characters. A Walt Whitman poem about crossing the East River by ferry gave Dzama the idea. Look for the Brooklyn gangster Bugsy Siegel and Jonathan Williams, whom the MTA calls the founder of Williamsburg.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Bedford Avenue station",
+   "https://en.wikipedia.org/wiki/Bedford_Avenue_station"
+  ],
+  "nyt28": [
+   "The New York Times, Celebrate Opening of New B. M. T. Line, 1928",
+   "https://www.nytimes.com/1928/07/15/archives/celebrate-opening-of-new-b-m-t-line-officials-and-civic-association.html"
+  ],
+  "mta20": [
+   "MTA, new station improvements at Bedford Av, 2020",
+   "https://www.mta.info/press-release/mta-officials-announce-new-station-improvements-at-the-bedford-av-l-station"
+  ],
+  "era": [
+   "Electric Railroaders' Association, The Bulletin, November 2020",
+   "https://erausa.org/pdf/bulletin/2020s/2020/2020-11-bulletin.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, No Less Than Everything Comes Together",
+   "https://mta.info/agency/arts-design/collection/no-less-than-everything-comes-together"
+  ]
+ }
+}

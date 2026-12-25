@@ -1,0 +1,42 @@
+{
+ "id": "sub:124",
+ "story": [
+  [
+   "Older than Lincoln Center",
+   "This is one of the 28 stations that opened with the first subway on October 27, 1904. Lincoln Center did not exist yet. Its name was added to the station later.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Spot the fakes",
+   "The wall plaques marked “LC” look as if they came with the station. They were made during the rebuilding that began in 1996, in the style of the 1904 originals. The letters give them away, because they stand for Lincoln Center.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Divas on the platform",
+   "Nancy Spero filled the walls with 22 glass mosaic panels, dated 2001. They show women from myths, old art and modern life. An opera singer appears again and again, so she seems to move as you pass. Elsewhere there are athletes and musicians.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 66th Street-Lincoln Center station",
+   "https://en.wikipedia.org/wiki/66th_Street%E2%80%93Lincoln_Center_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Artemis, Acrobats, Divas and Dancers",
+   "https://mta.info/agency/arts-design/collection/artemis-acrobats-divas-and-dancers"
+  ]
+ }
+}

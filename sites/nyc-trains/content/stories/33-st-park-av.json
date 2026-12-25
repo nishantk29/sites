@@ -1,0 +1,46 @@
+{
+ "id": "sub:632",
+ "story": [
+  [
+   "Eagles on the walls",
+   "Clay eagles have watched over these platforms since 1904. Each holds a shield with the number 33. They stand for the 71st Regiment Armory, a soldiers’ building at Park Avenue and 33rd Street. The city made the station’s original walls a landmark in 1979.",
+   [
+    "lpc",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "The missing armory",
+   "The first armory on the corner was built in 1892 and burned down ten years later. A second was finished about a year after the subway opened. It is gone too, and an office tower at 3 Park Avenue stands there. The eagles are still in their first places.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Bronze lassos",
+   "Fourteen loops of thick bronze curl around the columns. James Garvey made them by hand in 1997 at his forge in Harlem, and said they look like a rope trick from an old Will Rogers film. You can lean on some of them and hold on to others.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "NYC Landmarks Preservation Commission, IRT Subway System Underground Interior, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, 33rd Street Eagles",
+   "https://forgotten-ny.com/2015/07/33rd-street-eagles"
+  ],
+  "wiki": [
+   "Wikipedia, 33rd Street station (IRT Lexington Avenue Line)",
+   "https://en.wikipedia.org/wiki/33rd_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Lariat Seat Loops",
+   "https://mta.info/agency/arts-design/collection/lariat-seat-loops"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "sub:239",
+ "story": [
+  [
+   "The name",
+   "This was plain Franklin Avenue for 100 years. On October 1, 2020, the MTA added the name of nearby Medgar Evers College. The college is named for a civil rights leader who was murdered in Mississippi by white supremacists.",
+   [
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "The letter F",
+   "The station opened on August 23, 1920, when the subway was extended from Atlantic Avenue to Utica Avenue. The tile band on the platform walls dates from then. Look for the letter F, for Franklin.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Where trains get stuck",
+   "Just east of here, four lines cross paths. The 2 and 5 trains turn south, while the 3 and 4 go straight. Trains often stop and wait their turn. Officials called it a problem as far back as 1967, and the MTA is now designing a fix.",
+   [
+    "streets",
+    "goth",
+    "fut"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA, MTA officially renames two Brooklyn subway stations, 2020",
+   "https://www.mta.info/press-release/mta-officially-renames-two-brooklyn-subway-stations"
+  ],
+  "wiki": [
+   "Wikipedia, Franklin Avenue–Medgar Evers College station",
+   "https://en.wikipedia.org/wiki/Franklin_Avenue%E2%80%93Medgar_Evers_College_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "streets": [
+   "Streetsblog NYC, MTA to finally untangle Brooklyn pinch point, 2025",
+   "https://nyc.streetsblog.org/2025/06/03/mta-to-finally-untangle-notorious-brooklyn-subway-pinch-point"
+  ],
+  "goth": [
+   "Gothamist, a dreaded subway bottleneck, 2024",
+   "https://gothamist.com/news/central-brooklyn-subway-bottleneck-grinds-trains-to-a-halt"
+  ],
+  "fut": [
+   "MTA, Eliminating Bottlenecks, 2026",
+   "https://future.mta.info/documents/eliminating-bottlenecks-speeding-up-your-ride.pdf"
+  ]
+ }
+}

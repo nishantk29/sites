@@ -13,7 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire((process.env.PW_DIR || ROOT) + '/');
 const pw = require('playwright');
 // Sites served straight from public/. A new one goes here with its main button.
-const SITES = { 'sites/battles': '.nk-btn--primary' };
+const SITES = { 'sites/battles': '.nk-btn--primary', 'sites/over-the-line': '.nk-btn--primary' };
 const GAME = '.f-home__actions button, .f-home__actions a, .f-home__continue';
 const KNOWN = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/first-screen-known.json'), 'utf8'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };

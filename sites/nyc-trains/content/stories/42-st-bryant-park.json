@@ -1,0 +1,50 @@
+{
+ "id": "sub:D16",
+ "story": [
+  [
+   "The name",
+   "The land above was once called Reservoir Square, after the Croton Reservoir next door. On May 12, 1884, the city renamed it Bryant Park for William Cullen Bryant, a poet and newspaper editor. The library now stands where the reservoir was.",
+   [
+    "lpc",
+    "parks",
+    "bp"
+   ]
+  ],
+  [
+   "The long passageway",
+   "A passageway 35 feet wide, with plain white tiles, once let people walk underground from here to Herald Square. In its last years it had a serious crime problem, and only about 400 people used it each day. It closed in March 1991.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Roots and burrows",
+   "The passage to the 7 train is an artwork, Under Bryant Park, made by Samm Kunce in 2002. The walls show rock, tree roots and animal burrows, as if you could see into the ground. Lines from Ovid, James Joyce and Mother Goose appear among them.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Bryant Park report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0879.pdf"
+  ],
+  "bp": [
+   "Bryant Park Corporation, park history",
+   "https://bryantpark.org/the-park/history"
+  ],
+  "parks": [
+   "NYC Parks, Before They Were Parks",
+   "https://www.nycgovparks.org/about/history/before-they-were-parks/manhattan"
+  ],
+  "wiki": [
+   "Wikipedia, 42nd Street-Bryant Park/Fifth Avenue station",
+   "https://en.wikipedia.org/wiki/42nd_Street%E2%80%93Bryant_Park/Fifth_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Under Bryant Park",
+   "https://mta.info/agency/arts-design/collection/under-bryant-park"
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 // "Roles in this game": a static explanation of the setup, the same for every viewer in every phase.
 // Built from ROLES + roleList(). No names, no ids, nothing about who holds what or what has happened.
+import { court } from './art.js';
 import { ROLES, SIDES, roleList, cleanSettings, MIN_PLAYERS, MAX_PLAYERS } from './rules.js';
 
 const TITLES = { good: 'Loyal', evil: 'Evil' };
@@ -39,8 +40,8 @@ export function rolesSheetBody(info, esc, glyph) {
 // table's mode and the phone's seat (a phone that holds a card says "See my role"), never on which role it holds.
 export const rolesButtonLabel = (v) => (v.game?.appRoles && v.me && !v.me.watch && !v.me.phoneless ? 'See my role' : 'Close');
 export function rolesPanelHtml(info, esc, glyph, buttonLabel) {
-  const intro = `${info.seats} players. Every phone shows this same list.`;
-  return `<section class="stage roles-panel" aria-labelledby="rp-h"><h1 class="phase-title" id="rp-h" tabindex="-1">Roles in this game</h1><p class="rp-sub">${esc(intro)}</p>${rolesSheetBody(info, esc, glyph)}
-    <p class="muted rp-foot">This is what’s in the game, not who has what.</p>
-    <div class="sticky-act"><button type="button" class="f-btn f-btn--primary" data-a="rolesSeen">${esc(buttonLabel)}</button></div></section>`;
+  const shields = (info.groups || []).flatMap((g) => g.roles.map((r) => ({ side: g.side, icon: glyph(r.icon), name: esc(r.name), note: r.count > 1 ? `×${r.count}` : '' })));
+  return `<section class="field is-roles" data-mk="field"><div class="scene"><h1 class="phase-title" id="rp-h" tabindex="-1">Roles in this game</h1><p class="say">${info.seats} players. Every phone shows this same list.</p></div>${court(shields, 'Roles')}</section>
+    <div class="rest" data-mk="rest"><section class="stage roles-panel" aria-labelledby="rp-h"><div class="sticky-act dock"><button type="button" class="f-btn f-btn--primary" data-a="rolesSeen">${esc(buttonLabel)}</button></div>${rolesSheetBody(info, esc, glyph)}
+    <p class="muted rp-foot">This is what’s in the game, not who has what.</p></section></div>`;
 }

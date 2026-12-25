@@ -1,0 +1,53 @@
+{
+ "id": "sub:122",
+ "story": [
+  [
+   "Old and new walls",
+   "Two ages of tile meet on these platforms. The station opened on October 27, 1904, as one of the subway’s first 28. In the late 1950s the platforms were made longer, and most of the walls were covered in plain cream tile with a pink stripe.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "What survived",
+   "The best of the 1904 walls are near the turnstiles. Tile bands climb the wall like columns, each with a white “79” on a green panel. The plaques at the top show a pair of cornucopias, the curved horns that stand for plenty.",
+   [
+    "nrhp",
+    "nut",
+    "lpc",
+    "fny"
+   ]
+  ],
+  [
+   "Protected",
+   "The city has made the old parts of the station a landmark. The mosaics, the plaques and the brick at the bottom of the walls are all included. In 2004, the station also joined the National Register of Historic Places.",
+   [
+    "nrhp",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 79th Street station (IRT Broadway–Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/79th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, 79 Street (1)",
+   "https://subwaynut.com/irt/79n1/index.php"
+  ],
+  "nrhp": [
+   "National Register of Historic Places, 79th Street Subway Station (IRT), 2004",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001018.pdf"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, IRT Subway System Underground Interior",
+   "https://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, The original 28 subway stations, part 2",
+   "https://forgotten-ny.com/2006/01/the-original-28-part-2-a-look-at-the-artwork-from-the-nycs-first-28-stations-opened-october-27-1904"
+  ]
+ }
+}

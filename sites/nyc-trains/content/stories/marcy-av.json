@@ -1,0 +1,67 @@
+{
+ "id": "sub:M16",
+ "story": [
+  [
+   "The name",
+   "Marcy Avenue is named for William Learned Marcy. In the 1800s he was a governor of New York and a United States senator. He also served as the country’s secretary of war and later as secretary of state.",
+   [
+    "stoner",
+    "eagle"
+   ]
+  ],
+  [
+   "Before the bridge",
+   "The station opened on June 25, 1888, 15 years before the Williamsburg Bridge. Trains went on down Broadway in Brooklyn, toward the ferry to Manhattan. After tracks opened on the bridge in 1908, trains turned here to cross the river.",
+   [
+    "wiki",
+    "nycs",
+    "bridge"
+   ]
+  ],
+  [
+   "The leftover track bed",
+   "Trains to the ferry stopped in 1916, and their elevated line was torn down in 1940. A short piece was left standing. It runs straight ahead just west of the station, where today’s trains curve toward the bridge.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Windows on space",
+   "The colored glass in the platform walls is “Space Odyssey,” made by Ellsworth Ausby in 2004. There are eight sets of three windows, filled with swirling shapes. Ausby liked the idea of the Earth as a train, carrying its passengers through space.",
+   [
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "stoner": [
+   "Brownstoner, How Marcy Avenue Got Its Name",
+   "https://www.brownstoner.com/history/bed-stuy-brooklyn-marcy-avenue-name-history-origins/"
+  ],
+  "eagle": [
+   "Brooklyn Eagle, Take a stroll on Marcy Avenue",
+   "https://brooklyneagle.com/76191/take-a-stroll-on-marcy-avenue-part-two"
+  ],
+  "wiki": [
+   "Wikipedia, Marcy Avenue station",
+   "https://en.wikipedia.org/wiki/Marcy_Avenue_station"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "bridge": [
+   "Library of Congress, The Williamsburg Bridge",
+   "https://www.loc.gov/item/today-in-history/december-19"
+  ],
+  "fny": [
+   "Forgotten New York, Remnants of long-gone elevated lines",
+   "https://forgotten-ny.com/2001/02/the-new-york-stubways-remnants-of-long-gone-elevated-lines"
+  ],
+  "mta": [
+   "MTA Arts & Design, Space Odyssey",
+   "https://www.mta.info/agency/arts-design/collection/space-odyssey"
+  ]
+ }
+}

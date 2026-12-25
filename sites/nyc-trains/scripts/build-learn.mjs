@@ -1,4 +1,4 @@
-// Writes public/learn/ from content/. Run `npm run learn` after editing content; test/unit/learn.test.js fails on drift.
+// Writes public/learn/ and src/data/station-pages.json from content/. Run `npm run learn` after editing content; test/unit/learn.test.js fails on drift.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -7,12 +7,18 @@ import { CHECKED, SOURCES, GROUPS } from '../content/trains.mjs';
 import { CHAPTERS, SOURCES as CHAPTER_SOURCES } from '../content/chapters.mjs';
 import { car, glaze } from './learn/tiles.mjs';
 import { lirrModel } from '../public/learn/which-train.js';
-import timesSq from '../content/stations/times-sq.mjs';
-import grandCentral from '../content/stations/grand-central.mjs';
-import unionSq from '../content/stations/union-sq.mjs';
+import { tileOf } from '../src/lib/station-page.js';
 
-export const STATIONS = [timesSq, grandCentral, unionSq];
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (file) => JSON.parse(fs.readFileSync(path.join(APP, file), 'utf8'));
+
+// Every subway stop: its facts from content/station-facts.json, and its story where content/stories/<slug>.json has one.
+const routesOf = new Map(read('public/data/stations.json').stations.map((s) => [s.id, s.routes]));
+export const STATIONS = read('content/station-facts.json').map((s) => {
+  const file = `content/stories/${s.slug}.json`;
+  const told = fs.existsSync(path.join(APP, file)) ? read(file) : null;
+  return { ...s, routes: routesOf.get(s.id) || [], ...(told ? { story: told.story, sources: told.sources } : {}) };
+});
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const link = ([label, url]) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`;
 
@@ -86,30 +92,38 @@ ${sourceList([...new Set(c.sections.flatMap((x) => x[2]))], CHAPTER_SOURCES)}`;
 }
 
 // keep "42 St" on one line
-const whole = (name) => name.replace(/ (St|Sq)$/, '&nbsp;$1');
-const sign = (s) => `<div class="sign" style="--tile:${s.tile}"><h1>${whole(s.name)}</h1></div>`;
+const whole = (name) => esc(name).replace(/ (St|Sq)$/, '&nbsp;$1');
 
-function stationPage(s) {
-  const body = `${sign(s)}
-<p class="station__facts">Trains: ${s.lines}. Opened ${s.opened}.</p>
-<p><a class="nk-btn nk-btn--primary" href="/#map">See live trains</a></p>
-<div class="story">${s.story.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('\n')}</div>
-${sourceList([...new Set(s.story.flatMap((x) => x[2]))], s.sources)}`;
-  return page({ title: s.name, description: `How ${s.name} got its name, when it opened and what is on its walls.`, body, current: '' });
-}
+const BOROUGHS = ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'];
+const trainsOf = (s) => [...new Set(s.platforms.flatMap((p) => p.trains.split(' ')))].join(' ');
 
 function stationsPage() {
-  const body = `<div class="learn-hero"><h1>Station stories</h1><p>Three stations so far. A station gets a story here once there is a real one, with sources.</p></div>
-<ul class="signs">${STATIONS.map((s) => `<li><a class="sign" style="--tile:${s.tile}" href="/learn/stations/${s.slug}"><span>${whole(s.name)}</span></a></li>`).join('')}</ul>`;
-  return page({ title: 'Station stories', description: 'The history behind New York stations.', body, current: '/learn/stations/' });
+  const told = STATIONS.filter((s) => s.story);
+  const busiest = told.filter((s) => s.rank <= 9 && s.id !== 'sub:A27').sort((a, b) => a.rank - b.rank).slice(0, 6);
+  const row = (s) => `<li><a href="/learn/stations/${s.slug}">${whole(s.name)} <small>${trainsOf(s)}${s.story ? ', story' : ''}</small></a></li>`;
+  const group = (b) => {
+    const here = STATIONS.filter((s) => s.borough === b).sort((x, y) => x.name.localeCompare(y.name, 'en', { numeric: true }));
+    return `<details class="stops"><summary>${b === 'Bronx' ? 'The Bronx' : b} <small>${here.length} stops</small></summary><ul>${here.map(row).join('')}</ul></details>`;
+  };
+  const body = `<div class="learn-hero"><h1>Every subway stop</h1><p>Find out when a stop opened, which trains stop there and what art is on its walls. ${told.length} of the ${STATIONS.length} have a story too, and more are coming.</p></div>
+<label class="stop-find" hidden>Find a stop<input type="search" autocomplete="off" enterkeyhint="search" placeholder="Bedford Av"></label>
+<p class="note stop-none" role="status"></p>
+<ul class="signs stops-busy">${busiest.map((s) => `<li><a class="sign" style="--tile:${tileOf(s)}" href="/learn/stations/${s.slug}"><span>${whole(s.name)}</span></a></li>`).join('')}</ul>
+${BOROUGHS.map(group).join('\n')}
+<script type="module" src="/learn/find.js"></script>`;
+  return page({ title: 'Every subway stop', description: 'The history of every New York subway stop: when it opened, who built it and what is on its walls.', body, current: '/learn/stations/' });
 }
+
+// The shell src/lib/station-page.js fills in for one stop.
+const stationShell = () => page({ title: '{{title}}', description: '{{about}}', body: '<!--station-->', current: '' });
+const stationData = () => `{"checked":${JSON.stringify(CHECKED)},"stations":[\n${STATIONS.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`;
 
 function indexPage() {
   const door = (href, label, art) => `<a class="door" href="${href}">${car(artOf(art), { hero: true })}<span>${label}</span></a>`;
   const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>Read about the trains, who runs them, how the subway was built and where station names come from.</p></div>
 <div class="doors">${door('/learn/trains', 'The trains', 'r211')}
 ${CHAPTERS.map((c) => door(`/learn/${c.slug}`, c.title, c.door || c.art)).join('\n')}
-${door('/learn/stations/', 'Station stories', 'redbird')}
+${door('/learn/stations/', 'Every subway stop', 'redbird')}
 ${door('/', 'Live times', 'r188')}</div>`;
   return page({ title: 'Learn', description: 'The trains and stations of New York, explained.', body, current: '/learn/' });
 }
@@ -120,11 +134,12 @@ export function pages() {
     'public/learn/trains.html': trainsPage(),
     ...Object.fromEntries(CHAPTERS.map((c) => [`public/learn/${c.slug}.html`, chapterPage(c)])),
     'public/learn/stations/index.html': stationsPage(),
-    ...Object.fromEntries(STATIONS.map((s) => [`public/learn/stations/${s.slug}.html`, stationPage(s)])),
+    'public/learn/station.html': stationShell(),
+    'src/data/station-pages.json': stationData(),
   };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   for (const [file, html] of Object.entries(pages())) fs.writeFileSync(path.join(APP, file), html);
-  console.log('wrote public/learn');
+  console.log('wrote public/learn and src/data/station-pages.json');
 }

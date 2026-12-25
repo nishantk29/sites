@@ -1,0 +1,55 @@
+{
+ "id": "sub:G21",
+ "story": [
+  [
+   "The name",
+   "Queens Plaza was laid out in 1909, when the Queensboro Bridge opened, to connect the bridge to the streets of Queens. The elevated station overhead came first and took the bridge’s name, Queensboro Plaza. This one, built under the plaza years later, is called Queens Plaza.",
+   [
+    "fny",
+    "wplaza"
+   ]
+  ],
+  [
+   "A giant station",
+   "By March 1932, the station was built but had no trains. A real estate official said it was nearly 1,000 feet long and one of the largest in the city. It opened on August 19, 1933. For six years it was the first stop in Queens on the line from Manhattan.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Look up",
+   "The mosaics by Ellen Harvey, from 2005, show what you would see if you stood above the station and looked at the sky. The skyline is a thin strip along the bottom. The sun marks the place where the World Trade Center stood. Harvey hoped the pictures would help riders find their way.",
+   [
+    "art",
+    "qc"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Flushing Line Centennial, Part 1",
+   "https://forgotten-ny.com/2017/04/flushing-line-centennial-part-1"
+  ],
+  "wplaza": [
+   "Wikipedia, Queens Plaza",
+   "https://en.wikipedia.org/wiki/Queens_Plaza_(New_York_City)"
+  ],
+  "nyt": [
+   "The New York Times, March 20, 1932",
+   "https://nytimes.com/1932/03/20/archives/queensboro-plaza-busy-civic-centre-realty-official-considers-it-the.html"
+  ],
+  "wiki": [
+   "Wikipedia, Queens Plaza station",
+   "https://en.wikipedia.org/wiki/Queens_Plaza_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Look Up, Not Down",
+   "https://mta.info/agency/arts-design/collection/look-up-not-down"
+  ],
+  "qc": [
+   "Queens Chronicle, on subway art, 2008",
+   "https://www.qchron.com/qboro/stories/explore-queens-subway-art-scene/article_65cd43a9-a381-5616-acbe-943d4301f9a1.html"
+  ]
+ }
+}

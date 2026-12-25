@@ -1,0 +1,63 @@
+{
+ "id": "sub:F18",
+ "story": [
+  [
+   "Eighty feet down",
+   "York Street is the first stop in Brooklyn after the F goes under the East River. It sits about 80 feet down. Workers built the station the same way as the river tunnel, by putting together big cast iron rings. It opened on April 9, 1936.",
+   [
+    "study",
+    "amny",
+    "nycs"
+   ]
+  ],
+  [
+   "A bridge comes through",
+   "The Manhattan Bridge passes right over the station, and part of it comes down inside. Six of the piers that hold up the bridge stand on the platform. Many more are in the ground nearby.",
+   [
+    "study"
+   ]
+  ],
+  [
+   "One way out",
+   "There is only one way out, at the north end, up a long sloping passage. A second entrance was planned when the station was built, and never made. In 2022, the MTA said a full new entrance would cost $420 million to $450 million.",
+   [
+    "study",
+    "stoner"
+   ]
+  ],
+  [
+   "The entrance building",
+   "The street entrance is a small brick building at York and Jay Streets, in the Art Deco style. It was put up along with the subway. The ventilation tower for the river tunnel stands on the same spot.",
+   [
+    "dumbo",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "study": [
+   "MTA, York Street Station Constructability Study, 2022",
+   "https://www.amny.com/wp-content/uploads/2022/06/York-Street-Station-Additional-Entrance-2022-06-16.pdf"
+  ],
+  "amny": [
+   "amNewYork, Second entrance for York Street, 2022",
+   "https://www.amny.com/nyc-transit/york-street-second-entrance-brooklyn-subway"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 6th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_6th_Avenue_Line"
+  ],
+  "stoner": [
+   "Brownstoner, York Street subway stop, 2016",
+   "https://www.brownstoner.com/neighborhood/dumbo/york-street-subway-stop-brooklyn-dumbo-one-exit"
+  ],
+  "dumbo": [
+   "National Register of Historic Places, DUMBO Industrial District, 2000",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/00001151.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, York Street station (IND Sixth Avenue Line)",
+   "https://en.wikipedia.org/wiki/York_Street_station_(IND_Sixth_Avenue_Line)"
+  ]
+ }
+}

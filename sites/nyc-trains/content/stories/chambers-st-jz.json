@@ -1,0 +1,47 @@
+{
+ "id": "sub:M21",
+ "story": [
+  [
+   "Under a city building",
+   "This station and the Municipal Building above it were planned together. The building’s deep foundations were placed so they would miss the platforms. Trains began running here on August 4, 1913, and for years this was the end of the line for many trains from Brooklyn.",
+   [
+    "wiki",
+    "brennan"
+   ]
+  ],
+  [
+   "The closed platforms",
+   "The station once had five platforms. In 1931 the tracks were extended south, so trains no longer had to end their trips here. The center platform and both side platforms closed. Workers destroyed the western one in the early 1960s to make room for the station next door.",
+   [
+    "wiki",
+    "nps"
+   ]
+  ],
+  [
+   "Bridges on the tiles",
+   "Look across the tracks to the old eastern platform. Its wall has T-shaped plaques of the Brooklyn Bridge. The subway was meant to link up with tracks on that bridge, but the connection was never built. The plaques show the bridge’s vertical cables and leave out the diagonal ones.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Brooklyn Bridge-City Hall/Chambers Street station",
+   "https://en.wikipedia.org/wiki/Brooklyn_Bridge%E2%80%93City_Hall/Chambers_Street_station"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Chambers St closed platforms",
+   "https://www.columbia.edu/~brennan/abandoned/chambers.html"
+  ],
+  "nps": [
+   "National Register of Historic Places, Chambers Street Subway Station, 2005",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000669.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, Chambers Street BMT station, 2015",
+   "https://forgotten-ny.com/2015/01/chambers-street-bmt-station-city-hall"
+  ]
+ }
+}

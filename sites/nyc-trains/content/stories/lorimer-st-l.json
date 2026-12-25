@@ -1,0 +1,55 @@
+{
+ "id": "sub:L10",
+ "story": [
+  [
+   "The name",
+   "Lorimer was a middle name. In the 1830s, John and James Lorimer Graham sold building lots in this part of Brooklyn. Lorimer Street and Graham Avenue are both named after them, and each has its own stop on the L.",
+   [
+    "novelty",
+    "hist"
+   ]
+  ],
+  [
+   "A separate line",
+   "The station opened on June 30, 1924, on a new line from Sixth Avenue in Manhattan to Montrose Avenue in Brooklyn. The line did not connect to any other subway tracks. Workers had to bring the first train cars in down a temporary ramp at Montrose Avenue.",
+   [
+    "nyt",
+    "cars",
+    "wiki"
+   ]
+  ],
+  [
+   "Three old photographs",
+   "The three mosaics near the turnstiles are “Personal Choice #5” by Chloë Bass, made in 2023. They come from photographs of people in Williamsburg, taken in the 1960s, 1997 and 2005. One long sentence in metal letters runs across all three.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "novelty": [
+   "Novelty Theater, Historic street names in North Brooklyn",
+   "https://noveltytheater.net/content/historic-street-names-north-brooklyn-and-beyond"
+  ],
+  "hist": [
+   "Historic Greenpoint, Origins of Williamsburg street names",
+   "https://historicgreenpoint.wordpress.com/2015/03/29/origins-of-williamsburg-street-names"
+  ],
+  "nyt": [
+   "New York Times, Celebrate opening of subway link, July 1, 1924",
+   "https://nytimes.com/1924/07/01/archives/celebrate-opening-of-subway-link-civic-and-city-officials-ride-in.html"
+  ],
+  "cars": [
+   "nycsubway.org, BMT Canarsie Line car delivery",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line_Car_Delivery"
+  ],
+  "art": [
+   "MTA Arts & Design, Personal Choice #5",
+   "https://www.mta.info/agency/arts-design/collection/personal-choice-5"
+  ],
+  "wiki": [
+   "Wikipedia, BMT Canarsie Line",
+   "https://en.wikipedia.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}
