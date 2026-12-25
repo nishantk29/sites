@@ -1,0 +1,46 @@
+{
+ "id": "sub:D38",
+ "story": [
+  [
+   "The name",
+   "The street outside is really Gravesend Neck Road. It is one of the oldest roads in Brooklyn, and neighbors have long cut the name short. The “neck” was a strip of dry land with marsh around it, where the road once led.",
+   [
+    "fny23",
+    "fny12"
+   ]
+  ],
+  [
+   "Stairs to nowhere",
+   "Next to the subway entrance, an old staircase climbs to a blocked opening. It led to another Neck Road station, on a Long Island Rail Road line to Manhattan Beach that ran beside this one. Racetrack crowds had filled its trains. The state outlawed betting on horses, business fell, and passenger service ended in 1924.",
+   [
+    "fny12",
+    "wiki"
+   ]
+  ],
+  [
+   "Morning light",
+   "On the stairs to the southbound platform, sun and tree shadows seem to fall across the wall at any hour. They are painted on. Mary Temple made the scene in 2011 from hand-glazed tiles, cut into small angled pieces. She wanted riders to notice it slowly, over many trips.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny23": [
+   "Forgotten New York, Gravesend Neck Road, 2023",
+   "https://forgotten-ny.com/2023/07/gravesend-neck-road"
+  ],
+  "fny12": [
+   "Forgotten New York, Neck Road station, 2012",
+   "https://forgotten-ny.com/2012/02/neck-road-station-brooklyn"
+  ],
+  "wiki": [
+   "Wikipedia, Neck Road station",
+   "https://en.wikipedia.org/wiki/Neck_Road_station"
+  ],
+  "art": [
+   "MTA Arts & Design, West Wall, East Light, Morning",
+   "https://mta.info/agency/arts-design/collection/west-wall-east-light-morning"
+  ]
+ }
+}

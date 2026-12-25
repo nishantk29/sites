@@ -1,0 +1,47 @@
+{
+ "id": "sub:D08",
+ "story": [
+  [
+   "Up or down",
+   "Riders can go down into this station from the Grand Concourse, or climb up into it from 174th Street. The Concourse crosses a deep valley here, so its builders carried it over the side streets on bridges. The arch above 174th Street was finished in 1909.",
+   [
+    "fny",
+    "nyrej"
+   ]
+  ],
+  [
+   "A subway on a bridge",
+   "The subway came later and opened on July 1, 1933. Its tunnel runs inside the high ground under the Concourse and passes over both 174th and 175th Streets. The Cross Bronx Expressway goes underneath the station too.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Four seasons",
+   "Roy Secord takes long, quiet walks in nature all through the year. He turned the colors he saw into Bronx Seasons Everchanging, a set of bright mosaics and tiles for spring, summer, fall and winter. The work arrived in 2018, the year the station closed from August to December for repairs.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Grand Concourse arches, 2021",
+   "https://forgotten-ny.com/2021/11/grand-concourse-arches"
+  ],
+  "nyrej": [
+   "New York Real Estate Journal, on the station's rebuilding, 2019",
+   "https://nyrej.com/urbahn-architects-citnalta-forte-haks-modernize-subway-stations"
+  ],
+  "wiki": [
+   "Wikipedia, 174th-175th Streets station",
+   "https://en.wikipedia.org/wiki/174th%E2%80%93175th_Streets_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Bronx Seasons Everchanging",
+   "https://mta.info/agency/arts-design/collection/bronx-seasons-everchanging"
+  ]
+ }
+}

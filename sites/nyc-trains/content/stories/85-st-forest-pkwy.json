@@ -1,0 +1,55 @@
+{
+ "id": "sub:J16",
+ "story": [
+  [
+   "The name",
+   "Forest Parkway was once a small suburb inside Woodhaven. Dean Alvord bought the land in the late 1890s, laid out a wide street up to Forest Park and began selling plots in 1900. People said they lived “in” Forest Parkway. Within 15 years the name meant only the street.",
+   [
+    "qns",
+    "qns2"
+   ]
+  ],
+  [
+   "The missing exit",
+   "When trains began stopping here on May 28, 1917, the station was called simply Forest Parkway. “85th Street” joined the name in 1966. Later the stairs to Forest Parkway were taken away. The only way out now is at 85th Street.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Printed from scraps",
+   "Heejung Cho gathered scraps of wood, some of them from around Woodhaven, and used them to make prints in bright colors. She fitted the prints together like a puzzle to form made-up landscapes. In 2025 they went up on the platforms as six glass murals, called Perspective. The station was being rebuilt at the time.",
+   [
+    "art",
+    "qc"
+   ]
+  ]
+ ],
+ "sources": {
+  "qns": [
+   "QNS, 125 years of Forest Parkway, April 2025",
+   "https://qns.com/2025/04/early-days-forest-parkway-woodhaven-neighborhood"
+  ],
+  "qns2": [
+   "QNS, Forest Parkway's history, October 2025",
+   "https://qns.com/2025/10/forest-parkway-history-woodhaven-our-neighborhood"
+  ],
+  "wiki": [
+   "Wikipedia, 85th Street-Forest Parkway station",
+   "https://en.wikipedia.org/wiki/85th_Street%E2%80%93Forest_Parkway_station"
+  ],
+  "nycs": [
+   "nycsubway.org, Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Perspective",
+   "https://www.mta.info/agency/arts-design/collection/perspective"
+  ],
+  "qc": [
+   "Queens Chronicle, on the station work, August 2025",
+   "https://www.qchron.com/editions/queenswide/station-construction-nears-the-finish-line/article_c8092631-ecd6-5284-8ea1-de8e73c942b0.html"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "sub:702",
+ "story": [
+  [
+   "The name",
+   "The real Willets Point is about three miles away, by Fort Totten. The station took its name from Willets Point Boulevard and dropped the last word in the 1960s. Shea Stadium had opened next door in 1964, and the stop became Willets Point-Shea Stadium.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Two World’s Fairs",
+   "The first station opened on May 7, 1927, as a small local stop. It was rebuilt much larger for the World’s Fair of 1939. On the first day of the fair, 110,689 people came through. The wooden platforms gave way to concrete before the next fair, in 1964.",
+   [
+    "wiki",
+    "museum"
+   ]
+  ],
+  [
+   "No Citi on the sign",
+   "The Mets moved to Citi Field in 2009. Citigroup had agreed to pay $400 million to have its name on the ballpark. The subway wanted a fee to put the name on the station too, and nobody would pay it. So the signs say only Mets-Willets Point.",
+   [
+    "nyt",
+    "nyt2"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Mets-Willets Point station",
+   "https://en.wikipedia.org/wiki/Mets%E2%80%93Willets_Point_station_(IRT_Flushing_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Mets-Willets Point, 2021",
+   "https://forgotten-ny.com/2021/04/mets-willets-point-station"
+  ],
+  "museum": [
+   "New York Transit Museum, World's Fair tour guide, 2024",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2024/04/Worlds-Fair-Tour-Guide.pdf"
+  ],
+  "nyt": [
+   "The New York Times, on the station's name, March 2009",
+   "https://nytimes.com/2009/03/12/nyregion/12shea.html"
+  ],
+  "nyt2": [
+   "The New York Times, on station naming rights, June 2009",
+   "https://www.nytimes.com/2009/06/24/nyregion/24naming.html"
+  ]
+ }
+}

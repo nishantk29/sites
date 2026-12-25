@@ -1,0 +1,56 @@
+{
+ "id": "sub:F30",
+ "story": [
+  [
+   "Mr. Culver's railroad",
+   "This part of the F is still called the Culver line, after Andrew Culver. He opened a steam railroad down this avenue in 1875 to carry people to Coney Island. The avenue was named Gravesend Avenue then. It is McDonald Avenue now.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Open at 3 a.m.",
+   "The railroad’s trains were later lifted off the street. The elevated station opened at 3 a.m. on March 16, 1919, along with the line from Ninth Avenue to Kings Highway.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The express years",
+   "18 Av was built as an express station, with a third track in the middle. It had rush hour express service from 1968 to 1987. It stopped so that major repairs could be made, and the MTA has not brought it back.",
+   [
+    "study",
+    "nycs"
+   ]
+  ],
+  [
+   "People to sit with",
+   "The steel figures on the platforms double as seats. Julien Gardair made them in 2018 and based them on people from local history and people who live here now. He planned the work so that no material went to waste.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Culver Who?, 2023",
+   "https://forgotten-ny.com/2023/08/culver-who-midwood"
+  ],
+  "wiki": [
+   "Wikipedia, 18th Avenue station",
+   "https://en.wikipedia.org/wiki/18th_Avenue_station_(IND_Culver_Line)"
+  ],
+  "study": [
+   "MTA, Brooklyn F Express Study",
+   "https://www.mta.info/document/10191"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Culver Line",
+   "https://www.nycsubway.org/wiki/BMT_Culver_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, We are each others",
+   "https://www.mta.info/agency/arts-design/collection/we-are-each-others"
+  ]
+ }
+}
