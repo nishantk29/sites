@@ -631,12 +631,15 @@ export function create(canvas, army) {
       const cycle = mounted ? CYCLE.horse : CYCLE.foot;
       let standing = 0, bearer = null;
       const list = unit.all;
+      const lagPose = [null, null, null, null], lagWalk = [0, 0, 0, 0];
       for (const f of list) {
         const b = kinds[f.role || kind] || kinds.foot, role = f.role || 'line';
-        const lag = (f.luck % 0.37) * 0.9;                       // ragged lines: nobody sets off or stops at the same instant
-        const live = poseAt(unit.keys, Math.max(0, t - lag));
+        // Ragged lines: nobody sets off or stops at the same instant. Four delays a unit, each worked out once a frame.
+        const slot = Math.min(3, Math.floor((f.luck % 0.37) * 10.8)), lag = slot * 0.083;
+        if (!lagPose[slot]) { lagPose[slot] = { ...poseAt(unit.keys, Math.max(0, t - lag)) }; lagWalk[slot] = pathAt(paths[ui], Math.max(0, t - lag)); }
         const fallen = t >= f.falls, since = t - f.falls;
-        const p = fallen ? poseAt(unit.keys, f.falls) : live;
+        // Where a man fell does not change, so it is looked up once.
+        const p = fallen ? (f.fell || (f.fell = { ...poseAt(unit.keys, f.falls) })) : lagPose[slot];
         place(p, f.u, f.v, at);
         const spread = kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
         let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread, y = 0;
@@ -646,7 +649,7 @@ export function create(canvas, army) {
         const tint = [coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)), coat[1] * (0.9 + 0.2 * f.luck), coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1))];
         // Ranks step off one after another, like thread laid row on row; the order comes apart as a line breaks.
         const rankStep = foot && !fleeing ? f.v * 4.4 * (1 - Math.min(1, p.wild * 2.5)) : 0;
-        const st = PI2 * (pathAt(paths[ui], Math.max(0, t - lag)) / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
+        const st = PI2 * (lagWalk[slot] / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
         a1[0] = st;
         if (fallen) {
           const h = fall(since), pr = (p.a * Math.PI) / 180;
@@ -701,7 +704,8 @@ export function create(canvas, army) {
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
         if (foot && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
         else if (mounted && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
-        send_(b, x, height(x, z) + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
+        const ground = fallen ? (f.lies ?? (f.lies = height(x, z))) : height(x, z);
+        send_(b, x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
       // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
       if (unit.flag && standing / list.length > 0.2) {
