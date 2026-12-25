@@ -69,6 +69,8 @@ html:has(.bx-play){overflow:hidden;overscroll-behavior:none}
 .bx-sign[data-on]{opacity:1;transition-delay:var(--f-dur-med)}
 .bx-play[data-card] :is(.bx-sign,.bx-title,.bx-arrows,.bx-pause){visibility:hidden}
 
+@media (orientation:landscape){.bx-sign{bottom:auto;top:calc(var(--f-s3) + env(safe-area-inset-top));min-height:var(--f-btn-h);display:grid;place-items:center;padding-block:0;max-width:calc(100% - 2 * 15rem)}}
+
 /* arrows, for anyone who would rather tap than swipe */
 .bx-arrows{position:absolute;left:50%;bottom:calc(var(--f-s4) + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,58px);gap:var(--f-s1);touch-action:none}
 .bx-play[data-arrows][data-hands="touch"] .bx-arrows{display:grid}
@@ -78,6 +80,7 @@ html:has(.bx-play){overflow:hidden;overscroll-behavior:none}
 .bx-key .bx-icon{width:32px;height:32px}
 .bx-key--3{grid-area:1/2}.bx-key--2{grid-area:2/1}.bx-key--0{grid-area:2/3}.bx-key--1{grid-area:3/2}
 @media (orientation:portrait){
+  .bx-sign{bottom:calc(var(--f-s2) + env(safe-area-inset-bottom));padding-block:var(--f-s2)}
   .bx-play[data-arrows][data-hands="touch"] .bx-sign{bottom:calc(220px + env(safe-area-inset-bottom))}
   .bx-title{top:auto;bottom:calc(var(--f-s4) + env(safe-area-inset-bottom));padding:var(--f-s3) var(--f-s4)}
   .bx-title h1{font-size:var(--f-fs-h2)}
@@ -96,13 +99,14 @@ html:has(.bx-play){overflow:hidden;overscroll-behavior:none}
 .bx-mine .bx-mine__how{max-width:24ch;font-size:var(--f-fs-body);font-weight:var(--f-w-regular,400);line-height:1.4}
 .bx-play[data-card] .bx-mine{visibility:hidden}
 
-@media (orientation:landscape) and (max-height:30rem){.bx-title{padding:var(--f-s3) var(--f-s5)}.bx-title h1{font-size:var(--f-fs-h2)}.bx-title p{max-width:none;margin-top:var(--f-s1)}}
+@media (orientation:landscape) and (max-height:30rem){.bx-title{padding:var(--f-s3) var(--f-s5)}.bx-title h1{font-size:var(--f-fs-h2)}.bx-title p{max-width:none;margin-top:var(--f-s1)}.bx-sign{max-width:calc(100% - 2 * 7rem)}.bx-play[data-arrows][data-hands="touch"] :is(.bx-title,.bx-sign){left:calc(50% + 4rem);max-width:calc(100% - 17rem)}}
 
 /* ---- playing with friends ---- */
 .bx-friends section{display:grid;gap:var(--f-s3);width:min(28rem,100%);margin-top:var(--f-s5)}
 .bx-friends h2{margin:0;font-size:var(--f-fs-h2);line-height:1.1;letter-spacing:-.02em}
 @media (min-width:52rem){.bx-friends{grid-template-columns:1fr 1fr;column-gap:var(--f-s7)}.bx-friends h1{grid-column:1 / -1}.bx-friends section{align-content:start}}
 .bx-room{justify-items:stretch}
+.bx-room .rm-entry{max-width:28rem}
 .bx-settings{display:grid;gap:var(--f-s4)}
 .bx-field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-body)}
 .bx-field label,.bx-choose legend{font-weight:var(--f-w-bold);padding:0}

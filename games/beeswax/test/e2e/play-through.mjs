@@ -46,14 +46,14 @@ async function whole(name, size, touch) {
       for (;;) {
         const d = await page.evaluate(() => {
           const g = globalThis.beeswax;
-          for (let k = 0; k < 3000 && g.s.state === 'play'; k++) { const c = g.s.cleaners[0], w = window.bot(g.s); if (w >= 0 && w !== c.d && w !== window.asked) { window.asked = w; return g.turn(w); } g.step(1, k % 60 === 0); if (c.want !== window.asked) window.asked = -1; }
+          for (let k = 0; k < 3000 && g.s.state === 'play'; k++) { const c = g.s.cleaners[0], w = window.bot(g.s); if (w >= 0 && w !== c.d && w !== window.asked) { window.asked = w; return g.turn(w); } g.step(1, false); if (c.want !== window.asked) window.asked = -1; }
           return -1;
         });
         if (d < 0) break; await steer(d); turns++; await page.evaluate(() => globalThis.beeswax.step(1, false));
-        if (half && await page.evaluate(() => globalThis.beeswax.s.left * 2 < globalThis.beeswax.f.polish.length)) { half = false; await page.evaluate(() => globalThis.beeswax.step(1)); await shot(`${f.id}-half`); }
+        if (half && await page.evaluate(() => globalThis.beeswax.s.left * 2 < globalThis.beeswax.f.polish.length)) { half = false; await page.evaluate(() => { for (let k = 0; k < 3; k++) globalThis.beeswax.step(0, 40); }); await shot(`${f.id}-half`); }
       }
       end = await page.evaluate(() => { const { s } = globalThis.beeswax; return { won: s.state === 'won', time: s.t, used: s.used, hands: document.querySelector('.bx-play').dataset.hands }; });
-      await page.evaluate(() => { for (let i = 0; i < 24; i++) globalThis.beeswax.step(8, i > 20); }); await page.waitForSelector('.bx-card:not([hidden])');
+      await page.evaluate(() => { for (let i = 0; i < 24; i++) globalThis.beeswax.step(8, i > 22); }); await page.waitForSelector('.bx-card:not([hidden])');
       if (!end.won) await press('.bx-card .f-btn--primary');
     }
     assert.ok(end.won, `${name}: ${f.name}`); assert.equal(end.hands, touch ? 'touch' : 'keys'); await shot(`${f.id}-done`);

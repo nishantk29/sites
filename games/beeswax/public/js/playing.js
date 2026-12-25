@@ -53,7 +53,7 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   function size() {
     const w = root.clientWidth, tall = root.clientHeight; if (!w || !tall || !stage) return;
     const flat = tall < 480, up = tall > w, css = getComputedStyle(root), inset = (n) => parseFloat(css.getPropertyValue(`padding-${n}`)) || 0, own = all.arrows && hands === 'touch';
-    stage.size(w, tall, ratio, { top: inset('top') + (flat ? 6 : 76), bottom: inset('bottom') + (own && up ? 216 : up ? 40 : 6), left: inset('left') + (flat ? (own ? 204 : 104) : 0), right: inset('right') + (flat ? 76 : 0) });
+    stage.size(w, tall, ratio, { top: inset('top') + (flat ? 6 : 76), bottom: inset('bottom') + (own && up ? 216 : up ? 72 : 6), left: inset('left') + (flat ? (own ? 204 : 104) : 0), right: inset('right') + (flat ? 76 : 0) });
     swapped = stage.swapped;
   }
   function paint(part, dt) { if (stage) stage.draw(s, was, part, time, dt); }
@@ -181,6 +181,6 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
     for (const e of edges) e.inert = false; if (stage) canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
   }
   // For the browser checks (?bench): take n steps by hand, or read how long each picture took.
-  const handle = { get s() { return s; }, get state() { return state; }, f, gaps, work, ratio: () => ratio, turn: (d) => (stage ? stage.turn(d) : d), step(n, draw = true) { for (let i = 0; i < n && state === 'play'; i++) { advance(); time += 1 / 60; } if (draw) paint(1, n); } };
+  const handle = { get s() { return s; }, get state() { return state; }, f, gaps, work, ratio: () => ratio, turn: (d) => (stage ? stage.turn(d) : d), step(n, draw = true) { for (let i = 0; i < n && state === 'play'; i++) { advance(); time += 1 / 60; } if (draw) paint(1, draw === true ? n : draw); } };
   return { root, bar, start, close, pause, receive, steer, people: people2, hand: handle, over, busy: () => (state === 'play' || state === 'paused') && !ended };
 }
