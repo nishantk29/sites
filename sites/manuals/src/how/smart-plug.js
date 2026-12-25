@@ -1,0 +1,36 @@
+export default {
+  slug: 'smart-plug',
+  name: 'a smart plug',
+  title: 'Smart plug',
+  group: 'smarthome',
+  categories: ['Smart plug', 'Smart relay'],
+  label: 'A smart plug opened between its front and the wall outlet: relay, Wi-Fi board, power supply, power meter, button, and the metal prongs at the back.',
+  lead: 'It is a switch with a radio in it. It goes between the wall and a lamp, and your phone tells it when to let the power through.',
+  steps: [
+    ['Relay', 'The switch itself. A coil becomes a magnet and pulls a metal arm until two contacts touch. That is the click you hear. The coil works on a few volts and never touches the wall power.'],
+    ['Wi-Fi chip', 'A tiny computer with an antenna, the folded track at its end. It waits for a message, keeps your schedule and tells the relay what to do.'],
+    ['Power supply', 'Turns the wall\'s 120 volts into the few volts the chip needs. It is always on, so the plug itself uses about a watt.'],
+    ['Power meter', 'Only in some. All the current runs through a small metal strip, and a chip works out how much from the tiny voltage across it.'],
+    ['Button', 'Works the relay by hand when the phone or the Wi-Fi is not there. Holding it down usually resets the plug.'],
+    ['Prongs', 'Bring the power in from the wall. One side goes through the relay on its way to the front.'],
+  ],
+  wrong: 'If it stops answering',
+  fixes: [
+    ['The app says it is offline', 'Pull it out, wait ten seconds and plug it back in. If you changed your Wi-Fi name or password, reset it and set it up again. Most only use the 2.4 GHz band.', 2],
+    ['It clicks but nothing comes on', 'Check the switch on the lamp itself. It has to be left on. Then try the lamp straight in the wall.', 1],
+    ['It gets hot or smells', 'Unplug it and stop using it. Heaters and window air conditioners can ask for more than it can carry. Look for the amps printed on it, and plug heaters straight into the wall.', 6],
+  ],
+  history: [
+    ['1904', 'Harvey Hubbell of Connecticut patented the first American plug that could be pulled out. Before it, moving an appliance could mean rewiring it.'],
+    ['1975', 'Engineers at Pico Electronics in Scotland designed X10. It switched lamps by sending signals along the wiring already in the walls.'],
+    ['1979', 'Radio Shack sold X10 as Plug \'n Power. The modules sat between the lamp and the wall, just as smart plugs do.'],
+  ],
+  others: 'A smart relay is the same parts without the case, small enough to hide behind a wall switch. Some plugs use Zigbee or Z-Wave instead of Wi-Fi. They need a hub, but they use less power.',
+  sources: [
+    ['Teardown of a smart plug or two', 'https://www.positioniseverything.net/teardown-of-a-smart-plug-or-two/'],
+    ['ScienceInsights: how smart plugs work', 'https://scienceinsights.org/how-smart-plugs-work-protocols-power-automation/'],
+    ['TP-Link: when a smart plug will not connect', 'https://www.tp-link.com/support/faq/3434'],
+    ['Connecticut History: the first detachable plug', 'https://connecticuthistory.org/?p=17264'],
+    ['TRS-80.org: Plug \'n Power', 'https://www.trs-80.org/plug-n-power.html'],
+  ],
+};
