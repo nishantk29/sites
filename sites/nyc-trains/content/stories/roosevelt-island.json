@@ -1,0 +1,49 @@
+{
+ "id": "sub:B06",
+ "story": [
+  [
+   "The name",
+   "The island was once called Blackwell’s Island, and later Welfare Island, after the hospitals and asylums built there. In 1973 it was renamed for President Franklin D. Roosevelt, who lived with polio.",
+   [
+    "nps",
+    "wiki"
+   ]
+  ],
+  [
+   "The subway to nowhere",
+   "The line was 20 years in the making and cost $868 million, and critics called it the subway to nowhere. It opened on October 29, 1989, and was the first subway to the island. It ended one stop later, in Queens, and joined no other line there until 2001.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Under the river",
+   "The station is about 100 feet below the street, because the line passes under the East River on both sides of the island. The ceiling is a high arch, and the level above the tracks is open to view from below. Few other stations are built this way.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Bird calls at the door",
+   "Pigeons used to get into the glass entrance building and leave a mess. Spikes on the ledges did not stop them. So the station plays recordings of birds every few minutes to scare them off.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nps": [
+   "National Park Service, Blackwell's Island",
+   "https://www.nps.gov/places/blackwell-s-island-new-york-city.htm"
+  ],
+  "wiki": [
+   "Wikipedia, Roosevelt Island station",
+   "https://en.wikipedia.org/wiki/Roosevelt_Island_station"
+  ],
+  "nyt": [
+   "The New York Times, The 'Subway to Nowhere' Now Goes Somewhere, October 29, 1989",
+   "https://www.nytimes.com/1989/10/29/nyregion/the-subway-to-nowhere-now-goes-somewhere.html"
+  ]
+ }
+}
