@@ -39,9 +39,9 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 
 // --- Words on the glass ------------------------------------------------------------------------------------------------
 // ctx: { rtl, say(label) } — say() gives the phone maker's own word in the phone's language.
-// Arabic and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
+// Arabic, Hebrew and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
 // them (Kannada worst of all).
-export const joined = (s) => /[\u0600-\u06ff\u0900-\u0dff]/.test(s);
+export const joined = (s) => /[\u0590-\u06ff\u0900-\u0dff]/.test(s);
 export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : 0.56), 0); // about how many letters' height a word takes across
 const lines = (s, max) => { // cut into two or three lines, as even as the words allow
   const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
@@ -63,7 +63,7 @@ export const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor =
   }
   if (rtl || joined(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
-    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0600-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
+    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
   }
   return `<text x="${x}" y="${y}" font-size="${z.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 };

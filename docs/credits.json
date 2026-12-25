@@ -1666,8 +1666,10 @@
       "public/fonts/noto-latin.woff2",
       "public/fonts/noto-latin-more.woff2",
       "public/fonts/noto-cyrillic.woff2",
+      "public/fonts/noto-greek.woff2",
       "public/fonts/noto-vietnamese.woff2",
       "public/fonts/names-ru.woff2",
+      "public/fonts/names-el.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     },
@@ -1681,6 +1683,16 @@
       "public/fonts/noto-urdu-400.woff2",
       "public/fonts/noto-urdu-700.woff2",
       "public/fonts/names-ar.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Hebrew (typeface for all text in Hebrew, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/hebrew",
+     "files": [
+      "public/fonts/noto-hebrew.woff2",
+      "public/fonts/names-he.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     },

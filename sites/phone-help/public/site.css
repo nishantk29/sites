@@ -24,6 +24,8 @@
 @font-face{font-family:"Phone Help";src:url(fonts/noto-tamil.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0B80-0BFF}
 @font-face{font-family:"Phone Help";src:url(fonts/noto-thai.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0E01-0E5B}
 @font-face{font-family:"Phone Help";src:url(fonts/noto-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Phone Help";src:url(fonts/noto-greek.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0370-03FF}
+@font-face{font-family:"Phone Help";src:url(fonts/noto-hebrew.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0590-05FF}
 @font-face{font-family:"Names";src:url(fonts/names-ar.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF}
 @font-face{font-family:"Names";src:url(fonts/names-hi.woff2) format("woff2");font-weight:700;unicode-range:U+0900-097F}
 @font-face{font-family:"Names";src:url(fonts/names-ml.woff2) format("woff2");font-weight:700;unicode-range:U+0D00-0D7F}
@@ -31,6 +33,8 @@
 @font-face{font-family:"Names";src:url(fonts/names-bn.woff2) format("woff2");font-weight:700;unicode-range:U+0980-09FF}
 @font-face{font-family:"Names";src:url(fonts/names-ta.woff2) format("woff2");font-weight:700;unicode-range:U+0B80-0BFF}
 @font-face{font-family:"Names";src:url(fonts/names-ru.woff2) format("woff2");font-weight:700;unicode-range:U+0400-045F}
+@font-face{font-family:"Names";src:url(fonts/names-el.woff2) format("woff2");font-weight:700;unicode-range:U+0370-03FF}
+@font-face{font-family:"Names";src:url(fonts/names-he.woff2) format("woff2");font-weight:700;unicode-range:U+0590-05FF}
 @font-face{font-family:"Names";src:url(fonts/names-te.woff2) format("woff2");font-weight:700;unicode-range:U+0C00-0C7F}
 @font-face{font-family:"Names";src:url(fonts/names-kn.woff2) format("woff2");font-weight:700;unicode-range:U+0C80-0CFF}
 @font-face{font-family:"Names";src:url(fonts/names-pa.woff2) format("woff2");font-weight:700;unicode-range:U+0A00-0A7F}
@@ -56,7 +60,7 @@
 :lang(ko){--tall:1.34}:is(:lang(zh),:lang(ja)){--tall:1.34;line-break:strict}
 :is(:lang(zh),:lang(ja)) :is(h1,h2,.say,.name){word-break:keep-all;overflow-wrap:anywhere}/* large text breaks only between phrases (js/phrases.js) */
 :is(:lang(zh),:lang(ja)) .say{text-wrap:wrap}/* so short a last line is still a whole phrase */
-@media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(tr),:lang(sw),:lang(pa),:lang(it),:lang(pl),:lang(uk),:lang(ms),:lang(nl),:lang(ro)) .top h1{font-size:clamp(30px,5.4vw,60px)}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or)) .top h1{font-size:clamp(30px,4.4vw,52px)}}
+@media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(tr),:lang(sw),:lang(pa),:lang(it),:lang(pl),:lang(uk),:lang(ms),:lang(nl),:lang(ro),:lang(el),:lang(he)) .top h1{font-size:clamp(30px,5.4vw,60px)}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or)) .top h1{font-size:clamp(30px,4.4vw,52px)}}
 @media (max-width:420px){:lang(fr) .top h1{font-size:clamp(26px,7.6vw,32px)}}/* long words beside the picture, or on a small phone */
 :is(:lang(zh),:lang(ja)) .say :is(b,b>bdi){white-space:normal;display:inline}:lang(zh) b>bdi{quotes:"“" "”"}:lang(zh-Hant) b>bdi{quotes:"「" "」"}:lang(ja) b>bdi{quotes:"「" "」"}:lang(ko) b>bdi{quotes:"‘" "’"}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::before{content:open-quote}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::after{content:close-quote}/* no capital letter shows that a word is a button's name */
 
