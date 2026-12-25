@@ -1,23 +1,32 @@
-// The soldiers of the print (public/js/gettysburg/figures.js): their steps follow the ground, and nobody slides in a firing pose.
+// The soldiers of the print (public/js/gettysburg/figures.js): their steps follow the ground, nobody slides in a firing pose,
+// and the fallen stay where they fell.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION } from '../public/js/gettysburg/battle.js';
-import { buildFigures, FLOATS } from '../public/js/gettysburg/figures.js';
-import { CELLS, ROWS, DRAW, MEN, POSE, SMOKES } from '../public/js/gettysburg/paint.js';
+import { buildFigures, KINDS, REC, FLOATS, underFire } from '../public/js/gettysburg/figures.js';
+import { CELLS, ROWS, DRAW, SMOKES } from '../public/js/gettysburg/paint.js';
+import { buildModels, VERT } from '../public/js/gettysburg/men.js';
 
-const one = (id) => buildArmy(UNITS.filter((u) => u.id === id)), cells = (figures, t, yaw = 0) => { const [n] = figures.men(t, 0, yaw); return Array.from({ length: n }, (_, i) => figures.troops[i * FLOATS + 4]); };
-const pose = (cell) => cell % MEN;
+const one = (id) => buildArmy(UNITS.filter((u) => u.id === id));
+const seen = (figures, t, clock = 0) => { const out = []; figures.men(t, clock, [0, 60, 60], out); return out; };
 
-test('every drawing has its own cell on the sheet', () => {
-  assert.ok(DRAW.horse === MEN * 2 && DRAW.colours + 8 <= DRAW.gun && DRAW.smoke + SMOKES <= CELLS * ROWS);
+test('every drawing has its own cell on the sheet, and every list of figures has a model', () => {
+  assert.ok(DRAW.tree + 4 <= DRAW.flash && DRAW.smoke + SMOKES <= CELLS * ROWS);
+  const { data, parts } = buildModels();
+  for (const k of KINDS) assert.ok(parts[k.replace('crew', 'rank')]?.[1] > 0, k);
+  assert.equal(data.length % VERT, 0);
+  assert.ok(parts['union-far'][1] * 5 < parts['union-rank'][1], 'the far figure is much cheaper');
 });
 
-test('a man who walks goes through every step of the march, and one who stands does not', () => {
-  const figures = buildFigures(one('anderson')), seen = new Set(); // west of the ridge, marching past the camera
-  for (let t = 58; t < 64; t += 0.05) for (const c of cells(figures, t)) if (c < DRAW.horse && pose(c) < POSE.toward) seen.add(pose(c));
-  assert.equal(seen.size, 8);
-  assert.deepEqual(cells(figures, 70), cells(figures, 75), 'standing still');
+test('a man who walks takes his steps from the ground covered, and one who stands does not walk', () => {
+  const figures = buildFigures(one('anderson')), steps = new Set(); // west of the ridge, marching
+  let last = null;
+  for (let t = 58; t < 64; t += 0.05) { const m = seen(figures, t)[0]; assert.ok(m.gait > 0); if (last !== null) assert.ok(m.step >= last, 'never backwards'); last = m.step; steps.add(Math.floor((m.step % 1) * 8)); }
+  assert.equal(steps.size, 8, 'goes through the whole stride');
+  const a = seen(figures, 70), b = seen(figures, 75);
+  assert.ok(a.every((m) => m.gait === 0), 'standing still');
+  assert.deepEqual(a.map((m) => [m.x, m.z, m.step]), b.map((m) => [m.x, m.z, m.step]));
 });
 
 test('nobody loads or fires while his unit is on the move', () => {
@@ -25,14 +34,31 @@ test('nobody loads or fires while his unit is on the move', () => {
     const army = one(id), figures = buildFigures(army), keys = army[0].keys;
     for (let t = 1; t < DURATION - 1; t += 0.5) {
       const a = poseAt(keys, t - 0.35), b = poseAt(keys, t + 0.35); if (Math.hypot(b.x - a.x, b.z - a.z) < 0.35 || a.z > 200 || b.z > 200) continue;
-      for (const c of cells(figures, t, 0.5)) if (c < DRAW.horse) assert.ok(pose(c) < POSE.fire || pose(c) >= POSE.hit, `${id} at ${t}s: pose ${pose(c)}`);
+      for (const m of seen(figures, t, 3)) assert.ok(m.aim === 0 && m.ram === 0, `${id} at ${t}s`);
     }
   }
 });
 
+test('a line that stands where the battle says shots were fired loads and fires, each man on his own beat', () => {
+  const army = one('first'), figures = buildFigures(army);
+  assert.ok(underFire(poseAt(army[0].keys, 24), 24));
+  const now = seen(figures, 24).filter((m) => !m.fell);
+  assert.ok(now.some((m) => m.aim === 1) && now.some((m) => m.ram === 1), 'some aim while others ram');
+  assert.ok(!underFire(poseAt(army[0].keys, 70), 70));
+});
+
+test('the fallen lie where they fell, and stay', () => {
+  const army = one('pickett'), figures = buildFigures(army), a = seen(figures, 158).filter((m) => m.fell === 1), b = seen(figures, 169).filter((m) => m.fell === 1);
+  assert.ok(a.length > 20);
+  for (const m of a) { const later = b.find((q) => q.i === m.i); assert.deepEqual([later.x, later.z], [m.x, m.z]); }
+  const up = seen(figures, 140).length, alive = seen(figures, 158).filter((m) => !m.fell).length;
+  assert.ok(alive < up * 0.6, 'about half of them are down after the charge');
+});
+
 test('smoke and muzzle flashes always fit their buffer, and the same moment looks the same', () => {
   const figures = buildFigures(buildArmy(UNITS));
-  for (let t = 0; t <= DURATION; t += 0.5) { figures.men(t, 0, 0); assert.ok(figures.fire(t, [0, 60, 60]) < figures.PUFFS); }
-  figures.fire(131.5, [0, 60, 60]); const first = cells(figures, 131.5); figures.fire(20, [0, 60, 60]); cells(figures, 20); figures.fire(131.5, [0, 60, 60]);
-  assert.deepEqual(cells(figures, 131.5), first);
+  for (let t = 0; t <= DURATION; t += 0.5) { figures.men(t, 0); assert.ok(figures.fire(t, 0, [0, 60, 60]) < figures.PUFFS); }
+  const lists = () => { figures.fire(131.5, 2, [0, 9, 20]); const fill = figures.men(131.5, 2, [0, 9, 20]); return KINDS.map((k, i) => Array.from(figures.lists[i].subarray(0, fill[i] * REC))); };
+  const first = lists(); figures.fire(20, 0, [0, 60, 60]); figures.men(20, 0); assert.deepEqual(lists(), first);
+  assert.equal(figures.smoke.length, figures.PUFFS * FLOATS);
 });

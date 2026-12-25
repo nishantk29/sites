@@ -1,12 +1,12 @@
 // The hand work of the print, drawn once on 2D canvases: the coloured and lettered ground, and the sheet of little ink drawings
-// (soldiers, horses, cannon, trees, smoke) that the renderer stands up on it.
+// (trees, smoke, muzzle flashes) that the renderer stands up on it.
 import { rng } from '../engine/timeline.js';
 import { ROADS, LANES, STREETS, CREEKS, RUNS } from './ways.js';
-import { INK, MEN, POSE, drawSoldiers } from './soldiers.js';
+const INK = '#2a231e';
 import { HALF, NAMES, WOODS, WHEAT, ORCHARDS, BUILDINGS, TREES, at, heightAt, inside } from './land.js';
 
 export const SHEET = 86; // the picture of the ground reaches this far from the centre, with the map inside it
-const EDGE = '#332b25'; // round the map: the same dark as the empty stage (clearColor in lithograph.js), so no sheet shows
+const EDGE = '#c5cb9c'; // round the map: open country, which the far haze takes over (lithograph.js)
 
 const canvasOf = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 
@@ -136,15 +136,14 @@ export function letterGround(canvas) {
   };
   for (const [text, lat, lon, height, turn, space] of NAMES) { const p = at(lat, lon); write(text, p.x, p.z, height, turn, space, 'italic 600', true); }
   g.setTransform(S, 0, 0, S, C, C);
-  write('North', 0, -73.6, 2.6, 0, 0.1, 'italic 600', false, '#c9bda0');
+  write('North', 0, -73.6, 2.6, 0, 0.1, 'italic 600', false, '#6b6250');
   g.restore();
 }
 
 // --- the little drawings --------------------------------------------------------------------------------------------
 export const CELLS = 12, ROWS = 8;
-// Cell numbers. The soldiers' own (POSE, MEN) are in soldiers.js: two rows a side, then horses, then the colours.
-export const DRAW = { horse: MEN * 2, colours: MEN * 2 + 16, gun: 72, gunToward: 73, tree: 74, flash: 78, dab: 79, smoke: 84 };
-export { MEN, POSE };
+// Cell numbers on the sheet. The soldiers are no longer drawings: they are jointed models (men.js).
+export const DRAW = { tree: 74, flash: 78, smoke: 84 };
 export const SMOKES = 6;
 
 export function paintDrawings(px = 128) {
@@ -161,20 +160,6 @@ export function paintDrawings(px = 128) {
   const stroke = (colour, w, ...p) => { g.beginPath(); for (let i = 0; i < p.length; i += 2) i ? g.lineTo(p[i], p[i + 1]) : g.moveTo(p[i], p[i + 1]); g.strokeStyle = colour; g.lineWidth = w; g.stroke(); };
   const limb = (colour, w, ...p) => { stroke(INK, w + 5, ...p); stroke(colour, w, ...p); };
   const hatch = (x, y, w, h, n) => { for (let i = 0; i < n; i++) { const u = x + (w * i) / n; stroke('rgba(30,22,16,.55)', 1.4, u, y, u - 4, y + h); } };
-
-  drawSoldiers(g, cell, { shape, poly, oval, stroke, limb, hatch });
-
-  cell(DRAW.gun, () => { // a field gun from the side, muzzle to the right
-    stroke(INK, 12, 50, 84, 8, 112); stroke('#7f8a55', 7, 50, 84, 9, 111);
-    shape('#b98d3f', poly(34, 66, 70, 62, 118, 66, 118, 75, 70, 82, 34, 80)); hatch(62, 72, 40, 6, 9);
-    shape('#cdbb8c', oval(58, 90, 28, 28)); shape('#d9d3a2', oval(58, 90, 21, 21), 2);
-    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; stroke(INK, 2.6, 58, 90, 58 + Math.cos(a) * 26, 90 + Math.sin(a) * 26); }
-    shape('#7f8a55', oval(58, 90, 6, 6));
-  });
-  cell(DRAW.gunToward, () => {
-    stroke(INK, 10, 26, 90, 102, 90); for (const x of [26, 102]) { shape('#cdbb8c', oval(x, 90, 9, 28)); stroke(INK, 2.4, x, 64, x, 116); }
-    shape('#b98d3f', oval(64, 78, 14, 14)); shape(INK, oval(64, 78, 6, 6), 0); stroke('#7f8a55', 6, 42, 90, 86, 90);
-  });
 
   // Trees: clumps of leaf dabs, light on the left, crayon dark on the right.
   for (let n = 0; n < 4; n++) cell(DRAW.tree + n, () => {
@@ -202,6 +187,5 @@ export function paintDrawings(px = 128) {
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   });
   cell(DRAW.flash, () => { for (const [c, r] of [['#c9432a', 50], ['#ef9a35', 36], ['#fbe48a', 20]]) { g.beginPath(); for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283, q = i % 2 ? r * 0.45 : r * (0.8 + rand() * 0.25); g.lineTo(64 + Math.cos(a) * q, 64 + Math.sin(a) * q); } g.closePath(); g.fillStyle = c; g.fill(); } });
-  cell(DRAW.dab, () => { const q = g.createRadialGradient(64, 64, 8, 64, 64, 60); q.addColorStop(0, 'rgba(255,255,255,.8)'); q.addColorStop(0.7, 'rgba(255,255,255,.75)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
   return canvas;
 }
