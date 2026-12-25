@@ -10,7 +10,7 @@ export const VIEWS = [
   // In front of Saint-Hilaire's men, who stand hidden in the mist below the heights.
   [11, -12.8, 2.24, -3.6, -22, -9.6, 0.12], [20, -14, 1.91, -4.4, -22, -9.6, 0.11],
   // Telnitz, from behind the few French who hold it, as Dokhturov's column comes at the houses.
-  [20, -53, 0.61, 43.4, -38, 42, 0.12], [42, -51.6, 0.23, 42.6, -38, 41.6, 0.11],
+  [20, -53, 0.58, 44.4, -38, 41.6, 0.12], [42, -51.4, 0.34, 44.2, -38, 41, 0.11],
   // Up the slope behind Saint-Hilaire; the close-up in glass covers most of this.
   [42, -23, 1.94, 0, -8, 9, 0.02], [62, -15.4, 2.9, 5.6, -4, 14, 0.1],
   // The heights: along the firing line from its right, Kamensky's Russians in front of it.
@@ -18,7 +18,7 @@ export const VIEWS = [
   // On the Pratzeberg with its colours, the fourth column going away east below.
   [74, -12.8, 3.76, 2.2, 9, 12.6, 0.06], [84, -10, 3.72, 4, 11, 15.4, 0.05],
   // The north: behind the cuirassiers as Murat and Lannes push Bagration back.
-  [84, 2, 4.64, -45.6, 20, -42, 0.1], [94, 3.4, 4.48, -45, 22, -41.6, 0.1],
+  [84, -0.4, 4.29, -45.4, 20, -42, 0.1], [94, 3.4, 4.48, -45, 22, -41.6, 0.1],
   // The Guards: behind the battalion that is ridden down, then beside the French Guard's horse as it goes in.
   [94, -1.6, 4.39, -2.6, 9, -9, 0.09], [100, -0.6, 4.33, -3, 9, -9, 0.08],
   [100, 9.6, 4.51, 0.6, 12.6, -7, 0.11], [106.4, 11, 4.47, 1, 14.6, -6, 0.1],
@@ -27,7 +27,7 @@ export const VIEWS = [
   // Przybyszewski's column with Legrand's men in front of it and Saint-Hilaire's behind.
   [118, -29, 1.43, 28.4, -34.4, 19, 0.1], [128.2, -29.6, 0.77, 27.4, -33.8, 18, 0.09],
   // The French guns above the ponds, then the shore of the ice, both into the evening sun.
-  [128.2, -14.6, 0.72, 40.6, -28, 49, 0.1], [136, -15.4, 0.4, 41.4, -29, 51, 0.1],
+  [128.2, -13.4, 0.47, 42.8, -28, 50, 0.1], [136, -14.6, 0.26, 43.2, -29, 51.4, 0.1],
   [136, -20.6, 0.45, 43.6, -29, 52.5, 0.12], [146, -21.6, 0.05, 44.6, -30, 53, 0.11],
   // Dark: with Napoleon and his staff, the fires along the French line and the last light on the ponds.
   [146, -4.6, 0.96, 35.2, -20, 37.6, 0.04], [160, -5.3, 1.21, 34.5, -21, 37.7, 0.03],

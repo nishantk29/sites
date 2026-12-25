@@ -8,7 +8,7 @@ const EACH = 16; // numbers for one figure: place and size, way and stride, act,
 const SIZE = { foot: 1.2, light: 1.15, guardFoot: 1.3, horse: 1.12, heavy: 1.18, guardHorse: 1.2, gun: 1.25, staff: 1.3 };
 const TRADE = { '': 0, taken: 1, drum: 2, officer: 3, flag: 4, gunner: 5, lance: 6 };
 const NEAR = 420;      // how many figures a frame may be drawn in full
-const CLOSE = 300000;  // how many corners the carved ones nearest the reader may take, and from what part of the picture's height
+const CLOSE = 260000;  // how many corners the carved ones nearest the reader may take, and from what part of the picture's height
 const TALL = 0.105;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), PI = Math.PI;
 
