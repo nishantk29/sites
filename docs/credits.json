@@ -1829,21 +1829,21 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Source Serif 4 Italic (typeface for headings; cut down to Latin letters and renamed inside the file)",
+     "name": "Gloock (typeface for headings; cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/adobe-fonts/source-serif",
+     "url": "https://github.com/duartp/gloock",
      "files": [
-      "public/fonts/source-serif-4-italic-var.woff2",
-      "public/fonts/source-serif-4-OFL.txt"
+      "public/fonts/gloock-400.woff2",
+      "public/fonts/gloock-OFL.txt"
      ]
     },
     {
-     "name": "Schibsted Grotesk (typeface for text; cut down to Latin letters)",
+     "name": "Libre Franklin (typeface for text; cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/schibsted/schibsted-grotesk",
+     "url": "https://github.com/impallari/Libre-Franklin",
      "files": [
-      "public/fonts/schibsted-grotesk-var.woff2",
-      "public/fonts/schibsted-grotesk-OFL.txt"
+      "public/fonts/libre-franklin-var.woff2",
+      "public/fonts/libre-franklin-OFL.txt"
      ]
     },
     {
@@ -1859,7 +1859,7 @@
      ]
     },
     {
-     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Schibsted Grotesk)",
+     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Libre Franklin)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
