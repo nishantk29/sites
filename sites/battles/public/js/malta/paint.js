@@ -2,7 +2,7 @@
 // the 3D land. A second canvas holds the place names, lettered on land and water as painters of siege maps did.
 import { rng } from '../engine/timeline.js';
 import { ground } from './harbour.js';
-import { WALLS } from './shapes.js';
+import { WALLS } from './works.js';
 
 export const PAINTED = { x: 90, z: 86 }; // the canvas covers -x to x, -z to z
 
@@ -29,7 +29,7 @@ export function paintGround(size) {
       const X = x + rand() * step, Z = z + rand() * step, h = ground(X, Z);
       if (h < -1.2) continue;
       const [sx, sz] = slope(X, Z), steep = Math.hypot(sx, sz);
-      const light = (sx * 0.75 + sz * 0.45) * 0.17; // lit from the north-west, high on the left
+      const light = (sx * 0.75 - sz * 0.3) * 0.17; // lit from the south-west, high on the left
       const set = h < 3.5 && steep > 2 ? ROCK : patch(X, Z, 0.11) + patch(X, Z, 0.31) * 0.6 + (h < 14 ? 0.45 : -0.15) > 0.42 ? GREEN : steep > 5 ? ROCK : DRY;
       const tone = 1.55 - light + (rand() - 0.5) * 1.7 + (h < 1.2 ? 0.9 : 0);
       g.strokeStyle = set[Math.min(5, Math.max(0, Math.round(tone)))];

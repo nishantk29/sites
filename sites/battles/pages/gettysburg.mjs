@@ -110,6 +110,7 @@ page({
 <ul class="points">
   <li><strong>What it is.</strong> This is new work in the manner of a hand-coloured lithograph, a print drawn in greasy crayon on stone and tinted with watercolour. It belongs to the same year as the battle.</li>
   <li><strong>The prints of 1863.</strong> <a href="https://www.metmuseum.org/art/collection/search/420770">Currier &amp; Ives of New York</a> sold a Gettysburg print in 1863. John Bachelder spent 84 days walking the field that summer and autumn, then published <a href="https://www.loc.gov/item/2007630422">a bird’s-eye view of all three days</a>, with every hill, wood and fence. The raised ground, the blue and red troops and the lettering here follow that idea.</li>
+  <li><strong>The quilt.</strong> For Pickett’s Charge the picture changes to a pieced quilt. That is our own design. Its folds open ahead of the men so you feel how far they had to walk. The real field rolls a little and lay open to view.</li>
   <li><strong>What was left out.</strong> Those prints were made for Northern buyers and turned the battle into a glorious scene. We have kept the look and left out the glory. The Confederate flags are plain red cloth.</li>
   <li><strong>The lettering.</strong> The headings are set in Besley, based on the Clarendon type first cut in 1845 and <a href="https://rrk.finearts.utexas.edu/woodtype/antique">hugely popular with printers</a> by the 1860s.</li>
 </ul>

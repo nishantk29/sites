@@ -562,6 +562,18 @@
    "note": "Placeholder: the folder has only a README, with no game code yet."
   },
   {
+   "app": "games/on-the-hour",
+   "title": "On the Hour",
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling running games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940."
+  },
+  {
    "app": "games/property-deal",
    "title": "Rooftops",
    "inspiredBy": [

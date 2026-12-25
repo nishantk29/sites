@@ -361,6 +361,20 @@ Reused code, fonts and data:
 
 Placeholder: the folder has only a README, with no game code yet.
 
+## On the Hour
+
+`games/on-the-hour`
+
+Inspired by:
+
+- Side-scrolling running games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940.
+
 ## Rooftops
 
 `games/property-deal`
