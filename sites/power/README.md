@@ -23,7 +23,7 @@ Every page but the plant pages opens with the same row of section links (`.pw-se
 
 ## Other languages
 
-Every page except the calculator, the cost comparison and the machine pages (the list is `i18n/site.json`) has draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` with `scripts/i18n/site.mjs` (at the repo root) and serves that. Each translated page says no native speaker has read it.
+Every page (the list is `i18n/site.json`) has draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` with `scripts/i18n/site.mjs` (at the repo root) and serves that. Each translated page says no native speaker has read it.
 
 - `i18n/site.json`: which pages are translated. `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
 - After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` at the repo root rebuilds the Arabic, Hindi and Chinese fonts.
