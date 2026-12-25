@@ -4,6 +4,7 @@
 import { homeHtml, startMascot } from './home.js';
 import { emblem } from './emblem.js';
 import { buildingArt, cardArt } from './art.js';
+import { streetArt } from './street.js';
 import { tell } from './story.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
@@ -74,7 +75,7 @@ function resumeGame() {
 
 // Per-view state that is never saved: the selected card, discard picks, and undo history for this turn.
 function freshUi() {
-  return { selected: null, picks: new Set(), history: [], fresh: new Set() };
+  return { selected: null, picks: new Set(), history: [], fresh: new Set(), arrived: new Set(), seen: null };
 }
 
 const LOG_KEEP = 24;
@@ -87,7 +88,7 @@ function play(move) {
   const seat = session.mode === 'bot' ? 0 : actorOf(before);
   const had = new Set(before.players[seat].hand.map((c) => c.id));
   const got = next.players[seat].hand.filter((c) => !had.has(c.id)).map((c) => c.id);
-  if (got.length) session.fresh = new Set(got);
+  if (got.length) { session.fresh = new Set(got); session.arrived = new Set(got); }
   session.game = next;
   return { before, lines };
 }
@@ -218,9 +219,26 @@ const screens = {
   },
 };
 
+// The plots a player holds, quarter by quarter, and which of them were not there the last time the table was drawn.
+const plotsOf = (player, colour) => player.pieces.filter((x) => x.colour === colour && x.card.kind !== 'building');
+function quarters(seat) {
+  const player = session.game.players[seat];
+  return Object.keys(COLOURS).map((colour) => {
+    const mine = plotsOf(player, colour);
+    return { colour, plots: mine.length, size: COLOURS[colour].size, fresh: isNew(mine),
+      built: player.pieces.filter((x) => x.colour === colour && x.card.kind === 'building').length };
+  }).filter((q) => q.plots);
+}
+const isNew = (pieces) => (session.seen ? pieces.filter((x) => !session.seen.has(x.card.id)).length : 0);
+const markSeen = () => { session.seen = new Set(session.game.players.flatMap((p) => p.pieces.map((x) => x.card.id))); session.arrived = new Set(); };
+
+// A town as a picture. The lists beside it say the same in words, so it is hidden from screen readers.
+const street = (seat, cls = '') => h('div', { class: `pd-street ${cls}`, 'aria-hidden': 'true' }, picture(streetArt(quarters(seat))));
+
 function curtainScreen(seat) {
   const name = session.names[seat];
   return h('main', { class: 'screen pd-curtain', id: 'main' },
+    street(seat, 'pd-street--lead'),
     h('p', { class: 'f-text pd-eyebrow' }, 'Pass the phone'),
     h('h1', { class: 'pd-h1' }, `Hand to ${name}`),
     h('p', { class: 'f-text' }, 'Everyone else look away. The cards show once you lift the curtain.'),
@@ -283,10 +301,10 @@ function faceLine(card, me) {
 }
 
 // A card in the hand. Each kind has its own shape, so a fanned hand reads at a glance.
-function face(card, { me, selected = false, pressed = null, onclick = null, note = null, fresh = false } = {}) {
+function face(card, { me, order = 0, selected = false, pressed = null, onclick = null, note = null, fresh = false } = {}) {
   const kindClass = card.kind === 'action' && card.action === 'veto' ? ' pd-face--veto' : card.kind === 'money' && card.value === 10 ? ' pd-face--ten' : '';
-  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${kindClass}${selected ? ' pd-face--selected' : ''}${note ? ' pd-face--idle' : ''}`, 'data-id': card.id, 'aria-label': `${nm(card)}, ${faceLine(card, me)}${fresh ? ', new' : ''}${note ? `, ${note}` : ''}` };
-  if (card.kind === 'plot') attrs.style = style(card.colours[0]);
+  const attrs = { type: 'button', class: `pd-face pd-face--${card.kind}${kindClass}${selected ? ' pd-face--selected' : ''}${note ? ' pd-face--idle' : ''}${session.arrived.has(card.id) ? ' is-new' : ''}`, 'data-id': card.id, 'aria-label': `${nm(card)}, ${faceLine(card, me)}${fresh ? ', new' : ''}${note ? `, ${note}` : ''}` };
+  attrs.style = `--i:${order}${card.kind === 'plot' ? `;${style(card.colours[0])}` : ''}`;
   if (pressed !== null) attrs['aria-pressed'] = String(pressed);
   if (onclick) attrs.onclick = onclick;
   return h('button', attrs, ...FACES[card.kind](card, me), fresh ? part('pd-face__new', 'New') : null);
@@ -319,7 +337,7 @@ function town(seat, { detail = true } = {}) {
     const rent = rentFor(player, c);
     const label = `${sn(c)}: ${plots} of ${size}${full ? ', full set' : ''}${built ? ', built on' : ''}, rent ${rent}`;
     const slots = part('pd-slots', ...Array.from({ length: size }, (_, i) => part(`pd-slot${i < plots ? ' pd-slot--on' : ''}`)));
-    const attrs = { class: `pd-lot${full ? ' pd-lot--full' : ''}`, style: style(c), 'aria-label': label };
+    const attrs = { class: `pd-lot${full ? ' pd-lot--full' : ''}${isNew(plotsOf(player, c)) ? ' is-new' : ''}`, style: style(c), 'aria-label': label };
     if (!detail) return h('li', attrs, picture(buildingArt(c)), slots);
     return h('li', attrs,
       part('pd-head', picture(buildingArt(c)), part('pd-name', sn(c))),
@@ -356,6 +374,7 @@ function tableScreen() {
     h('section', { class: 'pd-own', 'aria-label': 'Your sets' },
       h('p', { class: 'pd-own__title' }, h('strong', {}, me.name === 'You' ? 'Your town' : `${me.name}'s town`), goal(roofsOf(me)),
         h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(me))} · ${g.stock.length} in the deck`)),
+      street(seat),
       town(seat)));
   const hand = h('div', { class: 'pd-side pd-side--hand' },
     h('section', { class: 'pd-hand', 'aria-label': 'Your hand' }, handFan(seat)));
@@ -370,12 +389,13 @@ function handFan(seat) {
   const moves = mine && g.phase === 'turn' ? legalMoves(g).filter((m) => m.type !== 'end') : [];
   return h('div', { class: 'pd-fan' }, ...hand.map((card) => {
     const fresh = session.fresh.has(card.id);
+    const order = [...session.arrived].indexOf(card.id);
     if (mine && g.phase === 'discard') {
-      return face(card, { me: g.players[seat], fresh, pressed: session.picks.has(card.id), selected: session.picks.has(card.id), onclick: () => togglePick(card.id, hand.length - HAND_LIMIT) });
+      return face(card, { me: g.players[seat], order, fresh, pressed: session.picks.has(card.id), selected: session.picks.has(card.id), onclick: () => togglePick(card.id, hand.length - HAND_LIMIT) });
     }
     const selected = session.selected === card.id;
     const idle = mine && g.phase === 'turn' && !moves.some((m) => m.id === card.id);
-    return face(card, { me: g.players[seat], fresh, selected, pressed: selected, note: idle ? 'cannot be played now' : null, onclick: () => { session.selected = selected ? null : card.id; draw(); } });
+    return face(card, { me: g.players[seat], order, fresh, selected, pressed: selected, note: idle ? 'cannot be played now' : null, onclick: () => { session.selected = selected ? null : card.id; draw(); } });
   }));
 }
 
@@ -567,15 +587,17 @@ function resultScreen() {
   const why = g.endReason === 'turn-cap' ? 'The turn limit was reached. Most roofs, then the most value, wins.' : `${you ? 'You' : w.name} raised ${roofsOf(w)} roofs.`;
   const again = () => startGame(session.mode, session.mode === 'bot' ? session.names.slice(1) : session.names, session.skin);
   return h('main', { class: 'screen pd-result', id: 'main' },
-    h('p', { class: 'f-text pd-eyebrow' }, `Game over after ${g.turns} turns`),
-    h('h1', { class: 'pd-h1' }, you ? 'You win' : `${w.name} wins`),
-    h('p', { class: 'f-text' }, why),
+    street(g.winner, 'pd-street--lead'),
+    h('div', { class: 'pd-result__head' },
+      h('p', { class: 'f-text pd-eyebrow' }, `Game over after ${g.turns} turns`),
+      h('h1', { class: 'pd-h1' }, you ? 'You win' : `${w.name} wins`),
+      h('p', { class: 'f-text' }, why),
+      h('div', { class: 'pd-options' },
+        btn('Play again', again),
+        btn('Change players', () => { saved.clear(); session = null; go('setup'); }, 'secondary'))),
     h('ul', { class: 'pd-opps', 'aria-label': 'Final sets' }, ...g.players.map((p, i) => h('li', { class: `pd-opp${i === g.winner ? ' pd-opp--turn' : ''}` },
       h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)), h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(p))}`)),
-      town(i, { detail: false })))),
-    h('div', { class: 'pd-options' },
-      btn('Play again', again),
-      btn('Change players', () => { saved.clear(); session = null; go('setup'); }, 'secondary')));
+      town(i, { detail: false })))));
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
@@ -596,12 +618,13 @@ function draw() {
   const screen = screens.play();
   screen.prepend(bar);
   app.replaceChildren(screen);
+  markSeen();
   mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: !session?.game.over, roundOver: session?.game.over }),
     on: { home: () => { session = null; show('home'); stack.reset(); }, newRound: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
   scheduleBot();
   const log = app.querySelector('.pd-ticker');
   if (log) log.scrollTop = log.scrollHeight;
-  if (session.shownFor !== session.scrolledFor) window.scrollTo(0, 0);
+  if (session.shownFor !== session.scrolledFor || session.game.over) window.scrollTo(0, 0);
   session.scrolledFor = session.shownFor;
   // room at the foot of the page for an open panel, so every card can still be scrolled above it
   const open = app.querySelector('.pd-dock--card');

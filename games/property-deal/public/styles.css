@@ -50,7 +50,7 @@
 .pd-counter{margin:0;font-size:17px;font-weight:700}
 
 .screen.pd-curtain,.screen.pd-result{max-width:40rem}
-.pd-curtain{justify-content:center;align-items:flex-start;min-height:70svh}
+.pd-curtain{align-items:flex-start;min-height:70svh}
 
 /* Cards are solid blocks of colour, each kind with its own shape: a quarter is a header over its rent ladder, money is a
    gold field with one huge number, rent is two colours, actions are dark with one picture. Faces keep their colours in
@@ -100,6 +100,40 @@
 .pd-face--building{--a:#0F4C46;--pd-hole:#0F4C46}
 .pd-face--building .pd-art{color:#8FE3CF;height:32px}
 .pd-face__new{position:absolute;top:var(--f-s1);right:var(--f-s1);padding:0 var(--f-s2);border-radius:var(--f-r-pill);background:#fff;color:#1B1A17;font-size:var(--f-fs-small);font-weight:var(--f-w-black)}
+
+/* A town as a picture: a solid sky, a street, and a house for each plot. It leads the pass and end screens and, where there
+   is room, sits over your own town. */
+.pd-street{height:clamp(120px,22svh,200px);border-radius:var(--f-r-field);background:#FFC9B5;overflow:hidden}
+.pd-street__art{display:block;width:100%;height:100%;overflow:visible}
+.pd-street--lead{align-self:stretch;height:clamp(110px,30svh,280px);margin:0 calc(50% - 50vw) var(--f-s2);border-radius:0}
+.screen.pd-curtain,.screen.pd-result{padding-top:0}
+:is(.pd-curtain,.pd-result) > .f-playbar{position:absolute}
+#app{overflow-x:clip}
+.pd-sun{fill:#FFF1DC}
+.pd-far{fill:#F2AE98}
+.pd-ground{fill:#8A3A24}
+/* after dark the street is at dusk, so it does not glare */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pd-street{background:#D98A73}
+  :root:not([data-theme="light"]) .pd-far{fill:#C4705A}
+  :root:not([data-theme="light"]) .pd-sun{fill:#FFD9A0}
+}
+:root[data-theme="dark"] .pd-street{background:#D98A73}
+:root[data-theme="dark"] .pd-far{fill:#C4705A}
+:root[data-theme="dark"] .pd-sun{fill:#FFD9A0}
+.pd-result__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--f-s3)}
+.pd-house{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .pd-house.is-new,.pd-result .pd-house{animation:pd-raise 360ms var(--f-ease) backwards}
+  .pd-result .pd-house{animation-delay:calc(var(--i) * 45ms)}
+  .pd-lot.is-new{animation:pd-pop 280ms var(--f-ease) backwards}
+  .pd-face.is-new{animation:pd-deal 300ms var(--f-ease) calc(var(--i) * 60ms) backwards}
+  .pd-dock--card{animation:pd-lift 180ms var(--f-ease) backwards}
+}
+@keyframes pd-raise{from{transform:scaleY(0)}}
+@keyframes pd-pop{from{transform:scale(.86)}}
+@keyframes pd-deal{from{transform:translateY(48px);opacity:0}}
+@keyframes pd-lift{from{transform:translateY(24px);opacity:0}}
 
 /* The table. Phone: rivals, what just happened, your town, your hand, then a bar that stays at the foot of the screen.
    Wide: the table on the left and your hand on the right. */
@@ -162,6 +196,7 @@
 
 /* On a phone the town above the hand stays short, so the cards are on screen: each quarter is a name over one line. */
 @media (max-width:699px){
+  .pd-table .pd-street{display:none}
   .pd-goal__bar{display:none}
   .screen.pd-table{gap:var(--f-s2)}
   .pd-town:not(.pd-town--small){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -206,6 +241,21 @@
   .pd-lot__word{display:none}
   .pd-ticker{padding-block:0}
 }
+/* A tablet has room for bigger cards, and its rivals sit side by side. */
+@media (min-width:700px){
+  .pd-table .pd-opps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+  .pd-table .pd-opp{align-content:start;padding:var(--f-s2) var(--f-s3);background:color-mix(in srgb,var(--f-ink) 7%,transparent)}
+  .pd-table .pd-opp--turn{background:color-mix(in srgb,var(--f-accent) 30%,transparent)}
+  .pd-town:not(.pd-town--small){grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+}
+@media (min-width:700px) and (min-height:900px){
+  .pd-fan{--pd-w:140px}
+  .pd-face{min-height:180px}
+  .pd-face .pd-art{width:64px;height:53px}
+  .pd-face--plot .pd-art,.pd-face--wild .pd-art{width:52px;height:43px}
+  .pd-table .pd-street{height:150px}
+}
+@media (orientation:landscape) and (max-height:500px){.pd-table .pd-street{display:none}}
 @media (min-width:900px),(orientation:landscape) and (min-width:700px){
   .screen.pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--f-s5);align-items:start;max-width:1180px;padding-top:var(--f-s4)}
   .pd-table > .f-playbar{grid-column:1 / -1}
@@ -214,7 +264,7 @@
   .pd-table > .pd-side--table{grid-column:1;grid-row:2 / span 2}
   .pd-table > .pd-side--hand{grid-column:2;grid-row:2}
   .pd-table > .pd-dock{grid-column:2;grid-row:3;align-self:start}
-  .pd-fan{--pd-w:112px}
+  .pd-fan{--pd-w:124px}
 }
 @media (min-width:1600px){
   .screen.pd-table{max-width:1600px;gap:var(--f-s8);font-size:22px}
@@ -246,3 +296,10 @@ body.f-std{--f-band:#561E10}
 
 /* set-up is a short form: keep it one comfortable column on wide screens, not the width of the table */
 .screen.pd-setup{max-width:40rem}
+
+/* the end of a game on a wide screen: who won on the left, every town on the right */
+@media (min-width:900px),(orientation:landscape) and (min-width:700px){
+  .screen.pd-result{max-width:1120px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--f-s5) var(--f-s7);align-items:start}
+  .pd-result > .pd-street{grid-column:1 / -1}
+  .screen.pd-curtain{max-width:1120px}
+}
