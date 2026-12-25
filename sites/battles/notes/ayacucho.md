@@ -121,3 +121,5 @@ Not measured: real phone frame time.
   (`shots`). Further off the small carved flash remains, inside the volley's smoke.
 - Mountains: three ranges of ridged noise with a lit and a shaded side to each spur, haze at the foot, snow on the last.
 - Load at the busiest view (50 s): 1.17 million corners with the shadow pass (0.75 before this, 1.3 in the first version).
+- Between 75 and 84 s the eye stays north and west of Sucre's ride, so he crosses the picture whole. It used to stand on his path, and his
+  back filled the picture for two seconds. No step stops there: look at the seconds between the steps as well.

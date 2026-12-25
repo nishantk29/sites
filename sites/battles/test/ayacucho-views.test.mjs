@@ -23,6 +23,14 @@ test('the eye rides at the height of a man on horseback, on firm ground, and nev
   }
 });
 
+test('no officer rides so close to the reader that his back fills the picture', () => {
+  for (const u of army.filter((q) => q.kind === 'general')) for (let t = 10; t <= DURATION; t += 0.25) {
+    if (t >= MOMENT.from && t < MOMENT.to) continue;
+    const e = eyeAt(t, army), p = poseAt(u.keys, t);
+    assert.ok(Math.hypot(p.x - e.x, p.z - e.z) > 4, `${u.id} is ${Math.hypot(p.x - e.x, p.z - e.z).toFixed(1)} from the eye at ${t}s`);
+  }
+});
+
 test('the wide view is short, and a view is set at each edge of the close-up', () => {
   const high = VIEWS.filter((v) => v[5] > 10);
   assert.ok(high.length && high.at(-1)[0] - high[0][0] <= 2, 'one wide view of two seconds');
