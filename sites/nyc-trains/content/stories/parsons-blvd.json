@@ -1,0 +1,62 @@
+{
+ "id": "sub:F03",
+ "story": [
+  [
+   "The name",
+   "The boulevard is named for Samuel Bowne Parsons, who ran a famous plant nursery in Flushing. He sold new plants such as Japanese maples, and the designers of Central Park and Prospect Park used many trees from the family’s nursery.",
+   [
+    "road",
+    "green",
+    "times06"
+   ]
+  ],
+  [
+   "A mayor in overalls",
+   "On April 24, 1937, Mayor Fiorello La Guardia put on a motorman’s overalls and started a ten-car train out of this station. After the trial run he cut a ribbon here. The public was let in at 1 p.m., and a parade marched along Hillside Avenue.",
+   [
+    "times37",
+    "wiki"
+   ]
+  ],
+  [
+   "Student murals",
+   "In 1976 art students from Hillcrest High School painted 12 murals for the west end of the station. Each was four feet square. A $1,000 grant paid for the materials.",
+   [
+    "times76"
+   ]
+  ],
+  [
+   "Half the crowd left",
+   "On December 11, 1988, a new subway line opened nearby under Archer Avenue. Counts of the weekday morning crowd at Parsons Boulevard fell from 10,457 riders before the change to 5,183 after it.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "road": [
+   "Wikipedia, Parsons Boulevard",
+   "https://en.wikipedia.org/wiki/Parsons_Boulevard"
+  ],
+  "green": [
+   "NYC Parks, Brooklyn/Queens Greenway Guide",
+   "https://www.nycgovparks.org/sub_things_to_do/facilities/images/Brooklyn_Queens_GreenwayGuide.pdf"
+  ],
+  "times06": [
+   "The New York Times, Garden City, 2006",
+   "https://www.nytimes.com/2006/06/25/nyregion/thecity/25nurs.html"
+  ],
+  "times37": [
+   "The New York Times, New Subway Link to Jamaica Opened, April 25, 1937",
+   "https://nytimes.com/1937/04/25/archives/new-subway-link-to-jamaica-opened-la-guardia-city-officials-and.html"
+  ],
+  "times76": [
+   "The New York Times, 12 Murals to Decorate Parsons Blvd. Station, 1976",
+   "https://www.nytimes.com/1976/10/29/archives/12-murals-to-decorate-parsons-blvd-station.html"
+  ],
+  "wiki": [
+   "Wikipedia, Parsons Boulevard station",
+   "https://en.wikipedia.org/wiki/Parsons_Boulevard_station"
+  ]
+ }
+}

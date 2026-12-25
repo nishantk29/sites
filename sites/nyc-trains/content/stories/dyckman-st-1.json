@@ -1,0 +1,73 @@
+{
+ "id": "sub:109",
+ "story": [
+  [
+   "The name",
+   "Jan Dyckman, a shoemaker from Europe, came to Manhattan in the 1600s and bought a great deal of land up here with a neighbor, Jan Nagel. The family’s farmhouse, built in the 1780s, still stands on Broadway near 204th Street. Nagle Avenue, outside the station, has the neighbor’s name.",
+   [
+    "parks",
+    "planning",
+    "wiki",
+    "names"
+   ]
+  ],
+  [
+   "The first stop out",
+   "Trains began stopping here on March 12, 1906. The three stations before it, under Washington Heights, were not finished, so trains ran past them. A newspaper described an open valley north of Dyckman Street, with the nearest house blocks away.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "The tunnel mouth",
+   "At the south end, the train comes out of a hill called Fort George. The stone arch over the tunnel is carved with that name and two dates, 1776 and 1906. The first is the year a fort was built on the hill. The second is the year the station opened.",
+   [
+    "nrhp",
+    "fort",
+    "wiki"
+   ]
+  ],
+  [
+   "Birds and a moon",
+   "White tile birds have flown across the station house walls since 1991. They are by the artist Wopo Holup. When the station was repaired, she added a view of the earth as seen from the moon, inspired by the Apollo missions.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Dyckman House Museum",
+   "https://www.nycgovparks.org/parks/dyckman-house-museum/history"
+  ],
+  "planning": [
+   "NYC Planning, Sherman Creek booklet",
+   "https://www.nyc.gov/assets/planning/download/pdf/plans/sherman-creek/booklet.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Dyckman Street station on the 1 line",
+   "https://en.wikipedia.org/wiki/Dyckman_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "names": [
+   "Forgotten New York, From Dyckman to Sherman",
+   "https://forgotten-ny.com/2013/06/from-dyckman-to-sherman-inwood"
+  ],
+  "nyt": [
+   "The New York Times, Trains to Ship Canal, March 13, 1906",
+   "https://www.nytimes.com/1906/03/13/archives/trains-to-ship-canal-but-they-whiz-by-washington-heights-stations.html"
+  ],
+  "nrhp": [
+   "National Register of Historic Places nomination, 2004",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001021.pdf"
+  ],
+  "fort": [
+   "Wikipedia, Fort George in New York",
+   "https://en.wikipedia.org/wiki/Fort_George_(New_York)"
+  ],
+  "art": [
+   "MTA Arts & Design, Birds in Flight-Moon View",
+   "https://mta.info/agency/arts-design/collection/birds-in-flight-moon-view"
+  ]
+ }
+}

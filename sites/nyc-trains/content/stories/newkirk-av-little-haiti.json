@@ -1,0 +1,40 @@
+{
+ "id": "sub:246",
+ "story": [
+  [
+   "The old name",
+   "Newkirk is Dutch for “new church”. It was the name of a family, once spelled Nieukercke, who came over in 1659 and farmed in Flatbush. Newkirk Avenue was built through their land in the late 1800s.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The new name",
+   "On November 18, 2021, the MTA added Little Haiti to the station’s name. This part of Flatbush is home to many Haitian Americans. Haitians celebrate that day. On November 18, 1803, Haiti’s army beat the French in the last major battle of its revolution.",
+   [
+    "mta"
+   ]
+  ],
+  [
+   "The first signs",
+   "When the station opened on August 23, 1920, it was plain Newkirk Avenue, and the old tile still says so. Look for the blue panels with green edges that read “NEWKIRK AVE”, and for the letter N repeated in the band along the wall.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Newkirk Plaza",
+   "https://forgotten-ny.com/2013/03/newkirk-plaza-midwood-park"
+  ],
+  "mta": [
+   "MTA, Newkirk Avenue station renamed, 2021",
+   "https://www.mta.info/press-release/mta-renames-newkirk-avenue-25-station-newkirk-avenue-little-haiti"
+  ],
+  "wiki": [
+   "Wikipedia, Newkirk Avenue-Little Haiti station",
+   "https://en.wikipedia.org/wiki/Newkirk_Avenue%E2%80%93Little_Haiti_station"
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "sub:D05",
+ "story": [
+  [
+   "The name",
+   "In 1671 the governor gave a huge piece of land between the Harlem and Bronx Rivers to John Archer, a Dutch settler. He called it Fordham, which means houses by the ford. A ford is a shallow place to cross a river. The one nearby led to Manhattan.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "A road in the way",
+   "The station opened on July 1, 1933. The main lanes of the Grand Concourse dip into an underpass here to get below Fordham Road, right where the tracks would go. So the tracks split around the road. At the north end, you can sometimes hear car horns through the wall.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The closed passage",
+   "A public passage once ran under the west side of the Concourse, near the Alexander’s department store. It was considered a crime haven, and it closed in April 1991. The stairs were covered over at street level. Shoppers asked for them back in 1993, but the MTA said no.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Fordham Landing Playground",
+   "https://www.nycgovparks.org/parks/fordham-landing-playground/history"
+  ],
+  "wiki": [
+   "Wikipedia, Fordham Road station on the Concourse Line",
+   "https://en.wikipedia.org/wiki/Fordham_Road_station_(IND_Concourse_Line)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IND Concourse Line",
+   "https://www.nycsubway.org/wiki/IND_Concourse_Line"
+  ]
+ }
+}

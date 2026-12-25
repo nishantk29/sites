@@ -1,0 +1,45 @@
+{
+ "id": "sub:G35",
+ "story": [
+  [
+   "Two names",
+   "The station lies between two avenues. Washington Avenue is named for George Washington. Clinton Avenue is named for DeWitt Clinton, the New York governor who backed the Erie Canal. A merchant, George Washington Pine, laid it out in 1832 with trees to attract rich buyers.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "All green",
+   "The tile here is green, like every station on this line. The city’s Independent subway used tile colors to help riders find their way as they traveled out from Lower Manhattan. The G never reaches Manhattan, so the whole line got one color. This stop opened on July 1, 1937.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Painted by students",
+   "In 1986 students from Junior High School 113 painted murals for the station, guided by the artist Joyce Ellen Weinstein. It was part of an MTA program that paired schools with stations. Other artists added murals later, including John Woodrow Kelley’s Mercury in 2000.",
+   [
+    "student",
+    "cross"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Clinton Hill Historic District report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/2017.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Clinton-Washington Avenues station",
+   "https://en.wikipedia.org/wiki/Clinton%E2%80%93Washington_Avenues_station_(IND_Crosstown_Line)"
+  ],
+  "student": [
+   "nycsubway.org, student murals at Clinton-Washington Avenues",
+   "https://www.nycsubway.org/perl/artwork_show?226"
+  ],
+  "cross": [
+   "nycsubway.org, IND Crosstown Line",
+   "https://www.nycsubway.org/wiki/IND_Crosstown_Line"
+  ]
+ }
+}
