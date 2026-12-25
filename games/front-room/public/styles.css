@@ -23,8 +23,8 @@
 body.f-std{--f-band:#0A1640}
 
 /* ---- the picture on the front page: a TV mid-game and three phones, drawn here, on the deep band ---- */
-body.f-std .f-home__mascot{background:none}
-body.f-std .f-home__mascot > .fr-hero{display:block}
+body.f-std div:has(> .fr-hero){background:none}
+body.f-std .fr-hero.fr-hero{display:block}
 .fr-hero{position:relative;width:100%;aspect-ratio:6 / 5}
 .fr-hero svg{display:block;width:100%;height:100%}
 .fr-hero__tv{fill:#020617}
@@ -43,7 +43,7 @@ body.f-std .f-home__mascot > .fr-hero{display:block}
 /* the real drawing sits exactly on the white sheet of the little TV (168 of 600 wide, at 108, 81) */
 .fr-hero .fr-hero__sheet{position:absolute;left:18%;top:16.2%;width:28%;aspect-ratio:1;border-radius:6%}
 /* A phone held upright: the picture gives up height so every way in shows without scrolling. */
-@media (max-width:40rem) and (orientation:portrait){body.f-std .f-home__mascot{width:auto;height:26svh;aspect-ratio:6 / 5}}
+@media (max-width:40rem) and (orientation:portrait){body.f-std div:has(> .fr-hero){width:auto;height:26svh;aspect-ratio:6 / 5}}
 
 /* ---- host or join: one short form in the middle of the page ---- */
 .fr-entry{box-sizing:border-box;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);min-height:calc(100svh - var(--f-header-h))}
