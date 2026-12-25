@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in all six languages",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2109,10 +2109,19 @@
     },
     {
       "id": "R-236",
-      "rule": "Lines Down is a full original platform game: every level can be finished, every bulb and insulator reached, and progress is kept after a reload",
+      "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
       "source": "owner ask 2026-12-24",
-      "scope": "all",
-      "check": "games/lines-down/test/levels.test.js",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-237",
+      "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
       "status": "enforced",
       "note": ""
     }
