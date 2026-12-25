@@ -15,7 +15,9 @@ const here = document.documentElement.lang;
 const asked = new URLSearchParams(location.search).get('lang');
 if (asked) store.set(asked);
 const wanted = [asked, store.get(), ...navigator.languages].filter(Boolean).map(match).find(Boolean);
-if (here === 'en' && wanted && wanted !== 'en') location.replace(links.find((a) => a.dataset.lang === wanted).href);
+// An offline app can answer another language's address with the English page; moving on from there would loop.
+const elsewhere = has.some((c) => location.pathname.startsWith(`/${c}/`));
+if (here === 'en' && !elsewhere && wanted && wanted !== 'en') location.replace(links.find((a) => a.dataset.lang === wanted).href);
 
 // The sheet: the visitor's own language (from their device) goes to the top, and a long list gets a search box.
 const list = document.querySelector('.lang-sheet ul');

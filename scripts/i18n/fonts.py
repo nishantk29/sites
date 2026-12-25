@@ -63,8 +63,15 @@ FAMILIES = {'Alegreya': ('serif', ['400', '600']), 'Besley': ('serif', ['700']),
             "'Source Serif 4'": ('serif', ['400 700'], 'italic'), "'Schibsted Grotesk'": ('sans', ['400 800']),
             # Health Care
             "'Bricolage Grotesque'": ('sans', ['200 800']), "'Source Sans 3'": ('sans', ['200 900'])}
+# Game Night: reading face and title face. Neither file has Turkish or Vietnamese letters.
+FAMILIES.update({'Rubik': ('sans', ['300 900']), 'Unbounded': ('sans', ['100 900'])})
+RUBIK, UNBOUNDED = 'rubik/Rubik[wght].ttf', 'unbounded/Unbounded[wght].ttf'
+TURKISH = 'U+011E-011F, U+0130, U+015E-015F'
+OWN['tr'] = [('Rubik', RUBIK, 'rubik', '300 900', TURKISH), ('Unbounded', UNBOUNDED, 'unbounded', '100 900', TURKISH)]
+# Rubik has no Vietnamese.
+OWN['vi'] += [('Rubik', 'notosans/NotoSans[wdth,wght].ttf', 'sans', '300 900', LATIN), ('Unbounded', UNBOUNDED, 'unbounded', '100 900', LATIN)]
 # Headline faces whose range starts light: they still take the bold cut where a script has only two.
-DISPLAY = {"'Bricolage Grotesque'", "'Shrikhand'", "'Source Serif 4'"}
+DISPLAY = {'Unbounded', "'Bricolage Grotesque'", "'Shrikhand'", "'Source Serif 4'"}
 
 
 def numbers(spec):
@@ -74,7 +81,7 @@ def numbers(spec):
 
 
 def used(code):
-    text = ''.join(v for f in SITES.glob(f'*/i18n/**/{code}.json') for v in json.loads(f.read_text()).values())
+    text = ''.join(v for f in [*SITES.glob(f'*/i18n/**/{code}.json'), *SITES.parent.glob(f'games/*/i18n/{code}.json')] for v in json.loads(f.read_text()).values())
     return sorted({c for c in text if ord(c) in set(numbers(SCRIPTS[code]['range']))})
 
 

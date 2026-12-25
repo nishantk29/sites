@@ -1,3 +1,5 @@
 /* Made by scripts/i18n/fonts.py. Noto, Amiri and the sites' own fonts, SIL Open Font License. */
 @font-face { font-family: 'Shrikhand'; src: url(vi-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0020-024F, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+20AB; }
 @font-face { font-family: 'Gabarito'; src: url(vi-sans.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0020-024F, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+20AB; }
+@font-face { font-family: Rubik; src: url(vi-sans.woff2) format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: U+0020-024F, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+20AB; }
+@font-face { font-family: Unbounded; src: url(vi-unbounded.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0020-024F, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+20AB; }

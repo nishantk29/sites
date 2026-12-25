@@ -21,7 +21,7 @@ export function withPicker(html, { languages, code, address }) {
     + `<input type="search" class="lang-find" aria-label="${words.search}" placeholder="${words.search}" autocomplete="off" hidden>`
     + `<ul>${rows}</ul></div>`;
   return html
-    .replace(/(<nav class="nk-nav" id="nk-nav"[^>]*>[\s\S]*?)(<\/nav>)/, (m, open, close) => `${open}${button('lang-row')}${close}`)
-    .replace('<a class="nk-foot__made"', () => `${button('lang-foot')}<a class="nk-foot__made"`)
+    .replace(/(<nav class="(?:nk|f)-nav" id="(?:nk|f)-nav"[^>]*>[\s\S]*?)(<\/nav>)/, (m, open, close) => `${open}${button('lang-row')}${close}`)
+    .replace(/<a class="(?:nk-foot__made|f-footer-made)"/, (m) => `${button('lang-foot')}${m}`)
     .replace('</body>', () => `${sheet}\n</body>`);
 }
