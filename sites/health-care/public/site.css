@@ -205,6 +205,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc .hc-jump a{display:inline-flex;align-items:center;min-height:var(--tap);color:#fff;font-weight:600}
 [hidden]{display:none!important}
 .nk-textpage{padding-bottom:var(--s8)}
+.nk-textpage p a{text-decoration:underline;text-underline-offset:.2em}
 
 /* openable rows, and the deeper layer for people inside the system */
 .hc summary{cursor:pointer;list-style:none;min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-family:var(--font-display);font-weight:700;font-size:var(--fs-lead);line-height:1.3}

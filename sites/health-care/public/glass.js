@@ -18,7 +18,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;if(p.y>bar
  vec3 c=film;float glow=1.-solid,sun=.5+.5*sin(move*.05);vec3 edge=vec3(.70,.96,.95);
  // The slide: the light box shows through it, and its ground edges hold the light.
  vec4 s=piece[0];float d=sq(p,s,3.);c*=1.-.5*glow*smoothstep(-5.,0.,sq(p-vec2(1.,2.5),s,3.))*step(d,0.);
- if(d>-1.){float x=p.x-s.x;vec3 g=mix(film*1.25+vec3(.10,.13,.20),film,solid);
+ if(d>-1.){float x=p.x-s.x;vec3 g=mix(film*1.25+vec3(.10,.13,.20),vec3(.27,.26,.58),solid);
   float band=exp(-pow((x+p.y*.7-s.z*(-.1+sun*1.3))/20.,2.));g+=vec3(.20,.25,.34)*band*glow;
   // The cover glass, a round one, with the specimen under it.
   vec2 m=vec2(s.x+(label+s.z)*.5+1.,s.y+s.w*.5);float e=(s.w*.5-5.)-length(p-m),in_=clamp(e*dpr+.5,0.,1.);
@@ -46,11 +46,12 @@ const STAIN = { violet: [0.56, 0.24, 1], blue: [0.10, 0.50, 1], green: [0.05, 0.
 const N = SHELF.length;
 const FOOT = `${NOISE}uniform sampler2D pic;uniform vec4 jar[${N}],stain[${N}];uniform float zoom,sway,sun;uniform vec3 film;
 void main(){vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;
- // q is in centimetres from the middle of the shelf, up.
- vec2 q=vec2(p.x-size.x*.5,size.y-p.y)/zoom+vec2(min(3.,(95.-size.x/zoom)*.5),-3.),uv=vec2(q.x/96.+.5,(18.6-q.y)/20.);
- bool in_=uv.y>0.&&uv.y<1.&&uv.x>0.&&uv.x<1.;float glass=in_?texture2D(pic,vec2(uv.x,uv.y*.5)).r:0.,room=in_?texture2D(pic,vec2(uv.x,.5+uv.y*.5)).r:0.;room=room*room*10.4;
+ // q is in centimetres from the middle of the shelf, up. On a very wide screen the shelf starts again.
+ vec2 q=vec2(p.x-size.x*.5,size.y-p.y)/zoom+vec2(3.,-3.);
+ vec2 l=vec2(q.x*zoom/size.x-sun,(q.y-3.)/17.);q.x=mod(q.x+48.,96.)-48.;vec2 uv=vec2(q.x/96.+.5,(18.6-q.y)/20.);
+ bool in_=uv.y>0.&&uv.y<1.;float glass=in_?texture2D(pic,vec2(uv.x,uv.y*.5)).r:0.,room=in_?texture2D(pic,vec2(uv.x,.5+uv.y*.5)).r:0.;room=room*room*10.4;
  // The light box behind the shelf, brightest low down and where the light is.
- vec2 l=vec2(q.x*zoom/size.x-sun,(q.y-3.)/17.);float box=exp(-dot(l*vec2(1.5,1.1),l*vec2(1.5,1.1)));
+ float box=exp(-dot(l*vec2(1.5,1.1),l*vec2(1.5,1.1)));
  vec3 c=mix(film,mix(vec3(.30,.34,.86),vec3(.20,.22,.62),dark),box*.78*smoothstep(-1.2,1.,q.y));
  vec3 under=vec3(0.);
  for(int i=0;i<${N};i++){vec4 j=jar[i];float x=q.x-j.x;if(abs(x)>j.y*2.2)continue;
@@ -113,7 +114,7 @@ const head = document.querySelector('.nk-top'), foot = document.querySelector('.
   // The stains are one weight on one spring: scrolling pushes it, and it comes to rest within a second or two.
   let tilt = 0, speed = 0, last = scrollY, at = 0;
   const drawn = surface(canvas, FOOT, ['jar', 'stain', 'zoom', 'sway', 'sun', 'film'], () => canvas.clientHeight, (gl, U, w, h) => {
-    above(canvas, foot); gl.uniform1f(U.zoom, Math.max(h / 21.5, w / 94));
+    above(canvas, foot); gl.uniform1f(U.zoom, h / 21.5);
     gl.uniform4fv(U.jar, SHELF.flatMap((j) => j.slice(0, 4))); gl.uniform4fv(U.stain, SHELF.flatMap((j) => [...STAIN[j[5]], j[4]]));
   }, (gl, U) => {
     const now = performance.now(), dt = Math.min(0.04, (now - at) / 1000); at = now; const push = Math.max(-40, Math.min(40, scrollY - last)); last = scrollY;
