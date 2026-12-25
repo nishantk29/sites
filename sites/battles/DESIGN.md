@@ -27,9 +27,9 @@ The rules below this section describe the older pages, which the other nine batt
 
 ## Type
 
-- One reading face for every page: Literata (400, 400 italic, 600). Body is 17px at 1.55, lines under 68 characters.
-- One headline face per battle, chosen to match its art, set through `--battle-font` in that battle's stylesheet. Cannae uses Cinzel, drawn from Roman inscriptions; it is also the lettering laid into the mosaic. The home page's headline is Literata.
-- Buttons, the top bar and the footer keep the design system's face.
+- One reading face for every page: Alegreya (400, 400 italic, 600). Body is 17px at 1.55, lines under 68 characters.
+- One headline face per battle, chosen to match its art, set through `--battle-font` in that battle's stylesheet. Cannae uses Cinzel, drawn from Roman inscriptions; it is also the lettering laid into the mosaic. The site's own title face is Grenze, on the home, help and missing-page screens.
+- Buttons and the footer's small print use the reading face; the name in the top bar uses the page's headline face.
 - Sizes come from the shared scale (15, 17, 20, 22, 28, 40, 64). Sentence case everywhere; Cinzel's capitals are the face's own small capitals, not typed capitals.
 - Font files ship with the site, with their licences, and are credited in `app.json`.
 

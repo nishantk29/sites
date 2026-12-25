@@ -29,7 +29,7 @@ export const MOMENT = {
 // Day and hour (0 to 24) through the battle, for the caption and for the light.
 export const CLOCK = [
   [0, 1, 5.5], [14, 1, 8], [21, 1, 10.25], [27, 1, 11.5], [33, 1, 14], [41, 1, 15.5], [46, 1, 16], [50, 1, 16.75], [54, 1, 18.5],
-  [58, 1, 21.5], [62, 2, 2], [66, 2, 6], [70, 2, 13], [78, 2, 16], [88, 2, 17.25], [97, 2, 18.75], [104, 2, 19.5], [112, 2, 21.75],
+  [58, 1, 21.5], [62, 2, 2], [66, 2, 6], [70, 2, 13], [78, 2, 16], [88, 2, 17.25], [97, 2, 18.75], [104, 2, 19.5], [112, 2, 20.25], [116.2, 2, 20.95],
   [117, 3, 4.5], [128, 3, 11], [131, 3, 13], [136, 3, 15], [146, 3, 15.6], [153, 3, 17.5], [158, 3, 21], [164, 4, 9], [170, 4, 18],
 ];
 export function hourAt(t) {
@@ -72,7 +72,7 @@ export const UNITS = [
     away({ w: 18, d: 2, a: 220 }), ...enter(50, BALTIMORE), { t: 58, x: 33, z: 14 }, { t: 63, x: 28.5, z: 5, w: 13, d: 2.2, a: 75 }, { t: 97 },
     { t: 103, x: 6, z: 24, a: 40 }, { t: 108 }, { t: 116, x: 24.5, z: 8, w: 13, a: 65 }, { t: 121, wild: 0.4 }, { t: 128, x: 27.5, z: 4, alive: 0.91 }, { t: 131, wild: 0 } ] },
   { id: 'greene', side: 'union', kind: 'foot', figures: 14, label: 'Greene’s brigade', tag: [-2, -3], keys: [
-    away({ w: 7, d: 1.4, a: 220 }), ...enter(51, BALTIMORE), { t: 59, x: 30, z: 6 }, { t: 63, x: 26.6, z: -4.6, a: 60 }, { t: 104 }, { t: 112, alive: 0.83 }, { t: 128, alive: 0.79 } ] },
+    away({ w: 7, d: 1.4, a: 220 }), ...enter(51, BALTIMORE), { t: 59, x: 30, z: 6 }, { t: 63, x: 27.2, z: -4.9, a: 60 }, { t: 104 }, { t: 112, alive: 0.83 }, { t: 128, alive: 0.79 } ] },
   { id: 'hays', side: 'union', kind: 'foot', figures: 38, label: 'Second Corps', who: 'Hancock', tag: [6, -1], keys: [
     away({ w: 7, d: 2, a: 270 }), ...enter(55, TANEYTOWN), { t: 64, x: 3, z: 6 }, { t: 135, alive: 0.88 }, { t: 146, alive: 0.68, wild: 0.3 }, { t: 151, alive: 0.65, wild: 0 } ] },
   { id: 'gibbon', side: 'union', kind: 'foot', figures: 38, keys: [
@@ -124,7 +124,7 @@ export const UNITS = [
     { t: 157 }, { t: 164, x: -12, z: -25, a: 100, alive: 0.73 } ] },
   { id: 'johnson', side: 'confederate', kind: 'foot', figures: 64, label: 'Johnson', tag: [4, -3], keys: [
     away({ w: 16, d: 1.8, a: 28 }), ...enter(50, PIKE), { t: 58, x: -18, z: -36 }, { t: 63, x: 14, z: -29, a: 90 }, { t: 68, x: 37, z: -13, w: 16, a: 235 }, { t: 103 },
-    { t: 108, x: 32.5, z: -3, w: 13, a: 245, wild: 0.6, alive: 0.94 }, { t: 113, x: 30.4, z: 0.5, alive: 0.88 }, { t: 119, wild: 0.6 }, { t: 128, x: 31.5, alive: 0.71 }, { t: 132, x: 37, z: -8, w: 14, alive: 0.7, wild: 0 },
+    { t: 108, x: 32.5, z: -3, w: 13, a: 250, wild: 0.6, alive: 0.94 }, { t: 113, x: 31.2, z: 0, a: 258, alive: 0.88 }, { t: 119, wild: 0.6 }, { t: 128, x: 31.5, alive: 0.71 }, { t: 132, x: 37, z: -8, w: 14, alive: 0.7, wild: 0 },
     { t: 156 }, { t: 160, x: 15, z: -31, a: 180 }, { t: 167, x: -16, z: -32, a: 100 } ] },
   { id: 'anderson', side: 'confederate', kind: 'foot', figures: 71, label: 'Anderson', tag: [-5, 0], keys: [
     away({ w: 20, d: 1.8, a: 28 }), ...enter(44, PIKE), { t: 54, x: -42, z: -34, a: 60 }, { t: 66, x: -23, z: 13, w: 20, a: 95 }, { t: 92 }, { t: 97, x: -10, z: 19, wild: 0.6, alive: 0.88 },
@@ -150,7 +150,7 @@ export const UNITS = [
   { id: 'longLine', side: 'confederate', kind: 'gun', figures: 25, label: 'About 150 guns', tag: [-7, 2], keys: [ away({ w: 40, d: 0.4, a: 97 }), ...enter(119, { x: -17.4, z: 15.5 }), { t: 156 }, { t: 156.01, z: 900 } ] },
 ];
 
-// Where shots are being fired, for the smoke: a line `w` long centred on x, z facing `a`; n puffs in the air at once; big for cannon.
+// Where shots are being fired, for the smoke: a line `w` long centred on x, z facing `a`; n puffs in the air at once; big for cannon; bank thins what is left lying (1 is the usual).
 export const FIRES = [
   { from: 14, to: 27, x: -24, z: -39, w: 22, a: 285, n: 16 }, { from: 15, to: 28, x: -31, z: -42, w: 20, a: 105, n: 14 }, { from: 12, to: 47, x: -46, z: -47, w: 9, a: 105, n: 5, big: 1 },
   { from: 35, to: 46, x: -21, z: -37, w: 20, a: 285, n: 18 }, { from: 36, to: 46, x: -25, z: -38, w: 22, a: 105, n: 14 }, { from: 34, to: 45, x: -8, z: -48, w: 16, a: 330, n: 14 },
@@ -159,7 +159,7 @@ export const FIRES = [
   { from: 78, to: 86, x: -24, z: 38, w: 28, a: 72, n: 9, big: 1 }, { from: 81, to: 95, x: -13.5, z: 43.5, w: 22, a: 240, n: 22 }, { from: 88, to: 97, x: -10, z: 44, w: 10, a: 250, n: 14 },
   { from: 88, to: 100, x: -0.6, z: 53.2, w: 9, a: 245, n: 14 }, { from: 88, to: 100, x: -5, z: 53.5, w: 10, a: 72, n: 10 }, { from: 90, to: 97, x: -11.5, z: 25, w: 14, a: 300, n: 13 },
   { from: 96, to: 103, x: 0, z: 22, w: 20, a: 270, n: 14 }, { from: 76, to: 86, x: 37, z: -18.5, w: 5, a: 235, n: 4, big: 1 },
-  { from: 105, to: 115, x: 27.6, z: -3.5, w: 9, a: 60, n: 13 }, { from: 106, to: 115, x: 31.5, z: -1, w: 12, a: 245, n: 11 }, { from: 107, to: 113, x: 15.8, z: -9, w: 8, a: 20, n: 11 },
+  { from: 105, to: 115, x: 27.6, z: -3.5, w: 9, a: 60, n: 6, bank: 0.2 }, { from: 106, to: 115, x: 31.5, z: -1, w: 12, a: 245, n: 3, bank: 0.2 }, { from: 107, to: 113, x: 15.8, z: -9, w: 8, a: 20, n: 11 },
   { from: 118, to: 129, x: 28, z: 3, w: 14, a: 65, n: 18 }, { from: 118, to: 129, x: 31.5, z: 0, w: 13, a: 245, n: 14 },
   { from: 130, to: 136, x: -17, z: 15.5, w: 40, a: 97, n: 34, big: 1 }, { from: 130.5, to: 139, x: 0.6, z: 16, w: 32, a: 270, n: 16, big: 1 }, { from: 139, to: 148, x: 0.6, z: 23, w: 16, a: 270, n: 5, big: 1 }, { from: 130.5, to: 148, x: 12, z: -7, w: 7, a: 300, n: 5, big: 1 },
   { from: 142, to: 150, x: 1.4, z: 9.5, w: 16, a: 270, n: 13 }, { from: 145, to: 150, x: -3.2, z: 15.5, w: 5, a: 355, n: 6 }, { from: 145, to: 150, x: -1.6, z: 8, w: 13, a: 90, n: 5 },

@@ -52,7 +52,7 @@ page({
   title: 'Battles',
   description: 'Famous battles from different ages and continents, shown in the art of their place.',
   css: '/css/home.css', over: true,
-  preload: '/fonts/zcool-xiaowei-latin.woff2',
+  preload: '/fonts/grenze-latin-800-normal.woff2',
   script: '/js/home.js',
   main: `<main id="main" class="home">
 <section class="scene scene--open">

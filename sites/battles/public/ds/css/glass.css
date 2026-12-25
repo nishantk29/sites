@@ -47,5 +47,5 @@
 .nk-foot__art { display: block; width: 100%; }
 @media (min-width: 720px) {
   .nk-foot.nk-foot .nk-foot__in { display: flex; flex-wrap: nowrap; gap: var(--s7); padding: var(--s6) 0; }
-  .nk-foot .nk-foot__name { margin-right: auto; }
+  .nk-foot .nk-foot__name { margin-inline-end: auto; }
 }
