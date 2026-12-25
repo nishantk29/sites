@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 320,
+      "id": "wards",
+      "visible": false,
+      "kind": "game",
+      "name": "Wards",
+      "href": "https://wards.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Solve twelve great locks from the inside.",
+      "about": "Solve twelve great locks from the inside.",
+      "color": "#B8862B",
+      "ink": "#111113",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "wards.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Wards",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Game rules and code are original.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}
