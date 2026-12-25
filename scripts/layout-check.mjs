@@ -119,6 +119,28 @@ function measure({ phone }) {
     const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t);
     if (w > 3 && h > 0.35 * Math.min(a.b - a.t, b.b - b.t)) found.push(['text overlapping', `${name(a.el)} on ${name(b.el)}`]);
   }
+  // A heading, label or other short run of words whose last line holds one word on its own.
+  for (const el of all) {
+    if (!seen(el) || getComputedStyle(el).display === 'inline') continue;
+    const words = (el.textContent || '').trim().split(/[ \t\n\r]+/); // a no-break space keeps two words one
+    const heading = /^H[1-6]$/.test(el.tagName);
+    if (words.length < 3 || (!heading && (words.length > 9 || el.querySelector('br, svg, img')))) continue;
+    // Only words that run on as one sentence: a row or a stack of separate parts breaks where it is built to.
+    if (/flex|grid|table/.test(getComputedStyle(el).display) && el.children.length) continue;
+    if ([...el.querySelectorAll('*')].some((c) => getComputedStyle(c).display !== 'inline')) continue;
+    const tops = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      for (const m of n.textContent.matchAll(/[^ \t\n\r]+/g)) {
+        const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+        const q = range.getClientRects()[0];
+        if (q && q.width > 1) tops.push(Math.round(q.top + q.height / 2));
+      }
+    }
+    if (tops.length < 3) continue;
+    const last = tops.at(-1), line = (a, b) => Math.abs(a - b) < 8;
+    if (!line(last, tops[0]) && !line(last, tops.at(-2))) found.push(['one word on the last line', name(el)]);
+  }
   window.scrollTo(sx, sy);
   return found;
 }

@@ -6,7 +6,7 @@ import { esc, formatDate } from '../lib.js';
 import { layout } from '../render.js';
 
 export const GUIDE_NAME = 'City Hall Explained';
-const ORIGIN = 'https://receipts.hatethespurs.com';
+const ORIGIN = 'https://cityhall.hatethespurs.com';
 
 /** What every page of the guide shares: the settings and 404 pages (src/render.js) take it too. */
 export const GUIDE_SITE = {

@@ -20,6 +20,8 @@
     "crons": ["0 13 * * 1", "30 11 * * *"]
   },
   "routes": [
+    { "pattern": "cityhall.hatethespurs.com", "custom_domain": true },
+    // Old addresses: page loads forward to the new one (packages/hosts); /review stays on receipts (src/worker.js).
     { "pattern": "receipts.hatethespurs.com", "custom_domain": true },
     { "pattern": "promises.hatethespurs.com", "custom_domain": true }
   ],
