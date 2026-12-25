@@ -109,4 +109,4 @@ workflows are kept in `docs/github-workflows/`. See [docs/deploying.md](docs/dep
 - Crown, chalice, lantern and crest icons drawn for Quest Night.
 - Role icons from [game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors (CC BY 3.0).
 - Interface icons from [Phosphor](https://phosphoricons.com) (MIT).
-- Font: Geist (SIL Open Font License 1.1), from the Game Night kit (`public/fonts/`, `LICENSE-geist.txt`).
+- Font: Rubik (SIL Open Font License 1.1), from the Game Night kit (`public/fonts/`, `LICENSE-rubik.txt`).

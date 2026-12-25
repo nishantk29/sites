@@ -15,7 +15,7 @@ Play at [lastletter.hatethespurs.com](https://lastletter.hatethespurs.com) once 
 - `public/rooms/` and `src/rooms/worker.js`: copies from `packages/rooms` (the shared room server and lobby). Do not edit them here; change the package and run `npm run sync-kit` at the root.
 - `src/worker.js`: the Worker. It serves the game and runs the rooms in a Durable Object.
 - `public/styles.css`: the game's colours and layout, built from the family kit tokens.
-- `public/family.css` and the Geist font: copies from `packages/game-kit`. Do not edit them here.
+- `public/family.css` and the Rubik font: copies from `packages/game-kit`. Do not edit them here.
 - `public/sw.js`: offline cache. Its `FILES` list must name every file the game needs. `VERSION` stays `'dev'`; the deploy build stamps a content hash (`scripts/stamp-assets.mjs`).
 
 ## Rules

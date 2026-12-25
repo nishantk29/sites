@@ -17,7 +17,7 @@ test('kit, fonts, manifest, icons and the kit toggle are present', () => {
   const css = read('public/styles.css');
   assert.match(css, /:root\[data-theme="dark"\]/);
   assert.match(read('public/index.html'), /href="\/family\.css"/);
-  assert.ok(existsSync('public/fonts/geist-var.woff2'));
+  assert.ok(existsSync('public/fonts/rubik-var.woff2'));
   const m = JSON.parse(read('public/manifest.webmanifest'));
   for (const i of m.icons) assert.ok(existsSync('public' + i.src), i.src);
   assert.ok(existsSync('public/icons/apple-touch-icon.png'));

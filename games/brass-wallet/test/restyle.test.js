@@ -1,4 +1,4 @@
-// The flat Geist restyle (2026-12-03), moved onto the design standard (2026-12-10): the standard top bar, Credits-only
+// The flat Rubik restyle (2026-12-03), moved onto the design standard (2026-12-10): the standard top bar, Credits-only
 // footer, one font, the kit's three button looks, the five per-game variables, light and dark palettes, no textures,
 // the kit copies, and text contrast in both palettes.
 import { test } from 'node:test';
@@ -27,19 +27,19 @@ test('top bar and footer: the kit blocks on every page, and home is the kit temp
   assert.match(app, /document\.querySelector\('\.f-header-help'\)\?\.setAttribute\('data-act', 'help'\)/, 'the help icon opens How to play in place');
 });
 
-test('one font: Geist is the only typeface named in the shipped CSS, markup and script', () => {
+test('fonts: Rubik and the Almendra title face are the only typefaces named in the shipped CSS, markup and script', () => {
   for (const [f, t] of shipped) {
-    assert.doesNotMatch(t, /Bitter|Rubik|Limelight/, f + ' still names an old face');
+    assert.doesNotMatch(t, /Bitter|Geist|Limelight/, f + ' still names an old face');
   }
   const kit = fs.readFileSync('public/family.css', 'utf8');
   const faces = [...kit.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual([...new Set(faces)], ['Geist'], 'the only @font-face in the game is Geist (it comes from the kit)');
-  assert.match(css, /--f-display-font:"Geist"/);
-  assert.match(css, /--f-ui-font:"Geist"/);
+  assert.deepEqual([...new Set(faces)], ['Rubik'], 'the kit declares only Rubik; the game adds its title face in styles.css');
+  assert.match(css, /--f-display-font:"Almendra","Rubik"/);
+  assert.match(css, /--f-ui-font:"Rubik"/);
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(html, /<link[^>]+rel="preload"[^>]*as="font"/);
   assert.match(html, /<link rel="stylesheet" href="\/family\.css">\s*<link rel="stylesheet" href="\/styles\.css">/, 'the kit loads before the game');
-  assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
+  assert.match(sw, /'\/fonts\/rubik-var\.woff2'/);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/, 'every control inherits the page font');
 });
 
@@ -88,15 +88,15 @@ test('corners use the kit radius tokens, never raw pixel values for buttons and 
   assert.doesNotMatch(css, /border-radius:\s*(2|8|18)px/, 'raw radii are gone');
 });
 
-test('the kit copies match packages/game-kit (family.css and Geist)', () => {
-  for (const [a, b] of [['public/family.css', '../../packages/game-kit/family.css'], ['public/fonts/geist-var.woff2', '../../packages/game-kit/fonts/geist-var.woff2']]) {
+test('the kit copies match packages/game-kit (family.css and Rubik)', () => {
+  for (const [a, b] of [['public/family.css', '../../packages/game-kit/family.css'], ['public/fonts/rubik-var.woff2', '../../packages/game-kit/fonts/rubik-var.woff2']]) {
     assert.ok(fs.readFileSync(a).equals(fs.readFileSync(b)), a + ' has drifted from the kit');
   }
 });
 
 test('service worker precaches the kit stylesheet and the one font, and every precached file exists', () => {
   const list = [...sw.match(/const PRECACHE = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  assert.ok(list.includes('/family.css') && list.includes('/fonts/geist-var.woff2'));
+  assert.ok(list.includes('/family.css') && list.includes('/fonts/rubik-var.woff2'));
   for (const url of list) {
     if (url === '/') continue;
     assert.ok(fs.existsSync('public' + url), url + ' is precached but missing');

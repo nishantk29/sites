@@ -7,7 +7,7 @@
   --f-on-accent:#220C10;
   --f-bg:#220C10;
   --f-ink:#FBEDE8;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Federo","Rubik",system-ui,sans-serif;
   color-scheme:dark;
 }
 /* night is a deeper ground; every phone flips at the same moment */
@@ -1390,3 +1390,6 @@ body.f-std{--f-band:#46101A}
 
 /* a player who has just joined sees "You’re in" before the code card, which is for the next person */
 @media (max-width:767px){[data-mount="playerlobby"] .rm-side{order:-1}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Federo";src:url("/fonts/federo.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

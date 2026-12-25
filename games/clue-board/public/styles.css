@@ -1,7 +1,7 @@
-/* Top Rung: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Geist and the three
+/* Top Rung: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Rubik and the three
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. */
-:root{--f-accent:#4F6D8F;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#EBF1F7;--f-ink:#0F2033;
+:root{--f-accent:#4F6D8F;--f-on-accent:#FFFFFF;--f-display-font:"Titan One","Rubik",system-ui,sans-serif;--f-bg:#EBF1F7;--f-ink:#0F2033;
   --f-line:#0F2033;--f-danger:#A4161A;--paper-2:#DBE2EB;--muted:#394656;--wash:rgba(15,32,51,.08);color-scheme:light}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#0E151D;--f-ink:#F6F7F9;--f-line:#F6F7F9;--paper-2:#1C2631;--muted:#B2BCC7;--wash:rgba(246,247,249,.1);color-scheme:dark}
@@ -255,3 +255,6 @@ button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-r
 
 /* The table look: Top Rung wears a slate blue at the top and the foot (table.css). */
 body.f-std{--f-band:#1F3247}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Titan One";src:url("/fonts/titan-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

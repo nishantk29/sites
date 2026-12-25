@@ -1,13 +1,13 @@
 # Wards design
 
 Uses the Game Night family kit (`packages/game-kit`) and the games' table look (`public/table.css`). Do not edit
-`public/family.css` or the Geist font here; run `npm run sync-kit`.
+`public/family.css` or the Rubik font here; run `npm run sync-kit`.
 
 | Variable | Value |
 | --- | --- |
 | `--f-accent` | `#E0A83C`, polished brass |
 | `--f-on-accent` | `#21100F` |
-| `--f-display-font` | Geist |
+| `--f-display-font` | Rubik |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
 | `--f-band` | `#2A1218`, oxblood: the top, the foot and the front picture |
 
@@ -35,3 +35,7 @@ pictures come late, the shadows get plainer first and then the picture gets soft
 ## Motion
 The scene is the game, so it moves for as long as it is being played. With reduced motion the camera doesn't shake, and the
 floor and the hint's lights don't pulse.
+
+## Title face (2026-12-25)
+
+Titles use Pirata One, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

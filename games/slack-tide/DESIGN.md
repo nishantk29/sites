@@ -2,13 +2,13 @@
 
 Uses the Game Night family kit (`packages/game-kit`) and the games' table look (`public/table.css`): a deep petrol band for
 the top, the foot and the front picture, a pale water ground by day and a deep one by night, no boxes, one filled button.
-Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit`.
+Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit`.
 
 | Variable | Value |
 | --- | --- |
 | `--f-accent` | `#1FA6B8` |
 | `--f-on-accent` | `#111113` |
-| `--f-display-font` | Geist |
+| `--f-display-font` | Rubik |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
 
 ## Pieces
@@ -25,3 +25,7 @@ to place, dashed for the ones after, faded once it has a column. The end screen 
 
 ## TV
 No footer. Type is sized from the screen height so it reads from a sofa and nothing scrolls. Nothing is typed on the TV.
+
+## Title face (2026-12-25)
+
+Titles use Fondamento, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

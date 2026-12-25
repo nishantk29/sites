@@ -1,6 +1,6 @@
 # Bluff Dice design
 
-The lead pane is the table: one field of leather brown from edge to edge, with everyone's cup, the bid and the dice drawn on it. The buttons sit beside it (laptop) or below it (phone) on the page. Uses the family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+The lead pane is the table: one field of leather brown from edge to edge, with everyone's cup, the bid and the dice drawn on it. The buttons sit beside it (laptop) or below it (phone) on the page. Uses the family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -10,7 +10,7 @@ Five variables on `:root` in `public/styles.css`, plus the hub's extras:
 | --- | --- | --- |
 | `--f-accent` | `#9A5A2B` (brown, with white text: the primary button fill and the one hero surface) | same |
 | `--f-on-accent` | `#FFFFFF` (about 5.4:1 on the brown) | same |
-| `--f-display-font` | `"Geist"` | same |
+| `--f-display-font` | `"Rubik"` | same |
 | `--f-bg` | `#F4EFE6` | `#171613` |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` |
 | `--f-line` | ink (the family outlined button uses it) | ink |
@@ -22,7 +22,7 @@ The page follows the system colour scheme. There is no toggle.
 
 ## Look
 
-- Geist only. Headings 900, tight tracking. Every control inherits the font.
+- Rubik only. Headings 900, tight tracking. Every control inherits the font.
 - Buttons: the three family looks. Filled brown primary (52px), outlined secondary, red-outlined danger; 3px ink border, 4px corner, weight 700, sentence case. Small controls (Remove, Up, Down, Fewer, More, Menu, the six faces) are secondary buttons at 44px. A chosen face takes the primary fill, as the hub's pressed filters do. The six faces are drawn dice to tap; the chosen one lifts, with an accent bar under it, and each keeps its word for screen readers.
 - The raise button names the bid it places ("Bid 4 fives"). When the pick is not a legal raise it stays in place, marked `aria-disabled`, and a polite live line under it says "Go higher than the current bid."
 - "I'm playing too" is a toggle button with `aria-pressed` and a fixed label; an ink-filled box beside the label shows it is on.
@@ -62,7 +62,7 @@ Each page follows the shared design standard (`docs/design-standard.md`): a lead
 
 ## Tests
 
-`test/design.test.js` computes contrast from the hex values in `styles.css` (4.5:1 text and primary button, 3:1 outlines, light and dark), checks Geist glyph coverage, no other fonts, 4px radii, hard shadows, no gradients, button looks, focus, reduced motion, and the offline files.
+`test/design.test.js` computes contrast from the hex values in `styles.css` (4.5:1 text and primary button, 3:1 outlines, light and dark), checks Rubik glyph coverage, no other fonts, 4px radii, hard shadows, no gradients, button looks, focus, reduced motion, and the offline files.
 
 ## Rooms
 
@@ -75,3 +75,6 @@ Each page follows the shared design standard (`docs/design-standard.md`): a lead
 
 Bluff Dice wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an oxblood red: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+## Title face (2026-12-25)
+
+Titles use Rye, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

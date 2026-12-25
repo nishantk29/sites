@@ -1,4 +1,4 @@
-/* Table Questions wears the Game Night hub look: warm paper, ink outlines, hard shadows, Geist 900 headings.
+/* Table Questions wears the Game Night hub look: warm paper, ink outlines, hard shadows, Rubik 900 headings.
    The game keeps its own peach accent as its identity: the one primary button and one hero surface (the start
    screen's header card, the question card on the play screen) are filled with it, always with the 3px ink outline.
    --f-on-accent is ink so the text on the peach hits 8.3:1. The dark palette follows the system setting.
@@ -6,7 +6,7 @@
 :root{
   --f-accent:#A77BF0;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Patrick Hand","Rubik",system-ui,sans-serif;
   --f-bg:#EFE9F9;
   --f-ink:#1D0A38;
   --f-line:#1D0A38;
@@ -187,3 +187,6 @@ textarea.field-input{resize:vertical}
 
 /* The table look: Table Questions wears an iris violet at the top and the foot (table.css). */
 body.f-std{--f-band:#2E194D}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Patrick Hand";src:url("/fonts/patrick-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

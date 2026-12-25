@@ -20,7 +20,7 @@ const texture = (draw) => { const c = document.createElement('canvas'); c.width 
 const face = (rank, suit) => texture((c, w, h) => {
   c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = suit === 'h' || suit === 'd' ? '#b3161f' : '#1b1a17';
   for (const [x, y] of LAY[rank]) pip(c, suit, w * (0.14 + x * 0.72), y * h, 1.15, y > 0.5);
-  for (const f of [0, 1]) { c.save(); if (f) { c.translate(w, h); c.rotate(Math.PI); } c.font = '700 112px Geist'; c.textAlign = 'center'; c.fillText(rank, 74, 118); pip(c, suit, 74, 176, 0.72); c.restore(); }
+  for (const f of [0, 1]) { c.save(); if (f) { c.translate(w, h); c.rotate(Math.PI); } c.font = '700 112px Rubik'; c.textAlign = 'center'; c.fillText(rank, 74, 118); pip(c, suit, 74, 176, 0.72); c.restore(); }
 });
 const back = () => texture((c, w, h) => {
   c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h); c.fillStyle = '#12684e'; c.fillRect(34, 34, w - 68, h - 68);
@@ -29,7 +29,7 @@ const back = () => texture((c, w, h) => {
 });
 
 window.shoot = async () => {
-  await document.fonts.load('700 100px Geist');
+  await document.fonts.load('700 100px Rubik');
   const canvas = document.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
   renderer.setSize(600, 500, false); renderer.setPixelRatio(1); renderer.setSize(1200, 1000, false);

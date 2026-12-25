@@ -3,7 +3,7 @@
 :root{
   --f-accent:#EFCB6A;
   --f-on-accent:#111113;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Pixelify Sans","Rubik",system-ui,sans-serif;
   --f-bg:#E4E6FA;
   --f-ink:#14163A;
   color-scheme:light;
@@ -159,3 +159,6 @@ html.is-playing body.f-std{background:color-mix(in srgb,var(--field) 68%,#000)}
    the front, not in it: Safari's engine cuts the front's wide band at the page margins when a canvas lies inside. */
 .ar-home{position:relative}
 .ar-live{display:block;position:absolute;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
