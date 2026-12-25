@@ -8,7 +8,7 @@ import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS } from '../public/js/draw.js';
 import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
-import { first, questions, table, unsafe } from './hit-rate.mjs';
+import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, pub), 'utf8'));
@@ -44,7 +44,7 @@ test('every step has its sentence, and every phone word that has a picture has a
 
 test('every answer is in one subject, in the search, and has a picture', () => {
   assert.deepEqual(Object.values(GROUPS).flat().sort(), Object.keys(FIXES).sort());
-  for (const s of ['latn', ...Object.keys(SCRIPTS)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
+  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
   for (const id of TOP) assert.ok(FIXES[id], id);
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
   for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
@@ -81,8 +81,11 @@ test('both countries have their emergency and fraud numbers, and every app has b
 
 test('the search still understands people, in every language, on questions it never learned from', () => {
   const marks = table([...questions(), ...questions('questions-more.json')]);
-  assert.deepEqual(Object.keys(marks).sort(), langs.map((l) => l.code).sort());
-  for (const [lang, m] of Object.entries(marks)) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
+  assert.deepEqual(Object.keys(marks).sort(), langs.filter((l) => !l.own).map((l) => l.code).sort());
+  const mine = owned();
+  assert.deepEqual(Object.keys(mine).sort(), langs.filter((l) => l.own).map((l) => l.code).sort());
+  for (const [lang, m] of Object.entries(mine)) assert.ok(m.unsafe === 0 && m.of >= 75 && m.first >= 60, `${lang}: ${JSON.stringify(m)}`);
+  for (const [lang, m] of Object.entries({ ...marks, ...mine })) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
   assert.ok(first([...questions(), ...questions('questions-more.json')]) >= 0.7);
 });
 
