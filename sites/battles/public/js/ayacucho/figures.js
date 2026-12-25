@@ -111,8 +111,8 @@ export function footSoldier(role = 'line') {
   } else {
     m.turn([[0.25, 0.98, STONE], [0.26, 1.06, STONE]], { sx: 1.25, sz: 0.8, seg: 6, cap: false })
       .turn([[0.25, 1.0, COAT], [0.23, 1.2, COAT], [0.31, 1.62, COAT], [0.16, 1.8, COAT]], { sx: 1.25, sz: 0.8, seg: 6 })
-      .block(0, 1.0, -0.235, 0.075, 0.74, 0.04, STONE, { move: roll(0.62, 0, 1.38, 0) })
-      .block(0, 1.0, -0.235, 0.075, 0.74, 0.04, STONE, { move: roll(-0.62, 0, 1.38, 0) })
+      .block(0, -0.36, -0.245, 0.075, 0.72, 0.04, STONE, { move: roll(0.62, 0, 1.36, 0) }) // white belts, crossed on the chest
+      .block(0, -0.36, -0.245, 0.075, 0.72, 0.04, STONE, { move: roll(-0.62, 0, 1.36, 0) })
       .block(0, 1.3, -0.25, 0.12, 0.1, 0.04, GOLD)
       .block(-0.34, 1.6, 0, 0.2, 0.05, 0.2, TRIM).block(0.34, 1.6, 0, 0.2, 0.05, 0.2, TRIM)
       .block(0, 1.18, 0.27, 0.36, 0.32, 0.15, WOOD).turn([[0.07, 0.0, STONE], [0.07, 0.4, STONE]], { seg: 5, move: across(-0.2, 1.52, 0.36) });
