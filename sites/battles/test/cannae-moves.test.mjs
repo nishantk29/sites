@@ -57,8 +57,10 @@ test('the camera stays near the men, rises for the close-up, and keeps what a st
   for (const t of [8, 16, 22, 28, 33, 36, 96]) assert.ok(viewAt(t).dist < 30 && viewAt(t).pitch < 0.4, `near the ground at ${t}s`);
   for (const [w, h] of [[390, 344], [375, 220], [1280, 560]]) CHAPTERS.forEach((c, i) => {
     if (c.t >= MOMENT.from && c.t < MOMENT.to) return; // the close-up covers these
-    const end = Math.min(MOMENT.from, i + 1 < CHAPTERS.length ? CHAPTERS[i + 1].t : DURATION), names = c.focus || ['legions', 'centre'];
+    const end = Math.min(MOMENT.from, i + 1 < CHAPTERS.length ? CHAPTERS[i + 1].t : DURATION), focus = c.focus || ['legions', 'centre'];
     for (let t = c.t + 2; t < end - 1; t += 2) {
+      // the second step opens on its first sentence, the skirmishers, before it goes to the horsemen by the river
+      const names = i === 1 && t < 18.5 ? ['velites', 'slingers'] : focus;
       const { viewProj } = view(viewAt(t), w / h);
       // a close view holds part of a unit, not its middle: count the men of it that stand in the picture
       const inside = (id) => { const p = poseAt(unit(id).keys, t); let n = 0; for (const f of unit(id).figures) { const [x, z] = place(p, f.u, f.v), q = project(viewProj, x, 1, z); if (q && q[0] > 0.03 && q[0] < 0.97 && q[1] > 0.05 && q[1] < 0.97) n++; } return n; };
