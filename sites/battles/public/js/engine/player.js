@@ -5,14 +5,23 @@ import { buildArmy, poseAt, chapterAt } from './timeline.js';
 
 // closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
 // A battle whose own shots go nearer or lower than the defaults passes its own limits. `keen` is how quickly the camera closes
-// on its shot; a battle that works out every frame of its own camera (glide.js) passes a high number.
+// on its shot; a battle that works out every frame of its own camera (glide.js) passes a high number. `wide` is for a battle
+// seen from among the men: the view over the whole field that Farther draws back and up to. Closer comes down the same way.
 // How far down a label must go to sit on none of those already placed. Highest first, so a step never lands on one already passed.
 export function clearOf(placed, { x, y, w, h }) {
   for (const q of placed.toSorted((a, b) => a.y - b.y)) if (x < q.x + q.w && x + w > q.x && y < q.y + q.h && y + h > q.y) y = q.y + q.h + 2;
   return y;
 }
 
-export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5, keen = 1.2 }) {
+/** Moves a camera to a new distance, in step with how much of the way to the wide view that is. */
+export function drawBack(cam, dist, wide) {
+  const part = (d) => { const u = Math.min(1, Math.max(0, Math.log(d / 8) / Math.log(wide.dist / 8))); return u * u * (3 - 2 * u) * 0.98; };
+  const k = (1 - part(dist)) / (1 - part(cam.dist)), to = (name, end) => { cam[name] = end + (cam[name] - end) * k; };
+  to('x', wide.x); to('z', wide.z); to('pitch', wide.pitch); if (cam.y !== undefined) to('y', wide.y ?? 0);
+  cam.dist = dist;
+}
+
+export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null, seed, closest = 45, farthest = wide ? wide.dist : 290, lowest = 0.4, highest = 1.5, keen = 1.2 }) {
   const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, PACE = [] } = battle;
   const SHOTS = shots, WHOLE = whole;
   // How fast battle time runs: 1, or slower inside a battle's slow moments ({ t0, t1, rate }), eased in and out so it never lurches.
@@ -136,7 +145,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
     const fingers = new Map();
     let spread = 0, turning = false, from = [0, 0];
     const own = () => { auto = false; follow.setAttribute('aria-pressed', 'false'); dirty = true; };
-    const zoom = (by) => { own(); cam.dist = Math.min(farthest, Math.max(closest, cam.dist * by)); };
+    const zoom = (by) => { own(); const dist = Math.min(farthest, Math.max(closest, cam.dist * by)); if (wide) drawBack(cam, dist, wide); else cam.dist = dist; };
     canvas.addEventListener('pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId);
       fingers.set(e.pointerId, [e.clientX, e.clientY]);

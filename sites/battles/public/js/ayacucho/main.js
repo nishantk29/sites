@@ -17,7 +17,7 @@ let player = null;
 const shot = pathShot({ eyeAt: (t, out) => eyeAt(t, army, out), heightAt: height, whole, player: () => player }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
-player = mountPlayer({ battle, art, shots, whole, seed: 1824, lowest: 0.05, closest: 6, farthest: WIDE.dist, keen: 60 });
+player = mountPlayer({ battle, art, shots, whole, seed: 1824, lowest: 0.05, closest: 6, wide: WIDE, keen: 60 });
 window.battle = player;
 mountGully(player);
 mountLessons({ player, battle, sides: ['patriots', 'royalists'], again: 30 });
