@@ -4,7 +4,7 @@
 :root{
   --f-accent:#FFC20E;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Stardos Stencil","Rubik",system-ui,sans-serif;
   --f-bg:#EDEFF5;
   --f-ink:#151A2E;
   --f-line:#151A2E;
@@ -160,3 +160,6 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 @keyframes ro-roll{from{transform:translateX(24px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html[data-fx="off"] *{animation:none!important;transition:none!important}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Stardos Stencil";src:url("/fonts/stardos-stencil.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

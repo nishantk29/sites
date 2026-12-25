@@ -1,0 +1,3 @@
+/* Made by scripts/i18n/fonts.py. Noto, Amiri and the sites' own fonts, SIL Open Font License. */
+@font-face { font-family: 'Young Serif'; src: url(tr-young.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Familjen Grotesk'; src: url(tr-familjen.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+011E-011F, U+0130, U+015E-015F; }

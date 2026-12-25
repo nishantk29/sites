@@ -27,3 +27,7 @@ The home icons and share picture still show the old four pegs. Logos are being r
 ## Build
 
 After any change in `public/`: `node scripts/stamp-sw.mjs`.
+
+## Title face (2026-12-25)
+
+Titles use Stardos Stencil, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

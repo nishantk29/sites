@@ -34,3 +34,7 @@ The fields are the same in light and dark. Setup, the lobby and the home page fo
 ## Motion
 
 Steps fade up 8px in 180ms. Scores fill in 400ms. Confetti falls once. All of it is off under reduced motion and when Animations is off.
+
+## Title face (2026-12-25)
+
+Titles use Ribeye, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

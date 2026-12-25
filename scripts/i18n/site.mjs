@@ -15,6 +15,8 @@ const json = (f) => JSON.parse(read(f));
 export const languages = json(join(shared, 'languages.json'));
 const notes = json(join(shared, 'notes.json'));
 
+const NAME = /(<h2 class="site__name"[^>]*>)([^<]*)<\/h2>/g;
+
 export function site(root) {
   const { origin, pages, script = [], englishOnly = false } = json(join(root, 'i18n/site.json'));
   const done = languages.filter((l) => l.code === 'en' || existsSync(join(root, `i18n/${l.code}.json`)));
@@ -41,6 +43,10 @@ export function site(root) {
       ...(existsSync(join(shared, `client/fonts/${lang.code}.css`)) ? [`<link rel="stylesheet" href="/i18n/fonts/${lang.code}.css">`] : []),
     ].join('\n');
     if (lang.code !== 'en') {
+      // The homepage's big names are each set in a font cut down to the English letters. A translated name takes the
+      // page's own heading face instead, so one word is never drawn in two fonts.
+      const names = new Set([...english(page).matchAll(NAME)].map((m) => m[2]));
+      html = html.replace(NAME, (m, open, text) => (names.has(text) ? m : m.replace('class="site__name"', 'class="site__name i18n-name"')));
       // Links between translated pages stay in the language. Anything else goes to the English page.
       html = html.replace(/<a\b[^>]*?\shref="(\/[^"#?]*)([#?][^"]*)?"/g, (m, to, rest = '') => (pages.includes(to) ? m.replace(`href="${to}${rest}"`, `href="${address(to, lang.code)}${rest}"`) : m));
       // Nobody who speaks the language has read it, and the page says so, with the way back to the English.

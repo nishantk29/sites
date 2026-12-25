@@ -119,7 +119,7 @@ function card(rank, s, { ground = WHITE, ink, back } = {}) {
   const colour = ink || (s === 'h' || s === 'd' ? RED : INK);
   const tex = paint(500, 700, (ctx) => {
     ctx.fillStyle = ground; ctx.fillRect(0, 0, 500, 700); ctx.fillStyle = colour;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 130px Geist, system-ui, Arial';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '800 130px Rubik, system-ui, Arial';
     ctx.fillText(rank, 92, 96); suit(s, ctx, 92, 210, 80);
     suit(s, ctx, 280, 420, 260);
   });

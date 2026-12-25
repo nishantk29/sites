@@ -1,6 +1,6 @@
 # Threestep design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `#BFA600` (the one primary action colour) |
 | `--f-on-accent` | `#0B0B0D` |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Rubik"` |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 
 ## Exceptions
@@ -28,3 +28,7 @@ Threestep wears the games' table look (`public/table.css`, the kit's copy) in it
 - The three shapes in order show which comes next: the lit one.
 - On a phone the board, the status and Undo, Hint and Restart all fit one screen, from 375x548 up. Practice sizes come under the buttons.
 - The end is the one celebration: a light runs along the finished path for about a second and each shape jumps as it passes (`runAlong()` in `app.js`). Off under reduced motion and when animations are off.
+
+## Title face (2026-12-25)
+
+Titles use Comfortaa, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

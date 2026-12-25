@@ -1,13 +1,13 @@
 # On the Hour design
 
 Uses the Game Night family kit (`packages/game-kit`) and the games' table look (`public/table.css`). Do not edit
-`public/family.css` or the Geist font here; run `npm run sync-kit`.
+`public/family.css` or the Rubik font here; run `npm run sync-kit`.
 
 | Variable | Value |
 | --- | --- |
 | `--f-accent` | `#E4603A`, the red of Bas's coat |
 | `--f-on-accent` | `#17120F` |
-| `--f-display-font` | Geist |
+| `--f-display-font` | Rubik |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
 | `--f-band` | `#1E2B42`, slate: the top, the foot and the front picture |
 
@@ -35,3 +35,7 @@ per level. If pictures come late, the shadows get plainer first and then the pic
 ## Motion
 The scene is the game, so it moves for as long as it is being played. With reduced motion the camera doesn't shake, pigeons
 stay put, and cloth and clouds are still.
+
+## Title face (2026-12-25)
+
+Titles use Exo 2, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

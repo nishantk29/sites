@@ -16,7 +16,7 @@ try {
   for (const { id } of GAMES) {
     const png = await page.evaluate(async (id) => {
       const [{ meta, create }, { rng, W, H }] = await Promise.all([import(`/js/games/${id}.js`), import('/js/engine.js')]);
-      await document.fonts.load('700 20px Geist');
+      await document.fonts.load('700 20px Rubik');
       // a level with something on the board
       const g = create({ level: { breakwall: 14, coil: 9, volley: 16, tilefit: 9, dashhollow: 13, stackfall: 47 }[id] || 1, calm: true, rand: rng(7) });
       meta.peek?.play?.(g); g.over = false;

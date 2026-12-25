@@ -13,7 +13,7 @@ const PRECACHE = [
   '/404.html',
   '/credits.html',
   '/family.css',
-  '/fonts/geist-var.woff2',
+  '/fonts/bagel-fat-one.woff2',
   '/fonts/instrument-serif-400.woff2',
   '/fonts/rubik-var.woff2',
   '/hands.css',
