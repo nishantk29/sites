@@ -271,7 +271,7 @@ jobs:
       - name: The first button does something
         run: |
           PW_DIR="$RUNNER_TEMP/pw" node scripts/home-buttons.e2e.mjs ${CHECK_APPS//,/ }
-          case ",$CHECK_APPS," in ,,|*,games/property-deal,*) PW_DIR="$RUNNER_TEMP/pw" node games/property-deal/test/e2e/new-game.e2e.mjs;; esac
+          case ",$CHECK_APPS," in ,,|*,games/property-deal,*) for t in new-game moved; do PW_DIR="$RUNNER_TEMP/pw" node "games/property-deal/test/e2e/$t.e2e.mjs"; done;; esac
       - name: No resting shadow, the changed apps
         if: ${{ needs.plan.outputs.shadow_apps != '' }}
         run: PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}

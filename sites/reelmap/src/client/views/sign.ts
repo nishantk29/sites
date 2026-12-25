@@ -1,5 +1,5 @@
 /** The cinema sign at the top of a page. It is drawn once the page has settled; without WebGL a still picture stands in. */
-import { countryName } from '../countries';
+import { place } from '../countries';
 import { h } from '../dom';
 import type { Marquee } from '../marquee';
 
@@ -10,9 +10,8 @@ export interface Sign {
   light(services: number): void;
 }
 
-const THE = new Set(['US', 'GB', 'NL', 'AE', 'PH', 'BS', 'DO', 'CF', 'CD', 'CG', 'MV', 'SC', 'GM', 'KM', 'TC', 'VG', 'VI', 'FK', 'KY']);
 /** "in Canada", "in the United States". */
-export const inCountry = (cc: string) => `in ${THE.has(cc) ? 'the ' : ''}${countryName(cc)}`;
+export const inCountry = (cc: string) => `in ${place(cc)}`;
 
 const isDark = () => {
   const t = document.documentElement.getAttribute('data-theme');
@@ -36,7 +35,7 @@ export function sign(first: Lines = ['', ''], services = 0, small = false): Sign
     live?.destroy();
     const canvas = h('canvas', null);
     el.replaceChildren(canvas);
-    live = marquee(canvas, { night: isDark(), still: calm(), lines: want.lines, services: want.services });
+    live = marquee(canvas, { night: isDark(), still: calm(), lines: want.lines, services: want.services, high: () => el.clientHeight });
     if (!live) el.replaceChildren(picture());
     el.classList.add('is-lit');
   };

@@ -303,3 +303,7 @@ body.f-std{--f-band:#561E10}
   .pd-result > .pd-street{grid-column:1 / -1}
   .screen.pd-curtain{max-width:1120px}
 }
+
+/* Lines break where a person would pause: headings share their words out evenly, and no text ends on one word alone. */
+main :is(h1, h2, h3) { text-wrap: balance; }
+main :is(p, li) { text-wrap: pretty; }
