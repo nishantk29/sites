@@ -2124,6 +2124,15 @@
       "check": "sites/phone-help/test/asked.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-238",
+      "rule": "Lines Down is a full original platform game: every level can be finished, every bulb and insulator reached, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/lines-down/test/levels.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

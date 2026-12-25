@@ -3,6 +3,8 @@ import { Mesh, shade, vary, tone, smooth } from './mesh.js';
 import { T } from '../core/build.js';
 import { cableRuns, dice, folds, range, rgb, ridge } from './shapes.js';
 import { GORGE, gorgeBackdrop, gorgeBlock, gorgeGround } from './gorge.js';
+import { ledge, PASS, passBackdrop, passBlock, passGround } from './pass.js';
+import { grate, WORKS, worksBackdrop, worksGround } from './works.js';
 
 // The Terraces: apricot evening over plum hills, going to ink. Warm walls, one red.
 export const TERRACE = {
@@ -189,6 +191,8 @@ function terraceGround({ land, back, front }, P, r, L, deepY, clear) {
 const WORLDS = {
   terraces: { P: TERRACE, backdrop: terraceBackdrop, ground: terraceGround, block: (m, P, r, b, at) => (b.look === 'cottage' ? house(m, P, r, b, at) : crate(m, P, r, b)) },
   gorge: { P: GORGE, backdrop: gorgeBackdrop, ground: gorgeGround, block: (m, P, r, b, at) => (b.look === 'hut' ? gorgeBlock(m, P, r, b, at) : crate(m, P, r, b)) },
+  pass: { P: PASS, backdrop: passBackdrop, ground: passGround, block: (m, P, r, b, at) => (b.look === 'crate' ? crate(m, P, r, b) : passBlock(m, P, r, b, at)) },
+  works: { P: WORKS, backdrop: worksBackdrop, ground: worksGround, block: (m, P, r, b) => (b.look === 'gate' ? null : crate(m, P, r, b)) },
 };
 export const palette = (L) => WORLDS[L.world || 'terraces'].P;
 
@@ -203,8 +207,10 @@ export function scenery(L) {
   const deepY = Math.max(...L.land.map((g) => Math.max(g.y0, g.y1))) + 1500;
   const clear = (x, pad) => ![...L.blocks, ...L.brambles, ...L.sheets].some((b) => x > b.x0 - pad && x < b.x1 + pad) && !L.posts.some((p) => Math.abs(p.x - x) < pad + 14) && !(L.end && Math.abs(L.end.x - x) < pad + 70) && !(L.arena && x > L.arena.x0 - 40 && x < L.arena.x1 + 40) && !L.signs.some((s) => Math.abs(s.x - x) < 20);
   W.ground({ land, back, front }, P, r, L, deepY, clear);
-  for (const b of L.blocks) { const at = (b.x0 + b.x1) / 2; W.block(land, P, r, b, at); if (b.look !== 'crate') lamps.push({ x: at, y: b.y0 + 60, r: 150, k: 0.4, from: at + 60 }); }
+  for (const b of L.blocks) { const at = (b.x0 + b.x1) / 2; W.block(land, P, r, b, at); if (b.look === 'cottage' || b.look === 'hut') lamps.push({ x: at, y: b.y0 + 60, r: 150, k: 0.4, from: at + 60 }); }
   for (const s of L.shelves) {
+    if (s.look === 'grate') { grate(back, P, s); continue; }
+    if (s.look === 'ledge') { ledge(land, P, s); continue; }
     land.box(s.x0, s.y, s.x1 - s.x0, 8, P.woodLit, P.wood); land.box(s.x0, s.y, s.x1 - s.x0, 2.4, tone(P.woodLit, 1.25));
     const foot = groundUnder(L, (s.x0 + s.x1) / 2, s.y);
     for (const x of [s.x0 + 8, s.x1 - 8]) if (foot < Infinity) back.quad([x - 2.6, s.y + 6], [x + 2.6, s.y + 6], [x + 3.4, foot + 4], [x - 3.4, foot + 4], P.wood, tone(P.wood, 0.75));
@@ -220,7 +226,8 @@ export function scenery(L) {
   for (const b of L.spans) bridge(back, lamps, P, b, L);
   for (const b of L.brambles) thicket(land, front, P, r, b);
   for (const p of L.posts) { junction(back, P, p); lamps.push({ x: p.x + 13, y: p.y - 92, r: 210, k: 0.8, from: p.x, halo: true }); }
-  if (L.arena) for (const x of L.arena.posts) bollard(back, P, x, L.arena.y);
+  if (L.arena && L.arena.kind !== 'collector') for (const x of L.arena.posts) (L.arena.kind === 'owl' ? lantern : bollard)(back, P, x, L.arena.y);
+  if (L.arena?.kind === 'owl') beam(back, P, L.arena);
   return { far, mid, hills, near, back, land, front, lamps, first };
 }
 
@@ -248,6 +255,17 @@ function junction(m, P, p) {
   m.fill([[x + 5, y - 97], [x + 9, y - 104], [x + 17, y - 104], [x + 21, y - 97]], P.trim);
   m.disc(x + 13, y - 95, 5.4, vary(P.frame, { sw: Math.max(1, p.x - 80), lit: 60 }), 14);
   m.box(x - 9, y - 58, 18, 26, P.door, tone(P.door, 0.8)); m.box(x - 9, y - 58, 18, 3, P.copper); m.disc(x + 4, y - 44, 1.8, P.copper, 8);
+}
+
+// the Auditor's three lamps, and the beam it sits on with a row of small ones to count by
+function lantern(m, P, x, y) {
+  m.quad([x - 4, y - 66], [x + 4, y - 66], [x + 6, y + 4], [x - 6, y + 4], P.iron, tone(P.iron, 0.8)); m.box(x - 12, y - 6, 24, 9, P.iron); m.box(x - 14, y - 70, 28, 5, P.copper);
+  for (const u of [-12, 9]) m.box(x + u, y - 100, 3, 30, P.copper); m.fill([[x - 18, y - 99], [x - 8, y - 112], [x + 8, y - 112], [x + 18, y - 99]], P.trim); m.ring(x, y - 117, 5, 2.4, P.copper, 14);
+}
+function beam(m, P, A) {
+  const x = (A.x0 + A.x1) / 2, y = A.y - 4.7 * T;
+  for (const s of [-1, 1]) { m.quad([x + s * 118 - 6, y - 40], [x + s * 118 + 6, y - 40], [x + s * 126 + 7, A.y + 4], [x + s * 126 - 7, A.y + 4], P.wood, tone(P.wood, 0.72)); m.line([[x + s * 74, y + 8], [x + s * 119, y + 52]], 5, P.wood); }
+  m.box(x - 136, y, 272, 11, P.woodLit, P.wood); m.box(x - 136, y, 272, 2.6, tone(P.woodLit, 1.24));
 }
 
 // the posts the Bailiff can be tricked into: old oak capped with copper
