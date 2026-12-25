@@ -114,10 +114,7 @@
         ]
       },
       {
-<<<<<<< HEAD
-        "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
-=======
-        "name": "Noto Sans Thai (typeface for all text, cut down to the letters the site needs)",
+        "name": "Noto Sans Thai (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/thai",
         "files": [
@@ -127,8 +124,7 @@
         ]
       },
       {
-        "name": "Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)",
->>>>>>> origin/main
+        "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/kannada",
         "files": [
