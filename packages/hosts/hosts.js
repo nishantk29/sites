@@ -33,6 +33,7 @@ export const APPS = {
   'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },
   'games/word-ladder': { canonical: 'wordladder.hatethespurs.com', old: [] },
   'sites/battles': { canonical: 'battles.hatethespurs.com', old: [] },
+  'sites/health-care': { canonical: 'health.hatethespurs.com', old: [] },
   'sites/nyc-trains': { canonical: 'nyctrains.hatethespurs.com', old: ['trains.hatethespurs.com'] },
   'sites/over-the-line': { canonical: 'overtheline.hatethespurs.com', old: [] },
   'sites/phone-help': { canonical: 'phonehelp.hatethespurs.com', old: [] },

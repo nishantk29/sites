@@ -25,7 +25,8 @@ SCRIPTS = {
                     range='U+2E80-2FFF, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF', pages_only=True),
 }
 # The English family and the weights it really has, so a translated page is exactly as heavy as the English one.
-FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), 'Geist': ('sans', ['100 900'])}
+FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
+            "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900'])}
 
 
 def numbers(spec):

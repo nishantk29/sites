@@ -1,0 +1,8 @@
+{
+  "name": "health-care",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "How the US medical system works: who pays, where care happens, how people train, and what the words mean.",
+  "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "NYC Trains",
+  "desc": "Live arrival times for the subway, LIRR and PATH stations you save.",
+  "descFrom": "public/index.html",
+  "css": "public/styles.css",
+  "colours": {
+    "tint": "--sky",
+    "ink": "--sky-ink",
+    "mark": "--sky-ink"
+  },
+  "font": "--font-display"
+}

@@ -3,8 +3,15 @@
   "desc": "A guide to who decides what in New York, and what the mayor’s plans would take.",
   "descFrom": "src/guide/render.js",
   "css": "public/upstream.css",
-  "colours": { "tint": "--land-city", "mark": "--water" },
+  "colours": {
+    "tint": "--land-city",
+    "ink": "--ink",
+    "mark": "--water"
+  },
   "font": "--font-display",
-  "art": { "still": "public/art/river.svg", "ink": false, "alt": "A blue river held behind red gates on yellow land." },
-  "logo": "public/favicon.svg"
+  "art": {
+    "still": "public/art/river.svg",
+    "ink": false,
+    "alt": "A blue river held behind red gates on yellow land."
+  }
 }

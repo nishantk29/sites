@@ -1893,6 +1893,15 @@
     },
     {
       "id": "R-212",
+      "rule": "Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-213",
       "rule": "Over the Line (sites/over-the-line) answers a Premier League claim with yes, no or it depends, or says it cannot check it; the answers are checked by hand against the source data",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1901,7 +1910,7 @@
       "note": ""
     },
     {
-      "id": "R-213",
+      "id": "R-214",
       "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
       "source": "owner ask 2026-12-24",
       "scope": "all",

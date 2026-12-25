@@ -75,7 +75,6 @@ async function absurdRound() {
   await tap(page, 'Show my dice');
   await raiseTo(n);
   await tap(page, new RegExp(`^Bid ${n} twos$`));
-  await tap(page, 'Next player');
   await tap(page, 'Show my dice');
   await tap(page, 'Call liar');
   return opener;
@@ -89,7 +88,6 @@ async function absurdRound() {
   assert.match(await page.locator('.bid-now').innerText(), /except ones/);
   await raiseTo(1);
   await tap(page, /^Bid 1 two$/);
-  await tap(page, 'Next player');
   await tap(page, 'Show my dice');
   await tap(page, 'Call liar');
   await tap(page, 'Next round');
@@ -126,19 +124,16 @@ assert.equal(await faceButtons().first().isDisabled(), false, 'ones may open a p
 await page.locator('.faces .face', { hasText: /threes/ }).click();
 await raiseTo(1);
 await tap(page, /^Bid 1 three$/);
-await tap(page, 'Next player');
 await tap(page, 'Show my dice');
 const enabled = await faceButtons().evaluateAll((els) => els.filter((e) => !e.disabled).map((e) => e.textContent.trim()));
 assert.deepEqual(enabled, ['threes'], 'only the locked face can be bid');
 assert.match(await page.locator('.bid-now').innerText(), /Palifico/);
 await tap(page, /^Bid 2 threes$/);
-await tap(page, 'Next player');
 // everyone raises the quantity by one until it is the one-die player's turn again, who may not change the face either
 for (let qty = 3; !(await sayLine()).includes(`Pass the phone to ${palifico}`); qty++) {
   await tap(page, 'Show my dice');
   await raiseTo(qty);
   await tap(page, new RegExp(`^Bid ${qty} threes$`));
-  await tap(page, 'Next player');
 }
 await tap(page, 'Show my dice');
 assert.deepEqual(await faceButtons().evaluateAll((els) => els.filter((e) => !e.disabled).map((e) => e.textContent.trim())), ['threes']);
