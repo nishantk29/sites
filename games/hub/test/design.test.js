@@ -31,8 +31,12 @@ test('hidden games never reach the page: the runtime filters on visible and the 
   assert.match(rd('public/app.js'), /\(window\.GAMES \|\| \[\]\)\.filter\(\(g\) => g\.visible\)/);
   assert.match(rd('scripts/prerender-games.mjs'), /win\.GAMES\.filter\(\(g\) => g\.visible\)/);
 });
-test('the violet ground and ink are the approved hub colours', () => {
+test('the front page is one table: neither the top nor the pick paints a band of its own', () => {
   const css = stripCss(rd('public/styles.css'));
-  assert.match(css, /--f-bg:#EFECFF/);
+  for (const sel of ['.top', '.pick']) for (const [, body] of css.matchAll(new RegExp(`(?:^|[}\\n])\\s*\\${sel}(?:::before)?\\{([^}]*)\\}`, 'g'))) assert.doesNotMatch(body, /background/, sel);
+});
+test('the table and its ink are the hub colours', () => {
+  const css = stripCss(rd('public/styles.css'));
+  assert.match(css, /--f-bg:#D6CEFF/);
   assert.match(css, /--f-ink:#17123A/);
 });

@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2352,10 +2352,28 @@
     },
     {
       "id": "R-263",
-      "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
+      "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "sites/phone-help/test/site.test.mjs",
+      "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-264",
+      "rule": "Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-265",
+      "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
       "status": "enforced",
       "note": ""
     }

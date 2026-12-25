@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
-export const SITES = ['nyc-trains', 'reelmap', 'battles', 'power', 'over-the-line'];
+export const SITES = ['nyc-trains', 'reelmap', 'battles', 'power', 'over-the-line', 'phone-help'];
 const WIDE = 660; // how wide the tile wall thinks it is (src/nyc-trains.js); its tiles are drawn sharp enough for 1024
 
 // One file has to do for the page and for the worker that lays the tiles, so the worker is the file itself.
