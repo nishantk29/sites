@@ -7,5 +7,6 @@
   { "code": "gu", "name": "ગુજરાતી", "dir": "ltr", "voice": "gu-IN", "font": "gujarati" },
   { "code": "ur", "name": "اردو", "dir": "rtl", "voice": "ur-PK", "font": "urdu" },
   { "code": "bn", "name": "বাংলা", "dir": "ltr", "voice": "bn-IN", "font": "bengali" },
-  { "code": "ta", "name": "தமிழ்", "dir": "ltr", "voice": "ta-IN", "font": "tamil" }
+  { "code": "ta", "name": "தமிழ்", "dir": "ltr", "voice": "ta-IN", "font": "tamil" },
+  { "code": "es", "name": "Español", "dir": "ltr", "voice": "es-MX", "font": "latin", "own": true }
 ]

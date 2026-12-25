@@ -21,9 +21,9 @@ const roman = (w) => (/^[a-z0-9]+$/.test(w)
 // Ideas shared by all the languages (data/concepts.json): "awaaz", "صوت" and "noise" all mean sound. A listed beginning is
 // enough, because Hindi, Malayalam, Gujarati and Arabic words take endings.
 let CONCEPTS = [];
-export function setConcepts(json) {
+export function setConcepts(json, own = {}) { // own: a language's words for the same ideas, kept in its own search file
   CONCEPTS = Object.entries(json).map(([name, list]) => {
-    const all = [...new Set(normalise(list).split(' ').filter(Boolean).map(roman))];
+    const all = [...new Set(normalise(`${list} ${own[name] || ''}`).split(' ').filter(Boolean).map(roman))];
     return { name, exact: new Set(all), starts: all.filter((w) => w.length >= 4 || (w.length >= 3 && !/^[a-z0-9]+$/.test(w))) };
   });
 }
@@ -39,6 +39,7 @@ const conceptsIn = (w) => {
   return hit.length || w.length < 5 ? hit : CONCEPTS.filter((c) => c.starts.some((s) => s.length > 4 && near(w, s))).map((c) => c.name);
 };
 
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/u; // written without spaces
 export function features(text) {
   const f = new Map();
   const add = (k, v) => f.set(k, (f.get(k) || 0) + v);
@@ -48,6 +49,7 @@ export function features(text) {
     if (i) add(`b:${words[i - 1]} ${w}`, 0.8);
     const p = `^${w}$`;
     for (const n of [3, 4]) for (let j = 0; j + n <= p.length; j++) add(p.slice(j, j + n), n === 3 ? 0.45 : 0.55);
+    if (UNSPACED.test(w)) for (let j = 0; j + 2 <= w.length; j++) add(w.slice(j, j + 2), 1); // two letters are often a word here
   });
   const ideas = [...new Set(words.flatMap(conceptsIn))].sort();
   ideas.forEach((c, i) => {
@@ -102,11 +104,17 @@ export function blend(own, far) {
 // emergency words), or one word that means nothing else, so "phone jammed, please help" stays a phone question.
 const ALONE = /ambulan|suicid|आत्महत्या|एम्बुल|एंबुल|اسعاف|انتحر|നെഞ്ച|ആംബുല|ആത്മഹത്യ|એમ્બ્યુ|આપઘાત|magpakamatay|himatay|humihinga|sinasaktan|unconscious|not breathing|cant breathe|7ari2|is3af|theepid|തീ ?പിടി|current lag|करंट लग|शॉक लग|not waking|nasusunog|يتنفس|सांस|साँस|श्वास|શ્વાસ|ശ്വാസ|حريق|ايمبول|خودكش|خود كشي|بے هوش|بےهوش|بيهوش|سانس|اگ لگ گيي|مكان جل|گهر جل|كرنٹ لگ|سينے ميں درد|جينا نهيں|چور گهر|khudkush|khudkash|behosh ho|saans|jeena nahi|makan jal raha|অ্যাম্বুল|এম্বুল|আত্মহত্যা|অজ্ঞান|জ্ঞান নেই|জ্ঞান হার|শ্বাসকষ্ট|শ্বাস নি|শ্বাস বন্ধ|দমকল|বিদ্যুৎস্পৃষ্ট|আগুন লেগ|রক্ত বের|ছুরি নিয়ে|ডাকাত ঢুক|বুকে ব্যথা|embulen|attohotta|atmohotya|oggan|ogyan|shashkosto|domkol|agun lege|ஆம்புலன்|தற்கொலை|மூச்சு|மயங்கிட்ட|மயங்கி விழு|மயங்கிவிழு|சாகணும்|சாகப்போ|தீப்பிடி|தீ பிடி|தீ பிடு|நெஞ்சு வலி|ரத்தம் நிறைய|கத்தி காட்டி|tharkolai|moochu|mayangitt|mayangi vizh|saaganum|theepidi|theepudi|nenju vali/;
 const GOES = /\b(fell|fall|falling|wont wake|kill|killing|hitting|beating|breaking in|broke in)\b|طاح|गिर गए|गिर गई|مغمي|પડી ગયા|വീണു|pumapasok|sinasaksak|मार रहा|मार डाल|મારે છે|مارتا|مار رها|مار رهے|مار ڈال|مارڈال|گر گيے|گر گيي|گر گيا|পড়ে গেছেন|পড়ে গিয়ে|মারধর|মারতে আস|মেরে ফেল|পেটাচ্ছে|খুন কর|விழுந்துட்ட|விழுந்துவிட்ட|அடிக்கிறா|அடிக்கறா|தாக்குறா|கொல்ல|குத்திட்டா|வெட்டிட்டா|maar dal|maarne ki dhamki|mardhor|petacche|vizhundhutt|vilunthutt|adikkiraa|kuthittaa/;
+// The same two for the languages added later: words that alone mean a life in danger, then what is happening to someone.
+const ALONE_MORE = [
+  /desmay|inconsciente|no respira|no puede respirar|no puedo respirar|me quiero (matar|morir)|quiero (matarme|morirme)|quitarme la vida|incendio|(casa|cocina|ropa) se (esta quemando|quema|incendia)|se esta (quemando|incendiando) la (casa|cocina)|ahogando|dolor (fuerte )?(de|en el) pecho|entraron (ladrones|a robar)|me (quiere|va a) matar|sangra mucho|electrocut/, // es
+], GOES_MORE = [
+  /\bse cayo\b(?!.*(agua|llamada|celular|telefono|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
+];
 export function urgent(text) {
   const t = normalise(text);
-  if (ALONE.test(t)) return true;
+  if (ALONE.test(t) || ALONE_MORE.some((r) => r.test(t))) return true;
   const ideas = new Set(t.split(' ').map(roman).flatMap(conceptsIn));
-  return ideas.has('person') && (ideas.has('help') || GOES.test(t)) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
+  return ideas.has('person') && (ideas.has('help') || GOES.test(t) || GOES_MORE.some((r) => r.test(t))) && !['sound', 'battery', 'charge', 'device', 'ear', 'app', 'photo'].some((x) => ideas.has(x));
 }
 
 // Money or an account may be at stake. When a question might be about one of these, it is always among the choices.
@@ -126,7 +134,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -146,6 +154,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code)\s*(?:is|=|:)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código)\s*(?:is|es|=|:)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }

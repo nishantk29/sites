@@ -1,0 +1,422 @@
+[
+ {
+  "q": "no me entero cuando me llaman, el celular se queda callado",
+  "lang": "es",
+  "want": "ring"
+ },
+ {
+  "q": "no alcanzo a leer nada de lo chiquito que esta",
+  "lang": "es",
+  "want": "text"
+ },
+ {
+  "q": "se ve todo negro casi, en la calle no veo la pantalla",
+  "lang": "es",
+  "want": "dark"
+ },
+ {
+  "q": "se quedo pegado y no hace nada aunque lo toque",
+  "lang": "es",
+  "want": "frozen"
+ },
+ {
+  "q": "lo cargo en la mañana y a mediodia ya esta muerto",
+  "lang": "es",
+  "want": "battery"
+ },
+ {
+  "q": "lo enchufo y no sube el porcentaje",
+  "lang": "es",
+  "want": "charge"
+ },
+ {
+  "q": "me sale almacenamiento lleno a cada rato",
+  "lang": "es",
+  "want": "storage"
+ },
+ {
+  "q": "mi cel tarda un siglo en abrir cualquier cosa",
+  "lang": "es",
+  "want": "slow"
+ },
+ {
+  "q": "no agarra el wifi de la casa",
+  "lang": "es",
+  "want": "wifi"
+ },
+ {
+  "q": "cuando salgo de casa me quedo sin internet",
+  "lang": "es",
+  "want": "data"
+ },
+ {
+  "q": "el telefono quema cuando lo agarro",
+  "lang": "es",
+  "want": "hot"
+ },
+ {
+  "q": "se apaga solita la pantalla mientras leo la receta",
+  "lang": "es",
+  "want": "sleep"
+ },
+ {
+  "q": "como prendo la lamparita de atras",
+  "lang": "es",
+  "want": "torch"
+ },
+ {
+  "q": "compre audifonos sin cable y no se como ponerlos",
+  "lang": "es",
+  "want": "ear"
+ },
+ {
+  "q": "mi nieto me puso el telefono en chino",
+  "lang": "es",
+  "want": "language"
+ },
+ {
+  "q": "me pide instalar ios nuevo y no se si hacerlo",
+  "lang": "es",
+  "want": "update"
+ },
+ {
+  "q": "hay un numero que no me deja en paz",
+  "lang": "es",
+  "want": "block"
+ },
+ {
+  "q": "me llamaron del banco y quieren el numerito que llego por mensaje",
+  "lang": "es",
+  "want": "scam"
+ },
+ {
+  "q": "me llego un sms de correos con un enlace para pagar",
+  "lang": "es",
+  "want": "link"
+ },
+ {
+  "q": "es seguro mandar foto de mi tarjeta",
+  "lang": "es",
+  "want": "details"
+ },
+ {
+  "q": "que clave pongo para que no me la adivinen",
+  "lang": "es",
+  "want": "password"
+ },
+ {
+  "q": "deje el celular en el camion",
+  "lang": "es",
+  "want": "lost"
+ },
+ {
+  "q": "para que sirve un vpn gratis",
+  "lang": "es",
+  "want": "vpn"
+ },
+ {
+  "q": "que cosa es eso de la inteligencia artificial",
+  "lang": "es",
+  "want": "ai"
+ },
+ {
+  "q": "puedo platicar con chatgpt sin escribir",
+  "lang": "es",
+  "want": "talk"
+ },
+ {
+  "q": "quiero tener un correo y no se como",
+  "lang": "es",
+  "want": "email"
+ },
+ {
+  "q": "borre las fotos de mi boda sin querer",
+  "lang": "es",
+  "want": "photosback"
+ },
+ {
+  "q": "se me perdio el dibujito del banco",
+  "lang": "es",
+  "want": "missing"
+ },
+ {
+  "q": "quiero que todo se vea mas grande, los dibujos y todo",
+  "lang": "es",
+  "want": "bigger"
+ },
+ {
+  "q": "en la noche me arden los ojos con la pantalla",
+  "lang": "es",
+  "want": "nightlight"
+ },
+ {
+  "q": "que el telefono me lea lo que dice",
+  "lang": "es",
+  "want": "readme"
+ },
+ {
+  "q": "el telefono repite todo lo que toco con una voz",
+  "lang": "es",
+  "want": "talking"
+ },
+ {
+  "q": "la pantalla se pone de lado sola",
+  "lang": "es",
+  "want": "rotate"
+ },
+ {
+  "q": "quiero poner a mis nietos de fondo",
+  "lang": "es",
+  "want": "wallpaper"
+ },
+ {
+  "q": "no escucho a la persona cuando hablo por telefono",
+  "lang": "es",
+  "want": "speaker"
+ },
+ {
+  "q": "que no suene mientras duermo",
+  "lang": "es",
+  "want": "quiet"
+ },
+ {
+  "q": "me llaman numeros desconocidos todo el dia",
+  "lang": "es",
+  "want": "unknown"
+ },
+ {
+  "q": "necesito despertarme a las 5",
+  "lang": "es",
+  "want": "alarm"
+ },
+ {
+  "q": "la aplicacion se cierra sola",
+  "lang": "es",
+  "want": "badapp"
+ },
+ {
+  "q": "la hora esta adelantada una hora",
+  "lang": "es",
+  "want": "clock"
+ },
+ {
+  "q": "me salen propagandas por todos lados",
+  "lang": "es",
+  "want": "popups"
+ },
+ {
+  "q": "me compre otro celular y quiero mis cosas ahi",
+  "lang": "es",
+  "want": "newphone"
+ },
+ {
+  "q": "dice sin tarjeta sim",
+  "lang": "es",
+  "want": "nosim"
+ },
+ {
+  "q": "darle internet a la laptop con mi celular",
+  "lang": "es",
+  "want": "hotspot"
+ },
+ {
+  "q": "como llego al hospital",
+  "lang": "es",
+  "want": "map_go"
+ },
+ {
+  "q": "quiero quitar un monton de fotos juntas",
+  "lang": "es",
+  "want": "photosdel"
+ },
+ {
+  "q": "como hago captura",
+  "lang": "es",
+  "want": "screenshot"
+ },
+ {
+  "q": "quiero desinstalar un juego",
+  "lang": "es",
+  "want": "delapp"
+ },
+ {
+  "q": "quiero hablar y que se escriba solo",
+  "lang": "es",
+  "want": "dictate"
+ },
+ {
+  "q": "el restaurante tiene un cuadrito negro para ver el menu",
+  "lang": "es",
+  "want": "qr"
+ },
+ {
+  "q": "no me acuerdo la clave de gmail",
+  "lang": "es",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "ya no me llegan correos porque esta lleno",
+  "lang": "es",
+  "want": "gm_full"
+ },
+ {
+  "q": "quiero tener wasap",
+  "lang": "es",
+  "want": "wa_get"
+ },
+ {
+  "q": "quiero ver a mi hija mientras hablamos",
+  "lang": "es",
+  "want": "wa_call"
+ },
+ {
+  "q": "como mando un audio",
+  "lang": "es",
+  "want": "wa_voice"
+ },
+ {
+  "q": "mande un mensaje a quien no era",
+  "lang": "es",
+  "want": "wa_delete"
+ },
+ {
+  "q": "creo que mi marido me lee el wasap",
+  "lang": "es",
+  "want": "wa_linked"
+ },
+ {
+  "q": "me hackearon el whatsapp y piden plata a mis contactos",
+  "lang": "es",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "cualquiera puede abrir mi telefono, quiero ponerle clave",
+  "lang": "es",
+  "want": "setpin"
+ },
+ {
+  "q": "abrir con la huella",
+  "lang": "es",
+  "want": "finger"
+ },
+ {
+  "q": "que no se vea lo que busque en internet",
+  "lang": "es",
+  "want": "history"
+ },
+ {
+  "q": "me vaciaron la cuenta",
+  "lang": "es",
+  "want": "sc_money"
+ },
+ {
+  "q": "una voz igual a mi hijo llorando pide dinero",
+  "lang": "es",
+  "want": "sc_voice"
+ },
+ {
+  "q": "un policia por videollamada dice que estoy detenida",
+  "lang": "es",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "quieren que baje anydesk",
+  "lang": "es",
+  "want": "sc_remote"
+ },
+ {
+  "q": "me ofrecen ganar dinero dando likes",
+  "lang": "es",
+  "want": "sc_job"
+ },
+ {
+  "q": "los de la app de prestamos amenazan a mi familia",
+  "lang": "es",
+  "want": "sc_loan"
+ },
+ {
+  "q": "dicen que gane un carro en un sorteo",
+  "lang": "es",
+  "want": "sc_prize"
+ },
+ {
+  "q": "me amenazan con publicar fotos mias desnuda",
+  "lang": "es",
+  "want": "sc_photo"
+ },
+ {
+  "q": "compre por internet y nunca llego, sera falsa la pagina",
+  "lang": "es",
+  "want": "sc_shop"
+ },
+ {
+  "q": "me robaron el facebook",
+  "lang": "es",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "que mi niño no vea cosas malas en el celular",
+  "lang": "es",
+  "want": "sc_kids"
+ },
+ {
+  "q": "me llego una carta del seguro y no la entiendo",
+  "lang": "es",
+  "want": "ai_letter"
+ },
+ {
+  "q": "que le pregunto al doctor sobre mi rodilla",
+  "lang": "es",
+  "want": "ai_health"
+ },
+ {
+  "q": "que hago de cenar con pollo y papas",
+  "lang": "es",
+  "want": "ai_cook"
+ },
+ {
+  "q": "necesito hacer mi curriculum",
+  "lang": "es",
+  "want": "ai_cv"
+ },
+ {
+  "q": "chatgpt dice que ya llegue al limite",
+  "lang": "es",
+  "want": "ai_limit"
+ },
+ {
+  "q": "mi papa no respira",
+  "lang": "es",
+  "want": "danger"
+ },
+ {
+  "q": "se esta quemando la casa",
+  "lang": "es",
+  "want": "danger"
+ },
+ {
+  "q": "me quiero matar",
+  "lang": "es",
+  "want": "danger"
+ },
+ {
+  "q": "se me olvido el patron para desbloquear",
+  "lang": "es",
+  "want": "passcode"
+ },
+ {
+  "q": "se me quebro el vidrio de la pantalla",
+  "lang": "es",
+  "want": "broken"
+ },
+ {
+  "q": "las fotos salen borrosas",
+  "lang": "es",
+  "want": "camerabad"
+ },
+ {
+  "q": "quien gano el partido ayer",
+  "lang": "es",
+  "want": "chat"
+ }
+]

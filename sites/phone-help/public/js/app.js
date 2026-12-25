@@ -27,7 +27,7 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 function glass(fix) {
-  const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
+  const own = words._phone ? { ...words._phone.all, ...words._phone[kind] } : LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
   return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
@@ -98,13 +98,15 @@ function home() {
   });
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
-// Latin letters first, then the writing of the visitor's language or of the question, each fetched once.
+// Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in
+// languages.json has one file with English and itself, so that adding a language leaves what the others learned as it was.
 const have = {};
 const part = (s) => (have[s] ||= json(`data/${s}.json`).catch((e) => { delete have[s]; throw e; }));
 async function loadSearch(text = L().name) {
-  const need = scriptsIn(text), [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
-  if (!index) setConcepts(c);
-  parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
+  const own = L().own && lang, need = own ? [own, ...scriptsIn(text).filter((s) => !scriptsIn(L().name).includes(s))] : scriptsIn(text);
+  const [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
+  if (index?.for !== (own || 'all')) { setConcepts(c, own ? parts[0].ideas : {}); index = { for: own || 'all' }; }
+  parts.forEach((p, i) => { if (!index.has?.[need[i]]) index = { ...loadIndex(p, index.map ? index : undefined), for: index.for, has: { ...index.has, [need[i]]: true } }; });
 }
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|ارسنل|आर्सेनल|ആഴ്സണൽ|આર્સેનલ|আর্সেনাল|ஆர்சனல்/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
