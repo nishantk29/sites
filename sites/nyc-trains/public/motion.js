@@ -133,6 +133,17 @@ export function takePlan(train, plan, now, seg) {
 
 /** Moves a drawn train on to `now`, `dt` seconds after it was last moved. After a long break (the page was hidden) it is
  *  simply put where it should be. */
+/**
+ * Whether a train is worked out on this draw. One that was more than FAR_OFF_PX off the screen at its last look is only looked at
+ * every 8th draw (every 2nd while the camera moves), staggered by `n` so they are not all on the same draw. It cannot be seen
+ * in the meantime, and a train drawn from the clock catches up in one step. `off` is how far outside the screen it was, in px.
+ */
+export const FAR_OFF_PX = 150; // the fastest train goes about 110 px in the 0.5 s between looks, even at the closest zoom
+export function due(off, n, drawN, moving) {
+  if (!(off > FAR_OFF_PX)) return true;
+  return (drawN + n) % (moving ? 2 : 8) === 0;
+}
+
 export function stepTrain(train, now, dt) {
   const goal = targetAt(train.plan, now);
   if (dt > 1.5) { train.s = Math.max(train.s, goal.s); train.v = goal.v; return train; }

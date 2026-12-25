@@ -22,7 +22,7 @@ test('players: a game fits a bucket when its player range overlaps it; max null 
   assert.equal(S.fits(byId('brass'), 'nonsense'), true, 'an unknown bucket filters nothing');
 });
 test('players: the visible games each bucket shows', () => {
-  assert.deepEqual(fitting('1'), ['breaker', 'cribbage', 'fourgroups', 'gin-rummy', 'hearts', 'numberpath', 'spades', 'whodunit', 'wordladder']);
+  assert.deepEqual(fitting('1'), ['breaker', 'cribbage', 'eightswild', 'fourgroups', 'gin-rummy', 'hearts', 'numberpath', 'propertydeal', 'spades', 'whodunit', 'wordladder']);
   assert.deepEqual(fitting('2'), ['bluff', 'clue', 'cribbage', 'eightswild', 'gin-rummy', 'hearts', 'lastletter', 'propertydeal', 'spades']);
   assert.deepEqual(fitting('3-4'), ['bluff', 'clue', 'eightswild', 'hearts', 'imposter', 'lastletter', 'odd', 'propertydeal', 'spades']);
   assert.deepEqual(fitting('5+'), ['bluff', 'clue', 'eightswild', 'imposter', 'lastletter', 'mafia', 'odd', 'propertydeal']);
@@ -61,16 +61,15 @@ test("Tonight's pick: the same game all day, a different one the next, only game
   assert.equal(S.tonight([byId('brass')], 'any', 0), null, 'a helper is never the pick');
 });
 test('labels: players read the same on every tile, from the numbers', () => {
-  assert.deepEqual(['mafia', 'hearts', 'fourgroups', 'propertydeal'].map((id) => S.playersShort(byId(id))), ['5+ players', '1-4 players', '1 player', '2-5 players']);
+  assert.deepEqual(['mafia', 'hearts', 'fourgroups', 'propertydeal'].map((id) => S.playersShort(byId(id))), ['5+ players', '1-4 players', '1 player', '1-5 players']);
   assert.equal(S.howPlayed(byId('imposter')), "One phone or everyone's own");
   assert.equal(S.howPlayed(byId('hearts')), "One phone or everyone's own");
   assert.equal(S.howPlayed(byId('spades')), 'One phone');
-  assert.equal(S.note(byId('wordladder')), "Today's puzzle");
 });
 test('works offline: every visible game; only the room-only games need a connection, and they are hidden', () => {
   for (const g of visibleGames()) assert.equal(S.worksOffline(g), true, g.id);
   for (const id of S.ROOM_ONLY) assert.equal(byId(id).visible, false, `${id} is room-only and hidden`);
-  for (const g of visibleGames()) assert.match(S.tile(g), /<span class="off">Works offline<\/span>/, g.id);
+  for (const g of visibleGames()) assert.match(S.tile(g), /<span aria-hidden="true">Offline( after setup)?<\/span>/, g.id);
 });
 test('covers: one lightness band per theme (even brightness), the mark reads at 3:1 or better on every cover', () => {
   const L = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
@@ -89,7 +88,7 @@ test('the tile and sheet markup escape game text and link the game and its How t
   assert.match(S.tile(g), /<a class="box" href="https:\/\/oddcard\.hatethespurs\.com" data-id="odd"/);
   assert.match(S.details(g), /<a class="f-btn f-btn--primary" href="https:\/\/oddcard\.hatethespurs\.com" data-play="odd">Play<\/a>/);
   assert.match(S.details(g), /href="https:\/\/oddcard\.hatethespurs\.com\/help">How to play<\/a>/);
-  assert.match(S.details(g), /<dt>Offline<\/dt><dd>Works offline<\/dd>/);
+  assert.match(S.details(g), /<dt>Offline<\/dt><dd>Works offline on one shared phone<\/dd>/);
 });
 test('every entry has a kind: games are kind game, helper tools are kind helper, nothing else', () => {
   for (const g of all) assert.ok(g.kind === 'game' || g.kind === 'helper', `${g.id}: ${g.kind}`);
@@ -102,5 +101,14 @@ test('every game with rooms (a public/rooms folder) says Everyone\u2019s own pho
     if (!existsSync(new URL(`${dir}/public/rooms`, root))) continue;
     const g = all.find((x) => x.kind === 'game' && wr.includes(`"${new URL(x.href).host}"`));
     if (g) assert.ok(g.styles.includes('own-phones'), `${g.id} has rooms`);
+  }
+});
+test('at a glance: every visible game says players, length, devices and offline, in words a screen reader gets', () => {
+  for (const g of visibleGames()) {
+    const icons = S.facts(g).map((f) => f.icon);
+    for (const i of ['players', 'offline']) assert.ok(icons.includes(i), `${g.id}: ${i}`);
+    assert.ok(icons.includes('phone') || icons.includes('phones'), `${g.id}: devices`);
+    assert.equal(icons.includes('time'), g.kind === 'game', `${g.id}: add its length to MINUTES in shelf.js`);
+    for (const f of S.facts(g)) assert.ok(S.glance(g).includes(`<span class="sr-only">${S.esc(f.says)}. </span>`), g.id);
   }
 });

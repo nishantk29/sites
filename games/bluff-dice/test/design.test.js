@@ -132,9 +132,10 @@ test('44px taps, 52px primary, visible focus ring in ink, reduced motion switche
   assert.doesNotMatch(css.replace(/animation:none!important/g, ''), /@keyframes|animation:/);
 });
 
-test('the page follows the system scheme and the theme-color matches the paper', () => {
+test('the page follows the system scheme and the browser bar keeps the top bar colour', () => {
   assert.match(html, /theme-color" content="#4B221B"/);
-  assert.match(app, /'#1F0F0C' : '#F9EBE9'/);
+  // the shared head script sets it from the header (owner ask 2026-12-24); the game must not repaint it
+  assert.doesNotMatch(app, /theme-color/);
   assert.match(notFound, /color-scheme" content="light dark"/);
 });
 

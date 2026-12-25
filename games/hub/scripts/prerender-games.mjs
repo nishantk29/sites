@@ -37,7 +37,7 @@ export function renderHelpers() {
   const win = loadPage();
   const helpers = win.gnShelf.helpersOf(visibleOf(win));
   if (!helpers.length) return '';
-  return win.gnShelf.shelf({ id: 'helpers', title: 'Helpers', blurb: 'For board games on your own table.', games: helpers });
+  return win.gnShelf.shelf({ id: 'helpers', title: 'Helpers', blurb: '', games: helpers });
 }
 
 // Tonight's pick, without JavaScript: the first game for any number of players (day 0). app.js swaps in today's pick.

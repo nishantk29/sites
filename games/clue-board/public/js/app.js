@@ -2,7 +2,7 @@
 //   room    the Host's device runs a room; players join on their own phones with a 6-letter code
 //   tv      a read-only screen for a laptop on the TV (shows the board, never an answer)
 //   local   one device, no network: the Host judges and taps who buzzed (works offline)
-import { h, keepFocus, field, drafts, screen } from './dom.js';
+import { h, keepFocus, field, drafts, screen, screenKey } from './dom.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { newRoom, reduce, viewFor, MAX_PLAYERS, MAX_TEAMS, unitFor } from './room.js';
@@ -35,8 +35,9 @@ function cue(st) {
   S.cue = now || '';
 }
 
-// The starter questions hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
-const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
+// The starter questions are only read on the Host's paths; a player's phone or the TV never shows them. They are in the
+// offline copy, so a Host with no signal has them. A load that came back empty is tried again next time.
+const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = S.starter.categories.length > 0; } };
 // Fresh categories are a bonus: started in the background, never awaited, and the built-in set is what a game uses until they arrive.
 function needFresh() {
   if (S.freshState !== 'idle') return;
@@ -318,8 +319,15 @@ function build() {
   }
   return home();
 }
+let shown = '';
 function render() {
   keepFocus(() => app.replaceChildren(build()));
+  // A new screen starts at the top. Without this it opens wherever the last one was left, with its question or
+  // heading above the window.
+  const game = S.screen === 'play' ? (S.kind === 'local' ? localState() : S.st)?.game : null;
+  const key = screenKey(S.screen, game);
+  if (key !== shown) window.scrollTo(0, 0);
+  shown = key;
   document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);
