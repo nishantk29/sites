@@ -55,7 +55,7 @@ test('the landing page has a key sources note with https links', () => {
 });
 
 // [section the page is in, whether the page is that section's first page]
-const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
+const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'tech/index.html': ['/how/', false], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'keep/dispatch/index.html': ['/keep/', false], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'run/together/index.html': ['/run/', false], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
 test('every page carries the same section links, marking the part it is in', () => {
   for (const [file, [section, first]] of Object.entries(PAGES)) {
     const page = read(file);
@@ -68,7 +68,7 @@ test('every page carries the same section links, marking the part it is in', () 
 });
 
 test('the next links walk every page in order and end back at the start', () => {
-  const route = ['/how/', '/grid/', '/grid/wires/', '/grid/connect/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/', '/'];
+  const route = ['/how/', '/tech/', '/grid/', '/grid/wires/', '/grid/connect/', '/keep/', '/keep/dispatch/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/', '/run/together/', '/'];
   for (let i = 0; i < route.length - 1; i++) {
     const next = read(`${route[i].slice(1)}index.html`).match(/<a class="next"[^>]*>/g);
     assert.equal(next?.length, 1, route[i]);
