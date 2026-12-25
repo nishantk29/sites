@@ -21,8 +21,8 @@ export function begin(f, { cleaners = 1, seed = 1, brisk = 1 } = {}) {
     t: 0, seed, brisk: brisk * (1 + 0.05 * (cleaners - 1)), coats: coats(cleaners), state: 'play', over: 0, keys: KEYS, used: 0, broken: 0, locked: 0, left: f.polish.length * coats(cleaners),
     shine: new Uint8Array(f.w * f.h), sheets: f.sheets.map(() => 1), vases: f.vases.map(() => 1), known: f.mirrors.map(() => 0),
     lamp: -1, lampT: 0, angry: 0, lost: { state: 0, t: 0 }, events: [],
-    cleaners: Array.from({ length: cleaners }, (_, n) => walker(f.starts[n % f.starts.length], { n, want: -1, state: 'free', sheet: 0, safe: 0, stun: 0, run: 0, polished: 0, freed: 0 })),
-    exhibits: f.exhibits.map((e, n) => walker(e.at, { kind: e.kind, n, home: e.at, sleep: wakeAt(e, n), cover: 0, mode: 0, trail: [], bones: 1 })),
+    cleaners: Array.from({ length: cleaners }, (_, n) => walker(f.starts[n % f.starts.length], { n, want: -1, state: 'free', sheet: 0, safe: 0, stun: 0, run: 0, held: 0, polished: 0, freed: 0 })),
+    exhibits: f.exhibits.map((e, n) => walker(e.at, { kind: e.kind, n, home: e.at, sleep: wakeAt(e, n), cover: 0, mode: 0, dash: 0, still: 0, trail: [], bones: 1 })),
   };
   for (const c of s.cleaners) polish(f, s, c.at, c);
   s.events.length = 0;
@@ -262,7 +262,7 @@ function touching(f, s) {
     }
   }
   for (const c of s.cleaners) if (c.state === 'case') c.held++;
-  if (s.cleaners.every((c) => c.state === 'case')) s.locked = 1;
+  if (s.cleaners.some((c) => c.state === 'case') && s.cleaners.every((c) => c.state !== 'free')) s.locked = 1;
 }
 // Everyone is shut in. A spare key lets all of them out at the door, and the exhibits go back to their places.
 function unlock(f, s) {
@@ -270,7 +270,7 @@ function unlock(f, s) {
   s.locked = 0;
   if (s.keys === 0) { s.state = 'shut'; s.events.push({ k: 'shut' }); return s; }
   s.keys--; s.used++;
-  s.cleaners.forEach((c) => { Object.assign(c, walker(f.starts[c.n % f.starts.length], {}), { state: 'free', want: -1, safe: SAFE, run: 0, stun: 0 }); });
+  s.cleaners.forEach((c) => { if (c.state === 'gone') return; Object.assign(c, walker(f.starts[c.n % f.starts.length], {}), { state: 'free', want: -1, safe: SAFE, run: 0, stun: 0 }); });
   s.exhibits.forEach((e, n) => Object.assign(e, walker(e.home, {}), { sleep: e.kind === 'guest' ? Math.max(1, wakeAt(e, n) - s.t) : WAKE + n * 120, cover: 0, mode: 0, dash: 0, trail: [], bones: Math.max(1, e.bones - 2) }));
   s.sheets.fill(1); s.angry = 0;
   s.events.push({ k: 'key' });
