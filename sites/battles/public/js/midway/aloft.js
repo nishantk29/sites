@@ -108,10 +108,10 @@ export function aloftOf(army, sea, duration) {
     formation(u, f, t, out);
     if (u.dive) diving(u, f, t, out);
     const q = t - start(u, f);
-    if (q < 5) {
+    if (q < 7) {
       const b = base(u.from[0], t - q + Math.min(q, 1.5)), [across, along] = spot(u, f), roll = 4.4 * q * q, run = q < 1.4 ? roll : 4.4 * 1.96 + (q - 1.4) * 8;
-      onDeck(b, across * (1 - ease(q)), along + Math.min(run, 9 + q * 6), A, q > 1.3 ? (q - 1.3) * 0.8 - Math.sin(clamp((q - 1.3) / 0.9) * Math.PI) * 0.35 : 0);
-      const k = ease((q - 1.5) / 3.5); for (let i = 0; i < 3; i++) out[i] = mix(A[i], out[i], k);
+      onDeck(b, across * (1 - ease(q)), along + run, A, q > 1.3 ? (q - 1.3) * 0.8 - Math.sin(clamp((q - 1.3) / 0.9) * Math.PI) * 0.35 : 0);
+      const k = ease((q - 1.6) / 5.4); for (let i = 0; i < 3; i++) out[i] = mix(A[i], out[i], k);
     }
     const left = landed(u, f) - t;
     if (left < 9) {

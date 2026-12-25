@@ -36,7 +36,7 @@ function carrier({ l = 11, w = 1.7, side, island = 1, islandZ = 0.12, square = f
   m.box(0, 0.62, -l * 0.03, w * 0.76, 0.42, l * 0.7, hall);
   for (let i = -6; i <= 5; i++) for (const s of [-1, 1]) m.box(s * w * 0.385, 0.7, (i + 0.5) * l * 0.055 - l * 0.03, 0.02, 0.26, l * 0.034, i % 3 ? rgb(jp ? '#7d8882' : '#5d7284') : C.dark);
   const f = l * 0.485, a = -l * 0.485, half = square ? [[0, f], [w * 0.4, f], [w * 0.5, l * 0.36], [w * 0.5, a + 0.5], [w * 0.42, a], [0, a]] : [[0, f], [w * 0.26, f], [w * 0.38, l * 0.41], [w * 0.5, l * 0.28], [w * 0.5, a + 0.8], [w * 0.4, a], [0, a]];
-  const whole = [...half, ...half.slice().reverse().filter(([x]) => x > 1e-6).map(([x, z]) => [-x, z])].reverse();
+  const whole = [...half, ...half.slice().reverse().filter(([x]) => x > 1e-6).map(([x, z]) => [-x, z])];
   m.loft(whole, 1.04, whole, y, grey, planks(jp ? C.wood : C.deckUs, !jp));
   // Posts that hold up the two ends of the flight deck.
   for (const [z, x] of [[0.455, 0.12], [0.42, 0.2], [0.385, 0.26], [-0.43, 0.3], [-0.465, 0.28]]) for (const s of [-1, 1]) m.box(s * x * w, 0.6, z * l, 0.06, 0.46, 0.06, grey);

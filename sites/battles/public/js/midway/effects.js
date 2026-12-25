@@ -61,14 +61,14 @@ export function effectsOf({ ships, sea, air, duration }) {
         const long = { destroyer: 2.1, cruiser: 3.4, battleship: 4.6 }[s.hull] || 5.4, big = long > 4 ? 1 : 0.62, push = Math.min(1, p.speed * 1.1);
         for (const e of [-1, 1]) for (let i = 0; i < 4; i++) {
           const run = frac(clock * 0.5 + i / 4 + s.phase), back = long * SCALE - run * 3.4 * big, out = (0.12 + run * 1.05) * big, h = frac(Math.sin((i + 3) * 31.7 + s.phase + e + Math.floor(clock * 0.5 + i / 4 + s.phase) * 9.1) * 437.5);
-          card(p.x + sin * back + cos * e * out, (0.34 - run * 0.25) * big + p.y, p.z + cos * back - sin * e * out, (0.34 + 0.3 * Math.sin(run * Math.PI)) * big * (0.7 + 0.5 * push) * (0.8 + h * 0.5), FOAM, run, h, 1);
+          card(p.x + sin * back + cos * e * out, (0.34 - run * 0.25) * big + p.y, p.z + cos * back - sin * e * out, (0.24 + 0.24 * Math.sin(run * Math.PI)) * big * (0.6 + 0.5 * push) * (0.8 + h * 0.5), FOAM, run, h, 1);
         }
       }
     }
     // What the raid set alight: the oil tanks above all, and a hangar.
     const hurt = clamp((t - 21.4) / 2) * clamp(1 - (t - 34) / 60), [mx, mz] = [PLACES.midway.x, PLACES.midway.z];
     if (hurt > 0.02) for (const [x, z, level, since] of [[TANKS[1][0], TANKS[1][1], 0.85, 21.6], [-1.5, 3.4, 0.32, 23.4], [2.4, 3.8, 0.28, 24.6]]) if (t > since) burn(card, mx + x * ISLE, 0.5, mz + z * ISLE, level * hurt, t - since, clock, t, 0.9, x, 0.85);
-    for (const b of raid) { const a = (t - b.t) / 1.7; if (a > 0 && a < 1) { card(b.x, 0.7 + a * 1.4, b.z, b.s * (0.5 + a * 0.8), a < 0.4 ? FIRE : SMOKE, a < 0.4 ? a : 0.2 + a * 0.7, b.seed, 0); card(b.x, 0.7, b.z, b.s * 1.1, COLUMN, a, b.seed, 0.35); } else if (a > -0.4 && a <= 0) streak(b.x, -a * 15, b.z, b.x, -a * 15 + 0.7, b.z, 2.2, DARK); }
+    for (const b of raid) { const a = (t - b.t) / 1.7; if (a > 0 && a < 1) { card(b.x, 0.5 + a * 1.6, b.z, b.s * (0.45 + a * 0.55), SMOKE, 0.05 + a * 0.6, b.seed, 0); if (a < 0.35) card(b.x, 0.5 + a, b.z, b.s * (0.4 + a), FIRE, a * 1.6, b.seed, 1); } else if (a > -0.4 && a <= 0) streak(b.x, -a * 15, b.z, b.x, -a * 15 + 0.7, b.z, 2.2, DARK); }
 
     for (const { u, f, t: t0, end, by, hit } of air.deaths) {
       if (t < t0 - 1.6 || t > end + 3.4) continue;

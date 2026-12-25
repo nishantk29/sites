@@ -109,7 +109,7 @@ void main(){
   if(prop){
     vec2 q=vC.xy-3.; float d=length(q), a=atan(q.y,q.x), on=step(.75,vSpin), f=fwidth(d)+.004;
     float k=abs(fract((a+(uClock*21.+vSpin*9.)*on)/2.0944+.5)-.5)*2.0944, wide=mix(.13/max(d,.13),.34+.22*sin(d*9.),on);
-    float blade=step(k,wide)*step(d,.97)*step(.1,d), ring=on*(1.-smoothstep(f,f*2.,abs(d-.93)));
+    float blade=step(k,wide*mix(1.,.55,on))*step(d,.95)*step(.1,d), ring=on*step(abs(d-.93),max(f*.75,.012))*step(f,.09);
     if(d<.16) blade=1.; if(max(blade*mix(1.,step(.36,fract(d*6.+k*1.4)),on*step(.16,d)),ring)<.5) discard;
     o=vec4(sheet(mix(uInk*1.6,uLight,on*.62)),1.); return;
   }
@@ -156,7 +156,7 @@ void main(){ float d=max(abs(q.y),smoothstep(.8,1.,abs(q.x))); if(kind>.5){ o=ve
 export const PUFF_VS = `#version 300 es
 layout(location=0) in vec2 c; layout(location=1) in vec4 at; layout(location=2) in vec4 k;
 uniform mat4 uVP; uniform vec3 uRight, uUp; uniform float uTall; out vec2 q; flat out vec4 vK; out float vH;
-void main(){ vec2 s=vec2(at.w); if(k.x>.5&&k.x<1.5) s*=vec2(1.9,.8); if(k.x>1.5&&k.x<2.5) s*=vec2(.5,1.35);
+void main(){ vec2 s=vec2(at.w); if(k.x>.5&&k.x<1.5) s*=vec2(1.9,.8); if(k.x>1.5&&k.x<2.5) s*=vec2(.72,1.35);
   vec3 up=k.x>1.5&&k.x<2.5?vec3(0.,1.,0.):uUp; q=c*1.18; vK=k; vec3 w=at.xyz+uRight*c.x*1.18*s.x+up*c.y*1.18*s.y; vH=w.y; gl_Position=uVP*vec4(w,1.); }`;
 export const PUFF_FS = `${HEAD}
 in vec2 q; flat in vec4 vK; in float vH; uniform vec3 uFoam, uHor, uSunCol, uDeep; uniform vec2 uSide; uniform float uNight; out vec4 o;
@@ -164,16 +164,19 @@ in vec2 q; flat in vec4 vK; in float vH; uniform vec3 uFoam, uHor, uSunCol, uDee
 void main(){
   float kind=vK.x, age=vK.y, seed=vK.z, heat=vK.w; vec2 p=q; if(vH<0.&&kind<4.5) discard;
   float d=1e3, inner=1e3, lit=0.;
-  if(kind<1.5||kind>2.5){ float ragged=kind>4.5?.1*sin(atan(p.y,p.x)*9.+seed*40.):kind>3.5?.05*sin(atan(p.y,p.x)*13.+seed*40.):0.;
+  if(kind<1.5||kind>2.5){ float ragged=kind>3.5&&kind<4.5?.03*sin(atan(p.y,p.x)*11.+seed*40.):0.;
     // A clump of round lobes; each keeps part of its own edge as an inner curl.
     for(int i=0;i<7;i++){ float a=float(i)*.9+seed*7., h=hash(vec2(float(i),seed*91.)); vec2 m=i==0?vec2(0.):vec2(cos(a),sin(a))*(.42+.16*h); float r=i==0?.6:.3+.15*h;
       if(kind>.5&&kind<1.5){ m.y=m.y*.8-.05; }
+      if(kind>4.5){ m*=vec2(1.15,.62); m.y+=.12*h; r*=.8; }
       float e=length(p-m)-r+ragged; if(e<d){ d=e; } if(e<0.&&dot(p-m,uSide)>-.02) inner=min(inner,abs(e+.05)); }
     if(kind>.5&&kind<1.5) d=max(d,-p.y-.42);
   } else {
-    // A water column: a sheaf of narrow jets.
-    float w=(.3+.55*smoothstep(-1.,.9,p.y))*(.7+.3*noise(vec2(p.x*9.+seed*50.,seed))), top=.95-1.3*abs(p.x)-.35*noise(vec2(p.x*14.,seed*30.));
-    d=max(abs(p.x)-w,p.y-top); inner=abs(fract(p.x*3.5+seed)-.5)*.4;
+    // A column of water: a thick stem that breaks into jets, each ending in a claw, with drops thrown off the top.
+    float rise=smoothstep(0.,.16,age)*(1.-.45*smoothstep(.5,1.,age)); vec2 g=vec2(p.x,(p.y+1.)/max(.12,rise)-1.);
+    for(int i=0;i<5;i++){ float u=float(i)-2., h=hash(vec2(float(i),seed*77.)), top=.86-.3*abs(u)-.25*h, lean=u*(.17+.12*smoothstep(-1.,1.,g.y)), w=(.17-.028*abs(u))*(1.+.25*sin(g.y*9.+h*30.))*smoothstep(-1.5,-.2,-g.y+top*.2);
+      float e=max(abs(g.x-lean)-w,g.y-top); e=min(e,length((g-vec2(lean+.05*sign(u),top))*vec2(1.,.8))-(.13+.05*h)); if(e<d) d=e; if(e<0.) inner=min(inner,abs(abs(g.x-lean)-w*.45)); }
+    for(int i=0;i<5;i++){ float h=hash(vec2(float(i)+9.,seed*51.)), a=float(i)*.62+.3; d=min(d,length(g-vec2(cos(a)*(.35+.5*h),-.1+sin(a)*(.6+.3*h)))-.035-.03*h); }
   }
   float fw=fwidth(d)+.004; float a=1.-smoothstep(-fw,fw,d); if(a<.01) discard;
   float edge=smoothstep(-.055-fw,-.055+fw,d), curl=1.-smoothstep(.012,.012+fw*1.6,inner); float s=dot(p,uSide)+.18*(noise(p*3.+seed*20.)-.5);
