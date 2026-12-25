@@ -61,7 +61,8 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
   `test/gettysburg-views.test.mjs` keeps the eye out of the ground and keeps every frame that Next lands on clear of a cut.
 - Houses are lower than a man is tall (men are drawn far larger than life), so a view from inside a street does not work: the eye is at
   roof height. The retreat is watched from the open ground north of the town, then from behind the men climbing Cemetery Hill.
-- Culp's Hill is a steep cone here. Standing behind the line shows only the cone; the view is from its north foot, level with the walls.
+- Culp's Hill is a steep cone here. Standing behind the line shows only the cone; the view is along the northern log wall from its south end, with
+  Johnson's men coming up the face through their smoke (Greene's own men are mostly left of the frame).
   Between 109 s and 122 s the rule that clears trees from the artist's line of sight clears only a narrow way (`aim.w` of 2 in
   `strokes.js`), so the picture is among trunks and leaves.
 - The horse has a rump, belly, deep girth, arched neck, long head, mane, tail, jointed legs with black points, a blanket and a saddle.

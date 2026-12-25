@@ -23,11 +23,11 @@ export const VIEWS = [
   ['e', 70, -8.2, 43.6, 1.45, -30, 41.6, 0.13], ['e', 78, -8.9, 43.2, 1.4, -30, 40, 0.13], ['e', 78, -9.9, 42.5, 1.5, -30, 37, 0.14], ['e', 87, -10.3, 42.7, 1.5, -30, 37, 0.14],
   // Little Round Top: above and behind Vincent's men, looking down the bare face at Hood's men among the boulders.
   ['r', 87, -10.1, 54.6, 21, 2.1, 0.46], ['r', 95.5, -10.1, 54.6, 20.7, 2.07, 0.47], ['r', 104, -10.6, 55.6, 21.5, 1.92, 0.5],
-  // Dusk: the guns on Cemetery Hill as Early's men reach them; then Culp's Hill from its north foot, level with Greene's log walls on the steep face.
+  // Dusk: the guns on Cemetery Hill as Early's men reach them; then Culp's Hill along Greene's log wall on the steep face, Johnson's men coming up through their own smoke.
   ['o', 104, 15.2, -9.4, 18, -0.6, 0.27], ['o', 109, 15.2, -9.4, 17, -0.45, 0.26],
-  ['e', 109, 28.4, -9.8, 4.4, 26.5, -4.2, 0.16], ['e', 117, 28.0, -8.9, 4.3, 26.5, -4.2, 0.16],
+  ['o', 109, 28.1, -4.6, 8, 0.46, 0.24], ['o', 117, 28.1, -4.6, 8.4, 0.34, 0.24],
   // Morning, the same walls; then along the row of Confederate guns as they open.
-  ['e', 122, 29.6, -8.2, 4.1, 27, -3, 0.16],
+  ['o', 122, 28.1, -4.6, 9, 0.2, 0.26],
   ['o', 122, -17.25, 11, 12, -0.42, 0.17], ['o', 131.6, -17.2, 12.4, 11, -0.52, 0.17],
   // Behind the stone wall at the Angle, looking west, as the close-up does.
   ['o', 131.6, -0.4, 10.5, 18, 1.5, 0.25], ['o', 133, -1, 10.5, 19, 1.5, 0.25], ['o', 150, -2, 10.5, 21, 1.5, 0.26], ['o', 157, -3.5, 10.5, 20, 1.5, 0.25], ['o', 160, -7, 7, 14, 1.45, 0.2],
