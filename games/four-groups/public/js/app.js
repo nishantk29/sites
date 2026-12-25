@@ -1,8 +1,9 @@
-// Gather UI. The rules and puzzles live in engine.js; this file draws the board and keeps the saved game.
-// Screens: home (kit template) and play (the sets named so far, linked bunches, loose words, link, shuffle, share).
+// Gather UI. The rules and puzzles live in engine.js; this file draws the table and keeps the saved game.
+// Screens: home (kit template) and play: a table of loose word blocks that gather into four coloured trays.
 // The daily puzzle comes first; practice is unlimited. Everything is saved on this device after every move.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
+import { snapshot, play as glide } from './motion.js';
 import {
   TIERS, MAX_MISTAKES, PAR_LINKS, buildPuzzle, buildLegacy, dailyIndex, dailySeed, puzzleNo, dateKey, newGame, link, revealRest,
   fromLegacy, tally, isWon, isLost, isOver, shuffled, shareText, nextStreak,
@@ -132,11 +133,9 @@ function submit() {
   if (r.kind === 'set') {
     message = `A whole set: ${play.puzzle.groups[r.tier].title}.`;
   } else if (r.kind === 'link') {
-    message = `Linked. ${play.game.held[r.tier].length} belong together, and there are more.`;
+    message = `Linked. There are more words in that set.`;
   } else {
-    const left = MAX_MISTAKES - play.game.misses;
     message = r.kind === 'away' ? 'All but one of those belong together.' : 'Those do not belong together.';
-    message += left > 0 ? ` ${left} miss${left === 1 ? '' : 'es'} left.` : '';
     play.wrong = picked; // for the one-shot shake
   }
   if (r.kind === 'set' || r.kind === 'link') { play.picked = []; play.bunch = null; }
@@ -144,9 +143,9 @@ function submit() {
     play.game = revealRest(play.puzzle, play.game);
     play.picked = [];
     play.bunch = null;
-    message = 'Out of misses. Here are the sets you had left.';
+    message = 'Here are the sets you had left.';
   } else if (isWon(play.game)) {
-    message = `All four: ${tally(play.game)}. Par is ${PAR_LINKS} links.`;
+    message = `${tally(play.game)}. Par is ${PAR_LINKS} links.`;
   }
   focusTile = play.game.order[0] ?? null;
   if (isOver(play.game)) finish(); else persist();
@@ -169,22 +168,26 @@ function clearPicks() {
   show('play');
 }
 
-// A named set: its shape, its name and its words.
-function groupRow(tier) {
-  const g = play.puzzle.groups[tier];
-  return h('section', { class: `fg-group fg-t${tier}`, 'aria-label': `Set of ${g.words.length}: ${g.title}` },
-    h('p', { class: 'fg-group__head' }, shapeOf(tier), h('span', { class: 'fg-group__title' }, g.title)),
-    h('p', { class: 'fg-group__words' }, g.words.join(', ')));
-}
+const idOf = (word) => play.puzzle.tiles.find((t) => t.text === word)?.id;
+// A word in a tray keeps its block's key, so it glides there from the table.
+const trayWords = (words) => h('span', { class: 'fg-tray__words' }, words.map((w) => h('span', { class: 'fg-word', 'data-id': `w${idOf(w)}` }, w)));
 
-// Words linked so far that are not yet the whole set. Picking the bunch and one more word adds to it.
-function bunchButton(tier) {
-  const words = play.game.held[tier].map((id) => play.puzzle.tiles[id].text);
-  const on = play.bunch === tier;
+// One tray for each set, always in the same place: empty, holding a linked bunch, or the whole set with its name.
+// Picking a bunch and one more word adds to it.
+function tray(tier) {
+  const { game, puzzle, bunch, wrong } = play;
+  if (game.solved.includes(tier)) {
+    const g = puzzle.groups[tier];
+    return h('section', { class: `fg-tray is-set fg-t${tier}`, 'aria-label': `Set of ${g.words.length}: ${g.title}` },
+      shapeOf(tier), h('p', { class: 'fg-tray__title' }, g.title), h('p', { class: 'fg-tray__list' }, trayWords(g.words)));
+  }
+  const held = game.held[tier];
+  if (!held.length) return h('div', { class: 'fg-tray is-empty', 'aria-hidden': 'true' }, shapeOf(tier));
+  const on = bunch === tier;
   return h('button', {
-    type: 'button', class: `fg-bunch fg-t${tier}` + (on ? ' is-on' : '') + (play.wrong?.some((id) => play.game.held[tier].includes(id)) ? ' is-wrong' : ''),
+    type: 'button', class: `fg-tray fg-bunch fg-t${tier}` + (on ? ' is-on' : '') + (wrong?.some((id) => held.includes(id)) ? ' is-wrong' : ''),
     'aria-pressed': on ? 'true' : 'false', 'data-focus': `bunch-${tier}`, onclick: () => toggleBunch(tier),
-  }, shapeOf(tier), h('span', { class: 'fg-bunch__words' }, words.join(', ')), h('span', { class: 'fg-bunch__more' }, 'and more'));
+  }, shapeOf(tier), trayWords(held.map((id) => puzzle.tiles[id].text)), h('span', { class: 'fg-bunch__more' }, on ? 'Add to this' : 'and more'));
 }
 
 function colsNow() {
@@ -192,28 +195,25 @@ function colsNow() {
   return grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 4;
 }
 
-// A word of seven or more letters (or a long phrase) takes the smaller text size, so it fits a tile on a 4x4 board.
-const longWord = (text) => text.length > 12 || text.split(/\s+/).some((w) => w.length >= 7);
-
-// On a phone a 4x4 tile is about 70px wide. A word that is still wider than its tile at the CSS size is shrunk to fit
-// on one line (down to MIN_FIT px, owner ask 2026-12-15: "auto-shrink long words") instead of breaking mid-word.
+// A word wider than its block is shrunk to fit on one line, down to MIN_FIT px (owner ask 2026-12-15: "auto-shrink long
+// words"), instead of breaking mid-word. Every block is read before any is written, so the page is laid out once.
 const MIN_FIT = 12;
+const pen = document.createElement('canvas').getContext('2d');
 function fitTiles() {
-  for (const tile of document.querySelectorAll('.fg-tile')) {
-    tile.style.fontSize = '';
-    const cs = getComputedStyle(tile);
-    const room = tile.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const probe = document.createElement('span');
-    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit';
-    tile.append(probe);
-    let widest = 0;
-    for (const w of tile.firstChild.textContent.split(/\s+/)) { probe.textContent = w; widest = Math.max(widest, probe.getBoundingClientRect().width); }
-    probe.remove();
-    const base = parseFloat(cs.fontSize);
-    if (widest > room) tile.style.fontSize = `${Math.max(MIN_FIT, Math.floor(base * (room - 2) / widest * 0.97 * 10) / 10)}px`;
-  }
+  const tiles = [...document.querySelectorAll('.fg-tile')];
+  if (!tiles.length) return;
+  tiles.forEach((t) => { t.style.fontSize = ''; });
+  const cs = getComputedStyle(tiles[0]);
+  const base = parseFloat(cs.fontSize);
+  pen.font = `${cs.fontWeight} ${base}px ${cs.fontFamily}`;
+  const room = tiles.map((t) => t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+  tiles.forEach((tile, i) => {
+    const widest = Math.max(...tile.textContent.split(/\s+/).map((w) => pen.measureText(w).width));
+    if (widest > room[i]) tile.style.fontSize = `${Math.max(MIN_FIT, Math.floor(base * (room[i] - 2) / widest * 10) / 10)}px`;
+  });
 }
 addEventListener('resize', () => requestAnimationFrame(fitTiles));
+document.fonts?.ready.then(fitTiles);
 
 function board() {
   const { game, puzzle, picked } = play;
@@ -221,8 +221,8 @@ function board() {
     const t = puzzle.tiles[id];
     const on = picked.includes(id);
     return h('button', {
-      type: 'button', class: 'fg-tile' + (longWord(t.text) ? ' is-long' : '') + (on ? ' is-on' : '') + (play.wrong?.includes(id) ? ' is-wrong' : ''),
-      'aria-pressed': on ? 'true' : 'false', 'data-tile': id, tabindex: id === focusTile ? '0' : '-1',
+      type: 'button', class: 'fg-tile' + (on ? ' is-on' : '') + (play.wrong?.includes(id) ? ' is-wrong' : ''),
+      'aria-pressed': on ? 'true' : 'false', 'data-tile': id, 'data-id': `w${id}`, tabindex: id === focusTile ? '0' : '-1',
       onclick: () => toggle(id),
       onkeydown: (e) => {
         const at = game.order.indexOf(id);
@@ -236,11 +236,10 @@ function board() {
       },
     }, t.text);
   };
-  const held = [0, 1, 2, 3].filter((t) => game.held[t].length);
-  return h('div', { class: 'fg-board' },
-    game.solved.map(groupRow),
-    held.map(bunchButton),
-    game.order.length ? h('div', { class: 'fg-grid', role: 'group', 'aria-label': 'Loose words' }, game.order.map(tileBtn)) : null);
+  const loose = game.order.length;
+  return h('div', { class: 'fg-table' },
+    h('div', { class: 'fg-trays' }, [0, 1, 2, 3].map(tray)),
+    loose ? h('div', { class: 'fg-grid', role: 'group', 'aria-label': 'Loose words', style: `--fg-rows:${Math.ceil(loose / 3)}` }, game.order.map(tileBtn)) : null);
 }
 
 function score() {
@@ -286,6 +285,7 @@ const screens = {
   },
   play: () => {
     const { game, mode } = play;
+    const won = isWon(game);
     const over = isOver(game);
     const label = mode === 'daily' ? `Puzzle #${puzzleNo(play.date)}` : 'Practice';
     const bar = h('div', { class: 'f-playbar fg-bar' }, h('p', { class: 'f-text fg-label' }, label));
@@ -300,19 +300,20 @@ const screens = {
     });
     const picks = chosen().length;
     const status = h('p', { class: 'f-text fg-status', role: 'status', 'aria-live': 'polite' },
-      message || (over ? '' : picks ? `${picks} picked.` : 'Pick words that belong together, two or more, then link them.'));
+      message || (over ? `${tally(game)}. Par is ${PAR_LINKS} links.` : picks ? `${picks} picked.` : 'Pick two or more words that belong together.'));
     const controls = over
-      ? h('div', { class: 'f-btn-row' }, shareControls(), h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: newPractice }, 'Practice puzzle'))
+      ? h('div', { class: 'fg-actions' }, shareControls(), h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: newPractice }, 'Practice puzzle'))
       : h('div', { class: 'fg-actions' },
         h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: submit, disabled: !canLink(), 'data-focus': 'submit' }, 'Link them'),
         h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: shuffle, 'data-focus': 'shuffle' }, 'Shuffle'),
         h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: clearPicks, disabled: picks === 0 }, 'Clear'));
-    const side = h('div', { class: 'f-pane f-pane--side fg-side' },
-      score(), controls,
+    const table = h('div', { class: 'fg-stage' }, bar,
+      over ? h('h1', { class: 'fg-end' }, won ? 'All four sets' : 'Out of misses') : null,
+      h('div', { class: 'fg-line' }, status, over ? null : score()), board());
+    const side = h('div', { class: 'fg-side' }, controls,
       shownShare ? h('pre', { class: 'fg-share' }, shownShare) : null,
       over ? h('p', { class: 'f-help' }, 'Your result is saved on this device. The share text has no words in it.') : null);
-    const lead = h('div', { class: 'f-pane f-pane--lead fg-lead' }, bar, status, board());
-    return h('main', { class: 'screen f-wrap--play fg-play', id: 'main' }, h('div', { class: 'f-wrap f-wrap--play fg-layout' }, lead, side));
+    return h('main', { class: 'screen f-wrap--play fg-play' + (over ? ' is-over' : ''), id: 'main' }, table, side);
   },
 };
 
@@ -321,8 +322,9 @@ function show(name) {
   if (name === 'home') play = null;
   const was = document.activeElement;
   const keep = was?.dataset?.tile ? `[data-tile="${was.dataset.tile}"]` : was?.dataset?.focus ? `[data-focus="${was.dataset.focus}"]` : null;
+  const snap = snapshot(app);
   app.replaceChildren(screens[name]());
-  if (name === 'play') fitTiles();
+  if (name === 'play') { fitTiles(); glide(app, snap, {}); }
   if (name === 'home') window.scrollTo(0, 0);
   const again = keep && document.querySelector(keep);
   if (again && !again.disabled) again.focus({ preventScroll: true });

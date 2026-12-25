@@ -11,11 +11,19 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | `--f-display-font` | `var(--f-ui-font)` |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 
-Room, true and false colours are set in `public/styles.css` (`--fa-room`, `--fa-ok`, `--fa-no`). True and false also differ by shape (tick and cross).
+True and false colours are set in `public/styles.css` (`--fa-ok`, `--fa-no`), and the house's own on `.fa-layout`. True and false also differ by shape (tick and cross).
 
 ## Exceptions
 
-- The house is blocks of one room colour set together as a plan, with no frame.
+- The house is the same by day and by dark theme: it is a picture of a house at night.
+
+## The play screen
+
+- A house in its garden at night on the deep green, running straight on from the top bar (`public/js/rooms.js` draws the roof, the trees and one piece of furniture per room). Rooms are dark until someone is in them; then the light comes on. The liar's room turns red at the end.
+- People wait on the lawn in front and glide to their rooms (`public/js/motion.js`, the kit's copy). When everyone is in, the same row asks who is lying and a tap accuses, so nothing scrolls away under a finger. To move someone after that, tap their room.
+- What everyone said is under the house on a phone, in two columns under it on a tablet, and beside it on a laptop or a phone on its side, where the house stays in view.
+- The end leads with the answer and Share, then the statements.
+- All motion is off under reduced motion and Effects off.
 
 ## The table look
 

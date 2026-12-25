@@ -1,10 +1,12 @@
 // Volley: aim, release, and a volley of balls rebounds through numbered bricks. Each turn the wall comes down a row.
 // 300 seeded levels: a fixed set of rows to clear, harder bricks with the level, and three power cells (extra ball,
 // line burst, swerve) that unlock as you go. Original code and art.
-import { W, PAL, clamp, rng, label, levelSeed } from '../engine.js';
+import { W, H, PAL, clamp, rng, label, levelSeed } from '../engine.js';
+import { scene, shade, rr, dot, block, ball as drawBall, ease, clock, effects } from '../look.js';
 
 export const meta = {
-  id: 'volley', name: 'Volley', accent: '#7FC6C0',
+  id: 'volley', name: 'Volley', accent: '#7FC6C0', field: '#0F4450',
+  peek: { at: 0.1, play: (g) => { for (const y of [180, 260]) { g.pointer(y, 200, 'down'); g.pointer(y, 200, 'up'); g.act('fire', true); for (let i = 0; i < 900 && g.debug().vol; i++) g.step(); } } },
   how: ['Drag anywhere to aim; the dotted line shows the path. Let go to fire the whole volley. The buttons turn and fire too.', 'Each hit takes one off a brick. After every volley the wall comes down a row; clear the level before a brick reaches the floor.', 'Ring cells add a ball, bar cells hit their whole row, and arrow cells swerve the ball. Tap during a volley to speed it up.'],
   keyHelp: 'Keys: left and right aim, Space fires.',
   levels: true,
@@ -132,7 +134,9 @@ export function endVolley(f, st) {
 export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 } = {}) {
   const spec = levelSpec(level), f = newField(spec);
   const g = { score: 0, over: false, best, level, cleared: false, stars: 0 };
-  let aim = 0, aiming = false, held = {}, vol = null, fast = false, lastHits = 0;
+  let aim = 0, aiming = false, held = {}, vol = null, fast = false, lastHits = 0, launchX = f.x;
+  const fx = g.fx = effects(calm), tick = clock();
+  let seen = null, turn = f.turns, slide = 1;
   g.info = () => `Level ${level}  Balls ${f.balls}  Rows left ${f.deck.length}`;
   const fire = () => { if (vol || g.over) return; vol = startVolley(f, aim); fast = false; lastHits = 0; sfx.blip(520, 0.05); };
   g.act = (name, down) => {
@@ -158,47 +162,82 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
       const res = endVolley(f, vol);
       g.score += res.score * 10; vol = null;
       if (res.clear) { g.cleared = true; g.over = true; g.stars = starsFor(f.turns, spec.par); g.score += g.stars * 300; sfx.blip(880, 0.2, 'triangle'); }
-      else if (res.lost) { g.over = true; sfx.blip(120, 0.3, 'sawtooth'); }
+      else if (res.lost) { g.over = true; fx.jolt(12); sfx.blip(120, 0.3, 'sawtooth'); }
     }
   };
   // The guide: the aim line to its first bounce, drawn as dots.
   const guide = (c) => {
     let x = f.x, y = FLOOR - 1;
     const { vx, vy } = aimVec(aim);
-    c.fillStyle = 'rgba(244,239,230,.75)';
+    c.fillStyle = PAL.paper;
     for (let i = 0; i < 46; i++) {
+      c.globalAlpha = 0.9 - i * 0.012;
       x += vx * 1.4; y += vy * 1.4;
       if (x < R || x > W - R || y < TOP + R) break;
       const k = cellAt(f, x, y); if (k && k.c && k.c.hp) break;
-      c.beginPath(); c.arc(x, y, i % 2 ? 1.6 : 2.4, 0, 7); c.fill();
+      dot(c, x, y, i % 2 ? 1.8 : 2.8);
     }
+    c.globalAlpha = 1;
   };
-  g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, 540);
-    c.fillStyle = 'rgba(127,198,192,.12)'; c.fillRect(0, TOP + LAST * CH, W, CH);
-    c.strokeStyle = 'rgba(244,239,230,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, FLOOR + 0.5); c.lineTo(W, FLOOR + 0.5); c.stroke();
+  // A brick's colour is its strength, from sea green for one hit to coral for the toughest, so each hit shows.
+  const HEAT = ['#7FC6C0', PAL.pine, PAL.barley, '#D9A3C7', PAL.clay];
+  const heat = (hp) => HEAT[Math.min(HEAT.length - 1, hp <= 1 ? 0 : 1 + Math.floor((hp / (f.balls * 1.5)) * 3.99))];
+  // What changed since the last frame: a brick that is gone breaks up, one that was hit gives a little.
+  const watch = () => {
+    if (f.turns !== turn) { turn = f.turns; slide = calm ? 1 : 0; seen = null; }
+    const now = f.grid.map((row) => row.map((k) => (k && k.hp ? k.hp : k && k.power ? -1 : 0)));
+    if (seen) now.forEach((row, y) => row.forEach((hp, x) => {
+      const was = seen[y][x], cx = (x + 0.5) * CW, cy = TOP + (y + 0.5) * CH;
+      if (was > 0 && !hp) fx.burst(cx, cy, heat(1), 10, 3.4);
+      else if (hp > 0 && hp < was) f.grid[y][x].give = 1;
+      else if (was === -1 && !hp) fx.ring(cx, cy, PAL.barley, 34);
+    }));
+    seen = now;
+  };
+  g.draw = (c, part = 1) => {
+    const n = tick();
+    scene(c, 'volley', (k) => {
+      k.fillStyle = meta.field; k.fillRect(0, 0, W, H);
+      for (let x = 0; x < COLS; x += 2) { k.fillStyle = shade(meta.field, 0.05); k.fillRect(x * CW, TOP, CW, FLOOR - TOP); }
+      k.fillStyle = shade(meta.field, -0.35); k.fillRect(0, 0, W, TOP); k.fillRect(0, FLOOR + 6, W, H);
+      k.fillStyle = shade(PAL.clay, -0.35); for (let x = 0; x < W; x += 24) rr(k, x + 3, TOP + LAST * CH + 1, 14, 4, 2);
+      k.fillStyle = PAL.paper; k.globalAlpha = 0.5; k.fillRect(0, FLOOR + 5, W, 2);
+    });
+    watch();
+    if (slide < 1) slide = Math.min(1, slide + n / 16);
+    const lift = (1 - ease(slide)) * CH;
+    c.save(); fx.shift(c);
+    c.save(); c.beginPath(); c.rect(0, TOP, W, H); c.clip();
     for (let y = 0; y <= LAST; y++) for (let x = 0; x < COLS; x++) {
       const cell = f.grid[y][x]; if (!cell) continue;
-      const px = x * CW, py = TOP + y * CH;
+      const px = x * CW, py = TOP + y * CH - lift, cx = px + CW / 2, cy = py + CH / 2;
       if (cell.hp) {
-        const t = Math.min(1, cell.hp / (f.balls * 1.5));
-        c.fillStyle = `rgba(127,198,192,${0.35 + t * 0.65})`; c.fillRect(px + 2, py + 2, CW - 4, CH - 4);
-        label(c, String(cell.hp), px + CW / 2, py + CH / 2 + 1, { size: 16, color: PAL.ink, align: 'center' });
+        const give = cell.give && !calm ? cell.give * 2.5 : 0;
+        if (cell.give) cell.give = Math.max(0, cell.give - n / 8);
+        block(c, px + 2, py + 2 - give, CW - 4, CH - 4, heat(cell.hp), { r: 7 });
+        label(c, String(cell.hp), cx, cy - 1 - give, { size: 17, color: PAL.ink, align: 'center' });
       } else if (cell.power) {
-        const cx = px + CW / 2, cy = py + CH / 2;
-        c.strokeStyle = cell.power === BALL ? PAL.barley : cell.power === LINE ? PAL.clay : PAL.lilac; c.lineWidth = 3;
-        c.beginPath();
-        if (cell.power === BALL) { c.arc(cx, cy, 9, 0, 7); c.moveTo(cx - 4, cy); c.lineTo(cx + 4, cy); c.moveTo(cx, cy - 4); c.lineTo(cx, cy + 4); }
-        else if (cell.power === LINE) { c.moveTo(cx - 14, cy); c.lineTo(cx + 14, cy); c.moveTo(cx - 14, cy - 6); c.lineTo(cx - 14, cy + 6); c.moveTo(cx + 14, cy - 6); c.lineTo(cx + 14, cy + 6); }
-        else { c.moveTo(cx - 10, cy + 6); c.lineTo(cx, cy - 6); c.lineTo(cx + 10, cy + 6); }
-        c.stroke();
+        const color = cell.power === BALL ? PAL.barley : cell.power === LINE ? PAL.clay : PAL.lilac;
+        c.globalAlpha = cell.used ? 0.4 : 1;
+        drawBall(c, cx, cy, 13, color);
+        c.strokeStyle = PAL.ink; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath();
+        if (cell.power === BALL) { c.moveTo(cx - 5, cy - 1); c.lineTo(cx + 5, cy - 1); c.moveTo(cx, cy - 6); c.lineTo(cx, cy + 4); }
+        else if (cell.power === LINE) { c.moveTo(cx - 8, cy - 1); c.lineTo(cx + 8, cy - 1); c.moveTo(cx - 5, cy - 4); c.lineTo(cx - 8, cy - 1); c.lineTo(cx - 5, cy + 2); c.moveTo(cx + 5, cy - 4); c.lineTo(cx + 8, cy - 1); c.lineTo(cx + 5, cy + 2); }
+        else { c.moveTo(cx - 6, cy + 2); c.lineTo(cx, cy - 4); c.lineTo(cx + 6, cy + 2); }
+        c.stroke(); c.globalAlpha = 1;
       }
     }
-    if (vol) { c.fillStyle = PAL.paper; for (const b of vol.live) if (!b.done) { c.beginPath(); c.arc(b.x, b.y, R, 0, 7); c.fill(); } }
+    c.restore();
+    const back = fast ? 0 : 1 - part;
+    if (vol) for (const b of vol.live) { if (!b.done) drawBall(c, b.x - b.vx * back, b.y - b.vy * back, R + 0.5); }
     else if (!g.over) guide(c);
-    c.fillStyle = PAL.paper; c.beginPath(); c.arc(f.x, FLOOR - 1, R + 2, 0, 7); c.fill();
-    label(c, `${vol ? vol.left : f.balls}`, f.x, FLOOR + 22, { size: 15, color: PAL.iron, align: 'center' });
-    if (fast && vol && !calm) label(c, 'Fast', W - 12, FLOOR + 22, { size: 15, color: PAL.iron, align: 'right' });
+    launchX += (f.x - launchX) * (calm ? 1 : 1 - 0.7 ** n);
+    if (Math.abs(launchX - f.x) < 0.3) launchX = f.x;
+    drawBall(c, launchX, FLOOR - 3, R + 4, vol ? shade(PAL.paper, -0.3) : PAL.paper);
+    label(c, `${vol ? vol.left : f.balls} ball${(vol ? vol.left : f.balls) === 1 ? '' : 's'}`, clamp(launchX, 34, W - 34), FLOOR + 26, { size: 15, align: 'center' });
+    if (fast && vol) label(c, 'Fast', launchX > W - 100 ? 12 : W - 12, FLOOR + 26, { size: 15, color: PAL.barley, align: launchX > W - 100 ? 'left' : 'right' });
+    fx.draw(c);
+    c.restore();
   };
   g.field = f;
   g.debug = () => ({ f, vol, aim });

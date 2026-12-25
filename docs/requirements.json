@@ -1836,6 +1836,69 @@
       "check": "sites/manuals/test/how.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-206",
+      "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-207",
+      "rule": "Power explains which plants run each hour and why, with a working picture of the queue, prices by place and the market rules, every figure sourced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/dispatch.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-208",
+      "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-209",
+      "rule": "Power shows what makes US electricity by year and the technologies coming next, each with its status, source and date",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/mix-loan.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-210",
+      "rule": "Power explains who invests in power plants, what the cost of money does to the price, and who promises to buy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/mix-loan.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-211",
+      "rule": "Power has a searchable list of industry words in plain English, each linked to the page that shows it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/words.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-212",
+      "rule": "Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }
