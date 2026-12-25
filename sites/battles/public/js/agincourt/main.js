@@ -24,7 +24,7 @@ const whole = { x: 0, z: -2, dist: 285, yaw: 0, pitch: 1.0 };
 
 // The name on the page is painted into it, so the typeface has to arrive first. Give up after a second.
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-await Promise.race([Promise.all([document.fonts.load('700 40px "Grenze Gotisch"'), document.fonts.load('italic 600 20px Literata')]).catch(() => {}), wait(1000)]);
+await Promise.race([Promise.all([document.fonts.load('700 40px "Grenze Gotisch"'), document.fonts.load('italic 600 20px Alegreya')]).catch(() => {}), wait(1000)]);
 
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, seed: 1415, closest: 30 });
