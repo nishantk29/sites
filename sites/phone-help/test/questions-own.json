@@ -10498,5 +10498,640 @@
   "q": "cerita lawak sikit",
   "lang": "ms",
   "want": "chat"
+ },
+ {
+  "q": "waarom hoor ik niks als mijn dochter opbelt",
+  "lang": "nl",
+  "want": "ring"
+ },
+ {
+  "q": "zonder bril kan ik geen letter lezen",
+  "lang": "nl",
+  "want": "text"
+ },
+ {
+  "q": "ik zie bijna niks op het scherm in de tuin",
+  "lang": "nl",
+  "want": "dark"
+ },
+ {
+  "q": "er gebeurt niks meer als ik erop druk",
+  "lang": "nl",
+  "want": "frozen"
+ },
+ {
+  "q": "om twaalf uur is hij al bijna leeg",
+  "lang": "nl",
+  "want": "battery"
+ },
+ {
+  "q": "ik steek de kabel erin maar er komt geen stroom bij",
+  "lang": "nl",
+  "want": "charge"
+ },
+ {
+  "q": "ik wil een foto maken maar er is geen plaats meer",
+  "lang": "nl",
+  "want": "storage"
+ },
+ {
+  "q": "alles duurt een eeuwigheid op dit ding",
+  "lang": "nl",
+  "want": "slow"
+ },
+ {
+  "q": "hij pakt het internet van het kastje thuis niet",
+  "lang": "nl",
+  "want": "wifi"
+ },
+ {
+  "q": "in de stad heb ik geen internet",
+  "lang": "nl",
+  "want": "data"
+ },
+ {
+  "q": "hij brandt haast in mijn hand",
+  "lang": "nl",
+  "want": "hot"
+ },
+ {
+  "q": "ik leg hem neer en het beeld wordt meteen zwart",
+  "lang": "nl",
+  "want": "sleep"
+ },
+ {
+  "q": "er brandt een lampje achterop en ik krijg het niet uit",
+  "lang": "nl",
+  "want": "torch"
+ },
+ {
+  "q": "ik hoor niks in mijn nieuwe draadloze dopjes",
+  "lang": "nl",
+  "want": "ear"
+ },
+ {
+  "q": "ineens is alles spaans",
+  "lang": "nl",
+  "want": "language"
+ },
+ {
+  "q": "hij zeurt steeds over een nieuwe versie",
+  "lang": "nl",
+  "want": "update"
+ },
+ {
+  "q": "mijn ex mag mij niet meer opbellen",
+  "lang": "nl",
+  "want": "block"
+ },
+ {
+  "q": "een meneer van de rabobank vraagt om mijn pincode",
+  "lang": "nl",
+  "want": "scam"
+ },
+ {
+  "q": "postnl schrijft dat ik nog twee euro moet betalen via een link",
+  "lang": "nl",
+  "want": "link"
+ },
+ {
+  "q": "mag ik mijn rekeningnummer aan iemand geven",
+  "lang": "nl",
+  "want": "details"
+ },
+ {
+  "q": "ik weet geen veilig wachtwoord te bedenken",
+  "lang": "nl",
+  "want": "password"
+ },
+ {
+  "q": "gisteren had ik mijn telefoon nog en nu is hij nergens",
+  "lang": "nl",
+  "want": "lost"
+ },
+ {
+  "q": "mijn neef zegt dat ik een vpn moet nemen",
+  "lang": "nl",
+  "want": "vpn"
+ },
+ {
+  "q": "wat is dat chatgpt waar iedereen het over heeft",
+  "lang": "nl",
+  "want": "ai"
+ },
+ {
+  "q": "kan ik gewoon praten met gemini in plaats van tikken",
+  "lang": "nl",
+  "want": "talk"
+ },
+ {
+  "q": "ze willen mijn mailadres maar ik heb er geen",
+  "lang": "nl",
+  "want": "email"
+ },
+ {
+  "q": "mijn kleinkind heeft alle foto's gewist wat nu",
+  "lang": "nl",
+  "want": "photosback"
+ },
+ {
+  "q": "waar is het icoontje van whatsapp gebleven",
+  "lang": "nl",
+  "want": "missing"
+ },
+ {
+  "q": "kunnen alle knoppen wat groter voor oma",
+  "lang": "nl",
+  "want": "bigger"
+ },
+ {
+  "q": "in bed is het beeld veel te fel voor mijn ogen",
+  "lang": "nl",
+  "want": "nightlight"
+ },
+ {
+  "q": "kan hij de tekst hardop voorlezen",
+  "lang": "nl",
+  "want": "readme"
+ },
+ {
+  "q": "waarom zegt hij elke knop hardop",
+  "lang": "nl",
+  "want": "talking"
+ },
+ {
+  "q": "als ik in bed lig draait alles om",
+  "lang": "nl",
+  "want": "rotate"
+ },
+ {
+  "q": "ik vind het plaatje achter de icoontjes niet mooi",
+  "lang": "nl",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ik versta mensen slecht als ik bel",
+  "lang": "nl",
+  "want": "speaker"
+ },
+ {
+  "q": "na elf uur wil ik niks meer horen",
+  "lang": "nl",
+  "want": "quiet"
+ },
+ {
+  "q": "elke dag van die verkopers aan de lijn",
+  "lang": "nl",
+  "want": "unknown"
+ },
+ {
+  "q": "ik moet er morgen om half zeven uit",
+  "lang": "nl",
+  "want": "alarm"
+ },
+ {
+  "q": "mijn bankieren app sluit zichzelf steeds",
+  "lang": "nl",
+  "want": "badapp"
+ },
+ {
+  "q": "hij loopt een uur achter",
+  "lang": "nl",
+  "want": "clock"
+ },
+ {
+  "q": "er komen steeds reclames in beeld",
+  "lang": "nl",
+  "want": "popups"
+ },
+ {
+  "q": "hoe krijg ik mijn contacten op het nieuwe toestel",
+  "lang": "nl",
+  "want": "newphone"
+ },
+ {
+  "q": "er staat dat er geen simkaart in zit",
+  "lang": "nl",
+  "want": "nosim"
+ },
+ {
+  "q": "kan mijn laptop het internet van mijn telefoon gebruiken",
+  "lang": "nl",
+  "want": "hotspot"
+ },
+ {
+  "q": "hoe kom ik bij het ziekenhuis met de auto",
+  "lang": "nl",
+  "want": "map_go"
+ },
+ {
+  "q": "ik wil een heleboel oude foto's weg doen",
+  "lang": "nl",
+  "want": "photosdel"
+ },
+ {
+  "q": "hoe maak ik een foto van wat ik nu zie",
+  "lang": "nl",
+  "want": "screenshot"
+ },
+ {
+  "q": "ik wil een spelletje van mijn telefoon af halen",
+  "lang": "nl",
+  "want": "delapp"
+ },
+ {
+  "q": "ik wil praten en dat hij het opschrijft",
+  "lang": "nl",
+  "want": "dictate"
+ },
+ {
+  "q": "zo'n vierkantje op de poster in het restaurant",
+  "lang": "nl",
+  "want": "qr"
+ },
+ {
+  "q": "google vraagt een wachtwoord dat ik niet meer weet",
+  "lang": "nl",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "gmail zegt dat er geen ruimte meer is",
+  "lang": "nl",
+  "want": "gm_full"
+ },
+ {
+  "q": "hoe zet ik whatsapp op mijn telefoon",
+  "lang": "nl",
+  "want": "wa_get"
+ },
+ {
+  "q": "ik wil de kleinkinderen zien als ik bel",
+  "lang": "nl",
+  "want": "wa_call"
+ },
+ {
+  "q": "hoe stuur ik een ingesproken berichtje",
+  "lang": "nl",
+  "want": "wa_voice"
+ },
+ {
+  "q": "dat appje was niet voor haar hoe krijg ik het weg",
+  "lang": "nl",
+  "want": "wa_delete"
+ },
+ {
+  "q": "ik denk dat iemand mijn appjes meeleest",
+  "lang": "nl",
+  "want": "wa_linked"
+ },
+ {
+  "q": "iemand anders zit in mijn whatsapp",
+  "lang": "nl",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "ik wil uit die familie-app",
+  "lang": "nl",
+  "want": "wa_group"
+ },
+ {
+  "q": "er moet een slot op zodat niemand erin kan",
+  "lang": "nl",
+  "want": "setpin"
+ },
+ {
+  "q": "openen met mijn duim",
+  "lang": "nl",
+  "want": "finger"
+ },
+ {
+  "q": "welke apps kunnen mij afluisteren",
+  "lang": "nl",
+  "want": "spying"
+ },
+ {
+  "q": "er is 800 euro afgeschreven en dat was ik niet",
+  "lang": "nl",
+  "want": "sc_money"
+ },
+ {
+  "q": "iemand zegt dat mijn zoon een ongeluk had en geld nodig heeft",
+  "lang": "nl",
+  "want": "sc_voice"
+ },
+ {
+  "q": "een agent aan de telefoon zegt dat ik opgepakt word",
+  "lang": "nl",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "ik moet anydesk installeren van die meneer",
+  "lang": "nl",
+  "want": "sc_remote"
+ },
+ {
+  "q": "ik kan geld verdienen met filmpjes liken",
+  "lang": "nl",
+  "want": "sc_job"
+ },
+ {
+  "q": "ze dreigen omdat ik mijn schuld niet betaal",
+  "lang": "nl",
+  "want": "sc_loan"
+ },
+ {
+  "q": "ik heb een auto gewonnen maar moet eerst betalen",
+  "lang": "nl",
+  "want": "sc_prize"
+ },
+ {
+  "q": "een vreemde wil geld anders stuurt hij naaktfoto's rond",
+  "lang": "nl",
+  "want": "sc_photo"
+ },
+ {
+  "q": "de jas is betaald maar nooit gekomen",
+  "lang": "nl",
+  "want": "sc_shop"
+ },
+ {
+  "q": "iemand zit in mijn facebook",
+  "lang": "nl",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "ik snap niks van die brief van de belastingdienst",
+  "lang": "nl",
+  "want": "ai_letter"
+ },
+ {
+  "q": "wat maak ik met pasta en kaas die over is",
+  "lang": "nl",
+  "want": "ai_cook"
+ },
+ {
+  "q": "wat moet ik de huisarts vragen over mijn rug",
+  "lang": "nl",
+  "want": "ai_health"
+ },
+ {
+  "q": "wat staat er op dit doosje pillen",
+  "lang": "nl",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "hoe schrijf ik een sollicitatie",
+  "lang": "nl",
+  "want": "ai_cv"
+ },
+ {
+  "q": "heb ik recht op huurtoeslag",
+  "lang": "nl",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "mijn man ligt op de grond en reageert niet",
+  "lang": "nl",
+  "want": "danger"
+ },
+ {
+  "q": "opa krijgt geen lucht",
+  "lang": "nl",
+  "want": "danger"
+ },
+ {
+  "q": "er is brand in de keuken",
+  "lang": "nl",
+  "want": "danger"
+ },
+ {
+  "q": "ik wil niet meer leven",
+  "lang": "nl",
+  "want": "danger"
+ },
+ {
+  "q": "ik weet de code niet meer om hem open te maken",
+  "lang": "nl",
+  "want": "passcode"
+ },
+ {
+  "q": "hij is op de tegels gevallen en het glas is stuk",
+  "lang": "nl",
+  "want": "broken"
+ },
+ {
+  "q": "mijn foto's zijn allemaal wazig",
+  "lang": "nl",
+  "want": "camerabad"
+ },
+ {
+  "q": "vertel eens een mop",
+  "lang": "nl",
+  "want": "chat"
+ },
+ {
+  "q": "er werd drie keer gebeld en ik merkte niks",
+  "lang": "nl",
+  "want": "ring"
+ },
+ {
+  "q": "ik moet mijn ogen dichtknijpen om te lezen",
+  "lang": "nl",
+  "want": "text"
+ },
+ {
+  "q": "de hele nacht aan de stekker en nog steeds leeg",
+  "lang": "nl",
+  "want": "charge"
+ },
+ {
+  "q": "er kan geen filmpje meer op",
+  "lang": "nl",
+  "want": "storage"
+ },
+ {
+  "q": "ik loop de hele dag met de lader rond",
+  "lang": "nl",
+  "want": "battery"
+ },
+ {
+  "q": "bij mijn zoon thuis pakt hij de wifi niet",
+  "lang": "nl",
+  "want": "wifi"
+ },
+ {
+  "q": "tijdens het koken gaat het scherm steeds uit",
+  "lang": "nl",
+  "want": "sleep"
+ },
+ {
+  "q": "mijn kleinzoon heeft alles in het chinees gezet",
+  "lang": "nl",
+  "want": "language"
+ },
+ {
+  "q": "ik wil van die ene beller af zijn",
+  "lang": "nl",
+  "want": "block"
+ },
+ {
+  "q": "een mevrouw van ing wil een code van mij weten",
+  "lang": "nl",
+  "want": "scam"
+ },
+ {
+  "q": "er komt een berichtje van de douane met een linkje",
+  "lang": "nl",
+  "want": "link"
+ },
+ {
+  "q": "ik heb overal gezocht maar mijn mobiel is spoorloos",
+  "lang": "nl",
+  "want": "lost"
+ },
+ {
+  "q": "de foto's van mijn trouwen zijn gewist",
+  "lang": "nl",
+  "want": "photosback"
+ },
+ {
+  "q": "het knopje van mijn bank staat er niet meer",
+  "lang": "nl",
+  "want": "missing"
+ },
+ {
+  "q": "er praat een vrouwenstem bij alles wat ik aanraak",
+  "lang": "nl",
+  "want": "talking"
+ },
+ {
+  "q": "het beeld gaat steeds dwars als ik hem kantel",
+  "lang": "nl",
+  "want": "rotate"
+ },
+ {
+  "q": "ik wil mijn hond als plaatje op het scherm",
+  "lang": "nl",
+  "want": "wallpaper"
+ },
+ {
+  "q": "mijn man werkt nachten en wil overdag geen piepjes",
+  "lang": "nl",
+  "want": "quiet"
+ },
+ {
+  "q": "de hele dag onbekende mensen aan de telefoon",
+  "lang": "nl",
+  "want": "unknown"
+ },
+ {
+  "q": "hij moet mij dinsdag om acht uur wekken",
+  "lang": "nl",
+  "want": "alarm"
+ },
+ {
+  "q": "mijn kinderen gaven mij een ander toestel hoe krijg ik alles daarop",
+  "lang": "nl",
+  "want": "newphone"
+ },
+ {
+  "q": "de tablet heeft geen internet kan dat via mijn mobiel",
+  "lang": "nl",
+  "want": "hotspot"
+ },
+ {
+  "q": "welke kant moet ik op naar het gemeentehuis",
+  "lang": "nl",
+  "want": "map_go"
+ },
+ {
+  "q": "op de kaart van het café staat een blokje met zwarte puntjes",
+  "lang": "nl",
+  "want": "qr"
+ },
+ {
+  "q": "google wil een wachtwoord en ik ben het kwijt",
+  "lang": "nl",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "kan ik mijn zus in australië zien terwijl we praten",
+  "lang": "nl",
+  "want": "wa_call"
+ },
+ {
+  "q": "ik appte iets naar de verkeerde groep en wil het terug",
+  "lang": "nl",
+  "want": "wa_delete"
+ },
+ {
+  "q": "volgens mij kijkt mijn ex in mijn whatsapp",
+  "lang": "nl",
+  "want": "wa_linked"
+ },
+ {
+  "q": "ik wil een cijfercode voor hij opengaat",
+  "lang": "nl",
+  "want": "setpin"
+ },
+ {
+  "q": "iemand heeft mijn spaargeld eraf gehaald",
+  "lang": "nl",
+  "want": "sc_money"
+ },
+ {
+  "q": "mijn kleinzoon belt huilend dat hij geld moet hebben",
+  "lang": "nl",
+  "want": "sc_voice"
+ },
+ {
+  "q": "de recherche belt dat ik verdacht ben",
+  "lang": "nl",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "ze willen geld of mijn blote foto's gaan online",
+  "lang": "nl",
+  "want": "sc_photo"
+ },
+ {
+  "q": "schoenen besteld en betaald maar er komt niks",
+  "lang": "nl",
+  "want": "sc_shop"
+ },
+ {
+  "q": "de gemeente stuurde iets en ik begrijp er geen woord van",
+  "lang": "nl",
+  "want": "ai_letter"
+ },
+ {
+  "q": "ik heb nog aardappels en een ei wat kan ik daarmee",
+  "lang": "nl",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ik zoek werk en moet iets over mezelf opschrijven",
+  "lang": "nl",
+  "want": "ai_cv"
+ },
+ {
+  "q": "er zitten allemaal scheuren in het glas",
+  "lang": "nl",
+  "want": "broken"
+ },
+ {
+  "q": "hij vraagt een code om open te gaan en die ben ik vergeten",
+  "lang": "nl",
+  "want": "passcode"
+ },
+ {
+  "q": "mijn vrouw ligt op de keukenvloer en zegt niks meer",
+  "lang": "nl",
+  "want": "danger"
+ },
+ {
+  "q": "oma ademt heel raar",
+  "lang": "nl",
+  "want": "danger"
  }
 ]
