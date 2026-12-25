@@ -66,11 +66,12 @@ function program(gl, vs, fs, names) {
 
 const FOOT = [['rifle0', 0.14], ['rifle1', 0.28], ['rifle2', 0.4], ['stripe0', 0.5], ['stripe1', 0.6], ['stripe2', 0.7], ['spear0', 0.76],
   ['spear1', 0.82], ['spear2', 0.87], ['band0', 0.92], ['band1', 0.96], ['pennant', 0.985], ['chief1', 2]];
-const COURT = ['menelik', 'taytu', 'tabot', 'priest', 'priest', 'chief0', 'chief2', 'priest'];
+// Two ranks of four, west to east: the emperor and the empress stand on the side the reader sees them from.
+const COURT = ['priest', 'chief0', 'priest', 'menelik', 'priest', 'chief2', 'tabot', 'taytu'];
 // Which cut-out a figure wears, and how tall it stands. The figures are large on purpose: in this manner of painting
 // the people are the picture, and the land is small under them.
 function dress(unit, f, i) {
-  if (unit.kind === 'court') return [COURT[i % COURT.length], i < 2 ? 7.2 : 5.4];
+  if (unit.kind === 'court') { const who = COURT[i % COURT.length]; return [who, who === 'menelik' || who === 'taytu' ? 7.2 : 5.4]; }
   if (unit.kind === 'foot') return unit.who && i === Math.floor(unit.figures.length / 2) ? [`chief${unit.id.length % 3}`, 6] : [FOOT.find(([, upTo]) => f.luck < upTo)[0], 4.7];
   if (unit.kind === 'horse') return [`horse${Math.floor(f.luck * 3)}`, 5.6];
   if (unit.kind === 'askari') return [f.luck < 0.5 ? 'askari' : 'askari2', 4.7];
