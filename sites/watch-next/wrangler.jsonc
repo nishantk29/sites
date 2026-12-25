@@ -1,0 +1,17 @@
+{
+  "name": "watch-next",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  // Set the TMDB read token as a secret, never here:
+  //   npx wrangler secret put TMDB_READ_ACCESS_TOKEN
+  // Without it the page runs on its built-in sample list and /api/* answers 503.
+  // No custom domain yet: add a route when the domain is chosen. Do not deploy without asking.
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}
