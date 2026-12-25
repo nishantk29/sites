@@ -24,7 +24,7 @@ export function everyFrame(fn) {
 export function scenes(root) {
   let key = null, live = null;
   return {
-    show(scene, view) {
+    show(scene, view, game = '') {
       if (scene.key !== key) {
         const old = live;
         if (old) {
@@ -38,6 +38,7 @@ export function scenes(root) {
         key = scene.key;
         live = scene.make(view);
         live.el.classList.add('fr-scene', 'is-entering');
+        live.el.dataset.game = game; // a scene keeps its own game's colour while it leaves
         root.append(live.el);
         const el = live.el;
         setTimeout(() => el.classList.remove('is-entering'), 700);

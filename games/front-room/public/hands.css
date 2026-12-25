@@ -1,6 +1,6 @@
 /* Show of Hands: a green field, and hands going up from behind the table. The table's edge is the line that empties
    as the time goes. */
-.fr-canvas[data-game="hands"],body[data-game="hands"] .fr-phone{--g:#27C281;--g-ink:#04170E}
+.fr-scene[data-game="hands"]{--g:#27C281;--g-ink:#04170E}
 
 /* ---- the row of hands, on any screen ---- */
 .hd-row{display:flex;gap:var(--hd-gap,16px);min-height:0;overflow:hidden}

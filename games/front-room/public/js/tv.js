@@ -86,7 +86,7 @@ export function runTv(app, { onClose, store }) {
     const g = view.phase === 'play' ? view.game : null;
     canvas.dataset.game = g ? g.id : 'lobby';
     const scene = g && GAME_SCENES[g.id] ? GAME_SCENES[g.id](view) : lobbyScene(view);
-    stage.show(scene, view);
+    stage.show(scene, view, g ? g.id : 'lobby');
   }
 
   fit(); waiting(); open();

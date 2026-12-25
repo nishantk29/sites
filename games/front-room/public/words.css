@@ -1,5 +1,5 @@
 /* Last Word: a yellow field and big type, like a printed poster of quotes. */
-.fr-canvas[data-game="words"],body[data-game="words"] .fr-phone{--g:#FFC53D;--g-ink:#1F1400}
+.fr-scene[data-game="words"]{--g:#FFC53D;--g-ink:#1F1400}
 
 /* ---- TV ---- */
 /* the sizes words-tv.js tries, largest first, until the words fit */

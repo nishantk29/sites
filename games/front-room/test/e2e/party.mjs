@@ -4,7 +4,7 @@
 // Env: CHROMIUM_PATH (a browser already on the machine), BROWSER=webkit, TV=1920x1080, GAMES=lines,hands (default: all).
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { play as playHands } from './hands.play.mjs';
 import { play as playWords } from './words.play.mjs';
 
@@ -17,12 +17,21 @@ const exe = process.env.CHROMIUM_PATH;
 const browser = await (process.env.BROWSER === 'webkit' ? pw.webkit.launch() : pw.chromium.launch(exe ? { executablePath: exe } : {}));
 const [TVW, TVH] = (process.env.TV || '1280x720').split('x').map(Number);
 const step = (t) => console.log(`- ${t}`);
+// MOTION=1 measures smoothness: frame lengths on every page for the whole run, the second phone slowed four times, and
+// a film strip of the TV saved beside the screenshots.
+const MOTION = !!process.env.MOTION;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const errors = [];
 
 async function page(width, height, scheme = 'light', path = '/', ctx = null) {
   ctx = ctx || await browser.newContext({ viewport: { width, height }, colorScheme: scheme, serviceWorkers: 'block', hasTouch: width < 600 });
   const p = await ctx.newPage();
+  if (MOTION) await p.addInitScript(() => { // every frame's length, and every long task, for the smoothness report
+    window.__frames = []; window.__long = [];
+    let last = 0; const tick = (t) => { if (last) window.__frames.push(t - last); last = t; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push(Math.round(e.duration)); }).observe({ entryTypes: ['longtask'] }); } catch {}
+  });
   p.on('pageerror', (e) => errors.push(String(e)));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`); });
   await p.goto(BASE + path);
@@ -83,6 +92,18 @@ for (const [name, scheme, w, hgt] of people) {
   phones.push(p);
 }
 await until(async () => (await tv.locator('.fr-person').count()) === 3, 'three names on the TV');
+if (MOTION && browser.browserType().name() === 'chromium') {
+  const slow = await phones[1].context().newCDPSession(phones[1]);
+  await slow.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const film = await tv.context().newCDPSession(tv);
+  let n = 0;
+  mkdirSync(`${SHOTS}/film`, { recursive: true });
+  film.on('Page.screencastFrame', async (f) => {
+    writeFileSync(`${SHOTS}/film/${String(++n).padStart(5, '0')}-${Math.round(f.metadata.timestamp * 1000)}.jpg`, Buffer.from(f.data, 'base64'));
+    film.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
+  });
+  await film.send('Page.startScreencast', { format: 'jpeg', quality: 60, maxWidth: 640, maxHeight: 360 });
+}
 assert.equal(await phones[0].getByRole('button', { name: 'Start game' }).count(), 1, 'the first phone in can start');
 assert.equal(await phones[1].getByRole('button', { name: 'Start game' }).count(), 0);
 await shot(tv, 'tv-lobby-three');
@@ -176,6 +197,15 @@ async function playLines() {
   step('played again: a new round is on every phone');
 }
 
+if (MOTION) {
+  for (const [name, p] of [['TV', tv], ['phone 1', phones[0]], ['phone 2, four times slower', phones[1]], ['phone 3', phones[2]]]) {
+    const r = await p.evaluate(() => {
+      const f = window.__frames.slice().sort((a, b) => a - b), at = (q) => Math.round(f[Math.floor(f.length * q)] * 10) / 10;
+      return { frames: f.length, median: at(0.5), p99: at(0.99), worst: Math.round(f.at(-1)), over34: f.filter((x) => x > 34).length, over100: f.filter((x) => x > 100).length, longTasks: window.__long.length, longest: Math.max(0, ...window.__long) };
+    });
+    console.log(`motion, ${name}: ${JSON.stringify(r)}`);
+  }
+}
 assert.deepEqual(errors, [], 'no page errors');
 await browser.close();
 console.log('All good.');

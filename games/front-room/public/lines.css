@@ -1,5 +1,5 @@
 /* Line by Line: a warm red field, a white sheet, and ink. */
-.fr-canvas[data-game="lines"],body[data-game="lines"] .fr-phone{--g:#FF6A3D;--g-ink:#1A0B05}
+.fr-scene[data-game="lines"]{--g:#FF6A3D;--g-ink:#1A0B05}
 
 /* ---- TV ---- */
 .ln-easel{width:464px}

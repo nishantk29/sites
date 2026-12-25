@@ -82,7 +82,7 @@ export function runPhone(app, { client, stack, onLeft }) {
     heard(v.now);
     const playing = v.phase === 'play' && v.stage && GAME_SCENES[v.stage.id];
     document.body.dataset.game = playing ? v.stage.id : 'lobby';
-    stage.show(playing ? GAME_SCENES[v.stage.id](v, ctx) : lobbyScene(), v);
+    stage.show(playing ? GAME_SCENES[v.stage.id](v, ctx) : lobbyScene(), v, playing ? v.stage.id : 'lobby');
   }
   function stop() { stage.clear(); awake(false); delete document.body.dataset.game; }
 
