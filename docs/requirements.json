@@ -2169,6 +2169,15 @@
       "check": "games/early-round/test/tracks.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-243",
+      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/i18n-picker.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

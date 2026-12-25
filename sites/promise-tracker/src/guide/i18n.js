@@ -2,6 +2,7 @@
 // i18n/<code>.json (keyed by the exact English, so a changed line shows in English until it is translated again).
 // Source titles and publishers stay as their authors wrote them.
 import { translatePage } from '../../../../scripts/i18n/lib.mjs';
+import { withPicker } from '../../../../scripts/i18n/picker.mjs';
 import languages from '../../../../scripts/i18n/languages.json';
 import notes from '../../../../scripts/i18n/notes.json';
 import es from '../../i18n/es.json';
@@ -66,10 +67,8 @@ export function localize(english, path, code) {
     ...(code === 'en' ? [] : [`<script type="module" src="/i18n/words.${code}.js"></script>`]),
     '<script type="module" src="/i18n/lang.js"></script>',
   ].join('\n');
-  const switcher = `<details class="langs"><summary>${lang.name}</summary><ul>${LANGUAGES.map((l) => `<li><a href="${address(path, l.code)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}" data-lang="${l.code}"${l.code === code ? ' aria-current="page"' : ''}>${l.name}</a></li>`).join('')}</ul></details>`;
-  return html
+  return withPicker(html, { languages: LANGUAGES, code, address: (c) => address(path, c) })
     .replace('<html lang="en">', `<html lang="${lang.code}" dir="${lang.dir}">`)
     .replace(`<link rel="canonical" href="${ORIGIN}${path}">`, `<link rel="canonical" href="${ORIGIN}${address(path, code)}">`)
-    .replace(/(<span class="nk-top__name">[\s\S]*?<\/a>)/, `$1${switcher}`)
     .replace('</head>', () => `${head}\n</head>`);
 }

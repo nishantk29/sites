@@ -1,6 +1,6 @@
 // Picks the visitor's language. A link with ?lang= wins, then the choice they made before, then their device's list.
 // Only the English address moves people on: a shared address in another language always opens as sent.
-const links = [...document.querySelectorAll('.langs a[data-lang]')];
+const links = [...document.querySelectorAll('.lang-sheet a[data-lang]')];
 const has = links.map((a) => a.dataset.lang);
 const match = (tag) => {
   const t = tag.toLowerCase();
@@ -15,3 +15,18 @@ const asked = new URLSearchParams(location.search).get('lang');
 if (asked) store.set(asked);
 const wanted = [asked, store.get(), ...navigator.languages].filter(Boolean).map(match).find(Boolean);
 if (here === 'en' && wanted && wanted !== 'en') location.replace(links.find((a) => a.dataset.lang === wanted).href);
+
+// The sheet: the visitor's own language (from their device) goes to the top, and a long list gets a search box.
+const list = document.querySelector('.lang-sheet ul');
+const find = document.querySelector('.lang-find');
+const yours = navigator.languages.map(match).find(Boolean);
+if (list && yours) list.prepend(links.find((a) => a.dataset.lang === yours).parentElement);
+if (find && links.length > 8) {
+  find.hidden = false;
+  const shown = () => [...list.children].filter((li) => !li.hidden);
+  find.addEventListener('input', () => {
+    const q = find.value.trim().toLocaleLowerCase();
+    for (const li of list.children) li.hidden = !li.textContent.toLocaleLowerCase().includes(q);
+  });
+  find.addEventListener('keydown', (e) => { if (e.key === 'Enter') shown()[0]?.firstElementChild.click(); });
+}
