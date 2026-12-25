@@ -2298,6 +2298,24 @@
     },
     {
       "id": "R-257",
+      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/i18n-picker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-258",
+      "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-259",
       "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
       "source": "owner ask 2026-12-25",
       "scope": "all",
