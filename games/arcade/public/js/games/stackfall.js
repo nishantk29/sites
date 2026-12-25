@@ -1,11 +1,14 @@
 // Stackfall: dig down through rock. Falling blocks on Dropline's rules (its board, pieces and turning are reused from
 // dropline.js), but every level is a job: clear a number of rows, dig out every rock row, or hold on while rock rises
 // from the floor. Original code and art.
-import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
+import { PAL, rng, levelSeed } from '../engine.js';
+import { effects } from '../look.js';
+import { makeWell } from '../well.js';
 import { COLS, ROWS, cellsOf, collides, lockPiece, clearLines, ghostY, makeBag, tryRotate, emptyBoard } from './dropline.js';
 
 export const meta = {
-  id: 'stackfall', name: 'Stackfall', accent: '#C9A27E',
+  id: 'stackfall', name: 'Stackfall', accent: '#C9A27E', field: '#4F3524',
+  peek: { at: 1, play: (g) => { [-4, 3, 0, -2, 4, -4, 2, 1, 4].forEach((n, i) => { if (i % 3 === 1) g.act('rotate', true); for (let k = 0; k < Math.abs(n); k++) { g.act(n < 0 ? 'left' : 'right', true); g.act(n < 0 ? 'left' : 'right', false); } if (i < 6) g.act('drop', true); }); for (let k = 0; k < 9; k++) { g.act('down', true); g.act('down', false); } } },
   how: ['Drag sideways to move, tap to turn, flick down to drop. The buttons do the same.', 'Each level is a job: clear rows, dig out every rock row, or keep going while rock rises from the floor.', 'Rock rows have one gap. Fill it to break the row. Hold saves a piece for later.'],
   keyHelp: 'Keys: arrows move and turn, Space drops, C holds.',
   levels: true,
@@ -47,10 +50,13 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
   const board = emptyBoard();
   spec.rows.forEach((row, i) => { board[ROWS - spec.rows.length + i] = row.slice(); });
   const g = { score: 0, over: false, best, level, cleared: false, stars: 0, lines: 0, pieces: 0, job: spec.job, goal: spec.goal };
-  let queue = [next(), next(), next()], cur = null, holdId = -1, canHold = true, grav = 0, lock = 0, flashT = 0, held = {}, das = {}, drag = null, riseGap = null, shake = 0;
+  let queue = [next(), next(), next()], cur = null, holdId = -1, canHold = true, grav = 0, lock = 0, serial = 0, held = {}, das = {}, drag = null, riseGap = null;
+  const fx = g.fx = effects(calm);
+  const well = makeWell({ name: `stackfall-${!!spec.every}`, field: meta.field, line: '#EBD9C6', cols: COLS, rows: ROWS, cell: CELL, ox: OX, oy: OY, colorOf: (v) => (v === ROCK ? '#8C8078' : COLORS[v - 1]), cellsOf, fx, calm });
   const startRock = rockLeft(board);
   const progress = () => (spec.job === 'dig' ? Math.round(((startRock - rockLeft(board)) / Math.max(1, startRock)) * spec.goal) : g.lines);
   const spawn = (id) => {
+    serial++;
     if (id === undefined) id = queue.shift();
     while (queue.length < 3) queue.push(next());
     const n = Math.max(...cellsOf(id, 0).map(([x, y]) => Math.max(x, y))) + 1;
@@ -66,15 +72,16 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
     const k = rockRow(rand, riseGap); riseGap = k.gap;
     board.shift(); board.push(k.row);
     if (cur && collides(board, cur)) cur.y--;
-    shake = calm ? 0 : 6; sfx.blip(110, 0.08, 'sawtooth');
+    fx.jolt(7); sfx.blip(110, 0.08, 'sawtooth');
   };
   const move = (dx) => { const q = { ...cur, x: cur.x + dx }; if (!collides(board, q)) { cur = q; lock = 0; sfx.blip(200, 0.02); } };
   const settle = () => {
     // a piece that locks partly above the well ends the run (otherwise its hidden cells would just vanish)
     if (cellsOf(cur.id, cur.rot).some(([, dy]) => cur.y + dy < 0)) { lockPiece(board, cur); g.over = true; sfx.blip(120, 0.3, 'sawtooth'); return; }
     lockPiece(board, cur); g.pieces++;
-    const n = clearLines(board);
-    if (n) { g.lines += n; g.score += [0, 100, 300, 500, 800][n] * (1 + Math.floor(level / 6)); flashT = calm ? 0 : 5; sfx.blip(500 + n * 120, 0.12, 'triangle'); }
+    const full = board.map((r, i) => (r.every(Boolean) ? i : -1)).filter((i) => i >= 0);
+    const before = full.length ? board.map((r) => r.slice()) : null, n = clearLines(board);
+    if (n) { well.cleared(full, before); g.lines += n; g.score += [0, 100, 300, 500, 800][n] * (1 + Math.floor(level / 6)); sfx.blip(500 + n * 120, 0.12, 'triangle'); }
     else sfx.blip(150, 0.04);
     if (spec.job === 'dig' ? rockLeft(board) === 0 : g.lines >= spec.goal) return win();
     if (spec.every && g.pieces % spec.every === 0) rise();
@@ -87,7 +94,7 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
     else if (name === 'right') move(1);
     else if (name === 'down') { if (!collides(board, { ...cur, y: cur.y + 1 })) { cur.y++; g.score += 1; } }
     else if (name === 'rotate') { const q = tryRotate(board, cur); if (q !== cur) { cur = q; lock = 0; sfx.blip(320, 0.03); } }
-    else if (name === 'drop') { const y = ghostY(board, cur); g.score += 2 * (y - cur.y); cur.y = y; settle(); }
+    else if (name === 'drop') { const y = ghostY(board, cur); well.dropped({ ...cur, y }, cur.y); g.score += 2 * (y - cur.y); cur.y = y; settle(); }
     else if (name === 'hold' && canHold) { const prev = holdId; holdId = cur.id; spawn(prev >= 0 ? prev : undefined); canHold = false; sfx.blip(400, 0.04); }
   };
   g.pointer = (x, y, phase) => {
@@ -103,41 +110,17 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
     }
   };
   g.step = () => {
-    if (flashT > 0) flashT--;
-    if (shake > 0) shake--;
     if (g.over) return;
     for (const k of ['left', 'right']) if (held[k]) { das[k]++; if (das[k] > 10 && das[k] % 3 === 0) move(k === 'left' ? -1 : 1); }
     if (held.down && ++das.down % 2 === 0 && !collides(board, { ...cur, y: cur.y + 1 })) cur.y++;
     if (collides(board, { ...cur, y: cur.y + 1 })) { if (++lock >= 30) settle(); }
     else { lock = 0; if (++grav >= spec.gravity) { grav = 0; cur.y++; } }
   };
-  const box = (c, x, y, v) => {
-    if (v === ROCK) { c.fillStyle = '#5b5349'; c.fillRect(x + 1, y + 1, CELL - 2, CELL - 2); c.fillStyle = '#6e655a'; c.fillRect(x + 4, y + 5, 7, 3); c.fillRect(x + 12, y + 14, 8, 3); return; }
-    c.fillStyle = COLORS[v - 1]; c.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
-  };
-  const mini = (c, id, cx, cy) => { const cells = cellsOf(id, 0), n = Math.max(...cells.flat()) + 1; c.fillStyle = COLORS[id]; for (const [dx, dy] of cells) c.fillRect(cx + (dx - n / 2) * 14, cy + (dy - n / 2) * 14, 12, 12); };
   g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);
-    c.save(); if (shake) c.translate(0, (shake % 2 ? -1 : 1) * 2);
-    c.strokeStyle = 'rgba(244,239,230,.07)'; c.lineWidth = 1;
-    for (let x = 0; x <= COLS; x++) { c.beginPath(); c.moveTo(OX + x * CELL + 0.5, OY); c.lineTo(OX + x * CELL + 0.5, OY + ROWS * CELL); c.stroke(); }
-    c.strokeStyle = '#C9A27E'; c.lineWidth = 2; c.strokeRect(OX - 1, OY - 1, COLS * CELL + 2, ROWS * CELL + 2);
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (board[y][x]) box(c, OX + x * CELL, OY + y * CELL, board[y][x]);
-    if (!g.over && cur) {
-      const gy = ghostY(board, cur);
-      c.strokeStyle = COLORS[cur.id]; c.lineWidth = 2; c.globalAlpha = 0.55;
-      for (const [dx, dy] of cellsOf(cur.id, cur.rot)) c.strokeRect(OX + (cur.x + dx) * CELL + 2, OY + (gy + dy) * CELL + 2, CELL - 4, CELL - 4);
-      c.globalAlpha = 1;
-      for (const [dx, dy] of cellsOf(cur.id, cur.rot)) if (cur.y + dy >= 0) box(c, OX + (cur.x + dx) * CELL, OY + (cur.y + dy) * CELL, cur.id + 1);
-    }
-    if (flashT > 0) { c.fillStyle = 'rgba(244,239,230,.25)'; c.fillRect(OX, OY, COLS * CELL, ROWS * CELL); }
+    c.save(); fx.shift(c);
+    well.draw(c, { board, cur, serial, ghost: g.over || !cur ? 0 : ghostY(board, cur), over: g.over, queue, holdId, canHold, extra: spec.every ? ['Rock in', String(spec.every - (g.pieces % spec.every))] : null });
+    fx.draw(c);
     c.restore();
-    const px = 272;
-    label(c, 'Next', px, 40, { size: 15, color: PAL.iron });
-    queue.slice(0, 3).forEach((id, i) => mini(c, id, px + 36, 80 + i * 52));
-    label(c, 'Hold', px, 250, { size: 15, color: canHold ? PAL.iron : '#6b675e' });
-    if (holdId >= 0) mini(c, holdId, px + 36, 292);
-    if (spec.every) { label(c, 'Rock in', px, 430, { size: 15, color: PAL.iron }); label(c, String(spec.every - (g.pieces % spec.every)), px, 454, { size: 22 }); }
   };
   g.board = board;
   g.debug = () => ({ cur, board, queue });
