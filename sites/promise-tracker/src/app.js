@@ -7,6 +7,7 @@ import { runJob } from './job.js';
 import { AUTORATE_CRON, runAutoRate } from './autorate.js';
 import { withOverlays } from './overlays.js';
 import { GUIDE_SITE } from './guide/render.js';
+import { localize, splitLanguage } from './guide/i18n.js';
 import { guideRoute } from './guide/routes.js';
 import { servePhoto } from './photos.js';
 
@@ -52,8 +53,15 @@ export function createApp(politicians, { checks = { items: {} }, guide = null, t
       return notFound();
     }
     // With a guide, the city guide is the public site and the promise pages only forward to it.
-    const route = guide ? guideRoute(guide, path) : null;
-    if (route) return route.to ? Response.redirect(new URL(route.to, url).toString(), 302) : html(route.body);
+    const other = guide ? splitLanguage(path) : null;
+    const code = other?.code ?? 'en';
+    const asked = other?.path ?? path;
+    const route = guide ? guideRoute(guide, asked) : null;
+    if (route) {
+      if (!route.to) return html(localize(route.body, asked, code));
+      // A moved address keeps its language.
+      return Response.redirect(new URL(other && route.to.startsWith('/') ? `/${code}${route.to}` : route.to, url).toString(), 302);
+    }
     // Approved overlays (src/overlays.js) are merged per request; the public view is cut from the result.
     const people = publicPeople(await withOverlays(politicians, env, overlayIds), checks, today());
     const byId = new Map(people.map((p) => [p.id, p]));

@@ -6,7 +6,7 @@
   // Regenerates src/generated/registry.js from data/politicians/*.json, checks sources and renders the share cards.
   "build": { "command": "npm run build" },
   "assets": {
-    "directory": "public",
+    "directory": "dist",
     "binding": "ASSETS",
     "run_worker_first": true
   },

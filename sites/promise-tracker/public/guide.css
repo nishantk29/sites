@@ -156,3 +156,10 @@ body.up .up-end a { color: inherit; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .up-hero .up-leaf, .up-north svg { transition: none; } }
 @media print { .up-fix, .up-river { display: none; } }
+
+/* Spanish and German gate names run to three and four lines, so the river gets more room for them than English needs. */
+@media (min-width: 901px) {
+  :lang(es) .up-hero, :lang(de) .up-hero { min-height: max(750px, min(860px, 100svh - 56px)); }
+  :lang(es) .up-gate, :lang(de) .up-gate { max-width: 220px; }
+}
+@media (max-width: 900px) { :lang(es) .is-live .up-space, :lang(de) .is-live .up-space { height: 660px; } }
