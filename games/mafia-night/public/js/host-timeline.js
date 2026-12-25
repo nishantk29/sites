@@ -7,6 +7,7 @@ import { nightNav } from './night-nav.js';
 import { stepCues, START_CUE, END_CUE, lastProtectOf } from './engine.js';
 import { esc, initial } from './state.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { NIGHT_PICK_COLLAPSE, DAY_SAYS, TALK_MINUTES, TALK_MIN, TALK_MAX } from './config-defaults.js';
 import { clampMinutes, talkLeft, talkDoneText, mmss } from './day-talk.js';
 
@@ -119,8 +120,8 @@ export function tokens(players, { picked = [], none = null, action = 'pick', key
 // The big card. `body` is the step-specific block (picker, buttons) built by the caller.
 export function card({ kicker, say, todo, dead = '', body = '', then = '', key = '', mark = '' }) {
   return `<li class="cue is-current st-card" data-ck="${esc(key)}" aria-current="step"><span class="st-dot is-now" aria-hidden="true"></span>
-    <p class="st-kicker">${esc(kicker)}</p>${say ? `<p class="tell-say st-say"><b>“${esc(say)}”</b></p>` : ''}
-    <p class="st-todo">${esc(todo)}</p>${dead ? `<p class="st-dead">${esc(dead)}</p>` : ''}${mark}${body}${then ? `<p class="st-then">Then say: “${esc(then)}”</p>` : ''}</li>`;
+    <div class="st-stage">${town()}<p class="st-kicker">${esc(kicker)}</p>${say ? `<p class="tell-say st-say"><b>“${esc(say)}”</b></p>` : ''}</div>
+    <p class="st-todo">${esc(todo)}</p>${mark}${body}${dead ? `<p class="st-dead">${esc(dead)}</p>` : ''}${then ? `<p class="st-then">Then say: “${esc(then)}”</p>` : ''}</li>`;
 }
 
 export function timeline({ done, upcoming, current, title }) {

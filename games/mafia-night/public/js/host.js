@@ -8,6 +8,7 @@ import { ROLES, ROLE_BY_ID, registerRoles, ACTION_TYPES, pickerEntries, GROUP_BY
 import { board, legend, sheet, roleChip, pc, cardText, teamName } from './board.js';
 import { ico } from './art.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { nightModel, dayModel, card, timeline, tokens, stepBody, talkBody, TALK_TODO } from './host-timeline.js';
 import { previewNight, checkCard, stepCues, doneStepLines, START_CUE, END_CUE, setupWarnings, balanceOf, roleMax, MAX_PLAYERS, DEFAULT_RULES, cardInfo, LATEST_NIGHT_VERSION, upgradeTarget } from './engine.js';
 import { roomFromView } from './room.js';
@@ -220,7 +221,7 @@ function dealt(v, local) {
   const stack = (main) => `<div class="dock-stack">${back}${main}</div>`;
   if (!cards) {
     return {
-      body: `<div class="phase-head"><h2 class="phase-title">${v.players.every((p) => p.offline) ? 'Roles are dealt' : 'Roles are on everyone’s phones'}</h2>
+      body: `<div class="phase-head is-stage">${town()}<h2 class="phase-title">${v.players.every((p) => p.offline) ? 'Roles are dealt' : 'Roles are on everyone’s phones'}</h2>
         <p class="muted">${v.players.every((p) => p.offline) ? 'Pass this phone so each player looks in private, then start the first night.' : 'Ask everyone to check their role in private, then start the first night.'}</p></div>
         ${passPanel(v, passSeen(v))}`,
       dock: stack(firstStart(v)),
@@ -344,12 +345,14 @@ function storySay(text, then, notes = []) {
 function storyNotes(notes) {
   return notes?.length ? `<div class="story-notes"><h4 class="story-just">${ui('ear')} Just for you <span class="private-tag">Private</span></h4><ul>${notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
 }
+// The engine writes answers in capitals (NOT MAFIA); on screen each word starts with one (Not Mafia).
+const calm = (t) => t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (x) => x.toUpperCase());
 // Full-screen check card for the investigator step that just got its answer (v4). UI state only.
 function checkOverlay(v) {
   const c = S.ui.checkCard;
   if (!v.story || !c) return '';
   return `<div class="check-card${c.kind === 'alignment' && c.text === 'MAFIA' ? ' is-mafia' : c.kind === 'role' ? ' is-role' : ''}" data-a="closeCheck" role="dialog" aria-modal="true" aria-label="Show this card">
-    ${c.caption ? `<p class="check-caption">${c.num ? `<span class="call-badge" data-num="${c.num}" aria-hidden="true">${c.num}</span>` : ''}<span>${esc(c.caption)}</span></p>` : ''}<p class="check-text">${esc(c.text)}</p><p class="check-close">Tap to close</p></div>`;
+    ${c.caption ? `<p class="check-caption">${c.num ? `<span class="call-badge" data-num="${c.num}" aria-hidden="true">${c.num}</span>` : ''}<span>${esc(c.caption)}</span></p>` : ''}<p class="check-text">${esc(calm(c.text))}</p><p class="check-close">Tap to close</p></div>`;
 }
 // Opens the card once, the first time a step's answer exists; `again` re-opens it.
 function checkFor(v, s, set) {
@@ -464,7 +467,7 @@ function day(v) {
   const body = `<div class="phase-head"><h2 class="phase-title">Day ${v.day}</h2></div>${upgradeCard(v)}${pend}
     <ol class="cues one st-rail" data-night>${m.done.map((d) => `<li class="st-line is-done" data-sk="${d.key}"><span class="st-dot" aria-hidden="true"></span><span class="st-tick" aria-hidden="true">${ui('check')}</span><span class="st-text">${esc(d.text)}</span></li>`).join('')}${current}${m.upcoming.map((u) => `<li class="st-line is-next" data-sk="${u.key}"><span class="st-dot" aria-hidden="true"></span><span class="st-text">${esc(u.name)}</span></li>`).join('')}</ol>${priv}`;
   const b = m.button;
-  return { body, dock: btn(b.enabled && b.action === 'startNight' ? 'secondary' : 'primary', b.action, b.label, { on: b.enabled && !(!['startNight', 'dayVote', 'dayTalk'].includes(b.action) && v.pending.length), why: v.pending.length ? 'Answer the questions above first' : b.why }) };
+  return { body, dock: btn('primary', b.action, b.label, { on: b.enabled && !(!['startNight', 'dayVote', 'dayTalk'].includes(b.action) && v.pending.length), why: v.pending.length ? 'Answer the questions above first' : b.why }) };
 }
 
 // ---------------- over ----------------
@@ -475,9 +478,9 @@ function over(v) {
   const ink = { town: 'a-town', mafia: 'a-mafia', none: '', draw: '' }[w?.side] ?? 'a-third';
   const players = v.players.map((p) => ({ ...p, win: winners.has(p.id) }));
   return {
-    body: `<section class="win ${ink}"><span class="win-mark">${ui('crown')}</span><h2 class="phase-title">${side}</h2><p class="muted">${esc(w?.reason || '')}</p></section>
+    body: `<section class="win ${ink}">${town()}<span class="win-mark">${ui('crown')}</span><h2 class="phase-title">${side}</h2><p class="muted">${esc(w?.reason || '')}</p></section>
       <div class="cast-wrap${S.ui.anim === 'roles' ? ' reveal-rows' : ''}">${castList(players, (p) => ROLE_BY_ID[p.roleId])}</div>`,
-    dock: `<div class="end-actions"><button type="button" class="f-btn f-btn--primary" data-a="restart">Restart</button><button type="button" class="f-btn f-btn--secondary" data-a="restartSetup">Change setup first</button></div>`,
+    dock: `<div class="end-actions is-pair"><button type="button" class="f-btn f-btn--primary" data-a="restart">Restart</button><button type="button" class="f-btn f-btn--secondary" data-a="restartSetup">Change setup first</button></div>`,
   };
 }
 
