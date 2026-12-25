@@ -1,0 +1,36 @@
+export default {
+  slug: 'speaker',
+  name: 'a speaker',
+  title: 'Speaker',
+  group: 'audio',
+  categories: ['Smart speaker', 'Bluetooth Speaker', 'Portable speaker', 'Soundbar', 'Studio monitor'],
+  label: 'A speaker with its parts pulled out of the front: large cone, wire coil and magnet, a small tweeter above them, the wooden box, and the amplifier board behind it.',
+  lead: 'Sound is air being pushed back and forth. A speaker does the pushing with a paper cone, moved by a coil of wire and a magnet.',
+  steps: [
+    ['Cone', 'Stiff and light, held by a soft rubber edge. It pushes the air in front of it. The deeper the note, the more air it has to move, so bass needs a big one.'],
+    ['Voice coil', 'Fine wire on a tube, glued to the back of the cone. The music runs through it as a changing electric current, which turns the coil into a changing magnet.'],
+    ['Magnet', 'A heavy ring that never moves. The coil sits in a narrow gap in it and is pushed out and pulled in, hundreds of times a second for an ordinary note.'],
+    ['Tweeter', 'A small dome for the high notes. It works like the big cone, but it is light enough to shake thousands of times a second.'],
+    ['Box', 'The back of the cone makes sound too, exactly opposite to the front. Without a box the two would cancel and the bass would vanish. The round hole is a port, tuned to add a little more bass.'],
+    ['Amplifier and crossover', 'The amplifier makes the signal strong enough to move the cones. The crossover sends low notes to the big one and high notes to the tweeter. In a wireless speaker the radio is here too.'],
+  ],
+  wrong: 'If it sounds bad',
+  fixes: [
+    ['It crackles', 'Turn it down and play something else from another device. If only one source crackles, the speaker is fine. On a wired speaker, check that no wire is loose or frayed.', 6],
+    ['It buzzes or sounds scratchy at any volume', 'The coil may be burnt or rubbing, usually from being played too loud for too long. The cone may also be torn. Either way that part needs replacing.', 2],
+    ['There is not much bass', 'Move it closer to a wall. If you have a pair with wires, check that red goes to red and black to black on both, or they work against each other.', 5],
+  ],
+  history: [
+    ['1921', 'Chester Rice and Edward Kellogg had a cone speaker working in the lab. Until then most loudspeakers were an earphone on the end of a horn.'],
+    ['1926', 'Their design went on sale as the Radiola 104, for $250. Nearly every speaker made since works the same way.'],
+    ['2014', 'Amazon sold the Echo, a speaker with seven microphones that listened for its name.'],
+  ],
+  others: 'A soundbar is several small speakers in one long box, which is why many come with a separate box for the bass. Small portable speakers often have no hole. They use a second cone with no coil, which the air inside pushes in and out.',
+  sources: [
+    ['SoundGuys: how speakers work', 'https://www.soundguys.com/how-speakers-work-29860/'],
+    ['HyperPhysics: the dynamic loudspeaker', 'https://hyperphysics.gsu.edu/hbase/Audio/spk.html'],
+    ['My New Microphone: why speakers blow', 'https://mynewmicrophone.com/loudspeaker-blow-out-why-it-happens-how-to-avoid-fix-it/'],
+    ['Edison Tech Center: history of loudspeakers', 'https://edisontechcenter.org/speakers.html'],
+    ['ABC News: Amazon Echo, 2014', 'https://www.goodmorningamerica.com/news/story/amazon-echo-hear-room-26740479'],
+  ],
+};
