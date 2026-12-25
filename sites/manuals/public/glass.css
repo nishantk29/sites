@@ -6,9 +6,10 @@
 .past-hero { --ground: var(--bg); }
 .nk-top.nk-top :is(.nk-top__brand, .nk-nav-btn) { color: var(--band-ink); }
 .nk-top.nk-top :is(.nk-top__brand, .nk-nav-btn):focus-visible { outline-color: var(--band-ink); outline-offset: -8px; }
-.nk-top.nk-top .nk-nav-btn { width: 52px; height: 52px; border-radius: 50%; }
-.nk-top.nk-top .nk-top__brand { height: 52px; }
+.nk-top.nk-top .nk-nav-btn { border-radius: var(--s5); }
 .nk-top .nk-top__name { font-weight: var(--nk-w-black); }
+/* The page you are on is marked in the site's yellow, on the menu's black. */
+.nk-top.nk-top .nk-nav [aria-current="page"] { box-shadow: inset 0 -3px 0 var(--mark); }
 [data-glass="over"] .hero__in { padding-top: calc(env(safe-area-inset-top) + var(--bar-h) + var(--s2)); }
 .nk-foot { background: var(--band); color: var(--band-ink); }
 .nk-foot .nk-foot__art { height: clamp(250px, 30vw, 380px); }

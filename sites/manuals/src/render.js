@@ -1,5 +1,5 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
-// Worker reads, so nothing here needs a script. The one it has only moves the drawings.
+// Worker reads, so nothing here needs a script. The two it has only move the drawings and draw the glass.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { HOW, howFor, howIndex, howPage, howTitle } from './how.js';

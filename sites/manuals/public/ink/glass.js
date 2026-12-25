@@ -18,12 +18,14 @@ async function trace() {
   copy.dispatchEvent(new Event('drawn'));
 }
 const words = () => document.querySelector('.hero__words').getBoundingClientRect();
-mountGlass({ round: [14, 26], lens: 1.5, frame: 3, metal: () => (night() ? [0.93, 0.89, 0.76] : [0.07, 0.075, 0.08]),
+mountGlass({ round: [14, 24], lens: 1.5, frame: 3, metal: () => (night() ? [0.93, 0.89, 0.76] : [0.07, 0.075, 0.08]),
   tint: () => (night() ? [0.12, 0.094, 0, 0.66] : [1, 0.955, 0.78, 0.66]),
   sources: () => (art ? [[art, copy]] : []),
   // The open picture lasts until the first words come up to the glass.
   under: () => (art ? [[0, words().top + scrollY - 40]] : []) });
 if (art) {
+  // The copy is on the page, unseen, so the glass hears when it has been redrawn.
+  copy.hidden = true; art.after(copy);
   // Past the yellow, the bar's ground is the page's own.
   new IntersectionObserver(([e]) => document.body.classList.toggle('past-hero', !e.isIntersecting), { rootMargin: '-70px 0px 0px' }).observe(document.querySelector('.hero'));
   new MutationObserver(trace).observe(art, { childList: true, subtree: true, attributes: true, attributeFilter: ['d'] });

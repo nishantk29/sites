@@ -37,7 +37,7 @@ body{font-synthesis:weight style}
 h1,h2{text-wrap:pretty}
 
 /* Top: the shared one-row bar (its look is in glass.css), then the search. On the front page the yellow is the first screen. */
-.finder{background:var(--band);color:var(--band-ink);padding-bottom:var(--s4)}
+.finder{background:var(--band);color:var(--band-ink);padding-block:var(--s2) var(--s4)}
 .finder .find{width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .finder .find__box{max-width:36rem}
 
