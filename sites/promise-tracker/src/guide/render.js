@@ -38,16 +38,18 @@ const BANKS = [
 const REACHES = [
   ['city', 'Decided in the city', 'The mayor, the Council and city bodies have a part. Nobody further up is on the route.'],
   ['albany', 'Up to Albany', 'These also need the governor, the State Legislature or a State body such as the MTA.'],
-  ['washington', 'All the way to Washington', 'Congress or a federal agency has a part in these.'],
+  ['washington', 'All the way to\u00a0Washington', 'Congress or a federal agency has a part in these.'],
 ];
 
-// A date or an amount of money is never split across two lines. Scripts and tags are left as they are.
+// A date or an amount of money is never split across two lines, and a heading does not end on a lone word.
+// Scripts and tags are left as they are.
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const whole = (html) => html.split(/(<script[\s\S]*?<\/script>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
   .replace(new RegExp(`(${MONTHS}) (\\d{1,2})(, )?(?=\\d{4})`, 'g'), (m, month, day, comma) => `${month}\u00a0${day}${comma ? ',\u00a0' : ''}`)
   .replace(new RegExp(`(${MONTHS}) (\\d{1,4})\\b`, 'g'), '$1\u00a0$2')
   .replace(/(\$[\d.,]+) (million|billion)/g, '$1\u00a0$2')
-  .replace(/City Hall/g, 'City\u00a0Hall'))).join('');
+  .replace(/City Hall/g, 'City\u00a0Hall'))).join('')
+  .replace(/(<h[123][^>]*>(?:<a [^>]*>)?[^<]* )([^ <]+) ([^ <]+)(?=(?:<\/a>)?<\/h[123]>)/g, (m, head, a, b) => (a.length + b.length < 20 ? `${head}${a}\u00a0${b}` : m));
 
 const page = ({ title, description, path, body, current, river = true }) => layout({
   ...GUIDE_SITE, title: path === '/' ? title : `${title} | ${GUIDE_NAME}`, description, body: whole(body), current, canonical: `${ORIGIN}${path}`,
@@ -114,7 +116,7 @@ export function renderHome(guide) {
 <canvas class="up-river" aria-hidden="true"></canvas>
 <div class="up-wrap up-hero__in">
   <div class="up-hero__words"><h1>Who has to say yes?</h1>
-    <p>The river is one of the mayor’s plans. Each red gate is someone who has to agree. Open gates have said yes. Tap a shut one to try it.</p></div>
+    <p>The river is a plan from New York City’s mayor. Each red gate is someone who has to agree. Open gates have said yes. Tap a shut one to try it.</p></div>
   <ul class="up-picks" aria-label="Pick a plan">${featured.map((id) => `<li><a href="/policies/${id}/" data-plan="${id}">${FEATURED[id]}</a></li>`).join('')}</ul>
   <div class="up-space"></div>
   <ol class="up-gates" data-gates aria-label="Who has to agree">${first.route.map((r) => `<li${r.yes ? ' class="is-yes"' : ''}><span>${esc(r.name)}<small>${esc(r.place)}: ${word(r)}</small></span></li>`).join('')}</ol>
@@ -124,7 +126,7 @@ export function renderHome(guide) {
 <script type="application/json" id="plans-data">${JSON.stringify(plans).replace(/</g, '\\u003c')}</script>
 <div id="policies">${REACHES.map(([land, title, line]) => `<section class="up-reach" data-land="${land}"><div class="up-wrap"><div><h2>${title}</h2><p>${line}</p></div>
   <ul class="up-plans">${written.filter((p) => reachOf(p) === land).map((p) => `<li><a href="/policies/${p.id}/">${esc(p.title)}</a></li>`).join('')}</ul></div></section>`).join('')}</div>
-<section class="up-intro" id="government"><div class="up-wrap"><h2>How the city is run</h2><p class="up-lead">${guide.parts.length} short pages, from the furthest away to the closest.</p></div></section>
+<section class="up-intro" id="government"><div class="up-wrap"><h2>How the city is run</h2><p class="up-lead">From the furthest away to the closest.</p></div></section>
 ${course('home', BANKS.map(([land, title, ids], i) => {
     const list = `<ul class="up-list">${ids.map((id) => guide.parts.find((p) => p.id === id)).map((p) => `<li class="up-links"><a href="/government/${p.id}/">${esc(p.title)}</a><p>${esc(p.line)}</p></li>`).join('')}</ul>`;
     const head = `<h3>${title}</h3>`;
