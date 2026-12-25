@@ -21,6 +21,13 @@ The site is planned in five parts, in the order power travels, and every page sa
 
 Every page but the plant pages opens with the same row of section links (`.pw-sections`, plus `.pw-steps` inside moving power and paying for it) and ends with Settings, Help and the data file.
 
+## Other languages
+
+The start page, plant types, two of the grid pages (`/grid/`, `/grid/connect/`), who is in charge (`/run/`) and help have draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` with `scripts/i18n/site.mjs` (at the repo root) and serves that. Each translated page says no native speaker has read it.
+
+- `i18n/site.json`: which pages are translated. `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
+- After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` at the repo root rebuilds the Arabic, Hindi and Chinese fonts.
+
 ## Look
 
 Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and inputs, thin rules instead of boxes, tabular numerals, four fixed colours for the four parts of a price. All of it is in `public/site.css`. Sizes stay on the shared type scale and spacing on the shared tokens, so the repo's foundation checks still apply. The two typefaces are self-hosted in `public/fonts/` with their licence texts. The shared header and footer blocks are filled by `npm run sync-ds` at the repo root.

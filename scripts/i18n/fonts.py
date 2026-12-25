@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Makes the fonts for translated pages whose script the site's own faces don't draw.
+"""Makes the fonts every translated site shares, for scripts the sites' own faces don't draw.
 
 Each script joins the English family names (Literata and the battle face take a serif, Geist a sans) for its own
 letters only, so the stylesheets don't change, digits and Latin names stay in the English face, and English pages
 download nothing. Run after a translation changes; Chinese keeps only the characters the pages use.
 
-    pip install fonttools brotli && python3 scripts/i18n-fonts.py <folder to keep the downloads in>
+    pip install fonttools brotli && python3 scripts/i18n/fonts.py <folder to keep the downloads in>
 """
 import io, json, pathlib, sys, urllib.parse, urllib.request
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'i18n/client/fonts'
+HERE = pathlib.Path(__file__).resolve().parent
+SITES = HERE.parent.parent / 'sites'
+OUT = HERE / 'client/fonts'
 SOURCE = 'https://raw.githubusercontent.com/google/fonts/main/ofl/'
 SCRIPTS = {
     # Naskh and its sans read small beside Latin at one size, so Arabic is drawn a step larger.
@@ -26,7 +27,9 @@ SCRIPTS = {
 }
 # The English family and the weights it really has, so a translated page is exactly as heavy as the English one.
 FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
-            "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900'])}
+            "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900']),
+            # Power
+            'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700'])}
 
 
 def numbers(spec):
@@ -36,7 +39,7 @@ def numbers(spec):
 
 
 def used(code):
-    text = ''.join(v for f in ROOT.glob(f'i18n/*/{code}.json') for v in json.loads(f.read_text()).values())
+    text = ''.join(v for f in SITES.glob(f'*/i18n/**/{code}.json') for v in json.loads(f.read_text()).values())
     return sorted({c for c in text if ord(c) in set(numbers(SCRIPTS[code]['range']))})
 
 
