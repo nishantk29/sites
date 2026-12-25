@@ -247,8 +247,10 @@ function build(gl, canvas, army, img, redraw) {
 
   // What lies underfoot near the reader: each patch of ground always grows the same thing, and little of it where men have marched.
   const chanceAt = (i, j, k) => { const v = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+  let grown = [1e9, 0, 0, 0, 0];
   function grow([ex, , ez], [fx, , fz], t) {
-    turf.n = 0; const R = 15, S = 0.5, now = (t / DURATION) * 255;
+    if (Math.hypot(ex - grown[0], ez - grown[1]) < 0.3 && Math.hypot(fx - grown[2], fz - grown[3]) < 0.05 && Math.abs(t - grown[4]) < 1) return;   // hardly moved
+    grown = [ex, ez, fx, fz, t]; turf.n = 0; const R = 15, S = 0.5, now = (t / DURATION) * 255;
     for (let j = Math.ceil((ez - R) / S); j * S < ez + R; j++) for (let i = Math.ceil((ex - R) / S); i * S < ex + R; i++) {
       const luck = chanceAt(i, j, 1); if (luck > 0.42) continue;
       const x = (i + chanceAt(i, j, 2)) * S, z = (j + chanceAt(i, j, 3)) * S, d = Math.hypot(x - ex, z - ez); if (d > R || d < 1.3 || (x - ex) * fx + (z - ez) * fz < 0) continue;
@@ -310,7 +312,7 @@ function build(gl, canvas, army, img, redraw) {
     const theme = document.documentElement.dataset.theme, dim = theme === 'dark' || (theme !== 'light' && night.matches) ? 0.84 : 1;
     const holes = new Float32Array(28); HOLES.forEach(([h, x, z, r], i) => holes.set([x, z, r * Math.min(1, Math.max(0, (hour - h) / 0.12)), 0], i * 4));
     const patchy = Math.max(0, 1 - Math.abs(hour - 9.02) / 0.22);
-    const low = Math.min(1, Math.max(0, (7 - (eye[1] - heightAt(eye[0], eye[2]))) / 3)); if (low > 0) grow(eye, f, t); else turf.n = 0;
+    const low = Math.min(1, Math.max(0, (7 - (eye[1] - heightAt(eye[0], eye[2]))) / 3)); if (low > 0) grow(eye, f, t); else { turf.n = 0; grown[0] = 1e9; }
     const all = { chance, low, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, tread, now: t / DURATION, time: t, tick: clock, frost: mixAt(FROST, hour)[0], crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
       mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), aspect: W / H, ahead: f,
       // The drawn sun is lower than the one that casts the shadows: about where it stood.

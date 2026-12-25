@@ -52,6 +52,10 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   // Only one is made in a frame, so that arriving in a crowd of many kinds never holds the picture up.
   let made = false, waiting = false;
   const carved = names.map(() => undefined), carvedOf = (i) => { if (carved[i] === undefined && !made) { made = !names[i].endsWith(':far'); const v = names[i].endsWith(':far') ? null : carve(names[i]); carved[i] = v && { vao: load(v), count: v.length / FLOATS }; } return carved[i]; };
+  // The rest are made ahead of time, one in every quiet moment while the opening is read.
+  const wanted = [...new Set(army.flatMap((u) => u.models))], quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
+  const prepare = () => { const i = wanted.find((k) => carved[k] === undefined); if (i === undefined) return; made = false; carvedOf(i); setTimeout(() => quiet(prepare), 120); };
+  setTimeout(() => quiet(prepare), 600);
   const paint = program(TROOP_VS, TROOP_FS);
 
   let n = 0, vp = null, tallness = 1; const shots = []; let shotCount = 0;
