@@ -1,0 +1,38 @@
+export default {
+  slug: 'wifi-router',
+  name: 'a Wi-Fi router',
+  title: 'Wi-Fi router',
+  group: 'networking',
+  categories: ['Wi-Fi router', 'Router', 'Mesh Wi-Fi', 'Access point'],
+  label: 'A Wi-Fi router with its lid lifted: internet port with its cable, processor, memory, two radios under metal covers, four antennas and four wired ports.',
+  lead: 'It is the mail room of your home. Everything you send or receive is cut into small packets, and the router reads the address on each one and passes it to the right place.',
+  steps: [
+    ['Internet port', 'The one way in and out. A cable runs from here to the modem, the box that talks to your internet company. Many homes have both in one box.'],
+    ['Processor', 'A small computer under a metal cooler. It checks each packet and decides where it goes next, thousands of times a second.'],
+    ['Memory', 'Your whole home shares one address on the internet. The router keeps a list here of which device asked for what, so each reply gets back to the right one.'],
+    ['Radios', 'They turn packets into radio waves and back. Most routers have two. The 2.4 GHz one reaches further. The 5 GHz one is faster but fades sooner through walls. The metal covers keep them from disturbing each other.'],
+    ['Antennas', 'Send the waves out in all directions and listen for the answers. With several, the router can aim its signal toward you by timing each one slightly differently.'],
+    ['Wired ports', 'For a computer, a TV or a game console on a cable. A cable is steadier than Wi-Fi, and it leaves the air free for everything else.'],
+  ],
+  wrong: 'If the Wi-Fi is slow',
+  fixes: [
+    ['It is weak in some rooms', 'Put the router in the middle of your home, up high and in the open. Brick, concrete, fish tanks and refrigerators soak up the signal, so keep it away from those.', 5],
+    ['Everything is slow', 'Unplug the router and the modem. Wait half a minute, plug the modem in first, and give both a few minutes to start.', 2],
+    ['Wi-Fi is slow but a cable is fast', 'The air is crowded. Move your phone or laptop to the 5 GHz network, and move the router away from the microwave and cordless phones.', 4],
+  ],
+  history: [
+    ['1985', 'The US opened some radio bands for anyone to use without a license. One of them, 2.4 GHz, was already home to microwave ovens.'],
+    ['1997', 'Engineers agreed on the first Wi-Fi standard, called 802.11. It ran at 2 megabits a second at best.'],
+    ['1999', 'Apple sold a laptop that could use Wi-Fi and a base station to go with it, and Wi-Fi began to spread into homes.'],
+  ],
+  others: 'A mesh system is several small routers that pass packets between them, so each room has one nearby. An access point has the radios and antennas but leaves the sorting to another box.',
+  sources: [
+    ['Tom\'s Hardware: wireless routers 101', 'https://www.tomshardware.com/reviews/wireless-routers-101,4456-6.html'],
+    ['Huawei: what is a Wi-Fi router?', 'https://info.support.huawei.com/info-finder/encyclopedia/en/detail?action=queryEntityDetail&keyword=Wi-Fi+router'],
+    ['Open University: network address translation', 'https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=129631&section=14'],
+    ['CenturyLink: improve the Wi-Fi signal at home', 'https://centurylink.com/home/help/internet/wireless/improving-wifi-signal-in-home.html'],
+    ['AARP: how to speed up your internet', 'https://www.aarp.org/personal-technology/how-to-speed-up-internet/'],
+    ['IEEE: the evolution of Wi-Fi', 'https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards'],
+    ['Cisco: the past and future of Wi-Fi', 'https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m11/the-innovative-past-and-brilliant-future-of-wi-fi.html'],
+  ],
+};

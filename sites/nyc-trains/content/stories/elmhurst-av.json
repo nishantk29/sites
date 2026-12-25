@@ -1,0 +1,60 @@
+{
+ "id": "sub:G13",
+ "story": [
+  [
+   "The name",
+   "From the 1600s on, this part of Queens was called Newtown. In the 1890s the builder Cord Meyer Jr. wanted to sell new houses here. Newtown Creek was filthy, and he did not want buyers to think of it. He got the name changed to Elmhurst, which means a grove of elms.",
+   [
+    "parks",
+    "elm",
+    "hdc"
+   ]
+  ],
+  [
+   "Opening day",
+   "The station opened on December 31, 1936, the last day of the year. It was one of eight new stops on a subway extension from Jackson Heights to Kew Gardens. Money from the federal Public Works Administration helped pay for the work during the Depression.",
+   [
+    "deal",
+    "broad"
+   ]
+  ],
+  [
+   "The lost homestead",
+   "The Moore family had lived on Broadway since the 1600s. The subway builders took over the site of their old home in 1930, and the buildings came down in 1933. It is a playground now. In 1992 workers there dug up a brick tank that had stored the family’s water.",
+   [
+    "moore",
+    "elmparks"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Newtown Playground history",
+   "https://www.nycgovparks.org/parks/newtown-playground/history"
+  ],
+  "elm": [
+   "We Love Elmhurst, Why is Elmhurst called Elmhurst?",
+   "https://weloveelmhurst.com/why-is-elmhurst-called-elmhurst"
+  ],
+  "hdc": [
+   "Historic Districts Council, Elmhurst",
+   "https://6tocelebrate.org/neighborhood-items/elmhurst-queens"
+  ],
+  "deal": [
+   "Living New Deal, Elmhurst Ave Station",
+   "https://livingnewdeal.org/sites/ind-subway-queens-branch-elmhurst-ave-station-elmhurst-ny"
+  ],
+  "broad": [
+   "We Love Elmhurst, Broadway and Queens Boulevard",
+   "https://weloveelmhurst.com/broadway-queens-boulevard-elmhurst/"
+  ],
+  "moore": [
+   "NYC Parks, Moore Homestead Playground history",
+   "https://www.nycgovparks.org/parks/moore-homestead-playground/history"
+  ],
+  "elmparks": [
+   "We Love Elmhurst, parks and playgrounds",
+   "https://weloveelmhurst.com/elmhurst-parks-playgrounds"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "sub:129",
+ "story": [
+  [
+   "The geyser",
+   "On July 14, 2025, more than two inches of rain fell on the city in one hour. The sewers filled up, and dirty water shot out of a manhole on the uptown platform. It poured into a waiting train, where riders stood on the seats to keep dry.",
+   [
+    "gothamist",
+    "stream",
+    "cbs"
+   ]
+  ],
+  [
+   "Built on a marsh",
+   "This spot had flooded before, and an old map helps explain why. The map, from 1865, shows marshland at 28th Street and Seventh Avenue, with water flowing in from several blocks. The wetland was paved over, but rainwater still runs toward the station.",
+   [
+    "stream",
+    "gothamist"
+   ]
+  ],
+  [
+   "Blue and brown walls",
+   "The station opened on July 1, 1918, and its first mosaics are still on the walls. Bands of blue and brown tile run along the platforms, with a small 28 every 15 feet. The station joined the National Register of Historic Places in 2005.",
+   [
+    "nps",
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "gothamist": [
+   "Gothamist, on the station’s flooding, July 15, 2025",
+   "https://gothamist.com/news/its-nycs-own-old-faithful-chelsea-subway-station-spews-again-during-downpour"
+  ],
+  "stream": [
+   "Gothamist, on the marsh under the station, July 18, 2025",
+   "https://gothamist.com/news/nyc-subway-geyser-caused-by-ancient-manhattan-stream"
+  ],
+  "cbs": [
+   "CBS New York, on the storm of July 14, 2025",
+   "https://www.cbsnews.com/newyork/news/nyc-subway-station-flooding-service-alerts"
+  ],
+  "nps": [
+   "National Register of Historic Places, West 28th Street Subway Station",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000235.pdf"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ]
+ }
+}

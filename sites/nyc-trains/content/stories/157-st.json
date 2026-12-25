@@ -1,0 +1,42 @@
+{
+ "id": "sub:113",
+ "story": [
+  [
+   "Opened for a football game",
+   "The first subway opened on October 27, 1904, but it stopped short of this station. The lights and tiles here were not finished. Two days later the station opened for the day anyway, so that fans could get to a football game between Columbia and Yale.",
+   [
+    "audubon",
+    "wiki"
+   ]
+  ],
+  [
+   "Ten thousand fans",
+   "The teams played at a baseball park on Broadway, about nine blocks north. The first football express pulled in at half past one. After the game, a crowd of at least 10,000 walked back to the station together. The streets around it were packed, and the police struggled to cope.",
+   [
+    "audubon"
+   ]
+  ],
+  [
+   "The 1904 walls",
+   "The blue and green name signs, the clay trim and the 157 mosaics date from when the station was built. The ground above is close. This stretch was dug as an open pit, and there is very little space between the station roof and the street.",
+   [
+    "wiki",
+    "haer"
+   ]
+  ]
+ ],
+ "sources": {
+  "audubon": [
+   "Audubon Park history, 157th Street Subway Station",
+   "http://www.audubonparkny.com/AudubonPark157thStreetSubway.html"
+  ],
+  "wiki": [
+   "Wikipedia, 157th Street station",
+   "https://en.wikipedia.org/wiki/157th_Street_station"
+  ],
+  "haer": [
+   "Library of Congress, engineering record of the IRT subway",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny0300/ny0387/data/ny0387data.pdf"
+  ]
+ }
+}

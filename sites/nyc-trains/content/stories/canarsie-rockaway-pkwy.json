@@ -1,0 +1,41 @@
+{
+ "id": "sub:L29",
+ "story": [
+  [
+   "The Canarsie people",
+   "The neighborhood is named after the Canarsie, also spelled Canarsee. They were Native people who lived on the western part of Long Island and were related to the Delaware.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Trains to a ferry",
+   "A railroad opened here on October 21, 1865, long before the subway. It ran to a pier at Canarsie Landing, where passengers changed to a ferry for Rockaway. The station itself opened on July 28, 1906.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The trolley loop",
+   "Subway trains stopped going to the pier in 1920, and trolleys took over. A loop was built beside the station so riders could change without a paper ticket. Buses used it later. Some poles that held the trolley wire still stand to the south, and street lights hang on them.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Canarsie Park history",
+   "https://www.nycgovparks.org/parks/canarsie-park/history"
+  ],
+  "wiki": [
+   "Wikipedia, Canarsie–Rockaway Parkway station",
+   "https://en.wikipedia.org/wiki/Canarsie%E2%80%93Rockaway_Parkway_station"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

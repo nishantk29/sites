@@ -51,7 +51,7 @@
 {"q": "أبي أحظر واحد يزعجني", "lang": "ar", "script": "native", "want": "block"},
 {"q": "એક નંબરના ફોન બંધ કરાવવા છે", "lang": "gu", "script": "native", "want": "block"},
 {"q": "ഒടിപി പറഞ്ഞുകൊടുക്കാൻ ഒരാൾ വിളിച്ചു", "lang": "ml", "script": "native", "want": "scam"},
-{"q": "police on video call say I will be arrested unless I pay", "lang": "en", "script": "native", "want": "scam"},
+{"q": "police on video call say I will be arrested unless I pay", "lang": "en", "script": "native", "want": "sc_arrest"},
 {"q": "कोई ओटीपी माँग रहा है जल्दी करो बोलता है", "lang": "hi", "script": "native", "want": "scam"},
 {"q": "may link sa text galing daw sa post office", "lang": "fil", "script": "native", "want": "link"},
 {"q": "should I open the web address in this message", "lang": "en", "script": "native", "want": "link"},

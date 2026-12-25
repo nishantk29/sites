@@ -1,0 +1,36 @@
+{
+ "id": "sub:R05",
+ "story": [
+  [
+   "Two kinds of train",
+   "The station opened on February 1, 1917, and its first trains ran to Grand Central. In 1923 a second company began running trains here too. On October 17, 1949, the line changed for good. Workers shaved back the platform edges so the BMT company’s trains could fit.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Glass full of plants",
+   "The painted glass is Outlook, made by Diane Carr in 2018. It shows an imaginary landscape in strong colors, with plants that are native to this area. Ponds, swamps and forests were once common here. Glassmakers copied the artist’s paintings onto the glass by hand.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "Closed for months",
+   "Broadway shut completely on July 2, 2018, along with the 39 Av station. It opened again on January 24, 2019. The work also brought back a street entrance at 31st Street that had been torn down years before.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Broadway station",
+   "https://en.wikipedia.org/wiki/Broadway_station_(BMT_Astoria_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Outlook",
+   "https://mta.info/agency/arts-design/collection/outlook"
+  ]
+ }
+}
