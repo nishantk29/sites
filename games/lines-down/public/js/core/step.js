@@ -15,7 +15,7 @@ export function begin(L, from = {}) {
   const s = {
     t: 0, lit: new Uint8Array(L.bulbs.length), glass: from.glass ? [...from.glass] : L.glass.map(() => 0),
     cells: L.cells.map(() => 0), bootsGot: L.boots.map(() => 0), kitesGot: L.kites.map(() => 0),
-    sink: L.movers.map(() => 0), sunk: L.movers.map(() => 0), ropes: null, dug: L.drifts.map(() => 0), ice: null,
+    sink: L.movers.map(() => 0), sunk: L.movers.map(() => 0), ropes: null, dug: L.drifts.map(() => 0), ice: null, tanks: null,
     post: from.post || 0, falls: from.falls || 0, time: from.time || 0, far: 0, done: 0, hero: null, mobs: null, boss: null, was: press(), events: [],
   };
   for (const i of from.lit || []) s.lit[i] = 1;
@@ -35,13 +35,14 @@ function place(L, s) {
   s.mobs = L.mobs.map((m) => ({ alive: 1, x: m.x, y: m.y, dir: -1, mode: 0, n: 0, fx: 0, fy: 0, tx: 0, ty: 0 }));
   s.ropes = L.ropes.map(() => ({ a: 0, v: 0 }));
   s.ice = L.icicles.map((q) => ({ n: 0, y: q.y, v: 0 }));
+  s.tanks = L.tanks.map((q) => ({ m: 0, y: q.y0 }));
   s.sink.fill(0); s.sunk.fill(0); s.dug.fill(0);
-  s.boss = L.arena?.kind === 'heron' ? perch(L.arena) : L.arena?.kind === 'owl' ? roost(L.arena) : L.arena ? { hp: 3, x: L.arena.x1 - 5 * T, y: L.arena.y - 9 * T, mode: 'wait', n: 0, aim: 0, post: -1, dir: -1, fx: 0, fy: 0 } : null;
+  s.boss = L.arena?.kind === 'heron' ? perch(L.arena) : L.arena?.kind === 'owl' ? roost(L.arena) : L.arena?.kind === 'collector' ? nest(L.arena) : L.arena ? { hp: 3, x: L.arena.x1 - 5 * T, y: L.arena.y - 9 * T, mode: 'wait', n: 0, aim: 0, post: -1, dir: -1, fx: 0, fy: 0 } : null;
   s.cells.fill(0); s.bootsGot.fill(0); s.kitesGot.fill(0);
 }
 
 export function clone(s) {
-  return { ...s, lit: s.lit.slice(), glass: [...s.glass], cells: [...s.cells], bootsGot: [...s.bootsGot], kitesGot: [...s.kitesGot], sink: [...s.sink], sunk: [...s.sunk], ropes: s.ropes.map((q) => ({ ...q })), dug: [...s.dug], ice: s.ice.map((q) => ({ ...q })), hero: { ...s.hero }, mobs: s.mobs.map((m) => ({ ...m })), boss: s.boss && { ...s.boss }, was: s.was, events: [] };
+  return { ...s, lit: s.lit.slice(), glass: [...s.glass], cells: [...s.cells], bootsGot: [...s.bootsGot], kitesGot: [...s.kitesGot], sink: [...s.sink], sunk: [...s.sunk], ropes: s.ropes.map((q) => ({ ...q })), dug: [...s.dug], ice: s.ice.map((q) => ({ ...q })), tanks: s.tanks.map((q) => ({ ...q })), hero: { ...s.hero }, mobs: s.mobs.map((m) => ({ ...m })), boss: s.boss && { ...s.boss }, was: s.was, events: [] };
 }
 
 // ---- the ground ------------------------------------------------------------------------------------------------------
@@ -88,6 +89,11 @@ export function windAt(L, x, y, t) {
 }
 export const blows = (w, t) => !w.period || (t + w.at) % w.period < w.on;
 
+const shut = (s, b) => b.gate === undefined || s.tanks[b.gate].m !== 2; // a gate whose valve has been turned is not there
+// 0: no current, 1: about to come on, 2: on
+export const current = (q, t) => { const k = (t + q.at) % q.period; return k >= q.period - q.on ? 2 : k >= q.period - q.on - 40 ? 1 : 0; };
+export const BELT = 1.5;
+
 const over = (x, r) => x + HERO.half > r.x0 && x - HERO.half < r.x1;
 
 // ---- one step --------------------------------------------------------------------------------------------------------
@@ -122,8 +128,9 @@ export function step(L, s, input) {
   s.far = Math.max(s.far, h.x);
   touch(L, s);
   weather(L, s);
+  if (works(L, s)) return s;
   creatures(L, s);
-  if (s.boss) (L.arena.kind === 'heron' ? heron : L.arena.kind === 'owl' ? owl : bailiff)(L, s);
+  if (s.boss) (L.arena.kind === 'heron' ? heron : L.arena.kind === 'owl' ? owl : L.arena.kind === 'collector' ? collector : bailiff)(L, s);
   if (h.y > s.floor) comeBack(L, s, 'fall');
   else if (h.hp <= 0) comeBack(L, s, 'out');
   return s;
@@ -137,6 +144,7 @@ function walk(L, s, dir, input) {
   const floor = h.ground && h.on < 0 ? seg(L, h.x) : null, ice = !!floor && floor.look === 'ice' && !h.boots && Math.abs(at(floor, h.x) - h.y) < 3;
   const deep = h.ground && L.drifts.some((d, i) => !s.dug[i] && h.x > d.x0 && h.x < d.x1 && Math.abs(d.y - h.y) < 12);
   if (ice && floor.y1 !== floor.y0) h.vx += (floor.y1 - floor.y0) / (floor.x1 - floor.x0) * 0.2;
+  if (h.ground && h.on < 0 && h.stun < 1) { const b = seg(L, h.x); if (b && (b.look === 'belt' || b.look === 'back') && Math.abs(b.y0 - h.y) < 3) h.x += b.look === 'belt' ? BELT : -BELT; }
   const want = dir * HERO.run * (deep ? 0.4 : 1) + (h.ground ? (dir ? air.push * 0.4 : 0) : air.push), grip = ice ? (dir ? 0.12 : 0.03) : h.ground ? (dir ? 0.42 : 0.5) : (dir ? 0.3 : 0.06);
   if (!deep && Math.abs(h.vx) > HERO.run && Math.sign(h.vx) === dir) h.vx += Math.sign(want - h.vx) * (h.ground && !ice ? 0.12 : 0.02); // speed off a wire fades slowly
   else if (h.vx < want) h.vx = Math.min(want, h.vx + grip);
@@ -162,20 +170,20 @@ function walk(L, s, dir, input) {
   if (way) {
     const g = seg(L, x + way * HERO.half);
     if (g && h.y > at(g, x + way * HERO.half) + 13) { x = (way > 0 ? g.x0 : g.x1) - way * (HERO.half + 0.01); if ((x - x0) * way < 0) x = x0; h.vx = 0; }
-    for (const b of L.blocks) if (over(x, b) && h.y > b.y0 + 6 && h.y - HERO.tall < b.y1 - 1 && !(over(x0, b))) { x = way > 0 ? b.x0 - HERO.half : b.x1 + HERO.half; h.vx = 0; }
+    for (const b of L.blocks) if (shut(s, b) && over(x, b) && h.y > b.y0 + 6 && h.y - HERO.tall < b.y1 - 1 && !(over(x0, b))) { x = way > 0 ? b.x0 - HERO.half : b.x1 + HERO.half; h.vx = 0; }
   }
   h.x = x;
 
   // up and down
   h.y += h.ground ? 0 : h.vy;
-  if (h.vy < 0) for (const b of L.blocks) if (over(h.x, b) && h.y - HERO.tall < b.y1 && y0 - HERO.tall >= b.y1 - 1) { h.y = b.y1 + HERO.tall; h.vy = 0; }
+  if (h.vy < 0) for (const b of L.blocks) if (shut(s, b) && over(h.x, b) && h.y - HERO.tall < b.y1 && y0 - HERO.tall >= b.y1 - 1) { h.y = b.y1 + HERO.tall; h.vy = 0; }
   const was = h.ground;
   let y = Infinity, on = -1, bounce = -1;
   if (h.vy >= 0) {
     const reach = was ? 12 : 0.01; // walking down a slope keeps the feet on it
     const g = support(L, h.x);
     if (g <= h.y + reach && g >= y0 - 14) y = g;
-    for (const b of L.blocks) if (over(h.x, b) && b.y0 <= h.y + reach && b.y0 >= y0 - 7 && b.y0 < y) y = b.y0;
+    for (const b of L.blocks) if (shut(s, b) && over(h.x, b) && b.y0 <= h.y + reach && b.y0 >= y0 - 7 && b.y0 < y) y = b.y0;
     if (!(input.down && s.was.down && !was)) for (const f of L.shelves) if (over(h.x, f) && f.y <= h.y + (was ? 2 : 0.01) && f.y >= y0 - 1 && f.y < y) y = f.y;
     now.forEach((c, i) => { if (over(h.x, c) && c.y <= h.y + (h.on === i ? 6 : 1) && c.y >= y0 - 9 && c.y < y) { y = c.y; on = i; } });
     L.sheets.forEach((c, i) => { if (over(h.x, c) && c.y <= h.y && c.y >= y0 - 1 && c.y < y) { y = c.y; bounce = i; } });
@@ -240,7 +248,7 @@ function dangle(L, s, dir, input, unhook) {
   if (input.down || unhook) { off(false); return; }
   const g = support(L, h.x);
   if (g < h.y) { if (h.y - g < 24) { h.y = g; h.ground = true; h.land = 8; h.vx = 0; h.hang = -1; h.cool = 14; } else { h.x -= Math.sign(vx) * 4; off(false); h.vx = -Math.sign(vx); } return; }
-  for (const b of L.blocks) if (over(h.x, b) && h.y > b.y0 && h.y - HERO.tall < b.y1) { if (h.y - b.y0 < 24) { h.y = b.y0; h.ground = true; h.land = 8; h.vx = 0; h.hang = -1; h.cool = 14; } else { off(false); h.x = vx > 0 ? b.x0 - HERO.half : b.x1 + HERO.half; h.vx = 0; } return; }
+  for (const b of L.blocks) if (shut(s, b) && over(h.x, b) && h.y > b.y0 && h.y - HERO.tall < b.y1) { if (h.y - b.y0 < 24) { h.y = b.y0; h.ground = true; h.land = 8; h.vx = 0; h.hang = -1; h.cool = 14; } else { off(false); h.x = vx > 0 ? b.x0 - HERO.half : b.x1 + HERO.half; h.vx = 0; } return; }
 }
 
 function slide(L, s, dir, input, unhook) {
@@ -263,7 +271,7 @@ function slide(L, s, dir, input, unhook) {
   // the feet meet something
   const g = support(L, h.x);
   let stop = g < h.y ? g : Infinity;
-  for (const b of L.blocks) if (over(h.x, b) && h.y > b.y0 && h.y - HERO.tall < b.y1) stop = Math.min(stop, h.y - b.y0 < 24 ? b.y0 : -Infinity);
+  for (const b of L.blocks) if (shut(s, b) && over(h.x, b) && h.y > b.y0 && h.y - HERO.tall < b.y1) stop = Math.min(stop, h.y - b.y0 < 24 ? b.y0 : -Infinity);
   if (stop < Infinity) {
     if (stop > h.y - 24) { h.y = stop; h.vx = h.wv / len; h.vy = 0; h.wire = -1; h.cool = 8; h.ground = true; h.land = 8; } else { h.x -= h.wv / len; h.wv = 0; h.wire = -1; h.vx = 0; h.vy = 0; h.cool = 14; }
   }
@@ -306,6 +314,30 @@ function comeBack(L, s, why) {
   s.events = [...ev, { k: 'back', why }];
 }
 
+// ---- water, blades and current ----------------------------------------------------------------------------------------
+
+function works(L, s) { // true when the water has sent her back to a pole
+  const h = s.hero;
+  for (let i = 0; i < L.tanks.length; i++) {
+    const d = L.tanks[i], q = s.tanks[i];
+    if (!q.m && h.x > d.x0 + T && h.x < d.x1) { q.m = 1; s.events.push({ k: 'flood' }); }
+    if (q.m === 1) q.y = Math.max(d.y1, q.y - d.rate); else if (q.m === 2) q.y = Math.min(d.y0, q.y + 2.4);
+    if (q.m < 2 && struck(h, d.x, d.y, 8, 50)) { q.m = 2; s.events.push({ k: 'valve', i, x: d.x, y: d.y }); }
+    if (h.x > d.x0 && h.x < d.x1 && h.y > q.y + 20 && q.y < d.y0) { s.events.push({ k: 'splash' }); comeBack(L, s, 'fall'); return true; }
+  }
+  for (const d of L.rotors) {
+    if (Math.abs(d.x - h.x) > d.r + 20 || h.safe) continue;
+    for (let i = 0; i < d.n && !h.safe; i++) for (const up of [8, 24, 40]) {
+      const a = bladeAt(d, i, s.t), dx = h.x - d.x, dy = h.y - up - d.y, along = dx * Math.cos(a) + dy * Math.sin(a), off = Math.abs(-dx * Math.sin(a) + dy * Math.cos(a));
+      if (along > 14 && along < d.r + 4 && off < 13) { hurt(s, h.x < d.x ? -1 : 1); break; }
+    }
+  }
+  for (const d of L.sparks) if (Math.abs(h.x - d.x) < 16 && h.y > d.y0 && h.y - HERO.tall < d.y1 && current(d, s.t) === 2) hurt(s, h.x < d.x ? -1 : 1);
+  const w = L.wires[h.wire]; if (w?.live && !h.safe && current(w.live, s.t) === 2) hurt(s, Math.sign(h.wv) || 1);
+  return false;
+}
+export const bladeAt = (d, i, t) => (t / d.period + i / d.n) * 2 * Math.PI;
+
 // ---- snow, cold and ice -----------------------------------------------------------------------------------------------
 
 function weather(L, s) {
@@ -323,7 +355,7 @@ function weather(L, s) {
     if (!q.n) { if (Math.abs(h.x + h.vx * 12 - d.x) < 30 && h.y > d.y && h.y < d.y + 13 * T) { q.n = 1; q.v = 0; s.events.push({ k: 'crack', x: d.x }); } return; }
     if (++q.n < 24) return;
     q.v = Math.min(10, q.v + 0.5); q.y += q.v;
-    let stop = support(L, d.x); for (const b of L.blocks) if (d.x > b.x0 && d.x < b.x1 && b.y0 > d.y) stop = Math.min(stop, b.y0);
+    let stop = support(L, d.x); for (const b of L.blocks) if (shut(s, b) && d.x > b.x0 && d.x < b.x1 && b.y0 > d.y) stop = Math.min(stop, b.y0);
     if (hitBy(h, d.x, q.y + 34, 5, 34)) { hurt(s, h.x < d.x ? -1 : 1); q.n = -200; } else if (q.y + 30 > stop || q.y > s.floor) { q.n = -200; s.events.push({ k: 'shatter', x: d.x, y: Math.min(stop, s.floor) }); }
   });
 }
@@ -514,4 +546,34 @@ function owl(L, s) {
     if (b.n < 8 && hitBy(h, b.x, b.y + 8, 18, 36)) hurt(s, b.dir);
     if (k === 1) { b.count = COUNTS[++b.turn % COUNTS.length]; go('away'); }
   } else if (b.mode === 'dazzle') { const k = Math.min(1, b.n / 40); b.x = b.fx + (home.x - b.fx) * k; b.y = b.fy + (home.y - b.fy) * k; if (b.n > 90) { b.count = COUNTS[++b.turn % COUNTS.length]; go('away'); } }
+}
+
+// The Collector. The first magpie of all, who has the valley's copper in its nest. It calls, then sweeps the floor from one
+// side to the other. Two coils stand in its way. A knock on a coil's breaker charges it, and if the bird flies through a
+// live coil it drops, and only then can the pole hurt it. The later it gets, the more sweeps it makes in a row.
+export const CHARGE = 20; // steps between the knock and the spark
+const side = (A, d) => (d < 0 ? A.x0 + 1.6 * T : A.x1 - 1.6 * T);
+const nest = (A) => ({ hp: 3, x: side(A, 1), y: A.y - 7 * T, mode: 'wait', n: 0, dir: -1, fx: 0, fy: 0, hot: 0, coil: 0, pass: 0 });
+function collector(L, s) {
+  const b = s.boss, h = s.hero, A = L.arena, hard = 3 - b.hp, up = A.y - 7 * T;
+  b.n++;
+  if (b.mode === 'gone') return;
+  if (b.mode === 'wait') { if (h.x > A.x0 + 3 * T) { b.mode = 'perch'; b.n = 0; s.events.push({ k: 'boss' }); } return; }
+  const go = (mode) => { b.mode = mode; b.n = 0; b.fx = b.x; b.fy = b.y; };
+  if (b.hot) b.hot--;
+  else A.boxes.forEach((x, i) => { if (!b.hot && struck(h, x, A.y, 8, 50)) { b.hot = 110 + CHARGE; b.coil = i; s.events.push({ k: 'charge', x }); } });
+  const live = b.hot > 0 && b.hot <= 110, coil = A.posts[b.coil];
+  if (live && Math.abs(h.x - coil) < 18 && h.y > A.y - 4 * T) hurt(s, h.x < coil ? -1 : 1);
+  if (b.mode === 'perch') { b.dir = b.x < (A.x0 + A.x1) / 2 ? 1 : -1; if (b.n > 80 - hard * 16) { b.pass = 0; go('call'); s.events.push({ k: 'call' }); } } else if (b.mode === 'call') { if (b.n > 36 - hard * 6) go('sweep'); } else if (b.mode === 'sweep') {
+    const k = Math.min(1, b.n / (92 - hard * 10)), to = side(A, b.dir), low = Math.min(1, Math.min(k, 1 - k) / 0.24);
+    b.x = b.fx + (to - b.fx) * k; b.y = up + (A.y - 6 - up) * low * low * (3 - 2 * low);
+    if (live && Math.abs(b.x - coil) < 20 && b.y > A.y - 4 * T) { go('down'); s.events.push({ k: 'zap', x: b.x, y: b.y }); return; }
+    if (hitBy(h, b.x, b.y, 15, 32)) hurt(s, b.dir);
+    if (k === 1) { b.dir = -b.dir; if (++b.pass <= hard) { go('call'); s.events.push({ k: 'call' }); } else go('perch'); }
+  } else if (b.mode === 'down') {
+    b.y = Math.min(A.y, b.y + 6);
+    if (struck(h, b.x, b.y, 18, 34)) { b.hp--; go(b.hp ? 'up' : 'gone'); s.events.push({ k: b.hp ? 'hit' : 'beaten', x: b.x, y: b.y }); if (b.hp === 1 && s.cells.length) s.cells[s.cells.length - 1] = 0; } else if (b.n > 130) go('up');
+  } else if (b.mode === 'up') {
+    const k = Math.min(1, b.n / 46), e = k * k * (3 - 2 * k), to = side(A, b.fx < (A.x0 + A.x1) / 2 ? -1 : 1); b.x = b.fx + (to - b.fx) * e; b.y = b.fy + (up - b.fy) * e; if (k === 1) go('perch');
+  }
 }
