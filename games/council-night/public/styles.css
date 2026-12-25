@@ -611,3 +611,27 @@ body.f-std{--f-band:#103F27}
 .f-std .home .home-hero::before{max-width:min(34rem,100%,calc(22svh * 1.2))}
 @media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh,calc(22svh * 1.2))}}
 .f-std main.home{padding-top:0}
+
+/* short phones: ballots, the held card and the home buttons sit on the first screen */
+@media (max-height:760px) and (max-width:1023px){
+  .reveal-stage{--reveal-reserve:22rem}
+  .choice-pair:has(.ballot){max-width:14rem}
+  .stage>.placards{display:none}
+  .f-std .home .home-hero::before{max-width:min(100%,calc(11svh * 1.2))}
+  .f-std .home .home-hero .f-text{display:none}
+  .f-std .home .home-hero .pile>span{padding:var(--f-s2) 0}
+}
+@media (max-height:600px) and (max-width:1023px){
+  .f-std .home .home-hero .pile,.f-std .home .home-hero .f-lede{display:none}
+}
+.rcard[data-face="front"] .rcard-back{visibility:hidden}
+/* the smallest phones: less air above the move, so the table and the policies clear the pinned buttons */
+@media (max-height:600px) and (max-width:1023px){
+  .wrap.game{gap:var(--f-s2)}
+  .layout .col-main>.duo{margin-top:0;row-gap:var(--f-s2)}
+  .round{width:min(100%,calc(100svh - 17rem))}
+  .stage{gap:var(--f-s2)}
+  .stage .phase-title{font-size:var(--f-fs-xl)}
+  /* the Host's two buttons share one row */
+  .layout .sticky-act.dock{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+}
