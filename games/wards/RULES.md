@@ -30,7 +30,7 @@ The code in `public/js/core/` follows this file, and the tests in `test/` hold i
 ## Wardens
 - A warden takes a blow only while it is open. What opens it is different for each of the twelve, and is written at the top of
   its part of `core/wardens.js`.
-- Losing to one goes back to the last mat, and the warden starts afresh.
+- The door to a warden saves as a mat does. Losing to one goes back to that door, and the warden starts afresh.
 
 ## Hints
 - The hint is the first step of the shortest way on from where he stands, found by the same search that proves each lock can be solved.

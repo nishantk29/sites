@@ -28,8 +28,8 @@ export function rooms(p, s, mind) {
   if (q.do === 'wait') { if (s.L.dials[q.dial] === q.to) { next(); return {}; } if (!mind.was) { mind.was = 1; } mind.stuck = 0; const here = path(p, s.L, at, [q.x, q.y]); if (here && here.length) return go(o, ...here[0]); return go(o, q.x, q.y); }
   const target = [q.x, q.y], there = at[0] === q.x && at[1] === q.y;
   if (q.do === 'walk' || q.do === 'enter' || q.do === 'step') { if (there) { next(); return {}; } const r = path(p, s.L, at, target); if (!r) return {}; return go(o, ...r[0]); }
-  if (!there || Math.hypot(o.x - q.x, o.y - q.y) > (look(p, s.L, q.x, q.y).t?.type === 'pull' ? 0.7 : 0.32)) { if (there) return go(o, q.x, q.y); const r = path(p, s.L, at, target); if (!r) return {}; return go(o, ...r[0]); }
-  const w = WAYS[q.d];
+  if (!there || Math.hypot(o.x - q.x, o.y - q.y) > (look(p, s.L, q.x, q.y).t?.type === 'pull' ? 0.7 : mind.home ? 0.13 : 0.32)) { mind.home = there; if (there) return go(o, q.x, q.y); const r = path(p, s.L, at, target); if (!r) return {}; return go(o, ...r[0]); }
+  mind.home = false; const w = WAYS[q.d];
   if (q.do === 'push') { mind.was ??= JSON.stringify(s.L.blocks); if (JSON.stringify(s.L.blocks) !== mind.was) { next(); return {}; } return { x: w[0], y: w[1] }; }
   mind.was ??= s.deeds; if (s.deeds > mind.was) { next(); return {}; }
   if (o.d !== q.d || Math.abs(angle(o.a - q.d * Math.PI / 2)) > 0.3) return { x: w[0] * 0.5, y: w[1] * 0.5 };
@@ -55,7 +55,7 @@ function want(p, s) {
 export function fight(p, s, mind) {
   const b = s.boss, o = s.odo; if (b.dead || b.intro > 0) return {}; if (s.t % 5 && mind.act) return { ...mind.act, use: false };
   const w = want(p, s), a = toward(o, b);
-  const list = [{ x: 0, y: 0 }]; for (let k = 0; k < 16; k++) list.push({ x: Math.cos(k * Math.PI / 8), y: Math.sin(k * Math.PI / 8) }); if (s.L.tools.includes('bar')) list.push({ x: 0, y: 0, tool: true });
+  const list = [{ x: 0, y: 0 }]; for (let k = 0; k < 16; k += mind.keys ? 2 : 1) list.push({ x: Math.cos(k * Math.PI / 8), y: Math.sin(k * Math.PI / 8) }); if (s.L.tools.includes('bar')) list.push({ x: 0, y: 0, tool: true });
   let best = null; const [ax, ay, aw, ah] = p.lock.arena, tx = Math.max(ax, Math.min(ax + aw - 1, w.x)), ty = Math.max(ay, Math.min(ay + ah - 1, w.y));
   for (const m of list) { const c = clone(s); let bad = 0; for (let k = 0; k < 34; k++) { step(p, c, k < 14 ? m : m.tool ? m : { x: 0, y: 0 }); if (c.boss && c.boss.got < b.got) bad += 2; if (c.mode === 'lost') { bad += 50; break; } } const v = (s.pins - c.pins) * 20 + bad + Math.hypot(c.odo.x - tx, c.odo.y - ty) + (m.tool ? 0.6 : 0) + (mind.act && mind.act.x === m.x && mind.act.y === m.y ? -0.05 : 0); if (!best || v < best.v) best = { v, m }; }
   mind.act = best.m; const d = apart(o, b);
@@ -64,13 +64,19 @@ export function fight(p, s, mind) {
   return best.m;
 }
 
-// what it would do now: { x, y, use, tool }. mind: an empty object at the start, then its own notes
-export const hands = (p, s, mind) => ({ x: 0, y: 0, ...(s.mode !== 'play' ? {} : s.boss ? fight(p, s, mind) : rooms(p, s, mind)) });
+// what it would do now: { x, y, use, tool }. mind: an empty object at the start, then its own notes. keys: it has only
+// four arrow keys, all the way down or not at all, so a small move is a tap
+const key = (v) => (v > 0.38 ? 1 : v < -0.38 ? -1 : 0);
+export function hands(p, s, mind, keys = false) {
+  mind.keys = keys; const w = { x: 0, y: 0, ...(s.mode !== 'play' ? {} : s.boss ? fight(p, s, mind) : rooms(p, s, mind)) }, far = Math.hypot(w.x, w.y);
+  if (keys && far) { const tap = far < 0.6 && s.t % 7; w.x = tap ? 0 : key(w.x / far); w.y = tap ? 0 : key(w.y / far); }
+  return w;
+}
 
 // each: called after every step with the state and what was pressed; true stops it
-export function play(n, { most = 60 * 60 * 14, pins = 5, each } = {}) {
+export function play(n, { most = 60 * 60 * 14, pins = 5, keys = false, each } = {}) {
   const p = read(LOCKS[n - 1]), s = begin(p, { pins }), mind = {}; let k = 0, met = 0, wounds = 0, falls = 0;
-  for (; k < most && s.mode !== 'won' && !mind.lost; k++) { if (s.boss && !met) met = s.t; const h = hands(p, s, mind); step(p, s, h); if (each?.(s, h)) break; for (const e of s.events) { if (e.k === 'hurt') wounds++; if (e.k === 'lost') falls++; if (e.k === 'again') { mind.plan = null; } } if (globalThis.process?.env.TRACE && s.t % process.env.TRACE === 0) console.log(s.t, s.odo.x.toFixed(1), s.odo.y.toFixed(1), s.pins, s.boss ? `${s.boss.as || s.boss.kind} ${s.boss.hp} ${s.boss.mode} ${s.boss.t}` : JSON.stringify(mind.plan?.[0])); }
+  for (; k < most && s.mode !== 'won' && !mind.lost; k++) { if (s.boss && !met) met = s.t; const h = hands(p, s, mind, keys); step(p, s, h); if (each?.(s, h)) break; for (const e of s.events) { if (e.k === 'hurt') wounds++; if (e.k === 'lost') falls++; if (e.k === 'again') { mind.plan = null; } } if (globalThis.process?.env.TRACE && s.t % process.env.TRACE === 0) console.log(s.t, s.odo.x.toFixed(1), s.odo.y.toFixed(1), s.pins, s.boss ? `${s.boss.as || s.boss.kind} ${s.boss.hp} ${s.boss.mode} ${s.boss.t}` : JSON.stringify(mind.plan?.[0])); }
   return { name: p.lock.name, won: s.mode === 'won', time: Math.round(s.t / 60), rooms: Math.round(met / 60), wounds, falls, hp: s.boss?.hp, stuck: mind.lost, plans: mind.plans, at: tile(s.odo), next: mind.plan?.[0] };
 }
 void copy;

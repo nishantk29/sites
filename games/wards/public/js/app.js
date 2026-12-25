@@ -50,7 +50,7 @@ const screens = {
       title: 'Wards',
       tagline: 'Solve twelve great locks from the inside.',
       facts: ['1 player', `${LOCKS.length} locks`, 'Plays offline'],
-      primary: run && at(run.id) >= 0 ? { label: `Carry on at ${LOCKS[at(run.id)].name}`, act: 'resume', detail: 'From the last mat you stood on' } : { label: !begun ? 'Start' : all ? 'Play again' : `Play ${LOCKS[i].name}`, act: 'play' },
+      primary: run && at(run.id) >= 0 ? { label: 'Carry on', act: 'resume', detail: `${LOCKS[at(run.id)].name}, where you left it` } : { label: !begun ? 'Start' : all ? 'Play again' : `Play ${LOCKS[i].name}`, act: 'play' },
       secondary: [{ label: 'Choose lock', act: 'levels' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="play"]')?.addEventListener('click', () => play(i));

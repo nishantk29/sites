@@ -15,17 +15,17 @@ export function begin(p, { pins = PINS, from = null } = {}) {
   const s = {
     t: 0, mode: 'play', L: from ? thaw(p, from.L) : fresh(p), pins: pins, max: pins, seed: 7, kills: 0, turn: null, shots: [], events: [], boss: null, check: true, clock: 0, prompt: { use: null, tool: null },
     odo: { x: p.start[0], y: p.start[1], a: 0, d: 0, vx: 0, vy: 0, hurt: 0, swing: 0, guard: false, shove: 0, walk: 0, use: false, tool: false, back: 0, bx: 0, by: 0 },
-    foes: p.foes.map((f, n) => foe(f, n)), loose: p.pins.map((i) => ({ x: i % p.w, y: Math.floor(i / p.w), t: 0, keep: i })), mark: from?.mark ?? -1, seen: [], lost: 0, deeds: from?.deeds || 0, falls: from?.falls || 0,
+    foes: p.foes.map((f, n) => foe(f, n)), loose: p.pins.map((i) => ({ x: i % p.w, y: Math.floor(i / p.w), t: 0, keep: i })), mark: from?.mark ?? -1, at: from?.at || null, out: p.start, seen: [], lost: 0, deeds: from?.deeds || 0, falls: from?.falls || 0,
   };
   if (from) { s.foes = s.foes.filter((f) => !from.down.includes(f.n)); s.loose = s.loose.filter((q) => !s.L.done[`p${q.keep}`]); s.down = [...from.down]; s.seen = [...from.seen]; atMark(p, s); } else s.down = [];
   s.save = freeze(s); return s;
 }
 const foe = (f, n) => ({ ...f, n, hp: FOES[f.kind].hp, a: f.dir * Math.PI / 2, hx: f.x, hy: f.y, t: (n * 37) % 60, mode: 'wait', hurt: 0, kx: 0, ky: 0, awake: false });
 // what is kept between visits: the puzzle, who is down, and the bench to start from
-export function freeze(s) { const { grid: _g, ...L } = copy(s.L); return { L, mark: s.mark, down: [...s.down], seen: [...s.seen], deeds: s.deeds, falls: s.falls }; }
+export function freeze(s) { const { grid: _g, ...L } = copy(s.L); return { L, mark: s.mark, at: s.at, down: [...s.down], seen: [...s.seen], deeds: s.deeds, falls: s.falls }; }
 const thaw = (p, L) => ({ ...fresh(p), ...copy({ ...L, grid: null }), grid: null });
 export function atMark(p, s) {
-  let at = p.start; if (s.mark >= 0) { const q = grid(p, s.L); for (let j = 0; j < p.n; j++) if (q.from[j] === s.mark) at = [j % p.w, Math.floor(j / p.w)]; }
+  let at = s.at || p.start; if (!s.at && s.mark >= 0) { const q = grid(p, s.L); for (let j = 0; j < p.n; j++) if (q.from[j] === s.mark) at = [j % p.w, Math.floor(j / p.w)]; }
   Object.assign(s.odo, { x: at[0], y: at[1], vx: 0, vy: 0, hurt: 60, swing: 0, back: 0, guard: false }); s.pins = s.max; s.shots = []; s.boss = null; s.check = true; s.tile = null;
   for (const f of s.foes) Object.assign(f, { mode: 'wait', awake: false, hp: FOES[f.kind].hp });
 }
@@ -51,11 +51,13 @@ export function shift(p, s, e, dx, dy, r = R) {
     const a = sx ? [ex, Math.round(e.y - r + 0.01)] : [Math.round(e.x - r + 0.01), ey], b = sx ? [ex, Math.round(e.y + r - 0.01)] : [Math.round(e.x + r - 0.01), ey], A = stops(p, s, e, ...a), B = stops(p, s, e, ...b);
     if (!A && !B) { e.x = nx; e.y = ny; continue; }
     hit |= sx ? 1 : 2; const v = Math.min(0.05, Math.hypot(ax, ay));
-    if (sx) e.x = ex - sx * (0.5 + r) - sx * 0.001; else e.y = ey - sy * (0.5 + r) - sy * 0.001;
+    const to = (sx ? ex - sx * (0.5 + r + 0.001) : ey - sy * (0.5 + r + 0.001)), now = sx ? e.x : e.y; if ((to - now) * (sx || sy) >= 0) { if (sx) e.x = to; else e.y = to; } // up to it, never back from it
     if (A !== B) { const way = (A ? 1 : -1) * v, X = sx ? e.x : e.x + way, Y = sx ? e.y + way : e.y; if (![[-r, -r], [r, -r], [-r, r], [r, r]].some(([i, j]) => stops(p, s, e, Math.round(X + i), Math.round(Y + j)))) { e.x = X; e.y = Y; } }
   }
   return hit;
 }
+// something has just slid in beside this one, a drawn block or a closing gate, and overlaps it: let it out again, gently
+function ease(p, s, e, r = R) { const [x, y] = tile(e); for (const [dx, dy] of WAYS) { const over = (dx ? (e.x - x) * dx : (e.y - y) * dy) + r - 0.5; if (over > 0.004 && stops(p, s, e, x + dx, y + dy)) { const v = Math.min(0.05, over); e.x -= dx * v; e.y -= dy * v; } } }
 const sees = (p, s, a, b) => { const n = Math.ceil(apart(a, b) * 3); for (let k = 1; k < n; k++) { const x = Math.round(a.x + (b.x - a.x) * k / n), y = Math.round(a.y + (b.y - a.y) * k / n), c = look(p, s.L, x, y); if ((c.kind !== 'void' && shut(p, s.L, c)) || blockAt(s.L, x, y) >= 0) return false; } return true; };
 
 // ---- hurting Odo. from: where the blow comes from. Gives back 'guard' if the bar took it.
@@ -156,6 +158,7 @@ export function step(p, s, hands) {
   const speed = WALK * (o.guard ? 0.5 : 1) * (o.swing > 6 ? 0.35 : 1) * (s.boss?.slow?.(s) || 1);
   if (m > 0.18 && !o.guard && o.swing < 8) { o.a += angle(Math.atan2(my, mx) - o.a) * 0.45; const near = ((Math.round(Math.atan2(my, mx) / (Math.PI / 2)) % 4) + 4) % 4; if (Math.abs(angle(Math.atan2(my, mx) - o.d * Math.PI / 2)) > 0.9) o.d = near; }
   if (o.back > 0) { o.back--; shift(p, s, o, o.bx, o.by); o.bx *= 0.88; o.by *= 0.88; } else if (m > 0.18) { const x = o.x, y = o.y; shift(p, s, o, mx * speed, my * speed); o.walk += Math.hypot(o.x - x, o.y - y); }
+  ease(p, s, o);
   const [hx, hy] = tile(o), on = look(p, L, hx, hy), q = pull(p, L, on); if (q >= 0) { const across = m > 0.3 && Math.abs(WAYS[q][0] ? my : mx) > Math.abs(WAYS[q][0] ? mx : my), v = across ? 0.012 : 0.078; shift(p, s, o, WAYS[q][0] * v, WAYS[q][1] * v); if (s.t % 20 === 0) s.events.push({ k: 'drag' }); }
   // leaning on a block
   const lean = m > 0.6 && Math.max(Math.abs(mx), Math.abs(my)) > 0.8 * Math.min(1, m) ? o.d : -1, n = lean >= 0 && !s.boss ? pushes(p, L, hx, hy, lean) : -1, close = n >= 0 && Math.abs((WAYS[lean][0] ? o.x - L.blocks[n].x : o.y - L.blocks[n].y)) < 0.84 && Math.abs(WAYS[lean][0] ? o.y - hy : o.x - hx) < 0.36;
@@ -173,8 +176,9 @@ export function step(p, s, hands) {
   if (key !== s.tile) {
     s.tile = key; s.check = true; const [x, y] = tile(o), c = look(p, L, x, y);
     for (const e of enter(p, L, x, y)) { s.events.push({ k: e.say, x, y, ...e }); if (e.dial) change(p, s, e.dial); }
-    if (c.kind === 'bench' && s.mode === 'play' && !s.boss) { s.events.push({ k: 'bench', x, y, news: s.mark !== c.i || s.pins < s.max }); s.mark = c.i; s.pins = s.max; s.save = freeze(s); }
-    if (!s.boss && inArena(p, x, y, p.lock.keeper ? 0 : 1)) { L.bar = null; L.grid = null; wake(p, s); }
+    if (c.kind === 'bench' && s.mode === 'play' && !s.boss) { s.events.push({ k: 'bench', x, y, news: s.mark !== c.i || s.pins < s.max }); s.mark = c.i; s.at = null; s.pins = s.max; s.save = freeze(s); }
+    if (!inArena(p, x, y, 0)) s.out = [x, y]; // the warden's door saves too, so that losing to it never means the whole lock again
+    else if (!s.boss && inArena(p, x, y, p.lock.keeper ? 0 : 1)) { s.at = s.out; s.save = freeze(s); s.events.push({ k: 'door' }); L.bar = null; L.grid = null; wake(p, s); }
   }
   if (s.check && s.mode === 'play' && !s.boss) { s.check = false; const w = wants(p, L, tile(o)); if (w) { s.events.push({ k: w[1] ? 'press' : 'release', dial: w[0] }); change(p, s, [w]); } }
   s.loose = s.loose.filter((l) => { l.t++; if (apart(l, o) > 0.6 || s.pins >= s.max) return l.keep !== undefined || l.t < 900; s.pins++; if (l.keep !== undefined) L.done[`p${l.keep}`] = 1; s.events.push({ k: 'pin', x: l.x, y: l.y }); return false; });

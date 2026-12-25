@@ -29,6 +29,10 @@ test('a blow costs one pin, then nothing for a moment; with none left he wakes a
   s.L.coins = 1; s.L.done[p.labels[0]] = 1; let falls = 0; while (!falls && k++ < 6000) { step(p, s, still); if (s.events.some((e) => e.k === 'again')) falls++; }
   assert.equal(falls, 1); assert.equal(s.pins, 5); assert.equal(s.L.coins, 1); assert.equal(s.L.done[p.labels[0]], 1); assert.ok(apart(s.odo, { x: p.start[0], y: p.start[1] }) < 0.01);
 });
+test('a block drawn up against him lets him out sideways, and never through a wall', () => {
+  const p = lock('magnet'), s = begin(p); s.foes = []; Object.assign(s.odo, { x: 9.72, y: 17.91 }); s.L.blocks[1] = { ...s.L.blocks[1], x: 9, y: 18 }; s.L.grid = null;
+  run(p, s, { y: -1 }, 1); assert.ok(s.odo.y < 18, String(s.odo.y)); run(p, s, { y: 1 }, 30); assert.ok(s.odo.y < 18.3); assert.ok(s.odo.x > 9.77, String(s.odo.x));
+});
 test('a mat saves the lock, and going back puts every part where it was', () => {
   const p = lock('latch'), s = begin(p); const kept = JSON.stringify(freeze(s).L.dials); dial(p, s.L, 'bar', 1, [2, 2]); assert.notEqual(JSON.stringify(s.L.dials), kept);
   const n = rewind(p, s); assert.equal(JSON.stringify(n.L.dials), kept); const again = begin(p, { from: JSON.parse(JSON.stringify(s.save)) }); assert.equal(JSON.stringify(again.L.dials), kept);

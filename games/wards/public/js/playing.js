@@ -20,6 +20,7 @@ export const h = (tag, attrs = {}, ...kids) => {
 const picture = (cls, box, body) => { const s = h('span', { class: cls, 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="${box}" focusable="false">${body}</svg>`; return s; };
 const KEY = '<circle cx="7" cy="8" r="4.500" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10.500 11.500 20 21M16 17l3-3M19.500 20.500l2.500-2.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
 const PIN = '<path d="M5 1h6v3l2 2v7l-2 2v8l-3 3-3-3v-8l-2-2V6l2-2z" fill="currentColor"/>';
+const TAG = '<path d="M3 8.500 9 3h11.500v18H9l-6-5.500z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><circle cx="9.500" cy="12" r="1.900" fill="currentColor"/>';
 export const keyMark = () => picture('wd-key', '0 0 24 24', KEY);
 export const clock = (steps) => { const s = Math.floor(steps / 60); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
@@ -27,7 +28,7 @@ export const clock = (steps) => { const s = Math.floor(steps / 60); return `${Ma
 export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, sound, calm, bench = '', on }) {
   const p = read(lock), kept = progress.of(lock.id), canvas = h('canvas', { class: 'wd-view', role: 'img', 'aria-label': `${lock.name}, seen from above` }), field = h('div', { class: 'wd-field' });
   const stick = h('div', { class: 'wd-stick', hidden: true, 'aria-hidden': 'true' }, h('i'));
-  const hud = { pins: h('span', { class: 'wd-pins', role: 'img' }), small: h('span', { class: 'wd-count wd-small', hidden: true }, keyMark(), h('span')), found: h('span', { class: 'wd-count' }, h('span')) };
+  const hud = { pins: h('span', { class: 'wd-pins', role: 'img' }), small: h('span', { class: 'wd-count wd-small', hidden: true }, keyMark(), h('span')), found: h('span', { class: 'wd-count', role: 'img' }, picture('wd-key', '0 0 24 24', TAG), h('span')) };
   const bar = h('div', { class: 'wd-hud' }, hud.pins, hud.small, hud.found);
   const icon = (d) => picture('wd-icon', '0 0 24 24', `<path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`);
   const corner = h('div', { class: 'wd-corner' }, h('button', { class: 'wd-small-btn', type: 'button', 'aria-label': 'Hint', onclick: () => hint() }, icon('M8.500 9a3.500 3.500 0 1 1 5.500 2.800c-1.300.9-2 1.600-2 3.200M12 19.500h.01')), h('button', { class: 'wd-small-btn', type: 'button', 'aria-label': 'Pause', onclick: () => pause() }, icon('M8 5v14M16 5v14')));
@@ -81,8 +82,9 @@ export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, s
       if (e.k === 'tool') say(`${TOOLS[e.tool][0]}. ${TOOLS[e.tool][1]}`, 460);
       if (e.k === 'coin') say('A small key. It opens any one clasp.', 200);
       if (e.k === 'bench') { progress.stop(lock.id, s.save, played); if (s.t > 60 && e.news) say('Saved. Your pins are back.', 130); check(s.save); }
+      if (e.k === 'door') { checker?.terminate(); checker = null; good = s.save; progress.stop(lock.id, s.save, played); }
       if (e.k === 'warden') { title.querySelector('h1').textContent = WARDENS[e.kind].name; title.querySelector('p').textContent = WARDENS[e.kind].line; delete title.dataset.gone; ended = 0; sound.mood(1); foe.hidden = false; }
-      if (e.k === 'lost') { if (s.boss) beaten++; } if (e.k === 'again') { sound.mood(0); foe.hidden = true; say(beaten ? TIPS[lock.warden] : 'Back to the last mat. What you found, you keep.', 420); }
+      if (e.k === 'lost') { if (s.boss) beaten++; } if (e.k === 'again') { sound.mood(0); foe.hidden = true; say(beaten ? TIPS[lock.warden] : 'Back at the last mat. What you found, you keep.', 420); }
       if (e.k === 'spelled') say('That’s the word. The door is open.', 200);
       if (['turn', 'lever', 'cut', 'clasp', 'press', 'push', 'enter', 'tool', 'light', 'file', 'wedge', 'again'].includes(e.k)) stage.point(null);
       if (e.k === 'won') { state = 'won'; progress.finish(lock.id, played, s.falls); sound.finish(); for (const el of [bar, corner, pad, sign, foe]) el.hidden = true; stick.hidden = true; }
@@ -101,8 +103,8 @@ export function makePlay({ lock, from, time0 = 0, next, ending = '', progress, s
   function clue() { const f = lock.fields?.find((q) => { const [a, b, w, g] = q.box; return s.odo.x > a - 3.2 && s.odo.x < a + w + 2.2 && s.odo.y > b - 2.2 && s.odo.y < b + g + 2.2; }); if (f && !s.L.dials[f.dial]) return `${lock.clues[f.dial]} ${[...f.word].map((c, i) => (i < s.L.word ? c : '_')).join(' ')}`; if (s.boss?.word && s.boss.mode !== 'open' && !s.boss.intro) return `Spell ${[...s.boss.word].map((c, i) => (i < s.boss.got ? c : c.toLowerCase())).join(' ')}`; return ''; }
   function tell() {
     set('pins', `${s.pins}/${s.max}`, () => { hud.pins.replaceChildren(...Array.from({ length: s.max }, (_, i) => { const q = picture('wd-pin', '0 0 16 27', PIN); q.toggleAttribute('data-out', i >= s.pins); return q; })); hud.pins.setAttribute('aria-label', `${s.pins} of ${s.max} pins left`); bar.toggleAttribute('data-low', s.pins === 1); bar.toggleAttribute('data-many', s.max > 5); });
-    set('small', s.L.coins, (n) => { hud.small.hidden = !n; hud.small.lastElementChild.textContent = n; hud.small.setAttribute('aria-label', `${n} small ${n === 1 ? 'key' : 'keys'}`); });
-    set('found', kept.keys.length, (n) => { hud.found.firstElementChild.textContent = `Labels ${n} of 3`; });
+    set('small', s.L.coins, (n) => { hud.small.hidden = !n; hud.small.lastElementChild.textContent = n; hud.small.setAttribute('role', 'img'); hud.small.setAttribute('aria-label', `${n} small ${n === 1 ? 'key' : 'keys'}`); });
+    set('found', kept.keys.length, (n) => { hud.found.lastElementChild.textContent = `${n} of 3`; hud.found.setAttribute('aria-label', `${n} of 3 labelled keys found`); });
     const arm = s.L.tools.includes('bar') && !s.L.bar, names = KEYS[hands]; set('use', `${s.prompt.use?.word || 'Strike'}/${names[0]}`, () => { buttons.use.firstElementChild.textContent = s.prompt.use?.word || 'Strike'; buttons.use.lastElementChild.textContent = names[0]; buttons.use.toggleAttribute('data-live', !!s.prompt.use); });
     set('tool', `${s.prompt.tool?.word || (arm ? 'Guard' : '')}/${names[1]}/${s.L.tools.length}`, () => { buttons.tool.hidden = s.L.tools.length < 2; buttons.tool.firstElementChild.textContent = s.prompt.tool?.word || (arm ? 'Guard' : 'Tool'); buttons.tool.lastElementChild.textContent = names[1]; buttons.tool.toggleAttribute('data-live', !!s.prompt.tool); });
     if (s.boss) set('foe', `${s.boss.hp}/${s.boss.kind}`, () => { foe.firstElementChild.textContent = WARDENS[s.boss.kind].name; foe.lastElementChild.replaceChildren(...Array.from({ length: s.boss.max }, (_, i) => h('i', { 'data-out': i >= s.boss.hp }))); foe.lastElementChild.setAttribute('aria-label', `${s.boss.hp} of ${s.boss.max} left`); });

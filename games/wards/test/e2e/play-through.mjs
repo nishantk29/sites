@@ -33,7 +33,7 @@ async function player(touch) {
   window.turns = (n) => {
     const g = window.wards; if (of !== g) { of = g; mind = {}; thumb = false; down.clear(); press.use = press.tool = false; } const field = document.querySelector('.wd-field');
     for (let i = 0; i < n && g.state === 'play'; i++) {
-      const w = hands(g.p, g.s, mind);
+      const w = hands(g.p, g.s, mind, !touch);
       if (touch) {
         const go = Math.hypot(w.x, w.y) > 0.02; if (go && !thumb) { point(field, 'pointerdown', 100, 500, 1); thumb = true; } if (go) point(field, 'pointermove', 100 + w.x * 46, 500 + w.y * 46, 1); if (!go && thumb) { point(field, 'pointerup', 100, 500, 1); thumb = false; }
         for (const [k, id] of [['use', 2], ['tool', 3]]) if (!!w[k] !== press[k]) { press[k] = !!w[k]; point(document.querySelector(`[data-press="${k}"]`), press[k] ? 'pointerdown' : 'pointerup', 300, 700, id); }
@@ -60,11 +60,11 @@ async function whole(name, size, touch) {
   await page.goto(URL0); await page.reload(); assert.deepEqual(await read(), before); assert.ok(CHOSEN.every((L) => before.levels[L.id].done));
   await press('[data-act="levels"]'); await page.waitForSelector('.wd-route'); assert.equal(await page.locator('.wd-stop:not([disabled])').count(), Math.min(LOCKS.length, FIRST + CHOSEN.length + 1)); await shot('locks-after-reload');
 
-  // Closed in the middle of a lock: the front page offers the last mat, and that is where Odo stands. The hint works there.
+  // Closed in the middle of a lock: the front page offers the last mat or door, and that is where Odo stands. The hint works there.
   await page.goto(`${URL0}?bench=step`); await page.evaluate(player, touch); await press('[data-act="levels"]'); const first = page.locator('.wd-stop').nth(FIRST); await (touch ? first.tap() : first.click());
-  let at = null; for (let k = 0; k < 400 && !at; k++) at = await page.evaluate(() => { window.turns(20); const { s } = window.wards; return s.mark >= 0 && !s.boss ? [s.mark, JSON.stringify(s.save.L.dials)] : null; });
-  assert.ok(at, 'reached a mat'); await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]');
-  assert.deepEqual(await page.evaluate(() => [window.wards.s.mark, JSON.stringify(window.wards.s.L.dials)]), at);
+  let at = null; for (let k = 0; k < 400 && !at; k++) at = await page.evaluate(() => { window.turns(20); const { s } = window.wards; return s.mark >= 0 || s.at ? [s.mark, s.at, JSON.stringify(s.save.L.dials)] : null; });
+  assert.ok(at, 'reached a mat or a door'); await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]');
+  assert.deepEqual(await page.evaluate(() => [window.wards.s.mark, window.wards.s.at, JSON.stringify(window.wards.s.L.dials)]), at);
   await page.evaluate(() => window.wards.step(200)); await press('[aria-label="Hint"]'); await page.waitForFunction(() => { window.wards.step(1, false); const w = document.querySelector('.wd-sign').textContent; return w && w !== 'Thinking' && !w.startsWith('Saved'); }, null, { timeout: 30000 });
   console.log(`${name}: the hint says "${await page.textContent('.wd-sign')}"`); await page.evaluate(() => window.wards.step(20)); await shot('hint');
   assert.deepEqual(faults, []); await context.close(); console.log(`${name}: progress and mat kept after a reload`);
