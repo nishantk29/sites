@@ -34,7 +34,7 @@ vec3 lit(vec3 c, vec3 p) {
   for (int i = 0; i < uFires; i++) {
     vec3 d = p - vec3(uFire[i].x, 1.0, uFire[i].y);
     float k = uFire[i].z * exp(-dot(d, d) / (uFire[i].w * uFire[i].w));
-    o += (c * vec3(1.15, 0.62, 0.25) + vec3(0.10, 0.03, 0.0)) * k * mix(0.12, 1.0, uNight);
+    o += (c * vec3(1.15, 0.62, 0.25) + vec3(0.10, 0.03, 0.0)) * k * mix(0.05, 1.0, uNight);
   }
   return o;
 }
@@ -225,7 +225,10 @@ void main() {
   float r = length(vQ), age = vHow.x, kind = vHow.z;
   vec2 q = vQ * 1.7 + vHow.y * 19.0;
   float lump = noise(q * 1.6) * 0.6 + noise(q * 3.4) * 0.4;
-  float body = 1.0 - r * 1.12 + (lump - 0.5) * 0.75;
+  bool fire = kind > 2.5 && kind < 3.5;
+  // A flame is a tongue: broad at the foot, drawn up to a point, pale inside and red at the edge.
+  if (fire) r = length(vec2(vQ.x * (1.4 + 2.6 * max(0.0, vQ.y + 0.25)) + (lump - 0.5) * 0.9, vQ.y * 0.82));
+  float body = 1.0 - r * 1.12 + (lump - 0.5) * (fire ? 0.35 : 0.75);
   if (body < 0.16 + smoothstep(0.35, 1.0, age) * 0.75) discard;
   float up = dot(vQ, normalize(vec2(-0.6, 0.8))) + (lump - 0.5) * 1.5;
   vec3 hi = vec3(0.95, 0.92, 0.82), mid = vec3(0.78, 0.76, 0.69), lo = vec3(0.52, 0.52, 0.51);
@@ -236,6 +239,7 @@ void main() {
   float curl = smoothstep(0.46, 0.5, fract(lump * 3.0 + r * 1.2)) * smoothstep(0.62, 0.52, fract(lump * 3.0 + r * 1.2));
   vec3 c = mix(lo, mid, smoothstep(-0.55, 0.0, up)); c = mix(c, hi, smoothstep(0.0, 0.5, up));
   c = mix(c, lo, curl * 0.35);
+  if (fire) { float core = 1.0 - r + (lump - 0.5) * 0.4 - vQ.y * 0.25; c = mix(lo, mid, smoothstep(0.12, 0.3, core)); c = mix(c, hi, smoothstep(0.42, 0.66, core)); }
   oColour = vec4(kind > 2.5 && kind < 3.5 ? c : lit(c, vP), 1.0);
   oForm = vec4(0.5, 0.5, 0.35, 0.6);
 }`;

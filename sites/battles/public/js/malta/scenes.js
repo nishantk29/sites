@@ -7,7 +7,7 @@ import { BOAT, TALL } from './crowd.js';
 import { chance, clamp, ease, rgb, set } from './tools.js';
 import { rng } from '../engine/timeline.js';
 
-const LINEN = set('#e4d6b5', '#cdb88e', '#efe3c4', '#b7a27a'), CLOTH = set('#a6452f', '#52738a', '#6f8455', '#cf9b41', '#7d4b56'), TRIM = set('#a6452f', '#5b7c93', '#6f8455', '#cf9b41'), RED = set('#ad3d2b', '#98352a', '#443a38'), STEEL = rgb('#9aa1a3');
+const LINEN = set('#e4d6b5', '#cdb88e', '#efe3c4', '#b7a27a'), CLOTH = set('#a6452f', '#52738a', '#6f8455', '#cf9b41', '#7d4b56'), TRIM = set('#a6452f', '#5b7c93', '#6f8455', '#cf9b41'), RED = set('#ad3d2b', '#98352a', '#443a38'), STEEL = rgb('#9aa1a3'), BLUE = set('#3f6f96', '#487ba1');
 
 /** A way people walk, over and over: gives each a place, a facing and a stride that matches the ground covered. */
 function road(points) {
@@ -18,7 +18,7 @@ const ROADS = {
   farms: road([[52, 41], [46, 32], [40.5, 25.5], [37.6, 21.2], [36.6, 18]]), farms2: road([[24, 38], [31, 29], [35.4, 23], [36.4, 18]]),
   birgu: road([[36, 13.6], [39.2, 15.6], [43, 14.8], [45.4, 14.6]]), birguBack: road([[45.2, 13.6], [42, 13.4], [37, 14.2]]), senglea: road([[20.6, 18], [21.6, 21.8], [25.4, 22.4]]), sengleaBack: road([[26, 21.6], [22.4, 20.4], [19.4, 17]]),
   haul: road([[-13, -16.5], [-5, -21.5], [3, -28], [9, -32.6], [12, -34.6]]), water: road([[-20, -9], [-9, -20], [0, -27.4], [7, -32]]), marsa: road([[-64, 47], [-50, 52.5], [-38, 49], [-29, 55]]), marsa2: road([[-34, 58], [-44, 55], [-55, 55.5]]),
-  away: road([[27, 36.5], [22, 43], [10, 47], [-6, 53]]), away2: road([[44, 47], [32, 44], [18, 47], [4, 52]]), siege: road([[40, 50], [34, 42], [29, 38.5]]),
+  away: road([[27, 36.5], [22, 43], [10, 47], [-6, 53]]), away2: road([[44, 47], [32, 44], [18, 47], [4, 52]]), mine: road([[53, 31], [49.4, 25], [46.9, 20.4]]), siege: road([[40, 50], [34, 42], [29, 38.5]]),
 };
 
 export function makeScenes(cast) {
@@ -67,7 +67,7 @@ export function makeScenes(cast) {
       if (burn === null && last && t > last[0]) burn = last;
       if (burn && t > burn[0] + q.late * 2) {
         const a = (t - burn[0] - q.late * 2) / (burn[1] - burn[0]), hot = clamp(a * 6) * clamp((1 - a) * 3);
-        blaze(q.x, q.y + q.size * 0.32, q.z, q.size * 0.6, clock, chance(q.id, 3), hot); gone = 1 - ease((a - 0.1) * 2.2) * 0.86; if (a > 1.4) gone = 0;
+        blaze(q.x, q.y + q.size * 0.1, q.z + q.size * 0.2, Math.min(2, q.size * 0.6), clock, chance(q.id, 3), hot); gone = 1 - ease((a - 0.1) * 2.2) * 0.86; if (a > 1.4) gone = 0;
         if (a > 0.3) prop('scar', q.x, q.y + 0.09, q.z, q.turn, q.size * 1.2 * ease((a - 0.3) * 3), {});
       }
       if (up * gone > 0.01) prop(q.kind, q.x, q.y, q.z, q.turn, q.size, { a: gone < 0.5 ? rgb('#5b4334') : q.trim, tall: up * gone });
@@ -139,6 +139,13 @@ export function makeScenes(cast) {
     if (t > 15 && t < 27) { train(ROADS.haul, (t - 14) * 1.5 + 9, 3, 8.2, clock, ease((t - 15) / 1)); line(ROADS.water, 8, 0.9, folk(['mason', 'mule', 'volunteer', 'water']), clock, ease((t - 16) / 1)); }
     if (t > 76 && t < 110) line(ROADS.siege, 8, 0.8, folk(['mason', 'mule', 'volunteer', 'ox']), clock);
     if (t > 134.4 && t < 149) { train(ROADS.away, (t - 133.4) * 1.5 + 3, 3, 8.4, clock, 1); line(ROADS.away2, 14, 1.3, folk(['volunteer', 'mule', 'volunteer', 'camel', 'mason', 'sipahi']), clock); }
+    if (t > 116.5 && t < 124) { // before the mine at Castile: earth and powder go forward, and marksmen keep heads down on the wall
+      const k = ease((t - 116.5) / 1) * (1 - ease((t - 121.6) / 1.2)); line(ROADS.mine, 11, 0.8, folk(['mason', 'hand', 'mason', 'mule', 'volunteer']), clock, k);
+      for (let i = 0; i < 9; i++) {
+        const x = 40.6 + i * 1.18, z = 24.6 - Math.sin(i * 0.35) * 1.4, y = heightAt(x, z), shot = (clock + i * 1.7) % 4.6, turn = 0.25 + (chance(i, 2) - 0.5) * 0.5, blue = i % 3 > 0;
+        prop('gabion', x, y - 0.05, z - 0.95, i, 1.45 * k); man(blue ? 'janissary' : 'corsair', x + 0.3, y, z, turn, TALL * k, blue ? (shot < 2.8 ? DO.load : DO.aim) : DO.sit, clock * 4.5 + i, 0, { a: blue ? BLUE[i % 2] : CLOTH[4], b: CLOTH[3], own: chance(i, 6) }); if (blue && shot > 3 && k > 0.8) cast.shot(x + 0.3, y + TALL * 0.86, z, turn, shot - 3, i, TALL);
+      }
+    }
     if (t > TOWER.from && t < 143) {
       const u = ease((t - TOWER.from) / (TOWER.hit - TOWER.from - 1)), x = TOWER.start[0] + (TOWER.end[0] - TOWER.start[0]) * u, z = TOWER.start[1] + (TOWER.end[1] - TOWER.start[1]) * u, fall = ease((t - TOWER.hit) / 1.4), y = heightAt(x, z), turn = -0.62 + 0.3 * u, k = ease((t - TOWER.from) / 1) * (1 - ease((t - 141) / 2)), fx = Math.sin(turn), fz = -Math.cos(turn);
       prop('tower', x, y, z, turn, 1.75 * k, { tilt: fall * 1.25 + Math.sin(clock * 2) * 0.008 * (1 - u), tall: 1 - fall * 0.35 });

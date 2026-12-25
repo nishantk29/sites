@@ -145,7 +145,7 @@ export function create(canvas, army) {
     // A fire that leans and licks, with dark smoke trailing off it.
     blaze(x, y, z, size, at, seed, strength = 1) {
       if (strength <= 0.01) return;
-      for (let k = 0; k < 8; k++) { const a = (at * 0.9 + k / 8 + seed) % 1; cast.puff(x + (chance(seed, k) - 0.5) * size * 1.3 + a * a * size * 0.4, y + a * size * 1.35, z + (chance(seed, k + 5) - 0.5) * size * 0.6, size * 0.46 * (1 - a * 0.55) * strength, a * 0.8, seed + k, 'flame'); }
+      for (let k = 0; k < 9; k++) { const a = (at * (0.7 + (k % 3) * 0.16) + k / 9 + seed) % 1; cast.puff(x + (chance(seed, k) - 0.5) * size * 1.5 + a * a * size * 0.4, y + size * 0.25 + a * size * 0.95, z + (chance(seed, k + 5) - 0.3) * size * 0.9, size * (0.78 - a * 0.5) * strength, a * 0.62, seed + k, 'flame'); }
       for (let k = 0; k < 9; k++) { const a = (at * 0.13 + k / 9 + seed) % 1; cast.puff(x + a * a * size * 2.6 + a * size, y + size * 1.1 + a * size * 3.6, z - a * size * 1.2, size * (0.5 + a * 0.95) * strength, 0.1 + a * 0.9, seed + k * 1.7, 'dark'); }
       cast.glow(x, z, 0.9 * strength, size * 4);
     },
