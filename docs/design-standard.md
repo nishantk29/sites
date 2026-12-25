@@ -105,6 +105,17 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 
 - **A site's own chrome (2026-12-22).** A site listed with `"chrome": "own"` in `scripts/site-identity.json` draws its own top bar and footer, so sites need not look alike. It keeps the two elements and their classes (`header.nk-top`, `footer.nk-foot`), the theme button (or, with `"themeOn"`, a link to that settings page), the help link, the Credits link and the "Made by hatethespurs" link. `scripts/foundation-check.mjs` checks those. Add a site only on an owner ask.
 
+## Glass (sites)
+
+Nishant picked "Glass, a different kind per site" on 2026-12-25. Sites move to it one at a time; games are not part of it. A site has it when it holds `public/ds/css/glass.css`.
+
+- **Shared** (`packages/nk-design-system/css/glass.css` and `js/glass.js`, copied by `npm run sync-ds`): sizes, the menu, focus, the "Solid header" choice, the plain version for reduced transparency, more contrast and forced colours, and the drawing. The name and the menu are two pieces, 48px tall. `glass.js` gives the site's own pictures to WebGL and bends them there, because Safari cannot bend what is behind an element (`backdrop-filter: url()` is Chromium only). Words never pass behind the glass; they fade into the page's ground first, so no browser blur is used.
+- **Each site's own** (its `glass.css` and `glass.js`): the kind of glass, its shape and colour, and the picture that ends the page. NYC Trains has glazed tile and sidewalk lenses; Battles has cut stones and a crystal bowl. Never reuse one site's kind on another.
+- **Bar or over.** Pages that open with words keep a 56px bar in the page's own ground. `<body data-glass="over">` is for a page whose picture runs up to the top of the screen; the glass floats on it.
+- **Footer.** `footer({ name })` puts the site's name above the row; the site's script adds the picture (`.nk-foot__art`), which draws only while it is on screen and fetches nothing until the end of the page is near.
+- **Cost.** Scrolling copies nothing. Over words the glass is not redrawn. When frames run late the glass and the pictures under it are drawn less often, so the scroll itself stays smooth.
+- **Proof.** `scripts/glass.test.mjs` holds the parts together. `node scripts/glass.e2e.mjs <site>` measures the lettering's ground over the whole front page in WebKit and Chromium (4.5:1 or better) and the solid version; run it after changing a site's glass or its art.
+
 ## Light and dark
 
 Every game and site follows the system setting (`prefers-color-scheme`) until the visitor taps the one shared sun/moon button in the top bar. Source: `packages/foundation/theme.mjs`.

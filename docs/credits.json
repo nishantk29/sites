@@ -1338,6 +1338,9 @@
      "files": [
       "public/fonts/noto-latin.woff2",
       "public/fonts/noto-latin-more.woff2",
+      "public/fonts/noto-cyrillic.woff2",
+      "public/fonts/noto-vietnamese.woff2",
+      "public/fonts/names-ru.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     },
@@ -1391,6 +1394,16 @@
      "files": [
       "public/fonts/noto-bengali.woff2",
       "public/fonts/names-bn.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Telugu (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/telugu",
+     "files": [
+      "public/fonts/noto-telugu.woff2",
+      "public/fonts/names-te.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     },
