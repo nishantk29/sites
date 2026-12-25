@@ -40,7 +40,7 @@ export function makeScenes(army, cast) {
     // Hannibal rode with the centre (Polybius 3.114): a white horse, a purple cloak, two standards beside him.
     const c = poseAt(by.centre.keys, t), back = c.z + c.d / 2 + 2.6 - c.b * 0.85, moved = Math.hypot(c.z - poseAt(by.centre.keys, t - 0.5).z) * 2;
     cast.put('general', c.x + 1, 0, back, Math.PI + Math.sin(clock * 0.3) * 0.15, 2.05, DO.beast, t * 3, clamp(moved), P.purple, 0, P.white, 0.3);
-    for (const s of [-1, 1]) { cast.put('banner', c.x + 1 + s * 2.3, 0, back + 0.5, 0, 4.4, DO.stand, 0, 0, s > 0 ? P.purple : P.teal, 0, NONE, 0.4 + s * 0.2); cast.put('gaul', c.x + 1 + s * 2.3, 0, back + 0.95, Math.PI, 1.75, DO.stand, 0, 0, P.purple, 0, P.ochre, 0.5 + s * 0.3); }
+    for (const s of [-1, 1]) { cast.put('banner', c.x + 1 + s * 2.9, 0, back + 0.5, 0, 3.1, DO.stand, 0, 0, s > 0 ? P.purple : P.teal, 0, NONE, 0.4 + s * 0.2); cast.put('gaul', c.x + 1 + s * 2.9, 0, back + 0.95, Math.PI, 1.75, DO.stand, 0, 0, P.purple, 0, P.ochre, 0.5 + s * 0.3); }
     // The dog of the house, set in the border as Roman floors have him, watching.
     cast.put('dog', 26, 0, 77.5, 2.5 + Math.sin(clock * 0.4) * 0.2, 2.6, DO.beast, 0, 0, NONE, 0, NONE, 0.3);
     // Birds turn over the field, and come lower when it is over.
