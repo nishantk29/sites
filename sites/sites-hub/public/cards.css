@@ -44,13 +44,13 @@
 :root[data-theme="dark"] .site--phonehelp .site__art,:root[data-theme="dark"] .jump--phonehelp .jump__art{content:url("/art/cards/phonehelp-dark.webp")}
 :root[data-theme="dark"] .site--overtheline .site__art,:root[data-theme="dark"] .jump--overtheline .jump__art{content:url("/art/cards/overtheline-dark.webp")}
 .site--receipts .site__name{font-family:"receipts name","Source Serif 4", "Iowan Old Style", Georgia, serif;font-weight:700;font-style:italic}
-.site--nyctrains .site__name{font-family:"nyctrains name","Chau Philomene One", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;font-weight:700;font-style:normal}
+.site--nyctrains .site__name{font-family:"nyctrains name","Righteous", "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;font-weight:700;font-style:normal}
 .site--reelmap .site__name{font-family:"reelmap name",'Big Shoulders', 'Avenir Next Condensed', 'Arial Narrow', 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;font-weight:700;font-style:normal}
 .site--phonehelp .site__name{font-family:"phonehelp name","Phone Help","Phone Help Arabic",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--manuals .site__name{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-style:normal}
 .site--power .site__name{font-family:"power name","Archivo",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--health .site__name{font-family:"health name","Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-style:normal}
-.site--gamenight .site__name{font-family:"gamenight name","Geist",system-ui,sans-serif;font-weight:700;font-style:normal}
+.site--gamenight .site__name{font-family:"gamenight name","Unbounded","Rubik",system-ui,sans-serif;font-weight:700;font-style:normal}
 .site--battles .site__name{font-family:"battles name","ZCOOL XiaoWei", Literata, serif;font-weight:400;font-style:normal}
 .site--overtheline .site__name{font-family:"overtheline name","Anybody","Arial Narrow",system-ui,sans-serif;font-weight:900;font-style:normal}
 .home .nk-foot__in::before{background-image:url("/art/cards/stripe.svg")}
