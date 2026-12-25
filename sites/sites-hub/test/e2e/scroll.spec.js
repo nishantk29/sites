@@ -136,6 +136,7 @@ test('the pick button is whole on the first screen, above the dots bar', async (
 
 test('at the very end the last site still shows its whole name under its picture', async ({ page }) => {
   // This browser cannot draw in 3D, so the drawing is left out and only the page around it is tested.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => ({}); });
   await page.route('**/stage-3d.js', (route) => route.fulfill({ contentType: 'text/javascript', body: 'export const mount = (canvas, sections, { show }) => show();' }));
   for (const [width, height] of [[430, 739], [375, 548], [820, 1106]]) {

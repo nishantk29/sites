@@ -29,6 +29,11 @@ export const quietNames = (field = document.getElementById('field')) => {
   if (innerWidth < 600 || field.clientWidth < field.clientHeight * 0.9) { document.getElementById('names').checked = false; quieted = true; }
 };
 
+// Chinese and Japanese put no spaces between words, so splitting on spaces would rush a translated page.
+export const countWords = (text, lang = 'en') => (lang.startsWith('en')
+  ? text.split(/\s+/).filter(Boolean).length
+  : [...new Intl.Segmenter(lang, { granularity: 'word' }).segment(text)].filter((s) => s.isWordLike).length);
+
 // A page may open with who, where, when and why (elements marked data-opening). They stand in the first step only, in place of
 // its "why it worked" line, which belongs to the end of the step. Returns what to call with the step number each time it changes.
 // quiet: the page started with the names off (a phone); the opening turns them on until the battle starts.
@@ -81,7 +86,7 @@ export function readAlong({ player, chapters }) {
     // The words change in the same frame; count them two frames on.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!holding) return;
-      const words = [...document.querySelectorAll('.theatre .lesson dd, #why')].map((el) => el.textContent).join(' ').split(/\s+/).filter(Boolean).length;
+      const words = countWords([...document.querySelectorAll('.theatre .lesson dd, #why')].map((el) => el.textContent).join(' '), document.documentElement.lang);
       const seconds = Math.min(12, Math.max(4, 2 + words / 4));
       bar.style.setProperty('--hold', `${seconds}s`);
       bar.classList.remove('on'); void bar.offsetWidth; bar.classList.add('on');
