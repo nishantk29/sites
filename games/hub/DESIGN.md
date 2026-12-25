@@ -1,6 +1,6 @@
 # Game Night hub: design
 
-The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. The whole page is one violet table top with the pieces out on it (owner, 2026-12-25: each site's design should match what it is for); in dark it is the same table at night. The header and footer are the table's darker edge. Nothing is boxed: each game is its own glossy object in its own colour (`tools/art`), standing on the table with its name under it. No resting shadows, Geist for everything (redesign, owner 2026-12-22).
+The hub is the family's front door, laid out like a game launcher (owner, 2026-12-21: "more like a game hub"): a question and a Players chip row, a **Tonight's pick** card, **Recently played**, then **collection shelves** of game tiles (Party games, Card table, Daily puzzles, Helpers). Tapping a tile opens a **details sheet** with Play and How to play. The whole page is one violet table top with the pieces out on it (owner, 2026-12-25: each site's design should match what it is for); in dark it is the same table at night. The header and footer are the table's darker edge. Nothing is boxed: each game is its own glossy object in its own colour (`tools/art`), standing on the table with its name under it. No resting shadows, Rubik for everything (redesign, owner 2026-12-22).
 
 ## Patterns borrowed (2026-12-21)
 
@@ -22,7 +22,7 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 | --- | --- |
 | `--f-accent` | `#17123A` (ink: the primary button, a pressed filter, the install banner's primary) |
 | `--f-on-accent` | `#EFECFF` |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Unbounded"` |
 | `--f-bg` | `#D6CEFF` (the table; the light theme has to be a light page, scripts/theme-toggle.test.mjs) |
 | `--f-ink` | `#17123A` |
 
@@ -30,9 +30,9 @@ The hub is a launcher. It has no rules engine, so there is no `RULES.md`. The fi
 
 ## Fonts
 
-- **Geist only.** The `@font-face` (in the kit's `family.css`) declares 100 to 900, the real range of `geist-var.woff2`. Nothing else is named in a font stack.
+- **Rubik only.** The `@font-face` (in the kit's `family.css`) declares 100 to 900, the real range of `rubik-var.woff2`. Nothing else is named in a font stack.
 - Every control inherits the page font (`button,input,select,textarea,summary{font-family:inherit}`), and `html` turns font synthesis off.
-- The test suite checks that every character the UI can print has a glyph in Geist, so no arrow or tick falls back per glyph.
+- The test suite checks that every character the UI can print has a glyph in Rubik, so no arrow or tick falls back per glyph.
 
 ## Buttons
 
@@ -79,11 +79,11 @@ Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from 
 
 ## Footer
 
-`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelves: a Credits expander for the Geist licence only. The boxes are the links to every game and helper tool, so the footer does not repeat them. Credits is underlined like a link, and its tap target is at least 44px. It is prerendered too.
+`public/footer.js` (`window.gnFooter`) builds a family `.f-footer` under the shelves: a Credits expander for the Rubik licence only. The boxes are the links to every game and helper tool, so the footer does not repeat them. Credits is underlined like a link, and its tap target is at least 44px. It is prerendered too.
 
 ## 404 and error pages
 
-`public/404.html` and `public/error.html`, styled by `public/error.css`: violet ground (inlined before the stylesheet), the three-card mark, a heading, one short Geist sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
+`public/404.html` and `public/error.html`, styled by `public/error.css`: violet ground (inlined before the stylesheet), the three-card mark, a heading, one short Rubik sentence, a primary "Go to Game Night home" and a secondary "See all games". No gradients, no scripts, `hyphens:none`. The worker (`src/worker.js`) serves `/404.html` with status 404 and `/error.html` with 500.
 
 ## Build and tests
 
@@ -99,3 +99,7 @@ Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from 
 - [ ] Tap a tile: the sheet opens; Escape, Close, a tap outside and the phone's Back each close it and focus returns to the tile.
 - [ ] Keyboard only: Tab reaches the chips, the pick's buttons, every tile and the footer.
 - [ ] Reduced motion: no hover lift, no press shift, no sheet slide.
+
+## Title face (2026-12-25)
+
+Titles use Unbounded, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

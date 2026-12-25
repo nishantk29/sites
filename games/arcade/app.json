@@ -36,6 +36,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Pixelify Sans (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/pixelify-sans", "files": ["games/arcade/public/fonts/pixelify-sans.woff2"]},
       {
         "name": "three.js (draws the pieces on the front page)",
         "licence": "MIT",

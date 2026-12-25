@@ -13,7 +13,7 @@ test('user-facing copy says Host, never storyteller', () => {
 test('service worker precaches every public js file and the kit font', () => {
   const sw = readFileSync(new URL('sw.js', pub), 'utf8');
   for (const n of readdirSync(new URL('js/', pub))) assert.ok(sw.includes(`'/js/${n}'`), n);
-  assert.ok(sw.includes("'/fonts/geist-var.woff2'") && sw.includes("'/family.css'"));
+  assert.ok(sw.includes("'/fonts/rubik-var.woff2'") && sw.includes("'/family.css'"));
 });
 
 test('no scroll-driven or scroll-snap effects', () => {
