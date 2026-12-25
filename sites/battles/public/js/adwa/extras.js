@@ -5,6 +5,10 @@ import { poseAt, rng } from '../engine/timeline.js';
 import { FIELD, HILLS, heightAt, streamDistance } from './land.js';
 import { PLACES } from './battle.js';
 
+// Where nothing grows, because a tree would stand between the reader's eye (views.js) and the people it is there to see:
+// x, z, how far round. Arimondi's brigade, Dabormida's, the court, and the first yards of the night march.
+const OPEN = [[14, -5, 12], [-2, -38, 11], [-34, 31, 9], [32, 29, 6]];
+
 // Things that stand still: [cell, x, z, height, sways in the wind?]
 export function scenery() {
   const rand = rng(1888), out = [];
@@ -27,6 +31,7 @@ export function scenery() {
   for (let i = 0; i < 150 && out.length < 250; i++) {
     const x = (rand() - 0.5) * 2 * (FIELD.x - 3), z = (rand() - 0.5) * 2 * (FIELD.z - 3), h = heightAt(x, z), r = rand();
     if (streamDistance(x, z) < 3 || h > 6) continue;
+    if (OPEN.some(([ox, oz, r]) => Math.hypot(x - ox, z - oz) < r)) continue;
     if (h > 0.8 || r < 0.45) out.push([h > 3 ? 'tree2' : r < 0.25 ? 'euphorbia' : 'tree', x, z, 4.6 + rand() * 2.4, 1]);
   }
   return out;

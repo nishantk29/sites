@@ -1,18 +1,18 @@
 /* NYC Trains. Design-system tokens (ds/css/tokens.css), flat opaque surfaces, 3px ink outlines, no glass.
    The shared warm paper, page frame and spacing rhythm (--page-top, --card-gap, --card-pad) come from the design system. */
-/* Type: Chau Philomene One for headings, its flared strokes made for the tiled wall; Barlow for everything else. Both are SIL OFL 1.1,
-   Latin subsets served from /fonts/. Headings need little negative tracking. The footer
-   sign-off stays in the design system's Instrument Serif. */
-@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-700.woff2") format("woff2"); }
-@font-face { font-family: "Chau Philomene One"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/chau-philomene-one-400.woff2") format("woff2"); unicode-range: U+0020-0025, U+0027-00FF, U+2013-2014, U+2018-201D; } /* its ampersand is an old form that reads as a slip, so Barlow draws that one */
+/* Type: Righteous for headings, round built shapes that sit in station tile; Overpass, drawn from highway signs, for reading.
+   Both are SIL OFL 1.1, Latin subsets served from /fonts/. The footer sign-off stays in the design system's Instrument Serif. */
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/overpass-400.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/overpass-700.woff2") format("woff2"); }
+@font-face { font-family: "Righteous"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/righteous-400.woff2") format("woff2"); size-adjust: 96%; }
 :root {
-  --font: "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Chau Philomene One", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font: "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Righteous", "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --tr-display: 0; --tr-title1: 0; --tr-title2: 0; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
 }
 * { box-sizing: border-box; }
 h1, h2, h3, .dir { font-family: var(--font-display); }
+h1, h2, h3 { text-wrap: balance; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + env(safe-area-inset-top) + var(--s4)); }
 body {

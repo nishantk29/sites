@@ -322,7 +322,7 @@ function felt(from, panel) {
   const caption = g.phase === 'bid' ? `Hand ${g.hand}: bidding. ${session.names[dealerFor(g.hand)]} dealt.`
     : done ? `${session.names[g.lastTrick.winner]} took the trick`
       : showing && g.trick.length ? `Trick ${g.trickNo + 1} of 13${g.broken ? ', spades are broken' : ''}`
-        : g.phase === 'play' ? `${session.names[g.turn]} leads` : '';
+        : g.phase === 'play' ? (session.names[g.turn] === 'You' ? 'You lead' : `${session.names[g.turn]} leads`) : '';
   // While bidding nothing has been played, so the empty card places are left out and your bid sits in the middle of the table.
   return h('section', { class: `ft-felt${done ? ' sp-trick--done' : ''}${g.phase === 'bid' ? ' ft-felt--bare' : ''}`, 'aria-label': 'The table', 'data-zone': 'deck' },
     tablePlaces(from),

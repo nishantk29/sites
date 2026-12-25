@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pw = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
-const only = process.argv[2], sites = fs.readdirSync(path.join(ROOT, 'sites')).filter((s) => (!only || s === only) && fs.existsSync(path.join(ROOT, 'sites', s, 'public/ds/css/glass.css')));
+// Reelmap is built first (npm run build in its folder); the others are served as they are.
+const home = (s) => ['public', 'dist/public'].map((d) => path.join(ROOT, 'sites', s, d)).find((d) => fs.existsSync(path.join(d, 'ds/css/glass.css')) && fs.existsSync(path.join(d, 'index.html')));
+const GLASS = ['nyc-trains', 'battles', 'power', 'over-the-line', 'reelmap'], only = process.argv[2], sites = GLASS.filter((s) => (!only || s === only) && home(s));
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2' };
 const STEPS = 24, NEED = 4.5;
 
@@ -31,12 +33,14 @@ const measure = (page, png) => page.evaluate(async (data) => {
 }, png.toString('base64'));
 
 let bad = 0;
-const servers = await Promise.all(sites.map(async (s) => [s, await serve(path.join(ROOT, 'sites', s, 'public'))]));
+const servers = await Promise.all(sites.map(async (s) => [s, await serve(home(s))]));
 await Promise.all(['webkit', 'chromium'].map(async (engine) => {
   const browser = await pw[engine].launch(), reader = await browser.newPage();
   await Promise.all(servers.flatMap(([site, { url }]) => ['light', 'dark', 'solid'].map(async (mode) => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 664 }, colorScheme: mode === 'dark' ? 'dark' : 'light', reducedMotion: mode === 'solid' ? 'reduce' : 'no-preference' }), page = await ctx.newPage();
     await page.route('**/api/board**', (r) => { const ids = new URL(r.request().url()).searchParams.get('ids').split(','); return r.fulfill({ json: { now: Math.floor(Date.now() / 1000), stations: ids.map((id) => ({ id, status: 'unavailable', reason: 'down', groups: [] })) } }); });
+    // Reelmap draws nothing without a graphics chip, so a machine without one has to say it has one.
+    await page.addInitScript(() => { const get = WebGLRenderingContext.prototype.getParameter; WebGLRenderingContext.prototype.getParameter = function (k) { return k === 37446 || k === 7937 ? 'Apple GPU' : get.call(this, k); }; });
     if (mode === 'solid') await page.addInitScript(() => localStorage.setItem('solid-bars', '1'));
     await page.goto(`${url}/${site === 'nyc-trains' ? '#stops' : ''}`); await page.waitForTimeout(2500);
     const parts = await page.evaluate(() => ['.nk-top__name', '.nk-nav-btn svg'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { x: Math.floor(r.left), y: Math.floor(r.top), width: Math.ceil(r.width), height: Math.ceil(r.height) }; }));

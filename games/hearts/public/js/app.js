@@ -175,7 +175,7 @@ const screens = {
       tagline: 'Four players try to take as few hearts as they can, and nobody wants the queen of spades.',
       emblem: emblem('hearts'),
       facts: ['1 to 4 players', 'One phone or your own', `Ends at ${TARGET}`],
-      steps: [{ icon: 'steal', text: 'Pass three cards' }, { icon: 'trick', text: 'Follow suit, win tricks' }, { icon: 'avoid', text: 'Fewest points wins' }],
+      steps: [{ icon: 'steal', text: 'Pass three\u00a0cards' }, { icon: 'trick', text: 'Follow suit, win tricks' }, { icon: 'avoid', text: 'Fewest points wins' }],
       // What this phone can go back to comes first, then the standard order (docs/design-standard.md).
       primary: starts[0], secondary: starts.slice(1),
     }), 'text/html').body.firstElementChild);

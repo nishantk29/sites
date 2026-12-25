@@ -23,7 +23,7 @@
 /* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding (422px on a 390px phone). */
 .f-wrap{box-sizing:border-box}
 
-/* The table look: Word ladder wears an ocean blue at the top and the foot (table.css). */
+/* The table look: Word Ladder wears an ocean blue at the top and the foot (table.css). */
 body.f-std{--f-band:#123C54}
 
 /* The play screen: the ladder stands on the deep blue, running straight on from the top bar, and the letters are under it

@@ -53,9 +53,9 @@
         ]
       },
       {
-        "name": "Chau Philomene One (the letters in the tiled wall on the NYC Trains screen)",
+        "name": "Righteous (the letters in the tiled wall on the NYC Trains screen)",
         "licence": "SIL Open Font License 1.1",
-        "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
+        "url": "https://fontsource.org/fonts/righteous",
         "files": [
           "public/art/cards/nyctrains.js"
         ]

@@ -190,7 +190,7 @@ window.GAMES = [
   },
   {
     id: "wordladder", visible: true, kind: "game",
-    name: "Word ladder",
+    name: "Word Ladder",
     href: "https://wordladder.hatethespurs.com",
     players: "Solo", min: 1, max: 1,
     situations: ["living-room", "road-trip"], styles: ["one-phone", "no-setup"],
