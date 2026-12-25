@@ -1,5 +1,8 @@
-// Every app has a dark-safe logo (docs/design-standard.md, "Logo tile"). No browser, no network.
-// For each app's favicon.svg, resolved the way a browser would in light and in dark (the SVG's own @media block):
+// Every app has a dark-safe logo (docs/design-standard.md, "Logo"). No browser, no network.
+// A logo is a MARK (a shape of its own with nothing behind it; owner ask 2026-12-25, "I dont like the square logos") or, until the
+// games are drawn as marks, a TILE (the first shape fills the whole viewBox). A mark shows in a tab, on a home screen and in the
+// homepage list, so some colour of it must keep 3:1 against the light page ground in light and against the dark ground in dark.
+// Tiles, for each app's favicon.svg, resolved the way a browser would in light and in dark (the SVG's own @media block):
 //  - the tile is the first shape; every other colour in the glyph (fills and strokes, except cutouts in the tile's own colour
 //    and shapes marked class="x", which sit on another shape) keeps 3:1 against the tile, in dark and in light;
 //  - the tile stands off the dark page ground (1.25:1 or more), since the logo now shows in a tab, on a home screen and in the
@@ -12,13 +15,23 @@ import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { contrast } from '../packages/nk-design-system/scripts/palettes.mjs';
-import { ROOT, DARK_GROUND, hex, resolve, apps, plan, known } from './logos.mjs';
+import { ROOT, DARK_GROUND, LIGHT_GROUND, hex, resolve, hasTile, apps, plan, known } from './logos.mjs';
 
 const illustrated = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/logo-illustrated.json'), 'utf8'));
 
 for (const app of apps()) {
   if (known.includes(app.name)) continue;
   test(`${app.name}: the logo is dark-safe`, () => {
+    if (!hasTile(app.svg)) {
+      for (const mode of ['light', 'dark']) {
+        const colours = resolve(app.svg, mode).filter((s) => !s.x).flatMap((s) => [hex(s.fill), hex(s.stroke)]).filter(Boolean);
+        assert.ok(colours.length, `${app.name}: the mark has no colours`);
+        const ground = mode === 'dark' ? DARK_GROUND : LIGHT_GROUND;
+        const best = Math.max(...colours.map((c) => contrast(c, ground)));
+        assert.ok(best >= 3, `${app.name} (${mode}): no colour of the mark keeps 3:1 against the ${mode} ground, so it vanishes in a ${mode} tab`);
+      }
+      return;
+    }
     for (const mode of ['light', 'dark']) {
       const shapes = resolve(app.svg, mode);
       const tile = hex(shapes[0].fill);
