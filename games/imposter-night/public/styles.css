@@ -163,3 +163,32 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 
 /* The table look: Imposter Night wears a deep rose at the top and the foot (table.css). */
 body.f-std{--f-band:#541230}
+
+/* a phone held upright: the button for the next step stays on the screen, however long the page above it is */
+@media (max-width:59.99rem) and (orientation:portrait){
+  .f-wrap--play .f-pane--side,.f-wrap--play .f-pane--side>.stack{display:contents}
+  .f-wrap--play .f-pane--side>.f-btn--primary,.f-wrap--play .f-pane--side>.stack>.f-btn--primary,.f-wrap--play .f-pane--side>.rm:has(.f-btn--primary){position:sticky;bottom:var(--f-s3);z-index:5}
+  .f-wrap--play .f-pane--side .f-btn--primary:disabled{background:color-mix(in srgb,var(--f-ink) 30%,var(--f-bg));opacity:1}
+  .f-wrap--play .canvas{width:min(100%,max(12rem,calc(100svh - 24rem)));margin-inline:auto}
+  /* drawing: the turn, the timer, the whole canvas, the two tools and Done share one screen */
+  .f-wrap--play:has(.canvas.live){gap:var(--f-s2);padding-block:var(--f-s2)}
+  .f-wrap--play:has(.canvas.live) .play-top,.f-wrap--play:has(.canvas.live) .turnhead{gap:var(--f-s1)}
+  .f-wrap--play:has(.canvas.live) .turnhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s3)}
+  .f-wrap--play:has(.canvas.live) .screen-title{font-size:var(--f-fs-lg)}
+  .f-wrap--play:has(.canvas.live) .legend{display:none}
+  .f-wrap--play:has(.canvas.live) #pad-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .f-wrap--play .canvas.live{width:min(100%,max(12rem,calc(100svh - 22rem)))}
+  /* voting: a smaller drawing and two names to a row, so the choice is in view */
+  .f-wrap--play:has(.votes) .canvas{width:min(100%,max(10rem,calc(100svh - 31rem)))}
+  .f-wrap--play .votes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* the marks light up on the drawing above; the words for them stay for screen readers */
+  .f-wrap--play .replay-who:empty{display:none}
+  .f-wrap--play .votes .vname small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .f-wrap--play:has(.canvas.live) .f-btn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+  /* setting up: Start game does not wait at the foot of a long form */
+  .f-wrap:has(#name-0) .f-pane--side,.f-wrap:has(#name-0) .f-pane--side>.stack:last-child{display:contents}
+  .f-wrap:has(#name-0) .f-pane--side>.stack:last-child>.f-btn--primary{position:sticky;bottom:var(--f-s3);z-index:5}
+}
+@media (max-width:59.99rem) and (orientation:portrait) and (max-height:600px){.f-wrap--play:has(.votes) .f-pane--side>p.muted{display:none}}
+/* a laptop: the long result column keeps its buttons in view */
+@media (min-width:60rem){.f-wrap--play .f-pane--side>.stack:last-child{position:sticky;bottom:var(--f-s3);z-index:5}}

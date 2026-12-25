@@ -103,6 +103,17 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 .theatre .lesson div:first-child dt { color: #aab4ff; }
 .theatre .lesson dd { margin: 0; line-height: 1.4; }
 .theatre .lesson { gap: var(--s2); }
+/* The opening, in the first step only: when and where, who is fighting, why it matters, what to watch for. */
+.theatre .opening { margin: var(--s2) 0 0; font-family: Literata, serif; }
+.theatre .chapter .opening p, .theatre .chapter .opening__watch { margin: 0; font-size: 17px; line-height: 1.4; }
+.theatre .chapter .opening__watch { margin-top: var(--s2); color: #ffe2a8; }
+.theatre .opening strong { color: #fff4e2; font-weight: 700; }
+.theatre .chapter .opening__watch strong { color: var(--gold); }
+.theatre .opening__sides { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; gap: var(--s1); }
+.theatre .opening__sides li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); font-size: 17px; line-height: 1.4; max-width: 36em; }
+.theatre .opening__sides .k { margin-top: var(--s1); }
+.theatre .chapter .opening__why { margin-top: var(--s2); }
+.opening[hidden], .opening__watch[hidden] { display: none; }
 .theatre .chapter .lesson__why { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; line-height: 1.4; }
 .theatre .chapter .lesson__note { font-size: 15px; color: #07050a; background: var(--gold); display: table; padding: 0 var(--s2); margin-top: var(--s1); }
 .lesson__note[hidden], .lesson__try[hidden], .lesson__end[hidden] { display: none; }
@@ -133,6 +144,8 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 @media (min-width: 900px) and (min-height: 560px) {
   .theatre .title h1 { font-size: 40px; }
   .theatre .title > p:not(.hour) { display: block; }
+  /* The title line already says when and where, so the opening does not say it twice. */
+  .theatre .chapter .opening__when { display: none; }
   .theatre .chapter .lesson__end p { font-size: 22px; }
   .theatre .title .hour { font-size: 22px; }
 }
@@ -150,8 +163,8 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 /* A phone on its side: the page scrolls under the pinned picture, so the three buttons are a bar pinned to the foot of the column,
    as on an upright phone, and Play is on the first screen however long the telling is. The bar spans the column and rests at its
    end; the slider and the small row take a row each above it, and the small row leaves room for the bar. The column's rule is one line
-   down its left edge. */
-@media (min-width: 600px) and (max-height: 559px) {
+   down its left edge. A laptop uses the same bar: with the opening the telling is longer than a short laptop screen is tall. */
+@media (min-width: 600px) and (max-height: 559px), (min-width: 900px) and (min-height: 560px) {
   .theatre { --play-bar: 70px; grid-template-rows: auto 1fr auto auto; }
   .theatre > .stage { grid-area: 1 / 1 / 5 / 2; }
   .theatre > .controls { display: contents; }

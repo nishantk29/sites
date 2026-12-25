@@ -1722,6 +1722,78 @@
     },
     {
       "id": "R-193",
+      "rule": "The Arcade's front page: the brick wall, blocks, line and ball in the lead picture can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/arcade/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-194",
+      "rule": "Reelmap's front page is a cinema marquee whose letters spell the answer, with a still when graphics are slow or movement is reduced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/reelmap/test/letters.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-195",
+      "rule": "A full-colour illustrated logo may skip the 3:1 glyph-on-tile check only when it is listed in scripts/logo-illustrated.json with the owner's approval and a reason; it still needs a tile and the dark-ground check",
+      "source": "owner approval 2026-12-24",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-196",
+      "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-197",
+      "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/first-screen.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-198",
+      "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. All ten pages have it.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/opening.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-201",
       "rule": "The homepage shows the Manuals library size live, never a number typed or built into the page.",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1730,7 +1802,7 @@
       "note": ""
     },
     {
-      "id": "R-194",
+      "id": "R-202",
       "rule": "The homepage shows each site from that site's own card (card.json): words, colours, type and art; a card that no longer matches its site fails the checks",
       "source": "owner ask 2026-12-24",
       "scope": "all",
