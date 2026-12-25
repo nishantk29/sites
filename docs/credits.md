@@ -570,6 +570,26 @@ Reused code, fonts and data:
 
 Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview.
 
+## Over the Line
+
+`sites/over-the-line`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [English Football League Data (Sean Elvidge)](https://github.com/seanelvidge/England-football-results), CC BY 4.0. Files: `public/data/league.json`
+- [English Football Analytics Open Data (Matchday Nightly)](https://matchdaynightly.com), CC BY 4.0. Files: `public/data/people.json`, `public/data/forecast.json`
+- [Soccer match event dataset (Pappalardo et al., 2019)](https://doi.org/10.1038/s41597-019-0247-7), CC BY 4.0. Files: `public/data/pitch.json`
+- [Anybody (typeface)](https://github.com/Etcetera-Type-Co/Anybody), SIL Open Font License 1.1. Files: `public/fonts/anybody-latin-wdth-normal.woff2`, `public/fonts/anybody-OFL.txt`
+- [Hanken Grotesk (typeface)](https://github.com/marcologous/hanken-grotesk), SIL Open Font License 1.1. Files: `public/fonts/hanken-grotesk-latin-wght-normal.woff2`, `public/fonts/hanken-grotesk-OFL.txt`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+The goal-line scene and every chart are drawn by the site's own code. Not connected with the Premier League or any club.
+
 ## Phone Help
 
 `sites/phone-help`

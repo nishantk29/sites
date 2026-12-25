@@ -1929,6 +1929,24 @@
     },
     {
       "id": "R-216",
+      "rule": "Over the Line (sites/over-the-line) answers a Premier League claim with yes, no or it depends, or says it cannot check it; the answers are checked by hand against the source data",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/over-the-line/test/claims.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-217",
+      "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-218",
       "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1937,7 +1955,7 @@
       "note": ""
     },
     {
-      "id": "R-217",
+      "id": "R-219",
       "rule": "Every site has an Arsenal surprise of its own: on Manuals, a search for Arsenal opens a hidden manual for the unbeaten season",
       "source": "owner ask 2026-12-24",
       "scope": "all",
