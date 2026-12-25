@@ -25,7 +25,7 @@ Every in-game screen is a scene and what to press (`scene()` in `public/js/dom.j
 
 - **Ladders.** On phones each category is a ladder on its side: its name, then five rungs from easy to hard between two rails. From 48rem it is six standing ladders with the easy rung at the bottom. Only the next rung is lit and tappable; higher rungs stand in the dark; climbed ones leave the bare rung.
 - **The question.** The question is the largest thing on the screen (28 to 64px, smaller when it is long), with the ladder it belongs to beside or under it. The answer appears under it in amber.
-- **The climber.** One plain playing piece. It stands on the score of whoever's turn it is, walks to the ladder they pick and climbs it (`public/js/motion.js`, the kit's copy). Scores and the pot count up.
+- **The climber.** One plain playing piece. It stands on the score of whoever's turn it is, walks to the ladder they pick and climbs it (`public/js/motion.js`, the kit's copy). Scores and the pot count up. A new question is drawn first and the climber sets off one frame later, closed panels are only filled when opened, and the game is saved just after the screen is drawn, so nothing hitches on a slow phone.
 - **Pot.** A large amber number above the two choices, Bank (primary) and Climb.
 - **Scores.** Up to five to a row at the top of the scene. Whoever's turn it is is filled in and holds the piece, and "Climbs" is there for a screen reader, so colour is never the only signal.
 - **Who is playing, and the end.** Players stand on the rungs of one ladder. At the end the winner is on the top rung.
