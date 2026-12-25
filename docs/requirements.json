@@ -2226,6 +2226,96 @@
     },
     {
       "id": "R-249",
+      "rule": "Over the Line's page is one goal line from top to bottom, and pressing a claim rolls its ball short of the line, onto it or over it to match the answer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-250",
+      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-251",
+      "rule": "Phone Help looks and reads as if a person made it: pen drawings on one ground, no tiles or cards, no slogans, praise or repeated question openings",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-252",
+      "rule": "Health Care says on every page that it covers the United States only, in the heading of each section page and at the end",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-253",
+      "rule": "Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-254",
+      "rule": "Every battle page names the country or sea the battle was fought in, in the line under its title",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-255",
+      "rule": "Reelmap looks like the front of a cinema on every page: one fluted wall, services as light cases that light when picked, posters in the sign's red frames",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-256",
+      "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-257",
+      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/i18n-picker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-258",
+      "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-259",
       "rule": "Every game has its own self-hosted title face; all other game text is Rubik",
       "source": "owner ask 2026-12-25",
       "scope": "all",

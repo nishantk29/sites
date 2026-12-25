@@ -26,8 +26,10 @@
     }
   ],
   "host": {
-    "canonical": "propertydeal.hatethespurs.com",
-    "old": []
+    "canonical": "rooftops.hatethespurs.com",
+    "old": [
+      "propertydeal.hatethespurs.com"
+    ]
   },
   "credits": {
     "title": "Rooftops",

@@ -1,0 +1,138 @@
+// New game can be reached and works from every state of Rooftops, by real touch on a small iPhone's screen, and the game on
+// the table is never lost before the new one is dealt.
+//   PW_DIR=<folder with playwright> node games/property-deal/test/e2e/new-game.e2e.mjs     Env: BROWSERS=chromium,webkit
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public');
+const pw = createRequire((process.env.PW_DIR || ROOT) + '/')('playwright');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const srv = http.createServer((req, res) => {
+  const p = new URL(req.url, 'http://x').pathname;
+  const f = path.join(ROOT, p === '/' ? 'index.html' : p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  res.end(fs.readFileSync(f));
+});
+await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+const URL_ = `http://127.0.0.1:${srv.address().port}/`;
+
+// Touches a control where it stands. Fails when it is missing, off the screen or covered; nothing is scrolled to.
+async function tap(page, label, within = 'body') {
+  const at = await page.evaluate(({ label, within }) => {
+    const el = [...document.querySelectorAll(`${within} button, ${within} a`)].find((e) => e.checkVisibility() && (e.getAttribute('aria-label') === label || e.innerText.trim().startsWith(label)));
+    if (!el) return { why: 'missing' };
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    if (r.top < 0 || r.bottom > innerHeight + 1) return { why: `off the screen (${Math.round(r.top)} to ${Math.round(r.bottom)} of ${innerHeight})` };
+    return el.contains(document.elementFromPoint(x, y)) ? { x, y } : { why: 'covered' };
+  }, { label, within });
+  assert.ok(!at.why, `"${label}" is ${at.why}`);
+  await page.touchscreen.tap(at.x, at.y);
+  await page.waitForTimeout(350);
+}
+const title = (page) => page.evaluate(() => document.querySelector('#app h1')?.innerText ?? '');
+const savedAt = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('gk:property-deal:save') || 'null')?.state.game ?? null);
+const dealt = (page) => page.evaluate(() => !!document.querySelector('.pd-table, .pd-curtain'));
+const start = async (page) => { await tap(page, 'Start a game'); await tap(page, 'Play the computer'); await tap(page, 'Deal the cards'); assert.ok(await dealt(page), 'the cards are dealt'); };
+const menuNew = async (page) => { await tap(page, 'Site menu'); await tap(page, 'New game', '.f-nav'); };
+
+const CASES = {
+  'mid-game, from the first card, by the menu': async (page) => {
+    await start(page);
+    const before = await savedAt(page);
+    await menuNew(page);
+    await tap(page, 'Keep playing', 'dialog');
+    assert.ok(await dealt(page), 'Keep playing keeps the table');
+    await menuNew(page);
+    await tap(page, 'New game', 'dialog');
+    assert.equal(await title(page), 'Set up the game');
+    assert.deepEqual(await savedAt(page), before, 'nothing is lost before the new deal');
+    await page.evaluate(() => history.back());
+    await page.waitForTimeout(350);
+    assert.ok(await dealt(page), 'Back returns to the game');
+    assert.deepEqual(await savedAt(page), before);
+    await menuNew(page);
+    await tap(page, 'New game', 'dialog');
+    await tap(page, 'Deal the cards');
+    assert.ok(await dealt(page));
+    assert.notDeepEqual(await savedAt(page), before, 'a new game is on the table');
+  },
+  'from the curtain': async (page) => {
+    await tap(page, 'Start a game');
+    await tap(page, 'Deal the cards');
+    await menuNew(page);
+    await tap(page, 'New game', 'dialog');
+    assert.equal(await title(page), 'Set up the game');
+  },
+  'over a saved game, from the front page': async (page) => {
+    await start(page);
+    const before = await savedAt(page);
+    await page.reload();
+    await page.waitForTimeout(400);
+    await tap(page, 'New game');
+    assert.equal(await title(page), 'Set up the game');
+    assert.deepEqual(await savedAt(page), before);
+    await tap(page, 'Deal the cards');
+    assert.notDeepEqual(await savedAt(page), before);
+  },
+  'while the computer is thinking': async (page) => {
+    await start(page);
+    await tap(page, 'End my turn');
+    await page.waitForTimeout(800); // into the computer's search
+    await page.evaluate(() => history.back());
+    await page.waitForTimeout(3000);
+    assert.equal(await title(page), 'Set up the game', 'its move does not draw over the setup screen');
+    await tap(page, 'Deal the cards');
+    assert.ok(await dealt(page));
+  },
+  'after a finished game': async (page) => {
+    await start(page);
+    await page.evaluate(() => { const k = 'gk:property-deal:save'; const r = JSON.parse(localStorage.getItem(k)); r.state.game.turns = 100000; localStorage.setItem(k, JSON.stringify(r)); });
+    await page.reload();
+    await page.waitForTimeout(400);
+    await tap(page, 'Resume game');
+    await tap(page, 'End my turn');
+    assert.ok(await page.evaluate(() => !!document.querySelector('.pd-result')), 'the game is over');
+    await menuNew(page);
+    assert.equal(await title(page), 'Set up the game');
+    await page.reload();
+    await page.waitForTimeout(400);
+    await tap(page, 'Start a game'); // a finished game is not offered to resume
+  },
+  'where the browser refuses storage': async (page) => {
+    await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } }));
+    await page.reload();
+    await page.waitForTimeout(400);
+    await start(page);
+    await menuNew(page);
+    await tap(page, 'New game', 'dialog');
+    assert.equal(await title(page), 'Set up the game');
+  },
+};
+
+let failed = 0;
+for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
+  const browser = await pw[engine].launch();
+  await Promise.all(Object.entries(CASES).map(async ([name, run]) => {
+    const context = await browser.newContext({ viewport: { width: 375, height: 548 }, hasTouch: true, serviceWorkers: 'block' });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    try {
+      await page.goto(URL_);
+      await page.waitForTimeout(400);
+      await run(page);
+      assert.deepEqual(errors, []);
+      console.log(`ok     ${engine} ${name}`);
+    } catch (e) { failed += 1; console.log(`FAIL   ${engine} ${name}: ${e.message.split('\n')[0]} ${errors.join('; ')}`); }
+    await context.close();
+  }));
+  await browser.close();
+}
+srv.close();
+process.exit(failed ? 1 : 0);

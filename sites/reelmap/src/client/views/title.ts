@@ -1,5 +1,5 @@
 import { api, ApiError, getMode, visitorCountry } from '../api';
-import { countryName, flag } from '../countries';
+import { countryName, flag, place } from '../countries';
 import { announce, clear, h, type Child } from '../dom';
 import { icon } from '../icons';
 import { poster, providerLogo } from '../poster';
@@ -207,7 +207,7 @@ function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
           h(
             'span',
             null,
-            h('span', { id: 'watch-h', class: 'watch-h' }, best.needsVpn ? `${best.provider.name} has it in ${name}` : `${best.provider.name} has it where you are`),
+            h('span', { id: 'watch-h', class: 'watch-h' }, best.needsVpn ? `${best.provider.name} has it ${inCountry(best.cc)}` : `${best.provider.name} has it where you are`),
             h('span', { class: 'watch-type' }, `${flag(best.cc)} ${name} · ${best.type === 'stream' ? 'In your subscription' : OFFER_LABELS[best.type]}`),
           ),
         ),
@@ -217,7 +217,7 @@ function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
           icon('play'),
           h('span', null, `Watch on ${via(best)}`),
         ),
-        h('ol', { class: 'watch-steps', 'data-testid': 'watch-steps' }, manualSteps(prefs.vpn(), name, best.provider.name, best.needsVpn).map((s) => h('li', null, s))),
+        h('ol', { class: 'watch-steps', 'data-testid': 'watch-steps' }, manualSteps(prefs.vpn(), place(best.cc), best.provider.name, best.needsVpn).map((s) => h('li', null, s))),
         picks.length > 1
           ? h(
               'div',

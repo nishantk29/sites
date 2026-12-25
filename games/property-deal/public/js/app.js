@@ -6,6 +6,7 @@ import { emblem } from './emblem.js';
 import { buildingArt, cardArt } from './art.js';
 import { streetArt } from './street.js';
 import { tell } from './story.js';
+import { arrive, moveOn } from './moved.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
@@ -41,10 +42,19 @@ const btn = (label, onclick, kind = 'primary', extra = {}) => h('button', { type
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
 guardLeave({ inProgress: () => session !== null && !session.game.over });
 
-const MENU = { items: ['home', 'newRound', 'help', 'end'], labels: { newRound: 'New game', end: 'End game' } };
+// New game is in the menu from the first card to the last. It opens the setup screen; the game on the table stays saved
+// until the new cards are dealt, so changing your mind loses nothing.
+const menuFor = (over) => ({
+  items: ['home', 'help', 'end'],
+  labels: { end: 'End game' },
+  extra: [{ id: 'fresh', label: 'New game', confirm: !over }],
+  confirm: { fresh: { title: 'Start a new game?', body: 'This game stays saved until you deal the new one.', ok: 'New game', cancel: 'Keep playing' } },
+});
 
+// A finished game is over, not something to resume.
 function persist() {
-  if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, log: session.log, shownFor: null });
+  if (session?.game.over) saved.clear();
+  else if (session) saved.save({ game: session.game, mode: session.mode, names: session.names, skin: session.skin, log: session.log, shownFor: null });
 }
 
 function startGame(mode, names, skin = DEFAULT_SKIN) {
@@ -66,12 +76,14 @@ function startGame(mode, names, skin = DEFAULT_SKIN) {
   go('play');
 }
 
-function resumeGame() {
+// Picks the saved game up again. False when there is none.
+function restore() {
   const rec = saved.load();
-  if (!rec || !rec.game) return go('home');
+  if (!rec || !rec.game) return false;
   session = { game: rec.game, mode: rec.mode, names: rec.names, skin: isSkin(rec.skin) ? rec.skin : DEFAULT_SKIN, humans: rec.mode === 'bot' ? [0] : rec.names.map((_, i) => i), shownFor: null, message: '', log: Array.isArray(rec.log) ? rec.log : [], ...freshUi() };
-  go('play');
+  return true;
 }
+function resumeGame() { go(restore() ? 'play' : 'home'); }
 
 // Per-view state that is never saved: the selected card, discard picks, and undo history for this turn.
 function freshUi() {
@@ -152,7 +164,8 @@ const screens = {
       title: 'Rooftops',
       tagline: 'Build a town from cards, charge your neighbours rent, and be first to raise your roofs.',
       emblem: emblem('property-deal'),
-      facts: ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
+      // With a game to resume there are two ways in; the facts step aside so both are on a small phone's first screen.
+      facts: resume ? [] : ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
       steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank coins and charge rent' }, { icon: 'house', text: 'Finish quarters for roofs' }],
       primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
@@ -202,7 +215,8 @@ const screens = {
     drawNames();
     return h('main', { class: 'screen pd-setup', id: 'main' },
       h('h1', { class: 'pd-h1' }, 'Set up the game'),
-      last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
+      saved.has() ? h('p', { class: 'f-text' }, 'Dealing replaces your saved game.')
+        : last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
       modeButtons,
       h('div', { class: 'pd-field' }, h('span', { class: 'f-text', id: 'pd-seats-label' }, 'How many seats'), count),
       levelBox(),
@@ -251,7 +265,7 @@ function curtainScreen(seat) {
 }
 
 const HEX = { brick: '#A93226', sky: '#2562A0', moss: '#47702D', plum: '#6E3A86', sand: '#8A6420', ink: '#2B3150', rose: '#B03A6C', teal: '#14756A', ember: '#B4501B', frost: '#2F7590' };
-const pluralCards = (n) => `${n} ${n === 1 ? 'card' : 'cards'}`;
+const pluralCards = (n) => `${n}\u00a0${n === 1 ? 'card' : 'cards'}`;
 // A building from art.js, as an element.
 const picture = (markup) => document.adoptNode(new DOMParser().parseFromString(markup, 'text/html').body.firstElementChild);
 
@@ -347,7 +361,7 @@ function town(seat, { detail = true } = {}) {
   }));
 }
 
-const coins = (n) => `${n} ${n === 1 ? 'coin' : 'coins'}`;
+const coins = (n) => `${n}\u00a0${n === 1 ? 'coin' : 'coins'}`;
 const bankOf = (p) => p.bank.reduce((n, c) => n + c.value, 0);
 
 function rival(seat) {
@@ -458,7 +472,7 @@ function dock(seat, mine) {
   const who = seat === 0 && session.mode === 'bot' ? 'Your turn' : `${g.players[seat].name}'s turn`;
   box.append(h('div', { class: 'pd-dock__row' },
     h('div', { class: 'pd-dock__state' }, title(who, pips),
-      say(left ? `Tap a card to play it. ${left} ${left === 1 ? 'play' : 'plays'} left.` : 'No plays left. End your turn.')),
+      say(left ? `Tap a card to play it. ${left}\u00a0${left === 1 ? 'play' : 'plays'}\u00a0left.` : 'No plays left. End your turn.')),
     btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); })));
   if (last) box.append(say(last, 'pd-dock__last'));
   const extra = [
@@ -594,19 +608,22 @@ function resultScreen() {
       h('p', { class: 'f-text' }, why),
       h('div', { class: 'pd-options' },
         btn('Play again', again),
-        btn('Change players', () => { saved.clear(); session = null; go('setup'); }, 'secondary'))),
+        btn('Change players', () => { saved.clear(); go('setup'); }, 'secondary'))),
     h('ul', { class: 'pd-opps', 'aria-label': 'Final sets' }, ...g.players.map((p, i) => h('li', { class: `pd-opp${i === g.winner ? ' pd-opp--turn' : ''}` },
       h('p', { class: 'pd-opp__head' }, h('strong', {}, p.name), goal(roofsOf(p)), h('span', { class: 'pd-opp__meta' }, `Bank ${coins(bankOf(p))}`)),
       town(i, { detail: false })))));
 }
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
+// Away from the table there is no game in hand (it is saved after every move), so a computer still thinking can't draw its
+// move over the setup screen, and Back to the table picks the saved game up again.
 function show(name) {
-  if (name === 'home') session = null;
+  if (name !== 'play') session = null;
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
-  app.replaceChildren(screens[name]());
+  if (name === 'play' && !session) restore();
+  if (name === 'play') draw();
+  else app.replaceChildren(screens[name]());
   window.scrollTo(0, 0);
-  if (name === 'play') scheduleBot();
 }
 function go(name) {
   show(name);
@@ -619,8 +636,8 @@ function draw() {
   screen.prepend(bar);
   app.replaceChildren(screen);
   markSeen();
-  mountMenu({ mount: bar, config: MENU, stack, ctx: () => ({ inProgress: !session?.game.over, roundOver: session?.game.over }),
-    on: { home: () => { session = null; show('home'); stack.reset(); }, newRound: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
+  mountMenu({ mount: bar, config: menuFor(session.game.over), stack, ctx: () => ({ inProgress: !session?.game.over }),
+    on: { home: () => { session = null; show('home'); stack.reset(); }, fresh: () => go('setup'), end: () => { saved.clear(); session = null; stack.reset(); show('home'); } } });
   scheduleBot();
   const log = app.querySelector('.pd-ticker');
   if (log) log.scrollTop = log.scrollHeight;
@@ -663,7 +680,9 @@ function scheduleBot() {
   }, 1100);
 }
 
+arrive();
 startMascot();
 show('home');
+moveOn({ idle: () => session === null && stack.depth === 0 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
