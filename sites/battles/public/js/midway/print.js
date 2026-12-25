@@ -130,7 +130,7 @@ export function create(canvas, army) {
   const card = (x, y, z, size, kind, age, seed, heat) => {
     // A puff that would fill the glass is let shrink away instead: the eye flies through smoke, not into a wall.
     if (kind !== CLOUD) size *= Math.min(1, Math.max(0, (Math.hypot(x - eyeAt[0], y - eyeAt[1], z - eyeAt[2]) - 3) / (4 + size * 2.5)));
-    if (count >= MAX || size < 0.02) return;
+    if (count >= MAX || size < 0.02 || (kind !== CLOUD && !seen(x, y, z, size * 2.4))) return;
     const o = count++ * 8;
     cards[o] = x; cards[o + 1] = y; cards[o + 2] = z; cards[o + 3] = size; cards[o + 4] = kind; cards[o + 5] = age; cards[o + 6] = seed; cards[o + 7] = heat;
   };
@@ -164,8 +164,9 @@ export function create(canvas, army) {
       }
     }
     if (seen(PLACES.midway.x, 0, PLACES.midway.z, 24)) { pose.set([PLACES.midway.x, 0, PLACES.midway.z, 0, 0, 0, ISLE, 0.5]); send(batches.atoll, pose); }
+    const wanted = (x, y, z) => seen(x, y, z, 3) > 0;
     for (const u of air.planes) for (const f of u.figures) {
-      const doing = air.planeAt(u, f, t, pose); if (!doing) continue;
+      const doing = air.planeAt(u, f, t, pose, wanted); if (!doing) continue;
       const near = seen(pose[0], pose[1], pose[2], 2 * pose[6] * (u.type === 'b17' ? 1.8 : 1)); if (!near) continue;
       // One that sweeps right past the eye is not let grow over the whole picture.
       pose[6] *= Math.min(1, Math.hypot(pose[0] - eyeAt[0], pose[1] - eyeAt[1], pose[2] - eyeAt[2]) / 8.5);

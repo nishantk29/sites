@@ -84,7 +84,9 @@ export function aloftOf(army, sea, duration) {
   // A plane's place on its own deck before it goes: [across, along], in the ship's own frame.
   const spot = (u, f) => { const i = Math.round(f.rank * u.figures.length - 0.5), row = Math.floor(i / 3); return u.spotted ? [((i % 3) - 1) * 0.84 + (row % 2 ? 0.12 : -0.12), (u.type === 'zero' ? 1.1 : -1.5) - row * 0.82 + (i % 3) * 0.2] : [0, -2.5]; };
   const fields = { x: PLACES.midway.x + 1.9 * ISLE, z: PLACES.midway.z + 4.03 * ISLE, yaw: 1.26, deck: 0.12 };
-  const base = (id, t) => { const s = byId.get(id); if (!s) return fields; const p = sea.shipPose(s, t); p.deck = DECK + p.y; return p; };
+  // Planes going up or down ask for the same few decks again and again, so the last answers are kept.
+  const decks = new Map();
+  const base = (id, t) => { const s = byId.get(id); if (!s) return fields; let kept = decks.get(id); if (!kept || kept.size > 60) decks.set(id, kept = new Map()); const key = Math.round(t * 100); let p = kept.get(key); if (!p) { p = sea.shipPose(s, t); p.deck = DECK + p.y; kept.set(key, p); } return p; };
   const onDeck = (b, across, along, out, h = 0) => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw); out[0] = b.x + across * c + along * s; out[1] = b.deck + h; out[2] = b.z - across * s + along * c; };
 
   const A = [0, 0, 0], B = [0, 0, 0], E = [0, 0, 0], G = [0, 0, 0];
@@ -160,8 +162,9 @@ export function aloftOf(army, sea, duration) {
   }
 
   const P = [0, 0, 0], Q = [0, 0, 0], R = [0, 0, 0], GAP = 0.16;
-  /** Fills `out` with x, y, z, turn, climb, bank, size, propeller; says what the plane is doing, or null when it is not there. */
-  function planeAt(u, f, t, out) {
+  /** Fills `out` with x, y, z, turn, climb, bank, size, propeller; says what the plane is doing, or null when it is
+   *  not there. `wanted(x, y, z)` may turn a place down, which saves working out the rest of a plane nobody can see. */
+  function planeAt(u, f, t, out, wanted) {
     const off = start(u, f), home = landed(u, f); out[7] = 1 + (f.phase % 1);
     if (t < off) {
       if (!u.spotted && t < off - 1.1) return null;
@@ -170,7 +173,7 @@ export function aloftOf(army, sea, duration) {
       return 'deck';
     }
     if (t > f.falls ? t > f.falls + f.fall : t > home + 1.7) return null;
-    place(u, f, t, P);
+    place(u, f, t, P); if (wanted && !wanted(P[0], P[1], P[2])) return null;
     if (t > home + 0.9 && u.to[0] !== 'midway') { P[1] -= ease((t - home - 0.9) / 0.8) * 0.7; }
     if (t > f.falls) lost(f, t - GAP, Q); else place(u, f, t - GAP, Q); place(u, f, t + GAP, R);
     const vx = R[0] - Q[0], vy = R[1] - Q[1], vz = R[2] - Q[2], flat = Math.hypot(vx, vz) || 1e-4, x = vx / flat, z = vz / flat;
