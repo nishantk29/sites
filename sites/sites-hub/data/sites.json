@@ -3,15 +3,16 @@
     "host": "receipts",
     "dir": "sites/promise-tracker",
     "thing": "gates",
-    "fact": "The mayor’s plans and the parts of city government, with sources"
+    "fact": "New York City only"
   },
   {
     "host": "nyctrains",
     "dir": "sites/nyc-trains",
-    "fact": "Subway, LIRR and PATH stations"
+    "fact": "New York City, Long Island and New Jersey"
   },
   {
-    "host": "reelmap"
+    "host": "reelmap",
+    "fact": "Looks in every country a service covers"
   },
   {
     "host": "phonehelp",
@@ -31,7 +32,7 @@
   {
     "host": "health",
     "dir": "sites/health-care",
-    "fact": "One broken wrist, from visit to bill"
+    "fact": "United States only. One broken wrist, from visit to bill"
   },
   {
     "host": "gamenight",
@@ -41,11 +42,11 @@
   },
   {
     "host": "battles",
-    "fact": "Battles from 216 BC to 1942"
+    "fact": "Battles from Italy in 216 BC to the Pacific in 1942"
   },
   {
     "host": "overtheline",
     "dir": "sites/over-the-line",
-    "fact": "Says yes, no or it depends"
+    "fact": "English football. Says yes, no or it depends"
   }
 ]
