@@ -124,7 +124,7 @@ export const UNITS = [
     { t: 157 }, { t: 164, x: -12, z: -25, a: 100, alive: 0.73 } ] },
   { id: 'johnson', side: 'confederate', kind: 'foot', figures: 64, label: 'Johnson', tag: [4, -3], keys: [
     away({ w: 16, d: 1.8, a: 28 }), ...enter(50, PIKE), { t: 58, x: -18, z: -36 }, { t: 63, x: 14, z: -29, a: 90 }, { t: 68, x: 37, z: -13, w: 16, a: 235 }, { t: 103 },
-    { t: 108, x: 32.5, z: -3, w: 13, a: 250, wild: 0.6, alive: 0.94 }, { t: 113, x: 30.7, z: 0, a: 258, alive: 0.88 }, { t: 119, wild: 0.6 }, { t: 128, x: 31.5, alive: 0.71 }, { t: 132, x: 37, z: -8, w: 14, alive: 0.7, wild: 0 },
+    { t: 108, x: 32.5, z: -3, w: 13, a: 250, wild: 0.6, alive: 0.94 }, { t: 113, x: 31.2, z: 0, a: 258, alive: 0.88 }, { t: 119, wild: 0.6 }, { t: 128, x: 31.5, alive: 0.71 }, { t: 132, x: 37, z: -8, w: 14, alive: 0.7, wild: 0 },
     { t: 156 }, { t: 160, x: 15, z: -31, a: 180 }, { t: 167, x: -16, z: -32, a: 100 } ] },
   { id: 'anderson', side: 'confederate', kind: 'foot', figures: 71, label: 'Anderson', tag: [-5, 0], keys: [
     away({ w: 20, d: 1.8, a: 28 }), ...enter(44, PIKE), { t: 54, x: -42, z: -34, a: 60 }, { t: 66, x: -23, z: 13, w: 20, a: 95 }, { t: 92 }, { t: 97, x: -10, z: 19, wild: 0.6, alive: 0.88 },

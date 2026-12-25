@@ -27,7 +27,7 @@ export const VIEWS = [
   // Dusk, both hills from the foot with the attackers, the defenders against the last of the light: behind Early's men as they
   // cross the stream and go up to the guns on Cemetery Hill; then below Culp's Hill, Johnson's men at Greene's log wall.
   ['e', 104, 25, -26, 1.9, 14, -7, 0.09], ['e', 109, 20.4, -19.8, 1.7, 14, -7, 0.09],
-  ['e', 109, 35.5, -14, 1.9, 27, -4.5, 0.09], ['e', 117, 34.2, -12.6, 1.7, 27, -4.5, 0.09],
+  ['e', 109, 34.7, -13.6, 1.9, 28.2, -4.2, 0.09], ['e', 117, 33.9, -12, 1.7, 28.2, -4.2, 0.09],
   // Morning, gliding along to the trenches Johnson's men took in the night; then along the row of Confederate guns as they open.
   ['e', 122, 34.4, -9.2, 1.6, 28, 0.6, 0.09],
   ['o', 122, -17.25, 11, 12, -0.42, 0.17], ['o', 131.6, -17.2, 12.4, 11, -0.52, 0.17],
