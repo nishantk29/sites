@@ -26,7 +26,7 @@ export function initStationWall(box) {
     box.prepend(canvas);
     let wall = null;
     try {
-      await document.fonts.load('100px "Chau Philomene One"');
+      await document.fonts.load('100px "Righteous"');
       wall = await tileWall(canvas, { name: at.name, colors: at.colors, night: dark(), picture: true, inset: parseFloat(getComputedStyle(box).getPropertyValue('--inset')) || 0, away: S.away });
     } catch { /* no WebGL: the plain drawing stays */ }
     if (mine !== S.seq || !wall) { wall?.destroy(); canvas.remove(); return; }
