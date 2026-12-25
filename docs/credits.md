@@ -704,8 +704,8 @@ Reused code, fonts and data:
 - [English Football League Data (Sean Elvidge)](https://github.com/seanelvidge/England-football-results), CC BY 4.0. Files: `public/data/league.json`
 - [English Football Analytics Open Data (Matchday Nightly)](https://matchdaynightly.com), CC BY 4.0. Files: `public/data/people.json`, `public/data/forecast.json`
 - [Soccer match event dataset (Pappalardo et al., 2019)](https://doi.org/10.1038/s41597-019-0247-7), CC BY 4.0. Files: `public/data/pitch.json`
-- [Anybody (typeface)](https://github.com/Etcetera-Type-Co/Anybody), SIL Open Font License 1.1. Files: `public/fonts/anybody-latin-wdth-normal.woff2`, `public/fonts/anybody-OFL.txt`
-- [Hanken Grotesk (typeface)](https://github.com/marcologous/hanken-grotesk), SIL Open Font License 1.1. Files: `public/fonts/hanken-grotesk-latin-wght-normal.woff2`, `public/fonts/hanken-grotesk-OFL.txt`
+- [Russo One (typeface)](https://fontsource.org/fonts/russo-one), SIL Open Font License 1.1. Files: `public/fonts/russo-one-400.woff2`, `public/fonts/russo-one-OFL.txt`
+- [Sofia Sans (typeface)](https://fontsource.org/fonts/sofia-sans), SIL Open Font License 1.1. Files: `public/fonts/sofia-sans-400.woff2`, `public/fonts/sofia-sans-500.woff2`, `public/fonts/sofia-sans-600.woff2`, `public/fonts/sofia-sans-700.woff2`, `public/fonts/sofia-sans-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
