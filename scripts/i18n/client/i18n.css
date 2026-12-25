@@ -65,3 +65,10 @@ h2.i18n-name.i18n-name { font-family: "Young Serif", serif; font-style: normal; 
 /* German words are long; the homepage row of names gives each little room. */
 :lang(de) .jump span, :lang(es) .jump span { font-size: var(--fs-sub, 15px); line-height: 1.3; hyphens: auto; overflow-wrap: anywhere; }
 :lang(de) .jump, :lang(es) .jump { gap: var(--s2); padding-inline: var(--s1); }
+
+/* A long "made by" line wraps under the other footer links instead of pushing a phone sideways. */
+.nk-foot__in { flex-wrap: wrap; }
+.nk-foot__made { max-width: 100%; white-space: normal; }
+/* In right-to-left pages the A to Z index still runs A to Z, and arrows point the way reading goes. */
+[dir="rtl"] .letters { direction: ltr; }
+[dir="rtl"] .icon { transform: scaleX(-1); }
