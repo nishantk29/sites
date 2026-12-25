@@ -96,8 +96,10 @@
     if (TV.includes(g.id)) out.push({ icon: 'tv', text: 'TV', says: 'Can also use a TV' });
     return out;
   }
+  // On a tile, plain "Offline" and "TV" are the icon alone (styles.css); the pick above the tiles says each in words.
+  const KIND = { phone: ' fact--devices', phones: ' fact--devices', offline: ' fact--offline', tv: ' fact--mark' };
   // Spans, not a list, because a tile is one link. The short words are for the eye; a screen reader gets the sentence.
-  const glance = (g) => `<span class="glance">${facts(g).map((f) => `<span class="fact${f.icon.startsWith('phone') ? ' fact--devices' : ''}" title="${esc(f.says)}">${icon(f.icon)}<span aria-hidden="true">${esc(f.text)}</span><span class="sr-only">${esc(f.says)}. </span></span>`).join('')}</span>`;
+  const glance = (g) => `<span class="glance">${facts(g).map((f) => `<span class="fact${KIND[f.icon] || ''}${f.text === 'Offline' ? ' fact--mark' : ''}" title="${esc(f.says)}">${icon(f.icon)}<span aria-hidden="true">${esc(f.text)}</span><span class="sr-only">${esc(f.says)}. </span></span>`).join('')}</span>`;
 
   // ---- colour: every cover sits in one lightness band, so a bright mint and a deep red read as equals (owner, 2026-12-21:
   // "orange muddy vs bright mint"). The hue stays the game's own; only lightness and the loudest chroma move. OKLab.

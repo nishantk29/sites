@@ -1,0 +1,45 @@
+{
+ "id": "sub:G26",
+ "story": [
+  [
+   "A grassy green point",
+   "European sailors gave Greenpoint its name. They saw a grassy bluff on the bank of the East River and used the name for the whole piece of land around it.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The street called L",
+   "Greenpoint Avenue was laid out in 1852 and began as plain L Street. The streets around it were named by letter, in order from north to south. Later they got longer names, such as Java, Kent and Milton. This one was also Lincoln Street and National Street for a time.",
+   [
+    "brown",
+    "gp"
+   ]
+  ],
+  [
+   "Green tiles, short trains",
+   "The station opened on August 19, 1933. All the stops on this line were given green tiles, because the line never enters Manhattan. The platform is 600 feet long, but G trains are about half that length, so wait near the south end.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Newtown Barge Playground",
+   "https://www.nycgovparks.org/parks/newtown-barge-playground"
+  ],
+  "brown": [
+   "Brownstoner, Building of the Day: 138-140 Greenpoint Avenue",
+   "https://www.brownstoner.com/architecture/building-of-the-day-138-140-greenpoint-avenue/"
+  ],
+  "gp": [
+   "Wikipedia, Greenpoint, Brooklyn",
+   "https://en.wikipedia.org/wiki/Greenpoint,_Brooklyn"
+  ],
+  "wiki": [
+   "Wikipedia, Greenpoint Avenue station",
+   "https://en.wikipedia.org/wiki/Greenpoint_Avenue_station"
+  ]
+ }
+}

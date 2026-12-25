@@ -1,0 +1,41 @@
+{
+ "id": "sub:A21",
+ "story": [
+  [
+   "Moved for the museum",
+   "In February 1928 the city planned a station at 79th Street, a main road across Manhattan. It was built at 81st Street instead, to suit the American Museum of Natural History. An underground passage leads from the station to the museum’s lowest floor.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Animals then and now",
+   "The artwork is For Want of a Nail, made with the museum in 2000. Animals alive today are in full color, and extinct ones are gray. A dodo stands beside a crane. Dinosaurs carry a red number 5, which stands for the fifth extinction. That was the worldwide disaster that ended the dinosaurs.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A dinosaur with words",
+   "This station had dinosaurs before that. In 1976 the designers Mayers and Schiff received $5,000 to add funny dinosaur murals here. One was Thesaurus Rex, a dinosaur that knew a thousand words.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 81st Street–Museum of Natural History station",
+   "https://en.wikipedia.org/wiki/81st_Street%E2%80%93Museum_of_Natural_History_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, For Want of a Nail",
+   "https://mta.info/agency/arts-design/collection/for-want-of-a-nail"
+  ]
+ }
+}

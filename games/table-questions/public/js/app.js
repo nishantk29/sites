@@ -1,5 +1,6 @@
 // Table Questions screens. The rules live in engine.js; this file only draws them.
 // One primary button per screen. Labels are sentence case. The question text is the biggest thing on the play screen.
+import { levelArt } from './art.js';
 import {
   CROWDS, LEVEL_OPTIONS, CROWD_LABELS, LEVEL_LABELS, MIN_PEOPLE, MAX_PEOPLE,
   createSession, setLevel, setCrowd, currentCard, nextQuestion, passQuestion, reshuffle, cardById,
@@ -201,7 +202,7 @@ function playScreen() {
       h('div', { class: 'f-pane f-pane--lead' },
         h('h1', { class: 'f-sr-only', tabindex: '-1' }, 'Table Questions'),
         levelRow(),
-        h('article', { class: 'f-box qcard' }, els.question)),
+        els.card = h('article', { class: 'f-box qcard' }, els.question)),
       h('div', { class: 'f-pane f-pane--side' },
         els.pick,
         h('div', { class: 'pair' },
@@ -219,6 +220,11 @@ function playScreen() {
 function showCard() {
   const card = currentCard(state.session);
   els.question.textContent = card.text;
+  if (els.card.dataset.level !== state.session.level) {
+    els.card.dataset.level = state.session.level;
+    els.card.querySelector('.qart')?.remove();
+    els.card.append(levelArt(state.session.level));
+  }
   els.question.dataset.size = card.text.length > 70 ? 'long' : 'short';
   els.meta.textContent = metaText();
   for (const b of els.levels) b.setAttribute('aria-pressed', String(b.dataset.level === state.session.level));

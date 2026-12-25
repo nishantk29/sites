@@ -1947,6 +1947,96 @@
     },
     {
       "id": "R-218",
+      "rule": "Phone Help: every fix is a moving picture checked against the maker's own help page with its date, no step erases the phone, and every language has every sentence",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-219",
+      "rule": "Phone Help: the search understands misspelled and mixed-language questions in every language it offers, and a question with no pictures leads to an AI app with the question ready to copy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-220",
+      "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-221",
+      "rule": "Phone Help: a question about a scam, a link, an account or a password is not sent to a phone fix, every answer shows or links to a safety lesson, and the search is scored on questions it never learned from",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-222",
+      "rule": "Phone Help: once live, a question may go to Cloudflare to be matched by meaning (owner yes), with numbers, codes and addresses taken out first, a note beside the box that says so, nothing kept, and the search on the phone answering whenever that fails",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/meaning.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-223",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in all six languages",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-224",
+      "rule": "Phone Help: matching by meaning stays off until it knows every answer and stays inside the free allowance",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/meaning.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-225",
+      "rule": "Phone Help: every page in a translated language says that no native speaker has read it yet",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-226",
+      "rule": "No install pop-up on Game Night or any game",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/buttons.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-228",
       "rule": "Front Room: party games on one TV with every phone as the controller. A group joins by room code, plays any of its games to the end and plays again; a phone that drops out comes back to its seat.",
       "source": "owner ask 2026-12-21, 2026-12-25",
       "scope": "all",
@@ -1955,7 +2045,7 @@
       "note": ""
     },
     {
-      "id": "R-219",
+      "id": "R-229",
       "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
       "source": "owner ask 2026-12-25",
       "scope": "all",

@@ -1,0 +1,56 @@
+{
+ "id": "sub:F21",
+ "story": [
+  [
+   "The name",
+   "Carroll Street is named for Charles Carroll of Maryland, who signed the Declaration of Independence. He was the only Roman Catholic to sign it. He never lived in Brooklyn, but the street, the park nearby and the neighborhood all carry his name.",
+   [
+    "parks",
+    "nyt",
+    "brown"
+   ]
+  ],
+  [
+   "No way out",
+   "You cannot reach Carroll Street directly from Carroll Street station. The stairs come up on Smith Street, at President Street, Second Street and Second Place. The Second Place way in goes through the ground floor of an apartment building, and opened in 2012.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "The sinking tracks",
+   "Look at the middle tracks. At the south end they are level with the platforms, and at the north end they have dropped below. They are heading for the lower level at Bergen Street. In the other direction, the tunnel ends at Second Place and the trains come out into the open.",
+   [
+    "wiki",
+    "article"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Carroll Park history",
+   "https://www.nycgovparks.org/parks/carroll-park/history"
+  ],
+  "nyt": [
+   "The New York Times, Living in Carroll Gardens, 1995",
+   "https://nytimes.com/1995/03/05/realestate/if-you-re-thinking-living-carroll-gardens-neighborly-neighborhood-brooklyn.html"
+  ],
+  "brown": [
+   "Brownstoner, How Carroll Gardens got its name",
+   "https://www.brownstoner.com/history/carroll-gardens-brooklyn-neighborhood-name-history-origins"
+  ],
+  "wiki": [
+   "Wikipedia, Carroll Street station",
+   "https://en.wikipedia.org/wiki/Carroll_Street_station"
+  ],
+  "nut": [
+   "The SubwayNut, Carroll Street",
+   "http://www.subwaynut.com/ind/carrollf/index.php"
+  ],
+  "article": [
+   "nycsubway.org, Jay-Smith Street and Fulton Street Subway, 1934",
+   "https://www.nycsubway.org/wiki/Jay-Smith_Street_and_Fulton_Street_Subway_(1934)"
+  ]
+ }
+}

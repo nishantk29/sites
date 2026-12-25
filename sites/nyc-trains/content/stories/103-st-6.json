@@ -1,0 +1,46 @@
+{
+ "id": "sub:624",
+ "story": [
+  [
+   "Duffy's Hill",
+   "The station sits at the bottom of a hill named for Michael James Duffy, a city politician who built 26 row houses nearby. Look at the fences around the stairs on the street. Each piece is set at a different height because the ground is so steep.",
+   [
+    "hill",
+    "wiki"
+   ]
+  ],
+  [
+   "A slope too steep",
+   "Lexington Avenue climbs at a grade of 12.6% here, once called the steepest of any important place in Manhattan. Cable cars had to speed up and slow down quickly on the hill. By 1897 it was known for accidents.",
+   [
+    "hill"
+   ]
+  ],
+  [
+   "Tiles from the neighborhood",
+   "Nitza Tufiño made the tile murals on the stair walls in 1990, after interviewing people who lived nearby. Some shapes come from rock carvings by the Taíno, the first people of Puerto Rico. The title is Neo-Boriken, and Boriken is an old name for the island.",
+   [
+    "art",
+    "khan"
+   ]
+  ]
+ ],
+ "sources": {
+  "hill": [
+   "Wikipedia, Duffy's Hill",
+   "https://en.wikipedia.org/wiki/Duffy%27s_Hill"
+  ],
+  "wiki": [
+   "Wikipedia, 103rd Street station",
+   "https://en.wikipedia.org/wiki/103rd_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Neo-Boriken",
+   "https://mta.info/agency/arts-design/permanent-art/neo-boriken"
+  ],
+  "khan": [
+   "Khan Academy, Nitza Tufiño, Pareja Taína",
+   "https://en.khanacademy.org/humanities/art-1010/post-war-american-art/postwar-figurative-art/v/nitza-tufino-pareja-taina"
+  ]
+ }
+}

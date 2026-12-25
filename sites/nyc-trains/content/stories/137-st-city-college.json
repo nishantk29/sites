@@ -1,0 +1,56 @@
+{
+ "id": "sub:115",
+ "story": [
+  [
+   "Students paid for the name",
+   "City College wanted its name on this station. In 1916 a trustee wrote that 10,000 students were its biggest source of fares. The subway agreed by December 1920, if the college paid the $2000 cost. Graduates were asked for $10 each, and the new name went up in April 1922.",
+   [
+    "baruch"
+   ]
+  ],
+  [
+   "Three faces",
+   "The station once had a ceramic plaque of a figure with three faces, a City College emblem. Most of the old wall decoration was torn out in the 1970s so new tiles would lie flat. One plaque was saved and is kept at the New York Transit Museum.",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "Fossils in the wall",
+   "Look for small bronze tiles showing the remains of ancient living things. Steve Wood made 160 of them in 1988, with 80 on each platform. The artist’s idea was simple: fossils are found in the ground, and so is the subway. You are allowed to touch them.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A rescue on the tracks",
+   "On January 2, 2007, a student named Cameron Hollopeter had a seizure and fell onto the tracks here. A train was coming. Wesley Autrey, a construction worker who had rushed to help, saved the student’s life.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ]
+ ],
+ "sources": {
+  "baruch": [
+   "Baruch College, Subway University",
+   "https://blogs.baruch.cuny.edu/subwayuniversity/the-irt-arrives-at-137th-street/"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Fossils",
+   "https://mta.info/agency/arts-design/collection/fossils"
+  ],
+  "wiki": [
+   "Wikipedia, 137th Street–City College station",
+   "https://en.wikipedia.org/wiki/137th_Street%E2%80%93City_College_station"
+  ],
+  "nyt": [
+   "The New York Times, 2007 report on the rescue",
+   "https://www.nytimes.com/2007/01/03/nyregion/03life.html"
+  ]
+ }
+}
