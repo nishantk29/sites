@@ -87,7 +87,9 @@ void main() {
   float g = lie.x, wet = step(g, 0.0);
   vec2 uv = (p + uPainted) / (2.0 * uPainted), wide = fwidth(p);
   // How far past the edge of the finished work this is. Each part below is worked out only where it can be seen.
-  // The land stops at the edge of the finished work; the sea runs on to the north and east until it is lost in haze.
+  // The land stops at the edge of the finished work; the sea runs on to the north and east until it is lost in haze. North of the
+  // edge it is all sea: the heights stop there, and the last of them would go on for ever as a bar of land.
+  if (p.y < -76.0 && p.y < -81.0 + (fbm(p * 0.16) - 0.5) * 9.0) { g = min(g, min(-0.5, (p.y + 78.0) * 0.6)); wet = 1.0; }
   vec2 q = abs(p) - vec2(86.0, 82.0);
   float edge = wet > 0.5 ? max(max(p.x - 190.0, -p.y - 170.0), max(-p.x - 86.0, p.y - 82.0)) : max(q.x, q.y);
   if (edge > -8.0 && edge < 8.0) edge += (fbm(p * 0.16) - 0.5) * 9.0 + (noise(vec2(p.x * 0.4, p.y * 2.6)) - 0.5) * 3.4;
