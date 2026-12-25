@@ -97,6 +97,8 @@
         "files": [
           "public/fonts/noto-tamil.woff2",
           "public/fonts/names-ta.woff2",
+          "public/fonts/noto-cyrillic.woff2",
+          "public/fonts/names-ru.woff2",
           "public/fonts/noto-OFL.txt"
         ]
       }

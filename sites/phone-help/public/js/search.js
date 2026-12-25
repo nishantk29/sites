@@ -114,6 +114,7 @@ const ALONE_MORE = [
   /救护车|自杀|(不想|活着没意思|不想再)活|想死|去死|杀我|杀了我|晕倒|昏倒|昏迷|没有?呼吸|不呼吸|不能呼吸|喘不[上过]气|噎住|呛住|着火|起火|失火|溺水|淹死|胸口?(很|好|非常)?[疼痛闷]|触电|被电到|流血不止|流了?很多血|大出血|有贼|小偷进|闯进/, // zh-Hans
   /pingsan|tidak sadarkan|(tidak|nggak|enggak|gak|ga|tak|sulit|susah|berhenti) (bisa )?(ber)?n[ae]pas|sesak n[ae]pas|bunuh (diri|saya|aku)|membunuh|(mau|ingin|pengen) mati saja|(tidak|nggak|gak|ga) (mau|ingin|pengen) hidup|(akhiri|mengakhiri) hidup|kebakaran|tersedak|(sakit|nyeri) (di )?dada|dada\b.*(sakit|nyeri|sesak)|kesetrum|tersengat listrik|perampok|(ada|kemasukan) maling|(ber)?darah (banyak|terus)|^(?!.*\b(hp|ponsel|handphone|baterai|layar)\b).*(tenggelam|(saya|aku) (mau|ingin|pengen) mati)/, // id
   /bewusstlos|ohnmachtig|atmet (\w+ )?(nicht|kaum|schwer)|(kriegt?|bekomm\w*) (\w+ )?(keine|kaum|schlecht|wenig) luft|atemnot|(will|mochte) (\w+ )?sterben|(will|mochte|mag|kann) (nicht|nimmer) mehr leben|mich umbringen|umbringen|selbstmord|suizid|das leben (\w+ )?nehmen|(nehme|nehm) mir das leben|schlagt mich|\bes brennt\b(?!.*(licht|lampe|auge))|(haus|kuche|wohnung|auto|zimmer) brennt|feuer (in|im|bei)|erstick|verschluckt|^(?!.*\b(handy|telefon|smartphone|iphone|laptop)\b).*(ertrink|ertrunken)|(brust\w*|herz) (\w+ )?(schmerz|weh)|(schmerz\w*|stiche|druck) (\w+ )?(in|auf) (der|meiner) brust|brustschmerz|herzinfarkt|schlaganfall|einbrecher|blutet (stark|sehr|viel)|stromschlag/, // de
+  /без сознан|потеря\p{L}* сознан|сознание потеря|обморок|не дышит|не дышу|(трудно|тяжело|нечем|не могу|не может) (\p{L}+ )?дышать|задыха|(хочу|хочется|лучше) (\p{L}+ )?умереть|(не хочу|незачем|устала?|надоело) (\p{L}+ )?жить|покончить|самоубий|убить себя|убью себя|меня (\p{L}+ )?(убить|убьет|убивают)|пожар|(горит|загорел\p{L}*) (\p{L}+ )?(дом|кухн|квартир|машин|комнат|плита)|(дом|кухня|квартира|машина|комната|плита) (горит|загорел)|(дом|кухн|квартир)\p{L}* в огне|подавил(ся|ась)|поперхнул|(т|у)тонет|тонет|(боль|болит|давит|жжет|колет) (\p{L}+ )?(в )?(груд|сердц)|(груд|сердц)\p{L}* (\p{L}+ )?(болит|давит|жжет|колет)|плохо с сердцем|инфаркт|инсульт|грабят|вор(ы)? в (доме|квартире)|(сильно|много) (\p{L}+ )?кров|кровотечени|ударило током|током ударило/u, // de
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
@@ -121,6 +122,7 @@ const ALONE_MORE = [
   /摔倒|跌倒|倒在地|叫不醒|抽搐|打我|打人|发疯/, // zh-Hans
   /\bjatuh\b(?!.*(air|hp|ponsel|telepon|internet|wifi|toilet))|(tidak|nggak|gak|ga) (mau |bisa )?bangun|kejang|dipukul|memukul/, // id
   /umgekippt|umgefallen|gesturzt|zusammengebrochen|(liegt|lag) (\w+ )?(am|auf dem) boden|^(?!.*(handy|telefon|smartphone|iphone|bildschirm|display|app\b|tablet)).*reagiert (nicht|nicht mehr)$|wacht nicht (mehr )?auf|krampf|schlagt sie|verprugelt/, // de
+  /\p{L}*упал[аи]?(?!\p{L})(?!.*(вод|звон|телефон|интернет|сеть|экран))|не просыпается|судорог|избива|бьет|(^| )лежит на полу|^(?!.*(телефон|экран|приложени|дисплей|смартфон|а[ий]фон)).*не (реагирует|отвечает)$/u, // de
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -146,7 +148,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|手机|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -166,6 +168,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|密码|验证码)\s*(?:is|es|est|é|adalah|ist|是|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码)\s*(?:is|es|est|é|adalah|ist|это|是|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
