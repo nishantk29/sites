@@ -18,7 +18,7 @@ Add a rule: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <d
 - **R-149** (all) NYC Trains gains ride along (tap a train and follow it with its next stops), door-to-door directions and a 3D city as the main page, in the site's own look; smooth on a phone, nothing paid, no visitor location stored
 - **R-184** (all) Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest
 - **R-201** (all) Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.
-- **R-212** (all) Every screen of every game is beautifully designed and moves smoothly, at phone, tablet and laptop size, light and dark
+- **R-212** (all) Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x
 
 ## All entries
 
@@ -234,4 +234,4 @@ Add a rule: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <d
 | R-209 | Power shows what makes US electricity by year and the technologies coming next, each with its status, source and date | owner ask 2026-12-24 | all | enforced | `sites/power/test/mix-loan.test.mjs` |  |
 | R-210 | Power explains who invests in power plants, what the cost of money does to the price, and who promises to buy | owner ask 2026-12-24 | all | enforced | `sites/power/test/mix-loan.test.mjs` |  |
 | R-211 | Power has a searchable list of industry words in plain English, each linked to the page that shows it | owner ask 2026-12-24 | all | enforced | `sites/power/test/words.test.mjs` |  |
-| R-212 | Every screen of every game is beautifully designed and moves smoothly, at phone, tablet and laptop size, light and dark | owner ask 2026-12-24 | all | gap |  |  |
+| R-212 | Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x | owner ask 2026-12-24 | all | gap |  |  |
