@@ -42,7 +42,7 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   const root = h('main', { class: 'bx-play', id: 'main', tabindex: '-1' }, pad ? mine : canvas, bar, pauseBtn, pad ? null : title, sign, arrows, card);
 
   let stage = null, s = begin(f, { cleaners: count, seed, brisk: all.gentle && !inRoom ? .8 : 1 }), was = clone(s), input = null, raf = 0, last = 0, acc = 0, time = 0, hold = HOLD, ended = 0, state = 'play', wants = new Array(count).fill(-1);
-  let hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', told = 0, away = false, heard = 0, swapped = false, sent = 0, held = false, clockAt = -1, rest = false;
+  let hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', told = 0, away = false, heard = 0, swapped = false, sent = 0, held = false, clockAt = -1, rest = false, lone = false;
   let ratio = Math.min(2, globalThis.devicePixelRatio || 1);
   if (night) { const q = unpack(f, night); if (q && q.cleaners.length === count) { s = q; was = clone(s); hold = 40; } }
   const watch = { n: 0, sum: 0, before: 0, full: ratio, settled: false }, gaps = [], work = [];
@@ -159,8 +159,13 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
     q.events = []; s = q; was = was.t < s.t ? was : clone(s); if (s.state !== 'play' && !ended) tell();
   }
   const steer = (n, way) => { if (runs && n >= 0 && n < count) wants[n] = way; };
-  // someone left for good, or the Host changed
-  function people2({ gone: left = [], host }) { for (const n of left) { const c = s.cleaners[n]; if (c && c.state !== 'gone') { c.state = 'gone'; c.d = -1; c.p = 0; } } if (host !== undefined && host !== runs && inRoom) { runs = host; away = rest = false; heard = Date.now(); tell(true); } }
+  // someone left for good
+  function people2({ gone: left = [] }) { for (const n of left) { const c = s.cleaners[n]; if (c && c.state !== 'gone') { c.state = 'gone'; c.d = -1; c.p = 0; } } }
+  // the Host's phone has gone quiet: the floor waits under a card that lets somebody else take over
+  function stranded(bar, name) {
+    if (!bar) { if (lone) { lone = false; shut(); } return; }
+    if (state !== 'play') return; lone = true; open([h('h2', { id: 'bx-card-title' }, 'The floor is waiting'), bar.childElementCount ? bar : h('p', {}, `${name || 'The Host'}’s phone is away.`)]);
+  }
 
   const hide = () => { if (document.hidden && runs) pause(); }, blur = () => { if (!inRoom) pause(); }, first = () => sound.open();
   function start() {
@@ -182,5 +187,5 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   }
   // For the browser checks (?bench): take n steps by hand, or read how long each picture took.
   const handle = { get s() { return s; }, get state() { return state; }, f, gaps, work, ratio: () => ratio, turn: (d) => (stage ? stage.turn(d) : d), step(n, draw = true) { for (let i = 0; i < n && state === 'play'; i++) { advance(); time += 1 / 60; } if (draw) paint(1, draw === true ? n : draw); } };
-  return { root, bar, start, close, pause, receive, steer, people: people2, hand: handle, over, busy: () => (state === 'play' || state === 'paused') && !ended };
+  return { root, bar, start, close, pause, receive, steer, people: people2, stranded, role: { host: role === 'host', pad }, save: () => pack(f, s), hand: handle, over, busy: () => (state === 'play' || state === 'paused') && !ended };
 }

@@ -8,7 +8,7 @@ import { PLANS, find } from './floors/index.js';
 import { TICK } from './core/step.js';
 import { makeParty } from './party.js';
 import { codeFromLink } from '../rooms/client.js';
-import { lobbyScreen, hostStep, joinStep } from '../rooms/lobby.js';
+import { lobbyScreen, hostStep, joinStep, roomBar } from '../rooms/lobby.js';
 import { awake } from '../rooms/device.js';
 
 const app = document.getElementById('app');
@@ -49,21 +49,25 @@ function roomChanged(S) {
   if (!v) { if (playing) { playing = null; now?.close(); now = null; } if (['host', 'join'].includes(partyMode) && app.querySelector('.bx-room')) show('room'); return; }
   if (v.phase === 'play' && g && !v.me.waiting) {
     if (playing !== `${v.lobby.code}/${v.round}`) { if (g.over) return show('room'); return enter(v, g); }
-    now?.people({ gone: g.gone, host: v.me.host }); if (g.over) now?.over();
+    // a phone that takes over runs the night on from its own copy, and phones that only steered show the museum if the big screen is gone
+    if (now && !g.over && (v.me.host !== now.role.host || steersOnly(v) !== now.role.pad)) enter(v, g, now.save());
+    now?.people({ gone: g.gone }); if (g.over) now?.over(); else now?.stranded(v.lobby.hostAway != null && !v.me.host ? roomBar(party) : null, v.lobby.players.find((p) => p.host)?.name);
     const slot = app.querySelector('.bx-after'); if (slot) slot.replaceWith(afterRow());
     return;
   }
   if (playing) { playing = null; now?.close(); now = null; awake(false); }
   show('room');
 }
-function enter(v, g) {
+const steersOnly = (v) => { const big = v.lobby.settings.screen; return !!big && big !== v.me.id && !v.me.host && !showHere && !!v.lobby.players.find((p) => p.id === big)?.connected; };
+function enter(v, g, night = null) {
   playing = `${v.lobby.code}/${v.round}`; const seat = g.seats.find((q) => q.id === v.me.id), big = v.lobby.settings.screen, leave = async () => { if (await confirmSheet({ title: 'Leave this game?', body: 'Your friends carry on without you.', ok: 'Leave', cancel: 'Stay', danger: true, stack })) { party.leave(); await stack.reset(); show('home'); } };
   put(makePlay({
-    floor: PLANS[find(g.floor)], role: v.me.host ? 'host' : 'guest', seats: g.seats, me: seat ? seat.n : null, seed: g.seed, pad: !!big && !v.me.host && !showHere, progress, sound, calm: calm(), bench,
+    floor: PLANS[find(g.floor)], role: v.me.host ? 'host' : 'guest', seats: g.seats, me: seat ? seat.n : null, seed: g.seed, pad: steersOnly(v), night, progress, sound, calm: calm(), bench,
     pass: (m) => (m.type === 'end' ? party.send(m) : party.pass(m)),
-    on: { noPicture: lost, over: afterRow, ways: [...(big && !v.me.host ? [{ label: showHere ? 'Just steer from here' : 'Show the museum here', go: () => { showHere = !showHere; const q = party.S.view; enter(q, q.game); } }] : []), ...(v.me.host ? [{ label: 'Back to the lobby', go: () => party.send({ type: 'lobby' }) }] : []), { label: 'Leave game', go: leave }] },
+    on: { noPicture: lost, over: afterRow, ways: [...(big && big !== v.me.id && !v.me.host ? [{ label: showHere ? 'Just steer from here' : 'Show the museum here', go: () => { showHere = !showHere; const q = party.S.view; enter(q, q.game, now.save()); } }] : []), ...(v.me.host ? [{ label: 'Back to the lobby', go: () => party.send({ type: 'lobby' }) }] : []), { label: 'Leave game', go: leave }] },
   }));
-  if (now.start()) globalThis.beeswax = bench ? now.hand : undefined;
+  if (!now.start()) return;
+  globalThis.beeswax = bench ? now.hand : undefined; now.people({ gone: g.gone });
 }
 // under the result: the Host picks what is next, everyone else waits
 function afterRow() {
