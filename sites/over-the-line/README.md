@@ -8,7 +8,7 @@ Everything runs in the reader's browser. There is no server code beyond security
 
 - `public/js/read.js` turns a sentence into clubs, players, seasons, numbers and intent. `ask.js` hands that to `future.js` (this season), `myths.js` (sayings), `clubs.js`, or `men.js` (players), and refuses what the data does not hold.
 - `public/js/league.js` and `people.js` count from the files in `public/data/`.
-- `public/js/charts.js` draws the charts, `scene.js` the goal line, `glossary.js` the football words. `app.js` lays out the page.
+- `public/js/charts.js` draws the charts, `scene.js` the goal line, `rows.js` the claims whose balls roll to their answers, `glossary.js` the football words. `app.js` lays out the page.
 - `public/data/` is built. `node scripts/sources.mjs` downloads the open data into `.raw/`, then `node scripts/build-data.mjs` rebuilds league, people and forecast. `pitch.json` (2017/18 touches) is built once by `build-pitch.mjs`.
 - `scripts/backtest.mjs` runs the forecast on past seasons and writes `record.json`, which `/method/` quotes.
 - `.github/workflows/over-the-line-refresh.yml` does the download, build and tests, and opens a pull request.
