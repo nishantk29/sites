@@ -1241,12 +1241,14 @@
      ]
     },
     {
-     "name": "Noto Sans Arabic (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Arabic (typeface for all text in Arabic and Urdu, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/arabic",
      "files": [
       "public/fonts/noto-arabic-400.woff2",
       "public/fonts/noto-arabic-700.woff2",
+      "public/fonts/noto-urdu-400.woff2",
+      "public/fonts/noto-urdu-700.woff2",
       "public/fonts/names-ar.woff2",
       "public/fonts/noto-OFL.txt"
      ]
@@ -1278,6 +1280,26 @@
      "files": [
       "public/fonts/noto-gujarati.woff2",
       "public/fonts/names-gu.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/bengali",
+     "files": [
+      "public/fonts/noto-bengali.woff2",
+      "public/fonts/names-bn.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/tamil",
+     "files": [
+      "public/fonts/noto-tamil.woff2",
+      "public/fonts/names-ta.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     }

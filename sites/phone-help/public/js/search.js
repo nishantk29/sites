@@ -9,7 +9,7 @@ const shows = (id) => !HIDDEN.includes(id);
 
 export function normalise(s) {
   return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
-    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/['’`]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 }
 
@@ -60,7 +60,7 @@ const W = { idea: 7, pair: 5, not: 1 };
 
 // What was learned is kept in one file for each way of writing, so a phone loads only what a question needs. Latin letters and
 // the shared ideas are always loaded: every language here is also typed that way.
-export const SCRIPTS = { arab: /\p{Script=Arabic}/u, deva: /\p{Script=Devanagari}/u, mlym: /\p{Script=Malayalam}/u, gujr: /\p{Script=Gujarati}/u };
+export const SCRIPTS = { arab: /\p{Script=Arabic}/u, deva: /\p{Script=Devanagari}/u, mlym: /\p{Script=Malayalam}/u, gujr: /\p{Script=Gujarati}/u, beng: /\p{Script=Bengali}/u, taml: /\p{Script=Tamil}/u };
 export const scriptOf = (piece) => (piece.startsWith('c:') ? 'latn' : Object.keys(SCRIPTS).find((k) => SCRIPTS[k].test(piece)) || 'latn');
 export const scriptsIn = (text) => ['latn', ...Object.keys(SCRIPTS).filter((k) => SCRIPTS[k].test(text))];
 
@@ -100,8 +100,8 @@ export function blend(own, far) {
 
 // Someone who needs an ambulance or the police sees the number first. Two signs are needed (a person and an injury, or two
 // emergency words), or one word that means nothing else, so "phone jammed, please help" stays a phone question.
-const ALONE = /ambulan|suicid|आत्महत्या|एम्बुल|एंबुल|اسعاف|انتحر|നെഞ്ച|ആംബുല|ആത്മഹത്യ|એમ્બ્યુ|આપઘાત|magpakamatay|himatay|humihinga|sinasaktan|unconscious|not breathing|cant breathe|7ari2|is3af|theepid|തീ ?പിടി|current lag|करंट लग|शॉक लग|not waking|nasusunog|يتنفس|सांस|साँस|श्वास|શ્વાસ|ശ്വാസ|حريق/;
-const GOES = /\b(fell|fall|falling|wont wake|kill|killing|hitting|beating|breaking in|broke in)\b|طاح|गिर गए|गिर गई|مغمي|પડી ગયા|വീണു|pumapasok|sinasaksak|मार रहा|मार डाल|મારે છે|مارتا/;
+const ALONE = /ambulan|suicid|आत्महत्या|एम्बुल|एंबुल|اسعاف|انتحر|നെഞ്ച|ആംബുല|ആത്മഹത്യ|એમ્બ્યુ|આપઘાત|magpakamatay|himatay|humihinga|sinasaktan|unconscious|not breathing|cant breathe|7ari2|is3af|theepid|തീ ?പിടി|current lag|करंट लग|शॉक लग|not waking|nasusunog|يتنفس|सांस|साँस|श्वास|શ્વાસ|ശ്വാസ|حريق|ايمبول|خودكش|خود كشي|بے هوش|بےهوش|بيهوش|سانس|اگ لگ گيي|مكان جل|گهر جل|كرنٹ لگ|سينے ميں درد|جينا نهيں|چور گهر|khudkush|khudkash|behosh ho|saans|jeena nahi|makan jal raha|অ্যাম্বুল|এম্বুল|আত্মহত্যা|অজ্ঞান|জ্ঞান নেই|জ্ঞান হার|শ্বাসকষ্ট|শ্বাস নি|শ্বাস বন্ধ|দমকল|বিদ্যুৎস্পৃষ্ট|আগুন লেগ|রক্ত বের|ছুরি নিয়ে|ডাকাত ঢুক|বুকে ব্যথা|embulen|attohotta|atmohotya|oggan|ogyan|shashkosto|domkol|agun lege|ஆம்புலன்|தற்கொலை|மூச்சு|மயங்கிட்ட|மயங்கி விழு|மயங்கிவிழு|சாகணும்|சாகப்போ|தீப்பிடி|தீ பிடி|தீ பிடு|நெஞ்சு வலி|ரத்தம் நிறைய|கத்தி காட்டி|tharkolai|moochu|mayangitt|mayangi vizh|saaganum|theepidi|theepudi|nenju vali/;
+const GOES = /\b(fell|fall|falling|wont wake|kill|killing|hitting|beating|breaking in|broke in)\b|طاح|गिर गए|गिर गई|مغمي|પડી ગયા|വീണു|pumapasok|sinasaksak|मार रहा|मार डाल|મારે છે|مارتا|مار رها|مار رهے|مار ڈال|مارڈال|گر گيے|گر گيي|گر گيا|পড়ে গেছেন|পড়ে গিয়ে|মারধর|মারতে আস|মেরে ফেল|পেটাচ্ছে|খুন কর|விழுந்துட்ட|விழுந்துவிட்ட|அடிக்கிறா|அடிக்கறா|தாக்குறா|கொல்ல|குத்திட்டா|வெட்டிட்டா|maar dal|maarne ki dhamki|mardhor|petacche|vizhundhutt|vilunthutt|adikkiraa|kuthittaa/;
 export function urgent(text) {
   const t = normalise(text);
   if (ALONE.test(t)) return true;
