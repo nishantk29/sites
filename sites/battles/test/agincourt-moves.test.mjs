@@ -48,7 +48,7 @@ test('some horses rear at the stakes, and some bolt without their riders', () =>
 });
 
 test('mud is only where men have been, and not before them', () => {
-  const { map, wide } = trodden(army, paced, DURATION), at = (x, z) => { const k = (Math.round((z + 60) * 2) * wide + Math.round((x + 66) * 2)) * 2; return [(map[k] / 254) * DURATION, map[k + 1]]; };
+  const { map, wide } = trodden(army, paced, DURATION), at = (x, z) => { const k = (Math.round((z + 60) * 1.5) * wide + Math.round((x + 66) * 1.5)) * 2; return [(map[k] / 254) * DURATION, map[k + 1]]; };
   const [first, weight] = at(0, 30); // the ground the king's men cross as they go forward
   assert.ok(first > 12 && first < 26 && weight > 20, `${first} ${weight}`);
   assert.equal(at(60, -50)[1], 0);

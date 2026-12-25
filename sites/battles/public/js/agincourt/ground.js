@@ -5,7 +5,7 @@ import { poseAt, rng } from '../engine/timeline.js';
 import { PICTURE, woodEdge } from './page.js';
 import { read, standing } from './moves.js';
 
-const GRAIN = 2, WIDE = PICTURE.x * 2 * GRAIN, TALL = (PICTURE.foot - PICTURE.hinge) * GRAIN;
+const GRAIN = 1.5, WIDE = PICTURE.x * 2 * GRAIN, TALL = (PICTURE.foot - PICTURE.hinge) * GRAIN;
 
 export function trodden(army, tables, duration) {
   const first = new Float32Array(WIDE * TALL).fill(Infinity), weight = new Float32Array(WIDE * TALL);
@@ -83,8 +83,9 @@ precision highp float; in vec2 q; in vec3 w; uniform sampler2D paint,water,trod,
 float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 void main(){
-  vec2 p=w.xz; vec3 col=texture(paint,q).rgb; float n=noise(p*1.3)*.6+noise(p*3.7)*.4, fine=noise(p*vec2(17.,5.))*.5+noise(p*vec2(39.,13.))*.5;
-  col*=.84+.32*fine; // the grain of the earth, for when the reader is close
+  vec2 p=w.xz; vec3 col=texture(paint,q).rgb; float n=noise(p*1.3)*.6+noise(p*3.7)*.4, px=max(length(dFdx(p)),length(dFdy(p)));
+  float fine=(noise(p*vec2(11.,4.))-.5)*(1.-smoothstep(.02,.06,px))+(noise(p*vec2(34.,12.))-.5)*(1.-smoothstep(.007,.02,px));
+  col*=1.+.30*fine; // the grain of the earth, for when the reader is close; from further off it would only flicker
   vec2 tr=texture(trod,q+(vec2(noise(p*.45),noise(p*.45+7.))-.5)*vec2(.03,.045)).rg; float since=t-tr.r*duration, k=smoothstep(-.5,3.5,since+(n-.5)*3.)*smoothstep(.10,.62,tr.g+(n-.5)*.5);
   vec3 churn=mix(texture(mud,p/${MUD}.).rgb,texture(mud,p.yx/${MUD}.*.61+.37).rgb,smoothstep(.35,.65,noise(p*.17)));
   col=mix(col,churn*(1.06-.3*tr.g),k*.93); col=mix(col,vec3(.2,.13,.09),k*(1.-k)*.7);
