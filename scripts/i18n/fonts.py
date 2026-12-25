@@ -30,7 +30,11 @@ SCRIPTS = {
 FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
             "'Della Respira'": ('serif', ['400']), 'Geist': ('sans', ['100 900']),
             # Power
-            'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700'])}
+            'Archivo': ('sans', ['500 800']), "'IBM Plex Sans'": ('sans', ['100 700']),
+            # Health Care
+            "'Bricolage Grotesque'": ('sans', ['200 800']), "'Source Sans 3'": ('sans', ['200 900'])}
+# Headline faces whose range starts light: they still take the bold cut where a script has only two.
+DISPLAY = {"'Bricolage Grotesque'"}
 
 
 def numbers(spec):
@@ -71,7 +75,7 @@ def main(cache):
         # letters. A script cut in two weights picks one per face: bold for headings.
         cuts = [(name, kind, w) for name, (kind, weights) in FAMILIES.items() for w in weights]
         if 'bold' in s:
-            cuts = [(name, 'bold' if int(w.split()[0]) >= 500 else 'regular', w) for name, (_, weights) in FAMILIES.items() for w in weights]
+            cuts = [(name, 'bold' if name in DISPLAY or int(w.split()[0]) >= 500 else 'regular', w) for name, (_, weights) in FAMILIES.items() for w in weights]
         faces = [f"@font-face {{ font-family: {name}; src: url({code}-{kind}.woff2) format('woff2'); font-weight: {w}; font-display: swap; unicode-range: {s['range']};{adjust} }}"
                  for name, kind, w in cuts]
         (OUT / f'{code}.css').write_text('/* Made by scripts/i18n/fonts.py. Noto and Amiri fonts, SIL Open Font License. */\n' + '\n'.join(faces) + '\n')
