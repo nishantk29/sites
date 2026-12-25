@@ -297,5 +297,16 @@ window.GAMES = [
     about: "A tile-drafting game for a TV and phones. Take creatures from three currents and let them sink into your pool.",
     color: "#1FA6B8", ink: "#111113",
     mark: '<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M9 19c5-4 10-4 15 0s10 4 15 0M9 29c5-4 10-4 15 0s10 4 15 0"/><circle cx="24" cy="39" r="4"/>'
+  },
+  {
+    id: "frontroom", visible: false, kind: "game",
+    name: "Front Room",
+    href: "https://frontroom.hatethespurs.com",
+    players: "2-8 players", min: 2, max: 8,
+    situations: ["living-room"], styles: ["one-phone"],
+    tag: "Party games for the TV. Your phone is the controller.",
+    about: "Party games for the TV. Your phone is the controller.",
+    color: "#3D7BFF", ink: "#111113",
+    mark: '<circle cx="24" cy="24" r="16"/>'
   }
 ];

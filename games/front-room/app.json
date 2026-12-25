@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 280,
+      "id": "frontroom",
+      "visible": false,
+      "kind": "game",
+      "name": "Front Room",
+      "href": "https://frontroom.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Party games for the TV. Your phone is the controller.",
+      "about": "Party games for the TV. Your phone is the controller.",
+      "color": "#3D7BFF",
+      "ink": "#111113",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "frontroom.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Front Room",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Game rules and code are original.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}

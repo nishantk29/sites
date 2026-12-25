@@ -8,6 +8,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/council-night`
 - `games/deduce`
 - `games/four-groups`
+- `games/front-room`
 - `games/imposter-night`
 - `games/odd-card`
 - `games/odd-one-out`
@@ -180,6 +181,20 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces.
+
+## Front Room
+
+`games/front-room`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Gin Rummy
 

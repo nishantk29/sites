@@ -5,6 +5,7 @@
   "games/council-night",
   "games/deduce",
   "games/four-groups",
+  "games/front-room",
   "games/imposter-night",
   "games/odd-card",
   "games/odd-one-out",
@@ -292,6 +293,13 @@
     }
    ],
    "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces."
+  },
+  {
+   "app": "games/front-room",
+   "title": "Front Room",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Game rules and code are original."
   },
   {
    "app": "games/gin-rummy",
