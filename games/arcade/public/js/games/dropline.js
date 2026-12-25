@@ -1,8 +1,11 @@
 // Dropline: falling blocks, a ghost piece, hold and levels. Original code and art.
-import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
+import { PAL, rng, levelSeed } from '../engine.js';
+import { effects } from '../look.js';
+import { makeWell } from '../well.js';
 
 export const meta = {
-  id: 'dropline', name: 'Dropline', accent: PAL.sky,
+  id: 'dropline', name: 'Dropline', accent: PAL.sky, field: '#1B3A78',
+  peek: { at: 1, play: (g) => { [-4, 3, 0, -2, 4, -4, 2, 1, 4].forEach((n, i) => { if (i % 3 === 1) g.act('rotate', true); for (let k = 0; k < Math.abs(n); k++) { g.act(n < 0 ? 'left' : 'right', true); g.act(n < 0 ? 'left' : 'right', false); } if (i < 8) g.act('drop', true); }); for (let k = 0; k < 9; k++) { g.act('down', true); g.act('down', false); } } },
   how: ['Drag sideways to move, tap to turn, flick down to drop. The buttons do the same.', 'Fill a row with no gaps to clear it. Clear more rows at once for more points.', 'Hold saves a piece for later. The faint outline shows where it will land.'],
   keyHelp: 'Keys: arrows move and turn, Space drops, C holds.',
   levels: true,
@@ -83,8 +86,11 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
   rand = rng(spec.seed);
   const board = emptyBoard(), next = makeBag(rand);
   spec.garbage.forEach((row, i) => { board[ROWS - 1 - i] = row.slice(); });
-  let queue = [next(), next(), next()], cur = null, holdId = -1, canHold = true, grav = 0, lock = 0, flashRows = [], flashT = 0, held = {}, das = {}, drag = null;
+  let queue = [next(), next(), next()], cur = null, holdId = -1, canHold = true, grav = 0, lock = 0, serial = 0, held = {}, das = {}, drag = null;
+  const fx = g.fx = effects(calm);
+  const well = makeWell({ name: 'dropline', field: meta.field, line: '#C9D8F2', cols: COLS, rows: ROWS, cell: CELL, ox: OX, oy: OY, colorOf: (v) => COLORS[v - 1], cellsOf, fx, calm });
   const spawn = (id = queue.shift()) => {
+    serial++;
     if (id === undefined) id = next();
     while (queue.length < 3) queue.push(next());
     cur = { id, rot: 0, x: Math.floor((COLS - SHAPES[id].n) / 2), y: -1 };
@@ -99,13 +105,13 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     if (cellsOf(cur.id, cur.rot).some(([, dy]) => cur.y + dy < 0)) { lockPiece(board, cur); g.over = true; sfx.blip(120, 0.3, 'sawtooth'); return; }
     lockPiece(board, cur);
     const full = board.map((r, i) => (r.every(Boolean) ? i : -1)).filter((i) => i >= 0);
-    const n = clearLines(board);
-    if (n) { g.lines += n; g.score += lineScore(n, 1 + Math.floor(level / 4)); if (g.lines >= g.goal) { g.cleared = true; g.over = true; g.stars = starsFor(g.score, g.goal); }
-    flashRows = full; flashT = calm ? 0 : 5; sfx.blip(500 + n * 120, 0.12, 'triangle'); }
+    const before = full.length ? board.map((r) => r.slice()) : null, n = clearLines(board);
+    if (n) { well.cleared(full, before); g.lines += n; g.score += lineScore(n, 1 + Math.floor(level / 4)); if (g.lines >= g.goal) { g.cleared = true; g.over = true; g.stars = starsFor(g.score, g.goal); }
+    sfx.blip(500 + n * 120, 0.12, 'triangle'); }
     else sfx.blip(150, 0.04);
     spawn();
   };
-  const hardDrop = () => { const y = ghostY(board, cur); g.score += 2 * (y - cur.y); cur.y = y; settle(); };
+  const hardDrop = () => { const y = ghostY(board, cur); well.dropped({ ...cur, y }, cur.y); g.score += 2 * (y - cur.y); cur.y = y; settle(); };
   g.act = (name, down) => {
     if (name === 'left' || name === 'right' || name === 'down') { held[name] = down; das[name] = 0; if (!down) return; }
     if (!down || g.over) return;
@@ -130,7 +136,6 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     }
   };
   g.step = () => {
-    if (flashT > 0) flashT--;
     if (g.over) return;
     for (const k of ['left', 'right']) if (held[k]) { das[k]++; if (das[k] > 10 && das[k] % 3 === 0) move(k === 'left' ? -1 : 1); }
     if (held.down && ++das.down % 2 === 0 && !collides(board, { ...cur, y: cur.y + 1 })) { cur.y++; g.score += 1; }
@@ -138,29 +143,11 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     if (onFloor) { if (++lock >= 30) settle(); }
     else { lock = 0; if (++grav >= spec.gravity) { grav = 0; cur.y++; } }
   };
-  const box = (c, x, y, id, a = 1) => { c.globalAlpha = a; c.fillStyle = COLORS[id]; c.fillRect(x + 1, y + 1, CELL - 2, CELL - 2); c.globalAlpha = 1; };
-  const mini = (c, id, cx, cy) => { const s = 14, cells = cellsOf(id, 0); const n = SHAPES[id].n; for (const [dx, dy] of cells) { c.fillStyle = COLORS[id]; c.fillRect(cx + (dx - n / 2) * s, cy + (dy - n / 2) * s, s - 2, s - 2); } };
   g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(244,239,230,.08)'; c.lineWidth = 1;
-    for (let x = 0; x <= COLS; x++) { c.beginPath(); c.moveTo(OX + x * CELL + 0.5, OY); c.lineTo(OX + x * CELL + 0.5, OY + ROWS * CELL); c.stroke(); }
-    for (let y = 0; y <= ROWS; y++) { c.beginPath(); c.moveTo(OX, OY + y * CELL + 0.5); c.lineTo(OX + COLS * CELL, OY + y * CELL + 0.5); c.stroke(); }
-    c.strokeStyle = PAL.iron; c.lineWidth = 2; c.strokeRect(OX - 1, OY - 1, COLS * CELL + 2, ROWS * CELL + 2);
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (board[y][x]) box(c, OX + x * CELL, OY + y * CELL, board[y][x] - 1);
-    if (!g.over) {
-      const gy = ghostY(board, cur);
-      for (const [dx, dy] of cellsOf(cur.id, cur.rot)) {
-        c.strokeStyle = COLORS[cur.id]; c.lineWidth = 2; c.globalAlpha = 0.55;
-        c.strokeRect(OX + (cur.x + dx) * CELL + 2, OY + (gy + dy) * CELL + 2, CELL - 4, CELL - 4); c.globalAlpha = 1;
-      }
-      for (const [dx, dy] of cellsOf(cur.id, cur.rot)) if (cur.y + dy >= 0) box(c, OX + (cur.x + dx) * CELL, OY + (cur.y + dy) * CELL, cur.id);
-    }
-    if (flashT > 0) { c.fillStyle = PAL.paper; for (const r of flashRows) c.fillRect(OX, OY + r * CELL, COLS * CELL, CELL); }
-    const px = 272;
-    label(c, 'Next', px, 40, { size: 15, color: PAL.iron });
-    queue.slice(0, 3).forEach((id, i) => mini(c, id, px + 36, 80 + i * 52));
-    label(c, 'Hold', px, 250, { size: 15, color: canHold ? PAL.iron : '#6b675e' });
-    if (holdId >= 0) mini(c, holdId, px + 36, 292);
+    c.save(); fx.shift(c);
+    well.draw(c, { board, cur, serial, ghost: g.over ? 0 : ghostY(board, cur), over: g.over, queue, holdId, canHold });
+    fx.draw(c);
+    c.restore();
   };
   g.board = board;
   g.debug = () => ({ cur, board, queue });

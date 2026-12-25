@@ -6,8 +6,8 @@ Play at [arcade.hatethespurs.com](https://arcade.hatethespurs.com) once it is de
 
 ## Adding a game
 
-1. Add `public/js/games/<id>.js` exporting `meta` (id, name, accent, how, keys, buttons, optional options) and `create()`.
-2. Add one line to `public/js/registry.js` (`id: '<id>'`). The service worker reads that list to precache the game's code.
+1. Add `public/js/games/<id>.js` exporting `meta` (id, name, accent, field, peek, how, keys, buttons, optional options) and `create()`. Draw it with `public/js/look.js`.
+2. Add one line to `public/js/registry.js` (`id: '<id>'`), then run `node tools/posters.mjs` for its home picture. The service worker reads that list to precache the game's code.
 
 ## Tests
 
