@@ -99,7 +99,7 @@ test('the page keys move one screen, down to the foot and back up', async ({ pag
 });
 
 test('the first screen names all the sites, and each name goes to its site', async ({ page }) => {
-  await expect(page.locator('.intro__line')).toContainText(/^Nine small websites/);
+  await expect(page.locator('.intro__line')).toContainText(/^Ten small websites/);
   for (const s of SITES) await expect(page.locator('.jump', { hasText: s.name })).toBeInViewport({ ratio: 1 });
   await page.locator('.jump', { hasText: 'Power' }).click();
   await rest(page);
