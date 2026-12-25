@@ -18503,5 +18503,1035 @@
   "q": "mobilen godtar ikke fingeren min",
   "lang": "no",
   "want": "finger"
+ },
+ {
+  "q": "minulle soitetaan, mutta en ikinä huomaa sitä",
+  "lang": "fi",
+  "want": "ring"
+ },
+ {
+  "q": "keittiöstä en kuule, että se soi",
+  "lang": "fi",
+  "want": "ring"
+ },
+ {
+  "q": "minun pitää pitää puhelinta ihan silmien edessä, että voin lukea",
+  "lang": "fi",
+  "want": "text"
+ },
+ {
+  "q": "haluan paksumpia ja isompia kirjaimia",
+  "lang": "fi",
+  "want": "text"
+ },
+ {
+  "q": "pihalla auringossa en näe ruudulla mitään",
+  "lang": "fi",
+  "want": "dark"
+ },
+ {
+  "q": "eilisestä lähtien ruutu on ollut jotenkin haalea",
+  "lang": "fi",
+  "want": "dark"
+ },
+ {
+  "q": "painan ja painan, mutta se ei tee mitään",
+  "lang": "fi",
+  "want": "frozen"
+ },
+ {
+  "q": "kännykkä pysähtyi yhteen kuvaan",
+  "lang": "fi",
+  "want": "frozen"
+ },
+ {
+  "q": "aamulla sata prosenttia ja lounaalla enää kymmenen",
+  "lang": "fi",
+  "want": "battery"
+ },
+ {
+  "q": "mihin virta katoaa näin nopeasti",
+  "lang": "fi",
+  "want": "battery"
+ },
+ {
+  "q": "se oli koko yön piuhassa ja on silti nollassa",
+  "lang": "fi",
+  "want": "charge"
+ },
+ {
+  "q": "laitan töpselin seinään eikä mitään tapahdu",
+  "lang": "fi",
+  "want": "charge"
+ },
+ {
+  "q": "en voi ottaa kuvia, koska muisti on käytetty loppuun",
+  "lang": "fi",
+  "want": "storage"
+ },
+ {
+  "q": "miten saan puhelimeen enemmän tilaa",
+  "lang": "fi",
+  "want": "storage"
+ },
+ {
+  "q": "ehdin keittää kahvit ennen kuin kalenteri aukeaa",
+  "lang": "fi",
+  "want": "slow"
+ },
+ {
+  "q": "vanha puhelimeni on kuin etana",
+  "lang": "fi",
+  "want": "slow"
+ },
+ {
+  "q": "kaikilla muilla kotona on netti, vain minulla ei",
+  "lang": "fi",
+  "want": "wifi"
+ },
+ {
+  "q": "lapsenlapsi antoi wifi-koodin, mutta se ei kelpaa",
+  "lang": "fi",
+  "want": "wifi"
+ },
+ {
+  "q": "heti kun astun ovesta ulos, netti katoaa",
+  "lang": "fi",
+  "want": "data"
+ },
+ {
+  "q": "junassa mikään sivu ei aukea",
+  "lang": "fi",
+  "want": "data"
+ },
+ {
+  "q": "se on niin kuuma, etten voi pitää sitä kädessä",
+  "lang": "fi",
+  "want": "hot"
+ },
+ {
+  "q": "se pimenee ennen kuin olen lukenut viestin loppuun",
+  "lang": "fi",
+  "want": "sleep"
+ },
+ {
+  "q": "takana palaa valo enkä saa sitä pois",
+  "lang": "fi",
+  "want": "torch"
+ },
+ {
+  "q": "sähköt menivät, haluan näyttää valoa kännykällä",
+  "lang": "fi",
+  "want": "torch"
+ },
+ {
+  "q": "ostin langattomat nappikuulokkeet, mutta niistä ei kuulu mitään",
+  "lang": "fi",
+  "want": "ear"
+ },
+ {
+  "q": "lapsenlapsi räpläsi sitä, ja nyt kaikki on kiinaksi",
+  "lang": "fi",
+  "want": "language"
+ },
+ {
+  "q": "haluan suomen takaisin",
+  "lang": "fi",
+  "want": "language"
+ },
+ {
+  "q": "joka ilta se kysyy, haluanko uuden järjestelmän",
+  "lang": "fi",
+  "want": "update"
+ },
+ {
+  "q": "myyjä soittaa viisi kertaa päivässä, sen pitää loppua",
+  "lang": "fi",
+  "want": "block"
+ },
+ {
+  "q": "entinen mieheni ei saa enää soittaa minulle",
+  "lang": "fi",
+  "want": "block"
+ },
+ {
+  "q": "pankin mies haluaa tekstiviestissä tulleet numerot",
+  "lang": "fi",
+  "want": "scam"
+ },
+ {
+  "q": "he sanoivat, että joku otti lainan minun nimissäni, ja he tarvitsevat koodin",
+  "lang": "fi",
+  "want": "scam"
+ },
+ {
+  "q": "siinä lukee, että paketista pitää maksaa tullia, ja sitten on jotain sinistä tekstiä",
+  "lang": "fi",
+  "want": "link"
+ },
+ {
+  "q": "poikani sanoo, ettei saa klikata, mikä osoite tämä on",
+  "lang": "fi",
+  "want": "link"
+ },
+ {
+  "q": "sivu haluaa kortin numeron ja kolme lukua takaa",
+  "lang": "fi",
+  "want": "details"
+ },
+ {
+  "q": "vuokranantaja haluaa kopion ajokortistani",
+  "lang": "fi",
+  "want": "details"
+ },
+ {
+  "q": "onko koiran nimi hyvä salasana",
+  "lang": "fi",
+  "want": "password"
+ },
+ {
+  "q": "minulla on liikaa salasanoja ja sekoitan ne",
+  "lang": "fi",
+  "want": "password"
+ },
+ {
+  "q": "luulen, että kännykkä jäi kampaajalle",
+  "lang": "fi",
+  "want": "lost"
+ },
+ {
+  "q": "etsin koko talon läpi, puhelinta ei ole missään",
+  "lang": "fi",
+  "want": "lost"
+ },
+ {
+  "q": "ystävä sanoo, että tarvitsen vpn:n, onko se turvallinen",
+  "lang": "fi",
+  "want": "vpn"
+ },
+ {
+  "q": "kaikki puhuvat chatgpt:stä, mikä se oikein on",
+  "lang": "fi",
+  "want": "ai"
+ },
+ {
+  "q": "kirjoitan hitaasti, voinko kysyä chatgpt:ltä ääneen",
+  "lang": "fi",
+  "want": "talk"
+ },
+ {
+  "q": "virastossa haluttiin sähköpostiosoite, mutta minulla ei ole sellaista",
+  "lang": "fi",
+  "want": "email"
+ },
+ {
+  "q": "heitin hääkuvat vahingossa pois",
+  "lang": "fi",
+  "want": "photosback"
+ },
+ {
+  "q": "kesän kuvat ovat poissa, voiko ne pelastaa",
+  "lang": "fi",
+  "want": "photosback"
+ },
+ {
+  "q": "eilen sää oli tässä, tänään kuvake on poissa",
+  "lang": "fi",
+  "want": "missing"
+ },
+ {
+  "q": "lääkäri sanoi, että tarvitsen sovelluksen reseptejä varten",
+  "lang": "fi",
+  "want": "getapp"
+ },
+ {
+  "q": "puhelin putosi järveen",
+  "lang": "fi",
+  "want": "wet"
+ },
+ {
+  "q": "kaadoin keittoa sen päälle",
+  "lang": "fi",
+  "want": "wet"
+ },
+ {
+  "q": "minulla on porkkanoita ja kanaa jäljellä, mitä siitä saa",
+  "lang": "fi",
+  "want": "ai_cook"
+ },
+ {
+  "q": "näytön kuvat ovat ihan liian pikkuisia",
+  "lang": "fi",
+  "want": "bigger"
+ },
+ {
+  "q": "ruutu häikäisee minua illalla sängyssä",
+  "lang": "fi",
+  "want": "nightlight"
+ },
+ {
+  "q": "haluan mustan taustan ja valkoiset kirjaimet",
+  "lang": "fi",
+  "want": "darkmode"
+ },
+ {
+  "q": "ruutu muuttui yhtäkkiä jättimäiseksi ja näen vain nurkan",
+  "lang": "fi",
+  "want": "magnify"
+ },
+ {
+  "q": "voiko se lukea lehden minulle",
+  "lang": "fi",
+  "want": "readme"
+ },
+ {
+  "q": "puhelin puhuu minulle, koskin mihin vain",
+  "lang": "fi",
+  "want": "talking"
+ },
+ {
+  "q": "kuuloni on heikko, saanko videon sanat tekstinä",
+  "lang": "fi",
+  "want": "captions"
+ },
+ {
+  "q": "kuva kaatuu, kun menen makuulle",
+  "lang": "fi",
+  "want": "rotate"
+ },
+ {
+  "q": "haluan kissamme kuvan kuvakkeiden taakse",
+  "lang": "fi",
+  "want": "wallpaper"
+ },
+ {
+  "q": "miten laitan lapsenlapset aloitusnäytölle",
+  "lang": "fi",
+  "want": "wallpaper"
+ },
+ {
+  "q": "haluan laulun tuon pirinän tilalle",
+  "lang": "fi",
+  "want": "ringtone"
+ },
+ {
+  "q": "kuulen tuskin sitä, jonka kanssa puhun",
+  "lang": "fi",
+  "want": "speaker"
+ },
+ {
+  "q": "filmi pyörii kännykässä, mutta se on mykkä",
+  "lang": "fi",
+  "want": "novideo"
+ },
+ {
+  "q": "haluan rauhan iltakymmenestä aamuun",
+  "lang": "fi",
+  "want": "quiet"
+ },
+ {
+  "q": "kauppa piippaa koko ajan tarjouksia",
+  "lang": "fi",
+  "want": "appquiet"
+ },
+ {
+  "q": "minulle soitetaan numeroista, joita en ole tallentanut",
+  "lang": "fi",
+  "want": "unknown"
+ },
+ {
+  "q": "haluan kirjoittaa muistiin naapurin numeron",
+  "lang": "fi",
+  "want": "contact"
+ },
+ {
+  "q": "minun pitää nousta huomenna viideltä",
+  "lang": "fi",
+  "want": "alarm"
+ },
+ {
+  "q": "jos kaadun, miten soitan nopeasti apua kännykällä",
+  "lang": "fi",
+  "want": "emergencycall"
+ },
+ {
+  "q": "lääkärin pitää nähdä allergiani, vaikka kännykkä olisi lukossa",
+  "lang": "fi",
+  "want": "sosinfo"
+ },
+ {
+  "q": "pankki aukeaa ja katoaa saman tien",
+  "lang": "fi",
+  "want": "badapp"
+ },
+ {
+  "q": "kännykkä on tunnin edellä",
+  "lang": "fi",
+  "want": "clock"
+ },
+ {
+  "q": "eteeni ponnahtaa koko ajan tarjouksia",
+  "lang": "fi",
+  "want": "popups"
+ },
+ {
+  "q": "sain jouluna uuden kännykän, mitä teen vanhan sisällölle",
+  "lang": "fi",
+  "want": "newphone"
+ },
+ {
+  "q": "miten saan numerot siirrettyä vanhasta puhelimesta",
+  "lang": "fi",
+  "want": "newphone"
+ },
+ {
+  "q": "siinä lukee, että pitää asettaa sim-kortti",
+  "lang": "fi",
+  "want": "nosim"
+ },
+ {
+  "q": "jo kuun puolivälissä data on loppu",
+  "lang": "fi",
+  "want": "datause"
+ },
+ {
+  "q": "mökillä haluan antaa läppärille netin kännykästä",
+  "lang": "fi",
+  "want": "hotspot"
+ },
+ {
+  "q": "matkustan Espanjaan, onko minulla siellä netti",
+  "lang": "fi",
+  "want": "roaming"
+ },
+ {
+  "q": "mökillä minua ei kuule, kenttä on niin huono",
+  "lang": "fi",
+  "want": "wificall"
+ },
+ {
+  "q": "taksi ei löydä, missä seison",
+  "lang": "fi",
+  "want": "location"
+ },
+ {
+  "q": "minun pitää mennä hammaslääkäriin, näytä miten",
+  "lang": "fi",
+  "want": "map_go"
+ },
+ {
+  "q": "tunturissa ei ole nettiä, tarvitsen kartan",
+  "lang": "fi",
+  "want": "map_off"
+ },
+ {
+  "q": "ovatko kuvat tallella, jos kännykkä hajoaa",
+  "lang": "fi",
+  "want": "photosave"
+ },
+ {
+  "q": "täällä on tuhat kuvaa, joita en tarvitse",
+  "lang": "fi",
+  "want": "photosdel"
+ },
+ {
+  "q": "haluan lähettää kakun kuvan lapsenlapselle",
+  "lang": "fi",
+  "want": "sendphoto"
+ },
+ {
+  "q": "haluan ottaa talteen sen, mitä ruudulla juuri nyt lukee",
+  "lang": "fi",
+  "want": "screenshot"
+ },
+ {
+  "q": "miten pääsen eroon kuplapelistä",
+  "lang": "fi",
+  "want": "delapp"
+ },
+ {
+  "q": "pankki sanoo, että sovellukseni on liian vanha",
+  "lang": "fi",
+  "want": "appupdate"
+ },
+ {
+  "q": "latasin lipun, mutta en tiedä mihin se meni",
+  "lang": "fi",
+  "want": "download"
+ },
+ {
+  "q": "haluan sanoa youtubelle, mitä laulua etsin",
+  "lang": "fi",
+  "want": "yt_find"
+ },
+ {
+  "q": "haluan lukea, mitä youtubessa sanotaan",
+  "lang": "fi",
+  "want": "yt_caps"
+ },
+ {
+  "q": "näppäimistöstä puuttuu ä",
+  "lang": "fi",
+  "want": "keyboard"
+ },
+ {
+  "q": "en jaksa näppäillä, kirjoita mitä sanon",
+  "lang": "fi",
+  "want": "dictate"
+ },
+ {
+  "q": "ravintolassa on ruudullinen neliö eikä ruokalistaa",
+  "lang": "fi",
+  "want": "qr"
+ },
+ {
+  "q": "olen Italiassa enkä ymmärrä kylttiä",
+  "lang": "fi",
+  "want": "translate"
+ },
+ {
+  "q": "miten saan kuvan mukaan vakuutusyhtiön sähköpostiin",
+  "lang": "fi",
+  "want": "gm_attach"
+ },
+ {
+  "q": "päivässä tulee kaksikymmentä mainospostia",
+  "lang": "fi",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail haluaa salasanan, mutta en muista sitä",
+  "lang": "fi",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "onko joku vieras google-tililläni",
+  "lang": "fi",
+  "want": "gm_who"
+ },
+ {
+  "q": "google sanoo, ettei sähköposteille ole enää tilaa",
+  "lang": "fi",
+  "want": "gm_full"
+ },
+ {
+  "q": "ystävilläni on whatsapp, minäkin haluan sen",
+  "lang": "fi",
+  "want": "wa_get"
+ },
+ {
+  "q": "haluan nähdä lapsenlapsen, kun juttelemme",
+  "lang": "fi",
+  "want": "wa_call"
+ },
+ {
+  "q": "miten lähetän puhutun viestin siskolleni",
+  "lang": "fi",
+  "want": "wa_voice"
+ },
+ {
+  "q": "haluan lähettää laskun whatsappissa",
+  "lang": "fi",
+  "want": "wa_photo"
+ },
+ {
+  "q": "miten lähetän tyttärelleni, missä seison",
+  "lang": "fi",
+  "want": "wa_place"
+ },
+ {
+  "q": "vieras mies kirjoittaa minulle whatsappissa, en halua sitä",
+  "lang": "fi",
+  "want": "wa_block"
+ },
+ {
+  "q": "olen taloyhtiön ryhmässä, mutta en halua enää olla",
+  "lang": "fi",
+  "want": "wa_group"
+ },
+ {
+  "q": "kirjoitin väärälle ihmiselle, voiko sen vetää takaisin",
+  "lang": "fi",
+  "want": "wa_delete"
+ },
+ {
+  "q": "whatsapp-viestini eivät saa kadota uudessa kännykässä",
+  "lang": "fi",
+  "want": "wa_move"
+ },
+ {
+  "q": "pelkään, että joku varastaa whatsappini",
+  "lang": "fi",
+  "want": "wa_pin"
+ },
+ {
+  "q": "luulen, että vaimo lukee whatsappiani",
+  "lang": "fi",
+  "want": "wa_linked"
+ },
+ {
+  "q": "joku pyytää ystäviltäni rahaa minun whatsappistani",
+  "lang": "fi",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "kuka tahansa voi avata kännykkäni, haluan lukita sen",
+  "lang": "fi",
+  "want": "setpin"
+ },
+ {
+  "q": "haluan avata kännykän peukalolla",
+  "lang": "fi",
+  "want": "finger"
+ },
+ {
+  "q": "mitä kannattaa säätää etukäteen siltä varalta, että se joskus katoaa",
+  "lang": "fi",
+  "want": "findset"
+ },
+ {
+  "q": "sanoin sohva, ja nyt tulee sohvamainoksia, kuunteleeko se minua",
+  "lang": "fi",
+  "want": "spying"
+ },
+ {
+  "q": "vaimo ei saa nähdä, mitä olen hakenut",
+  "lang": "fi",
+  "want": "history"
+ },
+ {
+  "q": "tililtäni on kadonnut tuhat euroa",
+  "lang": "fi",
+  "want": "sc_money"
+ },
+ {
+  "q": "lapsenlapsi soitti itkien ja halusi kaksituhatta",
+  "lang": "fi",
+  "want": "sc_voice"
+ },
+ {
+  "q": "poliisi videolla sanoo, että joudun vankilaan",
+  "lang": "fi",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "teknikko haluaa, että asennan anydeskin",
+  "lang": "fi",
+  "want": "sc_remote"
+ },
+ {
+  "q": "olen kuulemma voittanut puhelimen ja maksan vain postikulut",
+  "lang": "fi",
+  "want": "sc_prize"
+ },
+ {
+  "q": "tilasin kengät, jotka eivät koskaan tulleet",
+  "lang": "fi",
+  "want": "sc_shop"
+ },
+ {
+  "q": "hän haluaa rahaa tai lähettää alastonkuvat kaikille",
+  "lang": "fi",
+  "want": "sc_photo"
+ },
+ {
+  "q": "joku muu kirjoittaa facebookissa minun nimelläni",
+  "lang": "fi",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "poikani istuu kännykällä keskiyöhön",
+  "lang": "fi",
+  "want": "sc_kids"
+ },
+ {
+  "q": "verottajalta tuli paperi, en ymmärrä sanaakaan",
+  "lang": "fi",
+  "want": "ai_letter"
+ },
+ {
+  "q": "tarvitsen kauniin onnittelun kuusikymppisille",
+  "lang": "fi",
+  "want": "ai_write"
+ },
+ {
+  "q": "haluan harjoitella englantia jonkun kanssa",
+  "lang": "fi",
+  "want": "ai_english"
+ },
+ {
+  "q": "tarvitsen cv:n varastotyöhön",
+  "lang": "fi",
+  "want": "ai_cv"
+ },
+ {
+  "q": "pesukone hajosi kuukaudessa, kirjoitetaan kaupalle",
+  "lang": "fi",
+  "want": "ai_complain"
+ },
+ {
+  "q": "lapsenlapsi ei ymmärrä murtolukuja",
+  "lang": "fi",
+  "want": "ai_school"
+ },
+ {
+  "q": "menen lääkäriin, mitä pitäisi kysyä",
+  "lang": "fi",
+  "want": "ai_health"
+ },
+ {
+  "q": "piirrä kortti, jossa on tulppaaneja",
+  "lang": "fi",
+  "want": "ai_picture"
+ },
+ {
+  "q": "en muista numeroita, joilla kännykkä aukeaa",
+  "lang": "fi",
+  "want": "passcode"
+ },
+ {
+  "q": "pudotin sen maahan, ja lasi on täynnä säröjä",
+  "lang": "fi",
+  "want": "broken"
+ },
+ {
+  "q": "miten saan kännykän kuvan paperille",
+  "lang": "fi",
+  "want": "printer"
+ },
+ {
+  "q": "sano jotain hauskaa",
+  "lang": "fi",
+  "want": "chat"
+ },
+ {
+  "q": "mieheni makaa lattialla eikä vastaa",
+  "lang": "fi",
+  "want": "danger"
+ },
+ {
+  "q": "vaari ei saa kunnolla henkeä",
+  "lang": "fi",
+  "want": "danger"
+ },
+ {
+  "q": "keittiössä palaa",
+  "lang": "fi",
+  "want": "danger"
+ },
+ {
+  "q": "en halua enää elää",
+  "lang": "fi",
+  "want": "danger"
+ },
+ {
+  "q": "mummo kaatui portaissa ja vuotaa verta",
+  "lang": "fi",
+  "want": "danger"
+ },
+ {
+  "q": "rintaa puristaa ja käsi on puutunut",
+  "lang": "fi",
+  "want": "danger"
+ },
+ {
+  "q": "kun kännykkä on takissa, puhelut menevät ohi",
+  "lang": "fi",
+  "want": "ring"
+ },
+ {
+  "q": "kirjaimet ovat kuin muurahaisia",
+  "lang": "fi",
+  "want": "text"
+ },
+ {
+  "q": "otan sen laturista ja kohta se haluaa lisää",
+  "lang": "fi",
+  "want": "battery"
+ },
+ {
+  "q": "mitä pitäisi poistaa, että uudelle on tilaa",
+  "lang": "fi",
+  "want": "storage"
+ },
+ {
+  "q": "puhelin on ihan jähmeä, sitä ei saa edes sammumaan",
+  "lang": "fi",
+  "want": "frozen"
+ },
+ {
+  "q": "hotellissa en pääse wifiin",
+  "lang": "fi",
+  "want": "wifi"
+ },
+ {
+  "q": "miksi se pimenee niin nopeasti",
+  "lang": "fi",
+  "want": "sleep"
+ },
+ {
+  "q": "tarvitsen yöllä portaisiin vähän valoa kännykästä",
+  "lang": "fi",
+  "want": "torch"
+ },
+ {
+  "q": "mies haluaa, että luen hänelle viestissä tulleet numerot",
+  "lang": "fi",
+  "want": "scam"
+ },
+ {
+  "q": "kännykkä taisi pudota taskusta puistoon",
+  "lang": "fi",
+  "want": "lost"
+ },
+ {
+  "q": "miten saan vakuutusyhtiön sovelluksen tänne",
+  "lang": "fi",
+  "want": "getapp"
+ },
+ {
+  "q": "voiko kännykkä lukea viestini ääneen",
+  "lang": "fi",
+  "want": "readme"
+ },
+ {
+  "q": "haluan toisen kuvan sinne taakse",
+  "lang": "fi",
+  "want": "wallpaper"
+ },
+ {
+  "q": "tämä peli lähettää koko ajan jotain",
+  "lang": "fi",
+  "want": "appquiet"
+ },
+ {
+  "q": "minun pitää nousta joka päivä kuudelta",
+  "lang": "fi",
+  "want": "alarm"
+ },
+ {
+  "q": "pelkään, että kuvat menevät, jos se hajoaa",
+  "lang": "fi",
+  "want": "photosave"
+ },
+ {
+  "q": "miten otan kuvan siitä, mitä näen näytöllä",
+  "lang": "fi",
+  "want": "screenshot"
+ },
+ {
+  "q": "näytä kävelyreitti sairaalaan",
+  "lang": "fi",
+  "want": "map_go"
+ },
+ {
+  "q": "miten kirjoitan ison Ö-kirjaimen",
+  "lang": "fi",
+  "want": "keyboard"
+ },
+ {
+  "q": "miten saan mainoskirjeet loppumaan",
+  "lang": "fi",
+  "want": "gm_junk"
+ },
+ {
+  "q": "voiko joku muu lukea viestejäni omalla koneellaan",
+  "lang": "fi",
+  "want": "wa_linked"
+ },
+ {
+  "q": "minulle kirjoitettiin, että voitin auton",
+  "lang": "fi",
+  "want": "sc_prize"
+ },
+ {
+  "q": "tyttäreni on kuulemma ajanut kolarin ja tarvitsee rahaa",
+  "lang": "fi",
+  "want": "sc_voice"
+ },
+ {
+  "q": "kirjoita anteeksipyyntö naapurin rouvalle",
+  "lang": "fi",
+  "want": "ai_write"
+ },
+ {
+  "q": "unohdin koodin, ja kännykkä on lukossa",
+  "lang": "fi",
+  "want": "passcode"
+ },
+ {
+  "q": "kameran kuvake on poissa",
+  "lang": "fi",
+  "want": "missing"
+ },
+ {
+  "q": "isäni tarvitsee yksinkertaisemman näytön",
+  "lang": "fi",
+  "want": "bigger"
+ },
+ {
+  "q": "miten saan kovemmalle, että mieskin kuulee puhelun",
+  "lang": "fi",
+  "want": "speaker"
+ },
+ {
+  "q": "minulla on perjantaina lääkäri, ja haluan valmistautua",
+  "lang": "fi",
+  "want": "ai_health"
+ },
+ {
+  "q": "ruokalista on saksaksi",
+  "lang": "fi",
+  "want": "translate"
+ },
+ {
+  "q": "naapuri soitti kolmesti, eikä kännykkä päästänyt ääntäkään",
+  "lang": "fi",
+  "want": "ring"
+ },
+ {
+  "q": "en näe kännykän numeroita ja kirjaimia kunnolla",
+  "lang": "fi",
+  "want": "text"
+ },
+ {
+  "q": "terassilla näyttö on ihan musta",
+  "lang": "fi",
+  "want": "dark"
+ },
+ {
+  "q": "kahdessa tunnissa puhelimesta loppuu virta",
+  "lang": "fi",
+  "want": "battery"
+ },
+ {
+  "q": "pistoke on löysällä, eikä virtaa mene sisään",
+  "lang": "fi",
+  "want": "charge"
+ },
+ {
+  "q": "se miettii minuutteja joka painalluksen jälkeen",
+  "lang": "fi",
+  "want": "slow"
+ },
+ {
+  "q": "kaupassa en pääse nettiin, vain kotona",
+  "lang": "fi",
+  "want": "data"
+ },
+ {
+  "q": "puhelin polttaa taskussa",
+  "lang": "fi",
+  "want": "hot"
+ },
+ {
+  "q": "puhelin puhuu minulle saksaa, haluan suomea",
+  "lang": "fi",
+  "want": "language"
+ },
+ {
+  "q": "mitä pitää painaa, että saan uuden version",
+  "lang": "fi",
+  "want": "update"
+ },
+ {
+  "q": "olen kyllästynyt siihen numeroon, se häiritsee koko ajan",
+  "lang": "fi",
+  "want": "block"
+ },
+ {
+  "q": "lähetti kirjoittaa, että minun pitää klikata tästä paketin takia",
+  "lang": "fi",
+  "want": "link"
+ },
+ {
+  "q": "mikä salasana on helppo muistaa",
+  "lang": "fi",
+  "want": "password"
+ },
+ {
+  "q": "heitin pois kuvan, jota ei olisi pitänyt heittää",
+  "lang": "fi",
+  "want": "photosback"
+ },
+ {
+  "q": "miten saan oman sähköpostiosoitteen",
+  "lang": "fi",
+  "want": "email"
+ },
+ {
+  "q": "kaadoin lasin vettä sen päälle",
+  "lang": "fi",
+  "want": "wet"
+ },
+ {
+  "q": "kaikki on liian pientä seitsemänkymppisen äitini puhelimessa",
+  "lang": "fi",
+  "want": "bigger"
+ },
+ {
+  "q": "taustan pitää olla musta ja tekstin valkoinen",
+  "lang": "fi",
+  "want": "darkmode"
+ },
+ {
+  "q": "yöllä mikään ei saa soida",
+  "lang": "fi",
+  "want": "quiet"
+ },
+ {
+  "q": "aina soittaa uusia outoja numeroita",
+  "lang": "fi",
+  "want": "unknown"
+ },
+ {
+  "q": "kello ei siirtynyt talviaikaan",
+  "lang": "fi",
+  "want": "clock"
+ },
+ {
+  "q": "joka sivulla hyppää mainos naamalle",
+  "lang": "fi",
+  "want": "popups"
+ },
+ {
+  "q": "minun pitää saada vanhat kuvat ja numerot uuteen puhelimeen",
+  "lang": "fi",
+  "want": "newphone"
+ },
+ {
+  "q": "menen viikonloppuna Tukholmaan, mitä data maksaa",
+  "lang": "fi",
+  "want": "roaming"
+ },
+ {
+  "q": "miten veljeni saa tämän kuvan",
+  "lang": "fi",
+  "want": "sendphoto"
+ },
+ {
+  "q": "haluan heittää tämän korttipelin pois",
+  "lang": "fi",
+  "want": "delapp"
+ },
+ {
+  "q": "minä sanon sen, ja se kirjoittaa puolestani",
+  "lang": "fi",
+  "want": "dictate"
+ },
+ {
+  "q": "miten puhun videolla Englannissa asuvan poikani kanssa",
+  "lang": "fi",
+  "want": "wa_call"
+ },
+ {
+  "q": "maksoin polkupyörästä, ja myyjä katosi",
+  "lang": "fi",
+  "want": "sc_shop"
+ },
+ {
+  "q": "kännykkä ei hyväksy sormeani",
+  "lang": "fi",
+  "want": "finger"
  }
 ]

@@ -42,6 +42,14 @@ function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
   ties.forEach((e) => { e.className = 'tie'; });
   ties.map((e) => e.offsetWidth > e.parentElement.clientWidth).forEach((over, i) => { if (over) ties[i].className = 'untied'; });
+  // A word wider than the column gets smaller letters. Broken in two, it no longer looks like the button on the phone.
+  if (/^(zh|ja|th)/.test(lang)) return; // no spaces between words
+  const says = [...main.querySelectorAll('.say')];
+  says.forEach((e) => { e.style.fontSize = ''; });
+  const room = says.map((e) => [parseFloat(getComputedStyle(e).fontSize), e.clientWidth]);
+  says.forEach((e) => { e.classList.add('whole'); }); // as narrow as its widest word
+  const widest = says.map((e) => e.getBoundingClientRect().width);
+  says.forEach((e, i) => { e.classList.remove('whole'); const [size, width] = room[i]; if (width && widest[i] > width) e.style.fontSize = `${Math.max((size * width) / widest[i] - 0.2, 16)}px`; });
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture. A name no maker's page confirmed (unsure) has the English one beside it.
 const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
