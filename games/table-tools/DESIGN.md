@@ -11,3 +11,7 @@ The Game Night table look (`packages/game-kit/table.css`, `docs/redesign-directi
 - A score runs to its new total over 300ms. That, the wash and the finger marks are the only motion, and all are off under reduced motion.
 - Sheets have rounded corners and no frame. In long ones the finishing button (Done, Save the round) stays in view.
 - The home picture is drawn by `tools/art.mjs`; logo and picture are ours.
+
+## Title face (2026-12-25)
+
+Titles use Sometype Mono, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

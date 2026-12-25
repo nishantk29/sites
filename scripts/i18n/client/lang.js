@@ -4,6 +4,7 @@ const links = [...document.querySelectorAll('.lang-sheet a[data-lang]')];
 const has = links.map((a) => a.dataset.lang);
 const match = (tag) => {
   const t = tag.toLowerCase();
+  if (t === 'tl' || t.startsWith('tl-')) return has.find((c) => c === 'fil');
   if (t.startsWith('zh')) return has.find((c) => c === (/hant|tw|hk|mo/.test(t) ? 'zh-Hant' : 'zh-Hans'));
   return has.find((c) => c.toLowerCase() === t) || has.find((c) => c === t.split('-')[0]);
 };

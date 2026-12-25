@@ -2,7 +2,7 @@
 :root{
   --f-accent:#7A2A6B;
   --f-on-accent:#FFFFFF;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Fredoka","Rubik",system-ui,sans-serif;
   --f-bg:#F8EAF6;
   --f-ink:#350D2E;
   color-scheme:light;
@@ -149,3 +149,6 @@ main.fg-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows
 }
 [data-fx="off"] .fg-play *{animation:none!important}
 [data-fx="off"] .fg-tile:active{transform:none}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Fredoka";src:url("/fonts/fredoka.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

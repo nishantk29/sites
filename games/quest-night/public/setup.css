@@ -1,4 +1,4 @@
-/* Quest Night setup carousel, presets page and roles panel. Blue ground, vellum cards, Geist 800 headings, 3px buttons.
+/* Quest Night setup carousel, presets page and roles panel. Blue ground, vellum cards, Rubik 800 headings, 3px buttons.
    Motion: the step slide is transform only (240ms, set in app.js), reduced motion swaps it for a 120ms fade. Nothing loops. */
 .cs{grid-template-columns:minmax(0,1fr);--cs-acc:var(--f-accent);--cs-edge:#B58E1E;display:grid;gap:var(--f-s3);align-content:start;min-width:0;padding:0 var(--f-s4) var(--f-s2);border-radius:var(--f-r-inset);color:var(--f-ink);background:var(--f-bg)}
 .cs-page{padding-bottom:0}

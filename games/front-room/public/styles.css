@@ -3,7 +3,7 @@
 :root{
   --f-accent:#3D7BFF;
   --f-on-accent:#0B0B0D;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Bagel Fat One","Rubik",system-ui,sans-serif;
   --f-bg:#EEF2FF;
   --f-ink:#0A1640;
   color-scheme:light;
@@ -47,3 +47,6 @@ body.f-std .fr-hero.fr-hero{display:block}
 
 /* ---- host or join: one short form in the middle of the page ---- */
 .fr-entry{box-sizing:border-box;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);min-height:calc(100svh - var(--f-header-h))}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Bagel Fat One";src:url("/fonts/bagel-fat-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

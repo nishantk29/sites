@@ -31,6 +31,7 @@
     "title": "Right of Way",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "El Messiri (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/el-messiri", "files": ["games/right-of-way/public/fonts/el-messiri.woff2"]},
       {
         "name": "Map data © OpenStreetMap contributors",
         "url": "https://www.openstreetmap.org/copyright",

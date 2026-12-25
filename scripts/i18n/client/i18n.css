@@ -27,7 +27,18 @@
 :lang(ar) * { letter-spacing: 0 !important; }
 :lang(ar) :is(.title p, .prose, .chapter p, .lesson), :lang(hi) :is(.title p, .prose, .chapter p, .lesson) { line-height: 1.75; }
 .prose { overflow-wrap: break-word; }
+/* Indian scripts and Japanese have no slanted or spaced forms either; Nastaliq hangs far below the line. */
+:lang(ur) * { letter-spacing: 0 !important; }
+:is(:lang(ur), :lang(ja), :lang(bn), :lang(pa), :lang(gu), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(mr)) :is(p, em, span) { font-style: normal; }
+:lang(ur) :is(h1, h2, h3, p, li, .go) { line-height: 2.1; }
 :lang(de) :is(.prose, .chapter) { hyphens: auto; }
+/* A translated name leaves the English name's lettering behind (site.mjs). */
+h2.i18n-name.i18n-name { font-family: "Young Serif", serif; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* The homepage's ten panels are narrow on a laptop: a long name wraps inside its own, smaller where words run long. */
+.jump span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
+@media (min-width: 900px) { :is(:lang(ru), :lang(id), :lang(sw), :lang(de), :lang(ha), :lang(fil), :lang(ta), :lang(ml)) .jump span { font-size: 15px; } }
+/* Long words break rather than push a small phone sideways. */
+:is(:lang(ru), :lang(de)) .site__words > * { hyphens: auto; overflow-wrap: break-word; min-width: 0; }
 
 /* Right to left. */
 [dir="rtl"] .theatre .title :is(.hour, .siege) { text-align: right; }
@@ -54,3 +65,10 @@
 /* German words are long; the homepage row of names gives each little room. */
 :lang(de) .jump span, :lang(es) .jump span { font-size: var(--fs-sub, 15px); line-height: 1.3; hyphens: auto; overflow-wrap: anywhere; }
 :lang(de) .jump, :lang(es) .jump { gap: var(--s2); padding-inline: var(--s1); }
+
+/* A long "made by" line wraps under the other footer links instead of pushing a phone sideways. */
+.nk-foot__in { flex-wrap: wrap; }
+.nk-foot__made { max-width: 100%; white-space: normal; }
+/* In right-to-left pages the A to Z index still runs A to Z, and arrows point the way reading goes. */
+[dir="rtl"] .letters { direction: ltr; }
+[dir="rtl"] .icon { transform: scaleX(-1); }

@@ -12,7 +12,7 @@ const { move, turnX, turnY, turnZ, size, chain } = mat, near = (a, b, k) => a + 
 const MARK = ['M32 12a20 20 0 1 0 .1 0z', 'M32 10 54 52H10z', 'M14 14h36v36H14z', 'M25 10h14v15h15v14H39v15H25V39H10V25h15z']; // a ring, a peak, a square and a cross
 
 function sheet() {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `700 100px Geist, system-ui, sans-serif`;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 512); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `700 100px Rubik, system-ui, sans-serif`;
   for (let i = 0; i < 26; i++) { g.setTransform(0.84, 0, 0, 1.2, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 106); g.fillText(String.fromCharCode(65 + i), 0, 0); } g.setTransform(1, 0, 0, 1, 0, 0); // drawn tall, since the floor is seen at a slant
   MARK.forEach((d, k) => { const i = 26 + k; g.save(); g.translate((i % 8) * 128, Math.floor(i / 8) * 128); g.scale(2, 2); g.fill(new Path2D(d)); if (k === 0) { g.fillStyle = '#000'; g.fill(new Path2D('M32 23a9 9 0 1 0 .1 0z')); } g.restore(); }); return c;
 }

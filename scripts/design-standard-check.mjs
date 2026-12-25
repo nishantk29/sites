@@ -114,7 +114,9 @@ export function ownButton(file, text) {
 
 export function ownFont(file, text) {
   if (!/\.(css|html)$/.test(file)) return 0;
-  const css = styleText(file, text);
+  // A game's one title face is allowed (Nishant, 2026-12-25): a self-hosted @font-face that --f-display-font names first.
+  const title = /--f-display-font\s*:\s*"([^"]+)"/.exec(text)?.[1];
+  const css = styleText(file, text).replace(/@font-face\s*\{[^}]*\}/g, (rule) => (title && rule.includes(`font-family:"${title}"`) && /url\("\/fonts\//.test(rule) ? '' : rule));
   let n = 0;
   if (file.endsWith('.css')) n += countOf(/@font-face\b/g, css);
   for (const m of css.matchAll(/font-family\s*:\s*([^;}]+)/gi)) {

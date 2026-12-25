@@ -1,6 +1,6 @@
 # Quest Night design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css`, `public/table.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css`, `public/table.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## The field and the round table
 
@@ -21,3 +21,7 @@ Short springs from `public/js/fx.js`: seats pop when picked, cards turn over, vo
 ## Files
 
 `public/redesign.css` holds the field, the table, the cards and the end. `public/setup.css` holds the four setup steps. `public/fx.css` holds motion only.
+
+## Title face (2026-12-25)
+
+Titles use Medievalsharp, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

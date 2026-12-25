@@ -25,6 +25,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
+- [Pixelify Sans (typeface)](https://fontsource.org/fonts/pixelify-sans), SIL Open Font License 1.1. Files: `games/arcade/public/fonts/pixelify-sans.woff2`
 - [three.js (draws the pieces on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/js/pieces.js`, `public/js/pieces-licences.txt`
 - [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/pieces.js`, `public/js/pieces-licences.txt`
 
@@ -40,7 +41,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Sniglet (typeface)](https://fontsource.org/fonts/sniglet), SIL Open Font License 1.1. Files: `games/beeswax/public/fonts/sniglet.woff2`
 
 A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
@@ -54,7 +55,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Rye (typeface)](https://fontsource.org/fonts/rye), SIL Open Font License 1.1. Files: `games/bluff-dice/public/fonts/rye.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 Game rules and the table are original code. The bidding and calling-liar rules follow the traditional game.
@@ -69,7 +71,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Almendra (typeface)](https://fontsource.org/fonts/almendra), SIL Open Font License 1.1. Files: `games/brass-wallet/public/fonts/almendra.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 An unofficial companion app. It uses no Roxley art and copies no rules text; the numbers come from the Roxley rulebook v2018.11 (per the README). scripts/fonts/src holds Bitter, which is not shipped in public/.
@@ -84,7 +87,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Titan One (typeface)](https://fontsource.org/fonts/titan-one), SIL Open Font License 1.1. Files: `games/clue-board/public/fonts/titan-one.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 An original trivia game: the ladder, the pot and the steal were designed for it.
@@ -99,7 +103,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Stardos Stencil (typeface)](https://fontsource.org/fonts/stardos-stencil), SIL Open Font License 1.1. Files: `games/code-breaker/public/fonts/stardos-stencil.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 
 An original puzzle: the rules, the cars and their art were made for this game.
 
@@ -127,11 +132,12 @@ Inspired by:
 
 Reused code, fonts and data:
 
+- [Uncial Antiqua (typeface)](https://fontsource.org/fonts/uncial-antiqua), SIL Open Font License 1.1. Files: `games/council-night/public/fonts/uncial-antiqua.woff2`
 - [Big Shoulders Display (typeface)](https://fonts.google.com/specimen/Big+Shoulders+Display), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-display-core.woff2`, `public/fonts/big-shoulders-display-ext.woff2`
 - [Alegreya (typeface)](https://fonts.google.com/specimen/Alegreya), SIL Open Font License 1.1. Files: `public/fonts/alegreya-italic-print.woff2`
 - [Alegreya Sans (typeface)](https://fonts.google.com/specimen/Alegreya+Sans), SIL Open Font License 1.1. Files: `public/fonts/alegreya-sans-400-print.woff2`, `public/fonts/alegreya-sans-700-print.woff2`
 - [Special Elite (typeface)](https://fonts.google.com/specimen/Special+Elite), Apache License 2.0. Files: `public/fonts/special-elite-400-print.woff2`
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Phosphor Icons](https://phosphoricons.com), MIT. Files: `public/js/ui_icons.js`
 
 The README calls this an original game in the hidden-role policy family, and its names, wording and art are its own. But the mechanics closely follow Secret Hitler: a President and Chancellor, two policy tracks, a Boss, and executive powers by table size on three boards. Secret Hitler is licensed CC BY-NC-SA 4.0. Mechanics are not copyright, but the derivation must be reviewed before the game is treated as fully original, and any reuse of Secret Hitler text or art would need the non-commercial, share-alike terms. Listed in needsReview.
@@ -147,7 +153,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [IM Fell English (typeface)](https://fontsource.org/fonts/im-fell-english), SIL Open Font License 1.1. Files: `games/cribbage/public/fonts/im-fell-english.woff2`
 
 Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper.
 
@@ -175,7 +181,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Paytone One (typeface)](https://fontsource.org/fonts/paytone-one), SIL Open Font License 1.1. Files: `games/early-round/public/fonts/paytone-one.woff2`
 
 A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
@@ -190,7 +196,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Chango (typeface)](https://fontsource.org/fonts/chango), SIL Open Font License 1.1. Files: `games/eights-wild/public/fonts/chango.woff2`
 
 An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit.
 
@@ -204,10 +210,11 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Fredoka (typeface)](https://fontsource.org/fonts/fredoka), SIL Open Font License 1.1. Files: `games/four-groups/public/fonts/fredoka.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces.
+An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Rubik and Instrument Serif are the only third-party faces.
 
 ## Front Room
 
@@ -219,7 +226,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Bagel Fat One (typeface)](https://fontsource.org/fonts/bagel-fat-one), SIL Open Font License 1.1. Files: `games/front-room/public/fonts/bagel-fat-one.woff2`
 
 The names, rules, prompts, drawings and code were made for this pack.
 
@@ -234,7 +241,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Berkshire Swash (typeface)](https://fontsource.org/fonts/berkshire-swash), SIL Open Font License 1.1. Files: `games/gin-rummy/public/fonts/berkshire-swash.woff2`
 
 Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper.
 
@@ -248,7 +255,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Lobster Two (typeface)](https://fontsource.org/fonts/lobster-two), SIL Open Font License 1.1. Files: `games/hearts/public/fonts/lobster-two.woff2`
 
 Standard four-player Hearts rules, checked against Pagat. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
 
@@ -262,11 +269,12 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Unbounded (typeface)](https://fontsource.org/fonts/unbounded), SIL Open Font License 1.1. Files: `games/hub/public/fonts/unbounded.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [three.js (draws the pieces on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/js/night.js`, `public/js/night-licences.txt`
 - [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/night.js`, `public/js/night-licences.txt`
 
-The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Geist ships. The README needs fixing. The hub's game marks are original SVG.
+The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Rubik ships. The README needs fixing. The hub's game marks are original SVG.
 
 ## Imposter Night
 
@@ -278,7 +286,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Metamorphous (typeface)](https://fontsource.org/fonts/metamorphous), SIL Open Font License 1.1. Files: `games/imposter-night/public/fonts/metamorphous.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The repo compares Imposter Night with The Odd Card and Mafia Night but names no source game. The drawing-and-vote mechanic is not credited until the author confirms an inspiration.
@@ -293,7 +302,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Abril Fatface (typeface)](https://fontsource.org/fonts/abril-fatface), SIL Open Font License 1.1. Files: `games/last-letter/public/fonts/abril-fatface.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it.
@@ -308,7 +318,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Chewy (typeface)](https://fontsource.org/fonts/chewy), SIL Open Font License 1.1. Files: `games/lines-down/public/fonts/chewy.woff2`
 
 A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
@@ -326,9 +336,10 @@ Inspired by:
 
 Reused code, fonts and data:
 
+- [Federo (typeface)](https://fontsource.org/fonts/federo), SIL Open Font License 1.1. Files: `games/mafia-night/public/fonts/federo.woff2`
 - [game-icons.net role icons (via @iconify-json/game-icons)](https://game-icons.net), CC BY 3.0. Files: `public/js/role_icons.js`, `public/icons/roles.svg`
 - [Phosphor Icons (via @iconify-json/ph)](https://phosphoricons.com), MIT. Files: `public/js/ui_icons.js`
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 
 Role names, the theme words and the rules are the Mafia and Werewolf family's own. The role-gap helper in scripts reads role names from mafia.gg and mafiarole.com, but copies none of their code. Some roles take ideas from the EpicMafia community, written in the app's own words. The Mafia and Werewolf origins are recorded from the repo's own description. Designer credits are left blank until they are checked against a source.
 
@@ -342,10 +353,11 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Comfortaa (typeface)](https://fontsource.org/fonts/comfortaa), SIL Open Font License 1.1. Files: `games/number-path/public/fonts/comfortaa.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces.
+An original game. The puzzle rules, generator and solver were written for this game. Rubik and Instrument Serif are the only third-party faces.
 
 ## The Odd Card
 
@@ -357,7 +369,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Ribeye (typeface)](https://fontsource.org/fonts/ribeye), SIL Open Font License 1.1. Files: `games/odd-card/public/fonts/ribeye.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 
 Card art is original inline SVG in public/js/art.js. The repo does not name a source game for the secret-word and odd-one-out mechanic, so none is recorded.
 
@@ -385,7 +398,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Exo 2 (typeface)](https://fontsource.org/fonts/exo-2), SIL Open Font License 1.1. Files: `games/on-the-hour/public/fonts/exo-2.woff2`
 
 A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940.
 
@@ -399,10 +412,11 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Bowlby One (typeface)](https://fontsource.org/fonts/bowlby-one), SIL Open Font License 1.1. Files: `games/property-deal/public/fonts/bowlby-one.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Geist and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table).
+An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Rubik and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table).
 
 ## Quest Night
 
@@ -414,9 +428,10 @@ Inspired by:
 
 Reused code, fonts and data:
 
+- [Medievalsharp (typeface)](https://fontsource.org/fonts/medievalsharp), SIL Open Font License 1.1. Files: `games/quest-night/public/fonts/medievalsharp.woff2`
 - [game-icons.net role icons (via @iconify-json/game-icons)](https://game-icons.net), CC BY 3.0. Files: `public/js/glyphs.js`
 - [Phosphor Icons and game-icons.net brand icons](https://phosphoricons.com), MIT (Phosphor); CC BY 3.0 (game-icons.net). Files: `public/js/ui_icons.js`
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 
 The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
 
@@ -430,6 +445,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
+- [El Messiri (typeface)](https://fontsource.org/fonts/el-messiri), SIL Open Font License 1.1. Files: `games/right-of-way/public/fonts/el-messiri.woff2`
 - [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License (ODbL). Files: `public/data/dubai.json`
 - [Overture Maps Foundation, map release 2026-12-16](https://docs.overturemaps.org/attribution/), Open Database License (ODbL). Files: `public/data/dubai.json`
 - [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), Open Database License (ODbL). Files: `public/data/dubai.json`
@@ -447,7 +463,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Fondamento (typeface)](https://fontsource.org/fonts/fondamento), SIL Open Font License 1.1. Files: `games/slack-tide/public/fonts/fondamento.woff2`
 
 The name, theme, rules, scoring, drawings and code were made for this game.
 
@@ -461,7 +477,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Oleo Script (typeface)](https://fontsource.org/fonts/oleo-script), SIL Open Font License 1.1. Files: `games/spades/public/fonts/oleo-script.woff2`
 
 Standard four-player partnership Spades, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit.
 
@@ -489,7 +505,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Patrick Hand (typeface)](https://fontsource.org/fonts/patrick-hand), SIL Open Font License 1.1. Files: `games/table-questions/public/fonts/patrick-hand.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 Conversation cards for dinner. The question bank is original to the app. No source deck is named, so none is recorded.
@@ -504,7 +521,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Sometype Mono (typeface)](https://fontsource.org/fonts/sometype-mono), SIL Open Font License 1.1. Files: `games/table-tools/public/fonts/sometype-mono.woff2`
 
 Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used.
 
@@ -518,7 +535,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Gochi Hand (typeface)](https://fontsource.org/fonts/gochi-hand), SIL Open Font License 1.1. Files: `games/two-truths/public/fonts/gochi-hand.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The storyteller's three statements, one lie, and the guessing round follow the party game.
@@ -533,7 +551,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Pirata One (typeface)](https://fontsource.org/fonts/pirata-one), SIL Open Font License 1.1. Files: `games/wards/public/fonts/pirata-one.woff2`
 
 A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.
 
@@ -547,7 +565,7 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- None.
+- [Caudex (typeface)](https://fontsource.org/fonts/caudex), SIL Open Font License 1.1. Files: `games/waystone/public/fonts/caudex.woff2`
 
 An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit.
 
@@ -561,10 +579,11 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Special Elite (typeface)](https://fontsource.org/fonts/special-elite), SIL Open Font License 1.1. Files: `games/whodunit-grid/public/fonts/special-elite.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces.
+An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Rubik and Instrument Serif are the only third-party faces.
 
 ## Word ladder
 
@@ -576,10 +595,11 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
+- [Young Serif (typeface)](https://fontsource.org/fonts/young-serif), SIL Open Font License 1.1. Files: `games/word-ladder/public/fonts/young-serif.woff2`
+- [Rubik (typeface)](https://github.com/googlefonts/rubik), SIL Open Font License 1.1. Files: `public/fonts/rubik-var.woff2`, `public/fonts/LICENSE-rubik.txt`
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
-An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces.
+An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Rubik and Instrument Serif are the only third-party faces.
 
 ## Battles
 

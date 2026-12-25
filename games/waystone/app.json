@@ -31,7 +31,9 @@
   "credits": {
     "title": "Waystone",
     "inspiredBy": [],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Caudex (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/caudex", "files": ["games/waystone/public/fonts/caudex.woff2"]}
+    ],
     "note": "An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit."
   },
   "template": {

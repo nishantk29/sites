@@ -30,13 +30,14 @@
     "title": "False Alibi",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Special Elite (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/special-elite", "files": ["games/whodunit-grid/public/fonts/special-elite.woff2"]},
       {
-        "name": "Geist (typeface)",
+        "name": "Rubik (typeface)",
         "licence": "SIL Open Font License 1.1",
-        "url": "https://github.com/vercel/geist-font",
+        "url": "https://github.com/googlefonts/rubik",
         "files": [
-          "public/fonts/geist-var.woff2",
-          "public/fonts/LICENSE-geist.txt"
+          "public/fonts/rubik-var.woff2",
+          "public/fonts/LICENSE-rubik.txt"
         ]
       },
       {
@@ -49,7 +50,7 @@
         ]
       }
     ],
-    "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces."
+    "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Rubik and Instrument Serif are the only third-party faces."
   },
   "template": {
     "kind": "game"
