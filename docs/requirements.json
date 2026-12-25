@@ -2016,6 +2016,24 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-226",
+      "rule": "No install pop-up on Game Night or any game",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/buttons.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
