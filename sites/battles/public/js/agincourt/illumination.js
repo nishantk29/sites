@@ -90,7 +90,7 @@ export function create(canvas, army) {
   };
   const BODY = [3, 3, 4], THING = [3, 3, 3, 1];
   // The parts of the people, carved when they are first wanted, one a frame, and the rest in idle moments. Until a fine one is ready a plain one stands in.
-  const meshes = new Map(), bins = new Map(), want = [];
+  const meshes = new Map(), bins = new Map(), soon = new Map(), later = [];
   const part = (name, g) => meshes.get(name)?.[g];
   const cut = (name, g) => { const all = meshes.get(name) ?? []; if (!all[g]) { all[g] = load(carve(name, GRAINS[g]), PIN); meshes.set(name, all); } return all[g]; };
   const bin = (name, mounted) => {
@@ -99,14 +99,16 @@ export function create(canvas, army) {
     return b;
   };
   const vaoOf = (b, list, g) => (list.vaos[g] ??= dress(part(b.name, g), BODY, list.buffer, FIGURE));
-  const quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
+  // What the picture is waiting for comes first, then the rest. On a device with no idle moments one part is still carved now and then.
+  const quiet = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 250 }) : (f) => setTimeout(f, 40);
+  const next = () => { for (const [key, w] of soon) { soon.delete(key); if (!part(...w)) return w; } while (later.length) { const w = later.pop(); if (!part(...w)) return w; } return null; };
   let busy = false;
   const ahead = (idle) => {
     busy = false; if (gl.isContextLost()) return; let shown = false;
-    do { while (want.length && part(...want[0])) want.shift(); if (!want.length) break; const [name, g] = want.shift(); cut(name, g); shown ||= bins.has(name) || bins.has(name + '+'); } while (idle?.timeRemaining?.() > 7);
+    do { const w = next(); if (!w) break; cut(...w); shown ||= bins.has(w[0]) || bins.has(w[0] + '+'); } while (idle?.timeRemaining?.() > 7);
     if (shown) scene.onchange?.(); more();
   };
-  const more = () => { if (!busy && want.length) { busy = true; quiet(ahead); } };
+  const more = () => { if (!busy && (soon.size || later.length)) { busy = true; quiet(ahead); } };
 
   // Things that do not breathe: two carvings of each, near and far.
   const things = {}, thing = (name, nearly = true) => { const key = nearly ? name : name + '-'; return (things[key] ??= { mesh: load(shape(name, nearly), PIN), key, data: new Float32Array(PROP * 16), n: 0, buffer: gl.createBuffer(), vao: null }); };
@@ -170,8 +172,11 @@ export function create(canvas, army) {
       unit.figures.forEach((f, i) => {
         if (ranks[ui][i] >= unit.counts[reading]) return;
         const dead = t >= f.falls, pick = Math.floor(f.luck * 997); if (!dead && show <= 0) return;
+        const flag = unit.flags ? bearers[ui].indexOf(i) : -1;
+        // Most of the army is behind the reader or off to one side: pass over those before working out how they stand.
+        if (flag < 0 && !horsed(unit.kind)) { if (dead && f.spot) { at[0] = f.spot[0]; at[1] = f.spot[1]; } else place(pose, f.u, f.v, at); if (!near(at[0], 1.8, at[1], dead ? 5 : 9)) return; }
         figureMove(unit, f, tb, at4, t, clock, m);
-        const flag = unit.flags ? bearers[ui].indexOf(i) : -1, kind = ui === royal && i === king ? 'king' : unit.kind;
+        const kind = ui === royal && i === king ? 'king' : unit.kind;
         if (flag >= 0) { held[flag] = [m.x, m.z, m.stride, m.phase, m.yaw]; if (!dead) { m.tool = 0; m.stuck = 0; } }
         if (kind === 'king') { m.tool = TOOL.sword; if (t < 12.5) { m.z -= 3.2 * (1 - ramp(t, 9.5, 12.5)); m.yaw += 180 * (1 - ramp(t, 8, 9.6)); } } // he stands out before his men and speaks to them, then takes his place
         add(kind, pick, m, t, 0.95 + f.jz * 0.13, f.luck, dead ? 1 : show, 0.95 + f.jx * 0.14);
@@ -245,7 +250,7 @@ export function create(canvas, army) {
 
     // What is drawn many times goes to the card now.
     const send_ = (b, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); }, full = [];
-    for (const b of bins.values()) b.lists.forEach((l, g) => { if (!l.n) return; send_(l.buffer, l.data.subarray(0, l.n * FIGURE)); let use = g; while (use < 3 && !part(b.name, use)) use++; if (use > g) want.unshift([b.name, g]); full.push([b, l, use]); });
+    for (const b of bins.values()) b.lists.forEach((l, g) => { if (!l.n) return; send_(l.buffer, l.data.subarray(0, l.n * FIGURE)); let use = g; while (use < 3 && !part(b.name, use)) use++; if (use > g) soon.set(b.name + g, [b.name, g]); full.push([b, l, use]); });
     for (const k in things) { const b = things[k]; if (b.n) { send_(b.buffer, b.data.subarray(0, b.n * PROP)); b.vao ??= dress(b.mesh, THING, b.buffer, PROP); } }
     for (const q of [foot, horse]) { gl.useProgram(q.p); wood(q.at); gl.uniform4fv(q.at.uPose, poses); bind(0, dye, q.at.uDye); }
     gl.useProgram(prop.p); wood(prop.at); bind(1, arms, prop.at.uArms); gl.uniform1f(prop.at.uBanners, FLAGS.length);
@@ -264,7 +269,7 @@ export function create(canvas, army) {
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.DEPTH_TEST); gl.useProgram(ink.p); bind(0, colour, ink.at.uColour); bind(1, form, ink.at.uForm); bind(2, depth, ink.at.uDepth);
     gl.uniform2f(ink.at.uPx, 1 / tw, 1 / th); gl.uniform1f(ink.at.uUnit, unit); gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
-    if (first) { first = false; for (const g of [2, 1, 0]) for (const name of CARVED) want.push([name, g]); }
+    if (first) { first = false; for (const g of [0, 1, 2]) for (const name of CARVED) later.push([name, g]); }
     more();
   }
   return scene;

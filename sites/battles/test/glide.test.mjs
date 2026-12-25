@@ -1,5 +1,5 @@
 // The camera shared by the battles seen from among the men (public/js/engine/glide.js): Next, from each stop to the following
-// one at Gettysburg, Ayacucho, Austerlitz and Malta. test/adwa-views.test.mjs holds the rest of what it promises.
+// one at Gettysburg, Ayacucho, Austerlitz, Malta and Agincourt. test/adwa-views.test.mjs holds the rest of what it promises.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { glider, legs, eyeOf, camOf } from '../public/js/engine/glide.js';
@@ -15,11 +15,13 @@ import { eyeAt as austerlitzEye } from '../public/js/austerlitz/views.js';
 import { ground as austerlitzGround } from './fixtures/austerlitz-ground.mjs';
 import * as malta from '../public/js/malta/battle.js';
 import { eyeAt as maltaEye, floorAt } from '../public/js/malta/views.js';
+import * as agincourt from '../public/js/agincourt/battle.js';
+import { eyeAt as agincourtEye, floorAt as agincourtFloor } from '../public/js/agincourt/views.js';
 import { view } from '../public/js/engine/camera.js';
 import { drawBack } from '../public/js/engine/player.js';
 
 const army = buildArmy(ayacucho.UNITS, 1824);
-const BATTLES = [['Gettysburg', gettysburg, gettysburgEye, heightAt], ['Ayacucho', ayacucho, (t, out) => ayacuchoEye(t, army, out), height], ['Austerlitz', austerlitz, austerlitzEye, austerlitzGround, 6], ['Malta', malta, maltaEye, floorAt, 6]];
+const BATTLES = [['Gettysburg', gettysburg, gettysburgEye, heightAt], ['Ayacucho', ayacucho, (t, out) => ayacuchoEye(t, army, out), height], ['Austerlitz', austerlitz, austerlitzEye, austerlitzGround, 6], ['Malta', malta, maltaEye, floorAt, 6], ['Agincourt', agincourt, agincourtEye, agincourtFloor, 14]];
 
 test('a time written twice begins a new stretch of the path', () => {
   const leg = legs([0, 13, 13, 40, 40, 60]);

@@ -81,7 +81,7 @@ export function plant() {
     if (Math.abs(px) < edge + 1.6 || (Math.abs(px) > edge + 17 && rand() < 0.5) || clear.some(([a, b, r, q]) => Math.hypot((px - a) / r, (pz - b) / q) < 1)) continue;
     out.push(['tree', px, pz, turn, size, leaf]);
   }
-  for (const [x, z] of [[-14, 70], [4, 74], [20, 71], [33, 66], [-40, 68], [12, -92], [-20, -88], [26, -84]]) out.push(['tree', x, z, x, 7.5 + (x & 1), LEAVES[(x + 60) % 5]]);
+  for (const [x, z] of [[-5, 75], [8, 74], [21, 71], [33, 66], [-47, 67], [12, -92], [-20, -88], [26, -84]]) out.push(['tree', x, z, x, 7.5 + (x & 1), LEAVES[(x + 60) % 5]]);
   out.push(['castle', -57, -5, 1.25, 1.15], ['church', 57, 5, -1.9, 1.05], ['house', 50.5, 11, 1.4, 1], ['house', 61, 12.5, 0.4, 0.95], ['house', -33, 57, 0.3, 1.05], ['house', -25, 61, -0.5, 1], ['house', -36, 64, 1.2, 0.95], ['house', -17, 65, 0.15, 1],
     ['cart', -15.5, 59.6, 0.2, 1], ['cart', 11.5, 60.6, -0.3, 1], ['cart', 20, 58.4, 0.5, 1], ['cart', -8.5, 63.5, 1.3, 1]);
   return out;

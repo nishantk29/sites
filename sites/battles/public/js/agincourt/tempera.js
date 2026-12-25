@@ -29,7 +29,8 @@ vec3 skyAt(vec3 d) {
   low = mix(low, mix(vec3(0.93, 0.70, 0.55), vec3(1.0, 0.80, 0.42), near), uDusk); mid = mix(mid, mix(vec3(0.55, 0.50, 0.68), vec3(0.88, 0.62, 0.50), near), uDusk * 0.9); top = mix(top, vec3(0.15, 0.17, 0.44), uDusk);
   return mix(mix(low, mid, smoothstep(0.0, 0.17, h)), top, smoothstep(0.10, 0.58, h));
 }
-vec3 haze(vec3 c, float far) { return mix(c, skyAt(vec3(0.0, 0.02, -1.0)), smoothstep(45.0, 420.0, far) * 0.86); }
+// Far things turn the colour of the sky, but not for a reader looking down from above, who sees the field as a map.
+vec3 haze(vec3 c, float far, float high) { return mix(c, skyAt(vec3(0.0, 0.02, -1.0)), smoothstep(45.0, 420.0, far) * mix(0.86, 0.12, smoothstep(12.0, 90.0, high))); }
 vec3 daylight(vec3 c) { return c * mix(mix(vec3(1.0), vec3(0.80, 0.84, 0.91), uRain), vec3(0.98, 0.84, 0.72), uDusk); }
 `;
 // How egg colour is modelled: a deep tone, the colour, and a pale one, laid side by side in strokes (h is the stroke).
@@ -160,7 +161,7 @@ void main() {
   vec2 up = p + uSun.xz / max(uSun.y, 0.3) * 8.0; float shade = smoothstep(1.5, -2.0, woodEdge(clamp(up.y, -92.0, 80.0), up.x < 0.0 ? 0.0 : 1.0) - abs(up.x) + (fbm(up * 0.5) - 0.5) * 9.0) * reach;
   c = mix(c, c * vec3(0.60, 0.62, 0.74), shade * (0.35 + 0.65 * uSunny) * (1.0 - out_) * (1.0 - pool * 0.7));
   c = mix(c, vec3(0.99, 0.94, 0.80), name * uLetters * 0.95);
-  c = haze(c, far);
+  c = haze(c, far, uEye.y);
   oColour = vec4(c, 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0);
 }`;
 
@@ -186,7 +187,7 @@ in vec3 vP; in vec3 vN; in vec3 vC; in vec2 vR; uniform vec3 uEye; ${OUT}
 void main() {
   vec3 n = normalize(vN); if (dot(n, uEye - vP) < 0.0) n = -n; float h = noise(vP.xz * 14.0 + vP.y * 22.0);
   vec3 c = vR.y > 0.5 ? tempera(vC, dot(n, uSun) * 0.9, h) : vC * mix(0.55, 1.25, clamp(vR.x, 0.0, 1.0)) * (0.9 + 0.2 * h);
-  oColour = vec4(haze(daylight(c), distance(vP, uEye)), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, vR.y * 0.35, vR.y);
+  oColour = vec4(haze(daylight(c), distance(vP, uEye), uEye.y), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, vR.y * 0.35, vR.y);
 }`;
 
 // ---- Trees, buildings, carts, stakes, banners, crows (country.js) ----
@@ -214,7 +215,18 @@ void main() {
   if (uFlat > 0.5) { vP.xz -= uSun.xz / max(uSun.y, 0.30) * max(vP.y, 0.0); vP.y = 0.03; }
   gl_Position = uView * vec4(vP, 1.0);
 }`;
-export const PROP_F = `${HEAD}${NOISE}${DAY}${TEMPERA}
+// One layer of painted leaves, each a pointed oval lying its own way: how much of a leaf is here, which leaf, and which side of its rib.
+const FOLIAGE = `
+vec3 foliage(vec2 q) {
+  vec2 g = floor(q - 0.5); vec3 best = vec3(0.0); float top = -1.0;
+  for (int k = 0; k < 4; k++) {
+    vec2 id = g + vec2(k & 1, k >> 1); float r = hash(id * 1.7 + 0.3), s = hash(id + 4.1); vec2 v = q - id - 0.5 - (vec2(s, fract(r * 7.3)) - 0.5) * 0.45; float t = r * 6.28; v = mat2(cos(t), -sin(t), sin(t), cos(t)) * v;
+    float e = 1.0 - v.y * v.y / 0.46, d = abs(v.x) - 0.40 * max(e, 0.0), f = fwidth(q.x) + fwidth(q.y);
+    if (d < 0.0 && e > 0.0 && s > top) { top = s; best = vec3(smoothstep(0.0, 0.04 + f * 0.5, -d), s, sign(v.x)); }
+  }
+  return best;
+}`;
+export const PROP_F = `${HEAD}${NOISE}${DAY}${TEMPERA}${FOLIAGE}
 in vec3 vP; in vec3 vN; in vec3 vC; in vec3 vR; flat in vec3 vS; uniform vec3 uEye; uniform float uFlat, uWeight, uBanners; uniform sampler2D uArms; ${OUT}
 void main() {
   if (uFlat > 0.5) { oColour = vec4(0.13, 0.10, 0.17, 0.20 + 0.32 * uSunny); oForm = vec4(0.0); return; }
@@ -222,10 +234,14 @@ void main() {
   int stuff = int(vS.x + 0.5); float far = length(away), l = dot(n, uSun), weight = uWeight, fine = 1.0 - smoothstep(0.03, 0.16, fwidth(vP.y) + fwidth(vP.x));
   vec3 c = vC; float along = dot(vP.xz, normalize(vec2(-n.z, n.x) + 1e-4)), h = noise(vec2(along * 7.0, vP.y * 7.0 + along * 5.0));
   if (stuff == ${STUFF.leaf}) { // leaves in dabs: dark ones underneath, bright ones on top, and gaps at the edge
-    vec2 q = vec2(atan(vR.x, vR.z) * 5.0, vR.y * 13.0) + vS.y * 9.0; float a = noise(q * 3.0) * 0.6 + noise(q * 7.0) * 0.4, rim = abs(dot(n, toEye));
-    if (rim < 0.42 && a > 0.30 + rim * 1.1) discard;
-    float b = noise(vP.xy * 5.5 + vP.z * 3.0) * 0.55 + noise(vP.zy * 11.0 + vP.x * 7.0) * 0.45, up = n.y * 0.45 + l * 0.65; c *= 0.86 + 0.3 * noise(vP.xz * 0.7);
-    c = tempera(c, up + (b - 0.5) * 1.5, a); c = mix(c, mix(vec3(0.95, 0.76, 0.32), vec3(1.0, 0.70, 0.30), uDusk), smoothstep(0.66, 0.74, b) * smoothstep(0.0, 0.6, up) * 0.75 * (0.35 + 0.65 * uSunny)); c = mix(c, c * vec3(0.45, 0.42, 0.52), smoothstep(0.60, 0.44, vR.y) * 0.6); weight *= 0.7;
+    vec2 q = vec2(atan(vR.x, vR.z) * 5.0, vR.y * 13.0) + vS.y * 9.0; float a = noise(q * 3.0) * 0.6 + noise(q * 7.0) * 0.4, rim = abs(dot(n, toEye)), up = n.y * 0.45 + l * 0.65;
+    vec3 m = abs(n); vec2 g = (m.y > max(m.x, m.z) ? vP.xz : m.x > m.z ? vP.zy : vP.xy) * 2.6; float near = 1.0 - smoothstep(0.10, 0.24, fwidth(g.x) + fwidth(g.y)); vec3 one = vec3(0.0);
+    if (near > 0.0) { one = foliage(g + vS.y * 5.0); vec3 under = foliage(g * 0.83 + 7.7 + vS.y * 3.0); if (one.x < 0.5 && under.x > 0.5) one = vec3(under.x, under.y * 0.5, under.z); }
+    if (rim < 0.42 && mix(a, one.x > 0.5 ? 0.0 : 1.0, near) > 0.30 + rim * 1.1) discard;
+    float b = noise(vP.xy * 5.5 + vP.z * 3.0) * 0.55 + noise(vP.zy * 11.0 + vP.x * 7.0) * 0.45; c *= 0.86 + 0.3 * noise(vP.xz * 0.7);
+    vec3 dabs = tempera(c, up + (b - 0.5) * 1.5, a), gilt = mix(vec3(0.95, 0.76, 0.32), vec3(1.0, 0.70, 0.30), uDusk); dabs = mix(dabs, gilt, smoothstep(0.66, 0.74, b) * smoothstep(0.0, 0.6, up) * 0.75 * (0.35 + 0.65 * uSunny));
+    if (near > 0.0) { float bright = smoothstep(0.0, 0.7, up); vec3 leafy = tempera(c * mix(vec3(0.80, 0.86, 0.80), vec3(1.20, 1.10, 0.92), one.y), up + (one.y - 0.45) * 1.1 + one.z * 0.22, a); leafy = mix(leafy, gilt, step(0.80, one.y) * bright * 0.6 * (0.35 + 0.65 * uSunny)); dabs = mix(dabs, mix(c * vec3(0.30, 0.28, 0.34), leafy, one.x), near); }
+    c = mix(dabs, dabs * vec3(0.45, 0.42, 0.52), smoothstep(0.60, 0.44, vR.y) * 0.6); weight *= 0.7;
   } else if (stuff == ${STUFF.gold}) c = leafed(n, toEye, vP);
   else if (stuff == ${STUFF.flag}) {
     vec2 uv = vec2((vS.z + clamp(vR.x, 0.01, 0.99)) / uBanners, 1.0 - clamp(vR.y, 0.01, 0.99)); vec4 dye = texture(uArms, uv); c = dye.rgb; float gilt = smoothstep(0.30, 0.45, c.r - c.b) * smoothstep(0.45, 0.60, c.g);
@@ -242,7 +258,7 @@ void main() {
     if (stuff == ${STUFF.wood} || stuff == ${STUFF.wall}) c = mix(c, vec3(0.30, 0.21, 0.14), smoothstep(0.9, 0.0, vP.y + h * 0.4) * 0.45);
   }
   c = stuff == ${STUFF.gold} ? c * mix(vec3(1.0), vec3(1.0, 0.86, 0.70), uDusk) : daylight(c);
-  oColour = vec4(haze(c, far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
+  oColour = vec4(haze(c, far, uEye.y), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
 }`;
 
 // ---- Men and horses ----
@@ -266,8 +282,8 @@ vec3 faceAt(vec3 skin, vec3 p, float luck, vec3 toned) { // in head-heights, the
   vec3 hair = (shade < 0.4 ? vec3(0.23, 0.14, 0.09) : shade < 0.8 ? vec3(0.44, 0.27, 0.13) : vec3(0.62, 0.56, 0.48)) * (0.78 + 0.5 * noise(vec2(atan(p.x, p.z) * 22.0, y * 60.0)));
   vec3 c = skin * mix(0.96, 1.08, fract(luck * 3.1));
   c = mix(c, vec3(0.86, 0.45, 0.36), front * (1.0 - smoothstep(0.004, 0.024, length(vec2(x - 0.034, (y - 0.903) * 1.1)))) * 0.42); c = mix(c, vec3(0.80, 0.42, 0.33), front * (1.0 - smoothstep(0.0, 0.012, length(vec2(x, (y - 0.904) * 0.9)))) * 0.30);
-  float jaw = 0.893 + 0.55 * max(0.0, x - 0.036), chin = y - jaw, lip = max(abs(y - 0.8935 - 0.16 * x) - 0.0048, x - 0.027);
-  if (cut < 0.30) c = mix(c, hair, (1.0 - smoothstep(0.0, 0.02, p.z)) * mark(max(chin, 0.002 - length(vec2(x * 0.5, y - 0.8855))), 0.0008));
+  float jaw = 0.893 + 0.55 * max(0.0, x - 0.036), chin = y - jaw, lip = max(abs(y - 0.8925 + 0.22 * x) - 0.0034 + 0.06 * x, x - 0.024);
+  if (cut < 0.30) c = mix(c, hair, (1.0 - smoothstep(0.0, 0.02, p.z)) * mark(max(chin + 0.004 * (noise(vec2(x * 420.0, y * 160.0)) - 0.5), 0.0052 - length(vec2(x * 0.36, y - 0.8850))), 0.0030) * 0.88);
   if (cut < 0.42) c = mix(c, hair, front * mark(lip, 0.0006)); if (cut >= 0.42) c = mix(c, c * vec3(0.82, 0.80, 0.84), front * smoothstep(0.004, -0.010, chin) * 0.45);
   float eye = length(vec2((x - 0.0235) / 0.0118, (y - 0.9235) / 0.0056)) - 1.0;
   c = mix(c, c * vec3(0.72, 0.64, 0.66), front * mark(length(vec2((x - 0.0235) / 0.018, (y - 0.9245) / 0.0105)) * 0.01 - 0.01, 0.0006) * 0.6);
@@ -329,7 +345,7 @@ void main() {
   vec3 mud = mix(vec3(0.40, 0.28, 0.19), vec3(0.27, 0.18, 0.13), spat) * (0.80 + 0.45 * max(l, 0.0)); c = mix(c, mud, dirt * 0.90);
   c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(0.92, 0.88, 0.90), vMore.y * 0.38);
   c = own > 0.5 ? c * mix(vec3(1.0), vec3(1.0, 0.86, 0.72), uDusk) : daylight(c);
-  oColour = vec4(haze(c, far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
+  oColour = vec4(haze(c, far, uEye.y), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
 }`;
 
 // ---- Arrows: thin shafts that turn to the reader and never get thinner than a hair ----
@@ -348,7 +364,7 @@ void main() {
 }`;
 export const ARROW_F = `${HEAD}${NOISE}${DAY}
 in vec3 vC; in vec3 vP; uniform vec3 uEye; ${OUT}
-void main() { oColour = vec4(haze(daylight(vC), distance(vP, uEye) * 0.6), 1.0); oForm = vec4(0.5, 0.5, 0.25, 0.0); }`;
+void main() { oColour = vec4(haze(daylight(vC), distance(vP, uEye) * 0.6, uEye.y), 1.0); oForm = vec4(0.5, 0.5, 0.25, 0.0); }`;
 
 // ---- The last hand: brown ink round the shapes, finer the further off ----
 export const INK_V = `${HEAD}
@@ -363,7 +379,7 @@ void main() {
     vec2 k = i == 0 ? vec2(o.x, 0.0) : i == 1 ? vec2(-o.x, 0.0) : i == 2 ? vec2(0.0, o.y) : vec2(0.0, -o.y); vec4 g = texture(uForm, uv + k); float e = dist(uv + k);
     jump = max(jump, smoothstep(0.30, 1.0, (e - d) * 90.0 / d)); w = max(w, g.z * 0.9); bend = max(bend, length(g.xy - f.xy) * step(0.9, f.w) * step(0.9, g.w));
   }
-  float line = clamp(max(jump * w, smoothstep(0.32, 0.8, bend) * 0.30 * w), 0.0, 1.0) * (0.70 + 0.4 * noise(s * 0.09 + 3.0)) * mix(1.0, 0.35, smoothstep(50.0, 240.0, d));
+  float line = clamp(max(jump * w, smoothstep(0.32, 0.8, bend) * 0.30 * w), 0.0, 1.0) * (0.70 + 0.4 * noise(s * 0.09 + 3.0)) * mix(1.0, 0.18, smoothstep(50.0, 200.0, d));
   c = mix(c, c * vec3(0.24, 0.17, 0.18) + vec3(0.03, 0.015, 0.01), clamp(line, 0.0, 0.88));
   // The colour goes on in small level strokes, a little more here and a little less there.
   c *= 0.985 + 0.030 * noise(vec2(s.x * 0.10 + s.y * 0.04, s.y * 0.62)); float grey = dot(c, vec3(0.3, 0.55, 0.15)); c = mix(vec3(grey), c, 1.10);

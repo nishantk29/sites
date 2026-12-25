@@ -22,9 +22,9 @@ const french = (coat, more) => ({ ...plate, coat, ...more });
 const lily = { arms: 'lilies', badge: C.gold };
 const mount = (horse, cloth, more) => ({ ...french(C.steel), horse, cloth, ...more });
 export const LOOKS = {
-  englishArms: [{ ...plate, coat: C.white, arms: 'cross', badge: C.red }, { ...plate, coat: C.steel, arms: 'cross', badge: C.red }, { ...plate, coat: C.red, ...lily }],
+  englishArms: [{ ...plate, coat: C.white, arms: 'cross', badge: C.red }, { ...plate, coat: C.white, arms: 'cross', badge: C.red, helm: 'open' }, { ...plate, coat: C.steel, arms: 'cross', badge: C.red }],
   king: [{ ...plate, coat: C.red, helm: 'crown', arms: 'quarters', badge: C.gold, long: 'long' }],
-  archer: [jack(C.white, C.deepRed, { helm: 'kettle' }), jack(C.cream, C.grey, { helm: 'hood', hood: C.green, leg2: C.skin }), jack(C.tan, C.white, { helm: 'hood', hood: C.red }), jack(C.white, C.green, { hair: C.straw, leg2: C.skin }), jack('#b9c08a', C.brown, { helm: 'kettle' })],
+  archer: [jack(C.white, C.deepRed, { helm: 'kettle' }), jack(C.cream, C.grey, { helm: 'hood', hood: C.green, leg2: C.skin }), jack(C.tan, C.white, { helm: 'hood', hood: C.red }), jack(C.white, C.green, { helm: 'coif', hair: C.straw, leg2: C.skin }), jack('#b9c08a', C.brown, { helm: 'kettle' })],
   frenchArms: [french(C.blue, lily), french(C.deepBlue, { long: 'long', ...lily }), french(C.rose), french(C.green, { long: 'long' }), french(C.steel), french(C.blue, { long: 'long' }), french(C.gold), french(C.red)],
   crossbow: [{ coat: C.blue, legs: C.red, helm: 'kettle', shoe: C.black }, { coat: C.violet, legs: C.cream, helm: 'hood', hood: C.blue, shoe: C.brown, bag: true }],
   knight: [mount(C.bay, C.blue, { coat: C.blue, ...lily }), mount(C.dapple, C.rose, { coat: C.rose }), mount(C.dun, C.red, {}), mount(C.black, C.gold, { coat: C.green })],
