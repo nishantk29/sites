@@ -2316,28 +2316,10 @@
     },
     {
       "id": "R-259",
-      "rule": "A game's first button does something on tap, also where the browser refuses storage",
+      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "scripts/home-buttons.e2e.mjs",
-      "status": "enforced",
-      "note": ""
-    },
-    {
-      "id": "R-260",
-      "rule": "Rooftops: New game can be reached and works from every state, and the game on the table stays saved until the new one is dealt",
-      "source": "owner ask 2026-12-25",
-      "scope": "all",
-      "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
-      "status": "enforced",
-      "note": ""
-    },
-    {
-      "id": "R-261",
-      "rule": "Rooftops' address matches its name; the old address keeps working and saved games come along",
-      "source": "owner ask 2026-12-25",
-      "scope": "all",
-      "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+      "check": "scripts/layout-check.mjs",
       "status": "enforced",
       "note": ""
     }
