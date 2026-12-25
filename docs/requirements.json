@@ -1899,6 +1899,24 @@
       "check": null,
       "status": "gap",
       "note": ""
+    },
+    {
+      "id": "R-213",
+      "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-214",
+      "rule": "Health Care site: its own art is a drawn X-ray of a hand with a broken wrist on the front page, with a still for reduced motion and no WebGL",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/health-care/test/xray.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
