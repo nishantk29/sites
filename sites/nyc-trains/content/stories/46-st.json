@@ -1,0 +1,54 @@
+{
+ "id": "sub:G18",
+ "story": [
+  [
+   "What purple means",
+   "The purple stripe on the wall is a code. When the city built this line, tile colors helped riders find their way. The color changed at each express stop, and the local stops after it kept that color. Purple starts at Queens Plaza. A new color begins at Roosevelt Avenue.",
+   [
+    "fny2",
+    "wiki"
+   ]
+  ],
+  [
+   "Locked stairs",
+   "The station opened on August 19, 1933, but its entrances at 48th Street stayed shut. That October, a group of local taxpayers passed around petitions asking for them to be opened. The entrances opened some time later.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The bent road",
+   "One exit leads to Newtown Road, which cuts across the street grid because it is much older. It began as a Native American trail. An old village called Middletown stood where it meets 46th Street, and it had a school in 1721.",
+   [
+    "fny",
+    "fny3",
+    "wiki"
+   ]
+  ],
+  [
+   "Gold in the wall",
+   "About a century after the school was started, some boys found gold coins hidden in its walls. They were worth $840. British and Hessian soldiers had marched past during the American Revolution, and the coins were probably hidden at that time.",
+   [
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 46th Street station",
+   "https://en.wikipedia.org/wiki/46th_Street_station_(IND_Queens_Boulevard_Line)"
+  ],
+  "fny2": [
+   "Forgotten New York, Jackson Avenue tile, Queens Plaza",
+   "https://forgotten-ny.com/2019/12/jackson-avenue-tile-queens-plaza"
+  ],
+  "fny": [
+   "Forgotten New York, Newtown Road",
+   "https://forgotten-ny.com/2006/12/newtown-road-queens"
+  ],
+  "fny3": [
+   "Forgotten New York, Astoria to Jackson Heights",
+   "https://forgotten-ny.com/2015/11/astoria-to-jackson-heights"
+  ]
+ }
+}
