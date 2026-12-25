@@ -12,6 +12,13 @@
   --paper-2:#ECDCDA;
   --wash:rgba(55,17,12,.08);
   --f-danger:#B3261E;
+  --felt:#6E3A20;
+  --cup:#B23A2C;
+  --cup-shade:#8E2A20;
+  --cup-lip:#E3AE6C;
+  --die:#FFFBF4;
+  --die-edge:#D3B99F;
+  --die-pip:#37110C;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -62,6 +69,7 @@ button,input,select,textarea,summary{font-family:inherit}
 .wordmark{font-size:var(--f-fs-2xl)}
 .screen-title{font-size:var(--f-fs-xl)}
 .lede,.note,.bid-now,.why{font-size:var(--f-fs-md);line-height:1.4;margin:0}
+main a:not(.f-btn){color:inherit;text-underline-offset:3px}
 .note,.bid-now{color:var(--muted)}
 .say{font-size:var(--f-fs-xl)}
 .rules,.review{margin:0;padding-left:var(--f-s5);display:grid;gap:var(--f-s3);font-size:var(--f-fs-md);line-height:1.4;max-width:65ch}
@@ -85,40 +93,98 @@ button,input,select,textarea,summary{font-family:inherit}
 .add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--f-s2);align-items:end}
 .grow{min-width:0}
 
-.seats,.cups{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
-.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.seats{list-style:none;margin:0;padding:0;display:grid}
+.seat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--f-s2);align-items:center;padding:var(--f-s2) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 18%,transparent)}
 .seat.pair{grid-template-columns:minmax(0,1fr) auto}
-.seat-name{min-width:0;overflow-wrap:anywhere}
-.seat-name small{display:block;color:var(--muted);font-size:var(--f-fs-xs);font-weight:600}
+.seat-name{min-width:0;overflow-wrap:anywhere;font-weight:600}
+.seat-name b{display:inline-block;min-width:var(--f-s5);color:var(--muted)}
 .mini{min-width:var(--f-tap);min-height:var(--f-tap);padding:0 var(--f-s3);font-size:var(--f-fs-sm)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}
 
-.counts{list-style:none;display:flex;flex-wrap:wrap;gap:var(--f-s1);margin:0;padding:0}
-.counts li{min-height:var(--f-s6);min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:var(--f-s2);padding:0 var(--f-s3);border:0;border-radius:var(--f-r-inset);font-weight:600;overflow-wrap:anywhere}
-.holding{display:block;font-family:var(--f-ui-font);font-size:var(--f-fs-sm);font-weight:600}
-.counts .now{background:var(--paper-2);font-weight:900}
+/* ---- the table: the lead pane is one field of leather brown, edge to edge, and the cups, the bid and the dice sit on
+   it. It starts at the top bar and, on a phone, runs the width of the screen; the buttons sit below it on the page. ---- */
+#app{overflow-x:clip}
+.felt{position:relative;isolation:isolate;padding-bottom:var(--f-s5);color:#FFFFFF;--f-ink:#FFFFFF;--muted:#F3E2D6}
+.felt::before{content:"";position:absolute;z-index:-1;inset:-100vh -50vw 0;background:var(--felt)}
+.f-wrap:has(.felt){clip-path:inset(0 -50vw)} /* the field starts under the top bar, not over it */
+.felt .f-hero{margin:0;padding:0;border:0;background:none;color:inherit}
+.felt .lede{font-weight:500}
+.f-wrap .f-pane.felt{display:flex;flex-direction:column}
+.felt .rm-code{margin:0;padding:0;border:0;background:none;color:inherit}
+.felt .rm-qr{border:0}
 
-/* dice keep a paper face and ink pips in both schemes; the pips are true dots */
-.dice{display:flex;flex-wrap:wrap;gap:var(--f-s3)}
-.die{background:color-mix(in srgb,var(--f-ink) 12%,transparent);width:52px;height:52px;border-radius:var(--f-r-inset);color:var(--f-ink);display:inline-grid;flex:0 0 auto;border:0;box-shadow:none}
-.pips{display:grid;grid-template-columns:repeat(3,1fr);padding:var(--f-s1);height:100%}
-.pips i{width:7px;height:7px;border-radius:var(--f-r-round);background:transparent;justify-self:center;align-self:center}
-.pips i.on{background:var(--f-ink)}
-/* the small die beside a face word on the bid buttons */
-.die.small{width:22px;height:22px;border-width:2px;box-shadow:none}
-.die.small .pips{padding:0}
-.die.small .pips i{width:4px;height:4px}
-/* a player's own phone shows their cup larger */
-.cup-page .die{width:72px;height:72px}
-.cup-page .pips{padding:var(--f-s2)}
-.cup-page .pips i{width:10px;height:10px}
-.cups li{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);font-weight:700}
-.out{color:var(--muted);font-weight:600}
+/* a cup for everyone, with how many dice it hides written on it */
+.counts{list-style:none;display:flex;gap:var(--f-s1);margin:0;padding:0}
+.counts li{position:relative;flex:1 1 0;min-width:0;max-width:5.5rem;display:grid;justify-items:center;font-size:var(--f-fs-sm);font-weight:600;transition:transform .2s ease-out}
+.counts .cup{width:min(100%,56px)}
+.counts b{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:var(--f-fs-lg);line-height:1;font-weight:900;color:#FFFFFF}
+.counts .seat-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.counts li::after{content:"";width:var(--f-s5);height:4px;margin-top:var(--f-s1);border-radius:var(--f-r-inset);background:transparent}
+.counts .now{font-weight:800}
+.counts .now::after{background:var(--cup-lip)}
+.counts li:not(.now):not(.gone) .cup{opacity:.82}
+.counts:not(:has(.now)) li:not(.gone) .cup{opacity:1}
+.counts .gone{color:var(--muted)}
+.counts .gone b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cup{display:block;height:auto;overflow:visible}
+.cup.is-empty{opacity:.45}
+.cup.is-empty g{transform:rotate(-78deg) scale(.8);transform-origin:36px 44px}
+.cup-body{fill:var(--cup)}
+.cup-shade{fill:var(--cup-shade)}
+.cup-lip{fill:var(--cup-lip)}
+.cup-stitch{stroke:var(--cup-lip);stroke-width:1.6;stroke-linecap:round}
+.big-cup{flex:1 1 0;position:relative;min-height:112px}
+.big-cup .cup{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-height:280px;transform-origin:50% 90%}
 
-.bidder{display:grid;gap:var(--f-s3)}
+/* the bid on the table: a number and a die, read from across the table */
+.figure{display:inline-flex;align-items:center;gap:var(--f-s2)}
+.figure b{font-size:var(--f-fs-2xl);line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.figure .die{width:44px;box-shadow:none}
+.standing{display:flex;align-items:center;gap:var(--f-s4)}
+
+/* dice: a pale face with a darker lower edge and ink pips, the same in light and dark */
+.dice{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.die{display:block;flex:0 0 auto;width:52px;box-shadow:none;transition:opacity .2s ease-out}
+.die svg{display:block;width:100%;height:auto}
+.die-face{fill:var(--die)}
+.die-edge{fill:var(--die-edge)}
+.die-pip{fill:var(--die-pip)}
+.die.dim{opacity:.38}
+.own{display:grid;gap:var(--f-s2);margin-top:auto}
+.own .die{width:clamp(48px,15vw,72px)}
+
+/* after a call: the bid beside what was there, then every player's dice with the counted ones bright */
+.tally{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s6)}
+.tally .figure{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start}
+.tally small{grid-column:1 / -1;font-size:var(--f-fs-sm);font-weight:600}
+.cups{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s3)}
+.cups li{display:grid;grid-template-columns:minmax(4rem,6.5rem) 1fr;align-items:center;gap:var(--f-s3);font-weight:700}
+.cups .seat-label{overflow-wrap:anywhere;line-height:1.15}
+.cups .dice{flex-wrap:nowrap;gap:var(--f-s1)}
+.cups .die{flex:0 1 48px;width:auto;min-width:0}
+.won{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s5);font-weight:600}
+
+/* lining up a bid */
+.bidder{display:grid;gap:var(--f-s4)}
 .stepper{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--f-s3)}
-.stepper b{text-align:center;font-size:var(--f-fs-xl);font-family:var(--f-display-font);font-weight:900}
-.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
-.face{min-width:0;gap:var(--f-s2);padding:0 var(--f-s1);font-size:var(--f-fs-sm)}
+.stepper .figure{justify-content:center;gap:var(--f-s3)}
+.stepper .figure b{min-width:1.2em;text-align:right;font-size:var(--f-fs-3xl)}
+.stepper .figure .die{width:52px}
+.f-std .f-btn.step{width:64px;min-width:64px;min-height:var(--f-btn-h);padding:0}
+.step .ico{width:28px;height:28px}
+.faces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--f-s1)}
+.face{display:grid;place-items:center;min-width:0;min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s1);border:0;border-radius:var(--f-r-inset);background:transparent;box-shadow:none;color:inherit;cursor:pointer;transition:transform .16s ease-out}
+.face .die{width:100%;max-width:52px}
+.face .die-edge{fill:color-mix(in srgb,var(--die-pip) 55%,var(--die-edge))}
+.face::after{content:"";width:var(--f-s5);height:5px;margin-top:var(--f-s1);border-radius:var(--f-r-inset);background:transparent}
+.face[aria-pressed="true"]{transform:translateY(-4px)}
+.face[aria-pressed="true"]::after{background:var(--f-accent)}
+.faces:has([aria-pressed="true"]) .face:not([aria-pressed="true"]):not(:disabled) .die{opacity:.8}
+.face:active:not(:disabled){transform:translateY(2px)}
+.face:disabled{opacity:.3;cursor:default}
+.face-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.holding{margin:0;text-align:center;font-size:var(--f-fs-md);font-weight:600}
+.bid-now{text-align:center}
 
 .qr-wrap{display:grid;justify-items:center;gap:var(--f-s3)}
 /* the code stays black on white so scanners read it; the ink outline and shadow match the other surfaces */
@@ -138,7 +204,6 @@ button,input,select,textarea,summary{font-family:inherit}
 @media (min-width:60rem){
   .screen-title{font-size:var(--f-fs-2xl)}
   .spacer{display:none} /* the action sits right under the content on a wide screen, not at the foot of a tall pane */
-  .f-wrap--play .f-hero{min-height:14rem;align-content:end;padding:var(--f-box-pad-wide)}
   .say{font-size:var(--f-fs-2xl)}
 }
 /* a phone on its side: short screen, so the titles shrink to fit beside the controls */
@@ -177,26 +242,98 @@ body.f-std{--f-band:#4B221B}
 /* a solid margin in the page colour, so rows do not show around the pinned button; focus keeps its ring */
 .rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]):not(:focus-visible){outline:var(--f-s3) solid var(--f-bg)}
 
-/* a phone held upright: every face and the bid buttons share the first screen with your dice */
+.dock .note{color:var(--f-ink);font-weight:600}
+.is-setup .dock{grid-template-columns:auto minmax(0,1fr)}
+.is-setup .dock .why{grid-column:1 / -1}
+.is-setup .dock .f-btn:only-of-type{grid-column:1 / -1}
+
+/* a phone held upright: the table takes the room the buttons leave, so the picture is never a strip over a blank page */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .f-wrap.is-bidding{gap:var(--f-s2);padding-block:var(--f-s2) 0}
-  .is-bidding .f-pane{gap:var(--f-s2)}
-  .is-bidding .round-row,.is-bidding .note{display:none}
-  .is-bidding .f-hero{padding:var(--f-s2) var(--f-s3)}
-  .is-bidding .say{font-size:var(--f-fs-lg)}
-  .is-bidding .die:not(.small){width:44px;height:44px}
-  .is-bidding .bidder{gap:var(--f-s2)}
-  .is-bidding .bid-now{margin:0;font-size:var(--f-fs-sm)}
-  .is-bidding .dock{padding:var(--f-s2) 0 calc(var(--f-s2) + env(safe-area-inset-bottom))}
-  /* every cup makes a long screen: the next button stays pinned over all of it */
+  :is(.f-wrap--play,.step-2):has(.felt){min-height:calc(100svh - var(--f-header-h));padding-block:var(--f-s3) 0;gap:0}
+  :is(.f-wrap--play,.step-2) .f-pane--side{flex:0 0 auto;padding-top:var(--f-s4)}
+  :is(.f-wrap--play,.step-2) .felt{flex:1 1 auto}
+  .f-wrap--play .spacer{display:none}
+  .is-bidding .round-row,.step-0 .big-cup,.step-1 .counts{display:none}
+  .is-setup{gap:var(--f-s5)}
+  .is-entry .big-cup{display:none}
+  /* the pinned buttons keep the page colour behind them from edge to edge */
+  .f-wrap:has(.felt) .dock{isolation:isolate}
+  .f-wrap:has(.felt) .dock::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--f-bg)}
+  /* the room code beside its picture, so the players show on the first screen too */
+  .felt .rm-code{grid-template-columns:minmax(7rem,9rem) minmax(0,1fr);justify-items:start;text-align:left;gap:var(--f-s1) var(--f-s4)}
+  .felt .rm-code .rm-qr{grid-row:1 / span 5;align-self:center}
+  .felt .rm-code > :not(.rm-qr){grid-column:2}
+  .felt .rm-link{display:none}
+  .felt .rm-big{font-size:var(--f-fs-xl);letter-spacing:.06em}
+  /* every cup can make a long screen: the next button stays pinned over all of it */
   .is-result .f-pane--side{display:contents}
+  .f-wrap.is-waiting .f-pane--side:not(:has(p)){display:none}
 }
-/* very short phones: the six faces go in one row, dice only */
+/* short phones: smaller pieces, so the bid, your dice and every button still share one screen */
+@media (max-width:59.99rem) and (orientation:portrait) and (max-height:700px){
+  .is-passing .f-pane--side > .note{display:none}
+  .big-cup{min-height:80px}
+  .is-over .big-cup{display:none}
+  .felt:has(.qr-wrap) .standing,.felt:has(.qr-wrap) > .counts{display:none}
+  .qr-wrap .qr{width:min(100%,32svh)}
+  .f-wrap--play .felt{gap:var(--f-s3);padding-bottom:var(--f-s3)}
+  .is-bidding .f-pane--side{padding-top:var(--f-s2);gap:var(--f-s2)}
+  .is-bidding .bidder{gap:var(--f-s2)}
+  .is-bidding .dock{padding:var(--f-s1) 0 calc(var(--f-s3) + env(safe-area-inset-bottom))}
+  .is-bidding .say{font-size:var(--f-fs-lg)}
+  .is-bidding .why:empty,.is-bidding .own .progress{display:none}
+  .stepper .figure b,.figure b{font-size:var(--f-fs-xl)}
+  .figure .die,.stepper .figure .die{width:36px}
+  .own .die{width:44px}
+  .cups{gap:var(--f-s2)}
+  .cups .die{flex-basis:40px}
+}
 @media (max-width:59.99rem) and (orientation:portrait) and (max-height:600px){
-  .is-bidding .faces{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .is-bidding .face{gap:0;padding:0}
-  .is-bidding .face-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .is-bidding .die:not(.small){width:36px;height:36px}
-  .is-bidding .cup-only .pips i{width:5px;height:5px}
-  .is-bidding .counts,.is-bidding .bid-now{display:none}
+  .is-bidding .counts .cup{width:36px}
+  .is-bidding .counts b{top:5px;font-size:var(--f-fs-sm)}
+  .is-bidding .bid-now{display:none}
+  .is-bidding .face{padding-block:var(--f-s1)}
+  .is-bidding .felt{gap:var(--f-s2)}
+}
+
+/* a tablet held upright: bigger pieces, set in the middle of the table */
+@media (min-width:40rem) and (max-width:59.99rem) and (orientation:portrait) and (min-height:50rem){
+  .f-wrap--play .felt{gap:var(--f-s6);padding-block:var(--f-s6)}
+  .counts li{max-width:none}
+  .counts .cup{width:88px}
+  .counts b{top:16px;font-size:var(--f-fs-xl)}
+  .say{font-size:var(--f-fs-2xl)}
+  .own .die{width:104px}
+  .figure .die{width:64px}
+  .figure b{font-size:var(--f-fs-3xl)}
+  .cups{gap:var(--f-s4)}
+  .cups li{grid-template-columns:10rem 1fr;font-size:var(--f-fs-lg)}
+  .cups .die{flex-basis:80px}
+  .cups .dice{gap:var(--f-s3)}
+  .big-cup .cup{max-height:420px}
+  .face .die{max-width:72px}
+}
+
+/* side by side: the table fills its half from the top bar to the foot of the screen */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .felt{position:static;align-self:stretch;padding:0 var(--f-s6) 0 0}
+  .f-wrap:has(.felt){position:relative;clip-path:none;overflow:visible;column-gap:var(--f-s7)}
+  .felt::before{inset:0 auto 0 -50vw;width:calc(50vw + 5 / 11 * 100%)}
+  .f-wrap--play .felt::before{width:calc(50vw + 6 / 11 * 100%)}
+  .felt,.f-wrap > .f-pane--side{z-index:0}
+  .big-cup .cup{max-height:340px}
+  .own .die{width:clamp(48px,6vw,88px)}
+  /* nothing to press while someone else bids, so the table takes the whole width */
+  .f-wrap.is-waiting{grid-template-columns:minmax(0,1fr);align-content:start}
+  .is-waiting .felt::before{width:200vw}
+  .is-waiting .f-pane--side{min-height:0;color:#FFFFFF}
+  .cups .die{flex-basis:56px}
+}
+@media (min-width:60rem){
+  .f-pane--lead.felt .f-hero{min-height:0;padding:0}
+  .f-wrap--play .felt{gap:var(--f-s6)}
+  .f-wrap--play .f-pane--side{justify-content:center;align-content:center;justify-items:stretch;width:100%;max-width:none}
+  .counts .cup{width:72px}
+  .counts li{max-width:7rem}
+  .counts b{top:12px;font-size:var(--f-fs-xl)}
 }

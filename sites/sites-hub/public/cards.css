@@ -1,0 +1,36 @@
+/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
+@font-face{font-family:"receipts name";font-style:italic;font-weight:700;font-display:swap;src:url("/fonts/names/receipts.woff2") format("woff2")}
+@font-face{font-family:"nyctrains name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/nyctrains.woff2") format("woff2")}
+@font-face{font-family:"reelmap name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/reelmap.woff2") format("woff2")}
+@font-face{font-family:"power name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/power.woff2") format("woff2")}
+@font-face{font-family:"gamenight name";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/names/gamenight.woff2") format("woff2")}
+@font-face{font-family:"battles name";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/names/battles.woff2") format("woff2")}
+:root{--t-receipts:#ffc933;--i-receipts:#0b1a52;--i2-receipts:#282f4e;--i3-receipts:#46444b;--m-receipts:#1f45d8;--d-receipts:0;--t-nyctrains:#0039a6;--i-nyctrains:#ffffff;--i2-nyctrains:#e0e7f4;--i3-nyctrains:#c2cfea;--m-nyctrains:#ffffff;--d-nyctrains:1;--t-reelmap:#dbeaea;--i-reelmap:#0b1b1e;--i2-reelmap:#243436;--i3-reelmap:#3d4d4f;--m-reelmap:#0b6b72;--d-reelmap:0;--t-manuals:#ffd21e;--i-manuals:#111314;--i2-manuals:#2e2a15;--i3-manuals:#4a4116;--m-manuals:#111314;--d-manuals:0;--t-power:#0e3b31;--i-power:#fff;--i2-power:#e2e7e6;--i3-power:#c5d0ce;--m-power:#c4e4d9;--d-power:1;--t-gamenight:#2a1f6e;--i-gamenight:#f6f4ff;--i2-gamenight:#dedaee;--i3-gamenight:#c5c1dc;--m-gamenight:#cfc9f2;--d-gamenight:1;--t-battles:#07050a;--i-battles:#f6ead6;--i2-battles:#d9cfbe;--i3-battles:#bdb3a5;--m-battles:#ffd27c;--d-battles:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--t-receipts:#0a1238;--i-receipts:#ffe08a;--i2-receipts:#e2c780;--i3-receipts:#c4af76;--m-receipts:#3f6bff;--d-receipts:1;--t-nyctrains:#0a2a6b;--i-nyctrains:#ffffff;--i2-nyctrains:#e2e5ed;--i3-nyctrains:#c4ccdb;--m-nyctrains:#ffffff;--d-nyctrains:1;--t-reelmap:#0d2529;--i-reelmap:#edf4f4;--i2-reelmap:#d2dbdc;--i3-reelmap:#b7c2c3;--m-reelmap:#74d4da;--d-reelmap:1;--t-manuals:#372b00;--i-manuals:#fbf6e2;--i2-manuals:#e3dec7;--i3-manuals:#ccc5ac;--m-manuals:#ffd21e;--d-manuals:1;--t-power:#0a2a22;--i-power:#fff;--i2-power:#e2e5e4;--i3-power:#c4ccca;--m-power:#c4e4d9;--d-power:1;--t-gamenight:#1f1757;--i-gamenight:#f6f4ff;--i2-gamenight:#dcd9eb;--i3-gamenight:#c2bfd7;--m-gamenight:#cfc9f2;--d-gamenight:1;--t-battles:#07050a;--i-battles:#f6ead6;--i2-battles:#d9cfbe;--i3-battles:#bdb3a5;--m-battles:#ffd27c;--d-battles:1}}
+:root[data-theme="dark"]{--t-receipts:#0a1238;--i-receipts:#ffe08a;--i2-receipts:#e2c780;--i3-receipts:#c4af76;--m-receipts:#3f6bff;--d-receipts:1;--t-nyctrains:#0a2a6b;--i-nyctrains:#ffffff;--i2-nyctrains:#e2e5ed;--i3-nyctrains:#c4ccdb;--m-nyctrains:#ffffff;--d-nyctrains:1;--t-reelmap:#0d2529;--i-reelmap:#edf4f4;--i2-reelmap:#d2dbdc;--i3-reelmap:#b7c2c3;--m-reelmap:#74d4da;--d-reelmap:1;--t-manuals:#372b00;--i-manuals:#fbf6e2;--i2-manuals:#e3dec7;--i3-manuals:#ccc5ac;--m-manuals:#ffd21e;--d-manuals:1;--t-power:#0a2a22;--i-power:#fff;--i2-power:#e2e5e4;--i3-power:#c4ccca;--m-power:#c4e4d9;--d-power:1;--t-gamenight:#1f1757;--i-gamenight:#f6f4ff;--i2-gamenight:#dcd9eb;--i3-gamenight:#c2bfd7;--m-gamenight:#cfc9f2;--d-gamenight:1;--t-battles:#07050a;--i-battles:#f6ead6;--i2-battles:#d9cfbe;--i3-battles:#bdb3a5;--m-battles:#ffd27c;--d-battles:1}
+.site--receipts,.jump--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--ink:var(--i-receipts);--ink-2:var(--i2-receipts);--ink-3:var(--i3-receipts);--mark:var(--m-receipts);--stage-dark:var(--d-receipts)}
+.tick--receipts{--mark:var(--m-receipts)}
+.site--nyctrains,.jump--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--ink:var(--i-nyctrains);--ink-2:var(--i2-nyctrains);--ink-3:var(--i3-nyctrains);--mark:var(--m-nyctrains);--stage-dark:var(--d-nyctrains)}
+.tick--nyctrains{--mark:var(--m-nyctrains)}
+.site--reelmap,.jump--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--ink:var(--i-reelmap);--ink-2:var(--i2-reelmap);--ink-3:var(--i3-reelmap);--mark:var(--m-reelmap);--stage-dark:var(--d-reelmap)}
+.tick--reelmap{--mark:var(--m-reelmap)}
+.site--manuals,.jump--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--ink:var(--i-manuals);--ink-2:var(--i2-manuals);--ink-3:var(--i3-manuals);--mark:var(--m-manuals);--stage-dark:var(--d-manuals)}
+.tick--manuals{--mark:var(--m-manuals)}
+.site--power,.jump--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--ink:var(--i-power);--ink-2:var(--i2-power);--ink-3:var(--i3-power);--mark:var(--m-power);--stage-dark:var(--d-power)}
+.tick--power{--mark:var(--m-power)}
+.site--gamenight,.jump--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--ink:var(--i-gamenight);--ink-2:var(--i2-gamenight);--ink-3:var(--i3-gamenight);--mark:var(--m-gamenight);--stage-dark:var(--d-gamenight)}
+.tick--gamenight{--mark:var(--m-gamenight)}
+.site--battles,.jump--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--ink:var(--i-battles);--ink-2:var(--i2-battles);--ink-3:var(--i3-battles);--mark:var(--m-battles);--stage-dark:var(--d-battles)}
+.tick--battles{--mark:var(--m-battles)}
+.site--manuals .site__art,.jump--manuals .jump__art{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site--manuals .site__art,:root:not([data-theme="light"]) .jump--manuals .jump__art{filter:invert(1)}
+}
+:root[data-theme="dark"] .site--manuals .site__art,:root[data-theme="dark"] .jump--manuals .jump__art{filter:invert(1)}
+.site--receipts .site__name{font-family:"receipts name","Source Serif 4", "Iowan Old Style", Georgia, serif;font-weight:700;font-style:italic}
+.site--nyctrains .site__name{font-family:"nyctrains name","Chau Philomene One", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;font-weight:700;font-style:normal}
+.site--reelmap .site__name{font-family:"reelmap name",'Big Shoulders', 'Avenir Next Condensed', 'Arial Narrow', 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;font-weight:700;font-style:normal}
+.site--manuals .site__name{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;font-style:normal}
+.site--power .site__name{font-family:"power name","Archivo",system-ui,sans-serif;font-weight:700;font-style:normal}
+.site--gamenight .site__name{font-family:"gamenight name","Geist",system-ui,sans-serif;font-weight:700;font-style:normal}
+.site--battles .site__name{font-family:"battles name","ZCOOL XiaoWei", Literata, serif;font-weight:400;font-style:normal}
+.home .nk-foot__in::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 1' preserveAspectRatio='none'%3E%3Cpath fill='%23ffc933' d='M0 0h1v1h-1z'/%3E%3Cpath fill='%23ffffff' d='M1 0h1v1h-1z'/%3E%3Cpath fill='%2374d4da' d='M2 0h1v1h-1z'/%3E%3Cpath fill='%23ffd21e' d='M3 0h1v1h-1z'/%3E%3Cpath fill='%23c4e4d9' d='M4 0h1v1h-1z'/%3E%3Cpath fill='%23cfc9f2' d='M5 0h1v1h-1z'/%3E%3Cpath fill='%23ffd27c' d='M6 0h1v1h-1z'/%3E%3C/svg%3E")}

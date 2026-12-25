@@ -1,0 +1,17 @@
+{
+  "name": "Manuals",
+  "desc": "Type a brand or model. You get the maker's own PDF, saved with a name you can find later.",
+  "descFrom": "src/render.js",
+  "css": "public/site.css",
+  "colours": {
+    "tint": "--band",
+    "ink": "--band-ink",
+    "mark": "--go"
+  },
+  "font": "--font-display",
+  "art": {
+    "still": "public/art/hero.svg",
+    "ink": true,
+    "alt": "An ink drawing of a camera with its lens taken apart."
+  }
+}

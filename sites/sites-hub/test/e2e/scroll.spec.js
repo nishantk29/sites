@@ -1,5 +1,6 @@
 // The front page settles one screen at a time: the list, each site in turn, the foot. This scrolls all the way down and back up with
 // a wheel (laptop) or a finger (phone), gently and hard, and checks every stop. Run `npm run build`, then `npm run e2e`.
+import { loadSites } from '../../scripts/cards.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +8,7 @@ import path from 'node:path';
 const ROOT = path.resolve('public');
 const ORIGIN = 'http://hub.test';
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
-const SITES = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+const SITES = loadSites();
 
 test.beforeEach(async ({ page }) => {
   await page.route(`${ORIGIN}/**`, (route) => {
@@ -123,3 +124,26 @@ for (const [width, height] of [[390, 664], [360, 560], [844, 390], [768, 1024], 
     });
   });
 }
+
+test('the pick button is whole on the first screen, above the dots bar', async ({ page }) => {
+  await page.goto(`${ORIGIN}/`);
+  for (const [width, height] of [[1280, 720], [820, 1106], [375, 548]]) {
+    await page.setViewportSize({ width, height });
+    const gap = await page.evaluate(() => { scrollTo(0, 0); return document.querySelector('.where').getBoundingClientRect().top - document.querySelector('#pick').getBoundingClientRect().bottom; });
+    expect(gap, `${width}x${height}`).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test('at the very end the last site still shows its whole name under its picture', async ({ page }) => {
+  // This browser cannot draw in 3D, so the drawing is left out and only the page around it is tested.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => ({}); });
+  await page.route('**/stage-3d.js', (route) => route.fulfill({ contentType: 'text/javascript', body: 'export const mount = (canvas, sections, { show }) => show();' }));
+  for (const [width, height] of [[430, 739], [375, 548], [820, 1106]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${ORIGIN}/`);
+    await page.waitForSelector('.has-stage', { state: 'attached' });
+    await page.evaluate(() => { document.documentElement.style.scrollSnapType = 'none'; scrollTo({ top: 1e6, behavior: 'instant' }); });
+    await expect.poll(() => page.evaluate(() => document.querySelector('.site:last-child .site__name').getBoundingClientRect().top - document.querySelector('.walk__stage').getBoundingClientRect().bottom), `${width}x${height}`).toBeGreaterThanOrEqual(0);
+  }
+});
