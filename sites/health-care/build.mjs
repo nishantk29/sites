@@ -54,13 +54,16 @@ ${theme}
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ds/css/glass.css">
+<link rel="stylesheet" href="/glass.css">
+<script type="module" src="/glass.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header ${JSON.stringify(header)} --><!-- /nk-header -->
 ${path && path !== '/help/' ? nav(path) : ''}
 ${whole(main.replace('</main>', () => ending(path)))}
-${script || path ? '<script type="module" src="/js/app.js"></script>\n' : ''}<!-- nk-footer {"credits":"health-care"} --><!-- /nk-footer -->
+${script || path ? '<script type="module" src="/js/app.js"></script>\n' : ''}<!-- nk-footer {"credits":"health-care","name":"US Health Care"} --><!-- /nk-footer -->
 </body>
 </html>
 `);
