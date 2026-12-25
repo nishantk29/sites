@@ -54,8 +54,9 @@ export function sheet({ see, seed, take = 0, only = null, weight = 3, loose = 0.
     behind(p, fn, gap = 2) { const n = pen.covers.length; s.cover(p, gap); fn(); pen.covers.length = n; },
 
     // A round thing between two centres; u and v span its face, near is the end that shows.
+    // even: a small shape that needs its whole outline.
     // bore: an open mouth of this radius, inside(mouth) draws what is in it. marks: lines on the wall.
-    round({ near, far, r, r2 = r, u = X, v = Y, bore = 0, rim = 0.8, wall = 1.2, inside = null, marks = null, solid = true, from = 0.33 }) {
+    round({ near, far, r, r2 = r, u = X, v = Y, bore = 0, rim = 0.8, wall = 1.2, inside = null, marks = null, solid = true, from = 0.33, even = false }) {
       const front = flat(arc(near, u, v, r)), back = flat(arc(far, u, v, r2)), all = hull([...front, ...back]);
       s.draw(arc(near, u, v, r, from, from + 1.02), { w: rim, round: 0.6, open: 0.04, lift: 24 });
       let mouth = null;
@@ -64,7 +65,7 @@ export function sheet({ see, seed, take = 0, only = null, weight = 3, loose = 0.
         s.draw(arc(near, u, v, bore, from, from + 1.02), { w: rim * 0.8, round: 0.5, open: 0 });
         if (inside) inside(mouth);
       }
-      s.behind(front, () => { if (marks) marks(); s.draw(all, { w: wall, round: 0.8, open: 0.06, lift: 12 }); });
+      s.behind(front, () => { if (marks) marks(); s.draw(all, { w: wall, round: even ? 0.3 : 0.8, open: even ? 0 : 0.06, lift: 12 }); });
       s.cover(all, 2, solid ? null : mouth);
       return { front, all, mouth };
     },
