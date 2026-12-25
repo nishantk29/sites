@@ -111,19 +111,19 @@ function stationsPage() {
     return stops(b === 'Bronx' ? 'The Bronx' : b, here);
   };
   const rail = (system, title) => stops(title, RAIL_STOPS.filter((s) => s.system === system).sort((x, y) => x.name.localeCompare(y.name, 'en', { numeric: true })));
-  const body = `<div class="learn-hero"><h1>Every stop</h1><p>Find out when a stop opened, where its name comes from and what happened there. All ${STATIONS.length} subway stops are here, and ${RAIL_STOPS.some((s) => s.system === 'LIRR') ? 'so are PATH and the Long Island Rail Road' : `so are the ${RAIL_STOPS.length} on PATH`}.</p></div>
+  const body = `<div class="learn-hero"><h1>Every stop</h1><p>Find out when a stop opened, where its name comes from and what happened there. All ${STATIONS.length} subway stops are here, and so are PATH and the Long Island Rail Road.</p></div>
 <label class="stop-find" hidden>Find a stop<input type="search" autocomplete="off" enterkeyhint="search" placeholder="Bedford Av"></label>
 <p class="note stop-none" role="status"></p>
 <ul class="signs stops-busy">${busiest.map((s) => `<li><a class="sign" style="--tile:${tileOf(s)}" href="/learn/stations/${s.slug}"><span>${whole(s.name)}</span></a></li>`).join('')}</ul>
 ${BOROUGHS.map(group).join('\n')}
 ${rail('PATH', 'PATH')}${rail('LIRR', 'Long Island Rail Road')}
 <script type="module" src="/learn/find.js"></script>`;
-  return page({ title: 'Every stop', description: 'The history of every New York subway and PATH stop: when it opened, who built it and what is on its walls.', body, current: '/learn/stations/' });
+  return page({ title: 'Every stop', description: 'The history of every New York subway, PATH and Long Island Rail Road stop: when it opened, who built it and what is on its walls.', body, current: '/learn/stations/' });
 }
 
 // The shell src/lib/station-page.js fills in for one stop.
 const stationShell = () => page({ title: '{{title}}', description: '{{about}}', body: '<!--station-->', current: '' });
-const stationData = () => `{"checked":${JSON.stringify(CHECKED)},"stations":[\n${[...STATIONS, ...RAIL_STOPS].map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`;
+const stationData = () => `{"checked":${JSON.stringify('December 25, 2026')},"stations":[\n${[...STATIONS, ...RAIL_STOPS].map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`;
 
 function indexPage() {
   const door = (href, label, art) => `<a class="door" href="${href}">${car(artOf(art), { hero: true })}<span>${label}</span></a>`;

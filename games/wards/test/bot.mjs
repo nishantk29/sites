@@ -58,7 +58,6 @@ export function fight(p, s, mind) {
   const list = [{ x: 0, y: 0 }]; for (let k = 0; k < 16; k++) list.push({ x: Math.cos(k * Math.PI / 8), y: Math.sin(k * Math.PI / 8) }); if (s.L.tools.includes('bar')) list.push({ x: 0, y: 0, tool: true });
   let best = null; const [ax, ay, aw, ah] = p.lock.arena, tx = Math.max(ax, Math.min(ax + aw - 1, w.x)), ty = Math.max(ay, Math.min(ay + ah - 1, w.y));
   for (const m of list) { const c = clone(s); let bad = 0; for (let k = 0; k < 34; k++) { step(p, c, k < 14 ? m : m.tool ? m : { x: 0, y: 0 }); if (c.boss && c.boss.got < b.got) bad += 2; if (c.mode === 'lost') { bad += 50; break; } } const v = (s.pins - c.pins) * 20 + bad + Math.hypot(c.odo.x - tx, c.odo.y - ty) + (m.tool ? 0.6 : 0) + (mind.act && mind.act.x === m.x && mind.act.y === m.y ? -0.05 : 0); if (!best || v < best.v) best = { v, m }; }
-  if (process.env.WHY && s.t > process.env.WHY && s.t < +process.env.WHY + 11) console.log(s.t, o.x, o.y, 'to', tx, ty, 'boss', b.x, b.y, best);
   mind.act = best.m; const d = apart(o, b);
   if (w.hit && d < b.r + 0.9 && b.hurt <= 0 && o.swing === 0) { const face = Math.abs(angle(a - o.a)); if (best.v < 15) { if (face < 0.7) return { x: 0, y: 0, use: !o.use }; return mind.act = { x: Math.cos(a) * 0.3, y: Math.sin(a) * 0.3 }; } }
   if (w.use && s.prompt.use && !o.use) return { ...best.m, use: true };

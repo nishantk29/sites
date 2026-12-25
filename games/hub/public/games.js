@@ -332,6 +332,17 @@ window.GAMES = [
     mark: '<path d="M22 6 38 15.500v18L22 43 6 33.500v-18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z"/>'
   },
   {
+    id: "onthehour", visible: false, kind: "game",
+    name: "On the Hour",
+    href: "https://onthehour.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Run the right time across the city.",
+    about: "A running game. Bas carries the one watch that is right across the city, from one in the morning until noon, over rooftops, rails and carts. Twelve levels, one for each hour.",
+    color: "#1E2B42", ink: "#FFF6E0",
+    mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
+  },
+  {
     id: "wards", visible: false, kind: "game",
     name: "Wards",
     href: "https://wards.hatethespurs.com",
