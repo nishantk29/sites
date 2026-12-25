@@ -9,6 +9,6 @@
 body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .chapter h2, .prose h2 { font-weight: 700; }
 .theatre .title h1 { letter-spacing: 0.06em; }
-.theatre .lesson dt { color: #ffd27c; }
+.theatre .lesson dt { color: #ffa08a; }
 .theatre .lesson div:first-child dt { color: #7fe0d4; }
 .theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
