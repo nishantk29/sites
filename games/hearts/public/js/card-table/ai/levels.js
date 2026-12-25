@@ -16,14 +16,16 @@ export const levelConfig = (level) => ({ ...CONFIG[isLevel(level) ? level : DEFA
 const keyFor = (gameKey) => `gn:ai-level:${gameKey}`;
 
 // localStorage can be missing (Worker, tests) or throw (private mode, blocked storage): fall back quietly.
-export function loadLevel(gameKey, storage = globalThis.localStorage) {
+// Where storage is blocked, reading globalThis.localStorage itself throws, so it is read inside the try. As a default
+// parameter it threw before the try began, and the setup screen, and with it the Start button, did nothing.
+export function loadLevel(gameKey, storage) {
   try {
-    const v = storage.getItem(keyFor(gameKey));
+    const v = (storage ?? globalThis.localStorage).getItem(keyFor(gameKey));
     return isLevel(v) ? v : DEFAULT_LEVEL;
   } catch { return DEFAULT_LEVEL; }
 }
 
-export function saveLevel(gameKey, level, storage = globalThis.localStorage) {
+export function saveLevel(gameKey, level, storage) {
   if (!isLevel(level)) return false;
-  try { storage.setItem(keyFor(gameKey), level); return true; } catch { return false; }
+  try { (storage ?? globalThis.localStorage).setItem(keyFor(gameKey), level); return true; } catch { return false; }
 }
