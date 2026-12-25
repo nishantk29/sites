@@ -18,3 +18,5 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1 .han { margin-left: var(--s3); color: #ff6a45; }
 .k--indigo { background: #8f9cf0; } .k--ochre { background: #ff9d47; } .k--cinnabar { background: #ff5232; }
 .tag--allies { border-bottom-color: #ff8a55; }
+/* The camera stands low over the water: move the view down a little, so the sky and the cliff fill the frame, not the river. */
+.theatre .stage { --picture-lift: 0.24; }

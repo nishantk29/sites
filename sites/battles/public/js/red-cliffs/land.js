@@ -62,8 +62,10 @@ export const LAND = shape((g) => {
       g.quad(p(0, 0, 1), p(1, 0, 1), p(1, 1, 1), p(0, 1, 1), 47); g.quad(p(1, 0, 0), p(0, 0, 0), p(0, 1, 0), p(1, 1, 0), 47); g.quad(p(1, 0, 1), p(1, 0, 0), p(1, 1, 0), p(1, 1, 1), 47); g.quad(p(0, 0, 0), p(0, 0, 1), p(0, 1, 1), p(0, 1, 0), 47); g.quad(p(0, 1, 1), p(1, 1, 1), p(1, 1, 0), p(0, 1, 0), 47); };
     slab(-0.9, 0.9, 0.62, 0.72, -0.5, 0.5); slab(-0.9, 0.9, 0.72, 1.05, -0.5, -0.44); slab(-0.9, 0.9, 0.72, 1.05, 0.44, 0.5); slab(-0.9, -0.84, 0.72, 1.05, -0.5, 0.5);
     for (const sd of [-1, 1]) { slab(0.9, 2.2, 0.9, 0.96, sd * 0.4 - 0.03, sd * 0.4 + 0.03);
-      // Each wheel is a solid disc, so it reads as a wheel from across the marsh.
-      for (let a = 0; a < 12; a++) { const p = (j) => at(Math.cos(j * 0.5236) * 0.6, 0.62 + Math.sin(j * 0.5236) * 0.6, sd * 0.58); g.tri(at(0, 0.62, sd * 0.62), p(a), p(a + 1), 47); } }
+      // A rim and eight spokes: a solid disc read as a barrel from across the marsh.
+      const p = (j, r) => at(Math.cos(j) * r, 0.62 + Math.sin(j) * r, sd * 0.58), both = (a, b, c, d) => { g.quad(a, b, c, d, 47); g.quad(d, c, b, a, 47); };
+      for (let a = 0; a < 16; a++) { const j = a * 0.3927, k = j + 0.3927; both(p(j, 0.62), p(k, 0.62), p(k, 0.5), p(j, 0.5)); }
+      for (let a = 0; a < 8; a++) { const j = a * 0.7854; both(p(j - 0.5, 0.06), p(j - 0.05, 0.52), p(j + 0.05, 0.52), p(j + 0.5, 0.06)); } }
   };
   cart(4.5, 3.1, 2.5); cart(-9, -3.4, 1.9);
 });
