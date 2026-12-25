@@ -15,3 +15,8 @@ test('every long screen with a next button uses it', () => {
     for (const m of marks) assert.ok(app.includes(m), `${game}: ${m}`);
   }
 });
+
+test('a room lobby keeps Start on screen once it can be pressed', () => {
+  assert.match(read('packages/rooms/public/rooms/rooms.css'), /\.rm-start:has\(\.f-btn:not\(:disabled\)\)\{position:sticky;bottom:0/);
+  for (const f of ['views.js', 'seats-ui.js']) assert.ok(read(`packages/rooms/public/rooms/${f}`).includes('rm-actions rm-start'), f);
+});

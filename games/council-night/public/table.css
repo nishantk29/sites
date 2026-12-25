@@ -20,6 +20,11 @@
 /* In play every action looks like something to press; the underlined words are for the front page. A chosen option (pressed, checked or selected) keeps the game's own chosen look, so the tint never lands on it. */
 .f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:has(input:checked)){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
 
+/* a greyed-out action is not a link: no underline, a fainter fill */
+.f-std main:not(:has(.f-home)) .f-btn--secondary:disabled{background:color-mix(in srgb,var(--f-ink) 6%,transparent);text-decoration:none}
+
+/* on the coloured room-code card, a button takes the colour written for that ground */
+.f-std .rm-code .f-btn.f-btn--secondary{color:var(--f-on-accent)}
 /* no outline round the room forms */
 .f-std .rm-card{border:0;box-shadow:none;background:none;padding-inline:0}
 

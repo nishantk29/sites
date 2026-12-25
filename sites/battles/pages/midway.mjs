@@ -19,9 +19,18 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">Launch before sunrise</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>4 June 1942.</strong> The open Pacific, near the tiny island of Midway.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--red"></i><span><strong>Red:</strong> Japan’s fleet, with four carriers and 264 aircraft.</span></li>
+      <li><i class="k k--blue"></i><span><strong>Blue:</strong> America’s fleet, with three carriers, and the island’s airfield. 306 aircraft in all.</span></li>
+    </ul>
+    <p class="opening__why">Japan loses four of its big carriers, and the war in the Pacific turns.</p>
+  </div>
   <dl class="lesson">
     <div><dt>America wants</dt><dd id="america">Wait east of Midway, out of sight.</dd></div><div><dt>Japan wants</dt><dd id="japan">Bomb the island, then meet whatever fleet comes.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the Japanese carriers while their planes are being rearmed. That is when the American dive bombers arrive.</p>
   <p class="lesson__why" id="why">American codebreakers had read much of the Japanese plan. Three carriers were already waiting.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: learn the enemy’s plan, and wait for him where he will not look.</p>

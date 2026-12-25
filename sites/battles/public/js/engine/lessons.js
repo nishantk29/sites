@@ -7,6 +7,7 @@ export function mountLessons({ player, battle, sides, again }) {
   readAlong({ player, chapters: CHAPTERS });
   const $ = (id) => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const showOpening = mountOpening(player);
   let shown = -1;
   (function watch() {
     requestAnimationFrame(watch);
@@ -15,6 +16,7 @@ export function mountLessons({ player, battle, sides, again }) {
     shown = i;
     for (const id of sides) $(id).textContent = LESSONS[i][id];
     $('why').textContent = LESSONS[i].why;
+    showOpening(i);
     $('end').hidden = i !== LESSONS.length - 1;
   })();
   // After the idea, the visitor can watch the decisive part again.
@@ -22,9 +24,37 @@ export function mountLessons({ player, battle, sides, again }) {
 }
 
 // A phone shows a small picture, so names would lie over the action: it starts with them off (the Names box turns them on).
+let quieted = false;
 export const quietNames = (field = document.getElementById('field')) => {
-  if (innerWidth < 600 || field.clientWidth < field.clientHeight * 0.9) document.getElementById('names').checked = false;
+  if (innerWidth < 600 || field.clientWidth < field.clientHeight * 0.9) { document.getElementById('names').checked = false; quieted = true; }
 };
+
+// A page may open with who, where, when and why (elements marked data-opening). They stand in the first step only, in place of
+// its "why it worked" line, which belongs to the end of the step. Returns what to call with the step number each time it changes.
+// quiet: the page started with the names off (a phone); the opening turns them on until the battle starts.
+export function mountOpening(player, { quiet = quieted } = {}) {
+  const opening = [...document.querySelectorAll('[data-opening]')];
+  if (!opening.length) return () => {};
+  if (quiet) namesForOpening(player);
+  return (i) => {
+    for (const el of opening) el.hidden = i !== 0;
+    document.getElementById('why').hidden = i === 0;
+  };
+}
+
+// The opening names every unit before anything moves, even on a phone. The names step aside when the battle starts, unless the
+// visitor has used the Names box themselves.
+function namesForOpening(player) {
+  const box = document.getElementById('names');
+  let ours = false, touched = false;
+  box.checked = true;
+  box.addEventListener('change', () => { if (!ours) touched = true; });
+  (function watch() {
+    requestAnimationFrame(watch);
+    if (touched || !box.checked || player.t < 1.5) return;
+    ours = true; box.checked = false; box.dispatchEvent(new Event('change')); ours = false;
+  })();
+}
 
 // "Read along" (the speed the page starts on): when the battle moves on by itself to the next step, the picture holds still for as
 // long as the words take to read, a thin line in the battle's gold running down the time left, and the play button says "Keep

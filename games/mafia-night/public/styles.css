@@ -1381,3 +1381,12 @@ body.f-std{--f-band:#46101A}
 .f-std .home .home-paths{width:min(100%,32rem)}
 @media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh)}}
 .f-std main.home{padding-top:0}
+
+/* short screens: the whole card, with the role's name, fits on the first screen */
+@media (max-height:760px) and (max-width:1023px){.secret-card{width:min(100%, 360px, max(11rem, calc((100svh - 19.5rem) * 63 / 88)))}}
+@media (max-height:900px) and (min-width:1024px){.secret-card{width:min(100%, 420px, calc((100svh - 20rem) * 63 / 88))}}
+/* at rest only the side facing up is painted; some WebKit builds draw the back through */
+.rcard[data-face="front"]:not(.is-flipping):not(.is-popping) .rcard-back{visibility:hidden}
+
+/* a player who has just joined sees "You’re in" before the code card, which is for the next person */
+@media (max-width:767px){[data-mount="playerlobby"] .rm-side{order:-1}}

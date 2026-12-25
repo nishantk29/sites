@@ -169,8 +169,8 @@ export function lobbyView({ code, url, gameName, players, min, max, isHost, reas
       isHost && settings ? h('div', { class: 'rm-settings' }, settings) : null,
       h('p', { class: 'rm-status', role: 'status' }, startNote({ count: n, min, max, isHost, reason })),
       errorLine(error),
-      h('div', { class: 'rm-actions' },
-        isHost ? btn(startLabel, onStart, 'primary', { disabled: block }) : null,
-        ...after),
+      // on its own, so once it can be pressed it stays at the foot of the screen
+      isHost ? h('div', { class: 'rm-actions rm-start' }, btn(startLabel, onStart, 'primary', { disabled: block })) : null,
+      after.length ? h('div', { class: 'rm-actions' }, ...after) : null,
       h('div', { class: 'rm-actions' }, btn('Leave game', async () => { if (await askFn({ title: 'Leave this game?', ok: 'Leave', danger: true })) onLeave(); }))));
 }
