@@ -4,6 +4,8 @@ import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as print from './print.js';
 import { levelAt } from './flight.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { glass } from './glass.js';
 
 // The camera travels within a chapter, so each shot reads its place from a track at the current second.
 // The player itself is asked for the second, since the camera moves before the picture is drawn.
@@ -50,4 +52,6 @@ const art = {
 
 quietNames();
 player = window.battle = mountPlayer({ battle, art, shots, whole, closest: 26, lowest: 0.14 });
+// The dive, from the plotters' chart down to one flight deck, three times (dive.js, glass.js). The lamp under the chart comes up.
+mountMoment({ player, ...battle.MOMENT, art: drawn(glass, () => null), reveal: (box, k) => { box.style.opacity = k < 0.3 ? String(k / 0.3) : ''; box.style.filter = k < 1 ? `brightness(${k * k})` : ''; } });
 mountLessons({ player, battle, sides: ['america', 'japan'], again: 17 });

@@ -13,6 +13,7 @@ import { ownDeckFor, KEY, CORE_KEY, EXTRA_KEY, NEEDS_PRINTABLE } from './deck-ke
 import { seatRows } from './seating.js';
 import { byTeamType } from './role-types.js';
 import { mount } from './lobby.js';
+import { town } from './town.js';
 import { stepsOf, stepProblem, presetOf, seatingOf, counts, savedAsPreset } from './setup-store.js';
 
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
@@ -58,7 +59,7 @@ export function carousel(c) {
   }).join('');
   const cards = steps.map(([k], i) => `<section class="setup-card ${i === st.step ? 'is-active' : ''}" data-card="${k}" ${i === st.step ? '' : 'inert aria-hidden="true"'}>${i === st.step || i === st.from ? cardBody(k, c) : ''}</section>`).join('');
   return `<div class="setup" data-step="${st.step}">
-    <div class="setup-progress" role="group" aria-label="Setup steps"><div class="setup-dots">${dots}</div><span class="setup-count">Step ${st.step + 1} of ${total}: ${esc(steps[st.step][1])}</span></div>
+    <div class="setup-progress" role="group" aria-label="Setup steps">${town()}<div class="setup-dots">${dots}</div><span class="setup-count">Step ${st.step + 1} of ${total}: ${esc(steps[st.step][1])}</span></div>
     <div class="setup-viewport"><div class="setup-track" style="transform:translateX(-${st.step * 100}%)">${cards}</div></div>
   </div>`;
 }
@@ -184,7 +185,7 @@ export function presetsPage(c) {
   const rec = MAFIA_PRESETS.find((p) => p.recommended);
   const card = (p, picked) => `<li><button type="button" class="preset-row ${inRange(p, n) ? '' : 'is-dim'} ${picked ? 'is-picked' : ''}" data-a="setupPreview" data-v="${p.id}">
       <span class="pc-head"><span class="pc-name">${esc(p.name)}</span>${p.saved ? '<span class="badge">★ Saved</span>' : ''}${picked ? `<span class="picked">${ui('check')} Picked</span>` : ''}</span>
-      <span class="pc-vibe">${esc(p.vibe)}</span><span class="pc-meta">${esc(rangeText(p, n))} ${p.difficulty === 'Saved' ? '' : esc(p.difficulty)} ${diffDots(p.difficulty)}</span>${iconRow(shownMix(p, n))}</button>
+      <span class="pc-vibe">${esc(p.vibe)}</span><span class="pc-meta">${esc(rangeText(p, n))}${p.difficulty === 'Saved' ? '' : ` · ${esc(p.difficulty)}`} ${diffDots(p.difficulty)}</span>${iconRow(shownMix(p, n))}</button>
       ${p.saved ? `<button type="button" class="f-btn f-btn--secondary icon-only pc-more" data-a="setupMenu" data-v="${p.id}" aria-label="More for ${esc(p.name)}">⋯</button>` : ''}</li>`;
   const rest = MAFIA_PRESETS.filter((p) => !p.recommended);
   const mine = saved.map(savedAsPreset);
@@ -208,7 +209,7 @@ export function previewSheet(c, id) {
     ? `<button type="button" class="f-btn f-btn--primary" data-a="setupUse" data-v="${p.id}">Use this</button><button type="button" class="linkish" data-a="setupCustomizeFrom" data-v="${p.id}">Customize from here</button>`
     : `<p class="callout is-warn" role="note">${ui('warning')} <span>${esc(misfitLine(p, n))}</span></p><button type="button" class="f-btn f-btn--primary" data-a="setupAddPlayers">Add players</button><button type="button" class="linkish" data-a="setupSheetClose">Pick another</button>
        <button type="button" class="linkish" data-a="setupUse" data-v="${p.id}">Use this</button>`;
-  return sheetShell('pv', esc(p.name), `<p class="pp-vibe">${esc(p.vibe)}</p><p class="pp-meta">${p.saved ? '★ Saved · ' : ''}${esc(rangeText(p, n))} ${p.difficulty === 'Saved' ? '' : esc(p.difficulty)} ${diffDots(p.difficulty)}</p>
+  return sheetShell('pv', esc(p.name), `<p class="pp-vibe">${esc(p.vibe)}</p><p class="pp-meta">${p.saved ? '★ Saved · ' : ''}${esc(rangeText(p, n))}${p.difficulty === 'Saved' ? '' : ` · ${esc(p.difficulty)}`} ${diffDots(p.difficulty)}</p>
     <ul class="mix-list">${rows}</ul>${balanceBar(mix)}${balanceLine(mix, p.hiddenSetup)}<div class="sheet-actions">${actions}</div>`);
 }
 

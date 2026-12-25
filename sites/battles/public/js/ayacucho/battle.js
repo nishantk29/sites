@@ -16,6 +16,13 @@ export const CHAPTERS = [
   { focus: ['sucre', 'viceroy'], t: 84, title: 'The capitulation', text: 'By about one o’clock it is over. Canterac comes down to ask for terms, and he and Sucre sign them that evening. The royalist officers may go home to Spain or stay. Sucre reports about 1,800 royalist dead and 700 wounded, and 370 dead and 609 wounded of his own. A few garrisons hold out, the one at Callao until January 1826, but no royal army is left in the field.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 56.6, to: 68, scale: '65 to 145',
+  says: 'The picture is woven cloth now. Soldiers in good order make a whole mat. Where the order goes, the mat comes apart.',
+};
+
 // Two moments the page slows down for, as its camera closes in: the royal horse meeting the Colombian lancers, and the
 // royal centre meeting Córdova's columns. Battle time runs at `rate` of normal between t0 and t1, easing in and out.
 export const PACE = [

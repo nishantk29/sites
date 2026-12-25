@@ -1,0 +1,36 @@
+export default {
+  slug: 'thermostat',
+  name: 'a thermostat',
+  title: 'Thermostat',
+  group: 'smarthome',
+  categories: ['Thermostat'],
+  label: 'A round smart thermostat taken off the wall in layers: screen and dial, circuit board with temperature sensor, chip and relays, battery, and the wall plate with its wires.',
+  lead: 'It is a switch that watches the temperature. When the room drifts too far from the number you set, it tells the furnace or the air conditioner to start, and later to stop.',
+  steps: [
+    ['Screen and dial', 'Set the temperature you want here. The thermostat waits until the room is a little off that number before it acts, or the heating would be starting and stopping all day.'],
+    ['Temperature sensor', 'A bead whose electrical resistance changes as it warms. The chip reads that as a temperature. It sits away from the other parts, because they are warm.'],
+    ['Chip and radio', 'Compares the room with your number, follows your schedule and talks to your phone over Wi-Fi. Some models also notice when nobody is home.'],
+    ['Relays', 'Small switches that the chip can work. One is for heat, another for cooling, another for the fan. The soft click you hear is one of them closing.'],
+    ['Battery', 'Keeps the clock and the screen going. Some models run only on this. Others top it up from the wires.'],
+    ['Wires', 'Thin and low voltage, usually 24 volts. By custom red brings power, white asks for heat, yellow for cooling and green for the fan. A C wire gives the thermostat steady power of its own.'],
+  ],
+  wrong: 'If the room feels wrong',
+  fixes: [
+    ['The screen is blank', 'Change the batteries if it has them. Then check the breaker and the power switch on the furnace. A furnace with no power often leaves the thermostat dead too.', 5],
+    ['It shows the wrong temperature', 'Sun, a lamp, a draft or a vent close by can fool the sensor. Close the shade or move the lamp. If that is not it, some models let you correct the reading in the settings.', 2],
+    ['You turned it up and nothing happened', 'Check that it is set to heat or cool, then wait ten minutes. Many hold back on purpose, to protect the machine from starting too often.', 3],
+  ],
+  history: [
+    ['1883', 'Warren Johnson, a professor in Wisconsin, patented an electric room thermostat. A janitor had been coming in every hour to check on his classroom.'],
+    ['1886', 'In Minneapolis, Albert Butz started a company to sell a device that opened the furnace damper when a room got cold. It grew into Honeywell.'],
+    ['1953', 'Honeywell sold the Round, designed with Henry Dreyfuss. You turned the whole cover to set it, and millions of homes had one.'],
+  ],
+  others: 'Older ones have no chip. Two metals joined in a coil bend as they warm, and the bend itself works the switch. Some of these hold a glass bulb of mercury, so do not put one in the trash. Ask your town where to take it.',
+  sources: [
+    ['Hunker: how your thermostat works', 'https://www.hunker.com/13764205/how-your-homes-thermostat-actually-works'],
+    ['Carrier: what is a smart thermostat?', 'https://www.carrier.com/us/en/residential/hvac-resources/smart-thermostats/what-are-they-how-do-they-work/'],
+    ['Carrier: common thermostat issues', 'https://www.carrier.com/us/en/residential/hvac-resources/smart-thermostats/common-thermostat-issues/'],
+    ['Johnson Controls: the first room thermostat', 'https://www.johnsoncontrols.com/building-insights/feature-story/how-warren-johnson-invented-the-worlds-first-room-thermostat'],
+    ['MNopedia: the Honeywell Round', 'https://mnopedia.org/thing/honeywell-round-thermostat'],
+  ],
+};

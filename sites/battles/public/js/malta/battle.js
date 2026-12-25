@@ -42,6 +42,16 @@ export const CHAPTERS = [
   { t: 149, focus: ['fleet', 'janissaries', 'sortie', 'birgu', 'senglea'], title: 'The fleet leaves', text: 'Hearing how small the relief army is, Mustafa turns to fight it inland and is driven back to the shore at St Paul’s Bay. The fleet sails around 12 September. A third of the knights are dead, thousands of Maltese, and at least 10,000 of the besiegers. In March 1566 de Valette founds a new city, Valletta, on the hill where the guns had stood.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 24, to: 69, scale: '50',
+  says: 'The star is Fort St Elmo. By day the guns crack it. The brass that fills the cracks stands for the men the boats bring at night.',
+};
+
+// A day passes in about five seconds here, so the clock runs a little slower while the fort holds out.
+export const PACE = [{ t0: 26, t1: 67, rate: 0.75 }];
+
 // side: ottoman | order. kind picks how a figure is drawn. show: when the unit is on the picture (default: always).
 // afloat: keep to the water. ferry: may cross water in small boats. Otherwise men keep to dry land.
 const MUSTER = [

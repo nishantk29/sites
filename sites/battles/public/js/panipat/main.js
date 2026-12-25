@@ -3,6 +3,9 @@ import { mountPlayer } from '../engine/player.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './miniature.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { enamel } from './enamel.js';
+import { viewFor } from './press.js';
 
 // Where the camera stands in each chapter. Every shot looks from the south-east, so Babur's men face one way
 // across the page and the Sultan's the other, as two armies do across a painted opening.
@@ -39,4 +42,6 @@ new ResizeObserver(choose).observe(stage);
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, seed: 1526 });
 window.battle = player;
+// The crush, seen from above in enamel (press.js, enamel.js). The green ground comes first, then each man grows from a drop.
+mountMoment({ player, ...battle.MOMENT, fps: 30, art: drawn(enamel, viewFor), reveal: (box, k) => { box.style.opacity = k < 0.4 ? String(k * 2.5) : ''; } });
 mountLessons({ player, battle, sides: ['babur', 'ibrahim'], again: 42 });

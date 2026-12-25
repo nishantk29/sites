@@ -95,3 +95,6 @@ a{color:inherit}
   .key .c,.script .cards{white-space:normal}
   .key,.suggest{table-layout:auto;overflow-wrap:anywhere}
 }
+
+/* the top bar keeps the game's own burgundy over the pale page */
+@media screen{body.f-std{--f-band:#46101A}body.f-std .f-header{background:#46101A}}
