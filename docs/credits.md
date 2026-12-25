@@ -643,8 +643,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Bricolage Grotesque (typeface)](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Files: `public/fonts/bricolage-grotesque-latin-wght-normal.woff2`, `public/fonts/bricolage-grotesque-OFL.txt`
-- [Source Sans 3 (typeface)](https://github.com/adobe-fonts/source-sans), SIL Open Font License 1.1. Files: `public/fonts/source-sans-3-latin-wght-normal.woff2`, `public/fonts/source-sans-3-OFL.txt`
+- [B612 Mono (typeface for headings)](https://github.com/polarsys/b612), SIL Open Font License 1.1. Files: `public/fonts/b612-mono-700.woff2`, `public/fonts/b612-mono-OFL.txt`
+- [B612 (typeface for text)](https://github.com/polarsys/b612), SIL Open Font License 1.1. Files: `public/fonts/b612-400.woff2`, `public/fonts/b612-700.woff2`, `public/fonts/b612-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
