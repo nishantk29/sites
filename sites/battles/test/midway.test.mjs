@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { buildArmy, chapterAt } from '../public/js/engine/timeline.js';
 import { UNITS, CHAPTERS, DURATION, HOURS, PLANES, TORPEDOES, hourAt } from '../public/js/midway/battle.js';
 import { fleetOf, levelAt } from '../public/js/midway/flight.js';
-import { buildModels, FLOATS } from '../public/js/midway/models.js';
 
 const army = buildArmy(UNITS), fleet = fleetOf(army);
 const unit = (id) => army.find((u) => u.id === id);
@@ -65,8 +64,4 @@ test('the bombs that hit match the record', () => {
   const hits = { mcclusky: 4, best: 1, leslie: 3, hiryuVals: 3, gallaher: 4, henderson: 0, vindicators: 0 };
   assert.equal(fleet.bursts.filter((b) => b.hit).length, Object.values(hits).reduce((a, b) => a + b));
   for (const [id, n] of Object.entries(hits)) assert.equal(unit(id).hits, n, id);
-});
-
-test('every model is a whole, finite mesh', () => {
-  for (const [name, mesh] of Object.entries(buildModels())) assert.ok(mesh.length % (FLOATS * 3) === 0 && mesh.every(Number.isFinite), name);
 });

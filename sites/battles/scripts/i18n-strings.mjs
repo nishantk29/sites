@@ -24,6 +24,10 @@ export async function strings(slug) {
   seen.add(b.MOMENT.says);
   if (b.MOMENT.scale && /[a-z]/.test(b.MOMENT.scale)) seen.add(b.MOMENT.scale); // "65 to 145"; a bare figure needs no translation
   for (const u of b.UNITS) for (const v of [u.label, u.who]) if (v) seen.add(v);
+  if (slug === 'midway') { // The clock, and the line that says where the reader stands, all through the day.
+    const { standing } = await import(new URL('public/js/midway/chart.js', root)); for (let t = 0; t <= b.DURATION; t += 0.5) seen.add(standing(t).where);
+    seen.add('{0}:{1} am').add('{0}:{1} pm'); for (const [, words] of pageHtml(slug).matchAll(/<svg id="chart"[^>]*aria-label="([^"]+)"/g)) seen.add(words);
+  }
   for (const s of [...ENGINE, ...(EXTRA[slug] || [])]) seen.add(s);
   return [...seen];
 }
