@@ -546,9 +546,7 @@ main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) {
 :root[data-theme="dark"] { --sky-deep: #061a45; }
 .nk-top { border-bottom-color: transparent; background: var(--bg); }
 body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: var(--sky); color: var(--sky-ink); }
-body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: var(--sky-ink); }
 .nk-top .nk-theme-toggle:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
-@media (max-width: 479.98px) { .nk-top .nk-family-link__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .nk-foot { border: 0; background: var(--sky-deep); color: var(--sky-ink); }
 .nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
 /* Credits stays on the page's left edge and the sign-off on its right edge (scripts/header-align.e2e.mjs). */
@@ -560,7 +558,6 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top .nk-theme-togg
 
 /* New York character: black platform signs with a white stripe, a mosaic band in the line's colour, the elevated line up top. */
 .nk-top, body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: #101010; color: #fff; }
-.nk-top .nk-theme-toggle { background: transparent; border-color: transparent; color: #fff; }
 /* Same title size and round menu button as the family bar (Gin Rummy is the reference: 17px, 15px under 440px), in this site's own face and colours. */
 .nk-top__name { font: 700 var(--fs-body)/1.15 var(--font-display); }
 @media (max-width: 27.49rem) { .nk-top__name { font-size: var(--fs-sub); } }
@@ -719,3 +716,6 @@ body:has(#tab-map[aria-selected="true"]) main { margin-bottom: 0; padding-top: 0
   .views[data-tab="map"] #map-tiles { grid-row: 3; }
 }
 .map-found, .layers-panel { border-color: transparent; }
+
+/* Lines break evenly, so no single word is left alone under a heading or a station's name. */
+h1, h2, h3, .dest, .branch, .pick-name, .source-list a { text-wrap: balance; }

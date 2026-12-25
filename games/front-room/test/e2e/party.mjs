@@ -1,7 +1,7 @@
 // A whole evening in real browsers: one TV-sized page and three phone-sized pages in one room.
 //   npx wrangler dev --port 8801        (another terminal, in games/front-room)
 //   node test/e2e/party.mjs http://localhost:8801 [folder for pictures]
-// Env: CHROMIUM_PATH (a browser already on the machine), BROWSER=webkit, TV=1920x1080, GAMES=lines,hands (default: all).
+// Env: CHROMIUM_PATH (a browser already on the machine), BROWSER=webkit, TV=1920x1080, GAMES=lines,hands (default: all), MOTION=1, STORAGE=off.
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -14,7 +14,9 @@ const BASE = process.argv[2] || 'http://localhost:8801';
 const SHOTS = process.argv[3];
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const exe = process.env.CHROMIUM_PATH;
-const browser = await (process.env.BROWSER === 'webkit' ? pw.webkit.launch() : pw.chromium.launch(exe ? { executablePath: exe } : {}));
+// A live address is reached through the machine's proxy when it has one (cloud threads).
+const via = process.env.HTTPS_PROXY && !/localhost|127\.0\.0\.1/.test(process.argv[2] || '') ? { proxy: { server: process.env.HTTPS_PROXY } } : {};
+const browser = await (process.env.BROWSER === 'webkit' ? pw.webkit.launch(via) : pw.chromium.launch({ ...via, ...(exe ? { executablePath: exe } : {}) }));
 const [TVW, TVH] = (process.env.TV || '1280x720').split('x').map(Number);
 const step = (t) => console.log(`- ${t}`);
 // MOTION=1 measures smoothness: frame lengths on every page for the whole run, the second phone slowed four times, and
@@ -33,7 +35,13 @@ async function page(width, height, scheme = 'light', path = '/', ctx = null) {
     try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push(Math.round(e.duration)); }).observe({ entryTypes: ['longtask'] }); } catch {}
   });
   p.on('pageerror', (e) => errors.push(String(e)));
-  p.on('console', (m) => { if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`); });
+  // The live site's visitor counter is on a host a test machine may not reach; that is not a fault in the page.
+  p.on('console', (m) => { if (m.type() === 'error' && !/cloudflareinsights/.test(m.location().url) && !(via.proxy && /Access-Control-Allow-Origin\. Status code: 403/.test(m.text()))) errors.push(`${m.text()} ${m.location().url}`); });
+  // STORAGE=off: the browser refuses storage, as Safari can in private windows or with cookies blocked.
+  if (process.env.STORAGE === 'off') await p.addInitScript(() => {
+    const no = () => { throw new DOMException('The operation is insecure.', 'SecurityError'); };
+    for (const k of ['getItem', 'setItem', 'removeItem', 'clear', 'key']) Storage.prototype[k] = no;
+  });
   await p.goto(BASE + path);
   return p;
 }
@@ -146,14 +154,17 @@ async function playLines() {
   await shot(phones[0], 'phone-handed-in');
   await shot(tv, 'tv-drawing-one-in');
 
-  step('one phone drops out mid-round and comes back to its own drawing');
-  const ctx1 = phones[1].context();
-  await phones[1].close();
-  await until(async () => (await tv.locator('.fr-chip').count()) === 3, 'the dropped player keeps their seat');
-  phones[1] = await page(375, 548, 'dark', '/', ctx1);
-  // Closing the page hands in what was on the pad, so nothing is lost; back in the room, they can still change it.
-  await phones[1].locator('.ln-handed, .fr-pad').first().waitFor();
-  if (await has(phones[1], '.ln-handed')) { await shot(phones[1], 'phone-back-in-the-room'); await tap(phones[1], 'Change it'); }
+  // With storage refused a closed page cannot know its seat again, so that mode leaves this step out.
+  if (process.env.STORAGE !== 'off') {
+    step('one phone drops out mid-round and comes back to its own drawing');
+    const ctx1 = phones[1].context();
+    await phones[1].close();
+    await until(async () => (await tv.locator('.fr-chip').count()) === 3, 'the dropped player keeps their seat');
+    phones[1] = await page(375, 548, 'dark', '/', ctx1);
+    // Closing the page hands in what was on the pad, so nothing is lost; back in the room, they can still change it.
+    await phones[1].locator('.ln-handed, .fr-pad').first().waitFor();
+    if (await has(phones[1], '.ln-handed')) { await shot(phones[1], 'phone-back-in-the-room'); await tap(phones[1], 'Change it'); }
+  }
   await phones[1].locator('.fr-pad').waitFor();
   await scribble(phones[1], 4);
   await tap(phones[1], 'Hand it in');
