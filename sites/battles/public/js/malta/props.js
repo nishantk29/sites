@@ -1,17 +1,20 @@
 // The things of the siege: guns, tents, flags, ladders, the tower, fire hoops and pots, carts and rubble.
 import { BRONZE, CREAM, DARK, GOLD, Mesh, RED, STEEL, STONE, STONE_DARK, STONE_LIT, WOOD, hex } from './shapes.js';
-import { boat, galley, gull, wake } from './vessels.js';
+import { rng } from '../engine/timeline.js';
+import { boat, galley, gull, hull, wake } from './vessels.js';
 
-function gun() { // bronze gun on its carriage, muzzle to -z
-  const m = new Mesh();
-  m.style(BRONZE).bar([0, 0.4, 0.45], [0, 0.55, -0.75], 0.24, 0.24, 0.72).bar([0, 0.555, -0.75], [0, 0.565, -0.85], 0.21);
-  m.style(WOOD).bar([-0.13, 0.35, -0.1], [-0.13, 0.12, 0.95], 0.07, 0.15).bar([0.13, 0.35, -0.1], [0.13, 0.12, 0.95], 0.07, 0.15);
-  for (const s of [-1, 1]) for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * 6.283, b = ((i + 1) / 10) * 6.283, x = s * 0.24, p = (r, t, o) => [x + o, 0.29 + Math.cos(t) * r, -0.05 + Math.sin(t) * r];
-    m.style(DARK).quad(p(0.29, a, 0), p(0.29, b, 0), p(0.22, b, 0), p(0.22, a, 0));
-    if (i % 2) m.style(WOOD).tri(p(0.22, a, 0), p(0.22, b, 0), p(0, 0, 0));
+function gun() { // a bronze siege gun on its carriage, muzzle to -z: rings on the barrel, lifting handles, iron bound cheeks and wheels
+  const m = new Mesh(), at = (z, r) => [0, 0.482 - z * 0.075, z, r], LIT = hex('#a98f52');
+  m.style(BRONZE).barrel([at(0.56, 0.0), at(0.55, 0.035), at(0.5, 0.045), at(0.47, 0.03), at(0.45, 0.08), at(0.44, 0.132), at(0.1, 0.122), at(-0.2, 0.108), at(-0.6, 0.092), at(-0.74, 0.088), at(-0.8, 0.112), at(-0.85, 0.108), at(-0.85, 0.062)]);
+  m.style(LIT); for (const [z, r] of [[0.41, 0.142], [0.06, 0.13], [-0.24, 0.116], [-0.62, 0.1]]) m.barrel([at(z + 0.022, r - 0.02), at(z + 0.014, r), at(z - 0.014, r), at(z - 0.022, r - 0.02)]);
+  for (const s of [-1, 1]) m.bar([s * 0.04, 0.585, -0.02], [s * 0.04, 0.615, -0.08], 0.022).bar([s * 0.04, 0.615, -0.08], [s * 0.04, 0.602, -0.14], 0.022).bar([s * 0.1, 0.475, 0.02], [s * 0.19, 0.475, 0.02], 0.06);
+  m.style(DARK).barrel([at(-0.852, 0.062), at(-0.8, 0.055), at(-0.79, 0)], 12);
+  for (const s of [-1, 1]) {
+    m.style(WOOD).bar([s * 0.15, 0.36, -0.28], [s * 0.15, 0.36, 0.2], 0.06, 0.2).bar([s * 0.15, 0.35, 0.18], [s * 0.11, 0.09, 1.0], 0.06, 0.17, 0.8);
+    m.style(DARK); for (const [y, z] of [[0.36, -0.2], [0.36, 0.08], [0.24, 0.52], [0.15, 0.82]]) m.bar([s * 0.142, y + 0.1, z], [s * 0.142, y - 0.1, z - 0.03], 0.082, 0.03);
+    m.wheel(s * 0.25, 0.29, -0.05, 0.29, 0.05, 0.05, DARK, WOOD);
   }
-  return m;
+  return m.style(WOOD).bar([-0.24, 0.29, -0.05], [0.24, 0.29, -0.05], 0.07).bar([-0.13, 0.2, 0.62], [0.13, 0.2, 0.62], 0.06, 0.1).bar([-0.11, 0.1, 0.94], [0.11, 0.1, 0.94], 0.06, 0.09);
 }
 function gabion() { // a wicker basket filled with earth
   const m = new Mesh();
@@ -31,10 +34,28 @@ function tent() { // round, with a pointed roof and a trimmed edge
   m.style(DARK).quad([-0.09, 0, -0.505], [-0.05, 0.36, -0.47], [0.05, 0.36, -0.47], [0.09, 0, -0.505]);
   return m;
 }
-function tree() { // a carob: a short trunk and a broad crown in clumps
-  const m = new Mesh(), LEAF = [hex('#5f6b41'), hex('#727d4b'), hex('#8b935c'), hex('#667345')];
+const LEAF = [hex('#55633a'), hex('#66743f'), hex('#7d874b'), hex('#5d6c40'), hex('#8f9558')];
+function treeFar() { // a carob: a short trunk and a broad crown in clumps
+  const m = new Mesh();
   m.style(DARK).bar([0, 0, 0], [0.05, 0.36, 0.02], 0.1).bar([0.04, 0.3, 0.02], [-0.16, 0.5, 0.05], 0.06).bar([0.04, 0.3, 0.02], [0.2, 0.5, -0.05], 0.06);
-  for (const [i, [x, y, z, r]] of [[-0.24, 0.42, 0.06, 0.24], [0.24, 0.4, -0.04, 0.25], [0.02, 0.4, 0.24, 0.22], [0.0, 0.42, -0.24, 0.22], [-0.08, 0.6, 0.02, 0.26], [0.14, 0.62, 0.06, 0.2]].entries()) m.style(LEAF[i % 4]).turned(x, z, [[y - r * 0.5, r * 0.55], [y, r], [y + r * 0.5, r * 0.8], [y + r * 0.8, r * 0.2]], 7);
+  for (const [i, [x, y, z, r]] of CROWN.entries()) m.style(LEAF[i % 4]).turned(x, z, [[y - r * 0.5, r * 0.55], [y, r], [y + r * 0.5, r * 0.8], [y + r * 0.8, r * 0.2]], 7);
+  return m;
+}
+const CROWN = [[-0.24, 0.42, 0.06, 0.24], [0.24, 0.4, -0.04, 0.25], [0.02, 0.4, 0.24, 0.22], [0.0, 0.42, -0.24, 0.22], [-0.08, 0.6, 0.02, 0.26], [0.14, 0.62, 0.06, 0.2]];
+function tree() { // the same tree from near: a forked trunk, and leaves laid on in sprays, dark within and light on top
+  const m = new Mesh(), rand = rng(77), at = (a, h, r) => [sin(a) * cos(h) * r, sin(h) * r, cos(a) * cos(h) * r], { sin, cos } = Math;
+  const limb = (pts, w) => { for (let i = 0; i < pts.length - 1; i++) m.style(i % 2 ? DARK : hex('#5b4938')).bar(pts[i], pts[i + 1], w * (1 - i * 0.22), w * (1 - i * 0.22), 0.78); };
+  limb([[0, -0.04, 0], [0.02, 0.14, 0.01], [-0.02, 0.27, 0.03]], 0.12); limb([[-0.02, 0.24, 0.03], [-0.13, 0.36, 0.05], [-0.24, 0.45, 0.06]], 0.075); limb([[-0.01, 0.25, 0.02], [0.1, 0.35, -0.01], [0.23, 0.44, -0.05]], 0.075); limb([[-0.01, 0.25, 0.03], [0.02, 0.4, -0.08], [0.0, 0.5, -0.2]], 0.06); limb([[-0.02, 0.26, 0.03], [0.0, 0.42, 0.1], [0.02, 0.5, 0.2]], 0.06);
+  for (const [i, [x, y, z, r]] of CROWN.entries()) {
+    m.style(hex('#3d4a2e')).turned(x, z, [[y - r * 0.5, r * 0.4], [y - r * 0.1, r * 0.74], [y + r * 0.45, r * 0.6], [y + r * 0.72, r * 0.15]], 8);
+    for (let n = 0; n < 46; n++) {
+      const a = n * 2.4 + i, h = Math.asin(-0.55 + (1.5 * n) / 46), d = at(a, h, r * (0.86 + rand() * 0.24)), p = [x + d[0], y + d[1] * 0.85, z + d[2]], w = 0.045 + rand() * 0.035, spin = rand() * 6.283, tilt = 0.35 + rand() * 0.6;
+      // Each spray lies along the crown and droops outward; it is lit as the crown is, not as a flat leaf.
+      const out = at(a, h, 1), side = [cos(a), 0, -sin(a)], down = [-sin(h) * sin(a), cos(h), -sin(h) * cos(a)], c = (u, v) => [0, 1, 2].map((q) => p[q] + side[q] * u + down[q] * v + out[q] * v * -tilt * 0.4), cs = cos(spin) * w, sn = sin(spin) * w;
+      m.style(LEAF[Math.min(4, Math.max(0, Math.round(h * 1.6 + 1.6 + (rand() - 0.5) * 2)))]);
+      for (const f of [[c(-cs * 1.7, -sn * 1.7), c(sn * 0.8, -cs * 0.8), c(cs * 1.7, sn * 1.7)], [c(-cs * 1.7, -sn * 1.7), c(cs * 1.7, sn * 1.7), c(-sn * 0.8, cs * 0.8)]]) for (const q of f) m.v.push(...q, ...out, ...m.colour, 0, 0, 0);
+    }
+  }
   return m;
 }
 function pole(cols, cut) {
@@ -114,8 +135,8 @@ function rope() { return new Mesh().style(hex('#c9b083')).bar([0, 0, 0], [0, 0, 
 function shrub() { const m = new Mesh(); for (let i = 0; i < 9; i++) { const a = i * 0.7, l = 0.2 + (i % 3) * 0.07, c = [Math.sin(a), Math.cos(a)]; m.style([hex('#7d8450'), hex('#959a62'), hex('#b0a468')][i % 3]).tri([c[0] * 0.04 - c[1] * 0.035, 0, c[1] * 0.04 + c[0] * 0.035], [c[0] * 0.04 + c[1] * 0.035, 0, c[1] * 0.04 - c[0] * 0.035], [c[0] * l * 0.9, l * 1.1, c[1] * l * 0.9]); } return m; }
 
 export const PROPS = {
-  galley: galley(true), galleyFar: galley(false), boat: boat(2), skiff: boat(1), hull: boat(0), wake: wake(), gull: gull(),
-  gun: gun(), gabion: gabion(), tent: tent(), ridgeTent: ridgeTent(), pavilion: pavilion(), tug: tug(), tree: tree(), shrub: shrub(),
+  galley: galley(true), galleyFar: galley(false), boat: boat(2), skiff: boat(1), hull: hull(), wake: wake(), gull: gull(),
+  gun: gun(), gabion: gabion(), tent: tent(), ridgeTent: ridgeTent(), pavilion: pavilion(), tug: tug(), tree: tree(), treeFar: treeFar(), shrub: shrub(),
   orderFlag: orderFlag(), sultanFlag: pole([hex('#4f6b4a'), hex('#567351')], 0.35), redFlag: pole([RED, RED, GOLD], 0.6),
   ball: ball(), tower: tower(), stake: stake(), mound: mound(), ladder: ladder(), hoop: hoop(), pot: pot(), cauldron: cauldron(),
   stone: stone(), slab: slab(), cart: cart(), roller: roller(), sacks: sacks(), hearth: hearth(), scar: scar(), rope: rope(),

@@ -5,6 +5,7 @@ import { ground, heightAt, keepTo } from './harbour.js';
 import { RUINS, TOPS, stands } from './works.js';
 import { DO, stepTable, stepsAt } from './limbs.js';
 import { nightAt, ruinAt } from './battle.js';
+import { ROWS } from './vessels.js';
 import { clamp, ease, set } from './tools.js';
 
 export const TALL = 1.3, GALLEY = 5, BOAT = 2.1, LIES = 16; // the fallen are taken away after some days (seconds here)
@@ -35,6 +36,18 @@ const POSTS = { elmo: ['elmo'], crossing: ['elmo'], birgu: ['birguLand', 'castil
 const GUARDS = {};
 for (const id in POSTS) { const lists = POSTS[id]; GUARDS[id] = (i) => { const list = TOPS[lists[i % lists.length]], n = Math.floor(i / lists.length); return list[(n * 5 + (i % lists.length) * 2) % list.length]; }; }
 
+// A boat on the water with the people in it: a single small drawing far off, and near by an open boat with a man on each bench.
+// load: who stands in it besides (kind and coats), or nothing.
+const LINEN = set('#e4d6b5', '#cdb88e', '#efe3c4'), LOAD = { boats: ['volunteer', 'corsair', 'sipahi'], tenBoats: ['janissary'] };
+export function afloat(cast, x, y, z, turn, size, how, load, seed) {
+  if (!cast.close(x, z, 30)) { cast.prop(load ? 'boat' : 'skiff', x, y, z, turn, size, how); return; }
+  cast.prop('hull', x, y, z, turn, size, how);
+  const s = Math.sin(turn), c = Math.cos(turn), grow = size / BOAT, at = (kind, across, along, face, what, beat, gait, a, b, own, up) => cast.man(kind, x + (across * c - along * s) * size, y + up * size, z + (across * s + along * c) * size, turn + face, TALL * 0.96 * grow, what, beat, gait, { a, b, own, fall: 0 });
+  // The men at the oars sit with their backs to the way they go, and lean as the blades do.
+  ROWS.forEach((k, i) => at('hand', 0, k + 0.1, Math.PI, DO.sit, how.phase + 0.6, how.stride, LINEN[(seed + i) % 3 | 0], LINEN[i], (seed * 0.31 + i * 0.37) % 1, -0.02));
+  if (load) for (const [i, [across, along]] of [[0.0, -0.4], [0.075, -0.24], [-0.08, -0.06], [0.08, 0.02], [-0.075, 0.24], [0.06, 0.29], [0, 0.5]].entries()) at(load.kinds[i % load.kinds.length], across, along, (i % 3 - 1) * 0.2, DO.stand, how.phase * 0.2 + i, 0, load.a[i % load.a.length], load.b[i % load.b.length], (seed * 0.17 + i * 0.29) % 1, 0.035);
+}
+
 export function makeCrowd(army, cast) {
   const steps = new Map(army.map((u) => [u.id, stepTable(poseAt, u.keys, -1, 170)]));
   const spot = [0, 0], ahead = [0, 0], behind = [0, 0], kept = [0, 0], pace = { beat: 0, speed: 0 };
@@ -51,7 +64,9 @@ export function makeCrowd(army, cast) {
     const wet = ground(x, z) < 0.4, sink = dead < 0 ? 0 : clamp(dead / 3), night = nightAt(t);
     if (sink < 1) {
       const y = wet ? Math.sin(clock * 1.1 + f.phase) * 0.05 : heightAt(x, z) + 0.14, coat = COATS[u.id][i % COATS[u.id].length], go = ease((speed - 0.3) / 1);
-      cast.prop(wet ? 'boat' : 'hull', x, y - sink * 1.3, z, turn + sink * 0.8, BOAT * (wet ? 1 : 1.3) * grow, { tilt: sink * 0.75, phase: clock * 4 + f.phase * 0.2, stride: wet ? Math.max(0.35, go) : 0, a: coat, b: SECOND.foot[i % 3] });
+      const how = { tilt: sink * 0.75, phase: clock * 4 + f.phase * 0.2, stride: wet ? Math.max(0.35, go) : 0, a: coat, b: SECOND.foot[i % 3] };
+      if (wet && !sink) afloat(cast, x, y, z, turn, BOAT * grow, how, { kinds: LOAD[u.id], a: COATS[u.id], b: SECOND.foot }, i + 1);
+      else cast.prop('hull', x, y - sink * 1.3, z, turn + sink * 0.8, BOAT * (wet ? 1 : 1.3) * grow, how);
       if (wet && go > 0.2 && !sink) cast.prop('wake', x, 0.05, z, turn, BOAT * 0.9, { phase: f.phase });
       if (!wet && dead < 0) { // hauled overland on rollers by gangs of men, with torches at night
         const fx = Math.sin(turn), fz = -Math.cos(turn); stepsAt(steps.get(u.id), t, pace);
@@ -123,7 +138,7 @@ export function makeCrowd(army, cast) {
         const wet = ground(x, z) <= 0, y0 = wet && u.ferry ? 0.26 : heightAt(x, z);
         if (wet && u.ferry) { // rowed across
           const seat = i % 5; if (seat) { place(pose, u.figures[i - seat].u, u.figures[i - seat].v, kept); x = kept[0]; z = kept[1]; } else { x = spot[0]; z = spot[1]; }
-          if (!seat) { cast.prop('skiff', x, Math.sin(clock + i) * 0.04, z, turn, BOAT * grow, { phase: clock * 4 + i * 0.3, stride: Math.max(go, 0.4), a: coat, b: SECOND.militia[0] }); cast.prop('wake', x, 0.05, z, turn, BOAT * 0.8, { phase: i }); cast.torch(x + Math.sin(turn) * 1.2, 1.3, z - Math.cos(turn) * 1.2, 0.2, i, nightAt(t) * 0.55); }
+          if (!seat) { afloat(cast, x, Math.sin(clock + i) * 0.04, z, turn, BOAT * grow, { phase: clock * 4 + i * 0.3, stride: Math.max(go, 0.4), a: coat, b: SECOND.militia[0] }, null, i); cast.prop('wake', x, 0.05, z, turn, BOAT * 0.8, { phase: i }); cast.torch(x + Math.sin(turn) * 1.2, 1.3, z - Math.cos(turn) * 1.2, 0.2, i, nightAt(t) * 0.55); }
           const along = (seat - 2) * 0.42, off = seat % 2 ? 0.13 : -0.13; cast.man(seat % 2 ? 'garrison' : 'shooter', x - Math.sin(turn) * along - Math.cos(turn) * off, y0 - 0.12, z + Math.cos(turn) * along - Math.sin(turn) * off, turn, size * 0.92, seat % 2 ? DO.sit : DO.stand, 0, 0, look); continue;
         }
         if (u.kind === 'rider') { const run = clock * 9 + f.phase; cast.man('rider', x + Math.sin(clock * 0.9 + f.phase) * 1.2 * pose.wild, y0 + Math.abs(Math.sin(run)) * 0.12, z + Math.cos(clock * 0.8 + f.phase * 2) * pose.wild, turn + Math.sin(clock * 0.7 + f.phase) * 0.7 * pose.wild, 1.42 * grow, DO.march, run, Math.max(go, 0.75 * pose.wild), look); if (i % 2) cast.torch(x + 0.4, y0 + 2.1, z, 0.34, i, 1); continue; }

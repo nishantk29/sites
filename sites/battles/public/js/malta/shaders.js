@@ -40,6 +40,44 @@ vec3 lit(vec3 c, vec3 p) {
 }
 `;
 
+// The sky, seen from down among the men: smalt laid thin over cream, banks of summer cloud lit from the south-west, and at night
+// blue-black with a few stars. Every stroke lies along the wall, as a painter on a scaffold makes it.
+export const SKY_V = `${HEAD}
+layout(location=0) in vec2 aAt; uniform vec3 uRayX, uRayY, uRayZ; out vec3 vRay;
+void main() { vRay = uRayZ + uRayX * aAt.x + uRayY * aAt.y; gl_Position = vec4(aAt, 1.0, 1.0); }`;
+export const SKY = `
+vec3 skyAt(vec3 d, float night, float warm) {
+  float high = clamp(d.y, 0.0, 1.0);
+  vec3 low = mix(vec3(0.87, 0.80, 0.64), vec3(0.93, 0.66, 0.42), warm), top = mix(vec3(0.43, 0.59, 0.66), vec3(0.42, 0.47, 0.58), warm);
+  vec3 c = mix(low, top, smoothstep(-0.02, 0.42, high));
+  return mix(c, mix(vec3(0.20, 0.27, 0.30), vec3(0.055, 0.085, 0.13), smoothstep(-0.02, 0.35, high)), night * (1.0 - warm * 0.35));
+}
+`;
+export const SKY_F = `${HEAD}${NOISE}${SKY}
+in vec3 vRay; uniform float uNight, uWarm, uClock;
+layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
+float bank(vec2 q) { // heaped cloud: round on top, flat below
+  float big = noise(q * vec2(0.55, 0.8) + 3.0), lump = noise(q * 1.7 + 11.0) * 0.55 + noise(q * 3.9 + 5.0) * 0.30 + noise(q * 8.0) * 0.15;
+  return big * 0.75 + lump * 0.55;
+}
+float turn; // which way this line of sight runs. The clouds are met again on the far side of the turn's end, so that they show no edge there.
+float heap(vec2 q) { float k = smoothstep(2.3, 3.1416, turn), f = bank(q); return k > 0.0 ? mix(f, bank(q - vec2(21.3628, 0.0)), k) : f; }
+void main() {
+  vec3 d = normalize(vRay); float up = max(d.y, 0.0); turn = atan(d.x, -d.z);
+  vec3 c = skyAt(d, uNight, uWarm);
+  vec2 q = vec2(turn * 3.4 + uClock * 0.004, up * 9.0);
+  float stroke = noise(vec2(q.x * 3.0 + q.y * 1.4, q.y * 13.0)), fine = noise(vec2(q.x * 9.0, q.y * 34.0 + q.x * 3.0));
+  c *= 0.965 + 0.05 * stroke + 0.03 * fine;
+  float want = mix(0.80, 0.60, smoothstep(0.02, 0.10, up) * smoothstep(0.62, 0.20, up)), f = heap(q) + (stroke - 0.5) * 0.05, in_ = smoothstep(want, want + 0.05, f);
+  float light = heap(q) - heap(q + vec2(0.16, 0.26)), deep = smoothstep(want, want + 0.34, f);
+  vec3 lit = mix(vec3(0.97, 0.94, 0.85), vec3(1.0, 0.80, 0.58), uWarm), shade = mix(vec3(0.70, 0.71, 0.69), vec3(0.60, 0.48, 0.48), uWarm);
+  vec3 cloud = mix(shade, lit, smoothstep(-0.10, 0.12, light + (stroke - 0.5) * 0.10 + 0.05 - deep * 0.05));
+  cloud = mix(cloud, mix(vec3(0.15, 0.19, 0.23), vec3(0.24, 0.27, 0.29), smoothstep(-0.1, 0.12, light)), uNight * (1.0 - uWarm * 0.4));
+  c = mix(c, cloud, in_ * mix(0.92, 0.55, uNight));
+  if (uNight > 0.3) { vec2 g = vec2(turn * 40.0, up * 44.0), id = floor(g); float s = hash(id + 7.0); c += vec3(0.85, 0.82, 0.68) * smoothstep(0.16, 0.04, length(fract(g) - 0.5 - (vec2(hash(id), hash(id + 3.0)) - 0.5) * 0.6)) * step(0.93, s) * smoothstep(0.06, 0.2, up) * (uNight - 0.3) * (1.0 - in_); }
+  oColour = vec4(c, 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0);
+}`;
+
 export const LAND_V = `${HEAD}
 layout(location=0) in vec2 aAt;
 uniform mat4 uView; uniform sampler2D uGround; uniform vec2 uEdge;
@@ -53,9 +91,9 @@ void main() {
   gl_Position = uView * vec4(vP, 1.0);
 }`;
 
-export const LAND_F = `${HEAD}${NOISE}${LIGHT}
+export const LAND_F = `${HEAD}${NOISE}${LIGHT}${SKY}
 in vec3 vP;
-uniform sampler2D uGround, uPaint, uNames; uniform vec2 uEdge, uPainted; uniform float uClock, uLetters;
+uniform sampler2D uGround, uPaint, uNames; uniform vec2 uEdge, uPainted; uniform float uClock, uLetters, uLow, uWarm; uniform vec3 uEye;
 layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
 // The sea: smalt and green earth in long flat strokes, with short curved crests that drift slowly.
 vec3 sea(vec2 p, float shore) {
@@ -140,6 +178,9 @@ void main() {
   plaster = mix(plaster, vec3(0.62, 0.27, 0.18), clamp(chalk, 0.0, 0.85));
   c = mix(c, plaster * mix(1.0, 0.62, uNight * 0.6), bare);
   }
+  // From down here the far shore pales into the foot of the sky.
+  float far = length(vP - uEye);
+  c = mix(c, skyAt(vec3(0.0), uNight, uWarm), uLow * smoothstep(45.0, 260.0, far) * 0.92);
   oColour = vec4(c, 1.0 - bare);
   vec3 n = normalize(vec3(-slope.x * 0.12, 1.0, -slope.y * 0.12));
   oForm = vec4(n.xz * 0.5 + 0.5, wet > 0.5 || bare > 0.5 ? 0.0 : 0.25, 0.0);
@@ -185,6 +226,17 @@ void main() {
   gl_Position = uView * vec4(vP, 1.0);
 }`;
 
+const MODEL = `
+  // Three tones, laid side by side with hatching between them, the way fresco is modelled.
+  float h = noise(vec2(dot(vP, vec3(1.0, 0.4, -0.6)) * 9.0, dot(vP, vec3(0.5, 1.0, 0.7)) * 1.6));
+  float tone = l + (h - 0.5) * 0.42;
+  c = mix(c, mix(c, vec3(1.0, 0.95, 0.82), 0.38), smoothstep(0.52, 0.72, tone));
+  c = mix(c, c * vec3(0.66, 0.54, 0.50), smoothstep(0.24, 0.02, tone));
+  c = mix(c, c * vec3(0.58, 0.50, 0.52), smoothstep(-0.18, -0.4, tone) * 0.8);
+  c *= 0.94 + 0.12 * noise(vP.xz * 6.0 + vP.y * 3.0);
+  c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(1.06, 1.0, 0.9), 0.16); // lime dulls every pigment
+`;
+
 export const SOLID_F = `${HEAD}${NOISE}${LIGHT}${STONEWORK}
 in vec3 vP; in vec3 vN; in vec3 vC; in vec2 vInk; in vec4 vStone;
 uniform vec3 uEye; uniform float uFlat, uWeight, uClock;
@@ -195,19 +247,74 @@ void main() {
   if (vStone.y > 0.5 && noise(vP.xz * 2.6 + vec2(0.0, uClock * 0.6)) < 0.18 + (vStone.y - 1.0) * 0.62) discard; // foam breaks up astern
   if (uFlat > 0.5) { oColour = vec4(vec3(0.24, 0.17, 0.14), (uFlat > 1.5 ? 0.30 : 0.42) * (1.0 - uNight * 0.6)); oForm = vec4(0.0); return; }
   float l = dot(n, normalize(vec3(-0.55, 0.70, 0.42)));
-  // Three tones, laid side by side with hatching between them, the way fresco is modelled.
-  float h = noise(vec2(dot(vP, vec3(1.0, 0.4, -0.6)) * 9.0, dot(vP, vec3(0.5, 1.0, 0.7)) * 1.6));
-  float tone = l + (h - 0.5) * 0.42;
-  if (vStone.z > 0.5) tone = max(tone, 0.30 + l * 0.2) + (h - 0.5) * 0.2; // sailcloth lets the light through
   vec3 c = vC;
   if (vStone.x > 0.5) c = ashlar(c, vP, n);
-  c = mix(c, mix(c, vec3(1.0, 0.95, 0.82), 0.38), smoothstep(0.52, 0.72, tone));
-  c = mix(c, c * vec3(0.66, 0.54, 0.50), smoothstep(0.24, 0.02, tone));
-  c = mix(c, c * vec3(0.58, 0.50, 0.52), smoothstep(-0.18, -0.4, tone) * 0.8);
-  c *= 0.94 + 0.12 * noise(vP.xz * 6.0 + vP.y * 3.0);
-  c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(1.06, 1.0, 0.9), 0.16); // lime dulls every pigment
-  oColour = vec4(lit(c, vP), 1.0);
+${MODEL}  oColour = vec4(lit(c, vP), 1.0);
   oForm = vec4(n.xz * 0.5 + 0.5, uWeight * vInk.y, 1.0);
+}`;
+
+// Men and beasts. Far off they are modelled like everything else. The round ones near the reader (near.js) get what a painter adds
+// last with a small brush: faces, the folds of cloth, the cross on a war coat, the shine on steel.
+const FACES = `
+float mark(float d, float w) { float f = max(w, fwidth(d) * 0.75); return 1.0 - smoothstep(-f, f, d); }
+vec3 faceAt(vec3 skin, vec3 p, float luck, float kind) { // kind: 0 a beard, or not, as luck has it; 0.25 a moustache; 0.5 bare; 0.75 old and white
+  float x = abs(p.x), y = p.y, front = 1.0 - smoothstep(-0.03, 0.0, p.z), shade = fract(luck * 5.7), cut = kind < 0.2 ? fract(luck * 9.3) * 0.8 : kind < 0.4 ? 0.7 : kind < 0.6 ? 1.0 : 0.1;
+  vec3 hair = shade < 0.55 ? vec3(0.17, 0.11, 0.09) : shade < 0.86 ? vec3(0.31, 0.19, 0.12) : vec3(0.52, 0.48, 0.44);
+  if (kind > 0.6) hair = vec3(0.86, 0.84, 0.79);
+  hair *= 0.78 + 0.5 * noise(vec2(atan(p.x, p.z) * 22.0, y * 60.0));
+  vec3 c = skin * mix(0.90, 1.12, fract(luck * 3.1));
+  c = mix(c, vec3(0.74, 0.37, 0.28), front * (1.0 - smoothstep(0.004, 0.022, length(vec2(x - 0.034, (y - 0.903) * 1.1)))) * 0.45);
+  float jaw = 0.893 + 0.55 * max(0.0, x - 0.036), chin = y - jaw, lip = max(abs(y - 0.8935 - 0.16 * x) - 0.0048, x - 0.027);
+  if (cut < 0.5) c = mix(c, hair, (1.0 - smoothstep(0.0, 0.02, p.z)) * mark(max(chin, 0.002 - length(vec2(x * 0.5, y - 0.8855))), 0.0008));
+  if (cut < 0.8) c = mix(c, hair, front * mark(lip, 0.0006));
+  c = mix(c, hair, max(mark(max(0.014 - p.z - 0.02 * smoothstep(0.9, 0.94, y), 0.872 - y), 0.001), mark(max(abs(p.z) - 0.012, 0.892 - y), 0.001) * step(0.045, x)));
+  float eye = length(vec2((x - 0.0235) / 0.0118, (y - 0.9235) / 0.0056)) - 1.0;
+  c = mix(c, c * 0.70, front * mark(length(vec2((x - 0.0235) / 0.018, (y - 0.9245) / 0.0105)) * 0.01 - 0.01, 0.0006) * 0.65);
+  c = mix(c, vec3(0.92, 0.88, 0.78), front * mark(eye * 0.0056, 0.0004));
+  c = mix(c, vec3(0.13, 0.09, 0.08), front * mark(max(length(vec2(x - 0.0228, y - 0.9238)) - 0.0050, eye * 0.0056), 0.0004));
+  c = mix(c, vec3(0.20, 0.11, 0.08), front * mark(abs(eye * 0.0056) - 0.0009, 0.0004) * smoothstep(0.920, 0.925, y));
+  c = mix(c, hair * 0.75, front * mark(max(abs(y - 0.9375 - 0.1 * (x - 0.0235)) - 0.0026, abs(x - 0.024) - 0.0135), 0.0005));
+  return mix(c, vec3(0.50, 0.20, 0.16), front * mark(max(abs(y - 0.8845) - 0.0016, x - 0.0135), 0.0005) * 0.8);
+}
+`;
+export const MAN_F = `${HEAD}${NOISE}${LIGHT}${FACES}
+in vec3 vP; in vec3 vN; in vec3 vC; in vec2 vInk; in vec3 vRaw; flat in vec3 vWho;
+uniform vec3 uEye; uniform float uFlat, uWeight;
+layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
+void main() {
+  if (uFlat > 0.5) { oColour = vec4(vec3(0.24, 0.17, 0.14), 0.42 * (1.0 - uNight * 0.6)); oForm = vec4(0.0); return; }
+  vec3 n = normalize(vN), toEye = normalize(uEye - vP), c = vC, r = vRaw;
+  if (dot(n, toEye) < 0.0) n = -n;
+  float l = dot(n, normalize(vec3(-0.55, 0.70, 0.42))), kind = floor(vWho.x + 0.01), luck = vWho.y, limb = floor(vWho.z + 0.5);
+  if (kind < 3.5) {
+${MODEL}  } else {
+    float x = abs(r.x), around = atan(r.x - sign(r.x) * 0.13 * step(4.5, limb) * step(limb, 8.5), r.z);
+    if (kind < 4.5) c = faceAt(c, r, luck, fract(vWho.x));
+    if (kind > 8.5 && kind < 9.5) { // the white cross of the Order, before and behind
+      float cross = min(max(x - 0.021 - 0.010 * smoothstep(0.52, 0.36, r.y), r.y - 0.805), max(abs(r.y - 0.675) - 0.021, x - 0.106));
+      if (limb < 0.5 || limb > 10.5) { c = mix(c, vec3(0.94, 0.90, 0.80), mark(cross, 0.0012)); c = mix(c, c * 0.6, mark(abs(cross) - 0.0016, 0.0008) * 0.7); }
+    }
+    if (kind > 6.5 && kind < 7.5 && limb < 0.5 && r.z < 0.0) { // a coat closed with loops of braid
+      c = mix(c, c * 0.45, mark(max(abs(r.x - 0.004) - 0.0016, r.y - 0.80), 0.0008));
+      c = mix(c, vec3(0.80, 0.64, 0.32), mark(max(abs(mod(r.y - 0.575, 0.036) - 0.018) - 0.0042, max(x - 0.040, max(0.572 - r.y, r.y - 0.79))), 0.0008) * 0.9);
+    }
+    bool steel = (kind > 5.5 && kind < 6.5) || (kind > 9.5 && kind < 10.5), hide = kind > 10.5;
+    // Strokes no wider than the brush: they follow the form, close together in the shade.
+    float h = hide ? noise(vec2(r.z * 16.0 + r.y * 10.0 + luck * 9.0, (r.y - r.z * 0.25) * 62.0 + r.x * 30.0)) : noise(vec2(around * 7.0 + luck * 9.0, r.y * 74.0 + around * 9.0)), tone = l + (h - 0.5) * 0.30;
+    if (hide) c *= 0.90 + 0.22 * noise(vec2(r.z * 5.0 + luck * 40.0, r.y * 6.0));
+    else if (!steel && kind > 4.5) {
+      float f = noise(vec2(around * 2.2 + luck * 30.0, r.y * 15.0 + around * 1.3)), fold = 1.0 - smoothstep(0.0, 0.07, abs(f - 0.5)), where = smoothstep(0.35, 0.65, noise(vec2(around * 5.0, r.y * 9.0 + luck * 50.0)));
+      c *= 1.0 - 0.36 * fold * where; c = mix(c, c * 1.16 + 0.03, smoothstep(0.03, 0.09, f - 0.5) * smoothstep(0.17, 0.10, f - 0.5) * where * 0.6);
+    }
+    if (steel) { float s = dot(reflect(-toEye, n), normalize(vec3(-0.45, 0.62, 0.40))); c = mix(c * 0.72, c, smoothstep(-0.5, 0.3, l + (h - 0.5) * 0.2)); c = mix(c, vec3(0.97, 0.95, 0.88), smoothstep(0.62, 0.86, s + (h - 0.5) * 0.12) * 0.85); c = mix(c, vec3(0.62, 0.55, 0.44), smoothstep(-0.2, -0.7, n.y) * 0.45); }
+    c = mix(c, mix(c, vec3(1.0, 0.95, 0.82), 0.34), smoothstep(0.42, 0.80, tone));
+    c = mix(c, c * vec3(0.70, 0.58, 0.54), smoothstep(0.30, 0.0, tone));
+    c = mix(c, c * vec3(0.60, 0.52, 0.54), smoothstep(-0.10, -0.5, tone) * 0.8);
+    c = mix(c, vec3(0.25, 0.14, 0.10), smoothstep(0.70, 0.95, 1.0 - abs(dot(n, toEye))) * 0.42); // the brush goes round the form
+    c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(1.06, 1.0, 0.9), 0.12);
+  }
+  oColour = vec4(lit(c, vP), 1.0);
+  oForm = vec4(n.xz * 0.5 + 0.5, uWeight * vInk.y * (kind < 3.5 ? 1.0 : 0.8), 1.0);
 }`;
 
 // Smoke, dust, spray and flame: clouds painted as solid curling shapes, thinning by breaking up, never see-through.

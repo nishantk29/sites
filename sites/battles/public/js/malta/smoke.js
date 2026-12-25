@@ -2,7 +2,7 @@
 // battery goes on firing while the reader is still reading; how far the walls are down follows the battle's time.
 import { BATTERIES, MINE, ruinAt } from './battle.js';
 import { heightAt, isLand } from './harbour.js';
-import { HITS, RUINS, TOPS } from './works.js';
+import { HITS, RUINS, TOPS, stands } from './works.js';
 import { ASSAULTS, TALL, rungs, topNow } from './crowd.js';
 import { DO } from './limbs.js';
 import { chance, clamp, ease, set } from './tools.js';
@@ -10,8 +10,8 @@ import { chance, clamp, ease, set } from './tools.js';
 export const GUNS = BATTERIES.flatMap((b) => {
   const dx = b.to[0] - b.x, dz = b.to[1] - b.z, l = Math.hypot(dx, dz), fx = dx / l, fz = dz / l;
   return Array.from({ length: b.guns }, (_, i) => {
-    const o = (i - (b.guns - 1) / 2) * (b.bare ? 1 : 1.9), x = b.x - fz * o, z = b.z + fx * o, up = { elmoGuns: 1.6, angelo: 2.6, castile: 1.5, michael: 2.8 }[b.id] || 0;
-    return { b, i, x, z, fx, fz, y: Math.max(0.35, heightAt(x, z)) + up, turn: Math.atan2(fx, -fz), size: b.bare ? 1 : 1.4, far: l, every: b.quick ? 1.1 : 3.1 + chance(i, b.x) * 1.1, lag: chance(b.z, i) * 4 };
+    const o = (i - (b.guns - 1) / 2) * (b.bare ? 1 : 1.9), x = b.x - fz * o, z = b.z + fx * o, [work, up] = { elmoGuns: ['elmo', 1.7], angelo: ['angelo', 2.75], castile: ['castile', 1.5], michael: ['michael', 2.92] }[b.id] || [null, 0];
+    return { b, i, x, z, fx, fz, y0: Math.max(0.35, heightAt(x, z)), up, work, y: 0, turn: Math.atan2(fx, -fz), size: b.bare ? 1 : 1.4, far: l, every: b.quick ? 1.1 : 3.1 + chance(i, b.x) * 1.1, lag: chance(b.z, i) * 4 };
   });
 });
 const firing = (b, t) => b.fire.some(([a, z]) => t >= a && t <= z);
@@ -107,5 +107,7 @@ export function makeSmoke(cast) {
       else if (g.b.quick) prop('gabion', g.x + g.fz * 0.5 + g.fx, g.y - 0.3, g.z - g.fx * 0.5 + g.fz, g.i, 1.1 * k);
     }
   }
-  return (t, clock) => { stones(t); guns(t, clock); storm(t, clock); cannonade(t, clock); };
+  // A gun on a wall comes down with it.
+  const settle = (t) => { for (const g of GUNS) g.y = g.y0 + (g.work ? g.up * stands(RUINS.indexOf(g.work), g.x, g.z, ruinAt(g.work, t)) : 0); };
+  return (t, clock) => { settle(t); stones(t); guns(t, clock); storm(t, clock); cannonade(t, clock); };
 }

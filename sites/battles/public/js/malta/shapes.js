@@ -47,6 +47,26 @@ export class Mesh {
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; this.quad(A[j], A[i], B[i], B[j]); }
     return this.quad(B[3], B[2], B[1], B[0]).quad(A[0], A[1], A[2], A[3]);
   }
+  // A smooth round body lying along z, from the first ring to the last: rings are [x, y, z, radius].
+  barrel(rings, sides = 14) {
+    const at = (r, k) => { const a = (k / sides) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return [r[0] + c * r[3], r[1] + s * r[3], r[2], c, s, 0]; };
+    const push = (...corners) => { for (const c of corners) this.v.push(...c, ...this.colour, this.mat, this.move, this.aux); };
+    for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < sides; k++) {
+      const a = at(rings[i], k), b = at(rings[i], k + 1), c = at(rings[i + 1], k + 1), d = at(rings[i + 1], k); push(a, c, b, a, d, c);
+    }
+    return this;
+  }
+  // A wheel standing in the y and z plane: a rim with a tyre, spokes and a hub.
+  wheel(x, y, z, r, thick, rim, tyre, wood, spokes = 10) {
+    const n = 20, p = (q, a, o) => [x + o * thick, y + Math.cos(a) * q, z + Math.sin(a) * q];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * 6.2832, b = ((i + 1) / n) * 6.2832, q = r - rim;
+      this.style(tyre).quad(p(r, a, -0.5), p(r, b, -0.5), p(r, b, 0.5), p(r, a, 0.5)); this.style(wood);
+      this.quad(p(r, a, 0.5), p(r, b, 0.5), p(q, b, 0.5), p(q, a, 0.5)).quad(p(q, a, -0.5), p(q, b, -0.5), p(r, b, -0.5), p(r, a, -0.5)).quad(p(q, a, 0.5), p(q, b, 0.5), p(q, b, -0.5), p(q, a, -0.5));
+    }
+    for (let i = 0; i < spokes; i++) this.bar(p(r * 0.12, (i / spokes) * 6.2832, 0), p(r - rim * 0.6, (i / spokes) * 6.2832, 0), rim * 0.75, thick * 0.6);
+    return this.style(tyre).box(x, y - r * 0.17, z, thick * 1.9, r * 0.34, r * 0.34);
+  }
   box(x, y, z, w, h, d, turn = 0) {
     const c = Math.cos(turn), s = Math.sin(turn);
     const p = (i, j, k) => [x + (i * w * c - k * d * s) / 2, y + j * h, z + (i * w * s + k * d * c) / 2];
