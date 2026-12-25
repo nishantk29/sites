@@ -2,7 +2,7 @@
 // Everything is one unit long with its bow to -z, and is scaled when it is drawn.
 import { BRONZE, CREAM, DARK, GOLD, LINEN, Mesh, RED, SKIN, WOOD, hex } from './shapes.js';
 
-const PLANK = hex('#b58a57'), PLANK2 = hex('#a0754a'), SAIL = hex('#eee2c4'), SAIL2 = hex('#ddcaa0');
+const PLANK = hex('#b58a57'), PLANK2 = hex('#a0754a'), SAIL = hex('#f1e6ca'), SAIL2 = hex('#c9604a');
 
 function sail(m, mast, low, high, foot, bands, fine) {
   const N = fine ? 7 : 4, R = 3, mix = (p, q, u) => p.map((n, c) => n + (q[c] - n) * u);
@@ -10,7 +10,7 @@ function sail(m, mast, low, high, foot, bands, fine) {
   m.style(WOOD).bar([0, 0.06, mast], [0, low[1] + (high[1] - low[1]) * 0.62, mast + 0.01], 0.02).bar(low, high, 0.017, 0.017, 0.6);
   for (let i = 0; i < N; i++) {
     const a = i / N, b = (i + 1) / N;
-    m.style(i % 2 ? bands[1] : bands[0], 0, 4);
+    m.style(bands[i % bands.length], 0, 4);
     for (let j = 0; j < R; j++) {
       const c = (k, v) => mix(yard(k), hem(k), v), u = j / R, v = (j + 1) / R, belly = (k, w) => Math.sin(k * Math.PI) ** 0.7 * Math.sin(w * Math.PI * 0.82);
       // aux carries the drop along the sail and its belly in one number: whole part is the drop in thirds.
@@ -51,8 +51,8 @@ export function galley(fine) {
   const hoop = (k, r) => Array.from({ length: 6 }, (_, i) => { const a = (i / 5) * Math.PI; return [Math.cos(a) * 0.066, 0.12 + Math.sin(a) * r, k]; }), R = fine ? 5 : 2;
   for (let j = 0; j < R; j++) { const p = hoop(0.29 + (j * 0.19) / R, 0.085 - j * 0.004), q = hoop(0.29 + ((j + 1) * 0.19) / R, 0.081 - j * 0.004); m.style(j % 2 ? CREAM : RED, j % 2 ? 0 : 2); for (let i = 0; i < 5; i++) m.quad(p[i], p[i + 1], q[i + 1], q[i]); }
   m.style(GOLD).bar([0, 0.14, 0.47], [0, 0.23, 0.55], 0.075, 0.03, 0.7); for (const x of fine ? [-0.03, 0, 0.03] : [0]) m.style(GOLD).turned(x, 0.545, [[0.23, 0.006], [0.25, 0.013], [0.275, 0.004]], 5);
-  sail(m, -0.1, [0, 0.24, -0.43], [0, 0.86, 0.13], [0, 0.2, 0.16], [SAIL, SAIL2], fine);
-  if (fine) sail(m, 0.17, [0, 0.22, 0.02], [0, 0.6, 0.34], [0, 0.22, 0.36], [SAIL2, SAIL], false);
+  sail(m, -0.1, [0, 0.24, -0.43], [0, 0.86, 0.13], [0, 0.2, 0.16], [SAIL, SAIL, SAIL, SAIL2], fine);
+  if (fine) sail(m, 0.17, [0, 0.22, 0.02], [0, 0.6, 0.34], [0, 0.22, 0.36], [SAIL, SAIL2, SAIL, SAIL], false);
   m.style(RED, 2, 2).flag(0, 0.62, -0.1, 0.4, 0.05, [RED], 0.85); // the long pennant
   m.style(WOOD).bar([0, 0.1, 0.5], [0, 0.4, 0.53], 0.011); m.style(RED, 2, 2).flag(0, 0.28, 0.53, 0.2, 0.115, [RED], 0.12);
   if (fine) for (const s of [-1, 1]) for (const z of [-0.3, 0.02, 0.26]) m.style(WOOD).bar([s * 0.09, 0.1, z], [s * 0.095, 0.21, z], 0.006).style(RED, 2, 2).flag(s * 0.095, 0.165, z, 0.07, 0.045, [RED], 0.4);

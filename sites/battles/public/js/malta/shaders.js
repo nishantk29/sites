@@ -101,7 +101,7 @@ void main() {
   if (wet > 0.5) { c = sea(p, -g); c = mix(c, vec3(0.80, 0.80, 0.70), smoothstep(95.0, 185.0, max(p.x, -p.y)) * 0.9); }
   else {
   // Fine hatching with the tip of the brush, so the paint holds up close to.
-  float shade = clamp((-slope.x * 0.75 - slope.y * 0.45) * 0.45, 0.0, 1.0);
+  float shade = clamp((-slope.x * 0.75 + slope.y * 0.3) * 0.45, 0.0, 1.0);
   vec2 lean = p + (vec2(noise(p * 0.22), noise(p * 0.22 + 8.0)) - 0.5) * 5.0; // the strokes bend, as an arm does
   float hatch = smoothstep(0.52, 0.9, noise(vec2(dot(lean, vec2(0.8, -0.6)) * 5.6, dot(lean, vec2(0.6, 0.8)) * 1.3)));
   land = mix(land, land * vec3(0.62, 0.52, 0.46), hatch * (0.12 + 0.3 * shade));
@@ -176,10 +176,10 @@ void main() {
   p.xz = vec2(c * p.x - s * p.z, s * p.x + c * p.z); n.xz = vec2(c * n.x - s * n.z, s * n.x + c * n.z);
   vP = p * iHow.x + iAt.xyz; vN = n;
   // The cast shadow: the same shape pressed onto the ground, away from the light.
-  if (uFlat > 0.5) { float foot = move > 9.5 ? aux : iAt.y, h = max(0.0, vP.y - foot); vP = vec3(vP.x + h * 0.75, foot + 0.09, vP.z + h * 0.42); }
+  if (uFlat > 0.5) { float foot = move > 9.5 ? aux : iAt.y, h = max(0.0, vP.y - foot); vP = vec3(vP.x + h * 0.72, foot + 0.09, vP.z - h * 0.36); }
   vC = aM.x < 0.5 || aM.x > 2.5 ? aC : aM.x < 1.5 ? iA.rgb : iB.rgb;
   vInk = vec2(iHow.x, move > 1.5 && move < 2.5 ? 0.4 : 1.0);
-  vStone = vec4(step(2.5, aM.x), move > 6.5 && move < 7.5 ? 1.0 + aux : 0.0, 0.0, 0.0);
+  vStone = vec4(step(2.5, aM.x), move > 6.5 && move < 7.5 ? 1.0 + aux : 0.0, move > 3.5 && move < 4.5 ? 1.0 : 0.0, 0.0);
   gl_Position = uView * vec4(vP, 1.0);
 }`;
 
@@ -192,10 +192,11 @@ void main() {
   if (dot(n, toEye) < 0.0) n = -n;
   if (vStone.y > 0.5 && noise(vP.xz * 2.6 + vec2(0.0, uClock * 0.6)) < 0.18 + (vStone.y - 1.0) * 0.62) discard; // foam breaks up astern
   if (uFlat > 0.5) { oColour = vec4(vec3(0.24, 0.17, 0.14), (uFlat > 1.5 ? 0.30 : 0.42) * (1.0 - uNight * 0.6)); oForm = vec4(0.0); return; }
-  float l = dot(n, normalize(vec3(-0.62, 0.72, -0.18)));
+  float l = dot(n, normalize(vec3(-0.55, 0.70, 0.42)));
   // Three tones, laid side by side with hatching between them, the way fresco is modelled.
   float h = noise(vec2(dot(vP, vec3(1.0, 0.4, -0.6)) * 9.0, dot(vP, vec3(0.5, 1.0, 0.7)) * 1.6));
   float tone = l + (h - 0.5) * 0.42;
+  if (vStone.z > 0.5) tone = max(tone, 0.30 + l * 0.2) + (h - 0.5) * 0.2; // sailcloth lets the light through
   vec3 c = vC;
   if (vStone.x > 0.5) c = ashlar(c, vP, n);
   c = mix(c, mix(c, vec3(1.0, 0.95, 0.82), 0.38), smoothstep(0.52, 0.72, tone));
@@ -228,8 +229,8 @@ void main() {
   if (body < 0.16 + smoothstep(0.35, 1.0, age) * 0.75) discard;
   float up = dot(vQ, normalize(vec2(-0.6, 0.8))) + (lump - 0.5) * 1.5;
   vec3 hi = vec3(0.95, 0.92, 0.82), mid = vec3(0.78, 0.76, 0.69), lo = vec3(0.52, 0.52, 0.51);
-  if (kind > 0.5) { hi = vec3(0.92, 0.80, 0.58); mid = vec3(0.77, 0.60, 0.40); lo = vec3(0.52, 0.37, 0.25); }
-  if (kind > 1.5) { hi = vec3(0.94, 0.94, 0.86); mid = vec3(0.68, 0.77, 0.74); lo = vec3(0.36, 0.51, 0.56); }
+  if (kind > 0.5) { hi = vec3(0.92, 0.85, 0.70); mid = vec3(0.79, 0.68, 0.52); lo = vec3(0.58, 0.46, 0.34); }
+  if (kind > 1.5) { hi = vec3(0.95, 0.94, 0.86); mid = vec3(0.80, 0.85, 0.79); lo = vec3(0.50, 0.63, 0.64); }
   if (kind > 2.5) { hi = vec3(1.0, 0.86, 0.48); mid = vec3(0.90, 0.46, 0.18); lo = vec3(0.62, 0.20, 0.11); }
   if (kind > 3.5) { hi = vec3(0.60, 0.54, 0.47); mid = vec3(0.40, 0.35, 0.31); lo = vec3(0.24, 0.20, 0.19); }
   float curl = smoothstep(0.46, 0.5, fract(lump * 3.0 + r * 1.2)) * smoothstep(0.62, 0.52, fract(lump * 3.0 + r * 1.2));

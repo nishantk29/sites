@@ -70,7 +70,7 @@ void main() {
   float ct = cos(iAt.w), st = sin(iAt.w);
   p.xz = vec2(ct * p.x - st * p.z, st * p.x + ct * p.z); n.xz = vec2(ct * n.x - st * n.z, st * n.x + ct * n.z);
   vP = p * iHow.x + iAt.xyz; vN = n;
-  if (uFlat > 0.5) { float h = max(0.0, vP.y - iAt.y); vP = vec3(vP.x + h * 0.75, iAt.y + 0.05, vP.z + h * 0.42); }
+  if (uFlat > 0.5) { float h = max(0.0, vP.y - iAt.y); vP = vec3(vP.x + h * 0.72, iAt.y + 0.05, vP.z - h * 0.36); }
   vC = aM.x < 0.5 ? aC : aM.x < 1.5 ? iA.rgb : iB.rgb;
   vInk = vec2(iHow.x, m == 12 ? 0.4 : 1.0); vStone = vec4(0.0);
   gl_Position = uView * vec4(vP, 1.0);

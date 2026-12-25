@@ -31,11 +31,10 @@ function tent() { // round, with a pointed roof and a trimmed edge
   m.style(DARK).quad([-0.09, 0, -0.505], [-0.05, 0.36, -0.47], [0.05, 0.36, -0.47], [0.09, 0, -0.505]);
   return m;
 }
-function tree() {
-  const m = new Mesh();
-  m.style(DARK).bar([0, 0, 0], [0.04, 0.4, 0], 0.09);
-  m.style(hex('#6b7448')).turned(0, 0, [[0.28, 0.12], [0.42, 0.42], [0.68, 0.44], [0.9, 0.2]], 7);
-  m.style(hex('#8b9160')).turned(0.1, 0.05, [[0.62, 0.3], [0.86, 0.26], [1.0, 0.06]], 6);
+function tree() { // a carob: a short trunk and a broad crown in clumps
+  const m = new Mesh(), LEAF = [hex('#5f6b41'), hex('#727d4b'), hex('#8b935c'), hex('#667345')];
+  m.style(DARK).bar([0, 0, 0], [0.05, 0.36, 0.02], 0.1).bar([0.04, 0.3, 0.02], [-0.16, 0.5, 0.05], 0.06).bar([0.04, 0.3, 0.02], [0.2, 0.5, -0.05], 0.06);
+  for (const [i, [x, y, z, r]] of [[-0.24, 0.42, 0.06, 0.24], [0.24, 0.4, -0.04, 0.25], [0.02, 0.4, 0.24, 0.22], [0.0, 0.42, -0.24, 0.22], [-0.08, 0.6, 0.02, 0.26], [0.14, 0.62, 0.06, 0.2]].entries()) m.style(LEAF[i % 4]).turned(x, z, [[y - r * 0.5, r * 0.55], [y, r], [y + r * 0.5, r * 0.8], [y + r * 0.8, r * 0.2]], 7);
   return m;
 }
 function pole(cols, cut) {
@@ -112,7 +111,7 @@ function hearth() { const m = new Mesh(); for (let i = 0; i < 6; i++) { const a 
 // Scorched and trodden ground: a ragged dark patch laid flat.
 function scar() { const m = new Mesh().style(hex('#5a4231')); const r = (i) => 0.5 * (0.62 + 0.38 * Math.sin(i * 2.4 + 1) ** 2); for (let i = 0; i < 11; i++) { const a = (i / 11) * 6.283, b = ((i + 1) / 11) * 6.283; m.tri([0, 0, 0], [Math.sin(a) * r(i), 0, Math.cos(a) * r(i)], [Math.sin(b) * r((i + 1) % 11), 0, Math.cos(b) * r((i + 1) % 11)]); } return m; }
 function rope() { return new Mesh().style(hex('#c9b083')).bar([0, 0, 0], [0, 0, -1], 0.05, 0.05); }
-function shrub() { const m = new Mesh(); for (let i = 0; i < 7; i++) { const a = i * 0.9, l = 0.3 + (i % 3) * 0.12; m.style(i % 2 ? hex('#6f7748') : hex('#8e9058')).tri([Math.sin(a) * 0.05, 0, Math.cos(a) * 0.05], [Math.sin(a) * l + 0.06, l, Math.cos(a) * l], [Math.sin(a + 0.5) * l, l * 0.8, Math.cos(a + 0.5) * l]); } return m; }
+function shrub() { const m = new Mesh(); for (let i = 0; i < 9; i++) { const a = i * 0.7, l = 0.2 + (i % 3) * 0.07, c = [Math.sin(a), Math.cos(a)]; m.style([hex('#7d8450'), hex('#959a62'), hex('#b0a468')][i % 3]).tri([c[0] * 0.04 - c[1] * 0.035, 0, c[1] * 0.04 + c[0] * 0.035], [c[0] * 0.04 + c[1] * 0.035, 0, c[1] * 0.04 - c[0] * 0.035], [c[0] * l * 0.9, l * 1.1, c[1] * l * 0.9]); } return m; }
 
 export const PROPS = {
   galley: galley(true), galleyFar: galley(false), boat: boat(2), skiff: boat(1), hull: boat(0), wake: wake(), gull: gull(),

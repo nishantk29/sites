@@ -38,11 +38,13 @@ export function makeScenes(cast) {
   };
 
   // ---- Laid out once ----
+  // The riders from Mdina, and the reader's eye, come into the Marsa camp this way: no tents on it.
+  const inTheWay = (x, z) => x < -20 && (Math.abs(z - 47.5 - (x + 56) * 0.36) < 2.6 && x < -42 || Math.hypot(x + 46, z - 52) < 4.4);
   const tents = CAMPS.flatMap((camp, c) => {
     const list = [];
     for (let n = 0; n < 4000 && list.length < camp.tents; n++) {
-      const a = rand() * 6.283, r = Math.sqrt(rand()), grand = camp.grand && !list.length, x = grand ? -47 : camp.x + Math.cos(a) * r * camp.rx, z = grand ? 49.5 : camp.z + Math.sin(a) * r * camp.rz, size = grand ? 6 : 2.3 + rand() * 1.1;
-      if (ground(x, z) < 2 || list.some((t) => Math.hypot(t.x - x, t.z - z) < (t.size + size) * 0.62)) continue;
+      const a = rand() * 6.283, r = Math.sqrt(rand()), grand = camp.grand && !list.length, x = grand ? -39 : camp.x + Math.cos(a) * r * camp.rx, z = grand ? 45.5 : camp.z + Math.sin(a) * r * camp.rz, size = grand ? 6 : 2.3 + rand() * 1.1;
+      if (ground(x, z) < 2 || (!grand && inTheWay(x, z)) || list.some((t) => Math.hypot(t.x - x, t.z - z) < (t.size + size) * 0.62)) continue;
       list.push({ camp, x, z, size, y: heightAt(x, z) - 0.04, turn: grand ? 2.8 : rand() * 6.283, trim: TRIM[grand ? 0 : (rand() * 4) | 0], late: rand(), burns: rand(), id: c * 100 + list.length, kind: grand ? 'pavilion' : rand() < 0.42 ? 'ridgeTent' : 'tent' });
     }
     return list;
@@ -65,7 +67,7 @@ export function makeScenes(cast) {
       if (burn === null && last && t > last[0]) burn = last;
       if (burn && t > burn[0] + q.late * 2) {
         const a = (t - burn[0] - q.late * 2) / (burn[1] - burn[0]), hot = clamp(a * 6) * clamp((1 - a) * 3);
-        blaze(q.x, q.y + 0.2, q.z, q.size * 0.62, clock, chance(q.id, 3), hot); gone = 1 - ease((a - 0.1) * 2.2) * 0.86; if (a > 1.4) gone = 0;
+        blaze(q.x, q.y + q.size * 0.32, q.z, q.size * 0.6, clock, chance(q.id, 3), hot); gone = 1 - ease((a - 0.1) * 2.2) * 0.86; if (a > 1.4) gone = 0;
         if (a > 0.3) prop('scar', q.x, q.y + 0.09, q.z, q.turn, q.size * 1.2 * ease((a - 0.3) * 3), {});
       }
       if (up * gone > 0.01) prop(q.kind, q.x, q.y, q.z, q.turn, q.size, { a: gone < 0.5 ? rgb('#5b4334') : q.trim, tall: up * gone });
@@ -109,7 +111,7 @@ export function makeScenes(cast) {
     // At the end the army is ferried out to its galleys from the Marsamxett shore.
     if (t > 143 && t < 158) for (let i = 0; i < 9; i++) { const u = (clock * 0.07 + i / 9) % 1, go = u < 0.5, v = go ? u * 2 : 2 - u * 2, x0 = -25 + (i % 5) * 4.4, z0 = -24 - (i % 5) * 2.6, x = x0 + 4 * v, z = z0 - 11 * v; if (!isLand(x, z)) row(x, z, go ? 0.35 : 0.35 + Math.PI, ease((t - 143) / 2) * (1 - ease((t - 156) / 2)), i, go); }
     // And then the sails go down over the sea.
-    if (t > 161) for (let i = 0; i < 16; i++) { const d = (t - 161) * 2.2 + (i % 8) * 6.5, x = 62 + d * 0.9 + (i >> 3) * 5, z = -66 - d * 0.42 - (i >> 3) * 8; prop('galleyFar', x, 0, z, 1.15, 6 * ease((t - 161 - (i % 8) * 0.2) / 2), { a: CLOTH[i % 4], b: CLOTH[i % 3], phase: clock * 3 + i * 0.2, stride: 1, extra: 1 }); }
+    if (t > 161) for (let i = 0; i < 16; i++) { const d = (t - 161) * 2.2 + (i % 8) * 6.5, x = 40 + d * 0.95 + (i >> 3) * 4, z = -74 - d * 0.3 - (i >> 3) * 9; prop('galleyFar', x, 0, z, 1.15, 6 * ease((t - 161 - (i % 8) * 0.2) / 2), { a: CLOTH[i % 4], b: CLOTH[i % 3], phase: clock * 3 + i * 0.2, stride: 1, extra: 1 }); }
     if (night < 0.5) for (let i = 0; i < 16; i++) { const [gx, gz] = [[31, -46], [14, 2], [-16, -38], [40, 0]][i % 4], a = clock * (0.16 + (i % 5) * 0.02) + i * 1.9, r = 4 + (i % 6) * 1.6; prop('gull', gx + Math.cos(a) * r, 4.4 + Math.sin(clock * 0.4 + i) * 0.7 + (i % 3) * 0.8, gz + Math.sin(a) * r * 0.7, a + Math.PI, 0.95, { phase: i * 2 + clock * 0.4, stride: Math.sin(clock * 0.5 + i) > -0.2 ? 1 : 0.15, tilt: 0.1 }); }
   }
 
@@ -130,7 +132,7 @@ export function makeScenes(cast) {
 
   function works(t, clock) {
     for (const m of mounds) { const k = ease((t - m.at) / 0.8); if (k <= 0 || !close(m.x, m.z, 90)) continue; prop('mound', m.x, m.y, m.z, m.turn, 1, { tall: k }); if (m.k % 5 === 2 && t - m.at < 26 && t < 140) man('digger', m.x - Math.sin(m.turn) * 0.9, m.y, m.z + Math.cos(m.turn) * 0.9, m.turn, TALL * 0.95 * k, DO.dig, clock * (2.4 + (m.k % 3) * 0.4) + m.k, 0, { a: LINEN[m.k % 4], b: LINEN[0], own: chance(m.k, 1) }); }
-    if (t > 15 && t < 27) { train(ROADS.haul, (t - 14) * 1.55, 3, 8.2, clock, ease((t - 15) / 1)); line(ROADS.water, 8, 0.9, folk(['mason', 'mule', 'volunteer', 'water']), clock, ease((t - 16) / 1)); }
+    if (t > 15 && t < 27) { train(ROADS.haul, (t - 14) * 1.5 + 9, 3, 8.2, clock, ease((t - 15) / 1)); line(ROADS.water, 8, 0.9, folk(['mason', 'mule', 'volunteer', 'water']), clock, ease((t - 16) / 1)); }
     if (t > 76 && t < 110) line(ROADS.siege, 8, 0.8, folk(['mason', 'mule', 'volunteer', 'ox']), clock);
     if (t > 134.4 && t < 149) { train(ROADS.away, (t - 133.4) * 1.5 + 3, 3, 8.4, clock, 1); line(ROADS.away2, 14, 1.3, folk(['volunteer', 'mule', 'volunteer', 'camel', 'mason', 'sipahi']), clock); }
     if (t > TOWER.from && t < 143) {

@@ -58,11 +58,11 @@ export function makeCrowd(army, cast) {
         for (const o of [-0.7, 0, 0.7]) cast.prop('roller', x + fx * o, heightAt(x + fx * o, z + fz * o) + 0.02, z + fz * o, turn, 1);
         for (let k = 0; k < 5; k++) { const d = 1.9 + (k >> 1) * 0.75, s = k === 4 ? 0 : k % 2 ? 0.42 : -0.42, hx = x + fx * d - fz * s, hz = z + fz * d + fx * s; cast.man(k % 2 ? 'hand' : 'volunteer', hx, heightAt(hx, hz), hz, turn, TALL * 0.97, DO.haul, pace.beat + k * 1.3 + f.phase, go, { a: COATS.sick[k % 2], b: SECOND.volunteer[k % 3], own: (f.luck + k * 0.21) % 1 }); }
         cast.prop('rope', x + fx * 1.1, y + 0.45, z + fz * 1.1, turn, 2.4);
-        if (i % 3 === 0) { const hx = x + fz * 1.2, hz = z - fx * 1.2, y1 = heightAt(hx, hz); cast.man('volunteer', hx, y1, hz, turn, TALL, DO.cheer, clock * 1.5 + i, go, { a: COATS.sick[0], b: SECOND.volunteer[0], own: 0.2 }); if (night > 0.05) cast.torch(hx + 0.3, y1 + TALL * 1.25, hz, 0.3, i, night); }
+        if (i % 5 === 0) { const hx = x + fz * 1.2, hz = z - fx * 1.2, y1 = heightAt(hx, hz); cast.man('volunteer', hx, y1, hz, turn, TALL, DO.cheer, clock * 1.5 + i, go, { a: COATS.sick[0], b: SECOND.volunteer[0], own: 0.2 }); if (night > 0.05) cast.torch(hx + 0.3, y1 + TALL * 1.25, hz, 0.3, i, night * 0.62); }
       }
     }
     if (dead >= 0 && dead < 9) { // spray, planks, men in the water
-      for (let p = 0; p < 4; p++) cast.puff(x + (p - 1.5) * 0.5, 0.2 + dead * 1.4, z, 1 + dead * 0.5, dead / 1.3, f.phase + p, 'spray');
+      for (let p = 0; p < 12; p++) { const v = dead / (1.2 + (p % 4) * 0.25), a = p * 2.4; cast.puff(x + Math.cos(a) * v * (0.5 + (p % 3) * 0.5), 0.2 + (4.6 + (p % 4) * 1.1) * v * (1 - v), z + Math.sin(a) * v * (0.5 + (p % 3) * 0.5), 0.3 + v * 0.4, v * 0.9, f.phase + p, 'spray'); }
       const out = 1 - ease((dead - 7) / 2);
       for (let p = 0; p < 4; p++) { const a = p * 1.7 + f.phase, r = 0.5 + Math.min(dead, 4) * 0.24; cast.man('janissary', x + Math.cos(a) * r, -0.72 * TALL - (1 - out) * 0.5 + Math.sin(clock * 2 + p) * 0.05, z + Math.sin(a) * r, a, TALL, p % 2 ? DO.cheer : DO.fight, clock * 5 + p * 2, 0, { a: COATS.tenBoats[p % 2], b: SECOND.foot[0], own: (p * 0.37 + f.luck) % 1 }); }
       cast.prop('slab', x + 0.6, 0.02, z - 0.5, f.phase, 0.7 * out, {}); cast.prop('roller', x - 0.8, -0.05, z + 0.3, f.phase * 2, 0.9 * out, {});

@@ -11,6 +11,7 @@ import { MAN_V } from './limbs.js';
 import { makeCrowd } from './crowd.js';
 import { layStones, makeSmoke } from './smoke.js';
 import { makeScenes } from './scenes.js';
+import { VIEWS } from './views.js';
 import { PAINTED, paintGround, paintNames } from './paint.js';
 import { chance, clamp, ease } from './tools.js';
 import * as S from './shaders.js';
@@ -82,12 +83,12 @@ export function create(canvas, army) {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   // A batch is one mesh drawn many times. weight: how strong its outline is.
-  const batch = (mesh, weight = 0.8, shade = true) => {
+  const batch = (mesh, weight = 0.8, shade = true, shared = null) => {
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.v), gl.STATIC_DRAW);
     for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, STRIDE * 4, i * 12); }
-    const buffer = gl.createBuffer();
+    const buffer = shared || gl.createBuffer(); // a shadow is drawn from the same list of men as the men are
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(4 + i); gl.vertexAttribPointer(4 + i, 4, gl.FLOAT, false, PER * 4, i * 16); gl.vertexAttribDivisor(4 + i, 1); }
     return { vao, buffer, count: mesh.count, data: new Float32Array(PER * 64), n: 0, weight, shade };
@@ -101,15 +102,17 @@ export function create(canvas, army) {
   const statics = [fixed(buildWorks(), 0.85), fixed(buildCreek(), 0.7, false)];
   const kit = Object.fromEntries(Object.entries(PROPS).map(([k, m]) => [k, batch(m, OUTLINE[k] ?? 0.62, !UNSHADED.includes(k))]));
   // Each figure has a fine drawing for near and a plain one, with the same limbs, for far off and for every shadow.
-  const folk = Object.fromEntries(Object.entries(FOLK).map(([k, m]) => [k, m.map((one) => batch(one, 0.62))]));
+  const folk = Object.fromEntries(Object.entries(FOLK).map(([k, m]) => { const all = m.map((one) => batch(one, 0.62)); if (all[1]) { const s = batch(m[1], 0, true, all[0].buffer); all[0].shadow = s; } return [k, all]; }));
   const sails = batch(millSails(), 0.6, false);
   for (const [x, z] of MILLS) put(sails, x - 0.4, heightAt(x, z) + 2, z - 0.5, 0.7, 1.7, 0, x, 0, NONE, 1, NONE, 0);
+  // No tree where the reader's view passes.
+  const crowded = (x, z) => VIEWS.some(([, a, b, dist, yaw]) => { const u = clamp(((x - a) * Math.sin(yaw) + (z - b) * Math.cos(yaw)) / dist, -0.25, 1) * dist; return Math.hypot(x - a - Math.sin(yaw) * u, z - b - Math.cos(yaw) * u) < 9; });
   const rand = rng(1565), trees = batch(PROPS.tree, 0.45), shrubs = batch(PROPS.shrub, 0.3, false);
   for (let n = 0; n < 5200 && (trees.n < 130 || shrubs.n < 620); n++) {
     const x = (rand() - 0.5) * 164, z = (rand() - 0.5) * 156, bare = ground(x, z) < 3 || (x > 8 && x < 50 && z > -4 && z < 27.5);
     if (bare) continue;
-    if (shrubs.n < 620 && n % 5) { put(shrubs, x, heightAt(x, z) - 0.03, z, rand() * 6, 0.8 + rand() * 0.9, 0, 0, 0, NONE, 1, NONE, 0); continue; }
-    if (trees.n >= 130 || (x > -42 && x < 30 && z > -50 && z < 24) || (x < -20 && z > 38 && z < 64)) continue;
+    if (shrubs.n < 620 && n % 5) { put(shrubs, x, heightAt(x, z) - 0.03, z, rand() * 6, 0.7 + rand() * 0.7, 0, 0, 0, NONE, 1, NONE, 0); continue; }
+    if (trees.n >= 130 || crowded(x, z) || (x > -42 && x < 30 && z > -50 && z < 24) || (x < -20 && z > 38 && z < 64)) continue;
     put(trees, x, heightAt(x, z) - 0.05, z, rand() * 6, 1.5 + rand() * 1.3, 0, 0, 0, NONE, 1, NONE, 0);
   }
   statics.push(sails, trees, shrubs);
@@ -142,8 +145,8 @@ export function create(canvas, army) {
     // A fire that leans and licks, with dark smoke trailing off it.
     blaze(x, y, z, size, at, seed, strength = 1) {
       if (strength <= 0.01) return;
-      for (let k = 0; k < 6; k++) { const a = (at * 0.9 + k / 6 + seed) % 1; cast.puff(x + (chance(seed, k) - 0.5) * size * 0.9 + a * a * size * 0.4, y + a * size * 1.25, z + (chance(seed, k + 5) - 0.5) * size * 0.6, size * 0.46 * (1 - a * 0.55) * strength, a * 0.8, seed + k, 'flame'); }
-      for (let k = 0; k < 7; k++) { const a = (at * 0.15 + k / 7 + seed) % 1; cast.puff(x + a * a * size * 3 + a * size, y + size * 0.9 + a * size * 4.2, z - a * size * 1.2, size * (0.35 + a * 1.05) * strength, 0.12 + a * 0.88, seed + k * 1.7, 'dark'); }
+      for (let k = 0; k < 8; k++) { const a = (at * 0.9 + k / 8 + seed) % 1; cast.puff(x + (chance(seed, k) - 0.5) * size * 1.3 + a * a * size * 0.4, y + a * size * 1.35, z + (chance(seed, k + 5) - 0.5) * size * 0.6, size * 0.46 * (1 - a * 0.55) * strength, a * 0.8, seed + k, 'flame'); }
+      for (let k = 0; k < 9; k++) { const a = (at * 0.13 + k / 9 + seed) % 1; cast.puff(x + a * a * size * 2.6 + a * size, y + size * 1.1 + a * size * 3.6, z - a * size * 1.2, size * (0.5 + a * 0.95) * strength, 0.1 + a * 0.9, seed + k * 1.7, 'dark'); }
       cast.glow(x, z, 0.9 * strength, size * 4);
     },
     torch(x, y, z, size, seed, strength) { if (strength < 0.03) return; for (let k = 0; k < 2; k++) cast.puff(x, y + ((clock * 1.4 + k / 2 + seed) % 1) * size, z, size * 0.8, ((clock * 1.4 + k / 2 + seed) % 1) * 0.6, seed + k, 'flame'); cast.glow(x, z, 0.6 * strength, 4.6); },
@@ -249,7 +252,7 @@ export function create(canvas, army) {
       light(at);
     }
     for (const b of moving) if (b.n) { gl.bindBuffer(gl.ARRAY_BUFFER, b.buffer); gl.bufferData(gl.ARRAY_BUFFER, b.data.subarray(0, b.n * PER), gl.DYNAMIC_DRAW); }
-    const each = (program, list, flat) => { gl.useProgram(program.p); gl.uniform1f(program.at.uFlat, flat); for (const b of list) if (b.n && (!flat || flat > 1 || b.shade)) { if (!flat) gl.uniform1f(program.at.uWeight, b.weight); gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.count, b.n); } };
+    const each = (program, list, flat) => { gl.useProgram(program.p); gl.uniform1f(program.at.uFlat, flat); for (const b of list) if (b.n && (!flat || flat > 1 || b.shade)) { if (!flat) gl.uniform1f(program.at.uWeight, b.weight); const m = (flat && b.shadow) || b; gl.bindVertexArray(m.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.count, b.n); } };
     // Shadows and scorched ground first: each spot is darkened once, however many shadows cross it.
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false);
     gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);

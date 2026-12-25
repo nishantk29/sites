@@ -54,7 +54,7 @@ export function makeSmoke(cast) {
         const fly = 0.35 + g.far * 0.016, tx = b.to[0] + (chance(seed, 1) - 0.5) * 3, tz = b.to[1] + (chance(seed, 2) - 0.5) * 3, wet = !isLand(tx, tz), ty = wet ? 0 : heightAt(tx, tz) + (b.side === 'ottoman' ? 0.7 : 0.1);
         if (age < fly) { const u = age / fly; prop('ball', g.x + (tx - g.x) * u, my + (ty - my) * u + Math.sin(u * Math.PI) * g.far * 0.1, g.z + (tz - g.z) * u, 0, 0.42); } else {
           const a = (age - fly) / (wet ? 1.1 : 1.9);
-          if (a < 1) for (let p = 0; p < 4; p++) puff(tx + (chance(seed, p + 4) - 0.5) * (0.6 + a * 2.2), ty + (wet ? 2.4 : 1.5) * Math.sin(Math.min(1, a * 1.2) * 2.2) * (0.5 + p * 0.3), tz + (chance(seed, p + 9) - 0.5) * a * 1.6, 0.4 + Math.sqrt(a) * 0.95, a, seed * 5 + p, wet ? 'spray' : 'dust');
+          if (a < 1) for (let p = 0; p < (wet ? 7 : 4); p++) puff(tx + (chance(seed, p + 4) - 0.5) * (wet ? 0.3 + a * 1.2 : 0.6 + a * 2.2), ty + (wet ? 4.4 * a * (1.1 - a) * (0.5 + p * 0.2) : 1.5 * Math.sin(Math.min(1, a * 1.2) * 2.2) * (0.5 + p * 0.3)), tz + (chance(seed, p + 9) - 0.5) * a * 1.4, wet ? 0.3 + a * 0.35 : 0.4 + Math.sqrt(a) * 0.95, a, seed * 5 + p, wet ? 'spray' : 'dust');
           if (!wet && a < 0.5) for (let p = 0; p < 4; p++) { const v = a * 2; prop('stone', tx + (chance(seed, p + 20) - 0.5) * 4.5 * v, ty + 2.6 * v - 3.4 * v * v, tz + (chance(seed, p + 30) - 0.5) * 4.5 * v, p + v * 5, 0.2, { tilt: v * 6 }); }
         }
       }

@@ -54,8 +54,8 @@ const morion = (m, fine) => { m.style(STEEL, 0, L.head).turned(0, 0, [[0.915, 0.
 const kinds = {
   janissary(fine) { // blue coat, its tails tucked in the belt to march; white breeches; the tall felt cap folded back
     const m = man(fine, { robe: 0.3, flare: 0.15, legs: LINEN, shin: OCHRE, boot: OCHRE, arm: RED });
-    m.style(CREAM, 0, L.head).turned(0, 0, [[0.91, 0.062], [1.02, 0.07], [1.2, 0.062]], fine ? 7 : 4);
-    m.bar([0, 1.2, 0.0], [0, 1.1, 0.15], 0.115, 0.05).bar([0, 1.11, 0.14], [0, 0.82, 0.17], 0.115, 0.03, 0.8);
+    m.style(CREAM, 0, L.head).turned(0, 0, [[0.91, 0.06], [1.0, 0.062], [1.15, 0.052]], fine ? 7 : 4);
+    m.bar([0, 1.15, 0.0], [0, 1.08, 0.1], 0.09, 0.035).bar([0, 1.09, 0.095], [0, 0.84, 0.125], 0.085, 0.022, 0.7);
     m.style(GOLD, 0, L.head).turned(0, 0, [[0.905, 0.066], [0.95, 0.067]], fine ? 7 : 4);
     musket(m); return m;
   },
