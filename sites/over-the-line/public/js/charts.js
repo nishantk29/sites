@@ -12,7 +12,7 @@ export function s(tag, attrs = {}, ...kids) {
   return e;
 }
 const pen = document.createElement('canvas').getContext('2d');
-const wide = (t, w = 500, z = 15) => { pen.font = `${w} ${z}px "Hanken Grotesk", system-ui, sans-serif`; return pen.measureText(t).width; };
+const wide = (t, w = 500, z = 15) => { pen.font = `${w} ${z}px "Sofia Sans", system-ui, sans-serif`; return pen.measureText(t).width; };
 const text = (x, y, t, cls = '', anchor = 'start') => s('text', { x, y, class: `t ${cls}`, 'text-anchor': anchor }, t);
 const rect = (x, y, w, h, cls) => s('rect', { x, y, width: Math.max(0, w), height: Math.max(0, h), class: cls });
 const line = (x1, y1, x2, y2, cls = 'ln') => s('line', { x1, y1, x2, y2, class: cls });
