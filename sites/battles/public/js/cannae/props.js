@@ -29,7 +29,7 @@ function town() { // Cannae: a few pale houses with red roofs behind a wall
 }
 const chip = () => new Mesh(0.5).style([1, 1, 1], 1).box(0, 0, 0, 1, 1, 1);
 // Built upright; the drawing program tips it over to its line of flight.
-const javelin = () => { const m = new Mesh(); m.style(P.wood).bar([0, 0, 0], [0, 0.8, 0], 0.03); m.style(P.steel, 0, 0, 0, 0.8).bar([0, 0.8, 0], [0, 1.08, 0], 0.022, 0.022, 0.2); return m; };
+const javelin = () => { const m = new Mesh(); m.style(P.wood).bar([0, 0, 0], [0, 0.8, 0], 0.045); m.style(P.steel, 0, 0, 0, 0.8).bar([0, 0.8, 0], [0, 1.08, 0], 0.035, 0.035, 0.2); return m; };
 // A camp standard on its pole: a cloth that waves.
 function banner() { const m = new Mesh(); m.style(P.wood).bar([0, 0, 0], [0, 1, 0], 0.03); for (let i = 0; i < 5; i++) { const a = i / 5, b = (i + 1) / 5; m.style(P.red, 1, L.flag); const q = [[a * 0.5, 0.62, 0], [b * 0.5, 0.62, 0], [b * 0.5, 0.97, 0], [a * 0.5, 0.97, 0]], s = [[a * 8, 10], [b * 8, 10], [b * 8, 15.6], [a * 8, 15.6]], aux = [a, b, b, a]; for (const j of [0, 1, 2, 0, 2, 3]) { m.aux = aux[j]; m.put(q[j], [0, 0, -1], s[j]); } } m.style(P.gold, 0, 0, 0, 1).turned(0, 0, [[1, 0.02], [1.04, 0.05], [1.09, 0.005]], 6); return m; }
 

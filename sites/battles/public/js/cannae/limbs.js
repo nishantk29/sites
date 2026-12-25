@@ -65,7 +65,7 @@ void main() {
     vec3 hand = bend(vec3(sL.x, ${HAND}, 0.0), ${ELBOW}, elL); hand = side(bend(hand, sL.y, shL), sL, -wide);
     p = bend(p, 0.0, guard) + hand + vec3(0.03, 0.02, -0.035);
   }
-  if (m == 9) { p = bend(p, 0.83, -nod); n = bend(n, 0.0, -nod); }
+  if (m == 9) { p.xz *= 1.16; p.y = 0.8 + (p.y - 0.8) * 1.14; p = bend(p, 0.83, -nod); n = bend(n, 0.0, -nod); } // heads a little large, as floor pictures draw them
   if (m == 12) { float a = aux * 5.0 - uClock * 3.0 + own * 20.0; p.z += sin(a) * 0.1 * aux; n.x += cos(a) * 0.5; }
   if (m == 14 || m == 15) { float a = (m == 14 ? s : -s) * 0.62 * g, h = p.y; p = bend(p, aux, a); p.y += max(0.0, m == 14 ? c : -c) * 0.10 * g * (1.0 - h / aux); }
   if (m == 16) { float a = sin(b * 0.5 + own * 30.0) * 0.06 * g + idle * 0.07 * (1.0 - g); p = bend(p, aux, a); }

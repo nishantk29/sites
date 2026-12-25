@@ -2,7 +2,7 @@
 // place, facing, colour, [whose colour, limb, aux], [stone across, stone up, shine]. The stones themselves are never in
 // the mesh: each corner carries where it lies in the maker's courses, and the drawing program cuts the surface into
 // stones along them, so the courses run round an arm, up a spear and in rings on a shield as a mosaic maker lays them.
-export const STRIDE = 15, STONE = 0.062;
+export const STRIDE = 15, STONE = 0.044;
 export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 export const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 export const ease = (n) => { const u = clamp(n); return u * u * (3 - 2 * u); };
@@ -87,22 +87,22 @@ export const SUN = [-0.48, 0.52, 0.71];
 // q is the place in the courses, seed the figure's own number, w how many stones one dot of the screen covers.
 export const SET = `
 uniform vec3 uSun, uEye;
-vec3 setStone(vec3 base, vec2 q, float shine, vec3 n, vec3 at, float seed, float lit) {
+vec3 setStone(vec3 base, vec2 q, float shine, vec3 n, vec3 at, float seed, float lit, float rough) {
   float w = max(fwidth(q.x), fwidth(q.y)), row = floor(q.y);
   q.x += mod(row, 2.0) * 0.5 + hash(vec2(row, seed)) * 0.3;
   vec2 cell = floor(q), f = fract(q);
   float h = hash(cell + seed * 37.0), h2 = hash(cell * 1.7 + 3.1 + seed * 11.0), h3 = hash(cell.yx + 7.7);
   float far = clamp(w * 1.5 - 0.25, 0.0, 1.0), edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
-  float stone = mix(smoothstep(0.04, 0.10 + w * 0.7, edge), 0.86, far);
-  vec3 col = base * (0.78 + 0.40 * h); col = mix(col, col.gbr, 0.07 * (h2 - 0.5)); col *= 0.96 + 0.08 * h3;
-  vec3 tilt = normalize(n + (vec3(h, h2, h3) - 0.5) * (0.42 + 0.3 * shine) * (1.0 - far));
+  edge += (h3 - 0.5) * 0.05; float stone = mix(smoothstep(0.03, 0.085 + w * 0.7, edge), 0.9, far);
+  vec3 col = base * (1.0 - 0.2 * rough + 0.40 * rough * h); col = mix(col, col.gbr, 0.07 * (h2 - 0.5)); col *= 0.96 + 0.08 * h3;
+  vec3 tilt = normalize(n + (vec3(h, h2, h3) - 0.5) * (0.42 + 0.3 * shine) * rough * (1.0 - far));
   vec3 see = normalize(uEye - at);
   float sun = dot(tilt, uSun), day = max(0.0, sun * 0.7 + 0.3) * lit, back = 0.34 + 0.16 * tilt.y;
-  float glint = pow(max(0.0, dot(reflect(-see, tilt), uSun)), mix(14.0, 70.0, shine)) * mix(0.10, 1.1, shine) * lit;
+  float glint = pow(max(0.0, dot(reflect(-see, tilt), uSun)), mix(14.0, 70.0, shine)) * mix(0.10 * rough, 1.1, shine) * lit;
   float rim = pow(1.0 - max(0.0, dot(see, n)), 3.0) * 0.10;
   vec3 c = col * (back * vec3(0.86, 0.90, 1.0) + day * vec3(1.12, 1.02, 0.86)) + vec3(1.0, 0.93, 0.74) * glint + col * rim;
   // The edge of each stone is a little rounded: it catches light on the sunny side and falls off on the other.
   vec2 off = (f - 0.5) * 2.0; c *= 1.0 + (1.0 - far) * 0.10 * (off.y - off.x) * smoothstep(0.25, 0.0, edge);
-  return mix(vec3(0.20, 0.155, 0.125) * (back + day * 0.5), c, stone);
+  return mix(mix(col * 0.7, vec3(0.26, 0.2, 0.16), rough * 0.55) * (back + day * 0.62), c, stone);
 }
 `;

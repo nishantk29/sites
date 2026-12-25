@@ -10,7 +10,7 @@ import { makeScenes } from './scenes.js';
 import { STRIDE, SUN } from './stones.js';
 
 export { FIELD, HILL_AT, riverX } from './ground.js';
-const PER = 16, ROOM = 300, HIGH = 120, UNSHADED = ['chip', 'javelin', 'bird'];
+const PER = 16, ROOM = 215, HIGH = 120, UNSHADED = ['chip', 'javelin', 'bird'];
 
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, stencil: true, powerPreference: 'high-performance' });

@@ -45,11 +45,11 @@ export function makeScenes(army, cast) {
 
     // Stones kicked loose: wherever men tread or fight, chips of the floor jump and fall back.
     army.forEach((unit, ui) => {
-      const s = state[ui], busy = clamp(s.speed / 1.5) + s.press * 0.8 + (s.wild > 0.3 ? 0.4 : 0), many = Math.min(46, Math.round(unit.figures.length * 0.3 * clamp(busy)));
+      const s = state[ui], busy = clamp(s.speed / 1.5) + s.press * 0.8 + (s.wild > 0.3 ? 0.4 : 0), many = Math.min(60, Math.round(unit.figures.length * 0.45 * clamp(busy)));
       for (let i = 0; i < many; i++) {
         const life = (clock * (0.8 + chance(i, ui) * 0.6) + chance(i, ui + 20)) % 1, n = Math.floor(clock * (0.8 + chance(i, ui) * 0.6) + chance(i, ui + 20));
         place(s, chance(i + n * 7, ui), chance(i, n + ui), at);
-        const size = (0.16 + chance(i, 3) * 0.16) * (1 - life * 0.4);
+        const size = (0.2 + chance(i, 3) * 0.2) * (1 - life * 0.4);
         cast.put('chip', at[0] - Math.sin(s.heading) * life * s.speed * 0.5 + (chance(i, n) - 0.5) * life * 1.5, 0.1 + Math.sin(life * Math.PI) * (0.5 + chance(n, i) * 1.3), at[1] - Math.cos(s.heading) * life * s.speed * 0.5, life * 9 + i, size, DO.thing, 0, 0, DUSTS[(i + n) % 5], life * 5, NONE, chance(i, n));
       }
     });

@@ -14,7 +14,7 @@ const seen = {}, shot = {};
 let player;
 for (const name of ['now', 'x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => { if (name !== 'now') return seen[name]; viewAt(player ? player.t : 0, seen); return 0; } });
 const shots = battle.CHAPTERS.map(() => shot);
-const whole = { now: 0, x: 0, z: 2, dist: 205, yaw: 0, pitch: 1.0 };
+const whole = { now: 0, x: 0, z: 2, dist: 150, yaw: 0, pitch: 0.95 };
 
 quietNames();
 player = mountPlayer({ battle, art, shots, whole, closest: 18, lowest: 0.2 });
