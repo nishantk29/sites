@@ -11,8 +11,9 @@ import { h, heard, scenes } from './ui.js';
 import { setStageScale } from './stage.js';
 import { CATALOG, info } from './games/catalog.js';
 import { tvScene as lines } from './games/lines-tv.js';
+import { tvScene as words } from './games/words-tv.js';
 
-const GAME_SCENES = { lines };
+const GAME_SCENES = { lines, words };
 const W = 1280, H = 720;
 
 export function runTv(app, { onClose, store }) {

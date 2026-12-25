@@ -1,0 +1,102 @@
+/* Last Word: a yellow field and big type, like a printed poster of quotes. */
+.fr-canvas[data-game="words"],body[data-game="words"] .fr-phone{--g:#FFC53D;--g-ink:#1F1400}
+
+/* ---- TV ---- */
+/* the sizes words-tv.js tries, largest first, until the words fit */
+.wd-type{letter-spacing:-.03em}
+[data-size="90"] .wd-big{font-size:64px;zoom:1.4}
+[data-size="77"] .wd-big{font-size:64px;zoom:1.2}
+[data-size="64"] .wd-big{font-size:64px}
+[data-size="44"] .wd-big{font-size:44px}
+[data-size="40"] .wd-big{font-size:40px}
+[data-size="34"] .wd-big{font-size:28px;zoom:1.2}
+[data-size="28"] .wd-big{font-size:28px}
+[data-size="25"] .wd-big{font-size:22px;zoom:1.14}
+[data-size="22"] .wd-big{font-size:22px}
+[data-size="20"] .wd-big{font-size:20px}
+
+.wd-round{grid-template-columns:600px minmax(0,1fr)}
+.wd-round .fr-side{padding:36px 48px 36px 52px;gap:0}
+.wd-round .fr-strip{margin-bottom:24px}
+.wd-round .fr-field{padding-block:36px 48px}
+.wd-middle{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.wd-middle > *{flex:none}
+.wd-middle h1{overflow-wrap:inherit}
+.wd-open{transition:opacity var(--f-dur-fast) var(--f-ease)}
+.wd-round .is-leaving{opacity:0}
+.wd-note{min-height:58px;display:flex;align-items:flex-end;font-size:22px;line-height:1.3;font-weight:700}
+.wd-round .fr-time{transition:opacity var(--f-dur-med) var(--f-ease)}
+.wd-round[data-phase="reveal"] .fr-time{opacity:0}
+
+.wd-body{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.wd-body > *{flex:none;transition:opacity var(--f-dur-fast) var(--f-ease)}
+.wd-body > .wd-write{flex:1 1 auto;display:flex;flex-direction:column;gap:20px;justify-content:center;animation:fr-in var(--f-dur-slow) var(--f-ease) both}
+.wd-write .fr-chips{margin-top:20px}
+
+/* the endings: lines of strong type, no boxes */
+.wd-lines{display:grid;gap:.5em;margin:0;padding:0;list-style:none;font-weight:800;line-height:1.12;letter-spacing:-.015em}
+.wd-lines p{text-wrap:balance}
+.wd-lines.is-signed p{text-wrap:pretty}
+.wd-lines li{animation:fr-in var(--f-dur-slow) var(--f-ease) calc(var(--i) * 180ms) both}
+.wd-result{display:grid;gap:28px}
+.wd-lines.is-signed{font-weight:700}
+.wd-lines.is-signed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:baseline;animation-delay:calc(var(--i) * 80ms)}
+/* a wide space before the name, which goes away when the name starts a new line */
+.wd-gap{letter-spacing:.35em}
+.wd-by{font-size:22px;font-weight:400;letter-spacing:0}
+.wd-votes{font-size:22px;font-weight:400;letter-spacing:0;font-variant-numeric:tabular-nums}
+[data-size="20"] .wd-by,[data-size="20"] .wd-votes{font-size:20px}
+.wd-lines .is-best{font-weight:800}
+.wd-lines .is-best .wd-text{background:var(--g);color:var(--g-ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .2em;margin-left:-.2em}
+
+/* the best ending finishes the sentence */
+.wd-win p,.wd-best p{text-wrap:balance}
+.wd-win{display:grid;gap:24px;animation:fr-in var(--f-dur-slow) var(--f-ease) calc(var(--i) * 80ms) both}
+.wd-win__line{display:grid;gap:14px}
+.wd-win__opener{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.wd-win__text{font-weight:800;line-height:1.02}
+.wd-win__by{font-size:28px;line-height:1.2;letter-spacing:-.01em}
+
+.wd-over .fr-field{justify-content:flex-start}
+.wd-bestbox{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
+.wd-best{flex:none;display:grid;gap:12px}
+.wd-best__label{font-size:22px;font-weight:700;letter-spacing:0}
+.wd-best .wd-win__opener{font-weight:400}
+.wd-over .fr-lede{margin-top:auto;font-size:22px}
+
+/* ---- phone ---- */
+.wd-writing .fr-time,.wd-voting .fr-time{height:6px;flex:none}
+.wd-form{display:grid;gap:var(--f-s2)}
+.wd-form input,.wd-form .f-btn{box-sizing:border-box;width:100%}
+.wd-form .fr-lede{margin-top:var(--f-s2)}
+.wd-count{justify-self:end;font-size:var(--f-fs-small);font-variant-numeric:tabular-nums}
+.wd-results p{text-wrap:pretty}
+.wd-results .is-best p,.fr-phone .wd-opener{text-wrap:balance}
+.fr-phone .wd-opener{font-size:var(--f-fs-lead);font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.wd-yours{font-size:var(--f-fs-h1);font-weight:800;line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
+
+.wd-voting{gap:var(--f-s2)}
+.wd-status{font-size:var(--f-fs-body)}
+.wd-choices{display:grid;gap:var(--f-s2)}
+.wd-choices .wd-choice{width:100%;height:auto;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:var(--f-s3);padding:var(--f-s2) var(--f-s3);font-size:var(--f-fs-lead);line-height:1.15;text-align:left;white-space:normal;overflow-wrap:anywhere;text-decoration:none}
+/* your own ending: there to read, not to press */
+body.f-std main.fr-phone .wd-choices .wd-choice:disabled{opacity:1;background:none;color:var(--f-muted)}
+.wd-choice > :first-child{min-width:0}
+.wd-mine{flex:none;font-size:var(--f-fs-small);font-weight:400}
+.wd-voting.is-many{padding-top:var(--f-s2)}
+.wd-voting.is-many .wd-opener{font-size:var(--f-fs-body)}
+.is-many .wd-choices{gap:var(--f-s1)}
+.is-many .wd-choices .wd-choice{min-height:44px;padding-block:var(--f-s1);font-size:var(--f-fs-small)}
+
+.wd-gain{display:grid;gap:var(--f-s2);margin-block:var(--f-s2) var(--f-s3)}
+.wd-results{display:grid;gap:var(--f-s3);margin:0;padding:0;list-style:none;font-size:var(--f-fs-lead);line-height:1.2;overflow-wrap:anywhere}
+.wd-results .is-best > :first-child{font-size:var(--f-fs-h2);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.wd-results__by{font-size:var(--f-fs-body)}
+.wd-bestline{display:grid;gap:var(--f-s1);margin-top:var(--f-s2);overflow-wrap:anywhere}
+/* with eight players the scores are long: the buttons stay at the foot of the screen */
+.wd-ranks .fr-actions{position:sticky;bottom:0;padding-block:var(--f-s2);background:var(--f-bg)}
+
+@media (prefers-reduced-motion:reduce){
+  .wd-lines li,.wd-win,.wd-body > .wd-write{animation:none}
+  .wd-open,.wd-body > *,.wd-round .fr-time{transition:none}
+}

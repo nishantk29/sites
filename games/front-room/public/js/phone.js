@@ -9,8 +9,9 @@ import { winnersLine } from './stage.js';
 import { mountMenu } from './play.js';
 import { CATALOG, info } from './games/catalog.js';
 import { phoneScene as lines } from './games/lines-phone.js';
+import { phoneScene as words } from './games/words-phone.js';
 
-const GAME_SCENES = { lines };
+const GAME_SCENES = { lines, words };
 const MENU = { items: ['home', 'help', 'end'], room: true, labels: { end: 'Back to the lobby' },
   extra: [{ id: 'skip', label: 'Skip ahead', hint: 'Move on without waiting for the clock' }],
   confirm: { end: { title: 'Back to the lobby?', body: 'This game ends for everyone. The room and its players stay.', ok: 'End this game' } } };

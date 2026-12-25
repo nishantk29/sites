@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
+import { play as playWords } from './words.play.mjs';
 
 const require = createRequire(import.meta.url);
 const pw = (() => { try { return require('playwright'); } catch { return require(process.env.PW || '/opt/node22/lib/node_modules/playwright'); } })();
@@ -88,7 +89,7 @@ await shot(phones[0], 'phone-lobby-host');
 await shot(phones[1], 'phone-lobby-guest-dark');
 
 const GAMES = (process.env.GAMES || 'lines').split(',');
-const plays = { lines: playLines };
+const plays = { lines: playLines, words: () => playWords({ tv, phones, tap, until, has, shot, fits, step, sleep, assert }) };
 for (const [i, g] of GAMES.entries()) {
   if (i > 0) { await tap(phones[0], 'Pick another game'); await phones[0].locator('.rm-lobby').waitFor(); }
   await plays[g]();
