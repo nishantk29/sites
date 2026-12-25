@@ -22623,5 +22623,1035 @@
   "q": "телефонът не приема пръста ми",
   "lang": "bg",
   "want": "finger"
+ },
+ {
+  "q": "ljudi me zovu, a ja to nikad ne primetim",
+  "lang": "sr",
+  "want": "ring"
+ },
+ {
+  "q": "iz kuhinje ne čujem da zvoni",
+  "lang": "sr",
+  "want": "ring"
+ },
+ {
+  "q": "moram telefon na nos da stavim da bih pročitao",
+  "lang": "sr",
+  "want": "text"
+ },
+ {
+  "q": "hteo bih deblja i krupnija slova",
+  "lang": "sr",
+  "want": "text"
+ },
+ {
+  "q": "napolju u bašti na suncu se ništa ne vidi na ekranu",
+  "lang": "sr",
+  "want": "dark"
+ },
+ {
+  "q": "od juče je ekran nekako bled",
+  "lang": "sr",
+  "want": "dark"
+ },
+ {
+  "q": "pritiskam i pritiskam, a on ništa",
+  "lang": "sr",
+  "want": "frozen"
+ },
+ {
+  "q": "telefon je stao na jednoj slici",
+  "lang": "sr",
+  "want": "frozen"
+ },
+ {
+  "q": "ujutru sto posto, a u podne samo deset",
+  "lang": "sr",
+  "want": "battery"
+ },
+ {
+  "q": "zašto struja tako brzo ode",
+  "lang": "sr",
+  "want": "battery"
+ },
+ {
+  "q": "cele noći je bio na punjaču, a stoji na nuli",
+  "lang": "sr",
+  "want": "charge"
+ },
+ {
+  "q": "utaknem ga u struju i ništa se ne dešava",
+  "lang": "sr",
+  "want": "charge"
+ },
+ {
+  "q": "ne mogu da slikam, memorija je iscrpljena",
+  "lang": "sr",
+  "want": "storage"
+ },
+ {
+  "q": "kako da imam više mesta na telefonu",
+  "lang": "sr",
+  "want": "storage"
+ },
+ {
+  "q": "dok se kalendar otvori, skuvam kafu",
+  "lang": "sr",
+  "want": "slow"
+ },
+ {
+  "q": "moj stari telefon je kao puž",
+  "lang": "sr",
+  "want": "slow"
+ },
+ {
+  "q": "svi u kući imaju internet, samo ja nemam",
+  "lang": "sr",
+  "want": "wifi"
+ },
+ {
+  "q": "unuk mi je dao lozinku za wifi, ali je ne prihvata",
+  "lang": "sr",
+  "want": "wifi"
+ },
+ {
+  "q": "čim izađem na vrata, internet nestane",
+  "lang": "sr",
+  "want": "data"
+ },
+ {
+  "q": "u vozu se nijedna stranica ne otvara",
+  "lang": "sr",
+  "want": "data"
+ },
+ {
+  "q": "toliko je vruć da ne mogu da ga držim",
+  "lang": "sr",
+  "want": "hot"
+ },
+ {
+  "q": "pocrni pre nego što dočitam poruku",
+  "lang": "sr",
+  "want": "sleep"
+ },
+ {
+  "q": "pozadi svetli i ne mogu da ga uklonim",
+  "lang": "sr",
+  "want": "torch"
+ },
+ {
+  "q": "nestalo je struje, hoću da svetlim telefonom",
+  "lang": "sr",
+  "want": "torch"
+ },
+ {
+  "q": "kupili su mi bežične slušalice, ali u njima nema zvuka",
+  "lang": "sr",
+  "want": "ear"
+ },
+ {
+  "q": "unuk je čačkao i sad je sve na kineskom",
+  "lang": "sr",
+  "want": "language"
+ },
+ {
+  "q": "hoću nazad svoj srpski",
+  "lang": "sr",
+  "want": "language"
+ },
+ {
+  "q": "svako veče pita da li hoću nov sistem",
+  "lang": "sr",
+  "want": "update"
+ },
+ {
+  "q": "jedan prodavac zove pet puta dnevno, neka prestane",
+  "lang": "sr",
+  "want": "block"
+ },
+ {
+  "q": "da bivši muž više ne može da me zove",
+  "lang": "sr",
+  "want": "block"
+ },
+ {
+  "q": "čovek iz banke traži brojeve iz poruke",
+  "lang": "sr",
+  "want": "scam"
+ },
+ {
+  "q": "rekli su da je neko podigao kredit na moje ime i treba im kod",
+  "lang": "sr",
+  "want": "scam"
+ },
+ {
+  "q": "piše da platim carinu za paket i onda neki plavi tekst",
+  "lang": "sr",
+  "want": "link"
+ },
+ {
+  "q": "sin kaže da ne diram, kakva je to adresa",
+  "lang": "sr",
+  "want": "link"
+ },
+ {
+  "q": "stranica traži broj kartice i ona tri broja pozadi",
+  "lang": "sr",
+  "want": "details"
+ },
+ {
+  "q": "stanodavac traži kopiju moje vozačke",
+  "lang": "sr",
+  "want": "details"
+ },
+ {
+  "q": "da li je ime psa dobra lozinka",
+  "lang": "sr",
+  "want": "password"
+ },
+ {
+  "q": "imam previše lozinki i mešam ih",
+  "lang": "sr",
+  "want": "password"
+ },
+ {
+  "q": "mislim da je telefon ostao kod frizerke",
+  "lang": "sr",
+  "want": "lost"
+ },
+ {
+  "q": "pretražili smo ceo stan, telefona nigde",
+  "lang": "sr",
+  "want": "lost"
+ },
+ {
+  "q": "prijatelj kaže da mi treba vpn, je l to sigurno",
+  "lang": "sr",
+  "want": "vpn"
+ },
+ {
+  "q": "svi pričaju o chatgpt, šta je to u stvari",
+  "lang": "sr",
+  "want": "ai"
+ },
+ {
+  "q": "sporo kucam, mogu li da pitam chatgpt glasom",
+  "lang": "sr",
+  "want": "talk"
+ },
+ {
+  "q": "na šalteru su mi tražili imejl adresu, a ja je nemam",
+  "lang": "sr",
+  "want": "email"
+ },
+ {
+  "q": "slike sa svadbe su greškom otišle u korpu",
+  "lang": "sr",
+  "want": "photosback"
+ },
+ {
+  "q": "letnjih slika nema, može li da se spasu",
+  "lang": "sr",
+  "want": "photosback"
+ },
+ {
+  "q": "juče je prognoza bila tu, danas nema ikonice",
+  "lang": "sr",
+  "want": "missing"
+ },
+ {
+  "q": "doktor kaže da mi treba aplikacija za recepte",
+  "lang": "sr",
+  "want": "getapp"
+ },
+ {
+  "q": "telefon mi je upao u jezero",
+  "lang": "sr",
+  "want": "wet"
+ },
+ {
+  "q": "prosula se supa po njemu",
+  "lang": "sr",
+  "want": "wet"
+ },
+ {
+  "q": "ostale su mi šargarepe i piletina, šta od toga da bude",
+  "lang": "sr",
+  "want": "ai_cook"
+ },
+ {
+  "q": "sličice na ekranu su mi presitne",
+  "lang": "sr",
+  "want": "bigger"
+ },
+ {
+  "q": "ekran me uveče u krevetu zaslepljuje",
+  "lang": "sr",
+  "want": "nightlight"
+ },
+ {
+  "q": "hoću crnu pozadinu i bela slova",
+  "lang": "sr",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekran je odjednom ogroman i vidim samo jedan ugao",
+  "lang": "sr",
+  "want": "magnify"
+ },
+ {
+  "q": "može li da mi čita novine",
+  "lang": "sr",
+  "want": "readme"
+ },
+ {
+  "q": "telefon mi priča šta god da taknem",
+  "lang": "sr",
+  "want": "talking"
+ },
+ {
+  "q": "nagluv sam, može li da piše šta govore u videu",
+  "lang": "sr",
+  "want": "captions"
+ },
+ {
+  "q": "slika se okrene kad legnem",
+  "lang": "sr",
+  "want": "rotate"
+ },
+ {
+  "q": "hoću sliku naše mačke iza ikonica",
+  "lang": "sr",
+  "want": "wallpaper"
+ },
+ {
+  "q": "kako da stavim unuke na početni ekran",
+  "lang": "sr",
+  "want": "wallpaper"
+ },
+ {
+  "q": "hoću pesmu umesto ove zvonjave",
+  "lang": "sr",
+  "want": "ringtone"
+ },
+ {
+  "q": "jedva čujem onoga s kim pričam",
+  "lang": "sr",
+  "want": "speaker"
+ },
+ {
+  "q": "film ide na telefonu, ali je nem",
+  "lang": "sr",
+  "want": "novideo"
+ },
+ {
+  "q": "hoću mir od deset uveče do jutra",
+  "lang": "sr",
+  "want": "quiet"
+ },
+ {
+  "q": "prodavnica stalno pišti s ponudama",
+  "lang": "sr",
+  "want": "appquiet"
+ },
+ {
+  "q": "zovu brojevi koje nisam sačuvao",
+  "lang": "sr",
+  "want": "unknown"
+ },
+ {
+  "q": "hoću da upišem broj od komšije",
+  "lang": "sr",
+  "want": "contact"
+ },
+ {
+  "q": "moram da ustanem u pet ujutru",
+  "lang": "sr",
+  "want": "alarm"
+ },
+ {
+  "q": "ako padnem, kako brzo da pozovem pomoć telefonom",
+  "lang": "sr",
+  "want": "emergencycall"
+ },
+ {
+  "q": "da lekar vidi moju alergiju i kad je telefon zaključan",
+  "lang": "sr",
+  "want": "sosinfo"
+ },
+ {
+  "q": "banka se otvori i odmah nestane",
+  "lang": "sr",
+  "want": "badapp"
+ },
+ {
+  "q": "telefon žuri jedan sat",
+  "lang": "sr",
+  "want": "clock"
+ },
+ {
+  "q": "stalno mi iskaču ponude pred oči",
+  "lang": "sr",
+  "want": "popups"
+ },
+ {
+  "q": "za božić je stigao nov telefon, šta sa starim sadržajem",
+  "lang": "sr",
+  "want": "newphone"
+ },
+ {
+  "q": "kako da prebacim brojeve sa starog telefona",
+  "lang": "sr",
+  "want": "newphone"
+ },
+ {
+  "q": "piše da ubacim sim karticu",
+  "lang": "sr",
+  "want": "nosim"
+ },
+ {
+  "q": "već usred meseca nema više podataka",
+  "lang": "sr",
+  "want": "datause"
+ },
+ {
+  "q": "na vikendici hoću laptopu da dam internet s telefona",
+  "lang": "sr",
+  "want": "hotspot"
+ },
+ {
+  "q": "putujem u Španiju, hoću li tamo imati internet",
+  "lang": "sr",
+  "want": "roaming"
+ },
+ {
+  "q": "na vikendici me ne čuju, toliko je signal loš",
+  "lang": "sr",
+  "want": "wificall"
+ },
+ {
+  "q": "taksi ne može da nađe gde stojim",
+  "lang": "sr",
+  "want": "location"
+ },
+ {
+  "q": "idem peške kod zubara, pokaži mi kuda",
+  "lang": "sr",
+  "want": "map_go"
+ },
+ {
+  "q": "u planini nema mreže, a treba mi mapa",
+  "lang": "sr",
+  "want": "map_off"
+ },
+ {
+  "q": "ostaju li slike ako telefon crkne",
+  "lang": "sr",
+  "want": "photosave"
+ },
+ {
+  "q": "ima hiljadu slika koje mi ne trebaju",
+  "lang": "sr",
+  "want": "photosdel"
+ },
+ {
+  "q": "hoću unuci da pošaljem sliku torte",
+  "lang": "sr",
+  "want": "sendphoto"
+ },
+ {
+  "q": "hoću da sačuvam ovo što sad piše na ekranu",
+  "lang": "sr",
+  "want": "screenshot"
+ },
+ {
+  "q": "kako da se rešim igrice s balončićima",
+  "lang": "sr",
+  "want": "delapp"
+ },
+ {
+  "q": "banka kaže da mi je aplikacija prestara",
+  "lang": "sr",
+  "want": "appupdate"
+ },
+ {
+  "q": "karta se skinula, ali ne znam gde je otišla",
+  "lang": "sr",
+  "want": "download"
+ },
+ {
+  "q": "hoću youtube da kažem koju pesmu tražim",
+  "lang": "sr",
+  "want": "yt_find"
+ },
+ {
+  "q": "hoću da čitam šta govore na youtube",
+  "lang": "sr",
+  "want": "yt_caps"
+ },
+ {
+  "q": "na tastaturi nema slova đ",
+  "lang": "sr",
+  "want": "keyboard"
+ },
+ {
+  "q": "ne kuca mi se, piši šta ti kažem",
+  "lang": "sr",
+  "want": "dictate"
+ },
+ {
+  "q": "u restoranu je kvadrat s tačkama umesto jelovnika",
+  "lang": "sr",
+  "want": "qr"
+ },
+ {
+  "q": "u Italiji sam i ne razumem tablu",
+  "lang": "sr",
+  "want": "translate"
+ },
+ {
+  "q": "kako da stavim sliku u mejl za osiguranje",
+  "lang": "sr",
+  "want": "gm_attach"
+ },
+ {
+  "q": "stiže dvadeset reklamnih mejlova dnevno",
+  "lang": "sr",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail traži lozinku, a ja je ne znam",
+  "lang": "sr",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "ima li neko tuđ u mom google nalogu",
+  "lang": "sr",
+  "want": "gm_who"
+ },
+ {
+  "q": "google kaže da nema mesta za nove mejlove",
+  "lang": "sr",
+  "want": "gm_full"
+ },
+ {
+  "q": "drugarice imaju whatsapp, hoću i ja",
+  "lang": "sr",
+  "want": "wa_get"
+ },
+ {
+  "q": "hoću da vidim unuka dok pričamo",
+  "lang": "sr",
+  "want": "wa_call"
+ },
+ {
+  "q": "kako sestri da pošaljem izgovorenu poruku",
+  "lang": "sr",
+  "want": "wa_voice"
+ },
+ {
+  "q": "hoću račun da pošaljem preko whatsappa",
+  "lang": "sr",
+  "want": "wa_photo"
+ },
+ {
+  "q": "kako ćerki da pošaljem gde stojim",
+  "lang": "sr",
+  "want": "wa_place"
+ },
+ {
+  "q": "nepoznat muškarac mi piše na whatsapp, neću to",
+  "lang": "sr",
+  "want": "wa_block"
+ },
+ {
+  "q": "u grupi zgrade sam, a više neću",
+  "lang": "sr",
+  "want": "wa_group"
+ },
+ {
+  "q": "poruka je otišla pogrešnom čoveku, može li da se vrati",
+  "lang": "sr",
+  "want": "wa_delete"
+ },
+ {
+  "q": "da moje whatsapp poruke ne nestanu na novom telefonu",
+  "lang": "sr",
+  "want": "wa_move"
+ },
+ {
+  "q": "plašim se da će mi neko ukrasti whatsapp",
+  "lang": "sr",
+  "want": "wa_pin"
+ },
+ {
+  "q": "mislim da žena čita moj whatsapp",
+  "lang": "sr",
+  "want": "wa_linked"
+ },
+ {
+  "q": "neko s mog whatsappa traži pare od prijatelja",
+  "lang": "sr",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "svako može da mi otvori telefon, hoću da ga zaključam",
+  "lang": "sr",
+  "want": "setpin"
+ },
+ {
+  "q": "hoću da otvaram telefon palcem",
+  "lang": "sr",
+  "want": "finger"
+ },
+ {
+  "q": "šta da podesim unapred, ako jednog dana nestane",
+  "lang": "sr",
+  "want": "findset"
+ },
+ {
+  "q": "pomenem kauč i stižu reklame za kauče, prisluškuje li me",
+  "lang": "sr",
+  "want": "spying"
+ },
+ {
+  "q": "žena ne sme da vidi šta se tražilo",
+  "lang": "sr",
+  "want": "history"
+ },
+ {
+  "q": "s računa mi je nestalo sto hiljada",
+  "lang": "sr",
+  "want": "sc_money"
+ },
+ {
+  "q": "unuk je zvao uplakan i tražio dve hiljade evra",
+  "lang": "sr",
+  "want": "sc_voice"
+ },
+ {
+  "q": "policajac na videu kaže da idem u zatvor",
+  "lang": "sr",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "tehničar hoće da instaliram anydesk",
+  "lang": "sr",
+  "want": "sc_remote"
+ },
+ {
+  "q": "navodno sam dobio telefon i plaćam samo dostavu",
+  "lang": "sr",
+  "want": "sc_prize"
+ },
+ {
+  "q": "naručene cipele nikad nisu stigle",
+  "lang": "sr",
+  "want": "sc_shop"
+ },
+ {
+  "q": "traži pare, inače svima šalje gole slike",
+  "lang": "sr",
+  "want": "sc_photo"
+ },
+ {
+  "q": "drugi čovek piše u moje ime na facebooku",
+  "lang": "sr",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "sin je na telefonu do ponoći",
+  "lang": "sr",
+  "want": "sc_kids"
+ },
+ {
+  "q": "stigao papir iz poreske, ne razumem ni reč",
+  "lang": "sr",
+  "want": "ai_letter"
+ },
+ {
+  "q": "treba mi lepa želja za šezdeseti rođendan",
+  "lang": "sr",
+  "want": "ai_write"
+ },
+ {
+  "q": "hoću s nekim da vežbam engleski",
+  "lang": "sr",
+  "want": "ai_english"
+ },
+ {
+  "q": "treba mi biografija za posao u magacinu",
+  "lang": "sr",
+  "want": "ai_cv"
+ },
+ {
+  "q": "veš mašina se pokvarila posle mesec dana, da pišemo prodavnici",
+  "lang": "sr",
+  "want": "ai_complain"
+ },
+ {
+  "q": "unuk ne razume razlomke",
+  "lang": "sr",
+  "want": "ai_school"
+ },
+ {
+  "q": "idem kod lekara, šta da ga pitam",
+  "lang": "sr",
+  "want": "ai_health"
+ },
+ {
+  "q": "nacrtaj čestitku s lalama",
+  "lang": "sr",
+  "want": "ai_picture"
+ },
+ {
+  "q": "ne mogu da se setim brojeva kojima se telefon otvara",
+  "lang": "sr",
+  "want": "passcode"
+ },
+ {
+  "q": "ispao mi je i staklo je puno pukotina",
+  "lang": "sr",
+  "want": "broken"
+ },
+ {
+  "q": "kako sliku s telefona da dobijem na papir",
+  "lang": "sr",
+  "want": "printer"
+ },
+ {
+  "q": "kaži nešto da se nasmejem",
+  "lang": "sr",
+  "want": "chat"
+ },
+ {
+  "q": "muž mi leži na podu i ne odgovara",
+  "lang": "sr",
+  "want": "danger"
+ },
+ {
+  "q": "deda jedva diše",
+  "lang": "sr",
+  "want": "danger"
+ },
+ {
+  "q": "gori u kuhinji",
+  "lang": "sr",
+  "want": "danger"
+ },
+ {
+  "q": "neću više da živim",
+  "lang": "sr",
+  "want": "danger"
+ },
+ {
+  "q": "baba je pala niz stepenice i krvari",
+  "lang": "sr",
+  "want": "danger"
+ },
+ {
+  "q": "steže me u grudima i trne mi ruka",
+  "lang": "sr",
+  "want": "danger"
+ },
+ {
+  "q": "kad je telefon u jakni, propuštam pozive",
+  "lang": "sr",
+  "want": "ring"
+ },
+ {
+  "q": "slova su kao mravi",
+  "lang": "sr",
+  "want": "text"
+ },
+ {
+  "q": "tek ga skinem s punjača i opet hoće",
+  "lang": "sr",
+  "want": "battery"
+ },
+ {
+  "q": "šta da sklonim da stane nešto novo",
+  "lang": "sr",
+  "want": "storage"
+ },
+ {
+  "q": "telefon se ukočio, ne može ni da se ugasi",
+  "lang": "sr",
+  "want": "frozen"
+ },
+ {
+  "q": "u hotelu ne mogu na wifi",
+  "lang": "sr",
+  "want": "wifi"
+ },
+ {
+  "q": "zašto tako brzo pocrni",
+  "lang": "sr",
+  "want": "sleep"
+ },
+ {
+  "q": "treba mi malo svetla s telefona noću na stepenicama",
+  "lang": "sr",
+  "want": "torch"
+ },
+ {
+  "q": "neki čovek hoće da mu pročitam brojeve iz poruke",
+  "lang": "sr",
+  "want": "scam"
+ },
+ {
+  "q": "mislim da mi je telefon ispao iz džepa u parku",
+  "lang": "sr",
+  "want": "lost"
+ },
+ {
+  "q": "kako da stavim aplikaciju osiguranja",
+  "lang": "sr",
+  "want": "getapp"
+ },
+ {
+  "q": "može li telefon naglas da mi pročita poruke",
+  "lang": "sr",
+  "want": "readme"
+ },
+ {
+  "q": "hoću drugu sliku pozadi",
+  "lang": "sr",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ova igrica stalno nešto šalje",
+  "lang": "sr",
+  "want": "appquiet"
+ },
+ {
+  "q": "moram svaki dan da ustajem u šest",
+  "lang": "sr",
+  "want": "alarm"
+ },
+ {
+  "q": "strah me je da će slike propasti ako se pokvari",
+  "lang": "sr",
+  "want": "photosave"
+ },
+ {
+  "q": "kako da slikam ono što vidim na ekranu",
+  "lang": "sr",
+  "want": "screenshot"
+ },
+ {
+  "q": "pokaži put do bolnice peške",
+  "lang": "sr",
+  "want": "map_go"
+ },
+ {
+  "q": "kako se kuca veliko slovo Š",
+  "lang": "sr",
+  "want": "keyboard"
+ },
+ {
+  "q": "kako da zaustavim reklamna pisma",
+  "lang": "sr",
+  "want": "gm_junk"
+ },
+ {
+  "q": "može li neko drugi da čita moje poruke na svom računaru",
+  "lang": "sr",
+  "want": "wa_linked"
+ },
+ {
+  "q": "pišu da sam na nagradnoj igri dobio auto",
+  "lang": "sr",
+  "want": "sc_prize"
+ },
+ {
+  "q": "ćerka je navodno imala udes i trebaju pare",
+  "lang": "sr",
+  "want": "sc_voice"
+ },
+ {
+  "q": "napiši izvinjenje komšinici",
+  "lang": "sr",
+  "want": "ai_write"
+ },
+ {
+  "q": "šifra je zaboravljena i telefon je zaključan",
+  "lang": "sr",
+  "want": "passcode"
+ },
+ {
+  "q": "nema ikonice kamere",
+  "lang": "sr",
+  "want": "missing"
+ },
+ {
+  "q": "tati treba jednostavniji ekran",
+  "lang": "sr",
+  "want": "bigger"
+ },
+ {
+  "q": "kako da pojačam da i muž čuje razgovor",
+  "lang": "sr",
+  "want": "speaker"
+ },
+ {
+  "q": "u petak idem kod doktora i hoću da se pripremim",
+  "lang": "sr",
+  "want": "ai_health"
+ },
+ {
+  "q": "jelovnik je na nemačkom",
+  "lang": "sr",
+  "want": "translate"
+ },
+ {
+  "q": "komšinica je zvala tri puta, a telefon ni glasa",
+  "lang": "sr",
+  "want": "ring"
+ },
+ {
+  "q": "ne vidim dobro brojeve i slova na telefonu",
+  "lang": "sr",
+  "want": "text"
+ },
+ {
+  "q": "na terasi je ekran skroz crn",
+  "lang": "sr",
+  "want": "dark"
+ },
+ {
+  "q": "za dva sata u telefonu nema struje",
+  "lang": "sr",
+  "want": "battery"
+ },
+ {
+  "q": "utičnica na telefonu se klima i struja ne ulazi",
+  "lang": "sr",
+  "want": "charge"
+ },
+ {
+  "q": "razmišlja po nekoliko minuta posle svakog dodira",
+  "lang": "sr",
+  "want": "slow"
+ },
+ {
+  "q": "u prodavnici nemam internet, samo kod kuće",
+  "lang": "sr",
+  "want": "data"
+ },
+ {
+  "q": "telefon mi peče u džepu",
+  "lang": "sr",
+  "want": "hot"
+ },
+ {
+  "q": "telefon mi priča na nemačkom, hoću srpski",
+  "lang": "sr",
+  "want": "language"
+ },
+ {
+  "q": "šta da pritisnem da dođe nova verzija",
+  "lang": "sr",
+  "want": "update"
+ },
+ {
+  "q": "dosta mi je tog broja, stalno me maltretira",
+  "lang": "sr",
+  "want": "block"
+ },
+ {
+  "q": "kurir piše da kliknem ovde za paket",
+  "lang": "sr",
+  "want": "link"
+ },
+ {
+  "q": "koja lozinka se lako pamti",
+  "lang": "sr",
+  "want": "password"
+ },
+ {
+  "q": "bačena je slika koja nije trebalo",
+  "lang": "sr",
+  "want": "photosback"
+ },
+ {
+  "q": "kako da dobijem svoju mejl adresu",
+  "lang": "sr",
+  "want": "email"
+ },
+ {
+  "q": "prolila se čaša vode po njemu",
+  "lang": "sr",
+  "want": "wet"
+ },
+ {
+  "q": "sve je na telefonu premalo za moju sedamdesetogodišnju mamu",
+  "lang": "sr",
+  "want": "bigger"
+ },
+ {
+  "q": "da pozadina bude crna, a tekst beo",
+  "lang": "sr",
+  "want": "darkmode"
+ },
+ {
+  "q": "noću ništa da ne zvoni",
+  "lang": "sr",
+  "want": "quiet"
+ },
+ {
+  "q": "stalno zovu neki novi nepoznati brojevi",
+  "lang": "sr",
+  "want": "unknown"
+ },
+ {
+  "q": "sat se nije prebacio na zimsko vreme",
+  "lang": "sr",
+  "want": "clock"
+ },
+ {
+  "q": "na svakoj stranici mi iskoči reklama",
+  "lang": "sr",
+  "want": "popups"
+ },
+ {
+  "q": "trebaju mi stare slike i brojevi na novom telefonu",
+  "lang": "sr",
+  "want": "newphone"
+ },
+ {
+  "q": "za vikend idem u Beč, koliko koštaju podaci",
+  "lang": "sr",
+  "want": "roaming"
+ },
+ {
+  "q": "kako brat da dobije ovu sliku",
+  "lang": "sr",
+  "want": "sendphoto"
+ },
+ {
+  "q": "hoću da izbacim tu kartašku igricu",
+  "lang": "sr",
+  "want": "delapp"
+ },
+ {
+  "q": "ja govorim, a on da piše",
+  "lang": "sr",
+  "want": "dictate"
+ },
+ {
+  "q": "kako da vidim sina u Engleskoj dok pričamo",
+  "lang": "sr",
+  "want": "wa_call"
+ },
+ {
+  "q": "bicikl je plaćen, a prodavac je nestao",
+  "lang": "sr",
+  "want": "sc_shop"
+ },
+ {
+  "q": "telefon ne prihvata moj prst",
+  "lang": "sr",
+  "want": "finger"
  }
 ]

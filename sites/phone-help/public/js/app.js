@@ -2,7 +2,7 @@ import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } fr
 import { play } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
-import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, normalise, RISKY } from './search.js';
+import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
 import { phrases, thai, particle } from './phrases.js';
 
@@ -142,6 +142,7 @@ function tell(text, got, none = false) {
 }
 let turn = 0, shown = [], heard = '';
 async function answer(text, final) {
+  if (lang === 'sr') text = latin(text);
   const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
   if (normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
