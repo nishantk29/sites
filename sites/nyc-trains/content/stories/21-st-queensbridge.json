@@ -1,0 +1,60 @@
+{
+ "id": "sub:B04",
+ "story": [
+  [
+   "The name",
+   "The name comes from the Queensboro Bridge, just to the south. The Queensbridge Houses took the name when they opened in 1939 as the largest public housing development in the country. An apartment of four and a half rooms cost $22.75 a month.",
+   [
+    "mcny",
+    "nyt39"
+   ]
+  ],
+  [
+   "The tunnel to nowhere",
+   "This was meant to be a stop on a new line running deep into Queens. The money ran out, and the tunnel under the river ended here instead. People called it the tunnel to nowhere. Digging began in 1969, but trains did not run until October 29, 1989.",
+   [
+    "museum",
+    "nyt87",
+    "wiki"
+   ]
+  ],
+  [
+   "No longer the end",
+   "Until 2001 this was the last stop, and few people used the line in Queens. Nearby, the trains on the Queens Boulevard line were badly overcrowded. The MTA built a short link between the two. Since December 16, 2001, trains have run on past this station.",
+   [
+    "fhwa",
+    "lines"
+   ]
+  ]
+ ],
+ "sources": {
+  "mcny": [
+   "Museum of the City of New York, Queensbridge Houses, 2015",
+   "https://blog.mcny.org/2015/10/27/affordable-new-york-queensbridge-houses"
+  ],
+  "nyt39": [
+   "The New York Times, on Queensbridge Houses, 1939",
+   "https://nytimes.com/1939/10/07/archives/huge-housing-unit-will-open-oct-25-queensbridge-houses-largest.html"
+  ],
+  "museum": [
+   "New York Transit Museum, A Grand New Connection",
+   "https://www.nytransitmuseum.org/a-grand-new-connection"
+  ],
+  "nyt87": [
+   "The New York Times, on the 63rd Street tunnel, 1987",
+   "https://www.nytimes.com/1987/02/07/nyregion/mta-proposes-opening-63d-street-tunnel-in-89.html"
+  ],
+  "wiki": [
+   "Wikipedia, 21st Street-Queensbridge station",
+   "https://en.wikipedia.org/wiki/21st_Street%E2%80%93Queensbridge_station"
+  ],
+  "fhwa": [
+   "Federal Highway Administration, on the 63rd Street connection",
+   "https://www.fhwa.dot.gov/Environment/air_quality/cmaq/research/advancing_mobility/03cmaq08.cfm"
+  ],
+  "lines": [
+   "Wikipedia, 63rd Street lines",
+   "https://en.wikipedia.org/wiki/63rd_Street_lines"
+  ]
+ }
+}

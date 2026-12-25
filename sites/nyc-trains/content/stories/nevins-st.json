@@ -1,0 +1,57 @@
+{
+ "id": "sub:234",
+ "story": [
+  [
+   "The name",
+   "Russell Nevins was a landowner in this part of Brooklyn in the early 1800s. He bought land here with his business partner, Charles Hoyt. Hoyt’s name is on the next street with a station, one stop toward Manhattan.",
+   [
+    "byname",
+    "fny"
+   ]
+  ],
+  [
+   "The platform below",
+   "There is another platform under this one, and no train has ever used it. In 1905 the planners changed the design while the station was being built. They dug a lower level so that new lines could join here. Those lines never came, and no track was laid.",
+   [
+    "brennan"
+   ]
+  ],
+  [
+   "What you can see",
+   "The underpass between the platforms is on the same level as the empty one. A tile wall and locked doors now hide it. If you ride in from Hoyt Street, you can see the ramp that leads down to the lower level.",
+   [
+    "brennan",
+    "wiki"
+   ]
+  ],
+  [
+   "People at work",
+   "The painted steel panels are Work & Nature, by Anton van Dalen, from 1997. Black outlines show people sewing, reading blueprints, planting a tree and playing music. The soft blue, green and ochre come from the station’s first mosaics.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "byname": [
+   "Brooklyn By Name, a book on the borough’s place names",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "fny": [
+   "Forgotten New York, Nevins on Sunday, 2024",
+   "https://forgotten-ny.com/2024/04/nevins-on-sunday-part-two"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations, Nevins St lower level",
+   "https://www.columbia.edu/~brennan/abandoned/nevins.html"
+  ],
+  "wiki": [
+   "Wikipedia, Nevins Street station",
+   "https://en.wikipedia.org/wiki/Nevins_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Work & Nature",
+   "https://www.mta.info/agency/arts-design/collection/work-and-nature"
+  ]
+ }
+}

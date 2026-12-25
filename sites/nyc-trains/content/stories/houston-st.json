@@ -1,0 +1,45 @@
+{
+ "id": "sub:134",
+ "story": [
+  [
+   "Say it “HOW-ston”",
+   "The street is not named after the city in Texas. It honors William Houstoun, who represented Georgia in the Continental Congress. Nicholas Bayard III owned the land and named the street for him, because Houstoun had married his daughter in 1788. The second “u” was dropped, but people kept saying it the old way.",
+   [
+    "tourism",
+    "nyt"
+   ]
+  ],
+  [
+   "Wider streets",
+   "Before the subway could run down Varick Street, the street had to be made wider. New stretches of road were built to join it to Seventh Avenue. The station opened on July 1, 1918, when the line was extended from Penn Station to South Ferry.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Whales on the platform",
+   "Seven glass mosaics turn the station into an underwater one. A beluga whale reads a rider’s newspaper from behind. A manatee waits for a train. Turtles dive off a platform. Deborah Brown made them in 1994 and called the work Platform Diving.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "tourism": [
+   "NYC Tourism, The Origins of Famous Street Names",
+   "https://www.nyctourism.com/articles/nyc-street-name-meanings"
+  ],
+  "nyt": [
+   "The New York Times, Houston St.: Downtown Boulevard Revisited, 1983",
+   "https://www.nytimes.com/1983/08/26/arts/houston-st-downtown-boulevard-revisited.html"
+  ],
+  "wiki": [
+   "Wikipedia, Houston Street station",
+   "https://en.wikipedia.org/wiki/Houston_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Platform Diving",
+   "https://www.mta.info/agency/arts-design/collection/platform-diving"
+  ]
+ }
+}

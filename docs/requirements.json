@@ -2019,6 +2019,24 @@
     },
     {
       "id": "R-226",
+      "rule": "No install pop-up on Game Night or any game",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/buttons.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-228",
       "rule": "Battles: each of the ten battles has one deciding moment, drawn a second time close up in the material of its picture on the home page. No two use the same material or trick; it comes from the battle's own units and clock, Next lands inside it, one sentence beside it says what it shows, and notes/moments.md records what was arranged.",
       "source": "owner ask 2026-12-24 7:15 pm ET",
       "scope": "all",

@@ -1,0 +1,53 @@
+{
+ "id": "sub:712",
+ "story": [
+  [
+   "The name",
+   "In the 1800s a newspaperman named John Andrew Kelly wrote a set of articles called “Letters from Woodside”. He could see woods from his window here. Benjamin Hitchcock bought the Kelly estate in 1867 to build a village, and he kept the name.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The town moved here",
+   "Woodside first grew up around a railroad station at 58th Street. In 1915 the Long Island Rail Road chose a straighter route that would meet a new elevated subway line. The center of town shifted to 61st Street. The subway station opened above the railroad on April 21, 1917.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Asking for an escalator",
+   "The platforms are about 48 feet above the street. In 1928 riders sent in five petitions, signed with 600 names, asking for an escalator. The state ordered the subway company to build one. It started running on December 27, 1930.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "History in the railings",
+   "Some of the metal railings are an artwork from 1999. Dimitri Gerakaris made Woodside Continuum to show how the neighborhood changed, from woods and farms to a place built around trains.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Woodside Memorial Park historical sign",
+   "https://www.nycgovparks.org/parks/woodside-memorial-park-woodside-memorial-triangle/highlights/19929"
+  ],
+  "fny": [
+   "Forgotten New York, Woodside, Queens, Part 1",
+   "https://forgotten-ny.com/2005/10/woodside-queens-part-1"
+  ],
+  "wiki": [
+   "Wikipedia, 61st Street-Woodside station",
+   "https://en.wikipedia.org/wiki/61st_Street%E2%80%93Woodside_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Woodside Continuum",
+   "https://www.mta.info/agency/arts-design/collection/woodside-continuum"
+  ]
+ }
+}

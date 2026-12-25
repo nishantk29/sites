@@ -1,0 +1,53 @@
+{
+ "id": "sub:N02",
+ "story": [
+  [
+   "Blue sky station",
+   "From Manhattan, this is the first N stop in Brooklyn that is above ground. Chinese immigrants who could not read the English signs learned to get off when they saw daylight. They called it the blue sky station.",
+   [
+    "bca",
+    "archives"
+   ]
+  ],
+  [
+   "A new Chinatown",
+   "Chinese families began moving here in the early 1970s. Homes cost much less than in Manhattan’s Chinatown, and the N ran straight to jobs there. Eighth Avenue also had a lucky number. In Chinese, the word for eight sounds like the word for prosper.",
+   [
+    "bca",
+    "archives"
+   ]
+  ],
+  [
+   "The Seventh Avenue doors",
+   "The west end of the station has its own way out, to Seventh Avenue. It was shut because of crime, and the space became a maintenance shop. It opened again in February 2019, when the station was rebuilt.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Food as buildings",
+   "The glass panels on both platforms are called Made With Love, by Olalekan Jeyifous. He drew local foods as parts of the city. Dumplings, egg tarts, tacos and lasagna turn into storefronts, mailboxes and subway cars.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "bca": [
+   "Brooklyn Chinese-American Association, history",
+   "http://www.bca.net/eng/about.html"
+  ],
+  "archives": [
+   "NYC Municipal Archives, Sunset Park: The Blue-Sky Line, 2017",
+   "https://www.archives.nyc/blog/2017/3/2/sunset-park-the-blue-sky-line"
+  ],
+  "wiki": [
+   "Wikipedia, Eighth Avenue station (BMT Sea Beach Line)",
+   "https://en.wikipedia.org/wiki/Eighth_Avenue_station_(BMT_Sea_Beach_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Made With Love",
+   "https://mta.info/agency/arts-design/collection/made-with-love"
+  ]
+ }
+}
