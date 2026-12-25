@@ -4,6 +4,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 
 ## Needs review
 
+- `games/beeswax`
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
@@ -29,6 +30,20 @@ Reused code, fonts and data:
 - [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/pieces.js`, `public/js/pieces-licences.txt`
 
 Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page.
+
+## Beeswax
+
+`games/beeswax`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Bluff Dice
 

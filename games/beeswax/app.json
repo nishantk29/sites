@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 300,
+      "id": "beeswax",
+      "visible": false,
+      "kind": "game",
+      "name": "Beeswax",
+      "href": "https://beeswax.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Polish the museum before it opens. The exhibits would rather you didn't.",
+      "about": "Polish the museum before it opens. The exhibits would rather you didn't.",
+      "color": "#5FB58C",
+      "ink": "#111113",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "beeswax.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Beeswax",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Game rules and code are original.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}
