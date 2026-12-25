@@ -1,0 +1,46 @@
+{
+ "id": "sub:A50",
+ "story": [
+  [
+   "The name",
+   "Rockaway Avenue keeps the name of the Rockaway people. They were a Native American tribe from the southern coast of Long Island. Rockaway Parkway, another Brooklyn street, is named for them too.",
+   [
+    "names"
+   ]
+  ],
+  [
+   "End of the line",
+   "When the station opened on April 9, 1936, trains went no farther. It was meant to be the last stop for only a short time. Work on the tunnel to the east stopped in 1942, because building materials were limited in World War II. Trains reached the next stop, now Broadway Junction, on December 30, 1946.",
+   [
+    "wiki",
+    "nycs",
+    "era"
+   ]
+  ],
+  [
+   "Changing for the el",
+   "An older elevated line ran above Fulton Street. In June 1940 the city closed the part west of Rockaway Avenue. Riders could change here between the subway and the el for free, and about 17,000 people a day did. The old el stopped running on April 27, 1956.",
+   [
+    "era"
+   ]
+  ]
+ ],
+ "sources": {
+  "names": [
+   "American Name Society journal, on early Brooklyn names",
+   "https://ans-names.pitt.edu/ans/article/download/705/704/1412"
+  ],
+  "wiki": [
+   "Wikipedia, Rockaway Avenue station",
+   "https://en.wikipedia.org/wiki/Rockaway_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Fulton Street Line",
+   "https://www.nycsubway.org/wiki/IND_Fulton_Street_Line"
+  ],
+  "era": [
+   "Electric Railroaders' Association, New York Division Bulletin, April 2006",
+   "https://erausa.org/pdf/bulletin/2000s/2006/2006-04-bulletin.pdf"
+  ]
+ }
+}

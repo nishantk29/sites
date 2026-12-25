@@ -1,0 +1,46 @@
+{
+ "id": "sub:B13",
+ "story": [
+  [
+   "Two names",
+   "The station was called 44th Street when it opened on June 24, 1916. It now has the name of the parkway below, which runs to Fort Hamilton, an army post in Bay Ridge. The fort honors Alexander Hamilton, the first secretary of the treasury.",
+   [
+    "wiki",
+    "boro",
+    "road"
+   ]
+  ],
+  [
+   "Trains to the beach",
+   "Trains came this way long before the elevated tracks did. A railroad started in 1862 to carry people on trips to Coney Island, and it ran along the ground. It reached Coney Island in 1864. The elevated line that replaced it went up over New Utrecht Avenue.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Six gardens",
+   "The platform glass is by Portia Munson, from 2012. She placed real flowers on a scanner and made the pictures much larger than life. The six sets follow the seasons, from early spring to late fall. All the flowers can be found growing in Brooklyn.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Fort Hamilton Parkway station (BMT West End Line)",
+   "https://en.wikipedia.org/wiki/Fort_Hamilton_Parkway_station_(BMT_West_End_Line)"
+  ],
+  "boro": [
+   "Boro Park 24, It’s All in the Name: Fort Hamilton Parkway",
+   "https://www.boropark24.com/news/it-s-all-in-the-name-fort-hamilton-parkway"
+  ],
+  "road": [
+   "Wikipedia, Fort Hamilton Parkway",
+   "https://en.wikipedia.org/wiki/Fort_Hamilton_Parkway"
+  ],
+  "art": [
+   "MTA Arts & Design, Gardens of Fort Hamilton Parkway Station",
+   "https://mta.info/agency/arts-design/collection/gardens-of-fort-hamilton-parkway-station"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "sub:245",
+ "story": [
+  [
+   "Beverly or Beverley",
+   "This station says Beverly. The Q train stop on the same road says Beverley. The street began as Avenue B. In 1897 Brooklyn renamed the part west of Flatbush Avenue with the English spelling. The part here was renamed later, without the extra e.",
+   [
+    "patch",
+    "nycs"
+   ]
+  ],
+  [
+   "Which one is right",
+   "The official spelling is now Beverley all the way along, according to the borough president’s office. The wall tiles still show the spelling used when the line was built. Both versions have appeared on signs in this station.",
+   [
+    "patch",
+    "nycs"
+   ]
+  ],
+  [
+   "Pink and brown",
+   "The station opened on August 23, 1920, and much of its first tile is still on the walls. Look for pink bands edged in brown, with a B at regular spaces. The plainer ends of the platforms were added in the 1950s, to fit trains of 10 cars.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "patch": [
+   "Ditmas Park Patch, quoting The New York Times, 2012",
+   "https://patch.com/new-york/ditmaspark/beverley-78fdb87a"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Beverly Road station",
+   "https://en.wikipedia.org/wiki/Beverly_Road_station"
+  ]
+ }
+}

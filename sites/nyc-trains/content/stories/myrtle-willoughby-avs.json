@@ -1,0 +1,51 @@
+{
+ "id": "sub:G32",
+ "story": [
+  [
+   "The names",
+   "Myrtle Avenue is named for the myrtle plants that once grew nearby. Willoughby Avenue is named for Samuel Willoughby, who came to the United States at 19 and sold dry goods. He founded the Brooklyn Bank in 1832.",
+   [
+    "myrtle",
+    "parks"
+   ]
+  ],
+  [
+   "Two lines at once",
+   "The subway station opened on July 1, 1937, when the line was finished from Nassau Avenue down to the Culver line. An older railway was still running above Myrtle Avenue. The elevated trains had started in 1888, and that part of the line closed in 1969.",
+   [
+    "wiki",
+    "myrtle",
+    "fny"
+   ]
+  ],
+  [
+   "The low ceiling",
+   "Look up at the platform ceiling. It is at least three feet lower than at the other stations on this line, according to the website nycsubway.org. The top of each green name sign lines up with the top of the green tile stripe.",
+   [
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "myrtle": [
+   "Myrtle Avenue Brooklyn Partnership, neighborhood history",
+   "https://myrtleavenue.org/about/history"
+  ],
+  "parks": [
+   "NYC Parks, Willoughby Playground historical sign",
+   "https://www.nycgovparks.org/parks/willoughby-playground/history"
+  ],
+  "wiki": [
+   "Wikipedia, Myrtle-Willoughby Avenues station",
+   "https://en.wikipedia.org/wiki/Myrtle%E2%80%93Willoughby_Avenues_station"
+  ],
+  "fny": [
+   "Forgotten New York, the last days of the Myrtle Avenue El",
+   "https://forgotten-ny.com/2007/12/withering-myrtle-the-last-days-of-the-myrtle-avenue-el"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Crosstown Line",
+   "https://www.nycsubway.org/wiki/IND_Crosstown_Line"
+  ]
+ }
+}

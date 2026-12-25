@@ -1,0 +1,52 @@
+{
+ "id": "sub:408",
+ "story": [
+  [
+   "Nearly closed",
+   "The station opened on June 2, 1917. In 1995 the transit agency was short of money and thought about shutting it for good, because other stops were so near. The station survived. It did shut for repairs on March 5, 2007, and reopened on May 21, eight weeks sooner than planned.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "Many trails",
+   "The windows in the station house tell the story of University Heights in 11 glass panels. Artist José Ortiz began with the Siwanoy people, who lived here until the late 1600s. Look for the Croton Aqueduct and St. Nicholas of Tolentine Church.",
+   [
+    "art",
+    "wiki"
+   ]
+  ],
+  [
+   "The first Hall of Fame",
+   "The windows also show the Hall of Fame for Great Americans, the first hall of fame in the country. New York University built it in 1900 on the campus that gave University Heights its name. The campus is now Bronx Community College.",
+   [
+    "art",
+    "nyu",
+    "cb"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 183rd Street station",
+   "https://en.wikipedia.org/wiki/183rd_Street_station_(IRT_Jerome_Avenue_Line)"
+  ],
+  "line": [
+   "Wikipedia, IRT Jerome Avenue Line",
+   "https://en.wikipedia.org/wiki/IRT_Jerome_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Many Trails",
+   "https://mta.info/agency/arts-design/collection/many-trails"
+  ],
+  "nyu": [
+   "New York University Special Collections, Hall of Fame records",
+   "https://findingaids.library.nyu.edu/archives/rg_42_2"
+  ],
+  "cb": [
+   "Bronx Community Board 5, Our Neighborhoods",
+   "https://www.nyc.gov/site/bronxcb5/about/our-neighborhoods.page"
+  ]
+ }
+}
