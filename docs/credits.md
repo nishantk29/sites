@@ -804,8 +804,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Young Serif (typeface for the headings)](https://github.com/noirblancrouge/YoungSerif), SIL Open Font License 1.1. Files: `public/fonts/young-serif-400.woff2`, `public/fonts/young-serif-OFL.txt`
-- [Familjen Grotesk (typeface for the text)](https://github.com/Familjen-Sthlm/Familjen-Grotesk), SIL Open Font License 1.1. Files: `public/fonts/familjen-grotesk-var.woff2`, `public/fonts/familjen-grotesk-OFL.txt`
+- [Shrikhand (typeface for the headings)](https://fontsource.org/fonts/shrikhand), SIL Open Font License 1.1. Files: `public/fonts/shrikhand-400.woff2`, `public/fonts/shrikhand-OFL.txt`
+- [Gabarito (typeface for the text)](https://fontsource.org/fonts/gabarito), SIL Open Font License 1.1. Files: `public/fonts/gabarito-var.woff2`, `public/fonts/gabarito-OFL.txt`
 - [Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [three.js (draws the 3D scene on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/stage-3d.js`, `public/stage-LICENSES.txt`
