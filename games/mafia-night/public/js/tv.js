@@ -4,6 +4,7 @@
 // neutral screen. The secrecy lives in viewForTv; this file just draws it (test/tv-view.test.js, test/tv-layout.test.js).
 import { esc } from './state.js';
 import { mmss } from './day-talk.js';
+import { town } from './town.js';
 
 const CSS_HREF = '/tv.css';
 
@@ -47,7 +48,7 @@ export function talkLeftMs(stage, serverNow) { return Math.max(0, stage.minutes 
 // `serverNow` is the room's clock now (Date.now() plus the offset learned from the view), only used for the talk timer.
 export function tvScreen(v, w = 1920, h = 1080, serverNow = Date.now()) {
   if (!v) return centred('tv-wait', 'wait', 'Connecting', 'Looking for the room.');
-  if (v.phase === 'night') return centred('tv-night', 'night', 'Night.', 'Everyone, close your eyes.', moon);
+  if (v.phase === 'night') return centred('tv-night', 'night', 'Night.', 'Everyone, close your eyes.', town() + moon);
   if (v.phase === 'dealt') return centred('tv-wait', 'dealt', 'Roles are dealt.', 'Look at your own phone and keep it secret.');
   if (v.phase === 'lobby') {
     const names = (v.names || []).map((name) => ({ name, alive: true }));

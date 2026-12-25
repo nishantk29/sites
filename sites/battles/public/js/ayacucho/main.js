@@ -22,5 +22,5 @@ const whole = { x: 10, z: 0, dist: 270, yaw: -1.57, pitch: 0.62 };
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, seed: 1824 });
 window.battle = player;
-mountGully({ player, stage: document.getElementById('stage'), scaleNote: document.getElementById('scale'), menPerFigure: battle.MEN_PER_FIGURE });
+mountGully(player);
 mountLessons({ player, battle, sides: ['patriots', 'royalists'], again: 30 });
