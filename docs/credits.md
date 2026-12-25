@@ -492,6 +492,20 @@ Reused code, fonts and data:
 
 The storyteller's three statements, one lie, and the guessing round follow the party game.
 
+## Wards
+
+`games/wards`
+
+Inspired by:
+
+- Top-down adventure games with dungeons (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.
+
 ## Waystone
 
 `games/waystone`

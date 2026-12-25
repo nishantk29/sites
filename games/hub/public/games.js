@@ -341,5 +341,16 @@ window.GAMES = [
     about: "A running game. Bas carries the one watch that is right across the city, from one in the morning until noon, over rooftops, rails and carts. Twelve levels, one for each hour.",
     color: "#1E2B42", ink: "#FFF6E0",
     mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
+  },
+  {
+    id: "wards", visible: false, kind: "game",
+    name: "Wards",
+    href: "https://wards.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Solve twelve great locks from the inside.",
+    about: "An adventure inside twelve great locks. Pull levers, turn whole floors, find your tools and face the warden at the heart of each lock.",
+    color: "#2A1218", ink: "#FFF6E0",
+    mark: '<path d="M24 5a13 13 0 0 1 7.500 23.600L35.500 43h-23l4-14.400A13 13 0 0 1 24 5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 14v12M19 18h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
   }
 ];
