@@ -58,3 +58,30 @@ close-up). Files, all in `public/js/red-cliffs/`:
 - Liu Bei's place before the fire is a guess (the page says so). He stands on the south shore, downstream of Zhou Yu.
 - The order of march on the road to Huarong is not recorded; the column is a picture of the retreat, not a record.
 
+## Checked (25 December, the finish of the second pass)
+
+- `npm test` in `sites/battles`: 319 pass. Red Cliffs' own are in `test/red-cliffs*.test.mjs`: the history, the close-up,
+  and how things move (a unit that stands does not walk, the dead stay where they fell, the camera keeps north of the
+  cliff and off the marsh road, the opening holds both fleets, figures are jointed and stay small).
+- From the repo root: `node scripts/check-impeccable.mjs sites/battles` (0 findings), `node scripts/foundation-check.mjs`,
+  `node scripts/design-standard.test.mjs`.
+- `tools/motion-check.mjs cost` at 76 to 84 s, 4 times slowdown, two runs: middle 4.9 and 5.5 ms, 95th 9.8 and 9.9 ms.
+  `verts`: at most 716,000 in a frame (the first clash); 480,000 in the fire.
+- `record` and `change` at phone size over 0 to 8, 36 to 42, 74 to 82 and 86 to 94 s: no jumps. The heap on Huang
+  Gai's ships grows; nothing is swapped.
+- Looked at, phone and laptop size: sheets across the battle, the first frame of every step, 59.5 and 74.5 s, 375 x 220,
+  reduced motion, and both "what if" versions at 66 and 72 s.
+
+## Not checked
+
+- A real phone, Safari or Firefox. The cloud machine has no graphics card, so frame rate on real hardware is unknown;
+  `cost` times the script only. The flame and smoke are the heaviest thing the graphics chip is asked for.
+- `test/e2e/red-cliffs.mjs` was not run again after this pass.
+- The home page's still and plates of this battle (`public/stills`, `public/plates`) show the older picture.
+- Sima Guang's "ten ships" (Zizhi Tongjian) is from memory; the Jiangbiao zhuan's ten was read directly.
+
+## Ideas not done
+
+- Rain on the river during the fire; a second, nearer level of detail for faces.
+- The grapnel ropes in the first clash are too thin to see on a phone.
+- Sound: none, on purpose so far.

@@ -124,9 +124,8 @@ export function stage(army, sets, soften, lights) {
       const fx = s.x + 1.6, fz = s.z + 1.8, alarm = mode ? 0 : t - (s.at - 4 - s.luck * 2), away = Math.max(0, alarm) * 1.5;
       if (alarm < 6) { puff(fx, 0.05, fz, 0.7, i, 0.8, FLAME, 1.3); puff(fx, 0.5, fz, 1.6, 0, 0.5, GLOW); }
       if (away > 16) return;
-      const fake = { phase: i * 1.3, luck: s.luck };
-      men.add(fx + 0.7 - away * 0.5, 0, fz - away * 0.86, fake.phase, alarm > 0 ? -2.1 : 3.4, 0.8, 4, 0, 0, 0, 0, 0, 0, s.luck, alarm > 0 ? RUN : STAND, clock * 9 + i);
-      men.add(fx - 0.9 - away * 0.3, 0, fz + 0.2 - away * 0.9, fake.phase + 2, alarm > 0.8 ? -1.9 : 0.4, 0.8, 4, 0, 0, alarm > 0.8 ? 0 : 1, 0, 0, 0, 1 - s.luck, alarm > 0.8 ? RUN : LIE, clock * 9 + i * 2);
+      men.add(fx + 0.7 - away * 0.5, 0, fz - away * 0.86, i * 1.3, alarm > 0 ? -2.1 : 3.4, 0.8, 4, 0, 0, 0, 0, 0, 0, s.luck, alarm > 0 ? RUN : STAND, clock * 9 + i);
+      men.add(fx - 0.9 - away * 0.3, 0, fz + 0.2 - away * 0.9, i * 1.3 + 2, alarm > 0.8 ? -1.9 : 0.4, 0.8, 4, 0, 0, alarm > 0.8 ? 0 : 1, 0, 0, 0, 1 - s.luck, alarm > 0.8 ? RUN : LIE, clock * 9 + i * 2);
     });
   }
 
@@ -218,7 +217,8 @@ export function stage(army, sets, soften, lights) {
     let blaze = 0;
     for (let i = 0; i < LIGHTS; i++) {
       const w = sums[i * 3 + 2];
-      lights.set(w > 0.02 ? [sums[i * 3] / w, 2, sums[i * 3 + 1] / w, Math.min(2.6, Math.sqrt(w) * 0.85) * (1 - 0.85 * ramp(t, 83, 7))] : [0, 0, 0, 0], i * 4);
+      const on = w > 0.02, o = i * 4;
+      lights[o] = on ? sums[i * 3] / w : 0; lights[o + 1] = on ? 2 : 0; lights[o + 2] = on ? sums[i * 3 + 1] / w : 0; lights[o + 3] = on ? Math.min(2.6, Math.sqrt(w) * 0.85) * (1 - 0.85 * ramp(t, 83, 7)) : 0;
       blaze += w;
     }
     // The moon stands low downstream on the first night and has gone round to the north by the night of the fire.

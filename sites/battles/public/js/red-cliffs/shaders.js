@@ -189,7 +189,7 @@ void main(){
   else if(m==8){ base=red*(.8+.35*noise(vL.xz*30.))*(.75+.25*step(.5,fract(vL.x*5.))); }
   else if(m==9){ base=vL.y>.255?vec3(.6,.5,.34):side*.8; gild=step(.8,fract(vL.y*30.)); }
   else if(m==10){ base=mix(vec3(.2,.13,.09), vec3(.3,.2,.12), noise(vL.xz*vec2(18.,60.)))*(.7+.3*step(.12,fract(vL.x*9.))); if(cao) base=base.bgr*.9; }
-  else if(m==12||m==16||m==47){ base=vec3(.17,.1,.06)*(m==47?1.3+.5*noise(vL.xy*vec2(6.,40.)):1.); }
+  else if(m==12||m==16||m==47){ base=m==47?vec3(.1,.075,.055)*(.8+.4*noise(vW.xy*9.)):vec3(.17,.1,.06); }
   else if(m==14){ // a tent: hemp cloth in panels, a dark door, the pole's cap
     float a=atan(vL.z,vL.x); base=(k==3?vec3(.4,.34,.26):vec3(.3,.3,.28))*(.8+.25*step(.5,fract(a*1.91)))*(.85+.3*noise(vL.xz*20.+vL.y*9.));
     if(abs(a)<.28&&vL.y<.34) base=vec3(.03,.025,.03); if(vL.y>.66) base=side*.6; }

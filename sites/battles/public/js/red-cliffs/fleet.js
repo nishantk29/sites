@@ -19,6 +19,8 @@ export function moor(unit) {
   unit.duel = unit.figures.map((f, i) => i).filter((i) => unit.figures[i].falls > 30).sort((a, b) => Math.hypot(unit.figures[a].u, unit.figures[a].v) - Math.hypot(unit.figures[b].u, unit.figures[b].v)).slice(0, unit.side === 'cao' ? 2 : 1);
 }
 // Where they lie locked: place and heading. Two of Cao Cao's on one of Zhou Yu's, bow against bow and bow into her side.
+// Where a ship's lanterns hang (along her, up her): bow, stern and eaves near the eye, one light far off.
+const LAMPS = { big: [0.47, 0.25, -0.48, 0.24, -0.1, 0.34], small: [0.46, 0.25, -0.47, 0.22], far: [0, 0.25] };
 const MET = { cao: [[-1.85, 0.25, 0.1], [0.3, -1.5, 0.95]], allies: [[1.1, 0.55, Math.PI - 0.12]] };
 
 export function fleets(unit, st, sets) {
@@ -93,8 +95,8 @@ export function fleets(unit, st, sets) {
     }
     // Lanterns at bow, stern and under the eaves; each throws a long broken streak on the water.
     if (lamp > 0) {
-      const points = near < 55 ? (big ? [[0.47, 0.25], [-0.48, 0.24], [-0.1, 0.34]] : [[0.46, 0.25], [-0.47, 0.22]]) : [[0, 0.25]];
-      for (const [lx, ly] of points) puff(x + hx * lx * size, y + ly * size, z + hz * lx * size, near < 55 ? 0.85 : 1.3, 1, lamp, GLOW, 1);
+      const points = near < 55 ? (big ? LAMPS.big : LAMPS.small) : LAMPS.far;
+      for (let k = 0; k < points.length; k += 2) { const lx = points[k], ly = points[k + 1]; puff(x + hx * lx * size, y + ly * size, z + hz * lx * size, near < 55 ? 0.85 : 1.3, 1, lamp, GLOW, 1); }
     }
     if (near > 42) return;
     // Who is aboard. A tower ship has a drummer and a watch on each deck; a covered boat a lookout and a helmsman.

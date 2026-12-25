@@ -57,12 +57,13 @@ export const LAND = shape((g) => {
   for (const [s, off, h] of [[7, 5.5, 4.2], [14, -6, 5], [1, -7.5, 3.6], [-6, 6.5, 4.6], [-13, -9, 5.2], [20, 8, 4], [-20, 5, 3.4], [26, -12, 5.5], [-27, -14, 5], [9, 17, 4.6], [-2, 21, 5.2], [-16, 26, 4.4], [18, -24, 5.6], [-34, 12, 4.8], [-8, -22, 5.8], [32, 16, 5]]) { const [x, z] = ROAD.at(s, off); willow(x, z, h, s); }
   // A cart left where it stuck: tilted, one wheel deep in the mud, its shafts in the air.
   const cart = (s, off, turn) => {
-    const [x, z] = ROAD.at(s, off), c = Math.cos(turn), n = Math.sin(turn), at = (lx, y, lz) => [x + lx * c - lz * n, y - lz * 0.22, z + lx * n + lz * c];
+    const [x, z] = ROAD.at(s, off), c = Math.cos(turn), n = Math.sin(turn), at = (lx, y, lz) => [x + (lx * c - lz * n) * 0.8, (y - lz * 0.22 - 0.12) * 0.8, z + (lx * n + lz * c) * 0.8];
     const slab = (x0, x1, y0, y1, z0, z1) => { const p = (i, j, k) => at(i ? x1 : x0, j ? y1 : y0, k ? z1 : z0);
       g.quad(p(0, 0, 1), p(1, 0, 1), p(1, 1, 1), p(0, 1, 1), 47); g.quad(p(1, 0, 0), p(0, 0, 0), p(0, 1, 0), p(1, 1, 0), 47); g.quad(p(1, 0, 1), p(1, 0, 0), p(1, 1, 0), p(1, 1, 1), 47); g.quad(p(0, 0, 0), p(0, 0, 1), p(0, 1, 1), p(0, 1, 0), 47); g.quad(p(0, 1, 1), p(1, 1, 1), p(1, 1, 0), p(0, 1, 0), 47); };
-    slab(-0.9, 0.9, 0.62, 0.72, -0.5, 0.5); slab(-0.9, 0.9, 0.72, 1.0, -0.5, -0.44); slab(-0.9, 0.9, 0.72, 1.0, 0.44, 0.5); slab(-0.9, -0.84, 0.72, 1.0, -0.5, 0.5);
-    for (const sd of [-1, 1]) { slab(0.9, 2.3, 0.64 + 0.2, 0.7 + 0.2, sd * 0.4 - 0.03, sd * 0.4 + 0.03);
-      for (let a = 0; a < 10; a++) { const p = (j, r) => at(Math.cos(j * 0.6283) * r, 0.62 + Math.sin(j * 0.6283) * r, sd * 0.6); g.quad(p(a, 0.46), p(a + 1, 0.46), p(a + 1, 0.62), p(a, 0.62), 47); if (a % 2 === 0) g.tri(p(a, 0.5), p(a + 0.3, 0.5), at(0, 0.62, sd * 0.6), 47); } }
+    slab(-0.9, 0.9, 0.62, 0.72, -0.5, 0.5); slab(-0.9, 0.9, 0.72, 1.05, -0.5, -0.44); slab(-0.9, 0.9, 0.72, 1.05, 0.44, 0.5); slab(-0.9, -0.84, 0.72, 1.05, -0.5, 0.5);
+    for (const sd of [-1, 1]) { slab(0.9, 2.2, 0.9, 0.96, sd * 0.4 - 0.03, sd * 0.4 + 0.03);
+      // Each wheel is a solid disc, so it reads as a wheel from across the marsh.
+      for (let a = 0; a < 12; a++) { const p = (j) => at(Math.cos(j * 0.5236) * 0.6, 0.62 + Math.sin(j * 0.5236) * 0.6, sd * 0.58); g.tri(at(0, 0.62, sd * 0.62), p(a), p(a + 1), 47); } }
   };
   cart(4.5, 3.1, 2.5); cart(-9, -3.4, 1.9);
 });
