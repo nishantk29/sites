@@ -651,7 +651,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .find p{margin:0;min-height:calc(var(--lh-body)*1em)}
 .words{width:100%;gap:var(--s4)}
 .words dt{margin-top:0}
-.words a{display:inline-block;padding:.65rem .15rem;margin:-.65rem -.15rem}
+.words a{display:inline-block;padding:var(--s3) var(--s1);margin:calc(var(--s3)*-1) calc(var(--s1)*-1)}
 .dash>.stop[hidden],.words>[hidden]{display:none}
 @media (min-width:1100px){.words{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s6)}.stop>.words{max-width:none}}
 .path+.next{margin-top:0}
