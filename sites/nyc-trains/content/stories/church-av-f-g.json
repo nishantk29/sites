@@ -1,0 +1,57 @@
+{
+ "id": "sub:F27",
+ "story": [
+  [
+   "The end of the line",
+   "This station opened on October 7, 1933, as the last stop. A ramp up to the elevated tracks to Coney Island was nearly done in 1941 when the country entered World War II, and the work stopped. Trains finally began using it on October 30, 1954.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Dry cleaning by subway",
+   "In 1958 the Transit Authority approved a set of 16 lockers here, put in by a tailoring company. Riders could leave clothes in one on the way to work and have them dry-cleaned during the day.",
+   [
+    "nyt"
+   ]
+  ],
+  [
+   "Trains under the trains",
+   "South of the platforms, a storage yard with four tracks lies beneath the tracks that passengers ride on. G trains, which end their trips here, use it to park and turn around.",
+   [
+    "wiki",
+    "culver"
+   ]
+  ],
+  [
+   "The name",
+   "The avenue is named for the Flatbush Reformed Church, to the east. This side of Flatbush Avenue used to be called Church Lane. The far side was East Broadway. Around 1900 the two were joined under one name.",
+   [
+    "flatbush"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Church Avenue station (IND Culver Line)",
+   "https://en.wikipedia.org/wiki/Church_Avenue_station_(IND_Culver_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Culver's Travels, 2003",
+   "https://forgotten-ny.com/2003/02/culvers-travels-the-demolition-of-a-brooklyn-elevated-link"
+  ],
+  "nyt": [
+   "The New York Times, IND Riders to Get Cleaning Service, July 2, 1958",
+   "https://www.nytimes.com/1958/07/02/archives/ind-riders-to-get-cleaning-service.html"
+  ],
+  "culver": [
+   "Wikipedia, IND Culver Line",
+   "https://en.wikipedia.org/wiki/IND_Culver_Line"
+  ],
+  "flatbush": [
+   "Flatbush History, The Dutch Reformed Church",
+   "https://www.flatbushhistory.com/articles/dutch-reformed-church"
+  ]
+ }
+}

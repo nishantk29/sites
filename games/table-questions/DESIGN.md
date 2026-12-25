@@ -61,3 +61,7 @@ Play on everyone’s phones uses the shared room screens from `packages/rooms` (
 
 Table Questions wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an iris violet: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+
+## A colour and a picture for each level
+
+The question card is the scene. Each level has one solid colour and one picture drawn in `public/js/art.js`: a mug on amber (Warm-up), a book on teal (Stories), a lamp on blue (Deeper), a duck in glasses on pink (Silly), the front page's cubes on violet (Mix). The question is in the same dark ink on all five, at 4.5:1 or better. On an upright phone the card runs edge to edge; the picture gives way to the question, and is left out on a phone held sideways. Rooms use the same card.
