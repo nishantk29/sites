@@ -7,3 +7,4 @@
 - Side colour is carried by coats and horse housings: Babur warm, the Sultan cool. Tents follow.
 - Outside the armies (`extras.js`): both camps, baggage oxen, a well, cut branches by the ditch, grass clumps, kites that gather after clock 80, townspeople on the roofs. The ground has a stream, a road, ploughed plots, and earth trodden pale behind the Sultan's advance. The light goes from early morning to noon by clock 76.
 - Cameras stand at 40 to 62 and glide; the last pulls back to about 104.
+- The elephants come on in two loose ranks, 6.4 apart, in sizes from 0.84 to 1.14 (`miniature.js`, `ranked`): in one line at one size they read as a staircase. Their number and path are still `UNITS`.

@@ -126,7 +126,7 @@ page({
   <li><strong>The painter.</strong> Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta.</li>
   <li><strong>This picture.</strong> This picture is new work in that manner: a view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.</li>
   <li><strong>The edges.</strong> At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</li>
-  <li><strong>The star of stone.</strong> For the fight at Fort St Elmo the picture changes to cut marble and brass. That is our own design too. About four weeks of nights are drawn as seven. The brass stands for the men the boats brought. Nobody mended the fort with it.</li>
+  <li><strong>The star of stone.</strong> For the fight at Fort St Elmo the picture changes to cut marble and brass, which is our own design too. About four weeks of nights are drawn as seven. The brass is not a real repair. It stands for the men the boats brought.</li>
   <li><strong>The winners’ picture.</strong> His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.</li>
 </ul>
 <h2>Sources</h2>
