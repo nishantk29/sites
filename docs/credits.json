@@ -10,6 +10,7 @@
   "games/odd-one-out",
   "games/spark",
   "games/table-questions",
+  "games/wards",
   "sites/nyc-trains"
  ],
  "apps": [
@@ -725,6 +726,13 @@
     }
    ],
    "note": "The storyteller's three statements, one lie, and the guessing round follow the party game."
+  },
+  {
+   "app": "games/wards",
+   "title": "Wards",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Game rules and code are original."
   },
   {
    "app": "games/waystone",

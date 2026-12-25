@@ -13,6 +13,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/odd-one-out`
 - `games/spark`
 - `games/table-questions`
+- `games/wards`
 - `sites/nyc-trains`
 
 ## Arcade
@@ -477,6 +478,20 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The storyteller's three statements, one lie, and the guessing round follow the party game.
+
+## Wards
+
+`games/wards`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Waystone
 

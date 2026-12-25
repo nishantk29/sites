@@ -89,7 +89,7 @@ export function pull(p, L, c) { if (c.t?.type !== 'pull' || (c.t.if && !holds(c.
 export function pass(p, L, x, y, d) {
   const a = look(p, L, x, y), b = look(p, L, x + WAYS[d][0], y + WAYS[d][1]); if (shut(p, L, b) || blockAt(L, x + WAYS[d][0], y + WAYS[d][1]) >= 0) return false;
   const rise = b.tall - a.tall; if ((rise > 0 || rise < -1) && a.kind !== 'stair' && b.kind !== 'stair') return false;
-  const q = pull(p, L, a); return q < 0 || (q + 2) % 4 !== d;
+  const against = (c) => { const q = pull(p, L, c); return q >= 0 && (q + 2) % 4 === d; }; return !against(a) && !against(b);
 }
 
 // ---- light: every square a beam crosses, and the lenses it reaches. hand: { x, y, d } is someone holding up a mirror
@@ -114,10 +114,12 @@ export function light(p, L, hand = null) {
 function beamed(p, L) { const q = grid(p, L); return q.lit ||= new Set(light(p, L).path.map(([x, y]) => y * p.w + x)); }
 
 // ---- changing a dial. Everyone standing on a part that moves goes with it. Gives back where `who` ends up.
-export function dial(p, L, name, v, who) {
+// others: things with x and y (and perhaps an angle, a) that are carried too.
+export function dial(p, L, name, v, who, others = []) {
   const q = grid(p, L), old = L.dials[name], move = (x, y) => { const j = Math.round(y) * p.w + Math.round(x), g = q.g[j]; if (g < 0 || p.groups[g].dial !== name) return [x, y]; const [a, b] = home(p.groups[g], old, x, y); return there(p.groups[g], v, a, b); };
   for (const b of L.blocks) [b.x, b.y] = move(b.x, b.y);
   if (L.bar) [L.bar.x, L.bar.y] = move(L.bar.x, L.bar.y);
+  for (const o of others) { const g = q.g[Math.round(o.y) * p.w + Math.round(o.x)]; [o.x, o.y] = move(o.x, o.y); if (g >= 0 && p.groups[g].dial === name && p.groups[g].ring) { const k = (spun(p.groups[g], v) - spun(p.groups[g], old) + 4) % 4; if (o.a !== undefined) o.a += k * Math.PI / 2; if (o.d !== undefined) o.d = (o.d + k) % 4; } }
   const out = who ? move(who[0], who[1]) : null; L.dials[name] = v; L.grid = null; return out;
 }
 export const moves = (p, name) => p.groups.some((g) => g.dial === name);
@@ -137,6 +139,7 @@ export function wants(p, L, at) {
 // ---- what someone at x, y facing d could do with a button. "use" is the pick's button, "tool" is the other one.
 export function offer(p, L, x, y, d, button) {
   const a = look(p, L, x, y), X = x + WAYS[d][0], Y = y + WAYS[d][1], c = look(p, L, X, Y), t = c.t, has = (k) => L.tools.includes(k), level = Math.abs(c.tall - a.tall) < 1 || c.kind === 'lever';
+  if (pull(p, L, a) >= 0) return null; // no hands free while the floor is dragging you
   if (button === 'use') {
     if (c.kind === 'lever' && level && !(t.if && !holds(t.if, L))) return { do: 'lever', i: c.i, word: t.word || 'Pull' };
     if (c.kind === 'stand' && L.cut !== t.cut) return { do: 'stand', i: c.i, word: 'Take key' };

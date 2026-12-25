@@ -330,5 +330,16 @@ window.GAMES = [
     about: "A chase through fifteen museum floors at night. Every tile you cross takes a shine, and the suit of armour is not happy about it. Play alone, share a laptop, or steer from your own phones with the museum on a TV.",
     color: "#143B33", ink: "#F6F1E2",
     mark: '<path d="M22 6 38 15.500v18L22 43 6 33.500v-18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z"/>'
+  },
+  {
+    id: "wards", visible: false, kind: "game",
+    name: "Wards",
+    href: "https://wards.hatethespurs.com",
+    players: "2-8 players", min: 2, max: 8,
+    situations: ["living-room"], styles: ["one-phone"],
+    tag: "Solve twelve great locks from the inside.",
+    about: "Solve twelve great locks from the inside.",
+    color: "#B8862B", ink: "#111113",
+    mark: '<circle cx="24" cy="24" r="16"/>'
   }
 ];
