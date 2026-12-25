@@ -111,8 +111,8 @@ export function footSoldier(role = 'line') {
   } else {
     m.turn([[0.25, 0.98, STONE], [0.26, 1.06, STONE]], { sx: 1.25, sz: 0.8, seg: 6, cap: false })
       .turn([[0.25, 1.0, COAT], [0.23, 1.2, COAT], [0.31, 1.62, COAT], [0.16, 1.8, COAT]], { sx: 1.25, sz: 0.8, seg: 6 })
-      .block(0, 1.0, -0.235, 0.075, 0.74, 0.04, STONE, { move: roll(0.62, 0, 1.38, 0) })
-      .block(0, 1.0, -0.235, 0.075, 0.74, 0.04, STONE, { move: roll(-0.62, 0, 1.38, 0) })
+      .block(0, -0.36, -0.245, 0.075, 0.72, 0.04, STONE, { move: roll(0.62, 0, 1.36, 0) }) // white belts, crossed on the chest
+      .block(0, -0.36, -0.245, 0.075, 0.72, 0.04, STONE, { move: roll(-0.62, 0, 1.36, 0) })
       .block(0, 1.3, -0.25, 0.12, 0.1, 0.04, GOLD)
       .block(-0.34, 1.6, 0, 0.2, 0.05, 0.2, TRIM).block(0.34, 1.6, 0, 0.2, 0.05, 0.2, TRIM)
       .block(0, 1.18, 0.27, 0.36, 0.32, 0.15, WOOD).turn([[0.07, 0.0, STONE], [0.07, 0.4, STONE]], { seg: 5, move: across(-0.2, 1.52, 0.36) });
@@ -249,6 +249,13 @@ export function fieldGun() {
 
 export const house = (tower) => {
   const m = carve().block(0, 0, 0, 1.7, 0.95, 1.25, STONE).block(0, 0.95, 0, 1.9, 0.6, 1.45, TILE, { tz: 0.06 });
+  // A plank door and small shuttered windows, front and back, and beam ends under the eaves, as the adobe houses of the valley have.
+  for (const z of [-0.63, 0.63]) {
+    m.block(0.12, 0, z, 0.3, 0.62, 0.03, WOOD); m.block(0.12, 0.62, z, 0.4, 0.05, 0.05, WOOD);
+    for (const x of [-0.48, 0.58]) { m.block(x, 0.38, z, 0.2, 0.22, 0.03, BLACK); m.block(x - 0.13, 0.36, z, 0.07, 0.26, 0.05, WOOD); m.block(x + 0.13, 0.36, z, 0.07, 0.26, 0.05, WOOD); }
+    for (let i = 0; i < 6; i++) m.block(-0.7 + i * 0.28, 0.85, z * 1.06, 0.06, 0.06, 0.12, WOOD);
+  }
+  for (const x of [-0.86, 0.86]) m.block(x, 0.42, -0.1, 0.03, 0.2, 0.2, BLACK);
   if (tower) m.block(-1.1, 0, 0.1, 0.75, 1.9, 0.75, STONE).block(-1.1, 1.9, 0.1, 0.9, 0.55, 0.9, TILE, { tx: 0.08, tz: 0.08 });
   return m.done();
 };
