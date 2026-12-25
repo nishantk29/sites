@@ -2,7 +2,7 @@
 // same way, but a real turn to every limb, hands, and the dress of 1565: the janissary's felt cap folded down his back, wound
 // turbans, morions with their comb, the Order's red war coat with the white cross. Faces, folds, crosses and the shine of
 // steel are painted on by MAN_F in shaders.js; the `mat` number here says which.
-import { atGrain, byInk, carver, faces } from './chisel.js';
+import { atGrain, byInk, carver, faces } from '../engine/chisel.js';
 import { LIMB as L } from './limbs.js';
 import { BEASTS, mounted } from './beasts.js';
 
