@@ -12,8 +12,8 @@ float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l
   return mix(noise(w*exp2(a)),noise(w*exp2(a+1.)+17.),f); }
 // Distance pales everything towards the colour of the far hills, as a printer's blue tint stone did.
 // Morning mist lies in the low ground and thins as you climb out of it.
-vec3 air(vec3 c, vec3 p){ float d=length(p-eye); c=mix(c,haze,smoothstep(fogd.x,fogd.y,d)*.9);
-  return mix(c,haze*1.03,mist*smoothstep(9.,44.,d)*(1.-smoothstep(.5,4.4,p.y))*(.3+.4*noise(p.xz*.1))); }
+vec3 air(vec3 c, vec3 p){ float d=length(p-eye); c=mix(c,haze*mix(vec3(1.),vec3(.74,.84,1.02),smoothstep(100.,320.,d)),smoothstep(fogd.x,fogd.y,d)*.9);
+  return mix(c,mix(haze,vec3(.95,.96,.96),.75),mist*smoothstep(6.,36.,d)*(1.-smoothstep(1.,4.2,p.y))*(.45+.45*noise(p.xz*.1))); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
   float dark=clamp(.06+(flatLight-light)*1.5*(1.-.5*night),0.,.9)*bare;
@@ -40,9 +40,9 @@ void main(){ vec3 d=normalize(ray); float az=atan(d.x,-d.z), y=d.y;
   c=mix(c,vec3(.66,.68,.72),rain*.8); c=mix(c,cloud*mix(vec3(1.),wash,.6),puff*.9);
   float far=.016+.030*noise(vec2(az*4.,3.))+.012*noise(vec2(az*11.,9.))+.02*smoothstep(.6,2.2,-az)*smoothstep(3.,2.2,-az);
   float nearer=.004+.016*noise(vec2(az*7.,21.));
-  c=mix(c,mix(haze*vec3(.70,.80,1.02),haze,smoothstep(far,0.,y)*.6),1.-smoothstep(far-.003,far+.003,y));
-  c=mix(c,mix(haze*vec3(.78,.9,.86),haze,.35),1.-smoothstep(nearer-.003,nearer+.003,y));
-  c=mix(c,haze*vec3(.93,.98,.90),1.-smoothstep(-.004,.0,y));
+  c=mix(c,haze*vec3(.72,.82,1.02),(1.-smoothstep(far-.004,far+.004,y))*.85);
+  c=mix(c,haze*vec3(.74,.86,.96),1.-smoothstep(nearer-.003,nearer+.003,y));
+  c=mix(c,haze*vec3(.74,.84,1.0),1.-smoothstep(-.004,.0,y));
   c=mix(c,haze,mist*(1.-smoothstep(.0,.16,y))*.7);
   o=vec4(c,1.); }`;
 
@@ -52,7 +52,7 @@ void main(){ vN=n; vW=p; gl_Position=vp*vec4(p,1.); }`;
 export const LAND_FS = `#version 300 es
 precision highp float; in vec3 vN; in vec3 vW; uniform sampler2D map; uniform sampler2D trod; uniform sampler2D words; uniform float names; uniform float now; ${CRAYON} out vec4 o;
 void main(){ vec2 st=vW.xz/${(SHEET * 2).toFixed(1)}+.5; vec3 c=texture(map,st).rgb; float d=length(vW-eye);
-  if(max(abs(vW.x)-72.,abs(vW.z)-70.)>0.){ o=vec4(air(mix(c,haze,.5)*wash,vW),1.); return; }
+  if(max(abs(vW.x)-72.,abs(vW.z)-70.)>0.){ o=vec4(air(c*vec3(.86,.93,.86)*(.9+.14*noise(vW.xz*.05))*wash,vW),1.); return; }
   float ripe=smoothstep(.02,.14,c.r-c.g)*step(c.b,.55), road=1.-smoothstep(.05,.1,distance(c,vec3(.918,.859,.714))), turf=(1.-road)*(1.-ripe);
   // Where a division has crossed, the crop lies flat and the earth shows.
   float first=texture(trod,vW.xz/vec2(144.,140.)+.5).r*255., worn=first<254.?smoothstep(first-.5,first+1.5,now):0.;

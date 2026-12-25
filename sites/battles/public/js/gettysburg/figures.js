@@ -22,7 +22,7 @@ const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, t
 const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 164; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const thick = (f) => (f.big ? Math.ceil(f.n * 1.7) : f.n);
-const banks = (f) => Math.ceil(f.w / (f.big ? 0.8 : 1.1));
+const banks = (f) => Math.ceil(f.w / (f.big ? 1.1 : 1.1));
 
 /** Each man's place in the line: [file, rank, company]. The count is the unit's own; only the spacing is drill. */
 export function drill(unit) {
@@ -180,9 +180,9 @@ export function buildFigures(army, scenery = []) {
       const c = Math.cos(f.a * rad), s = Math.sin(f.a * rad), big = f.big ? 1 : 0;
       for (let k = 0, all = banks(f); k < all; k++) {
         const [a, b, d, e] = scatter[fi][(k * 5 + 3) % scatter[fi].length], roll = tt * 0.11 + b * 6.3, drift = 2 + Math.sin(roll) * 1.5;
-        const u = ((k + 0.5) / all - 0.5) * f.w + (a - 0.5) * 1.2, out = (big ? 2.2 : 1.2) + b * (big ? 4.5 : 1.6);
+        const u = ((k + 0.5) / all - 0.5) * f.w + (a - 0.5) * 1.2, out = (big ? 2 : 1.2) + b * (big ? 3 : 1.6);
         const x = f.x + u * c + s * out + WIND[0] * drift, z = f.z + u * s - c * out + WIND[1] * drift;
-        list.push([x, heightAt(x, z) + (big ? 1.0 : 0.7) + d * 0.5 + Math.sin(roll * 1.7) * 0.12, z, (big ? 5.2 : 2.6) * (0.8 + d * 0.5), DRAW.smoke + Math.floor(e * SMOKES), full * (big ? 0.8 : 0.55), 0.6]);
+        list.push([x, heightAt(x, z) + (big ? 1.0 : 0.7) + d * 0.5 + Math.sin(roll * 1.7) * 0.12, z, (big ? 5.2 : 2.6) * (0.8 + d * 0.5), DRAW.smoke + Math.floor(e * SMOKES), full * (big ? 0.6 : 0.5) * (0.7 + 0.5 * a), 0.6]);
       }
     });
     // Each musket's own puff, from the men as they were last drawn: out of the muzzle, then hanging in front of the line.
