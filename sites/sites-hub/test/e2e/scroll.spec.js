@@ -1,5 +1,6 @@
 // The front page settles one screen at a time: the list, each site in turn, the foot. This scrolls all the way down and back up with
 // a wheel (laptop) or a finger (phone), gently and hard, and checks every stop. Run `npm run build`, then `npm run e2e`.
+import { loadSites } from '../../scripts/cards.mjs';
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +8,7 @@ import path from 'node:path';
 const ROOT = path.resolve('public');
 const ORIGIN = 'http://hub.test';
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp' };
-const SITES = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+const SITES = loadSites();
 
 test.beforeEach(async ({ page }) => {
   await page.route(`${ORIGIN}/**`, (route) => {

@@ -6,15 +6,17 @@ import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-sy
 import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
-import { readCard, cardsCss } from './cards.mjs';
-// A site with a card.json of its own (scripts/cards.mjs) speaks for itself; data/sites.json covers the rest.
-const cards = JSON.parse(fs.readFileSync('data/sites.json', 'utf8')).map((s) => [s, readCard(s.dir ?? s.host)]);
-const sites = cards.map(([s, c]) => (c ? { ...s, name: c.name, desc: c.desc, art: c.art } : s));
-fs.rmSync('public/art/cards', { recursive: true, force: true });
-fs.mkdirSync('public/art/cards', { recursive: true });
-for (const s of sites) if (s.art) fs.writeFileSync(`public/art/cards/${s.host}.svg`, s.art.svg);
-fs.writeFileSync('public/cards.css', cardsCss(cards.filter(([, c]) => c).map(([s, c]) => [s.host, c])));
-const still = (s) => (s.art ? `/art/cards/${s.host}.svg` : `/art/${s.host}.webp`);
+import { cardsCss, loadSites, placeArt } from './cards.mjs';
+// Which sites, and in what order, from data/sites.json; their words, colours, lettering and art from each site's own card.json.
+const sites = loadSites();
+const placed = placeArt(sites);
+fs.writeFileSync('public/cards.css', cardsCss(sites, placed));
+// The booklet and the panel show the site's own art, so that is also their still picture. The other things have a photograph.
+const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed.get(s.host) : null);
+const still = (s, attrs, alt) => {
+  const own = shows(s);
+  return `<img ${attrs} src="${own?.light ?? `/art/${s.host}.webp`}" width="1200" height="900" alt="${esc(alt)}"`;
+};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
 // One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
@@ -31,8 +33,8 @@ const FACTS = {
   // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
   manuals: () => 'Official manuals, sorted by brand',
   power() {
-    const d = read('sites/power/public/data/inputs.json');
-    return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
+    const line = 'Five parts, in the order the power travels';
+    return fs.readFileSync('../../sites/power/public/index.html', 'utf8').includes(line) ? line : '';
   },
   battles() {
     const ready = BATTLES.filter((b) => b.ready);
@@ -110,8 +112,8 @@ const ART = {
 };
 const section = (s, i) => {
   const f = fact(s);
-  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${s.art ? ` data-art="${still(s)}"` : ''}>
-  <img class="site__art" src="${still(s)}" width="1200" height="900" alt="${esc(s.art ? s.art.alt : ART[s.host] || '')}"${i ? ' loading="lazy"' : ''}>
+  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name" data-thing="${s.thing ?? 'panel'}"${shows(s) ? ` data-art="${shows(s).light}"${shows(s).dark ? ` data-art-dark="${shows(s).dark}"` : ''}${shows(s).motion ? ` data-motion="${shows(s).motion}"` : ''}` : ''}>
+  ${still(s, 'class="site__art"', shows(s) ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
   <div class="site__words">
     <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
     <p class="site__desc">${esc(s.desc)}</p>
@@ -121,7 +123,7 @@ const section = (s, i) => {
 };
 // The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
-const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}"><img class="jump__art" src="${still(s)}" width="1200" height="900" alt=""><span>${esc(s.name)}</span></a></li>`);
+const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}">${still(s, 'class="jump__art"', '')}><span>${esc(s.name)}</span></a></li>`);
 // Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
 const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 

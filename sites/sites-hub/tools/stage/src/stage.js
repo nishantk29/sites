@@ -1,4 +1,4 @@
-// The hub's stage: six things standing on one floor, one per site. Scrolling walks from one to the next; dragging turns it.
+// The hub's stage: one thing for each site, standing on one floor. Scrolling walks from one to the next; dragging turns it.
 // Built into public/stage.js (tools/stage/build.mjs). The page is complete without it: each section has a still picture.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -9,9 +9,11 @@ import { booklet } from './booklet.js';
 import { rotor } from './rotor.js';
 import { games } from './games.js';
 import { battle } from './battle.js';
+import { panel } from './panel.js';
 import { clamp, smooth } from './kit.js';
 
-const MAKE = { receipts: gates, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
+// data/sites.json names the thing for each site; a site without one gets a panel with its own art.
+const MAKE = { gates, train, globe, booklet, rotor, games, battle, panel };
 const GAP = 14;
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
@@ -42,21 +44,36 @@ export async function mount(canvas, sections, { still = false, only = null, show
   for (const [i, el] of sections.entries()) {
     if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
-    // a site's own drawing (its card.json), where the thing shows one; without it the thing draws its own
-    if (el.dataset.art) data.art = await new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = el.dataset.art; });
-    const thing = MAKE[el.dataset.site](data);
+    // a site's own art (its card.json), for the things that show it; without it the thing draws its own
+    const { thing: kind = 'panel', art, artDark, motion } = el.dataset;
+    const load = (src) => new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = src; });
+    if (art) data.art = await load(art);
+    if (artDark) data.artDark = await load(artDark);
+    if (motion && !still) data.motion = await import(motion).catch(() => null);
+    data.mark = getComputedStyle(el).getPropertyValue('--mark').trim() || undefined;
+    const thing = MAKE[kind](data);
     const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
     turn.visible = !only || only === el.dataset.site;
     items.push({ el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) });
   }
   for (const it of items) { it.thing.act(1); it.box.setFromObject(it.thing.group); it.box.getSize(it.size); }
 
+  // The light follows the ground of the site on show: bright on a pale one, lower on a deep one, easing from one to the next.
+  const night = matchMedia('(prefers-color-scheme: dark)');
+  let mood = null, wanted = 0, after = null;
+  const shine = () => {
+    const m = (a, b) => a + (b - a) * mood;
+    renderer.toneMappingExposure = m(1.02, 0.92);
+    scene.environmentIntensity = m(0.62, 0.5);
+    sun.intensity = m(1.7, 1.8); sky.intensity = m(0.35, 0.2); rim.intensity = m(0.9, 2.2);
+    floor.material.opacity = m(0.17, 0.55);
+  };
   const theme = () => {
-    const dark = still ? document.documentElement.dataset.theme === 'dark' : getComputedStyle(canvas).getPropertyValue('--stage-dark').trim() === '1';
-    renderer.toneMappingExposure = dark ? 0.92 : 1.02;
-    scene.environmentIntensity = dark ? 0.5 : 0.62;
-    sun.intensity = dark ? 1.8 : 1.7; sky.intensity = dark ? 0.2 : 0.35; rim.intensity = dark ? 2.2 : 0.9;
-    floor.material.opacity = dark ? 0.55 : 0.17;
+    const { theme: chosen } = document.documentElement.dataset;
+    wanted = still ? +(chosen === 'dark') : +(getComputedStyle(canvas).getPropertyValue('--stage-dark').trim() === '1');
+    if (mood === null) { mood = wanted; shine(); }
+    const dark = chosen ? chosen === 'dark' : !still && night.matches;
+    if (dark !== after) { after = dark; for (const it of items) it.thing.theme?.(dark); }
   };
 
   let W = 0, H = 0, wide = false, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
@@ -126,6 +143,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
     return c.length - 1;
   };
 
+  let playing = null; // the thing whose own picture is moving
   let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
   let drag = null, vel = 0, dirty = true, slow = 0, moved = 0;
   // A machine that cannot keep up draws fewer pixels while things move, and goes sharp again once they stop.
@@ -152,9 +170,13 @@ export async function mount(canvas, sections, { still = false, only = null, show
       // things left behind settle back to their good side and replay when you return
       items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { if (o.turn.rotation.y) stale = true; o.turn.rotation.y = 0; o.age = 0; } });
       if (stale) moving = true;
+      if (mood !== wanted) { mood = Math.abs(wanted - mood) < 0.02 ? wanted : mood + (wanted - mood) * Math.min(1, dt * 6); shine(); moving = true; }
+      const front = Math.abs(at - i) < 0.3 ? it : null;
+      if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
+      if (playing?.thing.live?.()) moving = true;
       pace(gap, moving, now);
-      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; } }
-    }
+      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; theme(); dirty = true; } }
+    } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);
   };
 
@@ -170,7 +192,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   resize(); at = where();
   addEventListener('resize', () => { resize(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
+  night.addEventListener('change', () => { theme(); dirty = true; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(canvas);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; document.documentElement.classList.remove('has-stage'); });
   // drag sideways to turn the thing in front of you; up and down still scrolls the page
@@ -179,7 +201,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
   draw(at);
   requestAnimationFrame(tick);
-  document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site;
+  document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site; theme();
 
   // Draw each of the others once, into a single pixel, so none of them stops the page the first time it is scrolled to.
   // The real view is drawn again in the same task, so the pixel is never seen.

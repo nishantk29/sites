@@ -69,34 +69,34 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>
 <div class="walk__sites">
-<section class="site site--receipts" id="receipts" data-site="receipts" aria-labelledby="receipts-name">
+<section class="site site--receipts" id="receipts" data-site="receipts" aria-labelledby="receipts-name" data-thing="gates">
   <img class="site__art" src="/art/receipts.webp" width="1200" height="900" alt="A block of yellow land with a blue river winding down it through four pairs of red gates, all open.">
   <div class="site__words">
     <h2 class="site__name" id="receipts-name">Upstream</h2>
-    <p class="site__desc">Shows who decides what in New York City, and what each of the mayor’s plans would take.</p>
+    <p class="site__desc">A guide to who decides what in New York, and what the mayor’s plans would take.</p>
     <p class="site__fact">26 plans and 17 parts of government, each with its sources</p>
-    <a class="go" href="https://receipts.hatethespurs.com/" data-name="Upstream" data-desc="Shows who decides what in New York City, and what each of the mayor’s plans would take.">Open Upstream</a>
+    <a class="go" href="https://receipts.hatethespurs.com/" data-name="Upstream" data-desc="A guide to who decides what in New York, and what the mayor’s plans would take.">Open Upstream</a>
   </div>
 </section>
-<section class="site site--nyctrains" id="nyctrains" data-site="nyctrains" aria-labelledby="nyctrains-name">
+<section class="site site--nyctrains" id="nyctrains" data-site="nyctrains" aria-labelledby="nyctrains-name" data-thing="train">
   <img class="site__art" src="/art/nyctrains.webp" width="1200" height="900" alt="A stainless steel 7 train car on a length of track, lights on." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="nyctrains-name">NYC Trains</h2>
-    <p class="site__desc">Shows the next trains at the stations you save, for the subway, LIRR and PATH.</p>
+    <p class="site__desc">Live arrival times for the subway, LIRR and PATH stations you save.</p>
     <p class="site__fact">600 stations on the subway, LIRR and PATH</p>
-    <a class="go" href="https://nyctrains.hatethespurs.com/" data-name="NYC Trains" data-desc="Shows the next trains at the stations you save, for the subway, LIRR and PATH.">Open NYC Trains</a>
+    <a class="go" href="https://nyctrains.hatethespurs.com/" data-name="NYC Trains" data-desc="Live arrival times for the subway, LIRR and PATH stations you save.">Open NYC Trains</a>
   </div>
 </section>
-<section class="site site--reelmap" id="reelmap" data-site="reelmap" aria-labelledby="reelmap-name">
+<section class="site site--reelmap" id="reelmap" data-site="reelmap" aria-labelledby="reelmap-name" data-thing="globe">
   <img class="site__art" src="/art/reelmap.webp" width="1200" height="900" alt="A globe on a brass stand with a loop of film around it." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="reelmap-name">Reelmap</h2>
-    <p class="site__desc">Watch any show with the streaming subscriptions and VPN you already have.</p>
-    <a class="go" href="https://reelmap.hatethespurs.com/" data-name="Reelmap" data-desc="Watch any show with the streaming subscriptions and VPN you already have.">Open Reelmap</a>
+    <p class="site__desc">Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.</p>
+    <a class="go" href="https://reelmap.hatethespurs.com/" data-name="Reelmap" data-desc="Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.">Open Reelmap</a>
   </div>
 </section>
-<section class="site site--manuals" id="manuals" data-site="manuals" aria-labelledby="manuals-name" data-art="/art/cards/manuals.svg">
-  <img class="site__art" src="/art/cards/manuals.svg" width="1200" height="900" alt="An ink drawing from the Manuals site." loading="lazy">
+<section class="site site--manuals" id="manuals" data-site="manuals" aria-labelledby="manuals-name" data-thing="booklet" data-art="/art/cards/manuals.svg">
+  <img class="site__art" src="/art/cards/manuals.svg" width="1200" height="900" alt="An ink drawing of a camera with its lens taken apart." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="manuals-name">Manuals</h2>
     <p class="site__desc">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
@@ -104,31 +104,31 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <a class="go" href="https://manuals.hatethespurs.com/" data-name="Manuals" data-desc="Type a brand or model. You get the maker's own PDF, saved with a name you can find later.">Open Manuals</a>
   </div>
 </section>
-<section class="site site--power" id="power" data-site="power" aria-labelledby="power-name">
+<section class="site site--power" id="power" data-site="power" aria-labelledby="power-name" data-thing="rotor">
   <img class="site__art" src="/art/power.webp" width="1200" height="900" alt="The rotor of a gas turbine on two bearings, with rows of steel and copper blades." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="power-name">Power</h2>
     <p class="site__desc">How the power system works, from the plant to your plug.</p>
-    <p class="site__fact">7 plant types, costs last checked 13 Dec 2026</p>
+    <p class="site__fact">Five parts, in the order the power travels</p>
     <a class="go" href="https://power.hatethespurs.com/" data-name="Power" data-desc="How the power system works, from the plant to your plug.">Open Power</a>
   </div>
 </section>
-<section class="site site--gamenight" id="gamenight" data-site="gamenight" aria-labelledby="gamenight-name">
+<section class="site site--gamenight" id="gamenight" data-site="gamenight" aria-labelledby="gamenight-name" data-thing="games">
   <img class="site__art" src="/art/gamenight.webp" width="1200" height="900" alt="A fanned hand of cards with two dice and stacks of chips." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="gamenight-name">Game Night</h2>
-    <p class="site__desc">Party games for people in the same room. Most run on one phone passed around.</p>
+    <p class="site__desc">Games to play together in the same room, most on one phone, all working offline.</p>
     <p class="site__fact">17 games, from Mafia Night to Cribbage</p>
-    <a class="go" href="https://gamenight.hatethespurs.com/" data-name="Game Night" data-desc="Party games for people in the same room. Most run on one phone passed around.">Open Game Night</a>
+    <a class="go" href="https://gamenight.hatethespurs.com/" data-name="Game Night" data-desc="Games to play together in the same room, most on one phone, all working offline.">Open Game Night</a>
   </div>
 </section>
-<section class="site site--battles" id="battles" data-site="battles" aria-labelledby="battles-name">
+<section class="site site--battles" id="battles" data-site="battles" aria-labelledby="battles-name" data-thing="battle">
   <img class="site__art" src="/art/battles.webp" width="1200" height="900" alt="Two armies of small pieces, one closing round the other in a crescent." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="battles-name">Battles</h2>
-    <p class="site__desc">Ten famous battles as moving pictures, each drawn in the art of its own place and time.</p>
+    <p class="site__desc">Ten famous fights, and the move that won each one.</p>
     <p class="site__fact">10 battles, from 216 BC to 1942</p>
-    <a class="go" href="https://battles.hatethespurs.com/" data-name="Battles" data-desc="Ten famous battles as moving pictures, each drawn in the art of its own place and time.">Open Battles</a>
+    <a class="go" href="https://battles.hatethespurs.com/" data-name="Battles" data-desc="Ten famous fights, and the move that won each one.">Open Battles</a>
   </div>
 </section>
 </div>

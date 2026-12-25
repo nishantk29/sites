@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { loadSites } from '../scripts/cards.mjs';
 
-const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+const sites = loadSites();
 const html = fs.readFileSync('public/index.html', 'utf8');
 
 test('every site has a host, a name and a description, with no duplicate hosts', () => {
@@ -140,4 +141,19 @@ test('Upstream says how many plans and parts of government its guide holds, and 
 test('the Manuals line carries no typed number: the library size comes from Manuals when the page is open', () => {
   assert.match(html, /<p class="site__fact">Official manuals, sorted by brand<\/p>/);
   assert.match(fs.readFileSync('public/pick.js', 'utf8'), /manuals\.hatethespurs\.com\/count\.json/);
+});
+
+test('data/sites.json holds no words or colours: those come from each site, so they cannot go stale here', () => {
+  for (const s of JSON.parse(fs.readFileSync('data/sites.json', 'utf8'))) for (const k of ['name', 'desc', 'tint', 'art']) assert.equal(s[k], undefined, `${s.host}: ${k} belongs in its card.json`);
+  assert.doesNotMatch(fs.readFileSync('public/site.css', 'utf8'), /--t-|\.site--/, 'no site is styled by hand in site.css');
+});
+
+test('every site wears its own ground, ink and lettering, in light and in dark', () => {
+  const css = fs.readFileSync('public/cards.css', 'utf8');
+  for (const s of sites) {
+    for (const mode of ['light', 'dark']) assert.ok(css.includes(`--t-${s.host}:${s[mode].tint};--i-${s.host}:${s[mode].ink};`), `${s.host}, ${mode}`);
+    if (s.font) assert.ok(css.includes(`.site--${s.host} .site__name{font-family:`), `${s.host}: run node tools/names.mjs`);
+    if (s.font?.file) assert.ok(fs.statSync(`public/fonts/names/${s.host}.woff2`).size < 6000, `${s.host}: only the letters of its name`);
+  }
+  assert.match(html, /<link rel="stylesheet" href="\/cards\.css">/);
 });

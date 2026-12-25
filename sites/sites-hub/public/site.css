@@ -9,26 +9,13 @@
 h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
 h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
-/* Ground, ink, and one tint and one mark colour per site. */
-:root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0;
-  --t-receipts:#ffcb47;--m-receipts:#1b2a8f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
-  --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94;--t-battles:#ffd3b8;--m-battles:#8a2f00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
-  --t-receipts:#2e1c00;--m-receipts:#ffb74a;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
-  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}}
-:root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
-  --t-receipts:#2e1c00;--m-receipts:#ffb74a;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
-  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}
-.site--receipts,.jump--receipts,.tick--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
-.site--nyctrains,.jump--nyctrains,.tick--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
-.site--reelmap,.jump--reelmap,.tick--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
-.site--manuals,.jump--manuals,.tick--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
-.site--power,.jump--power,.tick--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
-.site--gamenight,.jump--gamenight,.tick--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
-.site--battles,.jump--battles,.tick--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
+/* The homepage's own ground and ink. Each site's ground, ink, mark and lettering come from the site itself: cards.css. */
+:root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}}
+:root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}
 
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
-.site{box-sizing:border-box}
+.site{box-sizing:border-box;color:var(--ink)}
 
 /* The top and the foot are one deep shade, light ink on it in both modes: the logo and name, and one menu button. */
 .nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
@@ -114,7 +101,9 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .has-stage #stage:active{cursor:grabbing}
 .has-stage .where{grid-area:1/1;align-self:end;margin-top:0}
 .has-stage .walk__sites{grid-area:1/1;position:relative;min-width:0;pointer-events:none}
-.has-stage .site{align-content:end;background:transparent}
+/* The ground behind the words is the site on show, so on the way from one to the next the words wear its ink too. */
+.has-stage .site{align-content:end;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
+.has-stage .site__words>*{transition:color .5s ease}
 .has-stage .site__art{display:none}
 /* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
    that scroll up go behind it and never over the picture. */
@@ -164,7 +153,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
    thin rule in the seven sites' colours. */
 .nk-foot{border:0;margin-top:0}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
-.nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 1' preserveAspectRatio='none'%3E%3Cpath fill='%23ff6b7f' d='M0 0h1v1H0z'/%3E%3Cpath fill='%236ea0ff' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233fd0d6' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e0b13f' d='M3 0h1v1H3z'/%3E%3Cpath fill='%234fd29a' d='M4 0h1v1H4z'/%3E%3Cpath fill='%23c08bff' d='M5 0h1v1H5z'/%3E%3Cpath fill='%23ffab73' d='M6 0h1v1H6z'/%3E%3C/svg%3E") 0 0 / 100% 100%}
+.nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:0 0 / 100% 100%}
 .nk-foot a{color:inherit}
 /* COYG under the colour line on the home page: three-line Art Deco letters, centred, in room taken from the padding, so the foot
    is no taller and the last site still shares its screen. */
