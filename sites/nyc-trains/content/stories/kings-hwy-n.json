@@ -1,0 +1,58 @@
+{
+ "id": "sub:N08",
+ "story": [
+  [
+   "The name",
+   "Kings Highway began as a Native American trail. In colonial times people called many public roads a king’s highway, and this one got the words as its own name in 1704. For the next hundred years many people went on calling it just the lane or the road.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Soldiers in the night",
+   "On the night of August 26, 1776, the British general Charles Cornwallis quietly led troops along a stretch of Kings Highway east of here. They wanted to get around George Washington’s army without being seen. The Battle of Brooklyn followed, and the Americans lost badly.",
+   [
+    "liberty",
+    "parks"
+   ]
+  ],
+  [
+   "Below the backyards",
+   "The station opened on June 22, 1915, in a long trench dug below street level. Backyards reach over the edge, and the platforms are tucked underneath. The two tracks in the middle were built for express trains but are hardly ever used.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Closed for repairs",
+   "The platforms were rebuilt one side at a time. The Manhattan side closed in January 2016 and the Coney Island side reopened in October 2018. Workers also repaired the 1915 station houses, the small buildings at the street.",
+   [
+    "wiki",
+    "mass"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Kings Highway Malls historical sign",
+   "https://www.nycgovparks.org/parks/kings-highway-malls/history"
+  ],
+  "liberty": [
+   "The Liberty Trail, Battle of Brooklyn",
+   "https://thelibertytrail.org/travel-inspirations/tours/battle-brooklyn"
+  ],
+  "wiki": [
+   "Wikipedia, Kings Highway station (Sea Beach Line)",
+   "https://en.wikipedia.org/wiki/Kings_Highway_station_(BMT_Sea_Beach_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Kings Highway (N)",
+   "http://www.subwaynut.com/bmt/kings_hwyn/index.php"
+  ],
+  "mass": [
+   "Mass Transit, on the Sea Beach Line renovations, 2017",
+   "https://www.masstransitmag.com/technology/facilities/shelters-stations-fixtures-parking-lighting/press-release/12351784/metropolitan-transportation-authority-ny-mta-mta-n-stations-on-sea-beach-line-enter-final-phase-of-3957-million-renovations"
+  ]
+ }
+}

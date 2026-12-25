@@ -1,0 +1,50 @@
+{
+ "id": "sub:B15",
+ "story": [
+  [
+   "Cheers for the first train",
+   "The first train on this elevated line came through on June 24, 1916. The driver kept blowing his whistle all the way to 62nd Street. People waved flags in the street, and houses along the way were decorated. Borough Park held a parade, then a banquet that night.",
+   [
+    "era",
+    "wiki"
+   ]
+  ],
+  [
+   "Steam on the avenue",
+   "Trains ran along New Utrecht Avenue long before the tracks went up in the air. Charles Godfrey Gunther, who had been mayor of New York, built a steam railroad here in the 1860s. It ran from Green-Wood Cemetery to Bath Beach. It switched to electric power in 1893.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The famous chase",
+   "The car chase in the 1971 film The French Connection was shot under this same line, farther along the route. A detective races his car beneath the tracks to keep up with a hijacked train above. The chase ends on the stairs of a station on New Utrecht Avenue.",
+   [
+    "fny2",
+    "wiki2"
+   ]
+  ]
+ ],
+ "sources": {
+  "era": [
+   "Electric Railroaders’ Association, Bulletin, February 2002",
+   "https://erausa.org/pdf/bulletin/2000s/2002/2002-02-bulletin.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 55th Street station",
+   "https://en.wikipedia.org/wiki/55th_Street_station"
+  ],
+  "fny": [
+   "Forgotten New York, New Utrecht Avenue, 2016",
+   "https://forgotten-ny.com/2016/01/new-utrecht-avenue-borough-park"
+  ],
+  "fny2": [
+   "Forgotten New York, New Utrecht Avenue, Part 2, 2016",
+   "https://forgotten-ny.com/2016/09/new-utrecht-avenue-brooklyn-part-2"
+  ],
+  "wiki2": [
+   "Wikipedia, BMT West End Line",
+   "https://en.wikipedia.org/wiki/BMT_West_End_Line"
+  ]
+ }
+}

@@ -8,7 +8,7 @@
 .ft-grid--solo{grid-template-rows:1fr auto;grid-template-areas:"felt" "dock"}
 
 /* the table: full width, and each player's card lies where they sit */
-.ft-felt{grid-area:felt;--ft-ink:#F4F7FF;--ft-felt:color-mix(in srgb,var(--f-accent) 26%,var(--f-band));background:var(--ft-felt);color:var(--ft-ink);box-shadow:0 0 0 100vmax var(--ft-felt);clip-path:inset(0 -100vmax);display:grid;align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s3) 0;min-width:0}
+.ft-felt{grid-area:felt;--ft-ink:#F4F7FF;--ft-felt:var(--ft-cloth,color-mix(in srgb,var(--f-accent) 26%,var(--f-band)));position:relative;isolation:isolate;background:var(--ft-felt);color:var(--ft-ink);box-shadow:0 0 0 100vmax var(--ft-felt);clip-path:inset(0 -100vmax);display:grid;align-content:center;justify-items:center;gap:var(--f-s2);padding:var(--f-s3) 0;min-width:0}
 .ft-places{display:grid;width:100%;max-width:36rem;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:". n ." "w n e" "w s e" ". s .";column-gap:var(--f-s3);row-gap:var(--f-s2)}
 .ft-place{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s1);min-width:0;text-align:center}
 .ft-place--n{grid-area:n}
@@ -29,6 +29,8 @@
   .ft-felt--bare .ft-places{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"w n e s";column-gap:var(--f-s1)}
   .ft-felt--bare .ft-place{justify-self:stretch}
 }
+/* the game's own mark, woven into the cloth in nearly the same colour */
+.ft-felt::before{content:"";position:absolute;z-index:-1;inset:var(--f-s3) 0;margin:auto;max-width:44rem;background:color-mix(in srgb,var(--ft-ink) 6%,transparent);-webkit-mask:var(--ft-mark,none) center / contain no-repeat;mask:var(--ft-mark,linear-gradient(transparent,transparent)) center / contain no-repeat;pointer-events:none}
 /* inside the table the ink turns light, so buttons on it read in both shades */
 .ft-felt{--f-ink:var(--ft-ink);--f-bg:var(--ft-felt)}
 .ft-note{margin:0;font-size:15px;line-height:1.3;min-height:1.3em;text-align:center}
@@ -44,9 +46,14 @@
 @media (min-width:48rem) and (min-height:44rem){
   .screen.ft-screen{--ft-tw:80px}
 }
-@media (min-width:48rem) and (min-height:64rem){
-  .screen.ft-screen{--ft-tw:112px}
-  .ft-places{row-gap:var(--f-s4);column-gap:var(--f-s6)}
+@media (min-width:48rem) and (min-height:60rem){
+  .screen.ft-screen{--ft-tw:136px}
+  .ft-places{max-width:46rem;row-gap:var(--f-s4);column-gap:var(--f-s5)}
+  .ft-who__name{font-size:22px}
+  .ft-who__meta,.ft-note{font-size:17px}
+  .ft-note--big{font-size:22px}
+  .ft-dock{max-width:none;gap:var(--f-s3)}
+  .screen.ft-screen{max-width:64rem}
 }
 @media (min-width:64rem) and (min-height:40rem){
   .screen.ft-screen{max-width:80rem}
@@ -83,3 +90,101 @@
 
 /* the button that carries the game on stays on screen while a long score or setup screen scrolls under it */
 .ft-pin{position:sticky;bottom:0;z-index:5;display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}
+
+/* A game whose table comes first: the cloth starts right under the top bar, with no pale strip between. */
+.screen.ft-screen:has(.ft-grid--solo){padding-top:0}
+@media (min-width:64rem) and (min-height:40rem){.screen.ft-screen:has(.ft-grid--solo){padding-top:var(--f-s3)}}
+.ft-screen > :empty{display:none}
+
+/* The cards (faces.js draws the pictures). The corner index sits in the strip that stays uncovered in a hand; the picture shows
+   on a card nothing covers. Shades: --fc-robe, --fc-trim and --fc-face are the court cards' colours, from the game's own two. */
+.ct-card.ct-face{container-type:inline-size;--fc-robe:var(--f-band);--fc-trim:var(--f-accent);--fc-face:color-mix(in srgb,var(--f-accent) 24%,#FFFFFF);padding:var(--f-s1);border:0;border-radius:7px;outline:1px solid color-mix(in srgb,var(--f-band) 26%,#FFFFFF);outline-offset:-1px;overflow:hidden;transition:none}
+.ct-face .ct-card__corner{position:relative;align-items:center;width:max(24px,30cqi);row-gap:calc(var(--f-s1) / 2)}
+.ct-face .ct-card__corner--bottom,.ct-face > [class$="-pip"]{display:none!important}
+.ct-face .ct-card__rank{font-size:20px;line-height:1;letter-spacing:-.04em}
+@container (min-width:84px){.ct-face .ct-card__rank{font-size:28px}}
+@container (min-width:112px){.ct-face .ct-card__rank{font-size:40px}}
+.ct-face .ct-card__suit{display:block;line-height:0}
+.ct-suit{display:block;width:clamp(15px,22cqi,28px);height:clamp(15px,22cqi,28px);fill:currentColor}
+.ct-art{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;pointer-events:none}
+.ct-hand .ct-face:not(.ct-face--open) .ct-art{display:none}
+/* A hand holds up to thirteen cards of one width, so arcHand names that width (inside the padding) once instead of the browser measuring each card. */
+.ct-hand .ct-card.ct-face{container-type:normal}
+.ct-hand .ct-face .ct-card__corner{width:max(24px,calc(var(--ct-w,48px) * .3))}
+.ct-hand .ct-suit{width:clamp(15px,calc(var(--ct-w,48px) * .22),28px);height:clamp(15px,calc(var(--ct-w,48px) * .22),28px)}
+.ct-hand--l .ct-face .ct-card__rank{font-size:28px}
+.ct-hand--xl .ct-face .ct-card__rank{font-size:40px}
+.fc-all{display:none}
+@container (min-width:60px){.fc-all{display:inline}.fc-one{display:none}}
+@container (max-width:44px){.fc-court{display:none}}
+.ct-hand--s .fc-court{display:none}
+.fc-a{fill:var(--fc-robe)}.fc-b{fill:var(--fc-trim)}.fc-s{fill:var(--fc-face)}.fc-k{fill:#1B1A17}
+.ct-sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* a small phone: a second row of cards lies over the foot of the first, as in a held hand, so the button stays in view */
+@media (max-height:44rem) and (max-width:47.99rem){
+  .ct-hand{--ct-gap:-25;--ct-lift:4px}
+  .screen.ft-screen{--ft-tw:36px}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:40rem){
+  .ct-hand{--ct-gap:-25;--ct-lift:4px}
+}
+/* a tall phone in Safari still loses its foot to the bars: the table cards give way before the button does */
+@media (min-height:44rem) and (max-height:56rem) and (max-width:47.99rem){
+  .screen.ft-screen{--ft-tw:52px;gap:var(--f-s2);padding-block:var(--f-s2)}
+  .ft-grid{gap:var(--f-s2)}
+  .ft-felt{padding:var(--f-s2) 0;gap:var(--f-s1)}
+  .ft-places{row-gap:var(--f-s1)}
+  .ct-hand{--ct-gap:2}
+}
+/* a laptop screen is wide but not tall: smaller table cards, so the button stays in view */
+@media (min-width:64rem) and (min-height:40rem) and (max-height:52rem){
+  .screen.ft-screen{--ft-tw:62px;padding-bottom:var(--f-s3)}
+  .ft-felt{padding:var(--f-s2) 0;gap:var(--f-s1)}
+}
+
+/* the back: the game's own colours in a woven lattice, inside a white edge */
+.ct-card.ct-card--back.ct-card--static{background:var(--f-band);border:4px solid #FFFFFF;border-radius:7px;outline:1px solid color-mix(in srgb,var(--f-band) 26%,#FFFFFF);outline-offset:-1px;overflow:hidden}
+.ct-card.ct-card--back::before{content:"";position:absolute;inset:0;background:var(--f-accent);-webkit-mask:var(--ct-lattice) center / 14px 21px;mask:var(--ct-lattice) center / 14px 21px}
+.ct-card{--ct-lattice:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 21'%3E%3Cpath d='M7 0 14 10.5 7 21 0 10.5Z' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Cpath d='M7 7 9.3 10.5 7 14 4.7 10.5Z'/%3E%3C/svg%3E")}
+
+/* a picked card stands out of the hand; a card you cannot play now rests in the shade */
+.ct-hand .ct-card.ct-card--selected.ct-card--selected{transform:none;translate:0 calc(var(--ct-lift,14px) * -1);outline:3px solid var(--f-band);outline-offset:-3px;border:0;--ct-face:color-mix(in srgb,var(--f-accent) 30%,#FFFFFF)}
+
+/* a button that has to wait: a quiet solid shape, plainly off, never a dashed frame */
+.f-std main .f-btn.f-btn.f-btn:disabled{background:color-mix(in srgb,var(--f-ink) 8%,transparent);border-color:transparent;border-style:solid;color:color-mix(in srgb,var(--f-ink) 72%,var(--f-bg))}
+
+/* Setup, the curtain and the scores wear the table too. */
+@media (min-height:46rem){
+  .ft-setup::before{content:"";flex:none;height:18svh;margin:calc(var(--f-s5) * -1) 0 var(--f-s2);background:var(--f-band) url(/art/table.webp) center / auto 86% no-repeat;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax)}
+}
+@media (min-width:48rem) and (min-height:60rem){.ft-setup::before{height:42svh;margin-bottom:var(--f-s5)}}
+/* a laptop: the picture fills the left half, the choices sit beside it */
+@media (min-width:64rem) and (min-height:32rem) and (orientation:landscape){
+  .screen.ft-setup{position:relative;max-width:none;justify-content:center;padding:var(--f-s5) var(--f-s7) var(--f-s5) calc(50% + var(--f-s7))}
+  .ft-setup > *{width:100%;max-width:36rem;margin-inline:0}
+  .ft-setup::before{content:"";position:absolute;inset:0 50% 0 0;height:auto;margin:0;background:var(--f-band) url(/art/table.webp) center / 84% auto no-repeat;box-shadow:none;clip-path:none}
+  .ft-setup .ft-pin{position:static;padding:0}
+}
+
+.ft-curtain{--ft-ink:#F4F7FF;--ft-felt:var(--ft-cloth,color-mix(in srgb,var(--f-accent) 26%,var(--f-band)));background:var(--ft-felt);color:var(--ft-ink);box-shadow:0 0 0 100vmax var(--ft-felt);clip-path:inset(0 -100vmax)}
+.ft-curtain > *{--f-ink:var(--ft-ink);--f-bg:var(--ft-felt);color:var(--ft-ink)}
+.ft-curtain__cards{position:relative;width:104px;height:156px;margin-bottom:var(--f-s4)}
+.ft-curtain__cards .ct-card{inset:0;width:100%;height:100%;transform-origin:50% 100%}
+.ft-curtain__cards .ct-card:first-child{rotate:-11deg}
+.ft-curtain__cards .ct-card:last-child{rotate:11deg}
+@media (max-height:36rem){.ft-curtain__cards{width:64px;height:96px;margin-bottom:var(--f-s2)}}
+
+/* a choice that does not apply is not there */
+.ft-setup [hidden]{display:none!important}
+
+/* the result: who won, on the table's colour, then the scores */
+.ft-headline{--ft-ink:#F4F7FF;--ft-felt:var(--ft-cloth,color-mix(in srgb,var(--f-accent) 26%,var(--f-band)));--f-ink:var(--ft-ink);--f-bg:var(--ft-felt);position:relative;isolation:isolate;display:grid;gap:var(--f-s2);justify-items:center;text-align:center;padding:var(--f-s6) 0;background:var(--ft-felt);color:var(--ft-ink);box-shadow:0 0 0 100vmax var(--ft-felt);clip-path:inset(0 -100vmax)}
+.ft-headline::before{content:"";position:absolute;z-index:-1;inset:var(--f-s2) 0;background:color-mix(in srgb,var(--ft-ink) 7%,transparent);-webkit-mask:var(--ft-mark) center / contain no-repeat;mask:var(--ft-mark) center / contain no-repeat}
+.ft-headline > *{margin:0;max-width:40rem;color:var(--ft-ink)}
+.ft-headline h1{font-size:28px;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+@media (min-width:48rem) and (min-height:40rem){.ft-headline h1{font-size:64px}}
+@media (max-height:40rem){.ft-headline{padding:var(--f-s4) 0}}
+.f-std main.screen:has(> .ft-headline){padding-top:0}
+main > :not(.ft-headline):has(+ .ft-headline):empty{display:none}
+@media (min-width:48rem) and (min-height:60rem){.ft-headline{padding:calc(var(--f-s8) * 1.5) 0;margin-bottom:var(--f-s5)}}

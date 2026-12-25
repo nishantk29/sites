@@ -1,0 +1,41 @@
+{
+ "id": "sub:B18",
+ "story": [
+  [
+   "A railroad to the beach",
+   "This route is older than the subway. A company formed in 1862 ran steam trains along New Utrecht Avenue on the way to Coney Island. A street-level stop opened at 79th Street in 1903. It became a trolley stop in 1916, when the elevated line took over.",
+   [
+    "surface",
+    "wiki"
+   ]
+  ],
+  [
+   "Half open",
+   "The elevated station opened on June 24, 1916. At first the stretch between 62nd Street and 18th Avenue, which includes this stop, had only one track working. The second track came into use on July 8.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Lace in the windows",
+   "The bright glass panels are based on old lace doilies, which mean a lot to Italian American families in Bensonhurst. Susanna Starr made them in 2012 and called the work A Continuous Thread. A poem by Susan B. Auld goes with it.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "surface": [
+   "Wikipedia, West End Line (Brooklyn surface)",
+   "https://en.wikipedia.org/wiki/West_End_Line_(Brooklyn_surface)"
+  ],
+  "wiki": [
+   "Wikipedia, 79th Street station (BMT West End Line)",
+   "https://en.wikipedia.org/wiki/79th_Street_station_(BMT_West_End_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, A Continuous Thread",
+   "https://mta.info/agency/arts-design/collection/a-continuous-thread"
+  ]
+ }
+}

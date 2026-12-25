@@ -1,0 +1,97 @@
+// What floats: the war galley with its banks of oars, the small boats, the wake behind them, and the gulls.
+// Everything is one unit long with its bow to -z, and is scaled when it is drawn.
+import { BRONZE, CREAM, DARK, GOLD, LINEN, Mesh, RED, SKIN, WOOD, hex } from './shapes.js';
+
+const PLANK = hex('#b58a57'), PLANK2 = hex('#a0754a'), SAIL = hex('#f1e6ca'), STRIPE = hex('#5b7c93');
+
+function sail(m, mast, low, high, foot, bands, fine) {
+  const N = fine ? 7 : 4, R = 3, mix = (p, q, u) => p.map((n, c) => n + (q[c] - n) * u);
+  const yard = (k) => mix(low, high, k), hem = (k) => mix([low[0], low[1] - 0.05, low[2] + 0.03], foot, k ** 0.9);
+  m.style(WOOD).bar([0, 0.06, mast], [0, low[1] + (high[1] - low[1]) * 0.62, mast + 0.01], 0.02).bar(low, high, 0.017, 0.017, 0.6);
+  for (let i = 0; i < N; i++) {
+    const a = i / N, b = (i + 1) / N;
+    m.style(bands[i % bands.length], bands[i % bands.length] === STRIPE ? 1 : 0, 4); // a stripe takes the hull's colour, so it says whose ship it is
+    for (let j = 0; j < R; j++) {
+      const c = (k, v) => mix(yard(k), hem(k), v), u = j / R, v = (j + 1) / R, belly = (k, w) => Math.sin(k * Math.PI) ** 0.7 * Math.sin(w * Math.PI * 0.82);
+      // aux carries the drop along the sail and its belly in one number: whole part is the drop in thirds.
+      m.quad(c(a, u), c(b, u), c(b, v), c(a, v), [j + belly(a, u) * 0.5, j + belly(b, u) * 0.5, j + 1 + belly(b, v) * 0.5, j + 1 + belly(a, v) * 0.5]);
+    }
+  }
+}
+
+export function galley(fine) {
+  const m = new Mesh(), S = fine ? 12 : 6;
+  const half = (k) => 0.074 * Math.sin(Math.PI * Math.min(1, 0.1 + k * 0.94)) ** 0.55, deck = (k) => 0.075 + 0.085 * k ** 6 + 0.018 * (1 - k) ** 3, at = (k, x, y) => [x, y, -0.44 + k * 0.94];
+  for (let i = 0; i < S; i++) {
+    const a = i / S, b = (i + 1) / S, wa = half(a), wb = half(b), da = deck(a), db = deck(b);
+    for (const s of [-1, 1]) {
+      const f = (p, q, r, t, x) => (s > 0 ? m.quad(p, q, r, t, x) : m.quad(t, r, q, p, x));
+      m.style(RED, 1); f(at(b, s * wb, db), at(a, s * wa, da), at(a, s * wa * 0.5, -0.03), at(b, s * wb * 0.5, -0.03));
+      m.style(GOLD); f(at(b, s * wb * 1.1, db + 0.012), at(a, s * wa * 1.1, da + 0.012), at(a, s * wa * 1.02, da - 0.008), at(b, s * wb * 1.02, db - 0.008));
+    }
+    m.style(i % 2 ? PLANK : PLANK2).quad(at(a, -wa, da), at(b, -wb, db), at(b, wb, db), at(a, wa, da));
+  }
+  // The rowing frame that stands out over the water on both sides, and the gangway down the middle.
+  for (const s of [-1, 1]) m.style(PLANK2).bar([s * 0.088, 0.1, -0.31], [s * 0.088, 0.1, 0.3], 0.02, 0.022);
+  m.style(PLANK).bar([0, 0.105, -0.3], [0, 0.105, 0.3], 0.026, 0.03);
+  m.style(GOLD).bar([0, 0.09, -0.42], [0, 0.105, -0.64], 0.035, 0.026, 0.15); // the spur
+  m.style(PLANK2).box(0, 0.09, -0.355, 0.115, 0.045, 0.09); m.style(BRONZE); // the fighting deck at the bow, guns under it
+  for (const x of fine ? [-0.035, 0, 0.035] : [0]) m.bar([x, 0.108, -0.38], [x, 0.112, -0.46], 0.018);
+  // Oars pull together: aux is how far along the oar a corner is.
+  const oars = fine ? 15 : 9;
+  for (let i = 0; i < oars; i++) for (const s of [-1, 1]) {
+    const z = -0.285 + (i * 0.56) / (oars - 1), w = fine ? 0.005 : 0.008, a = [s * 0.05, 0.125, z], b = [s * 0.235, 0.03, z + 0.01], c = [s * 0.285, 0.004, z + 0.012];
+    m.style(hex('#e2c891'), 0, 1).quad([a[0], a[1], a[2] - w], [b[0], b[1], b[2] - w], [b[0], b[1], b[2] + w], [a[0], a[1], a[2] + w], [0.1, 0.8, 0.8, 0.1]);
+    m.quad([b[0], b[1], b[2] - w], [c[0], c[1], c[2] - w * 2.6], [c[0], c[1], c[2] + w * 2.6], [b[0], b[1], b[2] + w], [0.8, 1, 1, 0.8]);
+    if (fine) { // the bench of rowers, who lean with the oar
+      const x = s * 0.034; m.style(SKIN, 0, 6, 1).turned(x, z + 0.012, [[0.085, 0.014], [0.13, 0.017], [0.142, 0.007]], 4); m.style(i % 3 ? CREAM : RED, 0, 6, 1).turned(x, z + 0.012, [[0.142, 0.01], [0.165, 0.004]], 4);
+    }
+  }
+  // The stern: a carved house under a striped awning, three lanterns, the ensign.
+  const hoop = (k, r) => Array.from({ length: 6 }, (_, i) => { const a = (i / 5) * Math.PI; return [Math.cos(a) * 0.066, 0.12 + Math.sin(a) * r, k]; }), R = fine ? 5 : 2;
+  for (let j = 0; j < R; j++) { const p = hoop(0.29 + (j * 0.19) / R, 0.085 - j * 0.004), q = hoop(0.29 + ((j + 1) * 0.19) / R, 0.081 - j * 0.004); m.style(j % 2 ? CREAM : RED, j % 2 ? 0 : 2); for (let i = 0; i < 5; i++) m.quad(p[i], p[i + 1], q[i + 1], q[i]); }
+  m.style(GOLD).bar([0, 0.14, 0.47], [0, 0.23, 0.55], 0.075, 0.03, 0.7); for (const x of fine ? [-0.03, 0, 0.03] : [0]) m.style(GOLD).turned(x, 0.545, [[0.23, 0.006], [0.25, 0.013], [0.275, 0.004]], 5);
+  sail(m, -0.1, [0, 0.24, -0.43], [0, 0.86, 0.13], [0, 0.2, 0.16], fine ? [SAIL, SAIL, SAIL, STRIPE] : [SAIL, STRIPE, SAIL, SAIL], fine);
+  if (fine) sail(m, 0.17, [0, 0.22, 0.02], [0, 0.6, 0.34], [0, 0.22, 0.36], [SAIL, STRIPE, SAIL, SAIL], false);
+  m.style(RED, 2, 2).flag(0, 0.62, -0.1, 0.4, 0.05, [RED], 0.85); // the long pennant
+  m.style(WOOD).bar([0, 0.1, 0.5], [0, 0.4, 0.53], 0.011); m.style(RED, 2, 2).flag(0, 0.28, 0.53, 0.2, 0.115, [RED], 0.12);
+  if (fine) for (const s of [-1, 1]) for (const z of [-0.3, 0.02, 0.26]) m.style(WOOD).bar([s * 0.09, 0.1, z], [s * 0.095, 0.21, z], 0.006).style(RED, 2, 2).flag(s * 0.095, 0.165, z, 0.07, 0.045, [RED], 0.4);
+  return m;
+}
+
+/** crew: 0 empty, 1 rowers only, 2 packed with soldiers. */
+export function boat(crew) {
+  const m = new Mesh(), half = [0.015, 0.13, 0.17, 0.165, 0.1], z = [-0.62, -0.32, -0.02, 0.28, 0.56];
+  for (let i = 0; i < 4; i++) for (const s of [-1, 1]) {
+    const f = (p, q, r, t) => (s > 0 ? m.quad(p, q, r, t) : m.quad(t, r, q, p)), top = (k) => (k ? (k === 4 ? 0.2 : 0.17) : 0.27);
+    m.style(WOOD); f([s * half[i + 1], top(i + 1), z[i + 1]], [s * half[i], top(i), z[i]], [s * half[i] * 0.55, -0.03, z[i]], [s * half[i + 1] * 0.55, -0.03, z[i + 1]]);
+    m.style(RED, 2); f([s * half[i + 1] * 1.05, top(i + 1) + 0.02, z[i + 1]], [s * half[i] * 1.05, top(i) + 0.02, z[i]], [s * half[i] * 1.02, top(i) - 0.02, z[i]], [s * half[i + 1] * 1.02, top(i + 1) - 0.02, z[i + 1]]);
+  }
+  m.style(DARK); for (let i = 0; i < 4; i++) m.quad([-half[i], 0.09, z[i]], [-half[i + 1], 0.09, z[i + 1]], [half[i + 1], 0.09, z[i + 1]], [half[i], 0.09, z[i]]);
+  for (const k of [-0.18, 0.04, 0.26]) for (const s of [-1, 1]) {
+    m.style(LINEN, 0, 1).quad([s * 0.08, 0.24, k - 0.01], [s * 0.6, 0.0, k - 0.026], [s * 0.6, 0.0, k + 0.026], [s * 0.08, 0.24, k + 0.01], [0.1, 1, 1, 0.1]);
+    if (crew) { m.style(SKIN, 0, 6, 1.4).turned(s * 0.075, k + 0.05, [[0.1, 0.045], [0.3, 0.055], [0.36, 0.02]], 5); m.style(CREAM, 0, 6, 1.4).turned(s * 0.075, k + 0.05, [[0.36, 0.034], [0.43, 0.04], [0.47, 0.012]], 5); }
+  }
+  if (crew > 1) for (const [x, y] of [[0, -0.42], [-0.06, -0.3], [0.07, -0.28], [0, -0.1], [-0.02, 0.14], [0.05, 0.42], [-0.06, 0.44]]) {
+    m.style(RED, 1).turned(x, y, [[0.1, 0.07], [0.44, 0.062], [0.5, 0.025]], 5); m.style(SKIN).turned(x, y, [[0.5, 0.036], [0.57, 0.036]], 5); m.style(CREAM).turned(x, y, [[0.57, 0.042], [0.72, 0.045], [0.75, 0.02]], 5); m.style(WOOD).bar([x + 0.07, 0.2, y], [x + 0.1, 0.85, y - 0.05], 0.014);
+  }
+  if (crew > 1) m.style(WOOD).bar([0, 0.1, 0.52], [0, 1.0, 0.54], 0.016).style(RED, 2, 2).flag(0, 0.72, 0.54, 0.34, 0.24, [RED], 0.5);
+  return m;
+}
+
+// The mark a moving hull leaves: two lines of broken foam opening from the bow, and the churn astern. Lies on the water.
+export function wake() {
+  const m = new Mesh();
+  for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
+    const a = i / 9, b = a + 0.085, x = (k) => s * (0.05 + k * 0.5), z = (k) => -0.38 + k * 2.1, w = 0.03 * (1 - a * 0.75);
+    m.style(CREAM, 0, 7, a).quad([x(a), 0, z(a)], [x(b), 0, z(b)], [x(b) - s * w, 0, z(b) + w], [x(a) - s * w * 1.4, 0, z(a) + w]);
+  }
+  for (let i = 0; i < 11; i++) { const a = i / 11, z = 0.5 + a * 1.5, w = 0.055 + a * 0.05, o = i % 2 ? 0.035 : -0.035; m.style(CREAM, 0, 7, a).quad([o - w, 0, z], [o + w, 0, z + 0.03], [o + w * 0.7, 0, z + 0.055], [o - w * 0.8, 0, z + 0.03]); }
+  return m;
+}
+// A gull: two bent wings that beat (move 8, aux is how far out along the wing).
+export function gull() {
+  const m = new Mesh().style(CREAM).bar([0, 0, -0.18], [0, 0, 0.2], 0.09, 0.08, 0.4);
+  for (const s of [-1, 1]) m.style(CREAM, 0, 8).quad([0, 0.03, -0.1], [s * 0.34, 0.06, -0.14], [s * 0.34, 0.05, 0.02], [0, 0.02, 0.1], [0, 0.5, 0.5, 0]).style(DARK, 0, 8).tri([s * 0.34, 0.06, -0.14], [s * 0.72, 0.03, 0.02], [s * 0.34, 0.05, 0.02], [0.5, 1, 0.5]);
+  return m;
+}

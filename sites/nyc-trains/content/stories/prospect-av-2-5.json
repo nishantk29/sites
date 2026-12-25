@@ -1,0 +1,52 @@
+{
+ "id": "sub:219",
+ "story": [
+  [
+   "Trains before the subway",
+   "The station opened on November 26, 1904, but subway trains did not reach it at first. Trains from two Manhattan elevated lines, on Second and Third Avenues, came here instead. The subway link opened on July 10, 1905.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Two station houses",
+   "Each platform has its own station house, and they sit at an angle to each other across the tracks. The architects Heins & LaFarge drew them in the Queen Anne style. The station joined the National Register of Historic Places on September 17, 2004.",
+   [
+    "nps",
+    "wiki"
+   ]
+  ],
+  [
+   "Latin music corner",
+   "The crossing below was a center of Latin music, with shops, theaters and clubs. The bandleader Al Santiago opened a record store called Casalegre at 852 Westchester Avenue in 1955. A year later he started Alegre, a record label that helped shape New York’s Latin sound.",
+   [
+    "lore"
+   ]
+  ],
+  [
+   "Four seasons in glass",
+   "The colored glass on the platforms is by the artist Marina Tsersarskaya. It shows the Bronx in each of the four seasons, with buildings, trees and flowers. She also drew in the patterns of the station’s old railings.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Prospect Avenue station",
+   "https://en.wikipedia.org/wiki/Prospect_Avenue_station_(IRT_White_Plains_Road_Line)"
+  ],
+  "nps": [
+   "National Register of Historic Places, Prospect Avenue Subway Station nomination",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001026.pdf"
+  ],
+  "lore": [
+   "City Lore, A South Bronx Latin Music Tale",
+   "https://citylore.org/wp-content/uploads/2024/07/FM2HHartice-3.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Bronx. Four Seasons",
+   "https://mta.info/agency/arts-design/collection/bronx-four-seasons"
+  ]
+ }
+}

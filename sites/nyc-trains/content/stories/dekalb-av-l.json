@@ -1,0 +1,46 @@
+{
+ "id": "sub:L16",
+ "story": [
+  [
+   "A general from Germany",
+   "DeKalb Avenue is named after Johann de Kalb, a soldier born in Germany. De Kalb served as a general in George Washington’s army during the American Revolution, and was killed at the Battle of Camden in 1780.",
+   [
+    "streets",
+    "dekalb"
+   ]
+  ],
+  [
+   "Almost up in the air",
+   "The city first agreed to run this part of the L on raised tracks along a branch of the Long Island Rail Road. Factories beside that branch objected, so the plan changed to a tunnel. Trains began running under Wyckoff Avenue on July 14, 1928.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Colors for each stop",
+   "Look at the tile bands on the walls. Every station from 6 Av to Bushwick-Aberdeen has its own set of colors. DeKalb Av is mostly blue and green with some yellow and tan, and small tablets carry the letter D.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "streets": [
+   "Campus Mercante, Origins of Brooklyn street names",
+   "http://campusmercante.blogspot.com/2013/11/list-origins-of-brooklyn-street-names.html"
+  ],
+  "dekalb": [
+   "Wikipedia, Johann de Kalb",
+   "https://en.wikipedia.org/wiki/Johann_de_Kalb"
+  ],
+  "wiki": [
+   "Wikipedia, DeKalb Avenue station",
+   "https://en.wikipedia.org/wiki/DeKalb_Avenue_station_(BMT_Canarsie_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

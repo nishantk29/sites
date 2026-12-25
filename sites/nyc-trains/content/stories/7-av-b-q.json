@@ -1,0 +1,54 @@
+{
+ "id": "sub:D25",
+ "story": [
+  [
+   "Not on 7th Avenue",
+   "The station is named for Seventh Avenue, but it has never had an exit there. One stair comes up on Park Place. The other comes up on Flatbush Avenue, just southeast of Park Place.",
+   [
+    "faq",
+    "wiki"
+   ]
+  ],
+  [
+   "Six tracks together",
+   "Two subway companies dug under Flatbush Avenue here, starting in May 1914. The B and Q tracks run in the middle. The local tracks of the 2 and 3 lie on either side of them, and the express tracks of the 4 and 5 run underneath.",
+   [
+    "wiki",
+    "brooklyn"
+   ]
+  ],
+  [
+   "A shortcut to Manhattan",
+   "The station opened on August 1, 1920, with a new tunnel under Flatbush Avenue. Before that, Brighton line trains used the elevated Franklin Avenue line. The tunnel gave them a direct route to Midtown Manhattan.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The closed half",
+   "Only part of the level above the platforms is open. The rest is closed off behind a grille. Each platform has two closed staircases that once led up to it.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "faq": [
+   "nycsubway.org, Subway FAQ",
+   "https://www.nycsubway.org/wiki/Subway_FAQ"
+  ],
+  "wiki": [
+   "Wikipedia, Seventh Avenue station (BMT Brighton Line)",
+   "https://en.wikipedia.org/wiki/Seventh_Avenue_station_(BMT_Brighton_Line)"
+  ],
+  "brooklyn": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Brighton Line",
+   "https://www.nycsubway.org/wiki/BMT_Brighton_Line"
+  ]
+ }
+}

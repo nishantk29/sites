@@ -1,0 +1,60 @@
+{
+ "id": "sub:D39",
+ "story": [
+  [
+   "Named for a fish",
+   "The sheepshead is a silver fish with black bands, and its teeth look like a sheep’s. It once swam in the bay, but it is rarely found here now. Benjamin Freeman built the area’s first hotel by 1844 and called it The Sheepshead.",
+   [
+    "parks",
+    "parks2",
+    "eagle"
+   ]
+  ],
+  [
+   "Lifted off the street",
+   "Trains here once crossed the roads at street level. Between 1905 and 1908 workers raised the tracks onto a long bank of earth. Much of the soil came from another stretch of the line, where they were digging the tracks down below the street.",
+   [
+    "bmt",
+    "nycs"
+   ]
+  ],
+  [
+   "Faces in the postcard",
+   "The big mural outside is made like an old postcard, with a couple fishing, a jockey and a sheepshead. The artist, DeBorah Goletz, cut holes where the couple’s faces should be. You can put your own face through for a photo. It dates from 1998.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Sheepshead Bay Piers",
+   "https://www.nycgovparks.org/parks/sheepshead-bay-piers/history"
+  ],
+  "parks2": [
+   "NYC Parks, Sheepshead Playground",
+   "https://www.nycgovparks.org/parks/sheepshead-playground/history"
+  ],
+  "eagle": [
+   "Brooklyn Eagle, How Sheepshead Bay got its name, 2025",
+   "https://brooklyneagle.com/330313/how-sheepshead-bay-got-its-name"
+  ],
+  "bmt": [
+   "Wikipedia, BMT Brighton Line",
+   "https://en.wikipedia.org/wiki/BMT_Brighton_Line"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Brighton Line",
+   "http://nycsubway.org/wiki/BMT_Brighton_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Postcards from Sheepshead Bay",
+   "https://mta.info/agency/arts-design/collection/postcards-from-sheepshead-bay"
+  ],
+  "wiki": [
+   "Wikipedia, Sheepshead Bay station",
+   "https://en.wikipedia.org/wiki/Sheepshead_Bay_station"
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "sub:302",
+ "story": [
+  [
+   "A platform too short",
+   "Trains on the 3 have ten cars, but these platforms are only 348 feet long. Just the first five cars open their doors here. The other original IRT stations were made longer or closed, apart from the ones the 42nd Street Shuttle uses.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Saved by its riders",
+   "The station opened on November 23, 1904, as the end of the line. In the 1960s a new last stop was built near 148th Street, and this one was due to close. People in the neighborhood protested about the long walk, and it stayed open.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The way in",
+   "You can only enter on the southbound side. The stairs on the east side of Lenox Avenue are for leaving. When this was the last stop, most trains switched to the western platform to pick up riders, and the eastern one was already just an exit.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The parade",
+   "Drum majors, dancers and drummers march along the walls in glass and ceramic mosaic. Derek Fordjour made the work, called PARADE, in 2018. It honors Harlem parades, back to the one for the Harlem Hellfighters in 1919, after World War I.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 145th Street station (Lenox Avenue Line)",
+   "https://en.wikipedia.org/wiki/145th_Street_station_(IRT_Lenox_Avenue_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "http://www.nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, PARADE",
+   "https://mta.info/agency/arts-design/collection/parade"
+  ]
+ }
+}

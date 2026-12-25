@@ -1,0 +1,49 @@
+{
+ "id": "sub:D32",
+ "story": [
+  [
+   "A shop for houses",
+   "The little wooden cottage here was built in 1906 to sell homes. Thomas Benton Ackerson was putting up a new neighborhood next door called Fiske Terrace, and buyers came to this office. About a year later it became the station house.",
+   [
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Saved from the wreckers",
+   "In 2003 the MTA said it would tear the cottage down, because a wooden building could burn. Neighbors fought back. On June 29, 2004, the city made it a landmark. It is the only shingled wooden cottage in the city that became a station house.",
+   [
+    "wiki",
+    "lpc"
+   ]
+  ],
+  [
+   "Bronze rocking chairs",
+   "The rocking chairs on the porch are bronze, and they are fixed in place. Ed Kopel made them in 2012 as an artwork called Brooklyn Bucolic. He copied wooden rockers made by the Shaker community in Mount Lebanon, New York.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "Trains before the cottage",
+   "Trains began stopping here on April 27, 1897, when the tracks were at street level. The first station house was a small one on the northeast corner. When the line was rebuilt in 1907, the tracks to the south went up onto a bank of earth.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Avenue H Station House report, 2004",
+   "https://s-media.nyc.gov/agencies/lpc/lp/2158.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Avenue H station",
+   "https://en.wikipedia.org/wiki/Avenue_H_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Brooklyn Bucolic",
+   "https://mta.info/agency/arts-design/collection/brooklyn-bucolic"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "sub:136",
+ "story": [
+  [
+   "The name",
+   "This was once Sugar Loaf Street, because sugar refineries stood nearby. In 1816 the city renamed it for Benjamin Franklin. The street was made longer in the same year, after a pond east of here, called the Collect, had been filled in.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "A widened street",
+   "The station opened on July 1, 1918, on a new line to South Ferry. The old streets were too narrow for it. Varick Street and West Broadway had to be widened before the subway could be built beneath them.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Respect",
+   "Just before the singer Aretha Franklin died on August 16, 2018, fans put her song titles on the walls here. They were soon removed. On September 1 the MTA added its own signs that said Respect, in the usual subway lettering. The last of them came down in 2026 because of damage.",
+   [
+    "post",
+    "tribeca"
+   ]
+  ],
+  [
+   "New roof, old style",
+   "The glass and metal shelter over the uptown stairs looks like the ones from the first subway, but it dates from repairs in the 1990s. Downstairs the wall tile is newer too. The brown and beige mosaic bands are the originals, with small F tiles.",
+   [
+    "forgotten",
+    "nycsubway",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Tribeca East",
+   "https://architecturaltrust.org/wp-content/uploads/2013/06/Report_LPC_Tribeca_East1.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Franklin Street station",
+   "https://en.wikipedia.org/wiki/Franklin_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "post": [
+   "New York Post, Aretha Franklin graffiti, 2018",
+   "https://nypost.com/2018/08/16/aretha-franklin-honored-in-subway-graffiti"
+  ],
+  "tribeca": [
+   "Tribeca Citizen, the Respect signs, 2026",
+   "https://tribecacitizen.com/2026/11/30/nosy-neighbor-what-happened-to-the-respect-signs-at-franklin-street"
+  ],
+  "forgotten": [
+   "Forgotten New York, Franklin Street",
+   "https://forgotten-ny.com/2024/03/franklin-street-tribeca"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ]
+ }
+}

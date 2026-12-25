@@ -1,0 +1,57 @@
+{
+ "id": "sub:M11",
+ "story": [
+  [
+   "The closed level",
+   "Another set of tracks once crossed above this station. Trains on the Myrtle Avenue elevated line stopped up there from 1889, on their way to downtown Brooklyn. That line closed on October 4, 1969. The old platform and part of its steel frame are still overhead.",
+   [
+    "wiki",
+    "nycsubway",
+    "fny"
+   ]
+  ],
+  [
+   "Goodbye to the el",
+   "Not everyone was happy to see the old line go. Robert Coles, 67, had driven its trains for 23 years. “I’ll miss it,” he said. “It’s the old man’s home.” Rail fans packed the last train. A bus, the B54, took its place.",
+   [
+    "nyt",
+    "newyorker",
+    "wiki"
+   ]
+  ],
+  [
+   "Jazz in glass",
+   "The colored glass at this station shows a jazz band, with drums, piano, bass, horns and singers. Verna Hart made it in 1999 and called it Jammin’ Under the El. She said it was “a kind of jam session of the mind.”",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Myrtle Avenue station (Jamaica Line)",
+   "https://en.wikipedia.org/wiki/Myrtle_Avenue_station_(BMT_Jamaica_Line)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Myrtle Avenue Line",
+   "https://www.nycsubway.org/wiki/BMT_Myrtle_Avenue_Line"
+  ],
+  "fny": [
+   "Forgotten New York, Withering Myrtle",
+   "https://forgotten-ny.com/2007/12/withering-myrtle-the-last-days-of-the-myrtle-avenue-el"
+  ],
+  "nyt": [
+   "The New York Times, Riders Sad Myrtle Ave. El Is to Go, 1969",
+   "https://www.nytimes.com/1969/07/21/archives/riders-sad-myrtle-ave-el-is-to-go.html"
+  ],
+  "newyorker": [
+   "The New Yorker, Old Myrt, 1969",
+   "https://www.newyorker.com/magazine/1969/10/18/old-myrt"
+  ],
+  "art": [
+   "MTA Arts & Design, Jammin’ Under the El",
+   "https://mta.info/agency/arts-design/collection/jammin-under-the-el"
+  ]
+ }
+}

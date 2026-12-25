@@ -1,0 +1,46 @@
+{
+ "id": "sub:G15",
+ "story": [
+  [
+   "The Rockaway sign",
+   "When the station opened in 1933, tile signs pointed to trains for Jamaica and Rockaway. The city planned a branch from this line to the Rockaways and never built it. Newer signs now cover the old words.",
+   [
+    "nut",
+    "wiki"
+   ]
+  ],
+  [
+   "Rowan Street",
+   "65th Street used to be called Rowan Street. It lost that name in the 1920s, when Queens put most of its streets into one numbering system. Signs in the station still pointed to Rowan Street, to help people who used the old name.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The shut end",
+   "The station once had a second way in, at the 63rd Street end. It is sealed now. A change in the wall tiles shows where it was. Every rider uses the 65th Street end.",
+   [
+    "nycs",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "nut": [
+   "The SubwayNut, 65th Street",
+   "http://subwaynut.com/ind/65r/index.php"
+  ],
+  "wiki": [
+   "Wikipedia, 65th Street station",
+   "https://en.wikipedia.org/wiki/65th_Street_station_(IND_Queens_Boulevard_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Rowan Street, 2011",
+   "https://forgotten-ny.com/2011/11/rowan-street"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Queens Boulevard Line",
+   "https://www.nycsubway.org/wiki/IND_Queens_Boulevard_Line"
+  ]
+ }
+}

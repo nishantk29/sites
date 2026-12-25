@@ -1,0 +1,53 @@
+{
+ "id": "sub:A03",
+ "story": [
+  [
+   "The name",
+   "The street is named for the Dyckmans, who farmed here from the 1660s. Say it DIKE-man. The last house on their farm was built around 1784, and it is now a museum a few blocks up Broadway at 204th Street.",
+   [
+    "trust",
+    "forgotten16",
+    "wiki"
+   ]
+  ],
+  [
+   "A street that never was",
+   "The wall tiles say Dyckman and 200th Street, but Manhattan has never had a 200th Street. Dyckman Street runs about where it would have been. The number went up when the station opened on September 10, 1932. Nobody seems to know for sure why.",
+   [
+    "forgotten16",
+    "sixsq",
+    "wiki"
+   ]
+  ],
+  [
+   "The middle tracks",
+   "This looks like an express stop, with four tracks, but no train carries riders on the middle two. They lead to the 207th Street Yard, where trains are stored and repaired. North of the station they drop to a lower level and turn sharply east.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "trust": [
+   "Historic House Trust, Dyckman Farmhouse Museum",
+   "https://historichousetrust.org/houses/dyckman-farmhouse-museum"
+  ],
+  "forgotten16": [
+   "Forgotten New York, 200th Street",
+   "https://forgotten-ny.com/2016/02/200th-street-manhattan-bronx"
+  ],
+  "sixsq": [
+   "6sqft, Is there a 200th Street",
+   "https://www.6sqft.com/is-there-a-200th-street-in-manhattan-or-the-bronx-yes-and-no"
+  ],
+  "wiki": [
+   "Wikipedia, Dyckman Street station on the A line",
+   "https://en.wikipedia.org/wiki/Dyckman_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "museum": [
+   "New York Transit Museum, IND tour notes, 2026",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ]
+ }
+}

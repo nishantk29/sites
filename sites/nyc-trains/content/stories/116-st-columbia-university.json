@@ -1,0 +1,50 @@
+{
+ "id": "sub:117",
+ "story": [
+  [
+   "Columbia on the walls",
+   "The blue and cream plaques show Columbia University’s seal. A seated woman holds a book, with three children at her feet. William Barclay Parsons, the subway’s chief engineer, had studied at Columbia and helped run it. The city’s landmarks experts think he took a special interest in this station.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "The kiosk on Broadway",
+   "The way in used to be a small brick building in the middle of Broadway. Riders had to cross traffic to reach it, and some were hurt or killed. In February 1964, students gave the city almost 7,000 signed petitions. The building came down in 1968, and stairs opened on the sidewalks.",
+   [
+    "c250",
+    "wiki"
+   ]
+  ],
+  [
+   "The throne",
+   "The big steel chair on the downtown platform is an artwork by Michelle Greene, called Railrider’s Throne. It arrived in 1991 and was meant to stay for a year. Greene wanted riders to feel special when they sat in it.",
+   [
+    "nyt",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "NYC Landmarks Preservation Commission, IRT Subway System Underground Interior, 1979",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "c250": [
+   "Columbia University, Write Columbia's History",
+   "http://www.c250.columbia.edu/c250_perspectives/write_history/302.html"
+  ],
+  "wiki": [
+   "Wikipedia, 116th Street-Columbia University station",
+   "https://en.wikipedia.org/wiki/116th_Street%E2%80%93Columbia_University_station"
+  ],
+  "nyt": [
+   "The New York Times, Subterranean Throne, 1991",
+   "https://nytimes.com/1991/10/28/nyregion/upper-west-side-journal-subterranean-throne-a-seat-worth-tussling-for.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Railrider's Throne",
+   "https://www.mta.info/agency/arts-design/collection/railriders-throne"
+  ]
+ }
+}

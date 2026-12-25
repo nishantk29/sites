@@ -1,0 +1,53 @@
+{
+ "id": "sub:S31",
+ "story": [
+  [
+   "The name",
+   "St. George is named after a landowner called George Law. In the 1880s Erastus Wiman wanted Law’s waterfront for a new train and ferry terminal. The story goes that Wiman promised to make him a saint if he agreed. The name first appears on a map from 1885.",
+   [
+    "lpc",
+    "ny1"
+   ]
+  ],
+  [
+   "Trains meet boats",
+   "The rail station opened on March 7, 1886. Before that, ferries used landings scattered along the north and east shores. Wiman brought them together at the point on Staten Island closest to Manhattan.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The 1946 fire",
+   "On June 25, 1946, a fire started in the rail terminal and spread to the ferry slips. Three people died. A few minutes earlier, more than 400 train passengers had walked onto a ferry and left. The city opened a new terminal on June 8, 1951.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "A tunnel to Brooklyn",
+   "The city once planned to run trains under the harbor from here to Brooklyn. Workers dug a shaft at the south end of the terminal in 1923. The job stopped in 1925, and the shaft was filled in when the present terminal was built.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, St. George Historic District report",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1883.pdf"
+  ],
+  "ny1": [
+   "NY1, on the source of St. George's name, 2015",
+   "https://ny1.com/nyc/all-boroughs/staten-island-week-2015/2015/04/13/nineteenth-century-developer--not-dragons--the-source-of-st--george-s-name"
+  ],
+  "nyt": [
+   "The New York Times, on the St. George terminal fire, June 26, 1946",
+   "https://nytimes.com/1946/06/26/archives/staten-island-fire-wrecks-ferry-terminal-kills-3-damage-put-at.html"
+  ],
+  "wiki": [
+   "Wikipedia, St. George Terminal",
+   "https://en.wikipedia.org/wiki/St._George_Terminal"
+  ]
+ }
+}

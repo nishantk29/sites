@@ -5,6 +5,12 @@ import { buildArmy, poseAt, chapterAt } from './timeline.js';
 
 // closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
 // A battle whose own shots go nearer or lower than the defaults passes its own limits.
+// How far down a label must go to sit on none of those already placed. Highest first, so a step never lands on one already passed.
+export function clearOf(placed, { x, y, w, h }) {
+  for (const q of placed.toSorted((a, b) => a.y - b.y)) if (x < q.x + q.w && x + w > q.x && y < q.y + q.h && y + h > q.y) y = q.y + q.h + 2;
+  return y;
+}
+
 export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5 }) {
   const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, PACE = [] } = battle;
   const SHOTS = shots, WHOLE = whole;
@@ -86,7 +92,9 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
         const k = moving ? 1 - Math.exp(-dt * 1.2) : 1;
         for (const key in goal) cam[key] += (goal[key] - cam[key]) * k;
       }
-      if (still.matches && !playing && !dirty) return;
+      // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden. With
+      // motion turned off it keeps asking, so that the picture underneath is right when the other one lifts.
+      if (covered() || (still.matches && !playing && !dirty)) return;
       dirty = false;
       // While the camera follows the action it also drifts a little from side to side, so the picture is never quite still.
       const drift = auto ? Math.sin(clock * 0.17) * 0.035 : 0;
@@ -95,8 +103,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
       // --picture-lift moves the view down, so that a low camera shows the sky.
       if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
-      // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden.
-      if (!covered()) scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
+      scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }
 
@@ -114,8 +121,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
         const bw = el.offsetWidth, bh = el.offsetHeight;
         let x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
         let y = p[1] * h - bh;
-        // Step a label down past any it would sit on.
-        for (const q of placed) if (x < q.x + q.w && x + bw > q.x && y < q.y + q.h && y + bh > q.y) y = q.y + q.h + 2;
+        y = clearOf(placed, { x, y, w: bw, h: bh });
         placed.push({ x, y, w: bw, h: bh });
         el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
       }

@@ -1,0 +1,62 @@
+{
+ "id": "sub:D43",
+ "story": [
+  [
+   "The nickel ride",
+   "The terminal opened on May 29, 1919, and was finished with the Culver Line on May 1, 1920. That day the fare to Coney Island dropped from 10 cents to 5 cents. Shops at the beach cut prices to match, and Nathan Handwerker sold hot dogs for half the usual price.",
+   [
+    "wiki",
+    "haer"
+   ]
+  ],
+  [
+   "Power from the roof",
+   "The glass and steel roof that covers the platforms also makes electricity. It holds 2,730 thin solar panels, which give the station about 15 percent of its power. A weak current from the panels helps keep pigeons away.",
+   [
+    "wiki",
+    "fxc"
+   ]
+  ],
+  [
+   "Glass that glows",
+   "The long wall of glass bricks is an artwork called My Coney Island Baby. Pictures of the seaside are printed onto the bricks, and at night the wall is lit from within.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A farmer named Stillwell",
+   "Stillwell Avenue is named after Nicholas Stillwell, a settler who had a farm in this area in the 1600s. The family stayed in nearby Gravesend for more than two hundred years.",
+   [
+    "ave",
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Coney Island–Stillwell Avenue station",
+   "https://en.wikipedia.org/wiki/Coney_Island%E2%80%93Stillwell_Avenue_station"
+  ],
+  "haer": [
+   "Library of Congress, Historic American Engineering Record report",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1863/data/ny1863data.pdf"
+  ],
+  "fxc": [
+   "FXCollaborative, Stillwell Avenue Terminal",
+   "https://www.fxcollaborative.com/projects/37/stillwell-avenue-terminal/"
+  ],
+  "art": [
+   "MTA Arts & Design, My Coney Island Baby",
+   "https://mta.info/agency/arts-design/collection/my-coney-island-baby"
+  ],
+  "ave": [
+   "Wikipedia, Stillwell Avenue",
+   "https://en.wikipedia.org/wiki/Stillwell_Avenue"
+  ],
+  "fny": [
+   "Forgotten New York, Stillwell Avenue",
+   "https://forgotten-ny.com/2013/03/stillwell-avenue-gravesendconey-island"
+  ]
+ }
+}

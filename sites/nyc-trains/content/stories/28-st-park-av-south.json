@@ -1,0 +1,57 @@
+{
+ "id": "sub:633",
+ "story": [
+  [
+   "Tiles from Boston",
+   "This is one of the first 28 subway stations, opened on October 27, 1904. The large blue signs that spell out “Twenty-Eighth Street” are pottery from the Grueby company of Boston. The first subway’s designers gave big signs like these to only a few stops.",
+   [
+    "fny",
+    "orig",
+    "fram",
+    "wiki"
+   ]
+  ],
+  [
+   "A door to an office",
+   "In 1928, the New York Life Insurance Company finished its tall building between 26th and 27th Streets. A new entrance led from the building’s basement straight to the downtown platform. Fancy signs on the outside of the building say Interborough Subway, after the company that ran the trains.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Flowers on the walls",
+   "The station closed for repairs in July 2018. When it reopened in January 2019, huge mosaic flowers covered the platform walls. Nancy Blum drew seven plants that grow in Madison Square Park nearby, including magnolias, daffodils and witch hazel. Her work is called Roaming Underfoot.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, NYC’s most opulent subway entrance",
+   "https://forgotten-ny.com/2014/01/nycs-most-opulent-subway-entrance"
+  ],
+  "orig": [
+   "Forgotten New York, The original 28 subway stations",
+   "https://forgotten-ny.com/2006/01/the-original-28-part-1-a-look-at-the-artwork-from-the-nycs-first-28-stations-opened-october-27-1904-2"
+  ],
+  "fram": [
+   "nycsubway.org, Architectural Designs for New York’s First Subway",
+   "https://www.nycsubway.org/wiki/Architectural_Designs_for_New_York's_First_Subway_(Framberger)"
+  ],
+  "wiki": [
+   "Wikipedia, 28th Street station (IRT Lexington Avenue Line)",
+   "https://en.wikipedia.org/wiki/28th_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, 28 Street",
+   "https://subwaynut.com/irt/28n6/index.php"
+  ],
+  "art": [
+   "MTA Arts & Design, Roaming Underfoot",
+   "https://mta.info/agency/arts-design/collection/roaming-underfoot"
+  ]
+ }
+}

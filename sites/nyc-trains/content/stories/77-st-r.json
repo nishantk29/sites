@@ -1,0 +1,42 @@
+{
+ "id": "sub:R43",
+ "story": [
+  [
+   "A day of celebration",
+   "The subway reached this part of Bay Ridge on January 15, 1916. The neighborhood marked the day with a pageant, dancing and a big feast that ran into the evening. City officials rode the new line, which went as far as 86th Street.",
+   [
+    "heyridge",
+    "wiki"
+   ]
+  ],
+  [
+   "The covered mosaics",
+   "Each station on the Fourth Avenue line was given its own colors, so riders could tell where they were. Around 1970 the city covered the old mosaics here with large off-white blocks. The Transit Authority said the mosaics had no great artistic merit.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The old newsstand sign",
+   "Not everything was covered up. In 2016 some of the first mosaic trim still showed on the mezzanine, the level above the platforms. Old terra cotta signs were there too, for the men’s and women’s rooms and for a newsstand that closed long ago.",
+   [
+    "heyridge"
+   ]
+  ]
+ ],
+ "sources": {
+  "heyridge": [
+   "Hey Ridge, on 100 years of the Bay Ridge subway, 2016",
+   "https://www.heyridge.com/2016/01/crappy-100th-birthday-bay-ridge-subway"
+  ],
+  "wiki": [
+   "Wikipedia, 77th Street station (Fourth Avenue Line)",
+   "https://en.wikipedia.org/wiki/77th_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "nyt": [
+   "The New York Times, Subways’ Colored Tile Gets Cover-Up Job, 1970",
+   "https://www.nytimes.com/1970/02/21/archives/subways-colored-tile-gets-cover-up-job.html"
+  ]
+ }
+}

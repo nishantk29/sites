@@ -1,0 +1,46 @@
+{
+ "id": "sub:L19",
+ "story": [
+  [
+   "Two boroughs",
+   "The border between Brooklyn and Queens runs along Wyckoff Avenue, right above the station. Exits on the north side lead to Ridgewood, in Queens. Exits on the south side lead to Bushwick, in Brooklyn.",
+   [
+    "fny",
+    "secrets"
+   ]
+  ],
+  [
+   "The name",
+   "Halsey Street starts far away in Bedford-Stuyvesant and stops at the Queens line. A book on Brooklyn’s street names says it honors James Halsey, a developer from colonial times. The J train has a Halsey Street station too.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Platforms out of line",
+   "The station opened on July 14, 1928. Its two platforms do not match up. One sits about sixty feet farther along than the other. The mosaic band on the walls is mostly blue and green, with touches of yellow.",
+   [
+    "nyt",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Halsey Street station, 2016",
+   "https://forgotten-ny.com/2016/02/halsey-street-station-canarsie-line-l"
+  ],
+  "secrets": [
+   "Secrets of the Subway, BMT Canarsie Line",
+   "https://secretsofthesubway.com/2020/08/19/l-bmt-canarsie-line"
+  ],
+  "nyt": [
+   "The New York Times, July 15, 1928, on the new line",
+   "https://www.nytimes.com/1928/07/15/archives/celebrate-opening-of-new-b-m-t-line-officials-and-civic-association.html"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "nyc-trains": {
+    "files": [
+      "sites/nyc-trains/public/wall/lay.js",
+      "sites/nyc-trains/public/wall/wall.js",
+      "sites/sites-hub/tools/cards/fonts/chau-letters.woff2",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/nyc-trains.js"
+    ],
+    "mark": "8130a4e65521db71"
+  },
+  "reelmap": {
+    "files": [
+      "sites/reelmap/src/client/letters.ts",
+      "sites/reelmap/src/client/marquee.ts",
+      "sites/sites-hub/tools/cards/fonts/big-shoulders-letters.woff2",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/off-page.js",
+      "sites/sites-hub/tools/cards/src/reelmap.js"
+    ],
+    "mark": "afa459e6e3dcd15e"
+  },
+  "battles": {
+    "files": [
+      "sites/battles/public/js/plates/floor-drawing.js",
+      "sites/battles/public/js/plates/floor.js",
+      "sites/battles/public/js/plates/wool-drawing.js",
+      "sites/sites-hub/tools/cards/src/battles.js",
+      "sites/sites-hub/tools/cards/src/kit.js"
+    ],
+    "mark": "27550fdf67d6de84"
+  },
+  "power": {
+    "files": [
+      "sites/power/public/js/filings-scene.js",
+      "sites/power/public/js/filings.js",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/power.js"
+    ],
+    "mark": "6e073761395c6ac5"
+  },
+  "over-the-line": {
+    "files": [
+      "sites/over-the-line/public/js/scene.js",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/over-the-line.js"
+    ],
+    "mark": "b413382c23cf7a59"
+  }
+}

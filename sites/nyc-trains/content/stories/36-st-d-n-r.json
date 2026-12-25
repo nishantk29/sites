@@ -1,0 +1,41 @@
+{
+ "id": "sub:R36",
+ "story": [
+  [
+   "The closed mezzanine",
+   "This station was changed before it ever opened. Its south end was torn out to make room for tracks to the West End line, and the platforms moved north. That left a second mezzanine with no platform to serve. It was closed off, but it is still down there.",
+   [
+    "early",
+    "line"
+   ]
+  ],
+  [
+   "Tunnels full of water",
+   "South of the platforms are tunnels that no train uses. Builders dug them for a subway under 40th Street, but then the plan changed. They used an open cut that other trains already ran through. The empty trackways are about 70 feet deep, below the ground water.",
+   [
+    "line"
+   ]
+  ],
+  [
+   "Builders on the walls",
+   "The mosaics by Owen Smith date from 1998. One wall shows the people who designed the subway. Another shows the workers who dug the tunnels and laid the track. A third shows the riders. Look for the Rockettes kicking on the Manhattan-bound side.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "early": [
+   "nycsubway.org, Early Rapid Transit in Brooklyn",
+   "https://www.nycsubway.org/wiki/Early_Rapid_Transit_in_Brooklyn,_1878-1913"
+  ],
+  "line": [
+   "nycsubway.org, BMT 4th Avenue Line",
+   "https://www.nycsubway.org/wiki/BMT_4th_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, An Underground Movement",
+   "https://www.mta.info/agency/arts-design/collection/underground-movement-designers-builders-riders"
+  ]
+ }
+}

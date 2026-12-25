@@ -1,0 +1,35 @@
+export default {
+  slug: 'e-reader',
+  name: 'an e-reader',
+  title: 'E-reader',
+  group: 'phones',
+  categories: ['E-reader'],
+  label: 'An e-reader in layers: glass and frame, light sheet, ink screen, circuit board, battery and back cover.',
+  lead: 'The words on the screen are real specks of black and white, not light. Once they are in place they stay there with no power at all, which is why the battery lasts for weeks.',
+  steps: [
+    ['Glass and touch', 'Feels where your finger is, much as a phone does. A tap on the right side turns the page.'],
+    ['Front light', 'Small lamps along the edge shine into a clear sheet, which spreads the light down onto the page. It lights the page like a lamp and does not shine into your eyes.'],
+    ['Ink screen', 'Millions of capsules, each thinner than a hair, filled with clear oil. White specks and black specks float in them. An electric field pulls one color to the top.'],
+    ['Circuit board', 'A small computer that wakes to turn a page and goes back to sleep. Books are small files, so it can hold thousands.'],
+    ['Battery', 'Thin and flat. Nearly all of its power goes to page turns, the light and the radio. A page that is just sitting there uses none.'],
+  ],
+  wrong: 'If it freezes or looks odd',
+  fixes: [
+    ['It is stuck on one page', 'Hold the power button for 40 seconds and let go. It should start again within a minute. If not, charge it for an hour and try again.', 4],
+    ['You can see traces of the last page', 'Some specks did not move all the way. Turn on page refresh in the settings, and it will flash black at each page to clear them.', 3],
+    ['The battery runs down in days', 'Turn on airplane mode and turn the light down. A big batch of new books also keeps it busy for a day or so.', 5],
+  ],
+  history: [
+    ['1997', 'Two students at MIT, Barrett Comiskey and JD Albert, made specks move inside a capsule for the first time, in a basement lab in the small hours of January 23.'],
+    ['2004', 'Sony sold the first e-reader with an ink screen, in Japan.'],
+    ['2007', 'Amazon brought out the Kindle, which could download a book by itself.'],
+  ],
+  others: 'A tablet makes its own light and redraws the picture 60 times a second, so it can show video but needs charging every day or two. Color ink screens add colored specks or a colored filter, and most are slower or paler.',
+  sources: [
+    ['Science Friday: how electronic ink was invented', 'https://www.sciencefriday.com/articles/how-electronic-ink-was-invented/'],
+    ['HowStuffWorks: how the Kindle Paperwhite works', 'https://computer.howstuffworks.com/tablets/kindle-paperwhite.htm'],
+    ['iFixit: ghosting on a Kindle', 'https://www.ifixit.com/Wiki/Kindle_Paperwhite_12th_Gen_Screen_Ghosting'],
+    ['Wikipedia: E Ink', 'https://en.wikipedia.org/wiki/E_Ink'],
+    ['Amazon: restart your Kindle', 'https://digprjsurvey.amazon.com/csad/help/node/G9WDGDTCSDQMSU7Z'],
+  ],
+};

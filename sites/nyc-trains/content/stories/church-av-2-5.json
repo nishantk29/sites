@@ -1,0 +1,45 @@
+{
+ "id": "sub:244",
+ "story": [
+  [
+   "The name",
+   "The church is the Flatbush Reformed Church, west of here at Flatbush Avenue. Peter Stuyvesant ordered the first building there in 1654. This side of Flatbush Avenue was once called East Broadway. Around 1900 it was joined with Church Lane, on the other side, to make Church Avenue.",
+   [
+    "flatbush",
+    "lefferts"
+   ]
+  ],
+  [
+   "New tile, old pattern",
+   "The station opened on August 23, 1920. The walls look old, but the tile dates from a 1997 renovation that copied the first design. The workers also added streaks of many colors under the band. The letter C in the tile stands for Church.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Carnival in glass",
+   "Louis Delsarte’s glass mosaics, called Transitions, were made in 2001. They show life in the neighborhood, where many families come from the Caribbean. One part has a wild Carnival dance. Others show Sunday at church and children jumping rope on the sidewalk.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "flatbush": [
+   "Flatbush History, The Dutch Reformed Church",
+   "https://www.flatbushhistory.com/articles/dutch-reformed-church"
+  ],
+  "lefferts": [
+   "Brooklyn Historical Society, The Church",
+   "https://lefferts.brooklynhistory.org/the-church"
+  ],
+  "wiki": [
+   "Wikipedia, Church Avenue station (IRT Nostrand Avenue Line)",
+   "https://en.wikipedia.org/wiki/Church_Avenue_station_(IRT_Nostrand_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Transitions",
+   "https://mta.info/agency/arts-design/collection/transitions"
+  ]
+ }
+}

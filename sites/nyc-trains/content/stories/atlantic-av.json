@@ -1,0 +1,37 @@
+{
+ "id": "sub:L24",
+ "story": [
+  [
+   "The empty platforms",
+   "This was once a much bigger station, with six tracks and three platforms. Only one platform is in use now. An empty one was left standing across from it, last used regularly in 1956.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Why it shrank",
+   "The extra tracks belonged to the Fulton Street elevated, which began stopping here on July 4, 1889. The Canarsie trains joined on July 28, 1906. The Fulton Street trains stopped for good on April 26, 1956, and the station was far too large after that.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Light on Snediker Avenue",
+   "Until 2003, trains to Manhattan used tracks one block over, above Snediker Avenue. A sharp curve led onto them. That year the trains moved to an old Fulton Street track on this side, and workers tore down the elevated tracks over Snediker Avenue by February 2004.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Atlantic Avenue station (BMT Canarsie Line)",
+   "https://en.wikipedia.org/wiki/Atlantic_Avenue_station_(BMT_Canarsie_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Atlantic Avenue (L)",
+   "http://subwaynut.com/bmt/atlanticl/index.php"
+  ]
+ }
+}

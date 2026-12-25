@@ -1,4 +1,4 @@
-// Upstream: a relief of a river coming down through four pairs of gates and spreading out at the bottom. As it arrives the
+// City Hall Explained: a relief of a river coming down through four pairs of gates and spreading out at the bottom. As it arrives the
 // water runs down and each pair swings open in turn.
 import * as THREE from 'three';
 import { canvasTexture, mesh, clamp, smooth } from './kit.js';

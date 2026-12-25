@@ -1,0 +1,41 @@
+{
+ "id": "sub:634",
+ "story": [
+  [
+   "The new name",
+   "This stop was plain 23rd Street from 1904 until October 17, 2025. That day the MTA added the name of Baruch College, a public college one block away. A state law signed by Governor Kathy Hochul in 2024 ordered the change.",
+   [
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "The underground sidewalk",
+   "A wide marble passage once ran from the downtown platform into the Mercantile Building. It was 165 feet long and had shop windows along one side. When it opened, it was advertised as the city’s first underground sidewalk. The passage was sealed, but its broad, curving stairs were kept.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Long Division",
+   "The steel fence by the turnstiles is an artwork. Valerie Jaudon designed its pattern of crossing arches in 1988, and it is 60 feet long. It keeps the station secure but lets people see through. The MTA liked it so much that it asked artists to design railings for other stations.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA, Station Renaming for 23 St-Baruch College Station, 2025",
+   "https://www.mta.info/press-release/photos-video-mta-unveils-station-renaming-23-st-baruch-college-station"
+  ],
+  "wiki": [
+   "Wikipedia, 23rd Street-Baruch College station",
+   "https://en.wikipedia.org/wiki/23rd_Street%E2%80%93Baruch_College_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Long Division",
+   "https://www.mta.info/agency/arts-design/collection/long-division"
+  ]
+ }
+}

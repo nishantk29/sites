@@ -1,0 +1,51 @@
+{
+ "id": "sub:R15",
+ "story": [
+  [
+   "The orange walls",
+   "This station opened on July 10, 1919, with tiled walls like the other stations on its line. In 1970 the architect Philip Johnson was hired to redo it. He planned to cover the old tile with shiny brick, either orange or white. Orange won, and it went up in 1973 right over the tile.",
+   [
+    "wiki",
+    "nyt70"
+   ]
+  ],
+  [
+   "Like a shopping center",
+   "The Transit Authority had picked this station in the 1960s to test ways of making old stops nicer. Johnson wanted people to find it cheerful, like a big shopping center. He and his partner John Burgee also gave the platforms speckled terrazzo floors.",
+   [
+    "report",
+    "wiki"
+   ]
+  ],
+  [
+   "A quiet experiment",
+   "The rebuilding was also a noise test. Workers put sound-deadening panels on the ceilings and between the tracks. A transit official told The New York Times in 1973 that the improvement was dramatic. Even so, no other station got the same treatment.",
+   [
+    "nyt73",
+    "nycsub"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 49th Street station (BMT Broadway Line)",
+   "https://en.wikipedia.org/wiki/49th_Street_station_(BMT_Broadway_Line)"
+  ],
+  "nyt70": [
+   "The New York Times, Subways' Colored Tile Gets Cover-Up Job, 1970",
+   "https://www.nytimes.com/1970/02/21/archives/subways-colored-tile-gets-cover-up-job.html"
+  ],
+  "report": [
+   "New York City Transit Authority, annual report",
+   "https://images.cf.nycsubway.org/images/pdf/nyct_annual_report_1967.pdf"
+  ],
+  "nyt73": [
+   "The New York Times, Noise, Graffiti and Air Grate On Riders, 1973",
+   "https://www.nytimes.com/1973/10/11/archives/noise-graffiti-and-air-grate-on-riders-of-city-subways-noise-and.html"
+  ],
+  "nycsub": [
+   "nycsubway.org, BMT Broadway Line",
+   "https://www.nycsubway.org/wiki/BMT_Broadway_Line"
+  ]
+ }
+}

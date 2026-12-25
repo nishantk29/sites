@@ -1,0 +1,42 @@
+{
+ "id": "sub:502",
+ "story": [
+  [
+   "A railroad to the suburbs",
+   "Baychester Avenue opened on May 29, 1912, on a fast electric railroad, the New York, Westchester and Boston. Trains ran from the Bronx to White Plains and Port Chester. The railroad went broke, and the station closed in 1937.",
+   [
+    "wiki",
+    "bren",
+    "sub"
+   ]
+  ],
+  [
+   "Back as a subway stop",
+   "New York City bought the Bronx end of the empty line in 1940. A shuttle brought trains back on May 15, 1941. The tracks were joined to the rest of the subway in 1957. New homes went up in this part of the Bronx, and between 1954 and 1961 the number of riders on the line doubled.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The lost canopies",
+   "The railroad gave these platforms fancy roofs in the style of an Italian villa. They lasted about 80 years. Workers took them down when the station was rebuilt in 1991 and 1992, and put up plain metal panels.",
+   [
+    "sub"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Baychester Avenue station",
+   "https://en.wikipedia.org/wiki/Baychester_Avenue_station"
+  ],
+  "bren": [
+   "Joseph Brennan, Abandoned Stations, Bronx railroads",
+   "http://www.columbia.edu/~brennan/abandoned/bronx.html"
+  ],
+  "sub": [
+   "The SubwayNut, Baychester Avenue",
+   "https://subwaynut.com/irt/baychestern5/index.php"
+  ]
+ }
+}

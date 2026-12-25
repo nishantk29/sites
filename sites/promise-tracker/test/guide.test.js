@@ -68,9 +68,9 @@ describe('city guide', () => {
   it('wears one name everywhere, including the settings, credits and missing pages', async () => {
     for (const path of ['/', '/about/', '/credits/', '/settings/', '/nothing/', '/policies/jails/']) {
       const text = await (await get(path)).text();
-      expect(text, path).toContain('<span class="nk-top__name">Upstream</span>');
+      expect(text, path).toContain('<span class="nk-top__name">City Hall Explained</span>');
       expect(text, path).toContain('href="/upstream.css"');
-      expect(text.replace(/<ul class="nk-notfound__list">[\s\S]*?<\/ul>/, ''), path).not.toMatch(/Policy Receipts|How New York Runs/);
+      expect(text.replace(/<ul class="nk-notfound__list">[\s\S]*?<\/ul>/, ''), path).not.toMatch(/Policy Receipts|How New York Runs|>Upstream</);
     }
   });
 

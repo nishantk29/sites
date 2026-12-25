@@ -297,5 +297,82 @@ window.GAMES = [
     about: "A tile-drafting game for a TV and phones. Take creatures from three currents and let them sink into your pool.",
     color: "#1FA6B8", ink: "#111113",
     mark: '<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M9 19c5-4 10-4 15 0s10 4 15 0M9 29c5-4 10-4 15 0s10 4 15 0"/><circle cx="24" cy="39" r="4"/>'
+  },
+  {
+    id: "frontroom", visible: false, kind: "game",
+    name: "Front Room",
+    href: "https://frontroom.hatethespurs.com",
+    players: "2-8 players", min: 2, max: 8,
+    situations: ["living-room"], styles: ["own-phones"],
+    tag: "Party games for the TV. Phones are the controllers.",
+    about: "Three party games on one TV: draw and guess, guess the show of hands, and write the best ending. Everyone plays from their own phone.",
+    color: "#3D7BFF", ink: "#111113",
+    mark: '<rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 41h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+  },
+  {
+    id: "linesdown", visible: false, kind: "game",
+    name: "Lines Down",
+    href: "https://linesdown.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Ride the wires and light the towns back up.",
+    about: "A platform game. Ines rides the wires over a dark hillside, lights every bulb she touches and faces the birds that took the copper. Sixteen levels in four worlds.",
+    color: "#2A2147", ink: "#FFF4E2",
+    mark: '<path d="M6 11c13 10 23 10 36 0" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path d="M20 18h8v6h-8z"/><path d="M24 23c7 0 10.500 5 10.500 9.800S30.500 42 24 42s-10.500-4.500-10.500-9.200S17 23 24 23z"/>'
+  },
+  {
+    id: "beeswax", visible: false, kind: "game",
+    name: "Beeswax",
+    href: "https://beeswax.hatethespurs.com",
+    players: "1-4 players", min: 1, max: 4,
+    situations: ["on-the-go", "living-room"], styles: ["one-phone", "own-phones"],
+    tag: "Polish the museum before it opens. The exhibits would rather you didn’t.",
+    about: "A chase through fifteen museum floors at night. Every tile you cross takes a shine, and the suit of armour is not happy about it. Play alone, share a laptop, or steer from your own phones with the museum on a TV.",
+    color: "#143B33", ink: "#F6F1E2",
+    mark: '<path d="M22 6 38 15.500v18L22 43 6 33.500v-18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z"/>'
+  },
+  {
+    id: "onthehour", visible: false, kind: "game",
+    name: "On the Hour",
+    href: "https://onthehour.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Run the right time across the city.",
+    about: "A running game. Bas carries the one watch that is right across the city, from one in the morning until noon, over rooftops, rails and carts. Twelve levels, one for each hour.",
+    color: "#1E2B42", ink: "#FFF6E0",
+    mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
+  },
+  {
+    id: "wards", visible: false, kind: "game",
+    name: "Wards",
+    href: "https://wards.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Solve twelve great locks from the inside.",
+    about: "An adventure inside twelve great locks. Pull levers, turn whole floors, find your tools and face the warden at the heart of each lock.",
+    color: "#2A1218", ink: "#FFF6E0",
+    mark: '<path d="M24 5a13 13 0 0 1 7.500 23.600L35.500 43h-23l4-14.400A13 13 0 0 1 24 5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 14v12M19 18h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
+  },
+  {
+    id: "earlyround", visible: false, kind: "game",
+    name: "Early Round",
+    href: "https://earlyround.hatethespurs.com",
+    players: "1-4 players", min: 1, max: 4,
+    situations: ["on-the-go", "living-room"], styles: ["one-phone", "own-phones"],
+    tag: "Race your delivery cart home before the city wakes.",
+    about: "Six delivery carts, twelve tracks and a city that wakes up as you race through it. What you carry is what you race with, and it weighs you down until you use it. Race the computer, your own best run, or up to three friends on their own phones.",
+    color: "#2C3368", ink: "#FFF6E6",
+    mark: '<path d="M9 33a15 15 0 0 1 30 0M24 33V22M24 33l-8-7M24 33l8-7M5 36h38M16 43h16M24 11V5M11 17l-5-4M37 17l5-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  },
+  {
+    id: "rightofway", visible: false, kind: "game",
+    name: "Right of Way",
+    href: "https://rightofway.hatethespurs.com",
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
+    tag: "Drive Sheikh Zayed Road past the towers of Dubai.",
+    about: "A driving game. Take your car down Sheikh Zayed Road from the Trade Centre to the Downtown turn-off, through traffic, in a city built from free maps.",
+    color: "#F0A23B", ink: "#1B1A17",
+    mark: '<path d="M19 12h10l13 28H6z"/><path d="M22.800 17h2.400l.4 6h-3.200zM22.300 28h3.400l.6 9h-4.600z" fill="#F0A23B"/>'
   }
 ];

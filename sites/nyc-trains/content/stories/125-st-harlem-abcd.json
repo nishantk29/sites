@@ -1,0 +1,51 @@
+{
+ "id": "sub:A15",
+ "story": [
+  [
+   "Opening night",
+   "The line opened one minute after midnight on September 10, 1932. There was no official ceremony. A group of West Side business people rode up from 42nd Street, and Harlem business leaders met them at this station. They looked it over, then all rode downtown together for a breakfast party.",
+   [
+    "nyt32"
+   ]
+  ],
+  [
+   "The long run",
+   "The next express stop south of here is 59th Street, 3 1/4 miles away. The New York Transit Museum calls it the longest underground express run in the city. By day, A and D trains pass every local station in between.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "Take the A train",
+   "Billy Strayhorn wrote “Take the ‘A’ Train,” which Duke Ellington made famous. Strayhorn said he was giving subway directions, because the line was new and people were unsure how to get to Harlem. In April 2009 the Ellington orchestra boarded an A train at this platform to play for riders.",
+   [
+    "si",
+    "nyt09",
+    "museum"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt32": [
+   "The New York Times, 1932, on nycsubway.org",
+   "https://www.nycsubway.org/wiki/Gay_Midnight_Crowds_Rides_First_Trains_in_New_Subway_(1932)"
+  ],
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 125th Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/125th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "si": [
+   "Smithsonian National Museum of American History, Take the \"A\" Train",
+   "https://americanhistory.si.edu/documentsgallery/exhibitions/ellington_strayhorn_6.html"
+  ],
+  "nyt09": [
+   "The New York Times, Taking Subway Directions, Literally, From a Song of the City, 2009",
+   "https://www.nytimes.com/2009/04/30/nyregion/30ellington.html"
+  ]
+ }
+}

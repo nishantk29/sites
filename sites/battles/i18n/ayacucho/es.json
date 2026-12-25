@@ -90,6 +90,7 @@
  "<0>The carving.</0> The carving is our own design in the manner of <1>piedra de Huamanga</1>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield.": "<0>La talla.</0> La talla es un diseño nuestro a la manera de la <1>piedra de Huamanga</1>, un alabastro blanco y blando que se extrae cerca de la ciudad de Huamanga, a unos 12 km del campo de batalla.",
  "<0>The craft.</0> Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.": "<0>El oficio.</0> Los talladores de la zona la trabajaban desde los años 1600, al principio para hacer santos y nacimientos, pintados y con toques de pan de oro. En los años posteriores a la batalla tallaron soldados, figuras de la nueva nación y la vicuña de pie sobre el león de España, y empezaron a dejar más piedra al descubierto. En 1825 Bolívar cambió el nombre de la ciudad a Ayacucho en honor a la victoria.",
  "<0>The paint.</0> The ground is painted the way the figures are: green for the pampa, ochre for the bare slopes, blue in the two ravines, and a carmine and gold border round the block. The mountain is left closer to bare stone. In the dark theme the block is lit as if by a lamp.": "<0>La pintura.</0> El terreno está pintado como las figuras: verde para la pampa, ocre para las laderas peladas, azul en las dos quebradas y un borde carmín y dorado alrededor del bloque. La montaña se ha dejado más cerca de la piedra desnuda. En el tema oscuro, el bloque se ilumina como con una lámpara.",
+ "<0>The cloth.</0> When Monet’s battalions are caught in the gully, the picture changes to woven cloth. That is our own design too. Each band is one battalion. Some units are left out so the weave stays clear.": "<0>La tela.</0> Cuando los batallones de Monet quedan atrapados en la quebrada, la imagen se convierte en tela tejida. Ese diseño también es nuestro. Cada banda es un batallón. Se omiten algunas unidades para que el tejido se vea con claridad.",
  "<0>What is ours.</0> So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied.": "<0>Lo que es nuestro.</0> Este estilo, pues, pertenece al lugar y a la época. Lo nuestro es la idea de un campo de batalla entero sacado de un solo bloque: los antiguos talladores hacían figuras sueltas y pequeños grupos, no mapas. No se ha copiado ninguna pieza de museo.",
  "<0>Today.</0> The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.": "<0>Hoy.</0> El oficio sigue vivo en Ayacucho, y en 2019 el Perú lo declaró parte del patrimonio cultural de la nación.",
  "<0>The lettering.</0> The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.": "<0>Las letras.</0> Los nombres en la piedra están en español, como los habría grabado un tallador de la época. La letra es Ibarra Real Nova, una recuperación de tipos hechos en Madrid en la década de 1770, del estilo que los impresores de la América española aún usaban en la década de 1820.",
@@ -140,6 +141,8 @@
  "Save what is left.": "Salvar lo que queda.",
  "No royal army was left in the field. Under the terms signed that evening it gave up Peru.": "No quedó ningún ejército realista en campaña. Según la capitulación firmada esa tarde, entregó el Perú.",
  "Stand on good ground, and let the enemy come at you in pieces.": "Colocarse en buen terreno y dejar que el enemigo llegue por partes.",
+ "The picture is woven cloth now. Soldiers in good order make a whole mat. Where the order goes, the mat comes apart.": "Ahora la imagen es una tela tejida. Los soldados en buen orden forman una estera entera. Donde se pierde el orden, la estera se deshace.",
+ "65 to 145": "De 65 a 145",
  "Córdova": "Córdova",
  "Colombian infantry": "Infantería colombiana",
  "La Mar": "La Mar",
@@ -161,6 +164,5 @@
  "Play again": "Ver otra vez",
  "Keep going": "Seguir",
  "Switch to light mode": "Cambiar a modo claro",
- "{0} of {1}": "{0} de {1}",
- "65 to 145": "De 65 a 145"
+ "{0} of {1}": "{0} de {1}"
 }

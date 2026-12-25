@@ -1,0 +1,58 @@
+{
+ "id": "sub:401",
+ "story": [
+  [
+   "The name",
+   "The station is named for Woodlawn Road, an old name for the top end of Bainbridge Avenue. Most people connect it with Woodlawn Cemetery, just up the street. The Woodlawn neighborhood is somewhere else. This corner is in Norwood.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The cemetery's subway stop",
+   "Woodlawn Cemetery had asked for a station nearby, and trains arrived on April 15, 1918. So many people then wanted burial plots that the cemetery opened a sales office. The line ran to Harlem, and the musicians Duke Ellington and W. C. Handy were later buried there.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Concrete arches",
+   "Squire Vickers, the subway’s chief architect, designed the station in 1917. Its frame is steel, but he covered it in smooth decorative concrete because it stands over a major road. Three big arches cross Jerome Avenue. The station is on the National Register of Historic Places.",
+   [
+    "wiki",
+    "hdc"
+   ]
+  ],
+  [
+   "Children at Play",
+   "The colored glass panels show children spinning, crouching, sliding and running. Josie Gonzalez Albright made them in 2005, the year the station was renovated. She chose jewel colors for the children because light would shine through them.",
+   [
+    "art",
+    "nycsub"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Woodlawn station (Jerome Avenue Line)",
+   "https://en.wikipedia.org/wiki/Woodlawn_station_(IRT_Jerome_Avenue_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Woodlawn Road, Norwood, 2014",
+   "https://forgotten-ny.com/2014/09/woodlawn-road-norwood"
+  ],
+  "hdc": [
+   "Historic Districts Council, Woodlawn Station",
+   "https://6tocelebrate.org/site/woodlawn-station-irt-jerome-avenue-subway-line"
+  ],
+  "art": [
+   "MTA Arts & Design, Children at Play",
+   "https://mta.info/agency/arts-design/collection/children-at-play"
+  ],
+  "nycsub": [
+   "nycsubway.org, IRT Woodlawn Line",
+   "http://nycsubway.org/wiki/IRT_Woodlawn_Line"
+  ]
+ }
+}

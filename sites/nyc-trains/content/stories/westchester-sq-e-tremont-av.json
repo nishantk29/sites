@@ -1,0 +1,66 @@
+{
+ "id": "sub:604",
+ "story": [
+  [
+   "The name",
+   "In the 1600s the Dutch called the village here Oostdorp, or East Village, because it lay east of New Amsterdam. The English named it Westchester, because it lay west of New England. The park in the square was the village green.",
+   [
+    "parks",
+    "hdc"
+   ]
+  ],
+  [
+   "The subway arrives",
+   "Trains reached the square on October 24, 1920. The line ended here until December 20, when three more stops opened. The place still felt like a country village. New homes for people who took the subway to work soon filled the area.",
+   [
+    "wiki",
+    "hdcst",
+    "nycs"
+   ]
+  ],
+  [
+   "Bearden's glass train",
+   "On the stair landing, a black subway train winds past buildings in colored glass. Romare Bearden proposed the work in 1982 and died in 1988. Two glassmakers finished it from his studies and notes. It was put up in 1993.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "An older village",
+   "The black and gold panels on the platforms remember the Siwanoy, who lived here for centuries before the Europeans came. Shervone Neckles made them in 2024. Look for a tortoise shell and antlers, which the Siwanoy turned into tools, bowls and jewelry.",
+   [
+    "land"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Owen F. Dolen Park",
+   "https://www.nycgovparks.org/parks/owen-dolen-park/history"
+  ],
+  "hdc": [
+   "Historic Districts Council, Westchester Square",
+   "https://6tocelebrate.org/neighborhood-items/westchester-square-the-bronx"
+  ],
+  "wiki": [
+   "Wikipedia, Westchester Square-East Tremont Avenue station",
+   "https://en.wikipedia.org/wiki/Westchester_Square%E2%80%93East_Tremont_Avenue_station"
+  ],
+  "hdcst": [
+   "Historic Districts Council, the Westchester Square station",
+   "https://6tocelebrate.org/site/westchester-square-east-tremont-ave-pelham-line-station"
+  ],
+  "art": [
+   "MTA Arts & Design, City of Glass",
+   "https://www.mta.info/agency/arts-design/collection/untitled-city-of-light"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://nycsubway.org/wiki/IRT_Pelham_Line"
+  ],
+  "land": [
+   "MTA Arts & Design, The Land Between Open Water",
+   "https://www.mta.info/agency/arts-design/collection/land-between-open-water"
+  ]
+ }
+}

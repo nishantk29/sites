@@ -6,16 +6,19 @@ import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-sy
 import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
-import { cardsCss, loadSites, placeArt } from './cards.mjs';
+import { cardsCss, loadSites, placeArt, stripe } from './cards.mjs';
 // Which sites, and in what order, from data/sites.json; their words, colours, lettering and art from each site's own card.json.
 const sites = loadSites();
 const placed = placeArt(sites);
+fs.writeFileSync('public/art/cards/stripe.svg', stripe(sites));
 fs.writeFileSync('public/cards.css', cardsCss(sites, placed));
 // The booklet and the panel show the site's own art, so that is also their still picture. The other things have a photograph.
 const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed.get(s.host) : null);
-const still = (s, attrs, alt) => {
+// The list's small pictures have no words of their own and get their size from site.css.
+const still = (s, kind, alt) => {
   const own = shows(s);
-  return `<img ${attrs} src="${own?.light ?? `/art/${s.host}.webp`}" width="1200" height="900" alt="${esc(alt)}"`;
+  const print = own?.light.endsWith('.webp');
+  return `<img class="${kind}${print ? ' print' : ''}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="960" height="640"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -80,7 +83,7 @@ const arc = (cx, cy, r, from, to) => {
   return `M${at(from)}A${r} ${r} 0 ${(to - from + 360) % 360 > 180 ? 1 : 0} 1 ${at(to)}`;
 };
 const COYG = [arc(50, 50, 42, 40, 320), 'M162 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84z', 'M226 4L262 42L298 4M262 42V100', `${arc(374, 50, 42, 0, 318)}M416 50H378`].join('');
-const WHY = `<p class="why"><svg viewBox="-4 -5 432 110" role="img" aria-label="COYG">${['a', 'b', 'c'].map((k) => `<path class="why__${k}" d="${COYG}"/>`).join('')}</svg></p>`;
+const WHY = `<p class="why"><svg viewBox="-4 -5 432 110" role="img" aria-label="COYG"><path id="coyg" class="why__a" d="${COYG}"/>${['b', 'c'].map((k) => `<use href="#coyg" class="why__${k}"/>`).join('')}</svg></p>`;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
@@ -106,29 +109,27 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  phonehelp: 'A phone in a thick amber case, its screen full of bright app buttons, with a big green tick on the corner.',
-  receipts: 'A block of yellow land with a blue river winding down it through four pairs of red gates, all open.',
-  nyctrains: 'A stainless steel 7 train car on a length of track, lights on.',
-  reelmap: 'A globe on a brass stand with a loop of film around it.',
+  phonehelp: 'A phone in an amber case, its screen full of app buttons, with a green tick.',
+  receipts: 'A block of yellow land with a blue river winding through four pairs of open red gates.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
-  power: 'The rotor of a gas turbine on two bearings, with rows of steel and copper blades.',
   gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
-  battles: 'Two armies of small pieces, one closing round the other in a crescent.',
 };
 const section = (s, i) => {
   const f = fact(s);
-  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name" data-thing="${s.thing ?? 'panel'}"${shows(s) ? ` data-art="${shows(s).light}"${shows(s).dark ? ` data-art-dark="${shows(s).dark}"` : ''}${shows(s).motion ? ` data-motion="${shows(s).motion}"` : ''}` : ''}>
-  ${still(s, 'class="site__art"', shows(s) ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
-  <div class="site__words">
-    <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
-    <p class="site__desc">${esc(s.desc)}</p>
-    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
-  </div>
+  // data-art says what the site's own art comes with: a dark picture, a moving one, or neither. The stage finds them beside the picture.
+  const own = shows(s), art = own ? ` data-art="${[own.dark && 'dark', own.motion && 'moves'].filter(Boolean).join(' ')}"` : '';
+  return `<section class="site site--${s.host}" id="${s.host}" aria-labelledby="${s.host}-name"${s.thing ? ` data-thing="${s.thing}"` : ''}${art}>
+${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
+<div class="site__words">
+<h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
+<p class="site__desc">${esc(s.desc)}</p>
+${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s.host)}">Open ${esc(s.name)}</a>
+</div>
 </section>`;
 };
 // The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
-const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}">${still(s, 'class="jump__art"', '')}><span>${esc(s.name)}</span></a></li>`);
+const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}">${still(s, 'jump__art', '')}><span>${esc(s.name)}</span></a></li>`);
 // Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
 const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 
@@ -142,7 +143,7 @@ ${top({ h1: true })}
   <ol class="index">
 ${jumps.join('\n')}
   </ol>
-  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
+  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status" data-label="How about {0}?"></p></div>
 </div>
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>

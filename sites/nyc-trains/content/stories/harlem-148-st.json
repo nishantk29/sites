@@ -1,0 +1,64 @@
+{
+ "id": "sub:301",
+ "story": [
+  [
+   "In the train yard",
+   "This station was built inside a train yard. The Lenox Yard had been here since 1904. Planners turned two of its tracks into a stop, which kept the cost low. It opened on May 13, 1968, and moved the end of the line three blocks past 145th Street.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "Not really underground",
+   "It looks like a tunnel, but the station and the yard sit at ground level. A high school and an apartment complex stand above them on columns. The builders used the space over the yard to put up schools as part of the same project.",
+   [
+    "wiki",
+    "ar"
+   ]
+  ],
+  [
+   "The name",
+   "Planners first wanted to call it 149th Street-Seventh Avenue. That could be mixed up with 149th Street-Grand Concourse in the Bronx, so they chose 148th Street-Lenox Terminal. The way in is still on 149th Street.",
+   [
+    "wiki",
+    "map"
+   ]
+  ],
+  [
+   "The steel ramp",
+   "A ramp from the street to the platform opened in May 2026. Its railing holds 36 steel panels by Michael A. Cummings, a quilt maker who has lived in Harlem for more than 50 years. The work is called Harlem Reflections.",
+   [
+    "mta",
+    "wiki",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Harlem-148th Street station",
+   "https://en.wikipedia.org/wiki/Harlem%E2%80%93148th_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, IRT Passengers Get New 148th St. Station, 1968",
+   "https://www.nytimes.com/1968/05/14/archives/irt-passengers-get-new-148th-st-station.html"
+  ],
+  "ar": [
+   "New York City Transit Authority, annual report, 1968",
+   "https://images.cf.nycsubway.org/images/pdf/nyct_annual_report_1968.pdf"
+  ],
+  "map": [
+   "MTA, 3 train line map",
+   "https://www.mta.info/maps/subway-line-maps/3-line"
+  ],
+  "mta": [
+   "MTA, Accessibility Upgrades at Harlem-148 St Station, 2026",
+   "https://www.mta.info/press-release/mta-unveils-accessibility-upgrades-harlem-148-st-station"
+  ],
+  "art": [
+   "MTA Arts & Design, Harlem Reflections",
+   "https://www.mta.info/arts-design/collection/harlem-reflections"
+  ]
+ }
+}

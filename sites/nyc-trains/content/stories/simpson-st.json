@@ -1,0 +1,61 @@
+{
+ "id": "sub:217",
+ "story": [
+  [
+   "First trains",
+   "The station opened on November 26, 1904, but subway trains could not reach it yet. Trains from the old Second and Third Avenue elevated lines came instead. Subway trains began on July 10, 1905, once the tracks were joined up.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The Simpson estate",
+   "The Simpson family had a large country estate in this part of the Bronx. The American Real Estate Company bought it and helped start a building boom. In 1913 The New York Times wrote that the area had filled up with apartment houses in just a few years.",
+   [
+    "nyt",
+    "comfort"
+   ]
+  ],
+  [
+   "Houses in the air",
+   "Each platform has its own little station house from 1904, high above the street. The architects were Heins & LaFarge. Inside are plank floors and wood-paneled walls, and stations like this kept a potbellied stove in the waiting room. The station joined the National Register in 2004.",
+   [
+    "nps",
+    "reg"
+   ]
+  ],
+  [
+   "Flowers in glass",
+   "Colored glass panels by Lisa Amowitz show fallen buildings with flowers blooming around them. She lives in the Bronx and teaches there. For her, flowers mean starting again. The work is called Urban Renewal.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Simpson Street station",
+   "https://en.wikipedia.org/wiki/Simpson_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, The Real Estate Field, December 3, 1913",
+   "https://nytimes.com/1913/12/03/archives/the-real-estate-field-seven-apartment-houses-in-hunts-point-section.html"
+  ],
+  "comfort": [
+   "History of Bronx Borough, by Randall Comfort",
+   "https://archive.org/stream/historyofbronxbo00comf/historyofbronxbo00comf_djvu.txt"
+  ],
+  "nps": [
+   "National Register of Historic Places, Simpson Street Subway Station form, 2004",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/04001027.pdf"
+  ],
+  "reg": [
+   "National Park Service, Simpson Street register entry",
+   "https://npgallery.nps.gov/AssetDetail/NRIS/04001027"
+  ],
+  "art": [
+   "MTA Arts & Design, Urban Renewal",
+   "https://www.mta.info/agency/arts-design/collection/urban-renewal"
+  ]
+ }
+}

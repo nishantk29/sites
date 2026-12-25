@@ -1,0 +1,35 @@
+export default {
+  slug: 'hair-styler',
+  name: 'an air styler',
+  title: 'Air styler',
+  group: 'cleaning',
+  categories: ['Hair Styler', 'Hair dryer'],
+  label: 'An air styler pulled apart along its length: dust cage, fan and motor, heater, handle with its buttons, and the barrel with its slots.',
+  lead: 'Fast air sticks to a curved surface and follows it round. This blows a thin sheet of air round a barrel, and a lock of damp hair gets pulled along and wraps itself on.',
+  steps: [
+    ['Dust cage', 'Air comes in here through a fine mesh that stops hair and fluff from reaching the motor.'],
+    ['Fan and motor', 'A small fan that spins very fast. It has to push hard, because the slots in the barrel are narrow.'],
+    ['Heater', 'Warms the air as it goes by. A sensor checks the air more than 40 times a second and a chip keeps it below 302°F (150°C). A curling iron can be far hotter.'],
+    ['Handle and buttons', 'One button sets the heat and one sets the speed. Push the power button up and hold it for cold air, which sets the curl.'],
+    ['Barrel', 'Air comes out of six long slots, all blowing the same way round. A twist takes the barrel off so that you can put on a brush or a dryer.'],
+  ],
+  wrong: 'If it will not curl or cuts out',
+  fixes: [
+    ['It stops or flashes a light', 'The dust cage is blocked and it has shut down to protect itself. Unplug it, let it cool, pull the cage off, brush it and rinse it. Let it dry for an hour or two before you put it back.', 1],
+    ['Hair does not wrap', 'Take less hair at a time and hold the ends near the barrel, not on it. A blocked cage also weakens the air.', 5],
+    ['The curl falls out', 'The hair was too wet or too dry. Start with it slightly damp, and finish each curl with a few seconds of cold air.', 4],
+  ],
+  history: [
+    ['1888', 'Alexandre Godefroy built the first hair dryer for his salon in France. Customers sat under a hood fed with hot air from a gas stove.'],
+    ['About 1920', 'Dryers small enough to hold in one hand went on sale. They were made of metal and got very hot.'],
+    ['1991', 'Hair dryers sold in the United States had to have a plug that cuts the power if they fall in water.'],
+    ['2018', 'Dyson brought out the Airwrap. The effect it uses is named after Henri Coanda, an aircraft engineer from Romania.'],
+  ],
+  others: 'A plain hair dryer has the same fan and heater and just blows straight out. A curling iron has no fan at all: a hot metal rod does the work, and touches the hair.',
+  sources: [
+    ['Dyson: the engineering of airflow', 'https://www.dyson.com/newsroom/features/technology/love-is-in-the-air'],
+    ['Currys: how to clean the filter', 'https://www.currys.co.uk/techtalk/how-to/how-to-clean-dyson-airwrap-filter.html'],
+    ['Bustle: how the Dyson Airwrap works', 'https://www.bustle.com/p/how-does-the-dyson-airwrap-work-this-innovative-piece-of-tech-will-make-hair-styling-absolute-breeze-12262887'],
+    ['Wikipedia: hair dryer', 'https://en.wikipedia.org/wiki/Hair_dryer'],
+  ],
+};

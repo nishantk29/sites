@@ -1,0 +1,55 @@
+{
+ "id": "sub:135",
+ "story": [
+  [
+   "The canal",
+   "There really was a canal. Collect Pond, a deep pool east of here, had become so dirty that the city decided to get rid of it. In 1805, a canal forty feet wide was opened to drain the water away. The street on its path is still called Canal Street.",
+   [
+    "parks",
+    "tour"
+   ]
+  ],
+  [
+   "A lost church",
+   "The mosaics on the 1 platforms show St. John’s Chapel, which stood just south of here on Varick Street. Trinity Church built it in 1807. It was torn down in 1918, when Varick Street was widened for the subway. This station opened on July 1 of the same year.",
+   [
+    "nypl",
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "Birds on the railings",
+   "Look along the railings in the A, C and E station. Artists Walter Martin and Paloma Muñoz filled it with bronze birds in 2001. There are 174 grackles and blackbirds, and seven crows. The artists said birds are social creatures, just like New Yorkers.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Collect Pond Park",
+   "https://www.nycgovparks.org/parks/M242/history"
+  ],
+  "tour": [
+   "New York City Tourism, NYC street name history",
+   "https://www.nyctourism.com/articles/nyc-street-name-meanings"
+  ],
+  "nypl": [
+   "New York Public Library, Where Is St. John’s?",
+   "https://www.nypl.org/blog/2010/01/21/where-st-johns-how-place-names-live-west-village"
+  ],
+  "fny": [
+   "Forgotten New York, St. John’s Chapel",
+   "https://forgotten-ny.com/2018/02/st-johns-chapel-tribeca"
+  ],
+  "wiki": [
+   "Wikipedia, Canal Street station (IRT Broadway–Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/Canal_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, A Gathering",
+   "https://www.mta.info/agency/arts-design/collection/a-gathering"
+  ]
+ }
+}

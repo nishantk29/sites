@@ -1,0 +1,45 @@
+{
+ "id": "sub:A46",
+ "story": [
+  [
+   "The name",
+   "Nostrand Avenue is named for a Brooklyn farming family. Its first member here, Hans Hansen, came to America in the 1600s. He came from Nordstrand, an island off the coast of what is now Germany. His children took the island’s name as their own.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Upside down",
+   "The A stops upstairs and the C stops downstairs. No other two-level express station in the subway puts the express trains on top. The station was first planned as a local stop, with only two platforms. The upper level was meant to be a mezzanine.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The closed entrance",
+   "For three decades, riders could not use the entrances at Bedford Avenue. They were shut because of crime, when the police could not watch the long corridor properly. The entrances opened again on February 4, 2021. They are almost a quarter mile from the ones at Nostrand Avenue.",
+   [
+    "mta",
+    "paper"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Nostrand Playground",
+   "https://www.nycgovparks.org/parks/nostrand-playground/highlights"
+  ],
+  "wiki": [
+   "Wikipedia, Nostrand Avenue station (IND Fulton Street Line)",
+   "https://en.wikipedia.org/wiki/Nostrand_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "mta": [
+   "MTA, Bedford Av entrances reopen, 2021",
+   "https://www.mta.info/press-release/mta-reopens-bedford-av-entrances-of-nostrand-av-ac-subway-station"
+  ],
+  "paper": [
+   "Brooklyn Paper, Nostrand Avenue entrance reopens, 2021",
+   "https://www.brooklynpaper.com/nostrand-avenue-station-entrance-reopens-after-more-than-30-years/"
+  ]
+ }
+}

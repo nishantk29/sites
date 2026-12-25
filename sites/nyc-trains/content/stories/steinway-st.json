@@ -1,0 +1,47 @@
+{
+ "id": "sub:G19",
+ "story": [
+  [
+   "The piano family",
+   "The street is named for the Steinways, who make pianos. In the 1870s William Steinway moved part of the company from Manhattan to Astoria after its workers went on strike. The village built around the factory had its own library, kindergarten and fire company.",
+   [
+    "qne",
+    "eagle"
+   ]
+  ],
+  [
+   "Still making pianos",
+   "William Steinway also led the city’s subway commission, but died in 1896, before the line or its tunnels were finished. The Steinway Tunnels under the East River carry the family name too. The piano factory is still open in the neighborhood and has hundreds of workers.",
+   [
+    "qne",
+    "eagle"
+   ]
+  ],
+  [
+   "Purple means local",
+   "The station opened on August 19, 1933, with a purple tile band edged in black. The colors were a code. Each express stop started a new color, and the local stops after it kept that color. The other local stops between Queens Plaza and Roosevelt Av are purple too.",
+   [
+    "wiki",
+    "tiles"
+   ]
+  ]
+ ],
+ "sources": {
+  "qne": [
+   "Queens Name Explorer, Steinway",
+   "https://nameexplorer.urbanarchive.org/pr/nameexplorer/post/7b84f0c1-c7ff-4af8-8938-15aa862e745e"
+  ],
+  "eagle": [
+   "Queens Daily Eagle, How Steinway & Sons moved to Astoria",
+   "https://queenseagle.com/all/2021/7/22/gilded-age-labor-struggles-and-how-steinway-amp-sons-moved-to-astoria"
+  ],
+  "wiki": [
+   "Wikipedia, Steinway Street station",
+   "https://en.wikipedia.org/wiki/Steinway_Street_station"
+  ],
+  "tiles": [
+   "nycsubway.org, IND Station Tile Colors",
+   "https://www.nycsubway.org/wiki/IND_Station_Tile_Colors"
+  ]
+ }
+}

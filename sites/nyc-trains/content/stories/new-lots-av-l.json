@@ -1,0 +1,50 @@
+{
+ "id": "sub:L27",
+ "story": [
+  [
+   "The name",
+   "In the 1670s, farmers from Flatbush moved east to clear new land. They called it New Lots, to tell it apart from the old lots they had left behind. The Dutch had called the area Ostwout, or East Woods. New Lots became a separate town in 1852.",
+   [
+    "arch",
+    "jstor"
+   ]
+  ],
+  [
+   "Steam trains first",
+   "Trains ran along here long before the subway. In 1865 a small steam railroad began carrying people down Van Sinderen Avenue to Canarsie, where ferries crossed Jamaica Bay. The Brooklyn Rapid Transit company took it over in 1906, raised the tracks north of New Lots Avenue and opened the new line that July.",
+   [
+    "early"
+   ]
+  ],
+  [
+   "Sixteen windows",
+   "The glass panels by Eugenie Tung show people at home, seen through their windows. On the Manhattan side they are getting ready for the day. On the Canarsie side they are home again in the evening. The work is called 16 Windows and dates from 2007.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "arch": [
+   "NYC Municipal Archives, New Lots town records",
+   "https://a860-collectionguides.nyc.gov/repositories/2/accessions/2587"
+  ],
+  "jstor": [
+   "Brooklyn By Name, by Leonard Benardo and Jennifer Weiss",
+   "https://www.jstor.org/stable/j.ctt155jkbs"
+  ],
+  "early": [
+   "nycsubway.org, Early Rapid Transit in Brooklyn",
+   "https://www.nycsubway.org/wiki/Early_Rapid_Transit_in_Brooklyn,_1878-1913"
+  ],
+  "art": [
+   "MTA Arts & Design, 16 Windows",
+   "https://mta.info/agency/arts-design/collection/16-windows"
+  ],
+  "wiki": [
+   "Wikipedia, New Lots Avenue station (Canarsie Line)",
+   "https://en.wikipedia.org/wiki/New_Lots_Avenue_station_(BMT_Canarsie_Line)"
+  ]
+ }
+}

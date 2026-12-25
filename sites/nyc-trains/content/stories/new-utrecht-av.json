@@ -1,0 +1,50 @@
+{
+ "id": "sub:N04",
+ "story": [
+  [
+   "The name",
+   "New Utrecht was a Dutch town that covered this corner of Brooklyn. Cornelius van Werckhoven began buying the land in 1652. After he died, Jacques Cortelyou laid out the town and named it for his employer’s home city, Utrecht. Brooklyn took the town over in 1894.",
+   [
+    "lpc",
+    "nni",
+    "archives"
+   ]
+  ],
+  [
+   "Tracks in a trench",
+   "The N train runs here in an open cut, a long trench below the street. The station opened on June 22, 1915. A side track once led off to the Rubel Ice Company. It was taken out in the 1930s. The station has been on the National Register of Historic Places since 2005.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Weeds on the wall",
+   "Fourteen mosaics run along the two platforms. Andrea Dezsö made them in 2019 after noticing wild plants growing in empty lots and even potholes nearby. She said it made her smile each time she saw one. The work is called Nature Wall.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, New Utrecht Reformed Dutch Church Cemetery report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/1978.pdf"
+  ],
+  "nni": [
+   "New Netherland Institute, New Utrecht",
+   "https://newnetherlandinstitute.org/history-and-heritage/digital-exhibitions/a-tour-of-new-netherland/long-island/new-utrecht"
+  ],
+  "archives": [
+   "NYC Municipal Archives, Old Town records",
+   "https://a860-collectionguides.nyc.gov/repositories/2/resources/61"
+  ],
+  "wiki": [
+   "Wikipedia, New Utrecht Avenue station",
+   "https://en.wikipedia.org/wiki/New_Utrecht_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Nature Wall",
+   "https://mta.info/agency/arts-design/collection/nature-wall"
+  ]
+ }
+}

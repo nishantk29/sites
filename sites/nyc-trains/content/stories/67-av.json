@@ -1,0 +1,50 @@
+{
+ "id": "sub:G09",
+ "story": [
+  [
+   "A wooden footbridge",
+   "While crews dug the subway under Queens Boulevard, people still had to get across. From 1929 to 1932 they used a wooden footbridge at 67th Avenue. New brick houses went up nearby while the next blocks were still empty. A buyer needed $950 down.",
+   [
+    "chron"
+   ]
+  ],
+  [
+   "The last day of 1936",
+   "The station opened on December 31, 1936, one of eight new stops between Roosevelt Avenue and Kew Gardens. Money from the federal Public Works Administration helped pay for the line. Many apartment houses soon followed in Forest Hills and Rego Park.",
+   [
+    "deal",
+    "times"
+   ]
+  ],
+  [
+   "Shut for 25 years",
+   "The two stairways at the east end, at 67th Drive, were built with the rest of the station but stayed closed. Too few riders needed them. They were first used in February 1962, when 20,000 people a day were passing through.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "chron": [
+   "Queens Chronicle, A footbridge over the boulevard, 2014",
+   "https://www.qchron.com/qboro/i_have_often_walked/a-footbridge-over-the-boulevard/article_378d89f8-a044-5665-92b0-b4138b95dc92.html"
+  ],
+  "deal": [
+   "Living New Deal, 67th Ave Station",
+   "https://livingnewdeal.org/sites/ind-subway-queens-branch-67th-ave-station-rego-park-ny"
+  ],
+  "times": [
+   "Forest Hills Times, on the 1936 subway entrances, 2024",
+   "https://foresthillstimes.com/2024/02/23/historic-subway-entrances-undergoing-restoration"
+  ],
+  "nyt": [
+   "The New York Times, New Queens Subway Booth, 1962",
+   "https://www.nytimes.com/1962/02/03/archives/new-queens-subway-booth.html"
+  ],
+  "wiki": [
+   "Wikipedia, 67th Avenue station",
+   "https://en.wikipedia.org/wiki/67th_Avenue_station"
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "sub:A10",
+ "story": [
+  [
+   "A borrowed name",
+   "Amsterdam Avenue used to be the north part of Tenth Avenue. Local merchants wanted a better name to raise the value of their land. In 1890 the city chose one that recalled New Amsterdam, the old Dutch town. It almost picked Holland Avenue.",
+   [
+    "tenth",
+    "lw"
+   ]
+  ],
+  [
+   "The wrong street",
+   "The signs say 163 St, but you cannot get out there. The stairs to 163rd Street were in the north half of the station, and they had closed by the late 1980s. The exits now are at 161st and 162nd Streets.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Trains below",
+   "In the daytime the A train passes this station without being seen. Its express tracks run on a lower level, right below the local tracks that the C uses.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Ciguapas on the walls",
+   "The glass mosaics by Firelei Báez show ciguapas, powerful women from Dominican folktales, among tropical and local leaves. When the station reopened in 2018, neighbors spotted things they knew, like plantains and the charm bracelets that babies wear.",
+   [
+    "art",
+    "afta"
+   ]
+  ]
+ ],
+ "sources": {
+  "tenth": [
+   "Wikipedia, Tenth Avenue",
+   "https://en.wikipedia.org/wiki/Tenth_Avenue_(Manhattan)"
+  ],
+  "lw": [
+   "Landmark West, Amsterdam Avenue",
+   "https://www.landmarkwest.org/amsterdam-avenue"
+  ],
+  "wiki": [
+   "Wikipedia, 163rd Street-Amsterdam Avenue station",
+   "https://en.wikipedia.org/wiki/163rd_Street%E2%80%93Amsterdam_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Ciguapa Antellana",
+   "https://www.mta.info/agency/arts-design/collection/ciguapa-antellana-me-llamo-sueno-de-la-madrugada"
+  ],
+  "afta": [
+   "Americans for the Arts, Ciguapa Antellana, 2019",
+   "https://www.americansforthearts.org/by-program/networks-and-councils/public-art-network/public-art-year-in-review-database/ciguapa-antellana-me-llamo-sue%C3%B1o-de-la-madrugada-who-more-sci-fi-than-us"
+  ]
+ }
+}

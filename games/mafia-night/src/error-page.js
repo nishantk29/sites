@@ -1,6 +1,7 @@
 // Styled error pages (the kit's 404 template: docs/design-standard.md) for the Worker (404, 500, 426) and the static public/404.html (scripts/build-404.mjs).
 // No error text ever reaches the page: only the fixed title and line passed in.
 import { errorBody } from '../public/js/error-screen.js';
+import { town } from '../public/js/town.js';
 // The kit's top bar, footer and 404 body (packages/game-kit/chrome.mjs), so the Worker's pages match the static ones.
 import { header, footer, notFound, THEME_HEAD } from '../../../packages/game-kit/chrome.mjs';
 
@@ -30,10 +31,13 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/family.css">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/table.css">
+<link rel="stylesheet" href="/town.css">
 </head>
 <body class="f-std">
 <a class="f-skip" href="#main">Skip to content</a>
 ${header({ name: NAME })}
+<div class="town-strip">${town()}</div>
 ${status === 404 && !title ? notFound({ name: NAME }) : errorBody({ title: title || d.title, line: line || d.line })}
 ${footer()}
 </body>

@@ -1,0 +1,47 @@
+{
+ "id": "sub:R32",
+ "story": [
+  [
+   "The name",
+   "Union Street in Brooklyn is named for the Union Stores. These were warehouses by the docks on the East River in the 1800s. They held sugar, molasses and other foods.",
+   [
+    "name"
+   ]
+  ],
+  [
+   "The hidden mosaics",
+   "In a renovation finished in 1970, workers covered the old mosaic walls with large white blocks. Critics called the change dehumanizing. The Transit Authority said the old tiles were in poor condition and had no \"great artistic merit\".",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Cleaned too hard",
+   "The station was fixed again in the 1990s. While one platform was closed for the work, its shiny tiles were covered with graffiti. Workers used a strong cleaner, which damaged the glaze, so new tiles that resist graffiti were put in.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Figures above the signs",
+   "Look above the station signs for black and white figures. They are part of CommUnion, made by Emmett Wigglesworth in 1994. It has 22 panels, and he meant them to show people of different races and religions living well together.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "name": [
+   "Brownstoner, A Walk Up Union Street, 2015",
+   "https://www.brownstoner.com/architecture/a-walk-up-union-street"
+  ],
+  "wiki": [
+   "Wikipedia, Union Street station (BMT Fourth Avenue Line)",
+   "https://en.wikipedia.org/wiki/Union_Street_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, CommUnion",
+   "https://mta.info/agency/arts-design/collection/communion"
+  ]
+ }
+}

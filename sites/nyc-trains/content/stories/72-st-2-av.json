@@ -1,0 +1,63 @@
+{
+ "id": "sub:Q03",
+ "story": [
+  [
+   "A very long wait",
+   "A Second Avenue subway was first proposed in 1929. Crews dug some tunnels, but work stopped in September 1975, when the city was badly short of money, and the tunnels were sealed. Building started again in 2007. This station opened on January 1, 2017.",
+   [
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "Blasting the cavern",
+   "The station sits in a cave cut out of solid rock. Crews set off up to three blasts a day and hauled away about 1,600 tons of rubble. On August 21, 2012, one blast went wrong. It threw debris into the air and broke windows in nearby buildings.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Perfect strangers",
+   "The life-size people on the walls are mosaics by Vik Muniz, made from photographs he took of people he knows. Some are playing characters, like the police officer holding a Popsicle. One man running after his suitcase is the artist himself.",
+   [
+    "nytart",
+    "art",
+    "wiki"
+   ]
+  ],
+  [
+   "Two men holding hands",
+   "Two of the people are Thor Stockman and Patrick Kellogg, a married couple holding hands. In 2016 an art historian said he knew of no other lasting public artwork in the city that showed gay people without being about politics.",
+   [
+    "nbc"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA, Second Avenue Subway Phase 1",
+   "https://www.mta.info/project/second-avenue-subway-phase-1"
+  ],
+  "wiki": [
+   "Wikipedia, 72nd Street station (Second Avenue Subway)",
+   "https://en.wikipedia.org/wiki/72nd_Street_station_(Second_Avenue_Subway)"
+  ],
+  "nyt": [
+   "The New York Times Magazine, Tunneling Below Second Avenue, 2012",
+   "https://www.nytimes.com/2012/08/05/magazine/tunneling-below-second-avenue.html"
+  ],
+  "nytart": [
+   "The New York Times, Art Underground: A First Look at the Second Avenue Subway, 2016",
+   "https://www.nytimes.com/2016/12/19/arts/design/second-avenue-subway-art.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Perfect Strangers",
+   "https://www.mta.info/agency/arts-design/collection/perfect-strangers"
+  ],
+  "nbc": [
+   "NBC News and the Associated Press, on the gay couple in the 72nd Street mosaics, 2016",
+   "https://www.nbcnews.com/feature/nbc-out/new-subway-station-has-public-art-rarely-seen-gay-couple-n700461"
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "sub:101",
+ "story": [
+  [
+   "The name",
+   "The park next door is named for the Van Cortlandt family. Frederick Van Cortlandt built a mansion here in 1748, and his family lived on the land until the 1880s. The city took over the land in 1888, but the park did not get the family’s name until 1913.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The end of the line",
+   "The station opened on August 1, 1908. The line was first meant to stop farther south, near 230th Street. After a ship canal was finished on the Harlem River, planners moved the end of the line up to 242nd Street, beside the park.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The old station house",
+   "The architects Heins & LaFarge designed the station in a style called Victorian Gothic. It is the last end-of-the-line station of its kind on the elevated tracks. The station house has copper siding and a wooden floor, and pot-bellied stoves once kept the waiting room warm.",
+   [
+    "wiki",
+    "away"
+   ]
+  ],
+  [
+   "The scrolled sign",
+   "Look near the south end of the east platform for a station sign in a curly metal frame. It is the only scrolled sign left in the subway. The old iron railings on that platform kept their original lights.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Van Cortlandt Park history",
+   "https://www.nycgovparks.org/parks/VanCortlandtPark/history"
+  ],
+  "wiki": [
+   "Wikipedia, Van Cortlandt Park-242nd Street station",
+   "https://en.wikipedia.org/wiki/Van_Cortlandt_Park%E2%80%93242nd_Street_station"
+  ],
+  "away": [
+   "MTA Away, on the Grand Central Stones in Van Cortlandt Park, 2023",
+   "https://away.mta.info/articles/grand-central-stones-van-cortlandt-park-the-bronx-history"
+  ]
+ }
+}

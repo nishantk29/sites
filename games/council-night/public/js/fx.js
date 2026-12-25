@@ -1,10 +1,10 @@
-// The Gilded Chamber pop-outs: card draws, enactment slams, the Unrest tracker, executions and the victory pop-up.
+// The Gilded Chamber pop-outs: card draws, enactment slams, the Unrest tracker, executions and the burst at the end.
 // Styles live in fx.css. Rules this file keeps: only transform and opacity are animated; will-change is set while an
 // element animates and removed after; at most ~20 particles per burst, all removed afterwards; nothing runs while idle
 // every overlay is one-shot and <= 0.6 s in total, ignores pointer events and never blocks the game. Nothing is tied to
 // scroll or to a press: no tilt, no shake, no effect on the secret hand.
 // Only public facts are animated for everyone: a card's face is shown only on its holder's own phone.
-import { art, ROLE_ART } from './art.js';
+import { art } from './art.js';
 import { TRACKER_MAX } from './rules.js';
 
 const reduced = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -16,8 +16,6 @@ const TEAM_COLORS = {
   reform: ['#5B8FD0', '#9CC3F0', '#2F5A8A', '#E2B04A'],
   cabal: ['#E8590C', '#FF7A33', '#C2310F', '#E2B04A'],
 };
-const WIN_NAME = { reform: 'The Loyalists', cabal: 'The Syndicate' };
-const ROLE_LABEL = { reformer: 'Loyalist', cabal: 'Syndicate member', pretender: 'The Boss' };
 const rand = (a, b) => a + Math.random() * (b - a);
 // Every JS wait tied to a CSS animation goes through dur(), so the motion gate can check it stays within 400ms.
 const dur = (ms) => ms;
@@ -116,7 +114,6 @@ export function makeFx({ S, send, esc }) {
   // ------------------------------------------------------------ what changed in the public view
   function onView(prev, v) {
     if (v.phase === 'lobby' || !v.game) { last = {}; }
-    if (v.phase !== 'over') closeOver();
     if (!prev?.game || !v.game || !on(v)) return;
     const p = prev.game; const g = v.game;
     const enacted = g.reform + g.decree > p.reform + p.decree;
@@ -141,54 +138,18 @@ export function makeFx({ S, send, esc }) {
     applyLive();
   }
 
-  // ------------------------------------------------------------ the victory pop-up
-  let over = null; let prevFocus = null;
-  const mascot = (side) => `<svg class="fx-mascot" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="28" fill="var(--${side === 'reform' ? 'reform' : 'cabal'}-fill)" stroke="var(--f-ink)" stroke-width="3"/><path d="M22 20l7-10 6 8 5-11 5 11 6-8 7 10z" fill="var(--f-ink)"/><circle cx="31" cy="42" r="4" fill="var(--on-fill)"/><circle cx="49" cy="42" r="4" fill="var(--on-fill)"/><circle cx="32" cy="43" r="2" fill="#1A1410"/><circle cx="50" cy="43" r="2" fill="#1A1410"/><path d="M29 54q11 11 22 0" fill="none" stroke="var(--on-fill)" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/><circle cx="56" cy="52" r="3.5" fill="var(--on-fill)" opacity=".35"/></svg>`;
-
-  function rolesHtml(v) {
-    const roles = v.game?.roles; if (!roles) return '<p class="fx-turn">Everyone, reveal your roles.</p>';
-    return `<ul class="fx-roles">${v.players.filter((p) => roles[p.id]).map((p, i) => { const r = roles[p.id];
-      return `<li class="a-${r.side}" style="--i:${i}">${art(ROLE_ART[r.id])}<span><b>${esc(p.name)}</b><small>${ROLE_LABEL[r.id] || esc(r.name)}</small></span></li>`; }).join('')}</ul>`;
-  }
-
-  function showOver(ev) {
+  // ------------------------------------------------------------ the end: one burst over the winners, once per game
+  function gameOver(ev) {
     const v = S.view; if (!v || S.ui.overShown === `${S.code}:${ev.over}`) return;
-    S.ui.overShown = `${S.code}:${ev.over}`; closeOver(true); clearOverlays();
-    const motion = on(); const side = ev.winner === 'reform' ? 'reform' : 'cabal';
-    const el = document.createElement('div');
-    el.id = 'fx-over'; el.className = `fx-over a-${side} ${motion ? '' : 'is-static'}`;
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'fx-over-h');
-    const you = ev.you === 'won' ? '<p class="fx-you is-won">You won</p>' : ev.you === 'lost' ? '<p class="fx-you is-lost">You lost</p>' : '';
-    el.innerHTML = `<div class="fx-scrim" data-o="close"></div>
-      <div class="fx-pop"><div class="fx-card gl-card">
-        <div class="fx-band">${mascot(side)}<h2 id="fx-over-h">${WIN_NAME[side]} win</h2></div>
-        <p class="fx-reason">${esc(ev.text)}</p>${you}
-        <div class="fx-roles-wrap">${rolesHtml(v)}</div>
-        <div class="fx-btns">${v.kind === 'screen' ? '' : v.me?.host ? '<button type="button" class="f-btn f-btn--primary" data-o="restart">Play again</button><button type="button" class="f-btn f-btn--secondary" data-o="again">Change setup first</button>' : '<p class="fx-wait">Waiting for the host</p>'}<button type="button" class="f-btn f-btn--secondary" data-o="close">Close</button></div>
-      </div></div><div class="fx-parts"></div>`;
-    el.addEventListener('click', (e) => { const o = e.target.closest('[data-o]')?.dataset.o; if (o === 'again') { send({ type: 'again' }); closeOver(); } else if (o === 'restart') { send({ type: 'restart' }); closeOver(); } else if (o === 'close') closeOver(); });
-    prevFocus = document.activeElement; document.body.append(el); over = el;
-    el.querySelector('.fx-btns .f-btn')?.focus({ preventScroll: true });
-    document.addEventListener('keydown', onKey);
-    if (motion) {
-      burst(el.querySelector('.fx-parts'), 'conf', side, { delay: 0 });
-      if (navigator.vibrate) try { navigator.vibrate(ev.you === 'won' ? [40, 40, 60] : 30); } catch { /* ignore */ }
-    }
+    S.ui.overShown = `${S.code}:${ev.over}`; clearOverlays();
+    if (!on()) return;
+    const el = Object.assign(document.createElement('div'), { className: 'fx-parts' }); $fx.append(el);
+    burst(el, 'conf', ev.winner === 'reform' ? 'reform' : 'cabal'); setTimeout(() => el.remove(), dur(400));
+    if (navigator.vibrate) try { navigator.vibrate(ev.you === 'won' ? [40, 40, 60] : 30); } catch { /* ignore */ }
   }
-  const onKey = (e) => { if (e.key === 'Escape') closeOver(); };
-  function closeOver(now = false) {
-    if (!over) return;
-    const el = over; over = null; document.removeEventListener('keydown', onKey);
-    if (prevFocus?.isConnected) prevFocus.focus({ preventScroll: true }); prevFocus = null;
-    if (now || el.classList.contains('is-static') || !on()) { el.remove(); return; }
-    el.classList.add('is-out'); setTimeout(() => el.remove(), dur(120));
-  }
-  // The roles appear once the game is over: if the view with them lands after the pop-up, fill them in.
-  function refreshOver(v) { if (over && v.game?.roles) { const w = over.querySelector('.fx-roles-wrap'); if (w && !w.querySelector('.fx-roles')) w.innerHTML = rolesHtml(v); } }
 
   return {
-    onView(prev, v) { onView(prev, v); refreshOver(v); },
-    after, gameOver: showOver,
-    reset() { clearOverlays(); closeOver(true); last = {}; },
+    onView, after, gameOver,
+    reset() { clearOverlays(); last = {}; },
   };
 }

@@ -1,0 +1,61 @@
+{
+ "id": "sub:B21",
+ "story": [
+  [
+   "The name",
+   "Bay Parkway used to be plain 22nd Avenue. The new name was meant to make property along the road more appealing. For years the station signs used both names, 22nd Avenue and Bay Parkway. Two other subway lines, the N and the F, have a Bay Parkway station too.",
+   [
+    "bay",
+    "forgotten"
+   ]
+  ],
+  [
+   "Concrete over steel",
+   "Trains first stopped here on July 29, 1916. The builders covered its steel frame in concrete and added small arches over the crosswalks. Squire Vickers designed it. In 2005 it joined the National Register of Historic Places.",
+   [
+    "wiki",
+    "els"
+   ]
+  ],
+  [
+   "The car chase",
+   "In the 1971 film The French Connection, a car races a train that is running overhead. The chase was filmed under this line, along the stretch from Bay 50th Street to 62nd Street. Bay Parkway is one of the stations in between.",
+   [
+    "nycsubway"
+   ]
+  ],
+  [
+   "Paper cuts in glass",
+   "The window in the mezzanine holds Tree of Life, made by Xin Song in 2012. The artist photographed the busy street below the station, then cut the pictures into a flowering tree using a traditional Chinese paper cutting method. The paper is sealed between thick panes of glass.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "bay": [
+   "Wikipedia, Bay Parkway in Brooklyn",
+   "https://en.wikipedia.org/wiki/Bay_Parkway_(Brooklyn)"
+  ],
+  "forgotten": [
+   "Forgotten New York, Bay Parkway",
+   "https://forgotten-ny.com/2024/05/bay-parkway-bensonhurst"
+  ],
+  "wiki": [
+   "Wikipedia, Bay Parkway station on the West End Line",
+   "https://en.wikipedia.org/wiki/Bay_Parkway_station_(BMT_West_End_Line)"
+  ],
+  "els": [
+   "Forgotten New York, Monumental Els",
+   "https://forgotten-ny.com/2021/09/monumental-els"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT West End Line",
+   "https://www.nycsubway.org/wiki/BMT_West_End_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Tree Of Life",
+   "https://mta.info/agency/arts-design/collection/tree-of-life"
+  ]
+ }
+}

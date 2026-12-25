@@ -7,12 +7,71 @@ import washer from './how/washing-machine.js';
 import fridge from './how/refrigerator.js';
 import dishwasher from './how/dishwasher.js';
 import television from './how/television.js';
+import vacuum from './how/vacuum-cleaner.js';
+import microwave from './how/microwave-oven.js';
+import camera from './how/camera.js';
+import laptop from './how/laptop.js';
+import phone from './how/smartphone.js';
+import headphones from './how/headphones.js';
+import router from './how/wifi-router.js';
+import printer from './how/inkjet-printer.js';
+import cooler from './how/air-conditioner.js';
+import thermostat from './how/thermostat.js';
+import drill from './how/cordless-drill.js';
+import speaker from './how/speaker.js';
+import doorbell from './how/video-doorbell.js';
+import plug from './how/smart-plug.js';
+import watch from './how/smartwatch.js';
+import bulb from './how/smart-bulb.js';
+import mic from './how/microphone.js';
+import gameConsole from './how/game-console.js';
+import door from './how/door-sensor.js';
+import engine from './how/car-engine.js';
+import cooker from './how/pressure-cooker.js';
+import mower from './how/lawn-mower.js';
+import robot from './how/robot-vacuum.js';
+import purifier from './how/air-purifier.js';
+import mixer from './how/mixer.js';
+import board from './how/single-board-computer.js';
+import tracker from './how/tracker.js';
+import keys from './how/keyboard.js';
+import reader from './how/e-reader.js';
+import stick from './how/streaming-stick.js';
+import styler from './how/hair-styler.js';
+import hub from './how/smart-hub.js';
+import display from './how/smart-display.js';
+import monitor from './how/monitor.js';
+import bank from './how/power-bank.js';
+import audio from './how/audio-interface.js';
+import drums from './how/drum-machine.js';
+import thermometer from './how/thermometer.js';
+import blender from './how/blender.js';
+import coffee from './how/coffee-maker.js';
+import oven from './how/oven.js';
+import dryer from './how/clothes-dryer.js';
+import receiver from './how/receiver.js';
+import disc from './how/disc-player.js';
+import projector from './how/projector.js';
+import camcorder from './how/camcorder.js';
+import turntable from './how/turntable.js';
+import vcr from './how/vcr.js';
+import sewing from './how/sewing-machine.js';
+import processor from './how/food-processor.js';
+import scanner from './how/scanner.js';
+import landline from './how/landline-phone.js';
+import cassette from './how/cassette-deck.js';
+import heater from './how/water-heater.js';
+import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, dryer, fridge, dishwasher, television, projector, disc, vcr, stick, display, gameConsole, phone, landline, reader, watch, bank, laptop, monitor, keys, board, printer, scanner, router, headphones, speaker, receiver, turntable, cassette, mic, audio, camera, camcorder, engine, vacuum, robot, purifier, styler, sewing, microwave, oven, cooker, blender, processor, coffee, cooler, heater, thermostat, thermometer, hub, doorbell, door, bulb, plug, tracker, drill, mower, dj, mixer, drums, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
 export const howTitle = (h) => `How ${h.name} works`;
+
+// Group names that do not read well in the middle of a sentence as they are, and how many models a page lists.
+const KINDS = { cars: 'car', tv: 'TV and game', dj: 'DJ and music', phones: 'phone and wearable' };
+const SHOWN = 8;
 
 // The whole drawing with its numbers on it, each a link to its step. public/ink/how-play.js moves the ink.
 function figure(h) {
@@ -29,7 +88,7 @@ const close = (h, i) => `<svg class="how__close" viewBox="${h.close[i]}" aria-hi
 export function howPage(h, models, esc) {
   const words = ([a, b]) => `<strong>${a}</strong> <span>${b}</span>`;
   const group = GROUPS.find((g) => g.slug === h.group);
-  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${group.slug === 'tv' ? 'TV and game' : group.name.toLowerCase()} manuals</a></li></ul></li>`;
+  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.slice(0, SHOWN).map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.model.startsWith(e.brand) ? e.model : `${e.brand} ${e.model}`)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${KINDS[group.slug] ?? group.name.toLowerCase().replace(/s$/, '')} manuals</a></li></ul></li>`;
   const body = `<div class="how__top">
 <section class="top">
   <h1>${howTitle(h)}</h1>

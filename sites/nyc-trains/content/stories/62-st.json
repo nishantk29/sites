@@ -1,0 +1,50 @@
+{
+ "id": "sub:B16",
+ "story": [
+  [
+   "Bath Junction",
+   "Two railroads to the shore once crossed here at street level, and the spot was called Bath Junction. Each railroad had its own name for it at first. Then one line was put up in the air and the other down in a cut, and the old name was dropped. The D platforms opened on June 24, 1916.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The end of the chase",
+   "The car chase in The French Connection, a film from 1971, ends at this station. Gene Hackman plays a detective who races a train from Bay 50 St by car. He catches the gunman on the station stairs. The crew spent about five weeks shooting it.",
+   [
+    "film",
+    "dga",
+    "hyper"
+   ]
+  ],
+  [
+   "Rabbits in the railings",
+   "Check the steel railings on the way to the N train. Andrea Dezsö cut plants, birds, rabbits and grasshoppers into them, like a paper cutout. They are the living things that get by on their own in the streets around here. The work is called Nature Rail.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 62nd Street station (BMT West End Line)",
+   "https://en.wikipedia.org/wiki/62nd_Street_station_(BMT_West_End_Line)"
+  ],
+  "film": [
+   "Brooklyn Paper, Brooklyn locations in BAM’s subway film series, 2014",
+   "https://www.brooklynpaper.com/all-the-brooklyn-locations-in-bams-subway-film-series"
+  ],
+  "dga": [
+   "Directors Guild of America, Anatomy of a Chase, 2006",
+   "https://www.dga.org/craft/dgaq/issues/0603-fall-2006/feature-anatomy-of-a-chase"
+  ],
+  "hyper": [
+   "The Physics Factbook, Speed of a Car: The French Connection",
+   "https://hypertextbook.com/facts/2005/FrenchConnection.shtml"
+  ],
+  "art": [
+   "MTA Arts & Design, Nature Rail",
+   "https://mta.info/agency/arts-design/collection/nature-rail"
+  ]
+ }
+}

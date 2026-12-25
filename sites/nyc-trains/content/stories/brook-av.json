@@ -1,0 +1,39 @@
+{
+ "id": "sub:618",
+ "story": [
+  [
+   "The buried brook",
+   "A real stream gave Brook Avenue its name. Mill Brook ran down through the Bronx along this route and emptied into the Bronx Kill. The Lenape people called it Acrahung. It was covered over in the 1800s, and the station sits across its old bed.",
+   [
+    "parks",
+    "hidden"
+   ]
+  ],
+  [
+   "B for Brook",
+   "The station opened in January 1919, and the platforms still have mosaics in the style of that time. Look for square plaques with the letter B, set in a band of blue and green diamonds. Some sections are careful copies put in to replace the first ones.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Brook Park",
+   "https://www.nycgovparks.org/parks/brook-park/highlights/9704"
+  ],
+  "hidden": [
+   "Hidden Waters blog, Parks on Mill Brook, 2018",
+   "https://hiddenwatersblog.wordpress.com/2018/03/21/millbkpks"
+  ],
+  "wiki": [
+   "Wikipedia, Brook Avenue station",
+   "https://en.wikipedia.org/wiki/Brook_Avenue_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://nycsubway.org/wiki/IRT_Pelham_Line"
+  ]
+ }
+}

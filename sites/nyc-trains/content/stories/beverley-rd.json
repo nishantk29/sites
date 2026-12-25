@@ -1,0 +1,63 @@
+{
+ "id": "sub:D29",
+ "story": [
+  [
+   "Three e’s",
+   "This station spells Beverley with three e’s. The Beverly Road stop on the 2 and 5 trains has two. The street was once Avenue B. Developers had this western part renamed with the English spelling. The eastern part later got the American one.",
+   [
+    "bhf",
+    "times"
+   ]
+  ],
+  [
+   "Out of the way",
+   "The first station here opened around 1900 at street level, for buyers in the new Prospect Park South houses. Neighbors disliked the soot and noise of trains. The tracks were moved down into a trench, and this station house was finished in 1907.",
+   [
+    "wiki",
+    "brown"
+   ]
+  ],
+  [
+   "The next stop is close",
+   "Cortelyou Road, the next station south, is only about 600 feet away. Both stops were built for new housing developments. A local developer talked the railroad into adding the second one, on a street with shops.",
+   [
+    "brown",
+    "brown2"
+   ]
+  ],
+  [
+   "Garden Stops",
+   "Patsy Norvell added a garden of steel and glass to the station in 1994. The railings curve like climbing plants. In the waiting room, leaves and flowers are etched into the windows above the tracks.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "bhf": [
+   "The Brooklyn Hall of Fame, lettered avenues",
+   "https://thebrooklynhalloffame.com/list-of-lettered-brooklyn-avenues-a-m"
+  ],
+  "times": [
+   "Secrets of the Subway, with a transit sign expert’s answer",
+   "https://secretsofthesubway.com/2020/10/14/123-irt-broadway-7th-ave-line"
+  ],
+  "wiki": [
+   "Wikipedia, Beverley Road station",
+   "https://en.wikipedia.org/wiki/Beverley_Road_station"
+  ],
+  "brown": [
+   "Brownstoner, 1512 Beverley Road, 2014",
+   "https://www.brownstoner.com/architecture/building-of-the-day-1512-beverley-road"
+  ],
+  "brown2": [
+   "Brownstoner, Beverley Road subway station, 2010",
+   "https://www.brownstoner.com/architecture/building-of-the-54"
+  ],
+  "art": [
+   "MTA Arts & Design, Garden Stops",
+   "https://mta.info/agency/arts-design/collection/garden-stops"
+  ]
+ }
+}

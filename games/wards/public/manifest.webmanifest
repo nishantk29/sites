@@ -1,0 +1,10 @@
+{
+  "name": "Wards",
+  "short_name": "Wards",
+  "description": "Solve twelve great locks from the inside.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

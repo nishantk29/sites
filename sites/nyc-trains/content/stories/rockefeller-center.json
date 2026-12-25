@@ -1,0 +1,57 @@
+{
+ "id": "sub:D15",
+ "story": [
+  [
+   "A free show",
+   "The Sixth Avenue subway opened just after midnight on December 15, 1940. Mayor La Guardia cut a ribbon at 34th Street. Then two special trains carried 2,000 guests straight here, where they saw a free show at Radio City Music Hall.",
+   [
+    "nyt",
+    "era"
+   ]
+  ],
+  [
+   "Waiting for the subway",
+   "Rockefeller Center opened its underground shops in 1935 and planned to link them to a subway station. The subway came late. Until it opened in 1940, the sunken plaza was a dead end, with little reason for commuters to pass through. The station’s mezzanine still connects to the shops.",
+   [
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Tracks that swap",
+   "On the downtown side, the usual places of the local and express tracks are reversed. This fits the big junction to the north, where tracks run on three levels. The downtown tracks then cross, one over the other, before 42nd Street.",
+   [
+    "nycsubway"
+   ]
+  ],
+  [
+   "Tunnels to nowhere",
+   "The builders left short tunnels north of the station for a line under Central Park and on to 145th Street. The city put its cost at almost $35 million in 1940. It was never built.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, New Subway Line on 6th Ave. Opens, 1940",
+   "https://nytimes.com/1940/12/15/archives/new-subway-line-on-6th-ave-opens-at-midnight-fete-mayor-and-2000.html"
+  ],
+  "era": [
+   "Electric Railroaders’ Association, The Bulletin, December 2015",
+   "https://erausa.org/pdf/bulletin/2010s/2015/2015-12-bulletin.pdf"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Rockefeller Center report",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1446.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 47th-50th Streets-Rockefeller Center station",
+   "https://en.wikipedia.org/wiki/47th%E2%80%9350th_Streets%E2%80%93Rockefeller_Center_station"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IND 6th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_6th_Avenue_Line"
+  ]
+ }
+}

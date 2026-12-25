@@ -67,7 +67,7 @@
   // ---- at a glance: players, about how long, which devices and offline, each an icon with a word or number (owner, 2026-12-24).
   // Times are estimates from each game's rules, not timed at a table. A helper has no length of its own.
   const MINUTES = { mafia: 40, imposter: 20, odd: 20, clue: 40, bluff: 20, lastletter: 10, 'gin-rummy': 25, hearts: 30, spades: 45,
-    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5 };
+    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5, linesdown: 15, beeswax: 15, onthehour: 15, wards: 20, earlyround: 15 };
   // Games with a big-screen view. It needs a room, so a connection.
   const TV = ['mafia', 'clue'];
   // Top Rung leaves its answers out of the offline copy (scripts/sync-sw.mjs), so the Host has to open a game once online first.
@@ -96,8 +96,10 @@
     if (TV.includes(g.id)) out.push({ icon: 'tv', text: 'TV', says: 'Can also use a TV' });
     return out;
   }
+  // On a tile, plain "Offline" and "TV" are the icon alone (styles.css); the pick above the tiles says each in words.
+  const KIND = { phone: ' fact--devices', phones: ' fact--devices', offline: ' fact--offline', tv: ' fact--mark' };
   // Spans, not a list, because a tile is one link. The short words are for the eye; a screen reader gets the sentence.
-  const glance = (g) => `<span class="glance">${facts(g).map((f) => `<span class="fact${f.icon.startsWith('phone') ? ' fact--devices' : ''}" title="${esc(f.says)}">${icon(f.icon)}<span aria-hidden="true">${esc(f.text)}</span><span class="sr-only">${esc(f.says)}. </span></span>`).join('')}</span>`;
+  const glance = (g) => `<span class="glance">${facts(g).map((f) => `<span class="fact${KIND[f.icon] || ''}${f.text === 'Offline' ? ' fact--mark' : ''}" title="${esc(f.says)}">${icon(f.icon)}<span aria-hidden="true">${esc(f.text)}</span><span class="sr-only">${esc(f.says)}. </span></span>`).join('')}</span>`;
 
   // ---- colour: every cover sits in one lightness band, so a bright mint and a deep red read as equals (owner, 2026-12-21:
   // "orange muddy vs bright mint"). The hue stays the game's own; only lightness and the loudest chroma move. OKLab.

@@ -1,0 +1,51 @@
+{
+ "id": "sub:A30",
+ "story": [
+  [
+   "A midnight opening",
+   "The Eighth Avenue subway opened one minute after midnight on September 10, 1932. There were no speeches. Workers took down the chains and people rushed the turnstiles to catch the first trains. A ride cost a nickel. This was one of the 28 stations that opened that night.",
+   [
+    "nyt32"
+   ]
+  ],
+  [
+   "Why it is yellow",
+   "The signs are yellow because of 14th Street. On this line the tile color changed at each express stop, and the local stops after it kept the same color. The idea was probably to help riders remember where to change trains on the way home.",
+   [
+    "tile",
+    "six",
+    "wiki"
+   ]
+  ],
+  [
+   "The closed underpass",
+   "A passage under the tracks at 23rd Street lets you switch platforms. There is a second one at the 25th Street end, but it is closed.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt32": [
+   "The New York Times, September 10, 1932, on nycsubway.org",
+   "https://www.nycsubway.org/wiki/Gay_Midnight_Crowds_Rides_First_Trains_in_New_Subway_(1932)"
+  ],
+  "tile": [
+   "nycsubway.org, IND Station Tile Colors",
+   "https://www.nycsubway.org/wiki/IND_Station_Tile_Colors"
+  ],
+  "six": [
+   "6sqft, on the subway’s tile color system, 2016",
+   "https://www.6sqft.com/this-map-shows-the-subtle-tile-color-system-used-in-nyc-subway-stations"
+  ],
+  "wiki": [
+   "Wikipedia, 23rd Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/23rd_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "http://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ]
+ }
+}

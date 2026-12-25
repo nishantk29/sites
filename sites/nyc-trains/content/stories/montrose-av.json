@@ -1,0 +1,58 @@
+{
+ "id": "sub:L13",
+ "story": [
+  [
+   "A lost name",
+   "Nobody seems to know who or what Montrose was. The avenue opened in 1850, in a part of Williamsburg known then as the German Quarter. Local historians have looked for the source of the name and have not found it.",
+   [
+    "greenpoint",
+    "forgotten"
+   ]
+  ],
+  [
+   "Trains down a ramp",
+   "When this line opened in 1924, it ended here and touched no other subway. So how did the trains get in? A temporary track was laid along Montrose Avenue from a railroad yard. New cars rolled along it, then down a ramp in the street and into the tunnel.",
+   [
+    "delivery",
+    "wiki"
+   ]
+  ],
+  [
+   "What is left",
+   "The first cars came down the ramp on June 18, 1924. It has long been closed off. Traces of it can be seen from the front of a passing train, just beyond the station on the Manhattan-bound side.",
+   [
+    "delivery",
+    "nycsubway"
+   ]
+  ],
+  [
+   "Color on the walls",
+   "The mosaic bands here use sky blue, rose, yellow and white on a dark background, with bright blue stripes along the top and bottom. Look for the six sided tiles with a letter M. The website nycsubway.org ranks them among the most beautiful mosaics in the system.",
+   [
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "greenpoint": [
+   "Historic Greenpoint, Williamsburg street names",
+   "https://historicgreenpoint.wordpress.com/2015/03/29/origins-of-williamsburg-street-names"
+  ],
+  "forgotten": [
+   "Forgotten New York, Montrose Avenue",
+   "https://forgotten-ny.com/2015/11/montrose-avenue-east-williamsburg"
+  ],
+  "delivery": [
+   "nycsubway.org, BMT Canarsie Line Car Delivery",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line_Car_Delivery"
+  ],
+  "wiki": [
+   "Wikipedia, Montrose Avenue station",
+   "https://en.wikipedia.org/wiki/Montrose_Avenue_station"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

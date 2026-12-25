@@ -1,0 +1,41 @@
+{
+ "id": "sub:503",
+ "story": [
+  [
+   "The name",
+   "In January 1777, during the Revolutionary War, American soldiers dragged a cannon up a hill and fired on the British below. People began calling the place Gun Hill. The road took the name around 1875. The hill itself is west of here, inside Woodlawn Cemetery.",
+   [
+    "parks",
+    "meadow"
+   ]
+  ],
+  [
+   "A lost railroad",
+   "This stop was built for another railroad, the New York, Westchester and Boston. It opened on May 29, 1912. The company went bankrupt and closed the line on December 12, 1937. New York City bought the Bronx part for $1.8 million in 1940 and reopened it as a subway on May 15, 1941.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The empty space",
+   "The station has three tracks and room for a fourth. Trains normally use only two of them. The empty space held another track, which was taken out. The street crosses above the north end, over the tracks.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Gun Hill Playground",
+   "https://www.nycgovparks.org/parks/gun-hill-playground/history"
+  ],
+  "meadow": [
+   "NYC Parks, Gun Hill Meadow",
+   "https://www.nycgovparks.org/parks/VanCortlandtPark/highlights/11095"
+  ],
+  "wiki": [
+   "Wikipedia, Gun Hill Road station (Dyre Avenue Line)",
+   "https://en.wikipedia.org/wiki/Gun_Hill_Road_station_(IRT_Dyre_Avenue_Line)"
+  ]
+ }
+}

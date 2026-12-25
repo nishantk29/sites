@@ -1,0 +1,27 @@
+# Right of Way design
+
+Menus, home, help and the top bar use the Game Night family kit (`packages/game-kit`). Don't edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+
+## What this game sets
+
+| Variable | Value |
+| --- | --- |
+| `--f-accent` | `#F0A23B` (the one primary action colour, and your car) |
+| `--f-on-accent` | `#1B1A17` |
+| `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
+
+## The drive
+
+- A warm, clear afternoon in a simplified city: flat full colours, light worked out once, haze in the distance.
+- Not wanted: photo-real, neon night racing, toy or candy colours, paper texture.
+- The numbers sit on dark plates that are the same in light and dark, because they sit on the picture, not on the page.
+- The camera follows the car. An upright phone gets a taller view so the road ahead stays clear of the thumbs.
+- Nothing shakes or flashes.
+
+## Left out on purpose
+
+The Burj Khalifa is not in the city, the art, the title or any share picture. Its owner asks for approval before its likeness is used to publicise something, and the project owner has not decided yet. `tools/map.py` skips it and `test/data.test.js` checks that.
+
+## Drawing
+
+Our own small WebGL 2 renderer (`public/js/draw/`), no library.

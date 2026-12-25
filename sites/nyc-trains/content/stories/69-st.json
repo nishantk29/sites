@@ -1,0 +1,47 @@
+{
+ "id": "sub:711",
+ "story": [
+  [
+   "The coffin maker",
+   "Platform signs here long carried a second name, Fisk Avenue. Almond Fisk was a stove maker with a farm and foundry nearby. In 1846 he built a road across his land to move his goods. In 1848 he patented an airtight iron coffin.",
+   [
+    "mummy",
+    "walsh"
+   ]
+  ],
+  [
+   "How Fisk became 69th",
+   "Fisk Avenue was renamed 69th Street in the 1920s, when Queens gave its streets numbers. The station had opened on April 21, 1917, before that work was finished. The old name stayed on the platform signs so that longtime neighbors would not get lost.",
+   [
+    "walsh",
+    "sub"
+   ]
+  ],
+  [
+   "One side at a time",
+   "The station is being rebuilt in two halves. The platform for Manhattan trains closed on June 23, 2025, and reopened on May 25, 2026. The platform for Flushing trains closed next. The new signs drop the Fisk name.",
+   [
+    "wiki",
+    "walsh"
+   ]
+  ]
+ ],
+ "sources": {
+  "mummy": [
+   "American Mummies, A Brief History of Fisk’s Coffins",
+   "https://ironcoffinmummy.com/a-brief-history-of-fisks-coffins"
+  ],
+  "walsh": [
+   "Kevin Walsh of Forgotten New York, Risking Fisk, 2026",
+   "https://walshk.substack.com/p/risking-fisk"
+  ],
+  "sub": [
+   "nycsubway.org, IRT Flushing Line",
+   "https://www.nycsubway.org/wiki/IRT_Flushing_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 69th Street station",
+   "https://en.wikipedia.org/wiki/69th_Street_station_(IRT_Flushing_Line)"
+  ]
+ }
+}

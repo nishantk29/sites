@@ -1,0 +1,45 @@
+{
+ "id": "sub:D07",
+ "story": [
+  [
+   "Three hills",
+   "A postmaster made up the name Tremont in the middle of the 1800s. He was thinking of three places close by: Mount Eden, Mount Hope and Fairmount. Three mounts gave him Tremont.",
+   [
+    "lehman",
+    "fny"
+   ]
+  ],
+  [
+   "The walled-off middle",
+   "The station opened on July 1, 1933. The level above the platforms used to run its whole length, from Tremont Avenue to 179th Street. After a renovation in 1999 it was split into three. Riders use the two ends, and the middle is for storage.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A rooftop view",
+   "The big mosaic shows the Bronx as Frank Leslie Hampton remembered it from childhood. You look through an apartment, past the neighbors’ furniture and rooftops, to the towers of Manhattan. It is based on a real roof. Made in 2000, it was rebuilt and enlarged in 2022.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lehman": [
+   "Lehman College, Public Art in the Bronx: Neighborhoods",
+   "https://lehman.edu/public-art-bronx/neighborhoods"
+  ],
+  "fny": [
+   "Forgotten New York, Walking Tremont Avenue, 2018",
+   "https://forgotten-ny.com/2018/06/walking-tremont-avenue"
+  ],
+  "wiki": [
+   "Wikipedia, Tremont Avenue station",
+   "https://en.wikipedia.org/wiki/Tremont_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Uptown New York",
+   "https://mta.info/arts-and-design/collections/uptown-new-york"
+  ]
+ }
+}

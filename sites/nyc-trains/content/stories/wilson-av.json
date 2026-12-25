@@ -1,0 +1,68 @@
+{
+ "id": "sub:L20",
+ "story": [
+  [
+   "The name",
+   "This street used to be Hamburg Avenue, a name that honored the many German immigrants in Bushwick. Then the United States fought Germany in World War I, and German names became unpopular. The street was renamed for Woodrow Wilson, the president at the time.",
+   [
+    "fny",
+    "lpc",
+    "byname"
+   ]
+  ],
+  [
+   "A tight squeeze",
+   "The builders had only a narrow strip to work with, between a cemetery and a freight railroad. So they stacked the tracks. The Canarsie platform sits on top. The Manhattan platform below looks like a subway tunnel, but it is really at street level.",
+   [
+    "nps",
+    "nycs"
+   ]
+  ],
+  [
+   "The cemetery next door",
+   "The upper platform looks straight out over the gravestones of Most Holy Trinity Cemetery, through a tall fence. The cemetery was there before the station, which opened on July 14, 1928.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "28 colors",
+   "Look at the tile band along the wall of the lower platform. It uses 28 colors in all. Wilson Avenue was one of the last stations to get a mosaic band like this. The matching tiles across the track were taken down after 1982.",
+   [
+    "nycs",
+    "nps"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Bushwick to Ridgewood",
+   "https://forgotten-ny.com/2020/01/bushwick-to-ridgewood-part-2"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, 83rd Precinct Police Station, 1977",
+   "http://s-media.nyc.gov/agencies/lpc/lp/0951.pdf"
+  ],
+  "byname": [
+   "Brooklyn By Name, by Leonard Benardo and Jennifer Weiss",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "nps": [
+   "National Register of Historic Places, Wilson Avenue Subway Station, 2005",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000681.pdf"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "http://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Wilson Avenue station",
+   "https://en.wikipedia.org/wiki/Wilson_Avenue_station"
+  ],
+  "nut": [
+   "The SubwayNut, Wilson Avenue",
+   "http://subwaynut.com/bmt/wilsonl/index.php"
+  ]
+ }
+}

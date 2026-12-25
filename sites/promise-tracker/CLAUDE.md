@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The public site is now Upstream, the city guide (start with the top of `README.md`). What follows describes the promise tracker, which is kept but not shown.
+The public site is now City Hall Explained, the city guide (start with the top of `README.md`). What follows describes the promise tracker, which is kept but not shown.
 
 Policy Receipts: a public record of what New York City's mayor has done, checked against the City's own record. The site shows an item only when it has a written rule (`criteria`) and an agreeing check in `data/checks.json`; `src/visible.js` is the one place that decides this, and every public route goes through it. Dates on pages come from `data/checks.json`, never from the clock. The site has its own design (`public/tokens.css`, Newsreader and Public Sans), not the family's. Read `FEATURES.md` first: it maps each feature to its files and lists the test commands. Open only what the task needs.
 

@@ -1,0 +1,51 @@
+{
+ "id": "sub:S30",
+ "story": [
+  [
+   "The watering place",
+   "Before 1623, sailors came ashore near here to fill their ships with fresh spring water. The spot was called the Watering Place, and a tablet in Tompkinsville Park marks it. Daniel Tompkins, a future vice president, founded the village in 1815.",
+   [
+    "park",
+    "fny"
+   ]
+  ],
+  [
+   "The night of the fires",
+   "In 1799 a quarantine station opened here to hold people with diseases that could spread. It made the neighbors angry. On September 1 and 2, 1858, they used mattresses and hay to set every building on fire. It was never rebuilt on that spot.",
+   [
+    "war",
+    "town",
+    "fny"
+   ]
+  ],
+  [
+   "Paying the fare",
+   "One in five riders changing to the ferry used to get on or off here to avoid the fare at St. George, half a mile away. The railway was losing about $3.4 million a year. It added turnstiles in a $6.9 million station house, which opened on January 20, 2010.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "park": [
+   "NYC Parks, The Watering Place, Tompkinsville Park",
+   "https://www.nycgovparks.org/parks/tompkinsville-park/monuments/1685"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 1",
+   "https://forgotten-ny.com/?p=20889"
+  ],
+  "war": [
+   "Wikipedia, Staten Island Quarantine War",
+   "https://en.wikipedia.org/wiki/Staten_Island_Quarantine_War"
+  ],
+  "town": [
+   "Wikipedia, Tompkinsville, Staten Island",
+   "https://en.wikipedia.org/wiki/Tompkinsville,_Staten_Island"
+  ],
+  "wiki": [
+   "Wikipedia, Tompkinsville station",
+   "https://en.wikipedia.org/wiki/Tompkinsville_station"
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+export default {
+  slug: 'single-board-computer',
+  name: 'a Raspberry Pi',
+  title: 'Single-board computer',
+  group: 'computers',
+  categories: ['Single-board computer'],
+  label: 'A small computer with its parts lifted off the board: processor, memory, memory card, USB and network sockets, screen and power sockets, pins and radio.',
+  lead: 'It is a whole computer the size of a bank card. Add a memory card, a screen and a keyboard and it runs like any other, but it also has pins that can switch lights and motors.',
+  steps: [
+    ['Processor', 'Runs the programs and draws the picture. It is the same kind of chip that is in a phone. It gets hot, and slows itself down if it gets too hot.'],
+    ['Memory', 'Holds whatever the computer is working on right now. It is empty again as soon as the power goes off.'],
+    ['Memory card', 'There is no disk. The card underneath holds the system and all your files, so a new card makes it a different computer.'],
+    ['USB and network', 'Keyboard, mouse and drives go in the USB sockets. The other one takes a network cable.'],
+    ['Power and screen', 'Power comes in on the left. The two next to it go to a TV or monitor. They are small on this one, so you may need an adapter.'],
+    ['Pins', 'Forty metal pins that a program can switch on and off or read. This is what lets it run a robot, a greenhouse or a doorbell.'],
+    ['Radio', 'Wi-Fi and Bluetooth under a small metal lid, which keeps the noise of the other chips out.'],
+  ],
+  wrong: 'If it will not start',
+  fixes: [
+    ['There is a light but no picture', 'Take the card out and push it back in. If that does not help, write the system onto it again from another computer, or try a new card.', 3],
+    ['It warns of low voltage or keeps restarting', 'The charger or cable is too weak. Use the power supply made for your model. A phone charger is often not enough.', 5],
+    ['There is power but the screen stays black', 'Use the screen socket nearest the power, and plug the screen in before you switch on.', 5],
+  ],
+  history: [
+    ['2006', 'Eben Upton at Cambridge noticed that fewer people were applying to study computing. He thought that children no longer had a cheap computer to try things on.'],
+    ['2012', 'The Raspberry Pi went on sale for $35 on February 29. The first batch sold out in hours.'],
+    ['2021', 'More than 40 million had been sold.'],
+  ],
+  others: 'An Arduino has pins too but is much simpler: it runs one small program, with no screen and no files. The smallest boards, such as the Pi Zero, leave out the big sockets.',
+  sources: [
+    ['Raspberry Pi: computer hardware', 'https://www.raspberrypi.com/documentation/computers/raspberry-pi.html'],
+    ['How-To Geek: where the Raspberry Pi came from', 'https://www.howtogeek.com/787198/raspberry-pi-origins/'],
+    ['SlashGear: what to try when it will not start', 'https://www.slashgear.com/1560674/what-it-means-raspberry-pi-wont-boot-start-troubleshoot'],
+    ['Pi My Life Up: the low voltage warning', 'https://pimylifeup.com/raspberry-pi-low-voltage-warning/'],
+  ],
+};

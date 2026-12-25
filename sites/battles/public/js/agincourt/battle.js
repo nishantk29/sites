@@ -23,6 +23,16 @@ export const CHAPTERS = [
   { t: 105, title: 'The end of the day', focus: ['king', 'prisoners'], text: 'The last French horsemen leave. Thousands of French dead lie on the field, among them three dukes and the Constable of France. English dead may number a few hundred, among them the Duke of York. Henry marches on to Calais.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 43, to: 86, scale: '40',
+  says: 'You see this from the side, with the English on the left and the French on the right. The brown wool is mud. It climbs each Frenchman, and it covers those who fall.',
+};
+
+// The page slows down as the two lines meet.
+export const PACE = [{ t0: 57, t1: 66, rate: 0.7 }];
+
 // The wings are written once, for the east side, and mirrored for the west.
 const mirrored = (id, unit) => [['West', -1], ['East', 1]].map(([name, s]) => {
   const { sides, ...rest } = unit;

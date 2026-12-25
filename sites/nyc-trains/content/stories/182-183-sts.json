@@ -1,0 +1,47 @@
+{
+ "id": "sub:D06",
+ "story": [
+  [
+   "Short of money",
+   "Trains were due to start on January 1, 1933. The city could not find $200,000 for lights and other work, so the opening slipped. To save money, workers left the columns unpainted and brought in spare turnstiles from the Eighth Avenue subway. The line opened on July 1, 1933.",
+   [
+    "era"
+   ]
+  ],
+  [
+   "No way to 183rd",
+   "The name promises two streets, but the open exits all lead to 182nd Street. A gated passage at the north end of the mezzanine once led to 183rd Street. Its stairs were sealed at street level by 1996.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Two numbers",
+   "Small tiles on the platform walls tell you which street is above. They say 182 in the south half of the station and 183 in the north half. The band of color above them is a dark red called claret, edged in black.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Gum machine marks",
+   "A visitor to the station noted old screw holes in several columns on the downtown platform, a little below eye level. Penny gum machines once hung there.",
+   [
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "era": [
+   "Electric Railroaders' Association, Bulletin, July 2013",
+   "https://erausa.org/pdf/bulletin/2010s/2013/2013-07-bulletin.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 182nd-183rd Streets station",
+   "https://en.wikipedia.org/wiki/182nd%E2%80%93183rd_Streets_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Concourse Line",
+   "https://www.nycsubway.org/wiki/IND_Concourse_Line"
+  ]
+ }
+}

@@ -7,6 +7,7 @@ import { LEVELS, loadLevel, saveLevel } from './card-table/ai/levels.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu } from './play.js';
 import { emblem } from './emblem.js';
 import { snapshot, play } from './card-table/motion.js';
+import { dress, arcHand, lifted, lift, repaint } from './card-table/faces.js';
 import { fanLayout, SUIT_GLYPH, cardName } from './card-table/index.js';
 import { newGame, apply, legalPlays, InvalidMove, TARGET, LOSE_AT, BAG_LIMIT, teamOf, partnerOf, dealerFor, publicView } from './engine.js';
 
@@ -179,15 +180,15 @@ const screens = {
       });
     };
     paint();
-    return h('main', { class: 'screen sp-setup', id: 'main' },
+    return h('main', { class: 'screen sp-setup ft-setup', id: 'main' },
       h('h1', { class: 'sp-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, `Four players, two teams. First side to ${TARGET} points wins.`),
       modeRow, note, names, levelBox(),
-      btn('Deal the cards', () => {
+      h('div', { class: 'ft-pin' }, btn('Deal the cards', () => {
         const list = MODES[mode].names.slice();
         inputs.forEach((i) => { list[Number(i.dataset.seat)] = i.value.trim() || list[Number(i.dataset.seat)]; });
         startGame(mode, list);
-      }));
+      })));
   },
 
   table: () => {
@@ -200,8 +201,9 @@ const screens = {
 
 function curtainScreen(seat) {
   const name = session.names[seat];
-  return h('main', { class: 'screen sp-curtain', id: 'main' },
+  return h('main', { class: 'screen sp-curtain ft-curtain', id: 'main' },
     h('div', { class: 'sp-curtain__panel' },
+      h('div', { class: 'ft-curtain__cards', 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('div', { class: 'ct-card ct-card--back ct-card--static' }))),
       h('p', { class: 'sp-cap' }, 'Pass the phone'),
       h('h1', { class: 'sp-h1' }, `Hand to ${name}`),
       h('p', { class: 'f-text' }, 'Everyone else look away. Your cards show once you lift the curtain.'),
@@ -238,15 +240,21 @@ function cardNode(card, { selected = false, state = '', onTap = null, extra = ''
   const corner = (cls) => h('span', { class: `ct-card__corner ${cls}`, 'aria-hidden': 'true' },
     h('span', { class: 'ct-card__rank' }, card.rank), h('span', { class: 'ct-card__suit' }, SUIT_GLYPH[card.suit]));
   node.append(corner('ct-card__corner--top'), h('span', { class: 'sp-pip', 'aria-hidden': 'true' }, SUIT_GLYPH[card.suit]), corner('ct-card__corner--bottom'));
-  return node;
+  return dress(node, card);
 }
 
 const ROW_GAP = 16; // a lifted (selected) card must clear the row above it
-function placeFan(box, nodes) {
-  const width = box.clientWidth;
+// The sizes the last hand was laid out with. A new hand starts from them, so it is right before the browser first draws it.
+let lastSizes = null;
+const measureFan = (box) => [box.clientWidth, ...['--sp-cw', '--ct-gap', '--ct-flat'].map((name) => parseFloat(getComputedStyle(box).getPropertyValue(name)))];
+function placeFan(box, nodes, sizes = measureFan(box)) {
+  const [width, cw, gap, flat] = sizes;
   if (!width) return;
-  const cw = parseFloat(getComputedStyle(box).getPropertyValue('--sp-cw')) || 72;
-  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: ROW_GAP });
+  // Stop if nothing changed: a redraw asks twice, and laying the hand out again is the slow part.
+  if (box.dataset.fit === sizes.join()) return;
+  box.dataset.fit = sizes.join();
+  lastSizes = sizes;
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw || 72, rowGap: Number.isNaN(gap) ? ROW_GAP : gap });
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
@@ -254,6 +262,7 @@ function placeFan(box, nodes) {
     const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
     Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
+  arcHand(box, nodes, layout, flat === 1);
 }
 
 function handFan(seat, mode) {
@@ -273,6 +282,7 @@ function handFan(seat, mode) {
   }));
   box.append(...nodes);
   if (mode !== 'play') nodes.forEach((n) => { n.setAttribute('role', 'img'); });
+  if (lastSizes) placeFan(box, nodes, lastSizes);
   new ResizeObserver(() => placeFan(box, nodes)).observe(box);
   queueMicrotask(() => placeFan(box, nodes));
   return box;
@@ -433,26 +443,34 @@ function scoreScreen() {
   const headline = over ? (solo() ? (youWin ? 'You and North win the game' : `${teamName(session.names, g.winner)} win the game`) : `${teamName(session.names, g.winner)} win the game`) : `Hand ${g.hand} scored`;
   const why = over ? (g.scores[g.winner] >= TARGET ? `${teamName(session.names, g.winner)} reached ${TARGET} points.` : `${teamName(session.names, 1 - g.winner)} fell to ${LOSE_AT} points or below.`) : `First side to ${TARGET} wins. A side at ${LOSE_AT} or less loses.`;
   return h('main', { class: 'screen sp-result-screen', id: 'main' },
-    h('p', { class: 'sp-cap' }, over ? `Game over after ${plural(g.hand, 'hand')}` : `Hand ${g.hand} of the game`),
+    h('div', { class: 'ft-headline' },
+      h('p', { class: 'sp-cap' }, over ? `Game over after ${plural(g.hand, 'hand')}` : `Hand ${g.hand} of the game`),
     h('h1', { class: 'sp-h1' }, headline),
-    h('p', { class: 'f-text' }, why),
+    h('p', { class: 'f-text' }, why)),
     h('div', { class: 'sp-results' }, teamCard(s.teams[0], over && g.winner === 0), teamCard(s.teams[1], over && g.winner === 1)),
-    over ? btn('New game', () => { saved.clear(); session = null; go('setup'); }) : btn('Next hand', () => dispatch({ type: 'nextHand' })));
+    h('div', { class: 'ft-pin' }, over ? btn('New game', () => { saved.clear(); session = null; go('setup'); }) : btn('Next hand', () => dispatch({ type: 'nextHand' }))));
 }
 
 // ---------- routing ----------
 
+let drawn = null; // the position now on the page
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
   const snap = snapshot(app);
-  app.replaceChildren(build());
+  const up = lifted(app);
+  const next = build();
+  // The same position drawn again (a card picked up or put down) keeps its table and hand on the page.
+  const same = name === 'table' && session && !session.motion && drawn === session.game && repaint(app.firstElementChild, next);
+  if (!same) app.replaceChildren(next);
+  drawn = name === 'table' && session ? session.game : null;
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   window.scrollTo(0, 0);
   const hints = session?.motion || null; // only a move animates
   if (session) session.motion = null;
   play(app, snap, hints);
+  if (!hints) lift(app, up);
 }
 
 function go(name) {

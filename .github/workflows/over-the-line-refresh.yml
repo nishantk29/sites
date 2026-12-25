@@ -1,0 +1,41 @@
+# Over the Line: bring the results, scorers and forecast up to date and open a pull request with them. Started by hand.
+# No model is involved. sources.mjs downloads two open data sets (CC BY 4.0), build-data.mjs rebuilds public/data/, and the
+# tests check past seasons against the record books. A failed download or test changes nothing.
+name: Over the Line data refresh
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: over-the-line-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: sites/over-the-line
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and rebuild
+        run: node scripts/sources.mjs && node scripts/build-data.mjs
+      - name: Test
+        run: npm test
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- public/data; then echo "No change."; exit 0; fi
+          branch="over-the-line-data-$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -u public/data
+          git commit -m "Over the Line: new results"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Over the Line: new results" --body "Written by .github/workflows/over-the-line-refresh.yml with no model involved. It rebuilds sites/over-the-line/public/data/ from the two open data sets."

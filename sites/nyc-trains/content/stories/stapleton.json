@@ -1,0 +1,53 @@
+{
+ "id": "sub:S29",
+ "story": [
+  [
+   "The name",
+   "Stapleton is named for William Staples, a merchant from Manhattan. He started a ferry back to Manhattan and founded the village at Bay and Water Streets.",
+   [
+    "names",
+    "area"
+   ]
+  ],
+  [
+   "Beer",
+   "German-American brewers set up in Stapleton in the middle of the 1800s. The last brewery closed in 1963.",
+   [
+    "area"
+   ]
+  ],
+  [
+   "A football town",
+   "Stapleton had its own team in the National Football League. The Staten Island Stapletons played from 1929 to 1932.",
+   [
+    "area",
+    "fny"
+   ]
+  ],
+  [
+   "Trains by truck",
+   "The station opened on July 31, 1884. It has an unusual job today. When cars from this railway need work at the Coney Island Shops, this is where they leave the line. They make the trip by truck.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "names": [
+   "Forgotten New York, The names of the neighborhoods of Staten Island",
+   "https://forgotten-ny.com/2022/03/the-names-of-the-neighborhoods-of-staten-island"
+  ],
+  "area": [
+   "Wikipedia, Stapleton, Staten Island",
+   "https://en.wikipedia.org/wiki/Stapleton,_Staten_Island"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 1",
+   "https://forgotten-ny.com/?p=20889"
+  ],
+  "wiki": [
+   "Wikipedia, Stapleton station",
+   "https://en.wikipedia.org/wiki/Stapleton_station"
+  ]
+ }
+}

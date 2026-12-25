@@ -1,0 +1,66 @@
+{
+ "id": "sub:224",
+ "story": [
+  [
+   "The subway and the neighbors",
+   "A small Black community already lived here when the subway was being built. Landowners knew the new station would make the land worth more. In 1904 some white owners tried to force the Black residents out. The station opened that year, on November 23.",
+   [
+    "gotham",
+    "wiki"
+   ]
+  ],
+  [
+   "Harlem fills up",
+   "Also in 1904, a Black businessman named Philip Payton started a housing company. He leased buildings from white owners and rented the homes to Black families. By 1920 half of Harlem was Black.",
+   [
+    "lpc",
+    "nypl2"
+   ]
+  ],
+  [
+   "A library of Black history",
+   "The library branch on 135th Street opened in 1905. In 1926 it gained the books and art of Arturo Schomburg, a collector of Black history. The library bought them with a $10,000 grant. That collection grew into the Schomburg Center, by the station.",
+   [
+    "nypl",
+    "nps"
+   ]
+  ],
+  [
+   "Harlem Timeline",
+   "The glass mosaics are by Willie Birch, from 1995. On the downtown platform, look for Langston Hughes reading and the boxer Joe Louis winning a fight. On the uptown side are Billie Holiday, Malcolm X and John Coltrane. Ordinary people of Harlem appear beside them.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "gotham": [
+   "Gotham Center, The End of the African American Welcome in Harlem, 1904",
+   "https://www.gothamcenter.org/blog/the-end-of-the-african-american-welcome-in-harlem-1904"
+  ],
+  "wiki": [
+   "Wikipedia, 135th Street station (IRT Lenox Avenue Line)",
+   "https://en.wikipedia.org/wiki/135th_Street_station_(IRT_Lenox_Avenue_Line)"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Schomburg Collection report",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1133.pdf"
+  ],
+  "nypl2": [
+   "New York Public Library, 135th Street Branch records",
+   "https://archives.nypl.org/scm/21100"
+  ],
+  "nypl": [
+   "New York Public Library, The Schomburg Center Through the Years",
+   "https://www.nypl.org/spotlight/schomburg-centennial/timeline"
+  ],
+  "nps": [
+   "National Park Service, Schomburg Center landmark nomination",
+   "https://irma.nps.gov/DataStore/FileSource/Get/2317600?filename=Schomburg_Center_NHL_SecFinal_2016-12-23.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Harlem Timeline",
+   "https://mta.info/agency/arts-design/collection/harlem-timeline"
+  ]
+ }
+}

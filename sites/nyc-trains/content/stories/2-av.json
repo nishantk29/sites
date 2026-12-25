@@ -1,0 +1,47 @@
+{
+ "id": "sub:F14",
+ "story": [
+  [
+   "Two empty tracks",
+   "The station opened on January 1, 1936, with four tracks. The F uses only the outer two. The middle pair was meant to go on to Williamsburg, in Brooklyn, through a new tunnel under the East River. The tunnel was never dug, and the tracks stop a short way past the station.",
+   [
+    "vp",
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Room for another subway",
+   "Look at the ceiling near the Second Avenue end, where its height changes. In 1929 the city planned a subway line under Second Avenue that would cross over this station. The builders left space for it above the tracks. Newer plans put that line below the station, so the gap may stay empty.",
+   [
+    "brennan",
+    "vp"
+   ]
+  ],
+  [
+   "Life in the tunnel",
+   "People without homes once lived in the unused tunnel past the platforms. By 1990 they had been moved out and the tracks closed off behind a wall.",
+   [
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "vp": [
+   "Village Preservation, Second Avenue Station: The Hub that Never Was",
+   "https://villagepreservation.org/2023/09/06/second-avenue-station-the-hub-that-never-was"
+  ],
+  "nycs": [
+   "nycsubway.org, IND 6th Avenue Line",
+   "http://www.nycsubway.org/wiki/IND_6th_Avenue_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Second Avenue station",
+   "https://en.wikipedia.org/wiki/Second_Avenue_station"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: IND Second System",
+   "https://www.columbia.edu/~brennan/abandoned/indsecsys.html"
+  ]
+ }
+}
