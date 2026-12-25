@@ -13,6 +13,7 @@ import { sign, type Sign } from './sign';
 import { renderSetup } from './setup';
 
 const SHOWN_SERVICES = 5;
+const POSTERS = 12;
 const MOST_LETTERS = 26; // more than this and the letters on the sign get too small to read
 
 /** What Reelmap knows about you, under the search: your services and VPN, with the way to change them. */
@@ -104,6 +105,14 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
       });
   } else {
     below.push(recentSection());
+    if (getMode() === 'live') {
+      const week = h('section', { class: 'block', 'aria-labelledby': 'week-h' });
+      const title = () => h('h2', { id: 'week-h', class: 'section-h' }, 'Popular this week');
+      clear(week, title(), skeletonGrid(POSTERS));
+      below.push(week);
+      // The posters are an extra, so a failure takes the row away and the search stays.
+      api.popular().then((items) => (items.length ? clear(week, title(), titleGrid(items.slice(0, POSTERS), 'popular-grid')) : week.remove())).catch(() => week.remove());
+    }
     if (getMode() === 'preview') {
       const sample = h('section', { class: 'block', 'aria-labelledby': 'sample-h' });
       const title = () => h('h2', { id: 'sample-h', class: 'section-h' }, 'Sample titles');
