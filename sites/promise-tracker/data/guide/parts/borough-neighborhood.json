@@ -1,0 +1,119 @@
+{
+ "id": "borough-neighborhood",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Borough presidents and community boards mostly give advice. The final decision is usually made elsewhere.",
+  "s": [
+   "audit",
+   "cau"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Borough presidents",
+   "items": [
+    {
+     "text": "Elected for four years by the voters of the borough.",
+     "s": [
+      "audit"
+     ]
+    },
+    {
+     "text": "Appoint community board members and give recommendations on land use.",
+     "s": [
+      "cau"
+     ]
+    },
+    {
+     "text": "Respond to the mayor’s executive budget.",
+     "s": [
+      "c251"
+     ]
+    },
+    {
+     "text": "Can have a bill introduced in the Council.",
+     "s": [
+      "c82"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Community boards",
+   "items": [
+    {
+     "text": "Up to 50 unpaid members, serving two-year terms. At least half are appointed from Council members’ nominations.",
+     "s": [
+      "c2800",
+      "cau"
+     ]
+    },
+    {
+     "text": "Must be consulted on land use and on where most city facilities go. Their view is advice.",
+     "s": [
+      "cau"
+     ]
+    },
+    {
+     "text": "Tell the City what their district needs and what to fund.",
+     "s": [
+      "audit"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Getting involved",
+   "items": [
+    {
+     "text": "You can apply to join if you live, work or have another real interest in the district.",
+     "s": [
+      "audit"
+     ]
+    },
+    {
+     "text": "Each borough also has a borough board: the borough president, its Council members and its community board chairs.",
+     "s": [
+      "c85"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "audit": {
+   "title": "Audit of community board member appointments",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/reports/audit-report-on-the-five-borough-presidents-offices-compliance-with-the-new-york-city-charter-requirements-for-community-board-member-appointments"
+  },
+  "cau": {
+   "title": "About community boards",
+   "publisher": "NYC Mayor’s Community Affairs Unit",
+   "url": "https://www.nyc.gov/site/cau/community-boards/about-commmunity-boards.page"
+  },
+  "c251": {
+   "title": "City Charter, section 251: borough presidents’ response",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-5571"
+  },
+  "c82": {
+   "title": "City Charter, section 82: borough presidents’ powers",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-6565"
+  },
+  "c85": {
+   "title": "City Charter, section 85: borough boards",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-512"
+  },
+  "c2800": {
+   "title": "City Charter, section 2800: community boards",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-4249"
+  }
+ },
+ "policies": [
+  "faster-buses",
+  "grocery-stores"
+ ]
+}

@@ -80,6 +80,11 @@
 .fg-actions .f-btn{padding-inline:var(--f-s2)}
 .fg-share{margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card);font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
 
+/* On an upright phone the score and buttons stay at the foot of the screen: linked words add rows above the tiles, which
+   used to push "Link them" off it. */
+@media (max-width:35.99rem) and (orientation:portrait){
+  .f-std .fg-play .fg-side:has(.fg-actions){position:sticky;bottom:0;z-index:2;background:var(--f-bg);padding-block:var(--f-s2) calc(var(--f-s2) + env(safe-area-inset-bottom,0px))}
+}
 @media (min-width:24rem){
   .fg-grid{gap:var(--f-s2)}
 }

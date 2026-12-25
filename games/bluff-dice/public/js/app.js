@@ -198,16 +198,18 @@ function playScreen() {
   const palifico = game.palifico
     ? `<p class="lede palifico">Palifico round: ${esc(nameOf(game.palifico))} is down to one die. Ones aren’t wild, and every bid keeps the first face.</p>`
     : '';
-  return `<main id="main" class="f-wrap f-wrap--play under-head">
+  const note = `<p class="note">${esc(line.note)}</p>`;
+  return `<main id="main" class="f-wrap f-wrap--play under-head${turn ? ' is-bidding' : view.beat === 'result' ? ' is-result' : ''}">
     <div class="f-pane f-pane--lead">
       <div class="round-row f-playbar"><p class="progress">Round ${game.round}</p></div>
       <section class="f-hero"><h1 class="say" tabindex="-1">${esc(line.say)}</h1>${bidLine}${palifico}</section>
+      ${view.beat === 'result' ? note : ''}
       ${dice}
       ${qr}
     </div>
     <div class="f-pane f-pane--side">
       ${countsHtml(game)}
-      <p class="note">${esc(line.note)}</p>
+      ${view.beat === 'result' ? '' : note}
       ${bidder}
       <div class="spacer"></div>
       ${dock}
@@ -225,7 +227,7 @@ function bidControls(game, mine) {
   else if (locked) opening = `<p class="bid-now">Palifico: keep the face, bid more ${esc(faceName(2, locked))}.</p>`;
   const faces = [1, 2, 3, 4, 5, 6].map((face) => {
     const off = (locked && face !== locked) || (!game.bid && face === 1 && !game.palifico);
-    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}${esc(faceName(2, face))}</button>`;
+    return `<button type="button" class="f-btn f-btn--secondary face${pick.face === face ? ' on' : ''}" data-act="face" data-face="${face}" aria-pressed="${pick.face === face ? 'true' : 'false'}" ${off ? 'disabled' : ''}>${dieHtml(face, { small: true, hidden: true })}<span class="face-name">${esc(faceName(2, face))}</span></button>`;
   }).join('');
   return `<div class="bidder">
     ${opening}
@@ -242,7 +244,7 @@ function overScreen() {
   const game = view.game;
   const winner = nameOf(game.winnerId);
   const cups = `<ul class="cups" aria-label="Final cups">${game.players.map((player) => `<li><span>${esc(player.name)}</span>${game.dice[player.id].length ? diceHtml(game.dice[player.id]) : '<span class="out">Out</span>'}</li>`).join('')}</ul>`;
-  return `<main id="main" class="f-wrap f-wrap--play under-head">
+  return `<main id="main" class="f-wrap f-wrap--play under-head is-result">
     <div class="f-pane f-pane--lead">
       <div class="round-row f-playbar"><p class="progress">Game over</p></div>
       <section class="f-hero">
@@ -297,8 +299,6 @@ function render(focus) {
   const root = document.querySelector('#app');
   const key = focusKey(document.activeElement);
   const before = shownPage;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta && !document.documentElement.dataset.theme) meta.content = matchMedia('(prefers-color-scheme: dark)').matches ? '#1F0F0C' : '#F9EBE9';
   if (!cupOnly && online.showing && view.screen !== 'how') {
     online.draw(root);
     shownPage = 'online';

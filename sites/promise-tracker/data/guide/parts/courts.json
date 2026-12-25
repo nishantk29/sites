@@ -1,0 +1,94 @@
+{
+ "id": "courts",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Voters elect some city judges. The mayor appoints others.",
+  "s": [
+   "courts",
+   "bar"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Which court",
+   "items": [
+    {
+     "text": "Civil Court hears claims up to $50,000, small claims and landlord-tenant cases in its housing part.",
+     "s": [
+      "courts"
+     ]
+    },
+    {
+     "text": "Criminal Court handles misdemeanors and first appearances after arrest.",
+     "s": [
+      "courts"
+     ]
+    },
+    {
+     "text": "Family Court hears cases about children and families.",
+     "s": [
+      "courts"
+     ]
+    },
+    {
+     "text": "Supreme Court is the main trial court, for felonies, divorces and more. Surrogate’s Court handles wills and estates.",
+     "s": [
+      "guide"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Who picks the judges",
+   "items": [
+    {
+     "text": "Voters elect Supreme, Surrogate’s and Civil Court judges. Supreme Court candidates are nominated at party conventions.",
+     "s": [
+      "bar",
+      "guide"
+     ]
+    },
+    {
+     "text": "The mayor appoints Family and Criminal Court judges, from candidates a committee recommends.",
+     "s": [
+      "bar",
+      "eo"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "courts": {
+   "title": "New York City courts",
+   "publisher": "New York State Unified Court System",
+   "url": "https://www.nycourts.gov/new-york-city-courts"
+  },
+  "guide": {
+   "title": "NYC judicial elections: a basic guide",
+   "publisher": "New York City Bar Association",
+   "url": "https://www.nycbar.org/reports/nyc-judicial-elections-a-basic-guide",
+   "date": "2025-08-18"
+  },
+  "bar": {
+   "title": "A guide to judicial elections in New York City",
+   "publisher": "New York City Bar Association",
+   "url": "https://www.nycbar.org/reports/a-guide-to-judicial-elections-in-new-york-city",
+   "date": "2025-05-12"
+  },
+  "eo": {
+   "title": "Executive Order 06: the advisory committee on the judiciary",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/01/executive-order-06.html",
+   "date": "2026-01-02"
+  }
+ },
+ "policies": [
+  "rent-freeze",
+  "tenant-protection",
+  "jails",
+  "lgbtq",
+  "minimum-wage",
+  "fees-and-unfair-practices"
+ ]
+}

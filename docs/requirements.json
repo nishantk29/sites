@@ -1650,6 +1650,150 @@
     },
     {
       "id": "R-185",
+      "rule": "The Battles front page gives each battle a moving picture in a craft of its own place, no two alike, with a still under reduced motion",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/plates.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-186",
+      "rule": "Battles: the Speed dropdown on every battle page is drawn by the page (appearance none, its own dark background and caret), so Safari and iPhone do not paint it as a white box with unreadable words.",
+      "source": "layout check 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-187",
+      "rule": "Battles, Ayacucho (first of the movement and art pass): a soldier's feet land in step with the ground his unit covers and a unit that stands still does not walk; muskets are levelled, fired with a flash and reloaded in a drill; a man who is hit is thrown and goes down; horses' legs swing; officers, drummers, the camp and the village are scenery that is not counted in the armies. The battle's history, figures and sources are unchanged.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/ayacucho-motion.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-188",
+      "rule": "Game Night's front page: the lead picture's dice, cards, chips and pawns can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-189",
+      "rule": "The Game Night front page shows each game's players, rough length, devices and offline support as icons with a word or number, checked against the game, with little other text",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-190",
+      "rule": "Policy Receipts becomes a guide to how New York City is governed and what each of the mayor's policies would take, with no scoreboard, every statement sourced and dated; the live tracker stays until the owner approves a preview",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-191",
+      "rule": "The New York government guide is named Upstream and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "source": "owner choice 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-192",
+      "rule": "The homepage shows Upstream by its new name, with its own river and gates and the size of its guide, and no promise scorecard",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-193",
+      "rule": "The Arcade's front page: the brick wall, blocks, line and ball in the lead picture can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/arcade/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-194",
+      "rule": "Reelmap's front page is a cinema marquee whose letters spell the answer, with a still when graphics are slow or movement is reduced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/reelmap/test/letters.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-195",
+      "rule": "A full-colour illustrated logo may skip the 3:1 glyph-on-tile check only when it is listed in scripts/logo-illustrated.json with the owner's approval and a reason; it still needs a tile and the dark-ground check",
+      "source": "owner approval 2026-12-24",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-196",
+      "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-197",
+      "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/first-screen.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-198",
+      "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. All ten pages have it.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/opening.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-201",
       "rule": "A site explaining how the whole US medical system works, for insiders and outsiders, including how to become a doctor, dentist or nurse, the areas of study and the terms; not live until approved.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1658,7 +1802,7 @@
       "note": ""
     },
     {
-      "id": "R-186",
+      "id": "R-202",
       "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
       "source": "owner ask 2026-12-23",
       "scope": "all",
@@ -1667,7 +1811,7 @@
       "note": ""
     },
     {
-      "id": "R-187",
+      "id": "R-203",
       "rule": "Health Care site: its own art is a drawn X-ray of a hand with a broken wrist on the front page, with a still for reduced motion and no WebGL",
       "source": "owner ask 2026-12-24",
       "scope": "all",

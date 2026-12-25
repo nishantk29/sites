@@ -1,0 +1,171 @@
+{
+ "id": "child-care",
+ "checked": "2026-12-24",
+ "line": "State money starts it. Nobody has yet arranged the billions a year it would take to reach every child.",
+ "what": {
+  "text": "Free child care from the earliest months to age five, with better pay for the people who provide it.",
+  "s": [
+   "chalk"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Runs the rollout and asks Albany for money.",
+   "s": [
+    "state",
+    "chalk"
+   ]
+  },
+  {
+   "body": "governor",
+   "does": "Agreed State money for the first steps.",
+   "s": [
+    "npr",
+    "budget"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Passes the State budget, and would have to approve the taxes the mayor proposed.",
+   "s": [
+    "budget",
+    "chalk"
+   ]
+  },
+  {
+   "body": "agencies",
+   "does": "Public schools and City agencies contract and run the seats.",
+   "s": [
+    "chalk",
+    "free"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "Adopts the City budget that carries the spending.",
+   "s": [
+    "budget:charter254"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "One estimate puts the full plan at about $6 billion a year.",
+   "s": [
+    "chalk"
+   ]
+  },
+  {
+   "text": "The governor committed $1.21 billion for New York City’s first steps, covering two years.",
+   "s": [
+    "npr"
+   ]
+  },
+  {
+   "text": "The mayor had proposed paying through higher taxes on millionaires and companies. The State budget did not raise income or business taxes.",
+   "s": [
+    "chalk",
+    "budget"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "Free seats for two-year-olds opened in five school districts in September 2026. All of the Bronx and Staten Island are due in fall 2027. More than 2,000 seats for three-year-olds are being added.",
+  "s": [
+   "free"
+  ]
+ },
+ "for": [
+  {
+   "text": "Care costs are a heavy burden, and free care lets more parents work.",
+   "s": [
+    "chalk"
+   ]
+  },
+  {
+   "text": "In 2024 only about 32,000 of roughly 108,000 eligible infants and toddlers got free care.",
+   "s": [
+    "chalk"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "A writer in Reason argues it mostly benefits better-off families and only shifts who pays for costly care.",
+   "s": [
+    "reason"
+   ]
+  },
+  {
+   "text": "Staff and space are short: infants need more adults per child, and some rooms must be on the ground floor.",
+   "s": [
+    "chalk"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "Who pays after the State’s first two years is not settled. In December 2026 the governor proposed about $3 billion for child care from tax changes, which the legislature has not passed.",
+   "s": [
+    "npr",
+    "cs"
+   ]
+  }
+ ],
+ "parts": [
+  "schools",
+  "budget",
+  "albany"
+ ],
+ "sources": {
+  "chalk": {
+   "title": "Mamdani’s $6 billion child care plan: how will NYC fund, staff and scale it?",
+   "publisher": "Chalkbeat",
+   "url": "https://www.chalkbeat.org/newyork/2025/11/11/mamdani-universal-child-care-pledge-faces-operational-challenges/",
+   "date": "2025-11-11"
+  },
+  "free": {
+   "title": "Free 2-K and more 3-K seats",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/12/promises-made--promises-kept--mayor-mamdani-delivers-free-2-k--f",
+   "date": "2026-12-18"
+  },
+  "npr": {
+   "title": "New York State expands child care funding (interview)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2026/01/08/nx-s1-5671045/nyc-mayor-mamdani-discusses-new-york-state-expansion-of-childcare-funding",
+   "date": "2026-01-08"
+  },
+  "budget": {
+   "title": "Governor announces agreement on the State budget",
+   "publisher": "Office of the Governor",
+   "url": "https://www.governor.ny.gov/news/governor-hochul-announces-agreement-fy-2027-state-budget",
+   "date": "2026-05-07"
+  },
+  "reason": {
+   "title": "Mamdani’s $6 billion child care expansion would be a handout to wealthy New Yorkers",
+   "publisher": "Reason",
+   "url": "https://www.aol.com/news/mamdanis-6-billion-child-care-113028762.html",
+   "date": "2026-02-01"
+  },
+  "state": {
+   "title": "Mayor and governor extend 2-K offers",
+   "publisher": "Office of the Mayor",
+   "url": "https://www.nyc.gov/mayors-office/news/2026/08/mayor-mamdani-and-governor-hochul-extend-2-k-offers-to-more-than",
+   "date": "2026-08-04"
+  },
+  "budget:charter254": {
+   "title": "City Charter, sections 254 and 255: adoption and veto",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-7435"
+  },
+  "cs": {
+   "title": "Hochul will tax the rich less than Mamdani wants",
+   "publisher": "City & State",
+   "url": "https://www.cityandstateny.com/policy/2026/12/hochul-will-tax-rich-less-mamdani-wants/417648/",
+   "date": "2026-12-08"
+  }
+ }
+}

@@ -32,7 +32,8 @@ export const EXCLUDE = (rel) => rel === '/sw.js' || rel === '/_headers' || rel =
 // the offline install of the solo game stays as small as it was. (A game that opts in to seats adds itself here.)
 const ROOM_ONLY = (rel) => rel.startsWith('/rooms/') || rel === '/js/room.js' || rel === '/js/online.js';
 export const APP_EXCLUDE = {
-  'games/clue-board': (rel) => rel.startsWith('/data/'), // answers are not pushed to every visitor
+  'games/arcade': (rel) => rel === '/js/pieces.js', // the front page's 3D pieces; without them the still stays
+  'games/hub': (rel) => rel === '/js/night.js', // the front page's 3D pieces; without them the still stays
   'games/hearts': ROOM_ONLY,
   'games/slack-tide': (rel) => ROOM_ONLY(rel) || rel === '/js/tv.js', // the TV is a room too
 };
