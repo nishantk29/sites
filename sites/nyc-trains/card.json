@@ -8,5 +8,13 @@
     "ink": "--sky-ink",
     "mark": "--sky-ink"
   },
-  "font": "--font-display"
+  "font": "--font-display",
+  "art": {
+    "still": {
+      "light": "public/art/card.webp",
+      "dark": "public/art/card-dark.webp"
+    },
+    "motion": "public/art/card.js",
+    "alt": "A wall of glazed tile reading Brooklyn Bridge, with a train below"
+  }
 }

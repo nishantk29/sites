@@ -14,6 +14,7 @@ import { libraryDirectory, mergeBrands, typeSummary } from './lib/directory.js';
 import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
+import { footballPage, isFootball } from './football.js';
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
@@ -137,6 +138,7 @@ export default {
     }
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
+      if (isFootball(q) && url.searchParams.get('only') !== 'manuals') return html(footballPage());
       // A query that is exactly one model, or exactly one brand, goes straight to its page.
       const one = exactModel(prepared, q);
       if (one) return redirect(`/m/${one.brandSlug}/${one.modelSlug}`);
