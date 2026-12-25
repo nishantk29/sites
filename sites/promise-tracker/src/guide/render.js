@@ -15,7 +15,7 @@ export const GUIDE_SITE = {
   help: { href: '/about/', label: 'Where this comes from' },
   styles: ['/upstream.css', '/guide.css'],
   bodyClass: 'rc up',
-  preload: ['/fonts/source-serif-4-italic-var.woff2', '/fonts/schibsted-grotesk-var.woff2'],
+  preload: ['/fonts/gloock-400.woff2', '/fonts/libre-franklin-var.woff2'],
 };
 
 // Where each plan stands is in data/guide/status.json.
@@ -223,7 +223,7 @@ export const renderGuideCredits = () => textPage({
   title: 'Credits', path: '/credits/',
   lede: 'The river is drawn by this site’s own code. There are no photos.',
   sections: [
-    ['Type', 'Headings are set in <a href="https://github.com/adobe-fonts/source-serif" rel="noopener">Source Serif 4</a> by Frank Grießhammer for Adobe. Text is set in <a href="https://github.com/schibsted/schibsted-grotesk" rel="noopener">Schibsted Grotesk</a> by Bakken &amp; Bæck and Henrik Kongsvoll. Both are used under the SIL Open Font License 1.1.'],
+    ['Type', 'Headings are set in <a href="https://github.com/duartp/gloock" rel="noopener">Gloock</a> by Duarte Pinto. Text is set in <a href="https://github.com/impallari/Libre-Franklin" rel="noopener">Libre Franklin</a> by Impallari Type. Both are used under the SIL Open Font License 1.1.'],
     ['Records', 'Each page lists the laws, reports and news stories it rests on.'],
   ],
 });
