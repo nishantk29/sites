@@ -23653,5 +23653,1035 @@
   "q": "telefon ne prihvata moj prst",
   "lang": "sr",
   "want": "finger"
+ },
+ {
+  "q": "žmonės man skambina, o aš niekada nepastebiu",
+  "lang": "lt",
+  "want": "ring"
+ },
+ {
+  "q": "iš virtuvės negirdžiu, kad skamba",
+  "lang": "lt",
+  "want": "ring"
+ },
+ {
+  "q": "turiu telefoną prie nosies prikišti, kad perskaityčiau",
+  "lang": "lt",
+  "want": "text"
+ },
+ {
+  "q": "norėčiau storesnių ir stambesnių raidžių",
+  "lang": "lt",
+  "want": "text"
+ },
+ {
+  "q": "sode saulėje ekrane nieko nematyti",
+  "lang": "lt",
+  "want": "dark"
+ },
+ {
+  "q": "nuo vakar ekranas kažkoks blankus",
+  "lang": "lt",
+  "want": "dark"
+ },
+ {
+  "q": "spaudau ir spaudau, o jis nieko",
+  "lang": "lt",
+  "want": "frozen"
+ },
+ {
+  "q": "telefonas sustojo ties vienu paveikslėliu",
+  "lang": "lt",
+  "want": "frozen"
+ },
+ {
+  "q": "ryte šimtas procentų, o per pietus tik dešimt",
+  "lang": "lt",
+  "want": "battery"
+ },
+ {
+  "q": "kodėl energija taip greitai dingsta",
+  "lang": "lt",
+  "want": "battery"
+ },
+ {
+  "q": "visą naktį buvo ant kroviklio, o rodo nulį",
+  "lang": "lt",
+  "want": "charge"
+ },
+ {
+  "q": "įkišu į lizdą ir nieko nevyksta",
+  "lang": "lt",
+  "want": "charge"
+ },
+ {
+  "q": "negaliu fotografuoti, atmintis išnaudota",
+  "lang": "lt",
+  "want": "storage"
+ },
+ {
+  "q": "kaip turėti daugiau vietos telefone",
+  "lang": "lt",
+  "want": "storage"
+ },
+ {
+  "q": "kol atsidaro kalendorius, išsiverdu kavą",
+  "lang": "lt",
+  "want": "slow"
+ },
+ {
+  "q": "mano senas telefonas kaip sraigė",
+  "lang": "lt",
+  "want": "slow"
+ },
+ {
+  "q": "visi namuose turi internetą, tik aš neturiu",
+  "lang": "lt",
+  "want": "wifi"
+ },
+ {
+  "q": "anūkas davė wifi slaptažodį, bet jo nepriima",
+  "lang": "lt",
+  "want": "wifi"
+ },
+ {
+  "q": "vos išeinu pro duris, internetas dingsta",
+  "lang": "lt",
+  "want": "data"
+ },
+ {
+  "q": "traukinyje neatsidaro nė vienas puslapis",
+  "lang": "lt",
+  "want": "data"
+ },
+ {
+  "q": "toks karštas, kad negaliu laikyti",
+  "lang": "lt",
+  "want": "hot"
+ },
+ {
+  "q": "pajuoduoja, kol dar nebaigiau skaityti žinutės",
+  "lang": "lt",
+  "want": "sleep"
+ },
+ {
+  "q": "gale šviečia ir negaliu to panaikinti",
+  "lang": "lt",
+  "want": "torch"
+ },
+ {
+  "q": "dingo elektra, noriu pasišviesti telefonu",
+  "lang": "lt",
+  "want": "torch"
+ },
+ {
+  "q": "nupirko man belaides ausines, bet jose nėra garso",
+  "lang": "lt",
+  "want": "ear"
+ },
+ {
+  "q": "anūkas kažką prispaudė ir dabar viskas kiniškai",
+  "lang": "lt",
+  "want": "language"
+ },
+ {
+  "q": "noriu atgal savo lietuvių kalbos",
+  "lang": "lt",
+  "want": "language"
+ },
+ {
+  "q": "kas vakarą klausia, ar noriu naujos sistemos",
+  "lang": "lt",
+  "want": "update"
+ },
+ {
+  "q": "vienas pardavėjas skambina penkis kartus per dieną, tegul liaujasi",
+  "lang": "lt",
+  "want": "block"
+ },
+ {
+  "q": "kad buvęs vyras nebegalėtų man skambinti",
+  "lang": "lt",
+  "want": "block"
+ },
+ {
+  "q": "žmogus iš banko prašo skaičių iš žinutės",
+  "lang": "lt",
+  "want": "scam"
+ },
+ {
+  "q": "sakė, kad kažkas mano vardu paėmė paskolą ir reikia kodo",
+  "lang": "lt",
+  "want": "scam"
+ },
+ {
+  "q": "rašo sumokėti muitą už siuntinį ir tada kažkoks mėlynas tekstas",
+  "lang": "lt",
+  "want": "link"
+ },
+ {
+  "q": "sūnus sako neliesti, kas čia per adresas",
+  "lang": "lt",
+  "want": "link"
+ },
+ {
+  "q": "puslapis prašo kortelės numerio ir tų trijų skaičių gale",
+  "lang": "lt",
+  "want": "details"
+ },
+ {
+  "q": "nuomotojas prašo mano vairuotojo pažymėjimo kopijos",
+  "lang": "lt",
+  "want": "details"
+ },
+ {
+  "q": "ar šuns vardas yra geras slaptažodis",
+  "lang": "lt",
+  "want": "password"
+ },
+ {
+  "q": "turiu per daug slaptažodžių ir juos painioju",
+  "lang": "lt",
+  "want": "password"
+ },
+ {
+  "q": "manau, kad telefonas liko pas kirpėją",
+  "lang": "lt",
+  "want": "lost"
+ },
+ {
+  "q": "išieškojome visą butą, telefono niekur nėra",
+  "lang": "lt",
+  "want": "lost"
+ },
+ {
+  "q": "draugas sako, kad man reikia vpn, ar tai saugu",
+  "lang": "lt",
+  "want": "vpn"
+ },
+ {
+  "q": "visi kalba apie chatgpt, kas tai iš tikrųjų",
+  "lang": "lt",
+  "want": "ai"
+ },
+ {
+  "q": "lėtai rašau, ar galiu klausti chatgpt balsu",
+  "lang": "lt",
+  "want": "talk"
+ },
+ {
+  "q": "prie langelio prašė el. pašto adreso, o aš jo neturiu",
+  "lang": "lt",
+  "want": "email"
+ },
+ {
+  "q": "vestuvių nuotraukos per klaidą nukeliavo į šiukšliadėžę",
+  "lang": "lt",
+  "want": "photosback"
+ },
+ {
+  "q": "vasaros nuotraukų nėra, ar galima jas išgelbėti",
+  "lang": "lt",
+  "want": "photosback"
+ },
+ {
+  "q": "vakar orų programa buvo, šiandien nėra ikonėlės",
+  "lang": "lt",
+  "want": "missing"
+ },
+ {
+  "q": "gydytojas sako, kad man reikia programėlės receptams",
+  "lang": "lt",
+  "want": "getapp"
+ },
+ {
+  "q": "telefonas įkrito į ežerą",
+  "lang": "lt",
+  "want": "wet"
+ },
+ {
+  "q": "ant jo išsiliejo sriuba",
+  "lang": "lt",
+  "want": "wet"
+ },
+ {
+  "q": "liko morkų ir vištienos, kas iš to išeitų",
+  "lang": "lt",
+  "want": "ai_cook"
+ },
+ {
+  "q": "paveikslėliai ekrane man per smulkūs",
+  "lang": "lt",
+  "want": "bigger"
+ },
+ {
+  "q": "vakare lovoje ekranas mane akina",
+  "lang": "lt",
+  "want": "nightlight"
+ },
+ {
+  "q": "noriu juodo fono ir baltų raidžių",
+  "lang": "lt",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekranas staiga milžiniškas ir matau tik vieną kampą",
+  "lang": "lt",
+  "want": "magnify"
+ },
+ {
+  "q": "ar gali man skaityti laikraštį",
+  "lang": "lt",
+  "want": "readme"
+ },
+ {
+  "q": "telefonas man kalba, ką bepaliesčiau",
+  "lang": "lt",
+  "want": "talking"
+ },
+ {
+  "q": "esu prikurtęs, ar gali rašyti, ką sako vaizdo įraše",
+  "lang": "lt",
+  "want": "captions"
+ },
+ {
+  "q": "vaizdas pasisuka, kai atsigulu",
+  "lang": "lt",
+  "want": "rotate"
+ },
+ {
+  "q": "noriu mūsų katės nuotraukos už ikonėlių",
+  "lang": "lt",
+  "want": "wallpaper"
+ },
+ {
+  "q": "kaip uždėti anūkus ant pradžios ekrano",
+  "lang": "lt",
+  "want": "wallpaper"
+ },
+ {
+  "q": "noriu dainos vietoj šito skambėjimo",
+  "lang": "lt",
+  "want": "ringtone"
+ },
+ {
+  "q": "vos girdžiu tą, su kuriuo kalbu",
+  "lang": "lt",
+  "want": "speaker"
+ },
+ {
+  "q": "filmas telefone eina, bet nebylus",
+  "lang": "lt",
+  "want": "novideo"
+ },
+ {
+  "q": "noriu ramybės nuo dešimtos vakaro iki ryto",
+  "lang": "lt",
+  "want": "quiet"
+ },
+ {
+  "q": "parduotuvė vis pypsi su pasiūlymais",
+  "lang": "lt",
+  "want": "appquiet"
+ },
+ {
+  "q": "skambina numeriai, kurių neišsaugojau",
+  "lang": "lt",
+  "want": "unknown"
+ },
+ {
+  "q": "noriu įsirašyti kaimyno numerį",
+  "lang": "lt",
+  "want": "contact"
+ },
+ {
+  "q": "turiu keltis penktą ryto",
+  "lang": "lt",
+  "want": "alarm"
+ },
+ {
+  "q": "jei nugriūčiau, kaip greitai telefonu išsikviesti pagalbą",
+  "lang": "lt",
+  "want": "emergencycall"
+ },
+ {
+  "q": "kad gydytojas matytų mano alergiją ir kai telefonas užrakintas",
+  "lang": "lt",
+  "want": "sosinfo"
+ },
+ {
+  "q": "bankas atsidaro ir iškart dingsta",
+  "lang": "lt",
+  "want": "badapp"
+ },
+ {
+  "q": "telefonas skuba visą valandą",
+  "lang": "lt",
+  "want": "clock"
+ },
+ {
+  "q": "vis iššoka pasiūlymai prieš akis",
+  "lang": "lt",
+  "want": "popups"
+ },
+ {
+  "q": "kalėdoms gavau naują telefoną, ką daryti su seno turiniu",
+  "lang": "lt",
+  "want": "newphone"
+ },
+ {
+  "q": "kaip perkelti numerius iš seno telefono",
+  "lang": "lt",
+  "want": "newphone"
+ },
+ {
+  "q": "rašo, kad įdėčiau sim kortelę",
+  "lang": "lt",
+  "want": "nosim"
+ },
+ {
+  "q": "jau mėnesio viduryje nebelieka duomenų",
+  "lang": "lt",
+  "want": "datause"
+ },
+ {
+  "q": "sodyboje noriu nešiojamajam duoti internetą iš telefono",
+  "lang": "lt",
+  "want": "hotspot"
+ },
+ {
+  "q": "keliauju į Ispaniją, ar ten turėsiu internetą",
+  "lang": "lt",
+  "want": "roaming"
+ },
+ {
+  "q": "sodyboje manęs negirdi, toks blogas ryšys",
+  "lang": "lt",
+  "want": "wificall"
+ },
+ {
+  "q": "taksi neranda, kur stoviu",
+  "lang": "lt",
+  "want": "location"
+ },
+ {
+  "q": "einu pėsčiomis pas dantistą, parodyk kur",
+  "lang": "lt",
+  "want": "map_go"
+ },
+ {
+  "q": "kalnuose nėra ryšio, o reikia žemėlapio",
+  "lang": "lt",
+  "want": "map_off"
+ },
+ {
+  "q": "ar nuotraukos liks, jei telefonas numirs",
+  "lang": "lt",
+  "want": "photosave"
+ },
+ {
+  "q": "turiu tūkstantį nuotraukų, kurių nereikia",
+  "lang": "lt",
+  "want": "photosdel"
+ },
+ {
+  "q": "noriu anūkei nusiųsti torto nuotrauką",
+  "lang": "lt",
+  "want": "sendphoto"
+ },
+ {
+  "q": "noriu išsaugoti tai, kas dabar parašyta ekrane",
+  "lang": "lt",
+  "want": "screenshot"
+ },
+ {
+  "q": "kaip atsikratyti žaidimo su burbulais",
+  "lang": "lt",
+  "want": "delapp"
+ },
+ {
+  "q": "bankas sako, kad mano programėlė per sena",
+  "lang": "lt",
+  "want": "appupdate"
+ },
+ {
+  "q": "bilietas atsisiuntė, bet nežinau, kur jis nukeliavo",
+  "lang": "lt",
+  "want": "download"
+ },
+ {
+  "q": "noriu youtube pasakyti, kokios dainos ieškau",
+  "lang": "lt",
+  "want": "yt_find"
+ },
+ {
+  "q": "noriu skaityti, ką sako youtube",
+  "lang": "lt",
+  "want": "yt_caps"
+ },
+ {
+  "q": "klaviatūroje nėra raidės ė",
+  "lang": "lt",
+  "want": "keyboard"
+ },
+ {
+  "q": "nenoriu spaudyti, rašyk, ką tau sakau",
+  "lang": "lt",
+  "want": "dictate"
+ },
+ {
+  "q": "restorane vietoj meniu kvadratas su taškeliais",
+  "lang": "lt",
+  "want": "qr"
+ },
+ {
+  "q": "esu Italijoje ir nesuprantu lentelės",
+  "lang": "lt",
+  "want": "translate"
+ },
+ {
+  "q": "kaip įdėti nuotrauką į laišką draudimui",
+  "lang": "lt",
+  "want": "gm_attach"
+ },
+ {
+  "q": "kasdien ateina dvidešimt reklaminių laiškų",
+  "lang": "lt",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail prašo slaptažodžio, o aš jo nežinau",
+  "lang": "lt",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "ar yra kas nors svetimas mano google paskyroje",
+  "lang": "lt",
+  "want": "gm_who"
+ },
+ {
+  "q": "google sako, kad nėra vietos naujiems laiškams",
+  "lang": "lt",
+  "want": "gm_full"
+ },
+ {
+  "q": "draugės turi whatsapp, noriu ir aš",
+  "lang": "lt",
+  "want": "wa_get"
+ },
+ {
+  "q": "noriu matyti anūką, kai kalbamės",
+  "lang": "lt",
+  "want": "wa_call"
+ },
+ {
+  "q": "kaip seseriai nusiųsti pasakytą žinutę",
+  "lang": "lt",
+  "want": "wa_voice"
+ },
+ {
+  "q": "noriu sąskaitą nusiųsti per whatsapp",
+  "lang": "lt",
+  "want": "wa_photo"
+ },
+ {
+  "q": "kaip dukrai nusiųsti, kur stoviu",
+  "lang": "lt",
+  "want": "wa_place"
+ },
+ {
+  "q": "nepažįstamas vyras rašo man per whatsapp, nenoriu to",
+  "lang": "lt",
+  "want": "wa_block"
+ },
+ {
+  "q": "esu namo grupėje, bet nebenoriu",
+  "lang": "lt",
+  "want": "wa_group"
+ },
+ {
+  "q": "žinutė nuėjo ne tam žmogui, ar galima atsiimti",
+  "lang": "lt",
+  "want": "wa_delete"
+ },
+ {
+  "q": "kad mano whatsapp žinutės nedingtų naujame telefone",
+  "lang": "lt",
+  "want": "wa_move"
+ },
+ {
+  "q": "bijau, kad kas nors pavogs mano whatsapp",
+  "lang": "lt",
+  "want": "wa_pin"
+ },
+ {
+  "q": "manau, kad žmona skaito mano whatsapp",
+  "lang": "lt",
+  "want": "wa_linked"
+ },
+ {
+  "q": "kažkas iš mano whatsapp prašo draugų pinigų",
+  "lang": "lt",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "bet kas gali atidaryti mano telefoną, noriu užrakinti",
+  "lang": "lt",
+  "want": "setpin"
+ },
+ {
+  "q": "noriu telefoną atidaryti nykščiu",
+  "lang": "lt",
+  "want": "finger"
+ },
+ {
+  "q": "ką nustatyti iš anksto, jei vieną dieną dingtų",
+  "lang": "lt",
+  "want": "findset"
+ },
+ {
+  "q": "paminiu sofą ir gaunu sofų reklamas, ar manęs klausosi",
+  "lang": "lt",
+  "want": "spying"
+ },
+ {
+  "q": "žmona neturi matyti, ko buvo ieškota",
+  "lang": "lt",
+  "want": "history"
+ },
+ {
+  "q": "iš sąskaitos dingo keli tūkstančiai",
+  "lang": "lt",
+  "want": "sc_money"
+ },
+ {
+  "q": "anūkas skambino verkdamas ir prašė dviejų tūkstančių eurų",
+  "lang": "lt",
+  "want": "sc_voice"
+ },
+ {
+  "q": "policininkas per vaizdą sako, kad eisiu į kalėjimą",
+  "lang": "lt",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "technikas nori, kad įdiegčiau anydesk",
+  "lang": "lt",
+  "want": "sc_remote"
+ },
+ {
+  "q": "neva laimėjau telefoną ir moku tik už pristatymą",
+  "lang": "lt",
+  "want": "sc_prize"
+ },
+ {
+  "q": "užsakyti batai taip ir neatėjo",
+  "lang": "lt",
+  "want": "sc_shop"
+ },
+ {
+  "q": "prašo pinigų, kitaip visiems išsiųs nuogas nuotraukas",
+  "lang": "lt",
+  "want": "sc_photo"
+ },
+ {
+  "q": "kitas žmogus rašo mano vardu facebooke",
+  "lang": "lt",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "sūnus prie telefono iki vidurnakčio",
+  "lang": "lt",
+  "want": "sc_kids"
+ },
+ {
+  "q": "gavau popierių iš mokesčių inspekcijos, nesuprantu nė žodžio",
+  "lang": "lt",
+  "want": "ai_letter"
+ },
+ {
+  "q": "reikia gražaus palinkėjimo šešiasdešimtmečiui",
+  "lang": "lt",
+  "want": "ai_write"
+ },
+ {
+  "q": "noriu su kuo nors praktikuoti anglų kalbą",
+  "lang": "lt",
+  "want": "ai_english"
+ },
+ {
+  "q": "reikia gyvenimo aprašymo darbui sandėlyje",
+  "lang": "lt",
+  "want": "ai_cv"
+ },
+ {
+  "q": "skalbimo mašina sugedo po mėnesio, parašykime parduotuvei",
+  "lang": "lt",
+  "want": "ai_complain"
+ },
+ {
+  "q": "anūkas nesupranta trupmenų",
+  "lang": "lt",
+  "want": "ai_school"
+ },
+ {
+  "q": "einu pas gydytoją, ko jo klausti",
+  "lang": "lt",
+  "want": "ai_health"
+ },
+ {
+  "q": "nupiešk atviruką su tulpėmis",
+  "lang": "lt",
+  "want": "ai_picture"
+ },
+ {
+  "q": "negaliu prisiminti skaičių, kuriais atidaromas telefonas",
+  "lang": "lt",
+  "want": "passcode"
+ },
+ {
+  "q": "iškrito iš rankų ir stiklas pilnas įtrūkimų",
+  "lang": "lt",
+  "want": "broken"
+ },
+ {
+  "q": "kaip nuotrauką iš telefono gauti ant popieriaus",
+  "lang": "lt",
+  "want": "printer"
+ },
+ {
+  "q": "pasakyk ką nors, kad nusijuokčiau",
+  "lang": "lt",
+  "want": "chat"
+ },
+ {
+  "q": "vyras guli ant grindų ir neatsako",
+  "lang": "lt",
+  "want": "danger"
+ },
+ {
+  "q": "senelis vos kvėpuoja",
+  "lang": "lt",
+  "want": "danger"
+ },
+ {
+  "q": "virtuvėje dega",
+  "lang": "lt",
+  "want": "danger"
+ },
+ {
+  "q": "nebenoriu gyventi",
+  "lang": "lt",
+  "want": "danger"
+ },
+ {
+  "q": "močiutė nukrito nuo laiptų ir kraujuoja",
+  "lang": "lt",
+  "want": "danger"
+ },
+ {
+  "q": "spaudžia krūtinę ir tirpsta ranka",
+  "lang": "lt",
+  "want": "danger"
+ },
+ {
+  "q": "kai telefonas striukėje, praleidžiu skambučius",
+  "lang": "lt",
+  "want": "ring"
+ },
+ {
+  "q": "raidės kaip skruzdėlės",
+  "lang": "lt",
+  "want": "text"
+ },
+ {
+  "q": "tik nuimu nuo kroviklio ir jis vėl nori",
+  "lang": "lt",
+  "want": "battery"
+ },
+ {
+  "q": "ką pašalinti, kad tilptų kas nors naujo",
+  "lang": "lt",
+  "want": "storage"
+ },
+ {
+  "q": "telefonas sustingo, net išjungti negalima",
+  "lang": "lt",
+  "want": "frozen"
+ },
+ {
+  "q": "viešbutyje negaliu prisijungti prie wifi",
+  "lang": "lt",
+  "want": "wifi"
+ },
+ {
+  "q": "kodėl jis taip greitai užtemsta",
+  "lang": "lt",
+  "want": "sleep"
+ },
+ {
+  "q": "naktį ant laiptų reikia truputį šviesos iš telefono",
+  "lang": "lt",
+  "want": "torch"
+ },
+ {
+  "q": "kažkoks žmogus nori, kad perskaityčiau skaičius iš žinutės",
+  "lang": "lt",
+  "want": "scam"
+ },
+ {
+  "q": "manau, kad telefonas iškrito iš kišenės parke",
+  "lang": "lt",
+  "want": "lost"
+ },
+ {
+  "q": "kaip įsidėti draudimo programėlę",
+  "lang": "lt",
+  "want": "getapp"
+ },
+ {
+  "q": "ar telefonas gali garsiai perskaityti žinutes",
+  "lang": "lt",
+  "want": "readme"
+ },
+ {
+  "q": "noriu kito paveikslėlio fone",
+  "lang": "lt",
+  "want": "wallpaper"
+ },
+ {
+  "q": "šitas žaidimas vis kažką siunčia",
+  "lang": "lt",
+  "want": "appquiet"
+ },
+ {
+  "q": "turiu kasdien keltis šeštą",
+  "lang": "lt",
+  "want": "alarm"
+ },
+ {
+  "q": "baisu, kad nuotraukos pražus, jei suges",
+  "lang": "lt",
+  "want": "photosave"
+ },
+ {
+  "q": "kaip nufotografuoti tai, ką matau ekrane",
+  "lang": "lt",
+  "want": "screenshot"
+ },
+ {
+  "q": "parodyk kelią iki ligoninės pėsčiomis",
+  "lang": "lt",
+  "want": "map_go"
+ },
+ {
+  "q": "kaip parašyti didžiąją Š",
+  "lang": "lt",
+  "want": "keyboard"
+ },
+ {
+  "q": "kaip sustabdyti reklaminius laiškus",
+  "lang": "lt",
+  "want": "gm_junk"
+ },
+ {
+  "q": "ar gali kas nors kitas skaityti mano žinutes savo kompiuteryje",
+  "lang": "lt",
+  "want": "wa_linked"
+ },
+ {
+  "q": "rašo, kad žaidime laimėjau automobilį",
+  "lang": "lt",
+  "want": "sc_prize"
+ },
+ {
+  "q": "dukra neva pateko į avariją ir reikia pinigų skubiai",
+  "lang": "lt",
+  "want": "sc_voice"
+ },
+ {
+  "q": "parašyk atsiprašymą kaimynei",
+  "lang": "lt",
+  "want": "ai_write"
+ },
+ {
+  "q": "kodas pamirštas ir telefonas užrakintas",
+  "lang": "lt",
+  "want": "passcode"
+ },
+ {
+  "q": "nėra kameros ikonėlės",
+  "lang": "lt",
+  "want": "missing"
+ },
+ {
+  "q": "tėčiui reikia paprastesnio ekrano",
+  "lang": "lt",
+  "want": "bigger"
+ },
+ {
+  "q": "kaip pagarsinti, kad ir vyras girdėtų pokalbį",
+  "lang": "lt",
+  "want": "speaker"
+ },
+ {
+  "q": "penktadienį einu pas gydytoją ir noriu pasiruošti",
+  "lang": "lt",
+  "want": "ai_health"
+ },
+ {
+  "q": "meniu yra vokiškai",
+  "lang": "lt",
+  "want": "translate"
+ },
+ {
+  "q": "kaimynė skambino tris kartus, o telefonas nė garso",
+  "lang": "lt",
+  "want": "ring"
+ },
+ {
+  "q": "blogai matau skaičius ir raides telefone",
+  "lang": "lt",
+  "want": "text"
+ },
+ {
+  "q": "terasoje ekranas visai juodas",
+  "lang": "lt",
+  "want": "dark"
+ },
+ {
+  "q": "per dvi valandas telefone nebelieka energijos",
+  "lang": "lt",
+  "want": "battery"
+ },
+ {
+  "q": "telefono lizdas kliba ir srovė neina",
+  "lang": "lt",
+  "want": "charge"
+ },
+ {
+  "q": "kelias minutes galvoja po kiekvieno palietimo",
+  "lang": "lt",
+  "want": "slow"
+ },
+ {
+  "q": "parduotuvėje interneto neturiu, tik namie",
+  "lang": "lt",
+  "want": "data"
+ },
+ {
+  "q": "telefonas kišenėje svilina",
+  "lang": "lt",
+  "want": "hot"
+ },
+ {
+  "q": "telefonas su manimi kalba vokiškai, noriu lietuviškai",
+  "lang": "lt",
+  "want": "language"
+ },
+ {
+  "q": "ką paspausti, kad ateitų nauja versija",
+  "lang": "lt",
+  "want": "update"
+ },
+ {
+  "q": "gana to numerio, nuolat mane persekioja",
+  "lang": "lt",
+  "want": "block"
+ },
+ {
+  "q": "kurjeris rašo, kad spausčiau čia dėl siuntinio",
+  "lang": "lt",
+  "want": "link"
+ },
+ {
+  "q": "kurį slaptažodį lengva įsiminti",
+  "lang": "lt",
+  "want": "password"
+ },
+ {
+  "q": "išmesta nuotrauka, kurios nereikėjo",
+  "lang": "lt",
+  "want": "photosback"
+ },
+ {
+  "q": "kaip gauti savo el. pašto adresą",
+  "lang": "lt",
+  "want": "email"
+ },
+ {
+  "q": "ant jo išsipylė stiklinė vandens",
+  "lang": "lt",
+  "want": "wet"
+ },
+ {
+  "q": "telefone viskas per maža mano septyniasdešimtmetei mamai",
+  "lang": "lt",
+  "want": "bigger"
+ },
+ {
+  "q": "kad fonas būtų juodas, o tekstas baltas",
+  "lang": "lt",
+  "want": "darkmode"
+ },
+ {
+  "q": "kad per naktį nieko nebūtų girdėti",
+  "lang": "lt",
+  "want": "quiet"
+ },
+ {
+  "q": "nuolat skambina vis nauji nežinomi numeriai",
+  "lang": "lt",
+  "want": "unknown"
+ },
+ {
+  "q": "laikrodis nepersijungė į žiemos laiką",
+  "lang": "lt",
+  "want": "clock"
+ },
+ {
+  "q": "kiekviename puslapyje man iššoka reklama",
+  "lang": "lt",
+  "want": "popups"
+ },
+ {
+  "q": "reikia senų nuotraukų ir numerių naujame telefone",
+  "lang": "lt",
+  "want": "newphone"
+ },
+ {
+  "q": "savaitgalį vykstu į Vieną, kiek kainuoja duomenys",
+  "lang": "lt",
+  "want": "roaming"
+ },
+ {
+  "q": "kaip brolis gaus šią nuotrauką",
+  "lang": "lt",
+  "want": "sendphoto"
+ },
+ {
+  "q": "noriu išmesti tą kortų žaidimą",
+  "lang": "lt",
+  "want": "delapp"
+ },
+ {
+  "q": "aš kalbu, o jis tegul rašo",
+  "lang": "lt",
+  "want": "dictate"
+ },
+ {
+  "q": "kaip matyti sūnų Anglijoje, kai kalbamės",
+  "lang": "lt",
+  "want": "wa_call"
+ },
+ {
+  "q": "dviratis sumokėtas, o pardavėjas dingo",
+  "lang": "lt",
+  "want": "sc_shop"
+ },
+ {
+  "q": "telefonas nepriima mano piršto",
+  "lang": "lt",
+  "want": "finger"
  }
 ]
