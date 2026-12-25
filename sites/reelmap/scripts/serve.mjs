@@ -65,6 +65,7 @@ if (process.env.MOCK_TMDB) {
     if (auth !== `Bearer ${MOCK_TOKEN}`) return Response.json({ status_message: 'bad auth' }, { status: 401 });
     const p = url.pathname.replace(/^\/3/, '');
     if (p === '/search/multi') return Response.json(fx.fixtureSearch(url.searchParams.get('query') ?? ''));
+    if (p === '/trending/all/week') return Response.json(fx.fixtureSearch('e'));
     if (p === '/watch/providers/regions') return Response.json(fx.fixtureRegions());
     if (p.startsWith('/watch/providers/')) return Response.json(fx.fixtureProviders());
     const m = /^\/(movie|tv)\/(\d+)$/.exec(p);

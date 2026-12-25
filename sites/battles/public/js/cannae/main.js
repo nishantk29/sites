@@ -1,4 +1,4 @@
-// Cannae's page: hands the shared player this battle's history, its art and its camera shots.
+// Cannae's page: hands the shared player this battle's history, its art and its camera path.
 import { mountPlayer } from '../engine/player.js';
 import * as battle from './battle.js';
 import * as art from './mosaic.js';
@@ -6,20 +6,18 @@ import { mountLessons, quietNames } from '../engine/lessons.js';
 import { mountMoment, drawn } from '../engine/moment.js';
 import { floor } from './lay.js';
 import { viewFor } from './pocket.js';
+import { viewAt } from './views.js';
 
-// Where the camera stands in each chapter, one shot per chapter.
-const shots = [
-  { x: 0, z: 8, dist: 205, yaw: 0, pitch: 0.98 },
-  { x: -28, z: -8, dist: 128, yaw: -0.3, pitch: 0.78 },
-  { x: 0, z: 0, dist: 122, yaw: 0.06, pitch: 0.86 },
-  { x: 0, z: 2, dist: 118, yaw: 0.24, pitch: 0.95 },
-  { x: 0, z: -2, dist: 120, yaw: -0.12, pitch: 1.0 },
-  { x: 0, z: 0, dist: 130, yaw: 0, pitch: 1.14 },
-];
-const whole = { x: 0, z: 0, dist: 235, yaw: 0, pitch: 1.05 };
+// The player asks a shot for its numbers one by one, once a frame, and eases towards them. `now` comes first and only marks
+// the start of a frame, when the camera path is read for the battle's time.
+const seen = {}, shot = {};
+let player;
+for (const name of ['now', 'x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => { if (name !== 'now') return seen[name]; viewAt(player ? player.t : 0, seen); return 0; } });
+const shots = battle.CHAPTERS.map(() => shot);
+const whole = { now: 0, x: 0, z: 2, dist: 150, yaw: 0, pitch: 0.95 };
 
 quietNames();
-const player = mountPlayer({ battle, art, shots, whole });
+player = mountPlayer({ battle, art, shots, whole, closest: 18, lowest: 0.2 });
 window.battle = player;
 
 // The floor lays itself again round the legions, from the moment the centre gives way until the ring is shut (pocket.js, lay.js).
