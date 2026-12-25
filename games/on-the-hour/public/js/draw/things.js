@@ -1,5 +1,5 @@
 // Everything in the way, along the way or worth reaching: built once, then put where the rules say it is.
-import { Shape, MADE as M, hex, tone, mat, dice } from './shape.js';
+import { Shape, MADE as M, hex, tone, mixed, mat, dice } from './shape.js';
 import { BRASS, IRON, CREAM, WOOD, COPPER, WIDE } from './city.js';
 import { person } from './bas.js';
 import { cartAt, hookAngle, notch, opens, quarter, gone } from '../core/step.js';
@@ -29,7 +29,7 @@ export function makeThings(L, gfx) {
   const hookMesh = keep('hook', (s) => { s.ring(0.14, 0.26, -0.07, 0.07, BRASS, M.metal, { a0: -2.6, a1: 1.9, steps: 18, gloss: 90 }); s.tube([[0.0, 0.26, 0, 0.09], [0, 0.55, 0, 0.12]], IRON, M.metal, { sides: 8 }); s.box(-0.3, -0.02 - 0.32, -0.45, 0.3, -0.22, 0.45, hex('#D9553A'), 0, { e: 0.04, gloss: 60 }); return s; });
   const cranes = L.hooks.map((q, i) => keep(`crane${i}`, (s) => { const c = tone(hex('#3F6E68'), 1); s.box(-0.35, -26, -5.4, 0.35, 0.8, -4.7, c, M.metal, { e: 0.05 }); s.box(-0.16, 0.1, -5, 0.16, 0.42, 0.5, c, M.metal, { e: 0.04 }); s.tube([[0, -2.4, -4.9, 0.09], [0, 0.1, -1.6, 0.09]], c, M.metal, { sides: 8 }); s.at(0, 0, 0).ring(0.1, 0.24, -0.08, 0.08, BRASS, M.metal, { steps: 16 }).done(); return s; }));
   const gears = L.wheels.map((w, i) => keep(`gear${i}`, (s) => {
-    const gap = 0.5, a0 = -Math.PI / 2 + gap, a1 = a0 + TURN - gap * 2, c = tone(BRASS, 0.92), R = w.r + 0.08; s.ring(R, R + 0.28, -1.55, 1.55, tone(c, 0.7), M.metal, { a0, a1, steps: 60, gloss: 80, inner: hex('#8A6A3E'), innerMade: M.planks });
+    const gap = 0.5, a0 = -Math.PI / 2 + gap, a1 = a0 + TURN - gap * 2, c = mixed(tone(BRASS, 0.74), WOOD, 0.22), R = w.r + 0.08; s.ring(R, R + 0.28, -1.55, 1.55, tone(c, 0.7), M.metal, { a0, a1, steps: 60, gloss: 80, inner: hex('#8A6A3E'), innerMade: M.planks });
     for (const z of [-1.75, 1.55]) { s.ring(R + 0.02, R + 0.62, z, z + 0.2, c, M.metal, { a0, a1, steps: 60, gloss: 95 }); const n = Math.round(R * 5); for (let k = 0; k < n; k++) { const a = a0 + (a1 - a0) * (k + 0.5) / n; s.with(chain(turnZ(a), move(R + 0.6, 0, z))); s.slab([[0, -0.26], [0.42, -0.15], [0.42, 0.15], [0, 0.26]], 0, 0.2, c, M.metal, { gloss: 95 }); s.done(); } }
     for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; s.with(chain(turnZ(a), move(0, 0, -1.9))); s.slab([[0.5, -0.22], [R + 0.1, -0.12], [R + 0.1, 0.12], [0.5, 0.22]], -0.14, 0.14, tone(c, 0.8), M.metal); s.done(); } s.at(0, 0, -2.1).ring(0.0001, 0.85, 0, 0.5, c, M.metal, { steps: 28 }).done();
     for (const a of [a0, a1]) { s.with(chain(turnZ(a), move(R - 0.02, 0, 0))); s.box(0, -0.09, -1.6, 0.75, 0.09, 1.78, hex('#FFD27A'), M.glow, { e: 0.02 }); s.done(); } return s; }));

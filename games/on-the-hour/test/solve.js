@@ -28,10 +28,10 @@ export function solve(L, { from = begin(L), want = (s) => s.done, width = 60, ah
 }
 
 // Somebody ordinary: jumps when an edge or a cart is close, a little late now and then, and tucks for beams and, if `leans`,
-// on the way downhill. It looks no further ahead than a player would, so a level it can finish is a fair one.
-export function stroll(L, { leans = false, seed = 7, most = 60 * 240 } = {}) {
-  const s = begin(L), falls = []; let hold = 0, late = 0, r = seed; const roll = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
-  for (let i = 0; i < most && !s.done && falls.length < 12; i++) {
+// on the way downhill. `taken` is what it pressed at each step, 1 for jump and 2 for tuck. It looks no further ahead than a player would, so a level it can finish is a fair one.
+export function stroll(L, { leans = false, seed = 7, most = 60 * 240, until = Infinity } = {}) {
+  const s = begin(L), falls = [], taken = []; let hold = 0, late = 0, r = seed; const roll = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  for (let i = 0; i < most && !s.done && s.x < until && falls.length < 12; i++) {
     let jump = hold > 0, tuck = false; if (hold) hold--;
     const p = L.paths[s.path];
     if (s.mode === 'run' && p) {
@@ -42,7 +42,7 @@ export function stroll(L, { leans = false, seed = 7, most = 60 * 240 } = {}) {
     }
     for (const b of L.bars) if (b.x > s.x - 1 && b.x < s.x + s.v * 0.35 && Math.abs(b.y - s.y) < 3) { tuck = true; jump = false; }
     if (s.mode === 'hook' && s.a > 0.45 && s.w > 0) jump = true;
-    step(L, s, press({ jump, tuck })); for (const e of s.events) if (e.k === 'fell' || e.k === 'stopped') falls.push(Math.round(s.x));
+    taken.push((jump ? 1 : 0) + (tuck ? 2 : 0)); step(L, s, press({ jump, tuck })); for (const e of s.events) if (e.k === 'fell' || e.k === 'stopped') falls.push(Math.round(s.x));
   }
-  return { s, falls };
+  return { s, falls, taken };
 }

@@ -49,7 +49,7 @@ void main(){
     float t = a / 6.28319 * 12., tick = smoothstep(.10, .10 - px * 3. - .01, abs(fract(t + .5) - .5) * r) * step(.72, r) * step(r, .88); base = mix(base, ink, tick);
     float ha = hour / 12. * 6.28319, ma = glow; vec2 hd = vec2(sin(ha), cos(ha)), md = vec2(sin(ma), cos(ma)); float hh = dot(uv, hd), mm = dot(uv, md);
     float hand = max(step(-.14, hh) * step(hh, .50) * smoothstep(.065 + px, .065, abs(dot(uv, vec2(hd.y, -hd.x)))), step(-.18, mm) * step(mm, .78) * smoothstep(.042 + px, .042, abs(dot(uv, vec2(md.y, -md.x))))); base = mix(base, ink, max(hand, 1. - smoothstep(.09, .09 + px, r))); extra += base * alpha * 1.5 * glowCol; }
-  else if (made == 14) { base *= .7 + .6 * vn(w.xz * 3. + w.y * 2.); }
+  else if (made == 14) { float leaf = vn(w.xy * 5.5 + w.z * 3.) * .6 + vn(w.zy * 11. + w.x * 7.) * .4; base *= .45 + 1.05 * leaf; n = normalize(n + (vec3(vn(w.xy * 9.), vn(w.yz * 9.), vn(w.zx * 9.)) - .5) * 1.5); g = .05; }
   float d = dot(n, sun), light = 0.;
   if (d > 0. || made == 14) { vec3 s = sh.xyz / sh.w; if (s.x > 0. && s.x < 1. && s.y > 0. && s.y < 1. && s.z < 1.) { if (soft > .5) { for (int i = 0; i < 5; i++) { vec2 j = i == 0 ? vec2(0) : i == 1 ? vec2(1.2, .5) : i == 2 ? vec2(-.5, 1.2) : i == 3 ? vec2(-1.2, -.5) : vec2(.5, -1.2); light += texture(map, vec3(s.xy + j * texel, s.z - .0008)); } light /= 5.; } else light = texture(map, vec3(s.xy, s.z - .0008)); } else light = 1.; }
   vec3 amb = mix(low, sky, n.y * .5 + .5) * (.62 + .38 * clamp(n.y + n.z * .5, 0., 1.)), c = base * (amb + sunCol * max(0., d) * light);

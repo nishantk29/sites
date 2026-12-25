@@ -41,10 +41,10 @@ export function makeStage(canvas, { calm = false } = {}) {
   function scare(x, y) { if (calm) return; for (let i = 0; i < 7; i++) birds.push({ x: x + Math.random() * 5, y: y + Math.random() * 2, z: -3 - Math.random() * 3, vx: 3 + Math.random() * 5, vy: 3 + Math.random() * 3, p: Math.random() * 6, t: 260 }); birds = birds.slice(-28); }
 
   function view(s, x, y, dt) {
-    const fast = clampTo((s.v - 9) / 15, 0, 1), yaw = upright ? 0.80 : 0.24, pitch = upright ? 0.30 : 0.17, lens = upright ? 1.62 : 2.45, far = upright ? 17 + fast * 5 : 21.5 + fast * 8;
+    const fast = clampTo((s.v - 9) / 15, 0, 1), yaw = upright ? 1.0 : 0.3 + Math.max(0, 1.6 - wide / tall) * 0.35, pitch = upright ? 0.30 : 0.17, lens = upright ? 1.62 : 2.32, far = upright ? 17 + fast * 5 : 19.8 + fast * 8;
     // look at where he is going: a little ahead, and down the slope if there is one
     let ahead = y, p = L.paths[s.path]; const look = upright ? 9 : 6; if (!p) p = roadsAt(L, x + 4).filter((q) => q.x0 < x + 4 && q.x1 > x + 4 && height(q, x + 4) < y + 1).sort((a, b) => b.top - a.top)[0]; if (p) ahead = height(p, Math.min(p.x1, x + look)); if (s.mode !== 'run') ahead = Math.max(y - 6, Math.min(y + 1, ahead));
-    const tx = x + (upright ? 3.2 : 5.4 + fast * 1.6), ty = near(y, ahead, 0.45) + (upright ? 2.6 : 3.1);
+    const tx = x + (upright ? 4.2 + fast * 1.2 : 6.4 + fast * 2), ty = near(y, ahead, 0.45) + (upright ? 2.6 : 3.1);
     if (!cam || cam.swing === null && !cam.x) cam = { x: tx, y: ty, far }; cam.swing = 1;
     cam.x = tx; cam.y += (ty - cam.y) * (1 - Math.pow(Math.abs(ty - cam.y) > 4 ? 0.84 : 0.915, dt)); cam.far += (far - cam.far) * (1 - Math.pow(0.975, dt));
     jolt *= Math.pow(0.88, dt);

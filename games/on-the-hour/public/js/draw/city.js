@@ -19,6 +19,8 @@ export function makeCity(L) {
   for (let i = 1; i < ground.length; i++) if (ground[i] > 1e8) ground[i] = ground[i - 1]; for (let i = ground.length - 2; i >= 0; i--) if (ground[i] > 1e8) ground[i] = ground[i + 1];
   const land = (x, n = 3) => { let s = 0; for (let k = -n; k <= n; k++) s += ground[Math.max(0, Math.min(ground.length - 1, Math.round(x / 8) + 16 + k))]; return s / (n * 2 + 1); };
 
+  // what a place is known by: chimneys over the works, glass roofs over the gardens
+  const KNOWN = { works: [stack, stack, clockTower, stack], glasshouse: [palmHouse, spire, palmHouse, dome] };
   for (const p of L.paths) road(p);
   street(); beyond(); skyline(); furniture();
   return { chunks, lamps, land };
@@ -92,7 +94,7 @@ export function makeCity(L) {
     // the pavement between the road and the houses
     for (const p of L.paths) if (!p.bridge && !p.thin && p.kind !== 'rail') for (let x = p.x0; x < p.x1 - 0.01; x += 2) { const b = Math.min(p.x1, x + 2), y0 = height(p, x) - 0.06, y1 = height(p, b) - 0.06; at(x).quad([x, y0, -WIDE], [b, y1, -WIDE], [b, y1, -8], [x, y0, -8], tone(STONE, 0.8), M.flags, [x, 0, b, 6], 20); }
   }
-  function tree(s, x, y, z, k) { s.tube([[x, y - 1, z, 0.22 * k], [x + 0.1, y + 1.6 * k, z, 0.15 * k], [x, y + 3 * k, z, 0.09 * k]], hex('#4A382E'), 0, { sides: 7 }); for (let i = 0; i < 6; i++) { const a = i * 1.1 + r(), q = i ? 0.85 * k : 0; s.at(x + Math.cos(a) * q, y + (3.3 + (i % 3) * 0.55) * k, z + Math.sin(a) * q).ball((1.05 + r() * 0.35) * k, mixed(hex('#3F6A3E'), hex('#7A8A3A'), r()), M.leaf, { sides: 12, rows: 8, y: 0.85 }).done(); } }
+  function tree(s, x, y, z, k) { s.box(x - 1.3, y - 34, z - 1.2, x + 1.3, y + 0.35, z + 1.2, tone(STONE, 0.8), M.brick, { e: 0.08 }); s.tube([[x, y - 1, z, 0.22 * k], [x + 0.1, y + 1.6 * k, z, 0.15 * k], [x, y + 3 * k, z, 0.09 * k]], hex('#4A382E'), 0, { sides: 7 }); for (let i = 0; i < 6; i++) { const a = i * 1.1 + r(), q = i ? 0.85 * k : 0; s.at(x + Math.cos(a) * q, y + (3.3 + (i % 3) * 0.55) * k, z + Math.sin(a) * q).ball((1.05 + r() * 0.35) * k, tone(mixed(hex('#3F6A3E'), hex('#6F7F3C'), r()), L.hour < 6 ? 0.62 : 0.92), M.leaf, { sides: 12, rows: 8, y: 0.85 }).done(); } }
 
   // rows of roofs further off, simpler with distance
   function beyond() {
@@ -103,7 +105,7 @@ export function makeCity(L) {
   // the towers everybody steers by
   function skyline() {
     let n = Math.floor(r() * 4); for (let x = -20; x < L.end.x + 220; x += 38 + r() * 34) {
-      const z = -46 - r() * 70, y = land(x, 9) - 6, s = at(x), k = 1 + r() * 0.55; [dome, spire, clockTower, stack][n++ % 4](s, x, y, z, k);
+      const z = -46 - r() * 70, y = land(x, 9) - 6, s = at(x), k = 1 + r() * 0.55; (KNOWN[L.id] || [dome, spire, clockTower, stack])[n++ % 4](s, x, y, z, k);
     }
   }
   function dome(s, x, y, z, k) { s.at(x, y, z).with(mat.size(k)); const c = CREAM; s.box(-9, -30, -9, 9, 13, 9, c, M.front, { e: 0.3 }); s.lathe([[7.4, 13], [7.4, 13.6], [6.6, 13.8], [6.6, 20], [7.1, 20.2], [7.1, 20.8]], c, 0, { sides: 32 }); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; s.at(Math.cos(a) * 6.95, 13.8, Math.sin(a) * 6.95).lathe([[0.34, 0], [0.28, 6.2]], tone(c, 1.1), 0, { sides: 8 }).done(); } const d = []; for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; d.push([Math.cos(a) * 6.7 + 0.001, 20.8 + Math.sin(a) * 7.2]); } s.lathe(d, COPPER, M.ribs, { sides: 40, gloss: 60 }); s.lathe([[1.5, 27.6], [1.5, 30.4], [1.8, 30.6], [1.2, 31.6], [0.25, 32.4], [0.12, 35.5], [0.01, 35.6]], BRASS, M.metal, { sides: 14, gloss: 90 }); s.done().done(); }
@@ -111,11 +113,24 @@ export function makeCity(L) {
   function clockTower(s, x, y, z, k) { s.at(x, y, z).with(mat.size(k)); const c = mixed(walls[0], CREAM, 0.4); s.box(-3.6, -30, -3.6, 3.6, 24, 3.6, c, M.front, { e: 0.25 }); s.box(-4.2, 24, -4.2, 4.2, 25, 4.2, CREAM, 0, { e: 0.12 }); s.box(-3.9, 25, -3.9, 3.9, 33, 3.9, c, M.brick, { e: 0.2 }); s.box(-4.3, 33, -4.3, 4.3, 33.8, 4.3, CREAM, 0, { e: 0.12 }); s.lathe([[5.6, 33.8], [4.2, 36], [1.8, 41], [1.4, 41.2], [1.4, 43], [1.9, 43.2], [0.05, 48]], COPPER, M.ribs, { sides: 4, gloss: 60 }); s.at(0, 29, 0).with(mat.size(3.1)); s.disc(1, 1.29, [255, 255, 255], M.face, { sides: 40 }); s.ring(1, 1.13, 1.25, 1.33, BRASS, M.metal); s.done().done(); s.done().done(); }
   function stack(s, x, y, z, k) { s.at(x, y, z).with(mat.size(k)); s.box(-14, -30, -6, 6, 9, 6, walls[2], M.front, { e: 0.2 }); for (let i = 0; i < 4; i++) { const a = -14 + i * 5; s.slab([[a, 9], [a + 5, 9], [a + 5, 12.6]], -6, 6, SLATE, M.slate); } s.at(9.5, 0, 0).lathe([[2, -30], [1.9, 0], [1.25, 30], [1.6, 30.3], [1.6, 31.2], [1.1, 31.3]], hex('#8E5240'), M.brick, { sides: 20 }).done(); s.done().done(); }
 
+  function palmHouse(s, x, y, z, k) { s.at(x, y + 9, z).with(mat.size(k * 1.2)); const c = hex('#A9CDC8'); s.box(-17, -30, -7, 17, 3, 7, CREAM, M.front, { e: 0.2 }); for (const [a, q, h] of [[-11, 5.6, 5], [11, 5.6, 5], [0, 8, 9]]) { const d = [[q, 2], [q, 5]]; for (let i = 0; i <= 10; i++) { const t = i / 10 * Math.PI / 2; d.push([Math.cos(t) * q + 0.001, 5 + Math.sin(t) * h]); } s.at(a, 0, 0).lathe(d, c, M.ribs, { sides: 36, gloss: 110 }).lathe([[0.9, 4.8 + h], [0.9, 6.2 + h], [0.1, 7 + h], [0.04, 8.6 + h]], CREAM, 0, { sides: 12 }).done(); } s.done().done(); }
+  // a ship tied up behind the houses: three masts, their yards, and the sails rolled up
+  function ship(s, x, y, z, k) {
+    const wood = tone(WOOD, 0.8); s.at(x, y, z).with(mat.size(k)); s.slab([[-11, -3], [9, -3], [12.5, 1.6], [-12, 1.2]], -2.6, 2.6, hex('#2B3A46'), 0); s.tube([[11, 1.2, 0, 0.24], [17, 3.6, 0, 0.1]], wood, 0, { sides: 8 });
+    for (const [a, h] of [[-7.5, 15], [0, 19], [6.8, 17]]) { s.tube([[a, 0, 0, 0.28], [a, h * 0.6, 0, 0.2], [a, h, 0, 0.07]], wood, 0, { sides: 8 }); for (const [f, w] of [[0.38, 4.2], [0.62, 3.2], [0.82, 2.2]]) { s.tube([[a - w, h * f, 0.2, 0.06], [a, h * f + 0.05, 0.2, 0.12], [a + w, h * f, 0.2, 0.06]], wood, 0, { sides: 6 }); s.tube([[a - w * 0.92, h * f + 0.16, 0.2, 0.1], [a, h * f + 0.3, 0.2, 0.24], [a + w * 0.92, h * f + 0.16, 0.2, 0.1]], CREAM, 0, { sides: 8 }); } for (const d of [-1, 1]) s.tube([[a, h * 0.8, 0, 0.03], [a + d * 3.4, 0.6, 2.2, 0.03]], IRON, 0, { sides: 4, caps: false }); }
+    s.done().done();
+  }
+  // tall columns and a gable, for banks
+  function portico(s, x, y, w) { const n = Math.round(w / 2.2), z = -3.3; s.box(x, y - 0.4, z - 1.1, x + w, y + 0.25, z + 0.4, CREAM, 0, { e: 0.04 }); for (let i = 0; i < n; i++) s.at(x + 0.6 + i * (w - 1.2) / (n - 1), y + 0.25, z).lathe([[0.42, 0], [0.42, 0.15], [0.33, 0.3], [0.27, 5.2], [0.4, 5.4], [0.4, 5.6]], tone(CREAM, 1.08), 0, { sides: 14 }).done(); s.box(x - 0.1, y + 5.85, z - 1.1, x + w + 0.1, y + 6.6, z + 0.5, CREAM, 0, { e: 0.04 }); s.slab([[x - 0.2, y + 6.6], [x + w + 0.2, y + 6.6], [x + w / 2, y + 8.6]], z - 1.1, z + 0.45, tone(CREAM, 1.04), 0); }
+
   // ---------------------------------------------------------------- lamps along the road, and what each place is known by
   function furniture() {
     for (const p of L.paths) { if (p.thin || p.kind === 'rail' || p.x1 - p.x0 < 14) continue; for (let x = Math.ceil((p.x0 + 4) / 17) * 17; x < p.x1 - 3; x += 17) lamp(x, height(p, x)); }
+    if (L.id === 'dock') for (let x = 20; x < L.end.x + 60; x += 34 + r() * 16) ship(at(x), x, land(x, 5) - 0.5, -15.5, 1 + r() * 0.2);
+    if (L.id === 'exchange') for (const p of L.paths) if (!p.bridge && !p.thin) for (let x = p.x0 + 8; x < p.x1 - 14; x += 44) if (Math.abs(height(p, x) - height(p, x + 10)) < 0.3 && !roadsAbove(x, x + 10, height(p, x))) portico(at(x), x, height(p, x), 10);
     if (L.id === 'observatory') { const s = at(2); s.at(-3, L.start.y - 0.5, -9); s.lathe([[7, -3], [7, 5], [7.4, 5.1], [7.4, 5.7], [6.8, 5.8]], CREAM, M.brick, { sides: 36 }); const d = []; for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI / 2; d.push([Math.cos(a) * 6.8 + 0.001, 5.8 + Math.sin(a) * 6.4]); } s.lathe(d, COPPER, M.ribs, { sides: 40, gloss: 60 }); s.with(mat.chain(mat.move(1, 9, 2), mat.turnZ(-0.75))); s.lathe([[0.9, 0], [0.9, 5], [1.05, 5], [1.05, 5.6], [0.85, 5.6]], BRASS, M.metal, { sides: 20, gloss: 90 }); s.done().done(); }
   }
+  function roadsAbove(a, b, y) { return L.paths.some((p) => p.x0 < b && p.x1 > a && Math.max(height(p, a), height(p, b)) > y + 1) || L.doors.some((d) => d.x > a - 1.5 && d.x < b + 1.5); }
   function lamp(x, y) { const s = at(x), z = -WIDE - 0.55; s.at(x, y - 0.06, z).lathe([[0.2, 0], [0.2, 0.16], [0.1, 0.32], [0.07, 0.5], [0.055, 3.1], [0.12, 3.16], [0.05, 3.25]], IRON, M.metal, { sides: 10 }).lathe([[0.1, 3.25], [0.24, 3.75]], hex('#FFD48A'), M.glow, { sides: 8 }).lathe([[0.29, 3.75], [0.2, 3.92], [0.05, 4.02], [0.02, 4.2]], IRON, M.metal, { sides: 8 }).done(); lamps.push([x, y + 3.45, z + 0.1]); }
 }
 export { BRASS, IRON, STONE, CREAM, SLATE, WOOD, COPPER, GAP };
