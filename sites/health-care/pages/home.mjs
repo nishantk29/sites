@@ -22,7 +22,7 @@ const MAP = [
 export default {
   file: 'index.html', path: '/', script: '/js/app.js',
   title: 'How the US health care system works',
-  description: 'Who pays, who provides care, how a bill gets paid, who makes the rules, and what is changing: the whole US medical system on one path.',
+  description: 'How American health care works: who pays, who treats you, and how people train to do it.',
   main: `<main id="main" class="hc">
 <section class="hc-hero"><div class="hc-in">
 <div class="hc-lead hc-lead-home"><div class="hc-words"><h1>How American <span class="hc-keep">health care</span> works</h1>

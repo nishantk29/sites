@@ -33,6 +33,6 @@ A one-page directory of small sites by Hate the Spurs, served at https://sites.h
 2. Add a line to `data/sites.json`: `{ "host": "power", "dir": "sites/power", "fact": "..." }`. Leave `thing` out and the site's art stands up as a panel in the 3D scene; name an object from `tools/stage/src` to use that instead (then describe it in `ART` in `scripts/build.mjs`, and run `node tools/stage/build.mjs` and `node tools/stage/stills.mjs`). Add the site to `SITES` in `packages/foundation/components.mjs` too, so every 404 page lists it, and run `npm run sync-ds`.
 3. Run `node tools/names.mjs` (needs `pip install fonttools brotli`) to cut the lettering for the name, then `npm test`.
 
-`motion` is optional: one file with no imports that exports `mount(canvas, { dark })` and returns `{ start, stop, size, destroy }`, or null to keep the still. It only runs while its screen is in front.
+`motion` is optional: a file that exports `mount(canvas, { dark })` and returns `{ start, stop, size, destroy }`, or null to keep the still. It may import files from its own folder. A picture that plays out and then rests sets `done` to true on what it returned, so the page stops redrawing it. It only runs while its screen is in front.
 
 `scripts/site-cards.test.mjs` at the root fails a pull request that breaks a card: a missing file or colour, words the site no longer says, or text too faint to read.

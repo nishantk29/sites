@@ -78,9 +78,20 @@ export function readCard(dir) {
     const { still, motion } = card.art, both = typeof still === 'string' ? { light: still } : still;
     if (!card.art.alt || card.art.alt.length < 20) fail('"art" needs an "alt" that says what the picture shows');
     out.art = { ink: !!card.art.ink, alt: card.art.alt, light: find(both.light), dark: both.dark && find(both.dark), motion: motion && find(motion) };
-    if (out.art.motion && /^\s*import\s|\bimport\(/m.test(fs.readFileSync(out.art.motion, 'utf8'))) fail(`${motion} imports other files, but only that one file is copied`);
+    if (out.art.motion) out.art.motion = parts(out.art.motion, (why) => fail(`${motion}: ${why}`));
   }
   return out;
+}
+// A moving picture and the files beside it that it imports, the picture first.
+function parts(file, fail, seen = []) {
+  if (seen.includes(file)) return seen;
+  if (!fs.existsSync(file)) fail(`there is no ${path.basename(file)}`);
+  seen.push(file);
+  for (const [, from] of fs.readFileSync(file, 'utf8').matchAll(/(?:^\s*(?:import|export)\b[^'";]*|\bimport\s*\(\s*)['"]([^'"]+)['"]/gm)) {
+    if (!/^\.\/[\w-]+\.js$/.test(from)) fail(`it imports ${from}, but only files in the same folder are copied`);
+    parts(path.join(path.dirname(file), from), fail, seen);
+  }
+  return seen;
 }
 // Latin faces come first in every stylesheet here, so the first face with the right weight is the one the name uses.
 const covers = (face, weight) => { const [lo, hi = lo] = (face.get('font-weight') ?? '400').split(/\s+/).map((w) => +w || (w === 'bold' ? 700 : 400)); return weight >= lo && weight <= hi; };
@@ -102,8 +113,9 @@ export function placeArt(sites, dir = path.join(HUB, 'public/art/cards')) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const put = (from, name) => { const file = `${name}${path.extname(from)}`; fs.copyFileSync(from, path.join(dir, file)); return `/art/cards/${file}`; };
+  const move = (files, host) => { fs.mkdirSync(path.join(dir, host)); for (const f of files) fs.copyFileSync(f, path.join(dir, host, path.basename(f))); return `/art/cards/${host}/${path.basename(files[0])}`; };
   return new Map(sites.filter((s) => s.art).map((s) => [s.host, {
-    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && put(s.art.motion, s.host),
+    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && move(s.art.motion, s.host),
   }]));
 }
 

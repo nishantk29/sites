@@ -99,7 +99,7 @@ test('the page keys move one screen, down to the foot and back up', async ({ pag
 });
 
 test('the first screen names all the sites, and each name goes to its site', async ({ page }) => {
-  await expect(page.locator('.intro__line')).toContainText(/^Eight small websites/);
+  await expect(page.locator('.intro__line')).toContainText(/^Nine small websites/);
   for (const s of SITES) await expect(page.locator('.jump', { hasText: s.name })).toBeInViewport({ ratio: 1 });
   await page.locator('.jump', { hasText: 'Power' }).click();
   await rest(page);
@@ -148,12 +148,21 @@ test('at the very end the last site still shows its whole name under its picture
   }
 });
 
-test('on a phone on its side every name fits its own column, and the pick button is on the screen', async ({ page }) => {
+test('at every size every name fits its own column, and the pick button is on the screen', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
-  for (const [width, height] of [[844, 390], [667, 331], [1000, 700], [1280, 720]]) {
+  for (const [width, height] of [[844, 390], [667, 331], [1000, 700], [1280, 720], [375, 548], [360, 560], [390, 664]]) {
     await page.setViewportSize({ width, height });
     const spill = () => page.locator('.jump').evaluateAll((els) => els.filter((e) => { const r = document.createRange(); r.selectNodeContents(e.querySelector('span')); return r.getBoundingClientRect().right > e.getBoundingClientRect().right || r.getBoundingClientRect().left < e.getBoundingClientRect().left; }).map((e) => e.textContent.trim()));
     await expect.poll(spill, `${width}x${height}`).toEqual([]);
     await expect(page.locator('#pick')).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('every mark at the foot is on the screen and can be tapped, on the narrowest phone too', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.evaluate(() => document.getElementById('power').scrollIntoView({ behavior: 'instant' }));
+  for (const s of SITES) {
+    await expect(page.locator(`.tick--${s.host}`)).toBeInViewport({ ratio: 1 });
+    expect(await page.locator(`.tick--${s.host}`).evaluate((e) => { const r = e.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }), s.host).toBe(true);
   }
 });
