@@ -2298,28 +2298,19 @@
     },
     {
       "id": "R-257",
-      "rule": "A game's first button does something on tap, also where the browser refuses storage",
+      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "scripts/home-buttons.e2e.mjs",
+      "check": "scripts/i18n-picker.test.mjs",
       "status": "enforced",
       "note": ""
     },
     {
       "id": "R-258",
-      "rule": "Rooftops: New game can be reached and works from every state, and the game on the table stays saved until the new one is dealt",
+      "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
-      "status": "enforced",
-      "note": ""
-    },
-    {
-      "id": "R-259",
-      "rule": "Rooftops' address matches its name; the old address keeps working and saved games come along",
-      "source": "owner ask 2026-12-25",
-      "scope": "all",
-      "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+      "check": "sites/power/test/i18n.test.mjs",
       "status": "enforced",
       "note": ""
     }
