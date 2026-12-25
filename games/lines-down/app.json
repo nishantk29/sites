@@ -35,7 +35,9 @@
         "kind": "game"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Chewy (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/chewy", "files": ["games/lines-down/public/fonts/chewy.woff2"]}
+    ],
     "note": "A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.",
     "needsReview": false
   },

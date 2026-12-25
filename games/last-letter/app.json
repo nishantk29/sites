@@ -40,6 +40,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Abril Fatface (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/abril-fatface", "files": ["games/last-letter/public/fonts/abril-fatface.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

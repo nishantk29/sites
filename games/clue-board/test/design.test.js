@@ -1,4 +1,4 @@
-// Design rules (see DESIGN.md): the kit's five hooks, hub paper look, contrast, Geist glyphs, flat styling, taps, the service worker
+// Design rules (see DESIGN.md): the kit's five hooks, hub paper look, contrast, Rubik glyphs, flat styling, taps, the service worker
 // stamp, and the Worker config. Pure file checks: no browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,8 +22,8 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
   assert.equal(light['--f-accent'], '#4F6D8F');
-  assert.match(light['--f-display-font'], /^"Geist"/);
-  assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
+  assert.match(light['--f-display-font'], /^"Rubik"/);
+  assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Rubik');
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(html, /<link[^>]+rel="preload"[^>]*as="font"/);
 });
@@ -52,8 +52,8 @@ test('text pairs are 4.5:1 or better in light and dark', () => {
   }
 });
 
-test('every non-ASCII character the UI can print has a glyph in Geist (no per-glyph system fallback)', () => {
-  const have = cmapCodepoints(join(PUB, 'fonts/geist-var.woff2'));
+test('every non-ASCII character the UI can print has a glyph in Rubik (no per-glyph system fallback)', () => {
+  const have = cmapCodepoints(join(PUB, 'fonts/rubik-var.woff2'));
   const missing = new Set();
   for (const f of walk(PUB).filter((p) => /\.(js|html|json|webmanifest)$/.test(p) && !p.endsWith('sw.js'))) {
     for (const ch of readFileSync(f, 'utf8')) if (ch.codePointAt(0) > 126 && !have.has(ch.codePointAt(0))) missing.add(`${ch} U+${ch.codePointAt(0).toString(16)} in ${f.replace(PUB, '')}`);
@@ -105,7 +105,7 @@ test('offline and install: manifest, icon, service worker keeps the build-time s
   assert.match(read('sw.js'), /^const VERSION = 'dev';$/m, "public/sw.js keeps the 'dev' placeholder; the deploy build stamps it (scripts/stamp-assets.mjs)");
   const sw = read('sw.js');
   assert.match(sw, /\/api\//); assert.match(sw, /\/ws\//);
-  for (const f of ['/js/app.js', '/js/engine.js', '/js/room.js', '/js/content.js', '/fonts/geist-var.woff2']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of ['/js/app.js', '/js/engine.js', '/js/room.js', '/js/content.js', '/fonts/rubik-var.woff2']) assert.ok(sw.includes(`'${f}'`), f);
   // Without this a Host with no signal had "0 categories". The file is public anyway; only the Host's screens read it.
   assert.ok(sw.includes("'/data/categories.json'"), 'the starter questions work offline');
   for (const f of readdirSync(join(PUB, 'js'))) assert.ok(sw.includes(`'/js/${f}'`), `${f} is precached so one-phone mode works offline`);

@@ -34,7 +34,7 @@ test('per-site variables are set on :root: violet ground, ink, one ink accent, d
     const root = rulesFor(rd(file), /^:root$/).map((r) => r.body).join(';');
     assert.match(root, /--f-accent:#17123A/i, file);
     assert.match(root, /--f-on-accent:#EFECFF/i, file);
-    assert.match(root, /--f-display-font:"Geist"/, file);
+    assert.match(root, /--f-display-font:"Rubik"/, file);
     assert.match(root, /--f-bg:#EFECFF/i, file);
     assert.match(root, /--f-ink:#17123A/i, file);
   }

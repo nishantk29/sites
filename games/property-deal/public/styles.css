@@ -3,7 +3,7 @@
 :root{
   --f-accent:#FF6B4A;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Bowlby One","Rubik",system-ui,sans-serif;
   --f-bg:#FCEAE6;
   --f-ink:#3C1107;
   color-scheme:light;
@@ -303,3 +303,6 @@ body.f-std{--f-band:#561E10}
   .pd-result > .pd-street{grid-column:1 / -1}
   .screen.pd-curtain{max-width:1120px}
 }
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

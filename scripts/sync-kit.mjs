@@ -41,11 +41,11 @@ export function targets() {
 }
 
 export function plan(pub) {
-  // family.css's UI font is Geist, so every copy ships the Geist file and its licence.
+  // family.css's UI font is Rubik, so every copy ships the Rubik file and its licence.
   const files = [
     ['family.css', 'family.css'],
-    ['fonts/geist-var.woff2', 'fonts/geist-var.woff2'],
-    ['fonts/LICENSE-geist.txt', 'fonts/LICENSE-geist.txt'],
+    ['fonts/rubik-var.woff2', 'fonts/rubik-var.woff2'],
+    ['fonts/LICENSE-rubik.txt', 'fonts/LICENSE-rubik.txt'],
   ];
   // seating.js is opt-in under its own name: a game that has public/js/seat-order.js gets the kit's copy kept in step.
   // (Mafia Night has its own, different public/js/seating.js, so the copy never takes that name.)

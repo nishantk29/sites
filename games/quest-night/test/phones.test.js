@@ -134,10 +134,10 @@ test('every startViewTransition use handles aborted transitions and still paints
   }
 });
 
-test('theme display font is Geist, declared once by the kit and preloaded', () => {
+test('theme display font is Rubik, declared once by the kit and preloaded', () => {
   assert.match(read('styles.css'), /--f-display-font:var\(--f-ui-font\)/);
-  assert.match(read('family.css'), /--f-ui-font:"Geist"/);
-  assert.match(read('family.css'), /@font-face\{font-family:"Geist";src:url\("\/fonts\/geist-var\.woff2"\)/);
+  assert.match(read('family.css'), /--f-ui-font:"Rubik"/);
+  assert.match(read('family.css'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/geist-var\.woff2"\)/);
   assert.match(read('index.html'), /rel="preload" href="\/fonts\/geist-var\.woff2"/);
 });
 

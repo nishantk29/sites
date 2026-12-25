@@ -34,7 +34,9 @@
         "kind": "game"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Oleo Script (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/oleo-script", "files": ["games/spades/public/fonts/oleo-script.woff2"]}
+    ],
     "note": "Standard four-player partnership Spades, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
   },
   "template": {

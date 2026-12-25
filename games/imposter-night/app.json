@@ -43,6 +43,7 @@
     "title": "Imposter Night",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Metamorphous (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/metamorphous", "files": ["games/imposter-night/public/fonts/metamorphous.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

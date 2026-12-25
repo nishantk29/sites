@@ -24,6 +24,14 @@
    ],
    "reusedCode": [
     {
+     "name": "Pixelify Sans (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/pixelify-sans",
+     "files": [
+      "games/arcade/public/fonts/pixelify-sans.woff2"
+     ]
+    },
+    {
      "name": "three.js (draws the pieces on the front page)",
      "licence": "MIT",
      "url": "https://github.com/mrdoob/three.js",
@@ -53,7 +61,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Sniglet (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/sniglet",
+     "files": [
+      "games/beeswax/public/fonts/sniglet.woff2"
+     ]
+    }
+   ],
    "note": "A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
@@ -68,6 +85,14 @@
     }
    ],
    "reusedCode": [
+    {
+     "name": "Rye (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/rye",
+     "files": [
+      "games/bluff-dice/public/fonts/rye.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -102,6 +127,14 @@
    ],
    "reusedCode": [
     {
+     "name": "Almendra (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/almendra",
+     "files": [
+      "games/brass-wallet/public/fonts/almendra.woff2"
+     ]
+    },
+    {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
@@ -128,6 +161,14 @@
    "inspiredBy": [],
    "reusedCode": [
     {
+     "name": "Titan One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/titan-one",
+     "files": [
+      "games/clue-board/public/fonts/titan-one.woff2"
+     ]
+    },
+    {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
@@ -153,6 +194,14 @@
    "title": "Running Order",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Stardos Stencil (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/stardos-stencil",
+     "files": [
+      "games/code-breaker/public/fonts/stardos-stencil.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -184,6 +233,14 @@
     }
    ],
    "reusedCode": [
+    {
+     "name": "Uncial Antiqua (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/uncial-antiqua",
+     "files": [
+      "games/council-night/public/fonts/uncial-antiqua.woff2"
+     ]
+    },
     {
      "name": "Big Shoulders Display (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -251,7 +308,16 @@
      "kind": "rules"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "IM Fell English (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/im-fell-english",
+     "files": [
+      "games/cribbage/public/fonts/im-fell-english.woff2"
+     ]
+    }
+   ],
    "note": "Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   {
@@ -270,7 +336,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Paytone One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/paytone-one",
+     "files": [
+      "games/early-round/public/fonts/paytone-one.woff2"
+     ]
+    }
+   ],
    "note": "A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
@@ -288,7 +363,16 @@
      "kind": "library"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Chango (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/chango",
+     "files": [
+      "games/eights-wild/public/fonts/chango.woff2"
+     ]
+    }
+   ],
    "note": "An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit."
   },
   {
@@ -296,6 +380,14 @@
    "title": "Gather",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Fredoka (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/fredoka",
+     "files": [
+      "games/four-groups/public/fonts/fredoka.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -321,7 +413,16 @@
    "app": "games/front-room",
    "title": "Front Room",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Bagel Fat One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/bagel-fat-one",
+     "files": [
+      "games/front-room/public/fonts/bagel-fat-one.woff2"
+     ]
+    }
+   ],
    "note": "The names, rules, prompts, drawings and code were made for this pack."
   },
   {
@@ -337,7 +438,16 @@
      "kind": "rules"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Berkshire Swash (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/berkshire-swash",
+     "files": [
+      "games/gin-rummy/public/fonts/berkshire-swash.woff2"
+     ]
+    }
+   ],
    "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   {
@@ -349,7 +459,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Lobster Two (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/lobster-two",
+     "files": [
+      "games/hearts/public/fonts/lobster-two.woff2"
+     ]
+    }
+   ],
    "note": "Standard four-player Hearts rules, checked against Pagat. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
   },
   {
@@ -357,6 +476,14 @@
    "title": "Game Night",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Unbounded (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/unbounded",
+     "files": [
+      "games/hub/public/fonts/unbounded.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -393,6 +520,14 @@
    "inspiredBy": [],
    "reusedCode": [
     {
+     "name": "Metamorphous (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/metamorphous",
+     "files": [
+      "games/imposter-night/public/fonts/metamorphous.woff2"
+     ]
+    },
+    {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
@@ -426,6 +561,14 @@
    ],
    "reusedCode": [
     {
+     "name": "Abril Fatface (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/abril-fatface",
+     "files": [
+      "games/last-letter/public/fonts/abril-fatface.woff2"
+     ]
+    },
+    {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
@@ -455,7 +598,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Chewy (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/chewy",
+     "files": [
+      "games/lines-down/public/fonts/chewy.woff2"
+     ]
+    }
+   ],
    "note": "A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
@@ -495,6 +647,14 @@
    ],
    "reusedCode": [
     {
+     "name": "Federo (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/federo",
+     "files": [
+      "games/mafia-night/public/fonts/federo.woff2"
+     ]
+    },
+    {
      "name": "game-icons.net role icons (via @iconify-json/game-icons)",
      "licence": "CC BY 3.0",
      "url": "https://game-icons.net",
@@ -529,6 +689,14 @@
    "inspiredBy": [],
    "reusedCode": [
     {
+     "name": "Comfortaa (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/comfortaa",
+     "files": [
+      "games/number-path/public/fonts/comfortaa.woff2"
+     ]
+    },
+    {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
@@ -554,6 +722,14 @@
    "title": "The Odd Card",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Ribeye (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/ribeye",
+     "files": [
+      "games/odd-card/public/fonts/ribeye.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -582,7 +758,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Exo 2 (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/exo-2",
+     "files": [
+      "games/on-the-hour/public/fonts/exo-2.woff2"
+     ]
+    }
+   ],
    "note": "A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940."
   },
   {
@@ -597,6 +782,14 @@
     }
    ],
    "reusedCode": [
+    {
+     "name": "Bowlby One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/bowlby-one",
+     "files": [
+      "games/property-deal/public/fonts/bowlby-one.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -631,6 +824,14 @@
    ],
    "reusedCode": [
     {
+     "name": "Medievalsharp (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/medievalsharp",
+     "files": [
+      "games/quest-night/public/fonts/medievalsharp.woff2"
+     ]
+    },
+    {
      "name": "game-icons.net role icons (via @iconify-json/game-icons)",
      "licence": "CC BY 3.0",
      "url": "https://game-icons.net",
@@ -663,6 +864,14 @@
    "title": "Right of Way",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "El Messiri (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/el-messiri",
+     "files": [
+      "games/right-of-way/public/fonts/el-messiri.woff2"
+     ]
+    },
     {
      "name": "Map data © OpenStreetMap contributors",
      "url": "https://www.openstreetmap.org/copyright",
@@ -702,7 +911,16 @@
    "app": "games/slack-tide",
    "title": "Slack Tide",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Fondamento (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/fondamento",
+     "files": [
+      "games/slack-tide/public/fonts/fondamento.woff2"
+     ]
+    }
+   ],
    "note": "The name, theme, rules, scoring, drawings and code were made for this game."
   },
   {
@@ -714,7 +932,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Oleo Script (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/oleo-script",
+     "files": [
+      "games/spades/public/fonts/oleo-script.woff2"
+     ]
+    }
+   ],
    "note": "Standard four-player partnership Spades, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
   },
   {
@@ -729,6 +956,14 @@
    "title": "Table Questions",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Patrick Hand (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/patrick-hand",
+     "files": [
+      "games/table-questions/public/fonts/patrick-hand.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -754,7 +989,16 @@
    "app": "games/table-tools",
    "title": "Table Tools",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Sometype Mono (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/sometype-mono",
+     "files": [
+      "games/table-tools/public/fonts/sometype-mono.woff2"
+     ]
+    }
+   ],
    "note": "Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used."
   },
   {
@@ -769,6 +1013,14 @@
     }
    ],
    "reusedCode": [
+    {
+     "name": "Gochi Hand (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/gochi-hand",
+     "files": [
+      "games/two-truths/public/fonts/gochi-hand.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -799,14 +1051,32 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Pirata One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/pirata-one",
+     "files": [
+      "games/wards/public/fonts/pirata-one.woff2"
+     ]
+    }
+   ],
    "note": "A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks."
   },
   {
    "app": "games/waystone",
    "title": "Waystone",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Caudex (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/caudex",
+     "files": [
+      "games/waystone/public/fonts/caudex.woff2"
+     ]
+    }
+   ],
    "note": "An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit."
   },
   {
@@ -814,6 +1084,14 @@
    "title": "False Alibi",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Special Elite (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/special-elite",
+     "files": [
+      "games/whodunit-grid/public/fonts/special-elite.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -840,6 +1118,14 @@
    "title": "Word ladder",
    "inspiredBy": [],
    "reusedCode": [
+    {
+     "name": "Young Serif (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/young-serif",
+     "files": [
+      "games/word-ladder/public/fonts/young-serif.woff2"
+     ]
+    },
     {
      "name": "Geist (typeface)",
      "licence": "SIL Open Font License 1.1",

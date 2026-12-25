@@ -72,7 +72,7 @@ export function headerArgs(html) {
 // The game's /credits page. entry is the game's record from docs/credits.json. The JSON's note is a maintainer's note,
 // so the page shows only the lists (as the sites' credits page does). The kit's two faces are always credited.
 export const KIT_FONTS = [
-  { name: 'Geist (typeface)', licence: 'SIL Open Font License 1.1', url: 'https://github.com/vercel/geist-font' },
+  { name: 'Rubik (typeface)', licence: 'SIL Open Font License 1.1', url: 'https://github.com/googlefonts/rubik' },
   { name: 'Instrument Serif (typeface)', licence: 'SIL Open Font License 1.1', url: 'https://github.com/Instrument/instrument-serif' },
 ];
 

@@ -1,4 +1,4 @@
-// Restyle to the Game Night flat look (Dec 2026): one font (Geist), the kit's three button looks, the five per-site
+// Restyle to the Game Night flat look (Dec 2026): one font (Rubik), the kit's three button looks, the five per-site
 // hooks on :root, a light and a dark palette that follow the phone, contrast of 4.5:1 for text, no gradients, and a
 // service-worker stamp that matches the files it precaches.
 import test from 'node:test';
@@ -38,18 +38,18 @@ const darkBlock = (css) => {
 };
 const vars = (block) => Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*([^;}]+);/g)].map((m) => [m[1], m[2].trim()]));
 
-test('one display font: Geist, from the kit; Rubik is gone from the game', () => {
+test('one display font: Rubik, from the kit; Rubik is gone from the game', () => {
   for (const f of walk()) {
     if (f.endsWith('sw.js')) continue;
     assert.doesNotMatch(readFileSync(f, 'utf8'), /rubik/i, f.replace(PUB, ''));
   }
   const root = vars(rootBlock(CSS));
-  assert.equal(root['--f-display-font'], '"Geist",system-ui,-apple-system,"Segoe UI",sans-serif');
+  assert.equal(root['--f-display-font'], '"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif');
   assert.equal(root['--f-ui-font'], undefined, 'the kit sets the UI font; the game names the display face only');
-  assert.match(read('family.css'), /@font-face\{font-family:"Geist";src:url\("\/fonts\/geist-var\.woff2"\)/);
+  assert.match(read('family.css'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/geist-var\.woff2"\)/);
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(read('index.html'), /<link[^>]+rel="preload"[^>]*as="font"/);
-  assert.doesNotMatch(CSS, /@font-face/, 'no game-level @font-face (the kit owns Geist)');
+  assert.doesNotMatch(CSS, /@font-face/, 'no game-level @font-face (the kit owns Rubik)');
 });
 
 test('the kit is linked first, and the game sets exactly the five per-site hooks on :root', () => {

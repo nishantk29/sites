@@ -40,6 +40,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Bowlby One (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/bowlby-one", "files": ["games/property-deal/public/fonts/bowlby-one.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

@@ -34,6 +34,7 @@
     "title": "Game Night",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Unbounded (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/unbounded", "files": ["games/hub/public/fonts/unbounded.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

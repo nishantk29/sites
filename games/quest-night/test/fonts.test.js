@@ -13,15 +13,15 @@ test('no decorative or art deco display face (Cinzel Decorative, Limelight, Poir
   assert.deepEqual(fs.readdirSync(path.join(pub, 'fonts')).filter((f) => /decorative|limelight|poiret/i.test(f)), []);
 });
 
-test('wordmark and headings use Geist (the kit face, self-hosted, swap); only Geist is preloaded', () => {
+test('wordmark and headings use Rubik (the kit face, self-hosted, swap); only Rubik is preloaded', () => {
   const css = fs.readFileSync(path.join(pub, 'redesign.css'), 'utf8');
   assert.doesNotMatch(css, /font-family:"Cinzel"/, 'the Cinzel face is gone');
-  // headings and the wordmark (an h1) take the kit display font, which is Geist
+  // headings and the wordmark (an h1) take the kit display font, which is Rubik
   assert.match(css, /h1,h2,\.phase-title,\.block-title\{font-family:var\(--f-display-font\);font-weight:800/);
   assert.match(fs.readFileSync(path.join(pub, 'styles.css'), 'utf8'), /--f-display-font:var\(--f-ui-font\)/);
-  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /--f-ui-font:"Geist"/);
+  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /--f-ui-font:"Rubik"/);
   assert.match(fs.readFileSync(path.join(pub, 'js/app.js'), 'utf8'), /<h1 class="f-h1 wordmark">Quest Night<\/h1>/);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
   const pre = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1]);
-  assert.deepEqual(pre, ['/fonts/geist-var.woff2']);
+  assert.deepEqual(pre, ['/fonts/rubik-var.woff2']);
 });

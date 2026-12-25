@@ -30,6 +30,7 @@
     "title": "Word ladder",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Young Serif (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/young-serif", "files": ["games/word-ladder/public/fonts/young-serif.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

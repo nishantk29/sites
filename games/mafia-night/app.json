@@ -74,6 +74,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Federo (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/federo", "files": ["games/mafia-night/public/fonts/federo.woff2"]},
       {
         "name": "game-icons.net role icons (via @iconify-json/game-icons)",
         "licence": "CC BY 3.0",

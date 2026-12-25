@@ -30,6 +30,7 @@
     "title": "False Alibi",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Special Elite (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/special-elite", "files": ["games/whodunit-grid/public/fonts/special-elite.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

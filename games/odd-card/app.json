@@ -33,6 +33,7 @@
     "title": "The Odd Card",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Ribeye (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/ribeye", "files": ["games/odd-card/public/fonts/ribeye.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

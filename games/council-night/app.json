@@ -46,6 +46,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Uncial Antiqua (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/uncial-antiqua", "files": ["games/council-night/public/fonts/uncial-antiqua.woff2"]},
       {
         "name": "Big Shoulders Display (typeface)",
         "licence": "SIL Open Font License 1.1",

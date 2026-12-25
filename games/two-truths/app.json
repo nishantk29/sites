@@ -43,6 +43,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Gochi Hand (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/gochi-hand", "files": ["games/two-truths/public/fonts/gochi-hand.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

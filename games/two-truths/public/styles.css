@@ -1,12 +1,12 @@
-/* Two Truths on the Game Night look: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Geist only.
-   family.css is linked first and brings the Geist face; these are the game's per-site values. The accent is the game's
+/* Two Truths on the Game Night look: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Rubik only.
+   family.css is linked first and brings the Rubik face; these are the game's per-site values. The accent is the game's
    green: it fills the one primary button and the one hero surface (always with the ink outline), never text.
    --f-line is the family outline colour for outlined buttons; it is ink here. Dark follows the system. Every text pair
    stays at 4.5:1 or better and every outline at 3:1 (test/design.test.js computes them). */
 :root{
   --f-accent:#8A9A2A;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Gochi Hand","Rubik",system-ui,sans-serif;
   --f-bg:#EBF7F1;
   --f-ink:#113222;
   --f-line:#113222;
@@ -198,3 +198,6 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 
 /* The table look: Two Truths wears a pine green at the top and the foot (table.css). */
 body.f-std{--f-band:#224434}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Gochi Hand";src:url("/fonts/gochi-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

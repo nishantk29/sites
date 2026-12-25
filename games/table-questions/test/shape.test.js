@@ -21,10 +21,10 @@ test('follows the system color scheme unless the shared light/dark choice is set
   assert.doesNotMatch(all.replace(SHARED, '').replace(/<style>[\s\S]*?<\/style>/g, ''), /theme toggle|data-theme/i);
 });
 
-// Updated for the hub look: this used to demand Rubik. Geist (shipped by the kit) is the only face now.
-test('uses the family kit and ships Geist only', () => {
+// Updated for the hub look: this used to demand Rubik. Rubik (shipped by the kit) is the only face now.
+test('uses the family kit and ships Rubik only', () => {
   assert.match(read('public/index.html'), /href="\/family\.css"/);
-  assert.ok(existsSync('public/fonts/geist-var.woff2'));
+  assert.ok(existsSync('public/fonts/rubik-var.woff2'));
   assert.ok(!existsSync('public/fonts/rubik-var.woff2'));
 });
 

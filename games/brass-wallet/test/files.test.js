@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-// Restyled to Geist (2026-12-03): the Bitter and Rubik files were removed, so only Geist ships.
-test('files: Geist font, licence, manifest and worker config exist', () => {
-  for (const f of ['public/fonts/geist-var.woff2', 'public/fonts/LICENSE-geist.txt', 'public/family.css', 'public/manifest.webmanifest', 'public/sw.js', 'public/404.html']) assert.ok(fs.existsSync(f), f);
+// Restyled to Rubik (2026-12-03): the Bitter and Rubik files were removed, so only Rubik ships.
+test('files: Rubik font, licence, manifest and worker config exist', () => {
+  for (const f of ['public/fonts/rubik-var.woff2', 'public/fonts/LICENSE-rubik.txt', 'public/family.css', 'public/manifest.webmanifest', 'public/sw.js', 'public/404.html']) assert.ok(fs.existsSync(f), f);
   for (const f of ['public/fonts/bitter-700-core.woff2', 'public/fonts/rubik-var.woff2']) assert.ok(!fs.existsSync(f), f + ' should be gone');
   const w = fs.readFileSync('wrangler.jsonc', 'utf8');
   assert.match(w, /"name": "brass-wallet"/); assert.match(w, /new_sqlite_classes": \["Room"\]/); assert.match(w, /"tag": "v1"/);

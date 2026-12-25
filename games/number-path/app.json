@@ -30,6 +30,7 @@
     "title": "Threestep",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Comfortaa (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/comfortaa", "files": ["games/number-path/public/fonts/comfortaa.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

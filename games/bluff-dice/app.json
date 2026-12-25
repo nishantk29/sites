@@ -42,6 +42,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Rye (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/rye", "files": ["games/bluff-dice/public/fonts/rye.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

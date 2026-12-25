@@ -36,6 +36,7 @@
     "title": "Table Questions",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Patrick Hand (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/patrick-hand", "files": ["games/table-questions/public/fonts/patrick-hand.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

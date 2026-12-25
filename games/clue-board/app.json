@@ -40,6 +40,7 @@
     "title": "Top Rung",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Titan One (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/titan-one", "files": ["games/clue-board/public/fonts/titan-one.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

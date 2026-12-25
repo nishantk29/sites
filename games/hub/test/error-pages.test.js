@@ -1,5 +1,5 @@
 // 404.html and error.html: the kit top bar and footer, the kit 404 block (404) or a text page (error), one primary button,
-// Geist, violet background and dark mode inlined, no hyphen breaks, reduced motion respected.
+// Rubik, violet background and dark mode inlined, no hyphen breaks, reduced motion respected.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rd, stripCss, rulesFor } from './lib.mjs';
@@ -28,7 +28,7 @@ test('error.html: the message, one primary home link, no twin button', () => {
   assert.match(html, /<meta name="robots" content="noindex">/);
 });
 for (const page of ['404.html', 'error.html']) {
-  test(`${page}: the kit top bar and footer blocks, Geist, violet background and dark mode inlined, works with JS off`, () => {
+  test(`${page}: the kit top bar and footer blocks, Rubik, violet background and dark mode inlined, works with JS off`, () => {
     const html = rd('public/' + page);
     assert.doesNotMatch(html.replace(/<!-- gk-theme[\s\S]*?<!-- \/gk-theme -->/, ''), /<script/); // only the shared light/dark script
     assert.match(html, /<body class="f-std">\s*<a class="f-skip" href="#main">Skip to content<\/a>/);

@@ -30,6 +30,7 @@
     "title": "Gather",
     "inspiredBy": [],
     "reusedCode": [
+      {"name": "Fredoka (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/fredoka", "files": ["games/four-groups/public/fonts/fredoka.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

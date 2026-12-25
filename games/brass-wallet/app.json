@@ -42,6 +42,7 @@
       }
     ],
     "reusedCode": [
+      {"name": "Almendra (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/almendra", "files": ["games/brass-wallet/public/fonts/almendra.woff2"]},
       {
         "name": "Geist (typeface)",
         "licence": "SIL Open Font License 1.1",

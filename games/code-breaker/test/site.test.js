@@ -14,7 +14,7 @@ test('family.css is the shared copy, byte for byte, and linked first', () => {
   const kit = `${ROOT}/../../packages/game-kit`;
   if (fs.existsSync(`${kit}/family.css`)) {
     assert.ok(buf.equals(fs.readFileSync(`${kit}/family.css`)), 'family.css identical to packages/game-kit');
-    assert.ok(fs.readFileSync(`${ROOT}/public/fonts/geist-var.woff2`).equals(fs.readFileSync(`${kit}/fonts/geist-var.woff2`)), 'geist-var.woff2 identical to the kit');
+    assert.ok(fs.readFileSync(`${ROOT}/public/fonts/rubik-var.woff2`).equals(fs.readFileSync(`${kit}/fonts/rubik-var.woff2`)), 'rubik-var.woff2 identical to the kit');
   } else assert.match(buf.toString(), /Source of truth: packages\/game-kit\/family\.css/);
   for (const [name, html] of [['index', index], ['404', notFound]]) {
     const links = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map((m) => m[0]);
@@ -23,15 +23,15 @@ test('family.css is the shared copy, byte for byte, and linked first', () => {
   }
 });
 
-test('Geist only: the kit ships the font, no other face is shipped or named, the five hooks sit on :root', () => {
-  assert.ok(fs.statSync(`${ROOT}/public/fonts/geist-var.woff2`).size > 1000);
-  assert.deepEqual(fs.readdirSync(`${ROOT}/public/fonts`).sort(), ['LICENSE-geist.txt', 'LICENSE-instrument-serif.txt', 'geist-var.woff2', 'instrument-serif-400.woff2']);
+test('Rubik only: the kit ships the font, no other face is shipped or named, the five hooks sit on :root', () => {
+  assert.ok(fs.statSync(`${ROOT}/public/fonts/rubik-var.woff2`).size > 1000);
+  assert.deepEqual(fs.readdirSync(`${ROOT}/public/fonts`).sort(), ['LICENSE-rubik.txt', 'LICENSE-instrument-serif.txt', 'rubik-var.woff2', 'instrument-serif-400.woff2']);
   const root = /:root\{([^}]*)\}/.exec(css)[1];
   for (const hook of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.match(root, new RegExp(`${hook}:`), hook);
-  assert.match(root, /--f-display-font:"Geist"/);
-  assert.ok(!/@font-face/.test(css), 'the Geist @font-face lives in family.css only');
+  assert.match(root, /--f-display-font:"Rubik"/);
+  assert.ok(!/@font-face/.test(css), 'the Rubik @font-face lives in family.css only');
   for (const [name, src] of [['styles.css', stripComments(css)], ['index.html', index], ['404.html', notFound], ['cars.js', read('public/js/cars.js')]]) {
-    assert.ok(!/Limelight|Rubik|Cinzel|Arial|Helvetica|Alegreya|mafia-deco|serif\b(?!\))|monospace/i.test(src.replace(/system-ui,sans-serif/g, '').replace(/sans-serif/g, '')), `${name} names only Geist`);
+    assert.ok(!/Limelight|Rubik|Cinzel|Arial|Helvetica|Alegreya|mafia-deco|serif\b(?!\))|monospace/i.test(src.replace(/system-ui,sans-serif/g, '').replace(/sans-serif/g, '')), `${name} names only Rubik`);
   }
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/, 'every control inherits the page font');
   assert.match(css, /html\{[^}]*font-family:var\(--f-ui-font\)[^}]*font-synthesis:none/);
