@@ -478,12 +478,18 @@ function playPage() {
   // One band holds everything the player needs: whose turn, the letter, the kind of word and the time.
   const stage = h('div', { class: 'f-box letter-stage' },
     h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': '' }, `${p.name}'s turn`),
+    // Their lives, here too: the table with everyone's sits below the letters, off a phone's screen.
+    h('p', { class: 'pips ll-mine' }, h('span', { class: 'sr-only' }, `${p.lives} of ${E.LIVES} lives`),
+      Array.from({ length: E.LIVES }, (_, k) => h('span', { class: `pip${k < p.lives ? ' on' : ''}`, 'aria-hidden': 'true' }))),
     h('p', { class: `big-letter${changed ? ' letter-in' : ''}` }, h('span', { class: 'sr-only' }, 'Letter '), game.letter),
   h('p', { class: 'll-kind' }, `${game.category}, ${game.timer} seconds a turn`),
     h('div', { class: 'timer-wrap' }, view.bar, view.num));
 
   const actions = h('div', { class: 'actions' },
-    h('p', { class: 'll-ask' }, 'Good word? Tap its last letter.'),
+    // A lost life is said here, where the referee is looking. The status line under the letters still announces it.
+    game.last && game.last.type !== 'accepted'
+      ? h('p', { class: 'll-ask ll-ask--lost', 'aria-hidden': 'true' }, eventText(game.last))
+      : h('p', { class: 'll-ask' }, 'Good word? Tap its last letter.'),
     h('div', { class: 'pad', role: 'group', 'aria-label': 'Last letter of the word' },
       E.LETTERS.split('').map((L) => h('button', {
         type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Last letter ${L}`,

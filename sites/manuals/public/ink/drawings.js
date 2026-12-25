@@ -556,6 +556,72 @@ function tools(t, take) {
   return pen;
 }
 
+// A cushion plumped up off the seat and dropped back, with a bounce.
+function furniture(t, take) {
+  const pen = sheet(131, take), up = visit(t, 0.06, 0.26, 0.38, 0.5), dip = settle(t, 0.46, 2.6) * 0.045, lift = 0.34 * up + dip;
+  const see = eye({ yaw: 0.58, pitch: 0.3, far: 13, scale: 92, at: [200, 168] });
+  // A block: outline, then the three edges that meet at the corner nearest us.
+  const block = (x0, x1, y0, y1, z0, z1, o = {}) => {
+    const c = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    const all = bend(hull(see.all(c)).slice(0, -1), o.r ?? 7, true);
+    pen.draw(all, { w: 1.3, round: 0.7, open: 0.04, ...o });
+    pen.draw(see.all([[x0, y1, z1], [x1, y1, z1]]), { w: 0.75, sway: 0.4 });
+    pen.draw(see.all([[x0, y1, z1], [x0, y0, z1]]), { w: 0.75, sway: 0.4 });
+    pen.draw(see.all([[x0, y1, z1], [x0, y1, z0]]), { w: 0.75, sway: 0.4 });
+    pen.cover(all, 1.6);
+  };
+  // nearest first: left arm, cushion, seat, right arm, back, legs
+  block(-1.2, -0.9, -0.5, 0.5, -0.72, 0.72);
+  const cu = see.all(bend([[-0.88, 0.12 + lift, 0.7], [0.88, 0.12 + lift, 0.7], [0.88, 0.12 + lift, -0.5], [-0.88, 0.12 + lift, -0.5]], 0.1, true));
+  block(-0.88, 0.88, 0.12 + lift, 0.36 + lift, -0.5, 0.7, { w: 1.25, r: 11 });
+  pen.draw(see.all(curve([-0.7, 0.36 + lift, 0.7], [0, 0.4 + lift, 0.7], [0.7, 0.36 + lift, 0.7])), { w: 0.5, p: [0.3, 1, 0.3] });
+  void cu;
+  block(-0.9, 0.9, -0.5, 0.12, -0.72, 0.72);
+  block(0.9, 1.2, -0.5, 0.5, -0.72, 0.72);
+  block(-0.86, 0.86, 0.12, 1.0, -0.5, -0.3, { r: 12 });
+  block(-1.2, 1.2, -0.5, 1.15, -0.95, -0.5);
+  for (const [x, z] of [[1.05, -0.8], [-1.05, 0.58], [1.05, 0.58], [-1.05, -0.8]]) {
+    pen.draw(see.all([[x, -0.5, z], [x * 0.96, -0.82, z]]), { w: 1.5, land: 2, lift: 3, sway: 0.3 });
+  }
+  pen.draw(curve(...see.all([[-1.3, -0.84, 0.9], [0, -0.88, 1.1], [1.3, -0.84, 0.9]])), { w: 0.9, p: [0.3, 1.2, 0.2] });
+  return pen;
+}
+
+// The flaps lift, something comes up out of the box to look, and it all closes again.
+function other(t, take) {
+  const pen = sheet(137, take), open = visit(t, 0.06, 0.3, 0.68, 0.92), rise = visit(t, 0.2, 0.46, 0.5, 0.74) * 0.6;
+  const see = eye({ yaw: 0.55, pitch: 0.32, far: 13, scale: 84, at: [196, 148] });
+  const W = 0.95, D = 0.7, top = 0.4, bottom = -0.75, a = 1.95 * open, hinge = (z, s) => (d) => [0, 0, 0].map((_, i) => i).length && [0, top + Math.sin(a) * d, z + s * -Math.cos(a) * d];
+  const flap = (z, s, len) => {
+    const at = (x, d) => [x, top + Math.sin(a) * d, z - s * Math.cos(a) * d];
+    return see.all(bend([at(-W, 0), at(W, 0), at(W - 0.05, len), at(-W + 0.05, len)], 0.06, true));
+  };
+  void hinge;
+  const front = flap(D, 1, D), back = flap(-D, -1, D);
+  pen.draw(front, { w: 1.25, round: 0.5, open: 0 }); pen.cover(front, 1.6);
+  const c = [[-W, bottom, -D], [W, bottom, -D], [W, top, -D], [-W, top, -D], [-W, bottom, D], [W, bottom, D], [W, top, D], [-W, top, D]];
+  const body = hull(see.all(c)), mouth = see.all([[-W, top, D], [W, top, D], [W, top, -D], [-W, top, -D]]);
+  pen.draw(mouth, { w: 0.9, round: 0.3, open: 0 });
+  pen.draw(see.all([[-W, top, D], [-W, bottom, D]]), { w: 0.8, sway: 0.4 });
+  pen.draw(see.all([[-W, top, D], [-W, top, -D]]), { w: 0.8, sway: 0.4 });
+  // tape and a hand hole on the side toward us
+  pen.draw(see.all(curve([-0.28, top, D], [-0.28, 0.05, D], [-0.28, -0.3, D])), { w: 0.55, p: [0.3, 1, 0.5] });
+  pen.draw(see.all(bend([[-0.55, -0.35, D], [-0.1, -0.35, D], [-0.1, -0.55, D], [-0.55, -0.55, D]], 0.08, true)), { w: 0.8, round: 0.3, open: 0 });
+  pen.draw(see.all(bend([[0.25, 0.12, D], [0.75, 0.12, D]], 0.05)), { w: 0.55, p: [0.3, 1, 0.3] });
+  pen.draw(see.all([[-W, -0.55, D], [-W, -0.55, -D]]), { w: 0.6, p: [0.3, 1, 0.3] });
+  pen.draw(body, { w: 1.4, round: 0.7, open: 0.04 });
+  pen.cover(body, 1.6, open > 0.05 ? mouth : null);
+  // the thing in the box: a round lamp shade on a short stem
+  if (rise > 0.01) {
+    const y = top - 0.5 + rise * 1.4;
+    pen.draw(see.all(arc([0, y + 0.3, 0], X, Y, 0.34)), { w: 1.2, round: 0.6, open: 0 });
+    pen.draw(see.all(arc([0, y + 0.3, 0], X, Z, 0.34, 0.1, 0.5)), { w: 0.6, sway: 0.3 });
+    pen.draw(see.all([[0, y - 0.2, 0], [0, y - 0.04, 0]]), { w: 1.2, land: 2, lift: 3 });
+  }
+  pen.draw(back, { w: 1.25, round: 0.5, open: 0 });
+  return pen;
+}
+
 // seconds: how long the movement takes.
 export const DRAWINGS = {
   cars: { draw: cars, seconds: 2.8 },
@@ -570,4 +636,6 @@ export const DRAWINGS = {
   smarthome: { draw: smarthome, seconds: 3.2 },
   networking: { draw: networking, seconds: 2.4 },
   tools: { draw: tools, seconds: 2 },
+  furniture: { draw: furniture, seconds: 2.4 },
+  other: { draw: other, seconds: 2.6 },
 };

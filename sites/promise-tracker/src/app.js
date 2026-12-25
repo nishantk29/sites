@@ -6,6 +6,8 @@ import { handleReview } from './review.js';
 import { runJob } from './job.js';
 import { AUTORATE_CRON, runAutoRate } from './autorate.js';
 import { withOverlays } from './overlays.js';
+import { GUIDE_SITE } from './guide/render.js';
+import { guideRoute } from './guide/routes.js';
 import { servePhoto } from './photos.js';
 
 const SECURITY_HEADERS = {
@@ -14,7 +16,7 @@ const SECURITY_HEADERS = {
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), payment=(), geolocation=()',
   'x-frame-options': 'DENY',
-  'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-nBZ5x21bWFKRuVnnhr8a4NrU4HRn3HWS+IgM49Bf+2E=' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'sha256-d1MPocpW1PMnDwX9h24HDS9G21OBIfItLdjxZWh/iHg=' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
 
 const html = (body, status = 200, extra = {}) =>
@@ -24,9 +26,9 @@ const html = (body, status = 200, extra = {}) =>
  * politicians: the full data files (the review queue and the crons work on these).
  * checks: data/checks.json, written by scripts/check-records.mjs. Public pages only ever see publicPeople().
  */
-export function createApp(politicians, { checks = { items: {} }, today = () => new Date().toISOString().slice(0, 10) } = {}) {
+export function createApp(politicians, { checks = { items: {} }, guide = null, today = () => new Date().toISOString().slice(0, 10) } = {}) {
   const overlayIds = politicians.map((p) => p.id);
-  const notFound = () => html(renderNotFound(), 404);
+  const notFound = () => html(renderNotFound(guide ? GUIDE_SITE : {}), 404);
   const redirect = (to, url) => Response.redirect(new URL(to, url).toString(), 301);
   const PAGES = { '/methodology': renderMethodology, '/credits': renderCredits, '/settings': renderSettings };
   const MOVED = { '/about-the-score': '/methodology/#score', '/about-the-score/': '/methodology/#score', '/help': '/methodology/', '/help/': '/methodology/' };
@@ -49,6 +51,9 @@ export function createApp(politicians, { checks = { items: {} }, today = () => n
       if (photo) return photo;
       return notFound();
     }
+    // With a guide, the city guide is the public site and the promise pages only forward to it.
+    const route = guide ? guideRoute(guide, path) : null;
+    if (route) return route.to ? Response.redirect(new URL(route.to, url).toString(), 302) : html(route.body);
     // Approved overlays (src/overlays.js) are merged per request; the public view is cut from the result.
     const people = publicPeople(await withOverlays(politicians, env, overlayIds), checks, today());
     const byId = new Map(people.map((p) => [p.id, p]));

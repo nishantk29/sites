@@ -500,7 +500,7 @@ function layoffScreen(mine) {
     h('h1', { class: 'gr-h1' }, mine ? 'Lay off your loose cards' : `${youName(def)} is laying off`),
     mine ? h('p', { class: 'f-text' }, options.length ? 'A loose card that fits the other player\'s melds can be added to them, which lowers your deadwood. Tap a card, then the meld.' : 'None of your loose cards fit the melds.') : null,
     h('div', { class: 'gr-panes' }, kp, dp),
-    mine ? h('div', { class: 'gr-actions' },
+    mine ? h('div', { class: 'gr-actions ft-pin' },
       btn('Done', () => dispatch({ type: 'done' }), 'primary'),
       options.length ? btn('Lay off all that fit', () => {
         let g2 = session.game;
@@ -566,7 +566,7 @@ function scoreScreen() {
     h('section', { class: 'gr-result', 'aria-label': 'Score' },
       h('dl', { class: 'gr-dl' }, ...rows.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]))),
     tally,
-    over ? btn('New game', () => { saved.clear(); session = null; go('setup'); }) : btn('Next deal', () => dispatch({ type: 'nextHand' })));
+    h('div', { class: 'ft-pin' }, over ? btn('New game', () => { saved.clear(); session = null; go('setup'); }) : btn('Next deal', () => dispatch({ type: 'nextHand' }))));
 }
 
 // ---------- routing ----------

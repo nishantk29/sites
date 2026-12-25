@@ -4,7 +4,7 @@
 name: Manuals load library
 on:
   push:
-    branches: [claude/project-thread-rq4h8e, claude/manuals-home-library-17980668668675]
+    branches: [claude/project-thread-rq4h8e, claude/manuals-home-library-17980668668675, claude/manuals-directory-179812374728028]
     paths: [sites/manuals/import/load-batch.txt]
 permissions:
   contents: read

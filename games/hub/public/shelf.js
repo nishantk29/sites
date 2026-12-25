@@ -14,9 +14,9 @@
   // A visible entry that no collection names lands on "More games" (games) or "Helpers" (helper tools), so a newly unlocked
   // game always shows. test/collections.test.js checks that every visible entry sits on exactly one shelf.
   const COLLECTIONS = [
-    { id: 'party', title: 'Party games', blurb: "For the whole room, on one phone passed round or everyone's own.", ids: ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter'] },
-    { id: 'cards', title: 'Card table', blurb: 'Play the computer, or pass the phone.', ids: ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal'] },
-    { id: 'daily', title: 'Daily puzzles', blurb: 'A new puzzle every day, for one.', ids: ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker'] },
+    { id: 'party', title: 'Party games', blurb: '', ids: ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter'] },
+    { id: 'cards', title: 'Card table', blurb: '', ids: ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal'] },
+    { id: 'daily', title: 'Daily puzzles', blurb: '', ids: ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker'] },
   ];
   // Puzzles with a puzzle of the day; the rest of the daily set (Code Breaker) deals a new code each game.
   const DAILY = ['fourgroups', 'whodunit', 'numberpath', 'wordladder'];
@@ -63,7 +63,41 @@
   }
   const worksOffline = (g) => !ROOM_ONLY.includes(g.id);
   const isDaily = (g) => DAILY.includes(g.id);
-  const note = (g) => (isDaily(g) ? "Today's puzzle" : g.id === 'breaker' ? 'A new code every game' : playersShort(g));
+
+  // ---- at a glance: players, about how long, which devices and offline, each an icon with a word or number (owner, 2026-12-24).
+  // Times are estimates from each game's rules, not timed at a table. A helper has no length of its own.
+  const MINUTES = { mafia: 40, imposter: 20, odd: 20, clue: 40, bluff: 20, lastletter: 10, 'gin-rummy': 25, hearts: 30, spades: 45,
+    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5 };
+  // Games with a big-screen view. It needs a room, so a connection.
+  const TV = ['mafia', 'clue'];
+  // Top Rung leaves its answers out of the offline copy (scripts/sync-sw.mjs), so the Host has to open a game once online first.
+  const AFTER_SETUP = ['clue'];
+  // One icon set: 24 grid, 2px round strokes, drawn here so it takes the text's colour in both themes.
+  const ICON = {
+    players: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M15.5 4.8a3.5 3.5 0 0 1 0 6.4M17.8 14.6c2 .9 3.2 2.800 3.2 5.4"/>',
+    time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/>',
+    phones: '<rect x="3" y="7" width="10" height="14.500" rx="2"/><path d="M9 7V4.500a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-6M7 18h2"/>',
+    offline: '<path d="M3.500 3.500l17 17M2.500 9a14 14 0 0 1 4-2.600M10.500 5a14 14 0 0 1 11 4M5.800 12.600a9 9 0 0 1 4-2.300M15 10.700a9 9 0 0 1 3.200 1.900M9 16a4.500 4.500 0 0 1 5.500-.3M12 19.500h.01"/>',
+    tv: '<rect x="2.500" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  };
+  const icon = (id) => `<svg class="ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>`;
+  function facts(g) {
+    const range = g.max == null ? `${g.min}+` : g.min === g.max ? `${g.min}` : `${g.min}-${g.max}`;
+    const one = g.styles.includes('one-phone'), own = g.styles.includes('own-phones');
+    const out = [{ icon: 'players', text: range, says: playersShort(g) }];
+    if (MINUTES[g.id]) out.push({ icon: 'time', text: `${MINUTES[g.id]} min`, says: `About ${MINUTES[g.id]} minutes` });
+    if (one && own) out.push({ icon: 'phones', text: '1 phone or each', says: "One shared phone, or everyone's own" });
+    else if (one) out.push({ icon: 'phone', text: '1 phone', says: 'One phone' });
+    else if (own) out.push({ icon: 'phones', text: 'Phone each', says: "Everyone's own phone" });
+    if (!worksOffline(g)) out.push({ icon: 'offline', text: 'Needs signal', says: 'Needs a connection' });
+    else if (AFTER_SETUP.includes(g.id)) out.push({ icon: 'offline', text: 'Offline after setup', says: 'Works offline after the Host has set up one game with a connection' });
+    else out.push({ icon: 'offline', text: 'Offline', says: one && own ? 'Works offline on one shared phone' : 'Works offline' });
+    if (TV.includes(g.id)) out.push({ icon: 'tv', text: 'TV', says: 'Can also use a TV' });
+    return out;
+  }
+  // Spans, not a list, because a tile is one link. The short words are for the eye; a screen reader gets the sentence.
+  const glance = (g) => `<span class="glance">${facts(g).map((f) => `<span class="fact${f.icon.startsWith('phone') ? ' fact--devices' : ''}" title="${esc(f.says)}">${icon(f.icon)}<span aria-hidden="true">${esc(f.text)}</span><span class="sr-only">${esc(f.says)}. </span></span>`).join('')}</span>`;
 
   // ---- colour: every cover sits in one lightness band, so a bright mint and a deep red read as equals (owner, 2026-12-21:
   // "orange muddy vs bright mint"). The hue stays the game's own; only lightness and the loudest chroma move. OKLab.
@@ -112,12 +146,12 @@
   const cover = (g, cls = '') => `<span class="cover${cls}${ART.includes(g.id) ? '' : ' cover--mark'}" aria-hidden="true">${picture(g)}</span>`;
 
   // One tile, for every game and helper tool: a link to the game (so the page works without JavaScript; app.js opens the
-  // details sheet instead), the game's picture, the name, one note and "Works offline".
+  // details sheet instead), the game's picture, the name and its row of icons. A helper also says what it helps with.
   function tile(g, row = false) {
-    const off = worksOffline(g) ? '<span class="off">Works offline</span>' : '';
+    const kicker = g.kicker ? `<span class="note">${esc(g.kicker)}</span>` : '';
     return `<li class="item"><a class="box${row ? ' box--row' : ''}" href="${esc(g.href)}" data-id="${esc(g.id)}" style="${paint(g)}">` +
       cover(g) +
-      `<span class="cap"><span class="name">${esc(g.name)}</span><span class="note">${esc(g.kicker || note(g))}</span>${off}</span>` +
+      `<span class="cap"><span class="name">${esc(g.name)}</span>${kicker}${glance(g)}</span>` +
       '</a></li>';
   }
 
@@ -139,15 +173,13 @@
     const i = (((day + turn) % list.length) + list.length) % list.length;
     return list[i];
   }
-  const facts = (g) => [playersShort(g), howPlayed(g), worksOffline(g) ? 'Works offline' : 'Needs a connection'];
-
   // The hero card. The Play link is the page's one filled primary.
   function hero(g, title = "Tonight's pick") {
     return `<div class="pick" data-id="${esc(g.id)}" style="${paint(g)}">` + cover(g, ' cover--hero') +
       `<div class="pick-body"><div class="pick-top"><p class="pick-kicker" id="pick-kicker">${esc(title)}</p>` +
       '<button class="f-btn f-btn--secondary pick-next" id="pick-next" type="button" hidden>Another pick</button></div>' +
       `<h2 class="pick-name">${esc(g.name)}</h2><p class="pick-tag">${esc(g.tag)}</p>` +
-      `<ul class="facts">${facts(g).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
+      glance(g) +
       `<div class="pick-actions"><a class="f-btn f-btn--primary" id="pick-play" href="${esc(g.href)}">Play</a>` +
       '<button class="f-btn f-btn--secondary" id="pick-info" type="button" hidden>Details</button></div></div></div>';
   }
@@ -155,7 +187,8 @@
   // The details sheet's body (app.js puts it in the dialog). Play is a link, so it opens the game like the tile did.
   function details(g) {
     const where = (g.situations || []).map((s, i) => (i ? LABEL[s].toLowerCase() : LABEL[s])).filter(Boolean).join(', ');
-    const rows = [['Players', playersShort(g)], ["How it's played", howPlayed(g)], ['Good for', where], ['Offline', worksOffline(g) ? 'Works offline' : 'Needs a connection']].filter((r) => r[1]);
+    const off = facts(g).find((f) => f.icon === 'offline').says;
+    const rows = [['Players', playersShort(g)], ['Length', MINUTES[g.id] ? `About ${MINUTES[g.id]} minutes` : ''], ["How it's played", howPlayed(g)], ['Good for', where], ['Offline', off]].filter((r) => r[1]);
     return `<div class="sheet-cover" style="${paint(g)}">${cover(g, ' cover--sheet')}</div>` +
       `<h2 class="f-sheet__title" id="sheet-title">${esc(g.name)}</h2>` +
       (g.kicker ? `<p class="sheet-kicker">${esc(g.kicker)}</p>` : '') +
@@ -165,6 +198,6 @@
       `<a class="f-btn f-btn--secondary" href="${esc(g.href)}/help">How to play</a></div>`;
   }
 
-  const api = { ART, LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, note, tone, inkOn, ratio, paint, tile, shelf, tonight, facts, hero, details, esc };
+  const api = { ART, LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, MINUTES, TV, AFTER_SETUP, tone, inkOn, ratio, paint, tile, shelf, tonight, facts, glance, hero, details, esc };
   if (typeof window !== 'undefined') window.gnShelf = api;
 })();

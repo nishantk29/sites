@@ -264,6 +264,9 @@ jobs:
         run: |
           echo "Apps: ${CHECK_APPS:-every app}"
           INTERACTION_REQUIRED=1 DARK_REQUIRED=1 PW_DIR="$RUNNER_TEMP/pw" node --test scripts/interaction-states.test.mjs scripts/dark-mode.test.mjs
+      # A play button below a small phone's screen reached the live site, because automated clicks scroll to it (scripts/first-screen.e2e.mjs).
+      - name: The first button is on a small phone's screen
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/first-screen.e2e.mjs ${CHECK_APPS//,/ }
       - name: No resting shadow, the changed apps
         if: ${{ needs.plan.outputs.shadow_apps != '' }}
         run: PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}

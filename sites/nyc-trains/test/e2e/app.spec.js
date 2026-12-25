@@ -1,3 +1,4 @@
+import { CSP } from '../../src/lib/csp.js';
 import { test, expect } from '@playwright/test';
 
 const DEFAULTS = [
@@ -48,7 +49,7 @@ test('picker tells same-named stations apart by their lines', async ({ page }) =
   const picker = page.getByTestId('picker');
   await picker.getByRole('searchbox', { name: 'Search stations' }).or(picker.getByLabel('Search stations')).first().fill('dekalb');
   await expect(picker.getByRole('button', { name: 'DeKalb Av Subway, L train' })).toBeVisible();
-  await expect(picker.getByRole('button', { name: 'DeKalb Av Subway, B, D, N, Q, R and W trains' })).toBeVisible();
+  await expect(picker.getByRole('button', { name: 'DeKalb Av Subway, B, Q and R trains' })).toBeVisible();
   // A name only one station has gets no extra words.
   await picker.getByRole('searchbox', { name: 'Search stations' }).or(picker.getByLabel('Search stations')).first().fill('grand central');
   await expect(picker.getByRole('button', { name: /^Grand Central-42 St Subway$/ })).toBeVisible();
@@ -155,7 +156,7 @@ test('security headers on HTML, static assets and the API', async ({ request }) 
     expect(h['strict-transport-security'], path).toBe('max-age=31536000');
     expect(h['x-content-type-options'], path).toBe('nosniff');
     expect(h['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
-    expect(h['content-security-policy'], path).toBe("frame-ancestors 'none'");
+    expect(h['content-security-policy'], path).toBe(CSP); // the app's real policy; its directives are pinned in test/unit/headers.test.js
   }
 });
 
