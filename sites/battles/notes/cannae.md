@@ -38,7 +38,7 @@ page's key hold: red for Rome, purple for the centre, teal for the Africans and 
 - Horsemen getting down to fight on foot (Polybius 3.115). The page does not say it, so they stay mounted.
 
 ## Cost
-See the table in the pull request; `motion-check.mjs verts` and `cost`. Things that cannot reach the picture are not sent.
+Corners a frame in the instanced draws, with shadows: 120 to 790 thousand on a laptop, 120 to 705 thousand on a phone (the most at 33 s, the clash), 777 thousand zoomed right out. Script a frame with the processor four times slower: middle 4.5 ms and 95th 9.1 ms from 28 to 38 s, 5.2 and 8.7 ms from 84 to 94 s. Things that cannot reach the picture are not sent; the fallen and far figures use the plain drawing; a fallen man's place is worked out once.
 
 ## Checks
 `test/cannae-moves.test.mjs`: steps, the count of figures, the dead, what men do and when, the worn floor, and that the
