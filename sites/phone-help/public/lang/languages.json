@@ -20,6 +20,7 @@
   { "code": "ro", "name": "Română", "english": "Romanian", "dir": "ltr", "voice": "ro-RO", "font": "latin", "own": true },
   { "code": "cs", "name": "Čeština", "english": "Czech", "dir": "ltr", "voice": "cs-CZ", "font": "latin", "own": true },
   { "code": "hu", "name": "Magyar", "english": "Hungarian", "dir": "ltr", "voice": "hu-HU", "font": "latin", "own": true },
+  { "code": "sv", "name": "Svenska", "english": "Swedish", "dir": "ltr", "voice": "sv-SE", "font": "latin", "own": true },
   { "code": "el", "name": "Ελληνικά", "english": "Greek", "dir": "ltr", "voice": "el-GR", "font": "greek", "own": true },
   { "code": "he", "name": "עברית", "english": "Hebrew", "dir": "rtl", "voice": "he-IL", "font": "hebrew", "own": true },
   { "code": "ru", "name": "Русский", "english": "Russian", "dir": "ltr", "voice": "ru-RU", "font": "cyrillic", "own": true },
