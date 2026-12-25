@@ -66,6 +66,8 @@ export function plan(pub) {
   }
   // Card motion (packages/card-table/motion.js, DOM only, so not in the Worker-safe logic list) is opt-in per game.
   if (CARD_MOTION_GAMES.includes(dirname(pub).split('/').at(-1))) out.push([join(root, 'packages/card-table/motion.js'), join(pub, 'js/card-table/motion.js')]);
+  // The same helper glides the pieces of the puzzle games, which have no cards: they take that one file alone.
+  if (PIECE_MOTION_GAMES.includes(dirname(pub).split('/').at(-1))) out.push([join(root, 'packages/card-table/motion.js'), join(pub, 'js/motion.js')]);
   // The card-table logic (packages/card-table) is opt-in: a game with public/js/card-table/ gets its modules, under the same names.
   if (existsSync(join(pub, 'js/card-table'))) {
     for (const f of CARD_TABLE_LOGIC) out.push([join(root, 'packages/card-table', f), join(pub, 'js/card-table', f)]);
@@ -89,6 +91,8 @@ export const CARD_DRAG_GAMES = ['hearts'];
 export const AI_FULL_GAMES = ['gin-rummy', 'cribbage'];
 // Games that animate their cards with packages/card-table/motion.js (deal, draw, play, trick sweep, score tally).
 export const CARD_MOTION_GAMES = ['gin-rummy', 'hearts', 'spades', 'eights-wild', 'cribbage'];
+// Puzzle games that glide their own pieces ([data-id]) with it, without the rest of the card kit (public/js/motion.js).
+export const PIECE_MOTION_GAMES = ['code-breaker', 'word-ladder'];
 // Games whose home hero shows a drawn emblem (packages/game-kit/emblem.js).
 export const EMBLEM_GAMES = ['property-deal', 'gin-rummy', 'hearts', 'spades', 'eights-wild', 'cribbage'];
 export const CARD_TABLE_AI_FULL = ['ismcts.js', 'levels.js', 'arena.js', 'index.js'];
