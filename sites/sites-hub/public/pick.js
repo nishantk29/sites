@@ -30,3 +30,7 @@ const seen = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '-50% 0px -50% 0px' });
 for (const s of sites) seen.observe(s);
+
+// On the live site, Manuals says how big its library is today; otherwise the line stays as built.
+const fact = document.querySelector('#manuals .site__fact');
+if (location.hostname === 'sites.hatethespurs.com') fetch('https://manuals.hatethespurs.com/count.json').then((r) => r.json()).then((c) => { fact.textContent = c.words; }).catch(() => {});

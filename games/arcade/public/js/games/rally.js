@@ -2,9 +2,11 @@
 // level; a post appears mid-court from level 15 and starts to slide from level 60. Easy, Medium or Hard on the setup step
 // softens the computer at every level. Original code and art.
 import { W, H, PAL, clamp, rng, label, levelSeed } from '../engine.js';
+import { scene, shade, block, ball as drawBall, tail, effects } from '../look.js';
 
 export const meta = {
-  id: 'rally', name: 'Rally', accent: PAL.barley,
+  id: 'rally', name: 'Rally', accent: PAL.barley, field: '#5E2F2A',
+  peek: { at: 1, play: (g) => { for (let i = 0; i < 900 && !g.over; i++) { const { ball } = g.debug(); if (ball.vy > 0 && ball.y > 370 && ball.y < 420) break; g.pointer(ball.x + 12, 500, 'move'); g.step(); } } },
   how: ['Slide your finger to move the bottom paddle.', 'Send the ball past the computer at the top. Reach the level\'s target first to clear it; win by more for more stars.', 'The ball gets faster with every return, and the computer tires in a long rally. Hit it near the edge of the paddle to change its angle. Later levels add a post in mid-court.'],
   keyHelp: 'Keys: the left and right arrows move the paddle.',
   levels: true,
@@ -66,20 +68,20 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
   const level = aiFor(n, LEVELS[opts.level] ? opts.level : 'hard'), spec = levelSpec(n), TGT = spec.target;
   const g = { score: 0, over: false, best, me: 0, cpu: 0, won: false, cleared: false, stars: 0, target: TGT };
   const me = { x: W / 2 }, cpu = { x: W / 2 }, post = spec.post ? { ...spec.post, y: H / 2 - 5, h: 10, dir: 1 } : null;
-  let ball, serveT = 60, aim = W / 2, tick = 0, held = {}, flash = 0, toward = 1, trail = [], returns = 0, drift = 0;
+  let ball, serveT = 60, aim = W / 2, tick = 0, held = {}, toward = 1, trail = [], returns = 0, drift = 0;
+  const fx = g.fx = effects(calm);
   const serve = (dir) => { toward = dir; ball = { x: W / 2, y: H / 2 + (post ? dir * -40 : 0), vx: (rand() - 0.5) * 2, vy: dir * spec.serve, r: 7 }; serveT = 50; trail = []; returns = 0; drift = 0; };
   serve(-1);
-  g.info = () => `Level ${n}  You ${g.me}/${TGT}  Computer ${g.cpu}/${TGT}`;
+  g.info = () => `Level ${n}  You ${g.me}/${TGT}  Them ${g.cpu}/${TGT}`;
   g.act = (name, down) => { held[name] = down; };
   g.pointer = (x, y, phase) => { if (phase !== 'up') me.x = clamp(x, PW / 2, W - PW / 2); };
   const point = (byMe) => {
     if (byMe) g.me++; else g.cpu++;
-    g.score = g.me * 100 + (g.me >= TGT ? 200 + (TGT - g.cpu) * 50 : 0); flash = calm ? 0 : 5; sfx.blip(byMe ? 780 : 160, 0.15, byMe ? 'triangle' : 'sawtooth');
+    g.score = g.me * 100 + (g.me >= TGT ? 200 + (TGT - g.cpu) * 50 : 0); fx.burst(clamp(ball.x, 20, W - 20), byMe ? 12 : H - 12, byMe ? PAL.barley : PAL.clay, 18, 6); fx.jolt(byMe ? 4 : 8); sfx.blip(byMe ? 780 : 160, 0.15, byMe ? 'triangle' : 'sawtooth');
     if (g.me >= TGT || g.cpu >= TGT) { g.over = true; g.won = g.me >= TGT; g.cleared = g.won; if (g.won) g.stars = starsFor(g.me, g.cpu); return; }
     serve(byMe ? 1 : -1);
   };
   g.step = () => {
-    if (flash > 0) flash--;
     if (g.over) return;
     if (held.left) me.x -= 6; if (held.right) me.x += 6;
     me.x = clamp(me.x, PW / 2, W - PW / 2);
@@ -89,31 +91,41 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
     cpu.x = aiMove(level, cpu.x, aim);
     if (serveT > 0) { serveT--; return; }
     ball.x += ball.vx; ball.y += ball.vy;
-    trail.push({ x: ball.x, y: ball.y }); if (trail.length > 6) trail.shift();
+    trail.push({ x: ball.x, y: ball.y }); if (trail.length > 8) trail.shift();
     if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); sfx.blip(260, 0.02); }
     if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx); sfx.blip(260, 0.02); }
     if (ball.vy > 0 && ball.y + ball.r >= PY_ME && ball.y - ball.r <= PY_ME + PH && Math.abs(ball.x - me.x) <= PW / 2 + ball.r) {
-      const v = bounce(ball, me, -1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_ME - ball.r; drift = tiredness(++returns) * (rand() < 0.5 ? -1 : 1); sfx.blip(330, 0.04);
+      const v = bounce(ball, me, -1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_ME - ball.r; fx.ring(ball.x, PY_ME, PAL.barley, 20); drift = tiredness(++returns) * (rand() < 0.5 ? -1 : 1); sfx.blip(330, 0.04);
     }
     if (ball.vy < 0 && ball.y - ball.r <= PY_CPU + PH && ball.y + ball.r >= PY_CPU && Math.abs(ball.x - cpu.x) <= PW / 2 + ball.r) {
-      const v = bounce(ball, cpu, 1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_CPU + PH + ball.r; sfx.blip(400, 0.04);
+      const v = bounce(ball, cpu, 1); ball.vx = v.vx; ball.vy = v.vy; ball.y = PY_CPU + PH + ball.r; fx.ring(ball.x, PY_CPU + PH, PAL.clay, 20); sfx.blip(400, 0.04);
     }
     if (post && ball.x + ball.r > post.x && ball.x - ball.r < post.x + post.w && Math.abs(ball.y - (post.y + post.h / 2)) < post.h / 2 + ball.r) {
       ball.vy = -ball.vy; ball.vx = clamp(ball.vx + ((ball.x - post.x - post.w / 2) / (post.w / 2)) * 2.5, -6, 6); ball.y = post.y + post.h / 2 + Math.sign(ball.vy) * (post.h / 2 + ball.r + 1); sfx.blip(220, 0.03);
     }
     if (ball.y > H + 10) point(false); else if (ball.y < -10) point(true);
   };
-  g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(244,239,230,.25)'; c.lineWidth = 2; c.setLineDash([10, 10]); c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); c.setLineDash([]);
-    label(c, String(g.cpu), W / 2, H / 2 - 40, { size: 40, color: 'rgba(244,239,230,.3)', align: 'center' });
-    label(c, String(g.me), W / 2, H / 2 + 40, { size: 40, color: 'rgba(244,239,230,.3)', align: 'center' });
-    if (post) { c.fillStyle = PAL.iron; c.beginPath(); c.roundRect(post.x, post.y, post.w, post.h, 3); c.fill(); }
-    c.fillStyle = PAL.clay; c.beginPath(); c.roundRect(cpu.x - PW / 2, PY_CPU, PW, PH, 3); c.fill();
-    c.fillStyle = PAL.barley; c.beginPath(); c.roundRect(me.x - PW / 2, PY_ME, PW, PH, 3); c.fill();
-    trail.forEach((p, i) => { c.globalAlpha = (i + 1) / 14; c.fillStyle = PAL.paper; c.beginPath(); c.arc(p.x, p.y, ball.r - 1, 0, 7); c.fill(); });
-    c.globalAlpha = 1; c.fillStyle = PAL.paper; c.beginPath(); c.arc(ball.x, ball.y, ball.r, 0, 7); c.fill();
-    if (flash > 0) { c.fillStyle = 'rgba(244,239,230,.18)'; c.fillRect(0, 0, W, H); }
+  g.draw = (c, part = 1) => {
+    // a two-colour court: theirs above, yours below
+    scene(c, 'rally', (k) => {
+      const far = meta.field, near = '#27524A', mark = 'rgba(236,238,255,.2)';
+      k.fillStyle = far; k.fillRect(0, 0, W, H / 2); k.fillStyle = near; k.fillRect(0, H / 2, W, H / 2);
+      k.fillStyle = shade(far, 0.07); k.beginPath(); k.arc(W / 2, H / 2, 70, Math.PI, 0); k.fill();
+      k.fillStyle = shade(near, 0.09); k.beginPath(); k.arc(W / 2, H / 2, 70, 0, Math.PI); k.fill();
+      k.strokeStyle = mark; k.lineWidth = 2; k.beginPath(); k.arc(W / 2, H / 2, 70, 0, 7); k.moveTo(0, H / 2); k.lineTo(W, H / 2);
+      k.moveTo(60, 0); k.lineTo(60, 96); k.lineTo(W - 60, 96); k.lineTo(W - 60, 0); k.moveTo(60, H); k.lineTo(60, H - 96); k.lineTo(W - 60, H - 96); k.lineTo(W - 60, H); k.stroke();
+    });
+    c.save(); fx.shift(c);
+    label(c, String(g.cpu), W / 2, H / 2 - 34, { size: 40, color: 'rgba(236,238,255,.5)', align: 'center' });
+    label(c, String(g.me), W / 2, H / 2 + 37, { size: 40, color: 'rgba(236,238,255,.5)', align: 'center' });
+    if (post) block(c, post.x, post.y - 1, post.w, 13, PAL.iron, { r: 5 });
+    block(c, cpu.x - PW / 2, PY_CPU - 2, PW, 13, PAL.clay, { r: 6 });
+    block(c, me.x - PW / 2, PY_ME, PW, 13, PAL.barley, { r: 6 });
+    if (!calm && !g.over) tail(c, trail, ball.r);
+    const back = serveT > 0 ? 0 : 1 - part;
+    if (!g.over) drawBall(c, ball.x - ball.vx * back, ball.y - ball.vy * back, serveT > 30 && !calm ? ball.r * (1 + (serveT - 30) / 40) : ball.r);
+    fx.draw(c);
+    c.restore();
   };
   g.debug = () => ({ ball, me, cpu });
   return g;

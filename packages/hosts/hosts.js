@@ -34,6 +34,8 @@ export const APPS = {
   'games/word-ladder': { canonical: 'wordladder.hatethespurs.com', old: [] },
   'sites/battles': { canonical: 'battles.hatethespurs.com', old: [] },
   'sites/nyc-trains': { canonical: 'nyctrains.hatethespurs.com', old: ['trains.hatethespurs.com'] },
+  'sites/over-the-line': { canonical: 'overtheline.hatethespurs.com', old: [] },
+  'sites/phone-help': { canonical: 'phonehelp.hatethespurs.com', old: [] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
   'sites/promise-tracker': { canonical: 'receipts.hatethespurs.com', old: ['promises.hatethespurs.com'] },
   'sites/reelmap': { canonical: 'reelmap.hatethespurs.com', old: ['watch.hatethespurs.com'] },

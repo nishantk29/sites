@@ -1,10 +1,12 @@
 // Tilefit: drag shapes onto an 8 by 8 board; a full row or column clears. 300 seeded levels: clear a number of lines, or
 // free every gem, on boards that start part-filled. Larger shapes join from level 15 and the square block from 30.
 // Original code and art.
-import { W, PAL, rng, label, levelSeed } from '../engine.js';
+import { W, H, PAL, rng, levelSeed } from '../engine.js';
+import { scene, shade, rr, block, clock, effects } from '../look.js';
 
 export const meta = {
-  id: 'tilefit', name: 'Tilefit', accent: '#D9A3C7',
+  id: 'tilefit', name: 'Tilefit', accent: '#D9A3C7', field: '#4C2146',
+  peek: { at: 0.08, play: (g) => { for (const [x, y] of [[80, 330], [200, 340], [320, 300], [60, 220], [180, 230], [300, 180], [200, 80]]) { g.pointer(x, y, 'down'); g.pointer(x, y, 'up'); if (y > 100) { g.act('place', true); g.act('next', true); } } } },
   how: ['Drag a shape from the tray onto the board. Or tap a shape, tap the board to line it up, and press Place. Fill a whole row or column to clear it.', 'Each level asks for a number of cleared lines, or for every gem freed (a gem goes when its row or column clears).', 'Use all three shapes to get a new tray. If none of them fits anywhere, the level is over.'],
   keyHelp: 'Keys: arrows move, N picks the next shape, Space places.',
   levels: true,
@@ -18,6 +20,7 @@ export const SMALL = ['#', '##', '#\n#', '###', '#\n#\n#', '##\n##', '##\n#.', '
 export const LARGE = ['#####', '#\n#\n#\n#\n#', '###\n#..\n#..', '###\n..#\n..#', '#..\n#..\n###', '..#\n..#\n###'].map((s) => P(s.split('\n')));
 export const BLOCK = [P(['###', '###', '###'])];
 export const GEM = 2, STONE = 3;
+const ROCK = '#8E8494';
 
 export const pool = (n) => [...SMALL, ...(n >= 15 ? LARGE : []), ...(n >= 30 ? BLOCK : [])];
 export const fits = (b, sh, x, y) => sh.every(([dx, dy]) => x + dx >= 0 && y + dy >= 0 && x + dx < N && y + dy < N && !b[y + dy][x + dx]);
@@ -81,7 +84,13 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
   const spec = levelSpec(level), r = rng(spec.seed);
   const b = spec.board.map((row) => row.slice());
   const g = { score: 0, over: false, best, level, cleared: false, stars: 0, lines: 0, gems: 0, trays: 1 };
-  let tray = deal(b, spec.pool, r), sel = 0, drag = null, cur = { x: 3, y: 3 }, flash = [], flashT = 0;
+  let tray = deal(b, spec.pool, r), sel = 0, drag = null, cur = { x: 3, y: 3 };
+  // each shape keeps its colour from the tray to the board; the board itself only knows full or empty
+  const TINTS = ['#D9A3C7', PAL.sky, PAL.pine, PAL.clay, PAL.lilac, '#7FC6C0'];
+  const colorOf = (sh) => TINTS[[...SMALL, ...LARGE, ...BLOCK].indexOf(sh) % TINTS.length] || TINTS[0];
+  const tint = b.map((row) => row.map(() => TINTS[0])), born = b.map((row) => row.map(() => 1));
+  const fx = g.fx = effects(calm), tick = clock();
+  let hand = null, dealt = 0;
   g.info = () => `Level ${level}  ${spec.job === 'gems' ? `Gems ${g.gems}/${spec.goal}` : `Lines ${g.lines}/${spec.goal}`}`;
   const firstFree = () => { const i = tray.findIndex(Boolean); return i < 0 ? 0 : i; };
   const doPlace = (i, x, y) => {
@@ -89,13 +98,14 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
     if (!sh || !fits(b, sh, x, y)) return false;
     const before = b.map((row) => row.slice());
     const res = place(b, sh, x, y);
-    flash = []; for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) if (before[yy][xx] && !b[yy][xx]) flash.push([xx, yy]);
-    flashT = calm ? 0 : 10;
+    for (const [dx, dy] of sh) { tint[y + dy][x + dx] = colorOf(sh); born[y + dy][x + dx] = calm ? 1 : 0; before[y + dy][x + dx] ||= 1; }
+    for (let yy = 0; yy < N; yy++) for (let xx = 0; xx < N; xx++) if (before[yy][xx] && !b[yy][xx]) fx.burst(OX + (xx + 0.5) * CELL, OY + (yy + 0.5) * CELL, before[yy][xx] === GEM ? PAL.barley : before[yy][xx] === STONE ? ROCK : tint[yy][xx], res.lines > 1 ? 5 : 7, 3.6);
+    if (res.lines > 1) fx.jolt(3 + res.lines * 2);
     g.score += sh.length + res.lines * res.lines * 10 + res.gems * 25; g.lines += res.lines; g.gems += res.gems;
     sfx.blip(res.lines ? 520 + res.lines * 80 : 240, res.lines ? 0.1 : 0.03, res.lines ? 'triangle' : 'square');
     tray[i] = null;
     if ((spec.job === 'gems' ? g.gems : g.lines) >= spec.goal) { g.cleared = true; g.over = true; g.stars = starsFor(g.trays, spec.par); g.score += g.stars * 100; return true; }
-    if (tray.every((t) => !t)) { tray = deal(b, spec.pool, r); g.trays++; }
+    if (tray.every((t) => !t)) { tray = deal(b, spec.pool, r); g.trays++; dealt = calm ? 1 : 0; }
     if (!tray.some((t) => t && fitsAnywhere(b, t))) { g.over = true; sfx.blip(120, 0.3, 'sawtooth'); }
     sel = firstFree();
     return true;
@@ -131,34 +141,69 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
       drag = null;
     } else if (phase === 'cancel') drag = null;
   };
-  g.step = () => { if (flashT > 0) flashT--; };
-  const tile = (c, x, y, s, v) => {
-    c.fillStyle = v === GEM ? PAL.barley : v === STONE ? '#5b5349' : '#D9A3C7';
-    c.fillRect(x + 1, y + 1, s - 2, s - 2);
-    if (v === GEM) { c.fillStyle = PAL.ink; c.beginPath(); c.moveTo(x + s / 2, y + 8); c.lineTo(x + s - 8, y + s / 2); c.lineTo(x + s / 2, y + s - 8); c.lineTo(x + 8, y + s / 2); c.fill(); }
+  g.step = () => {};
+  const tile = (c, x, y, s, v, color) => {
+    block(c, x + 1, y + 1, s - 2, s - 2, v === GEM ? shade('#4C2146', 0.22) : v === STONE ? ROCK : color);
+    if (v !== GEM) return;
+    const m = s / 2, gem = (k, fill) => { c.fillStyle = fill; c.beginPath(); c.moveTo(x + m, y + m - k); c.lineTo(x + m + k, y + m); c.lineTo(x + m, y + m + k); c.lineTo(x + m - k, y + m); c.fill(); };
+    gem(s * 0.34, PAL.barley); gem(s * 0.17, shade(PAL.barley, 0.5));
   };
   g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, 540);
-    c.fillStyle = 'rgba(244,239,230,.05)';
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) c.fillRect(OX + x * CELL + 1, OY + y * CELL + 1, CELL - 2, CELL - 2);
-    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (b[y][x]) tile(c, OX + x * CELL, OY + y * CELL, CELL, b[y][x]);
-    if (flashT > 0) { c.fillStyle = `rgba(244,239,230,${flashT / 14})`; for (const [x, y] of flash) c.fillRect(OX + x * CELL, OY + y * CELL, CELL, CELL); }
-    const sh = drag ? tray[drag.i] : tray[sel];
-    if (sh && !g.over && (drag || cur)) {
-      const ok = fits(b, sh, cur.x, cur.y);
-      c.strokeStyle = ok ? PAL.paper : 'rgba(227,154,120,.8)'; c.lineWidth = 2;
-      for (const [dx, dy] of sh) { const x = cur.x + dx, y = cur.y + dy; if (x >= 0 && y >= 0 && x < N && y < N) c.strokeRect(OX + x * CELL + 3, OY + y * CELL + 3, CELL - 6, CELL - 6); }
-    }
-    c.strokeStyle = 'rgba(244,239,230,.15)'; c.lineWidth = 1; c.beginPath(); c.moveTo(12, TRAY_Y - 12.5); c.lineTo(W - 12, TRAY_Y - 12.5); c.stroke();
-    tray.forEach((t, i) => {
-      if (!t || (drag && drag.i === i)) return;
-      const [w, h] = shapeSize(t), s = 22, x0 = slotX(i) - (w * s) / 2, y0 = TRAY_Y + 60 - (h * s) / 2;
-      c.globalAlpha = fitsAnywhere(b, t) ? 1 : 0.35;
-      for (const [dx, dy] of t) tile(c, x0 + dx * s, y0 + dy * s, s, 1);
-      c.globalAlpha = 1;
-      if (i === sel && !drag) { c.strokeStyle = PAL.iron; c.lineWidth = 2; c.strokeRect(slotX(i) - 56, TRAY_Y + 4, 112, 112); }
+    const n = tick();
+    scene(c, 'tilefit', (k) => {
+      k.fillStyle = meta.field; k.fillRect(0, 0, W, H);
+      k.fillStyle = shade(meta.field, -0.4); rr(k, OX - 8, OY - 8, N * CELL + 16, N * CELL + 16, 14);
+      k.fillStyle = shade(meta.field, -0.12);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) rr(k, OX + x * CELL + 2, OY + y * CELL + 2, CELL - 4, CELL - 4, 7);
+      k.fillStyle = shade(meta.field, 0.07); for (let i = 0; i < 3; i++) rr(k, slotX(i) - 54, TRAY_Y + 6, 108, 146, 14);
     });
-    if (drag) { const t = tray[drag.i], [w, h] = shapeSize(t); for (const [dx, dy] of t) tile(c, drag.x - (w * CELL) / 2 + dx * CELL, drag.y - 90 - (h * CELL) / 2 + dy * CELL, CELL, 1); }
+    c.save(); fx.shift(c);
+    const held = drag && drag.moved, sh = held ? tray[drag.i] : tray[sel];
+    if (sh && !g.over) {
+      const ok = fits(b, sh, cur.x, cur.y), color = ok ? colorOf(sh) : PAL.clay;
+      // under the shape in hand: where it will land, and the rows and columns it would clear
+      if (ok) {
+        const add = new Set(sh.map(([dx, dy]) => `${cur.x + dx},${cur.y + dy}`)), full = (x, y) => b[y][x] || add.has(`${x},${y}`);
+        c.fillStyle = PAL.paper; c.globalAlpha = 0.16;
+        for (let i = 0; i < N; i++) {
+          if ([...Array(N).keys()].every((x) => full(x, i))) rr(c, OX, OY + i * CELL, N * CELL, CELL, 8);
+          if ([...Array(N).keys()].every((y) => full(i, y))) rr(c, OX + i * CELL, OY, CELL, N * CELL, 8);
+        }
+      }
+      for (const [dx, dy] of sh) {
+        const x = cur.x + dx, y = cur.y + dy; if (x < 0 || y < 0 || x >= N || y >= N) continue;
+        if (ok) { c.globalAlpha = 0.3; c.fillStyle = color; rr(c, OX + x * CELL + 2, OY + y * CELL + 2, CELL - 4, CELL - 4, 7); }
+        c.globalAlpha = 0.9; c.strokeStyle = color; c.lineWidth = 2; c.beginPath(); c.roundRect(OX + x * CELL + 3, OY + y * CELL + 3, CELL - 6, CELL - 6, 6); c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (b[y][x]) {
+      if (born[y][x] < 1) born[y][x] = Math.min(1, born[y][x] + n / 10);
+      const k = born[y][x], px = OX + x * CELL, py = OY + y * CELL;
+      if (k >= 1) tile(c, px, py, CELL, b[y][x], tint[y][x]);
+      else { const z = 0.78 + 0.22 * k + Math.sin(k * Math.PI) * 0.1; c.save(); c.translate(px + CELL / 2, py + CELL / 2); c.scale(z, z); tile(c, -CELL / 2, -CELL / 2, CELL, b[y][x], tint[y][x]); c.restore(); }
+    }
+    if (dealt < 1) dealt = Math.min(1, dealt + n / 16);
+    tray.forEach((t, i) => {
+      if (i === sel && t && !held && !g.over) { c.strokeStyle = PAL.paper; c.lineWidth = 2.5; c.beginPath(); c.roundRect(slotX(i) - 54, TRAY_Y + 6, 108, 146, 14); c.stroke(); }
+      if (!t || (held && drag.i === i)) return;
+      const [w, h] = shapeSize(t), s = Math.min(26, 98 / Math.max(w, h * 0.75)), rise = (1 - dealt) ** 2 * (40 + i * 25);
+      c.globalAlpha = fitsAnywhere(b, t) ? 1 : 0.35;
+      for (const [dx, dy] of t) tile(c, slotX(i) - (w * s) / 2 + dx * s, TRAY_Y + 79 - (h * s) / 2 + dy * s + rise, s, 1, colorOf(t));
+      c.globalAlpha = 1;
+    });
+    if (held) {
+      const t = tray[drag.i], [w, h] = shapeSize(t);
+      hand ||= { x: drag.x, y: drag.y - 40, k: 0.65 };
+      const go = calm ? 1 : 1 - 0.35 ** n;
+      hand.x += (drag.x - hand.x) * go; hand.y += (drag.y - 90 - hand.y) * go; hand.k += (1 - hand.k) * go;
+      c.save(); c.translate(hand.x, hand.y); c.scale(hand.k, hand.k);
+      c.fillStyle = 'rgba(0,0,0,.28)'; for (const [dx, dy] of t) rr(c, (dx - w / 2) * CELL + 3, (dy - h / 2) * CELL + 9, CELL - 2, CELL - 2, 8);
+      for (const [dx, dy] of t) tile(c, (dx - w / 2) * CELL, (dy - h / 2) * CELL, CELL, 1, colorOf(t));
+      c.restore();
+    } else hand = null;
+    fx.draw(c);
+    c.restore();
   };
   g.board = b;
   g.debug = () => ({ b, tray });

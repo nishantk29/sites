@@ -1,6 +1,6 @@
 # Design
 
-The whole site is a pitch. Day theme is mown grass, night theme is the same grass under floodlights. Charts are chalk drawn straight on it, with no boxes. Sections are mowing stripes: two greens in turn.
+The whole site is a pitch. Day theme is mown grass, night theme is the same grass under floodlights. Charts are chalk drawn straight on it, with no boxes. Chart sections are mowing stripes: two greens in turn. Lists of claims and the text pages sit off the pitch, on a pale green ground by day and a near black one at night.
 
 - **One standout moment**: the goal-line camera. Ball short of the line is no, on it is it depends, over it is yes. The ball's place comes from the answer, and always agrees with the word.
 - **Colour**: green, white, and one orange winter ball. Orange marks the thing the claim is about and nothing else.

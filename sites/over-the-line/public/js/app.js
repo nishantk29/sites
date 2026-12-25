@@ -47,7 +47,7 @@ async function show(q, { roll = true } = {}) {
 }
 
 function body() {
-  const { a } = last, ctx = { N: engine.N, L: engine.L }, short = opt.detail === 1, bands = [], band = (kind, ...kids) => bands.push(make('section', 'band', make('div', `in band__in ${kind}`, ...kids)));
+  const { a } = last, ctx = { N: engine.N, L: engine.L }, short = opt.detail === 1, bands = [], band = (kind, ...kids) => bands.push(make('section', kind === 'off' ? 'off' : 'band', make('div', `in band__in ${kind === 'off' ? '' : kind}`, ...kids)));
   const charts = a.charts.slice(0, short ? 1 : opt.detail === 2 ? 3 : 9), facts = a.facts.filter((f) => f[0] <= opt.detail);
   const notes = make('div', 'stack');
   if (facts.length) notes.append(make('ul', 'facts', ...facts.map((f) => make('li', '', f[1]))));
@@ -56,7 +56,7 @@ function body() {
   for (let i = 1; i < charts.length; i += 2) band(charts[i + 1] ? 'band__in--two' : '', ...charts.slice(i, i + 2).map((c) => figure(c, ctx, opt)));
   const words = opt.football < 3 ? a.terms.filter(has) : [];
   if (words.length && (opt.football === 1 || opt.detail > 1)) band('', make('div', 'stack', make('h2', '', 'In plain words'), make('div', 'words', ...words.map(term))));
-  band('', make('div', 'stack', make('h2', '', 'Check another'), make('ul', 'claims claims--big', ...a.tries.map((t) => make('li', '', Object.assign(make('a', '', t), { href: link(t) }))))));
+  band('off', make('div', 'stack', make('h2', '', 'Check another'), make('ul', 'claims claims--big', ...a.tries.map((t) => make('li', '', Object.assign(make('a', '', t), { href: link(t) }))))));
   $('#body').replaceChildren(...bands);
 }
 
