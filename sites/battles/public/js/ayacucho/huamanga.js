@@ -44,7 +44,7 @@ function layGround() {
     const t1 = noise2(x * 0.06, z * 0.06), t2 = noise2(x * 0.17 + 4, z * 0.17);
     if (grow && (dn < 1.9 || ds < 2.1)) { wash = WATER; amount = Math.min(0.95, 1.5 * (1 - Math.min(dn, ds) / 2.1) + 0.15); }
     else if (onPlain(x, z)) { wash = mixc(mixc(GRASS, STRAW, ss(0.5, 0.8, t1)), MEADOW, ss(0.55, 0.85, t2) * 0.65); amount = 0.78 + 0.12 * rand(); if (gullyReach(z) > 0.5 && Math.abs(x - gullyX(z)) < 2.2) { wash = EARTH; amount = 0.85; } }
-    else if (m > 0.02) { wash = mixc(ROCK, STRAW, ss(0.2, 0.0, m) * 0.7); amount = Math.min(0.6, 0.5 - m * 0.42 + 0.12) * (0.7 + 0.3 * rand()); }
+    else if (m > 0.02) { wash = mixc(ROCK, STRAW, ss(0.2, 0.0, m) * 0.7); amount = (0.8 - m * 0.3) * (0.75 + 0.25 * rand()); }
     else { wash = EARTH; amount = 0.62; }
     verts.push(x, h, z, n[0] / l, n[1] / l, n[2] / l, wash[0], wash[1], wash[2], amount, 0, hollow);
   }
@@ -404,6 +404,16 @@ export function create(canvas, army) {
     add('officer', 0.5, -0.2); add('drummer', 0.36, 1.12);
     if (u.flag) add('ensign', 0.5, 0.04);
   }
+  // A battalion fought in a long line three ranks deep, not in a square. The same men are laid out again inside the
+  // footprint the history gives the unit: long ranks with a gap at the colour, a few files not quite closed up.
+  for (const u of army) {
+    if (u.kind !== 'foot' || u.figures.length < 12) continue;
+    const n = u.figures.length, cols = Math.ceil(n / 3);
+    u.figures.forEach((f, i) => {
+      const rank = i % 3, col = Math.floor(i / 3), across = (col + 0.5 + (rank === 1 ? 0.3 : 0)) / cols;
+      f.u = 0.5 + (across - 0.5) * 1.16 + (across > 0.5 ? 0.035 : -0.035); f.v = 0.3 + rank * 0.2 + (f.luck - 0.5) * 0.05;
+    });
+  }
   for (const u of army) u.all = u.extras.length ? u.figures.concat(u.extras) : u.figures;
   const paths = army.map((u) => pathTable(u.keys, DURATION));
 
@@ -439,6 +449,11 @@ export function create(canvas, army) {
     const c = FOLK[i % FOLK.length], x = -66 + (i % 2) * 1.6, z = -9 + i * 2.5;
     crowd.push({ kind: i % 3 === 2 ? 'woman' : 'villager', still: [x, z, -1.57 + (dice() - 0.5) * 0.6], speed: 0, size: i % 3 === 2 ? 0.92 : 0.95, coat: rgb(c[0]), trim: rgb(c[1]), phase: dice() * 6.283, at: 0 });
   }
+  // Sucre's staff wait behind the line; at the end Canterac rides down from the mountain with a few officers to the tent.
+  const BLUE = rgb('#1d3a8c'), RED = rgb('#a8231f'), LACE = rgb('#d2a23a');
+  const rider = (from, to, t0, t1, coat, size = 1.22) => crowd.push({ kind: 'general', ride: { from, to, t0, t1 }, speed: 0, size, coat, trim: LACE, phase: dice() * 6.283, at: 0 });
+  rider([-16.5, -0.6], [-16.5, -0.6], 0, 1, BLUE); rider([-17.5, 3.4], [-17.5, 3.4], 0, 1, BLUE); rider([-15.6, 5.6], [-15.6, 5.6], 0, 1, BLUE, 1.15);
+  rider([58, 3], [38.5, 4.2], 84, 97, RED, 1.3); rider([60, 1.5], [40.5, 2.6], 84.6, 97.5, RED); rider([61, 4.5], [41, 5.6], 85, 98, RED); rider([62.5, 2.5], [42.8, 4], 85.5, 98.4, RED, 1.15);
   const kindOfCrowd = (k) => crowd.filter((c) => c.kind === k).length;
 
   const count = (kind) => army.filter((u) => u.kind === kind).reduce((n, u) => n + u.figures.length, 0);
@@ -453,7 +468,7 @@ export function create(canvas, army) {
     ensign: near(footSoldier('ensign'), lowSoldier(), extrasOf('ensign')),
     lancer: near(mount({ arm: 'lance' }), lowMount({ arm: 'lance' }), count('lancer')),
     horse: near(mount(), lowMount(), count('horse')),
-    general: near(mount({ hat: 'bicorne' }), lowMount(), count('general')),
+    general: near(mount({ hat: 'bicorne' }), lowMount(), count('general') + 9),
     gun: batch(fieldGun(), count('gun')),
     mule: batch(mount({ rider: false, pack: true }), kindOfCrowd('mule')),
     llama: batch(mount({ rider: false, llama: true }), kindOfCrowd('llama')),
@@ -493,7 +508,7 @@ export function create(canvas, army) {
   const rocks = scatter(110, (x, z) => noise2(x * 0.05 + 9, z * 0.05) > 0.55 || rand() < 0.15, (x, z) => [x, z, rand() * 6.3, 0.2 + rand() * 0.55, [0, 0, 0], 0.12]);
   const magueys = scatter(70, (x, z) => mountain(x, z) > 0.05 || noise2(x * 0.07, z * 0.07 + 5) > 0.62, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.6, rgb(rand() < 0.5 ? '#6f8f6a' : '#7e9a72'), 0.02]);
   const camp = [[60, -24], [63.5, -26], [66, -22.5], [61.5, -20.5], [60, 20], [63.5, 23], [66, 19], [62, 17], [-40, -30], [-36, -31], [-32, -30.5]];
-  const tents = camp.map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);
+  const tents = [...camp, [33.5, 7.5]].map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);
   const scenery = [
     fixed(house(false), [[19.2, -15.6, 0.3, 1.25], [-74, 12, 0.2, 1.5], [-77, 6, 1.4, 1.4], [-71, 19, -0.3, 1.4], [-77, 16.5, 0.9, 1.3], [-70.5, 6.5, 0.1, 1.3]]),
     fixed(house(true), [[-75.5, -4, 1.57, 1.6]]),
@@ -625,11 +640,11 @@ export function create(canvas, army) {
         if (fallen) {
           const h = fall(since), pr = (p.a * Math.PI) / 180;
           spin = Math.atan2(-Math.sin(pr), Math.cos(pr)) + f.jx * 1.2;
-          paint = 1 - smooth(Math.min(1, since / 1.6));
+          paint = 1 - 0.62 * smooth(Math.min(1, since / 1.6));    // worn, not bare: a fallen man is still a man in a coat
           const down = mounted ? h.tilt : (f.luck > 0.35 ? -h.tilt : h.tilt);
           tilt = down;
           axis = mounted ? Math.atan2(-Math.cos(pr), Math.sin(pr)) : spin + Math.PI;
-          a2[2] = h.bend; a2[0] = h.arms * 2.4; a2[3] = h.arms * 2.6; a1[3] = h.drop * 1.7;
+          a2[2] = h.bend * (1 - 0.8 * h.drop) + h.drop * 0.3 * f.luck; a2[0] = h.arms * 2.4 + h.drop * f.luck * 1.1; a2[3] = h.arms * 2.6 + h.drop * (1 - f.luck) * 0.9; a1[3] = h.drop * 1.7;
           y = -h.drop * 0.05;
           if (!foot && !mounted && kind !== 'gun') a2[2] = 0;
         } else {
@@ -691,10 +706,14 @@ export function create(canvas, army) {
     for (const c of crowd) {
       const b = kinds[c.kind], s = c.speed;
       let x, z, spin, a;
-      if (c.still) { [x, z, spin] = c.still; a = 0; }
+      if (c.ride) {
+        const { from, to, t0, t1 } = c.ride, u = smooth(Math.min(1, Math.max(0, (t - t0) / (t1 - t0))));
+        x = from[0] + (to[0] - from[0]) * u; z = from[1] + (to[1] - from[1]) * u; a = u > 0 && u < 1 ? 1 : 0;
+        spin = Math.atan2(-(to[0] - from[0] || 1), -(to[1] - from[1]));
+      } else if (c.still) { [x, z, spin] = c.still; a = 0; }
       else { const w = walkOn(c.path, clock * s + c.at); x = w[0]; z = w[1]; spin = w[2]; a = 1; }
       const cyc = c.kind === 'mule' || c.kind === 'llama' ? CYCLE.beast : CYCLE.foot;
-      const st = PI2 * ((clock * s + c.at) / cyc) + c.phase;
+      const st = PI2 * ((c.ride ? t * 1.6 * a : clock * s + c.at) / cyc) + c.phase;
       A1.fill(0); A2.fill(0);
       A1[0] = st; A1[1] = (c.kind === 'mule' || c.kind === 'llama' ? 0.55 : 0.38) * a; A1[2] = 0.3 * a;
       if (c.kind === 'woman' || c.kind === 'villager') A2[2] = 0;
@@ -767,14 +786,16 @@ export function create(canvas, army) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     const dark = (root.getAttribute('data-theme') || (darkMode.matches ? 'dark' : 'light')) === 'dark';
     const fog = dark ? [0.065, 0.05, 0.045] : [0.2, 0.155, 0.13];
-    gl.clearColor(fog[0], fog[1], fog[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    // Seen from the saddle there is a sky: the pale blue-white of a clear Andean morning, warming towards noon.
+    const sky = dark ? fog : [0.66 + 0.1 * k, 0.76 + 0.04 * k, 0.86];
+    gl.clearColor(sky[0], sky[1], sky[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadeTex);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, names);
     const lit = ({ prog, loc }) => {
       gl.useProgram(prog); gl.uniformMatrix4fv(loc.vp, false, viewProj); gl.uniformMatrix4fv(loc.lightVp, false, lightVp);
       gl.uniform3fv(loc.sun, sun); gl.uniform3fv(loc.eye, eye); gl.uniform1i(loc.shade, 0); gl.uniform1f(loc.night, dark ? 1 : 0);
     };
-    lit(P.ground); gl.uniform1i(P.ground.loc.names, 1); gl.uniform3fv(P.ground.loc.fog, fog);
+    lit(P.ground); gl.uniform1i(P.ground.loc.names, 1); gl.uniform3fv(P.ground.loc.fog, sky);
     gl.uniform4f(P.ground.loc.slab, SLAB.z0, SLAB.z1, SLAB.x0, SLAB.x1);
     gl.bindVertexArray(groundVao); gl.drawElements(gl.TRIANGLES, ground.index.length, gl.UNSIGNED_INT, 0);
     lit(P.figure); all.forEach(instanced);
