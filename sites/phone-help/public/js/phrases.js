@@ -4,6 +4,13 @@ const GAP = '\u200b';
 const TAIL = /^(?:[\p{P}\p{S}\s]+|[ぁ-ゖー]+|[ァ-ヶ]?ー+|[的了吗呢吧着过们]|[个次部种天秒分点岁件张条]|[つ回本台枚秒分時日年歳版型用的中後前上下側])$/u; // belongs to what stands before it
 const HEAD = /^(?:お|ご|この|その|どの|あの|ここ|そこ|どこ|もう|まだ|すぐ|さわ\p{L}*|すべ\p{L}*|やさし\p{L}*|あなた|ひとつ|ひとり|ほか|なく\p{L}*|いつ\p{L}*|だれ\p{L}*|できま\p{L}*|できれ\p{L}*|いくら|いちばん|まっすぐ|または)$/u; // hiragana that starts a phrase
 const OPEN = /[\p{Ps}\p{Pi}]$/u;
+// Korean particles follow the sound that a word ends in, and button names change with the phone: 설정을, but Wi-Fi를. The text has
+// both, 을(를), and this picks the one that fits. Names in Latin letters go by how they are usually read aloud in Korean.
+export function particle(word, both) {
+  const w = word.replace(/[^\p{L}\p{N}]+$/u, ''), end = w.at(-1) || '', code = end.charCodeAt(0) - 0xac00;
+  const last = code >= 0 && code < 11172 ? code % 28 : /[178]$|(l|le)$/i.test(w) ? 8 : /[036]$|[mn]$|ng$|(app|ap|ick|ack|ock|me)$/i.test(w) ? 1 : 0; // 0: a vowel, 8: ㄹ
+  return { '을(를)': last ? '을' : '를', '은(는)': last ? '은' : '는', '이(가)': last ? '이' : '가', '(이)라고': last ? '이라고' : '라고', '(으)로': last && last !== 8 ? '으로' : '로' }[both] || '';
+}
 const cutters = {};
 export function phrases(text, lang) {
   if (!globalThis.Intl?.Segmenter || text.length < 5) return text;
