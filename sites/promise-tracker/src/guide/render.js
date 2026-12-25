@@ -39,8 +39,16 @@ const REACHES = [
   ['washington', 'All the way to Washington', 'Congress or a federal agency has a part in these.'],
 ];
 
+// A date or an amount of money is never split across two lines. Scripts and tags are left as they are.
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const whole = (html) => html.split(/(<script[\s\S]*?<\/script>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
+  .replace(new RegExp(`(${MONTHS}) (\\d{1,2})(, )?(?=\\d{4})`, 'g'), (m, month, day, comma) => `${month}\u00a0${day}${comma ? ',\u00a0' : ''}`)
+  .replace(new RegExp(`(${MONTHS}) (\\d{1,4})\\b`, 'g'), '$1\u00a0$2')
+  .replace(/(\$[\d.,]+) (million|billion)/g, '$1\u00a0$2')
+  .replace(/City Hall/g, 'City\u00a0Hall'))).join('');
+
 const page = ({ title, description, path, body, current, river = true }) => layout({
-  ...GUIDE_SITE, title: path === '/' ? title : `${title} | ${GUIDE_NAME}`, description, body, current, canonical: `${ORIGIN}${path}`,
+  ...GUIDE_SITE, title: path === '/' ? title : `${title} | ${GUIDE_NAME}`, description, body: whole(body), current, canonical: `${ORIGIN}${path}`,
   og: { title, description, url: `${ORIGIN}${path}`, image: `${ORIGIN}/img/upstream.jpg`, alt: 'A blue river with red gates across yellow land.' },
   modules: river ? ['/guide.js'] : [],
 });
@@ -88,15 +96,13 @@ export function renderHome(guide) {
   const body = `<section class="up-hero" data-hero>
 <canvas class="up-river" aria-hidden="true"></canvas>
 <div class="up-wrap up-hero__in">
-  <div class="up-hero__words"><h1>The city runs downstream of someone</h1>
-    <p>A guide to who decides what in New York, and what the mayor’s plans would take. <b>Open the gates</b> to bring a plan down to your street.</p></div>
-  <button class="up-north" type="button" data-north hidden aria-pressed="false" aria-label="North"><svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 6l13 52-13-9-13 9z" fill="currentColor"/><path d="M25 80V64l14 16V64" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></button>
+  <div class="up-hero__words"><h1>Who has to say yes?</h1>
+    <p>The river is one of the mayor’s plans. Each red gate is someone who has to agree before it reaches you.</p></div>
+  <ul class="up-picks" aria-label="Pick a plan">${featured.map((id) => `<li><a href="/policies/${id}/" data-plan="${id}">${FEATURED[id]}</a></li>`).join('')}</ul>
   <div class="up-space"></div>
-  <ol class="up-gates" data-gates aria-label="Who has to agree">${first.route.map((r) => `<li>${esc(r.name)}, ${esc(r.place)}</li>`).join('')}</ol>
-  <div class="up-hero__foot">
-    <ul class="up-picks" aria-label="Try a plan">${featured.map((id) => `<li><a href="/policies/${id}/" data-plan="${id}">${FEATURED[id]}</a></li>`).join('')}</ul>
-    <div class="up-told" data-told role="status"><b>${esc(first.title)}</b><p>${esc(first.line)}</p></div>
-  </div>
+  <ol class="up-gates" data-gates aria-label="Who has to agree">${first.route.map((r) => `<li><span>${esc(r.name)}<small>${esc(r.place)}</small></span></li>`).join('')}</ol>
+  <p class="up-street" data-street><b>Your street</b><small>The plan arrives when every gate is open</small></p>
+  <div class="up-told" data-told role="status"><b>${esc(first.title)}</b><p>${esc(first.line)}</p></div>
 </div></section>
 <script type="application/json" id="plans-data">${JSON.stringify(plans).replace(/</g, '\\u003c')}</script>
 <div id="policies">${REACHES.map(([land, title, line]) => `<section class="up-reach" data-land="${land}"><div class="up-wrap"><div><h2>${title}</h2><p>${line}</p></div>
@@ -106,8 +112,12 @@ ${course('home', BANKS.map(([land, title, ids], i) => {
     const list = `<ul class="up-list">${ids.map((id) => guide.parts.find((p) => p.id === id)).map((p) => `<li class="up-links"><a href="/government/${p.id}/">${esc(p.title)}</a><p>${esc(p.line)}</p></li>`).join('')}</ul>`;
     const head = `<h3>${title}</h3>`;
     return i % 2 ? stretch(land, list, head, { beside: true, cls: ' up-bank up-bank--turned' }) : stretch(land, head, list, { beside: true, cls: ' up-bank' });
-  }).join(''))}`;
-  return page({ title: `${GUIDE_NAME}: who decides what in New York City`, description: 'How New York City is governed, and what each of the mayor’s policies would take.', path: '/', body, current: '/' });
+  }).join(''))}
+<section class="up-compass" data-compass hidden><div class="up-wrap">
+  <button class="up-north" type="button" data-north aria-pressed="false" aria-label="North"><svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 6l13 52-13-9-13 9z" fill="currentColor"/><path d="M25 80V64l14 16V64" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></button>
+  <p data-north-says role="status">Which way is north?</p>
+</div></section>`;
+  return page({ title: `${GUIDE_NAME}: who decides what in New York City`, description: 'A guide to who decides what in New York, and what the mayor’s plans would take.', path: '/', body, current: '/' });
 }
 
 const items = (cite, list) => `<ul class="up-list">${list.map((x) => `<li><p>${esc(x.text)}${cite.mark(x.s)}</p></li>`).join('')}</ul>`;
@@ -134,7 +144,7 @@ export function renderPolicy(guide, id) {
   };
   const body = [
     stretch(top, `${back('/#policies', 'All the plans')}<h1>${esc(meta.title)}</h1>`, `${lead(cite, d.what)}<p>${esc(d.line)}</p>`, { cls: ' up-top', beside: true }),
-    stretch(top, block('Who has to agree', '<p>From the furthest away to the closest.</p>'), '', { beside: true, cls: ' up-say' }),
+    stretch(top, block('Who has to agree', '<p>Each red gate is someone who has to say yes. They run from the furthest away to the closest.</p>'), '', { beside: true, cls: ' up-say' }),
     `<ol>${route.map(gate).join('')}</ol>`,
     LEAVE(land),
     stretch(land, '', block(`Where it stood on <time datetime="${esc(d.now.asOf)}">${esc(formatDate(d.now.asOf))}</time>`, lead(cite, d.now))),
@@ -156,7 +166,7 @@ export function renderPart(guide, id) {
   const cite = citer(d.sources);
   const land = landOf(id);
   const figure = d.figure ? `<p class="up-figure"><span class="up-big">${esc(d.figure.value)}</span> ${esc(d.figure.label)}${cite.mark(d.figure.s)}</p>` : '';
-  const steps = d.steps ? `${stretch(land, `<h2>${esc(d.steps.h)}</h2>`, '', { beside: true, cls: ' up-say' })}<ol>${d.steps.items.map((s, i) => `<li class="up-sec up-stop up-beside" data-gate data-zone="${land}"><div class="${i % 2 ? 'is-r' : 'is-l'}"><p class="up-when">${esc(s.when)}</p><h3>${esc(s.who)}</h3><p>${esc(s.text)}${cite.mark(s.s)}</p></div></li>`).join('')}</ol>` : '';
+  const steps = d.steps ? `${stretch(land, `<h2>${esc(d.steps.h)}</h2><p>Each red gate is a step. Someone has to act there before it goes further.</p>`, '', { beside: true, cls: ' up-say' })}<ol>${d.steps.items.map((s, i) => `<li class="up-sec up-stop up-beside" data-gate data-zone="${land}"><div class="${i % 2 ? 'is-r' : 'is-l'}"><p class="up-when">${esc(s.when)}</p><h3>${esc(s.who)}</h3><p>${esc(s.text)}${cite.mark(s.s)}</p></div></li>`).join('')}</ol>` : '';
   const blocks = d.sections.map((s) => block(esc(s.h), items(cite, s.items)));
   const plans = (d.policies || []).map((pid) => guide.policies.find((p) => p.id === pid)).filter((p) => p && guide.policyPages[p.id]);
   if (plans.length) blocks.push(block('Plans that depend on it', links(plans.map((p) => [`/policies/${p.id}/`, p.title]))));
@@ -182,7 +192,7 @@ export const renderAbout = () => textPage({
   sections: [
     ['Which sources', 'Laws, the City Charter and official reports come first. News reports are used for what someone said and for events with no official record.'],
     ['Dates', 'Each page shows the day it was checked. Anything likely to change is dated where it appears. An AI wrote these pages from the linked sources, so follow the link before you rely on a detail.'],
-    ['How to read the river', 'Each gate is a person or body that has to agree or has a job to do. They are placed by how far they are from you, from Washington down to your street. That is not always the order they act in.'],
+    ['How to read the river', 'The river is a plan on its way to you. A red gate is a person or body that has to agree or has a job to do, and an open gate means a yes. On the front page you open gates yourself to try it; that does not show what has happened. Gates are placed by how far they are from you, from Washington down to your street. That is not always the order they act in.'],
     ['Who runs this', 'This is an independent project. It is not affiliated with any government, campaign or party.'],
   ],
 });

@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (eleven since 2026-12-25)",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2289,6 +2289,15 @@
     },
     {
       "id": "R-256",
+      "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-257",
       "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
       "source": "owner ask 2026-12-25",
       "scope": "all",

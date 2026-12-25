@@ -117,7 +117,7 @@ export class River {
     Object.assign(this, { canvas, long, phase, measure, place, gates: [], zones: [{ land: 'city', to: 1e6 }], goal: 0, front: 0, off: 0, red: 0, redNow: 0, split: null, turn: null, slide: null, mouth: 1e6, share: 0.5, time: 20, stir: [0, 0, 0, 0], pool: 0, speed: 1, touched: performance.now(), on: true, raf: 0, last: 0 });
     const g = this.g = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
     this.p = g && program(g);
-    if (!this.p) this.lose();
+    if (!this.p) return this.lose();
     this.u = {};
     canvas.addEventListener('webglcontextlost', () => this.lose());
     new IntersectionObserver(([e]) => { this.on = e.isIntersecting; this.wake(); }).observe(canvas);
