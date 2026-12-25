@@ -26,7 +26,8 @@ function layGround() {
   const STRAW = rgb('#b3a24c'), MEADOW = rgb('#47672a');
   const mixc = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
   const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
-  const GRASS = rgb('#5e7a2c'), WATER = rgb('#1c6d8c'), ROCK = rgb('#7a5a6e'), EARTH = rgb('#b5762f');
+  const ICHU = rgb('#ab9850'), PUNA = rgb('#5d6b3a'), BANK = rgb('#5e4c44');
+  const GRASS = rgb('#5e7a2c'), WATER = rgb('#2a6a80'), ROCK = rgb('#7a5a6e'), EARTH = rgb('#b5762f');
   const rand = rng(1824);
   for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
     const x = SLAB.x0 + (i / nx) * (SLAB.x1 - SLAB.x0), z = SLAB.z0 + (j / nz) * (SLAB.z1 - SLAB.z0);
@@ -42,9 +43,19 @@ function layGround() {
     const dn = Math.abs(z - northZ(x)), ds = Math.abs(z - southZ(x));
     let wash = GRASS, amount = 0;
     const t1 = noise2(x * 0.06, z * 0.06), t2 = noise2(x * 0.17 + 4, z * 0.17);
-    if (grow && (dn < 1.9 || ds < 2.1)) { wash = WATER; amount = Math.min(0.95, 1.5 * (1 - Math.min(dn, ds) / 2.1) + 0.15); }
+    // A ravine is a cut of dark rock with a thread of water at the bottom, and only where it is deep: up on the
+    // mountain's flank it is a dry fold.
+    const deep = 1 - ss(30, 58, x), nearest = Math.min(dn, ds);
+    if (grow && nearest < 3.1 && deep > 0.05) {
+      if (nearest < 0.75 && deep > 0.4) { wash = mixc(WATER, [0.75, 0.86, 0.88], 0.35 * rand()); amount = 0.92; }
+      else { wash = mixc(BANK, EARTH, 0.25 * rand() + 0.3 * ss(1.6, 3.1, nearest)); amount = (0.82 - 0.2 * ss(2.2, 3.1, nearest)) * (0.4 + 0.6 * deep); }
+    }
     else if (onPlain(x, z)) { wash = mixc(mixc(GRASS, STRAW, ss(0.5, 0.8, t1)), MEADOW, ss(0.55, 0.85, t2) * 0.65); amount = 0.78 + 0.12 * rand(); if (gullyReach(z) > 0.5 && Math.abs(x - gullyX(z)) < 2.2) { wash = EARTH; amount = 0.85; } }
-    else if (m > 0.02) { wash = mixc(ROCK, STRAW, ss(0.2, 0.0, m) * 0.7); amount = (0.8 - m * 0.3) * (0.75 + 0.25 * rand()); }
+    else if (m > 0.02) {
+      // Condorcunca: ichu straw and puna green low down, bare violet-brown rock towards the crest.
+      wash = mixc(mixc(ICHU, PUNA, ss(0.45, 0.8, t2) * 0.7), ROCK, ss(0.12, 0.7, m + (t1 - 0.5) * 0.25));
+      amount = (0.86 - m * 0.22) * (0.78 + 0.22 * rand());
+    }
     else { wash = EARTH; amount = 0.62; }
     verts.push(x, h, z, n[0] / l, n[1] / l, n[2] / l, wash[0], wash[1], wash[2], amount, 0, hollow);
   }

@@ -18,7 +18,7 @@ export const VIEWS = [
   // Córdova: in front of the line as it comes on, the lancers on its flank.
   [44, 'voltigeros', 14, 0, -1.6, 3.1, 0.08], [50, 'voltigeros', 13.5, 1.5, -1.75, 3.1, 0.08], [56.6, 'voltigeros', 12, 3, -2.07, 3.2, 0.085],
   // After the cloth: behind Lara's reserve as it goes in, then by the house as Valdés's men run for the mountain.
-  [68, 'vargas', -17, 6, 1.95, 3.3, 0.09], [75, 'vargas', -15, 7, 1.9, 3.2, 0.085], [80, null, 2, -7, 1.75, 3.3, 0.09], [84, null, 5, -9, 1.7, 3.3, 0.085],
+  [68, 'vargas', -17, 6, 1.95, 3.3, 0.09], [75, 'vargas', -15, 7, 1.9, 3.2, 0.085], [80, null, 2, -7, 1.84, 3.3, 0.09], [84, null, 5, -9, 1.86, 3.3, 0.085],
   // The end: among the fallen, Canterac riding down to the tent, the mountain over all.
   [84, null, 20, 14, 1.3, 3.3, 0.1], [92, null, 26.8, 9, 1.47, 3.2, 0.09], [100, null, 28.4, 5, 1.62, 3.2, 0.08],
 ];
