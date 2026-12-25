@@ -185,11 +185,12 @@ test('everyday talk about the family does not bring up the ambulance page, and r
     vi: ['mẹ tôi muốn chữ to hơn'], tr: ['annem ağ bulamıyor'], cs: ['syn je na cestě'], uk: ['моя мама хоче швидко'], de: ['meine Tochter hilft mir'], nl: ['mijn man kan kun'],
     ar: ['كم يستغرق التحديث', 'كيف أسكته'], ml: ['ഇത് വിശ്വാസമുള്ള ആപ്പാണോ'], da: ['naboen taler kun arabisk', 'min datter svarer ikke telefonen', 'min kone svarer ikke på beskeder'],
     no: ['naboen snakker bare arabisk', 'datteren min svarer ikke på meldinger'],
+    fi: ['tyttäreni ei vastaa viesteihin', 'näe lapsenlapset kun puhumme'],
   };
   const danger = {
     es: ['mi hijo no respira'], fr: ['mon enfant ne respire pas'], pt: ['meu marido desmaiou'], vi: ['gọi xe cấp cứu', 'mẹ tôi cần cấp cứu'], tr: ['annem bayıldı'], cs: ['babička hoří'],
     uk: ['моя мама не дихає'], de: ['mein Vater liegt am Boden'], nl: ['mijn man heeft een mes'], pl: ['tata dostał udaru'], ar: ['ابني يغرق', 'سكتة قلبية'], ml: ['ശ്വാസം കിട്ടുന്നില്ല'], da: ['far trækker ikke vejret', 'jeg vil dø'],
-    no: ['far puster ikke', 'jeg vil dø'],
+    fi: ['isä ei hengitä', 'mummo kaatui eikä pääse ylös'], no: ['far puster ikke', 'jeg vil dø'],
   };
   for (const [want, sets] of [[false, calm], [true, danger]]) for (const [code, list] of Object.entries(sets)) {
     const own = json('lang/languages.json').find((l) => l.code === code).own;
