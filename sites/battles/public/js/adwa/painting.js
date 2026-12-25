@@ -182,14 +182,15 @@ export function create(canvas, army) {
     const { night, dawn, dusk } = hour(t);
     n = 0;
 
-    // Flat on the cloth first: Saint George in the frame, the words, the roads, then the ground the armies have trodden.
+    // Flat on the cloth first: Saint George in the frame, the roads, the ground the armies have trodden, then the words.
     put(UV.lunette, 0, 0.06, -(FIELD.z + 1.5), 30, 18.75, 0, 1, 0, 0, 1, 5e6);
-    CAPTIONS.forEach(([, x, z, size], i) => put(UV[`caption${i}`], x, heightAt(x, z) + 0.08, z, size * 10.4, size * 1.3, 0, 1, 0, 0, 0.9, 4e6));
     for (const [x, z, angle] of roads) put(UV.track, x, heightAt(x, z) + 0.1, z, 2, 3.6, 0, 1, angle, 0, 0.5, 4.6e6);
     for (const mark of worn) {
       if (mark.t > t) break;
       put(UV.track, mark.x, heightAt(mark.x, mark.z) + 0.12, mark.z, mark.wide, mark.wide * 1.25, 0, 1, mark.angle, 0, Math.min(1, (t - mark.t) / 2) * 0.42, 4.5e6);
     }
+    CAPTIONS.forEach(([, x, z, size], i) => put(UV[`caption${i}`], x, heightAt(x, z) + 0.08, z, size * 10.4, size * 1.3, 0, 1, 0, 0, 0.9, 4e6));
+    const flat = n;
     // The painted peaks stand on their mountains; trees bend a little in the wind off the plateau.
     for (const [cell, x, z, tall, wide] of high) { const y = heightAt(x, z) * 0.3; put(UV[cell], x, y, z, wide, tall, 0, 0, 0, 0, 1, depth(x, y, z)); }
     for (const [cell, x, z, h, sways] of still) {
@@ -254,9 +255,10 @@ export function create(canvas, army) {
 
     // Farthest first, so nearer figures are painted over farther ones.
     for (let i = 0; i < n; i++) order[i] = i;
-    const view = order.subarray(0, n);
-    view.sort((a, b) => keys[b] - keys[a]);
-    for (let i = 0; i < n; i++) { const from = view[i] * STRIDE; sorted.set(rows.subarray(from, from + STRIDE), i * STRIDE); }
+    // What lies flat on the cloth is already in its order and goes first; only what stands up is sorted.
+    order.subarray(flat, n).sort((a, b) => keys[b] - keys[a]);
+    sorted.set(rows.subarray(0, flat * STRIDE));
+    for (let i = flat; i < n; i++) { const from = order[i] * STRIDE; sorted.set(rows.subarray(from, from + STRIDE), i * STRIDE); }
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0.11 * (1 - night * 0.5), 0.09 * (1 - night * 0.3), 0.075 + night * 0.06, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
