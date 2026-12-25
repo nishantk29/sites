@@ -175,3 +175,4 @@ export function espresso(when, take, only = null) {
   draw(see.all([[0.52, -0.92, -0.46], [1.46, -0.92, -0.46]]), { w: 0.7 });
   return pen;
 }
+export { espresso as draw };

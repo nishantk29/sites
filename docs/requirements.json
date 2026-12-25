@@ -1836,6 +1836,15 @@
       "check": "sites/manuals/test/how.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-206",
+      "rule": "Manuals has an explainer for one kind of device at a time (washing machine, refrigerator, dishwasher, television first), each with an inked drawing that comes apart, plain words and sources",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/how.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
