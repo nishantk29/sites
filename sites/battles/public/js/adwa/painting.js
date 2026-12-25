@@ -122,26 +122,6 @@ function landMesh() {
   return { v, idx };
 }
 
-// Things that stand still: the town, churches, camps, trees, the words and Saint George. [cell, x, z, height, flat?]
-function scenery() {
-  const rand = rng(1888), out = [];
-  const [ax, az] = PLACES.adwa;
-  for (let i = 0; i < 16; i++) { const a = rand() * 6.28, r = 2 + rand() * 7; out.push(['hut', ax + Math.cos(a) * r * 0.8, az + Math.sin(a) * r, 2.6 + rand() * 0.6]); }
-  for (const [dx, dz] of [[0, -1], [-4, 6], [3, -8]]) out.push(['church', ax + dx, az + dz, 4.4]);
-  // Churches the accounts name: Enda Abba Garima, Enda Kidane Meret and Mariam Shavitu.
-  out.push(['church', -47, 36, 3.8], ['church', PLACES.endaKidaneMeret[0] - 2, PLACES.endaKidaneMeret[1] - 8, 3.8], ['church', PLACES.mariamShavitu[0] - 3, PLACES.mariamShavitu[1] + 1, 3.8]);
-  // The camps round the town; the emperor's tent was red.
-  out.push(['redTent', -68, 12, 4.2]);
-  for (const [cx, cz, n] of [[-66, 20, 9], [-70, -8, 8], [-58, 0, 7], [-57, 28, 5], [-68, 34, 5], [-57, -12, 5], [-63, -18, 4], [-69, -26, 5], [-52, -30, 5], [-41, -50, 3], [-66, 3, 4]]) {
-    for (let i = 0; i < n; i++) out.push(['tent', cx + (rand() - 0.5) * 9, cz + (rand() - 0.5) * 13, 2.5 + rand() * 0.5]);
-  }
-  for (let i = 0; i < 150 && out.length < 190; i++) {
-    const x = (rand() - 0.5) * 2 * (FIELD.x - 3), z = (rand() - 0.5) * 2 * (FIELD.z - 3), h = heightAt(x, z);
-    if (h > 0.8 && h < 6 || (h <= 0.8 && rand() < 0.22 && streamDistance(x, z) > 3)) out.push([rand() < 0.6 ? 'tree' : 'tree2', x, z, 3 + rand() * 1.4]);
-  }
-  return out;
-}
-
 const FOOT = [['rifle0', 0.14], ['rifle1', 0.28], ['rifle2', 0.4], ['stripe0', 0.5], ['stripe1', 0.6], ['stripe2', 0.7], ['spear0', 0.76],
   ['spear1', 0.82], ['spear2', 0.87], ['band0', 0.92], ['band1', 0.96], ['pennant', 0.985], ['chief1', 2]];
 const COURT = ['menelik', 'taytu', 'tabot', 'priest', 'priest', 'chief0', 'chief2', 'priest'];

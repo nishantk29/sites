@@ -2,19 +2,27 @@
 // Ethiopian church and history painting: flat colour, a firm black line, six colours (black, white, red, yellow,
 // green, blue), and large almond eyes. By that tradition's rule the Ethiopians face you with both eyes and the
 // enemy is shown side-on with one. These are our own figures, not copies of any one painting.
+import { paintProps } from './props.js';
+
 export const CELL = { w: 128, h: 192 };
-export const SHEET = { w: 2048, h: 1536 };
+export const SHEET = { w: 2048, h: 2048 };
 export const INK = '#1b1512', WHITE = '#f4ecd8', RED = '#b8291f', YELLOW = '#e8b530', GREEN = '#2f7a45', BLUE = '#27508f';
 const SKIN = ['#7a4a2e', '#8f5a38', '#693d26'], PALE = '#e6b796', KHAKI = '#cdb98a', WOOD = '#6b4423', STEEL = '#9a9a94';
 const HIDE = '#5a3a22', THATCH = '#c98a2b', BAY = '#8a4b2a', DARK = '#3a2a22';
 
+// Every soldier who can move is painted three times: standing, in mid-step (`_s`) and using his weapon (`_a`).
+const POSED = ['rifle0', 'rifle1', 'rifle2', 'stripe0', 'stripe1', 'stripe2', 'spear0', 'spear1', 'spear2', 'band0', 'band1',
+  'chief0', 'chief1', 'chief2', 'pennant', 'italian', 'askari', 'askari2'];
+const POSES = ['', '_s', '_a'];
 const NAMES = [
-  'rifle0', 'rifle1', 'rifle2', 'stripe0', 'stripe1', 'stripe2', 'spear0', 'spear1', 'spear2', 'band0', 'band1',
-  'chief0', 'chief1', 'chief2', 'pennant', 'menelik',
-  'taytu', 'priest', 'tabot', 'horse0', 'horse1', 'horse2', 'italian', 'italian2', 'officer', 'tricolore', 'askari',
-  'askari2', 'gun', 'smoke', 'hut', 'church',
-  'tent', 'redTent', 'tree', 'tree2',
+  ...POSED.flatMap((name) => POSES.map((pose) => name + pose)),
+  'horse0', 'horse0_s', 'horse1', 'horse1_s', 'horse2', 'horse2_s', 'officer', 'tricolore', 'menelik', 'taytu', 'priest', 'tabot',
+  'gun', 'smoke', 'dust', 'flash', 'hut', 'church', 'tent', 'redTent', 'tree', 'tree2', 'euphorbia', 'fire', 'woman', 'mule',
+  'zebu', 'bird', 'track',
 ];
+// Three rows of cells above the lunette and the captions, three below them, and the tall mountains at the foot.
+const slot = (i) => [(i % 16) * CELL.w, Math.floor(i / 16) < 3 ? Math.floor(i / 16) * CELL.h : 960 + (Math.floor(i / 16) - 3) * CELL.h];
+export const PEAK = { y: 1536, w: 256, h: 384, n: 3 };
 export const LUNETTE = { x: 0, y: 576, w: 512, h: 320 };
 const CAPTION = { x: 512, y: 576, w: 512, h: 64, cols: 3 };
 
@@ -22,9 +30,10 @@ const CAPTION = { x: 512, y: 576, w: 512, h: 64, cols: 3 };
 export function cells(captions) {
   const out = {};
   NAMES.forEach((name, i) => {
-    const x = (i % 16) * CELL.w, y = Math.floor(i / 16) * CELL.h;
+    const [x, y] = slot(i);
     out[name] = [x / SHEET.w, y / SHEET.h, (x + CELL.w) / SHEET.w, (y + CELL.h) / SHEET.h];
   });
+  for (let k = 0; k < PEAK.n; k++) out[`peak${k}`] = [(k * PEAK.w) / SHEET.w, PEAK.y / SHEET.h, ((k + 1) * PEAK.w) / SHEET.w, (PEAK.y + PEAK.h) / SHEET.h];
   out.lunette = [0, LUNETTE.y / SHEET.h, LUNETTE.w / SHEET.w, (LUNETTE.y + LUNETTE.h) / SHEET.h];
   captions.forEach((_, i) => {
     const x = CAPTION.x + (i % CAPTION.cols) * CAPTION.w, y = CAPTION.y + Math.floor(i / CAPTION.cols) * CAPTION.h;
@@ -65,8 +74,12 @@ export function paintSheet(canvas, captions, font) {
     c.moveTo(x + 12 * s, y - 5.5 * s); c.quadraticCurveTo(x + 6 * s, y - 9.5 * s, x + 1.4 * s, y - 5.5 * s); line(1.9 * s);
     path([[x - 4 * s, y + 12.6 * s], [x + 4 * s, y + 12.6 * s]], 2 * s);
   };
-  const feet = (x, skin) => { oval(x - 9, 181, 8, 4.2, skin, 2.4); oval(x + 9, 181, 8, 4.2, skin, 2.4); };
-  const trousers = (x) => { poly([[x - 15, 136], [x - 2, 136], [x - 4, 178], [x - 13, 178]], WHITE, 2.6); poly([[x + 2, 136], [x + 15, 136], [x + 13, 178], [x + 4, 178]], WHITE, 2.6); };
+  // Legs for the three poses: standing, one knee lifted in mid-step, and braced wide to shoot or strike.
+  const feet = (x, skin, pose = 0) => { const up = pose === 1 ? 13 : 0, wide = pose === 2 ? 8 : 0; oval(x - 9 - wide, 181 - up, 8, 4.2, skin, 2.4); oval(x + 9 + wide, 181, 8, 4.2, skin, 2.4); };
+  const trousers = (x, pose = 0) => {
+    const up = pose === 1 ? 13 : 0, wide = pose === 2 ? 7 : 0;
+    poly([[x - 15, 136], [x - 2, 136], [x - 4 - wide, 178 - up], [x - 13 - wide, 178 - up]], WHITE, 2.6); poly([[x + 2, 136], [x + 15, 136], [x + 13 + wide, 178], [x + 4 + wide, 178]], WHITE, 2.6);
+  };
   // The shamma, a white cotton wrap, with the fold that crosses the chest.
   const shamma = (x, border) => {
     poly([[x - 22, 74], [x + 22, 74], [x + 27, 144], [x - 27, 144]], WHITE);
@@ -78,39 +91,47 @@ export function paintSheet(canvas, captions, font) {
   const rifle = (x) => { stick([x - 2, 152], [x + 2, 58], WOOD, 4.4); stick([x + 2, 60], [x + 4, 26], STEEL, 2.6); };
   const spear = (x, top = 14) => { stick([x, 180], [x, top + 22], WOOD, 3); poly([[x, top], [x + 6, top + 16], [x, top + 26], [x - 6, top + 16]], STEEL, 2.2); };
   const hand = (x, y, skin) => oval(x, y, 5, 5, skin, 2.2);
+  // Weapons in use, all pointing to the left of the cell; the painter turns the cut-out to face the enemy.
+  const aimed = (x, skin) => { stick([x + 24, 97], [x - 30, 85], WOOD, 4.4); stick([x - 28, 85], [x - 58, 79], STEEL, 2.6); hand(x - 12, 89, skin); hand(x + 16, 96, skin); };
+  const thrust = (x, skin) => { stick([x + 42, 66], [x - 36, 30], WOOD, 3); poly([[x - 58, 18], [x - 40, 20], [x - 32, 32], [x - 44, 34]], STEEL, 2.2); hand(x + 14, 53, skin); };
+  const shotel = (x, skin) => { c.beginPath(); c.arc(x - 30, 44, 30, -2.5, 0.2); line(7); c.beginPath(); c.arc(x - 30, 44, 30, -2.5, 0.2); line(3.4, STEEL); hand(x - 2, 52, skin); };
   const at = (name, draw) => {
-    const i = NAMES.indexOf(name);
-    c.save(); c.translate((i % 16) * CELL.w, Math.floor(i / 16) * CELL.h);
+    const [sx, sy] = slot(NAMES.indexOf(name));
+    c.save(); c.translate(sx, sy);
     c.beginPath(); c.rect(2, 2, CELL.w - 4, CELL.h - 4); c.clip(); draw(); c.restore();
   };
 
   // --- Menelik's soldiers --------------------------------------------------------------------------------------
   const X = 64;
-  SKIN.forEach((skin, i) => {
-    at(`rifle${i}`, () => { trousers(X); feet(X, skin); shamma(X); shield(X + 27, 112); rifle(X - 28); hand(X - 27, 104, skin); face(X, 48, 1, skin); });
-    at(`stripe${i}`, () => { trousers(X); feet(X, skin); shamma(X, [RED, GREEN, RED][i]); rifle(X + 28); hand(X + 28, 104, skin); hand(X - 24, 110, skin); face(X, 48, 1, skin); });
-    at(`spear${i}`, () => { trousers(X); feet(X, skin); spear(X - 30); shamma(X); shield(X + 24, 110, 20); hand(X - 30, 100, skin); face(X, 48, 1, skin); });
-    // A lord: a headdress of lion's mane and a cape of coloured silk over the shamma.
-    at(`chief${i}`, () => {
-      trousers(X); feet(X, skin); shamma(X, YELLOW);
-      const cape = [RED, GREEN, BLUE][i];
-      poly([[X - 25, 72], [X + 25, 72], [X + 32, 122], [X + 12, 114], [X, 126], [X - 12, 114], [X - 32, 122]], cape);
-      for (let k = -3; k <= 3; k++) oval(X + k * 8, 80 + Math.abs(k) * 1.5, 2.2, 2.2, YELLOW, 0);
-      path([[X - 25, 72], [X, 92], [X + 25, 72]], 2.2);
-      rifle(X - 31); hand(X - 30, 106, skin); shield(X + 30, 120, 18);
-      const mane = [];
-      for (let k = 0; k < 26; k++) { const a = Math.PI + ((k / 25) * Math.PI), r = k % 2 ? 30 : 21; mane.push([X + Math.cos(a) * r, 46 + Math.sin(a) * r * 1.05]); }
-      poly([[X - 20, 50], ...mane, [X + 20, 50]], THATCH, 2.4);
-      face(X, 48, 1, skin, { band: cape });
+  POSES.forEach((suffix, pose) => {
+    const act = pose === 2;
+    SKIN.forEach((skin, i) => {
+      at(`rifle${i}${suffix}`, () => { trousers(X, pose); feet(X, skin, pose); shamma(X); shield(X + 27, 112); if (act) aimed(X, skin); else { rifle(X - 28); hand(X - 27, 104, skin); } face(X, 48, 1, skin); });
+      at(`stripe${i}${suffix}`, () => { trousers(X, pose); feet(X, skin, pose); shamma(X, [RED, GREEN, RED][i]); if (act) aimed(X, skin); else { rifle(X + 28); hand(X + 28, 104, skin); hand(X - 24, 110, skin); } face(X, 48, 1, skin); });
+      at(`spear${i}${suffix}`, () => { trousers(X, pose); feet(X, skin, pose); if (!act) spear(X - 30); shamma(X); shield(X + 24, 110, 20); if (act) thrust(X, skin); else hand(X - 30, 100, skin); face(X, 48, 1, skin); });
+      // A lord: a headdress of lion's mane and a cape of coloured silk over the shamma.
+      at(`chief${i}${suffix}`, () => {
+        trousers(X, pose); feet(X, skin, pose); shamma(X, YELLOW);
+        const cape = [RED, GREEN, BLUE][i];
+        poly([[X - 25, 72], [X + 25, 72], [X + 32, 122], [X + 12, 114], [X, 126], [X - 12, 114], [X - 32, 122]], cape);
+        for (let k = -3; k <= 3; k++) oval(X + k * 8, 80 + Math.abs(k) * 1.5, 2.2, 2.2, YELLOW, 0);
+        path([[X - 25, 72], [X, 92], [X + 25, 72]], 2.2);
+        if (act) shotel(X, skin); else { rifle(X - 31); hand(X - 30, 106, skin); }
+        shield(X + 30, 120, 18);
+        const mane = [];
+        for (let k = 0; k < 26; k++) { const a = Math.PI + ((k / 25) * Math.PI), r = k % 2 ? 30 : 21; mane.push([X + Math.cos(a) * r, 46 + Math.sin(a) * r * 1.05]); }
+        poly([[X - 20, 50], ...mane, [X + 20, 50]], THATCH, 2.4);
+        face(X, 48, 1, skin, { band: cape });
+      });
     });
-  });
-  [0, 1].forEach((i) => at(`band${i}`, () => { const skin = SKIN[i + 1]; trousers(X); feet(X, skin); shamma(X, i ? GREEN : null); rifle(X - 28); hand(X - 27, 104, skin); hand(X + 24, 110, skin); face(X, 48, 1, skin, { band: WHITE }); }));
-  // Three pennants on one staff. The single tricolour flag was only made in 1897, the year after the battle.
-  at('pennant', () => {
-    const skin = SKIN[0];
-    trousers(X); feet(X, skin); stick([X - 30, 180], [X - 30, 8], WOOD, 3);
-    [RED, YELLOW, GREEN].forEach((colour, k) => poly([[X - 28, 10 + k * 17], [X + 22, 17 + k * 17], [X - 28, 25 + k * 17]], colour, 2.4));
-    shamma(X, RED); hand(X - 30, 104, skin); face(X, 54, 0.96, skin);
+    [0, 1].forEach((i) => at(`band${i}${suffix}`, () => { const skin = SKIN[i + 1]; trousers(X, pose); feet(X, skin, pose); shamma(X, i ? GREEN : null); if (act) aimed(X, skin); else { rifle(X - 28); hand(X - 27, 104, skin); hand(X + 24, 110, skin); } face(X, 48, 1, skin, { band: WHITE }); }));
+    // Three pennants on one staff. The single tricolour flag was only made in 1897, the year after the battle.
+    at(`pennant${suffix}`, () => {
+      const skin = SKIN[0];
+      trousers(X, pose); feet(X, skin, pose); stick([X - 30, 180], [X - 30, 8], WOOD, 3);
+      [RED, YELLOW, GREEN].forEach((colour, k) => poly([[X - 28, 10 + k * 17], [X + 22, 17 + k * 17 + (act ? 5 : 0)], [X - 28, 25 + k * 17]], colour, 2.4));
+      shamma(X, RED); hand(X - 30, 104, skin); face(X, 54, 0.96, skin);
+    });
   });
 
   // --- the court -----------------------------------------------------------------------------------------------
@@ -177,13 +198,13 @@ export function paintSheet(canvas, captions, font) {
   at('tabot', () => priest(true));
 
   // --- horses, shown side-on as the painters showed them, facing left --------------------------------------------
-  const horse = (coat, cloth, y = 0) => {
+  const horse = (coat, cloth, y = 0, gathered = false) => {
     const dark = coat === WHITE ? '#cfc6b0' : INK;
     c.save(); c.translate(0, y);
-    for (const [a, b] of [[[44, 132], [30, 180]], [[84, 132], [96, 180]]]) { poly([[a[0] - 5, a[1]], [a[0] + 5, a[1]], [b[0] + 4, b[1]], [b[0] - 4, b[1]]], coat, 2.6); oval(b[0], b[1] + 2, 5.5, 3.6, INK, 0); }
+    for (const [a, b] of gathered ? [[[44, 132], [54, 176]], [[84, 132], [74, 178]]] : [[[44, 132], [30, 180]], [[84, 132], [96, 180]]]) { poly([[a[0] - 5, a[1]], [a[0] + 5, a[1]], [b[0] + 4, b[1]], [b[0] - 4, b[1]]], coat, 2.6); oval(b[0], b[1] + 2, 5.5, 3.6, INK, 0); }
     c.beginPath(); c.moveTo(104, 116); c.quadraticCurveTo(124, 120, 118, 158); c.quadraticCurveTo(110, 136, 100, 126); c.closePath(); fill(dark === INK ? INK : '#e6dcc4', 2.4);
     oval(66, 124, 40, 17, coat);
-    for (const [a, b] of [[[36, 132], [16, 172]], [[92, 132], [108, 176]]]) { poly([[a[0] - 5, a[1]], [a[0] + 6, a[1]], [b[0] + 4, b[1]], [b[0] - 4, b[1]]], coat, 2.6); oval(b[0], b[1] + 2, 5.5, 3.6, INK, 0); }
+    for (const [a, b] of gathered ? [[[36, 132], [42, 174]], [[92, 132], [86, 176]]] : [[[36, 132], [16, 172]], [[92, 132], [108, 176]]]) { poly([[a[0] - 5, a[1]], [a[0] + 6, a[1]], [b[0] + 4, b[1]], [b[0] - 4, b[1]]], coat, 2.6); oval(b[0], b[1] + 2, 5.5, 3.6, INK, 0); }
     poly([[30, 122], [22, 84], [38, 76], [54, 112]], coat);
     c.beginPath(); c.moveTo(38, 76); c.quadraticCurveTo(54, 86, 56, 112); c.lineTo(48, 110); c.quadraticCurveTo(46, 92, 34, 84); c.closePath(); fill(dark, 2);
     poly([[34, 72], [24, 70], [4, 96], [10, 104], [34, 92]], coat);
@@ -201,7 +222,7 @@ export function paintSheet(canvas, captions, font) {
     shield(42, 98, 15); hand(92, 96, skin); face(65, 42, 0.92, skin);
     void mount;
   };
-  [[BAY, RED], [WHITE, GREEN], [DARK, YELLOW]].forEach(([coat, cloth], i) => at(`horse${i}`, () => { horse(coat, cloth); rider(SKIN[i]); }));
+  [[BAY, RED], [WHITE, GREEN], [DARK, YELLOW]].forEach(([coat, cloth], i) => ['', '_s'].forEach((suffix, g) => at(`horse${i}${suffix}`, () => { horse(coat, cloth, g ? -5 : 0, !!g); rider(SKIN[i]); })));
 
   // --- Baratieri's soldiers, side-on, facing left -----------------------------------------------------------------
   // A head seen from the side: one eye.
@@ -214,11 +235,19 @@ export function paintSheet(canvas, captions, font) {
     if (moustache) { c.beginPath(); c.moveTo(x - 13, y + 8.5); c.quadraticCurveTo(x - 6, y + 5, x - 1, y + 10); c.quadraticCurveTo(x - 7, y + 9, x - 13, y + 8.5); c.fillStyle = INK; c.fill(); line(1.6); }
     else path([[x - 10, y + 10], [x - 5, y + 10]], 1.8);
   };
-  const levelled = (y = 0) => { stick([78, 104 + y], [22, 92 + y], WOOD, 4.2); stick([24, 92 + y], [4, 88 + y], STEEL, 2); };
-  const italian = (kind) => {
+  const levelled = () => { stick([78, 104], [22, 92], WOOD, 4.2); stick([24, 92], [4, 88], STEEL, 2); };
+  const sloped = () => { stick([56, 120], [76, 52], WOOD, 4.2); stick([75, 54], [82, 24], STEEL, 2); };
+  // Two legs seen from the side: together when he stands or shoots, apart in mid-step.
+  const sideLegs = (pose, cloth, shin, shoe) => {
+    for (const [hip, foot] of pose === 1 ? [[[70, 128], [80, 172]], [[59, 128], [46, 172]]] : [[[68, 128], [69, 172]], [[60, 128], [57, 172]]]) {
+      stick(hip, foot, cloth, 11);
+      if (shin) stick([(hip[0] + foot[0]) / 2, 152], foot, shin, 8);
+      oval(foot[0] - 4, 179, 10, 4.6, shoe, shoe === INK ? 0 : 2.4);
+    }
+  };
+  const italian = (kind, pose = 0) => {
     const coat = kind === 'officer' ? BLUE : KHAKI;
-    poly([[62, 126], [76, 126], [84, 170], [72, 170]], KHAKI, 2.6); poly([[52, 126], [66, 126], [54, 170], [42, 170]], KHAKI, 2.6);
-    poly([[72, 166], [85, 166], [87, 182], [68, 182]], INK, 0); poly([[42, 166], [55, 166], [53, 182], [34, 182]], INK, 0);
+    sideLegs(pose, KHAKI, null, INK);
     poly([[50, 74], [78, 72], [80, 130], [50, 130]], coat);
     c.beginPath(); c.rect(50, 116, 30, 6); fill(WOOD, 2);
     if (kind !== 'officer') stick([75, 76], [54, 122], BLUE, 6);
@@ -229,28 +258,28 @@ export function paintSheet(canvas, captions, font) {
     } else if (kind === 'officer') {
       stick([60, 86], [36, 70], coat, 8); oval(34, 68, 5, 5, PALE, 2.2); stick([34, 68], [16, 22], STEEL, 2.4);
       for (let k = 0; k < 4; k++) oval(56, 82 + k * 9, 1.8, 1.8, YELLOW, 0);
-    } else {
-      levelled(kind === 'italian2' ? -6 : 0); stick([62, 86], [40, 96 + (kind === 'italian2' ? -6 : 0)], coat, 8); oval(38, 96 + (kind === 'italian2' ? -6 : 0), 5, 5, PALE, 2.2);
-    }
+    } else if (pose === 2) { levelled(); stick([62, 86], [40, 96], coat, 8); oval(38, 96, 5, 5, PALE, 2.2); }
+    else { sloped(); stick([64, 86], [58, 114], coat, 8); oval(57, 117, 5, 5, PALE, 2.2); }
     profile(64, 54, PALE, true);
-    // The white cork helmet of the Africa service.
+    // The white cork helmet of the Africa service, with a feather at the side.
     c.beginPath(); c.moveTo(42, 50); c.lineTo(48, 46); c.quadraticCurveTo(50, 24, 66, 24); c.quadraticCurveTo(84, 26, 84, 48); c.lineTo(92, 56); c.lineTo(82, 54); c.lineTo(48, 50); c.closePath(); fill('#efe6cc', 2.6);
     path([[49, 47], [83, 49]], 1.8); oval(66, 22, 3, 3, '#efe6cc', 2); oval(76, 40, 3, 3, RED, 1.2);
+    c.beginPath(); c.moveTo(78, 40); c.quadraticCurveTo(96, 30, 94, 10); c.quadraticCurveTo(86, 22, 76, 36); c.closePath(); fill(INK, 0);
   };
-  ['italian', 'italian2', 'officer', 'tricolore'].forEach((kind) => at(kind, () => italian(kind)));
+  POSES.forEach((suffix, pose) => at(`italian${suffix}`, () => italian('italian', pose)));
+  ['officer', 'tricolore'].forEach((kind) => at(kind, () => italian(kind)));
   // An askari, an Eritrean soldier in Italian service: white uniform, red tarbush, a sash in his battalion's colour.
-  ['askari', 'askari2'].forEach((name, i) => at(name, () => {
+  ['askari', 'askari2'].forEach((name, i) => POSES.forEach((suffix, pose) => at(name + suffix, () => {
     const skin = SKIN[2 - i];
-    poly([[62, 126], [76, 126], [80, 152], [68, 152]], WHITE, 2.6); poly([[52, 126], [66, 126], [58, 152], [46, 152]], WHITE, 2.6);
-    poly([[70, 152], [79, 152], [82, 176], [74, 176]], skin, 2.4); poly([[47, 152], [57, 152], [52, 176], [43, 176]], skin, 2.4);
-    oval(74, 180, 9, 4.2, skin, 2.4); oval(44, 180, 9, 4.2, skin, 2.4);
+    sideLegs(pose, WHITE, skin, skin);
     poly([[50, 74], [78, 72], [80, 130], [50, 130]], WHITE);
     c.beginPath(); c.rect(50, 110, 30, 11); fill(i ? BLUE : RED, 2.2);
-    levelled(i ? -6 : 0); stick([62, 86], [40, 96 - (i ? 6 : 0)], WHITE, 8); oval(38, 96 - (i ? 6 : 0), 5, 5, skin, 2.2);
+    if (pose === 2) { levelled(); stick([62, 86], [40, 96], WHITE, 8); oval(38, 96, 5, 5, skin, 2.2); }
+    else { sloped(); stick([64, 86], [58, 114], WHITE, 8); oval(57, 117, 5, 5, skin, 2.2); }
     profile(64, 54, skin, false);
     poly([[52, 42], [56, 18], [78, 18], [80, 44]], RED, 2.6);
     path([[68, 18], [84, 24], [86, 40]], 2, BLUE); oval(86, 42, 3, 4, BLUE, 1.4);
-  }));
+  })));
   // A mountain gun, seen from the side.
   at('gun', () => {
     poly([[62, 150], [118, 176], [116, 182], [58, 158]], WOOD, 2.6);
@@ -298,6 +327,8 @@ export function paintSheet(canvas, captions, font) {
     oval(X, 84, 30, 40, '#246b3c');
     for (const [x, y] of [[-12, 70], [10, 62], [4, 92], [-8, 102], [14, 84]]) oval(X + x, y, 4, 5, '#4f9a5f', 0);
   });
+
+  paintProps(c, { at, poly, path, oval, stick, fill, line, face, horse, X });
 
   // --- Saint George, as he rides at the top of the Adwa paintings (the battle fell on his feast day) -----------
   c.save(); c.translate(LUNETTE.x, LUNETTE.y);
