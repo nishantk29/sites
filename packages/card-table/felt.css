@@ -108,9 +108,16 @@
 .ct-suit{display:block;width:clamp(15px,22cqi,28px);height:clamp(15px,22cqi,28px);fill:currentColor}
 .ct-art{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;pointer-events:none}
 .ct-hand .ct-face:not(.ct-face--open) .ct-art{display:none}
+/* A hand holds up to thirteen cards of one width, so arcHand names that width (inside the padding) once instead of the browser measuring each card. */
+.ct-hand .ct-card.ct-face{container-type:normal}
+.ct-hand .ct-face .ct-card__corner{width:max(24px,calc(var(--ct-w,48px) * .3))}
+.ct-hand .ct-suit{width:clamp(15px,calc(var(--ct-w,48px) * .22),28px);height:clamp(15px,calc(var(--ct-w,48px) * .22),28px)}
+.ct-hand--l .ct-face .ct-card__rank{font-size:28px}
+.ct-hand--xl .ct-face .ct-card__rank{font-size:40px}
 .fc-all{display:none}
 @container (min-width:60px){.fc-all{display:inline}.fc-one{display:none}}
 @container (max-width:44px){.fc-court{display:none}}
+.ct-hand--s .fc-court{display:none}
 .fc-a{fill:var(--fc-robe)}.fc-b{fill:var(--fc-trim)}.fc-s{fill:var(--fc-face)}.fc-k{fill:#1B1A17}
 .ct-sprite{position:absolute;width:0;height:0;overflow:hidden}
 

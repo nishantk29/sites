@@ -19,7 +19,7 @@ import { emblem } from './emblem.js';
 import { lastSetup, enterStarts } from './play.js';
 // Card motion (packages/card-table/motion.js). Kept apart from the imports above so card-drag (#326) merges cleanly.
 import { snapshot, play } from './card-table/motion.js';
-import { dress, arcHand, lifted, lift } from './card-table/faces.js';
+import { dress, arcHand, lifted, lift, repaint } from './card-table/faces.js';
 const LEVEL_WORD = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 const level = () => loadLevel('hearts');
 
@@ -289,12 +289,17 @@ function cardNode(card, { selected = false, state = '', onTap = null } = {}) {
 // Place the fan from the box's real width, on load and on every resize, so each card's exposed strip stays 44px or more
 // (wrapping onto more rows rather than squeezing). A lifted (selected) card must clear the row above it.
 const ROW_GAP = 16;
-function placeFan(box, nodes) {
-  const width = box.clientWidth;
+// The sizes the last hand was laid out with. A new hand starts from them, so it is right before the browser first draws it.
+let lastSizes = null;
+const measureFan = (box) => [box.clientWidth, ...['--ht-cw', '--ct-gap', '--ct-flat'].map((name) => parseFloat(getComputedStyle(box).getPropertyValue(name)))];
+function placeFan(box, nodes, sizes = measureFan(box)) {
+  const [width, cw, gap, flat] = sizes;
   if (!width) return;
-  const cw = parseFloat(getComputedStyle(box).getPropertyValue('--ht-cw')) || 72;
-  const gap = parseFloat(getComputedStyle(box).getPropertyValue('--ct-gap'));
-  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw, rowGap: Number.isNaN(gap) ? ROW_GAP : gap });
+  // Stop if nothing changed: a redraw asks twice, and laying the hand out again is the slow part.
+  if (box.dataset.fit === sizes.join()) return;
+  box.dataset.fit = sizes.join();
+  lastSizes = sizes;
+  const layout = fanLayout({ count: nodes.length, width, cardWidth: cw || 72, rowGap: Number.isNaN(gap) ? ROW_GAP : gap });
   box.style.height = `${layout.height}px`;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
@@ -302,7 +307,7 @@ function placeFan(box, nodes) {
     const inset = (width - (row.at(-1).x - row[0].x + layout.cardWidth)) / 2 - row[0].x;
     Object.assign(node.style, { left: `${p.x + inset}px`, top: `${p.y}px`, width: `${layout.cardWidth}px`, height: `${layout.cardHeight}px`, zIndex: String(i + 1) });
   });
-  arcHand(box, nodes, layout);
+  arcHand(box, nodes, layout, flat === 1);
 }
 
 // mode 'pass' lets up to three cards be picked; mode 'play' picks one. resting draws the hand with no taps.
@@ -332,6 +337,7 @@ function handFan(seat, { resting, pick, legal }) {
     }));
   }
   if (resting) nodes.forEach((n) => n.removeAttribute('aria-pressed'));
+  if (lastSizes) placeFan(box, nodes, lastSizes);
   new ResizeObserver(() => placeFan(box, nodes)).observe(box);
   queueMicrotask(() => placeFan(box, nodes));
   return box;
@@ -589,6 +595,7 @@ function roomNext(over) {
 
 // ---------- routing ----------
 
+let drawn = null; // the position now on the page
 function show(name) {
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
   const build = name === 'table' && session ? screens.table : screens[name] ?? screens.home;
@@ -596,7 +603,11 @@ function show(name) {
   if (session) session.motion = null;
   const snap = snapshot(app);
   const up = lifted(app);
-  app.replaceChildren(build());
+  const next = build();
+  // The same position drawn again (a card picked up or put down) keeps its table and hand on the page.
+  const same = name === 'table' && session && !hints && drawn === session.game && repaint(app.firstElementChild, next);
+  if (!same) app.replaceChildren(next);
+  drawn = name === 'table' && session ? session.game : null;
   const main = app.querySelector('main');
   if (main) main.setAttribute('tabindex', '-1');
   play(app, snap, hints);
