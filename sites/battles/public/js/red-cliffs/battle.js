@@ -23,7 +23,7 @@ export const CHAPTERS = [
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
   from: 60, to: 74, scale: '16,000 to 22,000',
-  says: 'Red lines are Cao Cao’s ships in the dark. Gold is what the fire has reached. It runs from ship to ship because they are moored bow to stern.',
+  says: 'This picture is carved lacquer, so every ship is a red line. The long row is Cao Cao’s fleet. Gold is what the fire has reached. It runs from ship to ship because they are moored bow to stern.',
 };
 
 // The battle clock runs slower while the fire ships strike and the first hulls catch.

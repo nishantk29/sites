@@ -13,7 +13,8 @@
    "The old end",
    "This stop opened on November 26, 1904. The line’s first terminal was a little to the north, at 180th Street-Bronx Park. Trains no longer go there. The empty trackways that led to it are still in place, just past the platforms.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ],
   [
@@ -37,6 +38,10 @@
   "art": [
    "MTA Arts & Design, Animal Tracks",
    "https://mta.info/agency/arts-design/collection/animal-tracks"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "https://nycsubway.org/wiki/IRT_White_Plains_Road_Line"
   ]
  }
 }

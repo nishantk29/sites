@@ -12,7 +12,8 @@
    "Room for another track",
    "The station opened on July 1, 1937. Look across from the platform and you will see space between the two tracks for a third one. The city left room for it as part of a bigger subway plan that was never built.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ],
   [
@@ -31,6 +32,10 @@
   "wiki": [
    "Wikipedia, Classon Avenue station",
    "https://en.wikipedia.org/wiki/Classon_Avenue_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, IND Crosstown Line",
+   "https://nycsubway.org/wiki/IND_Crosstown_Line"
   ]
  }
 }

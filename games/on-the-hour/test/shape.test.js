@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import test from 'node:test';
+import { LEVELS } from '../public/js/levels/index.js';
 
 const read = (p) => readFileSync(p, 'utf8');
 
@@ -11,12 +12,11 @@ test('the 404 sends people home', () => {
   assert.match(page, /All the games on Game Night/);
 });
 
-test('follows the system colour scheme with no toggle', () => {
+test('follows the device, and the menu switch can override it', () => {
   const css = read('public/styles.css');
-  const all = `${read('public/index.html')}\n${read('public/js/app.js')}\n${css}`;
   assert.match(css, /prefers-color-scheme:\s*dark/);
-  assert.match(read('public/index.html'), /color-scheme" content="light dark"/);
-  assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  for (const page of ['index', 'help', '404', 'credits']) assert.match(read(`public/${page}.html`), /<!-- gk-theme \{\} -->/, page);
 });
 
 test('uses the family kit and ships Geist', () => {
@@ -39,10 +39,17 @@ test('deploy is blocked until the tests pass', () => {
 test('wears the kit top bar and footer, and builds home from the kit template', () => {
   for (const page of ['public/index.html', 'public/help.html', 'public/404.html']) {
     const html = read(page);
-    assert.match(html, /<!-- gk-header \{"name":"[^"]+"\} -->/, page);
-    assert.match(html, /<!-- gk-footer \{\} -->/, page);
+    assert.match(html, /<!-- gk-header \{"name":"On the Hour","menu":true\} -->/, page);
+    assert.match(html, /<!-- gk-footer \{"sites":true\} -->/, page);
     assert.doesNotMatch(html, /All games/, page);
   }
   assert.match(read('public/js/app.js'), /homeHtml\(\{/);
-  for (const fn of ['savedGame', 'backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
+  assert.match(read('public/js/progress.js'), /\bsavedGame\(/);
+  for (const fn of ['backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
+});
+
+test('nothing in the page is fetched from anywhere else, and every level has its picture', () => {
+  for (const f of readdirSync('public/js', { recursive: true }).filter((n) => n.endsWith('.js'))) assert.doesNotMatch(read(`public/js/${f}`), /https?:\/\/(?!sites\.|gamenight\.)|XMLHttpRequest|sendBeacon/, f);
+  for (const f of LEVELS) assert.ok(statSync(`public/art/${f.id}.webp`).size < 80 * 1024, f.id);
+  assert.ok(statSync('public/art/table.webp').size < 90 * 1024);
 });

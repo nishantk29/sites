@@ -1,7 +1,7 @@
 {
   "hub": [
     {
-      "order": 300,
+      "order": 310,
       "id": "onthehour",
       "visible": false,
       "kind": "game",

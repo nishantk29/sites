@@ -14,7 +14,8 @@
    "The missing armory",
    "The first armory on the corner was built in 1892 and burned down ten years later. A second was finished about a year after the subway opened. It is gone too, and an office tower at 3 Park Avenue stands there. The eagles are still in their first places.",
    [
-    "fny"
+    "fny",
+    "nycsw"
    ]
   ],
   [
@@ -41,6 +42,10 @@
   "art": [
    "MTA Arts & Design, Lariat Seat Loops",
    "https://mta.info/agency/arts-design/collection/lariat-seat-loops"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT East Side Line",
+   "https://nycsubway.org/wiki/IRT_East_Side_Line"
   ]
  }
 }

@@ -321,14 +321,25 @@ window.GAMES = [
     mark: '<path d="M6 11c13 10 23 10 36 0" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path d="M20 18h8v6h-8z"/><path d="M24 23c7 0 10.500 5 10.500 9.800S30.500 42 24 42s-10.500-4.500-10.500-9.200S17 23 24 23z"/>'
   },
   {
+    id: "beeswax", visible: false, kind: "game",
+    name: "Beeswax",
+    href: "https://beeswax.hatethespurs.com",
+    players: "1-4 players", min: 1, max: 4,
+    situations: ["on-the-go", "living-room"], styles: ["one-phone", "own-phones"],
+    tag: "Polish the museum before it opens. The exhibits would rather you didn’t.",
+    about: "A chase through fifteen museum floors at night. Every tile you cross takes a shine, and the suit of armour is not happy about it. Play alone, share a laptop, or steer from your own phones with the museum on a TV.",
+    color: "#143B33", ink: "#F6F1E2",
+    mark: '<path d="M22 6 38 15.500v18L22 43 6 33.500v-18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z"/>'
+  },
+  {
     id: "onthehour", visible: false, kind: "game",
     name: "On the Hour",
     href: "https://onthehour.hatethespurs.com",
-    players: "2-8 players", min: 2, max: 8,
-    situations: ["living-room"], styles: ["one-phone"],
+    players: "1 player", min: 1, max: 1,
+    situations: ["on-the-go"], styles: ["one-phone"],
     tag: "Run the right time across the city.",
-    about: "Run the right time across the city.",
-    color: "#C8472B", ink: "#111113",
-    mark: '<circle cx="24" cy="24" r="16"/>'
+    about: "A running game. Bas carries the one watch that is right across the city, from one in the morning until noon, over rooftops, rails and carts. Twelve levels, one for each hour.",
+    color: "#1E2B42", ink: "#FFF6E0",
+    mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
   }
 ];

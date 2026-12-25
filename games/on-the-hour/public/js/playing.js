@@ -154,6 +154,6 @@ export function makePlay({ level: L, line, from, next, ending = '', progress, so
     for (const e of edges) e.inert = false; canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
   }
   // For the browser checks (?bench): take n steps by hand, or read how long each picture took.
-  const hand = { get s() { return s; }, get state() { return state; }, gaps, work, ratio: () => ratio, step(n, draw = true) { for (let i = 0; i < n && (state === 'play' || state === 'won'); i++) { advance(); time += 1 / 60; } if (draw) paint(1, n); } };
+  const hand = { level: L, get s() { return s; }, get state() { return state; }, gaps, work, ratio: () => ratio, step(n, draw = true) { for (let i = 0; i < n && (state === 'play' || state === 'won'); i++) { advance(); time += 1 / 60; } if (draw) paint(1, n); } };
   return { root, bar, start, close, pause, hand, busy: () => state === 'play' || state === 'paused' };
 }

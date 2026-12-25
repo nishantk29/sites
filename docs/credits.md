@@ -11,7 +11,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/imposter-night`
 - `games/odd-card`
 - `games/odd-one-out`
-- `games/on-the-hour`
 - `games/spark`
 - `games/table-questions`
 - `sites/nyc-trains`
@@ -30,6 +29,20 @@ Reused code, fonts and data:
 - [cannon-es (lets the pieces fall and roll)](https://github.com/pmndrs/cannon-es), MIT. Files: `public/js/pieces.js`, `public/js/pieces-licences.txt`
 
 Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page.
+
+## Beeswax
+
+`games/beeswax`
+
+Inspired by:
+
+- Maze chase arcade games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
 ## Bluff Dice
 
@@ -354,13 +367,13 @@ Placeholder: the folder has only a README, with no game code yet.
 
 Inspired by:
 
-- None recorded.
+- Side-scrolling running games (game)
 
 Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940.
 
 ## Rooftops
 

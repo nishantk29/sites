@@ -13,7 +13,8 @@
    "Signs under signs",
    "Look for the letters MH in the mosaic band on the walls. They stand for Mott Haven. The bigger tile signs were painted over with a new name and later hidden behind black plates. When the station was renovated in the late 2010s, most of the old signs came back.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ],
   [
@@ -36,6 +37,10 @@
   "art": [
    "MTA Arts & Design, Day Into Night Into Day",
    "https://mta.info/agency/arts-design/collection/day-into-night-into-day"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Woodlawn Line",
+   "https://nycsubway.org/wiki/IRT_Woodlawn_Line"
   ]
  }
 }
