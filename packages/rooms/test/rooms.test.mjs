@@ -229,3 +229,10 @@ test('the lobby keeps the players on a small phone\'s first screen, as plain row
   const upright = css.slice(css.indexOf('(orientation:portrait)'));
   assert.match(upright, /\.rm-code \.rm-qr\{grid-column:2/, 'the QR is beside the code');
 });
+
+test('making or joining a room goes back to the top, so the lobby opens on its code and not part way down', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const js = await readFile(new URL('../public/rooms/views.js', import.meta.url), 'utf8');
+  assert.match(js, /toTop\(\); onSubmit\(n\)/);
+  assert.match(js, /toTop\(\);\s+onSubmit\(c, n\)/);
+});
