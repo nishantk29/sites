@@ -210,7 +210,7 @@ export function figure(chart, ctx, opt) {
   stage.addEventListener('pointermove', (e) => { if (now?.tips?.length > 1) find(e); });
   stage.addEventListener('pointerdown', (e) => { if (now?.tips?.length > 1) find(e); });
   stage.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d && now?.tips?.length > 1) { e.preventDefault(); point((at < 0 ? now.tips.length : at) + d); } });
-  new ResizeObserver(paint).observe(stage);
+  new ResizeObserver(() => requestAnimationFrame(paint)).observe(stage);
   fig.append(cap, stage, read, key, more);
   return fig;
 }

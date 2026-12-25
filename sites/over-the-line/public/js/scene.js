@@ -117,7 +117,7 @@ export function createScene(canvas) {
     canvas.addEventListener('keydown', (e) => { const s = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[e.key]; if (s) { e.preventDefault(); to(x + s); } });
     say();
   }
-  new ResizeObserver(size).observe(canvas);
+  new ResizeObserver(() => requestAnimationFrame(size)).observe(canvas);
   new MutationObserver(size).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', size);
   size();
