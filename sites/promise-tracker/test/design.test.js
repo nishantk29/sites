@@ -80,7 +80,7 @@ describe('house style', () => {
   it('keeps public/ small: fonts, licences, css, js, svg, and a few images', () => {
     const walk = (d) => readdirSync(d).filter((f) => !(d === join(ROOT, 'public') && f === 'data')).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
     const files = walk(join(ROOT, 'public'));
-    for (const f of files) expect(f).toMatch(/\.(css|js|svg|woff2|txt|md|lock|jpg|png)$/);
+    for (const f of files) expect(f).toMatch(/\.(css|js|svg|woff2|txt|md|lock|jpg|png)$|\/_headers$/);
     const total = files.reduce((n, f) => n + statSync(f).size, 0);
     expect(total).toBeLessThan(1024 * 1024);
   });

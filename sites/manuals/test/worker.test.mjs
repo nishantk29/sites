@@ -2,6 +2,9 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../src/generated/catalog.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { headersFor } from '../../../scripts/static-rules.mjs';
 import worker from '../src/worker.js';
 
 assert.ok(catalog.length > 0, 'the catalog is empty: add files under data/catalog and run npm run build');
@@ -340,4 +343,18 @@ test('the collection size is offered to the hub as JSON, and says so when the li
   assert.equal(res.headers.get('access-control-allow-origin'), '*');
   assert.match((await res.json()).words, new RegExp(`^${(1000 + catalog.length).toLocaleString('en-US')} manuals from \\d+ brands$`));
   assert.equal((await get('/count.json')).status, 503);
+});
+
+test('the files a page loads skip the Worker, so only the page counts toward the daily request limit', () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const first = JSON.parse(/"run_worker_first": (\[[^\]]*\])/.exec(readFileSync(`${root}wrangler.jsonc`, 'utf8'))[1]);
+  const files = readdirSync(`${root}public`, { withFileTypes: true }).filter((e) => !['_headers', '_redirects'].includes(e.name));
+  for (const e of files) assert.ok(first.includes(e.isDirectory() ? `!/${e.name}/*` : `!/${e.name}`), `add !/${e.name} to run_worker_first in wrangler.jsonc`);
+});
+
+test('files are sent with the same security headers as the pages', async () => {
+  const headers = headersFor(fileURLToPath(new URL('../public/', import.meta.url)));
+  const page = await get('/help');
+  assert.equal(Object.keys(headers).length, 5);
+  for (const [name, value] of Object.entries(headers)) assert.equal(page.headers.get(name), value, name);
 });

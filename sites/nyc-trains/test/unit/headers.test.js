@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { fileURLToPath } from 'node:url';
+import { headersFor } from '../../../../scripts/static-rules.mjs';
 import worker from '../../src/worker.js';
 import { CSP } from '../../src/lib/csp.js';
 import { tipText } from '../../public/tip.js';
@@ -30,6 +32,10 @@ describe('security headers', () => {
       expect(r.headers.get('cache-control')).toBe('no-cache');
       expect(await r.text()).toBe('<!doctype html>');
     }
+  });
+  it('are the same on the files, which are served without the Worker', () => {
+    const files = headersFor(fileURLToPath(new URL('../../public/', import.meta.url)));
+    expect(files).toEqual({ ...SECURITY, 'permissions-policy': 'camera=(), microphone=(), payment=()' });
   });
   it('pass a 304 through unchanged apart from the headers', async () => {
     const r = await get('/etag');
