@@ -1,0 +1,58 @@
+{
+ "id": "sub:F32",
+ "story": [
+  [
+   "Above the graves",
+   "This elevated station stands over Washington Cemetery. Streets cut the cemetery into five parts, each with its own gates, and the F train runs above McDonald Avenue between them. Rows of headstones can be seen from the platform.",
+   [
+    "wiki",
+    "cem",
+    "bk"
+   ]
+  ],
+  [
+   "22nd Avenue",
+   "The station opened at 3 a.m. on March 16, 1919, with the name 22nd Avenue-Bay Parkway. Three stations on different lines used that name for the same road. This one was the last of the three to drop 22nd Avenue from its signs.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Few riders",
+   "In 2022 this was the least used subway station in Brooklyn. It had 240,275 riders in the whole year. Of all the stations in the subway, only some in the Rockaways had fewer.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Under the sea",
+   "The colored glass on the platforms is Neptune’s Garden, made by Leslie Wayne in 2018. Its bright shapes are coral, and the blue and green ones are seaweed and ferns. The F train goes on from here to the beach at Coney Island.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Bay Parkway station",
+   "https://en.wikipedia.org/wiki/Bay_Parkway_station_(IND_Culver_Line)"
+  ],
+  "cem": [
+   "Wikipedia, Washington Cemetery",
+   "https://en.wikipedia.org/wiki/Washington_Cemetery_(Brooklyn)"
+  ],
+  "bk": [
+   "Bklynr, Graves' End",
+   "https://www.bklynr.com/graves-end"
+  ],
+  "fny": [
+   "Forgotten New York, Bay Parkway, 2024",
+   "https://forgotten-ny.com/2024/05/bay-parkway-bensonhurst"
+  ],
+  "art": [
+   "MTA Arts & Design, Neptune's Garden",
+   "https://mta.info/agency/arts-design/collection/neptunes-garden"
+  ]
+ }
+}

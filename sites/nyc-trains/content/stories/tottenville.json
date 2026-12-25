@@ -1,0 +1,37 @@
+{
+ "id": "sub:S09",
+ "story": [
+  [
+   "The end of the line",
+   "This is the southernmost railway station in New York State. The village took its name from the Totten family, who owned a lot of land here in the 1700s. Before that it had other names, including Unionville and Bentley Dock.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The ferry to New Jersey",
+   "Travelers between New York and Philadelphia once passed through Tottenville to catch a ferry. It crossed the Arthur Kill to Perth Amboy, New Jersey. The Outerbridge Crossing took away much of its business in 1928, but the boats ran until 1963.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The 1929 fire",
+   "The station burned down on September 3, 1929. The fire was blamed on a short circuit in the third rail. Five train cars were being stored nearby. Trains are still parked here today, on three tracks east of the platform.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Tottenville station",
+   "https://en.wikipedia.org/wiki/Tottenville_station"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 6",
+   "https://forgotten-ny.com/?p=25065"
+  ]
+ }
+}

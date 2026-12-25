@@ -1,0 +1,67 @@
+{
+ "id": "sub:H12",
+ "story": [
+  [
+   "Holland",
+   "This stop is also called Holland, which was the name of a family. Michael Holland bought land here in 1857 and built a boarding house. He died in 1859. His widow, Fanny, ran the business for many years and grew rich selling and renting land.",
+   [
+    "rb",
+    "sey",
+    "nysub"
+   ]
+  ],
+  [
+   "A station for a hotel",
+   "The railroad across Jamaica Bay needed places to stop, and the Hollands gave it land for a station. It opened in 1880, down at street level. The hotel burned in April 1883 and was soon rebuilt. The tracks were raised onto a viaduct in 1942.",
+   [
+    "bel",
+    "fny",
+    "sey"
+   ]
+  ],
+  [
+   "The surfers' beach",
+   "In April 2005 the city set aside part of the beach near here for surfing only. It ran between 87th and 91st Streets and was the first surfing beach in New York City.",
+   [
+    "qns"
+   ]
+  ],
+  [
+   "Inside a wave",
+   "The glass panels by Michael Miller, from 2011, are about surfing. Their bright colors are like surf posters and album covers of the 1960s. Some show the shore as it looks from inside a wave.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "rb": [
+   "Wikipedia, Rockaway Beach",
+   "https://en.wikipedia.org/wiki/Rockaway_Beach,_Queens"
+  ],
+  "sey": [
+   "Vincent Seyfried, The Long Island Rail Road, Volume 5",
+   "http://www.trainsarefun.com/lirr/Seyfried/LIRR_Volume-5_Seyfried_Queens-Borough-Library.pdf"
+  ],
+  "nysub": [
+   "nycsubway.org, IND Rockaway Line",
+   "https://www.nycsubway.org/wiki/IND_Rockaway_Line"
+  ],
+  "bel": [
+   "Bellot's History of the Rockaways, 1917",
+   "https://ia800102.us.archive.org/31/items/cu31924028832941/cu31924028832941.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, Rockaway Freeway, 2018",
+   "https://forgotten-ny.com/2018/05/rockaway-freeway-queens"
+  ],
+  "qns": [
+   "QNS, City opens surfing beach, April 2005",
+   "https://qns.com/2005/04/city-opens-surfing-beach-for-wave-riders-in-rockaways"
+  ],
+  "art": [
+   "MTA Arts & Design, Surf Station 90",
+   "https://mta.info/agency/arts-design/collection/surf-station-90"
+  ]
+ }
+}

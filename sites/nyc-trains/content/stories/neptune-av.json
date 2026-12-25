@@ -1,0 +1,45 @@
+{
+ "id": "sub:F39",
+ "story": [
+  [
+   "Van Sicklen",
+   "Until 1995 this station was called Van Sicklen. The name made little sense on a map, because Van Sicklen Street is nowhere near. It was named for a Dutch family that had property here. Their old house was still standing nearby when the station went up in 1920.",
+   [
+    "fny",
+    "change"
+   ]
+  ],
+  [
+   "The last stop to open",
+   "Neptune Avenue opened on May 1, 1920, a year after most of the stations on this line. It is an odd one too. It has a single narrow platform between two tracks, and a set of doors halfway down the stairs.",
+   [
+    "subway"
+   ]
+  ],
+  [
+   "Trees, sky, Cyclone",
+   "The colored glass by Michael Krondl works like a short film for riders heading to Coney Island. It begins with leaves from nearby trees, moves to clouds, and ends with the Cyclone roller coaster. He made it in 2004 and called it Looking Up.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Van Sicklens, 2022",
+   "https://forgotten-ny.com/2022/10/van-sicklens-of-kings-county"
+  ],
+  "change": [
+   "nycsubway.org, Notes on Station Name Changes",
+   "https://www.nycsubway.org/wiki/Notes_on_Station_Name_Changes"
+  ],
+  "subway": [
+   "nycsubway.org, BMT Culver Line",
+   "https://www.nycsubway.org/wiki/BMT_Culver_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Looking Up",
+   "https://mta.info/agency/arts-design/collection/looking-up"
+  ]
+ }
+}

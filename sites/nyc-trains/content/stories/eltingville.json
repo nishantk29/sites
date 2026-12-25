@@ -1,0 +1,44 @@
+{
+ "id": "sub:S18",
+ "story": [
+  [
+   "Where the first trains stopped",
+   "When passenger trains began on April 23, 1860, they ran between Eltingville and Vanderbilt’s Landing, now Clifton. Three weeks later the line reached Annadale. The area had been called South Side, then Seaside. Its present name comes from the Elting family.",
+   [
+    "hist",
+    "anna",
+    "fny",
+    "clif"
+   ]
+  ],
+  [
+   "Olmsted’s farm",
+   "Frederick Law Olmsted, the landscape designer, lived on a farm in Eltingville from 1848 to 1855. He tried out ideas in farming and landscaping there. He also changed the grounds to make them better looking and more useful. The park around his house is named for him.",
+   [
+    "olm"
+   ]
+  ]
+ ],
+ "sources": {
+  "hist": [
+   "Wikipedia, History of the Staten Island Railway",
+   "https://en.wikipedia.org/wiki/History_of_the_Staten_Island_Railway"
+  ],
+  "anna": [
+   "Wikipedia, Annadale station",
+   "https://en.wikipedia.org/wiki/Annadale_station"
+  ],
+  "clif": [
+   "Wikipedia, Clifton station",
+   "https://en.wikipedia.org/wiki/Clifton_station_(Staten_Island_Railway)"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 4",
+   "https://forgotten-ny.com/?p=24995"
+  ],
+  "olm": [
+   "Olmsted Network, Olmsted-Beil Farmhouse",
+   "https://olmsted.org/sites/olmsted-beil-farmhouse/"
+  ]
+ }
+}
