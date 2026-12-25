@@ -1776,6 +1776,24 @@
     },
     {
       "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-201",
       "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.",
       "source": "owner ask 2026-12-24 12:39 pm ET",
       "scope": "all",
