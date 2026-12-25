@@ -26,13 +26,13 @@ export function makeScenes(army, cast) {
   for (let i = 0; i < 9; i++) tents.push(['pavilion', -30 + i * 6.6, 65, 0, i % 2 ? P.teal : P.purple]);
   for (let i = 0; i < 3; i++) tents.push(['pavilion', 30 + i * 5.6, 49, 1.57, i % 2 ? P.purple : P.teal]);
   const tufts = [];
-  for (let i = 0; i < 420; i++) tufts.push([i % 9 === 0 ? 'poppy' : 'tuft', (rand() - 0.5) * 132, (rand() - 0.5) * 128, rand() * 6, 0.5 + rand() * 0.6]);
+  for (let i = 0; i < 420; i++) { const x = (rand() - 0.5) * 132, z = (rand() - 0.5) * 128; if (Math.abs(x - riverX(z)) > 7) tufts.push([i % 9 === 0 ? 'poppy' : 'tuft', x, z, rand() * 6, 0.5 + rand() * 0.6]); }
   const campers = [];
   for (let i = 0; i < 22; i++) { const north = i % 2, x = north ? -22 + rand() * 50 : -28 + rand() * 74, z = north ? -61 + rand() * 2.5 : 61.5 + rand() * 2; campers.push([i % 5 === 4 ? 'pony' : 'hand', x, z, rand() * 6, north ? P.red : i % 4 ? P.teal : P.purple, chance(i, 2)]); }
 
   return function scenes(t, clock, state) {
     for (const [kind, x, z, turn, size] of trees) cast.put(kind, x, 0, z, turn, size, DO.stand, 0, 0, NONE, 0, NONE, 0.5);
-    for (const [kind, x, z, turn, size] of tufts) if (Math.abs(x - riverX(z)) > 7) cast.put(kind, x, 0, z, turn, size, DO.stand, 0, 0, NONE, 0, NONE, turn / 6);
+    for (const [kind, x, z, turn, size] of tufts) cast.put(kind, x, 0, z, turn, size, DO.stand, 0, 0, NONE, 0, NONE, turn / 6);
     for (const [kind, x, z, turn, trim] of tents) cast.put(kind, x, 0, z, turn, 3.4, DO.stand, 0, 0, trim, 0, NONE, 0.5);
     for (const [kind, x, z, turn, cloth, own] of campers) cast.put(kind, x, 0, z, turn, kind === 'pony' ? 1.9 : 1.7, kind === 'pony' ? DO.beast : DO.stand, 0, 0, cloth, 0, kind === 'pony' ? P.bay : NONE, own);
     cast.put('banner', 4, 0, -61, 0, 6, DO.stand, 0, 0, P.red, 0, NONE, 0.2); cast.put('banner', 6, 0, 62, 0, 6, DO.stand, 0, 0, P.purple, 0, NONE, 0.7);
@@ -48,9 +48,9 @@ export function makeScenes(army, cast) {
 
     // Stones kicked loose: wherever men tread or fight, chips of the floor jump and fall back.
     army.forEach((unit, ui) => {
-      const s = state[ui], busy = clamp(s.speed / 1.5) + s.press * 0.8 + (s.wild > 0.3 ? 0.4 : 0), many = Math.min(90, Math.round(unit.figures.length * 0.7 * clamp(busy)));
+      const s = state[ui], busy = clamp(s.speed / 1.5) + s.press * 0.8 + (s.wild > 0.3 ? 0.4 : 0), many = Math.min(48, Math.round(unit.figures.length * 0.7 * clamp(busy)));
       for (let i = 0; i < many; i++) {
-        const life = (clock * (0.8 + chance(i, ui) * 0.6) + chance(i, ui + 20)) % 1, n = Math.floor(clock * (0.8 + chance(i, ui) * 0.6) + chance(i, ui + 20));
+        const age = clock * (0.8 + ((i * 0.37) % 0.6)) + i * 0.618 + ui * 0.31, n = Math.floor(age), life = age - n;
         place(s, chance(i + n * 7, ui), chance(i, n + ui), at);
         const size = (0.09 + chance(i, 3) * 0.09) * (1 - life * 0.4);
         cast.put('chip', at[0] - Math.sin(s.heading) * life * s.speed * 0.5 + (chance(i, n) - 0.5) * life * 1.5, 0.1 + Math.sin(life * Math.PI) * (0.5 + chance(n, i) * 1.3), at[1] - Math.cos(s.heading) * life * s.speed * 0.5, life * 9 + i, size, DO.thing, 0, 0, DUSTS[(i + n) % 5], life * 5, NONE, chance(i, n));

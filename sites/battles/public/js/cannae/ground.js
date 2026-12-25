@@ -65,7 +65,7 @@ void main() {
   vec2 mid = p - (f - 0.5) * S * size; float w = max(fwidth(q.x), fwidth(q.y));
   vec3 base;
   if (inside > 0.5) base = mix(textureLod(uPaint, mid / ${2 * EDGE}.0 + 0.5, 0.0).rgb, texture(uPaint, p / ${2 * EDGE}.0 + 0.5).rgb, clamp(w * 1.6 - 0.4, 0.0, 1.0));
-  else { vec2 d = abs(fract(cell / 9.0) - 0.5); base = max(d.x, d.y) > 0.4 ? vec3(0.34, 0.25, 0.2) : vec3(0.86, 0.80, 0.66); }
+  else { vec2 d = abs(fract(cell / 9.0) - 0.5); base = max(d.x, d.y) > 0.44 ? vec3(0.60, 0.42, 0.33) : vec3(0.87, 0.81, 0.68); }
   // Blue glass in the river: the glints run downstream.
   float shine = wet * 0.85; base *= 1.0 + wet * 0.22 * sin(cell.y * 0.8 + cell.x * 1.3 - uClock * 2.2 + hash(cell) * 2.0);
   float worn = 0.0; for (int i = 0; i < 14; i++) { vec4 b = uWorn[i]; worn = max(worn, b.w * smoothstep(b.z, b.z * 0.25, length(p - b.xy) + (noise(p * 0.35) - 0.5) * b.z * 0.7)); }

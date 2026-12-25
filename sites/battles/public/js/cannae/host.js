@@ -60,7 +60,13 @@ export function makeHost(army, cast) {
       const press = clamp((poseAt(unit.keys, t - 1).alive - pose.alive) * 60), stride = clamp(Math.sqrt(Math.max(0, speed - 0.04) / 0.9));
       Object.assign(state[ui], pose, { speed, press, heading: going });
       unit.figures.forEach((f, fi) => {
-        const look = looks[ui][fi], fallen = t >= f.falls, p = fallen ? poseAt(unit.keys, f.falls) : pose, wild = p.wild;
+        const look = looks[ui][fi], fallen = t >= f.falls;
+        if (fallen && look.lies) { // a man who is down is worked out once: he does not move again
+          const down = ease((t - f.falls) / 1.1), l = look.lies;
+          cast.put(look.kind, l[0], 0, l[1], l[2] + look.way * 0.5 * down, look.size, mounted ? DO.beast : DO.dead, f.phase, 0, look.a, look.way * 1.5 * down, look.b, look.own);
+          return;
+        }
+        const p = fallen ? poseAt(unit.keys, f.falls) : pose, wild = p.wild;
         const loose = 0.3 + wild * 2.2 + (fallen ? 0 : press * 0.5);
         place(p, f.u, f.v, at);
         let x = at[0] + f.jx * loose, z = at[1] + f.jz * loose;
@@ -70,7 +76,7 @@ export function makeHost(army, cast) {
         if ((mounted || LIGHT[unit.kind]) && !fallen) turn = turnTo(turn, going, ease((speed - 0.25) / 0.5));
         if (unit.id === 'legions' && wild > 0.3) turn = turnTo(turn, Math.atan2(at[0] - p.x, at[1] - p.z), ease((wild - 0.3) / 0.4) * (rim < 0.5 ? 1 : 0.4));
         if (fallen) {
-          const down = ease((t - f.falls) / 1.1);
+          const down = ease((t - f.falls) / 1.1); look.lies = [x, z, turn];
           cast.put(look.kind, x, 0, z, turn + look.way * 0.5 * down, look.size, mounted ? DO.beast : DO.dead, f.phase, 0, look.a, look.way * 1.5 * down, look.b, look.own);
           return;
         }
