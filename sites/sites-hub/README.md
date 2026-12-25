@@ -30,7 +30,7 @@ A one-page directory of small sites by Hate the Spurs, served at https://sites.h
    ```
 
    `desc` must be a sentence that `descFrom` really says. Colours and font are custom properties in `css` (a file or a list of files); a plain `#` colour works if the stylesheet uses it. Dark mode comes from the stylesheet's `:root[data-theme="dark"]`. `weight` is 700 unless you say 400 or 900. `still` may be `{ "light": ..., "dark": ... }`, about 960 by 640.
-2. Add a line to `data/sites.json`: `{ "host": "power", "dir": "sites/power", "fact": "..." }`. Leave `thing` out and the site's art stands up as a panel in the 3D scene; name an object from `tools/stage/src` to use that instead.
+2. Add a line to `data/sites.json`: `{ "host": "power", "dir": "sites/power", "fact": "..." }`. Leave `thing` out and the site's art stands up as a panel in the 3D scene; name an object from `tools/stage/src` to use that instead (then describe it in `ART` in `scripts/build.mjs`, and run `node tools/stage/build.mjs` and `node tools/stage/stills.mjs`). Add the site to `SITES` in `packages/foundation/components.mjs` too, so every 404 page lists it, and run `npm run sync-ds`.
 3. Run `node tools/names.mjs` (needs `pip install fonttools brotli`) to cut the lettering for the name, then `npm test`.
 
 `motion` is optional: one file with no imports that exports `mount(canvas, { dark })` and returns `{ start, stop, size, destroy }`, or null to keep the still. It only runs while its screen is in front.
