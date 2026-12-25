@@ -1,0 +1,53 @@
+{
+ "id": "sub:R24",
+ "story": [
+  [
+   "The air-powered train",
+   "In 1870 the inventor Alfred Beach opened a one-block train under Broadway, between Warren and Murray Streets. A giant fan blew the single car along, then pulled it back. The ride closed in 1873. Builders of this station took over the tunnel in 1912 and destroyed it.",
+   [
+    "brennan",
+    "untapped",
+    "mcny"
+   ]
+  ],
+  [
+   "The unused level",
+   "There is another set of platforms below this one. They were built for express trains to Brooklyn, but the plan changed and those trains were sent over the Manhattan Bridge. No passenger train has ever stopped downstairs. The lower tracks are used to park trains.",
+   [
+    "nycsub",
+    "brennan",
+    "wiki"
+   ]
+  ],
+  [
+   "Hidden space",
+   "The station opened on January 5, 1918. During work in the 1970s, a false wall was put across the north end of the platform, which made the station smaller. From the uptown side you can see into the closed-off part, where the old name mosaics were painted over.",
+   [
+    "wiki",
+    "nycsub"
+   ]
+  ]
+ ],
+ "sources": {
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: City Hall (BMT) lower level",
+   "https://www.columbia.edu/~brennan/abandoned/citybmt.html"
+  ],
+  "untapped": [
+   "Untapped New York, on the Beach Pneumatic Transit, 2020",
+   "https://www.untappedcities.com/nycs-first-subway-a-one-block-pneumatic-tunnel-below-broadway"
+  ],
+  "mcny": [
+   "Museum of the City of New York, The Beach Pneumatic Transit Company",
+   "https://www.mcny.org/story/beach-pneumatic-transit-company-just-bunch-hot-air"
+  ],
+  "nycsub": [
+   "nycsubway.org, BMT Broadway Line",
+   "http://nycsubway.org/wiki/BMT_Broadway_Line"
+  ],
+  "wiki": [
+   "Wikipedia, City Hall station (Broadway Line)",
+   "https://en.wikipedia.org/wiki/City_Hall_station_(BMT_Broadway_Line)"
+  ]
+ }
+}

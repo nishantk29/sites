@@ -1,0 +1,46 @@
+{
+ "id": "sub:208",
+ "story": [
+  [
+   "The name",
+   "In January 1777, during the Revolutionary War, a small band of American soldiers dragged a cannon to the top of a hill near here. They fired it at the British below. The hill became known as Gun Hill and is now inside Woodlawn Cemetery. The road took the name around 1875.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The lower level",
+   "This was once a two-story station in the air. The subway opened on the upper level on March 3, 1917. From October 1920 the Third Avenue elevated stopped on a level below it. That line shut in April 1973, and the empty lower level was later torn out.",
+   [
+    "wiki",
+    "brennan"
+   ]
+  ],
+  [
+   "A new front door",
+   "The old station house was a short block north, at East 211th Street. In the 2000s the MTA built the present one half a block closer to Gun Hill Road, near the bus stops. It has escalators and elevators. The renovation, finished in 2007, cost more than $31 million.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Gun Hill Playground historical sign",
+   "https://www.nycgovparks.org/parks/gun-hill-playground/history"
+  ],
+  "wiki": [
+   "Wikipedia, Gun Hill Road station (IRT White Plains Road Line)",
+   "https://en.wikipedia.org/wiki/Gun_Hill_Road_station_(IRT_White_Plains_Road_Line)"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations",
+   "http://www.columbia.edu/~brennan/abandoned/elevated.html"
+  ],
+  "nyt": [
+   "The New York Times, Finally, a New York Icon Will Exist Only in Memory, 2002",
+   "http://www.nytimes.com/2002/11/10/nyregion/neighborhood-report-bronx-up-close-finally-new-york-icon-will-exist-only-memory.html"
+  ]
+ }
+}

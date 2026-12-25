@@ -1,0 +1,48 @@
+{
+ "id": "sub:A43",
+ "story": [
+  [
+   "The name",
+   "Lafayette Avenue is named for the Marquis de Lafayette. The station sits partly under it, but no entrance is on the avenue itself. The nearest one is a block away.",
+   [
+    "names",
+    "wiki"
+   ]
+  ],
+  [
+   "A subway under an elevated",
+   "When this station opened on April 9, 1936, another Lafayette Avenue station stood above it on the Fulton Street elevated line. For four years riders could choose between the two. The elevated station closed on May 31, 1940.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Money from Washington",
+   "The city built this line during the 1930s with help from the federal Public Works Administration. Nine stations opened in Brooklyn on the same day as this one.",
+   [
+    "lnd"
+   ]
+  ],
+  [
+   "A glimpse of the G",
+   "The Fulton Street station on the G line is very close. Sit on the right side of a Manhattan-bound local train and look out just after it leaves. You can see the other station’s platforms through gaps in the wall.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "names": [
+   "Wikipedia, List of eponymous streets in New York City",
+   "https://en.wikipedia.org/wiki/List_of_eponymous_streets_in_New_York_City"
+  ],
+  "wiki": [
+   "Wikipedia, Lafayette Avenue station",
+   "https://en.wikipedia.org/wiki/Lafayette_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "lnd": [
+   "Living New Deal, Lafayette Avenue Station",
+   "https://livingnewdeal.org/sites/lafayette-avenue-subway-station-brooklyn-ny"
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "sub:F26",
+ "story": [
+  [
+   "The name",
+   "The street above leads to Fort Hamilton, an army post near the Verrazzano-Narrows Bridge. Work on the fort began in 1825, and it was named for Alexander Hamilton. The road was called Fort Hamilton Avenue until 1892, when the state made it a parkway.",
+   [
+    "boro"
+   ]
+  ],
+  [
+   "The ramp by the highway",
+   "The station opened on October 7, 1933, before the Prospect Expressway existed. When Robert Moses built the highway, it took away the stairs at the south end. Since 1962 riders there have used a ramp beside the traffic. The wall tiles change color where the newer part begins.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The door that never opened",
+   "At the north end, an entrance at Reeve Place and Prospect Avenue was built but never used. The owner of the building beside it sued, saying it blocked the way in. In 1936 the city decided it could do without the entrance and ordered it covered over.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Tracks underneath",
+   "Two express tracks run below this station, out of sight. South of here, that lower tunnel has openings for a line that was never built. It would have gone toward Bay Ridge and Staten Island.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "boro": [
+   "Boro Park 24, It’s All in the Name: Fort Hamilton Parkway, 2026",
+   "https://www.boropark24.com/news/it-s-all-in-the-name-fort-hamilton-parkway"
+  ],
+  "wiki": [
+   "Wikipedia, Fort Hamilton Parkway station (IND Culver Line)",
+   "https://en.wikipedia.org/wiki/Fort_Hamilton_Parkway_station_(IND_Culver_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Crosstown Line",
+   "http://www.nycsubway.org/wiki/IND_Crosstown_Line"
+  ]
+ }
+}

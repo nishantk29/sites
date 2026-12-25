@@ -1,0 +1,47 @@
+{
+ "id": "sub:G30",
+ "story": [
+  [
+   "The spelling mistake",
+   "One small wall sign here says “Brodaway”. A worker put the A and the D in the wrong order, and it has likely been that way since the station opened on July 1, 1937. In 2009 the letters were covered with stickers, but they came off. The MTA said in 2011 that the tiles would stay.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "A station never used",
+   "Behind false walls at the north end, passages lead toward another station that was never finished. It has four platforms and room for six tracks, but no rails, tiles or lights. It was meant for new lines from Manhattan that the city did not build.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The secret art show",
+   "In 2010 The New York Times revealed that 103 street artists had been painting the walls of the empty station. It took 18 months and nobody had asked the MTA. The police soon arrested 20 people who tried to get in and see it. The openings were then blocked with cinder blocks.",
+   [
+    "nyt1",
+    "nyt2",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Broadway station (IND Crosstown Line)",
+   "https://en.wikipedia.org/wiki/Broadway_station_(IND_Crosstown_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, They Went Brodaway, 2009",
+   "https://forgotten-ny.com/2009/02/they-went-brodaway-and-other-subway-sign-errors"
+  ],
+  "nyt1": [
+   "The New York Times, Street Art Way Below the Street, 2010",
+   "https://www.nytimes.com/2010/11/01/arts/design/01underbelly.html"
+  ],
+  "nyt2": [
+   "The New York Times, Police Arrest 20, 2010",
+   "https://www.nytimes.com/2010/11/12/nyregion/12subway.html"
+  ]
+ }
+}
