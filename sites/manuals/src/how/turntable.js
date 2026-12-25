@@ -23,7 +23,7 @@ export default {
     ['1877', 'Thomas Edison recorded sound on tinfoil wrapped around a cylinder, turned by hand.'],
     ['1887', 'Emile Berliner used a flat disc instead. Discs could be pressed by the thousand from one mold.'],
     ['1948', 'Columbia brought out the LP, which held more than 20 minutes a side.'],
-    ['About 1970', 'The Technics SP-10 had no belt. It was the first direct-drive turntable, and DJ turntables grew out of it.'],
+    ['1969', 'The Technics SP-10 had no belt. It was the first direct-drive turntable, and DJ turntables grew out of it.'],
   ],
   others: 'Stand records upright, away from heat. A worn needle damages every record it plays, so change it when the sound turns harsh.',
   sources: [
