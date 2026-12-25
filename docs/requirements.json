@@ -1911,6 +1911,24 @@
     },
     {
       "id": "R-214",
+      "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-215",
+      "rule": "Health Care site: its own art is a drawn X-ray of a hand with a broken wrist on the front page, with a still for reduced motion and no WebGL",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/health-care/test/xray.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-216",
       "rule": "Over the Line (sites/over-the-line) answers a Premier League claim with yes, no or it depends, or says it cannot check it; the answers are checked by hand against the source data",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1919,7 +1937,7 @@
       "note": ""
     },
     {
-      "id": "R-215",
+      "id": "R-217",
       "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
       "source": "owner ask 2026-12-24",
       "scope": "all",

@@ -1,4 +1,4 @@
-// Small helpers the six objects share: materials, canvas textures, rounded shapes and bent sheets of paper.
+// Small helpers the objects share: materials, canvas textures, rounded shapes and bent sheets of paper.
 import * as THREE from 'three';
 
 export const rgb = (hex) => new THREE.Color(hex);
