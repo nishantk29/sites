@@ -72,6 +72,7 @@ a{color:inherit;text-underline-offset:3px}
 .name-row{display:flex;gap:var(--f-s2);align-items:center}
 .field{display:block;width:100%;min-width:0;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:0;background:color-mix(in srgb,var(--f-ink) 9%,var(--f-bg));border-radius:var(--f-r-inset);color:var(--f-ink);
   font:500 var(--f-fs-md)/1.2 var(--f-ui-font)}
+select.field{appearance:none;padding-right:var(--f-s7);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E9099' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right var(--f-s3) center;background-size:var(--f-s5)}
 .field::placeholder{color:var(--muted);opacity:1}
 .name-row .field{flex:1 1 auto}
 .name-row .f-btn{flex:0 0 auto}
