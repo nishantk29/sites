@@ -10,7 +10,7 @@ import { viewFor } from './tray.js';
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
   // The night march, seen from behind the brigades: they walk west towards the glow of the camps round Adwa.
-  { x: 46, z: 2, dist: 80, yaw: 1.36, pitch: 0.66, to: { x: 12, z: 6, dist: 96, yaw: 1.2 } },
+  { x: 48, z: 0, dist: 92, yaw: 1.42, pitch: 0.54, to: { x: 16, z: 6, dist: 98, yaw: 1.25 } },
   { x: -24, z: 18, dist: 90, yaw: 0.3, pitch: 0.7 },
   { x: -20, z: 22, dist: 78, yaw: -0.2, pitch: 0.68 },
   { x: -14, z: 26, dist: 88, yaw: 0.45, pitch: 0.8 },

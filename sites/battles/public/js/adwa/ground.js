@@ -57,8 +57,9 @@ void main(){
   c*=0.965+0.035*sin(q.x*9.)*sin(q.y*9.);
   // The hour. Moonlight is blue; the camps round the town burn through it. Dawn comes rose from the east.
   vec2 d=(q-camp)/vec2(17.,36.);
-  vec3 lit=c*vec3(.27,.36,.66)+vec3(.0,.012,.05);
-  lit+=c*vec3(1.25,.62,.2)*exp(-dot(d,d))*(.62+.1*flicker);
+  float lum=dot(c,vec3(.35,.5,.15));
+  vec3 lit=mix(vec3(.02,.035,.13),vec3(.27,.4,.78),smoothstep(.08,.85,lum));
+  lit+=c*vec3(1.4,.7,.22)*exp(-dot(d,d))*(.7+.1*flicker);
   c=mix(c,lit,night);
   float east=smoothstep(-70.,75.,q.x);
   c=mix(c,c*vec3(1.08,.86,.82)+vec3(.07,.02,.03)*east,dawn*(.25+.35*east));

@@ -47,7 +47,7 @@ void main(){
   if(t.a<.02) discard;
   vec3 c=mix(t.rgb, vec3(.72,.57,.3)*t.a, vFade)*vMore.y;
   // Fires, flashes, the moon and the sun keep their own light; everything else takes the hour's.
-  vec3 lit=mix(c,c*vec3(.46,.56,.9),night); lit=mix(lit,lit*vec3(1.12,.86,.8),dawn*.5); lit=mix(lit,lit*vec3(1.,.8,.62),dusk*.6);
+  vec3 lit=mix(c,c*vec3(.6,.72,1.)+vec3(.0,.01,.05)*t.a,night); lit=mix(lit,lit*vec3(1.12,.86,.8),dawn*.5); lit=mix(lit,lit*vec3(1.,.8,.62),dusk*.6);
   o=vec4(mix(lit,c,vMore.x),t.a)*vAlpha;
 }`;
 
