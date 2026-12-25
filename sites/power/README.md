@@ -8,7 +8,7 @@ The site has no price data, so it cannot say what power goes for today. The empt
 
 ## Pages
 
-The site is planned in five parts, in the order power travels, and every page says which part it is in and links to what comes next: making power (`/how/`), moving power (`/grid/`), keeping it on (`/keep/`, `/keep/dispatch/`), paying for it (`/cost/compare/`, `/cost/`, `/cost/invest/`), running it (`/run/`, `/run/together/`).
+The site is planned in five parts, in the order power travels, and every page says which part it is in and links to what comes next: making power (`/how/`, `/tech/`), moving power (`/grid/`), keeping it on (`/keep/`, `/keep/dispatch/`), paying for it (`/cost/compare/`, `/cost/`, `/cost/invest/`), running it (`/run/`, `/run/together/`).
 
 - `/` is the start: the five parts with their pages.
 - `/cost/compare/` charts the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).

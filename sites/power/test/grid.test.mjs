@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '../public');
-const PAGES = ['grid/index.html', 'grid/wires/index.html', 'grid/connect/index.html', 'keep/index.html', 'keep/dispatch/index.html', 'cost/invest/index.html', 'run/index.html', 'run/together/index.html'];
+const PAGES = ['tech/index.html', 'grid/index.html', 'grid/wires/index.html', 'grid/connect/index.html', 'keep/index.html', 'keep/dispatch/index.html', 'cost/invest/index.html', 'run/index.html', 'run/together/index.html'];
 const read = (p) => fs.readFileSync(path.join(PUBLIC, p), 'utf8');
 const all = fs.readdirSync(PUBLIC, { recursive: true }).filter((f) => f.endsWith('.html'));
 
