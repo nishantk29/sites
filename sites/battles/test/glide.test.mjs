@@ -46,6 +46,17 @@ test('Next goes over the heads: never a jump, never into a hill, and it lands wh
   }
 });
 
+test('on a device that needs most of a second for each picture, Next still arrives, and so does Follow after a drag', () => {
+  for (const [name, { CHAPTERS }, eyeAt, ground, ahead] of BATTLES) {
+    const t = CHAPTERS[2].t - 1, goal = eyeAt(t), glide = glider(eyeAt, ground, ahead); let cam = camOf(eyeAt(0), {}, ahead);
+    for (let ms = 0; ms <= 4200; ms += 700) cam = { ...glide(t, cam, ms) };
+    const off = () => { const e = eyeOf(cam); return Math.hypot(e.x - goal.x, e.y - goal.y, e.z - goal.z); };
+    assert.ok(off() < 1e-6, `${name}: still ${off().toFixed(1)} away`);
+    cam = { ...cam, dist: cam.dist + 60, pitch: 0.8 }; const before = eyeOf(cam); cam = { ...glide(t, cam, 9000) }; const after = eyeOf(cam);
+    assert.ok(Math.hypot(after.x - before.x, after.y - before.y, after.z - before.z) < 1e-6, `${name}: Follow starts from where the reader left the camera`);
+  }
+});
+
 test('looking at a point ahead gives the same eye, on ground below zero too, and a narrow screen steps back only a little', () => {
   const eye = { x: 3, y: -0.2, z: -8, look: 2.4, tilt: 0.02 }, cam = camOf(eye, {}, 6), back = eyeOf(cam), near = view(cam, 1.6).eye, narrow = view(cam, 0.8).eye;
   for (const k of ['x', 'y', 'z', 'tilt']) assert.ok(Math.abs(back[k] - eye[k]) < 1e-9, k);

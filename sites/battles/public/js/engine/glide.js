@@ -38,23 +38,27 @@ const FAR = 5;                                                 // a step this lo
  * `still` skips every flight.
  */
 export function glider(eyeAt, heightAt, ahead = 0) {
-  const goal = {}, last = {}, eye = {};
+  const goal = {}, last = {}, eye = {}, given = { x: 0, y: 0, z: 0 };
+  const away = (a, b) => hypot(a.x - b.x, a.y - b.y, a.z - b.z);
   let from = null, began = 0, secs = 0, rise = 0, low = 0, seen = -Infinity;
   return function glide(t, cam, now, still = false, out = {}) {
     eyeAt(t, goal);
-    const broken = now - seen > 500 || goal.leg !== last.leg || hypot(goal.x - last.x, goal.z - last.z) > FAR;
+    // Not asked for a while: the reader had the camera. A slow device is slow to ask too, so look where the camera is.
+    const idle = now - seen > 500 && (away(eyeOf(cam), from ? given : goal) > FAR || (!from && abs(Math.sin((cam.yaw - PI - goal.look) / 2)) > 0.1));
+    const broken = idle || goal.leg !== last.leg || hypot(goal.x - last.x, goal.z - last.z) > FAR;
     seen = now; Object.assign(last, goal);
     if (broken && !still) {
       const start = eyeOf(cam), far = hypot(goal.x - start.x, goal.y - start.y, goal.z - start.z), round = abs(Math.atan2(sin(goal.look - start.look), cos(goal.look - start.look)));
       from = start; began = now; secs = min(3, 0.7 + far / 45 + round / 4); rise = min(14, far * 0.4); low = start.y - heightAt(start.x, start.z);
     }
     const u = from && !still ? min(1, (now - began) / 1000 / secs) : 1;
-    if (u >= 1) { from = null; return camOf(goal, out, ahead); }
+    if (u >= 1) { from = null; Object.assign(given, goal); return camOf(goal, out, ahead); }
     const k = smooth(u), arc = sin(PI * k), turn = goal.look - from.look, mix = (key) => from[key] + (goal[key] - from[key]) * k;
     eye.x = mix('x'); eye.z = mix('z');
     eye.y = max(mix('y'), heightAt(eye.x, eye.z) + low + (goal.y - heightAt(goal.x, goal.z) - low) * k) + rise * arc;   // as far off the ground as at either end
     eye.look = from.look + Math.atan2(sin(turn), cos(turn)) * k;
     eye.tilt = mix('tilt') + rise * 0.016 * arc;
+    given.x = eye.x; given.y = eye.y; given.z = eye.z;
     return camOf(eye, out, ahead);
   };
 }
