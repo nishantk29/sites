@@ -5,7 +5,7 @@ import { poseAt, rng } from '../engine/timeline.js';
 import { VOLLEY, STAKES, looseTime, standing } from './moves.js';
 
 export const SHAFT = 12;
-const SHOWN = 44; // the close-up hides the later volleys, so only what they leave in the ground is kept
+const SHOWN = 57; // once the lines meet nobody is left to look up at the arrows, so only what they leave in the ground is kept
 
 // [from x y z, launch] [to x y z, flight] [stays, seed, kind, unused]; kind 0 is an arrow, 1 a stake.
 export function flights(army) {
@@ -14,7 +14,7 @@ export function flights(army) {
     const s = u.id.endsWith('West') ? -1 : 1, horse = unit(s < 0 ? 'horseWest' : 'horseEast');
     for (const f of u.figures) for (let n = 0; looseTime(u, f, n) < VOLLEY.to; n++) {
       const at = looseTime(u, f, n), late = at > SHOWN;
-      if (late && rand() > 0.06) continue;
+      if (rand() > (late ? 0.06 : at > 44 ? 0.6 : 1)) continue; // the sheaves run low as the French come near
       const [x, z] = standing(poseAt(u.keys, at), f, u.kind), lands = at + 1.75;
       const charge = lands > 29.5 && lands < 41 && u.id.startsWith('archers') && rand() < 0.7, aim = charge ? horse : unit(Math.abs(x) < 14 ? 'vanCentre' : s < 0 ? 'vanWest' : 'vanEast');
       const q = poseAt(aim.keys, lands), tx = q.x + (rand() - 0.5) * (q.w + 7), tz = Math.min(z - 5, q.z + (rand() - 0.5) * (q.d + 7) + (charge ? 1 : 3.5 * rand()));

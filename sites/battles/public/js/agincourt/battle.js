@@ -1,4 +1,4 @@
-// Agincourt, 25 October 1415. North is -z (up the page), east is +x. The English stand to the south and face north.
+// Agincourt, 25 October 1415. North is -z (away from the English), east is +x. The English stand to the south and face north.
 // The field is a schematic: the chroniclers give the order of the lines and of events, not measured positions.
 // One figure stands for about 40 soldiers. Sources are listed on the page.
 
@@ -41,7 +41,7 @@ const mirrored = (id, unit) => [['West', -1], ['East', 1]].map(([name, s]) => {
 });
 
 // side: england | france. kind picks the painting. counts: figures on the field in each reading, front rank first.
-// `from` is the moment a unit first appears; it waits far off the page until then.
+// `from` is the moment a unit first appears; it waits far off the field until then.
 // `flags` are banners as [arms, across, front to back].
 export const UNITS = [
   { id: 'king', side: 'england', kind: 'englishArms', figures: 12, counts: [12, 12, 8], label: 'King Henry V', who: 'centre', tag: [0, 6], flags: [['england', 0.36, 0.6], ['george', 0.68, 0.7]], keys: [

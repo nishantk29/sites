@@ -33,7 +33,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agincourt, 1415 - Battles</title>
-<meta name="description" content="Watch the battle of Agincourt on a painted book page you can play, pause and turn, with three estimates of the French army.">
+<meta name="description" content="Stand among the men at the battle of Agincourt, in a moving painting you can play, pause and turn, with three estimates of the French army.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4efe6">
 <meta name="theme-color" content="#1b1a17" media="(prefers-color-scheme: dark)">
@@ -57,9 +57,9 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <div class="theatre">
 <div class="title"><h1>Agincourt</h1><p>25 October 1415, northern France. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A page of an illuminated manuscript. Two armies stand up from the painted field and move across it between two woods. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A painted battlefield between two autumn woods, seen from among the men. Archers, knights and horses move through the wet field under their banners. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving page. The battle is still told here, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving picture. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
@@ -103,18 +103,19 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <div class="prose">
 <aside class="prose__side">
 <fieldset class="readings">
-  <legend>How big were the armies? <small>Historians disagree. Pick an estimate to see it on the page.</small></legend>
+  <legend>How big were the armies? <small>Historians disagree. Pick an estimate to see it in the picture.</small></legend>
   <label><input type="radio" name="reading" value="curry"><span class="estimate"><span class="estimate__who">Anne Curry</span><span class="estimate__sides"><span><i>French</i><b>12,000</b></span><span><i>English</i><b>9,000</b></span></span></span></label>
   <label><input type="radio" name="reading" value="mortimer" checked><span class="estimate"><span class="estimate__who">Ian Mortimer</span><span class="estimate__sides"><span><i>French</i><b>15,000</b></span><span><i>English</i><b>8,000</b></span></span></span></label>
   <label><input type="radio" name="reading" value="rogers"><span class="estimate"><span class="estimate__who">Clifford Rogers</span><span class="estimate__sides"><span><i>French</i><b>24,000</b></span><span><i>English</i><b>6,000</b></span></span></span></label>
 </fieldset>
 <h2>Reading the picture</h2>
-<p>One figure stands for about <span id="scale">40</span> soldiers. North is at the top, so the French start above and the English below.</p>
-<p>A figure that falls fades, and stays on the page where it fell.</p>
+<p>One figure stands for about <span id="scale">40</span> soldiers. You stand among them, first with the English and then with the French.</p>
+<p>Press Farther a few times to rise above the woods and see the whole field, with the villages named and north at the top.</p>
+<p>A figure that falls stays where it fell, grey with mud.</p>
 <ul class="key">
   <li><i class="k k--england"></i><span>White with a red cross: Henry’s army, mostly English and Welsh archers</span></li>
   <li><i class="k k--france"></i><span>Blue, rose and green over steel: the French</span></li>
-  <li><i class="k k--fallen"></i><span>Faded paint: the dead</span></li>
+  <li><i class="k k--fallen"></i><span>Grey with mud: the dead</span></li>
 </ul>
 </aside>
 <div class="prose__main">
@@ -167,9 +168,9 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 </ul>
 <h2>About the art</h2>
 <ul class="points">
-  <li><strong>The style.</strong> The page is our own work in the manner of books painted in Paris around 1410, when workshops there set blue-hilled landscapes under deep blue skies and filled the margins with gold ivy leaves. The style belongs to the exact years of the battle.</li>
+  <li><strong>The style.</strong> The picture is our own work in the manner of books painted in Paris around 1410. Workshops there set blue hills under deep blue skies and drew the sun in gold, with its rays. The style belongs to the exact years of the battle. Those painters looked on from outside, and here you stand among the men.</li>
   <li><strong>The painter.</strong> The painter known today as the <a href="https://www.oxfordreference.com/display/10.1093/oi/authority.20110803095520471">Boucicaut Master</a> is named after a prayer book made for Marshal Boucicaut, who helped lead the French vanguard, was captured here and died a prisoner in England.</li>
-  <li><strong>The embroidery.</strong> When the French knights reach the mud, the picture changes to wool sewn on linen. That is our own design too. It shows only the men in the middle of the field. How deep the mud lies on each man is invented.</li>
+  <li><strong>The embroidery.</strong> Partway through the crush the picture changes to wool sewn on linen. That is our own design too. It shows only the men in the middle of the field. How deep the mud lies on each man is invented.</li>
   <li><strong>How to read it.</strong> So this is the losing side’s art. It is not a copy of any one picture, and it is not evidence of what the field looked like.</li>
   <li><strong>Banners and colours.</strong> The banners follow the arms of the commanders, simplified. Clothing colours are chosen so the sides are easy to tell apart.</li>
 </ul>
@@ -197,7 +198,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <ul class="sources">
   <li><a href="https://www.britannica.com/event/Hundred-Years-War/From-the-Treaty-of-Bretigny-to-the-accession-of-Henry-V-1360-1413">Britannica, Hundred Years’ War</a><span class="note">On the treaty and what followed.</span></li>
   <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0378475403001551">A mathematical model of the crowd at Agincourt</a><span class="note">On why the front broke into heaps.</span></li>
-  <li><a href="http://employees.oneonta.edu/farberas/arth/marginal_matters/boucicaut_hours.html">Notes on the Boucicaut Hours</a><span class="note">For the borders and the marshal’s later life.</span></li>
+  <li><a href="http://employees.oneonta.edu/farberas/arth/marginal_matters/boucicaut_hours.html">Notes on the Boucicaut Hours</a><span class="note">For the style and the marshal’s later life.</span></li>
 </ul>
 </div>
 </div>
