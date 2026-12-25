@@ -1,0 +1,105 @@
+// The rules in RULES.md, one test each, on a small level made for the purpose.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { level, T, wireY } from '../public/js/core/build.js';
+import { begin, clone, FULL, HERO, keep, press, step } from '../public/js/core/step.js';
+
+const yard = (place, land = [[60, 4]]) => level({ id: 't', name: 'Test' }, land, (p) => { p.post(3, 4); place?.(p); });
+const run = (L, s, input, n, seen = []) => { for (let i = 0; i < n; i++) { step(L, s, press(input)); seen.push(...s.events.map((e) => e.k)); } return seen; };
+
+test('the same presses give the same run', () => {
+  const L = yard((p) => { p.snarl(20, 15, 25); p.wire(8, 8, 18, 7, 1, 3); }), a = begin(L), b = begin(L);
+  for (let i = 0; i < 400; i++) { const p = press({ right: true, jump: i % 50 < 20, swing: i % 70 === 0 }); step(L, a, p); step(L, b, p); }
+  assert.deepEqual(a, b);
+});
+test('holding Jump goes higher than tapping it', () => {
+  const L = yard(), high = (n) => { const s = begin(L); let top = 0; for (let i = 0; i < 80; i++) { step(L, s, press({ jump: i < n })); top = Math.max(top, L.posts[0].y - s.hero.y); } return top; };
+  assert.ok(high(30) > high(2) * 1.6);
+});
+test('a jump pressed just after an edge still counts', () => {
+  const L = yard(null, [[10, 4], [20], [10, 4]]), s = begin(L);
+  while (s.hero.ground) step(L, s, press({ right: true }));
+  run(L, s, { right: true }, 3);
+  assert.ok(run(L, s, { right: true, jump: true }, 1).includes('jump'));
+});
+test('the pole hooks a wire, she slides downhill, and a jump lets go with the speed kept', () => {
+  const L = yard((p) => p.wire(5, 8.5, 25, 6.5, 0.5)), s = begin(L);
+  let n = 0; while (s.hero.wire < 0 && n++ < 200) step(L, s, press({ right: true, jump: true }));
+  assert.equal(s.hero.wire, 0);
+  assert.ok(Math.abs(s.hero.y - HERO.reach - wireY(L.wires[0], s.hero.x)) < 1);
+  const before = s.hero.wv; run(L, s, {}, 30); assert.ok(s.hero.wv > before);
+  const v = s.hero.wv; assert.ok(run(L, s, { jump: true }, 1).includes('jump')); assert.equal(s.hero.wire, -1); assert.ok(s.hero.vx > v * 0.8);
+});
+test('washing throws her, higher with Jump held', () => {
+  const L = yard((p) => p.sheet(3, 5, 3)), high = (jump) => { const s = begin(L); s.hero.y -= 3 * T; s.hero.ground = false; let top = 0; for (let i = 0; i < 90; i++) { step(L, s, press({ jump: jump && i > 5 })); top = Math.max(top, L.posts[0].y - s.hero.y); } return top; };
+  assert.ok(high(false) > 3 * T); assert.ok(high(true) > high(false));
+});
+test('a bulb lights once and stays lit through a fall', () => {
+  const L = yard((p) => p.row(6, 4.8, 2), [[14, 4], [30]]), s = begin(L), seen = run(L, s, { right: true }, 60);
+  assert.equal(seen.filter((k) => k === 'bulb').length, 2);
+  let n = 0; while (!s.falls && n++ < 400) step(L, s, press({ right: true }));
+  assert.deepEqual([...s.lit], [1, 1]); assert.equal(s.falls, 1);
+});
+test('brambles cost a bar, boots make them harmless, and a battery gives a bar back up to three', () => {
+  const L = yard((p) => p.bramble(6, 4)), s = begin(L); s.hero.safe = 0; assert.ok(run(L, s, { right: true }, 60).includes('hurt')); assert.equal(s.hero.hp, 1);
+  const B = yard((p) => { p.boots(5, 4.7); p.bramble(8, 4); }), b = begin(B); b.hero.safe = 0; assert.ok(!run(B, b, { right: true }, 90).includes('hurt'));
+  const C = yard((p) => { p.cell(5, 4.7); p.cell(6, 4.7); }), c = begin(C); run(C, c, { right: true }, 60); assert.equal(c.hero.hp, FULL);
+});
+test('the pole or a landing beats a snarl; walking into it hurts', () => {
+  const L = yard((p) => p.snarl(8, 7.9, 8.1)), hit = begin(L); hit.hero.safe = 0;
+  let seen = []; for (let i = 0; i < 90; i++) { step(L, hit, press({ right: true, swing: i % 10 === 0 })); seen.push(...hit.events.map((e) => e.k)); }
+  assert.ok(seen.includes('beat') && !seen.includes('hurt'));
+  const walk = begin(L); walk.hero.safe = 0; assert.ok(run(L, walk, { right: true }, 90).includes('hurt'));
+});
+test('going out sends her to the last pole passed, with the lamp at two bars', () => {
+  const L = yard((p) => { p.post(12, 4); p.bramble(16, 20); }), s = begin(L);
+  const seen = run(L, s, { right: true }, 900); assert.ok(seen.includes('post') && seen.includes('back'));
+  run(L, s, {}, 1); assert.equal(s.post, 1);
+});
+test('what is kept is enough to carry on', () => {
+  const L = yard((p) => { p.post(12, 4); p.row(6, 4.8, 3); }), s = begin(L); run(L, s, { right: true }, 200);
+  const again = begin(L, JSON.parse(JSON.stringify(keep(s))));
+  assert.equal(again.hero.x, 12 * T); assert.deepEqual([...again.lit], [1, 1, 1]); assert.equal(again.time, s.time);
+});
+test('a copy of a moment shares nothing with it', () => {
+  const L = yard((p) => { p.row(6, 4.8, 3); p.snarl(20, 18, 22); }), s = begin(L), c = clone(s); run(L, s, { right: true }, 60);
+  assert.equal(c.hero.x, 3 * T); assert.deepEqual([...c.lit], [0, 0, 0]);
+});
+
+// ---- the Gorge
+const until = (L, s, input, ok, most = 600) => { let n = 0; while (!ok(s) && n++ < most) step(L, s, press(typeof input === 'function' ? input(s) : input)); return ok(s); };
+test('the pole catches a ferry hook, and it carries her', () => {
+  const L = yard((p) => p.ferry(6, 20, 8.4, 300), [[8, 4], [12], [20, 4]]), s = begin(L);
+  assert.ok(until(L, s, (q) => ({ jump: q.t % 40 < 25, right: q.hero.x < 6 * T }), (q) => q.hero.hang === 0)); const falls = s.falls;
+  assert.ok(until(L, s, {}, (q) => q.hero.x > 18 * T)); assert.equal(s.falls, falls);
+  step(L, s, press({ down: true })); assert.equal(s.hero.hang, -1);
+});
+test('holding one arrow works a rope up, and a jump lets go with the speed', () => {
+  const L = yard((p) => p.rope(4, 13, 4.6)), s = begin(L);
+  assert.ok(until(L, s, (q) => ({ jump: q.t % 40 < 25, right: q.hero.x < 4 * T }), (q) => q.hero.hang === 0));
+  let far = 0; for (let i = 0; i < 700; i++) { step(L, s, press({ right: true })); far = Math.max(far, s.ropes[0].a); }
+  assert.ok(far > 0.75, String(far)); assert.ok(until(L, s, { right: true }, (q) => q.hero.vx > 4));
+  assert.ok(run(L, s, { jump: true }, 1).includes('jump')); assert.ok(s.hero.vx > 3.5 && s.hero.vy < 0);
+});
+test('a cable car sinks under her and climbs back when she leaves', () => {
+  const L = yard((p) => p.car(2, 12, 3, 2)), s = begin(L); s.hero.y = L.movers[0].y; s.hero.on = 0;
+  run(L, s, {}, 120); assert.equal(s.sink[0], 2 * T); assert.ok(s.hero.ground);
+  s.hero.x = 12 * T; s.hero.ground = false; s.hero.on = -1; run(L, s, {}, 120); assert.equal(s.sink[0], 0);
+});
+test('the kite slows a fall, and rises where the air rises', () => {
+  const fall = (kite, lift) => { const L = yard((p) => { if (lift) p.wind(0, 60, 4, 30, 0, 3.8); }), s = begin(L); Object.assign(s.hero, { y: -14 * T, ground: false, kite }); run(L, s, { jump: true }, 60); return -s.hero.y / T; };
+  assert.ok(fall(1) > fall(0) + 3); assert.ok(fall(1, true) > 14);
+});
+test('wind pushes her in the air and comes in gusts', () => {
+  const L = yard((p) => p.wind(0, 60, 0, 40, -2, 0, 100, 50)), s = begin(L); s.hero.x = 30 * T; s.hero.y = -30 * T; s.hero.ground = false;
+  run(L, s, {}, 45); const x = s.hero.x; assert.ok(x < 29 * T); run(L, s, {}, 40); assert.ok(Math.abs(s.hero.vx) < 0.3, String(s.hero.vx));
+});
+test('the river sends her back to the last pole', () => {
+  const L = yard((p) => p.water(0), [[8, 4], [30]]), s = begin(L), seen = []; while (!s.falls && s.t < 400) run(L, s, { right: true }, 1, seen);
+  assert.ok(seen.includes('splash')); assert.equal(s.hero.x, 3 * T);
+});
+test('the heron can only be hurt while it swallows', () => {
+  const L = yard((p) => { p.toll(6, 30, 4); p.rope(22, 14, 5); }), s = begin(L), b = s.boss; let at = null;
+  const knock = (mode) => { Object.assign(b, { mode, n: 5, fx: b.x, fy: b.y }); b.x = b.bx - 80; b.y = L.arena.y - 4.6 * T; Object.assign(s.hero, { hang: 0, x: b.x, safe: 60 }); s.ropes[0] = { a: 0.5, v: 0.02 }; const p = L.ropes[0]; b.x = p.x + Math.sin(0.5) * p.len + 10; b.bx = b.x + 80; b.y = p.y + Math.cos(0.5) * p.len + HERO.reach - 26; const hp = b.hp; step(L, s, press({ right: true })); at = b.mode; return hp - b.hp; };
+  assert.equal(knock('watch'), 0); assert.equal(knock('gulp'), 1); assert.equal(at, 'cross');
+});

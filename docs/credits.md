@@ -270,6 +270,20 @@ Reused code, fonts and data:
 
 Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it.
 
+## Lines Down
+
+`games/lines-down`
+
+Inspired by:
+
+- Side-scrolling platform games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Mafia Night
 
 `games/mafia-night`

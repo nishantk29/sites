@@ -25,6 +25,7 @@ table below is generated from each `app.json` ("readme"); see docs/deploying.md,
 | `hub` | Live: Game Night front page |
 | `imposter-night` | Built, deploy pending (drawing imposter game, rooms and pass the phone) |
 | `last-letter` | Live |
+| `lines-down` | Built, not live yet (hub entry hidden until deploy) |
 | `mafia-night` | Live |
 | `number-path` | Solo daily path puzzle (once called Number path) |
 | `odd-card` | Live |

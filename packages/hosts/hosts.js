@@ -20,6 +20,7 @@ export const APPS = {
   'games/hub': { canonical: 'gamenight.hatethespurs.com', old: ['games.hatethespurs.com'] },
   'games/imposter-night': { canonical: 'imposternight.hatethespurs.com', old: ['imposter.hatethespurs.com'] },
   'games/last-letter': { canonical: 'lastletter.hatethespurs.com', old: [] },
+  'games/lines-down': { canonical: 'linesdown.hatethespurs.com', old: [] },
   'games/mafia-night': { canonical: 'mafianight.hatethespurs.com', old: ['mafia.hatethespurs.com'] },
   'games/number-path': { canonical: 'numberpath.hatethespurs.com', old: [] },
   'games/odd-card': { canonical: 'oddcard.hatethespurs.com', old: [] },

@@ -423,6 +423,18 @@
    "note": "Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it."
   },
   {
+   "app": "games/lines-down",
+   "title": "Lines Down",
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling platform games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
+  },
+  {
    "app": "games/mafia-night",
    "title": "Mafia Night",
    "inspiredBy": [
