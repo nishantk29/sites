@@ -17,10 +17,10 @@ export const speedAt = (table, t) => (pathAt(table, t + 0.2) - pathAt(table, t -
 export function horsePose(speed, dist, beat) {
   if (speed < STILL) return 'stand';
   const fast = speed > FAST;
-  return (fast ? 'gallop' : 'walk') + (Math.floor(dist / (fast ? PACE.gallop : PACE.walk) + beat) & 1);
+  return (fast ? 'gallop' : 'walk') + (Math.floor(dist / (fast ? PACE.gallop : PACE.walk) + beat * 2) & 1);
 }
 // A man or an elephant: 0 standing, or -1 and 1 for the two steps.
-export const stepPose = (speed, dist, beat, pace) => (speed < STILL ? 0 : (Math.floor(dist / pace + beat) & 1) ? 1 : -1);
+export const stepPose = (speed, dist, beat, pace) => (speed < STILL ? 0 : (Math.floor(dist / pace + beat * 2) & 1) ? 1 : -1);
 
 // The matchlock men. Before the enemy is close they wait, some blowing on their matches; while he is, each man
 // loads, blows and fires in his own turn. `turn` is 0 at the shot.
