@@ -28,7 +28,7 @@ const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 function glass(fix) {
   const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
-  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml'].includes(lang) ? 26 : 32 };
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture.
 const rich = (s, g) => esc(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
@@ -128,13 +128,13 @@ async function loadSearch(text = L().name) {
   if (!index) setConcepts(c);
   parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
 }
-const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
+const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|ارسنل|आर्सेनल|ആഴ്സണൽ|આર્સેનલ|আর্সেনাল|ஆர்சனல்/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
 // itself when it is slow, over its free allowance or offline. A call for help is never sent and never waits.
 const FAR = document.querySelector('meta[name="meaning"]')?.content;
 async function scores(text) {
   const own = rank(index, text), sent = clean(text).text;
-  if (!FAR || !sent || urgent(text)) return own;
+  if (!FAR || !sent || urgent(text) || own[0]?.intent === 'danger') return own;
   try {
     const r = await fetch(FAR, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent }), signal: AbortSignal.timeout(2000) });
     return r.ok ? blend(own, (await r.json()).scores) : own;
@@ -196,7 +196,7 @@ const LAST = {
 function fix(id, n) {
   const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
   const last = LAST[f.end] || LAST.ask, say1 = end ? t(f.told || last.say) : told1(step), note = !end && step.note ? t(step.note) : '';
-  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade};--k:${f.ink}"></div><div class="side${say1.length + note.length > 110 || (end && lang === 'ml') ? ' much' : ''}">
+  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade};--k:${f.ink}"></div><div class="side${say1.length + note.length > 110 || (end && ['ml', 'ta'].includes(lang)) ? ' much' : ''}">
     ${(f.all && !f.kinds) || end ? '' : kinds()}
     ${end ? '' : `<p class="count" aria-label="${esc(t('step.of', { n, total: all.length }))}">${all.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('')}</p>`}
     <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
