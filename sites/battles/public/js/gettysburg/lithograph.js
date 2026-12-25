@@ -162,9 +162,9 @@ export function create(canvas, army) {
     draw({ t, clock, viewProj, eye, cam }) {
       const { day, hour } = hourAt(t), now = lightAt(hour, day === 3 ? 1 : 0, day === 4 ? smooth(Math.min(1, Math.max(0, (hour - 8) / 4))) : 0);
       // Dusk on Culp's Hill is fought by its own light: a warm strip of sky is left behind the trees, and each volley from the
-      // log wall lights trunks, faces and smoke for a moment. It follows battle time, so a still stays still.
+      // log wall lights trunks, faces and smoke for a moment, for an eye down among them. It follows battle time, so a still stays still.
       if (now.night > 0.05) {
-        const firing = eye[0] > 18 && t > 105 && t < 129 && !(t > 115 && t < 118), beat = Math.max(0, Math.sin(t * 9.1) * Math.sin(t * 3.7 + 1)), flare = firing ? beat * beat * now.night : 0, k = now.night;
+        const firing = eye[0] > 18 && t > 105 && t < 129 && !(t > 115 && t < 118), beat = Math.max(0, Math.sin(t * 9.1) * Math.sin(t * 3.7 + 1)), near = 0.5 * (1 - smooth(Math.min(1, Math.max(0, (eye[1] - 5) / 3)))), flare = firing ? beat * beat * now.night * near : 0, k = now.night;
         now.low = mix3(now.low, [1, 0.6, 0.34], 0.7 * k); now.wash = now.wash.map((c, i) => c + [0.62, 0.4, 0.16][i] * flare); now.night = k * (0.6 - 0.25 * flare);
       }
       // What the camera is looking at: where its line of sight meets the ground. Trees between here and there are left out.

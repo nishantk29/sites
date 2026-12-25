@@ -90,6 +90,7 @@ Not measured: real phone frame time.
 - One camera path, `public/js/ayacucho/views.js`: rows of seconds, a unit ridden with (or none), where the eye is, the way
   it looks, how high it rides above the ground and how far it tips down. The eye is about 3.3 units up (a figure is 2.4),
   so the reader sees the field as a rider does. `viewAt` turns that into the player's point, distance, turn and tip.
+  Where the path breaks off, and after Next, Back or the slider, `engine/glide.js` flies the eye over the heads.
   One wide view from above, two seconds long, shows the lettered border in the first step. `test/ayacucho-views.test.mjs`
   keeps the eye out of the ravines and the gully and keeps each step's subject in the narrowest picture where Next stops.
 - Lines, not blocks: a battalion on foot is laid out three ranks deep in the renderer, inside the footprint its keys

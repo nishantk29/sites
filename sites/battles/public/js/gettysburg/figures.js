@@ -22,7 +22,7 @@ const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, t
 const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 158; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const thick = (f) => (f.big ? Math.ceil(f.n * 1.7) : f.n);
-const banks = (f) => Math.ceil(f.w / (f.big ? 1.5 : 1.1));
+const banks = (f) => Math.ceil((f.w * (f.bank ?? 1)) / (f.big ? 1.5 : 1.1));
 
 /** Each man's place in the line: [file, rank, company]. The count is the unit's own; only the spacing is drill. */
 export function drill(unit) {
