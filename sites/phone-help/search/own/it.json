@@ -1613,6 +1613,7 @@
   "scheme": "pensione sussidio bonus aiuti",
   "true": "vero vera fidarmi affidabil",
   "price": "prezzo costa gratis",
-  "hacked": "hacker clonat"
+  "hacked": "hacker clonat",
+  "_skip": "cestino"
  }
 }
