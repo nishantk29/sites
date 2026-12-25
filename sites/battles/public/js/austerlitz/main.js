@@ -26,7 +26,7 @@ const art = {
 const on = ({ x, z, y = 0, dist, yaw, pitch }) => { const back = y / Math.tan(pitch); return { x: x - Math.sin(yaw) * back, z: z - Math.cos(yaw) * back, dist: dist + y / Math.sin(pitch), yaw, pitch }; };
 const glide = (from, to) => ({ ...on(from), to: on(to) });
 const shots = [
-  glide({ x: -9.5, z: 25, y: 4.9, dist: 13, yaw: -1.05, pitch: 0.27 }, { x: -16, z: 10, y: 2.4, dist: 39, yaw: -1.95, pitch: 0.34 }),
+  glide({ x: -9.5, z: 25, y: 4.9, dist: 13, yaw: -1.05, pitch: 0.27 }, { x: -13, z: 22, y: 3.2, dist: 19, yaw: -1.3, pitch: 0.27 }),
   glide({ x: -42, z: 41, y: -1, dist: 21, yaw: 0.8, pitch: 0.28 }, { x: -41, z: 36.5, y: -1, dist: 30, yaw: 0.35, pitch: 0.34 }),
   on({ x: -7, z: 6, y: 3, dist: 27, yaw: -1.7, pitch: 0.27 }),
   glide({ x: -7, z: 10, y: 3.6, dist: 20, yaw: -1.4, pitch: 0.28 }, { x: -3, z: 9, y: 3, dist: 24, yaw: -0.35, pitch: 0.32 }),
