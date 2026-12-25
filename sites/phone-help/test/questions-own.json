@@ -10068,5 +10068,435 @@
   "q": "розкажи анекдот",
   "lang": "uk",
   "want": "chat"
+ },
+ {
+  "q": "orang call saya tapi phone diam je",
+  "lang": "ms",
+  "want": "ring"
+ },
+ {
+  "q": "huruf dia halus sangat mata saya tak larat",
+  "lang": "ms",
+  "want": "text"
+ },
+ {
+  "q": "duduk bawah matahari langsung tak nampak skrin",
+  "lang": "ms",
+  "want": "dark"
+ },
+ {
+  "q": "phone saya stuck tekan apa pun tak jadi",
+  "lang": "ms",
+  "want": "frozen"
+ },
+ {
+  "q": "cas penuh pagi tengah hari dah tinggal sepuluh peratus",
+  "lang": "ms",
+  "want": "battery"
+ },
+ {
+  "q": "cucuk wayar semalaman peratus tak naik",
+  "lang": "ms",
+  "want": "charge"
+ },
+ {
+  "q": "asyik keluar tulisan storan hampir penuh",
+  "lang": "ms",
+  "want": "storage"
+ },
+ {
+  "q": "nak buka apa-apa lembab betul phone ni",
+  "lang": "ms",
+  "want": "slow"
+ },
+ {
+  "q": "wifi rumah tak nak sambung",
+  "lang": "ms",
+  "want": "wifi"
+ },
+ {
+  "q": "keluar rumah je internet terus takde",
+  "lang": "ms",
+  "want": "data"
+ },
+ {
+  "q": "phone saya panas macam seterika",
+  "lang": "ms",
+  "want": "hot"
+ },
+ {
+  "q": "tengah baca resipi tiba-tiba skrin gelap sendiri",
+  "lang": "ms",
+  "want": "sleep"
+ },
+ {
+  "q": "macam mana nak pasang lampu belakang phone",
+  "lang": "ms",
+  "want": "torch"
+ },
+ {
+  "q": "beli earbud tak reti nak guna",
+  "lang": "ms",
+  "want": "ear"
+ },
+ {
+  "q": "cucu saya tukar phone jadi bahasa cina",
+  "lang": "ms",
+  "want": "language"
+ },
+ {
+  "q": "dia suruh pasang ios baru selamat ke",
+  "lang": "ms",
+  "want": "update"
+ },
+ {
+  "q": "ada nombor ni asyik kacau saya",
+  "lang": "ms",
+  "want": "block"
+ },
+ {
+  "q": "orang bank call minta nombor yang masuk sms",
+  "lang": "ms",
+  "want": "scam"
+ },
+ {
+  "q": "dapat sms bungkusan suruh tekan untuk bayar pos",
+  "lang": "ms",
+  "want": "link"
+ },
+ {
+  "q": "boleh ke hantar gambar kad atm saya",
+  "lang": "ms",
+  "want": "details"
+ },
+ {
+  "q": "password macam mana yang orang susah nak teka",
+  "lang": "ms",
+  "want": "password"
+ },
+ {
+  "q": "phone saya tertinggal dalam grab",
+  "lang": "ms",
+  "want": "lost"
+ },
+ {
+  "q": "vpn free tu buat apa sebenarnya",
+  "lang": "ms",
+  "want": "vpn"
+ },
+ {
+  "q": "kecerdasan buatan tu benda apa",
+  "lang": "ms",
+  "want": "ai"
+ },
+ {
+  "q": "boleh tak sembang dengan chatgpt tak payah taip",
+  "lang": "ms",
+  "want": "talk"
+ },
+ {
+  "q": "saya nak ada email tapi tak faham",
+  "lang": "ms",
+  "want": "email"
+ },
+ {
+  "q": "gambar kahwin saya terpadam",
+  "lang": "ms",
+  "want": "photosback"
+ },
+ {
+  "q": "ikon bank saya dah takde kat skrin",
+  "lang": "ms",
+  "want": "missing"
+ },
+ {
+  "q": "nak semua jadi besar termasuk gambar kecil tu",
+  "lang": "ms",
+  "want": "bigger"
+ },
+ {
+  "q": "malam-malam mata pedih tengok phone",
+  "lang": "ms",
+  "want": "nightlight"
+ },
+ {
+  "q": "nak phone tolong bacakan tulisan untuk saya",
+  "lang": "ms",
+  "want": "readme"
+ },
+ {
+  "q": "phone asyik bercakap setiap kali saya tekan",
+  "lang": "ms",
+  "want": "talking"
+ },
+ {
+  "q": "gambar dia senget sendiri",
+  "lang": "ms",
+  "want": "rotate"
+ },
+ {
+  "q": "nak letak gambar cucu kat skrin depan",
+  "lang": "ms",
+  "want": "wallpaper"
+ },
+ {
+  "q": "suara orang dalam call perlahan sangat",
+  "lang": "ms",
+  "want": "speaker"
+ },
+ {
+  "q": "jangan berbunyi masa saya tidur",
+  "lang": "ms",
+  "want": "quiet"
+ },
+ {
+  "q": "nombor tak kenal call saya sepanjang hari",
+  "lang": "ms",
+  "want": "unknown"
+ },
+ {
+  "q": "esok kena bangun pukul lima pagi",
+  "lang": "ms",
+  "want": "alarm"
+ },
+ {
+  "q": "apps tu asyik keluar sendiri",
+  "lang": "ms",
+  "want": "badapp"
+ },
+ {
+  "q": "jam kat phone cepat sejam",
+  "lang": "ms",
+  "want": "clock"
+ },
+ {
+  "q": "iklan keluar merata-rata",
+  "lang": "ms",
+  "want": "popups"
+ },
+ {
+  "q": "baru beli phone lain nak pindah semua isi",
+  "lang": "ms",
+  "want": "newphone"
+ },
+ {
+  "q": "dia tulis tiada kad sim",
+  "lang": "ms",
+  "want": "nosim"
+ },
+ {
+  "q": "nak bagi internet phone kat laptop",
+  "lang": "ms",
+  "want": "hotspot"
+ },
+ {
+  "q": "nak pergi hospital ikut jalan mana",
+  "lang": "ms",
+  "want": "map_go"
+ },
+ {
+  "q": "nak buang banyak gambar sekali gus",
+  "lang": "ms",
+  "want": "photosdel"
+ },
+ {
+  "q": "macam mana nak ss skrin",
+  "lang": "ms",
+  "want": "screenshot"
+ },
+ {
+  "q": "nak buang game dari phone",
+  "lang": "ms",
+  "want": "delapp"
+ },
+ {
+  "q": "nak cakap je biar phone yang tulis",
+  "lang": "ms",
+  "want": "dictate"
+ },
+ {
+  "q": "kat kedai makan ada kotak hitam putih nak tengok menu",
+  "lang": "ms",
+  "want": "qr"
+ },
+ {
+  "q": "terlupa password gmail",
+  "lang": "ms",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "email tak masuk dah sebab penuh",
+  "lang": "ms",
+  "want": "gm_full"
+ },
+ {
+  "q": "nak ada whatsapp jugak",
+  "lang": "ms",
+  "want": "wa_get"
+ },
+ {
+  "q": "nak tengok muka anak masa bercakap",
+  "lang": "ms",
+  "want": "wa_call"
+ },
+ {
+  "q": "macam mana nak hantar voice",
+  "lang": "ms",
+  "want": "wa_voice"
+ },
+ {
+  "q": "tersilap hantar whatsapp kat orang lain",
+  "lang": "ms",
+  "want": "wa_delete"
+ },
+ {
+  "q": "rasa macam suami saya baca whatsapp saya",
+  "lang": "ms",
+  "want": "wa_linked"
+ },
+ {
+  "q": "ada orang pinjam duit kawan guna whatsapp saya",
+  "lang": "ms",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "asyik kena masuk group padahal tak nak",
+  "lang": "ms",
+  "want": "wa_group"
+ },
+ {
+  "q": "nak kunci phone supaya orang tak boleh buka",
+  "lang": "ms",
+  "want": "setpin"
+ },
+ {
+  "q": "jari saya phone dah tak baca",
+  "lang": "ms",
+  "want": "finger"
+ },
+ {
+  "q": "takut ada orang curi dengar ikut phone",
+  "lang": "ms",
+  "want": "spying"
+ },
+ {
+  "q": "duit dalam akaun saya licin",
+  "lang": "ms",
+  "want": "sc_money"
+ },
+ {
+  "q": "cucu call menangis minta duit",
+  "lang": "ms",
+  "want": "sc_voice"
+ },
+ {
+  "q": "polis dalam video call kata nak tangkap saya",
+  "lang": "ms",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "dia suruh download anydesk",
+  "lang": "ms",
+  "want": "sc_remote"
+ },
+ {
+  "q": "dapat duit dengan like video je katanya",
+  "lang": "ms",
+  "want": "sc_job"
+ },
+ {
+  "q": "along ugut keluarga saya",
+  "lang": "ms",
+  "want": "sc_loan"
+ },
+ {
+  "q": "katanya saya menang kereta",
+  "lang": "ms",
+  "want": "sc_prize"
+ },
+ {
+  "q": "dia nak sebar gambar bogel saya kalau tak bayar",
+  "lang": "ms",
+  "want": "sc_photo"
+ },
+ {
+  "q": "kedai kasut online ni boleh percaya ke",
+  "lang": "ms",
+  "want": "sc_shop"
+ },
+ {
+  "q": "fb saya kena hack tak boleh masuk",
+  "lang": "ms",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "dapat surat tapi tak faham isinya",
+  "lang": "ms",
+  "want": "ai_letter"
+ },
+ {
+  "q": "ada kentang dengan telur nak masak apa",
+  "lang": "ms",
+  "want": "ai_cook"
+ },
+ {
+  "q": "nak tanya doktor apa pasal sakit pinggang saya",
+  "lang": "ms",
+  "want": "ai_health"
+ },
+ {
+  "q": "tulisan kat kotak ubat tak nampak",
+  "lang": "ms",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "nak buat resume untuk kerja driver",
+  "lang": "ms",
+  "want": "ai_cv"
+ },
+ {
+  "q": "saya layak dapat bantuan ke",
+  "lang": "ms",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "suami saya jatuh tak bernafas",
+  "lang": "ms",
+  "want": "danger"
+ },
+ {
+  "q": "dapur saya terbakar",
+  "lang": "ms",
+  "want": "danger"
+ },
+ {
+  "q": "saya dah tak nak hidup lagi",
+  "lang": "ms",
+  "want": "danger"
+ },
+ {
+  "q": "dada saya sakit sangat",
+  "lang": "ms",
+  "want": "danger"
+ },
+ {
+  "q": "lupa pin nak buka phone",
+  "lang": "ms",
+  "want": "passcode"
+ },
+ {
+  "q": "cermin dia retak seribu",
+  "lang": "ms",
+  "want": "broken"
+ },
+ {
+  "q": "gambar yang saya tangkap semua kabur",
+  "lang": "ms",
+  "want": "camerabad"
+ },
+ {
+  "q": "cerita lawak sikit",
+  "lang": "ms",
+  "want": "chat"
  }
 ]

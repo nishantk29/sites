@@ -39,4 +39,4 @@ A one-page directory of small sites by Hate the Spurs, served at https://sites.h
 
 ## Other languages
 
-The front page and Help come in Spanish, German, Chinese, Arabic and Hindi (`i18n/`, built into `dist/` at deploy by `scripts/i18n/site.mjs`). Machine translated; each page says no native speaker has read it. A changed English line shows in English until translated again.
+The front page and Help come in many languages (`i18n/`, built into `dist/` at deploy by `scripts/i18n/site.mjs`). Machine translated; each page says no native speaker has read it. A changed English line shows in English until translated again. The deploy on merge only rebuilds an app whose own folder changed, so a change that is only under `scripts/i18n/` reaches the site at its next change here.
