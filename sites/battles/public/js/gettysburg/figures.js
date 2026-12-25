@@ -111,8 +111,8 @@ export function buildFigures(army, scenery = []) {
           put(K.gun, x, y, z, SIZE * 1.15 * (full ? 1 : high), facing, back, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
           put(K.limber, x - sn * 2.6, heightAt(x - sn * 2.6, z + cs * 2.6), z + cs * 2.6, SIZE * 1.15, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
           if (d < 45) {
-            { const hx = x - sn * 3.3 + cs * 1.1, hz = z + cs * 3.3 + sn * 1.1; if ((luck * 5) % 1 < 0.5) put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + 1.2 + luck, 0, 0, 0, 0, 0, 0, smooth(clamp((t - 131 - luck * 3) / 0.7, 0, 1)), luck, 0, 0, 0); } // a spare horse; shells find it in the cannonade
-            for (const dxh of [-0.3, 0.3]) { const hx = x - sn * 4 + cs * dxh, hz = z + cs * 4 + sn * dxh; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, (luck + dxh + 1) % 1, 0, 0, 0); }
+            if (d < 22) { const hx = x - sn * 3.3 + cs * 1.1, hz = z + cs * 3.3 + sn * 1.1; if ((luck * 5) % 1 < 0.5) put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + 1.2 + luck, 0, 0, 0, 0, 0, 0, smooth(clamp((t - 131 - luck * 3) / 0.7, 0, 1)), luck, 0, 0, 0); } // a spare horse; shells find it in the cannonade
+            if (d < 22) for (const dxh of [-0.3, 0.3]) { const hx = x - sn * 4 + cs * dxh, hz = z + cs * 4 + sn * dxh; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, (luck + dxh + 1) % 1, 0, 0, 0); }
             // The crew: one rams, one stands to the vent, two bring the next round up. They stand clear when she fires.
             const busy = age > 1.2 && age < 6 ? 1 : 0, crew = d < 17 && near < MOST ? `${side}-crew` : `${side}-far`; if (d < 17) near += 2;
             [[-0.34, -0.35, 1], [0.34, 0.1, 0], [-0.5, 0.75, 0], [0.45, 1.3, 0]].forEach(([a, b, rams], k) => { const cx = x + cs * a - sn * b, cz = z + sn * a + cs * b; put(K[crew], cx, heightAt(cx, cz), cz, size, facing + (rams ? (a < 0 ? 1.2 : -1.2) * busy : (k - 1.5) * 0.3), 0, 0, 0, 0, rams * busy, 0, 0, (luck * 7 + k * 0.23) % 1, 0, 0, 0); });
