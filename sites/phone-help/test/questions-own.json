@@ -11133,5 +11133,640 @@
   "q": "oma ademt heel raar",
   "lang": "nl",
   "want": "danger"
+ },
+ {
+  "q": "de ce nu aud nimic când mă caută fata",
+  "lang": "ro",
+  "want": "ring"
+ },
+ {
+  "q": "fără ochelari nu deslușesc nicio literă",
+  "lang": "ro",
+  "want": "text"
+ },
+ {
+  "q": "în curte abia văd ceva pe ecran",
+  "lang": "ro",
+  "want": "dark"
+ },
+ {
+  "q": "apăs peste tot și degeaba",
+  "lang": "ro",
+  "want": "frozen"
+ },
+ {
+  "q": "la amiază e aproape gol",
+  "lang": "ro",
+  "want": "battery"
+ },
+ {
+  "q": "îl bag în priză și procentul nu crește",
+  "lang": "ro",
+  "want": "charge"
+ },
+ {
+  "q": "vreau să fac o poză și zice că nu mai e loc",
+  "lang": "ro",
+  "want": "storage"
+ },
+ {
+  "q": "stau un minut până se deschide orice",
+  "lang": "ro",
+  "want": "slow"
+ },
+ {
+  "q": "nu se leagă de cutia de internet din casă",
+  "lang": "ro",
+  "want": "wifi"
+ },
+ {
+  "q": "cum ies din casă nu mai am net",
+  "lang": "ro",
+  "want": "data"
+ },
+ {
+  "q": "îmi frige palma când îl țin",
+  "lang": "ro",
+  "want": "hot"
+ },
+ {
+  "q": "îl las din mână și imediat e negru",
+  "lang": "ro",
+  "want": "sleep"
+ },
+ {
+  "q": "a rămas o luminiță aprinsă în spate",
+  "lang": "ro",
+  "want": "torch"
+ },
+ {
+  "q": "nu aud nimic în căștile noi fără fir",
+  "lang": "ro",
+  "want": "ear"
+ },
+ {
+  "q": "dintr-odată totul e în spaniolă",
+  "lang": "ro",
+  "want": "language"
+ },
+ {
+  "q": "mă bate la cap cu o versiune nouă",
+  "lang": "ro",
+  "want": "update"
+ },
+ {
+  "q": "fostul meu soț să nu mă mai poată suna",
+  "lang": "ro",
+  "want": "block"
+ },
+ {
+  "q": "un domn de la bcr îmi cere pinul",
+  "lang": "ro",
+  "want": "scam"
+ },
+ {
+  "q": "fan courier scrie să plătesc doi lei printr-un link",
+  "lang": "ro",
+  "want": "link"
+ },
+ {
+  "q": "pot să-i dau cuiva numărul contului",
+  "lang": "ro",
+  "want": "details"
+ },
+ {
+  "q": "nu știu ce parolă să inventez",
+  "lang": "ro",
+  "want": "password"
+ },
+ {
+  "q": "ieri îl aveam și azi nu mai e nicăieri telefonul",
+  "lang": "ro",
+  "want": "lost"
+ },
+ {
+  "q": "nepotul zice să-mi pun vpn",
+  "lang": "ro",
+  "want": "vpn"
+ },
+ {
+  "q": "ce e chatgpt ăsta de care vorbește lumea",
+  "lang": "ro",
+  "want": "ai"
+ },
+ {
+  "q": "pot să vorbesc cu gemini în loc să tastez",
+  "lang": "ro",
+  "want": "talk"
+ },
+ {
+  "q": "îmi cer adresa de mail și eu nu am",
+  "lang": "ro",
+  "want": "email"
+ },
+ {
+  "q": "copilul mi-a șters toate fotografiile",
+  "lang": "ro",
+  "want": "photosback"
+ },
+ {
+  "q": "unde a dispărut semnul de la whatsapp",
+  "lang": "ro",
+  "want": "missing"
+ },
+ {
+  "q": "se pot face butoanele mai mari pentru bunica",
+  "lang": "ro",
+  "want": "bigger"
+ },
+ {
+  "q": "în pat lumina ecranului îmi obosește ochii",
+  "lang": "ro",
+  "want": "nightlight"
+ },
+ {
+  "q": "poate să-mi citească el cu glas tare",
+  "lang": "ro",
+  "want": "readme"
+ },
+ {
+  "q": "de ce spune numele fiecărui buton",
+  "lang": "ro",
+  "want": "talking"
+ },
+ {
+  "q": "când stau culcat se răsucește imaginea",
+  "lang": "ro",
+  "want": "rotate"
+ },
+ {
+  "q": "nu-mi place imaginea din spatele iconițelor",
+  "lang": "ro",
+  "want": "wallpaper"
+ },
+ {
+  "q": "îi aud foarte încet pe cei cu care vorbesc",
+  "lang": "ro",
+  "want": "speaker"
+ },
+ {
+  "q": "după unsprezece noaptea să nu se mai audă",
+  "lang": "ro",
+  "want": "quiet"
+ },
+ {
+  "q": "zilnic mă sună tot felul de firme",
+  "lang": "ro",
+  "want": "unknown"
+ },
+ {
+  "q": "mâine trebuie să mă scol la șase și jumătate",
+  "lang": "ro",
+  "want": "alarm"
+ },
+ {
+  "q": "aplicația de la bancă se închide singură",
+  "lang": "ro",
+  "want": "badapp"
+ },
+ {
+  "q": "merge cu o oră în urmă",
+  "lang": "ro",
+  "want": "clock"
+ },
+ {
+  "q": "îmi sar reclame în față tot timpul",
+  "lang": "ro",
+  "want": "popups"
+ },
+ {
+  "q": "cum îmi trec contactele pe aparatul nou",
+  "lang": "ro",
+  "want": "newphone"
+ },
+ {
+  "q": "scrie că lipsește cartela",
+  "lang": "ro",
+  "want": "nosim"
+ },
+ {
+  "q": "laptopul poate lua internet de la telefon",
+  "lang": "ro",
+  "want": "hotspot"
+ },
+ {
+  "q": "pe unde ajung la spital cu mașina",
+  "lang": "ro",
+  "want": "map_go"
+ },
+ {
+  "q": "vreau să arunc o grămadă de fotografii vechi",
+  "lang": "ro",
+  "want": "photosdel"
+ },
+ {
+  "q": "cum pozez ce am acum pe ecran",
+  "lang": "ro",
+  "want": "screenshot"
+ },
+ {
+  "q": "vreau să dau jos un joc de pe telefon",
+  "lang": "ro",
+  "want": "delapp"
+ },
+ {
+  "q": "eu vorbesc și el să scrie",
+  "lang": "ro",
+  "want": "dictate"
+ },
+ {
+  "q": "pătratul acela de pe afiș de la restaurant",
+  "lang": "ro",
+  "want": "qr"
+ },
+ {
+  "q": "google vrea o parolă pe care n-o mai știu",
+  "lang": "ro",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "gmail zice că nu mai are spațiu",
+  "lang": "ro",
+  "want": "gm_full"
+ },
+ {
+  "q": "cum îmi pun whatsapp pe telefon",
+  "lang": "ro",
+  "want": "wa_get"
+ },
+ {
+  "q": "vreau să văd nepoții când îi sun",
+  "lang": "ro",
+  "want": "wa_call"
+ },
+ {
+  "q": "cum trimit ceva spus cu gura pe whatsapp",
+  "lang": "ro",
+  "want": "wa_voice"
+ },
+ {
+  "q": "mesajul nu era pentru ea cum îl iau înapoi",
+  "lang": "ro",
+  "want": "wa_delete"
+ },
+ {
+  "q": "cred că cineva îmi vede conversațiile",
+  "lang": "ro",
+  "want": "wa_linked"
+ },
+ {
+  "q": "altcineva a intrat în whatsapp-ul meu",
+  "lang": "ro",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "vreau să ies din grupul de familie",
+  "lang": "ro",
+  "want": "wa_group"
+ },
+ {
+  "q": "să nu poată umbla nimeni în telefonul meu",
+  "lang": "ro",
+  "want": "setpin"
+ },
+ {
+  "q": "să se deschidă cu degetul mare",
+  "lang": "ro",
+  "want": "finger"
+ },
+ {
+  "q": "ce aplicații mă pot asculta",
+  "lang": "ro",
+  "want": "spying"
+ },
+ {
+  "q": "mi-au luat 800 de lei din cont și nu am fost eu",
+  "lang": "ro",
+  "want": "sc_money"
+ },
+ {
+  "q": "cineva zice că fiul meu a avut accident și trebuie bani",
+  "lang": "ro",
+  "want": "sc_voice"
+ },
+ {
+  "q": "un polițist la telefon zice că mă ridică",
+  "lang": "ro",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "domnul acela vrea să-mi pun anydesk",
+  "lang": "ro",
+  "want": "sc_remote"
+ },
+ {
+  "q": "se câștigă bani dând like la filmulețe",
+  "lang": "ro",
+  "want": "sc_job"
+ },
+ {
+  "q": "mă amenință că nu am plătit datoria",
+  "lang": "ro",
+  "want": "sc_loan"
+ },
+ {
+  "q": "am câștigat o mașină dar trebuie să plătesc întâi",
+  "lang": "ro",
+  "want": "sc_prize"
+ },
+ {
+  "q": "un străin vrea bani altfel trimite pozele mele goale",
+  "lang": "ro",
+  "want": "sc_photo"
+ },
+ {
+  "q": "haina e plătită dar n-a mai venit",
+  "lang": "ro",
+  "want": "sc_shop"
+ },
+ {
+  "q": "a intrat cineva pe facebook-ul meu",
+  "lang": "ro",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "nu pricep nimic din hârtia de la anaf",
+  "lang": "ro",
+  "want": "ai_letter"
+ },
+ {
+  "q": "ce fac cu niște paste și brânză rămase",
+  "lang": "ro",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ce îl întreb pe doctor despre spatele meu",
+  "lang": "ro",
+  "want": "ai_health"
+ },
+ {
+  "q": "ce scrie pe cutia asta de pastile",
+  "lang": "ro",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "cum scriu o cerere de angajare",
+  "lang": "ro",
+  "want": "ai_cv"
+ },
+ {
+  "q": "am dreptul la vreun ajutor de la primărie",
+  "lang": "ro",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "soțul meu e căzut pe jos și nu răspunde",
+  "lang": "ro",
+  "want": "danger"
+ },
+ {
+  "q": "bunicul nu mai are aer",
+  "lang": "ro",
+  "want": "danger"
+ },
+ {
+  "q": "a luat foc bucătăria",
+  "lang": "ro",
+  "want": "danger"
+ },
+ {
+  "q": "nu mai vreau să trăiesc",
+  "lang": "ro",
+  "want": "danger"
+ },
+ {
+  "q": "nu mai știu codul cu care se deschide",
+  "lang": "ro",
+  "want": "passcode"
+ },
+ {
+  "q": "a căzut pe gresie și s-a făcut geamul țăndări",
+  "lang": "ro",
+  "want": "broken"
+ },
+ {
+  "q": "toate pozele ies încețoșate",
+  "lang": "ro",
+  "want": "camerabad"
+ },
+ {
+  "q": "zi-mi și mie un banc",
+  "lang": "ro",
+  "want": "chat"
+ },
+ {
+  "q": "m-au sunat de trei ori și n-am știut",
+  "lang": "ro",
+  "want": "ring"
+ },
+ {
+  "q": "mă chinui să citesc ce scrie",
+  "lang": "ro",
+  "want": "text"
+ },
+ {
+  "q": "toată noaptea la priză și tot descărcat",
+  "lang": "ro",
+  "want": "charge"
+ },
+ {
+  "q": "nu mai încape niciun filmuleț",
+  "lang": "ro",
+  "want": "storage"
+ },
+ {
+  "q": "la fiul meu acasă nu prinde wifi-ul",
+  "lang": "ro",
+  "want": "wifi"
+ },
+ {
+  "q": "nepotul mi l-a pus pe chinezește",
+  "lang": "ro",
+  "want": "language"
+ },
+ {
+  "q": "am căutat peste tot și mobilul nu e",
+  "lang": "ro",
+  "want": "lost"
+ },
+ {
+  "q": "s-au șters pozele de la nuntă",
+  "lang": "ro",
+  "want": "photosback"
+ },
+ {
+  "q": "toată ziua mă sună oameni pe care nu-i cunosc",
+  "lang": "ro",
+  "want": "unknown"
+ },
+ {
+  "q": "marți la opt să mă trezească",
+  "lang": "ro",
+  "want": "alarm"
+ },
+ {
+  "q": "copiii mi-au dat alt telefon cum pun tot pe el",
+  "lang": "ro",
+  "want": "newphone"
+ },
+ {
+  "q": "pe masă la cafenea e un pătrat cu puncte negre",
+  "lang": "ro",
+  "want": "qr"
+ },
+ {
+  "q": "am scris în grupul greșit și vreau să dispară",
+  "lang": "ro",
+  "want": "wa_delete"
+ },
+ {
+  "q": "vreau să ceară un număr înainte să se deschidă",
+  "lang": "ro",
+  "want": "setpin"
+ },
+ {
+  "q": "am comandat pantofi și nu vine nimic",
+  "lang": "ro",
+  "want": "sc_shop"
+ },
+ {
+  "q": "am primit ceva de la primărie și nu înțeleg un cuvânt",
+  "lang": "ro",
+  "want": "ai_letter"
+ },
+ {
+  "q": "am cartofi și un ou ce pot face",
+  "lang": "ro",
+  "want": "ai_cook"
+ },
+ {
+  "q": "îmi cere codul de deschidere și l-am uitat",
+  "lang": "ro",
+  "want": "passcode"
+ },
+ {
+  "q": "soția mea zace pe podeaua din bucătărie și nu mai vorbește",
+  "lang": "ro",
+  "want": "danger"
+ },
+ {
+  "q": "bunica respiră foarte ciudat",
+  "lang": "ro",
+  "want": "danger"
+ },
+ {
+  "q": "a rămas înțepenit pe poza cu pisica",
+  "lang": "ro",
+  "want": "frozen"
+ },
+ {
+  "q": "îl încarc de trei ori pe zi",
+  "lang": "ro",
+  "want": "battery"
+ },
+ {
+  "q": "de ce e așa de stins ecranul ziua",
+  "lang": "ro",
+  "want": "dark"
+ },
+ {
+  "q": "mi-a scăpat în găleată",
+  "lang": "ro",
+  "want": "wet"
+ },
+ {
+  "q": "zice memorie insuficientă",
+  "lang": "ro",
+  "want": "storage"
+ },
+ {
+  "q": "se încinge când vorbesc mult",
+  "lang": "ro",
+  "want": "hot"
+ },
+ {
+  "q": "una dintre căști nu mai cântă",
+  "lang": "ro",
+  "want": "ear"
+ },
+ {
+  "q": "vreau să scap de un număr care mă sâcâie",
+  "lang": "ro",
+  "want": "block"
+ },
+ {
+  "q": "am dat click pe ceva de la poșta română",
+  "lang": "ro",
+  "want": "link"
+ },
+ {
+  "q": "e bună parola cu data nașterii",
+  "lang": "ro",
+  "want": "password"
+ },
+ {
+  "q": "nu mai e iconița cu soarele pe ecran",
+  "lang": "ro",
+  "want": "missing"
+ },
+ {
+  "q": "cum pun un joc de șah",
+  "lang": "ro",
+  "want": "getapp"
+ },
+ {
+  "q": "de ce e fundalul negru și literele albe",
+  "lang": "ro",
+  "want": "darkmode"
+ },
+ {
+  "q": "vreau poza câinelui pe ecran",
+  "lang": "ro",
+  "want": "wallpaper"
+ },
+ {
+  "q": "vreau altă melodie când sunt sunat",
+  "lang": "ro",
+  "want": "ringtone"
+ },
+ {
+  "q": "filmulețul se vede dar nu se aude",
+  "lang": "ro",
+  "want": "novideo"
+ },
+ {
+  "q": "cum trec numărul vecinei în agendă",
+  "lang": "ro",
+  "want": "contact"
+ },
+ {
+  "q": "mi s-au terminat gb înainte de sfârșitul lunii",
+  "lang": "ro",
+  "want": "datause"
+ },
+ {
+  "q": "merg în grecia și vreau internet acolo",
+  "lang": "ro",
+  "want": "roaming"
+ },
+ {
+  "q": "cum îi dau fetei mele o fotografie",
+  "lang": "ro",
+  "want": "sendphoto"
+ },
+ {
+  "q": "am salvat biletul de tren și nu-l mai găsesc",
+  "lang": "ro",
+  "want": "download"
  }
 ]
