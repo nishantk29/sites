@@ -7,7 +7,7 @@ A merge to `main` that changes this folder deploys it (`.github/workflows/deploy
 What is here:
 
 - **Cannae, 216 BC** (`/cannae/`): a Roman floor mosaic that plays the battle in six chapters. Play, pause, speed, a slider to any moment, Back and Next between chapters, drag to turn, pinch or Ctrl and wheel to zoom, name tags on or off, and a button that hands the camera back. Below the picture: how to read it, the numbers, what happened next, where historians disagree, a note on the art, and the sources.
-- **Home** (`/`): one full screen to each battle, painted by `public/js/scenes.js` in its own colours and light, with its strategy; then a map and list filtered by strategy, age and place.
+- **Home** (`/`): one full screen to each battle, with a moving picture made in a craft of its own place (`public/js/plates/`, played by `public/js/plates.js`) and its strategy; then a map and list filtered by strategy, age and place.
 - **Help** (`/help/`) and a 404 page.
 
 The other nine battles (Red Cliffs, Agincourt, First Panipat, Siege of Malta, Austerlitz, Ayacucho, Gettysburg, Adwa, Midway) each have their own page, art file and tests here, built the same way. `NOTES.md` says how a battle plugs in and who owns which file.
@@ -25,10 +25,10 @@ Plain HTML, CSS and ES modules. No framework and no bundler.
 
 ## Other languages
 
-Gettysburg has draft translations (not live; `public/` holds English only).
+Gettysburg has draft translations. `public/` holds English only; a deploy builds `dist/` (public plus the translated pages) and serves that. Each translated page says no native speaker has read it.
 
 - `i18n/languages.json`: the 50 languages, from Unicode CLDR 49 by estimated speakers, one entry per written form (the spoken Arabics share `ar`).
-- `i18n/<battle>/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` names it.
+- `i18n/<battle>/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count; `node scripts/i18n-build.mjs <folder>` warns too.
 - `node scripts/i18n-strings.mjs gettysburg` lists a page's English strings.
 - `node scripts/i18n-build.mjs <folder>` writes a copy of the site with `/<code>/gettysburg/` pages, a language switcher and search-engine tags.
 - Adding a language is data only: one JSON file (and its row, if it is not one of the 50). Read a sample back against the English before using it.
@@ -47,6 +47,7 @@ npm test                                     # node --test test/*.test.mjs
 
 - `npm test`: the Worker's headers, policy and address (`test/worker.test.mjs`), the timeline and Cannae's history (`test/battle.test.mjs`), each other battle's own test, and the home page (`test/home.test.mjs`: all ten battles listed, only ready ones linked, every map position inside its place's box).
 - `test/e2e/play.mjs`: plays the whole battle in Chromium at laptop and phone size with every control and saves screenshots of the opening, the encirclement and the end. It serves `public/` itself. Run it as `PW_DIR=<folder that holds node_modules/playwright> node test/e2e/play.mjs <screenshot folder> [light|dark]`; `QUICK=1` skips the full play. It takes about twelve minutes without a graphics card.
+- `test/e2e/plates.mjs`: takes the last moment of each home page picture (`public/plates/`: wide, square, and a strip for the opening). Run it after a picture changes.
 - `test/e2e/stills.mjs`: takes one still of each ready battle (`public/stills/<slug>.webp`) for its row on the home page. Run it after a battle's art changes, then `node pages.mjs`. A ready battle without a still is listed in words only.
 
 ## Not done

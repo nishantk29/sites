@@ -83,7 +83,7 @@
  "<0>Pickett’s Charge.</0> Historians <1>still disagree</1> about how many guns fired, for how long, and how many men walked. Estimates run from 10,500 to 15,000 men. The name is unfair too: more than half of them were not Pickett’s.": "<0>La carga de Pickett.</0> Los historiadores <1>siguen sin ponerse de acuerdo</1> sobre cuántos cañones dispararon, durante cuánto tiempo y cuántos hombres avanzaron. Las estimaciones van de 10 500 a 15 000 hombres. El nombre también es injusto: más de la mitad no eran de Pickett.",
  "<0>Little Round Top.</0> The usual story is that losing it would have lost the battle. <1>Who sent the troops there</1> was argued over for years, and some historians now think the hill mattered less than the legend says.": "<0>Little Round Top.</0> Se suele contar que perderla habría supuesto perder la batalla. <1>Quién envió allí a las tropas</1> se discutió durante años, y algunos historiadores creen hoy que la colina importó menos de lo que dice la leyenda.",
  "<0>Sickles’s move.</0> Moving forward to the Peach Orchard may have broken the Union line or broken up the attack on it. <1>People have argued about it</1> ever since.": "<0>El movimiento de Sickles.</0> Avanzar hasta el huerto de melocotoneros pudo romper la línea de la Unión o desbaratar el ataque contra ella. <1>Se ha discutido</1> desde entonces.",
- "<0>Positions and times.</0> The places are right to within a few hundred feet, but each division moves here as one tidy block. Watches in 1863 did not agree, and reports of the same event can be an hour apart. Farm fields and the edges of woods are simplified.": "<0>Posiciones y horas.</0> Los lugares son correctos con un margen de unas decenas de metros, pero aquí cada división se mueve como un bloque ordenado. Los relojes de 1863 no coincidían, y los informes de un mismo hecho pueden diferir en una hora. Los campos de cultivo y los bordes de los bosques están simplificados.",
+ "<0>Positions and times.</0> The places are right to within a few hundred feet, but each division moves here as one tidy block. Watches in 1863 did not agree, and reports of the same event can be an hour apart. Farm fields and the edges of woods are simplified.": "<0>Posiciones y horas.</0> Los lugares son correctos con un margen de unos cien metros, pero aquí cada división se mueve como un bloque ordenado. Los relojes de 1863 no coincidían, y los informes de un mismo hecho pueden diferir en una hora. Los campos de cultivo y los bordes de los bosques están simplificados.",
  "About the art": "Sobre el arte",
  "<0>What it is.</0> This is new work in the manner of a hand-coloured lithograph, a print drawn in greasy crayon on stone and tinted with watercolour. It belongs to the same year as the battle.": "<0>Qué es.</0> Es una obra nueva al estilo de la litografía coloreada a mano: una estampa dibujada con lápiz graso sobre piedra y teñida con acuarela. Es una técnica del mismo año que la batalla.",
  "<0>The prints of 1863.</0> <1>Currier &amp; Ives of New York</1> sold a Gettysburg print in 1863. John Bachelder spent 84 days walking the field that summer and autumn, then published <2>a bird’s-eye view of all three days</2>, with every hill, wood and fence. The raised ground, the blue and red troops and the lettering here follow that idea.": "<0>Las estampas de 1863.</0> <1>Currier &amp; Ives de Nueva York</1> vendió una estampa de Gettysburg en 1863. John Bachelder pasó 84 días recorriendo el campo aquel verano y otoño, y después publicó <2>una vista aérea de los tres días</2>, con cada colina, bosque y valla. El relieve, las tropas azules y rojas y la rotulación de esta página siguen esa idea.",
@@ -122,7 +122,7 @@
  "Buford’s cavalry got down from their horses and held the ground long enough for infantry to arrive.": "La caballería de Buford desmontó y aguantó el terreno el tiempo suficiente para que llegara la infantería.",
  "Hold on.": "Aguantar.",
  "Hit both ends of the line.": "Golpear los dos extremos de la línea.",
- "Outnumbered on two sides, the Union troops fell back through the town to the hills behind it.": "Superadas y atacadas por dos lados, las tropas de la Unión retrocedieron por el pueblo hasta las colinas de atrás.",
+ "Outnumbered on two sides, the Union troops fell back through the town to the hills behind it.": "Superadas en número y atacadas por dos lados, las tropas de la Unión retrocedieron por el pueblo hasta las colinas de atrás.",
  "Take the hills, and form a fishhook.": "Ocupar las colinas y formar un anzuelo.",
  "Attack both ends of it.": "Atacar sus dos extremos.",
  "Culp’s Hill, Cemetery Hill and Cemetery Ridge made a line of high ground, with every part of it close to the rest.": "Culp’s Hill, Cemetery Hill y Cemetery Ridge formaban una línea de terreno alto, con cada punto cerca de los demás.",
@@ -183,5 +183,10 @@
  "{0} of {1}": "{0} de {1}",
  "{0} July, {1} am": "{0} de julio, {1} a. m.",
  "{0} July, {1} pm": "{0} de julio, {1} p. m.",
- "Switch to light mode": "Cambiar a modo claro"
+ "Switch to light mode": "Cambiar a modo claro",
+ "<0>1 to 3 July 1863.</0> A crossroads town in Pennsylvania, ringed by low ridges.": "<0>Del 1 al 3 de julio de 1863.</0> Un pueblo en un cruce de caminos de Pensilvania, rodeado de lomas bajas.",
+ "<0>Blue:</0> the Union army under Meade, 83,000 to 94,000 men.": "<0>Azul:</0> el ejército de la Unión al mando de Meade, de 83 000 a 94 000 hombres.",
+ "<0>Red:</0> Lee’s Confederate army, 69,000 to 75,000 men.": "<0>Rojo:</0> el ejército confederado de Lee, de 69 000 a 75 000 hombres.",
+ "Lee is trying to win the war on Northern ground. It is his last invasion of the North.": "Lee intenta ganar la guerra en territorio del Norte. Es su última invasión del Norte.",
+ "<0>Watch for</0> the ridges. Whoever holds the high ground each day decides who has to attack uphill.": "<0>Fíjate en</0> las lomas. Quien domina las alturas cada día decide quién tiene que atacar cuesta arriba."
 }

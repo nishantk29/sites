@@ -1,0 +1,105 @@
+// The city guide: every statement has a source, every source is used and reachable by https, and old addresses forward.
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from './helpers.js';
+import guide from '../src/generated/guide.js';
+import { createApp } from '../src/app.js';
+
+const politician = JSON.parse(readFileSync(join(ROOT, 'data', 'politicians', 'zohran-mamdani.json'), 'utf8'));
+const app = createApp([politician], { guide });
+const get = (path) => app.fetch(new Request(`https://receipts.hatethespurs.com${path}`));
+const written = [...Object.values(guide.policyPages).map((d) => [`/policies/${d.id}/`, d]), ...Object.values(guide.partPages).map((d) => [`/government/${d.id}/`, d])];
+
+/** Every object in a page that states something: it has `text`, `does` or `value`. */
+function claims(node, found = []) {
+  if (Array.isArray(node)) node.forEach((n) => claims(n, found));
+  else if (node && typeof node === 'object') {
+    if (node.text || node.does || node.value) found.push(node);
+    Object.values(node).forEach((n) => claims(n, found));
+  }
+  return found;
+}
+
+describe('city guide', () => {
+  it('cites a listed source for every statement and uses every source it lists', () => {
+    for (const [path, d] of written) {
+      const used = new Set();
+      for (const c of claims(d)) {
+        expect(c.s?.length, `${path}: ${c.text || c.does || c.value}`).toBeGreaterThan(0);
+        c.s.forEach((id) => { expect(d.sources[id], `${path}: ${id}`).toBeTruthy(); used.add(id); });
+      }
+      expect([...used].sort(), path).toEqual(Object.keys(d.sources).sort());
+      for (const s of Object.values(d.sources)) expect(s.url).toMatch(/^https:\/\//);
+      expect(d.checked, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('names every body on a route', () => {
+    const known = new Set(guide.bodies.map((b) => b.id));
+    for (const p of Object.values(guide.policyPages)) {
+      for (const r of p.route) expect(known.has(r.body), `${p.id}: ${r.body}`).toBe(true);
+    }
+  });
+
+  it('puts every promise on file that the old site showed under one policy', () => {
+    const listed = guide.policies.flatMap((p) => p.promises);
+    const promises = politician.items.filter((i) => i.rule && i.section !== 'action').map((i) => i.id);
+    expect(new Set(listed).size).toBe(listed.length);
+    expect(promises.filter((id) => !listed.includes(id))).toEqual([]);
+  });
+
+  it('serves the home page and every written page with no status counts or score', async () => {
+    for (const [path] of [['/'], ['/about/'], ...written]) {
+      const res = await get(path);
+      expect(res.status, path).toBe(200);
+      expect(await res.text(), path).not.toMatch(/out of 10|rc-status|NaN|undefined|—/);
+    }
+  });
+
+  it('forwards the old promise addresses', async () => {
+    const res = await get('/zohran-mamdani/fare-free-buses/');
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('https://receipts.hatethespurs.com/policies/free-buses/');
+    expect((await get('/zohran-mamdani/')).headers.get('location')).toBe('https://receipts.hatethespurs.com/');
+    expect((await get('/policies/nothing/')).status).toBe(404);
+  });
+
+  it('wears one name everywhere, including the settings, credits and missing pages', async () => {
+    for (const path of ['/', '/about/', '/credits/', '/settings/', '/nothing/', '/policies/jails/']) {
+      const text = await (await get(path)).text();
+      expect(text, path).toContain('<span class="nk-top__name">Upstream</span>');
+      expect(text, path).toContain('href="/upstream.css"');
+      expect(text.replace(/<ul class="nk-notfound__list">[\s\S]*?<\/ul>/, ''), path).not.toMatch(/Policy Receipts|How New York Runs/);
+    }
+  });
+
+  it('puts a gate on the river for every body on a plan, furthest first', async () => {
+    const levels = ['washington', 'albany', 'authority', 'city', 'neighborhood', 'voters'];
+    for (const p of Object.values(guide.policyPages)) {
+      const text = await (await get(`/policies/${p.id}/`)).text();
+      const gates = [...text.matchAll(/data-gate data-zone="([a-z]+)"/g)].map((m) => levels.indexOf(m[1]));
+      expect(gates.length, p.id).toBe(p.route.length);
+      expect(gates, p.id).toEqual([...gates].sort((a, b) => a - b));
+    }
+  });
+
+  it('links the front page to every plan and every part once in its lists, and each page to another', async () => {
+    const home = await (await get('/')).text();
+    const lists = home.slice(home.indexOf('id="policies"'));
+    for (const [path] of written) {
+      expect(lists.split(`href="${path}"`).length - 1, path).toBe(1);
+      const to = /class="up-next"[\s\S]*?href="([^"]+)"/.exec(await (await get(path)).text())?.[1];
+      expect(to, path).not.toBe(path);
+      expect((await get(to)).status, path).toBe(200);
+    }
+  });
+
+  it('keeps inline styles out, which the security policy would drop', async () => {
+    for (const [path] of [['/'], ...written]) expect(await (await get(path)).text(), path).not.toMatch(/ style="|<style/);
+  });
+
+  it('divides the river in proportion where a cost divides', async () => {
+    expect(await (await get('/policies/free-buses/')).text()).toContain('data-share="0.823"');
+  });
+});

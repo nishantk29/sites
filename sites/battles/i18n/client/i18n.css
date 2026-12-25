@@ -24,3 +24,7 @@
 /* The names over the picture are placed from its left edge in every language. */
 [dir="rtl"] #labels { direction: ltr; }
 [dir="rtl"] #labels .tag { direction: rtl; }
+
+/* A draft translation says it is one. */
+.i18n-note { border-block: 1px solid #6b5a45; padding-block: var(--s2); font-size: 15px; }
+.i18n-note a { display: inline-block; padding-block: var(--s2); }

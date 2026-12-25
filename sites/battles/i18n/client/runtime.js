@@ -6,7 +6,11 @@ export function start(words) {
   const patterns = Object.entries(words).filter(([en]) => /\{\d\}/.test(en)).map(([en, to]) => {
     const order = [...en.matchAll(/\{(\d)\}/g)].map((m) => m[1]);
     const re = new RegExp(`^${en.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(\\d+)')}$`);
-    return (text) => { const m = re.exec(text); return m && to.replace(/\{(\d)\}/g, (_, n) => m[order.indexOf(n) + 1]); };
+    // {1+} and {1-} turn a pm or am clock figure into the 24-hour one, for languages that write time that way.
+    return (text) => { const m = re.exec(text); return m && to.replace(/\{(\d)([+-]?)\}/g, (_, n, half) => {
+      const figure = m[order.indexOf(n) + 1];
+      return half ? String((Number(figure) % 12) + (half === '+' ? 12 : 0)) : figure;
+    }); };
   });
   const look = (text) => {
     const key = text.replace(/\s+/g, ' ').trim();

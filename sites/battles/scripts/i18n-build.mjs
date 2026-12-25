@@ -31,6 +31,9 @@ export function build(slug, lang, english = pageHtml(slug)) {
   // A figure with no words beside it (a table cell) still has to read right: 3,155 is three point one in German.
   const figures = new Intl.NumberFormat(`${lang.code}-u-nu-latn`);
   if (lang.code !== 'en') html = html.replace(/>(\d{1,3}(?:,\d{3})+)</g, (m, n) => `>${figures.format(Number(n.replaceAll(',', '')))}<`);
+  // Nobody who speaks the language has read it, and the page says so, with the way back to the English.
+  const note = lang.code === 'en' ? null : json('i18n/notes.json')[lang.code];
+  if (note) html = html.replace('<aside class="prose__side">', `<aside class="prose__side">\n<p class="i18n-note">${note.note} <a href="${address(slug, 'en')}?lang=en" hreflang="en">${note.english}</a></p>`);
   const switcher = `<details class="langs"><summary>${lang.name}</summary><ul>${all.map((l) => `<li><a href="${address(slug, l.code)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}" data-lang="${l.code}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.name}</a></li>`).join('')}</ul></details>`;
   // The words go in before the battle's own script, so nothing it writes is missed.
   const scripts = `${lang.code === 'en' ? '' : `<script type="module" src="/i18n/${slug}.${lang.code}.js"></script>\n`}<script type="module" src="/i18n/lang.js"></script>\n`;

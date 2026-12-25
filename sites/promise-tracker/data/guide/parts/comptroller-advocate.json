@@ -1,0 +1,93 @@
+{
+ "id": "comptroller-advocate",
+ "checked": "2026-12-24",
+ "intro": {
+  "text": "Both are elected by the whole city, separately from the mayor. Neither runs the agencies.",
+  "s": [
+   "nyc"
+  ]
+ },
+ "sections": [
+  {
+   "h": "Comptroller",
+   "items": [
+    {
+     "text": "The city’s chief fiscal officer, elected for four years.",
+     "s": [
+      "acfr"
+     ]
+    },
+    {
+     "text": "Can audit city agencies and city contracts, and can take testimony under oath.",
+     "s": [
+      "c93"
+     ]
+    },
+    {
+     "text": "Reviews the mayor’s budget, including the assumptions behind it.",
+     "s": [
+      "acfr"
+     ]
+    },
+    {
+     "text": "Manages the city’s bonds and pension funds.",
+     "s": [
+      "nyc"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Public advocate",
+   "items": [
+    {
+     "text": "Takes complaints about city services, looks into them and recommends fixes.",
+     "s": [
+      "c24"
+     ]
+    },
+    {
+     "text": "Sits in the Council without a vote and can sponsor bills.",
+     "s": [
+      "nyc",
+      "green"
+     ]
+    },
+    {
+     "text": "Appoints one member of the City Planning Commission.",
+     "s": [
+      "green"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "nyc": {
+   "title": "Understanding local government in NYC",
+   "publisher": "City of New York",
+   "url": "https://www.nyc.gov/en/main/your-government"
+  },
+  "acfr": {
+   "title": "Annual financial report for fiscal 2026",
+   "publisher": "NYC Comptroller",
+   "url": "https://comptroller.nyc.gov/wp-content/uploads/documents/ACFR-2026.pdf",
+   "date": "2026-10-29"
+  },
+  "c93": {
+   "title": "City Charter, section 93: the comptroller’s powers",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-538"
+  },
+  "c24": {
+   "title": "City Charter, section 24: the public advocate",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCcharter/0-0-0-301"
+  },
+  "green": {
+   "title": "Public Advocate, Green Book Online",
+   "publisher": "City of New York",
+   "url": "https://a856-gbol.nyc.gov/GBOLWebsite/GreenBook/Details?orgId=2895"
+  }
+ }
+}

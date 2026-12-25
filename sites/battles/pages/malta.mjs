@@ -32,9 +32,18 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">The fleet arrives</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>May to September 1565.</strong> The island of Malta, in the middle of the Mediterranean.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--red"></i><span><strong>Red or black with a white cross:</strong> the Knights of St John and their soldiers, perhaps 6,000 to 8,500 men.</span></li>
+      <li><i class="k k--blue"></i><span><strong>Blue and gold:</strong> the Ottoman army and fleet, perhaps 22,000 to 40,000 men.</span></li>
+    </ul>
+    <p class="opening__why">Malta guards the sea road to the western Mediterranean. If it falls, the Ottomans can sail on.</p>
+  </div>
   <dl class="lesson">
     <div><dt>The Knights want</dt><dd id="knights">Draw everyone inside the walls.</dd></div><div><dt>Mustafa wants</dt><dd id="ottomans">Land, and take the harbour.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> little Fort St Elmo. The Ottomans expect to take it in days, and it holds for weeks.</p>
   <p class="lesson__why" id="why">De Valette had perhaps 500 knights and 6,000 to 8,000 soldiers and Maltese militia. He drew them and the farm families inside the forts.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: hold your strongest points as long as you can, until help arrives.</p>

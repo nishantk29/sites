@@ -13,7 +13,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 // What to open per app: the home, plus a deeper page where one exists. Pages are paths.
 export const EXTRA = {
-  'sites/promise-tracker': ['/zohran-mamdani/'],
+  'sites/promise-tracker': ['/policies/free-buses/'],
   'sites/reelmap': ['/search?q=dune'],
   'sites/manuals': ['/search?q=flx4'],
   'sites/nyc-trains': ['/help'],

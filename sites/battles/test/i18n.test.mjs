@@ -7,7 +7,7 @@ import { translatePage } from '../scripts/i18n-lib.mjs';
 import { pageHtml, strings } from '../scripts/i18n-strings.mjs';
 import { countWords } from '../public/js/engine/lessons.js';
 
-const marks = (s) => (s.match(/<\/?\d+\/?>|\{\d\}/g) || []).sort().join();
+const marks = (s) => (s.match(/<\/?\d+\/?>|\{\d[+-]?\}/g) || []).map((m) => m.replace(/[+-]\}/, '}')).sort().join();
 const hrefs = (s) => (s.match(/href="https?:\/\/(?!battles\.)[^"]+"/g) || []).sort().join();
 
 test('the list is 50 languages, each with its own name and direction', () => {
@@ -16,14 +16,16 @@ test('the list is 50 languages, each with its own name and direction', () => {
   for (const l of languages) assert.ok(l.name && /^(ltr|rtl)$/.test(l.dir), l.code);
 });
 
-test('every translated page has every string, with the same links and number slots', async () => {
+// A sentence whose English has changed shows in English until it is translated again. That is reported, not failed,
+// so editing a battle never waits on five translations.
+test('every translation keeps the links and number slots of its English', async (t) => {
   assert.ok(pages().length);
   for (const slug of pages()) {
     const keys = await strings(slug);
     for (const { code } of done(slug).filter((l) => l.code !== 'en')) {
       const words = dictionary(slug, code);
-      assert.deepEqual(keys.filter((k) => !words[k]), [], `${slug} ${code}: not translated (the English may have changed)`);
-      assert.deepEqual(Object.keys(words).filter((k) => !keys.includes(k)), [], `${slug} ${code}: no longer on the page`);
+      const behind = keys.filter((k) => !words[k]).length;
+      if (behind) t.diagnostic(`${slug} ${code}: ${behind} lines show in English until translated`);
       for (const [en, to] of Object.entries(words)) assert.equal(marks(to), marks(en), `${slug} ${code}: ${en}`);
     }
   }
@@ -66,5 +68,14 @@ test('each script its own fonts cannot draw ships matching faces, and Chinese ha
   for (const slug of pages()) {
     const missing = Object.values(dictionary(slug, 'zh-Hans')).join('').match(/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/g).filter((c) => !have.has(c));
     assert.deepEqual([...new Set(missing)], [], `${slug}: run scripts/i18n-fonts.py again`);
+  }
+});
+
+test('a translated page says no native speaker has read it, and links back to the English', () => {
+  for (const slug of pages()) {
+    for (const lang of done(slug)) {
+      const html = build(slug, lang);
+      assert.equal(html.includes('class="i18n-note"'), lang.code !== 'en', `${slug} ${lang.code}`);
+    }
   }
 });
