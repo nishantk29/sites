@@ -27,6 +27,8 @@ export function scenery() {
   for (let i = 0; i < 150 && out.length < 250; i++) {
     const x = (rand() - 0.5) * 2 * (FIELD.x - 3), z = (rand() - 0.5) * 2 * (FIELD.z - 3), h = heightAt(x, z), r = rand();
     if (streamDistance(x, z) < 3 || h > 6) continue;
+    // Nothing grows where Arimondi's and Dabormida's brigades stand: a tree there would hide them from the eye beside them.
+    if (Math.hypot(x - 14, z + 5) < 12 || Math.hypot(x + 2, z + 38) < 11) continue;
     if (h > 0.8 || r < 0.45) out.push([h > 3 ? 'tree2' : r < 0.25 ? 'euphorbia' : 'tree', x, z, 4.6 + rand() * 2.4, 1]);
   }
   return out;

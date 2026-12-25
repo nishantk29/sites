@@ -27,7 +27,7 @@ export const CHAPTERS = [
 // The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
-  from: 12, to: 84, scale: '100 to 370',
+  from: 56, to: 68, scale: '100 to 370',
   says: 'You look west here, so north is on the right. Each army weaves the ground it walks over: pale grass for Baratieri’s brigades, bright grass for Menelik’s army. Bare straw is ground nobody has crossed yet.',
 };
 
@@ -79,7 +79,7 @@ export const UNITS = [
 
   // --- Menelik's army: about 100,000 fighting men; the shares between the lords are rough ----------------------
   { id: 'court', side: 'ethiopia', kind: 'court', figures: 8, label: 'Menelik and Taytu', who: 'with the clergy', tag: [-2, 7], keys: [
-    { t: 0, x: -64, z: 14, w: 7, d: 3 }, { t: 12 }, { t: 22, x: -47, z: 27 }, { t: 60 }, { t: 72, x: -36, z: 24 } ] },
+    { t: 0, x: -64, z: 14, w: 7, d: 3 }, { t: 12 }, { t: 22, x: -47, z: 27 }, { t: 36 }, { t: 41, x: -42, z: 30 }, { t: 60 }, { t: 72, x: -36, z: 24 } ] },
   { id: 'gebeyehu', side: 'ethiopia', kind: 'foot', figures: 20, label: 'Vanguard', who: 'Fitawrari Gebeyehu', tag: [-4, -6], keys: [
     { t: 0, x: -50, z: 12, w: 4, d: 8 }, { t: 12 }, { t: 17, x: -40, z: 12, w: 4, d: 10, wild: 0.6 }, { t: 24, x: -30, z: 17, wild: 1 },
     { t: 31, x: -19, z: 24, alive: 0.77 }, { t: 34, x: -18, z: 24, alive: 0.44 }, { t: 39, x: -29, z: 19, alive: 0.4, wild: 0.5 },

@@ -42,9 +42,10 @@ export function cells(captions) {
   return out;
 }
 
-export function paintSheet(canvas, captions, font) {
-  canvas.width = SHEET.w; canvas.height = SHEET.h;
-  const c = canvas.getContext('2d');
+/** Paints the sheet. `fine` is how many pixels one unit of the drawing gets: the men are seen from close by. */
+export function paintSheet(canvas, captions, font, fine = 1) {
+  canvas.width = SHEET.w * fine; canvas.height = SHEET.h * fine;
+  const c = canvas.getContext('2d'); c.scale(fine, fine);
   c.clearRect(0, 0, SHEET.w, SHEET.h);
   c.lineJoin = 'round'; c.lineCap = 'round';
 
