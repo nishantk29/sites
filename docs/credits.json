@@ -45,6 +45,18 @@
    "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page."
   },
   {
+   "app": "games/beeswax",
+   "title": "Beeswax",
+   "inspiredBy": [
+    {
+     "name": "Maze chase arcade games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
+  },
+  {
    "app": "games/bluff-dice",
    "title": "Bluff Dice",
    "inspiredBy": [
@@ -250,6 +262,18 @@
    "note": "Placeholder: the folder has only a README, with no game code yet."
   },
   {
+   "app": "games/early-round",
+   "title": "Early Round",
+   "inspiredBy": [
+    {
+     "name": "Kart racing games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
+  },
+  {
    "app": "games/eights-wild",
    "title": "Eights Wild",
    "inspiredBy": [
@@ -292,6 +316,13 @@
     }
    ],
    "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces."
+  },
+  {
+   "app": "games/front-room",
+   "title": "Front Room",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "The names, rules, prompts, drawings and code were made for this pack."
   },
   {
    "app": "games/gin-rummy",
@@ -416,6 +447,18 @@
    "note": "Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it."
   },
   {
+   "app": "games/lines-down",
+   "title": "Lines Down",
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling platform games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
+  },
+  {
    "app": "games/mafia-night",
    "title": "Mafia Night",
    "inspiredBy": [
@@ -531,6 +574,18 @@
    "note": "Placeholder: the folder has only a README, with no game code yet."
   },
   {
+   "app": "games/on-the-hour",
+   "title": "On the Hour",
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling running games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940."
+  },
+  {
    "app": "games/property-deal",
    "title": "Rooftops",
    "inspiredBy": [
@@ -602,6 +657,46 @@
     }
    ],
    "note": "The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
+  },
+  {
+   "app": "games/right-of-way",
+   "title": "Right of Way",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Map data © OpenStreetMap contributors",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "Overture Maps Foundation, map release 2026-12-16",
+     "url": "https://docs.overturemaps.org/attribution/",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "Microsoft Global ML Building Footprints",
+     "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "TomTom road data, through Overture",
+     "url": "https://www.tomtom.com/",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    }
+   ],
+   "note": "The game, its drawing, rules and code are original. The city is built from the free map data listed here; the map file the game loads (/data/dubai.json) is shared under the same Open Database License."
   },
   {
    "app": "games/slack-tide",
@@ -694,6 +789,18 @@
     }
    ],
    "note": "The storyteller's three statements, one lie, and the guessing round follow the party game."
+  },
+  {
+   "app": "games/wards",
+   "title": "Wards",
+   "inspiredBy": [
+    {
+     "name": "Top-down adventure games with dungeons",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks."
   },
   {
    "app": "games/waystone",
@@ -1234,12 +1341,14 @@
      ]
     },
     {
-     "name": "Noto Sans Arabic (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Arabic (typeface for all text in Arabic and Urdu, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/arabic",
      "files": [
       "public/fonts/noto-arabic-400.woff2",
       "public/fonts/noto-arabic-700.woff2",
+      "public/fonts/noto-urdu-400.woff2",
+      "public/fonts/noto-urdu-700.woff2",
       "public/fonts/names-ar.woff2",
       "public/fonts/noto-OFL.txt"
      ]
@@ -1271,6 +1380,26 @@
      "files": [
       "public/fonts/noto-gujarati.woff2",
       "public/fonts/names-gu.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/bengali",
+     "files": [
+      "public/fonts/noto-bengali.woff2",
+      "public/fonts/names-bn.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/tamil",
+     "files": [
+      "public/fonts/noto-tamil.woff2",
+      "public/fonts/names-ta.woff2",
       "public/fonts/noto-OFL.txt"
      ]
     }
@@ -1343,7 +1472,7 @@
   },
   {
    "app": "sites/promise-tracker",
-   "title": "Upstream",
+   "title": "City Hall Explained",
    "inspiredBy": [],
    "reusedCode": [
     {
@@ -1511,19 +1640,19 @@
      ]
     },
     {
-     "name": "topojson-client (reads the map on the globe)",
-     "licence": "ISC",
-     "url": "https://github.com/topojson/topojson-client",
+     "name": "Chau Philomene One (the letters in the tiled wall on the NYC Trains screen)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
      "files": [
-      "public/stage-3d.js"
+      "public/art/cards/nyctrains.js"
      ]
     },
     {
-     "name": "world-atlas, from Natural Earth (the land shapes on the globe)",
-     "licence": "ISC; Natural Earth data is public domain",
-     "url": "https://github.com/topojson/world-atlas",
+     "name": "Big Shoulders (the letters on the marquee on the Reelmap screen)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/xotypeco/big_shoulders",
      "files": [
-      "public/stage-3d.js"
+      "public/art/cards/reelmap.js"
      ]
     }
    ],

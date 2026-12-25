@@ -1,0 +1,41 @@
+{
+ "id": "sub:G24",
+ "story": [
+  [
+   "The Van Alst name",
+   "The signs here also say Van Alst. That was the old name of 21st Street, until Queens gave most of its streets numbers. When the subway came in the 1930s, the old name went on the station to help people who still used it.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "A family from Aalst",
+   "The Van Alsts were one of the first families of Long Island City. They trace their roots to Aalst, a town in what is now Belgium. Joris Stevenson Van Alst sailed to New Amsterdam, married there in 1652, and settled in nearby Dutch Kills.",
+   [
+    "nyt"
+   ]
+  ],
+  [
+   "The closed half",
+   "A long upper level runs above the whole platform, but riders can use only the northern half. The southern half once had three staircases of its own. It is now used for storage and staff offices.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 21st Street station",
+   "https://en.wikipedia.org/wiki/21st_Street_station_(IND_Crosstown_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Van Alst Avenue, 2020",
+   "https://forgotten-ny.com/2020/03/van-alst-avenue-long-island-city"
+  ],
+  "nyt": [
+   "The New York Times, on the Van Alst family graves, 2014",
+   "https://www.nytimes.com/2014/11/04/nyregion/long-in-repose-last-remnants-of-founding-family-van-alst-will-leave-long-island-city.html"
+  ]
+ }
+}

@@ -18,12 +18,26 @@ Everything else is the kit's: `--f-muted`, `--f-surface`, `--f-wash`, `--f-dange
 
 ## Look
 
-- Every page is the kit's: the standard header, `f-wrap` with a lead pane (the gold `f-hero`) and a side pane of `f-box f-card` sections, and the kit footer with Credits and the maker. The header and footer are static markup in `public/index.html` (kit marker blocks, filled by `npm run sync-kit`), outside `#app`.
+- Every page is the kit's shell: the standard header, the field and the choices (below), and the kit footer with Credits and the maker. The header and footer are static markup in `public/index.html` (kit marker blocks, filled by `npm run sync-kit`), outside `#app`.
 - Buttons are `f-btn` with one of the three looks: primary (one per screen), secondary, danger. Old hook classes (`gs-pri`, `roles-chip`, `err-link`) stay only as hooks for behaviour and tests; they never restyle the button.
 - Fields are `f-field`, `f-label`, `f-input`; steppers are `f-stepper`; sheets are `f-sheet`; the FAQ is `f-faq`; the rules are `f-rules`; tables are `f-table`.
 - In a game, the play bar (`.f-playbar.play-bar`, at the top of the page) holds the room code, the timer, the Roles chip and the phase. It wraps on a phone.
 - The card art (role cards, ballots, policy tiles, card backs) is drawn in `card_art.js` and keeps its own colours and sunburst so the phone cards match the printed deck.
 - The sun behind the page (`.bg-scene` in `redesign.css`) is the ambient background: low opacity, transform only, off under reduced motion and on the table screen.
+
+## The field and the chamber
+
+One deep green field (`--field`, `#103F27`) runs edge to edge under the header and leads every screen with a drawn picture. What you press sits under it on phones, with the main button pinned to the bottom, and beside it on laptops (7 parts field, 5 parts choices). There are no boxes on the field. It stays the same colour in dark mode.
+
+- **The chamber** (`chamberDesk`, `deskSeat` and `cameo` in `public/js/art.js`, `roundTable` in `public/js/app.js`) is a horseshoe desk with one ivory portrait in a gold oval per player. Everyone sits in the same place on every phone. The words for the moment sit in the middle of the floor. A portrait turns amber when that player is nominated or picked; the gavel and the seal sit on the outer side of the Speaker and the Steward.
+- **The board** is two bands of colour across the top of the field, blue for Reforms and red for Decrees, always in view. What each space does is written beside or under the field (`boardNotes`).
+- **Secret moments** (your role, your two policies, the docket) are all field, with the cards whole on the screen and nothing else on it.
+- **A two-way answer** (Reform or Decree, the Boss question, a veto) takes the place of the main button until it is picked, then the main button records it, with Change beside it.
+- **The end** takes the winner's colour, blue for the Loyalists and deep red for the Syndicate, and hangs everyone's portrait in a gallery with their role. The Boss wears a mask. There is no pop-up over it.
+- **Setup** uses the same two halves: a picture for the step (the code, the roles as medals, how everyone plays, the seated chamber) and the choices.
+- **A phone on its side** puts the field on the left and the choice on the right, always in view. Eight or more players on a short phone get a wider, flatter desk and smaller portraits.
+
+Colours used only on the field: gold `#E2B04A`, ivory `#F6EBD3`, desk `#1C6243`, deep `#0A2618`. All of this is in `public/chamber.css`, loaded last.
 
 ## Game layout
 

@@ -1,0 +1,59 @@
+{
+ "id": "sub:G07",
+ "story": [
+  [
+   "Wick or Wike",
+   "The station sits beside the Van Wyck Expressway. Its name is usually said “Wick”. In 1960 the Queens borough president, John G. Clancy, ruled that it should rhyme with “like”. He had received a letter on the subject from a man named James T. Van Wyck.",
+   [
+    "ny",
+    "wiki"
+   ]
+  ],
+  [
+   "New stations at last",
+   "This stop opened on December 11, 1988, with two others along Archer Avenue. They were the first new subway stations in 20 years. The line was meant to run miles farther into southeast Queens, but the city’s money crisis of 1975 cut it short.",
+   [
+    "nyt88",
+    "wiki"
+   ]
+  ],
+  [
+   "The covered windows",
+   "In 1976 the chief architect, Paul Katz, planned a wall of huge windows here to let in sunlight. The station got its windows, high along the Manhattan-bound side. They were sealed within 10 years of the opening, and daylight no longer comes in.",
+   [
+    "nyt76",
+    "nut"
+   ]
+  ],
+  [
+   "The hanging mezzanine",
+   "The walls are orange, and the ceiling is unusually high. The level with the turnstiles does not rest on the platform. Heavy cables hold it up from the station roof, above the Jamaica-bound track.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "ny": [
+   "The New Yorker, The Van Wyck Question, 2001",
+   "https://www.newyorker.com/magazine/2001/06/11/the-van-wyck-question"
+  ],
+  "wiki": [
+   "Wikipedia, Jamaica-Van Wyck station",
+   "https://en.wikipedia.org/wiki/Jamaica%E2%80%93Van_Wyck_station"
+  ],
+  "nyt88": [
+   "The New York Times, Big Changes for Subways Are to Begin, 1988",
+   "https://www.nytimes.com/1988/12/09/nyregion/big-changes-for-subways-are-to-begin.html"
+  ],
+  "nyt76": [
+   "The New York Times, New York Improving Subways, 1976",
+   "https://www.nytimes.com/1976/08/07/archives/new-york-improving-subways-but-still-trails-foreign-cities.html"
+  ],
+  "nut": [
+   "The SubwayNut, Jamaica-Van Wyck",
+   "http://www.subwaynut.com/ind/vanwycke/index.php"
+  ]
+ }
+}

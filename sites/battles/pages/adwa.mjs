@@ -138,6 +138,7 @@ page({
   <li><strong>The painters.</strong> Ethiopian painters began to paint this battle within a few years of it, first on church walls and soon on cloth. Aleqa Elyas Haylu is said to have shown one to Menelik himself.</li>
   <li><strong>The manner.</strong> They used the manner of church painting: flat colour, a firm black line, and a small set of colours. Most of the canvases now in museums are later, from the 1920s to the 1970s.</li>
   <li><strong>This picture.</strong> The picture here is our own work in that manner, <em>not</em> a copy of any of them, and unlike them it is laid out as a map.</li>
+  <li><strong>The basket.</strong> From the second step to the sixth the picture changes to coiled basketwork. That is our own design too. Each army colours the ground it has walked over, which is not the same as ground it held. We chose which colours belong to which lord.</li>
   <li><strong>Two rules.</strong> Two rules of the tradition are kept. The righteous look straight at you with both eyes, and the enemy is shown from the side with one. That is the painters’ judgement, and it is why the Italians and the askari are in profile; this page does not share it about the men themselves.</li>
   <li><strong>Saint George.</strong> Saint George rides at the top, because the battle fell on his feast day and the clergy carried his altar tablet onto the field.</li>
   <li><strong>The pennants.</strong> The Ethiopians carry three pennants, red, yellow and green, on one staff. Many paintings show a single striped flag, but that was first made in 1897.</li>

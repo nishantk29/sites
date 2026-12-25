@@ -1,0 +1,61 @@
+{
+ "id": "sub:B23",
+ "story": [
+  [
+   "The name",
+   "The Bay streets are a set of numbered streets in south Brooklyn that face Gravesend Bay. Their numbers begin at Bay 7th Street and stop at Bay 50th, so this is the last one.",
+   [
+    "grid"
+   ]
+  ],
+  [
+   "The first Coney trains",
+   "An early railroad to Coney Island ran at street level. It reached the beach in 1864. An elevated line later replaced it. This station opened on July 21, 1917, the day the new line was finished all the way to Coney Island.",
+   [
+    "wiki",
+    "era"
+   ]
+  ],
+  [
+   "A famous car chase",
+   "In the 1971 film The French Connection, a car races an elevated train above it. The makers chose the tracks from here to 62nd Street. They liked that the Marlboro housing project, used as the detective’s home, stood two blocks away.",
+   [
+    "dga",
+    "nycs"
+   ]
+  ],
+  [
+   "Brooklyn from space",
+   "The six glass panels on the platforms are by Daniel Zeller, from 2012. He studied satellite pictures, local streets and living things, then turned them into tangled lines. In some panels you can make out this part of Brooklyn from above.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "grid": [
+   "Wikipedia, List of numbered Brooklyn streets",
+   "https://en.wikipedia.org/wiki/List_of_numbered_Brooklyn_streets"
+  ],
+  "wiki": [
+   "Wikipedia, Bay 50th Street station",
+   "https://en.wikipedia.org/wiki/Bay_50th_Street_station"
+  ],
+  "era": [
+   "Electric Railroaders' Association, Bulletin, February 2002",
+   "https://erausa.org/pdf/bulletin/2000s/2002/2002-02-bulletin.pdf"
+  ],
+  "dga": [
+   "Directors Guild of America, William Friedkin, Anatomy of a Chase",
+   "https://www.dga.org/craft/dgaq/issues/0603-fall-2006/feature-anatomy-of-a-chase"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT West End Line",
+   "https://www.nycsubway.org/wiki/BMT_West_End_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Internal Connectivity",
+   "https://www.mta.info/agency/arts-design/collection/internal-connectivity"
+  ]
+ }
+}

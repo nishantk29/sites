@@ -58,13 +58,16 @@ const PIPS = {
 // The pip places of a number card in the 100 by 150 face, beside the corner index. Pure, so it is tested without a browser.
 export const pipsOf = (rank) => (PIPS[rank] || []).map(([col, y]) => ({ x: 68 + col * 17, y: 24 + y * 102, turned: y > 0.5 }));
 
-const use = (suit, x, y, size, turned = false) => `<use href="#ct-${suit}" x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}"${turned ? ` transform="rotate(180 ${x} ${y})"` : ''}/>`;
+const use = (suit, x, y, size, turned = false) => `<g class="ct-of-${suit}" transform="${turned ? `rotate(180 ${x} ${y}) ` : ''}translate(${x - size / 2} ${y - size / 2}) scale(${size / 24})">${SUITS[suit]}</g>`;
 
 // Small cards show one large suit (or the court figure); from 60px wide a number card shows every pip (felt.css picks).
-export function faceMarkup({ rank, suit }) {
+// Name the size ('one' or 'all') when it is known, so a small card carries one shape and not the ten it would hide.
+export function faceMarkup({ rank, suit }, size = '') {
   if (COURTS[rank]) return `<use class="fc-court" href="#ct-${rank}" x="26" y="49" width="74" height="101"/>`;
+  const one = use(suit, 72, 120, 42);
+  if (size === 'one') return one;
   const all = rank === 'A' ? use(suit, 60, 90, 62) : pipsOf(rank).map((p) => use(suit, p.x, p.y, 23, p.turned)).join('');
-  return `<g class="fc-one">${use(suit, 72, 120, 42)}</g><g class="fc-all">${all}</g>`;
+  return size === 'all' ? all : `<g class="fc-one">${one}</g><g class="fc-all">${all}</g>`;
 }
 
 function svg(markup, box, cls) {
@@ -74,11 +77,10 @@ function svg(markup, box, cls) {
   return el;
 }
 
-// The shapes are drawn once and every card points at them, so a full table stays light on a slow phone.
+// The court figures are drawn once and every card points at them. A suit is one small path, which is quicker to copy than to point at.
 function sprite() {
   if (document.getElementById('ct-sprite')) return;
-  const all = [...Object.entries(SUITS).map(([k, v]) => `<symbol id="ct-${k}" viewBox="0 0 24 24">${v}</symbol>`),
-    ...Object.entries(COURTS).map(([k, v]) => `<symbol id="ct-${k}" viewBox="0 0 80 110">${v}</symbol>`)].join('');
+  const all = Object.entries(COURTS).map(([k, v]) => `<symbol id="ct-${k}" viewBox="0 0 80 110">${v}</symbol>`).join('');
   const el = svg(all, '0 0 0 0', 'ct-sprite');
   el.id = 'ct-sprite';
   document.body.append(el);
@@ -91,12 +93,15 @@ function copy(name, build) {
   if (!drawn.has(name)) drawn.set(name, build());
   return drawn.get(name).cloneNode(true);
 }
-const faceOf = new WeakMap(); // card element -> its card, until the picture is on it
-function paint(node) {
-  const card = faceOf.get(node);
-  if (!card) return;
-  faceOf.delete(node);
-  node.prepend(copy(`${card.rank} ${card.suit}`, () => svg(faceMarkup(card), '0 0 100 150', 'ct-art')));
+if (typeof document !== 'undefined') setTimeout(sprite, 400); // ready before the first deal, not during it
+const faceOf = new WeakMap(); // card element -> its card and the size of picture now on it
+function paint(node, size = '') {
+  const face = faceOf.get(node);
+  if (!face || face.size === size) return;
+  const { card } = face;
+  if (face.size !== null) node.querySelector('.ct-art')?.remove(); // the hand changed width: the other picture fits now
+  face.size = size;
+  node.prepend(copy(`${card.rank} ${card.suit} ${size}`, () => svg(faceMarkup(card, size), '0 0 100 150', 'ct-art')));
 }
 let waiting = [];
 function paintWaiting() {
@@ -109,8 +114,9 @@ function paintWaiting() {
 export function dress(node, card) {
   sprite();
   node.classList.add('ct-face');
-  node.querySelectorAll('.ct-card__suit').forEach((s) => s.replaceChildren(copy(card.suit, () => svg(SUITS[card.suit], '0 0 24 24', 'ct-suit'))));
-  faceOf.set(node, card);
+  // The lower corner never shows on a drawn card, so it gets no shape.
+  node.querySelectorAll('.ct-card__corner:not(.ct-card__corner--bottom) .ct-card__suit').forEach((s) => s.replaceChildren(copy(card.suit, () => svg(SUITS[card.suit], '0 0 24 24', 'ct-suit'))));
+  faceOf.set(node, { card, size: null });
   if (!waiting.length) queueMicrotask(paintWaiting);
   waiting.push(node);
   return node;
@@ -128,8 +134,10 @@ export function arcOf(col, count, step) {
 
 // Curve a placed fan, and mark the cards nothing covers: only those show their picture, so an overlapped hand stays clean.
 // flat keeps the rows level (short phones, where every pixel of height is spoken for).
-export function arcHand(box, nodes, layout) {
-  const flat = getComputedStyle(box).getPropertyValue('--ct-flat').trim() === '1';
+export function arcHand(box, nodes, layout, flat = getComputedStyle(box).getPropertyValue('--ct-flat').trim() === '1') {
+  const w = layout.cardWidth - 8; // inside the card's padding, as felt.css sizes a card outside a hand
+  box.style.setProperty('--ct-w', `${w}px`);
+  for (const [cls, on] of [['s', w <= 44], ['l', w >= 84 && w < 112], ['xl', w >= 112]]) box.classList.toggle(`ct-hand--${cls}`, on);
   let deepest = 0;
   nodes.forEach((node, i) => {
     const p = layout.positions[i];
@@ -142,7 +150,7 @@ export function arcHand(box, nodes, layout) {
     const under = p.y + layout.cardHeight > layout.positions.at(-1).y + 10 && p.y < layout.positions.at(-1).y; // the next row lies over it
     const open = !under && (col === row.length - 1 || layout.step >= layout.cardWidth * 0.84);
     node.classList.toggle('ct-face--open', open);
-    if (open) paint(node);
+    if (open) paint(node, w >= 60 ? 'all' : 'one');
   });
   if (deepest) box.style.height = `${layout.height + deepest}px`;
 }
@@ -157,4 +165,51 @@ export function lift(root, was) {
     const high = `0px -${getComputedStyle(el).getPropertyValue('--ct-lift') || '14px'}`;
     el.animate([{ translate: up ? '0px 0px' : high }, { translate: up ? high : '0px 0px' }], { duration: 160, easing: EASE });
   });
+}
+
+// Picking a card changes the status line and the buttons, not the table. Taking thirteen drawn cards off the page and putting
+// them back made that frame late on a slow phone, so repaint() keeps every part that would come out the same.
+// What makes two parts the same: their words, classes, card ids and states, leaving out what faces.js and a pick add.
+const ADDED = /^(ct-face|ct-face--open|ct-card--selected|ct-hand--\w+)$/;
+export function sameAs(a, b) {
+  if (a.tagName !== b.tagName || a.dataset?.id !== b.dataset?.id || a.disabled !== b.disabled) return false;
+  const plain = (el) => [...el.classList].filter((c) => !ADDED.test(c)).join(' ');
+  if (plain(a) !== plain(b)) return false;
+  for (const k of ['aria-label', 'aria-current', 'role']) if (a.getAttribute(k) !== b.getAttribute(k)) return false;
+  // Drawn pictures and suit shapes are not words: the card's own label already names it.
+  if (a.classList.contains('ct-card')) return true;
+  if (a.children.length !== b.children.length) return false;
+  return a.children.length ? [...a.children].every((el, i) => sameAs(el, b.children[i])) : a.textContent === b.textContent;
+}
+
+const holdsHand = (el) => el.classList.contains('ct-hand') || !!el.querySelector('.ct-hand');
+function keep(a, b) {
+  if (a.classList.contains('ct-hand')) {
+    [...a.children].forEach((card, i) => {
+      const up = b.children[i];
+      card.classList.toggle('ct-card--selected', up.classList.contains('ct-card--selected'));
+      if (up.hasAttribute('aria-pressed')) card.setAttribute('aria-pressed', up.getAttribute('aria-pressed'));
+    });
+    return;
+  }
+  [...b.children].forEach((el, i) => {
+    const old = a.children[i];
+    if (holdsHand(old)) keep(old, el);
+    else if (el.querySelector('button,input,select') || el.matches('button,input,select') || !sameAs(old, el)) old.replaceWith(el); // buttons always, for their new actions
+  });
+}
+
+// Bring the drawn screen `old` up to date with the freshly built `next`. False means they differ too much: put `next` in whole.
+export function repaint(old, next) {
+  const hand = old?.querySelector('.ct-hand'), fresh = next.querySelector('.ct-hand');
+  if (!hand || !fresh || old.className !== next.className || !sameAs(hand, fresh)) return false;
+  for (let a = hand.parentElement, b = fresh.parentElement; ; a = a.parentElement, b = b.parentElement) {
+    if (!a || !b || a.className !== b.className || a.children.length !== b.children.length) return false;
+    if (a === old || b === next) { if (a !== old || b !== next) return false; break; }
+  }
+  if (old.querySelectorAll('.ct-hand').length !== 1 || next.querySelectorAll('.ct-hand').length !== 1) return false;
+  const path = (el, top) => { const at = []; for (let n = el; n !== top; n = n.parentElement) at.unshift([...n.parentElement.children].indexOf(n)); return at.join(); };
+  if (path(hand, old) !== path(fresh, next)) return false;
+  keep(old, next);
+  return true;
 }

@@ -28,7 +28,7 @@ const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 function glass(fix) {
   const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
-  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml'].includes(lang) ? 26 : 32 };
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture.
 const rich = (s, g) => esc(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
@@ -128,19 +128,25 @@ async function loadSearch(text = L().name) {
   if (!index) setConcepts(c);
   parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
 }
-const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
+const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|ارسنل|आर्सेनल|ആഴ്സണൽ|આર્સેનલ|আর্সেনাল|ஆர்சனல்/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
 // itself when it is slow, over its free allowance or offline. A call for help is never sent and never waits.
 const FAR = document.querySelector('meta[name="meaning"]')?.content;
 async function scores(text) {
   const own = rank(index, text), sent = clean(text).text;
-  if (!FAR || !sent || urgent(text)) return own;
+  if (!FAR || !sent || urgent(text) || own[0]?.intent === 'danger') return own;
   try {
     const r = await fetch(FAR, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent }), signal: AbortSignal.timeout(2000) });
     return r.ok ? blend(own, (await r.json()).scores) : own;
   } catch { return own; }
 }
-let turn = 0;
+// Tells the site which question had which answer, so missing answers can be added. src/asked.js says what is kept. Never waits.
+function tell(text, got, none = false) {
+  const sent = clean(text).text;
+  heard = text;
+  if (FAR && sent && !urgent(text)) fetch('/api/asked', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent, lang, got, none }) }).catch(() => { /* offline */ });
+}
+let turn = 0, shown = [], heard = '';
 async function answer(text, final) {
   const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
@@ -150,10 +156,12 @@ async function answer(text, final) {
   const ranked = (final ? await scores(text) : rank(index, text)).filter((x) => suits(x.intent));
   if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
   const r = decide(index, text, undefined, ranked), c = clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
+  shown = r.kind === 'one' ? [r.intent] : r.kind === 'ask' ? r.intents : [];
+  if (final && r.kind !== 'danger') tell(text, shown);
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`; paint(); } return; }
-  const ids = r.kind === 'one' ? [r.intent] : r.intents;
-  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask">${esc(t('search.none'))}</a></p>${ids.some((i) => RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  const ids = shown;
+  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
   paint();
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
 }
@@ -188,7 +196,7 @@ const LAST = {
 function fix(id, n) {
   const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
   const last = LAST[f.end] || LAST.ask, say1 = end ? t(f.told || last.say) : told1(step), note = !end && step.note ? t(step.note) : '';
-  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade};--k:${f.ink}"></div><div class="side${say1.length + note.length > 110 || (end && lang === 'ml') ? ' much' : ''}">
+  main.innerHTML = `<div class="fix"><div class="stage" style="background:${f.color};--s:${f.shade};--k:${f.ink}"></div><div class="side${say1.length + note.length > 110 || (end && ['ml', 'ta'].includes(lang)) ? ' much' : ''}">
     ${(f.all && !f.kinds) || end ? '' : kinds()}
     ${end ? '' : `<p class="count" aria-label="${esc(t('step.of', { n, total: all.length }))}">${all.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('')}</p>`}
     <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
@@ -264,6 +272,12 @@ function show() {
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-go]'); if (!b) return; ready = b.dataset.ready || null; tried = b.dataset.tried || null; location.hash = b.dataset.go; });
 document.querySelectorAll('.nk-top__brand,.nk-nav__home').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); a.closest('[popover]')?.hidePopover?.(); if (location.hash && location.hash !== '#') location.hash = ''; else show(); }));
 document.querySelectorAll('.nk-nav a[href="#about"]').forEach((a) => a.addEventListener('click', () => a.closest('[popover]')?.hidePopover?.()));
+// Tapping an answer while still typing counts as having asked, and so does "None of these".
+main.addEventListener('click', (e) => {
+  const text = document.querySelector('#q')?.value; if (!text || !asked || !shown.length || !e.target.closest('#found a')) return;
+  if (heard !== text) tell(text, shown);
+  if (e.target.closest('[data-none]')) tell(text, shown, true);
+});
 main.addEventListener('click', (e) => { if (e.target.closest('a[href="#ask"]') && !document.querySelector('#q')?.value) { asked = null; tried = null; } if (e.target.closest('a[href="#ask"]')) ready = null; });
 addEventListener('hashchange', show);
 addEventListener('resize', () => { film?.fit?.(); paint(); });

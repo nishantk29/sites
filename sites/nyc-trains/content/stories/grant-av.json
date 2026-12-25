@@ -1,0 +1,41 @@
+{
+ "id": "sub:A57",
+ "story": [
+  [
+   "The station before",
+   "An older Grant Avenue stop stood a block and a half north, on the elevated line. Some early maps called it City Line, because the old city of Brooklyn ended a short way past it. It closed on April 26, 1956, and this underground station took over three days later.",
+   [
+    "oldwiki"
+   ]
+  ],
+  [
+   "Joining two lines",
+   "This stop is part of a link between a subway and a much older elevated line. The money was first set aside in 1939, but shortages in World War II slowed the work. It opened on April 29, 1956. Just past the platform, trains climb out of the tunnel and into Queens.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A 1950s look",
+   "Grant Avenue opened with fluorescent lights, while the rest of the subway used older kinds of bulbs. The brick station house stands at street level and even has windows. On the platform, GRANT runs down the green columns one letter at a time.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "oldwiki": [
+   "Wikipedia, Grant Avenue station (BMT Fulton Street Line)",
+   "https://en.wikipedia.org/wiki/Grant_Avenue_station_(BMT_Fulton_Street_Line)"
+  ],
+  "wiki": [
+   "Wikipedia, Grant Avenue station (IND Fulton Street Line)",
+   "https://en.wikipedia.org/wiki/Grant_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Grant Avenue",
+   "http://www.subwaynut.com/ind/granta/index.php"
+  ]
+ }
+}

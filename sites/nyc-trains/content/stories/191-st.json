@@ -1,0 +1,54 @@
+{
+ "id": "sub:110",
+ "story": [
+  [
+   "The deepest station",
+   "No other station in the subway is this deep. The platforms are about 173 feet below the street, under one of the highest hills in Manhattan. Four elevators carry riders up to St. Nicholas Avenue.",
+   [
+    "wiki",
+    "sqft"
+   ]
+  ],
+  [
+   "Added later",
+   "Trains ran through this tunnel for five years without stopping, because few people lived nearby. The station opened on January 14, 1911, before it was finished. The street-level ticket booths were not ready, so tickets were sold from temporary booths below.",
+   [
+    "wiki",
+    "trip"
+   ]
+  ],
+  [
+   "A street underground",
+   "The long passage to Broadway is a real city street, called Tunnel Street. It is about 1,000 feet long and opened on March 8, 1913, so people could skip a steep climb. The Department of Transportation looks after it, not the subway.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Painted, and painted over",
+   "In 2015 the city asked artists to cover the tunnel walls with murals. Graffiti spread over them, and in January 2023 the city painted everything white. Neighbors objected. That September, six artists began new murals, with help from local volunteers.",
+   [
+    "wiki",
+    "dot"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 191st Street station",
+   "https://en.wikipedia.org/wiki/191st_Street_station"
+  ],
+  "sqft": [
+   "6sqft, Inside the 191st Street tunnel, 2020",
+   "https://www.6sqft.com/inside-the-graffiti-covered-191st-street-tunnel-nycs-deepest-subway-and-only-underground-street"
+  ],
+  "trip": [
+   "Tripbucket, The Graffiti Tunnel at 191st Street Station",
+   "https://tripbucket.com/dreams/dream/visit-the-graffiti-tunnel-at-191st-street-station-manhattan"
+  ],
+  "dot": [
+   "NYC Department of Transportation, on the tunnel murals, September 2023",
+   "https://www.nyc.gov/html/dot/html/pr2023/191-st-subway-tunnel-new-murals.shtml"
+  ]
+ }
+}

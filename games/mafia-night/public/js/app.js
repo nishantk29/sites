@@ -12,6 +12,7 @@ import { clampMinutes, dayStageOf, loadDayStage, forgetDayStage } from './day-ta
 const seatNames = () => [...(S.view?.players || []).map((p) => p.name), S.view?.me?.name].filter(Boolean);
 import { ico } from './art.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { teamName } from './board.js';
 import { hostScreen, checkCardFor } from './host.js';
 import { rolesGateKey, markRolesSeen } from './roles_sheet.js';
@@ -216,7 +217,7 @@ function home() {
   const resume = (href, label, c, key) => `<p class="resume-row"><a class="resume" href="${href}">${label} <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary icon-only resume-x" data-a="forgetRoom" data-k="${key}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`;
   return `<main id="main" class="f-wrap home${intro}">
     <div class="f-pane f-pane--lead home-lead">
-      <section class="f-box f-card home-hero">
+      <section class="f-box f-card home-hero">${town()}
         <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
         <h1 class="f-h1 wordmark">${wordmark()}</h1>
         <p class="f-lede">Secret roles for Mafia and Werewolf, dealt to each phone. Choose how you want to play.</p>
@@ -267,7 +268,7 @@ S.hostSubmit = async (name) => {
 // Join a game: the code and the name. The room must exist; the name goes with the join once the socket opens.
 S.joinSubmit = async (code, name) => {
   leaveField(); const e = entry(); e.name = name; e.code = code; e.busy = true; e.error = ''; rememberName(name); S.render();
-  if (S.mode === 'play' && S.transport && S.code === code) { S.transport.send({ type: 'hello', join: name }); return; } // the code came from a link: the room is already open
+  if (S.mode === 'play' && S.code === code) { S.ui.autoJoin = name; S.transport?.hello(); return; } // the code came from a link: this page opens the room by itself
   const ok = await fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => null);
   if (ok !== true) { e.busy = false; e.error = ok === null ? MSG.offline : MSG.notFound(code); return S.render(); }
   S.ui.autoJoin = name; e.busy = false;
@@ -279,10 +280,12 @@ function closeTransport() { closeVictory(); S.transport?.close?.(); S.transport 
 
 function wsTransport(code, helloFn) {
   let ws; let closed = false; let tries = 0; let timer; let longTimer;
+  // Says who this phone is. Before the socket is open it does nothing: onopen says it then, so an early Join is never lost.
+  const hello = () => { if (ws?.readyState !== 1) return; const h = helloFn(); if (h) ws.send(JSON.stringify(h)); };
   const open = () => {
     // Each socket's handlers check s === ws, so a socket abandoned by a wake-up reconnect can't schedule another one.
     const s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${code}`);
-    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; const h = helloFn(); if (h) ws.send(JSON.stringify(h)); S.render(); };
+    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; hello(); S.render(); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch { return; }
       if (m.type === 'ballot') S.ballot = m.ballot; // the view that follows draws it
@@ -308,6 +311,7 @@ function wsTransport(code, helloFn) {
   // Phone back (screen on, app switched back, signal back): reconnect now instead of waiting up to 8 s for the timer.
   const stopWake = wakeReconnect({ getSocket: () => ws, isStopped: () => closed, reconnect: () => { clearTimeout(timer); tries = 0; open(); } });
   return {
+    hello,
     send: (a) => { if (ws?.readyState === 1) ws.send(JSON.stringify(a)); else S.toast('Not connected to the room yet. Try again in a moment.'); },
     close: () => { closed = true; stopWake(); clearTimeout(timer); clearTimeout(longTimer); ws?.close(); },
   };

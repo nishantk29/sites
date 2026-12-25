@@ -11,7 +11,7 @@
   color-scheme:dark;
 }
 /* night is a deeper ground; every phone flips at the same moment */
-html[data-phase="night"]{--f-bg:#17070A}
+html[data-phase="night"]{--f-bg:#0A0F24}
 /* The shared light/dark choice (packages/foundation/theme.mjs): Mafia is dark unless the player picks light. Ground and ink
    only; the gold accent and the team hues stay Mafia's own. */
 :root[data-theme="light"]{--f-bg:#FBEBEA;--f-ink:#220C10;color-scheme:light}

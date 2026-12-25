@@ -110,6 +110,7 @@ page({
 <ul class="points">
   <li><strong>What it is.</strong> The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle.</li>
   <li><strong>Why a mosaic.</strong> Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</li>
+  <li><strong>The floor that moves.</strong> As the ring closes, the floor lays itself again, and its stones slide from straight rows into a circle. The striped band shows the ring closing. It is not a thing that stood on the field.</li>
   <li><strong>The clothing.</strong> The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. The other colours are chosen so the sides are easy to tell apart.</li>
   <li><strong>The lettering.</strong> The names in the floor use the letter shapes of Roman inscriptions, set in smaller stones the way a mosaic maker set fine detail.</li>
 </ul>

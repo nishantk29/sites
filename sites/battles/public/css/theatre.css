@@ -114,7 +114,7 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 .theatre .opening__sides .k { margin-top: var(--s1); }
 .theatre .chapter .opening__why { margin-top: var(--s2); }
 .opening[hidden], .opening__watch[hidden] { display: none; }
-.theatre .chapter .lesson__why { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; line-height: 1.4; }
+.theatre .chapter .lesson__why, .theatre .chapter .moment-says { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; line-height: 1.4; }
 .theatre .chapter .lesson__note { font-size: 15px; color: #07050a; background: var(--gold); display: table; padding: 0 var(--s2); margin-top: var(--s1); }
 .lesson__note[hidden], .lesson__try[hidden], .lesson__end[hidden] { display: none; }
 .lesson__try { display: flex; flex-wrap: nowrap; gap: var(--s2) var(--s5); margin-top: var(--s2); }

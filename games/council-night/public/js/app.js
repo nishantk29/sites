@@ -4,7 +4,7 @@
 // Table things (chat, log, tools, host dashboard frame) come from table_ui.js.
 import { guardLeave, mountMenu } from './play.js';
 import { ui } from './ui_icons.js';
-import { art, ROLE_ART, POWER_ART } from './art.js';
+import { art, ROLE_ART, POWER_ART, cameo, MASK_ON, deskSeat, chamberDesk } from './art.js';
 import { cardArt, ROLE_CARD, PARTY_CARD, POLICY_CARD } from './card_art.js';
 import { ROLES, TEAMS, POWERS, POWER_TEXT, roleList, MIN_PLAYERS, MAX_PLAYERS, REFORM_TO_WIN, DECREE_TO_WIN, VETO_AT, PRETENDER_DANGER, TRACKER_MAX, startingDeck } from './rules.js';
 import { pruneClosedRooms } from './flair.js';
@@ -29,8 +29,12 @@ const backNav = backClosesSheets(() => {
   const d = [...document.querySelectorAll('dialog[open]')].at(-1);
   if (d) return { key: `${d.className}|${(d.querySelector('h2') || d).textContent.trim().slice(0, 40)}`, close: () => d.dispatchEvent(new Event('cancel', { cancelable: true })) };
   // The Tools sheet lives inside #app (not a <dialog>), so paint() calls sync() too.
+  if (!$app.querySelector('.tools-sheet')) return S.mode === 'play' && S.view?.phase === 'lobby' ? setup.backStep(S.view) : null; // setup steps
   return $app.querySelector('.tools-sheet') ? { key: 'tools-sheet', close: closeTools } : null;
 });
+// The setup's Next button hides while a name is typed. Pressing Add must not take the focus first: Next would come back
+// under the finger and the press would miss Add.
+document.addEventListener('mousedown', (e) => { if (e.target.closest?.('[data-a="addSeat"]')) e.preventDefault(); });
 new MutationObserver(() => backNav.sync()).observe(document.body, { childList: true });
 
 const $app = document.getElementById('app');
@@ -42,7 +46,6 @@ const S = { mode: 'home', code: null, view: null, fatal: null, conn: true, trans
   ui: { open: {}, flip: false, draft: {}, fresh: {}, tab: 'game', side: 'chat', tally: {}, rolesSeen: {}, setup: null } };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const initial = (n) => esc(([...String(n || '').trim()][0] || '?').toUpperCase());
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* blocked */ } },
@@ -220,24 +223,15 @@ function screen() {
 const carousel = (cls, label, slides) => `<div class="car" role="group" aria-roledescription="carousel" aria-label="${label}">
   <ol class="${cls} car-track" tabindex="0">${slides.map((x, i) => `<li class="car-slide" aria-label="${i + 1} of ${slides.length}">${x}</li>`).join('')}</ol>
   <div class="car-dots">${slides.map((_, i) => `<button type="button" class="car-dot${i ? '' : ' on'}" data-a="slide" data-i="${i}" aria-label="Go to ${i + 1} of ${slides.length}"></button>`).join('')}</div></div>`;
-// Boss, the gilded mask on the home screen: the Boss hides behind it. A tap tilts it; the blink is one-shot, so nothing loops.
-function bossMask() {
-  return `<svg class="gc-mask" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-    <path class="gm-face" d="M18 46Q60 18 102 46Q102 84 60 108Q18 84 18 46Z"/>
-    <path class="gm-eye" d="M32 58Q42 50 52 58Q42 66 32 58Z"/><path class="gm-eye" d="M68 58Q78 50 88 58Q78 66 68 58Z"/>
-    <path class="gm-smile" d="M46 84Q60 92 74 84" fill="none" stroke-linecap="round"/></svg>`;
-}
-const maskPulse = (el, cls) => {
-  el.classList.remove(cls); void el.getBoundingClientRect(); el.classList.add(cls);
-  el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
-};
-setInterval(() => document.querySelectorAll('.gc-mask:not(.blink)').forEach((m) => maskPulse(m, 'blink')), 5600);
-document.addEventListener('click', (e) => { const m = e.target.closest?.('.gc-mask'); if (m) maskPulse(m, 'tilt'); });
+// The chamber as a picture: the desk with its members, and the Boss among them with the gilded mask on.
+export const chamberPicture = (n = 7, boss = 3) => `<div class="chamber-pic" aria-hidden="true">${chamberDesk()}${Array.from({ length: n }, (_, i) => { const [x, y] = deskSeat(i, n); return `<span class="knight ${i === boss ? 'is-boss' : ''}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"><span class="knight-disc">${cameo(i, i === boss ? MASK_ON : '')}</span></span>`; }).join('')}</div>`;
+// Roles as medals: an icon on its side's enamel, a name and how many.
+const medals = (list, label) => `<ul class="gallery medals" aria-label="${label}">${list.map((r, i) => `<li class="a-${r.side}" style="--i:${i}"><span class="medal">${r.icon}</span><b>${r.name}</b><small>${r.note}</small></li>`).join('')}</ul>`;
 
 function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
   return `<main id="main" class="f-wrap home">
-    <div class="f-pane f-pane--lead"><section class="f-hero home-hero">${bossMask()}
+    <div class="f-pane f-pane--lead"><section class="f-hero home-hero">${chamberPicture()}
       <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded Chamber</h1>
       <p class="f-lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
       <p class="f-text">Vote in governments and pass policies. Find the Boss before they take over.</p>
@@ -291,7 +285,7 @@ function rulesPage() {
 }
 
 // Host a game and Join a game are the shared views (rooms/views.js), mounted into a slot (see "slots" below).
-const entryPage = (title) => `<main id="main" class="f-wrap rm-entrypage"><div class="f-pane f-pane--lead"><h1 class="sr-only">${esc(title)}</h1><div class="rm-slot" data-slot="entry"></div></div></main>`;
+const entryPage = (title) => `<main id="main" class="f-wrap rm-entrypage"><div class="field">${chamberPicture()}</div><div class="rest"><h1 class="sr-only">${esc(title)}</h1><div class="rm-slot" data-slot="entry"></div></div></main>`;
 function joinForm() { return entryPage(S.code ? `Join room ${S.code}` : 'Join a game'); }
 
 const PHASE = { lobby: ['Gathering', 'table'], reveal: ['Secret roles', 'cards'], nominate: ['Nomination', 'gavel'], vote: ['Election', 'hand'],
@@ -312,10 +306,10 @@ const isPhys = (v, id) => v.mode.play === 'physical' || !!v.players.find((p) => 
 function layout(v) {
   const tab = S.ui.tab;
   const main = v.phase === 'lobby' ? lobby(v) : gameMain(v);
-  const sideTabs = [['chat', 'Chat'], ['tools', 'Tools'], ...(v.me?.host ? [['host', 'Host']] : [])];
-  const sideKey = ['chat', 'host'].includes(tab) ? tab : S.ui.side;
+  const sideTabs = [['log', 'Log'], ['chat', 'Chat'], ['tools', 'Tools'], ...(v.me?.host ? [['host', 'Host']] : [])];
+  const sideKey = ['chat', 'host'].includes(tab) ? tab : S.ui.side || 'log';
   const open = !!S.ui.toolsOpen;
-  const side = sideKey === 'tools' ? T.toolsPane(v) : sideKey === 'host' ? hostPane(v) : T.chatPane(v);
+  const side = sideKey === 'log' ? T.logPane(v, v.game ? chronicle(v) : '') : sideKey === 'tools' ? T.toolsPane(v) : sideKey === 'host' ? hostPane(v) : T.chatPane(v);
   return `<div class="layout" data-tab="${tab}"${open ? ' inert' : ''}>
     <main id="main" class="col col-main wrap game" data-pane="game">${takeoverNote(v)}${v.paused ? `<p class="note is-warn">${ui('pause')} The host paused the game.</p>` : ''}${main}</main>
     <aside class="col col-log" data-pane="log">${T.logPane(v, v.game ? chronicle(v) : '')}</aside>
@@ -335,28 +329,20 @@ function takeoverNote(v) {
 const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a="toolsClose"></div><section class="tools-sheet" data-mk="tools-sheet" role="dialog" aria-modal="true" aria-label="Table tools" tabindex="-1">
     <div class="tools-sheet-top"><button type="button" class="f-btn f-btn--secondary" data-a="toolsClose">Close</button></div>${T.toolsPane(v)}</section>`;
 
-// Two panes, like every page: the board and the table lead, the phase and its action sit beside them.
-// Phones get one column. When it's this player's move the action pane comes first in the DOM, so it's on screen without
-// scrolling; side by side the grid areas keep the board on the left either way.
+// Every play screen is one field: the board, then the chamber with what is happening in the middle of the floor. What you
+// press, the last result and your own card come after it (under it on phones, beside it on laptops). The order never
+// changes, so nothing jumps between phases. Secret cards take the floor by themselves.
+const field = (cls, inner) => `<section class="field ${cls}" data-mk="field">${inner}</section>`;
+const rest = (...parts) => { const h = parts.join(''); return `<div class="rest${h ? '' : ' is-empty'}" data-mk="rest">${h}</div>`; };
 function gameMain(v) {
-  const table = roundTable(v);
-  // Choosing a player happens on the round table, so then the table leads the action pane and is not below the boards.
-  const picking = table.includes('can-pick') && !(v.me?.watch && !v.me.host);
-  const lead = `<div class="pane lead">${v.phase === 'over' ? overHero(v) : ''}${board(v)}${picking ? '' : table}</div>`;
-  if (v.me?.watch && !v.me.host) return `<div class="duo">${lead}<div class="pane side"><section class="stage"><p class="say">You are watching this game. You’ll see what the whole table sees.</p></section>${lastReveals(v)}</div></div>`;
-  const side = `<div class="pane side">${picking ? table : ''}${stage(v)}${lastReveals(v)}${myCardBlock(v)}${dock(v)}</div>`;
-  const first = picking || myMove(v);
-  return `<div class="duo${first ? ' act-first' : ''}">${first ? side + lead : lead + side}</div>`;
+  const watching = !!v.me?.watch && !v.me.host;
+  if (v.phase === 'over') return field(`is-over a-${v.game.winner}`, overHero(v)) + rest(overSide(v), lastReveals(v), boardNotes(v));
+  if (v.phase === 'reveal' && v.game.appRoles && v.me?.role && !S.ui.rolesSeen[v.gameNo || 1]) return rolesPanel(v);
+  const sc = watching ? scene('You are watching', 'You’ll see what the whole table sees.') : stage(v);
+  const body = `${sc.body ? `<section class="stage">${sc.body}</section>` : ''}${watching || sc.acts ? sc.acts || '' : dock(v, sc.choice)}`;
+  if (sc.card) return field('is-moment', `${v.phase === 'reveal' ? '' : board(v)}${sceneHead(sc)}${sc.card}`) + rest(body, v.phase === 'reveal' ? '' : boardNotes(v));
+  return field(targeting(v) ? 'is-pick' : '', `${board(v)}${roundTable(v, sc)}`) + rest(body, lastReveals(v), watching ? '' : myCardBlock(v), boardNotes(v));
 }
-function myMove(v) {
-  const g = v.game; const me = v.me; if (!g || !me) return false;
-  if (v.phase === 'reveal') return !!me.role && !g.ready.includes(me.id);
-  if (v.phase === 'vote') return v.mode.votes === 'app' && !('vote' in me) && (g.alive.includes(me.id) || g.exiled.includes(me.id));
-  if (v.phase === 'legislate') return !!me.hand || (g.leg === 'veto' && g.speaker === me.id) || (!g.cardsApp && me.host);
-  if (v.phase === 'power') return g.power === 'peek' && g.speaker === me.id;
-  return ['check', 'chaos'].includes(v.phase) && me.host;
-}
-
 // ---- the shared host, join and lobby views (rooms/views.js, the one standard) ----------------------------------------------
 // The views are DOM nodes; this page is markup that morph() patches. A page leaves an empty <div class="rm-slot" data-slot="x">
 // and paint() fills it after morph, with a cached node when nothing it shows has changed (so a form keeps what is typed).
@@ -412,7 +398,7 @@ async function createRoom(name) {
 // Join: the code field (or the code from the link) and the name. A code with no room says so here, in the form.
 async function submitJoin(code, name) {
   leaveField(); store.set(`${KEY}.name`, name); S.ui.draft.joinName = name; S.ui.draft.joinCode = code; S.entryErr = '';
-  if (S.mode === 'play' && S.code === code) { S.joining = true; render(); rawSend({ type: 'hello', join: name, hostKey: store.get(`${KEY}.host.${code}`) || undefined }); return; } // from a link: the room is already open
+  if (S.mode === 'play' && S.code === code) { S.joining = true; S.pendingJoin = name; render(); S.transport?.hello(); return; } // from a link: this page opens the room by itself
   S.busy = true; render();
   const ex = await fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json() : null)).then((j) => (j ? j.exists === true : false), () => null).catch(() => null);
   S.busy = false;
@@ -433,16 +419,22 @@ function board(v) {
     const mark = on ? art('chain') : i === DECREE_TO_WIN - 1 ? '<small>Win</small>' : p ? `<span class="slot-power" title="${esc(POWER_TEXT[p][0])}">${art(POWER_ART[p])}<small>${esc(POWER_TEXT[p][0])}</small></span>` : '';
     return `<div class="slot ${on ? 'is-decree' : ''} ${i === PRETENDER_DANGER - 1 && !on ? 'is-danger' : ''}" aria-label="Decree ${i + 1}${on ? ', passed' : p ? `, ${POWER_TEXT[p][0]}` : ''}">${mark}</div>`;
   }).join('');
-  const pips = Array.from({ length: TRACKER_MAX }, (_, i) => `<i class="${i < g.tracker ? 'on' : ''} ${i === TRACKER_MAX - 1 ? 'last' : ''}"></i>`).join('');
   return `<section class="boards" aria-label="The board">
-    <div class="board a-reform"><h2 class="board-h">${art('torch')} Reforms <b data-roll="reform">${g.reform}/${REFORM_TO_WIN}</b></h2><div class="slots five">${rs}</div></div>
-    <div class="board a-cabal"><h2 class="board-h">${art('chain')} Decrees <b data-roll="decree">${g.decree}/${DECREE_TO_WIN}</b></h2><div class="slots six">${ds}</div>
-      <p class="board-note">${g.decree >= PRETENDER_DANGER ? 'With three Decrees on the board, electing the Boss as Steward wins for the Syndicate.' : 'From the third Decree, the Boss must not be elected Steward.'}${g.vetoOn ? ' Veto is unlocked.' : ''}</p></div>
-    <ul class="board-foot board-counts" aria-label="Board counts"><li><span class="lbl" title="Unrest">${art('unrest')} Unrest</span> <b class="num" data-roll="tracker">${g.tracker}/${TRACKER_MAX}</b> <span class="rejects">${pips}</span></li>
-      <li><span class="lbl">Draw pile</span> <b class="num" data-roll="pile">${g.pile}</b></li>
-      <li><span class="lbl">Discards</span> <b class="num" data-roll="discards">${g.discards}</b></li></ul>
+    <div class="board a-reform"><h2 class="board-h">${art('torch')}<span>Reforms</span> <b data-roll="reform">${g.reform}/${REFORM_TO_WIN}</b></h2><div class="slots five">${rs}</div></div>
+    <div class="board a-cabal"><h2 class="board-h">${art('chain')}<span>Decrees</span> <b data-roll="decree">${g.decree}/${DECREE_TO_WIN}</b></h2><div class="slots six">${ds}</div></div></section>`;
+}
+const unrestPips = (g) => `<span class="rejects">${Array.from({ length: TRACKER_MAX }, (_, i) => `<i class="${i < g.tracker ? 'on' : ''} ${i === TRACKER_MAX - 1 ? 'last' : ''}"></i>`).join('')}</span>`;
+// The board in words: what each marked Decree does, how close Unrest is, and what is left in the pile.
+function boardNotes(v) {
+  const g = v.game;
+  const powers = v.phase === 'over' ? '' : g.powers.map((p, i) => (p && i >= g.decree ? `<li>${art(POWER_ART[p])}<span><b>Decree ${i + 1}: ${esc(POWER_TEXT[p][0])}</b>${esc(POWER_TEXT[p][1])}</span></li>` : '')).join('');
+  return `<section class="board-words"><h2 class="block-title">The board</h2>
     ${g.reshuffleNow && !g.cardsApp ? `<p class="note is-warn">${ui('shuffle')} Fewer than three policies are left. Shuffle the discards into the draw pile.</p>` : ''}
-  </section>`;
+    <p class="board-note">${g.decree >= PRETENDER_DANGER ? 'With three Decrees on the board, electing the Boss as Steward wins for the Syndicate.' : 'From the third Decree, the Boss must not be elected Steward.'}${g.vetoOn ? ' Veto is unlocked.' : ''}</p>
+    ${powers ? `<ul class="power-list">${powers}</ul>` : ''}
+    <ul class="board-foot board-counts" aria-label="Board counts"><li><span class="lbl">Unrest</span> <b class="num" data-roll="tracker">${g.tracker}/${TRACKER_MAX}</b></li>
+      <li><span class="lbl">Draw pile</span> <b class="num" data-roll="pile">${g.pile}</b></li>
+      <li><span class="lbl">Discards</span> <b class="num" data-roll="discards">${g.discards}</b></li></ul></section>`;
 }
 
 function marksFor(v) {
@@ -468,13 +460,13 @@ function targeting(v) {
   return null;
 }
 
-function roundTable(v) {
+// Everyone sits at the horseshoe desk in seat order, the same for every phone, so the gavel moves round it one way.
+// The words stand on the floor in the middle: `sc` is the scene (title, words).
+function roundTable(v, sc = {}) {
   const g = v.game; const seats = v.players.filter((p) => g.order.includes(p.id)); const n = seats.length;
-  const meIdx = Math.max(0, seats.findIndex((p) => p.id === v.me?.id));
   const marks = marksFor(v); const tgt = targeting(v);
   const seatEls = seats.map((p, i) => {
-    const ang = Math.PI / 2 + ((i - meIdx) * 2 * Math.PI) / n;
-    const x = 50 + 41 * Math.cos(ang); const y = 50 + 41 * Math.sin(ang);
+    const [x, y] = deskSeat(i, n);
     const out = g.dead.includes(p.id); const exiled = g.exiled.includes(p.id);
     const can = tgt && tgt.ok(p.id);
     const yes = tgt?.act === 'tallyToggle' && S.ui.tally[p.id];
@@ -484,22 +476,19 @@ function roundTable(v) {
     const limited = g.ineligible.includes(p.id) && p.id !== g.speaker && !out;
     const tag = can ? 'button' : 'div';
     const label = `${p.name}${sp ? ', Speaker' : ''}${ch ? ', Steward nominee' : ''}${out ? (exiled ? ', exiled' : ', executed') : ''}${limited ? ', term-limited' : ''}${mk ? `, ${mk[2]}` : ''}`;
-    return `<${tag} class="knight ${p.id === v.me?.id ? 'is-me' : ''} ${ch ? 'on-team' : ''} ${can ? 'can-pick' : ''} ${picked ? 'is-picked' : ''} ${out ? 'is-out' : ''} ${p.online || p.phoneless ? '' : 'is-off'}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"
+    return `<${tag} class="knight ${p.id === v.me?.id ? 'is-me' : ''} ${ch ? 'on-team' : ''} ${can ? 'can-pick' : ''} ${picked ? 'is-picked' : ''} ${out ? 'is-out' : ''} ${limited ? 'is-limited' : ''} ${p.online || p.phoneless ? '' : 'is-off'} ${x > 50 ? 'at-right' : ''}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%"
       ${can ? `type="button" data-a="${tgt.act}" data-id="${p.id}" aria-pressed="${!!(yes || picked)}"` : ''} aria-label="${esc(label)}">
-      <span class="knight-disc">${out ? art(exiled ? 'nay' : 'dagger') : initial(p.name)}${sp ? `<span class="knight-crown" title="Speaker">${art('speaker')}</span>` : ''}${ch ? `<span class="knight-lantern" title="Steward">${art('seal')}</span>` : ''}${mk ? `<span class="knight-mark ${mk[0]}" title="${esc(mk[2])}">${mk[1]}</span>` : ''}</span>
+      <span class="knight-disc">${cameo(i)}${out ? `<span class="knight-out">${art(exiled ? 'nay' : 'dagger')}</span>` : ''}${sp ? `<span class="knight-crown" title="Speaker">${art('speaker')}</span>` : ''}${ch ? `<span class="knight-lantern" title="Steward">${art('seal')}</span>` : ''}${mk ? `<span class="knight-mark ${mk[0]}" title="${esc(mk[2])}">${mk[1]}</span>` : ''}</span>
       <span class="knight-name">${esc(p.name)}${limited ? ' <small class="term">term limit</small>' : ''}</span></${tag}>`;
   }).join('');
-  let felt = '';
-  if (v.phase === 'nominate') felt = `<b>${esc(nameOf(v, g.speaker))}</b> holds the gavel${g.special ? ' (snap election)' : ''}.<br>Nominate a Steward.`;
-  else if (v.phase === 'vote') felt = `<b>${esc(nameOf(v, g.speaker))}</b> and <b>${esc(nameOf(v, g.nominee))}</b>?<br>${v.mode.votes === 'app' ? `${g.voted.length} of ${g.alive.length + g.exiled.length} have voted` : 'Vote at the table'}`;
-  else if (v.phase === 'legislate') felt = g.leg === 'speaker' ? `The Speaker reads the policies…` : g.leg === 'veto' ? 'A veto is proposed.' : 'The Steward chooses…';
-  else if (v.phase === 'reveal') felt = g.appRoles ? `${g.ready.length} of ${n} have read their role` : 'Look at your role';
-  else if (v.phase === 'power') felt = `<b>${esc(nameOf(v, g.speaker))}</b>: ${esc(POWER_TEXT[g.power][0])}`;
-  else if (v.phase === 'check') felt = 'Waiting for the answer.';
-  else if (v.phase === 'chaos') felt = 'Unrest. Turn over the top policy.';
-  else if (v.phase === 'over') felt = g.winner === 'reform' ? 'The Loyalists hold the chamber.' : 'The Syndicate take the chamber.';
-  return `<section class="round" aria-label="The table"><div class="round-felt">${art('table')}<p>${felt}</p></div>${seatEls}</section>`;
+  let count = '';
+  if (v.phase === 'vote') count = v.mode.votes === 'app' ? `<b><span data-roll="voted">${g.voted.length}</span> of ${g.alive.length + g.exiled.length}</b> have voted` : 'Vote at the table';
+  else if (v.phase === 'reveal' && g.appRoles) count = `<b><span data-roll="ready">${g.ready.length}</span> of ${n}</b> ready`;
+  const unrest = g.tracker ? `<p class="unrest-line">${unrestPips(g)}<span>Unrest ${g.tracker} of ${TRACKER_MAX}</span></p>` : '';
+  return `<section class="round" aria-label="The table" style="--n:${n}">${chamberDesk()}<div class="round-felt">${sceneHead(sc)}${count ? `<p class="count">${count}</p>` : ''}${unrest}</div>${seatEls}</section>`;
 }
+const scene = (title, words = '', body = '', card = '', acts = '', choice = '') => ({ title, words, body, card, acts, choice });
+const sceneHead = (sc) => `<div class="scene">${sc.title ? `<h1 class="phase-title">${sc.title}</h1>` : ''}${sc.words ? `<p class="say">${sc.words}</p>` : ''}</div>`;
 
 // ---- Phones mode privacy: a secret (role, hand, docket) is drawn only while it is open. Closed, every player sees the
 // same blurred card back, so a glance at someone's phone shows nothing. Press and hold to look; a quick tap peeks for a few seconds.
@@ -530,100 +519,90 @@ document.addEventListener('contextmenu', (e) => { if (e.target.closest?.('.hold'
 // Designed policy card (app mode). `extra` 'flip' gives the short 3D turn-over (off for reduced motion / the fx-off switch); only given to cards that are public, never to a secret hand.
 const tile = (p, extra = '') => `<span class="dc ${extra}">${cardArt(POLICY_CARD[p])}</span>`;
 const mini = (kind, extra = '') => `<span class="mini ${extra}">${cardArt(kind)}</span>`;
-const placards = (sp, ch) => `<div class="placards"><figure>${mini('speaker')}<figcaption>${sp}</figcaption></figure><figure>${mini('chancellor')}<figcaption>${ch}</figcaption></figure></div>`;
 // The big button at the bottom of a phone that has to choose for the table: greyed while a choice is missing (the label
 // names it), and for the Host a skip chip that takes the neutral way on. All of it comes from host-nav.js.
 const pickUi = () => ({ nominee: S.ui.nominee, target: S.ui.target, tally: S.ui.tally, card: S.ui.card, policy: S.ui.policy, answer: S.ui.answer, veto: S.ui.veto });
 const clearPicks = () => { for (const k of ['nominee', 'target', 'card', 'policy', 'answer', 'veto']) S.ui[k] = null; S.ui.tally = {}; };
-function dock(v) {
+// A two-way answer (Reform or Decree) sits in the same place: the two choices first, then the button that sends it.
+function dock(v, choice = '') {
   if (v.phase === 'reveal' || !v.game || !v.me) return '';
   const nav = hostNav(v, pickUi()); if (!nav) return '';
   const held = hostHeld();
+  if (choice && nav.disabled) return pinned(choice);
+  const change = choice ? '<button type="button" class="f-btn f-btn--secondary dock-skip" data-a="unpick">Change</button>' : '';
   return `<div class="sticky-act dock"><button type="button" class="f-btn f-btn--primary" data-a="dockSend" ${nav.disabled ? 'aria-disabled="true"' : ''} ${held ? 'disabled' : ''}>${esc(nav.label)}</button>
-    ${nav.skip ? `<button type="button" class="f-btn f-btn--secondary dock-skip" data-a="dockSkip" ${held ? 'disabled' : ''}>${esc(nav.skip.label)}</button>` : ''}</div>`;
+    ${nav.skip ? `<button type="button" class="f-btn f-btn--secondary dock-skip" data-a="dockSkip" ${held ? 'disabled' : ''}>${esc(nav.skip.label)}</button>` : change}</div>`;
 }
 // "Roles in this game": the same list on every phone, before anyone sees their own role. Static setup only, never who holds what.
 function rolesPanel(v, withButton = true) {
   const info = rolesInGame(rolesSeats(v), v.house);
-  return `<section class="stage roles-panel"><h1 class="phase-title" tabindex="-1">Roles in this game</h1><p class="say">${info.seats} players. Every phone shows this same list.</p>${rolesSheetBody(info, esc, art)}
-    <p class="muted">This is what’s in the game, not who has what.</p></section>${withButton ? '<div class="sticky-act roles-dock"><button type="button" class="f-btn f-btn--primary gs-pri" data-a="rolesSeen">See my role</button></div>' : ''}`;
+  const list = (info.groups || []).flatMap((g) => g.roles.map((r) => ({ side: g.side, icon: art(r.icon), name: esc(r.name), note: r.count > 1 ? `×${r.count}` : '' })));
+  const more = `<section class="stage roles-panel">${rolesSheetBody(info, esc, art)}<p class="muted">This is what’s in the game, not who has what.</p></section>`;
+  if (!withButton) return more;
+  return field('is-roles', `<div class="scene"><h1 class="phase-title" tabindex="-1">Roles in this game</h1><p class="say">${info.seats} players. Every phone shows this same list.</p></div>${medals(list, 'Roles')}`)
+    + rest('<div class="sticky-act dock"><button type="button" class="f-btn f-btn--primary gs-pri" data-a="rolesSeen">See my role</button></div>', more);
 }
+// What this phone shows for the phase: the words, what sits under the field, and a card that takes the field over.
+const pinned = (...btns) => `<div class="sticky-act dock">${btns.join('')}</div>`;
+const pair = (a, b) => `<div class="choice-pair">${a}${b}</div>`;
 function stage(v) {
   const g = v.game; const me = v.me; const host = me.host;
-  const say = (t) => `<p class="say">${t}</p>`;
   const S2 = esc(nameOf(v, g.speaker)); const C2 = esc(nameOf(v, g.nominee));
   const unrestWarn = g.tracker === TRACKER_MAX - 1 ? `<p class="note is-out">${ui('warning')} Two failed governments in a row. If this one fails too, the top policy is enacted.</p>` : '';
+  const pick = (a, val, on, cls, inner, label = '') => `<button type="button" class="choice ${cls} ${on ? 'is-picked' : ''}" data-a="${a}" data-v="${val}" aria-pressed="${on}"${label ? ` aria-label="${label}"` : ''}>${inner}</button>`;
+  const policyPair = pair(pick('pickPolicy', 'R', S.ui.policy === 'R', 'reform', `${art('torch')}Reform`), pick('pickPolicy', 'D', S.ui.policy === 'D', 'decree', `${art('chain')}Decree`));
   if (v.phase === 'reveal') {
-    if (g.appRoles && me.role && !S.ui.rolesSeen[v.gameNo || 1]) return rolesPanel(v);
-    if (!g.appRoles || !me.role) return `<section class="stage"><h1 class="phase-title">Secret roles</h1>${say(g.appRoles ? 'The players are reading their roles.' : 'Everyone checks their own role. The host reads the eyes-closed script from the Host tab.')}</section>${rolesPanel(v, false)}
-      ${host ? '<div class="sticky-act"><button class="f-btn f-btn--primary" data-a="skipReveal">Start game</button></div>' : ''}`;
+    const start = host ? '<button type="button" class="f-btn f-btn--secondary" data-a="skipReveal">Start game</button>' : '';
+    if (!g.appRoles || !me.role) return scene('Secret roles', g.appRoles ? 'The players are reading their roles.' : 'Everyone checks their own role. The host reads the eyes-closed script from the Host tab.', rolesPanel(v, false), '', host ? pinned(start.replace('secondary', 'primary')) : '');
     const ready = g.ready.includes(me.id);
-    return `<section class="stage reveal-stage"><h1 class="phase-title">Your secret role</h1>
-      ${say('Shield your screen. Hold the card to look, then let go to hide it again.')}
-      ${cardView(v)}
-      ${ready ? '<p class="muted center">Waiting for the others…</p>' : ''}
-      ${host && ready ? '<button class="f-btn f-btn--secondary" data-a="skipReveal">Start game</button>' : ''}</section>
-      ${ready ? '' : '<div class="sticky-act"><button class="f-btn f-btn--primary" data-a="ready">I’m ready</button></div>'}`;
+    return scene('Your secret role', ready ? `Waiting for the others. ${g.ready.length} of ${g.order.length} are ready.` : 'Shield your screen, then hold the card to look.', '', cardView(v),
+      ready ? (host ? pinned(start) : '') : pinned('<button type="button" class="f-btn f-btn--primary" data-a="ready">I’m ready</button>'));
   }
   if (v.phase === 'nominate') {
     const mine = g.speaker === me.id; const forS = !mine && host && isPhys(v, g.speaker);
-    if (!mine && !forS) return `<section class="stage"><h1 class="phase-title">${S2} is nominating</h1>${say('Make your case out loud. Term-limited players are marked at the table.')}${unrestWarn}</section>`;
-    return `<section class="stage"><h1 class="phase-title">${forS ? `Enter ${S2}’s nominee` : 'You hold the gavel'}</h1>
-      ${say(forS ? `Tap the player ${S2} nominates as Steward.` : 'Tap a player at the table to nominate them as Steward. Term-limited players can’t be chosen.')}${unrestWarn}
-      ${g.decree >= PRETENDER_DANGER ? `<p class="note is-out">${art('mask')} Three Decrees are down. If the Boss is elected Steward, the Syndicate win.</p>` : ''}</section>`;
+    const danger = g.decree >= PRETENDER_DANGER ? `<p class="note is-out">${art('mask')} Three Decrees are down. If the Boss is elected Steward, the Syndicate win.</p>` : '';
+    if (!mine && !forS) return scene(`${S2} is nominating`, `${g.special ? 'A snap election. ' : ''}Make your case out loud.`, unrestWarn + danger);
+    return scene(forS ? `Enter ${S2}’s nominee` : 'You hold the gavel', forS ? `Tap the player ${S2} nominates as Steward.` : 'Tap a player to nominate them as Steward.', unrestWarn + danger);
   }
   if (v.phase === 'vote') {
-    const head = `<h1 class="phase-title">Elect this government?</h1>${say(`Speaker <b>${S2}</b>, Steward <b>${C2}</b>.`)}${placards(S2, C2)}${unrestWarn}`;
-    const nVoters = g.alive.length + g.exiled.length;
-    if (v.mode.votes === 'physical') {
-      if (!host) return `<section class="stage">${head}<p class="note">${ui('hand')} Vote at the table. On three, everyone shows Aye or Nay.</p></section>`;
-      return `<section class="stage">${head}<p class="note">${ui('hand')} <span>Tap everyone who voted <b>Aye</b> on the round table, then tap <b>Record</b>.</span></p></section>`;
-    }
-    if (me.watch || me.out && !g.exiled.includes(me.id)) return `<section class="stage">${head}</section>`;
-    const voted = 'vote' in me;
-    return `<section class="stage">${head}
-      ${voted ? `<p class="note">${ui('check')} You voted ${me.vote ? 'Aye' : 'Nay'}. Votes are shown when everyone is in.</p>`
-    : `<div class="choice-pair"><button class="choice ballot yes" data-a="vote" data-v="1" aria-label="Vote Aye">${cardArt('aye')}</button><button class="choice ballot no" data-a="vote" data-v="0" aria-label="Vote Nay">${cardArt('nay')}</button></div>`}</section>`;
+    const at = (body, acts) => scene('Elect them?', `Speaker <b>${S2}</b><br>Steward <b>${C2}</b>`, body + unrestWarn, '', acts);
+    if (v.mode.votes === 'physical') return at(`<p class="note">${ui('hand')} <span>${host ? 'Tap everyone who voted <b>Aye</b> at the table above, then tap <b>Record</b>.' : 'Vote at the table. On three, everyone shows Aye or Nay.'}</span></p>`);
+    if (me.watch || me.out && !g.exiled.includes(me.id)) return at('');
+    if ('vote' in me) return at(`<p class="note">${ui('check')} You voted ${me.vote ? 'Aye' : 'Nay'}. Votes are shown when everyone is in.</p>`);
+    return at('', pinned(pair(`<button type="button" class="choice ballot yes" data-a="vote" data-v="1" aria-label="Vote Aye">${art('aye')}Aye</button>`, `<button type="button" class="choice ballot no" data-a="vote" data-v="0" aria-label="Vote Nay">${art('nay')}Nay</button>`)));
   }
   if (v.phase === 'check') {
     const c = g.check;
-    const q = c.kind === 'chancellor' ? `Three Decrees are down. ${esc(nameOf(v, c.id))}, are you the Boss? Answer out loud, and tell the truth: yes or no.` : `${esc(nameOf(v, c.id))} is ${v.house.exile ? 'exiled' : 'executed'}. Were they the Boss? Say only yes or no.`;
-    return `<section class="stage"><h1 class="phase-title">The question</h1>${say(q)}
-      ${host ? `<div class="choice-pair"><button class="choice no ${S.ui.answer === true ? 'is-picked' : ''}" data-a="pickAnswer" data-v="1" aria-pressed="${S.ui.answer === true}">It was the Boss</button><button class="choice yes ${S.ui.answer === false ? 'is-picked' : ''}" data-a="pickAnswer" data-v="0" aria-pressed="${S.ui.answer === false}">Not the Boss</button></div>` : ''}</section>`;
+    const q = c.kind === 'chancellor' ? `${esc(nameOf(v, c.id))}, are you the Boss? Answer out loud, and tell the truth: yes or no.` : `${esc(nameOf(v, c.id))} is ${v.house.exile ? 'exiled' : 'executed'}. Were they the Boss? Say only yes or no.`;
+    return scene('The question', q, '', '', '', host ? pair(pick('pickAnswer', 1, S.ui.answer === true, 'no', 'It was the Boss'), pick('pickAnswer', 0, S.ui.answer === false, 'yes', 'Not the Boss')) : '');
   }
   if (v.phase === 'legislate') {
     if (!g.cardsApp) {
-      const head = `<h1 class="phase-title">The session</h1>${say(v.rulesVersion >= 3 ? `${S2} draws the top three policies, looks at only two, discards one of those face down and passes the other to ${C2} with the third, still unseen. ${C2} enacts one. No talking.` : `${S2} draws the top three policies, discards one face down and passes two to ${C2}, who enacts one. No talking.`)}`;
-      if (!host) return `<section class="stage">${head}</section>`;
-      return `<section class="stage">${head}<p class="note">Which policy did ${C2} turn face up?</p>
-        <div class="choice-pair"><button class="choice ballot reform ${S.ui.policy === 'R' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="R" aria-pressed="${S.ui.policy === 'R'}" aria-label="Reform">${cardArt('reform')}</button><button class="choice ballot decree ${S.ui.policy === 'D' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="D" aria-pressed="${S.ui.policy === 'D'}" aria-label="Decree">${cardArt('decree')}</button></div>
-        ${g.vetoOn ? '<button class="f-btn f-btn--secondary" data-a="hostVeto">Veto</button>' : ''}</section>`;
+      const how = `<p class="note">${v.rulesVersion >= 3 ? `${S2} draws the top three policies, looks at only two, discards one of those face down and passes the other to ${C2} with the third, still unseen. ${C2} enacts one.` : `${S2} draws the top three policies, discards one face down and passes two to ${C2}, who enacts one.`}</p>`;
+      return scene('The session', host ? `Which policy did ${C2} turn face up?` : 'No talking.', `${how}${host && g.vetoOn ? '<button type="button" class="f-btn f-btn--secondary" data-a="hostVeto">Veto</button>' : ''}`, '', '', host ? policyPair : '');
     }
     const hand = me.hand || [];
-    if (g.leg === 'speaker' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Discard one</h1>${say(v.rulesVersion >= 3 ? `Tap the policy to <b>discard</b>. The other goes to ${C2}, with a third you never see.` : `Tap the policy to <b>discard</b>. The other two go to ${C2}. Nobody else sees these.`)}
-      ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Discard this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}</section>`;
-    if (g.leg === 'chancellor' && g.nominee === me.id) return `<section class="stage"><h1 class="phase-title">Enact one</h1>${say(v.rulesVersion >= 3 ? `The first came from ${S2}. The second was sealed: ${S2} never saw it. Tap one to <b>enact</b>.` : 'Tap the policy to <b>enact</b>. The other is discarded face down.')}
-      ${secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="Enact this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`)}
-      ${g.vetoOn && !g.vetoRefused ? '<button class="f-btn f-btn--secondary" data-a="veto">Propose veto</button>' : g.vetoRefused ? '<p class="muted">The Speaker refused the veto. You must enact one.</p>' : ''}</section>`;
-    if (g.leg === 'veto' && g.speaker === me.id) return `<section class="stage"><h1 class="phase-title">Veto?</h1>${say(`${C2} wants to veto both policies. If you agree, both are discarded and Unrest moves one step.`)}
-      <div class="choice-pair"><button class="choice yes ${S.ui.veto === true ? 'is-picked' : ''}" data-a="pickVeto" data-v="1" aria-pressed="${S.ui.veto === true}">${art('aye')}Agree</button><button class="choice no ${S.ui.veto === false ? 'is-picked' : ''}" data-a="pickVeto" data-v="0" aria-pressed="${S.ui.veto === false}">${art('nay')}Refuse</button></div></section>`;
-    return `<section class="stage"><h1 class="phase-title">In session</h1>${say(g.leg === 'speaker' ? `${S2} is choosing a policy to discard.` : g.leg === 'veto' ? `${C2} proposed a veto. ${S2} decides.` : `${C2} is choosing a policy to enact.`)}</section>`;
+    const cards = (verb) => secretTiles('hand', hand, (p, i) => `<button type="button" class="tile-pick ${S.ui.card === i ? 'is-picked' : ''}" data-a="pickCard" data-v="${i}" aria-pressed="${S.ui.card === i}" aria-label="${verb} this ${p === 'R' ? 'Reform' : 'Decree'}">${tile(p)}</button>`);
+    if (g.leg === 'speaker' && g.speaker === me.id) return scene('Discard one', v.rulesVersion >= 3 ? `Tap the policy to <b>discard</b>. The other goes to ${C2}, with a third you never see.` : `Tap the policy to <b>discard</b>. The other two go to ${C2}.`, '', cards('Discard'));
+    if (g.leg === 'chancellor' && g.nominee === me.id) return scene('Enact one', v.rulesVersion >= 3 ? `The first came from ${S2}. The second was sealed: ${S2} never saw it. Tap one to <b>enact</b>.` : 'Tap the policy to <b>enact</b>. The other is discarded face down.',
+      g.vetoOn && !g.vetoRefused ? '<button type="button" class="f-btn f-btn--secondary" data-a="veto">Propose veto</button>' : g.vetoRefused ? '<p class="note">The Speaker refused the veto. You must enact one.</p>' : '', cards('Enact'));
+    if (g.leg === 'veto' && g.speaker === me.id) return scene('Veto?', `${C2} wants to throw out both policies. If you agree, Unrest moves one step.`, '', '', '',
+      pair(pick('pickVeto', 1, S.ui.veto === true, 'yes', `${art('aye')}Agree`), pick('pickVeto', 0, S.ui.veto === false, 'no', `${art('nay')}Refuse`)));
+    return scene('In session', g.leg === 'speaker' ? `${S2} is choosing a policy to discard.` : g.leg === 'veto' ? `${C2} proposed a veto. ${S2} decides.` : `${C2} is choosing a policy to enact.`);
   }
-  if (v.phase === 'chaos') return `<section class="stage"><h1 class="phase-title">Unrest</h1>${say('Three failed governments. Turn over the top policy of the draw pile and place it on the board. It gives no power.')}
-    ${host ? `<div class="choice-pair"><button class="choice ballot reform ${S.ui.policy === 'R' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="R" aria-pressed="${S.ui.policy === 'R'}" aria-label="Reform">${cardArt('reform')}</button><button class="choice ballot decree ${S.ui.policy === 'D' ? 'is-picked' : ''}" data-a="pickPolicy" data-v="D" aria-pressed="${S.ui.policy === 'D'}" aria-label="Decree">${cardArt('decree')}</button></div>` : ''}</section>`;
+  if (v.phase === 'chaos') return scene('Unrest', 'Three failed governments. Turn over the top policy of the draw pile. It gives no power.', '', '', '', host ? policyPair : '');
   if (v.phase === 'power') {
     const pw = g.power; const [t, d] = POWER_TEXT[pw];
     const mine = g.speaker === me.id; const forS = !mine && host && isPhys(v, g.speaker);
     if (pw === 'peek') {
-      if (mine && me.docket) return `<section class="stage"><h1 class="phase-title">${art('eye')} The docket</h1>${say('The top three policies, in order. Only you see this. Tell the table whatever you like.')}${secretTiles('docket', me.docket, (p) => tile(p))}</section>`;
-      if (mine || forS) return `<section class="stage"><h1 class="phase-title">${art('eye')} The docket</h1>${say(`${mine ? 'Look' : `${S2}, look`} at the top three policies of the draw pile without changing their order, then put them back.`)}</section>`;
-      return `<section class="stage"><h1 class="phase-title">${art('eye')} The docket</h1>${say(`${S2} looks at the top three policies.`)}</section>`;
+      if (mine && me.docket) return scene('The docket', 'The top three policies, in order. Only you see this. Tell the table whatever you like.', '', secretTiles('docket', me.docket, (p) => tile(p)));
+      if (mine || forS) return scene('The docket', `${mine ? 'Look' : `${S2}, look`} at the top three policies without changing their order, then put them back.`);
+      return scene('The docket', `${S2} looks at the top three policies.`);
     }
-    if (mine || forS) return `<section class="stage"><h1 class="phase-title">${art(POWER_ART[pw])} ${esc(t)}</h1>${say(`${esc(d)} Tap a player at the table.${pw === 'investigate' && !g.appRoles ? ' They hand you their party card face down.' : ''}`)}</section>`;
-    return `<section class="stage"><h1 class="phase-title">${art(POWER_ART[pw])} ${esc(t)}</h1>${say(`${S2}: ${esc(d)}`)}</section>`;
+    if (mine || forS) return scene(esc(t), `${esc(d)} Tap a player.${pw === 'investigate' && !g.appRoles ? ' They hand you their party card face down.' : ''}`);
+    return scene(esc(t), `${S2}: ${esc(d)}`);
   }
-  if (v.phase === 'over') return overSide(v);
-  return '';
+  return scene('');
 }
 
 // The end: the winner leads (it heads the board pane), who was who and Play again sit beside it.
@@ -631,32 +610,29 @@ function overHero(v) {
   const g = v.game; const me = v.me; const side = g.winner;
   const pre = g.roles ? Object.keys(g.roles).find((id) => g.roles[id].id === 'pretender') : null;
   const why = { reforms: 'Five Reforms passed.', decrees: 'Six Decrees passed.', pretender: `The Boss${pre ? `, ${esc(nameOf(v, pre))},` : ''} was elected Steward after three Decrees.`, executed: `The Boss${pre ? `, ${esc(nameOf(v, pre))},` : ''} was removed.` }[g.reason];
-  const won = me?.role ? (me.role.side === side ? '<p><b>You won.</b></p>' : '<p><b>You lost.</b></p>') : '';
-  return `<section class="winner a-${side}">${art(side === 'reform' ? 'torch' : g.reason === 'pretender' ? 'mask' : 'chain')}<h1 tabindex="-1">${side === 'reform' ? 'The Loyalists win' : 'The Syndicate win'}</h1>
-      <p class="say">${why}</p>${won}</section>`;
+  const won = me?.role ? (me.role.side === side ? 'You won. ' : 'You lost. ') : '';
+  const seats = v.players.filter((p) => g.order.includes(p.id));
+  const sitters = g.roles ? seats.map((p, i) => ({ p, i, r: g.roles[p.id] })).filter((x) => x.r).sort((a, b) => (a.r.side === side ? 0 : 1) - (b.r.side === side ? 0 : 1)) : [];
+  return `<div class="winner"><h1 tabindex="-1">${side === 'reform' ? 'The Loyalists win' : 'The Syndicate win'}</h1><p class="say">${won}${why}</p></div>
+    ${sitters.length ? `<ul class="gallery" aria-label="Who was who">${sitters.map(({ p, i, r }, k) => `<li class="a-${r.side} ${r.id === 'pretender' ? 'is-boss' : ''}" style="--i:${k}">${cameo(i, r.id === 'pretender' ? MASK_ON : '')}<b>${esc(p.name)}</b><small>${esc(r.name)}</small></li>`).join('')}</ul>` : `<p class="say">Everyone, reveal your roles.</p><ul class="gallery" aria-label="Who played">${seats.map((p, i) => `<li style="--i:${i}">${cameo(i)}<b>${esc(p.name)}</b></li>`).join('')}</ul>`}${board(v)}`;
 }
-function overSide(v) {
-  const g = v.game; const me = v.me;
-  const roles = g.roles ? v.players.filter((p) => g.roles[p.id]).map((p) => { const r = g.roles[p.id]; return `<li class="a-${r.side}">${art(ROLE_ART[r.id])}<span><b>${esc(p.name)}</b><small>${esc(r.name)}</small></span></li>`; }).join('') : '';
-  return `${roles ? `<section class="stage"><h2 class="block-title">Who was who</h2><ul class="roles-list">${roles}</ul></section>` : '<section class="stage"><p class="say">Everyone, reveal your roles.</p></section>'}
-    ${me?.host ? '<div class="sticky-act dock"><button class="f-btn f-btn--primary" data-a="restart">Play again</button><button class="f-btn f-btn--secondary" data-a="again">Change setup first</button></div>' : v.kind === 'screen' ? '' : '<p class="muted center">Waiting for the host to start another game.</p>'}`;
-}
+const overSide = (v) => (v.me?.host ? pinned('<button type="button" class="f-btn f-btn--primary" data-a="restart">Play again</button>', '<button type="button" class="f-btn f-btn--secondary" data-a="again">Change setup first</button>')
+  : v.kind === 'screen' ? '' : '<p class="note">Waiting for the host to start another game.</p>');
 
 function lastReveals(v) {
   const g = v.game; const out = [];
   const lv = g.lastVote; const lp = g.lastPolicy;
   if (lp && ['nominate', 'power', 'over'].includes(v.phase) && !(lv && !lv.passed && g.history.length && g.history.at(-1) === lv && v.phase === 'nominate' && g.tracker)) {
-    out.push(`<section class="reveal ${lp.policy === 'R' ? 'a-reform' : 'a-cabal'} ${S.ui.fresh.policy ? 'is-new' : ''}"><h2 class="reveal-h ${lp.policy === 'R' ? 'ok' : 'bad'}">${lp.policy === 'R' ? 'A Reform' : 'A Decree'} is enacted</h2>
-      <div class="flips">${tile(lp.policy, S.ui.fresh.policy ? 'flip' : '')}</div><p class="muted center">${lp.byGov ? `By ${esc(nameOf(v, lp.speaker))} and ${esc(nameOf(v, lp.chancellor))}.` : 'Turned over by Unrest.'}</p></section>`);
+    out.push(`<section class="reveal ${lp.policy === 'R' ? 'a-reform' : 'a-cabal'} ${S.ui.fresh.policy ? 'is-new' : ''}"><div class="flips">${tile(lp.policy, S.ui.fresh.policy ? 'flip' : '')}</div>
+      <div><h2 class="reveal-h ${lp.policy === 'R' ? 'ok' : 'bad'}">${lp.policy === 'R' ? 'A Reform' : 'A Decree'} is enacted</h2><p class="muted">${lp.byGov ? `By ${esc(nameOf(v, lp.speaker))} and ${esc(nameOf(v, lp.chancellor))}.` : 'Turned over by Unrest.'}</p></div></section>`);
   }
   if (lv && ['nominate', 'legislate', 'check', 'over', 'chaos'].includes(v.phase) && (v.phase !== 'nominate' || !lv.passed)) {
     const delay = v.house.revealDelay && S.ui.fresh.vote ? v.house.revealDelay : 0;
     if (delay) { S.ui.holdVote = Date.now() + delay * 1000; setTimeout(render, delay * 1000 + 30); }
     if (S.ui.holdVote && Date.now() < S.ui.holdVote) out.unshift(`<section class="reveal"><h2 class="reveal-h">The votes are in…</h2><p class="say center">Revealing in a moment.</p></section>`);
-    else out.unshift(`<section class="reveal ${S.ui.fresh.vote || S.ui.holdVote ? 'is-new' : ''}"><h2 class="reveal-h ${lv.passed ? 'ok' : 'bad'}">Government ${lv.passed ? 'elected' : 'turned down'}, ${lv.yes} to ${lv.no}</h2>
+    else out.unshift(`<section class="reveal ${S.ui.fresh.vote || S.ui.holdVote ? 'is-new' : ''}"><h2 class="reveal-h ${lv.passed ? 'ok' : 'bad'}">Government ${lv.passed ? 'elected' : 'turned down'}${v.house.anonVotes ? `, ${lv.yes} to ${lv.no}` : ''}</h2>
       <p class="muted">Speaker ${esc(nameOf(v, lv.speaker))}, Steward ${esc(nameOf(v, lv.chancellor))}.</p>
-      ${v.house.anonVotes ? '<p class="muted">Votes are anonymous. Only the count is shown.</p>' : `<div class="vote-cols"><div class="yes"><h4>Aye</h4><ul>${lv.ayes.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>No one</li>'}</ul></div>
-      <div class="no"><h4>Nay</h4><ul>${lv.nays.map((id) => `<li>${esc(nameOf(v, id))}</li>`).join('') || '<li>No one</li>'}</ul></div></div>`}</section>`);
+      ${v.house.anonVotes ? '<p class="muted">Votes are anonymous. Only the count is shown.</p>' : `<div class="tally"><div class="yes">${art('aye')}<b>${lv.yes}</b><h4>Aye</h4><p>${names(v, lv.ayes) || 'No one'}</p></div><div class="no">${art('nay')}<b>${lv.no}</b><h4>Nay</h4><p>${names(v, lv.nays) || 'No one'}</p></div></div>`}</section>`);
     if (S.ui.holdVote && Date.now() >= S.ui.holdVote) S.ui.holdVote = 0;
   }
   return out.join('');
@@ -747,8 +723,8 @@ function tableScreen(v) {
   const head = playBar(`<span class="play-title">The Gilded Chamber</span> <span class="code">${esc(v.code)}</span>`, `${T.timerChip(v)}<span class="phase-badge">${ui(PHASE[v.phase]?.[1] || 'game')}${PHASE[v.phase]?.[0] || ''}</span>`);
   if (!g) return `${head}<main id="main" class="wrap screen-lobby"><h1 class="phase-title">Join at ${esc(location.host)}</h1><p class="room-code">${esc(v.code)}</p><div class="qr-tap is-static">${qrSvg(`${location.origin}/#/play/${v.code}`, `QR code to join room ${v.code}`)}</div><p class="say">${v.players.filter((p) => !p.watch).map((p) => esc(p.name)).join(', ') || 'No one has joined yet.'}</p></main>`;
   const lines = phaseScript(v).slice(0, 2);
-  return `${head}<div class="layout is-screen"><main id="main" class="col col-main wrap game">${board(v)}${roundTable({ ...v, me: null })}${v.phase === 'over' ? overHero(v) + overSide(v) : `<section class="stage"><p class="say">${esc(lines.join(' '))}</p><div class="f-btn-row"><button type="button" class="f-btn f-btn--secondary" data-a="roles">Roles in this game</button></div></section>`}${lastReveals(v)}</main>
-    <aside class="col col-log">${T.logPane(v, chronicle(v))}</aside><aside class="col col-side">${T.chatPane(v, true)}</aside></div>`;
+  return `${head}<div class="layout is-screen"><main id="main" class="col col-main wrap game">${v.phase === 'over' ? field(`is-over a-${g.winner}`, overHero(v)) : field('', board(v) + roundTable({ ...v, me: null }, scene(PHASE[v.phase]?.[0] || '', esc(lines.join(' ')))))}${rest(lastReveals(v), boardNotes(v), v.phase === 'over' ? '' : '<button type="button" class="f-btn f-btn--secondary" data-a="roles">Roles in this game</button>')}</main>
+    <aside class="col col-side">${T.logPane(v, chronicle(v))}</aside></div>`;
 }
 
 // The full-screen QR lives outside #app so a live update (someone joins) can't tear it down and exit fullscreen.
@@ -769,14 +745,17 @@ function showQr(link, code) {
 function wsTransport(code, asScreen) {
   let ws; let closed = false; let tries = 0; let timer; let longTimer;
   const creds = () => { try { return JSON.parse(store.get(`${KEY}.player.${code}`) || 'null'); } catch { return null; } };
+  // Says who this phone is. Before the socket is open it does nothing: onopen says it then, so an early Join is never lost.
+  const hello = () => {
+    if (ws?.readyState !== 1) return; const c = creds();
+    if (asScreen) ws.send(JSON.stringify({ type: 'hello', screen: true }));
+    else if (c) ws.send(JSON.stringify({ type: 'hello', ...c }));
+    else if (S.pendingJoin) { ws.send(JSON.stringify({ type: 'hello', join: S.pendingJoin, hostKey: store.get(`${KEY}.host.${code}`) || undefined })); S.pendingJoin = null; S.joining = true; }
+  };
   const open = () => {
     // Each socket's handlers check s === ws, so a socket abandoned by a wake-up reconnect can't schedule another one.
     const s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${code}`);
-    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; const c = creds();
-      if (asScreen) ws.send(JSON.stringify({ type: 'hello', screen: true }));
-      else if (c) ws.send(JSON.stringify({ type: 'hello', ...c }));
-      else if (S.pendingJoin) { ws.send(JSON.stringify({ type: 'hello', join: S.pendingJoin, hostKey: store.get(`${KEY}.host.${code}`) || undefined })); S.pendingJoin = null; S.joining = true; }
-      render(); };
+    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; hello(); render(); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch { return; }
       if (m.type === 'view') onView(m.view);
@@ -793,6 +772,7 @@ function wsTransport(code, asScreen) {
   // Phone back (screen on, app switched back, signal back): reconnect now instead of waiting up to 8 s for the timer.
   const stopWake = wakeReconnect({ getSocket: () => ws, isStopped: () => closed, reconnect: () => { clearTimeout(timer); tries = 0; open(); } });
   return {
+    hello,
     send: (a) => { if (ws?.readyState === 1) ws.send(JSON.stringify(a)); else toast('Not connected to the room yet. Wait a moment and try again.'); },
     close: () => { closed = true; stopWake(); clearTimeout(timer); clearTimeout(longTimer); ws?.close(); },
   };
@@ -862,7 +842,7 @@ function mountHostMenu() {
 async function route() {
   leaveField();
   fx.reset();
-  S.entryErr = ''; S.busy = false; S.joining = false;
+  S.entryErr = ''; S.busy = false; S.joining = false; S.pendingJoin = null;
   S.transport?.close(); S.transport = null; S.view = null; S.ui.toolsOpen = false; S.fatal = null; S.ended = false; S.pruned = false; S.conn = true; S.connLong = false; S.ui.open = {};
   const [kind, arg] = location.hash.replace(/^#\/?/, '').split('/');
   if ((kind === 'play' || kind === 'join' || kind === 'screen') && /^[A-Za-z]{6}$/.test(arg || '')) {
@@ -870,7 +850,7 @@ async function route() {
     const ex = await fetch(`/api/room/${S.code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => false);
     if (!ex) { store.del(`${KEY}.player.${S.code}`); S.fatal = FATAL.noRoom(S.code); sessionStorage.removeItem(`${KEY}.pendingJoin`); }
     else {
-      S.pendingJoin = sessionStorage.getItem(`${KEY}.pendingJoin`);
+      S.pendingJoin = sessionStorage.getItem(`${KEY}.pendingJoin`) || S.pendingJoin;
       sessionStorage.removeItem(`${KEY}.pendingJoin`);
       S.transport = wsTransport(S.code, S.mode === 'screen');
     }
@@ -889,7 +869,6 @@ guardLeave({
   inProgress: () => ['host', 'play', 'screen', 'local'].includes(S.mode) && !S.fatal,
   goHome: () => { if (location.hash && location.hash !== '#/') location.hash = '#/'; else S.render?.(); },
 });
-const rawSend = (msg) => S.transport?.send(msg);
 
 // ---------------------------------------------------------------- events
 wireFaqSearch($app);
@@ -949,6 +928,7 @@ async function act(a, el) {
     case 'start': if (el.classList.contains('disabled')) { toast(d.why || 'Not ready to start yet.'); return; } send({ type: 'start' }); return;
     case 'nominate': S.ui.nominee = d.id; render(); return;
     case 'pickCard': S.ui.card = +d.v; render(); return;
+    case 'unpick': S.ui.policy = null; S.ui.answer = null; S.ui.veto = null; render(); return;
     case 'pickPolicy': S.ui.policy = d.v; render(); return;
     case 'pickAnswer': S.ui.answer = d.v === '1'; render(); return;
     case 'pickVeto': S.ui.veto = d.v === '1'; render(); return;

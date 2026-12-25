@@ -1,0 +1,34 @@
+{
+ "id": "sub:S26",
+ "story": [
+  [
+   "The first town",
+   "Dutch farmers and fishermen settled around here in the mid-1600s. NYC Parks calls it the first European settlement on Staten Island. A conflict called the Peach War left it in ruins in 1655. Its Dutch name was Oude Dorp, which means Old Town.",
+   [
+    "parks",
+    "fny"
+   ]
+  ],
+  [
+   "The spur",
+   "The station opened early in 1937 as Old Town Road. A side track just north of it once served the building where the Staten Island Advance newspaper was printed. That track now stores the cars that carry ballast, the stones that hold the rails in place.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Old Town station",
+   "https://en.wikipedia.org/wiki/Old_Town_station_(Staten_Island_Railway)"
+  ],
+  "parks": [
+   "NYC Parks, Old Town Playground history",
+   "https://php1-84.nycgovparks.org/parks/R063/history"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 2",
+   "https://forgotten-ny.com/?p=24839"
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "sub:N10",
+ "story": [
+  [
+   "Trolleys went first",
+   "The deep cut that holds these tracks was used by streetcars before any subway train. Trolleys began running in it between Avenue T and 86th Street on January 9, 1914. Full subway service to Lower Manhattan started on June 22, 1915.",
+   [
+    "sea"
+   ]
+  ],
+  [
+   "The end of the line",
+   "From 2001 to 2005, the big terminal at Coney Island was being rebuilt, so N trains ended here instead. During those years the station was called Gravesend-86th Street. The bridge at the south end is only for transit workers. It leads to the Coney Island train yard.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Thoughts in mosaic",
+   "The bright circles on the walls are Karen Margolis’s idea of what thinking looks like, as people plan their day or remember something happy. She worked places from local maps into the glass mosaic. It dates from 2018 and is called Cerebration.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "sea": [
+   "Wikipedia, BMT Sea Beach Line",
+   "https://en.wikipedia.org/wiki/BMT_Sea_Beach_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 86th Street station",
+   "https://en.wikipedia.org/wiki/86th_Street_station_(BMT_Sea_Beach_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Cerebration",
+   "https://mta.info/agency/arts-design/collection/cerebration"
+  ]
+ }
+}

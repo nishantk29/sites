@@ -1,0 +1,57 @@
+{
+ "id": "sub:G16",
+ "story": [
+  [
+   "The name",
+   "The road was built as Jackson Avenue in the early 1860s, named for John C. Jackson, who ran the turnpike company. In the early 1920s most of it was renamed Northern Boulevard because it runs along the north side of Queens. Jackson Heights still has the old name.",
+   [
+    "parks",
+    "elmjack"
+   ]
+  ],
+  [
+   "A railroad overhead",
+   "The station opened on August 19, 1933. Part of it has extra heavy columns. They stand where the railroad that leads to the Hell Gate Bridge crosses over the subway. The express tracks are hidden below the local ones, so riders never see the express trains pass.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The second way out",
+   "The exits at 56th Street stayed shut when the station opened. In 1945 neighbors asked for them again, saying women had to walk home through a lonely area at night. The city refused because the station had only 6,000 riders a day. One is in use now, with an elevator added in August 2025.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Trains on the wall",
+   "Three glass mosaics by Oscar Oiwa, called Woodside Window, went up in 2025. They show the neighborhood as if in a dream. Strange orbs float over the station entrance, a Long Island Rail Road train goes by, and one house has a subway entrance on its roof.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Northern Playground",
+   "https://www.nycgovparks.org/parks/northern-playground"
+  ],
+  "elmjack": [
+   "NYC Parks, Elmjack Mall",
+   "https://www.nycgovparks.org/parks/elmjack-mall/history"
+  ],
+  "wiki": [
+   "Wikipedia, Northern Boulevard station",
+   "https://en.wikipedia.org/wiki/Northern_Boulevard_station"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IND Queens Boulevard Line",
+   "https://www.nycsubway.org/wiki/IND_Queens_Boulevard_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Woodside Window",
+   "https://www.mta.info/agency/arts-design/collection/woodside-window"
+  ]
+ }
+}

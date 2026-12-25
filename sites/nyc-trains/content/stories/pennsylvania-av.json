@@ -1,0 +1,55 @@
+{
+ "id": "sub:255",
+ "story": [
+  [
+   "The name",
+   "Several avenues in East New York are named for states, among them Georgia, Alabama, Louisiana and Pennsylvania. Nobody seems to know why those were picked. In 1985 Pennsylvania Avenue got a second name, Granville Payne Avenue, for a local jazz musician and community leader.",
+   [
+    "fny22",
+    "fny24"
+   ]
+  ],
+  [
+   "Hit by a truck",
+   "The station closed for five months of repairs in 2016 and reopened that September. Early on October 27, just over a month later, a truck crashed into it. The tracks and platforms were safe, but the level below them was badly damaged. The station stayed shut until March 3, 2017.",
+   [
+    "wiki",
+    "post",
+    "dna"
+   ]
+  ],
+  [
+   "Steel gardens",
+   "The painted steel panels on the platforms show people in gardens. Saya Woolfalk made them in 2017, after neighbors turned empty lots in East New York into gardens and farms. Some of those farms are only steps from the station. The work is called Urban Garden Rail.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny22": [
+   "Forgotten New York, States, 2022",
+   "https://forgotten-ny.com/2022/02/states-of-the-city/"
+  ],
+  "fny24": [
+   "Forgotten New York, East New York, 2024",
+   "https://forgotten-ny.com/2024/12/east-new-york"
+  ],
+  "wiki": [
+   "Wikipedia, Pennsylvania Avenue station (New Lots Line)",
+   "https://en.wikipedia.org/wiki/Pennsylvania_Avenue_station_(IRT_New_Lots_Line)"
+  ],
+  "post": [
+   "New York Post, on the truck crash, 2016",
+   "https://nypost.com/2016/10/27/truck-crash-shuts-down-3-train-station-for-a-month"
+  ],
+  "dna": [
+   "DNAinfo, on the emergency repairs, 2016",
+   "https://www.dnainfo.com/new-york/20161027/east-new-york/pennsylvania-avenue-subway-station-3-train-truck-damage-repairs"
+  ],
+  "art": [
+   "MTA Arts & Design, Urban Garden Rail",
+   "https://mta.info/agency/arts-design/collection/urban-garden-rail"
+  ]
+ }
+}

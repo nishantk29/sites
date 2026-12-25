@@ -1,0 +1,53 @@
+{
+ "id": "sub:226",
+ "story": [
+  [
+   "Water in the tunnel",
+   "Harlem Creek and other underground streams run near this station, and for years the water flooded and damaged the tunnel. In 1998 the city closed the station and rebuilt the tunnel floor. Normal train service came back that October, though the downtown platform was still being finished.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "The old number signs",
+   "The station opened on November 23, 1904, as part of the city’s first subway line. Most of what lines the walls is new tile from 1998. The \"116\" plaques, made of baked clay called terra cotta, are older. Workers restored them.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "Harlem’s famous faces",
+   "On the downtown side, Vincent Smith’s 1999 mosaic puts well-known people in front of Harlem places. The poet Langston Hughes is at the National Black Theater. Duke Ellington and the dancer Bill Robinson are at the Apollo.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A night at Minton’s",
+   "The uptown mosaic shows musicians at Minton’s Playhouse, a Harlem jazz club that Smith used to visit. He did not draw exact portraits of the players. He wanted to salute his old friends and the new kinds of music they found.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 116th Street station (IRT Lenox Avenue Line)",
+   "https://en.wikipedia.org/wiki/116th_Street_station_(IRT_Lenox_Avenue_Line)"
+  ],
+  "nyt": [
+   "The New York Times, Beating Deadline, Normal Service Returns, October 13, 1998",
+   "https://www.nytimes.com/1998/10/13/nyregion/beating-deadline-normal-service-returns-for-the-nos-2-and-3-subway-lines.html"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "https://www.nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Minton's Playhouse and The Movers and Shakers",
+   "https://mta.info/agency/arts-design/collection/mintons-playhouse-the-movers-and-shakers"
+  ]
+ }
+}

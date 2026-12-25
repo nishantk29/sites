@@ -12,7 +12,7 @@
   "search.unsure": "Is it one of these?",
   "search.none": "None of these",
   "search.private": "Leave out passwords, codes and card numbers. Nothing you type here is saved.",
-  "search.sent": "Leave out passwords, codes and card numbers. Your question goes to Cloudflare to find the answer. We do not save it.",
+  "search.sent": "Leave out names, passwords and card numbers. Cloudflare helps to find the answer. We keep your question for 90 days, but not who asked, so we can add missing answers.",
   "ring.name": "It does not ring",
   "text.name": "The words are too small",
   "dark.name": "The screen is too dark",

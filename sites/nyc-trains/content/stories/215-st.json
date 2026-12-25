@@ -1,0 +1,42 @@
+{
+ "id": "sub:107",
+ "story": [
+  [
+   "Manhattan’s last stop",
+   "No subway station on Manhattan Island is farther north. The next stop, Marble Hill-225th Street, is across the Harlem River Ship Canal. In 2018 this was also the least used station in Manhattan, with about 1,787 riders on a weekday.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Tracks across fields",
+   "The station opened on March 12, 1906. The tracks were laid over empty fields. At first, only shuttle trains came here, from 157th Street. Express trains took over on May 30.",
+   [
+    "wiki",
+    "spec"
+   ]
+  ],
+  [
+   "Nature in concrete",
+   "Look for concrete panels on the southbound station house. They show the branches of trees. Wopo Holup made them as part of Elevated Nature, a set spread over several stations on this line. Some of the panels elsewhere have birds and squirrels.",
+   [
+    "wiki",
+    "leh"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 215th Street station",
+   "https://en.wikipedia.org/wiki/215th_Street_station"
+  ],
+  "spec": [
+   "Columbia Daily Spectator, on the 215th Street stop, 2024",
+   "https://www.columbiaspectator.com/opinion/2024/02/07/hidden-corners-of-new-york-city-what-goes-on-at-the-other-end-of-manhattan"
+  ],
+  "leh": [
+   "Lehman College, Public Art in the Bronx: Wopo Holup",
+   "https://www.lehman.edu/public-art-bronx/art/artists/holup.php"
+  ]
+ }
+}

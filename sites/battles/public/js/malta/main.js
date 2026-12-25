@@ -2,28 +2,28 @@
 import { mountPlayer } from '../engine/player.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
-import * as art from './fresco.js';
+import * as fresco from './fresco.js';
 import { mountIsland } from './island.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { slab } from './slab.js';
+import { viewFor } from './siege.js';
+import { steer } from './views.js';
 
-// Where the camera stands in each chapter, one shot per chapter.
-const shots = [
-  { x: 4, z: 6, dist: 218, yaw: -0.1, pitch: 0.82 },
-  { x: 8, z: -28, dist: 104, yaw: 0.32, pitch: 0.62 },
-  { x: 25, z: -32, dist: 98, yaw: 0.12, pitch: 0.66 },
-  { x: 19, z: -38, dist: 66, yaw: -0.42, pitch: 0.55 },
-  { x: 4, z: 4, dist: 168, yaw: 0.05, pitch: 0.86 },
-  { x: 17, z: 13, dist: 76, yaw: -0.55, pitch: 0.58 },
-  { x: -3, z: 27, dist: 154, yaw: 0.04, pitch: 0.7 },
-  { x: 42, z: 15, dist: 66, yaw: 0.36, pitch: 0.6 },
-  { x: -4, z: 14, dist: 176, yaw: 0.3, pitch: 0.72 },
-  { x: 6, z: -8, dist: 206, yaw: -0.25, pitch: 0.78 },
-];
-const whole = { x: 0, z: 2, dist: 262, yaw: 0, pitch: 1.0 };
+// The player asks a shot for its numbers one by one, once a frame, and eases towards them. `now` comes first and only marks
+// the start of a frame.
+const still = matchMedia('(prefers-reduced-motion: reduce)'), seen = {}, shot = {};
+let player;
+for (const name of ['now', 'x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, name, { enumerable: true, get: () => { if (name !== 'now') return seen[name]; steer(player ? player.t : 0, player && player.cam, still.matches, seen); return 0; } });
+const shots = battle.CHAPTERS.map(() => shot);
+const whole = { now: 0, x: 20, z: -12, dist: 150, yaw: -0.15, pitch: 0.7 };
 
 // The names on the picture are painted once, so wait a moment for their typeface.
 await Promise.race([document.fonts.load('40px "Della Respira"'), new Promise((done) => setTimeout(done, 2500))]).catch(() => {});
 quietNames();
-const player = mountPlayer({ battle, art, shots, whole });
+player = mountPlayer({ battle, art: fresco, shots, whole, closest: 16, lowest: 0.3 });
 window.battle = player;
+// St Elmo as a star of honey stone, broken by day and mended by night (siege.js, slab.js). The slab is wiped clean from one corner.
+// Its paint is a little see-through, so it lies on a plain ground of the wall's own middle tone, or the men behind it would show.
+mountMoment({ player, ...battle.MOMENT, art: drawn(slab, viewFor), reveal: (box, k) => { box.style.background = 'rgb(116 122 108)'; box.style.clipPath = k < 1 ? `polygon(0 0, ${k * 220}% 0, 0 ${k * 220}%)` : ''; } });
 mountLessons({ player, battle, sides: ['knights', 'ottomans'], again: 17 });
 mountIsland(window.battle);

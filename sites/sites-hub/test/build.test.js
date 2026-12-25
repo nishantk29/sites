@@ -31,7 +31,7 @@ test('the page lists every site once, in file order, with only the shared script
 
 test('every site has its own picture with words for it, so the page works without the 3D scene', () => {
   for (const [body, host] of sections()) {
-    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp|art\/cards\/[a-z]+\.svg)" width="1200" height="900" alt="([^"]{20,})"/);
+    const img = body.match(/<img class="site__art(?: print)?" src="\/(art\/[a-z]+\.webp|art\/cards\/[a-z]+\.(?:svg|webp))" width="(?:1200" height="900|960" height="640)" alt="([^"]{20,})"/);
     assert.ok(img, host);
     assert.ok(fs.statSync(`public/${img[1]}`).size < 200_000, `${img[1]} is small enough to load on a phone`);
   }
@@ -131,7 +131,7 @@ test('the homepage foot says COYG, drawn as letters with a name a screen reader 
   assert.match(html, /<p class="why"><svg [^>]*role="img" aria-label="COYG">/);
 });
 
-test('Upstream says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
+test('City Hall Explained says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
   const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const count = (dir) => fs.readdirSync(new URL(`../../promise-tracker/data/guide/${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json')).length;
   assert.ok(home.includes(`${count('policies')} plans and ${count('parts')} parts of government, each with its sources`));

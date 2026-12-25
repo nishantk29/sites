@@ -1,0 +1,56 @@
+{
+ "id": "sub:H02",
+ "story": [
+  [
+   "The water tunnel",
+   "Both halves of the name are about water. In 1858 Brooklyn began getting its water through a brick tunnel from streams on Long Island. The tunnel was 5 feet high and ran where Conduit Avenue is now. The road over it was paved in 1910.",
+   [
+    "nps",
+    "dot"
+   ]
+  ],
+  [
+   "Before the subway",
+   "A railroad opened a station called Aqueduct here in 1883. The racetrack came later, in 1894. In 1939 it was closed so the tracks could be lifted above the streets. A temporary stop filled in until the new station opened on September 24, 1940.",
+   [
+    "wiki",
+    "nyra"
+   ]
+  ],
+  [
+   "Room for four tracks",
+   "The subway took over in 1956. The space between the platforms is wide enough for four tracks, but trains use only two. The platforms are unusually long too. The writer of one subway website guesses they could hold 12 cars.",
+   [
+    "nysub",
+    "nut",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nps": [
+   "National Register of Historic Places, Ridgewood Reservoir",
+   "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/100002074.pdf"
+  ],
+  "dot": [
+   "NYC DOT, Conduit Corridor Plan",
+   "https://www.nyc.gov/html/dot/html/about/conduit-corridor.shtml"
+  ],
+  "wiki": [
+   "Wikipedia, Aqueduct-North Conduit Avenue station",
+   "https://en.wikipedia.org/wiki/Aqueduct%E2%80%93North_Conduit_Avenue_station"
+  ],
+  "nyra": [
+   "New York Racing Association, History of Aqueduct",
+   "https://www.nyra.com/aqueduct/about/history-of-aqueduct"
+  ],
+  "nysub": [
+   "nycsubway.org, IND Rockaway Line",
+   "https://www.nycsubway.org/wiki/IND_Rockaway_Line"
+  ],
+  "nut": [
+   "The Subway Nut, Aqueduct-North Conduit Av",
+   "https://subwaynut.com/ind/aqueduct_n_conduita/index.php"
+  ]
+ }
+}

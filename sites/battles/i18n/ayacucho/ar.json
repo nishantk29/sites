@@ -90,6 +90,7 @@
  "<0>The carving.</0> The carving is our own design in the manner of <1>piedra de Huamanga</1>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield.": "<0>المنحوتة.</0> المنحوتة من تصميمنا على طريقة <1>piedra de Huamanga</1> (حجر وامانغا)، وهو مرمر أبيض ليّن يُستخرج من محاجر قرب مدينة وامانغا، على بعد نحو 12 كم من ساحة المعركة.",
  "<0>The craft.</0> Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.": "<0>الحرفة.</0> اشتغل النحاتون هناك بهذا الحجر منذ القرن 17، وكانوا في البداية يصنعون منه القديسين ومشاهد الميلاد، ملونة ومزينة بلمسات من ورق الذهب. وفي السنوات التي تلت المعركة نحتوا الجنود ورموز الأمة الجديدة وحيوان الفيكونيا واقفًا فوق أسد إسبانيا، وبدأوا يتركون مساحة أكبر من الحجر عارية. وفي 1825 غيّر بوليفار اسم المدينة إلى أياكوتشو تخليدًا للنصر.",
  "<0>The paint.</0> The ground is painted the way the figures are: green for the pampa, ochre for the bare slopes, blue in the two ravines, and a carmine and gold border round the block. The mountain is left closer to bare stone. In the dark theme the block is lit as if by a lamp.": "<0>الطلاء.</0> طُليت الأرض بالطريقة نفسها التي طُليت بها المجسمات: الأخضر للسهل، والمُغرة للسفوح الجرداء، والأزرق في الواديين الضيقين، وإطار قرمزي وذهبي حول الكتلة. وتُرك الجبل أقرب إلى الحجر العاري. وفي المظهر الداكن تبدو الكتلة كأن مصباحًا يضيئها.",
+ "<0>The cloth.</0> When Monet’s battalions are caught in the gully, the picture changes to woven cloth. That is our own design too. Each band is one battalion. Some units are left out so the weave stays clear.": "<0>القماش.</0> عندما تُحاصر كتائب مونيت في الأخدود، تتحول الصورة إلى قماش منسوج. وهذا تصميمنا أيضًا. كل شريط يمثّل كتيبة واحدة. وقد أُسقطت بعض الوحدات ليبقى النسيج واضحًا.",
  "<0>What is ours.</0> So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied.": "<0>ما هو من صنعنا.</0> إذن ينتمي هذا الأسلوب إلى المكان والزمان. أما ما يخصنا فهو فكرة ساحة معركة كاملة منحوتة من كتلة واحدة: فقد كان النحاتون القدامى يصنعون مجسمات منفردة ومجموعات صغيرة، لا خرائط. ولم تُنسخ أي قطعة من متحف.",
  "<0>Today.</0> The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.": "<0>اليوم.</0> لا تزال الحرفة حية في أياكوتشو، وقد أعلنتها بيرو جزءًا من التراث الثقافي للأمة في 2019.",
  "<0>The lettering.</0> The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.": "<0>الخط.</0> الأسماء على الحجر بالإسبانية، كما كان سينقشها نحات في ذلك الزمن. والخط هو Ibarra Real Nova، وهو إحياء لحروف طباعية صُنعت في مدريد في عقد 1770، من النوع الذي ظل الطابعون في أمريكا الإسبانية يستخدمونه في عقد 1820.",
@@ -140,6 +141,8 @@
  "Save what is left.": "أنقذ ما تبقى.",
  "No royal army was left in the field. Under the terms signed that evening it gave up Peru.": "لم يبق أي جيش ملكي في الميدان. وبموجب الشروط الموقعة ذلك المساء تخلى عن بيرو.",
  "Stand on good ground, and let the enemy come at you in pieces.": "قف على أرض جيدة، ودع العدو يأتيك متفرقًا.",
+ "The picture is woven cloth now. Soldiers in good order make a whole mat. Where the order goes, the mat comes apart.": "الصورة الآن قماش منسوج. الجنود المنتظمون يشكّلون حصيرة كاملة. وحيث يضيع النظام تتفكّك الحصيرة.",
+ "65 to 145": "من 65 إلى 145",
  "Córdova": "كوردوفا",
  "Colombian infantry": "المشاة الكولومبيون",
  "La Mar": "لا مار",
@@ -161,6 +164,5 @@
  "Play again": "أعد التشغيل",
  "Keep going": "تابع",
  "Switch to light mode": "التبديل إلى الوضع الفاتح",
- "{0} of {1}": "{0} من {1}",
- "65 to 145": "من 65 إلى 145"
+ "{0} of {1}": "{0} من {1}"
 }

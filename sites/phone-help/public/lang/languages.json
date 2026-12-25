@@ -4,5 +4,8 @@
   { "code": "hi", "name": "हिन्दी", "dir": "ltr", "voice": "hi-IN", "font": "devanagari" },
   { "code": "fil", "name": "Filipino", "dir": "ltr", "voice": "fil-PH", "font": "latin" },
   { "code": "ml", "name": "മലയാളം", "dir": "ltr", "voice": "ml-IN", "font": "malayalam" },
-  { "code": "gu", "name": "ગુજરાતી", "dir": "ltr", "voice": "gu-IN", "font": "gujarati" }
+  { "code": "gu", "name": "ગુજરાતી", "dir": "ltr", "voice": "gu-IN", "font": "gujarati" },
+  { "code": "ur", "name": "اردو", "dir": "rtl", "voice": "ur-PK", "font": "urdu" },
+  { "code": "bn", "name": "বাংলা", "dir": "ltr", "voice": "bn-IN", "font": "bengali" },
+  { "code": "ta", "name": "தமிழ்", "dir": "ltr", "voice": "ta-IN", "font": "tamil" }
 ]

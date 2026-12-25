@@ -1,0 +1,34 @@
+{
+ "id": "sub:S21",
+ "story": [
+  [
+   "Not many heights",
+   "This stop has had several names. It opened in 1860 as Richmond. Around 1885 it became Court House, and a 1909 timetable lists it as Oakwood Heights. The heights are hard to find, since the nearest hill is about a mile away.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The county seat",
+   "Richmondtown was also known simply as Richmond, and it was the county seat of Staten Island for decades. Its courthouse was used from 1837 to 1919 and had the county jail inside. The building still stands, and a local history group has its headquarters there.",
+   [
+    "court"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Oakwood Heights station",
+   "https://en.wikipedia.org/wiki/Oakwood_Heights_station"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 2",
+   "https://forgotten-ny.com/?p=24839"
+  ],
+  "court": [
+   "Forgotten New York, Oakwood Heights to Richmondtown, part 2",
+   "https://forgotten-ny.com/2012/08/oakwood-heights-to-richmondtown-part-2/amp"
+  ]
+ }
+}

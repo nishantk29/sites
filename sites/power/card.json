@@ -8,5 +8,13 @@
     "ink": "--on-brand",
     "mark": "--on-brand-2"
   },
-  "font": "--font-display"
+  "font": "--font-display",
+  "art": {
+    "still": {
+      "light": "public/art/card.webp",
+      "dark": "public/art/card-dark.webp"
+    },
+    "motion": "public/art/card.js",
+    "alt": "A magnet turning among iron filings"
+  }
 }

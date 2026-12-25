@@ -30,6 +30,20 @@ Reused code, fonts and data:
 
 Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page.
 
+## Beeswax
+
+`games/beeswax`
+
+Inspired by:
+
+- Maze chase arcade games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Bluff Dice
 
 `games/bluff-dice`
@@ -151,6 +165,20 @@ Reused code, fonts and data:
 
 Placeholder: the folder has only a README, with no game code yet.
 
+## Early Round
+
+`games/early-round`
+
+Inspired by:
+
+- Kart racing games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Eights Wild
 
 `games/eights-wild`
@@ -180,6 +208,20 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces.
+
+## Front Room
+
+`games/front-room`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+The names, rules, prompts, drawings and code were made for this pack.
 
 ## Gin Rummy
 
@@ -256,6 +298,20 @@ Reused code, fonts and data:
 
 Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it.
 
+## Lines Down
+
+`games/lines-down`
+
+Inspired by:
+
+- Side-scrolling platform games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Mafia Night
 
 `games/mafia-night`
@@ -319,6 +375,20 @@ Reused code, fonts and data:
 
 Placeholder: the folder has only a README, with no game code yet.
 
+## On the Hour
+
+`games/on-the-hour`
+
+Inspired by:
+
+- Side-scrolling running games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940.
+
 ## Rooftops
 
 `games/property-deal`
@@ -349,6 +419,23 @@ Reused code, fonts and data:
 - [Geist (typeface)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/fonts/geist-var.woff2`, `public/fonts/LICENSE-geist.txt`
 
 The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/.
+
+## Right of Way
+
+`games/right-of-way`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Map data © OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License (ODbL). Files: `public/data/dubai.json`
+- [Overture Maps Foundation, map release 2026-12-16](https://docs.overturemaps.org/attribution/), Open Database License (ODbL). Files: `public/data/dubai.json`
+- [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints), Open Database License (ODbL). Files: `public/data/dubai.json`
+- [TomTom road data, through Overture](https://www.tomtom.com/), Open Database License (ODbL). Files: `public/data/dubai.json`
+
+The game, its drawing, rules and code are original. The city is built from the free map data listed here; the map file the game loads (/data/dubai.json) is shared under the same Open Database License.
 
 ## Slack Tide
 
@@ -435,6 +522,20 @@ Reused code, fonts and data:
 - [Instrument Serif (typeface)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/fonts/instrument-serif-400.woff2`, `public/fonts/LICENSE-instrument-serif.txt`
 
 The storyteller's three statements, one lie, and the guessing round follow the party game.
+
+## Wards
+
+`games/wards`
+
+Inspired by:
+
+- Top-down adventure games with dungeons (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.
 
 ## Waystone
 
@@ -603,10 +704,12 @@ Reused code, fonts and data:
 - [Geist (typeface of the shared footer, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [Noto Sans (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/latin-greek-cyrillic), SIL Open Font License 1.1. Files: `public/fonts/noto-latin.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Arabic (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/arabic), SIL Open Font License 1.1. Files: `public/fonts/noto-arabic-400.woff2`, `public/fonts/noto-arabic-700.woff2`, `public/fonts/names-ar.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Arabic (typeface for all text in Arabic and Urdu, cut down to the letters the site needs)](https://github.com/notofonts/arabic), SIL Open Font License 1.1. Files: `public/fonts/noto-arabic-400.woff2`, `public/fonts/noto-arabic-700.woff2`, `public/fonts/noto-urdu-400.woff2`, `public/fonts/noto-urdu-700.woff2`, `public/fonts/names-ar.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Devanagari (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/devanagari), SIL Open Font License 1.1. Files: `public/fonts/noto-devanagari.woff2`, `public/fonts/names-hi.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Malayalam (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/malayalam), SIL Open Font License 1.1. Files: `public/fonts/noto-malayalam.woff2`, `public/fonts/names-ml.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gujarati), SIL Open Font License 1.1. Files: `public/fonts/noto-gujarati.woff2`, `public/fonts/names-gu.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/bengali), SIL Open Font License 1.1. Files: `public/fonts/noto-bengali.woff2`, `public/fonts/names-bn.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/tamil), SIL Open Font License 1.1. Files: `public/fonts/noto-tamil.woff2`, `public/fonts/names-ta.woff2`, `public/fonts/noto-OFL.txt`
 
 iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them.
 
@@ -629,7 +732,7 @@ Reused code, fonts and data:
 
 Cost figures come from public EIA, NLR, PJM, Brattle and Sargent and Lundy documents, EIA monthly data and press reports, each linked next to the number in public/data/inputs.json, with terms and last-checked dates under its sources key. EIA material is in the public domain; the NLR Annual Technology Baseline is published for reference use under its disclaimer. Nothing is redistributed beyond the figures quoted.
 
-## Upstream
+## City Hall Explained
 
 `sites/promise-tracker`
 
@@ -681,7 +784,7 @@ Reused code, fonts and data:
 - [Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [three.js (draws the 3D scene on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/stage-3d.js`, `public/stage-LICENSES.txt`
-- [topojson-client (reads the map on the globe)](https://github.com/topojson/topojson-client), ISC. Files: `public/stage-3d.js`
-- [world-atlas, from Natural Earth (the land shapes on the globe)](https://github.com/topojson/world-atlas), ISC; Natural Earth data is public domain. Files: `public/stage-3d.js`
+- [Chau Philomene One (the letters in the tiled wall on the NYC Trains screen)](https://fonts.google.com/specimen/Chau+Philomene+One), SIL Open Font License 1.1. Files: `public/art/cards/nyctrains.js`
+- [Big Shoulders (the letters on the marquee on the Reelmap screen)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/art/cards/reelmap.js`
 
 The 3D objects and their pictures are modelled for this site (tools/stage). The design-system copy in public/ds is first-party.

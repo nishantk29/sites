@@ -1,0 +1,37 @@
+export default {
+  slug: 'projector',
+  name: 'a projector',
+  title: 'Projector',
+  group: 'tv',
+  categories: ['Projector'],
+  label: 'A projector with its lid lifted: a lamp in a cone-shaped mirror, a color wheel, a chip covered in tiny mirrors, a fan pulled out of the side and a lens pulled out of the front.',
+  lead: 'It shows you one color at a time, red then green then blue, so fast that your eyes mix them. The picture is made by a chip with a tiny mirror for every dot.',
+  steps: [
+    ['Lamp', 'A very bright bulb in a curved mirror that throws all its light forward. Newer projectors may use a laser or LEDs, which last much longer.'],
+    ['Color wheel', 'A spinning glass disc with slices of red, green and blue. The white light goes through one slice at a time, so the chip is lit by one color, then the next.'],
+    ['Mirror chip', 'Each mirror is far thinner than a hair. It tips one way to send its light out through the lens, and the other way to throw it away. Flicking back and forth thousands of times a second makes the grays.'],
+    ['Lens', 'Spreads the small picture until it fills the wall. Turning it moves the glass in and out to make the picture sharp.'],
+    ['Fan', 'Most of the power ends up as heat. The fan pulls air over the lamp and out of the side. A filter keeps dust off the parts inside.'],
+  ],
+  wrong: 'If the picture is not right',
+  fixes: [
+    ['It turns itself off', 'It is probably too hot. Let it cool, make sure nothing blocks the vents, and clean the air filter. Then try again.', 5],
+    ['The picture has gone dim or yellow', 'Lamps fade as they age. The menu will show how many hours yours has run. Unplug it and let it cool for an hour before you change the lamp. Old lamps contain mercury, so do not put them in the trash.', 1],
+    ['The picture is wider at the top', 'The projector is tilted. Level it and point it straight at the wall if you can. If not, look for "keystone" in the menu, which bends the picture back into shape.', 4],
+  ],
+  history: [
+    ['1659', 'Christiaan Huygens in the Netherlands made a magic lantern. It threw painted glass pictures onto a wall by candlelight.'],
+    ['1895', 'The Lumière brothers showed moving film to a paying crowd in Paris.'],
+    ['1987', 'Larry Hornbeck at Texas Instruments made the mirror chip. Projectors that used it came out about ten years later.'],
+    ['1989', 'Epson began to sell projectors that shone light through small liquid crystal screens.'],
+  ],
+  others: 'Many projectors have no wheel. They split the light three ways, send it through three small screens, one for each color, and join it up again. Never look into the lens while it is on.',
+  sources: [
+    ['BenQ: DLP and 3LCD projectors', 'https://www.benq.com/en-me/business/resource/trends/dlp-and-3lcd-projectors.html'],
+    ['Wikipedia: digital light processing', 'https://en.wikipedia.org/wiki/Digital_light_processing'],
+    ['Epson: the temperature light is red', 'https://epson.com/faq/SPT_V11H065020~faq-34634'],
+    ['Epson: when to replace the lamp', 'https://epson.com/faq/SPT_V11H589020MB~faq-245056'],
+    ['Epson: replacing the lamp', 'https://files.support.epson.com/docid/cpd3/cpd39531/source/maintenance/tasks/replacing_lamp_typeab.html'],
+    ['AWOL Vision: a timeline of projection', 'https://awolvision.com/blogs/awol-vision-blog/when-were-projectors-invented'],
+  ],
+};

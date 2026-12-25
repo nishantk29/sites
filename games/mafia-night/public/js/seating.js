@@ -2,6 +2,7 @@
 // Logic that needs no DOM is in seat-model.js; the actions are in seating-actions.js.
 import { S, esc, initial } from './state.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { ico } from './art.js';
 import { teamName } from './board.js';
 import { roomFromView, viewForPlayer } from './room.js';
@@ -64,11 +65,11 @@ export const passReveal = (on) => {
 export function passLayer(v, ps) {
   const p = v.players.find((x) => x.id === ps.id); const name = esc(p.name);
   if (ps.stage === 'gate') {
-    return `<main id="main" class="pass pass-gate" aria-label="Pass the phone"><div class="pass-mid"><span class="pass-tok">${initial(p.name)}</span><p class="pass-lead">Hand this phone to</p><h1 class="pass-name" tabindex="-1">${name}</h1>
+    return `<main id="main" class="pass pass-gate" aria-label="Pass the phone">${town()}<div class="pass-mid"><span class="pass-tok">${initial(p.name)}</span><p class="pass-lead">Hand this phone to</p><h1 class="pass-name" tabindex="-1">${name}</h1>
       <p class="pass-note">Nothing private is on screen. ${name}, tap when you have the phone.</p></div>
       <div class="pass-dock"><button type="button" class="linkish pass-skip" data-a="passSkip">Not ${name}? Skip for now</button><button type="button" class="f-btn f-btn--primary" data-a="passIm">I’m ${name}</button></div></main>`;
   }
-  return `<main id="main" class="pass pass-look" aria-label="${name}’s card"><p class="pass-top" tabindex="-1">${name}’s card. Only ${name} looks.</p>
+  return `<main id="main" class="pass pass-look" aria-label="${name}’s card">${town()}<p class="pass-top" tabindex="-1">${name}’s card. Only ${name} looks.</p>
     <button type="button" class="pass-hold" data-hold aria-label="Hold to look at ${name}’s card. Let go to hide it. It hides by itself after 3 seconds."><span class="rcard-back pass-back" aria-hidden="true"><span class="rcard-back-mark">${ui('brand')}</span></span><span class="pass-face" data-pass-face aria-live="polite"></span></button>
     <p class="pass-hint">${ui('hand')} Press and hold the card to look. Let go to hide.</p>
     <div class="pass-dock"><button type="button" class="f-btn f-btn--primary" data-a="passDone">Hide and pass on</button></div></main>`;

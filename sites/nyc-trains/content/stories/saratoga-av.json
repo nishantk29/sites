@@ -1,0 +1,61 @@
+{
+ "id": "sub:252",
+ "story": [
+  [
+   "The name",
+   "Saratoga Avenue got its name in 1835. It honors the upstate town of Saratoga, where Americans won an important battle in the Revolutionary War. The battle was in 1777, and it helped persuade France to support the American side.",
+   [
+    "parks",
+    "byname"
+   ]
+  ],
+  [
+   "Why it is elevated",
+   "The 3 train runs high above Livonia Avenue here. The ground here lies just over the water table, so digging a subway would have cost far too much. The line’s first trains were shuttles, in 1920.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The candy store",
+   "In the 1930s, a candy store stood under the tracks at Saratoga and Livonia Avenues. People called it Midnight Rose’s because it was open at all hours, and Rose Gold ran it. It was also the meeting place of a gang of hired killers known as Murder, Inc.",
+   [
+    "nyt",
+    "atlas"
+   ]
+  ],
+  [
+   "Steel lace",
+   "The painted steel panels are Chandelier, by Nancy Baker, from 2017. Look for jewels, pearls and hummingbirds. The title is about lighting the way. Baker was thinking of the moment when a train’s lights appear down the track and you know you are going home.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Saratoga Park history",
+   "https://www.nycgovparks.org/parks/saratoga-park/history"
+  ],
+  "byname": [
+   "Brooklyn By Name, by Leonard Benardo and Jennifer Weiss",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "wiki": [
+   "Wikipedia, Saratoga Avenue station (IRT New Lots Line)",
+   "https://en.wikipedia.org/wiki/Saratoga_Avenue_station_(IRT_New_Lots_Line)"
+  ],
+  "nyt": [
+   "The New York Times, Revisiting the Days of Murder, Inc., 2016",
+   "https://www.nytimes.com/2016/10/16/nyregion/stool-pigeons-and-shlom-jobs-revisiting-the-days-of-murder-inc.html"
+  ],
+  "atlas": [
+   "Atlas Obscura, The Old Headquarters of Murder, Inc.",
+   "https://www.atlasobscura.com/places/the-old-headquarters-of-murder-inc-brooklyn-new-york"
+  ],
+  "art": [
+   "MTA Arts & Design, Chandelier; Ailanthus",
+   "https://mta.info/agency/arts-design/collection/chandelier-ailthanus"
+  ]
+ }
+}
