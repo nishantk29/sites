@@ -3,6 +3,9 @@ import { mountPlayer } from '../engine/player.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './lithograph.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { cloth } from './cloth.js';
+import { viewFor } from './field.js';
 
 // Close enough to see what the soldiers do; a shot with a `to` glides towards it over its step.
 const shots = [
@@ -22,6 +25,8 @@ const whole = { x: 0, z: 2, dist: 250, yaw: 0, pitch: 1.12 };
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole });
 window.battle = player;
+// Pickett's Charge on a pieced quilt that unfolds as they walk (field.js, cloth.js). It is let down from the top of the picture.
+mountMoment({ player, ...battle.MOMENT, art: drawn(cloth, viewFor), reveal: (box, k) => { box.style.transform = k < 1 ? `translateY(${(k - 1) * 100}%)` : ''; } });
 mountLessons({ player, battle, sides: ['union', 'confederacy'], again: 0 });
 
 // The hour in the corner of the picture. The player has no hook for this, so follow its slider.

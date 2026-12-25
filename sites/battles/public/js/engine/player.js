@@ -96,7 +96,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       // --picture-lift moves the view down, so that a low camera shows the sky.
       if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
       // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden.
-      if (!covered()) scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
+      if (covered()) return;
+      scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }
 

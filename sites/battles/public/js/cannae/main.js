@@ -3,6 +3,9 @@ import { mountPlayer } from '../engine/player.js';
 import * as battle from './battle.js';
 import * as art from './mosaic.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { floor } from './lay.js';
+import { viewFor } from './pocket.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
@@ -19,4 +22,6 @@ quietNames();
 const player = mountPlayer({ battle, art, shots, whole });
 window.battle = player;
 
+// The floor lays itself again round the legions, from the moment the centre gives way until the ring is shut (pocket.js, lay.js).
+mountMoment({ player, ...battle.MOMENT, art: drawn(floor, viewFor), reveal: (box, k) => { box.style.clipPath = k < 1 ? `circle(${k * 88}% at 50% 50%)` : ''; } });
 mountLessons({ player, battle, sides: ['hannibal', 'rome'], again: 48 });

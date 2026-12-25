@@ -39,7 +39,7 @@ if (quiet) document.getElementById('names').checked = false;
 const player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.12, closest: 24 });
 readAlong({ player, chapters: battle.CHAPTERS });
 // Chapter 5 is drawn a second time, as gold cut into black lacquer. The two "what if" versions end differently, so they keep the night.
-mountMoment({ player, from: 60, to: 74, scale: '16,000 to 22,000', when: () => !art.lesson.mode, art: qiangjin });
+mountMoment({ player, ...battle.MOMENT, when: () => !art.lesson.mode, art: qiangjin });
 const showOpening = mountOpening(player, { quiet });
 
 // The strategy lines beside the picture, and the two "what if" versions.

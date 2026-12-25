@@ -24,6 +24,13 @@ export const CHAPTERS = [
   { t: 100, focus: ['court', 'dabormida', 'shewa', 'makonnen', 'oromo'], title: 'Evening', text: 'By nightfall about 6,000 of Baratieri’s men are dead, a little over half of them Italian and the rest Eritrean, and 3,000 to 4,000 are prisoners. Between 4,000 and 7,000 Ethiopians are dead and thousands more are wounded. Seven months later, in the Treaty of Addis Ababa, Italy recognises Ethiopia as an independent state.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 12, to: 84, scale: '100 to 370',
+  says: 'You look west here, so north is on the right. Each army weaves the ground it walks over: pale grass for Baratieri’s brigades, bright grass for Menelik’s army. Bare straw is ground nobody has crossed yet.',
+};
+
 // side: ethiopia | italy. kind picks how a figure is painted. A unit's `figures` times 100 is close to the strength
 // the sources give it; the Ethiopian shares are rough (see "What is uncertain" on the page).
 export const UNITS = [
