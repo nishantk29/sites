@@ -398,7 +398,7 @@ async function createRoom(name) {
 // Join: the code field (or the code from the link) and the name. A code with no room says so here, in the form.
 async function submitJoin(code, name) {
   leaveField(); store.set(`${KEY}.name`, name); S.ui.draft.joinName = name; S.ui.draft.joinCode = code; S.entryErr = '';
-  if (S.mode === 'play' && S.code === code) { S.joining = true; render(); rawSend({ type: 'hello', join: name, hostKey: store.get(`${KEY}.host.${code}`) || undefined }); return; } // from a link: the room is already open
+  if (S.mode === 'play' && S.code === code) { S.joining = true; S.pendingJoin = name; render(); S.transport?.hello(); return; } // from a link: this page opens the room by itself
   S.busy = true; render();
   const ex = await fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json() : null)).then((j) => (j ? j.exists === true : false), () => null).catch(() => null);
   S.busy = false;
@@ -745,14 +745,17 @@ function showQr(link, code) {
 function wsTransport(code, asScreen) {
   let ws; let closed = false; let tries = 0; let timer; let longTimer;
   const creds = () => { try { return JSON.parse(store.get(`${KEY}.player.${code}`) || 'null'); } catch { return null; } };
+  // Says who this phone is. Before the socket is open it does nothing: onopen says it then, so an early Join is never lost.
+  const hello = () => {
+    if (ws?.readyState !== 1) return; const c = creds();
+    if (asScreen) ws.send(JSON.stringify({ type: 'hello', screen: true }));
+    else if (c) ws.send(JSON.stringify({ type: 'hello', ...c }));
+    else if (S.pendingJoin) { ws.send(JSON.stringify({ type: 'hello', join: S.pendingJoin, hostKey: store.get(`${KEY}.host.${code}`) || undefined })); S.pendingJoin = null; S.joining = true; }
+  };
   const open = () => {
     // Each socket's handlers check s === ws, so a socket abandoned by a wake-up reconnect can't schedule another one.
     const s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${code}`);
-    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; const c = creds();
-      if (asScreen) ws.send(JSON.stringify({ type: 'hello', screen: true }));
-      else if (c) ws.send(JSON.stringify({ type: 'hello', ...c }));
-      else if (S.pendingJoin) { ws.send(JSON.stringify({ type: 'hello', join: S.pendingJoin, hostKey: store.get(`${KEY}.host.${code}`) || undefined })); S.pendingJoin = null; S.joining = true; }
-      render(); };
+    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; hello(); render(); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch { return; }
       if (m.type === 'view') onView(m.view);
@@ -769,6 +772,7 @@ function wsTransport(code, asScreen) {
   // Phone back (screen on, app switched back, signal back): reconnect now instead of waiting up to 8 s for the timer.
   const stopWake = wakeReconnect({ getSocket: () => ws, isStopped: () => closed, reconnect: () => { clearTimeout(timer); tries = 0; open(); } });
   return {
+    hello,
     send: (a) => { if (ws?.readyState === 1) ws.send(JSON.stringify(a)); else toast('Not connected to the room yet. Wait a moment and try again.'); },
     close: () => { closed = true; stopWake(); clearTimeout(timer); clearTimeout(longTimer); ws?.close(); },
   };
@@ -838,7 +842,7 @@ function mountHostMenu() {
 async function route() {
   leaveField();
   fx.reset();
-  S.entryErr = ''; S.busy = false; S.joining = false;
+  S.entryErr = ''; S.busy = false; S.joining = false; S.pendingJoin = null;
   S.transport?.close(); S.transport = null; S.view = null; S.ui.toolsOpen = false; S.fatal = null; S.ended = false; S.pruned = false; S.conn = true; S.connLong = false; S.ui.open = {};
   const [kind, arg] = location.hash.replace(/^#\/?/, '').split('/');
   if ((kind === 'play' || kind === 'join' || kind === 'screen') && /^[A-Za-z]{6}$/.test(arg || '')) {
@@ -846,7 +850,7 @@ async function route() {
     const ex = await fetch(`/api/room/${S.code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => false);
     if (!ex) { store.del(`${KEY}.player.${S.code}`); S.fatal = FATAL.noRoom(S.code); sessionStorage.removeItem(`${KEY}.pendingJoin`); }
     else {
-      S.pendingJoin = sessionStorage.getItem(`${KEY}.pendingJoin`);
+      S.pendingJoin = sessionStorage.getItem(`${KEY}.pendingJoin`) || S.pendingJoin;
       sessionStorage.removeItem(`${KEY}.pendingJoin`);
       S.transport = wsTransport(S.code, S.mode === 'screen');
     }
@@ -865,7 +869,6 @@ guardLeave({
   inProgress: () => ['host', 'play', 'screen', 'local'].includes(S.mode) && !S.fatal,
   goHome: () => { if (location.hash && location.hash !== '#/') location.hash = '#/'; else S.render?.(); },
 });
-const rawSend = (msg) => S.transport?.send(msg);
 
 // ---------------------------------------------------------------- events
 wireFaqSearch($app);

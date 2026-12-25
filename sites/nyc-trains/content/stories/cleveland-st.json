@@ -1,0 +1,68 @@
+{
+ "id": "sub:J22",
+ "story": [
+  [
+   "The name",
+   "Cleveland Street was once called Jefferson Street. It was renamed after Grover Cleveland, a president of the United States. Hendrix Street close by, once plain Smith Street, got its new name in 1887.",
+   [
+    "gen",
+    "tape",
+    "hend"
+   ]
+  ],
+  [
+   "Iron from 1893",
+   "The station opened on May 30, 1893. The stretch of track it stands on is the oldest elevated structure still in use on the subway, and it is made of cast iron strengthened with steel.",
+   [
+    "wiki",
+    "line",
+    "nycs"
+   ]
+  ],
+  [
+   "A tight fit",
+   "Everything here is squeezed onto one narrow platform between the tracks. There was room for only two turnstiles. The roof is short and covers just the end by the station house.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Flowers in storage",
+   "In 2007 the artist Amy Cheng filled openings in the platform walls with swirling flowers in colored glass. She called the work Las Flores. The MTA has since taken the panels down because of their condition and put them in storage.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "gen": [
+   "Brooklyn Genealogy, Armbruster on New Lots street names",
+   "https://bklyn-genealogy-info.stevemorse.org/Town/NewLots.html"
+  ],
+  "tape": [
+   "Tapeshare, Cleveland Street north of Atlantic",
+   "http://tapeshare.com/Cleveland.html"
+  ],
+  "hend": [
+   "Tapeshare, Hendrix Street",
+   "http://tapeshare.com/Hendrix.html"
+  ],
+  "wiki": [
+   "Wikipedia, Cleveland Street station",
+   "https://en.wikipedia.org/wiki/Cleveland_Street_station"
+  ],
+  "line": [
+   "Wikipedia, BMT Jamaica Line",
+   "https://en.wikipedia.org/wiki/BMT_Jamaica_Line"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Las Flores",
+   "https://mta.info/agency/arts-design/collection/las-flores"
+  ]
+ }
+}

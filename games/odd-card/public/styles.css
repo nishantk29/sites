@@ -121,7 +121,7 @@ body:has(.play) .f-footer--game{margin-top:0}
 .pbtn.on{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
 /* the players to point at: their own cards, standing in rows */
 .players{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s3);width:100%;align-items:stretch;padding-bottom:var(--s2)}
-.suspect{position:relative;display:grid;align-content:center;justify-items:center;gap:var(--s2);width:100%;min-height:clamp(84px,16svh,170px);padding:var(--s3) var(--s1);border:3px solid #05292A;background:var(--ivory);color:var(--ink);font-size:clamp(15px,2.6vw,22px);letter-spacing:-.02em;line-height:1.1;font-weight:700;text-align:center}
+.suspect{position:relative;display:grid;align-content:center;justify-items:center;gap:var(--s2);width:100%;min-height:clamp(84px,16svh,170px);padding:var(--s3) 0;border:3px solid #05292A;background:var(--ivory);color:var(--ink);font-size:clamp(15px,2.6vw,22px);letter-spacing:-.02em;line-height:1.1;font-weight:700;text-align:center}
 .suspect::before,.suspect::after{content:"";position:absolute;bottom:-13px;width:10px;height:11px;border:2px solid #05292A;border-top:0;border-radius:0 0 var(--f-r-inset) var(--f-r-inset);background:#05292A}
 .suspect::before{left:28%}
 .suspect::after{right:28%}

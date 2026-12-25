@@ -1,0 +1,58 @@
+{
+ "id": "sub:501",
+ "story": [
+  [
+   "The name",
+   "Dyre Avenue honors William Dyre, who was mayor of New York in 1680 and 1681. It was still a dirt road when builders arrived to put a railroad across it in the early 1900s.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "A railroad that failed",
+   "This was first a stop on the New York, Westchester and Boston, an electric railroad to the suburbs. The station opened on May 29, 1912. The company went bankrupt, and the station closed in December 1937.",
+   [
+    "wiki",
+    "col"
+   ]
+  ],
+  [
+   "The city buys it",
+   "New York City bought the Bronx part of the dead railroad. Mayor La Guardia cut a ribbon, and the first subway shuttles ran on May 15, 1941. Since 1957, trains have run straight through to Manhattan.",
+   [
+    "nyt",
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "Leftover platforms",
+   "The old station had four tracks between two platforms. In 1963 and 1964 the city built the present platform on top of one of the old track beds. Pieces of the older side platforms are still there.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Walking the NYW&B, 2012",
+   "https://forgotten-ny.com/2012/04/walking-the-nywb-part-2"
+  ],
+  "wiki": [
+   "Wikipedia, Eastchester-Dyre Avenue station",
+   "https://en.wikipedia.org/wiki/Eastchester%E2%80%93Dyre_Avenue_station"
+  ],
+  "col": [
+   "Joseph Brennan, Abandoned Stations, Bronx",
+   "http://www.columbia.edu/~brennan/abandoned/bronx.html"
+  ],
+  "nyt": [
+   "The New York Times, May 16, 1941",
+   "https://www.nytimes.com/1941/05/16/archives/rail-line-is-added-to-subway-system-old-westchester-and-boston-road.html"
+  ],
+  "line": [
+   "Wikipedia, IRT Dyre Avenue Line",
+   "https://en.wikipedia.org/wiki/IRT_Dyre_Avenue_Line"
+  ]
+ }
+}

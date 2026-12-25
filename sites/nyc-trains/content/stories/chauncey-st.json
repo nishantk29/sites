@@ -1,0 +1,50 @@
+{
+ "id": "sub:J28",
+ "story": [
+  [
+   "The name",
+   "The street is named after Isaac Chauncey, a navy officer. He took charge of the Brooklyn Navy Yard in 1807. When war with Britain began in 1812, the navy sent him to the Great Lakes to build up its fleet there.",
+   [
+    "wiki",
+    "navy"
+   ]
+  ],
+  [
+   "The Honeymooners",
+   "Jackie Gleason was born on Chauncey Street in 1916 and grew up there. When he created the TV comedy The Honeymooners, he gave the bus driver Ralph Kramden a home on the same street. Gleason based the bare apartment on his own.",
+   [
+    "untapped",
+    "gl"
+   ]
+  ],
+  [
+   "El Views",
+   "Maria Dominguez talked with dozens of people here and took photos of the neighborhood before she painted El Views. The paintings became 16 glass panels in 2002. They show people coming home from work and school, spring buds and shop lights.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Isaac Chauncey",
+   "https://en.wikipedia.org/wiki/Isaac_Chauncey"
+  ],
+  "navy": [
+   "Naval History and Heritage Command, Isaac Chauncey",
+   "https://www.history.navy.mil/our-collections/photography/us-people/c/chauncey-isaac.html"
+  ],
+  "untapped": [
+   "Untapped New York, on Jackie Gleason’s Brooklyn",
+   "https://www.untappedcities.com/brooklyn-jackie-gleason"
+  ],
+  "gl": [
+   "Wikipedia, Jackie Gleason",
+   "https://en.wikipedia.org/wiki/Jackie_Gleason"
+  ],
+  "art": [
+   "MTA Arts & Design, El Views",
+   "https://mta.info/agency/arts-design/collection/el-views"
+  ]
+ }
+}

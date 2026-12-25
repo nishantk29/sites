@@ -30,9 +30,17 @@ import engine from './how/car-engine.js';
 import cooker from './how/pressure-cooker.js';
 import mower from './how/lawn-mower.js';
 import robot from './how/robot-vacuum.js';
+import purifier from './how/air-purifier.js';
+import mixer from './how/mixer.js';
+import board from './how/single-board-computer.js';
+import tracker from './how/tracker.js';
+import keys from './how/keyboard.js';
+import reader from './how/e-reader.js';
+import stick from './how/streaming-stick.js';
+import styler from './how/hair-styler.js';
 import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, gameConsole, phone, watch, laptop, printer, router, headphones, speaker, mic, camera, engine, vacuum, robot, microwave, cooker, cooler, thermostat, doorbell, door, bulb, plug, drill, mower, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, fridge, dishwasher, television, stick, gameConsole, phone, reader, watch, laptop, keys, board, printer, router, headphones, speaker, mic, camera, engine, vacuum, robot, purifier, styler, microwave, cooker, cooler, thermostat, doorbell, door, bulb, plug, tracker, drill, mower, dj, mixer, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;

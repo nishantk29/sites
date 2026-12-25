@@ -56,6 +56,9 @@ html:has(.ld-play){overflow:hidden;overscroll-behavior:none}
 .ld-lamp{display:inline-flex;gap:var(--f-s1)}
 .ld-lamp i{width:9px;height:22px;border-radius:var(--f-r-inset);background:rgba(255,244,226,.24)}
 .ld-lamp i[data-on]{background:#FFC55C}
+.ld-heat{display:inline-flex;align-items:flex-end;width:10px;height:24px;border-radius:var(--f-r-inset);background:rgba(255,244,226,.24);overflow:hidden}
+.ld-heat i{display:block;width:100%;height:100%;background:#FF9A5A;transform:scaleY(var(--warm,1));transform-origin:50% 100%}
+.ld-heat[data-low] i{background:#8FC4F2}
 .ld-pause{position:absolute;top:calc(var(--f-s3) + env(safe-area-inset-top));right:calc(var(--f-s3) + env(safe-area-inset-right));width:52px;height:var(--f-btn-h);margin:0;padding:0;border:0;border-radius:var(--f-r-field);display:grid;place-items:center;background:var(--plate);color:inherit;cursor:pointer}
 .ld-pause:focus-visible{outline:3px solid #FFF4E2;outline-offset:2px}
 .ld-icon{display:block;width:26px;height:26px}
