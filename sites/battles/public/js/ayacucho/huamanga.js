@@ -210,6 +210,15 @@ void main(){
     // The paint is laid on by hand: uneven, and rubbed thin in places so the stone shows through.
     float wear=smoothstep(.25,.8,noise(vW.xz*.3)*.7+noise(vW.xz*1.6)*.5);
     c=mix(c, vWash.rgb*(.78+.34*noise(vW.xz*.6)+.12*noise(vW.xz*4.)), vWash.a*(.7+.3*wear));
+    // The mountain: beds of darker rock, scrub in the hollows, and the mule path that climbs it in turns.
+    float hill=smoothstep(3.5,8.,vW.y)*(1.-smoothstep(.0,.5,vMore.y));
+    if(hill>0.){
+      float bed=noise(vec2(vW.y*.9+noise(vW.xz*.16)*3.2, vW.z*.07+3.)), scrub=noise(vW.xz*.21+5.)*.65+noise(vW.xz*.9)*.35;
+      c*=1.-hill*(.34*smoothstep(.52,.74,bed)-.05);
+      c=mix(c, vec3(.36,.40,.24), hill*smoothstep(.56,.74,scrub)*.55);
+      float turn=abs(fract(vW.y*.075)-.5)*2., way=abs(vW.z-mix(-7.,9.,turn)+(noise(vW.xz*.4)-.5)*2.);
+      c=mix(c, vec3(.86,.78,.62), hill*smoothstep(.75,.35,way)*.75);
+    }
     // Close to the eye the carver's hand shows: gouge strokes through the paint, and chips where the bare stone looks out.
     float hand=smoothstep(30.,5.,distance(eye,vW)); vec2 g=vW.xz;
     if(hand>0.){
