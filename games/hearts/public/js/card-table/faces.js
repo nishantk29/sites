@@ -135,7 +135,7 @@ export function arcOf(col, count, step) {
 // Curve a placed fan, and mark the cards nothing covers: only those show their picture, so an overlapped hand stays clean.
 // flat keeps the rows level (short phones, where every pixel of height is spoken for).
 export function arcHand(box, nodes, layout, flat = getComputedStyle(box).getPropertyValue('--ct-flat').trim() === '1') {
-  const w = layout.cardWidth;
+  const w = layout.cardWidth - 8; // inside the card's padding, as felt.css sizes a card outside a hand
   box.style.setProperty('--ct-w', `${w}px`);
   for (const [cls, on] of [['s', w <= 44], ['l', w >= 84 && w < 112], ['xl', w >= 112]]) box.classList.toggle(`ct-hand--${cls}`, on);
   let deepest = 0;
