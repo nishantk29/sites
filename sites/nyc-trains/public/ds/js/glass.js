@@ -5,7 +5,7 @@
 const shown = (e) => (e.checkVisibility ? e.checkVisibility() : e.offsetParent !== null);
 const smooth = (gl) => { for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
 const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const FS = `precision highp float;uniform sampler2D pic0,pic1;uniform vec2 size,at0,at1;uniform float dpr,gem,light,solid;uniform vec4 piece;uniform vec4 tint;uniform float round_,caps;uniform vec3 metal;
+const FS = `precision highp float;uniform sampler2D pic0,pic1;uniform vec2 size,at0,at1;uniform float dpr,gem,light,solid;uniform vec4 piece;uniform vec4 tint;uniform float round_,caps,net;uniform vec3 metal;
 vec3 body(vec2 p,vec4 r){vec2 h=r.zw*.5,q=p-r.xy-h,a=abs(q),s=vec2(q.x<0.?-1.:1.,q.y<0.?-1.:1.);
  if(gem>.5){float x=a.x-h.x,y=a.y-h.y,c=(a.x+a.y-(h.x+h.y-round_))*.7071;if(c>x&&c>y)return vec3(s*.7071,c);return x>y?vec3(s.x,0.,x):vec3(0.,s.y,y);}
  vec2 k=a-h+round_;if(k.x>0.&&k.y>0.){float l=length(k);return vec3(s*k/max(l,.001),l-round_);}return k.x>k.y?vec3(s.x,0.,k.x-round_):vec3(0.,s.y,k.y-round_);}
@@ -33,16 +33,20 @@ void main(){vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;vec3 b=bod
   float lie=(exp(-pow((v-.2)*9.,2.))*.26+exp(-pow((v-.88)*11.,2.))*.12)*(1.-solid);c=c*(1.-.45*smoothstep(.5,1.,v)*(1.-solid))+vec3(.9,1.,.96)*lie*step(caps,end)*(.55+.45*run);al=min(1.,al+lie*.5);
   if(end<caps){vec3 m=metal*(.26+.95*exp(-pow((v-.26)*4.2,2.))+.28*exp(-pow((v-.86)*7.,2.)));float ring=abs(end-caps+2.5);m*=1.-.5*smoothstep(1.4,0.,ring);m+=metal*.5*smoothstep(1.2,0.,abs(end-caps+4.6))*(1.-v);c=m+vec3(1.,.95,.88)*spec*.5;al=1.;}
   else c*=mix(.55+.45*smoothstep(0.,5.,end-caps),1.,solid);}
+ // A small goal: a net set in the glass, and white posts and a bar round three sides of it. The ground is the fourth.
+ if(net>0.){vec2 g=abs(fract((p-piece.xy-piece.zw*.5)/net+.5)-.5)*net;float lie=(1.-solid)*smoothstep(3.,7.,d),cord=max(smoothstep(1.1,.35,g.x),smoothstep(1.1,.35,g.y));c+=vec3(.9,1.,.94)*cord*lie*.13;
+  float e=min(min(p.x-piece.x,piece.x+piece.z-p.x),p.y-piece.y);if(e<3.6){float v=clamp(e/3.6,0.,1.);c=mix(vec3(.99,1.,.985),vec3(.60,.70,.64),smoothstep(.35,1.,v))+vec3(.08)*spec;al=1.;}else c*=1.-.4*smoothstep(4.,0.,e-3.6);}
  gl_FragColor=vec4(c*cover,al*cover)+vec4(0.,0.,0.,shade*(1.-cover));}`;
 
 /**
  * Puts one site's glass on the header's two pieces, the name and the menu button.
  * sources(): the pictures and canvases that can pass under it. under(): the parts of the page that run up beneath it.
  * gem: cut facets, or a rounded tile. tint(scrollY): the glass's colour as [r, g, b, depth], each 0 to 1.
- * caps: metal ends this many pixels wide, in the colour metal, as on a glass fuse.
+ * caps: metal ends this many pixels wide, in the colour metal, as on a glass fuse. net: a goal, with a net this many pixels a square.
+ * under() may also give [top, bottom], measured down the page, for a part of something.
  * A source is an element, or [box, picture] where the box shows more than its picture. A canvas sends 'drawn' each time it draws.
  */
-export function mountGlass({ sources = () => [], under = () => [], gem = false, round = 9, caps = 0, metal = [0.86, 0.5, 0.28], tint, height = 84 }) {
+export function mountGlass({ sources = () => [], under = () => [], gem = false, round = 9, caps = 0, net = 0, metal = [0.86, 0.5, 0.28], tint, height = 84 }) {
   const head = document.querySelector('.nk-top'), pieces = head && [head.querySelector('.nk-top__brand'), head.querySelector('.nk-nav-btn')];
   if (!head || !pieces[1]) return null;
   solidChoice(head.querySelector('.nk-nav'));
@@ -53,7 +57,7 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
   gl.linkProgram(p); gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); gl.useProgram(p); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = (n) => gl.getUniformLocation(p, n), U = Object.fromEntries(['size', 'dpr', 'gem', 'light', 'solid', 'tint', 'round_', 'caps', 'metal', 'pic0', 'pic1', 'at0', 'at1'].map((n) => [n, u(n)])), Up = u('piece');
+  const u = (n) => gl.getUniformLocation(p, n), U = Object.fromEntries(['size', 'dpr', 'gem', 'light', 'solid', 'tint', 'round_', 'caps', 'net', 'metal', 'pic0', 'pic1', 'at0', 'at1'].map((n) => [n, u(n)])), Up = u('piece');
   gl.uniform1i(U.pic0, 0); gl.uniform1i(U.pic1, 1);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   head.prepend(canvas); head.classList.add('has-glass');
@@ -68,7 +72,7 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
     const cw = Math.round(W * dpr), ch = Math.round(height * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; gl.viewport(0, 0, cw, ch); }
     const top = head.getBoundingClientRect(), at = pieces.map((e) => { const r = e.getBoundingClientRect(); return [r.left - top.left, r.top - top.top, r.width, r.height]; }).flat();
-    spot = [at.slice(0, 4), at.slice(4)]; gl.uniform2f(U.size, W, height); gl.uniform1f(U.dpr, dpr); gl.uniform1f(U.gem, gem ? 1 : 0); gl.uniform1f(U.round_, round); gl.uniform1f(U.caps, caps); gl.uniform3f(U.metal, ...metal);
+    spot = [at.slice(0, 4), at.slice(4)]; gl.uniform2f(U.size, W, height); gl.uniform1f(U.dpr, dpr); gl.uniform1f(U.gem, gem ? 1 : 0); gl.uniform1f(U.round_, round); gl.uniform1f(U.caps, caps); gl.uniform1f(U.net, net); gl.uniform3f(U.metal, ...metal);
     // Pictures that stand side by side are one band; each band is one texture.
     const next = [];
     for (const e of sources()) {
@@ -80,7 +84,7 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
     const key = (b) => `${W} ${b.h} ${b.items.map((s) => [s.x, s.y - b.y, s.w, s.h]).join()}`;
     for (const b of next) { b.key = key(b); const was = bands.find((o) => o.tex && o.key === b.key && o.items.every((s, i) => s.from === b.items[i].from)); if (was) { b.tex = was.tex; was.tex = null; } }
     for (const b of bands) drop(b); bands = next; stamp++;
-    areas = under().filter((e) => shown(e)).map((e) => { const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; });
+    areas = under().filter((e) => Array.isArray(e) || shown(e)).map((e) => { if (Array.isArray(e)) return e; const r = e.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY]; });
     ask();
   }
   function drop(b) { if (b.tex) gl.deleteTexture(b.tex); b.tex = null; }
@@ -165,6 +169,13 @@ function solidChoice(menu) {
   const root = document.documentElement, set = (on) => { root.classList.toggle('solid-bars', on); b.lastChild.textContent = on ? 'Glass header' : 'Solid header'; try { localStorage.setItem('solid-bars', on ? '1' : ''); } catch { /* private */ } };
   let was = false; try { was = localStorage.getItem('solid-bars') === '1'; } catch { /* private */ }
   set(was); b.addEventListener('click', () => set(!root.classList.contains('solid-bars'))); menu.querySelector('.nk-top__icon-link').before(b);
+}
+
+/** Gives a footer's picture the colour the page ends on, which differs from page to page, so its top can be left clear. */
+export function above(canvas, foot) {
+  let tone = ''; const clear = /^rgba\(.*, 0\)$|^transparent$/;
+  for (let e = [...foot.parentElement.children].findLast((n) => n.offsetHeight && n.compareDocumentPosition(foot) & 4 && !n.contains(foot)); e; e = [...e.children].findLast((n) => n.offsetHeight)) { const c = getComputedStyle(e).backgroundColor; if (!clear.test(c)) tone = c; }
+  canvas.style.background = `linear-gradient(${tone || getComputedStyle(document.body).backgroundColor} 50%, transparent 50%)`;
 }
 
 /** One full-screen shader over one or two pictures, for the footers. */
