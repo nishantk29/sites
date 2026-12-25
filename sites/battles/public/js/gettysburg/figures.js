@@ -58,7 +58,7 @@ export function buildFigures(army, scenery = []) {
   /** Fills the lists for this moment. `trace`, when given, collects one line a figure for the tests. */
   function men(t, clock, eye = [0, 60, 60], trace) {
     fill.fill(0); muzzles.length = 0; let near = 0;
-    const high = clamp(Math.hypot(eye[1]) / 45, 1, 2.6);
+    const high = clamp(eye[1] / 20, 1, 3.2); // from far above, men are drawn larger still, so a line reads as a line
     army.forEach((unit, ui) => {
       const pose = poseAt(unit.keys, t);
       if (away(pose)) return;

@@ -61,8 +61,8 @@ export function buildProps() {
     for (let u = -w / 2; u < w / 2; u += 1.1) for (let h = 0; h < 3; h++) { const p = (q) => { const x = cx + c * q + fx, z = cz + s * q + fz; return [x, heightAt(x, z) + h * 0.13, z]; }; beam(p(u - 0.05 * h), p(u + 1.15), 0.065, LOG); }
   }
   const lrt = at(39.7922, -77.2372), den = at(39.7915, -77.2422), hill = at(39.8218, -77.2284);
-  for (let i = 0; i < 150; i++) rock(lrt.x - 2.6 + rand() * 4.2, lrt.z + (rand() - 0.5) * 8, 0.2 + rand() * rand() * 0.85, rand() < 0.5 ? STONE : STONE2);
-  for (let i = 0; i < 70; i++) rock(den.x + (rand() - 0.5) * 4, den.z + (rand() - 0.5) * 5, 0.35 + rand() * rand() * 1.3, rand() < 0.5 ? STONE : STONE2, 0.9);
+  for (let i = 0; i < 260; i++) rock(lrt.x - 2.6 + rand() * 4.2, lrt.z + (rand() - 0.5) * 8, 0.14 + rand() * rand() * 0.42, rand() < 0.5 ? STONE : STONE2, 0.55);
+  for (let i = 0; i < 120; i++) rock(den.x + (rand() - 0.5) * 4, den.z + (rand() - 0.5) * 5, 0.2 + rand() * rand() * 0.7, rand() < 0.5 ? STONE : STONE2, 0.6);
   for (let i = 0; i < 200; i++) { const x = (rand() - 0.5) * 130, z = (rand() - 0.5) * 126; rock(x, z, 0.12 + rand() * 0.2, STONE2); }
   // Evergreen Cemetery: rows of white stones.
   for (let i = 0; i < 64; i++) { const x = hill.x - 1.6 + (i % 8) * 0.45 + rand() * 0.1, z = hill.z + 0.8 + Math.floor(i / 8) * 0.5, y = heightAt(x, z); beam([x - 0.08, y, z], [x + 0.08, y, z], 0.02 + rand() * 0.01, SLAB); quad([x - 0.08, y, z + 0.02], [x + 0.08, y, z + 0.02], [x + 0.08, y + 0.26, z + 0.02], [x - 0.08, y + 0.26, z + 0.02], [0, 0.2, 1], SLAB); }

@@ -49,13 +49,13 @@ export function lightAt(hour, day3 = 0) {
   const low = Math.sqrt(1 - height * height), x = -Math.sin(turn) * low, z = Math.cos(turn) * low;
   const moon = [-0.5, 0.62, 0.6], sun = [x, height, z].map((s, i) => moon[i] + (s - moon[i]) * day), l = Math.hypot(...sun);
   const warm = smooth(Math.min(1, Math.max(0, hour > 12 ? (hour - 16.2) / 3 : (7.5 - hour) / 3)));
-  const lit = mix3([1.04, 1.03, 1], [1.1, 0.96, 0.78], warm), wash = mix3([0.66, 0.72, 0.95], lit, day);
+  const lit = mix3([1.04, 1.03, 1], [1.1, 0.96, 0.78], warm), wash = mix3([0.84, 0.86, 1.04], lit, day);
   const heat = day3 * day * (1 - warm);
   return {
     sun: sun.map((s) => s / l), wash, night: 1 - day,
-    low: mix3([0.72, 0.62, 0.66], mix3(mix3([0.97, 0.93, 0.82], [0.99, 0.96, 0.9], heat), [1, 0.84, 0.6], warm), day),
-    high: mix3([0.3, 0.38, 0.62], mix3(mix3([0.6, 0.76, 0.88], [0.75, 0.83, 0.88], heat), [0.66, 0.74, 0.86], warm), day),
-    haze: mix3([0.5, 0.55, 0.72], mix3(mix3([0.78, 0.85, 0.87], [0.9, 0.9, 0.86], heat), [0.95, 0.83, 0.68], warm), day), heat,
+    low: mix3([0.93, 0.76, 0.68], mix3(mix3([0.97, 0.93, 0.82], [0.99, 0.96, 0.9], heat), [1, 0.84, 0.6], warm), day),
+    high: mix3([0.42, 0.5, 0.74], mix3(mix3([0.6, 0.76, 0.88], [0.75, 0.83, 0.88], heat), [0.66, 0.74, 0.86], warm), day),
+    haze: mix3([0.66, 0.68, 0.82], mix3(mix3([0.78, 0.85, 0.87], [0.9, 0.9, 0.86], heat), [0.95, 0.83, 0.68], warm), day), heat,
   };
 }
 

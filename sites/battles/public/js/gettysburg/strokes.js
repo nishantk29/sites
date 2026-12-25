@@ -14,7 +14,7 @@ float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l
 vec3 air(vec3 c, vec3 p){ float d=length(p-eye); return mix(c,haze,smoothstep(fogd.x,fogd.y,d)*.9); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
-  float dark=(clamp(.06+(flatLight-light)*1.5,0.,.9)+night*.06)*bare;
+  float dark=clamp(.06+(flatLight-light)*1.5*(1.-.5*night),0.,.9)*bare;
   float g=grain(w), ink=smoothstep(g-.2,g+.22,dark);
   vec3 c=mix(colour*(1.-.22*smoothstep(.12,.8,dark)),vec3(.2,.17,.16),ink*.34);
   c+=max(light-flatLight,0.)*vec3(.3,.26,.17)*bare;
@@ -164,7 +164,7 @@ void main(){
   c=mix(c,vec3(.15,.12,.11),smoothstep(.55,.88,1.-abs(dot(n,V)))*.85);
   o=vec4(air(c*wash,pos),1.); }`;
 
-// Drawings from the sheet (trees, smoke, flashes): one quad each, turned to the camera.
+// Drawings from the sheet (trees, smoke, flashes): one quad each, turned to the camera. A tree the artist stands under is left out.
 export const DRAWING_VS = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 look; layout(location=3) in vec4 tint;
 uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; uniform float pull; out vec2 uv; out vec4 vT; out vec3 vW;
@@ -174,5 +174,5 @@ void main(){ float w=at.w*look.y, h=at.w*look.z; vec3 p=at.xyz+right*(q.x-.5)*w+
 export const DRAWING_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 vT; in vec3 vW; uniform sampler2D map; uniform float cut; ${CRAYON} out vec4 o;
 void main(){ vec4 c=texture(map,uv); float f=smoothstep(fogd.x,fogd.y,length(vW-eye))*.9;
-  if(cut>.5){ float a=(c.a-.45)/max(fwidth(c.a),.0001)+.5; if(a<=0.||length(vW.xz-eye.xz)<11.) discard; // a tree the artist stands under is left out o=vec4(mix(c.rgb/max(c.a,.01)*vT.rgb*wash,haze,f),clamp(a,0.,1.)); }
+  if(cut>.5){ float a=(c.a-.45)/max(fwidth(c.a),.0001)+.5; if(a<=0.||length(vW.xz-eye.xz)<11.) discard; o=vec4(mix(c.rgb/max(c.a,.01)*vT.rgb*wash,haze,f),clamp(a,0.,1.)); }
   else { float a=c.a*vT.a; o=vec4(mix(c.rgb*vT.rgb*wash*vT.a,haze*a,f*.6),a); } }`;
