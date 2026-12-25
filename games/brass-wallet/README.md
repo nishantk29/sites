@@ -31,7 +31,7 @@ A phone wallet for the board game Brass: Birmingham. It replaces the paper money
 - JavaScript (ES modules), vanilla HTML and CSS, no framework and no client build step.
 - Cloudflare Worker with SQLite-backed Durable Objects and the WebSocket Hibernation API. Workers Static Assets serves the client.
 - PWA: web app manifest and a service worker (cache-first static files, network-first pages, `/api` and `/ws` never cached).
-- Self-hosted Geist, the one font for the whole page (from the shared game kit). Built-in QR encoder.
+- Self-hosted Rubik, the one font for the whole page (from the shared game kit). Built-in QR encoder.
 - Tooling: Wrangler 4, Node's built-in test runner, Playwright with Chromium for the browser e2e.
 
 ## Run locally
@@ -87,4 +87,4 @@ The mapping from income spaces to income levels (`INCOME_TRACK` in `public/js/ru
 
 ## Credits
 - Brass: Birmingham is published by Roxley. This is an unofficial companion app. It uses no Roxley art and copies no rules text. Numbers come from the Roxley rulebook v2018.11.
-- Font: Geist by Vercel, under the SIL Open Font License 1.1 (see `public/fonts/LICENSE-geist.txt`).
+- Font: Rubik by Vercel, under the SIL Open Font License 1.1 (see `public/fonts/LICENSE-rubik.txt`).

@@ -84,7 +84,7 @@ export const calmMotion = () => !!(globalThis.matchMedia && matchMedia('(prefers
 
 // Text helper used inside playfields.
 export function label(c, text, x, y, { size = 15, color = PAL.paper, align = 'left', weight = 700 } = {}) {
-  c.font = `${weight} ${size}px Geist, system-ui, sans-serif`;
+  c.font = `${weight} ${size}px Rubik, system-ui, sans-serif`;
   c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = color;
   c.fillText(text, x, y);
 }

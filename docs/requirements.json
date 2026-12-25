@@ -2415,6 +2415,24 @@
     },
     {
       "id": "R-270",
+      "rule": "The homepage is offered in the 20 most spoken languages, the 10 biggest Indian ones, Malayalam and Tagalog; no other site except Phone Help gets more",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/sites-hub/test/languages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-271",
+      "rule": "Every game has its own self-hosted title face; all other game text is Rubik",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/design-standard-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-272",
       "rule": "Glass header and footer on every site, a different kind of glass for each",
       "source": "owner ask 2026-12-25",
       "scope": "all",

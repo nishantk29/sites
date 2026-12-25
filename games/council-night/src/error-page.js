@@ -34,7 +34,7 @@ export const errorPage = ({ status = 404, title, line } = {}) => {
 <meta name="theme-color" content="#E6F4EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08190F" media="(prefers-color-scheme: dark)">
 <style>html{background:#E6F4EC;color-scheme:light dark}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:#08190F}}html[data-theme="dark"]{background:#08190F}</style>
-<link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rubik-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">

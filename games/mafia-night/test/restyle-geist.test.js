@@ -1,5 +1,5 @@
-// Design pass 2026-12-03 (flat Geist look, shared layout). Static checks on the CSS, markup and footer.
-// Hub match (Dec 2026), then the design standard: the kit font (Geist) everywhere, print included (see fonts.test.js).
+// Design pass 2026-12-03 (flat Rubik look, shared layout). Static checks on the CSS, markup and footer.
+// Hub match (Dec 2026), then the design standard: the kit font (Rubik) everywhere, print included (see fonts.test.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -8,21 +8,21 @@ const siteFooter = () => readFileSync(new URL('../public/index.html', import.met
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
-test('interface text is Geist: no Rubik font is loaded, preloaded or cached', () => {
+test('interface text is Rubik: no Geist font is loaded, preloaded or cached', () => {
   for (const f of ['public/styles.css', 'public/redesign.css', 'public/setup.css', 'public/story.css', 'public/index.html', 'public/sw.js']) {
-    assert.doesNotMatch(stripComments(read(f)), /rubik/i, `${f} still names Rubik`);
+    assert.doesNotMatch(stripComments(read(f)), /geist/i, `${f} still names Geist`);
   }
-  assert.doesNotMatch(read('public/index.html'), /rubik/i);
-  assert.match(read('public/index.html'), /rel="preload" href="\/fonts\/geist-var\.woff2"/);
-  assert.match(read('public/sw.js'), /'\/fonts\/geist-var\.woff2'/);
-  assert.ok(existsSync(new URL('../public/fonts/geist-var.woff2', import.meta.url)), 'the Geist file ships with the game');
-  assert.ok(!existsSync(new URL('../public/fonts/rubik-var.woff2', import.meta.url)), 'the unused Rubik file is gone');
+  assert.doesNotMatch(read('public/index.html'), /geist/i);
+  assert.match(read('public/index.html'), /rel="preload" href="\/fonts\/rubik-var\.woff2"/);
+  assert.match(read('public/sw.js'), /'\/fonts\/rubik-var\.woff2'/);
+  assert.ok(existsSync(new URL('../public/fonts/rubik-var.woff2', import.meta.url)), 'the Rubik file ships with the game');
+  assert.ok(!existsSync(new URL('../public/fonts/geist-var.woff2', import.meta.url)), 'the unused Geist file is gone');
 });
 
-test('the UI font variable resolves to Geist, and the display face is Geist too', () => {
+test('the UI font variable resolves to Rubik, and titles use Federo', () => {
   // design standard: the kit owns the font; Mafia only points its display token at the kit UI font
-  assert.match(read('public/family.css'), /--f-ui-font:"Geist"/);
-  assert.match(stripComments(read('public/styles.css')), /--f-display-font:var\(--f-ui-font\)/);
+  assert.match(read('public/family.css'), /--f-ui-font:"Rubik"/);
+  assert.match(stripComments(read('public/styles.css')), /--f-display-font:"Federo","Rubik",system-ui,sans-serif/);
   for (const f of ['styles.css', 'redesign.css']) assert.doesNotMatch(stripComments(read(`public/${f}`)), /--font-ui|--font-display/, f);
 });
 

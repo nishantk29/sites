@@ -1,10 +1,10 @@
-/* family.css is linked first and brings the Geist face; these are the hub's own values: the whole page is one violet
+/* family.css is linked first and brings the Rubik face; these are the hub's own values: the whole page is one violet
    table top with the pieces out on it, lilac by day and deep violet at night; the header and the footer are its darker edge.
    Nothing is boxed: each game is its own glossy object (tools/art) on the table, with its name under it.
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
    Every pair stays at 4.5:1 or better. */
-:root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
-  --band:#2A1F6E;--band-ink:#F6F4FF;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Geist",system-ui,sans-serif;color-scheme:light}
+:root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Unbounded","Rubik",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
+  --band:#2A1F6E;--band-ink:#F6F4FF;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
     --band:#1F1757;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
@@ -214,3 +214,6 @@ button:disabled{opacity:.5;cursor:default}
 
 /* wide screens (widen-to-fill): from 80rem the page uses more of the window, so the three-across shelf gets bigger boxes. */
 @media (min-width:80rem){.wrap{max-width:88rem}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Unbounded";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:84%;}

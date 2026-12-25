@@ -3,7 +3,7 @@
 :root{
   --f-accent:#E0A83C;
   --f-on-accent:#21100F;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Pirata One","Rubik",system-ui,sans-serif;
   --f-bg:#F1ECEC;
   --f-ink:#2A1218;
   color-scheme:light;
@@ -120,3 +120,6 @@ html:has(.wd-play){overflow:hidden;overscroll-behavior:none}
 /* on a wide screen the card stands beside Odo, not over them */
 @media (min-width:64rem){.wd-card{left:76%}}
 @media (prefers-reduced-motion:reduce){.wd-title,.wd-sign,.wd-stop img,.wd-switch i,.wd-switch i::after{transition:none}.wd-stop:not(:disabled):hover img{transform:none}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Pirata One";src:url("/fonts/pirata-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

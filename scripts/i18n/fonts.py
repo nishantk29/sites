@@ -25,6 +25,35 @@ SCRIPTS = {
                range='U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF'),
     'zh-Hans': dict(serif='notoserifsc/NotoSerifSC[wght].ttf', sans='notosanssc/NotoSansSC[wght].ttf',
                     range='U+2E80-2FFF, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF', pages_only=True),
+    'bn': dict(noto='Bengali', range='U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC'),
+    'pa': dict(noto='Gurmukhi', range='U+0964-0965, U+0A00-0A7F, U+200C-200D, U+25CC'),
+    'gu': dict(noto='Gujarati', range='U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC'),
+    'or': dict(noto='Oriya', range='U+0964-0965, U+0B00-0B7F, U+200C-200D, U+25CC'),
+    'ta': dict(noto='Tamil', range='U+0964-0965, U+0B80-0BFF, U+200C-200D, U+20B9, U+25CC'),
+    'te': dict(noto='Telugu', range='U+0964-0965, U+0C00-0C7F, U+200C-200D, U+25CC'),
+    'kn': dict(noto='Kannada', range='U+0964-0965, U+0C80-0CFF, U+200C-200D, U+25CC'),
+    'ml': dict(noto='Malayalam', range='U+0964-0965, U+0D00-0D7F, U+200C-200D, U+25CC'),
+    # Marathi is written in Hindi's letters.
+    'mr': dict(like='hi'),
+    # Urdu readers expect Nastaliq, not the Arabic face.
+    'ur': dict(regular='notonastaliqurdu/NotoNastaliqUrdu[wght].ttf', bold='notonastaliqurdu/NotoNastaliqUrdu[wght].ttf',
+               range='U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF'),
+    'ja': dict(serif='notoserifjp/NotoSerifJP[wght].ttf', sans='notosansjp/NotoSansJP[wght].ttf',
+               range='U+2E80-2FFF, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF', pages_only=True),
+    'ru': dict(serif='notoserif/NotoSerif[wdth,wght].ttf', sans='notosans/NotoSans[wdth,wght].ttf', range='U+0400-045F, U+0490-0491'),
+    # Hausa's hooked letters.
+    'ha': dict(serif='notoserif/NotoSerif[wdth,wght].ttf', sans='notosans/NotoSans[wdth,wght].ttf',
+               range='U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257'),
+}
+# Latin letters a site's own file leaves out: the same family's full file, so a word stays in one face. Young Serif
+# has no Vietnamese, so Vietnamese headings are all set in Noto Serif.
+YOUNG, FAMILJEN = 'youngserif/YoungSerif-Regular.ttf', 'familjengrotesk/FamiljenGrotesk[wght].ttf'
+TURKISH = 'U+011E-011F, U+0130, U+015E-015F'
+LATIN = 'U+0020-024F, U+0300-036F, U+1E00-1EFF, U+2010-2027, U+20AB'
+OWN = {
+    'tr': [("'Young Serif'", YOUNG, 'young', '400', TURKISH), ("'Familjen Grotesk'", FAMILJEN, 'familjen', '400 700', TURKISH)],
+    'vi': [("'Young Serif'", 'notoserif/NotoSerif[wdth,wght].ttf', 'serif', '400', LATIN),
+           ("'Familjen Grotesk'", FAMILJEN, 'familjen', '400 700', 'U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01B0, U+0300-0323, U+1EA0-1EF9, U+20AB')],
 }
 # The English family and the weights it really has, so a translated page is exactly as heavy as the English one.
 FAMILIES = {'Literata': ('serif', ['400', '600']), 'Besley': ('serif', ['700']), "'Ibarra Real Nova'": ('serif', ['700']), "'Aref Ruqaa'": ('serif', ['700']),
@@ -52,26 +81,41 @@ def used(code):
     return sorted({c for c in text if ord(c) in set(numbers(SCRIPTS[code]['range']))})
 
 
+def cut(cache, source, chars, out):
+    src = cache / source.split('/')[1]
+    if not src.exists():
+        urllib.request.urlretrieve(SOURCE + urllib.parse.quote(source), src)
+    font = TTFont(src)
+    if 'fvar' in font and any(a.axisTag == 'wdth' for a in font['fvar'].axes):
+        # Saved and read again: subsetting the half-loaded instance fails.
+        narrowed = io.BytesIO()
+        instancer.instantiateVariableFont(font, {'wdth': 100}).save(narrowed)
+        font = TTFont(narrowed)
+    options = subset.Options(flavor='woff2', layout_features=['*'])
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=chars)
+    subsetter.subset(font)
+    subset.save_font(font, out, options)
+
+
+HEADER = '/* Made by scripts/i18n/fonts.py. Noto, Amiri and the sites\' own fonts, SIL Open Font License. */\n'
+
+
 def main(cache):
     cache.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     for code, s in SCRIPTS.items():
+        files = code
+        if 'like' in s:
+            files, s = s['like'], SCRIPTS[s['like']]
+        if 'noto' in s:
+            n = s['noto']
+            tail = 'wdth,wght' if n in ('Bengali', 'Tamil') else 'wght'
+            s = dict(s, serif=f'notoserif{n.lower()}/NotoSerif{n}[{tail}].ttf', sans=f'notosans{n.lower()}/NotoSans{n}[wdth,wght].ttf')
         chars = used(code) if s.get('pages_only') else None
-        for kind in [k for k in ('serif', 'sans', 'regular', 'bold') if k in s]:
-            src = cache / s[kind].split('/')[1]
-            if not src.exists():
-                urllib.request.urlretrieve(SOURCE + urllib.parse.quote(s[kind]), src)
-            font = TTFont(src)
-            if 'fvar' in font and any(a.axisTag == 'wdth' for a in font['fvar'].axes):
-                # Saved and read again: subsetting the half-loaded instance fails.
-                narrowed = io.BytesIO()
-                instancer.instantiateVariableFont(font, {'wdth': 100}).save(narrowed)
-                font = TTFont(narrowed)
-            options = subset.Options(flavor='woff2', layout_features=['*'])
-            cut = subset.Subsetter(options)
-            cut.populate(unicodes=[ord(c) for c in chars] if chars else list(numbers(s['range'])))
-            cut.subset(font)
-            subset.save_font(font, OUT / f'{code}-{kind}.woff2', options)
+        if files == code:
+            for kind in [k for k in ('serif', 'sans', 'regular', 'bold') if k in s]:
+                cut(cache, s[kind], [ord(c) for c in chars] if chars else list(numbers(s['range'])), OUT / f'{code}-{kind}.woff2')
         if chars:
             (OUT / f'{code}.txt').write_text(''.join(chars) + '\n')
         adjust = f" size-adjust: {s['size']};" if 'size' in s else ''
@@ -80,9 +124,15 @@ def main(cache):
         cuts = [(name, kind, w) for name, (kind, weights, *_) in FAMILIES.items() for w in weights]
         if 'bold' in s:
             cuts = [(name, 'bold' if name in DISPLAY or int(w.split()[0]) >= 500 else 'regular', w) for name, (_, weights, *_) in FAMILIES.items() for w in weights]
-        faces = [f"@font-face {{ font-family: {name}; src: url({code}-{kind}.woff2) format('woff2'); font-weight: {w};{' font-style: italic;' if len(FAMILIES[name]) > 2 else ''} font-display: swap; unicode-range: {s['range']};{adjust} }}"
+        faces = [f"@font-face {{ font-family: {name}; src: url({files}-{kind}.woff2) format('woff2'); font-weight: {w};{' font-style: italic;' if len(FAMILIES[name]) > 2 else ''} font-display: swap; unicode-range: {s['range']};{adjust} }}"
                  for name, kind, w in cuts]
-        (OUT / f'{code}.css').write_text('/* Made by scripts/i18n/fonts.py. Noto and Amiri fonts, SIL Open Font License. */\n' + '\n'.join(faces) + '\n')
+        (OUT / f'{code}.css').write_text(HEADER + '\n'.join(faces) + '\n')
+    for code, faces in OWN.items():
+        rules = []
+        for family, source, name, weight, spec in faces:
+            cut(cache, source, list(numbers(spec)), OUT / f'{code}-{name}.woff2')
+            rules.append(f"@font-face {{ font-family: {family}; src: url({code}-{name}.woff2) format('woff2'); font-weight: {weight}; font-display: swap; unicode-range: {spec}; }}")
+        (OUT / f'{code}.css').write_text(HEADER + '\n'.join(rules) + '\n')
 
 
 if __name__ == '__main__':

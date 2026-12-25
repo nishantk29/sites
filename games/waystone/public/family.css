@@ -4,20 +4,20 @@
    --f-accent, --f-on-accent, --f-display-font, --f-bg, --f-ink. Everything else here is identical on every site.
    The full standard (tokens, shell, components, exceptions) is docs/design-standard.md; a test enforces it.
    Source of truth: packages/game-kit/family.css. Run `npm run sync-kit` to copy it into each game. Never edit a copy.
-   The UI font is Geist (fonts/geist-var.woff2, SIL OFL). A site may set --f-display-font to its own face.
+   The UI font is Rubik (fonts/rubik-var.woff2, SIL OFL). A site may set --f-display-font to its own face.
    ====================================================================================== */
-@font-face{font-family:"Geist";src:url("/fonts/geist-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 
 :root{
   /* per-site hooks (override in the site's own CSS) */
   --f-accent:#E0AE52;            /* the one primary action colour */
-  --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-bg:#0B0B0D;
   --f-ink:#F1E6D2;
   --f-on-accent:#1B1410;
   --f-danger:#F26B66;
   --f-line:rgba(255,255,255,.36);
-  --f-ui-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono-font:var(--f-ui-font);
 
   /* the standard look (docs/design-standard.md): 2px ink outlines, 5px hard shadows, 4px corners, no gradients.
@@ -164,7 +164,7 @@
   padding:0 max(var(--f-frame-pad),env(safe-area-inset-right)) 0 max(var(--f-frame-pad),env(safe-area-inset-left));
   border-bottom:0;background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 .f-header a,.f-header button{min-height:var(--f-tap);min-width:var(--f-tap);display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
-.f-header-title{font-family:var(--f-display-font);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);letter-spacing:-.01em;margin:0}
+.f-header-title{font-family:var(--f-ui-font);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);letter-spacing:-.01em;margin:0}
 .f-header-actions{display:flex;align-items:center;gap:var(--f-s2);margin-left:auto}
 
 /* ---- layout: Last Letter's frame, shared (Nishant, 2026-12-09) ----
@@ -224,7 +224,7 @@
 .f-skip:focus{top:var(--f-s2)}
 
 /* type: one scale; headings 900 with tight tracking, body 400, labels 700. Sentence case, never all caps. */
-.f-std h1,.f-std h2,.f-std h3{font-family:var(--f-display-font);font-weight:var(--f-w-bold);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+.f-std h1,.f-std h2,.f-std h3{font-family:var(--f-display-font);text-wrap:balance;font-weight:var(--f-w-bold);line-height:var(--f-lh-heading);letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
 .f-h1{font-size:var(--f-fs-2xl)} .f-h2{font-size:var(--f-fs-xl)} .f-h3{font-size:var(--f-fs-lg)}
 .f-lede{font-size:var(--f-fs-lead);line-height:var(--f-lh-body);margin:0;max-width:60ch;text-wrap:pretty}
 .f-text{font-size:var(--f-fs-body);line-height:var(--f-lh-body);margin:0}
@@ -394,8 +394,8 @@
   border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);
   margin:0 var(--f-shadow-x) var(--f-shadow-x) 0;background:var(--f-accent);color:var(--f-on-accent)}
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
-.f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
-.f-std .f-home__title{line-height:1}
+.f-home__title{text-wrap:balance;margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
+.f-std .f-home__title{text-wrap:balance;line-height:1}
 .f-home__tagline{margin:0;max-width:52ch;font-size:var(--f-fs-md);font-weight:700;line-height:1.4;text-wrap:pretty}
 .f-home__players{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.4}
 .f-home__panel{display:grid;gap:var(--f-card-gap);align-content:start;min-width:0}
