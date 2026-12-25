@@ -1,168 +1,123 @@
-// Midway's ships and aircraft as small solid models, built here from flat pieces: no image or model files.
-// Every model points along +z. A vertex is 12 numbers: position, face normal, outline normal, colour.
-// Lengths are in field units and are not to the scale of the map (see battle.js).
-export const FLOATS = 12;
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+// Midway's ships, the island's few buildings, and (from craft.js) its aircraft, built here from flat pieces: no image or
+// model files. Every model points along +z and stands on the water at y = 0. Lengths are in field units and are not to
+// the scale of the map (see battle.js).
+import { buildCraft } from './craft.js';
+import { bake, FLOATS, rgb, shape } from './shape.js';
 
-function shape() {
-  const tris = [];
-  const tri = (a, b, c, col) => tris.push([a, b, c, col]);
-  const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
-  // A solid between two outlines of [x, z] points: the lower at y0, the upper at y1. Points run anticlockwise seen from above.
-  const loft = (low, y0, high, y1, side, top = side) => {
-    const n = low.length;
-    for (let i = 0; i < n; i++) {
-      const j = (i + 1) % n;
-      quad([low[i][0], y0, low[i][1]], [low[j][0], y0, low[j][1]], [high[j][0], y1, high[j][1]], [high[i][0], y1, high[i][1]], side);
-    }
-    for (let i = 1; i < n - 1; i++) {
-      tri([high[0][0], y1, high[0][1]], [high[i][0], y1, high[i][1]], [high[i + 1][0], y1, high[i + 1][1]], top);
-      tri([low[0][0], y0, low[0][1]], [low[i + 1][0], y0, low[i + 1][1]], [low[i][0], y0, low[i][1]], side);
-    }
-  };
-  const box = (x, y, z, w, h, d, side, top) => {
-    const p = [[x - w / 2, z - d / 2], [x - w / 2, z + d / 2], [x + w / 2, z + d / 2], [x + w / 2, z - d / 2]];
-    loft(p, y, p, y + h, side, top);
-  };
-  const disc = (x, y, z, r, col, n = 14, squash = 1) => {
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2, b = ((i + 1) / n) * Math.PI * 2;
-      tri([x, y, z], [x + Math.sin(a) * r, y, z + Math.cos(a) * r * squash], [x + Math.sin(b) * r, y, z + Math.cos(b) * r * squash], col);
-    }
-  };
-  const star = (x, y, z, r, col) => {
-    const at = (k) => { const a = (k / 10) * Math.PI * 2, q = k % 2 ? r * 0.4 : r; return [x + Math.sin(a) * q, y, z + Math.cos(a) * q]; };
-    for (let k = 0; k < 10; k++) tri([x, y, z], at(k), at(k + 1), col);
-  };
-  return { tris, tri, quad, loft, box, disc, star };
-}
-
-// Flat normals for the light, and averaged ones so the ink line stays closed round the corners.
-function bake({ tris }) {
-  const round = new Map(), key = (p) => p.map((v) => Math.round(v * 500)).join();
-  const faces = tris.map(([a, b, c, col]) => {
-    const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]);
-    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
-    const l = Math.hypot(...n) || 1;
-    const unit = n.map((v) => v / l);
-    for (const p of [a, b, c]) { const s = round.get(key(p)) || [0, 0, 0]; unit.forEach((v, i) => { s[i] += v; }); round.set(key(p), s); }
-    return { p: [a, b, c], unit, col };
-  });
-  const out = [];
-  for (const { p, unit, col } of faces) for (const v of p) {
-    const s = round.get(key(v)), l = Math.hypot(...s) || 1;
-    out.push(...v, ...unit, s[0] / l, s[1] / l, s[2] / l, ...col);
-  }
-  return new Float32Array(out);
-}
-
-// --- aircraft -----------------------------------------------------------------------------------------------------
+export { FLOATS };
 const C = Object.fromEntries(Object.entries({
-  zero: '#d9d3bd', kate: '#55704c', val: '#c9c4ae', cowl: '#26262b', glass: '#7fa3ad', sun: '#c22a22', us: '#54789a', usLow: '#54789a', olive: '#6b6b46',
-  star: '#f6f1e2', blue: '#17305c', dark: '#2b2f36', wood: '#cfa468', woodDark: '#b98a50', steel: '#93a3ab', steelJ: '#8a9692', deckUs: '#6f91a6', white: '#f3ecd9',
+  sun: '#c22a22', dark: '#2b2f36', wood: '#cfa468', wood2: '#a97c46', steelUs: '#8d9fa9', steelJ: '#88948f', deckUs: '#5f8298', deckUs2: '#466679', linoleum: '#9a7a55', white: '#f3ecd9', boat: '#d8cdb0',
+  wall: '#e9dcc0', roof: '#8e5a48', tank: '#e8e6da', tree: '#3f5a3a', tree2: '#56743f', sandbag: '#b79d6c',
 }).map(([k, v]) => [k, rgb(v)]));
+// The shader draws planks on a colour marked this way: seams along the deck for Japan, across it for America.
+const planks = ([r, g, b], across) => [r + (across ? 6 : 4), g, b];
 
-const mirror = (points) => [...points, ...points.slice(0).reverse().filter(([x]) => x > 1e-6).map(([x, z]) => [-x, z])];
-// Half outline given from the nose back on the +x side; made whole and turned anticlockwise.
-const whole = (half) => mirror(half);
-
-function plane({ span = 1.9, long = 1.5, chord = 0.46, tip = 0.24, sweep = 0.06, body = 0.2, col, cowl = C.dark, side, gear = false, engines = 0, tail = 0.72, glass = 0.5, float = false }) {
-  const m = shape(), nose = long * 0.44, end = -long * 0.56, wz = nose - long * 0.27;
-  const cut = (r, z) => [[r * 0.72, z, -r * 0.72], [r, z, 0], [r * 0.72, z, r * 0.78], [0, z, r], [-r * 0.72, z, r * 0.78], [-r, z, 0], [-r * 0.72, z, -r * 0.72]].map(([x, zz, y]) => [x, y, zz]);
-  const rings = [[body * 0.72, nose, cowl], [body, nose - 0.1, cowl], [body, nose - long * 0.2, cowl], [body * 0.98, nose - long * 0.21, col], [body * 0.9, wz - chord * 0.6, col], [body * 0.3, end, col]];
-  rings.slice(1).forEach(([r, z, c], i) => {
-    const a = cut(rings[i][0], rings[i][1]), b = cut(r, z);
-    a.forEach((p, k) => { const j = (k + 1) % a.length; m.quad(p, a[j], b[j], b[k], c); });
+// A hull from stations, bow to stern: [z at the water, z at the deck, half width at the water, half width at the deck, deck height].
+function hull(m, stations, col, deck) {
+  m.soft(() => {
+    for (const s of [1, -1]) for (let i = 1; i < stations.length; i++) {
+      const [a, b] = [stations[i - 1], stations[i]], low = (q) => [s * q[2], -0.3, q[0]], high = (q) => [s * q[3], q[4], q[1]];
+      if (s > 0) m.quad(high(a), low(a), low(b), high(b), col); else m.quad(high(b), low(b), low(a), high(a), col);
+    }
   });
-  const front = cut(rings[0][0], nose);
-  for (let k = 1; k < front.length - 1; k++) m.tri(front[0], front[k + 1], front[k], C.dark);
-  const wing = whole([[0, wz + chord * 0.55], [body, wz + chord * 0.55], [span * 0.42, wz + chord * 0.55 - sweep], [span * 0.5, wz + chord * 0.2 - sweep], [span * 0.5, wz + chord * 0.2 - sweep - tip * 0.7], [span * 0.42, wz - chord * 0.35 - sweep * 0.4], [body, wz - chord * 0.5], [0, wz - chord * 0.5]]);
-  const ccw = [...wing].reverse();
-  m.loft(ccw, -0.07, ccw, 0.0, col);
-  const tz = end + 0.08, stab = whole([[0, tz + 0.2], [span * 0.17, tz + 0.12], [span * 0.19, tz - 0.02], [0, tz - 0.04]]).reverse();
-  m.loft(stab, 0.03, stab, 0.075, col);
-  m.box(0, 0.04, tz + 0.03, 0.05, tail * 0.42, 0.2, col);
-  m.box(0, body * 0.75, wz - long * 0.02, body * 0.95, body * 0.62, long * glass * 0.55, C.glass);
-  const mx = span * 0.33, mz = wz + 0.02, r = chord * 0.36;
-  for (const s of [-1, 1]) {
-    if (side === 'japan') m.disc(s * mx, 0.012, mz, r, C.sun, 10);
-    else { m.disc(s * mx, 0.012, mz, r, C.blue, 10); m.star(s * mx, 0.024, mz, r * 0.94, C.star); }
-    if (gear) m.box(s * span * 0.17, -0.3, wz + 0.1, 0.08, 0.24, 0.22, col);
-    if (float) m.box(s * span * 0.16, -0.36, wz, 0.12, 0.14, long * 0.8, col);
-    for (let e = 0; e < engines / 2; e++) m.box(s * span * (engines === 2 ? 0.17 : 0.15 + e * 0.15), -0.11, wz + chord * 0.5, 0.17, 0.17, 0.42, C.dark);
-  }
-  return bake(m);
+  for (let i = 1; i < stations.length; i++) { const [a, b] = [stations[i - 1], stations[i]]; m.quad([-a[3], a[4], a[1]], [a[3], a[4], a[1]], [b[3], b[4], b[1]], [-b[3], b[4], b[1]], deck); }
+  const e = stations[stations.length - 1]; m.quad([-e[3], e[4], e[1]], [e[3], e[4], e[1]], [e[2], -0.3, e[0]], [-e[2], -0.3, e[0]], col);
 }
+const gun = (m, x, y, z, turn, long = 0.3, thick = 0.035) => {
+  const c = Math.cos(turn), s = Math.sin(turn), at = (side, up, out) => [x + side * c + out * s * 0.85, y + up + out * 0.45, z - side * s + out * c * 0.85];
+  for (const [p, q] of [[-1, 1]]) { m.quad(at(p * thick, thick, 0), at(q * thick, thick, 0), at(q * thick, thick, long), at(p * thick, thick, long), C.dark); m.quad(at(q * thick, 0, 0), at(p * thick, 0, 0), at(p * thick, 0, long), at(q * thick, 0, long), C.dark); }
+};
 
-// --- ships --------------------------------------------------------------------------------------------------------
-// A hull: pointed bow, narrow stern, flared a little towards the deck.
-const hullLine = (l, w, k = 1) => whole([[0, l * 0.5], [w * 0.2 * k, l * 0.42], [w * 0.42, l * 0.27], [w * 0.5, l * 0.05], [w * 0.48, -l * 0.28], [w * 0.32, -l * 0.47], [0, -l * 0.5]]).reverse();
-
-function carrier({ l = 11, w = 1.7, side, island = 1, islandZ = 0.12, big = false, square = false }) {
-  const m = shape(), jp = side === 'japan', grey = jp ? C.steelJ : C.steel;
-  m.loft(hullLine(l * 0.95, w * 0.72), 0, hullLine(l * 0.98, w * 0.86), 0.62, grey);
-  // The hangar walls, set in from the deck edge.
-  m.box(0, 0.62, -l * 0.03, w * 0.8, 0.42, l * 0.74, jp ? rgb('#98a29c') : rgb('#7d929f'));
-  const f = l * 0.485, a = -l * 0.485, half = square ? [[0, f], [w * 0.4, f], [w * 0.5, l * 0.34], [w * 0.5, a + 0.5], [w * 0.42, a], [0, a]] : [[0, f], [w * 0.3, f], [w * 0.5, l * 0.3], [w * 0.5, a + 0.7], [w * 0.4, a], [0, a]];
-  const deck = whole(half).reverse(), y = 1.16;
-  m.loft(deck, 1.02, deck, y, grey, jp ? C.wood : C.deckUs);
-  // Planks, centre line, lifts.
-  for (let i = -5; i <= 4; i++) if (i % 2) m.quad(...[[-w * 0.49, i * l * 0.085], [-w * 0.49, (i + 1) * l * 0.085], [w * 0.49, (i + 1) * l * 0.085], [w * 0.49, i * l * 0.085]].map(([x, z]) => [x, y + 0.006, z < a + 0.75 ? a + 0.75 : z > l * 0.3 ? l * 0.3 : z]), jp ? C.woodDark : rgb('#547186'));
-  for (let i = -8; i <= 6; i++) m.box(0, y + 0.006, i * l * 0.055, 0.07, 0.012, l * 0.032, C.white);
-  for (const z of [0.27, 0, -0.3]) m.box(0, y + 0.004, z * l, w * 0.42, 0.01, w * 0.42, jp ? rgb('#a97c46') : rgb('#4b667a'));
+function carrier({ l = 11, w = 1.7, side, island = 1, islandZ = 0.12, square = false, funnels = 1, gunhouses = false }) {
+  const m = shape(), jp = side === 'japan', grey = jp ? C.steelJ : C.steelUs, y = 1.16;
+  hull(m, [[0.45, 0.5, 0.0, 0.03, 0.8], [0.4, 0.44, 0.08, 0.2, 0.72], [0.31, 0.33, 0.24, 0.32, 0.66], [0.16, 0.16, 0.38, 0.4, 0.64], [-0.2, -0.2, 0.4, 0.41, 0.64], [-0.36, -0.37, 0.32, 0.38, 0.64], [-0.455, -0.475, 0.12, 0.28, 0.64]].map(([a, b, c, d, h]) => [a * l, b * l, c * w, d * w, h]), grey, jp ? C.linoleum : C.deckUs2);
+  // The hangar, set in from the edge of the deck, with its shutters.
+  const hall = jp ? rgb('#a3aca5') : rgb('#74899a');
+  m.box(0, 0.62, -l * 0.03, w * 0.76, 0.42, l * 0.7, hall);
+  for (let i = -6; i <= 5; i++) for (const s of [-1, 1]) m.box(s * w * 0.385, 0.7, (i + 0.5) * l * 0.055 - l * 0.03, 0.02, 0.26, l * 0.034, i % 3 ? rgb(jp ? '#7d8882' : '#5d7284') : C.dark);
+  const f = l * 0.485, a = -l * 0.485, half = square ? [[0, f], [w * 0.4, f], [w * 0.5, l * 0.36], [w * 0.5, a + 0.5], [w * 0.42, a], [0, a]] : [[0, f], [w * 0.26, f], [w * 0.38, l * 0.41], [w * 0.5, l * 0.28], [w * 0.5, a + 0.8], [w * 0.4, a], [0, a]];
+  const whole = [...half, ...half.slice().reverse().filter(([x]) => x > 1e-6).map(([x, z]) => [-x, z])].reverse();
+  m.loft(whole, 1.04, whole, y, grey, planks(jp ? C.wood : C.deckUs, !jp));
+  // Posts that hold up the two ends of the flight deck.
+  for (const [z, x] of [[0.455, 0.12], [0.42, 0.2], [0.385, 0.26], [-0.43, 0.3], [-0.465, 0.28]]) for (const s of [-1, 1]) m.box(s * x * w, 0.6, z * l, 0.06, 0.46, 0.06, grey);
+  const mark = (x, z, wide, long, col, up = 0.008) => m.quad([x - wide / 2, y + up, z - long / 2], [x - wide / 2, y + up, z + long / 2], [x + wide / 2, y + up, z + long / 2], [x + wide / 2, y + up, z - long / 2], col);
+  for (let i = -8; i <= 6; i++) mark(0, i * l * 0.055, 0.06, l * 0.032, C.white);
+  for (const z of [0.27, 0, -0.3]) { mark(0, z * l, w * 0.46, w * 0.46, C.dark, 0.006); mark(0, z * l, w * 0.42, w * 0.42, jp ? C.wood2 : C.deckUs2, 0.01); }
+  for (let i = 0; i < 6; i++) mark(0, -l * (0.2 + i * 0.035), w * 0.86, 0.025, jp ? C.dark : C.white, 0.014);
+  if (jp) { m.disc(0, y + 0.012, l * 0.385, w * 0.27, C.white, 20); m.disc(0, y + 0.018, l * 0.385, w * 0.245, C.sun, 20); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) mark(s * w * (0.16 + i * 0.08), a + 0.35, w * 0.075, 0.5, i % 2 ? C.white : C.sun); }
+  // Gun tubs along both sides.
+  for (const s of [-1, 1]) for (const z of [0.3, 0.22, -0.16, -0.24, -0.34]) { m.drum(s * w * 0.52, 0.72, z * l, 0.1, 0.2, grey, C.dark, 7, 0.17); for (const e of [-0.05, 0.05]) gun(m, s * w * 0.53, 0.93, z * l + e, s * 1.35, 0.3, 0.018); }
+  for (const s of [-1, 1]) for (const z of [0.1, -0.06]) m.plate(s * w * 0.46, 0.07, [[z * l + 0.34, 0.6], [z * l + 0.26, 0.46], [z * l - 0.26, 0.46], [z * l - 0.32, 0.6]], C.boat);
   if (jp) {
-    m.disc(0, y + 0.03, l * 0.385, w * 0.27, C.sun, 20);
-    m.box(island * w * 0.5, 0.95, l * islandZ, 0.34, 0.86, 0.8, grey); m.box(island * w * 0.5, 1.8, l * islandZ + 0.08, 0.42, 0.16, 0.5, C.white);
-    m.box(island * w * 0.5, 1.96, l * islandZ, 0.06, 0.5, 0.06, C.dark);
-    // Funnels bend out over the starboard side and down.
-    m.box(-w * 0.62, 0.72, l * 0.03, 0.36, 0.3, 1.1, C.dark);
+    const x = island * w * 0.5, z = l * islandZ;
+    m.box(x, 0.86, z, 0.36, 0.84, 0.86, grey); m.box(x, 1.7, z + 0.08, 0.44, 0.18, 0.56, C.white); m.box(x, 1.74, z + 0.09, 0.46, 0.08, 0.54, C.dark); m.box(x, 1.88, z + 0.02, 0.3, 0.16, 0.36, grey);
+    for (const e of [0, 0.16]) m.box(x, 2.0, z - 0.12 - e, 0.035, 0.62 - e, 0.035, C.dark); m.box(x, 2.36, z - 0.14, 0.42, 0.03, 0.03, C.dark);
+    for (let i = 0; i < 4; i++) m.box(x + (island * 0.2), 0.95 + i * 0.16, z, 0.03, 0.06, 0.88, i % 2 ? grey : C.sandbag);
+    // Funnels bend out over the starboard side and down to the sea.
+    for (let i = 0; i < funnels; i++) { const fz = l * (0.05 - i * 0.12), at = (q, r) => Array.from({ length: 8 }, (_, k) => { const b = (k / 8) * Math.PI * 2; return [-w * 0.42 - Math.sin(q) * 0.42 + Math.cos(b) * r * Math.cos(q) * -1, 0.92 - (1 - Math.cos(q)) * 0.3 + Math.cos(b) * r * Math.sin(q), fz + Math.sin(b) * r * 1.35]; }); m.soft(() => { for (let q = 0; q < 3; q++) { const p = at(1.5708 - 0.9 + q * 0.5, 0.17), n = at(1.5708 - 0.4 + q * 0.5, 0.17); for (let k = 0; k < 8; k++) { const j = (k + 1) % 8; m.quad(p[k], p[j], n[j], n[k], q === 2 ? C.dark : grey); m.quad(p[j], p[k], n[k], n[j], C.dark); } } }); }
   } else {
     const x = -w * 0.42;
-    m.box(x, y, 0.35, 0.36, 0.7, 2.5, grey); m.box(x, y + 0.7, 1.1, 0.34, 0.45, 0.7, grey); m.box(x, y + 0.7, -0.1, 0.34, 0.75, 1.15, grey, C.dark);
-    m.box(x, y + 1.1, 0.95, 0.07, 0.95, 0.07, C.dark);
+    m.box(x, y, 0.35, 0.36, 0.5, 2.6, grey); m.box(x, y + 0.5, 1.15, 0.36, 0.55, 0.75, grey); m.box(x, y + 0.86, 1.18, 0.4, 0.1, 0.78, C.dark); m.box(x, y + 1.05, 1.1, 0.28, 0.2, 0.4, grey);
+    m.loft(m.ring(x, 0.0, 0.17, 8, 3.4), y + 0.5, m.ring(x, 0.0, 0.17, 8, 3.4), y + 1.45, grey, C.dark); m.loft(m.ring(x, 0, 0.18, 8, 3.4), y + 1.3, m.ring(x, 0, 0.18, 8, 3.4), y + 1.47, C.dark);
+    m.box(x, y + 1.2, 0.85, 0.05, 1.3, 0.05, C.dark); m.box(x, y + 2.1, 0.85, 0.5, 0.04, 0.04, C.dark); m.box(x, y + 2.3, 0.9, 0.3, 0.22, 0.03, C.dark); m.box(x, y + 1.0, -0.75, 0.04, 0.9, 0.04, C.dark);
+    for (const z of [1.75, -1.05]) { m.drum(x, y, z, 0.16, 0.16, grey, C.dark, 7); gun(m, x, y + 0.2, z, z > 0 ? 0.2 : 2.9, 0.34, 0.025); }
   }
-  if (big) m.box(0, 0.62, l * 0.36, w * 0.6, 0.3, 1, grey);
+  if (gunhouses) for (const s of [-1, 1]) m.box(s * w * 0.42, 0.4, -l * 0.33, 0.24, 0.2, 0.5, grey);
   return bake(m);
 }
 
-function gunship({ l, w, turrets, tower, funnels, side }) {
-  const m = shape(), jp = side === 'japan', grey = jp ? C.steelJ : C.steel, deckCol = jp ? rgb('#a88a5c') : rgb('#5b7588');
-  m.loft(hullLine(l, w * 0.78), 0, hullLine(l * 1.02, w), 0.42, grey, deckCol);
-  m.box(0, 0.42, 0, w * 0.62, 0.24, l * 0.42, grey);
-  m.box(0, 0.62, l * 0.13, w * 0.42, tower * 0.55, l * 0.09, grey); m.box(0, 0.62 + tower * 0.55, l * 0.13, w * 0.52, tower * 0.18, l * 0.07, grey, C.white);
-  m.box(0, 0.62 + tower * 0.73, l * 0.13, w * 0.24, tower * 0.34, l * 0.045, grey);
-  for (let i = 0; i < funnels; i++) m.box(0, 0.62, l * (0.03 - i * 0.1), w * 0.3, 0.52, l * 0.05, grey, C.dark);
-  m.box(0, 0.6, -l * 0.15, 0.06, 0.95, 0.06, C.dark);
+function gunship({ l, w, turrets, tower, funnels, side, pagoda = false, casemates = 0 }) {
+  const m = shape(), jp = side === 'japan', grey = jp ? C.steelJ : C.steelUs, high = 0.24 + w * 0.2, low = high * 0.78;
+  hull(m, [[0.45, 0.5, 0, 0.015, high * 1.45], [0.4, 0.43, 0.1, 0.2, high * 1.25], [0.28, 0.29, 0.3, 0.38, high * 1.06], [0.1, 0.1, 0.45, 0.48, high], [-0.15, -0.15, 0.46, 0.48, high], [-0.17, -0.17, 0.46, 0.48, low], [-0.36, -0.37, 0.34, 0.4, low], [-0.47, -0.49, 0.08, 0.2, low]].map(([a, b, c, d, h]) => [a * l, b * l, c * w, d * w, h]), grey, jp ? planks(C.linoleum) : C.deckUs2);
+  const b = high - 0.02; m.box(0, b - 0.06, 0, w * 0.6, 0.24 + w * 0.06, l * 0.34, grey);
+  const t0 = b + 0.16 + w * 0.06, tz = l * 0.13;
+  // The tower: tier on tier for a Japanese battleship, a plain bridge for the rest.
+  const tiers = pagoda ? 6 : 3; for (let i = 0; i < tiers; i++) { const u = i / tiers, wide = w * (0.5 - u * 0.26) * (i % 2 ? 0.84 : 1.08); m.box(0, t0 + u * tower * 0.82, tz - u * 0.12, wide, (tower * 0.86) / tiers, l * (0.085 - u * 0.045), i % 2 ? C.dark : grey, i % 2 ? grey : C.white); }
+  m.box(0, t0 + tower * 0.8, tz - 0.12, 0.045, tower * 0.55, 0.045, C.dark); m.box(0, t0 + tower * 1.1, tz - 0.12, w * 0.5, 0.03, 0.03, C.dark);
+  for (let i = 0; i < funnels; i++) { const fz = l * (0.02 - i * 0.105), r = w * 0.15, p = m.ring(0, fz, r, 8, 1.4), q = m.ring(0, fz - 0.06, r, 8, 1.4); m.loft(p, t0 - 0.1, q, t0 + tower * 0.5, grey); m.loft(q, t0 + tower * 0.42, q, t0 + tower * 0.52, C.dark); }
+  m.box(0, b, -l * 0.17, 0.05, tower * 0.95, 0.05, C.dark); m.box(0, b + tower * 0.7, -l * 0.17, w * 0.4, 0.03, 0.03, C.dark);
   for (const z of turrets) {
-    m.box(0, 0.42, z * l, w * 0.44, 0.24, l * 0.065, grey);
-    for (const s of [-1, 1]) m.box(s * w * 0.11, 0.54, z * l + Math.sign(z) * l * 0.065, 0.05, 0.05, l * 0.09, C.dark);
+    const base = z > 0 ? high * (z > 0.3 ? 1.08 : 1.0) : z > -0.17 ? high : low, inner = Math.abs(z) < 0.3 && turrets.some((o) => o * z > 0 && Math.abs(o) > Math.abs(z)) ? 0.16 : 0, r = w * 0.2, d = Math.sign(z);
+    m.drum(0, base - 0.05, z * l, r, 0.08 + inner, grey, grey, 8);
+    m.loft(m.ring(0, z * l, r * 1.05, 6, 1.25), base + inner, m.ring(0, z * l - d * 0.03, r * 0.8, 6, 1.2), base + inner + w * 0.2, grey);
+    for (const s of [-1, 1]) m.box(s * w * 0.075, base + inner + w * 0.09, z * l + d * (r + w * 0.22), 0.04, 0.04, w * 0.5, C.dark);
   }
+  for (let i = 0; i < casemates; i++) for (const s of [-1, 1]) gun(m, s * w * 0.44, high * 0.72, l * (0.14 - i * 0.07), s * 1.3, 0.2, 0.022);
+  for (const s of [-1, 1]) { m.plate(s * w * 0.36, 0.05, [[-l * 0.1 + 0.3, b + 0.24], [-l * 0.1 + 0.22, b + 0.1], [-l * 0.1 - 0.2, b + 0.1], [-l * 0.1 - 0.28, b + 0.24]], C.boat); m.drum(s * w * 0.36, b, l * 0.05, 0.07, 0.1, grey, C.dark, 6); gun(m, s * w * 0.38, b + 0.12, l * 0.05, s * 1.2, 0.22, 0.016); }
+  return bake(m);
+}
+
+// What stands on Midway's two islands: hangars, huts, oil tanks, a mast and the ironwood trees. Places are those of the
+// sand drawn in shaders.js. Nothing stands on a runway.
+export const TANKS = [[-3.5, 3.55], [-3.1, 3.3], [-3.62, 3.1]];
+function atoll() {
+  const m = shape();
+  const shed = (x, z, w, h, d, wall = C.wall, roof = C.roof) => { m.box(x, 0, z, w, h, d, wall); m.quad([x - w / 2 - 0.03, h, z - d / 2], [x - w / 2 - 0.03, h, z + d / 2], [x, h * 1.55, z + d / 2], [x, h * 1.55, z - d / 2], roof); m.quad([x, h * 1.55, z - d / 2], [x, h * 1.55, z + d / 2], [x + w / 2 + 0.03, h, z + d / 2], [x + w / 2 + 0.03, h, z - d / 2], roof); for (const s of [-1, 1]) { const p = [[x - w / 2, h, z + (s * d) / 2], [x + w / 2, h, z + (s * d) / 2], [x, h * 1.55, z + (s * d) / 2]]; m.tri(...(s > 0 ? p : [p[1], p[0], p[2]]), wall); } };
+  shed(-1.75, 3.3, 0.62, 0.3, 0.74); shed(-0.95, 3.45, 0.5, 0.26, 0.6); shed(-1.75, 4.45, 0.34, 0.16, 0.5); shed(-1.25, 4.6, 0.3, 0.16, 0.5); shed(-2.3, 4.85, 0.32, 0.16, 0.5, C.tank); shed(-2.85, 4.4, 0.32, 0.16, 0.5);
+  shed(2.05, 3.5, 0.44, 0.22, 0.5); shed(4.5, 4.1, 0.3, 0.16, 0.4, C.tank); shed(1.5, 4.45, 0.24, 0.14, 0.4); shed(4.15, 5.2, 0.3, 0.15, 0.36);
+  for (const [x, z] of TANKS) m.drum(x, 0, z, 0.17, 0.22, C.tank, C.white, 10);
+  m.box(-0.55, 0, 4.3, 0.035, 1.25, 0.035, C.dark); m.box(-0.55, 0.9, 4.3, 0.3, 0.025, 0.025, C.dark); m.box(3.75, 0, 3.42, 0.16, 0.5, 0.16, C.wall); m.box(3.75, 0.5, 3.42, 0.26, 0.12, 0.26, C.dark, C.roof);
+  let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (const [cx, cz, n, r] of [[-3.9, 4.35, 9, 0.5], [-2.25, 3.95, 8, 0.42], [-0.6, 5.0, 6, 0.36], [3.6, 5.45, 5, 0.3]]) for (let i = 0; i < n; i++) { const a = rand() * 6.3, q = Math.sqrt(rand()) * r, s = 0.1 + rand() * 0.08; m.drum(cx + Math.sin(a) * q, 0.04, cz + Math.cos(a) * q, s, s * 1.2, i % 2 ? C.tree : C.tree2, i % 2 ? C.tree2 : C.tree, 6, s * 0.55); }
   return bake(m);
 }
 
 export function buildModels() {
+  const planes = {};
+  for (const [name, { full, plain }] of Object.entries(buildCraft())) { planes[name] = full; planes[name + 'Far'] = plain; }
   return {
-    zero: plane({ span: 1.8, long: 1.35, col: C.zero, cowl: C.cowl, side: 'japan' }),
-    val: plane({ span: 2, long: 1.45, chord: 0.5, col: C.val, cowl: C.cowl, side: 'japan', gear: true }),
-    kate: plane({ span: 2.1, long: 1.5, chord: 0.5, col: C.kate, cowl: C.cowl, side: 'japan', glass: 0.75 }),
-    jake: plane({ span: 2.1, long: 1.6, col: C.kate, cowl: C.cowl, side: 'japan', float: true }),
-    dauntless: plane({ span: 1.9, long: 1.5, chord: 0.5, col: C.us, side: 'america' }),
-    wildcat: plane({ span: 1.7, long: 1.25, chord: 0.44, tip: 0.36, col: C.us, side: 'america', body: 0.23 }),
-    devastator: plane({ span: 2.2, long: 1.55, chord: 0.52, tip: 0.36, col: rgb('#6d8aa3'), side: 'america', glass: 0.85 }),
-    avenger: plane({ span: 2.3, long: 1.75, chord: 0.52, tip: 0.36, col: C.us, side: 'america', body: 0.25, glass: 0.7 }),
-    b26: plane({ span: 2.7, long: 2.3, chord: 0.46, col: C.olive, cowl: C.olive, side: 'america', engines: 2, body: 0.24, tail: 1, glass: 0.25 }),
-    b17: plane({ span: 3.6, long: 2.6, chord: 0.62, col: C.olive, cowl: C.olive, side: 'america', engines: 4, body: 0.23, tail: 1.2, glass: 0.25 }),
-    pby: plane({ span: 3.4, long: 2.1, chord: 0.5, tip: 0.4, col: C.us, cowl: C.us, side: 'america', engines: 2, body: 0.24, tail: 1, glass: 0.2 }),
+    ...planes,
     // Akagi and Hiryū carried their islands to port, Kaga and Sōryū to starboard. (+x is to port when facing +z.)
-    akagi: carrier({ l: 12, w: 1.9, side: 'japan', island: 1, islandZ: 0.03, big: true }),
-    kaga: carrier({ l: 11.6, w: 2, side: 'japan', island: -1, islandZ: 0.2, big: true }),
-    soryu: carrier({ l: 10.6, w: 1.6, side: 'japan', island: -1, islandZ: 0.2 }),
-    hiryu: carrier({ l: 10.6, w: 1.65, side: 'japan', island: 1, islandZ: 0.03 }),
+    akagi: carrier({ l: 12, w: 1.9, side: 'japan', island: 1, islandZ: 0.03, gunhouses: true }),
+    kaga: carrier({ l: 11.6, w: 2, side: 'japan', island: -1, islandZ: 0.2, gunhouses: true }),
+    soryu: carrier({ l: 10.6, w: 1.6, side: 'japan', island: -1, islandZ: 0.2, funnels: 2 }),
+    hiryu: carrier({ l: 10.6, w: 1.65, side: 'japan', island: 1, islandZ: 0.03, funnels: 2 }),
     yorktown: carrier({ l: 11.2, w: 1.95, side: 'america', square: true }),
-    battleship: gunship({ l: 9.6, w: 1.35, turrets: [0.33, 0.25, -0.24, -0.36], tower: 1.9, funnels: 2, side: 'japan' }),
-    cruiserJ: gunship({ l: 7.6, w: 0.9, turrets: [0.36, 0.3, 0.22], tower: 1.2, funnels: 1, side: 'japan' }),
-    destroyerJ: gunship({ l: 4.4, w: 0.55, turrets: [0.33, -0.28, -0.38], tower: 0.75, funnels: 2, side: 'japan' }),
-    cruiserA: gunship({ l: 6.6, w: 0.85, turrets: [0.34, 0.26, -0.32], tower: 1.25, funnels: 2, side: 'america' }),
-    destroyerA: gunship({ l: 4.2, w: 0.55, turrets: [0.35, 0.28, -0.3, -0.38], tower: 0.75, funnels: 1, side: 'america' }),
+    battleship: gunship({ l: 9.6, w: 1.35, turrets: [0.33, 0.25, -0.24, -0.36], tower: 1.9, funnels: 2, side: 'japan', pagoda: true, casemates: 5 }),
+    cruiserJ: gunship({ l: 7.6, w: 0.9, turrets: [0.36, 0.3, 0.22], tower: 1.1, funnels: 1, side: 'japan' }),
+    destroyerJ: gunship({ l: 4.4, w: 0.55, turrets: [0.33, -0.28, -0.38], tower: 0.62, funnels: 2, side: 'japan' }),
+    cruiserA: gunship({ l: 6.6, w: 0.85, turrets: [0.34, 0.26, -0.32], tower: 1.15, funnels: 2, side: 'america' }),
+    destroyerA: gunship({ l: 4.2, w: 0.55, turrets: [0.35, 0.28, -0.3, -0.38], tower: 0.62, funnels: 1, side: 'america' }),
+    atoll: atoll(),
   };
 }
