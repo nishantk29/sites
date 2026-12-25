@@ -74,67 +74,167 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .eform{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-inset);box-shadow:none}
 .pair{display:grid;gap:var(--f-s1)}
 
-/* scores */
+/* ---- the scene ----
+   Every in-game screen is the night-blue wall the ladders lean on, running straight on from the top bar, and the buttons
+   on the page under it (beside it on a laptop). Amber is the lamp: the rung you can climb, the points in the pot, and the
+   piece that climbs. */
+.tr{--tr-wall:#1F3247;--tr-rail:#8EA6C0;--tr-plank:#33506D;--tr-lamp:#F4BE50;--tr-dark:#0F2033;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;min-height:calc(100svh - var(--f-header-h))}
+.tr-stage{--f-ink:#F6F7F9;--f-line:#F6F7F9;--muted:#C6D0DB;background:var(--tr-wall);color:var(--f-ink);display:flex;flex-direction:column;gap:var(--f-s3);padding:var(--f-s2) max(var(--f-margin),calc((100% - 76rem) / 2)) var(--f-s4);min-width:0}
+.tr-ground{box-sizing:border-box;width:100%;max-width:44rem;justify-self:center;padding:var(--f-s4) var(--f-margin);display:grid;gap:var(--f-s2);align-content:center}
+.tr-ground .f-btn,.tr-more .f-btn{width:100%}
+.tr-more{box-sizing:border-box;width:100%;max-width:44rem;justify-self:center;padding:0 var(--f-margin) var(--f-s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+.tr-pair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--f-s2)}
+.tr-pair--wide{grid-auto-flow:row;grid-template-columns:minmax(0,5fr) minmax(0,3fr)}
+.tr-pair .f-btn,.tr-ground .f-btn-row .f-btn{padding-inline:var(--f-s2)}
+.tr-ground .f-btn-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--f-s2)}
+.tr-top{display:grid;gap:var(--f-s2)}
 .round{margin:0;font-size:var(--f-fs-sm);font-weight:700;color:var(--muted)}
-.scores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.score{display:grid;gap:0;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6rem;box-shadow:none}
-.score.control{background:var(--f-accent);color:var(--f-on-accent)}
-.score-name{font-weight:700;font-size:var(--f-fs-sm);overflow-wrap:anywhere}
-.score-val{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.02em}
-.score-tag{font-size:var(--f-fs-xs);font-weight:700;min-height:1em}
+.tr-line{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
+.tr-line .round{flex:none}
 .status{margin:0;font-weight:700;font-size:var(--f-fs-md)}
 
-/* the board: on phones each category is a row of five tiles; from 48rem six columns of five. The tiles are the hub's boxes: accent
-   fill, 3px ink outline, hard offset shadow. */
-.board{display:grid;gap:var(--f-s4)}
-.cat{display:grid;gap:var(--f-s2);min-width:0;align-content:start}
+/* the climber: a plain playing piece */
+.tr-pawn{position:relative;display:block;flex:none;width:18px;height:26px}
+.tr-pawn::before{content:"";position:absolute;left:3px;top:0;width:12px;height:12px;border-radius:var(--f-r-round);background:var(--tr-piece,var(--tr-lamp))}
+.tr-pawn::after{content:"";position:absolute;inset:11px 0 0;border-radius:var(--f-r-field) var(--f-r-field) 0 0;background:var(--tr-piece,var(--tr-lamp))}
+
+/* scores, five to a row */
+.scores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:var(--f-s1)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--f-s2);padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-inset);background:color-mix(in srgb,var(--f-ink) 10%,var(--tr-wall))}
+.score.control{background:var(--f-ink);color:var(--tr-dark);--tr-piece:#4F6D8F}
+.score-name{grid-column:1;font-weight:700;font-size:var(--f-fs-sm);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score-val{grid-column:1;grid-row:2;font-weight:900;font-size:var(--f-fs-lg);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.score .tr-pawn{grid-column:2;grid-row:1 / span 2}
+
+/* the board: on phones each ladder lies on its side, five rungs from easy to hard; from 48rem six ladders stand up */
+.board{display:grid;gap:var(--f-s2);flex:1;align-content:space-evenly}
+.cat{display:grid;gap:var(--f-s1);min-width:0;align-content:start}
 .cat-name{font-size:var(--f-fs-sm);line-height:1.15;letter-spacing:-.01em;text-transform:none}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s2)}
-.tile{display:flex;align-items:center;justify-content:center;min-height:var(--f-tap);padding:0;border:2px solid transparent;border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);
-  --f-ix-rest:0 2px 6px -2px;box-shadow:none;font:900 var(--f-fs-sm)/1 var(--f-ui-font);touch-action:manipulation;cursor:pointer}
+.cat .tiles{border:solid var(--tr-rail);border-width:4px 0;padding-inline:var(--f-s2);gap:var(--f-s3)}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;min-height:var(--f-tap);padding:0;border:0;border-radius:0;background:var(--tr-lamp);color:var(--tr-dark);
+  --f-ix-rest:0 2px 6px -2px;box-shadow:none;font:900 var(--f-fs-lg)/1 var(--f-ui-font);touch-action:manipulation;cursor:pointer}
 div.tile{cursor:default}
-.tile.used{background:transparent;border-style:dashed;box-shadow:none;cursor:default}
-/* rungs you cannot reach yet: the same tile, stood back */
-.tile.higher{background:color-mix(in srgb,var(--f-accent) 18%,var(--f-bg));color:var(--f-ink)}
-.pot{margin:0;font-weight:700;font-size:var(--f-fs-md)}
-.pot strong{font-size:var(--f-fs-xl);font-weight:900}
+/* climbed: the bare rung is left */
+.tile.used{background:none}
+.tile.used::before{content:"";position:absolute;inset:0 calc(50% - 3px);background:var(--tr-rail)}
+/* rungs you cannot reach yet: the same rung, in the dark */
+.tile.higher{background:var(--tr-plank);color:var(--f-ink)}
+.tr-stage .tile:focus-visible{outline-color:var(--f-ink)}
 @media (min-width:48rem){
-  .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--f-s3);row-gap:var(--f-s2)}
+  .board{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto 1fr;align-content:stretch;column-gap:var(--f-s5);row-gap:var(--f-s2)}
   /* names share one row, so the rungs line up however long a name is */
   .cat{grid-row:span 2;grid-template-rows:subgrid}
-  .tiles{grid-template-columns:1fr}
+  .cat .tiles{grid-template-columns:1fr;grid-auto-rows:1fr;border-width:0 8px;padding:var(--f-s4) 0 var(--f-s5);gap:var(--f-s3);max-height:44rem;height:100%;align-self:end;box-sizing:border-box}
   .tiles>:nth-child(1){order:5}.tiles>:nth-child(2){order:4}.tiles>:nth-child(3){order:3}.tiles>:nth-child(4){order:2}.tiles>:nth-child(5){order:1}
-  .tile{min-height:clamp(3.5rem,8vh,6rem);font-size:clamp(1.25rem,1rem + 1vw,2.25rem)}
-  .cat-name{min-height:2.4em;display:flex;align-items:flex-end;font-size:var(--f-fs-md)}
+  .tile{min-height:var(--f-tap);font-size:var(--f-fs-xl)}
+  .tile.used::before{inset:calc(50% - 5px) 0}
+  .cat-name{min-height:2.4em;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:var(--f-fs-md)}
+  .is-board .tr-stage{padding-bottom:0}
 }
-@media (min-width:48rem) and (max-height:760px){.tile{min-height:3.25rem}}
-@media (orientation:landscape) and (max-height:32rem){.board .tile{min-height:var(--f-tap);font-size:var(--f-fs-md)}.tiles{gap:var(--f-s1)}}
 
-/* clue: a big hub box */
-.clue{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--f-accent);color:var(--f-on-accent);box-shadow:none}
-.clue .muted{color:var(--f-on-accent)}
-.clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm)}
-.clue-text{margin:0;font-weight:800;font-size:clamp(1.5rem,1.1rem + 2.2vw,3rem);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
-/* the table look tints quiet buttons; on the accent card they need the page colour to stay readable */
-/* #main outranks the kit's faint secondary fill, which left these buttons dark on the blue card. */
-#main .clue .f-btn--secondary:not(:disabled){background:var(--f-bg);color:var(--f-ink)}
-.clue .f-btn--danger{background:var(--f-bg)}
-.clue .f-btn--primary{background:var(--f-bg);color:var(--f-ink)}
-.clue .status{font-size:var(--f-fs-md)}
-.answer{padding:var(--f-s3) var(--f-s4);border:var(--f-border) dashed var(--f-ink);border-radius:var(--f-r-inset);background:var(--paper-2)}
-.answer.shown{border-style:solid;box-shadow:none}
-.answer p{margin:var(--f-s1) 0 0;font-weight:900;font-size:var(--f-fs-xl);letter-spacing:-.02em}
-.buzz{min-height:min(40svh,20rem);font-size:clamp(2rem,10vw,3.5rem);font-weight:900;box-shadow:none}
+/* the question, with the ladder it stands on */
+.clue{display:grid;gap:var(--f-s4);flex:1;grid-template-rows:1fr auto;box-shadow:none}
+.clue-words{display:grid;gap:var(--f-s3);align-content:center}
+.clue-words.is-new{animation:tr-rise .28s var(--f-ease) 1 backwards}
+@keyframes tr-rise{from{opacity:0;transform:translateY(16px)}}
+.clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm);color:var(--muted)}
+.clue-text{margin:0;font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+.clue-answer{margin:0;font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--tr-lamp);animation:tr-rise .28s var(--f-ease) 1 backwards}
+.label{display:block;margin:0;font-size:var(--f-fs-sm);font-weight:700;letter-spacing:0}
+.clue-answer .label{color:var(--muted)}
+.answer{margin:0;padding:var(--f-s2) var(--f-s4);border-radius:var(--f-r-inset);background:var(--paper-2);font-weight:900;font-size:var(--f-fs-lg);line-height:1.2}
+.pot{margin:0;font-weight:700;font-size:var(--f-fs-md)}
+.pot strong{font-size:40px;line-height:1;font-weight:900;color:var(--tr-lamp)}
+.tr-climb{list-style:none;margin:0;padding:0 var(--f-s2);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--f-s3);border:solid var(--tr-rail);border-width:4px 0}
+.tr-rung{display:flex;align-items:center;justify-content:center;gap:var(--f-s1);min-height:var(--f-tap);background:var(--tr-plank);font-weight:900;font-size:var(--f-fs-lg);line-height:1}
+.tr-rung.is-now{background:var(--f-ink);color:var(--tr-dark);--tr-piece:#4F6D8F}
+.tr-rung.is-won{background:var(--tr-lamp);color:var(--tr-dark);--tr-piece:var(--tr-dark)}
+.buzz{min-height:min(40svh,20rem);font-size:40px;font-weight:900;box-shadow:none}
+#main .buzz{min-height:min(34svh,20rem)}
+#main .buzz:not(:disabled){background:var(--tr-lamp);color:var(--tr-dark)}
 .buzz:disabled{box-shadow:none}
-.buzzers{display:grid;gap:var(--f-s2)}
-.wager{display:grid;gap:var(--f-s2)}
-.clue .wager label{color:var(--f-on-accent)}
-.ranks li{display:flex;justify-content:space-between;gap:var(--f-s3);padding:var(--f-s3) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--paper-2);font-size:var(--f-fs-lg)}
-.tools{border:0;border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
-.tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
+.buzzers{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s2)}
+
+/* a ladder of names: who is playing, and the final scores with the winner on the top rung */
+.tr-ladder{list-style:none;margin:0;padding:var(--f-s3) 0;display:grid;gap:var(--f-s2);border:solid var(--tr-rail);border-width:0 8px}
+.tr-ladder li{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;padding:0 var(--f-s2) 0 var(--f-s4);background:var(--tr-plank);font-size:var(--f-fs-md);font-weight:700}
+.tr-ladder .is-bare{min-height:52px;background:none;position:relative}
+.tr-ladder .is-bare::before{content:"";position:absolute;inset:calc(50% - 5px) 0;background:var(--tr-rail)}
+.tr-ladder .pname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr-stage select{flex:none;background:var(--tr-wall);border-color:var(--tr-rail)}
+.tr-stage input{background:#fff;color:var(--tr-dark);border-color:#fff}
+.tr-stage input::placeholder{color:#394656;opacity:1}
+#main .tr-stage .f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 16%,var(--tr-wall));color:var(--f-ink)}
+#main .tr-stage .tr-ladder .f-btn{min-height:44px;background:none}
+.ranks li{justify-content:space-between;gap:var(--f-s3);padding-inline:var(--f-s4);font-size:var(--f-fs-lg);animation:tr-rise .28s var(--f-ease) 1 backwards}
+/* the winner steps up last */
+.ranks .is-top{animation-delay:.12s;min-height:72px;background:var(--tr-lamp);color:var(--tr-dark);font-size:28px;font-weight:900}
+.tr-final{display:grid;gap:var(--f-s1)}
+.tr-final .clue-text{font-size:40px;line-height:1.05;font-weight:900}
+.is-over .tr-stage{justify-content:center;gap:var(--f-s4)}
+.tr-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
+.is-setup{grid-template-rows:auto 1fr}
+.is-setup .tr-stage{padding-top:var(--f-s4)}
+.is-setup .tr-ground{align-content:start}
+/* Start stays on the screen however long the list of players gets */
+.tr-start{position:sticky;bottom:0;z-index:1;padding-block:var(--f-s2);background:var(--f-bg)}
+
+.tools{border:0;border-radius:var(--f-r-inset);box-shadow:none}
+.tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-size:var(--f-fs-sm);font-weight:700;cursor:pointer}
+.tools[open]{grid-column:1 / -1}
 .tools .stack{padding-bottom:var(--f-s3)}
+.tools .rm-prefs{border:0;margin:0;padding:0 0 var(--f-s3)}
 .adjust{display:flex;gap:var(--f-s2);flex-wrap:wrap}
 .adjust input{flex:1 1 6rem;min-width:0}
+
+@media (orientation:portrait) and (max-height:36rem){
+  .tr-stage{gap:var(--f-s2);padding-block:var(--f-s1) var(--f-s2)}
+  .cat .tiles,.tr-climb{border-width:3px 0}
+  .tr-ground{padding-block:var(--f-s2)}
+}
+@media (orientation:portrait) and (min-height:40rem){.clue-words:not(.is-long) .clue-text{font-size:40px;line-height:1.05}}
+/* a tablet or a laptop: the question at twice the size, its ladder standing beside it */
+@media (min-width:48rem){
+  .tr-stage{gap:var(--f-s4);padding-top:var(--f-s4)}
+  .score{padding:var(--f-s2) var(--f-s3)}
+  .score-name{font-size:var(--f-fs-md)}
+  .score-val{font-size:var(--f-fs-xl)}
+  .scores{grid-template-columns:repeat(var(--n,4),minmax(0,14rem))}
+  .status,.pot,.clue-meta{font-size:var(--f-fs-lg)}
+  .clue{grid-template-rows:1fr;grid-template-columns:minmax(0,1fr) 8rem;gap:var(--f-s6);align-content:stretch}
+  .clue-words{gap:var(--f-s4)}
+  .clue-text,.clue-answer{font-size:40px;line-height:1.1}
+  .tr-climb{grid-template-columns:1fr;grid-auto-rows:1fr;border-width:0 8px;padding:var(--f-s4) 0;max-height:32rem;width:100%;align-self:end;height:100%;box-sizing:border-box;margin-bottom:calc(var(--f-s4) * -1)}
+  .tr-rung{font-size:var(--f-fs-xl)}
+  .tr-rung:nth-child(1){order:5}.tr-rung:nth-child(2){order:4}.tr-rung:nth-child(3){order:3}.tr-rung:nth-child(4){order:2}.tr-rung:nth-child(5){order:1}
+  .tr-ladder{gap:var(--f-s3)}
+  .tr-ladder li{min-height:64px;font-size:var(--f-fs-lg)}
+  /* the winner steps up last */
+.ranks .is-top{animation-delay:.12s;min-height:96px;font-size:40px}
+  .tr-final .clue-text{font-size:64px}
+}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .tr{grid-template-rows:1fr auto}
+  .tr:not(.is-board):not(.role-screen){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .tr:not(.is-board):not(.role-screen) .tr-stage{grid-row:1 / span 2;padding-inline:var(--f-s6)}
+  .tr:not(.is-board):not(.role-screen):not(:has(.tr-ground)) .tr-more{grid-row:2}
+  .is-setup .tr-ground{align-content:center}
+}
+/* the TV uses the whole screen */
+@media (min-width:60rem){.role-screen .tr-stage{padding-inline:var(--f-s7)}.role-screen .clue{grid-template-columns:minmax(0,1fr) 12rem}}
+@media (min-width:48rem) and (min-height:44rem){
+  .clue-words:not(.is-long) .clue-text{font-size:64px;line-height:1.05}
+}
+@media (orientation:landscape) and (max-height:36rem){
+  .tr:not(.is-board):not(.role-screen) .tr-stage{padding-inline:var(--f-margin)}
+  .tr-stage{padding-block:var(--f-s1)}
+  .clue{gap:var(--f-s3);grid-template-rows:1fr;grid-template-columns:minmax(0,1fr) 4rem}
+  .clue-text,.clue-answer{font-size:22px}
+  .cat .tiles,.tr-climb{padding-block:var(--f-s1);gap:var(--f-s1)}
+  .tr-rung{min-height:28px;font-size:var(--f-fs-md)}
+  .tr-climb{margin-bottom:0}
+}
 
 /* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
 button.tile{transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
@@ -142,14 +242,14 @@ button.tile{transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
 button.tile:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) rgb(0 0 0 / .36);transition-duration:var(--f-press)}
 @media (prefers-reduced-motion:reduce){button.tile{transition:none}button.tile:active{transform:none}}
 /* Animations off on this phone (Phone settings) */
+@media (prefers-reduced-motion:reduce){.tr *{animation:none!important}}
+[data-fx="off"] .tr *{animation:none!important}
 [data-fx="off"] button.tile{transition:none}
 [data-fx="off"] button.tile:hover,[data-fx="off"] button.tile:active{transform:none}
 
 /* the TV screen: bigger type, nothing to tap */
 /* The TV is read from a sofa, so everything on it is drawn a third larger on a big screen. */
-@media (min-width:100rem) and (min-height:50rem){html[data-tv] .f-wrap > *{zoom:1.35}}
-.role-screen .scores{gap:var(--f-s3)}
-.role-screen .score-val{font-size:var(--f-fs-xl)}
+@media (min-width:100rem) and (min-height:50rem){html[data-tv] .f-wrap > *,html[data-tv] .tr-stage > *{zoom:1.35}}
 
 /* The table look: Top Rung wears a slate blue at the top and the foot (table.css). */
 body.f-std{--f-band:#1F3247}
