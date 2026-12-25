@@ -33,7 +33,7 @@
 :lang(ur) :is(h1, h2, h3, p, li, .go) { line-height: 2.1; }
 :lang(de) :is(.prose, .chapter) { hyphens: auto; }
 /* A translated name leaves the English name's lettering behind (site.mjs). */
-h2.i18n-name.i18n-name { font-family: "Young Serif", serif; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
+h2.i18n-name.i18n-name { font-family: "Shrikhand", serif; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
 /* The homepage's ten panels are narrow on a laptop: a long name wraps inside its own, smaller where words run long. */
 .jump span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
 @media (min-width: 900px) { :is(:lang(ru), :lang(id), :lang(sw), :lang(de), :lang(ha), :lang(fil), :lang(ta), :lang(ml)) .jump span { font-size: 15px; } }
