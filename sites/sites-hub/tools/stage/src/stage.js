@@ -35,7 +35,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * (sections.length - 1) / 2; floor.receiveShadow = true; scene.add(floor);
 
   // the canvas faces the sites' own type, so wait for it before drawing on canvases
-  await Promise.allSettled([document.fonts.load('400 40px "Young Serif"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('700 40px "Familjen Grotesk"')]);
+  await Promise.allSettled([document.fonts.load('400 40px "Shrikhand"'), document.fonts.load('600 40px "Gabarito"'), document.fonts.load('700 40px "Gabarito"')]);
 
   const items = [];
   for (const [i, el] of sections.entries()) {
