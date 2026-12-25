@@ -7,6 +7,7 @@ import { againRow, h, lobbyScreen, playerList, roomBar, roomMenu, roomsScreen, s
 import * as device from '../rooms/device.js';
 import { CATEGORIES, LIVES } from './engine.js';
 import { CLOCK_SLACK, ROOM_TIMERS, WORD_MAX, letters } from './room.js';
+import { hills, sign, road, clockRoad, paintRoad } from './scene.js';
 import { confirmSheet, mountMenu, settingsSheet } from './play.js';
 
 const SETTINGS = ['fx', 'buzz', 'sound', 'awake'];
@@ -46,10 +47,11 @@ function frame(lead, side, play = false) {
     h('div', { class: `f-pane f-pane--side${rm}` }, side));
 }
 
-function header(extra = null) {
-  return h('header', { class: 'f-header' },
-    h('p', { class: 'f-header-title' }, 'Last Letter'),
-    extra && h('div', { class: 'f-header-actions' }, extra));
+// The turn and the result: the road on one side, what to do on the other.
+function onRoad(stage, side, cls = '') {
+  return h('main', { class: `ll-road ll-room${cls}` },
+    h('div', { class: 'll-stage' }, hills(h), stage),
+    h('div', { class: 'll-panel-side' }, side));
 }
 
 function close() {
@@ -107,7 +109,7 @@ function lobby(v) {
 }
 
 function livesList(g, me) {
-  return h('ul', { class: 'lives', 'aria-label': 'Lives' },
+  return h('ul', { class: 'lives', 'aria-label': 'Lives', style: `--n:${Math.min(4, g.players.length)}` },
     g.players.map((p) => {
       const out = p.lives === 0;
       return h('li', { class: `life-row${out ? ' is-out' : ''}${p.id === g.turn ? ' is-turn' : ''}` },
@@ -135,16 +137,8 @@ function wordsLine(g) {
 }
 
 function timerBlock(v) {
-  const g = v.game;
-  const ms = left(v);
-  const secs = Math.ceil(ms / 1000);
-  view.fill = h('div', { class: 'timer-fill', style: `transform:scaleX(${ms / (g.timer * 1000)})` });
-  view.bar = h('div', {
-    class: 'timer', role: 'progressbar', 'aria-label': 'Time left in this turn',
-    'aria-valuemin': '0', 'aria-valuemax': String(g.timer), 'aria-valuenow': String(secs),
-  }, view.fill);
-  view.num = h('p', { class: 'timer-num', 'aria-hidden': 'true' }, String(secs));
-  return h('div', { class: 'timer-wrap' }, view.bar, view.num);
+  view = clockRoad(h, { seconds: v.game.timer, leftMs: left(v) });
+  return view.block;
 }
 
 function myTurn(v, g) {
@@ -245,21 +239,19 @@ function play(v) {
       roomBar(client),
       h('p', { class: 'note', role: 'status' }, eventText(g.last)),
       wordsLine(g),
-      livesList(g, me),
-      h('div', { class: 'spacer' }),
       h('div', { class: 'rm' }, againRow(client, { againLabel: 'Play again' })),
     ];
-    return [bar, frame(lead, side, true)];
+    return [onRoad([bar, livesList(g, me), lead, road(h, .5)], side, ' ll-over')];
   }
 
   const changed = shownLetter !== null && shownLetter !== g.letter;
   shownLetter = g.letter;
-  const lead = [
-    h('p', { class: 'note' }, `${g.category}, ${g.timer} seconds a turn`),
-    // With the Room sheet open, its own heading takes focus instead.
-    h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': sheet ? null : '' }, mine ? 'Your turn' : `${g.turnName}'s turn`),
-    h('div', { class: mine ? 'letter-stage mine' : 'letter-stage' }, h('p', { class: `big-letter${changed ? ' letter-in' : ''}` }, h('span', { class: 'sr-only' }, 'Letter '), g.letter)),
-  ];
+  const lead = [bar,
+    h('div', { class: 'll-turn' },
+      // With the Room sheet open, its own heading takes focus instead.
+      h('h2', { class: 'turn-line', tabindex: '-1', 'data-focus': sheet ? null : '' }, mine ? 'Your turn' : `${g.turnName}'s turn`),
+      h('p', { class: 'll-kind' }, g.category)),
+    livesList(g, me), sign(h, g.letter, changed), timerBlock(v)];
   let side;
   if (sheet) side = roomSheet(v);
   else {
@@ -271,17 +263,16 @@ function play(v) {
     side = [
       roomBar(client),
       h('p', { class: 'lede' }, lede),
-      timerBlock(v),
-      // the word box comes straight after the clock, where it can be reached before time runs out
       mine ? myTurn(v, g) : null,
       h('p', { class: 'note', role: 'status', 'aria-live': 'polite' }, eventText(g.last)),
       challengeBlock(g),
       mine ? null : errorLine(g),
       wordsLine(g),
-      livesList(g, me),
     ];
+    // The word box comes first, straight under the clock, where it can be reached before time runs out.
+    if (mine) side.unshift(...side.splice(2, 1));
   }
-  return [bar, frame(lead, side, true)];
+  return [onRoad(lead, side, mine && !sheet ? ' is-mine' : '')];
 }
 
 function stopTicker() {
@@ -296,11 +287,7 @@ function tick() {
   const g = v?.game;
   if (!showing || !g || g.status !== 'playing') return stopTicker();
   const ms = left(v);
-  if (view.fill) {
-    view.fill.style.transform = `scaleX(${ms / (g.timer * 1000)})`;
-    const secs = String(Math.ceil(ms / 1000));
-    if (view.num.textContent !== secs) { view.num.textContent = secs; view.bar.setAttribute('aria-valuenow', secs); }
-  }
+  paintRoad(view, ms, g.timer);
   // Report Time's up only once the server's slack for a late word has passed too, or the server refuses it.
   if (ms <= -CLOCK_SLACK && v.me && !v.me.waiting && (timeoutSent.seq !== g.seq || Date.now() - timeoutSent.at > 3000)) {
     if (timeoutSent.seq !== g.seq && g.turn === v.me.id) { device.buzz(200); device.beep({ freq: 330, ms: 260 }); }
@@ -339,8 +326,8 @@ function draw(root, { fresh = false } = {}) {
     }
   }
   let page;
-  if (!v) page = [header(), entry()];
-  else if (v.phase === 'lobby' || !g) { sheet = false; shownLetter = null; page = [header(), lobby(v)]; }
+  if (!v) page = [entry()];
+  else if (v.phase === 'lobby' || !g) { sheet = false; shownLetter = null; page = [lobby(v)]; }
   else page = play(v);
   root.replaceChildren(...page);
   settingsOpen?.refill?.();

@@ -339,10 +339,14 @@ const toolsSheet = (v) => `<div class="tools-scrim" data-mk="tools-scrim" data-a
 // Phones get one column. When it's this player's move the action pane comes first in the DOM, so it's on screen without
 // scrolling; side by side the grid areas keep the board on the left either way.
 function gameMain(v) {
-  const lead = `<div class="pane lead">${v.phase === 'over' ? overHero(v) : ''}${board(v)}${roundTable(v)}</div>`;
+  const table = roundTable(v);
+  // Choosing a player happens on the round table, so then the table leads the action pane and is not below the boards.
+  const picking = table.includes('can-pick') && !(v.me?.watch && !v.me.host);
+  const lead = `<div class="pane lead">${v.phase === 'over' ? overHero(v) : ''}${board(v)}${picking ? '' : table}</div>`;
   if (v.me?.watch && !v.me.host) return `<div class="duo">${lead}<div class="pane side"><section class="stage"><p class="say">You are watching this game. You’ll see what the whole table sees.</p></section>${lastReveals(v)}</div></div>`;
-  const side = `<div class="pane side">${stage(v)}${lastReveals(v)}${myCardBlock(v)}${dock(v)}</div>`;
-  return `<div class="duo${myMove(v) ? ' act-first' : ''}">${myMove(v) ? side + lead : lead + side}</div>`;
+  const side = `<div class="pane side">${picking ? table : ''}${stage(v)}${lastReveals(v)}${myCardBlock(v)}${dock(v)}</div>`;
+  const first = picking || myMove(v);
+  return `<div class="duo${first ? ' act-first' : ''}">${first ? side + lead : lead + side}</div>`;
 }
 function myMove(v) {
   const g = v.game; const me = v.me; if (!g || !me) return false;

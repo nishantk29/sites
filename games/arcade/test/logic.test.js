@@ -20,6 +20,17 @@ test('engine: the loop runs whole 1/60 s steps whatever the frame rate', () => {
   assert.ok(Math.abs(steps - 60) <= 2, `steps ${steps}`);
 });
 
+test('engine: a 60 Hz screen with uneven frames still gets exactly one step a frame, and fast screens learn how far into a step they are', () => {
+  let steps = 0, cb = null, t = 0, parts = [];
+  const make = () => createLoop({ step: () => steps++, draw: (p) => parts.push(p), raf: (f) => { cb = f; return 1; }, caf() {}, now: () => t });
+  make().start();
+  for (let i = 0; i < 120; i++) { t += 1000 / 60 + (i % 2 ? 1.2 : -1.2); const was = steps; cb(t); assert.equal(steps - was, 1, `frame ${i}`); }
+  steps = 0; t = 0; parts = []; make().start();
+  for (let i = 0; i < 120; i++) { t += 1000 / 120; cb(t); }
+  assert.ok(Math.abs(steps - 60) <= 1, `steps ${steps}`);
+  assert.ok(parts.every((p) => p >= 0 && p < 1.001) && parts.some((p) => p > 0.4 && p < 0.6));
+});
+
 test('breakwall: collisions pick the right axis; paddle angle is always upward; scoring rises with level', () => {
   const r = { x: 100, y: 100, w: 40, h: 16 };
   assert.equal(bw.ballRect({ x: 96, y: 108, r: 6 }, r), 'x');

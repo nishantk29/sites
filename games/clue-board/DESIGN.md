@@ -17,21 +17,26 @@ Also set, as the hub does: `--f-line` (ink, for the outlined buttons), `--f-dang
 
 Every page wears the standard top bar (`public/js/header.js`, docs/design-standard.md): All games, Top Rung, Help. Help opens How to play in place, so a game in progress is never lost, and `/help` is the same text as a page of its own. The 404 is the kit's template.
 
-Every screen is the kit's frame (`screen()` in `public/js/dom.js`): a lead pane (the hero, the board or the clue) and a side pane (everything you act on). On a phone they stack in that order. From 60rem wide, and on a phone held sideways, they sit side by side. The game screen puts the room bar in a row across the top, widens the frame to 88rem and gives the board three quarters of it, with the scores and the Host's tools at the right. The body's `f-std` class carries the safe-area insets.
+The rules, the question editor and the room pages use the kit's frame (`screen()` in `public/js/dom.js`): a lead pane (the hero, the board or the clue) and a side pane (everything you act on). On a phone they stack in that order. From 60rem wide, and on a phone held sideways, they sit side by side. The body's `f-std` class carries the safe-area insets.
 
 ## The pieces
 
-- **Ladders.** On phones each category is a row: its name, then five tiles from easy to hard. From 48rem it is six columns with the easy rung at the bottom. Only the next rung of a ladder is filled and tappable; higher rungs stand back; climbed ones are dashed outlines.
-- **Question card.** One big block in the accent: category, rung and points, then the question.
-- **Pot.** A large number above the two choices, Bank (primary) and Climb.
-- **Scores.** A wrapping strip. Whoever's turn it is takes the accent and says "Climbs" in words, so colour is never the only signal.
-- **Buzz button.** The one primary on a player's phone, at least 40% of the screen high.
+Every in-game screen is a scene and what to press (`scene()` in `public/js/dom.js`): the scene is the night-blue wall the ladders lean on, running straight on from the top bar, and the buttons are on the page under it, or beside it on a laptop. It is the same by day and in the dark theme. Amber is the lamp: the rung you can climb, the points in the pot, the answer.
+
+- **Ladders.** On phones each category is a ladder on its side: its name, then five rungs from easy to hard between two rails. From 48rem it is six standing ladders with the easy rung at the bottom. Only the next rung is lit and tappable; higher rungs stand in the dark; climbed ones leave the bare rung.
+- **The question.** The question is the largest thing on the screen (28 to 64px, smaller when it is long), with the ladder it belongs to beside or under it. The answer appears under it in amber.
+- **The climber.** One plain playing piece. It stands on the score of whoever's turn it is, walks to the ladder they pick and climbs it (`public/js/motion.js`, the kit's copy). Scores and the pot count up.
+- **Pot.** A large amber number above the two choices, Bank (primary) and Climb.
+- **Scores.** Up to five to a row at the top of the scene. Whoever's turn it is is filled in and holds the piece, and "Climbs" is there for a screen reader, so colour is never the only signal.
+- **Who is playing, and the end.** Players stand on the rungs of one ladder. At the end the winner is on the top rung.
+- **Buzz button.** The one primary on a player's phone, amber when it can be pressed, a third of the screen high.
+- **TV.** The scene alone, the full width of the screen.
 - **Rooms.** The code card, room bar and late-joiner note come from `packages/rooms`. Don't edit those copies.
 - **Buttons.** The kit's three looks only. One primary per screen. Sentence case.
 
 ## Motion
 
-Tiles lift 2px on hover (hover-capable pointers) and press to .97 in 120ms. One ease. Nothing loops, nothing runs over 400ms, all of it is off under `prefers-reduced-motion`. Nothing animates layout.
+Tiles lift 2px on hover (hover-capable pointers) and press to .97 in 120ms. A new question rises in once, the climber and the names glide, and numbers count up. One ease. Nothing loops, nothing runs over 400ms, all of it is off under `prefers-reduced-motion`. Nothing animates layout.
 
 ## Accessibility
 

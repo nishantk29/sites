@@ -51,3 +51,14 @@ export function screen(lead, side, { play = false, top = null, h1 = true, cls = 
     h('div', { class: 'f-pane f-pane--lead' }, top ? null : heading, lead),
     h('div', { class: 'f-pane f-pane--side' }, side));
 }
+
+// The in-game screens are a scene and what to press: the scene is the night-blue wall the ladders lean on, running straight
+// on from the top bar; the buttons are on the page below it, or beside it on a laptop. `more` is what is seldom needed.
+export function scene(stage, ground, { cls = '', more = null } = {}) {
+  return h('main', { id: 'main', class: `tr${cls ? ` ${cls}` : ''}` },
+    h('div', { class: 'tr-stage' }, h('h1', { class: 'f-sr-only' }, 'Top Rung'), stage),
+    ground ? h('div', { class: 'tr-ground' }, ground) : null,
+    more ? h('div', { class: 'tr-more' }, more) : null);
+}
+// The player climbing: a plain playing piece, drawn in the CSS.
+export const pawn = () => h('span', { class: 'tr-pawn', 'data-id': 'climber', 'aria-hidden': 'true' });

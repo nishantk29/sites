@@ -4,7 +4,7 @@ import { std, metal, mesh, clamp } from './kit.js';
 
 function blade(len, chord, twist, thick) {
   // a thin curved aerofoil that twists from root to tip
-  const nu = 10, nv = 8, pos = [], idx = [];
+  const nu = 7, nv = 6, pos = [], idx = [];
   for (const s of [1, -1]) for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
     const u = i / nu, v = j / nv, x = (u - 0.5) * chord * (1 - v * 0.15), t = thick * 4 * Math.sqrt(u) * (1 - u) * (1 - v * 0.6), cam = 0.22 * chord * 4 * u * (1 - u);
     const a = twist[0] + (twist[1] - twist[0]) * v, y = cam + s * t / 2; pos.push(x * Math.cos(a) - y * Math.sin(a), v * len, x * Math.sin(a) + y * Math.cos(a));
