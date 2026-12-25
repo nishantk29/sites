@@ -52,7 +52,7 @@ export function drawCountry(heightAt, isWet) {
   // Vineyards on the slopes below the Old Vineyards and the Pratzeberg, in rows across the slope; stacks, scrub and reeds elsewhere.
   for (const [x, z, turn, rows, long] of [[10, -4.5, 0.5, 7, 5], [-1, -19.5, 0.2, 6, 5], [-16, 17, 2.1, 7, 5], [-1, 21.5, 0.9, 6, 4], [15, -13, 1.2, 6, 4]]) {
     const cx = Math.cos(turn), cz = Math.sin(turn); blot(x, z, 4.6, 'rgba(156,128,96,.3)');
-    for (let r = 0; r < rows; r++) for (let k = 0; k < long; k++) trees.push([x + cx * (k - long / 2) * 1.5 - cz * (r - rows / 2) * 1.2, z + cz * (k - long / 2) * 1.5 + cx * (r - rows / 2) * 1.2, 0.95, SORT.vine]);
+    for (let r = 0; r < rows; r++) for (let k = 0; k < long; k++) trees.push([x + cx * (k - long / 2) * 1.5 - cz * (r - rows / 2) * 1.2, z + cz * (k - long / 2) * 1.5 + cx * (r - rows / 2) * 1.2, 0.56 + rand() * 0.16, SORT.vine]);
   }
   const dry = (n, size, sort) => { for (let i = 0; i < n; i++) { const x = rand() * 130 - 72, z = rand() * 126 - 56; if (!isWet(x, z)) trees.push([x, z, size * (0.8 + rand() * 0.5), sort]); } };
   dry(46, 1.05, SORT.hay); dry(420, 0.75, SORT.scrub);

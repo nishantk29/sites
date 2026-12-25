@@ -30,7 +30,7 @@ const LIGHT = [
 // How white the fields are with frost. It goes as the sun gets up, and stays in the shade.
 const FROST = [[7, 1], [9.2, 0.95], [10.5, 0.6], [12, 0.38], [15, 0.34], [16, 0.5], [16.6, 0.75]];
 // The top of the mist in metres, and its thickness. It fills the valleys at dawn and is gone by eleven.
-const MIST = [[7, 246, 0.8], [8.6, 244, 0.5], [9.05, 238, 0.8], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
+const MIST = [[7, 248, 0.8], [7.8, 246, 0.6], [8.1, 240, 0.34], [8.75, 238, 0.36], [9.05, 238, 0.7], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
 const mixAt = (table, h) => {
   let i = 0;
   while (i < table.length - 2 && table[i + 1][0] <= h) i++;
@@ -241,7 +241,7 @@ function build(gl, canvas, army, img, redraw) {
   const troops = mountTroops(gl, { program, army, extras, heightAt, isWet, fires, taken: at, duration: DURATION });
   const air = weather({ fires, chimneys, heightAt });
   // Frost lies on the fields until boots break it: for each patch of ground, when that was and how thoroughly.
-  const TREAD = 400, tread = gl.createTexture();
+  const TREAD = 250, tread = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tread); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, TREAD, TREAD, 0, gl.RG, gl.UNSIGNED_BYTE, trodden(army, DURATION, TREAD)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
@@ -299,7 +299,7 @@ function build(gl, canvas, army, img, redraw) {
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
     const open = HOLES.filter(([h]) => hour > h).map(([h, x, z, r]) => [x, z, r * Math.min(1, (hour - h) / 0.12) + 0.6]);
-    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick]); air.crows(birds, clock); letter(viewProj, eye, away);
+    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock); letter(viewProj, eye, away);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, rough); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);

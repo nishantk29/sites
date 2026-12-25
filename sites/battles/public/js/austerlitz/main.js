@@ -23,16 +23,16 @@ const art = {
 // Where the camera stands in each chapter. At the great moments it comes down among the men and looks where they looked:
 // up at the heights with the rising sun behind them, and south over the ice into the setting one.
 const shots = [
-  { x: -8, z: 22, dist: 27, yaw: -2.0, pitch: 0.25, to: { x: -11, z: 7, dist: 62, yaw: -2.25, pitch: 0.34 } },
-  { x: -41, z: 41, dist: 31, yaw: 0.4, pitch: 0.3, to: { x: -39.5, z: 34, dist: 40, yaw: 0.1, pitch: 0.34 } },
-  { x: -7, z: 4, dist: 34, yaw: -1.75, pitch: 0.24 },
-  { x: -3, z: 6, dist: 28, yaw: -1.5, pitch: 0.27, to: { x: 0, z: 5, dist: 34, yaw: -0.95, pitch: 0.32 } },
-  { x: 9, z: -16, dist: 46, yaw: -0.85, pitch: 0.34, to: { x: 9, z: -11.5, dist: 27, yaw: -0.45, pitch: 0.25 } },
-  { x: -18, z: 24, dist: 40, yaw: -3.55, pitch: 0.32, to: { x: -27, z: 29, dist: 46, yaw: -3.35, pitch: 0.34 } },
-  { x: -29, z: 50, dist: 36, yaw: -3.75, pitch: 0.24, to: { x: -34, z: 55, dist: 29, yaw: -3.6, pitch: 0.24 } },
-  { x: -22, z: 38, dist: 44, yaw: -3.9, pitch: 0.25, to: { x: -20, z: 36, dist: 60, yaw: -3.95, pitch: 0.28 } },
+  { x: -9, z: 27, dist: 25, yaw: -1.25, pitch: 0.24, to: { x: -12, z: 8, dist: 54, yaw: -2.1, pitch: 0.36 } },
+  { x: -42, z: 41, dist: 23, yaw: 0.8, pitch: 0.28, to: { x: -42, z: 36.5, dist: 32, yaw: 0.35, pitch: 0.34 } },
+  { x: -7, z: 5, dist: 30, yaw: -1.7, pitch: 0.26 },
+  { x: -4, z: 9, dist: 24, yaw: -1.4, pitch: 0.28, to: { x: -2, z: 8, dist: 27, yaw: -0.4, pitch: 0.32 } },
+  { x: 11, z: -16, dist: 42, yaw: 0.1, pitch: 0.34, to: { x: 11, z: -11.5, dist: 23, yaw: 0.75, pitch: 0.26 } },
+  { x: -17, z: 24, dist: 34, yaw: -3.6, pitch: 0.32, to: { x: -26, z: 28, dist: 40, yaw: -3.35, pitch: 0.34 } },
+  { x: -29, z: 51, dist: 32, yaw: -3.75, pitch: 0.25, to: { x: -34, z: 54, dist: 27, yaw: -3.6, pitch: 0.25 } },
+  { x: -13, z: 33, dist: 24, yaw: -3.8, pitch: 0.22, to: { x: -18, z: 35, dist: 44, yaw: -3.95, pitch: 0.26 } },
 ];
-const whole = { x: -8, z: 8, dist: 105, yaw: -2.1, pitch: 0.42 };
+const whole = { x: -9, z: 18, dist: 95, yaw: -1.4, pitch: 0.4 };
 
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, closest: 18, lowest: 0.17 });

@@ -53,7 +53,7 @@ void man(int j){
       vec2 e=vec2(-.17,0.), h=vec2(-.19,0.); h=vec2(h.x*cos(r.y),h.x*sin(r.y)); vec2 k=e+h; k=vec2(k.x*cos(r.x)-k.y*sin(r.x),k.x*sin(r.x)+k.y*cos(r.x));
       p.yz+=mix(vec2(.79,0.)+k,vec2(.12,.1),fell); p.z+=.06*own.z;
     }
-    if(j==11){ float k=clamp((p.z+.19)/.86,0.,1.); p.x+=sin(k*6.5-tick*4.6-at.x)*.085*k; p.y-=k*k*.10*(1.-.5*min(1.,g)); p.z-=k*.05; n.z+=cos(k*6.5-tick*4.6-at.x)*.6*k; }
+    if(j==11){ float k=clamp((p.z+.19)/.86,0.,1.); p.z=mix(p.z,-.19+(p.z+.19)*.45,fell); p.x+=sin(k*6.5-tick*4.6-at.x)*.085*k; p.y-=k*k*.10*(1.-.5*min(1.,g)); p.z-=k*.05; n.z+=cos(k*6.5-tick*4.6-at.x)*.6*k; }
     if(j==1){ float a=(sin(tick*.45+luck*40.)*.5*(1.-min(1.,g*2.))-.16*aim)*up; turn(a); if(trade==1) tip(.84,0.,-.35); }
     float lean=-.05*g-.13*max(0.,g-.8)-.20*thrust+.10*own.z+(luck-.5)*.05; if(trade==5) lean-=.35*thrust; if(trade==1) lean-=.10;
     lean=mix(lean,.12,fell); tip(.47,0.,lean);
@@ -111,5 +111,5 @@ void main(){
   c+=glow*.16*pow(max(dot(-V,toSun),0.),4.)*smoothstep(.5,1.,1.-abs(dot(n,V)))*look.x;
   c=mix(c,vec3(.84,.79,.68)*mix(shadeTint,sunTint,look.x),look.y);
   float far=clamp((length(eye-pos)-reach)/(reach*2.2),0.,.55); c=mix(c,aglow(haze,pos),far);
-  o=vec4(mix(c,fog.rgb,fog.a*.93),1.);
+  o=vec4(mix(c,fog.rgb*mix(1.,.86,fog.a),fog.a*.84),1.);
 }`;

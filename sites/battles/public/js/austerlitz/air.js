@@ -11,15 +11,17 @@ export function weather({ fires, chimneys, heightAt }) {
   fires.forEach((f, k) => { const r = rng(k * 77 + 5), many = f.n * 1.8; for (let j = 0; j < many; j++) puffs.push({ born: f.t0 + ((j + r()) / many) * (f.t1 - f.t0), x: f.x + (r() - 0.5) * 2 * f.r, z: f.z + (r() - 0.5) * 2 * f.r, seed: r() * 10, big: f.guns ? 1.5 : 1.1, life: 6 + r() * 7 }); });
   // Mist lies where the ground is low, so that is where its loose shreds are.
   while (wisps.length < 74) { const x = rand() * 84 - 74, z = rand() * 128 - 62, y = heightAt(x, z); if (y < 1.5) wisps.push({ x, z, seed: rand() * 10, wide: 4 + rand() * 5, pace: 0.5 + rand() * 0.7, beat: rand() }); }
+  // The fires the French lit along their line when it grew dark.
+  const camp = [[-12, 29], [-17, 33.5], [-6.5, 27], [-26, 27], [-31, 26.5], [-21, 31], [-36, 33], [-3, 23], [-13, 24.5], [-22, 24], [-8, 34.5], [-15.5, 39.5]];
   const pool = [], list = [];
   const put = (x, y, z, size, seed, strong, age, flash) => { const p = pool[list.length] ?? (pool[list.length] = new Array(9)); p[0] = x; p[1] = y; p[2] = z; p[3] = size; p[4] = seed; p[5] = strong; p[6] = age; p[7] = flash; list.push(p); };
 
-  /** Fills `out` far to near. `mist` is [height of its top, how thick]. */
-  function fill(out, t, clock, forward, eye, shots, count, mist) {
+  /** Fills `out` far to near. `mist` is [height of its top, how thick]; `dusk` runs from 0 to 1 as it gets dark. */
+  function fill(out, t, clock, forward, eye, shots, count, mist, dusk) {
     list.length = 0;
     for (const p of puffs) {
       const age = t - p.born; if (age < 0 || age > p.life) continue;
-      const k = age / p.life; put(p.x + age * WIND[0], heightAt(p.x, p.z) + 0.7 + k * 1.5, p.z + age * WIND[1], (0.9 + Math.sqrt(k) * 3.1) * p.big, p.seed, Math.min(1, age * 2) * (1 - k) ** 1.2 * 0.62, k, 0);
+      const k = age / p.life; put(p.x + age * WIND[0], heightAt(p.x, p.z) + 0.7 + k * 1.5, p.z + age * WIND[1], (0.9 + Math.sqrt(k) * 3.1) * p.big, p.seed, Math.min(1, age * 2) * (1 - k) ** 1.2 * 0.5, k, 0);
     }
     for (let i = 0; i < count && list.length < 420; i++) {
       const s = shots[i], k = s.age / 2.6, out2 = (1 - Math.exp(-s.age * 5)) * 0.75 * s.size;
@@ -28,6 +30,11 @@ export function weather({ fires, chimneys, heightAt }) {
     chimneys.forEach(([x, y, z, seed], i) => {
       if (Math.hypot(x - eye[0], z - eye[2]) > 95) return;
       for (let j = 0; j < 4; j++) { const age = (clock * 0.16 + seed * 7 + j / 4) % 1; put(x + age * 2.6 * WIND[0] * 2 + Math.sin(age * 5 + i) * 0.12, y + 0.1 + age * 2.5 * (1 - age * 0.3), z + age * 2.6 * WIND[1] * 2, 0.16 + age * 0.75, seed * 10 + j, 0.42 * Math.min(1, age * 6) * (1 - age), 0.4, 0); }
+    });
+    if (dusk > 0) camp.forEach(([x, z], i) => {
+      const up = Math.min(1, dusk * 3 - i * 0.12), y = heightAt(x, z), lick = 0.85 + 0.15 * Math.sin(clock * 9 + i * 2) * Math.sin(clock * 5.3 + i); if (up <= 0) return;
+      put(x, y + 0.02, z, 0.62 * up * lick, i, 0.01, 0.1, up);
+      for (let j = 0; j < 4; j++) { const age = (clock * 0.13 + i * 0.37 + j / 4) % 1; put(x + age * 2.4 * WIND[0] * 2, y + 0.7 + age * 2.6, z + age * 2.4 * WIND[1] * 2, 0.25 + age * 0.9, i * 3 + j, 0.4 * up * Math.min(1, age * 5) * (1 - age), 0.4, 0); }
     });
     if (mist[1] > 0.02) for (const w of wisps) {
       const run = (clock * 0.010 * w.pace + t * 0.004 + w.beat) % 1, x = w.x + (run - 0.5) * 13, z = w.z - (run - 0.5) * 5, y = Math.max(heightAt(x, z) + 0.2, mist[0] - 1.6 + Math.sin(w.seed) * 0.8), near = Math.hypot(x - eye[0], y - eye[1], z - eye[2]);

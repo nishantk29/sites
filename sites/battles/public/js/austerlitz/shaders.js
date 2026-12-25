@@ -117,7 +117,7 @@ void main(){
   float step3=(floor(lit*3.5)+smoothstep(.3,.7,fract(lit*3.5)))/3.5; lit=mix(lit,step3,.45);
   // Frost: the paper left nearly bare, thickest in hollows and shade. Where men have marched it is broken and the wet earth shows.
   float n1=noise(w.xz*1.3), n2=noise(w.xz*4.1+9.);
-  vec2 trod=texture(tread,uv).rg; float been=smoothstep(.30,.80,trod.g+(n1-.5)*.5+(n2-.5)*.3)*smoothstep(0.,.025,now-trod.r+(n2-.5)*.012);
+  vec2 trod=texture(tread,uv).rg; float been=smoothstep(.02,.98,trod.g+(n1-.5)*.55+(n2-.5)*.5+(noise(w.xz*11.)-.5)*.25)*smoothstep(0.,.025,now-trod.r+(n2-.5)*.012);
   vec3 base=g.rgb; float rime=frost*smoothstep(.18,.75,n1*.45+n2*.25+.45*(1.-sh)+.28)*(1.-.35*step(.5,g.a));
   base=mix(base,vec3(.945,.95,.955),rime*.62*(1.-been)); base=mix(base,base*vec3(.80,.73,.66)+(n2-.5)*.10,been*(.55+.35*n1));
   vec3 c=base*mix(shadeTint,sunTint,clamp(lit,0.,1.15));
@@ -226,7 +226,7 @@ void main(){
   // k: seed, strength, age (0 to 1), and 1 for a flash at the muzzle or -1 for a shred of mist.
   if(k.w<-.5){ vec2 q=uv*vec2(1.,2.1); float m=fbm(uv*vec2(1.1,2.)+k.x*13.+vec2(tick*.03,0.)), b=smoothstep(1.,.2,length(q)+(m-.5)*1.1)*k.y; if(b<.004) discard; o=vec4(mix(mistShade,mistLight,smoothstep(-.5,.5,uv.y+(m-.5)*1.4)),b); return; }
   float n=fbm(uv*1.5+k.x*17.+k.z*.6), r=length(uv)+(n-.5)*.95; float a=smoothstep(.95,.25,r)*k.y; if(a<.004) discard;
-  float lit=smoothstep(-.5,.7,dot(uv,sunSide)+(n-.5)*1.6); vec3 c=mix(vec3(.62,.60,.63)*shadeTint*1.25,vec3(.97,.95,.90)*sunTint,lit);
+  float lit=smoothstep(-.5,.7,dot(uv,sunSide)+(n-.5)*1.6); vec3 c=mix(vec3(.74,.72,.74)*mix(shadeTint,vec3(.86),.35)*1.12,vec3(.97,.95,.90)*sunTint,lit);
   c=mix(c,vec3(1.,.70,.32),k.w*smoothstep(.5,.0,length(uv+vec2(0.,.35)))); o=vec4(c,max(a,k.w*smoothstep(.35,.0,length(uv+vec2(0.,.35)))));
 }`;
 

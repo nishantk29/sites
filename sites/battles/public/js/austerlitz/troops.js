@@ -57,7 +57,7 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     if (e.out === 'gone') { if (since < 1.8) add(u.models[i], u.distant, e.x, e.y - since * 0.75, e.z, tall, e.way, 0, 0, 0, 0, 0, 0, 0.25 * clamp(since), luck, 1, 0, 0); return; }
     if (u.kind === 'gun') { add(u.models[i], u.distant, e.x, e.y, e.z, tall, e.way, 0, 0, 0.12 * (luck - 0.5), 0, 0, 0, 0, luck, 0, 0, 0.12); return; }
     if (e.out === 'taken') { add(u.models[i], u.distant, e.x, e.y, e.z, tall * 0.97, e.way + 2 * luck, 0, 0, 0, 0, 0, 0, 0, luck, TRADE.taken, 0, 0.16); return; }
-    add(u.models[i], u.distant, e.x, e.y, e.z, tall, e.way, f.phase, 0, e.slope, 0, 0, 0, clamp(since / 0.9), luck, 0, 0, 0.10 + 0.22 * clamp(since / 30));
+    add(u.models[i], u.distant, e.x, e.y, e.z, tall, e.way, f.phase, 0, e.slope, 0, 0, 0, clamp(since / 0.9), luck, 0, 0, 0.12 + 0.40 * clamp(since / 26));
   }
   // A gun with its four men; on the road two horses draw it, trail first.
   function battery(u, f, i, t, x, z, way, speed, firing, stride) {
