@@ -619,7 +619,7 @@ export function create(canvas, army) {
     d[o + 7] = coat[0]; d[o + 8] = coat[1]; d[o + 9] = coat[2]; d[o + 10] = trim[0]; d[o + 11] = trim[1]; d[o + 12] = trim[2]; d[o + 13] = paint;
     d[o + 14] = a1[0]; d[o + 15] = a1[1]; d[o + 16] = a1[2]; d[o + 17] = a1[3]; d[o + 18] = a2[0]; d[o + 19] = a2[1]; d[o + 20] = a2[2]; d[o + 21] = a2[3];
   };
-  const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0];
+  const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0], TINT = [0, 0, 0];
   const volleyAt = (pose, t, guns) => VOLLEYS.some((v) => !v.gun === !guns && t >= v.t0 && t <= v.t1 && Math.abs(pose.x - v.x) < 12 && Math.abs(pose.z - v.z) < v.len / 2 + 7);
 
   // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
@@ -637,10 +637,9 @@ export function create(canvas, army) {
       return Math.abs(cx) <= w + (ax + aw) * REACH && Math.abs(cy) <= w + (ay + aw) * REACH ? Math.max(w, 0.01) : 0;
     };
   };
-  const send_ = (b, x, y, z, ...rest) => {
+  const send_ = (b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2) => {
     const w = seen(x, y, z);
-    if (!w) return;
-    put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, y, z, ...rest);
+    if (w) put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2);
   };
 
   function setFigures(t, clock) {
@@ -680,9 +679,17 @@ export function create(canvas, army) {
         const spread = kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
         let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread, y = 0;
         let spin = turn + f.jx * p.wild * 1.5 + (f.luck - 0.5) * 0.12, tilt = 0, axis = spin + Math.PI, paint = 1, size_ = size * (0.95 + 0.1 * f.luck);
-        const a1 = A1, a2 = A2;
-        a1.fill(0); a2.fill(0);
-        const tint = [coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)), coat[1] * (0.9 + 0.2 * f.luck), coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1))];
+        // Nothing below is worked out for a man the picture cannot show: only what the unit's count, colour and dust need.
+        if (!fallen) { x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12; }
+        const ground = fallen ? (f.lies ?? (f.lies = height(x, z))) : height(x, z), w = seen(x, ground, z);
+        if (!fallen) {
+          if (foot && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
+          else if (mounted && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
+        }
+        if (!w) { if (!fallen) { standing++; if (role === 'ensign') bearer = { x, z, spin, y: 0 }; } continue; }
+        const a1 = A1, a2 = A2, tint = TINT;
+        a1[0] = a1[1] = a1[2] = a1[3] = a2[0] = a2[1] = a2[2] = a2[3] = 0;
+        tint[0] = coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)); tint[1] = coat[1] * (0.9 + 0.2 * f.luck); tint[2] = coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1));
         // Ranks step off one after another, like thread laid row on row; the order comes apart as a line breaks.
         const rankStep = foot && !fleeing ? f.v * 4.4 * (1 - Math.min(1, p.wild * 2.5)) : 0;
         const st = PI2 * (lagWalk[slot] / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
@@ -699,7 +706,6 @@ export function create(canvas, army) {
           if (!foot && !mounted && kind !== 'gun') a2[2] = 0;
         } else {
           standing++;
-          x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12;
           tilt = amp * (mounted ? 0.05 : 0.05);
           if (foot || role !== 'line') {
             const swing = fleeing ? 1 : 0.4;
@@ -738,10 +744,7 @@ export function create(canvas, army) {
           }
         }
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
-        if (foot && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
-        else if (mounted && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
-        const ground = fallen ? (f.lies ?? (f.lies = height(x, z))) : height(x, z);
-        send_(b, x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
+        put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
       // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
       if (unit.flag && standing / list.length > 0.2) {
