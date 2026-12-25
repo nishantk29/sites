@@ -50,6 +50,8 @@ export function page({ title, description, body, noindex = false, current = '', 
 <meta name="color-scheme" content="${theme ?? 'light dark'}">
 ${colors}${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 ${icons}
+<link rel="preload" href="/fonts/atkinson-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">

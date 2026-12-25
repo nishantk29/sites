@@ -182,3 +182,7 @@ body.up .up-end a { color: inherit; font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .up-hero .up-leaf, .up-north svg { transition: none; } }
 @media print { .up-fix, .up-river { display: none; } }
+
+/* Dates and last words are joined into unbreakable pieces, so long headings are smaller on a phone to stay on screen. */
+@media (max-width: 600px) { body.up h2:has(time), body.up .up-next h2 { font-size: var(--fs-title2); } }
+@media (max-width: 340px) { body.up h2:has(time), body.up .up-next h2, body.up .up-reach h2, body.up .is-l h1, body.up .up-beside :is(h1, h2) { font-size: var(--fs-title3); } }

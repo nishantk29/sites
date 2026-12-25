@@ -7,7 +7,7 @@ import { TILES, tile } from '../public/js/tiles.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS } from '../public/js/draw.js';
-import { phrases, particle } from '../public/js/phrases.js';
+import { phrases, thai, particle } from '../public/js/phrases.js';
 import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
@@ -149,6 +149,16 @@ test('a Korean button name takes the particle that fits its last sound', () => {
   for (const [w, both, want] of [['설정', '을(를)', '을'], ['배터리', '을(를)', '를'], ['Wi-Fi', '을(를)', '를'], ['Google', '은(는)', '은'], ['PIN', '이(가)', '이'], ['알림', '(으)로', '으로'], ['연락처', '(이)라고', '라고'], ['구글', '(으)로', '로'], ['Settings', undefined, '']]) assert.equal(particle(w, both), want, w);
   // Both forms are only written right after a button's name, where the page picks one.
   for (const [k, v] of Object.entries(json('lang/ko.json'))) if (typeof v === 'string') assert.doesNotMatch(v.replace(/\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)/g, ''), /[을은이]\([를는가]\)|\([이으]\)[라로]|\]\][을를은는이가로]/, k);
+});
+
+test('the top bar follows the page direction, so in Arabic and Urdu the menu button sits at the edge', () => {
+  // the shared bar mirrors itself for right-to-left pages; forcing a direction here left the button in the middle of it
+  assert.doesNotMatch(readFileSync(new URL('site.css', pub), 'utf8'), /\.nk-top\s*\{[^}]*direction/);
+});
+
+test('everyday Thai words stay on one line, and every letter is kept', () => {
+  assert.equal(thai('ถ้าหามือถือไม่เจอ').replaceAll('\u2060', '|'), 'ถ้า|หามือ|ถือไม่เจอ');
+  for (const v of Object.values(json('lang/th.json'))) if (typeof v === 'string') { assert.equal(thai(v).replaceAll('\u2060', ''), v); assert.doesNotMatch(thai(v), /มือถือ|หน้าจอ|รหัสผ่าน/); }
 });
 
 test('big Japanese and Chinese text can break between phrases, never inside a word, and keeps every letter', () => {

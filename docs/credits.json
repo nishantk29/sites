@@ -1339,21 +1339,22 @@
    "note": "Figures and rules come from the public sources linked on each page. The site explains the system and gives no medical, legal or insurance advice.",
    "reusedCode": [
     {
-     "name": "Bricolage Grotesque (typeface)",
+     "name": "B612 Mono (typeface for headings)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/ateliertriay/bricolage",
+     "url": "https://github.com/polarsys/b612",
      "files": [
-      "public/fonts/bricolage-grotesque-latin-wght-normal.woff2",
-      "public/fonts/bricolage-grotesque-OFL.txt"
+      "public/fonts/b612-mono-700.woff2",
+      "public/fonts/b612-mono-OFL.txt"
      ]
     },
     {
-     "name": "Source Sans 3 (typeface)",
+     "name": "B612 (typeface for text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/adobe-fonts/source-sans",
+     "url": "https://github.com/polarsys/b612",
      "files": [
-      "public/fonts/source-sans-3-latin-wght-normal.woff2",
-      "public/fonts/source-sans-3-OFL.txt"
+      "public/fonts/b612-400.woff2",
+      "public/fonts/b612-700.woff2",
+      "public/fonts/b612-OFL.txt"
      ]
     },
     {
@@ -1399,9 +1400,27 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Jost (typeface for headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/indestructible-type/Jost",
+     "files": [
+      "public/fonts/jost-700.woff2",
+      "public/fonts/jost-OFL.txt"
+     ]
+    },
+    {
+     "name": "Atkinson Hyperlegible Mono (typeface for reading)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
+     "files": [
+      "public/fonts/atkinson-mono-var.woff2",
+      "public/fonts/atkinson-mono-OFL.txt"
+     ]
     }
    ],
-   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party."
+   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site."
   },
   {
    "app": "sites/nyc-trains",
@@ -1630,7 +1649,17 @@
      ]
     },
     {
-     "name": "Noto Sans (typeface for all text, cut down to the letters the site needs)",
+     "name": "Atkinson Hyperlegible Next (typeface for text in the Latin alphabet, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/atkinson-hyperlegible-next",
+     "files": [
+      "public/fonts/atkinson-latin.woff2",
+      "public/fonts/atkinson-latin-more.woff2",
+      "public/fonts/atkinson-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/latin-greek-cyrillic",
      "files": [
@@ -1656,7 +1685,7 @@
      ]
     },
     {
-     "name": "Noto Sans Devanagari (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Devanagari (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/devanagari",
      "files": [
@@ -1666,7 +1695,7 @@
      ]
     },
     {
-     "name": "Noto Sans Malayalam (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Malayalam (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/malayalam",
      "files": [
@@ -1676,7 +1705,7 @@
      ]
     },
     {
-     "name": "Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Gujarati (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/gujarati",
      "files": [
@@ -1686,7 +1715,7 @@
      ]
     },
     {
-     "name": "Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Bengali (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/bengali",
      "files": [
@@ -1696,7 +1725,7 @@
      ]
     },
     {
-     "name": "Noto Sans Telugu (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Telugu (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/telugu",
      "files": [
@@ -1706,7 +1735,17 @@
      ]
     },
     {
-     "name": "Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Thai (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/thai",
+     "files": [
+      "public/fonts/noto-thai.woff2",
+      "public/fonts/names-th.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/kannada",
      "files": [
@@ -1716,7 +1755,7 @@
      ]
     },
     {
-     "name": "Noto Sans Gurmukhi (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Gurmukhi (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/gurmukhi",
      "files": [
@@ -1726,7 +1765,7 @@
      ]
     },
     {
-     "name": "Noto Sans Oriya (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Oriya (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/oriya",
      "files": [
@@ -1736,7 +1775,7 @@
      ]
     },
     {
-     "name": "Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)",
+     "name": "Noto Sans Tamil (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/tamil",
      "files": [
@@ -1900,17 +1939,25 @@
      ]
     },
     {
-     "name": "Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)",
+     "name": "Josefin Sans (the text typeface, variable weight, cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Instrument/instrument-sans",
+     "url": "https://github.com/googlefonts/josefinsans",
      "files": [
-      "public/fonts/instrument-sans-latin-var.woff2",
-      "public/fonts/instrument-sans-latin-ext-var.woff2",
-      "public/fonts/instrument-sans-OFL.txt"
+      "public/fonts/josefin-sans-var.woff2",
+      "public/fonts/josefin-sans-OFL.txt"
      ]
     },
     {
-     "name": "Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
+     "name": "Stint Ultra Condensed (the heading typeface, cut down to Latin letters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/google/fonts/tree/main/ofl/stintultracondensed",
+     "files": [
+      "public/fonts/stint-ultra-condensed.woff2",
+      "public/fonts/stint-ultra-condensed-OFL.txt"
+     ]
+    },
+    {
+     "name": "Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/xotypeco/big_shoulders",
      "files": [

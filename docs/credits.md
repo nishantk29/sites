@@ -643,8 +643,8 @@ Inspired by:
 
 Reused code, fonts and data:
 
-- [Bricolage Grotesque (typeface)](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Files: `public/fonts/bricolage-grotesque-latin-wght-normal.woff2`, `public/fonts/bricolage-grotesque-OFL.txt`
-- [Source Sans 3 (typeface)](https://github.com/adobe-fonts/source-sans), SIL Open Font License 1.1. Files: `public/fonts/source-sans-3-latin-wght-normal.woff2`, `public/fonts/source-sans-3-OFL.txt`
+- [B612 Mono (typeface for headings)](https://github.com/polarsys/b612), SIL Open Font License 1.1. Files: `public/fonts/b612-mono-700.woff2`, `public/fonts/b612-mono-OFL.txt`
+- [B612 (typeface for text)](https://github.com/polarsys/b612), SIL Open Font License 1.1. Files: `public/fonts/b612-400.woff2`, `public/fonts/b612-700.woff2`, `public/fonts/b612-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 
@@ -662,8 +662,10 @@ Reused code, fonts and data:
 
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Jost (typeface for headings)](https://github.com/indestructible-type/Jost), SIL Open Font License 1.1. Files: `public/fonts/jost-700.woff2`, `public/fonts/jost-OFL.txt`
+- [Atkinson Hyperlegible Mono (typeface for reading)](https://github.com/googlefonts/atkinson-hyperlegible-next-mono), SIL Open Font License 1.1. Files: `public/fonts/atkinson-mono-var.woff2`, `public/fonts/atkinson-mono-OFL.txt`
 
-Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party.
+Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site.
 
 ## NYC Trains
 
@@ -724,17 +726,19 @@ Reused code, fonts and data:
 
 - [Geist (typeface of the shared footer, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
-- [Noto Sans (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/latin-greek-cyrillic), SIL Open Font License 1.1. Files: `public/fonts/noto-latin.woff2`, `public/fonts/noto-latin-more.woff2`, `public/fonts/noto-cyrillic.woff2`, `public/fonts/noto-vietnamese.woff2`, `public/fonts/names-ru.woff2`, `public/fonts/noto-OFL.txt`
+- [Atkinson Hyperlegible Next (typeface for text in the Latin alphabet, cut down to the letters the site needs)](https://github.com/googlefonts/atkinson-hyperlegible-next), SIL Open Font License 1.1. Files: `public/fonts/atkinson-latin.woff2`, `public/fonts/atkinson-latin-more.woff2`, `public/fonts/atkinson-OFL.txt`
+- [Noto Sans (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/latin-greek-cyrillic), SIL Open Font License 1.1. Files: `public/fonts/noto-latin.woff2`, `public/fonts/noto-latin-more.woff2`, `public/fonts/noto-cyrillic.woff2`, `public/fonts/noto-vietnamese.woff2`, `public/fonts/names-ru.woff2`, `public/fonts/noto-OFL.txt`
 - [Noto Sans Arabic (typeface for all text in Arabic and Urdu, cut down to the letters the site needs)](https://github.com/notofonts/arabic), SIL Open Font License 1.1. Files: `public/fonts/noto-arabic-400.woff2`, `public/fonts/noto-arabic-700.woff2`, `public/fonts/noto-urdu-400.woff2`, `public/fonts/noto-urdu-700.woff2`, `public/fonts/names-ar.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Devanagari (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/devanagari), SIL Open Font License 1.1. Files: `public/fonts/noto-devanagari.woff2`, `public/fonts/names-hi.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Malayalam (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/malayalam), SIL Open Font License 1.1. Files: `public/fonts/noto-malayalam.woff2`, `public/fonts/names-ml.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gujarati), SIL Open Font License 1.1. Files: `public/fonts/noto-gujarati.woff2`, `public/fonts/names-gu.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/bengali), SIL Open Font License 1.1. Files: `public/fonts/noto-bengali.woff2`, `public/fonts/names-bn.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Telugu (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/telugu), SIL Open Font License 1.1. Files: `public/fonts/noto-telugu.woff2`, `public/fonts/names-te.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/kannada), SIL Open Font License 1.1. Files: `public/fonts/noto-kannada.woff2`, `public/fonts/names-kn.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Gurmukhi (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gurmukhi), SIL Open Font License 1.1. Files: `public/fonts/noto-gurmukhi.woff2`, `public/fonts/names-pa.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Oriya (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/oriya), SIL Open Font License 1.1. Files: `public/fonts/noto-oriya.woff2`, `public/fonts/names-or.woff2`, `public/fonts/noto-OFL.txt`
-- [Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/tamil), SIL Open Font License 1.1. Files: `public/fonts/noto-tamil.woff2`, `public/fonts/names-ta.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Devanagari (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/devanagari), SIL Open Font License 1.1. Files: `public/fonts/noto-devanagari.woff2`, `public/fonts/names-hi.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Malayalam (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/malayalam), SIL Open Font License 1.1. Files: `public/fonts/noto-malayalam.woff2`, `public/fonts/names-ml.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Gujarati (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/gujarati), SIL Open Font License 1.1. Files: `public/fonts/noto-gujarati.woff2`, `public/fonts/names-gu.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Bengali (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/bengali), SIL Open Font License 1.1. Files: `public/fonts/noto-bengali.woff2`, `public/fonts/names-bn.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Telugu (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/telugu), SIL Open Font License 1.1. Files: `public/fonts/noto-telugu.woff2`, `public/fonts/names-te.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Thai (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/thai), SIL Open Font License 1.1. Files: `public/fonts/noto-thai.woff2`, `public/fonts/names-th.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/kannada), SIL Open Font License 1.1. Files: `public/fonts/noto-kannada.woff2`, `public/fonts/names-kn.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Gurmukhi (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/gurmukhi), SIL Open Font License 1.1. Files: `public/fonts/noto-gurmukhi.woff2`, `public/fonts/names-pa.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Oriya (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/oriya), SIL Open Font License 1.1. Files: `public/fonts/noto-oriya.woff2`, `public/fonts/names-or.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Tamil (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)](https://github.com/notofonts/tamil), SIL Open Font License 1.1. Files: `public/fonts/noto-tamil.woff2`, `public/fonts/names-ta.woff2`, `public/fonts/noto-OFL.txt`
 
 iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them.
 
@@ -788,8 +792,9 @@ Inspired by:
 Reused code, fonts and data:
 
 - [TMDB API v3 (movie and TV data, posters)](https://www.themoviedb.org), TMDB API terms of use. Files: `src`
-- [Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)](https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1. Files: `public/fonts/instrument-sans-latin-var.woff2`, `public/fonts/instrument-sans-latin-ext-var.woff2`, `public/fonts/instrument-sans-OFL.txt`
-- [Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
+- [Josefin Sans (the text typeface, variable weight, cut down to Latin letters)](https://github.com/googlefonts/josefinsans), SIL Open Font License 1.1. Files: `public/fonts/josefin-sans-var.woff2`, `public/fonts/josefin-sans-OFL.txt`
+- [Stint Ultra Condensed (the heading typeface, cut down to Latin letters)](https://github.com/google/fonts/tree/main/ofl/stintultracondensed), SIL Open Font License 1.1. Files: `public/fonts/stint-ultra-condensed.woff2`, `public/fonts/stint-ultra-condensed-OFL.txt`
+- [Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/fonts/big-shoulders-latin-var.woff2`, `public/fonts/big-shoulders-latin-ext-var.woff2`, `public/fonts/big-shoulders-OFL.txt`
 - [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `ds/fonts (built from packages/nk-design-system)/instrument-serif-400.woff2`, `ds/fonts (built from packages/nk-design-system)/instrument-serif-OFL.txt`
 
 Uses TMDB data and image.tmdb.org images through a validated proxy.

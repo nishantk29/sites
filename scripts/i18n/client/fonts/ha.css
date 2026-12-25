@@ -9,8 +9,10 @@
 @font-face { font-family: Archivo; src: url(ha-sans.woff2) format('woff2'); font-weight: 500 800; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
 @font-face { font-family: 'IBM Plex Sans'; src: url(ha-sans.woff2) format('woff2'); font-weight: 100 700; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
 @font-face { font-family: 'Shrikhand'; src: url(ha-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
-@font-face { font-family: 'Gabarito'; src: url(ha-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
+@font-face { font-family: 'Gabarito'; src: url(ha-sans.woff2) format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
 @font-face { font-family: 'Source Serif 4'; src: url(ha-serif.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
 @font-face { font-family: 'Schibsted Grotesk'; src: url(ha-sans.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
 @font-face { font-family: 'Bricolage Grotesque'; src: url(ha-sans.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
 @font-face { font-family: 'Source Sans 3'; src: url(ha-sans.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
+@font-face { font-family: Rubik; src: url(ha-sans.woff2) format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
+@font-face { font-family: Unbounded; src: url(ha-sans.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0181, U+018A, U+0198-0199, U+01B3-01B4, U+0253, U+0257; }
