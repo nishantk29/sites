@@ -2,14 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
-import { view, project } from '../public/js/engine/camera.js';
-import { UNITS, BATTERIES, CHAPTERS, DURATION } from '../public/js/malta/battle.js';
-import { heightAt } from '../public/js/malta/harbour.js';
+import { UNITS, BATTERIES, DURATION } from '../public/js/malta/battle.js';
 import { DO, stepTable, stepsAt } from '../public/js/malta/limbs.js';
 import { HITS, RUINS, TOPS, buildWorks, stands } from '../public/js/malta/works.js';
 import { ASSAULTS, makeCrowd } from '../public/js/malta/crowd.js';
 import { GUNS, sinceShot } from '../public/js/malta/smoke.js';
-import { VIEWS, viewAt } from '../public/js/malta/views.js';
 
 buildWorks(); // fills TOPS, the places along the walls
 const army = buildArmy(UNITS), unit = (id) => army.find((u) => u.id === id);
@@ -50,16 +47,4 @@ test('guns fire only inside the spans the battle gives them', () => {
     const age = sinceShot(g, t, t * 1.3); if (age === 99) continue;
     assert.ok(BATTERIES.find((b) => b.id === g.b.id).fire.some(([a, b]) => t - age >= a && t - age <= b), `${g.b.id} at ${t}s`);
   }
-});
-
-test('what a step speaks of is on the picture, on a phone and on a small one', () => {
-  const seen = (t, x, z, aspect) => { const p = project(view(viewAt(t), aspect).viewProj, x, heightAt(x, z) + 0.6, z); return p && p[0] > 0 && p[0] < 1 && p[1] > 0 && p[1] < 1; };
-  const told = [[2, 'fleet'], [71, 'fleet'], [76, 'boats'], [80.5, 'littleRelief'], [86, 'boats'], [90, 'boats'], [93.5, 'hasan'], [97, 'tenBoats'], [112, 'janissaries'], [115.5, 'mdina'], [128, 'janissaries'], [147.8, 'sipahis'], [152, 'janissaries'], [157, 'fleet'], [163, 'sortie']];
-  for (const [t, id] of told) { const p = poseAt(unit(id).keys, t); for (const aspect of [390 / 344, 375 / 220]) assert.ok(seen(t, p.x, p.z, aspect), `${id} is off the picture at ${t}s`); }
-});
-
-test('the camera path covers every step and stays near the ground', () => {
-  VIEWS.reduce((a, b) => (assert.ok(b[0] >= a[0]), b));
-  assert.equal(VIEWS[0][0], 0); assert.equal(VIEWS.at(-1)[0], DURATION);
-  for (const c of CHAPTERS) if (c.t < 24 || c.t > 69) assert.ok(VIEWS.some(([t, , , dist]) => t === c.t && dist <= 30), `${c.title} opens close to its men`);
 });

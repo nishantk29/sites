@@ -77,8 +77,10 @@ test('the turning points: Senglea, the riders at the camp, and the breach', () =
   assert.ok(ruinAt('castile', 124) > 0.9);
 });
 
-test('by the end the besiegers are gone and the defenders still hold both towns', () => {
-  for (const u of army.filter((u) => u.side === 'ottoman')) assert.ok(at(u.id, DURATION).z > 1000, u.id);
+test('by the end the besiegers are off the island, their fleet is sailing away, and the defenders still hold both towns', () => {
+  for (const u of army.filter((u) => u.side === 'ottoman' && u.id !== 'fleet')) assert.ok(at(u.id, DURATION).z > 1000, u.id);
+  const last = at('fleet', DURATION), before = at('fleet', DURATION - 4);
+  assert.ok(near(last, ELMO) > 40 && near(last, ELMO) > near(before, ELMO) + 8, 'the fleet is out at sea and still going');
   assert.ok(standing('birgu', DURATION) > 0 && standing('senglea', DURATION) > 0);
 });
 

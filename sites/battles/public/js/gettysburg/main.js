@@ -16,7 +16,7 @@ let player = null;
 const shot = pathShot({ eyeAt, heightAt, whole, player: () => player }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
-player = mountPlayer({ battle, art, shots, whole, closest: 5, lowest: 0.09, keen: 60 });
+player = mountPlayer({ battle, art, shots, whole, wide: whole, closest: 5, lowest: 0.09, keen: 60 });
 window.battle = player;
 // Pickett's Charge on a pieced quilt that unfolds as they walk (field.js, cloth.js). It is let down from the top of the picture.
 mountMoment({ player, ...battle.MOMENT, art: drawn(cloth, viewFor), reveal: (box, k) => { box.style.transform = k < 1 ? `translateY(${(k - 1) * 100}%)` : ''; } });

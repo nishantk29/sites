@@ -20,7 +20,7 @@
   scene goes to an off-screen buffer, then the WALL pass adds brush outlines, wavering, plaster grain and cracks.
 - island.js: the date plate and the small map of the whole island.
 - css/malta.css sets `--picture-shift: 0.15`, because this page also has a plate on the right.
-- malta.jpg is a still for browsers without WebGL2: t = 96, camera x 14, z 10, dist 120, yaw -0.45, pitch 0.66.
+- malta.jpg is a still for browsers without WebGL2: the usual picture at 111.6 s, drawn 1600 by 1000 without names, once every figure has been carved.
 - To play it through, copy test/e2e/play.mjs with this page's path, 10 stages and 166 seconds.
 
 Scripts here made the terrain (paths point at /tmp; dem.py needs zoom 15 tiles x 17701-17708, y 12876-12882).

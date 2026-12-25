@@ -28,7 +28,7 @@ let player = null, scene = null;
 const shot = pathShot({ eyeAt, heightAt: (x, z) => scene?.heightAt?.(x, z) ?? 0, whole, player: () => player, ahead: 6 }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
-player = mountPlayer({ battle, art, shots, whole, closest: 5, lowest: 0.06, keen: 60 });
+player = mountPlayer({ battle, art, shots, whole, wide: whole, closest: 5, lowest: 0.06, keen: 60 });
 window.battle = player;
 // Out of the mist, in cut and frosted glass (mist.js, crystal.js). The picture opens from where the sun will come up.
 mountMoment({ player, ...battle.MOMENT, art: drawn(crystal, viewFor), reveal: (box, k) => { box.style.clipPath = k < 1 ? `circle(${k * 120}% at 57% 46%)` : ''; } });

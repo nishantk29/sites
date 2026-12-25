@@ -7,6 +7,7 @@ import { STRIDE } from './shapes.js';
 import { HITS, MILLS, RUINS, buildCreek, buildWorks, millSails } from './works.js';
 import { PROPS } from './props.js';
 import { FOLK } from './folk.js';
+import { CARVED, carve } from './near.js';
 import { MAN_V } from './limbs.js';
 import { makeCrowd } from './crowd.js';
 import { layStones, makeSmoke } from './smoke.js';
@@ -18,9 +19,10 @@ import * as S from './shaders.js';
 
 const PER = 16; // numbers for each thing drawn: place and turn, size tilt phase stride, two colours each with a spare
 const NONE = [0.5, 0.5, 0.5], PLAIN = {};
+const ROUND = 74, CLOSE = 165, TOO_NEAR = 2.35, MAKES = new Set(CARVED); // how tall on the screen a man is before he is drawn round, and before he is drawn at his finest; who would be cut open by the edge of the lens
 const PUFFS = { smoke: 0, dust: 1, spray: 2, flame: 3, dark: 4 };
-const OUTLINE = { tree: 0.45, shrub: 0.3, mound: 0.35, tent: 0.75, ridgeTent: 0.75, ball: 0.3, wake: 0, gull: 0.5, scar: 0, rope: 0.3, stone: 0.5 };
-const UNSHADED = ['ball', 'wake', 'gull', 'rope', 'stake', 'ladder', 'scar', 'pot', 'hoop', 'cauldron', 'hearth', 'roller', 'sacks', 'mound', 'tug'];
+const OUTLINE = { tree: 0.25, treeFar: 0.45, shrub: 0.3, mound: 0.35, tent: 0.75, ridgeTent: 0.75, ball: 0.3, wake: 0, gull: 0.5, scar: 0, rope: 0.3, stone: 0.5 };
+const UNSHADED = ['tree', 'ball', 'wake', 'gull', 'rope', 'stake', 'ladder', 'scar', 'pot', 'hoop', 'cauldron', 'hearth', 'roller', 'sacks', 'mound', 'tug'];
 
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -39,8 +41,8 @@ export function create(canvas, army) {
     for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name.replace('[0]', ''); at[n] = gl.getUniformLocation(p, n); }
     return { p, at };
   };
-  const land = program(S.LAND_V, S.LAND_F), solid = program(S.SOLID_V, S.SOLID_F), men = program(MAN_V, S.SOLID_F), puff = program(S.PUFF_V, S.PUFF_F), wall = program(S.WALL_V, S.WALL_F), plaster = program(S.WALL_V, S.PLASTER_F);
-  if (!land || !solid || !men || !puff || !wall || !plaster) return null;
+  const land = program(S.LAND_V, S.LAND_F), solid = program(S.SOLID_V, S.SOLID_F), men = program(MAN_V, S.MAN_F), sky = program(S.SKY_V, S.SKY_F), puff = program(S.PUFF_V, S.PUFF_F), wall = program(S.WALL_V, S.WALL_F), plaster = program(S.WALL_V, S.PLASTER_F);
+  if (!land || !solid || !men || !sky || !puff || !wall || !plaster) return null;
 
   // ---- Surfaces ----
   const texture = (filter, wrap = gl.CLAMP_TO_EDGE) => {
@@ -103,19 +105,25 @@ export function create(canvas, army) {
   const kit = Object.fromEntries(Object.entries(PROPS).map(([k, m]) => [k, batch(m, OUTLINE[k] ?? 0.62, !UNSHADED.includes(k))]));
   // Each figure has a fine drawing for near and a plain one, with the same limbs, for far off and for every shadow.
   const folk = Object.fromEntries(Object.entries(FOLK).map(([k, m]) => { const all = m.map((one) => batch(one, 0.62)); if (all[1]) { const s = batch(m[1], 0, true, all[0].buffer); all[0].shadow = s; } return [k, all]; }));
+  // The round drawing of each kind is carved when it is first wanted, one a frame, and the rest in idle moments.
+  const quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
+  let carved = false, waiting = false;
+  // Twice over: 2 is the finest, 3 the one for a crowd. While one of them is still to be made the other stands in.
+  const round = (kind, which) => { const b = batch(carve(kind, which === 2 ? 1 : 0.6), 0.5); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer); bodies.push(folk[kind][which] = b); moving.push(b); };
+  const ahead = () => { if (gl.isContextLost()) return; for (const which of [3, 2]) { const k = CARVED.find((n) => !folk[n][which]); if (k) { round(k, which); quiet(ahead); return; } } };
   const sails = batch(millSails(), 0.6, false);
   for (const [x, z] of MILLS) put(sails, x - 0.4, heightAt(x, z) + 2, z - 0.5, 0.7, 1.7, 0, x, 0, NONE, 1, NONE, 0);
-  // No tree where the reader's view passes.
-  const crowded = (x, z) => VIEWS.some(([, a, b, dist, yaw]) => { const u = clamp(((x - a) * Math.sin(yaw) + (z - b) * Math.cos(yaw)) / dist, -0.25, 1) * dist; return Math.hypot(x - a - Math.sin(yaw) * u, z - b - Math.cos(yaw) * u) < 9; });
-  const rand = rng(1565), trees = batch(PROPS.tree, 0.45), shrubs = batch(PROPS.shrub, 0.3, false);
-  for (let n = 0; n < 5200 && (trees.n < 130 || shrubs.n < 620); n++) {
+  // No tree where the reader's view passes: in front of any place the eye stands, or close about it.
+  const crowded = (x, z) => VIEWS.some((v) => { const dx = x - v.x, dz = z - v.z, on = dx * Math.sin(v.look) + dz * Math.cos(v.look), off = Math.abs(dx * Math.cos(v.look) - dz * Math.sin(v.look)); return Math.hypot(dx, dz) < 5 || (on > 0 && on < 34 && off < 3 + on * 0.45); });
+  const rand = rng(1565), trees = [], shrubs = batch(PROPS.shrub, 0.3, false);
+  for (let n = 0; n < 5200 && (trees.length < 130 || shrubs.n < 620); n++) {
     const x = (rand() - 0.5) * 164, z = (rand() - 0.5) * 156, bare = ground(x, z) < 3 || (x > 8 && x < 50 && z > -4 && z < 27.5);
     if (bare) continue;
     if (shrubs.n < 620 && n % 5) { put(shrubs, x, heightAt(x, z) - 0.03, z, rand() * 6, 0.7 + rand() * 0.7, 0, 0, 0, NONE, 1, NONE, 0); continue; }
-    if (trees.n >= 130 || crowded(x, z) || (x > -42 && x < 30 && z > -50 && z < 24) || (x < -20 && z > 38 && z < 64)) continue;
-    put(trees, x, heightAt(x, z) - 0.05, z, rand() * 6, 1.5 + rand() * 1.3, 0, 0, 0, NONE, 1, NONE, 0);
+    if (trees.length >= 130 || crowded(x, z) || (x > -42 && x < 30 && z > -50 && z < 24) || (x < -20 && z > 38 && z < 64)) continue;
+    trees.push([x, heightAt(x, z) - 0.05, z, rand() * 6, 1.5 + rand() * 1.3]);
   }
-  statics.push(sails, trees, shrubs);
+  statics.push(sails, shrubs);
 
   // ---- What the scenes ask to have drawn ----
   let view = null, wideness = 1, tallness = 1, clouds = new Float32Array(8 * 512), cn = 0, fires = [];
@@ -133,11 +141,16 @@ export function create(canvas, army) {
     man(kind, x, y, z, turn, size, what, beat, gait, { a = NONE, b = NONE, own = 0.5, fall = 0 } = PLAIN) {
       if (size <= 0.02) return;
       const w = near(x, y + size * 0.5, z, size * 1.2); if (!w) return;
-      const [fine, plain] = folk[kind];
-      put(plain && (size * tallness * 1.74) / w < 27 ? plain : fine, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
+      const [fine, plain] = folk[kind], tall = (size * tallness * 1.74) / w; // in screen points
+      if (w < TOO_NEAR) return;
+      const which = tall > CLOSE ? 2 : 3;
+      if (tall > ROUND && !folk[kind][which] && MAKES.has(kind)) { if (carved) waiting = true; else { carved = true; round(kind, which); } }
+      const best = tall > ROUND ? folk[kind][which] ?? folk[kind][5 - which] : null;
+      put(best ?? (plain && tall < 27 ? plain : fine), x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
     },
     puff(x, y, z, size, age, seed, kind) {
-      if (!(age >= 0 && age < 1) || size < 0.03 || !near(x, y, z, size)) return;
+      const w = age >= 0 && age < 1 && size > 0.03 && near(x, y, z, size); if (!w) return;
+      size *= clamp((w - 1.5) / (size * 2.4)); const most = w * (kind === 'flame' ? 0.26 : 0.15) + 0.12; size = most * (1 - Math.exp(-size / most)); // a cloud thins as it comes up to the reader's face, or one puff would hide everything
       if ((cn + 1) * 8 > clouds.length) { const d = new Float32Array(clouds.length * 2); d.set(clouds); clouds = d; }
       clouds.set([x, y, z, size, age, seed, PUFFS[kind], 0], cn++ * 8);
     },
@@ -146,7 +159,8 @@ export function create(canvas, army) {
     blaze(x, y, z, size, at, seed, strength = 1) {
       if (strength <= 0.01) return;
       for (let k = 0; k < 9; k++) { const a = (at * (0.7 + (k % 3) * 0.16) + k / 9 + seed) % 1; cast.puff(x + (chance(seed, k) - 0.5) * size * 1.5 + a * a * size * 0.4, y + size * 0.25 + a * size * 0.95, z + (chance(seed, k + 5) - 0.3) * size * 0.9, size * (0.78 - a * 0.5) * strength, a * 0.62, seed + k, 'flame'); }
-      for (let k = 0; k < 9; k++) { const a = (at * 0.13 + k / 9 + seed) % 1; cast.puff(x + a * a * size * 2.6 + a * size, y + size * 1.1 + a * size * 3.6, z - a * size * 1.2, size * (0.5 + a * 0.95) * strength, 0.1 + a * 0.9, seed + k * 1.7, 'dark'); }
+      const s = size * strength;                                       // a dying fire's column gets lower as well as thinner, so it stays one column
+      for (let k = 0; k < 9; k++) { const a = (at * 0.13 + k / 9 + seed) % 1; cast.puff(x + a * a * s * 2.2 + a * s, y + size * 0.5 + s * 0.6 + a * s * 3.6, z - a * s * 1.2, s * (0.55 + a * 0.95) * Math.min(1, (1 - a) * 5), 0.1 + a * 0.62, seed + k * 1.7, 'dark'); }
       cast.glow(x, z, 0.9 * strength, size * 4);
     },
     torch(x, y, z, size, seed, strength) { if (strength < 0.03) return; for (let k = 0; k < 2; k++) cast.puff(x, y + ((clock * 1.4 + k / 2 + seed) % 1) * size, z, size * 0.8, ((clock * 1.4 + k / 2 + seed) % 1) * 0.6, seed + k, 'flame'); cast.glow(x, z, 0.6 * strength, 4.6); },
@@ -158,7 +172,7 @@ export function create(canvas, army) {
     },
   };
   layStones();
-  let clock = 0;
+  let clock = 0, first = true;
   const people = makeCrowd(army, cast), smoke = makeSmoke(cast), scenes = makeScenes(cast);
 
   // ---- Smoke and fire ----
@@ -216,14 +230,28 @@ export function create(canvas, army) {
   const things = [...statics, ...Object.values(kit).filter((b) => b !== kit.scar)], bodies = Object.values(folk).flat(), moving = [...Object.values(kit), ...bodies];
   const ruins = new Float32Array(RUINS.length), hits = new Float32Array(HITS.flat()), fireData = new Float32Array(40);
 
+  // Which way the reader's lines of sight run, for the sky: straight ahead, and to the right and top edges of the picture.
+  const ray = (at, i, k, name) => { const v = [k[i], k[i + 4], k[i + 8]], q = i === 3 ? 1 : v[0] ** 2 + v[1] ** 2 + v[2] ** 2; gl.uniform3f(at[name], v[0] / q, v[1] / q, v[2] / q); };
+  // The sky reddens at each nightfall and each dawn, and as the fleet sails.
+  const warmAt = (t) => { const n = nightAt(t); return Math.max(4 * n * (1 - n), ease((t - 158) / 8) * 0.55); };
+  // How high a name stands: over the men's heads, and for a unit some way off over the horizon too, so that it doesn't lie on the
+  // men in front. From among the men, whoever is too far off to make out goes unnamed.
+  let stood = [0, 90, 0];
+  function nameHeight(unit, x, z) {
+    const over = heightAt(x, z) + (unit.kind === 'galley' ? 4.6 : unit.side === 'order' && !unit.ferry ? 4 : 2.3), far = Math.hypot(x - stood[0], z - stood[2]), sea = unit.kind === 'galley' || unit.kind === 'boat';
+    if (stood[1] - over > 2.6) return over;
+    return far > (sea ? 55 : 34) ? null : far > 9 ? Math.max(over, stood[1] + far * 0.05) : over;
+  }
+  const scene = { draw, nameHeight };
   function draw({ t, clock: now, viewProj, eye, cam }) {
     if (gl.isContextLost()) return;
     clock = now; view = viewProj; wideness = canvas.height / canvas.width; tallness = canvas.clientHeight || 340;
     pace(); size(); age();
-    const night = nightAt(t);
-    cn = 0; fires = [];
+    const night = nightAt(t), warm = warmAt(t), low = clamp(1 - (eye[1] - 9) / 22);
+    carved = waiting = false; cn = 0; fires = [];
     for (const b of moving) b.n = 0;
-    people(t, clock); scenes(t, clock, night); smoke(t, clock);
+    people(t, clock); scenes(t, clock, night); smoke(t, clock); stood = eye;
+    for (const [x, y, z, turn, size] of trees) cast.prop(cast.close(x, z, 34) ? 'tree' : 'treeFar', x, y, z, turn, size);
     fires.sort((a, b) => b[2] - a[2]);
     fireData.fill(0); for (let i = 0; i < 10; i++) fireData[i * 4 + 3] = 1;
     fires.slice(0, 10).forEach((f, i) => fireData.set(f, i * 4));
@@ -236,7 +264,12 @@ export function create(canvas, army) {
     gl.clearBufferfv(gl.COLOR, 0, [0.885 * pale, 0.835 * pale, 0.725 * pale, 0]); gl.clearBufferfv(gl.COLOR, 1, [0.5, 0.5, 0, 0]); gl.clearBufferfi(gl.DEPTH_STENCIL, 0, 1, 0);
 
     const light = (at) => { gl.uniform1f(at.uNight, night); gl.uniform4fv(at.uFire, fireData); gl.uniform1i(at.uFires, Math.min(10, fires.length)); };
-    gl.useProgram(land.p);
+    gl.useProgram(sky.p); gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    ray(sky.at, 0, viewProj, 'uRayX'); ray(sky.at, 1, viewProj, 'uRayY'); ray(sky.at, 3, viewProj, 'uRayZ');
+    gl.uniform1f(sky.at.uNight, night); gl.uniform1f(sky.at.uWarm, warm); gl.uniform1f(sky.at.uClock, clock);
+    if (low > 0) { gl.bindVertexArray(wallVao); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+    gl.useProgram(land.p); gl.uniform1f(land.at.uLow, low); gl.uniform1f(land.at.uWarm, warm); gl.uniform3fv(land.at.uEye, eye);
     gl.uniformMatrix4fv(land.at.uView, false, viewProj); gl.uniform2f(land.at.uEdge, EDGE.x, EDGE.z); gl.uniform2f(land.at.uPainted, PAINTED.x, PAINTED.z); gl.uniform1f(land.at.uClock, clock);
     gl.uniform1f(land.at.uLetters, ease((cam.dist - 62) / 45)); // the painted names are for the map, not for a man's eye view
     light(land.at);
@@ -281,6 +314,8 @@ export function create(canvas, army) {
     gl.uniform1f(wall.at.uHeat, (1 - night) * clamp((t - 84) / 20) * clamp((150 - t) / 10) * 0.9); gl.uniform1f(wall.at.uClock, clock);
     gl.bindVertexArray(wallVao);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (first) { first = false; quiet(ahead); }
+    if (waiting) scene.onchange?.();
   }
-  return { draw };
+  return scene;
 }
