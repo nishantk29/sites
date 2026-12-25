@@ -53,3 +53,17 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
   minute, so the number is the machine's as much as the page's. Measure again on a quiet machine.
 - Not done: chickens, men who keep out of houses in the town, a real phone.
 - Tests: `test/gettysburg-motion.test.mjs`.
+
+## Round three: one camera path
+
+- The camera is one path in `public/js/gettysburg/views.js` (`main.js` hands the player a single shot that reads it). Most rows give the
+  eye itself (place, height over the ground, the point looked toward, tip), because the ground is hilly; a repeated time is a cut.
+  `test/gettysburg-views.test.mjs` keeps the eye out of the ground and keeps every frame that Next lands on clear of a cut.
+- Houses are lower than a man is tall (men are drawn far larger than life), so a view from inside a street does not work: the eye is at
+  roof height. The retreat is watched from the open ground north of the town, then from behind the men climbing Cemetery Hill.
+- Culp's Hill is a steep cone here. Standing behind the line shows only the cone; the view is from its north foot, level with the walls.
+  Between 109 s and 122 s the rule that clears trees from the artist's line of sight clears only a narrow way (`aim.w` of 2 in
+  `strokes.js`), so the picture is among trunks and leaves.
+- The horse has a rump, belly, deep girth, arched neck, long head, mane, tail, jointed legs with black points, a blanket and a saddle.
+- Hachures on the painted map are finer and paler; near the eye the crayon strokes are finer and there are daisies and buttercups.
+- The wagons of wounded start at 158 s, and more keep coming, so the last ten seconds have a train going past.
