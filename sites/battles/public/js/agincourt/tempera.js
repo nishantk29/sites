@@ -1,8 +1,9 @@
 // The painting programs: Paris about 1410, seen from inside the picture. Egg colours modelled from a deep tone to a pale one with
 // fine strokes, blue skies paling to the horizon, burnished gold, polished steel. The scene is laid down first (colour, and beside
 // it which way each surface faces and how strongly to outline it); the last program goes round the shapes with brown ink.
-import { SKELETON } from './bones.js';
-import { SLOTS } from './figures.js';
+import { HORSE, skeleton } from '../engine/bones.js';
+import { SLOTS, TOOL } from './figures.js';
+import { POSES } from './moves.js';
 import { MAT } from './near.js';
 import { STUFF } from './country.js';
 
@@ -262,8 +263,8 @@ void main() {
 }`;
 
 // ---- Men and horses ----
-const horse = (on) => (on ? '#define HORSE\n' : '');
-export const manV = (mounted) => `${HEAD}${horse(mounted)}${SKELETON}
+const BONES = { poses: POSES.length, hold: [TOOL.spear, TOOL.axe, TOOL.stake, TOOL.mallet], busy: [TOOL.stake, TOOL.mallet], drawn: TOOL.drawn };
+export const manV = (mounted) => `${HEAD}${skeleton(BONES, mounted ? HORSE : null)}
 uniform mat4 uView; uniform float uFlat; uniform vec3 uSun; uniform sampler2D uDye;
 out vec3 vP; out vec3 vN; out vec3 vRaw; flat out vec4 vDye; flat out vec4 vWho; flat out vec4 vMore;
 void main() {
