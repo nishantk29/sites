@@ -118,13 +118,13 @@ function home() {
     r.onerror = () => { say(mic, t('search.novoice')); }; r.onend = () => mic.classList.remove('on');
     try { r.start(); } catch { mic.classList.remove('on'); }
   });
-  loadSearch();
+  loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
 // Latin letters first, then the writing of the visitor's language or of the question, each fetched once.
 const have = {};
-const part = (s) => (have[s] ||= json(`data/search-${s}.json`).catch((e) => { delete have[s]; throw e; }));
-let ideas; async function loadSearch(text = L().name) {
-  const need = scriptsIn(text), [c, ...parts] = await Promise.all([ideas ||= json('data/concepts.json'), ...need.map(part)]);
+const part = (s) => (have[s] ||= json(`data/${s}.json`).catch((e) => { delete have[s]; throw e; }));
+async function loadSearch(text = L().name) {
+  const need = scriptsIn(text), [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
   setConcepts(c); parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
 }
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|आर्सेनल|ആഴ്സണൽ|આર્સેનલ/;
