@@ -19,7 +19,7 @@ export function anatomy(slots, mats) {
   const of = (slot, mat, spare = 0) => `#${two(slots.indexOf(slot) * 8)}${two(mats[mat] * 8)}${two(Math.round(spare * 200))}`;
   const small = (f) => { if (!is.plain) f(); };
 
-  const SPARE = { [B.skirt]: (p) => max(0, -p[1] / is.hem), [B.string]: (p) => p[1], [B.tail]: (p) => p[1], [B.rein]: (p) => p[2], [B.trapper]: (p) => min(1, max(0, (76 - p[1]) / 48)) };
+  const SPARE = { [B.skirt]: (p) => max(0, -p[1] / is.hem), [B.string]: (p) => p[1], [B.tail]: (p) => p[1], [B.rein]: (p) => p[2], [B.trunk]: (p) => p[1] / 118, [B.drape]: (p) => min(1, max(0, (132 - p[1]) / 60)), [B.trapper]: (p) => min(1, max(0, (76 - p[1]) / 48)) };
   function pack(m) {
     const v = m.v, n = v.length / 10, out = new Float32Array(n * PIN), p = [0, 0, 0];
     for (let i = 0, o = 0; i < v.length; i += 10, o += PIN) {
@@ -62,8 +62,9 @@ export function anatomy(slots, mats) {
     const n = is.plain ? 8 : faces(18), ring = ([y, w, d, z, open]) => Array.from({ length: n + 1 }, (_, k) => { const a = -PI / 2 + open + (k / n) * (PI * 2 - open * 2); return [cos(a) * w, y, z + sin(a) * d]; }), R = rows.map(ring);
     for (let r = 0; r < R.length - 1; r++) for (let k = 0; k < n; k++) { const a = R[r][k], b = R[r][k + 1], c = R[r + 1][k + 1], d = R[r + 1][k], f = (p) => [p[0] * 6, (p[1] - 0.86) * 3, (p[2] - 0.01) * 6]; m.face(a, b, c, f(a), f(b), f(c), colour, H).face(a, c, d, f(a), f(c), f(d), colour, H); }
   }
-  function horse() {
-    const m = tool(), hide = (y, z) => [y * 100 - HY, -z * 100], HIDE = of('horse', 'hide'), MANE = of('mane', 'hair'), HOOF = of('black', 'leather'), N = B.neck, P = B.poll, n = is.plain ? 8 : faces(20);
+  // A horse, bare but for its bridle. `sock` is the dye of its legs below the knee.
+  function horse({ sock = 'horse' } = {}) {
+    const m = tool(), hide = (y, z) => [y * 100 - HY, -z * 100], HIDE = of('horse', 'hide'), SOCK = of(sock, 'hide'), MANE = of('mane', 'hair'), HOOF = of('black', 'leather'), N = B.neck, P = B.poll, n = is.plain ? 8 : faces(20);
     const at = (o) => (p) => { const [y, z] = hide(p[0], p[1]); return [0, y - o[1], z - o[2], p[2] * 100, (p[3] ?? p[2]) * 100]; }, inNeck = at(HORSE.neck), top = [0, HORSE.neck[1] + HORSE.poll[1], HORSE.neck[2] + HORSE.poll[2]], inHead = at(top);
     const hull = fewer([[0.83, 0.6, 0.03, 0.04], [0.82, 0.57, 0.1, 0.11], [0.815, 0.48, 0.155, 0.165], [0.805, 0.34, 0.178, 0.18], [0.785, 0.16, 0.168, 0.168], [0.765, -0.04, 0.17, 0.182], [0.765, -0.22, 0.165, 0.2], [0.79, -0.36, 0.148, 0.195], [0.82, -0.46, 0.11, 0.155], [0.84, -0.52, 0.05, 0.08]]);
     m.skin(hull.map(([y, z, w, h]) => Array.from({ length: n }, (_, k) => { const a = ((k + 0.5) / n) * PI * 2, s = sin(a), [Y, Z] = hide(y, z); return [cos(a) * w * 100 * (s < 0 ? 1 : 1 - 0.2 * s), Y + s * h * 100, Z]; })), HIDE, B.body, { cap: true, foot: true });
@@ -80,7 +81,7 @@ export function anatomy(slots, mats) {
     for (let i = 0; i < 4; i++) {
       const U = B.legA + i, L = B.lowA + i;
       if (i < 2) m.round([[0, -14, 0, 5.4, 9.6], [0, 0, 0, 6.6, 9.8], [0, 12, 0, 5.0, 6.8], [0, 24, 0, 3.7, 4.5], [0, 31, 0, 3.7, 4.4]], 12, HIDE, U); else m.round([[0, -16, 0, 6.0, 13], [0, -2, 0, 7.6, 14], [0, 10, 0, 5.8, 9.4], [0, 21, 0, 3.9, 5.8], [0, 31, -0.4, 3.6, 4.8]], 12, HIDE, U);
-      m.round([[0, -3, 0, 3.5, 4.2], [0, 1, 0.3, 3.8, 4.7], [0, 5, 0, 3.0, 3.7], [0, 17, 0, 2.3, 2.8], [0, 24, 0, 2.9, 3.4], [0, 28, 0.6, 2.6, 3.2]], 10, HIDE, L); m.round([[0, 27, 0.8, 3.1, 3.7], [0, 29, 1.2, 3.6, 4.2], [0, 34, 2.2, 4.7, 5.6]], 10, HOOF, L, { cap: true });
+      m.round([[0, -3, 0, 3.5, 4.2], [0, 1, 0.3, 3.8, 4.7], [0, 5, 0, 3.0, 3.7], [0, 17, 0, 2.3, 2.8], [0, 24, 0, 2.9, 3.4], [0, 28, 0.6, 2.6, 3.2]], 10, SOCK, L); m.round([[0, 27, 0.8, 3.1, 3.7], [0, 29, 1.2, 3.6, 4.2], [0, 34, 2.2, 4.7, 5.6]], 10, HOOF, L, { cap: true });
       small(() => m.round([[0, 22.5, -0.6, 3.1, 3.7], [0, 25, -1.4, 3.9, 4.9], [0, 29, -1, 4.0, 4.6]], 8, MANE, L)); // feather at the heel
     }
     const N2 = is.plain ? 4 : 9; m.skin(span(N2, (u) => { const r = [1.6, 3.0, 4.4, 5.0, 5.2, 4.9, 4.2, 3.2, 2.0, 0.6][Math.round(u * 9)]; return Array.from({ length: is.plain ? 5 : 8 }, (_, k) => { const a = (k / (is.plain ? 5 : 8)) * PI * 2; return [cos(a) * r, u, sin(a) * r * 0.8]; }); }), MANE, B.tail);

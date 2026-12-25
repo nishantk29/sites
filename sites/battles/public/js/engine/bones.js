@@ -5,9 +5,9 @@
 export const FIGURE = 28; // numbers for each figure, in the order of the attributes i0 to i6 below
 // Which bone a part hangs on. L and R are the figure's own left and right. Limbs run down their bone: y is how far along it is.
 export const BONE = { hip: 0, chest: 1, head: 2, thighL: 3, thighR: 4, shinL: 5, shinR: 6, armL: 7, armR: 8, foreL: 9, foreR: 10, tool: 11, bow: 12, footL: 13, footR: 14, skirt: 15, string: 16, arrow: 17,
-  body: 20, neck: 21, poll: 22, legA: 23, legB: 24, legC: 25, legD: 26, lowA: 27, lowB: 28, lowC: 29, lowD: 30, tail: 31, rein: 32, trapper: 33 };
+  body: 20, neck: 21, poll: 22, legA: 23, legB: 24, legC: 25, legD: 26, lowA: 27, lowB: 28, lowC: 29, lowD: 30, tail: 31, rein: 32, trapper: 33, trunk: 40, ear: 41, drape: 42 };
 // Where the neck leaves a horse's body and where its head joins the neck, for anatomy.js to carve from; and where a rider's feet are.
-export const HORSE = { neck: [0, 85, 36], poll: [0, 37.5, 27.5], hip: 62, front: 33, hind: -40, wide: 9.8, seat: 95, feet: [20, 50, 15] };
+export const HORSE = { neck: [0, 85, 36], poll: [0, 37.5, 27.5], hip: 62, front: 33, hind: -40, wide: 9.8, seat: 95, sits: 'hipY = 95.0; fL = vec3(20, 50, 15);' };
 const LONGBOW = { tip: 50, set: 6, bend: 9 }; // half its length, how far its tips stand back, and how much further when it is drawn
 export const vec = (v) => `vec3(${v.map((q) => q.toFixed(2)).join()})`;
 
@@ -15,7 +15,8 @@ const any = (what, list) => (list.length ? list.map((n) => `${what} == ${n}.0`).
 /**
  * The program text. `poses`: how many poses there are. `hold`: the tools a man may take in both hands. `busy`: the ones he works
  * with while his bow waits in the left. `drawn`: the number that means a bow with an arrow on it. `mount`: what he rides, or
- * nothing: { seat, feet, glsl } with the functions rock() for the whole animal and beast() for its parts.
+ * nothing: { sits, glsl }, where he sits and has his left foot, and the functions rock() for the whole animal and beast() for its
+ * parts; and, if it has them, `along`, which moves a rider forward or back, and `fallen`, how far the beast shifts as it goes over.
  */
 export const skeleton = ({ poses, hold, busy, drawn, bow = LONGBOW }, mount = null) => `
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
@@ -45,7 +46,7 @@ vec4 posed(int k) { int a = int(i2.x) * 5 + k, b = int(i2.y) * 5 + k, c = int(i2
 void pose() {
   vec4 a = posed(0), b = posed(1), c = posed(2), d = posed(3), e = posed(4); lean = a.w; nod = c.w; twist = d.w; hipY = 47.0 - b.w - i6.z;
   w = e.xyz; fL = a.xyz; fR = b.xyz; hL = c.xyz; hR = d.xyz;
-${mount ? `  hipY = ${mount.seat.toFixed(1)}; fL = ${vec(mount.feet)}; fR = fL * vec3(-1, 1, 1); hL.y += hipY - 47.0; hR.y += hipY - 47.0; vec3 o = vec3(0, hipY, 0);` : `
+${mount ? `  ${mount.sits} fR = fL * vec3(-1, 1, 1); hL.y += hipY - 47.0; hR.y += hipY - 47.0; vec3 o = vec3(0, hipY, 0);` : `
   float st = i3.z, ph = i3.y * 2.0 * PI; vec3 o = vec3(0, 47, 0);
   for (int s = 0; s < 2; s++) { float q = ph + (s == 0 ? 0.0 : PI); vec3 f = vec3(s == 0 ? 7.0 : -7.0, (8.0 + 12.0 * i1.w) * max(0.0, -sin(q)), 17.0 * cos(q)); if (s == 0) fL = mix(fL, f, st); else fR = mix(fR, f, st); }
   hL.z -= 9.0 * cos(ph) * st; hR.z += 4.0 * cos(ph) * st; hipY -= st * (2.0 + 2.4 * cos(2.0 * ph)); twist += 0.12 * st * cos(ph);`}
@@ -94,7 +95,7 @@ ${mount ? mount.glsl : ''}
 // Place and facing in the world.
 void stand(int j, inout vec3 p, inout vec3 n) {
   pose();
-${mount ? `  if (j < 20) { man(j, aM.w, p, n); rock(p, n); } else beast(j, aM.w, p, n);
+${mount ? `  if (j < 20) { man(j, aM.w, p, n); ${mount.along ?? ''} rock(p, n); } else beast(j, aM.w, p, n);
   mat3 m = rz(i1.y); p = m * p + ${vec(mount.fallen ?? [38, 14, 0])} * vec3(-sin(i1.y), abs(sin(i1.y)), 0.0); n = m * n;` : `
   man(j, aM.w, p, n);
   mat3 m = rx(i1.y); p = m * p + vec3(0, 9.0 * abs(sin(i1.y)), -46.0 * sin(i1.y)); n = m * n; m = rz(i1.z); p = m * p; n = m * n;`}

@@ -2,21 +2,19 @@
 // check them with no browser. Nothing here is a new claim: it reads the units' own speed, `alive`, `wild` and `falls`, and
 // the stretches in which the sources have the archers planting stakes and shooting.
 import { poseAt, place, smooth } from '../engine/timeline.js';
+import { STEP, act, clamp, clear, falling, fresh, gait, lagOf, pose as p, posed, ramp, read } from '../engine/pace.js';
 import { TOOL } from './figures.js';
 
+export { clear, falling, fresh, gait, lagOf, posesAt, read, LAGS } from '../engine/pace.js';
+
 export const MAN = 0.036; // field units per body unit: a man of about 100 stands a little over 3.5 units tall
-const STEP = 0.1, TAU = Math.PI * 2;
+const TAU = Math.PI * 2;
 // Ground covered by one full stride. A foot on the ground goes back exactly as fast as the body goes on, so nobody slides.
 export const STRIDE = { foot: 68 * MAN, horse: 150 * MAN };
 export const VOLLEY = { from: 25.4, to: 61, cycle: 2.6, loose: 1.95 };
 export const STAKES = { from: 22.8, to: 25.6 };
 
-const clamp = (v) => Math.min(1, Math.max(0, v));
-const ramp = (t, a, b) => smooth(clamp((t - a) / (b - a)));
-
 // --- the drawn poses ------------------------------------------------------------------------------------------------
-// Feet, hands and the line of the weapon in body units (hips at 47, shoulders at 77); lean, drop, nod and twist of the body.
-const p = (fL, fR, hL, hR, w, lean = 0, drop = 0, nod = 0, twist = 0) => ({ fL, fR, hL, hR, w, lean, drop, nod, twist });
 const list = {
   stand: p([9, 0, 3], [-9, 0, -2], [18, 48, 9], [-18, 60, 14], [0, 1, 0.05], 0.02),
   ease: p([12, 0, 5], [-8, 0, -4], [-8, 66, 17], [-15, 56, 15], [0.06, 1, -0.04], 0.1, 2, 0.28, 0.15),
@@ -45,9 +43,7 @@ const list = {
   ride: p([19, 5, 12], [-19, 5, 12], [6, 56, 22], [-17, 58, 14], [0, 1, 0.12], 0.05),
   couch: p([19, 5, 12], [-19, 5, 12], [7, 58, 24], [-17, 55, 8], [0.12, -0.06, 1], 0.28, 0, 0.1),
 };
-const names = Object.keys(list);
-export const POSES = names.map((n) => list[n]);
-export const POSE = Object.fromEntries(names.map((n, i) => [n, i]));
+export const { POSES, POSE } = posed(list);
 
 // --- how far, how fast, which way --------------------------------------------------------------------------------------
 // Sampled every tenth of a second: the ground covered with its sign, the speed, and whether men have turned about to go back.
@@ -67,15 +63,6 @@ export function tables(army, duration) {
     return { dist, speed, about };
   });
 }
-export const read = (table, t) => { const x = Math.min(table.length - 1, Math.max(0, t / STEP)), i = Math.floor(x); return table[i] + (table[Math.min(table.length - 1, i + 1)] - table[i]) * (x - i); };
-// How hard the legs work: not at all when the unit stands, a full step from a slow walk up.
-export const gait = (speed) => smooth(clamp((speed - 0.06) / 0.7));
-
-// Men answer an order one after another, not all at once: four beats, a fifth of a second apart.
-export const LAGS = 4;
-export const lagOf = (f) => Math.min(LAGS - 1, Math.floor(((f.luck * 7919) % 1) * LAGS));
-export const posesAt = (unit, t) => Array.from({ length: LAGS }, (_, k) => poseAt(unit.keys, Math.max(0, t - k * 0.2)));
-
 const spot = [0, 0];
 export function standing(pose, f, kind, out = spot) {
   if (kind === 'knight') place({ ...pose, w: pose.w * 1.3 }, f.u, f.v * 1.75, out); // horsemen need room, and the room is behind them
@@ -104,22 +91,6 @@ function shooting(m, c) {
   if (c < 2.05) return act(m, P.full, P.loosed, (c - VOLLEY.loose) / 0.1);
   return act(m, P.loosed, P.nock, ramp(c, 2.15, VOLLEY.cycle));
 }
-const act = (m, a, b, k, w = 1) => { m.a = a; m.b = b; m.k = k; m.w = w; return m; };
-
-// A man who falls: `since` seconds after he is hit. Thrown back or down, he lies where he fell and does not stir again.
-export function falling(since, way) {
-  const down = smooth(clamp((since - 0.12) / 1.15));
-  return { down, tilt: way * (down * 1.5 + (since < 0.3 ? Math.sin(clamp(since / 0.3) * Math.PI) * 0.12 : 0)), faded: smooth(clamp((since - 1.6) / 3.2)) };
-}
-
-// A figure's state is one object used again for every man, so nothing is made anew 750 times a frame.
-export function clear(m) {
-  m.a = m.b = m.k = m.c = m.w = m.x = m.z = m.yaw = m.tilt = m.roll = m.rear = m.sunk = m.phase = m.stride = m.tool = 0;
-  m.mud = m.faded = m.turn = m.gallop = m.neck = m.drop = m.stuck = m.small = 0; m.shown = m.rider = 1; m.state = '';
-  return m;
-}
-export const fresh = () => clear({});
-
 // Where each man of a unit is and what he does at time t. `clock` runs even while the battle is paused, for small idle movements.
 export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
   clear(m);
