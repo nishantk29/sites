@@ -43,8 +43,7 @@ export function crows(put, t, clock) {
   for (const c of CROWS) {
     const up = ramp(t, c.away, c.away + 4) * (1 - ramp(t, c.back, c.back + 4.5)), home = t > 60, a = clock * (0.22 + c.s * 0.12) + c.s * 40;
     const gx = home ? c.x2 : c.x, gz = home ? c.z2 : c.z, ax = (c.i % 2 ? 50 : -50) + Math.cos(a) * (4 + c.r * 0.5), az = -12 + Math.sin(a) * c.r * 0.8, x = gx + (ax - gx) * up, z = gz + (az - gz) * up, y = (11 + 9 * c.s) * up;
-    const beat = (clock * (1.9 + c.s) + c.s * 9) % 1, peck = Math.sin(clock * 1.1 + c.s * 50) > 0.35;
-    const frame = up > 0.02 ? (beat < 0.3 ? 0 : beat < 0.5 ? 1 : beat < 0.8 ? 2 : 1) : peck ? 4 : 3;
-    put(`crow/${frame}`, x, y, z, 0.024 + 0.007 * c.s, { flip: up > 0.02 ? Math.sin(a) > 0 : c.s > 0.5 });
+    const aloft = up > 0.02, turn = aloft ? Math.PI - a : c.s * 40, peck = !aloft && Math.sin(clock * 1.1 + c.s * 50) > 0.35;
+    put(x, y, z, turn, 1.0 + 0.3 * c.s, aloft ? 1 : 0, c.s, peck);
   }
 }

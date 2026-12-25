@@ -26,7 +26,7 @@ export const CHAPTERS = [
 // The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
-  from: 43, to: 86, scale: '40',
+  from: 64, to: 86, scale: '40',
   says: 'You see this from the side, with the English on the left and the French on the right. The brown wool is mud. It climbs each Frenchman, and it covers those who fall.',
 };
 

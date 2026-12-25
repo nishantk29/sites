@@ -4,7 +4,7 @@
 import { poseAt, place, smooth } from '../engine/timeline.js';
 import { TOOL } from './figures.js';
 
-export const MAN = 0.052; // field units per body unit: a man of about 100 stands a little over 5 units tall
+export const MAN = 0.036; // field units per body unit: a man of about 100 stands a little over 3.5 units tall
 const STEP = 0.1, TAU = Math.PI * 2;
 // Ground covered by one full stride. A foot on the ground goes back exactly as fast as the body goes on, so nobody slides.
 export const STRIDE = { foot: 68 * MAN, horse: 150 * MAN };
@@ -129,7 +129,7 @@ export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
     // The dead keep the place and the way they faced when they were hit.
     if (!f.spot) { const q = poseAt(unit.keys, f.falls); f.spot = [...standing(q, f, unit.kind, [0, 0]), q.a]; }
     const since = t - f.falls, prisoner = unit.kind === 'prisoner', way = prisoner || pick % 3 === 0 ? 1 : -1, fall = falling(since * (prisoner ? 0.55 : 1), way);
-    const across = ((pick % 2 ? 90 : -90) + f.jx * 95) * (way > 0 ? 1 : 1); // most lie across the page, as painters lay them
+    const across = ((pick % 2 ? 90 : -90) + f.jx * 95) * (way > 0 ? 1 : 1); // most lie across the reader's view, as painters lay them
     m.state = 'dead'; [m.x, m.z] = f.spot; m.yaw = f.spot[2] + (across - (f.spot[2] % 180)) * fall.down;
     m.tilt = fall.tilt; m.faded = fall.faded; m.sunk = 0.25 * fall.down; m.mud = 0.1 + 0.16 * f.luck;
     m.a = m.b = [P.deadA, P.deadB, P.deadC][pick % 3]; m.c = prisoner ? P.kneel : P.stand; m.w = fall.down; m.tool = TOOL.none; m.turn = (f.jz) * 1.1;
@@ -143,7 +143,7 @@ export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
   const wet = unit.side === 'france' ? ramp(t, 40, 57) : ramp(t, 12, 30) * 0.4; m.mud = wet * (0.45 + 0.35 * f.luck);
   if (horsed) return ride(unit, f, m, t, tt, clock, speed, go, pose, pick);
   if (unit.kind === 'archer') return archer(unit, f, m, t, tt, clock, go, slow, pose);
-  if (unit.kind === 'prisoner') { m.c = P.bound; act(m, P.kneel, P.kneel, 0, ramp(t, 91 + f.luck * 2, 93 + f.luck * 2)); m.stride *= 1 - m.w; m.turn *= 0.4; m.mud = 0.6; return m; }
+  if (unit.kind === 'prisoner') { m.c = P.bound; act(m, P.kneel, P.kneel, 0, ramp(t, 91 + f.luck * 2, 93 + f.luck * 2)); m.stride *= 1 - m.w; m.turn *= 0.4; m.mud = 0.4; return m; }
   if (unit.kind === 'crossbow') { m.tool = f.luck * 997 % 2 < 1 ? TOOL.crossbow : TOOL.bow; act(m, P.ease, P.drink, 0, m.tool === TOOL.bow ? 0 : slow * 0.6 * (1 - go)); return m; }
   m.tool = unit.kind === 'englishArms' && pick % 3 === 0 ? TOOL.axe : unit.kind === 'servant' && pick % 3 ? TOOL.none : TOOL.spear;
   const fight = ramp(t, 56.5, 58) * (1 - ramp(t, 88 + f.luck * 3, 90 + f.luck * 3)) * (unit.kind.endsWith('Arms') ? 1 : 0);
