@@ -7,6 +7,7 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
+- `games/early-round`
 - `games/four-groups`
 - `games/imposter-night`
 - `games/odd-card`
@@ -164,6 +165,20 @@ Reused code, fonts and data:
 - None.
 
 Placeholder: the folder has only a README, with no game code yet.
+
+## Early Round
+
+`games/early-round`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+Game rules and code are original.
 
 ## Eights Wild
 

@@ -4,6 +4,7 @@
   "games/code-duel",
   "games/council-night",
   "games/deduce",
+  "games/early-round",
   "games/four-groups",
   "games/imposter-night",
   "games/odd-card",
@@ -260,6 +261,13 @@
    "inspiredBy": [],
    "reusedCode": [],
    "note": "Placeholder: the folder has only a README, with no game code yet."
+  },
+  {
+   "app": "games/early-round",
+   "title": "Early Round",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "Game rules and code are original."
   },
   {
    "app": "games/eights-wild",

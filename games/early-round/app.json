@@ -1,0 +1,44 @@
+{
+  "hub": [
+    {
+      "order": 320,
+      "id": "earlyround",
+      "visible": false,
+      "kind": "game",
+      "name": "Early Round",
+      "href": "https://earlyround.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Race your delivery cart home before the city wakes.",
+      "about": "Race your delivery cart home before the city wakes.",
+      "color": "#E2643C",
+      "ink": "#111113",
+      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "earlyround.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Early Round",
+    "inspiredBy": [],
+    "reusedCode": [],
+    "note": "Game rules and code are original.",
+    "needsReview": true
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}

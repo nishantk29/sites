@@ -341,5 +341,16 @@ window.GAMES = [
     about: "A running game. Bas carries the one watch that is right across the city, from one in the morning until noon, over rooftops, rails and carts. Twelve levels, one for each hour.",
     color: "#1E2B42", ink: "#FFF6E0",
     mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
+  },
+  {
+    id: "earlyround", visible: false, kind: "game",
+    name: "Early Round",
+    href: "https://earlyround.hatethespurs.com",
+    players: "2-8 players", min: 2, max: 8,
+    situations: ["living-room"], styles: ["one-phone"],
+    tag: "Race your delivery cart home before the city wakes.",
+    about: "Race your delivery cart home before the city wakes.",
+    color: "#E2643C", ink: "#111113",
+    mark: '<circle cx="24" cy="24" r="16"/>'
   }
 ];
