@@ -4,6 +4,7 @@ import { T } from '../core/build.js';
 import { cableRuns, dice, folds, range, rgb, ridge } from './shapes.js';
 import { GORGE, gorgeBackdrop, gorgeBlock, gorgeGround } from './gorge.js';
 import { ledge, PASS, passBackdrop, passBlock, passGround } from './pass.js';
+import { grate, WORKS, worksBackdrop, worksGround } from './works.js';
 
 // The Terraces: apricot evening over plum hills, going to ink. Warm walls, one red.
 export const TERRACE = {
@@ -191,6 +192,7 @@ const WORLDS = {
   terraces: { P: TERRACE, backdrop: terraceBackdrop, ground: terraceGround, block: (m, P, r, b, at) => (b.look === 'cottage' ? house(m, P, r, b, at) : crate(m, P, r, b)) },
   gorge: { P: GORGE, backdrop: gorgeBackdrop, ground: gorgeGround, block: (m, P, r, b, at) => (b.look === 'hut' ? gorgeBlock(m, P, r, b, at) : crate(m, P, r, b)) },
   pass: { P: PASS, backdrop: passBackdrop, ground: passGround, block: (m, P, r, b, at) => (b.look === 'crate' ? crate(m, P, r, b) : passBlock(m, P, r, b, at)) },
+  works: { P: WORKS, backdrop: worksBackdrop, ground: worksGround, block: (m, P, r, b) => (b.look === 'gate' ? null : crate(m, P, r, b)) },
 };
 export const palette = (L) => WORLDS[L.world || 'terraces'].P;
 
@@ -207,6 +209,7 @@ export function scenery(L) {
   W.ground({ land, back, front }, P, r, L, deepY, clear);
   for (const b of L.blocks) { const at = (b.x0 + b.x1) / 2; W.block(land, P, r, b, at); if (b.look === 'cottage' || b.look === 'hut') lamps.push({ x: at, y: b.y0 + 60, r: 150, k: 0.4, from: at + 60 }); }
   for (const s of L.shelves) {
+    if (s.look === 'grate') { grate(back, P, s); continue; }
     if (s.look === 'ledge') { ledge(land, P, s); continue; }
     land.box(s.x0, s.y, s.x1 - s.x0, 8, P.woodLit, P.wood); land.box(s.x0, s.y, s.x1 - s.x0, 2.4, tone(P.woodLit, 1.25));
     const foot = groundUnder(L, (s.x0 + s.x1) / 2, s.y);
@@ -223,7 +226,7 @@ export function scenery(L) {
   for (const b of L.spans) bridge(back, lamps, P, b, L);
   for (const b of L.brambles) thicket(land, front, P, r, b);
   for (const p of L.posts) { junction(back, P, p); lamps.push({ x: p.x + 13, y: p.y - 92, r: 210, k: 0.8, from: p.x, halo: true }); }
-  if (L.arena) for (const x of L.arena.posts) (L.arena.kind === 'owl' ? lantern : bollard)(back, P, x, L.arena.y);
+  if (L.arena && L.arena.kind !== 'collector') for (const x of L.arena.posts) (L.arena.kind === 'owl' ? lantern : bollard)(back, P, x, L.arena.y);
   if (L.arena?.kind === 'owl') beam(back, P, L.arena);
   return { far, mid, hills, near, back, land, front, lamps, first };
 }

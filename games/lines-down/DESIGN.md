@@ -20,7 +20,8 @@ Uses the Game Night family kit (`packages/game-kit`) and the games' table look (
 - Each world has its own land, colours and tune, and keeps the same lamp, poles and bulbs. The Terraces: apricot over plum hills,
   farmhouses, a tune in four. The Gorge: pale jade sky, tall pale cliffs over a green river, pines and one iron-red bridge, a
   tune in six. The Pass: rose light on snow with blue shadow, sharp peaks, firs, log huts with a stove each, a slow sparse tune.
-  `draw/scenery.js` holds the first and the parts they share, `draw/gorge.js` the second, `draw/pass.js` the third.
+  `draw/scenery.js` holds the first and the parts they share, `draw/gorge.js` the second, `draw/pass.js` the third. The Old Works: inside, with buff walls, tall windows full of sunset, bottle green
+  machines banded with brass, a low tune over a machine. `draw/works.js` holds it.
 - Everything is drawn by the page (`public/js/draw`), with WebGL 2. There are no picture files in play. The pictures on the
   front page and in the list of levels are taken from the game by `tools/art.mjs`; run it again after changing the drawing.
 

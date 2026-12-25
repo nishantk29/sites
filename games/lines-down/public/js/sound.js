@@ -30,6 +30,14 @@ const PASS = {
   // a clock, for something that counts
   march: [40, 0, 52, 0, 40, 0, 52, 51, 40, 0, 52, 0, 43, 0, 54, 47], fight: 0.24,
 };
+// The Old Works: D minor over a machine that never quite stops.
+const WORKS = {
+  beat: 0.25, walk: [0, 1, 0, 2, 0, 3, 2, 1],
+  bars: [[38, [57, 62, 65, 69]], [38, [57, 60, 65, 69]], [34, [58, 62, 65, 70]], [36, [55, 60, 64, 67]], [43, [58, 62, 67, 70]], [41, [57, 60, 65, 72]], [40, [58, 61, 64, 67]], [45, [57, 61, 64, 69]]],
+  air: [[0, 74, 3], [3, 77, 1], [4, 76, 2], [6, 72, 2], [8, 69, 6], [16, 70, 3], [19, 74, 1], [20, 72, 2], [22, 70, 2], [24, 67, 6], [32, 70, 2], [34, 74, 2], [36, 79, 3], [39, 77, 1], [40, 76, 2], [42, 72, 4], [48, 73, 3], [51, 76, 1], [52, 79, 3], [56, 81, 6],
+    [64, 86, 3], [67, 84, 1], [68, 81, 4], [74, 77, 4], [80, 82, 3], [83, 81, 1], [84, 77, 4], [90, 79, 4], [96, 82, 2], [98, 79, 2], [100, 74, 4], [104, 77, 2], [106, 76, 2], [108, 72, 4], [112, 70, 3], [115, 73, 1], [116, 76, 4], [120, 73, 2], [122, 69, 5]],
+  march: [38, 38, 50, 0, 38, 41, 0, 44, 38, 38, 50, 0, 46, 0, 45, 41], fight: 0.17,
+};
 const TERRACES = { beat: 0.315, walk: WALK, bars: BARS, air: AIR, march: MARCH, fight: 0.2 };
 export function makeSound(settings) {
   let tune = TERRACES, ac = null, out, music, fx, echo, timer = 0, beat = 0, next = 0, part = 0, boss = false, rail = null, climb = 0, climbAt = 0, hiss = null;
@@ -86,6 +94,8 @@ export function makeSound(settings) {
     bulb: (t) => { if (t - climbAt > 1.4) climb = 0; climbAt = t; const n = [74, 77, 79, 81, 84, 86, 89, 91][Math.min(7, climb++)]; pluck(n, t, 0.36, 3, fx, 0.3); tone('sine', hz(n), t, 0.3, 0.07); },
     glass: (t) => [86, 90, 93, 98].forEach((n, i) => { tone('sine', hz(n), t + i * 0.07, 0.9, 0.12); tone('sine', hz(n) * 2.76, t + i * 0.07, 0.3, 0.025); }),
     cell: (t) => [62, 69, 74].forEach((n, i) => pluck(n, t + i * 0.08, 0.5, 5, fx)), boots: (t) => [57, 64, 69, 76].forEach((n, i) => pluck(n, t + i * 0.07, 0.5, 5, fx)),
+    flood: (t) => { brush(t, 1.6, 500, 0.4, fx, 'bandpass', 1500); tone('sawtooth', 220, t, 0.5, 0.1, { end: 330, cut: 900 }); }, valve: (t) => { for (const d of [0, 0.09, 0.18]) tone('square', 640 - d * 900, t + d, 0.06, 0.07, { cut: 2200 }); brush(t + 0.2, 1.1, 1800, 0.34, fx, 'bandpass', 240); },
+    charge: (t) => { tone('sawtooth', 90, t, 0.4, 0.16, { end: 420, cut: 1400 }); brush(t + 0.3, 0.5, 5200, 0.2, fx, 'highpass'); }, zap: (t) => { brush(t, 0.3, 4200, 0.45, fx, 'highpass'); tone('sawtooth', 1300, t, 0.3, 0.16, { end: 120, cut: 2600 }); },
     dig: (t) => brush(t, 0.12, 1800, 0.26, fx, 'bandpass', 700), leap: (t) => { brush(t, 0.16, 900, 0.24, fx, 'bandpass', 2200); tone('sine', 1500, t, 0.09, 0.05, { end: 2100 }); },
     chill: (t) => { for (const n of [88, 87, 84]) tone('sine', hz(n), t + (88 - n) * 0.05, 0.5, 0.07); brush(t, 0.4, 5200, 0.1, fx, 'highpass'); },
     crack: (t) => { brush(t, 0.05, 4200, 0.3, fx, 'highpass'); tone('sine', 2600, t, 0.07, 0.06, { end: 1900 }); }, shatter: (t) => { brush(t, 0.18, 5200, 0.24, fx, 'highpass'); for (const n of [96, 101, 99]) tone('sine', hz(n), t + (n % 5) * 0.02, 0.16, 0.04); },
@@ -111,7 +121,7 @@ export function makeSound(settings) {
     hear(e) { if (ac && ac.state === 'running' && settings.sound) on[e.k]?.(ac.currentTime + 0.002, e); },
     // how fast she is sliding along a wire
     slide(v) { if (rail) { rail.g.gain.setTargetAtTime(v ? Math.min(0.2, 0.03 + v * 0.02) : 0, ac.currentTime, 0.04); rail.band.frequency.setTargetAtTime(700 + v * 240, ac.currentTime, 0.05); } },
-    start(world) { tune = { gorge: GORGE, pass: PASS }[world] || TERRACES; beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
+    start(world) { tune = { gorge: GORGE, pass: PASS, works: WORKS }[world] || TERRACES; beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
     parts(n, fight) { part = n; if (fight !== boss) { boss = fight; beat = 0; } },
     rest() { ac?.suspend(); }, wake() { ac?.resume(); },
   };

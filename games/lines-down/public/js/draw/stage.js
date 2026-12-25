@@ -64,6 +64,7 @@ export function makeStage(canvas, { calm = false } = {}) {
     const half = W / k / 2, tall = H / k, room = low / k;
     let aimX = h.x + Math.max(-1, Math.min(1, (h.hang >= 0 ? (L.ropes[h.hang].dx ? h.vx / 6 : 0) : h.vx / 3.9) + (h.wire >= 0 ? h.wv / 5 : 0))) * half * 0.36 + (h.hang >= 0 && !L.ropes[h.hang].dx ? 0.6 : h.face) * half * 0.12;
     if (L.arena?.kind === 'heron' && now.boss.hp && now.boss.mode !== 'wait') aimX = h.x + Math.max(-half * 0.62, Math.min(half * 0.62, (boss.bx - h.x) * 0.5)); // keep the heron in the picture
+    if (L.arena?.kind === 'collector' && ['call', 'sweep', 'down'].includes(now.boss.mode)) aimX = h.x + Math.max(-half * 0.6, Math.min(half * 0.6, (boss.x - h.x) * 0.5)); // and see the Collector coming
     const wantY = h.y - tall * (W > H ? 0.17 : 0.13) + room * 0.5;
     if (!cam) cam = { x: aimX, y: wantY, v: 0 };
     cam.x += (aimX - cam.x) * (1 - Math.pow(0.945, dt));

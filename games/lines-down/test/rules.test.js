@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { level, T, wireY } from '../public/js/core/build.js';
-import { begin, clone, FULL, HERO, keep, press, step } from '../public/js/core/step.js';
+import { begin, clone, current, FULL, HERO, keep, press, step } from '../public/js/core/step.js';
 
 const yard = (place, land = [[60, 4]]) => level({ id: 't', name: 'Test' }, land, (p) => { p.post(3, 4); place?.(p); });
 const run = (L, s, input, n, seen = []) => { for (let i = 0; i < n; i++) { step(L, s, press(input)); seen.push(...s.events.map((e) => e.k)); } return seen; };
@@ -138,4 +138,42 @@ test('each lamp counts once against the owl, and the third sends it off', () => 
   const L = yard((p) => p.audit(2, 30, 4, [8, 16, 24])), s = begin(L); let seen = [];
   for (const [i, x] of L.arena.posts.entries()) for (const again of [0, 1]) { Object.assign(s.hero, { x: x - 20, y: L.arena.y, vx: 0, face: 1, ground: true, cool: 0, swing: 0 }); if (s.boss.mode !== 'gone') Object.assign(s.boss, { mode: 'away', n: 2 }); seen = run(L, s, { swing: true }, 12); run(L, s, {}, 20); assert.equal(s.boss.hp, 2 - i, `lamp ${i} ${again}`); }
   assert.equal(s.boss.mode, 'gone');
+});
+
+// ---- the Old Works
+test('a chamber fills once she is inside, and the water sends her back', () => {
+  const L = yard((p) => p.tank(6, 20, 3, 9, 1, 20, 4)), s = begin(L); run(L, s, {}, 200); assert.equal(s.tanks[0].m, 0);
+  s.hero.x = 9 * T; let seen = []; while (!s.falls && s.t < 900) run(L, s, {}, 1, seen);
+  assert.ok(seen.includes('flood') && seen.includes('splash')); assert.equal(s.hero.x, 3 * T); assert.equal(s.tanks[0].m, 0);
+});
+test('turning the valve empties the chamber and opens its gate', () => {
+  const L = yard((p) => { p.tank(6, 14, 3, 9, 0.2, 12, 4); p.gate(19.3, 4, 10); }), s = begin(L); s.hero.x = 17 * T; run(L, s, { right: true }, 60); assert.ok(s.hero.x < 19.3 * T);
+  s.hero.x = 12 * T - 20; s.hero.vx = 0; s.hero.face = 1; run(L, s, {}, 1); assert.ok(run(L, s, { swing: true }, 12).includes('valve'));
+  run(L, s, { right: true }, 160); assert.ok(s.hero.x > 20 * T); assert.equal(s.tanks[0].y, L.tanks[0].y0);
+});
+test('belts carry her, one way or the other', () => {
+  const ride = (look) => { const L = yard(null, [[60, 4, 4, look]]), s = begin(L); s.hero.x = 30 * T; run(L, s, {}, 60); return s.hero.x / T - 30; };
+  assert.ok(ride('belt') > 2); assert.ok(ride('back') < -2);
+});
+test('blades hurt and the hub does not', () => {
+  const L = yard((p) => p.rotor(10, 5, 3, 2, 200)), s = begin(L); s.hero.safe = 0; s.hero.x = 10 * T; assert.ok(!run(L, s, {}, 1).includes('hurt'));
+  s.hero.x = 12 * T; assert.ok(run(L, s, {}, 110).includes('hurt'));
+});
+test('current spits before it comes on, and only then hurts', () => {
+  const L = yard((p) => p.spark(6, 4, 5, 200, 60)), s = begin(L), d = L.sparks[0]; let warned = 0; s.hero.safe = 0; s.hero.x = d.x;
+  for (let i = 0; i < 199; i++) { const seen = run(L, s, {}, 1), k = current(d, s.t); if (k === 1) warned++; if (seen.includes('hurt')) { assert.equal(k, 2); break; } }
+  assert.equal(warned, 40); assert.equal(s.hero.hp, 1);
+});
+test('a live wire throws her off, a dead one does not', () => {
+  const ride = (at) => { const L = yard((p) => { p.wire(5, 9, 50, 8, 1); p.live(400, 200, at); }), s = begin(L); Object.assign(s.hero, { x: 10 * T, y: -7 * T, ground: false, safe: 0 }); return run(L, s, {}, 40); };
+  assert.ok(ride(0).includes('hook') && !ride(0).includes('hurt')); assert.ok(ride(220).includes('hurt'));
+});
+test('the Collector drops only in a live coil, and only then can be hurt', () => {
+  const sweep = (hot) => { const L = yard((p) => p.hoard(2, 30, 4, [9, 23])), s = begin(L), b = s.boss; s.hero.x = 16 * T; s.hero.safe = 999; Object.assign(b, { mode: 'sweep', n: 0, fx: b.x, dir: -1, hot, coil: 0 }); const seen = run(L, s, {}, 91); return { L, s, seen }; };
+  assert.ok(!sweep(0).seen.includes('zap')); const { L, s, seen } = sweep(110); assert.ok(seen.includes('zap')); assert.equal(s.boss.mode, 'down');
+  Object.assign(s.hero, { x: s.boss.x - 24, vx: 0, face: 1, ground: true, swing: 0 }); run(L, s, {}, 1); assert.ok(run(L, s, { swing: true }, 12).includes('hit')); assert.equal(s.boss.hp, 2);
+});
+test('a knock on a breaker charges its own coil', () => {
+  const L = yard((p) => p.hoard(2, 30, 4, [9, 23])), s = begin(L); Object.assign(s.hero, { x: L.arena.boxes[1] - 24, face: 1 }); Object.assign(s.boss, { mode: 'perch', n: 0 });
+  assert.ok(run(L, s, { swing: true }, 12).includes('charge')); assert.equal(s.boss.coil, 1);
 });

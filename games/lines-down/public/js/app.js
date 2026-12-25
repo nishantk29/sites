@@ -18,6 +18,10 @@ const LINES = {
   'the-toll': 'A heron has the bridge. Nobody crosses without paying.',
   'snow-fence': 'Above the trees the snow has buried the posts.',
   'hut-to-hut': 'Every hut has a stove. It’s a long way between them.',
+  penstock: 'The water still comes down. Nobody has been here to shut it off.',
+  'turbine-hall': 'The belts run and the blades turn, and none of it for anyone.',
+  'live-side': 'Half the wires in here are carrying. Watch which half.',
+  'the-collector': 'Every coil the valley lost is in one nest.',
   whiteout: 'The only way over is through it.',
   'the-auditor': 'An owl keeps the count up here. It dislikes changes.',
 };

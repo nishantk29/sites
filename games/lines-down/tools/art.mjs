@@ -20,6 +20,8 @@ const SHOTS = [
   { file: 'under-the-bridge', level: 6, x: 33, w: 960, h: 540 }, { file: 'the-toll', level: 7, boss: 'gulp', w: 960, h: 540, post: 3 },
   { file: 'snow-fence', level: 8, x: 110.5, w: 960, h: 540 }, { file: 'hut-to-hut', level: 9, x: 86, w: 960, h: 540 },
   { file: 'whiteout', level: 10, x: 83, w: 960, h: 540 }, { file: 'the-auditor', level: 11, boss: 'look', w: 960, h: 540, post: 3 },
+  { file: 'penstock', level: 12, x: 104, w: 960, h: 540 }, { file: 'turbine-hall', level: 13, x: 66, w: 960, h: 540 },
+  { file: 'live-side', level: 14, x: 90, w: 960, h: 540 }, { file: 'the-collector', level: 15, boss: 'sweep', w: 960, h: 540, post: 2 },
 ];
 const PAGE = `<!doctype html><canvas id="c"></canvas><script type="module">
 import { LEVELS } from '/js/levels/index.js'; import { begin, step, clone, press } from '/js/core/step.js'; import { makeStage } from '/js/draw/stage.js';
