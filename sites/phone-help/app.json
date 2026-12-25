@@ -104,6 +104,16 @@
         ]
       },
       {
+        "name": "Noto Sans Thai (typeface for all text, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/thai",
+        "files": [
+          "public/fonts/noto-thai.woff2",
+          "public/fonts/names-th.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
         "name": "Noto Sans Kannada (typeface for all text, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/kannada",
