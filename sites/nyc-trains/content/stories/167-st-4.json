@@ -13,7 +13,8 @@
    "The ramps that stayed",
    "Pieces of that old line are still here. From the south end of the station you can see the ramps that led to its tracks. They end near 164th Street, beside Yankee Stadium, and no trains use them.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ],
   [
@@ -37,6 +38,10 @@
   "art": [
    "MTA Arts & Design, A Bronx Reflection",
    "https://www.mta.info/agency/arts-design/collection/a-bronx-reflection"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Woodlawn Line",
+   "https://nycsubway.org/wiki/IRT_Woodlawn_Line"
   ]
  }
 }

@@ -21,7 +21,8 @@
    "L for Longwood",
    "The station opened in January 1919, and its first tiles are still on the walls. Look for the letter L, set into the border over and over. The pattern around it is made of diamonds in sea green, with darker green and blue at the edges.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ]
  ],
@@ -41,6 +42,10 @@
   "wiki": [
    "Wikipedia, Longwood Avenue station",
    "https://en.wikipedia.org/wiki/Longwood_Avenue_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://nycsubway.org/wiki/IRT_Pelham_Line"
   ]
  }
 }
