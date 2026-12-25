@@ -6,8 +6,9 @@ import { poseAt } from '../engine/timeline.js';
 import { height } from './ground.js';
 
 export const VIEWS = [
-  // Morning: low behind Sucre and his staff, the blue lines beyond, the royal army on the face of Condorcunca.
-  [0, null, -33, 1.5, 1.52, 3.3, 0.085], [4, null, -30, 2.5, 1.54, 3.4, 0.09], [5.2, null, -72, 0, 1.57, 46, 0.42], [7, null, -70, 0, 1.57, 44, 0.42],
+  // Morning: beside Sucre and his staff, looking along the blue lines to the royal left on the face of Condorcunca
+  // (from straight behind him four names stood on one spot of a phone's picture).
+  [0, null, -23, -7, 0.95, 3.2, 0.085], [4, null, -26, -4, 1.15, 3.3, 0.09], [5.2, null, -72, 0, 1.57, 46, 0.42], [7, null, -70, 0, 1.57, 44, 0.42],
   [8.4, null, -30, 5, 1.66, 3.5, 0.09], [10, null, -28.5, 5.5, 1.68, 3.3, 0.085],
   // Valdés: from the end of La Mar's line, his column coming over the lip of the gully past the small house; then
   // from behind the Peruvians as the two lines fire.
