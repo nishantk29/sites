@@ -58,21 +58,20 @@ function tree() { // the same tree from near: a forked trunk, and leaves laid on
   }
   return m;
 }
-function pole(cols, cut) {
+function pole() {
   const m = new Mesh();
   m.style(WOOD).bar([0, 0, 0], [0, 1, 0], 0.028);
   m.style(GOLD).bar([0, 1, 0], [0, 1.05, 0], 0.05, 0.05, 0.3);
-  if (cols) m.style(RED, 0, 2).flag(0.01, 0.58, 0, 0.72, 0.4, cols, cut);
   return m;
 }
 function orderFlag() { // white cross on red
-  const m = pole(null);
+  const m = pole();
   const f = (x0, x1, y0, y1, c) => { for (let i = 0; i < 3; i++) { const a = x0 + ((x1 - x0) * i) / 3, b = x0 + ((x1 - x0) * (i + 1)) / 3; m.style(c, 0, 2).quad([a * 0.72, y0, 0], [b * 0.72, y0, 0], [b * 0.72, y1, 0], [a * 0.72, y1, 0], [a, b, b, a]); } };
   f(0, 0.4, 0.56, 0.72, RED); f(0, 0.4, 0.8, 0.98, RED); f(0.56, 1, 0.56, 0.72, RED); f(0.56, 1, 0.8, 0.98, RED);
   f(0, 1, 0.72, 0.8, CREAM); f(0.4, 0.56, 0.56, 0.72, CREAM); f(0.4, 0.56, 0.8, 0.98, CREAM);
   return m;
 }
-const ball = () => new Mesh().style(DARK).turned(0, 0, [[-0.5, 0.05], [-0.3, 0.4], [0.3, 0.4], [0.5, 0.05]], 6);
+const ball = () => new Mesh().style(DARK).turned(0, 0, [[-0.5, 0.05], [-0.43, 0.25], [-0.25, 0.43], [0, 0.5], [0.25, 0.43], [0.43, 0.25], [0.5, 0.05]], 12);
 function ridgeTent() { // a soldier's tent, open in front
   const m = new Mesh(), z = 0.55, w = 0.42, h = 0.62;
   for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const a = -z + (i * z) / 2, b = a + z / 2; m.style(i % 2 ? CREAM : hex('#e0cfa6'), 0).quad([s * w, 0, a], [s * w, 0, b], [0, h, b], [0, h, a]); }
@@ -93,9 +92,27 @@ function pavilion() { // the pasha's: striped walls, a double roof and an awning
   m.style(GOLD).turned(0, 0, [[1.0, 0.05], [1.06, 0.06], [1.12, 0.015], [1.24, 0.01]], 6);
   return m;
 }
-function tug() { // a pasha's standard: horse tails under a gilt ball
-  const m = new Mesh().style(RED).bar([0, 0, 0], [0, 1, 0], 0.024); m.style(GOLD).turned(0, 0, [[0.97, 0.01], [1.0, 0.045], [1.05, 0.01]], 6);
-  for (const [x, z] of [[0.05, 0], [-0.03, 0.04], [-0.02, -0.05]]) m.style(hex('#4a3329')).bar([x * 0.4, 0.95, z * 0.4], [x * 1.4, 0.58, z * 1.4], 0.06, 0.06, 0.5);
+function tug() { // a pasha's standard: a horse's tail, dyed and combed, under a gilt ball
+  const m = new Mesh().style(RED).bar([0, 0, 0], [0, 1, 0], 0.02); m.style(GOLD).turned(0, 0, [[0.95, 0.018], [0.965, 0.03], [0.98, 0.018], [1.0, 0.03], [1.025, 0.042], [1.05, 0.03], [1.07, 0.006]], 10);
+  for (let k = 0; k < 16; k++) { // locks of hair, bound at the top and loose below
+    const a = k * 2.4, out = 0.028 + (k % 4) * 0.011, low = 0.5 + (k % 5) * 0.035, at = (r, y) => [Math.sin(a) * r, y, Math.cos(a) * r];
+    m.style(hex(['#3d2a23', '#54392c', '#6b4a35'][k % 3])).bar(at(0.012, 0.95), at(out * 1.25, 0.8), 0.022, 0.022, 1.3).bar(at(out * 1.25, 0.8), at(out, low), 0.028, 0.028, 0.25);
+  }
+  return m;
+}
+// An Ottoman standard: a swallow-tailed cloth with a border and three crescents, the same on both sides.
+function standard(field, edge) {
+  const m = pole(), W = 0.78, H = 0.42, foot = 0.56, N = 9, at = (u, v, z = 0) => [0.01 + u * W, foot + v * H, z];
+  const strip = (colour, lo, hi, z, u0 = 0, u1 = 1) => { m.style(colour, 0, 2); for (let i = 0; i < N; i++) { const a = u0 + ((u1 - u0) * i) / N, b = u0 + ((u1 - u0) * (i + 1)) / N; m.quad(at(a, lo(a), z), at(b, lo(b), z), at(b, hi(b), z), at(a, hi(a), z), [a, b, b, a]); } };
+  const top = (u) => 1 - Math.max(0, u - 0.62) * 0.12, foot0 = (u) => 1 - top(u), slit = (u) => Math.max(0, u - 0.66) * 0.95;
+  strip(field, (u) => 0.5 + slit(u), top, 0); strip(field, foot0, (u) => 0.5 - slit(u), 0);
+  for (const z of [-0.006, 0.006]) {
+    strip(edge, (u) => top(u) - 0.09, (u) => top(u) - 0.03, z); strip(edge, (u) => foot0(u) + 0.03, (u) => foot0(u) + 0.09, z);
+    for (const c of [0.14, 0.34, 0.54]) for (let i = 0; i < 9; i++) { // a crescent, thick in the middle and pointed at the horns
+      const p = (k, r) => { const a = 0.75 + (k / 9) * 4.78, t = Math.sin((k / 9) * Math.PI) * 0.07 * r, u = c + (Math.cos(a) * (0.13 - t) * H) / W, v = 0.5 + Math.sin(a) * (0.19 - t * 1.4); return [at(u, v, z * 1.3), u]; };
+      const q = [p(i, 0), p(i + 1, 0), p(i + 1, 1), p(i, 1)]; m.style(edge, 0, 2).quad(...q.map((e) => e[0]), q.map((e) => e[1]));
+    }
+  }
   return m;
 }
 function tower() { // the siege tower: four storeys of timber hung with wet hides, ladders behind, a bridge at the top
@@ -137,7 +154,7 @@ function shrub() { const m = new Mesh(); for (let i = 0; i < 9; i++) { const a =
 export const PROPS = {
   galley: galley(true), galleyFar: galley(false), boat: boat(2), skiff: boat(1), hull: hull(), wake: wake(), gull: gull(),
   gun: gun(), gabion: gabion(), tent: tent(), ridgeTent: ridgeTent(), pavilion: pavilion(), tug: tug(), tree: tree(), treeFar: treeFar(), shrub: shrub(),
-  orderFlag: orderFlag(), sultanFlag: pole([hex('#4f6b4a'), hex('#567351')], 0.35), redFlag: pole([RED, RED, GOLD], 0.6),
+  orderFlag: orderFlag(), sultanFlag: standard(hex('#4f6b4a'), hex('#d9c48c')), redFlag: standard(RED, GOLD),
   ball: ball(), tower: tower(), stake: stake(), mound: mound(), ladder: ladder(), hoop: hoop(), pot: pot(), cauldron: cauldron(),
   stone: stone(), slab: slab(), cart: cart(), roller: roller(), sacks: sacks(), hearth: hearth(), scar: scar(), rope: rope(),
 };

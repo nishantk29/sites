@@ -147,7 +147,7 @@ export function create(canvas, army) {
     },
     puff(x, y, z, size, age, seed, kind) {
       const w = age >= 0 && age < 1 && size > 0.03 && near(x, y, z, size); if (!w) return;
-      size *= clamp((w - 1.5) / (size * 2.4)); // a cloud thins as it comes up to the reader's face, or one puff would hide everything
+      size *= clamp((w - 1.5) / (size * 2.4)); const most = w * (kind === 'flame' ? 0.26 : 0.15) + 0.12; size = most * (1 - Math.exp(-size / most)); // a cloud thins as it comes up to the reader's face, or one puff would hide everything
       if ((cn + 1) * 8 > clouds.length) { const d = new Float32Array(clouds.length * 2); d.set(clouds); clouds = d; }
       clouds.set([x, y, z, size, age, seed, PUFFS[kind], 0], cn++ * 8);
     },

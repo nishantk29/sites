@@ -30,12 +30,13 @@ uniform vec4 uFire[10]; uniform int uFires;
 vec3 lit(vec3 c, vec3 p) {
   float l = dot(c, vec3(0.3, 0.55, 0.15));
   vec3 dark = mix(vec3(l), c, 0.35) * vec3(0.27, 0.40, 0.47) + vec3(0.02, 0.035, 0.05);
-  vec3 o = mix(c, dark, uNight);
+  vec3 o = mix(c, dark, uNight); float fire = 0.0;
   for (int i = 0; i < uFires; i++) {
     vec3 d = p - vec3(uFire[i].x, 1.0, uFire[i].y);
     float k = uFire[i].z * exp(-dot(d, d) / (uFire[i].w * uFire[i].w));
-    o += (c * vec3(1.15, 0.62, 0.25) + vec3(0.10, 0.03, 0.0)) * k * mix(0.05, 1.0, uNight);
+    fire += k;
   }
+  o += (c * vec3(1.15, 0.62, 0.25) + vec3(0.10, 0.03, 0.0)) * 1.15 * (1.0 - exp(-fire * 0.95)) * mix(0.05, 1.0, uNight); // many fires together light the wall, they do not burn the colour out
   return o;
 }
 `;
@@ -307,6 +308,10 @@ ${MODEL}  } else {
       c *= 1.0 - 0.36 * fold * where; c = mix(c, c * 1.16 + 0.03, smoothstep(0.03, 0.09, f - 0.5) * smoothstep(0.17, 0.10, f - 0.5) * where * 0.6);
     }
     if (steel) { float s = dot(reflect(-toEye, n), normalize(vec3(-0.45, 0.62, 0.40))); c = mix(c * 0.72, c, smoothstep(-0.5, 0.3, l + (h - 0.5) * 0.2)); c = mix(c, vec3(0.97, 0.95, 0.88), smoothstep(0.62, 0.86, s + (h - 0.5) * 0.12) * 0.85); c = mix(c, vec3(0.62, 0.55, 0.44), smoothstep(-0.2, -0.7, n.y) * 0.45); }
+    // White cloth is painted in greys, with pleats, and keeps its brightest paint for a few strokes.
+    float pale = steel || hide || kind < 4.5 ? 0.0 : smoothstep(0.62, 0.84, dot(c, vec3(0.33, 0.50, 0.17)));
+    c *= 1.0 - pale * (0.07 + 0.17 * smoothstep(0.50, 0.72, noise(vec2(r.x * 46.0 + luck * 20.0, r.y * 4.0 + r.z * 9.0))));
+    c = mix(c, c * vec3(0.76, 0.73, 0.70), pale * smoothstep(0.66, 0.18, tone));
     c = mix(c, mix(c, vec3(1.0, 0.95, 0.82), 0.34), smoothstep(0.42, 0.80, tone));
     c = mix(c, c * vec3(0.70, 0.58, 0.54), smoothstep(0.30, 0.0, tone));
     c = mix(c, c * vec3(0.60, 0.52, 0.54), smoothstep(-0.10, -0.5, tone) * 0.8);
@@ -333,7 +338,7 @@ layout(location=0) out vec4 oColour; layout(location=1) out vec4 oForm;
 void main() {
   float r = length(vQ), age = vHow.x, kind = vHow.z;
   vec2 q = vQ * 1.7 + vHow.y * 19.0;
-  float lump = noise(q * 1.6) * 0.6 + noise(q * 3.4) * 0.4;
+  float lump = noise(q * 1.6) * 0.5 + noise(q * 3.4) * 0.32 + noise(q * 7.3) * 0.18; // billows, and smaller billows on them
   bool fire = kind > 2.5 && kind < 3.5;
   // A flame is a tongue: broad at the foot, drawn up to a point, pale inside and red at the edge.
   if (fire) r = length(vec2(vQ.x * (1.4 + 2.6 * max(0.0, vQ.y + 0.25)) + (lump - 0.5) * 0.9, vQ.y * 0.82));
@@ -345,9 +350,9 @@ void main() {
   if (kind > 1.5) { hi = vec3(0.95, 0.94, 0.86); mid = vec3(0.80, 0.85, 0.79); lo = vec3(0.50, 0.63, 0.64); }
   if (kind > 2.5) { hi = vec3(1.0, 0.86, 0.48); mid = vec3(0.90, 0.46, 0.18); lo = vec3(0.62, 0.20, 0.11); }
   if (kind > 3.5) { hi = vec3(0.60, 0.54, 0.47); mid = vec3(0.40, 0.35, 0.31); lo = vec3(0.24, 0.20, 0.19); }
-  float curl = smoothstep(0.46, 0.5, fract(lump * 3.0 + r * 1.2)) * smoothstep(0.62, 0.52, fract(lump * 3.0 + r * 1.2));
+  float ring = fract(lump * 3.0 + r * 1.2), curl = smoothstep(0.40, 0.5, ring) * smoothstep(0.72, 0.52, ring), brush = noise(vec2(q.x * 3.0 + q.y * 9.0, q.y * 2.0 - q.x * 0.7)) - 0.5;
   vec3 c = mix(lo, mid, smoothstep(-0.55, 0.0, up)); c = mix(c, hi, smoothstep(0.0, 0.5, up));
-  c = mix(c, lo, curl * 0.35);
+  c = mix(c, lo, curl * 0.22); c *= 1.0 + brush * 0.16;
   if (fire) { float core = 1.0 - r + (lump - 0.5) * 0.4 - vQ.y * 0.25; c = mix(lo, mid, smoothstep(0.12, 0.3, core)); c = mix(c, hi, smoothstep(0.42, 0.66, core)); }
   oColour = vec4(kind > 2.5 && kind < 3.5 ? c : lit(c, vP), 1.0);
   oForm = vec4(0.5, 0.5, 0.35, 0.6);

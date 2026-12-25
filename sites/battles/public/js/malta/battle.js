@@ -45,7 +45,7 @@ export const CHAPTERS = [
 // The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
-  from: 24, to: 69, scale: '50',
+  from: 26, to: 35.4, scale: '50',
   says: 'The star is Fort St Elmo. By day the guns crack it. The brass that fills the cracks stands for the men the boats bring at night.',
 };
 
@@ -59,11 +59,11 @@ export const PACE = [
 // side: ottoman | order. kind picks how a figure is drawn. show: when the unit is on the picture (default: always).
 // afloat: keep to the water. ferry: may cross water in small boats. Otherwise men keep to dry land.
 const MUSTER = [
-  { id: 'fleet', side: 'ottoman', kind: 'galley', figures: 34, label: 'The Ottoman fleet', who: 'Piyale Pasha', tag: [0, -5], afloat: true, show: [[0, 14], [66, 164]], keys: [
+  { id: 'fleet', side: 'ottoman', kind: 'galley', figures: 34, label: 'The Ottoman fleet', who: 'Piyale Pasha', tag: [0, -5], afloat: true, show: [[0, 14], [66, 170]], keys: [
     { t: 0, x: 44, z: -62, w: 18, d: 46, a: 112 }, { t: 14, x: 106, z: -36 },
     { t: 15, x: 48, z: -60, w: 14, d: 46, a: -70 }, { t: 67 }, { t: 71, x: 14, z: -55, w: 6, d: 50, a: -95 },
     { t: 76, x: -13, z: -43, w: 9, d: 46, a: -122 }, { t: 151 }, { t: 157, x: 16, z: -54, w: 7, d: 50, a: -98 },
-    { t: 164, x: 64, z: -58, w: 18, d: 46, a: -100 } ] },
+    { t: 164, x: 60, z: -59, w: 18, d: 46, a: -100 }, { t: 170, x: 82, z: -62 } ] },
   { id: 'janissaries', side: 'ottoman', kind: 'janissary', figures: 110, label: 'Janissaries', who: 'Mustafa Pasha', tag: [0, 6], show: [[3, 154]], keys: [
     { t: 0, x: 24, z: 70, w: 8, d: 14, a: -80 }, { t: 3 }, { t: 9, x: -8, z: 58, w: 7, d: 17 }, { t: 14, x: -36, z: 48, w: 18, d: 7, a: 0 },
     { t: 18 }, { t: 22, x: -38, z: 8, w: 7, d: 17, a: 35 }, { t: 27, x: 2, z: -27, w: 15, d: 8, a: 55 },
@@ -96,14 +96,14 @@ const MUSTER = [
   { id: 'sick', side: 'ottoman', kind: 'volunteer', figures: 20, label: 'The camp and its hospital', tag: [0, 9], show: [[76, 141]], keys: [
     { t: 0, x: -50, z: 50, w: 16, d: 9 }, { t: 113.5 }, { t: 116, alive: 0.25, wild: 1 }, { t: 141, alive: 0.2 } ] },
   { id: 'dragut', side: 'ottoman', kind: 'corsair', figures: 30, label: 'Dragut’s corsairs', tag: [-8, -3], show: [[35, 74]], keys: [
-    { t: 0, x: -14, z: -67, w: 9, d: 5, a: 100 }, { t: 35 }, { t: 39, x: 5, z: -65, w: 8, d: 4, a: 160 }, { t: 74, alive: 0.85 } ] },
+    { t: 0, x: -14, z: -67, w: 9, d: 5, a: 100 }, { t: 35, x: -4, z: -67 }, { t: 37.5, x: 5, z: -65, w: 8, d: 4, a: 160 }, { t: 74, alive: 0.85 } ] },
   { id: 'hasan', side: 'ottoman', kind: 'corsair', figures: 48, label: 'Algerians', who: 'Hasan Pasha', tag: [6, 6], show: [[74, 154]], keys: [
     { t: 0, x: -72, z: 40, w: 7, d: 9, a: 90 }, { t: 74 }, { t: 79, x: -30, z: 52, a: 95 }, { t: 85, x: 30, z: 47, w: 12, d: 5, a: 0 },
     { t: 88 }, { t: 91, x: 26, z: 30, w: 10, d: 4, wild: 0.9, alive: 0.9 }, { t: 97, x: 25, z: 27, wild: 1, alive: 0.62 },
     { t: 101, x: 34, z: 46, w: 11, d: 4, wild: 0 }, { t: 138 }, { t: 143, x: -10, z: 60, w: 6, d: 8, a: -80 }, { t: 148, x: -42, z: 24, a: 0 }, { t: 154, x: -32, z: -10, a: 60 } ] },
   { id: 'boats', side: 'ottoman', kind: 'boat', figures: 24, label: 'Boats from the Marsa', who: 'about 100 small craft', tag: [-4, 6], ferry: true, show: [[71, 101]], keys: [
-    { t: 0, x: -43, z: -24, w: 5, d: 6, a: 200 }, { t: 72, w: 6, d: 9 }, { t: 82, x: -36, z: 27, w: 6, d: 9, a: 170 }, { t: 85, x: -27, z: 26, w: 7, d: 9, a: 100 },
-    { t: 88, x: -20, z: 22 }, { t: 92, x: 5, z: 12, w: 18, d: 4, a: 68, wild: 0.4 }, { t: 97, x: 10.5, z: 13, w: 17, d: 3, a: 65, wild: 0.8, alive: 0.55 },
+    { t: 0, x: -43, z: -24, w: 5, d: 6, a: 200 }, { t: 72, w: 6, d: 9 }, { t: 82, x: -36.5, z: 9, w: 9, d: 15, a: 172 }, { t: 86.6, x: -33.6, z: 17.4, w: 9, d: 15, a: 158 },
+    { t: 88.2, x: -27, z: 24, w: 7, d: 9, a: 104 }, { t: 92.6, x: 5, z: 12, w: 18, d: 4, a: 68, wild: 0.4 }, { t: 97, x: 10.5, z: 13, w: 17, d: 3, a: 65, wild: 0.8, alive: 0.55 },
     { t: 101, x: -8, z: 14, w: 9, d: 7, a: -110, alive: 0.45, wild: 0 } ] },
   { id: 'tenBoats', side: 'ottoman', kind: 'boat', figures: 10, label: 'Ten boats of janissaries', tag: [0, -4], ferry: true, show: [[86, 101]], keys: [
     { t: 0, x: -12, z: 15, w: 5, d: 6, a: 75 }, { t: 90.5 }, { t: 94, x: 8, z: -0.5, w: 4, d: 7, a: 75 }, { t: 96, x: 18, z: 0.4, a: 100 },
@@ -145,7 +145,7 @@ export const UNITS = MUSTER.map((unit) => {
 // Gun batteries: where they stand (x, z), what they fire at (to), how many guns, and when. fire: spans of firing.
 export const BATTERIES = [
   { id: 'sciberras', side: 'ottoman', x: 11, z: -35, to: [21.5, -41.5], guns: 5, from: 21, until: 72, fire: [[25, 52.5], [56, 62.5]] },
-  { id: 'dragutPoint', side: 'ottoman', x: 10.5, z: -62.5, to: [23, -43.5], guns: 3, from: 38, until: 74, fire: [[40, 52.5], [56, 62.5]] },
+  { id: 'dragutPoint', side: 'ottoman', x: 10.5, z: -62.5, to: [23, -43.5], guns: 3, from: 35.6, until: 74, fire: [[40, 52.5], [56, 62.5]] },
   { id: 'gallows', side: 'ottoman', x: 48, z: -26.5, to: [25.5, -40], guns: 3, from: 39, until: 72, fire: [[41, 52.5], [56, 62.5]] },
   { id: 'sciberrasSouth', side: 'ottoman', x: 8, z: -24, to: [28, 1], guns: 4, from: 71, until: 140, fire: [[73, 91], [103, 110], [118, 124], [130, 136]] },
   { id: 'corradino', side: 'ottoman', x: 7, z: 25, to: [19, 19], guns: 4, from: 73, until: 139, fire: [[76, 91], [103, 110], [118, 135]] },

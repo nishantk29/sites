@@ -65,7 +65,7 @@ export function makeCrowd(army, cast) {
     if (sink < 1) {
       const y = wet ? Math.sin(clock * 1.1 + f.phase) * 0.05 : heightAt(x, z) + 0.14, coat = COATS[u.id][i % COATS[u.id].length], go = ease((speed - 0.3) / 1);
       const how = { tilt: sink * 0.75, phase: clock * 4 + f.phase * 0.2, stride: wet ? Math.max(0.35, go) : 0, a: coat, b: SECOND.foot[i % 3] };
-      if (wet && !sink) afloat(cast, x, y, z, turn, BOAT * grow, how, { kinds: LOAD[u.id], a: COATS[u.id], b: SECOND.foot }, i + 1);
+      if (wet && !sink) afloat(cast, x, y, z, turn, BOAT * grow, how, u.id === 'boats' && t < 87 ? null : { kinds: LOAD[u.id], a: COATS[u.id], b: SECOND.foot }, i + 1); // the soldiers climb in once a boat has been launched
       else cast.prop('hull', x, y - sink * 1.3, z, turn + sink * 0.8, BOAT * (wet ? 1 : 1.3) * grow, how);
       if (wet && go > 0.2 && !sink) cast.prop('wake', x, 0.05, z, turn, BOAT * 0.9, { phase: f.phase });
       if (!wet && dead < 0) { // hauled overland on rollers by gangs of men, with torches at night
@@ -155,7 +155,7 @@ export function makeCrowd(army, cast) {
         } else if (pose.wild > 0.08) { what = DO.charge; gait = Math.max(go, 0.2); }
         else if (go < 0.05) { what = f.luck > 0.8 && unitSpeed < 0.1 ? DO.sit : DO.stand; }
         cast.man(KIND[u.kind] || 'volunteer', x, y0, z, turn, size, what, now, gait, look);
-        if (u.side === 'ottoman' && (i === 2 || (i === (u.figures.length >> 1) && u.figures.length > 40))) cast.prop(i === 2 ? 'redFlag' : 'sultanFlag', x + 0.3, y0, z, 0.35, 3 * grow, { phase: f.phase });
+        if (u.side === 'ottoman' && (i === 2 || (i === (u.figures.length >> 1) && u.figures.length > 40)) && !cast.close(x, z, 5.5)) cast.prop(i === 2 ? 'redFlag' : 'sultanFlag', x + 0.3, y0, z, 0.35, 3 * grow, { phase: f.phase });
       }
     }
   };
