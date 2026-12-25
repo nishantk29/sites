@@ -6,6 +6,7 @@ import { act, clamp, clear, falling, fresh, gait, lagOf, pose as p, posed, ramp 
 import { TOOL } from './figures.js';
 import { CARTS } from './battle.js';
 import { cartLine } from './carts.js';
+import { eyeAt } from './views.js';
 
 export { fresh } from '../engine/pace.js';
 export const MAN = 0.024; // field units per body unit: a man of about 100 stands 2.4 units tall, a horse is a little under 4 long
@@ -83,19 +84,34 @@ function flow(keys, t, axis) {
   const rise = (k) => (k < 0 || k > keys.length - 2 ? 0 : (keys[k + 1][axis] - keys[k][axis]) / (keys[k + 1].t - keys[k].t)), pace = (k) => { const a = rise(k - 1), b = rise(k); return a * b <= 0 ? 0 : (2 * a * b) / (a + b); };
   const a = keys[i], b = keys[i + 1], long = b.t - a.t, u = clamp((t - a.t) / long), w = u * u * (3 - 2 * u); return a[axis] + (b[axis] - a[axis]) * w + long * u * (1 - u) * (pace(i) * (1 - u) - pace(i + 1) * u);
 }
+// Nobody rides or runs through the reader. Whoever would come too near the place the picture is seen from goes round it: he keeps to
+// the side he would have passed on, and starts to turn aside two seconds before.
+function goRound(kind, x, z, eyes) {
+  const room = kind === 'foot' ? 3 : 4, n = x.length, off = (k) => hypot(x[k] - eyes[k].x, z[k] - eyes[k].z), near = (k) => { const e = eyes[k], side = atan2(x[k] - e.x, z[k] - e.z) - e.look; return off(k) < room && abs(atan2(sin(side), cos(side))) < 0.8; };
+  for (let pass = 0; pass < 4; pass++) for (let k = 0; k < n; k++) {
+    if (!near(k)) continue;
+    let to = k, c = k; while (to + 1 < n && eyes[to + 1].leg === eyes[k].leg && near(to + 1)) { to++; if (off(to) < off(c)) c = to; }
+    const e = eyes[c], d = off(c), [nx, nz] = d > 0.05 ? [(x[c] - e.x) / d, (z[c] - e.z) / d] : [cos(e.look), -sin(e.look)], more = room - d + 0.1;
+    for (let q = max(0, k - 8); q <= min(n - 1, to + 8); q++) { const w = smooth(clamp(1 - max(k - q, q - to, 0) / 8)); x[q] += nx * more * w; z[q] += nz * more * w; }
+    k = to;
+  }
+}
 /** The path of every figure of a unit, once and for all: place, heading, ground covered and speed, four times a second. */
 export function pathsOf(unit, duration) {
-  const n = round(duration / TICK) + 1, count = unit.figures.length, spots = [], b = [0, 0], crowd = unit.side === 'lodi';
+  const n = round(duration / TICK) + 1, count = unit.figures.length, spots = [], b = [0, 0], crowd = unit.side === 'lodi', eyes = Array.from({ length: n }, (_, k) => eyeAt(k * TICK));
   for (let i = 0; i < n; i++) { const t = i * TICK, q = poseAt(unit.keys, t), a = front(unit, t); if (rides(unit.kind)) { q.x = flow(unit.keys, t, 'x'); q.z = flow(unit.keys, t, 'z'); } q.side = abs(sin(a / DEG)) ** 2; q.t = t; q.c = cos((a) / DEG); q.s = sin((a) / DEG); q.front = a; spots.push(q); }
   return unit.figures.map((f, i) => {
     const x = new Float32Array(n), z = new Float32Array(n), yaw = new Float32Array(n), dist = new Float32Array(n), speed = new Float32Array(n), loose = LOOSE[unit.kind] ?? (crowd ? 0.5 : 0.6), lag = lagOf(f) * 0.2;
     for (let k = 0; k < n; k++) {
       const q = spots[max(0, k - round(lag / TICK))]; berth(unit, i, q, q.t, b); const r = loose * (1 + q.wild * 0.6), X = b[0] + f.jx * r, Z = b[1] + f.jz * r;
       x[k] = q.x + X * q.c - Z * q.s; z[k] = q.z + X * q.s + Z * q.c;
-      if (unit.kind === 'afghan' && q.t > 78) { const dx = x[k] + 3, dz = z[k] - 24, d = hypot(dx, dz) + 0.01, r = 8.5 * ramp(q.t, 79, 87), far = Math.sqrt(d * d + r * r) / d; x[k] = -3 + dx * far; z[k] = 24 + dz * far; } // the living draw away from where the Sultan fell
       if (unit.kind === 'matchlock') { x[k] = screens[round((i / (count - 1)) * (screens.length - 1))] + (i % 2 ? 0.55 : -0.5); z[k] = CARTS.z - 2.35 - (i % 3) * 0.18; }
     }
-    let now = spots[0].front + (unit.side === 'babur' ? 0 : 0);
+    if (unit.kind === 'afghan') { // the living draw away from where the Sultan fell, until they leave the field
+      const k = round(87 / TICK), dx = x[k] + 3, dz = z[k] - 24, d = hypot(dx, dz) + 0.01, more = (Math.sqrt(d * d + 72) - d) / d; for (let q = round(79 / TICK); q < n; q++) { const w = ramp(q * TICK, 79, 87) * (1 - ramp(q * TICK, 91, 99)); x[q] += dx * more * w; z[q] += dz * more * w; }
+    }
+    if (crowd && !towers(unit.kind)) goRound(unit.kind, x, z, eyes);
+    let now = spots[0].front;
     for (let k = 0; k < n; k++) {
       const a = max(0, k - 1), c = min(n - 1, k + 1), dx = x[c] - x[a], dz = z[c] - z[a], v = hypot(dx, dz) / ((c - a) * TICK); speed[k] = v; if (k) dist[k] = dist[k - 1] + hypot(x[k] - x[k - 1], z[k] - z[k - 1]);
       // A man on the move faces where he goes; standing, he faces the enemy, and in a crowd shot at from all sides, outwards.

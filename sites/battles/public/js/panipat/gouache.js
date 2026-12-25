@@ -84,7 +84,7 @@ const GROUND = `
 vec3 groundAt(vec2 p) { float a = fbm(p * 0.045 + 3.0), b = fbm(p * 0.07 + 21.0); vec3 c = mix(vec3(0.66, 0.79, 0.55), vec3(0.80, 0.83, 0.56), smoothstep(0.38, 0.62, a)); return mix(c, vec3(0.90, 0.80, 0.60), smoothstep(0.54, 0.72, b) * 0.8); }
 `;
 export const LAND_F = `${HEAD}${NOISE}${DAY}${TROD}${GROUND}${MARK}
-in vec3 vP; uniform sampler2D uNames; uniform vec4 uNamed, uDitch; uniform vec3 uEye; uniform float uLetters; ${OUT}
+in vec3 vP; uniform sampler2D uNames; uniform vec4 uNamed, uDitch; uniform vec3 uEye; uniform float uLetters; uniform vec3 uFacing; ${OUT}
 float line_(vec2 p, vec2 a, vec2 b) { vec2 d = b - a, q = p - a; return length(q - d * clamp(dot(q, d) / dot(d, d), 0.0, 1.0)); }
 void main() {
   vec2 p = vP.xz; float far = distance(vP, uEye), px = max(length(dFdx(p)), length(dFdy(p))), close = 1.0 - smoothstep(0.02, 0.08, px), mid = 1.0 - smoothstep(0.10, 0.45, px), n = noise(p * 1.7) * 0.6 + noise(p * 4.9) * 0.4;
@@ -103,7 +103,7 @@ void main() {
   dust = mix(dust, dust * vec3(0.68, 0.58, 0.56), max(smoothstep(0.06, 0.03, abs(length(f) - 0.14)) * step(-0.05, f.y) * close, smoothstep(0.62, 0.8, noise(p * 7.0)) * 0.4 * mid)); c = mix(c, dust, k * 0.92);
   // The ditch on Babur's left: a dark cut with a pale bank of thrown earth.
   float d = min(line_(p, vec2(uDitch.x, uDitch.z), vec2(uDitch.y, uDitch.z)), line_(p, vec2(uDitch.y, uDitch.z), vec2(uDitch.y, uDitch.w))) + (n - 0.5) * 0.5; c = mix(c, vec3(0.94, 0.82, 0.62), smoothstep(3.0, 2.0, d)); c = mix(c, mix(vec3(0.30, 0.19, 0.14), vec3(0.58, 0.40, 0.27), smoothstep(0.2, 1.3, d)), smoothstep(1.45, 1.25, d));
-  c = daylight(c); c = mix(c, vec3(0.62, 0.13, 0.09), texture(uNames, (p - uNamed.xy) / (uNamed.zw - uNamed.xy)).r * uLetters);
+  c = daylight(c); c = mix(c, vec3(0.62, 0.13, 0.09), texture(uNames, (uFacing.xy + (p - uFacing.xy) * uFacing.z - uNamed.xy) / (uNamed.zw - uNamed.xy)).r * uLetters);
   oColour = vec4(haze(c, far, uEye.y), 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0);
 }`;
 

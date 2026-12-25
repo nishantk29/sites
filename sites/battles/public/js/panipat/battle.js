@@ -37,7 +37,7 @@ export const UNITS = [
     { t: 0, x: 0, z: -19.5, w: 16, d: 3 }, { t: 58 }, { t: 66, z: -18.5 }, { t: 100, alive: 0.97 } ] },
   { id: 'centre', side: 'babur', kind: 'archer', figures: 30, label: 'Centre', who: 'Babur', tag: [0, -8], keys: [
     { t: 0, x: 0, z: -28, w: 30, d: 8 }, { t: 58 }, { t: 66, z: -25, w: 34 }, { t: 90, alive: 0.97 }, { t: 100, z: -24 } ] },
-  { id: 'babur', side: 'babur', kind: 'babur', figures: 1, keys: [
+  { id: 'babur', side: 'babur', kind: 'babur', figures: 1, label: 'Babur', tag: [0, 0], keys: [
     { t: 0, x: 0, z: -34, w: 1, d: 1 }, { t: 58 }, { t: 66, z: -31 }, { t: 100, z: -30 } ] },
   { id: 'right', side: 'babur', kind: 'archer', figures: 24, label: 'Right wing', who: 'Humayun', tag: [-3, -7], keys: [
     { t: 0, x: -24, z: -25, w: 17, d: 7 }, { t: 42 }, { t: 50, x: -31, z: -17, w: 12, d: 9 }, { t: 58, x: -38, z: -4, w: 9, d: 14 },

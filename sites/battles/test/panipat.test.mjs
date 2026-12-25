@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { buildArmy, poseAt, place, chapterAt } from '../public/js/engine/timeline.js';
 import { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, CARTS, DITCH, SHOTS } from '../public/js/panipat/battle.js';
 import { readFileSync } from 'node:fs';
-import { cartLine } from '../public/js/panipat/ground.js';
+import { cartLine } from '../public/js/panipat/carts.js';
 
 // The page as it ships, and its words without the markup.
 const html = readFileSync(new URL('../public/panipat/index.html', import.meta.url), 'utf8');

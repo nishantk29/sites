@@ -62,10 +62,10 @@ export function paintPlants(scale) {
   }
   return c;
 }
-// The town's name, on the ground for the reader who has drawn back to look at the whole field.
-const NAMES = [['Panipat', -57, -6, 7]]; // x, z, how tall
-export const NAMED = { x: 76, hinge: -64, foot: 80 };
+// The town's name, on the ground for the reader who has drawn back to look at the whole field. painting.js turns it about its middle
+// when the field is seen from the north, so that it is never upside down.
+export const NAMED = { x: 76, hinge: -64, foot: 80, at: [-57, -6] };
 export function paintNames(scale, font) {
   const [c, g] = board(NAMED.x * 2, NAMED.foot - NAMED.hinge, scale); g.fillStyle = '#000'; g.fillRect(0, 0, NAMED.x * 2, NAMED.foot - NAMED.hinge); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (const [text, x, z, tall] of NAMES) { g.font = `700 ${tall}px ${font}`; g.fillText(text, x + NAMED.x, z - NAMED.hinge); } return c;
+  g.font = `700 7px ${font}`; g.fillText('Panipat', NAMED.at[0] + NAMED.x, NAMED.at[1] - NAMED.hinge); return c;
 }

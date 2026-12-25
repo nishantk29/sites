@@ -101,7 +101,7 @@ export function create(canvas, army) {
   const day = { sun: [0, 1, 0], morn: 1 };
   function hour(t) { const k = morningTo(t), a = 1.42 - 1.25 * k, up = 0.16 + 0.96 * k; day.morn = 1 - ramp(t, 10, 62); day.sun[0] = sin(a) * cos(up); day.sun[1] = sin(up); day.sun[2] = cos(a) * cos(up); }
   // Names stand over the men's heads; a unit some way off is named above its own horizon.
-  function nameHeight(u, x, z) { const heads = towers(u.kind) ? 7.6 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 74 ? null : max(heads, stood[1] + far * 0.13); }
+  function nameHeight(u, x, z) { const heads = towers(u.kind) ? 7.6 : u.kind === 'babur' ? 7 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 74 ? null : max(heads, stood[1] + far * 0.13); }
 
   const scene = { draw, nameHeight }; shop.onchange = () => scene.onchange?.();
   function draw({ t, clock, viewProj, eye, cam }) {
@@ -109,7 +109,7 @@ export function create(canvas, army) {
     const tell = (at) => { gl.uniform3fv(at.uSun, day.sun); if (at.uMorn) gl.uniform1f(at.uMorn, day.morn); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); if (at.uEye) gl.uniform3fv(at.uEye, eye); if (at.uClock) gl.uniform1f(at.uClock, clock); };
     const field = (at) => { bind(0, trod, at.uTrod); gl.uniform4f(at.uBox, -BOX.x, BOX.north, BOX.x, BOX.south); gl.uniform1f(at.uT, t); gl.uniform1f(at.uLong, DURATION); gl.uniform4f(at.uDitch, DITCH.from, DITCH.to, DITCH.z, DITCH.back); };
     shop.lay(sky, (at) => { tell(at); bind(1, clouds, at.uClouds); bind(2, band, at.uBand); });
-    gl.useProgram(land.p); tell(land.at); field(land.at); bind(3, names, land.at.uNames); gl.uniform4f(land.at.uNamed, -NAMED.x, NAMED.hinge, NAMED.x, NAMED.foot); gl.uniform1f(land.at.uLetters, smooth(clamp((cam.dist - 60) / 40))); gl.bindVertexArray(plain); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.useProgram(land.p); tell(land.at); field(land.at); bind(3, names, land.at.uNames); gl.uniform4f(land.at.uNamed, -NAMED.x, NAMED.hinge, NAMED.x, NAMED.foot); gl.uniform1f(land.at.uLetters, smooth(clamp((cam.dist - 60) / 40))); gl.uniform3f(land.at.uFacing, NAMED.at[0], NAMED.at[1], cam.z > eye[2] ? -1 : 1); gl.bindVertexArray(plain); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     shop.hand();
     for (const q of rigs) { gl.useProgram(q.p); tell(q.at); gl.uniform4fv(q.at.uPose, poses); bind(0, dye, q.at.uDye); }
     gl.useProgram(prop.p); tell(prop.at);

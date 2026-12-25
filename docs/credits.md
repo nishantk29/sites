@@ -623,7 +623,6 @@ Reused code, fonts and data:
 - [Natural Earth 1:110m land (home page map)](https://www.naturalearthdata.com/), Public domain. Files: `map-data.mjs`, `scripts/build-map.mjs`
 - [Ibarra Real Nova (typeface)](https://github.com/googlefonts/ibarrareal), SIL Open Font License 1.1. Files: `public/fonts/ibarra-real-nova-latin-700-normal.woff2`, `public/fonts/ibarra-real-nova-latin-600-italic.woff2`, `public/fonts/ibarra-real-nova-OFL.txt`
 - [Aref Ruqaa (typeface, First Panipat's headings)](https://github.com/alif-type/aref-ruqaa), SIL Open Font License 1.1. Files: `public/fonts/aref-ruqaa-latin-700-normal.woff2`, `public/fonts/aref-ruqaa-OFL.txt`
-- [Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)](https://github.com/notofonts/nastaliq), SIL Open Font License 1.1. Files: `public/fonts/noto-nastaliq-urdu-panipat.woff2`, `public/fonts/noto-nastaliq-urdu-OFL.txt`
 - [Abyssinica SIL (typeface)](https://software.sil.org/abyssinica/), SIL Open Font License 1.1. Files: `public/fonts/abyssinica-sil-latin-400-normal.woff2`, `public/fonts/abyssinica-sil-ethiopic-400-normal.woff2`, `public/fonts/abyssinica-sil-OFL.txt`
 - [Della Respira (typeface)](https://github.com/google/fonts/tree/main/ofl/dellarespira), SIL Open Font License 1.1. Files: `public/fonts/della-respira-latin-400-normal.woff2`, `public/fonts/della-respira-OFL.txt`
 - [Prata (typeface)](https://github.com/cyrealtype/Prata), SIL Open Font License 1.1. Files: `public/fonts/prata-latin-400-normal.woff2`, `public/fonts/prata-OFL.txt`

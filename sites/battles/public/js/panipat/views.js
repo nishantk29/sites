@@ -8,7 +8,7 @@ export const VIEWS = [
   // Sunrise along the wall of carts, the matchlock men waiting behind it.
   [0, -17, 2.7, -17.6, 0, -12.4, -0.02], [12, -11, 2.6, -17.2, 4, -12.4, -0.02],
   // Babur under his parasol, pointing; then over the carts, as the Sultan's elephants come on.
-  [12, 5.2, 3.6, -28.6, -0.6, -34, 0.0], [20, 4.8, 3.6, -29.4, -0.6, -34.2, 0.0],
+  [12, 5.2, 3.6, -28.6, -0.6, -34, 0.0], [20, 4.6, 3.6, -28.3, -0.6, -34.2, 0.0],
   [20, -11, 4.0, -19.4, -6, 6, 0.0], [28, -9, 3.7, -18.2, -6, 6, 0.0],
   // The halt, seen along the open ground between the wall and the crowd.
   [28, 24, 3.4, -6.8, -6, -3, 0.0], [42, 19, 3.2, -6.4, -6, -2.4, 0.0],
