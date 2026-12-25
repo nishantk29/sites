@@ -262,6 +262,18 @@
    "note": "Placeholder: the folder has only a README, with no game code yet."
   },
   {
+   "app": "games/early-round",
+   "title": "Early Round",
+   "inspiredBy": [
+    {
+     "name": "Kart racing games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [],
+   "note": "A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
+  },
+  {
    "app": "games/eights-wild",
    "title": "Eights Wild",
    "inspiredBy": [

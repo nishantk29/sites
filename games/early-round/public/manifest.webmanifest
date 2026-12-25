@@ -1,0 +1,10 @@
+{
+  "name": "Early Round",
+  "short_name": "Early Round",
+  "description": "Race your delivery cart home before the city wakes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0D",
+  "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

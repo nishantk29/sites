@@ -165,6 +165,20 @@ Reused code, fonts and data:
 
 Placeholder: the folder has only a README, with no game code yet.
 
+## Early Round
+
+`games/early-round`
+
+Inspired by:
+
+- Kart racing games (game)
+
+Reused code, fonts and data:
+
+- None.
+
+A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
+
 ## Eights Wild
 
 `games/eights-wild`

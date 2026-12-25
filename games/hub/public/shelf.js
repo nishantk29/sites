@@ -67,7 +67,7 @@
   // ---- at a glance: players, about how long, which devices and offline, each an icon with a word or number (owner, 2026-12-24).
   // Times are estimates from each game's rules, not timed at a table. A helper has no length of its own.
   const MINUTES = { mafia: 40, imposter: 20, odd: 20, clue: 40, bluff: 20, lastletter: 10, 'gin-rummy': 25, hearts: 30, spades: 45,
-    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5, linesdown: 15, beeswax: 15, onthehour: 15, wards: 20 };
+    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5, linesdown: 15, beeswax: 15, onthehour: 15, wards: 20, earlyround: 15 };
   // Games with a big-screen view. It needs a room, so a connection.
   const TV = ['mafia', 'clue'];
   // Top Rung leaves its answers out of the offline copy (scripts/sync-sw.mjs), so the Host has to open a game once online first.
