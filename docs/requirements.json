@@ -1908,6 +1908,24 @@
       "check": "sites/manuals/test/how.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-214",
+      "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-215",
+      "rule": "Every site has an Arsenal surprise of its own: on Manuals, a search for Arsenal opens a hidden manual for the unbeaten season",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/football.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

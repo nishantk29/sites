@@ -2,7 +2,7 @@
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. The canvas stays light paper in both schemes, like real paper. */
 :root{--f-accent:#D81E78;--f-on-accent:#FFFFFF;--f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--f-bg:#FBE6F0;--f-ink:#3C071E;
-  --f-line:#3C071E;--f-danger:#A4161A;--paper-2:#F0D6E2;--muted:#5F2F45;--wash:rgba(60,7,30,.08);color-scheme:light}
+  --f-line:#3C071E;--f-danger:#A4161A;--paper-2:#F0D6E2;--muted:#5F2F45;--wash:rgba(60,7,30,.08);--field:#86164C;--pawn:#FBE6F0;--pawn-shade:#E3A9C5;--pawn-imposter:#FF5FA8;--pawn-imposter-shade:#D81E78;color-scheme:light}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#230914;--f-ink:#FAF4F7;--f-line:#FAF4F7;--paper-2:#371525;--muted:#CEABBB;--wash:rgba(250,244,247,.1);color-scheme:dark}
 }
@@ -29,8 +29,8 @@ a{color:inherit;text-underline-offset:3px}
    A play screen has a row across the top (the turn and the timer) and gives the drawing the wider pane. The body's
    f-std class carries the safe-area insets. */
 .f-wrap{min-height:calc(100svh - var(--f-header-h))}
-.play-top{grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--f-s3)}
-.play-bar{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);padding-bottom:var(--f-s3);border-bottom:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.play-top{display:flex;flex-direction:column;gap:var(--f-s3)}
+.play-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
 .round-count{margin:0;font-weight:900;font-size:var(--f-fs-md)}
 .f-wrap--play .f-pane--lead{flex:0 0 auto}
 .f-wrap--play .f-pane--side{flex:1 1 auto}
@@ -70,33 +70,70 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 /* rooms: the shared room screens (../rooms/rooms.css) sit in the kit's two panes */
 .tools .rm-actions{padding-top:var(--f-s1)}
 
-/* role and result cards: hub boxes. The imposter's and the winner's card takes the accent, and says so in words. */
-.card{display:grid;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4);border:0;border-radius:var(--f-r-inset);background:var(--paper-2);box-shadow:none}
-.card.imposter{background:var(--f-accent);color:var(--f-on-accent)}
-.role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
-.facts{display:grid;grid-template-columns:auto 1fr;gap:var(--f-s1) var(--f-s4);margin:0}
-.facts dt{font-weight:700;color:var(--muted);font-size:var(--f-fs-sm)}
-.facts dd{margin:0;font-weight:900;font-size:var(--f-fs-lg);overflow-wrap:anywhere}
+/* ---- the field: the lead pane is one deep rose from the top bar to the edges, and the drawing, the pawns and the turn sit
+   on it. A moment (passing the phone, a role, a guess) is all field, buttons too. The field is the same for the crew
+   and the imposter, so the light on a player's face gives nothing away. ---- */
+#app{overflow-x:clip}
+:is(.is-board,.is-setup,.is-lobby) .f-pane--lead,.is-moment{--f-ink:#FFFFFF;--f-line:#FFFFFF;--f-bg:var(--field);--muted:#FBDCEA;--paper-2:rgba(255,255,255,.16);color:#FFFFFF}
+.is-moment .f-btn{color:var(--f-ink)}
+.is-moment .f-btn--primary{color:var(--field)}
+:is(.is-board,.is-setup,.is-lobby) .f-pane--lead,.is-moment{position:relative;isolation:isolate}
+:is(.is-board,.is-setup,.is-lobby) .f-pane--lead::before,.is-moment::before{content:"";position:absolute;z-index:-1;inset:-100vh -50vw 0;background:var(--field)}
+.is-board,.is-setup,.is-lobby,.is-moment{clip-path:inset(0 -50vw)} /* the field starts under the top bar, not over it */
+.is-lobby .rm-code{margin:0;padding:0;border:0;background:none;color:inherit}
+.is-lobby .rm-qr{border:0}
+.dock{display:grid;gap:var(--f-s2)}
+.dock .f-btn{width:100%}
 
-/* the canvas: paper with the hub's outline and shadow. It is light in both schemes, so mark colours stay readable. */
+/* the pawns: everyone's is alike, on a base in their own colour with their number. The imposter's is pink and masked, and is
+   only ever drawn on a screen that already says who it is. */
+.pawn{display:block;height:auto;overflow:visible}
+.pawn-body{fill:var(--pawn)}
+.pawn-shade{fill:var(--pawn-shade)}
+.is-imposter .pawn-body{fill:var(--pawn-imposter)}
+.is-imposter .pawn-shade{fill:var(--pawn-imposter-shade)}
+.pawn-mask{fill:#2B0716}
+.pawn-base{stroke:var(--pawn);stroke-width:2}
+.pawn-number{font:900 17px var(--f-ui-font);fill:#FFFFFF}
+.big-pawn{flex:1 1 0;position:relative;min-height:8rem}
+.big-pawn .pawn{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-height:20rem;transform-origin:50% 100%}
+.lineup{display:flex;justify-content:center;align-items:flex-end;gap:var(--f-s1)}
+.lineup .pawn{flex:1 1 0;min-width:0;max-width:4.5rem}
+
+/* the role and the result: words on the field, no box */
+.card{display:grid;gap:var(--f-s2);padding:0;border:0;border-radius:var(--f-r-inset);background:none;box-shadow:none}
+.card.role{flex:1;display:flex;flex-direction:column}
+.role-big{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere}
+.role .role-big{font-size:var(--f-fs-display)}
+.role.imposter .role-big{color:#FFB3D5}
+.champion{display:grid;gap:var(--f-s1)}
+.facts{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:var(--f-s1) var(--f-s4);margin:0}
+.facts dt{font-weight:600;color:var(--muted);font-size:var(--f-fs-sm)}
+.facts dd{margin:0;font-weight:900;font-size:var(--f-fs-lg);line-height:1.15;overflow-wrap:anywhere}
+
+/* the canvas: a white sheet on the field. It is light in both schemes, so mark colours stay readable. */
 .canvas{display:block;width:100%;height:auto;aspect-ratio:1;border:0;border-radius:var(--f-r-inset);box-shadow:none;background:#FFFDF7;user-select:none;-webkit-user-select:none}
 .canvas.live{touch-action:none;cursor:crosshair}
 .canvas .paper{fill:#FFFDF7}
 .canvas .line{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .canvas .sticker{stroke-width:8;stroke-linejoin:round;fill-opacity:.2}
 .canvas .sticker.draft{stroke-dasharray:18 12}
-.canvas .badge text{font:900 22px var(--f-ui-font)}
+.canvas .badge text{font:900 28px var(--f-ui-font)}
 .canvas .faded{opacity:.18}
 .replay-who{min-height:1.4em;margin:0;text-align:center}
 .turnhead{display:grid;gap:var(--f-s1)}
-.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2) var(--f-s4)}
-.legend li{display:flex;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:600}
+.legend{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:var(--f-s1)}
+.legend li{flex:1 1 0;min-width:0;max-width:5rem;display:grid;justify-items:center;gap:var(--f-s1);font-size:var(--f-fs-xs);font-weight:600}
+.legend .pawn{width:min(100%,2.5rem);transform-origin:50% 100%}
+.legend li:not(.now) .pawn{opacity:.72}
+.legend .who{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .legend li.now{font-weight:900}
+.legend li.now .pawn{transform:scale(1.18)}
 .swatch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.75rem;height:1.75rem;border:0;border-radius:var(--f-r-round);color:#FFFFFF;font-size:var(--f-fs-xs);font-weight:900}
 .timebox{display:grid;gap:var(--f-s2)}
 .timer{margin:0;font-weight:900;font-size:var(--f-fs-lg)}
-.timebar{height:.75rem;border:0;border-radius:var(--f-r-inset);background:var(--paper-2);overflow:hidden}
-.timefill{height:100%;background:var(--f-accent);transform-origin:left center}
+.timebar{height:.5rem;border:0;border-radius:var(--f-r-inset);background:var(--paper-2);overflow:hidden}
+.timefill{height:100%;background:#FFFFFF;transform-origin:left center}
 .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
 .shape,.vote{white-space:normal}
 .shape{flex-direction:column;gap:var(--f-s1);padding:var(--f-s2);min-height:var(--f-btn-h)}
@@ -106,17 +143,29 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 .votes{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .vote{width:100%;justify-content:flex-start;text-align:left;gap:var(--f-s3);padding:var(--f-s2) var(--f-s3);min-height:3.5rem}
 .vname{display:grid;gap:var(--f-s1);font-size:var(--f-fs-md);overflow-wrap:anywhere}
+.f-std main .vote[aria-pressed="true"]{text-decoration:none}
+.vote[aria-pressed="true"] .vname b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .vname small{font-size:var(--f-fs-xs);font-weight:500}
 
-/* scores */
-.scores{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.score{display:grid;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-inset);background:var(--paper-2);min-width:6.5rem;box-shadow:none}
-.score-name{font-weight:700;font-size:var(--f-fs-sm);overflow-wrap:anywhere}
-.score-val{font-weight:900;font-size:var(--f-fs-lg);letter-spacing:-.02em}
-.score-tag{font-size:var(--f-fs-xs);font-weight:700;min-height:1em}
+/* scores: one line each, the vote under the name */
+.scores{list-style:none;margin:0;padding:0;display:grid}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(1.5rem,auto);align-items:center;gap:var(--f-s3);padding:var(--f-s2) 0;border:0;box-shadow:none}
+.score + .score{border-top:1px solid color-mix(in srgb,var(--f-ink) 18%,transparent)}
+.score-name{display:grid;font-weight:700;font-size:var(--f-fs-md);overflow-wrap:anywhere}
+.score-name small{font-size:var(--f-fs-sm);font-weight:500;color:var(--muted)}
+.score-val{font-weight:900;font-size:var(--f-fs-xl);letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums}
+.score-tag{font-size:var(--f-fs-sm);font-weight:700}
 
-.tools{border:0;border-radius:var(--f-r-inset);box-shadow:none;padding:0 var(--f-s3);margin-top:auto}
+/* names: a numbered dot and a field for each player */
+.names{display:grid;gap:var(--f-s2)}
+.name-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--f-s3)}
+
+.tools{border:0;border-radius:var(--f-r-inset);box-shadow:none;padding:0}
 .tools summary{min-height:var(--f-tap);display:flex;align-items:center;font-weight:700;cursor:pointer}
+.tools summary{gap:var(--f-s2);list-style:none}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.tools[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .tools .stack,.tools .plain{padding-bottom:var(--f-s3)}
 .tools.confirm{padding:var(--f-s3);display:grid;gap:var(--f-s3)}
 
@@ -126,19 +175,11 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 }
 @media (prefers-reduced-motion:reduce){.f-btn{transition:none}}
 
-/* two panes (the kit's breakpoint, written out): the drawing stays square and fits the screen's height */
-@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .f-wrap--play .canvas{width:min(100%,max(12rem,calc(100svh - 20rem)));margin-inline:auto}
-  .f-pane--lead .wordmark{font-size:var(--f-fs-display)}
-}
-@media (orientation:landscape) and (max-height:36rem){
-  .f-pane--lead .wordmark{font-size:40px}
-}
-
-/* the role card has nothing to sit beside, so it and its buttons stay together in one column */
-.f-wrap--play:has(.card.role){display:flex;flex-direction:column;width:min(34rem,100% - 2 * var(--f-margin));min-height:0}
-.f-wrap--play:has(.card.role) .spacer{display:none}
-.f-wrap--play:has(.card.role) .f-pane--side{flex:0 0 auto;min-height:0}
+/* a role is one column of words with its buttons under them, never two panes */
+.f-wrap--play:has(.card.role){display:flex;flex-direction:column}
+.is-moment{display:flex;flex-direction:column}
+.is-moment .f-pane--lead{flex:1 1 auto}
+.is-moment .f-pane--side{flex:0 0 auto}
 
 /* the Host's Start stays in reach while the players and settings scroll (only once it can be pressed) */
 .rm-side > .rm-actions:has(.f-btn--primary){display:contents}
@@ -146,15 +187,6 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 @media (max-height:500px){.rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]){position:static}}
 /* a solid margin in the page colour, so rows do not show around the pinned button; focus keeps its ring */
 .rm-side > .rm-actions > .f-btn--primary:not([disabled]):not([aria-disabled="true"]):not(:focus-visible){outline:var(--f-s3) solid var(--f-bg)}
-
-/* a phone on its side: the turn and the clock share one line, so the drawing fits */
-@media (orientation:landscape) and (max-height:500px){
-  .f-wrap--play:has(.canvas){padding-block:var(--f-s2);gap:var(--f-s2)}
-  .f-wrap--play:has(.canvas) .play-top,.f-wrap--play:has(.canvas) .turnhead{gap:var(--f-s1)}
-  .f-wrap--play:has(.canvas) .turnhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s3)}
-  .f-wrap--play:has(.canvas) .screen-title{font-size:var(--f-fs-lg)}
-  .f-wrap--play .canvas{width:min(100%,max(11rem,calc(100svh - 14rem)))}
-}
 
 /* Smudge, the home-screen mascot (js/mascot.js) */
 .in-paper{fill:#FFFDF7;stroke:#1B1A17;stroke-width:4}
@@ -164,31 +196,120 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
 /* The table look: Imposter Night wears a deep rose at the top and the foot (table.css). */
 body.f-std{--f-band:#541230}
 
-/* a phone held upright: the button for the next step stays on the screen, however long the page above it is */
+/* a phone or tablet held upright: the field on top, the choices under it, and the next step pinned at the foot */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .f-wrap--play .f-pane--side,.f-wrap--play .f-pane--side>.stack{display:contents}
-  .f-wrap--play .f-pane--side>.f-btn--primary,.f-wrap--play .f-pane--side>.stack>.f-btn--primary,.f-wrap--play .f-pane--side>.rm:has(.f-btn--primary){position:sticky;bottom:var(--f-s3);z-index:5}
-  .f-wrap--play .f-pane--side .f-btn--primary:disabled{background:color-mix(in srgb,var(--f-ink) 30%,var(--f-bg));opacity:1}
-  .f-wrap--play .canvas{width:min(100%,max(12rem,calc(100svh - 24rem)));margin-inline:auto}
-  /* drawing: the turn, the timer, the whole canvas, the two tools and Done share one screen */
-  .f-wrap--play:has(.canvas.live){gap:var(--f-s2);padding-block:var(--f-s2)}
-  .f-wrap--play:has(.canvas.live) .play-top,.f-wrap--play:has(.canvas.live) .turnhead{gap:var(--f-s1)}
-  .f-wrap--play:has(.canvas.live) .turnhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s3)}
-  .f-wrap--play:has(.canvas.live) .screen-title{font-size:var(--f-fs-lg)}
-  .f-wrap--play:has(.canvas.live) .legend{display:none}
-  .f-wrap--play:has(.canvas.live) #pad-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .f-wrap--play .canvas.live{width:min(100%,max(12rem,calc(100svh - 22rem)))}
-  /* voting: a smaller drawing and two names to a row, so the choice is in view */
-  .f-wrap--play:has(.votes) .canvas{width:min(100%,max(10rem,calc(100svh - 31rem)))}
-  .f-wrap--play .votes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-wrap--play{min-height:calc(100svh - var(--f-header-h));padding-bottom:0}
+  :is(.is-board,.is-setup,.is-lobby) .f-pane--lead{padding-bottom:var(--f-s4)}
+  .is-moment{padding-bottom:calc(var(--f-s5) + env(safe-area-inset-bottom))}
+  :is(.is-board,.is-setup) .f-pane--side{display:contents}
+  .dock{position:sticky;bottom:0;z-index:5;isolation:isolate;padding:var(--f-s2) 0 calc(var(--f-s3) + env(safe-area-inset-bottom))}
+  .dock::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--f-bg)}
+  .dock .f-btn--primary:disabled{background:color-mix(in srgb,var(--f-ink) 30%,var(--f-bg));opacity:1}
+  .is-board .f-pane--lead:has(.canvas){flex:1 1 auto}
+  .is-board .canvas{width:min(100%,max(12.5rem,calc(100svh - 26rem)));margin:auto}
+  /* drawing: the turn, the timer, the whole sheet, the two tools and Done share one screen */
+  .is-board:has(.canvas.live){gap:var(--f-s2);padding-top:var(--f-s2)}
+  .is-board:has(.canvas.live) .f-pane--lead{gap:var(--f-s2);padding-bottom:var(--f-s3)}
+  .is-board:has(.canvas.live) .play-top{gap:var(--f-s2)}
+  .is-board:has(.canvas.live) .turnhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
+  .is-board:has(.canvas.live) .turnhead .label{order:1;flex:none}
+  .is-board:has(.canvas.live) .screen-title{font-size:var(--f-fs-lg)}
+  .is-board:has(.canvas.live) :is(.legend,.round-count),.is-board:has(.canvas.live) .play-bar:not(:has(button)){display:none}
+  .is-board:has(.canvas.live) .timebox{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--f-s3)}
+  .is-board:has(.canvas.live) .timer{font-size:var(--f-fs-sm);min-width:7.5em}
+  .is-board:has(.canvas.live) #pad-help{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .is-board .canvas.live{width:min(100%,max(12rem,calc(100svh - 20rem)))}
+  .is-board:has(.shapes) .canvas.live{width:min(100%,max(9rem,calc(100svh - 28.5rem)))}
+  .shapes{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .shape span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .is-board:has(.canvas.live) .f-btn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+  /* voting: a smaller drawing and two names to a row, so every name and the vote button are in view */
+  .is-board:has(.votes){gap:var(--f-s3)}
+  .is-board:has(.votes) .f-pane--lead{gap:var(--f-s2);padding-bottom:var(--f-s2)}
+  .is-board:has(.votes) .play-bar{display:none}
+  .is-board:has(.votes) .screen-title{font-size:var(--f-fs-lg)}
+  .is-board:has(.votes) .canvas{width:min(100%,max(10.25rem,calc(100svh - 28rem)))}
+  .is-board .votes{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* the marks light up on the drawing above; the words for them stay for screen readers */
-  .f-wrap--play .replay-who:empty{display:none}
-  .f-wrap--play .votes .vname small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .f-wrap--play:has(.canvas.live) .f-btn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
-  /* setting up: Start game does not wait at the foot of a long form */
-  .f-wrap:has(#name-0) .f-pane--side,.f-wrap:has(#name-0) .f-pane--side>.stack:last-child{display:contents}
-  .f-wrap:has(#name-0) .f-pane--side>.stack:last-child>.f-btn--primary{position:sticky;bottom:var(--f-s3);z-index:5}
+  .replay-who:empty{display:none}
+  .is-board .votes .vname small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  /* the room code beside its picture, so the players show on the first screen too */
+  .rm.dock .rm-actions:has(.f-btn + .f-btn){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .is-lobby .rm-code{grid-template-columns:minmax(7rem,9rem) minmax(0,1fr);justify-items:start;text-align:left;gap:var(--f-s1) var(--f-s4)}
+  .is-lobby .rm-code .rm-qr{grid-row:1 / span 5;align-self:center}
+  .is-lobby .rm-code > :not(.rm-qr){grid-column:2}
+  .is-lobby .rm-link{display:none}
+  .is-lobby .rm-big{font-size:var(--f-fs-xl);letter-spacing:.06em}
 }
-@media (max-width:59.99rem) and (orientation:portrait) and (max-height:600px){.f-wrap--play:has(.votes) .f-pane--side>p.muted{display:none}}
-/* a laptop: the long result column keeps its buttons in view */
-@media (min-width:60rem){.f-wrap--play .f-pane--side>.stack:last-child{position:sticky;bottom:var(--f-s3);z-index:5}}
+@media (max-width:59.99rem) and (orientation:portrait) and (max-height:600px){
+  .is-board:has(.votes) p.muted:not(.replay-who),.is-setup .f-pane--lead .lede{display:none}
+  .is-setup .lineup .pawn{max-width:2.75rem}
+  .big-pawn{min-height:5rem}
+  .is-board:has(.legend) .play-bar:not(:has(button)){display:none}
+  .is-board:has(.legend) .turnhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
+  .is-board:has(.legend) .turnhead .label{order:1}
+}
+/* a tablet held upright: bigger pieces */
+@media (min-width:40rem) and (max-width:59.99rem) and (orientation:portrait) and (min-height:50rem){
+  .big-pawn .pawn{max-height:28rem}
+  .lineup .pawn{max-width:6rem}
+  .legend .pawn{width:3.5rem}
+  .legend li{max-width:6rem;font-size:var(--f-fs-sm)}
+  .names{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* side by side: the field fills its half from the top bar to the foot of the screen; a moment fills all of it */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .is-board,.is-setup,.is-lobby{position:relative;clip-path:none;min-height:calc(100svh - var(--f-header-h))}
+  .is-board,.is-setup,.is-entry{align-items:stretch}
+  :is(.is-board,.is-setup,.is-lobby) .f-pane--lead{position:static;isolation:auto;z-index:0;align-self:stretch;padding-right:var(--f-s6)}
+  :is(.is-board,.is-setup,.is-lobby) .f-pane--side{z-index:0}
+  :is(.is-board,.is-setup,.is-lobby) .f-pane--lead::before{inset:0 auto 0 -50vw;width:calc(50vw + 5 / 11 * 100%)}
+  .is-board .f-pane--lead::before{width:calc(50vw + 6 / 11 * 100%)}
+  .is-board .canvas{width:min(100%,max(11rem,calc(100svh - 19rem)));margin-inline:auto}
+  .is-setup .lineup{margin:auto 0}
+  :is(.is-setup,.is-entry) .lineup .pawn{max-width:7rem}
+  .is-entry .lineup{margin:auto 0}
+  .is-entry .f-pane--side{justify-content:center}
+  .is-entry .f-pane--side > *{width:min(30rem,100%)}
+  /* nothing to press while someone else draws or votes, so the field takes the whole width */
+  .is-board:not(:has(.dock)){grid-template-columns:minmax(0,44rem);justify-content:center;align-content:center}
+  .is-board:not(:has(.dock)) .f-pane--lead{padding-right:0}
+  .is-board:not(:has(.dock)) .f-pane--lead::before{inset:0 -50vw;width:auto}
+  .is-board:not(:has(.dock)) .f-pane--side{min-height:0;color:#FFFFFF;--f-ink:#FFFFFF;--f-bg:var(--field);--muted:#FBDCEA;text-align:center}
+  .is-board:not(:has(.dock)) .tools summary{justify-content:center}
+  .is-board:not(:has(.dock)) .canvas{width:min(100%,max(10rem,calc(100svh - 24rem)))}
+  .is-moment .play-bar{justify-content:center}
+  .is-board:has(.legend) .play-bar:not(:has(button)){display:none}
+  .is-board .turnhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--f-s3)}
+  .is-board .turnhead .label{order:1}
+  .is-board:has(.verdict) .canvas{width:min(100%,max(11rem,calc(100svh - 28rem)))}
+  .is-board .f-pane--side{justify-content:center}
+  .is-moment{min-height:calc(100svh - var(--f-header-h))}
+  .is-moment .f-pane{width:min(34rem,100%);margin-inline:auto;text-align:center}
+  .is-moment .lede{margin-inline:auto}
+  
+}
+@media (min-width:60rem){.names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* a phone on its side: the turn and the clock share one line, so the drawing fits */
+@media (orientation:landscape) and (max-height:500px){
+  .is-board,.is-setup,.is-lobby,.is-moment{padding-block:var(--f-s2)}
+  .is-board .f-pane--lead{gap:var(--f-s2)}
+  .is-board .play-top{gap:var(--f-s1)}
+  .is-board .play-bar,.is-board .legend{display:none}
+  .is-board .f-pane--side{justify-content:start;padding-top:var(--f-s2);gap:var(--f-s2)}
+  .is-board:has(.canvas.live) #pad-help,.votes .vname small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .is-board:has(.canvas.live) .f-btn-row,.votes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .is-board:has(.canvas.live) .shapes + .f-btn-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shape span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .dock{position:sticky;bottom:0;padding:var(--f-s1) 0 var(--f-s2);background:var(--f-bg)}
+  .is-moment:has(.card,input) .big-pawn{display:none}
+  .is-entry .f-pane--side{justify-content:start}
+  .is-entry .lineup{margin:0}
+  .is-board .turnhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--f-s3)}
+  .is-board .screen-title{font-size:var(--f-fs-lg)}
+  .is-board .canvas{width:min(100%,max(10rem,calc(100svh - 11rem)))}
+  .big-pawn{min-height:5rem}
+  .role .role-big,.is-moment .big{font-size:var(--f-fs-2xl)}
+  .f-pane--lead .wordmark{font-size:40px}
+}

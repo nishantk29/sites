@@ -99,11 +99,11 @@ test('the page keys move one screen, down to the foot and back up', async ({ pag
 });
 
 test('the first screen names all the sites, and each name goes to its site', async ({ page }) => {
-  await expect(page.locator('.intro__line')).toContainText(/^Seven small websites/);
+  await expect(page.locator('.intro__line')).toContainText(/^Eight small websites/);
   for (const s of SITES) await expect(page.locator('.jump', { hasText: s.name })).toBeInViewport({ ratio: 1 });
   await page.locator('.jump', { hasText: 'Power' }).click();
   await rest(page);
-  await expect(page.locator('.where__count')).toHaveText(`5 of ${SITES.length}`);
+  await expect(page.locator('.where__count')).toHaveText(`6 of ${SITES.length}`);
 });
 
 test('no sideways scroll, and every mark at the foot is a full tap target', async ({ page }) => {
@@ -145,5 +145,15 @@ test('at the very end the last site still shows its whole name under its picture
     await page.waitForSelector('.has-stage', { state: 'attached' });
     await page.evaluate(() => { document.documentElement.style.scrollSnapType = 'none'; scrollTo({ top: 1e6, behavior: 'instant' }); });
     await expect.poll(() => page.evaluate(() => document.querySelector('.site:last-child .site__name').getBoundingClientRect().top - document.querySelector('.walk__stage').getBoundingClientRect().bottom), `${width}x${height}`).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test('on a phone on its side every name fits its own column, and the pick button is on the screen', async ({ page }) => {
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[844, 390], [667, 331], [1000, 700], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    const spill = () => page.locator('.jump').evaluateAll((els) => els.filter((e) => { const r = document.createRange(); r.selectNodeContents(e.querySelector('span')); return r.getBoundingClientRect().right > e.getBoundingClientRect().right || r.getBoundingClientRect().left < e.getBoundingClientRect().left; }).map((e) => e.textContent.trim()));
+    await expect.poll(spill, `${width}x${height}`).toEqual([]);
+    await expect(page.locator('#pick')).toBeInViewport({ ratio: 1 });
   }
 });
