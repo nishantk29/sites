@@ -19,5 +19,6 @@
   { "code": "vi", "name": "Tiếng Việt", "english": "Vietnamese", "dir": "ltr", "voice": "vi-VN", "font": "latin", "own": true },
   { "code": "tr", "name": "Türkçe", "english": "Turkish", "dir": "ltr", "voice": "tr-TR", "font": "latin", "own": true },
   { "code": "mr", "name": "मराठी", "english": "Marathi", "dir": "ltr", "voice": "mr-IN", "font": "devanagari", "own": true },
-  { "code": "te", "name": "తెలుగు", "english": "Telugu", "dir": "ltr", "voice": "te-IN", "font": "telugu", "own": true }
+  { "code": "te", "name": "తెలుగు", "english": "Telugu", "dir": "ltr", "voice": "te-IN", "font": "telugu", "own": true },
+  { "code": "sw", "name": "Kiswahili", "english": "Swahili", "dir": "ltr", "voice": "sw-KE", "font": "latin", "own": true }
 ]
