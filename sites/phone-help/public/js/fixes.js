@@ -257,8 +257,8 @@ export const FIXES = {
   },
   vpn: {
     color: '#5a2742', ink: '#ffffff', shade: '#3d1529', hand: 0, end: 'know',
-    all: [tell('vpn.1', 'tunnel'), tell('vpn.2', 'watcher'), tell({ ae: 'vpn.ae3', in: 'vpn.any3', none: 'vpn.any3' }, 'lawful'), tell('vpn.4', 'waithome')],
-    checked: { ae: { on: day, urls: ['https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines', 'https://www.uaelegislation.gov.ae/en/legislations/1526/download'] }, sg: { on: day, urls: ['https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2024-011'] } },
+    all: [tell('vpn.1', 'tunnel'), tell('vpn.2', 'watcher'), tell({ ae: 'vpn.ae3', in: 'vpn.in3', none: 'vpn.any3' }, 'lawful'), tell('vpn.4', 'waithome')],
+    checked: { ae: { on: day, urls: ['https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines', 'https://www.uaelegislation.gov.ae/en/legislations/1526/download'] }, in: { on: '2026-12-25', urls: ['https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf', 'https://jammu.nic.in/document/prohibition-on-the-use-of-virtual-private-network-vpn-applications-within-a-specified-two-02-kilometre-belt-form-the-international-border-towards-the-city-of-jammu-under-section-163-of-the-bharat'] }, sg: { on: day, urls: ['https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2024-011'] } },
   },
   email: {
     color: '#2c5be0', ink: '#ffffff', shade: '#1d3fa6', hand: 1, end: 'mail',

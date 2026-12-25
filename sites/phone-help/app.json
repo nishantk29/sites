@@ -1,5 +1,9 @@
 {
   "description": "Common phone problems, fixed in moving pictures, in the visitor's language.",
+  "host": {
+    "canonical": "phonehelp.hatethespurs.com",
+    "old": []
+  },
   "credits": {
     "title": "Phone Help",
     "attribution": "All drawings are our own. Each fix is checked against the phone maker's help pages, listed under About these pictures.",

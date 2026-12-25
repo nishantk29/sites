@@ -1,6 +1,6 @@
 # Phone Help
 
-Common phone problems, fixed in moving pictures, for people who find phones hard. Not live: there is no `wrangler.jsonc`, so merging deploys nothing.
+Common phone problems, fixed in moving pictures, for people who find phones hard. Live at phonehelp.hatethespurs.com; merging to main deploys it.
 
 - `public/js/fixes.js`: the fixes, step by step, per kind of phone, with the maker's help page and the date each was checked.
   Steps that only open menus are written by `menu()`. A lesson has one list for every phone (`all`) and says how it ends (`end`). `GROUPS` is the front page.
@@ -28,7 +28,7 @@ After changing the examples in `search/`, train `src/meaning.json` again as well
 
 ## Add a language
 
-Copy `en.json`, translate every value, add a line to `languages.json`, example questions to `search/phrases.json`, words to `public/data/concepts.json`, test questions to `test/`, and run `npm run train`. A native speaker should read it before it goes live; the first five have not been read by one yet.
+Copy `en.json`, translate every value, add a line to `languages.json`, example questions to `search/phrases.json`, words to `public/data/concepts.json`, test questions to `test/`, and run `npm run train`. A native speaker should read it before it goes live; none has been read by one yet, and the page says so (`help.translated`).
 
 ## Add a fix
 

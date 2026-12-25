@@ -149,3 +149,4 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 :lang(ml) .moves .big{min-width:0;padding-inline:var(--s2)}:lang(ml) .much .big{font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .nk-btn--primary{background:var(--go);border-color:var(--go);color:var(--on-go)}
+.quiet.by { padding-block: var(--s3); }

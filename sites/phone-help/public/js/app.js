@@ -81,6 +81,8 @@ const nearby = 'IntersectionObserver' in window ? new IntersectionObserver((seen
 const paint = (el = main) => { nearby?.disconnect(); el.querySelectorAll('[data-art]').forEach((b) => (nearby && !b.firstElementChild ? nearby.observe(b) : drawArt(b))); };
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
+// Said on the page itself until someone who grew up with the language has read it.
+const translated = (cls = '') => (lang === 'en' ? '' : `<p class="quiet by ${cls}">${esc(t('help.translated'))}</p>`);
 const placeName = () => `${L().name}${country ? ` · ${t(`place.${country}`)}` : ''}`;
 function home() {
   const can = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -89,7 +91,7 @@ function home() {
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
       <p class="quiet">${esc(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
-    <nav class="jump" aria-label="${esc(t('nav.home'))}">${Object.keys(GROUPS).slice(1).map((g) => `<button class="link" type="button" data-jump="${g}">${esc(t(`group.${g}`))}</button>`).join('')}</nav></div></div><div id="found" aria-live="polite">${walls()}</div>`;
+    <nav class="jump" aria-label="${esc(t('nav.home'))}">${Object.keys(GROUPS).slice(1).map((g) => `<button class="link" type="button" data-jump="${g}">${esc(t(`group.${g}`))}</button>`).join('')}</nav></div></div><div id="found" aria-live="polite">${walls()}</div>${translated('wrap')}`;
   paint();
   main.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => {
     if (main.querySelector('#q').value) { main.querySelector('#q').value = ''; vis(); document.getElementById('found').innerHTML = walls(); paint(); }
@@ -225,7 +227,7 @@ function place() {
 function about() {
   const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
   const src = Object.entries(FIXES).map(([id, f]) => `<div class="group"><h2>${esc(t(`${id}.name`))}</h2><ul class="checked">${Object.entries(f.checked).map(([k, c]) => `<li><strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`);
-  main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-24T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${src.join('')}</div>`;
+  main.innerHTML = `<div class="read wrap" style="padding-inline:0;max-width:52rem"><h1>${esc(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-24T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
 }
 
 // --- Getting about -----------------------------------------------------------------------------------------------------------------

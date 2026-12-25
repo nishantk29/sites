@@ -46,7 +46,7 @@ test('every problem is on the front page once, in the search, and has a picture'
 });
 
 test('each fix says when and where it was checked, on the maker or government\'s own pages', () => {
-  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|gov\.ae|org\.in|u\.ae|npci\.org\.in|yahoo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
+  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|nic\.in|gov\.ae|org\.in|u\.ae|npci\.org\.in|yahoo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
   for (const [id, f] of Object.entries(FIXES)) for (const c of Object.values(f.checked)) { assert.match(c.on, /^2026-/, id); for (const u of c.urls) assert.match(new URL(u).hostname, official, u); }
 });
 

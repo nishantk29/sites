@@ -1776,6 +1776,24 @@
     },
     {
       "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-201",
       "rule": "Phone Help: every fix is a moving picture checked against the maker's own help page with its date, no step erases the phone, and every language has every sentence",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1784,7 +1802,7 @@
       "note": ""
     },
     {
-      "id": "R-200",
+      "id": "R-202",
       "rule": "Phone Help: the search understands misspelled and mixed-language questions in every language it offers, and a question with no pictures leads to an AI app with the question ready to copy",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1793,7 +1811,7 @@
       "note": ""
     },
     {
-      "id": "R-201",
+      "id": "R-203",
       "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1802,7 +1820,7 @@
       "note": ""
     },
     {
-      "id": "R-202",
+      "id": "R-204",
       "rule": "Phone Help: a question about a scam, a link, an account or a password is not sent to a phone fix, every answer shows or links to a safety lesson, and the search is scored on questions it never learned from",
       "source": "owner ask 2026-12-24",
       "scope": "all",
@@ -1811,7 +1829,7 @@
       "note": ""
     },
     {
-      "id": "R-203",
+      "id": "R-205",
       "rule": "Phone Help: once live, a question may go to Cloudflare to be matched by meaning (owner yes), with numbers, codes and addresses taken out first, a note beside the box that says so, nothing kept, and the search on the phone answering whenever that fails",
       "source": "owner ask 2026-12-24",
       "scope": "all",
