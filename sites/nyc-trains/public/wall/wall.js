@@ -20,7 +20,7 @@ function lay(job) {
   return new Promise((yes, no) => { waiting.set(id, [yes, no]); hand.postMessage({ ...job, id }); }).catch(here);
 }
 
-const FACE = '"Chau Philomene One", "Barlow Semi Condensed", sans-serif';
+const FACE = '"Righteous", "Overpass", sans-serif';
 const DAY = {
   grout: '#cfdde3', sky: ['#5fb4e0', '#8fcdeb', '#c4e5f3', '#e9f4f6'], halo: ['#eaf6fa', '#f4fafb', '#dff0f7'],
   letter: ['#0a3aa6', '#0d47bd', '#08318c', '#1553c9'], disc: ['#ffd23d', '#ffc21f', '#ffdc66'], ring: ['#fff0b8', '#ffeaa0'],

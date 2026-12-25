@@ -75,7 +75,7 @@ test('a ladder is solved when its last word is the end word', () => {
 test('share text shows the score and never a word from the ladder', () => {
   const p = generate(dailySeed('2026-12-13'));
   const text = shareText({ puzzleNo: 1, steps: p.par + 2, parSteps: p.par, streak: 3 });
-  assert.match(text, /Word ladder #1/);
+  assert.match(text, /Word Ladder #1/);
   assert.match(text, new RegExp(`${p.par + 2} steps, par ${p.par} \\(\\+2\\)`));
   assert.match(text, /3-day streak/);
   for (const w of p.solution) assert.doesNotMatch(text.toLowerCase(), new RegExp(`\\b${w}\\b`));

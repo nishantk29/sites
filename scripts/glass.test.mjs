@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const sites = fs.readdirSync(path.join(ROOT, 'sites')).filter((s) => fs.existsSync(path.join(ROOT, 'sites', s, 'public/ds/css/glass.css')));
 
-test('NYC Trains, Battles and Power have the glass header and footer', () => { for (const s of ['nyc-trains', 'battles', 'power']) assert.ok(sites.includes(s), s); });
+test('NYC Trains, Battles, Power and Over the Line have the glass header and footer', () => { for (const s of ['nyc-trains', 'battles', 'power', 'over-the-line']) assert.ok(sites.includes(s), s); });
 
 for (const site of sites) {
   const pub = path.join(ROOT, 'sites', site, 'public');
@@ -25,6 +25,13 @@ for (const site of sites) {
     });
   }
 }
+
+test('Reelmap, which is built, loads its glass too', () => {
+  const src = path.join(ROOT, 'sites/reelmap/src/client'), html = fs.readFileSync(path.join(src, 'index.html'), 'utf8'), main = fs.readFileSync(path.join(src, 'main.ts'), 'utf8');
+  assert.ok(html.indexOf('/ds/css/glass.css') > html.indexOf('/ds/css/chrome.css'));
+  assert.match(html, /<p class="nk-foot__name">Reelmap<\/p>/);
+  assert.match(main, /import '\.\/glass\.css'/); assert.match(main, /import\('\.\/glass'\)/);
+});
 
 test('the shared glass keeps its plain version and holds still for reduced motion', () => {
   const js = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/js/glass.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/glass.css'), 'utf8');

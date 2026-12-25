@@ -3,11 +3,11 @@
     "files": [
       "sites/nyc-trains/public/wall/lay.js",
       "sites/nyc-trains/public/wall/wall.js",
-      "sites/sites-hub/tools/cards/fonts/chau-letters.woff2",
+      "sites/sites-hub/tools/cards/fonts/righteous-letters.woff2",
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/nyc-trains.js"
     ],
-    "mark": "98a5f1a788787931"
+    "mark": "fcfccb6c5374d94b"
   },
   "reelmap": {
     "files": [
@@ -18,7 +18,7 @@
       "sites/sites-hub/tools/cards/src/off-page.js",
       "sites/sites-hub/tools/cards/src/reelmap.js"
     ],
-    "mark": "9a0655f3415032c9"
+    "mark": "721e4c0d185e4b88"
   },
   "battles": {
     "files": [
@@ -45,7 +45,7 @@
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/over-the-line.js"
     ],
-    "mark": "c5409c204b5ca0a9"
+    "mark": "945a3775e8b004ca"
   },
   "phone-help": {
     "files": [
