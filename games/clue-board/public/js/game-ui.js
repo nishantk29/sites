@@ -1,6 +1,6 @@
 // The play screens, drawn from a view (engine.viewOf via room.viewFor). The same code draws the Host's console, a player's
 // phone, the TV screen and the one-phone game. api = { send(msg), local, buzzAs(unitId) }.
-import { h, field, drafts, scene, pawn } from './dom.js';
+import { h, field, drafts, scene, pawn, panel } from './dom.js';
 import { buzz } from '../rooms/device.js';
 
 const nameOf = (g, id) => g.units.find((u) => u.id === id)?.name ?? '';
@@ -62,16 +62,15 @@ function clueCard(g, extra) {
 }
 
 // On the final scores too: the last final judgement decides the winner, so it must stay undoable and fixable.
-function hostTools(g, api) {
+const hostTools = (g, api) => panel('Host tools', () => {
   const sel = h('select', { id: 'adj-unit', 'aria-label': 'Player' }, g.units.map((u) => h('option', { value: u.id }, u.name)));
   const amt = field('adj-amt', { type: 'number', inputmode: 'numeric', step: 1, placeholder: '-2', 'aria-label': 'Change in score' });
-  return h('details', { class: 'tools' }, h('summary', {}, 'Host tools'),
-    h('div', { class: 'stack' },
-      g.canUndo ? btn('Undo last move', () => api.send({ type: 'undo' })) : null,
-      h('form', { class: 'adjust', onsubmit: (e) => { e.preventDefault(); const d = Number(amt.value); if (d) { delete drafts['adj-amt']; api.send({ type: 'adjust', unit: sel.value, delta: d }); } } },
-        sel, amt, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Fix score')),
-      g.phase === 'over' ? null : btn('End game', () => { if (confirm('End this game now? Everyone goes straight to the final scores.')) api.send({ type: 'end' }); }, 'danger')));
-}
+  return h('div', { class: 'stack' },
+    g.canUndo ? btn('Undo last move', () => api.send({ type: 'undo' })) : null,
+    h('form', { class: 'adjust', onsubmit: (e) => { e.preventDefault(); const d = Number(amt.value); if (d) { delete drafts['adj-amt']; api.send({ type: 'adjust', unit: sel.value, delta: d }); } } },
+      sel, amt, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Fix score')),
+    g.phase === 'over' ? null : btn('End game', () => { if (confirm('End this game now? Everyone goes straight to the final scores.')) api.send({ type: 'end' }); }, 'danger'));
+});
 
 function answerPeek() {
   return h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-pressed': String(peek), onclick: () => { peek = !peek; document.dispatchEvent(new Event('cb-redraw')); } }, peek ? 'Hide answer' : 'Peek at answer');

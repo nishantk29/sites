@@ -68,12 +68,13 @@ let uid = 0;
 const page = (body) => `<rect width="${W}" height="${H}" fill="var(--sp)"/>${body}`;
 
 export const screens = {
-  home(ctx, { mark = 'settings' } = {}) {
+  home(ctx, { mark = 'settings', app } = {}) {
     const id = `w${++uid}`, cell = (i) => [mx(ctx, 26 + (i % 3) * 82, 60), 92 + Math.floor(i / 3) * 104];
     const apps = [['phone', '#1fa463'], ['chat', '#2b7de9'], ['photo', '#c2418f'], ['clock', '#1d1b3a'], ['settings', '#6d7480'], ['sun', '#e88a1a']];
+    if (app) { apps[4] = app; mark = app[0]; if (mark !== 'settings') apps.forEach((a, i) => { if (i !== 4 && a[0] === mark) apps[i] = ['settings', '#6d7480']; }); }
     const [gx, gy] = cell(Math.max(0, apps.findIndex(([n]) => n === mark)));
     return { svg: wallpaper(id) + status(ctx, true) + apps.map(([n, c], i) => { const [x, y] = cell(i); return `<g>${tile(ctx, n, x, y, 60, c)}${n === mark ? '' : `<rect x="${x + 12}" y="${y + 69}" width="36" height="7" rx="3.5" fill="#fff" opacity=".6"/>`}</g>`; }).join('')
-      + (mark ? text(ctx.say({ phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92 }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38 }, app: { x: gx + 46, y: gy + 38 } } };
+      + (mark ? text(ctx.say(app?.[2] || { phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92 }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38 }, app: { x: gx + 46, y: gy + 38 } } };
   },
   // rows: ['Label', icon, colour] or null for a row that doesn't matter here (drawn as a quiet bar).
   list(ctx, { title, rows }) {

@@ -2,7 +2,7 @@
 //   room    the Host's device runs a room; players join on their own phones with a 6-letter code
 //   tv      a read-only screen for a laptop on the TV (shows the board, never an answer)
 //   local   one device, no network: the Host judges and taps who buzzed (works offline)
-import { h, keepFocus, field, drafts, screen, scene, screenKey } from './dom.js';
+import { h, keepFocus, field, drafts, screen, scene, screenKey, panel } from './dom.js';
 import { snapshot, play as glide } from './motion.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
@@ -56,16 +56,24 @@ function actorFor(room, msg) {
   const p = room.players.find((x) => !x.host && unitFor(room, x) === msg.unit);
   return { playerId: p?.id };
 }
+// A move is saved just after it is drawn, so writing to storage never holds up the picture; leaving the page saves at once.
+let unsaved = null;
+const saveNow = () => { clearTimeout(unsaved); if (unsaved !== null && S.localRoom) localStore.save(S.localRoom); unsaved = null; };
+const saveSoon = () => { clearTimeout(unsaved); unsaved = setTimeout(saveNow, 50); };
+addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+
 function localSend(msg) {
   const room = S.localRoom;
   const r = reduce(room, actorFor(room, msg), msg);
   if (r.error) S.error = r.error; else S.error = '';
-  localStore.save(room);
+  saveSoon();
   if (S.screen === 'lobby' || S.screen === 'play') S.screen = room.game ? 'play' : 'lobby';
   else if (S.screen === 'how' && (S.back === 'lobby' || S.back === 'play')) S.back = room.game ? 'play' : 'lobby';
   render();
 }
 function newLocal() {
+  saveNow();
   S.kind = 'local'; S.localRoom = newRoom('LOCAL', 'local');
   S.hostId = reduce(S.localRoom, {}, { type: 'join', name: 'Host', hostKey: 'local' }).data.playerId;
   S.screen = 'lobby'; localStore.save(S.localRoom);
@@ -125,6 +133,7 @@ function watchTv(code) {
 const roomApi = () => ({ send: (m) => S.conn?.send(m), home: leave });
 const localApi = () => ({ send: localSend, local: true, buzzAs: (unit) => localSend({ type: 'buzz', unit }), home: leave });
 function leave() {
+  saveNow();
   if (S.kind === 'local' && S.localRoom?.game?.phase === 'over') localStore.clear();
   // Free the seat when the rules allow it (in the lobby, or while watching). Mid-game a player's score stays on the board.
   const st = S.st;
@@ -275,7 +284,7 @@ function lobby() {
     h('div', { class: 'tr-pair' }, btn('Edit questions', () => { S.screen = 'editor'; render(); }), btn('Leave game', leave)),
     phoneSettings()], { cls: 'is-setup' });
 }
-const phoneSettings = () => h('details', { class: 'tools' }, h('summary', {}, 'Phone settings'), settingsPanel({ only: PREFS }));
+const phoneSettings = () => panel('Phone settings', () => settingsPanel({ only: PREFS }));
 // Deal on the Host's device and send only the 6 or 12 categories and the one final the game uses, so the message stays small.
 function startGame(api, poolNow, rounds) {
   const d = deal(poolNow.categories, poolNow.finals, { rounds, seed: Math.floor(Math.random() * 4294967296) });
@@ -322,7 +331,12 @@ function render() {
   const key = screenKey(S.screen, game);
   if (key !== shown) window.scrollTo(0, 0);
   shown = key;
-  glide(app, snap, {});
+  // A new question is the most there is to draw at once, so it is drawn first and the climber sets off a frame later
+  // (hidden for that one frame, so it is never seen at the end of its walk before it starts).
+  if (game?.phase === 'clue') {
+    app.classList.add('is-landing');
+    requestAnimationFrame(() => setTimeout(() => { app.classList.remove('is-landing'); glide(app, snap, {}); }));
+  } else glide(app, snap, {});
   document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);

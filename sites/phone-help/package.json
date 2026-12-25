@@ -3,6 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Common phone problems, fixed in moving pictures, in the visitor's language.",
+  "description": "Help with phones, WhatsApp, tricks and AI apps in moving pictures, in the visitor's language.",
   "scripts": { "test": "node --test test/*.test.mjs", "hit-rate": "node test/hit-rate.mjs --misses", "train": "node search/train.mjs" }
 }
