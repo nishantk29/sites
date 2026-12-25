@@ -36,7 +36,7 @@ function man(fine, { tunic = [P.red, 1], chest = tunic, legs = [P.skin], shin = 
   }
   m.style(skin, 0, L.head).turned(0, 0, fine ? [[0.8, 0.036], [0.84, 0.045], [0.875, 0.058], [0.915, 0.06], [0.95, 0.045], [0.965, 0.02]] : [[0.8, 0.04], [0.9, 0.058], [0.96, 0.025]], fine ? 8 : 4);
   if (fine) { // eyes of dark glass, and a beard where one is worn
-    for (const s of [-1, 1]) m.style(P.ink, 0, L.head, 0, 1).bar([s * 0.024, 0.905, -0.052], [s * 0.024, 0.915, -0.062], 0.018, 0.012);
+    for (const s of [-1, 1]) m.style(P.ink, 0, L.head, 0, 1).bar([s * 0.025, 0.9, -0.05], [s * 0.025, 0.915, -0.061], 0.022, 0.016);
     if (beard) m.style(beard, 0, L.head).bar([0, 0.875, -0.04], [0, 0.825, -0.058], 0.07, 0.04, 0.5);
   }
   return m;

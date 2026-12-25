@@ -75,7 +75,7 @@ void main() {
   float lit = 0.55 + 0.45 * smoothstep(150.0, 96.0, length(p * vec2(0.85, 1.0) - vec2(8.0, -6.0)));
   vec3 c = setStone(base, q, shine, vec3(0.0, 1.0, 0.0), vec3(p.x, 0.0, p.y), 0.0, lit, 0.42 + 0.5 * wet);
   // Where a stone is gone the bed shows, a little lower, with the shadow of its edge.
-  vec3 bed = vec3(0.50, 0.41, 0.31) * (0.75 + 0.4 * noise(p * 5.0)) * (0.62 + 0.38 * smoothstep(0.0, 0.3, min(f.x, 1.0 - f.y))) * lit;
+  vec3 bed = vec3(0.58, 0.49, 0.38) * (0.75 + 0.4 * noise(p * 5.0)) * (0.62 + 0.38 * smoothstep(0.0, 0.3, min(f.x, 1.0 - f.y))) * lit;
   c = mix(c, bed, gone * (1.0 - clamp(w * 1.5 - 0.3, 0.0, 1.0) * 0.5));
   float far = length(p - uEye.xz); c = mix(c, vec3(0.36, 0.2, 0.15), smoothstep(170.0, 330.0, far) * 0.5);
   oC = vec4(c, 1.0);
@@ -99,7 +99,7 @@ export const STONE_F = `${HEAD}${NOISE}${SET}
 in vec3 vP; in vec3 vN; in vec3 vC; in vec3 vS; in vec2 vOwn; out vec4 oC;
 uniform float uFlat;
 void main() {
-  if (uFlat > 0.5) { oC = vec4(0.16, 0.09, 0.07, 0.36); return; }
+  if (uFlat > 0.5) { oC = vec4(0.17, 0.08, 0.10, 0.46); return; }
   vec3 n = normalize(gl_FrontFacing ? vN : -vN), base = vC; if (vOwn.y > 0.5) n.y = abs(n.y);
   // The fallen lose their colour and lie as grey stone.
   base = mix(base, vec3(dot(base, vec3(0.3, 0.5, 0.2))) * vec3(0.78, 0.76, 0.72) + 0.12, vOwn.y * 0.82);
