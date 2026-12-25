@@ -58,7 +58,10 @@ test('regression: flat mode does not override score bar widths', () => {
 });
 
 test('regression: scoreboard SPY badge sits outside the ellipsised name', () => {
-  assert.match(appSrc, /<span class="nt">\$\{esc\(g\.names\[i\]\)\}<\/span>\$\{r\.spies/);
+  // the row is drawn once, in art.js, for one phone and for rooms
+  const artSrc = readFileSync(join(jsDir, 'art.js'), 'utf8');
+  assert.match(artSrc, /<span class="nt">\$\{esc\(name\)\}<\/span>\$\{odd \? '<small>Odd Card<\/small>'/);
+  for (const src of [appSrc, readFileSync(join(jsDir, 'phones.js'), 'utf8')]) assert.match(src, /scoreRow\(\{ name: /);
   assert.match(css, /\.srow \.nm \.nt\{[^}]*text-overflow:ellipsis/);
   assert.ok(!/\.srow \.nm\{[^}]*text-overflow/.test(css));
 });
@@ -115,7 +118,7 @@ test('hold-to-reveal: one shared card template for both roles and both modes, on
   assert.equal((hold.match(/navigator\.vibrate/g) || []).length, 2); // guard + call, in buzz()
   assert.equal((appSrc.match(/navigator\.vibrate/g) || []).length + (phonesSrc.match(/navigator\.vibrate/g) || []).length, 0);
   assert.match(hold, /export const buzz = \(\) => \{ try \{ if \(cfg\.haptics\(\) && navigator\.vibrate\)/);
-  assert.match(readFileSync(join(jsDir, '..', 'setup.css'), 'utf8'), /\.hc-front strong\{[^}]*font-size/);
+  assert.match(css, /\.hc-front strong\{[^}]*font-size/);
 });
 
 test('platform: wake lock re-acquired on visibility, v2 storage key, overflow-x clip, reduced motion', () => {
