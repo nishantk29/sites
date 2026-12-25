@@ -47,7 +47,8 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    Optional limits for the visitor's own zooming and tilting: `closest` (45), `farthest` (290), `lowest` (0.4) and
    `highest` (1.5); pass smaller ones if your own shots go nearer or lower. A battle seen
    from among the men gives its camera as a path and lets `engine/glide.js` work out every frame, with `keen: 60` so the player
-   keeps to it (Adwa, Gettysburg and Ayacucho do this). It returns `{ seek(t), setPlaying(on), t, cam, army }`;
+   keeps to it (Adwa, Austerlitz, Gettysburg, Ayacucho and Malta do this). It also passes `wide`, the view over the whole field
+   that the visitor's Farther button draws back and up to, or they would end up looking along the ground from far off. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
    Cannae puts that on `window.battle` so browser tests can jump to a moment.
 4. **Page and headline font**: `pages/<slug>.mjs` calls `page({ file: '<slug>/index.html', title, description, script,
    css: '/css/<slug>.css', preload: '/fonts/<file>.woff2', main })`. The markup must keep the ids the player wires:

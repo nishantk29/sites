@@ -18,7 +18,7 @@ const shot = pathShot({ eyeAt, heightAt: floorAt, whole, player: () => player, a
 // The names on the picture are painted once, so wait a moment for their typeface.
 await Promise.race([document.fonts.load('40px "Della Respira"'), new Promise((done) => setTimeout(done, 2500))]).catch(() => {});
 quietNames();
-player = mountPlayer({ battle, art: fresco, shots, whole, closest: 5, lowest: 0.02, keen: 60 });
+player = mountPlayer({ battle, art: fresco, shots, whole, wide: { ...whole, dist: 235, pitch: 0.95 }, closest: 5, lowest: 0.02, keen: 60 });
 window.battle = player;
 // St Elmo as a star of honey stone, broken by day and mended by night (siege.js, slab.js). The slab is wiped clean from one corner.
 // Its paint is a little see-through, so it lies on a plain ground of the wall's own middle tone, or the men behind it would show.

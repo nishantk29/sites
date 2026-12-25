@@ -19,7 +19,7 @@ import * as S from './shaders.js';
 
 const PER = 16; // numbers for each thing drawn: place and turn, size tilt phase stride, two colours each with a spare
 const NONE = [0.5, 0.5, 0.5], PLAIN = {};
-const ROUND = 74, TOO_NEAR = 2.35, MAKES = new Set(CARVED); // how tall on the screen a man is before he is drawn round; who would be cut open by the edge of the lens
+const ROUND = 74, CLOSE = 165, TOO_NEAR = 2.35, MAKES = new Set(CARVED); // how tall on the screen a man is before he is drawn round, and before he is drawn at his finest; who would be cut open by the edge of the lens
 const PUFFS = { smoke: 0, dust: 1, spray: 2, flame: 3, dark: 4 };
 const OUTLINE = { tree: 0.25, treeFar: 0.45, shrub: 0.3, mound: 0.35, tent: 0.75, ridgeTent: 0.75, ball: 0.3, wake: 0, gull: 0.5, scar: 0, rope: 0.3, stone: 0.5 };
 const UNSHADED = ['tree', 'ball', 'wake', 'gull', 'rope', 'stake', 'ladder', 'scar', 'pot', 'hoop', 'cauldron', 'hearth', 'roller', 'sacks', 'mound', 'tug'];
@@ -108,7 +108,7 @@ export function create(canvas, army) {
   // The round drawing of each kind is carved when it is first wanted, one a frame, and the rest in idle moments.
   const quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
   let carved = false, waiting = false;
-  const round = (kind) => { const all = folk[kind], b = batch(carve(kind), 0.5); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer); bodies.push(all[2] = b); moving.push(b); };
+  const round = (kind) => { [1, 0.6].forEach((fine, i) => { const b = batch(carve(kind, fine), 0.5); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer); bodies.push(folk[kind][2 + i] = b); moving.push(b); }); };
   const ahead = () => { if (gl.isContextLost()) return; const k = CARVED.find((n) => !folk[n][2]); if (k) { round(k); quiet(ahead); } };
   const sails = batch(millSails(), 0.6, false);
   for (const [x, z] of MILLS) put(sails, x - 0.4, heightAt(x, z) + 2, z - 0.5, 0.7, 1.7, 0, x, 0, NONE, 1, NONE, 0);
@@ -143,7 +143,7 @@ export function create(canvas, army) {
       const [fine, plain, best] = folk[kind], tall = (size * tallness * 1.74) / w; // in screen points
       if (w < TOO_NEAR) return;
       if (!best && tall > ROUND && MAKES.has(kind)) { if (carved) waiting = true; else { carved = true; round(kind); } }
-      put(tall > ROUND && folk[kind][2] ? folk[kind][2] : plain && tall < 27 ? plain : fine, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
+      put(tall > ROUND && folk[kind][2] ? folk[kind][tall > CLOSE ? 2 : 3] : plain && tall < 27 ? plain : fine, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
     },
     puff(x, y, z, size, age, seed, kind) {
       const w = age >= 0 && age < 1 && size > 0.03 && near(x, y, z, size); if (!w) return;
@@ -156,7 +156,8 @@ export function create(canvas, army) {
     blaze(x, y, z, size, at, seed, strength = 1) {
       if (strength <= 0.01) return;
       for (let k = 0; k < 9; k++) { const a = (at * (0.7 + (k % 3) * 0.16) + k / 9 + seed) % 1; cast.puff(x + (chance(seed, k) - 0.5) * size * 1.5 + a * a * size * 0.4, y + size * 0.25 + a * size * 0.95, z + (chance(seed, k + 5) - 0.3) * size * 0.9, size * (0.78 - a * 0.5) * strength, a * 0.62, seed + k, 'flame'); }
-      for (let k = 0; k < 9; k++) { const a = (at * 0.13 + k / 9 + seed) % 1; cast.puff(x + a * a * size * 2.6 + a * size, y + size * 1.1 + a * size * 3.6, z - a * size * 1.2, size * (0.5 + a * 0.95) * strength, 0.1 + a * 0.9, seed + k * 1.7, 'dark'); }
+      const s = size * strength;                                       // a dying fire's column gets lower as well as thinner, so it stays one column
+      for (let k = 0; k < 9; k++) { const a = (at * 0.13 + k / 9 + seed) % 1; cast.puff(x + a * a * s * 2.2 + a * s, y + size * 0.5 + s * 0.6 + a * s * 3.6, z - a * s * 1.2, s * (0.55 + a * 0.95) * Math.min(1, (1 - a) * 5), 0.1 + a * 0.62, seed + k * 1.7, 'dark'); }
       cast.glow(x, z, 0.9 * strength, size * 4);
     },
     torch(x, y, z, size, seed, strength) { if (strength < 0.03) return; for (let k = 0; k < 2; k++) cast.puff(x, y + ((clock * 1.4 + k / 2 + seed) % 1) * size, z, size * 0.8, ((clock * 1.4 + k / 2 + seed) % 1) * 0.6, seed + k, 'flame'); cast.glow(x, z, 0.6 * strength, 4.6); },
@@ -235,7 +236,7 @@ export function create(canvas, army) {
   let stood = [0, 90, 0];
   function nameHeight(unit, x, z) {
     const over = heightAt(x, z) + (unit.kind === 'galley' ? 4.6 : unit.side === 'order' && !unit.ferry ? 4 : 2.3), far = Math.hypot(x - stood[0], z - stood[2]), sea = unit.kind === 'galley' || unit.kind === 'boat';
-    if (stood[1] - over > 6) return over;
+    if (stood[1] - over > 2.6) return over;
     return far > (sea ? 55 : 34) ? null : far > 9 ? Math.max(over, stood[1] + far * 0.05) : over;
   }
   const scene = { draw, nameHeight };

@@ -67,6 +67,7 @@ void main() {
   vec3 d = normalize(vRay); float up = max(d.y, 0.0); turn = atan(d.x, -d.z);
   vec3 c = skyAt(d, uNight, uWarm);
   vec2 q = vec2(turn * 3.4 + uClock * 0.004, up * 9.0);
+  q.y += (noise(vec2(q.x * 1.9, 4.0)) - 0.5) * 0.5 + (noise(vec2(q.x * 6.3, 9.0 + q.y)) - 0.5) * 0.22; // no ruled line under a cloud
   float stroke = noise(vec2(q.x * 3.0 + q.y * 1.4, q.y * 13.0)), fine = noise(vec2(q.x * 9.0, q.y * 34.0 + q.x * 3.0));
   c *= 0.965 + 0.05 * stroke + 0.03 * fine;
   float want = mix(0.80, 0.60, smoothstep(0.02, 0.10, up) * smoothstep(0.62, 0.20, up)), f = heap(q) + (stroke - 0.5) * 0.05, in_ = smoothstep(want, want + 0.05, f);

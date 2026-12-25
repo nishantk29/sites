@@ -2,7 +2,7 @@
 // same way, but a real turn to every limb, hands, and the dress of 1565: the janissary's felt cap folded down his back, wound
 // turbans, morions with their comb, the Order's red war coat with the white cross. Faces, folds, crosses and the shine of
 // steel are painted on by MAN_F in shaders.js; the `mat` number here says which.
-import { shaper as carver } from '../engine/shaper.js';
+import { atGrain, carver, faces } from './chisel.js';
 import { LIMB as L } from './limbs.js';
 import { BEASTS, mounted } from './beasts.js';
 
@@ -45,7 +45,7 @@ const HATS = {
   },
   // Cloth wound round a cap: each turn is a ridge, lying a little aslant.
   turban(m, wrap = CREAM, cap = RED, wide = 1) {
-    const N = 20, ring = (r, y, lean) => Array.from({ length: N }, (_, k) => { const a = ((k + 0.5) / N) * PI * 2, q = r * (1 + 0.05 * cos(a * 2 + y * 60)); return [cos(a) * q * wide, y + lean * cos(a) - 0.012 * sin(a), sin(a) * q * 1.06 * wide]; });
+    const N = faces(20), ring = (r, y, lean) => Array.from({ length: N }, (_, k) => { const a = ((k + 0.5) / N) * PI * 2, q = r * (1 + 0.05 * cos(a * 2 + y * 60)); return [cos(a) * q * wide, y + lean * cos(a) - 0.012 * sin(a), sin(a) * q * 1.06 * wide]; });
     m.skin([ring(0.06, 0.94, 0), ring(0.077, 0.94, 0.006), ring(0.09, 0.952, 0.009), ring(0.085, 0.966, 0.009)], wrap, L.head).skin([ring(0.082, 0.96, -0.006), ring(0.1, 0.972, -0.011), ring(0.1, 0.988, -0.011), ring(0.084, 1.0, -0.009)], wrap, L.head).skin([ring(0.08, 0.994, 0.008), ring(0.091, 1.007, 0.01), ring(0.083, 1.024, 0.008), ring(0.05, 1.034, 0.003)], wrap, L.head);
     m.round([[0, 1.02, 0.002, 0.052, 0.055], [0, 1.05, 0.004, 0.044, 0.047], [0, 1.075, 0.008, 0.026, 0.028], [0, 1.084, 0.01, 0.006, 0.006]], 12, cap, L.head, { cap: true });
     m.pipe([[0.03, 0.985, 0.096, 0.016, 0.012], [0.034, 0.92, 0.112, 0.022, 0.008], [0.03, 0.85, 0.118, 0.026, 0.005]], 7, wrap, L.head, { cap: true }); // the loose end
@@ -159,5 +159,5 @@ const MAKE = {
   rider: () => mounted(person({ coat: WAR, low: 0.3, wide: 0.165, belt: DARK, sleeve: PLATE, legs: PLATE, hat: 'morion', more: harness })), ...BEASTS,
 };
 export const CARVED = Object.keys(MAKE);
-/** One kind of man or beast drawn round. Made when he is first needed. */
-export const carve = (kind) => MAKE[kind]();
+/** One kind of man or beast drawn round. Made when he is first needed. `fine`: 1 for the nearest, less for the crowd. */
+export const carve = (kind, fine = 1) => atGrain(fine, MAKE[kind]);

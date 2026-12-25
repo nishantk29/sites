@@ -16,7 +16,7 @@ let player = null;
 const shot = pathShot({ eyeAt, heightAt, whole, player: () => player }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
-player = mountPlayer({ battle, art, shots, whole, seed: 1896, closest: 16, lowest: 0.06, keen: 60 });
+player = mountPlayer({ battle, art, shots, whole, wide: whole, seed: 1896, closest: 16, lowest: 0.06, keen: 60 });
 window.battle = player;
 // The marches as coiled basketwork: every army weaves the ground it walks over (tray.js, coil.js). The tray is wound round from its middle.
 mountMoment({ player, ...battle.MOMENT, art: drawn(coil, viewFor), reveal: (box, k) => { box.style.maskImage = k < 1 ? `conic-gradient(#000 ${k * 360}deg, transparent ${k * 360 + 3}deg)` : ''; } });

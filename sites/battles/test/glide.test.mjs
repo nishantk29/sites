@@ -1,5 +1,5 @@
 // The camera shared by the battles seen from among the men (public/js/engine/glide.js): Next, from each stop to the following
-// one at Gettysburg, Ayacucho and Austerlitz. test/adwa-views.test.mjs holds the rest of what it promises.
+// one at Gettysburg, Ayacucho, Austerlitz and Malta. test/adwa-views.test.mjs holds the rest of what it promises.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { glider, legs, eyeOf, camOf } from '../public/js/engine/glide.js';
@@ -13,10 +13,13 @@ import { height } from '../public/js/ayacucho/ground.js';
 import * as austerlitz from '../public/js/austerlitz/battle.js';
 import { eyeAt as austerlitzEye } from '../public/js/austerlitz/views.js';
 import { ground as austerlitzGround } from './fixtures/austerlitz-ground.mjs';
+import * as malta from '../public/js/malta/battle.js';
+import { eyeAt as maltaEye, floorAt } from '../public/js/malta/views.js';
 import { view } from '../public/js/engine/camera.js';
+import { drawBack } from '../public/js/engine/player.js';
 
 const army = buildArmy(ayacucho.UNITS, 1824);
-const BATTLES = [['Gettysburg', gettysburg, gettysburgEye, heightAt], ['Ayacucho', ayacucho, (t, out) => ayacuchoEye(t, army, out), height], ['Austerlitz', austerlitz, austerlitzEye, austerlitzGround, 6]];
+const BATTLES = [['Gettysburg', gettysburg, gettysburgEye, heightAt], ['Ayacucho', ayacucho, (t, out) => ayacuchoEye(t, army, out), height], ['Austerlitz', austerlitz, austerlitzEye, austerlitzGround, 6], ['Malta', malta, maltaEye, floorAt, 6]];
 
 test('a time written twice begins a new stretch of the path', () => {
   const leg = legs([0, 13, 13, 40, 40, 60]);
@@ -46,4 +49,13 @@ test('looking at a point ahead gives the same eye, on ground below zero too, and
   for (const k of ['x', 'y', 'z', 'tilt']) assert.ok(Math.abs(back[k] - eye[k]) < 1e-9, k);
   assert.ok(Math.hypot(near[0] - eye.x, near[1] - eye.y, near[2] - eye.z) < 1e-9);
   assert.ok(Math.hypot(narrow[0] - eye.x, narrow[1] - eye.y, narrow[2] - eye.z) < 3);
+});
+
+test('Farther rises from among the men to a view over the whole field, and Closer comes back down to the same place', () => {
+  const wide = { x: 20, z: -12, dist: 200, pitch: 0.9 }, start = { x: -40, y: 2.4, z: 50, dist: 6, yaw: 0.6, pitch: 0.03 }, cam = { ...start };
+  let up = 0;
+  for (let n = 0; n < 24; n++) { drawBack(cam, Math.min(wide.dist, cam.dist * 1.25), wide); const e = eyeOf(cam); assert.ok(e.y > up || cam.dist === wide.dist, `press ${n + 1} goes up`); up = e.y; }
+  assert.ok(Math.hypot(cam.x - wide.x, cam.z - wide.z) < 3 && Math.abs(cam.pitch - wide.pitch) < 0.05 && cam.dist === wide.dist, 'the whole field is in front');
+  drawBack(cam, start.dist, wide);
+  for (const k of Object.keys(start)) assert.ok(Math.abs(cam[k] - start[k]) < 1e-6, k);
 });
