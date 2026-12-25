@@ -9,8 +9,8 @@ export const colorOf = (i) => PALETTE[i % PALETTE.length];
 export const STEP = 40; // keyboard nudge for a sticker, in board units
 
 const pathOf = (pts) => `M${pts.map((p) => p.join(' ')).join('L')}`;
-const badge = (n, x, y, color) => s('g', { class: 'badge', transform: `translate(${Math.min(Math.max(x, 24), BOARD - 24)} ${Math.min(Math.max(y, 24), BOARD - 24)})` },
-  s('circle', { r: 22, fill: color }), s('text', { y: 9, 'text-anchor': 'middle', fill: '#FFFFFF' }, String(n)));
+const badge = (n, x, y, color) => s('g', { class: 'badge', transform: `translate(${Math.min(Math.max(x, 30), BOARD - 30)} ${Math.min(Math.max(y, 30), BOARD - 30)})` },
+  s('circle', { r: 28, fill: color }), s('text', { y: 10, 'text-anchor': 'middle', fill: '#FFFFFF' }, String(n)));
 
 function markEl(m, idx, number) {
   const color = colorOf(idx);
@@ -96,6 +96,18 @@ export function pad({ marks, players, index, draft, onChange, onConfirm }) {
   });
   paint();
   return svg;
+}
+
+// A player as a pawn, like the ones on the front page: all alike, told apart by the number and colour on the base. The
+// imposter's is only drawn in the accent, with a mask, once the round lets everyone see it.
+export function pawn(i, { imposter = false } = {}) {
+  return s('svg', { viewBox: '0 0 64 92', class: `pawn${imposter ? ' is-imposter' : ''}`, 'aria-hidden': 'true' },
+    s('path', { class: 'pawn-body', d: 'M24 32h16q0 18 12 36H12q12-18 12-36z' }), s('path', { class: 'pawn-shade', d: 'M35 32h5q0 18 12 36H41q-5-18-6-36z' }),
+    s('rect', { class: 'pawn-body', x: 17, y: 27, width: 30, height: 8, rx: 4 }), s('circle', { class: 'pawn-body', cx: 32, cy: 16, r: 14 }),
+    s('path', { class: 'pawn-shade', d: 'M36 2.6a14 14 0 0 1 0 26.8 22 22 0 0 0 0-26.8z' }),
+    imposter ? s('path', { class: 'pawn-mask', d: 'M17 12q15-4 30 0 1 9-7 9-5 0-8-5-3 5-8 5-8 0-7-9z' }) : null,
+    s('rect', { x: 5, y: 66, width: 54, height: 24, rx: 7, fill: i == null ? 'none' : colorOf(i), class: 'pawn-base' }),
+    i == null ? null : s('text', { x: 32, y: 84, 'text-anchor': 'middle', class: 'pawn-number' }, String(i + 1)));
 }
 
 // A small icon of a sticker shape for its picker button.
