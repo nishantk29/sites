@@ -1,0 +1,22 @@
+// Every English string one battle page can show: the words in the built page, then the ones its scripts write in.
+import { readFileSync } from 'node:fs';
+import { translatePage } from './i18n-lib.mjs';
+
+const root = new URL('../', import.meta.url);
+// Written by public/js/engine/player.js, lessons.js and the battle's main.js. {0} and {1} stand for numbers.
+export const ENGINE = ['Play the battle', 'Pause', 'Play again', 'Keep going', 'Switch to light mode', '{0} of {1}', '{0} July, {1} am', '{0} July, {1} pm'];
+
+export const pageHtml = (slug) => readFileSync(new URL(`public/${slug}/index.html`, root), 'utf8');
+
+export async function strings(slug) {
+  const seen = new Set();
+  translatePage(pageHtml(slug), (k) => void seen.add(k));
+  const b = await import(new URL(`public/js/${slug}/battle.js`, root));
+  for (const c of b.CHAPTERS) seen.add(c.title).add(c.text);
+  for (const l of b.LESSONS) for (const v of Object.values(l)) seen.add(v);
+  seen.add(b.IDEA);
+  for (const u of b.UNITS) for (const v of [u.label, u.who]) if (v) seen.add(v);
+  for (const s of ENGINE) seen.add(s);
+  return [...seen];
+}
+if (process.argv[1]?.endsWith('i18n-strings.mjs')) (await strings(process.argv[2] || 'gettysburg')).forEach((s, i) => console.log(`${i}\t${s}`));
