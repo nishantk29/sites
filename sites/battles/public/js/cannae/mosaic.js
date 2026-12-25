@@ -66,7 +66,8 @@ export function create(canvas, army) {
   const cast = {
     put(name, x, y, z, turn, size, what, beat, gait, a, fall, c, own) {
       const w = near(x, y + size * 0.5, z, size * 1.6); if (!w) return;
-      const [fine, plain] = kit[name], b = plain && (size * tallness * 1.74) / w < 34 ? plain : fine;
+      // The plain drawing serves far figures and the fallen, who lie grey and need no fine work.
+      const [fine, plain] = kit[name], b = plain && (fall !== 0 || (size * tallness * 1.74) / w < Math.max(34, tallness * 0.085)) ? plain : fine;
       if ((b.n + 1) * PER > b.data.length) { const d = new Float32Array(b.data.length * 2); d.set(b.data); b.data = d; }
       const d = b.data; let o = b.n++ * PER;
       d[o++] = x; d[o++] = y; d[o++] = z; d[o++] = turn; d[o++] = size; d[o++] = what; d[o++] = beat % 6283.1853; d[o++] = gait; d[o++] = a[0]; d[o++] = a[1]; d[o++] = a[2]; d[o++] = fall; d[o++] = c[0]; d[o++] = c[1]; d[o++] = c[2]; d[o] = own;
