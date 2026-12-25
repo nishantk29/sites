@@ -6,8 +6,8 @@ export async function play({ tv, phones, tap, until, has, shot, fits, step, slee
 
   step('Show of Hands: pick it, one round (five statements)');
   await phones[0].locator('.fr-options button:has-text("Show of Hands")').click();
-  await tap(phones[0], '1 round');
-  await until(async () => (await phones[0].getByRole('button', { name: '1 round', exact: true }).getAttribute('aria-pressed')) === 'true', 'one round chosen');
+  await tap(phones[0], 'Short');
+  await until(async () => (await phones[0].getByRole('button', { name: 'Short', exact: true }).getAttribute('aria-pressed')) === 'true', 'one round chosen');
   await phones[0].evaluate(() => scrollTo(0, 0)); // the settings are further down; Start has to be there without them
   await fits(phones[0], '.rm-start .f-btn', 'Start game');
   await shot(phones[0], 'hands-phone-lobby-host');

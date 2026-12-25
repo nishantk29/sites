@@ -13,8 +13,12 @@ test('the 404 sends people home', () => {
 
 test('follows the system colour scheme with no toggle', () => {
   const css = read('public/styles.css');
-  const all = `${read('public/index.html')}\n${read('public/js/app.js')}\n${css}`;
+  // The kit's top bar carries the theme toggle; the pack's own code has none.
+  const all = `${read('public/js/app.js')}\n${read('public/js/tv.js')}\n${read('public/js/phone.js')}`;
   assert.match(css, /prefers-color-scheme:\s*dark/);
+  // The kit's toggle sets data-theme on <html>; the pack's CSS must follow it, not only the system setting.
+  assert.match(css, /:root\[data-theme="dark"\]/);
+  assert.match(css, /:root:not\(\[data-theme="light"\]\)/);
   assert.match(read('public/index.html'), /color-scheme" content="light dark"/);
   assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
 });
@@ -39,10 +43,11 @@ test('deploy is blocked until the tests pass', () => {
 test('wears the kit top bar and footer, and builds home from the kit template', () => {
   for (const page of ['public/index.html', 'public/help.html', 'public/404.html']) {
     const html = read(page);
-    assert.match(html, /<!-- gk-header \{"name":"[^"]+"\} -->/, page);
-    assert.match(html, /<!-- gk-footer \{\} -->/, page);
+    assert.match(html, /<!-- gk-header \{"name":"[^"]+","menu":true\} -->/, page);
+    assert.match(html, /<!-- gk-footer \{"sites":true\} -->/, page);
     assert.doesNotMatch(html, /All games/, page);
   }
   assert.match(read('public/js/app.js'), /homeHtml\(\{/);
-  for (const fn of ['savedGame', 'backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
+  const own = ['app', 'tv', 'phone'].map((f) => read(`public/js/${f}.js`)).join('\n');
+  for (const fn of ['savedGame', 'backStack', 'guardLeave', 'mountMenu']) assert.match(own, new RegExp(`\\b${fn}\\(`), fn);
 });

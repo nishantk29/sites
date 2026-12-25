@@ -8,10 +8,12 @@ import { h, btn, heard, scenes } from './ui.js';
 import { winnersLine } from './stage.js';
 import { mountMenu } from './play.js';
 import { CATALOG, info } from './games/catalog.js';
+import { GAMES } from './room.js';
 import { phoneScene as lines } from './games/lines-phone.js';
 import { phoneScene as hands } from './games/hands-phone.js';
+import { phoneScene as words } from './games/words-phone.js';
 
-const GAME_SCENES = { lines, hands };
+const GAME_SCENES = { lines, hands, words };
 const MENU = { items: ['home', 'help', 'end'], room: true, labels: { end: 'Back to the lobby' },
   extra: [{ id: 'skip', label: 'Skip ahead', hint: 'Move on without waiting for the clock' }],
   confirm: { end: { title: 'Back to the lobby?', body: 'This game ends for everyone. The room and its players stay.', ok: 'End this game' } } };
@@ -49,8 +51,8 @@ export function runPhone(app, { client, stack, onLeft }) {
     const set = (patch) => client.send({ type: 'settings', settings: patch });
     const games = CATALOG.length < 2 ? null : h('fieldset', { class: 'fr-set' }, h('legend', {}, 'Game'),
       h('div', { class: 'fr-options' }, CATALOG.map((g) => btn(g.name, () => set({ game: g.id }), 'secondary', { 'aria-pressed': String(s.game === g.id) }))));
-    const rounds = h('fieldset', { class: 'fr-set' }, h('legend', {}, 'Rounds'),
-      h('div', { class: 'fr-options fr-options--3' }, [1, 2, 3].map((n) => btn(String(n), () => set({ rounds: n }), 'secondary', { 'aria-pressed': String(s.rounds === n), 'aria-label': `${n} round${n === 1 ? '' : 's'}` }))));
+    const rounds = h('fieldset', { class: 'fr-set' }, h('legend', {}, 'Length'),
+      h('div', { class: 'fr-options fr-options--3' }, ['Short', 'Medium', 'Long'].map((label, i) => btn(label, () => set({ rounds: i + 1 }), 'secondary', { 'aria-pressed': String(s.rounds === i + 1) }))));
     return h('div', { class: 'fr-settings' }, games, rounds);
   }
 
@@ -63,7 +65,7 @@ export function runPhone(app, { client, stack, onLeft }) {
           lobbyView({
             code: v.lobby.code, url: joinUrl(v.lobby.code), gameName: 'Front Room', showCode: !v.tv,
             players: v.lobby.players.map((p) => ({ id: p.id, name: p.name, host: p.host, me: p.id === v.me?.id, away: !p.connected })),
-            min: v.lobby.min, max: v.lobby.max, isHost: !!v.me?.host, settings: v.me?.host ? settings(v) : null,
+            min: Math.max(v.lobby.min, GAMES[v.lobby.settings.game]?.min || 0), max: v.lobby.max, isHost: !!v.me?.host, settings: v.me?.host ? settings(v) : null,
             blurb: v.tv ? 'You are in. Watch the TV: your phone is your controller.' : 'No TV in the room, so everything shows on the phones.',
             bar: roomBar(client), error: client.S.error, roundWord: 'game',
             onStart: () => client.send({ type: 'start' }),

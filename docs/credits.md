@@ -8,7 +8,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 - `games/council-night`
 - `games/deduce`
 - `games/four-groups`
-- `games/front-room`
 - `games/imposter-night`
 - `games/odd-card`
 - `games/odd-one-out`
@@ -194,7 +193,7 @@ Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+The names, rules, prompts, drawings and code were made for this pack.
 
 ## Gin Rummy
 

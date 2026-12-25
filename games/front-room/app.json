@@ -14,13 +14,13 @@
         "living-room"
       ],
       "styles": [
-        "one-phone"
+        "own-phones"
       ],
-      "tag": "Party games for the TV. Your phone is the controller.",
-      "about": "Party games for the TV. Your phone is the controller.",
+      "tag": "Party games for the TV. Phones are the controllers.",
+      "about": "Three party games on one TV: draw and guess, guess the show of hands, and write the best ending. Everyone plays from their own phone.",
       "color": "#3D7BFF",
       "ink": "#111113",
-      "mark": "<circle cx=\"24\" cy=\"24\" r=\"16\"/>"
+      "mark": "<rect x=\"6\" y=\"9\" width=\"36\" height=\"24\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M17 41h14\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/>"
     }
   ],
   "host": {
@@ -31,13 +31,12 @@
     "title": "Front Room",
     "inspiredBy": [],
     "reusedCode": [],
-    "note": "Game rules and code are original.",
-    "needsReview": true
+    "note": "The names, rules, prompts, drawings and code were made for this pack."
   },
   "template": {
     "kind": "game"
   },
-  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "readme": "Built, not live yet (hidden until approved)",
   "e2e": {
     "logoHome": true
   }

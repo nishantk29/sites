@@ -5,7 +5,6 @@
   "games/council-night",
   "games/deduce",
   "games/four-groups",
-  "games/front-room",
   "games/imposter-night",
   "games/odd-card",
   "games/odd-one-out",
@@ -299,7 +298,7 @@
    "title": "Front Room",
    "inspiredBy": [],
    "reusedCode": [],
-   "note": "Game rules and code are original."
+   "note": "The names, rules, prompts, drawings and code were made for this pack."
   },
   {
    "app": "games/gin-rummy",

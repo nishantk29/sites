@@ -303,10 +303,10 @@ window.GAMES = [
     name: "Front Room",
     href: "https://frontroom.hatethespurs.com",
     players: "2-8 players", min: 2, max: 8,
-    situations: ["living-room"], styles: ["one-phone"],
-    tag: "Party games for the TV. Your phone is the controller.",
-    about: "Party games for the TV. Your phone is the controller.",
+    situations: ["living-room"], styles: ["own-phones"],
+    tag: "Party games for the TV. Phones are the controllers.",
+    about: "Three party games on one TV: draw and guess, guess the show of hands, and write the best ending. Everyone plays from their own phone.",
     color: "#3D7BFF", ink: "#111113",
-    mark: '<circle cx="24" cy="24" r="16"/>'
+    mark: '<rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 41h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
   }
 ];
