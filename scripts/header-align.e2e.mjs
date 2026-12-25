@@ -113,7 +113,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     let server;
     try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
     try {
-      const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', allowHttp); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400); return { ctx, page }; };
+      const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', allowHttp); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400);
+        // a band that grows in on load (Game Night's front) is measured where it comes to rest, not on the way; ambient loops never end, so skip them
+        await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => x.effect?.getComputedTiming().iterations !== Infinity).map((x) => x.finished.catch(() => {})))).catch(() => {});
+        return { ctx, page }; };
       const first = await open(1280, '/'); const m0 = await first.page.evaluate(measure); await first.ctx.close();
       // no header, or a game whose kit stylesheet did not load: nothing to measure here
       if (!m0.home || !m0.hin || m0.hin.h < 50) { console.log(`- ${app}: no styled header served without a build; skipped`); continue; }
