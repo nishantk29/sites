@@ -102,6 +102,7 @@
  "<0>Mughal painting came later.</0> Mughal painting did not exist yet. Babur’s son Humayun brought two master painters from Persia in 1555, and it was Babur’s grandson Akbar who built the great workshop where Persian and Indian artists worked side by side.": "<0>Die Mogulmalerei kam später.</0> Die Mogulmalerei gab es noch nicht. Baburs Sohn Humayun holte 1555 zwei Meistermaler aus Persien, und erst Baburs Enkel Akbar baute die große Werkstatt auf, in der persische und indische Künstler Seite an Seite arbeiteten.",
  "<0>The model.</0> In 1589 Akbar had his grandfather’s memoir translated from Turkic into Persian, and in the 1590s his painters made several illustrated copies. Their battle scenes are the model here: flat bright colour, fine dark outlines, figures in profile stacked up a tilted page, pastel rocks, a gold sky.": "<0>Das Vorbild.</0> 1589 ließ Akbar die Erinnerungen seines Großvaters aus dem Turki ins Persische übersetzen, und in den 1590er Jahren fertigten seine Maler mehrere illustrierte Abschriften an. Deren Schlachtszenen sind hier das Vorbild: flache, leuchtende Farben, feine dunkle Umrisse, Figuren im Profil, übereinander auf einer gekippten Seite, Felsen in Pastelltönen, ein goldener Himmel.",
  "<0>The victor’s picture.</0> So this is Panipat as the victor’s family pictured it about 65 years later, with the armour, guns and dress of the painters’ own day.": "<0>Das Bild des Siegers.</0> So also stellte sich die Familie des Siegers Panipat rund 65 Jahre später vor, mit den Rüstungen, Waffen und Kleidern aus der Zeit der Maler.",
+ "<0>The enamel.</0> While the Sultan’s army is being surrounded, the picture changes to enamel, coloured glass laid between gold wires. That is our own design too. One drop of glass is about 100 men, and Babur’s riders are spread out so you can follow them.": "<0>Das Email.</0> Während das Heer des Sultans umzingelt wird, wechselt das Bild zu Email, farbigem Glas, das zwischen Golddrähte gelegt ist. Auch das ist unser eigener Entwurf. Ein Glastropfen steht für etwa 100 Mann, und Baburs Reiter sind auseinandergezogen, damit du ihnen folgen kannst.",
  "<0>The lettering.</0> The names written in red on the ground are in Persian, in the flowing hand of those copies: Babur above and Ibrahim below. The panel in the corner reads Panipat, 932. The plain margins follow the 1590s copies too.": "<0>Die Schrift.</0> Die Namen, die in Rot auf den Boden geschrieben sind, stehen in Persisch, in der fließenden Handschrift jener Abschriften: oben Babur, unten Ibrahim. Auf dem Feld in der Ecke steht Panipat, 932. Auch die schlichten Ränder folgen den Abschriften der 1590er Jahre.",
  "<0>The colours.</0> The warm and cool coats are our choice, so the two sides are easy to tell apart.": "<0>Die Farben.</0> Die warmen und kühlen Röcke sind unsere Wahl, damit man die beiden Seiten leicht unterscheiden kann.",
  "Sources": "Quellen",
@@ -148,6 +149,7 @@
  "Nothing left to do.": "Nichts mehr zu tun.",
  "Three days later Babur was in Delhi.": "Drei Tage später war Babur in Delhi.",
  "Hold the front with a wall, and send fast horsemen round both ends.": "Die Front mit einer Wand halten und schnelle Reiter um beide Enden schicken.",
+ "You see this from above. Men with room to move are round drops of glass. In the crowd they press each other into small dark cells.": "Du siehst das von oben. Männer mit Platz sind runde Glastropfen. Im Gedränge drücken sie einander zu kleinen, dunklen Zellen zusammen.",
  "Matchlock men": "Gewehrschützen",
  "Ali Quli’s guns": "Ali Qulis Geschütze",
  "Mustafa’s guns": "Mustafas Geschütze",
@@ -164,6 +166,5 @@
  "Play again": "Noch einmal",
  "Keep going": "Fortfahren",
  "Switch to light mode": "Zum hellen Modus wechseln",
- "{0} of {1}": "{0} von {1}",
- "You see this from above. Men with room to move are round drops of glass. In the crowd they press each other into small dark cells.": "Du siehst das von oben. Männer mit Platz sind runde Glastropfen. Im Gedränge drücken sie einander zu kleinen, dunklen Zellen zusammen."
+ "{0} of {1}": "{0} von {1}"
 }
