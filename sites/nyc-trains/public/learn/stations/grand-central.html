@@ -5,24 +5,31 @@
 <!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
 function ok(t){return t==='light'||t==='dark'?t:null}
 function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
-function save(t){var h=location.hostname,dom=/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'';
-document.cookie=K+'='+t+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(ls)try{ls.setItem(K,t)}catch(e){}}
-function cur(){return d.getAttribute('data-theme')||d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function apply(t){if(t&&t!==d.getAttribute('data-theme'))d.setAttribute('data-theme',t)}
+function put(v,age){var h=location.hostname;document.cookie=K+'='+v+(/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'')+'; Path=/; '+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}
+function save(t){put(t,'Max-Age=31536000');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function forget(){put('','Max-Age=0');if(ls)try{ls.removeItem(K)}catch(e){}d.removeAttribute('data-theme')}
+function dev(){return d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function cur(){return d.getAttribute('data-theme')||dev()}
+function apply(t){if(t)d.setAttribute('data-theme',t)}
+function bar(){var e=document.querySelector('.nk-top,.f-header'),s=document.querySelectorAll('meta[name=theme-color]'),c,i,x;
+for(;e;e=e.parentElement){c=getComputedStyle(e).backgroundColor;if(!/^transparent|, 0\)$|\/ 0\)$/.test(c))break}
+if(!e){if(!d.getAttribute('data-theme'))return;c=getComputedStyle(d).backgroundColor}
+if(c[0]!=='r'){x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);c='rgb('+x.getImageData(0,0,1,1).data.slice(0,3)+')'}
+if(!s.length){x=document.head.appendChild(document.createElement('meta'));x.name='theme-color';s=[x]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',c);s[i].removeAttribute('media')}}
 function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
 for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
-if(!o)return;
 s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
-for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',n===o?'all':'not all')}
-s=document.querySelectorAll('meta[name=theme-color]');var bg=getComputedStyle(d).backgroundColor;
-if(!s.length){var m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
-for(i=0;i<s.length;i++){s[i].setAttribute('content',bg);s[i].removeAttribute('media')}}
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',o?(n===o?'all':'not all'):'(prefers-color-scheme: '+n+')')}
+bar()}
+function later(){sync();setTimeout(bar,400)}
 var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
-document.addEventListener('DOMContentLoaded',sync);
-addEventListener('pageshow',function(e){if(e.persisted){apply(saved());sync()}});
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
-var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync()});
+document.addEventListener('DOMContentLoaded',later);
+addEventListener('pageshow',function(e){if(e.persisted){d.removeAttribute('data-theme');apply(saved());later()}});
+try{new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('data-theme',n);save(n)}sync()});
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grand Central-42 St - NYC Trains</title>
@@ -48,7 +55,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <div class="story"><section><h2>The name</h2><p>The station takes its name from the railroad station above it. Cornelius Vanderbilt’s Grand Central Depot opened here in 1871 to bring his lines into one place. Today’s Grand Central Terminal replaced it in 1913.</p></section>
 <section><h2>Two stations in one</h2><p>The 1904 platforms now serve only the shuttle. When the Lexington Avenue line opened on July 17, 1918, the through trains moved to new platforms built on a diagonal under 42nd Street.</p></section>
 <section><h2>What changed</h2><p>The shuttle was rebuilt and reopened in 2021 with two tracks and one larger platform.</p></section>
-<section><h2>On the walls</h2><p>Jackie Ferrara’s Grand Central: Arches, Towers, Pyramids is a mosaic band of simple buildings more than 1,500 feet long, a skyline for people underground.</p></section></div>
+<section><h2>On the walls</h2><p>Jackie Ferrara’s Grand Central: Arches, Towers, Pyramids is a mosaic of simple buildings that runs along the walls for more than 1,500 feet.</p></section></div>
 <section class="sources"><h2>Sources</h2><p>Checked December 24, 2026.</p><ul><li><a href="https://www.nytransitmuseum.org/a-grand-new-connection" rel="noopener">New York Transit Museum, A Grand New Connection</a></li><li><a href="https://www.newyorkalmanack.com/2025/09/1871-grand-central-depot-manhattan" rel="noopener">New York Almanack, the 1871 depot</a></li><li><a href="https://en.wikipedia.org/wiki/Grand_Central%E2%80%9342nd_Street_(New_York_City_Subway)" rel="noopener">Wikipedia, Grand Central-42nd Street station</a></li><li><a href="https://www.nycsubway.org/wiki/IRT_East_Side_Line" rel="noopener">nycsubway.org, IRT East Side Line</a></li><li><a href="https://www.mta.info/project/42-st-connection" rel="noopener">MTA, 42 St Connection</a></li><li><a href="https://www.mta.info/agency/arts-design/collection/grand-central-arches-towers-pyramids" rel="noopener">MTA Arts &amp; Design, Arches, Towers, Pyramids</a></li></ul></section>
 </main>
 <!-- nk-footer {"credits":"nyc-trains"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#nyc-trains">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->

@@ -188,7 +188,7 @@ function startLocal(resume) {
   if (resume) T = saved.load(); else T = null;
   if (!T) { T = newTable(); reduce(T, { host: true }, { type: 'addSeat', name: store.get(K.name) || '', isHost: true }, Math.random, Date.now()); }
   A.mode = 'local'; A.code = ''; A.page = 'table'; A.sel = null; saveLocal(); localView(); A.sel = (resume && seatOf(store.get(K.sel))?.id) || defaultSeat()?.id;
-  enter('table'); render();
+  enter('table'); render(); scrollTo(0, 0); // the button that got here sits at the foot of the front page
 }
 // The join step: the code is checked, the name is kept, and the table seats it as soon as it answers (see onLobby).
 async function joinCode(raw, name) {

@@ -25,16 +25,16 @@ export const SOURCES = {
 
 export const CHAPTERS = [
   {
-    slug: 'systems', nav: 'The systems', title: 'One city, several railways', art: 'm8', door: 'pa5',
+    slug: 'systems', nav: 'The systems', title: 'The systems', art: 'm8', door: 'pa5',
     description: 'The subway, the Long Island Rail Road, Metro-North, PATH and the rest, and where they meet.',
-    lede: 'New York is served by separate railways with their own trains, tickets and owners. Here is which is which, and where you change between them.',
+    lede: 'Several railways serve New York, each with its own trains and fares. This page says who runs what, and where you can change between them.',
     sections: [
       ['The subway', 'The subway has 472 stations, 665 miles of track and about 6,550 cars, and it runs all night. The MTA runs it through New York City Transit.', ['nyct', 'subwayday']],
-      ['Two sizes of subway', 'The numbered lines were built narrower than the lettered ones. Their cars are 8 feet 9 inches wide, against 10 feet, so the two fleets never share a route.', ['rolling']],
+      ['Two sizes of subway', 'Trains on the numbered lines are 8 feet 9 inches wide. Trains on the lettered lines are 10 feet wide. The two kinds never run on each other\'s lines.', ['rolling']],
       ['Long Island Rail Road', 'The railroad to Queens and Long Island has 11 branches and 126 stations, and reaches Montauk, about 120 miles out. Its trains end at Penn Station, Grand Central, Atlantic Terminal in Brooklyn or Long Island City. New York State has owned it since 1966.', ['lirr', 'dot']],
       ['Metro-North', 'The Hudson, Harlem and New Haven lines run from Grand Central to the Bronx, the Hudson Valley and Connecticut. Two more lines west of the Hudson, run with NJ Transit, start from Hoboken.', ['dot']],
       ['PATH', 'PATH joins Manhattan to Hoboken, Jersey City and Newark under the Hudson River. It has 13 stations and belongs to the Port Authority rather than the MTA. The Port Authority took over the bankrupt private line in 1962.', ['pathst', 'path']],
-      ['Staten Island Railway', 'One line from St. George, by the ferry, down to Tottenville. It opened in 1860, and the MTA has run it since 1971. It does not connect to the subway.', ['sir']],
+      ['Staten Island Railway', 'One line runs from the ferry at St. George down to Tottenville, with 21 stations. It opened in 1860, and the MTA has run it since 1971.', ['sir']],
       ['AirTrain JFK', 'The Port Authority\'s airport train opened in December 2003. It meets the subway and the Long Island Rail Road at Jamaica, and the subway at Howard Beach.', ['airtrain']],
       ['NJ Transit and Amtrak', 'Five NJ Transit lines run into Penn Station. Riders from the north of New Jersey change for New York at Secaucus Junction. Amtrak\'s long distance trains also use Penn Station.', ['njt']],
       ['Where to change', 'Jamaica is the hub of the Long Island Rail Road, with the subway and AirTrain beside it. Grand Central has the subway, Metro-North and the Long Island Rail Road. Penn Station has the subway, the Long Island Rail Road, NJ Transit and Amtrak.', ['lirrmap', 'dot', 'njt']],
@@ -43,29 +43,29 @@ export const CHAPTERS = [
   {
     slug: 'history', nav: 'History', title: 'How it got built', art: 'lov',
     description: 'From the first elevated line in 1868 to the Second Avenue subway.',
-    lede: 'Much of the subway was built by rival companies, which is why it still has odd corners, two sizes of car and stations close to one another.',
+    lede: 'Two private companies and the city each built their own subway. They only became one system in 1940.',
     sections: [
       ['1868: trains over the street', 'The first elevated line opened in lower Manhattan and grew into the Ninth Avenue line. By 1880 there were elevated railways on Second, Third, Sixth and Ninth Avenues.', ['report1963', 'gotham']],
       ['1904: the first subway', 'On October 27, 1904, the Interborough Rapid Transit company (the IRT) opened 28 stations over 9.1 miles, from City Hall to 145th Street by way of Grand Central and Times Square.', ['subwayday']],
       ['1908: under the Hudson', 'The Hudson and Manhattan Railroad, now PATH, began carrying riders between Hoboken and Manhattan.', ['path']],
       ['1915: a rival', 'The Brooklyn Rapid Transit company, later the BMT, started subway trains between Brooklyn and Manhattan.', ['mcny']],
       ['1932: the city\'s own line', 'The Independent Subway, or IND, opened under Eighth Avenue. The city built and ran it, in competition with the two private companies.', ['mcny', 'report1963']],
-      ['1940: one system', 'The city bought the IRT and the BMT for 317 million dollars, and all three systems came under one operator. That is why the lines are still sorted into numbers and letters.', ['report1963']],
+      ['1940: one system', 'The city bought the IRT and the BMT for $317 million and ran all three together. The IRT\'s lines are the numbered ones today. The BMT and IND lines have letters.', ['report1963', 'rolling']],
       ['What came down', 'The Sixth Avenue elevated closed in 1938 and most of the Second and Ninth Avenue lines followed in the early 1940s. The last Third Avenue train in Manhattan ran on May 12, 1955.', ['gotham']],
       ['The Second Avenue subway', 'It was meant to replace the lost elevated lines. Work began in 1972 and stopped in 1975 when the city ran out of money. It restarted in 2007, and on January 1, 2017, the first part opened, taking the Q to 96th Street.', ['gotham', 'mcny', 'sas']],
     ],
   },
   {
-    slug: 'how', nav: 'How it works', title: 'Under the street', art: 'r143',
+    slug: 'how', nav: 'How it works', title: 'How it works', art: 'r143',
     description: 'How the tunnels were dug, where the power comes from and how trains are kept apart.',
-    lede: 'Tunnels, electricity and signals: the parts you ride past without seeing.',
+    lede: 'How the tunnels were dug, what powers the trains and what keeps them a safe distance apart.',
     sections: [
       ['Digging from the top', 'Many of the first tunnels were made by cut and cover: open a trench in the street, build the tunnel, and put the street back. It was faster and cheaper than digging deep through the hard rock under Manhattan.', ['build']],
-      ['Digging underneath', 'Where the route ran deep, workers called sandhogs blasted and picked through rock. Under the East River they pushed a shield forward, with compressed air holding back water and mud. The Second Avenue line was bored by machine.', ['build', 'irtbook']],
-      ['The third rail', 'The first subway took its power from a third rail beside the track, at 600 volts of direct current, fed by substations along the line. Overhead wires were judged no good in a tunnel.', ['asme']],
+      ['Digging underneath', 'Where the route ran deep, workers called sandhogs blasted and picked through rock. Under the East River they pushed a shield forward, with compressed air holding back water and mud. For the Second Avenue line, a boring machine did the digging between stations.', ['build', 'irtbook']],
+      ['The third rail', 'The first subway took its power from a third rail beside the track, at 600 volts of direct current, fed by substations along the line. The engineers thought overhead wires would not work well underground.', ['asme']],
       ['Top or bottom', 'Subway and Long Island trains touch the third rail from above. Metro-North trains touch it from underneath, which keeps off snow and is safer for anyone near the track. East of Pelham, New Haven Line trains switch to a wire overhead.', ['thirdrail', 'power']],
       ['Old signals', 'Most of the subway divides the track into blocks, some over 1,000 feet long. The wheels complete an electric circuit, which tells the system that a train is somewhere in the block, and the one behind is held back.', ['cbtc', 'asme']],
-      ['New signals', 'With communications-based train control, each train reports where it is, so trains can safely run closer. The L has had it since 2009 and the 7 since 2019. It is nearly finished on Queens Boulevard and being installed on parts of the A, C, F and G routes.', ['cbtc']],
+      ['New signals', 'With communications-based train control, each train reports where it is, so trains can safely run closer. The L has had it since 2009 and the 7 since 2019. It is nearly finished on Queens Boulevard and being installed on parts of the A, C, E, F and G.', ['cbtc']],
     ],
   },
 ];

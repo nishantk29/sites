@@ -1,6 +1,7 @@
 // Turns a raw archive title into { brand, model, type, kind }, or null when we cannot be sure enough to show it.
 // Dropping an item is better than showing a wrong one: it stays findable through the "search elsewhere" links.
 import { BRANDS } from './brands.mjs';
+import { typeFromEvidence } from './model-types.mjs';
 
 // First match wins, so the narrower words come first ("microwave oven" before "oven").
 const TYPES = [
@@ -99,6 +100,6 @@ export function clean(raw) {
   const models = [model];
   for (let i = at + 1; i < words.length && /^([a-z]+-)?[a-z]+-?\d[a-z0-9-]{2,}$/i.test(words[i]) && isModel(words[i]); i += 1) models.push(words[i]);
 
-  const type = TYPES.find(([, re]) => re.test(title))?.[0] ?? BRAND_TYPE[brand.name] ?? 'Everything else';
+  const type = TYPES.find(([, re]) => re.test(title))?.[0] ?? BRAND_TYPE[brand.name] ?? typeFromEvidence({ brand: brand.name, model, subjects: raw.subject }) ?? 'Everything else';
   return { brand: brand.name, priority: brand.priority, model: model.toUpperCase(), models: [...new Set(models.map((m) => m.toUpperCase()))], type, kind };
 }

@@ -68,7 +68,7 @@ function trainsPage() {
 <nav class="jump" aria-label="On this page">${GROUPS.map((g) => `<a href="#${g.id}">${g.title}</a>`).join('')}</nav>
 <section class="which"><h2>Which one is coming for you?</h2>
 <p>Only the Long Island Rail Road says. Its live feed gives a car number for many trains. At 9:53 am on December 24, 2026, train 809 reported car ${seen.number}, which makes it an ${seen.model}.</p>
-<p>The subway, Metro-North and PATH feeds give no car number. For those, the best anyone can do is name the model that usually runs on the line.</p></section>
+<p>The subway, Metro-North and PATH feeds give no car number. For those, this site shows the model that usually runs on the line.</p></section>
 ${groups}
 <p class="note">The drawings are simplified. Colors on the older cars are approximate.</p>
 ${sourceList(keys, SOURCES)}`;
@@ -106,7 +106,7 @@ function stationsPage() {
 
 function indexPage() {
   const door = (href, label, art) => `<a class="door" href="${href}">${car(artOf(art), { hero: true })}<span>${label}</span></a>`;
-  const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>The trains, the railways that run them, how they were built and the stories of the stations you pass through.</p></div>
+  const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>Read about the trains, who runs them, how the subway was built and where station names come from.</p></div>
 <div class="doors">${door('/learn/trains', 'The trains', 'r211')}
 ${CHAPTERS.map((c) => door(`/learn/${c.slug}`, c.title, c.door || c.art)).join('\n')}
 ${door('/learn/stations/', 'Station stories', 'redbird')}

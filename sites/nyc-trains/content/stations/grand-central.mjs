@@ -4,7 +4,7 @@ export default {
     ['The name', 'The station takes its name from the railroad station above it. Cornelius Vanderbilt’s Grand Central Depot opened here in 1871 to bring his lines into one place. Today’s Grand Central Terminal replaced it in 1913.', ['museum', 'almanack']],
     ['Two stations in one', 'The 1904 platforms now serve only the shuttle. When the Lexington Avenue line opened on July 17, 1918, the through trains moved to new platforms built on a diagonal under 42nd Street.', ['wiki', 'east']],
     ['What changed', 'The shuttle was rebuilt and reopened in 2021 with two tracks and one larger platform.', ['project']],
-    ['On the walls', 'Jackie Ferrara’s Grand Central: Arches, Towers, Pyramids is a mosaic band of simple buildings more than 1,500 feet long, a skyline for people underground.', ['ferrara']],
+    ['On the walls', 'Jackie Ferrara’s Grand Central: Arches, Towers, Pyramids is a mosaic of simple buildings that runs along the walls for more than 1,500 feet.', ['ferrara']],
   ],
   sources: {
     museum: ['New York Transit Museum, A Grand New Connection', 'https://www.nytransitmuseum.org/a-grand-new-connection'],

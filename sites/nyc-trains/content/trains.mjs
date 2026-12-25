@@ -78,7 +78,7 @@ export const GROUPS = [
     ],
   },
   {
-    id: 'retired', title: 'Gone, but not forgotten',
+    id: 'retired', title: 'Retired',
     lede: 'The New York Transit Museum keeps examples of these and still runs some of them on special trips.',
     trains: [
       { id: 'standard', name: 'BMT Standard', years: 'In service 1914 to 1969', builder: 'American Car and Foundry and Pressed Steel', lines: 'Brooklyn lines', art: { ft: 67, doors: 3, body: '#5b4a35' },

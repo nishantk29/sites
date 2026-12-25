@@ -1,0 +1,128 @@
+{
+ "id": "minimum-wage",
+ "checked": "2026-12-24",
+ "line": "Courts have held that a city cannot set its own minimum wage, so this likely needs Albany.",
+ "what": {
+  "text": "Raise the lowest legal wage in the city to $30 an hour by 2030. The rate now is $17.",
+  "s": [
+   "bill"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Campaigned on it. Had made no specific proposal as of late October.",
+   "s": [
+    "cityrep"
+   ]
+  },
+  {
+   "body": "council",
+   "does": "A member’s bill, Int 757, would phase it in.",
+   "s": [
+    "bill",
+    "laws-and-rules:leg"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Sets the State minimum wage law, and could raise the city rate or allow the City to.",
+   "s": [
+    "bill",
+    "albany:home"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "It would cost the City little directly. Employers would pay the higher wages, with a slower schedule for small ones.",
+   "s": [
+    "bill"
+   ]
+  },
+  {
+   "text": "The bill would reach $30 in 2030 for employers with more than 500 staff, and $29 in 2031 for smaller ones.",
+   "s": [
+    "bill"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "Int 757 has not passed. No record shows City Hall backing it.",
+  "s": [
+   "cityrep",
+   "bill"
+  ]
+ },
+ "for": [
+  {
+   "text": "The sponsor says $17 an hour is about $500 a week and leaves many in poverty.",
+   "s": [
+    "cbs"
+   ]
+  },
+  {
+   "text": "The mayor’s office says all New Yorkers need to make a living wage.",
+   "s": [
+    "cbs"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "The head of the Queens Chamber of Commerce predicts closed businesses and fewer hires.",
+   "s": [
+    "cbs"
+   ]
+  },
+  {
+   "text": "Opponents want a detailed study of the economic effects first.",
+   "s": [
+    "cbs"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "A law firm analysis says a 1962 court ruling held that State law occupies this field, so a City law could be challenged.",
+   "s": [
+    "bill"
+   ]
+  }
+ ],
+ "parts": [
+  "council",
+  "albany",
+  "courts"
+ ],
+ "sources": {
+  "bill": {
+   "title": "New York City bill would set higher minimum wages",
+   "publisher": "Littler",
+   "url": "https://www.littler.com/news-analysis/asap/new-york-city-proposes-bill-sets-higher-minimum-wages-and-eliminates-tip-credits"
+  },
+  "cityrep": {
+   "title": "Minimum wage, employment and prices",
+   "publisher": "The City Reporter",
+   "url": "https://www.thecityreporter.nyc/2026/10/26/minimum-wage-employment-prices-inflation-kathy-hochul",
+   "date": "2026-10-26"
+  },
+  "cbs": {
+   "title": "City Council bill would raise the minimum wage",
+   "publisher": "CBS New York",
+   "url": "https://www.cbsnews.com/newyork/news/new-york-city-council-minimum-wage-bill"
+  },
+  "laws-and-rules:leg": {
+   "title": "Legislation and the legislative process",
+   "publisher": "New York City Council",
+   "url": "https://council.nyc.gov/legislation"
+  },
+  "albany:home": {
+   "title": "Adopting local laws in New York State",
+   "publisher": "New York Department of State",
+   "url": "https://dos.ny.gov/system/files/documents/2026/02/adopting-local-laws-in-nys.pdf",
+   "date": "2026-02-11"
+  }
+ }
+}
