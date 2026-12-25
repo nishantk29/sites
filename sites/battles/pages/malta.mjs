@@ -25,7 +25,7 @@ page({
   <p id="news">The fleet rounds the island</p>
 </div></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving picture. The siege is still told here, step by step.</p>
 </div>
@@ -72,6 +72,7 @@ page({
 <aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">50</span> men, one galley for about five ships, and one small boat for about four. A few small groups, such as the riders from Mdina, are drawn with extra figures so you can see them.</p>
+<p>People at work in the camps and towns, gun crews and oxen are there for life and stand for no number.</p>
 <p>Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep. North is at the top.</p>
 <ul class="key">
   <li><i class="k k--blue"></i><span>Blue coats and tall white caps: janissaries, the Sultan’s household infantry</span></li>
@@ -123,8 +124,9 @@ page({
 <h2>About the art</h2>
 <ul class="points">
   <li><strong>The painter.</strong> Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta.</li>
-  <li><strong>This picture.</strong> This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.</li>
+  <li><strong>This picture.</strong> This picture is new work in that manner: a view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.</li>
   <li><strong>The edges.</strong> At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</li>
+  <li><strong>The star of stone.</strong> For the fight at Fort St Elmo the picture changes to cut marble and brass. That is our own design too. About four weeks of nights are drawn as seven. The brass stands for the men the boats brought. Nobody mended the fort with it.</li>
   <li><strong>The winners’ picture.</strong> His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.</li>
 </ul>
 <h2>Sources</h2>

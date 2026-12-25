@@ -75,11 +75,11 @@ page({
 </fieldset>
 <h2>Reading the picture</h2>
 <p>One figure stands for about <span id="scale">40</span> soldiers. North is at the top, so the French start above and the English below.</p>
-<p>A figure that falls loses its paint and stays on the page as a pen drawing.</p>
+<p>A figure that falls fades, and stays on the page where it fell.</p>
 <ul class="key">
   <li><i class="k k--england"></i><span>White with a red cross: Henry’s army, mostly English and Welsh archers</span></li>
   <li><i class="k k--france"></i><span>Blue, rose and green over steel: the French</span></li>
-  <li><i class="k k--fallen"></i><span>Bare vellum: the dead</span></li>
+  <li><i class="k k--fallen"></i><span>Faded paint: the dead</span></li>
 </ul>
 </aside>
 <div class="prose__main">
@@ -134,6 +134,7 @@ page({
 <ul class="points">
   <li><strong>The style.</strong> The page is our own work in the manner of books painted in Paris around 1410, when workshops there set blue-hilled landscapes under deep blue skies and filled the margins with gold ivy leaves. The style belongs to the exact years of the battle.</li>
   <li><strong>The painter.</strong> The painter known today as the <a href="https://www.oxfordreference.com/display/10.1093/oi/authority.20110803095520471">Boucicaut Master</a> is named after a prayer book made for Marshal Boucicaut, who helped lead the French vanguard, was captured here and died a prisoner in England.</li>
+  <li><strong>The embroidery.</strong> When the French knights reach the mud, the picture changes to wool sewn on linen. That is our own design too. It shows only the men in the middle of the field. How deep the mud lies on each man is invented.</li>
   <li><strong>How to read it.</strong> So this is the losing side’s art. It is not a copy of any one picture, and it is not evidence of what the field looked like.</li>
   <li><strong>Banners and colours.</strong> The banners follow the arms of the commanders, simplified. Clothing colours are chosen so the sides are easy to tell apart.</li>
 </ul>

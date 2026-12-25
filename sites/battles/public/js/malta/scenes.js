@@ -111,7 +111,7 @@ export function makeScenes(cast) {
     // At the end the army is ferried out to its galleys from the Marsamxett shore.
     if (t > 143 && t < 158) for (let i = 0; i < 9; i++) { const u = (clock * 0.07 + i / 9) % 1, go = u < 0.5, v = go ? u * 2 : 2 - u * 2, x0 = -25 + (i % 5) * 4.4, z0 = -24 - (i % 5) * 2.6, x = x0 + 4 * v, z = z0 - 11 * v; if (!isLand(x, z)) row(x, z, go ? 0.35 : 0.35 + Math.PI, ease((t - 143) / 2) * (1 - ease((t - 156) / 2)), i, go); }
     // And then the sails go down over the sea.
-    if (t > 161) for (let i = 0; i < 16; i++) { const d = (t - 161) * 2.2 + (i % 8) * 6.5, x = 40 + d * 0.95 + (i >> 3) * 4, z = -74 - d * 0.3 - (i >> 3) * 9; prop('galleyFar', x, 0, z, 1.15, 6 * ease((t - 161 - (i % 8) * 0.2) / 2), { a: CLOTH[i % 4], b: CLOTH[i % 3], phase: clock * 3 + i * 0.2, stride: 1, extra: 1 }); }
+    if (t > 161) for (let i = 0; i < 16; i++) { const d = (t - 161) * 2.2 + (i % 8) * 6.5, x = 40 + d * 0.95 + (i >> 3) * 4, z = -74 - d * 0.3 - (i >> 3) * 9; prop('galleyFar', x, 0, z, 1.15, 6 * ease((t - 161 - (i % 8) * 0.2) / 2), { a: CLOTH[1 + (i % 2)], b: CLOTH[3], phase: clock * 3 + i * 0.2, stride: 1, extra: 1 }); }
     if (night < 0.5) for (let i = 0; i < 16; i++) { const [gx, gz] = [[31, -46], [14, 2], [-16, -38], [40, 0]][i % 4], a = clock * (0.16 + (i % 5) * 0.02) + i * 1.9, r = 4 + (i % 6) * 1.6; prop('gull', gx + Math.cos(a) * r, 4.4 + Math.sin(clock * 0.4 + i) * 0.7 + (i % 3) * 0.8, gz + Math.sin(a) * r * 0.7, a + Math.PI, 0.95, { phase: i * 2 + clock * 0.4, stride: Math.sin(clock * 0.5 + i) > -0.2 ? 1 : 0.15, tilt: 0.1 }); }
   }
 

@@ -15,7 +15,7 @@ const COATS = {
   order: set('#ad3d2b', '#b8432f', '#98352a', '#443a38'), shore: set('#e4d6b5', '#cdb88e', '#d9c08d'), mdina: set('#ad3d2b', '#98352a'),
 };
 const SECOND = { foot: set('#c9a24e', '#a6452f', '#cf9b41'), volunteer: set('#a6452f', '#8a5a3c', '#c9a24e'), garrison: set('#9aa1a3', '#7f868a'), militia: set('#a6452f', '#8a5a3c'), rider: set('#7a5238', '#5b3c2c', '#a07d55') };
-const HULL = set('#5d7257', '#52738a', '#8a4a38', '#6b7d5c');
+const HULL = set('#5b7c93', '#3f6178', '#6b8a96', '#4c7a78'), PENNANT = set('#cf9b41', '#c9a24e', '#52738a'); // the fleet flies the page key's blue and gold
 const KIND = { janissary: 'janissary', foot: 'sipahi', volunteer: 'volunteer', corsair: 'corsair', garrison: 'garrison', militia: 'militia' };
 
 // The assaults: who storms which wall, when, and where their ladders stand (along that wall, by share of its length).
@@ -44,7 +44,7 @@ export function makeCrowd(army, cast) {
   function ship(u, f, i, x, z, turn, speed, dead, grow, t, clock) {
     const sink = dead < 0 ? 0 : clamp(dead / 2.4); if (sink >= 1) return;
     const under = t < 15 ? 1 : ease((speed - 0.4) / 1.6), open = t < 15 ? 1 : ease((x - 26) / 10), size = GALLEY * (0.94 + f.luck * 0.12) * grow, bob = Math.sin(clock * 0.9 + f.phase);
-    cast.prop(cast.close(x, z, 60) ? 'galley' : 'galleyFar', x, bob * 0.05 - sink, z, turn, size, { tilt: bob * 0.018, phase: clock * 3 + (i % 5) * 0.18, stride: under, a: HULL[i % 4], b: SECOND.foot[i % 3], extra: open });
+    cast.prop(cast.close(x, z, 60) ? 'galley' : 'galleyFar', x, bob * 0.05 - sink, z, turn, size, { tilt: bob * 0.018, phase: clock * 3 + (i % 5) * 0.18, stride: under, a: HULL[i % 4], b: PENNANT[i % 3], extra: open });
     if (under > 0.2) cast.prop('wake', x, 0.05, z, turn, size * (0.6 + under * 0.4), { phase: f.phase });
   }
   function craft(u, f, i, x, z, turn, speed, dead, grow, t, clock) {
