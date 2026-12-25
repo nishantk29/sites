@@ -14,7 +14,7 @@ test('a page load on an old host goes to the same path on the new host', () => {
 });
 
 test('curl with no fetch headers is redirected too', () => {
-  assert.equal(redirectOldHost(req('https://promises.hatethespurs.com/')).headers.get('location'), 'https://receipts.hatethespurs.com/');
+  assert.equal(redirectOldHost(req('https://promises.hatethespurs.com/')).headers.get('location'), 'https://cityhall.hatethespurs.com/');
 });
 
 test('room, API and WebSocket calls on an old host are served there, not redirected', () => {
