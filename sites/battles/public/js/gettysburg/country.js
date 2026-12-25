@@ -3,10 +3,11 @@
 // wagons behind the Union line. All of it is dressing placed by hand on real ground; none of it is in UNITS.
 import { rng, poseAt, place } from '../engine/timeline.js';
 import { ROADS } from './ways.js';
-import { WHEAT, ORCHARDS, at, heightAt } from './land.js';
+import { WHEAT, ORCHARDS, BUILDINGS, at, heightAt, inside } from './land.js';
+import { GROW } from './paint.js';
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-const RAIL = hex('#8d7f6c'), RAIL2 = hex('#a39680'), STONE = hex('#b9b1a0'), STONE2 = hex('#a39c8e'), LOG = hex('#7d6146'), SLAB = hex('#e6e0d0');
+const RAIL = hex('#8d7f6c'), RAIL2 = hex('#a39680'), STONE = hex('#b9b1a0'), STONE2 = hex('#a39c8e'), LOG = hex('#7d6146'), SLAB = hex('#e6e0d0'), CANVAS = hex('#f1ead8'), CANVAS2 = hex('#d9d0ba');
 
 /** Fences, walls and rocks as one list of corners: place, normal, colour. */
 export function buildProps() {
@@ -26,6 +27,19 @@ export function buildProps() {
     const P = [[k(), 0, 0], [0, 0, k()], [-k(), 0, 0], [0, 0, -k()]].map(([a, , b]) => [x + (a * c - b * s) * r, y - r * 0.1, z + (a * s + b * c) * r]), top = [x + (rand() - 0.5) * r * 0.4, y + r * squat * k(), z + (rand() - 0.5) * r * 0.4];
     for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], m = [(a[0] + b[0]) / 2 - x, r * 0.5, (a[2] + b[2]) / 2 - z], l = Math.hypot(...m); tri(a, top, b, m.map((q) => q / l), col); }
   };
+  // A boulder: a ring on the ground, a shoulder ring and a flattish top, every corner pushed in or out. Few and large.
+  const boulder = (x, z, r, squat = 0.75) => {
+    const y = heightAt(x, z) - r * 0.15, n = 7, turn = rand() * 6.3, base = [], mid = [], col = () => { const k = 0.86 + rand() * 0.22, c = rand() < 0.5 ? STONE : STONE2; return rand() < 0.22 ? [c[0] * 0.8, c[1] * 0.86, c[2] * 0.72] : c.map((q) => q * k); };
+    for (let i = 0; i < n; i++) { const a = turn + (i / n) * 6.283, k = 0.8 + rand() * 0.4, k2 = 0.55 + rand() * 0.3; base.push([x + Math.cos(a) * r * k, y, z + Math.sin(a) * r * k * 0.85]); mid.push([x + Math.cos(a) * r * k2, y + r * squat * (0.75 + rand() * 0.3), z + Math.sin(a) * r * k2 * 0.85]); }
+    const top = [x + (rand() - 0.5) * r * 0.2, y + r * squat * 1.12, z + (rand() - 0.5) * r * 0.2];
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = turn + ((i + 0.5) / n) * 6.283, side = [Math.cos(a), 0.35, Math.sin(a)], c = col(); quad(base[i], base[j], mid[j], mid[i], side, c); tri(mid[i], mid[j], top, [Math.cos(a) * 0.35, 1, Math.sin(a) * 0.35], col()); }
+  };
+  // A wall tent: canvas sides and a ridge.
+  const tent = (x, z, a, w = 1.3, d = 1.7, h = 1.05) => {
+    const c = Math.cos(a), s = Math.sin(a), y = heightAt(x, z) - 0.03, P = (u, v, e) => [x + c * u - s * v, y + e, z + s * u + c * v], e = h * 0.5;
+    for (const k of [-1, 1]) { quad(P(k * w / 2, -d / 2, 0), P(k * w / 2, d / 2, 0), P(k * w / 2, d / 2, e), P(k * w / 2, -d / 2, e), [c * k, 0.2, s * k], CANVAS2); quad(P(k * w / 2, -d / 2, e), P(k * w / 2, d / 2, e), P(0, d / 2, h), P(0, -d / 2, h), [c * k * 0.6, 0.8, s * k * 0.6], CANVAS);
+      quad(P(-w / 2, k * d / 2, 0), P(w / 2, k * d / 2, 0), P(w / 2, k * d / 2, e), P(-w / 2, k * d / 2, e), [-s * k, 0.2, c * k], k > 0 ? CANVAS2 : CANVAS); tri(P(-w / 2, k * d / 2, e), P(w / 2, k * d / 2, e), P(0, k * d / 2, h), [-s * k, 0.2, c * k], k > 0 ? CANVAS2 : CANVAS); }
+  };
   const along = (line, each, fn, from = 0, to = 1e9) => {
     let gone = 0, k = 0;
     for (let i = 0; i + 3 < line.length; i += 2) {
@@ -39,7 +53,9 @@ export function buildProps() {
     let last = null;
     along(line, 0.62, (x, z, dx, dz, k) => {
       const w = (k % 2 ? 0.13 : -0.13) + off, px = x - dz * w, pz = z + dx * w, here = [px, heightAt(px, pz), pz];
-      if (last && rand() > 0.04) for (let h = 0; h < 4; h++) { const tilt = (k + h) % 2 ? 0.03 : 0; beam([last[0], last[1] + 0.05 + h * 0.1 + tilt, last[2]], [here[0], here[1] + 0.05 + h * 0.1 + 0.03 - tilt, here[2]], 0.02, h % 2 ? RAIL : RAIL2); }
+      const down = last && rand() < 0.09; // a panel pulled down: its rails lie where they dropped
+      if (down) for (let h = 0; h < 3; h++) { const ox = (rand() - 0.5) * 0.5, oz = (rand() - 0.5) * 0.5; beam([last[0] + ox, last[1] + 0.01, last[2] + oz], [here[0] + ox * 0.3, here[1] + 0.01 + (h === 2 ? 0.16 : 0), here[2] - oz], 0.02, h % 2 ? RAIL : RAIL2); }
+      if (last && !down) for (let h = 0; h < 4; h++) { const tilt = (k + h) % 2 ? 0.03 : 0; beam([last[0], last[1] + 0.05 + h * 0.1 + tilt, last[2]], [here[0], here[1] + 0.05 + h * 0.1 + 0.03 - tilt, here[2]], 0.02, h % 2 ? RAIL : RAIL2); }
       beam([px - 0.07, here[1], pz], [px + 0.07, here[1] + 0.5, pz], 0.014, RAIL);
       last = here;
     }, from, to);
@@ -61,8 +77,12 @@ export function buildProps() {
     for (let u = -w / 2; u < w / 2; u += 1.1) for (let h = 0; h < 3; h++) { const p = (q) => { const x = cx + c * q + fx, z = cz + s * q + fz; return [x, heightAt(x, z) + h * 0.13, z]; }; beam(p(u - 0.05 * h), p(u + 1.15), 0.065, LOG); }
   }
   const lrt = at(39.7922, -77.2372), den = at(39.7915, -77.2422), hill = at(39.8218, -77.2284);
-  for (let i = 0; i < 260; i++) rock(lrt.x - 2.6 + rand() * 4.2, lrt.z + (rand() - 0.5) * 8, 0.14 + rand() * rand() * 0.42, rand() < 0.5 ? STONE : STONE2, 0.55);
-  for (let i = 0; i < 120; i++) rock(den.x + (rand() - 0.5) * 4, den.z + (rand() - 0.5) * 5, 0.2 + rand() * rand() * 0.7, rand() < 0.5 ? STONE : STONE2, 0.6);
+  // Little Round Top's bare west face and Devil's Den below it: great grey boulders, with room for men between them.
+  for (let i = 0; i < 26; i++) boulder(lrt.x - 4.6 + rand() * 4.4, lrt.z + (rand() - 0.5) * 8.5, 0.45 + rand() * rand() * 0.9, 0.7 + rand() * 0.4);
+  for (let i = 0; i < 16; i++) boulder(den.x + (rand() - 0.5) * 4.5, den.z + (rand() - 0.5) * 5, 0.6 + rand() * rand() * 1.3, 0.8 + rand() * 0.5);
+  for (let i = 0; i < 60; i++) rock(lrt.x - 4.6 + rand() * 5, lrt.z + (rand() - 0.5) * 9, 0.1 + rand() * 0.16, STONE2, 0.5);
+  // Field hospitals behind each army: Union tents east of Cemetery Ridge, Confederate ones by the pike on Seminary Ridge.
+  tent(9.6, 11.2, 0.3); tent(11.1, 12.4, 0.2); tent(10.2, 14.0, 0.4); tent(-12.6, -29.6, 0.5); tent(-11.3, -28.2, 0.4);
   for (let i = 0; i < 200; i++) { const x = (rand() - 0.5) * 130, z = (rand() - 0.5) * 126; rock(x, z, 0.12 + rand() * 0.2, STONE2); }
   // Evergreen Cemetery: rows of white stones.
   for (let i = 0; i < 64; i++) { const x = hill.x - 1.6 + (i % 8) * 0.45 + rand() * 0.1, z = hill.z + 0.8 + Math.floor(i / 8) * 0.5, y = heightAt(x, z); beam([x - 0.08, y, z], [x + 0.08, y, z], 0.02 + rand() * 0.01, SLAB); quad([x - 0.08, y, z + 0.02], [x + 0.08, y, z + 0.02], [x + 0.08, y + 0.26, z + 0.02], [x - 0.08, y + 0.26, z + 0.02], [0, 0.2, 1], SLAB); }
@@ -82,8 +102,27 @@ export const SCENERY = (() => {
     out.push(['wagon', x, z, a, rand()]);
     for (const k of [-0.3, 0.3]) out.push(['horse', x + Math.sin(a) * 1.75 + Math.cos(a) * k, z - Math.cos(a) * 1.75 + Math.sin(a) * k, a, rand()]);
   }
+  // Cattle at the Culp farm, and people of the town who stayed: at their doors on Baltimore Street as the army falls back past them.
+  for (const [x, z, a] of [[26.3, -16.4, 0.4], [27.2, -15.6, 2.2], [26.0, -14.6, 4.1], [27.6, -17.2, 5.2]]) out.push(['cow', x, z, a, rand()]);
+  for (const [kind, x, z, a] of [['townswoman', 8.55, -15.6, 1.4], ['townsman', 8.5, -16.3, 1.2], ['townswoman', 10.6, -13.2, -1.5], ['townsman', 10.65, -17.9, -1.3], ['townswoman', 8.5, -11.9, 1.6], ['townsman', 10.6, -10.4, -1.2]]) out.push([kind, x, z, a, rand()]);
   return out;
 })();
+
+// Where the reader stands for a while, and so where the grass is drawn blade by blade: [x, z, reach].
+const STANDS = [[-26, -41, 17], [-21, -37, 12], [8, -46, 13], [10, -15, 11], [12.5, -8, 12], [1, 10, 15], [-8, 11, 15], [-16.5, 13, 13], [-13.5, 41, 12], [-9, 45, 10], [-1.5, 52.5, 10], [28, -4, 10], [27.6, 4.6, 10], [-14, -33, 14]];
+/** Standing wheat, a patch of corn, and tufts of grass and weeds where the camera comes down: the drawings' twelve numbers each. */
+export function buildGrowth() {
+  const out = [], rand = rng(41), clear = (x, z) => BUILDINGS.every((b) => Math.hypot(b[0] - x, b[1] - z) > 1.2);
+  const put = (x, z, size, cell, tone) => out.push(x, heightAt(x, z), z, size, cell, rand() < 0.5 ? 1 : -1, 1, 0.02, tone, tone, tone * (0.94 + rand() * 0.1), 2);
+  const xs = WHEAT.map((p) => p[0]), zs = WHEAT.map((p) => p[1]);
+  for (let z = Math.min(...zs); z < Math.max(...zs); z += 0.15) for (let x = Math.min(...xs); x < Math.max(...xs); x += 0.2) { const px = x + (rand() - 0.5) * 0.14, pz = z + (rand() - 0.5) * 0.1; if (inside(WHEAT, px, pz)) put(px, pz, 0.5 + rand() * 0.1, GROW.wheat, 0.92 + rand() * 0.16); }
+  for (let z = -37.4; z < -33.6; z += 0.24) for (let x = -34; x < -30.6; x += 0.3) put(x + (rand() - 0.5) * 0.06, z, 0.62 + rand() * 0.1, GROW.corn, 0.9 + rand() * 0.2);
+  for (const [cx, cz, reach] of STANDS) for (let i = 0, n = reach * reach * 3.4; i < n; i++) {
+    const a = rand() * 6.283, q = Math.sqrt(rand()) * reach, x = cx + Math.cos(a) * q, z = cz + Math.sin(a) * q, pick = rand();
+    if (!inside(WHEAT, x, z) && clear(x, z)) put(x, z, pick < 0.07 ? 0.55 + rand() * 0.25 : 0.22 + rand() * 0.2, pick < 0.07 ? GROW.scrub : pick < 0.3 ? GROW.weed : GROW.grass, 0.95 + rand() * 0.2);
+  }
+  return new Float32Array(out);
+}
 
 /** When each patch of ground was first walked over by a division: whole seconds of the battle, 255 for never. Two cells to the field unit. */
 export function trodden(army, W = 288, H = 280) {

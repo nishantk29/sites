@@ -4,14 +4,16 @@
 import { SHEET, CELLS, ROWS } from './paint.js';
 
 export const CRAYON = `
-uniform vec3 sun; uniform vec3 wash; uniform float night; uniform vec3 eye; uniform vec3 haze; uniform vec2 fogd;
+uniform vec3 sun; uniform vec3 wash; uniform float night; uniform vec3 eye; uniform vec3 haze; uniform vec2 fogd; uniform float mist;
 float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l=log2(1./px), a=floor(l), f=l-a;
   return mix(noise(w*exp2(a)),noise(w*exp2(a+1.)+17.),f); }
 // Distance pales everything towards the colour of the far hills, as a printer's blue tint stone did.
-vec3 air(vec3 c, vec3 p){ float d=length(p-eye); return mix(c,haze,smoothstep(fogd.x,fogd.y,d)*.9); }
+// Morning mist lies in the low ground and thins as you climb out of it.
+vec3 air(vec3 c, vec3 p){ float d=length(p-eye); c=mix(c,haze,smoothstep(fogd.x,fogd.y,d)*.9);
+  return mix(c,haze*1.03,mist*smoothstep(7.,34.,d)*(1.-smoothstep(.4,3.2,p.y))*.8); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
   float dark=clamp(.06+(flatLight-light)*1.5*(1.-.5*night),0.,.9)*bare;
@@ -26,35 +28,48 @@ export const SKY_VS = `#version 300 es
 layout(location=0) in vec2 q; uniform mat4 inv; out vec3 ray;
 void main(){ vec4 a=inv*vec4(q,-1.,1.), b=inv*vec4(q,1.,1.); ray=b.xyz/b.w-a.xyz/a.w; gl_Position=vec4(q,.9999,1.); }`;
 export const SKY_FS = `#version 300 es
-precision highp float; in vec3 ray; uniform float tick; uniform vec3 low; uniform vec3 high; ${CRAYON} out vec4 o;
+precision highp float; in vec3 ray; uniform float tick; uniform vec3 low; uniform vec3 high; uniform float rain; ${CRAYON} out vec4 o;
 float fbm(vec2 p){ return noise(p)*.5+noise(p*2.1+7.)*.3+noise(p*4.3+19.)*.2; }
 void main(){ vec3 d=normalize(ray); float az=atan(d.x,-d.z), y=d.y;
-  vec3 c=mix(low,high,smoothstep(0.,.42,y));
-  vec2 u=d.xz/(max(y,0.)+.16)*1.25+vec2(tick*.006,0.); float m=fbm(u), puff=smoothstep(.5,.62,m)*smoothstep(.0,.07,y);
-  float under=smoothstep(.5,.75,fbm(u+vec2(.0,.09))), g=grain(gl_FragCoord.xy*.6);
-  vec3 cloud=mix(vec3(1.,.985,.94),mix(vec3(.80,.78,.80),low,.35),under*.75); cloud=mix(cloud,vec3(.45,.43,.45),smoothstep(g-.1,g+.3,under*.55)*.25);
-  c=mix(c,cloud*mix(vec3(1.),wash,.6),puff*.92);
+  vec3 c=mix(low,high,pow(smoothstep(-.03,.62,y),.72));
+  // Heaped summer clouds: soft at the edge, flat and grey underneath, white where the sun is on them.
+  vec2 u=d.xz/(max(y,0.)+.2)*1.05+vec2(tick*.006,0.); u+=vec2(fbm(u*1.9+3.),fbm(u*1.9+11.))*.35;
+  float m=fbm(u)+.22*rain, puff=smoothstep(.5,.7,m)*smoothstep(.01,.12,y);
+  float under=smoothstep(.45,.8,fbm(u+vec2(sun.x,sun.z)*.09+vec2(.0,.05))+.25*rain), g=grain(gl_FragCoord.xy*.6);
+  vec3 cloud=mix(vec3(1.,.985,.95),mix(vec3(.74,.75,.80),low,.3),under*.8); cloud=mix(cloud,vec3(.45,.45,.5),smoothstep(g-.1,g+.3,under*.5)*.2);
+  c=mix(c,vec3(.66,.68,.72),rain*.8); c=mix(c,cloud*mix(vec3(1.),wash,.6),puff*.9);
   float far=.016+.030*noise(vec2(az*4.,3.))+.012*noise(vec2(az*11.,9.))+.02*smoothstep(.6,2.2,-az)*smoothstep(3.,2.2,-az);
   float nearer=.004+.016*noise(vec2(az*7.,21.));
-  if(y<far) c=mix(haze*vec3(.70,.80,1.02),haze,smoothstep(far,0.,y)*.6);
-  if(y<nearer) c=mix(haze*vec3(.78,.9,.86),haze,.35);
-  if(y<0.) c=haze*vec3(.93,.98,.90);
+  c=mix(c,mix(haze*vec3(.70,.80,1.02),haze,smoothstep(far,0.,y)*.6),1.-smoothstep(far-.003,far+.003,y));
+  c=mix(c,mix(haze*vec3(.78,.9,.86),haze,.35),1.-smoothstep(nearer-.003,nearer+.003,y));
+  c=mix(c,haze*vec3(.93,.98,.90),1.-smoothstep(-.004,.0,y));
+  c=mix(c,haze,mist*(1.-smoothstep(.0,.16,y))*.7);
   o=vec4(c,1.); }`;
 
 export const LAND_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 vp; out vec3 vN; out vec3 vW;
 void main(){ vN=n; vW=p; gl_Position=vp*vec4(p,1.); }`;
 export const LAND_FS = `#version 300 es
-precision highp float; in vec3 vN; in vec3 vW; uniform sampler2D map; uniform sampler2D trod; uniform float now; ${CRAYON} out vec4 o;
-void main(){ vec3 c=texture(map,vW.xz/${(SHEET * 2).toFixed(1)}+.5).rgb; float d=length(vW-eye);
+precision highp float; in vec3 vN; in vec3 vW; uniform sampler2D map; uniform sampler2D trod; uniform sampler2D words; uniform float names; uniform float now; ${CRAYON} out vec4 o;
+void main(){ vec2 st=vW.xz/${(SHEET * 2).toFixed(1)}+.5; vec3 c=texture(map,st).rgb; float d=length(vW-eye);
   if(max(abs(vW.x)-72.,abs(vW.z)-70.)>0.){ o=vec4(air(mix(c,haze,.5)*wash,vW),1.); return; }
-  // Close to, the wash breaks into strokes: blades in the meadow, stalks in the wheat.
-  float close=1.-smoothstep(14.,60.,d), ripe=smoothstep(.02,.14,c.r-c.g)*step(c.b,.55);
-  float blades=noise(vW.xz*vec2(9.,34.))*.6+noise(vW.xz*vec2(41.,11.))*.4;
-  c*=1.+(blades-.5)*(.22+.25*ripe)*close; c=mix(c,c*vec3(1.08,1.02,.8),ripe*close*.4*step(.55,blades));
+  float ripe=smoothstep(.02,.14,c.r-c.g)*step(c.b,.55), road=1.-smoothstep(.05,.1,distance(c,vec3(.918,.859,.714))), turf=(1.-road)*(1.-ripe);
   // Where a division has crossed, the crop lies flat and the earth shows.
   float first=texture(trod,vW.xz/vec2(144.,140.)+.5).r*255., worn=first<254.?smoothstep(first-.5,first+1.5,now):0.;
+  // Close to, the wash breaks into the crayon's own strokes: blades and tufts, clover, a stone, stalks and stubble, hoof marks in the road.
+  float close=1.-smoothstep(7.,30.,d);
+  if(close>0.){ vec2 p=vW.xz, a1=mat2(.8,.6,-.6,.8)*p, a2=mat2(.6,-.8,.8,.6)*p;
+    float keepIt=close*(1.-smoothstep(.35,1.1,max(fwidth(a1.x),fwidth(a1.y))*24.));
+    float s1=smoothstep(.68,.76,noise(a1*vec2(24.,4.5))), s2=smoothstep(.7,.78,noise(a2*vec2(22.,5.)+31.)), s3=smoothstep(.6,.7,noise(p*vec2(30.,5.)+9.));
+    c=mix(c,c*vec3(.70,.80,.60),s1*keepIt*.6*turf); c=mix(c,c*vec3(1.13,1.14,.9),s2*keepIt*.55*turf);
+    c=mix(c,mix(c*vec3(.74,.66,.5),c*vec3(1.12,1.08,.8),step(.5,noise(p*vec2(9.,40.)))),s3*keepIt*.7*ripe*(1.-.6*worn));
+    vec2 cell=floor(p*2.4), in2=fract(p*2.4)-.5; float h=hash(cell), r=length(in2-(vec2(hash(cell+7.),hash(cell+13.))-.5)*.5);
+    if(h>.78){ float stone=step(.972,h); c=mix(c,mix(c*vec3(.74,.9,.66),vec3(.80,.78,.72)*(.8+.4*smoothstep(-.1,.1,in2.y)),stone),(1.-smoothstep(.09,.13,r*(1.+stone)))*close*turf*.85); }
+    c=mix(c,c*vec3(.84,.8,.74),smoothstep(.56,.68,noise(p*vec2(7.,11.)))*close*road*.7);
+    c=mix(c,c*vec3(.86,.78,.6),step(.62,noise(p*vec2(28.,31.)))*keepIt*worn*.5); }
   c=mix(c,vec3(.72,.64,.47)*(.85+.3*noise(vW.xz*5.)),worn*(.34+.3*ripe));
+  // The lettered names belong to the map seen from above; near the ground they are left off.
+  vec4 L=texture(words,st); c=c*(1.-L.a*names)+L.rgb*names;
   c*=mix(vec3(.95,1.,.96),vec3(1.1,1.06,.98),smoothstep(.6,4.6,vW.y)); o=vec4(air(crayon(c,normalize(vN),vW.xz,1.),vW),1.); }`;
 
 export const HOUSE_VS = `#version 300 es
@@ -83,8 +98,17 @@ export const MAN_VS = `#version 300 es
 layout(location=0) in vec3 p0; layout(location=1) in vec3 n0; layout(location=2) in vec3 c0; layout(location=3) in float joint;
 // at: place and size. go: way he faces, stride, how hard the legs work, lean. act: aim, ram, kneel, fallen. own: luck, faded, carry, kick.
 layout(location=4) in vec4 at; layout(location=5) in vec4 go; layout(location=6) in vec4 act; layout(location=7) in vec4 own;
-uniform mat4 vp; uniform vec3 sun; uniform float casts; uniform float tick; uniform float role;
-out vec3 tint; out vec3 N; out vec3 pos; out vec2 look;
+uniform mat4 vp; uniform vec3 sun; uniform float casts; uniform float tick; uniform float role; uniform vec3 eye;
+out vec3 tint;
+// No two men were dressed alike, least of all in Lee's army: jackets of grey, butternut and brown, blankets of any colour.
+// From high above, the far figure keeps the plain red and blue of the page's key.
+vec3 dress(vec3 c){ float a=fract(own.x*7.31), b=fract(own.x*13.7);
+  if(distance(c,vec3(.659,.627,.573))<.02) c=a<.38?vec3(.6,.59,.57):a<.74?vec3(.66,.55,.38):vec3(.5,.42,.33);
+  else if(distance(c,vec3(.71,.341,.247))<.02) c=b<.62?vec3(.66,.22,.165):b<.82?vec3(.45,.36,.28):vec3(.74,.7,.6);
+  else if(distance(c,vec3(.659,.22,.165))<.02) c=mix(b<.55?c:b<.8?vec3(.64,.47,.33):vec3(.58,.54,.5),c,smoothstep(16.,34.,eye.y));
+  else if(distance(c,vec3(.184,.341,.533))<.02) c*=.8+.4*a;
+  else if(distance(c,vec3(1.,0.,1.))<.02) c=a<.34?vec3(.75,.16,.14):a<.67?vec3(.93,.9,.82):vec3(.2,.5,.3);
+  return c; } out vec3 N; out vec3 pos; out vec3 look;
 vec3 p, n; const float PI=3.14159265;
 void tip(float y, float z, float a){ float c=cos(a), s=sin(a); vec2 q=p.yz-vec2(y,z); p.yz=vec2(y,z)+vec2(q.x*c-q.y*s,q.x*s+q.y*c); n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c); }
 void roll(float a){ float c=cos(a), s=sin(a); p.xy=vec2(p.x*c-p.y*s,p.x*s+p.y*c); n.xy=vec2(n.x*c-n.y*s,n.x*s+n.y*c); }
@@ -148,12 +172,12 @@ void main(){
   if(j<20) man(j); else if(j<34) horse(j); else p.z+=go.y;
   turn(go.x); vec3 w=p*at.w+at.xyz;
   if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); w=vec3(w.x+away.x*h*min(2.6,length(sun.xz)/max(sun.y,.12)),at.y+.03,w.z+away.y*h*min(2.6,length(sun.xz)/max(sun.y,.12))); }
-  tint=c0; N=n; pos=w; look=vec2(own.y,own.x);
+  tint=dress(c0); N=n; pos=w; look=vec3(own.y,own.x,own.w*step(joint,13.));
   gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=.004*gl_Position.w;
 }`;
 
 export const MAN_FS = `#version 300 es
-precision highp float; in vec3 tint; in vec3 N; in vec3 pos; in vec2 look; uniform float casts; ${CRAYON} out vec4 o;
+precision highp float; in vec3 tint; in vec3 N; in vec3 pos; in vec3 look; uniform float casts; ${CRAYON} out vec4 o;
 void main(){
   if(casts>.5){ o=vec4(mix(vec3(1.),vec3(.60,.60,.72),.8*(1.-smoothstep(fogd.x,fogd.y,length(pos-eye)))),1.); return; }
   vec3 n=normalize(N), V=normalize(eye-pos); float d=dot(n,sun), g=grain(gl_FragCoord.xy*.55+look.y*40.);
@@ -162,17 +186,37 @@ void main(){
   c*=mix(.66,1.1,lit); c=mix(c,vec3(.17,.14,.13),smoothstep(g-.15,g+.3,(1.-lit)*.7)*.3);
   // The drawn line: ink where the form turns away from the eye.
   c=mix(c,vec3(.15,.12,.11),smoothstep(.55,.88,1.-abs(dot(n,V)))*.85);
+  c+=vec3(.7,.45,.15)*look.z*(.25+.75*night);
   o=vec4(air(c*wash,pos),1.); }`;
 
 // Drawings from the sheet (trees, smoke, flashes): one quad each, turned to the camera. A tree the artist stands under is left out.
 export const DRAWING_VS = `#version 300 es
 layout(location=0) in vec2 q; layout(location=1) in vec4 at; layout(location=2) in vec4 look; layout(location=3) in vec4 tint;
-uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; uniform float pull; out vec2 uv; out vec4 vT; out vec3 vW;
-void main(){ float w=at.w*look.y, h=at.w*look.z; vec3 p=at.xyz+right*(q.x-.5)*w+up*(q.y-look.w)*h;
-  vec2 c=vec2(mod(look.x,${CELLS}.),floor(look.x/${CELLS}.)); uv=(c+vec2(q.x,1.-q.y))/vec2(${CELLS}.,${ROWS}.); vT=tint; vW=p;
+uniform mat4 vp; uniform vec3 right; uniform vec3 up; uniform vec3 eye; uniform float pull; uniform vec2 grid; uniform float cut; uniform vec4 aim; uniform sampler2D trod; uniform float now; uniform float tick;
+out vec2 uv; out vec4 vT; out vec3 vW; out float keep;
+void main(){ float w=at.w*look.y, h=at.w*look.z, lean=0.; keep=1.;
+  if(cut>.5){ vec2 rel=at.xz-eye.xz; float d=length(rel);
+    if(tint.a>1.5){ // a crop or a tuft: it lies down where a division has crossed, and is not drawn far off
+      float first=texture(trod,at.xz/vec2(144.,140.)+.5).r*255.; if(first<254.) h*=1.-.78*smoothstep(first-.5,first+1.5,now);
+      keep=1.-smoothstep(24.,32.,d); lean=sin(tick*1.3+at.x*2.+at.z)*.02; }
+    else { // a tree: none may stand between the artist and what he is drawing, nor right over his head
+      float along=dot(rel,aim.xy), side=abs(rel.x*aim.y-rel.y*aim.x);
+      float open=max(smoothstep(1.,1.7,side/(1.4+max(along,0.)*.3)),smoothstep(aim.z+.8,aim.z+3.4,along)); if(along<0.) open=1.;
+      keep=mix(1.,open,aim.w)*smoothstep(5.,9.,d); lean=sin(tick*.7+at.x+at.z*.7)*.012; } }
+  vec3 p=at.xyz+right*((q.x-.5)*w+lean*(q.y-look.w)*h)+up*(q.y-look.w)*h;
+  vec2 c=vec2(mod(look.x,grid.x),floor(look.x/grid.x)); uv=(c+vec2(q.x,1.-q.y))/grid; vT=tint; vW=p;
   gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull,1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
 export const DRAWING_FS = `#version 300 es
-precision highp float; in vec2 uv; in vec4 vT; in vec3 vW; uniform sampler2D map; uniform float cut; ${CRAYON} out vec4 o;
+precision highp float; in vec2 uv; in vec4 vT; in vec3 vW; in float keep; uniform sampler2D map; uniform float cut; ${CRAYON} out vec4 o;
 void main(){ vec4 c=texture(map,uv); float f=smoothstep(fogd.x,fogd.y,length(vW-eye))*.9;
-  if(cut>.5){ float a=(c.a-.45)/max(fwidth(c.a),.0001)+.5; if(a<=0.||length(vW.xz-eye.xz)<11.) discard; o=vec4(mix(c.rgb/max(c.a,.01)*vT.rgb*wash,haze,f),clamp(a,0.,1.)); }
+  if(cut>.5){ float a=clamp((c.a-.4)/max(fwidth(c.a),.0001)+.5,0.,1.)*keep; if(a<.03) discard; o=vec4(air(c.rgb/max(c.a,.01)*vT.rgb*wash,vW),a); }
   else { float a=c.a*vT.a; o=vec4(mix(c.rgb*vT.rgb*wash*vT.a,haze*a,f*.6),a); } }`;
+
+// Rain on 4 July: slanting strokes over the whole print, and a grey veil.
+export const RAIN_FS = `#version 300 es
+precision highp float; uniform float tick; uniform float rain; uniform vec3 haze; out vec4 o;
+float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+void main(){ vec2 p=gl_FragCoord.xy/700.; p.x+=p.y*.2; float a=0.;
+  for(int i=0;i<2;i++){ float n=float(i), col=floor(p.x*(150.+n*90.)); float ph=fract(p.y*(1.1+n*.5)+tick*(1.6+hash(vec2(col,n))*1.2)+hash(vec2(col,n+3.)));
+    a+=step(.78,hash(vec2(col,n+9.)))*smoothstep(0.,.06,ph)*smoothstep(.34,.1,ph)*(.5-.2*n); }
+  a=(a*.55+.14)*rain; o=vec4(mix(haze,vec3(.93,.95,.98),.7)*a,a); }`;

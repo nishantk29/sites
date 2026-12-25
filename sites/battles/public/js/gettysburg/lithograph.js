@@ -4,10 +4,10 @@
 import { smooth } from '../engine/timeline.js';
 import { HALF, BUILDINGS, TREES, heightAt } from './land.js';
 import { hourAt } from './battle.js';
-import { SHEET, DRAW, paintGround, letterGround, paintDrawings } from './paint.js';
+import { CELLS, ROWS, GROW, paintGround, letterGround, paintDrawings, paintTrees } from './paint.js';
 import { FLOATS, REC, KINDS, buildFigures } from './figures.js';
 import { VERT, buildModels } from './men.js';
-import { buildProps, BARNS, SCENERY, trodden } from './country.js';
+import { buildProps, buildGrowth, BARNS, SCENERY, trodden } from './country.js';
 import * as S from './strokes.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -43,19 +43,21 @@ function landMesh() {
 
 // Sun, colour of the light, the sky and the far haze at an hour of a day. It is summer: the short nights are a blue dusk, never dark,
 // the evenings of the first two days are long and gold, and on the third the heat lies white on the fields.
-export function lightAt(hour, day3 = 0) {
+export function lightAt(hour, day3 = 0, rain = 0) {
   const turn = ((hour - 12) * 13 * Math.PI) / 180, day = smooth(Math.min(1, Math.max(0, hour < 12 ? (hour - 3.8) / 2 : (21 - hour) / 1.8)));
   const height = 0.3 + 0.52 * Math.max(0, Math.cos(((hour - 12) / 15) * Math.PI));
   const low = Math.sqrt(1 - height * height), x = -Math.sin(turn) * low, z = Math.cos(turn) * low;
   const moon = [-0.5, 0.62, 0.6], sun = [x, height, z].map((s, i) => moon[i] + (s - moon[i]) * day), l = Math.hypot(...sun);
   const warm = smooth(Math.min(1, Math.max(0, hour > 12 ? (hour - 16.2) / 3 : (7.5 - hour) / 3)));
   const lit = mix3([1.04, 1.03, 1], [1.1, 0.96, 0.78], warm), wash = mix3([0.84, 0.86, 1.04], lit, day);
-  const heat = day3 * day * (1 - warm);
-  return {
-    sun: sun.map((s) => s / l), wash, night: 1 - day,
-    low: mix3([0.93, 0.76, 0.68], mix3(mix3([0.97, 0.93, 0.82], [0.99, 0.96, 0.9], heat), [1, 0.84, 0.6], warm), day),
+  const heat = day3 * day * (1 - warm), wet = (c) => mix3(c, [0.68, 0.7, 0.73], rain * 0.75);
+  // Mist lies in the hollows until the sun is well up.
+  const mist = hour < 12 ? smooth(Math.min(1, Math.max(0, (8.6 - hour) / 2.6))) * smooth(Math.min(1, Math.max(0, (hour - 3.5) / 1.5))) : 0;
+  return { mist: Math.max(mist, rain * 0.6), rain,
+    sun: sun.map((s) => s / l), wash: mix3(wash, [0.86, 0.9, 0.96], rain * 0.8), night: 1 - day,
+    low: wet(mix3([0.93, 0.76, 0.68], mix3(mix3([0.95, 0.92, 0.82], [0.93, 0.92, 0.86], heat), [1, 0.84, 0.6], warm), day)),
     high: mix3([0.42, 0.5, 0.74], mix3(mix3([0.6, 0.76, 0.88], [0.75, 0.83, 0.88], heat), [0.66, 0.74, 0.86], warm), day),
-    haze: mix3([0.66, 0.68, 0.82], mix3(mix3([0.78, 0.85, 0.87], [0.9, 0.9, 0.86], heat), [0.95, 0.83, 0.68], warm), day), heat,
+    haze: wet(mix3([0.66, 0.68, 0.82], mix3(mix3([0.78, 0.85, 0.87], [0.9, 0.9, 0.86], heat), [0.95, 0.83, 0.68], warm), day)), heat,
   };
 }
 
@@ -73,7 +75,7 @@ function invert(m, o) {
 export function create(canvas, army) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, stencil: true });
   if (!gl) return null;
-  const NAMES = ['vp', 'inv', 'sun', 'wash', 'night', 'map', 'trod', 'now', 'right', 'up', 'eye', 'pull', 'cut', 'haze', 'fogd', 'tick', 'low', 'high', 'casts', 'role'];
+  const NAMES = ['vp', 'inv', 'sun', 'wash', 'night', 'map', 'trod', 'now', 'right', 'up', 'eye', 'pull', 'cut', 'haze', 'fogd', 'tick', 'low', 'high', 'casts', 'role', 'mist', 'rain', 'words', 'names', 'grid', 'aim'];
   const program = (vs, fs) => {
     const p = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -86,7 +88,7 @@ export function create(canvas, army) {
     const at = {}; for (const n of NAMES) at[n] = gl.getUniformLocation(p, n);
     return { p, at };
   };
-  const sky = program(S.SKY_VS, S.SKY_FS), land = program(S.LAND_VS, S.LAND_FS), house = program(S.HOUSE_VS, S.HOUSE_FS), prop = program(S.PROP_VS, S.PROP_FS), man = program(S.MAN_VS, S.MAN_FS), drawing = program(S.DRAWING_VS, S.DRAWING_FS);
+  const sky = program(S.SKY_VS, S.SKY_FS), land = program(S.LAND_VS, S.LAND_FS), house = program(S.HOUSE_VS, S.HOUSE_FS), prop = program(S.PROP_VS, S.PROP_FS), man = program(S.MAN_VS, S.MAN_FS), drawing = program(S.DRAWING_VS, S.DRAWING_FS), wet = program(S.SKY_VS, S.RAIN_FS);
   const buffer = (data, target = gl.ARRAY_BUFFER, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, usage); return b; };
   const attrs = (stride, list, each = 0) => { let off = 0; for (const [i, n] of list) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, off * 4); gl.vertexAttribDivisor(i, each); off += n; } };
   const texture = (image) => {
@@ -116,7 +118,7 @@ export function create(canvas, army) {
 
   const models = buildModels(), manVao = gl.createVertexArray(), figures = buildFigures(army, SCENERY);
   gl.bindVertexArray(manVao); buffer(models.data); attrs(VERT, [[0, 3], [1, 3], [2, 3], [3, 1]]);
-  const ranks = buffer(new Float32Array(figures.count * REC), gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attrs(REC, [[4, 4], [5, 4], [6, 4], [7, 4]], 1);
+  const ranks = buffer(new Float32Array((figures.count + 40) * REC), gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attrs(REC, [[4, 4], [5, 4], [6, 4], [7, 4]], 1);
   // Which model a list is drawn with, what its arms are told to do, and the cheap one that casts its shadow.
   const KIND = KINDS.map((k) => ({ part: models.parts[k.replace('crew', 'rank')], role: /officer/.test(k) ? 1 : /drum/.test(k) ? 2 : /flag/.test(k) ? 3 : /crew/.test(k) ? 5 : 0, shade: /-(rank|officer|drum|flag|crew|far)/.test(k) ? models.parts[`${k.split('-')[0]}-far`] : models.parts[k] }));
 
@@ -127,15 +129,24 @@ export function create(canvas, army) {
     const buf = buffer(data, gl.ARRAY_BUFFER, usage); attrs(FLOATS, [[1, 4], [2, 4], [3, 4]], 1);
     return { vao, buf };
   };
-  const wood = new Float32Array(TREES.length * FLOATS);
-  TREES.forEach(([x, z, s, kind], i) => { const tone = 0.92 + ((i * 7) % 11) / 50; wood.set([x, heightAt(x, z), z, s * 1.15 * TALL, DRAW.tree + kind, i % 2 ? 1 : -1, 1, 0.04, tone, tone, tone, 1], i * FLOATS); });
-  const trees = drawings(wood, gl.STATIC_DRAW), smoke = drawings(figures.smoke, gl.DYNAMIC_DRAW);
+  // Woods are tall trees and oaks with a cedar or a thicket here and there; orchards stand in rows; a few trees are shot through.
+  const growth = buildGrowth(), wood = new Float32Array(TREES.length * FLOATS + growth.length);
+  TREES.forEach(([x, z, s, kind], i) => {
+    const pick = (i * 37 + 11) % 20, tone = 0.9 + ((i * 7) % 11) / 45;
+    const cell = kind === 3 ? GROW.orchard : pick < 8 ? GROW.tall + (i & 1) : pick < 15 ? GROW.oak + (i & 1) : pick < 17 ? GROW.cedar : pick < 19 ? GROW.scrub : GROW.broken;
+    const size = s * TALL * (kind === 3 ? 1.15 : cell === GROW.scrub ? 0.8 : cell === GROW.cedar ? 1.1 : cell >= GROW.tall && cell < GROW.cedar ? 1.5 : 1.25);
+    wood.set([x, heightAt(x, z), z, size, cell, i % 2 ? 1 : -1, 1, 0.03, tone, tone, tone * 0.97, 1], i * FLOATS);
+  });
+  wood.set(growth, TREES.length * FLOATS);
+  const GROWN = wood.length / FLOATS, trees = drawings(wood, gl.STATIC_DRAW), smoke = drawings(figures.smoke, gl.DYNAMIC_DRAW);
 
   const small = Math.min(screen.width, screen.height) < 700 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096;
   const ground = paintGround(small ? 2048 : 4096);
-  let map = texture(ground);
-  const sheet = texture(paintDrawings(small ? 128 : 192));
-  const letter = () => { letterGround(ground); gl.deleteTexture(map); map = texture(ground); ground.width = ground.height = 1; scene.onchange?.(); };
+  const map = texture(ground);
+  const sheet = texture(paintDrawings(small ? 128 : 192)), grove = texture(paintTrees(small ? 192 : 320));
+  ground.width = ground.height = 1;
+  let words = texture(letterGround(16));
+  const letter = () => { gl.deleteTexture(words); words = texture(letterGround(small ? 1024 : 2048)); scene.onchange?.(); };
   Promise.all([document.fonts.load('700 40px Besley'), document.fonts.load('italic 600 40px Besley')]).then(letter, letter);
   const worn = trodden(army), trod = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, trod); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, worn.W, worn.H, 0, gl.RED, gl.UNSIGNED_BYTE, worn.first);
@@ -144,22 +155,26 @@ export function create(canvas, army) {
   const inv = new Float32Array(16), fog = [0, 0];
   const air = (prog, now, eye, viewProj) => {
     gl.useProgram(prog.p); if (viewProj) gl.uniformMatrix4fv(prog.at.vp, false, viewProj);
-    gl.uniform3fv(prog.at.sun, now.sun); gl.uniform3fv(prog.at.wash, now.wash); gl.uniform1f(prog.at.night, now.night); gl.uniform3fv(prog.at.eye, eye); gl.uniform3fv(prog.at.haze, now.haze); gl.uniform2fv(prog.at.fogd, fog);
+    gl.uniform3fv(prog.at.sun, now.sun); gl.uniform3fv(prog.at.wash, now.wash); gl.uniform1f(prog.at.night, now.night); gl.uniform3fv(prog.at.eye, eye); gl.uniform3fv(prog.at.haze, now.haze); gl.uniform2fv(prog.at.fogd, fog); gl.uniform1f(prog.at.mist, now.mist);
   };
 
   const scene = {
     draw({ t, clock, viewProj, eye, cam }) {
-      const { day, hour } = hourAt(t), now = lightAt(hour, day === 3 ? 1 : 0);
+      const { day, hour } = hourAt(t), now = lightAt(hour, day === 3 ? 1 : 0, day === 4 ? smooth(Math.min(1, (hour - 9) / 4)) : 0);
+      // What the camera is looking at: where its line of sight meets the ground. Trees between here and there are left out.
+      const fx = cam.x - eye[0], fz = cam.z - eye[2], reach = Math.hypot(fx, fz) || 1; let hit = reach;
+      for (let k = 1; k <= 24; k++) { const u = k / 24; if (eye[1] * (1 - u) <= heightAt(eye[0] + fx * u, eye[2] + fz * u) + 0.4) { hit = reach * u; break; } }
+      const low = 1 - smooth(Math.min(1, Math.max(0, (eye[1] - 14) / 16)));
       fog[0] = (34 + eye[1] * 2.2) * (1 - 0.3 * now.heat); fog[1] = 170 + eye[1] * 5;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(...now.haze, 1); gl.clearStencil(0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
       gl.activeTexture(gl.TEXTURE0);
 
-      air(sky, now, eye); gl.uniformMatrix4fv(sky.at.inv, false, invert(viewProj, inv)); gl.uniform1f(sky.at.tick, clock); gl.uniform3fv(sky.at.low, now.low); gl.uniform3fv(sky.at.high, now.high);
+      air(sky, now, eye); gl.uniformMatrix4fv(sky.at.inv, false, invert(viewProj, inv)); gl.uniform1f(sky.at.tick, clock); gl.uniform3fv(sky.at.low, now.low); gl.uniform3fv(sky.at.high, now.high); gl.uniform1f(sky.at.rain, now.rain);
       gl.depthMask(false); gl.bindVertexArray(skyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true);
 
-      air(land, now, eye, viewProj); gl.uniform1f(land.at.now, t); gl.uniform1i(land.at.map, 0); gl.uniform1i(land.at.trod, 1);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, trod); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, map);
+      air(land, now, eye, viewProj); gl.uniform1f(land.at.now, t); gl.uniform1i(land.at.map, 0); gl.uniform1i(land.at.trod, 1); gl.uniform1i(land.at.words, 2); gl.uniform1f(land.at.names, 1 - low);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, words); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, trod); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, map);
       gl.bindVertexArray(landVao); gl.drawElements(gl.TRIANGLES, mesh.ix.length, gl.UNSIGNED_INT, 0);
       air(house, now, eye, viewProj); gl.bindVertexArray(houseVao); gl.drawArraysInstanced(gl.TRIANGLES, 0, walls.length / 10, homes.length / 13);
       air(prop, now, eye, viewProj); gl.bindVertexArray(propVao); gl.drawArrays(gl.TRIANGLES, 0, props.length / 9);
@@ -181,12 +196,16 @@ export function create(canvas, army) {
       const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), tip = Math.min(1.2, cam.pitch * 0.85);
       air(drawing, now, eye, viewProj);
       gl.uniform3f(drawing.at.right, cy, 0, -sy); gl.uniform3f(drawing.at.up, -sy * Math.sin(tip), Math.cos(tip), -cy * Math.sin(tip));
-      gl.bindTexture(gl.TEXTURE_2D, sheet);
+      gl.uniform1i(drawing.at.map, 0); gl.uniform1i(drawing.at.trod, 1); gl.uniform1f(drawing.at.now, t); gl.uniform1f(drawing.at.tick, clock);
+      gl.uniform4f(drawing.at.aim, fx / reach, fz / reach, hit, low);
+      gl.bindTexture(gl.TEXTURE_2D, grove); gl.uniform2f(drawing.at.grid, GROW.cols, GROW.rows);
       gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.uniform1f(drawing.at.cut, 1);
-      gl.uniform1f(drawing.at.pull, 0.6); gl.bindVertexArray(trees.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, TREES.length);
+      gl.uniform1f(drawing.at.pull, 0.6); gl.bindVertexArray(trees.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, GROWN);
       gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.bindTexture(gl.TEXTURE_2D, sheet); gl.uniform2f(drawing.at.grid, CELLS, ROWS);
       gl.uniform1f(drawing.at.cut, 0); gl.uniform1f(drawing.at.pull, 0.3);
       gl.bindBuffer(gl.ARRAY_BUFFER, smoke.buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, figures.smoke, 0, puffs * FLOATS); gl.bindVertexArray(smoke.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, puffs);
+      if (now.rain > 0.01) { gl.disable(gl.DEPTH_TEST); gl.useProgram(wet.p); gl.uniform1f(wet.at.tick, clock); gl.uniform1f(wet.at.rain, now.rain); gl.uniform3fv(wet.at.haze, now.haze); gl.bindVertexArray(skyVao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); }
       gl.depthMask(true); gl.disable(gl.BLEND);
     },
   };

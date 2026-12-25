@@ -5,14 +5,15 @@ import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION } from '../public/js/gettysburg/battle.js';
 import { buildFigures, KINDS, REC, FLOATS, underFire } from '../public/js/gettysburg/figures.js';
-import { CELLS, ROWS, DRAW, SMOKES } from '../public/js/gettysburg/paint.js';
+import { CELLS, ROWS, DRAW, SMOKES, GROW } from '../public/js/gettysburg/paint.js';
 import { buildModels, VERT } from '../public/js/gettysburg/men.js';
 
 const one = (id) => buildArmy(UNITS.filter((u) => u.id === id));
 const seen = (figures, t, clock = 0) => { const out = []; figures.men(t, clock, [0, 60, 60], out); return out; };
 
 test('every drawing has its own cell on the sheet, and every list of figures has a model', () => {
-  assert.ok(DRAW.tree + 4 <= DRAW.flash && DRAW.smoke + SMOKES <= CELLS * ROWS);
+  assert.ok(DRAW.flash < DRAW.smoke && DRAW.smoke + SMOKES <= CELLS * ROWS);
+  assert.ok(new Set(Object.values(GROW).slice(2)).size === Object.keys(GROW).length - 2 && Math.max(...Object.values(GROW).slice(2)) < GROW.cols * GROW.rows, 'every tree and crop has its own cell');
   const { data, parts } = buildModels();
   for (const k of KINDS) assert.ok(parts[k.replace('crew', 'rank')]?.[1] > 0, k);
   assert.equal(data.length % VERT, 0);

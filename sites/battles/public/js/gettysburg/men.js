@@ -5,6 +5,7 @@
 export const VERT = 10; // place, normal, colour, joint
 export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, leg: 26, wheel: 34, kick: 35 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+export const BADGE = '#ff00ff'; // not a colour: strokes.js gives each man his corps badge here
 const SKIN = '#dfae8a', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c', LEATHER = '#6a4a33';
 
 function maker() {
@@ -34,8 +35,10 @@ function maker() {
 
 export const DRESS = {
   union: { coat: '#2f5788', far: '#2f5fa0', legs: '#8fb0cc', hat: '#27466f', kepi: true, roll: '#8d8778', pack: '#3a3430' },
-  confederate: { coat: '#a8a092', far: '#b0503c', legs: '#9c8a6c', hat: '#6b5233', kepi: false, roll: '#b5573f', pack: '#8a7858' },
+  confederate: { coat: '#a8a092', far: '#a8382a', legs: '#9c8a6c', hat: '#6b5233', kepi: false, roll: '#b5573f', pack: '#8a7858' },
 };
+// People of the town and the farms. They carry nothing.
+const TOWN = { man: { coat: '#4a4038', legs: '#8a8478', hat: '#3a322c', kepi: false }, woman: { coat: '#7c5a52', legs: '#6f7f8c', hat: '#e9e0cc', kepi: false } };
 
 function hat(m, o, y, few) {
   const J = JOINT.head, n = few ? 4 : 6;
@@ -62,6 +65,7 @@ function man(o, role) {
   }
   m.tube([[0, 0.4, 0, 0.14, 0.108], [0, 0.47, 0, 0.135, 0.1], [0, 0.6, 0, 0.118, 0.09], [0, 0.78, 0, 0.152, 0.098], [0, 0.85, 0, 0.055, 0.055]], 7, o.coat, 0);
   m.tube([[0, 0.485, 0, 0.14, 0.105], [0, 0.52, 0, 0.134, 0.1]], 7, role === 'officer' ? (side === 'union' ? '#a23a34' : '#c9a24a') : BLACK, 0);
+  if (role === 'woman') m.tube([[0, 0.52, 0, 0.14, 0.11], [0, 0.03, 0, 0.26, 0.24]], 8, o.legs, 0);
   if (role === 'rank' || role === 'flag') {
     if (side === 'union') { // knapsack with the blanket rolled on top, and a white haversack strap
       m.tube([[0, 0.56, 0.14, 0.105, 0.05], [0, 0.76, 0.14, 0.105, 0.05]], 4, o.pack, 0, { cap: true });
@@ -89,8 +93,9 @@ function man(o, role) {
   if (role === 'flag') flag(m, side);
   m.tube([[0, 0.83, 0, 0.05, 0.05], [0, 0.9, -0.005, 0.064, 0.07], [0, 0.985, 0, 0.056, 0.062]], 6, SKIN, J.head, { cap: true });
   m.quad([-0.058, 0.87, 0.064], [0.058, 0.87, 0.064], [0.052, 0.98, 0.068], [-0.052, 0.98, 0.068], [0, 0, 1], '#5a4234', J.head);
-  if (side === 'confederate' || role === 'officer') m.quad([-0.045, 0.84, -0.066], [0.045, 0.84, -0.066], [0.05, 0.9, -0.074], [-0.05, 0.9, -0.074], [0, 0, -1], '#5a4234', J.head); // a beard
+  if ((side === 'confederate' && o.roll) || role === 'officer') m.quad([-0.045, 0.84, -0.066], [0.045, 0.84, -0.066], [0.05, 0.9, -0.074], [-0.05, 0.9, -0.074], [0, 0, -1], '#5a4234', J.head); // a beard
   hat(m, o, 1, false);
+  if (o.kepi && role !== 'officer') m.quad([-0.03, 1.052, -0.05], [0.03, 1.052, -0.05], [0.03, 1.052, 0.006], [-0.03, 1.052, 0.006], [0, 1, 0], BADGE, J.head); // the corps badge on the crown of the cap
   return m.v;
 }
 
@@ -179,6 +184,9 @@ export function buildModels() {
     for (const role of ['rank', 'officer', 'drum', 'flag']) add(`${side}-${role}`, man(o, role));
     add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#7b4a2c' : '#5d4632', o));
   }
+  // A cow is the horse's frame with the head carried low and a pale hide.
+  const cow = horse('#e6dcc6'); for (let i = 0; i < cow.length; i += VERT) { if (cow[i + 9] === JOINT.neck) { cow[i + 1] = 0.8 + (cow[i + 1] - 0.8) * 0.25; cow[i + 2] *= 1.02; } if (cow[i + 9] === JOINT.horse && cow[i + 1] > 0.6) cow[i] *= 1.25; }
+  add('cow', cow); add('townsman', man(TOWN.man, 'town')); add('townswoman', man(TOWN.woman, 'woman'));
   add('horse', horse('#6f4a30')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
   const data = new Float32Array(n * VERT); let at = 0;
   for (const v of all) { data.set(v, at); at += v.length; }

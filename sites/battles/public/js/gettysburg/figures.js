@@ -12,14 +12,25 @@ export const FLOATS = 12, REC = 16;       // numbers in one drawing from the she
 export const SIZE = 0.85;                 // a man's height in field units: far larger than life, or a division would be a hair-line
 export const STRIDE = { foot: 1.15, horse: 2.3 }; // one full stride (two paces), for figures as tall as these
 export const KINDS = ['union-rank', 'union-officer', 'union-drum', 'union-flag', 'union-far', 'union-rider', 'union-crew',
-  'confederate-rank', 'confederate-officer', 'confederate-drum', 'confederate-flag', 'confederate-far', 'confederate-rider', 'confederate-crew', 'horse', 'gun', 'limber', 'wagon'];
+  'confederate-rank', 'confederate-officer', 'confederate-drum', 'confederate-flag', 'confederate-far', 'confederate-rider', 'confederate-crew', 'horse', 'gun', 'limber', 'wagon', 'cow', 'townsman', 'townswoman'];
 const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 const LAGS = [0, 0.14, 0.3, 0.5];         // seconds behind the unit: how a line gets ragged as it moves
 const DRILL = 5.2, HELD = 9;              // seconds of battle to load and fire once; and of the reader's own clock while a step is held
 const WIND = [0.42, -0.13];               // which way all the smoke drifts, field units a second
-const NEAR = 38, MOST = 340;              // how far the full model is drawn, and how many at once
+const NEAR = 34, MOST = 300;              // how far the full model is drawn, and how many at once
+const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, two deep, companies of eight files with a gap between
+const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 164; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const thick = (f) => (f.big ? Math.ceil(f.n * 1.7) : f.n);
+const banks = (f) => Math.ceil(f.w / (f.big ? 1.5 : 1.2));
+
+/** Each man's place in the line: [file, rank, company]. The count is the unit's own; only the spacing is drill. */
+export function drill(unit) {
+  const all = unit.figures, n = all.length, ranks = 2, files = Math.ceil(n / ranks), groups = Math.max(1, Math.round(files / COMPANY));
+  const order = all.map((f, i) => i).sort((a, b) => all[a].u - all[b].u || all[a].v - all[b].v), slots = new Array(n);
+  order.forEach((i, k) => { const file = Math.floor(k / ranks); slots[i] = [file, k % ranks, Math.min(groups - 1, Math.floor((file * groups) / files))]; });
+  return { slots, files, groups, ranks };
+}
 
 /** Is this line standing where the battle says shots were being fired just now? */
 export function underFire(pose, t) {
@@ -33,9 +44,9 @@ export function underFire(pose, t) {
 
 export function buildFigures(army, scenery = []) {
   const count = army.reduce((n, u) => n + u.figures.length, 0), spot = [0, 0];
-  const room = (k) => (/rank|far/.test(k) ? count : /gun|limber/.test(k) ? 80 : 420);
+  const room = (k) => (/rank|far/.test(k) ? count + 40 : /gun|limber|cow|town/.test(k) ? 80 : 420);
   const lists = KINDS.map((k) => new Float32Array(room(k) * REC)), fill = new Int32Array(KINDS.length);
-  const PUFFS = FIRES.reduce((n, f) => n + thick(f) * 2, 0) + count * 2, smoke = new Float32Array(PUFFS * FLOATS);
+  const PUFFS = FIRES.reduce((n, f) => n + thick(f) * 2 + banks(f) * 2, 0) + count * 2, smoke = new Float32Array(PUFFS * FLOATS);
   const put = (kind, x, y, z, size, head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick) => {
     const data = lists[kind]; if (fill[kind] * REC >= data.length) return; const o = fill[kind]++ * REC;
     data[o] = x; data[o + 1] = y; data[o + 2] = z; data[o + 3] = size; data[o + 4] = head; data[o + 5] = step; data[o + 6] = gait; data[o + 7] = lean;
@@ -43,8 +54,19 @@ export function buildFigures(army, scenery = []) {
   };
   const scatter = FIRES.map((f, i) => { const rand = rng(500 + i); return Array.from({ length: thick(f) * 9 }, () => [rand(), rand(), rand(), rand()]); });
   const paths = army.map((u) => pathTable(u.keys, DURATION)), away = (p) => Math.abs(p.z) > 200;
+  const drills = army.map((u) => (u.kind === 'foot' ? drill(u) : null)), loose2 = [0, 0];
+  // Foot stand shoulder to shoulder in two ranks, by companies; as order breaks (`wild`) they spread over the unit's whole ground.
+  const stand = (ui, i, p, f, back, out) => {
+    const dr = drills[ui]; if (!dr) return place(p, f.u, f.v, out);
+    const [file, rank, group] = dr.slots[i], s = clamp((0.88 * p.w) / dr.files, 0.2, FILE), gap = dr.groups > 1 ? clamp((p.w - dr.files * s) / (dr.groups - 1), 0, 2.4) : 0;
+    const lx = (file - (dr.files - 1) / 2) * s + (group - (dr.groups - 1) / 2) * gap, lz = (rank - 0.5) * RANK + back * 0.6, k = smooth(clamp((p.wild - 0.3) / 0.5, 0, 1));
+    place(p, 0.5 + lx / p.w, 0.5 + lz / p.d, out);
+    if (k > 0) { place(p, f.u, f.v, loose2); out[0] += (loose2[0] - out[0]) * k; out[1] += (loose2[1] - out[1]) * k; }
+    return out;
+  };
+  const roleOf = (unit, i, middle, big) => (unit.kind === 'horse' ? 'rank' : big && i === middle >> 1 ? 'flag' : i === middle ? 'flag' : i % 23 === 7 ? 'officer' : i % 29 === 11 ? 'drum' : 'rank');
   // Where each man lies once he has fallen is fixed the moment he falls.
-  const graves = army.map((u) => u.figures.map((f) => { if (!(f.falls < Infinity)) return null; const p = poseAt(u.keys, f.falls); place(p, f.u, f.v, spot); const loose = 0.25 + p.wild * 0.9; return [spot[0] + f.jx * loose, spot[1] + f.jz * loose, p.a * rad + (f.luck - 0.5) * 1.6]; }));
+  const graves = army.map((u, ui) => u.figures.map((f, i) => { if (!(f.falls < Infinity)) return null; const p = poseAt(u.keys, f.falls); stand(ui, i, p, f, 0, spot); const loose = 0.12 + p.wild * 0.9; return [spot[0] + f.jx * loose, spot[1] + f.jz * loose, p.a * rad + (f.luck - 0.5) * 1.6]; }));
 
   // Big smoke comes from the guns that stand where it rises, so each of them flashes and rolls back as it makes its puff.
   const shots = new Map(), battery = FIRES.map((f) => {
@@ -54,26 +76,29 @@ export function buildFigures(army, scenery = []) {
     return list.length ? list : null;
   });
   const muzzles = []; // x, y, z, seconds since the shot, luck
+  const turns = army.map((u, i) => i), gap2 = new Float32Array(army.length); // the nearest unit is filled first, so the full models go to the men in front
 
   /** Fills the lists for this moment. `trace`, when given, collects one line a figure for the tests. */
   function men(t, clock, eye = [0, 60, 60], trace) {
     fill.fill(0); muzzles.length = 0; let near = 0;
+    army.forEach((u, i) => { const p = poseAt(u.keys, t); gap2[i] = (p.x - eye[0]) ** 2 + (p.z - eye[2]) ** 2; }); turns.sort((a, b) => gap2[a] - gap2[b]);
     const high = clamp(eye[1] / 20, 1, 3.2); // from far above, men are drawn larger still, so a line reads as a line
-    army.forEach((unit, ui) => {
-      const pose = poseAt(unit.keys, t);
-      if (away(pose)) return;
+    for (const ui of turns) {
+      const unit = army[ui], pose = poseAt(unit.keys, t);
+      if (away(pose)) continue;
       const soon = poseAt(unit.keys, t + 0.35), before = poseAt(unit.keys, t - 0.35), jump = away(soon) || away(before);
       const vx = jump ? 0 : soon.x - before.x, vz = jump ? 0 : soon.z - before.z, speed = Math.hypot(vx, vz), moving = speed > 0.3, side = unit.side;
       const facing = pose.a * rad, forward = vx * Math.sin(facing) - vz * Math.cos(facing) > -0.1 * speed, wild = pose.wild > 0.12, gunKind = unit.kind === 'gun', mounted = unit.kind === 'horse' && moving;
       const firing = !moving && !gunKind && (wild || underFire(pose, t)), charging = wild && moving && forward && pose.wild > 0.25, routed = moving && !forward && pose.wild > 0.5;
       const late = moving ? LAGS.map((lag) => { const p = poseAt(unit.keys, t - lag); return away(p) ? pose : p; }) : null, gone = pathAt(paths[ui], t);
-      const way = moving ? Math.atan2(vx, -vz) : facing, middle = unit.figures.length >> 1, big = unit.figures.length > 45, deep = unit.figures.some((f) => f.v < 0.45);
+      const foot = unit.kind === 'foot', way = moving ? Math.atan2(vx, -vz) : facing, middle = unit.figures.length >> 1, big = unit.figures.length > 45, deep = unit.figures.some((f) => f.v < 0.45);
       const pace = moving ? clamp(speed / 1.1, 0.85, charging || routed ? 1.5 : 1.15) : 0, stride = STRIDE[mounted ? 'horse' : 'foot'];
       unit.figures.forEach((f, i) => {
         const since = t - f.falls, fallen = since >= 0, luck = f.luck;
+        const role0 = gunKind ? 'rank' : roleOf(unit, i, middle, big);
         let x, z, head = way + f.jx * 0.25;
         if (fallen) { [x, z, head] = graves[ui][i]; }
-        else { const p = late ? late[Math.floor(f.phase * 3) % 4] : pose, loose = 0.22 + (moving ? 0.2 : 0.05) + p.wild * 0.9; place(p, f.u, f.v, spot); x = spot[0] + f.jx * loose; z = spot[1] + f.jz * loose; }
+        else { const p = late ? late[Math.floor(f.phase * 3) % 4] : pose, loose = (foot ? 0.08 : 0.22) + (moving ? 0.14 : 0.03) + p.wild * 0.9; stand(ui, i, p, f, role0 === 'officer' || role0 === 'drum' ? 1 : 0, spot); x = spot[0] + f.jx * loose; z = spot[1] + f.jz * loose; }
         if (Math.abs(x) > HALF.x - 0.6 || Math.abs(z) > HALF.z - 0.6) return;
         const y = heightAt(x, z), dx = x - eye[0], dy = y - eye[1], dz = z - eye[2], d = Math.hypot(dx, dy, dz), full = d < NEAR && near < MOST, size = SIZE * (0.94 + f.jz * 0.12 + luck * 0.08);
         if (gunKind) {
@@ -81,6 +106,7 @@ export function buildFigures(army, scenery = []) {
           put(K.gun, x, y, z, SIZE * 1.15 * (full ? 1 : high), facing, back, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
           put(K.limber, x - sn * 2.6, heightAt(x - sn * 2.6, z + cs * 2.6), z + cs * 2.6, SIZE * 1.15, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
           if (d < 45) {
+            { const hx = x - sn * 3.3 + cs * 1.1, hz = z + cs * 3.3 + sn * 1.1; if ((luck * 5) % 1 < 0.5) put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + 1.2 + luck, 0, 0, 0, 0, 0, 0, smooth(clamp((t - 131 - luck * 3) / 0.7, 0, 1)), luck, 0, 0, 0); } // a spare horse; shells find it in the cannonade
             for (const dxh of [-0.3, 0.3]) { const hx = x - sn * 4 + cs * dxh, hz = z + cs * 4 + sn * dxh; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, (luck + dxh + 1) % 1, 0, 0, 0); }
             // The crew: one rams, one stands to the vent, two bring the next round up. They stand clear when she fires.
             const busy = age > 1.2 && age < 6 ? 1 : 0, crew = `${side}-crew`;
@@ -89,8 +115,7 @@ export function buildFigures(army, scenery = []) {
           return;
         }
         if (mounted && !fallen) { put(K[`${side}-rider`], x, y, z, SIZE * (full ? 1 : high), head, (gone / stride + f.jx * 0.35) * 2 * Math.PI, clamp(speed / 1.4, 0.9, 1.5), 0, 0, 0, 0, 0, luck, 0, 0, 0); if (trace) trace.push({ id: unit.id, i, x, z, step: gone / stride, gait: pace, aim: 0, ram: 0, fell: 0 }); return; }
-        let step = 0, gait = 0, lean = 0, aim = 0, ram = 0, kneel = 0, fell = 0, carry = 0, kick = 0, role = big && i === middle >> 1 ? 'flag' : i === middle ? 'flag' : i % 23 === 7 ? 'officer' : i % 29 === 11 ? 'drum' : 'rank';
-        if (unit.kind === 'horse' && role !== 'rank') role = 'rank';
+        let step = 0, gait = 0, lean = 0, aim = 0, ram = 0, kneel = 0, fell = 0, carry = 0, kick = 0, role = role0;
         if (fallen) fell = smooth(Math.min(1, since / 0.6));
         else if (unit.kind === 'horse' && i % 4 === 3) {
           // Every fourth trooper holds the horses behind the line.
@@ -101,7 +126,7 @@ export function buildFigures(army, scenery = []) {
           const ahead = heightAt(x + Math.sin(way) * 0.8, z - Math.cos(way) * 0.8) - y; lean = clamp(ahead * 0.55, 0, 0.4) + (charging ? 0.14 : 0);
         } else if (firing && role === 'rank') {
           // Each man on his own beat: load, ram, bring it up, fire. The front rank kneels.
-          const beat = (((t / DRILL + clock / HELD + luck * 3.7 + f.u * 0.8) % 1) + 1) % 1; kneel = deep && f.v < 0.45 ? 1 : 0; head = facing + f.jx * 0.12;
+          const beat = (((t / DRILL + clock / HELD + luck * 3.7 + f.u * 0.8) % 1) + 1) % 1; kneel = (foot ? drills[ui].slots[i][1] === 0 : deep && f.v < 0.45) ? 1 : 0; head = facing + f.jx * 0.12;
           ram = beat < 0.5 ? 1 : beat < 0.62 ? 1 - (beat - 0.5) / 0.12 : 0; aim = beat < 0.5 ? 0 : beat < 0.62 ? (beat - 0.5) / 0.12 : beat < 0.9 ? 1 : 1 - (beat - 0.9) / 0.1;
           const shot = (beat - 0.84 + 1) % 1; kick = Math.max(0, 1 - shot / 0.05) * (shot < 0.05 ? 1 : 0);
           if (shot < 0.5) { const sn = Math.sin(head), cs = Math.cos(head), up = kneel ? 0.5 : 0.69; muzzles.push(x + sn * 0.75, y + up, z - cs * 0.75, shot * 6.5, luck); }
@@ -112,8 +137,20 @@ export function buildFigures(army, scenery = []) {
         else put(K[`${side}-far`], x, y, z, size * (fallen ? 1 : high), head, step, gait, lean, aim, ram, kneel, fell, luck, fade, carry, kick);
         if (trace) trace.push({ id: unit.id, i, x, z, step: step / (2 * Math.PI), gait, aim, ram, fell, kneel });
       });
-    });
-    for (const [kind, x, z, a, luck] of scenery) put(K[kind], x, heightAt(x, z), z, SIZE * (kind === 'wagon' ? 1.2 : 1), a, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
+    }
+    for (const [kind, x, z, a, luck] of scenery) put(K[kind], x, heightAt(x, z), z, SIZE * (kind === 'wagon' ? 1.2 : kind === 'cow' ? 0.8 : 1), a, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
+    // When the charge is over, ambulances come out onto the field for the wounded.
+    if (t > 156.5) for (const [x, z, a] of [[-4.6, 8.6, 1.9], [-7.4, 12.8, -1.2], [-2.2, 14.6, 1.5]]) { put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0); for (const q of [-0.3, 0.3]) { const hx = x + Math.sin(a) * 1.75 + Math.cos(a) * q, hz = z - Math.cos(a) * 1.75 + Math.sin(a) * q; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, 0, 0, 0, 0, 0, 0, 0, 0.5 + q, 0, 0, 0); } }
+    // 4 July: the wagons of wounded go west along the pike, and men who can still walk go beside them.
+    if (t >= LEAVES) for (let k = 0; k < 14; k++) {
+      let s = 13 + k * 3.3 + (t - LEAVES) * 1.3, i = 0, len = 0;
+      for (; i < 4; i += 2) { len = Math.hypot(TRAIN[i + 2] - TRAIN[i], TRAIN[i + 3] - TRAIN[i + 1]); if (s < len || i === 2) break; s -= len; }
+      const dx = (TRAIN[i + 2] - TRAIN[i]) / len, dz = (TRAIN[i + 3] - TRAIN[i + 1]) / len, x = TRAIN[i] + dx * s, z = TRAIN[i + 1] + dz * s, a = Math.atan2(dx, -dz), step = ((t - LEAVES) * 1.3 / STRIDE.foot + k * 0.37) * 2 * Math.PI;
+      if (Math.abs(x) > HALF.x - 2) continue;
+      put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, k / 14, 0, 0, 0);
+      for (const q of [-0.3, 0.3]) { const hx = x + dx * 1.75 - dz * q, hz = z + dz * 1.75 + dx * q; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, step * 0.5 + q, 0.8, 0, 0, 0, 0, 0, (k * 0.31 + q + 1) % 1, 0, 0, 0); }
+      for (const q of [-1, 1]) { const wx = x - dx * (0.4 + q * 0.5) - dz * q * 0.8, wz = z - dz * (0.4 + q * 0.5) + dx * q * 0.8; put(K['confederate-far'], wx, heightAt(wx, wz), wz, SIZE * 0.95, a, step + q, 0.8, 0.16, 0, 0, 0, 0, (k * 0.17 + q * 0.2 + 1) % 1, 0, 0, 0); }
+    }
     return fill;
   }
 
@@ -134,6 +171,18 @@ export function buildFigures(army, scenery = []) {
         // It jumps out of the muzzle, spreads, flattens, and then only the wind moves it.
         const grow = 1 - Math.exp(-age * 1.5), old = age / life, size = (f.big ? 1 + 2.6 * grow + old * 2.4 : 0.5 + 1.2 * grow + old * 1.6) * (0.8 + d * 0.5), gx = x + WIND[0] * age + s * grow * (f.big ? 1.3 : 0.7), gz = z + WIND[1] * age - c * grow * (f.big ? 1.3 : 0.7);
         list.push([gx, heightAt(x, z) + 0.4 + grow * (f.big ? 0.7 : 0.35) + old * 0.9, gz, size, DRAW.smoke + Math.floor(e * SMOKES), Math.min(1, age * 7) * smooth(Math.min(1, (1 - old) / 0.7)) * (f.big ? 0.86 : 0.7), 0.78 - old * 0.2]);
+      }
+    });
+    // The bank: what all those shots leave lying along the line. It thickens while the firing lasts and thins long after.
+    FIRES.forEach((f, fi) => {
+      const full = smooth(clamp((t - f.from) / 4, 0, 1)) * (1 - smooth(clamp((t - f.to) / 11, 0, 1)));
+      if (t < f.from || full < 0.02) return;
+      const c = Math.cos(f.a * rad), s = Math.sin(f.a * rad), big = f.big ? 1 : 0;
+      for (let k = 0, all = banks(f); k < all; k++) {
+        const [a, b, d, e] = scatter[fi][(k * 5 + 3) % scatter[fi].length], roll = tt * 0.11 + b * 6.3, drift = 2 + Math.sin(roll) * 1.5;
+        const u = ((k + 0.5) / all - 0.5) * f.w + (a - 0.5) * 1.2, out = (big ? 2.4 : 1.2) + b * (big ? 3.4 : 1.6);
+        const x = f.x + u * c + s * out + WIND[0] * drift, z = f.z + u * s - c * out + WIND[1] * drift;
+        list.push([x, heightAt(x, z) + (big ? 1.0 : 0.7) + d * 0.5 + Math.sin(roll * 1.7) * 0.12, z, (big ? 4.8 : 2.6) * (0.8 + d * 0.5), DRAW.smoke + Math.floor(e * SMOKES), full * (big ? 0.62 : 0.5), 0.6]);
       }
     });
     // Each musket's own puff, from the men as they were last drawn: out of the muzzle, then hanging in front of the line.
