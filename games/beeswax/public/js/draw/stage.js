@@ -175,6 +175,8 @@ export function makeStage(canvas, { calm = false } = {}) {
     // a way on the screen, as a way on the plan
     turn: (d) => (d < 0 ? d : swap ? SWAP[d] : d),
     get swapped() { return swap; },
+    // where a spot on the plan lands on the canvas, from 0 to 1 across and down (tools/art.mjs crops with it)
+    aim(x, y) { const [X, Z] = spot(x, y), w = eye[3] * X + eye[11] * Z + eye[15]; return [(1 + (eye[0] * X + eye[8] * Z + eye[12]) / w) / 2, (1 - (eye[1] * X + eye[9] * Z + eye[13]) / w) / 2]; },
     // a new night on the same floor
     fresh() { fall.clear(); ring = [0, 0, 0, 0]; sparks = []; feel.clear(); },
   };

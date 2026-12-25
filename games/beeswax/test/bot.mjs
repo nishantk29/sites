@@ -12,7 +12,7 @@ export function danger(f, s, c) {
 }
 function worth(f, node, n) {
   const { s } = node, c = s.cleaners[n];
-  if (s.state === 'won') return 1000 - s.t;
+  if (s.state === 'won') return 1e5 - s.t;
   const far = steps(f, s, dullTiles(f, s), false)[c.at], near = danger(f, s, c);
   return node.got - (far < 0 ? 12 : far) * (0.4 + 3 / (s.left + 1)) - Math.max(0, 5 - near) * (s.left < 4 ? 0.3 : 0.8) - s.broken * 6 - (c.stun ? 4 : 0) + (c.sheet ? 3 : 0) + (s.lost.state === 2 ? 3 : 0);
 }
@@ -21,7 +21,7 @@ function onward(f, node, n, want) {
   for (let k = 0; k < 45 && s.state === 'play'; k++) { step(f, s, wants); if (c.state !== 'free') return null; if (c.at !== from && !c.wait) break; }
   return { s, ways: [...node.ways, want], got: node.got + (left - s.left) * (3 - Math.min(2, (s.t - node.t0) / 150)), t0: node.t0 };
 }
-export function plan(f, s, n, { deep = 12, wide = 14 } = {}) {
+export function plan(f, s, n, { deep = 10, wide = 7 } = {}) {
   const from = clone(s); from.seed = s.seed ^ 0x5bd1e995;
   let beam = [{ s: from, got: 0, t0: s.t, ways: [] }], best = null;
   for (let k = 0; k < deep; k++) {

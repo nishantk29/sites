@@ -79,7 +79,9 @@ html:has(.bx-play){overflow:hidden;overscroll-behavior:none}
 .bx-key--3{grid-area:1/2}.bx-key--2{grid-area:2/1}.bx-key--0{grid-area:2/3}.bx-key--1{grid-area:3/2}
 @media (orientation:portrait){
   .bx-play[data-arrows][data-hands="touch"] .bx-sign{bottom:calc(220px + env(safe-area-inset-bottom))}
-  .bx-play[data-hands="touch"] .bx-title h1{font-size:var(--f-fs-h2)}
+  .bx-title{top:auto;bottom:calc(var(--f-s4) + env(safe-area-inset-bottom));padding:var(--f-s3) var(--f-s4)}
+  .bx-title h1{font-size:var(--f-fs-h2)}
+  .bx-play[data-arrows][data-hands="touch"] .bx-title{bottom:calc(220px + env(safe-area-inset-bottom))}
 }
 @media (orientation:landscape) and (max-height:30rem){
   .bx-arrows{left:calc(var(--f-s3) + env(safe-area-inset-left));transform:none;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,52px)}
@@ -123,8 +125,8 @@ html:has(.bx-play){overflow:hidden;overscroll-behavior:none}
 .bx-tally li{display:flex;align-items:center;gap:var(--f-s3)}
 .bx-switches{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--f-s6)}
 .bx-gentle{grid-template-columns:minmax(0,18rem)}
-.bx-switch{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);min-height:var(--f-btn-h);margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:var(--f-w-bold);cursor:pointer}
-.bx-switch i{position:relative;width:48px;height:28px;border-radius:var(--f-r-pill);background:color-mix(in srgb,currentColor 36%,transparent);transition:background var(--f-dur-fast) var(--f-ease)}
+.bx-switch{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);min-height:var(--f-btn-h);margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:var(--f-w-bold);text-align:left;cursor:pointer}
+.bx-switch i{flex:none;position:relative;width:48px;height:28px;border-radius:var(--f-r-pill);background:color-mix(in srgb,currentColor 36%,transparent);transition:background var(--f-dur-fast) var(--f-ease)}
 .bx-switch i::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:var(--f-r-round);background:#F6F1E2;transition:transform var(--f-dur-fast) var(--f-ease)}
 .bx-switch[aria-checked="true"] i{background:#E9C46A}
 .bx-switch[aria-checked="true"] i::after{transform:translateX(20px);background:#10302A}

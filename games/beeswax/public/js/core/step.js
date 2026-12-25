@@ -4,7 +4,7 @@ import { DX, DY, UP, back, beside, LANE, DOOR_A, DOOR_B, VASE, MIRROR } from './
 
 export const TICK = 60, KEYS = 3;
 // tiles a second
-export const PACE = { dull: 4.6, shine: 6.1, slide: 7.9 };
+export const PACE = { dull: 5.2, shine: 6.1, slide: 7.9 };
 const SLOW = { armour: 3.5, bust: 5.2, moths: 3.0, skeleton: 3.4, cat: 6.6, wax: 2.5, guest: 2.0 };
 const FAST = { armour: 5.0, bust: 6.6, moths: 3.0, skeleton: 4.8, cat: 8.2, wax: 3.2, guest: 2.4 };
 export const HARMLESS = new Set(['wax', 'guest']);
@@ -92,7 +92,7 @@ function cleaner(f, s, c) {
   if (c.d >= 0 && c.p > 0 && c.want === back(c.d)) { c.at = beside(f, c.at, c.d); c.p = 1 - c.p; c.d = c.face = c.want; c.run = 0; c.v *= 0.6; }
   if (c.p === 0) turn(f, s, c);
   if (c.d < 0) { c.v = 0; return; }
-  const here = s.shine[c.p < 0.5 ? c.at : beside(f, c.at, c.d)];
+  const here = s.shine[beside(f, c.at, c.d)]; // the tile being crossed into, so a dull stretch is one even pace
   const top = (here ? Math.min(PACE.slide, PACE.shine + c.run * 0.3) : PACE.dull) * (1 + 0.3 * lean(f, s, c.d));
   c.v += Math.max(-0.25, Math.min(0.35, top - c.v));
   c.p += c.v / TICK;
