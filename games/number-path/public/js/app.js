@@ -1,8 +1,9 @@
-// Threestep UI. The rules and puzzles live in engine.js; this file draws the board and keeps the saved game.
+// Threestep UI. The rules and puzzles live in engine.js; this file draws the ground and keeps the saved game.
 // Screens: home (kit template) and play. Draw by dragging from the start, tap square by square, or use the arrow keys.
 // The board is built once per puzzle and then only updated, so a drag is never interrupted.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
+import { calm } from './motion.js';
 import { LEVELS, LEVEL_NAMES, DAILY_LEVEL, SHAPES, generate, dailySeed, dateKey, dayDiff, checkMove, isSolved, hint, formatTime, shareText, nextStreak } from './engine.js';
 
 const LAUNCH = '2026-12-13'; // puzzle #1
@@ -95,8 +96,8 @@ function recordSolve() {
 
 const WHY = {
   wall: 'A wall is in the way.',
-  early: 'The flag comes last. Cover every other square first.',
-  'not-adjacent': 'Move one square at a time: up, down, left or right.',
+  early: 'The flag comes last.',
+  'not-adjacent': 'Move to a square beside your last one.',
   used: 'That square is already on your path. Tap it to go back to it.',
 };
 const nextShape = () => SHAPES[(game.puzzle.shapes[game.path[game.path.length - 1]] + 1) % 3];
@@ -106,9 +107,11 @@ function changed() {
   if (game.path.length === game.puzzle.solution.length && isSolved(game.puzzle, game.path)) {
     game.elapsed = elapsedNow();
     game.solved = true;
+    message = '';
     saved.clear();
     recordSolve();
-    return show('play');
+    show('play');
+    return runAlong();
   }
   persist();
   update();
@@ -156,7 +159,7 @@ function takeHint() {
   const h2 = hint(game.puzzle, game.path);
   game.hints += 1;
   game.path = h2.path;
-  message = h2.cut ? `Hint: went back ${h2.cut} ${h2.cut === 1 ? 'square' : 'squares'} and took one right step.` : 'Hint: took one right step.';
+  message = h2.cut ? `Went back ${h2.cut} ${h2.cut === 1 ? 'square' : 'squares'}, then one right step.` : 'One right step.';
   changed();
 }
 
@@ -176,6 +179,8 @@ function board() {
     onclick: (e) => { if (e.detail === 0) touch(i); },
   }, shapeArt(SHAPES[shape]), i === puzzle.end ? flagArt() : null));
   const line = h('polyline', { points: '' });
+  const step = h('polyline', { points: '', pathLength: 1 }); // the newest step, drawn on after the rest
+  const gleam = h('polyline', { class: 'np-gleam', points: '', pathLength: 1 });
   const walls = puzzle.walls.map((w) => {
     const [a, b] = w.split('-').map(Number);
     const x = b % size;
@@ -216,8 +221,8 @@ function board() {
       if (x >= 0 && y >= 0 && x < size && y < size) touch(y * size + x);
       cells[game.path[game.path.length - 1]]?.focus();
     },
-  }, ...cells, art('np-line', line), art('np-walls', ...walls));
-  return { el, cells, line };
+  }, ...cells, art('np-line', line, step, gleam), art('np-walls', ...walls));
+  return { el, cells, line, step, gleam };
 }
 
 // Draws the current path, the next shape and the status line onto the screen already built.
@@ -235,16 +240,35 @@ function update() {
     cell.setAttribute('aria-label', `Row ${Math.floor(i / size) + 1}, column ${(i % size) + 1}, ${what}`);
   });
   const pts = path.map((c) => `${(c % size) + 0.5},${Math.floor(c / size) + 0.5}`);
-  view.line.setAttribute('points', (pts.length > 1 ? pts : [pts[0], pts[0]]).join(' '));
+  const grew = path.length === view.drawn + 1 && !solved && !calm();
+  const cut = grew ? pts.slice(0, -1) : pts;
+  view.line.setAttribute('points', (cut.length > 1 ? cut : [cut[0], cut[0]]).join(' '));
+  view.step.setAttribute('points', grew ? pts.slice(-2).join(' ') : '');
+  if (grew) view.step.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 110, easing: 'ease-out' });
+  view.drawn = path.length;
   const left = puzzle.solution.length - path.length;
-  view.status.textContent = solved ? `Solved in ${formatTime(game.elapsed)}${game.hints ? ` with ${game.hints} ${game.hints === 1 ? 'hint' : 'hints'}` : ''}.`
-    : message || `${left} ${left === 1 ? 'square' : 'squares'} to go.`;
+  view.status.textContent = solved ? message || (game.hints ? `With ${game.hints} ${game.hints === 1 ? 'hint' : 'hints'}. Every square is covered.` : 'Every square is covered.')
+    : message || (path.length === 1 ? `Drag from the ring to a ${nextShape()}.` : `${left} ${left === 1 ? 'square' : 'squares'} to go.`);
   if (!solved) {
     view.key.querySelectorAll('[data-shape]').forEach((el) => el.classList.toggle('is-next', el.dataset.shape === nextShape()));
     view.key.setAttribute('aria-label', `The order is circle, triangle, square. Next: ${nextShape()}.`);
     view.undo.disabled = path.length < 2;
     view.restart.disabled = path.length < 2;
   }
+}
+
+// The one celebration: a light runs along the finished path, and each shape jumps as it passes.
+const RUN = 900;
+function runAlong() {
+  if (calm()) return;
+  const { path, puzzle } = game;
+  const size = puzzle.size;
+  view.gleam.setAttribute('points', path.map((c) => `${(c % size) + 0.5},${Math.floor(c / size) + 0.5}`).join(' '));
+  view.gleam.animate([{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, offset: 0.8 }, { strokeDashoffset: 0, opacity: 0 }], { duration: RUN / 0.8, fill: 'both' });
+  path.forEach((c, k) => view.cells[c].querySelector('.np-shape').animate(
+    [{ transform: 'none' }, { transform: 'scale(1.5)' }, { transform: 'none' }],
+    { duration: 260, delay: (k / path.length) * RUN, easing: 'ease-out' },
+  ));
 }
 
 function timerText() { return formatTime(elapsedNow()); }
@@ -270,7 +294,7 @@ function shareButton() {
       else await navigator.clipboard.writeText(text);
       message = 'Copied. It shows your time, not the path.';
     } catch { message = 'Could not share. Copy the time by hand.'; }
-    view.note.textContent = message;
+    view.status.textContent = message;
   } }, 'Share result');
 }
 
@@ -309,7 +333,6 @@ const screens = {
     });
     const b = board();
     const status = h('p', { class: 'f-text np-status', role: 'status' });
-    const note = h('p', { class: 'f-help np-note', role: 'status' }, game.solved ? '' : 'Drag from the last square, or tap the next one. Tap your path to go back.');
     const key = h('div', { class: 'np-key', role: 'img' }, SHAPES.map((s) => h('span', { 'data-shape': s }, shapeArt(s))));
     const undoBtn = button('Undo', undo);
     const restartBtn = button('Restart', restart);
@@ -319,10 +342,13 @@ const screens = {
     const actions = game.solved
       ? h('div', { class: 'np-actions' }, shareButton(), button(game.mode === 'daily' ? 'Practice puzzle' : 'Next puzzle', () => newPractice(lastLevel(), false)))
       : h('div', { class: 'np-actions' }, undoBtn, button('Hint', takeHint), restartBtn);
-    view = { cells: b.cells, line: b.line, status, note, key, undo: undoBtn, restart: restartBtn };
+    view = { ...b, status, key, undo: undoBtn, restart: restartBtn, drawn: game.path.length };
     startTick();
+    const note = game.solved ? null : h('p', { class: 'f-help np-note' }, 'Drag along the squares, or tap them one by one. Tap your path to go back.');
     return h('main', { class: `screen f-wrap--play np-play${game.solved ? ' is-solved' : ''}`, id: 'main' },
-      h('div', { class: 'np-layout' }, bar, game.solved ? null : key, b.el, h('div', { class: 'np-side' }, status, actions, sizes, note)));
+      h('div', { class: 'np-stage' }, bar,
+        h('div', { class: 'np-now' }, game.solved ? h('h1', { class: 'np-end' }, `Solved in ${formatTime(game.elapsed)}`) : key, status), b.el),
+      h('div', { class: 'np-side' }, actions, sizes, note));
   },
 };
 

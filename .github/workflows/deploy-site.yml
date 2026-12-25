@@ -16,8 +16,10 @@ on:
         required: true
         options:
           - battles
+          - health-care
           - manuals
           - nyc-trains
+          - over-the-line
           - phone-help
           - power
           - promise-tracker

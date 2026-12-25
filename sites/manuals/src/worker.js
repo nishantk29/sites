@@ -162,9 +162,10 @@ export default {
       return secure(new Response(null, { status: 301, headers: { location: `/b/${encodeURIComponent(b)}${url.search}` } }));
     }
     if (a === 'help' && parts.length === 1) return html(pages.help());
+    if (a === 'how' && parts.length === 1) return html(pages.howIndex());
     if (a === 'how' && parts.length === 2) {
       const how = howBySlug(b);
-      return how ? html(pages.how(how, catalog.filter((e) => e.category === how.category))) : html(pages.notFound(), 404);
+      return how ? html(pages.how(how, catalog.filter((e) => how.categories.includes(e.category)))) : html(pages.notFound(), 404);
     }
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands: everyBrand }));

@@ -5,6 +5,12 @@ import { buildArmy, poseAt, chapterAt } from './timeline.js';
 
 // closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
 // A battle whose own shots go nearer or lower than the defaults passes its own limits.
+// How far down a label must go to sit on none of those already placed. Highest first, so a step never lands on one already passed.
+export function clearOf(placed, { x, y, w, h }) {
+  for (const q of placed.toSorted((a, b) => a.y - b.y)) if (x < q.x + q.w && x + w > q.x && y < q.y + q.h && y + h > q.y) y = q.y + q.h + 2;
+  return y;
+}
+
 export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5 }) {
   const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, PACE = [] } = battle;
   const SHOTS = shots, WHOLE = whole;
@@ -115,8 +121,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
         const bw = el.offsetWidth, bh = el.offsetHeight;
         let x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
         let y = p[1] * h - bh;
-        // Step a label down past any it would sit on.
-        for (const q of placed) if (x < q.x + q.w && x + bw > q.x && y < q.y + q.h && y + bh > q.y) y = q.y + q.h + 2;
+        y = clearOf(placed, { x, y, w: bw, h: bh });
         placed.push({ x, y, w: bw, h: bh });
         el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
       }

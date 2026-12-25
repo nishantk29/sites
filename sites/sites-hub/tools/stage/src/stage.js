@@ -9,11 +9,12 @@ import { booklet } from './booklet.js';
 import { rotor } from './rotor.js';
 import { games } from './games.js';
 import { battle } from './battle.js';
+import { phone } from './phone.js';
 import { panel } from './panel.js';
 import { clamp, smooth } from './kit.js';
 
 // data/sites.json names the thing for each site; a site without one gets a panel with its own art.
-const MAKE = { gates, train, globe, booklet, rotor, games, battle, panel };
+const MAKE = { gates, train, globe, booklet, rotor, games, battle, phone, panel };
 const GAP = 14;
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
