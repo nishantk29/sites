@@ -20,5 +20,7 @@
   { "code": "tr", "name": "Türkçe", "english": "Turkish", "dir": "ltr", "voice": "tr-TR", "font": "latin", "own": true },
   { "code": "mr", "name": "मराठी", "english": "Marathi", "dir": "ltr", "voice": "mr-IN", "font": "devanagari", "own": true },
   { "code": "te", "name": "తెలుగు", "english": "Telugu", "dir": "ltr", "voice": "te-IN", "font": "telugu", "own": true },
+  { "code": "kn", "name": "ಕನ್ನಡ", "english": "Kannada", "dir": "ltr", "voice": "kn-IN", "font": "kannada", "own": true },
+  { "code": "pa", "name": "ਪੰਜਾਬੀ", "english": "Punjabi", "dir": "ltr", "voice": "pa-IN", "font": "gurmukhi", "own": true },
   { "code": "sw", "name": "Kiswahili", "english": "Swahili", "dir": "ltr", "voice": "sw-KE", "font": "latin", "own": true }
 ]
