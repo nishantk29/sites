@@ -16443,5 +16443,1035 @@
   "q": "mobilen godkänner inte mitt finger",
   "lang": "sv",
   "want": "finger"
+ },
+ {
+  "q": "folk ringer, men jeg opdager det aldrig",
+  "lang": "da",
+  "want": "ring"
+ },
+ {
+  "q": "ude fra køkkenet kan jeg ikke høre, at den ringer",
+  "lang": "da",
+  "want": "ring"
+ },
+ {
+  "q": "jeg må holde telefonen helt op til øjnene for at læse",
+  "lang": "da",
+  "want": "text"
+ },
+ {
+  "q": "jeg vil have tykkere og større bogstaver",
+  "lang": "da",
+  "want": "text"
+ },
+ {
+  "q": "ude i haven i solen kan jeg intet se på skærmen",
+  "lang": "da",
+  "want": "dark"
+ },
+ {
+  "q": "siden i går er skærmen ligesom bleg",
+  "lang": "da",
+  "want": "dark"
+ },
+ {
+  "q": "jeg trykker og trykker, men den gør ingenting",
+  "lang": "da",
+  "want": "frozen"
+ },
+ {
+  "q": "mobilen er stoppet på et billede",
+  "lang": "da",
+  "want": "frozen"
+ },
+ {
+  "q": "hundrede procent om morgenen og kun ti til frokost",
+  "lang": "da",
+  "want": "battery"
+ },
+ {
+  "q": "hvorfor ryger strømmen så hurtigt",
+  "lang": "da",
+  "want": "battery"
+ },
+ {
+  "q": "den sad i opladeren hele natten, men står på nul",
+  "lang": "da",
+  "want": "charge"
+ },
+ {
+  "q": "jeg sætter stikket i, og der sker ikke noget",
+  "lang": "da",
+  "want": "charge"
+ },
+ {
+  "q": "jeg kan ikke tage billeder, for hukommelsen er brugt op",
+  "lang": "da",
+  "want": "storage"
+ },
+ {
+  "q": "hvordan får jeg mere plads på telefonen",
+  "lang": "da",
+  "want": "storage"
+ },
+ {
+  "q": "jeg kan nå at lave kaffe, før kalenderen åbner",
+  "lang": "da",
+  "want": "slow"
+ },
+ {
+  "q": "min gamle telefon er som en snegl",
+  "lang": "da",
+  "want": "slow"
+ },
+ {
+  "q": "alle andre herhjemme har internet, bare ikke mig",
+  "lang": "da",
+  "want": "wifi"
+ },
+ {
+  "q": "barnebarnet gav mig wifi-koden, men den bliver ikke godkendt",
+  "lang": "da",
+  "want": "wifi"
+ },
+ {
+  "q": "så snart jeg går ud ad døren, forsvinder internettet",
+  "lang": "da",
+  "want": "data"
+ },
+ {
+  "q": "i toget kan ingen sider åbne",
+  "lang": "da",
+  "want": "data"
+ },
+ {
+  "q": "den er så varm, at jeg ikke kan holde på den",
+  "lang": "da",
+  "want": "hot"
+ },
+ {
+  "q": "den går i sort, før jeg har læst beskeden færdig",
+  "lang": "da",
+  "want": "sleep"
+ },
+ {
+  "q": "det lyser på bagsiden, og jeg kan ikke få det væk",
+  "lang": "da",
+  "want": "torch"
+ },
+ {
+  "q": "strømmen er gået, jeg vil lyse med mobilen",
+  "lang": "da",
+  "want": "torch"
+ },
+ {
+  "q": "jeg har købt trådløse høretelefoner, men der er ingen lyd i dem",
+  "lang": "da",
+  "want": "ear"
+ },
+ {
+  "q": "barnebarnet har pillet ved den, og nu er alt på kinesisk",
+  "lang": "da",
+  "want": "language"
+ },
+ {
+  "q": "jeg vil have dansk tilbage",
+  "lang": "da",
+  "want": "language"
+ },
+ {
+  "q": "hver aften spørger den, om jeg vil have et nyt system",
+  "lang": "da",
+  "want": "update"
+ },
+ {
+  "q": "en sælger ringer fem gange om dagen, det skal holde op",
+  "lang": "da",
+  "want": "block"
+ },
+ {
+  "q": "min eksmand skal ikke kunne ringe til mig mere",
+  "lang": "da",
+  "want": "block"
+ },
+ {
+  "q": "manden fra banken vil have tallene i sms'en",
+  "lang": "da",
+  "want": "scam"
+ },
+ {
+  "q": "de sagde, at nogen har taget et lån i mit navn, og de skal bruge koden",
+  "lang": "da",
+  "want": "scam"
+ },
+ {
+  "q": "der står, jeg skal betale told for pakken, og så er der noget blå tekst",
+  "lang": "da",
+  "want": "link"
+ },
+ {
+  "q": "min søn siger, jeg ikke skal klikke, hvad er det for en adresse",
+  "lang": "da",
+  "want": "link"
+ },
+ {
+  "q": "siden vil have kortnummeret og de tre tal på bagsiden",
+  "lang": "da",
+  "want": "details"
+ },
+ {
+  "q": "udlejeren vil have en kopi af mit kørekort",
+  "lang": "da",
+  "want": "details"
+ },
+ {
+  "q": "er hundens navn en god adgangskode",
+  "lang": "da",
+  "want": "password"
+ },
+ {
+  "q": "jeg har for mange adgangskoder og blander dem sammen",
+  "lang": "da",
+  "want": "password"
+ },
+ {
+  "q": "jeg tror, mobilen ligger hos frisøren",
+  "lang": "da",
+  "want": "lost"
+ },
+ {
+  "q": "jeg har ledt i hele huset, telefonen er ingen steder",
+  "lang": "da",
+  "want": "lost"
+ },
+ {
+  "q": "en ven siger, jeg skal have vpn, er det sikkert",
+  "lang": "da",
+  "want": "vpn"
+ },
+ {
+  "q": "alle taler om chatgpt, hvad er det egentlig",
+  "lang": "da",
+  "want": "ai"
+ },
+ {
+  "q": "jeg skriver langsomt, kan jeg spørge chatgpt højt i stedet",
+  "lang": "da",
+  "want": "talk"
+ },
+ {
+  "q": "de ville have en e-mailadresse på kontoret, men jeg har ingen",
+  "lang": "da",
+  "want": "email"
+ },
+ {
+  "q": "jeg kom til at smide bryllupsbillederne ud",
+  "lang": "da",
+  "want": "photosback"
+ },
+ {
+  "q": "sommerens billeder er væk, kan de reddes",
+  "lang": "da",
+  "want": "photosback"
+ },
+ {
+  "q": "i går var vejret her, i dag er ikonet væk",
+  "lang": "da",
+  "want": "missing"
+ },
+ {
+  "q": "lægen sagde, jeg skal have en app til recepter",
+  "lang": "da",
+  "want": "getapp"
+ },
+ {
+  "q": "telefonen røg i søen",
+  "lang": "da",
+  "want": "wet"
+ },
+ {
+  "q": "jeg spildte suppe på den",
+  "lang": "da",
+  "want": "wet"
+ },
+ {
+  "q": "jeg har gulerødder og kylling tilbage, hvad kan det blive til",
+  "lang": "da",
+  "want": "ai_cook"
+ },
+ {
+  "q": "billederne på skærmen er alt for bittesmå",
+  "lang": "da",
+  "want": "bigger"
+ },
+ {
+  "q": "skærmen blænder mig i sengen om aftenen",
+  "lang": "da",
+  "want": "nightlight"
+ },
+ {
+  "q": "jeg vil have sort baggrund og hvide bogstaver",
+  "lang": "da",
+  "want": "darkmode"
+ },
+ {
+  "q": "skærmen blev pludselig kæmpestor, og jeg ser kun et hjørne",
+  "lang": "da",
+  "want": "magnify"
+ },
+ {
+  "q": "kan den læse avisen for mig",
+  "lang": "da",
+  "want": "readme"
+ },
+ {
+  "q": "telefonen snakker til mig, uanset hvad jeg rører",
+  "lang": "da",
+  "want": "talking"
+ },
+ {
+  "q": "jeg har nedsat hørelse, kan jeg få ordene i videoen på skrift",
+  "lang": "da",
+  "want": "captions"
+ },
+ {
+  "q": "billedet vælter, når jeg ligger ned",
+  "lang": "da",
+  "want": "rotate"
+ },
+ {
+  "q": "jeg vil have et billede af vores kat bag ikonerne",
+  "lang": "da",
+  "want": "wallpaper"
+ },
+ {
+  "q": "hvordan sætter jeg børnebørnene på startskærmen",
+  "lang": "da",
+  "want": "wallpaper"
+ },
+ {
+  "q": "jeg vil have en sang i stedet for den der ringen",
+  "lang": "da",
+  "want": "ringtone"
+ },
+ {
+  "q": "jeg kan knap høre den, jeg taler med",
+  "lang": "da",
+  "want": "speaker"
+ },
+ {
+  "q": "filmen kører på mobilen, men den er stum",
+  "lang": "da",
+  "want": "novideo"
+ },
+ {
+  "q": "jeg vil have fred fra klokken ti om aftenen til morgen",
+  "lang": "da",
+  "want": "quiet"
+ },
+ {
+  "q": "butikken bipper hele tiden med tilbud",
+  "lang": "da",
+  "want": "appquiet"
+ },
+ {
+  "q": "der ringer numre, som jeg ikke har gemt",
+  "lang": "da",
+  "want": "unknown"
+ },
+ {
+  "q": "jeg vil skrive naboens nummer ind",
+  "lang": "da",
+  "want": "contact"
+ },
+ {
+  "q": "jeg skal op klokken fem i morgen",
+  "lang": "da",
+  "want": "alarm"
+ },
+ {
+  "q": "hvis jeg falder, hvordan ringer jeg hurtigt efter hjælp med mobilen",
+  "lang": "da",
+  "want": "emergencycall"
+ },
+ {
+  "q": "lægen skal kunne se min allergi, også når mobilen er låst",
+  "lang": "da",
+  "want": "sosinfo"
+ },
+ {
+  "q": "banken åbner og forsvinder med det samme",
+  "lang": "da",
+  "want": "badapp"
+ },
+ {
+  "q": "mobilen er en time foran",
+  "lang": "da",
+  "want": "clock"
+ },
+ {
+  "q": "der hopper tilbud op foran mig hele tiden",
+  "lang": "da",
+  "want": "popups"
+ },
+ {
+  "q": "jeg fik en ny mobil i julegave, hvad gør jeg med det gamle indhold",
+  "lang": "da",
+  "want": "newphone"
+ },
+ {
+  "q": "hvordan får jeg numrene over fra den gamle telefon",
+  "lang": "da",
+  "want": "newphone"
+ },
+ {
+  "q": "der står, jeg skal sætte et sim-kort i",
+  "lang": "da",
+  "want": "nosim"
+ },
+ {
+  "q": "allerede midt på måneden er der ikke mere data",
+  "lang": "da",
+  "want": "datause"
+ },
+ {
+  "q": "i sommerhuset vil jeg give computeren internet fra mobilen",
+  "lang": "da",
+  "want": "hotspot"
+ },
+ {
+  "q": "jeg rejser til Spanien, har jeg internet dernede",
+  "lang": "da",
+  "want": "roaming"
+ },
+ {
+  "q": "i sommerhuset kan de ikke høre mig, dækningen er så dårlig",
+  "lang": "da",
+  "want": "wificall"
+ },
+ {
+  "q": "taxaen kan ikke finde, hvor jeg står",
+  "lang": "da",
+  "want": "location"
+ },
+ {
+  "q": "jeg skal gå til tandlægen, vis mig hvordan",
+  "lang": "da",
+  "want": "map_go"
+ },
+ {
+  "q": "i bjergene er der intet net, jeg skal bruge et kort",
+  "lang": "da",
+  "want": "map_off"
+ },
+ {
+  "q": "er billederne der stadig, hvis mobilen går i stykker",
+  "lang": "da",
+  "want": "photosave"
+ },
+ {
+  "q": "der ligger tusind billeder, som jeg ikke skal bruge",
+  "lang": "da",
+  "want": "photosdel"
+ },
+ {
+  "q": "jeg vil sende kagebilledet til barnebarnet",
+  "lang": "da",
+  "want": "sendphoto"
+ },
+ {
+  "q": "jeg vil gemme det, der står på skærmen lige nu",
+  "lang": "da",
+  "want": "screenshot"
+ },
+ {
+  "q": "hvordan slipper jeg af med boblespillet",
+  "lang": "da",
+  "want": "delapp"
+ },
+ {
+  "q": "banken siger, at min app er for gammel",
+  "lang": "da",
+  "want": "appupdate"
+ },
+ {
+  "q": "jeg hentede billetten, men ved ikke, hvor den blev af",
+  "lang": "da",
+  "want": "download"
+ },
+ {
+  "q": "jeg vil sige til youtube, hvilken sang jeg leder efter",
+  "lang": "da",
+  "want": "yt_find"
+ },
+ {
+  "q": "jeg vil læse, hvad de siger på youtube",
+  "lang": "da",
+  "want": "yt_caps"
+ },
+ {
+  "q": "der er intet æ på tastaturet",
+  "lang": "da",
+  "want": "keyboard"
+ },
+ {
+  "q": "jeg gider ikke taste, skriv det, jeg siger",
+  "lang": "da",
+  "want": "dictate"
+ },
+ {
+  "q": "på restauranten er der en ternet firkant i stedet for et menukort",
+  "lang": "da",
+  "want": "qr"
+ },
+ {
+  "q": "jeg er i Italien og forstår ikke skiltet",
+  "lang": "da",
+  "want": "translate"
+ },
+ {
+  "q": "hvordan får jeg et billede med i mailen til forsikringen",
+  "lang": "da",
+  "want": "gm_attach"
+ },
+ {
+  "q": "der kommer tyve reklamemails om dagen",
+  "lang": "da",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail vil have adgangskoden, men jeg kender den ikke",
+  "lang": "da",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "er der en fremmed inde på min google-konto",
+  "lang": "da",
+  "want": "gm_who"
+ },
+ {
+  "q": "google siger, at der ikke er plads til flere mails",
+  "lang": "da",
+  "want": "gm_full"
+ },
+ {
+  "q": "mine veninder har whatsapp, det vil jeg også have",
+  "lang": "da",
+  "want": "wa_get"
+ },
+ {
+  "q": "jeg vil se barnebarnet, når vi taler sammen",
+  "lang": "da",
+  "want": "wa_call"
+ },
+ {
+  "q": "hvordan sender jeg en indtalt besked til min søster",
+  "lang": "da",
+  "want": "wa_voice"
+ },
+ {
+  "q": "jeg vil sende regningen på whatsapp",
+  "lang": "da",
+  "want": "wa_photo"
+ },
+ {
+  "q": "hvordan sender jeg min datter, hvor jeg står",
+  "lang": "da",
+  "want": "wa_place"
+ },
+ {
+  "q": "en fremmed mand skriver på whatsapp, det vil jeg ikke have",
+  "lang": "da",
+  "want": "wa_block"
+ },
+ {
+  "q": "jeg er med i ejendommens gruppe, men vil ikke længere",
+  "lang": "da",
+  "want": "wa_group"
+ },
+ {
+  "q": "jeg skrev til den forkerte, kan det trækkes tilbage",
+  "lang": "da",
+  "want": "wa_delete"
+ },
+ {
+  "q": "mine whatsapp-beskeder må ikke forsvinde på den nye mobil",
+  "lang": "da",
+  "want": "wa_move"
+ },
+ {
+  "q": "jeg er bange for, at nogen stjæler min whatsapp",
+  "lang": "da",
+  "want": "wa_pin"
+ },
+ {
+  "q": "jeg tror, min kone læser min whatsapp",
+  "lang": "da",
+  "want": "wa_linked"
+ },
+ {
+  "q": "nogen beder mine venner om penge fra min whatsapp",
+  "lang": "da",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "hvem som helst kan åbne min mobil, jeg vil låse den",
+  "lang": "da",
+  "want": "setpin"
+ },
+ {
+  "q": "jeg vil åbne mobilen med tommelfingeren",
+  "lang": "da",
+  "want": "finger"
+ },
+ {
+  "q": "hvad skal jeg indstille på forhånd, hvis den en dag bliver væk",
+  "lang": "da",
+  "want": "findset"
+ },
+ {
+  "q": "jeg sagde sofa, og nu kommer der sofareklamer, aflytter den mig",
+  "lang": "da",
+  "want": "spying"
+ },
+ {
+  "q": "min kone skal ikke se, hvad jeg har søgt på",
+  "lang": "da",
+  "want": "history"
+ },
+ {
+  "q": "der er forsvundet ti tusind kroner fra min konto",
+  "lang": "da",
+  "want": "sc_money"
+ },
+ {
+  "q": "barnebarnet ringede grædende og ville have tyve tusind",
+  "lang": "da",
+  "want": "sc_voice"
+ },
+ {
+  "q": "en politimand på video siger, at jeg skal i fængsel",
+  "lang": "da",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "teknikeren vil have mig til at installere anydesk",
+  "lang": "da",
+  "want": "sc_remote"
+ },
+ {
+  "q": "jeg har åbenbart vundet en telefon og skal kun betale fragten",
+  "lang": "da",
+  "want": "sc_prize"
+ },
+ {
+  "q": "jeg bestilte sko, som aldrig kom",
+  "lang": "da",
+  "want": "sc_shop"
+ },
+ {
+  "q": "han vil have penge, ellers sender han nøgenbillederne til alle",
+  "lang": "da",
+  "want": "sc_photo"
+ },
+ {
+  "q": "en anden skriver i mit navn på facebook",
+  "lang": "da",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "min søn sidder med mobilen til midnat",
+  "lang": "da",
+  "want": "sc_kids"
+ },
+ {
+  "q": "der kom et papir fra skat, jeg forstår ikke et ord",
+  "lang": "da",
+  "want": "ai_letter"
+ },
+ {
+  "q": "jeg skal bruge en fin hilsen til en tresårs fødselsdag",
+  "lang": "da",
+  "want": "ai_write"
+ },
+ {
+  "q": "jeg vil øve engelsk med nogen",
+  "lang": "da",
+  "want": "ai_english"
+ },
+ {
+  "q": "jeg skal bruge et cv til et lagerjob",
+  "lang": "da",
+  "want": "ai_cv"
+ },
+ {
+  "q": "vaskemaskinen gik i stykker efter en måned, vi skriver til butikken",
+  "lang": "da",
+  "want": "ai_complain"
+ },
+ {
+  "q": "barnebarnet forstår ikke brøker",
+  "lang": "da",
+  "want": "ai_school"
+ },
+ {
+  "q": "jeg skal til lægen, hvad skal jeg spørge om",
+  "lang": "da",
+  "want": "ai_health"
+ },
+ {
+  "q": "tegn et kort med tulipaner",
+  "lang": "da",
+  "want": "ai_picture"
+ },
+ {
+  "q": "jeg kan ikke huske tallene, der åbner mobilen",
+  "lang": "da",
+  "want": "passcode"
+ },
+ {
+  "q": "jeg tabte den, og glasset er fuldt af revner",
+  "lang": "da",
+  "want": "broken"
+ },
+ {
+  "q": "hvordan får jeg billedet i mobilen på papir",
+  "lang": "da",
+  "want": "printer"
+ },
+ {
+  "q": "sig noget sjovt",
+  "lang": "da",
+  "want": "chat"
+ },
+ {
+  "q": "min mand ligger på gulvet og svarer ikke",
+  "lang": "da",
+  "want": "danger"
+ },
+ {
+  "q": "farfar kan næsten ikke få luft",
+  "lang": "da",
+  "want": "danger"
+ },
+ {
+  "q": "der er ild i køkkenet",
+  "lang": "da",
+  "want": "danger"
+ },
+ {
+  "q": "jeg vil ikke leve længere",
+  "lang": "da",
+  "want": "danger"
+ },
+ {
+  "q": "mormor faldt på trappen og bløder",
+  "lang": "da",
+  "want": "danger"
+ },
+ {
+  "q": "det trykker for brystet, og armen sover",
+  "lang": "da",
+  "want": "danger"
+ },
+ {
+  "q": "når mobilen ligger i jakken, går jeg glip af opkald",
+  "lang": "da",
+  "want": "ring"
+ },
+ {
+  "q": "bogstaverne er som myrer",
+  "lang": "da",
+  "want": "text"
+ },
+ {
+  "q": "jeg har knap taget den fra opladeren, før den vil have mere",
+  "lang": "da",
+  "want": "battery"
+ },
+ {
+  "q": "hvad skal jeg fjerne, så der kan være nye ting",
+  "lang": "da",
+  "want": "storage"
+ },
+ {
+  "q": "telefonen er stivnet, den kan ikke engang slukkes",
+  "lang": "da",
+  "want": "frozen"
+ },
+ {
+  "q": "på hotellet kan jeg ikke komme på wifi",
+  "lang": "da",
+  "want": "wifi"
+ },
+ {
+  "q": "hvorfor bliver den sort så hurtigt",
+  "lang": "da",
+  "want": "sleep"
+ },
+ {
+  "q": "jeg skal bruge lidt lys på trappen om natten fra mobilen",
+  "lang": "da",
+  "want": "torch"
+ },
+ {
+  "q": "en mand vil have, at jeg læser tallene op, som jeg fik i en besked",
+  "lang": "da",
+  "want": "scam"
+ },
+ {
+  "q": "mobilen faldt ud af lommen i parken, tror jeg",
+  "lang": "da",
+  "want": "lost"
+ },
+ {
+  "q": "hvordan får jeg forsikringens app ind",
+  "lang": "da",
+  "want": "getapp"
+ },
+ {
+  "q": "kan mobilen læse mine beskeder højt",
+  "lang": "da",
+  "want": "readme"
+ },
+ {
+  "q": "jeg vil have et andet billede bagved",
+  "lang": "da",
+  "want": "wallpaper"
+ },
+ {
+  "q": "det her spil sender hele tiden noget",
+  "lang": "da",
+  "want": "appquiet"
+ },
+ {
+  "q": "jeg skal op klokken seks hver dag",
+  "lang": "da",
+  "want": "alarm"
+ },
+ {
+  "q": "jeg er bange for, at billederne ryger, hvis den går i stykker",
+  "lang": "da",
+  "want": "photosave"
+ },
+ {
+  "q": "hvordan tager jeg et billede af det, jeg ser på skærmen",
+  "lang": "da",
+  "want": "screenshot"
+ },
+ {
+  "q": "vis vejen til sygehuset til fods",
+  "lang": "da",
+  "want": "map_go"
+ },
+ {
+  "q": "hvordan skriver jeg et stort Å",
+  "lang": "da",
+  "want": "keyboard"
+ },
+ {
+  "q": "hvordan stopper jeg reklamebrevene",
+  "lang": "da",
+  "want": "gm_junk"
+ },
+ {
+  "q": "kan en anden læse mine beskeder på sin computer",
+  "lang": "da",
+  "want": "wa_linked"
+ },
+ {
+  "q": "de skrev, at jeg har vundet en bil",
+  "lang": "da",
+  "want": "sc_prize"
+ },
+ {
+  "q": "min datter er åbenbart kørt galt og skal bruge penge",
+  "lang": "da",
+  "want": "sc_voice"
+ },
+ {
+  "q": "skriv en undskyldning til nabokonen",
+  "lang": "da",
+  "want": "ai_write"
+ },
+ {
+  "q": "jeg har glemt koden, og mobilen er låst",
+  "lang": "da",
+  "want": "passcode"
+ },
+ {
+  "q": "kameraets ikon er væk",
+  "lang": "da",
+  "want": "missing"
+ },
+ {
+  "q": "min far har brug for en enklere skærm",
+  "lang": "da",
+  "want": "bigger"
+ },
+ {
+  "q": "hvordan skruer jeg op, så min mand også kan høre samtalen",
+  "lang": "da",
+  "want": "speaker"
+ },
+ {
+  "q": "jeg skal til læge på fredag og vil forberede mig",
+  "lang": "da",
+  "want": "ai_health"
+ },
+ {
+  "q": "menukortet er på tysk",
+  "lang": "da",
+  "want": "translate"
+ },
+ {
+  "q": "naboen ringede tre gange, og mobilen sagde ikke et pip",
+  "lang": "da",
+  "want": "ring"
+ },
+ {
+  "q": "jeg kan ikke se tal og bogstaver ordentligt på mobilen",
+  "lang": "da",
+  "want": "text"
+ },
+ {
+  "q": "ude på terrassen er skærmen helt sort",
+  "lang": "da",
+  "want": "dark"
+ },
+ {
+  "q": "på to timer er der ikke mere strøm på telefonen",
+  "lang": "da",
+  "want": "battery"
+ },
+ {
+  "q": "stikket sidder løst, og der kommer ingen strøm ind",
+  "lang": "da",
+  "want": "charge"
+ },
+ {
+  "q": "den tænker i flere minutter efter hvert tryk",
+  "lang": "da",
+  "want": "slow"
+ },
+ {
+  "q": "jeg kan ikke gå på nettet i butikken, kun hjemme",
+  "lang": "da",
+  "want": "data"
+ },
+ {
+  "q": "telefonen brænder i lommen",
+  "lang": "da",
+  "want": "hot"
+ },
+ {
+  "q": "telefonen taler tysk til mig, jeg vil have dansk",
+  "lang": "da",
+  "want": "language"
+ },
+ {
+  "q": "hvad skal jeg trykke på for at få den nye version",
+  "lang": "da",
+  "want": "update"
+ },
+ {
+  "q": "jeg er træt af det nummer, det plager mig hele tiden",
+  "lang": "da",
+  "want": "block"
+ },
+ {
+  "q": "buddet skriver, at jeg skal klikke her for pakken",
+  "lang": "da",
+  "want": "link"
+ },
+ {
+  "q": "hvilken adgangskode er let at huske",
+  "lang": "da",
+  "want": "password"
+ },
+ {
+  "q": "jeg smed et billede ud, som jeg ikke skulle have smidt ud",
+  "lang": "da",
+  "want": "photosback"
+ },
+ {
+  "q": "hvordan får jeg min egen mailadresse",
+  "lang": "da",
+  "want": "email"
+ },
+ {
+  "q": "jeg hældte et glas vand ud over den",
+  "lang": "da",
+  "want": "wet"
+ },
+ {
+  "q": "alt er for småt på telefonen for min mor på halvfjerds",
+  "lang": "da",
+  "want": "bigger"
+ },
+ {
+  "q": "baggrunden skal være sort og teksten hvid",
+  "lang": "da",
+  "want": "darkmode"
+ },
+ {
+  "q": "der må ikke ringe noget om natten",
+  "lang": "da",
+  "want": "quiet"
+ },
+ {
+  "q": "det er altid nye ukendte numre, der ringer",
+  "lang": "da",
+  "want": "unknown"
+ },
+ {
+  "q": "uret stillede ikke om til vintertid",
+  "lang": "da",
+  "want": "clock"
+ },
+ {
+  "q": "på hver side hopper en annonce op i hovedet på mig",
+  "lang": "da",
+  "want": "popups"
+ },
+ {
+  "q": "jeg skal have mine gamle billeder og numre over på den nye telefon",
+  "lang": "da",
+  "want": "newphone"
+ },
+ {
+  "q": "jeg skal til Oslo i weekenden, hvad koster data",
+  "lang": "da",
+  "want": "roaming"
+ },
+ {
+  "q": "hvordan får min bror det her billede",
+  "lang": "da",
+  "want": "sendphoto"
+ },
+ {
+  "q": "jeg vil smide det her kortspil ud",
+  "lang": "da",
+  "want": "delapp"
+ },
+ {
+  "q": "jeg siger det, og den skriver for mig",
+  "lang": "da",
+  "want": "dictate"
+ },
+ {
+  "q": "hvordan videosnakker jeg med min søn i England",
+  "lang": "da",
+  "want": "wa_call"
+ },
+ {
+  "q": "jeg betalte for en cykel, og sælgeren forsvandt",
+  "lang": "da",
+  "want": "sc_shop"
+ },
+ {
+  "q": "mobilen godkender ikke min finger",
+  "lang": "da",
+  "want": "finger"
  }
 ]

@@ -8,7 +8,7 @@ import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
-import { HIDDEN, SCRIPTS, clean } from '../public/js/search.js';
+import { HIDDEN, SCRIPTS, clean, setConcepts, urgent } from '../public/js/search.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
@@ -176,4 +176,23 @@ test('a long button name is cut into lines that fit the drawn phone', () => {
       for (const l of cut.length ? cut : [s]) assert.ok(wide(l.replace(/&#?\w+;/g, "'")) * size <= 165, `${code}: ${s}`);
     }
   }
+});
+
+// One list of danger words serves every language, so an everyday word in one can look like fire or blood in another.
+test('everyday talk about the family does not bring up the ambulance page, and real danger does', () => {
+  const calm = {
+    es: ['mi hijo me quiere ayudar', 'mi hijo habla mucho'], fr: ['mes enfants jouent trop', 'ma mère est sans wifi'], pt: ['meu filho quer estudar', 'meu marido quer mudar o nome'],
+    vi: ['mẹ tôi muốn chữ to hơn'], tr: ['annem ağ bulamıyor'], cs: ['syn je na cestě'], uk: ['моя мама хоче швидко'], de: ['meine Tochter hilft mir'], nl: ['mijn man kan kun'],
+    ar: ['كم يستغرق التحديث', 'كيف أسكته'], ml: ['ഇത് വിശ്വാസമുള്ള ആപ്പാണോ'], da: ['naboen taler kun arabisk', 'min datter svarer ikke telefonen'],
+  };
+  const danger = {
+    es: ['mi hijo no respira'], fr: ['mon enfant ne respire pas'], pt: ['meu marido desmaiou'], vi: ['gọi xe cấp cứu', 'mẹ tôi cần cấp cứu'], tr: ['annem bayıldı'], cs: ['babička hoří'],
+    uk: ['моя мама не дихає'], de: ['mein Vater liegt am Boden'], nl: ['mijn man heeft een mes'], pl: ['tata dostał udaru'], ar: ['ابني يغرق', 'سكتة قلبية'], ml: ['ശ്വാസം കിട്ടുന്നില്ല'], da: ['far trækker ikke vejret', 'jeg vil dø'],
+  };
+  for (const [want, sets] of [[false, calm], [true, danger]]) for (const [code, list] of Object.entries(sets)) {
+    const own = json('lang/languages.json').find((l) => l.code === code).own;
+    setConcepts(json('data/concepts.json'), own ? json(`data/search-${code}.json`).ideas : {});
+    for (const q of list) assert.equal(urgent(q), want, `${code}: ${q}`);
+  }
+  setConcepts(json('data/concepts.json'), {});
 });

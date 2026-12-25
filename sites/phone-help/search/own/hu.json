@@ -1672,6 +1672,7 @@
   "loan": "kölcsön hitel tartozás adósság behajtó",
   "prize": "nyertem nyeremény nyert lottó sorsolás",
   "shop": "bolt boltban webshop webáruház vásárol rendeltem cipő áru",
-  "invest": "befektet befektetés kripto bitcoin haszon nyereség"
+  "invest": "befektet befektetés kripto bitcoin haszon nyereség",
+  "_skip": "olyan mentett elárult elavult kapott mentek mentődött"
  }
 }

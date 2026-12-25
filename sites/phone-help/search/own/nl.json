@@ -1757,6 +1757,7 @@
   "prize": "prijs gewonnen loterij",
   "shop": "winkel webwinkel kopen webshop",
   "invest": "beleggen belegging crypto investeren verdubbelen",
-  "_joined": "yes"
+  "_joined": "yes",
+  "_skip": "kun achtergrond hulppagina"
  }
 }

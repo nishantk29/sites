@@ -1316,6 +1316,7 @@
   "scheme": "beneficio aposentadoria auxilio governo",
   "true": "verdade confiavel verdadeiro",
   "price": "preco barato custa",
-  "hacked": "hacke clon invad"
+  "hacked": "hacke clon invad",
+  "_skip": "mudar"
  }
 }
