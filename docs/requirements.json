@@ -2430,6 +2430,15 @@
       "check": "scripts/design-standard-check.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-272",
+      "rule": "Glass header and footer on every site, a different kind of glass for each",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/glass.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
