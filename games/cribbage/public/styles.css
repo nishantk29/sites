@@ -240,6 +240,9 @@ body.f-std{--ft-cloth:#0F6266;--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='ht
   .screen.cb-table.ft-screen{--ft-tw:42px}
   .cb-table .cb-hand{--cb-cw:56px;--ct-flat:0;--ct-gap:-14;--ct-lift:8px}
 }
+/* a small phone: a long count stays in one row of narrower cards, so your hand and the button don't drop off */
+@media (max-height:44rem) and (max-width:47.99rem){.cb-table .cb-seq{flex-wrap:nowrap;gap:2px}.cb-table .cb-seqcard{flex:0 1 40px;min-width:0}}
+@media (max-height:36rem) and (max-width:47.99rem){.cb-table:not(.cb-show) .cb-track{max-width:13rem}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
 @font-face{font-family:"IM Fell English";src:url("/fonts/im-fell-english.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
