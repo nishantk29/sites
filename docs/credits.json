@@ -1937,21 +1937,21 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Young Serif (typeface for the headings)",
+     "name": "Shrikhand (typeface for the headings)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/noirblancrouge/YoungSerif",
+     "url": "https://fontsource.org/fonts/shrikhand",
      "files": [
-      "public/fonts/young-serif-400.woff2",
-      "public/fonts/young-serif-OFL.txt"
+      "public/fonts/shrikhand-400.woff2",
+      "public/fonts/shrikhand-OFL.txt"
      ]
     },
     {
-     "name": "Familjen Grotesk (typeface for the text)",
+     "name": "Gabarito (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+     "url": "https://fontsource.org/fonts/gabarito",
      "files": [
-      "public/fonts/familjen-grotesk-var.woff2",
-      "public/fonts/familjen-grotesk-OFL.txt"
+      "public/fonts/gabarito-var.woff2",
+      "public/fonts/gabarito-OFL.txt"
      ]
     },
     {
