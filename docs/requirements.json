@@ -1845,6 +1845,15 @@
       "check": "sites/power/test/mix-loan.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-207",
+      "rule": "Power has a searchable list of industry words in plain English, each linked to the page that shows it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/words.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

@@ -640,3 +640,19 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .spend svg{height:1.25rem}
 .spend rect{fill:var(--ink)}
 @media (min-width:900px){.dash>.mix{grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:var(--s7)}.dash>.loan{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:var(--s7)}.mix .mix__key{grid-template-columns:minmax(0,1fr);grid-column:1}.mix figcaption,.loan figcaption{grid-column:1/-1}}
+
+/* The words */
+.find{display:grid;gap:var(--s2);max-width:30rem;margin-top:var(--s3)}
+.find[hidden],.stop[hidden]{display:none}
+.find label{font-weight:600}
+.find input{height:52px;width:100%;box-sizing:border-box;padding:0 var(--s4);border:0;border-radius:0;background:#fff;color:#10201a;font:inherit}
+.find input::placeholder{color:#4a5a54;opacity:1}
+.find input:focus-visible{outline:3px solid #ffdf70;outline-offset:2px}
+.find p{margin:0;min-height:calc(var(--lh-body)*1em)}
+.words{width:100%;gap:var(--s4)}
+.words dt{margin-top:0}
+.words a{display:inline-block;padding-block:var(--s2);margin-block:calc(var(--s2)*-1)}
+.dash>.stop[hidden],.words>[hidden]{display:none}
+@media (min-width:1100px){.words{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s6)}.stop>.words{max-width:none}}
+.path+.next{margin-top:0}
+.path:has(+.next){margin-bottom:0}
