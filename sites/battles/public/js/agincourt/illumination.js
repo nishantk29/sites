@@ -38,6 +38,7 @@ void main(){
     float dif=max(dot(N,L),0.), sp=pow(max(dot(N,H),0.),46.), sh=pow(max(dot(N,H),0.),7.);
     vec3 gold=vec3(.50,.31,.09)*(.55+.55*dif)+vec3(.95,.68,.25)*sh*.55+vec3(1.,.93,.66)*sp*1.1;
     col=mix(col,gold*(.35+.65*smoothstep(.0,.45,p.r)),g); }
+  if(kind==2) col=mix(col,vec3(1.05,.70,.40),(1.-day.b)*1.55*smoothstep(.30,1.,q.y)*(1.-g)); // the evening comes up from the hills
   c=vec4(col*day,p.a); }`;
 // Single painted pieces (trees, houses, banners, crows). Each is a strip of eight slices, so that cloth can wave and trees can lean.
 const PIECE_VS = `#version 300 es
@@ -234,7 +235,7 @@ export function create(canvas, army) {
       paint.sheets([
         { kind: 0, o: [-500, -1.5, -500], u: [1000, 0, 0], v: [0, 0, 1000], n: [0, 1, 0] },
         { kind: 1, o: [-PAGE.x, 0, PAGE.top], u: [PAGE.x * 2, 0, 0], v: [0, 0, PAGE.bottom - PAGE.top], n: [0, 1, 0], ...tex.page },
-        { kind: 1, o: [-70, rise[1], H + rise[2]], u: [140, 0, 0], v: [-rise[0], -rise[1], -rise[2]], n: [0, Math.cos(up), Math.sin(up)], ...tex.sky },
+        { kind: 2, o: [-70, rise[1], H + rise[2]], u: [140, 0, 0], v: [-rise[0], -rise[1], -rise[2]], n: [0, Math.cos(up), Math.sin(up)], ...tex.sky },
       ], light);
       earth.draw(light, t);
       people(t, clock);

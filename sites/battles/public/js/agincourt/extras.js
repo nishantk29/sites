@@ -30,7 +30,7 @@ export function company(add, t, clock) {
   put('boy', 0, boy.x, boy.z, boy.yaw, { ...boy, tool: TOOL.sack, a: P.sit, b: P.sit, w: hide, small: 0.8 });
   const horse = walk(round.map(([a, x, z]) => [a + 0.7, x - (a < 80 ? 0 : 1), z]), t);
   put('beast', 0, horse.x - 2.8 * Math.sin((horse.yaw * Math.PI) / 180), horse.z + 0.7, horse.yaw, { ...horse, c: P.ride, phase: horse.phase * (STRIDE.foot / STRIDE.horse), stride: horse.stride, rider: 0, neck: 0.15 });
-  [[-15, 60, 80, 1], [-20, 54, 110, 2], [31, 58, -70, 1], [5, 61, 95, 2]].forEach(([x, z, yaw, look], i) => put('beast', look, x, z, yaw, { rider: 0, c: P.ride, neck: 0.62 + 0.3 * smooth(clamp(Math.sin(clock * 0.45 + i * 2.1) * 2)), phase: i * 0.3 }));
+  [[-17.5, 60.5, 80, 1], [-20, 54, 110, 2], [31, 58, -70, 1], [24, 61.5, 95, 2]].forEach(([x, z, yaw, look], i) => put('beast', look, x, z, yaw, { rider: 0, c: P.ride, neck: 0.62 + 0.3 * smooth(clamp(Math.sin(clock * 0.45 + i * 2.1) * 2)), phase: i * 0.3 }));
   if (t > 97) for (const [i, [look, path]] of HERALDS.entries()) {
     const w = walk(path, t, i * 0.37), stood = ramp(t, 109.5, 111.5);
     put('herald', look, w.x, w.z, w.yaw + (i % 2 ? 25 : -20) * stood, { ...w, tool: TOOL.staff, a: P.bow, b: P.bow, w: stood * (i === 1 ? 0.4 : 1), shown: ramp(t, path[0][0], path[0][0] + 1.5), mud: 0.25, sunk: 0.3 });

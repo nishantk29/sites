@@ -27,10 +27,21 @@ export function trodden(army, tables, duration) {
     }
   });
   // Soften both maps: trodden ground has no straight edges, though the men who trod it stood in ranks.
-  const soft = (src, clean) => { const out = new Float32Array(src.length), R = 3; for (let z = 0; z < TALL; z++) for (let x = 0; x < WIDE; x++) { let sum = 0, n = 0; for (let b = -R; b <= R; b += 1.5) for (let a = -R; a <= R; a += 1.5) { const px = Math.round(x + a), pz = Math.round(z + b); if (px < 0 || pz < 0 || px >= WIDE || pz >= TALL) continue; const v = src[pz * WIDE + px]; if (clean && v === Infinity) continue; sum += v; n++; } out[z * WIDE + x] = n ? sum / n : Infinity; } return out; };
+  // For the first moment, only near neighbours in time count, or a later crossing would hold back an early one.
+  const soft = (src, early) => {
+    const out = new Float32Array(src.length), R = [-3, -1, 0, 1, 3], near = [];
+    for (let z = 0; z < TALL; z++) for (let x = 0; x < WIDE; x++) {
+      near.length = 0; let least = Infinity, sum = 0, n = 0;
+      for (const b of R) for (const a of R) { const px = x + a, pz = z + b; if (px < 0 || pz < 0 || px >= WIDE || pz >= TALL) continue; const v = src[pz * WIDE + px]; near.push(v); if (v < least) least = v; }
+      for (const v of near) if (!early || v < least + 6) { sum += v; n++; }
+      out[z * WIDE + x] = least === Infinity ? Infinity : sum / n;
+    }
+    return out;
+  };
   const when = soft(first, true), heavy = soft(weight);
+  const edge = (k) => Math.min(1, Math.max(0, (Math.floor(k / WIDE) / GRAIN - 3) / 34)) ** 1.5; // lighter towards the far end of the page, where the French only stood
   const map = new Uint8Array(WIDE * TALL * 2);
-  for (let k = 0; k < WIDE * TALL; k++) { map[k * 2] = when[k] === Infinity ? 255 : Math.round((when[k] / duration) * 254); map[k * 2 + 1] = Math.round(255 * (1 - Math.exp(-heavy[k] / 12))); }
+  for (let k = 0; k < WIDE * TALL; k++) { map[k * 2] = when[k] === Infinity ? 255 : Math.round((when[k] / duration) * 254); map[k * 2 + 1] = Math.round(255 * (1 - Math.exp(-(heavy[k] / 12) * edge(k)))); }
   return { map, wide: WIDE, tall: TALL };
 }
 

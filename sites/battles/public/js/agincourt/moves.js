@@ -192,7 +192,7 @@ function ride(unit, f, m, t, tt, clock, speed, go, pose, pick) {
     m.rear = up * (0.7 + 0.3 * f.luck); m.roll = 0; m.tilt = 0; m.neck -= up * 0.35;
     m.yaw += up * f.jx * 70; m.stride *= 1 - up; m.gallop *= 1 - up; if (up > 0.2) m.state = 'rearing';
     if (t > 38.5) m.tool = TOOL.none;
-    if (f.luck < 0.5 && t > at + 1.1) m.rider = 0;
+    if (f.phase < Math.PI && t > at + 1.1) m.rider = 0;
   }
   return m;
 }

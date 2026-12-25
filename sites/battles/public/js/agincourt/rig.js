@@ -47,7 +47,7 @@ vec3 man(int j,vec3 p){
   if(j==15) return vec3(0,hipY,0)+p;
   if(j>=3&&j<=6){ int s=(j-3)%2; vec3 f=(s==0?fL:fR)+vec3(0,5,0),k=bend(socket(s),f,23.,21.,vec3(s==0?.25:-.25,0,1)); return (j<5?k:f)+p; }
   if(j==14){ float l=texelFetch(dye,ivec2(${SLOTS.length},int(i4.x)),0).z*255.; vec3 f=(fL+fR)*.5; return vec3(0,max(hipY-l*(1.-.25*step(.5,abs(lean))),l>40.?2.:-9.),f.z*.3+lean*4.)+p; }
-  vec3 l=hL,r=hR,el=bend(chest(vec3(14,30,0)),l,21.,21.,vec3(.55,-1,-.5)),er=bend(chest(vec3(-14,30,0)),r,21.,21.,vec3(-.55,-1,-.5));
+  vec3 l=hL,r=hR,el=bend(chest(vec3(14,30,0)),l,21.,21.,vec3(.3,-1,-.3)),er=bend(chest(vec3(-14,30,0)),r,21.,21.,vec3(-.3,-1,-.3));
   if(j==7) return el+p; if(j==8) return er+p; if(j==9) return l+p; if(j==10) return r+p;
   bool carries=i4.y==14.||i4.y==13.; vec3 y=j==11?w:carries?normalize(vec3(.2,.95,.3)):w; vec3 x=normalize(cross(y,vec3(.001,.3,1))),z=cross(x,y);
   if(j==11) return r+x*p.x+y*p.y+z*p.z;
