@@ -1,0 +1,41 @@
+{
+ "id": "sub:L25",
+ "story": [
+  [
+   "The name",
+   "The station takes its name from the street. Sutter Avenue honors Peter D. Sutter, who led the Democratic Party in Brooklyn. It was named after him on April 11, 1887. The station came later, in 1906.",
+   [
+    "parks",
+    "wiki"
+   ]
+  ],
+  [
+   "The lost footbridge",
+   "There used to be a second way in, at Belmont Avenue. A footbridge crossed the railroad tracks beside the station and brought people in from both sides. It was torn down in the 1980s. What is left of that entrance now holds equipment and an emergency exit.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The yellow bird",
+   "Takayo Noda filled 18 glass panels with flowers, rainbows and stars in 2007. One butterfly alone is made of more than 100 tiny pieces of glass. She even painted the thin veins on the leaves. The work is called The Habitat for the Yellow Bird.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Judge Angelo Graci Triangle",
+   "https://www.nycgovparks.org/parks/judge-angelo-graci-triangle/history"
+  ],
+  "wiki": [
+   "Wikipedia, Sutter Avenue station",
+   "https://en.wikipedia.org/wiki/Sutter_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, The Habitat for the Yellow Bird",
+   "https://mta.info/agency/arts-design/collection/the-habitat-for-the-yellow-bird"
+  ]
+ }
+}

@@ -9,7 +9,7 @@
 @media (prefers-color-scheme: dark) { :root:root:not([data-theme="light"]) { --bg: #0e1526; --surface: #151d33; --ink: #f4e6dd; --ink-2: #d9c4b8; --ink-3: #b39f95; --rule: #27324f; --hairline: #f4e6dd; --link: #f2c26c; } }
 body { position: relative; background: var(--bg); color: var(--ink); }
 .theatre .title h1 { letter-spacing: 0; }
-.theatre .lesson dt { color: #f0d9a0; }
+.theatre .lesson dt { color: #bfe0b0; }
 .theatre .lesson div:first-child dt { color: #b4cdff; }
 .theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }

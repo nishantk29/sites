@@ -1,0 +1,58 @@
+{
+ "id": "sub:106",
+ "story": [
+  [
+   "The name",
+   "The hill sits on a bed of Inwood marble, a fairly soft stone. A man named Darius Crosby came up with the name Marble Hill in 1891. Marble cut in this area was used for government buildings in the 1780s, when New York was the nation’s capital.",
+   [
+    "hood"
+   ]
+  ],
+  [
+   "Cut off by a canal",
+   "Marble Hill is part of Manhattan, but it is no longer on the island. In 1895 the Harlem River Ship Canal was cut along its south side. The old creek still ran to the north, so the neighborhood had water all around it.",
+   [
+    "parks",
+    "nyt"
+   ]
+  ],
+  [
+   "A station on an island",
+   "Trains first came here on January 14, 1907, while Marble Hill was still an island. The creek was filled in a few years later, which joined the hill to the Bronx. In 1939 the Bronx borough president tried to claim it, and failed.",
+   [
+    "wiki",
+    "parks",
+    "nyt95"
+   ]
+  ],
+  [
+   "The moving station",
+   "This was the end of the line for less than two weeks. Workers took apart the 221st Street station, moved it to 230th Street and opened it there on January 27, 1907.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "hood": [
+   "Wikipedia, Marble Hill, Manhattan",
+   "https://en.wikipedia.org/wiki/Marble_Hill,_Manhattan"
+  ],
+  "parks": [
+   "NYC Parks, Riverbend Playground history",
+   "https://www.nycgovparks.org/parks/riverbend-playground/history"
+  ],
+  "nyt": [
+   "The New York Times, Hooked on the Bronx, Legally Manhattan's, 2012",
+   "https://www.nytimes.com/2012/11/18/nyregion/attached-to-the-bronx-but-legally-in-manhattan.html"
+  ],
+  "nyt95": [
+   "The New York Times, on living in Marble Hill, 1995",
+   "http://www.nytimes.com/1995/07/23/realestate/if-your-thinking-of-living-in-marble-hill-a-bit-of-manhattan-in-the-bronx.html?pagewanted=2&src=pm"
+  ],
+  "wiki": [
+   "Wikipedia, Marble Hill-225th Street station",
+   "https://en.wikipedia.org/wiki/Marble_Hill%E2%80%93225th_Street_station"
+  ]
+ }
+}

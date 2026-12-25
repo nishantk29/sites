@@ -1,0 +1,45 @@
+{
+ "id": "sub:F31",
+ "story": [
+  [
+   "McDonald Avenue",
+   "The street under the tracks was called Gravesend Avenue when the station was built. In 1933 the city renamed it for John R. McDonald, chief clerk at a Brooklyn court. He had started there as an attendant in 1893. He died in 1932, days after swallowing a chicken bone.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Trains above and below",
+   "This elevated line opened at 3 in the morning on March 16, 1919. The old tracks on the street stayed in use. Streetcars ran on them until 1956, and freight trains shared them too, so there were trains above the avenue and trains on it.",
+   [
+    "wiki",
+    "tracks"
+   ]
+  ],
+  [
+   "Skies from everywhere",
+   "The glass panels on the platforms are full of clouds. Kambui Olujimi, who grew up in Brooklyn, made them from photographs he took around the world. The work dates from 2018 and is called Where the Sky Begins.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, McDonald Malls",
+   "https://www.nycgovparks.org/parks/greenstreet-bz02/history"
+  ],
+  "wiki": [
+   "Wikipedia, Avenue I station",
+   "https://en.wikipedia.org/wiki/Avenue_I_station"
+  ],
+  "tracks": [
+   "Tracks of New York, a history of Brooklyn’s elevated lines",
+   "https://ia801507.us.archive.org/28/items/combinepdf_201909/combinepdf.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Where the Sky Begins",
+   "https://mta.info/agency/arts-design/collection/where-sky-begins"
+  ]
+ }
+}

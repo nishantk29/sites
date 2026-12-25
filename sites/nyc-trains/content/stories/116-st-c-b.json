@@ -1,0 +1,55 @@
+{
+ "id": "sub:A16",
+ "story": [
+  [
+   "Midnight blue signs",
+   "The tile signs here are midnight blue. When the line opened in 1932, its stations were color coded. The local stops at 72nd, 86th, 96th, 110th and 116th Streets all share this blue. Farther uptown, at 135th Street, the signs turn green.",
+   [
+    "tiles",
+    "linewiki"
+   ]
+  ],
+  [
+   "No way across",
+   "You can’t switch from uptown to downtown trains here without leaving the station. Each platform has its own way in at track level, with no bridge or tunnel between them. Most stations on this line north of 59th Street let you cross.",
+   [
+    "wiki",
+    "nycsub"
+   ]
+  ],
+  [
+   "Little Senegal",
+   "The blocks of 116th Street near the station are known as Little Senegal. People from Senegal and other West African countries opened shops, bakeries and cafés here. The Senegalese Association, founded in 1989, has its home on the street.",
+   [
+    "street",
+    "map"
+   ]
+  ]
+ ],
+ "sources": {
+  "tiles": [
+   "nycsubway.org, IND Station Tile Colors",
+   "https://nycsubway.org/wiki/IND_Station_Tile_Colors"
+  ],
+  "linewiki": [
+   "Wikipedia, IND Eighth Avenue Line",
+   "https://en.wikipedia.org/wiki/IND_Eighth_Avenue_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 116th Street station (Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/116th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "nycsub": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "http://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ],
+  "street": [
+   "Wikipedia, 116th Street (Manhattan)",
+   "https://en.wikipedia.org/wiki/116th_Street_%28Manhattan%29"
+  ],
+  "map": [
+   "Lily Stevens, A Short Stop in Little Senegal, 2020",
+   "https://storymaps.arcgis.com/stories/58afde65bf92448bbb2b10aebbe1ae00"
+  ]
+ }
+}

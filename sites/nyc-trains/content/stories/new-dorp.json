@@ -1,0 +1,50 @@
+{
+ "id": "sub:S22",
+ "story": [
+  [
+   "New town, old town",
+   "Dorp is Dutch for town. The settlers had an earlier village called Oude Dorp, or Old Town, so this one became Nieuwe Dorp, or New Town. Old Town has its own stop on this line.",
+   [
+    "parks",
+    "fny"
+   ]
+  ],
+  [
+   "The house that moved",
+   "Two real estate developers, Hughes and Ross, built a station house here in 1889. It was used until the 1960s, when the street crossings on this stretch were removed. The old building was then moved to Historic Richmond Town.",
+   [
+    "hrt",
+    "wiki"
+   ]
+  ],
+  [
+   "Ivy and a rooster",
+   "Keri Sheheen’s glass and metal artwork lines the way to the elevator on the Tottenville side. It shows ivy, beach bungalows and a tall rooster, a reminder that this was farmland. Its colors recall the stained glass of the 1889 station house.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Old Town Playground history",
+   "https://php1-84.nycgovparks.org/parks/R063/history"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 2",
+   "https://forgotten-ny.com/?p=24839"
+  ],
+  "hrt": [
+   "Historic Richmond Town, New Dorp Railroad Station",
+   "https://historicrichmondtown.org/historic-houses/2018/7/25/new-dorp-railroad-stattion"
+  ],
+  "wiki": [
+   "Wikipedia, New Dorp station",
+   "https://en.wikipedia.org/wiki/New_Dorp_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Creeping On Where Time Has Been",
+   "https://www.mta.info/agency/arts-design/collection/creeping-on-where-time-has-been"
+  ]
+ }
+}

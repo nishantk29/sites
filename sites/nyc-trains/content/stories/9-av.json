@@ -1,0 +1,58 @@
+{
+ "id": "sub:B12",
+ "story": [
+  [
+   "The closed platforms",
+   "A second station lies below this one. The Culver line used it, and later a short shuttle to Ditmas Avenue. When the shuttle ended on May 11, 1975, the lower platforms closed to passengers. You can look down the old stairs from the platform.",
+   [
+    "nycsub",
+    "brennan",
+    "nyt"
+   ]
+  ],
+  [
+   "Two lines, two levels",
+   "The station opened in June 1916. For years, slow wooden trains ran downstairs on the Fifth Avenue elevated line. Many riders came upstairs to change to the faster subway to Manhattan. The Fifth Avenue line closed in 1940.",
+   [
+    "brennan"
+   ]
+  ],
+  [
+   "Crocodile Dundee",
+   "Film crews have used the empty lower level. In the movie Crocodile Dundee, it plays the part of the 59th Street subway station, which is really in Manhattan.",
+   [
+    "nycsub",
+    "nut"
+   ]
+  ],
+  [
+   "Bees at the gate",
+   "The bronze gates outside look like giant honeycombs, covered in giant bees. Christopher Russell made them in 2012. He thought the old station house, with its middle door and pointed roof, looked like a beehive with people flying in and out.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycsub": [
+   "nycsubway.org, BMT West End Line",
+   "https://www.nycsubway.org/wiki/BMT_West_End_Line"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: 9 Ave lower level",
+   "https://www.columbia.edu/~brennan/abandoned/9ave.html"
+  ],
+  "nyt": [
+   "The New York Times, Brooklyn’s Culver Shuttle Makes Festive Final Run, 1975",
+   "https://www.nytimes.com/1975/05/12/archives/brooklyns-culver-shuttle-makes-festive-final-run.html"
+  ],
+  "nut": [
+   "The SubwayNut, 9 Avenue (D)",
+   "http://www.subwaynut.com/bmt/9d/index.php"
+  ],
+  "art": [
+   "MTA Arts & Design, Bees for Sunset Park",
+   "https://mta.info/agency/arts-design/collection/bees-for-sunset-park"
+  ]
+ }
+}

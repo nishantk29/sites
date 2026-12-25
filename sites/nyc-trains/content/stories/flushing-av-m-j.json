@@ -1,0 +1,67 @@
+{
+ "id": "sub:M12",
+ "story": [
+  [
+   "Older than the subway",
+   "Trains first stopped here on June 25, 1888, sixteen years before New York had a subway. This was one of Brooklyn’s elevated railroads, built above the street called Broadway. That year it was extended from Gates Avenue to Driggs Avenue in Williamsburg.",
+   [
+    "wiki",
+    "nycsubway",
+    "loc"
+   ]
+  ],
+  [
+   "The shut stairs",
+   "The stairs to Fayette Street were closed in the 1980s because of crime. For decades, everyone had to use the busy corner of Flushing Avenue and Broadway. The Fayette Street stairs opened again on July 1, 2017, to help with crowds during work on the M line.",
+   [
+    "gothamist",
+    "wiki"
+   ]
+  ],
+  [
+   "Pfizer’s first home",
+   "The drug company Pfizer began on Flushing Avenue in 1849. Two cousins from Germany, Charles Pfizer and Charles Erhart, started it. Their first product was a medicine for worms. In 2007 the company said it would close its plant on the same site.",
+   [
+    "nyt",
+    "fny"
+   ]
+  ],
+  [
+   "Moving shapes",
+   "The colored glass is Migration, made by Robin Holder in 2006. It has 34 panels. The shapes borrow symbols from many cultures, and the artist wanted them to show people meeting and moving around.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Flushing Avenue station",
+   "https://en.wikipedia.org/wiki/Flushing_Avenue_station_(BMT_Jamaica_Line)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "https://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "loc": [
+   "Library of Congress, Today in History, October 27",
+   "https://www.loc.gov/item/today-in-history/october-27"
+  ],
+  "gothamist": [
+   "Gothamist, on the Fayette Street entrance, July 22, 2017",
+   "https://gothamist.com/news/flushing-ave-j-train-entrance-finally-reopens-after-decades-but-dont-expect-more-from-the-mta"
+  ],
+  "nyt": [
+   "The New York Times, Shutting Doors Where a Drug-Making Giant Began, 2007",
+   "https://www.nytimes.com/2007/01/23/business/23react.html"
+  ],
+  "fny": [
+   "Forgotten New York, Flushing Avenue",
+   "https://forgotten-ny.com/2014/02/flushing-avenue-2014"
+  ],
+  "art": [
+   "MTA Arts & Design, Migration",
+   "https://mta.info/agency/arts-design/collection/migration-holder-flushing"
+  ]
+ }
+}

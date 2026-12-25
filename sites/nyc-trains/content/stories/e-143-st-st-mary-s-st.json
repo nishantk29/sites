@@ -1,0 +1,47 @@
+{
+ "id": "sub:616",
+ "story": [
+  [
+   "Two names",
+   "The signs on the wall say only E. 143rd Street, the station’s first name. The street is also called St. Mary’s Street, and that was added later. St. Mary’s Park in the Bronx took its name from an Episcopal church that stood three blocks west of the park until 1959.",
+   [
+    "wiki",
+    "parks"
+   ]
+  ],
+  [
+   "The dome makers",
+   "A big iron works stood just northwest of the park. Its owner was Adrian Janes, and a hill in the park is still called Janes’ Hill. The company made the dome of the United States Capitol, which weighs 8,909,200 pounds. It also made bridges for Central Park.",
+   [
+    "parks",
+    "tclf"
+   ]
+  ],
+  [
+   "Old and new tile",
+   "The station opened in January 1919. White numbers reading 143 run along the walls on a blue background. In the 1960s the platforms were made longer to fit longer trains. That part is easy to spot, with plain light gray blocks in place of the mosaics.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, East 143rd Street-St. Mary's Street station",
+   "https://en.wikipedia.org/wiki/East_143rd_Street%E2%80%93St._Mary%27s_Street_station"
+  ],
+  "parks": [
+   "NYC Parks, St. Mary's Park history",
+   "https://www.nycgovparks.org/parks/st-marys-park/history"
+  ],
+  "tclf": [
+   "The Cultural Landscape Foundation, St. Mary's Park",
+   "https://www.tclf.org/st-marys-park"
+  ],
+  "nut": [
+   "The Subway Nut, East 143 St-St Mary's St",
+   "https://subwaynut.com/irt/e143n6/index.php"
+  ]
+ }
+}

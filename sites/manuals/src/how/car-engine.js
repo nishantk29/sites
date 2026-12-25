@@ -1,0 +1,37 @@
+export default {
+  slug: 'car-engine',
+  name: 'a car engine',
+  title: 'Car engine',
+  group: 'cars',
+  categories: ['Vehicle'],
+  label: 'A four-cylinder car engine with its near side cut away: pistons and crankshaft, valves and camshaft, spark plugs, timing chain, flywheel and oil pan.',
+  lead: 'Each cylinder burns a puff of gasoline and air, and the hot gas pushes a piston down. Four of them take turns, so something is always pushing.',
+  steps: [
+    ['Pistons', 'Each piston makes four moves. Down pulls in air and gasoline. Up squeezes them. The burn pushes it down again, and that is the only move that gives power. The last trip up pushes out the smoke.'],
+    ['Valves and camshaft', 'Two sets of small doors at the top of each cylinder: one lets air in, the other lets smoke out. Bumps on a turning shaft push them open, and springs shut them.'],
+    ['Spark plugs', 'One for each cylinder. A spark jumps the gap at its tip and lights the squeezed gas, just before the piston reaches the top.'],
+    ['Crankshaft', 'The pistons go up and down but wheels need to turn. Each rod pushes on an off-center part of this shaft, the way your leg pushes a bike pedal.'],
+    ['Timing chain', 'Ties the crankshaft to the camshaft so the valves open at the right moment. The top wheel has twice as many teeth, so it goes round once for every two turns below.'],
+    ['Flywheel', 'A heavy wheel that keeps turning between pushes and smooths them out. The starter motor turns the engine by the teeth on its rim.'],
+    ['Oil pan', 'Holds the oil. A pump sends it through a filter and on to everything that rubs. Then it drips back down here.'],
+  ],
+  wrong: 'If a warning light comes on',
+  fixes: [
+    ['Red oil light', 'Stop somewhere safe and turn the engine off. Without oil pressure the metal parts rub and can ruin the engine in minutes. Check the dipstick, and do not drive on if the light stays on.', 7],
+    ['The temperature climbs into the red', 'Pull over and turn the engine off. Never open the radiator or coolant cap while it is hot, because it can spray boiling water. Call for a tow.', 1],
+    ['The check engine light flashes', 'A cylinder is probably not firing. Ease off and have it seen to soon. A worn spark plug is a common cause.', 3],
+  ],
+  history: [
+    ['1876', 'Nikolaus Otto built the four-stroke engine that most gasoline cars still use.'],
+    ['1886', 'Carl Benz applied for a patent on a three-wheeled car on January 29. Its single cylinder made less than one horsepower.'],
+    ['1997', 'Toyota brought out the Prius, the first hybrid made in large numbers, with a gasoline engine and electric motors working together.'],
+  ],
+  others: 'A hybrid like the Camry has an engine like this one plus electric motors, and it shuts the engine off when it is not needed. A diesel has no spark plugs: it squeezes the air until it is hot enough to light the fuel. An electric car has none of these parts.',
+  sources: [
+    ['Haynes: how a car engine works', 'https://haynes.com/en-us/tips-tutorials/how-car-engine-works'],
+    ['GlobalSpec: how your car\'s engine actually works', 'https://insights.globalspec.com/article/7699/how-your-car-s-engine-actually-works'],
+    ['AAA: what to do when a car overheats', 'https://www.aaa.com/autorepair/articles/car-overheating-8-causes-and-solutions'],
+    ['Mercedes-Benz: the Benz Patent Motor Car', 'https://group.mercedes-benz.com/company/tradition/company-history/1885-1886.html'],
+    ['Engineering and Technology History Wiki: Toyota Prius', 'https://ethw.org/Milestones:Toyota_Prius,_the_World\'s_First_Mass-Produced_Hybrid_Vehicle,_1997'],
+  ],
+};

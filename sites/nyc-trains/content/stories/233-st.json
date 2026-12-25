@@ -1,0 +1,45 @@
+{
+ "id": "sub:205",
+ "story": [
+  [
+   "The old names",
+   "This road has had several names. In the old village of Wakefield it was 19th Avenue. Nearer the Hutchinson River, in Eastchester, it was Fisher’s Landing Road, after a landowner named William Fisher.",
+   [
+    "street"
+   ]
+  ],
+  [
+   "A party for the trains",
+   "The first trains stopped here at 3 p.m. on Saturday, March 31, 1917. Two other stations opened with it, at 225th Street and 238th Street. Neighbors from Wakefield, Woodlawn and nearby areas put on a celebration in a hall beside the 238th Street stop.",
+   [
+    "op"
+   ]
+  ],
+  [
+   "A glass garden",
+   "Skowmon Hastanan filled this station with colored glass in 2006. The panels show flowers, fish and leaves, and were inspired by the New York Botanical Garden nearby. Hastanan was born in Thailand and later settled in the Bronx.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "street": [
+   "Wikipedia, East 233rd Street (Bronx)",
+   "https://en.wikipedia.org/wiki/East_233rd_Street_(Bronx)"
+  ],
+  "op": [
+   "nycsubway.org, Operation of the White Plains Road Line, 1917",
+   "https://www.nycsubway.org/wiki/Operation_of_the_White_Plains_Road_Line_(1917)"
+  ],
+  "art": [
+   "MTA Arts & Design, A Secret Garden",
+   "https://mta.info/agency/arts-design/collection/a-secret-garden"
+  ],
+  "wiki": [
+   "Wikipedia, 233rd Street station",
+   "https://en.wikipedia.org/wiki/233rd_Street_station"
+  ]
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "sub:F07",
+ "story": [
+  [
+   "Two names",
+   "This station was once called Puritan Avenue. That is the name 75th Road takes inside Forest Hills Gardens, a private community that kept its own street names when Queens switched to numbers. Subway maps used the old name for years, and it lasted on some platform signs into the 1990s.",
+   [
+    "fny",
+    "dna",
+    "wiki"
+   ]
+  ],
+  [
+   "Tracks below",
+   "The station opened on December 31, 1936. Four more tracks lie directly underneath it. Two are used by trains turning around. The other two run on to the Jamaica train yard, and in 1939 they carried trains to the World’s Fair in Flushing Meadows.",
+   [
+    "wiki",
+    "nut",
+    "museum"
+   ]
+  ],
+  [
+   "A door from new neighbors",
+   "Six apartment houses went up nearby soon after the subway came. In 1938 their owners and local groups pushed the city to open one more entrance, at the southeast corner of 75th Road and Queens Boulevard. It opened that same year.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Continental Avenue, 2024",
+   "https://forgotten-ny.com/2024/07/continental-avenue"
+  ],
+  "dna": [
+   "DNAinfo, on streets with two names, 2015",
+   "https://www.dnainfo.com/new-york/20150416/forest-hills/streets-with-2-names-cause-chronic-911-problems-official-says"
+  ],
+  "wiki": [
+   "Wikipedia, 75th Avenue station",
+   "https://en.wikipedia.org/wiki/75th_Avenue_station"
+  ],
+  "nut": [
+   "The SubwayNut, 75 Avenue",
+   "https://subwaynut.com/ind/75f/index.php"
+  ],
+  "museum": [
+   "New York Transit Museum, World's Fair tour guide, 2024",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2024/04/Worlds-Fair-Tour-Guide.pdf"
+  ]
+ }
+}

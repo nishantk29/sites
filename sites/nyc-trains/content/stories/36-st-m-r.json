@@ -1,0 +1,62 @@
+{
+ "id": "sub:G20",
+ "story": [
+  [
+   "Two on one line",
+   "The R stops at two different stations called 36 St. This one is in Queens, under Northern Boulevard. The other is in Brooklyn, on Fourth Avenue. The Queens station opened on August 19, 1933.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Purple all the way",
+   "The purple tile band is a clue to where you are. The stops between Queens Plaza and Roosevelt Avenue were all given purple tiles. At Roosevelt Avenue, the next express stop, the color changes. The chart of tile colors calls the shade here “grape”.",
+   [
+    "wiki",
+    "tile"
+   ]
+  ],
+  [
+   "Where trains split",
+   "East of here the express and local tracks part. Expresses keep straight on under Northern Boulevard. Locals take the longer way, by Steinway Street and Broadway. The two sets of tracks meet again farther out in Queens.",
+   [
+    "nut",
+    "qb"
+   ]
+  ],
+  [
+   "The missing link",
+   "For years a new tunnel from Manhattan stopped short of this line. From 1994 to 2001, builders dug a 1,500-foot link that joins it just west of the station. Trains began using it full time on December 16, 2001.",
+   [
+    "fhwa",
+    "link"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 36th Street station (IND Queens Boulevard Line)",
+   "https://en.wikipedia.org/wiki/36th_Street_station_(IND_Queens_Boulevard_Line)"
+  ],
+  "tile": [
+   "nycsubway.org, IND Station Tile Colors",
+   "https://www.nycsubway.org/wiki/IND_Station_Tile_Colors"
+  ],
+  "nut": [
+   "The SubwayNut, 36 Street",
+   "https://subwaynut.com/ind/36r/index.php"
+  ],
+  "qb": [
+   "Wikipedia, IND Queens Boulevard Line",
+   "https://en.wikipedia.org/wiki/IND_Queens_Boulevard_Line"
+  ],
+  "fhwa": [
+   "Federal Highway Administration, 63rd Street-Queens Boulevard Connection",
+   "https://www.fhwa.dot.gov/Environment/air_quality/cmaq/research/advancing_mobility/03cmaq08.cfm"
+  ],
+  "link": [
+   "Wikipedia, 63rd Street lines",
+   "https://en.wikipedia.org/wiki/IND_63rd_Street_Line"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "sub:A59",
+ "story": [
+  [
+   "Hudson Street",
+   "The signs here say Hudson Street as well as 80 Street. That was the name of the street before Queens gave it a number. The station kept the old name on its signs even after it was rebuilt in 2014.",
+   [
+    "wiki",
+    "fny",
+    "fny11"
+   ]
+  ],
+  [
+   "The last of the old el",
+   "This station opened on September 25, 1915, on an elevated line that ran into Brooklyn. In April 1956 the city cut that link and joined these tracks to the A train’s tunnel. The Liberty Avenue stretch is all that is left of the old line.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Out of the tunnel",
+   "This is the first stop in Queens for A trains from Manhattan. Look west along the tracks to see trains climb out of the subway and up onto the elevated structure.",
+   [
+    "nut",
+    "nycs"
+   ]
+  ],
+  [
+   "Soar",
+   "Eighteen steel panels by Mia Pearlman line the platforms. She filled them with swirling shapes that echo the air and the sky. On sunny days they throw moving patterns on the floor. They also block the wind.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 80th Street station",
+   "https://en.wikipedia.org/wiki/80th_Street_station_(IND_Fulton_Street_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Liberty Avenue, 2021",
+   "https://forgotten-ny.com/2021/06/lost-streets-the-el-remembers"
+  ],
+  "fny11": [
+   "Forgotten New York, Woodhaven, 2011",
+   "https://forgotten-ny.com/2011/01/woodhaven-queens-to-east-williamsburg-brooklyn"
+  ],
+  "nut": [
+   "The SubwayNut, 80 Street-Hudson Street",
+   "https://subwaynut.com/ind/80_hudsona/index.php"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Fulton Street Line",
+   "https://www.nycsubway.org/wiki/IND_Fulton_Street_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Soar",
+   "https://www.mta.info/agency/arts-design/collection/soar"
+  ]
+ }
+}

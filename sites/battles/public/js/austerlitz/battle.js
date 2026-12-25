@@ -28,6 +28,16 @@ export const CHAPTERS = [
   { t: at(16), title: 'Half past four: dark', text: 'The firing stops as night comes. About 9,000 French soldiers are dead, wounded or taken. For the Allies the count is about 27,000, more than a third of them prisoners. Two days later Austria asked for peace.', focus: ['napoleon', 'hilaire', 'vandamme', 'friant', 'rivaud', 'dokhturov'] },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 41, to: 62, scale: '50 to 85',
+  says: 'You look east from the French side. The frosted glass is the mist. It clears from the top down, and two French divisions are already on the slope.',
+};
+
+// The page slows down while the mist clears.
+export const PACE = [{ t0: 43, t1: 54, rate: 0.7 }];
+
 const k = (hour, rest) => ({ t: Math.round(at(hour) * 100) / 100, ...rest });
 
 // kind picks how a figure is drawn: foot, light, guardFoot, horse, heavy, guardHorse, gun, staff. `a` is the way it faces: 0

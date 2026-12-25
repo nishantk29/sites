@@ -1,0 +1,62 @@
+{
+ "id": "sub:J23",
+ "story": [
+  [
+   "End of the line",
+   "This was the last stop on the line for more than seven years. The Brooklyn elevated reached here on December 3, 1885, when it was stretched by one station from Alabama Avenue. On May 30, 1893, the tracks went on to Cypress Hills.",
+   [
+    "wiki",
+    "norwood"
+   ]
+  ],
+  [
+   "Older than the subway",
+   "The J and Z elevated around here is the oldest stretch of raised track in the subway system. It first opened in 1885. A picture from 1969 shows the platform here still with wooden planks and old light bulbs.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The name",
+   "The Van Siclens were a Dutch farming family who settled in what is now Brooklyn in the 1600s. They spelled their name two ways, with and without a k. Old postcards of the avenue near here say Van Sicklen.",
+   [
+    "fny",
+    "cards",
+    "nyu"
+   ]
+  ],
+  [
+   "Colored windows",
+   "The glass panels on the platform block the wind. Barbara Ellmann made the 21 designs in 2007. She visited the neighborhood first, and turned its buildings and street crossings into bright patterns.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Van Siclen Avenue station (Jamaica Line)",
+   "https://en.wikipedia.org/wiki/Van_Siclen_Avenue_station_(BMT_Jamaica_Line)"
+  ],
+  "norwood": [
+   "Wikipedia, Norwood Avenue station",
+   "https://en.wikipedia.org/wiki/Norwood_Avenue_station"
+  ],
+  "fny": [
+   "Forgotten New York, Van Sicklens",
+   "https://forgotten-ny.com/2022/10/van-sicklens-of-kings-county"
+  ],
+  "cards": [
+   "Tapeshare, Van Siclen Avenue postcards",
+   "http://www.tapeshare.com/VanSiclen.html"
+  ],
+  "nyu": [
+   "NYU Special Collections, Van Siclen family papers",
+   "https://findingaids.library.nyu.edu/cbh/arc_110_van_siclen"
+  ],
+  "art": [
+   "MTA Arts & Design, The View From Here",
+   "https://mta.info/agency/arts-design/collection/the-view-from-here"
+  ]
+ }
+}

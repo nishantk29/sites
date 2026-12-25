@@ -1,0 +1,51 @@
+{
+ "id": "sub:J20",
+ "story": [
+  [
+   "The sharp turn",
+   "Just east of the platform, the tracks swing from Fulton Street onto Crescent Street in a turn of nearly 90 degrees. It is one of the tightest curves in the subway. Another follows before Cypress Hills, so trains must crawl between the two stations at 15 miles an hour or less.",
+   [
+    "dcp",
+    "amny"
+   ]
+  ],
+  [
+   "Why it bends",
+   "The line reached Crescent Street on May 30, 1893, when it carried small elevated cars 48 feet long. New steel cars were 67 feet long and much heavier, so the curve had to be eased in 1922. A plan from 1958 would have cut across the bend with new tracks. They were never built.",
+   [
+    "wiki",
+    "amny",
+    "line"
+   ]
+  ],
+  [
+   "Wheels and sun",
+   "Daru Jung Hyang Kim stood on this platform and was struck by the huge blue sky. Her glass panels from 2007 are full of circles, which stand for the sun and for train wheels. Yellow is for morning and blue is for night.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "dcp": [
+   "NYC Department of City Planning, Broadway Junction study",
+   "https://www.nyc.gov/assets/planning/download/pdf/plans/transportation/broadway_junction_pt3.pdf"
+  ],
+  "amny": [
+   "amNewYork, J train facts and figures, 2016",
+   "https://www.amny.com/nyc-transit/j-train-facts-and-figures-jamaica-line-history-1-11793012"
+  ],
+  "wiki": [
+   "Wikipedia, Crescent Street station",
+   "https://en.wikipedia.org/wiki/Crescent_Street_station_(BMT_Jamaica_Line)"
+  ],
+  "line": [
+   "nycsubway.org, Jamaica Line",
+   "http://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Wheel of Bloom-Soak up the Sun",
+   "https://mta.info/agency/arts-design/collection/wheel-of-bloom-soak-up-the-sun"
+  ]
+ }
+}

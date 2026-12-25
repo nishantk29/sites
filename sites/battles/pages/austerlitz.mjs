@@ -59,8 +59,8 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>One painted group stands for about <span id="scale">50</span> soldiers. Those lying down have been killed or wounded. Those standing apart without weapons were taken prisoner.</p>
-<p>The view starts facing north, with the French on the left. Later it turns: up the heights from the French side, and south over the ponds. Figures, houses and trees are drawn many times larger than life so you can make them out.</p>
+<p>One painted figure stands for about <span id="scale">50</span> soldiers. Those lying down have been killed or wounded. Those standing apart without weapons were taken prisoner.</p>
+<p>The view starts from the French side, looking east at the Allies coming down the heights. Later it turns north over the villages, up the heights, and south over the ponds. Figures, houses and trees are drawn many times larger than life so you can make them out.</p>
 <ul class="key">
   <li><i class="k k--french"></i><span>Blue coats: the French</span></li>
   <li><i class="k k--russian"></i><span>Green coats: the Russians</span></li>
@@ -116,13 +116,14 @@ page({
   <li><strong>The trap.</strong> Napoleon left the heights to tempt the Allies down, but he settled the final attack only the day before, and the Allies left the plateau more slowly than he expected. Later accounts make the plan look neater than it was.</li>
   <li><strong>Why the Allies lost.</strong> Weyrother was given the blame at the time. Stutterheim, who fought on the Allied side, blamed poor information about where the French were, and a plan made for an enemy who was not standing where they thought. The late fourth column mattered too.</li>
   <li><strong>The sun of Austerlitz.</strong> The sun rising over the mist became part of Napoleon’s legend. He called on it again in 1812, on the morning of Borodino. How suddenly the mist cleared, and at what minute, is our guess.</li>
-  <li><strong>Where each unit stood.</strong> The order of events is well recorded. The places between two reported moments, the lanes and the old pond shores are estimates.</li>
+  <li><strong>Where each unit stood.</strong> The order of events is well recorded. The places between two reported moments, the lanes and the old pond shores are estimates. A few guns and horsemen are drawn a little to one side, so they do not cover the foot soldiers.</li>
 </ul>
 <h2>About the art</h2>
 <ul class="points">
   <li><strong>The army’s artists.</strong> Napoleon’s army had its own artists. Surveyors of the war ministry’s map office walked the battlefields and painted them from above in watercolour, each view fixed to an hour of the day.</li>
   <li><strong>This picture.</strong> This picture is our own work in that manner. It does <em>not</em> copy any one painting.</li>
   <li><strong>The best-known paintings.</strong> The best-known <a href="https://collections.louvre.fr/en/ark:/53355/cl020212309">watercolours of Austerlitz, by Siméon Fort</a>, were made about 30 years after the battle.</li>
+  <li><strong>The glass picture.</strong> At nine o’clock the picture changes to cut and frosted glass. That is our own design too. The slope looks steeper and nearer than the real one, and one foot soldier there stands for about 85 men.</li>
   <li><strong>How to read it.</strong> It is also the winner’s way of seeing the day.</li>
 </ul>
 <h2>Sources</h2>

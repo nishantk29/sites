@@ -1,0 +1,41 @@
+{
+ "id": "sub:G34",
+ "story": [
+  [
+   "The name",
+   "Classon comes from the Dutch last name Claeson, which means “son of Claes”. It may point to Pieter Claeson Wyckoff, a well-known early Dutch settler, but nobody has proved it.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Room for another track",
+   "The station opened on July 1, 1937. Look across from the platform and you will see space between the two tracks for a third one. The city left room for it as part of a bigger subway plan that was never built.",
+   [
+    "wiki",
+    "nycsw"
+   ]
+  ],
+  [
+   "The closed half",
+   "Above the platforms is a passage as long as the station itself. Only the northern half is open to riders. The MTA plans to open part of the southern half again as it adds three elevators. That work began in August 2024.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Classon Playground",
+   "https://www.nycgovparks.org/parks/classon-playground-b293"
+  ],
+  "wiki": [
+   "Wikipedia, Classon Avenue station",
+   "https://en.wikipedia.org/wiki/Classon_Avenue_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, IND Crosstown Line",
+   "https://nycsubway.org/wiki/IND_Crosstown_Line"
+  ]
+ }
+}

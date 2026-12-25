@@ -1,0 +1,45 @@
+{
+ "id": "sub:720",
+ "story": [
+  [
+   "The name",
+   "This corner of Queens has had three names. It was Dominie’s Hook, after a Dutch minister who owned it. Then it was Bennett’s Point. A sea captain, George Hunter, married into the Bennett family, and in 1825 the land became Hunters Point.",
+   [
+    "lpc",
+    "parks"
+   ]
+  ],
+  [
+   "The street that moved on",
+   "The subway grew by one stop when this station opened on February 15, 1916. Back then the street above was Hunters Point Avenue. It is now 49th Avenue. The station kept the old name, in gold letters on the walls, with small “HP” tiles beside them.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Turnstiles in bloom",
+   "On the Manhattan-bound side, a glass mosaic by Tricia Keightley shows two big wheels that look like flowers. They are made of turnstiles. The left one uses modern turnstiles, and the right one uses the kind from 1916. The work dates from 2012.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Hunters Point Historic District report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0450.pdf"
+  ],
+  "parks": [
+   "NYC Parks, Hunter's Point South Park history",
+   "https://www.nycgovparks.org/parks/hunters-point-south-park/highlights/19770"
+  ],
+  "wiki": [
+   "Wikipedia, Hunters Point Avenue station",
+   "https://en.wikipedia.org/wiki/Hunters_Point_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Hunters Point Avenue Project",
+   "https://mta.info/agency/arts-design/collection/hunters-point-avenue-project"
+  ]
+ }
+}

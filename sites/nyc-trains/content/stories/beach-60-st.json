@@ -1,0 +1,45 @@
+{
+ "id": "sub:H07",
+ "story": [
+  [
+   "Born from a quarrel",
+   "This stop exists because of a fight. In 1892 the Long Island Rail Road fell out with Remington Vernam, the area’s developer, over who owned his station nearby. On June 27 its trains stopped calling there and began using Straiton Avenue instead. A court made the railroad go back, so Arverne had two stations.",
+   [
+    "seyfried",
+    "list"
+   ]
+  ],
+  [
+   "Fire on the bay",
+   "The tracks were lifted off the ground here in 1942. Then in 1950 fire damaged the crossing over Jamaica Bay. The city bought the line in 1955 and turned it into a subway. The first subway trains came on June 28, 1956.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The beach in glass",
+   "Simon Levenson’s painted glass blocks show people at the beach, many of them children with their mothers. On the side facing the ocean the figures are larger than life. The other side has small scenes in a long band. He made the work in 2011.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "seyfried": [
+   "Vincent Seyfried, The Long Island Rail Road, Volume 5",
+   "http://www.trainsarefun.com/lirr/Seyfried/LIRR_Volume-5_Seyfried_Queens-Borough-Library.pdf"
+  ],
+  "list": [
+   "TrainsAreFun, Long Island Rail Road station history",
+   "https://www.trainsarefun.com/lirrphotos/LIRR%20STATION%20HISTORY.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Beach 60th Street station",
+   "https://en.wikipedia.org/wiki/Beach_60th_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, The Beaches of New York City",
+   "https://mta.info/agency/arts-design/collection/beaches-of-new-york-city"
+  ]
+ }
+}

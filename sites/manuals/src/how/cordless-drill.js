@@ -1,0 +1,36 @@
+export default {
+  slug: 'cordless-drill',
+  name: 'a cordless drill',
+  title: 'Cordless drill',
+  group: 'tools',
+  categories: ['Power Tool', 'Drill', 'Cordless Drill'],
+  label: 'A cordless drill pulled apart along its shaft: bit, chuck, clutch ring, gears, motor, body with its trigger, and the battery.',
+  lead: 'The motor spins fast but is easy to stop. A set of gears trades that speed for force, and by the time it reaches the bit it can push through wood, plastic or metal.',
+  steps: [
+    ['Battery', 'A pack of lithium-ion cells that slides off to charge. More volts give more power. More amp hours let it run longer.'],
+    ['Trigger', 'Not just on and off. The further you pull, the faster the motor turns, so you can start a hole slowly and then speed up.'],
+    ['Motor', 'Coils of copper wire push against magnets and make the shaft spin. In a brushless motor a chip switches the coils in turn, so nothing rubs and wears out.'],
+    ['Gears', 'A small wheel turns three more inside a toothed ring. The bit ends up turning many times slower than the motor, with many times the force. The switch on top picks how much slower.'],
+    ['Clutch', 'The ring with numbers. When a screw is tight, the clutch slips and clicks so that it does not go too deep or snap. Turn it to the drill picture and it never slips.'],
+    ['Chuck', 'Three steel jaws in a cone. Twist the sleeve and they slide forward and close on the bit.'],
+    ['Bit', 'Only the tip cuts. The grooves that wind up the side carry the chips out of the hole.'],
+  ],
+  wrong: 'If it will not drill',
+  fixes: [
+    ['It clicks and the screw stops', 'That is the clutch doing its job. Turn the ring to a higher number, or to the drill picture for holes.', 5],
+    ['The bit slips or wobbles', 'Take the bit out, blow the dust off the jaws and put it back in straight. Tighten until you hear a few clicks.', 6],
+    ['It turns but does not cut', 'Check the arrow by the trigger, because it may be running backward. If it is not, the bit is blunt or made for something else. Masonry needs its own bit.', 7],
+  ],
+  history: [
+    ['1889', 'Arthur James Arnot and William Blanch Brain patented an electric drill in Melbourne, Australia. It was a big machine for industry.'],
+    ['1895', 'The Fein brothers of Stuttgart made one that could be carried.'],
+    ['1916', 'Black & Decker filed a patent for a drill with a pistol grip and a trigger. The idea is said to have come from a Colt handgun.'],
+    ['1961', 'Black & Decker brought out the first cordless drill. Its nickel-cadmium battery was heavy and weak next to today\'s.'],
+  ],
+  others: 'A hammer drill also shakes the bit in and out, for brick. An impact driver has no clutch ring: a weight inside knocks the bit round in quick bursts, which is better for long screws.',
+  sources: [
+    ['Pro Tool Reviews: the parts of a drill', 'https://www.protoolreviews.com/getting-know-parts-of-drill/'],
+    ['Pro Tool Reviews: history of the power drill', 'https://www.protoolreviews.com/what-is-a-drill/'],
+    ['Electrical Contractor: 100 years of the electric drill', 'https://www.ecmag.com/magazine/articles/article-detail/your-business-100-years-innovation-history-electric-drill'],
+  ],
+};

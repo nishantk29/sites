@@ -1,0 +1,41 @@
+{
+ "id": "sub:F33",
+ "story": [
+  [
+   "A 3 a.m. start",
+   "The first trains ran at 3 in the morning on March 16, 1919. That day a new elevated line opened from Ninth Avenue to Kings Highway. The New York Times said much of the land along the route was still waiting for builders.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "From el to subway",
+   "At first this was a branch of the Fifth Avenue Elevated, which closed in 1940. On October 30, 1954, a new link joined these tracks to the city’s own subway at Church Avenue. That is how subway trains from there began running to Avenue N.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Brooklyn in reflections",
+   "The glass panels on the platforms are photographs of streets near the station. Lisa Sigal shot them so that one pane of glass shows many reflections at once. Each panel is a single photograph. The work dates from 2018 and is called Push/Pull, like the words on a door.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Avenue N station",
+   "https://en.wikipedia.org/wiki/Avenue_N_station"
+  ],
+  "nyt": [
+   "The New York Times, New Rapid Transit Link in Operation, March 16, 1919",
+   "https://www.nytimes.com/1919/03/16/archives/new-rapid-transit-link-in-operation.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Push/Pull",
+   "https://mta.info/agency/arts-design/collection/push-pull"
+  ]
+ }
+}

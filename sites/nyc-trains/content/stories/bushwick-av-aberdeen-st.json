@@ -1,0 +1,55 @@
+{
+ "id": "sub:L21",
+ "story": [
+  [
+   "Opening day",
+   "This was one of seven stations that opened together on July 14, 1928. They filled the gap between Montrose Avenue and the elevated line at Broadway Junction. The first train from Union Square was packed with officials, and a band met it at Canarsie.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Tracks at two heights",
+   "Stand at the Manhattan end and compare the tracks. The Canarsie-bound one is higher. At the next station, Wilson Avenue, one track runs on top of the other, and trains are already climbing or dropping to meet it.",
+   [
+    "sec",
+    "nut"
+   ]
+  ],
+  [
+   "The mosaics",
+   "The band of tile along the walls is made of cut, glazed porcelain in browns, tans and peach. Only three stations on this line used porcelain. Squire Vickers ran the design, and his Canarsie Line mosaics were among his most ambitious.",
+   [
+    "nycs",
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, Celebrate Opening of New B.M.T. Line, July 15, 1928",
+   "https://www.nytimes.com/1928/07/15/archives/celebrate-opening-of-new-b-m-t-line-officials-and-civic-association.html"
+  ],
+  "wiki": [
+   "Wikipedia, Bushwick Avenue-Aberdeen Street station",
+   "https://en.wikipedia.org/wiki/Bushwick_Avenue%E2%80%93Aberdeen_Street_station"
+  ],
+  "sec": [
+   "Secrets of the Subway, BMT Canarsie Line",
+   "https://secretsofthesubway.com/2020/08/19/l-bmt-canarsie-line"
+  ],
+  "nut": [
+   "The SubwayNut, Bushwick Av-Aberdeen St",
+   "http://subwaynut.com/bmt/bushwick_aberdeenl/index.php"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://www.nycsubway.org/wiki/BMT_Canarsie_Line"
+  ],
+  "fny": [
+   "Forgotten New York, Bushwick-Aberdeen station",
+   "https://forgotten-ny.com/2014/11/bushwick-aberdeen-station-bushwick"
+  ]
+ }
+}

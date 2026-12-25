@@ -1,0 +1,35 @@
+export default {
+  slug: 'streaming-stick',
+  name: 'a streaming stick',
+  title: 'Streaming stick',
+  group: 'tv',
+  categories: ['Streaming device', 'Streaming player'],
+  label: 'A streaming stick with its layers lifted apart: lid, metal plate, circuit board with processor and antenna, tray with its plug and power socket, and the remote in front.',
+  lead: 'It is a small phone with no screen, plugged into a TV. A show arrives over Wi-Fi in pieces a few seconds long, and the stick unpacks each one just before you see it.',
+  steps: [
+    ['Plug', 'Goes into an HDMI socket on the TV and carries both picture and sound. It also lets the stick switch the TV on.'],
+    ['Processor', 'A show is squeezed very small to travel. This chip turns it back into full pictures, 24 to 60 of them a second. The chip beside it is memory.'],
+    ['Wi-Fi', 'The metal track that folds back and forth is the antenna. When the signal gets weak, the stick asks for smaller pieces, so the picture goes soft but does not stop.'],
+    ['Metal plate', 'Spreads the heat of the processor along the whole stick, because there is no room for a fan.'],
+    ['Power socket', 'The TV\'s plug carries the picture but not enough power. That comes in here, from a charger.'],
+    ['Remote', 'Talks to the stick by radio, so you do not have to point it. The volume buttons on many of them work by infrared, straight to the TV, and those you do have to point.'],
+  ],
+  wrong: 'If the show stops',
+  fixes: [
+    ['It keeps stopping to load', 'The Wi-Fi is weak behind the TV. Use the short HDMI extension from the box to move the stick out from behind it, or move the router closer.', 3],
+    ['It restarts or gets stuck on the logo', 'It is probably short of power. Plug it into the charger it came with, in a wall socket, not into the USB port of the TV.', 5],
+    ['The remote does nothing', 'Change the batteries. Then pair it again: on a Fire TV, hold the Home button for 10 seconds.', 6],
+  ],
+  history: [
+    ['2008', 'Roku\'s first player came out in May. It was a small box made for one thing, watching Netflix on a TV.'],
+    ['2012', 'Roku shrank the box to a stick. It worked only with certain TVs.'],
+    ['2014', 'A new Roku stick fit any TV with an HDMI socket, and Amazon brought out its own Fire TV Stick.'],
+  ],
+  others: 'A box such as the Apple TV does the same job with a faster chip and often a socket for a network cable. A smart TV has all of this built in.',
+  sources: [
+    ['HowStuffWorks: how the Roku Streaming Stick works', 'https://electronics.howstuffworks.com/gadgets/other-gadgets/roku-streaming-stick.htm'],
+    ['Cloudwards: when did Roku come out?', 'https://www.cloudwards.net/when-did-roku-come-out'],
+    ['Amazon: the first Fire TV Stick', 'https://press.aboutamazon.com/2014/10/introducing-fire-tv-stick-the-most-powerful-streaming-media-stick-just-39'],
+    ['SlashGear: common Fire TV Stick problems', 'https://www.slashgear.com/1450117/troubleshoot-amazon-fire-tv-stick-issues'],
+  ],
+};

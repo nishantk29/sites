@@ -1,0 +1,43 @@
+{
+ "id": "sub:A54",
+ "story": [
+  [
+   "Almost done in 1942",
+   "Workers began this station in 1938. By December 1942 the job was more than 99 percent complete, but the country had joined World War II and materials ran short. Work stopped. The station sat empty, without the equipment it needed to open.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Opening day",
+   "Building started again in November 1946. Trains finally called here on November 28, 1948, when the line grew by four stations, from Broadway-East New York to Euclid Avenue. The mayor and other officials toured the new stretch.",
+   [
+    "wiki",
+    "nyt"
+   ]
+  ],
+  [
+   "Different tiles",
+   "Because it was finished so late, this station and its three new neighbors do not match the older stations on the line. They got different wall tiles and fluorescent lights. Here the tile is a purplish blue, with the word Shepherd spelled out in white along the wall.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Shepherd Avenue station",
+   "https://en.wikipedia.org/wiki/Shepherd_Avenue_station"
+  ],
+  "nyt": [
+   "The New York Times, on the four new stations, November 29, 1948",
+   "https://nytimes.com/1948/11/29/archives/4-stations-opened-by-ind-in-brooklyn-mayor-and-officials-inspect.html"
+  ],
+  "nut": [
+   "The SubwayNut, Shepherd Avenue",
+   "https://subwaynut.com/ind/shepherdc/index.php"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+export default {
+  slug: 'coffee-maker',
+  name: 'a drip coffee maker',
+  title: 'Coffee maker',
+  group: 'kitchen',
+  categories: ['Coffee Maker'],
+  label: 'A drip coffee maker opened up: water tank at the back, heater dropped out of the base, the pipe that carries hot water up, the filter basket and the glass jug.',
+  lead: 'Most have no pump. The heater boils a little water in a tube, and the bubbles push the rest up to the coffee. That is the gurgling you hear.',
+  steps: [
+    ['Water tank', 'Cold water runs out through a hole in the bottom and down to the heater. A small valve lets it go only one way, so the hot water cannot come back.'],
+    ['Heater', 'A bent metal tube under the hot plate, with a heating wire beside it. One heater does two jobs. It boils the water in the tube, then keeps the jug warm. A switch turns it off and on so it does not get too hot.'],
+    ['Pipe', 'Steam bubbles rise and carry slugs of hot water up with them. An air pump lifts water in a fish tank the same way.'],
+    ['Filter basket', 'Water drips over the ground coffee and washes the flavor out. The paper holds back the grounds. Good coffee wants water between 195 and 205 °F, just under boiling.'],
+    ['Jug', 'On many machines it presses a small valve open under the basket. Lift the jug and the dripping stops, but only for a short time, or the basket will overflow.'],
+  ],
+  wrong: 'If the coffee goes wrong',
+  fixes: [
+    ['It takes much longer than it used to', 'Minerals from the water have built up in the tube. Fill the tank with half white vinegar and half water and run it with no coffee. Then run two tanks of plain water. Check your manual first.', 2],
+    ['Water and grounds spill over the top', 'The coffee may be too fine, or there is too much of it. Check for two papers stuck together, or one that has folded over. Then make sure the jug is pushed all the way in.', 4],
+    ['It is on, but no water comes up', 'Turn it off and let it cool. Look for grit in the hole at the bottom of the tank, which can jam the valve. A wooden toothpick will often free it.', 1],
+  ],
+  history: [
+    ['1908', 'Melitta Bentz of Dresden made a coffee filter from a brass cup with holes in it and blotting paper from her son\'s exercise book. She protected the idea and started a company the same year.'],
+    ['1954', 'The Wigomat, invented by Gottlob Widmann in Germany, was one of the first electric drip coffee makers.'],
+    ['1972', 'Mr. Coffee went on sale in the United States. Three years later more than a million had been sold, and drip soon replaced the percolator in most homes.'],
+  ],
+  others: 'Pod machines and espresso machines do have a pump. It pushes the water through the coffee instead of letting it drip.',
+  sources: [
+    ['HowStuffWorks: how coffee makers work', 'https://home.howstuffworks.com/coffee-maker.htm'],
+    ['iFixit: filter coffee machine, how does it work?', 'https://www.ifixit.com/Guide/2-+Filter+coffee+machine+-+How+does+it+work-/168217'],
+    ['Breville: a guide to coffee brewing temperature', 'https://www.breville.com/en-us/blog/coffee-and-espresso/a-guide-to-coffee-brewing-temperature'],
+    ['KitchenAid: descale a coffee maker', 'https://producthelp.kitchenaid.com/Countertop_Appliances/Coffee_Products/Product_Info/Coffee_Product_Cleaning_and_Care/Descale_a_Coffee_Maker'],
+    ['Seattle Coffee Gear: slow or overflowing', 'https://www.seattlecoffeegear.com/blogs/learning-center/drip-coffee-maker-slow-or-overflowing'],
+    ['German Patent Office: the invention of the coffee filter', 'https://www.dpma.de/english/our_office/publications/ingeniouswomen/110jahrekaffeefilter/index.html'],
+    ['Wikipedia: drip coffee', 'https://en.wikipedia.org/wiki/Drip_coffee'],
+    ['NPR: when Mr. Coffee was the must-have gift', 'https://www.npr.org/sections/thesalt/2016/12/16/505464932/when-mr-coffee-was-the-must-have-christmas-gift-for-java-snobs'],
+  ],
+};

@@ -1,0 +1,37 @@
+export default {
+  slug: 'receiver',
+  name: 'a stereo receiver',
+  title: 'Stereo receiver',
+  group: 'audio',
+  categories: ['Receiver', 'Amplifier', 'AV Receiver'],
+  label: 'A stereo receiver opened up: front panel with its knobs and dial pulled forward, tuner board, transformer, two tall capacitors, and the power transistors bolted to finned metal. The lid is lifted off.',
+  lead: 'It does not stretch the small signal from a record player or radio. It uses it as a pattern, and builds a big new copy out of power from the wall.',
+  steps: [
+    ['Front panel', 'The source knob picks what you hear. The volume knob lets through more or less of the small signal before it is made bigger.'],
+    ['Tuner', 'Hundreds of radio signals reach the antenna at once. This part lets one through and blocks the rest. It is what makes a receiver different from a plain amplifier.'],
+    ['Transformer', 'Two coils of wire around iron. It turns the power from the wall into the lower voltage the amplifier wants. It is the heaviest thing in the box.'],
+    ['Capacitors', 'Power from the wall comes in pulses, about 120 a second in the United States. These cans fill up on each pulse and empty in between, so the flow stays even. Without them you would hear a hum.'],
+    ['Power transistors', 'Think of a faucet that the small signal turns. As it opens and closes, a large current flows to the speakers in the same shape. They get hot, so they are bolted to metal fins.'],
+  ],
+  wrong: 'If the sound goes wrong',
+  fixes: [
+    ['It clicks off, or shows PROTECT', 'It has shut down to save itself. Unplug it and look for stray strands of speaker wire touching each other. Then take off all the wires and connect the speakers one at a time to find the bad one.', 5],
+    ['It turns off when it gets hot', 'Air has to get out of the top. Take off anything stacked on it, and give it room in the cabinet.', 5],
+    ['The volume knob crackles', 'Dust or dirt has got into the control. Turn the knob all the way back and forth a few times with the power off. If that does not help, a repair shop can clean it with contact spray.', 1],
+  ],
+  history: [
+    ['1954', 'Harman Kardon put a radio and a good amplifier in one box, the Festival D-1000. It called it the first hi-fi receiver.'],
+    ['1958', 'Its next one, the TA-230, played stereo radio. There was no stereo station to tune to, so one side came over AM and the other over FM.'],
+    ['1960s', 'As stereo records took over, the receiver became the middle of the home system, with a turntable and two speakers around it.'],
+  ],
+  others: 'Do not open the lid. The capacitors can hold a dangerous charge after it is unplugged. A home theater receiver does the same job for five speakers or more, and also passes the picture through to the TV.',
+  sources: [
+    ['HowStuffWorks: how amplifiers work', 'https://electronics.howstuffworks.com/amplifier.htm'],
+    ['Nelson Pass: the importance of the power supply', 'https://hometheaterhifi.com/volume_4_2/nelpass.html'],
+    ['Explain that Stuff: radio', 'https://explainthatstuff.com/radio.html'],
+    ['Sony: the PROTECT message', 'https://www.sony.ca/en/electronics/support/articles/00025095'],
+    ['Fender: what makes a knob crackle', 'https://www.fender.com/articles/maintenance/control-crackle-cleaning-your-pots-and-switches-can-help'],
+    ['Wikipedia: Harman Kardon', 'https://en.wikipedia.org/wiki/Harman_Kardon'],
+    ['Collectors Weekly: vintage receivers', 'https://collectorsweekly.com/electronics/receivers'],
+  ],
+};

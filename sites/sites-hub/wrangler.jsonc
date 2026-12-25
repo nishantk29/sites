@@ -4,6 +4,8 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
+  // The deployed site is public/ plus the translated pages, built into dist/ (not committed).
+  "build": { "command": "node ../../scripts/i18n/site.mjs dist" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page" },
   "routes": [{ "pattern": "sites.hatethespurs.com", "custom_domain": true }]
 }

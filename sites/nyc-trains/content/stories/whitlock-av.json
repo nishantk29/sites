@@ -1,0 +1,81 @@
+{
+ "id": "sub:612",
+ "story": [
+  [
+   "Whitlock's Folly",
+   "The name recalls Benjamin Whitlock, a rich merchant who built a mansion of a hundred rooms on Hunts Point in 1859. People called it Whitlock’s Folly. His fortune came from slave labor and collapsed in the Civil War. By 1902 the house was making way for a factory.",
+   [
+    "hood",
+    "nyt",
+    "fny"
+   ]
+  ],
+  [
+   "The ruin next door",
+   "From the platform you can see a crumbling building over the railroad tracks. It is the Westchester Avenue station, built in 1908 by Cass Gilbert, who later designed the Woolworth Building. No trains have stopped there since the 1930s. It is covered in colored terra cotta, a kind of baked clay.",
+   [
+    "loc",
+    "untapped",
+    "atlas"
+   ]
+  ],
+  [
+   "Into the tunnel",
+   "The 6 train changes here. The next stop toward Manhattan is underground, and from the south end you can watch trains climb out of the tunnel. When the station opened on May 30, 1920, it carried the line out of the ground and on toward the Bronx River.",
+   [
+    "subway",
+    "wiki"
+   ]
+  ],
+  [
+   "Windows on the river",
+   "Barbara Grygutis built five steel sculptures into the platform walls in 2010. They have places to sit and openings that frame the view. Look through them toward the Bronx River and Concrete Plant Park, where a concrete plant worked until 1987.",
+   [
+    "art",
+    "parks"
+   ]
+  ]
+ ],
+ "sources": {
+  "hood": [
+   "The Neighborhoods, Hunts Point, 2026",
+   "https://theneighborhoods.substack.com/p/hunts-point-the-bronx"
+  ],
+  "nyt": [
+   "The New York Times, Whitlock’s Folly, 1902",
+   "https://www.nytimes.com/1902/10/05/archives/whitlocks-folly-a-victim-to-father-time-bronx-boroughs-house-of.html"
+  ],
+  "fny": [
+   "Forgotten New York, Hunts Point, 2009",
+   "https://forgotten-ny.com/2009/03/hunts-point-bronx/"
+  ],
+  "loc": [
+   "Library of Congress, view from the Whitlock Avenue station",
+   "https://www.loc.gov/item/2022639652"
+  ],
+  "untapped": [
+   "Untapped New York, on the Westchester Avenue station, 2020",
+   "https://www.untappedcities.com/discover-plan-revitalize-cass-gilberts-abandoned-train-station/"
+  ],
+  "atlas": [
+   "Atlas Obscura, Westchester Avenue Station",
+   "https://www.atlasobscura.com/places/westchester-avenue-station"
+  ],
+  "subway": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://www.nycsubway.org/wiki/IRT_Pelham_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Whitlock Avenue station",
+   "https://en.wikipedia.org/wiki/Whitlock_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Bronx River View",
+   "https://mta.info/agency/arts-design/collection/bronx-river-view"
+  ],
+  "parks": [
+   "NYC Parks, Concrete Plant Park",
+   "https://www.nycgovparks.org/parks/concrete-plant-park"
+  ]
+ }
+}

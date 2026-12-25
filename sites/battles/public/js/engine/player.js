@@ -92,7 +92,9 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
         const k = moving ? 1 - Math.exp(-dt * 1.2) : 1;
         for (const key in goal) cam[key] += (goal[key] - cam[key]) * k;
       }
-      if (still.matches && !playing && !dirty) return;
+      // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden. With
+      // motion turned off it keeps asking, so that the picture underneath is right when the other one lifts.
+      if (covered() || (still.matches && !playing && !dirty)) return;
       dirty = false;
       // While the camera follows the action it also drifts a little from side to side, so the picture is never quite still.
       const drift = auto ? Math.sin(clock * 0.17) * 0.035 : 0;
@@ -101,8 +103,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
       // --picture-lift moves the view down, so that a low camera shows the sky.
       if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
-      // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden.
-      if (!covered()) scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
+      scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }
 

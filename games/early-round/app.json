@@ -1,0 +1,51 @@
+{
+  "hub": [
+    {
+      "order": 330,
+      "id": "earlyround",
+      "visible": false,
+      "kind": "game",
+      "name": "Early Round",
+      "href": "https://earlyround.hatethespurs.com",
+      "players": "1-4 players",
+      "min": 1,
+      "max": 4,
+      "situations": [
+        "on-the-go",
+        "living-room"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones"
+      ],
+      "tag": "Race your delivery cart home before the city wakes.",
+      "about": "Six delivery carts, twelve tracks and a city that wakes up as you race through it. What you carry is what you race with, and it weighs you down until you use it. Race the computer, your own best run, or up to three friends on their own phones.",
+      "color": "#2C3368",
+      "ink": "#FFF6E6",
+      "mark": "<path d=\"M9 33a15 15 0 0 1 30 0M24 33V22M24 33l-8-7M24 33l8-7M5 36h38M16 43h16M24 11V5M11 17l-5-4M37 17l5-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "earlyround.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Early Round",
+    "inspiredBy": [
+      {
+        "name": "Kart racing games",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [],
+    "note": "A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.",
+    "needsReview": false
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}

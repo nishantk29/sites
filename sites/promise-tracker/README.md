@@ -1,6 +1,6 @@
-# Upstream (was Policy Receipts)
+# City Hall Explained (was Upstream, and before that Policy Receipts)
 
-The public site is Upstream, a guide to who decides what in New York City and what the mayor's plans would take. The promise tracker described further down is kept, with its data and tests, but `src/worker.js` passes the guide to `createApp`, so its pages only forward to the guide.
+The public site is City Hall Explained, a guide to who decides what in New York City and what the mayor's plans would take. The promise tracker described further down is kept, with its data and tests, but `src/worker.js` passes the guide to `createApp`, so its pages only forward to the guide.
 
 - Words and sources: `data/guide/` (`outline.json`, `parts/`, `policies/`). `npm run build` bundles them; `test/guide.test.js` fails on a statement with no source.
 - Pages: `src/guide/render.js` writes the words and marks where the gates (`data-gate`), the land (`data-zone`) and a divided cost (`data-share`) are.

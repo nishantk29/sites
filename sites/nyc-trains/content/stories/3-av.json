@@ -1,0 +1,52 @@
+{
+ "id": "sub:L05",
+ "story": [
+  [
+   "Threes on the wall",
+   "The station opened on June 30, 1924. Its tile band has small mosaic number 3s set into it, and the signs spell out “Third Ave” in old-fashioned letters. The way out is marked in mosaic too: “To Street”.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "The platform doors",
+   "In 2017 the MTA picked this station to test platform doors, which would open only when a train was in the station. It has few of the problems that make doors hard to fit, such as curved tracks. In 2018 the $30 million went to new elevators at Sixth Avenue instead.",
+   [
+    "amny",
+    "wiki"
+   ]
+  ],
+  [
+   "Barriers instead",
+   "The MTA brought the door plan back in 2022. What riders got first was simpler. On a state list, this station has had platform barriers since November 23, 2025. These are fixed guardrails, about waist high, with gaps where people get on and off.",
+   [
+    "wiki",
+    "gov",
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Third Avenue station (BMT Canarsie Line)",
+   "https://en.wikipedia.org/wiki/Third_Avenue_station_(BMT_Canarsie_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Third Avenue (L)",
+   "http://subwaynut.com/bmt/3l/index.php"
+  ],
+  "amny": [
+   "amNewYork, on the platform door test, 2017",
+   "https://www.amny.com/nyc-transit/subway-platform-screen-doors-1-14605599"
+  ],
+  "gov": [
+   "Governor of New York, 200 Stations with Platform Barriers, 2026",
+   "https://www.governor.ny.gov/sites/default/files/2026-11/200_Stations_with_Platform_Barriers_as_of_11-19-2026.pdf"
+  ],
+  "mta": [
+   "MTA, The Policy Brief: platform barriers, 2026",
+   "https://www.mta.info/article/policy-brief-subway-platform-barriers"
+  ]
+ }
+}

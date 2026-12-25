@@ -1,0 +1,57 @@
+{
+ "id": "sub:A45",
+ "story": [
+  [
+   "Older than the subway",
+   "Elevated trains reached this corner on April 24, 1888. A second railroad, running to Brighton Beach, joined them at a new station on August 15, 1896. The C train platforms under Fulton Street came later, on April 9, 1936.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The shuttle that survived",
+   "By the 1990s the shuttle was so run down that people called it the ghost train. Community leaders fought off attempts to close it, and the line was rebuilt for $74 million. It reopened on October 18, 1999, with a new station here.",
+   [
+    "nyt",
+    "nyt98",
+    "line"
+   ]
+  ],
+  [
+   "Signs of respect",
+   "When the singer Aretha Franklin died on August 16, 2018, people put up tributes in this station because of its name. The MTA then added stickers with the word “Respect”. Franklin Street station in Manhattan got them too.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Glass by the shuttle",
+   "The artist Eric Pryor made 29 colored glass windows for the station in 1999. Look for antelope horns, which he used to show movement. There are butterflies too, and African drums beside a saxophone and trumpets.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Franklin Avenue station",
+   "https://en.wikipedia.org/wiki/Franklin_Avenue_station_(IND_Fulton_Street_Line)"
+  ],
+  "nyt": [
+   "The New York Times, In Brooklyn, It’s the Little Train That Can, 2008",
+   "https://www.nytimes.com/2008/07/24/nyregion/24shuttle.html"
+  ],
+  "nyt98": [
+   "The New York Times, 18-Month Renovation for Brooklyn Shuttle, 1998",
+   "https://www.nytimes.com/1998/07/25/nyregion/18-month-renovation-for-brooklyn-shuttle.html"
+  ],
+  "line": [
+   "Wikipedia, BMT Franklin Avenue Line",
+   "https://en.wikipedia.org/wiki/BMT_Franklin_Avenue_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Life and Continued Growth",
+   "https://mta.info/agency/arts-design/collection/life-and-continued-growth"
+  ]
+ }
+}

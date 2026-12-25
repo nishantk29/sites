@@ -1,0 +1,51 @@
+{
+ "id": "sub:614",
+ "story": [
+  [
+   "The name",
+   "Longwood Park was the country estate of Samuel B. White in the 1870s. His house, built around 1850, was put up before the streets were laid out, so it sits at an angle to them. It still stands near East 156th and Beck Streets.",
+   [
+    "fny",
+    "lpc"
+   ]
+  ],
+  [
+   "Farmland to row houses",
+   "Around 1898 a developer named George B. Johnson bought the empty White estate. He ran his real estate office from the old mansion and filled the land with row houses. The city made those blocks a historic district in 1980.",
+   [
+    "lpc",
+    "hdc"
+   ]
+  ],
+  [
+   "L for Longwood",
+   "The station opened in January 1919, and its first tiles are still on the walls. Look for the letter L, set into the border over and over. The pattern around it is made of diamonds in sea green, with darker green and blue at the edges.",
+   [
+    "wiki",
+    "nycsw"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Longwood, 2007",
+   "https://forgotten-ny.com/2007/06/longwood-bronx"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Longwood Historic District report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/1075.pdf"
+  ],
+  "hdc": [
+   "Historic Districts Council, Longwood Historic District",
+   "https://hdc.org/buildings/longwood-historic-district-and-extension"
+  ],
+  "wiki": [
+   "Wikipedia, Longwood Avenue station",
+   "https://en.wikipedia.org/wiki/Longwood_Avenue_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://nycsubway.org/wiki/IRT_Pelham_Line"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+export default {
+  slug: 'vcr',
+  name: 'a VCR',
+  title: 'VCR',
+  group: 'tv',
+  categories: ['VCR', 'Video Recorder'],
+  label: 'A video recorder with its lid off and the cassette lifted out, showing two posts that pull the tape, the tilted drum, the roller that moves the tape, the sound head, and the box with its slot and clock.',
+  lead: 'A picture holds about 500 times as much information as sound. To fit it on slow tape, the VCR spins the heads instead, and writes the picture in slanted stripes.',
+  steps: [
+    ['Cassette', 'Two reels and a long ribbon of plastic coated with magnetic powder. A flap on the front opens inside the machine so the tape can be pulled out.'],
+    ['Loading posts', 'They reach behind the tape, pull out a loop and wrap it around the drum. That is the whirring you hear before the picture comes.'],
+    ['Drum', 'It spins 30 times a second with two tiny heads on its rim. It is tilted, so each head crosses the tape at a slant and leaves one stripe. The heads move past the tape at about 25 miles an hour, while the tape creeps along at just over an inch a second.'],
+    ['Roller and pin', 'A steel pin turns at a steady speed. A rubber roller squeezes the tape against it. This is what pulls the tape. The reels only take up the slack.'],
+    ['Sound head', 'Does not move. It reads the sound from one edge of the tape. A second track along the other edge tells the machine where each stripe begins.'],
+  ],
+  wrong: 'If a tape will not play well',
+  fixes: [
+    ['A band of noise across the picture', 'The heads are not landing on the middle of the stripes. Turn the tracking control slowly until the band goes away. Tapes from another machine often need this.', 3],
+    ['The whole picture is snowy', 'Powder from old tapes has clogged the heads. Try another tape first. Then use a head cleaning cassette and follow its instructions. The heads break easily, so leave cleaning by hand to a repair shop.', 3],
+    ['It chews the tape', 'Stop it at once and do not pull on the tape. The rubber roller is probably dirty or worn smooth. Do not put in a tape you care about until it is fixed.', 4],
+  ],
+  history: [
+    ['1956', 'Ampex showed the first video recorder that worked well enough for TV stations. It cost $50,000.'],
+    ['1975', 'Sony sold the Betamax for homes. Its first tapes ran for an hour.'],
+    ['1976', 'JVC answered with VHS, which ran for two hours, long enough for a movie. VHS won.'],
+    ['2016', 'Funai of Japan, the last company still making VCRs, stopped.'],
+  ],
+  others: 'Tapes fade and stick with age. Copy the ones you care about to a computer while you still have a machine that plays them.',
+  sources: [
+    ['HowStuffWorks: how VCRs work', 'https://electronics.howstuffworks.com/vcr.htm/printable'],
+    ['IEEE Spectrum: revisiting the VCR\'s origins', 'https://spectrum.ieee.org/revisiting-the-vcrs-origins'],
+    ['Sam\'s Repair FAQ: VCR first aid', 'https://www.repairfaq.org/sam/vcrrx.htm'],
+    ['Video Preservation Website: care of machines', 'https://cool.culturalheritage.org/videopreservation/vid_guide/14/14.html'],
+    ['Fortune: the last maker of VCRs', 'https://fortune.com/2016/07/21/last-video-cassette-recorder-maker/'],
+    ['Wikipedia: videocassette recorder', 'https://en.wikipedia.org/wiki/VCR'],
+  ],
+};

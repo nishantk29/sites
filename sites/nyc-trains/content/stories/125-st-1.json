@@ -1,0 +1,59 @@
+{
+ "id": "sub:116",
+ "story": [
+  [
+   "Why it is up here",
+   "The street dips into a deep valley here, but the trains stay almost level. When the first subway was planned, engineers found that a tunnel under the valley would need steep slopes. So they carried the tracks across on a viaduct, from 122nd Street to 135th Street.",
+   [
+    "wiki",
+    "lpc",
+    "fny"
+   ]
+  ],
+  [
+   "The steel arch",
+   "A great steel arch, 54 feet high, carries the station over 125th Street. The streets cross at an angle, and ordinary columns would have stood in the way. The arch and the rest of the viaduct became a city landmark in 1981.",
+   [
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Cheers from the hills",
+   "On October 27, 1904, the first subway train came out of the tunnel into the sunlight here. People had packed the hillsides to see it, and they cheered. Everywhere else on the trip, the train had been out of sight.",
+   [
+    "nyt04"
+   ]
+  ],
+  [
+   "Manhattan Street",
+   "This stop opened as Manhattan Street. The street and the station both changed to 125th Street in 1921, after local business leaders asked for it. It was also an early place to ride an escalator. The first ones came down in the middle of Broadway.",
+   [
+    "wiki",
+    "nyt03"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 125th Street station",
+   "https://en.wikipedia.org/wiki/125th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, IRT Broadway Line Viaduct, 1981",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1094.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, 125th Street Broadway station",
+   "https://forgotten-ny.com/2018/05/125th-street-broadway-station-manhattanville"
+  ],
+  "nyt04": [
+   "The New York Times, 1904-2004, That First Day, 2004",
+   "http://www.nytimes.com/2004/03/28/nyregion/1904-2004-that-first-day-pomp-and-then-the-populace.html"
+  ],
+  "nyt03": [
+   "The New York Times, 125th St. Viaduct, October 26, 2003",
+   "https://www.nytimes.com/2003/10/26/realestate/streetscapes-broadway-between-122nd-135th-streets-125th-st-viaduct-architecture.html"
+  ]
+ }
+}

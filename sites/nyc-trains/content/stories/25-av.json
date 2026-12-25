@@ -1,0 +1,45 @@
+{
+ "id": "sub:B22",
+ "story": [
+  [
+   "End of the line",
+   "For almost a year, this was the last stop. The line reached 25th Avenue on July 29, 1916, and went on to Coney Island on July 21, 1917. Before that, a railroad started in 1862 ran to Coney Island along the ground.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A famous chase",
+   "In the 1971 movie The French Connection, a detective in a car chases a train along the elevated line. At 25th Avenue he jumps out and runs up the stairs to the platform. The train speeds past without stopping, and he has to run back down to the car.",
+   [
+    "film",
+    "sub"
+   ]
+  ],
+  [
+   "Lands of glass",
+   "Amy Cheng made four pictures in colored glass for the platforms in 2012. They show lands and skies from her imagination. Cheng is an immigrant herself, and she feels close to the neighborhoods along the D, where people come from many countries.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 25th Avenue station",
+   "https://en.wikipedia.org/wiki/25th_Avenue_station"
+  ],
+  "film": [
+   "NYC in Film, The French Connection (1971)",
+   "https://nycinfilm.com/2026/01/28/the-french-connection-1971"
+  ],
+  "sub": [
+   "nycsubway.org, BMT West End Line",
+   "https://www.nycsubway.org/wiki/BMT_West_End_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Rediscovery",
+   "https://mta.info/agency/arts-design/collection/rediscovery"
+  ]
+ }
+}

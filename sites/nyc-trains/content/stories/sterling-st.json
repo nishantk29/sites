@@ -1,0 +1,46 @@
+{
+ "id": "sub:242",
+ "story": [
+  [
+   "The name",
+   "Sterling Street is named for William Alexander, an American general in the Revolution who called himself Lord Stirling. At the Battle of Brooklyn he led about 400 Maryland soldiers against a British force of 2,000. The spelling later changed from Stirling to Sterling.",
+   [
+    "fny",
+    "name"
+   ]
+  ],
+  [
+   "Two kinds of tile",
+   "The station opened on August 23, 1920. Its first walls have brown signs that say “Sterling St.” with a blue and brown border. The platforms were made longer in the 1960s, and the walls there are plainer, with the name spelled out as “Sterling Street”.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Student pictures",
+   "Four large frames of drawings and paintings hang on the level above the platforms. They are student art, but the usual guides to subway art do not say who made them or what the work is called.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Windsor Terrace to Lefferts Gardens, 2025",
+   "https://forgotten-ny.com/2025/08/windsor-terrace-to-lefferts-gardens"
+  ],
+  "name": [
+   "Brooklyn By Name, Leonard Benardo and Jennifer Weiss",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "wiki": [
+   "Wikipedia, Sterling Street station",
+   "https://en.wikipedia.org/wiki/Sterling_Street_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+export default {
+  slug: 'video-doorbell',
+  name: 'a video doorbell',
+  title: 'Video doorbell',
+  group: 'smarthome',
+  categories: ['Video doorbell', 'Security camera'],
+  label: 'A video doorbell in layers: the front, a board with the camera, night lights, motion sensor, button, speaker and microphone, then the battery and the wall plate with two wires.',
+  lead: 'It is a small camera with a button on it. When someone rings or walks up, it wakes, films them and sends the picture to your phone over Wi-Fi.',
+  steps: [
+    ['Camera', 'A very wide lens, so it can see a face and a parcel on the mat at once. That is why straight lines near the edge look bent.'],
+    ['Night lights', 'Small lamps that shine infrared, a color people cannot see but the camera can. Night pictures are black and white because infrared has no colors to show.'],
+    ['Motion sensor', 'Feels heat, not movement. The ribbed cover splits the view into zones, and a warm body crossing from one to the next sets it off. Then the camera wakes. Some models watch the picture instead.'],
+    ['Button', 'A plain switch. It rings your phone, and on many models the old chime indoors too. The ring of light shows people where to press.'],
+    ['Speaker and microphone', 'Let you talk to the person at the door from anywhere. They take turns, or cancel each other out, so that it does not howl.'],
+    ['Battery', 'Lasts for months because the camera is asleep most of the day. Every visit and every passing car uses some of it.'],
+    ['Wires', 'Many homes have two thin wires from the old doorbell. They carry a low voltage, usually 16 to 24 volts, which keeps the battery topped up or replaces it.'],
+  ],
+  wrong: 'If it misses people',
+  fixes: [
+    ['It drops offline', 'The Wi-Fi is probably weak at the door. Move the router closer or add an extender. Most doorbells only use the 2.4 GHz band, so check that it is switched on.', 5],
+    ['The night picture is foggy', 'Its own lights are bouncing back. Wipe the lens, clear away cobwebs, and look for a wall or gutter close beside it.', 2],
+    ['It goes off all day', 'Draw smaller motion zones in the app, or turn the sensitivity down. Leave the street out.', 3],
+  ],
+  history: [
+    ['1966', 'Marie Van Brittan Brown, a nurse in Queens, New York, designed a camera that looked out through peepholes in her door, with a screen, a microphone and a button to unlock it.'],
+    ['1969', 'She and her husband Albert were granted the patent. Later inventors have cited it dozens of times.'],
+    ['2013', 'Doorbot, made by a small team in a Los Angeles garage, started to ship. A year later it was renamed Ring.'],
+  ],
+  others: 'A security camera is the same thing without the button. Those that plug in can record all day, while those on batteries only film when something moves.',
+  sources: [
+    ['Reolink: how doorbell cameras work', 'https://reolink.com/blog/how-do-doorbell-cameras-work/'],
+    ['Adafruit: how heat motion sensors work', 'https://learn.adafruit.com/pir-passive-infrared-proximity-motion-sensor/how-pirs-work?view=all'],
+    ['Digital Trends: doorbell troubleshooting', 'https://www.digitaltrends.com/home/video-doorbell-troubleshooting/'],
+    ['Axis: infrared reflections in cameras', 'https://whitepapers.axis.com/en-us/ir-reflections-in-dome-cameras'],
+    ['Lemelson-MIT: Marie Van Brittan Brown', 'https://lemelson.mit.edu/resources/marie-van-brittan-brown'],
+    ['Ring: the history behind Ring', 'https://ring.com/blog/about-ring/scrappy-dedicated-humbled-proud-and-excited-the-history-behind-ring'],
+  ],
+};

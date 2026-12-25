@@ -3,7 +3,7 @@ export default {
   name: 'a pair of headphones',
   title: 'Headphones',
   group: 'audio',
-  categories: ['Headphones'],
+  categories: ['Headphones', 'Earbuds'],
   label: 'Wireless headphones with one ear cup pulled apart: cushion, thin diaphragm, wire coil, magnet, circuit board, battery and the outer shell with its microphones.',
   lead: 'Each side is a tiny loudspeaker. A magnet shakes a thin skin back and forth, the skin shakes the air, and your ear hears music. These also listen to the room and cancel its noise.',
   steps: [

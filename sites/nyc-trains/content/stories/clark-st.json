@@ -1,0 +1,58 @@
+{
+ "id": "sub:231",
+ "story": [
+  [
+   "The name",
+   "Captain William Clark was a ship’s captain. His ropewalk stood near here, west of Henry Street. It was a long, narrow, roofed path where workers twisted fiber into rope for sailing ships. Clark Street was only a line on maps in 1825 and became a real street in the early 1830s.",
+   [
+    "bha",
+    "heights"
+   ]
+  ],
+  [
+   "Under the hotel",
+   "The station opened on April 15, 1919, with a new tunnel to Manhattan. It is so deep that riders have always used elevators, which come up inside the old Hotel St. George. That was once the largest hotel in the city, with a saltwater swimming pool and a ballroom.",
+   [
+    "wiki",
+    "hotel"
+   ]
+  ],
+  [
+   "Sailors kept out",
+   "In 1924 neighbors complained about sailors using the station at night to reach the Brooklyn Navy Yard. A rear admiral put guards outside. From 6 p.m. to 6 a.m., they stopped sailors from going in.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Ships and shapes",
+   "Mosaics on the platform walls show sailing ships and docks, for the harbor nearby. The passage to the elevators has a patterned floor by Ray Ring, called Clark Street Passage, from 1987. It uses only circles, squares and triangles on black, turned in different ways.",
+   [
+    "wiki",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "bha": [
+   "Brooklyn Heights Association, self-guided tour",
+   "https://thebha.org/wp-content/uploads/2025/06/SelfGuidedTour.pdf"
+  ],
+  "heights": [
+   "Wikipedia, Brooklyn Heights street names",
+   "https://en.wikipedia.org/wiki/Brooklyn_Heights"
+  ],
+  "wiki": [
+   "Wikipedia, Clark Street station",
+   "https://en.wikipedia.org/wiki/Clark_Street_station"
+  ],
+  "hotel": [
+   "Wikipedia, Hotel St. George",
+   "https://en.wikipedia.org/wiki/Hotel_St._George"
+  ],
+  "art": [
+   "MTA Arts & Design, Clark Street Passage",
+   "https://mta.info/agency/arts-design/collection/clark-street-passage"
+  ]
+ }
+}

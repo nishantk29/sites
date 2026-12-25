@@ -1,0 +1,71 @@
+{
+ "id": "sub:R08",
+ "story": [
+  [
+   "Dutch Kills",
+   "“Kill” is an old Dutch word for a little stream. Dutch settlers made their homes beside one here in the 1640s, and it still flows into Newtown Creek. The neighborhood took the name, but for a century the station did not.",
+   [
+    "parks",
+    "civic"
+   ]
+  ],
+  [
+   "Goodbye, Beebe",
+   "The station opened in 1917 as Beebe Avenue. The Beebes had lived nearby, and one was a Wall Street banker. Their street later became 39th Avenue, but the signs kept both names. In January 2019 Dutch Kills took Beebe’s place, after neighbors had asked for 10 years.",
+   [
+    "fny",
+    "oem",
+    "qns",
+    "gaz"
+   ]
+  ],
+  [
+   "Trimmed platforms",
+   "At first the Astoria line belonged to a company called the Interborough. In 1949 workers cut back the edges of the platforms so that a different type of train could fit. Those trains began running on October 17.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A place in color",
+   "Sarah Morris made the bright glass walls on the platforms in 2018. The sharp shapes are based on the station’s own GPS location. The work is called Hellion Equilibrium, and it can be seen from the street too.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Dutch Kills Playground historical sign",
+   "https://www.nycgovparks.org/parks/dutch-kills-playground/history"
+  ],
+  "civic": [
+   "Dutch Kills Civic Association, history",
+   "http://dutchkillscivic.com/history"
+  ],
+  "fny": [
+   "Forgotten New York, Lost Subway Station Names of Astoria, 2019",
+   "https://forgotten-ny.com/2019/02/lost-subway-station-names-of-astoria"
+  ],
+  "oem": [
+   "New York City Emergency Management, GIS Day 2014 poster",
+   "https://www.nyc.gov/assets/em/downloads/pdf/gis_day_2014.pdf"
+  ],
+  "qns": [
+   "QNS, A Long Island City train station receives a brand-new name, 2019",
+   "https://qns.com/2019/01/to-the-surprise-of-everyone-a-long-island-city-train-station-receives-a-brand-new-name"
+  ],
+  "gaz": [
+   "Queens Gazette, 39th Ave. Train Station To Be Co-Named Dutch Kills, 2019",
+   "https://www.qgazette.com/articles/39th-ave-train-station-to-be-co-named-dutch-kills"
+  ],
+  "wiki": [
+   "Wikipedia, 39th Avenue station (BMT Astoria Line)",
+   "https://en.wikipedia.org/wiki/39th_Avenue_station_(BMT_Astoria_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Hellion Equilibrium",
+   "https://mta.info/agency/arts-design/collection/hellion-equilibrium"
+  ]
+ }
+}
