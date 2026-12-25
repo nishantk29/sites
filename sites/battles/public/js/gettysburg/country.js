@@ -2,7 +2,7 @@
 // Angle, log breastworks on Culp's Hill, the boulders of Little Round Top and Devil's Den, gravestones on Cemetery Hill, barns,
 // wagons behind the Union line. All of it is dressing placed by hand on real ground; none of it is in UNITS.
 import { rng, poseAt, place } from '../engine/timeline.js';
-import { ROADS } from './ways.js';
+import { ROADS, LANES } from './ways.js';
 import { WHEAT, ORCHARDS, BUILDINGS, at, heightAt, inside } from './land.js';
 import { GROW } from './paint.js';
 
@@ -21,11 +21,14 @@ export function buildProps() {
     quad([b[0] - nx, b[1], b[2] - nz], [a[0] - nx, a[1], a[2] - nz], [a[0] - nx, a[1] + r * 2, a[2] - nz], [b[0] - nx, b[1] + r * 2, b[2] - nz], [-nx / r, 0.2, -nz / r], col);
     quad([a[0] + nx, a[1] + r * 2, a[2] + nz], [b[0] + nx, b[1] + r * 2, b[2] + nz], [b[0] - nx, b[1] + r * 2, b[2] - nz], [a[0] - nx, a[1] + r * 2, a[2] - nz], [0, 1, 0], col);
   };
-  // A stone: eight faces round six corners, each pushed in or out a little, shaded as if round.
+  // A stone: four corners at the ground, each pushed in or out a little, a shoulder with twice as many, and a flattish top, shaded as if round.
   const rock = (x, z, r, col, squat = 0.7) => {
     const y = heightAt(x, z), k = () => 0.75 + rand() * 0.5, turn = rand() * 6.3, c = Math.cos(turn), s = Math.sin(turn);
-    const P = [[k(), 0, 0], [0, 0, k()], [-k(), 0, 0], [0, 0, -k()]].map(([a, , b]) => [x + (a * c - b * s) * r, y - r * 0.1, z + (a * s + b * c) * r]), top = [x + (rand() - 0.5) * r * 0.4, y + r * squat * k(), z + (rand() - 0.5) * r * 0.4];
-    for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], m = [(a[0] + b[0]) / 2 - x, r * 0.5, (a[2] + b[2]) / 2 - z], l = Math.hypot(...m); tri(a, top, b, m.map((q) => q / l), col); }
+    const P = [[k(), 0, 0], [0, 0, k()], [-k(), 0, 0], [0, 0, -k()]].map(([a, , b]) => [x + (a * c - b * s) * r, y - r * 0.1, z + (a * s + b * c) * r]), top = [x + (rand() - 0.5) * r * 0.4, y + r * squat * k() * 0.86, z + (rand() - 0.5) * r * 0.4], n = 7;
+    const ring = (wide, up) => Array.from({ length: n }, (_, i) => { const u = (i / n) * 4, a = P[u | 0], b = P[((u | 0) + 1) % 4], q = u % 1, round = 1 + 0.35 * q * (1 - q) * 4; return [x + (a[0] + (b[0] - a[0]) * q - x) * wide * round, y + (top[1] - y) * up - r * 0.1 * (1 - up), z + (a[2] + (b[2] - a[2]) * q - z) * wide * round]; });
+    const low = ring(0.92, 0), mid = ring(0.96, 0.45), high = ring(0.62, 0.9);
+    const corner = (p) => { const nx = p[0] - x, ny = p[1] - y - r * 0.05, nz = p[2] - z, l = Math.hypot(nx, ny, nz) || 1; v.push(p[0], p[1], p[2], nx / l, ny / l, nz / l, col[0], col[1], col[2]); };
+    for (let i = 0; i < n; i++) { const e = (i + 1) % n; for (const p of [low[i], mid[i], mid[e], low[i], mid[e], low[e], mid[i], high[i], high[e], mid[i], high[e], mid[e], high[i], top, high[e]]) corner(p); }
   };
   // A boulder: rings of corners from the ground to a flattish top, each pushed in or out, shaded as one rounded mass. Few and large.
   const boulder = (x, z, r, squat = 0.75) => {
@@ -110,16 +113,22 @@ export const SCENERY = (() => {
 
 // Where the reader stands for a while, and so where the grass is drawn blade by blade: [x, z, reach].
 const STANDS = [[-26, -41, 17], [-21, -37, 12], [8, -46, 13], [10, -15, 11], [12.5, -8, 12], [1, 10, 15], [-8, 11, 15], [-16.5, 13, 13], [-13.5, 41, 12], [-9, 45, 10], [-1.5, 52.5, 10], [28, -4, 10], [27.6, 4.6, 10], [-14, -33, 14]];
+// Nothing grows in the wheel tracks: the stretches of road and lane that come near one stand, and whether a place is clear of them.
+const TRACKS = [...ROADS, ...LANES].flatMap((w) => Array.from({ length: w.length / 2 - 1 }, (_, i) => w.slice(i * 2, i * 2 + 4)));
+const gap = ([ax, az, bx, bz], x, z) => { const dx = bx - ax, dz = bz - az, u = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(ax + dx * u - x, az + dz * u - z); };
 /** Standing wheat, a patch of corn, and tufts of grass and weeds where the camera comes down: the drawings' twelve numbers each. */
 export function buildGrowth() {
   const out = [], rand = rng(41), clear = (x, z) => BUILDINGS.every((b) => Math.hypot(b[0] - x, b[1] - z) > 1.2);
-  const put = (x, z, size, cell, tone) => out.push(x, heightAt(x, z), z, size, cell, rand() < 0.5 ? 1 : -1, 1, 0.02, tone, tone, tone * (0.94 + rand() * 0.1), 2);
+  const put = (x, z, size, cell, tone) => out.push(x, heightAt(x, z), z, size, cell, rand() < 0.5 ? 1 : -1, 1, cell === GROW.wheat || cell === GROW.corn ? 0.01 : 0.02, tone, tone, tone * (0.94 + rand() * 0.1), 2);
   const xs = WHEAT.map((p) => p[0]), zs = WHEAT.map((p) => p[1]);
   for (let z = Math.min(...zs); z < Math.max(...zs); z += 0.15) for (let x = Math.min(...xs); x < Math.max(...xs); x += 0.2) { const px = x + (rand() - 0.5) * 0.14, pz = z + (rand() - 0.5) * 0.1; if (inside(WHEAT, px, pz)) put(px, pz, 0.5 + rand() * 0.1, GROW.wheat, 0.92 + rand() * 0.16); }
   for (let z = -37.4; z < -33.6; z += 0.24) for (let x = -34; x < -30.6; x += 0.3) put(x + (rand() - 0.5) * 0.06, z, 0.62 + rand() * 0.1, GROW.corn, 0.9 + rand() * 0.2);
-  for (const [cx, cz, reach] of STANDS) for (let i = 0, n = reach * reach * 3.4; i < n; i++) {
-    const a = rand() * 6.283, q = Math.sqrt(rand()) * reach, x = cx + Math.cos(a) * q, z = cz + Math.sin(a) * q, pick = rand();
-    if (!inside(WHEAT, x, z) && clear(x, z)) put(x, z, pick < 0.07 ? 0.55 + rand() * 0.25 : 0.22 + rand() * 0.2, pick < 0.07 ? GROW.scrub : pick < 0.3 ? GROW.weed : GROW.grass, 0.95 + rand() * 0.2);
+  for (const [cx, cz, reach] of STANDS) {
+    const tracks = TRACKS.filter((s) => gap(s, cx, cz) < reach + 1);
+    for (let i = 0, n = reach * reach * 6; i < n; i++) {
+      const a = rand() * 6.283, q = Math.sqrt(rand()) * reach, x = cx + Math.cos(a) * q, z = cz + Math.sin(a) * q, pick = rand();
+      if (!inside(WHEAT, x, z) && clear(x, z) && tracks.every((s) => gap(s, x, z) > 0.52)) put(x, z, pick < 0.07 ? 0.55 + rand() * 0.25 : 0.22 + rand() * 0.2, pick < 0.07 ? GROW.scrub : pick < 0.3 ? GROW.weed : GROW.grass, 0.95 + rand() * 0.2);
+    }
   }
   return new Float32Array(out);
 }
