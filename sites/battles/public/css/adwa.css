@@ -17,6 +17,8 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .theatre .lesson div:first-child dt { color: #fff4e2; }
 .theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
-.tag { border-bottom-color: #8fd68f; }
-.tag--italy { border-bottom-color: #8fb0ff; }
+/* Names are written into the picture on strips of its own cream, as the painters wrote theirs: white words were lost in
+   the gun smoke. The lower edge says which side. */
+.theatre .tag { background: #fbf1dc; color: #1b1512; text-shadow: none; border: 2px solid #1b1512; border-bottom: 5px solid #2f7d46; padding: 0 var(--s2); }
+.theatre .tag--italy { border-bottom-color: #2458a8; }
 .k--shamma { background: #f4ecd8; } .k--khaki { background: #cdb98a; } .k--tarbush { background: #b8291f; }

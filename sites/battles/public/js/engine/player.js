@@ -4,14 +4,15 @@ import { view, project } from './camera.js';
 import { buildArmy, poseAt, chapterAt } from './timeline.js';
 
 // closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
-// A battle whose own shots go nearer or lower than the defaults passes its own limits.
+// A battle whose own shots go nearer or lower than the defaults passes its own limits. `keen` is how quickly the camera closes
+// on its shot; a battle that works out every frame of its own camera (glide.js) passes a high number.
 // How far down a label must go to sit on none of those already placed. Highest first, so a step never lands on one already passed.
 export function clearOf(placed, { x, y, w, h }) {
   for (const q of placed.toSorted((a, b) => a.y - b.y)) if (x < q.x + q.w && x + w > q.x && y < q.y + q.h && y + h > q.y) y = q.y + q.h + 2;
   return y;
 }
 
-export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5 }) {
+export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5, keen = 1.2 }) {
   const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, PACE = [] } = battle;
   const SHOTS = shots, WHOLE = whole;
   // How fast battle time runs: 1, or slower inside a battle's slow moments ({ t0, t1, rate }), eased in and out so it never lurches.
@@ -89,7 +90,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       }
       if (auto) {
         const goal = shotAt(chapterAt(CHAPTERS, t));
-        const k = moving ? 1 - Math.exp(-dt * 1.2) : 1;
+        const k = moving ? 1 - Math.exp(-dt * keen) : 1;
         for (const key in goal) cam[key] += (goal[key] - cam[key]) * k;
       }
       // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden. With
@@ -114,7 +115,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       for (const { u, el } of tags) {
         const pose = poseAt(u.keys, t);
         const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
+        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], scene.nameHeight ? scene.nameHeight(u, pose.x + u.tag[0], pose.z + u.tag[1]) : 3, pose.z + u.tag[1]);
         const shown = p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97;
         el.hidden = !shown;
         if (!shown) continue;

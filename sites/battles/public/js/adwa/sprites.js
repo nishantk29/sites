@@ -42,9 +42,10 @@ export function cells(captions) {
   return out;
 }
 
-export function paintSheet(canvas, captions, font) {
-  canvas.width = SHEET.w; canvas.height = SHEET.h;
-  const c = canvas.getContext('2d');
+/** Paints the sheet. `fine` is how many pixels one unit of the drawing gets: the men are seen from close by. */
+export function paintSheet(canvas, captions, font, fine = 1) {
+  canvas.width = SHEET.w * fine; canvas.height = SHEET.h * fine;
+  const c = canvas.getContext('2d'); c.scale(fine, fine);
   c.clearRect(0, 0, SHEET.w, SHEET.h);
   c.lineJoin = 'round'; c.lineCap = 'round';
 
@@ -335,7 +336,7 @@ export function paintSheet(canvas, captions, font) {
   const arc = (r, colour) => { c.beginPath(); c.ellipse(256, 316, r, r * 1.2, 0, Math.PI, 0); c.closePath(); fill(colour, 4); };
   arc(250, RED); arc(228, YELLOW); arc(206, GREEN); arc(184, '#f2e6c4');
   c.save(); c.beginPath(); c.ellipse(256, 316, 182, 218, 0, Math.PI, 0); c.clip();
-  c.translate(356, 38); c.scale(-1.5, 1.5);
+  c.translate(334, 88); c.scale(-1.23, 1.23);
   // Halo, flying cloak, then the white horse and its rider, facing east.
   oval(65, 42, 27, 27, YELLOW, 3); c.beginPath(); c.arc(65, 42, 21, 0, Math.PI * 2); line(1.6, RED);
   c.beginPath(); c.moveTo(80, 70); c.quadraticCurveTo(118, 56, 138, 84); c.quadraticCurveTo(112, 84, 100, 104); c.lineTo(84, 110); c.closePath(); fill(RED);
