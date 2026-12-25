@@ -5,7 +5,7 @@ export { night };
 
 /** The canvas is wider than the still: it covers the stage, so a die can roll away from the others. */
 export async function play(stage, still) {
-  await document.fonts?.load('800 130px Geist').catch(() => {});
+  await document.fonts?.load('800 130px Rubik').catch(() => {});
   const canvas = document.createElement('canvas'), table = night(canvas), { game, side } = table;
   let last = 0, running = false, hold = null, seen = false;
 

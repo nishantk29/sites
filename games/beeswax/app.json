@@ -37,7 +37,9 @@
         "kind": "game"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Sniglet (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/sniglet", "files": ["games/beeswax/public/fonts/sniglet.woff2"]}
+    ],
     "note": "A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.",
     "needsReview": false
   },

@@ -8,7 +8,8 @@
 //     (a site may put its own link before "Credits" in that row, as Manuals does with Settings: then that link must sit on the edge)
 //   - the header's last icon (help), the footer's "Made by hatethespurs" right, or the content's rightmost edge differs from its right
 //     (a text page is one reading column: only its left edge and "never wider than the container" are checked)
-//   - the home link is under 44px tall, or the title face differs between apps
+//   - the home link is under 44px tall
+//   - a game's header name is not in that game's own title face, or its size or weight differs between games
 // The left/right edges must also be the same container in every app at one width (so the hub, a game and a site line up).
 // Env: PW_DIR (folder with playwright installed), SHOTS=/dir (a screenshot per page), ALIGN_TOL (px, default 1), SHARD=i/n.
 import fs from 'node:fs';
@@ -53,7 +54,9 @@ export function measure() {
   return {
     hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
-    titleFace: ts && `${ts.fontFamily.split(',')[0]} ${ts.fontSize} ${ts.fontWeight}`,
+    titleSize: ts && `${ts.fontSize} ${ts.fontWeight}`,
+    titleFace: ts && ts.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
+    displayFace: ts && ts.getPropertyValue('--f-display-font').split(',')[0].replace(/["']/g, '').trim(),
     helpHref: [...document.querySelectorAll('.f-header-help, .nk-top__icon-link')].at(-1)?.getAttribute('href') ?? null, // in the menu when there is one, so not filtered by sight credHref: cred && cred.getAttribute('href'),
   };
 }
@@ -130,14 +133,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         rows.push(`${app} ${name} ${w}`);
         if (!sameness(app)) continue;
         (seen[w] ??= {})[`${app} ${name}`] = `${m.hin.l.toFixed(1)}..${m.hin.r.toFixed(1)}`;
-        if (name === 'home' && w === 1280) (seen.tile ??= {})[app] = m.titleFace;
+        if (name === 'home' && w === 1280 && m.titleSize) {
+          (seen.tile ??= {})[app] = m.titleSize;
+          // each game has its own title face (Nishant, 2026-12-25): the name in the bar is set in it
+          if (m.titleFace !== m.displayFace) { failures++; rep.fail(`${app} ${name}`, `the header name is in ${m.titleFace}, not the game's title face ${m.displayFace}`, cmd(app)); }
+        }
       }
     } finally { server.stop(); }
   }
   await browser.close();
   // one container in every app: all pages at one width share the same edges
   for (const w of WIDTHS) { const vals = new Set(Object.values(seen[w] || {})); if (vals.size > 1) { failures++; rep.fail(`every app at ${w}px`, `apps disagree on the header container: ${JSON.stringify(Object.entries(seen[w]).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); } }
-  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; rep.fail('every app, title', `the title face differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); }
+  if (new Set(Object.values(seen.tile || {})).size > 1) { failures++; rep.fail('every app, title', `the header name's size or weight differs between apps: ${JSON.stringify(Object.entries(seen.tile).reduce((a, [k, v]) => ((a[v] ??= []).push(k), a), {}))}`, 'PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs'); }
   rep.done(`${rows.length} pages measured in WebKit.`);
   console.log(`${rows.length} pages measured in WebKit; ${failures ? failures + ' problem(s)' : 'header, content and footer share one left and one right edge everywhere'}`);
   process.exit(failures ? 1 : 0);

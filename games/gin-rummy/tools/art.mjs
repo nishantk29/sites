@@ -8,10 +8,10 @@ const stage = createRequire(at('../../../sites/sites-hub/tools/stage/package.jso
 const { build } = stage('esbuild');
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 const js = (await build({ entryPoints: [at('./art-scene.js')], bundle: true, write: false, format: 'iife', nodePaths: [at('../../../sites/sites-hub/tools/stage/node_modules')] })).outputFiles[0].text;
-const font = fs.readFileSync(at('../public/fonts/geist-var.woff2')).toString('base64');
+const font = fs.readFileSync(at('../public/fonts/rubik-var.woff2')).toString('base64');
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const tab = await browser.newPage();
-await tab.setContent(`<style>@font-face{font-family:Geist;src:url(data:font/woff2;base64,${font});font-weight:100 900}</style><canvas></canvas>`);
+await tab.setContent(`<style>@font-face{font-family:Rubik;src:url(data:font/woff2;base64,${font});font-weight:100 900}</style><canvas></canvas>`);
 await tab.addScriptTag({ content: js });
 const url = await tab.evaluate(() => window.shoot());
 fs.mkdirSync(at('../public/art'), { recursive: true });

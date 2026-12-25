@@ -1,13 +1,13 @@
 # Beeswax design
 
 Uses the Game Night family kit (`packages/game-kit`) and the games' table look (`public/table.css`). Do not edit
-`public/family.css` or the Geist font here; run `npm run sync-kit`.
+`public/family.css` or the Rubik font here; run `npm run sync-kit`.
 
 | Variable | Value |
 | --- | --- |
 | `--f-accent` | `#5FB58C` |
 | `--f-on-accent` | `#1B1A17` |
-| `--f-display-font` | Geist |
+| `--f-display-font` | Rubik |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
 | `--f-band` | `#143B33`, museum green: the top, the foot and the wall the front picture hangs on |
 
@@ -37,3 +37,7 @@ goes back to sharp and stays there.
 ## Motion
 The museum is the game, so it moves for as long as it is being played. With reduced motion there are fewer sparks and no
 shaking or blinking.
+
+## Title face (2026-12-25)
+
+Titles use Sniglet, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

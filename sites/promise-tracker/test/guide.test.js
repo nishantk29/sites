@@ -116,7 +116,7 @@ describe('city guide', () => {
 describe('the gates explain themselves', () => {
   it('says what the river and the gates are before drawing them, and names every gate and where it ends', async () => {
     const html = await (await get('/')).text();
-    expect(html).toContain('<h1>Who has to say yes?</h1>');
+    expect(html).toContain('<h1>Who has to say\u00a0yes?</h1>');
     expect(html).toContain('Each red gate is someone who has to agree');
     expect(html).toContain('<b>Your street</b>');
     // The compass is out of the gate drawing, below the plans and the pages.

@@ -41,7 +41,9 @@
         "kind": "rules"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "IM Fell English (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/im-fell-english", "files": ["games/cribbage/public/fonts/im-fell-english.woff2"]}
+    ],
     "note": "Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   "template": {

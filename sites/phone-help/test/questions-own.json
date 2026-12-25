@@ -5348,5 +5348,435 @@
   "q": "నాకు ఒక జోక్ చెప్పు",
   "lang": "te",
   "want": "chat"
+ },
+ {
+  "q": "watu wananipigia lakini sisikii mlio wowote",
+  "lang": "sw",
+  "want": "ring"
+ },
+ {
+  "q": "macho yangu mabovu herufi hazisomeki",
+  "lang": "sw",
+  "want": "text"
+ },
+ {
+  "q": "sioni kitu nikiwa juani mwanga hafifu",
+  "lang": "sw",
+  "want": "dark"
+ },
+ {
+  "q": "naibonyeza bonyeza lakini imeganda tu",
+  "lang": "sw",
+  "want": "frozen"
+ },
+ {
+  "q": "asubuhi asilimia mia ikifika saa sita nusu imekwisha",
+  "lang": "sw",
+  "want": "battery"
+ },
+ {
+  "q": "nimechomeka tangu asubuhi na bado asilimia ile ile",
+  "lang": "sw",
+  "want": "charge"
+ },
+ {
+  "q": "inakataa kuhifadhi picha inasema nafasi imejaa",
+  "lang": "sw",
+  "want": "storage"
+ },
+ {
+  "q": "nikigusa kitu nasubiri dakika nzima",
+  "lang": "sw",
+  "want": "slow"
+ },
+ {
+  "q": "nyumbani ruta inawaka lakini simu haishiki mtandao",
+  "lang": "sw",
+  "want": "wifi"
+ },
+ {
+  "q": "nina bando lakini nikitoka nje hakuna mtandao",
+  "lang": "sw",
+  "want": "data"
+ },
+ {
+  "q": "imechemka mpaka siwezi kuishika",
+  "lang": "sw",
+  "want": "hot"
+ },
+ {
+  "q": "nikisoma kioo kinajizima kabla sijamaliza",
+  "lang": "sw",
+  "want": "sleep"
+ },
+ {
+  "q": "umeme umekatika nataka mwanga wa simu",
+  "lang": "sw",
+  "want": "torch"
+ },
+ {
+  "q": "headphone zangu mpya za bluetooth hazisikiki",
+  "lang": "sw",
+  "want": "ear"
+ },
+ {
+  "q": "mjukuu ameweka Kichina sielewi kitu",
+  "lang": "sw",
+  "want": "language"
+ },
+ {
+  "q": "kila siku inaniuliza niweke toleo jipya",
+  "lang": "sw",
+  "want": "update"
+ },
+ {
+  "q": "jamaa huyu ananisumbua kila siku sitaki anipigie",
+  "lang": "sw",
+  "want": "block"
+ },
+ {
+  "q": "amejifanya wa mpesa anataka namba nilizotumiwa",
+  "lang": "sw",
+  "want": "scam"
+ },
+ {
+  "q": "sms inasema nibofye hapa kupokea mzigo wangu",
+  "lang": "sw",
+  "want": "link"
+ },
+ {
+  "q": "naweza kumpa mtu namba za nyuma ya kadi",
+  "lang": "sw",
+  "want": "details"
+ },
+ {
+  "q": "natumia mwaka niliozaliwa kila mahali ni salama",
+  "lang": "sw",
+  "want": "password"
+ },
+ {
+  "q": "nimeisahau kwenye daladala",
+  "lang": "sw",
+  "want": "lost"
+ },
+ {
+  "q": "rafiki kaniambia niweke vpn ni salama kweli",
+  "lang": "sw",
+  "want": "vpn"
+ },
+ {
+  "q": "watoto wanaongelea chatgpt hiyo ni kitu gani",
+  "lang": "sw",
+  "want": "ai"
+ },
+ {
+  "q": "sipendi kuandika nataka kuongea na gemini",
+  "lang": "sw",
+  "want": "talk"
+ },
+ {
+  "q": "wanataka barua pepe kazini na sina",
+  "lang": "sw",
+  "want": "email"
+ },
+ {
+  "q": "nimefuta picha za harusi kwa makosa",
+  "lang": "sw",
+  "want": "photosback"
+ },
+ {
+  "q": "ile alama ya benki haionekani tena",
+  "lang": "sw",
+  "want": "missing"
+ },
+ {
+  "q": "kila kitu kiwe kikubwa siyo maandishi tu",
+  "lang": "sw",
+  "want": "bigger"
+ },
+ {
+  "q": "kitandani mwanga unanichoma macho",
+  "lang": "sw",
+  "want": "nightlight"
+ },
+ {
+  "q": "naomba simu inisomee ujumbe sioni vizuri",
+  "lang": "sw",
+  "want": "readme"
+ },
+ {
+  "q": "kila nikigusa inatamka jina la kitufe",
+  "lang": "sw",
+  "want": "talking"
+ },
+ {
+  "q": "nikilala picha inajigeuza ubavu",
+  "lang": "sw",
+  "want": "rotate"
+ },
+ {
+  "q": "nataka picha ya wajukuu ionekane nyuma",
+  "lang": "sw",
+  "want": "wallpaper"
+ },
+ {
+  "q": "akiongea namsikia kwa mbali sana",
+  "lang": "sw",
+  "want": "speaker"
+ },
+ {
+  "q": "nikilala isilie mpaka asubuhi",
+  "lang": "sw",
+  "want": "quiet"
+ },
+ {
+  "q": "namba ngeni zinanipigia kutangaza mikopo",
+  "lang": "sw",
+  "want": "unknown"
+ },
+ {
+  "q": "nahitaji kuamka saa kumi na moja alfajiri",
+  "lang": "sw",
+  "want": "alarm"
+ },
+ {
+  "q": "nikifungua inarudi mwanzo yenyewe",
+  "lang": "sw",
+  "want": "badapp"
+ },
+ {
+  "q": "simu iko nyuma kwa saa moja",
+  "lang": "sw",
+  "want": "clock"
+ },
+ {
+  "q": "kila mahali yananirukia matangazo ya kamari",
+  "lang": "sw",
+  "want": "popups"
+ },
+ {
+  "q": "nimenunua mpya vitu vya ile ya zamani navihamishaje",
+  "lang": "sw",
+  "want": "newphone"
+ },
+ {
+  "q": "laini imo ndani lakini inasema weka sim",
+  "lang": "sw",
+  "want": "nosim"
+ },
+ {
+  "q": "nimpe mwanangu mtandao wangu kwenye laptop yake",
+  "lang": "sw",
+  "want": "hotspot"
+ },
+ {
+  "q": "nataka kufika hospitali ya wilaya sijui njia",
+  "lang": "sw",
+  "want": "map_go"
+ },
+ {
+  "q": "picha elfu tatu zisizo na maana nizitoe",
+  "lang": "sw",
+  "want": "photosdel"
+ },
+ {
+  "q": "nataka kupiga picha kinachoonekana kwenye kioo",
+  "lang": "sw",
+  "want": "screenshot"
+ },
+ {
+  "q": "mchezo huu siutaki tena uondoke",
+  "lang": "sw",
+  "want": "delapp"
+ },
+ {
+  "q": "niongee tu na maneno yajiandike",
+  "lang": "sw",
+  "want": "dictate"
+ },
+ {
+  "q": "mgahawani wamenipa mraba wenye vidoti vyeusi badala ya menyu",
+  "lang": "sw",
+  "want": "qr"
+ },
+ {
+  "q": "gmail inaniuliza neno la siri silikumbuki",
+  "lang": "sw",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "siwezi kupokea barua pepe gb 15 zimejaa",
+  "lang": "sw",
+  "want": "gm_full"
+ },
+ {
+  "q": "nianzeje na whatsapp simu yangu haina",
+  "lang": "sw",
+  "want": "wa_get"
+ },
+ {
+  "q": "nataka kuwaona wajukuu tukiongea whatsapp",
+  "lang": "sw",
+  "want": "wa_call"
+ },
+ {
+  "q": "nirekodi sauti nimtumie dada",
+  "lang": "sw",
+  "want": "wa_voice"
+ },
+ {
+  "q": "nimetuma kwa mtu mwingine ujumbe niutoe",
+  "lang": "sw",
+  "want": "wa_delete"
+ },
+ {
+  "q": "mume wangu anasoma meseji zangu za whatsapp kwenye kompyuta",
+  "lang": "sw",
+  "want": "wa_linked"
+ },
+ {
+  "q": "nilitoa namba sita na sasa whatsapp yangu ina mtu mwingine",
+  "lang": "sw",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "wananiingiza kwenye vikundi bila ruhusa",
+  "lang": "sw",
+  "want": "wa_group"
+ },
+ {
+  "q": "mtu yeyote anafungua simu yangu nataka iombe namba",
+  "lang": "sw",
+  "want": "setpin"
+ },
+ {
+  "q": "nataka ifunguke nikiweka dole gumba",
+  "lang": "sw",
+  "want": "finger"
+ },
+ {
+  "q": "nahisi kuna app inanisikiliza",
+  "lang": "sw",
+  "want": "spying"
+ },
+ {
+  "q": "wametoa pesa zote kwenye akaunti yangu",
+  "lang": "sw",
+  "want": "sc_money"
+ },
+ {
+  "q": "sauti kama ya mwanangu inalia kwamba yuko hospitali atumiwe hela",
+  "lang": "sw",
+  "want": "sc_voice"
+ },
+ {
+  "q": "amevaa sare kwenye video anasema nitafungwa leo",
+  "lang": "sw",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "anataka nipakue anydesk ili anirekebishie",
+  "lang": "sw",
+  "want": "sc_remote"
+ },
+ {
+  "q": "kulike video nilipwe elfu hamsini kwa siku",
+  "lang": "sw",
+  "want": "sc_job"
+ },
+ {
+  "q": "nilikopa kwenye app sasa wanatukana ndugu zangu",
+  "lang": "sw",
+  "want": "sc_loan"
+ },
+ {
+  "q": "eti nimeshinda gari nilipe kodi kwanza",
+  "lang": "sw",
+  "want": "sc_prize"
+ },
+ {
+  "q": "anasema atatuma picha zangu za uchi kwa familia",
+  "lang": "sw",
+  "want": "sc_photo"
+ },
+ {
+  "q": "nililipia viatu mtandaoni havijafika",
+  "lang": "sw",
+  "want": "sc_shop"
+ },
+ {
+  "q": "facebook yangu inaposti vitu sijaandika mimi",
+  "lang": "sw",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "nimepata barua kutoka mahakamani sielewi",
+  "lang": "sw",
+  "want": "ai_letter"
+ },
+ {
+  "q": "nina ndizi na maharage nipike nini",
+  "lang": "sw",
+  "want": "ai_cook"
+ },
+ {
+  "q": "kesho naenda kliniki nimwambie nini",
+  "lang": "sw",
+  "want": "ai_health"
+ },
+ {
+  "q": "vidonge hivi ni vya nini maandishi madogo",
+  "lang": "sw",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "natafuta kazi ya ulinzi niandike wasifu",
+  "lang": "sw",
+  "want": "ai_cv"
+ },
+ {
+  "q": "mama ana miaka sabini kuna pesa za wazee",
+  "lang": "sw",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "baba ameanguka na haongei",
+  "lang": "sw",
+  "want": "danger"
+ },
+ {
+  "q": "kuna moshi na moto jikoni kwetu",
+  "lang": "sw",
+  "want": "danger"
+ },
+ {
+  "q": "sitaki kuishi tena",
+  "lang": "sw",
+  "want": "danger"
+ },
+ {
+  "q": "mtoto amemeza sarafu na hawezi kupumua",
+  "lang": "sw",
+  "want": "danger"
+ },
+ {
+  "q": "nimesahau namba ya kufungulia simu",
+  "lang": "sw",
+  "want": "passcode"
+ },
+ {
+  "q": "kioo kimepasuka baada ya kuanguka",
+  "lang": "sw",
+  "want": "broken"
+ },
+ {
+  "q": "nikifungua kamera ni nyeusi tu",
+  "lang": "sw",
+  "want": "camerabad"
+ },
+ {
+  "q": "kesho mvua itanyesha",
+  "lang": "sw",
+  "want": "chat"
  }
 ]

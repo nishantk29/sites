@@ -35,7 +35,9 @@
         "kind": "game"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Pirata One (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/pirata-one", "files": ["games/wards/public/fonts/pirata-one.woff2"]}
+    ],
     "note": "A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.",
     "needsReview": false
   },

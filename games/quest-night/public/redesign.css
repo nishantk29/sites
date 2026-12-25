@@ -1,8 +1,8 @@
 /* Quest Night redesign layer. Loaded last. Same structure as Mafia Night (actions left, title right on desktop, logo mark,
-   step transitions, footer), in Quest Night's own blue page + gold, in Geist.
+   step transitions, footer), in Quest Night's own blue page + gold, in Rubik.
    Motion: transform and opacity only, one easing, no layout shift. Off for reduced motion and html.fx-off. */
 
-/* ---- type: Geist for everything (the family kit face). No second display face. */
+/* ---- type: Rubik for everything (the family kit face). No second display face. */
 h1,h2,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:800;letter-spacing:.015em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .phase-title{font-size:clamp(1.7rem,1.3rem + 2.4vw,2.7rem)}
 .block-title{font-size:clamp(1.15rem,1rem + .7vw,1.45rem)}
