@@ -1,0 +1,50 @@
+{
+ "id": "sub:701",
+ "story": [
+  [
+   "The name",
+   "The Dutch chartered a settlement here in 1645 and called it Vlissingen, after a town in the Netherlands. Many of the settlers were English, and in English the name turned into Flushing.",
+   [
+    "city",
+    "fny"
+   ]
+  ],
+  [
+   "Meant to go farther",
+   "The 7 train reached Main Street on January 21, 1928. This was never meant to be the last stop. As early as 1913, officials were planning to carry the line on to Bayside. The extension was never built, so trains still turn around here.",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ],
+  [
+   "Two thousand tiles",
+   "Ik-Joong Kang rode the subway every day with small canvases and made pictures of what he saw. They grew into Happy World, the 1999 mural by the escalators. It has more than 2,000 ceramic tiles, and no two are the same. Together they form a map of the world.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "city": [
+   "NYC Department of City Planning, Flushing history",
+   "https://www.nyc.gov/assets/planning/downloads/pdf/our-work/plans/queens/flushing-west-neighborhood/flushing-history-context.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, The names of the neighborhoods of Queens, 2014",
+   "https://forgotten-ny.com/2014/04/the-names-of-the-neighborhoods-of-queens-part-2"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT Flushing Line",
+   "http://www.nycsubway.org/wiki/Station:_Main_Street-Flushing_(Flushing_Line)"
+  ],
+  "wiki": [
+   "Wikipedia, Flushing-Main Street station",
+   "https://en.wikipedia.org/wiki/Flushing%E2%80%93Main_Street_station_(IRT_Flushing_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Happy World",
+   "https://mta.info/agency/arts-design/collection/happy-world"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "sub:121",
+ "story": [
+  [
+   "Teenagers’ tiles",
+   "The painted tile pictures on the platform walls are “Westside Views,” from 1989. Artist Nitza Tufiño made them with 17 young people, most of them from a school program at Grosvenor Neighborhood House. They walked the area, took photographs and interviewed neighbors. Then they turned what they found into 40 ceramic tiles.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "Paid by a tower",
+   "The money for the tiles came from a developer who was building a tall apartment house. The students did much of the work themselves. They stamped the pictures into clay, fired the pieces in kilns and painted them. Each one earned $4 an hour.",
+   [
+    "under"
+   ]
+  ],
+  [
+   "The station that closed",
+   "This station is one of the subway’s first 28, opened on October 27, 1904. In the 1950s its platforms were made longer, and so were those at 96th Street. That left the 91st Street station too close to both. It closed on February 2, 1959. You can still see its empty platforms from the 1 train.",
+   [
+    "wiki",
+    "nyt99",
+    "col"
+   ]
+  ]
+ ],
+ "sources": {
+  "art": [
+   "MTA Arts & Design, Westside Views",
+   "https://www.mta.info/agency/arts-design/collection/westside-views"
+  ],
+  "under": [
+   "Underground Art, The 86th Street station",
+   "https://undergroundart.substack.com/p/the-86th-street-station"
+  ],
+  "wiki": [
+   "Wikipedia, 86th Street station (IRT Broadway–Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/86th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "nyt99": [
+   "New York Times, Next stop: subway’s past, 1999",
+   "https://www.nytimes.com/1999/01/08/arts/my-manhattan-next-stop-subway-s-past.html?pagewanted=all"
+  ],
+  "col": [
+   "Joseph Brennan, Abandoned Stations: 91 St",
+   "https://www.columbia.edu/~brennan/abandoned/91st.html"
+  ]
+ }
+}

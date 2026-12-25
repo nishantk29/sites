@@ -1,0 +1,69 @@
+{
+ "id": "sub:235",
+ "story": [
+  [
+   "The name",
+   "The Barclays part of the name was sold. In 2009, the developer of the planned Barclays Center arena agreed to pay the transit authority $200,000 a year for 20 years to put it on the station. Barclays is a bank based in London. The change came in May 2012, and Pacific Street dropped off the signs.",
+   [
+    "nyt09",
+    "sas",
+    "wiki"
+   ]
+  ],
+  [
+   "The little brick house",
+   "The small brick building on the traffic island upstairs was the station’s grand entrance in 1908. Heins & LaFarge, who designed it, also planned the look of the first subway stations. By the 1970s the entrance had closed and the building was a newsstand.",
+   [
+    "nyt03",
+    "esd",
+    "wiki"
+   ]
+  ],
+  [
+   "Moved and brought back",
+   "The little house was taken off its island in 2000 so workers could rebuild the station below. It was stored down the street. In March 2003 it came back to its old spot. It is no longer a way in. It is now a skylight that lets daylight into the station.",
+   [
+    "esd",
+    "paca",
+    "nyt03"
+   ]
+  ],
+  [
+   "The steel boat",
+   "Under that skylight hangs a boat shape made of steel and mesh, by the artist George Trakas. A granite wave runs along the walls and peaks where the Atlantic Avenue and Pacific Street stations meet. He was playing with the names of the two oceans. The work dates from 2004.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt09": [
+   "The New York Times, M.T.A. Sells Naming Rights to Brooklyn Subway Station, 2009",
+   "https://www.nytimes.com/2009/06/24/nyregion/24naming.html"
+  ],
+  "sas": [
+   "Second Ave. Sagas, on the Pacific Street name, 2012",
+   "https://secondavenuesagas.com/2012/09/05/the-pacific-st-edition-of-whats-in-a-name/"
+  ],
+  "wiki": [
+   "Wikipedia, Atlantic Avenue-Barclays Center station",
+   "https://en.wikipedia.org/wiki/Atlantic_Avenue%E2%80%93Barclays_Center_station"
+  ],
+  "nyt03": [
+   "The New York Times, How to Hold Up a Subway Tunnel, 2003",
+   "https://www.nytimes.com/2003/12/27/nyregion/hold-up-subway-tunnel-get-big-hanger-unusual-feat-engineering-makes-renovation.html"
+  ],
+  "esd": [
+   "Empire State Development, Atlantic Yards cultural resources report, 2006",
+   "https://ht.esd.ny.gov/sites/default/files/AYCDC-07-Cultural.pdf"
+  ],
+  "paca": [
+   "Page Ayres Cowley Architecture, the control house restoration",
+   "https://www.pac-arch.com/atlantic-avenue-subway-station"
+  ],
+  "art": [
+   "MTA Arts & Design, Hook, Line and Sinker",
+   "https://www.mta.info/agency/arts-design/collection/hook-line-sinker"
+  ]
+ }
+}

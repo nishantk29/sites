@@ -1,0 +1,62 @@
+{
+ "id": "sub:726",
+ "story": [
+  [
+   "The city paid",
+   "This station opened on September 13, 2015, the first new one in the system since 1989. The city, not the transit authority, paid most of the $2.42 billion cost. It had not paid to extend the subway since the line to Jamaica-179th Street opened in 1950.",
+   [
+    "mass",
+    "nyt"
+   ]
+  ],
+  [
+   "The missing stop",
+   "The plan once had two new stations. The other was to be at 10th Avenue and 41st Street. It was dropped in 2007 because the project was costing too much. Trains now run from Times Square to 34th Street without stopping.",
+   [
+    "amny",
+    "subwaynut"
+   ]
+  ],
+  [
+   "Elevators that slide",
+   "Two of the elevators here move on a slant, next to the escalators. They were the first of their kind in the subway. They failed a test at the factory in Italy, which helped push back the opening. Each trip covers 82 feet of height at 100 feet a minute.",
+   [
+    "wiki",
+    "mass"
+   ]
+  ],
+  [
+   "Crochet on the ceiling",
+   "The blue mosaics over the entrance and in the dome inside began as crochet. Xenobia Bailey made the pieces with yarn. They were turned into digital pictures and enlarged, and a mosaic studio copied them in glass. She named the work Funktional Vibrations.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "mass": [
+   "Mass Transit, 34 St-Hudson Yards 7 Station Opens for Service, 2015",
+   "https://www.masstransitmag.com/rail/press-release/12114058/metropolitan-transportation-authority-ny-mta-34-st-hudson-yards-7-station-opens-for-service"
+  ],
+  "nyt": [
+   "The New York Times, Subway Station to Open This Weekend, 2015",
+   "https://www.nytimes.com/2015/09/12/nyregion/no-7-subway-station-to-open-on-far-west-side-after-series-of-delays.html"
+  ],
+  "amny": [
+   "amNewYork, Start of a New Stop, 2015",
+   "https://www.amny.com/news/start-of-a-new-stop-7-line-comes-to-hudson-yards"
+  ],
+  "subwaynut": [
+   "The SubwayNut, 34 Street-Hudson Yards",
+   "https://subwaynut.com/flushing_line/34_hudson_yards/index.php"
+  ],
+  "wiki": [
+   "Wikipedia, 34th Street-Hudson Yards station",
+   "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Hudson_Yards_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Funktional Vibrations",
+   "https://www.mta.info/agency/arts-design/collection/funktional-vibrations"
+  ]
+ }
+}

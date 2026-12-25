@@ -1,0 +1,50 @@
+{
+ "id": "sub:Q04",
+ "story": [
+  [
+   "A long wait",
+   "A 1968 plan for a Second Avenue subway included a stop here. Digging on the line began in 1972 and stopped in 1975, when the money ran out. A new plan was approved in 2007. The station finally opened on January 1, 2017.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ],
+  [
+   "Blasted from rock",
+   "Workers used explosives to carve this station out of the rock, so they did not have to dig up the whole avenue. The cavern is about 1,100 feet long and 60 feet high. They took out about 170,000 cubic yards of broken rock.",
+   [
+    "skanska",
+    "newyorker"
+   ]
+  ],
+  [
+   "Faces on the walls",
+   "The artist Chuck Close made the 12 giant portraits. Ten are mosaics and two are ceramic tile. The musicians Philip Glass and Lou Reed are here, along with several artists. Two of the faces are Close himself.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 86th Street station (Second Avenue Subway)",
+   "https://en.wikipedia.org/wiki/86th_Street_station_(Second_Avenue_Subway)"
+  ],
+  "mta": [
+   "MTA, Second Avenue Subway Phase 1",
+   "https://www.mta.info/project/second-avenue-subway-phase-1"
+  ],
+  "skanska": [
+   "Skanska, builder’s page on the 86th Street cavern",
+   "http://group.skanska.com/projects/57509/86th-Street-Cavern"
+  ],
+  "newyorker": [
+   "The New Yorker, The Second Avenue Subway Is Here!, 2017",
+   "https://www.newyorker.com/magazine/2017/02/13/the-second-avenue-subway-is-here"
+  ],
+  "art": [
+   "MTA Arts & Design, Subway Portraits",
+   "https://mta.info/agency/arts-design/collection/subway-portraits"
+  ]
+ }
+}

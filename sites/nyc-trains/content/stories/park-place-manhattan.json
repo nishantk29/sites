@@ -1,0 +1,62 @@
+{
+ "id": "sub:228",
+ "story": [
+  [
+   "The giant eye",
+   "Look down as you come in. A mosaic floor of stone and glass, more than 38 feet long, shows a huge eye with the continents and a map of New York City around it. Kristin Jones and Andrew Ginzel designed it as the center of their 1998 work, Oculus.",
+   [
+    "jg",
+    "art"
+   ]
+  ],
+  [
+   "Three hundred eyes",
+   "Smaller mosaic eyes, 300 of them, are set in the walls of this station and Chambers Street. Each belongs to a real New Yorker. The artists photographed more than 1,200 young people, then Rinaldo Piras turned the pictures into stone.",
+   [
+    "jg",
+    "nysart"
+   ]
+  ],
+  [
+   "The name",
+   "This street was called Robinson Street until 1813, when it was renamed Park Place. City Hall Park was at one end, and the leafy campus of Columbia College was just to the west. By 1815 wealthy families were moving to the area.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "Deeper than its neighbors",
+   "The 2 and 3 platform opened in the summer of 1918. It is about 60 feet below the street. The A, C and E platforms, which are joined to it by stairs and passages, opened 14 years later and are only about 20 feet down.",
+   [
+    "nys",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "jg": [
+   "Jones/Ginzel, Oculus project page",
+   "https://jonesginzel.com/project/oculus"
+  ],
+  "art": [
+   "MTA Arts & Design, Oculus",
+   "https://mta.info/agency/arts-design/collection/oculus"
+  ],
+  "nysart": [
+   "nycsubway.org, Oculus",
+   "https://www.nycsubway.org/perl/artwork_show?28"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, 23 Park Place Building report, 2007",
+   "http://s-media.nyc.gov/agencies/lpc/lp/2217.pdf"
+  ],
+  "nys": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Park Place station (IRT Broadway-Seventh Avenue Line)",
+   "https://en.wikipedia.org/wiki/Park_Place_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "sub:229",
+ "story": [
+  [
+   "The name",
+   "The street used to have three names: Partition Street, Fair Street and Beekman Slip. In 1816 the city joined them and called the whole street Fulton, after Robert Fulton. His steam ferry to Brooklyn had begun landing at the foot of the street in 1814.",
+   [
+    "lpc",
+    "wikist",
+    "seaport"
+   ]
+  ],
+  [
+   "Four stations in one",
+   "Several companies built separate stations here between 1905 and 1933. Riders long found the place hard to get around. Until 2010 the A and C platform had another name, Broadway-Nassau, and its old wall tiles took turns saying BWAY and NASSAU.",
+   [
+    "wiki",
+    "nys",
+    "center"
+   ]
+  ],
+  [
+   "Murals from a restaurant",
+   "Near the William Street entrance are six big tile murals of ships. Frederick Dana Marsh made them around 1913 for a restaurant in the McAlpin Hotel on 34th Street. When the hotel became apartments in 1989, the murals were taken apart and stored. They came to this station in 2000.",
+   [
+    "art",
+    "nysart"
+   ]
+  ],
+  [
+   "A summer jigsaw",
+   "The mural tiles arrived in about two dozen crates, all mixed up. The crates went to a bus garage with some free floor space. College interns spent their summer there, fitting the pictures back together like a jigsaw puzzle.",
+   [
+    "nysart"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, South Street Seaport Historic District report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0948.pdf"
+  ],
+  "wikist": [
+   "Wikipedia, Fulton Street (Manhattan)",
+   "https://en.wikipedia.org/wiki/Fulton_Street_(Manhattan)"
+  ],
+  "seaport": [
+   "South Street Seaport briefing book, timeline",
+   "https://madelinemuse.com/SS_Briefing_Book.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Fulton Street station",
+   "https://en.wikipedia.org/wiki/Fulton_Street_station_(New_York_City_Subway)"
+  ],
+  "nys": [
+   "nycsubway.org, IND 8th Avenue Line",
+   "https://www.nycsubway.org/wiki/IND_8th_Avenue_Line"
+  ],
+  "center": [
+   "Wikipedia, Fulton Center",
+   "https://en.wikipedia.org/wiki/Fulton_Center"
+  ],
+  "art": [
+   "MTA Arts & Design, Marine Grill Murals",
+   "https://mta.info/agency/arts-design/collection/marine-grill-murals"
+  ],
+  "nysart": [
+   "nycsubway.org, Marine Grill Murals",
+   "https://www.nycsubway.org/perl/artwork_show?22"
+  ]
+ }
+}

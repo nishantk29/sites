@@ -1,0 +1,67 @@
+{
+ "id": "sub:637",
+ "story": [
+  [
+   "The name",
+   "Bleecker Street once ran through farmland owned by the Bleecker family. Anthony Lispenard Bleecker was a merchant and auctioneer, and his son Anthony was a lawyer and writer. In the early 1800s the family gave the city the land for the street. Historians still disagree about which Anthony it honors.",
+   [
+    "vp",
+    "leshp"
+   ]
+  ],
+  [
+   "Blue name signs",
+   "This is one of the city’s first 28 subway stations, opened on October 27, 1904. The big oval name signs on the walls are from that year. Each is made of 27 pieces of bright blue glazed clay. Smaller plaques show the letter B between tulips.",
+   [
+    "forgotten",
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "The one-way transfer",
+   "From 1957, riders could change for free between the downtown 6 and the trains at Broadway-Lafayette Street. Riders on the uptown 6 could not. They had to go up to the street and pay again. The missing link opened on September 25, 2012, after the uptown platform was moved south.",
+   [
+    "wiki",
+    "vp26"
+   ]
+  ],
+  [
+   "The glowing honeycomb",
+   "Look up at the stairs between the two stations. Leo Villareal’s Hive, from 2012, is a honeycomb of LED tubes that changes color in patterns with no set order. Its ideas come partly from the Game of Life, invented by the mathematician John Conway.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "vp": [
+   "Village Preservation, What’s in a Name: Bleecker Street, 2012",
+   "https://www.villagepreservation.org/2012/01/18/whats-in-a-name-bleecker-street"
+  ],
+  "leshp": [
+   "Lower East Side History Project, Why Is Bleecker Street Called Bleecker Street",
+   "https://www.leshp.org/why-is-bleecker-street-called-bleecker-street"
+  ],
+  "forgotten": [
+   "Forgotten New York, Bleecker Street, 2024",
+   "https://forgotten-ny.com/2024/09/bleecker-street"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, IRT Subway System Underground Interior",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1096.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Broadway-Lafayette Street/Bleecker Street station",
+   "https://en.wikipedia.org/wiki/Broadway%E2%80%93Lafayette_Street_station"
+  ],
+  "vp26": [
+   "Village Preservation, A Subway Station Disconnect Under NoHo, 2026",
+   "https://villagepreservation.org/2026/09/24/a-subway-station-disconnect-under-noho"
+  ],
+  "art": [
+   "MTA Arts & Design, Hive (Bleecker Street)",
+   "https://www.mta.info/agency/arts-design/collection/hive-bleecker-street"
+  ]
+ }
+}
