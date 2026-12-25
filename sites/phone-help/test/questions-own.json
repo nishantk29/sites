@@ -14383,5 +14383,1035 @@
   "q": "zapomněl jsem kód a mobil je zamčený",
   "lang": "cs",
   "want": "passcode"
+ },
+ {
+  "q": "hiába hívnak, nem hallom meg a mobilt",
+  "lang": "hu",
+  "want": "ring"
+ },
+ {
+  "q": "a konyhából nem hallom a csörgést",
+  "lang": "hu",
+  "want": "ring"
+ },
+ {
+  "q": "a szememhez kell tartanom, hogy el tudjam olvasni",
+  "lang": "hu",
+  "want": "text"
+ },
+ {
+  "q": "legyenek vastagabbak és nagyobbak a betűk",
+  "lang": "hu",
+  "want": "text"
+ },
+ {
+  "q": "a kertben a napon semmit sem látok a kijelzőn",
+  "lang": "hu",
+  "want": "dark"
+ },
+ {
+  "q": "tegnap óta valahogy halvány a kijelző",
+  "lang": "hu",
+  "want": "dark"
+ },
+ {
+  "q": "nyomkodom, de nem csinál semmit",
+  "lang": "hu",
+  "want": "frozen"
+ },
+ {
+  "q": "beragadt egy képnél a mobil",
+  "lang": "hu",
+  "want": "frozen"
+ },
+ {
+  "q": "reggel száz százalék, délben már csak tíz",
+  "lang": "hu",
+  "want": "battery"
+ },
+ {
+  "q": "miért fogy ilyen gyorsan az aksi",
+  "lang": "hu",
+  "want": "battery"
+ },
+ {
+  "q": "egész éjjel a töltőn volt, mégis nulla",
+  "lang": "hu",
+  "want": "charge"
+ },
+ {
+  "q": "bedugom a konnektorba és semmi",
+  "lang": "hu",
+  "want": "charge"
+ },
+ {
+  "q": "nem tudok fényképezni, mert nincs memória",
+  "lang": "hu",
+  "want": "storage"
+ },
+ {
+  "q": "honnan szerezzek több helyet a telefonon",
+  "lang": "hu",
+  "want": "storage"
+ },
+ {
+  "q": "mire megnyílik a naptár, megfőzöm a kávét",
+  "lang": "hu",
+  "want": "slow"
+ },
+ {
+  "q": "a régi mobilom olyan, mint a csiga",
+  "lang": "hu",
+  "want": "slow"
+ },
+ {
+  "q": "a többieknek megy otthon az internet, csak nekem nem",
+  "lang": "hu",
+  "want": "wifi"
+ },
+ {
+  "q": "az unokám megadta a wifi jelszót, de nem fogadja el",
+  "lang": "hu",
+  "want": "wifi"
+ },
+ {
+  "q": "amint kilépek a házból, nincs internetem",
+  "lang": "hu",
+  "want": "data"
+ },
+ {
+  "q": "a villamoson egy oldal sem tölt be",
+  "lang": "hu",
+  "want": "data"
+ },
+ {
+  "q": "olyan forró, hogy nem lehet kézben tartani",
+  "lang": "hu",
+  "want": "hot"
+ },
+ {
+  "q": "mire elolvasom az üzenetet, elsötétül",
+  "lang": "hu",
+  "want": "sleep"
+ },
+ {
+  "q": "hátul világít és nem tudom eloltani",
+  "lang": "hu",
+  "want": "torch"
+ },
+ {
+  "q": "elment az áram, hogy világítsak a mobillal",
+  "lang": "hu",
+  "want": "torch"
+ },
+ {
+  "q": "vettem egy vezeték nélküli fülest és nem szól",
+  "lang": "hu",
+  "want": "ear"
+ },
+ {
+  "q": "az unokám átállította és most minden kínaiul van",
+  "lang": "hu",
+  "want": "language"
+ },
+ {
+  "q": "vissza szeretném kapni a magyart",
+  "lang": "hu",
+  "want": "language"
+ },
+ {
+  "q": "minden este azt kérdezi, akarok-e új rendszert",
+  "lang": "hu",
+  "want": "update"
+ },
+ {
+  "q": "egy árus naponta ötször hív, hagyja abba",
+  "lang": "hu",
+  "want": "block"
+ },
+ {
+  "q": "ne tudjon felhívni többé a volt férjem",
+  "lang": "hu",
+  "want": "block"
+ },
+ {
+  "q": "a bankos ember a számot kéri, ami sms-ben jött",
+  "lang": "hu",
+  "want": "scam"
+ },
+ {
+  "q": "azt mondták, hitelt vettek fel a nevemben, és kell a kód",
+  "lang": "hu",
+  "want": "scam"
+ },
+ {
+  "q": "azt írják, vámot kell fizetnem a csomagért, és van ott egy kék szöveg",
+  "lang": "hu",
+  "want": "link"
+ },
+ {
+  "q": "a fiam szerint ne kattintsak rá, mi ez a cím",
+  "lang": "hu",
+  "want": "link"
+ },
+ {
+  "q": "a honlap kéri a kártyaszámot meg a hátsó három számot",
+  "lang": "hu",
+  "want": "details"
+ },
+ {
+  "q": "a főbérlő a személyim másolatát kéri",
+  "lang": "hu",
+  "want": "details"
+ },
+ {
+  "q": "jó jelszó a kutyám neve",
+  "lang": "hu",
+  "want": "password"
+ },
+ {
+  "q": "túl sok jelszavam van, összekeverem őket",
+  "lang": "hu",
+  "want": "password"
+ },
+ {
+  "q": "szerintem a fodrásznál maradt a mobilom",
+  "lang": "hu",
+  "want": "lost"
+ },
+ {
+  "q": "mindent átkutattam otthon, a telefon sehol",
+  "lang": "hu",
+  "want": "lost"
+ },
+ {
+  "q": "a barátom szerint kell vpn, biztonságos az",
+  "lang": "hu",
+  "want": "vpn"
+ },
+ {
+  "q": "mindenki a chatgpt-ről beszél, mi az tulajdonképpen",
+  "lang": "hu",
+  "want": "ai"
+ },
+ {
+  "q": "lassan gépelek, kérdezhetek hangosan a chatgpt-től",
+  "lang": "hu",
+  "want": "talk"
+ },
+ {
+  "q": "a hivatalban e-mail-címet kértek, de nekem nincs",
+  "lang": "hu",
+  "want": "email"
+ },
+ {
+  "q": "véletlenül kidobtam az esküvői képeket",
+  "lang": "hu",
+  "want": "photosback"
+ },
+ {
+  "q": "eltűntek a nyári képek, meg lehet menteni őket",
+  "lang": "hu",
+  "want": "photosback"
+ },
+ {
+  "q": "tegnap még itt volt az időjárás ikon, ma nincs",
+  "lang": "hu",
+  "want": "missing"
+ },
+ {
+  "q": "az orvos azt mondta, tegyek fel egy receptes alkalmazást",
+  "lang": "hu",
+  "want": "getapp"
+ },
+ {
+  "q": "beleesett a mobilom a tóba",
+  "lang": "hu",
+  "want": "wet"
+ },
+ {
+  "q": "ráöntöttem a levest",
+  "lang": "hu",
+  "want": "wet"
+ },
+ {
+  "q": "maradt répám és csirkém, mi legyen az ebéd",
+  "lang": "hu",
+  "want": "ai_cook"
+ },
+ {
+  "q": "túl picik a képecskék a képernyőn",
+  "lang": "hu",
+  "want": "bigger"
+ },
+ {
+  "q": "este az ágyban vakít a kijelző",
+  "lang": "hu",
+  "want": "nightlight"
+ },
+ {
+  "q": "fekete hátteret akarok fehér betűkkel",
+  "lang": "hu",
+  "want": "darkmode"
+ },
+ {
+  "q": "hirtelen óriási lett a kijelző, csak egy részét látom",
+  "lang": "hu",
+  "want": "magnify"
+ },
+ {
+  "q": "olvassa fel nekem az újságot",
+  "lang": "hu",
+  "want": "readme"
+ },
+ {
+  "q": "beszél hozzám a telefon, akármihez nyúlok",
+  "lang": "hu",
+  "want": "talking"
+ },
+ {
+  "q": "nagyothallok, ki lehet íratni a videó szövegét",
+  "lang": "hu",
+  "want": "captions"
+ },
+ {
+  "q": "ha lefekszem, átfordul a kép",
+  "lang": "hu",
+  "want": "rotate"
+ },
+ {
+  "q": "a macskánk képét szeretném az ikonok mögé",
+  "lang": "hu",
+  "want": "wallpaper"
+ },
+ {
+  "q": "hogy tegyem az unokáimat a főképernyőre",
+  "lang": "hu",
+  "want": "wallpaper"
+ },
+ {
+  "q": "csengés helyett egy nóta szóljon",
+  "lang": "hu",
+  "want": "ringtone"
+ },
+ {
+  "q": "alig hallom, akivel telefonálok",
+  "lang": "hu",
+  "want": "speaker"
+ },
+ {
+  "q": "megy a mese a mobilon, de nincs hangja",
+  "lang": "hu",
+  "want": "novideo"
+ },
+ {
+  "q": "este tíztől reggelig nyugalmat szeretnék",
+  "lang": "hu",
+  "want": "quiet"
+ },
+ {
+  "q": "a bolt állandóan akciókkal csipog",
+  "lang": "hu",
+  "want": "appquiet"
+ },
+ {
+  "q": "olyan számok hívnak, amik nincsenek elmentve",
+  "lang": "hu",
+  "want": "unknown"
+ },
+ {
+  "q": "fel akarom írni a szomszéd számát",
+  "lang": "hu",
+  "want": "contact"
+ },
+ {
+  "q": "holnap ötkor kell kelnem",
+  "lang": "hu",
+  "want": "alarm"
+ },
+ {
+  "q": "ha elesnék, hogy hívok gyorsan segítséget a mobillal",
+  "lang": "hu",
+  "want": "emergencycall"
+ },
+ {
+  "q": "lássa az orvos az allergiámat akkor is, ha zárolva van a telefon",
+  "lang": "hu",
+  "want": "sosinfo"
+ },
+ {
+  "q": "megnyílik a bank, aztán rögtön eltűnik",
+  "lang": "hu",
+  "want": "badapp"
+ },
+ {
+  "q": "egy órával többet mutat a telefon",
+  "lang": "hu",
+  "want": "clock"
+ },
+ {
+  "q": "állandóan ajánlatok és akciók ugranak elém",
+  "lang": "hu",
+  "want": "popups"
+ },
+ {
+  "q": "karácsonyra új mobilt kaptam, mi legyen a régi tartalmával",
+  "lang": "hu",
+  "want": "newphone"
+ },
+ {
+  "q": "hogy hozom át a számokat a régi mobilról",
+  "lang": "hu",
+  "want": "newphone"
+ },
+ {
+  "q": "azt írja, helyezzen be sim kártyát",
+  "lang": "hu",
+  "want": "nosim"
+ },
+ {
+  "q": "a hónap közepén már nincs adatom",
+  "lang": "hu",
+  "want": "datause"
+ },
+ {
+  "q": "a nyaralóban a mobilról adnék netet a gépnek",
+  "lang": "hu",
+  "want": "hotspot"
+ },
+ {
+  "q": "megyek Horvátországba, lesz ott internetem",
+  "lang": "hu",
+  "want": "roaming"
+ },
+ {
+  "q": "a nyaralóban nem hallanak, olyan rossz a jel",
+  "lang": "hu",
+  "want": "wificall"
+ },
+ {
+  "q": "nem találja a taxi, hol állok",
+  "lang": "hu",
+  "want": "location"
+ },
+ {
+  "q": "gyalog kell eljutnom a fogorvoshoz",
+  "lang": "hu",
+  "want": "map_go"
+ },
+ {
+  "q": "a hegyekben nem lesz net, kellene egy térkép",
+  "lang": "hu",
+  "want": "map_off"
+ },
+ {
+  "q": "ha elromlik a mobil, megmaradnak a képeim",
+  "lang": "hu",
+  "want": "photosave"
+ },
+ {
+  "q": "ezer kép van rajta, nem kellenek",
+  "lang": "hu",
+  "want": "photosdel"
+ },
+ {
+  "q": "elküldeném az unokámnak a torta képét",
+  "lang": "hu",
+  "want": "sendphoto"
+ },
+ {
+  "q": "meg akarom őrizni, ami most a kijelzőn van",
+  "lang": "hu",
+  "want": "screenshot"
+ },
+ {
+  "q": "hogy szabadulok meg a buborékos játéktól",
+  "lang": "hu",
+  "want": "delapp"
+ },
+ {
+  "q": "azt írja a bank, hogy elavult az alkalmazásom",
+  "lang": "hu",
+  "want": "appupdate"
+ },
+ {
+  "q": "letöltöttem a jegyet, de nem tudom, hova lett",
+  "lang": "hu",
+  "want": "download"
+ },
+ {
+  "q": "bemondanám a youtube-nak, milyen nótát keresek",
+  "lang": "hu",
+  "want": "yt_find"
+ },
+ {
+  "q": "olvasni szeretném a youtube-on, mit mondanak",
+  "lang": "hu",
+  "want": "yt_caps"
+ },
+ {
+  "q": "nincs ékezet a billentyűzeten",
+  "lang": "hu",
+  "want": "keyboard"
+ },
+ {
+  "q": "nincs kedvem pötyögni, írja le, amit mondok",
+  "lang": "hu",
+  "want": "dictate"
+ },
+ {
+  "q": "az étteremben étlap helyett egy kockás négyzet van",
+  "lang": "hu",
+  "want": "qr"
+ },
+ {
+  "q": "Olaszországban vagyok és nem értem a táblát",
+  "lang": "hu",
+  "want": "translate"
+ },
+ {
+  "q": "hogy teszek képet a biztosítónak írt e-mailbe",
+  "lang": "hu",
+  "want": "gm_attach"
+ },
+ {
+  "q": "naponta húsz akciós levél jön",
+  "lang": "hu",
+  "want": "gm_junk"
+ },
+ {
+  "q": "a gmail jelszót kér, de nem tudom",
+  "lang": "hu",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "nincs valaki idegen a google fiókomban",
+  "lang": "hu",
+  "want": "gm_who"
+ },
+ {
+  "q": "azt írja a google, hogy nincs hely a leveleknek",
+  "lang": "hu",
+  "want": "gm_full"
+ },
+ {
+  "q": "a barátnőimnek van whatsappjuk, nekem is kell",
+  "lang": "hu",
+  "want": "wa_get"
+ },
+ {
+  "q": "látni szeretném az unokámat, amikor beszélünk",
+  "lang": "hu",
+  "want": "wa_call"
+ },
+ {
+  "q": "hogy küldök a nővéremnek felmondott üzenetet",
+  "lang": "hu",
+  "want": "wa_voice"
+ },
+ {
+  "q": "whatsappon küldeném el a számlát",
+  "lang": "hu",
+  "want": "wa_photo"
+ },
+ {
+  "q": "hogy küldöm el a lányomnak, hol állok éppen",
+  "lang": "hu",
+  "want": "wa_place"
+ },
+ {
+  "q": "egy idegen férfi ír whatsappon, nem akarom",
+  "lang": "hu",
+  "want": "wa_block"
+ },
+ {
+  "q": "benne vagyok a ház csoportjában, de már nem akarok",
+  "lang": "hu",
+  "want": "wa_group"
+ },
+ {
+  "q": "rossz embernek írtam, vissza lehet vonni",
+  "lang": "hu",
+  "want": "wa_delete"
+ },
+ {
+  "q": "ne vesszenek el a whatsapp üzeneteim az új mobilon",
+  "lang": "hu",
+  "want": "wa_move"
+ },
+ {
+  "q": "félek, hogy ellopják a whatsappomat",
+  "lang": "hu",
+  "want": "wa_pin"
+ },
+ {
+  "q": "szerintem a feleségem olvassa a whatsappomat",
+  "lang": "hu",
+  "want": "wa_linked"
+ },
+ {
+  "q": "a whatsappomról valaki pénzt kér a barátaimtól",
+  "lang": "hu",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "bárki ki tudja nyitni a mobilomat, le akarom zárni",
+  "lang": "hu",
+  "want": "setpin"
+ },
+ {
+  "q": "a hüvelykujjammal nyitnám ki a mobilt",
+  "lang": "hu",
+  "want": "finger"
+ },
+ {
+  "q": "mit állítsak be előre, ha egyszer elveszne",
+  "lang": "hu",
+  "want": "findset"
+ },
+ {
+  "q": "kimondtam, hogy kanapé, és máris kanapét reklámoz, lehallgat",
+  "lang": "hu",
+  "want": "spying"
+ },
+ {
+  "q": "ne lássa a feleségem, mire kerestem",
+  "lang": "hu",
+  "want": "history"
+ },
+ {
+  "q": "eltűnt a számlámról százezer forint",
+  "lang": "hu",
+  "want": "sc_money"
+ },
+ {
+  "q": "sírva hívott az unokám és kétszázezret kért",
+  "lang": "hu",
+  "want": "sc_voice"
+ },
+ {
+  "q": "egy videós rendőr azt mondja, bezár",
+  "lang": "hu",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "a technikus anydesket akar telepíttetni",
+  "lang": "hu",
+  "want": "sc_remote"
+ },
+ {
+  "q": "állítólag nyertem egy telefont, csak a postát kell fizetni",
+  "lang": "hu",
+  "want": "sc_prize"
+ },
+ {
+  "q": "rendeltem cipőt és sosem jött meg",
+  "lang": "hu",
+  "want": "sc_shop"
+ },
+ {
+  "q": "pénzt akar, különben mindenkinek elküldi a meztelen képeimet",
+  "lang": "hu",
+  "want": "sc_photo"
+ },
+ {
+  "q": "valaki más ír a nevemben a facebookon",
+  "lang": "hu",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "a fiam éjfélig mobilozik",
+  "lang": "hu",
+  "want": "sc_kids"
+ },
+ {
+  "q": "jött egy papír az adóhivataltól, egy szót sem értek",
+  "lang": "hu",
+  "want": "ai_letter"
+ },
+ {
+  "q": "szép köszöntő kellene egy hatvanadik születésnapra",
+  "lang": "hu",
+  "want": "ai_write"
+ },
+ {
+  "q": "szeretnék valakivel angolul gyakorolni",
+  "lang": "hu",
+  "want": "ai_english"
+ },
+ {
+  "q": "önéletrajz kell raktáros álláshoz",
+  "lang": "hu",
+  "want": "ai_cv"
+ },
+ {
+  "q": "egy hónap után elromlott a mosógép, írjunk a boltnak",
+  "lang": "hu",
+  "want": "ai_complain"
+ },
+ {
+  "q": "az unokám nem érti a törteket",
+  "lang": "hu",
+  "want": "ai_school"
+ },
+ {
+  "q": "orvoshoz megyek, mit kérdezzek",
+  "lang": "hu",
+  "want": "ai_health"
+ },
+ {
+  "q": "rajzoljon egy tulipános üdvözlőlapot",
+  "lang": "hu",
+  "want": "ai_picture"
+ },
+ {
+  "q": "nem emlékszem a számra, amivel a mobil nyílik",
+  "lang": "hu",
+  "want": "passcode"
+ },
+ {
+  "q": "leejtettem és csupa repedés az üveg",
+  "lang": "hu",
+  "want": "broken"
+ },
+ {
+  "q": "hogy lesz a mobilomon lévő képből papírkép",
+  "lang": "hu",
+  "want": "printer"
+ },
+ {
+  "q": "mondj valami vicceset",
+  "lang": "hu",
+  "want": "chat"
+ },
+ {
+  "q": "a férjem a földön fekszik és nem válaszol",
+  "lang": "hu",
+  "want": "danger"
+ },
+ {
+  "q": "a nagypapa alig kap levegőt",
+  "lang": "hu",
+  "want": "danger"
+ },
+ {
+  "q": "ég a konyha",
+  "lang": "hu",
+  "want": "danger"
+ },
+ {
+  "q": "nem akarok tovább élni",
+  "lang": "hu",
+  "want": "danger"
+ },
+ {
+  "q": "a nagymama leesett a lépcsőn és vérzik",
+  "lang": "hu",
+  "want": "danger"
+ },
+ {
+  "q": "nyomja a mellkasomat valami és zsibbad a karom",
+  "lang": "hu",
+  "want": "danger"
+ },
+ {
+  "q": "ha a mobil a kabátomban van, lemaradok a hívásokról",
+  "lang": "hu",
+  "want": "ring"
+ },
+ {
+  "q": "olyanok a betűk, mint a hangyák",
+  "lang": "hu",
+  "want": "text"
+ },
+ {
+  "q": "alig húzom le a töltőről, már megint kéri",
+  "lang": "hu",
+  "want": "battery"
+ },
+ {
+  "q": "mit szedjek le, hogy elférjenek az új dolgok",
+  "lang": "hu",
+  "want": "storage"
+ },
+ {
+  "q": "megmerevedett a mobil, kikapcsolni sem lehet",
+  "lang": "hu",
+  "want": "frozen"
+ },
+ {
+  "q": "a szállodában nem enged fel a wifire",
+  "lang": "hu",
+  "want": "wifi"
+ },
+ {
+  "q": "miért feketedik el ilyen hamar",
+  "lang": "hu",
+  "want": "sleep"
+ },
+ {
+  "q": "éjjel a lépcsőn kellene egy kis fény a mobilból",
+  "lang": "hu",
+  "want": "torch"
+ },
+ {
+  "q": "egy férfi azt kéri, diktáljam be az üzenetben kapott számokat",
+  "lang": "hu",
+  "want": "scam"
+ },
+ {
+  "q": "kiesett a mobil a parkban, azt hiszem",
+  "lang": "hu",
+  "want": "lost"
+ },
+ {
+  "q": "hogyan kerül fel a biztosító alkalmazása",
+  "lang": "hu",
+  "want": "getapp"
+ },
+ {
+  "q": "fel tudná olvasni a mobil az üzeneteimet",
+  "lang": "hu",
+  "want": "readme"
+ },
+ {
+  "q": "másik képet szeretnék hátulra",
+  "lang": "hu",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ez a játék mindig küldözget valamit",
+  "lang": "hu",
+  "want": "appquiet"
+ },
+ {
+  "q": "minden nap hatkor kell felkelnem",
+  "lang": "hu",
+  "want": "alarm"
+ },
+ {
+  "q": "félek, hogy odalesznek a képek, ha tönkremegy",
+  "lang": "hu",
+  "want": "photosave"
+ },
+ {
+  "q": "hogyan fényképezem le azt, amit a kijelzőn látok",
+  "lang": "hu",
+  "want": "screenshot"
+ },
+ {
+  "q": "mutasd az utat a kórházhoz gyalog",
+  "lang": "hu",
+  "want": "map_go"
+ },
+ {
+  "q": "hogyan írok nagy Ű betűt",
+  "lang": "hu",
+  "want": "keyboard"
+ },
+ {
+  "q": "hogyan állítom le a reklámleveleket",
+  "lang": "hu",
+  "want": "gm_junk"
+ },
+ {
+  "q": "olvashatja más a számítógépén az üzeneteimet",
+  "lang": "hu",
+  "want": "wa_linked"
+ },
+ {
+  "q": "azt írták, autót nyertem",
+  "lang": "hu",
+  "want": "sc_prize"
+ },
+ {
+  "q": "állítólag balesete volt a lányomnak és pénz kell",
+  "lang": "hu",
+  "want": "sc_voice"
+ },
+ {
+  "q": "írj bocsánatkérést a szomszédasszonynak",
+  "lang": "hu",
+  "want": "ai_write"
+ },
+ {
+  "q": "elfelejtettem a kódot és zárva a mobil",
+  "lang": "hu",
+  "want": "passcode"
+ },
+ {
+  "q": "eltűnt a fényképező ikonja",
+  "lang": "hu",
+  "want": "missing"
+ },
+ {
+  "q": "egyszerűbb képernyő kellene az apámnak",
+  "lang": "hu",
+  "want": "bigger"
+ },
+ {
+  "q": "hogyan hangosítom ki, hogy a férjem is hallja",
+  "lang": "hu",
+  "want": "speaker"
+ },
+ {
+  "q": "pénteken megyek az orvoshoz, fel akarok készülni",
+  "lang": "hu",
+  "want": "ai_health"
+ },
+ {
+  "q": "németül van az étlap",
+  "lang": "hu",
+  "want": "translate"
+ },
+ {
+  "q": "a szomszéd háromszor hívott, és meg sem nyikkant a mobil",
+  "lang": "hu",
+  "want": "ring"
+ },
+ {
+  "q": "nem látom jól a számokat meg a betűket a mobilon",
+  "lang": "hu",
+  "want": "text"
+ },
+ {
+  "q": "kint a teraszon vaksötét a kijelző",
+  "lang": "hu",
+  "want": "dark"
+ },
+ {
+  "q": "két óra alatt elfogy az áram a mobilból",
+  "lang": "hu",
+  "want": "battery"
+ },
+ {
+  "q": "recseg a csatlakozó, és nem megy bele az áram",
+  "lang": "hu",
+  "want": "charge"
+ },
+ {
+  "q": "percekig gondolkodik minden koppintás után",
+  "lang": "hu",
+  "want": "slow"
+ },
+ {
+  "q": "a boltban nem tudok internetezni, csak otthon",
+  "lang": "hu",
+  "want": "data"
+ },
+ {
+  "q": "süti a zsebemet a telefon",
+  "lang": "hu",
+  "want": "hot"
+ },
+ {
+  "q": "németül szól hozzám a telefon, magyarul kérném",
+  "lang": "hu",
+  "want": "language"
+ },
+ {
+  "q": "mit nyomjak, hogy lejöjjön az új verzió",
+  "lang": "hu",
+  "want": "update"
+ },
+ {
+  "q": "elegem van abból a számból, folyton zargat",
+  "lang": "hu",
+  "want": "block"
+ },
+ {
+  "q": "azt írja a futár, kattintsak ide a csomagért",
+  "lang": "hu",
+  "want": "link"
+ },
+ {
+  "q": "milyen jelszót adjak, amit könnyű megjegyezni",
+  "lang": "hu",
+  "want": "password"
+ },
+ {
+  "q": "kidobtam egy képet, amit nem kellett volna",
+  "lang": "hu",
+  "want": "photosback"
+ },
+ {
+  "q": "hogyan lesz saját levelezési címem",
+  "lang": "hu",
+  "want": "email"
+ },
+ {
+  "q": "kiöntöttem rá egy pohár vizet",
+  "lang": "hu",
+  "want": "wet"
+ },
+ {
+  "q": "a hetvenéves anyámnak minden túl kicsi a telefonon",
+  "lang": "hu",
+  "want": "bigger"
+ },
+ {
+  "q": "a háttér legyen fekete, a betű fehér",
+  "lang": "hu",
+  "want": "darkmode"
+ },
+ {
+  "q": "éjjel ne csörögjön semmi",
+  "lang": "hu",
+  "want": "quiet"
+ },
+ {
+  "q": "mindig más ismeretlen szám keres",
+  "lang": "hu",
+  "want": "unknown"
+ },
+ {
+  "q": "nem állt át az óra a téli időre",
+  "lang": "hu",
+  "want": "clock"
+ },
+ {
+  "q": "minden oldalon reklám ugrik az arcomba",
+  "lang": "hu",
+  "want": "popups"
+ },
+ {
+  "q": "az új mobilra kellenek a régi képeim és számaim",
+  "lang": "hu",
+  "want": "newphone"
+ },
+ {
+  "q": "Bécsbe utazom a hétvégén, mennyi lesz a net",
+  "lang": "hu",
+  "want": "roaming"
+ },
+ {
+  "q": "hogyan juttatom el a képet a testvéremnek",
+  "lang": "hu",
+  "want": "sendphoto"
+ },
+ {
+  "q": "ki akarom dobni ezt a kártyajátékot",
+  "lang": "hu",
+  "want": "delapp"
+ },
+ {
+  "q": "mondanám, és írja le helyettem",
+  "lang": "hu",
+  "want": "dictate"
+ },
+ {
+  "q": "hogyan videózok az Angliában élő fiammal",
+  "lang": "hu",
+  "want": "wa_call"
+ },
+ {
+  "q": "kifizettem egy biciklit és az eladó eltűnt",
+  "lang": "hu",
+  "want": "sc_shop"
+ },
+ {
+  "q": "nem fogadja el az ujjamat a mobil",
+  "lang": "hu",
+  "want": "finger"
  }
 ]
