@@ -1,8 +1,0 @@
-/* Made by scripts/i18n-fonts.py. Noto fonts, SIL Open Font License. */
-@font-face { font-family: Literata; src: url(ar-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }
-@font-face { font-family: Literata; src: url(ar-serif.woff2) format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }
-@font-face { font-family: Besley; src: url(ar-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }
-@font-face { font-family: 'Ibarra Real Nova'; src: url(ar-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }
-@font-face { font-family: 'Aref Ruqaa'; src: url(ar-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }
-@font-face { font-family: 'Della Respira'; src: url(ar-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }
-@font-face { font-family: Geist; src: url(ar-sans.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; size-adjust: 115%; }

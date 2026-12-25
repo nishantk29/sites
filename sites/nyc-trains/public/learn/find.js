@@ -15,7 +15,7 @@ function find() {
     total += n;
   }
   document.querySelector('.signs').hidden = words.length > 0;
-  none.textContent = total ? '' : 'No subway stop has that name.';
+  none.textContent = total ? '' : 'No stop has that name.';
 }
 input.addEventListener('input', find);
 box.hidden = false;

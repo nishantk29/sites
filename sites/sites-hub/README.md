@@ -36,3 +36,7 @@ A one-page directory of small sites by Hate the Spurs, served at https://sites.h
 `motion` is optional: a file that exports `mount(canvas, { dark })` and returns `{ start, stop, size, destroy }`, or null to keep the still. It may import files from its own folder. A picture that plays out and then rests sets `done` to true on what it returned, so the page stops redrawing it. It only runs while its screen is in front.
 
 `scripts/site-cards.test.mjs` at the root fails a pull request that breaks a card: a missing file or colour, words the site no longer says, or text too faint to read.
+
+## Other languages
+
+The front page and Help come in Spanish, German, Chinese, Arabic and Hindi (`i18n/`, built into `dist/` at deploy by `scripts/i18n/site.mjs`). Machine translated; each page says no native speaker has read it. A changed English line shows in English until translated again.

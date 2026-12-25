@@ -1,0 +1,59 @@
+{
+ "id": "sub:617",
+ "story": [
+  [
+   "The marks on the floor",
+   "A few blocks south, near Cypress Avenue, stood the mansion of Gouverneur Morris, who helped write the Constitution. He had a wooden leg, and it left marks on the floors. A railroad bought the land and knocked the house down in 1905.",
+   [
+    "jenk",
+    "ny1",
+    "cat"
+   ]
+  ],
+  [
+   "C for Cypress",
+   "The station opened in January 1919, and its first mosaics are still up. Letter C tiles run along the top of the walls, for Cypress. The signs spell out the whole name in capital letters.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Where it grew",
+   "In the 1960s the platforms were made longer to fit longer trains. You can spot the added parts at the ends. They are narrower, they have no columns, and the letters on the wall there are plainer.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "No way across",
+   "The two platforms do not quite line up, and each has its own entrance. No passage joins them. If you go down on the wrong side, you have to come back up and cross 138th Street.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "jenk": [
+   "Stephen Jenkins, The Story of the Bronx, Library of Congress copy",
+   "https://tile.loc.gov/storage-services/public/gdcmassbookdig/storyofbronxfrom00jenk/storyofbronxfrom00jenk_bw.pdf"
+  ],
+  "ny1": [
+   "NY1, The Origin of Morris in the Bronx, 2015",
+   "http://www.ny1.com/nyc/bronx/bronx-week-2015/2015/06/8/what-s-in-a-name--the-origin-of-morris-in-the-bronx.html"
+  ],
+  "cat": [
+   "The Hatching Cat, on St. Ann’s Avenue, 2019",
+   "https://hatchingcatnyc.com/2019/06/02/cats-bronx-tenement-saintanns"
+  ],
+  "wiki": [
+   "Wikipedia, Cypress Avenue station",
+   "https://en.wikipedia.org/wiki/Cypress_Avenue_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://www.nycsubway.org/wiki/IRT_Pelham_Line"
+  ]
+ }
+}

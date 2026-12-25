@@ -1,0 +1,51 @@
+{
+ "id": "sub:257",
+ "story": [
+  [
+   "The name",
+   "Around 1670, Dutch farmers moved here from Flatbush. They called the new fields New Lots, because the ones back home were the old lots. New Lots became a town of its own in 1852, and Brooklyn took it over in 1886.",
+   [
+    "nycma",
+    "fny"
+   ]
+  ],
+  [
+   "Ready, but shut",
+   "The station was almost finished in 1921, but trains could not reach it. The tracks and signal tower still had to be done. It opened on October 16, 1922. At first a train of only two cars went back and forth from Pennsylvania Avenue.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "Track to nowhere",
+   "The 3 train ends here, but the tracks keep going. They curve away into Livonia Yard, where trains are stored. Northeast of the station is another piece of elevated structure, about 75 feet long. It was built so the line could go farther east, and no train has ever used it.",
+   [
+    "wiki",
+    "fnyl"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycma": [
+   "NYC Municipal Archives, New Lots town records",
+   "https://a860-collectionguides.nyc.gov/repositories/2/accessions/2587"
+  ],
+  "fny": [
+   "Forgotten New York, Glenmore Avenue, 2022",
+   "https://forgotten-ny.com/2022/11/glenmore-avenue-east-new-york"
+  ],
+  "wiki": [
+   "Wikipedia, New Lots Avenue station (IRT New Lots Line)",
+   "https://en.wikipedia.org/wiki/New_Lots_Avenue_station_(IRT_New_Lots_Line)"
+  ],
+  "line": [
+   "Wikipedia, IRT New Lots Line",
+   "https://en.wikipedia.org/wiki/IRT_New_Lots_Line"
+  ],
+  "fnyl": [
+   "Forgotten New York, Livonia Avenue, 2016",
+   "https://forgotten-ny.com/2016/09/livonia-avenue-east-new-york"
+  ]
+ }
+}

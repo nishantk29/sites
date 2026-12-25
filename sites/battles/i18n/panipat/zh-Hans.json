@@ -102,6 +102,7 @@
  "<0>Mughal painting came later.</0> Mughal painting did not exist yet. Babur’s son Humayun brought two master painters from Persia in 1555, and it was Babur’s grandson Akbar who built the great workshop where Persian and Indian artists worked side by side.": "<0>莫卧儿绘画出现得更晚。</0>当时莫卧儿绘画还不存在。巴布尔的儿子胡马雍在1555年从波斯带来两位绘画大师，而巴布尔的孙子阿克巴建立了大画坊，让波斯和印度画家并肩工作。",
  "<0>The model.</0> In 1589 Akbar had his grandfather’s memoir translated from Turkic into Persian, and in the 1590s his painters made several illustrated copies. Their battle scenes are the model here: flat bright colour, fine dark outlines, figures in profile stacked up a tilted page, pastel rocks, a gold sky.": "<0>范本。</0>1589年，阿克巴让人把祖父的回忆录从突厥语译成波斯语，16世纪90年代，他的画师制作了数部插图抄本。其中的战争场面就是这里的范本：平涂的鲜亮色彩，纤细的深色轮廓线，侧面人物在倾斜的画面上层层叠起，淡彩的岩石，金色的天空。",
  "<0>The victor’s picture.</0> So this is Panipat as the victor’s family pictured it about 65 years later, with the armour, guns and dress of the painters’ own day.": "<0>胜利者的画面。</0>因此，这是大约65年后胜利者家族想象中的帕尼帕特，盔甲、武器和衣着都是画师那个时代的样式。",
+ "<0>The enamel.</0> While the Sultan’s army is being surrounded, the picture changes to enamel, coloured glass laid between gold wires. That is our own design too. One drop of glass is about 100 men, and Babur’s riders are spread out so you can follow them.": "<0>珐琅。</0>当苏丹的军队被包围时，画面变成珐琅，即嵌在金丝之间的彩色玻璃。这也是我们自己的设计。一滴玻璃约代表100人，巴布尔的骑兵分散开来，方便你追踪。",
  "<0>The lettering.</0> The names written in red on the ground are in Persian, in the flowing hand of those copies: Babur above and Ibrahim below. The panel in the corner reads Panipat, 932. The plain margins follow the 1590s copies too.": "<0>题字。</0>地面上用红色写的名字是波斯文，采用那些抄本的流畅书体：上为巴布尔，下为易卜拉欣。角落的框内写着“帕尼帕特，932”。朴素的页边也仿照16世纪90年代的抄本。",
  "<0>The colours.</0> The warm and cool coats are our choice, so the two sides are easy to tell apart.": "<0>色彩。</0>暖色和冷色外衣是我们的选择，便于区分双方。",
  "Sources": "资料来源",
@@ -148,6 +149,7 @@
  "Nothing left to do.": "已无事可做。",
  "Three days later Babur was in Delhi.": "三天后，巴布尔到了德里。",
  "Hold the front with a wall, and send fast horsemen round both ends.": "用一道墙守住正面，派快速骑兵绕过两端。",
+ "You see this from above. Men with room to move are round drops of glass. In the crowd they press each other into small dark cells.": "这是从上面看到的画面。有地方活动的人是圆圆的玻璃珠。人群里的人互相挤压，变成又小又暗的格子。",
  "Matchlock men": "火绳枪手",
  "Ali Quli’s guns": "阿里·库利的火炮",
  "Mustafa’s guns": "穆斯塔法的火炮",
@@ -164,6 +166,5 @@
  "Play again": "重新播放",
  "Keep going": "继续",
  "Switch to light mode": "切换到浅色模式",
- "{0} of {1}": "第{0}步，共{1}步",
- "You see this from above. Men with room to move are round drops of glass. In the crowd they press each other into small dark cells.": "这是从上面看到的画面。有地方活动的人是圆圆的玻璃珠。人群里的人互相挤压，变成又小又暗的格子。"
+ "{0} of {1}": "第{0}步，共{1}步"
 }

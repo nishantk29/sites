@@ -9,3 +9,10 @@ How the US medical system works: who pays, where care happens, how a drug arrive
 - `src/worker.js`: security headers.
 - Figures carry their year and link their source. Prices, limits and enrollment dates change every January 1, so recheck Home ("What changes"), Bills, Drugs and Training then, and update the date on `/help/`.
 - `npm test` checks the sums, the links, the X-ray and the Worker. A merge to `main` that changes this folder deploys it.
+
+## Other languages
+
+Every page has draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` with `scripts/i18n/site.mjs` (at the repo root) and serves that. Each translated page says no native speaker has read it, and keeps the "not medical advice" line.
+
+- `i18n/site.json`: which pages are translated, and the lines scripts and drawings write (`svg:` marks a drawing's own). `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
+- Have any changed figure, deadline or emergency line read against the English before it ships.

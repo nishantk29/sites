@@ -1,0 +1,53 @@
+{
+ "id": "sub:D30",
+ "story": [
+  [
+   "The name",
+   "Jacques Cortelyou came from Utrecht in the Netherlands in the 1650s. He was a tutor and a land surveyor. In 1657 he founded the settlement that became New Utrecht, now part of Brooklyn. This street was once Avenue C and took his name in 1902.",
+   [
+    "fdc",
+    "fny"
+   ]
+  ],
+  [
+   "An offer refused",
+   "In 1904 the railroad offered to make this an express stop. There was a catch. People in Flatbush would have to give up the Beverley Road station, a long block away. Neighbors stood together and said no, so both stations are still here.",
+   [
+    "fdc"
+   ]
+  ],
+  [
+   "Down from the street",
+   "The first station stood at street level, where trains crossed Avenue C. At the end of 1907 the railroad finished a new station with its platforms below the ground. That station house is the one in use now.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Garden windows",
+   "Large bay windows in the waiting room look out over the tracks. Artist Patsy Norvell had them etched with flowers and leaves in 1994. Her steel railings have a flower pattern too, with small squares copied from the station’s first fences.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fdc": [
+   "Flatbush Development Corporation, Newkirk Plaza & Cortelyou Road",
+   "https://www.fdconline.org/what-our-windows-have-seen/newkirk-plaza-cortelyou-road"
+  ],
+  "fny": [
+   "Forgotten New York, Cortelyou Road",
+   "https://forgotten-ny.com/2009/12/cortelyou-road-brooklyn"
+  ],
+  "wiki": [
+   "Wikipedia, Cortelyou Road station",
+   "https://en.wikipedia.org/wiki/Cortelyou_Road_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Garden Stops",
+   "https://mta.info/agency/arts-design/collection/garden-stops"
+  ]
+ }
+}

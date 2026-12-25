@@ -1,6 +1,6 @@
-// The people of the picture. Each figure is a jointed body in three dimensions, painted flat from five directions
-// the way an illuminator builds a figure: a ground colour, a darker shadow side, fine light strokes, an ink outline.
-// Body axes: x to the figure's left hand, y up, z the way it faces. A standing man is about 100 tall.
+// The people of the picture, as jointed puppets. Each is a list of painted parts (a limb, a skirt, a helmet) hung on the
+// joints of a body, and `rig.js` lays them down the way an illuminator does: a flat ground colour, a darker shadow side,
+// fine light strokes, an ink outline. Body axes: x to the figure's left hand, y up, z the way it faces. A man is about 100 tall.
 export const INK = '#2b1a14';
 export const C = {
   steel: '#9aa9b8', steelDark: '#5f6f82', blue: '#2447a0', deepBlue: '#1a2f73', red: '#c4341f', deepRed: '#8f1f1a', green: '#3f7a4b',
@@ -10,230 +10,121 @@ export const C = {
 const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 export const mix = (a, b, k) => { const p = channels(a), q = channels(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * k)).join()})`; };
 
-const TILT = 0.5; // how far above the field the painter stands, in radians
+// --- what each kind wears -------------------------------------------------------------------------------------------
+// A look is one row of the dye table: a colour per slot, then what kind of headgear, badge and skirt.
+export const SLOTS = ['coat', 'sleeve', 'legs', 'shoe', 'glove', 'hood', 'hair', 'belt', 'badge', 'skin', 'steel', 'steelDark', 'wood', 'white', 'gold', 'leg2', 'horse', 'cloth', 'mane', 'black', 'yew'];
+const HELM = { bascinet: 1, kettle: 2, hood: 3, bare: 4, crown: 5 };
+const BADGE = { none: 0, cross: 1, lilies: 2, small: 3, quarters: 4 };
+const SKIRT = { short: 15, long: 27, robe: 41 };
 
-// A brush holds the marks of one figure and lays them down from the back to the front.
-function brush(g, yaw, { ink = false, lying = false, thin = 0.82 } = {}) {
-  const c = Math.cos(yaw), s = Math.sin(yaw), ct = Math.cos(TILT), st = Math.sin(TILT), marks = [];
-  const at = ([x, y, z]) => {
-    y *= 1.12;
-    if (lying) [x, y, z] = [x * 1.05, Math.max(0, 6 + z * 0.45), y - 50];
-    const sx = x * c + z * s, near = z * c - x * s;
-    return [sx, -(y * ct - near * st), near * ct + y * st];
-  };
-  const line = (w) => { g.lineWidth = w; g.strokeStyle = ink ? 'rgba(74,48,34,.85)' : INK; g.lineJoin = g.lineCap = 'round'; };
-  const add = (depth, draw) => marks.push([depth, draw]);
-  const fill = (colour) => (ink ? mix(colour, '#e6d8b8', 0.86) : colour);
-
-  // A tapered roll between two points: limbs, bodies, necks, horses.
-  const roll = (a, b, ra, rb, colour, { nudge = 0, plain = false } = {}) => {
-    const [ax, ay, az] = at(a), [bx, by, bz] = at(b);
-    ra *= thin; rb *= thin;
-    add((az + bz) / 2 + nudge, () => {
-      const t = Math.atan2(by - ay, bx - ax), d = Math.hypot(bx - ax, by - ay) || 0.01;
-      const k = Math.acos(Math.max(-1, Math.min(1, (ra - rb) / d)));
-      const form = new Path2D();
-      if (d <= Math.abs(ra - rb)) form.arc(ra > rb ? ax : bx, ra > rb ? ay : by, Math.max(ra, rb), 0, 7);
-      else { form.arc(ax, ay, ra, t + k, t - k + Math.PI * 2); form.arc(bx, by, rb, t - k, t + k); }
-      form.closePath();
-      g.fillStyle = fill(colour); g.fill(form);
-      if (!ink && !plain) {
-        g.save(); g.clip(form); g.lineCap = 'round';
-        // The shadow lies on the right, the light on the left, laid in strokes along the form.
-        const nx = -Math.sin(t), ny = Math.cos(t), side = nx > 0 ? 1 : -1, r = Math.max(ra, rb);
-        const stroke = (off, w, col) => {
-          g.beginPath(); g.moveTo(ax + nx * side * off * ra, ay + ny * side * off * ra); g.lineTo(bx + nx * side * off * rb, by + ny * side * off * rb);
-          g.lineWidth = w; g.strokeStyle = col; g.stroke();
-        };
-        stroke(0.95, r * 0.8, mix(colour, '#1d1230', 0.4));
-        for (const [o, k] of [[0.45, 0.24], [0.25, 0.13]]) stroke(o, 0.9, mix(colour, '#1d1230', k));
-        stroke(-0.78, r * 0.3, mix(colour, '#fff6df', 0.3));
-        for (const [o, k] of [[-0.48, 0.5], [-0.24, 0.32], [-0.02, 0.16]]) stroke(o, 0.8, mix(colour, '#fff6df', k));
-        g.restore();
-      }
-      line(1.3); g.stroke(form);
-    });
-  };
-  const ball = (p, r, colour, opt) => roll(p, [p[0], p[1] + 0.02, p[2]], r, r, colour, opt);
-  // A thin line through points: shafts, strings, reins, belts.
-  const thread = (points, w, colour, nudge = 0) => {
-    const q = points.map(at);
-    add(q.reduce((n, p) => n + p[2], 0) / q.length + nudge, () => {
-      const run = () => { g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); };
-      line(ink ? 1.3 : w + 1.3); run();
-      if (!ink) { g.lineWidth = w; g.strokeStyle = colour; run(); }
-    });
-  };
-  // A flat shape: blades, shields, cloth.
-  const sheet = (points, colour, nudge = 0) => {
-    const q = points.map(at);
-    add(q.reduce((n, p) => n + p[2], 0) / q.length + nudge, () => {
-      g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath();
-      g.fillStyle = fill(colour); g.fill(); line(1.2); g.stroke();
-    });
-  };
-  // The skirt of a coat, hanging in the long narrow folds of the period.
-  const skirt = (waist, hem, rw, rh, colour, nudge) => {
-    const [wx, wy, wz] = at(waist), [hx, hy, hz] = at(hem);
-    add((wz + hz) / 2 + nudge, () => {
-      const form = new Path2D();
-      form.moveTo(wx - rw, wy); form.quadraticCurveTo(hx - rh * 0.8, (wy + hy) / 2, hx - rh, hy);
-      for (let i = 0; i < 4; i++) form.quadraticCurveTo(hx - rh + (i + 0.5) * rh * 0.5, hy + 7 - Math.abs(i - 1.5), hx - rh + (i + 1) * rh * 0.5, hy + (i < 3 ? 2.5 : 0));
-      form.quadraticCurveTo(hx + rh * 0.8, (wy + hy) / 2, wx + rw, wy); form.closePath();
-      g.fillStyle = fill(colour); g.fill(form);
-      if (!ink) {
-        g.save(); g.clip(form); g.lineCap = 'round';
-        [[-0.72, '#fff6df', 0.4, 2.4], [-0.4, '#1d1230', 0.3, 1.8], [-0.12, '#fff6df', 0.35, 1.6], [0.2, '#1d1230', 0.35, 2.2], [0.55, '#1d1230', 0.25, 3], [0.88, '#1d1230', 0.45, 5]].forEach(([u, to, k, w]) => {
-          g.beginPath(); g.moveTo(wx + u * rw, wy); g.lineTo(hx + u * rh, hy + 6); g.lineWidth = w; g.strokeStyle = mix(colour, to, k); g.stroke();
-        });
-        g.restore();
-      }
-      line(1.3); g.stroke(form);
-    });
-  };
-  // Paint on the front or back of the chest, seen only from that side.
-  const badge = (lines, w, colour) => {
-    for (const face of [1, -1]) {
-      if (lying || ink || face * c < 0.3) continue;
-      const q = lines.map((l) => l.map(([x, y]) => at([x, y, face * 12])));
-      add(at([0, 70, face * 13])[2] + 9, () => { g.lineWidth = w; g.strokeStyle = colour; g.lineCap = 'butt'; for (const l of q) { g.beginPath(); g.moveTo(l[0][0], l[0][1]); g.lineTo(l[1][0], l[1][1]); g.stroke(); } });
-    }
-  };
-  return { roll, skirt, ball, thread, sheet, badge, lay: () => marks.sort((a, b) => a[0] - b[0]).forEach((m) => m[1]()) };
-}
-
-// Where hands and feet go in each pose: 0 standing, 1 walking, 2 weapon levelled (or bow drawn), 3 striking.
-const POSES = [
-  { feet: [[9, 0, 3], [-9, 0, -2]], hands: [[17, 52, 9], [-17, 56, 12]] },
-  { feet: [[8, 3, 17], [-8, 0, -14]], hands: [[17, 54, 11], [-17, 58, 14]] },
-  { feet: [[9, 0, 18], [-9, 0, -14]], hands: [[10, 58, 28], [-15, 54, 2]] },
-  { feet: [[12, 0, 14], [-12, 0, -10]], hands: [[14, 62, 22], [-17, 106, 4]] },
-];
-
-function man(b, look, pose, base = 0) {
-  const { feet, hands } = POSES[pose], hip = 47 + base, neck = 82 + base;
-  const up = ([x, y, z]) => [x, y + base, z];
-  for (const s of [0, 1]) {
-    const side = s ? -1 : 1, foot = up(feet[s]), knee = [side * 9, foot[1] + 25, foot[2] * 0.62 + 5];
-    if (!look.seated) {
-      b.roll([side * 7, hip, 0], knee, 7.5, 6, look.thigh || look.legs); b.roll(knee, [foot[0], foot[1] + 5, foot[2]], 5.8, 4.2, look.bare && s ? C.skin : look.legs);
-      b.roll([foot[0], foot[1] + 4, foot[2]], [foot[0] * 1.1, foot[1] + 2.5, foot[2] + 11], 4.2, 2.2, look.shoe || look.legs);
-    } else {
-      b.roll([side * 9, hip, 0], [side * 17, hip - 12, 13], 7.5, 6.5, look.legs); b.roll([side * 17, hip - 12, 13], [side * 18, hip - 36, 8], 6, 4, look.legs);
-      b.roll([side * 18, hip - 36, 8], [side * 19, hip - 38, 18], 4, 2, look.legs);
-    }
-    const hand = up(hands[s]), shoulder = [side * 14, neck - 5, 0];
-    const elbow = [side * 21, (hand[1] + shoulder[1]) / 2 - 5, (hand[2] + shoulder[2]) / 2 - 5];
-    b.roll(shoulder, elbow, 6.8, 5.2, look.sleeve); b.roll(elbow, hand, 5.2, 3.8, look.forearm || look.sleeve); b.ball(hand, 4, look.glove || C.skin);
-  }
-  b.skirt([0, hip + 3, 0], [0, hip - (look.long ? 27 : 15), 0], 11.5, look.long ? 18 : 16, look.coat, look.seated ? -6 : 3);
-  b.roll([0, hip + 3, 0], [0, neck - 9, 1], 11.5, 14.5, look.coat, { nudge: 2 });
-  b.thread([-12, -6, 0, 6, 12].map((x) => [x, hip + 3 - Math.abs(x) * 0.1, Math.sqrt(150 - x * x)]), 2.4, look.belt || C.brown, 5);
-  if (look.badge) b.badge(look.badge, 3.6, look.badgeColour);
-  head(b, look, neck);
-}
-
-function head(b, look, neck) {
-  const y = neck + 9;
-  if (look.helm === 'bascinet') {
-    b.roll([0, neck - 3, 0], [0, neck + 5, 1], 11.5, 8, C.steelDark);
-    b.roll([0, y + 2, 0], [0, y + 13, -3], 9.8, 2.6, C.steel, { nudge: 3 });
-    b.roll([0, y, 6], [0, y - 2, 16], 7.6, 2, C.steel, { nudge: 6 }); // the pointed visor
-    b.thread([[-6, y + 3, 11], [6, y + 3, 11]], 0.8, INK, 9);
-    return;
-  }
-  b.roll([0, neck - 4, 0], [0, neck + 3, 0], 6, 5.5, look.hood || C.skin);
-  b.roll([0, y - 1, 1.5], [0, y + 5, 0.5], 7.2, 7.6, C.skin, { nudge: 2 });
-  for (const s of [-1, 1]) b.ball([s * 2.9, y + 3, 9], 0.6, INK, { nudge: 6, plain: true });
-  if (look.helm === 'kettle') {
-    b.roll([0, y + 8, 0], [0, y + 14, 0], 8.6, 5, C.steel, { nudge: 5 });
-    b.thread([[-13, y + 7, 0], [-9, y + 7, 9], [0, y + 7, 13], [9, y + 7, 9], [13, y + 7, 0]], 3, C.steel, 6);
-    b.thread([[-13, y + 7, 0], [-9, y + 7, -9], [0, y + 7, -13], [9, y + 7, -9], [13, y + 7, 0]], 3, C.steelDark, -4);
-  } else if (look.helm === 'hood') {
-    b.roll([0, y + 6, -3], [0, y - 9, -4], 9, 10.5, look.hood, { nudge: -3 }); b.roll([0, y + 11, -5], [3, y + 5, -17], 5, 2, look.hood, { nudge: -4 });
-  } else b.roll([0, y + 7, -3], [0, y + 1, -5], 7.8, 7, look.hair || C.brown, { nudge: -2 });
-  if (look.helm === 'crown') for (const x of [-7, -3.5, 0, 3.5, 7]) b.roll([x, y + 11, 5], [x * 1.15, y + 18, 6], 1.7, 1, C.gold, { nudge: 7 });
-}
-
-const shaft = (b, hand, from, to, head_ = true, base = 0) => {
-  const along = (k) => [hand[0], hand[1] + base + (to[1] - from[1]) * k, hand[2] + (to[2] - from[2]) * k];
-  b.thread([along(-0.38), along(0.62)], 2.2, C.tan, 4);
-  if (head_) b.roll(along(0.62), along(0.7), 2.6, 0.6, C.white, { nudge: 4 });
-};
-
-function horse(b, coat, cloth, pose) {
-  const run = pose ? 1 : 0;
-  const legs = run ? [[9, 30, 34, -14], [-9, 30, 22, -8], [9, -28, -42, 6], [-9, -28, -30, 2]] : [[9, 28, 30, 0], [-9, 28, 25, 0], [9, -27, -28, 0], [-9, -27, -24, 0]];
-  legs.forEach(([x, z, fz, bend], i) => {
-    const lift = run && i % 2 ? 10 : 0;
-    b.roll([x, 50, z], [x, 27, (z + fz) / 2 - bend], 7.5, 4.6, coat); b.roll([x, 27, (z + fz) / 2 - bend], [x, 5 + lift, fz], 4.4, 3.2, coat);
-    b.roll([x, 5 + lift, fz], [x, 2 + lift, fz + 3], 4, 4.4, C.black);
-  });
-  b.roll([0, 60, -26], [0, 59, 27], 17.5, 16, coat);
-  if (cloth) { b.roll([0, 62, -20], [0, 61, 14], 18.6, 18, cloth, { nudge: 1 }); for (const s of [-1, 1]) b.sheet([[s * 14, 64, -30], [s * 14, 64, 22], ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => [s * 17, i % 2 ? 25 : 31, 24 - i * 7])], cloth, 0.5); }
-  b.roll([0, 66, 28], [0, 96, 46], 12.5, 7.8, coat); b.roll([0, 97, 45], [0, 83, 65], 7.6, 4.4, coat, { nudge: 3 });
-  for (const s of [-1, 1]) { b.roll([s * 4, 103, 43], [s * 5, 111, 42], 2.4, 0.8, coat); b.ball([s * 6.2, 95, 52], 0.9, INK, { nudge: 5, plain: true }); }
-  b.thread([[0, 74, 24], [0, 90, 34], [0, 104, 42]], 4.5, mix(coat, '#1d1210', 0.6), -3);
-  b.thread([[0, 66, -42], [0, 58, -52], [0, 34, -54 - run * 8]], 5.5, mix(coat, '#1d1210', 0.55), -2);
-  b.thread([[6, 88, 60], [9, 84, 34], [4, 86, 12]], 1.2, C.deepRed, 5); b.thread([[-6, 88, 60], [-9, 84, 34], [-4, 86, 12]], 1.2, C.deepRed, 5);
-}
-
-// --- what each kind wears -------------------------------------------------------------------------------------
-const CROSS = [[[0, 82], [0, 52]], [[-10, 70], [10, 70]]];
-const LILY = [[[-6, 76], [-3, 71]], [[4, 76], [7, 71]], [[-1.5, 66], [1.5, 61]]];
 const plate = { legs: C.steel, sleeve: C.steel, glove: C.steelDark, helm: 'bascinet', belt: C.gold };
-const jack = (coat, legs, more) => ({ coat, sleeve: coat, legs, shoe: C.brown, badge: CROSS.map((l) => l.map(([x, y]) => [x * 0.6, 58 + (y - 52) * 0.7])), badgeColour: C.red, ...more });
-const arms = (look, spear = true) => (b, pose) => {
-  man(b, look, pose);
-  if (pose < 2) { if (spear) shaft(b, POSES[pose].hands[1], [0, 0, 0], [0, 128, 0]); } else if (pose === 2) shaft(b, [-4, 56, 18], [0, 0, 0], [0, 4, 118]);
-  else b.roll([-17, 108, 4], [-21, 146, 22], 2, 1, C.white, { nudge: 5 });
-};
-const archer = (look) => (b, pose) => {
-  man(b, look, pose);
-  const h = POSES[pose].hands[0];
-  if (pose === 3) { b.thread([[-17, 100, 2], [-19, 126, 12]], 2.6, C.tan, 5); b.roll([-19, 126, 6], [-19, 127, 20], 5, 5, C.grey, { nudge: 6 }); return; }
-  const drawn = pose === 2, mid = drawn ? [6, 78, 34] : h, len = 50;
-  if (drawn) { b.roll([14, 77, 0], mid, 5.4, 3.8, look.sleeve, { nudge: 2 }); b.roll([-14, 77, 0], [-6, 80, 8], 5.4, 3.8, look.sleeve, { nudge: 3 }); }
-  const bow = [-1, -0.6, 0, 0.6, 1].map((k) => [mid[0], mid[1] + k * len, mid[2] + (1 - k * k) * 10 - 6]);
-  b.thread(bow, 2.6, C.tan, 3);
-  b.thread([bow[0], drawn ? [-5, 80, 9] : bow[0], bow[4]], 0.7, C.white, 2);
-  if (drawn) b.thread([[-5, 80, 9], [mid[0], mid[1] + 1, mid[2] + 8]], 1.2, C.white, 4);
-  b.roll([-13, 56, -8], [-16, 34, -14], 4.2, 3.4, C.white); // arrow bag
-};
-const mounted = (coat, cloth, look, spear) => (b, pose) => {
-  horse(b, coat, cloth, pose);
-  if (!look) return;
-  man(b, { ...look, seated: true }, 0, 32);
-  if (spear && pose !== 1) shaft(b, POSES[0].hands[1], [0, 0, 0], [0, 120, 0], true, 32);
-  else if (spear) shaft(b, [-16, 62, 10], [0, 0, 0], [0, -14, 140], true, 32);
-};
+const jack = (coat, legs, more) => ({ coat, legs, shoe: C.brown, arms: 'small', badge: C.red, bag: true, ...more });
 const french = (coat, more) => ({ ...plate, coat, ...more });
-
+const lily = { arms: 'lilies', badge: C.gold };
+const mount = (horse, cloth, more) => ({ ...french(C.steel), horse, cloth, ...more });
 export const LOOKS = {
-  englishArms: [arms({ ...plate, coat: C.white, badge: CROSS, badgeColour: C.red }), arms({ ...plate, coat: C.steel, badge: CROSS, badgeColour: C.red }), arms({ ...plate, coat: C.red, badge: LILY, badgeColour: C.gold })],
-  archer: [archer(jack(C.white, C.deepRed, { helm: 'kettle' })), archer(jack(C.cream, C.grey, { helm: 'hood', hood: C.green, bare: true })), archer(jack(C.tan, C.white, { helm: 'hood', hood: C.red })), archer(jack(C.white, C.green, { hair: C.straw, bare: true }))],
-  frenchArms: [arms(french(C.blue, { badge: LILY, badgeColour: C.gold })), arms(french(C.deepBlue, { long: true, badge: LILY, badgeColour: C.gold })), arms(french(C.rose)), arms(french(C.green, { long: true })), arms(french(C.steel)), arms(french(C.blue))],
-  crossbow: [(b, pose) => {
-    man(b, { coat: C.blue, sleeve: C.blue, legs: C.red, helm: 'kettle', shoe: C.black }, Math.min(pose, 1));
-    b.thread([[0, 60, 10], [0, 62, 34]], 4, C.brown, 5); b.thread([[-18, 62, 24], [0, 62, 33], [18, 62, 24]], 2.4, C.steelDark, 6);
-  }, archer({ coat: C.violet, sleeve: C.violet, legs: C.cream, helm: 'hood', hood: C.blue, shoe: C.brown })],
-  knight: [mounted(C.bay, C.blue, french(C.blue, { badge: null }), true), mounted(C.dapple, C.rose, french(C.rose), true), mounted(C.dun, null, french(C.steel), true)],
-  loose: [mounted(C.bay, C.blue), mounted(C.dapple, null), mounted(C.dun, C.rose)],
-  rider: [mounted(C.dun, null, french(C.green), true), mounted(C.bay, null, french(C.blue), true)],
-  servant: [arms({ coat: C.tan, sleeve: C.steelDark, legs: C.blue, helm: 'kettle', shoe: C.brown }), arms({ coat: C.green, sleeve: C.green, legs: C.brown, helm: 'hood', hood: C.violet, shoe: C.black }), arms({ coat: C.blue, sleeve: C.steelDark, legs: C.cream, helm: 'kettle', shoe: C.brown })],
-  prisoner: [(b) => man(b, { ...plate, helm: null, coat: C.blue, hair: C.brown }, 0), (b) => man(b, { ...plate, helm: null, coat: C.rose, hair: C.straw }, 0), (b) => man(b, { ...plate, helm: null, coat: C.steel, hair: C.grey }, 0)],
+  englishArms: [{ ...plate, coat: C.white, arms: 'cross', badge: C.red }, { ...plate, coat: C.steel, arms: 'cross', badge: C.red }, { ...plate, coat: C.red, ...lily }],
+  king: [{ ...plate, coat: C.red, helm: 'crown', arms: 'quarters', badge: C.gold, long: 'long' }],
+  archer: [jack(C.white, C.deepRed, { helm: 'kettle' }), jack(C.cream, C.grey, { helm: 'hood', hood: C.green, leg2: C.skin }), jack(C.tan, C.white, { helm: 'hood', hood: C.red }), jack(C.white, C.green, { hair: C.straw, leg2: C.skin }), jack('#b9c08a', C.brown, { helm: 'kettle' })],
+  frenchArms: [french(C.blue, lily), french(C.deepBlue, { long: 'long', ...lily }), french(C.rose), french(C.green, { long: 'long' }), french(C.steel), french(C.blue, { long: 'long' }), french(C.gold), french(C.red)],
+  crossbow: [{ coat: C.blue, legs: C.red, helm: 'kettle', shoe: C.black }, { coat: C.violet, legs: C.cream, helm: 'hood', hood: C.blue, shoe: C.brown, bag: true }],
+  knight: [mount(C.bay, C.blue, { coat: C.blue, ...lily }), mount(C.dapple, C.rose, { coat: C.rose }), mount(C.dun, C.red, {}), mount(C.black, C.gold, { coat: C.green })],
+  rider: [mount(C.dun, null, { coat: C.green }), mount(C.bay, null, { coat: C.blue }), mount(C.dapple, null, { coat: C.rose })],
+  servant: [{ coat: C.tan, sleeve: C.steelDark, legs: C.blue, helm: 'kettle', shoe: C.brown }, { coat: C.green, legs: C.brown, helm: 'hood', hood: C.violet, shoe: C.black }, { coat: C.blue, sleeve: C.steelDark, legs: C.cream, helm: 'kettle', shoe: C.brown }],
+  prisoner: [{ ...plate, helm: 'bare', coat: C.blue, hair: C.brown }, { ...plate, helm: 'bare', coat: C.rose, hair: C.straw }, { ...plate, helm: 'bare', coat: C.steel, hair: C.grey }],
+  // Not soldiers: the priests and servants with the baggage, their beasts, and the heralds of both kings at the end.
+  priest: [{ coat: C.white, sleeve: C.white, legs: C.black, long: 'robe', hair: C.brown, belt: C.white }, { coat: C.black, sleeve: C.black, legs: C.black, long: 'robe', hair: C.grey, belt: C.white }],
+  boy: [{ coat: C.red, legs: C.blue, hair: C.straw, shoe: C.brown }],
+  herald: [{ coat: C.blue, sleeve: C.white, legs: C.red, long: 'long', ...lily, hair: C.brown, shoe: C.black }, { coat: C.red, sleeve: C.white, legs: C.white, long: 'long', arms: 'quarters', badge: C.gold, hair: C.straw, shoe: C.black }],
+  beast: [mount(C.bay, null), mount(C.dun, null), mount(C.dapple, null)],
 };
-const HORSED = new Set(['knight', 'rider', 'loose']);
-
-// Paint one cell. `pose` 'fallen' leaves only the pen drawing, as on a page whose colours were never filled in.
-export function paintFigure(g, kind, look, dir, pose) {
-  const fallen = pose === 'fallen', yaw = (dir * Math.PI) / 4;
-  if (!fallen) { // a little wet earth under the feet
-    g.fillStyle = 'rgba(40,28,20,.28)'; g.beginPath(); g.ellipse(3, 0, HORSED.has(kind) ? 44 : 19, HORSED.has(kind) ? 19 : 9, 0, 0, 7); g.fill();
-  }
-  const b = brush(g, yaw, { ink: fallen, lying: fallen, thin: HORSED.has(kind) && !fallen ? 0.9 : 0.82 });
-  if (fallen) man(b, { legs: C.steel, sleeve: C.steel, coat: [C.blue, C.rose, C.white][look % 3], helm: kind === 'archer' ? null : 'bascinet' }, look % 2 ? 1 : 3);
-  else LOOKS[kind][look](b, pose);
-  b.lay();
+export const ROW = {};
+export function dyeTable() {
+  const rows = [];
+  for (const kind in LOOKS) { ROW[kind] = rows.length; rows.push(...LOOKS[kind]); }
+  const wide = SLOTS.length + 1, data = new Uint8Array(rows.length * wide * 4);
+  rows.forEach((l, r) => {
+    const base = { shoe: l.legs, glove: C.skin, hood: C.skin, hair: C.brown, belt: C.brown, skin: C.skin, steel: C.steel, steelDark: C.steelDark, wood: C.tan, white: C.white, gold: C.gold, black: C.black, yew: '#c8682a', horse: C.bay, sleeve: l.coat, badge: C.gold, ...l };
+    base.leg2 = l.leg2 || l.legs; base.mane = '#2f201a'; base.cloth = l.cloth || base.horse;
+    SLOTS.forEach((s, i) => { data.set([...channels(base[s]), base[s] === C.gold ? 255 : base[s] === C.steel ? 128 : 0], (r * wide + i) * 4); });
+    data.set([HELM[l.helm] || 4, BADGE[l.arms] || 0, SKIRT[l.long] || 15, (l.bag ? 1 : 0) + (l.cloth ? 2 : 0)], (r * wide + SLOTS.length) * 4);
+  });
+  return { data, wide, tall: rows.length };
 }
-export const cellFor = (kind, pose) => (pose === 'fallen' ? { w: 176, h: 126, ox: 88, oy: 66 } : HORSED.has(kind) ? { w: 236, h: 256, ox: 118, oy: 206 } : { w: 176, h: 206, ox: 88, oy: 174 });
+
+// --- the parts ------------------------------------------------------------------------------------------------------
+// Joints as rig.js knows them. A part runs from a point near one joint to a point near another, with a radius at each end.
+const J = { root: 0, chest: 1, head: 2, knee: [3, 4], foot: [5, 6], elbow: [7, 8], hand: [9, 10], tool: 11, bow: 12, nock: 13, hem: 14, hip: 15,
+  body: 20, neck: 21, poll: 22, hock: [23, 24, 25, 26], hoof: [27, 28, 29, 30], tail: 31 };
+export const SHAPE = { roll: 0, skirt: 1, thread: 2, chest: 3, trapper: 4 };
+export const WHEN = { always: 0, bascinet: 1, kettle: 2, hood: 3, bare: 4, crown: 5, bag: 6, trapper: 7, rider: 8, face: 9, stuck: 21 };
+// What a figure has in its hands. The bow goes with an archer whether he shoots, hammers or carries his stake.
+export const TOOL = { none: 0, spear: 10, bow: 11, drawn: 12, mallet: 13, stake: 14, sword: 15, crossbow: 16, axe: 17, cross: 18, staff: 19, sack: 20 };
+
+const O = [0, 0, 0];
+function humanParts(mounted) {
+  const out = [], who = mounted ? WHEN.rider : 0;
+  const add = (ja, a, ra, jb, b, rb, slot, { shape = 'roll', nudge = 0, when = who } = {}) => out.push({ ja, a, ra, jb, b, rb, slot: SLOTS.indexOf(slot), shape: SHAPE[shape], nudge, when });
+  for (const s of [0, 1]) {
+    const side = s ? -1 : 1;
+    add(J.hip, [side * 7, 0, 0], 7.5, J.knee[s], O, 6, 'legs'); add(J.knee[s], O, 5.8, J.foot[s], O, 4.2, s ? 'leg2' : 'legs');
+    add(J.foot[s], [0, -1, 0], 4.2, J.foot[s], [side, -2.5, 11], 2.2, 'shoe');
+    add(J.chest, [side * 14, 30, 0], 6.8, J.elbow[s], O, 5.2, 'sleeve'); add(J.elbow[s], O, 5.2, J.hand[s], O, 3.8, 'sleeve'); add(J.hand[s], O, 4, J.hand[s], [0, 0.1, 0], 4, 'glove', { nudge: 1 });
+  }
+  add(J.chest, [0, 4, 0], 11.5, J.hem, O, 16.5, 'coat', { shape: 'skirt', nudge: mounted ? -4 : 3 });
+  add(J.chest, [0, 3, 0], 11.5, J.chest, [0, 26, 1], 14.5, 'coat', { shape: 'chest', nudge: 2 });
+  add(J.chest, [-10, 3, 6], 1.4, J.chest, [10, 3, 6], 1.4, 'belt', { shape: 'thread', nudge: 6 });
+  if (!mounted) add(J.chest, [-12, 9, -9], 4.2, J.chest, [-15, -12, -14], 3.4, 'white', { when: WHEN.bag });
+  // Heads: a pointed bascinet with its visor shut, a kettle hat, a hood, bare hair, or a crown on a helmet.
+  for (const w of [WHEN.bascinet, WHEN.crown]) {
+    add(J.head, [0, -3, 0], 11.5, J.head, [0, 5, 1], 8, 'steelDark', { when: w }); add(J.head, [0, 11, 0], 9.8, J.head, [0, 22, -3], 2.6, 'steel', { when: w, nudge: 3 });
+    if (w === WHEN.bascinet) { add(J.head, [0, 9.5, 2.5], 8.6, J.head, [0, 6, 12], 1.8, 'steel', { when: w, nudge: 8 }); add(J.head, [-5.5, 12.5, 7.5], 0.5, J.head, [5.5, 12.5, 7.5], 0.5, 'black', { when: w, shape: 'thread', nudge: 10 }); }
+  }
+  if (!mounted) {
+    add(J.head, [0, 9, 2], 6.8, J.head, [0, 12, 2], 6.8, 'skin', { when: WHEN.crown, nudge: 6 });
+    for (const x of [-7, -3.5, 0, 3.5, 7]) add(J.head, [x, 16, 6], 1.8, J.head, [x * 1.2, 26, 7], 0.9, 'gold', { when: WHEN.crown, nudge: 9 });
+    add(J.head, [-8, 16, 5], 2, J.head, [8, 16, 5], 2, 'gold', { when: WHEN.crown, nudge: 9 });
+    for (const w of [WHEN.kettle, WHEN.hood, WHEN.bare]) { add(J.head, [0, -4, 0], 6, J.head, [0, 3, 0], 5.5, w === WHEN.hood ? 'hood' : 'skin', { when: w }); add(J.head, [0, 8, 1.5], 7.2, J.head, [0, 14, 0.5], 7.6, 'skin', { when: w, nudge: 2 }); }
+    add(J.head, [0, 17, 0], 8.6, J.head, [0, 23, 0], 5, 'steel', { when: WHEN.kettle, nudge: 5 }); add(J.head, [-13, 16, 5], 1.7, J.head, [13, 16, 5], 1.7, 'steel', { when: WHEN.kettle, nudge: 7 });
+    add(J.head, [0, 15, -3], 9, J.head, [0, 0, -4], 10.5, 'hood', { when: WHEN.hood, nudge: -3 }); add(J.head, [0, 20, -5], 5, J.head, [3, 14, -17], 2, 'hood', { when: WHEN.hood, nudge: -4 });
+    add(J.head, [0, 16, -3], 7.8, J.head, [0, 10, -5], 7, 'hair', { when: WHEN.bare, nudge: -1 });
+    add(J.head, [0, 11.5, 6.5], 1.7, J.head, [0, 9.4, 8.6], 1.5, 'skin', { when: WHEN.face, shape: 'thread', nudge: 7 });
+    for (const x of [-3.2, 3.2]) add(J.head, [x, 13, 6.6], 0.8, J.head, [x, 13.2, 6.6], 0.8, 'black', { when: WHEN.face, shape: 'thread', nudge: 9 });
+    add(J.head, [-1.8, 5.8, 7.2], 0.35, J.head, [1.8, 5.8, 7.2], 0.35, 'black', { when: WHEN.face, shape: 'thread', nudge: 8 });
+  }
+  // Arrows that found a man and stayed in his coat.
+  if (!mounted) for (const [x, y, z] of [[7, 20, 12], [-6, 9, 12]]) add(J.chest, [x, y, z], 0.7, J.chest, [x * 1.5, y + 13, z + 13], 0.7, 'white', { shape: 'thread', when: WHEN.stuck, nudge: 8 });
+  // Weapons and tools.
+  const tool = (w, list) => list.forEach(([a, ra, b, rb, slot, joint = J.tool, nudge = 4]) => add(joint, a, ra, joint, b, rb, slot, { when: w, nudge, shape: ra < 2.6 && rb < 2.6 ? 'thread' : 'roll' }));
+  tool(TOOL.spear, [[[0, -46, 0], 1.2, [0, 76, 0], 1.2, 'wood'], [[0, 76, 0], 2.7, [0, 90, 0], 0.5, 'white']]);
+  if (mounted) return out;
+  tool(TOOL.sword, [[[0, 2, 0], 1.9, [0, 44, 0], 0.7, 'white'], [[-6, 3, 0], 1.2, [6, 3, 0], 1.2, 'gold']]);
+  tool(TOOL.axe, [[[0, -34, 0], 1.3, [0, 56, 0], 1.3, 'wood'], [[0, 44, 5], 2.7, [0, 54, 5], 2.7, 'steel'], [[0, 49, -1], 2.4, [0, 48, -10], 0.4, 'steel'], [[0, 56, 0], 1.6, [0, 68, 0], 0.4, 'white']]);
+  tool(TOOL.mallet, [[[0, -6, 0], 1.5, [0, 24, 0], 1.5, 'wood'], [[0, 26, -8], 5.6, [0, 26, 8], 5.6, 'wood', J.tool, 6]]);
+  tool(TOOL.stake, [[[0, -34, 0], 2.4, [0, 62, 0], 2.4, 'wood'], [[0, 62, 0], 2.4, [0, 76, 0], 0.4, 'white']]);
+  tool(TOOL.crossbow, [[[0, 16, 12], 2, [0, 20, 38], 2, 'wood', J.chest, 6], [[-18, 18, 28], 1.2, [0, 20, 37], 1.6, 'steelDark', J.chest, 7], [[18, 18, 28], 1.2, [0, 20, 37], 1.6, 'steelDark', J.chest, 7]]);
+  tool(TOOL.cross, [[[0, -52, 0], 1.4, [0, 62, 0], 1.4, 'wood'], [[0, 60, 0], 2.4, [0, 88, 0], 2.4, 'gold'], [[-11, 77, 0], 2.4, [11, 77, 0], 2.4, 'gold']]);
+  tool(TOOL.staff, [[[0, -30, 0], 1.3, [0, 22, 0], 1.3, 'white']]);
+  tool(TOOL.sack, [[[-4, 10, -15], 9, [4, 26, -14], 7, 'wood', J.chest, 0]]);
+  const curve = [-1, -0.62, 0, 0.62, 1].map((k) => [0, k * 50, (1 - k * k) * 11 - 6]);
+  for (let i = 0; i < 4; i++) add(J.bow, curve[i], 1.8, J.bow, curve[i + 1], 1.8, 'yew', { shape: 'thread', when: TOOL.bow, nudge: 3 });
+  for (const k of [0, 4]) add(J.bow, curve[k], 0.35, J.nock, O, 0.35, 'white', { shape: 'thread', when: TOOL.bow, nudge: 2 });
+  add(J.nock, O, 0.7, J.hand[0], [0, 3, 10], 0.7, 'white', { shape: 'thread', when: TOOL.drawn, nudge: 5 });
+  return out;
+}
+function horseParts() {
+  const out = [], add = (ja, a, ra, jb, b, rb, slot, { shape = 'roll', nudge = 0, when = 0 } = {}) => out.push({ ja, a, ra, jb, b, rb, slot: SLOTS.indexOf(slot), shape: SHAPE[shape], nudge, when });
+  for (let i = 0; i < 4; i++) {
+    const x = i % 2 ? -9 : 9, z = i < 2 ? 28 : -27;
+    add(J.body, [x, 52, z], i < 2 ? 7.5 : 9, J.hock[i], O, 4.8, 'horse'); add(J.hock[i], O, 4.5, J.hoof[i], [0, 4, 0], 3.3, 'horse'); add(J.hoof[i], [0, 3, 0], 4, J.hoof[i], [0, 0, 3], 4.5, 'black');
+  }
+  add(J.body, [0, 60, -26], 17.5, J.body, [0, 59, 27], 16, 'horse');
+  add(J.body, [0, 66, -4], 17, J.body, [0, 27, -4], 19, 'cloth', { shape: 'trapper', when: WHEN.trapper, nudge: 2 });
+  add(J.neck, O, 12.5, J.poll, O, 7.8, 'horse', { nudge: 2 }); add(J.poll, O, 7.6, J.poll, [0, -14, 20], 4.4, 'horse', { nudge: 5 });
+  for (const s of [-1, 1]) { add(J.poll, [s * 4, 6, -2], 2.4, J.poll, [s * 5, 15, -3], 0.8, 'horse', { nudge: 4 }); add(J.poll, [s * 6.2, -2, 7], 0.9, J.poll, [s * 6.2, -1.9, 7], 0.9, 'black', { shape: 'thread', nudge: 8 }); }
+  add(J.neck, [0, 8, -8], 3.2, J.poll, [0, 7, -5], 2.6, 'mane', { nudge: 1 });
+  add(J.body, [0, 66, -42], 2.6, J.tail, O, 3.6, 'mane', { nudge: -2 }); add(J.tail, O, 3.6, J.tail, [0, -20, -3], 1.2, 'mane', { nudge: -2 });
+  for (const s of [-1, 1]) add(J.poll, [s * 5.5, -11, 14], 0.6, J.body, [s * 7, 86, 10], 0.6, 'cloth', { shape: 'thread', when: WHEN.rider, nudge: 5 });
+  return out;
+}
+export const PARTS = { man: () => humanParts(false), horse: () => [...horseParts(), ...humanParts(true)] };

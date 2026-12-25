@@ -1,4 +1,4 @@
-/* Upstream: the guide's palette and type, laid over /tokens.css by name so the shared top bar, footer and controls pick
+/* City Hall Explained: the guide's palette and type, laid over /tokens.css by name so the shared top bar, footer and controls pick
    them up. The land is coloured by how far upstream a place is, from Washington down to your street; river.js reads the
    same --land-* values, so the drawing and the page never disagree. Source Serif 4 Italic for headings, Schibsted Grotesk
    for text (both SIL OFL 1.1, licences in /fonts/). */

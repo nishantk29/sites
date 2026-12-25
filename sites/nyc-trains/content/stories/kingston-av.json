@@ -1,0 +1,55 @@
+{
+ "id": "sub:249",
+ "story": [
+  [
+   "The name",
+   "Several avenues in this part of Brooklyn are named for cities upstate. In order, they follow a trip north up the Hudson River and then west along the Erie Canal. After Kingston come Albany, Troy, Schenectady, Utica, Rochester and Buffalo.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "One track over another",
+   "The station opened on August 23, 1920. It has two levels, one above the other. Trains toward New Lots Avenue use the upper one, and trains toward Manhattan use the lower one. Express trains pass on a second track on each level.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The house at 770",
+   "Near the station is 770 Eastern Parkway, the world headquarters of the Chabad-Lubavitch movement of Hasidic Jews. The group’s leader came here from Europe in 1940. The house was planned ten years earlier, as a doctor’s office and home. In 2025 a state bill proposed adding the headquarters to the station’s name.",
+   [
+    "forward",
+    "nyu",
+    "chi",
+    "bill"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Kingston Avenue sign, Crown Heights",
+   "http://forgotten-ny.com/2015/02/kingston-avenue-sign-crown-heights"
+  ],
+  "wiki": [
+   "Wikipedia, Kingston Avenue station",
+   "https://en.wikipedia.org/wiki/Kingston_Avenue_station"
+  ],
+  "forward": [
+   "The Forward, On a tour of Hasidic Brooklyn, 2025",
+   "https://forward.com/culture/760741/crown-heights-hasidic-tour"
+  ],
+  "nyu": [
+   "New York University, Remembering Crown Heights",
+   "https://wp.nyu.edu/crownheights/history-and-geography/crown-heights-from-the-1950s-to-today"
+  ],
+  "chi": [
+   "CrownHeights.info, 770 Before It Was 770, 2024",
+   "https://crownheights.info/chabad-news/873459/crown-heights-history-770-before-it-was-770"
+  ],
+  "bill": [
+   "New York State Senate, Assembly Bill 2025-A9081A",
+   "https://www.nysenate.gov/legislation/bills/2025/A9081"
+  ]
+ }
+}

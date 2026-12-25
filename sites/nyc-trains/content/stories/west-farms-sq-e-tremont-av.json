@@ -1,0 +1,47 @@
+{
+ "id": "sub:214",
+ "story": [
+  [
+   "The name",
+   "In the 1660s two English settlers, Edward Jessup and John Richardson, moved here with a group of families. They all had farms, and they were west of the place they had come from. They called their new home West Farms. The station itself used to be called 177th Street.",
+   [
+    "ny1",
+    "wiki"
+   ]
+  ],
+  [
+   "The old end",
+   "This stop opened on November 26, 1904. The line’s first terminal was a little to the north, at 180th Street-Bronx Park. Trains no longer go there. The empty trackways that led to it are still in place, just past the platforms.",
+   [
+    "wiki",
+    "nycsw"
+   ]
+  ],
+  [
+   "Zoo animals in glass",
+   "The Bronx Zoo is a few blocks north, and the glass along the platforms shows its animals. Naomi Campbell filled 13 glass panels with animals in 2004. She had worked in animal sciences before this. The work is called Animal Tracks.",
+   [
+    "wiki",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "ny1": [
+   "NY1, How the Bronx got the The, 2015",
+   "https://ny1.com/nyc/bronx/news/2015/06/7/what-s-in-a-name--how--the--bronx-got-the--the-"
+  ],
+  "wiki": [
+   "Wikipedia, West Farms Square-East Tremont Avenue station",
+   "https://en.wikipedia.org/wiki/West_Farms_Square%E2%80%93East_Tremont_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Animal Tracks",
+   "https://mta.info/agency/arts-design/collection/animal-tracks"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "https://nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ]
+ }
+}

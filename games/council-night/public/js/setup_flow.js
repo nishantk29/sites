@@ -4,6 +4,7 @@
 import { SETUP_STEPS, PRESETS, presetById, presetMessages, presetFits, recommendedFor, seatingDefault, seatingOfMode, modeFor, seatingProblem,
   cleanSetup, cleanSaved, addSaved, renameSaved, deleteSaved, stepProblem, furthestStep, houseMatches, advancedSummary } from './presets.js';
 import { MIN_PLAYERS, MAX_PLAYERS } from './rules.js';
+import { seatedChamber } from './art.js';
 import { startNote } from '../rooms/views.js';
 import { SETUP_STORE_KEY, PRESETS_STORE_KEY, SLIDE_MS, REDUCED_FADE_MS, SWIPE_MIN_PX, ADVANCED_OPEN_DEFAULT, DEFAULT_PRESET_ID } from './config-defaults.js';
 import { setupScreen, presetsPage, previewBody } from './setup_ui.js';
@@ -85,22 +86,29 @@ export function makeSetup({ S, send, store, render, esc, ui, art, toast, openShe
 
   function guestLobby(v) {
     const n = seated(v).length;
-    return `<section class="gs gs-guest" aria-label="Setup"><h1 class="gs-h" tabindex="-1">Who’s playing?</h1>
-      <div class="rm rm-step">
-        <div class="rm-slot" data-slot="code"></div>
+    const names = seated(v).map((p) => esc(p.name));
+    return `<section class="gs gs-guest" aria-label="Setup"><div class="gs-slide"><div class="gs-lead field">${seatedChamber(names, '<h1 class="gs-h" tabindex="-1">Waiting for the host</h1><p class="gs-sub">Your card comes when the game starts.</p>', MIN_PLAYERS)}</div>
+      <div class="gs-body rest"><div class="rm rm-step">
         <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
         <div class="rm-slot" data-slot="players"></div>
         <p class="rm-status" role="status">${esc(startNote({ count: n, min: MIN_PLAYERS, max: MAX_PLAYERS, isHost: false }))}</p></div>
-      <p class="gs-note">The host is choosing the table rules and will deal when everyone is here.</p>
       <p class="gs-note">Table rules: ${esc(advancedSummary(v.house))}</p>
       <button type="button" class="f-btn f-btn--secondary gs-sec" data-a="roles">Roles in this game</button>
-      <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div></section>`;
+      <div class="rm rm-step"><div class="rm-slot" data-slot="code"></div><div class="rm-slot" data-slot="leave"></div></div></div></div></section>`;
   }
 
   function html(v) {
     if (!v.me?.host) return guestLobby(v);
     const st = state(v); const c = ctxOf(v, st);
     return st.page === 'presets' ? presetsPage(c) : setupScreen(c);
+  }
+
+  // The phone's Back in the setup: out of the presets, or one step back. Null on the first step, where Back leaves.
+  function backStep(v) {
+    if (!v.me?.host) return null;
+    const st = state(v);
+    if (st.page) return { key: `gs-${st.page}`, close: () => { st.page = null; S.ui.setupFocus = 'heading'; render(); } };
+    return st.step > 0 ? { key: `gs-${st.step}`, close: () => setStep(v, st.step - 1) } : null;
   }
 
   // Returns true when the action is the setup's.
@@ -177,5 +185,5 @@ export function makeSetup({ S, send, store, render, esc, ui, art, toast, openShe
     });
   }
 
-  return { html, handle, afterPaint, onView, wire, state };
+  return { html, handle, backStep, afterPaint, onView, wire, state };
 }

@@ -1,0 +1,40 @@
+{
+ "id": "sub:B20",
+ "story": [
+  [
+   "A railroad to the beach",
+   "A steam railroad to Coney Island was here long before the subway. The company was set up in 1862, and its trains reached Coney Island in 1864. The tracks were at street level. The elevated line took their place, and this station opened on July 29, 1916.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Bensonhurst-by-the-Sea",
+   "In the late 1880s James Lynch bought land here from the Benson family and laid out a seaside suburb. He planted five thousand shade trees and built 1,000 villas. He named it Bensonhurst-by-the-Sea. It ran from 20th to 23rd Avenue, so this stop stands at its old edge.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Forty panels of color",
+   "The glass along the platforms is one artwork in forty panels, full of slanting color patterns. Odili Donald Odita made it in 2012 and called it Kaleidoscope. He took the colors from what he saw in Bensonhurst.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 20th Avenue station (BMT West End Line)",
+   "https://en.wikipedia.org/wiki/20th_Avenue_station_(BMT_West_End_Line)"
+  ],
+  "parks": [
+   "NYC Parks, Bensonhurst Park historical sign",
+   "https://www.nycgovparks.org/parks/bensonhurst-park/highlights"
+  ],
+  "art": [
+   "MTA Arts & Design, Kaleidoscope",
+   "https://mta.info/agency/arts-design/collection/kaleidoscope"
+  ]
+ }
+}

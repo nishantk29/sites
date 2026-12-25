@@ -1,0 +1,59 @@
+{
+ "id": "sub:D42",
+ "story": [
+  [
+   "Two trains, stacked",
+   "The station opened in 1919 with one pair of tracks on top of the other. Q trains use the upper level and F trains the lower one. It took over from the Culver Depot, where trains to Coney Island had ended at street level.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "The bridge to the fish",
+   "A footbridge used to lead from the station over Surf Avenue to the New York Aquarium and the boardwalk. It had stood for about 50 years when rust made it unsafe. Crews tore it down overnight in August 2013, and people now cross at street level.",
+   [
+    "wiki",
+    "cbs"
+   ]
+  ],
+  [
+   "A wall like a wave",
+   "The side facing the ocean ripples in and out. The artist Vito Acconci worked with the station’s architects on it, and Wavewall was finished in 2005. He was thinking of waves and of the Cyclone roller coaster. The old walls had blocked the ocean view, and these let it in.",
+   [
+    "art",
+    "nut"
+   ]
+  ],
+  [
+   "Before the station",
+   "A roller coaster once ran on about the same spot where the station stands now. The Cyclone is a different one, and you can see it from the west end of the platforms.",
+   [
+    "art",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, West Eighth Street-New York Aquarium station",
+   "https://en.wikipedia.org/wiki/West_Eighth_Street%E2%80%93New_York_Aquarium_station"
+  ],
+  "nut": [
+   "The SubwayNut, West 8 Street-NY Aquarium",
+   "https://subwaynut.com/ct/w_8_ny_aquariumf/index.php"
+  ],
+  "cbs": [
+   "CBS New York, Coney Island Pedestrian Bridge Torn Down, 2013",
+   "https://www.cbsnews.com/newyork/news/coney-island-pedestrian-bridge-torn-down"
+  ],
+  "art": [
+   "MTA Arts & Design, Wavewall",
+   "https://mta.info/agency/arts-design/collection/wavewall"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Culver Line",
+   "http://nycsubway.org/wiki/BMT_Culver_Line"
+  ]
+ }
+}

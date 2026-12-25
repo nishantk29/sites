@@ -1,0 +1,57 @@
+{
+ "id": "sub:J31",
+ "story": [
+  [
+   "The name",
+   "Tadeusz Kosciuszko was a Polish officer who came to help America win the Revolutionary War. He became a brigadier general. In his will he asked that the money from his American property be used to free enslaved people.",
+   [
+    "mayor"
+   ]
+  ],
+  [
+   "The missing z",
+   "For years the city’s official map spelled the street Kosciusko, with no z. In 1997 Mayor Rudolph Giuliani signed a law to put the z back. People still disagree about how to say it. A Polish diplomat suggested ko-SHCH-OO-SH-ko.",
+   [
+    "mayor",
+    "nyt"
+   ]
+  ],
+  [
+   "The other hero",
+   "The stairs at the east end come down at Kossuth Place, named for another fighter for freedom from Europe. Lajos Kossuth led Hungary in its struggle for independence. He began a tour of the United States in 1851 and spoke to the House of Representatives.",
+   [
+    "wiki",
+    "book"
+   ]
+  ],
+  [
+   "Sun-like flowers",
+   "The 16 glass panels on the platforms show bright plants, some shaped like the sun and its rays. Ron Calloway made them in 2002, the last year of his life. As a boy he designed costumes for children’s parades in his neighborhood.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "mayor": [
+   "Office of the Mayor, release 225-97, April 1997",
+   "https://www.nyc.gov/html/om/html/97/sp225-97.html"
+  ],
+  "nyt": [
+   "The New York Times, How Do You Pronounce Kosciuszko?, 2017",
+   "https://www.nytimes.com/2017/04/28/nyregion/kosciuszko-bridge-pronounciation.html"
+  ],
+  "wiki": [
+   "Wikipedia, Kosciuszko Street station",
+   "https://en.wikipedia.org/wiki/Kosciuszko_Street_station"
+  ],
+  "book": [
+   "Benardo and Weiss, Brooklyn by Name",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Euphorbias",
+   "https://mta.info/agency/arts-design/collection/euphorbias"
+  ]
+ }
+}

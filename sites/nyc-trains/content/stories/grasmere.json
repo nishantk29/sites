@@ -1,0 +1,41 @@
+{
+ "id": "sub:S27",
+ "story": [
+  [
+   "A name from the lakes",
+   "This part of Staten Island was full of ponds and lakes. It looked a bit like Grasmere, a village in the Lake District of England. The name is often credited to Sir Roderick Cameron, who built a mansion nearby in the 1800s.",
+   [
+    "area",
+    "fny"
+   ]
+  ],
+  [
+   "A $555 station",
+   "The first station opened in 1886 and cost $555.35. A brick station house followed in 1933. It was knocked down when the station was rebuilt between 2012 and 2014, and riders used a temporary platform during the work.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The lost beach branch",
+   "North of here, another line once joined the tracks. It was the South Beach Branch. It closed on March 31, 1953, because it had few riders and the railroad was short of money.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Grasmere station",
+   "https://en.wikipedia.org/wiki/Grasmere_station_(Staten_Island_Railway)"
+  ],
+  "area": [
+   "Wikipedia, Grasmere, Staten Island",
+   "https://en.wikipedia.org/wiki/Grasmere,_Staten_Island"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 1",
+   "https://forgotten-ny.com/?p=20889"
+  ]
+ }
+}

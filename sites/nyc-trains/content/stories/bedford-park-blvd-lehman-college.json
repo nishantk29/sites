@@ -1,0 +1,47 @@
+{
+ "id": "sub:405",
+ "story": [
+  [
+   "Changing the name",
+   "This stop was first planned as 200th Street. In April 1915, three years before it opened, the state’s transit commission voted to call it Bedford Park Boulevard. The second name honors Lehman College, which split from Hunter College in 1968 and was named for Governor Herbert Lehman.",
+   [
+    "wiki",
+    "lehman"
+   ]
+  ],
+  [
+   "Under the tracks",
+   "The station house sits on the ground with the tracks on top of it, because of the way the streets are laid out. From here back to 170th Street, every other stop on the line is right above Jerome Avenue. This one is not.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "A garden in glass",
+   "A glass mosaic by Andrea Dezsö fills a whole wall of the station house. It shows an imaginary garden with oversized fruit, vines, insects and animals. The work is called Community Garden and dates from 2006, when the station was renovated.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Bedford Park Boulevard-Lehman College station",
+   "https://en.wikipedia.org/wiki/Bedford_Park_Boulevard%E2%80%93Lehman_College_station"
+  ],
+  "lehman": [
+   "Lehman College, Historic Campus",
+   "https://www.lehman.edu/about/lehman-legacy/historic-campus"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Woodlawn Line",
+   "http://www.nycsubway.org/wiki/IRT_Woodlawn_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Community Garden",
+   "https://mta.info/agency/arts-design/collection/community-garden"
+  ]
+ }
+}

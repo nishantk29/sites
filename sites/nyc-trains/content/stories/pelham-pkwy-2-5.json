@@ -1,0 +1,57 @@
+{
+ "id": "sub:211",
+ "story": [
+  [
+   "The name",
+   "The street’s full name is the Bronx and Pelham Parkway, because it links Bronx Park with Pelham Bay Park. The state legislature gave it that name in 1884. The idea came from a group led by John Mullaly, who wanted more parks before the area filled up with buildings.",
+   [
+    "parks",
+    "bid"
+   ]
+  ],
+  [
+   "Dressed in concrete",
+   "Most elevated stations show their steel. This one, opened on March 3, 1917, was covered in concrete to suit the wide, green parkway it crosses. Some of the supports along the sidewalks may only be there for looks. It joined the National Register of Historic Places in 2005.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "Animals on the walls",
+   "In 1976 the oil company Exxon paid to brighten up four subway stations. This one got posters of animals, and of parts of animals, on its platform walls. The Bronx Zoo is close by. The designers had $5,000 to spend.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Flowers and old photos",
+   "The 24 glass windows are by Tomie Arai and date from 2007. They show flowers and leaves of different seasons. Look closely for small black and white photographs of nearby streets, taken between 1899 and 1969 and baked onto the glass.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Pelham Parkway historical sign",
+   "https://www.nycgovparks.org/parks/pelham-parkway/history"
+  ],
+  "bid": [
+   "White Plains Road Business Improvement District, History",
+   "https://pelhamparkway.com/history"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT White Plains Road Line",
+   "http://www.nycsubway.org/wiki/IRT_White_Plains_Road_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Pelham Parkway station",
+   "https://en.wikipedia.org/wiki/Pelham_Parkway_station_(IRT_White_Plains_Road_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Back to the Garden",
+   "https://mta.info/agency/arts-design/collection/back-to-the-garden"
+  ]
+ }
+}

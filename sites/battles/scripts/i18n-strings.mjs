@@ -1,12 +1,13 @@
 // Every English string one battle page can show: the words in the built page, then the ones its scripts write in.
 import { readFileSync } from 'node:fs';
-import { translatePage } from './i18n-lib.mjs';
+import { translatePage } from '../../../scripts/i18n/lib.mjs';
 
 const root = new URL('../', import.meta.url);
 // Written by public/js/engine/player.js, lessons.js and the battle's main.js. {0} and {1} stand for numbers.
 export const ENGINE = ['Play the battle', 'Pause', 'Play again', 'Keep going', 'Switch to light mode', '{0} of {1}'];
 // What one battle's own scripts write and the others' don't.
-const EXTRA = { gettysburg: ['{0} July, {1} am', '{0} July, {1} pm'],
+const EXTRA = { 'red-cliffs': ['Huang Gai wants', 'The allies want', 'The allies', 'Cao Cao wants', 'Cao Cao'],
+  gettysburg: ['{0} July, {1} am', '{0} July, {1} pm'],
   malta: ['May', 'June', 'July', 'August', 'September'].map((m) => `{0} ${m} 1565`).concat('Day {0} of {1}',
     // The captions under the small map, read from the script that writes them.
     [...readFileSync(new URL('public/js/malta/island.js', root), 'utf8').matchAll(/\[[\d.]+, '([^']+)'\]/g)].map((m) => m[1])) };
@@ -19,9 +20,9 @@ export async function strings(slug) {
   const b = await import(new URL(`public/js/${slug}/battle.js`, root));
   for (const c of b.CHAPTERS) seen.add(c.title).add(c.text);
   for (const l of b.LESSONS) for (const v of Object.values(l)) seen.add(v);
-  seen.add(b.IDEA);
+  if (b.IDEA) seen.add(b.IDEA); // Red Cliffs has none
   seen.add(b.MOMENT.says);
-  if (/[a-z]/.test(b.MOMENT.scale)) seen.add(b.MOMENT.scale); // "65 to 145"; a bare figure needs no translation
+  if (b.MOMENT.scale && /[a-z]/.test(b.MOMENT.scale)) seen.add(b.MOMENT.scale); // "65 to 145"; a bare figure needs no translation
   for (const u of b.UNITS) for (const v of [u.label, u.who]) if (v) seen.add(v);
   for (const s of [...ENGINE, ...(EXTRA[slug] || [])]) seen.add(s);
   return [...seen];

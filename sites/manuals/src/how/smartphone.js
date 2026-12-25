@@ -3,7 +3,7 @@ export default {
   name: 'a smartphone',
   title: 'Smartphone',
   group: 'phones',
-  categories: ['Smartphone', 'Phone'],
+  categories: ['Smartphone', 'Phone', 'Tablet'],
   label: 'A smartphone in layers: touch glass, screen, metal frame with the main chip and battery, cameras, charging coil and back cover.',
   lead: 'It is a small computer, a radio and a camera behind one sheet of glass. The battery takes up the most room, and nearly everything else is packed around it.',
   steps: [

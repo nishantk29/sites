@@ -1,0 +1,52 @@
+{
+ "id": "sub:A51",
+ "story": [
+  [
+   "Three names",
+   "This is three stations joined together, and they used to have three names. The J and Z platforms were Eastern Parkway. The A and C platforms were Broadway-East New York. Only the L platforms were called Broadway Junction. In 2003 the whole place took that name.",
+   [
+    "mta"
+   ]
+  ],
+  [
+   "Delayed by war",
+   "The A and C platforms were nearly finished when World War II brought a halt to construction. They finally opened on December 30, 1946. A 43-foot escalator up to the older elevated lines came later still, on July 1, 1948, because supplies were late.",
+   [
+    "plan",
+    "wiki"
+   ]
+  ],
+  [
+   "The high platform",
+   "The L platforms are among the highest in the city. They sit above the J and Z tracks, which are already up in the air. At the north end the track drops steeply and goes into a tunnel only about 200 yards away.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Glass by Al Loving",
+   "The colored glass around the station is by the artist Al Loving. He made 77 panels, each one different, and a glass mosaic wall seven feet by ten feet. The work dates from 2001 and is called Brooklyn, New Morning.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA, public notice on Broadway Junction",
+   "https://www.mta.info/document/125821"
+  ],
+  "plan": [
+   "NYC Planning, Broadway Junction Transportation Study",
+   "https://www.nyc.gov/assets/planning/download/pdf/plans/transportation/broadway_junction_complete.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Broadway Junction station",
+   "https://en.wikipedia.org/wiki/Broadway_Junction_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Brooklyn, New Morning",
+   "https://www.mta.info/agency/arts-design/collection/brooklyn-new-morning"
+  ]
+ }
+}

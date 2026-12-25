@@ -1,0 +1,62 @@
+{
+ "id": "sub:H11",
+ "story": [
+  [
+   "The name",
+   "This village was first called Far Rockaway in the mid-1800s, to tell it apart from Near Rockaway, now East Rockaway. Mott Avenue is named for Benjamin Mott, who owned land here. He gave a railroad the site for its station and seven acres of land, and the tracks came his way.",
+   [
+    "bellot",
+    "brown"
+   ]
+  ],
+  [
+   "The fire",
+   "The first trains arrived on July 29, 1869. Later the Long Island Rail Road ran trains across Jamaica Bay on a wooden bridge. In 1950 a fire destroyed part of it, and the railroad gave up the crossing. The city bought the line and turned it into a subway.",
+   [
+    "wiki",
+    "museum"
+   ]
+  ],
+  [
+   "End of the line",
+   "The subway station opened on January 16, 1958. It is the end of the A train, the longest line in the subway. The stop at the other end, 207th Street, is more than 32 miles away.",
+   [
+    "press"
+   ]
+  ],
+  [
+   "Birds at dusk",
+   "The station was rebuilt between 2009 and 2012 with steel, glass and a dome. The colored glass is Respite, by Jason Rohlf, from 2011. It shows birds sitting on branches. Green stands for dawn, blue for midday and orange for dusk.",
+   [
+    "press",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "bellot": [
+   "Bellot’s History of the Rockaways, 1917",
+   "https://ia800102.us.archive.org/31/items/cu31924028832941/cu31924028832941.pdf"
+  ],
+  "brown": [
+   "Brownstoner, Nearest Faraway Place: Far Rockaway, 2015",
+   "https://www.brownstoner.com/architecture/nearest-faraway-place-far-rockaway"
+  ],
+  "wiki": [
+   "Wikipedia, Far Rockaway-Mott Avenue station",
+   "https://en.wikipedia.org/wiki/Far_Rockaway%E2%80%93Mott_Avenue_station"
+  ],
+  "museum": [
+   "New York Transit Museum, To the Rockaways by Rail",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2023/08/RockawaysBrochure_2023.pdf"
+  ],
+  "press": [
+   "MTA, Far Rockaway-Mott Av. Station Rehabilitation Now Complete, 2012",
+   "https://web.archive.org/web/20151226155830/http://www.mta.info/press-release/nyc-transit/far-rockaway-mott-av-station-rehabilitation-now-complete"
+  ],
+  "art": [
+   "MTA Arts & Design, Respite",
+   "https://mta.info/agency/arts-design/collection/respite"
+  ]
+ }
+}

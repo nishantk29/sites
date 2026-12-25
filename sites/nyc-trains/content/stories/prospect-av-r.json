@@ -1,0 +1,41 @@
+{
+ "id": "sub:R34",
+ "story": [
+  [
+   "A race to the beach",
+   "This station opened on June 22, 1915, as part of a new route to Coney Island. To mark the day, two trains raced from Chambers Street in Manhattan to the beach on different lines. The one on the Sea Beach line, today’s N, got there first.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The covered tiles",
+   "The walls once had fancy mosaic tile. Around 1970 the Transit Authority covered it with white blocks. People complained, but officials said the old mosaics had no “great artistic merit”. The last visible strips, brown with the letter P, were covered in a 2017 renovation.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "Satellite pictures",
+   "Monika Bravo’s mosaics, called Duration, arrived with the 2017 work. They look abstract, but she built them partly from blocky satellite images set in tiny pieces of tile. Old maps and photographs of the nearby waterfront are worked in too.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Prospect Avenue station",
+   "https://en.wikipedia.org/wiki/Prospect_Avenue_station_(BMT_Fourth_Avenue_Line)"
+  ],
+  "nut": [
+   "The SubwayNut, Prospect Avenue",
+   "https://subwaynut.com/bmt/prospectm/index.php"
+  ],
+  "art": [
+   "MTA Arts & Design, Duration",
+   "https://mta.info/agency/arts-design/collection/duration"
+  ]
+ }
+}

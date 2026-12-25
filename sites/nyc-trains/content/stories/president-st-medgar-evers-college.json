@@ -1,0 +1,54 @@
+{
+ "id": "sub:241",
+ "story": [
+  [
+   "The new name",
+   "For 100 years this was plain President Street. On October 1, 2020, the MTA added Medgar Evers College, which is nearby. State lawmakers had ordered the change the year before. The college was then 50 years old.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ],
+  [
+   "Who Medgar Evers was",
+   "Medgar Evers was a civil rights leader. He worked to end segregation and to help more Black Americans vote. White supremacists murdered him in Mississippi in 1963. The college took his name on September 28, 1970, the year it was founded.",
+   [
+    "senate",
+    "mta",
+    "mec"
+   ]
+  ],
+  [
+   "The odd one out",
+   "This is a deep station. Its stairs and an escalator climb three stories to the turnstiles. It is also the only stop on the Nostrand Avenue line with one platform between the two tracks. The others have a platform on each side.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "P for President",
+   "Across the tracks, look for tiles with the letter P. They are part of the first decoration from 1920. Toward the south end the walls spell out PRESIDENT ST, because that part was added in the 1950s to fit longer trains.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, President Street-Medgar Evers College station",
+   "https://en.wikipedia.org/wiki/President_Street%E2%80%93Medgar_Evers_College_station"
+  ],
+  "mta": [
+   "MTA press release, October 1, 2020",
+   "https://www.mta.info/press-release/mta-officially-renames-two-brooklyn-subway-stations"
+  ],
+  "senate": [
+   "New York State Senate, Zellnor Myrie, 2019",
+   "http://senate.ny.gov/newsroom/press-releases/2019/zellnor-myrie/bill-renaming-subway-stations-honor-medgar-evers-college?page=3"
+  ],
+  "mec": [
+   "Medgar Evers College, History",
+   "https://www.mec.cuny.edu/about/history"
+  ]
+ }
+}

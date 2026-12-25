@@ -1,0 +1,41 @@
+{
+ "id": "sub:S13",
+ "story": [
+  [
+   "A fire on purpose",
+   "On the evening of March 9, 1874, someone set fire to the depot here. They had cut a hole in the floor and lit a pile of straw and wood underneath. The building held both passengers and freight.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The bridge branch",
+   "A freight track once ran from here toward the Arthur Kill. The Baltimore and Ohio Railroad called it the West Shore Line. It carried materials for building the Outerbridge Crossing, and years later it served a scrapyard. Its link to the main line has since been cut.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "Life at Mill Creek",
+   "The steel panels here show wildlife from the ponds and streams nearby. A snapping turtle, which nests in the area, is paired with a tobacco plant. A dragonfly has red spots shaped like hearts. The artist Everet made them in 2018.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Richmond Valley station",
+   "https://en.wikipedia.org/wiki/Richmond_Valley_station"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 5",
+   "https://forgotten-ny.com/?p=25026"
+  ],
+  "art": [
+   "MTA Arts & Design, A Portrayal of Life at Mill Creek",
+   "https://mta.info/agency/arts-design/collection/portrayal-of-life-at-mill-creek"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+export default {
+  slug: 'food-processor',
+  name: 'a food processor',
+  title: 'Food processor',
+  group: 'kitchen',
+  categories: ['Food Processor'],
+  label: 'A food processor pulled apart from top to bottom: lid with its tube and pusher, slicing disc, curved blade on a tall hub, bowl with a handle, and the motor base with a shaft sticking up.',
+  lead: 'It looks like a blender with a wide bowl, but it does not need liquid. The blade is wide and sits low, so chunks fall back onto it by themselves.',
+  steps: [
+    ['Lid and pusher', 'Food goes down the tube. The pusher keeps your fingers away from what is below it. Until the lid is locked, a hidden switch keeps the motor off.'],
+    ['Slicing disc', 'Sits at the top of the bowl. A raised blade beside a slot shaves food as it is pressed down, and the slices drop through. The height of the blade sets how thick they are. A grating disc has many small teeth instead.'],
+    ['Curved blade', 'Sits at the bottom, and you fit it instead of a disc. One arm is lower than the other, so they sweep two levels. It chops, mixes and makes dough. Short bursts chop evenly. Leave it on and you get paste.'],
+    ['Bowl', 'Wide and shallow, so food spreads out. The tube in the middle lets the shaft come up without leaking. That is why there is a limit for liquid, lower than the limit for dry food.'],
+    ['Motor base', 'The shaft turns the blade or the disc, whichever is on it. Good ones are strong rather than fast, because dough is hard to push around.'],
+  ],
+  wrong: 'If it does not work well',
+  fixes: [
+    ['It will not start', 'The bowl and lid must both click into place. If they do and nothing happens, unplug it and look for dried food where the lid meets the bowl. Soak it off and clean it with a small brush.', 1],
+    ['Some bits are big and some are mush', 'Cut everything to about the same size first, an inch or less. Fill the bowl no more than halfway. Use short bursts, and scrape down the sides.', 3],
+    ['It stops partway', 'The motor may be too hot, which happens with stiff dough. Turn it off and wait 20 to 30 minutes. Then do half as much at a time.', 5],
+  ],
+  history: [
+    ['1960', 'Robot-Coupe was set up in France to make big food processors for restaurants. The idea came from Pierre Verdon, a salesman.'],
+    ['1973', 'Carl Sontheimer, an American engineer, brought a home version to the United States. He called it the Cuisinart.'],
+    ['1987', 'He sold the company for $42 million.'],
+  ],
+  others: 'Use a blender for smoothies and smooth soup, and a food processor for chopping, slicing and dough. The blades are very sharp, even in the sink. Lift the curved one by its hub, and wait until it stops turning before you open the lid.',
+  sources: [
+    ['Wikipedia: food processor', 'https://en.wikipedia.org/wiki/Food_processor'],
+    ['GE Appliances: food processor troubleshooting', 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=000060897'],
+    ['iFixit: Cuisinart food processor troubleshooting', 'https://www.ifixit.com/Wiki/Cuisinart_DFP-14BCN_Troubleshooting'],
+    ['Lemelson-MIT: Carl Sontheimer', 'https://lemelson.mit.edu/resources/carl-sontheimer'],
+    ['Wikipedia: Carl Sontheimer', 'https://en.wikipedia.org/wiki/Carl_Sontheimer'],
+  ],
+};

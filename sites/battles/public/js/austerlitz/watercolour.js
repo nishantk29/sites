@@ -1,10 +1,14 @@
 // Austerlitz as a French army surveyor's watercolour, brought to life: real ground under a painted surface, low winter sun,
-// mist in the valleys. This file sets the scene each frame; shaders.js holds the paint and figures.js the soldiers.
-import { poseAt, place, rng } from '../engine/timeline.js';
+// mist in the valleys. This file sets the scene each frame. shaders.js holds the paint, troops.js moves the soldiers, country.js
+// lays out the land and air.js the smoke and mist.
+import { rng } from '../engine/timeline.js';
 import { project } from '../engine/camera.js';
 import { hourAt, at, FIRE, HOLES, PLACES, DURATION } from './battle.js';
-import { STREAMS, DYKE } from './land.js';
-import { paintSheet, cellOf, POSES, COLS, ROWS, TREES } from './figures.js';
+import { paintSheet, COLS, ROWS } from './trees.js';
+import { drawCountry } from './country.js';
+import { mountTroops } from './troops.js';
+import { trodden } from './ranks.js';
+import { weather, MOST } from './air.js';
 import * as S from './shaders.js';
 
 const HALF = 100, GRID = 401;
@@ -23,8 +27,10 @@ const LIGHT = [
   [16, [1.02, 0.80, 0.68], [0.55, 0.54, 0.69], [0.88, 0.72, 0.68], [0.50, 0.53, 0.66], 0.6, 0.9],
   [16.6, [0.84, 0.76, 0.82], [0.60, 0.61, 0.76], [0.90, 0.72, 0.68], [0.50, 0.55, 0.70], 0.15, 0.35],
 ];
+// How white the fields are with frost. It goes as the sun gets up, and stays in the shade.
+const FROST = [[7, 1], [9.2, 0.95], [10.5, 0.6], [12, 0.38], [15, 0.34], [16, 0.5], [16.6, 0.75]];
 // The top of the mist in metres, and its thickness. It fills the valleys at dawn and is gone by eleven.
-const MIST = [[7, 246, 0.8], [8.6, 244, 0.5], [9.05, 238, 0.8], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
+const MIST = [[7, 248, 0.8], [7.9, 248, 0.75], [8.15, 240, 0.34], [8.75, 238, 0.36], [9.05, 238, 0.7], [9.5, 226, 0.6], [10.2, 212, 0.4], [11, 198, 0], [15.6, 192, 0], [16.6, 200, 0.4]];
 const mixAt = (table, h) => {
   let i = 0;
   while (i < table.length - 2 && table[i + 1][0] <= h) i++;
@@ -151,50 +157,9 @@ function build(gl, canvas, army, img, redraw) {
   // Pen and brush work: roads, streams, woods and the trodden ground of villages. Then the washes go over it, once.
   const small = Math.min(screen.width || 1200, screen.height || 900) < 600;
   const SIZE = Math.min(small ? 2048 : 3072, gl.getParameter(gl.MAX_TEXTURE_SIZE));
-  const rand = rng(1805);
-  const trees = [], houses = [];
+  const { pen, trees, houses, chimneys, extras } = drawCountry(heightAt, isWet);
   const ground = texture(SIZE, SIZE, null, { mip: true });
   {
-    const pen = document.createElement('canvas'); pen.width = pen.height = 2048;
-    const c = pen.getContext('2d'); c.scale(2048 / 200, 2048 / 200); c.translate(100, 100); c.lineCap = c.lineJoin = 'round';
-    const line = (pts, colour, w) => { c.beginPath(); pts.forEach(([x, z], i) => (i ? c.lineTo(x, z) : c.moveTo(x, z))); c.strokeStyle = colour; c.lineWidth = w; c.stroke(); };
-    const curve = (pts) => { let p = pts; for (let n = 0; n < 3; n++) { const q = [p[0]]; for (let i = 0; i < p.length - 1; i++) { const [a, b] = [p[i], p[i + 1]]; q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } q.push(p[p.length - 1]); p = q; } return p; };
-    // The Olmütz road (straight, tree-lined) and village roads. Lines between villages are guesses.
-    const highRoad = curve([[-98, -36], [-62, -44], [-27, -46.5], [-7, -46.5], [16, -46], [30, -50], [43, -60], [60, -80], [70, -97]]);
-    const roads = [[[-36, -31], [-26, -22], [-24, -14], [-31, -2], [-33, 10], [-38, 22], [-39, 29], [-42, 42], [-44.5, 50], [-44.5, 57]], [[-33.6, 58.6], [-30, 59], [-20, 68], [-14, 86]], [[-42, 42], [-28, 40], [-13, 39], [4, 36], [22, 24], [38, 4]],
-      [[-24, -14], [-14, -6], [-7, 0], [6, 4], [22, 2], [38, 1], [56, -5], [73, -14]], [[-13, -32], [-2, -31], [8, -29], [18, -35], [28, -41], [30, -50]], [[-7, 0], [-9, 13], [-12, 28], [-13, 39]], [[8, -29], [6, -11], [-7, 0]], [[-14, -46], [-13, -32], [-24, -14]], [[-39, 29], [-56, 26], [-74, 24], [-97, 28]], [[-42, 42], [-58, 41], [-76, 40], [-97, 46]], [[73, -14], [58, -30], [44, -48], [40, -58]]].map(curve);
-    for (const r of roads) { line(r, 'rgba(96,74,54,.5)', 0.42); line(r, 'rgba(226,206,164,.95)', 0.26); }
-    line(highRoad, 'rgba(90,70,52,.65)', 0.75); line(highRoad, 'rgba(234,216,176,1)', 0.5);
-    line([[DYKE[0], DYKE[1]], [DYKE[2], DYKE[3]]], 'rgba(80,66,48,.9)', 0.95); line([[DYKE[0], DYKE[1]], [DYKE[2], DYKE[3]]], 'rgba(196,172,126,1)', 0.45);
-    for (const k in STREAMS) { const s = curve(STREAMS[k]); line(s, 'rgba(110,118,92,.35)', 1.5); line(s, 'rgba(74,92,100,.85)', 0.46); line(s, 'rgba(150,176,186,.95)', 0.24);
-      for (let i = 0; i < s.length; i += 5) if (rand() < 0.55) trees.push([s[i][0] + (rand() - 0.5) * 2.4, s[i][1] + (rand() - 0.5) * 2.4, 1.5 + rand() * 1.1, rand() * 4 | 0]); }
-    for (let i = 0; i < highRoad.length; i++) for (const side of [-0.9, 0.9]) if (rand() < 0.9) trees.push([highRoad[i][0], highRoad[i][1] + side, 1.7 + rand() * 0.6, (rand() * 2 | 0) * 2]);
-    const blot = (x, z, r, colour) => { c.beginPath(); for (let a = 0; a < 6.28; a += 0.4) c.lineTo(x + Math.cos(a) * r * (0.8 + rand() * 0.4), z + Math.sin(a) * r * (0.8 + rand() * 0.4)); c.closePath(); c.fillStyle = colour; c.fill(); };
-
-    // Villages: houses along a street, a church in the bigger ones, gardens and fruit trees behind.
-    for (const [name, x, z, n, kind] of PLACES) {
-      if (kind === 'hill') continue;
-      const turn = name === 'Austerlitz' ? 0.3 : /nitz/.test(name) && x < -20 ? 1.45 : rand() * 3;
-      const dx = Math.cos(turn), dz = Math.sin(turn);
-      for (let k = -1; k < 2; k++) blot(x + dx * k * n * 0.09, z + dz * k * n * 0.09, 1.6 + n * 0.045, 'rgba(176,152,112,.38)');
-      for (let i = 0; i < n; i++) {
-        const along = (Math.floor(i / 2) - n / 4) * 0.72 + (rand() - 0.5) * 0.3, off = (i % 2 ? 1 : -1) * (0.62 + rand() * 0.25 + (rand() < 0.22 ? 0.9 : 0));
-        const hx = x + dx * along - dz * off, hz = z + dz * along + dx * off;
-        if (isWet(hx, hz)) continue;
-        const long = 0.55 + rand() * 0.45, tile = rand();
-        houses.push([hx, heightAt(hx, hz) - 0.05, hz, -turn + (rand() < 0.3 ? 1.57 : 0) + (rand() - 0.5) * 0.2, 0.36 + rand() * 0.1, 0.3 + rand() * 0.1, long, 1, ...(tile < 0.45 ? [0.62, 0.36, 0.26] : tile < 0.75 ? [0.50, 0.42, 0.33] : [0.66, 0.58, 0.44])]);
-        if (rand() < 0.8) trees.push([hx - dz * off * 1.1 + rand() - 0.5, hz + dx * off * 1.1 + rand() - 0.5, 0.9 + rand() * 0.7, rand() * 4 | 0]);
-      }
-      if (name && n > 15) { const hx = x + dz * 0.3, hz = z - dx * 0.3, y = heightAt(hx, hz); houses.push([hx, y, hz, -turn, 0.55, 0.62, 1.1, 1, 0.58, 0.34, 0.26], [hx - dx * 0.7, y, hz - dz * 0.7, -turn, 0.36, 1.25, 0.36, 0.02, 0.36, 0.38, 0.40]); }
-      if (name === 'Austerlitz') houses.push([x + 2, heightAt(x, z), z - 3.4, 0.3, 1.2, 1.1, 4.2, 1, 0.55, 0.36, 0.28], [x - 0.4, heightAt(x, z), z - 5, 0.3 + 1.57, 1.1, 1, 2.6, 1, 0.55, 0.36, 0.28]);
-      if (name === 'Sokolnitz') houses.push([-36.6, heightAt(-36.6, 24.4), 24.4, 0.1, 0.8, 0.8, 2.2, 1, 0.58, 0.34, 0.26], [-38.2, heightAt(-38.2, 23), 23, 1.6, 0.7, 0.85, 2.4, 1, 0.46, 0.36, 0.30]);
-    }
-    // Chapels on the Santon and above Augezd, the woods the accounts name, and scattered trees.
-    for (const [x, z] of [[-9, -54.2], [-9.5, 34.6]]) houses.push([x, heightAt(x, z) - 0.05, z, 0.4, 0.4, 0.42, 0.6, 1, 0.58, 0.34, 0.26], [x + 0.35, heightAt(x, z), z - 0.2, 0.4, 0.22, 0.8, 0.22, 0.02, 0.38, 0.38, 0.4]);
-    for (const [x, z, r, n] of [[-36.5, 17.5, 3.4, 70], [-55, -4, 6, 110], [58, -48, 5, 60], [38, 40, 6, 60], [66, 48, 7, 60]]) { for (let i = 0; i < 4; i++) blot(x + (rand() - 0.5) * r, z + (rand() - 0.5) * r, r * 0.8, 'rgba(104,98,74,.34)'); for (let i = 0; i < n; i++) { const a = rand() * 6.3, d = Math.sqrt(rand()) * r; trees.push([x + Math.cos(a) * d, z + Math.sin(a) * d, 1.5 + rand() * 1.1, rand() * 4 | 0]); } }
-    for (let i = 0; i < 1500; i++) { const x = rand() * 176 - 88, z = -88 + rand() * 42, h = heightAt(x, z); if (h > 5.1 + rand() * 2) trees.push([x, z, 1.6 + rand() * 1.2, rand() < 0.45 ? 4 + (rand() * 2 | 0) : rand() * 4 | 0]); }
-    for (let i = 0; i < 260; i++) trees.push([rand() * 160 - 80, rand() * 150 - 72, 0.9 + rand() * 0.8, rand() * 4 | 0]);
-
     const drawn = texture(0, 0, pen, { mip: true });
     const paint = program(S.QUAD_VS, S.GROUND_FS), f = target(ground);
     gl.viewport(0, 0, SIZE, SIZE); gl.disable(gl.DEPTH_TEST); paint.set({ land, drawn, chance }); cover();
@@ -212,13 +177,12 @@ function build(gl, canvas, army, img, redraw) {
     const data = new Float32Array(capacity * 8), buf = buffer(data, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
     for (const i of [1, 2]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, (i - 1) * 16); gl.vertexAttribDivisor(i, 1); }
     gl.bindVertexArray(null);
-    const it = { data, n: 0, add(...v) { if (it.n < capacity) data.set(v, it.n++ * 8); }, send() { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, it.n * 8); }, draw() { gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, it.n); } };
+    const it = { data, n: 0, add(a, b, c, d, e, f, g, h) { if (it.n >= capacity) return; const k = it.n++ * 8; data[k] = a; data[k + 1] = b; data[k + 2] = c; data[k + 3] = d; data[k + 4] = e; data[k + 5] = f; data[k + 6] = g; data[k + 7] = h; }, send() { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, it.n * 8); }, draw() { gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, it.n); } };
     if (fill) { fill(it); it.send(); }
     return it;
   };
-  const wood = many(trees.length, (it) => { for (const [x, z, s, k] of trees) if (!isWet(x, z) && Math.abs(x) < 88 && Math.abs(z) < 88) it.add(x, heightAt(x, z), z, s * 1.15, TREES + k, k % 2 ? 1 : -1, 1, 1); });
-  const people = many(army.reduce((n, u) => n + u.figures.length, 0) + 10);
-  const SMOKE_MAX = 420, smoke = many(SMOKE_MAX), words = many(PLACES.length);
+  const wood = many(trees.length, (it) => { for (const [x, z, s, k] of trees) if (!isWet(x, z) && Math.abs(x) < 88 && Math.abs(z) < 88) it.add(x, heightAt(x, z) - 0.04, z, s * 1.2, k, k % 2 ? 1 : -1, 1, (x * 7.3 + z * 3.1) % 6); });
+  const birds = many(40), smoke = many(MOST), words = many(PLACES.length);
 
   // Houses: a box and a ridge. The third set of numbers marks each triangle's inked edges.
   const homes = (() => {
@@ -254,7 +218,7 @@ function build(gl, canvas, army, img, redraw) {
 
   const art = texture(0, 0, paintSheet(), { mip: true });
   const shadeTex = texture(256, 256, null), shadeTo = target(shadeTex);
-  const P = { sky: program(S.QUAD_VS, S.SKY_FS), land: program(S.LAND_VS, S.LAND_FS), shade: program(S.QUAD_VS, S.SHADE_FS), figure: program(S.FIGURE_VS, S.FIGURE_FS), house: program(S.HOUSE_VS, S.HOUSE_FS), smoke: program(S.SMOKE_VS, S.SMOKE_FS), paper: program(S.QUAD_VS, S.PAPER_FS), name: program(S.NAME_VS, S.NAME_FS) };
+  const P = { sky: program(S.QUAD_VS, S.SKY_FS), land: program(S.LAND_VS, S.LAND_FS), shade: program(S.QUAD_VS, S.SHADE_FS), tree: program(S.TREE_VS, S.TREE_FS), house: program(S.HOUSE_VS, S.HOUSE_FS), smoke: program(S.SMOKE_VS, S.SMOKE_FS), paper: program(S.QUAD_VS, S.PAPER_FS), name: program(S.NAME_VS, S.NAME_FS) };
 
   // The picture is drawn on a hidden sheet with smoothed edges, then washed onto the paper.
   // Where frames come slowly the hidden sheet is made smaller; the paper itself always stays sharp.
@@ -270,83 +234,34 @@ function build(gl, canvas, army, img, redraw) {
     const samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
     rough = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, rough);
     colourBuf = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, colourBuf); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.RGBA8, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, colourBuf);
-    depthBuf = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, depthBuf); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT24, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthBuf);
+    depthBuf = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, depthBuf); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH24_STENCIL8, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.RENDERBUFFER, depthBuf);
   }
 
-  // Where each man fell or was taken, worked out once. `out` is what became of him.
-  const TALL = { foot: 1.75, light: 1.75, guardFoot: 1.85, horse: 2.25, heavy: 2.3, guardHorse: 2.3, gun: 1.95, staff: 2.7 };
-  const spot = (u, f, pose, out) => {
-    const loose = 0.4 + pose.wild * 2.1;
-    place(pose, f.u, f.v, out); out[0] += f.jx * loose; out[1] += f.jz * loose;
-    return out;
-  };
-  for (const u of army) {
-    const takenAt = u.taken ? at(u.taken) : Infinity;
-    for (const f of u.figures) {
-      if (f.falls === Infinity) continue;
-      const [x, z] = spot(u, f, poseAt(u.keys, f.falls), [0, 0]);
-      f.end = { x, z, y: heightAt(x, z), out: isWet(x, z) ? 'gone' : f.falls >= takenAt && f.luck > 0.2 ? 'taken' : 'fallen' };
-    }
-  }
-  const FIRES = FIRE.map((f) => ({ ...f, t0: at(f.from), t1: at(f.to) }));
-  const puffs = [];
-  FIRES.forEach((f, k) => { const r = rng(k * 77 + 5); for (let j = 0; j < f.n * 1.7; j++) puffs.push({ born: f.t0 + ((j + r()) / (f.n * 1.7)) * (f.t1 - f.t0), x: f.x + (r() - 0.5) * 2 * f.r, z: f.z + (r() - 0.5) * 2 * f.r, seed: r() * 10, big: f.guns ? 1.5 : 1, life: 5 + r() * 5 }); });
+  const fires = FIRE.map((f) => ({ ...f, t0: at(f.from), t1: at(f.to) }));
+  const troops = mountTroops(gl, { program, army, extras, heightAt, isWet, fires, taken: at, duration: DURATION });
+  const air = weather({ fires, chimneys, heightAt });
+  // Frost lies on the fields until boots break it: for each patch of ground, when that was and how thoroughly.
+  const TREAD = 250, tread = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tread); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, TREAD, TREAD, 0, gl.RG, gl.UNSIGNED_BYTE, trodden(army, DURATION, TREAD)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
-  const xy = [0, 0];
-  function muster(t, clock, right) {
-    people.n = 0;
-    const open = HOLES.filter(([h]) => t > at(h)).map(([h, x, z, r]) => [x, z, r * Math.min(1, (t - at(h)) / 2) + 0.9]);
-    for (const u of army) {
-      const pose = poseAt(u.keys, t), soon = poseAt(u.keys, Math.min(DURATION, t + 0.6));
-      const goes = Math.hypot(soon.x - pose.x, soon.z - pose.z) > 0.05;
-      const a = (pose.a * Math.PI) / 180, side = Math.sin(a) * right[0] - Math.cos(a) * right[2] >= 0 ? 1 : -1;
-      const firing = FIRES.some((f) => t >= f.t0 && t <= f.t1 && Math.hypot(f.x - pose.x, f.z - pose.z) < f.r + 4 + Math.min(pose.w, 10) / 2);
-      const first = cellOf(u.side, u.kind), tall = TALL[u.kind];
-      for (const f of u.figures) {
-        if (f.falls <= t) {
-          if (f.end.out === 'gone') continue;
-          const gun = u.kind === 'gun', gone = f.end.out === 'taken';
-          people.add(f.end.x, f.end.y, f.end.z, gone || gun ? tall * 0.95 : tall * 0.86, first + (gone ? POSES.captive : POSES.fallen), side * (f.jx > 0 ? 1 : -1), gone ? 0.86 : 0.8, 1);
-          continue;
-        }
-        spot(u, f, pose, xy);
-        // Nobody stands on open water: the living keep to the edge of a hole.
-        if (isWet(xy[0], xy[1])) for (const [hx, hz, r] of open) {
-          const dx = xy[0] - hx, dz = xy[1] - hz, d = Math.hypot(dx, dz) || 1;
-          if (d < r) { xy[0] = hx + (dx / d) * r; xy[1] = hz + (dz / d) * r; }
-        }
-        const beat = Math.floor(clock * 2.6 + f.phase) % 2;
-        const shoots = firing && f.v < 0.55 && Math.sin(clock * 0.9 + f.phase * 3) > -0.3;
-        const y = heightAt(xy[0], xy[1]) + (goes ? Math.abs(Math.sin(clock * 5 + f.phase)) * 0.05 : 0);
-        people.add(xy[0], y, xy[1], tall, first + (shoots ? POSES.fire : goes ? beat : POSES.walk), side, 1, 1);
-      }
-    }
-    people.send();
-  }
-  function fill(t, forward) {
-    const list = [];
-    for (const p of puffs) {
-      const age = t - p.born;
-      if (age < 0 || age > p.life) continue;
-      const k = age / p.life, x = p.x + age * 0.42, z = p.z - age * 0.16;
-      list.push([x, heightAt(p.x, p.z) + 0.3 + k * 1.6, z, (0.7 + Math.sqrt(k) * 2.5) * p.big, p.seed, Math.min(1, age * 3) * (1 - k) ** 1.3 * 0.8, k, age < 0.22 ? 1 - age / 0.22 : 0]);
-    }
-    list.sort((a, b) => (b[0] - a[0]) * forward[0] + (b[2] - a[2]) * forward[2]);
-    smoke.n = 0; for (const s of list) smoke.add(...s); smoke.send();
-  }
   // Where the player's name tags stand, so place names can keep clear of them.
+  const tagSizes = new WeakMap(); let tagWide = 0, tagEls = null;
   function tagBoxes() {
-    // A tag that has not been placed yet has no transform, so it is skipped for this frame.
-    const boxes = [...canvas.parentNode.querySelectorAll('.tag:not([hidden])')].map((el) => {
-      const at = el.style.transform.match(/[\d.]+/g); if (!at) return null;
-      const [x, y] = at.map(Number);
-      return [x - 4, y - 10, el.offsetWidth + 8, (el.offsetHeight + 16) / 0.7];
-    }).filter(Boolean);
-    return boxes.map((b) => b.map((v) => v * nameRatio));
+    // Sizes are read once for each width of the picture: asking for them every frame makes the browser lay the page out again.
+    if (!tagEls || !tagEls.length || tagWide !== canvas.width) { tagEls = [...canvas.parentNode.querySelectorAll('.tag')]; tagWide = canvas.width; for (const el of tagEls) tagSizes.delete(el); }
+    const boxes = [];
+    for (const el of tagEls) {
+      // A tag that has not been placed yet has no transform, so it is skipped for this frame.
+      const at = !el.hidden && el.style.transform.match(/[\d.]+/g); if (!at) continue;
+      let size = tagSizes.get(el); if (!size || !size[0]) tagSizes.set(el, size = [el.offsetWidth, el.offsetHeight]);
+      boxes.push([(at[0] - 4) * nameRatio, (at[1] - 10) * nameRatio, (size[0] + 8) * nameRatio, ((size[1] + 16) / 0.7) * nameRatio]);
+    }
+    return boxes;
   }
   function letter(m, eye, away) {
     // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
-    words.n = 0; const kept = tagBoxes(), size = (canvas.clientWidth < 600 ? 0.46 : 0.54) * nameRatio;
+    words.n = 0; const kept = tagBoxes(), size = (FW / nameRatio < 600 ? 0.46 : 0.54) * nameRatio;
     for (const l of labels) {
       if (Math.hypot(l.x - eye[0], l.z - eye[2]) > away * 2.1) continue; // far places go unnamed
       const p = project(m, l.x, l.y, l.z); if (!p) continue;
@@ -379,7 +294,7 @@ function build(gl, canvas, army, img, redraw) {
     const theme = document.documentElement.dataset.theme, dim = theme === 'dark' || (theme !== 'light' && night.matches) ? 0.84 : 1;
     const holes = new Float32Array(28); HOLES.forEach(([h, x, z, r], i) => holes.set([x, z, r * Math.min(1, Math.max(0, (hour - h) / 0.12)), 0], i * 4));
     const patchy = Math.max(0, 1 - Math.abs(hour - 9.02) / 0.22);
-    const all = { chance, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
+    const all = { chance, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, tread, now: t / DURATION, time: t, tick: clock, frost: mixAt(FROST, hour)[0], crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
       mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), aspect: W / H, ahead: f,
       // The drawn sun is lower than the one that casts the shadows: about where it stood.
       toSun: lowSun(sun), glow: GLOW.map((v) => v * glare), reach: Math.min(150, Math.max(58, away * 1.05)), cloudy: 0.85,
@@ -387,18 +302,22 @@ function build(gl, canvas, army, img, redraw) {
       sunSide: [sun[0] * right[0] + sun[2] * right[2], 0.75], scene: sheet, size: [FW, FH], ratio: nameRatio, dim, words: nameSheet };
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
-    muster(t, clock, right); fill(t, f); letter(viewProj, eye, away);
+    const open = HOLES.filter(([h]) => hour > h).map(([h, x, z, r]) => [x, z, r * Math.min(1, (hour - h) / 0.12) + 0.6]);
+    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock, eye); letter(viewProj, eye, away);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, rough); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
     P.sky.set(all); cover();
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     P.land.set(all); gl.bindVertexArray(landArrays); gl.drawElements(gl.TRIANGLES, tris.length, gl.UNSIGNED_SHORT, 0);
     P.house.set(all); homes.draw();
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    P.figure.set({ ...all, casts: 1 }); wood.draw(); people.draw();
-    gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
-    P.figure.set(all); wood.draw(); people.draw();
+    // All the shadows are one wash: the stencil lets each spot of ground be darkened once, however many men stand between it and the sun.
+    gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
+    troops.draw(all, 1); P.tree.set({ ...all, casts: 1 }); wood.draw();
+    gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
+    troops.draw(all, 0);
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); P.tree.set(all); wood.draw(); birds.draw();
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.depthMask(false);
     P.smoke.set(all); smoke.draw();
     gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);

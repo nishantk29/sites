@@ -1,0 +1,63 @@
+{
+ "id": "sub:H03",
+ "story": [
+  [
+   "Goats and gloves",
+   "William J. Howard made gloves in Brooklyn. He kept goats on the marsh near here and used their skins. In the 1890s he filled in land by the water and built cottages and a hotel. The neighborhood took his name.",
+   [
+    "coop",
+    "qpl"
+   ]
+  ],
+  [
+   "Ramblersville",
+   "The Long Island Rail Road opened a station here in April 1913. It was called Ramblersville until April 6, 1916, when it became Howard Beach. Most of the 200 people who lived nearby were against the change. The new name matched the post office.",
+   [
+    "seyf",
+    "wiki"
+   ]
+  ],
+  [
+   "Into the subway",
+   "The city bought this part of the railroad in 1952. Workers tore down the old station and built a new one, using many parts made in advance. Subway trains began stopping here on June 28, 1956.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Train to the plane",
+   "On September 23, 1978, the city began running a special train from Manhattan for people going to Kennedy Airport. It cost extra, and riders changed to a bus at Howard Beach. It ended in 1990. The AirTrain opened here on December 17, 2003.",
+   [
+    "era",
+    "jfk",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "coop": [
+   "CooperatorNews New York, Howard Beach history",
+   "https://cooperatornews.com/article/howard-beach-new-york"
+  ],
+  "qpl": [
+   "Queens Name Explorer, Howard Beach Library",
+   "https://nameexplorer.urbanarchive.org/pr/nameexplorer/post/f35e3142-e4a2-482f-9600-156fd6966174"
+  ],
+  "seyf": [
+   "Vincent Seyfried, The Long Island Rail Road, volume 5",
+   "http://www.trainsarefun.com/lirr/Seyfried/LIRR_Volume-5_Seyfried_Queens-Borough-Library.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Howard Beach-JFK Airport station",
+   "https://en.wikipedia.org/wiki/Howard_Beach%E2%80%93JFK_Airport_station"
+  ],
+  "era": [
+   "Electric Railroaders' Association, Headlights, October 1978",
+   "https://erausa.org/wp-content/uploads/era-legacy/pdf/journal/1978-10-journal.pdf"
+  ],
+  "jfk": [
+   "Wikipedia, JFK Express",
+   "https://en.wikipedia.org/wiki/JFK_Express"
+  ]
+ }
+}

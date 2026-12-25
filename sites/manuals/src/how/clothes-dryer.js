@@ -1,0 +1,36 @@
+export default {
+  slug: 'clothes-dryer',
+  name: 'a clothes dryer',
+  title: 'Clothes dryer',
+  group: 'cleaning',
+  categories: ['Dryer', 'Clothes Dryer'],
+  label: 'A clothes dryer pulled apart from front to back: lint screen, front panel with its door, drum with a belt around it, heater, motor with its fan, and the hose that carries damp air away.',
+  lead: 'It is a windy day in a box. Warm air blows through tumbling clothes, picks up their water and carries it outside. The moving air matters as much as the heat.',
+  steps: [
+    ['Lint screen', 'Every load rubs tiny fibers off your clothes, and the air carries them along. The screen catches most of them. A full one blocks the air, so empty it after every load.'],
+    ['Drum', 'Fins lift the clothes and drop them through the warm air, so every side gets its turn. A long thin belt goes all the way around the drum and turns it.'],
+    ['Heater', 'Coils of wire, like a large toaster. Air is pulled past them on its way into the drum. A switch turns them off and on to hold the heat steady, and a fuse cuts the power if it ever gets much too hot.'],
+    ['Motor and fan', 'One motor usually does both jobs. One end of its shaft pulls the belt, and the other end spins the fan that moves the air.'],
+    ['Vent', 'The hose carries warm, wet air out through the wall. A flap outside opens when the air blows and closes when it stops.'],
+  ],
+  wrong: 'If clothes stay damp',
+  fixes: [
+    ['It takes two runs to dry a load', 'The air is not getting out. Empty the lint screen. While the dryer runs, go outside and see if the flap opens. If it hardly moves, unplug the dryer and clean the hose and pipe.', 5],
+    ['It stops while clothes are still damp', 'Many dryers feel for water with two metal strips inside the drum. Dryer sheets leave a film on them. Wipe them with a damp cloth.', 2],
+    ['It hums but the drum does not turn', 'If the drum spins very easily by hand, the belt has probably snapped. It is a cheap part, but reaching it means opening the case. Unplug the dryer first.', 2],
+  ],
+  history: [
+    ['About 1800', 'People in France and England turned clothes by hand in a metal drum with holes in it, over an open fire.'],
+    ['1892', 'George T. Sampson of Dayton, Ohio, patented a rack that dried clothes with the heat of a stove.'],
+    ['1938', 'J. Ross Moore, a farmer from North Dakota, had worked on an electric dryer for years. The Hamilton company began to sell it as the June Day.'],
+  ],
+  others: 'Not cleaning it is the leading cause of dryer fires. Clean the hose and pipe at least once a year, and use a metal hose. Do not leave it running when you go out or go to bed. A gas dryer heats the air with a flame. A heat pump dryer has no hose at all. It takes the water out of the air, uses the same air again, and saves at least 28% of the energy.',
+  sources: [
+    ['Sears Home Services: how electric dryers work', 'https://www.searshomeservices.com/blog/how-do-electric-dryers-work-overview'],
+    ['Sears PartsDirect: main parts of a clothes dryer', 'https://www.searspartsdirect.com/diy/article/what-are-the-main-parts-of-a-clothes-dryer'],
+    ['HowStuffWorks: how clothes dryers work', 'https://home.howstuffworks.com/dryer.htm'],
+    ['National Fire Protection Association: dryer safety', 'https://www.energy.gov/sites/prod/files/2016/06/f32/NFPA_DryerWasherSafetyTips.pdf'],
+    ['ENERGY STAR: heat pump dryer', 'https://www.energystar.gov/products/heat_pump_dryer'],
+    ['Hunker: the history of the clothes dryer', 'https://www.hunker.com/13410374/the-history-of-the-clothes-dryer'],
+  ],
+};

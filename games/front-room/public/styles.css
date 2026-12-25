@@ -1,0 +1,49 @@
+/* The five per-game variables, then Front Room's front page and the ways in. Fonts, buttons, header and footer come
+   from family.css and table.css: do not redefine them here. The TV and the phones are in stage.css. */
+:root{
+  --f-accent:#3D7BFF;
+  --f-on-accent:#0B0B0D;
+  --f-display-font:var(--f-ui-font);
+  --f-bg:#EEF2FF;
+  --f-ink:#0A1640;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#070E2B;
+    --f-ink:#EEF2FF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --f-bg:#070E2B;
+  --f-ink:#EEF2FF;
+  color-scheme:dark;
+}
+body.f-std{--f-band:#0A1640}
+
+/* ---- the picture on the front page: a TV mid-game and three phones, drawn here, on the deep band ---- */
+body.f-std div:has(> .fr-hero){background:none}
+body.f-std .fr-hero.fr-hero{display:block}
+.fr-hero{position:relative;width:100%;aspect-ratio:6 / 5}
+.fr-hero svg{display:block;width:100%;height:100%}
+.fr-hero__tv{fill:#020617}
+.fr-hero__screen{fill:#EEF2FF}
+.fr-hero__field{fill:#FF6A3D}
+.fr-hero__paper{fill:#fff}
+.fr-hero__word{fill:#0A1640}
+.fr-hero__num{font:800 64px var(--f-ui-font);letter-spacing:-.03em;fill:#0A1640}
+.fr-hero__chip{fill:#C9D3F5}
+.fr-hero__chip.is-on{fill:#0A1640}
+.fr-hero__stand{fill:#020617}
+.fr-hero__phone > rect:first-child{fill:#020617}
+.fr-hero__glass{fill:#EEF2FF}
+.fr-hero__pick{fill:#C9D3F5}
+.fr-hero__pick.is-on{fill:#3D7BFF}
+/* the real drawing sits exactly on the white sheet of the little TV (168 of 600 wide, at 108, 81) */
+.fr-hero .fr-hero__sheet{position:absolute;left:18%;top:16.2%;width:28%;aspect-ratio:1;border-radius:6%}
+/* A phone held upright: the picture gives up height so every way in shows without scrolling. */
+@media (max-width:40rem) and (orientation:portrait){body.f-std div:has(> .fr-hero){width:auto;height:26svh;aspect-ratio:6 / 5}}
+
+/* ---- host or join: one short form in the middle of the page ---- */
+.fr-entry{box-sizing:border-box;width:100%;max-width:34rem;margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);min-height:calc(100svh - var(--f-header-h))}

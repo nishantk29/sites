@@ -1,0 +1,47 @@
+{
+ "id": "sub:S11",
+ "story": [
+  [
+   "Two stations in one",
+   "Arthur Kill opened on January 21, 2017, and took the place of two worn-out stops, Atlantic and Nassau. Each was named for a factory. Atlantic was built for workers at the Atlantic Terra Cotta Company, and Nassau for the Nassau Smelting & Refining Company.",
+   [
+    "wiki",
+    "atl",
+    "nas"
+   ]
+  ],
+  [
+   "One door only",
+   "The old platforms were tiny. At Nassau, only the last door of the last car could open for riders. The new platforms fit a train 300 feet long. The station cost $27.6 million and has a parking lot for 150 cars.",
+   [
+    "wiki",
+    "nas"
+   ]
+  ],
+  [
+   "Sun and sky in glass",
+   "Jenna Lucente designed 28 large glass panels for the station towers in 2017. They show local sights such as the Conference House, egrets and spotted sandpipers. Yellow stands for the sun on the morning commute. Blue stands for the sky on the ride home.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Arthur Kill station",
+   "https://en.wikipedia.org/wiki/Arthur_Kill_station"
+  ],
+  "atl": [
+   "Wikipedia, Atlantic station",
+   "https://en.wikipedia.org/wiki/Atlantic_station_(Staten_Island_Railway)"
+  ],
+  "nas": [
+   "Wikipedia, Nassau station",
+   "https://en.wikipedia.org/wiki/Nassau_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Tottenville Sun, Tottenville Sky",
+   "https://mta.info/agency/arts-design/collection/tottenville-sun-tottenville-sky"
+  ]
+ }
+}

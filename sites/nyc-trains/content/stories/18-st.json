@@ -1,0 +1,52 @@
+{
+ "id": "sub:131",
+ "story": [
+  [
+   "The first train",
+   "The Seventh Avenue subway reached this corner on July 1, 1918. The first train carried the mayor and other officials, and the public got on shortly after two in the afternoon. For the first month, only a shuttle between Times Square and South Ferry stopped here.",
+   [
+    "nyt",
+    "nycsubway",
+    "wiki"
+   ]
+  ],
+  [
+   "The pawned ring",
+   "One block south, at 17th Street, Barney Pressman opened a small shop for cheap men’s suits in 1923. He had pawned his wife’s engagement ring for $500 to pay for it. The shop grew into Barneys New York, a famous fashion store.",
+   [
+    "barneys",
+    "wwd"
+   ]
+  ],
+  [
+   "The old mosaics",
+   "The mosaics from the first days are still on the platform walls. Look for the big signs that say 18th Street and the small tablets marked 18. Other tile signs point the way out to 18th Street and to 19th Street.",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, Open New Subway to Regular Traffic, July 2, 1918",
+   "https://www.nytimes.com/1918/07/02/archives/open-new-subway-to-regular-traffic-first-train-on-seventh-avenue.html"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 18th Street station",
+   "https://en.wikipedia.org/wiki/18th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "barneys": [
+   "The New York Times, on Barneys in Chelsea, 2013",
+   "https://www.nytimes.com/2013/12/19/fashion/barneys-new-york-chelsea.html"
+  ],
+  "wwd": [
+   "Women’s Wear Daily, Barneys Through the Decades",
+   "https://wwd.com/business-news/retail/barneys-timeline-1203234254"
+  ]
+ }
+}

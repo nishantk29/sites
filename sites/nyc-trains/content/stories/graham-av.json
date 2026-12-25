@@ -22,7 +22,8 @@
    "The first tiles",
    "The station opened on June 30, 1924, and still has its first mosaic bands, in greens and blues with peach and yellow edges. Look for the letter G, for Graham. The platforms have no columns.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ]
  ],
@@ -46,6 +47,10 @@
   "wiki": [
    "Wikipedia, Graham Avenue station",
    "https://en.wikipedia.org/wiki/Graham_Avenue_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://nycsubway.org/wiki/BMT_Canarsie_Line"
   ]
  }
 }

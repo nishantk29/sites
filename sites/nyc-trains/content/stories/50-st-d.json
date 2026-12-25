@@ -1,0 +1,39 @@
+{
+ "id": "sub:B14",
+ "story": [
+  [
+   "Trains in the street",
+   "Trains ran on New Utrecht Avenue long before there was a station in the air. A railroad to Bath Beach and Coney Island laid its tracks right in the road in the 1860s. People on the side streets had to stop and wait while the steam trains went by.",
+   [
+    "fny11",
+    "fny16"
+   ]
+  ],
+  [
+   "Up in the air",
+   "Contracts signed in 1913 called for a raised line here, and the station on it opened in 1916. An old photograph of the corner of 50th Street, taken before the line was built, shows the tracks still in the street. Trolleys kept using them after the trains left.",
+   [
+    "ua",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny11": [
+   "Forgotten New York, Borough Park, 2011",
+   "https://forgotten-ny.com/2011/10/borough-park"
+  ],
+  "fny16": [
+   "Forgotten New York, New Utrecht Avenue, 2016",
+   "https://forgotten-ny.com/2016/01/new-utrecht-avenue-borough-park"
+  ],
+  "ua": [
+   "Urban Archive, 50th Street and New Utrecht Avenue",
+   "https://southofunionsq.villagepreservation.org/city/ny/post/fb1837a9-ff40-4c20-9d2e-f2ebdf23f22a"
+  ],
+  "wiki": [
+   "Wikipedia, 50th Street station (West End Line)",
+   "https://en.wikipedia.org/wiki/50th_Street_station_(BMT_West_End_Line)"
+  ]
+ }
+}

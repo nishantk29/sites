@@ -1,0 +1,42 @@
+{
+ "id": "sub:D01",
+ "story": [
+  [
+   "Tracks to nowhere",
+   "The D was never meant to end here. The city planned to carry the line east past Bronx Park to the northeast Bronx, but it took over an old railroad there instead. The tracks still run about 700 feet past the station, then stop at a concrete wall.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The 1954 crash",
+   "On August 23, 1954, a D train was turning around on the tracks past the station. It ran through the bumpers and crashed into the end wall. The motorman was trapped for seven hours before rescuers got him out, and he lost his left foot.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "A park and a library",
+   "The city bought land above the station when the subway was built, and part of it was still empty in the early 1950s. It became the Mosholu Library, which opened on August 6, 1954, and the park beside it, now called Whalen Park.",
+   [
+    "wiki",
+    "parks",
+    "nypl"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Norwood-205th Street station",
+   "https://en.wikipedia.org/wiki/Norwood%E2%80%93205th_Street_station"
+  ],
+  "parks": [
+   "NYC Parks, Whalen Park historical sign",
+   "https://www.nycgovparks.org/parks/whalen-park/history"
+  ],
+  "nypl": [
+   "The New York Public Library, About the Mosholu Library",
+   "https://www.nypl.org/about/locations/mosholu"
+  ]
+ }
+}

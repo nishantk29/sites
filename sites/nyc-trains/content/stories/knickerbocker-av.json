@@ -1,0 +1,55 @@
+{
+ "id": "sub:M09",
+ "story": [
+  [
+   "The name",
+   "In 1809 the author Washington Irving wrote a funny history of New York and pretended the writer was a Dutchman named Diedrich Knickerbocker. The avenue is named for that made-up man. The next avenue over is Irving Avenue, named for the real author.",
+   [
+    "fny",
+    "book",
+    "dot"
+   ]
+  ],
+  [
+   "A late start",
+   "The elevated line through Bushwick opened on July 20, 1889, but this station wasn’t part of it yet. It opened a few weeks later, on August 15. The line grew to three tracks here in 1914. The middle one is gone now, and you can see the gap where it ran.",
+   [
+    "wiki",
+    "linewiki"
+   ]
+  ],
+  [
+   "Lace made of shovels",
+   "The steel panels on the platforms are full of shovels, set in the shape of an arch. Cal Lane, a sculptor and trained welder, made them in 2013. She is known for cutting lacy patterns into plain metal things with a torch.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Myrtle Avenue under the el in Bushwick, 2010",
+   "https://forgotten-ny.com/2010/02/myrtle-avenue-the-el-streets"
+  ],
+  "book": [
+   "Benardo and Weiss, Brooklyn by Name",
+   "https://ebin.pub/brooklyn-by-name-how-the-neighborhoods-streets-parks-bridges-and-more-got-their-names-9780814739068.html"
+  ],
+  "dot": [
+   "NYC Department of Transportation, on Knickerbocker Avenue signs, 2026",
+   "https://www.nyc.gov/html//dot//html/pr2026/re-releases-limited-batch-of-knickerbocker-avenue-st-signs.shtml"
+  ],
+  "wiki": [
+   "Wikipedia, Knickerbocker Avenue station",
+   "https://en.wikipedia.org/wiki/Knickerbocker_Avenue_station"
+  ],
+  "linewiki": [
+   "Wikipedia, BMT Myrtle Avenue Line",
+   "https://en.m.wikipedia.org/wiki/en:BMT%20Myrtle%20Avenue%20Line?uselang=en"
+  ],
+  "art": [
+   "MTA Arts & Design, The Digs",
+   "https://mta.info/agency/arts-design/collection/the-digs"
+  ]
+ }
+}

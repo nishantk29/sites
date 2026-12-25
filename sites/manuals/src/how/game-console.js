@@ -1,0 +1,35 @@
+export default {
+  slug: 'game-console',
+  name: 'a game console',
+  title: 'Game console',
+  group: 'tv',
+  categories: ['Game Console'],
+  label: 'A standing game console in layers: cover, fan and disc drive, circuit board with its main chip and storage, heat sink and power supply, and the back cover.',
+  lead: 'It is a powerful computer that does one job. Sixty times a second or more, it works out where everything in the game is and draws the whole picture again.',
+  steps: [
+    ['Main chip', 'Two processors in one piece. One runs the rules, such as who was hit and what happens next. The other draws, with thousands of small workers each coloring a few dots.'],
+    ['Fan', 'Pulls cool air in and blows it through the heat sink. It speeds up when the picture gets busy, and that is the rushing noise you hear.'],
+    ['Heat sink', 'A block of thin metal fins, joined to the chip by copper pipes. It is often the biggest thing in the box, because the chip can use as much power as two or three old light bulbs.'],
+    ['Storage', 'Memory chips that hold the games. They are fast enough to fetch the next street while you are still running down this one.'],
+    ['Disc drive', 'Spins the disc and reads it with a laser. On most new consoles the game is copied to storage, and the disc then only proves that you own it.'],
+    ['Power supply', 'Turns the wall power into the low voltage that the chips use.'],
+  ],
+  wrong: 'If it struggles',
+  fixes: [
+    ['It is loud or shuts itself off', 'It is too hot. Switch it off, unplug it and clean the dust from the vents with a soft brush or a vacuum. Then give it a hand\'s width of space on every side, out of the cabinet.', 2],
+    ['It will not read a disc', 'Wipe the disc with a soft cloth, from the middle straight out to the edge. If other discs work, it is the disc.', 5],
+    ['Games will not install', 'Storage is probably full. Delete a game you have finished. Your saves are normally kept apart from the game, but check before you do it.', 4],
+  ],
+  history: [
+    ['1967', 'Ralph Baer and Bob Tremblay, at a defense company in New Hampshire, built a box that put a game on a television.'],
+    ['1972', 'Magnavox sold it as the Odyssey, the first home console. It drew a few white blocks and a line, and came with colored sheets to tape over the screen.'],
+    ['1985', 'Two years after sales of games had collapsed in the US, Nintendo brought out the NES there and people started buying again.'],
+  ],
+  others: 'A hand-held console packs the same parts behind its own screen and adds a battery. Its chip runs slower to save power, so the picture is simpler.',
+  sources: [
+    ['iFixit: inside the PlayStation 5', 'https://www.ifixit.com/Teardown/PlayStation+5+Teardown/138280'],
+    ['iFixit: when a console overheats', 'https://www.ifixit.com/Wiki/PlayStation_5_Overheating'],
+    ['Smithsonian: video game history', 'https://americanhistory.si.edu/collections/object-groups/the-father-of-the-video-game-the-ralph-baer-prototypes-and-electronic-games/video-game-history'],
+    ['Smithsonian: the Magnavox Odyssey', 'https://www.si.edu/object/magnavox-odyssey-video-game-unit-1972:nmah_1302004'],
+  ],
+};

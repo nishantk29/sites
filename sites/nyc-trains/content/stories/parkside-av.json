@@ -1,0 +1,62 @@
+{
+ "id": "sub:D27",
+ "story": [
+  [
+   "Three names",
+   "The first station here was built before 1895 and called Flatbush. In 1905 it reopened as Woodruff Avenue, after a nearby street. The line was then widened from two tracks to four in 1919, and the rebuilt stop became Parkside Avenue.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "The tilted station house",
+   "The little station house sits at an angle to the corner. That is because the tracks below cross under the intersection on a diagonal. Inside, the old hanging ceiling lamps still work, with newer bulbs in them.",
+   [
+    "fny",
+    "fny25"
+   ]
+  ],
+  [
+   "Clay leaves",
+   "The bright tile leaves inside are by Susan Tunick, from 1994. She based the shapes and colors on childhood memories of Prospect Park and the Brooklyn Botanic Garden. Tunick is also president of a group that works to save old clay ornament on buildings.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A plaza by neighbors",
+   "The space outside was once a wide, bare stretch of sidewalk. People who lived nearby spent years planning something better and raising money for it. In May 2015 it opened as Parkside Plaza, with plants, tables and chairs.",
+   [
+    "dna",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Parkside Avenue station",
+   "https://en.wikipedia.org/wiki/Parkside_Avenue_station"
+  ],
+  "line": [
+   "Wikipedia, BMT Brighton Line",
+   "http://en.wikipedia.org/wiki/Brighton_Beach_Line"
+  ],
+  "fny": [
+   "Forgotten New York, Parkside Avenue Station, 2013",
+   "https://forgotten-ny.com/2013/05/parkside-avenue-station-lefferts-gardens"
+  ],
+  "fny25": [
+   "Forgotten New York, Sunset Park to Maspeth, 2025",
+   "https://forgotten-ny.com/2025/11/sunset-park-to-maspeth-part-two"
+  ],
+  "art": [
+   "MTA Arts & Design, Brighton Clay Re-Leaf Nos. 1-4",
+   "https://mta.info/agency/arts-design/collection/brighton-clay-re-leafs-nos-1-4"
+  ],
+  "dna": [
+   "DNAinfo, New Design for Parkside Plaza, 2015",
+   "https://www.dnainfo.com/new-york/20150427/prospect-lefferts-gardens/new-design-for-parkside-plaza-be-unveiled-this-weekend"
+  ]
+ }
+}

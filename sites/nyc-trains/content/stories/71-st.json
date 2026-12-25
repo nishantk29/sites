@@ -1,0 +1,45 @@
+{
+ "id": "sub:B17",
+ "story": [
+  [
+   "One track to start",
+   "The station opened on June 24, 1916, but only one track was ready between 62nd Street and 18th Avenue. The second opened on July 8. The line replaced a railroad at street level that had carried people to Coney Island since 1864.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The French Connection",
+   "The car chase in the 1971 movie The French Connection was filmed under these tracks. A detective in a car races a train overhead, up Stillwell Avenue, along 86th Street and onto New Utrecht Avenue. This is one of the stops on the route.",
+   [
+    "film",
+    "line"
+   ]
+  ],
+  [
+   "Weeds in glass",
+   "The plants in the platform windows came from close by. Artist Joan Linder drew wild ones growing in streets and lots within six blocks of the station. Her 2012 work uses cool colors on the Manhattan side and warm colors on the other.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 71st Street station",
+   "https://en.wikipedia.org/wiki/71st_Street_station"
+  ],
+  "film": [
+   "Where It Was, The French Connection locations",
+   "https://www.whereitwas.com/worlds/the-french-connection"
+  ],
+  "line": [
+   "Wikipedia, BMT West End Line",
+   "https://en.wikipedia.org/wiki/BMT_West_End_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, The Flora of Bensonhurst",
+   "https://mta.info/agency/arts-design/collection/flora-of-bensonhurst"
+  ]
+ }
+}
