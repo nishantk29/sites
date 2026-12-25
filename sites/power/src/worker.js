@@ -7,8 +7,16 @@ const HEADERS = {
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
   'strict-transport-security': 'max-age=31536000',
 };
+// The site is English only (owner, 2026-12-25). Addresses that once served a translation go to the same page in
+// English; temporary (302), so a translation can come back to its old address.
+const OLD_LANGUAGE = /^\/(?:es|de|zh-Hans|ar|hi)(?=\/|$)/;
 export default {
   async fetch(request, env) {
+    const old = new URL(request.url);
+    if (OLD_LANGUAGE.test(old.pathname)) {
+      old.pathname = old.pathname.replace(OLD_LANGUAGE, '') || '/';
+      return new Response(null, { status: 302, headers: { ...HEADERS, location: old.href } });
+    }
     // The Prices page is gone; prices now sit on the home page. Temporary (302), so the address can be used again.
     const url = new URL(request.url);
     if (/^\/prices(\/(index\.html)?)?$/.test(url.pathname)) {

@@ -281,3 +281,7 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 ## Corrections
 
 Each item links to its source. To report an error, open an issue on the repository.
+
+## Translations (not served)
+
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/<code>.json` holds Spanish, German, Chinese, Arabic and Hindi, keyed by the exact English, unused. The code that served them is in pull request 592's first commit.
