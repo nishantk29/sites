@@ -19,7 +19,8 @@
    "The first signs",
    "When the station opened on August 23, 1920, it was plain Newkirk Avenue, and the old tile still says so. Look for the blue panels with green edges that read “NEWKIRK AVE”, and for the letter N repeated in the band along the wall.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ]
  ],
@@ -35,6 +36,10 @@
   "wiki": [
    "Wikipedia, Newkirk Avenue-Little Haiti station",
    "https://en.wikipedia.org/wiki/Newkirk_Avenue%E2%80%93Little_Haiti_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://nycsubway.org/wiki/IRT_Brooklyn_Line"
   ]
  }
 }

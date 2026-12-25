@@ -29,7 +29,8 @@
    "Letters on the wall",
    "Look at the mosaic bands along the track walls, in soft blue, gray and beige. The larger tiles hold the letters H P, for Hunts Point. They were designed by Squire Vickers. This is the last underground stop before the 6 train climbs onto its elevated tracks.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ]
  ],
@@ -53,6 +54,10 @@
   "lpc": [
    "City archaeology report on Del Valle Square",
    "https://s-media.nyc.gov/agencies/lpc/arch_reports/1756.pdf"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://nycsubway.org/wiki/IRT_Pelham_Line"
   ]
  }
 }

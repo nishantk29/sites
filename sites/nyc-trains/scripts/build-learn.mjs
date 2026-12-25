@@ -19,6 +19,10 @@ export const STATIONS = read('content/station-facts.json').map((s) => {
   const told = fs.existsSync(path.join(APP, file)) ? read(file) : null;
   return { ...s, routes: routesOf.get(s.id) || [], ...(told ? { story: told.story, sources: told.sources } : {}) };
 });
+// PATH and the Long Island Rail Road: one file holds each stop's facts and story. The shape matches a subway stop's.
+export const RAIL_STOPS = read('content/rail-stops.json').map(({ town, line, place, opened, source, ...s }) => ({
+  ...s, borough: town, routes: [], platforms: [{ trains: s.system, company: s.system, line, place, opened, source }],
+}));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const link = ([label, url]) => `<a href="${esc(url)}" rel="noopener">${esc(label)}</a>`;
 
@@ -101,29 +105,32 @@ function stationsPage() {
   const told = STATIONS.filter((s) => s.story);
   const busiest = told.filter((s) => s.rank <= 9 && s.id !== 'sub:A27').sort((a, b) => a.rank - b.rank).slice(0, 6);
   const row = (s) => `<li><a href="/learn/stations/${s.slug}">${whole(s.name)} <small>${trainsOf(s)}${s.story && told.length < STATIONS.length ? ', story' : ''}</small></a></li>`;
+  const stops = (title, here) => (here.length ? `<details class="stops"><summary>${title} <small>${here.length} stops</small></summary><ul>${here.map(row).join('')}</ul></details>` : '');
   const group = (b) => {
     const here = STATIONS.filter((s) => s.borough === b).sort((x, y) => x.name.localeCompare(y.name, 'en', { numeric: true }));
-    return `<details class="stops"><summary>${b === 'Bronx' ? 'The Bronx' : b} <small>${here.length} stops</small></summary><ul>${here.map(row).join('')}</ul></details>`;
+    return stops(b === 'Bronx' ? 'The Bronx' : b, here);
   };
-  const body = `<div class="learn-hero"><h1>Every subway stop</h1><p>Find out when a stop opened, which trains stop there and what art is on its walls. ${told.length === STATIONS.length ? `All ${STATIONS.length} have a story too.` : `${told.length} of the ${STATIONS.length} have a story too, and more are coming.`}</p></div>
+  const rail = (system, title) => stops(title, RAIL_STOPS.filter((s) => s.system === system).sort((x, y) => x.name.localeCompare(y.name, 'en', { numeric: true })));
+  const body = `<div class="learn-hero"><h1>Every stop</h1><p>Find out when a stop opened, where its name comes from and what happened there. All ${STATIONS.length} subway stops are here, and ${RAIL_STOPS.some((s) => s.system === 'LIRR') ? 'so are PATH and the Long Island Rail Road' : `so are the ${RAIL_STOPS.length} on PATH`}.</p></div>
 <label class="stop-find" hidden>Find a stop<input type="search" autocomplete="off" enterkeyhint="search" placeholder="Bedford Av"></label>
 <p class="note stop-none" role="status"></p>
 <ul class="signs stops-busy">${busiest.map((s) => `<li><a class="sign" style="--tile:${tileOf(s)}" href="/learn/stations/${s.slug}"><span>${whole(s.name)}</span></a></li>`).join('')}</ul>
 ${BOROUGHS.map(group).join('\n')}
+${rail('PATH', 'PATH')}${rail('LIRR', 'Long Island Rail Road')}
 <script type="module" src="/learn/find.js"></script>`;
-  return page({ title: 'Every subway stop', description: 'The history of every New York subway stop: when it opened, who built it and what is on its walls.', body, current: '/learn/stations/' });
+  return page({ title: 'Every stop', description: 'The history of every New York subway and PATH stop: when it opened, who built it and what is on its walls.', body, current: '/learn/stations/' });
 }
 
 // The shell src/lib/station-page.js fills in for one stop.
 const stationShell = () => page({ title: '{{title}}', description: '{{about}}', body: '<!--station-->', current: '' });
-const stationData = () => `{"checked":${JSON.stringify(CHECKED)},"stations":[\n${STATIONS.map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`;
+const stationData = () => `{"checked":${JSON.stringify(CHECKED)},"stations":[\n${[...STATIONS, ...RAIL_STOPS].map((s) => JSON.stringify(s)).join(',\n')}\n]}\n`;
 
 function indexPage() {
   const door = (href, label, art) => `<a class="door" href="${href}">${car(artOf(art), { hero: true })}<span>${label}</span></a>`;
   const body = `<div class="learn-hero"><h1>How New York gets around</h1><p>Read about the trains, who runs them, how the subway was built and where station names come from.</p></div>
 <div class="doors">${door('/learn/trains', 'The trains', 'r211')}
 ${CHAPTERS.map((c) => door(`/learn/${c.slug}`, c.title, c.door || c.art)).join('\n')}
-${door('/learn/stations/', 'Every subway stop', 'redbird')}
+${door('/learn/stations/', 'Every stop', 'redbird')}
 ${door('/', 'Live times', 'r188')}</div>`;
   return page({ title: 'Learn', description: 'The trains and stations of New York, explained.', body, current: '/learn/' });
 }

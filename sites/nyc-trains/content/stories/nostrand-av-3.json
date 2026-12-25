@@ -21,7 +21,8 @@
    "Letters on the wall",
    "The original tile is still on both platforms. Look for the small “N” tablets on blue, set along the tan and brown band, and the name “Nostrand Ave.” in gold letters. The plain white lettering at each end marks where the platforms were made longer in the 1960s.",
    [
-    "wiki"
+    "wiki",
+    "nycsw"
    ]
   ]
  ],
@@ -41,6 +42,10 @@
   "line": [
    "Wikipedia, Eastern Parkway Line",
    "https://en.wikipedia.org/wiki/IRT_Eastern_Parkway_Line"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://nycsubway.org/wiki/IRT_Brooklyn_Line"
   ]
  }
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { pages, STATIONS } from '../../scripts/build-learn.mjs';
+import { pages, STATIONS, RAIL_STOPS } from '../../scripts/build-learn.mjs';
 import { GROUPS, SOURCES } from '../../content/trains.mjs';
 import { CHAPTERS, SOURCES as CHAPTER_SOURCES } from '../../content/chapters.mjs';
 import { MODELS } from '../../public/cars.js';
@@ -45,6 +45,18 @@ describe('learn pages', () => {
     }
   });
 
+  it('cover every PATH stop too, each with a story, its sources and an opening', () => {
+    const live = JSON.parse(fs.readFileSync(new URL('public/data/stations.json', root), 'utf8')).stations.filter((s) => s.sys === 'path').map((s) => s.id);
+    expect(RAIL_STOPS.filter((s) => s.system === 'PATH').map((s) => s.id).sort()).toEqual(live.sort());
+    const slugs = [...STATIONS, ...RAIL_STOPS].map((s) => s.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const s of RAIL_STOPS) {
+      expect(s.platforms[0].opened, s.slug).toMatch(/\d{4}/);
+      expect(s.platforms[0].source, s.slug).toMatch(/^https:/);
+      for (const [h, , src] of s.story || []) for (const k of src) expect(s.sources[k]?.[1], `${s.slug} ${h}: ${k}`).toMatch(/^https?:/);
+    }
+  });
+
   it('have a station for every story file', () => {
     const slugs = new Set(STATIONS.map((s) => s.slug));
     for (const f of fs.readdirSync(new URL('content/stories/', root))) expect(slugs.has(f.replace('.json', '')), f).toBe(true);
@@ -70,7 +82,13 @@ describe('/learn/stations/<slug> in the Worker', () => {
     expect(html).not.toMatch(/\{\{|<!--station-->|undefined|data-bg/);
   });
   it('fills in every stop', () => {
-    for (const s of STATIONS) expect(stationPage(shell, s, { routes: {}, checked: 'today' }), s.slug).not.toMatch(/\{\{|<!--station-->|undefined|NaN/);
+    for (const s of [...STATIONS, ...RAIL_STOPS]) expect(stationPage(shell, s, { routes: {}, checked: 'today' }), s.slug).not.toMatch(/\{\{|<!--station-->|undefined|NaN/);
+  });
+  it('draws a PATH stop, and sends its id from the live card there', async () => {
+    const html = await (await get('/learn/stations/grove-street-path')).text();
+    for (const words of ['Grove Street', 'September 6, 1910', 'Jersey City', 'PA5']) expect(html).toContain(words);
+    expect(html).not.toContain('data.ny.gov');
+    expect((await get('/learn/stations/path:GRV')).headers.get('location')).toMatch(/grove-street-path$/);
   });
   it('sends a stop id from the live card to its page, and a wrong name to the 404 page', async () => {
     const res = await get('/learn/stations/127');
