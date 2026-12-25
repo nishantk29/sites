@@ -6,6 +6,10 @@
 //   PW_DIR=... node tools/motion-check.mjs verts <base-url> <slug> [t,t,...]
 //       Counts the vertices of the instanced draws (figures, props, flags, smoke; not the ground) in one frame, in the main
 //       picture and in the shadow pass, at the default camera and zoomed right out. Software GL time is no guide to a phone; this number is.
+//   PW_DIR=... node tools/motion-check.mjs cost <base-url> <slug> <t0> <t1> [slowdown]
+//       Plays that stretch in real time at phone size on a processor slowed down (4 times unless told otherwise) and prints how
+//       long the page's own script takes per frame. A phone has about 16 ms for everything; keep the middle under 6 and the
+//       95th under 12. It says nothing about the graphics chip: for that, count passes, pieces and texture uploads.
 //   node tools/motion-check.mjs change <frames-dir> [fps]
 //       Frame-to-frame change over a recording. A jump on one frame is a pop; a run of them is a camera move.
 //
@@ -60,6 +64,26 @@ async function record([base, slug, out, size, t0, t1, fps = '24']) {
   console.log(r.status === 0 ? `wrote ${mp4}` : `ffmpeg failed: ${r.stderr}`);
 }
 
+async function cost([base, slug, t0, t1, slowdown = '4']) {
+  const browser = await playwright().launch(LAUNCH), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
+  page.on('pageerror', (e) => console.log('page error:', String(e).slice(0, 300)));
+  // Every callback of one frame is given the same time stamp, so they add up under it.
+  await page.addInitScript(() => {
+    const ask = window.requestAnimationFrame.bind(window); window.__cost = new Map();
+    window.requestAnimationFrame = (cb) => ask((now) => { const a = performance.now(); cb(now); window.__cost.set(now, (window.__cost.get(now) || 0) + performance.now() - a); });
+  });
+  await page.goto(`${base}/${slug}/`, { waitUntil: 'load' }); await page.waitForTimeout(700);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(slowdown) });
+  await page.evaluate((t) => { const s = document.getElementById('speed'); s.value = '1'; s.dispatchEvent(new Event('change')); window.battle.seek(t); }, Number(t0) - 1);
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => { window.__cost.clear(); window.battle.setPlaying(true); });
+  await page.waitForFunction((t) => window.battle.t >= t || !window.battle.playing, Number(t1), { timeout: 180000, polling: 250 });
+  const all = (await page.evaluate(() => [...window.__cost.values()])).sort((a, b) => a - b), at = (q) => all[Math.min(all.length - 1, Math.floor(all.length * q))]?.toFixed(1);
+  await browser.close();
+  console.log(`${slug} ${t0} to ${t1} s, processor ${slowdown}x slower: ${all.length} frames, script per frame: middle ${at(0.5)} ms, 95th ${at(0.95)} ms, worst ${at(1)} ms`);
+}
+
 async function verts([base, slug, when = '10,50,80']) {
   const chromium = playwright(), out = [];
   for (const t of when.split(',').map(Number)) for (const whole of [false, true]) {
@@ -93,6 +117,6 @@ function change([dir, fps = '24']) {
   console.log(runs.length ? 'jumps: ' + runs.map(([a, b]) => (a === b ? `a lone frame at ${a} (a pop)` : `frames ${a} to ${b} (a camera move)`)).join('; ') : 'no jumps');
 }
 
-const run = { record, verts, change }[cmd];
-if (!run) { console.log('usage: record | verts | change (see the top of this file)'); process.exit(1); }
+const run = { record, verts, cost, change }[cmd];
+if (!run) { console.log('usage: record | verts | cost | change (see the top of this file)'); process.exit(1); }
 await run(args);
