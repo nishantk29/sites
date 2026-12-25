@@ -2,6 +2,7 @@
 // floor (land, river, hill, border, lettering) and builds each soldier out of a few stones.
 import { STRIDE, createRenderer } from '../engine/gl.js';
 import { rng, place, poseAt, smooth } from '../engine/timeline.js';
+import { pathTable, pathAt, gait, CYCLE } from '../ayacucho/drill.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const set = (list) => list.map(rgb);
@@ -169,22 +170,23 @@ export function layFloor(detail) {
 }
 
 // --- the armies -------------------------------------------------------------------------------------------------
-// A figure is a few stones: [dx, y, dz, width, height, depth, colour], facing +z.
+// A figure is a few stones: [dx, y, dz, width, height, depth, colour], facing +z. The first is a pale slab of ground laid
+// under it, so a line of men reads as a light edge moving over the tan floor.
 const C = Object.fromEntries(Object.entries({
   outline: '#2a201b', skin: '#c48a60', red: '#9e2b1e', darkRed: '#6c1c14', bronze: '#b98b3d', cream: '#eee3c6',
   purple: '#6d2c55', ochre: '#c2862e', teal: '#1d6a68', darkTeal: '#10393b', tan: '#9b6b3f', brown: '#4d3022',
-  bay: '#6e3b24', sand: '#d9b777', steel: '#8d8d85', wood: '#5a4030',
+  bay: '#6e3b24', sand: '#d9b777', steel: '#8d8d85', wood: '#5a4030', pale: '#f3ead2',
 }).map(([k, v]) => [k, rgb(v)]));
 
 const foot = (tunic, shield, helmet, { head = C.skin, crest, spear = C.wood } = {}) => [
-  [0, 0, -0.05, 1.3, 0.3, 1.3, C.outline], [0, 0.3, -0.12, 0.82, 0.84, 0.55, tunic],
+  [0, -0.1, -0.05, 1.85, 0.2, 1.85, C.pale], [0, 0, -0.05, 1.3, 0.3, 1.3, C.outline], [0, 0.3, -0.12, 0.82, 0.84, 0.55, tunic],
   [0, 1.14, -0.1, 0.46, 0.4, 0.44, head], [0, 1.54, -0.1, 0.56, 0.24, 0.56, helmet],
   [0.05, 0.4, 0.36, 0.7, 0.98, 0.24, shield],
   ...(crest ? [[0, 1.78, -0.1, 0.16, 0.22, 0.6, crest]] : []),
   ...(spear ? [[-0.5, 0.3, 0.05, 0.1, 2.3, 0.1, spear]] : []),
 ];
 const horse = (coat, rider, shield, mane = C.outline) => [
-  [0, 0, 0, 1.15, 0.26, 2.5, C.outline], [0, 0.26, 0.7, 0.5, 0.5, 0.34, mane], [0, 0.26, -0.75, 0.5, 0.5, 0.34, mane],
+  [0, -0.1, 0, 1.7, 0.2, 3.05, C.pale], [0, 0, 0, 1.15, 0.26, 2.5, C.outline], [0, 0.26, 0.7, 0.5, 0.5, 0.34, mane], [0, 0.26, -0.75, 0.5, 0.5, 0.34, mane],
   [0, 0.72, -0.05, 0.74, 0.6, 1.85, coat], [0, 1.2, 0.78, 0.36, 0.62, 0.44, coat], [0, 1.62, 1.02, 0.3, 0.3, 0.62, coat],
   [0, 1.32, -0.2, 0.56, 0.7, 0.45, rider], [0, 2.02, -0.2, 0.4, 0.36, 0.4, C.skin], [0.42, 1.25, -0.1, 0.18, 0.66, 0.66, shield],
 ];
@@ -203,7 +205,7 @@ const SCALE = 1.2;
 
 export function buildFigures(army) {
   const looks = army.map((u) => u.figures.map((f) => LOOKS[u.kind](f, u)));
-  const max = army.reduce((n, u) => n + u.figures.length * 9, 0) + 200;
+  const max = army.reduce((n, u) => n + u.figures.length * 10, 0) + 200;
   const data = new Float32Array(max * STRIDE);
   const at = [0, 0];
   let n = 0;
@@ -213,26 +215,36 @@ export function buildFigures(army) {
     data[o + 7] = c[0]; data[o + 8] = c[1]; data[o + 9] = c[2]; data[o + 10] = 0;
   };
 
+  // How far each unit's middle has gone, so feet and hooves keep time with the ground and stop when the unit stops.
+  const paths = army.map((u) => pathTable(u.keys, 100));
+  const mounted = (u) => u.kind === 'horse' || u.kind === 'numidian';
+
   function frame(t, clock) {
     n = 0;
     army.forEach((unit, ui) => {
-      const pose = poseAt(unit.keys, t), before = poseAt(unit.keys, Math.max(0, t - 0.4));
-      const marching = Math.min(1, Math.hypot(pose.x - before.x, pose.z - before.z) * 1.6);
+      const pose = poseAt(unit.keys, t), walked = pathAt(paths[ui], t), pace = gait((walked - pathAt(paths[ui], t - 0.4)) / 0.4);
+      // A unit that is losing men is in the press: its ranks go ragged and it heaves against the line in front.
+      const press = Math.min(1, Math.max(0, poseAt(unit.keys, t - 1).alive - pose.alive) * 60), horse = mounted(unit);
       unit.figures.forEach((f, fi) => {
         const fallen = t >= f.falls;
         const p = fallen ? poseAt(unit.keys, f.falls) : pose;
-        const wild = p.wild;
+        const wild = p.wild, loose = 0.35 + wild * 2.4 + (fallen ? 0 : press * 0.55);
         place(p, f.u, f.v, at);
-        let x = at[0] + f.jx * (0.35 + wild * 2.4), z = at[1] + f.jz * (0.35 + wild * 2.4);
+        let x = at[0] + f.jx * loose, z = at[1] + f.jz * loose;
         const front = unit.side === 'rome' ? 0 : Math.PI;
         let turn = front - (p.a * Math.PI) / 180 + f.jx * wild * 1.6;
         const stir = fallen ? 0 : wild * 0.3;
         x += Math.sin(clock * 3.1 + f.phase) * stir; z += Math.cos(clock * 2.7 + f.phase * 2) * stir;
-        const bob = fallen ? 0 : Math.abs(Math.sin(clock * 7 + f.phase)) * 0.28 * marching;
+        // Each man has his own beat: a pace is a rise and a lurch forward, a gallop a bound that rocks the horse.
+        const beat = (walked / (horse ? CYCLE.horse : CYCLE.foot)) * Math.PI * (0.92 + f.luck * 0.16) + f.phase;
+        const go = fallen ? 0 : pace, bob = Math.abs(Math.sin(beat)) * (horse ? 0.55 : 0.3) * go, rock = horse ? Math.sin(beat * 2) * 0.3 * go : 0;
+        const heave = fallen || horse ? 0 : Math.max(0, Math.sin(t * 2.6 + f.phase)) ** 2 * 0.7 * press + Math.sin(beat * 2) * 0.16 * go;
+        x += Math.sin(turn) * heave; z += Math.cos(turn) * heave;
         const c = Math.cos(turn), s = Math.sin(turn);
         const sink = fallen ? smooth(Math.min(1, (t - f.falls) / 2.2)) : 0;
         looks[ui][fi].forEach(([dx, y, dz, w, h, d, colour], k) => {
-          let px = dx * SCALE, pz = dz * SCALE, py = 0.45 + y * SCALE + bob, hh = h * SCALE, spin = turn, col = colour;
+          // The slab of ground stays down; the horse's fore and hind ends rise in turn.
+          let px = dx * SCALE, pz = dz * SCALE, py = 0.45 + y * SCALE + (k ? bob + rock * dz : 0), hh = h * SCALE, spin = turn, col = colour;
           if (sink) {
             // A fallen figure comes apart into loose stones that settle into the floor and lose their colour.
             const a = f.phase + k * 2.4, far = sink * (0.35 + k * 0.17);

@@ -67,8 +67,8 @@ void main(){
     g+=(vec2(noise(q*4.+time*1.7), noise(q*4.3-time*1.9))-.5)*vec2(.025,.06)*fade;
     vec3 N=normalize(vec3(-g.x,1.,-g.y)), r=reflect(d,N); r.y=abs(r.y)+.002;
     float fres=.16+.84*pow(1.-max(dot(-d,N),0.),4.);
-    c=vec3(.03,.04,.085)+sky(normalize(r))*min(fres*1.8,1.);
-    c+=vec3(1.,.8,.5)*pow(max(dot(r,MOON),0.),220.)*.9;
+    c=vec3(.036,.05,.105)+sky(normalize(r))*min(fres*1.8,1.);
+    c+=vec3(1.,.8,.5)*(pow(max(dot(r,MOON),0.),220.)*.9+pow(max(dot(r,MOON),0.),26.)*.1);
     for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
       vec3 l=lights[i].xyz-p; float len=length(l); l/=len;
       float s=max(dot(r,l),0.);
@@ -96,6 +96,8 @@ void main(){
   vec3 q=p, n=nrm;
   if(mat==1.){ float belly=sin(3.14159*clamp((q.y-.2)/.72,0.,1.)); q.x+=belly*(.09+.02*sin(time*2.3+at.x+q.y*9.)); }
   q=vec3(q.x, q.y*cr-q.z*sr, q.y*sr+q.z*cr); n=vec3(n.x, n.y*cr-n.z*sr, n.y*sr+n.z*cr);
+  // A hull also pitches, bow up as it gathers way (ships keep the angle where tents keep their glow).
+  if(ysk.z<3.){ float cp=cos(fx.z), sp=sin(fx.z); q=vec3(q.x*cp-q.y*sp, q.x*sp+q.y*cp, q.z); n=vec3(n.x*cp-n.y*sp, n.x*sp+n.y*cp, n.z); }
   mat3 turn=mat3(c,0.,s, 0.,1.,0., -s,0.,c);
   vec3 w=turn*q*size+at;
   if(mat==3.){ vec3 down=vec3(wind.x,0.,wind.y);
@@ -126,7 +128,7 @@ void main(){
   float burn=vF.x;
   base=mix(base,vec3(.012,.008,.008),burn*.85);
   float moon=max(dot(N,MOON),0.), rim=pow(1.-max(dot(N,V),0.),3.);
-  vec3 c=base*(vec3(.6,.66,1.)*(1.05+.7*max(N.y,0.))+vec3(1.1,.95,.8)*moon*1.9)+vec3(.16,.18,.3)*rim*1.1+trim*gild*.3;
+  vec3 c=base*(vec3(.6,.66,1.)*(1.5+.9*max(N.y,0.))+vec3(1.1,.95,.8)*moon*2.6)+vec3(.2,.23,.38)*(rim*1.25+moon*.16)+trim*gild*.34;
   for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
     vec3 l=lights[i].xyz-vW; float d2=dot(l,l); l*=inversesqrt(d2+.01);
     c+=(base*1.6+.012)*FIRE*pw*max(dot(N,l)*.8+.2,0.)*7./(1.+d2*.02); }
@@ -374,15 +376,26 @@ export function create(canvas, army) {
       const mid = RIVER.mid(x); z = Math.min(mid + RIVER.half - 1.2, Math.max(mid - RIVER.half + 1.2, z));
       const tall = fire ? 3 : cao ? (f.luck < 0.24 ? 4.4 : 2.6 + f.luck) : (f.luck < 0.5 ? 3.9 : 2.8);
       const gone = mode === 'wind' && fire ? ramp(t, 68 + f.luck * 3, 7) : fallen ? clamp((t - f.falls) / 9) : 0;
-      const wave = Math.sin(clock * 1.25 + f.phase + x * 0.2);
+      const wave = Math.sin(clock * 1.25 + f.phase + x * 0.2), way = fallen ? 0 : pace;
+      // Under way a hull lifts its bow, works in the swell and leans to the wind; moored, it only rides.
+      const pitch = way * 0.07 + Math.sin(clock * 2.1 + f.phase * 3) * (0.015 + way * 0.05), heel = (cao ? 0.03 : 0.13) * way * Math.sign(Math.cos(turn) * wind[1] - Math.sin(turn) * wind[0] || 1);
       let aflame = 0;
       if (fire && t >= LIT) aflame = burn(x, z, t - LIT - f.luck * 1.5, 40, tall * 1.55, f.phase, clock, i % 2 === 0) * (fallen ? 1 - gone : 1);
       else if (cao && !spared && mode !== 'wind' && t > LIT && t > f.falls - 2.5) aflame = burn(x, z, t - f.falls + 2.5, 11 + f.luck * 8, tall * 1.15, f.phase, clock, i % 4 === 0);
       if (gone >= 1) return;
       const sail = fire && t > LOADED ? 2 : cao ? 0 : 1;
-      ships.add(x, wave * 0.05 - gone * tall * 0.34, z, turn, tall * (1 - gone * 0.15), sail, clamp(aflame), wave * 0.045 + gone * (f.jz > 0 ? 0.8 : -0.8), 0);
+      ships.add(x, wave * (0.05 + way * 0.05) - gone * tall * 0.34, z, turn, tall * (1 - gone * 0.15), sail, clamp(aflame), wave * 0.045 + heel + gone * (f.jz > 0 ? 0.8 : -0.8), pitch);
       const hx = Math.cos(turn), hz = Math.sin(turn);
-      if (!fallen && pace > 0.12) puff(x - hx * tall * 0.95, 0.04, z - hz * tall * 0.95, tall * 0.42, turn, pace * (fire ? 1 : 0.75), WAKE, 3.2);
+      if (!fallen && pace > 0.12) {
+        puff(x - hx * tall * 0.95, 0.04, z - hz * tall * 0.95, tall * 0.42, turn, pace * (fire ? 1 : 0.75), WAKE, 3.2);
+        // The bow wave: foam thrown off the stem, more of it the faster she goes.
+        puff(x + hx * tall * 0.34, 0.05, z + hz * tall * 0.34, tall * (0.2 + pace * 0.16), turn, pace * pace * 1.5, WAKE, 1.5);
+      }
+      // Huang Gai's ships are crewed, with the boat they will leave in tied astern, until they are lit.
+      if (fire && t > LOADED && t < LIT && mode !== 'wind') {
+        for (const along of [-0.3, 0.26]) men.add(x + hx * tall * along, tall * 0.13 + wave * 0.05, z + hz * tall * along, turn, 0.8, 5, 0, Math.sin(clock * 2 + f.phase + along * 9) * 0.08, 0);
+        ships.add(x - hx * tall * 1.5, 0.02, z - hz * tall * 1.5, turn, 1.3, 1, 0, wave * 0.06, -pitch);
+      }
       // Stern lanterns, until a ship is alight.
       if (!fallen && aflame < 0.05 && i % 3 === 0) puff(x - hx * tall * 0.4, tall * 0.34, z - hz * tall * 0.4, 1.5, 1, 0.8 + 0.2 * Math.sin(clock * 3 + f.phase), GLOW);
     });

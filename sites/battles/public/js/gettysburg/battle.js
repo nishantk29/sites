@@ -19,6 +19,13 @@ export const CHAPTERS = [
   { t: 150, focus: ['hays', 'twelfth', 'sixth', 'hood', 'pender', 'pickett'], title: 'What was left', text: 'Of about 160,000 soldiers, some 46,000 to 51,000 were killed, wounded, captured or missing. Lee retreated on the night of 4 July and never led another invasion of the North. The war went on for almost two more years, and ended slavery in the United States.' },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 133, to: 157, scale: '25 to 100',
+  says: 'You stand behind the Union wall and look west. The quilt unfolds as the Confederates walk, so you can see how far they have to come. The white outlines are the fallen.',
+};
+
 // Day and hour (0 to 24) through the battle, for the caption and for the light.
 export const CLOCK = [
   [0, 1, 5.5], [14, 1, 8], [21, 1, 10.25], [27, 1, 11.5], [33, 1, 14], [41, 1, 15.5], [46, 1, 16], [50, 1, 16.75], [54, 1, 18.5],
