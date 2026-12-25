@@ -6,8 +6,23 @@ import { buildArmy, poseAt, chapterAt } from './timeline.js';
 // closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
 // A battle whose own shots go nearer or lower than the defaults passes its own limits.
 export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5 }) {
-  const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE } = battle;
+  const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, PACE = [] } = battle;
   const SHOTS = shots, WHOLE = whole;
+  // How fast battle time runs: 1, or slower inside a battle's slow moments ({ t0, t1, rate }), eased in and out so it never lurches.
+  const paceAt = (at) => {
+    let r = 1;
+    for (const p of PACE) { const k = Math.min(1, Math.max(0, Math.min(at - p.t0, p.t1 - at) / (p.ease ?? 0.8))); r = Math.min(r, 1 + (p.rate - 1) * k * k * (3 - 2 * k)); }
+    return r;
+  };
+  // A shot that has a `to` glides towards it over its chapter, so the camera can move through a moment instead of waiting for it.
+  const shotAt = (i) => {
+    const s = SHOTS[i];
+    if (!s.to) return s;
+    const a = CHAPTERS[i].t, b = i + 1 < CHAPTERS.length ? CHAPTERS[i + 1].t : DURATION, p = Math.min(1, Math.max(0, (t - a) / (b - a))), e = p * p * (3 - 2 * p);
+    const g = { ...s }; delete g.to;
+    for (const key in s.to) g[key] = s[key] + (s.to[key] - s[key]) * e;
+    return g;
+  };
   const $ = (id) => document.getElementById(id);
   const stage = $('stage'), canvas = $('field'), labelBox = $('labels');
   const play = $('play'), scrub = $('scrub'), speed = $('speed'), follow = $('follow'), names = $('names');
@@ -16,7 +31,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
   const army = buildArmy(UNITS, seed);
   let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, visible = true;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
-  let auto = true, shift = 0, lift = 0;
+  let auto = true, shift = 0, lift = 0, covered = () => false;
 
   // The art draws the picture. No scene means this browser cannot draw it; the words below still tell the battle.
   const scene = art.create(canvas, army);
@@ -59,14 +74,15 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       last = now;
       if (!visible || document.hidden) return;
       const moving = !still.matches;
-      if (moving) clock += dt;
+      const pace = moving ? paceAt(t) : 1;
+      if (moving) clock += dt * pace;
       if (playing) {
-        t = Math.min(DURATION, t + dt * (Number(speed.value) || 1)); // "Read along" plays at normal speed; the lessons helper holds it at each step
+        t = Math.min(DURATION, t + dt * pace * (Number(speed.value) || 1)); // "Read along" plays at normal speed; the lessons helper holds it at each step
         if (t >= DURATION) setPlaying(false);
         sync();
       }
       if (auto) {
-        const goal = SHOTS[chapterAt(CHAPTERS, t)];
+        const goal = shotAt(chapterAt(CHAPTERS, t));
         const k = moving ? 1 - Math.exp(-dt * 1.2) : 1;
         for (const key in goal) cam[key] += (goal[key] - cam[key]) * k;
       }
@@ -79,7 +95,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
       // --picture-lift moves the view down, so that a low camera shows the sky.
       if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
-      scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
+      // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden.
+      if (!covered()) scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
       label(viewProj);
     }
 
@@ -194,5 +211,5 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
   scrub.addEventListener('input', () => { setPlaying(false); seek(Number(scrub.value)); });
   $('scale').textContent = String(MEN_PER_FIGURE);
   sync();
-  return { seek, setPlaying, get t() { return t; }, get playing() { return playing; }, get cam() { return cam; }, army };
+  return { seek, setPlaying, get t() { return t; }, get playing() { return playing; }, get cam() { return cam; }, set covered(fn) { covered = fn; }, army };
 }

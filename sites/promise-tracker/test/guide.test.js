@@ -102,4 +102,11 @@ describe('city guide', () => {
   it('divides the river in proportion where a cost divides', async () => {
     expect(await (await get('/policies/free-buses/')).text()).toContain('data-share="0.823"');
   });
+
+  it('repaints the river when the device turns dark while the page is open', () => {
+    const river = readFileSync(join(ROOT, 'public/river.js'), 'utf8');
+    // Listening on the query that isDark() reads loses the change event in Chromium.
+    expect(river).toMatch(/matchMedia\('\(prefers-color-scheme: dark\)'\)\.addEventListener\('change', recolour\)/);
+    expect(river).not.toContain('night.addEventListener');
+  });
 });
