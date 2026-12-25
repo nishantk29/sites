@@ -4058,5 +4058,435 @@
   "q": "kể chuyện cười đi",
   "lang": "vi",
   "want": "chat"
+ },
+ {
+  "q": "arayan oluyor ama ben hiç duymuyorum",
+  "lang": "tr",
+  "want": "ring"
+ },
+ {
+  "q": "gözlüğüm olmadan harfleri seçemiyorum",
+  "lang": "tr",
+  "want": "text"
+ },
+ {
+  "q": "güneşe çıkınca ekranda hiçbir şey görünmüyor",
+  "lang": "tr",
+  "want": "dark"
+ },
+ {
+  "q": "nereye bassam tepki vermiyor",
+  "lang": "tr",
+  "want": "frozen"
+ },
+ {
+  "q": "sabah yüzde yüz öğlene kalmadan sıfır",
+  "lang": "tr",
+  "want": "battery"
+ },
+ {
+  "q": "fişe taktım ama yüzde hep aynı kalıyor",
+  "lang": "tr",
+  "want": "charge"
+ },
+ {
+  "q": "sürekli yer kalmadı diye uyarıyor",
+  "lang": "tr",
+  "want": "storage"
+ },
+ {
+  "q": "bir şey açılana kadar çay demleniyor",
+  "lang": "tr",
+  "want": "slow"
+ },
+ {
+  "q": "evde modeme bağlanamıyorum",
+  "lang": "tr",
+  "want": "wifi"
+ },
+ {
+  "q": "kapıdan çıkar çıkmaz internet gidiyor",
+  "lang": "tr",
+  "want": "data"
+ },
+ {
+  "q": "elimde tutamıyorum yanıyor",
+  "lang": "tr",
+  "want": "hot"
+ },
+ {
+  "q": "tarif okurken durmadan kararıyor",
+  "lang": "tr",
+  "want": "sleep"
+ },
+ {
+  "q": "arkadaki ışığı nasıl yakarım",
+  "lang": "tr",
+  "want": "torch"
+ },
+ {
+  "q": "kablosuz kulaklık aldım nasıl kullanılıyor bilmiyorum",
+  "lang": "tr",
+  "want": "ear"
+ },
+ {
+  "q": "torunum telefonu çinceye çevirmiş",
+  "lang": "tr",
+  "want": "language"
+ },
+ {
+  "q": "yeni ios gelmiş kursam mı",
+  "lang": "tr",
+  "want": "update"
+ },
+ {
+  "q": "bir numara beni rahat bırakmıyor",
+  "lang": "tr",
+  "want": "block"
+ },
+ {
+  "q": "bankadan aradılar sms ile gelen rakamları sordular",
+  "lang": "tr",
+  "want": "scam"
+ },
+ {
+  "q": "ptt mesaj atmış gümrük ücreti istiyor",
+  "lang": "tr",
+  "want": "link"
+ },
+ {
+  "q": "kartımın resmini çekip göndersem olur mu",
+  "lang": "tr",
+  "want": "details"
+ },
+ {
+  "q": "kimsenin bulamayacağı şifre nasıl olur",
+  "lang": "tr",
+  "want": "password"
+ },
+ {
+  "q": "cihazı otobüste unutmuşum",
+  "lang": "tr",
+  "want": "lost"
+ },
+ {
+  "q": "bedava vpn ne işe yarar",
+  "lang": "tr",
+  "want": "vpn"
+ },
+ {
+  "q": "şu yapay zeka dedikleri nedir",
+  "lang": "tr",
+  "want": "ai"
+ },
+ {
+  "q": "chatgpt ile yazmadan sohbet edebilir miyim",
+  "lang": "tr",
+  "want": "talk"
+ },
+ {
+  "q": "benim de bir mail adresim olsun istiyorum",
+  "lang": "tr",
+  "want": "email"
+ },
+ {
+  "q": "düğün resimlerini yanlışlıkla sildim",
+  "lang": "tr",
+  "want": "photosback"
+ },
+ {
+  "q": "bankamın simgesi ortadan kayboldu",
+  "lang": "tr",
+  "want": "missing"
+ },
+ {
+  "q": "her şey kocaman olsun resimler de",
+  "lang": "tr",
+  "want": "bigger"
+ },
+ {
+  "q": "akşamları ışık gözümü yakıyor",
+  "lang": "tr",
+  "want": "nightlight"
+ },
+ {
+  "q": "yazıyı bana yüksek sesle okusun",
+  "lang": "tr",
+  "want": "readme"
+ },
+ {
+  "q": "neye değsem konuşuyor",
+  "lang": "tr",
+  "want": "talking"
+ },
+ {
+  "q": "görüntü sürekli yatıyor",
+  "lang": "tr",
+  "want": "rotate"
+ },
+ {
+  "q": "arkada torunların resmi olsun",
+  "lang": "tr",
+  "want": "wallpaper"
+ },
+ {
+  "q": "telefonda karşı tarafın sesi çok kısık",
+  "lang": "tr",
+  "want": "speaker"
+ },
+ {
+  "q": "ben uyurken ötmesin",
+  "lang": "tr",
+  "want": "quiet"
+ },
+ {
+  "q": "bütün gün tanımadığım kişiler arıyor",
+  "lang": "tr",
+  "want": "unknown"
+ },
+ {
+  "q": "saat beşte kalkmam lazım",
+  "lang": "tr",
+  "want": "alarm"
+ },
+ {
+  "q": "program açılır açılmaz kendi kendine kapanıyor",
+  "lang": "tr",
+  "want": "badapp"
+ },
+ {
+  "q": "saat bir saat ileri gösteriyor",
+  "lang": "tr",
+  "want": "clock"
+ },
+ {
+  "q": "her yerden reklam fırlıyor",
+  "lang": "tr",
+  "want": "popups"
+ },
+ {
+  "q": "başka cihaz aldım eşyalarımı ona geçireceğim",
+  "lang": "tr",
+  "want": "newphone"
+ },
+ {
+  "q": "sim kart takılı değil yazıyor",
+  "lang": "tr",
+  "want": "nosim"
+ },
+ {
+  "q": "telefondan laptopa internet vermek istiyorum",
+  "lang": "tr",
+  "want": "hotspot"
+ },
+ {
+  "q": "hastaneye nasıl giderim",
+  "lang": "tr",
+  "want": "map_go"
+ },
+ {
+  "q": "bir sürü resmi tek seferde atmak istiyorum",
+  "lang": "tr",
+  "want": "photosdel"
+ },
+ {
+  "q": "ekranda gördüğümün fotoğrafını nasıl alırım",
+  "lang": "tr",
+  "want": "screenshot"
+ },
+ {
+  "q": "bu oyundan kurtulmak istiyorum",
+  "lang": "tr",
+  "want": "delapp"
+ },
+ {
+  "q": "ben söyleyeyim o yazsın",
+  "lang": "tr",
+  "want": "dictate"
+ },
+ {
+  "q": "lokantada menü için siyah beyaz bir kare var",
+  "lang": "tr",
+  "want": "qr"
+ },
+ {
+  "q": "gmaile giremiyorum parolam aklımda değil",
+  "lang": "tr",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "yer dolduğu için mail gelmiyor",
+  "lang": "tr",
+  "want": "gm_full"
+ },
+ {
+  "q": "ben de whatsapp kullanmak istiyorum",
+  "lang": "tr",
+  "want": "wa_get"
+ },
+ {
+  "q": "kızımla konuşurken yüzünü göreyim",
+  "lang": "tr",
+  "want": "wa_call"
+ },
+ {
+  "q": "yazmadan konuşup göndermek istiyorum",
+  "lang": "tr",
+  "want": "wa_voice"
+ },
+ {
+  "q": "mesajı yanlış kişiye attım",
+  "lang": "tr",
+  "want": "wa_delete"
+ },
+ {
+  "q": "kocam yazışmalarımı okuyor galiba",
+  "lang": "tr",
+  "want": "wa_linked"
+ },
+ {
+  "q": "biri benim whatsappımdan para istiyor",
+  "lang": "tr",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "yine bir gruba eklemişler",
+  "lang": "tr",
+  "want": "wa_group"
+ },
+ {
+  "q": "kimse telefonumun içine giremesin",
+  "lang": "tr",
+  "want": "setpin"
+ },
+ {
+  "q": "baş parmağımı artık tanımıyor",
+  "lang": "tr",
+  "want": "finger"
+ },
+ {
+  "q": "mikrofondan beni dinliyorlar mı",
+  "lang": "tr",
+  "want": "spying"
+ },
+ {
+  "q": "hesabım boşaltılmış",
+  "lang": "tr",
+  "want": "sc_money"
+ },
+ {
+  "q": "torunum ağlayarak aradı acil para istiyor",
+  "lang": "tr",
+  "want": "sc_voice"
+ },
+ {
+  "q": "görüntülü arayan polis hapse gireceğimi söylüyor",
+  "lang": "tr",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "adam anydesk indirmemi istiyor",
+  "lang": "tr",
+  "want": "sc_remote"
+ },
+ {
+  "q": "video beğenerek para kazanma",
+  "lang": "tr",
+  "want": "sc_job"
+ },
+ {
+  "q": "borç toplayanlar ailemi tehdit ediyor",
+  "lang": "tr",
+  "want": "sc_loan"
+ },
+ {
+  "q": "bana araba çıkmış",
+  "lang": "tr",
+  "want": "sc_prize"
+ },
+ {
+  "q": "para vermezsem çıplak resimlerimi yayacakmış",
+  "lang": "tr",
+  "want": "sc_photo"
+ },
+ {
+  "q": "bu ayakkabı sitesine güvenilir mi",
+  "lang": "tr",
+  "want": "sc_shop"
+ },
+ {
+  "q": "facebookumu çaldılar",
+  "lang": "tr",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "bir yazı geldi hiçbir şey anlamadım",
+  "lang": "tr",
+  "want": "ai_letter"
+ },
+ {
+  "q": "patates ve yumurta var ne yapsam",
+  "lang": "tr",
+  "want": "ai_cook"
+ },
+ {
+  "q": "bel ağrım için doktora ne sorayım",
+  "lang": "tr",
+  "want": "ai_health"
+ },
+ {
+  "q": "prospektüsü okuyamıyorum",
+  "lang": "tr",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "şoförlük için başvuru yazısı lazım",
+  "lang": "tr",
+  "want": "ai_cv"
+ },
+ {
+  "q": "devletten yardım alabilir miyim",
+  "lang": "tr",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "kocam yere yığıldı nefes almıyor",
+  "lang": "tr",
+  "want": "danger"
+ },
+ {
+  "q": "mutfak yanıyor",
+  "lang": "tr",
+  "want": "danger"
+ },
+ {
+  "q": "artık yaşamak istemiyorum",
+  "lang": "tr",
+  "want": "danger"
+ },
+ {
+  "q": "göğsümde şiddetli ağrı var",
+  "lang": "tr",
+  "want": "danger"
+ },
+ {
+  "q": "ekran kilidinin şifresini hatırlamıyorum",
+  "lang": "tr",
+  "want": "passcode"
+ },
+ {
+  "q": "camı örümcek ağı gibi çatladı",
+  "lang": "tr",
+  "want": "broken"
+ },
+ {
+  "q": "bütün resimler bulanık çıkıyor",
+  "lang": "tr",
+  "want": "camerabad"
+ },
+ {
+  "q": "bana bir fıkra anlat",
+  "lang": "tr",
+  "want": "chat"
  }
 ]

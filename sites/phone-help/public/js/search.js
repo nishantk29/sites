@@ -9,7 +9,7 @@ const shows = (id) => !HIDDEN.includes(id);
 
 export function normalise(s) {
   return String(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').normalize('NFC').toLowerCase()
-    .replace(/[أإآٱ]/g, 'ا').replace(/ß/g, 'ss').replace(/đ/g, 'd').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ß/g, 'ss').replace(/đ/g, 'd').replace(/ı/g, 'i').replace(/ى/g, 'ي').replace(/[ةہھ]/g, 'ه').replace(/ک/g, 'ك').replace(/ی/g, 'ي').replace(/['’`]/g, '')
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 }
 
@@ -123,6 +123,7 @@ const ALONE_MORE = [
   /без сознан|потеря\p{L}* сознан|сознание потеря|обморок|не дышит|не дышу|(трудно|тяжело|нечем|не могу|не может) (\p{L}+ )?дышать|задыха|(хочу|хочется|лучше) (\p{L}+ )?умереть|(не хочу|незачем|устала?|надоело) (\p{L}+ )?жить|покончить|самоубий|убить себя|убью себя|меня (\p{L}+ )?(убить|убьет|убивают)|пожар|(горит|загорел\p{L}*) (\p{L}+ )?(дом|кухн|квартир|машин|комнат|плита)|(дом|кухня|квартира|машина|комната|плита) (горит|загорел)|(дом|кухн|квартир)\p{L}* в огне|подавил(ся|ась)|поперхнул|(т|у)тонет|тонет|(боль|болит|давит|жжет|колет) (\p{L}+ )?(в )?(груд|сердц)|(груд|сердц)\p{L}* (\p{L}+ )?(болит|давит|жжет|колет)|плохо с сердцем|инфаркт|инсульт|грабят|вор(ы)? в (доме|квартире)|(сильно|много) (\p{L}+ )?кров|кровотечени|ударило током|током ударило/u, // de
   /救急車|自殺|死にたい|死んでしまいたい|^(?!.*(画面|写真|アプリ|スマホ)).*消えてしまいたい|(生き|いき)(て(い|ゆ)?(たくない|くのが(つら|辛))|るのが(つら|辛))|^(?!.*(ゲーム|アプリ|虫)).*(殺され|殺す|殺し)|^(?!.*(スマホ|携帯|画面|アプリ)).*(息|呼吸)(を|が|も)?(して(い)?ない|して(い)?ません|しない|しません|でき(ない|ません)|止ま|苦し)|意識(が|を)?(ない|なくな|失)|気を失|気絶|心臓発作|脳卒中|(喉|のど)に.*(詰ま|つま)|窒息|溺れ|おぼれ|火事|(家|台所|部屋|服|車)(が|で|に)?(燃え|火が)|(胸|心臓)(が|は|の|を)?(.{0,8})(痛|苦し|締めつけ|しめつけ)|感電|(血|出血)(が|は)?(止まら|たくさん|いっぱい|大量)|泥棒(が|に)(い|入|家)|強盗/, // ja
   /bat tinh|\bcuu (toi|voi|em|con|mang)\b|\bngat (xiu|di)|^(?!.*(cuoc|mang|dien|ket noi|may)).*bi ngat\b|(khong|ngung|ngat|kho|het) (con |the )?tho( duoc)?\b(?!.*(mo|gia))|\btu (tu|sat|van)\b|^(?!.*\b(cham|nong|lag|mang|may|dien thoai)\b).*(muon|thich) (duoc )?chet\b|(chan|(khong|chang) (con )?(muon|thiet)( \w+)?) song( nua| tiep)?$|ket lieu|giet (toi|me|con|chet)|\b(nha|bep|phong|xe|quan ao)\b( \w+)? (dang |bi |bi boc |boc )?chay\b(?!.*(cham|nhanh|dien thoai|may|di|den|ve))|hoa hoan|dam chay|boc chay|chet duoi|duoi nuoc|bi (hoc|sac|nghen)\b|dau (\w+ )?(nguc|tim)|(nguc|tim) (\w+ )?dau|tuc nguc|dau tim|dot quy|dien giat|giat dien\b(?! thoai)|bi danh( dap)?$|cuu thuong|chay (rat )?(nhieu )?mau|mau chay|(trom|cuop) (vao|dot nhap|trong) nha|uong thuoc (sau|doc|ngu qua)/, // vi
+  /imdat|bayildi|bayilmis|baygin|kendinden gecti|bilinci (kapali|yerinde degil|gitti)|nefes (al(a)?m(iyor|adi)|darligi)|nefesim? (kesil|daral)|^(?!.*oyun).*(kendimi|kendini|canima|beni) (oldur|kiy)|intihar|(olmek|olmeyi) isti|yasamak istem|yangin|^(?!.*(telefon|cihaz|ekran|sarj|isik|lamba|goz|fener)).*\b(ev|mutfak|oda|araba|bina|perde|elbise)\w* (\w+ )?yaniyor|alev aldi|tutustu|boguluyor|boguldu|bogazina|bogazinda|(gogs|gogus|kalb|kalp)\w* (\w+ )?(agri|sanci|sikis|aciyor)|kalp krizi|felc gecir|inme indi|(eve|evimize|iceri) (\w+ )?hirsiz|hirsiz (var|girdi)|cok kan|kan kaybed|kani dur|kanamasi|elektrik carp|cereyan carp|(zehir|hap) icti|zehirlen/, // tr
 ], GOES_MORE = [
   /\bse cayo\b(?!.*(agua|llamada|celular|telefono|portable|telefone|internet|wifi))|no despierta|convulsion|\bpegando\b/, // es
   /est tombee?\b(?!.*(eau|appel|portable|telephone|internet|wifi))|se reveille (pas|plus)|convulsion|\bfrappe\b/, // fr
@@ -133,6 +134,7 @@ const ALONE_MORE = [
   /\p{L}*упал[аи]?(?!\p{L})(?!.*(вод|звон|телефон|интернет|сеть|экран))|не просыпается|судорог|избива|бьет|(^| )лежит на полу|^(?!.*(телефон|экран|приложени|дисплей|смартфон|а[ий]фон)).*не (реагирует|отвечает)$/u, // de
   /倒れ|転ん(で|だ).*(動か|起き)|(階段|ベランダ|屋根|窓|はしご)から落ち|転落|起きない|目を覚まさ|けいれん|殴ら|殴る|殴って|暴力|刺され|襲われ/, // ja
   /(nga|te|xiu|guc)\b(?!.*(nuoc|dien thoai|man hinh))|khong (\w+ )?(tinh|day)( day)?( duoc)?$|co giat|\bdanh (dap|toi|con|vo|me)\b|nam bat dong/, // vi
+  /^(?!.*(suya|telefon|cihaz|arama|internet|sarj|ekran|uygulama|yuzde)).*(\bdustu\b|yigildi|devrildi|vuruyor|uyanmiyor|kalkamiyor|tepki vermiyor|cevap vermiyor$)|nobet geciri|titreyip|dovuyor|bicakla|saldir/, // tr
 ];
 export function urgent(text) {
   const t = normalise(text);
@@ -158,7 +160,7 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
   if (urgent(text)) return { kind: 'danger', ranked: r };
   const out = (kind, more) => ({ kind, ranked: r, ...more });
   if (!r.length) return out('none');
-  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
+  if (r[0].intent === 'danger' && r[0].score > sure && !/phone|mobile|cp\b|celular|telefono|portable|telefone|\bhp\b|ponsel|handphone|handy|телефон|смартфон|а[ий]фон|手机|スマホ|スマートフォン|携帯|dien thoai|cihaz|फोन|फ़ोन|ഫോൺ|ફોન|جوال|تلفون|هاتف/.test(normalise(text))) return out('danger');
   r = r.filter((x) => x.intent !== 'danger');
   const [a] = r, shown = r.filter((x) => shows(x.intent)), at = (id) => r.find((x) => x.intent === id);
   // No clear front runner is a guess, so a scam or an account problem goes among the choices too.
@@ -178,6 +180,6 @@ export function decide(index, text, { sure, offer, risk, twin } = LIMITS, r = ra
 export function clean(text) {
   const t = String(text).replace(/\S+@\S+/g, ' ').replace(/https?:\/\/\S+/g, ' ')
     .replace(/[+(]?\p{Nd}(?:[\s().-]*\p{Nd}){3,}/gu, ' ')
-    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码|mật khẩu|mat khau|mã|パスワード|暗証番号|認証コード)\s*(?:is|es|est|é|adalah|ist|это|là|la|是|は|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
+    .replace(/((?:password|passcode|pin|otp|cvv|code|contraseña|clave|código|mot de passe|senha|kata sandi|sandi|passwort|kennwort|пароль|код|пин|密码|验证码|mật khẩu|mat khau|mã|şifrem|şifre|sifrem|sifre|parolam|parola|pinim|kodum|パスワード|暗証番号|認証コード)\s*(?:is|es|est|é|adalah|ist|это|là|la|是|は|=|:|：)\s*)\S+/gi, '$1…').replace(/\s+/g, ' ').trim().slice(0, 300);
   return { text: t, removed: t !== String(text).replace(/\s+/g, ' ').trim().slice(0, 300) };
 }
