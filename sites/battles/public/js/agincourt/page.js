@@ -123,10 +123,10 @@ export function paintField(scale) {
   };
   strip(-41, -13, -31, 33, 2, '#8d6a43'); strip(-12, 15, -34, 31, 1, '#7f5c3b'); strip(16, 43, -29, 34, -2, '#93704a');
   strip(-30, 2, 38, 56, -3, '#8a7a45'); strip(6, 36, 40, 58, 3, '#94854c');
-  // Trodden, waterlogged ground in the middle, with the sky caught in it.
+  // Darker, heavier ground in the middle. The standing water and the churned mud are laid over it in ground.js.
   for (let i = 0; i < 420; i++) {
     const x = (rand() + rand() - 1) * 36, z = 2 + (rand() + rand() - 1) * 30, r = 0.4 + rand() * 1.5;
-    g.beginPath(); g.ellipse(x, z, r, r * 0.45, rand() * 0.6 - 0.3, 0, TAU); g.fillStyle = i % 4 ? 'rgba(62,40,27,.3)' : 'rgba(176,194,205,.5)'; g.fill();
+    g.beginPath(); g.ellipse(x, z, r, r * 0.45, rand() * 0.6 - 0.3, 0, TAU); g.fillStyle = i % 4 ? 'rgba(62,40,27,.3)' : 'rgba(150,116,72,.35)'; g.fill();
   }
   // Grass, laid in short strokes with yellow lights, and small flowers near the foot of the page.
   for (let i = 0; i < 9000; i++) {
@@ -235,6 +235,18 @@ const PIECES = {
   } },
   stake: { w: 40, h: 80, ox: 20, oy: 72, paint(g, v) { const x = [0, 8, -8][v]; g.lineCap = 'round'; g.beginPath(); g.moveTo(20, 72); g.lineTo(20 + x, 14); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 3.8; g.strokeStyle = C.tan; g.stroke(); g.lineWidth = 1; g.strokeStyle = C.cream; g.beginPath(); g.moveTo(19, 68); g.lineTo(19 + x, 18); g.stroke(); } },
   arrow: { w: 64, h: 10, ox: 32, oy: 5, paint(g) { g.lineCap = 'butt'; g.lineWidth = 2.6; g.strokeStyle = INK; g.beginPath(); g.moveTo(4, 5); g.lineTo(60, 5); g.stroke(); g.lineWidth = 4; g.strokeStyle = C.white; g.beginPath(); g.moveTo(4, 5); g.lineTo(15, 5); g.stroke(); } },
+  // A crow: three wing beats, then standing, then with its beak in the ground.
+  crow: { w: 90, h: 70, ox: 45, oy: 60, paint(g, v) {
+    const ink = '#1d1a22', light = '#5a6080', shape = (pts, col = ink) => { g.beginPath(); g.moveTo(...pts[0]); for (let i = 1; i < pts.length; i += 2) g.quadraticCurveTo(...pts[i], ...pts[(i + 1) % pts.length]); g.closePath(); g.fillStyle = col; g.fill(); };
+    const wing = (x, tipX, tipY) => { shape([[x - 5, 34], [(x + tipX) / 2, (34 + tipY) / 2 - 12], [tipX, tipY], [tipX - 2, tipY + 9], [tipX - 7, tipY + 8], [(x + tipX) / 2, (40 + tipY) / 2 + 6], [x + 7, 38]]); g.strokeStyle = light; g.lineWidth = 1; g.beginPath(); g.moveTo(x, 33); g.quadraticCurveTo((x + tipX) / 2, (34 + tipY) / 2 - 7, tipX - 1, tipY + 2); g.stroke(); };
+    g.lineCap = 'round';
+    if (v < 3) { const tip = [[8, 10], [28, 30], [60, 54]][v]; wing(44, 20, tip[0]); shape([[24, 38], [36, 30], [58, 32], [66, 34], [58, 39], [44, 46], [24, 38]]); shape([[62, 32], [70, 32], [75, 36], [68, 37], [61, 36]]); wing(42, 74, tip[1]); return; }
+    const nod = v === 4 ? 1 : 0; g.strokeStyle = ink; g.lineWidth = 2.2; for (const x of [40, 47]) { g.beginPath(); g.moveTo(x, 48); g.lineTo(x + 1, 60); g.stroke(); }
+    shape([[12, 48 - nod * 8], [30, 32], [56, 34 + nod * 4], [60, 46], [44, 52], [28, 52], [12, 48 - nod * 8]]); shape(nod ? [[52, 36], [64, 38], [64, 50], [60, 60], [57, 51], [50, 48], [48, 42]] : [[50, 38], [54, 22], [62, 22], [76, 28], [64, 31], [62, 42], [52, 44]]);
+    g.strokeStyle = light; g.lineWidth = 1; g.beginPath(); g.moveTo(24, 43); g.quadraticCurveTo(38, 36, 52, 42); g.stroke();
+  } },
+  // Mud thrown up by hooves, in three moments of its flight.
+  splash: { w: 60, h: 50, ox: 30, oy: 46, paint(g, v) { const rand = rng(5 + v); for (let i = 0; i < 13; i++) { const a = -0.3 - rand() * 2.5, r = 8 + (v + 1) * 9 * rand(), s = 1.3 + rand() * (3.4 - v * 0.7); g.beginPath(); g.ellipse(30 + Math.cos(a) * r, 44 + Math.sin(a) * r * 0.9, s, s * 0.75, a, 0, TAU); g.fillStyle = i % 3 ? '#4d3420' : '#8a6238'; g.fill(); g.lineWidth = 0.7; g.strokeStyle = INK; g.stroke(); } } },
   flag: { w: 100, h: 210, ox: 6, oy: 202, paint(g, v) {
     g.lineCap = 'round'; g.beginPath(); g.moveTo(6, 202); g.lineTo(6, 8); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.lineWidth = 3; g.strokeStyle = C.tan; g.stroke();
     g.fillStyle = C.gold; g.beginPath(); g.arc(6, 7, 4, 0, TAU); g.fill();
