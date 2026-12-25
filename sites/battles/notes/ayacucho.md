@@ -101,5 +101,6 @@ Not measured: real phone frame time.
   mountain carries ichu straw and puna green low down and bare rock towards the crest.
 - The fallen keep about two fifths of their paint and lie with their legs out, so they read as men, not chips of stone.
 - Outside `UNITS`: three staff riders behind Sucre's place; Canterac and three officers who ride down between 84 and 98
-  to a tent near where Sucre ends (the page says Canterac comes down to ask for terms). No camp women tend the wounded
+  to where Sucre ends, and halt facing him; the last view is from the side, across the pampa (the page says Canterac
+  comes down to ask for terms; no tent, table or signing is drawn). No camp women tend the wounded
   in the picture: the notes hold no source for it.

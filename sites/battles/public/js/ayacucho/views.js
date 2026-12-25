@@ -6,12 +6,13 @@ import { poseAt } from '../engine/timeline.js';
 import { height } from './ground.js';
 
 export const VIEWS = [
-  // Morning: low behind Sucre and his staff, the blue lines beyond, the royal army on the face of Condorcunca.
-  [0, null, -33, 1.5, 1.52, 3.3, 0.085], [4, null, -30, 2.5, 1.54, 3.4, 0.09], [5.2, null, -72, 0, 1.57, 46, 0.42], [7, null, -70, 0, 1.57, 44, 0.42],
+  // Morning: beside Sucre and his staff, looking along the blue lines to the royal left on the face of Condorcunca
+  // (from straight behind him four names stood on one spot of a phone's picture).
+  [0, null, -23, -7, 0.95, 3.2, 0.085], [4, null, -26, -4, 1.15, 3.3, 0.09], [5.2, null, -72, 0, 1.57, 46, 0.42], [7, null, -70, 0, 1.57, 44, 0.42],
   [8.4, null, -30, 5, 1.66, 3.5, 0.09], [10, null, -28.5, 5.5, 1.68, 3.3, 0.085],
   // Valdés: from the end of La Mar's line, his column coming over the lip of the gully past the small house; then
   // from behind the Peruvians as the two lines fire.
-  [10, null, 7, -3.5, 2.28, 3.3, 0.1], [17, null, 8.5, -4.5, 2.3, 3.1, 0.09], [22, null, 5, -3, 2.2, 3.2, 0.09],
+  [10, null, 7, -3.5, 2.28, 3.3, 0.1], [17, null, 9.2, -5.6, 2.36, 3.2, 0.09], [23, null, 9.7, -6.6, 2.34, 3.2, 0.09],
   [26, null, -4, -3, 2.3, 3.4, 0.1], [30, null, -5.2, -2, 2.4, 3.3, 0.095],
   // Rubín de Celis: in his battalion's path as it runs in alone, then over the shoulders of Córdova's front rank.
   [30, 'celis', -17, -3, 1.4, 3.1, 0.09], [36, 'celis', -13, -2.5, 1.4, 3, 0.085], [39, null, -14, 23.5, 1.8, 3.3, 0.1], [44, null, -12.5, 22.5, 1.86, 3.2, 0.09],
@@ -19,8 +20,8 @@ export const VIEWS = [
   [44, 'voltigeros', 14, 0, -1.6, 3.1, 0.08], [50, 'voltigeros', 13.5, 1.5, -1.75, 3.1, 0.08], [56.6, 'voltigeros', 12, 3, -2.07, 3.2, 0.085],
   // After the cloth: behind Lara's reserve as it goes in, then by the house as Valdés's men run for the mountain.
   [68, 'vargas', -17, 6, 1.95, 3.3, 0.09], [75, 'vargas', -15, 7, 1.9, 3.2, 0.085], [80, null, 2, -7, 1.84, 3.3, 0.09], [84, null, 5, -9, 1.86, 3.3, 0.085],
-  // The end: among the fallen, Canterac riding down to the tent, the mountain over all.
-  [84, null, 20, 14, 1.3, 3.3, 0.1], [92, null, 26.8, 9, 1.47, 3.2, 0.09], [100, null, 28.4, 5, 1.62, 3.2, 0.08],
+  // The end: from the side, so that Sucre and Canterac meet in profile, the lines and the mountain behind them.
+  [84, null, 41, 17, 3.75, 3.3, 0.09], [93, null, 39.5, 17.5, 3.6, 3.2, 0.085], [100, null, 41, 15, 3.53, 3.3, 0.08],
 ];
 const smooth = (u) => u * u * (3 - 2 * u), a = [0, 0, 0, 0, 0], b = [0, 0, 0, 0, 0];
 function row(v, t, army, out) {

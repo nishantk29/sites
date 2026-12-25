@@ -157,7 +157,7 @@ uniform vec3 f, s, u; out vec3 ray;
 void main(){ vec2 q=vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2))*2.-1.; ray=f+s*q.x+u*q.y; gl_Position=vec4(q,1.,1.); }`;
 const SKY_FS = `#version 300 es
 precision highp float;
-in vec3 ray; uniform float day; uniform vec3 haze; out vec4 o;
+in vec3 ray; uniform float day; uniform float dusk; uniform float warm; uniform vec3 haze; out vec4 o;
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
@@ -173,6 +173,9 @@ void main(){
     vec3 m=mix(vec3(.56,.62,.74), vec3(.47,.50,.44), k*.5); m=mix(m, haze, .5-.2*k)*(.9+.2*lie);
     if(i==0) m=mix(m, vec3(.97,.97,1.), smoothstep(-.055,-.012,up-top)*smoothstep(.35,.6,lie+.2)*.9);
     c=mix(c,m,on); }
+  // The same sky late in the day, and by lamplight: deep blue, the snow still a little pale.
+  c=mix(c, c*vec3(1.1,.9,.7)+vec3(.07,.03,.0), warm*smoothstep(.5,.0,up));
+  c=mix(c, c*c*vec3(.2,.27,.5)+vec3(.012,.018,.045), dusk);
   o=vec4(c,1.);
 }`;
 
@@ -207,6 +210,15 @@ void main(){
     // The paint is laid on by hand: uneven, and rubbed thin in places so the stone shows through.
     float wear=smoothstep(.25,.8,noise(vW.xz*.3)*.7+noise(vW.xz*1.6)*.5);
     c=mix(c, vWash.rgb*(.78+.34*noise(vW.xz*.6)+.12*noise(vW.xz*4.)), vWash.a*(.7+.3*wear));
+    // The mountain: beds of darker rock, scrub in the hollows, and the mule path that climbs it in turns.
+    float hill=smoothstep(3.5,8.,vW.y)*(1.-smoothstep(.0,.5,vMore.y));
+    if(hill>0.){
+      float bed=noise(vec2(vW.y*.9+noise(vW.xz*.16)*3.2, vW.z*.07+3.)), scrub=noise(vW.xz*.21+5.)*.65+noise(vW.xz*.9)*.35;
+      c*=1.-hill*(.34*smoothstep(.52,.74,bed)-.05);
+      c=mix(c, vec3(.36,.40,.24), hill*smoothstep(.56,.74,scrub)*.55);
+      float turn=abs(fract(vW.y*.075)-.5)*2., way=abs(vW.z-mix(-7.,9.,turn)+(noise(vW.xz*.4)-.5)*2.);
+      c=mix(c, vec3(.86,.78,.62), hill*smoothstep(.75,.35,way)*.75);
+    }
     // Close to the eye the carver's hand shows: gouge strokes through the paint, and chips where the bare stone looks out.
     float hand=smoothstep(30.,5.,distance(eye,vW)); vec2 g=vW.xz;
     if(hand>0.){
@@ -383,7 +395,7 @@ export function create(canvas, army) {
       figure: program(FIGURE_VS, FIGURE_FS, LIT),
       flag: program(FLAG_VS, FLAG_FS, [...LIT, 'time']),
       smoke: program(SMOKE_VS, SMOKE_FS, ['vp', 'right', 'up']),
-      sky: program(SKY_VS, SKY_FS, ['f', 's', 'u', 'day', 'haze']),
+      sky: program(SKY_VS, SKY_FS, ['f', 's', 'u', 'day', 'dusk', 'warm', 'haze']),
       groundDepth: program(depthOf(GROUND_VS), DEPTH_FS, ['vp']),
       figureDepth: program(depthOf(FIGURE_VS), DEPTH_FS, ['vp']),
       flagDepth: program(depthOf(FLAG_VS), DEPTH_FS, ['vp', 'time']),
@@ -495,11 +507,11 @@ export function create(canvas, army) {
     const c = FOLK[i % FOLK.length], x = -66 + (i % 2) * 1.6, z = -9 + i * 2.5;
     crowd.push({ kind: i % 3 === 2 ? 'woman' : 'villager', still: [x, z, -1.57 + (dice() - 0.5) * 0.6], speed: 0, size: i % 3 === 2 ? 0.92 : 0.95, coat: rgb(c[0]), trim: rgb(c[1]), phase: dice() * 6.283, at: 0 });
   }
-  // Sucre's staff wait behind the line; at the end Canterac rides down from the mountain with a few officers to the tent.
+  // Sucre's staff wait behind the line; at the end Canterac rides down from the mountain with a few officers to where Sucre waits.
   const BLUE = rgb('#1d3a8c'), RED = rgb('#a8231f'), LACE = rgb('#d2a23a');
   const rider = (from, to, t0, t1, coat, size = 1.22) => crowd.push({ kind: 'general', ride: { from, to, t0, t1 }, speed: 0, size, coat, trim: LACE, phase: dice() * 6.283, at: 0 });
   rider([-16.5, -0.6], [-16.5, -0.6], 0, 1, BLUE); rider([-17.5, 3.4], [-17.5, 3.4], 0, 1, BLUE); rider([-15.6, 5.6], [-15.6, 5.6], 0, 1, BLUE, 1.15);
-  rider([58, 3], [38.5, 4.2], 84, 97, RED, 1.3); rider([60, 1.5], [40.5, 2.6], 84.6, 97.5, RED); rider([61, 4.5], [41, 5.6], 85, 98, RED); rider([62.5, 2.5], [42.8, 4], 85.5, 98.4, RED, 1.15);
+  rider([58, 3], [38.8, 3.2], 84, 97, RED, 1.3); rider([60, 1.5], [40.9, 1.6], 84.6, 97.5, RED); rider([61, 4.5], [41.3, 4.8], 85, 98, RED); rider([62.5, 2.5], [43, 3.2], 85.5, 98.4, RED, 1.15);
   const kindOfCrowd = (k) => crowd.filter((c) => c.kind === k).length;
 
   const count = (kind) => army.filter((u) => u.kind === kind).reduce((n, u) => n + u.figures.length, 0);
@@ -551,10 +563,15 @@ export function create(canvas, army) {
   };
   const grass = [['#6d8a2e', 0], ['#7d8f34', 0], ['#a39a46', 0], ['#58762c', 0]].map(([c]) => rgb(c));
   const tufts = scatter(900, (x, z) => noise2(x * 0.09, z * 0.09) > 0.4, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.7, grass[Math.floor(rand() * grass.length)], 0.02]);
+  // Small puna flowers among the ichu: low clumps of yellow, white and violet, with their own dice so nothing else moves.
+  { const r = rng(57), petals = ['#e6c63c', '#f0ead8', '#9273b8', '#e6c63c'].map(rgb);
+    for (let i = 0; i < 900 && tufts.length < 1180; i++) { const x = -40 + r() * 80, z = -30 + r() * 60, c = petals[Math.floor(r() * 4)], size = 0.38 + r() * 0.3; if (!clear(x, z) && onPlain(x, z) && noise2(x * 0.21 + 3, z * 0.21) > 0.52) tufts.push([x, z, r() * 6.3, size, c, 0.02]); } }
   const rocks = scatter(110, (x, z) => noise2(x * 0.05 + 9, z * 0.05) > 0.55 || rand() < 0.15, (x, z) => [x, z, rand() * 6.3, 0.2 + rand() * 0.55, [0, 0, 0], 0.12]);
+  // The gully is a cut in the plain: stones lie along both lips and down its walls, where the water left them.
+  { const r = rng(91); for (let z = -30; z < 9.5; z += 0.55) for (const side of [-1, 1]) { const x = gullyX(z) + side * (0.7 + r() * 1.5); if (gullyReach(z) > 0.3 && z > northZ(x) + 1) rocks.push([x, z + r() * 0.5, r() * 6.3, 0.22 + r() * 0.55, [0, 0, 0], 0.12]); } }
   const magueys = scatter(70, (x, z) => mountain(x, z) > 0.05 || noise2(x * 0.07, z * 0.07 + 5) > 0.62, (x, z) => [x, z, rand() * 6.3, 0.8 + rand() * 0.6, rgb(rand() < 0.5 ? '#6f8f6a' : '#7e9a72'), 0.02]);
   const camp = [[60, -24], [63.5, -26], [66, -22.5], [61.5, -20.5], [60, 20], [63.5, 23], [66, 19], [62, 17], [-40, -30], [-36, -31], [-32, -30.5]];
-  const tents = [...camp, [33.5, 7.5]].map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);
+  const tents = camp.map(([x, z], i) => [x, z, (i % 3) * 0.5 - 0.5 + (x > 0 ? 1.57 : 0), 1.15, rgb(['#e8dfcc', '#d8cdb3', '#c9bd9c'][i % 3]), 0.1]);
   const scenery = [
     fixed(house(false), [[19.2, -15.6, 0.3, 1.25], [-74, 12, 0.2, 1.5], [-77, 6, 1.4, 1.4], [-71, 19, -0.3, 1.4], [-77, 16.5, 0.9, 1.3], [-70.5, 6.5, 0.1, 1.3]]),
     fixed(house(true), [[-75.5, -4, 1.57, 1.6]]),
@@ -619,7 +636,7 @@ export function create(canvas, army) {
     d[o + 7] = coat[0]; d[o + 8] = coat[1]; d[o + 9] = coat[2]; d[o + 10] = trim[0]; d[o + 11] = trim[1]; d[o + 12] = trim[2]; d[o + 13] = paint;
     d[o + 14] = a1[0]; d[o + 15] = a1[1]; d[o + 16] = a1[2]; d[o + 17] = a1[3]; d[o + 18] = a2[0]; d[o + 19] = a2[1]; d[o + 20] = a2[2]; d[o + 21] = a2[3];
   };
-  const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0];
+  const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0], TINT = [0, 0, 0];
   const volleyAt = (pose, t, guns) => VOLLEYS.some((v) => !v.gun === !guns && t >= v.t0 && t <= v.t1 && Math.abs(pose.x - v.x) < 12 && Math.abs(pose.z - v.z) < v.len / 2 + 7);
 
   // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
@@ -637,10 +654,9 @@ export function create(canvas, army) {
       return Math.abs(cx) <= w + (ax + aw) * REACH && Math.abs(cy) <= w + (ay + aw) * REACH ? Math.max(w, 0.01) : 0;
     };
   };
-  const send_ = (b, x, y, z, ...rest) => {
+  const send_ = (b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2) => {
     const w = seen(x, y, z);
-    if (!w) return;
-    put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, y, z, ...rest);
+    if (w) put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2);
   };
 
   function setFigures(t, clock) {
@@ -680,9 +696,17 @@ export function create(canvas, army) {
         const spread = kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
         let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread, y = 0;
         let spin = turn + f.jx * p.wild * 1.5 + (f.luck - 0.5) * 0.12, tilt = 0, axis = spin + Math.PI, paint = 1, size_ = size * (0.95 + 0.1 * f.luck);
-        const a1 = A1, a2 = A2;
-        a1.fill(0); a2.fill(0);
-        const tint = [coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)), coat[1] * (0.9 + 0.2 * f.luck), coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1))];
+        // Nothing below is worked out for a man the picture cannot show: only what the unit's count, colour and dust need.
+        if (!fallen) { x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12; }
+        const ground = fallen ? (f.lies ?? (f.lies = height(x, z))) : height(x, z), w = seen(x, ground, z);
+        if (!fallen) {
+          if (foot && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
+          else if (mounted && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
+        }
+        if (!w) { if (!fallen) { standing++; if (role === 'ensign') bearer = { x, z, spin, y: 0 }; } continue; }
+        const a1 = A1, a2 = A2, tint = TINT;
+        a1[0] = a1[1] = a1[2] = a1[3] = a2[0] = a2[1] = a2[2] = a2[3] = 0;
+        tint[0] = coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)); tint[1] = coat[1] * (0.9 + 0.2 * f.luck); tint[2] = coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1));
         // Ranks step off one after another, like thread laid row on row; the order comes apart as a line breaks.
         const rankStep = foot && !fleeing ? f.v * 4.4 * (1 - Math.min(1, p.wild * 2.5)) : 0;
         const st = PI2 * (lagWalk[slot] / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
@@ -699,7 +723,6 @@ export function create(canvas, army) {
           if (!foot && !mounted && kind !== 'gun') a2[2] = 0;
         } else {
           standing++;
-          x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12;
           tilt = amp * (mounted ? 0.05 : 0.05);
           if (foot || role !== 'line') {
             const swing = fleeing ? 1 : 0.4;
@@ -738,10 +761,7 @@ export function create(canvas, army) {
           }
         }
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
-        if (foot && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
-        else if (mounted && !fallen && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
-        const ground = fallen ? (f.lies ?? (f.lies = height(x, z))) : height(x, z);
-        send_(b, x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
+        put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
       // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
       if (unit.flag && standing / list.length > 0.2) {
@@ -816,8 +836,8 @@ export function create(canvas, army) {
     const smokeCount = setSmoke(t, clock);
     // The light is a lamp over a carving more than a sun: it stands to the north-west so the mountain's face is lit,
     // and climbs a little as the morning goes on (the battle ran from about ten o'clock to one).
-    const k = t / duration;
-    let sun = [-0.22 + 0.1 * k, 0.62 + 0.2 * k, -0.62 + 0.14 * k]; const l = Math.hypot(...sun); sun = sun.map((x) => x / l);
+    const k = t / duration, late = smooth(Math.min(1, Math.max(0, (t - 86) / 12)));   // the terms were signed that evening
+    let sun = [-0.22 + 0.1 * k - 0.2 * late, 0.62 + 0.2 * k - 0.36 * late, -0.62 + 0.14 * k]; const l = Math.hypot(...sun); sun = sun.map((x) => x / l);
     aimSun(sun);
     const casters = [...Object.values(kinds), ...far, ...scenery], all = [...casters, ...small];
 
@@ -838,20 +858,20 @@ export function create(canvas, army) {
     const dark = (root.getAttribute('data-theme') || (darkMode.matches ? 'dark' : 'light')) === 'dark';
     const fog = dark ? [0.065, 0.05, 0.045] : [0.2, 0.155, 0.13];
     // Seen from the saddle there is a sky: the pale blue-white of a clear Andean morning, warming towards noon.
-    const sky = dark ? fog : [0.66 + 0.1 * k, 0.76 + 0.04 * k, 0.86];
+    const day = [0.66 + 0.1 * k + 0.1 * late, 0.76 + 0.04 * k - 0.04 * late, 0.86 - 0.16 * late], sky = dark ? fog : day;
     gl.clearColor(sky[0], sky[1], sky[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (!dark) {
+    {
       const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), high = Math.tan(0.28), wide = high * canvas.width / canvas.height;
       gl.useProgram(P.sky.prog); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.bindVertexArray(blankVao);
       gl.uniform3f(P.sky.loc.f, -sy * cp, -sp, -cy * cp); gl.uniform3f(P.sky.loc.s, cy * wide, 0, -sy * wide); gl.uniform3f(P.sky.loc.u, -sy * sp * high, cp * high, -cy * sp * high);
-      gl.uniform1f(P.sky.loc.day, k); gl.uniform3fv(P.sky.loc.haze, sky); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform1f(P.sky.loc.day, k); gl.uniform1f(P.sky.loc.dusk, dark ? 1 : 0); gl.uniform1f(P.sky.loc.warm, late); gl.uniform3fv(P.sky.loc.haze, day); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
     }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadeTex);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, names);
     const lit = ({ prog, loc }) => {
       gl.useProgram(prog); gl.uniformMatrix4fv(loc.vp, false, viewProj); gl.uniformMatrix4fv(loc.lightVp, false, lightVp);
-      gl.uniform3fv(loc.sun, sun); gl.uniform3fv(loc.eye, eye); gl.uniform1i(loc.shade, 0); gl.uniform1f(loc.night, dark ? 1 : 0);
+      gl.uniform3fv(loc.sun, sun); gl.uniform3fv(loc.eye, eye); gl.uniform1i(loc.shade, 0); gl.uniform1f(loc.night, dark ? 1 : 0.6 * late);
     };
     lit(P.ground); gl.uniform1i(P.ground.loc.names, 1); gl.uniform3fv(P.ground.loc.fog, sky);
     gl.uniform4f(P.ground.loc.slab, SLAB.z0, SLAB.z1, SLAB.x0, SLAB.x1);
