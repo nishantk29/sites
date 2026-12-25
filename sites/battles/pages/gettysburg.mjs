@@ -12,7 +12,7 @@ page({
   preload: '/fonts/besley-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
+<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania, United States. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
