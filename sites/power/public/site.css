@@ -412,7 +412,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .stop>*{max-width:44rem;margin:0;text-wrap:pretty}
 .stop h2{font-size:var(--fs-title2);line-height:var(--lh-title2)}
 .stop a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.stop .src{font-size:var(--fs-sub);color:var(--ink-2)}
+.stop .src{text-decoration:none;font-size:var(--fs-sub);color:var(--ink-2)}
 .lesson .next{margin-top:0}
 /* the voltage picture: each stretch of the line is a link */
 .dash__head>.volts{max-width:60rem;margin:var(--s5) 0 0;display:grid;gap:var(--s2)}
@@ -526,3 +526,60 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .pw-sections a,.pw-steps a,.part__pages a,.plate__names a{min-width:var(--tap)}
 /* On a phone the front picture is the way in, so the section tabs step aside and it starts on the first screen. */
 @media (max-width:759px){.dash.start>.pw-sections{display:none}}
+
+.pw-more{white-space:pre}
+/* On a phone the five parts go by one word each, so they fit one row; the logo is the way back to the start. */
+@media (max-width:599px){
+  .pw-more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .pw-sections ul,.dash>.pw-sections ul,.nk-textpage>.pw-sections ul{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .pw-sections li:first-child{display:none}
+  .dash>.pw-sections a,.nk-textpage>.pw-sections li a{justify-content:center;font-size:var(--fs-sub)}
+  .dash>.dash__head{padding-top:var(--s5);padding-bottom:var(--s6)}
+}
+
+/* Who runs when: the queue of plants, cheapest fuel first */
+.dash>.disp{margin:0;background:var(--brand);color:var(--on-brand);display:grid;gap:var(--s5);padding-bottom:var(--s7)}
+.dash>.disp[hidden],.split[hidden]{display:none}
+.disp__set,.disp__pic{display:grid;gap:var(--s3);align-content:start;min-width:0}
+.disp__row{display:grid}
+.disp__row label{font-weight:600}
+.disp__row output{font-family:var(--font-display);font-weight:800;margin-left:var(--s2);font-variant-numeric:tabular-nums}
+.disp input[type=range],.split input{width:100%;height:52px;margin:0;accent-color:#ffdf70}
+.disp__pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4)}
+.disp__pick legend{float:left;font-weight:600;min-width:5rem;padding:0;line-height:var(--tap)}
+.disp__pick label{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);min-width:5.5rem}
+.disp__pick input{width:1.25rem;height:1.25rem;margin:0;accent-color:#ffdf70}
+.disp :is(input:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.disp__say{margin:0;font-size:var(--fs-lead);line-height:var(--lh-lead);min-height:calc(var(--lh-lead)*3);text-wrap:pretty}
+.disp svg{display:block;width:100%;height:auto}
+.d-solar{fill:#ffdf70;background:#ffdf70}.d-wind{fill:#8cc7ff;background:#8cc7ff}.d-nuclear{fill:#cdb4ff;background:#cdb4ff}
+.d-coal{fill:#c9beb2;background:#c9beb2}.d-cc{fill:#ffab7a;background:#ffab7a}.d-ct{fill:#ff8fa0;background:#ff8fa0}.d-oil{fill:#fff;background:#fff}
+.disp .is-off{opacity:.25}
+.d-need{stroke:#fff;stroke-width:4;fill:none}
+.d-price{stroke:#fff;stroke-width:4;stroke-dasharray:4 10;stroke-linecap:round;fill:none}
+.d-floor{stroke:var(--on-brand-2);stroke-width:2}
+.d-tag{fill:#fff;font:600 28px var(--font)}
+@media (max-width:599px){.d-tag{font-size:40px}.split text{font-size:28px}.split .split__n{font-size:40px}}
+.disp__key{list-style:none;margin:0;padding:0;display:grid;font-variant-numeric:tabular-nums}
+.disp__key li{display:grid;grid-template-columns:1rem minmax(0,1fr) 4.5rem 5rem;gap:var(--s3);align-items:center;margin:0;padding:var(--s1) 0}
+.disp__key i{width:1rem;height:1rem}
+.disp__key b{font-weight:600}
+.disp__key span{text-align:right}
+.disp__key .is-idle{color:var(--on-brand-2)}
+.disp__key .is-idle b{font-weight:400}
+.disp__key .is-idle i{opacity:.35}
+.disp figcaption{font-size:var(--fs-sub);color:var(--on-brand-2);max-width:44rem}
+@media (min-width:900px){.dash>.disp{grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:var(--s7)}.disp__set{grid-column:1;grid-row:1/span 3}.disp__pic,.disp__key,.disp figcaption{grid-column:2}.disp__key{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s6)}.disp__say{min-height:calc(var(--lh-lead)*2)}}
+.split{display:grid;gap:var(--s3);width:100%}
+.split label{font-weight:600}
+.split input{accent-color:var(--ink)}
+.split svg{width:100%;height:auto}
+.split text{text-anchor:middle;font:600 22px var(--font);fill:var(--ink)}
+.split .split__n{font:800 28px var(--font-display)}
+.split circle+text,.split circle~text{fill:#10201a}
+.split__w,.split__e{fill:#9ce0c8}
+.split__e.is-dear{fill:#ffab7a}
+.split__line{stroke:var(--ink-2)}
+.split__line.is-full{stroke:#c2410c}
+.split #s-flow{fill:var(--ink)}
+.split p{margin:0;font-weight:600;min-height:calc(var(--lh-body)*3)}
