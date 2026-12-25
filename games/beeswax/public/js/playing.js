@@ -42,7 +42,7 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   const root = h('main', { class: 'bx-play', id: 'main', tabindex: '-1' }, pad ? mine : canvas, bar, pauseBtn, pad ? null : title, sign, arrows, card);
 
   let stage = null, s = begin(f, { cleaners: count, seed, brisk: all.gentle && !inRoom ? .8 : 1 }), was = clone(s), input = null, raf = 0, last = 0, acc = 0, time = 0, hold = HOLD, ended = 0, state = 'play', wants = new Array(count).fill(-1);
-  let hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', told = 0, away = false, heard = 0, swapped = false, sent = 0, held = false, clockAt = -1;
+  let hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', told = 0, away = false, heard = 0, swapped = false, sent = 0, held = false, clockAt = -1, rest = false;
   let ratio = Math.min(2, globalThis.devicePixelRatio || 1);
   if (night) { const q = unpack(f, night); if (q && q.cleaners.length === count) { s = q; was = clone(s); hold = 40; } }
   const watch = { n: 0, sum: 0, before: 0, full: ratio, settled: false }, gaps = [], work = [];
@@ -87,6 +87,7 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   }
   function advance() {
     const moved = ask();
+    if (!runs && rest) return;
     if (!runs && Date.now() - heard > LOST) { if (!away) { away = true; tell(true); } return; }
     if (away) { away = false; tell(true); }
     // a moment to look round before it starts. Alone, the first turn starts it.
@@ -150,8 +151,8 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   // ---- from the other phones
   function receive(m) {
     if (runs) return; const q = unpack(f, m.s); if (!q) return; heard = Date.now(); swapped = pad ? !!m.swap : swapped; hold = m.hold; if (hold === 0) title.dataset.gone = '';
-    if (m.rest !== (receive.rest || 0)) { receive.rest = m.rest; sign.textContent = 'Paused by the Host'; sign.toggleAttribute('data-on', !!m.rest); told = m.rest ? 'rest' : ''; }
-    if (m.rest) { heard = Infinity; s = q; was = clone(s); return; }
+    if (rest !== !!m.rest) { rest = !!m.rest; told = 0; sign.textContent = 'Paused by the Host'; sign.toggleAttribute('data-on', rest); }
+    if (rest) { s = q; was = clone(s); return; }
     // catch the message up to where this phone already is, so nothing jumps backwards
     const ahead = s.t - q.t, mineWant = me != null ? s.cleaners[me].want : -1; if (me != null && q.cleaners[me].state === 'free' && mineWant >= 0) q.cleaners[me].want = mineWant;
     if (ahead > 0 && ahead < 24) for (let k = 0; k < ahead - (ahead > 9 ? 1 : 0); k++) step(f, q); else if (ahead <= 0 && ahead > -4) step(f, q);
@@ -159,7 +160,7 @@ export function makePlay({ floor: f, role = 'alone', people = 1, seats = null, m
   }
   const steer = (n, way) => { if (runs && n >= 0 && n < count) wants[n] = way; };
   // someone left for good, or the Host changed
-  function people2({ gone: left = [], host }) { for (const n of left) { const c = s.cleaners[n]; if (c && c.state !== 'gone') { c.state = 'gone'; c.d = -1; c.p = 0; } } if (host !== undefined && host !== runs && inRoom) { runs = host; away = false; heard = Date.now(); tell(true); } }
+  function people2({ gone: left = [], host }) { for (const n of left) { const c = s.cleaners[n]; if (c && c.state !== 'gone') { c.state = 'gone'; c.d = -1; c.p = 0; } } if (host !== undefined && host !== runs && inRoom) { runs = host; away = rest = false; heard = Date.now(); tell(true); } }
 
   const hide = () => { if (document.hidden && runs) pause(); }, blur = () => { if (!inRoom) pause(); }, first = () => sound.open();
   function start() {
