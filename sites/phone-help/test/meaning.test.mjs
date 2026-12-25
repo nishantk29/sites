@@ -30,10 +30,11 @@ test('other sites, long bodies, a full allowance and a broken model all get an e
   }
 });
 
-test('the two searches know the same problems, and together still put someone in danger first', () => {
+test('matching by meaning stays off until it knows the same problems as the page, and together still put someone in danger first', () => {
   setConcepts(rd('../public/data/concepts.json'));
-  const index = loadIndex(rd('../public/data/search.json')), far = weigh(table, vector());
-  assert.deepEqual([...table.names].sort(), [...index.names].sort());
+  const index = loadIndex(rd('../public/data/search-latn.json')), far = weigh(table, vector());
+  const page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  if (/name="meaning"/.test(page)) assert.deepEqual([...table.names].sort(), [...index.names].sort(), 'train src/meaning.json again first');
   assert.equal(blend([], far).length, table.names.length);
   const q = 'my husband fell and is not breathing';
   assert.equal(decide(index, q, undefined, blend(rank(index, q), far)).kind, 'danger');

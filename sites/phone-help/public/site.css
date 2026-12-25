@@ -59,6 +59,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .wall{--n:2;display:flex;flex-wrap:wrap;overflow:hidden}
 .pic{flex:1 0 calc(100% / var(--n));max-width:100%;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:196px;background:var(--c);color:var(--k);text-decoration:none;overflow:hidden;--shade:var(--s);--ring:#fff}
 .pic .name{order:-1;position:relative;z-index:1;padding:var(--s4) var(--s4) var(--s1);font-size:clamp(18px,4.8vw,24px);line-height:var(--tall);font-weight:800;text-wrap:balance}
+.pic small{display:block;font-size:15px;font-weight:600}
 .pic .art{flex:1;min-height:126px;position:relative;overflow:hidden}
 .stage svg,.art svg{direction:ltr}
 .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -74,6 +75,13 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .egg .art{position:absolute;inset:0}.egg .name{z-index:2}
 .checked{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}.checked a{display:inline-flex;align-items:center;min-height:44px}
 .link{display:inline-flex;align-items:center;min-height:56px;padding:0;border:0;background:none;cursor:pointer;font-weight:800;font-size:20px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* Two answers of one colour can meet in a search: a line in their darker shade parts them. */
+@media (max-width:699px){.wall.pick .same{border-block-start:4px solid var(--s)}}@media (min-width:700px){.wall.pick .same{border-inline-start:4px solid var(--s)}}
+/* A subject's own page: its name, then a wall of its answers. */
+.top.topic .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1)}.top.topic .link{gap:var(--s2);font-size:18px;min-height:48px}
+.sources summary{min-height:56px;display:flex;align-items:center;font-size:23px;font-weight:800;cursor:pointer}.sources summary::after{content:"+";margin-inline-start:auto;font-size:30px}.sources[open] summary::after{content:"\2212"}
+.sources .group{padding-block:var(--s3)}.sources h3{font-size:19px;font-weight:700}
 
 /* One step: the moving picture, then one sentence and one big button. */
 .fix{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar-h))}
@@ -127,10 +135,10 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
   .top .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
   .top .ask{grid-column:1}.top .place{justify-self:end;grid-column:2;grid-row:1}
   .top .hello{grid-column:1;grid-row:1 / span 2}.top .seek{grid-column:2}
-  .wall{--n:3}.pic{min-height:240px}.pic .name{padding:var(--s4) var(--s5) var(--s1)}
+  .wall{--n:3}.wall.four{--n:4}.pic{min-height:240px}.pic .name{padding:var(--s4) var(--s5) var(--s1)}
   .top .jump{grid-column:1 / -1}
 }
-@media (min-width:1100px){.wall{--n:6}.pic{min-height:250px}.pic .name{font-size:21px;padding:var(--s4)}}
+@media (min-width:1100px){.wall{--n:6}.wall.four{--n:4}.pic{min-height:250px}.pic .name{font-size:21px;padding:var(--s4)}}
 /* On a laptop or a phone on its side, the picture and the words sit side by side. */
 @media (min-width:900px),(min-width:600px) and (orientation:landscape){
   .fix{flex-direction:row;height:calc(100svh - var(--bar-h));min-height:min(330px,calc(100svh - var(--bar-h)))}
