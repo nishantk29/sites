@@ -2280,10 +2280,10 @@
     },
     {
       "id": "R-255",
-      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
+      "rule": "Reelmap looks like the front of a cinema on every page: one fluted wall, services as light cases that light when picked, posters in the sign's red frames",
       "source": "owner ask 2026-12-25",
       "scope": "all",
-      "check": "scripts/layout-check.mjs",
+      "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
       "note": ""
     }

@@ -280,4 +280,4 @@ Add a rule: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <d
 | R-252 | Health Care says on every page that it covers the United States only, in the heading of each section page and at the end | owner ask 2026-12-25 | all | enforced | `sites/health-care/test/pages.test.mjs` |  |
 | R-253 | Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it | owner ask 2026-12-25 | all | enforced | `sites/health-care/test/pages.test.mjs` |  |
 | R-254 | Every battle page names the country or sea the battle was fought in, in the line under its title | owner ask 2026-12-25 | all | enforced | `sites/battles/test/layout.test.mjs` |  |
-| R-255 | Headings and short names never leave a single word alone on the last line; lines break where a person would pause | owner ask 2026-12-25 | all | enforced | `scripts/layout-check.mjs` |  |
+| R-255 | Reelmap looks like the front of a cinema on every page: one fluted wall, services as light cases that light when picked, posters in the sign's red frames | owner ask 2026-12-25 | all | enforced | `sites/reelmap/e2e/app.spec.ts` |  |

@@ -1,5 +1,5 @@
-/* Reelmap's own look: full areas of colour with a picture leading (a cinema sign), no boxes, rules or
-   paper. Teal is Reelmap's colour, the same as on the sites front page. Instrument Sans for text, Big Shoulders (a tall
+/* Reelmap's own look: the front of a cinema. The sign hangs on one fluted wall that runs behind every page; services are light
+   cases, posters hang in the sign's red frames. No boxes, rules or paper. Teal is Reelmap's colour, the same as on the sites front page. Instrument Sans for text, Big Shoulders (a tall
    marquee face) for page headings and poster titles. It loads after the shared design system (/ds) and re-values its
    tokens. Spacing and type sizes stay on the shared scale. */
 
@@ -59,6 +59,14 @@
   --solid: #0b2b2e;
   --solid-ink: #ffffff;
   --chevron: url('/img/chevron.svg');
+  --wall: url('/img/wall-light.png');
+  /* the sign's milk glass, the red enamel of its frame, and the light a lit case throws on the wall */
+  --milk: #fff3d6;
+  --on-milk: #17120f;
+  --enamel: #a5101c;
+  --case: #c3d5d5;
+  --case-rim: #8fa9aa;
+  --glow: 0 6px 14px rgb(11 43 46 / 0.28);
   /* shape and motion */
   --nk-radius: 16px;
   --nk-border-w: 0px;
@@ -93,6 +101,11 @@
     --solid: #edf4f4;
     --solid-ink: #06181a;
     --chevron: url('/img/chevron-light.svg');
+  --wall: url('/img/wall-dark.png');
+    --enamel: #8c1019;
+    --case: #14272b;
+    --case-rim: #33494d;
+    --glow: 0 0 34px rgb(255 178 92 / 0.42);
   }
 }
 :root[data-theme='dark'] {
@@ -115,15 +128,21 @@
   --solid: #edf4f4;
   --solid-ink: #06181a;
   --chevron: url('/img/chevron-light.svg');
+  --wall: url('/img/wall-dark.png');
+    --enamel: #8c1019;
+    --case: #14272b;
+    --case-rim: #33494d;
+    --glow: 0 0 34px rgb(255 178 92 / 0.42);
 }
 
 /* ---------- base ---------- */
 html {
-  background: var(--bg);
+  background: var(--tint) var(--wall) 0 0 / 44px 8px;
   scroll-padding-top: calc(var(--bar-h) + var(--s4));
 }
 /* The page is at least one screen tall, so the footer waits at the bottom while the content is drawn instead of jumping down. */
 body {
+  background: none;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -389,6 +408,21 @@ a {
   color: var(--ink-2);
 }
 
+/* The search is a strip of the sign's milk glass, in both modes. */
+.search .nk-search__input,
+.search .nk-search__input:focus-visible {
+  background-color: var(--milk);
+  color: var(--on-milk);
+  box-shadow: 0 0 0 3px var(--enamel), var(--glow);
+}
+.search .nk-search__input::placeholder {
+  color: #5c5140;
+  opacity: 1;
+}
+.search .nk-search__icon {
+  color: #5c5140;
+}
+
 /* ---------- page furniture ---------- */
 .banner {
   display: flex;
@@ -434,7 +468,7 @@ a {
 
 /* ---------- bands: a full width of colour, with the picture leading ---------- */
 .band {
-  background: var(--tint);
+  position: relative;
   padding-bottom: var(--s7);
 }
 .hero {
@@ -478,8 +512,17 @@ a {
 .sign {
   /* Never so tall that the search leaves the first screen, down to a small phone or a phone on its side. */
   height: clamp(7.5rem, min(max(27vw, 11.5rem), 42svh), 23.5rem);
-  overflow: hidden;
-  background: #0b2b2e;
+  position: relative;
+}
+/* The light of the sign falls down the wall behind the words. */
+.sign > canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% + 26rem);
+  pointer-events: none;
+}
+.sign + * {
+  position: relative;
 }
 .sign-small {
   height: clamp(7.5rem, min(max(17vw, 9rem), 30svh), 15rem);
@@ -488,10 +531,11 @@ a {
 .sign img {
   display: block;
   width: 100%;
+  object-fit: contain;
+}
+.sign > picture,
+.sign img {
   height: 100%;
-  object-fit: cover;
-  /* Both lines of the sign stay in the picture when the strip is shallow. */
-  object-position: 50% 0;
 }
 .sign > * {
   opacity: 0;
@@ -535,7 +579,7 @@ a {
 .below {
   display: grid;
   gap: var(--s7);
-  padding-top: var(--s7);
+  padding-top: var(--s4);
 }
 .below:empty {
   display: none;
@@ -678,8 +722,13 @@ kbd {
   position: relative;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: var(--r-poster);
+  border-radius: 3px;
   background: var(--fill);
+}
+/* Posters hang in the same red frames as the sign, with its light round them. */
+.card-title .poster,
+.title-art .poster {
+  box-shadow: 0 0 0 5px var(--enamel), var(--glow);
 }
 .poster img,
 .poster .art {
@@ -734,7 +783,7 @@ kbd {
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s5) var(--s3);
+  gap: var(--s6) var(--s4);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -742,7 +791,7 @@ kbd {
 @media (min-width: 36rem) {
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s5) var(--s4);
+    gap: var(--s7) var(--s6);
   }
 }
 @media (min-width: 56rem) {
@@ -752,7 +801,7 @@ kbd {
 }
 @media (min-width: 80rem) {
   .cards {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 .card-title {
@@ -763,7 +812,7 @@ kbd {
   border-radius: var(--r-poster);
 }
 .card-title .poster {
-  margin-bottom: var(--s1);
+  margin-bottom: var(--s2);
   transition: transform 200ms var(--ease-out);
 }
 @media (hover: hover) {
@@ -857,7 +906,7 @@ kbd {
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--s2);
+  gap: var(--s3);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -865,6 +914,7 @@ kbd {
 .tiles > .empty {
   grid-column: 1 / -1;
 }
+/* A service is a light case on the wall: dark until it is yours, then lit like the sign. */
 .tile {
   position: relative;
   display: flex;
@@ -874,12 +924,10 @@ kbd {
   min-height: var(--control-h);
   padding: var(--s2) var(--s3);
   border-radius: var(--r-control);
-  background: var(--fill);
+  background: var(--case);
+  box-shadow: 0 0 0 3px var(--case-rim);
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-}
-.band .tile {
-  background: var(--surface);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 240ms var(--ease-out);
 }
 .tile-input {
   position: absolute;
@@ -894,9 +942,10 @@ kbd {
   display: grid;
   flex: 1;
   min-width: 0;
-  font-size: var(--fs-sub);
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: var(--nk-fs-body);
+  font-weight: 700;
+  line-height: 1.1;
   overflow-wrap: break-word;
 }
 .tile-note {
@@ -910,8 +959,9 @@ kbd {
   transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .tile:has(.tile-input:checked) {
-  background: var(--solid);
-  color: var(--solid-ink);
+  background: var(--milk);
+  color: var(--on-milk);
+  box-shadow: 0 0 0 3px var(--enamel), var(--glow);
 }
 .tile:has(.tile-input:checked) .tile-note {
   color: inherit;
@@ -926,7 +976,7 @@ kbd {
 }
 @media (hover: hover) {
   .tile:hover {
-    box-shadow: 0 0 0 2px var(--hairline) inset;
+    box-shadow: 0 0 0 3px var(--enamel);
   }
 }
 @media (min-width: 48rem) {
@@ -967,7 +1017,7 @@ kbd {
     padding-top: var(--s4);
   }
   .setup .sign {
-    height: clamp(7.5rem, min(23svh, max(27vw, 11.5rem)), 15rem);
+    height: clamp(7.5rem, min(20svh, max(27vw, 11.5rem)), 15rem);
   }
   .setup .band {
     padding-bottom: var(--s4);
@@ -1029,7 +1079,7 @@ kbd {
   bottom: 0;
   z-index: 5;
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bg);
+  background: var(--tint);
 }
 .setup-actions {
   display: flex;
@@ -1113,10 +1163,9 @@ kbd {
   }
 }
 .title-top-band {
-  background: var(--tint);
+  padding-bottom: var(--s3);
 }
 .title-band {
-  background: var(--tint);
   padding-bottom: var(--s6);
 }
 .title-more {
@@ -1679,7 +1728,6 @@ dialog.sheet::backdrop {
   gap: var(--s7);
 }
 .page-band {
-  background: var(--tint);
   padding-bottom: var(--s6);
 }
 .page-band .hero {

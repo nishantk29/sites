@@ -4,6 +4,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
+    { "pattern": "rooftops.hatethespurs.com", "custom_domain": true },
+    // The old address keeps serving the game; its page carries saved games over (public/js/moved.js).
     { "pattern": "propertydeal.hatethespurs.com", "custom_domain": true }
   ],
   // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
