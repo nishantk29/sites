@@ -49,15 +49,31 @@ b{font-weight:700}
 .cb-noscript{padding:var(--f-s4);text-align:center}
 
 body.f-std{--f-band:#272C3F}
-.ro-play.cb-main{max-width:none}
-.ro-layout{max-width:40rem;margin:0 auto;display:grid;gap:var(--f-s5);grid-template-columns:minmax(0,1fr)}
+
+/* The yard: one scene the width of the screen, running straight on from the top bar. Night in both modes; a train in the
+   right order turns it to morning. */
+.ro-play.cb-main{width:100%;padding-top:0}
+.ro-scene{--f-ink:#F6F7F8;--ro-sky:var(--f-band);--ro-far:#30364E;--ro-near:#3A4160;--ro-shed:#1B1F2E;--ro-lit:#FFC20E;--ro-ground:#1B1F2E;--ro-moon:#D9DCE8;overflow:hidden;background:var(--ro-ground);color:var(--f-ink)}
+.ro-view{position:relative;isolation:isolate;background:var(--ro-sky);border-bottom:4px solid color-mix(in srgb,var(--f-ink) 55%,var(--ro-sky))}
+.is-won .ro-scene{--f-ink:#151A2E;--ro-sky:#FFC20E;--ro-far:#FFD04A;--ro-near:#FFDC78;--ro-shed:#C98A00;--ro-lit:#FFF1C2;--ro-ground:#FFE9A8;--ro-moon:#FFF6DC}
+.ro-sky{position:absolute;inset:0;z-index:-1}
+.ro-sky svg{display:block;width:100%;height:100%}
+.ro-moon{fill:var(--ro-moon)}
+.ro-far{fill:var(--ro-far)}
+.ro-near{fill:var(--ro-near)}
+.ro-shed{fill:var(--ro-shed)}
+.ro-lit{fill:var(--ro-lit)}
+.ro-in{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:var(--f-s4) 0 0;display:grid;gap:var(--f-s6)}
 .ro-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
 .ro-title{margin:0;font-size:22px;font-weight:900}
-.ro-yard{display:grid;gap:var(--f-s4);min-width:0;align-content:start}
-.ro-yard p,.ro-log p{margin:0}
+.ro-lamps{margin:0;display:flex;align-items:center;gap:var(--f-s3);font-size:15px;font-weight:700;white-space:nowrap}
+.ro-dots{display:flex;gap:var(--f-s1)}
+.ro-dot{width:12px;height:12px;border-radius:var(--f-r-round);background:color-mix(in srgb,var(--f-ink) 26%,transparent)}
+.ro-dot.is-lit{background:var(--ro-lit)}
+.is-won .ro-dot.is-lit{background:var(--f-ink)}
 
-/* the train: cars share the width, engine first. The rail runs under the wheels. */
-.ro-train{display:grid;grid-template-columns:repeat(var(--ro-n),minmax(0,1fr));gap:var(--f-s1);border-bottom:4px solid color-mix(in srgb,var(--f-ink) 40%,transparent)}
+/* the train: cars share the width, engine first. The rail (the foot of the view) runs the width of the screen under the wheels. */
+.ro-train{position:relative;display:grid;grid-template-columns:repeat(var(--ro-n),minmax(0,1fr));gap:var(--f-s1);width:100%;max-width:66rem;margin:0 auto}
 .ro-loco{display:none}
 .ro-art{display:block;width:100%}
 .ro-art svg{display:block;width:100%;height:auto}
@@ -65,56 +81,78 @@ body.f-std{--f-band:#272C3F}
 .ro-car{display:grid;gap:var(--f-s1);justify-items:center;align-content:end;min-width:0;min-height:72px;margin:0;padding:var(--f-s2) 0 0;border:0;border-radius:var(--f-r-inset);background:none;color:inherit;font:inherit}
 button.ro-car{cursor:pointer;touch-action:manipulation}
 .ro-car:focus-visible{outline:3px solid var(--f-ink);outline-offset:0}
-.ro-name{order:-1;font-size:15px;font-weight:700;line-height:1.2}
-.ro-car.is-picked{background:color-mix(in srgb,var(--f-ink) 14%,transparent)}
-.ro-car.is-picked .ro-art{transform:translateY(-6px)}
+.ro-name{order:-1;font-size:15px;font-weight:700;line-height:1.2;padding:var(--f-s1) 0;transition:transform 160ms var(--f-ease)}
+.ro-car.is-picked .ro-name{color:var(--f-accent)}
+.ro-car.is-picked .ro-name,.ro-car.is-picked .ro-art{transform:translateY(-14px)}
 .ro-car.is-pinned{cursor:default}
 .ro-car.is-pinned .ro-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+@media (hover:hover){button.ro-car:not(.is-picked):not(.is-pinned):hover .ro-art{transform:translateY(-4px)}}
+.ro-status{margin:0;font-size:17px;font-weight:700;line-height:1.35;min-height:2.7em;padding:var(--f-s2) var(--f-margin);display:grid;place-items:center;text-align:center;text-wrap:balance}
 
-.ro-status{font-size:17px;min-height:3em}
-.ro-actions{display:grid;gap:var(--f-s3);justify-items:stretch}
+/* under the scene: what you press, then what came back */
+.ro-layout{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding-top:var(--f-s4);display:grid;gap:var(--f-s6);grid-template-columns:minmax(0,1fr)}
+.ro-yard{display:grid;gap:var(--f-s3);min-width:0;align-content:start}
+.ro-log p{margin:0}
+.ro-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .ro-actions .f-btn{min-height:52px}
+.ro-actions .f-btn{padding-inline:var(--f-s2)}
+.ro-actions .f-btn:only-child{grid-column:1 / -1}
 .ro-actions .f-btn:disabled{opacity:.55}
-.ro-limit{color:color-mix(in srgb,var(--f-ink) 80%,var(--f-bg));font-size:15px}
 .ro-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
 .ro-levels .f-btn{display:grid;gap:0;justify-items:center;min-height:56px;padding:var(--f-s2)}
 .ro-levels b{font-size:15px}
 .ro-levels span{font-weight:400;font-size:15px}
 .f-std .ro-levels .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg);text-decoration:none}
 
-/* sent trains: newest first, cars in the same columns as the train above so they can be compared by eye */
+/* sent trains: newest first, cars in the same order as the train above so they can be compared by eye */
 .ro-log{min-width:0;font-size:17px}
-.ro-log ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s5)}
+.ro-log ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:var(--f-s6) var(--f-s7)}
 .ro-sent{display:grid;gap:var(--f-s2)}
 .ro-sent__head{display:flex;justify-content:space-between;gap:var(--f-s3);font-size:15px}
-.ro-chips{display:grid;grid-template-columns:repeat(var(--ro-n),minmax(0,1fr));gap:var(--f-s1)}
+.ro-chips{display:grid;grid-template-columns:repeat(var(--ro-n),minmax(0,1fr));gap:var(--f-s1);border-bottom:3px solid color-mix(in srgb,var(--f-ink) 45%,transparent)}
 .ro-chips .ro-art{max-width:56px;justify-self:center}
-.ro-counts{list-style:none;margin:0;padding:var(--f-s2) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
-.ro-count{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--f-s2);font-size:15px}
-.ro-count b{font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.ro-counts{list-style:none;margin:0;padding:var(--f-s1) 0 0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:var(--f-s2)}
+.ro-count{display:flex;align-items:center;gap:var(--f-s2);font-size:15px;line-height:1.2}
+.ro-count > span{display:grid;justify-items:start}
+.ro-count b{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .ro-count.is-none{opacity:.7}
+.ro-mark{display:inline-block;width:20px;height:20px;flex:none}
+.ro-mark svg{display:block;width:100%;height:100%}
+.ro-explain{list-style:none;margin:var(--f-s3) 0 0;padding:0;display:grid;gap:var(--f-s2)}
+.ro-explain li{display:flex;align-items:center;gap:var(--f-s3)}
 
+/* a phone: the sky is only a strip, so the moon and the signals would sit on the words */
+@media (max-width:35.99rem){.ro-moon,.ro-posts{display:none}}
 /* room for the engine */
 @media (min-width:36rem){
   .ro-train{grid-template-columns:repeat(calc(var(--ro-n) + 1),minmax(0,1fr))}
   .ro-loco{display:grid;align-content:end;padding-top:var(--f-s2)}
 }
-/* a laptop, or a phone on its side: the yard on the left, what came back on the right */
+/* a tablet and up: more sky, bigger names */
+@media (min-width:44rem) and (min-height:36rem){
+  .ro-in{gap:var(--f-s7);padding-top:var(--f-s5)}
+  .ro-title{font-size:28px}
+  .ro-name{font-size:20px}
+  .ro-status{font-size:20px;min-height:2em}
+  .ro-dot{width:16px;height:16px}
+  .ro-layout{padding-top:var(--f-s5)}
+}
+@media (min-width:44rem) and (min-height:42rem){
+  .ro-in{min-height:min(44svh,34rem);align-content:space-between}
+}
+/* a laptop, or a phone on its side: the buttons on the left, what came back on the right */
 @media (min-width:60rem), (orientation:landscape) and (min-width:40rem) and (max-height:32rem){
-  .ro-layout{max-width:76rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--f-s6)}
-  .ro-bar{grid-column:1 / -1}
+  .ro-layout{grid-template-columns:minmax(0,22rem) minmax(0,1fr);column-gap:var(--f-s7)}
+  .ro-actions{grid-template-columns:minmax(0,1fr)}
 }
 /* a phone on its side: everything you press stays on screen */
 @media (orientation:landscape) and (max-height:32rem){
-  .ro-layout{row-gap:var(--f-s2)}
-  .ro-yard{gap:var(--f-s3)}
-  .ro-status{min-height:0}
-  .ro-actions{grid-auto-flow:column;grid-auto-columns:1fr}
-  .ro-loco{display:none}
-  .ro-train{grid-template-columns:repeat(var(--ro-n),minmax(0,4rem));justify-content:space-between}
-}
-@media (min-width:100rem) and (min-height:56rem){
-  .ro-layout{max-width:100rem}
+  .ro-moon{display:none}
+  .ro-in{gap:var(--f-s1);padding-top:var(--f-s2)}
+  .ro-status{min-height:0;font-size:15px;padding-block:var(--f-s1)}
+  .ro-train{max-width:34rem}
+  .ro-car{min-height:0}
+  .ro-layout{padding-top:var(--f-s3)}
 }
 
 .ro-car .ro-art{transition:transform 160ms var(--f-ease)}

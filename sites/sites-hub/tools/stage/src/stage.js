@@ -29,7 +29,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
   const sun = new THREE.DirectionalLight('#ffffff', 2.6), rim = new THREE.DirectionalLight('#bcd4ff', 1.1), sky = new THREE.HemisphereLight('#ffffff', '#4a5160', 0.5);
-  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 7; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0004;
+  sun.castShadow = true; sun.shadow.mapSize.set(512, 512); sun.shadow.radius = 3.5; sun.shadow.blurSamples = 8; sun.shadow.bias = -0.0004;
   Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
   scene.add(sun, sun.target, rim, sky);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(GAP * 8, 30), new THREE.ShadowMaterial({ opacity: 0.2 }));

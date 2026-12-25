@@ -283,7 +283,8 @@ export function initMapView(ctx) {
     const names = c.models.length > 1 ? `${c.models.slice(0, -1).join(', ')} or ${c.models.at(-1)}` : c.model;
     return `<figure class="train-car" data-testid="train-car">${carSvg(c.model)}<figcaption>${c.models.length > 1
       ? `This line runs ${esc(names)} cars. The live feed does not say which this one is. Drawn: ${esc(c.model)}.`
-      : `Usually ${esc(names)} cars, ${c.cars} to a train.`}</figcaption></figure>`;
+      : `Usually ${esc(names)} cars, ${c.cars} to a train.`}</figcaption></figure>`
+      + `<p class="detail-link"><a href="/learn/trains#${c.model.toLowerCase().replace(/a$/, '')}">About the ${esc(c.model)}</a></p>`;
   }
   const lineWord = (route) => (route.endsWith('X') ? `${bulletOf(route)} express` : bulletOf(route) === 'S' ? 'Shuttle' : `${route} train`);
   // Ride along: the camera stays on one train and turns to face the way it goes (in 3D). Dragging the map lets go.
