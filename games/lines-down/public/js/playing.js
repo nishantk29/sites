@@ -26,10 +26,10 @@ const count = (list) => list.reduce((n, v) => n + (v ? 1 : 0), 0);
 export function makePlay({ level: L, line, from, next, ending = '', progress, sound, calm, bench = '', on }) {
   const hud = {
     lamp: h('span', { class: 'ld-lamp', role: 'img' }, Array.from({ length: FULL }, () => h('i'))),
-    bulbs: h('span'), glass: h('span', { class: 'ld-glasses', role: 'img' }),
+    heat: L.cold ? h('span', { class: 'ld-heat', role: 'img' }, h('i')) : null, bulbs: h('span'), glass: h('span', { class: 'ld-glasses', role: 'img' }),
   };
   const canvas = h('canvas', { class: 'ld-view', role: 'img', 'aria-label': `${L.name}, being played` });
-  const bar = h('div', { class: 'ld-hud' }, hud.lamp, h('span', { class: 'ld-count' }, picture('ld-bulb', '0 0 20 20', BULB), hud.bulbs), hud.glass);
+  const bar = h('div', { class: 'ld-hud' }, hud.lamp, hud.heat || '', h('span', { class: 'ld-count' }, picture('ld-bulb', '0 0 20 20', BULB), hud.bulbs), hud.glass);
   const pauseBtn = h('button', { class: 'ld-pause', type: 'button', 'aria-label': 'Pause', onclick: () => pause() }, picture('ld-icon', '0 0 24 24', '<path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'));
   const sign = h('p', { class: 'ld-sign', 'aria-live': 'polite' });
   const title = h('div', { class: 'ld-title' }, h('h1', {}, L.name), h('p', {}, line));
@@ -41,7 +41,7 @@ export function makePlay({ level: L, line, from, next, ending = '', progress, so
   const root = h('main', { class: 'ld-play', id: 'main', tabindex: '-1' }, canvas, bar, pauseBtn, title, sign, pad, card);
 
   let stage = null, s = begin(L, from), was = clone(s), input = null, raf = 0, last = 0, acc = 0, time = 0;
-  let state = 'play', hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', said = null, ended = 0, greeted = false;
+  let state = 'play', hands = matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys', shown = '', warmth = -1, said = null, ended = 0, greeted = false;
   let ratio = Math.min(2, globalThis.devicePixelRatio || 1);
   const watch = { n: 0, sum: 0, before: 0, full: ratio, settled: false }, gaps = [], work = [];
   const edges = ['.f-header', '.f-footer', '.f-skip'].map((q) => document.querySelector(q)).filter(Boolean);
@@ -105,6 +105,7 @@ export function makePlay({ level: L, line, from, next, ending = '', progress, so
       hud.bulbs.textContent = `${count(s.lit)} of ${L.bulbs.length}`;
       hud.glass.replaceChildren(...L.glass.map((g, i) => insulator(g.colour, s.glass[i]))); hud.glass.setAttribute('aria-label', `${count(s.glass)} of ${L.glass.length} glass insulators`);
     }
+    if (hud.heat) { const warm = Math.ceil(s.hero.heat * 10); if (warm !== warmth) { warmth = warm; hud.heat.style.setProperty('--warm', warm / 10); hud.heat.toggleAttribute('data-low', warm < 4); hud.heat.setAttribute('aria-label', `Warmth: ${warm} of 10`); } }
     if (!greeted && (s.t > 200 || Math.abs(s.hero.x - L.posts[from.post || 0].x) > 3 * T)) { greeted = true; title.dataset.gone = ''; }
     const at = state === 'play' && greeted ? L.signs.find((q) => s.hero.x > q.x - 6 * T && s.hero.x < q.x + 8 * T) : null;
     const words = !at ? '' : hands === 'touch' ? at.touch : hands === 'pad' ? at.keys.replace('Arrow keys', 'Stick').replace(/Space/g, 'A') : at.keys;
