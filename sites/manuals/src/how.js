@@ -7,8 +7,12 @@ import washer from './how/washing-machine.js';
 import fridge from './how/refrigerator.js';
 import dishwasher from './how/dishwasher.js';
 import television from './how/television.js';
+import vacuum from './how/vacuum-cleaner.js';
+import microwave from './how/microwave-oven.js';
+import camera from './how/camera.js';
+import laptop from './how/laptop.js';
 
-export const HOW = [washer, fridge, dishwasher, television, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, fridge, dishwasher, television, vacuum, laptop, camera, microwave, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
@@ -29,7 +33,7 @@ const close = (h, i) => `<svg class="how__close" viewBox="${h.close[i]}" aria-hi
 export function howPage(h, models, esc) {
   const words = ([a, b]) => `<strong>${a}</strong> <span>${b}</span>`;
   const group = GROUPS.find((g) => g.slug === h.group);
-  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${group.slug === 'tv' ? 'TV and game' : group.name.toLowerCase()} manuals</a></li></ul></li>`;
+  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${group.slug === 'tv' ? 'TV and game' : group.name.toLowerCase().replace(/s$/, '')} manuals</a></li></ul></li>`;
   const body = `<div class="how__top">
 <section class="top">
   <h1>${howTitle(h)}</h1>
