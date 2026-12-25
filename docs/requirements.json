@@ -1893,6 +1893,15 @@
     },
     {
       "id": "R-212",
+      "rule": "Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-213",
       "rule": "Every game screen is beautifully designed and moves smoothly: card games have drawn faces, a full cloth, a curved hand, and a deal that is not held up by the computer thinking",
       "source": "owner ask 2026-12-24",
       "scope": "all",

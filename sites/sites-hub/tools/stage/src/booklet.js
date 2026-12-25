@@ -16,11 +16,16 @@ function drawing(c, w, h) {
   barrel(w * 0.17, 30, 205); for (let i = 1; i < 6; i++) ring(w * 0.17 + 30, 205 - i * 33, 0.42, '#fff', 3.5);
   c.restore();
 }
-function page(right) {
+function page(right, art) {
   return canvasTexture(1024, Math.round(1024 * PH / PW), (c, w, h) => {
     c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#161616'; c.textBaseline = 'alphabetic';
-    if (right) {
+    if (right && art) {
+      // the drawing from the Manuals site itself
+      const aw = w - 120, ah = aw * art.height / art.width;
+      for (const [dx, dy] of [[0, 0], [2.5, 0], [0, 2.5], [2.5, 2.5]]) c.drawImage(art, 60 + dx, h * 0.45 - ah / 2 + dy, aw, ah); // its fine lines, heavy enough to read on a turned page
+      c.fillStyle = '#5d5c58'; [0.82, 0.86, 0.9].forEach((y, i) => c.fillRect(90, y * h, w * (0.8 - i * 0.14), 13));
+    } else if (right) {
       c.font = '700 74px "Familjen Grotesk", sans-serif'; c.fillText('Parts', 90, 150);
       drawing(c, w, h);
       c.font = '700 44px "Familjen Grotesk", sans-serif'; [[0.15, 0.72, '1'], [0.33, 0.74, '2'], [0.62, 0.66, '3'], [0.86, 0.53, '4']].forEach(([x, y, n]) => { c.lineWidth = 4; c.beginPath(); c.arc(x * w, y * h, 38, 0, 7); c.stroke(); c.textAlign = 'center'; c.fillText(n, x * w, y * h + 15); });
@@ -35,9 +40,9 @@ function page(right) {
     }
   });
 }
-export function booklet() {
+export function booklet({ art } = {}) {
   const g = new THREE.Group(), book = new THREE.Group();
-  const paper = (map) => new THREE.MeshStandardMaterial({ map, color: '#e6e9ec', roughness: 0.85 }), L = paper(page(false)), Rr = paper(page(true));
+  const paper = (map) => new THREE.MeshStandardMaterial({ map, color: '#e6e9ec', roughness: 0.85 }), L = paper(page(false)), Rr = paper(page(true, art));
   const cover = std('#16171a', { roughness: 0.55 });
   // each half is a stack of leaves that swells near the fold; edges stay flat
   const lift = (u) => 0.13 * Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.06)) ** 0.8 * (1 - u * 0.55);

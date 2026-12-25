@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { loadSites } from '../scripts/cards.mjs';
 
-const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+const sites = loadSites();
 const html = fs.readFileSync('public/index.html', 'utf8');
 
 test('every site has a host, a name and a description, with no duplicate hosts', () => {
@@ -30,7 +31,7 @@ test('the page lists every site once, in file order, with only the shared script
 
 test('every site has its own picture with words for it, so the page works without the 3D scene', () => {
   for (const [body, host] of sections()) {
-    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp)" width="1200" height="900" alt="([^"]{20,})"/);
+    const img = body.match(/<img class="site__art" src="\/(art\/[a-z]+\.webp|art\/cards\/[a-z]+\.svg)" width="1200" height="900" alt="([^"]{20,})"/);
     assert.ok(img, host);
     assert.ok(fs.statSync(`public/${img[1]}`).size < 200_000, `${img[1]} is small enough to load on a phone`);
   }
@@ -86,7 +87,7 @@ test('the copy follows the writing rules: no em dashes, no all-caps words, no ex
   const text = (html + fs.readFileSync('public/404.html', 'utf8')).replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\u2014/);
   assert.doesNotMatch(text, /!/);
-  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH|VPN)\b/g, ''), /\b[A-Z]{3,}\b/);
+  assert.doesNotMatch(text.replace(/\b(NYC|LIRR|PATH|VPN|PDF)\b/g, ''), /\b[A-Z]{3,}\b/);
 });
 
 test('the credits page has one section per site in docs/credits.json, and each site footer anchor exists', () => {
@@ -140,4 +141,19 @@ test('Upstream says how many plans and parts of government its guide holds, and 
 test('the Manuals line carries no typed number: the library size comes from Manuals when the page is open', () => {
   assert.match(html, /<p class="site__fact">Official manuals, sorted by brand<\/p>/);
   assert.match(fs.readFileSync('public/pick.js', 'utf8'), /manuals\.hatethespurs\.com\/count\.json/);
+});
+
+test('data/sites.json holds no words or colours: those come from each site, so they cannot go stale here', () => {
+  for (const s of JSON.parse(fs.readFileSync('data/sites.json', 'utf8'))) for (const k of ['name', 'desc', 'tint', 'art']) assert.equal(s[k], undefined, `${s.host}: ${k} belongs in its card.json`);
+  assert.doesNotMatch(fs.readFileSync('public/site.css', 'utf8'), /--t-|\.site--/, 'no site is styled by hand in site.css');
+});
+
+test('every site wears its own ground, ink and lettering, in light and in dark', () => {
+  const css = fs.readFileSync('public/cards.css', 'utf8');
+  for (const s of sites) {
+    for (const mode of ['light', 'dark']) assert.ok(css.includes(`--t-${s.host}:${s[mode].tint};--i-${s.host}:${s[mode].ink};`), `${s.host}, ${mode}`);
+    if (s.font) assert.ok(css.includes(`.site--${s.host} .site__name{font-family:`), `${s.host}: run node tools/names.mjs`);
+    if (s.font?.file) assert.ok(fs.statSync(`public/fonts/names/${s.host}.woff2`).size < 6000, `${s.host}: only the letters of its name`);
+  }
+  assert.match(html, /<link rel="stylesheet" href="\/cards\.css">/);
 });
