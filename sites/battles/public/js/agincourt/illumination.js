@@ -164,7 +164,7 @@ export function create(canvas, army) {
   const ranks = army.map((u) => { const order = u.figures.map((_, i) => i).sort((a, b) => u.figures[a].v - u.figures[b].v || Math.abs(u.figures[a].u - 0.5) - Math.abs(u.figures[b].u - 0.5)); const r = []; order.forEach((i, k) => { r[i] = k; }); return r; });
   const nearest = (unit, ui, u, v) => unit.figures.reduce((best, f, i) => (ranks[ui][i] < Math.min(...unit.counts) && Math.hypot(f.u - u, (f.v - v) * 0.6) < best[0] ? [Math.hypot(f.u - u, (f.v - v) * 0.6), i] : best), [9, 0])[1];
   const bearers = army.map((u, ui) => (u.flags || []).map(([, a, b]) => nearest(u, ui, a, b)));
-  const king = nearest(army.find((u) => u.id === 'king'), army.findIndex((u) => u.id === 'king'), 0.52, 0.1);
+  const king = nearest(army.find((u) => u.id === 'king'), army.findIndex((u) => u.id === 'king'), 0.5, 0.9);
 
   const total = army.reduce((n, u) => n + u.figures.length, 0), room = woods.length + 260, raw = new Float32Array(room * FLOATS);
   const lists = [{ data: new Float32Array((total + 90) * FIGURE), n: 0 }, { data: new Float32Array(90 * FIGURE), n: 0 }], light = { day: [1, 1, 1] }, m = fresh(), thrown = fresh();
@@ -177,10 +177,15 @@ export function create(canvas, army) {
     raw[o + 7] = c.u0; raw[o + 8] = c.v0; raw[o + 9] = c.u1; raw[o + 10] = c.v1;
     raw[o + 11] = turn; raw[o + 12] = alpha; raw[o + 13] = wave; raw[o + 14] = light; n++;
   };
+  // The woods and houses never change, so they are written once and stay at the front of the list.
+  for (const [key, x, z, size, flip, sway] of woods) put(key, x, 0, z, size, { flip, wave: sway || 0 });
+  const fixed = n;
   const horsed = (kind) => kind === 'knight' || kind === 'rider' || kind === 'beast';
+  // Whoever cannot reach the picture is not sent to the card: at most of our shots that is more than half the field.
+  const seen = (x, z) => { const v = light.viewProj, w = v[3] * x + v[11] * z + v[15], room = w + 9; return w > 1 && Math.abs(v[0] * x + v[8] * z + v[12]) < room * 1.04 + 9 && Math.abs(v[1] * x + v[9] * z + v[13]) < room + 16; };
   const add = (kind, look, p, size = 1, seed = 0.5, shown = 1, tone = 1) => {
     const list = lists[horsed(kind) ? 1 : 0], d = list.data, o = list.n * FIGURE, horse = horsed(kind);
-    if (o + FIGURE > d.length || shown * p.shown <= 0.02) return;
+    if (o + FIGURE > d.length || shown * p.shown <= 0.02 || !seen(p.x, p.z)) return;
     d[o] = p.x; d[o + 1] = 0; d[o + 2] = p.z; d[o + 3] = MAN * size * (p.small || 1);
     d[o + 4] = p.yaw * rad; d[o + 5] = horse ? p.roll : p.tilt; d[o + 6] = horse ? p.rear : 0; d[o + 7] = p.sunk;
     d[o + 8] = p.a; d[o + 9] = p.b; d[o + 10] = p.k; d[o + 11] = p.c; d[o + 12] = p.w; d[o + 13] = p.phase; d[o + 14] = p.stride; d[o + 15] = seed;
@@ -199,7 +204,7 @@ export function create(canvas, army) {
         const dead = t >= f.falls, pick = Math.floor(f.luck * 997);
         if (!dead && show <= 0) return;
         figureMove(unit, f, tb, poses, t, clock, m);
-        const flag = bearers[ui].indexOf(i), kind = unit.id === 'king' && i === king ? 'king' : unit.kind;
+        const flag = unit.flags ? bearers[ui].indexOf(i) : -1, kind = unit.id === 'king' && i === king ? 'king' : unit.kind;
         if (flag >= 0) { held[flag] = [m.x, m.z, m.stride, m.phase]; if (!dead) { m.tool = 0; m.stuck = 0; } }
         if (kind === 'king') m.tool = 15;
         add(kind, pick, m, 0.95 + f.jz * 0.13, f.luck, dead ? 1 : show, 0.95 + f.jx * 0.14);
@@ -219,7 +224,7 @@ export function create(canvas, army) {
 
   return {
     draw({ t, clock, viewProj, eye, cam }) {
-      n = 0; lists[0].n = lists[1].n = 0;
+      n = fixed; lists[0].n = lists[1].n = 0;
       const dusk = smooth(clamp((t - 84) / 36)), dawn = 1 - smooth(clamp(t / 26));
       // The sky stands up behind the field while the reader is in front of it, and lies back into the page from elsewhere.
       const up = smooth(clamp((Math.cos(cam.yaw) - 0.15) / 0.5)) * (1 - smooth(clamp((cam.pitch - 1.12) / 0.36))) * 1.42;
@@ -234,7 +239,6 @@ export function create(canvas, army) {
       earth.draw(light, t);
       people(t, clock);
       company((kind, look, p) => add(kind, look, p), t, clock);
-      for (const [key, x, z, size, flip, sway] of woods) put(key, x, 0, z, size, { flip, wave: sway || 0 });
       crows(put, t, clock);
       puppets.load(lists);
       puppets.shadows(light);

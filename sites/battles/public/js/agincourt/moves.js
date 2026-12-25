@@ -77,8 +77,9 @@ export const lagOf = (f) => Math.min(LAGS - 1, Math.floor(((f.luck * 7919) % 1) 
 export const posesAt = (unit, t) => Array.from({ length: LAGS }, (_, k) => poseAt(unit.keys, Math.max(0, t - k * 0.2)));
 
 const spot = [0, 0];
-export function standing(pose, f, out = spot) {
-  place(pose, f.u, f.v, out);
+export function standing(pose, f, kind, out = spot) {
+  if (kind === 'knight') place({ ...pose, w: pose.w * 1.3 }, f.u, f.v * 1.75, out); // horsemen need room, and the room is behind them
+  else place(pose, f.u, f.v, out);
   out[0] += f.jx * (0.9 + pose.wild * 3.2); out[1] += f.jz * (0.9 + pose.wild * 3.2);
   return out;
 }
@@ -111,17 +112,22 @@ export function falling(since, way) {
   return { down, tilt: way * (down * 1.5 + (since < 0.3 ? Math.sin(clamp(since / 0.3) * Math.PI) * 0.12 : 0)), faded: smooth(clamp((since - 1.6) / 3.2)) };
 }
 
-const COLD = { a: 0, b: 0, k: 0, c: 0, w: 0, x: 0, z: 0, yaw: 0, tilt: 0, roll: 0, sunk: 0, phase: 0, stride: 0, tool: 0, mud: 0, faded: 0, shown: 1, turn: 0, gallop: 0, neck: 0, rider: 1, drop: 0, rear: 0, stuck: 0, state: '' };
-export const fresh = () => ({ ...COLD });
+// A figure's state is one object used again for every man, so nothing is made anew 750 times a frame.
+export function clear(m) {
+  m.a = m.b = m.k = m.c = m.w = m.x = m.z = m.yaw = m.tilt = m.roll = m.rear = m.sunk = m.phase = m.stride = m.tool = 0;
+  m.mud = m.faded = m.turn = m.gallop = m.neck = m.drop = m.stuck = m.small = 0; m.shown = m.rider = 1; m.state = '';
+  return m;
+}
+export const fresh = () => clear({});
 
 // Where each man of a unit is and what he does at time t. `clock` runs even while the battle is paused, for small idle movements.
 export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
-  Object.assign(m, COLD);
+  clear(m);
   const P = POSE, lag = lagOf(f), tt = t - lag * 0.2, pick = Math.floor(f.luck * 997), pose = poses[lag], horsed = unit.kind === 'knight' || unit.kind === 'rider';
   const speed = read(tb.speed, tt), go = gait(speed), about = read(tb.about, tt), idle = Math.sin(clock * (0.5 + f.luck * 0.4) + f.phase), slow = smooth(clamp(idle * 1.5 + 0.5));
   if (t >= f.falls) {
     // The dead keep the place and the way they faced when they were hit.
-    if (!f.spot) { const q = poseAt(unit.keys, f.falls); f.spot = [...standing(q, f, [0, 0]), q.a]; }
+    if (!f.spot) { const q = poseAt(unit.keys, f.falls); f.spot = [...standing(q, f, unit.kind, [0, 0]), q.a]; }
     const since = t - f.falls, prisoner = unit.kind === 'prisoner', way = prisoner || pick % 3 === 0 ? 1 : -1, fall = falling(since * (prisoner ? 0.55 : 1), way);
     const across = ((pick % 2 ? 90 : -90) + f.jx * 95) * (way > 0 ? 1 : 1); // most lie across the page, as painters lay them
     m.state = 'dead'; [m.x, m.z] = f.spot; m.yaw = f.spot[2] + (across - (f.spot[2] % 180)) * fall.down;
@@ -130,7 +136,7 @@ export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
     if (horsed) { m.rider = 0; m.tilt = 0; m.roll = fall.down * 1.5 * (pick % 2 ? 1 : -1); m.sunk = 0; m.neck = 0.7 * fall.down; m.mud = 0.35; m.a = m.b = m.c = P.ride; }
     return m;
   }
-  [m.x, m.z] = standing(pose, f);
+  [m.x, m.z] = standing(pose, f, unit.kind);
   m.yaw = pose.a + f.jx * (16 + pose.wild * 50) + about * 180 * (pick % 2 ? 1 : -1);
   m.stride = go; m.phase = read(tb.dist, tt) / (horsed ? STRIDE.horse : STRIDE.foot) + f.phase / TAU; m.turn = idle * 0.35 * (1 - go);
   m.state = go > 0.02 ? 'walking' : 'standing'; m.c = P.stand;
@@ -182,8 +188,8 @@ function ride(unit, f, m, t, tt, clock, speed, go, pose, pick) {
   act(m, P.couch, P.couch, 0, charge); m.state = m.gallop > 0.3 ? 'galloping' : m.state;
   if (unit.kind === 'knight' && t > 35) {
     // At the stakes the horses rear, wheel and bolt, each in its own time; half of them have lost their riders.
-    const at = 35.6 + f.v * 1.1 + f.luck * 1.3, up = ramp(t, at, at + 0.55) * (1 - ramp(t, at + 1.15, at + 1.9));
-    m.rear = up * (0.62 + 0.3 * f.luck); m.roll = 0; m.tilt = 0; m.neck -= up * 0.35;
+    const at = 35.4 + f.v * 1.6 + f.luck * 1.3, up = ramp(t, at, at + 0.55) * (1 - ramp(t, at + 1.35, at + 2.1));
+    m.rear = up * (0.7 + 0.3 * f.luck); m.roll = 0; m.tilt = 0; m.neck -= up * 0.35;
     m.yaw += up * f.jx * 70; m.stride *= 1 - up; m.gallop *= 1 - up; if (up > 0.2) m.state = 'rearing';
     if (t > 38.5) m.tool = TOOL.none;
     if (f.luck < 0.5 && t > at + 1.1) m.rider = 0;

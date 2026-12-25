@@ -17,7 +17,7 @@ const shots = [
   { x: -31, z: 5, dist: 46, yaw: 1.28, pitch: 0.56, to: { x: -29, z: -1, dist: 52, yaw: 1.12, pitch: 0.54 } },
   { x: -14, z: -9, dist: 54, yaw: 1.0, pitch: 0.54 },
   { x: 0, z: 12, dist: 62, yaw: 0.5, pitch: 0.55 },
-  { x: -4, z: 36, dist: 68, yaw: 0.24, pitch: 0.5, to: { x: 0, z: 27, dist: 52, yaw: -0.12, pitch: 0.46 } },
+  { x: -4, z: 36, dist: 68, yaw: 0.24, pitch: 0.5, to: { x: 0, z: 23, dist: 54, yaw: -0.12, pitch: 0.45 } },
   { x: -5, z: 7, dist: 46, yaw: 1.2, pitch: 0.55, to: { x: 0, z: 6, dist: 84, yaw: 0.42, pitch: 0.48 } },
 ];
 const whole = { x: 0, z: -2, dist: 285, yaw: 0, pitch: 1.0 };

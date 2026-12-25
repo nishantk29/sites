@@ -16,7 +16,7 @@ export function trodden(army, tables, duration) {
       if (read(tables[i].speed, t) < 0.15 && !(pose.wild > 0.25 && pose.z > -20 && u.kind !== 'servant')) continue;
       for (const f of u.figures) {
         if (t > f.falls) continue;
-        const [x, z] = standing(pose, f), cx = Math.round((x + PICTURE.x) * GRAIN), cz = Math.round((z - PICTURE.hinge) * GRAIN);
+        const [x, z] = standing(pose, f, u.kind), cx = Math.round((x + PICTURE.x) * GRAIN), cz = Math.round((z - PICTURE.hinge) * GRAIN);
         for (let a = -reach; a <= reach; a++) for (let b = -reach; b <= reach; b++) {
           const px = cx + a, pz = cz + b, k = pz * WIDE + px;
           if (px < 0 || pz < 0 || px >= WIDE || pz >= TALL) continue;

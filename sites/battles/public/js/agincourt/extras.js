@@ -3,7 +3,7 @@
 // walk among the dead at the end, and the crows.
 import { rng, smooth } from '../engine/timeline.js';
 import { TOOL } from './figures.js';
-import { POSE as P, STRIDE, MAN, gait, fresh } from './moves.js';
+import { POSE as P, STRIDE, MAN, clear, gait, fresh } from './moves.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v)), ramp = (t, a, b) => smooth(clamp((t - a) / (b - a)));
 
@@ -22,7 +22,7 @@ const HERALDS = [[0, [[97, -41, 6], [110, -9, 3], [120, -7, 2.5]]], [1, [[98, -4
 const PRIESTS = [[-6.5, 57, 70], [-3, 58.4, 30], [0.5, 57.4, -24], [4, 58, -66]]; // x, z, which way they kneel
 
 export function company(add, t, clock) {
-  const m = fresh(), put = (kind, look, x, z, yaw, more) => add(kind, look, Object.assign(m, fresh(), { x, z, yaw, c: P.stand, a: P.stand, b: P.stand }, more));
+  const m = fresh(), put = (kind, look, x, z, yaw, more) => add(kind, look, Object.assign(clear(m), { x, z, yaw, c: P.stand, a: P.stand, b: P.stand }, more));
   PRIESTS.forEach(([x, z, yaw], i) => put('priest', i % 2, x, z, yaw, { a: P.kneel, b: P.bow, k: 0, w: 1, turn: Math.sin(clock * 0.5 + i * 2) * 0.12, neck: 0 }));
   put('priest', 0, -9.5, 55.6, 24, { c: P.stand, tool: TOOL.cross, turn: Math.sin(clock * 0.4) * 0.2 });
   // The boy leads a horse up and down with loads until the raid; then he gets down behind the carts.
@@ -42,7 +42,7 @@ const rand = rng(66), CROWS = Array.from({ length: 20 }, (_, i) => ({ x: (rand()
 export function crows(put, t, clock) {
   for (const c of CROWS) {
     const up = ramp(t, c.away, c.away + 4) * (1 - ramp(t, c.back, c.back + 4.5)), home = t > 60, a = clock * (0.22 + c.s * 0.12) + c.s * 40;
-    const gx = home ? c.x2 : c.x, gz = home ? c.z2 : c.z, ax = Math.cos(a) * (18 + c.r), az = -14 + Math.sin(a) * c.r, x = gx + (ax - gx) * up, z = gz + (az - gz) * up, y = (11 + 9 * c.s) * up;
+    const gx = home ? c.x2 : c.x, gz = home ? c.z2 : c.z, ax = (c.i % 2 ? 50 : -50) + Math.cos(a) * (4 + c.r * 0.5), az = -12 + Math.sin(a) * c.r * 0.8, x = gx + (ax - gx) * up, z = gz + (az - gz) * up, y = (11 + 9 * c.s) * up;
     const beat = (clock * (1.9 + c.s) + c.s * 9) % 1, peck = Math.sin(clock * 1.1 + c.s * 50) > 0.35;
     const frame = up > 0.02 ? (beat < 0.3 ? 0 : beat < 0.5 ? 1 : beat < 0.8 ? 2 : 1) : peck ? 4 : 3;
     put(`crow/${frame}`, x, y, z, 0.024 + 0.007 * c.s, { flip: up > 0.02 ? Math.sin(a) > 0 : c.s > 0.5 });

@@ -15,7 +15,7 @@ export function flights(army) {
     for (const f of u.figures) for (let n = 0; looseTime(u, f, n) < VOLLEY.to; n++) {
       const at = looseTime(u, f, n), late = at > SHOWN;
       if (late && rand() > 0.06) continue;
-      const [x, z] = standing(poseAt(u.keys, at), f), lands = at + 1.75;
+      const [x, z] = standing(poseAt(u.keys, at), f, u.kind), lands = at + 1.75;
       const charge = lands > 29.5 && lands < 41 && u.id.startsWith('archers') && rand() < 0.7, aim = charge ? horse : unit(Math.abs(x) < 14 ? 'vanCentre' : s < 0 ? 'vanWest' : 'vanEast');
       const q = poseAt(aim.keys, lands), tx = q.x + (rand() - 0.5) * (q.w + 7), tz = q.z + (rand() - 0.5) * (q.d + 7) + (charge ? 1 : 3.5 * rand());
       const far = Math.hypot(tx - x, tz - z);
@@ -46,7 +46,7 @@ void main(){
   float age=t-a.w; if(age<0.) return; vec3 P,Q; float ra,rb; vec3 col;
   if(k.z<.5){ if(k.w>.5&&t<80.) return; float u=age/b.w; if(u>1.&&k.x<.5) return; u=min(u,1.); vec3 p=path(u),d=normalize(path(u+.015)-path(u-.015));
     if(u>=1.){ d=normalize(vec3(d.x*.8+(k.y-.5)*.5,-1.,d.z*.8)); p-=d*.45; }
-    P=p-d*(u>=1.?.55:.95); Q=p+d*(u>=1.?.5:.95); ra=rb=.05; col=vec3(.80,.66,.44); if(part==1){ Q=P+d*.55; ra=rb=.10; col=vec3(.96,.93,.85); } if(part==2) return; }
+    P=p-d*(u>=1.?.55:.95); Q=p+d*(u>=1.?.5:.95); ra=rb=.034; col=vec3(.86,.70,.45); if(part==1){ Q=P+d*.55; ra=rb=.075; col=vec3(.96,.93,.85); } if(part==2) return; }
   else { float down=clamp(age/b.w,0.,1.),s=.45+.55*(1.-pow(1.-down,2.)); vec3 up=(b.xyz-a.xyz)*1.25; P=a.xyz-vec3(0,.2,0)-up*.12*s; Q=P+up*(1.35-.35*s);
     ra=.17; rb=.15; col=vec3(.69,.52,.33); if(part==1){ P=Q-up*.02; Q=Q+normalize(up)*.75; ra=.15; rb=.02; col=vec3(.93,.87,.72); } if(part==2) return; }
   vec4 A=vp*vec4(P,1.),B=vp*vec4(Q,1.); if(A.w<1.||B.w<1.) return; vec2 ea=A.xy/A.w/lens,eb=B.xy/B.w/lens; float w=(A.w+B.w)*.5; ea*=w; eb*=w;
@@ -55,7 +55,7 @@ void main(){
   form=vec4(L,ra,rb,1./unit); tone=vec4(col,k.z); hy=mix(P.y,Q.y,clamp(q.y/max(L,.01),0.,1.)); }`;
 const FS = `#version 300 es
 precision highp float; in vec2 q; flat in vec4 form; flat in vec4 tone; in float hy; uniform vec3 day; out vec4 c;
-void main(){ float L=form.x,e=form.w,x=abs(q.x),y=q.y,r=mix(form.y,form.z,clamp(y/max(L,.001),0.,1.)); float d=max(x-r,max(-y,y-L)),ink=max(.034,.34*e),bold=clamp(.075/e,.3,1.);
+void main(){ float L=form.x,e=form.w,x=abs(q.x),y=q.y,r=mix(form.y,form.z,clamp(y/max(L,.001),0.,1.)); float d=max(x-r,max(-y,y-L)),ink=max(.016,.34*e),bold=clamp(.05/e,.3,.85);
   float cover=clamp(.5-(d-ink)/e,0.,1.); if(cover<.03) discard; vec3 col=tone.rgb; if(tone.w>.5) col=mix(col,vec3(.2,.12,.1),smoothstep(.1,.5,q.x/r)*.5);
   col=mix(col,vec3(.33,.22,.14),(1.-smoothstep(.0,.7,hy))*.6*tone.w); col=mix(col,vec3(.169,.102,.078),bold*smoothstep(-ink-e*.5,-ink+e*.5,d)); c=vec4(col*day,cover); }`;
 
