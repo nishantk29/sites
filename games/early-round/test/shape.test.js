@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import test from 'node:test';
-import { PLANS } from '../public/js/floors/index.js';
+import { TRACKS } from '../public/js/tracks/index.js';
+import { CARTS } from '../public/js/core/carts.js';
 
 const read = (p) => readFileSync(p, 'utf8');
 
@@ -48,8 +49,8 @@ test('wears the kit top bar and footer, and builds home from the kit template', 
   for (const fn of ['backStack', 'guardLeave', 'mountMenu']) assert.match(read('public/js/app.js'), new RegExp(`\\b${fn}\\(`), fn);
 });
 
-test('nothing in the page is fetched from anywhere else, and every floor has its picture', () => {
+test('nothing in the page is fetched from anywhere else, and every track and cart has its picture', () => {
   for (const f of readdirSync('public/js', { recursive: true }).filter((n) => n.endsWith('.js'))) assert.doesNotMatch(read(`public/js/${f}`), /https?:\/\/(?!sites\.|gamenight\.)|XMLHttpRequest|sendBeacon/, f);
-  for (const f of PLANS) assert.ok(statSync(`public/art/${f.id}.webp`).size < 44 * 1024, f.id);
+  for (const f of [...TRACKS.map((q) => q.id), ...CARTS.map((c) => `cart-${c.id}`)]) assert.ok(statSync(`public/art/${f}.webp`).size < 60 * 1024, f);
   assert.ok(statSync('public/art/table.webp').size < 90 * 1024);
 });

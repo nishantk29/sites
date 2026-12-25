@@ -3,7 +3,8 @@
 import { homeHtml, startMascot } from './home.js';
 import { backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
 import { makeRace } from './playing.js';
-import { h, icon, ICONS, nth, time, PACES } from './words.js';
+import { h, icon, ICONS, nth, time } from './words.js';
+import { PACES } from './core/bot.js';
 import { makeProgress } from './progress.js';
 import { makeSound } from './sound.js';
 import { TRACKS, find } from './tracks/index.js';

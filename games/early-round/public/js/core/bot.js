@@ -55,3 +55,8 @@ export function makeBot(T, n, { skill = 0.8, seed = 1 } = {}) {
     return out;
   };
 }
+
+// How good the computer's drivers are. tune: their top speed against yours. wait: how much of it they give up when they
+// are a long way ahead of every person.
+export const PACES = { gentle: { name: 'Gentle', tune: 0.8, skill: 0.35, wait: 0.12 }, steady: { name: 'Steady', tune: 0.9, skill: 0.7, wait: 0.06 }, quick: { name: 'Quick', tune: 1, skill: 1, wait: 0 } };
+export function ease(s, person, pace) { const lead = Math.max(...s.carts.filter((c) => person(c.n)).map((c) => c.gone)); for (const c of s.carts) if (!person(c.n)) c.tune = pace.tune - Math.max(0, Math.min(1, (c.gone - lead) / 160)) * pace.wait; }

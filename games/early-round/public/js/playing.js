@@ -4,13 +4,13 @@
 import { begin, step, clone, speed, REST, WAIT } from './core/step.js';
 import { CARTS } from './core/carts.js';
 import { makeTrack, groundKind } from './core/track.js';
-import { makeBot } from './core/bot.js';
+import { makeBot, ease, PACES } from './core/bot.js';
 import { packCart, packDrop, readCart, readDrop, take } from './core/pack.js';
 import { makeRun, openRun } from './core/run.js';
 import { makeStage } from './draw/stage.js';
 import { PAINT } from './draw/carts.js';
 import { makeInput } from './input.js';
-import { h, icon, ICONS, nth, time, PACES } from './words.js';
+import { h, icon, ICONS, nth, time } from './words.js';
 
 const STEP = 1000 / 60, SEND = 6;
 
@@ -58,10 +58,8 @@ export function makeRace({ spec, mode = 'race', kinds, me = 0, names = [], host 
     }
     s.carts.forEach((c) => { if (drives(c.n)) { out[c.n] = bots[c.n](s); if (pace !== 'quick' && human(c.n)) out[c.n].use = false; } }); return out;
   }
-  // the computer's drivers ease off a little when they are a long way ahead of the people, except at quick
-  function ease() { const lead = Math.max(...s.carts.filter((c) => c.n === me || human(c.n)).map((c) => c.gone)); for (const c of s.carts) if (c.n !== me && !human(c.n)) c.tune = P.tune - Math.max(0, Math.min(1, (c.gone - lead) / 160)) * P.wait; }
   function advance() {
-    if (P.wait && s.t % 30 === 0 && s.t > 0) ease();
+    if (P.wait && s.t % 30 === 0 && s.t > 0) ease(s, (n) => n === me || human(n), P);
     was = clone(s); const h1 = ask(); step(T, s, h1); if (run && !s.carts[0].done) run.keep(s.carts[0], s.t);
     for (const e of s.events) {
       stage?.happen(e, s, focus); const near = e.n === focus || e.m === focus || e.n == null; if (near || ['hit', 'fall', 'push', 'wall'].includes(e.k) && Math.hypot(e.x - s.carts[focus].x, e.z - s.carts[focus].z) < 26) sound.hear(e); if (e.k === 'drop' && h1[e.n]) fresh.push(e.drop);
