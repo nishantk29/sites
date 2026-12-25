@@ -1,0 +1,36 @@
+{
+ "id": "sub:A44",
+ "story": [
+  [
+   "Two avenues",
+   "Clinton Avenue is named for DeWitt Clinton, the governor of New York who backed the Erie Canal. George Washington Pine, a merchant, laid it out in 1832 to attract wealthy people who wanted big houses. Washington Avenue is named for George Washington, the first president.",
+   [
+    "lpc"
+   ]
+  ],
+  [
+   "The el overhead",
+   "When the station opened on April 9, 1936, trains still ran above the street on the old Fulton Street elevated line. Its nearby stop, at Vanderbilt Avenue, closed on May 31, 1940. The subway had taken its place.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Names in turn",
+   "The green bands on the walls have small black labels under them. They take turns: one says Clinton and the next says Washington. The exits follow the same split, with Clinton Avenue at the west end and Washington Avenue at the east.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Clinton Hill Historic District report",
+   "https://s-media.nyc.gov/agencies/lpc/lp/2017.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Clinton-Washington Avenues station (IND Fulton Street Line)",
+   "https://en.wikipedia.org/wiki/Clinton%E2%80%93Washington_Avenues_station_(IND_Fulton_Street_Line)"
+  ]
+ }
+}
