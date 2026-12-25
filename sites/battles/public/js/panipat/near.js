@@ -14,6 +14,8 @@ const { is, of, small, pack, tool, both, trunkRings, skirt, hand, face, framed, 
 const GOLD = of('gold', 'gold'), STEEL = of('steel', 'steel'), DARK = of('steelDark', 'steel'), MAIL = of('steelDark', 'mail'), BLACK = of('black', 'leather'), WHITE = of('white', 'cloth'), SASH = of('sash', 'cloth'), TRIM = of('trim', 'cloth');
 
 // ---- Bodies ----
+// How far forward the breast stands at a place on it, so that edges and straps can lie on the coat and not in it.
+const onBreast = (x, y, grow = 0) => { const R = trunkRings(grow); let i = 0; while (i < R.length - 2 && (y - R[i + 1][1]) * (R[1][1] - R[0][1]) > 0) i++; const a = R[i], b = R[i + 1], u = min(1, max(0, (y - a[1]) / (b[1] - a[1]))), q = [2, 3, 4].map((k) => a[k] + (b[k] - a[k]) * u); return q[0] + q[2] * Math.sqrt(max(0.05, 1 - (x / q[1]) ** 2)); };
 const boots = (m, i, high = true) => { // soft riding boots with a turned-up toe
   const BOOT = of('boot', 'leather'), N = B.shinL + i, foot = B.footL + i;
   if (high) m.round([[0, 3, 0, 5.2, 5.8], [0, 4, 0, 5.6, 6.2], [0, 9, -1, 5.2, 5.9], [0, 15, -0.4, 4.0, 4.6], [0, 20, 0, 3.6, 4.2]], 12, BOOT, N);
@@ -44,7 +46,7 @@ function coat() {
   });
   m.round(trunkRings(0.9), 20, COAT, B.chest, { cap: true }); skirt(m, 31, 19.5, COAT, { pleats: 8, top: 11.8 }); is.hem = 31;
   small(() => { // the crossing edge, the collar, and a band round the hem
-    m.pipe([[5.8, 33, 5.6, 1.3, 0.8], [4, 27, 10.2, 1.4, 0.7], [-1, 19, 12.4, 1.4, 0.7], [-6.4, 11, 10.8, 1.3, 0.7], [-10, 6, 7.4, 1.1, 0.7]], 6, TRIM, B.chest).pipe([[-5.8, 33, 5.6, 1.3, 0.8], [-3.6, 28, 10, 1.3, 0.7], [-0.4, 23, 11.8, 1.1, 0.7]], 6, TRIM, B.chest).round([[0, 32.6, 0, 8.8, 7.2], [0, 34.4, 0, 7.4, 6.8], [0, 35.4, 0, 6.2, 6.0]], 14, TRIM, B.chest);
+    const lie = ([x, y], w) => [x, y, onBreast(x, y, 0.9) + 0.25, w, 0.55]; m.pipe(span(9, (u) => lie([6.4 - 15.6 * u, 32.6 - 25 * u], 1.4)), 6, TRIM, B.chest).pipe(span(5, (u) => lie([-6.4 + 6.4 * u, 32.6 - 10.4 * u], 1.3)), 6, TRIM, B.chest).round([[0, 32.6, 0, 8.8, 7.2], [0, 34.4, 0, 7.4, 6.8], [0, 35.4, 0, 6.2, 6.0]], 14, TRIM, B.chest);
     const n = faces(36); m.skin([28.4, 31.4].map((y, r) => Array.from({ length: n }, (_, k) => { const a = ((k + 0.5) / n) * PI * 2, w = (r ? 19.9 : 19.3) * (1 + 0.066 * cos(a * 8)); return [cos(a) * w, -y, sin(a) * w * 0.82]; })), TRIM, B.skirt);
   });
   sash(m); return pack(m);
@@ -174,13 +176,13 @@ const HORSES = {
     const rows = [[27, 85, 17.2, 7, 52, 2.6], [16, 84, 18.0, 6, 47, 3], [0, 84, 18.4, 6, 46, 3.2], [-18, 84.6, 18.4, 7, 47, 3], [-34, 86, 18.4, 8, 54, 2.6]]; shell(m, rows, C, J);
     small(() => { for (const s of [-1, 1]) { const low = rows.map(([z, y, w, , l, f]) => [s * (w + f + 0.35), l, z]); m.pipe(low.map((p) => [...p, 0.5, 1.5]), 6, EDGE, J, { cap: true, foot: true }); for (const e of [0, 4]) { const [z, y, w, , l, f] = rows[e]; m.pipe([[s * (w + 0.4), y - 4, z, 1.3, 0.5], [s * (w + f + 0.5), l, z, 1.3, 0.5]], 6, EDGE, J); } } });
     shell(m, [[16, 91, 11, 5, 80, 6], [0, 88.6, 12, 4, 72, 6.6], [-15, 91, 12, 5, 80, 6]], of('leather', 'leather'), J);
-    m.pipe([[-8, 92, 17, 2, 2.6], [-4, 101, 20, 2, 2.4], [0, 106, 21.4, 2.4, 2.4], [4, 101, 20, 2, 2.4], [8, 92, 17, 2, 2.6]], 8, GOLD, J, { cap: true, foot: true }).pipe([[-11, 92, -16, 2, 2.6], [-7, 99, -20, 2, 2.6], [0, 102, -21, 2.2, 2.6], [7, 99, -20, 2, 2.6], [11, 92, -16, 2, 2.6]], 8, GOLD, J, { cap: true, foot: true });
+    m.pipe([[0, 87, 14.6, 10.6, 1.3], [0, 94, 16.8, 9, 1.5], [0, 99.6, 18.6, 6.2, 1.5], [0, 103, 19.8, 2.6, 1.3], [0, 104, 20.2, 0.6, 0.5]], 12, GOLD, J, { cap: true }).pipe([[0, 87, -15, 12.6, 1.4], [0, 93, -17.4, 11.4, 1.6], [0, 97.4, -19.2, 7.4, 1.5], [0, 98.8, -19.8, 3, 0.8]], 12, GOLD, J, { cap: true });
     small(() => { for (const s of [-1, 1]) {
       m.pipe([[s * 18, 82, 2, 0.7], [s * 21.8, 66, 10, 0.7], [s * 21.4, 50, 15, 0.7]], 4, STRAP, J).pipe([[s * 21.2, 49, 9, 3.4, 0.7], [s * 21.2, 49, 20, 3.4, 0.7]], 6, GOLD, J, { cap: true, foot: true });
       m.pipe([[s * 16.6, 76, 27, 0.7, 1.6], [s * 16.4, 70, 42, 0.7, 1.6], [s * 9, 66, 54, 0.8, 1.6], [0, 64, 57, 0.8, 1.6]], 5, STRAP, J).pipe([[s * 17.2, 80, -34, 0.7, 1.4], [s * 15.6, 77, -48, 0.7, 1.4], [0.1 * s, 80, -61, 0.7, 1.4]], 5, STRAP, J);
       for (const [x, y, z] of [[17.2, 72, 37], [11.6, 67.4, 52.4], [17, 78.6, -42]]) m.pipe([[s * x, y, z, 2.4], [s * (x + 1.4), y, z + 0.4, 1.4]], 8, GOLD, J, { cap: true });
-    } const TAS = of('tassel', 'hair'); m.pipe([[0, 65, 57, 1.0], [0, 60, 59.4, 3.4], [0, 50, 60, 4.2, 3.8], [0, 40, 59, 1.4]], 8, TAS, J, { cap: true }).pipe([[0, 66, 57, 2.0], [0, 62, 59, 2.4]], 8, GOLD, J, { cap: true });
-      m.pipe([[0, 14, 24, 1.0], [0, 8, 27, 3.2], [0, -4, 29, 3.6, 3.2], [0, -14, 28, 1.0]], 8, TAS, B.neck, { cap: true }).pipe([[-7.6, 24, 16, 0.7, 1.2], [-6.8, 16, 22, 0.7, 1.2], [0, 13, 25, 0.8, 1.2], [6.8, 16, 22, 0.7, 1.2], [7.6, 24, 16, 0.7, 1.2]], 5, STRAP, B.neck); });
+    } const TAS = of('tassel', 'hair'); m.pipe([[0, 65, 57, 1.0], [0, 61, 58.8, 2.4], [0, 52, 59.6, 2.8, 2.4], [0, 43, 58.8, 0.6]], 8, TAS, J, { cap: true }).pipe([[0, 66, 57, 2.0], [0, 62, 59, 2.4]], 8, GOLD, J, { cap: true });
+      m.pipe([[0, 9, 9.6, 10.0, 17.6], [0, 11.2, 11.4, 9.8, 17.2]], 14, STRAP, B.neck).pipe([[0, 0, 25.4, 1.0], [0, -3, 26.8, 2.0], [0, -5, 27.4, 1.4]], 8, GOLD, B.neck, { cap: true }).pipe([[0, -4, 27.2, 1.2], [0, -8, 28.6, 2.4], [0, -18, 30, 2.8, 2.4], [0, -27, 29.4, 0.6]], 8, TAS, B.neck, { cap: true }); });
     return pack(m);
   },
   // Armour for a horse: plates laced in rows over breast, flank and neck, and a gilded plate on the brow with a plume.
@@ -213,7 +215,7 @@ const ELEPHANTS = {
     }
     m.round((is.plain ? [0, 0.3, 0.62, 1] : span(14, (u) => u)).map((u) => [0, u * 118, 0, 14.5 * (1 - u) ** 1.15 + 3.4, 13.2 * (1 - u) ** 1.15 + 3.2]), 14, HIDE, B.trunk, { cap: true });
     for (let i = 0; i < 4; i++) { const U = B.legA + i, L = B.lowA + i;
-      m.round(i < 2 ? [[0, -16, 0, 9, 16], [0, 2, 0, 15, 20], [0, 22, 0, 14.6, 17], [0, 40, 0, 12.6, 14], [0, 52, 0, 12.2, 13.4]] : [[0, -24, 0, 10, 20], [0, -4, 0, 17, 26], [0, 20, 0, 16, 20], [0, 40, 0, 12.8, 14.6], [0, 52, 0, 12, 13.2]], 14, HIDE, U);
+      m.round(i < 2 ? [[0, -16, 0, 9, 16], [0, 2, 0, 15, 20], [0, 22, 0, 14.6, 17], [0, 40, 0, 12.6, 14], [0, 50, 0, 12.4, 13.6], [0, 57, 0, 9.6, 10.6], [0, 60.4, 0, 4, 4.4]] : [[0, -24, 0, 10, 20], [0, -4, 0, 17, 26], [0, 20, 0, 16, 20], [0, 40, 0, 12.8, 14.6], [0, 50, 0, 12.2, 13.4], [0, 57, 0, 9.4, 10.4], [0, 60.4, 0, 4, 4.4]], 14, HIDE, U, { cap: true });
       m.round([[0, -4, 0, 12.4, 13.6], [0, 6, 0, 12.6, 14], [0, 22, 0, 11.4, 12.4], [0, 38, 0, 12.8, 13.8], [0, 49, 0.6, 14.4, 15.6], [0, 53, 0.8, 14, 15.2]], 14, HIDE, L, { cap: true }); small(() => { for (const x of [-9, -3, 3, 9]) m.pipe([[x, 45, 13 - Math.abs(x) * 0.36, 2.8, 2.6], [x * 1.04, 51, 15.4 - Math.abs(x) * 0.4, 3.0, 1.6]], 6, IVORY, L, { cap: true, foot: true }); }); }
     m.skin(span(is.plain ? 3 : 7, (u) => Array.from({ length: 6 }, (_, k) => { const a = (k / 6) * PI * 2, r = u > 0.86 ? 3.4 * (1 - u) / 0.14 + 0.4 : 2.6 - 1.4 * u; return [cos(a) * r, u, sin(a) * r]; })), HIDE, B.tail);
     return pack(m);
@@ -225,7 +227,7 @@ const ELEPHANTS = {
     for (const s of [-1, 1]) { const low = rows.map(([z, , w, , l, f]) => [s * (w + f + 0.6), l, z]); m.pipe(low.map((p) => [...p, 0.8, 4.2]), 6, EDGE, J, { cap: true, foot: true }); small(() => { for (let k = 0; k < 9; k++) { const u = k / 8 * 5, i = min(4, Math.floor(u)), f = u - i, a = low[i], b = low[i + 1], p = [0, 1, 2].map((q) => a[q] + (b[q] - a[q]) * f); m.pipe([[p[0], p[1] - 3.4, p[2], 0.8], [p[0], p[1] - 6, p[2], 2.6], [p[0], p[1] - 10, p[2], 3.2], [p[0], p[1] - 10.4, p[2], 2.2]], 8, GOLD, J, { cap: true }); } }); }
     m.pipe([[0, 176, 24, 20, 3], [0, 179, 16, 27, 5.6], [0, 179, -44, 27, 5.6], [0, 176, -52, 20, 3]], 14, EDGE, B.body, { cap: true, foot: true }); small(() => { for (const z of [10, -14, -38]) m.pipe([[-49, 118, z, 1.2], [-44, 150, z, 1.2], [-28, 176, z, 1.2], [0, 185.6, z, 1.2], [28, 176, z, 1.2], [44, 150, z, 1.2], [49, 118, z, 1.2]], 5, of('white', 'thin'), B.body); });
     // On the brow a cloth and a plate, and a necklace of bells.
-    m.pipe([[0, 44, 26, 15, 1.4], [0, 30, 41, 17, 1.4], [0, 14, 48.6, 13, 1.4], [0, -2, 55.6, 6, 1.4]], 8, C, B.neck, { cap: true, foot: true }); small(() => { m.pipe([[0, 32, 41.4, 8, 1.2], [0, 22, 46.8, 9, 1.2], [0, 10, 51.6, 4, 1.2]], 8, GOLD, B.neck, { cap: true, foot: true }); for (let k = 0; k <= 8; k++) { const a = PI * (k / 8), x = cos(a) * 36, y = 122 - sin(a) * 36; m.pipe([[x, y + 3, 64 + sin(a) * 6, 0.8], [x, y, 64 + sin(a) * 6, 2.8], [x, y - 4, 64 + sin(a) * 6, 3.4]], 7, GOLD, B.body, { cap: true }); } });
+    m.pipe([[0, 46.5, 27, 15, 1.4], [0, 35.5, 40, 17, 1.4], [0, 21, 50.4, 13, 1.4], [0, 5.4, 58.6, 6, 1.4]], 8, C, B.neck, { cap: true, foot: true }); small(() => { m.pipe([[0, 34.6, 42.6, 8, 1.2], [0, 24.6, 49.8, 9, 1.2], [0, 12, 57, 4, 1.2]], 8, GOLD, B.neck, { cap: true, foot: true }); m.pipe(span(16, (u) => { const a = PI * (u * 1.3 - 0.15); return [cos(a) * 35, 126 - sin(a) * 37, 64 + sin(a) * 6, 1.7, 1.7]; }), 6, EDGE, B.body); for (let k = 0; k <= 8; k++) { const a = PI * (k / 8), x = cos(a) * 35.6, y = 122 - sin(a) * 37; m.pipe([[x, y + 3, 64 + sin(a) * 6, 0.8], [x, y, 64 + sin(a) * 6, 2.8], [x, y - 4, 64 + sin(a) * 6, 3.4]], 7, GOLD, B.body, { cap: true }); } });
     return pack(m);
   },
   // The Sultan's seat: a railed floor, four posts and a gold canopy with a fringe.

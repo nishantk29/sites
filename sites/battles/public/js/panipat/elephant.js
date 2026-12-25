@@ -6,7 +6,7 @@ import { BONE as B, vec } from '../engine/bones.js';
 export const ELEPHANT = {
   neck: [0, 138, 66], trunk: [0, -12, 46], ear: [23, 10, 8], front: [24, 100, 44], hind: [23, 98, -56], upper: 50, lower: 46, step: 32,
   // The mahout on the neck, a man behind him, another behind that; or a lord sitting in the seat under his canopy.
-  sits: 'float seat = i6.y; hipY = seat > 3.5 ? 190.0 : seat > 2.5 ? 186.0 : seat > 1.5 ? 188.0 : 172.0; fL = seat > 3.5 ? vec3(11, hipY - 3.0, 20) : vec3(seat > 1.5 ? 27 : 24, hipY - 34.0, seat > 1.5 ? 12 : 20);',
+  sits: 'float seat = i6.y; hipY = seat > 3.5 ? 190.0 : seat > 2.5 ? 186.0 : seat > 1.5 ? 188.0 : 172.0; fL = seat > 3.5 ? vec3(11, hipY - 3.0, 20) : vec3(seat > 1.5 ? 27 : 33, hipY - 34.0, seat > 1.5 ? 12 : 6);',
   along: 'p.z += i6.y > 3.5 ? -10.0 : i6.y > 2.5 ? -40.0 : i6.y > 1.5 ? 2.0 : 58.0;',
   fallen: [60, 30, 0],
 };

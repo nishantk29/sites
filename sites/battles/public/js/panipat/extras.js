@@ -25,7 +25,7 @@ export function company(add, t, clock, babur) {
   }
   if (babur) { // everything about Babur keeps with him
     const x = along(babur.x, t), z = along(babur.z, t), yaw = along(babur.yaw, t), r = (yaw * Math.PI) / 180, beside = (right, back) => [x + Math.cos(r) * right - Math.sin(r) * back, z + Math.sin(r) * right + Math.cos(r) * back], more = { phase: along(babur.dist, t) / 3.6 + 0.4, stride: ramp(along(babur.speed, t), 0.06, 0.76), c: P.ride };
-    let [a, b] = beside(1.25, 1.1); put('archer', 3, a, b, yaw, { ...more, tool: TOOL.parasol, a: P.shade, b: P.shade, w: 1 });
+    let [a, b] = beside(1.25, 1.1); put('archer', 0, a, b, yaw, { ...more, tool: TOOL.parasol, a: P.shade, b: P.shade, w: 1 });
     [a, b] = beside(-2.6, 2.6); const beat = (t * 1.6) % 1, k = 0.5 + 0.5 * Math.sin(beat * Math.PI * 2), loud = ramp(t, 10, 12) * (1 - ramp(t, 84, 88)); put('drummer', 0, a, b, yaw - 8, { ...more, phase: more.phase + 0.3, tool: TOOL.stick, a: P.drumA, b: P.drumB, k, w: loud });
     [a, b] = beside(3.4, 2.9); put('drummer', 0, a, b, yaw + 8, { ...more, phase: more.phase + 0.6, tool: TOOL.stick, a: P.drumB, b: P.drumA, k, w: loud });
   }
@@ -39,18 +39,18 @@ export const STANDARDS = { centre: [[0.42, 'tail'], [0.62, 'tail'], [0.2, 'flag'
 /** The bearer nearest that place who lives longest. */
 export const bearersOf = (unit) => (STANDARDS[unit.id] ?? []).map(([u]) => unit.figures.reduce((best, f, i) => { const q = Math.abs(f.u - u) + f.v * 0.3 + (f.falls === Infinity ? 0 : 2); return q < best[0] ? [q, i] : best; }, [99, 0])[1]);
 
-const SMOKE = [0.93, 0.89, 0.88], PALE = [0.97, 0.94, 0.92], WIND = 0.55; // a light air from the west
+const SMOKE = [0.90, 0.84, 0.86], PALE = [0.96, 0.92, 0.88], WIND = 0.55; // a light air from the west
 export function smoke(put, near, t, screens) {
   for (const g of GUNS) for (const shot of SHOTS[g.who]) {
     const age = t - shot - g.late; if (age < 0 || age > 11) continue; const y = 1.1, z = g.z + 1.5;
     if (age < 0.16) put('flash', g.x, y, z, 1.0, 0, 0, 0.5);
     if (age < 0.5) put('ball', g.x, y + age * 2, z + age * 46, 1);
-    for (let k = 0; k < 7; k++) { const q = Math.max(0, age - k * 0.03), out = (1 - Math.exp(-q * 1.5)) * (0.8 + k * 0.62), size = (0.35 + 0.95 * (1 - Math.exp(-q * 1.1))) * (0.75 + 0.5 * Math.sin(k * 2.3 + g.i) ** 2), x = g.x + Math.sin(k * 2.6 + shot) * 0.35 * (1 + q * 0.5) + WIND * q, h = y - 0.4 + 0.16 * q + Math.cos(k * 1.7) * 0.2; if (near(x, h + 0.5, z + out, 1.6)) put('puff', x, Math.max(-0.1, h), z + out, size, k * 1.3 + q * 0.12, 0, k * 0.37 + shot, 1, k % 2 ? SMOKE : PALE, clamp((age - 2.5 - k * 0.5) / 6.5)); }
+    for (let k = 0; k < 7; k++) { const q = Math.max(0, age - k * 0.03), out = (1 - Math.exp(-q * 1.5)) * (0.8 + k * 0.62), size = (0.35 + 0.95 * (1 - Math.exp(-q * 1.1))) * (0.75 + 0.5 * Math.sin(k * 2.3 + g.i) ** 2), x = g.x + Math.sin(k * 2.6 + shot) * 0.35 * (1 + q * 0.5) + WIND * q, h = y - 0.4 + 0.16 * q + Math.cos(k * 1.7) * 0.2; const w = near(x, h + 0.5, z + out, 1.6); if (w) put('puff', x, Math.max(-0.1, h), z + out, size, k * 1.3 + q * 0.12, 0, k * 0.37 + shot, 1, k % 2 ? SMOKE : PALE, clamp((age - 2.5 - k * 0.5) / 6.5), w < 26); }
   }
-  for (const [i, x, z] of screens) { const s = lastShot(t, i); if (s === null) continue; const age = t - s; if (age > 4 || !near(x, 2, z + 2, 2)) continue; if (age < 0.12) put('flash', x + 0.06, 1.98, z + 2.15, 0.42, 0, 0, 0.5); for (let k = 0; k < 3; k++) { const q = age, out = 0.25 + (1 - Math.exp(-q * 2)) * (0.45 + k * 0.45); put('puff', x + 0.06 + WIND * q * 0.8 + Math.sin(k * 3 + i) * 0.12, 1.75 + 0.14 * q, z + 2.1 + out, 0.16 + 0.34 * (1 - Math.exp(-q * 1.6)), k * 2 + i, 0, k * 0.3 + i * 0.1, 1, k % 2 ? SMOKE : PALE, clamp((age - 1 - k * 0.3) / 2.6)); } }
+  for (const [i, x, z] of screens) { const s = lastShot(t, i); if (s === null) continue; const age = t - s; if (age > 4 || !near(x, 2, z + 2, 2)) continue; if (age < 0.12) put('flash', x + 0.06, 1.98, z + 2.15, 0.42, 0, 0, 0.5); for (let k = 0; k < 3; k++) { const q = age, out = 0.25 + (1 - Math.exp(-q * 2)) * (0.45 + k * 0.45); put('puff', x + 0.06 + WIND * q * 0.8 + Math.sin(k * 3 + i) * 0.12, 1.75 + 0.14 * q, z + 2.1 + out, 0.16 + 0.34 * (1 - Math.exp(-q * 1.6)), k * 2 + i, 0, k * 0.3 + i * 0.1, 1, k % 2 ? SMOKE : PALE, clamp((age - 1 - k * 0.3) / 2.6), false); } }
 }
-const DUST = [0.93, 0.80, 0.62];
+const DUST = [0.95, 0.82, 0.64];
 /** Dust behind a horse at the gallop, in small curled clouds. */
 export function dust(put, m, seed) {
-  const r = (m.yaw * Math.PI) / 180, k = m.gallop; for (let i = 0; i < 3; i++) { const c = (m.phase * 0.55 + seed + i / 3) % 1, back = 1.5 + c * 3.2, side = Math.sin(seed * 40 + i * 2.1 + Math.floor(m.phase * 0.55 + seed + i / 3) * 1.7) * 0.6; put('puff', m.x - Math.sin(r) * back + Math.cos(r) * side, -0.12 + c * 0.25, m.z + Math.cos(r) * back + Math.sin(r) * side, (0.16 + 0.42 * Math.sqrt(c)) * k, seed * 30 + i, 0, seed + i * 0.3, 0.8, DUST, clamp(c * 1.25 - 0.3)); }
+  const r = (m.yaw * Math.PI) / 180, k = m.gallop; for (let i = 0; i < 3; i++) { const c = (m.phase * 0.55 + seed + i / 3) % 1, back = 1.5 + c * 3.2, side = Math.sin(seed * 40 + i * 2.1 + Math.floor(m.phase * 0.55 + seed + i / 3) * 1.7) * 0.6; put('dust', m.x - Math.sin(r) * back + Math.cos(r) * side, -0.16 + c * 0.2, m.z + Math.cos(r) * back + Math.sin(r) * side, (0.22 + 0.62 * Math.sqrt(c)) * k, seed * 30 + i, 0, seed + i * 0.3, 0.7, DUST, clamp(c * 1.25 - 0.3), false); }
 }

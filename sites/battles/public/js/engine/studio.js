@@ -75,7 +75,7 @@ export function studio(canvas, { carve, carved, shape }) {
   const cut = (name, g) => { const all = meshes.get(name) ?? []; if (!all[g]) { all[g] = load(carve(name, GRAINS[g]), PIN); meshes.set(name, all); } return all[g]; };
   const bin = (name, rig) => {
     const key = name + '+'.repeat(rig); let b = bins.get(key);
-    if (!b) { cut(name, 3); b = { name, rig, lists: GRAINS.map(() => ({ data: new Float32Array(FIGURE * 16), n: 0, buffer: gl.createBuffer(), vaos: [] })) }; bins.set(key, b); }
+    if (!b) { cut(name, 3); b = { name, rig, lists: [...GRAINS, ...GRAINS].map(() => ({ data: new Float32Array(FIGURE * 16), n: 0, buffer: gl.createBuffer(), vaos: [] })) }; bins.set(key, b); }
     return b;
   };
   const vaoOf = (b, list, g) => (list.vaos[g] ??= dress(part(b.name, g), BODY, list.buffer, FIGURE));
@@ -89,9 +89,9 @@ export function studio(canvas, { carve, carved, shape }) {
     if (shown) self.onchange?.(); more();
   };
   const more = () => { if (!busy && (soon.size || later.length)) { busy = true; quiet(ahead); } };
-  /** One more figure's part, at this grain. `one` holds the figure's numbers. */
-  const send = (name, rig, g, one) => {
-    const list = bin(name, rig).lists[g]; if ((list.n + 1) * FIGURE > list.data.length) { const d = new Float32Array(list.data.length * 2); d.set(list.data); list.data = d; }
+  /** One more figure's part, at this grain. `one` holds the figure's numbers; `shades` is false for a part whose shadow nobody would miss. */
+  const send = (name, rig, g, one, shades = true) => {
+    const list = bin(name, rig).lists[shades ? g : g + GRAINS.length]; if ((list.n + 1) * FIGURE > list.data.length) { const d = new Float32Array(list.data.length * 2); d.set(list.data); list.data = d; }
     list.data.set(one, list.n++ * FIGURE);
   };
 
@@ -141,11 +141,11 @@ export function studio(canvas, { carve, carved, shape }) {
   /** What is drawn many times goes to the card. */
   function hand() {
     const give = (b, data) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW); }; full = [];
-    for (const b of bins.values()) b.lists.forEach((l, g) => { if (!l.n) return; give(l.buffer, l.data.subarray(0, l.n * FIGURE)); let use = g; while (use < 3 && !part(b.name, use)) use++; if (use > g) soon.set(b.name + g, [b.name, g]); full.push([b, l, use]); });
+    for (const b of bins.values()) b.lists.forEach((l, i) => { if (!l.n) return; give(l.buffer, l.data.subarray(0, l.n * FIGURE)); const g = i % GRAINS.length; let use = g; while (use < 3 && !part(b.name, use)) use++; if (use > g) soon.set(b.name + g, [b.name, g]); full.push([b, l, use, i < GRAINS.length]); });
     for (const k in things) { const b = things[k]; if (b.n) { give(b.buffer, b.data.subarray(0, b.n * PROP)); b.vao ??= dress(b.mesh, THING, b.buffer, PROP); } }
   }
   /** Everyone, one skeleton after another. `flat` is 1 for their shadows, which use the plainest carving. */
-  const everyone = (rigs, flat, weight) => rigs.forEach((q, rig) => { gl.useProgram(q.p); gl.uniform1f(q.at.uFlat, flat); if (!flat) gl.uniform1f(q.at.uWeight, weight); for (const [b, l, g] of full) if (b.rig === rig) { const use = flat ? 3 : g; gl.bindVertexArray(vaoOf(b, l, use)); gl.drawElementsInstanced(gl.TRIANGLES, part(b.name, use).count, gl.UNSIGNED_SHORT, 0, l.n); } });
+  const everyone = (rigs, flat, weight) => rigs.forEach((q, rig) => { gl.useProgram(q.p); gl.uniform1f(q.at.uFlat, flat); if (!flat) gl.uniform1f(q.at.uWeight, weight); for (const [b, l, g, shades] of full) if (b.rig === rig && (shades || !flat)) { const use = flat ? 3 : g; gl.bindVertexArray(vaoOf(b, l, use)); gl.drawElementsInstanced(gl.TRIANGLES, part(b.name, use).count, gl.UNSIGNED_SHORT, 0, l.n); } });
   /** Every thing. `weights` says how strongly each is outlined, `unshaded` which throw no shadow. */
   const everything = (prop, flat, weights, unshaded) => { gl.useProgram(prop.p); gl.uniform1f(prop.at.uFlat, flat); for (const k in things) { const b = things[k]; if (!b.n || (flat && unshaded.has(k))) continue; if (!flat) gl.uniform1f(prop.at.uWeight, weights[k.replace('-', '')] ?? 0.75); gl.bindVertexArray(b.vao); gl.drawElementsInstanced(gl.TRIANGLES, b.mesh.count, gl.UNSIGNED_SHORT, 0, b.n); } };
   /** Shadows are drawn inside this: each spot is darkened once, however many shadows cross it. */

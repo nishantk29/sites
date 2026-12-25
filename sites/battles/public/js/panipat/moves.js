@@ -77,15 +77,22 @@ const LOOSE = { matchlock: 0.25, gun: 0, sultan: 0, babur: 0, foot: 1.4, elephan
 const screens = cartLine(CARTS).filter((c) => c.kind === 'mantlet').map((c) => c.x);
 
 export const TICK = 0.25;
+// The way ridden through a unit's places: it passes each at its time without stopping there, unless it really does stand.
+function flow(keys, t, axis) {
+  let i = 0; while (i < keys.length - 2 && keys[i + 1].t <= t) i++;
+  const rise = (k) => (k < 0 || k > keys.length - 2 ? 0 : (keys[k + 1][axis] - keys[k][axis]) / (keys[k + 1].t - keys[k].t)), pace = (k) => { const a = rise(k - 1), b = rise(k); return a * b <= 0 ? 0 : (2 * a * b) / (a + b); };
+  const a = keys[i], b = keys[i + 1], long = b.t - a.t, u = clamp((t - a.t) / long), w = u * u * (3 - 2 * u); return a[axis] + (b[axis] - a[axis]) * w + long * u * (1 - u) * (pace(i) * (1 - u) - pace(i + 1) * u);
+}
 /** The path of every figure of a unit, once and for all: place, heading, ground covered and speed, four times a second. */
 export function pathsOf(unit, duration) {
   const n = round(duration / TICK) + 1, count = unit.figures.length, spots = [], b = [0, 0], crowd = unit.side === 'lodi';
-  for (let i = 0; i < n; i++) { const t = i * TICK, q = poseAt(unit.keys, t), a = front(unit, t); q.side = abs(sin(a / DEG)) ** 2; q.t = t; q.c = cos((a) / DEG); q.s = sin((a) / DEG); q.front = a; spots.push(q); }
+  for (let i = 0; i < n; i++) { const t = i * TICK, q = poseAt(unit.keys, t), a = front(unit, t); if (rides(unit.kind)) { q.x = flow(unit.keys, t, 'x'); q.z = flow(unit.keys, t, 'z'); } q.side = abs(sin(a / DEG)) ** 2; q.t = t; q.c = cos((a) / DEG); q.s = sin((a) / DEG); q.front = a; spots.push(q); }
   return unit.figures.map((f, i) => {
     const x = new Float32Array(n), z = new Float32Array(n), yaw = new Float32Array(n), dist = new Float32Array(n), speed = new Float32Array(n), loose = LOOSE[unit.kind] ?? (crowd ? 0.5 : 0.6), lag = lagOf(f) * 0.2;
     for (let k = 0; k < n; k++) {
       const q = spots[max(0, k - round(lag / TICK))]; berth(unit, i, q, q.t, b); const r = loose * (1 + q.wild * 0.6), X = b[0] + f.jx * r, Z = b[1] + f.jz * r;
       x[k] = q.x + X * q.c - Z * q.s; z[k] = q.z + X * q.s + Z * q.c;
+      if (unit.kind === 'afghan' && q.t > 78) { const dx = x[k] + 3, dz = z[k] - 24, d = hypot(dx, dz) + 0.01, r = 8.5 * ramp(q.t, 79, 87), far = Math.sqrt(d * d + r * r) / d; x[k] = -3 + dx * far; z[k] = 24 + dz * far; } // the living draw away from where the Sultan fell
       if (unit.kind === 'matchlock') { x[k] = screens[round((i / (count - 1)) * (screens.length - 1))] + (i % 2 ? 0.55 : -0.5); z[k] = CARTS.z - 2.35 - (i % 3) * 0.18; }
     }
     let now = spots[0].front + (unit.side === 'babur' ? 0 : 0);

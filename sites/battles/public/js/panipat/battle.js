@@ -9,7 +9,7 @@ export const DURATION = 100;
 
 export const CHAPTERS = [
   { t: 0, title: 'A wall of carts', text: 'Babur has waited here for a week. The town of Panipat guards his right. In front, about 700 carts are tied together with rawhide ropes, with wooden screens between them for the men with matchlock guns, and gaps wide enough for a hundred horsemen to ride out. A ditch and cut branches guard his left.', focus: ['matchlocks', 'centre', 'right', 'left', 'flankRight', 'flankLeft'] },
-  { t: 12, title: 'The Sultan comes on', text: 'At first light Sultan Ibrahim’s army is seen advancing fast, elephants with it, leaning towards Babur’s right. Babur sends his reserve to strengthen that side.', focus: ['elephants', 'lodiCentre', 'lodiLeft', 'lodiRight', 'lodiFoot', 'reserve'] },
+  { t: 12, title: 'The Sultan comes on', text: 'At first light Sultan Ibrahim’s army is seen advancing fast, elephants with it, leaning towards Babur’s right. Babur sends his reserve to strengthen that side.', focus: ['babur', 'elephants', 'lodiCentre', 'lodiLeft', 'lodiRight', 'lodiFoot', 'reserve'] },
   { t: 28, title: 'The halt', text: 'Close to the carts the front of the Sultan’s army pulls up. Babur writes that it seemed unsure whether to stand or go on. The ranks behind keep coming, and the army begins to crowd together.', focus: ['elephants', 'lodiCentre', 'matchlocks', 'aliQuli', 'mustafa'] },
   { t: 42, title: 'Round both ends', text: 'Babur’s two flanking parties ride round the ends of the Sultan’s army and shoot arrows into its rear. His wings move out and attack. On the left, a troop with an elephant is driven back by arrows.', focus: ['flankRight', 'flankLeft', 'right', 'left', 'elephants'] },
   { t: 58, title: 'Guns and arrows', text: 'Master Ali Quli fires from in front of the centre and Mustafa from the carts on its left. Arrows come from every side. The Sultan’s wings are pushed in on his centre until, Babur says, his men can neither go forward nor get away.', focus: ['aliQuli', 'mustafa', 'flankRight', 'flankLeft', 'lodiCentre'] },
@@ -20,7 +20,7 @@ export const CHAPTERS = [
 // The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
-  from: 34, to: 76, scale: '100',
+  from: 63, to: 76, scale: '100',
   says: 'You see this from above. Men with room to move are round drops of glass. In the crowd they press each other into small dark cells.',
 };
 
@@ -49,7 +49,7 @@ export const UNITS = [
     { t: 0, x: -5, z: -40, w: 10, d: 4 }, { t: 14 }, { t: 24, x: -27, z: -34 }, { t: 42 }, { t: 52, x: -31, z: -24 }, { t: 62, x: -37, z: -12, w: 8, d: 6 },
     { t: 74, x: -36, z: -4 }, { t: 100 } ] },
   { id: 'flankRight', side: 'babur', kind: 'archer', figures: 12, label: 'Flanking party', tag: [-5, -5], keys: [
-    { t: 0, x: -38, z: -22, w: 5, d: 9 }, { t: 40 }, { t: 46, x: -39, z: -4, wild: 0.3 }, { t: 52, x: -50, z: 14 }, { t: 58, x: -46, z: 34 },
+    { t: 0, x: -38, z: -22, w: 5, d: 9 }, { t: 40 }, { t: 46, x: -46, z: -5, wild: 0.3 }, { t: 52, x: -53, z: 14 }, { t: 58, x: -46, z: 34 },
     { t: 65, x: -24, z: 45, w: 16, d: 4 }, { t: 76, x: -18, z: 44, alive: 0.96 }, { t: 88, x: -14, z: 48, w: 12, d: 5 }, { t: 100, z: 50 } ] },
   { id: 'flankLeft', side: 'babur', kind: 'archer', figures: 12, label: 'Flanking party', tag: [5, -5], keys: [
     { t: 0, x: 39, z: -22, w: 5, d: 9 }, { t: 40 }, { t: 46, x: 39, z: -4, wild: 0.3 }, { t: 52, x: 50, z: 14 }, { t: 58, x: 46, z: 34 },

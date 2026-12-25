@@ -18,7 +18,7 @@ import * as G from './gouache.js';
 
 const rad = Math.PI / 180, { max, min, hypot, sin, cos, floor } = Math, BOX = { x: 78, north: -58, south: 78 };
 const GEAR = { [TOOL.lance]: ['lance'], [TOOL.bow]: ['bow'], [TOOL.drawn]: ['bow', 'arrow'], [TOOL.spear]: ['spear'], [TOOL.matchlock]: ['matchlock'], [TOOL.sabre]: ['sabre'], [TOOL.linstock]: ['linstock'], [TOOL.goad]: ['goad'], [TOOL.parasol]: ['parasol'], [TOOL.ramrod]: ['ramrod'], [TOOL.stick]: ['stick'] };
-const NONE = [1, 1, 1], WEIGHT = { tree: 0.6, cypress: 0.6, flag: 0.85, puff: 0.8, town: 0.9 }, NO_SHADE = new Set(['tree', 'tree-', 'cypress', 'cypress-', 'puff', 'puff-', 'flash', 'kite', 'rope']);
+const NONE = [1, 1, 1], WEIGHT = { tree: 0.6, cypress: 0.6, flag: 0.85, puff: 0.8, dust: 0.25, town: 0.9 }, NO_SHADE = new Set(['tree', 'tree-', 'cypress', 'cypress-', 'puff', 'puff-', 'dust', 'dust-', 'flash', 'kite', 'rope']);
 
 export function create(canvas, army) {
   const shop = studio(canvas, { carve, carved: CARVED, shape }); if (!shop) return null;
@@ -48,24 +48,25 @@ export function create(canvas, army) {
   /** One figure in all its parts. `part`: 'horse' for a horse without its man, 'man' for a man thrown from his. */
   function add(kind, pick, p, size = 1, seed = 0.5, shown = 1, tone = 1, part = '') {
     shown *= p.shown; if (shown <= 0.02) return; const big = towers(kind), rig = big ? 2 : horsed(kind) && part !== 'man' ? 1 : 0, w = near(p.x, big ? 3 : 1.6, p.z, big ? 7 : rig ? 3.6 : 2.6); if (!w || w < (big ? 5 : rig ? 3.4 : 2.5)) return;
-    const g = grainFor((MAN * 100 * tallness * 1.74) / w), look = LOOKS[kind][pick % LOOKS[kind].length], d = one;
+    const g = grainFor((MAN * 100 * tallness * (small ? 1.2 : 1.45)) / w), look = LOOKS[kind][pick % LOOKS[kind].length], d = one;
     d[0] = p.x; d[1] = 0; d[2] = p.z; d[3] = MAN * size; d[4] = p.yaw * rad; d[5] = rig ? p.roll : p.tilt; d[6] = rig ? p.rear : 0; d[7] = rig ? 0 : p.sunk; d[8] = p.a; d[9] = p.b; d[10] = p.k; d[11] = p.c; d[12] = p.w; d[13] = p.phase; d[14] = p.stride; d[15] = seed;
     d[16] = ROW[kind] + (pick % LOOKS[kind].length); d[17] = p.tool; d[18] = rig === 2 ? 0.3 : 0.22; d[19] = p.faded; d[20] = tone; d[21] = shown; d[22] = p.turn; d[23] = p.gallop; d[24] = p.neck; d[25] = p.rider; d[26] = p.drop; d[27] = 0;
     if (big) return tower(kind, pick, p, g, seed);
-    if (rig) { send('horse', 1, g, one); send(look.bard ? 'bard' : 'saddle', 1, g, one); if (look.bard && g < 3) send('saddle', 1, g, one); if (!p.rider) return; if (kind === 'drummer') send('drums', 1, g, one); }
-    d[22] = p.turn; send(look.body, rig, g, one); send(`${look.head}Head`, rig, g, one); if (p.tool) for (const q of GEAR[p.tool]) send(q, rig, g, one);
-    const lancer = p.tool === TOOL.lance || p.tool === TOOL.sabre; if (lancer) send('shieldArm', rig, g, one);
-    if (g < 3) { if (kind === 'archer' || (p.tool === TOOL.bow || p.tool === TOOL.drawn)) send('quiver', rig, g, one); if (rig && look.body !== 'foot') send('scabbard', rig, g, one); if (kind === 'archer' && pick % 3 === 1) send('shieldBack', rig, g, one); if (p.stuck) send('stuck', rig, g, one); }
+    const shade = stood[1] > 14 || w < 42, sharp = shade && w < 22; // in a crowd far off nobody sees whose shadow is whose
+    if (rig) { send('horse', 1, g, one, shade); send(look.bard ? 'bard' : 'saddle', 1, g, one, false); if (look.bard && g < 3) send('saddle', 1, g, one, false); if (!p.rider) return; if (kind === 'drummer') send('drums', 1, g, one); }
+    d[22] = p.turn; send(look.body, rig, g, one, shade); send(`${look.head}Head`, rig, g, one, sharp); if (p.tool) for (const q of GEAR[p.tool]) send(q, rig, g, one, shade);
+    const lancer = p.tool === TOOL.lance || p.tool === TOOL.sabre; if (lancer) send('shieldArm', rig, g, one, sharp);
+    if (g < 3) { if (kind === 'archer' || (p.tool === TOOL.bow || p.tool === TOOL.drawn)) send('quiver', rig, g, one, false); if (rig && look.body !== 'foot') send('scabbard', rig, g, one, false); if (kind === 'archer' && pick % 3 === 1) send('shieldBack', rig, g, one, false); if (p.stuck) send('stuck', rig, g, one, false); }
   }
   // An elephant, its driver, and two men behind him; or the Sultan under his canopy.
   const crew = new Float32Array(FIGURE);
   function tower(kind, pick, p, g, seed) {
-    const d = one, up = p.rider > 0; send('elephant', 2, g, d); send('housing', 2, g, d); if (kind === 'sultan') send('canopy', 2, g, d); if (!up) return;
-    crew.set(d); crew[22] = 0.25 * sin(seed * 30); crew[25] = 1; crew[16] = ROW.elephant + (pick % LOOKS.elephant.length); send('foot', 2, g, crew); send('turbanHead', 2, g, crew); send('goad', 2, g, crew);
+    const d = one, up = p.rider > 0; send('elephant', 2, g, d); send('housing', 2, g, d, false); if (kind === 'sultan') send('canopy', 2, g, d); if (!up) return;
+    crew.set(d); crew[22] = 0.25 * sin(seed * 30); crew[25] = 1; crew[16] = ROW.elephant + (pick % LOOKS.elephant.length); send('foot', 2, g, crew, false); send('turbanHead', 2, g, crew, false); send('goad', 2, g, crew, false);
     if (kind === 'sultan') { crew.set(d); crew[25] = 4; crew[8] = crew[9] = crew[11] = POSE.rest; crew[17] = TOOL.sabre; crew[22] = 0.3 * sin(crew[13]); send('coat', 2, g, crew); send('sultanHead', 2, g, crew); if (g < 3) send('sabre', 2, g, crew); return; }
     for (const seat of [2, 3]) { const look = (pick + seat) % LOOKS.crew.length, l = LOOKS.crew[look], archer = seat === 3 && p.wild > 0.15, c = (p.beat + seat * 0.4) % 1; crew[25] = seat; crew[16] = ROW.crew + look; crew[22] = 0; crew[17] = archer ? (c < 0.62 ? TOOL.drawn : TOOL.bow) : TOOL.spear; crew[11] = POSE.ride;
       if (archer) { crew[8] = c < 0.62 ? POSE.nock : POSE.loosedA; crew[9] = c < 0.62 ? POSE.fullA : POSE.nock; crew[10] = c < 0.62 ? smooth(clamp((c - 0.2) / 0.28)) : ramp(c, 0.75, 1); crew[12] = 1; } else { crew[8] = POSE.level; crew[9] = POSE.thrust; crew[10] = c < 0.5 ? smooth(c * 2) : 1 - smooth(c * 2 - 1); crew[12] = ramp(p.wild, 0.1, 0.3); }
-      send(l.body, 2, g, crew); send(`${l.head}Head`, 2, g, crew); for (const q of GEAR[crew[17]]) send(q, 2, g, crew); }
+      send(l.body, 2, g, crew); send(`${l.head}Head`, 2, g, crew, false); for (const q of GEAR[crew[17]]) send(q, 2, g, crew, false); }
   }
 
   const screens = [];
@@ -77,7 +78,7 @@ export function create(canvas, army) {
         const w = paths[ui][i], at = min(t, f.falls), x = along(w.x, at), z = along(w.z, at), k = bearers[ui].indexOf(i); if (k < 0 && !near(x, 2, z, big ? 9 : 8)) return;
         figureMove(unit, i, paths[ui], t, clock, m); const pick = floor(f.luck * 997), size = (big ? 0.9 + 0.2 * f.luck : 0.95 + f.jz * 0.12), tone = 0.96 + f.jx * 0.10, dead = m.state === 'dead'; m.beat = (t / 2.6 + f.luck) % 1; if (big) m.wild = max(m.wild, ramp(t, 24, 30) * 0.4);
         if (unit.kind === 'matchlock' && !dead) screens.push([i, m.x, m.z]);
-        if (k >= 0 && !dead) { const [, what, colour] = STANDARDS[unit.id][k], r = m.yaw * rad, X = m.x + cos(r) * 0.62 + sin(r) * 0.15, Z = m.z + sin(r) * 0.62 - cos(r) * 0.15, lean = 0.05 * sin(m.phase * Math.PI * 2) * m.stride + 0.02 * sin(clock * 0.7 + ui); m.tool = TOOL.none; m.a = m.b = m.c = up ? POSE.shade : POSE.ease; m.turn = 0; if (near(X, 3, Z, 5)) { if (what === 'tail') put('tail', X, 0, Z, 1, ui, lean, k); else { put('staff', X, 0, Z, 1, 0.4 + ui, lean, 0); put('flag', X, 0, Z, 1, 0.35 + ui * 0.03, lean, ui * 0.37 + k * 0.21, 1, colour); } } }
+        if (k >= 0 && !dead) { const [, what, colour] = STANDARDS[unit.id][k], r = m.yaw * rad, X = m.x + cos(r) * 0.62 + sin(r) * 0.15, Z = m.z + sin(r) * 0.62 - cos(r) * 0.15, lean = 0.05 * sin(m.phase * Math.PI * 2) * m.stride + 0.02 * sin(clock * 0.7 + ui); m.tool = TOOL.none; m.a = m.b = m.c = up ? POSE.shade : POSE.ease; m.turn = 0; if (near(X, 3, Z, 5) > 5) { if (what === 'tail') put('tail', X, 0, Z, 1, ui, lean, k); else { put('staff', X, 0, Z, 1, 0.4 + ui, lean, 0); put('flag', X, 0, Z, 1, 0.35 + ui * 0.03, lean, ui * 0.37 + k * 0.21, 1, colour); } } }
         if (!dead) { add(unit.kind, pick, m, size, f.luck, 1, tone); if (up && m.gallop > 0.3 && near(m.x, 1, m.z, 5)) dust(put, m, f.luck); return; }
         if (!up) { add(unit.kind, pick, m, size, f.luck, 1, tone); return; }
         // A fallen rider lies where he was hit, thrown clear of his horse.
@@ -98,9 +99,9 @@ export function create(canvas, army) {
 
   // The day: the sun comes up on the left of Babur's line, in the east, and stands high in the south by noon.
   const day = { sun: [0, 1, 0], morn: 1 };
-  function hour(t) { const k = morningTo(t), a = 1.42 - 1.25 * k, up = 0.26 + 0.86 * k; day.morn = 1 - ramp(t, 10, 62); day.sun[0] = sin(a) * cos(up); day.sun[1] = sin(up); day.sun[2] = cos(a) * cos(up); }
+  function hour(t) { const k = morningTo(t), a = 1.42 - 1.25 * k, up = 0.16 + 0.96 * k; day.morn = 1 - ramp(t, 10, 62); day.sun[0] = sin(a) * cos(up); day.sun[1] = sin(up); day.sun[2] = cos(a) * cos(up); }
   // Names stand over the men's heads; a unit some way off is named above its own horizon.
-  function nameHeight(u, x, z) { const heads = towers(u.kind) ? 7.6 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 74 ? null : max(heads, stood[1] + far * 0.06); }
+  function nameHeight(u, x, z) { const heads = towers(u.kind) ? 7.6 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 74 ? null : max(heads, stood[1] + far * 0.13); }
 
   const scene = { draw, nameHeight }; shop.onchange = () => scene.onchange?.();
   function draw({ t, clock, viewProj, eye, cam }) {

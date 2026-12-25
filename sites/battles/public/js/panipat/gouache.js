@@ -1,7 +1,7 @@
 // The painting programs: a page of Akbar's painters, about 1590, seen from inside the picture. Flat opaque colour, modelled only
 // by a darker tone laid along the edges and fine strokes over it; patterned coats, gold leaf, pale ground sown with flowers. The
 // scene is laid down first (engine/brush.js says how); the last program goes round every shape with a fine dark line.
-import { HORSE, skeleton } from '../engine/bones.js';
+import { BONE, HORSE, skeleton } from '../engine/bones.js';
 import { FOLIAGE, HEAD, NOISE, OUT } from '../engine/brush.js';
 import { ELEPHANT } from './elephant.js';
 import { PATTERN, SLOTS, TOOL } from './figures.js';
@@ -54,16 +54,16 @@ export const SKY_F = `${HEAD}${NOISE}${DAY}
 in vec3 vRay; uniform float uClock; uniform sampler2D uClouds, uBand; ${OUT}
 void main() {
   vec3 d = normalize(vRay); float turn = atan(d.x, -d.z), up = asin(clamp(d.y, -1.0, 1.0)), px = fwidth(d.y) + 1e-5; vec3 c = skyAt(d);
-  // Thin level strokes; low in the east the sky is gold leaf, laid in squares.
+  // Thin level strokes; low in the east the sky is gold.
   float near = 0.5 + 0.5 * dot(normalize(d.xz + 1e-4), normalize(uSun.xz)); c *= 0.975 + 0.05 * noise(vec2(turn * 11.0 + up * 6.0, up * 150.0));
-  vec2 sq = vec2(turn * 13.0, up * 13.0); vec2 e = abs(fract(sq) - 0.5); float leaf = uMorn * smoothstep(0.34, 0.02, up) * smoothstep(0.45, 0.95, near); c = mix(c, vec3(0.99, 0.80, 0.36) * (0.93 + 0.12 * hash(floor(sq))) * (1.0 - 0.10 * smoothstep(0.47, 0.5, max(e.x, e.y))), leaf * 0.85);
+  float leaf = uMorn * smoothstep(0.34, 0.02, up) * smoothstep(0.45, 0.95, near); c = mix(c, vec3(0.99, 0.80, 0.36) * (0.96 + 0.08 * noise(vec2(turn * 40.0, up * 60.0))), leaf * 0.85);
   // The sun: a gold disc with a drawn edge.
   float off = acos(clamp(dot(d, uSun), -1.0, 1.0)); c = mix(c, vec3(1.0, 0.95, 0.74), exp(-off * 6.0) * 0.55);
   c = mix(c, vec3(0.80, 0.46, 0.12), smoothstep(px, -px, abs(off - 0.060) - 0.0016)); c = mix(c, mix(vec3(1.0, 0.93, 0.62), vec3(1.0, 0.86, 0.42), uMorn), smoothstep(px, -px, off - 0.059));
   float k = ${f3(CLOUDS.wide * CLOUDS.times / (Math.PI * 2))}, lod = log2(max(1.0, px * k)); vec2 q = vec2((turn + uClock * 0.0011) / 6.2831853 * ${f3(CLOUDS.times)}, 1.0 - (up - 0.10) * k / ${f3(CLOUDS.tall)});
-  if (q.y > 0.0 && q.y < 1.0) { vec4 cloud = textureLod(uClouds, q, lod); vec3 tint = mix(cloud.rgb, cloud.rgb * mix(vec3(0.96, 0.84, 0.86), vec3(1.0, 0.90, 0.72), near), uMorn); c = mix(c, tint, cloud.a); }
+  float edge = exp2(lod) / ${f3(CLOUDS.tall)}; if (q.y > edge && q.y < 1.0 - edge) { vec4 cloud = textureLod(uClouds, q, lod); vec3 tint = mix(cloud.rgb, cloud.rgb * mix(vec3(0.96, 0.84, 0.86), vec3(1.0, 0.90, 0.72), near), uMorn); c = mix(c, tint, cloud.a); }
   k = ${f3(BAND.wide * BAND.times / (Math.PI * 2))}; lod = log2(max(1.0, px * k)); q = vec2(turn / 6.2831853 * ${f3(BAND.times)}, 1.0 - (up + ${f3(BAND.under)}) * k / ${f3(BAND.tall)});
-  if (q.y > 0.0 && q.y < 1.0) { vec4 rock = textureLod(uBand, q, lod); c = mix(c, mix(rock.rgb, skyAt(vec3(d.x, 0.03, d.z)), 0.16 + 0.16 * uMorn) * mix(vec3(1.0), vec3(1.0, 0.92, 0.84), uMorn), rock.a); }
+  edge = exp2(lod) / ${f3(BAND.tall)}; if (q.y > edge && q.y < 1.0) { vec4 rock = textureLod(uBand, q, lod); c = mix(c, mix(rock.rgb, skyAt(vec3(d.x, 0.03, d.z)), 0.16 + 0.16 * uMorn) * mix(vec3(1.0), vec3(1.0, 0.92, 0.84), uMorn), rock.a); }
   oColour = vec4(c, 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0);
 }`;
 
@@ -113,7 +113,7 @@ layout(location=0) in vec2 aAt; uniform mat4 uView; uniform vec3 uEye, uAhead; u
 void main() {
   float gap = 0.62; vec2 cell = vec2(float(gl_InstanceID % uAcross), float(gl_InstanceID / uAcross)) - float(uAcross) * 0.5 + floor((uEye.xz + uAhead.xz * float(uAcross) * gap * 0.46) / gap);
   vec2 at = (cell + vec2(hash(cell + 1.0), hash(cell + 17.0))) * gap; float n = noise(at * 1.7) * 0.6 + noise(at * 4.9) * 0.4, k = troddenAt(at, n), l = hash(cell + 41.0), far = distance(at, uEye.xz), bloom = smoothstep(0.45, 0.62, noise(at * 0.35 + 8.0));
-  float fade = 1.0 - smoothstep(float(uAcross) * gap * 0.55, float(uAcross) * gap * 0.92, far), size = (0.30 + 0.34 * l) * fade * (1.0 - smoothstep(0.12, 0.5, k)) * step(0.30, hash(cell + 77.0)) * smoothstep(1.6, 3.0, far) * step(at.x + 58.0 > 0.0 ? 2.0 : 3.6, abs(at.x + 58.0) + step(at.y, -19.0) * 9.0) * (1.0 - step(uDitch.x - 2.0, at.x) * step(abs(at.y - uDitch.z), 2.2));
+  float fade = 1.0 - smoothstep(float(uAcross) * gap * 0.55, float(uAcross) * gap * 0.92, far), size = (0.30 + 0.34 * l) * fade * (1.0 - smoothstep(0.12, 0.5, k)) * step(0.44, hash(cell + 77.0)) * smoothstep(1.6, 3.0, far) * step(at.x + 58.0 > 0.0 ? 2.0 : 3.6, abs(at.x + 58.0) + step(at.y, -19.0) * 9.0) * (1.0 - step(uDitch.x - 2.0, at.x) * step(abs(at.y - uDitch.z), 2.2));
   float kind = l < 0.30 + 0.35 * bloom ? 3.0 + floor(hash(cell + 5.0) * (uKinds - 3.0)) : floor(hash(cell + 5.0) * 3.0); vec3 away = uEye - vec3(at.x, 0.0, at.y); vec2 side = normalize(vec2(away.z, -away.x));
   float bend = aAt.y * aAt.y * 0.10 * sin(uClock * 1.2 + at.x * 0.6 + at.y * 0.3); vP = vec3(at.x, 0.0, at.y) + vec3(side.x, 0.0, side.y) * ((aAt.x - 0.5) * size * 1.0 + bend * size) + vec3(0.0, aAt.y * size * 1.25 - 0.02, 0.0);
   vUv = vec2((kind + (hash(cell + 3.0) < 0.5 ? aAt.x : 1.0 - aAt.x) * 0.98 + 0.01) / uKinds, 1.0 - aAt.y); vTone = 0.92 + 0.16 * hash(cell + 13.0); gl_Position = size > 0.03 ? uView * vec4(vP, 1.0) : vec4(2.0, 2.0, 2.0, 1.0);
@@ -130,10 +130,10 @@ layout(location=4) in vec4 iAt; layout(location=5) in vec4 iHow; layout(location
 uniform mat4 uView; uniform float uClock, uFlat; uniform vec3 uSun; out vec3 vP; out vec3 vN; out vec3 vC; out vec3 vR; flat out vec3 vS;
 void main() {
   // iAt: place and size. iHow: turn, lean, phase, height. iTint: a colour for cloth and leaves, and one spare number.
-  vec3 p = aP, n = aN; vS = vec3(aS, iHow.z, iTint.a); vC = aS == ${STUFF.leaf}.0 || aS == ${STUFF.dyed}.0 || aS == ${STUFF.flag}.0 ? iTint.rgb : aC; vR = aP;
+  vec3 p = aP, n = aN; vS = vec3(aS, iHow.z, iTint.a); vC = aS == ${STUFF.leaf}.0 || aS == ${STUFF.dyed}.0 || aS == ${STUFF.flag}.0 || aS == ${STUFF.smoke}.0 ? iTint.rgb : aC; vR = aP;
   if (aS == ${STUFF.leaf}.0) p.x += sin(uClock * 0.9 + iHow.z * 7.0) * 0.010 * p.y;
   if (aS == ${STUFF.wing}.0) { float b = sin(uClock * 5.0 + iHow.z * 20.0) * smoothstep(0.2, 0.8, sin(uClock * 0.6 + iHow.z * 9.0)); p.y += abs(p.x) * (0.18 + b * 0.5); n = normalize(vec3(-sign(p.x) * (0.2 + b * 0.4), 1.0, 0.0)); }
-  if (aS == ${STUFF.smoke}.0) { float a = iHow.z; p += n * (0.10 * sin(a * 9.0 + p.x * 3.0) + 0.05 * sin(uClock * 0.7 + p.y * 4.0)); }
+  if (aS == ${STUFF.smoke}.0) { float a = iHow.z, own = 0.5 + 0.5 * sin(aC.r * 97.0 + a * 5.0); p += n * (0.05 * sin(a * 9.0 + p.x * 3.0) + 0.03 * sin(uClock * 0.7 + p.y * 4.0)) ;  float less = smoothstep(own * 0.45, 0.55 + own * 0.45, iTint.a); p = less > 0.8 ? vec3(0.0) : p - n * aC.r * less; } // a cloud goes ball by ball, each shrinking to nothing
   float lean = iHow.y, heading = iHow.x;
   if (aS == ${STUFF.flag}.0) { // a long pennon on the wind
     float u = p.x, a = u * 6.6 - uClock * 3.0 + iHow.z * 9.0, w = smoothstep(0.02, 0.6, u); vR = vec3(u, p.y, 0.0);
@@ -162,8 +162,9 @@ void main() {
   } else if (stuff == ${STUFF.gold}) { c = leafed(n, toEye, vP); gilt = true; }
   else if (stuff == ${STUFF.bronze}) { c = mix(leafed(n, toEye, vP), vec3(0.42, 0.30, 0.17), 0.45); gilt = true; }
   else if (stuff == ${STUFF.smoke}) { // powder smoke and dust as the painters drew them: solid clouds, curled inside
-    float gone = vS.z; if (noise(vP.xy * 5.0 + vP.z * 4.0) * 0.7 + noise(vP.xz * 13.0) * 0.3 < gone * 1.25 - 0.12) discard;
-    vec2 q = vec2(dot(vR.xz, vec2(0.8, 0.6)), vR.y) * 2.3; vec2 id = floor(q), f = fract(q) - 0.5; float r = length(f), a = atan(f.y, f.x), curl = abs(fract(r * 3.4 - a / 6.2831853 + hash(id)) - 0.5); c = mix(c, c * vec3(0.74, 0.68, 0.72), smoothstep(0.13, 0.05, curl) * smoothstep(0.5, 0.34, r) * 0.7); c = gouache(c, l * 0.6 + 0.2, rim, h); weight *= 0.8;
+    if (vS.z > 0.98) discard;
+    c = mix(c * vec3(0.80, 0.77, 0.83), c, smoothstep(-0.70, 0.55, n.y + l * 0.5)); vec2 q = vec2(dot(vR.xz, vec2(0.8, 0.6)), vR.y) * 3.4; vec2 id = floor(q), f = fract(q) - 0.5; float r = length(f), a = atan(f.y, f.x), curl = abs(fract(r * 3.0 - a / 6.2831853 + hash(id)) - 0.5); c = mix(c, c * vec3(0.78, 0.70, 0.78), smoothstep(0.11, 0.04, curl) * smoothstep(0.48, 0.36, r) * step(0.35, hash(id + 5.0)) * 0.8);
+    c = gouache(c, l * 0.35, rim, 0.5); weight *= 0.7;
   } else {
     if (stuff == ${STUFF.brick}) { float row = vP.y * 2.6, id = floor(row), x = along * 1.3 + 0.5 * mod(id, 2.0); vec2 f = abs(vec2(fract(x), fract(row)) - 0.5); c *= 0.95 + 0.12 * hash(vec2(floor(x), id)); c = mix(c, c * vec3(0.70, 0.56, 0.54), max(smoothstep(0.45, 0.49, f.x), smoothstep(0.41, 0.47, f.y)) * 0.55 * fine * step(abs(n.y), 0.7)); }
     if (stuff == ${STUFF.tile}) { vec2 q = vec2(along * 1.8 + vP.y * 1.8, along * 1.8 - vP.y * 1.8), f = abs(fract(q) - 0.5); c = mix(c, vec3(0.97, 0.90, 0.72), smoothstep(0.10, 0.06, abs(f.x + f.y - 0.36)) * 0.8 * fine); }
@@ -175,6 +176,7 @@ void main() {
     if (stuff == ${STUFF.wing}) c = mix(c, c * 0.6, step(0.5, fract(abs(vR.x) * 7.0)) * step(0.45, abs(vR.x)) * 0.6);
     if (stuff == ${STUFF.oxen}) { c = mix(c, c * vec3(0.82, 0.78, 0.80), smoothstep(0.5, 0.7, noise(vR.yz * 5.0))* 0.4); }
     if (stuff == ${STUFF.dark}) weight *= 0.4;
+    if (stuff == ${STUFF.flag}) h = 0.5;
     c = gouache(c, l, rim, h);
   }
   c = gilt ? c * mix(vec3(1.0), vec3(1.0, 0.90, 0.80), uMorn) : daylight(c); oColour = vec4(haze(c, far, uEye.y), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
@@ -199,7 +201,7 @@ vec3 faceAt(vec3 skin, vec3 p, float luck) { // in head-heights, the face toward
   c = mix(c, c * vec3(1.10, 0.80, 0.72), front * (1.0 - smoothstep(0.004, 0.026, length(vec2(x - 0.036, (y - 0.902) * 1.1)))) * 0.5);
   float chin = y - (0.893 + 0.55 * max(0.0, x - 0.036)); if (cut < 0.62) c = mix(c, hair, (1.0 - smoothstep(0.0, 0.02, p.z)) * mark(max(chin + 0.004 * (noise(vec2(x * 420.0, y * 160.0)) - 0.5), 0.0052 - length(vec2(x * 0.36, y - 0.8850))), 0.0030) * 0.92);
   c = mix(c, hair, front * mark(max(abs(y - 0.8935 + 0.30 * x) - 0.0036 + 0.05 * x, x - 0.030), 0.0006) * step(cut, 0.92));
-  float tip = 0.9240 + 0.09 * (x - 0.024), eye = length(vec2((x - 0.0250) / 0.0150, (y - tip) / (0.0062 - 0.10 * max(0.0, x - 0.026)))) - 1.0;
+  float tip = 0.9240 + 0.09 * (x - 0.024), eye = length(vec2((x - 0.0250) / 0.0150, (y - tip) / (0.0058 - 0.09 * max(0.0, x - 0.026)))) - 1.0;
   c = mix(c, c * vec3(0.80, 0.68, 0.66), front * mark(length(vec2((x - 0.025) / 0.021, (y - tip - 0.001) / 0.0112)) * 0.01 - 0.01, 0.0006) * 0.6); c = mix(c, vec3(0.99, 0.97, 0.92), front * mark(eye * 0.0056, 0.0004)); c = mix(c, vec3(0.07, 0.05, 0.06), front * mark(max(length(vec2(x - 0.0235, y - 0.9242)) - 0.0052, eye * 0.0056), 0.0004));
   c = mix(c, vec3(0.10, 0.06, 0.07), front * mark(abs(eye * 0.0056) - 0.0011, 0.0004)); c = mix(c, hair * 0.8, front * mark(max(abs(y - 0.9400 - 0.004 * cos((x - 0.022) * 130.0)) - 0.0017, abs(x - 0.0245) - 0.0170), 0.0005));
   return mix(c, vec3(0.72, 0.27, 0.24), front * mark(max(abs(y - 0.8842) - 0.0020, x - 0.0115), 0.0005) * 0.9);
@@ -238,17 +240,20 @@ void main() {
     if (${M.turban}) { float d = abs(fract(r.y * 0.55 + around * 0.8 + 0.25 * sin(around * 3.0)) - 0.5), k = 1.0 - smoothstep(0.2, 0.8, fwidth(r.y * 0.55)); c = mix(c, c * vec3(0.70, 0.64, 0.70), smoothstep(0.13, 0.03, d) * k * 0.75); c = mix(c, leaf, smoothstep(0.03, 0.01, abs(d - 0.40)) * k * step(0.55, luck) * 0.8); }
     if (${M.hide}) { float pale = smoothstep(0.55, 0.72, dot(c, vec3(0.3, 0.55, 0.15))); c *= 0.94 + 0.12 * noise(vec2(r.z * 0.10 + luck * 40.0, r.y * 0.12)); c = mix(c, c * vec3(0.70, 0.74, 0.82), pale * smoothstep(0.48, 0.58, noise(r.zy * 0.24 + r.x * 0.12 + luck * 9.0)) * 0.55 * step(fract(luck * 7.0), 0.6)); h = noise(vec2(r.z * 0.3 + luck * 9.0, (r.y - r.z * 0.25) * 0.8 + r.x * 0.3)); }
     else if (${M.elephant}) { // wrinkles drawn across the trunk and legs, and in folds over the body
-      float line = bone == 40 ? abs(fract(r.y * 0.19 + 0.05 * sin(around * 2.0)) - 0.5) : bone >= 23 && bone <= 30 ? abs(fract(r.y * 0.11 + 0.12 * sin(around * 2.0 + luck * 9.0)) - 0.5) : abs(noise(vec2(r.z * 0.055 + luck * 7.0, r.y * 0.10 + r.x * 0.03)) * 4.0 - floor(noise(vec2(r.z * 0.055 + luck * 7.0, r.y * 0.10 + r.x * 0.03)) * 4.0) - 0.5);
-      c = mix(c, c * vec3(0.66, 0.62, 0.70), smoothstep(0.42, 0.49, line) * (0.35 + 0.65 * near) * 0.7); if (bone == 41) c = mix(c, vec3(0.90, 0.62, 0.58), smoothstep(20.0, 46.0, length(vec2(r.y - 10.0, r.z - 8.0))) * 0.75 * step(0.42, noise(r.zy * 0.35 + luck * 5.0))); if (bone == 40) c = mix(c, vec3(0.88, 0.62, 0.58), smoothstep(0.45, 0.62, noise(vec2(around * 2.0, r.y * 0.12 + luck * 9.0))) * 0.45); h = noise(vec2(r.z * 0.12, r.y * 0.2 + r.x * 0.1)); }
+      bool leg = bone >= 23 && bone <= 30; float f = noise(vec2(r.z * 0.085 + luck * 7.0, r.y * 0.075 + r.x * 0.04)), some = smoothstep(0.42, 0.60, noise(vec2(r.z * 0.06 + 9.0, r.y * 0.07 + luck * 5.0)));
+      float line = bone == 40 ? smoothstep(0.40, 0.48, abs(fract(r.y * 0.19 + 0.05 * sin(around * 2.0)) - 0.5)) : leg ? smoothstep(0.42, 0.49, abs(fract(r.y * 0.11 + 0.12 * sin(around * 2.0 + luck * 9.0)) - 0.5)) * smoothstep(0.25, 0.55, noise(vec2(around * 1.6 + luck * 9.0, r.y * 0.11))) : bone == 41 ? 0.0 : (1.0 - smoothstep(0.010, 0.030, abs(f - 0.5))) * some;
+      c = mix(c, c * vec3(0.66, 0.62, 0.70), line * (0.35 + 0.65 * near) * 0.7); vec3 rose = vec3(0.93, 0.66, 0.60); // the rose of ears and trunk, freckled grey
+      vec2 q = bone == 41 ? r.zy * 0.30 : vec2(around * 3.2, r.y * 0.26), id = floor(q), e = fract(q) - 0.5 - (vec2(hash(id + 2.0), hash(id + 7.0)) - 0.5) * 0.5; float where = bone == 41 ? smoothstep(14.0, 44.0, length(vec2(r.y - 10.0, r.z - 8.0))) : bone == 40 ? smoothstep(0.35, 0.95, cos(around)) * 0.85 : 0.0, dot_ = smoothstep(0.30, 0.18, length(e) + 0.34 * where - 0.05);
+      c = mix(c, mix(rose, c, dot_ * 0.75), where * 0.72); h = noise(vec2(r.z * 0.12, r.y * 0.2 + r.x * 0.1)); }
     else if (${M.wood}) c *= 0.88 + 0.24 * noise(vec2(r.x * 2.0 + r.z * 2.0, r.y * 0.18 + luck * 30.0));
-    else if (${M.hair}) c *= 0.78 + 0.45 * noise(vec2(around * 16.0, r.y * 0.5));
+    else if (${M.hair}) c *= bone == ${BONE.head} ? 0.78 + 0.45 * noise(vec2(around * 16.0, r.y * 0.5)) : 0.80 + 0.26 * noise(vec2(r.x * 1.3 + r.z * 0.9, r.y * 0.10));
     else if (${M.cloth} || ${M.coat} || ${M.trap}) { // folds, drawn as lines in a darker tone of the same colour
       float f = noise(vec2(around * 2.2 + luck * 30.0, r.y * 0.13 + around * 1.3)), fold = 1.0 - smoothstep(0.0, 0.045, abs(f - 0.5)), where = smoothstep(0.35, 0.65, noise(vec2(around * 5.0, r.y * 0.09 + luck * 50.0))); c = mix(c, c * vec3(0.62, 0.52, 0.60), fold * where * 0.62 * (0.4 + 0.6 * near)); }
     c = gouache(c, l, rim, h); c = mix(c, leafed(n, toEye, vP), gold * 0.9);
   }
   // Dust on hooves and boots; the fallen lose their colour.
   float dirt = smoothstep(0.05, -0.30, vP.y - vMore.x * 1.6 + (noise(vP.xz * 6.0 + vP.y * 5.0) - 0.5) * 0.9) * step(0.01, vMore.x); c = mix(c, vec3(0.86, 0.70, 0.52) * (0.8 + 0.3 * max(l, 0.0)), dirt * 0.7);
-  c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(0.86, 0.84, 0.84) + 0.10, vMore.y * 0.84);
+  c = mix(c, vec3(dot(c, vec3(0.33, 0.5, 0.17))) * vec3(0.86, 0.84, 0.84) + 0.10, vMore.y * 0.55);
   c = own > 0.5 ? c * mix(vec3(1.0), vec3(1.0, 0.90, 0.80), uMorn) : daylight(c); oColour = vec4(haze(c, far, uEye.y), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
 }`;
 

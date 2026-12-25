@@ -70,7 +70,14 @@ const SHAPES = {
   tail() { const m = carver(); m.pipe([[0, 0, 0, 0.05], [0, 4.4, 0, 0.045]], 6, C.vermilion, S.wood); m.pipe([[0, 4.3, 0, 0.05], [0, 4.5, 0, 0.17], [0, 4.7, 0, 0.05], [0, 5.0, 0, 0.01]], 9, GOLD, S.gold); m.round([[0, 4.3, 0, 0.06, 0.06], [0, 4.2, 0, 0.24, 0.24], [0, 3.8, 0, 0.27, 0.27], [0, 3.3, 0, 0.20, 0.20], [0, 2.9, 0, 0.03, 0.03]], 12, '#2c2428', S.plain); m.round([[0, 4.24, 0, 0.27, 0.27], [0, 4.14, 0, 0.27, 0.27]], 12, C.vermilion, S.plain); return m; },
   staff() { const m = carver(); m.pipe([[0, 0, 0, 0.05], [0, 5.1, 0, 0.04]], 6, POLE, S.wood); m.pipe([[0, 5.05, 0, 0.04], [0, 5.2, 0, 0.13], [0, 5.4, 0, 0.02]], 8, GOLD, S.gold); return m; },
   flag(near) { const m = carver(), n = near ? 14 : 7; for (let i = 0; i < n; i++) for (let k = 0; k < 2; k++) { const a = i / n, b = (i + 1) / n, y = k / 2; m.quad([a, y, 0], [b, y, 0], [b, y + 0.5, 0], [a, y + 0.5, 0], [0, 0, 1], '#ffffff', S.flag); } return m; },
-  puff(near) { const m = carver(), rand = rng(5); for (let i = 0; i < (near ? 11 : 6); i++) { const a = i * 2.4, r = i ? 0.55 : 0, q = 0.42 + rand() * 0.22; lump(m, cos(a) * r, 0.5 + (rand() - 0.4) * 0.5, sin(a) * r * 0.9, q, near ? 11 : 6, '#ffffff', S.smoke); } return m; },
+  // Smoke and dust: a heap of balls. Each says in its own colour how big it is, so that it can shrink to nothing by itself.
+  puff(near) {
+    const m = carver(), rand = rng(5); for (let i = 0; i < (near ? 13 : 6); i++) {
+      const a = i * 2.4, r = i ? 0.42 + 0.26 * rand() : 0, own = i ? 0.28 + rand() * 0.18 : 0.5, y = 0.48 + (rand() - 0.42) * 0.8, q = near ? own : own * 1.4, rows = near ? 9 : 5;
+      m.round(Array.from({ length: rows }, (_, k) => { const u = -Math.PI / 2 + Math.PI * (0.03 + 0.94 * k / (rows - 1)); return [cos(a) * r, y + sin(u) * q, sin(a) * r * 0.9, cos(u) * q, cos(u) * q]; }), near ? 15 : 7, `#${Math.round(q * 255).toString(16).padStart(2, '0')}ffff`, S.smoke);
+    } return m;
+  },
+  dust(near) { return SHAPES.puff(near); },
   flash() { const m = carver(); for (let i = 0; i < 9; i++) { const a = i * 0.7, w = i ? 0.34 : 0; m.pipe([[0, 0, 0, 0.16], [cos(a) * w * 0.6, sin(a) * w * 0.6, 0.55, 0.13], [cos(a) * w * 1.8, sin(a) * w * 1.8, i ? 1.1 : 1.9, 0.01]], 5, i % 2 ? '#ffd45a' : '#f2632a', S.plain); } return m; },
   ball() { const m = carver(); lump(m, 0, 0, 0, 0.16, 9, IRON, S.plain); return m; },
   // The town: a wall with toothed battlements on a low mound, a tall gate, flat roofs, blue domes and one tower.
@@ -102,7 +109,7 @@ export function plant() {
   for (let x = -56; x <= 56; x += 14) put(x % 28 ? 'tent' : 'awning', x + rand() * 3, 84 + rand() * 6, 1.1, PI + (rand() - 0.5) * 0.4, x % 28 ? GREEN : BLUE);
   for (const [x, z, name, tint] of [[-24, -50, 'tent', RED], [-13, -54, 'tent', ORANGE], [0, -52, 'awning', RED], [13, -54, 'tent', RED], [25, -51, 'tent', ORANGE], [36, -47, 'tent', RED]]) put(name, x, z, 1.15, (rand() - 0.5) * 0.4, tint);
   for (const [x, z, a] of [[-31, -45, 0.5], [-28, -43.6, 2.6], [-18, -45, 1.3], [9, -45.4, 4.2], [12.6, -44, 0.4], [28, -43, 2.1], [31, -45.5, 5.4], [41, -40, 1.0]]) put('ox', x, z, 1, a);
-  put('well', -44.5, -4, 1, 0.4);
+  put('well', -62.5, -3, 1, 0.4);
   // Felled boughs along the ditch on the left.
   for (let x = DITCH.from + 1; x < DITCH.to + 2; x += 2.7) put('branches', x, DITCH.z + 2.6, 1.05 + rand() * 0.3, (rand() - 0.5) * 0.5, leaf()); for (let z = DITCH.z - 1; z > DITCH.back; z -= 2.8) put('branches', DITCH.to + 2.6, z, 1.05 + rand() * 0.3, -PI / 2 + (rand() - 0.5) * 0.5, leaf());
   return out;
