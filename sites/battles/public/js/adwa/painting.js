@@ -11,7 +11,7 @@ import { SKY_VS, SKY_FS } from './sky.js';
 import { scenery, peaks, trails, paths } from './extras.js';
 import { tables, unitMove, figureMove, STEP, ACT } from './moves.js';
 
-const FONT = '"Abyssinica SIL", Literata, serif';
+const FONT = '"Abyssinica SIL", Alegreya, serif';
 
 const CUT_VS = `#version 300 es
 layout(location=0) in vec2 corner;

@@ -238,7 +238,7 @@ const PIECES = {
     const band = new Path2D(); band.moveTo(16, 20); band.quadraticCurveTo(95, 4, 174, 20); band.lineTo(174, 50); band.quadraticCurveTo(95, 34, 16, 50); band.closePath();
     for (const s of [-1, 1]) { const x = 95 + s * 79, end = poly([[x - s * 10, 26], [x + s * 13, 32], [x + s * 7, 44], [x + s * 13, 58], [x - s * 10, 53]]); g.fillStyle = '#cdb78c'; g.fill(end); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(end); }
     g.fillStyle = '#efe3c6'; g.fill(band); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(band);
-    g.font = 'italic 600 27px Literata, serif'; g.textAlign = 'center'; g.fillStyle = '#7c1d13'; g.fillText(name, 95, 38);
+    g.font = 'italic 600 27px Alegreya, serif'; g.textAlign = 'center'; g.fillStyle = '#7c1d13'; g.fillText(name, 95, 38);
   } },
   // A crow: three wing beats, then standing, then with its beak in the ground.
   crow: { w: 90, h: 70, ox: 45, oy: 60, paint(g, v) {

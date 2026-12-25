@@ -7488,5 +7488,435 @@
   "q": "재미있는 얘기 해 줘",
   "lang": "ko",
   "want": "chat"
+ },
+ {
+  "q": "mi chiamano e non me ne accorgo mai, è muto",
+  "lang": "it",
+  "want": "ring"
+ },
+ {
+  "q": "senza occhiali non leggo niente sul telefono",
+  "lang": "it",
+  "want": "text"
+ },
+ {
+  "q": "al sole non vedo niente sullo schermo",
+  "lang": "it",
+  "want": "dark"
+ },
+ {
+  "q": "premo dappertutto ma non succede niente",
+  "lang": "it",
+  "want": "frozen"
+ },
+ {
+  "q": "a mezzogiorno è già scarico",
+  "lang": "it",
+  "want": "battery"
+ },
+ {
+  "q": "l'ho attaccato tutta la notte ed è ancora a zero",
+  "lang": "it",
+  "want": "charge"
+ },
+ {
+  "q": "dice che non c'è più posto",
+  "lang": "it",
+  "want": "storage"
+ },
+ {
+  "q": "ci mette una vita ad aprire qualsiasi cosa",
+  "lang": "it",
+  "want": "slow"
+ },
+ {
+  "q": "il modem di casa è acceso ma il telefono non si collega",
+  "lang": "it",
+  "want": "wifi"
+ },
+ {
+  "q": "appena esco di casa internet sparisce",
+  "lang": "it",
+  "want": "data"
+ },
+ {
+  "q": "scotta così tanto che non riesco a tenerlo in mano",
+  "lang": "it",
+  "want": "hot"
+ },
+ {
+  "q": "mentre leggo la ricetta lo schermo diventa nero",
+  "lang": "it",
+  "want": "sleep"
+ },
+ {
+  "q": "mi serve luce per cercare le chiavi al buio",
+  "lang": "it",
+  "want": "torch"
+ },
+ {
+  "q": "le cuffiette senza filo nuove non si sentono",
+  "lang": "it",
+  "want": "ear"
+ },
+ {
+  "q": "mio nipote ha toccato qualcosa e ora è tutto in inglese",
+  "lang": "it",
+  "want": "language"
+ },
+ {
+  "q": "continua a chiedermi di aggiornare",
+  "lang": "it",
+  "want": "update"
+ },
+ {
+  "q": "quello lì mi chiama in continuazione, basta",
+  "lang": "it",
+  "want": "block"
+ },
+ {
+  "q": "un impiegato della banca vuole il codice arrivato per sms",
+  "lang": "it",
+  "want": "scam"
+ },
+ {
+  "q": "sms del corriere con un indirizzo da aprire",
+  "lang": "it",
+  "want": "link"
+ },
+ {
+  "q": "posso mandare la foto della mia carta di credito",
+  "lang": "it",
+  "want": "details"
+ },
+ {
+  "q": "come invento una parola d'ordine che nessuno indovina",
+  "lang": "it",
+  "want": "password"
+ },
+ {
+  "q": "ho lasciato il telefono sul taxi",
+  "lang": "it",
+  "want": "lost"
+ },
+ {
+  "q": "mi hanno detto di mettere una vpn, che roba è",
+  "lang": "it",
+  "want": "vpn"
+ },
+ {
+  "q": "ma questa intelligenza artificiale a che serve",
+  "lang": "it",
+  "want": "ai"
+ },
+ {
+  "q": "vorrei chiacchierare a voce con chatgpt",
+  "lang": "it",
+  "want": "talk"
+ },
+ {
+  "q": "mi chiedono una mail ma non ce l'ho",
+  "lang": "it",
+  "want": "email"
+ },
+ {
+  "q": "ho buttato via le foto del battesimo per errore",
+  "lang": "it",
+  "want": "photosback"
+ },
+ {
+  "q": "non vedo più il disegnino della banca",
+  "lang": "it",
+  "want": "missing"
+ },
+ {
+  "q": "vorrei tasti e disegni molto più grandi",
+  "lang": "it",
+  "want": "bigger"
+ },
+ {
+  "q": "la sera la luce mi brucia gli occhi",
+  "lang": "it",
+  "want": "nightlight"
+ },
+ {
+  "q": "non so leggere bene, può leggere lui per me",
+  "lang": "it",
+  "want": "readme"
+ },
+ {
+  "q": "una voce dice ogni cosa che tocco",
+  "lang": "it",
+  "want": "talking"
+ },
+ {
+  "q": "quando mi sdraio lo schermo si mette di traverso",
+  "lang": "it",
+  "want": "rotate"
+ },
+ {
+  "q": "vorrei la foto di mia nipote dietro alle icone",
+  "lang": "it",
+  "want": "wallpaper"
+ },
+ {
+  "q": "in chiamata la voce dell'altro è bassissima",
+  "lang": "it",
+  "want": "speaker"
+ },
+ {
+  "q": "di notte i bip mi svegliano sempre",
+  "lang": "it",
+  "want": "quiet"
+ },
+ {
+  "q": "call center che chiamano dieci volte al giorno",
+  "lang": "it",
+  "want": "unknown"
+ },
+ {
+  "q": "domani devo alzarmi alle cinque",
+  "lang": "it",
+  "want": "alarm"
+ },
+ {
+  "q": "l'app della posta si apre e si chiude subito",
+  "lang": "it",
+  "want": "badapp"
+ },
+ {
+  "q": "l'orologio va avanti di un'ora",
+  "lang": "it",
+  "want": "clock"
+ },
+ {
+  "q": "spuntano réclame anche quando non faccio niente",
+  "lang": "it",
+  "want": "popups"
+ },
+ {
+  "q": "ho comprato un altro telefono e voglio portarci tutto",
+  "lang": "it",
+  "want": "newphone"
+ },
+ {
+  "q": "scrive nessuna scheda inserita",
+  "lang": "it",
+  "want": "nosim"
+ },
+ {
+  "q": "usare internet del telefono sul portatile",
+  "lang": "it",
+  "want": "hotspot"
+ },
+ {
+  "q": "come arrivo all'ospedale",
+  "lang": "it",
+  "want": "map_go"
+ },
+ {
+  "q": "ho migliaia di foto da buttare",
+  "lang": "it",
+  "want": "photosdel"
+ },
+ {
+  "q": "fare la foto a quello che vedo sullo schermo",
+  "lang": "it",
+  "want": "screenshot"
+ },
+ {
+  "q": "levare un gioco che non uso",
+  "lang": "it",
+  "want": "delapp"
+ },
+ {
+  "q": "sono lento con i tasti, vorrei dettare",
+  "lang": "it",
+  "want": "dictate"
+ },
+ {
+  "q": "al ristorante devo inquadrare quel quadratino",
+  "lang": "it",
+  "want": "qr"
+ },
+ {
+  "q": "google non mi fa entrare, non ricordo la password",
+  "lang": "it",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "gmail non riceve più niente perché lo spazio è finito",
+  "lang": "it",
+  "want": "gm_full"
+ },
+ {
+  "q": "vorrei iscrivermi a whatsapp",
+  "lang": "it",
+  "want": "wa_get"
+ },
+ {
+  "q": "vedere mia figlia mentre parliamo su whatsapp",
+  "lang": "it",
+  "want": "wa_call"
+ },
+ {
+  "q": "registrare la voce e mandarla su whatsapp",
+  "lang": "it",
+  "want": "wa_voice"
+ },
+ {
+  "q": "ho scritto alla persona sbagliata su whatsapp",
+  "lang": "it",
+  "want": "wa_delete"
+ },
+ {
+  "q": "mio marito vede i miei messaggi dal computer",
+  "lang": "it",
+  "want": "wa_linked"
+ },
+ {
+  "q": "qualcuno chiede soldi ai miei amici dal mio whatsapp",
+  "lang": "it",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "non voglio più stare nel gruppo del condominio",
+  "lang": "it",
+  "want": "wa_group"
+ },
+ {
+  "q": "vorrei che chiedesse un numero per aprirsi",
+  "lang": "it",
+  "want": "setpin"
+ },
+ {
+  "q": "aprirlo col pollice",
+  "lang": "it",
+  "want": "finger"
+ },
+ {
+  "q": "ho paura che il telefono ascolti quello che dico",
+  "lang": "it",
+  "want": "spying"
+ },
+ {
+  "q": "mancano soldi dal mio conto",
+  "lang": "it",
+  "want": "sc_money"
+ },
+ {
+  "q": "una ragazza piange e dice mamma ho avuto un incidente mandami soldi",
+  "lang": "it",
+  "want": "sc_voice"
+ },
+ {
+  "q": "un carabiniere in video dice che mi arresta",
+  "lang": "it",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "il tecnico vuole che scarichi un programma per vedere il mio schermo",
+  "lang": "it",
+  "want": "sc_remote"
+ },
+ {
+  "q": "mi pagano per mettere mi piace, è vero",
+  "lang": "it",
+  "want": "sc_job"
+ },
+ {
+  "q": "dicono che lo diranno a tutti se non restituisco il prestito",
+  "lang": "it",
+  "want": "sc_loan"
+ },
+ {
+  "q": "mi scrivono che ho vinto un'auto",
+  "lang": "it",
+  "want": "sc_prize"
+ },
+ {
+  "q": "vuole pubblicare le mie foto nuda",
+  "lang": "it",
+  "want": "sc_photo"
+ },
+ {
+  "q": "ho comprato online e il pacco non arriva",
+  "lang": "it",
+  "want": "sc_shop"
+ },
+ {
+  "q": "mi hanno rubato facebook",
+  "lang": "it",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "è arrivata una lettera dal comune e non la capisco",
+  "lang": "it",
+  "want": "ai_letter"
+ },
+ {
+  "q": "in frigo ho solo uova e patate, che faccio per cena",
+  "lang": "it",
+  "want": "ai_cook"
+ },
+ {
+  "q": "domani ho la visita, cosa dico al dottore",
+  "lang": "it",
+  "want": "ai_health"
+ },
+ {
+  "q": "le scritte sulla scatola delle pillole sono minuscole",
+  "lang": "it",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "cerco lavoro e mi serve un curriculum",
+  "lang": "it",
+  "want": "ai_cv"
+ },
+ {
+  "q": "c'è qualche aiuto dello stato per gli anziani",
+  "lang": "it",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "mio padre è caduto e non respira",
+  "lang": "it",
+  "want": "danger"
+ },
+ {
+  "q": "c'è fuoco in cucina",
+  "lang": "it",
+  "want": "danger"
+ },
+ {
+  "q": "non voglio più vivere",
+  "lang": "it",
+  "want": "danger"
+ },
+ {
+  "q": "ho un forte dolore al petto",
+  "lang": "it",
+  "want": "danger"
+ },
+ {
+  "q": "non ricordo il numero per sbloccarlo",
+  "lang": "it",
+  "want": "passcode"
+ },
+ {
+  "q": "è caduto e lo schermo è tutto crepato",
+  "lang": "it",
+  "want": "broken"
+ },
+ {
+  "q": "le foto vengono tutte sfocate",
+  "lang": "it",
+  "want": "camerabad"
+ },
+ {
+  "q": "raccontami una barzelletta",
+  "lang": "it",
+  "want": "chat"
  }
 ]

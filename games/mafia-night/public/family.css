@@ -360,7 +360,7 @@
 /* top bar: the game's name on the left (to its home), Game Night and Help icons on the right. 56px, 2px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .f-header__in{display:flex;align-items:center;gap:var(--f-s1);min-height:var(--f-header-h)}
-.f-header--game .f-header-home{display:inline-flex;align-items:center;min-height:44px;min-width:0;margin-right:auto;padding-right:0}
+.f-header--game .f-header-home{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-right:auto;padding-right:0}
 .f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:normal;overflow-wrap:break-word;text-wrap:balance}
 /* one size for every game and the hub: 15px (the scale's smallest) below 440px, so no word breaks at 360px; 17px from 440px */
 @media (max-width:27.49rem){.f-header--game .f-header-title{font-size:var(--f-fs-small)}}

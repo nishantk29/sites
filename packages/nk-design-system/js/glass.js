@@ -5,7 +5,7 @@
 const shown = (e) => (e.checkVisibility ? e.checkVisibility() : e.offsetParent !== null);
 const smooth = (gl) => { for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
 const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-const FS = `precision highp float;uniform sampler2D pic0,pic1;uniform vec2 size,at0,at1;uniform float dpr,gem,light,solid;uniform vec4 piece;uniform vec4 tint;uniform float round_,caps,net;uniform vec3 metal,tube;
+const FS = `precision highp float;uniform sampler2D pic0,pic1;uniform vec2 size,at0,at1;uniform float dpr,gem,light,solid;uniform vec4 piece;uniform vec4 tint;uniform float round_,caps,net,lens,frame;uniform vec3 metal,tube;
 vec3 body(vec2 p,vec4 r){vec2 h=r.zw*.5,q=p-r.xy-h,a=abs(q),s=vec2(q.x<0.?-1.:1.,q.y<0.?-1.:1.);
  if(gem>.5){float x=a.x-h.x,y=a.y-h.y,c=(a.x+a.y-(h.x+h.y-round_))*.7071;if(c>x&&c>y)return vec3(s*.7071,c);return x>y?vec3(s.x,0.,x):vec3(0.,s.y,y);}
  vec2 k=a-h+round_;if(k.x>0.&&k.y>0.){float l=length(k);return vec3(s*k/max(l,.001),l-round_);}return k.x>k.y?vec3(s.x,0.,k.x-round_):vec3(0.,s.y,k.y-round_);}
@@ -19,7 +19,9 @@ void main(){vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;vec3 b=bod
  else{float t=clamp(1.-d/13.,0.,1.);slope=t*t*1.15;edge=0.;shine=dot(n,-L)*t*t*.34;}
  float rim=pow(max(0.,1.-abs(d-.9)*.9),2.);
  vec2 far=-n*slope*30.;vec4 pic;
- if(slope*slope>.0004){pic.ra=look(p+far*.86).ra;pic.g=look(p+far).g;pic.b=look(p+far*1.16).b;}
+ // A reading glass makes what lies under it bigger, evenly across, and sharp to the edge.
+ vec2 mid=piece.xy+piece.zw*.5;if(lens>0.)far+=(mid-p)*(1.-1./lens);
+ if(lens>0.||slope*slope>.0004){pic.ra=look(p+far*.86).ra;pic.g=look(p+far).g;pic.b=look(p+far*1.16).b;}
  else{pic=vec4(0.);for(int i=0;i<8;i++){float a=float(i)*.785;pic+=min(look(p+vec2(cos(a),sin(a))*(i>3?3.:5.4)),.92);}pic*=.125;}
  float in_=smoothstep(0.,14.,d);float seen=pic.a*(1.-solid),a=mix(tint.a*.42,tint.a,in_);
  // Over ordinary text there is nothing to bend, so the glass is deeper there and the words on it stay clear.
@@ -40,6 +42,8 @@ void main(){vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;vec3 b=bod
  float lamp=tube.r+tube.g+tube.b;if(lamp>0.){float e=abs(d-5.5),pipe=clamp((2.7-e)*dpr+.5,0.,1.);c+=tube*(exp(-e*.28)*.42)*(1.-solid*.6)*step(0.,d);
   vec3 g=mix(tube*1.1,vec3(1.,.97,.93),smoothstep(1.9,.2,e)*.86);g+=vec3(.5)*exp(-pow((d-4.2)*2.2,2.))*max(dot(n,-L),0.);c=mix(c,g,pipe);al=max(al,pipe);
   gl_FragColor=vec4(c*cover,al*cover)+vec4(tube*.30*exp(d*.42),0.)*(1.-cover);return;}
+ // An enamelled ring round it, lit along the top.
+ if(frame>0.){float v=d/frame,on=clamp((frame-d)*dpr+.5,0.,1.);vec3 m=metal*(.8+.5*max(0.,-dot(n,L)))+vec3(.62)*exp(-pow((v-.42)*4.2,2.))*pow(max(dot(n,-L),0.),2.);c*=1.-.16*smoothstep(frame+7.,frame,d)*(1.-solid);c=mix(c,m,on);al=max(al,on);}
  gl_FragColor=vec4(c*cover,al*cover)+vec4(0.,0.,0.,shade*(1.-cover));}`;
 
 /**
@@ -48,10 +52,12 @@ void main(){vec2 p=vec2(gl_FragCoord.x,size.y*dpr-gl_FragCoord.y)/dpr;vec3 b=bod
  * gem: cut facets, or a rounded tile. tint(scrollY): the glass's colour as [r, g, b, depth], each 0 to 1.
  * caps: metal ends this many pixels wide, in the colour metal, as on a glass fuse. net: a goal, with a net this many pixels a square.
  * tube(): a neon tube round each piece, in this colour.
+ * lens: a reading glass that makes what is under it this many times bigger. frame: a ring this many pixels wide, in the colour metal.
+ * round may be a pair, one for each piece. metal may be a function, for a colour that changes with light and dark.
  * under() may also give [top, bottom], measured down the page, for a part of something.
  * A source is an element, or [box, picture] where the box shows more than its picture. A canvas sends 'drawn' each time it draws.
  */
-export function mountGlass({ sources = () => [], under = () => [], gem = false, round = 9, caps = 0, net = 0, metal = [0.86, 0.5, 0.28], tube = () => [0, 0, 0], tint, height = 84 }) {
+export function mountGlass({ sources = () => [], under = () => [], gem = false, round = 9, caps = 0, net = 0, lens = 0, frame = 0, metal = [0.86, 0.5, 0.28], tube = () => [0, 0, 0], tint, height = 84 }) {
   const head = document.querySelector('.nk-top'), pieces = head && [head.querySelector('.nk-top__brand'), head.querySelector('.nk-nav-btn')];
   if (!head || !pieces[1]) return null;
   solidChoice(head.querySelector('.nk-nav'));
@@ -62,7 +68,7 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
   gl.linkProgram(p); gl.useProgram(p);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); gl.useProgram(p); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = (n) => gl.getUniformLocation(p, n), U = Object.fromEntries(['size', 'dpr', 'gem', 'light', 'solid', 'tint', 'round_', 'caps', 'net', 'metal', 'tube', 'pic0', 'pic1', 'at0', 'at1'].map((n) => [n, u(n)])), Up = u('piece');
+  const u = (n) => gl.getUniformLocation(p, n), U = Object.fromEntries(['size', 'dpr', 'gem', 'light', 'solid', 'tint', 'round_', 'caps', 'net', 'lens', 'frame', 'metal', 'tube', 'pic0', 'pic1', 'at0', 'at1'].map((n) => [n, u(n)])), Up = u('piece');
   gl.uniform1i(U.pic0, 0); gl.uniform1i(U.pic1, 1);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   head.prepend(canvas); head.classList.add('has-glass');
@@ -73,11 +79,11 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
 
   // Where things are is measured when the layout changes, never while scrolling.
   function measure() {
-    W = head.clientWidth; dpr = Math.min(2, devicePixelRatio || 1); k = Math.min(1, 700 / W);
+    W = head.clientWidth; dpr = Math.min(2, devicePixelRatio || 1); k = lens ? Math.min(2, 1400 / W) : Math.min(1, 700 / W);
     const cw = Math.round(W * dpr), ch = Math.round(height * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; gl.viewport(0, 0, cw, ch); }
     const top = head.getBoundingClientRect(), at = pieces.map((e) => { const r = e.getBoundingClientRect(); return [r.left - top.left, r.top - top.top, r.width, r.height]; }).flat();
-    spot = [at.slice(0, 4), at.slice(4)]; gl.uniform2f(U.size, W, height); gl.uniform1f(U.dpr, dpr); gl.uniform1f(U.gem, gem ? 1 : 0); gl.uniform1f(U.round_, round); gl.uniform1f(U.caps, caps); gl.uniform1f(U.net, net); gl.uniform3f(U.metal, ...metal);
+    spot = [at.slice(0, 4), at.slice(4)]; gl.uniform2f(U.size, W, height); gl.uniform1f(U.dpr, dpr); gl.uniform1f(U.gem, gem ? 1 : 0); gl.uniform1f(U.caps, caps); gl.uniform1f(U.net, net); gl.uniform1f(U.lens, lens); gl.uniform1f(U.frame, frame);
     // Pictures that stand side by side are one band; each band is one texture.
     const next = [];
     for (const e of sources()) {
@@ -141,10 +147,10 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
     const state = `${n ? scrollY : ''} ${light} ${flat} ${now} ${stamp}`; if (state === drew && !again) { if (moving) ask(); return; }
     // Safari can keep the picture before last on screen when only one frame is drawn, so the last one is drawn twice.
     again = state !== drew; drew = state;
-    gl.uniform1f(U.light, light); gl.uniform1f(U.solid, flat ? 1 : 0); gl.uniform4f(U.tint, ...now); gl.uniform3f(U.tube, ...tube());
+    gl.uniform1f(U.light, light); gl.uniform1f(U.solid, flat ? 1 : 0); gl.uniform4f(U.tint, ...now); gl.uniform3f(U.tube, ...tube()); gl.uniform3f(U.metal, ...(typeof metal === 'function' ? metal() : metal));
     gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
     // Only the two pieces and the 8px their shade reaches are worked out, not the empty bar between them.
-    for (const q of spot) { gl.uniform4fv(Up, q); gl.scissor(Math.floor((q[0] - 8) * dpr), Math.floor((height - q[1] - q[3] - 8) * dpr), Math.ceil((q[2] + 16) * dpr), Math.ceil((q[3] + 16) * dpr)); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    for (const [i, q] of spot.entries()) { gl.uniform1f(U.round_, Array.isArray(round) ? round[i] : round); gl.uniform4fv(Up, q); gl.scissor(Math.floor((q[0] - 8) * dpr), Math.floor((height - q[1] - q[3] - 8) * dpr), Math.ceil((q[2] + 16) * dpr), Math.ceil((q[3] + 16) * dpr)); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     if (moving || again) ask();
   }
   function ask() { raf ||= requestAnimationFrame(draw); }

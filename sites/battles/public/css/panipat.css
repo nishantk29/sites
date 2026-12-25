@@ -11,7 +11,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .chapter h2, .prose h2 { font-weight: 700; }
 .theatre .lesson dt { color: #9fc0ff; }
 .theatre .lesson div:first-child dt { color: #ffb08a; }
-.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 .k--warm { background: #c8402a; } .k--cool { background: #2a4f8f; } .k--grey { background: #6f7680; } .k--fallen { background: #a89c8c; }
 /* This battle's numbers come with a few words each, so its table cells wrap instead of running out of the side panel. */
