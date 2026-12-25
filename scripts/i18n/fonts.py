@@ -74,27 +74,35 @@ OWN['vi'] += [('Rubik', 'notosans/NotoSans[wdth,wght].ttf', 'sans', '300 900', L
 DISPLAY = {'Unbounded', "'Bricolage Grotesque'", "'Shrikhand'", "'Source Serif 4'"}
 
 
+# Shrikhand is very heavy and declared at 400, so a script without it gets a heavy cut of its serif, or the homepage's
+# titles come out thin beside the English ones. The face keeps the 400 it stands in for.
+HEAVY = {"'Shrikhand'": 800}
+
+
 def numbers(spec):
     for part in spec.split(','):
         a, _, b = part.strip()[2:].partition('-')
         yield from range(int(a, 16), int(b or a, 16) + 1)
 
 
-def used(code):
-    text = ''.join(v for f in [*SITES.glob(f'*/i18n/**/{code}.json'), *SITES.parent.glob(f'games/*/i18n/{code}.json')] for v in json.loads(f.read_text()).values())
+def used(code, only=None):
+    files = [*SITES.glob(f'{only}/i18n/**/{code}.json')] if only else [*SITES.glob(f'*/i18n/**/{code}.json'), *SITES.parent.glob(f'games/*/i18n/{code}.json')]
+    text = ''.join(v for f in files for v in json.loads(f.read_text()).values())
     return sorted({c for c in text if ord(c) in set(numbers(SCRIPTS[code]['range']))})
 
 
-def cut(cache, source, chars, out):
+def cut(cache, source, chars, out, weight=None):
     src = cache / source.split('/')[1]
     if not src.exists():
         urllib.request.urlretrieve(SOURCE + urllib.parse.quote(source), src)
     font = TTFont(src)
-    if 'fvar' in font and any(a.axisTag == 'wdth' for a in font['fvar'].axes):
+    axes = {a.axisTag for a in font['fvar'].axes} if 'fvar' in font else set()
+    pins = {tag: value for tag, value in (('wdth', 100), ('wght', weight)) if value and tag in axes}
+    if pins:
         # Saved and read again: subsetting the half-loaded instance fails.
-        narrowed = io.BytesIO()
-        instancer.instantiateVariableFont(font, {'wdth': 100}).save(narrowed)
-        font = TTFont(narrowed)
+        pinned = io.BytesIO()
+        instancer.instantiateVariableFont(font, pins).save(pinned)
+        font = TTFont(pinned)
     options = subset.Options(flavor='woff2', layout_features=['*'])
     subsetter = subset.Subsetter(options)
     subsetter.populate(unicodes=chars)
@@ -120,6 +128,12 @@ def main(cache):
         if files == code:
             for kind in [k for k in ('serif', 'sans', 'regular', 'bold') if k in s]:
                 cut(cache, s[kind], [ord(c) for c in chars] if chars else list(numbers(s['range'])), OUT / f'{code}-{kind}.woff2')
+        # A script with its own bold file already heads with it.
+        heavy = {} if 'bold' in s else {name: f'{files}-heavy' for name in HEAVY}
+        if files == code and heavy:
+            # Only the homepage wears these, so a script cut down to its characters takes the homepage's alone.
+            letters = [ord(c) for c in used(code, 'sites-hub')] if s.get('pages_only') else list(numbers(s['range']))
+            cut(cache, s['serif'], letters, OUT / f'{code}-heavy.woff2', HEAVY["'Shrikhand'"])
         if chars:
             (OUT / f'{code}.txt').write_text(''.join(chars) + '\n')
         adjust = f" size-adjust: {s['size']};" if 'size' in s else ''
@@ -128,14 +142,15 @@ def main(cache):
         cuts = [(name, kind, w) for name, (kind, weights, *_) in FAMILIES.items() for w in weights]
         if 'bold' in s:
             cuts = [(name, 'bold' if name in DISPLAY or int(w.split()[0]) >= 500 else 'regular', w) for name, (_, weights, *_) in FAMILIES.items() for w in weights]
-        faces = [f"@font-face {{ font-family: {name}; src: url({files}-{kind}.woff2) format('woff2'); font-weight: {w};{' font-style: italic;' if len(FAMILIES[name]) > 2 else ''} font-display: swap; unicode-range: {s['range']};{adjust} }}"
+        faces = [f"@font-face {{ font-family: {name}; src: url({heavy.get(name, f'{files}-{kind}')}.woff2) format('woff2'); font-weight: {w};{' font-style: italic;' if len(FAMILIES[name]) > 2 else ''} font-display: swap; unicode-range: {s['range']};{adjust} }}"
                  for name, kind, w in cuts]
         (OUT / f'{code}.css').write_text(HEADER + '\n'.join(faces) + '\n')
     for code, faces in OWN.items():
         rules = []
         for family, source, name, weight, spec in faces:
-            cut(cache, source, list(numbers(spec)), OUT / f'{code}-{name}.woff2')
-            rules.append(f"@font-face {{ font-family: {family}; src: url({code}-{name}.woff2) format('woff2'); font-weight: {weight}; font-display: swap; unicode-range: {spec}; }}")
+            file = f'{code}-heavy' if family in HEAVY else f'{code}-{name}'
+            cut(cache, source, list(numbers(spec)), OUT / f'{file}.woff2', HEAVY.get(family))
+            rules.append(f"@font-face {{ font-family: {family}; src: url({file}.woff2) format('woff2'); font-weight: {weight}; font-display: swap; unicode-range: {spec}; }}")
         (OUT / f'{code}.css').write_text(HEADER + '\n'.join(rules) + '\n')
 
 

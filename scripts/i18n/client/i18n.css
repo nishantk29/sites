@@ -37,6 +37,8 @@ h2.i18n-name.i18n-name { font-family: "Shrikhand", serif; font-style: normal; fo
 /* The homepage's ten panels are narrow on a laptop: a long name wraps inside its own, smaller where words run long. */
 .jump span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
 @media (min-width: 900px) { :is(:lang(ru), :lang(id), :lang(sw), :lang(de), :lang(ha), :lang(fil), :lang(ta), :lang(ml)) .jump span { font-size: 15px; } }
+/* On a phone the same three scripts' long words would break inside the two columns at full size. */
+@media (max-width: 899px) { :is(:lang(ru), :lang(ta), :lang(ml)) .jump span { font-size: 14px; } }
 /* Long words break rather than push a small phone sideways. */
 :is(:lang(ru), :lang(de)) .site__words > * { hyphens: auto; overflow-wrap: break-word; min-width: 0; }
 
