@@ -47,7 +47,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .find .clear[hidden]{display:none}
 .go,.mic{flex:none;height:64px;border:0;border-radius:18px;background:var(--go);color:var(--on-go);cursor:pointer;display:grid;place-items:center;font-weight:800}
 .mic{width:64px}.go{padding-inline:var(--s5);flex-grow:1}
-.mic.on{animation:listen 1.2s ease-in-out infinite}
+.mic.on{animation:listen 1.2s ease-in-out 8}
 @keyframes listen{50%{transform:scale(1.08)}}
 .quiet{font-size:16px;line-height:1.45;color:var(--soft)}
 .tell{font-size:20px;line-height:1.4;font-weight:700}
