@@ -27,6 +27,8 @@ function maker() {
       if (cap) { const r = rings[rings.length - 1], n = along === 'y' ? [0, 1, 0] : along === 'z' ? [0, 0, Math.sign(r[2] - rings[0][2]) || 1] : [1, 0, 0]; for (let k = 1; k < sides - 1; k++) tri(at(r, 0)[0], at(r, k)[0], at(r, k + 1)[0], n, n, n, col, j); }
     },
     quad(a, b, c, d, n, colour, j) { const col = hex(colour); tri(a, b, c, n, n, n, col, j); tri(a, c, d, n, n, n, col, j); },
+    // A square of cloth whose colours run into each other from corner to corner.
+    cloth(p, n, c, j) { for (const i of [0, 1, 2, 0, 2, 3]) corner(p[i], n, hex(c[i]), j); },
     tri(a, b, c, n, colour, j) { tri(a, b, c, n, n, n, hex(colour), j); },
   };
 }
@@ -112,8 +114,8 @@ const FLAGS = {
 function flag(m, side, y = 0.95) {
   m.tube([[0.1, 0.35, -0.2, 0.016, 0.016], [0.1, y + 0.86, -0.2, 0.013, 0.013]], 3, '#2f4a86', 0);
   m.tube([[0.1, y + 0.84, -0.2, 0.04, 0.02], [0.1, y + 0.98, -0.2, 0.02, 0.01]], 4, GOLD, 0);
-  const W = 7, H = 6, w = 0.86, h = 0.74;
-  for (let i = 0; i < W; i++) for (let k = 0; k < H; k++) { const z = (a) => -0.19 + (a / W) * w, t = (b) => y + 0.06 + (b / H) * h; m.quad([0.1, t(k), z(i)], [0.1, t(k), z(i + 1)], [0.1, t(k + 1), z(i + 1)], [0.1, t(k + 1), z(i)], [1, 0, 0], FLAGS[side]((i + 0.5) / W, (k + 0.5) / H), JOINT.flag); }
+const W = 9, H = 7, w = 0.80, h = 0.66, at = (i, k) => [0.1, y + 0.12 + (k / H) * h, -0.19 + (i / W) * w], dye = (i, k) => FLAGS[side](i / W, k / H);
+  for (let i = 0; i < W; i++) for (let k = 0; k < H; k++) { const q = [[i, k], [i + 1, k], [i + 1, k + 1], [i, k + 1]]; m.cloth(q.map((c) => at(...c)), [1, 0, 0], q.map((c) => dye(...c)), JOINT.flag); }
 }
 
 // A horse, with a rider unless it draws a gun.
@@ -179,12 +181,12 @@ function cart(m = maker()) {
 
 // What each kind wears. `far` is the coat seen from a long way off: each army in the colour the page's key gives it, so all the
 // French horse are in blue here, though its dragoons wore green.
-const FRANCE = { coat: '#2f55a8', far: '#2c5cc4', legs: '#f4eee0', trim: RED, lapel: WHITE, hat: 'cocked', flag: 'france', carriage: '#6f7f5c', roll: '#c9bda6', mount: '#7d4c2e' };
-const RUSSIA = { coat: '#3e7040', far: '#3f7d3c', legs: '#f1ebdc', trim: RED, hat: 'shako', plume: '#e9e0c8', flag: 'russia', carriage: '#58783f', roll: '#a59a84', mount: '#8a5a37', sash: '#e0c27a' };
+const FRANCE = { coat: '#3c62b0', far: '#3c68c6', legs: '#f4eee0', trim: RED, lapel: WHITE, hat: 'cocked', flag: 'france', carriage: '#6f7f5c', roll: '#c9bda6', mount: '#7d4c2e' };
+const RUSSIA = { coat: '#4a7b49', far: '#4d8a47', legs: '#f1ebdc', trim: RED, hat: 'shako', plume: '#e9e0c8', flag: 'russia', carriage: '#58783f', roll: '#a59a84', mount: '#8a5a37', sash: '#e0c27a' };
 const AUSTRIA = { coat: '#f3eddd', far: '#fbf4e2', legs: '#ece4d2', trim: RED, lapel: '#f3eddd', hat: 'crest', flag: 'austria', carriage: '#c9a13b', roll: '#8d867a', mount: '#6d452b', sash: '#e8bd3e' };
 export const KINDS = {
-  'france-foot': FRANCE, 'france-light': { ...FRANCE, legs: '#3a5da6', lapel: '#2f55a8', hat: 'shako', plume: '#4f8a3f' }, 'france-guardFoot': { ...FRANCE, hat: 'bearskin' },
-  'france-horse': { ...FRANCE, hat: 'brass', cloth: '#2f55a8', roll: WHITE }, 'france-heavy': { ...FRANCE, hat: 'steel', plate: true, mount: '#352a28', cloth: '#2f55a8' }, 'france-guardHorse': { ...FRANCE, hat: 'bearskin', cloth: '#27478f', mount: '#2e2524', roll: WHITE },
+  'france-foot': FRANCE, 'france-light': { ...FRANCE, legs: '#3a5da6', lapel: '#3c62b0', hat: 'shako', plume: '#4f8a3f' }, 'france-guardFoot': { ...FRANCE, hat: 'bearskin' },
+  'france-horse': { ...FRANCE, hat: 'brass', cloth: '#3c62b0', roll: WHITE }, 'france-heavy': { ...FRANCE, hat: 'steel', plate: true, mount: '#352a28', cloth: '#3c62b0' }, 'france-guardHorse': { ...FRANCE, hat: 'bearskin', cloth: '#27478f', mount: '#2e2524', roll: WHITE },
   'france-staff': { ...FRANCE, hat: 'cocked', cloth: RED, roll: GOLD, mount: '#6b4129' }, 'france-chief': { ...FRANCE, coat: '#9b978c', far: '#9b978c', hat: 'cocked', cloth: RED, mount: '#f1ece1', sock: '#cfc6b6', roll: '#9b978c' },
   'russia-foot': RUSSIA, 'russia-guardFoot': { ...RUSSIA, hat: 'mitre' }, 'russia-horse': { ...RUSSIA, lance: true, cloth: '#3e7040' }, 'russia-guardHorse': { ...RUSSIA, coat: '#f3eee2', far: '#cfe0bf', hat: 'crest', comb: '#241f1f', cloth: '#3e7040', mount: '#4a3022' },
   'austria-foot': AUSTRIA, 'austria-horse': { ...AUSTRIA, hat: 'shako', cloth: '#b4463a' }, 'austria-heavy': { ...AUSTRIA, cloth: '#b4463a', mount: '#3b2e26' },

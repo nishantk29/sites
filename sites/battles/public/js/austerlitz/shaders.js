@@ -116,7 +116,8 @@ void main(){
   // Washes go on in a few steps, each with a soft edge.
   float step3=(floor(lit*3.5)+smoothstep(.3,.7,fract(lit*3.5)))/3.5; lit=mix(lit,step3,.45);
   // Frost: the paper left nearly bare, thickest in hollows and shade. Where men have marched it is broken and the wet earth shows.
-  float n1=noise(w.xz*1.3), n2=noise(w.xz*4.1+9.), first=texture(tread,uv+(vec2(n1,n2)-.5)*.004).r, been=smoothstep(0.,.02,now-first+(n2-.5)*.012)*(1.-step(.998,first));
+  float n1=noise(w.xz*1.3), n2=noise(w.xz*4.1+9.);
+  vec2 trod=texture(tread,uv).rg; float been=smoothstep(.30,.80,trod.g+(n1-.5)*.5+(n2-.5)*.3)*smoothstep(0.,.025,now-trod.r+(n2-.5)*.012);
   vec3 base=g.rgb; float rime=frost*smoothstep(.18,.75,n1*.45+n2*.25+.45*(1.-sh)+.28)*(1.-.35*step(.5,g.a));
   base=mix(base,vec3(.945,.95,.955),rime*.62*(1.-been)); base=mix(base,base*vec3(.80,.73,.66)+(n2-.5)*.10,been*(.55+.35*n1));
   vec3 c=base*mix(shadeTint,sunTint,clamp(lit,0.,1.15));
@@ -236,13 +237,19 @@ ${NOISE}
 void main(){
   vec2 px=uv*size/ratio; vec2 one=ratio/size;
   vec2 wob=(vec2(noise(px*.045),noise(px*.045+31.))-.5)*2.2+(vec2(noise(px*.22),noise(px*.22+17.))-.5)*1.;
-  vec2 q=uv+wob*one; vec3 c=texture(scene,q).rgb;
-  vec3 l=texture(scene,q-vec2(one.x*1.6,0.)).rgb, r=texture(scene,q+vec2(one.x*1.6,0.)).rgb, u=texture(scene,q+vec2(0.,one.y*1.6)).rgb, d=texture(scene,q-vec2(0.,one.y*1.6)).rgb;
-  vec3 soft=(l+r+u+d)*.25; const vec3 Y=vec3(.3,.59,.11);
-  float edge=clamp(dot(soft-c,Y),-.2,.2); c=mix(c,soft,.12); c*=1.-clamp(edge,0.,.2)*1.15;
+  vec2 q=uv+wob*one;
+  // Wet paint settles in flat dabs with a clean edge: of the four corners round a point, take the colour of the calmest one.
+  vec3 sum[4], sq[4]; for(int i=0;i<4;i++){ sum[i]=vec3(0.); sq[i]=vec3(0.); }
+  vec2 dab=one*mix(.52,.84,noise(px*.02+3.));
+  for(int y=-2;y<3;y++) for(int x=-2;x<3;x++){ vec3 t=texture(scene,q+vec2(x,y)*dab).rgb, t2=t*t;
+    if(x<1&&y<1){ sum[0]+=t; sq[0]+=t2; } if(x>-1&&y<1){ sum[1]+=t; sq[1]+=t2; } if(x<1&&y>-1){ sum[2]+=t; sq[2]+=t2; } if(x>-1&&y>-1){ sum[3]+=t; sq[3]+=t2; } }
+  vec3 c=vec3(0.), soft=(sum[0]+sum[1]+sum[2]+sum[3])/36.; float all=0.;
+  for(int i=0;i<4;i++){ vec3 m=sum[i]/9., v=abs(sq[i]/9.-m*m); float k=1./(1e-4+pow(v.r+v.g+v.b,1.5)*90.); c+=m*k; all+=k; } c=mix(c/all,texture(scene,q).rgb,.30);
+  const vec3 Y=vec3(.3,.59,.11);
+  float edge=clamp(dot(soft-c,Y),-.2,.2); c=mix(c,soft,.10); c*=1.-clamp(edge,0.,.2)*1.5;
   float tone=dot(c,Y); float grain=(noise(px*.9)-.5)*.6+(noise(px*.42+5.)-.5)*.5+(hash(floor(px*1.6))-.5)*.25;
   c+=grain*(.028+.085*(1.-tone)); 
-  c=mix(c,c*c*(3.-2.*c),.22); c=mix(vec3(dot(c,Y)),c,.80);
+  c=mix(c,c*c*(3.-2.*c),.22); c=mix(vec3(dot(c,Y)),c,.88);
   vec2 e=min(px,size/ratio-px); float m=min(e.x,e.y); float rag=(fbm(px*.03)-.5)*15.+(noise(px*.3)-.5)*3.;
   vec3 bare=paper*(1.+grain*.05); float in_=smoothstep(8.,10.,m+rag); c*=1.-.16*smoothstep(14.,9.5,m+rag)*in_; c=mix(bare,c,in_);
   o=vec4(c*dim,1.);

@@ -240,9 +240,9 @@ function build(gl, canvas, army, img, redraw) {
   const fires = FIRE.map((f) => ({ ...f, t0: at(f.from), t1: at(f.to) }));
   const troops = mountTroops(gl, { program, army, extras, heightAt, isWet, fires, taken: at, duration: DURATION });
   const air = weather({ fires, chimneys, heightAt });
-  // Frost lies on the fields until boots break it: one byte for each patch of ground says when that was.
+  // Frost lies on the fields until boots break it: for each patch of ground, when that was and how thoroughly.
   const TREAD = 400, tread = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tread); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, TREAD, TREAD, 0, gl.RED, gl.UNSIGNED_BYTE, trodden(army, DURATION, TREAD)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+  gl.bindTexture(gl.TEXTURE_2D, tread); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, TREAD, TREAD, 0, gl.RG, gl.UNSIGNED_BYTE, trodden(army, DURATION, TREAD)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
 
   // Where the player's name tags stand, so place names can keep clear of them.

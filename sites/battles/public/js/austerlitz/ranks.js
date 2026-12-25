@@ -105,17 +105,22 @@ export function roles(unit) {
   return out;
 }
 
-/** The hour each patch of ground was first walked on, 0 to 254, or 255 where nobody came: size x size bytes over the whole field. */
+/** When each patch of ground was first walked on (0 to 255 over the battle) and how well trodden it is, as size x size pairs of bytes. */
 export function trodden(army, duration, size, wide = 200) {
-  const map = new Uint8Array(size * size).fill(255), p = [0, 0], rand = rng(9);
+  const when = new Uint8Array(size * size).fill(255), out = new Uint8Array(size * size * 2), p = [0, 0], rand = rng(9);
   for (const u of army) for (let t = 0; t <= duration; t += 0.7) {
     const o = orders(u, t), mark = Math.round((t / duration) * 254);
     for (let i = Math.floor(rand() * 3); i < u.figures.length; i += 3) {
       if (u.figures[i].falls < t) continue;
       stand(o, u.figures[i], i, p);
       const cx = Math.round((p[0] / wide + 0.5) * size), cz = Math.round((p[1] / wide + 0.5) * size);
-      for (let z = -1; z < 2; z++) for (let x = -1; x < 2; x++) { const k = (cz + z) * size + cx + x; if (map[k] > mark) map[k] = mark; }
+      for (let z = -1; z < 2; z++) for (let x = -1; x < 2; x++) { const k = (cz + z) * size + cx + x; if (when[k] > mark) when[k] = mark; }
     }
   }
-  return map;
+  // Soften the edge: a patch beside trodden ground is half trodden, from the same time on.
+  for (let z = 2; z < size - 2; z++) for (let x = 2; x < size - 2; x++) {
+    let first = 255, sum = 0; for (let b = -2; b < 3; b++) for (let a = -2; a < 3; a++) { const w = when[(z + b) * size + x + a]; if (w < 255) { sum++; if (w < first) first = w; } }
+    const k = z * size + x; out[k * 2] = when[k] < 255 ? when[k] : first; out[k * 2 + 1] = (sum / 25) * 255;
+  }
+  return out;
 }
