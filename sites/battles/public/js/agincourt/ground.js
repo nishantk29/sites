@@ -39,6 +39,8 @@ export function trodden(army, tables, duration) {
     return out;
   };
   const when = soft(first, true), heavy = soft(weight);
+  // Ground nobody reached borrows its neighbour's moment, so that the edge of the mud is drawn by its weight alone.
+  for (let pass = 0; pass < 5; pass++) { const now = when.slice(); for (let k = WIDE; k < when.length - WIDE; k++) if (now[k] === Infinity) when[k] = Math.min(now[k - 1], now[k + 1], now[k - WIDE], now[k + WIDE]); }
   const edge = (k) => Math.min(1, Math.max(0, (Math.floor(k / WIDE) / GRAIN - 3) / 34)) ** 1.5; // lighter towards the far end of the page, where the French only stood
   const map = new Uint8Array(WIDE * TALL * 2);
   for (let k = 0; k < WIDE * TALL; k++) { map[k * 2] = when[k] === Infinity ? 255 : Math.round((when[k] / duration) * 254); map[k * 2 + 1] = Math.round(255 * (1 - Math.exp(-(heavy[k] / 12) * edge(k)))); }

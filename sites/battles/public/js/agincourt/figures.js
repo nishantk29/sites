@@ -78,7 +78,7 @@ function humanParts(mounted) {
   // Heads: a pointed bascinet with its visor shut, a kettle hat, a hood, bare hair, or a crown on a helmet.
   for (const w of [WHEN.bascinet, WHEN.crown]) {
     add(J.head, [0, -3, 0], 11.5, J.head, [0, 5, 1], 8, 'steelDark', { when: w }); add(J.head, [0, 11, 0], 9.8, J.head, [0, 22, -3], 2.6, 'steel', { when: w, nudge: 3 });
-    if (w === WHEN.bascinet) { add(J.head, [0, 9, 6], 7.6, J.head, [0, 7, 16], 2, 'steel', { when: w, nudge: 6 }); add(J.head, [-6, 12, 11], 0.5, J.head, [6, 12, 11], 0.5, 'black', { when: w, shape: 'thread', nudge: 10 }); }
+    if (w === WHEN.bascinet) { add(J.head, [0, 9.5, 2.5], 8.6, J.head, [0, 6, 12], 1.8, 'steel', { when: w, nudge: 8 }); add(J.head, [-5.5, 12.5, 7.5], 0.5, J.head, [5.5, 12.5, 7.5], 0.5, 'black', { when: w, shape: 'thread', nudge: 10 }); }
   }
   if (!mounted) {
     add(J.head, [0, 9, 2], 6.8, J.head, [0, 12, 2], 6.8, 'skin', { when: WHEN.crown, nudge: 6 });
@@ -99,7 +99,7 @@ function humanParts(mounted) {
   tool(TOOL.spear, [[[0, -46, 0], 1.2, [0, 76, 0], 1.2, 'wood'], [[0, 76, 0], 2.7, [0, 90, 0], 0.5, 'white']]);
   if (mounted) return out;
   tool(TOOL.sword, [[[0, 2, 0], 1.9, [0, 44, 0], 0.7, 'white'], [[-6, 3, 0], 1.2, [6, 3, 0], 1.2, 'gold']]);
-  tool(TOOL.axe, [[[0, -34, 0], 1.3, [0, 56, 0], 1.3, 'wood'], [[0, 50, -7], 2.8, [0, 50, 10], 5, 'steel'], [[0, 56, 0], 2, [0, 68, 0], 0.5, 'white']]);
+  tool(TOOL.axe, [[[0, -34, 0], 1.3, [0, 56, 0], 1.3, 'wood'], [[0, 44, 5], 2.7, [0, 54, 5], 2.7, 'steel'], [[0, 49, -1], 2.4, [0, 48, -10], 0.4, 'steel'], [[0, 56, 0], 1.6, [0, 68, 0], 0.4, 'white']]);
   tool(TOOL.mallet, [[[0, -6, 0], 1.5, [0, 24, 0], 1.5, 'wood'], [[0, 26, -8], 5.6, [0, 26, 8], 5.6, 'wood', J.tool, 6]]);
   tool(TOOL.stake, [[[0, -34, 0], 2.4, [0, 62, 0], 2.4, 'wood'], [[0, 62, 0], 2.4, [0, 76, 0], 0.4, 'white']]);
   tool(TOOL.crossbow, [[[0, 16, 12], 2, [0, 20, 38], 2, 'wood', J.chest, 6], [[-18, 18, 28], 1.2, [0, 20, 37], 1.6, 'steelDark', J.chest, 7], [[18, 18, 28], 1.2, [0, 20, 37], 1.6, 'steelDark', J.chest, 7]]);
