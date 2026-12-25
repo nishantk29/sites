@@ -106,6 +106,8 @@
   "danger.call": "Tumawag sa {number} para sa agarang tulong.",
   "place.title": "Wika at bansa",
   "place.language": "Wika",
+  "place.search": "Maghanap ng wika",
+  "place.close": "Isara",
   "place.country": "Bansa",
   "place.in": "India",
   "place.ae": "United Arab Emirates",

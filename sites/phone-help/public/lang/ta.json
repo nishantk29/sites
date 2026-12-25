@@ -106,6 +106,8 @@
   "danger.call": "அவசர உதவிக்கு {number}-க்கு போன் செய்யுங்கள்.",
   "place.title": "மொழியும் நாடும்",
   "place.language": "மொழி",
+  "place.search": "மொழியைத் தேடுங்கள்",
+  "place.close": "மூடு",
   "place.country": "நாடு",
   "place.in": "இந்தியா",
   "place.ae": "ஐக்கிய அரபு அமீரகம் (UAE)",

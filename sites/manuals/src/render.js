@@ -142,10 +142,13 @@ export function fileNameFor(entry, doc) {
 // Where a file comes from, said on every row.
 export const sourceLabel = (entry) => (entry.docs.some((d) => d.source === 'internet-archive') ? 'Internet Archive scan' : "Maker's own");
 
+// Some models carry their maker's name already ("Apple Watch"): don't say it twice.
+export const fullName = ({ brand, model }) => (model.startsWith(`${brand} `) ? model : `${brand} ${model}`);
+
 // One model as a row. The whole row opens the model's page, where the files are.
 function modelRow(entry) {
   return `<li><a class="row" href="/m/${entry.brandSlug}/${entry.modelSlug}">
-  <span class="row__name">${esc(entry.brand)} ${esc(entry.model)}</span>
+  <span class="row__name">${esc(fullName(entry))}</span>
   <span class="row__kind">${esc(entry.category)}</span>
   <span class="row__docs">${plural(entry.docs.length, 'file')}</span>
   <span class="row__from">${sourceLabel(entry)}</span>${CHEVRON}
@@ -280,7 +283,7 @@ export function model(entry) {
   const how = howFor(entry.category);
   const body = `<section class="top top--art">
   <div><p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a> <a href="/t/${group.slug}">${group.name}</a></p>
-  <h1>${esc(entry.brand)} ${esc(entry.model)}</h1>
+  <h1>${esc(fullName(entry))}</h1>
   <p class="sub">${esc([entry.category, sourceLabel(entry)].filter(Boolean).join('. '))}</p></div>
   ${art(group.slug)}
 </section>
@@ -290,8 +293,8 @@ export function model(entry) {
   ${how ? `<p class="how-link"><a href="/how/${how.slug}">${howTitle(how)} ${ARROW}</a></p>` : ''}
   <p class="sub">Files come from the maker when you ask for them. If the maker's server turns us away, you get the maker's own link instead.</p>
 </section>
-${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
-  return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
+${searchElsewhere(fullName(entry))}`;
+  return { title: `${fullName(entry)} manual | ${SITE}`, description: `Download the ${fullName(entry)} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
 
 export const how = (entry, models) => howPage(entry, models, esc);
