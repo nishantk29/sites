@@ -79,7 +79,7 @@ label{font-weight:700;font-size:var(--f-fs-sm)}
    on the page under it (beside it on a laptop). Amber is the lamp: the rung you can climb, the points in the pot, and the
    piece that climbs. */
 .tr{--tr-wall:#1F3247;--tr-rail:#8EA6C0;--tr-plank:#33506D;--tr-lamp:#F4BE50;--tr-dark:#0F2033;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto;min-height:calc(100svh - var(--f-header-h))}
-.tr-stage{--f-ink:#F6F7F9;--f-line:#F6F7F9;--muted:#C6D0DB;background:var(--tr-wall);color:var(--f-ink);display:flex;flex-direction:column;gap:var(--f-s3);padding:var(--f-s2) max(var(--f-margin),calc((100% - 76rem) / 2)) var(--f-s4);min-width:0}
+.tr-stage{--tr-wide:76rem;--f-ink:#F6F7F9;--f-line:#F6F7F9;--muted:#C6D0DB;background:var(--tr-wall);color:var(--f-ink);display:flex;flex-direction:column;gap:var(--f-s3);padding:var(--f-s2) max(var(--f-margin),calc((100% - var(--tr-wide)) / 2)) var(--f-s4);min-width:0}
 .tr-ground{box-sizing:border-box;width:100%;max-width:44rem;justify-self:center;padding:var(--f-s4) var(--f-margin);display:grid;gap:var(--f-s2);align-content:center}
 .tr-ground .f-btn,.tr-more .f-btn{width:100%}
 .tr-more{box-sizing:border-box;width:100%;max-width:44rem;justify-self:center;padding:0 var(--f-margin) var(--f-s3);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
@@ -211,7 +211,7 @@ div.tile{cursor:default}
   .tr-ladder{gap:var(--f-s3)}
   .tr-ladder li{min-height:64px;font-size:var(--f-fs-lg)}
   /* the winner steps up last */
-.ranks .is-top{animation-delay:.12s;min-height:96px;font-size:40px}
+  .ranks .is-top{animation-delay:.12s;min-height:96px;font-size:40px}
   .tr-final .clue-text{font-size:64px}
 }
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
@@ -233,7 +233,8 @@ div.tile{cursor:default}
   .clue-text,.clue-answer{font-size:22px}
   .cat .tiles,.tr-climb{padding-block:var(--f-s1);gap:var(--f-s1)}
   .tr-rung{min-height:28px;font-size:var(--f-fs-md)}
-  .tr-climb{margin-bottom:0}
+  .tr-climb{grid-template-columns:1fr;grid-auto-rows:1fr;border-width:0 4px;padding-inline:0;height:100%;box-sizing:border-box;margin-bottom:0}
+  .tr-rung:nth-child(1){order:5}.tr-rung:nth-child(2){order:4}.tr-rung:nth-child(3){order:3}.tr-rung:nth-child(4){order:2}.tr-rung:nth-child(5){order:1}
 }
 
 /* motion: the shared interaction states (docs/design-standard.md): hover lifts, press sinks, off under reduced motion */
