@@ -2268,6 +2268,15 @@
       "check": "sites/health-care/test/pages.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-254",
+      "rule": "Every battle page names the country or sea the battle was fought in, in the line under its title",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
