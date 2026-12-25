@@ -53,85 +53,112 @@
 .ws-score{display:flex;justify-content:space-between;align-items:center;gap:var(--f-s2);min-height:36px;padding:0 var(--f-s2);border-radius:var(--f-r-card);background:var(--seat);color:#fff;min-width:0;opacity:1}
 .ws-score[aria-current]{outline:3px solid var(--f-ink);outline-offset:-1px}
 .ws-score__name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ws-news,.ws-hint,.ws-left{margin:0;line-height:1.35}
+.ws-news,.ws-hint{margin:0;line-height:1.35}
 .ws-news{min-height:2.7em}
-.ws-hint{font-weight:700;min-height:2.7em}
-.ws-left{font-size:var(--f-fs-small)}
+.ws-hint{font-weight:700}
+.ws-left{margin-left:auto;font-weight:700}
 
-.ws-road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
-.ws-way{display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--f-s1);padding:var(--f-s2);border:0;border-radius:var(--f-r-card);color:#17150f;font:inherit;text-align:center;min-width:0;height:clamp(16rem,calc(100svh - 33rem),28rem)}
-.ws-way--slate{background:#b9c9df}
-.ws-way--flint{background:#f0b795}
-.ws-way--chalk{background:#ebe5d0}
-.ws-way--aim{cursor:pointer;outline:3px solid var(--f-ink);outline-offset:1px}
-.ws-way--gone{background:color-mix(in srgb,var(--f-ink) 8%,transparent);color:var(--f-ink);align-content:center}
-.ws-way__name{display:grid;line-height:1.2}
-.ws-way__prize{display:grid;line-height:1.15}
+/* The road: a hillside at dusk, the same by day and night, so the pale waystones stand out of it. */
+.ws-road{--sky:#3E6B4C;--hill:#2F5A3A;--earth:#1B3A24;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2);padding:var(--f-s2) var(--f-s3) 0;margin:0 calc(var(--f-s4) * -1);background:var(--sky);color:#fff;overflow:hidden;height:clamp(17rem,calc(100svh - 27rem),30rem);box-sizing:border-box}
+.ws-road::before{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:46%;background:var(--hill);border-radius:50% 50% 0 0 / 34% 60% 0 0}
+.ws-road::after{content:"";position:absolute;inset:auto 0 0;height:var(--f-s7);background:var(--earth)}
+.ws-road > *{position:relative;z-index:1}
+.ws-way{display:grid;grid-template-rows:auto auto minmax(0,1fr) var(--f-s7);gap:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;min-width:0;min-height:0}
+.ws-way--aim{cursor:pointer}
+.ws-way--gone{display:grid;grid-template-rows:none;align-content:center}
+.ws-way__name{line-height:1.2}
+.ws-way__prize{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:var(--f-s2);line-height:1.2}
 .ws-way__prize strong{font-size:var(--f-fs-h3)}
-.ws-way__stack{display:flex;flex-direction:column-reverse;min-height:0;border-bottom:4px solid #17150f;background:rgb(255 255 255 / .45)}
-.ws-block{display:grid;place-items:center;min-height:0;overflow:hidden;background:var(--seat);color:#fff;font-size:var(--f-fs-small);font-weight:700;line-height:1;box-shadow:inset 0 -2px 0 rgb(255 255 255 / .55)}
-.ws-block{container-type:size}
-@container (max-height:13px){.ws-block > span{visibility:hidden}}
+.ws-way__stand{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0;padding-top:var(--f-s2)}
+.ws-slab{display:flex;flex-direction:column-reverse;width:100%;max-width:12rem;min-height:0;box-sizing:border-box;border-radius:46% 40% 0 0 / 1.6rem 1.2rem 0 0}
+.ws-slab--slate{background:#b9c9df}
+.ws-slab--flint{background:#f0b795}
+.ws-slab--chalk{background:#ebe5d0}
+.ws-way--aim .ws-slab{outline:3px solid #fff;outline-offset:2px}
+.ws-way:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.ws-block{display:grid;place-items:center;min-height:0;margin-inline:var(--in,4%);overflow:hidden;background:var(--seat);color:#fff;border-radius:1.9rem 1.6rem 1.7rem 2rem;font-size:var(--f-fs-small);font-weight:700;line-height:1;container-type:size}
+@container (max-height:14px){.ws-block > span{visibility:hidden}}
 .ws-block--new{box-shadow:inset 0 0 0 3px #ffd24a}
-.ws-block--ghost{background:transparent;color:#17150f;border:3px dashed var(--seat);box-sizing:border-box;box-shadow:none}
-.ws-way__foot{font-weight:700;line-height:1.2;min-height:2.4em;display:grid;place-items:center}
+.ws-block--ghost{background:transparent;color:#17150f;border:3px dashed var(--seat);box-sizing:border-box}
+.ws-way__foot{font-weight:700;font-size:var(--f-fs-small);line-height:1.15;display:grid;place-items:center}
+.ws-slab--away{position:absolute;bottom:0;left:50%;transform:translateX(-50%);visibility:hidden}
 
 .ws-stones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr);gap:var(--f-s2)}
 .ws-pocket{display:grid;padding-left:var(--f-s2);border-left:3px solid color-mix(in srgb,var(--f-ink) 30%,transparent)}
-.ws-stone{display:grid;place-content:center;justify-items:center;gap:var(--f-s1);min-height:76px;padding:var(--f-s1);border:0;border-radius:40% 40% 36% 36% / 46% 46% 40% 40%;color:#17150f;font:inherit;cursor:pointer;min-width:0}
+.ws-stone{display:grid;place-content:center;justify-items:center;gap:var(--f-s1);min-height:84px;padding:var(--f-s1);border:0;border-radius:46% 42% 40% 44% / 54% 48% 44% 46%;color:#17150f;font:inherit;cursor:pointer;min-width:0}
 .ws-stone:disabled{cursor:default}
-.ws-stone--slate{background:#b9c9df}
+.ws-stone--slate{background:#a9bddb}
 .ws-stone--flint{background:#f0b795}
-.ws-stone--chalk{background:#ebe5d0}
-.ws-stone[aria-pressed="true"]{outline:4px solid var(--f-ink);outline-offset:1px;transform:translateY(-3px)}
+.ws-stone--chalk{background:#dcd3b4}
+.ws-stone[aria-pressed="true"]{outline:4px solid var(--f-ink);outline-offset:1px}
 .ws-stone--empty{background:transparent;color:var(--f-ink);cursor:default;border:2px dashed color-mix(in srgb,var(--f-ink) 45%,transparent)}
+.ws-stone--keep{background:var(--f-ink);color:var(--f-bg)}
+.ws-stone--keep .ws-stone__kind{font-weight:700;font-size:var(--f-fs-body)}
 .ws-stone__n{font-size:var(--f-fs-h2);font-weight:800;line-height:1}
 .ws-stone__kind,.ws-stone__none{line-height:1.1;font-size:var(--f-fs-small)}
-.ws-after{min-height:52px;display:grid}
+
+/* The end: the seven waystones on the hill, each topped with a stone of whoever took it. */
+.ws-road--end{align-self:stretch;margin:calc(var(--f-s5) * -1) calc(50% - 50vw) var(--f-s2);padding:var(--f-s5) max(var(--f-s4),calc(50vw - 22rem)) var(--f-s5);height:clamp(150px,32svh,280px);grid-template-columns:repeat(7,minmax(0,1fr));align-items:end}
+.ws-road--end::after{height:var(--f-s5)}
+.ws-won{justify-items:center;display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.ws-won--broad{height:80%}
+.ws-won--low{height:62%}
+.ws-won .ws-block{width:88%;max-width:min(4.5rem,9svh);aspect-ratio:5/3;border-radius:50%;container-type:normal;margin:0 auto;position:relative;z-index:1;margin-bottom:-6px}
+.ws-won .ws-slab{height:100%}
+.ws-result__head{display:grid;gap:var(--f-s3)}
+#app{overflow-x:clip}
 
 .ws-final{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
 .ws-final__row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name total" "taken total";align-items:center;gap:var(--f-s1) var(--f-s3);padding:var(--f-s3);border-radius:var(--f-r-card);background:var(--seat);color:#fff}
 .ws-final__name{grid-area:name;font-weight:700;overflow-wrap:anywhere}
 .ws-final__row strong{grid-area:total;font-size:var(--f-fs-h3)}
 
-/* a short phone: the headings close up and the columns give up height, so the stones stay on screen */
+/* a short phone: everything above the road closes up, so the stones stay on screen */
 @media (max-height:44rem) and (orientation:portrait){
-  .ws-way{height:clamp(15rem,calc(100svh - 28rem),20rem);padding:var(--f-s2) var(--f-s1)}
-  .ws-way__name,.ws-way__prize{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:var(--f-s1)}
-  .ws-way__prize span,.ws-way__name span{font-size:var(--f-fs-small)}
-  .ws-way__foot{min-height:1.2em}
-  .ws-news{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-  .ws-left{display:none}
-  .ws-stone{min-height:60px}
+  .ws-table{padding-top:var(--f-s1);gap:var(--f-s2)}
+  .ws-top{gap:var(--f-s1)}
+  .ws-headline{min-height:0}
+  .ws-h1{font-size:var(--f-fs-h3)}
+  .ws-road{height:clamp(14rem,calc(100svh - 20.5rem),24rem)}
+  .ws-news{font-size:var(--f-fs-small);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .ws-stone{min-height:64px}
 }
 /* a tablet held upright: one column, with room to be tall */
 @media (min-width:48rem) and (orientation:portrait){
   .ws-table{max-width:44rem}
-  .ws-way{height:clamp(20rem,calc(100svh - 34rem),34rem)}
-  .ws-setup,.ws-result{max-width:36rem}
+  .ws-road:not(.ws-road--end){height:clamp(24rem,calc(100svh - 27rem),44rem);margin:0;border-radius:var(--f-r-field)}
+  .ws-stone{min-height:120px}
+  .ws-stone__n{font-size:var(--f-fs-h1)}
 }
+.ws-setup,.ws-result{max-width:36rem}
 /* a laptop, or a tablet or phone on its side: the road on the left, everything else beside it */
 @media (orientation:landscape) and (min-width:36rem){
-  .ws-table{display:grid;max-width:68rem;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;column-gap:var(--f-s5);align-content:start}
-  .ws-road{grid-column:1;grid-row:1 / 3}
+  .ws-table{display:grid;max-width:72rem;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;column-gap:var(--f-s6);align-content:start}
+  .ws-road{grid-column:1;grid-row:1 / 3;margin:0;border-radius:var(--f-r-field);height:clamp(16rem,calc(100svh - 9rem),40rem)}
   .ws-top{grid-column:2;grid-row:1}
   .ws-hand{grid-column:2;grid-row:2}
-  .ws-way{height:clamp(16rem,calc(100svh - 10rem),36rem)}
-  .ws-setup,.ws-result{max-width:36rem}
+  .ws-stone{min-height:112px}
+  .ws-stone__n{font-size:var(--f-fs-h1)}
+  .ws-result{max-width:60rem;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--f-s7);align-content:start}
+  .ws-road--end{grid-column:1 / -1;grid-row:1;border-radius:0;margin:calc(var(--f-s5) * -1) calc(50% - 50vw) var(--f-s2);height:clamp(110px,32svh,280px)}
 }
 @media (orientation:landscape) and (max-height:31rem){
   .ws-table{padding-top:var(--f-s2);gap:var(--f-s2) var(--f-s4)}
-  .ws-way{height:calc(100svh - var(--f-header-h) - var(--f-s5))}
-  .ws-way__foot{min-height:1.2em}
-  .ws-headline{min-height:44px}
+  .ws-road:not(.ws-road--end){height:calc(100svh - var(--f-header-h) - var(--f-s5))}
+  .ws-headline{min-height:0}
   .ws-news{display:none}
-  .ws-left{display:none}
-  .ws-stone{min-height:60px}
-  .ws-hint{min-height:0}
+  .ws-stone{min-height:76px}
 }
-@media (prefers-reduced-motion:reduce){
-  .ws-stone[aria-pressed="true"]{transform:none}
+/* Motion, each thing once: a stone drops on to its pile; a raised waystone lifts away while the next one comes up. */
+@media (prefers-reduced-motion:no-preference){
+  .ws-block.is-landing{animation:ws-land 320ms var(--f-ease) both}
+  .ws-slab--away{visibility:visible;animation:ws-lift 560ms var(--f-ease) both}
+  .ws-slab.is-rising{animation:ws-up 360ms var(--f-ease) 300ms both}
+  .ws-won{animation:ws-up 320ms var(--f-ease) calc(var(--i) * 70ms) both}
 }
+@keyframes ws-land{from{transform:translateY(-12rem)}70%{transform:none}85%{transform:scale(1.06,.9)}}
+@keyframes ws-lift{25%{transform:translateX(-50%) scale(1.06);opacity:1}to{transform:translate(-50%,-14rem);opacity:0}}
+@keyframes ws-up{from{transform:translateY(100%)}}
 
 /* The table look: Waystone wears a moss green at the top and the foot (table.css). */
 body.f-std{--f-band:#244228}
