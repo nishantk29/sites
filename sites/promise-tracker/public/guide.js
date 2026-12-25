@@ -11,9 +11,26 @@ const make = (tag, props, ...kids) => {
   return el;
 };
 
+const compass = $('[data-compass]');
+if (compass) north(compass);
 const hero = $('[data-hero]');
 if (hero) frontPage(hero);
 $$('[data-course]').forEach(course);
+
+/** North, but whose north? Everything it does happens where it is tapped. */
+function north(box) {
+  const button = $('[data-north]', box);
+  const says = $('[data-north-says]', box);
+  const asks = says.textContent;
+  box.hidden = false;
+  button.onclick = () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', on);
+    box.classList.toggle('is-north', on);
+    if (!on) return says.replaceChildren(asks);
+    says.replaceChildren(make('b', { textContent: 'North London. ' }), 'The New River opened in 1613 to carry water to London. Its old course runs through Canonbury, next door to Highbury. ', make('a', { href: 'https://en.wikipedia.org/wiki/New_River_(London)', textContent: 'About the New River' }));
+  };
+}
 
 /** The front page: pick a plan, open its gates, and see how far the water gets. */
 function frontPage(box) {
@@ -21,12 +38,14 @@ function frontPage(box) {
   const picks = $$('[data-plan]', box);
   const gates = $('[data-gates]', box);
   const told = $('[data-told]', box);
-  const north = $('[data-north]', box);
+  const street = $('[data-street]', box);
   let plan;
   let open = [];
-  box.classList.add('is-live');
 
   const river = new River($('canvas', box), { measure, place });
+  // With no drawing the page stays as it was served: a plain line of gates, and plans that are links.
+  if (!river.g) return;
+  box.classList.add('is-live');
   document.fonts?.ready.then(() => river.resize());
 
   function measure(r) {
@@ -36,6 +55,7 @@ function frontPage(box) {
       const space = $('.up-space', box).getBoundingClientRect();
       const a = space.top - top + (r.w > 600 ? 158 : 128);
       const b = space.bottom - top - (r.w > 600 ? 154 : 134);
+      // The gates and "Your street" are evenly spaced, with the street where the river leaves.
       Object.assign(r, { len: r.h, base: r.w * (r.w > 600 ? 0.38 : 0.26), half: r.w > 600 ? 54 : 42, amp: r.w * 0.05, mouth: 1e6, turn: [a - 6, b + 6] });
       r.gates = Array.from({ length: n }, (_, i) => a + (b - a) * (n < 2 ? 0.5 : i / (n - 1)));
       return;
@@ -59,17 +79,29 @@ function frontPage(box) {
     const dy = inner.top - outer.top;
     const labels = $$('.up-gate', gates);
     const leaves = $$('.up-leaf', gates);
+    // On a phone every name starts on one line down the page, clear of the river at its widest.
+    const bank = r.vertical ? Math.max(...r.gates.map((s) => r.point(s).x + r.point(s).half)) + 22 : 0;
     r.gates.forEach((s, i) => {
       const p = r.point(s);
       const above = !r.vertical && i % 2 === 0;
       labels[i].classList.toggle('is-above', above);
-      const left = r.vertical ? p.x + p.half + 24 : p.x;
+      const left = r.vertical ? bank : p.x;
       const top = r.vertical ? p.y : p.y + (above ? -1 : 1) * (p.half + 15);
       put(labels[i], { left: `${left + dx}px`, top: `${top + dy}px`, maxWidth: r.vertical ? `${r.w - left - 16}px` : '' });
       r.leaves(s, open[i] ? 1 : 0).forEach((style, k) => {
         put(leaves[i * 2 + k], { ...style, left: `${parseFloat(style.left) + dx}px`, top: `${parseFloat(style.top) + dy}px` });
       });
     });
+    // The street is where the river ends: below the last gate on a phone, past its mouth on a wide screen.
+    if (r.vertical) {
+      // ...and stays inside the space above the words that follow.
+      const last = r.gates.at(-1);
+      const room = $('.up-space', box).getBoundingClientRect().bottom - inner.top - last;
+      put(street, { maxWidth: `${Math.min(190, r.w - bank - 12)}px`, left: `${bank + dx}px`, top: `${last + Math.min(100, room - street.offsetHeight / 2 - 2) + dy}px` });
+    } else {
+      const p = r.point(r.w * 0.9);
+      put(street, { maxWidth: '', left: `${r.w * 0.9 + dx}px`, top: `${p.y + p.half * 2.4 + dy}px` });
+    }
   }
 
   function flow() {
@@ -86,15 +118,19 @@ function frontPage(box) {
   }
   const readOn = () => ({ href: plan.href, textContent: 'Read what it would take' });
 
+  const state = (step, i) => `${step.place}: ${open[i] ? 'open, a yes' : 'shut, tap to open'}`;
+  const intro = () => say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
+
   function press(i) {
     open[i] = !open[i];
     const step = plan.route[i];
     const label = $$('.up-gate', gates)[i];
     label.setAttribute('aria-pressed', open[i]);
-    $('small', label).textContent = `${step.place}, ${open[i] ? 'open' : 'shut'}`;
+    $('small', label).textContent = state(step, i);
     flow();
-    if (open.includes(false)) say(step.name, step.does, readOn());
-    else say('Every gate is open', `This is what it would take. Where it stood on ${plan.asOf} is on its page.`, readOn());
+    const held = plan.route[open.indexOf(false)];
+    if (!held) say('Every gate is open', `The plan reaches your street. This is your try, not what has happened: where it stood on ${plan.asOf} is on its page.`, readOn());
+    else say(`${step.name}: ${open[i] ? 'you opened this gate' : 'shut again'}`, `${step.does} The water is now held at ${held.name}.`, readOn());
   }
 
   function pick(id) {
@@ -102,11 +138,11 @@ function frontPage(box) {
     open = plan.route.map(() => false);
     picks.forEach((a) => a.setAttribute('aria-pressed', a.dataset.plan === id));
     gates.replaceChildren(...plan.route.map((step, i) => {
-      const button = make('button', { type: 'button', className: 'up-gate', onclick: () => press(i) }, step.name, make('small', { textContent: `${step.place}, shut` }));
+      const button = make('button', { type: 'button', className: 'up-gate', onclick: () => press(i) }, step.name, make('small', { textContent: state(step, i) }));
       button.setAttribute('aria-pressed', 'false');
       return make('li', {}, make('i', { className: 'up-leaf' }), make('i', { className: 'up-leaf' }), button);
     }));
-    say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
+    intro();
     river.front = -200;
     river.resize();
     flow();
@@ -118,17 +154,6 @@ function frontPage(box) {
     a.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); pick(a.dataset.plan); } });
   });
 
-  // North, but whose north?
-  north.hidden = false;
-  north.onclick = () => {
-    const on = north.getAttribute('aria-pressed') !== 'true';
-    north.setAttribute('aria-pressed', on);
-    river.red = on ? 1 : 0;
-    river.touched = performance.now();
-    river.wake();
-    if (on) say('North London', 'The New River opened in 1613 to carry water to London. Its old course runs through Canonbury, next door to Highbury. Here it runs red.', { href: 'https://en.wikipedia.org/wiki/New_River_(London)', textContent: 'About the New River' });
-    else say(`${plan.title}: ${plan.route.length} gates`, plan.line, readOn());
-  };
   pick(picks[0].dataset.plan);
 }
 
@@ -144,6 +169,7 @@ function course(box) {
   const phase = [...box.dataset.course].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 628, 7) / 100;
 
   const river = new River($('canvas', fix), { long: true, phase, measure });
+  if (!river.g) return box.classList.remove('is-live');
 
   function measure(r) {
     const top = box.getBoundingClientRect().top;
@@ -170,10 +196,8 @@ function course(box) {
     if (!r || !r.w) return;
     // Measured from the canvas itself: near the end of the page it stops sticking and moves up with the words.
     r.off = Math.max(0, fix.getBoundingClientRect().top - box.getBoundingClientRect().top);
-    r.gates.forEach((s, i) => {
-      const open = Math.max(0, Math.min(1, (r.h * 0.62 - (s - r.off)) / 190));
-      r.leaves(s, open).forEach((style, k) => put(leaves[i * 2 + k], style));
-    });
+    // Shut: an open gate means a yes, and these pages only say who is asked.
+    r.gates.forEach((s, i) => r.leaves(s, 0).forEach((style, k) => put(leaves[i * 2 + k], style)));
     r.wake();
   }
   addEventListener('scroll', scrolled, { passive: true });
