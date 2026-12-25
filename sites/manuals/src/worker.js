@@ -15,6 +15,7 @@ import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
 import { footballPage, isFootball } from './football.js';
+import { inLanguage, WORDS, PAGES } from './i18n.js';
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
@@ -124,13 +125,19 @@ export default {
     const html = (spec, status = 200) => secure(new Response(pages.page(spec, theme), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
     const parts = segments(url.pathname);
     if (!parts) return html(pages.notFound(), 404);
+    // A language code in front of the front page or the help page: the same page in that language.
+    const code = Object.hasOwn(WORDS, parts[0] ?? '') ? parts[0] : 'en';
+    const fixed = `/${parts.slice(code === 'en' ? 0 : 1).join('/')}`;
     const [a, b, c, d] = parts;
 
     // One directory: the catalog and the library's index, joined (src/lib/directory.js).
     const lib = await libraryDirectory(env.DB);
     const everyBrand = mergeBrands(brands, lib);
 
-    if (!a) return html(pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }));
+    if (PAGES.includes(fixed)) {
+      const spec = fixed === '/' ? pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }) : pages.help();
+      return secure(new Response(inLanguage(pages.page(spec, theme), fixed, code), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
+    }
     // The size of the collection, for the hub's front page to show. Public numbers, so any page may read them.
     if (a === 'count.json' && parts.length === 1) {
       if (!lib.total) return secure(new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } }));
@@ -163,7 +170,6 @@ export default {
     if (a === 'library' && b && parts.length === 2) {
       return secure(new Response(null, { status: 301, headers: { location: `/b/${encodeURIComponent(b)}${url.search}` } }));
     }
-    if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'how' && parts.length === 1) return html(pages.howIndex());
     if (a === 'how' && parts.length === 2) {
       const how = howBySlug(b);
