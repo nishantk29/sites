@@ -160,7 +160,7 @@ export function create(canvas, army) {
 
   const scene = {
     draw({ t, clock, viewProj, eye, cam }) {
-      const { day, hour } = hourAt(t), now = lightAt(hour, day === 3 ? 1 : 0, day === 4 ? smooth(Math.min(1, (hour - 9) / 4)) : 0);
+      const { day, hour } = hourAt(t), now = lightAt(hour, day === 3 ? 1 : 0, day === 4 ? smooth(Math.min(1, Math.max(0, (hour - 8) / 4))) : 0);
       // What the camera is looking at: where its line of sight meets the ground. Trees between here and there are left out.
       const fx = cam.x - eye[0], fz = cam.z - eye[2], reach = Math.hypot(fx, fz) || 1; let hit = reach;
       for (let k = 1; k <= 24; k++) { const u = k / 24; if (eye[1] * (1 - u) <= heightAt(eye[0] + fx * u, eye[2] + fz * u) + 0.4) { hit = reach * u; break; } }

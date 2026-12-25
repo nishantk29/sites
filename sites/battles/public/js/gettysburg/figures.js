@@ -22,7 +22,7 @@ const FILE = 0.4, RANK = 0.34, COMPANY = 8; // closed ranks: a shoulder apart, t
 const TRAIN = [1.3, -24.6, -41.6, -50.2, -72, -67.7], LEAVES = 164; // the pike west, and when the wagons of wounded start along it
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const thick = (f) => (f.big ? Math.ceil(f.n * 1.7) : f.n);
-const banks = (f) => Math.ceil(f.w / (f.big ? 1.5 : 1.2));
+const banks = (f) => Math.ceil(f.w / (f.big ? 0.8 : 1.1));
 
 /** Each man's place in the line: [file, rank, company]. The count is the unit's own; only the spacing is drill. */
 export function drill(unit) {
@@ -169,20 +169,20 @@ export function buildFigures(army, scenery = []) {
         if (gun) shots.set(gun.key, Math.min(shots.get(gun.key), age));
         if (age < 0.16 && f.big) list.push([x, heightAt(x, z) + 0.55, z, 1.3, DRAW.flash, 1, 1]);
         // It jumps out of the muzzle, spreads, flattens, and then only the wind moves it.
-        const grow = 1 - Math.exp(-age * 1.5), old = age / life, size = (f.big ? 1 + 2.6 * grow + old * 2.4 : 0.5 + 1.2 * grow + old * 1.6) * (0.8 + d * 0.5), gx = x + WIND[0] * age + s * grow * (f.big ? 1.3 : 0.7), gz = z + WIND[1] * age - c * grow * (f.big ? 1.3 : 0.7);
+        const grow = 1 - Math.exp(-age * 1.5), old = age / life, size = (f.big ? 1.2 + 3.4 * grow + old * 3 : 0.5 + 1.2 * grow + old * 1.6) * (0.8 + d * 0.5), gx = x + WIND[0] * age + s * grow * (f.big ? 1.3 : 0.7), gz = z + WIND[1] * age - c * grow * (f.big ? 1.3 : 0.7);
         list.push([gx, heightAt(x, z) + 0.4 + grow * (f.big ? 0.7 : 0.35) + old * 0.9, gz, size, DRAW.smoke + Math.floor(e * SMOKES), Math.min(1, age * 7) * smooth(Math.min(1, (1 - old) / 0.7)) * (f.big ? 0.86 : 0.7), 0.78 - old * 0.2]);
       }
     });
     // The bank: what all those shots leave lying along the line. It thickens while the firing lasts and thins long after.
     FIRES.forEach((f, fi) => {
-      const full = smooth(clamp((t - f.from) / 4, 0, 1)) * (1 - smooth(clamp((t - f.to) / 11, 0, 1)));
+      const full = smooth(clamp((t - f.from) / (f.big ? 2 : 3.5), 0, 1)) * (1 - smooth(clamp((t - f.to) / 11, 0, 1)));
       if (t < f.from || full < 0.02) return;
       const c = Math.cos(f.a * rad), s = Math.sin(f.a * rad), big = f.big ? 1 : 0;
       for (let k = 0, all = banks(f); k < all; k++) {
         const [a, b, d, e] = scatter[fi][(k * 5 + 3) % scatter[fi].length], roll = tt * 0.11 + b * 6.3, drift = 2 + Math.sin(roll) * 1.5;
-        const u = ((k + 0.5) / all - 0.5) * f.w + (a - 0.5) * 1.2, out = (big ? 2.4 : 1.2) + b * (big ? 3.4 : 1.6);
+        const u = ((k + 0.5) / all - 0.5) * f.w + (a - 0.5) * 1.2, out = (big ? 2.2 : 1.2) + b * (big ? 4.5 : 1.6);
         const x = f.x + u * c + s * out + WIND[0] * drift, z = f.z + u * s - c * out + WIND[1] * drift;
-        list.push([x, heightAt(x, z) + (big ? 1.0 : 0.7) + d * 0.5 + Math.sin(roll * 1.7) * 0.12, z, (big ? 4.8 : 2.6) * (0.8 + d * 0.5), DRAW.smoke + Math.floor(e * SMOKES), full * (big ? 0.62 : 0.5), 0.6]);
+        list.push([x, heightAt(x, z) + (big ? 1.0 : 0.7) + d * 0.5 + Math.sin(roll * 1.7) * 0.12, z, (big ? 5.2 : 2.6) * (0.8 + d * 0.5), DRAW.smoke + Math.floor(e * SMOKES), full * (big ? 0.8 : 0.55), 0.6]);
       }
     });
     // Each musket's own puff, from the men as they were last drawn: out of the muzzle, then hanging in front of the line.

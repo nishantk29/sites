@@ -13,7 +13,7 @@ float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l
 // Distance pales everything towards the colour of the far hills, as a printer's blue tint stone did.
 // Morning mist lies in the low ground and thins as you climb out of it.
 vec3 air(vec3 c, vec3 p){ float d=length(p-eye); c=mix(c,haze,smoothstep(fogd.x,fogd.y,d)*.9);
-  return mix(c,haze*1.03,mist*smoothstep(7.,34.,d)*(1.-smoothstep(.4,3.2,p.y))*.8); }
+  return mix(c,haze*1.03,mist*smoothstep(9.,44.,d)*(1.-smoothstep(.5,4.4,p.y))*(.3+.4*noise(p.xz*.1))); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
   float dark=clamp(.06+(flatLight-light)*1.5*(1.-.5*night),0.,.9)*bare;
@@ -81,7 +81,8 @@ void main(){ float c=cos(turn), s=sin(turn); mat3 r=mat3(c,0.,s, 0.,1.,0., -s,0.
 export const HOUSE_FS = `#version 300 es
 precision highp float; in vec3 vN; in vec3 vC; in vec4 vF; in vec3 vW; ${CRAYON} out vec4 o;
 void main(){ vec2 f=fwidth(vF.xy), e=min(vF.xy,1.-vF.xy)/f; float near=1.-smoothstep(.06,.3,max(f.x,f.y)); vec3 c=crayon(vC,normalize(vN),vW.xz+vW.y,1.);
-  if(vF.z<.5&&vF.w>.5){ vec2 q=abs(fract(vF.xy*vec2(4.,2.))-.5); if(q.x<.16&&q.y<.26) c=mix(c,mix(vec3(.2,.17,.15),vec3(1.,.8,.4),night),.75*near); }
+  if(vF.z<.5&&vF.w>.5){ vec2 q=abs(fract(vF.xy*vec2(5.,2.))-vec2(.5,.45)); float pane=step(q.x,.13)*step(q.y,.2), frame=step(q.x,.19)*step(q.y,.26)-pane, bar=step(abs(q.x),.02)+step(abs(q.y-.02),.02);
+    c=mix(c,vec3(.93,.9,.82)*wash,frame*.8*near); c=mix(c,mix(mix(vec3(.25,.27,.3),vec3(.5,.55,.6),step(.5,bar)),vec3(1.,.8,.4),night),pane*.8*near); c*=1.-.1*step(.5,fract(vF.y*9.))*near; }
   if(vF.z>.5) c*=.9+.14*step(.5,fract(vF.y*7.));
   float line=1.-smoothstep(.7,1.9,min(e.x,e.y)); o=vec4(air(mix(c,vec3(.15,.12,.1)*wash,line*(.3+.55*near)),vW),1.); }`;
 
@@ -92,7 +93,8 @@ void main(){ vN=n; vC=c; vW=p; gl_Position=vp*vec4(p,1.); }`;
 export const PROP_FS = `#version 300 es
 precision highp float; in vec3 vN; in vec3 vC; in vec3 vW; ${CRAYON} out vec4 o;
 void main(){ vec3 n=normalize(vN); float rim=1.-abs(dot(n,normalize(eye-vW)));
-  vec3 c=crayon(vC,n,vW.xz*3.+vW.y*5.,1.); c=mix(c,vec3(.17,.14,.12)*wash,smoothstep(.7,.95,rim)*.5); o=vec4(air(c,vW),1.); }`;
+  vec3 base=vC; if(abs(vC.r-vC.g)<.06&&vC.r>.5&&vC.r<.85){ float l=noise(vW.xz*5.+vW.y*7.), m=noise(vW.xz*17.+vW.y*13.); base=mix(base,vec3(.62,.68,.52),smoothstep(.55,.7,l)*.45); base*=.9+.2*m; base=mix(base,vec3(.86,.85,.8),smoothstep(.72,.8,m)*.35); }
+  vec3 c=crayon(base,n,vW.xz*3.+vW.y*5.,1.); c=mix(c,vec3(.17,.14,.12)*wash,smoothstep(.75,.97,rim)*.4); o=vec4(air(c,vW),1.); }`;
 
 export const MAN_VS = `#version 300 es
 layout(location=0) in vec3 p0; layout(location=1) in vec3 n0; layout(location=2) in vec3 c0; layout(location=3) in float joint;

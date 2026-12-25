@@ -27,12 +27,12 @@ export function buildProps() {
     const P = [[k(), 0, 0], [0, 0, k()], [-k(), 0, 0], [0, 0, -k()]].map(([a, , b]) => [x + (a * c - b * s) * r, y - r * 0.1, z + (a * s + b * c) * r]), top = [x + (rand() - 0.5) * r * 0.4, y + r * squat * k(), z + (rand() - 0.5) * r * 0.4];
     for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], m = [(a[0] + b[0]) / 2 - x, r * 0.5, (a[2] + b[2]) / 2 - z], l = Math.hypot(...m); tri(a, top, b, m.map((q) => q / l), col); }
   };
-  // A boulder: a ring on the ground, a shoulder ring and a flattish top, every corner pushed in or out. Few and large.
+  // A boulder: rings of corners from the ground to a flattish top, each pushed in or out, shaded as one rounded mass. Few and large.
   const boulder = (x, z, r, squat = 0.75) => {
-    const y = heightAt(x, z) - r * 0.15, n = 7, turn = rand() * 6.3, base = [], mid = [], col = () => { const k = 0.86 + rand() * 0.22, c = rand() < 0.5 ? STONE : STONE2; return rand() < 0.22 ? [c[0] * 0.8, c[1] * 0.86, c[2] * 0.72] : c.map((q) => q * k); };
-    for (let i = 0; i < n; i++) { const a = turn + (i / n) * 6.283, k = 0.8 + rand() * 0.4, k2 = 0.55 + rand() * 0.3; base.push([x + Math.cos(a) * r * k, y, z + Math.sin(a) * r * k * 0.85]); mid.push([x + Math.cos(a) * r * k2, y + r * squat * (0.75 + rand() * 0.3), z + Math.sin(a) * r * k2 * 0.85]); }
-    const top = [x + (rand() - 0.5) * r * 0.2, y + r * squat * 1.12, z + (rand() - 0.5) * r * 0.2];
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = turn + ((i + 0.5) / n) * 6.283, side = [Math.cos(a), 0.35, Math.sin(a)], c = col(); quad(base[i], base[j], mid[j], mid[i], side, c); tri(mid[i], mid[j], top, [Math.cos(a) * 0.35, 1, Math.sin(a) * 0.35], col()); }
+    const y = heightAt(x, z) - r * 0.2, n = 9, turn = rand() * 6.3, h = r * squat * 1.25, k0 = 0.9 + rand() * 0.2, tone = (rand() < 0.5 ? STONE : STONE2).map((q) => q * k0);
+    const rings = [[0.92, 0], [1.02, 0.34], [0.8, 0.74], [0.42, 0.97]].map(([wide, up]) => Array.from({ length: n }, (q, i) => { const a = turn + (i / n) * 6.283, k = wide * (0.86 + rand() * 0.28); return [x + Math.cos(a) * r * k, y + h * up * (0.92 + rand() * 0.16), z + Math.sin(a) * r * k * 0.82]; }));
+    const top = [x, y + h, z], corner = (p) => { const nx = p[0] - x, ny = (p[1] - y - h * 0.3) * 1.3, nz = p[2] - z, l = Math.hypot(nx, ny, nz) || 1; v.push(p[0], p[1], p[2], nx / l, ny / l, nz / l, tone[0], tone[1], tone[2]); };
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; for (let q = 0; q < 3; q++) for (const p of [rings[q][i], rings[q][j], rings[q + 1][j], rings[q][i], rings[q + 1][j], rings[q + 1][i]]) corner(p); for (const p of [rings[3][i], rings[3][j], top]) corner(p); }
   };
   // A wall tent: canvas sides and a ridge.
   const tent = (x, z, a, w = 1.3, d = 1.7, h = 1.05) => {
@@ -82,7 +82,7 @@ export function buildProps() {
   for (let i = 0; i < 16; i++) boulder(den.x + (rand() - 0.5) * 4.5, den.z + (rand() - 0.5) * 5, 0.6 + rand() * rand() * 1.3, 0.8 + rand() * 0.5);
   for (let i = 0; i < 60; i++) rock(lrt.x - 4.6 + rand() * 5, lrt.z + (rand() - 0.5) * 9, 0.1 + rand() * 0.16, STONE2, 0.5);
   // Field hospitals behind each army: Union tents east of Cemetery Ridge, Confederate ones by the pike on Seminary Ridge.
-  tent(9.6, 11.2, 0.3); tent(11.1, 12.4, 0.2); tent(10.2, 14.0, 0.4); tent(-12.6, -29.6, 0.5); tent(-11.3, -28.2, 0.4);
+  tent(9.6, 11.2, 0.3); tent(11.1, 12.4, 0.2); tent(10.2, 14.0, 0.4); tent(-9.4, -28.4, 0.5); tent(-8.2, -27.2, 0.4);
   for (let i = 0; i < 200; i++) { const x = (rand() - 0.5) * 130, z = (rand() - 0.5) * 126; rock(x, z, 0.12 + rand() * 0.2, STONE2); }
   // Evergreen Cemetery: rows of white stones.
   for (let i = 0; i < 64; i++) { const x = hill.x - 1.6 + (i % 8) * 0.45 + rand() * 0.1, z = hill.z + 0.8 + Math.floor(i / 8) * 0.5, y = heightAt(x, z); beam([x - 0.08, y, z], [x + 0.08, y, z], 0.02 + rand() * 0.01, SLAB); quad([x - 0.08, y, z + 0.02], [x + 0.08, y, z + 0.02], [x + 0.08, y + 0.26, z + 0.02], [x - 0.08, y + 0.26, z + 0.02], [0, 0.2, 1], SLAB); }

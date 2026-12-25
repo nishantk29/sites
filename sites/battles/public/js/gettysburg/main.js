@@ -14,7 +14,7 @@ import { heightAt } from './land.js';
 // slider for the time, and the player's own easing carries the camera from one place to the next.
 const on = ({ x, z, dist, yaw, pitch, up = 0 }) => { const y = heightAt(x, z) + up, back = y / Math.tan(pitch); return { x: x - Math.sin(yaw) * back, z: z - Math.cos(yaw) * back, dist: dist + y / Math.sin(pitch), yaw, pitch }; };
 const walk = (i, ...stops) => {
-  const places = stops.map(([u, v]) => [u, on(v)]), a = battle.CHAPTERS[i].t, b = battle.CHAPTERS[i + 1]?.t ?? battle.DURATION, shot = {};
+  const places = stops.map(([u, v]) => [u, v.raw ? v : on(v)]), a = battle.CHAPTERS[i].t, b = battle.CHAPTERS[i + 1]?.t ?? battle.DURATION, shot = {};
   const at = (key) => {
     const u = Math.min(1, Math.max(0, (Number(document.getElementById('scrub')?.value || 0) - a) / (b - a))); let k = 0;
     while (k < places.length - 2 && places[k + 1][0] <= u) k++;
@@ -24,28 +24,30 @@ const walk = (i, ...stops) => {
   for (const key of ['x', 'z', 'dist', 'yaw', 'pitch']) Object.defineProperty(shot, key, { get: () => at(key), enumerable: true });
   return shot;
 };
+// `raw` places are given as the player wants them (the point at height 0 that the eye looks through), for looking down a steep hill.
 const shots = [
-  // Dawn on the Chambersburg pike, behind Buford's troopers at their fence: mist in the low ground, and Heth's column coming on.
-  walk(0, [0, { x: -29, z: -42.5, dist: 17, yaw: 1.03, pitch: 0.22 }], [0.6, { x: -29, z: -42.5, dist: 12.5, yaw: 1.1, pitch: 0.19 }], [1, { x: -27, z: -41, dist: 14, yaw: 1.35, pitch: 0.21 }]),
-  // Behind the line as Heth comes on; then with the First Corps as it takes over the ridge.
-  walk(1, [0, { x: -27, z: -41, dist: 14, yaw: 1.35, pitch: 0.21 }], [0.35, { x: -25, z: -40, dist: 15, yaw: 1.5, pitch: 0.22 }], [1, { x: -22.5, z: -38, dist: 16, yaw: 1.3, pitch: 0.22 }]),
-  // North of the town with the Eleventh Corps as Early and Rodes come down on it; then at the foot of Baltimore Street as the
-  // beaten men come out between the houses; then up on Cemetery Hill with them.
-  walk(2, [0, { x: 7, z: -46, dist: 20, yaw: 0.4, pitch: 0.24 }], [0.33, { x: 10, z: -42, dist: 20, yaw: 0.15, pitch: 0.24 }], [0.5, { x: 9.8, z: -18, dist: 11, yaw: 0.12, pitch: 0.18 }], [0.82, { x: 10, z: -15.5, dist: 10, yaw: 0.05, pitch: 0.18 }], [1, { x: 12.5, z: -8, dist: 18, yaw: 0.1, pitch: 0.26 }]),
+  // Dawn on McPherson's Ridge, behind Buford's troopers at their fence: mist in the low ground, the pike running on to Herr's Ridge,
+  // and Heth's column coming over it.
+  walk(0, [0, { raw: 1, x: -42.1, z: -47.6, dist: 28.8, yaw: 1.0, pitch: 0.24 }], [0.7, { raw: 1, x: -43.6, z: -52, dist: 27.8, yaw: 0.95, pitch: 0.2 }], [1, { raw: 1, x: -43.6, z: -52, dist: 27.8, yaw: 0.95, pitch: 0.2 }]),
+  // Behind the line as Heth comes on; then from the south end of the First Corps's line, looking along it.
+  walk(1, [0, { raw: 1, x: -43.6, z: -52, dist: 27.8, yaw: 0.95, pitch: 0.2 }], [0.25, { raw: 1, x: -43.6, z: -52, dist: 27.8, yaw: 0.92, pitch: 0.2 }], [0.5, { raw: 1, x: -14.8, z: -48.5, dist: 24.8, yaw: -0.24, pitch: 0.22 }], [1, { raw: 1, x: -14.9, z: -48.8, dist: 23.8, yaw: -0.2, pitch: 0.22 }]),
+  // From the north, behind Early's and Rodes's men as they come down on the Eleventh Corps; after it to the edge of the town; then over
+  // the roofs to the south side, where the beaten men climb Cemetery Hill.
+  walk(2, [0, { x: 9, z: -44, dist: 22, yaw: 2.7, pitch: 0.26 }], [0.5, { x: 11, z: -36, dist: 13, yaw: 3.0, pitch: 0.2 }], [0.68, { x: 11, z: -31, dist: 11, yaw: 3.1, pitch: 0.2 }], [0.86, { raw: 1, x: 10.5, z: -4.6, dist: 20.4, yaw: 3.14, pitch: 0.32 }], [1, { raw: 1, x: 11.5, z: -3, dist: 19, yaw: 3.2, pitch: 0.3 }]),
   // The fishhook, from high enough to see its shape; then down onto Cemetery Ridge.
   walk(3, [0, { x: 10, z: 6, dist: 92, yaw: 0.45, pitch: 0.66 }], [0.62, { x: 9, z: 8, dist: 80, yaw: 0.2, pitch: 0.6 }], [1, { x: 3, z: 9, dist: 26, yaw: 1.25, pitch: 0.28 }]),
   // The Peach Orchard, then the Wheatfield.
-  walk(4, [0, { x: -11, z: 40, dist: 30, yaw: 1.3, pitch: 0.3 }], [0.5, { x: -14.5, z: 41, dist: 16, yaw: 1.5, pitch: 0.22 }], [1, { x: -10, z: 44.5, dist: 13, yaw: 1.95, pitch: 0.22 }]),
-  // Little Round Top: beside Vincent's men and a little above them, looking down the bare face at Hood's men among the boulders.
-  walk(5, [0, { x: -1.4, z: 53, dist: 15, yaw: 2.6, pitch: 0.36 }], [0.5, { x: -1.6, z: 53.2, dist: 11, yaw: 2.35, pitch: 0.42 }], [1, { x: -2.2, z: 53.4, dist: 10, yaw: 2.2, pitch: 0.44 }]),
-  // Culp's Hill at dusk, behind Greene's log walls as Johnson's men come up at them; then with the guns on Cemetery Hill as Early's men reach them.
-  walk(6, [0, { x: 28.6, z: -5.3, dist: 10, yaw: -1.05, pitch: 0.34 }], [0.55, { x: 28.4, z: -5, dist: 8, yaw: -1.2, pitch: 0.34 }], [0.75, { x: 15.2, z: -9.4, dist: 18, yaw: -0.6, pitch: 0.27 }], [1, { x: 15.2, z: -9.4, dist: 17, yaw: -0.45, pitch: 0.26 }]),
+  walk(4, [0, { x: -11, z: 40, dist: 26, yaw: 1.3, pitch: 0.28 }], [0.45, { raw: 1, x: -24.5, z: 38.5, dist: 21.1, yaw: 1.5, pitch: 0.22 }], [1, { x: -10, z: 44.5, dist: 12, yaw: 1.95, pitch: 0.21 }]),
+  // Little Round Top: above and behind Vincent's men, looking down the bare face at Hood's men among the boulders.
+  walk(5, [0, { raw: 1, x: -10.1, z: 54.6, dist: 21, yaw: 2.1, pitch: 0.46 }], [0.5, { raw: 1, x: -10.1, z: 54.6, dist: 18.1, yaw: 1.9, pitch: 0.5 }], [1, { raw: 1, x: -9.6, z: 54.4, dist: 17, yaw: 1.85, pitch: 0.5 }]),
+  // Culp's Hill at dusk, on the crest behind Greene's log walls, looking down at Johnson's men coming up; then with the guns on Cemetery Hill as Early's men reach them.
+  walk(6, [0, { raw: 1, x: 32.2, z: -5.8, dist: 12.5, yaw: -1.45, pitch: 0.5 }], [0.55, { raw: 1, x: 32.2, z: -5.8, dist: 11, yaw: -1.4, pitch: 0.5 }], [0.75, { x: 15.2, z: -9.4, dist: 18, yaw: -0.6, pitch: 0.27 }], [1, { x: 15.2, z: -9.4, dist: 17, yaw: -0.45, pitch: 0.26 }]),
   // Culp's Hill again in the morning; then along the line of Confederate guns as they open, and across the open fields to the wall and the copse.
-  walk(7, [0, { x: 27, z: 5, dist: 15, yaw: -1.25, pitch: 0.3 }], [0.2, { x: 27.6, z: 4.4, dist: 13, yaw: -1.05, pitch: 0.3 }], [0.34, { x: -17.3, z: 9, dist: 13, yaw: -0.22, pitch: 0.17 }], [0.72, { x: -17.2, z: 12, dist: 11, yaw: -0.5, pitch: 0.17 }], [0.9, { x: -10, z: 11.5, dist: 17, yaw: -1.5, pitch: 0.2 }], [1, { x: -8, z: 11, dist: 17, yaw: -1.5, pitch: 0.2 }]),
+  walk(7, [0, { raw: 1, x: 30.7, z: 1.7, dist: 16.5, yaw: -0.85, pitch: 0.3 }], [0.1, { raw: 1, x: 30.7, z: 1.7, dist: 15.6, yaw: -0.85, pitch: 0.3 }], [0.24, { x: -17.3, z: 9, dist: 13, yaw: -0.22, pitch: 0.17 }], [0.72, { x: -17.2, z: 12, dist: 11, yaw: -0.5, pitch: 0.17 }], [0.9, { x: -10, z: 11.5, dist: 17, yaw: -1.5, pitch: 0.2 }], [1, { x: -8, z: 11, dist: 17, yaw: -1.5, pitch: 0.2 }]),
   // Behind the stone wall at the Angle, looking west, as the close-up does.
   walk(8, [0, { x: -1, z: 10.5, dist: 19, yaw: 1.5, pitch: 0.25 }], [1, { x: -2, z: 10.5, dist: 21, yaw: 1.5, pitch: 0.26 }]),
   // The same wall when it is over; the field the morning after; then the pike on Seminary Ridge on 4 July, the wagons of wounded going west in the rain.
-  walk(9, [0, { x: -3, z: 10.5, dist: 22, yaw: 1.5, pitch: 0.27 }], [0.36, { x: -3.5, z: 10.5, dist: 20, yaw: 1.5, pitch: 0.25 }], [0.56, { x: -6.5, z: 11, dist: 13, yaw: 1.35, pitch: 0.2 }], [0.76, { x: -19, z: -37, dist: 15, yaw: 1.03, pitch: 0.21 }], [1, { x: -23, z: -39.4, dist: 13, yaw: 1.0, pitch: 0.19 }]),
+  walk(9, [0, { x: -3, z: 10.5, dist: 22, yaw: 1.5, pitch: 0.27 }], [0.36, { x: -3.5, z: 10.5, dist: 20, yaw: 1.5, pitch: 0.25 }], [0.56, { x: -6.5, z: 11, dist: 13, yaw: 1.35, pitch: 0.2 }], [0.76, { x: -25, z: -40.5, dist: 11, yaw: 1.03, pitch: 0.2 }], [1, { x: -28, z: -42.3, dist: 10, yaw: 0.8, pitch: 0.19 }]),
 ];
 const whole = { x: 2, z: 4, dist: 150, yaw: 0.3, pitch: 0.7 };
 

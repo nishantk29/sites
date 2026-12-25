@@ -131,7 +131,7 @@ export const BUILDINGS = (() => {
     for (let i = 0; i + 3 < line.length; i += 2) {
       const [ax, az, bx, bz] = line.slice(i, i + 4), len = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / len, dz = (bz - az) / len;
       for (let s = 0.4; s < len; s += 0.95) for (const side of [-1, 1]) {
-        const x = ax + dx * s - dz * side * 0.75, z = az + dz * s + dx * side * 0.75;
+        const x = ax + dx * s - dz * side * 1.02, z = az + dz * s + dx * side * 1.02; // far enough back to leave a street between the rows
         if (Math.hypot((x - centre.x) * 1.15, z - centre.z) > reach || rand() < 0.12) continue;
         if (taken.some(([p, q]) => Math.hypot(p - x, q - z) < 0.86)) continue;
         taken.push([x, z]);
