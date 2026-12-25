@@ -186,15 +186,27 @@ function bicycle(x, y, r, t) {
   return rows;
 }
 
+// Which tiles of an unfinished wall are up. Letters, bridge and sun are whole; the courses round them stop at uneven lengths.
+function unfinished(w, h, t, random) {
+  const ends = new Map(), end = (y) => { const row = Math.floor(y / (t * 3.2)); if (!ends.has(row)) ends.set(row, [random(), random()]); return ends.get(row); };
+  return ({ x, y, zone }) => {
+    const v = Math.abs(y / h - 0.5) * 2, bow = w * 0.5 * Math.sqrt(Math.max(0, 1 - Math.max(0, (v - 0.5) / 0.5) ** 2 * 0.75)), [a, b] = end(y), side = x < w / 2;
+    const room = bow - Math.abs(x - w / 2) - (side ? a : b) * w * 0.1;
+    if (zone !== 'view' && zone !== 'trim') return zone !== 'cable' && zone !== 'steel' ? true : w - x > t * 2 + b * t * 4 && x > t * 2 + a * t * 4;
+    return y > t * (1 + 3 * a) && y < h - t * 2 && room > 0;
+  };
+}
+
 /**
- * Tiles `canvas` with a station's name. o: { name, colors: ['#ee352e', …], night, picture }.
+ * Tiles `canvas` with a station's name. o: { name, colors: ['#ee352e', …], night, picture, loose }.
+ * loose leaves the wall unfinished: no grout behind it, and the sky and water stop where the setter did, row by row.
  * With o.dock = { bikes, electric, free } it is a bike dock instead: the name is the count, beside a bicycle,
  * over one tile for each space. Resolves to { pass, light, draw, destroy }, or null when the browser cannot draw it.
  */
 export async function tileWall(canvas, o) {
   const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
   if (!w || !h) return null;
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: !!o.loose, preserveDrawingBuffer: true });
   if (!gl) return null;
   const pal = { ...(o.night ? NIGHT : DAY), ...(o.dock ? (o.night ? DOCK_NIGHT : DOCK_DAY) : o.away ? AWAY : {}) }, random = seeded(o.name), scale = 2;
   const narrow = w < 640, margin = o.margin ?? (narrow ? 20 : 48);
@@ -230,7 +242,8 @@ export async function tileWall(canvas, o) {
   if (o.dock) courses.push({ from: foot - small * 2, to: foot, size: small * 2, long: w / Math.max(1, spaces), zone: 'space', even: true, stack: true });
   if (o.picture) courses.push({ from: split, to: deck, size: small, zone: 'view', even: true, stack: true }, { from: deck, to: foot, size: small, zone: 'view', even: true });
   if (trim) courses.push({ from: foot, to: h, size: trim / 2, zone: 'trim', even: true });
-  const tiles = await lay({ w, h, alpha, across: text.width, down: text.height, scale, size, courses, strands, seed: o.name });
+  const laid = await lay({ w, h, alpha, across: text.width, down: text.height, scale, size, courses, strands, seed: o.name });
+  const tiles = o.loose ? laid.filter(unfinished(w, h, small, random)) : laid;
 
   const pic = document.createElement('canvas'); pic.width = w; pic.height = Math.round(h);
   const p2 = pic.getContext('2d', { willReadFrequently: true });
@@ -248,6 +261,8 @@ export async function tileWall(canvas, o) {
 
   // position, tile centre, colour + zone, edge normal + depth, tilt + seed
   const verts = [], V = 8, F = new Float32Array(1), out = [];
+  // A whole wall has its grout behind it. A loose one carries its own, a square under each tile.
+  if (o.loose) for (const { poly, x, y, zone } of tiles) for (let i = 1; i < poly.length - 1; i++) for (const v of [poly[0], poly[i], poly[i + 1]]) verts.push(v[0], v[1], x, y, zone === 'letter' ? mix(rgb(pal.grout), rgb(pal.letter[0]), 0.6) : rgb(pal.grout), 0, 0, 0, 24, 0.5, 0.5, 0.5);
   for (const q of tiles) {
     const base = colorOf(q), live = o.picture && q.y > deck - small * 14 && q.y < deck + small * 0.3 && q.zone === 'view', j = 0.05, l = 1 + (random() * 2 - 1) * j, warm = (random() - 0.5) * 7;
     const c = [base[0] * l + warm, base[1] * l, base[2] * l - warm].map((x) => Math.max(0, Math.min(255, x)));
@@ -285,7 +300,7 @@ export async function tileWall(canvas, o) {
   const lamp = { x: 0, y: 0, z: Math.max(60, h * 0.3), on: 0 };
   /** Draws one instant. `run` goes from 0, headlights just showing, to 1, train gone. */
   function draw(run = null, dir = 1) {
-    gl.clearColor(...clear, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (o.loose) gl.clearColor(0, 0, 0, 0); else gl.clearColor(...clear, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     const going = run !== null && run > 0 && run < 1, lead = 240, nose = going ? -lead + (w + long + lead * 1.6) * run : 0, x = dir > 0 ? nose : w - nose;
     gl.uniform1f(u.dir, dir);
     const fade = going ? Math.min(1, run * 14, (1 - run) * 14) : 0;
