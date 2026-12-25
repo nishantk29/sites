@@ -1,0 +1,51 @@
+{
+ "id": "sub:A17",
+ "story": [
+  [
+   "The name",
+   "This part of 110th Street has been called Cathedral Parkway since April 28, 1891. The cathedral is St. John the Divine, on Amsterdam Avenue. The city widened the street to make a grand road up to it.",
+   [
+    "nyt",
+    "fny"
+   ]
+  ],
+  [
+   "Shut in 2018",
+   "The station opened on September 10, 1932, with the rest of the first Eighth Avenue line. In 2018 it closed on April 9 for repairs to its steel and concrete. Trains began stopping again on September 2.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ],
+  [
+   "People on the move",
+   "The bright mosaics are called Migration. Christopher Wynter used footsteps, wheels, ladders and houses on stilts to tell of people leaving one home to find another, many of them in Harlem. The work went up in 1999 and he added to it in 2018.",
+   [
+    "art",
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, June 15, 1965, on renaming 110th Street",
+   "https://www.nytimes.com/1965/06/15/archives/section-of-110th-st-gets-a-new-name-central-park-north.html"
+  ],
+  "fny": [
+   "Forgotten New York, Central Park North, 2023",
+   "https://forgotten-ny.com/2023/05/central-park-north"
+  ],
+  "wiki": [
+   "Wikipedia, Cathedral Parkway-110th Street station (B/C)",
+   "https://en.wikipedia.org/wiki/Cathedral_Parkway%E2%80%93110th_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "mta": [
+   "MTA, on the station's reopening, August 2018",
+   "https://apps.cio.ny.gov/apps/mediaContact/public/view.cfm?parm=D528157A-5056-907F-6F1A001648B2CC49_42B8610D-FBDF-B7E8-343E4386CD037FBB"
+  ],
+  "art": [
+   "MTA Arts & Design, Migration",
+   "https://www.mta.info/agency/arts-design/collection/migration"
+  ]
+ }
+}

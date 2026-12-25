@@ -19,6 +19,7 @@ export const SITES = [
   { name: 'Power', url: 'https://power.hatethespurs.com/' },
   { name: 'Health Care', url: 'https://health.hatethespurs.com/' },
   { name: 'Battles', url: 'https://battles.hatethespurs.com/' },
+  { name: 'Over the Line', url: 'https://overtheline.hatethespurs.com/' },
   { name: 'Game Night', url: GAMES_URL },
 ];
 

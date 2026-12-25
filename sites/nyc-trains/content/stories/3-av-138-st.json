@@ -1,0 +1,52 @@
+{
+ "id": "sub:619",
+ "story": [
+  [
+   "End of the line",
+   "This was the first station on the 6 line in the Bronx. It opened on August 1, 1918, and for five months it was also the last stop. Trains began to run farther, to Hunts Point Avenue, on January 7, 1919.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Just a 3",
+   "The old tile on the walls beside the tracks never spells out the station’s name. It has only the number 3, for Third Avenue, on small blue panels in a tan band. The station also has a very high ceiling, and seems deep because the river crossing to Manhattan is close.",
+   [
+    "nycs",
+    "wiki"
+   ]
+  ],
+  [
+   "The el upstairs",
+   "An elevated train line had a 138th Street station here from 1887. For a fare, riders could change between it and the subway. Service on that part of the Third Avenue el ended on May 12, 1955, and the station closed.",
+   [
+    "el"
+   ]
+  ],
+  [
+   "Mott’s stoves",
+   "The neighborhood, Mott Haven, is named for Jordan L. Mott, who invented a stove that burned coal. In 1828 he set up an ironworks by the Harlem River at Third Avenue and 134th Street, a few blocks from here.",
+   [
+    "lpc"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Third Avenue-138th Street station",
+   "https://en.wikipedia.org/wiki/Third_Avenue%E2%80%93138th_Street_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://www.nycsubway.org/wiki/IRT_Pelham_Line"
+  ],
+  "el": [
+   "Wikipedia, 138th Street station (Third Avenue Line)",
+   "https://en.wikipedia.org/wiki/138th_Street_station_(IRT_Third_Avenue_Line)"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Mott Haven East Historic District report",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1899.pdf"
+  ]
+ }
+}

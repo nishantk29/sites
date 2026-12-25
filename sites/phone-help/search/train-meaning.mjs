@@ -12,15 +12,15 @@ const list = [...names.flatMap((n) => Object.values(phrases[n]).flat().map((q) =
   ...[1, 2, 3, 4].flatMap((i) => rd(`questions-${i}.json`)).flatMap((x) => [x.want].flat().map((n) => [x.q, n]))].filter(([, n]) => names.includes(n));
 const docs = list.map(([q, n]) => {
   const v = vectors[q]; if (!v) throw new Error(`no numbers for: ${q}`);
-  const len = Math.hypot(...v); return { x: Float64Array.from(v, (a) => a / len), y: names.indexOf(n) };
+  const len = Math.hypot(...v); return { x: Float32Array.from(v, (a) => a / len), y: names.indexOf(n) };
 });
 const D = docs[0].x.length, count = new Array(K).fill(0);
 for (const d of docs) count[d.y]++;
 
 // Softmax regression by gradient descent (Adam), as in train.mjs.
-const W = new Float64Array(K * D), m = new Float64Array(K * D), v2 = new Float64Array(K * D), sharp = 10, rounds = 250;
+const W = new Float32Array(K * D), m = new Float32Array(K * D), v2 = new Float32Array(K * D), sharp = 10, rounds = 100;
 for (let t = 1; t <= rounds; t++) {
-  const G = new Float64Array(K * D), p = new Float64Array(K);
+  const G = new Float32Array(K * D), p = new Float64Array(K);
   for (const { x, y } of docs) {
     for (let c = 0; c < K; c++) { let s = 0; for (let i = 0, o = c * D; i < D; i++) s += x[i] * W[o + i]; p[c] = s * sharp; }
     const top = Math.max(...p); let all = 0; for (let c = 0; c < K; c++) all += (p[c] = Math.exp(p[c] - top));

@@ -1,0 +1,42 @@
+{
+ "id": "sub:D10",
+ "story": [
+  [
+   "The trolley stop below",
+   "When this station opened in July 1933, there was a second one underneath it. Trolleys ran through a tunnel under the Grand Concourse and stopped at their own two platforms. Stairs led from there up to the subway. The last trolley ran in July 1948.",
+   [
+    "brennan"
+   ]
+  ],
+  [
+   "Buses, then nothing",
+   "After the trolleys stopped, buses used the platforms in the tunnel until about 1990. Then the bus stop moved up to the street. The tunnel is now for cars only, and its stairs are locked. Drivers still pass the empty platforms. On the subway platforms, patches of newer tile mark the old doorways.",
+   [
+    "brennan",
+    "wiki"
+   ]
+  ],
+  [
+   "Eight Bronx heroes",
+   "Eight glass mosaic portraits by Rico Gatson, called Beacons, were made for the station in 2018. Bold stripes shine out from each face. All eight people influenced the Bronx community. Tito Puente, Celia Cruz, Reggie Jackson, James Baldwin, Maya Angelou and Sonia Sotomayor are among them.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations",
+   "http://www.columbia.edu/~brennan/abandoned/167st.html"
+  ],
+  "wiki": [
+   "Wikipedia, 167th Street station on the Concourse Line",
+   "https://en.wikipedia.org/wiki/167th_Street_station_(IND_Concourse_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Beacons",
+   "https://mta.info/agency/arts-design/collection/beacons"
+  ]
+ }
+}

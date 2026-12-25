@@ -18,9 +18,17 @@ import printer from './how/inkjet-printer.js';
 import cooler from './how/air-conditioner.js';
 import thermostat from './how/thermostat.js';
 import drill from './how/cordless-drill.js';
+import speaker from './how/speaker.js';
+import doorbell from './how/video-doorbell.js';
+import plug from './how/smart-plug.js';
+import watch from './how/smartwatch.js';
+import bulb from './how/smart-bulb.js';
+import mic from './how/microphone.js';
+import gameConsole from './how/game-console.js';
+import door from './how/door-sensor.js';
 import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, phone, laptop, printer, router, headphones, camera, vacuum, microwave, cooler, thermostat, drill, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, fridge, dishwasher, television, gameConsole, phone, watch, laptop, printer, router, headphones, speaker, mic, camera, vacuum, microwave, cooler, thermostat, doorbell, door, bulb, plug, drill, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;
@@ -45,7 +53,7 @@ const close = (h, i) => `<svg class="how__close" viewBox="${h.close[i]}" aria-hi
 export function howPage(h, models, esc) {
   const words = ([a, b]) => `<strong>${a}</strong> <span>${b}</span>`;
   const group = GROUPS.find((g) => g.slug === h.group);
-  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.slice(0, SHOWN).map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.brand)} ${esc(e.model)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${KINDS[group.slug] ?? group.name.toLowerCase().replace(/s$/, '')} manuals</a></li></ul></li>`;
+  const manuals = `<li class="how__man" id="how-man"><h2>Find your manual</h2><ul class="links">${models.slice(0, SHOWN).map((e) => `<li><a href="/m/${e.brandSlug}/${e.modelSlug}">${esc(e.model.startsWith(e.brand) ? e.model : `${e.brand} ${e.model}`)}</a></li>`).join('')}<li><a href="/t/${group.slug}">${models.length ? 'More' : 'All'} ${KINDS[group.slug] ?? group.name.toLowerCase().replace(/s$/, '')} manuals</a></li></ul></li>`;
   const body = `<div class="how__top">
 <section class="top">
   <h1>${howTitle(h)}</h1>

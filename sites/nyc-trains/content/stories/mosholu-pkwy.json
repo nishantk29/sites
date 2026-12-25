@@ -1,0 +1,50 @@
+{
+ "id": "sub:402",
+ "story": [
+  [
+   "The name",
+   "The station is named for the parkway below, which the city acquired in 1888. NYC Parks says Mosholu is an Algonquin name for a nearby creek, now called Tibbetts Brook, and means “smooth stones” or “small stones”.",
+   [
+    "parks",
+    "six"
+   ]
+  ],
+  [
+   "A puzzle in the deeds",
+   "The Kingsbridge Historical Society has doubts about that story. It found old land deeds that call the brook Muscota or Muscoota, and none that say Mosholu. Another theory is that the name honors Mushulatubbee, a Choctaw chief who fought in the War of 1812.",
+   [
+    "khs"
+   ]
+  ],
+  [
+   "Neckties in glass",
+   "Corinne Grondahl, a Bronx artist, turned old neckties into swirling shapes. Her glass panels went up here in 2008. She was adding more around the new elevators when she died in 2024. The new pieces were finished in 2026 and were her last public work.",
+   [
+    "art1",
+    "art2"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Mosholu Parkway history",
+   "https://nycgovparks.org/parks/mosholu-parkway/history"
+  ],
+  "six": [
+   "Historic Districts Council, Mosholu Parkway",
+   "https://6tocelebrate.org/site/mosholu-parkway"
+  ],
+  "khs": [
+   "Kingsbridge Historical Society, Origins of the Word Mosholu",
+   "https://kingsbridgehistoricalsociety.org/origins-of-the-word-mosholu"
+  ],
+  "art1": [
+   "MTA Arts & Design, Metromorphosis/Birth of a Station",
+   "https://mta.info/agency/arts-design/collection/metromorphosis-birth-of-a-station"
+  ],
+  "art2": [
+   "MTA Arts & Design, CHANGE; The Gyre/CHAOS",
+   "https://www.mta.info/agency/arts-design/collection/change-gyre-chaos"
+  ]
+ }
+}

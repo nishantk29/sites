@@ -2,7 +2,7 @@
 // who may do what; each message here is a request and the next "view" it sends back is the truth. app.js owns the page
 // shell, settings and sheets; while a room is open this module supplies #app's HTML and handles its own [data-pa] clicks.
 import * as E from './engine.js';
-import { esc, oddIcon, icons, SHORTLIST_NOTE, oddRoleLine, confetti } from './art.js';
+import { esc, oddIcon, icons, SHORTLIST_NOTE, oddRoleLine, confetti, folk, suspect, art, speaking, wordCard, dealt, fieldOf, scoreRow, endRow, oddMascot } from './art.js';
 import { holdCard, buzz, ODD_TEXT } from './holdcard.js';
 import { joinUrl } from './qr.js';
 import { MIN_PLAYERS } from './room.js';
@@ -167,7 +167,7 @@ function onView(v) {
 // ---- helpers ---------------------------------------------------------------
 const nm = (v, id) => esc(v.players.find(p => p.id === id)?.name || '?');
 const isHost = v => v.me.host;
-const stage = (cls, inner) => `<div class="stack3"><section class="stage ${cls}">${inner}</section></div>`;
+const stage = (cls, inner) => `<section class="stage ${cls}">${inner}</section>`;
 const gridOf = (g, tap = false) => `<ul class="wgrid" aria-label="The six words">${g.grid.map(w => `<li>${tap ? `<button class="gw" data-pa="gridguess" data-word="${esc(w)}">${esc(w)}</button>` : `<span class="gw">${esc(w)}</span>`}</li>`).join('')}</ul>`;
 const gridBox = (g, open) => (g.grid ? `<details class="gridbox"${open ? ' open' : ''}><summary>Caught an Odd Card? The six words</summary><p class="note">${SHORTLIST_NOTE}</p>${gridOf(g)}</details>` : '');
 // The same card for everyone: category on top, the word or "You’re the Odd Card" below.
@@ -177,8 +177,9 @@ export function secretFor(key) {
   const s = key === 'me' ? P?.view?.secret : key === 'local' ? P?.view?.localPass?.secret : null;
   return s ? { small: `Category: ${s.category}`, title: s.odd ? ODD_TEXT : s.word } : null;
 }
-const localCard = lp => `<div class="cardslot"><p class="cardfor">Pass the phone to <b>${esc(lp.name)}</b>${lp.left > 1 ? ` (${lp.left} left)` : ''}</p>${holdCard('local', `${lp.name}’s card. Press and hold to reveal.`)}</div>`;
-const cardSlot = (v, label = 'Your card') => `<div class="cardslot"><p class="cardfor">${label}</p>${myCard()}</div>`;
+const localCard = lp => `<div class="cardslot">${holdCard('local', `${lp.name}’s card. Press and hold to reveal.`)}</div>`;
+// In the clues, votes and tables your own card stays at hand, small, above the step.
+const cardSlot = (v, label = 'Your card', cls = '') => `<div class="cardslot ${cls}"><p class="cardfor">${label}</p>${myCard()}</div>`;
 const next = (label, act, { cls = '', dis = false, extra = '' } = {}) => `<button class="next ${cls}" data-pa="${act}" ${extra} ${dis ? 'disabled' : ''}>${label}</button>`;
 
 // ---- screens ---------------------------------------------------------------
@@ -231,18 +232,23 @@ function lobbyScreen(v) {
   return h('main', { id: 'main', class: 'f-wrap' }, h('div', { class: 'f-pane f-pane--lead rm' }, h('h1', { class: 'f-sr-only' }, `The Odd Card, room ${v.code}`), kids[0] || null), h('div', { class: 'f-pane f-pane--side rm rm-lobby-side' }, kids[1] || null));
 }
 
+const peek = v => cardSlot(v, 'Your card', 'peek');
+const nameIn = (v, id) => v.players.find(p => p.id === id)?.name || '?';
+const suspects = inner => `<div class="players art">${inner}</div>`;
 const err = () => (P.err ? `<p class="perr" role="alert">${esc(P.err)}</p>` : '');
 
 function passBody(v) {
-  const g = v.game, readyN = g.ready.length, me = g.ready.includes(v.me.id);
-  return (v.localPass ? localCard(v.localPass) : '') + cardSlot(v, v.localPass ? 'Your own card' : 'Your card')
-    + stage('spy', `<span class="eyebrow">Round ${g.round}, ${E.modeName(g.mode).toLowerCase()}</span><p class="note">Press and hold the card to see it. Let go to hide it, then tap the button below. ${g.oddCount} Odd ${plural(g.oddCount, 'Card', 'Cards')} this round. ${readyN} of ${g.total} ready.</p>`);
+  const g = v.game;
+  const count = `${g.oddCount} Odd ${plural(g.oddCount, 'Card', 'Cards')} this round. ${g.ready.length} of ${g.total} ready.`;
+  // Someone sharing the Host's phone looks first; the Host's own card comes once that one is hidden.
+  if (v.localPass) return localCard(v.localPass) + stage('pass', `<p class="passto">Pass the phone to</p><h1 class="big">${esc(v.localPass.name)}</h1><p class="note">Only ${esc(v.localPass.name)} looks. Let go to hide the card.</p>`);
+  return `<div class="cardslot">${myCard()}</div>` + stage('pass', `<h1 class="big">Your secret card</h1><p class="note">Let go to hide it. ${count}</p>`);
 }
 
 function cluesBody(v) {
   const g = v.game, mine = g.speaker === v.me.id;
-  return cardSlot(v) + stage('teal', `<span class="eyebrow">${g.laps === 1 ? 'Clues' : `Clues, lap ${g.lap} of ${g.laps}`}</span><div class="big">${mine ? 'You’re up' : nm(v, g.speaker)}</div>
-    <p class="angle">This lap, every clue is <b>${esc(g.angle)}</b></p><div class="lines"><p class="line"><b>${mine ? 'Say one word that fits the secret word. Don’t say the word itself.' : `${nm(v, g.speaker)}, your clue.`}</b></p></div>
+  return peek(v) + speaking(nameIn(v, g.speaker), g.angle) + stage('clues', `<span class="eyebrow">${g.laps === 1 ? 'Clues' : `Clues, lap ${g.lap} of ${g.laps}`}</span><h1 class="big">${mine ? 'You’re up' : `${nm(v, g.speaker)}’s clue`}</h1>
+    <p class="note">${mine ? 'Say one word that fits the secret word. Don’t say the word itself.' : 'They say one word out loud. Does it fit?'}</p>
     <p class="note">Clue ${g.turn + 1} of ${g.turns}, going ${g.dir} from ${nm(v, g.start)}${g.next ? `. Up next: ${nm(v, g.next)}` : '. This is the last clue, then the vote'}.</p>
     ${isHost(v) ? `<div class="row2"><button class="pbtn" data-pa="moreLap" ${g.laps >= E.MAX_LAPS ? 'disabled' : ''}>One more lap</button><button class="pbtn" data-pa="toVote">Go to the vote</button></div>` : ''}`);
 }
@@ -253,56 +259,62 @@ function tieVoteBody(v) {
   const g = v.game, mine = g.dealer === v.me.id, dealer = v.players.find(p => p.id === g.dealer);
   const forDealer = !mine && isHost(v) && (!!dealer?.local || !dealer?.online);
   const tally = Object.entries(g.tally || {}).sort((a, b) => b[1] - a[1]).map(([id, c]) => `${nm(v, id)} ${c}`).join(', ');
-  const btns = `<div class="players">${g.tied.map(id => `<button class="pbtn" data-pa="breakTie" data-id="${id}">${nm(v, id)}</button>`).join('')}</div>`;
+  const btns = suspects(g.tied.map(id => suspect(nameIn(v, id), `data-pa="breakTie" data-id="${id}"`)).join(''));
   const line = mine ? 'You gave the first clue, so you pick who is accused.' : `${nm(v, g.dealer)} gave the first clue, so they pick who is accused.`;
-  return cardSlot(v) + stage('gold', `<span class="eyebrow">Tie vote</span><div class="big">${mine ? 'You pick' : nm(v, g.dealer)}</div><div class="lines"><p class="line"><b>${line}</b></p></div>
-    ${tally ? `<p class="note"><b>Votes:</b> ${tally}.</p>` : ''}${mine ? btns : forDealer ? `<p class="note">${dealer?.local ? `Pass the phone to ${nm(v, g.dealer)}.` : `${nm(v, g.dealer)} isn’t connected, so you can pick for them.`}</p>${btns}` : `<p class="note">Waiting for ${nm(v, g.dealer)}.</p>`}`);
+  const wait = forDealer ? `<p class="note">${dealer?.local ? `Pass the phone to ${nm(v, g.dealer)}.` : `${nm(v, g.dealer)} isn’t connected, so you can pick for them.`}</p>` : '';
+  return peek(v) + stage('vote', `<span class="eyebrow">Tie vote</span><h1 class="big">${mine ? 'You pick' : `${nm(v, g.dealer)} picks`}</h1><p class="note">${line}</p>
+    ${tally ? `<p class="note"><b>Votes:</b> ${tally}.</p>` : ''}${wait}`) + (mine || forDealer ? btns : art(g.tied.map(id => folk(nameIn(v, id))).join(''), 'art-row'));
 }
 
 function tableBody(v) {
   const g = v.game;
-  if (!g.tableRevealed) return cardSlot(v) + stage('felt', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">Play it out at the table</h1>
-    <p class="note">The cards are dealt. Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${gridBox(g, false)}`);
+  if (!g.tableRevealed) return cardSlot(v) + stage('table', `<h1 class="mid">Play it out at the table</h1>
+    <p class="note">Give clues and vote at the table. The app keeps no score. When you’re done, the Host taps <b>Reveal the cards</b>.</p>${gridBox(g, false)}`);
   const r = g.revealed;
-  return stage('teal', `<span class="eyebrow">Round ${g.round}, deal only</span><h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.odd.length, r.odd.map(id => nm(v, id)).join(' and '), r.word, g.category)}</p>`);
+  return wordCard(g.category, r.word) + stage('table', `<h1 class="mid">The cards</h1><p class="note">${oddRoleLine(r.odd.length, r.odd.map(id => nm(v, id)).join(' and '), r.word, g.category)}</p>`);
 }
 
 function voteBody(v) {
   const g = v.game;
-  const btns = v.players.filter(p => p.seat >= 0 && p.id !== v.me.id).map(p => `<button class="pbtn${g.myVote === p.id ? ' on' : ''}" data-pa="vote" data-id="${p.id}">${esc(p.name)}</button>`).join('');
+  const btns = v.players.filter(p => p.seat >= 0 && p.id !== v.me.id).map(p => suspect(p.name, `data-pa="vote" data-id="${p.id}"`, g.myVote === p.id)).join('');
   const lv = g.localVoter;
-  const localVote = lv ? stage('teal', `<span class="eyebrow">Vote for ${esc(lv.name)}</span><p class="note">Pass the phone to ${esc(lv.name)}. They tap who they think is the Odd Card.</p><div class="players">${v.players.filter(p => p.seat >= 0 && p.id !== lv.id).map(p => `<button class="pbtn" data-pa="vote" data-as="${lv.id}" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>`) : '';
-  return cardSlot(v) + localVote + stage('gold', `<span class="eyebrow">Vote</span><div class="lines"><p class="line"><b>Who is the Odd Card?</b></p></div>
-    <p class="note">Tap a player. You can change your vote until everyone has voted. ${g.voted.length} of ${g.total} voted.${g.myVote ? ` You voted for ${nm(v, g.myVote)}.` : ''}</p><div class="players">${btns}</div>`)
-    + gridBox(g, false);
+  if (lv) return stage('vote', `<h1 class="mid">Pass the phone to ${esc(lv.name)}</h1><p class="note">${esc(lv.name)} taps who they think is the Odd Card.</p>`)
+    + suspects(v.players.filter(p => p.seat >= 0 && p.id !== lv.id).map(p => suspect(p.name, `data-pa="vote" data-as="${lv.id}" data-id="${p.id}"`)).join(''));
+  return peek(v) + stage('vote', `<h1 class="mid">Who is the Odd Card?</h1>
+    <p class="note">Tap a player. You can change your vote until everyone has voted. ${g.voted.length} of ${g.total} voted.</p>${gridBox(g, false)}`) + suspects(btns);
 }
 
 function revealBody(v) {
   const g = v.game, tally = Object.entries(g.tally || {}).sort((a, b) => b[1] - a[1]).map(([id, c]) => `${nm(v, id)} ${c}`).join(', ');
   const votes = tally ? `<p class="note"><b>Votes:</b> ${tally}.</p>` : '';
-  if (g.accused === null) return stage('teal', `<span class="eyebrow">Reveal</span><div class="big">No one</div><div class="lines"><p class="line"><b>No votes. No one is accused. Every Odd Card escapes.</b></p></div>${votes}`);
+  if (g.accused === null) return art(oddMascot('reveal'), 'art-big') + stage('reveal', `<h1 class="big">No one is accused</h1><p class="note">No votes. Every Odd Card escapes.</p>${votes}`);
   const tie = g.tied ? `<p class="note">Tie vote. ${nm(v, g.dealer)} picked ${nm(v, g.accused)}.</p>` : '';
-  return stage(g.accusedOdd ? 'felt' : 'red', `<span class="eyebrow">Reveal</span><div class="big">${nm(v, g.accused)}</div><p class="mid">${g.accusedOdd ? 'Odd Card' : 'Word Holder'}</p>${tie}${votes}`);
+  const who = g.accused === v.me.id ? 'You are' : `${nm(v, g.accused)} is`;
+  return art(g.accusedOdd ? oddMascot('reveal') : folk(nameIn(v, g.accused), { mood: 'sad', cls: 'od-mascot' }), 'art-big')
+    + stage('reveal', `<h1 class="big">${who} ${g.accusedOdd ? 'an' : 'not an'} Odd Card</h1>${tie}${votes}`);
 }
 
 function guessBody(v) {
   const g = v.game, mine = g.accused === v.me.id;
   const forLocal = !mine && isHost(v) && !!v.players.find(p => p.id === g.accused && p.local);
-  let inner;
-  if (forLocal && g.grid) inner = `<div class="lines"><p class="line"><b>Pass the phone to ${nm(v, g.accused)}. They tap the secret word. One guess only.</b></p></div>${gridOf(g, true)}`;
-  else if (mine && g.grid) inner = `<div class="lines"><p class="line"><b>Tap the secret word on the grid. You get one guess.</b></p></div>${gridOf(g, true)}<p class="note">You get one tap. The app checks it.</p>`;
-  else if (mine) inner = `<div class="lines"><p class="line"><b>What is the secret word? You get one guess.</b></p></div>
+  const eye = '<span class="eyebrow">The guess</span>';
+  if (g.grid) {
+    const tap = mine || forLocal;
+    return art(gridOf(g, tap), 'art-words') + stage('guess', `${eye}<h1 class="big">${mine ? 'Tap the secret word' : forLocal ? `Pass the phone to ${nm(v, g.accused)}` : `${nm(v, g.accused)} is picking`}</h1>
+      <p class="note">${mine ? 'You get one tap. The app checks it.' : forLocal ? 'They tap the secret word. One guess only.' : 'They get one tap at the secret word.'}</p>`);
+  }
+  if (mine) return art(oddMascot(), 'art-big') + stage('guess', `${eye}<h1 class="big">What is the word?</h1><p class="note">You get one guess.${g.guessText ? ` You guessed <b>${esc(g.guessText)}</b>.` : ''} The Host confirms it.</p>
     <label class="fld"><span>Your guess</span><input data-pin="guess" value="${esc(P.guess || g.guessText || '')}" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <button class="addbtn" data-pa="guess">${g.guessText ? 'Change guess' : 'Send guess'}</button><p class="note">${g.guessText ? `You guessed <b>${esc(g.guessText)}</b>. The Host confirms it.` : 'The Host confirms it.'}</p>`;
-  else inner = `<div class="lines"><p class="line"><b>${nm(v, g.accused)} is guessing the word.</b></p></div>${g.grid ? `${gridOf(g)}` : ''}<p class="note">${g.guessText ? `Guess: <b>${esc(g.guessText)}</b>. ${isHost(v) ? 'Tap <b>Right</b> or <b>Wrong</b>.' : 'The Host confirms it.'}` : isHost(v) ? (g.grid ? 'Waiting for the guess.' : 'Waiting for the guess. If they say it out loud instead, tap <b>Right</b> or <b>Wrong</b>.') : ''}</p>`;
-  return stage('spy', `<span class="eyebrow">Guess</span><div class="big">${mine ? 'You' : nm(v, g.accused)}</div>${inner}`);
+    <button class="addbtn" data-pa="guess">${g.guessText ? 'Change guess' : 'Send guess'}</button>`);
+  const said = g.guessText ? `They guessed <b>${esc(g.guessText)}</b>. ${isHost(v) ? 'Tap <b>Right</b> or <b>Wrong</b>.' : 'The Host confirms it.'}` : isHost(v) ? 'Waiting for the guess. If they say it out loud instead, tap <b>Right</b> or <b>Wrong</b>.' : 'They get one guess at the secret word.';
+  return art(oddMascot(), 'art-big') + stage('guess', `${eye}<h1 class="big">${nm(v, g.accused)} is guessing</h1><p class="note">${said}</p>`);
 }
 
 function flipBody(v) {
   const g = v.game, r = g.result;
   const odd = r.odd.map(id => nm(v, id)).join(' and ');
   const guess = r.guess ? ` ${nm(v, g.accused)} tapped <b>${esc(r.guess)}</b>.` : '';
-  return stage('felt', `<span class="eyebrow">Round ${g.round} result</span><div class="lines"><p class="line"><b>${esc(r.text)}</b></p></div>
+  return wordCard(g.category, r.word) + stage('flip', `<h1 class="mid">${esc(r.text)}</h1>
     <p class="note">${oddRoleLine(r.odd.length, odd, r.word, g.category)}${guess}</p>`);
 }
 
@@ -310,14 +322,12 @@ function scoreBody(v) {
   const g = v.game, r = g.result;
   const top = Math.max(g.target, ...Object.values(g.scores));
   const order = v.players.filter(p => p.seat >= 0).sort((a, b) => g.scores[b.id] - g.scores[a.id] || a.seat - b.seat);
-  const rows = order.map(p => `<div class="srow"><span class="nm"><span class="nt">${esc(p.name)}</span>${r.odd.includes(p.id) ? '<span>Odd Card</span>' : ''}</span>
-    <span class="pts"><span class="cnt">${g.scores[p.id]}</span>${r.delta[p.id] ? `<span class="gain">+${r.delta[p.id]}</span>` : ''}</span>
-    <span class="track"><span class="fill" style="transform:scaleX(${g.scores[p.id] / top})"></span></span></div>`).join('');
+  const rows = order.map(p => scoreRow({ name: p.name, odd: r.odd.includes(p.id), points: g.scores[p.id], gain: r.delta[p.id], share: g.scores[p.id] / top })).join('');
   const tb = g.tiebreak ? `<p class="note"><b>Tiebreak round.</b> ${g.tiebreak.map(id => nm(v, id)).join(' and ')} are tied on top. Everyone still plays.</p>` : '';
-  return stage('felt', `<span class="eyebrow">Scores after round ${g.round}</span><p class="mid">${esc(r.text)}</p><p class="note">First to ${g.target} wins. The Odd ${plural(r.odd.length, 'Card is', 'Cards are')} <b>${r.odd.map(id => nm(v, id)).join(' and ')}</b>.</p>${tb}<div class="score">${rows}</div>`);
+  return stage('scores', `<h1 class="mid">Scores after round ${g.round}</h1><p class="note">${esc(r.text)} First to ${g.target} wins the game.</p>${tb}`) + `<div class="score art">${rows}</div>`;
 }
 
-function endedBody() { return stage('spy', `<span class="eyebrow">Room closed</span><h1 class="mid">The Host ended the game</h1><p class="note">Thanks for playing. Tap <b>The Odd Card home</b> to leave.</p>`); }
+function endedBody() { return art(oddMascot(), 'art-big') + stage('ended', `<h1 class="mid">The Host ended the game</h1><p class="note">Thanks for playing. Tap <b>The Odd Card home</b> to leave.</p>`); }
 
 const waitHost = '<p class="note">Waiting for the Host.</p>';
 function dockFor(v) {
@@ -344,13 +354,14 @@ function dockFor(v) {
 export function html() {
   if (P.step === 'host') return hostScreen();
   if (P.step === 'entry' || P.step === 'join') return joinScreen();
-  if (!P.view) return `<main id="main" class="wrap"><div class="screen">${stage('spy', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining the room…' : 'Connecting to the room…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></main>`;
+  if (!P.view) return `<main id="main" class="wrap play" data-field="deep"><div class="screen">${art(oddMascot(), 'art-big')}${stage('wait', `<span class="eyebrow">Room ${esc(P.code)}</span><h1 class="mid">${P.conn ? 'Joining the room…' : 'Connecting to the room…'}</h1>${err()}`)}</div><div class="dock"><button class="mbtn" data-pa="leave">Leave game</button></div></main>`;
   const v = P.view, g = v.game;
   if (v.phase === 'lobby') return lobbyScreen(v);
   const body = { pass: passBody, clues: cluesBody, table: tableBody, vote: voteBody, tievote: tieVoteBody, reveal: revealBody, guess: guessBody, flip: flipBody, score: scoreBody, over: scoreBody, ended: endedBody }[v.phase]?.(v) || '';
   const dock = v.phase === 'ended' ? `<button class="next" data-pa="leave">The Odd Card home</button>` : dockFor(v);
   const bar = `<div class="bar">${g ? `<span class="pill gold">Round ${g.round}</span>${g.play === 'deal' ? '<span class="pill">Deal only</span>' : `<span class="pill">First to ${g.target}</span>`}` : `<span class="pill gold">Room ${esc(v.code)}</span>`}${P.conn ? '' : `<span class="pill">${MSG.lost}</span>`}</div>`;
-  return `<main id="main" class="wrap" data-phase="${v.phase}">${bar}<div class="screen">${P.err ? err() : ''}${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
+  const field = fieldOf(v.phase, { accused: g?.accused ?? null, odd: !!g?.accusedOdd });
+  return `<main id="main" class="wrap play" data-field="${field}" data-step="${v.phase}" data-phase="${v.phase}">${bar}<div class="screen">${P.err ? err() : ''}${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}</main>`;
 }
 
 // The winner screen, shown over the page like the pass-the-phone one.
@@ -360,14 +371,14 @@ export function overHTML(isFlat) {
   const g = v.game, r = g.result, leaders = g.win.leaders;
   const oddWon = leaders.every(id => r.odd.includes(id));
   const names = leaders.map(id => nm(v, id)).join(' and ');
-  const rows = v.players.filter(p => p.seat >= 0).map(p => { const odd = r.odd.includes(p.id);
-    return `<div class="rv${leaders.includes(p.id) ? ' me' : ''}"><span class="nm">${esc(p.name)}</span><span class="tag ${odd ? 'black' : 'red'}">${odd ? 'Odd Card' : 'Word Holder'}${r.delta[p.id] ? ` +${r.delta[p.id]}` : ''}</span><span class="tot">${g.scores[p.id]}</span></div>`; }).join('');
+  const rows = v.players.filter(p => p.seat >= 0).sort((a, b) => g.scores[b.id] - g.scores[a.id] || a.seat - b.seat)
+    .map(p => endRow({ name: p.name, odd: r.odd.includes(p.id), gain: r.delta[p.id], points: g.scores[p.id], won: leaders.includes(p.id) })).join('');
   const paper = isFlat ? '' : confetti();
-  return `<div class="win ${oddWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${paper}<div class="win-in">
-    <span class="eyebrow">Game over after round ${g.round}</span><h1 class="headline">${names} win${leaders.length > 1 ? '' : 's'}!</h1>
-    <p class="reason">${nm(v, leaders[0])} reached ${g.scores[leaders[0]]} points (target ${g.target}). ${esc(r.text)} The word was <b>${esc(r.word)}</b>.</p><div class="reveal">${rows}</div>
-    ${isHost(v) ? '<button class="next" data-pa="again" style="margin-top:8px">Play again</button>' : '<p class="note">Waiting for the Host to start another game.</p>'}
-    <button class="mbtn" data-pa="leave" style="justify-content:center">Leave game</button></div></div>`;
+  return `<div class="win ${oddWon ? 'spy' : 'agent'}" role="dialog" aria-modal="true" aria-label="Game over">${paper}<div class="win-in"><div class="win-top">
+    <div class="winners">${leaders.map(id => folk(nameIn(v, id), { mood: 'glad', cls: 'od-mascot' })).join('')}</div><h1 class="headline">${names} win${leaders.length > 1 ? '' : 's'}!</h1>
+    <p class="reason">${nm(v, leaders[0])} reached ${g.scores[leaders[0]]} points first. The word was <b>${esc(r.word)}</b>.</p></div><div class="reveal">${rows}</div>
+    <div class="win-do">${isHost(v) ? '<button class="next" data-pa="again">Play again</button>' : '<p class="note">Waiting for the Host to start another game.</p>'}
+    <button class="mbtn" data-pa="leave">Leave game</button></div></div></div>`;
 }
 
 // ---- events ------------------------------------------------------------------

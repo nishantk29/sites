@@ -1,0 +1,88 @@
+/* Show of Hands: a green field, and hands going up from behind the table. The table's edge is the line that empties
+   as the time goes. */
+.fr-scene[data-game="hands"]{--g:#27C281;--g-ink:#04170E}
+
+/* ---- the row of hands, on any screen ---- */
+.hd-row{display:flex;gap:var(--hd-gap,16px);min-height:0;overflow:hidden}
+.hd-hand{position:relative;flex:1 1 0;min-width:0;max-width:var(--hd-max,132px);container-type:size}
+.hd-hand svg{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:100/420;max-height:100%;opacity:.4;transform:translateY(100%);transition:transform var(--f-dur-slow) var(--f-ease),opacity var(--f-dur-fast) var(--f-ease)}
+.hd-hand.is-ready svg{transform:translateY(calc(100% - 38cqw))}
+.hd-hand.is-up svg{opacity:1;transform:translateY(calc(var(--v) * 1cqw))}
+
+/* ---- TV ---- */
+.hd-statement{grid-template-rows:minmax(0,1fr)}
+.hd-statement .fr-field{justify-content:flex-start;gap:0}
+.hd-statement .fr-giant{margin-top:var(--f-s1)}
+.hd-statement .hd-row{flex:1 1 0;margin-top:calc(var(--f-s1) * 5)}
+.hd-statement .fr-time{flex:none}
+.hd-body{flex:1 1 auto;min-height:0;display:grid}
+.hd-words{display:flex;flex-direction:column;gap:calc(var(--f-s1) * 5);min-width:0;transition:opacity var(--f-dur-fast) var(--f-ease)}
+.hd-words.is-leaving{opacity:0}
+.hd-words .fr-chips{margin-top:auto}
+/* six or more names: smaller, so the longest statement and the longest names still fit */
+.hd-words.is-crowd .fr-chips{gap:var(--f-s2)}
+.hd-words.is-crowd .fr-chip{padding:calc(var(--f-s1) * 1.5) calc(var(--f-s1) * 3.5);font-size:20px}
+.hd-words.is-crowd .fr-lede{font-size:22px}
+.hd-words .fr-chips[hidden]{display:none}
+.hd-task > p{animation:fr-in var(--f-dur-slow) var(--f-ease) both}
+.hd-task{margin-top:var(--f-s3)}
+.hd-question{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.hd-outcome{display:flex;flex-direction:column;gap:calc(var(--f-s1) * 5);min-width:0;animation:fr-in var(--f-dur-med) var(--f-ease) both}
+.hd-outcome h1{font-size:40px;line-height:1.05;letter-spacing:-.02em}
+.hd-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s6);margin-top:var(--f-s3)}
+.hd-group h2{margin:0 0 var(--f-s2);font-size:22px;font-weight:400;line-height:1.2}
+.hd-group ul{margin:0;padding:0;list-style:none;font-size:28px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.hd-groups.is-few ul{zoom:1.2}
+.hd-groups.is-lopsided{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:calc(var(--f-s1) * 5)}
+.hd-groups.is-lopsided:has(.is-long:first-child){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.hd-groups.is-lopsided ul{font-size:20px}
+.hd-group.is-long ul{columns:2;column-gap:calc(var(--f-s1) * 3.5)}
+.hd-name{white-space:nowrap}
+.hd-group li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-group .is-none{font-weight:400}
+.hd-scored{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--f-s2) calc(var(--f-s1) * 5);margin:auto 0 0;padding:0;list-style:none;font-size:22px;line-height:1.25}
+.hd-scored li{display:grid;grid-template-columns:subgrid;grid-column:1 / -1}
+.hd-pts{font-weight:800;font-variant-numeric:tabular-nums}
+.hd-over .fr-field{justify-content:flex-start}
+.hd-over .fr-lede{margin-top:auto;font-size:22px}
+.hd-recap{margin-top:calc(var(--f-s1) * 5);flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:var(--f-s5);font-size:22px;line-height:1.3}
+.hd-shares{flex:1 1 0;min-height:0;display:flex;gap:var(--f-s3);margin:0;padding:0;list-style:none}
+.hd-shares li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--f-s1) * 1.5);text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.hd-shares__bar{flex:0 1 calc(var(--h) * 100%);border-radius:12px 12px 0 0;background:currentColor;transform-origin:bottom;animation:hd-rise var(--f-dur-slow) var(--f-ease) calc(var(--i) * 50ms + 300ms) both}
+@keyframes hd-rise{from{transform:scaleY(0)}}
+
+/* ---- phone ---- */
+.hd-press,.hd-reveal{height:calc(100svh - var(--f-header-h));min-height:17rem}
+.hd-press .fr-time{height:6px;flex:none;color:var(--g)}
+.hd-head{display:grid;gap:var(--f-s2)}
+.hd-answer h1{font-size:var(--f-fs-h1);line-height:1.05}
+.hd-said{line-height:1.3;text-wrap:balance}
+.hd-keys{flex:1 1 0;min-height:0;max-height:22rem;margin-top:auto;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:1fr;gap:var(--f-s2)}
+body.f-std .hd-keys .f-btn{width:100%;height:auto;min-height:52px;font-size:var(--f-fs-h1);font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-count{display:flex;align-items:baseline;gap:var(--f-s2);font-size:var(--f-fs-h3);font-weight:700}
+.hd-table{--hd-gap:var(--f-s2);--hd-max:64px;flex:1 1 0;min-height:48px;max-height:12rem;display:grid;border-bottom:6px solid currentColor}
+.hd-result{display:grid;align-content:start;gap:var(--f-s2);min-height:14rem}
+.hd-result > *{animation:fr-in var(--f-dur-med) var(--f-ease) both}
+.hd-who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--f-s1) var(--f-s3);margin:var(--f-s2) 0 0;line-height:1.3}
+.hd-who dt{font-weight:800}
+.hd-who dd{margin:0;overflow-wrap:anywhere}
+.hd-reveal.is-good::before{animation:hd-flood var(--f-dur-med) var(--f-ease) both}
+@keyframes hd-flood{from{opacity:0}}
+@media (max-height:600px){
+  .hd-answer h1{font-size:var(--f-fs-h2)}
+}
+/* a phone on its side: one row of buttons */
+@media (max-height:460px){
+  .hd-press,.hd-reveal{gap:var(--f-s2)}
+  .hd-keys{grid-template-columns:repeat(var(--all),minmax(0,1fr))}
+  .hd-reveal{display:grid;grid-template:auto auto auto minmax(0,1fr) / repeat(2,minmax(0,1fr));column-gap:var(--f-s5)}
+  .hd-reveal .fr-bar{grid-column:1 / -1}
+  .hd-reveal .hd-said,.hd-reveal .hd-count,.hd-reveal .hd-table{grid-column:1}
+  .hd-reveal .hd-result{grid-column:2;grid-row:2 / -1;min-height:0}
+  .hd-reveal .hd-who{margin:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hd-hand svg,.hd-words{transition:none}
+  .hd-task > p,.hd-outcome,.hd-shares__bar,.hd-result > *,.hd-reveal.is-good::before{animation:none}
+}

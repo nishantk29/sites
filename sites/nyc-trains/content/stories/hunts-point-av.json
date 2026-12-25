@@ -1,0 +1,58 @@
+{
+ "id": "sub:613",
+ "story": [
+  [
+   "The name",
+   "Native Americans called this piece of land Quinnahung. Its later name comes from Thomas Hunt, an English settler who came here around 1670. The point is real: the land sticks out into the East River, and you can see it on any map of the Bronx.",
+   [
+    "parks",
+    "dawson"
+   ]
+  ],
+  [
+   "End of the line",
+   "The station opened in January 1919, and trains went no farther. The next stretch of track opened on May 30, 1920. At first it was served by a separate shuttle, so riders had to change trains here to continue toward East 177th Street.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The priest’s square",
+   "The main stairs come up in Monsignor Del Valle Square. Raúl del Valle was a Catholic priest who came from Cuba in 1961 and worked to help the Bronx recover. In 1991, three years after he died, the local community board asked for the square to carry his name.",
+   [
+    "urban",
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Letters on the wall",
+   "Look at the mosaic bands along the track walls, in soft blue, gray and beige. The larger tiles hold the letters H P, for Hunts Point. They were designed by Squire Vickers. This is the last underground stop before the 6 train climbs onto its elevated tracks.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Hunts Point Playground",
+   "https://www.nycgovparks.org/parks/hunts-point-playground/history"
+  ],
+  "dawson": [
+   "NYC Parks, Dawson Playground",
+   "https://www.nycgovparks.org/parks/dawson-playground/history"
+  ],
+  "wiki": [
+   "Wikipedia, Hunts Point Avenue station",
+   "https://en.wikipedia.org/wiki/Hunts_Point_Avenue_station"
+  ],
+  "urban": [
+   "Urban Archive, Hunts Point",
+   "https://urbanarchive.org/city/ny/s/56ab9814-9af2-4710-8505-9a8d31b19feb"
+  ],
+  "lpc": [
+   "City archaeology report on Del Valle Square",
+   "https://s-media.nyc.gov/agencies/lpc/arch_reports/1756.pdf"
+  ]
+ }
+}
