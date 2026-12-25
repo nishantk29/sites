@@ -50,7 +50,7 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   const vao = load(shape), men = buffer(sorted, gl.DYNAMIC_DRAW);
   // The carved models, each made the first time a man of its kind comes close: its own list of corners, or null where there is none.
   // Only one is made in a frame, so that arriving in a crowd of many kinds never holds the picture up.
-  let made = false;
+  let made = false, waiting = false;
   const carved = names.map(() => undefined), carvedOf = (i) => { if (carved[i] === undefined && !made) { made = !names[i].endsWith(':far'); const v = names[i].endsWith(':far') ? null : carve(names[i]); carved[i] = v && { vao: load(v), count: v.length / FLOATS }; } return carved[i]; };
   const paint = program(TROOP_VS, TROOP_FS);
 
@@ -136,8 +136,8 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     let cut = 138, near = steps[23]; while (cut > 12 && near + steps[cut / 6 - 1] <= NEAR) near += steps[(cut -= 6) / 6];
     row.length = 0;
     for (let i = 0; i < n; i++) { if (big[i] > tallness * TALL) row.push(i); if (big[i] <= cut && !(rough[i * EACH + 13] === TRADE.flag && big[i] > 9)) part[i] = distant[i]; }
-    row.sort(byHeight); let corners = 0; made = false;
-    for (const i of row) { const c = carvedOf(part[i]); if (!c) continue; if ((corners += c.count) > CLOSE) break; part[i] += kinds; }
+    row.sort(byHeight); let corners = 0; made = waiting = false;
+    for (const i of row) { const c = carvedOf(part[i]); if (c === undefined) waiting = true; if (!c) continue; if ((corners += c.count) > CLOSE) break; part[i] += kinds; }
   }
   function send() {
     tally.fill(0); for (let i = 0; i < n; i++) tally[part[i]]++;
@@ -156,5 +156,5 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
     }
     gl.bindVertexArray(null);
   }
-  return { muster, draw, shots };
+  return { muster, draw, shots, get waiting() { return waiting; } };   // waiting: some of the men near by are still to be carved
 }
