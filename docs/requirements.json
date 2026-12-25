@@ -255,8 +255,8 @@
     },
     {
       "id": "R-029",
-      "rule": "Every logo is a full-bleed dark-safe tile with enough glyph contrast",
-      "source": "design standard (Logo tile)",
+      "rule": "Every logo is dark-safe: a game draws a full-bleed tile with enough glyph contrast, a site draws a mark with nothing behind it (see the ledger entry on site marks)",
+      "source": "design standard (Logo)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
@@ -2399,6 +2399,15 @@
       "id": "R-268",
       "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
       "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-269",
+      "rule": "A site's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the site's colour",
+      "source": "owner ask 2026-12-25 (I dont like the square logos / I think we can do better)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
