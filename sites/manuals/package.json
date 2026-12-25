@@ -6,7 +6,7 @@
   "description": "Type a brand or model, get the maker's own manual as a PDF with a clear file name.",
   "scripts": {
     "build": "node scripts/build-catalog.mjs",
-    "build-ink": "node tools/ink/build.mjs",
+    "build-ink": "node tools/ink/build.mjs && node tools/ink/how.mjs",
     "dev": "npm run build && wrangler dev --port 8788",
     "test": "npm run build && node --test test/*.test.mjs",
     "verify": "node scripts/verify.mjs",

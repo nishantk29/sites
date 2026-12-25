@@ -57,6 +57,8 @@ h1,h2{text-wrap:pretty}
   .hero__art{order:2;max-height:30rem}
 }
 @media (max-width:29.99rem){.hero .find{flex-wrap:wrap}.hero .find .nk-btn{flex-basis:100%}}
+/* A very short phone gives the drawing less room, so the Search button stays whole on the first screen. */
+@media (max-width:29.99rem) and (max-height:36rem){.hero__art{max-height:28svh}}
 
 /* Search: the box and its button. */
 .find{display:flex;gap:var(--s2);min-width:0;margin:0}
@@ -194,3 +196,46 @@ body{--page-bottom:0px}
 /* a link inside a sentence is underlined: colour alone does not set it apart in dark mode */
 main p a{text-decoration-line:underline}
 .links--cols{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:var(--s4)}
+
+/* How it works: the whole drawing first, then each part close up beside its own words. Phones take one column, tablets
+   two, and a wide screen sets the drawing beside the title and each close look beside its text. */
+.how__top,.how__steps,.how__fixes,.how__dates{display:grid;gap:var(--s6);align-items:start}
+.how__steps,.how__fixes,.how__dates{list-style:none;margin:0;padding:0}
+.how__fig{margin:0;display:grid;gap:var(--s3);justify-items:center}
+/* Never so tall that the button under it falls off the first screen: --above is the room the bar, title and button take. */
+.how__art{--above:15rem;display:block;width:100%;max-width:clamp(15rem,(100svh - var(--above)) * 540 / 428,44rem);height:auto;aspect-ratio:540/428;fill:currentColor}
+.how__replay{border:2px solid var(--ink)}
+.how__mark circle{fill:var(--ink)}
+.how__mark .how__hit{fill:transparent}
+.how__mark text{fill:var(--bg);font-weight:700;text-anchor:middle}
+.how__mark:focus-visible circle:not(.how__hit){stroke:var(--link);stroke-width:8}
+.how__steps li,.how__fixes li{display:grid;gap:var(--s3);align-content:start;scroll-margin-top:var(--s4)}
+.how__close{display:block;width:100%;height:auto;aspect-ratio:3/2;fill:currentColor;border-bottom:4px solid var(--mark);padding-bottom:var(--s2)}
+.how__fixes li{grid-template-columns:minmax(0,2fr) minmax(0,5fr);align-items:start}
+.how__man{display:grid;gap:var(--s3);align-content:end}
+.how__man h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);letter-spacing:-0.01em;font-weight:var(--nk-w-black)}
+.how__steps p,.how__fixes p{margin:0}
+.how__steps p{position:relative;padding-left:var(--tap)}
+.how__steps p::before{content:attr(data-n);position:absolute;left:0;top:0;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:var(--w-strong)}
+.how__steps strong,.how__fixes strong,.how__dates strong{display:block}
+.how__dates{gap:var(--s4)}
+.how__dates li{border-top:4px solid var(--mark);padding-top:var(--s3)}
+.how-link{margin:0}
+.how-link a{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);color:var(--ink);font-weight:var(--w-strong);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:5px}
+.how__sources summary{padding-block:var(--s3);cursor:pointer;font-weight:var(--w-strong)}
+@media (min-width:40rem){.how__steps,.how__dates{grid-template-columns:repeat(2,minmax(0,1fr))}.how__fixes{grid-template-columns:repeat(3,minmax(0,1fr))}.how__fixes li{grid-template-columns:minmax(0,1fr)}}
+/* A short phone shows the drawing and its button before the longer words. */
+@media (max-width:39.99rem){
+  .how__top > .top{display:contents}
+  .how__top .lead,.how__top .how-link{order:1}
+  .how__top{gap:var(--s4)}
+  .how__art{--above:21rem}
+  .how__steps .how__close{aspect-ratio:2/1}
+}
+@media (min-width:64rem){
+  .how__top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s7);align-items:center}
+  .how__steps{column-gap:var(--s7)}
+  .how__steps > li[id^=step]{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s4);align-items:center}
+  .how__dates{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.how__replay{display:none}}
