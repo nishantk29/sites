@@ -4,7 +4,6 @@ This page is generated from each app's `app.json` ("credits") by `npm run build-
 
 ## Needs review
 
-- `games/beeswax`
 - `games/code-duel`
 - `games/council-night`
 - `games/deduce`
@@ -37,13 +36,13 @@ Mechanics follow well-known arcade genres; the names, art, code, tuning and soun
 
 Inspired by:
 
-- None recorded.
+- Maze chase arcade games (game)
 
 Reused code, fonts and data:
 
 - None.
 
-Game rules and code are original.
+A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.
 
 ## Bluff Dice
 

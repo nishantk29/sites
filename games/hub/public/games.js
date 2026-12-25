@@ -324,11 +324,11 @@ window.GAMES = [
     id: "beeswax", visible: false, kind: "game",
     name: "Beeswax",
     href: "https://beeswax.hatethespurs.com",
-    players: "2-8 players", min: 2, max: 8,
-    situations: ["living-room"], styles: ["one-phone"],
-    tag: "Polish the museum before it opens. The exhibits would rather you didn't.",
-    about: "Polish the museum before it opens. The exhibits would rather you didn't.",
-    color: "#5FB58C", ink: "#111113",
-    mark: '<circle cx="24" cy="24" r="16"/>'
+    players: "1-4 players", min: 1, max: 4,
+    situations: ["on-the-go", "living-room"], styles: ["one-phone", "own-phones"],
+    tag: "Polish the museum before it opens. The exhibits would rather you didn’t.",
+    about: "A chase through fifteen museum floors at night. Every tile you cross takes a shine, and the suit of armour is not happy about it. Play alone, share a laptop, or steer from your own phones with the museum on a TV.",
+    color: "#143B33", ink: "#F6F1E2",
+    mark: '<path d="M22 6 38 15.500v18L22 43 6 33.500v-18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z"/>'
   }
 ];
