@@ -16,7 +16,7 @@ const HUNTERS = { marines: RAID, kateHiryu: ['marines'], kateSoryu: ['marines'],
   hiryuVals: ['yorktownPatrol'], hiryuEscort: ['yorktownPatrol'], tomonaga: ['yorktownPatrol'], tomonagaEscort: ['yorktownPatrol'], yorktownPatrol: ['hiryuEscort', 'tomonagaEscort'], gallaher: ['patrol'], vt8: ['patrol'], vt6: ['patrol'], vt3: ['patrol'], thach: ['patrol'], mcclusky: ['patrol'], leslie: ['patrol'] };
 // The returning strike waited its turn well clear of the fight, and its four groups fly further apart than on the map.
 const WAIT = [[37, 0], [44, 1], [51, 1], [61, 0]], WAIT_AT = [15, 15];
-const APART = { kateHiryu: [7, 0], kateSoryu: [-7, 0], valAkagi: [2, 7], valKaga: [-3, -7], zeroHiryu: [10, 4], zeroSoryu: [-4, 9], zeroAkagi: [4, 12], zeroKaga: [-12, 2] };
+const APART = { kateHiryu: [10, -4], kateSoryu: [-10, 1], valAkagi: [6, 11], valKaga: [-8, -11], zeroHiryu: [15, 6], zeroSoryu: [-7, 14], zeroAkagi: [9, 19], zeroKaga: [-17, 5] };
 const at = (keys, t) => { let i = 0; while (i < keys.length - 2 && keys[i + 1][0] <= t) i++; return mix(keys[i][1], keys[i + 1][1], ease((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]))); };
 
 // Threes in a vee, threes of threes behind them: [across, back, up].
@@ -45,12 +45,16 @@ export function aloftOf(army, sea, duration) {
     const x = rounded(xs, 7), z = rounded(zs, 7);
     // A wide formation cannot spin round its leader: it comes about at its own pace.
     const yaw = headings(x, z, STEP, 3, 0.3); for (let i = 1; i < n; i++) yaw[i] = yaw[i - 1] + clamp(yaw[i] - yaw[i - 1], -0.075, 0.075);
-    const deep = u.orbit ? 0 : u.figures.reduce((sum, f) => sum + f.slot[1], 0) / u.figures.length / 5.2;
-    return [u, { t0, n, deep, x, z, h: rounded(ys, 7), wild, yaw: rounded(yaw, 5) }];
+    const deep = u.orbit ? 0 : u.figures.reduce((sum, f) => sum + f.slot[1], 0) / u.figures.length;
+    // How far the leader has come, so that the planes behind him can be put a distance back along his course, not a time.
+    const run = new Float32Array(n); for (let i = 1; i < n; i++) run[i] = run[i - 1] + Math.hypot(x[i] - x[i - 1], z[i] - z[i - 1]);
+    return [u, { t0, n, deep, run, x, z, h: rounded(ys, 7), wild, yaw: rounded(yaw, 5) }];
   }));
   const read = (c, list, t) => { const q = clamp((t - c.t0) / STEP, 0, c.n - 1), i = Math.min(c.n - 2, Math.floor(q)); return list[i] + (list[i + 1] - list[i]) * (q - i); };
+  // The second at which the leader was `back` units short of where he is at t.
+  const behind = (c, t, back) => { const want = read(c, c.run, t) - back; if (want <= 0) return c.t0; let lo = 0, hi = c.n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (c.run[m] > want) hi = m; else lo = m; } const l = c.run[hi] - c.run[lo]; return c.t0 + (lo + (l > 1e-5 ? clamp((want - c.run[lo]) / l) : 0)) * STEP; };
   /** The middle of a squadron: where its name tag and the camera look for it. */
-  const middle = (u, t) => { const c = courses.get(u); t -= c.deep; return [read(c, c.x, t), read(c, c.h, t), read(c, c.z, t), read(c, c.yaw, t)]; };
+  const middle = (u, t) => { const c = courses.get(u); t = behind(c, t, c.deep); return [read(c, c.x, t), read(c, c.h, t), read(c, c.z, t), read(c, c.yaw, t)]; };
 
   const start = (u, f) => {
     if (!u.spotted) return mix(u.from[1], u.from[2], f.rank);
@@ -71,7 +75,7 @@ export function aloftOf(army, sea, duration) {
     const [across, back, up] = f.slot, h0 = read(c, c.h, t);
     // Low over the water, with the ships' guns on them, the vees open out into a ragged line.
     const line = LOW.has(u.type) ? ease((3.2 - h0) / 1.6) : 0, wide = 1 + line * 0.55 + wild, deep = back * (1 - line * 0.45);
-    const lag = deep / 5.2, x = read(c, c.x, t - lag), z = read(c, c.z, t - lag), h = read(c, c.h, t - lag * 0.7), yaw = read(c, c.yaw, t - lag), p = f.phase;
+    const then = behind(c, t, deep), x = read(c, c.x, then), z = read(c, c.z, then), h = read(c, c.h, then), yaw = read(c, c.yaw, then), p = f.phase;
     const side = across * wide + f.jx * (0.7 + line) + Math.sin(t * 0.63 + p) * (0.22 + line * 0.5) + Math.sin(t * 1.9 + p * 3) * wild * 0.9, along = f.jz * (0.8 + line * 2.4) + Math.sin(t * 0.41 + p * 2) * 0.35;
     out[0] = x + Math.cos(yaw) * side + Math.sin(yaw) * along; out[2] = z - Math.sin(yaw) * side + Math.cos(yaw) * along;
     out[1] = Math.max(0.75, h + up * (1 - line) + Math.sin(t * 0.83 + p) * (0.24 - line * 0.1) + f.jz * 0.5 * (1 - line));
@@ -114,7 +118,7 @@ export function aloftOf(army, sea, duration) {
       // Once clear of the bow they swing out to one side and the other by turns.
       const fan = ((Math.round(f.rank * u.figures.length - 0.5) % 2) * 2 - 1) * Math.max(0, q - 1.5) ** 2 * 0.55;
       onDeck(b, across * (1 - ease(q)) + fan, along + run, A, q > 1.3 ? (q - 1.3) * 0.8 - Math.sin(clamp((q - 1.3) / 0.9) * Math.PI) * 0.35 : 0);
-      const k = ease((q - 1.6) / 5.4); for (let i = 0; i < 3; i++) out[i] = mix(A[i], out[i], k);
+      const k = ease((q - 1.6) / (u.spotted ? 5.4 : 3.8)); for (let i = 0; i < 3; i++) out[i] = mix(A[i], out[i], k);
     }
     const left = landed(u, f) - t;
     if (left < 9) {

@@ -41,7 +41,8 @@ export function headings(xs, zs, step, gap, slow) {
 // Drawn this large, the ships of a fleet need more water between them: each stands this much further from its middle.
 const OPEN = { japan: 1.42, america: 1.3 }, MIDDLE = { japan: [-55, -30], sixteen: [63, -45], seventeen: [60, -61] };
 const roomFor = (s) => {
-  if (s.id === 'arashi' || s.id === 'yorktown') return [0, 0];
+  if (s.id === 'yorktown') return [0, 0];
+  if (s.id === 'arashi') return [-8, 8];
   const c = MIDDLE[s.side === 'japan' ? 'japan' : /17/.test(s.id) ? 'seventeen' : 'sixteen'], k = OPEN[s.side] - 1;
   return [(s.keys[0].x - c[0]) * k, (s.keys[0].z - c[1]) * k];
 };

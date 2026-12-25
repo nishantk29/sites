@@ -68,7 +68,7 @@ export function effectsOf({ ships, sea, air, duration }) {
     // What the raid set alight: the oil tanks above all, and a hangar.
     const hurt = clamp((t - 21.4) / 2) * clamp(1 - (t - 34) / 60), [mx, mz] = [PLACES.midway.x, PLACES.midway.z];
     if (hurt > 0.02) for (const [x, z, level, since] of [[TANKS[1][0], TANKS[1][1], 0.85, 21.6], [-1.5, 3.4, 0.32, 23.4], [2.4, 3.8, 0.28, 24.6]]) if (t > since) burn(card, mx + x * ISLE, 0.5, mz + z * ISLE, level * hurt, t - since, clock, t, 0.9, x, 0.85);
-    for (const b of raid) { const a = (t - b.t) / 1.7; if (a > 0 && a < 1) { card(b.x, 0.5 + a * 1.6, b.z, b.s * (0.45 + a * 0.55), SMOKE, 0.05 + a * 0.6, b.seed, 0); if (a < 0.35) card(b.x, 0.5 + a, b.z, b.s * (0.4 + a), FIRE, a * 1.6, b.seed, 1); } else if (a > -0.4 && a <= 0) streak(b.x, -a * 15, b.z, b.x, -a * 15 + 0.7, b.z, 2.2, DARK); }
+    for (const b of raid) { const a = (t - b.t) / 1.7; if (a > 0 && a < 1) { card(b.x, 0.5 + a * 1.6, b.z, b.s * (0.45 + a * 0.55), SMOKE, 0.05 + a * 0.6, b.seed, 0); if (a < 0.35) card(b.x, 0.5 + a, b.z, b.s * (0.4 + a), FIRE, a * 1.6, b.seed, 1); } else if (a > -0.4 && a <= 0) streak(b.x, -a * 15, b.z, b.x, -a * 15 + 0.32, b.z, 1.5, DARK); }
 
     for (const { u, f, t: t0, end, by, hit } of air.deaths) {
       if (t < t0 - 1.6 || t > end + 3.4) continue;

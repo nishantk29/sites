@@ -11,7 +11,7 @@ import { glass } from './glass.js';
 // and follows them a little late; so the camera is told where to be that much ahead, and is set down at once after a cut.
 let player, scene = null, at = null, was = NaN, asked = 0, pace = 0, clock = 0;
 const LATE = 1 / 1.2;
-const find = (id, t) => { const u = scene.air.byId.get(id); if (u.kind === 'air') return scene.air.middle(u, t); const [x, z] = scene.sea.shipAt(u, t); return [x, 0, z]; };
+const find = (id, t) => { const u = scene.air.byId.get(id); if (u.kind === 'air') return scene.air.middle(u, t); const p = scene.sea.shipPose(u, t); return [p.x, 0, p.z, p.yaw]; };
 function aim() {
   const t = player ? player.t : 0, now = performance.now(), gap = (now - asked) / 1000, cut = Number.isNaN(was) || cutBetween(was, t);
   if (!scene) return { x: 0, z: 0, dist: 60, yaw: 0, pitch: 0.2 };
