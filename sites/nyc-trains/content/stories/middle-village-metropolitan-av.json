@@ -1,0 +1,50 @@
+{
+ "id": "sub:M01",
+ "story": [
+  [
+   "The name",
+   "Middle Village grew up along a toll road between Williamsburgh and Jamaica. It sat about halfway, so farmers taking food to market stopped here to rest. The toll road is now Metropolitan Avenue.",
+   [
+    "juniper"
+   ]
+  ],
+  [
+   "Trains to the cemetery",
+   "Lutheran Cemetery opened here in 1852, and visitors needed a way to reach it. On September 3, 1881, a small steam train began running from Myrtle Avenue. The trip took eight minutes and cost five cents, or three cents for a child.",
+   [
+    "lutheran"
+   ]
+  ],
+  [
+   "The 1974 fire",
+   "On July 16, 1974, fire swept the wooden platform while a train stood ready to leave. Twelve passengers were led to safety and nobody was reported hurt. The station house burned down. The brick one at the street replaced it.",
+   [
+    "nyt",
+    "wiki",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "juniper": [
+   "Juniper Park Civic Association, Short History of Middle Village",
+   "https://junipercivic.com/juniper-berry/article/short-history-of-middle-village"
+  ],
+  "lutheran": [
+   "Juniper Park Civic Association, The Lutheran Line",
+   "https://junipercivic.com/juniper-berry/article/the-lutheran-line"
+  ],
+  "nyt": [
+   "The New York Times, fire at Metropolitan Avenue, 1974",
+   "https://www.nytimes.com/1974/07/17/archives/12-passengers-led-to-safety-after-fire-on-train-platform.html"
+  ],
+  "wiki": [
+   "Wikipedia, Middle Village-Metropolitan Avenue station",
+   "https://en.wikipedia.org/wiki/Middle_Village%E2%80%93Metropolitan_Avenue_station"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Myrtle Avenue Line",
+   "http://nycsubway.org/wiki/BMT_Myrtle_Avenue_Line"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "sub:G31",
+ "story": [
+  [
+   "The name",
+   "Flushing Avenue does not go to Flushing. It began as a toll road from Brooklyn toward Newtown, in Queens. From there, travelers could follow other roads across the marshes to the town of Flushing. The avenue ends in Maspeth, miles short of the place it is named for.",
+   [
+    "fny04",
+    "fny17"
+   ]
+  ],
+  [
+   "Watched by Pfizer",
+   "The drug company Pfizer started in this neighborhood in 1849 and had a big plant a block away. After a string of robberies in the station, it put four cameras and call boxes on the platforms in 1984. Guards at the plant watched the screens and called the police.",
+   [
+    "wiki",
+    "goth"
+   ]
+  ],
+  [
+   "After the pills",
+   "The company’s cameras were still sending pictures to the plant in 2007, the year Pfizer decided to close it. Small food makers moved into the old building. By 2014 they were baking brownies and making whisky and kimchi in rooms where pills were once made.",
+   [
+    "nyt",
+    "news",
+    "goth"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny04": [
+   "Forgotten New York, Flushing Avenue, 2004",
+   "https://forgotten-ny.com/2004/04/flushing-avenue-brooklyn-queens"
+  ],
+  "fny17": [
+   "Forgotten New York, on misleading street names, 2017",
+   "https://forgotten-ny.com/2017/12/streets-shouldnt-names-part-4"
+  ],
+  "wiki": [
+   "Wikipedia, Flushing Avenue station (Crosstown Line)",
+   "https://en.wikipedia.org/wiki/Flushing_Avenue_station_(IND_Crosstown_Line)"
+  ],
+  "goth": [
+   "Gothamist, Pfizer's long history in Brooklyn, 2007",
+   "https://gothamist.com/news/pfizers-long-history-in-brooklyn"
+  ],
+  "nyt": [
+   "The New York Times, Pfizer's Birthplace, 2007",
+   "https://www.nytimes.com/2007/01/28/nyregion/28pfizer.html"
+  ],
+  "news": [
+   "New York Daily News, Eating along the G line, 2014",
+   "https://www.nydailynews.com/2014/06/01/eating-along-the-g-line-tasty-treats-are-made-at-pfizers-old-headquarters-at-the-flushing-ave-stop-in-bed-stuy"
+  ]
+ }
+}

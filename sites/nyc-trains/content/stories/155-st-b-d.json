@@ -1,0 +1,52 @@
+{
+ "id": "sub:D12",
+ "story": [
+  [
+   "Stairs for a ballpark",
+   "The stairs to the street are 28 and a half feet wide, with three handrails down the middle. They were built for crowds. The Polo Grounds, where the New York Giants played baseball, stood right outside until 1964.",
+   [
+    "wiki",
+    "nycs",
+    "ii"
+   ]
+  ],
+  [
+   "The closed part",
+   "The station opened on July 1, 1933. The level above the tracks used to run its full length, with many stairs down to the platforms. Much of it is now closed off, along with stairs that once took fans down to their trains.",
+   [
+    "wiki",
+    "nycs",
+    "fny"
+   ]
+  ],
+  [
+   "A wall against floods",
+   "The Harlem River is about 100 meters away, and Hurricane Sandy flooded this whole area. In a project finished by 2022, workers put strong glass walls around the entrance. When a storm is coming, staff can slot metal panels across the opening too.",
+   [
+    "rg"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 155th Street station (IND Concourse Line)",
+   "https://en.wikipedia.org/wiki/155th_Street_station_(IND_Concourse_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Concourse Line",
+   "http://www.nycsubway.org/wiki/IND_Concourse_Line"
+  ],
+  "ii": [
+   "Informed Infrastructure, on the 155th Street entrance",
+   "https://informedinfrastructure.com/project-of-the-week/ind-b-and-d-lines-subway-station-at-155th-street-and-frederick-douglass-boulevard"
+  ],
+  "fny": [
+   "Forgotten New York, Sugar Hill to Highbridge Heights, 2019",
+   "https://forgotten-ny.com/2019/12/sugar-hill-to-highbridge-heights"
+  ],
+  "rg": [
+   "Railway Gazette, Harlem Subway station storm-proofed, 2022",
+   "https://www.railwaygazette.com/urban/2022/02/24/harlem-subway-station-storm-proofed"
+  ]
+ }
+}

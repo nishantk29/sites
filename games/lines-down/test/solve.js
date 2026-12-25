@@ -8,20 +8,33 @@ const MOVES = [
   press({ left: true }), press({ left: true, jump: true }), press({ right: true, swing: true }), press({ swing: true }),
 ];
 
+// how warm she is, in tenths, and how much snow she has thrown aside
+const state = (s) => `${Math.ceil(s.hero.heat * 10)}/${s.dug.reduce((n, v) => n + v, 0)}/${s.boss?.on ?? ''}/${s.tanks.map((q) => q.m).join('')}/${s.boss?.hot ? 1 : ''}`;
 const spot = (s) => {
   const h = s.hero;
-  return [Math.round(h.x / 14), Math.round(h.y / 14), h.wire, h.hang, h.hang >= 0 ? `${Math.round(s.ropes[h.hang].a * 8)}/${Math.round(s.ropes[h.hang].v * 150)}` : '', h.kite, h.ground ? 1 : 0, Math.round(h.vx / 2.5), Math.round(h.vy / 4), h.hp, s.was.jump ? 1 : 0, Math.floor((s.t % 1200) / 60)].join();
+  return [Math.round(h.x / 14), Math.round(h.y / 14), h.wire, h.hang, h.hang >= 0 ? `${Math.round(s.ropes[h.hang].a * 8)}/${Math.round(s.ropes[h.hang].v * 150)}` : '', h.kite, state(s), h.ground ? 1 : 0, Math.round(h.vx / 2.5), Math.round(h.vy / 4), h.hp, s.was.jump ? 1 : 0, Math.floor((s.t % 1200) / 60)].join();
 };
 
 // Further along is better, but not without a kite that hangs on the way. With one, height is distance still to come.
+// A chamber's gate stays shut until its valve is turned, so inside one the valve comes first.
+const valve = (L, s) => {
+  const i = L.tanks.findIndex((q, j) => s.tanks[j].m < 2 && s.hero.x > q.x0 && s.hero.x < q.x1 + 40 && L.blocks.some((b) => b.gate === j)), q = L.tanks[i];
+  return q ? -5000 - Math.hypot(s.hero.x - q.x, (s.hero.y - q.y) * 1.6) : 0;
+};
 const onward = (L) => (s) => {
+  const wet = valve(L, s), open = s.tanks.filter((q) => q.m === 2).length * 6000;
+  if (wet) return open + 4000 + L.posts[s.post].x + wet * 0.5;
   const h = s.hero, k = h.kite ? null : L.kites.find((q) => q.x > L.posts[s.post].x);
-  return h.x - (h.kite ? h.y : 0) - (k && h.x > k.x + 40 ? 3000 : 0);
+  return h.x + open - (h.kite ? h.y : 0) - (k && h.x > k.x + 40 ? 3000 : 0);
 };
 // Closer to a thing is better; if it hangs past a kite, the kite comes first.
 export const toward = (L, q, post) => {
   const i = L.kites.findIndex((k) => k.x > L.posts[post].x && k.x < q.x), k = L.kites[i], gap = (s, p) => Math.hypot(s.hero.x - p.x, (s.hero.y - 23 - p.y) * 1.2);
-  return (s) => (k && !s.hero.kite ? -9000 - gap(s, k) : -gap(s, q));
+  return (s) => {
+    const g = L.tanks.findIndex((d, j) => s.tanks[j].m < 2 && d.x1 < q.x && d.x0 > L.posts[post].x && L.blocks.some((b) => b.gate === j)); // a shut gate on the way: its valve first
+    if (g >= 0) return -9000 - Math.hypot(s.hero.x - L.tanks[g].x, (s.hero.y - L.tanks[g].y) * 1.6);
+    return k && !s.hero.kite ? -9000 - gap(s, k) : -gap(s, q);
+  };
 };
 
 // want(s): stop here. Returns { moves, state, seen } or null. seen collects every bulb and glass any run touched.
@@ -72,7 +85,17 @@ export function playThrough(L, post = 0) {
   return on((s) => s.done > 0) ? { moves, state: from } : null;
 }
 // Fighting the Bailiff: wait by a post until he is stuck in it, then get to him.
-export const bait = (L) => (L.arena.kind === 'heron' ? swing(L) : post(L));
+export const bait = (L) => ({ heron: swing, owl: still, collector: spring })[L.arena.kind]?.(L) ?? post(L);
+// Getting past the owl: make for the nearest dark lamp, and be standing still when it looks.
+const still = (L) => (s) => {
+  const b = s.boss, h = s.hero, dark = L.arena.posts.filter((_, i) => !(b.on >> i & 1));
+  return h.hp * 600 - Math.min(...dark.map((x) => Math.abs(x - h.x))) - (b.mode === 'swoop' ? 200 : 0) + s.t * 0.4;
+};
+// Fighting the Collector: knock on a breaker as it calls, keep out of the way, and be there when it drops.
+const spring = (L) => (s) => {
+  const b = s.boss, h = s.hero;
+  return h.hp * 700 + (b.mode === 'down' ? 1600 - Math.abs(b.x - h.x) : b.hot ? 500 : -Math.min(...L.arena.boxes.map((x) => Math.abs(x - h.x)))) + s.t * 0.4;
+};
 // Fighting the heron: get on the rope by its head, get some swing up, and be there when it swallows.
 const swing = (L) => (s) => {
   const b = s.boss, h = s.hero, q = h.hang >= 0 ? s.ropes[h.hang] : null, rope = Math.min(...L.ropes.map((r) => Math.abs(r.x - b.bx) + Math.abs(r.x - h.x) * 0.5));

@@ -1,0 +1,52 @@
+{
+ "id": "sub:L26",
+ "story": [
+  [
+   "The name",
+   "The street was first called Linnington Avenue, after a family who farmed here. It was later renamed for Livonia, a region on the Baltic Sea.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "A late addition",
+   "Trains passed this spot from 1906, but they did not stop. City aldermen asked for a station, and state officials first said no, because railroad tracks blocked the way from the busy side. It opened on May 15, 1911, with a footbridge over the tracks.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "One station over another",
+   "The 3 train crosses right above the L here, but there was no passage between them. Riders had to go outside and walk to Junius Street. In 2026 the MTA was building a bridge to join the two stations.",
+   [
+    "wiki",
+    "eagle"
+   ]
+  ],
+  [
+   "Four seasons",
+   "Philemona Williamson made 18 glass pictures for the platforms in 2007. They show the year going by, with flowers, autumn pumpkins, snowflakes and swimming pools.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Livonia Avenue",
+   "https://forgotten-ny.com/2016/09/livonia-avenue-east-new-york"
+  ],
+  "wiki": [
+   "Wikipedia, Livonia Avenue station",
+   "https://en.wikipedia.org/wiki/Livonia_Avenue_station"
+  ],
+  "eagle": [
+   "Brooklyn Eagle, on the new bridge, 2026",
+   "https://brooklyneagle.com/384986/mta-building-new-bridge-between-junius-and-livonia-stations"
+  ],
+  "art": [
+   "MTA Arts & Design, Seasons",
+   "https://mta.info/agency/arts-design/collection/seasons"
+  ]
+ }
+}

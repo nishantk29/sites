@@ -1,0 +1,59 @@
+{
+ "id": "sub:F35",
+ "story": [
+  [
+   "An old trail",
+   "Kings Highway began as a Native American trail, long before there was a Brooklyn. In colonial times, people called many public roads a king’s highway. This one was given the words as its proper name in 1704.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "Marching by night",
+   "On the night of August 26, 1776, British troops under Lord Cornwallis marched silently along a stretch of Kings Highway farther east. They were on their way around the American army. The Battle of Brooklyn that followed was a major American defeat.",
+   [
+    "parks",
+    "marker"
+   ]
+  ],
+  [
+   "End of the line",
+   "When the station opened on March 16, 1919, trains went no farther. For almost two months, Kings Highway was the last stop. On May 10, 1919, the tracks reached Avenue X. Some rush hour trains still start or finish here.",
+   [
+    "wiki",
+    "time",
+    "mta"
+   ]
+  ],
+  [
+   "Elevators at last",
+   "In August 2026 the MTA finished a $72 million project here. Three new elevators link the street, the entrance hall and both platforms. Riders had climbed stairs for 107 years.",
+   [
+    "mta",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Kings Highway Malls",
+   "https://www.nycgovparks.org/parks/kings-highway-malls/history"
+  ],
+  "marker": [
+   "Historical Marker Database, The Kings Highway",
+   "https://www.hmdb.org/m.asp?m=309931"
+  ],
+  "wiki": [
+   "Wikipedia, Kings Highway station",
+   "https://en.wikipedia.org/wiki/Kings_Highway_station_(IND_Culver_Line)"
+  ],
+  "time": [
+   "nycsubway.org, BMT Division Timeline",
+   "https://nycsubway.org/wiki/BMT_Division_Timeline"
+  ],
+  "mta": [
+   "MTA press release, August 19, 2026",
+   "https://www.mta.info/press-release/mta-adds-kings-highway-f-growing-list-of-accessible-subway-stations"
+  ]
+ }
+}
