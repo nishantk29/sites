@@ -2286,6 +2286,15 @@
       "check": "sites/reelmap/e2e/app.spec.ts",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-256",
+      "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
