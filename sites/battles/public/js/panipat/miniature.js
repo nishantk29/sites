@@ -2,22 +2,30 @@
 // figure is a small flat painting that always faces the viewer, so men and animals stay in profile however the
 // page is tilted. That is how the court painters stacked a crowd up the page. This file owns the renderer.
 import { rng, place, poseAt, smooth } from '../engine/timeline.js';
+import * as more from './more.js';
+import { scenery, birds } from './extras.js';
+import { PACE, pathTable, pathAt, speedAt, horsePose, stepPose, matchlockPose, lieAt, lightAt } from './moves.js';
 import { project } from '../engine/camera.js';
 import { paintSheet } from './sprites.js';
-import { paintGround, cartLine, SPAN, PAGE, PICTURE } from './ground.js';
-import { CARTS, TOWN, DITCH, SHOTS } from './battle.js';
+import { paintGround, SPAN, PAGE } from './ground.js';
+import { CARTS, DITCH, SHOTS, DURATION } from './battle.js';
 
 const GROUND_VS = `#version 300 es
 layout(location=0) in vec2 p; uniform mat4 vp; out vec2 w;
 void main(){ w=p*420.; gl_Position=vp*vec4(w.x,0.,w.y,1.); }`;
 const GROUND_FS = `#version 300 es
 precision highp float;
-in vec2 w; uniform sampler2D page; uniform vec2 edge; out vec4 o;
+in vec2 w; uniform sampler2D page; uniform vec2 edge; uniform vec3 light; uniform vec4 trod; out vec4 o;
 float hash(vec2 q){ return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453); }
 void main(){
   vec3 c=texture(page,(w+${SPAN}.)/${2 * SPAN}.).rgb;
   float fw=fwidth(w.x)+fwidth(w.y);
   c*=1.+.05*(hash(floor(w*5.))-.5)*clamp(.5/fw,0.,1.);
+  // Where the Sultan's army has passed the grass is trodden to pale earth, pocked with hoof marks.
+  float worn=smoothstep(trod.z-2.,trod.z+5.,w.y)*smoothstep(trod.w+6.,trod.w-4.,w.y)*smoothstep(trod.y+8.,trod.y-4.,abs(w.x-trod.x));
+  float mark=step(.62,hash(floor(w*vec2(2.6,3.4))))*clamp(.6/fw,0.,1.);
+  c=mix(c,vec3(.83,.76,.58)*(1.-.16*mark),worn*.5*step(max(abs(w.x)-edge.x,abs(w.y)-edge.y),-10.));
+  c*=light;
   // Beyond the page: a mount of dark blue paper sprinkled with gold.
   vec2 d=abs(w)-edge; float past=max(d.x,d.y);
   vec3 mount=vec3(.105,.135,.26);
@@ -41,12 +49,13 @@ void main(){
 }`;
 const SPRITE_FS = `#version 300 es
 precision mediump float;
-in vec2 vUV; in vec2 vFade; uniform sampler2D sheet; out vec4 o;
+in vec2 vUV; in vec2 vFade; uniform sampler2D sheet; uniform vec3 light; out vec4 o;
 void main(){
   vec4 c=texture(sheet,vUV);
   // The fallen lose their colour and keep their ink line, like a drawing left unpainted.
   float l=dot(c.rgb,vec3(.3,.59,.11))/max(c.a,.001);
   c.rgb=mix(c.rgb, mix(vec3(.3,.25,.22),vec3(.9,.86,.74),l)*c.a, vFade.y);
+  c.rgb*=light;
   o=c*vFade.x;
 }`;
 const STRIDE = 13;
@@ -77,23 +86,6 @@ function texture(gl, source, premultiplied) {
   return tex;
 }
 
-// Things that never move: the cart line, the town, trees, rocks and the Sultan's camp. [sprite, x, z, scale, flip]
-function scenery(rand) {
-  const out = [];
-  for (const spot of cartLine(CARTS)) out.push([spot.kind, spot.x, spot.z, spot.kind === 'cart' ? 1.5 : 1.25, 1]);
-  out.push(['town', TOWN.x, TOWN.z, 1, 1]);
-  for (const [dx, dz, kind] of [[-17, 3, 0], [16, 2.4, 1], [-9, 5, 2], [19, -5, 0], [-20, -8, 1], [8, 6, 0], [-3, -12, 2], [12, -14, 0], [-14, -15, 1]]) out.push([`tree${kind}`, TOWN.x + dx, TOWN.z + dz, 0.8 + rand() * 0.3, rand() < 0.5 ? 1 : -1]);
-  for (let i = 0; i < 16; i++) {
-    const x = -72 + i * 9.6 + rand() * 4;
-    if (x > 36 && x < PICTURE.x) continue; // the text panel sits here
-    out.push([`tree${i % 3}`, x, -60 - rand() * 4, 0.75 + rand() * 0.35, rand() < 0.5 ? 1 : -1]);
-  }
-  for (const [x, z] of [[70, -30], [73, -8], [71, 14], [-72, 10], [-70, 30], [-73, 52], [72, 34], [-66, 68]]) out.push([`tree${Math.floor(rand() * 3)}`, x, z, 0.8 + rand() * 0.3, rand() < 0.5 ? 1 : -1]);
-  for (const [x, z, k] of [[-66, -58, 0], [-20, -60, 1], [22, -59, 0], [66, -56, 1], [-73, -44, 1], [74, 44, 1], [-74, 40, 0]]) out.push([`rocks${k}`, x, z, 0.9 + rand() * 0.3, rand() < 0.5 ? 1 : -1]);
-  for (let x = -64; x <= 40; x += 13) out.push([`tent${Math.abs(Math.round(x / 13)) % 2}`, x + rand() * 3, 73.2 - rand() * 1.4, 0.9 + rand() * 0.25, 1]);
-  return out;
-}
-
 const ARCHERS = [['flankRight', 48, 86], ['flankLeft', 48, 86], ['right', 52, 86], ['left', 50, 86], ['centre', 60, 84], ['vanguard', 60, 84]];
 const TARGETS = ['lodiVan', 'lodiCentre', 'lodiFoot', 'lodiLeft', 'lodiRight', 'elephants'];
 const frac = (x) => x - Math.floor(x);
@@ -107,10 +99,10 @@ export function create(canvas, army) {
 
 function paint(canvas, gl, army) {
   const rand = rng(1526);
-  const sheet = paintSheet(rand);
+  const sheet = paintSheet(rand, more);
   const sprite = sheet.at;
-  const ground = program(gl, GROUND_VS, GROUND_FS, ['vp', 'page', 'edge']);
-  const figures = program(gl, SPRITE_VS, SPRITE_FS, ['vp', 'right', 'up', 'sheet']);
+  const ground = program(gl, GROUND_VS, GROUND_FS, ['vp', 'page', 'edge', 'light', 'trod']);
+  const figures = program(gl, SPRITE_VS, SPRITE_FS, ['vp', 'right', 'up', 'sheet', 'light']);
   const sheetTex = texture(gl, sheet.canvas, true);
   let pageTex = texture(gl, paintGround(rng(932), { CARTS, DITCH }, null), false);
 
@@ -120,7 +112,7 @@ function paint(canvas, gl, army) {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   const fixed = scenery(rand);
-  const max = army.reduce((n, u) => n + u.figures.length, 0) + fixed.length + 320;
+  const max = army.reduce((n, u) => n + u.figures.length, 0) * 2 + fixed.length + 520;
   const raw = new Float32Array(max * STRIDE), data = new Float32Array(max * STRIDE);
   const depth = new Float32Array(max), order = new Uint16Array(max);
   const vao = gl.createVertexArray(), cornerBuf = gl.createBuffer(), buf = gl.createBuffer();
@@ -161,44 +153,78 @@ function paint(canvas, gl, army) {
     order[n] = n; n++;
   }
 
-  // Which painting each figure wears, worked out once: [standing, moving]. Elephants swap between two steps.
+  // The paintings each figure may wear, worked out once, and how far each unit has gone at every moment.
+  const paths = army.map((u) => pathTable(u.keys, DURATION));
+  const HORSE = ['stand', 'walk0', 'walk1', 'gallop0', 'gallop1', 'back', 'horse', 'man'];
   const looks = army.map((u) => u.figures.map((f, fi) => {
-    const pair = (name) => [sprite[`${name}stand`], sprite[`${name}gallop`]];
+    const set = (name) => Object.fromEntries(HORSE.map((k) => [k, sprite[name + k] || sprite[name.replace('Flag', '0') + k]]));
     switch (u.kind) {
-      case 'archer': return pair(fi % 11 === 5 ? 'archerFlag' : `archer${(fi * 5 + u.figures.length) % 6}`);
-      case 'afghan': return pair(fi % 13 === 6 ? 'afghanFlag' : `afghan${(fi * 7 + u.figures.length) % 6}`);
-      case 'babur': return pair('babur');
-      case 'matchlock': return [sprite[`matchlock${fi % 3}`], sprite[`matchlock${fi % 3}`]];
-      case 'foot': return [sprite[`foot${fi % 3}`], sprite[`foot${fi % 3}`]];
-      case 'gun': return [sprite.gun, sprite.gun];
-      case 'sultan': return [sprite['sultan-1'], sprite.sultan1];
-      default: return [sprite[`elephant${fi % 3}-1`], sprite[`elephant${fi % 3}1`]];
+      case 'archer': return set(fi % 11 === 5 ? 'archerFlag' : `archer${(fi * 5 + u.figures.length) % 6}`);
+      case 'afghan': return set(fi % 13 === 6 ? 'afghanFlag' : `afghan${(fi * 7 + u.figures.length) % 6}`);
+      case 'babur': return { ...set('babur'), horse: sprite.archer2horse, man: sprite.archer2man };
+      case 'matchlock': return { matchlock: sprite[`matchlock${fi % 3}`], load: sprite[`load${fi % 3}`], blow: sprite[`blow${fi % 3}`], man: sprite.matchlockman };
+      case 'foot': return { 0: sprite[`foot${fi % 3}0`], '-1': sprite[`foot${fi % 3}-1`], 1: sprite[`foot${fi % 3}1`], man: sprite.footman };
+      case 'gun': return { stand: sprite.gun };
+      case 'sultan': return { '-1': sprite['sultan-1'], 1: sprite.sultan1, '-1up': sprite['sultan-1'], '1up': sprite.sultan1 };
+      default: return { '-1': sprite[`elephant${fi % 3}-1`], 1: sprite[`elephant${fi % 3}1`], '-1up': sprite[`elephant${fi % 3}-1up`], '1up': sprite[`elephant${fi % 3}1up`] };
     }
   }));
+  const WASH = 0.42; // the fallen keep a little of their colour, so the field still shows whose men they were
+
+  // One living figure: which painting, how it leans and how far off the ground it is.
+  function living(u, f, fi, look, pose, speed, dist, clock, t, x, z, size, flip) {
+    const beat = f.phase / 6.2832, lean = (f.jx + f.jz) * 0.035;
+    if (u.kind === 'elephant' || u.kind === 'sultan') {
+      // An elephant sways as it walks. Frightened, it throws up its trunk, rears a little and turns on its own men.
+      const fear = u.kind === 'sultan' ? 0 : pose.wild;
+      const balks = fear > 0.2 && Math.sin(clock * 0.8 + f.phase) + fear * 1.5 > 1.1;
+      const step = stepPose(speed, dist, beat, PACE.beast) || (fi % 2 ? 1 : -1);
+      const back = f.luck < fear * 0.6 ? -1 : 1;
+      const sway = Math.sin((dist / PACE.beast + beat) * Math.PI) * 0.03 * Math.min(1, speed) + (balks ? 0.07 + 0.05 * Math.sin(clock * 2.3 + f.phase) : 0);
+      put(look[balks ? `${step}up` : step], x, 0, z, size, sway * flip * back, flip * back, 1, 0);
+      return;
+    }
+    if (u.kind === 'matchlock') { put(look[matchlockPose(t, fi).does], x, 0, z, size, lean, 1, 1, 0); return; }
+    if (u.kind === 'gun') { put(look.stand, x, 0, z, size, 0, 1, 1, 0); return; }
+    if (u.kind === 'foot') {
+      const run = Math.max(speed, pose.wild > 0.6 ? 0.5 : 0), step = stepPose(run, dist + (speed < 0.1 ? clock * 0.8 * pose.wild : 0), beat, PACE.foot);
+      put(look[step], x, step ? 0.12 : 0, z, size, lean + step * 0.03 * flip, flip, 1, 0);
+      return;
+    }
+    // Horsemen. In the press a horse that is not going anywhere still stamps and half turns.
+    const stir = speed < 0.1 && pose.wild > 0.4 ? pose.wild * 0.35 : 0;
+    let name = horsePose(Math.max(speed, stir), dist + clock * stir * 1.6, beat);
+    if (name[0] === 'g' && u.id.startsWith('flank') && t > 46 && t < 66 && fi % 3 === 0) name = 'back';
+    const fly = name === 'gallop0' || name === 'back', gathered = name === 'gallop1';
+    put(look[name], x, fly ? 0.34 : 0, z, size, (lean + (fly ? 0.05 : gathered ? -0.06 : 0)) * flip, flip, 1, 0);
+  }
 
   function fill(t, clock, viewProj, aspect) {
     n = 0;
-    for (const [name, x, z, scale, flip] of fixed) put(sprite[name], x, 0, z, scale, 0, flip, 1, 0);
+    for (const [name, x, z, scale, flip] of fixed) put(sprite[name], x, 0, z, scale, name[1] === 'r' || name[1] === 'u' ? Math.sin(clock * 0.7 + x) * 0.025 : 0, flip, 1, 0);
+    birds(put, sprite, t, clock);
     const foe = poseAt(unit.lodiCentre.keys, t);
     army.forEach((u, ui) => {
       const pose = poseAt(u.keys, t), before = poseAt(u.keys, Math.max(0, t - 0.4));
       const dx = pose.x - before.x, dz = pose.z - before.z, moved = Math.hypot(dx, dz);
-      const marching = Math.min(1, moved * 1.6);
+      const marching = Math.min(1, moved * 1.6), speed = speedAt(paths[ui], t), dist = pathAt(paths[ui], t);
       // Which way the unit faces: the way it is going, or else towards the enemy.
       let hx = 0, hz = u.side === 'babur' ? 1 : -1;
       if (moved > 0.12) { hx = dx / moved; hz = dz / moved; }
       else if (u.side === 'babur') { const l = Math.hypot(foe.x - pose.x, foe.z - pose.z) || 1; hx = (foe.x - pose.x) / l; hz = (foe.z - pose.z) / l; }
       let across = hx * right[0] + hz * right[2];
       if (Math.abs(across) < 0.15) across = u.side === 'babur' ? 0.15 : -0.15;
-      const big = u.kind === 'elephant' || u.kind === 'sultan';
+      const beast = u.kind === 'elephant' || u.kind === 'sultan';
       u.figures.forEach((f, fi) => {
-        const size = 0.95 + f.luck * 0.1;
+        const size = 0.92 + f.luck * 0.16, look = looks[ui][fi];
         if (t >= f.falls) {
-          // The fallen lie where they fell, laid on their side and drained of colour. They are not cleared away.
-          let lie = fell[ui][fi];
-          if (!lie) { const p = poseAt(u.keys, f.falls); place(p, f.u, f.v, at); lie = fell[ui][fi] = [at[0] + f.jx * (0.5 + p.wild * 2.2), at[1] + f.jz * (0.5 + p.wild * 2.2)]; }
-          const k = smooth(Math.min(1, (t - f.falls) / 1.6)), flip = f.jx > 0 ? 1 : -1;
-          put(looks[ui][fi][0], lie[0], 0.2, lie[1], size, flip * 1.5 * k, flip, 1 - 0.12 * k, 0.9 * k, 5);
+          // The fallen lie where they fell and are not cleared away: the horse on its side, the rider beside it.
+          const lie = fell[ui][fi] || (fell[ui][fi] = lieAt(u.keys, f, [0, 0]));
+          const k = smooth(Math.min(1, (t - f.falls) / 1.4)), flip = f.jx > 0 ? 1 : -1;
+          if (beast) { put(look[-1], lie[0], 0.2, lie[1], size, flip * 1.45 * k, flip, 1, WASH * k, 5); return; }
+          if (k < 1) put(look.stand || look.matchlock || look[0], lie[0], 0.2, lie[1], size, flip * 1.3 * k, flip, 1 - k, 0, 4);
+          if (look.horse) put(look.horse, lie[0], 0, lie[1], size, 0, flip, k, WASH, 6);
+          put(look.man, lie[0] + (look.horse ? f.jz * 3.4 : 0), 0, lie[1] + (look.horse ? 0.9 + f.luck : 0), size, f.jz * 0.5, f.luck > 0.5 ? 1 : -1, k, WASH, 6);
           return;
         }
         place(pose, f.u, f.v, at);
@@ -206,12 +232,14 @@ function paint(canvas, gl, army) {
         const x = at[0] + f.jx * loose + Math.sin(clock * 3.1 + f.phase) * stir;
         const z = at[1] + f.jz * loose + Math.cos(clock * 2.7 + f.phase * 2) * stir;
         const flip = across + pose.wild * (1 - marching) * f.jx * 2.6 >= 0 ? 1 : -1;
-        // Horses stand or gallop; an elephant on the move swaps between its two steps.
-        const moving = big ? (marching > 0.2 ? Math.sin(clock * 3.2 + f.phase) > 0 : fi % 2 === 0) : marching > 0.3 + f.luck * 0.25;
-        const rock = big ? Math.sin(clock * 3.2 + f.phase) * 0.025 * marching : Math.sin(clock * 8.5 + f.phase) * 0.075 * marching + Math.sin(clock * 2.6 + f.phase) * 0.035 * pose.wild;
-        const hop = big ? 0 : Math.abs(Math.sin(clock * 8.5 + f.phase)) * 0.3 * marching;
-        put(looks[ui][fi][moving ? 1 : 0], x, hop, z, size, rock * flip, flip, 1, 0);
+        living(u, f, fi, look, pose, speed, dist, clock, t, x, z, size, flip);
       });
+      // Dust: curled clouds left where a galloping troop has just been, swelling and thinning as they hang.
+      if (speed > 1 && !beast) for (let i = 0; i < 7; i++) {
+        const age = ((t * 0.45 + i / 7) % 1) * 2.6, was = poseAt(u.keys, Math.max(0, t - age));
+        place(was, frac(i * 0.618 + Math.floor(t * 0.45 + i / 7) * 0.37), frac(i * 0.414), at);
+        put(sprite.dust, at[0], 0.3 + age * 0.5, at[1], 0.5 + age * 0.42, 0, i % 2 ? 1 : -1, Math.min(1, age * 2.5) * (1 - age / 2.6) * 0.8 * Math.min(1, speed - 1 + 0.4), 0, 3);
+      }
     });
 
     // Gun smoke: a curled cloud that swells, drifts and thins. Each gun fires at the moments set in battle.js.
@@ -235,7 +263,12 @@ function paint(canvas, gl, army) {
     // The matchlocks behind the screens, in ones and twos while the enemy is close.
     if (t > 33 && t < 78) {
       const pose = poseAt(unit.matchlocks.keys, t);
-      unit.matchlocks.figures.forEach((f, fi) => { place(pose, f.u, f.v, at); puff(at[0], at[1] + 1.5, frac((t - 33) / 5.5 + fi * 0.37) * 5.5, 0.3, 2); });
+      unit.matchlocks.figures.forEach((f, fi) => {
+        place(pose, f.u, f.v, at);
+        const age = matchlockPose(t, fi).turn;
+        puff(at[0] + 2, at[1] + 1.5, age, 0.34, 2.2);
+        if (age >= 0 && age < 0.3) put(sprite.flash, at[0] + 2.4, 1.9, at[1] + 1, 0.5, 0, 1, 1 - age / 0.3, 0, -2);
+      });
     }
     // Arrows from the wings and the flanking parties into the crowded army.
     for (let i = 0; i < 96; i++) {
@@ -263,6 +296,7 @@ function paint(canvas, gl, army) {
     right = [-fwd[2] / rl, 0, fwd[0] / rl];
     const up = [right[1] * fwd[2] - right[2] * fwd[1], right[2] * fwd[0] - right[0] * fwd[2], right[0] * fwd[1] - right[1] * fwd[0]];
     fill(t, clock, viewProj, canvas.width / canvas.height);
+    const light = lightAt(t), front = poseAt(unit.elephants.keys, t), rear = poseAt(unit.lodiFoot.keys, Math.min(t, 12));
     // Far things first, so near ones are painted over them.
     const sorted = order.subarray(0, n).sort((p, q) => depth[q] - depth[p]);
     for (let i = 0, o = 0; i < n; i++) for (let k = 0, from = sorted[i] * STRIDE; k < STRIDE; k++) data[o++] = raw[from + k];
@@ -275,12 +309,13 @@ function paint(canvas, gl, army) {
     gl.disable(gl.BLEND);
     gl.useProgram(ground.prog); gl.bindTexture(gl.TEXTURE_2D, pageTex);
     gl.uniformMatrix4fv(ground.at.vp, false, viewProj); gl.uniform1i(ground.at.page, 0); gl.uniform2f(ground.at.edge, PAGE.x, PAGE.z);
+    gl.uniform3fv(ground.at.light, light); gl.uniform4f(ground.at.trod, front.x, 30, Math.min(front.z, 36), rear.z);
     gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.useProgram(figures.prog); gl.bindTexture(gl.TEXTURE_2D, sheetTex);
     gl.uniformMatrix4fv(figures.at.vp, false, viewProj); gl.uniform1i(figures.at.sheet, 0);
-    gl.uniform3fv(figures.at.right, right); gl.uniform3fv(figures.at.up, up);
+    gl.uniform3fv(figures.at.light, light); gl.uniform3fv(figures.at.right, right); gl.uniform3fv(figures.at.up, up);
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * STRIDE);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
