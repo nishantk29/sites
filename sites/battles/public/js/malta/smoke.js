@@ -47,9 +47,9 @@ export function makeSmoke(cast) {
         if (age < 0.18) { puff(mx + g.fx * 0.5, my, mz + g.fz * 0.5, 0.95, 0.1, seed, 'flame'); puff(mx + g.fx * 1.3, my, mz + g.fz * 1.3, 0.55, 0.2, seed + 3, 'flame'); }
         glow(mx, mz, Math.max(0, 1 - age * 3.2), 8);
         // The smoke jumps out, slows, then rolls away downwind, low over the water.
-        for (let p = 0; p < 5; p++) {
-          const a = age / (3.1 + p * 0.8), o = (1 - Math.exp(-age * 2.2)) * (1 + p * 0.85), sway = chance(seed, p) - 0.5;
-          puff(mx + g.fx * o + age * 0.42 + sway * o * 0.5, my + a * (0.5 + p * 0.35) + sway * 0.3, mz + g.fz * o - age * 0.22 - sway * o * 0.4, (0.45 + Math.sqrt(clamp(a)) * 1.5) * (1 - p * 0.08), a, seed * 7 + p, 'smoke');
+        for (let p = 0; p < 4; p++) {
+          const a = age / (2.5 + p * 0.7), o = (1 - Math.exp(-age * 2.2)) * (1 + p * 0.85), sway = chance(seed, p) - 0.5;
+          puff(mx + g.fx * o + age * 0.42 + sway * o * 0.5, my + a * (0.5 + p * 0.35) + sway * 0.3, mz + g.fz * o - age * 0.22 - sway * o * 0.4, (0.38 + Math.sqrt(clamp(a)) * 1.15) * (1 - p * 0.08), a, seed * 7 + p, 'smoke');
         }
         const fly = 0.35 + g.far * 0.016, tx = b.to[0] + (chance(seed, 1) - 0.5) * 3, tz = b.to[1] + (chance(seed, 2) - 0.5) * 3, wet = !isLand(tx, tz), ty = wet ? 0 : heightAt(tx, tz) + (b.side === 'ottoman' ? 0.7 : 0.1);
         if (age < fly) { const u = age / fly; prop('ball', g.x + (tx - g.x) * u, my + (ty - my) * u + Math.sin(u * Math.PI) * g.far * 0.1, g.z + (tz - g.z) * u, 0, 0.42); } else {

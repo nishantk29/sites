@@ -61,9 +61,9 @@ export function makeCrowd(army, cast) {
         if (i % 5 === 0) { const hx = x + fz * 1.2, hz = z - fx * 1.2, y1 = heightAt(hx, hz); cast.man('volunteer', hx, y1, hz, turn, TALL, DO.cheer, clock * 1.5 + i, go, { a: COATS.sick[0], b: SECOND.volunteer[0], own: 0.2 }); if (night > 0.05) cast.torch(hx + 0.3, y1 + TALL * 1.25, hz, 0.3, i, night * 0.62); }
       }
     }
-    if (dead >= 0 && dead < 9) { // spray, planks, men in the water
+    if (dead >= 0 && dead < 13) { // spray, planks, men in the water
       for (let p = 0; p < 12; p++) { const v = dead / (1.2 + (p % 4) * 0.25), a = p * 2.4; cast.puff(x + Math.cos(a) * v * (0.5 + (p % 3) * 0.5), 0.2 + (4.6 + (p % 4) * 1.1) * v * (1 - v), z + Math.sin(a) * v * (0.5 + (p % 3) * 0.5), 0.3 + v * 0.4, v * 0.9, f.phase + p, 'spray'); }
-      const out = 1 - ease((dead - 7) / 2);
+      const out = 1 - ease((dead - 11) / 2);
       for (let p = 0; p < 4; p++) { const a = p * 1.7 + f.phase, r = 0.5 + Math.min(dead, 4) * 0.24; cast.man('janissary', x + Math.cos(a) * r, -0.72 * TALL - (1 - out) * 0.5 + Math.sin(clock * 2 + p) * 0.05, z + Math.sin(a) * r, a, TALL, p % 2 ? DO.cheer : DO.fight, clock * 5 + p * 2, 0, { a: COATS.tenBoats[p % 2], b: SECOND.foot[0], own: (p * 0.37 + f.luck) % 1 }); }
       cast.prop('slab', x + 0.6, 0.02, z - 0.5, f.phase, 0.7 * out, {}); cast.prop('roller', x - 0.8, -0.05, z + 0.3, f.phase * 2, 0.9 * out, {});
     }
@@ -119,8 +119,9 @@ export function makeCrowd(army, cast) {
         if (!u.ferry) { keepTo(1, x, z, 0.8, kept); [x, z] = kept; }
         const wet = ground(x, z) <= 0, y0 = wet && u.ferry ? 0.26 : heightAt(x, z);
         if (wet && u.ferry) { // rowed across
-          if (i % 4 === 0) { cast.prop('skiff', x, Math.sin(clock + i) * 0.04, z, turn, BOAT * grow, { phase: clock * 4 + i * 0.3, stride: Math.max(go, 0.4), a: coat, b: SECOND.militia[0] }); cast.prop('wake', x, 0.05, z, turn, BOAT * 0.8, { phase: i }); if (i % 8 === 0) cast.torch(x, 1.1, z, 0.16, i, nightAt(t) * 0.6); }
-          cast.man('garrison', x, y0 - 0.2, z, turn, size * 0.95, DO.stand, 0, 0, look); continue;
+          const seat = i % 5; if (seat) { place(pose, u.figures[i - seat].u, u.figures[i - seat].v, kept); x = kept[0]; z = kept[1]; } else { x = spot[0]; z = spot[1]; }
+          if (!seat) { cast.prop('skiff', x, Math.sin(clock + i) * 0.04, z, turn, BOAT * grow, { phase: clock * 4 + i * 0.3, stride: Math.max(go, 0.4), a: coat, b: SECOND.militia[0] }); cast.prop('wake', x, 0.05, z, turn, BOAT * 0.8, { phase: i }); cast.torch(x + Math.sin(turn) * 1.2, 1.3, z - Math.cos(turn) * 1.2, 0.2, i, nightAt(t) * 0.55); }
+          const along = (seat - 2) * 0.42, off = seat % 2 ? 0.13 : -0.13; cast.man(seat % 2 ? 'garrison' : 'shooter', x - Math.sin(turn) * along - Math.cos(turn) * off, y0 - 0.12, z + Math.cos(turn) * along - Math.sin(turn) * off, turn, size * 0.92, seat % 2 ? DO.sit : DO.stand, 0, 0, look); continue;
         }
         if (u.kind === 'rider') { const run = clock * 9 + f.phase; cast.man('rider', x + Math.sin(clock * 0.9 + f.phase) * 1.2 * pose.wild, y0 + Math.abs(Math.sin(run)) * 0.12, z + Math.cos(clock * 0.8 + f.phase * 2) * pose.wild, turn + Math.sin(clock * 0.7 + f.phase) * 0.7 * pose.wild, 1.42 * grow, DO.march, run, Math.max(go, 0.75 * pose.wild), look); if (i % 2) cast.torch(x + 0.4, y0 + 2.1, z, 0.34, i, 1); continue; }
         if (marks && f.luck < 0.2) { // up the ladders, and off them

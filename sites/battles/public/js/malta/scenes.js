@@ -117,7 +117,7 @@ export function makeScenes(cast) {
 
   function towns(t, clock, night) {
     // Farm families come in to the walls with what they can carry.
-    if (t < 17) { const k = 1 - ease((t - 15.6) / 1.2); line(ROADS.farms, 17, 0.95, folk(['water', 'mule', 'mason', 'child', 'woman', 'cart', 'goat', 'hand', 'goat', 'woman', 'child']), clock, k); line(ROADS.farms2, 11, 0.9, folk(['ox', 'woman', 'child', 'mason', 'mule', 'water', 'goat']), clock + 3, k); }
+    if (t < 17) { const k = 1 - ease((t - 15.6) / 1.2); line(ROADS.farms, 24, 0.85, folk(['water', 'mule', 'mason', 'child', 'woman', 'cart', 'goat', 'hand', 'goat', 'woman', 'child']), clock, k); line(ROADS.farms2, 13, 0.9, folk(['ox', 'woman', 'child', 'mason', 'mule', 'water', 'goat']), clock + 3, k); }
     // Inside, men, women and children carry stone to the walls and water to the men on them.
     const busy = t < 17 ? 0.6 : 1, crew = folk(['mason', 'water', 'mason', 'child', 'mason']); line(ROADS.birgu, 11 * busy | 0, 0.8, crew, clock); line(ROADS.birguBack, 7, 1, folk(['woman', 'hand', 'child']), clock); line(ROADS.senglea, 7, 0.8, crew, clock); line(ROADS.sengleaBack, 5, 1, folk(['hand', 'woman', 'child']), clock);
     if (night > 0) for (const [x, z] of [[34.6, 18.2], [44, 16], [21.8, 25.2], [28, 0.4]]) torch(x, heightAt(x, z) + 2.4, z, 0.36, x, night);
