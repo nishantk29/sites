@@ -164,5 +164,5 @@ test('everyday Thai words stay on one line, and every letter is kept', () => {
 test('big Japanese and Chinese text can break between phrases, never inside a word, and keeps every letter', () => {
   const cut = (s, l) => phrases(s, l).split('\u200b');
   assert.deepEqual(cut('スマホのことで、何に困っていますか？', 'ja'), ['スマホのことで、', '何に', '困っていますか？']);
-  for (const l of ['ja', 'zh-Hans']) for (const v of Object.values(json(`lang/${l}.json`))) if (typeof v === 'string') assert.equal(cut(v, l).join('').replaceAll('\u2060', ''), v);
+  for (const l of ['ja', 'zh-Hans', 'zh-Hant']) for (const v of Object.values(json(`lang/${l}.json`))) if (typeof v === 'string') assert.equal(cut(v, l).join('').replaceAll('\u2060', ''), v);
 });

@@ -188,3 +188,4 @@ body.home{--page-bottom:0px}
 
 /* Credits and help: lines short enough to read (the design review measured about 90 characters on a laptop). */
 .nk-textpage :is(p,li){max-width:60ch}
+@media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}}

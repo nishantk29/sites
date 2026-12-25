@@ -7,6 +7,11 @@ import { UNITS, DURATION } from '../public/js/gettysburg/battle.js';
 import { buildFigures, drill, KINDS, REC, FLOATS, underFire } from '../public/js/gettysburg/figures.js';
 import { CELLS, ROWS, DRAW, SMOKES, GROW } from '../public/js/gettysburg/paint.js';
 import { buildModels, VERT } from '../public/js/gettysburg/men.js';
+import { buildGrowth } from '../public/js/gettysburg/country.js';
+import { BUILDINGS } from '../public/js/gettysburg/land.js';
+import { ROADS } from '../public/js/gettysburg/ways.js';
+import { eyeAt, viewAt } from '../public/js/gettysburg/views.js';
+import { eyeOf } from '../public/js/engine/glide.js';
 
 const one = (id) => buildArmy(UNITS.filter((u) => u.id === id));
 const seen = (figures, t, clock = 0) => { const out = []; figures.men(t, clock, [0, 60, 60], out); return out; };
@@ -77,4 +82,43 @@ test('the wagons of wounded leave on 4 July and not before, and smoke lies along
   const figures = buildFigures(buildArmy(UNITS)), wagons = (t) => figures.men(t, 0)[KINDS.indexOf('wagon')];
   assert.ok(wagons(168) > wagons(150) && wagons(150) === wagons(100));
   figures.men(129, 0); const quiet = figures.fire(129, 0, [0, 60, 60]); figures.men(133, 0); assert.ok(figures.fire(133, 0, [0, 60, 60]) > quiet + 30);
+});
+
+test('the men, horses, guns and wagons drawn round are whole, face outward and stay within their budget', () => {
+  const { data, parts } = buildModels(), round = KINDS.filter((k) => /-near$|driver|hurt|wagon|towns/.test(k));
+  assert.ok(round.length >= 16);
+  for (const k of round) {
+    const [first, count] = parts[k]; assert.equal(count % 3, 0, k); assert.ok(count > 1000 && count < 12000, `${k}: ${count} corners`);
+    for (let i = first * VERT; i < (first + count) * VERT; i++) assert.ok(Number.isFinite(data[i]), k);
+    for (let i = first; i < first + count; i += 97) assert.ok(Math.abs(Math.hypot(data[i * VERT + 3], data[i * VERT + 4], data[i * VERT + 5]) - 1) < 0.35, `${k}: a direction to shade it by`);
+  }
+});
+
+test('only men close to the reader are drawn round, never more than a crowd of them, and nobody inside the camera', () => {
+  const figures = buildFigures(buildArmy(UNITS));
+  for (const t of [4, 23, 47, 53, 86, 106, 130, 166]) {
+    const v = eyeAt(t), e = [v.x, v.y, v.z], fill = figures.men(t, 0, e);
+    let men = 0;
+    KINDS.forEach((k, i) => {
+      for (let n = 0; n < fill[i]; n++) {
+        const d = Math.hypot(figures.lists[i][n * REC] - e[0], figures.lists[i][n * REC + 1] - e[1], figures.lists[i][n * REC + 2] - e[2]);
+        if (/(rank|officer|drum|flag)-near$/.test(k) && t > 14) { men++; assert.ok(d > 2.4 && d < 10, `${k} at ${t} s, ${d.toFixed(1)} away`); }
+      }
+    });
+    assert.ok(men <= 54, `${men} at ${t} s`);
+  }
+});
+
+test('figures outside the picture are left out, and those in it are not', () => {
+  const figures = buildFigures(buildArmy(UNITS)), eye = [0, 2, 0], n = 0.1, f = 400, lens = [1, 0, 0, 0, 0, 1.5, 0, 0, 0, 0, -(f + n) / (f - n), -1, 0, -3, 0, 0]; // looking north from the middle of the field
+  const all = figures.men(100, 0, eye).slice(), some = figures.men(100, 0, eye, null, lens).slice(), total = (a) => a.reduce((s, q) => s + q, 0);
+  assert.ok(total(some) < total(all) * 0.7 && total(some) > 0);
+  const k = KINDS.findIndex((q, i) => some[i] > 0 && /far$/.test(q));
+  for (let i = 0; i < some[k]; i++) assert.ok(figures.lists[k][i * REC + 2] < 3, 'nobody from behind the reader');
+});
+
+test('nothing grows in the road, and no wall stands between the reader and the run for the town', () => {
+  const g = buildGrowth(), seg = ROADS.flatMap((w) => Array.from({ length: w.length / 2 - 1 }, (_, i) => w.slice(i * 2, i * 2 + 4)));
+  for (let i = 0; i < g.length; i += 12) if (g[i + 7] > 0.015) for (const [ax, az, bx, bz] of seg) { const dx = bx - ax, dz = bz - az, u = Math.min(1, Math.max(0, ((g[i] - ax) * dx + (g[i + 2] - az) * dz) / (dx * dx + dz * dz))); assert.ok(Math.hypot(ax + dx * u - g[i], az + dz * u - g[i + 2]) > 0.5); }
+  for (let t = 44.2; t < 50; t += 0.4) { const v = eyeOf(viewAt(t)), fx = Math.sin(v.look), fz = Math.cos(v.look); for (const b of BUILDINGS) { const rx = b[0] - v.x, rz = b[1] - v.z, along = rx * fx + rz * fz, side = Math.abs(rx * fz - rz * fx); assert.ok(!(along > 0.5 && along < 6 && side < along * 0.8 + 0.6), `a house ${along.toFixed(1)} ahead at ${t.toFixed(1)} s`); } }
 });

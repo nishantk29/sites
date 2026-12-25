@@ -9,7 +9,10 @@ import { phrases, thai, particle } from './phrases.js';
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
 const json = (p) => fetch(new URL(p, base)).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Polish and Ukrainian never leave a one-letter word (z, w, i) at the end of a line, so it is tied to the next one. A name in [[ ]] is looked up as it stands.
+const SHORT = { pl: /\[\[.+?\]\]|(^|[\s(„]|&nbsp;)([aiouwz]) (?=\S)/giu, uk: /\[\[.+?\]\]|(^|[\s(«]|&nbsp;)([азувіїйоя]) (?=\S)/giu };
+const short = (s) => s.replace(SHORT[lang], (all, before, word) => (word ? `${before}${word}&nbsp;` : all)).replace(/PIN-(?=код)/g, 'PIN-\u2060');
+const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
@@ -145,6 +148,7 @@ async function answer(text, final) {
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
   const ids = shown; main.classList.add('found');
   box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  mend(); // the answers found come after the page was laid out
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
 }
 // Someone typed the name of a football club. A red phone with white sides, and nothing else changes.
@@ -282,7 +286,7 @@ async function guessPhone() {
 }
 const start = async () => {
   [langs, english] = await Promise.all([json('lang/languages.json'), json('lang/en.json')]);
-  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
+  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = /^zh-(hant|tw|hk|mo)/.test(s) ? 'zh-Hant' : s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
   const device = (navigator.languages || []).map(has).find(Boolean);
   // A language chosen in the menu or footer changes the page where it stands, and wins over one in the address.
   said = picker(async (code) => {

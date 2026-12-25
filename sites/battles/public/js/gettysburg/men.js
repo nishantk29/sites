@@ -2,13 +2,16 @@
 // guns, limbers. Every part names the joint it hangs from and strokes.js swings it. A figure stands on y = 0 facing north (-z);
 // a man is 1 high to the crown of his head. Dress of 1863: Union in dark blue sack coats, sky-blue trousers and kepis;
 // Confederates in grey and butternut with slouch hats and a blanket roll worn across the body.
+import { nearMan, nearHorse, nearDriver, nearWagon, nearGun, nearLimber } from './near.js';
+
 export const VERT = 10; // place, normal, colour, joint
-export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, leg: 26, wheel: 34, kick: 35 };
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, rider: 23, leg: 26, wheel: 34, kick: 35 };
+const INKS = new Map(); // each colour is read once
+const hex = (h) => { let c = INKS.get(h); if (!c) INKS.set(h, c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)); return c; };
 export const BADGE = '#ff00ff'; // not a colour: strokes.js gives each man his corps badge here
 const SKIN = '#dfae8a', WOOD = '#7a5233', STEEL = '#cfd3d2', BLACK = '#2e2826', WHITE = '#f3ecda', BRASS = '#c79a48', RED = '#b23a2c', LEATHER = '#6a4a33';
 
-function maker() {
+export function maker() {
   const v = [];
   const corner = (p, n, c, j) => v.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], j);
   const tri = (a, b, c, na, nb, nc, col, j) => { corner(a, na, col, j); corner(b, nb, col, j); corner(c, nc, col, j); };
@@ -29,6 +32,7 @@ function maker() {
     },
     quad(a, b, c, d, n, colour, j) { const col = hex(colour); tri(a, b, c, n, n, n, col, j); tri(a, c, d, n, n, n, col, j); return m; },
     tri(a, b, c, n, colour, j) { tri(a, b, c, n, n, n, hex(colour), j); return m; },
+    face(a, b, c, na, nb, nc, colour, j) { tri(a, b, c, na, nb, nc, hex(colour), j); return m; }, // a normal to each corner
   };
   return m;
 }
@@ -41,7 +45,7 @@ export const DRESS = {
 const TOWN = { man: { coat: '#4a4038', legs: '#8a8478', hat: '#3a322c', kepi: false }, woman: { coat: '#7c5a52', legs: '#6f7f8c', hat: '#e9e0cc', kepi: false } };
 
 function hat(m, o, y, few) {
-  const J = JOINT.head, n = few ? 4 : 6;
+  const J = JOINT.head, n = few ? 4 : 8;
   if (o.kepi) {
     m.tube([[0, y - 0.035, 0, 0.066, 0.07], [0, y + 0.05, -0.022, 0.052, 0.055]], n, o.hat, J, { cap: true });
     m.quad([-0.055, y - 0.03, -0.06], [0.055, y - 0.03, -0.06], [0.04, y - 0.045, -0.135], [-0.04, y - 0.045, -0.135], [0, 1, -0.2], BLACK, J);
@@ -65,7 +69,6 @@ function man(o, role) {
   }
   m.tube([[0, 0.4, 0, 0.14, 0.108], [0, 0.47, 0, 0.135, 0.1], [0, 0.6, 0, 0.118, 0.09], [0, 0.78, 0, 0.152, 0.098], [0, 0.85, 0, 0.055, 0.055]], 7, o.coat, 0);
   m.tube([[0, 0.485, 0, 0.14, 0.105], [0, 0.52, 0, 0.134, 0.1]], 7, role === 'officer' ? (side === 'union' ? '#a23a34' : '#c9a24a') : BLACK, 0);
-  if (role === 'woman') m.tube([[0, 0.52, 0, 0.14, 0.11], [0, 0.03, 0, 0.26, 0.24]], 8, o.legs, 0);
   if (role === 'rank' || role === 'flag') {
     if (side === 'union') { // knapsack with the blanket rolled on top, and a white haversack strap
       m.tube([[0, 0.56, 0.14, 0.105, 0.05], [0, 0.76, 0.14, 0.105, 0.05]], 4, o.pack, 0, { cap: true });
@@ -91,9 +94,7 @@ function man(o, role) {
     for (const s of [-1, 1]) m.tube([[s * 0.176, 0.42, -0.01, 0.01, 0.01], [s * 0.1, 0.43, -0.2, 0.008, 0.008]], 3, WOOD, J.fore + (s < 0 ? 0 : 1), { along: 'z' });
   }
   if (role === 'flag') flag(m, side);
-  m.tube([[0, 0.83, 0, 0.05, 0.05], [0, 0.9, -0.005, 0.064, 0.07], [0, 0.985, 0, 0.056, 0.062]], 6, SKIN, J.head, { cap: true });
-  m.quad([-0.058, 0.87, 0.064], [0.058, 0.87, 0.064], [0.052, 0.98, 0.068], [-0.052, 0.98, 0.068], [0, 0, 1], '#5a4234', J.head);
-  if ((side === 'confederate' && o.roll) || role === 'officer') m.quad([-0.045, 0.84, -0.066], [0.045, 0.84, -0.066], [0.05, 0.9, -0.074], [-0.05, 0.9, -0.074], [0, 0, -1], '#5a4234', J.head); // a beard
+  m.tube([[0, 0.83, 0, 0.04, 0.042], [0, 0.862, -0.006, 0.042, 0.052], [0, 0.89, -0.004, 0.055, 0.066], [0, 0.93, 0, 0.061, 0.069], [0, 0.985, 0, 0.058, 0.066]], 8, SKIN, J.head); // strokes.js draws the face and the hair
   hat(m, o, 1, false);
   if (o.kepi && role !== 'officer') m.quad([-0.03, 1.052, -0.05], [0.03, 1.052, -0.05], [0.03, 1.052, 0.006], [-0.03, 1.052, 0.006], [0, 1, 0], BADGE, J.head); // the corps badge on the crown of the cap
   return m.v;
@@ -173,28 +174,19 @@ function limber() {
   m.tube([[0, 0.4, -0.2, 0.02, 0.02], [0, 0.55, -1.5, 0.018, 0.018]], 3, WOOD, K, { along: 'z' });
   return m.v;
 }
-// A covered wagon or ambulance for the roads behind the lines.
-function wagon() {
-  const m = maker(), K = JOINT.kick;
-  for (const s of [-1, 1]) for (const z of [-0.5, 0.5]) wheel(m, s * 0.34, 0.27, '#6f5138', z, K);
-  m.tube([[0, 0.5, 0.75, 0.3, 0.13], [0, 0.5, -0.75, 0.3, 0.13]], 4, '#7f8f9c', K, { along: 'z', cap: true });
-  m.tube([[0, 0.72, 0.78, 0.3, 0.26], [0, 0.78, 0, 0.32, 0.34], [0, 0.72, -0.78, 0.3, 0.26]], 7, '#f2ead6', K, { along: 'z', cap: true });
-  return m.v;
-}
-
 /** Every model end to end in one list of numbers, and where each begins: { data, parts: { name: [first, count] } }. */
 export function buildModels() {
   const parts = {}, all = []; let n = 0;
   const add = (name, v) => { parts[name] = [n, v.length / VERT]; n += v.length / VERT; all.push(v); };
   for (const side of ['union', 'confederate']) {
     const o = DRESS[side];
-    for (const role of ['rank', 'officer', 'drum', 'flag']) add(`${side}-${role}`, man(o, role));
-    add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#a36a3c' : '#8e7350', o));
+    for (const role of ['rank', 'officer', 'drum', 'flag']) { add(`${side}-${role}`, man(o, role)); add(`${side}-${role}-near`, nearMan(o, role)); }
+    add(`${side}-far`, farMan(o)); add(`${side}-rider`, horse(side === 'union' ? '#a36a3c' : '#8e7350', o)); add(`${side}-rider-near`, nearHorse(side === 'union' ? '#a36a3c' : '#8e7350', o));
   }
   // A cow is the horse's frame with the head carried low and a pale hide.
   const cow = horse('#e6dcc6'); for (let i = 0; i < cow.length; i += VERT) { if (cow[i + 9] === JOINT.neck) { cow[i + 1] = 0.8 + (cow[i + 1] - 0.8) * 0.25; cow[i + 2] *= 1.02; } if (cow[i + 9] === JOINT.horse && cow[i + 1] > 0.6) cow[i] *= 1.25; }
-  add('cow', cow); add('townsman', man(TOWN.man, 'town')); add('townswoman', man(TOWN.woman, 'woman'));
-  add('horse', horse('#9c7248')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
+  add('cow', cow); add('townsman', nearMan(TOWN.man, 'town')); add('townswoman', nearMan(TOWN.woman, 'woman'));
+  add('horse', horse('#9c7248')); add('horse-near', nearHorse('#9c7248')); add('gun', gun()); add('limber', limber()); add('gun-near', nearGun()); add('limber-near', nearLimber()); add('wagon', nearWagon()); add('driver', nearDriver(DRESS.confederate)); add('confederate-hurt', nearMan(DRESS.confederate, 'hurt'));
   const data = new Float32Array(n * VERT); let at = 0;
   for (const v of all) { data.set(v, at); at += v.length; }
   return { data, parts };

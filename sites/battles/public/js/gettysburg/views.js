@@ -15,8 +15,8 @@ export const VIEWS = [
   ['e', 14, -25.2, -27.6, 1.5, -24.5, -41, 0.14], ['e', 22, -22.2, -27.2, 1.35, -20.6, -40, 0.13], ['e', 33, -21.9, -28.6, 1.25, -20.9, -40, 0.12],
   // North of the town, behind the Eleventh Corps's line as Early's men come down on it.
   ['e', 33, 12.4, -43.8, 2.0, 19, -55, 0.17], ['e', 44, 13.2, -43.2, 1.8, 16.5, -52, 0.17],
-  // In the way of the beaten men as they run for the town, past us; then behind them as they climb to the gatehouse and the guns.
-  ['e', 44, 10.6, -30.6, 1.3, 11, -42, 0.13], ['e', 50, 10.8, -29, 1.2, 11, -42, 0.13],
+  // In the way of the beaten men as they run for the town, past us, with the first houses at our back; then behind them as they climb to the gatehouse and the guns.
+  ['e', 44, 10.9, -33.4, 1.3, 11, -44, 0.13], ['e', 50, 10.4, -32.9, 1.35, 11.6, -44, 0.13],
   ['e', 50, 11.4, -16, 1.7, 13.4, -6.4, 0.11], ['e', 53, 10.2, -13.2, 1.7, 13.4, -6.4, 0.1], ['e', 54, 10.3, -13, 1.7, 13.4, -6.4, 0.1],
   // The fishhook, the one wide view.
   ['o', 54, 10, 6, 92, 0.45, 0.66], ['o', 63, 9, 8, 80, 0.2, 0.6], ['o', 70, 8, 8, 66, 0.12, 0.52],
@@ -34,7 +34,7 @@ export const VIEWS = [
   // Behind the stone wall at the Angle, looking west, as the close-up does.
   ['o', 131.6, -0.4, 10.5, 18, 1.5, 0.25], ['o', 133, -1, 10.5, 19, 1.5, 0.25], ['o', 150, -2, 10.5, 21, 1.5, 0.26], ['o', 157, -3.5, 10.5, 20, 1.5, 0.25], ['o', 160, -7, 7, 14, 1.45, 0.2],
   // 4 July, rain: back from the pike on Seminary Ridge, a gun left behind in front, as the wagons of wounded go west over the ridge.
-  ['e', 160, -28.2, -37.8, 1.6, -36, -50, 0.14], ['e', 170, -25, -43, 1.4, -42, -52, 0.14],
+  ['e', 160, -28.2, -37.8, 1.6, -36, -50, 0.14], ['e', 170, -26.6, -36.4, 1.9, -38, -50, 0.14],
 ].map(([kind, t, ...v]) => ({ t, ...(kind === 'e' ? from(...v) : kind === 'o' ? on(...v) : { x: v[0], z: v[1], dist: v[2], yaw: v[3], pitch: v[4] }) }));
 
 const NAMES = ['x', 'z', 'dist', 'pitch'], smooth = (u) => u * u * (3 - 2 * u);

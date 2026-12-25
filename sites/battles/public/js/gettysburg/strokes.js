@@ -110,8 +110,9 @@ vec3 dress(vec3 c){ float a=fract(own.x*7.31), b=fract(own.x*13.7);
   else if(distance(c,vec3(.71,.341,.247))<.02) c=b<.62?vec3(.66,.22,.165):b<.82?vec3(.45,.36,.28):vec3(.74,.7,.6);
   else if(distance(c,vec3(.659,.22,.165))<.02) c=mix(b<.55?c:b<.8?vec3(.64,.47,.33):vec3(.58,.54,.5),c,smoothstep(16.,34.,eye.y));
   else if(distance(c,vec3(.184,.341,.533))<.02) c*=.8+.4*a;
+  else if(distance(c,vec3(.612,.447,.282))<.02) c=a<.36?c:a<.58?vec3(.45,.27,.17):a<.74?vec3(.36,.28,.22):a<.88?vec3(.7,.5,.3):vec3(.66,.64,.61); // bays, browns, a chestnut, a few greys
   else if(distance(c,vec3(1.,0.,1.))<.02) c=a<.34?vec3(.75,.16,.14):a<.67?vec3(.93,.9,.82):vec3(.2,.5,.3);
-  return c; } out vec3 N; out vec3 pos; out vec3 look;
+  return c; } out vec3 N; out vec3 pos; out vec3 look; out vec3 raw; out vec3 kind;
 vec3 p, n; const float PI=3.14159265;
 void tip(float y, float z, float a){ float c=cos(a), s=sin(a); vec2 q=p.yz-vec2(y,z); p.yz=vec2(y,z)+vec2(q.x*c-q.y*s,q.x*s+q.y*c); n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c); }
 void roll(float a){ float c=cos(a), s=sin(a); p.xy=vec2(p.x*c-p.y*s,p.x*s+p.y*c); n.xy=vec2(n.x*c-n.y*s,n.x*s+n.y*c); }
@@ -141,6 +142,7 @@ void man(int j){
     if(r0==2){ float d=tick*13.+luck*6.; r=vec2(.35,1.15+.35*sin(d)); l=vec2(.35,1.15-.35*sin(d)); }
     if(r0==3){ r=vec2(.95,.75); l=vec2(.85,.95); }
     if(r0==5){ r=mix(vec2(.1,.3),vec2(1.+.45*stroke,.35),ram); l=mix(vec2(.1,.3),vec2(.9+.45*stroke,.4),ram); }
+    if(r0==6) l=vec2(.12+.04*beat,1.85); // an arm in a sling
     r=mix(r,vec2(1.1+luck*1.6,.35),fell); l=mix(l,vec2(2.4-luck*1.4,.5),fell);
     bool right=s>0.; vec2 q=right?r:l;
     if(j>5&&j<10){ if(j>7) tip(.62,0.,q.y); tip(.79,0.,q.x); if(!right) p.x+=.18*max(aim,ram)*smoothstep(.02,-.3,p.z); if(right) p.x-=.08*aim*smoothstep(0.,-.2,p.z); }
@@ -172,23 +174,51 @@ void horse(int j){
 
 void main(){
   p=p0; n=n0; int j=int(joint+.5);
-  if(j<20) man(j); else if(j<34) horse(j); else { p.z+=go.y; if(go.w!=0.) tip(.3,0.,-go.w); } // a gun stands on its slope, not level across it
+  if(j<20) man(j); else if(j<34) horse(j); else { if(j==34) tip(.27,p0.z>0.?.5:-.5,-own.w); p.z+=go.y; if(go.w!=0.) tip(.3,0.,-go.w); } // a gun stands on its slope, not level across it
   turn(go.x); vec3 w=p*at.w+at.xyz;
   if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); w=vec3(w.x+away.x*h*min(1.15,length(sun.xz)/max(sun.y,.12)),at.y+.03,w.z+away.y*h*min(1.15,length(sun.xz)/max(sun.y,.12))); }
+  // For the hand that draws the face, the buttons and the folds: the place on the still model, and what is there (head, coat front, cloth).
+  bool coat=distance(c0,vec3(.184,.341,.533))<.02||distance(c0,vec3(.659,.627,.573))<.02, legs=distance(c0,vec3(.561,.69,.8))<.02||distance(c0,vec3(.612,.541,.424))<.02;
+  raw=j==23?p0-vec3(0.,.53,.06):p0; kind=vec3(j!=1&&j!=23?0.:distance(c0,vec3(.875,.682,.541))<.012?1.:distance(c0,vec3(.89,.71,.58))<.012?2.:0., j==0&&coat?1.:0., j<10&&(coat||legs)?1.:0.);
   tint=dress(c0); N=n; pos=w; look=vec3(own.y,own.x,own.w*step(joint,13.));
   gl_Position=vp*vec4(w,1.); if(casts>.5) gl_Position.z-=.004*gl_Position.w;
 }`;
 
 export const MAN_FS = `#version 300 es
-precision highp float; in vec3 tint; in vec3 N; in vec3 pos; in vec3 look; uniform float casts; ${CRAYON} out vec4 o;
+precision highp float; in vec3 tint; in vec3 N; in vec3 pos; in vec3 look; in vec3 raw; in vec3 kind; uniform float casts; ${CRAYON} out vec4 o;
+float mark(float d, float soft){ float w=max(length(vec2(dFdx(d),dFdy(d))),soft); return 1.-smoothstep(-w,w,d); }
+// A face: hair and beard as the wearer's luck has them, brows, eyes, a mouth.
+vec3 faceAt(vec3 skin, vec3 p, float luck, bool shaved){
+  float x=abs(p.x), y=p.y, front=smoothstep(.0,-.03,p.z), shade=fract(luck*5.7), cut=shaved?1.:fract(luck*9.3);
+  vec3 hair=shade<.36?vec3(.20,.14,.11):shade<.68?vec3(.36,.24,.15):shade<.9?vec3(.60,.43,.26):vec3(.62,.59,.55); hair*=.78+.5*noise(vec2(atan(p.x,p.z)*22.,y*60.));
+  vec3 c=skin*mix(.92,1.06,fract(luck*3.1)); c=mix(c,c*vec3(1.03,.80,.72),front*(1.-smoothstep(.006,.02,length(vec2(x-.034,(y-.902)*1.1))))*.55);
+  float jaw=.893+.55*max(0.,x-.036), chin=y-jaw, lip=max(abs(y-.8935-.12*x)-.0042,x-.021);
+  if(cut<.42) c=mix(c,hair,smoothstep(.02,.0,p.z)*mark(max(chin,.002-length(vec2(x*.5,y-.8855))),.0008));                 // a full beard, the mouth left clear
+  else if(cut<.62) c=mix(c,hair,front*mark(max(abs(x)-.016,y-.876),.0008));                                               // a tuft on the chin
+  if(cut<.8) c=mix(c,hair,front*mark(lip,.0006));                                                                         // a moustache
+  c=mix(c,hair,max(mark(max(.012-p.z-.02*smoothstep(.9,.94,y),.872-y),.001),mark(max(abs(p.z-.0)-.012,.9-y),.001)*step(.045,x))); // hair behind, and before the ear
+  float eye=length(vec2((x-.0235)/.0112,(y-.9235)/.0052))-1.;
+  c=mix(c,c*.72,front*mark(length(vec2((x-.0235)/.017,(y-.9245)/.0095))*.01-.01,.0006)*.6);
+  c=mix(c,vec3(.93,.90,.84),front*mark(eye*.0052,.0004)); c=mix(c,vec3(.13,.11,.11),front*mark(max(length(vec2(x-.0225,y-.9238))-.0044,eye*.0052),.0004));
+  c=mix(c,vec3(.16,.12,.11),front*mark(abs(eye*.0052)-.0008,.0004)*smoothstep(.921,.925,y));
+  c=mix(c,hair*.8,front*mark(max(abs(y-.9365-.1*(x-.0235))-.0021,abs(x-.024)-.0125),.0005));
+  return mix(c,vec3(.46,.22,.19),front*mark(max(abs(y-.8845)-.0013,x-.0135),.0005)*.8); }
 void main(){
   if(casts>.5){ o=vec4(mix(vec3(1.),vec3(.60,.60,.72),.62*(1.-smoothstep(fogd.x,fogd.y,length(pos-eye)))),1.); return; }
   vec3 n=normalize(N), V=normalize(eye-pos); float d=dot(n,sun), g=grain(gl_FragCoord.xy*.55+look.y*40.);
-  float lit=smoothstep(-.2,.3,d+(g-.5)*.3);
-  vec3 c=tint*(.9+look.y*.2); c=mix(c,vec3(.62,.6,.53),look.x*.72);
+  float lit=smoothstep(-.2,.3,d+(g-.5)*.3), far=length(pos-eye), close=1.-smoothstep(6.,11.,far);
+  vec3 c=tint*(.9+look.y*.2);
+  if(kind.x>.5) c=faceAt(tint,raw,look.y,kind.x>1.5);
+  if(close>0.){
+    if(kind.y>.5&&raw.z<0.&&raw.y<.81){ // the coat's opening and its four buttons
+      float open=mark(abs(raw.x-.006)-.0012,.0006), button=mark(length(vec2(raw.x+.004,mod(raw.y-.575,.066)-.033))-.0062,.0006)*step(.54,raw.y);
+      c=mix(c,vec3(.15,.12,.11),open*.7*close); c=mix(c,vec3(.80,.62,.30),button*close); }
+    if(kind.z>.5){ // folds: short ink strokes that follow the cloth round
+      float a=atan(raw.x-sign(raw.x)*.07*step(raw.y,.47),raw.z), f=noise(vec2(a*2.2+look.y*30.,raw.y*17.+a*1.3)), fold=1.-smoothstep(.0,.05,abs(f-.5));
+      c*=1.-.34*fold*smoothstep(.35,.65,noise(vec2(a*5.,raw.y*9.+look.y*50.)))*close; } } c=mix(c,vec3(.62,.6,.53),look.x*.72);
   c*=mix(.66,1.1,lit); c=mix(c,vec3(.17,.14,.13),smoothstep(g-.15,g+.3,(1.-lit)*.7)*.3);
   // The drawn line: ink where the form turns away from the eye.
-  c=mix(c,vec3(.15,.12,.11),smoothstep(.55,.88,1.-abs(dot(n,V)))*.85);
+  c=mix(c,vec3(.15,.12,.11),smoothstep(mix(.55,.74,close),mix(.88,.93,close),1.-abs(dot(n,V)))*.85);
   c+=vec3(.7,.45,.15)*look.z*(.25+.75*night);
   o=vec4(air(c*wash,pos),1.); }`;
 
@@ -200,7 +230,7 @@ out vec2 uv; out vec4 vT; out vec3 vW; out float keep;
 void main(){ float w=at.w*look.y, h=at.w*look.z, lean=0.; keep=1.;
   if(cut>.5){ vec2 rel=at.xz-eye.xz; float d=length(rel);
     if(tint.a>1.5){ // a crop or a tuft: it lies down where a division has crossed, and is not drawn far off
-      float first=texture(trod,at.xz/vec2(144.,140.)+.5).r*255.; if(first<254.) h*=1.-.78*smoothstep(first-.5,first+1.5,now);
+      float first=texture(trod,at.xz/vec2(144.,140.)+.5).r*255.; if(first<254.) h*=1.-(look.w<.015?.78:.3)*smoothstep(first-.5,first+1.5,now); // corn and wheat stay down, grass springs back
       keep=1.-smoothstep(24.,32.,d); lean=sin(tick*1.3+at.x*2.+at.z)*.02; }
     else { // a tree: none may stand between the artist and what he is drawing, nor right over his head
       float along=dot(rel,aim.xy), side=abs(rel.x*aim.y-rel.y*aim.x);
@@ -209,7 +239,7 @@ void main(){ float w=at.w*look.y, h=at.w*look.z, lean=0.; keep=1.;
       keep=mix(1.,open,min(aim.w,1.))*smoothstep(mix(5.,1.6,wood),mix(9.,3.2,wood),d); lean=sin(tick*.7+at.x+at.z*.7)*.012; } }
   vec3 p=at.xyz+right*((q.x-.5)*w+lean*(q.y-look.w)*h)+up*(q.y-look.w)*h;
   vec2 c=vec2(mod(look.x,grid.x),floor(look.x/grid.x)); uv=(c+vec2(q.x,1.-q.y))/grid; vT=tint; vW=p;
-  gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull,1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
+  gl_Position=vp*vec4(p,1.); vec4 near=vp*vec4(p+normalize(eye-p)*pull*(tint.a>1.5&&cut>.5?.1:1.),1.); gl_Position.z=near.z/near.w*gl_Position.w; }`;
 export const DRAWING_FS = `#version 300 es
 precision highp float; in vec2 uv; in vec4 vT; in vec3 vW; in float keep; uniform sampler2D map; uniform float cut; ${CRAYON} out vec4 o;
 void main(){ vec4 c=texture(map,uv); float f=smoothstep(fogd.x,fogd.y,length(vW-eye))*.9;

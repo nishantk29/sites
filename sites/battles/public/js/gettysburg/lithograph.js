@@ -120,7 +120,7 @@ export function create(canvas, army) {
   gl.bindVertexArray(manVao); buffer(models.data); attrs(VERT, [[0, 3], [1, 3], [2, 3], [3, 1]]);
   const ranks = buffer(new Float32Array((figures.count + 40) * REC), gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); attrs(REC, [[4, 4], [5, 4], [6, 4], [7, 4]], 1);
   // Which model a list is drawn with, what its arms are told to do, and the cheap one that casts its shadow.
-  const KIND = KINDS.map((k) => ({ part: models.parts[k.replace('crew', 'rank')], role: /officer/.test(k) ? 1 : /drum/.test(k) ? 2 : /flag/.test(k) ? 3 : /crew/.test(k) ? 5 : 0, shade: /-(rank|officer|drum|flag|crew|far)/.test(k) ? models.parts[`${k.split('-')[0]}-far`] : models.parts[k] }));
+  const KIND = KINDS.map((k) => ({ part: models.parts[k.replace('crew', 'rank')], role: /officer/.test(k) ? 1 : /drum/.test(k) ? 2 : /flag/.test(k) ? 3 : /crew/.test(k) ? 5 : /hurt/.test(k) ? 6 : 0, shade: /-(rank|officer|drum|flag|crew|far|hurt)/.test(k) ? models.parts[`${k.split('-')[0]}-far`] : models.parts[k] }));
 
   const quad = buffer(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]));
   const drawings = (data, usage) => {
@@ -186,7 +186,7 @@ export function create(canvas, army) {
       air(prop, now, eye, viewProj); gl.bindVertexArray(propVao); gl.drawArrays(gl.TRIANGLES, 0, props.length / 9);
 
       // The men: each list is sent once and drawn twice, first as shadows pressed on the ground, then standing.
-      const puffs = figures.fire(t, clock, eye), fill = figures.men(t, clock, eye);
+      const puffs = figures.fire(t, clock, eye), fill = figures.men(t, clock, eye, null, viewProj);
       air(man, now, eye, viewProj); gl.uniform1f(man.at.tick, clock); gl.bindVertexArray(manVao); gl.bindBuffer(gl.ARRAY_BUFFER, ranks);
       gl.stencilFunc(gl.NOTEQUAL, 1, 1); gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE); gl.blendFunc(gl.DST_COLOR, gl.ZERO);
       KIND.forEach((k, i) => {
