@@ -141,6 +141,7 @@ void man(int j){
     if(r0==2){ float d=tick*13.+luck*6.; r=vec2(.35,1.15+.35*sin(d)); l=vec2(.35,1.15-.35*sin(d)); }
     if(r0==3){ r=vec2(.95,.75); l=vec2(.85,.95); }
     if(r0==5){ r=mix(vec2(.1,.3),vec2(1.+.45*stroke,.35),ram); l=mix(vec2(.1,.3),vec2(.9+.45*stroke,.4),ram); }
+    if(r0==6) l=vec2(.12+.04*beat,1.85); // an arm in a sling
     r=mix(r,vec2(1.1+luck*1.6,.35),fell); l=mix(l,vec2(2.4-luck*1.4,.5),fell);
     bool right=s>0.; vec2 q=right?r:l;
     if(j>5&&j<10){ if(j>7) tip(.62,0.,q.y); tip(.79,0.,q.x); if(!right) p.x+=.18*max(aim,ram)*smoothstep(.02,-.3,p.z); if(right) p.x-=.08*aim*smoothstep(0.,-.2,p.z); }
@@ -172,7 +173,7 @@ void horse(int j){
 
 void main(){
   p=p0; n=n0; int j=int(joint+.5);
-  if(j<20) man(j); else if(j<34) horse(j); else { p.z+=go.y; if(go.w!=0.) tip(.3,0.,-go.w); } // a gun stands on its slope, not level across it
+  if(j<20) man(j); else if(j<34) horse(j); else { if(j==34) tip(.27,p0.z>0.?.5:-.5,-own.w); p.z+=go.y; if(go.w!=0.) tip(.3,0.,-go.w); } // a gun stands on its slope, not level across it
   turn(go.x); vec3 w=p*at.w+at.xyz;
   if(casts>.5){ vec2 away=-normalize(sun.xz+1e-4); float h=max(0.,w.y-at.y); w=vec3(w.x+away.x*h*min(1.15,length(sun.xz)/max(sun.y,.12)),at.y+.03,w.z+away.y*h*min(1.15,length(sun.xz)/max(sun.y,.12))); }
   // For the hand that draws the face, the buttons and the folds: the place on the still model, and what is there (head, coat front, cloth).

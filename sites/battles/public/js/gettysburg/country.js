@@ -21,11 +21,14 @@ export function buildProps() {
     quad([b[0] - nx, b[1], b[2] - nz], [a[0] - nx, a[1], a[2] - nz], [a[0] - nx, a[1] + r * 2, a[2] - nz], [b[0] - nx, b[1] + r * 2, b[2] - nz], [-nx / r, 0.2, -nz / r], col);
     quad([a[0] + nx, a[1] + r * 2, a[2] + nz], [b[0] + nx, b[1] + r * 2, b[2] + nz], [b[0] - nx, b[1] + r * 2, b[2] - nz], [a[0] - nx, a[1] + r * 2, a[2] - nz], [0, 1, 0], col);
   };
-  // A stone: eight faces round six corners, each pushed in or out a little, shaded as if round.
+  // A stone: four corners at the ground, each pushed in or out a little, a shoulder with twice as many, and a flattish top, shaded as if round.
   const rock = (x, z, r, col, squat = 0.7) => {
     const y = heightAt(x, z), k = () => 0.75 + rand() * 0.5, turn = rand() * 6.3, c = Math.cos(turn), s = Math.sin(turn);
-    const P = [[k(), 0, 0], [0, 0, k()], [-k(), 0, 0], [0, 0, -k()]].map(([a, , b]) => [x + (a * c - b * s) * r, y - r * 0.1, z + (a * s + b * c) * r]), top = [x + (rand() - 0.5) * r * 0.4, y + r * squat * k(), z + (rand() - 0.5) * r * 0.4];
-    for (let i = 0; i < 4; i++) { const a = P[i], b = P[(i + 1) % 4], m = [(a[0] + b[0]) / 2 - x, r * 0.5, (a[2] + b[2]) / 2 - z], l = Math.hypot(...m); tri(a, top, b, m.map((q) => q / l), col); }
+    const P = [[k(), 0, 0], [0, 0, k()], [-k(), 0, 0], [0, 0, -k()]].map(([a, , b]) => [x + (a * c - b * s) * r, y - r * 0.1, z + (a * s + b * c) * r]), top = [x + (rand() - 0.5) * r * 0.4, y + r * squat * k() * 0.86, z + (rand() - 0.5) * r * 0.4], n = 7;
+    const ring = (wide, up) => Array.from({ length: n }, (_, i) => { const u = (i / n) * 4, a = P[u | 0], b = P[((u | 0) + 1) % 4], q = u % 1, round = 1 + 0.35 * q * (1 - q) * 4; return [x + (a[0] + (b[0] - a[0]) * q - x) * wide * round, y + (top[1] - y) * up - r * 0.1 * (1 - up), z + (a[2] + (b[2] - a[2]) * q - z) * wide * round]; });
+    const low = ring(0.92, 0), mid = ring(0.96, 0.45), high = ring(0.62, 0.9);
+    const corner = (p) => { const nx = p[0] - x, ny = p[1] - y - r * 0.05, nz = p[2] - z, l = Math.hypot(nx, ny, nz) || 1; v.push(p[0], p[1], p[2], nx / l, ny / l, nz / l, col[0], col[1], col[2]); };
+    for (let i = 0; i < n; i++) { const e = (i + 1) % n; for (const p of [low[i], mid[i], mid[e], low[i], mid[e], low[e], mid[i], high[i], high[e], mid[i], high[e], mid[e], high[i], top, high[e]]) corner(p); }
   };
   // A boulder: rings of corners from the ground to a flattish top, each pushed in or out, shaded as one rounded mass. Few and large.
   const boulder = (x, z, r, squat = 0.75) => {

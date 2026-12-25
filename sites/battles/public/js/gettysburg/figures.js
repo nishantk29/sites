@@ -13,7 +13,7 @@ export const SIZE = 0.85;                 // a man's height in field units: far 
 export const STRIDE = { foot: 1.15, horse: 2.3 }; // one full stride (two paces), for figures as tall as these
 export const KINDS = ['union-rank', 'union-officer', 'union-drum', 'union-flag', 'union-far', 'union-rider', 'union-crew',
   'confederate-rank', 'confederate-officer', 'confederate-drum', 'confederate-flag', 'confederate-far', 'confederate-rider', 'confederate-crew', 'horse', 'gun', 'limber', 'wagon', 'cow', 'townsman', 'townswoman',
-  ...['union', 'confederate'].flatMap((side) => ['rank', 'officer', 'drum', 'flag'].map((role) => `${side}-${role}-near`)), 'union-rider-near', 'confederate-rider-near', 'horse-near']; // the same men and horses, drawn round, for those right in front of the reader
+  ...['union', 'confederate'].flatMap((side) => ['rank', 'officer', 'drum', 'flag'].map((role) => `${side}-${role}-near`)), 'union-rider-near', 'confederate-rider-near', 'horse-near', 'driver', 'confederate-hurt', 'gun-near', 'limber-near']; // the same men and horses, drawn round, for those right in front of the reader
 const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 const LAGS = [0, 0.14, 0.3, 0.5];         // seconds behind the unit: how a line gets ragged as it moves
 const DRILL = 5.2, HELD = 9;              // seconds of battle to load and fire once; and of the reader's own clock while a step is held
@@ -114,8 +114,8 @@ export function buildFigures(army, scenery = []) {
         if (gunKind) {
           const age = shots.get(`${unit.id}${i}`) ?? 99, back = Math.min(1, age / 0.07) * Math.exp(-age * 1.7) * 0.5, sn = Math.sin(facing), cs = Math.cos(facing);
           const fall = Math.atan2(heightAt(x - sn * 0.9, z + cs * 0.9) - heightAt(x + sn * 0.9, z - cs * 0.9), 1.8 * SIZE * 1.15);
-          put(K.gun, x, y, z, SIZE * 1.15 * (full ? 1 : high), facing, back, 0, Math.abs(fall) > 0.06 ? clamp(fall, -0.6, 0.6) : 0, 0, 0, 0, 0, luck, 0, 0, 0);
-          put(K.limber, x - sn * 2.6, heightAt(x - sn * 2.6, z + cs * 2.6), z + cs * 2.6, SIZE * 1.15, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
+          put(K[d < STABLE ? 'gun-near' : 'gun'], x, y, z, SIZE * 1.15 * (full ? 1 : high), facing, back, 0, Math.abs(fall) > 0.06 ? clamp(fall, -0.6, 0.6) : 0, 0, 0, 0, 0, luck, 0, 0, 0);
+          put(K[d < STABLE ? 'limber-near' : 'limber'], x - sn * 2.6, heightAt(x - sn * 2.6, z + cs * 2.6), z + cs * 2.6, SIZE * 1.15, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
           if (d < 45) {
             if (d < 22) { const hx = x - sn * 3.3 + cs * 1.1, hz = z + cs * 3.3 + sn * 1.1; if ((luck * 5) % 1 < 0.5) ride(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + 1.2 + luck, 0, 0, 0, 0, 0, 0, smooth(clamp((t - 131 - luck * 3) / 0.7, 0, 1)), luck, 0, 0, 0); } // a spare horse; shells find it in the cannonade
             if (d < 22) for (const dxh of [-0.3, 0.3]) { const hx = x - sn * 4 + cs * dxh, hz = z + cs * 4 + sn * dxh; ride(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, (luck + dxh + 1) % 1, 0, 0, 0); }
@@ -161,7 +161,7 @@ export function buildFigures(army, scenery = []) {
       y = at(3.9, 0.9); put(K['union-flag-near'], spot[0], y, spot[1], SIZE, fa, 0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0);
     }
     // 4 July: what the army left beside the pike, a gun without its team.
-    if (t >= 160) { put(K.gun, -29.6, heightAt(-29.6, -40.6), -40.6, SIZE * 1.15, 2.2, 0, 0, 0, 0, 0, 0, 0, 0.2, 0, 0, 0); }
+    if (t >= 160) { put(K['gun-near'], -29.6, heightAt(-29.6, -40.6), -40.6, SIZE * 1.15, 2.2, 0, 0, 0, 0, 0, 0, 0, 0.2, 0, 0, 0); }
     // When the charge is over, ambulances come out onto the field for the wounded.
     if (t > 156.5) for (const [x, z, a] of [[-4.6, 8.6, 1.9], [-7.4, 12.8, -1.2], [-2.2, 14.6, 1.5]]) { put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0); for (const q of [-0.3, 0.3]) { const hx = x + Math.sin(a) * 1.75 + Math.cos(a) * q, hz = z - Math.cos(a) * 1.75 + Math.sin(a) * q; ride(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, 0, 0, 0, 0, 0, 0, 0, 0.5 + q, 0, 0, 0); } }
     // 4 July: the wagons of wounded go west along the pike, and men who can still walk go beside them.
@@ -170,9 +170,11 @@ export function buildFigures(army, scenery = []) {
       for (; i < 4; i += 2) { len = Math.hypot(TRAIN[i + 2] - TRAIN[i], TRAIN[i + 3] - TRAIN[i + 1]); if (s < len || i === 2) break; s -= len; }
       const dx = (TRAIN[i + 2] - TRAIN[i]) / len, dz = (TRAIN[i + 3] - TRAIN[i + 1]) / len, x = TRAIN[i] + dx * s, z = TRAIN[i + 1] + dz * s, a = Math.atan2(dx, -dz), step = ((t - LEAVES) * 1.3 / STRIDE.foot + k * 0.37) * 2 * Math.PI;
       if (Math.abs(x) > HALF.x - 2) continue;
-      put(K.wagon, x, heightAt(x, z), z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, ((k + 14) % 14) / 14, 0, 0, 0);
+      const y = heightAt(x, z), gap = Math.hypot(x - eye[0], y - eye[1], z - eye[2]);
+      put(K.wagon, x, y, z, SIZE * 1.2, a, 0, 0, 0, 0, 0, 0, 0, ((k + 14) % 14) / 14, 0, 0, ((t - LEAVES) * 1.3) / (0.27 * SIZE * 1.2)); // the last number turns the wheels
+      if (gap < 30) put(K.driver, x + dx * 0.68, y - 0.22, z + dz * 0.68, SIZE, a, 0, 0, 0, 0, 0, 0, 0, (k * 0.37 + 9) % 1, 0, 0, 0);
       for (const q of [-0.3, 0.3]) { const hx = x + dx * 1.75 - dz * q, hz = z + dz * 1.75 + dx * q; ride(K.horse, hx, heightAt(hx, hz), hz, SIZE, a, step * 0.5 + q, 0.8, 0, 0, 0, 0, 0, (k * 0.31 + q + 1) % 1, 0, 0, 0); }
-      for (const q of [-1, 1]) { const wx = x - dx * (0.4 + q * 0.5) - dz * q * 0.8, wz = z - dz * (0.4 + q * 0.5) + dx * q * 0.8; put(K['confederate-far'], wx, heightAt(wx, wz), wz, SIZE * 0.95, a, step + q, 0.8, 0.16, 0, 0, 0, 0, (k * 0.17 + q * 0.2 + 1) % 1, 0, 0, 0); }
+      for (const q of [-1, 1]) { const wx = x - dx * (0.4 + q * 0.5) - dz * q * 0.8, wz = z - dz * (0.4 + q * 0.5) + dx * q * 0.8; put(K[gap < NEAR ? 'confederate-hurt' : 'confederate-far'], wx, heightAt(wx, wz), wz, SIZE * 0.95, a, step + q, 0.8, 0.16, 0, 0, 0, 0, (k * 0.17 + q * 0.2 + 1) % 1, 0, 0, 0); }
     }
     return fill;
   }

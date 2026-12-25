@@ -34,7 +34,7 @@ export const VIEWS = [
   // Behind the stone wall at the Angle, looking west, as the close-up does.
   ['o', 131.6, -0.4, 10.5, 18, 1.5, 0.25], ['o', 133, -1, 10.5, 19, 1.5, 0.25], ['o', 150, -2, 10.5, 21, 1.5, 0.26], ['o', 157, -3.5, 10.5, 20, 1.5, 0.25], ['o', 160, -7, 7, 14, 1.45, 0.2],
   // 4 July, rain: back from the pike on Seminary Ridge, a gun left behind in front, as the wagons of wounded go west over the ridge.
-  ['e', 160, -28.2, -37.8, 1.6, -36, -50, 0.14], ['e', 170, -25, -43, 1.4, -42, -52, 0.14],
+  ['e', 160, -28.2, -37.8, 1.6, -36, -50, 0.14], ['e', 170, -26.6, -36.4, 1.9, -38, -50, 0.14],
 ].map(([kind, t, ...v]) => ({ t, ...(kind === 'e' ? from(...v) : kind === 'o' ? on(...v) : { x: v[0], z: v[1], dist: v[2], yaw: v[3], pitch: v[4] }) }));
 
 const NAMES = ['x', 'z', 'dist', 'pitch'], smooth = (u) => u * u * (3 - 2 * u);

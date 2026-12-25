@@ -143,6 +143,11 @@ export function nearMan(o, role) {
     m.round([[0, 0.488, 0, 0.128, 0.098], [0, 0.518, 0, 0.126, 0.096]], 14, BLACK, 0);
     m.pipe([[0, 0.503, -0.094, 0.021, 0.0135], [0, 0.503, -0.101, 0.019, 0.012]], 8, BRASS, 0, { cap: true }); // the belt plate
   }
+  // One of the walking wounded: an arm in a sling, a bandage under the hat, no musket.
+  if (role === 'hurt') {
+    m.strap([0.06, 0.82], [-0.13, 0.56], 0.03, WHITE, -1, 0.008).strap([0.06, 0.82], [-0.13, 0.62], 0.026, WHITE, 1, 0.006).pipe([[-0.185, 0.64, 0.004, 0.045], [-0.182, 0.55, 0.002, 0.046], [-0.179, 0.47, 0, 0.041]], 9, WHITE, J.fore, { cap: true });
+    m.round([[0, 0.94, 0.001, 0.0635, 0.0715], [0, 0.962, 0.001, 0.0635, 0.0715]], 12, WHITE, J.head);
+  }
   if (role === 'rank' || role === 'flag') {
     if (union) {
       m.box(0, 0.665, 0.142, 0.215, 0.2, 0.085, o.pack, 0).pipe([[-0.135, 0.795, 0.14, 0.041], [0.135, 0.795, 0.14, 0.041]], 10, o.roll, 0, { cap: true, foot: true });
@@ -216,12 +221,81 @@ export function nearHorse(hide, o) {
     m.round([[s * 0.216, 0.9, -0.125, 0.046, 0.05], [s * 0.222, 0.78, -0.095, 0.044, 0.05], [s * 0.226, 0.63, -0.07, 0.034, 0.038], [s * 0.226, 0.575, -0.07, 0.034, 0.042]], 10, BLACK, H).pipe([[s * 0.226, 0.565, -0.03, 0.026, 0.024], [s * 0.226, 0.558, -0.1, 0.03, 0.022], [s * 0.228, 0.55, -0.17, 0.018, 0.014]], 8, BLACK, H, { cap: true, foot: true });
     m.pipe([[s * 0.222, 0.94, -0.07, 0.004, 0.009], [s * 0.232, 0.6, -0.09, 0.004, 0.009]], 4, strap, H).pipe([[s * 0.19, 0.545, -0.09, 0.008, 0.02], [s * 0.262, 0.545, -0.09, 0.008, 0.02]], 5, WOOD, H);
   }
-  // The trooper is the foot soldier from the hips up, his hands brought forward to the reins; his head keeps a joint of its own so it gets a face.
-  const up = nearMan(o, 'trooper'), bend = (i, y0, a) => { for (const k of [1, 4]) { const y = up[i + k] - (k === 1 ? y0 : 0), z = up[i + k + 1]; up[i + k] = y * Math.cos(a) - z * Math.sin(a) + (k === 1 ? y0 : 0); up[i + k + 1] = y * Math.sin(a) + z * Math.cos(a); } };
+  seated(m, o, 1.25);
+  return m.v;
+}
+
+// The foot soldier from the hips up, for a saddle or a wagon seat, his hands brought forward to the reins; his head keeps a joint of
+// its own so it gets a face.
+function seated(m, o, reach) {
+  const up = nearMan(o, 'trooper'), bend = (i, y0, a) => { for (const k of [1, 4]) { const base = k === 1 ? y0 : 0, y = up[i + k] - base, z = up[i + k + 1]; up[i + k] = y * Math.cos(a) - z * Math.sin(a) + base; up[i + k + 1] = y * Math.sin(a) + z * Math.cos(a); } };
   for (let i = 0; i < up.length; i += 10) {
     const j = up[i + 9]; if (j > 1 && j < 6) continue;
-    if (j === JOINT.fore || j === JOINT.fore + 1) bend(i, 0.62, 1.25); if (j >= JOINT.arm && j < JOINT.fore + 2) { up[i] *= 0.92; bend(i, 0.79, 0.25); }
-    up[i + 1] += SEAT[0]; up[i + 2] += SEAT[1]; up[i + 9] = j === JOINT.head ? JOINT.rider : H; for (let k = 0; k < 10; k++) m.v.push(up[i + k]);
+    if (j === JOINT.fore || j === JOINT.fore + 1) bend(i, 0.62, reach); if (j >= JOINT.arm && j < JOINT.fore + 2) { up[i] *= 0.92; bend(i, 0.79, 0.25); }
+    up[i + 1] += SEAT[0]; up[i + 2] += SEAT[1]; up[i + 9] = j === JOINT.head ? JOINT.rider : JOINT.horse; for (let k = 0; k < 10; k++) m.v.push(up[i + k]);
   }
+}
+
+/** The man who drives a wagon, sitting, his boots on the board in front of him. */
+export function nearDriver(o) {
+  const m = shaper(), H = JOINT.horse;
+  for (const s of [-1, 1]) {
+    m.pipe([[s * 0.06, 1.0, 0.08, 0.068], [s * 0.075, 0.99, -0.06, 0.062], [s * 0.085, 0.975, -0.2, 0.052], [s * 0.085, 0.93, -0.235, 0.044]], 10, o.legs, H, { cap: true });
+    m.pipe([[s * 0.085, 0.975, -0.215, 0.044], [s * 0.085, 0.8, -0.26, 0.044], [s * 0.085, 0.66, -0.29, 0.04]], 10, o.legs, H).pipe([[s * 0.085, 0.635, -0.25, 0.026], [s * 0.085, 0.64, -0.31, 0.034, 0.028], [s * 0.087, 0.635, -0.39, 0.02, 0.016]], 8, BLACK, H, { cap: true, foot: true });
+  }
+  seated(m, o, 1.35);
+  return m.v;
+}
+
+// A wheel standing at x, z: a wooden rim in an iron tyre, a turned hub, and its spokes.
+function spoked(m, x, z, R, spokes, colour, j) {
+  const round = (r, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * Math.PI * 2; return [x, R + Math.sin(a) * r, z + Math.cos(a) * r]; });
+  m.pipe(round(R - 0.018, 16).map((p) => [...p, 0.018]), 5, colour, j).pipe(round(R - 0.004, 16).map((p) => [...p, 0.02, 0.006]), 4, '#3a3633', j);
+  m.pipe([[x - 0.045, R, z, 0.03], [x - 0.02, R, z, 0.042], [x + 0.02, R, z, 0.042], [x + 0.045, R, z, 0.03]], 8, colour, j, { cap: true, foot: true });
+  for (let k = 0; k < spokes; k++) { const c = Math.cos((k / spokes) * Math.PI * 2), s = Math.sin((k / spokes) * Math.PI * 2); m.pipe([[x, R + s * 0.035, z + c * 0.035, 0.0105], [x, R + s * (R - 0.025), z + c * (R - 0.025), 0.009]], 4, colour, j); }
+}
+
+/** The twelve-pounder close to: a smooth bronze barrel swelling at the muzzle, on two cheeks and a single trail, with fourteen-spoked wheels. */
+export function nearGun() {
+  const m = shaper(), K = JOINT.kick, paint = '#6f7a4c', dark = '#5f6a40', iron = '#3a3633';
+  for (const s of [-1, 1]) spoked(m, s * 0.29, 0, 0.36, 14, paint, K);
+  m.pipe([[-0.29, 0.36, 0, 0.026], [0.29, 0.36, 0, 0.026]], 6, iron, K).round([[0, 0.325, 0, 0.23, 0.045], [0, 0.4, 0, 0.23, 0.045]], 8, paint, K, { square: 0.2, cap: true, foot: true });
+  // The barrel, breech to muzzle, with the knob behind, the ring round the breech, and the trunnions it tips on.
+  m.pipe([[0, 0.548, 0.43, 0.012], [0, 0.548, 0.415, 0.03], [0, 0.549, 0.385, 0.03], [0, 0.55, 0.365, 0.018], [0, 0.551, 0.345, 0.05], [0, 0.552, 0.32, 0.084], [0, 0.553, 0.29, 0.088], [0, 0.554, 0.28, 0.08], [0, 0.562, 0.08, 0.077], [0, 0.573, -0.2, 0.066], [0, 0.586, -0.56, 0.055], [0, 0.589, -0.63, 0.058], [0, 0.591, -0.68, 0.07], [0, 0.592, -0.705, 0.066], [0, 0.592, -0.71, 0.04]], 14, BRASS, K);
+  m.pipe([[0, 0.592, -0.708, 0.041], [0, 0.592, -0.66, 0.036]], 12, BLACK, K, { cap: true }).pipe([[0, 0.592, -0.712, 0.02], [0, 0.592, -0.7125, 0.039]], 12, BLACK, K, { foot: true });
+  m.pipe([[-0.14, 0.555, 0, 0.026], [0.14, 0.555, 0, 0.026]], 8, BRASS, K, { cap: true, foot: true });
+  for (const s of [-1, 1]) m.skin([[0.1, 0.028], [0.132, 0.028]].map(([x]) => [[s * x, 0.4, -0.17], [s * x, 0.52, -0.15], [s * x, 0.56, -0.05], [s * x, 0.56, 0.06], [s * x, 0.47, 0.22], [s * x, 0.35, 0.42], [s * x, 0.27, 0.4], [s * x, 0.33, 0.1]]), paint, K, { cap: true, foot: true });
+  m.pipe([[0, 0.375, 0.04, 0.085, 0.06], [0, 0.29, 0.4, 0.08, 0.06], [0, 0.14, 0.86, 0.062, 0.055], [0, 0.05, 1.08, 0.055, 0.045]], 8, dark, K, { cap: true, foot: true });
+  m.pipe([[0, 0.36, 0.27, 0.016], [0, 0.48, 0.27, 0.016]], 6, iron, K).pipe([[0, 0.1, 1.05, 0.013], [0, 0.17, 1.36, 0.017]], 6, WOOD, K, { cap: true }); // elevating screw and handspike
+  m.pipe([[-0.055, 0.12, 0.98, 0.008], [-0.03, 0.17, 1.06, 0.008], [0.03, 0.17, 1.06, 0.008], [0.055, 0.12, 0.98, 0.008]], 4, iron, K);
+  m.round([[0.18, 0.2, 0.05, 0.045, 0.045], [0.18, 0.31, 0.05, 0.055, 0.055]], 10, '#3f4a3a', K, { cap: true, foot: true }).pipe([[0.13, 0.31, 0.05, 0.005], [0.18, 0.38, 0.03, 0.005], [0.23, 0.31, 0.05, 0.005]], 4, iron, K); // the sponge bucket
+  return m.v;
+}
+
+/** The limber behind it: two wheels, the ammunition chest with its lid, straps and handles, and the pole. */
+export function nearLimber() {
+  const m = shaper(), K = JOINT.kick, paint = '#6f7a4c', iron = '#3a3633', box = (x, y, z, w, h, d, c, q = 0.16) => m.round([[x, y - h / 2, z, w / 2, d / 2], [x, y + h / 2, z, w / 2, d / 2]], 8, c, K, { square: q, cap: true, foot: true });
+  for (const s of [-1, 1]) spoked(m, s * 0.29, 0, 0.36, 14, paint, K);
+  m.pipe([[-0.29, 0.36, 0, 0.026], [0.29, 0.36, 0, 0.026]], 6, iron, K); box(0, 0.4, 0, 0.46, 0.04, 0.4, paint);
+  box(0, 0.505, 0.01, 0.46, 0.17, 0.26, paint); box(0, 0.605, 0.01, 0.485, 0.035, 0.285, '#4f5a38'); box(0, 0.41, -0.3, 0.42, 0.025, 0.12, '#8a6a48');
+  for (const s of [-1, 1]) { box(s * 0.13, 0.55, 0.156, 0.026, 0.13, 0.012, iron); m.pipe([[s * 0.236, 0.52, -0.05, 0.007], [s * 0.262, 0.5, -0.02, 0.007], [s * 0.262, 0.5, 0.04, 0.007], [s * 0.236, 0.52, 0.07, 0.007]], 4, iron, K); }
+  m.pipe([[0, 0.39, 0.2, 0.024], [0, 0.4, -0.3, 0.024], [0, 0.54, -1.5, 0.018]], 6, WOOD, K, { cap: true, foot: true });
+  return m.v;
+}
+
+/** An army wagon or ambulance: a plank box on four spoked wheels, canvas stretched over five hoops and drawn in at the ends. */
+export function nearWagon() {
+  const m = shaper(), K = JOINT.kick, wood = '#7d8c96', iron = '#3a3633', canvas = '#f0e8d4', R = 0.27;
+  for (const s of [-1, 1]) for (const z of [-0.5, 0.5]) spoked(m, s * 0.35, z, R, 10, '#8a6a48', JOINT.wheel);
+  for (const z of [-0.5, 0.5]) m.pipe([[-0.34, R, z, 0.022], [0.34, R, z, 0.022]], 6, iron, K);
+  m.pipe([[0, 0.31, -0.62, 0.02], [0, 0.31, 0.6, 0.02]], 6, wood, K).pipe([[0, 0.33, -0.7, 0.02], [0, 0.5, -1.95, 0.016]], 6, '#7a5233', K, { cap: true }); // reach and pole
+  const box = (x, y, z, w, h, d, c) => m.round([[x, y - h / 2, z, w / 2, d / 2], [x, y + h / 2, z, w / 2, d / 2]], 8, c, K, { square: 0.16, cap: true, foot: true });
+  box(0, 0.4, 0, 0.6, 0.05, 1.5, wood); for (const s of [-1, 1]) { box(s * 0.285, 0.47, 0, 0.03, 0.075, 1.5, wood); box(s * 0.29, 0.553, 0, 0.03, 0.075, 1.52, wood); for (const z of [-0.7, -0.24, 0.24, 0.7]) box(s * 0.308, 0.5, z, 0.018, 0.22, 0.04, iron); }
+  box(0, 0.5, 0.74, 0.58, 0.18, 0.03, wood); box(0, 0.6, -0.66, 0.5, 0.03, 0.17, '#8a6a48'); box(0, 0.42, -0.86, 0.5, 0.03, 0.2, '#8a6a48'); // tailgate, seat, footboard
+  // The canvas: full on the hoops, slack between them, gathered to an oval at each end with the dark inside showing.
+  const hoop = (z, w, h, low) => Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.abs(c) ** 0.7 * w, s > 0 ? low + s ** 0.85 * h : low + s * 0.05, z]; });
+  const rings = [hoop(-0.62, 0.2, 0.33, 0.62), hoop(-0.6, 0.235, 0.385, 0.6)]; for (let i = 0; i < 9; i++) { const z = -0.54 + (i / 8) * 1.32, tight = i % 2 === 0; rings.push(hoop(z, tight ? 0.31 : 0.296, tight ? 0.475 : 0.452, 0.58)); }
+  rings.push(hoop(0.83, 0.24, 0.39, 0.6), hoop(0.85, 0.2, 0.33, 0.62)); m.skin(rings, canvas, K);
+  for (const [z, inside] of [[-0.615, 1], [0.845, -1]]) { const ring = hoop(z + inside * 0.012, 0.2, 0.33, 0.62), c = [0, 0.76, z + inside * 0.02]; for (let k = 0; k < 16; k++) m.tri(c, ring[k], ring[(k + 1) % 16], [0, 0, -inside], '#4c453d', K); }
   return m.v;
 }

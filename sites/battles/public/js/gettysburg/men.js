@@ -2,7 +2,7 @@
 // guns, limbers. Every part names the joint it hangs from and strokes.js swings it. A figure stands on y = 0 facing north (-z);
 // a man is 1 high to the crown of his head. Dress of 1863: Union in dark blue sack coats, sky-blue trousers and kepis;
 // Confederates in grey and butternut with slouch hats and a blanket roll worn across the body.
-import { nearMan, nearHorse } from './near.js';
+import { nearMan, nearHorse, nearDriver, nearWagon, nearGun, nearLimber } from './near.js';
 
 export const VERT = 10; // place, normal, colour, joint
 export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, musket: 10, cloth: 11, rod: 12, horse: 20, neck: 21, tail: 22, rider: 23, leg: 26, wheel: 34, kick: 35 };
@@ -173,15 +173,6 @@ function limber() {
   m.tube([[0, 0.4, -0.2, 0.02, 0.02], [0, 0.55, -1.5, 0.018, 0.018]], 3, WOOD, K, { along: 'z' });
   return m.v;
 }
-// A covered wagon or ambulance for the roads behind the lines.
-function wagon() {
-  const m = maker(), K = JOINT.kick;
-  for (const s of [-1, 1]) for (const z of [-0.5, 0.5]) wheel(m, s * 0.34, 0.27, '#6f5138', z, K);
-  m.tube([[0, 0.5, 0.75, 0.3, 0.13], [0, 0.5, -0.75, 0.3, 0.13]], 4, '#7f8f9c', K, { along: 'z', cap: true });
-  m.tube([[0, 0.72, 0.78, 0.3, 0.26], [0, 0.78, 0, 0.32, 0.34], [0, 0.72, -0.78, 0.3, 0.26]], 7, '#f2ead6', K, { along: 'z', cap: true });
-  return m.v;
-}
-
 /** Every model end to end in one list of numbers, and where each begins: { data, parts: { name: [first, count] } }. */
 export function buildModels() {
   const parts = {}, all = []; let n = 0;
@@ -194,7 +185,7 @@ export function buildModels() {
   // A cow is the horse's frame with the head carried low and a pale hide.
   const cow = horse('#e6dcc6'); for (let i = 0; i < cow.length; i += VERT) { if (cow[i + 9] === JOINT.neck) { cow[i + 1] = 0.8 + (cow[i + 1] - 0.8) * 0.25; cow[i + 2] *= 1.02; } if (cow[i + 9] === JOINT.horse && cow[i + 1] > 0.6) cow[i] *= 1.25; }
   add('cow', cow); add('townsman', nearMan(TOWN.man, 'town')); add('townswoman', nearMan(TOWN.woman, 'woman'));
-  add('horse', horse('#9c7248')); add('horse-near', nearHorse('#9c7248')); add('gun', gun()); add('limber', limber()); add('wagon', wagon());
+  add('horse', horse('#9c7248')); add('horse-near', nearHorse('#9c7248')); add('gun', gun()); add('limber', limber()); add('gun-near', nearGun()); add('limber-near', nearLimber()); add('wagon', nearWagon()); add('driver', nearDriver(DRESS.confederate)); add('confederate-hurt', nearMan(DRESS.confederate, 'hurt'));
   const data = new Float32Array(n * VERT); let at = 0;
   for (const v of all) { data.set(v, at); at += v.length; }
   return { data, parts };
