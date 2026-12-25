@@ -2,7 +2,7 @@
    (family.css); the card faces keep their printed colours and use the kit faces (no fonts of their own). */
 /* the five per-game variables (print.html does not load styles.css) */
 :root{--f-accent:#E39A01;--f-on-accent:#1B1A17;--f-display-font:"Geist",system-ui,sans-serif;--f-bg:#F4EFE6;--f-ink:#1B1A17}
-@media screen{body.f-std{background:var(--f-bg)}}
+@media screen{:root{--f-bg:#E7F3EA;--f-ink:#0A2618}body.f-std{background:var(--f-bg)}.f-std .f-header.f-header--game{background:#103F27}}
 @page{size:letter;margin:6mm 10mm}
 *{box-sizing:border-box}
 body{margin:0;font:400 11pt/1.4 var(--f-ui-font);color:#1F1B16;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}

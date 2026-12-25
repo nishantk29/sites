@@ -364,9 +364,10 @@ test('audit: Play again is host only', () => {
   const other = t.ids.find((id) => id !== t.host);
   assert.match(refused(t, other, { type: 'again' }), /host/i);
   assert.equal(t.room.phase, 'over'); must(act(t.room, t.host, { type: 'again' }, t.rng)); assert.equal(t.room.phase, 'lobby');
-  const fx = readFileSync(new URL('../public/js/fx.js', import.meta.url), 'utf8');
-  // "Play again" (same setup, new deal) appears only in the host's branch of the end overlay.
-  assert.ok(fx.includes('Waiting for the host') && (fx.match(/>Play again</g) || []).length === 1 && /v\.me\?\.host \? '<button[^']*data-o="restart">Play again</.test(fx));
+  const [app, fx] = ['app', 'fx'].map((f) => readFileSync(new URL(`../public/js/${f}.js`, import.meta.url), 'utf8'));
+  // "Play again" (same setup, new deal) appears only in the host's branch of the end screen, and no overlay offers it.
+  assert.ok(app.includes('Waiting for the host') && (app.match(/>Play again</g) || []).length === 1 && /v\.me\?\.host \? pinned\('<button[^']*data-a="restart">Play again</.test(app));
+  assert.doesNotMatch(fx, /Play again/);
 });
 
 test('audit: no undo past a secret look', () => {

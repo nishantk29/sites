@@ -4,7 +4,7 @@
 import { SETUP_STEPS, SEATINGS, SEATING_TEXT, SEATING_MODE, PRESETS, presetFits, presetRange, needsText, mixFor, setsLine, stepProblem, furthestStep,
   houseMatches, advancedSummary, playersLine, recommendedFor, DIFFICULTY } from './presets.js';
 import { setupComposition, houseEffects } from './steppers.js';
-import { ROLE_ART } from './art.js';
+import { ROLE_ART, seatedChamber, seatingArt } from './art.js';
 import { MAX_PLAYERS } from './rules.js';
 
 // The advanced switches (moved here from the old long setup screen). Same keys and words as before.
@@ -40,20 +40,21 @@ function dock(st, ctx, dealLabel) {
   return `<div class="gs-dock">${why}<button type="button" class="f-btn f-btn--primary gs-pri" data-a="${last ? 'start' : 'gsNext'}" ${prob ? 'aria-disabled="true" aria-describedby="gs-why"' : ''}>${ctx.esc(label)}</button></div>`;
 }
 
+// Every step is a picture on the field (lead) with its choices under it, or beside it on a laptop (body).
+const pane = (lead, body) => ({ lead, body });
+const medals = (n, { esc, art }) => `<ul class="gallery medals" aria-label="Roles">${mixFor(n).map((m) => `<li class="a-${m.id === 'reformer' ? 'reform' : 'cabal'}"><span class="medal">${art(ROLE_ART[m.id])}</span><b>${esc(m.label)}</b><small>×${m.count}</small></li>`).join('')}</ul>`;
+
 // The room code card and the player rows are the shared host/join/lobby views (rooms/views.js). app.js mounts them into the
 // slots below (they are DOM nodes); the status line uses the same words as every room game.
 function stepPlayers(st, ctx) {
   const { v, esc, ui, draft } = ctx; const n = ctx.n;
-  return `<h1 class="gs-h" tabindex="-1">Who’s playing?</h1>
-    <div class="rm rm-step">
-      <div class="rm-slot" data-slot="code"></div>
+  return pane(`<h1 class="gs-h" tabindex="-1">Who’s playing?</h1><div class="rm rm-step"><div class="rm-slot" data-slot="code"></div></div>`, `<div class="rm rm-step">
       <h2 class="rm-title">Players (${n} of ${MAX_PLAYERS})</h2>
       <div class="rm-slot" data-slot="players"></div>
       <p class="rm-status" id="gs-why" role="status">${esc(ctx.status)}</p>
       <div class="gs-add"><input data-i="seatName" maxlength="20" placeholder="Add a name" aria-label="Add a name" autocomplete="off" enterkeyhint="done" value="${esc(draft.seatName || '')}"><button type="button" class="f-btn f-btn--secondary gs-sec" data-a="addSeat">Add</button></div>
-      <p class="gs-callout">${ui('info')}Names are only kept for this room.</p>
-    </div>
-    <div class="rm rm-step"><div class="rm-slot" data-slot="leave"></div></div>`;
+      <p class="gs-callout">Names are only kept for this room.</p>
+      <div class="rm-slot" data-slot="leave"></div></div>`);
 }
 
 function stepRules(st, ctx) {
@@ -63,11 +64,10 @@ function stepRules(st, ctx) {
   const fits = presetFits(preset, n);
   const edited = !houseMatches(preset, ctx.v.house);
   const rows = comp.rows.map((r) => `<li class="gs-role a-${r.side}"><span class="gs-tok">${art(r.icon)}</span><span class="gs-rt"><b>${esc(r.label)}</b><small>${esc(r.blurb)}</small></span><b class="gs-ct">${r.count}</b></li>`).join('');
-  return `<h1 class="gs-h" tabindex="-1">Choose the table rules</h1><p class="gs-sub">For ${plural(n, 'member', 'members')}.</p>
-    <article class="gs-stock"><div class="gs-stock-top"><h2 class="gs-disp">${esc(preset.name)}</h2><span class="gs-diff">${esc(preset.difficulty)} ${pips(preset.difficulty)}</span></div>
-      <p>${esc(preset.vibe)}</p><p class="gs-small">${rec ? `Recommended for ${n}. ` : ''}${esc(setsLine(preset))}${edited ? '. Changed under Advanced.' : '.'}</p>${fits ? '' : `<p class="gs-small is-warn">${esc(needsText(preset, n))}</p>`}</article>
-    <button type="button" class="gs-link" data-a="gsPresets">Change preset ${ui('caret-down', 'gs-caret')}</button>
-    <section class="gs-block"><p class="gs-grp">Roles, fixed by table size</p><ul class="gs-roles">${rows}</ul></section>`;
+  return pane(`<h1 class="gs-h" tabindex="-1">Choose the table rules</h1>${medals(n, ctx)}
+    <div class="gs-stock"><h2 class="gs-disp">${esc(preset.name)}</h2><p>${esc(preset.vibe)}</p><p class="gs-small">${rec ? `Recommended for ${n}. ` : ''}${esc(preset.difficulty)}. ${esc(setsLine(preset))}${edited ? '. Changed under Advanced.' : '.'}</p>${fits ? '' : `<p class="gs-small is-warn">${esc(needsText(preset, n))}</p>`}</div>`,
+  `<button type="button" class="f-btn f-btn--secondary gs-change" data-a="gsPresets">Change preset</button>
+    <section class="gs-block"><p class="gs-grp">Roles for ${plural(n, 'player', 'players')}, fixed by table size</p><ul class="gs-roles">${rows}</ul></section>`);
 }
 
 function stepSeating(st, ctx) {
@@ -78,22 +78,19 @@ function stepSeating(st, ctx) {
   const opts = SEATINGS.map((k) => `<button type="button" class="gs-opt ${cur === k ? 'on' : ''}" role="radio" aria-checked="${cur === k}" data-a="gsSeat" data-v="${k}"><span class="gs-oico">${ui(icon[k])}</span><span class="gs-ot"><b>${SEATING_TEXT[k][0]}</b><span>${esc(k === 'mixed' && off ? dyn.mixed : SEATING_TEXT[k][1])}</span></span><i class="gs-radio" aria-hidden="true"></i></button>`).join('');
   const m = v.mode;
   const pieces = cur === 'mixed' ? `<div class="gs-pieces"><p class="gs-grp">For each piece, who handles it</p>${Object.entries(PIECE_TEXT).map(([k, t]) => `<div class="gs-piece"><span>${t}</span><span class="gs-seg" role="group" aria-label="${t}">${[['app', 'The app'], ['physical', 'The table']].map(([x, l]) => `<button type="button" data-a="piece" data-k="${k}" data-v="${x}" aria-pressed="${m[k] === x}">${l}</button>`).join('')}</span></div>`).join('')}</div>` : '';
-  return `<h1 class="gs-h" tabindex="-1">How is everyone playing?</h1><p class="gs-sub">${plural(ctx.n, 'member', 'members')}</p>
-    <div class="gs-opts" role="radiogroup" aria-label="Seating">${opts}</div>${pieces}
-    <p class="gs-note">Picked from who joined in step 1. Change it any time before you deal.</p>`;
+  return pane(`<h1 class="gs-h" tabindex="-1">How is everyone playing?</h1>${seatingArt(cur)}`, `<div class="gs-opts" role="radiogroup" aria-label="Seating">${opts}</div>${pieces}
+    <p class="gs-note">Picked from who joined in step 1. Change it any time before you deal.</p>`);
 }
 
 function stepDeal(st, ctx) {
   const { esc, ui, art, v, preset, n } = ctx;
   const edited = !houseMatches(preset, v.house);
   const sum = (k, val, go) => `<li class="gs-sum"><span class="gs-k">${k}</span><span class="gs-v">${val}</span><button type="button" class="gs-link" data-a="gsGo" data-i="${go}" aria-label="Edit ${k.toLowerCase()}">Edit</button></li>`;
-  const tokens = mixFor(n).map((m) => `<span class="gs-mini a-${m.id === 'reformer' ? 'reform' : 'cabal'}"><span class="gs-tok s" title="${esc(m.label)}">${art(ROLE_ART[m.id])}</span><small>×${m.count}</small></span>`).join('');
   const seatingName = `${SEATING_TEXT[ctx.seating][0]}, ${ctx.modeNames[SEATING_MODE[ctx.seating]]}`;
-  return `<h1 class="gs-h" tabindex="-1">Ready to deal?</h1><p class="gs-sub">Room ${esc(v.code)}</p>
-    <ul class="gs-sums">${sum('Members', esc(playersLine(v.players)), 0)}${sum('Table rules', `${esc(preset.name)}${edited ? ' <small>edited</small>' : ''}`, 1)}${sum('Seating', esc(seatingName), 2)}</ul>
-    <div class="gs-rolesrow"><p class="gs-grp">Roles in this game</p><div class="gs-minis">${tokens}</div><button type="button" class="gs-link" data-a="roles">See the roles</button></div>
+  return pane(`${seatedChamber(v.players.filter((p) => !p.watch).map((p) => esc(p.name)), `<h1 class="gs-h" tabindex="-1">Ready to deal?</h1><p class="gs-sub">Room ${esc(v.code)}</p>`)}`, `<ul class="gs-sums">${sum('Members', esc(playersLine(v.players)), 0)}${sum('Table rules', `${esc(preset.name)}${edited ? ' <small>edited</small>' : ''}`, 1)}${sum('Seating', esc(seatingName), 2)}</ul>
+    <button type="button" class="f-btn f-btn--secondary" data-a="roles">See the roles</button>
     <section class="gs-adv"><button type="button" class="gs-advbtn" data-a="gsAdv" aria-expanded="${st.adv}" aria-controls="gs-adv-body">${ui('caret-down', `gs-caret ${st.adv ? 'open' : ''}`)}<b>Advanced</b><span>${esc(advancedSummary(v.house))}</span></button>
-      <div id="gs-adv-body" class="gs-advbody" ${st.adv ? '' : 'hidden'}>${st.adv ? advanced(ctx) : ''}</div></section>`;
+      <div id="gs-adv-body" class="gs-advbody" ${st.adv ? '' : 'hidden'}>${st.adv ? advanced(ctx) : ''}</div></section>`);
 }
 
 function advanced(ctx) {
@@ -114,9 +111,7 @@ export function setupScreen(ctx) {
   const { st, v } = ctx;
   const body = [stepPlayers, stepRules, stepSeating, stepDeal][st.step](st, ctx);
   const dealLabel = v.mode.roles === 'app' ? `Deal ${ctx.n} roles` : 'Start game';
-  // The step's title (and its subtitle) lead; the rest sits beside it on wide screens (setup.css). One column on phones.
-  const [, lead = '', rest = body] = body.match(/^\s*(<h1[\s\S]*?<\/h1>(?:<p class="gs-sub">[\s\S]*?<\/p>)?)([\s\S]*)$/) || [];
-  return `<section class="gs" data-step="${st.step}" aria-label="Setup">${topBar(st, ctx)}<div class="gs-slide" data-slide="${st.step}"><div class="gs-lead">${lead}</div><div class="gs-body">${rest}</div></div>${dock(st, ctx, dealLabel)}</section>`;
+  return `<section class="gs" data-step="${st.step}" aria-label="Setup">${topBar(st, ctx)}<div class="gs-slide" data-slide="${st.step}"><div class="gs-lead field">${body.lead}</div><div class="gs-body rest">${body.body}</div></div>${dock(st, ctx, dealLabel)}</section>`;
 }
 
 // A card on the Presets page: one tap target. Out-of-range cards stay in the list, dimmed.
@@ -133,10 +128,9 @@ function presetCard(p, ctx, { cur, rec }) {
 export function presetsPage(ctx) {
   const { st, n, saved, preset } = ctx; const rec = recommendedFor(n); const builtIn = PRESETS.filter((p) => p.id !== rec.id);
   const group = (title, list, o = {}) => list.length ? `<section class="gs-block"><h2 class="gs-grp">${title}</h2><ul class="gs-prelist">${list.map((p) => presetCard(p, ctx, { cur: p.id === st.presetId, rec: o.rec && p.id === rec.id })).join('')}</ul></section>` : '';
-  return `<section class="gs gs-page" aria-label="Presets"><div class="gs-top"><button type="button" class="f-btn f-btn--secondary gs-back" data-a="gsPresetsBack">${ctx.ui('back')}Back</button><span class="gs-sp"></span></div>
-    <h1 class="gs-h" tabindex="-1">Presets</h1><p class="gs-sub">${plural(n, 'player', 'players')}. Tap one to see what it sets.</p>
-    ${group(`Recommended for ${n}`, [rec], { rec: true })}${group('Built in', builtIn)}${group('Saved on this phone', saved)}
-    <p class="gs-callout">${ctx.ui('info')}Saved presets stay on this phone only.</p>
+  return `<section class="gs gs-page" aria-label="Presets"><div class="gs-top"><button type="button" class="f-btn f-btn--secondary gs-back" data-a="gsPresetsBack">${ctx.ui('back')}Back</button><span class="gs-sp"></span></div><div class="gs-slide"><div class="gs-lead field"><h1 class="gs-h" tabindex="-1">Presets</h1><p class="gs-sub">${plural(n, 'player', 'players')}. Tap one to see what it sets.</p>${medals(n, ctx)}</div>
+    <div class="gs-body rest">${group(`Recommended for ${n}`, [rec], { rec: true })}${group('Built in', builtIn)}${group('Saved on this phone', saved)}
+    <p class="gs-callout">Saved presets stay on this phone only.</p></div></div>
     <div class="gs-dock"><button type="button" class="f-btn f-btn--primary gs-pri" data-a="gsPresetsBack">Use ${ctx.esc(preset.name)}</button></div></section>`;
 }
 
