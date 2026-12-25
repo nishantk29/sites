@@ -61,3 +61,15 @@ export function trails(army, duration) {
   }
   return out.sort((a, b) => a.t - b.t);
 }
+
+// The mule roads between the town and the passes, as lines of worn ground: [x, z, angle].
+export function paths() {
+  const P = PLACES, out = [];
+  const roads = [[P.adwa, [-44, 10], P.endaKidaneMeret, [-6, 27], P.kidaneMeretPass, [34, 16], P.gundapta, [74, 10]],
+    [P.adwa, [-48, -22], P.mariamShavitu, [0, -30], P.rebbiArienni, P.gundapta], [[-48, -22], [-41, -44], [-30, -70]]];
+  for (const road of roads) for (let i = 0; i < road.length - 1; i++) {
+    const [ax, az] = road[i], [bx, bz] = road[i + 1], n = Math.ceil(Math.hypot(bx - ax, bz - az) / 2.6);
+    for (let k = 0; k < n; k++) { const u = (k + 0.5) / n; out.push([ax + (bx - ax) * u + Math.sin(k * 1.7 + i) * 0.5, az + (bz - az) * u + Math.cos(k * 1.3) * 0.5, Math.atan2(-(bx - ax), bz - az)]); }
+  }
+  return out;
+}

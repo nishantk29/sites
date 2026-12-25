@@ -13,7 +13,7 @@ const PEAKS = [
 ];
 const BANDS = [EARTH, GREEN, YELLOW, BLUE, EARTH, GREEN, '#5b3a7a', YELLOW, BLUE];
 
-export function paintProps(c, { at, poly, path, oval, stick, fill, line, face, horse, X }) {
+export function paintProps(c, { at, poly, path, oval, stick, fill, line, face, eye, horse, X }) {
   // The candelabra tree (a euphorbia): arms that turn upwards from one trunk.
   at('euphorbia', () => {
     stick([X, 182], [X, 132], WOOD, 7);
@@ -61,7 +61,7 @@ export function paintProps(c, { at, poly, path, oval, stick, fill, line, face, h
   at('track', () => {
     for (let k = 0; k < 26; k++) {
       const x = 14 + ((k * 53) % 100), y = 12 + ((k * 89) % 168);
-      c.beginPath(); c.ellipse(x, y, 5.5, 2.8, (k % 5) * 0.3 - 0.6, 0, Math.PI * 2); c.fillStyle = 'rgba(96, 58, 26, 0.55)'; c.fill();
+      c.beginPath(); c.ellipse(x, y, 5.5, 2.8, (k % 5) * 0.3 - 0.6, 0, Math.PI * 2); c.fillStyle = 'rgba(84, 46, 20, 0.8)'; c.fill();
     }
   });
   at('dust', () => {
@@ -90,5 +90,17 @@ export function paintProps(c, { at, poly, path, oval, stick, fill, line, face, h
     trace(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke();
     c.restore();
   });
-  void path; void oval;
+  // The moon and the sun with faces, as they look down from the corners of the old paintings.
+  const brow = (y) => { c.beginPath(); c.moveTo(X - 22, y - 9); c.quadraticCurveTo(X - 11, y - 16, X - 2, y - 7); c.lineTo(X - 2, y + 16); c.lineTo(X + 4, y + 17); c.moveTo(X + 22, y - 9); c.quadraticCurveTo(X + 11, y - 16, X + 2, y - 8); line(2.6); path([[X - 8, y + 26], [X + 8, y + 26]], 2.6); };
+  at('moon', () => {
+    oval(X, 96, 52, 52, WHITE, 4);
+    c.beginPath(); c.arc(X, 96, 50, -1.2, 1.2); c.quadraticCurveTo(X + 14, 96, X + 18, 50); c.closePath(); c.fillStyle = '#b9c4dc'; c.fill();
+    eye(X - 13, 92, 1.7); eye(X + 13, 92, 1.7); brow(92);
+  });
+  at('sun', () => {
+    const rays = [];
+    for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2, r = k % 2 ? 40 : 60; rays.push([X + Math.cos(a) * r, 96 + Math.sin(a) * r]); }
+    poly(rays, RED, 3); oval(X, 96, 38, 38, YELLOW, 3.4);
+    eye(X - 12, 92, 1.5); eye(X + 12, 92, 1.5); brow(92);
+  });
 }

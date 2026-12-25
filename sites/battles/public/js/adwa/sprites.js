@@ -18,7 +18,7 @@ const NAMES = [
   ...POSED.flatMap((name) => POSES.map((pose) => name + pose)),
   'horse0', 'horse0_s', 'horse1', 'horse1_s', 'horse2', 'horse2_s', 'officer', 'tricolore', 'menelik', 'taytu', 'priest', 'tabot',
   'gun', 'smoke', 'dust', 'flash', 'hut', 'church', 'tent', 'redTent', 'tree', 'tree2', 'euphorbia', 'fire', 'woman', 'mule',
-  'zebu', 'bird', 'track',
+  'zebu', 'bird', 'track', 'moon', 'sun',
 ];
 // Three rows of cells above the lunette and the captions, three below them, and the tall mountains at the foot.
 const slot = (i) => [(i % 16) * CELL.w, Math.floor(i / 16) < 3 ? Math.floor(i / 16) * CELL.h : 960 + (Math.floor(i / 16) - 3) * CELL.h];
@@ -328,7 +328,7 @@ export function paintSheet(canvas, captions, font) {
     for (const [x, y] of [[-12, 70], [10, 62], [4, 92], [-8, 102], [14, 84]]) oval(X + x, y, 4, 5, '#4f9a5f', 0);
   });
 
-  paintProps(c, { at, poly, path, oval, stick, fill, line, face, horse, X });
+  paintProps(c, { at, poly, path, oval, stick, fill, line, face, eye, horse, X });
 
   // --- Saint George, as he rides at the top of the Adwa paintings (the battle fell on his feast day) -----------
   c.save(); c.translate(LUNETTE.x, LUNETTE.y);
