@@ -25,12 +25,12 @@ Plain HTML, CSS and ES modules. No framework and no bundler.
 
 ## Other languages
 
-Gettysburg has draft translations. `public/` holds English only; a deploy builds `dist/` (public plus the translated pages) and serves that. Each translated page says no native speaker has read it.
+Gettysburg and Ayacucho have draft translations. `public/` holds English only; a deploy builds `dist/` (public plus the translated pages) and serves that. Each translated page says no native speaker has read it.
 
 - `i18n/languages.json`: the 50 languages, from Unicode CLDR 49 by estimated speakers, one entry per written form (the spoken Arabics share `ar`).
 - `i18n/<battle>/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count; `node scripts/i18n-build.mjs <folder>` warns too.
 - `node scripts/i18n-strings.mjs gettysburg` lists a page's English strings.
-- `node scripts/i18n-build.mjs <folder>` writes a copy of the site with `/<code>/gettysburg/` pages, a language switcher and search-engine tags.
+- `node scripts/i18n-build.mjs <folder>` writes a copy of the site with `/<code>/<battle>/` pages, a language switcher and search-engine tags.
 - Adding a language is data only: one JSON file (and its row, if it is not one of the 50). Read a sample back against the English before using it.
 - Fonts: the battle's own faces wherever they cover the script. Arabic, Devanagari and Chinese get Noto (serif for reading text, sans for controls) joined to the same family names for those letters only, so weights and digits match English and only the script on screen downloads. After changing a translation, `python3 scripts/i18n-fonts.py <download folder>` (needs `fonttools` and `brotli`) rebuilds `i18n/client/fonts/`.
 - Not translated on purpose: titles of sources, and the names lettered into the painted ground.
