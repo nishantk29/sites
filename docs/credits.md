@@ -181,6 +181,20 @@ Reused code, fonts and data:
 
 An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces.
 
+## Front Room
+
+`games/front-room`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- None.
+
+The names, rules, prompts, drawings and code were made for this pack.
+
 ## Gin Rummy
 
 `games/gin-rummy`

@@ -294,6 +294,13 @@
    "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces."
   },
   {
+   "app": "games/front-room",
+   "title": "Front Room",
+   "inspiredBy": [],
+   "reusedCode": [],
+   "note": "The names, rules, prompts, drawings and code were made for this pack."
+  },
+  {
    "app": "games/gin-rummy",
    "title": "Gin Rummy",
    "inspiredBy": [
