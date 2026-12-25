@@ -21,7 +21,8 @@ const THEMES = {
 const SKINS = { orange: [[255, 122, 26], [22, 44, 30]], red: [[214, 18, 38], [255, 255, 255]] };
 const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-export function createScene(canvas) {
+/** `turf` draws a patch of pitch and goal that ends softly all round, for a page that is not the pitch. */
+export function createScene(canvas, { turf = false } = {}) {
   const g = canvas.getContext('2d'), back = document.createElement('canvas'), ball = document.createElement('canvas');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let W = 0, H = 0, dpr = 1, F = 0, hx = 0, hy = 0, x = 0, spin = 0, frame = 0, skin = 'orange', theme = 'light', grab = null;
@@ -42,7 +43,7 @@ export function createScene(canvas) {
     let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     c.clearRect(0, 0, W, H);
     c.fillStyle = rgb(T.grass); c.fillRect(0, 0, W, H);
-    c.fillStyle = T.far; c.fillRect(0, 0, W, hy + F * HEIGHT / 34);
+    if (turf) c.clearRect(0, 0, W, hy + F * HEIGHT / 34); else { c.fillStyle = T.far; c.fillRect(0, 0, W, hy + F * HEIGHT / 34); }
     const quad = (pts, fill) => { c.beginPath(); pts.forEach((p, i) => { const [a, b] = at(...p); if (i) c.lineTo(a, b); else c.moveTo(a, b); }); c.closePath(); c.fillStyle = fill; c.fill(); };
     for (let i = 0; i < 14; i++) quad([[-0.95 - i * 2.2, 0, 0.4], [-0.95 - i * 2.2, 0, 34], [-2.05 - i * 2.2, 0, 34], [-2.05 - i * 2.2, 0, 0.4]], rgb(T.stripe));
     // the grass, blade by blade, small in the distance and larger at our feet
@@ -65,9 +66,17 @@ export function createScene(canvas) {
     for (let z = 1.5; z < far; z += 0.17 * Math.max(1, z / 2.4)) seg([slope(0), 0, z], [slope(top), top, z], thin, T.net);
     const post = (F * 0.12) / far, [px, py] = at(0, 0, far), [, pt] = at(0, top, far);
     c.fillStyle = T.post[1]; c.fillRect(px - post / 2, pt, post, py - pt); c.fillStyle = T.post[0]; c.fillRect(px - post / 2, pt, post * 0.62, py - pt);
+    if (turf) { soften(c); return; }
     // melt into the flat green of the page on the left and at the bottom
     const fade = (x0, y0, x1, y1, w, h, ox = 0, oy = 0) => { const l = c.createLinearGradient(x0, y0, x1, y1); l.addColorStop(0, rgb(T.grass, 1)); l.addColorStop(1, rgb(T.grass, 0)); c.fillStyle = l; c.fillRect(ox, oy, w, h); };
     fade(0, H, 0, H * 0.86, W, H * 0.14, 0, H * 0.86);
+  }
+  // keeps what is near the middle and lets the rest go, a little at a time
+  function soften(c) {
+    c.save(); c.globalCompositeOperation = 'destination-in'; c.translate(W * 0.5, H * 0.5); c.scale(W * 0.5, H * 0.5);
+    const m = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (const [k, a] of [[0, 1], [0.6, 1], [0.72, 0.82], [0.84, 0.42], [0.94, 0.1], [1, 0]]) m.addColorStop(k, `rgba(0,0,0,${a})`);
+    c.fillStyle = m; c.fillRect(-1, -1, 2, 2); c.restore();
   }
   function drawBall(px) {
     const n = Math.max(8, Math.ceil(px * 2)), img = g.createImageData(n, n), d = img.data, [skinA, skinB] = SKINS[skin], T = THEMES[theme], r = n / 2 - 1, ca = Math.cos(spin), sa = Math.sin(spin), ct = Math.cos(0.5), st = Math.sin(0.5);
@@ -89,11 +98,13 @@ export function createScene(canvas) {
   function draw() {
     if (!W) return;
     const [cx, cy] = at(x, R, NEAR), r = (R * F) / NEAR, [sx, sy] = at(x + 0.035, 0, NEAR - 0.01);
+    if (turf) g.clearRect(0, 0, W, H);
     g.drawImage(back, 0, 0);
+    if (turf) g.globalAlpha = Math.max(0, Math.min(1, (cx - r) / (W * 0.16))); // it comes out of nothing, as the grass does
     for (const [k, a] of [[1.5, 0.22], [1.05, 0.42]]) { // soft shadow, then the darker touch under the ball
       g.save(); g.translate(sx, sy); g.scale(1, 0.34); const s = g.createRadialGradient(0, 0, 0, 0, 0, r * k); s.addColorStop(0, `rgba(3,20,10,${a * 1.7})`); s.addColorStop(0.55, `rgba(3,20,10,${a})`); s.addColorStop(1, 'rgba(3,20,10,0)'); g.fillStyle = s; g.fillRect(-r * 2, -r * 2, r * 4, r * 4); g.restore();
     }
-    drawBall(r); g.drawImage(ball, cx - ball.width / 2, cy - ball.height / 2);
+    drawBall(r); g.drawImage(ball, cx - ball.width / 2, cy - ball.height / 2); g.globalAlpha = 1;
   }
   // a narrow screen shows less of the pitch, so a ball at rest stays inside the picture
   const inside = (v) => { const r = (R * F) / NEAR; return v < -1 ? v : Math.max(((r + 10 * dpr - hx) * NEAR) / F, Math.min(((W - r - 10 * dpr - hx) * NEAR) / F, v)); };

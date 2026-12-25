@@ -18,7 +18,7 @@ const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed
 const still = (s, kind, alt) => {
   const own = shows(s);
   const print = own?.light.endsWith('.webp');
-  return `<img class="${kind}${print ? ' print' : ''}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="960" height="640"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
+  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="720" height="480"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const url = (h) => `https://${h}.hatethespurs.com/`;
@@ -30,22 +30,22 @@ const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { 
 const FACTS = {
   receipts() {
     const count = (dir) => fs.readdirSync(`../../sites/promise-tracker/data/guide/${dir}`).filter((f) => f.endsWith('.json')).length;
-    return `${count('policies')} plans and ${count('parts')} parts of government, each with its sources`;
+    return `New York City only: ${count('policies')} plans and ${count('parts')} parts of government`;
   },
-  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
+  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations in New York City, Long Island and New Jersey`,
   // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
   manuals: () => 'Official manuals, sorted by brand',
   phonehelp() {
     const js = fs.readFileSync('../../sites/phone-help/public/js/fixes.js', 'utf8').split('export const FIXES = {')[1].split('\n};')[0];
-    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages`;
+    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages, some just for India and the Emirates`;
   },
   power() {
     const parts = [...fs.readFileSync('../../sites/power/public/index.html', 'utf8').matchAll(/class="part"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1].toLowerCase());
-    return parts.length > 1 ? `${parts.length} parts, from ${parts[0]} to ${parts.at(-1)}` : '';
+    return parts.length > 1 ? `The United States grid, from ${parts[0]} to ${parts.at(-1)}` : '';
   },
   battles() {
     const ready = BATTLES.filter((b) => b.ready);
-    return `${ready.length} battles, from ${ready[0].year} to ${ready.at(-1).year}`;
+    return `${ready.length} battles, from ${ready[0].place} in ${ready[0].year} to the ${ready.at(-1).place} in ${ready.at(-1).year}`;
   },
   gamenight() {
     // Games on the Game Night shelf: listed (visible) entries of kind "game".

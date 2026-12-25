@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { canvasTexture, mesh, clamp, smooth } from './kit.js';
 
-const W = 2.5, H = 2.5, ROUND = 0.34, ROWS = 96;
+const H = 2.5, ROWS = 96;
 // Four sheets of land, each cut back further from the water than the one below, in the site's own colours.
 const LAND = [['#d98a12', 0], ['#ff9f0f', 0.05], ['#ffb524', 0.15], ['#ffc933', 0.29]], THICK = 0.085;
 const GATES = [0.17, 0.35, 0.53, 0.7]; // how far down the river each pair stands
@@ -13,21 +13,29 @@ const middle = (v) => Math.sin(v * 6.1 + 2.5) * 0.4 * (1 - v * 0.35) - 0.02;
 const half = (v) => 0.23 + smooth((v - 0.72) / 0.3) * 0.32;
 const row = (k) => (1 - Math.cos(Math.PI * k / ROWS)) / 2; // closer together at both ends, where the corners are round
 const height = (v) => H / 2 - v * H;
-// How far out the block reaches at this height, with its rounded corners.
-const reach = (v) => {
-  const past = Math.max(0, Math.abs(height(v)) - (H / 2 - ROUND));
-  return W / 2 - ROUND + Math.sqrt(Math.max(0, ROUND ** 2 - past ** 2));
+// Where the land ends on one side (-1 left, 1 right): a coast that follows the river, never a straight edge or a square corner.
+const coast = (side, v) => {
+  const along = Math.abs(v * 2 - 1), wide = 1.2 * Math.sqrt(Math.max(0, 1 - along ** 2.4));
+  return middle(v) * (0.35 + 0.65 * along ** 3) + side * wide * (1 + 0.07 * Math.sin(v * 11 + side * 1.7) + 0.035 * Math.sin(v * 23 + side));
 };
 
-function bank(side, wide) {
-  const s = new THREE.Shape(), inner = [], outer = [];
-  for (let k = 0; k <= ROWS; k++) {
-    const v = row(k), back = wide * (1 - 0.5 * smooth((v - 0.7) / 0.3)), edge = Math.min(reach(v) - 0.03, side * middle(v) + half(v) + back + Math.sin(v * 9 + side + wide * 14) * back * 0.22);
-    inner.push([side * edge, height(v)]); outer.push([side * reach(v), height(v)]);
-  }
-  [...inner, ...outer.reverse()].forEach(([x, y], k) => s[k ? 'lineTo' : 'moveTo'](x, y));
+function outline(points) {
+  const s = new THREE.Shape();
+  points.forEach(([x, y], k) => s[k ? 'lineTo' : 'moveTo'](x, y));
   s.closePath();
   return s;
+}
+
+// One sheet of land on one side: set back from the water by `wide` and from the coast by `inset`.
+function bank(side, wide, inset) {
+  const inner = [], outer = [];
+  for (let k = 0; k <= ROWS; k++) {
+    const v = row(k), back = wide * (1 - 0.5 * smooth((v - 0.7) / 0.3)), shore = side * coast(side, v) - inset;
+    const edge = side * middle(v) + half(v) + back + Math.sin(v * 9 + side + wide * 14) * back * 0.22;
+    if (shore - edge < 0.05) continue; // no room left here between the water and the coast
+    inner.push([side * edge, height(v)]); outer.push([side * shore, height(v)]);
+  }
+  return outline([...inner, ...outer.reverse()]);
 }
 
 // Long strokes of light and deep blue running with the water, as on the site.
@@ -47,7 +55,7 @@ function river() {
   const across = 10; // enough columns that the strokes bend smoothly where the water spreads
   for (let k = 0; k <= ROWS; k++) for (let j = 0; j <= across; j++) {
     const v = row(k), u = j / across, x = middle(v) + (u * 2 - 1) * (half(v) + 0.03);
-    pos.push(Math.max(-reach(v), Math.min(reach(v), x)), height(v), 0); uv.push(u, 1 - v);
+    pos.push(Math.max(coast(-1, v), Math.min(coast(1, v), x)), height(v), 0); uv.push(u, 1 - v);
   }
   for (let k = 0; k < ROWS; k++) for (let j = 0; j < across; j++) { const a = k * (across + 1) + j, b = a + across + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -62,13 +70,13 @@ export function gates() {
     const mat = new THREE.MeshPhysicalMaterial({ color: colour, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 });
     const cut = { depth: THICK - bevel, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelOffset: -bevel, bevelSegments: 4 };
     if (!i) { // the bed is one whole block, with nothing cut out of it
-      const s = new THREE.Shape(), left = [], right = [];
-      for (let k = 0; k <= ROWS; k++) { const v = row(k); left.push([-reach(v), height(v)]); right.push([reach(v), height(v)]); }
-      [...left, ...right.reverse()].forEach(([x, y], k) => s[k ? 'lineTo' : 'moveTo'](x, y));
+      const left = [], right = [];
+      for (let k = 0; k <= ROWS; k++) { const v = row(k); left.push([coast(-1, v), height(v)]); right.push([coast(1, v), height(v)]); }
+      const s = outline([...left, ...right.reverse().slice(1, -1)]);
       relief.add(mesh(new THREE.ExtrudeGeometry(s, { ...cut, depth: THICK * 2 }), mat, 0, 0, -THICK));
       return;
     }
-    for (const side of [-1, 1]) relief.add(mesh(new THREE.ExtrudeGeometry(bank(side, back), cut), mat, 0, 0, i * THICK));
+    for (const side of [-1, 1]) relief.add(mesh(new THREE.ExtrudeGeometry(bank(side, back, i * 0.05), cut), mat, 0, 0, i * THICK));
   });
   const water = river(); water.position.z = THICK + 0.05; water.receiveShadow = true; relief.add(water);
 

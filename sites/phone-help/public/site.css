@@ -1,4 +1,4 @@
-/* Phone Help. The yellow and black of the old street telephone booths, drawings made with a brush pen, and a red pen that
+/* Phone Help. Open sky blue, drawings made with a brush pen, and a red pen that
    rings the thing to press. Very large targets and one thing per screen.
    One typeface in every language: Noto Sans, cut per script, so a page only loads the script it shows. */
 @font-face{font-family:"Phone Help";src:url(fonts/noto-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+2122}
@@ -21,7 +21,7 @@
 /* Arabic has its own name: browsers only join files under one name when their weights match, and Arabic ships as two. */
 :root:lang(ur){--font:"Phone Help","Phone Help Urdu","Phone Help Arabic",system-ui,sans-serif}/* Urdu letters that Arabic does not have */
 :root:lang(bn){--font:"Phone Help Bengali","Phone Help",system-ui,sans-serif}/* its own name, so that its full stop does not load the Hindi file */
-:root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#10161c;--ground:#86cdf9;--sheet:#fff;--words:#10161c;--soft:#2c4353;--go:#10161c;--on-go:#fff;
+:root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#10161c;--ground:#94d5fb;--sheet:#fff;--words:#10161c;--soft:#2c4353;--go:#10161c;--on-go:#fff;
   --pen:#10161c;--paper:#fff;--pop:#ffd21f;--shell:#10161c;--mark:#d8261c;--good:#0b7a3b;--gold:#e0a526;--trick:#d8261c;--strip:#10161c;--on-strip:#fff;
   --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--strip:#8fd2fb;--on-strip:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}}
@@ -39,7 +39,7 @@ h1,h2,p{margin:0}
 body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:17px}
 :focus-visible{outline:4px solid var(--words);outline-offset:3px}
-.wrap{width:min(76rem - 32px,100% - 2 * var(--margin));margin-inline:auto}
+.wrap{width:min(var(--frame) - 32px,100% - 2 * var(--margin));margin-inline:auto}
 
 /* Front page */
 .top{padding-block:var(--s4) 0}.top.topic{padding-block-end:var(--s5)}
@@ -67,7 +67,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .tell{font-size:20px;line-height:1.4;font-weight:700}
 
 /* Lists of problems: drawings straight on the page, with no tile behind them. */
-.set{scroll-margin-top:var(--bar-h)}.set h2{box-sizing:border-box;width:100%;margin:0 0 var(--s6);padding:var(--s3) max(var(--margin),(100% - 76rem) / 2 + 16px);background:var(--strip);color:var(--on-strip);font-size:clamp(26px,6.6vw,38px);line-height:var(--tall);font-weight:800;letter-spacing:-.015em;outline:0}
+.set{scroll-margin-top:var(--bar-h)}.set h2{box-sizing:border-box;width:100%;margin:0 0 var(--s6);padding:var(--s3) max(var(--margin),(100% - var(--frame)) / 2 + var(--s4));background:var(--strip);color:var(--on-strip);font-size:clamp(26px,6.6vw,38px);line-height:var(--tall);font-weight:800;letter-spacing:-.015em;outline:0}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s5);padding-block-end:var(--s6)}
 .pic,.subject{color:inherit;text-decoration:none}
 .pic{display:flex;flex-direction:column;gap:var(--s3)}
