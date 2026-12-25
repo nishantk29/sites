@@ -160,6 +160,9 @@ test('at every size every name fits its own column, and the pick button is on th
 
 test('every mark at the foot is on the screen and can be tapped, on the narrowest phone too', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
+  await page.evaluate(() => document.documentElement.classList.add('has-stage')); // the layout with the 3D scene, whether or not this browser draws it
+  // the 3D canvas takes a moment to follow the new width
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { message: 'no sideways scroll' }).toBeLessThanOrEqual(0);
   await page.evaluate(() => document.getElementById('power').scrollIntoView({ behavior: 'instant' }));
   for (const s of SITES) {
     await expect(page.locator(`.tick--${s.host}`)).toBeInViewport({ ratio: 1 });

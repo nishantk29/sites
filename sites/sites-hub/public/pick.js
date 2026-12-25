@@ -25,7 +25,7 @@ const seen = new IntersectionObserver((entries) => {
     if (!e.isIntersecting) continue;
     const i = sites.indexOf(e.target);
     ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-    where.className = `where jump--${e.target.dataset.site}`;
+    where.className = `where jump--${e.target.id}`;
     count.textContent = `${i + 1} of ${sites.length}`;
   }
 }, { rootMargin: '-50% 0px -50% 0px' });

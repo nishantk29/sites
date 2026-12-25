@@ -113,7 +113,7 @@ export function placeArt(sites, dir = path.join(HUB, 'public/art/cards')) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const put = (from, name) => { const file = `${name}${path.extname(from)}`; fs.copyFileSync(from, path.join(dir, file)); return `/art/cards/${file}`; };
-  const move = (files, host) => { fs.mkdirSync(path.join(dir, host)); for (const f of files) fs.copyFileSync(f, path.join(dir, host, path.basename(f))); return `/art/cards/${host}/${path.basename(files[0])}`; };
+  const move = (files, host) => { fs.mkdirSync(path.join(dir, host)); files.forEach((f, i) => fs.copyFileSync(f, path.join(dir, host, i ? path.basename(f) : 'card.js'))); return `/art/cards/${host}/card.js`; };
   return new Map(sites.filter((s) => s.art).map((s) => [s.host, {
     light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && move(s.art.motion, s.host),
   }]));

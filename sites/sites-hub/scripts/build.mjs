@@ -116,13 +116,15 @@ const ART = {
 };
 const section = (s, i) => {
   const f = fact(s);
-  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name" data-thing="${s.thing ?? 'panel'}"${shows(s) ? ` data-art="${shows(s).light}"${shows(s).dark ? ` data-art-dark="${shows(s).dark}"` : ''}${shows(s).motion ? ` data-motion="${shows(s).motion}"` : ''}` : ''}>
-  ${still(s, 'site__art', shows(s) ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
-  <div class="site__words">
-    <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
-    <p class="site__desc">${esc(s.desc)}</p>
-    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}<a class="go" href="${url(s.host)}">Open ${esc(s.name)}</a>
-  </div>
+  // data-art says what the site's own art comes with: a dark picture, a moving one, or neither. The stage finds them beside the picture.
+  const own = shows(s), art = own ? ` data-art="${[own.dark && 'dark', own.motion && 'moves'].filter(Boolean).join(' ')}"` : '';
+  return `<section class="site site--${s.host}" id="${s.host}" aria-labelledby="${s.host}-name"${s.thing ? ` data-thing="${s.thing}"` : ''}${art}>
+${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
+<div class="site__words">
+<h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
+<p class="site__desc">${esc(s.desc)}</p>
+${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s.host)}">Open ${esc(s.name)}</a>
+</div>
 </section>`;
 };
 // The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.

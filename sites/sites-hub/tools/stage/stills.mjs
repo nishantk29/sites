@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 const page = fs.readFileSync(at('../../public/index.html'), 'utf8');
-const sections = [...page.matchAll(/<section [^>]*data-site="([a-z]+)"[^>]*>/g)];
+const sections = [...page.matchAll(/<section class="site [^>]*id="([a-z]+)"[^>]*>/g)];
 const bundle = await build({ entryPoints: [at('./src/still.js')], bundle: true, format: 'iife', write: false, nodePaths: [at('./node_modules')] });
 const font = (file, name) => `@font-face{font-family:"${name}";src:url(data:font/woff2;base64,${fs.readFileSync(at(`../../public/fonts/${file}`)).toString('base64')})}`;
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

@@ -42,15 +42,17 @@ export async function mount(canvas, sections, { still = false, only = null, show
     if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
     // a site's own art (its card.json), for the things that show it; without it the thing draws its own
-    const { thing: kind = 'panel', art, artDark, motion } = el.dataset;
+    const { thing: kind = 'panel', art } = el.dataset, src = el.querySelector('.site__art')?.getAttribute('src');
     const load = (src) => new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = src; });
-    if (art) data.art = await load(art);
-    if (artDark) data.artDark = await load(artDark);
-    if (motion && !still) data.motion = await import(motion).catch(() => null);
+    if (art !== undefined && src) {
+      data.art = await load(src);
+      if (art.includes('dark')) data.artDark = await load(src.replace('.', '-dark.'));
+      if (art.includes('moves') && !still) data.motion = await import(src.replace(/\.\w+$/, '/card.js')).catch(() => null);
+    }
     data.mark = getComputedStyle(el).getPropertyValue('--mark').trim() || undefined;
     const thing = MAKE[kind](data);
     const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
-    turn.visible = !only || only === el.dataset.site;
+    turn.visible = !only || only === el.id;
     items.push({ el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) });
   }
   for (const it of items) { it.thing.act(1); it.box.setFromObject(it.thing.group); it.box.getSize(it.size); }
@@ -127,7 +129,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
   if (still) {
     resize(); theme();
-    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.dataset.site === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
+    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.id === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
   }
 
   // how far along the page we are, in sections: 0 is the first, 1.5 is half way from the second to the third
@@ -172,7 +174,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
       if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
       if (playing?.thing.live?.()) moving = true;
       pace(gap, moving, now);
-      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; theme(); dirty = true; } }
+      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.id; theme(); dirty = true; } }
     } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);
   };
@@ -198,7 +200,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
   draw(at);
   requestAnimationFrame(tick);
-  document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site; theme();
+  document.documentElement.dataset.showing = items[Math.round(at)].el.id; theme();
 
   // Draw each of the others once, into a single pixel, so none of them stops the page the first time it is scrolled to.
   // The real view is drawn again in the same task, so the pixel is never seen.
