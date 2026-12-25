@@ -39,7 +39,7 @@ test('every step has its sentence, and every phone word that has a picture has a
     if (!f.end) assert.ok(en[`ask.q.${id}`], `${id} has no question for the AI app`);
     if (f.end === 'use') assert.ok(en[`${id}.ask`], `${id} has no ready words`);
   }
-  assert.ok(ASK.color);
+  assert.ok(ASK);
 });
 
 test('every answer is in one subject, in the search, and has a picture', () => {
@@ -47,8 +47,9 @@ test('every answer is in one subject, in the search, and has a picture', () => {
   for (const s of ['latn', ...Object.keys(SCRIPTS)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
   for (const id of TOP) assert.ok(FIXES[id], id);
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
-  for (const g of Object.keys(GROUPS)) assert.ok(en[`group.${g}`], g);
-  for (const id of Object.keys(TILES)) assert.ok(FIXES[id], id);
+  for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
+  assert.match(tile('ask'), /<path/);
+  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask', id);
 });
 
 test('a subject and an answer never share an address', () => {
@@ -99,4 +100,9 @@ test('one script is loaded at a time, so an Arabic page never waits for Malayala
   const css = readFileSync(new URL('site.css', pub), 'utf8');
   for (const [, file] of css.matchAll(/url\((fonts\/[^)]+)\)/g)) { assert.ok(existsSync(new URL(file, pub)), file); assert.ok(statSync(new URL(file, pub)).size < 90_000, file); }
   assert.equal([...css.matchAll(/@font-face/g)].length, [...css.matchAll(/unicode-range/g)].length);
+});
+
+test('the front page and the pages that differ by country say which countries are covered', () => {
+  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
 });
