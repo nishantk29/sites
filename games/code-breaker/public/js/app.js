@@ -5,7 +5,8 @@ import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage 
 import {
   CARS, LEVELS, LEVEL_ORDER, DEFAULT_LEVEL, config, newGame, isOrder, swap, send, hint, hintsLeft, alreadySent, stillOpen, summary,
 } from './engine.js';
-import { carSvg, engineSvg } from './cars.js';
+import { carSvg, engineSvg, yardSvg, markSvg } from './cars.js';
+import { snapshot, play as glide, calm, EASE } from './motion.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'code-breaker', version: 2 });
@@ -24,6 +25,7 @@ const h = (tag, attrs = {}, ...kids) => {
   el.append(...kids.flat().filter((x) => x != null && x !== false));
   return el;
 };
+const yard = () => { const s = h('div', { class: 'ro-sky', 'aria-hidden': 'true' }); s.innerHTML = yardSvg(); return s; };
 const art = (html) => { const s = h('span', { class: 'ro-art' }); s.innerHTML = html; return s; };
 
 const stack = backStack({ onBack: (depth, screen) => show(depth === 0 ? 'home' : screen || 'home') });
@@ -57,12 +59,15 @@ function start(level = lastLevel()) {
 }
 const startOver = (level) => { start(level); show('play'); };
 
+// Cars glide to their new places (motion.js, by data-id).
 function update(next, note = '') {
+  const snap = snapshot(app);
   game = next;
   picked = null;
   message = note;
   persist();
   show('play');
+  glide(app, snap, {});
 }
 
 function tap(i) {
@@ -93,15 +98,28 @@ function dispatch() {
   const last = next.sends.at(-1);
   update(next, next.status === 'playing' ? `${summary(last)}.` : '');
   if (next.status !== 'playing') window.scrollTo(0, 0);
+  if (next.status === 'playing') roundTrip();
+}
+
+// A sent train runs out of the yard engine first and comes back in from the far side.
+function roundTrip() {
+  const el = app.querySelector('.ro-train');
+  if (calm() || !el?.animate) return;
+  el.animate([
+    { transform: 'none', easing: 'cubic-bezier(.5,0,.9,.5)' },
+    { transform: 'translateX(-100vw)', offset: 0.45 },
+    { transform: 'translateX(100vw)', offset: 0.451, easing: EASE },
+    { transform: 'none' },
+  ], { duration: 800 });
 }
 
 function car(id, i) {
   const playing = game.status === 'playing';
   const pinned = playing && game.pins.includes(i);
   const inner = [art(carSvg(id)), h('span', { class: 'ro-name' }, CARS[id].name)];
-  if (!playing) return h('div', { class: 'ro-car' }, inner);
+  if (!playing) return h('div', { class: 'ro-car', 'data-id': id }, inner);
   return h('button', {
-    type: 'button', class: `ro-car${picked === i ? ' is-picked' : ''}${pinned ? ' is-pinned' : ''}`, 'data-place': i,
+    type: 'button', class: `ro-car${picked === i ? ' is-picked' : ''}${pinned ? ' is-pinned' : ''}`, 'data-place': i, 'data-id': id,
     'aria-pressed': picked === i ? 'true' : 'false',
     'aria-label': `Place ${i + 1}: ${CARS[id].name}${pinned ? ', pinned in its place' : ''}`,
     onclick: () => tap(i),
@@ -116,18 +134,24 @@ const train = (order) => h('div', { class: 'ro-train', style: `--ro-n:${order.le
   h('div', { class: 'ro-loco', 'aria-hidden': 'true' }, art(engineSvg())), order.map((id, i) => car(id, i)));
 
 const COUNTS = [['home', 'in place'], ['forward', 'move forward'], ['back', 'move back']];
+const mark = (k) => { const s = h('span', { class: 'ro-mark' }); s.innerHTML = markSvg(k); return s; };
 const counts = (s) => h('ul', { class: 'ro-counts', 'aria-label': summary(s) },
-  COUNTS.map(([k, label]) => h('li', { class: `ro-count ro-count--${k}${s[k] ? '' : ' is-none'}` }, h('b', {}, String(s[k])), h('span', {}, label))));
+  COUNTS.map(([k, label]) => h('li', { class: `ro-count ro-count--${k}${s[k] ? '' : ' is-none'}` }, h('b', {}, String(s[k])), h('span', {}, mark(k), label))));
+
+// At most 5,040. (toLocaleString loads the number formats on first use, a visible stall on an old phone.)
+const withComma = (n) => String(n).replace(/(\d)(\d{3})$/, '$1,$2');
 
 function log() {
   const c = config(game.level);
   if (!game.sends.length) {
     return h('section', { class: 'ro-log ro-log--empty', 'aria-label': 'Sent trains' },
-      h('p', {}, 'Each train you send comes back with three numbers: cars in place, cars that belong nearer the engine, and cars that belong nearer the tail.'));
+      h('p', {}, 'Each train you send comes back with three numbers:'),
+      h('ul', { class: 'ro-explain' }, [['home', 'cars in place'], ['forward', 'cars that belong nearer the engine'], ['back', 'cars that belong nearer the tail']]
+        .map(([k, text]) => h('li', {}, mark(k), text))));
   }
   const open = stillOpen(game);
   const rows = game.sends.map((s, k) => h('li', { class: 'ro-sent' },
-    h('p', { class: 'ro-sent__head' }, h('b', {}, `Train ${k + 1}`), s.home === c.cars ? null : h('span', {}, open[k] === 1 ? 'only 1 order fits' : `${open[k].toLocaleString('en-US')} orders still fit`)),
+    h('p', { class: 'ro-sent__head' }, h('b', {}, `Train ${k + 1}`), s.home === c.cars ? null : h('span', {}, open[k] === 1 ? 'only 1 order fits' : `${withComma(open[k])} orders still fit`)),
     h('p', { class: 'ro-chips', style: `--ro-n:${s.order.length}`, role: 'img', 'aria-label': s.order.map((id) => CARS[id].name).join(', ') },
       s.order.map((id) => art(carSvg(id)))),
     counts(s))).reverse();
@@ -139,28 +163,33 @@ const button = (label, act, cls = 'secondary', attrs = {}) => h('button', { type
 const levelPicker = () => h('div', { class: 'ro-levels', role: 'group', 'aria-label': 'Start a new train' }, LEVEL_ORDER.map((l) => button(
   [h('b', {}, LEVELS[l].name), h('span', {}, `${LEVELS[l].cars} cars`)], () => startOver(l), 'secondary', { 'aria-pressed': l === game.level ? 'true' : 'false' })));
 
+// What the yard says, then what there is to press.
 function controls() {
-  const c = config(game.level);
   if (game.status !== 'playing') {
     const n = game.sends.length;
     const text = game.status === 'won'
       ? `Right order, in ${n} ${n === 1 ? 'train' : 'trains'}${game.pins.length ? ` with ${game.pins.length} ${game.pins.length === 1 ? 'tip' : 'tips'}` : ''}.`
       : 'Out of trains. This was the order.';
-    return [h('p', { class: 'ro-status', role: 'status' }, text),
-      game.status === 'lost' ? train(game.secret) : null,
+    return [text,
       h('div', { class: 'ro-actions' }, button('Play again', () => startOver(game.level), 'primary')),
       levelPicker()];
   }
   const sent = alreadySent(game);
   const left = hintsLeft(game);
-  return [
-    h('p', { class: 'ro-status', role: 'status' }, message || (picked === null ? 'Tap two cars to swap them.' : 'Now tap the car to swap it with.')),
+  return [message || (picked === null ? 'Tap two cars to swap them.' : 'Now tap the car to swap it with.'),
     h('div', { class: 'ro-actions' },
-      button(sent ? 'Already sent: swap a car' : 'Send the train', dispatch, 'primary', { disabled: sent }),
+      button(sent ? 'Sent: swap a car' : 'Send the train', dispatch, 'primary', { disabled: sent }),
       button(left ? `Get a tip (${left} left)` : 'No tips left', () => update(hint(game), 'One car is pinned in its place.'), 'secondary', { disabled: !left })),
     game.sends.length || game.pins.length ? null : levelPicker(),
-    h('p', { class: 'ro-limit' }, `${c.sends - game.sends.length} of ${c.sends} trains left.`),
   ];
+}
+
+// Trains left: a lamp for each, lit until it is spent, with the number beside them.
+function lamps() {
+  const total = config(game.level).sends;
+  const left = total - game.sends.length;
+  return h('p', { class: 'ro-lamps' }, h('span', { class: 'ro-dots', 'aria-hidden': 'true' },
+    Array.from({ length: total }, (_, i) => h('span', { class: `ro-dot${i < left ? ' is-lit' : ''}` }))), h('span', { 'aria-label': `${left} of ${total} trains left` }, `${left} left`));
 }
 
 const screens = {
@@ -178,7 +207,8 @@ const screens = {
     return main;
   },
   play: () => {
-    const bar = h('div', { class: 'f-playbar ro-bar' }, h('h1', { class: 'ro-title' }, config(game.level).name));
+    const [said, ...buttons] = controls();
+    const bar = h('div', { class: 'f-playbar ro-bar' }, h('h1', { class: 'ro-title' }, config(game.level).name), lamps());
     mountMenu({
       mount: bar, config: MENU, stack,
       ctx: () => ({ inProgress: game.status === 'playing', roundOver: game.status !== 'playing' }),
@@ -189,9 +219,10 @@ const screens = {
       },
     });
     return h('main', { class: `screen cb-main ro-play is-${game.status}`, id: 'main', tabindex: '-1' },
-      h('div', { class: 'ro-layout' }, bar,
-        h('div', { class: 'ro-yard' }, game.status === 'lost' ? null : train(game.status === 'won' ? game.secret : game.order), controls()),
-        log()));
+      h('div', { class: 'ro-scene' },
+        h('div', { class: 'ro-view' }, yard(), h('div', { class: 'ro-in' }, bar, train(game.status === 'playing' ? game.order : game.secret))),
+        h('p', { class: 'ro-status', role: 'status' }, said)),
+      h('div', { class: 'ro-layout' }, h('div', { class: 'ro-yard' }, buttons), log()));
   },
 };
 

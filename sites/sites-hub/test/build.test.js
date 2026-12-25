@@ -136,3 +136,8 @@ test('Upstream says how many plans and parts of government its guide holds, and 
   assert.ok(home.includes(`${count('policies')} plans and ${count('parts')} parts of government, each with its sources`));
   assert.doesNotMatch(home, /Policy Receipts|promises tracked|class="key"|data-print/);
 });
+
+test('the Manuals line carries no typed number: the library size comes from Manuals when the page is open', () => {
+  assert.match(html, /<p class="site__fact">Official manuals, sorted by brand<\/p>/);
+  assert.match(fs.readFileSync('public/pick.js', 'utf8'), /manuals\.hatethespurs\.com\/count\.json/);
+});

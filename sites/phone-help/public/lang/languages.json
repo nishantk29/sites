@@ -1,0 +1,8 @@
+[
+  { "code": "en", "name": "English", "dir": "ltr", "voice": "en-IN", "font": "latin" },
+  { "code": "ar", "name": "العربية", "dir": "rtl", "voice": "ar-AE", "font": "arabic" },
+  { "code": "hi", "name": "हिन्दी", "dir": "ltr", "voice": "hi-IN", "font": "devanagari" },
+  { "code": "fil", "name": "Filipino", "dir": "ltr", "voice": "fil-PH", "font": "latin" },
+  { "code": "ml", "name": "മലയാളം", "dir": "ltr", "voice": "ml-IN", "font": "malayalam" },
+  { "code": "gu", "name": "ગુજરાતી", "dir": "ltr", "voice": "gu-IN", "font": "gujarati" }
+]

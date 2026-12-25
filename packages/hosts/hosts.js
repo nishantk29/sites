@@ -35,6 +35,7 @@ export const APPS = {
   'sites/battles': { canonical: 'battles.hatethespurs.com', old: [] },
   'sites/health-care': { canonical: 'health.hatethespurs.com', old: [] },
   'sites/nyc-trains': { canonical: 'nyctrains.hatethespurs.com', old: ['trains.hatethespurs.com'] },
+  'sites/phone-help': { canonical: 'phonehelp.hatethespurs.com', old: [] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
   'sites/promise-tracker': { canonical: 'receipts.hatethespurs.com', old: ['promises.hatethespurs.com'] },
   'sites/reelmap': { canonical: 'reelmap.hatethespurs.com', old: ['watch.hatethespurs.com'] },
