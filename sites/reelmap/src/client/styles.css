@@ -1763,3 +1763,6 @@ dialog.sheet::backdrop {
     grid-column: 1 / -1;
   }
 }
+
+/* Lines break evenly, so no single word is left alone under a heading or a service's name. */
+h1, h2, h3, .tile-name, .tile-note { text-wrap: balance; }
