@@ -146,8 +146,8 @@ export function studio(canvas, { carve, carved, shape }) {
   }
   /** Everyone, one skeleton after another. `flat` is 1 for their shadows, which use the plainest carving. */
   const everyone = (rigs, flat, weight) => rigs.forEach((q, rig) => { gl.useProgram(q.p); gl.uniform1f(q.at.uFlat, flat); if (!flat) gl.uniform1f(q.at.uWeight, weight); for (const [b, l, g, shades] of full) if (b.rig === rig && (shades || !flat)) { const use = flat ? 3 : g; gl.bindVertexArray(vaoOf(b, l, use)); gl.drawElementsInstanced(gl.TRIANGLES, part(b.name, use).count, gl.UNSIGNED_SHORT, 0, l.n); } });
-  /** Every thing. `weights` says how strongly each is outlined, `unshaded` which throw no shadow. */
-  const everything = (prop, flat, weights, unshaded) => { gl.useProgram(prop.p); gl.uniform1f(prop.at.uFlat, flat); for (const k in things) { const b = things[k]; if (!b.n || (flat && unshaded.has(k))) continue; if (!flat) gl.uniform1f(prop.at.uWeight, weights[k.replace('-', '')] ?? 0.75); gl.bindVertexArray(b.vao); gl.drawElementsInstanced(gl.TRIANGLES, b.mesh.count, gl.UNSIGNED_SHORT, 0, b.n); } };
+  /** Every thing. `weights` says how strongly each is outlined, `unshaded` which throw no shadow, `only` which of them are wanted now. */
+  const everything = (prop, flat, weights, unshaded, only) => { gl.useProgram(prop.p); gl.uniform1f(prop.at.uFlat, flat); for (const k in things) { const b = things[k]; if (!b.n || (flat && unshaded.has(k)) || (only && !only(k.replace('-', ''), !k.endsWith('-')))) continue; if (!flat) gl.uniform1f(prop.at.uWeight, weights[k.replace('-', '')] ?? 0.75); gl.bindVertexArray(b.vao); gl.drawElementsInstanced(gl.TRIANGLES, b.mesh.count, gl.UNSIGNED_SHORT, 0, b.n); } };
   /** Shadows are drawn inside this: each spot is darkened once, however many shadows cross it. */
   function shadows(f) {
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -40);
@@ -155,11 +155,20 @@ export function studio(canvas, { carve, carved, shape }) {
   }
   /** The last hand: the pen goes round the shapes and the picture is shown. Then the carving goes on for the next one. */
   function finish(ink, also) {
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.DEPTH_TEST); gl.useProgram(ink.p); bind(0, colour, ink.at.uColour); bind(1, form, ink.at.uForm); bind(2, depth, ink.at.uDepth);
-    gl.uniform2f(ink.at.uPx, 1 / tw, 1 / th); gl.uniform1f(ink.at.uUnit, unit); also?.(ink.at); gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); pen(ink, also);
     if (first) { first = false; for (const g of [0, 1, 2]) for (const name of carved) later.push([name, g]); }
     more();
   }
-  const self = { gl, small, program, texture, painted, buffer, quad, bind, send, put, near, start, lay, hand, everyone, everything, shadows, finish, tall: () => th, onchange: null };
+  /** Keeps the finished picture of the last frame in a texture, for a battle that passes from one picture to the next. Call it before start(). */
+  let old = null, sheet = null;
+  function keep(ink, also) {
+    if (!tw) return null; old ??= texture(gl.LINEAR); sheet ??= gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, old); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, tw, th, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, sheet); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, old, 0); gl.viewport(0, 0, tw, th); pen(ink, also); return old;
+  }
+  function pen(ink, also) {
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(ink.p); bind(0, colour, ink.at.uColour); bind(1, form, ink.at.uForm); bind(2, depth, ink.at.uDepth);
+    gl.uniform2f(ink.at.uPx, 1 / tw, 1 / th); gl.uniform1f(ink.at.uUnit, unit); also?.(ink.at); gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+  }
+  const self = { gl, small, program, texture, painted, buffer, quad, bind, send, put, near, start, lay, hand, everyone, everything, shadows, finish, keep, tall: () => th, onchange: null };
   return self;
 }
