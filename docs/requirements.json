@@ -2169,6 +2169,33 @@
       "check": "games/early-round/test/tracks.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-243",
+      "rule": "Build a Dubai driving stretch first, after the five new games, drivable on phone and laptop",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/drive.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-244",
+      "rule": "Keep the driving game off the Game Night front page until the owner says",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/app.json",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-245",
+      "rule": "Leave the Burj Khalifa out of the driving game until the owner decides",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/data.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "Right of Way",
+  "short_name": "Right of Way",
+  "description": "Drive Sheikh Zayed Road past the towers of Dubai.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B1A17",
+  "theme_color": "#1B1A17",
+  "icons": [{ "src": "/icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
