@@ -605,6 +605,7 @@ function show(name) {
 
 // show() draws a screen; go() also adds a history entry, so Back returns to the screen before it.
 function go(name) {
+  window.scrollTo(0, 0); // a new screen starts at its top, not where the last one was scrolled to
   show(name);
   if (name !== 'home') stack.push(name);
 }
