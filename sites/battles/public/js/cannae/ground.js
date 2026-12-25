@@ -73,6 +73,8 @@ void main() {
   base = mix(base, vec3(0.86, 0.79, 0.66) * (0.9 + 0.2 * hash(cell + 1.7)), min(1.0, worn) * 0.6);
   // Window light: a broad bright patch over the picture, dimmer floor towards the walls.
   float lit = 0.55 + 0.45 * smoothstep(150.0, 96.0, length(p * vec2(0.85, 1.0) - vec2(8.0, -6.0)));
+  // The bars of the window lie across it, soft and far apart.
+  float bar = dot(p, vec2(0.83, 0.56)); lit *= 1.0 - 0.13 * smoothstep(0.38, 0.5, abs(fract(bar / 46.0) - 0.5)) - 0.07 * smoothstep(0.4, 0.5, abs(fract(dot(p, vec2(-0.56, 0.83)) / 120.0) - 0.5));
   vec3 c = setStone(base, q, shine, vec3(0.0, 1.0, 0.0), vec3(p.x, 0.0, p.y), 0.0, lit, 0.42 + 0.5 * wet);
   // Where a stone is gone the bed shows, a little lower, with the shadow of its edge.
   vec3 bed = vec3(0.58, 0.49, 0.38) * (0.75 + 0.4 * noise(p * 5.0)) * (0.62 + 0.38 * smoothstep(0.0, 0.3, min(f.x, 1.0 - f.y))) * lit;

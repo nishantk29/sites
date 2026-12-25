@@ -33,4 +33,11 @@ const javelin = () => { const m = new Mesh(); m.style(P.wood).bar([0, 0, 0], [0,
 // A camp standard on its pole: a cloth that waves.
 function banner() { const m = new Mesh(); m.style(P.wood).bar([0, 0, 0], [0, 1, 0], 0.03); for (let i = 0; i < 5; i++) { const a = i / 5, b = (i + 1) / 5; m.style(P.red, 1, L.flag); const q = [[a * 0.5, 0.62, 0], [b * 0.5, 0.62, 0], [b * 0.5, 0.97, 0], [a * 0.5, 0.97, 0]], s = [[a * 8, 10], [b * 8, 10], [b * 8, 15.6], [a * 8, 15.6]], aux = [a, b, b, a]; for (const j of [0, 1, 2, 0, 2, 3]) { m.aux = aux[j]; m.put(q[j], [0, 0, -1], s[j]); } } m.style(P.gold, 0, 0, 0, 1).turned(0, 0, [[1, 0.02], [1.04, 0.05], [1.09, 0.005]], 6); return m; }
 
-export const PROPS = { olive: olive(), pine: pine(), tent: tent(P.hide, P.red), pavilion: tent(P.linen, P.red), town: town(), chip: chip(), javelin: javelin(), banner: banner() };
+// Dry grass and a poppy or two, standing a little out of the floor where the scrub is.
+function tuft(flower) {
+  const m = new Mesh(0.12);
+  for (let i = 0; i < 7; i++) { const a = i * 0.9, r = 0.1 + (i % 3) * 0.12, x = Math.sin(a) * r, z = Math.cos(a) * r, lean = [Math.sin(a * 2.3) * 0.25, Math.cos(a * 1.7) * 0.25]; m.style(i % 2 ? P.olive : [0.79, 0.72, 0.42], 0, L.flag); m.aux = 0; m.put([x - 0.05, 0, z], [0, 0.4, -1], [0, 0]); m.put([x + 0.05, 0, z], [0, 0.4, -1], [1, 0]); m.aux = 0.5; m.put([x + lean[0], 0.6 + (i % 4) * 0.13, z + lean[1]], [0, 0.4, -1], [0.5, 8]); }
+  if (flower) m.style(P.red).turned(0.05, 0.02, [[0.62, 0.01], [0.7, 0.1], [0.74, 0.02]], 5).style(P.leaf).bar([0.05, 0, 0.02], [0.05, 0.64, 0.02], 0.025);
+  return m;
+}
+export const PROPS = { tuft: tuft(false), poppy: tuft(true),  olive: olive(), pine: pine(), tent: tent(P.hide, P.red), pavilion: tent(P.linen, P.red), town: town(), chip: chip(), javelin: javelin(), banner: banner() };

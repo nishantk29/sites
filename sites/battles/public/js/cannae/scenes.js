@@ -25,11 +25,14 @@ export function makeScenes(army, cast) {
   for (let i = 0; i < 4; i++) tents.push(['tent', -20 + i * 5.2, -49.5, 1.57, P.red], ['tent', 30 + i * 5.2, -49, 1.57, P.red]);
   for (let i = 0; i < 9; i++) tents.push(['pavilion', -30 + i * 6.6, 65, 0, i % 2 ? P.teal : P.purple]);
   for (let i = 0; i < 3; i++) tents.push(['pavilion', 30 + i * 5.6, 49, 1.57, i % 2 ? P.purple : P.teal]);
+  const tufts = [];
+  for (let i = 0; i < 420; i++) tufts.push([i % 9 === 0 ? 'poppy' : 'tuft', (rand() - 0.5) * 132, (rand() - 0.5) * 128, rand() * 6, 0.5 + rand() * 0.6]);
   const campers = [];
   for (let i = 0; i < 22; i++) { const north = i % 2, x = north ? -22 + rand() * 50 : -28 + rand() * 74, z = north ? -61 + rand() * 2.5 : 61.5 + rand() * 2; campers.push([i % 5 === 4 ? 'pony' : 'hand', x, z, rand() * 6, north ? P.red : i % 4 ? P.teal : P.purple, chance(i, 2)]); }
 
   return function scenes(t, clock, state) {
     for (const [kind, x, z, turn, size] of trees) cast.put(kind, x, 0, z, turn, size, DO.stand, 0, 0, NONE, 0, NONE, 0.5);
+    for (const [kind, x, z, turn, size] of tufts) if (Math.abs(x - riverX(z)) > 7) cast.put(kind, x, 0, z, turn, size, DO.stand, 0, 0, NONE, 0, NONE, turn / 6);
     for (const [kind, x, z, turn, trim] of tents) cast.put(kind, x, 0, z, turn, 3.4, DO.stand, 0, 0, trim, 0, NONE, 0.5);
     for (const [kind, x, z, turn, cloth, own] of campers) cast.put(kind, x, 0, z, turn, kind === 'pony' ? 1.9 : 1.7, kind === 'pony' ? DO.beast : DO.stand, 0, 0, cloth, 0, kind === 'pony' ? P.bay : NONE, own);
     cast.put('banner', 4, 0, -61, 0, 6, DO.stand, 0, 0, P.red, 0, NONE, 0.2); cast.put('banner', 6, 0, 62, 0, 6, DO.stand, 0, 0, P.purple, 0, NONE, 0.7);
@@ -57,7 +60,7 @@ export function makeScenes(army, cast) {
     const fly = (from, to, x, u, stone) => {
       const z = from + (to - from) * u, y = 1.7 + Math.sin(u * Math.PI) * 3.6, slope = Math.atan2(Math.cos(u * Math.PI) * 3.6 * Math.PI, Math.abs(to - from));
       if (stone) cast.put('chip', x, y, z, u * 20, 0.22, DO.thing, 0, 0, P.grey, u * 9, NONE, 0.5);
-      else cast.put('javelin', x, y, z, to > from ? 0 : Math.PI, 1.9, DO.thing, 0, 0, NONE, -(Math.PI / 2 - slope), NONE, 0.5);
+      else cast.put('javelin', x, y, z, to > from ? 0 : Math.PI, 1.5, DO.thing, 0, 0, NONE, -(Math.PI / 2 - slope), NONE, 0.5);
     };
     const [s0, s1] = VOLLEYS.skirmish, [p0, p1] = VOLLEYS.pila;
     if (t > s0 && t < s1) { const v = poseAt(by.velites.keys, t), sl = poseAt(by.slingers.keys, t), k = ease((t - s0) / 1.5) * ease((s1 - t) / 1.5); for (let i = 0; i < 46 * k; i++) { const u = (clock * 0.55 + i * 0.137) % 1, x = -26 + ((i * 7.93) % 52); if (i % 2) fly(v.z + 1, sl.z - 7, x, u, false); else fly(sl.z - 5, v.z - 1, x, u, true); } }
