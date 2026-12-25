@@ -14,3 +14,5 @@
 @font-face { font-family: 'Schibsted Grotesk'; src: url(or-sans.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0964-0965, U+0B00-0B7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Bricolage Grotesque'; src: url(or-sans.woff2) format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0964-0965, U+0B00-0B7F, U+200C-200D, U+25CC; }
 @font-face { font-family: 'Source Sans 3'; src: url(or-sans.woff2) format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+0964-0965, U+0B00-0B7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Rubik; src: url(or-sans.woff2) format('woff2'); font-weight: 300 900; font-display: swap; unicode-range: U+0964-0965, U+0B00-0B7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Unbounded; src: url(or-sans.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0964-0965, U+0B00-0B7F, U+200C-200D, U+25CC; }
