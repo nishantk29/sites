@@ -67,3 +67,14 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
 - The horse has a rump, belly, deep girth, arched neck, long head, mane, tail, jointed legs with black points, a blanket and a saddle.
 - Hachures on the painted map are finer and paler; near the eye the crayon strokes are finer and there are daisies and buttercups.
 - The wagons of wounded start at 158 s, and more keep coming, so the last ten seconds have a train going past.
+- Dawn (0 to 14 s) is seen from behind the troopers at the rail fence, over their caps, along the pike to the ridge. Buford's 28 figures
+  stand a field unit apart, so sixteen more troopers, an officer and a guidon are dressing near the eye (`figures.js`, outside `UNITS`).
+  Waiting troopers kneel or stand with carbines up; the held horses are five units behind the line and only every second holder has a pair.
+- Cast shadows are at most 1.15 times a figure's height and paler: at low sun they ran across the ground as long dark smears.
+- A gun is tipped to the slope it stands on (the `lean` number of its record), so the one on Little Round Top no longer hangs level in the air.
+- Dusk: nights are lifted (`night` times 0.6), a warm strip is left low in the sky, and at Culp's Hill volleys light the whole scene for
+  a moment. The flare follows battle time, not the reader's clock, so a held step or reduced motion shows a still.
+- From 120 s the crews of the Confederate gun line load (ram, one kneeling at the trail) before the guns open at 130 s. The page's 1 o'clock is
+  131 s and 126 s is still mid-morning, so nothing fires earlier.
+- Speed: a CPU profile of 126 to 131 s shows under one percent of the time in this battle's script (about 30 ms in 5 s); the rest is the
+  software drawing itself. Per-frame script work is not what the cost figure measures here.

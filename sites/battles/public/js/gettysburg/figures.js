@@ -150,9 +150,9 @@ export function buildFigures(army, scenery = []) {
     // Dawn: more of the troopers than the unit's own figures show, close along the rails where the reader stands, with an officer and the guidon.
     if (t < 14) {
       const fa = 285 * rad, sn = Math.sin(fa), cs = Math.cos(fa), at = (s, back) => { spot[0] = -26 + cs * s - sn * back; spot[1] = -41 + sn * s + cs * back; return heightAt(spot[0], spot[1]); };
-      for (let k = 0; k < 16; k++) { const luck = (k * 0.618) % 1, y = at(-7 + k * 0.5 + luck * 0.2, luck * 0.3 - 0.1); put(K['union-rank'], spot[0], y, spot[1], SIZE * (0.94 + luck * 0.1), fa + (luck - 0.5) * 0.3, 0, 0, 0, k % 3 ? 1 : 0, 0, k % 2, 0, luck, 0, 0, 0); }
-      let y = at(-3.4, 1.1); put(K['union-officer'], spot[0], y, spot[1], SIZE, fa + 0.2, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, 0);
-      y = at(-1.6, 0.9); put(K['union-flag'], spot[0], y, spot[1], SIZE, fa, 0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0);
+      for (let k = 0; k < 16; k++) { const luck = (k * 0.618) % 1, y = at(-1.5 + k * 0.5 + luck * 0.2, luck * 0.3 - 0.1); put(K['union-rank'], spot[0], y, spot[1], SIZE * (0.94 + luck * 0.1), fa + (luck - 0.5) * 0.3, 0, 0, 0, k % 3 ? 1 : 0, 0, k % 2, 0, luck, 0, 0, 0); }
+      let y = at(2.1, 1.1); put(K['union-officer'], spot[0], y, spot[1], SIZE, fa + 0.2, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0, 0);
+      y = at(3.9, 0.9); put(K['union-flag'], spot[0], y, spot[1], SIZE, fa, 0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0);
     }
     // 4 July: what the army left beside the pike, a gun without its team.
     if (t >= 160) { put(K.gun, -29.6, heightAt(-29.6, -40.6), -40.6, SIZE * 1.15, 2.2, 0, 0, 0, 0, 0, 0, 0, 0.2, 0, 0, 0); }

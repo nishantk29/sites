@@ -9,7 +9,7 @@ const from = (ex, ez, h, lx, lz, pitch) => { const H = heightAt(ex, ez) + h, bac
 
 export const VIEWS = [
   // Dawn: behind the troopers at their rail fence, looking over their caps along the pike to the ridge and the column coming down it.
-  ['e', 0, -22.3, -37.1, 1.3, -50, -49, 0.12], ['e', 13, -22.7, -38.0, 1.25, -50, -48.5, 0.12], ['e', 14, -22.7, -38.0, 1.25, -50, -48.5, 0.12],
+  ['e', 0, -22.4, -41.6, 1.35, -50, -50, 0.14], ['e', 13, -22.7, -42.3, 1.3, -50, -50, 0.14], ['e', 14, -22.7, -42.3, 1.3, -50, -50, 0.14],
   // The firing line from behind its southern shoulder, the smoke rolling east; the grey line across the hollow on the left.
   ['e', 14, -25.2, -27.6, 1.5, -24.5, -41, 0.14], ['e', 22, -22.2, -27.2, 1.35, -20.6, -40, 0.13], ['e', 33, -21.9, -28.6, 1.25, -20.9, -40, 0.12],
   // North of the town, behind the Eleventh Corps's line as Early's men come down on it.
