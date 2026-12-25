@@ -511,6 +511,23 @@ Reused code, fonts and data:
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
+## Health Care
+
+`sites/health-care`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Bricolage Grotesque (typeface)](https://github.com/ateliertriay/bricolage), SIL Open Font License 1.1. Files: `public/fonts/bricolage-grotesque-latin-wght-normal.woff2`, `public/fonts/bricolage-grotesque-OFL.txt`
+- [Source Sans 3 (typeface)](https://github.com/adobe-fonts/source-sans), SIL Open Font License 1.1. Files: `public/fonts/source-sans-3-latin-wght-normal.woff2`, `public/fonts/source-sans-3-OFL.txt`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+Figures and rules come from the public sources linked on each page. The site explains the system and gives no medical, legal or insurance advice.
+
 ## Manuals
 
 `sites/manuals`
