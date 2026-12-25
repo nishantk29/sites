@@ -124,7 +124,8 @@ export function create(canvas, army) {
 
   // The sheet of cut-outs. It is painted at once, and again when the caption font has arrived.
   const sheet = gl.createTexture(), paper = document.createElement('canvas');
-  const scene = { draw, onchange: null };
+  // A name hangs just over the heads of the men it belongs to, wherever the ground carries them.
+  const scene = { draw, onchange: null, nameHeight: (unit, x, z) => heightAt(x, z) + (unit.kind === 'court' ? 7.4 : 5.4) };
   const paint = () => {
     // Close up a man fills half the picture, so the sheet is painted finer, as far as the screen can show it.
     paintSheet(paper, CAPTIONS, FONT, Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) / 2048, Math.max(screen.width, screen.height) * devicePixelRatio > 1100 ? 2 : 1.5));
@@ -144,9 +145,15 @@ export function create(canvas, army) {
   const at = [0, 0], man = {}, face = [0, 0];
   const ASPECT = CELL.w / CELL.h;
   let n = 0;
+  // Behind the eye or off to one side: most of the field, when the reader stands in it. sight holds the frame's view.
+  const sight = { x: 0, y: 0, z: 0, fx: 0, fy: 0, fz: 1, rx: 1, rz: 0, wide: 1 };
+  const hidden = (x, y, z, room) => {
+    const dx = x - sight.x, dz = z - sight.z, deep = dx * sight.fx + (y - sight.y) * sight.fy + dz * sight.fz;
+    return deep < 0 || Math.abs(dx * sight.rx + dz * sight.rz) > deep * sight.wide + room;
+  };
   // One cut-out: where its foot is, its size, which picture, and how it is shown.
   const put = (uv, x, y, z, w, h, flip, flat, angle, fade, alpha, layer, lean = 0, glow = 0, shade = 1) => {
-    if (n >= max) return;
+    if (n >= max || (flat === 0 && hidden(x, y, z, w + 2))) return;
     const o = n * STRIDE;
     rows[o] = x; rows[o + 1] = y; rows[o + 2] = z; rows[o + 3] = w; rows[o + 4] = h;
     rows[o + 5] = uv[0]; rows[o + 6] = uv[1]; rows[o + 7] = uv[2]; rows[o + 8] = uv[3];
@@ -186,6 +193,8 @@ export function create(canvas, army) {
     const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
     const depth = (x, y, z) => (x - eye[0]) * fx + (y - eye[1]) * fy + (z - eye[2]) * fz;
     const { night, dawn, dusk } = hour(t), near = 1 - smooth(Math.min(1, Math.max(0, (eye[1] - 24) / 22)));
+    sight.x = eye[0]; sight.y = eye[1]; sight.z = eye[2]; sight.fx = fx; sight.fy = fy; sight.fz = fz; sight.rx = rx; sight.rz = rz;
+    sight.wide = Math.tan(0.28) * canvas.width / canvas.height * 1.2;
     n = 0;
 
     // Flat on the cloth first: Saint George in the frame, the roads, the ground the armies have trodden, then the words.

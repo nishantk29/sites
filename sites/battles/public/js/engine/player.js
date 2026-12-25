@@ -115,7 +115,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       for (const { u, el } of tags) {
         const pose = poseAt(u.keys, t);
         const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
+        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], scene.nameHeight ? scene.nameHeight(u, pose.x + u.tag[0], pose.z + u.tag[1]) : 3, pose.z + u.tag[1]);
         const shown = p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97;
         el.hidden = !shown;
         if (!shown) continue;

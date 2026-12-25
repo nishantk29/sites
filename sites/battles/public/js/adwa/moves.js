@@ -23,15 +23,20 @@ export function unitMove(unit, table, t) {
 }
 
 const spot = [0, 0];
+// His own place in the unit, looser the wilder the fight.
+function stand(unit, f, pose, at) {
+  place(pose, f.u, f.v, at);
+  const loose = unit.side === 'ethiopia' ? 0.9 + pose.wild * 1.6 : 0.3 + pose.wild * 1.8;
+  at[0] += f.jx * loose; at[1] += f.jz * loose;
+  return at;
+}
 // One figure at t. `out` is filled with where he is, his pose (STAND, STEP or ACT), his lean forwards (radians,
 // before the painter turns it left or right), how far he is lifted in his step, and how he is: dead, falling,
 // shooting, charging, running, walking or standing. `flash` is 0..1 while his shot goes off.
 export function figureMove(unit, f, move, t, out = {}) {
   const fallen = t >= f.falls;
-  const pose = fallen ? poseAt(unit.keys, f.falls) : move.pose;
-  place(pose, f.u, f.v, spot);
-  const loose = unit.side === 'ethiopia' ? 0.9 + pose.wild * 1.6 : 0.3 + pose.wild * 1.8;
-  out.x = spot[0] + f.jx * loose; out.z = spot[1] + f.jz * loose;
+  const pose = move.pose, where = fallen ? (f.lies ||= stand(unit, f, poseAt(unit.keys, f.falls), [0, 0])) : stand(unit, f, pose, spot);
+  out.x = where[0]; out.z = where[1];
   out.frame = STAND; out.lean = 0; out.lift = 0; out.flash = 0; out.down = 0;
   if (fallen) {
     // The dead stay where they fell.

@@ -9,9 +9,9 @@ export const VIEWS = [ // seconds, eye x and z, height above the ground, looking
   [0, 44, 39, 4, 22, 21, 0.09], [6, 24, 39, 4, 2, 23, 0.09], [12, 8, 35, 4, -18, 23, 0.09],
   // Behind Turitto's battalion as it runs into the camps, then back with it to the brigade's line on the saddle.
   [12, -14, 21, 3.8, -44, 9, 0.09], [21, -18, 23, 3.8, -44, 10, 0.09],
-  [21, 6, 29, 4, -26, 22, 0.09],
+  [21, 7, 34, 4, -26, 22, 0.09],
   // The guns on the saddle, and the charges that come up to them.
-  [26, 3, 25, 4, -26, 23, 0.09], [34, 1, 29, 3.8, -26, 23, 0.09], [42, 1, 31, 3.8, -28, 20, 0.09],
+  [26, 4, 32.5, 4, -25, 22, 0.09], [34, 1, 30, 3.8, -26, 23, 0.09], [42, 1, 31, 3.8, -28, 20, 0.09],
   // Menelik and Taytu, going back before the reserve as it runs in past them; then behind Albertone's men with the enemy
   // on three sides.
   [42, -27, 34, 3.8, -47, 28, 0.09], [45.6, -19, 34, 3.8, -47, 28, 0.09],
