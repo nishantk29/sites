@@ -1,0 +1,58 @@
+{
+ "id": "sub:D40",
+ "story": [
+  [
+   "The name",
+   "William Engeman began buying land here in 1868, when it was marsh and sand dunes. He built hotels and a bathing pavilion. In 1878 the area was named Brighton Beach, after Brighton, a seaside resort in England.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "A train to the sea",
+   "The railroad came for the beach. It opened on July 2, 1878, and carried visitors from downtown Brooklyn to the shore. The big Brighton Beach Hotel, built on the sand, opened the same year.",
+   [
+    "wiki",
+    "bid",
+    "bpl"
+   ]
+  ],
+  [
+   "The hotel that moved",
+   "The sea washed away the beach until the hotel was in danger. In April 1888, workers put the whole building on railroad tracks. It was three stories high, with 174 rooms. Six locomotives slowly pulled it away from the water in about ten days.",
+   [
+    "bpl"
+   ]
+  ],
+  [
+   "Dolphins on the platform",
+   "The metal dolphins on the platforms are by the artist Dan George, from 1999. There are six pairs and one on its own, made of aluminum plate. They come from an old sea story about the god Dionysus and some pirates, and they show people turning into animals.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Brighton Playground history",
+   "https://www.nycgovparks.org/parks/brighton-playground/history"
+  ],
+  "wiki": [
+   "Wikipedia, Brighton Beach station",
+   "https://en.wikipedia.org/wiki/Brighton_Beach_station_(BMT_Brighton_Line)"
+  ],
+  "bid": [
+   "Brighton Beach Business Improvement District, history",
+   "https://bidbrightonbeach.com/brighton-beach-history"
+  ],
+  "bpl": [
+   "Brooklyn Public Library, Brighton Beach Hotel Move",
+   "https://www.bklynlibrary.org/blog/2016/11/16/brighton-beach-hotel-move"
+  ],
+  "art": [
+   "MTA Arts & Design, Mermade/Dionysus and the Pirates",
+   "https://mta.info/agency/arts-design/collection/mermade-dionysus-and-the-pirates"
+  ]
+ }
+}

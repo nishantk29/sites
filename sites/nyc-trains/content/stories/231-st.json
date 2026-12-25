@@ -1,0 +1,46 @@
+{
+ "id": "sub:104",
+ "story": [
+  [
+   "The King’s Bridge",
+   "This neighborhood is Kingsbridge, named for the first bridge between Manhattan and the mainland. Frederick Philipse built it in 1693 near today’s 230th Street. People had to pay to cross, but the king’s soldiers went free. In 1759 two men built a second bridge so they could avoid his high tolls.",
+   [
+    "parks",
+    "khs"
+   ]
+  ],
+  [
+   "The buried creek",
+   "The bridge crossed Spuyten Duyvil Creek, which used to flow near this station. A new ship canal to the south made the creek unnecessary, and around 1914 it was filled with earth. What was left of the old bridge was buried there too.",
+   [
+    "khs",
+    "press"
+   ]
+  ],
+  [
+   "Everyday magic",
+   "The colored glass panels here are Magic Realism in Kingsbridge, by Felipe Galindo, from 2008. They mix real local places with impossible things. Look for a tropical island in the Harlem River and a fire escape that climbs to the sky.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Kingsbridge Green",
+   "https://www.nycgovparks.org/parks/VanCortlandtPark/highlights/11620"
+  ],
+  "khs": [
+   "Kingsbridge Historical Society, Eighteenth Century Tolling Dispute",
+   "http://kingsbridgehistoricalsociety.org/additionalarticles/18th_Century_Tolling_Dispute_Bogacz.pdf"
+  ],
+  "press": [
+   "The Riverdale Press, History of Kingsbridge, 2025",
+   "https://www.riverdalepress.com/stories/whats-in-a-name-history-of-kingsbridge,170680"
+  ],
+  "art": [
+   "MTA Arts & Design, Magic Realism in Kingsbridge",
+   "https://mta.info/agency/arts-design/collection/magic-realism-in-kingsbridge"
+  ]
+ }
+}
