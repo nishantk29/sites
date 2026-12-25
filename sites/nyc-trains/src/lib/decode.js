@@ -5,8 +5,8 @@
 import { PbfReader } from 'pbf';
 
 /**
- * @typedef {{ ts: number, arrivals: Record<string, Array<[string, number, string]>> }} CompactFeed
- * arrivals: stop_id -> [route_id, epochSeconds, lastStopId]
+ * @typedef {{ ts: number, arrivals: Record<string, Array<[string, number, string, string?]>> }} CompactFeed
+ * arrivals: stop_id -> [route_id, epochSeconds, lastStopId, carNumber if the feed gives one]
  */
 
 /** @param {Uint8Array} bytes @returns {CompactFeed} */
@@ -27,13 +27,16 @@ function readHeaderField(tag, h, pbf) { if (tag === 3) h.ts = pbf.readVarint(); 
 // FeedEntity: 2 is_deleted, 3 trip_update
 function readEntityField(tag, e, pbf) {
   if (tag === 2) e.deleted = pbf.readBoolean();
-  else if (tag === 3) e.trip = pbf.readMessage(readTripUpdateField, { route: '', stops: [] });
+  else if (tag === 3) e.trip = pbf.readMessage(readTripUpdateField, { route: '', car: '', stops: [] });
 }
-// TripUpdate: 1 trip, 2 stop_time_update
+// TripUpdate: 1 trip, 2 stop_time_update, 3 vehicle
 function readTripUpdateField(tag, t, pbf) {
   if (tag === 1) t.route = pbf.readMessage(readTripField, { route: '' }).route;
   else if (tag === 2) t.stops.push(pbf.readMessage(readStopTimeField, { stop: '', arr: 0, dep: 0, skipped: false }));
+  else if (tag === 3) t.car = pbf.readMessage(readVehicleField, { label: '' }).label;
 }
+// VehicleDescriptor: 2 label (on the Long Island Rail Road, the car number)
+function readVehicleField(tag, v, pbf) { if (tag === 2) v.label = pbf.readString(); }
 // TripDescriptor: 5 route_id
 function readTripField(tag, d, pbf) { if (tag === 5) d.route = pbf.readString(); }
 // StopTimeUpdate: 2 arrival, 3 departure, 4 stop_id, 5 schedule_relationship (1 = SKIPPED)
@@ -54,7 +57,7 @@ function addTrip(e, arrivals) {
     if (s.skipped) continue;
     const time = s.dep || s.arr;
     if (!time || !s.stop || s.stop === last) continue; // nothing departs from the last stop
-    (arrivals[s.stop] ??= []).push([t.route, time, last]);
+    (arrivals[s.stop] ??= []).push(t.car ? [t.route, time, last, t.car] : [t.route, time, last]);
   }
 }
 
@@ -66,7 +69,7 @@ export function compactFeed(msg) {
     const stops = (tu?.stop_time_update || []).map((u) => ({
       stop: u.stop_id || '', arr: Number(u.arrival?.time || 0), dep: Number(u.departure?.time || 0), skipped: u.schedule_relationship === 1,
     }));
-    addTrip({ deleted: !!e.is_deleted, trip: tu ? { route: tu.trip?.route_id || '', stops } : null }, arrivals);
+    addTrip({ deleted: !!e.is_deleted, trip: tu ? { route: tu.trip?.route_id || '', car: tu.vehicle?.label || '', stops } : null }, arrivals);
   }
   return { ts: Number(msg.header?.timestamp || 0), arrivals };
 }
