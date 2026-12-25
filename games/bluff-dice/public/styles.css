@@ -259,12 +259,6 @@ body.f-std{--f-band:#4B221B}
   /* the pinned buttons keep the page colour behind them from edge to edge */
   .f-wrap:has(.felt) .dock{isolation:isolate}
   .f-wrap:has(.felt) .dock::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--f-bg)}
-  /* the room code beside its picture, so the players show on the first screen too */
-  .felt .rm-code{grid-template-columns:minmax(7rem,9rem) minmax(0,1fr);justify-items:start;text-align:left;gap:var(--f-s1) var(--f-s4)}
-  .felt .rm-code .rm-qr{grid-row:1 / span 5;align-self:center}
-  .felt .rm-code > :not(.rm-qr){grid-column:2}
-  .felt .rm-link{display:none}
-  .felt .rm-big{font-size:var(--f-fs-xl);letter-spacing:.06em}
   /* every cup can make a long screen: the next button stays pinned over all of it */
   .is-result .f-pane--side{display:contents}
   .f-wrap.is-waiting .f-pane--side:not(:has(p)){display:none}

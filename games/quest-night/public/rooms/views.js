@@ -122,7 +122,7 @@ export function codeCard({ code, url, gameName = document.title, note = 'Scan th
     h('p', { class: 'rm-big', 'aria-hidden': 'true' }, code),
     qr,
     h('p', { class: 'rm-note' }, note),
-    h('p', { class: 'rm-link' }, linkParts(url).map((part, i) => (i ? [h('wbr'), part] : part))),
+    h('p', { class: 'rm-link' }, linkParts(url).flatMap((part) => part.split(/(?<=^[^.]+\.)/)).map((part, i) => (i ? [h('wbr'), part] : part))),
     h('div', { class: 'f-btn-row rm-share' }, btn('Copy link', copy), navigator.share ? btn('Share link', share) : null));
 }
 

@@ -1,5 +1,6 @@
 // Screens for Two Truths. The rules live in engine.js; this file only draws them and runs the clock.
 // Steps inside a round: prompt -> discuss -> vote -> result, then final.
+import { cubes, podium } from './art.js';
 import {
   MIN_PLAYERS, MAX_PLAYERS, NAME_MAX, SECONDS_OPTIONS, DEFAULT_SETTINGS,
   checkNames, createGame, nextPrompt, currentRound, scoreRound, isFinished, standings,
@@ -359,6 +360,7 @@ function promptCard(prompt, animate) {
   return h('section', { class: `prompt-card${animate ? ' deal' : ''}`, 'aria-label': 'Prompt' },
     h('p', { class: 'card-kicker' }, prompt.category),
     h('p', { class: 'card-text' }, prompt.text),
+    cubes(),
   );
 }
 
@@ -390,9 +392,11 @@ function discussStep(round) {
   return playScreen([
     title('Ask questions'),
     h('p', { class: 'lede' }, `Ask ${round.storyteller} anything to help you find the lie.`),
-    h('div', { class: 'timer' },
+    h('div', { class: 'prompt-card timer' },
+      h('p', { class: 'card-kicker' }, state.game.current.text),
       h('p', { id: 'clock', class: 'clock', role: 'timer', 'aria-label': 'Time left' }, formatClock(state.game.seconds * 1000)),
       h('div', { class: 'track' }, h('div', { id: 'fill', class: 'fill' })),
+      cubes(),
     ),
   ], [
     h('p', { class: 'note' }, 'Ready before time is up? Tap ', h('strong', {}, 'Ready to vote'), '.'),
@@ -423,6 +427,7 @@ function voteStep(round) {
   return playScreen([
     title('Which one was the lie?'),
     h('p', { class: 'lede' }, `Everyone except ${round.storyteller}, say your guess out loud. Then ${round.storyteller} says which one was the lie.`),
+    h('div', { class: 'prompt-card is-still' }, h('p', { class: 'card-kicker' }, state.game.current.category), h('p', { class: 'card-text' }, state.game.current.text), cubes()),
   ], [
     h('p', { class: 'field-label' }, 'Tap everyone who guessed it'),
     h('div', { class: 'chips' }, chips),
@@ -469,6 +474,7 @@ function finalView() {
   return screen([
     title('Final standings'),
     h('p', { class: 'lede' }, winnerLine(state.game)),
+    podium(rows),
   ], [
     h('ol', { class: 'list' }, rows.map((row) => h('li', {},
       h('span', { class: 'place' }, String(row.place)),
