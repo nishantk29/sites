@@ -1687,6 +1687,16 @@
      ]
     },
     {
+     "name": "Noto Sans Hebrew (typeface for all text in Hebrew, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/hebrew",
+     "files": [
+      "public/fonts/noto-hebrew.woff2",
+      "public/fonts/names-he.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
      "name": "Noto Sans Devanagari (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/devanagari",
