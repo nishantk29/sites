@@ -3,6 +3,9 @@ import { mountPlayer } from '../engine/player.js';
 import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './illumination.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { needle } from './thread.js';
+import { viewFor } from './mud.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
@@ -23,6 +26,8 @@ await Promise.race([Promise.all([document.fonts.load('700 40px "Grenze Gotisch"'
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole, seed: 1415 });
 window.battle = player;
+// The walk through the mud and the crush, sewn in wool (mud.js, thread.js). The linen is drawn across, then the men are sewn on it.
+mountMoment({ player, ...battle.MOMENT, fps: 24, art: drawn(needle, viewFor), reveal: (box, k) => { box.style.clipPath = k < 0.45 ? `inset(0 ${100 - k * 222}% 0 0)` : ''; } });
 mountLessons({ player, battle, sides: ['henry', 'france'], again: 42 });
 
 const readings = [...document.querySelectorAll('input[name="reading"]')];

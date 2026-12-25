@@ -14,9 +14,13 @@ import laptop from './how/laptop.js';
 import phone from './how/smartphone.js';
 import headphones from './how/headphones.js';
 import router from './how/wifi-router.js';
+import printer from './how/inkjet-printer.js';
+import cooler from './how/air-conditioner.js';
+import thermostat from './how/thermostat.js';
+import drill from './how/cordless-drill.js';
 import dj from './how/dj-controller.js';
 
-export const HOW = [washer, fridge, dishwasher, television, phone, laptop, headphones, router, vacuum, microwave, camera, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
+export const HOW = [washer, fridge, dishwasher, television, phone, laptop, printer, router, headphones, camera, vacuum, microwave, cooler, thermostat, drill, dj, espresso].map((h) => ({ ...h, art: `how-${h.slug}`, ...FRAMES[h.slug] }));
 
 export const howFor = (category) => HOW.find((h) => h.categories.includes(category)) ?? null;
 export const howBySlug = (slug) => HOW.find((h) => h.slug === slug) ?? null;

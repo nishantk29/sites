@@ -1,0 +1,36 @@
+export default {
+  slug: 'inkjet-printer',
+  name: 'an inkjet printer',
+  title: 'Inkjet printer',
+  group: 'computers',
+  categories: ['Printer', 'Inkjet Printer'],
+  label: 'An inkjet printer with its lid off: paper and rollers at the back, the carriage on its rail and belt, four ink cartridges, the print head, a clear strip of fine lines and the pad where the head parks.',
+  lead: 'It paints with drops. A head slides back and forth over the paper and fires ink from hundreds of holes, each much thinner than a hair. From where you sit, the dots blend into words and pictures.',
+  steps: [
+    ['Paper and rollers', 'Rubber rollers pull in one sheet, then move it forward a sliver at a time. Each pass of the head paints one stripe.'],
+    ['Carriage', 'Carries the ink and the head along a smooth metal rail. A motor pulls it from side to side with a toothed belt.'],
+    ['Ink cartridges', 'Cyan, magenta, yellow and black. Dots of these four, close together, look like nearly any color.'],
+    ['Print head', 'In many printers each hole has a tiny heater. It boils a speck of ink, the bubble pushes out one drop, and fresh ink flows in behind it. This happens thousands of times a second. Epson\'s heads squeeze the drop out with a crystal instead.'],
+    ['Clear strip', 'Printed with fine lines, like a ruler. A sensor on the carriage counts them as it passes, so the printer knows exactly where the head is when it fires.'],
+    ['Parking pad', 'The head rests here between jobs. A rubber cap seals the holes so the ink does not dry in them, and a wiper cleans them.'],
+  ],
+  wrong: 'If the page looks bad',
+  fixes: [
+    ['There are white lines or missing colors', 'Some holes are blocked with dry ink. Run the print head cleaning from the printer\'s menu, two or three times at most, because it uses a lot of ink. Printing a color page every week or so helps to prevent it.', 4],
+    ['It takes several sheets, or none', 'Fan the stack and do not overfill the tray. Turn the printer off and wipe the rollers with a cloth that is barely damp. Let them dry.', 1],
+    ['The paper is jammed', 'Turn it off first. Pull the sheet out slowly with both hands, then look inside with a light for torn pieces.', 1],
+  ],
+  history: [
+    ['1951', 'Siemens sold a medical recorder that drew with a fine jet of ink. A Swedish engineer, Rune Elmqvist, had invented it.'],
+    ['1977', 'At Canon, a hot soldering iron touched a syringe of ink by accident and ink shot out. The team saw that heat could fire a drop.'],
+    ['1984', 'HP, which had found the same idea separately, sold the ThinkJet, the first inkjet printer for personal computers to sell widely.'],
+  ],
+  others: 'A tank printer works the same way but has big bottles you refill. A laser printer uses no ink at all: it sticks fine powder to the page with static electricity and melts it on.',
+  sources: [
+    ['Explain that Stuff: inkjet printers', 'https://www.explainthatstuff.com/inkjetprinters.html'],
+    ['Wikipedia: inkjet printing', 'https://en.wikipedia.org/wiki/Inkjet_printing'],
+    ['US patent 6,267,466: reading the strip in a printer', 'https://patents.google.com/patent/US6267466'],
+    ['HP: quick fixes for common printer problems', 'https://www.hp.com/us-en/tech-takes/printers/troubleshooting/printer-troubleshooting-common-problems-quick-fixes.html'],
+    ['HP: the ThinkJet', 'https://hp.com/hpinfo/abouthp/histnfacts/museum/imagingprinting/0011/'],
+  ],
+};
