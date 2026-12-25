@@ -106,7 +106,7 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
         if (firing && steady > 0 && role === '' && !hand && v < 0.62) {
           const c = (t + Math.floor(across * 3.99) * 1.35 + face + luck * 0.35 + pose.wild * f.phase * 0.5) % ROUND.long, r = volley(c < 0 ? c + ROUND.long : c);
           aim = r.up * steady; ram = r.load * steady; kick = r.kick * steady;
-          if (r.since > 0 && r.since < 2.4 && steady > 0.6) { const s = Math.sin(way), co = Math.cos(way); shot(x + (s * 1.05 + co * 0.1) * tall, y + 0.86 * tall, z + (-co * 1.05 + s * 0.1) * tall, s, -co, r.since, f.phase, 1); }
+          if (r.since > 0 && r.since < 2.6 && steady > 0.6) { const s = Math.sin(way), co = Math.cos(way); shot(x + (s * 1.05 + co * 0.1) * tall, y + 0.86 * tall, z + (-co * 1.05 + s * 0.1) * tall, s, -co, r.since, f.phase, 1.5); }
         }
         add(u.models[i], u.distant, x, y, z, tall * (0.95 + luck * 0.1), way, stride + f.jx * 1.3, legs, 0, aim, thrust, ram, 0, luck, TRADE[role], kick, 0);
       }
