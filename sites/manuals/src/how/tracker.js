@@ -1,0 +1,35 @@
+export default {
+  slug: 'tracker',
+  name: 'a key tracker',
+  title: 'Tracker',
+  group: 'smarthome',
+  categories: ['Tracker'],
+  label: 'A coin-sized tracker pulled apart along its middle: steel cover, battery, circuit board, speaker, antennas and plastic shell.',
+  lead: 'It does not know where it is. It calls out over Bluetooth, and a passing phone in the same system hears it, adds its own location and tells you, without the phone\'s owner knowing.',
+  steps: [
+    ['Steel cover', 'Press it, turn it to the left and it lifts off. Three small tabs on the edge hold it shut.'],
+    ['Battery', 'A coin cell, called CR2032. It lasts about a year because the tracker is asleep nearly all the time and wakes only to call out.'],
+    ['Circuit board', 'A thin ring with the chips on it. One does Bluetooth. On some trackers another uses a more exact radio, ultra wideband, so that your phone can point the way for the last few steps.'],
+    ['Speaker', 'A coil of wire round a magnet. There is no paper cone. The coil shakes the plastic shell, and the shell makes the sound.'],
+    ['Antennas', 'Thin strips of metal on a plastic ring, one for each radio.'],
+    ['Shell', 'Plastic, because radio waves go through plastic but not through steel. Keep this side facing out.'],
+  ],
+  wrong: 'If you cannot find it',
+  fixes: [
+    ['The map shows an old place', 'No phone that could hear it has passed since then. Go to the last spot on the map and make it play its sound when you are within about 30 feet (10 m).', 3],
+    ['It does not answer at all', 'The battery may be flat. Put in a new one with the plus side up. Some batteries have a bitter coating that stops them making contact, so check the pack.', 2],
+    ['Your phone says a tracker is moving with you', 'Someone may have put it there. Make it play a sound, look through your bag and car, and take the battery out to stop it. If you feel unsafe, call the police.', 4],
+  ],
+  history: [
+    ['2013', 'Tile sent out its first trackers after 50,000 people paid in advance. Other people\'s Tile apps helped look for a lost one.'],
+    ['2021', 'Apple released the AirTag. Every iPhone nearby could help find it, which made it far more likely to be heard.'],
+  ],
+  others: 'A GPS tracker, for a car or a dog, does work out where it is. It then needs a phone signal to tell you, so it costs money each month and has to be charged often. Trackers shaped like a bank card have a battery that you usually cannot change.',
+  sources: [
+    ['iFixit: inside an AirTag', 'https://www.ifixit.com/News/50145'],
+    ['Apple: replace the battery in an AirTag', 'https://support.apple.com/102600'],
+    ['Apple: how Find My keeps places private', 'https://support.apple.com/guide/security/sec6cbc80fd0/web'],
+    ['Apple: AirTag and unwanted tracking', 'https://www.apple.com/ci/newsroom/2022/02/an-update-on-airtag-and-unwanted-tracking/'],
+    ['Wikipedia: Tile', 'https://en.wikipedia.org/wiki/Tile_(company)'],
+  ],
+};
