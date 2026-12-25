@@ -1,0 +1,45 @@
+{
+ "id": "sub:206",
+ "story": [
+  [
+   "Trains reach Wakefield",
+   "The first train came at 3 p.m. on Saturday, March 31, 1917. Three stations opened that afternoon, at 225th, 233rd and 238th Streets. Neighbors celebrated in a hall near the 238th Street stop.",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "Washington’s birthplace",
+   "This part of the Bronx is called Wakefield. That was the name of the Virginia plantation where George Washington was born. The land here was surveyed in the 1850s, when this was still Westchester County. New York City took it over in 1895.",
+   [
+    "parks",
+    "sbs"
+   ]
+  ],
+  [
+   "A sky full of planets",
+   "The colored glass on the platforms shows a small, quiet city under an enormous sky. There are shooting stars, planets and moons. Nicky Enright, an artist who lives in the Bronx, made it in 2006 and called it Universal City.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycs": [
+   "nycsubway.org, Public Service Record, 1917",
+   "https://www.nycsubway.org/wiki/Operation_of_the_White_Plains_Road_Line_(1917)"
+  ],
+  "parks": [
+   "NYC Parks, Wakefield Playground",
+   "https://www.nycgovparks.org/parks/wakefield-playground/history"
+  ],
+  "sbs": [
+   "NYC Small Business Services, Wakefield report",
+   "https://www.nyc.gov/assets/sbs/downloads/pdf/neighborhoods/Wakefield.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Universal City",
+   "https://mta.info/agency/arts-design/collection/universal-city"
+  ]
+ }
+}

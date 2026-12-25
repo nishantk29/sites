@@ -1,0 +1,57 @@
+{
+ "id": "sub:D41",
+ "story": [
+  [
+   "A bridge like Rome’s",
+   "Ocean Parkway is a wide road lined with trees, so the builders wanted something better here than a plain steel frame. They covered the steel in concrete and gave it three big arches, like an old Roman bridge. Look for the bands of blue and green tile.",
+   [
+    "nps",
+    "wiki"
+   ]
+  ],
+  [
+   "Bikes and carriages",
+   "The road underneath is older than the station. Frederick Law Olmsted and Calvert Vaux, who planned Prospect Park, dreamed it up in 1866, and it was finished in 1876. In 1894 it got the first bike path in the country.",
+   [
+    "parks",
+    "bpl"
+   ]
+  ],
+  [
+   "A single track",
+   "When the station opened on April 22, 1917, the only train was a shuttle on one track. It went to Brighton Beach, where riders changed for the rest of Brooklyn. In 1919 all four tracks were carried on to West 8th Street.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Neptune on the wall",
+   "From the street you can see Neptune, a mermaid and scenes of Coney Island set into the concrete. Deborah Masters made them, and they were finished in 2010. The hollow spaces they fill had been there since the start, perhaps waiting for art that never came.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nps": [
+   "National Park Service, Ocean Parkway Station register file, 2005",
+   "https://catalog.archives.gov/medialz/electronic-records/rg-079/NPS_NY/05000749.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Ocean Parkway station",
+   "https://en.wikipedia.org/wiki/Ocean_Parkway_station"
+  ],
+  "parks": [
+   "NYC Parks, Ocean Parkway Malls historical sign",
+   "https://www.nycgovparks.org/parks/ocean-parkway-malls/history"
+  ],
+  "bpl": [
+   "Brooklyn Public Library, Ocean Parkway Bike Path, 2019",
+   "https://www.bklynlibrary.org/blog/2019/09/11/ocean-parkway-bike-path"
+  ],
+  "art": [
+   "MTA Arts & Design, Coney Island Reliefs",
+   "https://mta.info/agency/arts-design/collection/coney-island-reliefs"
+  ]
+ }
+}

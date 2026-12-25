@@ -1,0 +1,68 @@
+{
+ "id": "sub:F36",
+ "story": [
+  [
+   "Lady Moody’s town",
+   "The old village of Gravesend begins just south of this station. Lady Deborah Moody, a wealthy English widow, was granted the land in 1645. She was the first woman to receive a grant of land in the new colonies.",
+   [
+    "parks",
+    "mcd",
+    "fny"
+   ]
+  ],
+  [
+   "A square on the map",
+   "Moody planned the town as a square, cut into four by two roads. The square is still on the street map. Its edges are Village Road North, East and South, and Van Sicklen Street. The F train runs over McDonald Avenue, one of the two middle roads.",
+   [
+    "gama",
+    "fny",
+    "parks"
+   ]
+  ],
+  [
+   "Steam came first",
+   "In 1876 Andrew Culver built a steam railroad through the middle of the village, on the way to Coney Island. The elevated line took its place, and this stop opened on May 10, 1919. The route is still called the Culver Line.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Big brushstrokes",
+   "The platforms hold 30 panels of painted glass by Andrea Belag, put up in 2018. The wide strokes of color are meant to show people on the move. She took the colors from the streets around the station.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Lady Moody Triangle historical sign",
+   "https://www.nycgovparks.org/parks/lady-moody-triangle/history"
+  ],
+  "mcd": [
+   "NYC Parks, McDonald Playground historical sign",
+   "https://www.nycgovparks.org/parks/mcdonald-playground/history"
+  ],
+  "fny": [
+   "Forgotten New York, Avenue U, Gravesend, 2013",
+   "https://forgotten-ny.com/2013/05/avenue-u-gravesend"
+  ],
+  "gama": [
+   "GAMA Team, a walk around Gravesend’s town square, 2026",
+   "https://gamateam.com/blog/gravesends-1640s-town-square-is-still-in-the-street-map-and-you-can-walk-it"
+  ],
+  "nyt": [
+   "The New York Times, In Gravesend, the Past Bends to a New Day, 1973",
+   "https://www.nytimes.com/1973/09/16/archives/in-gravesend-the-past-bends-to-a-new-day-slowly-slowly-in-gravesend.html"
+  ],
+  "wiki": [
+   "Wikipedia, Avenue U station (IND Culver Line)",
+   "https://en.wikipedia.org/wiki/Avenue_U_station_(IND_Culver_Line)"
+  ],
+  "art": [
+   "MTA Arts & Design, Brooklyn Transitions",
+   "https://mta.info/agency/arts-design/collection/brooklyn-transitions"
+  ]
+ }
+}
