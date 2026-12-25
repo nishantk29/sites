@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DARK_GROUND = '#1b1a17'; // the dark page ground (--bg in the dark scheme)
+export const LIGHT_GROUND = '#fbf9f5'; // the paper ground (--bg in the light scheme)
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NAMED = { white: '#ffffff', black: '#000000' };
 
@@ -27,6 +28,16 @@ export function rules(css) {
   read(base, out.light); read(base, out.dark);
   if (dark) read(dark[1], out.dark);
   return out;
+}
+
+// A logo is either a tile (its first shape is a rect that fills the whole viewBox) or a mark (a shape of its own, nothing behind it).
+export function hasTile(svg) {
+  const box = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  const first = /<rect\b([^>]*)>/.exec(svg.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<defs>[\s\S]*?<\/defs>/g, ''));
+  if (!box || !first) return false;
+  const a = attr(first[1]);
+  const n = (v) => (v === undefined ? NaN : parseFloat(v));
+  return n(a.width) === +box[1] && n(a.height) === +box[2] && !(n(a.x) > 0) && !(n(a.y) > 0);
 }
 
 // Every shape with its resolved fill and stroke (a group's fill and stroke are inherited).
