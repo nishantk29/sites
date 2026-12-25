@@ -5,6 +5,7 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
+import { play as playHands } from './hands.play.mjs';
 
 const require = createRequire(import.meta.url);
 const pw = (() => { try { return require('playwright'); } catch { return require(process.env.PW || '/opt/node22/lib/node_modules/playwright'); } })();
@@ -88,7 +89,8 @@ await shot(phones[0], 'phone-lobby-host');
 await shot(phones[1], 'phone-lobby-guest-dark');
 
 const GAMES = (process.env.GAMES || 'lines').split(',');
-const plays = { lines: playLines };
+const kit = { tv, phones, tap, until, has, shot, fits, step, sleep, assert };
+const plays = { lines: playLines, hands: () => playHands(kit) };
 for (const [i, g] of GAMES.entries()) {
   if (i > 0) { await tap(phones[0], 'Pick another game'); await phones[0].locator('.rm-lobby').waitFor(); }
   await plays[g]();
@@ -100,6 +102,7 @@ async function playLines() {
   if (await has(phones[0], '.fr-options button:has-text("Line by Line")')) await phones[0].locator('.fr-options button:has-text("Line by Line")').click();
   await phones[0].getByRole('button', { name: '1 round', exact: true }).click();
   await until(() => phones[0].getByRole('button', { name: '1 round', exact: true }).getAttribute('aria-pressed').then((v) => v === 'true'), 'one round chosen');
+  await phones[0].evaluate(() => scrollTo(0, 0)); // with a game picker the settings are further down; Start has to be there without them
   await fits(phones[0], '.rm-start .f-btn', 'Start game');
   await tap(phones[0], 'Start game');
 

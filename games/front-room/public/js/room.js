@@ -5,8 +5,9 @@
 import { makeRoom, cryptoRng } from '../rooms/core.js';
 import { clamp } from './games/util.js';
 import { game as lines } from './games/lines.js';
+import { game as hands } from './games/hands.js';
 
-export const GAMES = { lines };
+export const GAMES = { lines, hands };
 export const GAME_LIST = Object.values(GAMES).map((g) => ({ id: g.id, name: g.name, min: g.min, max: g.max }));
 export const MAX_PLAYERS = 8;
 
