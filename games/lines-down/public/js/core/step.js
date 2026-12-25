@@ -28,7 +28,7 @@ export const keep = (s) => ({ post: s.post, falls: s.falls, time: s.time, glass:
 
 function place(L, s) {
   const p = L.posts[s.post];
-  s.hero = { x: p.x, y: p.y, vx: 0, vy: 0, face: 1, ground: true, on: -1, wire: -1, wv: 0, cool: 0, coyote: 0, buffer: 0, swing: 0, hp: 2, safe: 60, boots: 0, stun: 0, run: 0, land: 0, held: false };
+  s.hero = { x: p.x, y: p.y, vx: 0, vy: 0, face: 1, ground: true, on: -1, wire: -1, wv: 0, cool: 0, coyote: 0, buffer: 0, swing: 0, hp: 2, safe: 60, sore: false, boots: 0, stun: 0, run: 0, land: 0, held: false };
   s.mobs = L.mobs.map((m) => ({ alive: 1, x: m.x, y: m.y, dir: -1, mode: 0, n: 0, fx: 0, fy: 0, tx: 0, ty: 0 }));
   s.boss = L.arena ? { hp: 3, x: L.arena.x1 - 5 * T, y: L.arena.y - 9 * T, mode: 'wait', n: 0, aim: 0, post: -1, dir: -1, fx: 0, fy: 0 } : null;
   s.cells.fill(0); s.bootsGot.fill(0);
@@ -227,7 +227,7 @@ function touch(L, s) {
 export function hurt(s, dir) {
   const h = s.hero;
   if (h.safe) return;
-  h.hp--; h.safe = HURT; h.stun = 14; h.wire = -1; h.cool = 20; h.ground = false; h.on = -1; h.vx = dir * 3.2; h.vy = -5.5; h.held = false;
+  h.hp--; h.safe = HURT; h.sore = true; h.stun = 14; h.wire = -1; h.cool = 20; h.ground = false; h.on = -1; h.vx = dir * 3.2; h.vy = -5.5; h.held = false;
   s.events.push({ k: 'hurt' });
 }
 

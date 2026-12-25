@@ -26,7 +26,7 @@ export function makeInes() {
     lean += ((on ? Math.max(-0.5, Math.min(0.5, -h.wv * 0.055 * h.face)) : h.ground ? run * 0.17 : 0.06 + h.vy * 0.012) - lean) * k;
     squash += ((h.land ? 0.11 * (h.land / 10) : air ? -0.05 : 0) - squash) * (1 - Math.pow(0.55, dt));
     sx += (h.face - sx) * (1 - Math.pow(0.6, dt)); if (Math.abs(sx) < 0.2) sx = h.face * 0.2;
-    if (h.safe && !h.stun && h.hp && (h.safe >> 2) % 3 === 0 && h.safe < 88 && !done) return; // just hurt: she flickers
+    if (h.sore && h.safe && !h.stun && h.hp && (h.safe >> 2) % 3 === 0 && h.safe < 88 && !done) return; // just hurt: she flickers
     const f = h.face, ph = h.run / 9.2, breathe = Math.sin(t * 2.2) * (1 - run);
     m.at(h.x, h.y, 0, sx, 1 - squash);
 
