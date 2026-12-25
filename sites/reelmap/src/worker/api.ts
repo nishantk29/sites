@@ -19,6 +19,7 @@ export const TTL = {
   search: 10 * 60,
   details: 24 * 60 * 60,
   providers: 12 * 60 * 60,
+  popular: 6 * 60 * 60,
   lists: 7 * 24 * 60 * 60,
 } as const;
 
@@ -167,6 +168,11 @@ export async function handleApi(request: Request, env: Env, ctx: Ctx): Promise<R
           await tmdb(env, `/${t}/${id.value}`, { language: 'en-US', append_to_response: 'watch/providers' }),
           t,
         ),
+      );
+  } else if (path === '/api/popular') {
+    route = () =>
+      cached(env, ctx, '/popular', TTL.popular, async () =>
+        normalizeSearch(await tmdb(env, '/trending/all/week', { language: 'en-US' })),
       );
   } else if (path === '/api/regions') {
     route = () =>

@@ -36,6 +36,7 @@ export const previewSource: DataSource = {
     ),
   regions: () => delay(0, () => normalizeRegions(fixtureRegions())),
   providers: () => delay(0, () => normalizeProviderList(fixtureProviders())),
+  popular: () => delay(0, () => []),
   featured: () =>
     delay(0, () =>
       FIXTURE_FEATURED.map((id) => FIXTURE_TITLES.find((t) => t.id === id)!).map((t) => ({

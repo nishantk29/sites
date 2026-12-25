@@ -2,6 +2,8 @@ import { test as base, expect } from '@playwright/test';
 
 /** Fails any test that logs a console error or warning, or throws. */
 export const test = base.extend<{ consoleGuard: void; allowConsole: RegExp | null }>({
+  // Each test is a visitor of its own. The Worker counts requests per address, and the whole suite from one address looks like a flood.
+  extraHTTPHeaders: async ({}, use, info) => use({ 'CF-Connecting-IP': `198.51.100.${1 + (parseInt(info.testId.slice(-4), 16) % 250)}` }),
   /** A pattern for console lines a test expects (for example a deliberate 404). */
   allowConsole: [null, { option: true }],
   consoleGuard: [
