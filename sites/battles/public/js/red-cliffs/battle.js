@@ -19,6 +19,9 @@ export const CHAPTERS = [
   { t: 87, title: 'The road to Huarong', focus: ['caoArmy', 'liuBei', 'zhouFleet'], text: 'Cao Cao’s men walk west through marshland towards Jiangling. The weakest are made to carry bundles of grass to fill the mud so the horsemen can pass, and many are trampled. Liu Bei and Zhou Yu follow by land and water. Sun Quan’s biography says more than half of Cao Cao’s soldiers died of hunger and sickness.' },
 ];
 
+// The battle clock runs slower while the fire ships strike and the first hulls catch.
+export const PACE = [{ t0: 62, t1: 67, rate: 0.6 }];
+
 // side: cao | allies. kind picks how the art draws a figure.
 export const UNITS = [
   { id: 'caoFleet', side: 'cao', kind: 'warship', figures: 110, label: 'Cao Cao’s fleet', who: 'Ships taken with Jing province', tag: [-14, 2], keys: [

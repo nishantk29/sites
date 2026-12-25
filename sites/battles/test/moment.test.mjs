@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PENDING = ['adwa', 'agincourt', 'austerlitz', 'cannae', 'gettysburg', 'malta', 'midway', 'panipat', 'red-cliffs'];
+const PENDING = ['adwa', 'agincourt', 'austerlitz', 'cannae', 'gettysburg', 'malta', 'midway', 'panipat'];
 const slugs = readdirSync(join(root, 'pages')).filter((f) => f.endsWith('.mjs') && f !== 'site.mjs').map((f) => f.replace('.mjs', ''));
 const notes = readFileSync(join(root, 'notes', 'moments.md'), 'utf8');
 
