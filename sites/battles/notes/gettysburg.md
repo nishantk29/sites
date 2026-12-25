@@ -11,10 +11,20 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
 - The triangles are at least 14 points on every screen; `layout` gives up files, not size.
 - Tests: `test/gettysburg-quilt.test.mjs`.
 
-## The print
-- `soldiers.js` draws every pose on the sheet (eight steps of a march, a charge, load, ram, kneel, fire, hit, drop, down). `figures.js` picks the pose: the step comes from the ground the unit has covered, the rest from its speed, its `wild` and `FIRES`. A unit on the move never fires, and one going back turns round.
-- Men follow their unit by up to half a second, which is what makes a line ragged. The front half of a firing line kneels.
-- Cannon smoke rises from the guns themselves, so the gun that made it flashes and rolls back. All smoke drifts one way (`WIND`).
-- The cream margin of the sheet is gone: round the map is the dark of the stage, with only the word North.
-- The camera is closer in steps 2, 3, 5, 6, 7 and 8, and glides.
+## The print (second pass)
+- The reader now stands on the ground where each step happens. `main.js` gives every step two to four standing places (`walk`); a shot reads the
+  slider for the time, because the player has no hook for several places in one step. The camera turns about a point at height 0, so `on` aims it
+  past men who stand on a hill. On the two wooded hills it stands below and looks up: from behind the crest the hill itself hides the line.
+- Soldiers are jointed models (`men.js`), swung in `strokes.js` from what `figures.js` says each is doing: stride from the ground covered, lean on a
+  climb, front rank kneeling, load with the ramrod, aim, fire on each man's own beat, run, fall, lie where he fell (`graves`). A line fires when it
+  stands inside one of the battle's `FIRES` or is `wild` and halted. Officers, colours and drummers are among a unit's own figures. Cavalry that
+  halts gets down: every fourth trooper holds horses behind the line. Gun crews, limbers, teams and wagons are dressing, not in `UNITS`.
+- Far men use a 5-times cheaper model in the page key's blue and red, and are drawn larger from high up so the fishhook reads as lines.
+- `lithograph.js`: sky with clouds and the blue line of hills, haze by distance, long gold evenings, a blue dusk instead of night, heat on 3 July.
+  Shadows are the cheap model pressed on the ground through the stencil. `country.js`: worm fences, the stone wall, log breastworks, boulders,
+  gravestones, barns, and `trodden` (ground a division has crossed stays worn).
+- Men are 0.85 of a field unit tall, houses 1.5 and trees 1.35 times their surveyed size; the relief is unchanged (7 times).
+- Never put a `//` comment inside a one-line shader string: it swallows the rest of the program.
+- Cost on 25 Dec: up to about 0.95 million vertices before the near cap was lowered to 340 figures; measure again after any change to `NEAR` or `MOST`.
+- Not done: films, broken fences, wheat that stands up, townspeople and farm animals, a real phone.
 - Tests: `test/gettysburg-motion.test.mjs`.

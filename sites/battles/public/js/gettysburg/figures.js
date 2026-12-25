@@ -17,7 +17,7 @@ const K = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 const LAGS = [0, 0.14, 0.3, 0.5];         // seconds behind the unit: how a line gets ragged as it moves
 const DRILL = 5.2, HELD = 9;              // seconds of battle to load and fire once; and of the reader's own clock while a step is held
 const WIND = [0.42, -0.13];               // which way all the smoke drifts, field units a second
-const NEAR = 46, MOST = 520;              // how far the full model is drawn, and how many at once
+const NEAR = 38, MOST = 340;              // how far the full model is drawn, and how many at once
 const rad = Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const thick = (f) => (f.big ? Math.ceil(f.n * 1.7) : f.n);
 
@@ -80,7 +80,7 @@ export function buildFigures(army, scenery = []) {
           const age = shots.get(`${unit.id}${i}`) ?? 99, back = Math.min(1, age / 0.07) * Math.exp(-age * 1.7) * 0.5, sn = Math.sin(facing), cs = Math.cos(facing);
           put(K.gun, x, y, z, SIZE * 1.15 * (full ? 1 : high), facing, back, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
           put(K.limber, x - sn * 2.6, heightAt(x - sn * 2.6, z + cs * 2.6), z + cs * 2.6, SIZE * 1.15, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, luck, 0, 0, 0);
-          if (d < 70) {
+          if (d < 45) {
             for (const dxh of [-0.3, 0.3]) { const hx = x - sn * 4 + cs * dxh, hz = z + cs * 4 + sn * dxh; put(K.horse, hx, heightAt(hx, hz), hz, SIZE, facing + Math.PI, 0, 0, 0, 0, 0, 0, 0, (luck + dxh + 1) % 1, 0, 0, 0); }
             // The crew: one rams, one stands to the vent, two bring the next round up. They stand clear when she fires.
             const busy = age > 1.2 && age < 6 ? 1 : 0, crew = `${side}-crew`;

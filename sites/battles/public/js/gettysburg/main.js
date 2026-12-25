@@ -35,10 +35,10 @@ const shots = [
   walk(3, [0, { x: 10, z: 6, dist: 92, yaw: 0.45, pitch: 0.66 }], [0.62, { x: 9, z: 8, dist: 80, yaw: 0.2, pitch: 0.6 }], [1, { x: 3, z: 9, dist: 26, yaw: 1.25, pitch: 0.28 }]),
   // The Peach Orchard, then the Wheatfield.
   walk(4, [0, { x: -11, z: 40, dist: 30, yaw: 1.3, pitch: 0.3 }], [0.5, { x: -14.5, z: 41, dist: 18, yaw: 1.5, pitch: 0.23 }], [1, { x: -10.5, z: 44, dist: 16, yaw: 1.95, pitch: 0.24 }]),
-  // Among the boulders of Little Round Top, looking down at the men who climb out of the trees.
-  walk(5, [0, { x: -11, z: 52.8, dist: 16, yaw: 1.64, pitch: 0.42 }], [1, { x: -10, z: 53.2, dist: 15, yaw: 1.46, pitch: 0.4 }]),
-  // Behind Greene's log walls on Culp's Hill; then with the guns on Cemetery Hill as Early's men reach them.
-  walk(6, [0, { x: 33, z: -3.8, dist: 13.5, yaw: -1.42, pitch: 0.42 }], [0.55, { x: 33, z: -3, dist: 13, yaw: -1.2, pitch: 0.4 }], [0.75, { x: 15.2, z: -9.4, dist: 18, yaw: -0.6, pitch: 0.27 }], [1, { x: 15.2, z: -9.4, dist: 17, yaw: -0.45, pitch: 0.26 }]),
+  // Little Round Top from its north shoulder: Vincent's men among the boulders on the left, Hood's climbing out of the trees on the right.
+  walk(5, [0, { x: -1, z: 52, dist: 17, yaw: 2.6, pitch: 0.3 }], [1, { x: -2.5, z: 52.6, dist: 15, yaw: 2.85, pitch: 0.3 }]),
+  // Below Culp's Hill on its north side, looking up at Greene's log walls and Johnson's men coming at them; then with the guns on Cemetery Hill as Early's men reach them.
+  walk(6, [0, { x: 28, z: -4.4, dist: 18, yaw: 2.95, pitch: 0.24 }], [0.55, { x: 29, z: -4, dist: 15, yaw: 2.75, pitch: 0.24 }], [0.75, { x: 15.2, z: -9.4, dist: 18, yaw: -0.6, pitch: 0.27 }], [1, { x: 15.2, z: -9.4, dist: 17, yaw: -0.45, pitch: 0.26 }]),
   // Culp's Hill again in the morning; then along the Confederate guns on Seminary Ridge as they open.
   walk(7, [0, { x: 27, z: 5, dist: 17, yaw: -1.25, pitch: 0.27 }], [0.5, { x: 27.6, z: 4.4, dist: 15, yaw: -1.05, pitch: 0.26 }], [0.7, { x: -16.6, z: 11, dist: 24, yaw: -0.4, pitch: 0.2 }], [1, { x: -16.2, z: 12, dist: 19, yaw: -0.62, pitch: 0.2 }]),
   // Behind the stone wall at the Angle, looking west, as the close-up does.
