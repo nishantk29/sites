@@ -4,6 +4,9 @@ import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './fresco.js';
 import { mountIsland } from './island.js';
+import { mountMoment, drawn } from '../engine/moment.js';
+import { slab } from './slab.js';
+import { viewFor } from './siege.js';
 
 // Where the camera stands in each chapter, one shot per chapter.
 const shots = [
@@ -25,5 +28,7 @@ await Promise.race([document.fonts.load('40px "Della Respira"'), new Promise((do
 quietNames();
 const player = mountPlayer({ battle, art, shots, whole });
 window.battle = player;
+// St Elmo as a star of honey stone, broken by day and mended by night (siege.js, slab.js). The slab is wiped clean from one corner.
+mountMoment({ player, ...battle.MOMENT, art: drawn(slab, viewFor), reveal: (box, k) => { box.style.clipPath = k < 1 ? `polygon(0 0, ${k * 220}% 0, 0 ${k * 220}%)` : ''; } });
 mountLessons({ player, battle, sides: ['knights', 'ottomans'], again: 17 });
 mountIsland(window.battle);

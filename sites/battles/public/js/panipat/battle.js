@@ -17,6 +17,13 @@ export const CHAPTERS = [
   { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Three days later he was in Delhi.', focus: ['centre', 'elephants'] },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 34, to: 76, scale: '100',
+  says: 'You see this from above. Men with room to move are round drops of glass. In the crowd they press each other into small dark cells.',
+};
+
 // side: babur | lodi. kind picks how a figure is painted.
 export const UNITS = [
   // --- Babur -------------------------------------------------------------------------------------------------

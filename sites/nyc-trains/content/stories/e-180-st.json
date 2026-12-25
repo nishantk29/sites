@@ -1,0 +1,54 @@
+{
+ "id": "sub:213",
+ "story": [
+  [
+   "A railroad’s front door",
+   "The big building with the arches was not made for the subway. It opened in 1912 as the main office and station of the New York, Westchester and Boston Railway. The railroad went out of business in 1937. The building became the way into the subway, and a city landmark in 1976.",
+   [
+    "lpc",
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The empty platforms",
+   "Next to the subway platforms are the old railroad’s own platforms, now unused. The city bought part of the dead railroad and ran a shuttle on it from 1941, up to Dyre Avenue. In 1957 its tracks were joined to the subway, and trains stopped using the old platforms.",
+   [
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "The builder’s clock",
+   "The station was repaired between 2010 and 2013. The plans had no money for a clock under the statue of Mercury on the front. The head of the building company thought the front looked wrong without one. The company found a clock and paid the $8,000 itself.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Animals from the zoo",
+   "The Bronx Zoo is close by, and Luisa Caldwell put animals into her artwork here, Station Villa, from 2011. An elk and an elephant greet you above the doors. In the 180th Street exit, look for a peacock and a lizard resting on rocks.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "lpc": [
+   "Landmarks Preservation Commission, Administration Building at East 180th Street, 1976",
+   "https://s-media.nyc.gov/agencies/lpc/lp/0839.pdf"
+  ],
+  "nyt": [
+   "The New York Times, 100 Years Later, a Railroad Landmark Is Revived, 2013",
+   "https://cityroom.blogs.nytimes.com/2013/01/31/100-years-later-a-railroad-landmark-is-revived"
+  ],
+  "wiki": [
+   "Wikipedia, East 180th Street station",
+   "https://en.wikipedia.org/wiki/East_180th_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Station Villa",
+   "https://mta.info/agency/arts-design/collection/station-villa"
+  ]
+ }
+}

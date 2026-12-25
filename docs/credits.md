@@ -696,7 +696,7 @@ Reused code, fonts and data:
 - [Geist (typeface bundled with the nk design system; the hub's own pages no longer use it)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (ships with the nk design system; the hub's own pages no longer use it)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 - [three.js (draws the 3D scene on the front page)](https://github.com/mrdoob/three.js), MIT. Files: `public/stage-3d.js`, `public/stage-LICENSES.txt`
-- [topojson-client (reads the map on the globe)](https://github.com/topojson/topojson-client), ISC. Files: `public/stage-3d.js`
-- [world-atlas, from Natural Earth (the land shapes on the globe)](https://github.com/topojson/world-atlas), ISC; Natural Earth data is public domain. Files: `public/stage-3d.js`
+- [Chau Philomene One (the letters in the tiled wall on the NYC Trains screen)](https://fonts.google.com/specimen/Chau+Philomene+One), SIL Open Font License 1.1. Files: `public/art/cards/nyctrains.js`
+- [Big Shoulders (the letters on the marquee on the Reelmap screen)](https://github.com/xotypeco/big_shoulders), SIL Open Font License 1.1. Files: `public/art/cards/reelmap.js`
 
 The 3D objects and their pictures are modelled for this site (tools/stage). The design-system copy in public/ds is first-party.

@@ -1,0 +1,59 @@
+{
+ "id": "sub:114",
+ "story": [
+  [
+   "The first last stop",
+   "On October 27, 1904, the city’s first subway opened, and this was the end of the line. Mayor George McClellan drove the first train himself for part of the way. The trip from City Hall took 26 minutes. The public was let in at seven that evening.",
+   [
+    "loc",
+    "audubon",
+    "nyt"
+   ]
+  ],
+  [
+   "Why it stopped here",
+   "The line was meant to run one stop farther, to 157th Street. The tracks already reached it, but the painting and plaster were not finished. So trains turned back at 145th Street for about two weeks, until 157th Street opened on November 12, 1904.",
+   [
+    "wiki",
+    "audubon"
+   ]
+  ],
+  [
+   "Trains in storage",
+   "Look out of the window just south of the station. An underground train yard with five tracks lies between here and 137th Street. You can see it from passing trains.",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ],
+  [
+   "Crooked platforms",
+   "The two platforms do not quite line up. They were too short for ten-car trains, so in 1948 they were made longer. Workers added to the south end of the uptown platform and the north end of the downtown one.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "loc": [
+   "Library of Congress, Today in History, October 27",
+   "https://www.loc.gov/item/today-in-history/october-27"
+  ],
+  "nyt": [
+   "The New York Times, 1904-2004, That First Day, 2004",
+   "http://www.nytimes.com/2004/03/28/nyregion/1904-2004-that-first-day-pomp-and-then-the-populace.html"
+  ],
+  "audubon": [
+   "Audubon Park, 157th Street Subway Station",
+   "http://www.audubonparkny.com/AudubonPark157thStreetSubway.html"
+  ],
+  "wiki": [
+   "Wikipedia, 145th Street station",
+   "https://en.wikipedia.org/wiki/145th_Street_station_(IRT_Broadway%E2%80%93Seventh_Avenue_Line)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ]
+ }
+}

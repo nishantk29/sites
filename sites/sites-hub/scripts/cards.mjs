@@ -78,9 +78,20 @@ export function readCard(dir) {
     const { still, motion } = card.art, both = typeof still === 'string' ? { light: still } : still;
     if (!card.art.alt || card.art.alt.length < 20) fail('"art" needs an "alt" that says what the picture shows');
     out.art = { ink: !!card.art.ink, alt: card.art.alt, light: find(both.light), dark: both.dark && find(both.dark), motion: motion && find(motion) };
-    if (out.art.motion && /^\s*import\s|\bimport\(/m.test(fs.readFileSync(out.art.motion, 'utf8'))) fail(`${motion} imports other files, but only that one file is copied`);
+    if (out.art.motion) out.art.motion = parts(out.art.motion, (why) => fail(`${motion}: ${why}`));
   }
   return out;
+}
+// A moving picture and the files beside it that it imports, the picture first.
+function parts(file, fail, seen = []) {
+  if (seen.includes(file)) return seen;
+  if (!fs.existsSync(file)) fail(`there is no ${path.basename(file)}`);
+  seen.push(file);
+  for (const [, from] of fs.readFileSync(file, 'utf8').matchAll(/(?:^\s*(?:import|export)\b[^'";]*|\bimport\s*\(\s*)['"]([^'"]+)['"]/gm)) {
+    if (!/^\.\/[\w-]+\.js$/.test(from)) fail(`it imports ${from}, but only files in the same folder are copied`);
+    parts(path.join(path.dirname(file), from), fail, seen);
+  }
+  return seen;
 }
 // Latin faces come first in every stylesheet here, so the first face with the right weight is the one the name uses.
 const covers = (face, weight) => { const [lo, hi = lo] = (face.get('font-weight') ?? '400').split(/\s+/).map((w) => +w || (w === 'bold' ? 700 : 400)); return weight >= lo && weight <= hi; };
@@ -102,9 +113,18 @@ export function placeArt(sites, dir = path.join(HUB, 'public/art/cards')) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   const put = (from, name) => { const file = `${name}${path.extname(from)}`; fs.copyFileSync(from, path.join(dir, file)); return `/art/cards/${file}`; };
+  const move = (files, host) => { fs.mkdirSync(path.join(dir, host)); files.forEach((f, i) => fs.copyFileSync(f, path.join(dir, host, i ? path.basename(f) : 'card.js'))); return `/art/cards/${host}/card.js`; };
   return new Map(sites.filter((s) => s.art).map((s) => [s.host, {
-    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && put(s.art.motion, s.host),
+    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && move(s.art.motion, s.host),
   }]));
+}
+
+// A stripe of every site's colour for the top of the foot. It is a file because the page allows no pictures inside its CSS.
+export function stripe(sites) {
+  const lively = (s) => [s.light.mark, s.dark.mark, s.light.tint, s.dark.tint].filter((c) => contrast(c, '#2b0a16') >= 3)
+    .sort((a, b) => spread(b) - spread(a))[0] ?? s.light.tint;
+  const spread = (c) => Math.max(...channels(c)) - Math.min(...channels(c));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${sites.length} 1" preserveAspectRatio="none">${sites.map((s, i) => `<path fill="${lively(s)}" d="M${i} 0h1v1h-1z"/>`).join('')}</svg>\n`;
 }
 
 // The stylesheet that gives every site its own ground, ink, mark and lettering, in light and in dark.
@@ -116,16 +136,12 @@ export function cardsCss(sites, placed = new Map()) {
   // Art with a picture of its own for the dark.
   const swapped = (scope) => sites.filter((s) => placed.get(s.host)?.dark).map(({ host: h }) => `${scope} .site--${h} .site__art,${scope} .jump--${h} .jump__art{content:url("${placed.get(h).dark}")}\n`).join('');
   // The thin rule at the foot: one stretch for each site, in whichever of its colours is the liveliest there.
-  const lively = (s) => [s.light.mark, s.dark.mark, s.light.tint, s.dark.tint].filter((c) => contrast(c, '#2b0a16') >= 3)
-    .sort((a, b) => spread(b) - spread(a))[0] ?? s.light.tint;
-  const spread = (c) => Math.max(...channels(c)) - Math.min(...channels(c));
-  const rule = `%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${sites.length} 1' preserveAspectRatio='none'%3E${sites.map((s, i) => `%3Cpath fill='%23${lively(s).slice(1)}' d='M${i} 0h1v1h-1z'/%3E`).join('')}%3C/svg%3E`;
   return `/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
 ${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
 @media (prefers-color-scheme:dark){${auto}{${set('dark')}}}
 ${chosen}{${set('dark')}}
 ${sites.map(({ host: h }) => `.site--${h},.jump--${h},:root[data-showing="${h}"] .walk{--tint:var(--t-${h});--ink:var(--i-${h});--ink-2:var(--i2-${h});--ink-3:var(--i3-${h});--mark:var(--m-${h});--stage-dark:var(--d-${h})}\n.tick--${h}{--mark:var(--m-${h})}`).join('\n')}
 ${turned('', 'light')}@media (prefers-color-scheme:dark){${turned(`${auto} `, 'dark')}${swapped(auto)}}
-${turned(`${chosen} `, 'dark')}${swapped(chosen)}${sites.filter((s) => s.font && (!s.font.file || lettered(s))).map((s) => `.site--${s.host} .site__name{font-family:${s.font.file ? `"${s.host} name",` : ''}${s.font.family};font-weight:${s.font.weight};font-style:${s.font.style}}\n`).join('')}.home .nk-foot__in::before{background-image:url("data:image/svg+xml,${rule}")}
+${turned(`${chosen} `, 'dark')}${swapped(chosen)}${sites.filter((s) => s.font && (!s.font.file || lettered(s))).map((s) => `.site--${s.host} .site__name{font-family:${s.font.file ? `"${s.host} name",` : ''}${s.font.family};font-weight:${s.font.weight};font-style:${s.font.style}}\n`).join('')}.home .nk-foot__in::before{background-image:url("/art/cards/stripe.svg")}
 `;
 }

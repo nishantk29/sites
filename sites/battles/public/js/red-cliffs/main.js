@@ -5,6 +5,8 @@ import { readAlong, mountOpening } from '../engine/lessons.js';
 import { poseAt, chapterAt, smooth } from '../engine/timeline.js';
 import * as battle from './battle.js';
 import * as art from './night.js';
+import { mountMoment } from '../engine/moment.js';
+import { qiangjin } from './qiangjin.js';
 
 // One shot per chapter: where the camera starts, how it moves by the chapter's end (`to`), and which unit it rides with.
 const WIDE = [
@@ -36,6 +38,8 @@ const quiet = innerWidth < 600 || tall();
 if (quiet) document.getElementById('names').checked = false;
 const player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.12, closest: 24 });
 readAlong({ player, chapters: battle.CHAPTERS });
+// Chapter 5 is drawn a second time, as gold cut into black lacquer. The two "what if" versions end differently, so they keep the night.
+mountMoment({ player, ...battle.MOMENT, when: () => !art.lesson.mode, art: qiangjin });
 const showOpening = mountOpening(player, { quiet });
 
 // The strategy lines beside the picture, and the two "what if" versions.
