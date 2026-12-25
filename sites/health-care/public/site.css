@@ -221,8 +221,9 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 @media (min-width:700px){.hc .hc-ladder summary span{display:block;font-family:var(--font);font-weight:600;font-size:var(--fs-body);margin-left:auto;text-align:right}}
 
 /* the front page map: blocks of colour that lead on */
-.hc-map{display:grid;grid-template-columns:1fr 1fr}
-.hc .hc-map a{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s5) var(--margin);text-decoration:none;color:#14123a;min-width:0}
+.hc-where{background:var(--deep);padding:0 var(--margin) var(--s7)}
+.hc-map{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);box-sizing:border-box;width:min(var(--maxw),100%);margin-inline:auto}
+.hc .hc-map a{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4);text-decoration:none;color:#14123a;min-width:0}
 .hc .hc-map a:focus-visible{outline:3px solid #14123a;outline-offset:-6px}
 .hc-map b{font-family:var(--font-display);font-size:var(--fs-title3);line-height:1.1}
 .hc-map a>span:last-child{font-size:var(--fs-sub);line-height:1.35}
@@ -295,7 +296,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 
 /* the end of each page */
 .hc .hc-note{margin:0;padding:var(--s5) var(--margin);text-align:center;color:var(--ink-2);background:var(--bg-alt)}
-.hc .hc-next{display:grid;gap:var(--s1);padding:var(--s6) var(--margin);text-align:center;color:#14123a;text-decoration:none}
+.hc .hc-next{display:grid;gap:var(--s1);padding:var(--s6) max(var(--margin),(100% - var(--maxw))/2);text-align:center;color:#14123a;text-decoration:none}
 .hc-next b{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2)}
 .hc .hc-next:focus-visible{outline:3px solid #14123a;outline-offset:-6px}
 .hc-time .hc-slider{display:grid;grid-template-columns:minmax(0,1fr);max-width:24rem}

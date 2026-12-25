@@ -32,9 +32,9 @@ ${moneyPicture()}</div>
 ${src(CMS_NHE, HL, MACPAC)}
 </div></section>
 
-<nav class="hc-map" aria-label="Where to go next">
+<nav class="hc-where" aria-label="Where to go next"><div class="hc-map">
 ${MAP.map(([href, c, title, text, pic]) => `<a class="m-${c}" href="${href}"><span class="hc-pic" aria-hidden="true">${pic}</span><b>${title}</b><span>${text}</span></a>`).join('')}
-</nav>
+</div></nav>
 
 ${band('plain', 'changing', 'What changes in 2027', `<p class="hc-intro">As of December 24, 2026. Court cases and state choices can still change these.</p>
 ${defs([
