@@ -5,7 +5,6 @@
 .f-std{--f-band:color-mix(in srgb,var(--f-accent) 16%,#020c08)}
 .f-std .f-header,.f-std .f-footer--game,.f-std .f-home__hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5}
 .f-std .f-header{background:var(--f-band);border-bottom:0}
-.f-std .f-header-logo{outline:0}
 .f-std .f-nav-btn{border-radius:var(--f-r-round);background:color-mix(in srgb,#F1F9F5 14%,transparent)}
 
 /* the end: one calm band in the deep shade, the sign-off in the game's heading face, two quiet links, and one fine rail of the accent */
@@ -38,7 +37,7 @@
 
 /* the front of a game: the top bar runs straight into its picture and name, on one deep field the width of the screen */
 .f-std .f-home{gap:var(--f-s6);padding-top:0}
-.f-std .f-home__hero{background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
+.f-std .f-home__hero{margin:0;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
 .f-std .f-home__mascot{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
 .f-std .f-home__mascot > *{display:none}
 /* A phone held upright: the picture gives up height so every way to start shows without scrolling. */

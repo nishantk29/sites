@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "R-001",
-      "rule": "Header: app logo and name on the left, linking to the app home",
+      "rule": "Header: the app's name on the left in its own lettering, linking to the app home (no logo in the bar, owner 2026-12-25)",
       "source": "design standard (Page shell)",
       "scope": "all",
       "check": "scripts/site-chrome.test.mjs",
@@ -615,7 +615,7 @@
     },
     {
       "id": "R-070",
-      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (logo, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
+      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (the name, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
       "source": "owner ask 2026-12-13 (why is the logo misaligned and inconsistent)",
       "scope": "all",
       "check": "scripts/header-align.e2e.mjs",
@@ -1290,7 +1290,7 @@
     },
     {
       "id": "R-145",
-      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "rule": "The top bar is one row: the name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
       "source": "owner ask 2026-12-22",
       "scope": "all",
       "check": "scripts/foundation-check.mjs",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "R-152",
-      "rule": "Every app, game and site wears one header: a 56px bar, the same logo tile and menu button in the same place, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+      "rule": "Every app, game and site wears one header: a 56px bar, the name and menu button in the same place, no logo, and a menu of Home, the family link, light/dark and help; only colour and font differ",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "scripts/header-consistency.test.mjs",
@@ -2397,6 +2397,15 @@
     },
     {
       "id": "R-268",
+      "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
+      "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-269",
       "rule": "Every game has its own self-hosted title face; all other game text is Rubik",
       "source": "owner ask 2026-12-25",
       "scope": "all",

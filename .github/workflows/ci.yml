@@ -100,8 +100,9 @@ jobs:
   # Every slower job needs this one, so a stale stamp or kit drift fails the PR in about a minute.
   quick:
     runs-on: ubuntu-latest
-    # A shared-kit change runs every game's unit tests here, which takes just over 8 minutes.
-    timeout-minutes: 15
+    # A change to a shared kit (the top bar, the tokens) regenerates every app, so this job runs every app's unit tests, one after
+    # another: about 15 minutes for the whole family. Eight minutes stopped such a change (PR 602) before its tests had run.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:

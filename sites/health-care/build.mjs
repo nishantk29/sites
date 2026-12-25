@@ -33,7 +33,7 @@ const whole = (html) => html.replace(/(\d) (billion|trillion|million|years?|mont
   .replace(new RegExp(`\\b(${MONTH}) (\\d)`, 'g'), '$1&nbsp;$2').replace(/\b(Part|Phase|Level|Step) ([A-D\d])\b/g, '$1&nbsp;$2');
 
 function page({ file, path, title, description, main, script }) {
-  const header = { name: 'Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
+  const header = { name: 'US Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
   if (path === '/help/') header.current = '/help/';
   const out = new URL(`public/${file}`, import.meta.url);
   mkdirSync(new URL('.', out), { recursive: true });
