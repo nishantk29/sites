@@ -1746,6 +1746,159 @@
       "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-196",
+      "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-197",
+      "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/first-screen.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-198",
+      "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. All ten pages have it.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/opening.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-201",
+      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion). Ayacucho first; the other nine wait for the owner's reaction.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-202",
+      "rule": "Every site can be read in the 50 most spoken languages; one site is previewed before the rest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-203",
+      "rule": "Translated pages keep each site's own fonts where they cover the script, otherwise the closest free match at matching weights and sizes, loading only the script shown",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-204",
+      "rule": "A translated page that no native speaker has read says so, and links to the English",
+      "source": "coordinator relay of owner release ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-205",
+      "rule": "Manuals explains how each kind of device works: one explainer per kind, linked from every model of that kind, in the site's ink style with real sources",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/how.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-206",
+      "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-207",
+      "rule": "Power explains which plants run each hour and why, with a working picture of the queue, prices by place and the market rules, every figure sourced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/dispatch.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-208",
+      "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-209",
+      "rule": "Power shows what makes US electricity by year and the technologies coming next, each with its status, source and date",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/mix-loan.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-210",
+      "rule": "Power explains who invests in power plants, what the cost of money does to the price, and who promises to buy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/mix-loan.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-211",
+      "rule": "Power has a searchable list of industry words in plain English, each linked to the page that shows it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/words.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-212",
+      "rule": "Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
     }
   ]
 }

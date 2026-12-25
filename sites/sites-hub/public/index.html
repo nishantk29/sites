@@ -5,24 +5,31 @@
 <script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
 function ok(t){return t==='light'||t==='dark'?t:null}
 function saved(){var m=/(?:^|; )theme=(light|dark)(?:;|$)/.exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(K)}catch(e){}return ok(t)}
-function save(t){var h=location.hostname,dom=/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'';
-document.cookie=K+'='+t+dom+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(ls)try{ls.setItem(K,t)}catch(e){}}
-function cur(){return d.getAttribute('data-theme')||d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
-function apply(t){if(t&&t!==d.getAttribute('data-theme'))d.setAttribute('data-theme',t)}
+function put(v,age){var h=location.hostname;document.cookie=K+'='+v+(/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'')+'; Path=/; '+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}
+function save(t){put(t,'Max-Age=31536000');if(ls)try{ls.setItem(K,t)}catch(e){}}
+function forget(){put('','Max-Age=0');if(ls)try{ls.removeItem(K)}catch(e){}d.removeAttribute('data-theme')}
+function dev(){return d.getAttribute('data-theme-auto')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function cur(){return d.getAttribute('data-theme')||dev()}
+function apply(t){if(t)d.setAttribute('data-theme',t)}
+function bar(){var e=document.querySelector('.nk-top,.f-header'),s=document.querySelectorAll('meta[name=theme-color]'),c,i,x;
+for(;e;e=e.parentElement){c=getComputedStyle(e).backgroundColor;if(!/^transparent|, 0\)$|\/ 0\)$/.test(c))break}
+if(!e){if(!d.getAttribute('data-theme'))return;c=getComputedStyle(d).backgroundColor}
+if(c[0]!=='r'){x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);c='rgb('+x.getImageData(0,0,1,1).data.slice(0,3)+')'}
+if(!s.length){x=document.head.appendChild(document.createElement('meta'));x.name='theme-color';s=[x]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',c);s[i].removeAttribute('media')}}
 function sync(){var c=cur(),o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-toggle]');
 for(i=0;i<s.length;i++){n=c==='dark'?'Switch to light mode':'Switch to dark mode';s[i].setAttribute('aria-label',n);s[i].setAttribute('title',n);s[i].setAttribute('aria-pressed',c==='dark'?'true':'false')}
-if(!o)return;
 s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
-for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',n===o?'all':'not all')}
-s=document.querySelectorAll('meta[name=theme-color]');var bg=getComputedStyle(d).backgroundColor;
-if(!s.length){var m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);s=[m]}
-for(i=0;i<s.length;i++){s[i].setAttribute('content',bg);s[i].removeAttribute('media')}}
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',o?(n===o?'all':'not all'):'(prefers-color-scheme: '+n+')')}
+bar()}
+function later(){sync();setTimeout(bar,400)}
 var t=saved();apply(t);if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
-document.addEventListener('DOMContentLoaded',sync);
-addEventListener('pageshow',function(e){if(e.persisted){apply(saved());sync()}});
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
-document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
-var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync()});
+document.addEventListener('DOMContentLoaded',later);
+addEventListener('pageshow',function(e){if(e.persisted){d.removeAttribute('data-theme');apply(saved());later()}});
+try{new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-toggle]');if(!b)return;
+var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('data-theme',n);save(n)}sync()});
 })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hate the Spurs</title>
@@ -39,6 +46,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cards.css">
 <script type="module" src="/stage.js"></script>
 </head>
 <body class="home">
@@ -51,7 +59,7 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <li><a class="jump jump--receipts" href="#receipts"><img class="jump__art" src="/art/receipts.webp" width="1200" height="900" alt=""><span>Upstream</span></a></li>
 <li><a class="jump jump--nyctrains" href="#nyctrains"><img class="jump__art" src="/art/nyctrains.webp" width="1200" height="900" alt=""><span>NYC Trains</span></a></li>
 <li><a class="jump jump--reelmap" href="#reelmap"><img class="jump__art" src="/art/reelmap.webp" width="1200" height="900" alt=""><span>Reelmap</span></a></li>
-<li><a class="jump jump--manuals" href="#manuals"><img class="jump__art" src="/art/manuals.webp" width="1200" height="900" alt=""><span>Manuals</span></a></li>
+<li><a class="jump jump--manuals" href="#manuals"><img class="jump__art" src="/art/cards/manuals.svg" width="1200" height="900" alt=""><span>Manuals</span></a></li>
 <li><a class="jump jump--power" href="#power"><img class="jump__art" src="/art/power.webp" width="1200" height="900" alt=""><span>Power</span></a></li>
 <li><a class="jump jump--gamenight" href="#gamenight"><img class="jump__art" src="/art/gamenight.webp" width="1200" height="900" alt=""><span>Game Night</span></a></li>
 <li><a class="jump jump--battles" href="#battles"><img class="jump__art" src="/art/battles.webp" width="1200" height="900" alt=""><span>Battles</span></a></li>
@@ -61,66 +69,66 @@ var n=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',n);save(n);sync(
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>
 <div class="walk__sites">
-<section class="site site--receipts" id="receipts" data-site="receipts" aria-labelledby="receipts-name">
+<section class="site site--receipts" id="receipts" data-site="receipts" aria-labelledby="receipts-name" data-thing="gates">
   <img class="site__art" src="/art/receipts.webp" width="1200" height="900" alt="A block of yellow land with a blue river winding down it through four pairs of red gates, all open.">
   <div class="site__words">
     <h2 class="site__name" id="receipts-name">Upstream</h2>
-    <p class="site__desc">Shows who decides what in New York City, and what each of the mayor’s plans would take.</p>
+    <p class="site__desc">A guide to who decides what in New York, and what the mayor’s plans would take.</p>
     <p class="site__fact">26 plans and 17 parts of government, each with its sources</p>
-    <a class="go" href="https://receipts.hatethespurs.com/" data-name="Upstream" data-desc="Shows who decides what in New York City, and what each of the mayor’s plans would take.">Open Upstream</a>
+    <a class="go" href="https://receipts.hatethespurs.com/" data-name="Upstream" data-desc="A guide to who decides what in New York, and what the mayor’s plans would take.">Open Upstream</a>
   </div>
 </section>
-<section class="site site--nyctrains" id="nyctrains" data-site="nyctrains" aria-labelledby="nyctrains-name">
+<section class="site site--nyctrains" id="nyctrains" data-site="nyctrains" aria-labelledby="nyctrains-name" data-thing="train">
   <img class="site__art" src="/art/nyctrains.webp" width="1200" height="900" alt="A stainless steel 7 train car on a length of track, lights on." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="nyctrains-name">NYC Trains</h2>
-    <p class="site__desc">Shows the next trains at the stations you save, for the subway, LIRR and PATH.</p>
+    <p class="site__desc">Live arrival times for the subway, LIRR and PATH stations you save.</p>
     <p class="site__fact">600 stations on the subway, LIRR and PATH</p>
-    <a class="go" href="https://nyctrains.hatethespurs.com/" data-name="NYC Trains" data-desc="Shows the next trains at the stations you save, for the subway, LIRR and PATH.">Open NYC Trains</a>
+    <a class="go" href="https://nyctrains.hatethespurs.com/" data-name="NYC Trains" data-desc="Live arrival times for the subway, LIRR and PATH stations you save.">Open NYC Trains</a>
   </div>
 </section>
-<section class="site site--reelmap" id="reelmap" data-site="reelmap" aria-labelledby="reelmap-name">
+<section class="site site--reelmap" id="reelmap" data-site="reelmap" aria-labelledby="reelmap-name" data-thing="globe">
   <img class="site__art" src="/art/reelmap.webp" width="1200" height="900" alt="A globe on a brass stand with a loop of film around it." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="reelmap-name">Reelmap</h2>
-    <p class="site__desc">Watch any show with the streaming subscriptions and VPN you already have.</p>
-    <a class="go" href="https://reelmap.hatethespurs.com/" data-name="Reelmap" data-desc="Watch any show with the streaming subscriptions and VPN you already have.">Open Reelmap</a>
+    <p class="site__desc">Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.</p>
+    <a class="go" href="https://reelmap.hatethespurs.com/" data-name="Reelmap" data-desc="Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.">Open Reelmap</a>
   </div>
 </section>
-<section class="site site--manuals" id="manuals" data-site="manuals" aria-labelledby="manuals-name">
-  <img class="site__art" src="/art/manuals.webp" width="1200" height="900" alt="An instruction booklet on a stand, open at an exploded drawing of a speaker." loading="lazy">
+<section class="site site--manuals" id="manuals" data-site="manuals" aria-labelledby="manuals-name" data-thing="booklet" data-art="/art/cards/manuals.svg">
+  <img class="site__art" src="/art/cards/manuals.svg" width="1200" height="900" alt="An ink drawing of a camera with its lens taken apart." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="manuals-name">Manuals</h2>
-    <p class="site__desc">Finds the maker's own manual for a device and saves it with a clear file name.</p>
-    <p class="site__fact">127 models from 57 brands so far</p>
-    <a class="go" href="https://manuals.hatethespurs.com/" data-name="Manuals" data-desc="Finds the maker's own manual for a device and saves it with a clear file name.">Open Manuals</a>
+    <p class="site__desc">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
+    <p class="site__fact">Official manuals, sorted by brand</p>
+    <a class="go" href="https://manuals.hatethespurs.com/" data-name="Manuals" data-desc="Type a brand or model. You get the maker's own PDF, saved with a name you can find later.">Open Manuals</a>
   </div>
 </section>
-<section class="site site--power" id="power" data-site="power" aria-labelledby="power-name">
+<section class="site site--power" id="power" data-site="power" aria-labelledby="power-name" data-thing="rotor">
   <img class="site__art" src="/art/power.webp" width="1200" height="900" alt="The rotor of a gas turbine on two bearings, with rows of steel and copper blades." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="power-name">Power</h2>
-    <p class="site__desc">Estimates what a new power plant costs to build in two US power markets, and what its power sells for.</p>
-    <p class="site__fact">7 plant types, costs last checked 13 Dec 2026</p>
-    <a class="go" href="https://power.hatethespurs.com/" data-name="Power" data-desc="Estimates what a new power plant costs to build in two US power markets, and what its power sells for.">Open Power</a>
+    <p class="site__desc">How the power system works, from the plant to your plug.</p>
+    <p class="site__fact">Plant types with sourced costs</p>
+    <a class="go" href="https://power.hatethespurs.com/" data-name="Power" data-desc="How the power system works, from the plant to your plug.">Open Power</a>
   </div>
 </section>
-<section class="site site--gamenight" id="gamenight" data-site="gamenight" aria-labelledby="gamenight-name">
+<section class="site site--gamenight" id="gamenight" data-site="gamenight" aria-labelledby="gamenight-name" data-thing="games">
   <img class="site__art" src="/art/gamenight.webp" width="1200" height="900" alt="A fanned hand of cards with two dice and stacks of chips." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="gamenight-name">Game Night</h2>
-    <p class="site__desc">Party games for people in the same room. Most run on one phone passed around.</p>
+    <p class="site__desc">Games to play together in the same room, most on one phone, all working offline.</p>
     <p class="site__fact">17 games, from Mafia Night to Cribbage</p>
-    <a class="go" href="https://gamenight.hatethespurs.com/" data-name="Game Night" data-desc="Party games for people in the same room. Most run on one phone passed around.">Open Game Night</a>
+    <a class="go" href="https://gamenight.hatethespurs.com/" data-name="Game Night" data-desc="Games to play together in the same room, most on one phone, all working offline.">Open Game Night</a>
   </div>
 </section>
-<section class="site site--battles" id="battles" data-site="battles" aria-labelledby="battles-name">
+<section class="site site--battles" id="battles" data-site="battles" aria-labelledby="battles-name" data-thing="battle">
   <img class="site__art" src="/art/battles.webp" width="1200" height="900" alt="Two armies of small pieces, one closing round the other in a crescent." loading="lazy">
   <div class="site__words">
     <h2 class="site__name" id="battles-name">Battles</h2>
-    <p class="site__desc">Ten famous battles as moving pictures, each drawn in the art of its own place and time.</p>
+    <p class="site__desc">Ten famous fights, and the move that won each one.</p>
     <p class="site__fact">10 battles, from 216 BC to 1942</p>
-    <a class="go" href="https://battles.hatethespurs.com/" data-name="Battles" data-desc="Ten famous battles as moving pictures, each drawn in the art of its own place and time.">Open Battles</a>
+    <a class="go" href="https://battles.hatethespurs.com/" data-name="Battles" data-desc="Ten famous fights, and the move that won each one.">Open Battles</a>
   </div>
 </section>
 </div>

@@ -1,7 +1,7 @@
 // Red Cliffs' page: hands the shared player this battle's history, its art and its camera shots, and moves the camera
 // through each chapter so that it goes with the action.
 import { mountPlayer } from '../engine/player.js';
-import { readAlong } from '../engine/lessons.js';
+import { readAlong, mountOpening } from '../engine/lessons.js';
 import { poseAt, chapterAt, smooth } from '../engine/timeline.js';
 import * as battle from './battle.js';
 import * as art from './night.js';
@@ -31,10 +31,12 @@ const whole = { x: 0, z: -4, dist: 160, yaw: -0.15, pitch: 0.34 };
 const field = document.getElementById('field');
 const tall = () => field.clientWidth < field.clientHeight * 0.9;
 const shots = (tall() ? TALL : WIDE).map(({ x, z, dist, yaw, pitch }) => ({ x, z, dist, yaw, pitch }));
-// Names would crowd a narrow picture, so a phone starts without them.
-if (innerWidth < 600 || tall()) document.getElementById('names').checked = false;
+// Names would crowd a narrow picture, so a phone starts without them (the opening shows them until the battle starts).
+const quiet = innerWidth < 600 || tall();
+if (quiet) document.getElementById('names').checked = false;
 const player = mountPlayer({ battle, art, shots, whole, seed: 208, lowest: 0.12, closest: 24 });
 readAlong({ player, chapters: battle.CHAPTERS });
+const showOpening = mountOpening(player, { quiet });
 
 // The strategy lines beside the picture, and the two "what if" versions.
 const { LESSONS, WHAT_IF } = battle;
@@ -42,6 +44,7 @@ const $ = (id) => document.getElementById(id);
 const tries = [...document.querySelectorAll('[data-whatif]')];
 let shown = '';
 function teach(i) {
+  showOpening(i);
   const what = art.lesson.mode && WHAT_IF[art.lesson.mode];
   // What if is offered while the plan is in play; at the end comes the idea to take away.
   $('try').hidden = i < 2 || i > 4 && !what;

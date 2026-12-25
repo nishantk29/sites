@@ -1,8 +1,11 @@
 // Starfall: a vertical shooter with waves, a boss every fifth wave and upgrades. Original code and art.
 import { W, H, PAL, clamp, rng, rectsOverlap, label } from '../engine.js';
+import { scene, shade, rr, dot, block, effects, stamp } from '../look.js';
 
 export const meta = {
-  id: 'starfall', name: 'Starfall', accent: PAL.lilac,
+  id: 'starfall', name: 'Starfall', accent: PAL.lilac, field: '#1D1446',
+  peek: { at: 0.12, play: (g) => { for (let i = 0; i < 130; i++) g.step(); } },
+  flatPad: true,
   how: ['Drag to steer your ship. It fires by itself.', 'Clear each wave. Every fifth wave is a boss with a lot of armour.', 'Pick up what the enemies drop: P adds shots, R fires faster, S gives a shield.'],
   keyHelp: 'Keys: the arrow keys steer.',
   levels: true,
@@ -22,10 +25,42 @@ export const shotPattern = (level) => (level <= 1 ? [0] : level === 2 ? [-0.12, 
 // Level n is wave n: clear it to open the next. Your ship starts with more guns as the waves get harder (one more every 15 levels).
 export const startGun = (n) => Math.min(3, 1 + Math.floor(n / 15));
 
+const HULLS = [PAL.lilac, PAL.sky, PAL.clay];
+// The flying things, drawn once each: a hull with a darker belly, a dome and an engine.
+const invader = (c, x, y, color, hit) => stamp(c, `invader:${color}:${hit}`, x - 17, y - 14, 34, 30, (k) => {
+  const p = (a) => { k.beginPath(); a.forEach(([u, v], i) => (i ? k.lineTo(u, v) : k.moveTo(u, v))); k.closePath(); k.fill(); };
+  const main = hit ? '#FFFFFF' : color;
+  k.fillStyle = shade(color, -0.45); p([[2, 8], [32, 8], [23, 20], [17, 28], [11, 20]]);
+  k.fillStyle = main; p([[1, 5], [33, 5], [24, 16], [17, 24], [10, 16]]);
+  k.fillStyle = shade(main, 0.35); rr(k, 6, 5, 22, 2.4, 1);
+  k.fillStyle = PAL.ink; dot(k, 12.5, 11, 2.6); dot(k, 21.5, 11, 2.6);
+  k.fillStyle = '#FFFFFF'; dot(k, 13.2, 11.6, 1); dot(k, 20.8, 11.6, 1);
+});
+const mothership = (c, x, y, hit) => stamp(c, `boss:${hit}`, x - 54, y - 36, 108, 74, (k) => {
+  const main = hit ? '#FFFFFF' : PAL.clay;
+  k.fillStyle = shade(PAL.lilac, -0.1); k.beginPath(); k.arc(54, 28, 24, Math.PI, 0); k.fill();
+  k.fillStyle = shade(PAL.lilac, 0.45); k.beginPath(); k.arc(47, 24, 6, 0, 7); k.fill();
+  k.fillStyle = shade(PAL.clay, -0.5); rr(k, 2, 30, 104, 26, 13);
+  k.fillStyle = main; rr(k, 2, 26, 104, 24, 12);
+  k.fillStyle = shade(main, 0.35); rr(k, 14, 28, 80, 3.5, 2);
+  k.fillStyle = PAL.ink; for (const u of [22, 43, 65, 86]) dot(k, u, 39, 4.6);
+  k.fillStyle = PAL.barley; for (const u of [22, 43, 65, 86]) dot(k, u, 39, 2.4);
+  k.fillStyle = shade(PAL.clay, -0.3); k.beginPath(); k.moveTo(36, 50); k.lineTo(72, 50); k.lineTo(62, 68); k.lineTo(46, 68); k.fill();
+});
+const hero = (c, x, y) => stamp(c, 'hero', x - 20, y - 20, 40, 42, (k) => {
+  k.fillStyle = shade(PAL.sky, -0.25); k.beginPath(); k.moveTo(20, 12); k.lineTo(37, 34); k.lineTo(20, 29); k.lineTo(3, 34); k.closePath(); k.fill();
+  k.fillStyle = PAL.barley; rr(k, 3, 24, 4, 11, 2); rr(k, 33, 24, 4, 11, 2);
+  k.fillStyle = PAL.paper; k.beginPath(); k.moveTo(20, 1); k.quadraticCurveTo(29, 15, 26, 33); k.lineTo(14, 33); k.quadraticCurveTo(11, 15, 20, 1); k.fill();
+  k.fillStyle = shade(PAL.paper, -0.22); k.beginPath(); k.moveTo(20, 1); k.quadraticCurveTo(29, 15, 26, 33); k.lineTo(20, 33); k.fill();
+  k.fillStyle = PAL.ink; k.beginPath(); k.ellipse(20, 17, 3.6, 6, 0, 0, 7); k.fill();
+  k.fillStyle = PAL.sky; k.beginPath(); k.ellipse(19, 15.5, 1.8, 3.4, 0, 0, 7); k.fill();
+});
+
 export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} }, calm = false, best = 0 } = {}) {
   const g = { score: 0, over: false, best, wave: level - 1, lives: 3, cleared: false, stars: 0 };
   const ship = { x: W / 2, y: 480, w: 26, h: 26 };
-  let enemies = [], shots = [], bullets = [], ups = [], stars = [], held = {}, fireT = 0, gun = startGun(level), rate = 0, shield = 0, invuln = 0, banner = 0, flash = [], t = 0, shake = 0, target = null;
+  let enemies = [], shots = [], bullets = [], ups = [], stars = [], held = {}, fireT = 0, gun = startGun(level), rate = 0, shield = 0, invuln = 0, banner = 0, flash = [], t = 0, target = null;
+  const fx = g.fx = effects(calm);
   for (let i = 0; i < 40; i++) stars.push({ x: rand() * W, y: rand() * H, s: 0.4 + rand() * 1.2 });
   const startWave = () => {
     g.wave++; banner = 100;
@@ -40,7 +75,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
   const hurt = () => {
     if (invuln > 0) return;
     if (shield > 0) { shield = 0; invuln = 60; sfx.blip(200, 0.1); return; }
-    g.lives--; invuln = 120; gun = Math.max(1, gun - 1); if (!calm) shake = 12; sfx.blip(110, 0.3, 'sawtooth');
+    g.lives--; invuln = 120; gun = Math.max(1, gun - 1); fx.jolt(12); fx.burst(ship.x, ship.y, PAL.paper, 16, 5); sfx.blip(110, 0.3, 'sawtooth');
     if (g.lives <= 0) g.over = true;
   };
   g.step = () => {
@@ -48,7 +83,6 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     for (const s of stars) { s.y += s.s; if (s.y > H) { s.y = 0; s.x = rand() * W; } }
     if (g.over) return;
     if (banner > 0) banner--;
-    if (shake > 0) shake--;
     if (invuln > 0) invuln--;
     flash = flash.filter((f) => --f.t > 0);
     const sp = 5;
@@ -66,7 +100,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
       e.t++;
       if (e.y < e.ty) e.y += e.boss ? 1 : 1.6;
       else if (e.boss) { e.x += e.vx; if (e.x < 60 || e.x > W - 60) e.vx = -e.vx; }
-      else { e.x += Math.sin((e.t + e.ph * 20) / 40) * e.vx * 1.4; }
+      else { e.x += Math.sin((e.t + e.ph * 6) / 40) * e.vx * 1.4; }
       e.x = clamp(e.x, e.w / 2, W - e.w / 2);
       if (e.y >= 0 && e.t % e.fe === (e.boss ? 0 : (e.ph * 13) % e.fe)) {
         if (e.boss) for (const a of [-0.35, -0.12, 0.12, 0.35]) bullets.push({ x: e.x, y: e.y + 20, vx: Math.sin(a) * 3, vy: Math.cos(a) * 3, w: 8, h: 8 });
@@ -79,7 +113,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
       if (!s.dead && rectsOverlap({ x: s.x - 2, y: s.y - 6, w: 4, h: 12 }, { x: e.x - e.w / 2, y: e.y - e.h / 2, w: e.w, h: e.h })) {
         s.dead = true; e.hp--; flash.push({ x: e.x, y: e.y, r: e.w / 2, t: 5 });
         if (e.hp <= 0) {
-          e.dead = true; g.score += e.boss ? 1000 + g.wave * 50 : 10 * g.wave; sfx.blip(e.boss ? 200 : 520, e.boss ? 0.3 : 0.05, 'sawtooth');
+          e.dead = true; fx.burst(e.x, e.y, e.boss ? PAL.clay : HULLS[e.ph % HULLS.length], e.boss ? 50 : 10, e.boss ? 8 : 3.6); fx.ring(e.x, e.y, PAL.paper, e.boss ? 90 : 26); if (e.boss) fx.jolt(14); g.score += e.boss ? 1000 + g.wave * 50 : 10 * g.wave; sfx.blip(e.boss ? 200 : 520, e.boss ? 0.3 : 0.05, 'sawtooth');
           if (e.boss || rand() < DROP_RATE) ups.push({ x: e.x, y: e.y, kind: 'PRS'[Math.floor(rand() * 3)] });
         }
       }
@@ -91,37 +125,40 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     bullets = bullets.filter((b) => !b.dead);
     ups.forEach((u) => { u.y += 1.6; });
     for (const u of ups) if (Math.abs(u.x - ship.x) < 20 && Math.abs(u.y - ship.y) < 22) {
-      u.dead = true; sfx.blip(880, 0.1, 'triangle');
+      u.dead = true; fx.ring(u.x, u.y, PAL.pine, 36); sfx.blip(880, 0.1, 'triangle');
       if (u.kind === 'P') gun = Math.min(3, gun + 1); else if (u.kind === 'R') rate = Math.min(3, rate + 1); else shield = 1; g.score += 25;
     }
     ups = ups.filter((u) => !u.dead && u.y < H + 10);
     if (enemies.length === 0 && !g.over) { g.score += g.wave * 100; g.cleared = true; g.over = true; g.stars = Math.max(1, g.lives); }
   };
-  g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);
-    c.save();
-    if (shake > 0) c.translate((rand() - 0.5) * shake, (rand() - 0.5) * shake);
-    c.fillStyle = PAL.iron;
-    for (const s of stars) { c.globalAlpha = 0.25 + s.s / 2.4; c.fillRect(s.x, s.y, s.s > 1 ? 2 : 1, s.s > 1 ? 2 : 1); }
+  g.draw = (c, part = 1) => {
+    const back = 1 - part;
+    scene(c, 'starfall', (k) => {
+      k.fillStyle = meta.field; k.fillRect(0, 0, W, H);
+      k.fillStyle = shade(meta.field, 0.06); dot(k, 290, 150, 120); k.fillStyle = shade(meta.field, 0.12); dot(k, 300, 135, 84);
+      k.fillStyle = shade(meta.field, 0.09); dot(k, 40, 470, 60); k.fillStyle = shade(meta.field, 0.16); k.beginPath(); k.ellipse(40, 470, 96, 14, -0.35, 0, 7); k.fill(); k.fillStyle = shade(meta.field, 0.09); k.beginPath(); k.arc(40, 470, 60, Math.PI * 0.89, Math.PI * 1.89); k.fill();
+    });
+    c.save(); fx.shift(c);
+    c.fillStyle = PAL.paper;
+    for (const s of stars) { c.globalAlpha = 0.25 + s.s / 2.4; const d = s.s > 1.1 ? 1.5 : 0.9; dot(c, s.x, s.y - s.s * back, d); }
     c.globalAlpha = 1;
     for (const e of enemies) {
-      c.fillStyle = e.boss ? PAL.clay : PAL.lilac;
-      c.beginPath();
-      if (e.boss) { c.moveTo(e.x - 45, e.y - 10); c.lineTo(e.x, e.y + 25); c.lineTo(e.x + 45, e.y - 10); c.lineTo(e.x + 25, e.y - 25); c.lineTo(e.x - 25, e.y - 25); }
-      else { c.moveTo(e.x - 12, e.y - 9); c.lineTo(e.x + 12, e.y - 9); c.lineTo(e.x, e.y + 11); }
-      c.closePath(); c.fill();
-      if (e.max > 1) { c.fillStyle = PAL.paper; c.fillRect(e.x - e.w / 2, e.y - e.h / 2 - 7, e.w * (e.hp / e.max), 3); }
+      const hit = flash.some((f) => Math.abs(f.x - e.x) < 9 && Math.abs(f.y - e.y) < 9);
+      if (e.boss) mothership(c, e.x, e.y, hit); else invader(c, e.x, e.y, HULLS[e.ph % HULLS.length], hit);
+      if (e.max > 1 && e.hp < e.max) { const w = e.boss ? 90 : 26, y = e.y - (e.boss ? 46 : 21); c.fillStyle = shade(meta.field, -0.5); rr(c, e.x - w / 2, y, w, 5, 3); c.fillStyle = e.boss ? PAL.clay : PAL.pine; rr(c, e.x - w / 2, y, Math.max(5, w * (e.hp / e.max)), 5, 3); }
     }
-    c.fillStyle = PAL.paper; for (const f of flash) { c.beginPath(); c.arc(f.x, f.y, f.r, 0, 7); c.fill(); }
-    c.fillStyle = PAL.barley; for (const s of shots) c.fillRect(s.x - 2, s.y - 6, 4, 12);
-    c.fillStyle = PAL.clay; for (const b of bullets) { c.beginPath(); c.arc(b.x, b.y, b.w / 2 + 1, 0, 7); c.fill(); }
-    for (const u of ups) { c.fillStyle = PAL.pine; c.beginPath(); c.roundRect(u.x - 11, u.y - 11, 22, 22, 4); c.fill(); label(c, u.kind, u.x, u.y + 1, { size: 15, color: PAL.ink, align: 'center' }); }
-    if (!g.over && (invuln % 8 < 5 || calm)) {
-      c.fillStyle = PAL.paper; c.beginPath(); c.moveTo(ship.x, ship.y - 15); c.lineTo(ship.x + 13, ship.y + 13); c.lineTo(ship.x, ship.y + 7); c.lineTo(ship.x - 13, ship.y + 13); c.closePath(); c.fill();
-      if (shield) { c.strokeStyle = PAL.sky; c.lineWidth = 2; c.beginPath(); c.arc(ship.x, ship.y, 20, 0, 7); c.stroke(); }
+    c.fillStyle = PAL.barley; for (const s of shots) rr(c, s.x - 2 - s.vx * back, s.y - 8 - s.vy * back, 4, 15, 2);
+    for (const b of bullets) { const x = b.x - b.vx * back, y = b.y - b.vy * back; c.fillStyle = '#FF8F6B'; dot(c, x, y, b.w / 2 + 2.5); c.fillStyle = '#FFE3D2'; dot(c, x, y, b.w / 2 - 0.8); }
+    for (const u of ups) { const y = u.y - 1.6 * back; block(c, u.x - 13, y - 13, 26, 26, PAL.pine, { r: 8 }); label(c, u.kind, u.x, y - 0.5, { size: 15, color: PAL.ink, align: 'center' }); }
+    if (!(g.over && g.lives <= 0) && (invuln % 8 < 5 || calm)) {
+      const f = calm ? 9 : 9 + (t % 6) * 1.4;
+      c.fillStyle = PAL.clay; c.beginPath(); c.moveTo(ship.x - 5, ship.y + 13); c.lineTo(ship.x, ship.y + 14 + f); c.lineTo(ship.x + 5, ship.y + 13); c.fill();
+      hero(c, ship.x, ship.y);
+      if (shield) { c.strokeStyle = PAL.sky; c.lineWidth = 3; c.beginPath(); c.arc(ship.x, ship.y, 25, 0, 7); c.stroke(); }
     }
+    fx.draw(c);
     c.restore();
-    if (banner > 0 && !g.over) label(c, isBossWave(g.wave) ? `Wave ${g.wave}: boss` : `Wave ${g.wave}`, W / 2, 250, { size: 28, align: 'center' });
+    if (banner > 0 && !g.over) { c.globalAlpha = Math.min(1, banner / 15); label(c, isBossWave(g.wave) ? `Wave ${g.wave}: boss` : `Wave ${g.wave}`, W / 2, 250, { size: 28, align: 'center' }); c.globalAlpha = 1; }
   };
   g.debug = () => ({ enemies: enemies.length, gun });
   return g;

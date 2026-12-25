@@ -39,7 +39,7 @@ Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at l
 
 ## Secrecy of the starter clues
 
-`public/data/categories.json` is a public static file: the starter answers are visible to anyone who opens it, so only a Host's device ever fetches it (a player's phone and the TV never do, and the service worker does not precache it). The room's board, including a Host's own editor clues, goes from the Host to the server in the start message and from the server only as views that hide answers.
+`public/data/categories.json` is a public static file: the starter answers are visible to anyone who opens it, so only a Host's screens read it (a player's phone and the TV never show it). The service worker does precache it, so every installed copy holds it: playing on one phone with no signal matters more than keeping a public file off players' phones. The room's board, including a Host's own editor clues, goes from the Host to the server in the start message and from the server only as views that hide answers.
 
 ## Exceptions
 

@@ -553,6 +553,26 @@ Reused code, fonts and data:
 
 Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview.
 
+## Phone Help
+
+`sites/phone-help`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Geist (typeface of the shared footer, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (typeface for the footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+- [Noto Sans (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/latin-greek-cyrillic), SIL Open Font License 1.1. Files: `public/fonts/noto-latin.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Arabic (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/arabic), SIL Open Font License 1.1. Files: `public/fonts/noto-arabic-400.woff2`, `public/fonts/noto-arabic-700.woff2`, `public/fonts/names-ar.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Devanagari (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/devanagari), SIL Open Font License 1.1. Files: `public/fonts/noto-devanagari.woff2`, `public/fonts/names-hi.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Malayalam (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/malayalam), SIL Open Font License 1.1. Files: `public/fonts/noto-malayalam.woff2`, `public/fonts/names-ml.woff2`, `public/fonts/noto-OFL.txt`
+- [Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)](https://github.com/notofonts/gujarati), SIL Open Font License 1.1. Files: `public/fonts/noto-gujarati.woff2`, `public/fonts/names-gu.woff2`, `public/fonts/noto-OFL.txt`
+
+iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them.
+
 ## Power
 
 `sites/power`
