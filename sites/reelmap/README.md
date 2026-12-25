@@ -116,7 +116,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Streaming availability data is provided by [JustWatch](https://www.justwatch.com).
 
-The typefaces are Instrument Sans and Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
+The typefaces are Josefin Sans, Stint Ultra Condensed and, for the sign, Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
 
 ## License
 
