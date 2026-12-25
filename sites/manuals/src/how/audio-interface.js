@@ -1,0 +1,35 @@
+export default {
+  slug: 'audio-interface',
+  name: 'an audio interface',
+  title: 'Audio interface',
+  group: 'audio',
+  categories: ['Audio interface'],
+  label: 'An audio interface pulled apart: lid, circuit board with two small amplifiers, a converter chip and a USB chip, the front with two sockets and three knobs, and the tray.',
+  lead: 'A microphone makes a tiny wave of electricity. A computer only takes numbers. This box makes the wave bigger, measures it tens of thousands of times a second, and sends the numbers down a USB cable.',
+  steps: [
+    ['Sockets', 'Take a microphone\'s three pins or the single plug of a guitar. The 48V button sends power up the cable, for microphones that need it.'],
+    ['Knobs', 'The small ones set how much each input is raised. The big one is only for the speakers and does not change what is recorded.'],
+    ['Amplifiers', 'One behind each socket. A microphone\'s signal is so weak that it has to be raised hundreds of times before it can be measured well.'],
+    ['Converter', 'Measures the wave 44,100 times a second or more and writes down each height. It also does the reverse, so you can hear the recording.'],
+    ['USB', 'Carries the numbers both ways. On most small ones the same cable brings the power in.'],
+  ],
+  wrong: 'If the sound is wrong',
+  fixes: [
+    ['The microphone is silent', 'If it is a condenser microphone, turn the gain down, press 48V, then turn the gain up. Check that your recording app is listening to the right box.', 1],
+    ['It clicks and crackles', 'Close other programs and try another USB cable. Then raise the buffer size in the app, which gives the computer more time.', 5],
+    ['You hear yourself late', 'The sound is going to the computer and back. Turn on direct monitor, which sends it straight to your headphones.', 4],
+  ],
+  history: [
+    ['1967', 'NHK, the Japanese broadcaster, built the first true digital sound recorder.'],
+    ['1982', 'The compact disc went on sale. It holds 44,100 measurements for each second of sound, a number still used today.'],
+    ['1989', 'Digidesign\'s Sound Tools let people record and edit on a personal computer. Two years later it became Pro Tools.'],
+    ['1999', '"Livin\' la Vida Loca" was the first number one single made entirely on a computer.'],
+  ],
+  others: 'A USB microphone has a very small one of these inside. Many mixers have one built in too. Bigger interfaces have eight or more sockets, enough for a whole drum kit.',
+  sources: [
+    ['Yamaha: what is an audio interface?', 'https://hub.yamaha.com/proaudio/recording/what-is-an-audio-interface/'],
+    ['Focusrite: the front panel of a Scarlett', 'https://userguides.focusrite.com/hc/en-gb/articles/19640363197458'],
+    ['Thomann: setting up and fixing an interface', 'https://www.thomannmusic.com/blog/?p=10107166'],
+    ['Vintage King: history of digital recording', 'https://vintageking.com/blog/history-of-digital-recording/'],
+  ],
+};
