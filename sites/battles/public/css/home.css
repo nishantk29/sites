@@ -20,11 +20,6 @@
 body { position: relative; background: var(--bg); color: var(--ink); }
 .home { max-width: none; margin: 0; padding: 0; }
 
-/* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
-body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; background: #07050a; --ink: #f6ead6; --bg: #07050a; color: #f6ead6; }
-body .nk-top a, body .nk-top button { color: #f6ead6; }
-body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
-body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6ead6; }
 
 .scene { --ink: #f6ead6; --ink-2: #f6ead6; --ink-3: #e2d2bb; color: #f6ead6; position: relative; display: grid; grid-template-rows: minmax(40svh, 1fr) auto; min-height: max(600px, 92svh); overflow: hidden; }
 .scene--open { min-height: max(640px, 100svh); }
@@ -140,7 +135,3 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 
 /* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
    rule in the battle's colour. No art. */
-body .nk-foot { border: 0; border-top: 2px solid #c22f16; background: #07050a; color: #f6ead6; margin-top: 0; padding-block: var(--s5); }
-body .nk-foot a { color: #f6ead6; }
-body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px; }
-body .nk-foot .nk-foot__credit-link { color: #cbb59c; }

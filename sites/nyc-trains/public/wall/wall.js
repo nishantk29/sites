@@ -217,11 +217,11 @@ export async function tileWall(canvas, o) {
   const text = document.createElement('canvas'); text.width = Math.round(w * scale); text.height = Math.round(h * scale);
   const t = text.getContext('2d', { willReadFrequently: true });
   t.font = `100px ${FACE}`;
-  const wide = o.dock ? w * 0.42 - margin : narrow || !o.picture ? w - 2 * margin : w * 0.62 - margin, high = sky * (narrow ? 0.86 : 0.74);
+  const wide = o.dock ? w * 0.42 - margin : narrow || !o.picture ? w - 2 * margin : w * 0.62 - margin, inset = o.inset || 0, high = (sky - inset) * (narrow ? 0.86 : 0.74);
   const set = lines(o.name, (s) => t.measureText(s).width / 100, { w: wide, h: high, max: narrow && !o.dock ? 120 : 210 }, narrow ? 3 : 2);
   t.scale(scale, scale); t.fillStyle = '#fff'; t.textBaseline = 'alphabetic'; t.font = `${set.size}px ${FACE}`;
   const lead = set.size * 0.94, capH = set.size * 0.7, block = capH + lead * (set.rows.length - 1);
-  set.rows.forEach((r, i) => t.fillText(r, margin - set.size * 0.03, sky * 0.5 - block / 2 + capH + i * lead));
+  set.rows.forEach((r, i) => t.fillText(r, margin - set.size * 0.03, inset + (sky - inset) * 0.5 - block / 2 + capH + i * lead));
   const bits = t.getImageData(0, 0, text.width, text.height).data, alpha = new Uint8Array(text.width * text.height);
   for (let i = 0; i < alpha.length; i++) alpha[i] = bits[i * 4 + 3];
   const size = Math.max(2.9, Math.min(8.4, (set.size * 0.137) / (set.size > 95 ? 3 : 2)));
@@ -322,6 +322,7 @@ export async function tileWall(canvas, o) {
     const moving = passing || Math.abs(target - lamp.on) > 0.01 || (goal && Math.hypot(goal[0] - lamp.x, goal[1] - lamp.y) > 0.5);
     if (!moving) lamp.on = target;
     draw(passing?.run ?? null, passing?.dir);
+    canvas.dispatchEvent(new Event('drawn'));
     if (moving) raf = requestAnimationFrame(frame);
   }
   const wake = () => { raf ||= requestAnimationFrame(frame); };

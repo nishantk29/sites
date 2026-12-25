@@ -105,6 +105,17 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 
 - **A site's own chrome (2026-12-22).** A site listed with `"chrome": "own"` in `scripts/site-identity.json` draws its own top bar and footer, so sites need not look alike. It keeps the two elements and their classes (`header.nk-top`, `footer.nk-foot`), the theme button (or, with `"themeOn"`, a link to that settings page), the help link, the Credits link and the "Made by hatethespurs" link. `scripts/foundation-check.mjs` checks those. Add a site only on an owner ask.
 
+## Glass (sites)
+
+Nishant picked "Glass, a different kind per site" on 2026-12-25. Sites move to it one at a time; games are not part of it. A site has it when it holds `public/ds/css/glass.css`.
+
+- **Shared** (`packages/nk-design-system/css/glass.css` and `js/glass.js`, copied by `npm run sync-ds`): sizes, the menu, focus, the "Solid header" choice, the plain version for reduced transparency, more contrast and forced colours, and the drawing. The name and the menu are two pieces, 48px tall. `glass.js` gives the site's own pictures to WebGL and bends them there, because Safari cannot bend what is behind an element (`backdrop-filter: url()` is Chromium only). Words never pass behind the glass; they fade into the page's ground first, so no browser blur is used.
+- **Each site's own** (its `glass.css` and `glass.js`): the kind of glass, its shape and colour, and the picture that ends the page. NYC Trains has glazed tile and sidewalk lenses; Battles has cut stones and a crystal bowl. Never reuse one site's kind on another.
+- **Bar or over.** Pages that open with words keep a 56px bar in the page's own ground. `<body data-glass="over">` is for a page whose picture runs up to the top of the screen; the glass floats on it.
+- **Footer.** `footer({ name })` puts the site's name above the row; the site's script adds the picture (`.nk-foot__art`), which draws only while it is on screen and fetches nothing until the end of the page is near.
+- **Cost.** Scrolling copies nothing. Over words the glass is not redrawn. When frames run late the glass and the pictures under it are drawn less often, so the scroll itself stays smooth.
+- **Proof.** `scripts/glass.test.mjs` holds the parts together. `node scripts/glass.e2e.mjs <site>` measures the lettering's ground over the whole front page in WebKit and Chromium (4.5:1 or better) and the solid version; run it after changing a site's glass or its art.
+
 ## Light and dark
 
 Every game and site follows the system setting (`prefers-color-scheme`) until the visitor taps the one shared sun/moon button in the top bar. Source: `packages/foundation/theme.mjs`.
@@ -118,14 +129,21 @@ Every game and site follows the system setting (`prefers-color-scheme`) until th
 - **Colour identity.** The choice swaps ground, ink and surface tokens only. Accent colours stay the app's own in both themes (an app may tune an accent's lightness for the dark ground, never its hue). `scripts/theme-toggle.test.mjs` checks this in Chromium and WebKit on every app.
 - **Content-Security-Policy.** A Worker that allows only hashed inline scripts lists the hash from `packages/foundation/theme-hash.mjs`; the same test fails when one drifts.
 
-## Logo tile
+## Logo
 
-Every app's logo is its `favicon.svg`. It shows in three places only: the browser tab, the phone's home screen, and the homepage list. **It is not in the top bar** (Nishant, 2026-12-25: "Yes, take them out"): the bar is the app's name in its own lettering, a 44px home link on the page's left edge, and the menu button. The logo is a full-bleed tile in the app's own colour. An SVG never draws its own outer border or leaves its corners transparent.
+Every app's logo is its `favicon.svg`. It shows in three places only: the browser tab, the phone's home screen, and the homepage list. **It is not in the top bar** (Nishant, 2026-12-25: "Yes, take them out"): the bar is the app's name in its own lettering, a 44px home link on the page's left edge, and the menu button.
 
-- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`, with classes (`t` for the tile, `g` for the glyph). Only colours and outlines change, never the shapes. Safari ignores that block in `<img>` and tab icons, so `npm run sync-logos` writes a static `favicon-dark.svg` beside each favicon; the top bar and the home mascot pick it with `<picture><source media="(prefers-color-scheme: dark)">`, every page head adds `<link rel="icon" href="...favicon-dark.svg" media="(prefers-color-scheme: dark)">` after the plain icon link, and a game's service worker precaches both files.
-- Contrast: every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured. A cutout in the tile's own colour is not measured either.
-- Illustrated logos: a few apps draw a full-colour illustration of their own art instead of one glyph (Reelmap, Manuals, Battles, NYC Trains, Power, the sites homepage, Game Night, Arcade). Each is listed in `scripts/logo-illustrated.json` with its reason and the owner's approval (2026-12-24) and skips only the 3:1 glyph check where it cannot meet it. The first shape is still the tile, the dark tile still stands off the dark ground, and each logo is judged by eye at 16px, in light and dark. Adding an app to the list needs the owner's approval.
-- `scripts/logo-tiles.test.mjs` enforces this for every app; `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
+A site's logo is a **mark**: a shape drawn from the site's own art with nothing behind it (Nishant, 2026-12-25: "I dont like the square logos"). It is not a badge, not a generic line icon, and not a recolour of another app's mark. The sites' marks are a cut-stone shield (Battles), two lines meeting at an interchange (NYC Trains), a lightning bolt in iron filings (Power), a marquee (Reelmap), two interlocked rings (Manuals), a river through two gates (City Hall Explained), a rib cage (US Health Care), a ball over a chalk line (Over the Line), a phone with a tick (Phone Help) and a row of arches in the sites' colours (the homepage). Games still draw a tile (below) until their marks are drawn.
+
+- The mark carries its own edge: a near-black ink outline (`#16130F`) around the silhouette, so it reads on a light tab, and a bright body, so it reads on a dark one. Colours come from the site's own art. An SVG never draws its own outer border.
+- Dark variant: a favicon that needs one holds it in its own `<style>` block under `@media (prefers-color-scheme: dark)`. Safari ignores that block in `<img>` and tab icons, so `npm run sync-logos` writes a static `favicon-dark.svg` beside each favicon, every page head adds `<link rel="icon" href="...favicon-dark.svg" media="(prefers-color-scheme: dark)">` after the plain icon link, and a game's service worker precaches both files.
+- Contrast (`scripts/logo-tiles.test.mjs`): in light some colour of the mark keeps 3:1 against the paper ground; in dark some colour keeps 3:1 against the dark ground. A shape that sits on another shape takes `class="x"` and is not measured.
+- Phone icons need a full background because phones crop to a square: `node scripts/make-app-icons.mjs sites/<name>` draws the mark at 74% on the colour in `scripts/logo-phone-bg.json` (a game's maskable icon at 50%). A page needs no link; iOS fetches `/apple-touch-icon.png` on its own.
+- No two apps share a glyph (`scripts/logo-distinct.test.mjs`). Judge each mark by eye at 16px and 32px, in light and in dark.
+
+### Games still draw a tile (until their marks are drawn)
+
+A game's logo is a full-bleed tile in the game's hub colour (`favicon.svg`). An SVG never leaves its corners transparent. Every glyph colour keeps 3:1 against the tile in light and in dark, and the dark tile stands off the dark ground (1.25:1). A shape that sits on another shape, such as an outline, takes `class="x"` and is not measured; a cutout in the tile's own colour is not measured either. Illustrated tiles are listed in `scripts/logo-illustrated.json` with the owner's approval (2026-12-24) and skip only the 3:1 glyph check; adding one needs the owner's approval. `scripts/logo-known.json` lists apps not migrated yet and only shrinks. PNG icons (apple-touch, manifest, maskable) are light-only by nature and are not part of the dark variant.
 
 ## Game colours (transit palette, 2026-12-15)
 
