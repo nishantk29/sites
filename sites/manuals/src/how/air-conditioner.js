@@ -1,0 +1,37 @@
+export default {
+  slug: 'air-conditioner',
+  name: 'an air conditioner',
+  title: 'Air conditioner',
+  group: 'cleaning',
+  categories: ['Air Conditioner', 'Window Air Conditioner'],
+  label: 'A window air conditioner pulled apart from the room side to the street side: front grille, filter, cold coil, blower, compressor with a thin coiled tube, fan, hot coil and case.',
+  lead: 'It does not make cold. It picks up heat in your room and drops it outside. A liquid called refrigerant carries the heat, round and round in a sealed pipe, just as in a refrigerator.',
+  steps: [
+    ['Filter', 'Room air comes in through this net first, which keeps dust off the parts behind it.'],
+    ['Cold coil', 'Refrigerant boils inside this pipe at a very low temperature and soaks up heat from the air. Water in the air settles on it as well, as on a cold glass. That is why the room feels less sticky and the machine drips outside.'],
+    ['Blower', 'A drum of blades pulls warm air through the cold coil and pushes it back into the room, cooler and drier.'],
+    ['Compressor', 'A sealed pot with a pump in it. It squeezes the refrigerant gas until it is hotter than the air outside. This makes most of the hum and uses most of the power.'],
+    ['Hot coil', 'Sits on the street side. Because the refrigerant is now hotter than the outside air, its heat flows out, even on a hot day. As it cools, it turns back to liquid.'],
+    ['Outdoor fan', 'Blows outside air through the hot coil to carry the heat away.'],
+    ['Thin tube', 'The liquid is forced through this narrow tube. On the far side the pressure drops, the refrigerant turns very cold, and it goes back to the cold coil.'],
+  ],
+  wrong: 'If it stops cooling',
+  fixes: [
+    ['The air is weak or barely cool', 'Slide the filter out, rinse it and let it dry. With a clean one the machine can use 5 to 15 percent less power.', 1],
+    ['There is ice on the coil', 'Turn it off and let the ice melt. Then clean the filter and set the fan higher. Do not run it when it is below about 70°F (21°C) outside.', 2],
+    ['It hums but the room stays hot', 'Look at the street side. Leaves and dust may be blocking the hot coil. Unplug it before you brush them off.', 5],
+  ],
+  history: [
+    ['1902', 'Willis Carrier designed a system for a printing plant in Brooklyn. Damp air was making the paper swell and the colors miss, so he set out to dry the air. Cooling it came along with that.'],
+    ['1932', 'H.H. Schultz and J.Q. Sherman invented a cooler that sat on a window ledge. It cost far more than most people could pay.'],
+    ['1947', 'Smaller, cheaper window units arrived, and 43,000 were sold in the US that year.'],
+  ],
+  others: 'Central air and wall units split the machine in two, with the hot half outside and a pipe between them. A heat pump is the same machine with a valve that can turn it round, so in winter it brings heat in.',
+  sources: [
+    ['US Department of Energy: home cooling 101', 'https://www.energy.gov/sites/prod/files/2014/06/f16/HomeCooling101.pdf'],
+    ['Carrier: how do air conditioners work?', 'https://www.carrier.com/us/en/residential/hvac-resources/air-conditioners/how-do-air-conditioners-work/'],
+    ['HowStuffWorks: how air conditioners work', 'https://home.howstuffworks.com/ac.htm/printable'],
+    ['GE Appliances: ice on the indoor coil', 'https://products.geappliances.com/appliance/gea-support-search-content?contentId=16754'],
+    ['US Department of Energy: history of air conditioning', 'https://www.energy.gov/node/1138221'],
+  ],
+};
