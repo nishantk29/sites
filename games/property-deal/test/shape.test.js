@@ -66,3 +66,15 @@ test('regression: the hand never overlaps cards, so no card text is clipped', ()
   assert.match(css, /\.pd-fan\{display:grid;/);
   assert.doesNotMatch(css, /margin:0 0 0 calc\(var\(--f-s5\) \* -1/);
 });
+
+test('the town picture has one house for each plot, coral roofs only on finished quarters, and marks only new houses', async () => {
+  const { streetArt } = await import('../public/js/street.js');
+  const count = (svg, re) => (svg.match(re) || []).length;
+  const svg = streetArt([{ colour: 'sky', plots: 3, size: 3, built: 1, fresh: 1 }, { colour: 'moss', plots: 2, size: 3, built: 0, fresh: 0 }]);
+  assert.equal(count(svg, /class="pd-house/g), 5);
+  assert.equal(count(svg, /is-new/g), 1);
+  assert.equal(count(svg, /fill="#FF6B4A"/g), 3 + 1, 'three roofs and one flag');
+  assert.equal(count(streetArt([]), /class="pd-house/g), 0);
+  const big = streetArt(['sky', 'moss', 'rose', 'teal', 'ember', 'plum'].map((colour) => ({ colour, plots: 3, size: 3, built: 0, fresh: 0 })));
+  assert.equal(count(big, /class="pd-house/g), 18, 'a town in two rows keeps every house');
+});

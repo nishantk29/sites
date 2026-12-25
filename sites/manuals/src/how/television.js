@@ -1,0 +1,38 @@
+export default {
+  slug: 'television',
+  name: 'a flat TV',
+  title: 'Television',
+  group: 'tv',
+  categories: ['OLED TV', 'TV', 'LED TV', 'LCD TV', 'QLED TV'],
+  label: 'A flat LCD television pulled apart into its layers: lights, diffuser, first filter, liquid crystal, color stripes, second filter and main board.',
+  lead: 'Most flat TVs are a bright white lamp behind millions of tiny shutters. The shutters open and close to make the picture. Shops call them LED or LCD TVs.',
+  steps: [
+    ['Lights', 'Rows of white or blue LEDs light the whole screen from behind. On thinner sets they sit along the edge. Better sets dim the ones behind dark parts of the picture.'],
+    ['Diffuser', 'Cloudy sheets spread the light out, so you see an even glow and not a grid of bright spots.'],
+    ['First filter', 'Light waves shake in every direction. This sheet, called a polarizer, lets through only the ones shaking one way.'],
+    ['Liquid crystal', 'A thin layer between two sheets of glass. Behind each dot is a tiny switch. It tilts the crystals there, and they twist the light a little or a lot.'],
+    ['Color', 'Each dot is three stripes: red, green and blue. Mix them and you get any color. A 4K screen has about 8 million dots, so about 25 million stripes.'],
+    ['Second filter', 'The same kind of sheet as the first, turned a quarter turn. Light that was twisted gets through. Light that was not is stopped. Now there is a picture.'],
+    ['Main board', 'Takes the signal from the antenna, the internet or a cable, works out what every dot should do, and tells them all again 50 to 120 times a second.'],
+  ],
+  wrong: 'If the picture goes wrong',
+  fixes: [
+    ['There is sound but no picture', 'Shine a flashlight at the screen in a dark room. If you can just see the picture, the lights have failed. A repair shop can often replace them.', 1],
+    ['There are bright round spots', 'Each LED has a small lens on it. One may have come loose behind the diffuser. The picture is safe to watch.', 2],
+    ['There is a line from top to bottom', 'A column of switches has lost its connection. Try another input first. If the line shows on the menu too, the screen is at fault, and a new one often costs as much as a new TV.', 4],
+  ],
+  history: [
+    ['1926', 'John Logie Baird showed moving pictures by television to a small group in London. His set used a spinning disc.'],
+    ['1927', 'Philo Farnsworth sent the first picture made without moving parts. It was a single straight line.'],
+    ['2007', 'Sony sold the first OLED TV, 11 inches across and about 3 mm thick at its thinnest.'],
+  ],
+  others: 'An OLED TV has no lamp and no shutters. Every dot makes its own light and can switch right off, which is why its blacks are so dark. Do not open any TV yourself: parts inside can hold a dangerous charge after it is unplugged.',
+  sources: [
+    ['Britannica: liquid crystal display', 'https://www.britannica.com/technology/liquid-crystal-display'],
+    ['Foundations of Image Systems Engineering: display technologies', 'https://wandell.github.io/FISE-git/chapters/displays-02-technologies.html'],
+    ['US Department of Energy: OLED basics', 'https://www.energy.gov/cmei/ssl/oled-basics?view=full'],
+    ['Engineering and Technology History Wiki: Baird, 1926', 'https://ethw.org/Milestones:First_Public_Demonstration_of_Television,_1926'],
+    ['US Census Bureau: Philo Farnsworth', 'https://www.census.gov/about/history/stories/monthly/2023/september-2023.html'],
+    ['Sony: the first OLED TV', 'https://www.sony.com/en/SonyInfo/News/Press/200710/07-1001E'],
+  ],
+};

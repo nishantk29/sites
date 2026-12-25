@@ -2,7 +2,7 @@
 // put together (which current, how many, which columns); `send` hands the finished move over.
 import { COLS, ROWS, MAX_TAKE, free, drop, landing, score } from './engine.js';
 import { CREATURES } from './art.js';
-import { h, tile, currents, pool, legend, named } from './draw.js';
+import { h, currents, pool, legend, named } from './draw.js';
 
 export const fresh = () => ({ pick: null, cols: [] });
 
@@ -35,17 +35,18 @@ export function playScreen({ table, names, seat, mine, draft, redraw, send, titl
   const rivals = table.players.map((p, i) => ({ p, i })).filter(({ i }) => i !== seat);
   return h('main', { class: 'sl-play', id: 'main', tabindex: '-1' },
     bar,
-    h('h1', { class: `sl-turn${mine ? ' is-mine' : ''}` }, title),
-    h('section', { class: 'sl-sea', 'aria-label': 'The currents' },
-      currents(table.currents, { max, pick: draft.pick, onPick: mine ? onPick : null, gone: animate ? last?.current : null }),
-      h('p', { class: 'sl-hint', role: 'status' }, note || hint),
-      draft.pick ? h('div', { class: 'sl-queue', 'aria-label': 'Waiting to drop' }, taken.map((k, i) => tile(k, i < draft.cols.length ? 'is-placed' : i === draft.cols.length ? 'is-next' : ''))) : null),
-    h('section', { class: 'sl-mine', 'aria-label': `${names[seat]}: your pool` },
-      h('h2', { class: 'sl-name' }, h('span', {}, own || names[seat] === 'You' ? 'Your pool' : `${names[seat]}'s pool`), h('b', {}, `${score(me.pool).total} points`)),
-      pool(me.pool, { ghosts, onCol: mine && next ? onCol : null, full: fullCol, label: names[seat], fresh: animate && last?.seat === seat ? last.cells : [] }),
-      mine ? h('div', { class: 'sl-actions' },
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-key': 'again', disabled: draft.cols.length === 0, onclick: () => { draft.cols = draft.cols.slice(0, -1); redraw(); } }, 'Undo'),
-        h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-key': 'drop', disabled: !ready, onclick: () => { const move = { type: 'take', current: draft.pick.current, cols: draft.cols }; Object.assign(draft, fresh()); send(move); } }, 'Drop them in')) : null),
+    h('div', { class: 'sl-water' },
+      h('div', { class: 'sl-head' },
+        h('h1', { class: `sl-turn${mine ? ' is-mine' : ''}` }, title),
+        h('p', { class: 'sl-hint', role: 'status' }, note || hint)),
+      h('section', { class: 'sl-sea', 'aria-label': 'The currents' },
+        currents(table.currents, { max, pick: draft.pick, placed: draft.cols.length, onPick: mine ? onPick : null, gone: animate ? last?.current : null })),
+      h('section', { class: 'sl-mine', 'aria-label': `${names[seat]}: your pool` },
+        h('h2', { class: 'sl-name' }, h('span', {}, own || names[seat] === 'You' ? 'Your pool' : `${names[seat]}'s pool`), h('b', {}, `${score(me.pool).total} points`)),
+        pool(me.pool, { ghosts, onCol: mine && next ? onCol : null, full: fullCol, label: names[seat], fresh: animate && last?.seat === seat ? last.cells : [] }),
+        mine ? h('div', { class: 'sl-actions' },
+          h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'data-key': 'again', disabled: draft.cols.length === 0, onclick: () => { draft.cols = draft.cols.slice(0, -1); redraw(); } }, 'Undo'),
+          h('button', { type: 'button', class: 'f-btn f-btn--primary', 'data-key': 'drop', disabled: !ready, onclick: () => { const move = { type: 'take', current: draft.pick.current, cols: draft.cols }; Object.assign(draft, fresh()); send(move); } }, 'Drop them in')) : null)),
     h('section', { class: 'sl-rivals', 'aria-label': 'Other pools' }, rivals.map(({ p, i }) => h('div', { class: `sl-rival${table.turn === i && table.phase === 'play' ? ' is-turn' : ''}` },
       h('h2', { class: 'sl-name' }, h('span', {}, names[i]), h('b', {}, String(score(p.pool).total))),
       tags[i] ? h('p', {}, tags[i]) : null,

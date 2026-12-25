@@ -2,7 +2,7 @@
 // Worker reads, so nothing here needs a script. The one it has only moves the drawings.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
-import { howFor, howPage, howTitle } from './how.js';
+import { HOW, howFor, howIndex, howPage, howTitle } from './how.js';
 import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
@@ -184,6 +184,13 @@ export function home({ entries, brands, library = null, types = new Map() }) {
   <h2 id="brands-h">Who made it?</h2>
   ${letters(brands)}
 </section>
+<section class="block how-home" aria-labelledby="how-h">
+  <a class="how-home__art" href="/how/${HOW[0].slug}" aria-label="${howTitle(HOW[0])}"><svg viewBox="${HOW[0].view}" aria-hidden="true" focusable="false"><use href="/art/${HOW[0].art}.svg#ink"/></svg></a>
+  <div><h2 id="how-h">How does it work?</h2>
+  <p>Watch a machine come apart, with every part explained in plain words.</p>
+  <ul class="links">${HOW.slice(0, 5).map((h) => `<li><a href="/how/${h.slug}">${h.title}</a></li>`).join('')}</ul>
+  <p class="how-link"><a href="/how">See them all</a></p></div>
+</section>
 ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
@@ -288,6 +295,7 @@ ${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
 }
 
 export const how = (entry, models) => howPage(entry, models, esc);
+export { howIndex };
 
 // One library manual as a row: the whole row opens its reading page.
 const libraryRow = (r) => `<li><a class="row" href="/read/${esc(r.url.split('/details/')[1])}">
