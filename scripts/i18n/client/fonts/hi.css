@@ -1,4 +1,4 @@
-/* Made by scripts/i18n/fonts.py. Noto and Amiri fonts, SIL Open Font License. */
+/* Made by scripts/i18n/fonts.py. Noto, Amiri and the sites' own fonts, SIL Open Font License. */
 @font-face { font-family: Literata; src: url(hi-serif.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
 @font-face { font-family: Literata; src: url(hi-serif.woff2) format('woff2'); font-weight: 600; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
 @font-face { font-family: Besley; src: url(hi-serif.woff2) format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }

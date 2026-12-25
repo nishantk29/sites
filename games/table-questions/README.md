@@ -26,7 +26,7 @@ See [RULES.md](RULES.md).
 npm test
 ```
 
-The tests use Node's built-in runner and need no network. `test/engine.test.js` covers the deck rules, levels, favorites and the question bank. `test/offline.test.js` checks the offline cache list. `test/shape.test.js` checks the 404 page, the color scheme and the kit. `test/design.test.js` enforces the hub look (tokens, Geist only, buttons, shadows, contrast in light and dark, motion). `test/room.test.js` covers rooms: the same card on every phone, double taps, the Host's level, late joins and leaving.
+The tests use Node's built-in runner and need no network. `test/engine.test.js` covers the deck rules, levels, favorites and the question bank. `test/offline.test.js` checks the offline cache list. `test/shape.test.js` checks the 404 page, the color scheme and the kit. `test/design.test.js` enforces the hub look (tokens, Rubik only, buttons, shadows, contrast in light and dark, motion). `test/room.test.js` covers rooms: the same card on every phone, double taps, the Host's level, late joins and leaving.
 
 `test/e2e/room.e2e.mjs` plays a room with four phones over real WebSockets. It is not part of `npm test`, because it needs the dev server:
 

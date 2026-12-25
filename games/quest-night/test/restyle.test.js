@@ -1,4 +1,4 @@
-// Restyle to the Game Night family look (Geist, flat buttons, light and dark theme, 44px taps, shared layout).
+// Restyle to the Game Night family look (Rubik, flat buttons, light and dark theme, 44px taps, shared layout).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,25 +13,25 @@ const rule = (src, sel) => {
   return m ? m[2] : '';
 };
 
-test('one display face: Geist. No other face is declared or named in the game', () => {
+test('Medievalsharp titles over Rubik. No other face is declared or named in the game', () => {
   const faces = [...css().matchAll(/@font-face\s*\{[^}]*font-family:\s*"?([^";}]+)/g)].map((m) => m[1].trim());
-  assert.deepEqual([...new Set(faces)].filter((f) => f !== 'Instrument Serif'), ['Geist']); // Instrument Serif is the kit signature face (signature.css)
+  assert.deepEqual([...new Set(faces)].filter((f) => f !== 'Instrument Serif').sort(), ['Medievalsharp', 'Rubik']); // Instrument Serif is the kit signature face (signature.css)
   const named = new Set();
   for (const m of strip([...fs.readdirSync(pub).filter((f) => f.endsWith('.css')).map(rd)].join('\n')).matchAll(/font(?:-family)?:[^;}]*/g)) {
     for (const f of m[0].matchAll(/"([^"]+)"/g)) named.add(f[1]);
   }
   // 'Segoe UI' is only a system fallback at the end of a stack, never a declared face
-  for (const f of named) assert.ok(['Geist', 'Segoe UI', 'Instrument Serif'].includes(f), `unexpected font name: ${f}`);
-  // the game names no face of its own: the display font is the kit's Geist UI stack
-  assert.match(rd('styles.css'), /--f-display-font:var\(--f-ui-font\)/);
-  assert.match(rd('family.css'), /--f-ui-font:"Geist"/);
-  for (const f of ['styles.css', 'theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css', 'print.css']) assert.doesNotMatch(strip(rd(f)), /@font-face|--font-display|--font-ui|--display-serif/, f);
+  for (const f of named) assert.ok(['Rubik', 'Segoe UI', 'Instrument Serif', 'Medievalsharp'].includes(f), `unexpected font name: ${f}`);
+  // the game names one face of its own, for titles
+  assert.match(rd('styles.css'), /--f-display-font:"Medievalsharp","Rubik",system-ui,sans-serif/);
+  assert.match(rd('family.css'), /--f-ui-font:"Rubik"/);
+  for (const f of ['theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css', 'print.css']) assert.doesNotMatch(strip(rd(f)), /@font-face|--font-display|--font-ui|--display-serif/, f);
 });
 
-test('index.html preloads only the Geist file (no Rubik or Cinzel) and loads the kit first', () => {
+test('index.html preloads only the Rubik file (no Rubik or Cinzel) and loads the kit first', () => {
   const html = rd('index.html');
   const pre = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1]);
-  assert.deepEqual(pre, ['/fonts/geist-var.woff2']);
+  assert.deepEqual(pre, ['/fonts/rubik-var.woff2']);
   assert.ok(html.indexOf('href="/family.css"') > -1 && html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'), 'family.css first');
 });
 

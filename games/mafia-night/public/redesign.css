@@ -1,5 +1,5 @@
 /* ======================================================================================
-   Mafia Night, restyled to the Game Night hub: Geist, flat boxes with a 3px ink outline and a hard offset shadow,
+   Mafia Night, restyled to the Game Night hub: Rubik, flat boxes with a 3px ink outline and a hard offset shadow,
    the hub's header, back link and footer. Colour is the only thing that varies per game: Mafia keeps its dark
    palette with red and gold. Loaded after styles.css. The hub layer at the end of this file sets the look.
    Motion: transform and opacity only, ease cubic-bezier(.2,.8,.2,1). All of it is off with reduced motion / data-fx="off".
@@ -87,7 +87,7 @@ html[data-fx="off"] .role-tile,html[data-fx="off"] .role-group{transform:none!im
 .fx-out.is-night .fx-card > :not(.fx-blood):not(.fx-stamp){position:relative;z-index:1}
 .fx-out.is-night .fx-stamp{z-index:2}
 
-/* ---- Geist is single-weight: never fake a bold; use it for more of the interface ---- */
+/* ---- Rubik is single-weight: never fake a bold; use it for more of the interface ---- */
 .wordmark,h1,h2,h3,.phase-title,.block-title,.sheet-title,.tabbar button,.role-filter button,.rrow-role,.role-name,.log-round,.tally,.code,.room-code,.rcard-name,.fx-pop-name{font-synthesis:none;font-weight:400}
 h3,.role-name{font-family:var(--f-display-font)}
 .tabbar button,.role-filter button{letter-spacing:.06em}
@@ -140,7 +140,7 @@ html.hub-in #app{animation:hub-fade 300ms var(--f-ease) both}
 /* ======================================================================================
    Design v2 (DESIGN.md): two fonts, three buttons, family tokens. This layer comes last and wins on purpose:
    `:not(#v2)` lifts the selectors above the older button layers in styles.css without !important.
-   Display = Geist (wordmark, titles, role names, check results, win headings). Everything else = Rubik.
+   Display = Rubik (wordmark, titles, role names, check results, win headings). Everything else = Rubik.
    ====================================================================================== */
 
 /* ---- Rubik: labels, tabs, small headings, codes, errors, sentences ---- */
@@ -153,7 +153,7 @@ h3,h4,.group-title,.sheet-title,.balance-title,.guide-title,.log-round,.sheet-su
 .faq-sub{font-weight:600;font-size:var(--f-fs-sm)}
 .say,.rcard-blurb,.tell-say b,.followup-q{font-family:var(--f-ui-font);font-style:normal}
 
-/* ---- Geist: display only ---- */
+/* ---- Rubik: display only ---- */
 .wordmark,h1,h2,.phase-title,.block-title,.table-phase,.rcard-name,.role-name,.rrow-role,.fx-pop-name,.fx-v-team,.fx-stamp,.check-text{
   font-family:var(--f-display-font);font-synthesis:none;font-weight:400}
 
@@ -195,7 +195,7 @@ html[data-fx="off"] .night-progress i{transition:none}
 .call-label{font-family:var(--f-ui-font);font-size:var(--f-fs-lg);font-weight:700}
 .step-links{display:flex;gap:var(--f-s4);flex-wrap:wrap}
 .step-links .link,.cue-after .link,.earlier .link{min-height:44px;display:inline-flex;align-items:center}
-/* Say: large Geist, high contrast, no hyphens. */
+/* Say: large Rubik, high contrast, no hyphens. */
 .cue-body .story-line q,.cue-body .story-then q,.cue-body .tell-say b,.story-say .story-line q{font-family:var(--f-display-font);font-weight:400;font-size:clamp(1.6rem,1.2rem + 2vw,2rem);line-height:1.45;color:#fff;hyphens:none;overflow-wrap:break-word}
 .cue-body .story-then q{font-size:clamp(1.3rem,1.1rem + 1.4vw,1.6rem)}
 .cue-body .tell-say b{display:block}
@@ -270,9 +270,9 @@ html[data-fx="off"] .check-card{animation:none}
 /* Next button: one line at 390px; the long label lives in aria-label/title */
 
 /* ======================================================================================
-   Type tone-down (design review 2026-10-28: "you might be overdoing the artdeco font"). Geist stays in Mafia, for headings
+   Type tone-down (design review 2026-10-28: "you might be overdoing the artdeco font"). Rubik stays in Mafia, for headings
    and titles only: the wordmark, page and section titles, the role card's name, win headings and the big-caps check card.
-   Body text, Say lines, buttons, labels, role names in lists, FAQ and rules text use Geist.
+   Body text, Say lines, buttons, labels, role names in lists, FAQ and rules text use Rubik.
    Mafia owns its display font here, so a change to the shared family.css can't take it away.
    Metric-matched fallbacks keep lines from jumping when the web fonts arrive (font-display:swap).
    ====================================================================================== */
@@ -302,7 +302,7 @@ html[data-shell="host"]{scroll-padding-bottom:calc(64px + 104px + env(safe-area-
 /* A step scrolled to its top lands below the sticky app bar. */
 .cues .cue{scroll-margin-top:calc(var(--f-header-h) + env(safe-area-inset-top) + var(--f-s2))}
 
-/* Role card: card stock, ink, a team-coloured icon, the name in Geist at the foot (Detective merge, item 2).
+/* Role card: card stock, ink, a team-coloured icon, the name in Rubik at the foot (Detective merge, item 2).
    Town blue, Mafia red and Neutral purple are the card's ink; the page behind stays noir. */
 .rcard{--stock:oklch(91.5% 0.035 80);--stock-ink:oklch(20% 0.02 50);--stock-tint:oklch(38% 0.02 60);--card-team:oklch(42% 0.09 250)}
 .rcard.a-mafia{--card-team:oklch(46% 0.16 25)}
@@ -322,21 +322,21 @@ html[data-shell="host"]{scroll-padding-bottom:calc(64px + 104px + env(safe-area-
 .rcard-blurb{color:var(--stock-tint);font-size:var(--f-fs-sm);line-height:1.4;max-width:none;margin:0}
 .rcard-front .rcard-body .team-tag{color:var(--card-team)}
 
-/* Check result stamp: Geist, MAFIA in the Mafia red, NOT MAFIA in card cream. */
+/* Check result stamp: Rubik, MAFIA in the Mafia red, NOT MAFIA in card cream. */
 .check-card.is-mafia .check-text{color:oklch(70% 0.15 25)}
 .check-card .check-text{color:oklch(94% 0.03 80)}
 .check-card.is-role .check-text{color:var(--f-accent)}
 
-/* ---- flat Geist pass (2026-12-03): header player count; footer is Credits only ---- */
+/* ---- flat Rubik pass (2026-12-03): header player count; footer is Credits only ---- */
 
 /* ======================================================================================
-   Hub layer (last in this file). The Game Night hub's look: Geist, flat boxes with a 3px ink outline and the hard
+   Hub layer (last in this file). The Game Night hub's look: Rubik, flat boxes with a 3px ink outline and the hard
    offset shadow, 4px corners, the hub's header and back link, the Credits-only footer. Mafia keeps its own dark
    palette (red and gold); colour is the only thing that varies per game. No display face, no drips, no animation on the mark.
    ====================================================================================== */
 body{background:var(--f-bg);color:var(--f-ink);font-family:var(--f-ui-font)}
 
-/* type: Geist, sentence case, no tracking on labels; headings heavy and tight, as on the hub */
+/* type: Rubik, sentence case, no tracking on labels; headings heavy and tight, as on the hub */
 h1,h2,h3,h4,.wordmark,.phase-title,.block-title,.sheet-title,.table-phase,.rcard-name,.fx-pop-name,.fx-v-team,.fx-stamp,
 .hw-title,.guide-title,.balance-title,.group-title,.log-round,.tally,.role-name,.rrow-role,.faq-roles b,.tabbar button,.role-filter button,.code,.room-code,.code-show-code,.tool-big,.appbar-timer,.table-alive,.vote-n,.pc,.pcb,.faq-sub{
   font-family:var(--f-ui-font);text-transform:none;letter-spacing:-.01em;font-synthesis:none}

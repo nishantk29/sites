@@ -232,7 +232,7 @@ function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
   return `<main id="main" class="f-wrap home">
     <div class="f-pane f-pane--lead"><section class="f-hero home-hero">${chamberPicture()}
-      <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded Chamber</h1>
+      <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded&nbsp;Chamber</h1>
       <p class="f-lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
       <p class="f-text">Vote in governments and pass policies. Find the Boss before they take over.</p>
       <div class="pile" role="img" aria-label="The policy pile holds 6 Reforms and 11 Decrees"><span class="pile-r"><b>6</b>Reforms</span><span class="pile-d"><b>11</b>Decrees</span></div>

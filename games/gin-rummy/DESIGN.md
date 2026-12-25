@@ -25,3 +25,7 @@ shades. Owner, 2026-12-22: games stay one family, with a new and less boxy share
 - The hand curves like a held hand on phones upright, tablets and laptops. On a short phone (under 640px of page) the rows stay level and the second lies over the foot of the first, so the button stays on screen.
 - The table is one full cloth in this game's colour (`--ft-cloth`) with its mark woven in (`--ft-mark`). Setup wears the game's picture, and a result opens on the cloth with the winner's name.
 - A picked card rises 160ms, has a 3px outline in the band colour and a tint, and is still under reduced motion.
+
+## Title face (2026-12-25)
+
+Titles use Berkshire Swash, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

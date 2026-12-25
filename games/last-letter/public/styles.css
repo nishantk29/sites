@@ -1,12 +1,12 @@
-/* Last Letter, in the Game Night hub look: warm paper, ink outlines, hard offset shadows, Geist 900 headings.
-   family.css is linked first and brings Geist, spacing, type and motion tokens. These are this game's values.
+/* Last Letter, in the Game Night hub look: warm paper, ink outlines, hard offset shadows, Rubik 900 headings.
+   family.css is linked first and brings Rubik, spacing, type and motion tokens. These are this game's values.
    --f-accent is the game's own colour (teal): the fill of the one primary button and the one hero surface, always
    with a 3px ink outline. --f-line is ink (the family default is white at 36%). Dark follows the system scheme.
    Every text pair is at 4.5:1 or better and every outline at 3:1 in both modes (test/design.test.js computes them). */
 :root{
   --f-accent:#3CC8E6;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Abril Fatface","Rubik",system-ui,sans-serif;
   --f-bg:#E7F8FB;
   --f-ink:#07333C;
   --f-line:#07333C;
@@ -49,7 +49,7 @@ a{color:inherit;text-underline-offset:3px}
 .stack{display:grid;gap:var(--f-s3)}
 .spacer{flex:1}
 
-/* type: Geist everywhere, 900 tight headings */
+/* type: Rubik everywhere, 900 tight headings */
 .wordmark,.screen-title,h1,h2{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.045em;line-height:.95;margin:0;overflow-wrap:break-word;hyphens:none}
 .wordmark{font-size:var(--f-fs-display)}
 .screen-title{font-size:var(--f-fs-2xl)}
@@ -263,3 +263,6 @@ html[data-fx="off"] .ll-drive{transition:none}
 
 /* The table look: Last Letter wears a deep cyan at the top and the foot (table.css). */
 body.f-std{--f-band:#154751}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Abril Fatface";src:url("/fonts/abril-fatface.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
