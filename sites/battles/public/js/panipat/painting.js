@@ -101,7 +101,7 @@ export function create(canvas, army) {
   const day = { sun: [0, 1, 0], morn: 1 };
   function hour(t) { const k = morningTo(t), a = 1.42 - 1.25 * k, up = 0.16 + 0.96 * k; day.morn = 1 - ramp(t, 10, 62); day.sun[0] = sin(a) * cos(up); day.sun[1] = sin(up); day.sun[2] = cos(a) * cos(up); }
   // Names stand over the men's heads; a unit some way off is named above its own horizon.
-  function nameHeight(u, x, z) { const heads = u.kind === 'sultan' ? 9 : towers(u.kind) ? 7.6 : u.kind === 'babur' ? 7 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 36 ? null : max(heads, stood[1] + far * 0.13); }
+  function nameHeight(u, x, z) { const heads = u.kind === 'sultan' ? 9 : towers(u.kind) ? 7.6 : u.kind === 'babur' ? 7 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 36 ? null : max(min(heads, stood[1] + far * 0.21), stood[1] + far * 0.13); }
 
   const scene = { draw, nameHeight }; shop.onchange = () => scene.onchange?.();
   function draw({ t, clock, viewProj, eye, cam }) {

@@ -13,8 +13,8 @@ export const CHAPTERS = [
   { t: 28, title: 'The halt', text: 'Close to the carts the front of the Sultan’s army pulls up. Babur writes that it seemed unsure whether to stand or go on. The ranks behind keep coming, and the army begins to crowd together.', focus: ['elephants', 'sultan', 'matchlocks', 'aliQuli', 'mustafa'] },
   { t: 42, title: 'Round both ends', text: 'Babur’s two flanking parties ride round the ends of the Sultan’s army and shoot arrows into its rear. His wings move out and attack. On the left, a troop with an elephant is driven back by arrows.', focus: ['flankRight', 'flankLeft', 'right', 'left', 'elephants'] },
   { t: 58, title: 'Guns and arrows', text: 'Master Ali Quli fires from in front of the centre and Mustafa from the carts on its left. Arrows come from every side. The Sultan’s wings are pushed in on his centre until, Babur says, his men can neither go forward nor get away.', focus: ['aliQuli', 'mustafa', 'flankRight', 'flankLeft', 'sultan'] },
-  { t: 76, title: 'Noon', text: 'By midday the Sultan’s army is broken. Ibrahim does not run. He is killed in the thick of it, and Babur says five or six thousand men died in one place around him.', focus: ['sultan', 'elephants', 'centre'] },
-  { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Three days later he was in Delhi.', focus: ['centre', 'elephants'] },
+  { t: 76, title: 'Noon', text: 'By midday the Sultan’s army is broken. Ibrahim does not run. He is killed in the thick of it, and Babur says five or six thousand men died in one place around him.', focus: ['sultan', 'elephants'] },
+  { t: 90, title: 'Afterwards', text: 'That afternoon the Sultan’s body is found among the dead. Babur counted 15,000 to 16,000 dead, and later heard in Agra that it may have been 40,000 or more. His own losses are not recorded. Three days later he was in Delhi.', focus: ['babur', 'elephants'] },
 ];
 
 // The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
@@ -29,9 +29,9 @@ export const UNITS = [
   // --- Babur -------------------------------------------------------------------------------------------------
   { id: 'matchlocks', side: 'babur', kind: 'matchlock', figures: 14, label: 'Matchlock men', tag: [-7, 0], keys: [
     { t: 0, x: 0, z: -14.6, w: 62, d: 1.2 }, { t: 100, alive: 0.97 } ] },
-  { id: 'aliQuli', side: 'babur', kind: 'gun', figures: 2, label: 'Ali Quli’s guns', tag: [0, -1], keys: [
+  { id: 'aliQuli', side: 'babur', kind: 'gun', figures: 2, label: 'Ali Quli’s guns', tag: [0, 0], keys: [
     { t: 0, x: 0, z: -12.5, w: 5, d: 1 }, { t: 100 } ] },
-  { id: 'mustafa', side: 'babur', kind: 'gun', figures: 2, label: 'Mustafa’s guns', tag: [1, -1], keys: [
+  { id: 'mustafa', side: 'babur', kind: 'gun', figures: 2, label: 'Mustafa’s guns', tag: [0, 0], keys: [
     { t: 0, x: 17, z: -12.5, w: 5, d: 1 }, { t: 100 } ] },
   { id: 'vanguard', side: 'babur', kind: 'archer', figures: 8, keys: [
     { t: 0, x: 0, z: -19.5, w: 16, d: 3 }, { t: 58 }, { t: 66, z: -18.5 }, { t: 100, alive: 0.97 } ] },

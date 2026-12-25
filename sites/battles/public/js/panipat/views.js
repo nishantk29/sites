@@ -15,8 +15,8 @@ export const VIEWS = [
   // Under the walls of the town as the flanking party of the right rides by, then as it comes in behind the Sultan's army.
   [42, -59, 3.2, 9, -45, -9, 0.0], [50, -58, 3.2, 8, -47, -6, 0.0],
   [50, -58, 3.5, 27, -49, 4, 0.0], [58, -58, 3.6, 38, -42, 25, 0.0],
-  // The guns, from behind their crews. The close-up in enamel lies over the end of it.
-  [58, -4.6, 3.2, -18.4, 2, 2, 0.0], [68, -3.4, 3.2, -17.2, 2, 2, 0.0], [76, -3.0, 3.2, -16.8, 2, 2, 0.0],
+  // The guns from beside their muzzles, their crews and the wall of carts beyond. The close-up in enamel lies over the end of it.
+  [58, -8.8, 2.8, -6.0, -0.5, -11.4, 0.04], [68, -7.2, 2.7, -7.2, 0, -11.6, 0.04], [76, -7.0, 2.7, -7.4, 0, -11.6, 0.04],
   // The Sultan goes down among his men.
   [76, -11, 4.3, 36, -3, 24, 0.0], [83, -11.4, 4.2, 34.4, -3, 24, 0.02], [90, -10.4, 4.0, 32.4, -3, 24, 0.08],
   // Noon, from behind Babur.
