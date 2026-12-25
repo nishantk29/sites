@@ -40,21 +40,21 @@ body.f-std{--f-band:#123C54}
 .wl-par{font-weight:700;font-variant-numeric:tabular-nums}
 
 /* the ladder: two rails, and a bar behind each word for its rung */
-.wl-climb{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--f-s2);padding:var(--f-s2) calc(var(--wl-rail) + var(--f-s3)) var(--f-s3);box-sizing:border-box}
-.wl-climb::before,.wl-climb::after{content:"";position:absolute;top:var(--f-s1);bottom:0;width:var(--wl-rail);border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;background:var(--f-accent)}
+.wl-climb{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--f-s2);padding:var(--f-s2) var(--f-s5) var(--f-s3);box-sizing:border-box}
+.wl-climb::before,.wl-climb::after{content:"";position:absolute;top:var(--f-s1);bottom:0;z-index:1;width:var(--wl-rail);border-radius:var(--f-r-inset) var(--f-r-inset) 0 0;background:var(--f-accent)}
 .wl-climb::before{left:0}
 .wl-climb::after{right:0}
 .wl-goal,.wl-current,.wl-rung{position:relative;display:flex;justify-content:center;gap:var(--f-s2);margin:0;width:100%}
 .wl-goal::before,.wl-current::before,.wl-rung::before,.wl-gap{content:"";background:color-mix(in srgb,var(--f-accent) 55%,var(--f-band));height:8px}
-.wl-goal::before,.wl-current::before,.wl-rung::before{position:absolute;top:calc(50% - 4px);left:calc(var(--f-s3) * -1);right:calc(var(--f-s3) * -1)}
+.wl-goal::before,.wl-current::before,.wl-rung::before{position:absolute;top:calc(50% - 4px);left:calc(var(--f-s5) * -1);right:calc(var(--f-s5) * -1)}
 /* the rungs still to climb share the space between the word you're on and the word to reach */
-.wl-gaps{flex:1 1 0;min-height:0;overflow:hidden;align-self:stretch;margin-inline:calc(var(--f-s3) * -1);display:flex;flex-direction:column;justify-content:space-evenly}
+.wl-gaps{flex:1 1 0;min-height:0;overflow:hidden;align-self:stretch;margin-inline:calc(var(--f-s5) * -1);display:flex;flex-direction:column;justify-content:space-evenly}
 .wl-gap{flex:none}
 .wl-goal,.wl-current{flex:none}
 .wl-letter{position:relative;display:grid;place-items:center;width:var(--wl-rung);height:var(--wl-rung);font-size:22px;font-weight:700;border-radius:var(--f-r-inset);background:color-mix(in srgb,var(--f-ink) 18%,var(--f-band));color:var(--f-ink)}
 .wl-letter.is-changed{background:var(--f-accent);color:var(--f-on-accent)}
 .wl-goal .wl-letter{width:var(--wl-goal);height:var(--wl-goal);background:var(--f-ink);color:var(--f-band)}
-.wl-flag{position:absolute;right:calc(var(--f-s3) * -1 - var(--wl-rail) - 30px);top:0;width:28px;height:28px}
+.wl-flag{position:absolute;right:calc(var(--f-s5) * -1 - 32px);top:0;width:28px;height:28px}
 .wl-flag svg{display:block;width:100%;height:100%;fill:var(--f-ink)}
 .wl-word{display:inline-flex;gap:var(--f-s2)}
 .wl-tile{position:relative;width:var(--wl-tile);height:var(--wl-tile);padding:0;font:800 40px/1 var(--f-ui-font);color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 24%,var(--f-band));border:0;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation;transition:transform 160ms var(--f-ease)}
@@ -63,7 +63,7 @@ body.f-std{--f-band:#123C54}
 .wl-tile:disabled{cursor:default}
 .wl-tile:focus-visible,.wl-key:focus-visible{outline:4px solid var(--f-ink);outline-offset:2px}
 /* the words below keep the newest in view, and a long climb runs off the foot of the stage as a tall ladder does */
-.wl-rungs{list-style:none;padding:0;flex:0 1 auto;min-height:0;overflow:hidden;align-self:stretch;margin:0 calc(var(--f-s3) * -1);padding-inline:var(--f-s3);display:grid;align-content:start;gap:var(--f-s2)}
+.wl-rungs{list-style:none;padding:0;flex:0 1 auto;min-height:0;overflow:hidden;align-self:stretch;margin:0 calc(var(--f-s5) * -1);padding-inline:var(--f-s5);display:grid;align-content:start;gap:var(--f-s2)}
 .wl-rungs:empty{display:none}
 .is-solved .wl-rungs{flex:1 0 auto;overflow:visible;align-content:space-evenly}
 
@@ -91,11 +91,11 @@ body.f-std{--f-band:#123C54}
 @media (max-height:40rem){.wl-key{height:44px}.wl-climb{padding-bottom:var(--f-s2)}}
 /* a tablet: everything bigger */
 @media (min-width:44rem) and (min-height:44rem){
-  .wl-layout{--wl-tile:96px;--wl-rung:64px;--wl-goal:64px;--wl-rail:20px}
+  .wl-layout{--wl-tile:96px;--wl-rung:64px;--wl-goal:64px;--wl-rail:16px}
   .wl-climb{gap:var(--f-s4);padding-top:var(--f-s4)}
   .wl-tile{font-size:64px}
   .wl-letter{font-size:28px}
-  .wl-flag{width:44px;height:44px;right:calc(var(--f-s3) * -1 - var(--wl-rail) - 46px)}
+  .wl-flag{width:44px;height:44px;right:calc(var(--f-s5) * -1 - 48px)}
   .wl-bar{padding-top:var(--f-s4)}
   .wl-pad{max-width:40rem;padding-block:var(--f-s5);gap:var(--f-s3)}
   .wl-key{height:64px;font-size:22px}
@@ -107,15 +107,14 @@ body.f-std{--f-band:#123C54}
   .wl-pad{max-width:34rem}
   .wl-key{height:64px;font-size:22px}
   .is-solved .wl-status{font-size:28px}
-  .wl-bar{padding-left:max(var(--f-margin),calc((100vw - var(--f-maxw)) / 2))}
+  .wl-bar{justify-self:end;width:min(100%,calc(var(--f-maxw) / 2))}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .wl-layout{--wl-tile:56px;--wl-rung:32px;--wl-goal:32px}
   .wl-key{height:44px}
   .wl-tile{font-size:28px}
   .wl-letter{font-size:20px}
-  .wl-pad{padding-block:var(--f-s1);gap:var(--f-s1)}
-  .wl-play:not(.is-solved) .f-btn{min-height:44px}
+  .wl-pad{padding-block:0 var(--f-s1);gap:var(--f-s1)}
   .wl-bar{padding-top:var(--f-s1)}
   .wl-flag{width:24px;height:24px}
 }
