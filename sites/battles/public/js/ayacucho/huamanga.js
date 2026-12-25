@@ -7,6 +7,7 @@ import { SLAB, height, northZ, southZ, gullyX, gullyReach, mountain, onPlain, no
 import { VOLLEYS, DURATION } from './battle.js';
 import { STONE, COAT, TRIM, BLACK, GOLD, WOOD, TILE, LEAF, FLASH, LIMB, HIP, KNEE, GUN_GRIP, FLOATS,
   footSoldier, mount, fieldGun, house, tree, tent, tuft, maguey, rock, flagCloth, lowSoldier, lowMount } from './figures.js';
+import { closeSoldier, closeMount } from './carving.js';
 import { pathTable, pathAt, CYCLE, gait, drill, fall, FIRE } from './drill.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -162,17 +163,24 @@ float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 float range(float a, float seed, float wide){ return .55*noise(vec2(a*wide,seed))+.28*noise(vec2(a*wide*2.7,seed+7.))+.12*noise(vec2(a*wide*7.,seed+3.)); }
+// A ridge where the noise folds over: sharp crests, wide flanks.
+float sharp(vec2 p){ return 1.-abs(2.*noise(p)-1.); }
+float crag(vec2 p){ return .62*sharp(p)+.27*sharp(p*2.3+7.)+.11*sharp(p*5.1+3.); }
 void main(){
   vec3 d=normalize(ray); float up=d.y/max(.15,length(d.xz)), a=atan(d.x,d.z)*3.;
   vec3 c=mix(haze, vec3(.30,.50,.74)*(.86+.2*day), smoothstep(.0,.62,up));
   // Cloud laid on with a dry brush: long strokes, thicker low down.
   float b=noise(vec2(a*1.6+noise(vec2(a*3.,up*9.))*.7, up*13.))*.65+noise(vec2(a*7.,up*46.))*.35;
   c=mix(c, vec3(1.,.97,.92), smoothstep(.5,.78,b)*smoothstep(.03,.12,up)*smoothstep(.75,.2,up)*.8);
-  for(int i=0;i<3;i++){ float k=float(i), top=.17-.045*k+(.13-.03*k)*(range(a,k*13.+2.,1.5+k*.8)-.45);
-    float on=smoothstep(top+.003,top-.003,up), lie=noise(vec2(a*30.+up*60.,up*24.+k));
-    vec3 m=mix(vec3(.56,.62,.74), vec3(.47,.50,.44), k*.5); m=mix(m, haze, .5-.2*k)*(.9+.2*lie);
-    if(i==0) m=mix(m, vec3(.97,.97,1.), smoothstep(-.055,-.012,up-top)*smoothstep(.35,.6,lie+.2)*.9);
-    c=mix(c,m,on); }
+  // Three ranges, the nearest first: each is cut into faces, a bright side and a dark side to every spur, with snow on the farthest.
+  for(int i=2;i>=0;i--){ float k=float(i), wide=1.5+k*.8, seed=k*13.+2.;
+    float top=.17-.045*k+(.13-.03*k)*(range(a,seed,wide)-.45)+(.03-.009*k)*(sharp(vec2(a*(5.+k*2.),seed))-.5)+.008*(sharp(vec2(a*19.,seed+5.))-.5);
+    float on=smoothstep(top+.0015,top-.0015,up); if(on<=0.) continue;
+    float deep=top-up; vec2 q=vec2(a*(8.+k*2.), deep*(26.+k*8.)+seed);
+    float cut=crag(q), side=(crag(q+vec2(.12,0.))-cut)*3.2, lie=clamp(.5+side,0.,1.);
+    vec3 m=k>1.5?mix(vec3(.40,.43,.32),vec3(.66,.62,.42),lie) : k>.5?mix(vec3(.38,.43,.46),vec3(.62,.62,.56),lie) : mix(vec3(.40,.45,.58),vec3(.66,.67,.72),lie);
+    if(i==0) m=mix(m, mix(vec3(.66,.76,.93),vec3(1.,.99,.97),lie), smoothstep(-.012,.012,.075-deep+(cut-.5)*.09));
+    c=mix(c, mix(m, haze, clamp(.42-.13*k+smoothstep(.0,.16,deep)*(.42-.1*k),0.,1.)), on); if(on>.99) break; }
   // The same sky late in the day, and by lamplight: deep blue, the snow still a little pale.
   c=mix(c, c*vec3(1.1,.9,.7)+vec3(.07,.03,.0), warm*smoothstep(.5,.0,up));
   c=mix(c, c*c*vec3(.2,.27,.5)+vec3(.012,.018,.045), dusk);
@@ -268,12 +276,12 @@ const FIGURE_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in float paint; layout(location=7) in vec4 rig;
 layout(location=3) in vec3 at; layout(location=4) in vec4 pose; layout(location=5) in vec3 coat; layout(location=6) in vec4 trim;
 layout(location=8) in vec4 a1; layout(location=9) in vec4 a2;
-uniform mat4 vp; out vec3 vW; out vec3 vN; out float vPaint; out vec3 vCoat; out vec4 vTrim; out vec3 vL;
+uniform mat4 vp; out vec3 vW; out vec3 vN; out float vPaint; out vec3 vCoat; out vec4 vTrim; out vec3 vL; out float vLuck;
 vec3 rx(vec3 v, vec3 c, float a){ vec3 d=v-c; float s=sin(a), k=cos(a); return c+vec3(d.x, d.y*k-d.z*s, d.y*s+d.z*k); }
 vec3 rn(vec3 v, float a){ float s=sin(a), k=cos(a); return vec3(v.x, v.y*k-v.z*s, v.y*s+v.z*k); }
 void main(){
   vec3 q=p, m=n;
-  int L=int(rig.w+.5);
+  int L=int(rig.w+.5); vLuck=fract(sin(pose.w*913.7)*437.5);              // each man's own number, from his height
   float st=a1.x, leg=a1.y, swing=a1.z, wp=a1.w, armL=a2.x, flash=a2.y, bend=a2.z, armR=a2.w;
   float raise=clamp(-wp/1.5708,0.,1.), PI=3.14159;
   if(L==1||L==2){ float a=sin(st+(L==2?PI:0.))*leg+bend*.7; q=rx(q,rig.xyz,a); m=rn(m,a); }
@@ -290,6 +298,11 @@ void main(){
   }
   else if(L==6){ q=rx(q,rig.xyz,wp); m=rn(m,wp); }
   else if(L>=21&&L<=24){ float a=sin(st+(L==21?0.:L==22?.5:L==23?3.:3.5))*leg; q=rx(q,rig.xyz,a); m=rn(m,a); }
+  else if(L>=31){                                                              // below the knee or the hock
+    float ph=st+(L==31?0.:L==32?.5:L==33?3.:3.5), bend=(L<33?-1.25:.95)*max(0.,cos(ph))*leg; q=rx(q,rig.xyz,bend); m=rn(m,bend);
+    float a=sin(ph)*leg; q=rx(q,vec3(rig.x,.92,L<33?-.62:.6),a); m=rn(m,a);
+  }
+  else if(L==27){ float a=(fract(vLuck*7.3)-.5)*.9*(1.-raise), k=cos(a), e=sin(a); vec3 d=q-rig.xyz; q=rig.xyz+vec3(d.x*k+d.z*e, d.y, d.z*k-d.x*e); m=vec3(m.x*k+m.z*e, m.y, m.z*k-m.x*e); }
   else if(L==25){ float a=sin(st*2.)*.12*leg; q=rx(q,rig.xyz,a); m=rn(m,a); }
   else if(L==26){ float a=sin(st*2.+1.)*.3*leg+.15; q=rx(q,rig.xyz,a); m=rn(m,a); }
   float c=cos(pose.x), s=sin(pose.x);
@@ -297,22 +310,54 @@ void main(){
   q=turn*(q*pose.w); m=turn*m;
   vec3 ax=vec3(cos(pose.z),0.,sin(pose.z)); float ct=cos(pose.y), sn=sin(pose.y);
   q=q*ct+cross(ax,q)*sn+ax*dot(ax,q)*(1.-ct); m=m*ct+cross(ax,m)*sn+ax*dot(ax,m)*(1.-ct);
-  vW=q+at; vN=m; vPaint=paint; vCoat=coat; vTrim=trim; vL=p;
+  vW=q+at; vN=m; vPaint=paint; vCoat=coat; vTrim=trim; vL=(L==0||L==27)?p-rig.xyz:p;
   gl_Position=vp*vec4(vW,1.);
 }`;
 const FIGURE_FS = `#version 300 es
 precision highp float;
-in vec3 vW; in vec3 vN; in float vPaint; in vec3 vCoat; in vec4 vTrim; in vec3 vL;
+in vec3 vW; in vec3 vN; in float vPaint; in vec3 vCoat; in vec4 vTrim; in vec3 vL; in float vLuck;
 out vec4 o;
 ${LIGHT}
+// Soft-edged marks of the brush, as sharp as the picture allows: 1 inside, 0 outside.
+float mark(float d, float w){ float e=fwidth(d)*.7+w; return smoothstep(e,-e,d); }
+// A face as Huamanga's painters give one: warm skin, a touch of red on the cheek, brows, dark eyes, a moustache on some,
+// hair at the sides and back. p is measured from the middle of the head, which looks towards -z.
+vec3 faceAt(vec3 p){
+  float own=fract(vLuck*13.7), x=abs(p.x), front=smoothstep(.02,-.05,p.z);
+  vec3 skin=mix(vec3(.62,.40,.27), vec3(.93,.70,.54), own), hair=mix(vec3(.07,.05,.045), vec3(.22,.13,.08), fract(vLuck*5.1));
+  vec3 c=skin*(.96+.08*noise(p.xy*40.));
+  c=mix(c, c*vec3(1.12,.74,.66), front*.6*smoothstep(.05,.015,length(vec2(x-.088,p.y+.035))));
+  float lid=length(vec2((x-.06)/.029,(p.y-.015)/.0135))-1.;
+  c=mix(c, skin*.62, front*smoothstep(.55,.0,lid)*.55);
+  c=mix(c, vec3(.86,.82,.75), front*mark(lid*.0135,.0008));
+  c=mix(c, vec3(.06,.04,.035), front*mark(max(length(vec2(x-.057,p.y-.018))-.0125, lid*.0135),.0008));
+  c=mix(c, hair*.7, front*mark(abs(lid*.0135-.001)-.0022,.0008)*smoothstep(.012,.02,p.y));
+  c=mix(c, hair, front*mark(abs(p.y-.052+(x-.055)*(x-.055)*4.)-.0065*(1.4-x*6.),.001)*step(.022,x)*step(x,.108));
+  c=mix(c, vec3(.50,.17,.14), front*mark(max(abs(p.y+.078+.6*x*x)-.0065, x-.036),.001));
+  if(own>.42) c=mix(c, hair, front*mark(max(abs(p.y+.058+1.6*x*x)-.0105*(1.25-x*8.), x-.074),.001));
+  float line=p.z+.045*noise(p.yx*60.)-(p.y>-.03?-.045:.03+(-.03-p.y)*1.2), grown=smoothstep(-.012,.012,line)*smoothstep(-.115,-.095,p.y);
+  float ear=length(vec2((p.z-.005)/.036,(p.y-.012)/.045))-1.;
+  return mix(c, hair*(.8+.5*noise(vec2(atan(p.x,p.z)*26.,p.y*14.))), grown*(1.-(1.-smoothstep(-.1,.1,ear))*step(.12,x)));
+}
 void main(){
   int id=int(vPaint+.5);
   if(id==8){ o=vec4(1.,.84,.5,1.); return; }
   vec3 stoneC=veined(${STONE_COLOUR}, vL.xy*9.+vW.xz*.3);
-  vec3 paint = id==1?vCoat : id==2?vTrim.rgb : id==3?vec3(.12,.105,.10) : id==4?vec3(.80,.60,.22) : id==5?vec3(.34,.21,.13) : id==6?vec3(.66,.29,.19) : vec3(.33,.42,.24);
+  // Hides: bay, chestnut, dark bay, dapple grey, black; a mane goes with each.
+  float coat=fract(vLuck*3.3); vec3 hide=coat<.34?vec3(.40,.22,.13):coat<.6?vec3(.52,.27,.14):coat<.78?vec3(.24,.15,.11):coat<.92?vec3(.70,.67,.63)*(.82+.3*noise(vL.zy*16.)):vec3(.13,.11,.105);
+  vec3 paint = id==1||id==13?vCoat : id==2?vTrim.rgb : id==10?faceAt(vL) : id==11?hide*(.92+.14*noise(vL.zy*7.)) : id==12?(coat>.34&&coat<.6?vec3(.40,.20,.10):vec3(.09,.075,.07))*(.75+.6*noise(vec2(vL.y*5.,vL.z*42.))) : id==14?vec3(.60,.62,.66) : id==3?vec3(.12,.105,.10) : id==4?vec3(.80,.60,.22) : id==5?vec3(.34,.21,.13) : id==6?vec3(.66,.29,.19) : vec3(.33,.42,.24);
+  if(id==13){
+    // The coat front: white belts crossed on chest and back with a brass plate, a row of buttons, a piped edge.
+    float x=vL.x, y=vL.y, front=step(vL.z,0.), belt=min(abs(x-.6*y),abs(x+.6*y))*.857-.031;
+    paint*=1.-.35*mark(abs(belt-.004)-.007,.002);
+    paint=mix(paint, vTrim.rgb, front*mark(abs(x-.02)-.006,.001)*.8);
+    paint=mix(paint, vec3(.86,.66,.26), front*mark(length(vec2(x+.012,mod(y+.5,.075)-.0375))-.0125,.001));
+    paint=mix(paint, vec3(.93,.90,.83), mark(belt,.001));
+    paint=mix(paint, vec3(.86,.66,.26), front*mark(max(abs(x),abs(y)*.8)-.038,.001));
+  }
   // Paint wears thin in places, and a fallen figure loses it.
   float left = id==0 ? 0. : vTrim.a*(.86+.14*noise(vL.xy*14.+vL.z*5.));
-  float gold = id==4 ? left : 0.;
+  float gold = id==4 ? left : id==14 ? .55*left : 0.;
   vec3 N=normalize(gl_FrontFacing?vN:-vN);
   o=vec4(lightStone(mix(stoneC,paint,left), N, vW, 1.-left*.85, gold, 0.),1.);
 }`;
@@ -357,12 +402,25 @@ const SMOKE_VS = `#version 300 es
 layout(location=0) in vec2 corner; layout(location=1) in vec4 at; layout(location=2) in float fade; layout(location=3) in float tint;
 uniform mat4 vp; uniform vec3 right; uniform vec3 up; out vec2 vC; out float vFade; out float vTint;
 void main(){ vC=corner; vFade=fade; vTint=tint; gl_Position=vp*vec4(at.xyz+(right*corner.x+up*corner.y)*at.w,1.); }`;
+// tint: a whole number for what it is (0 powder smoke, 1 dust, 2 the flash of a shot) and a fraction that makes each one different.
 const SMOKE_FS = `#version 300 es
 precision highp float;
 in vec2 vC; in float vFade; in float vTint; out vec4 o;
-void main(){ float r=length(vC); float a=smoothstep(1.,.15,r)*vFade;
-  vec3 smoke=mix(vec3(.80,.77,.73),vec3(.97,.95,.91),.5+.5*vC.y), dust=mix(vec3(.62,.50,.36),vec3(.82,.70,.52),.5+.5*vC.y);
-  o=vec4(mix(smoke,dust,vTint)*a, a); }`;
+float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
+void main(){
+  float kind=floor(vTint+.001), seed=fract(vTint+.001)*60., r=length(vC);
+  if(kind>1.5){
+    // A tongue of fire with a few sparks of light round it; it adds light and hides almost nothing.
+    float turn=atan(vC.y,vC.x), spike=pow(abs(cos(turn*2.5+seed)),7.)*(.55+.45*noise(vec2(turn*3.,seed)));
+    float core=exp(-r*r*16.), glow=core*1.3+exp(-r*r*3.2)*.34*(1.-r)+spike*pow(max(0.,1.-r),2.2)*.9; glow*=step(r,1.);
+    o=vec4(mix(vec3(1.,.50,.13),vec3(1.,.95,.78),clamp(core*1.6+spike*.25,0.,1.))*glow, min(1.,core))*vFade; return;
+  }
+  float curl=noise(vC*1.7+seed)*.62+noise(vC*4.3-seed)*.38, a=smoothstep(1.,.12,r+(curl-.5)*.75)*step(r,1.)*vFade;
+  float top=clamp(.5+.42*vC.y+(curl-.5)*.9,0.,1.);
+  vec3 smoke=mix(vec3(.66,.64,.63),vec3(1.,.98,.94),top), dust=mix(vec3(.62,.50,.36),vec3(.82,.70,.52),top);
+  o=vec4((kind>.5?dust:smoke)*a, a); }`;
 
 // Shadow pass: the same shapes, seen from the sun, depth only.
 const DEPTH_FS = `#version 300 es
@@ -518,22 +576,23 @@ export function create(canvas, army) {
   const extrasOf = (role) => army.reduce((n, u) => n + u.extras.filter((e) => e.role === role).length, 0);
   // The men and horses who fill the field come in two meshes: the full carving, and a cheap one for when they are a few
   // dots high and for every shadow. Both draw from the same list of figures.
-  const near = (hi, lo, n) => { const b = batch(hi, n, FIG, undefined, lo); b.far = batch(lo, n); return b; };
+  // Those who stand tall in the picture get a third, the closest carving, up to CLOSE of each kind.
+  const CLOSE = 90, near = (hi, lo, n, best) => { const b = batch(hi, n, FIG, undefined, lo); b.far = batch(lo, n); b.close = batch(best, Math.min(n, CLOSE), FIG, undefined, lo); b.wanted = []; b.cut = Infinity; return b; };
   const kinds = {
-    foot: near(footSoldier('line'), lowSoldier(), count('foot')),
-    officer: near(footSoldier('officer'), lowSoldier(), extrasOf('officer')),
-    drummer: near(footSoldier('drummer'), lowSoldier(), extrasOf('drummer')),
-    ensign: near(footSoldier('ensign'), lowSoldier(), extrasOf('ensign')),
-    lancer: near(mount({ arm: 'lance' }), lowMount({ arm: 'lance' }), count('lancer')),
-    horse: near(mount(), lowMount(), count('horse')),
-    general: near(mount({ hat: 'bicorne' }), lowMount(), count('general') + 9),
+    foot: near(footSoldier('line'), lowSoldier(), count('foot'), closeSoldier('line')),
+    officer: near(footSoldier('officer'), lowSoldier(), extrasOf('officer'), closeSoldier('officer')),
+    drummer: near(footSoldier('drummer'), lowSoldier(), extrasOf('drummer'), closeSoldier('drummer')),
+    ensign: near(footSoldier('ensign'), lowSoldier(), extrasOf('ensign'), closeSoldier('ensign')),
+    lancer: near(mount({ arm: 'lance' }), lowMount({ arm: 'lance' }), count('lancer'), closeMount({ arm: 'lance' })),
+    horse: near(mount(), lowMount(), count('horse'), closeMount()),
+    general: near(mount({ hat: 'bicorne' }), lowMount(), count('general') + 9, closeMount({ hat: 'bicorne' })),
     gun: batch(fieldGun(), count('gun')),
     mule: batch(mount({ rider: false, pack: true }), kindOfCrowd('mule')),
     llama: batch(mount({ rider: false, llama: true }), kindOfCrowd('llama')),
     villager: batch(footSoldier('villager'), kindOfCrowd('villager') + 1),
     woman: batch(footSoldier('woman'), kindOfCrowd('woman')),
   };
-  const far = Object.values(kinds).map((b) => b.far).filter(Boolean);
+  const far = Object.values(kinds).flatMap((b) => [b.far, b.close]).filter(Boolean);
   const flagged = army.filter((u) => u.flag);
   const flags = batch(flagCloth(), flagged.length, 8, [[3, 3, 0], [4, 4, 3]]);
 
@@ -584,9 +643,10 @@ export function create(canvas, army) {
   // Smoke: soft round puffs that always face the viewer. The last number of each is its tint: 0 powder smoke, 1 dust.
   const puffs = [];
   { const r = rng(77); for (const v of VOLLEYS) { const n = v.gun ? 5 : Math.round(v.len * 2.4); for (let i = 0; i < n; i++) puffs.push({ v, a: r(), b: r(), c: r() }); } }
-  const DUST = 420, HEARTHS = camp.length * 3, PUFF = 6;
+  // Each musket near the reader makes its own flash and its own puff; those further off are lost in the volley's smoke.
+  const DUST = 420, HEARTHS = camp.length * 3, PUFF = 6, SHOTS = 150, NEAR_SHOT = 45, SHOT_SMOKE = 2.2;
   const blankVao = gl.createVertexArray(); // the sky has no corners of its own
-  const smokeVao = gl.createVertexArray(), smokeBuf = gl.createBuffer(), smokeData = new Float32Array((puffs.length + DUST + HEARTHS) * PUFF);
+  const smokeVao = gl.createVertexArray(), smokeBuf = gl.createBuffer(), smokeData = new Float32Array((puffs.length + DUST + HEARTHS + (SHOTS + 8) * 2) * PUFF);
   gl.bindVertexArray(smokeVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -629,7 +689,7 @@ export function create(canvas, army) {
   // Where every figure stands at time t, and what it is doing. Each figure: place (3), pose (4: turn, tilt, tilt axis,
   // size), coat (3), trim (3) and paint left, then its moves (a1, a2: see the figure shader).
   const at = [0, 0], PI2 = Math.PI * 2;
-  const dust = [];
+  const dust = [], shots = [];
   const put = (b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2) => {
     const o = b.count++ * FIG, d = b.data;
     d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = spin; d[o + 4] = tilt; d[o + 5] = axis; d[o + 6] = size;
@@ -641,11 +701,11 @@ export function create(canvas, army) {
 
   // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
   // (nor near enough to throw a shadow into it) is not sent at all.
-  const LOW_PX = 60, REACH = 5, MAN = 2.4;
-  let seen = () => 1, perUnit = 0;
+  const LOW_PX = 60, CLOSE_SHARE = 0.2, REACH = 5, MAN = 2.4;
+  let seen = () => 1, perUnit = 0, reach = 0;
   const looking = (vp) => {
     const ax = Math.hypot(vp[0], vp[4], vp[8]), ay = Math.hypot(vp[1], vp[5], vp[9]), aw = Math.hypot(vp[3], vp[7], vp[11]);
-    perUnit = (ay * canvas.height) / 2;
+    perUnit = (ay * canvas.height) / 2; reach = (MAN * perUnit) / (canvas.height * CLOSE_SHARE);
     // The clip-space w of a point, or 0 when a figure standing there cannot reach the picture.
     seen = (x, y, z) => {
       const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
@@ -654,14 +714,31 @@ export function create(canvas, army) {
       return Math.abs(cx) <= w + (ax + aw) * REACH && Math.abs(cy) <= w + (ay + aw) * REACH ? Math.max(w, 0.01) : 0;
     };
   };
+  // Which carving a figure gets, from how tall he stands in the picture: a fifth of its height and more is close.
+  const meshFor = (b, w) => {
+    if (!b.far) return b;
+    if (w < reach) b.wanted.push(w);
+    return (MAN * perUnit) / w < LOW_PX ? b.far : w < Math.min(reach, b.cut) && b.close.count < CLOSE ? b.close : b;
+  };
+  // When more men stand close than CLOSE, the nearest have it: says whether the line between them has moved since the last count.
+  const recut = () => {
+    let moved = false;
+    for (const k in kinds) {
+      const b = kinds[k]; if (!b.far) continue;
+      const cut = b.wanted.length > CLOSE ? b.wanted.sort((p, q) => p - q)[CLOSE - 1] : Infinity;
+      if (Math.abs(Math.min(cut, reach) - Math.min(b.cut, reach)) > reach * 0.08) moved = true;
+      b.cut = cut;
+    }
+    return moved;
+  };
   const send_ = (b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2) => {
     const w = seen(x, y, z);
-    if (w) put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2);
+    if (w) put(meshFor(b, w), x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2);
   };
 
   function setFigures(t, clock) {
-    for (const k in kinds) { kinds[k].count = 0; if (kinds[k].far) kinds[k].far.count = 0; }
-    flags.count = 0; dust.length = 0;
+    for (const k in kinds) { kinds[k].count = 0; if (kinds[k].far) { kinds[k].far.count = kinds[k].close.count = 0; kinds[k].wanted.length = 0; } }
+    flags.count = 0; dust.length = shots.length = 0;
     army.forEach((unit, ui) => {
       const kind = unit.kind, side = COLOURS[unit.side];
       const pose = poseAt(unit.keys, t), before = poseAt(unit.keys, Math.max(0, t - 0.5));
@@ -742,6 +819,8 @@ export function create(canvas, army) {
               const c = (t + f.luck * FIRE.cycle) % FIRE.cycle, d = drill(c);
               a1[3] = d.wp; a2[1] = d.flash * (0.9 + 0.3 * f.luck); a2[0] = Math.max(0, -d.wp / 1.5708) * 1.35; a1[1] = 0; a1[2] = 0;
               tilt = -d.recoil * 0.1; y = 0;
+              const since_ = c - FIRE.shot;
+              if (since_ >= 0 && since_ < SHOT_SMOKE && w < NEAR_SHOT && shots.length < SHOTS) shots.push([x + (Math.cos(spin) * 0.26 - Math.sin(spin) * 1.55) * size_, ground + 1.63 * size_, z + (-Math.sin(spin) * 0.26 - Math.cos(spin) * 1.55) * size_, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 1]);
             } else if (charging) {
               a1[3] = -1.45; a2[0] = 1.2; tilt = 0.2;
             } else {
@@ -757,11 +836,11 @@ export function create(canvas, army) {
             if (fleeing) tilt += 0.06;
           } else if (kind === 'gun' && serving) {
             const c = (t + f.phase * 0.7) % 5.5, since_ = c - 1;
-            if (since_ >= 0 && since_ < 0.5) { a2[1] = since_ < 0.12 ? 1 - since_ / 0.12 : 0; const back = Math.sin((since_ / 0.5) * Math.PI) * 0.45; x += Math.sin(turn) * back; z += Math.cos(turn) * back; }
+            if (since_ >= 0 && since_ < 0.5) { a2[1] = 0; shots.push([x - Math.sin(spin) * 2.2, ground + 1.0, z - Math.cos(spin) * 2.2, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 2.6]); const back = Math.sin((since_ / 0.5) * Math.PI) * 0.45; x += Math.sin(turn) * back; z += Math.cos(turn) * back; }
           }
         }
         if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
-        put(b.far && (MAN * perUnit) / w < LOW_PX ? b.far : b, x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
+        put(meshFor(b, w), x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
       }
       // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
       if (unit.flag && standing / list.length > 0.2) {
@@ -791,19 +870,24 @@ export function create(canvas, army) {
       const sway = a ? Math.abs(Math.cos(st)) * 0.05 : 0;
       send_(b, x, height(x, z) + sway * c.size, z, spin + (a ? 0 : Math.sin(clock * 0.4 + c.phase) * 0.08), a ? 0.03 : Math.sin(clock * 0.8 + c.phase) * 0.012, spin + Math.PI, c.size, c.coat, c.trim, 1, A1, A2);
     }
-    for (const k in kinds) { send(kinds[k]); if (kinds[k].far) send(kinds[k].far); }
+    for (const k in kinds) { send(kinds[k]); if (kinds[k].far) { send(kinds[k].far); send(kinds[k].close); } }
     send(flags);
   }
 
   function setSmoke(t, clock) {
     let n = 0;
     const push = (x, y, z, size, fade, tint) => { smokeData.set([x, y, z, size, fade, tint], n++ * PUFF); };
+    for (const [x, y, z, fx, fz, age, luck, big] of shots) {
+      const out = big * (0.25 + 1.15 * (1 - Math.exp(-age * 3.4))), wind = age * 0.35;
+      push(x + fx * out + wind, y + age * 0.22 * big, z + fz * out, big * (0.16 + 0.5 * (1 - Math.exp(-age * 3)) + age * 0.16), Math.min(1, age * 14) * Math.max(0, 1 - age / SHOT_SMOKE) ** 1.4 * 0.8, luck * 0.98);
+      if (age < 0.16) push(x + fx * 0.18 * big, y, z + fz * 0.18 * big, big * (0.55 + luck * 0.25), 1 - age / 0.16, 2 + luck * 0.98);
+    }
     for (const { v, a, b, c } of puffs) {
       const period = v.gun ? 5.5 : 3.4, age = (((t - v.t0 + a * period) % period) + period) % period, born = t - age;
       if (born < v.t0 - 0.01 || born > v.t1) continue;
       const u = age / period;
       const x = v.x + (b - 0.5) * 1.6 + u * 2.2 + Math.sin(clock * 0.5 + a * 9) * 0.2, z = v.z + (c - 0.5) * v.len + Math.cos(clock * 0.4 + b * 9) * 0.2;
-      push(x, height(x, z) + 1.3 + u * (v.gun ? 6 : 4.2), z, (v.gun ? 1.9 : 1.05) + u * (v.gun ? 4.2 : 2.6), smooth(Math.min(1, u * 7)) * (1 - u) * (1 - u) * 0.62, 0);
+      push(x, height(x, z) + 1.3 + u * (v.gun ? 6 : 4.2), z, (v.gun ? 1.9 : 1.05) + u * (v.gun ? 4.2 : 2.6), smooth(Math.min(1, u * 7)) * (1 - u) * (1 - u) * 0.62, a * 0.98);
     }
     // Dust kicked up by marching and galloping men, low and tan, drifting back the way they came.
     dust.forEach(([x, z, sp, vx, vz], i) => {
@@ -811,13 +895,13 @@ export function create(canvas, army) {
       const px = x - (vx / l) * age * 1.8, pz = z - (vz / l) * age * 1.8;
       // A line at a run kicks up more than one that marches: a little bigger, and it hangs lower behind them so the men stay clear.
       const run = Math.min(1, Math.max(0, (sp - 0.9) / 1.2));
-      push(px, height(px, pz) + 0.25 + age * (1.2 + run * 0.4), pz, (0.7 + age * 1.5) * (1 + run * 0.3), Math.min(1, sp * 0.4) * Math.sin(age * Math.PI) * 0.27, 1);
+      push(px, height(px, pz) + 0.25 + age * (1.2 + run * 0.4), pz, (0.7 + age * 1.5) * (1 + run * 0.3), Math.min(1, sp * 0.4) * Math.sin(age * Math.PI) * 0.27, 1 + ((i * 0.37) % 1) * 0.98);
     });
     // Cook fires in the camps.
     camp.forEach(([x, z], i) => {
       for (let k = 0; k < 3; k++) {
         const age = (clock * 0.22 + k / 3 + i * 0.37) % 1, px = x + 1.3 + age * 0.9 + Math.sin(clock * 0.5 + i) * 0.2;
-        push(px, height(x, z) + 1 + age * 5, z + 0.4, 0.45 + age * 1.4, Math.sin(Math.min(1, age * 3) * 1.57) * (1 - age) * 0.4, 0);
+        push(px, height(x, z) + 1 + age * 5, z + 0.4, 0.45 + age * 1.4, Math.sin(Math.min(1, age * 3) * 1.57) * (1 - age) * 0.4, ((i * 3 + k) * 0.29) % 0.98);
       }
     });
     gl.bindBuffer(gl.ARRAY_BUFFER, smokeBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, smokeData, 0, n * PUFF);
@@ -832,7 +916,7 @@ export function create(canvas, army) {
     looking(viewProj);
     // Far off, grass is a speck: show fewer tufts, a few at a time as the camera pulls back, so none pops in or out at once.
     grassBatch.count = Math.round(tufts.length * Math.min(1, Math.max(0.35, 1.7 - cam.dist / 100)));
-    setFigures(t, clock);
+    setFigures(t, clock); if (recut()) setFigures(t, clock);
     const smokeCount = setSmoke(t, clock);
     // The light is a lamp over a carving more than a sun: it stands to the north-west so the mountain's face is lit,
     // and climbs a little as the morning goes on (the battle ran from about ten o'clock to one).
