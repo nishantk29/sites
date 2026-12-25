@@ -10,9 +10,17 @@ page({
   preload: '/fonts/zen-antique-subset-400-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Midway</h1><p>4 June 1942, off Midway Atoll in the Pacific Ocean. The strategy: set a trap.</p><p class="hour" id="hour" aria-hidden="true">4:30 am</p></div>
+<div class="title"><h1>Midway</h1><p>4 June 1942, off Midway Atoll in the Pacific Ocean. The strategy: set a trap.</p><div class="watch">
+  <svg id="chart" viewBox="-66 -70 136 138" role="img" aria-label="A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.">
+    <rect class="sea" x="-66" y="-70" width="136" height="138"/>
+    <circle class="land" cx="36" cy="58" r="2.6"/><text x="7" y="60.5">Midway</text>
+    <circle id="here" r="6.5"/>
+  </svg>
+  <p class="hour" id="hour" aria-hidden="true">4:30 am</p>
+  <p id="where">On Akagi’s flight deck</p>
+</div></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print of the open sea. Two fleets and their aircraft move across it from before sunrise to night. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print that moves. It follows the battle from the decks of the carriers, a gun pit on Midway and the air beside the planes, from before sunrise to night. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
@@ -60,7 +68,8 @@ page({
 <h2>Reading the picture</h2>
 <p>Each aircraft in the picture stands for <span id="scale">1</span> aircraft that flew. When one falls into the sea, one was lost, shot down or out of fuel.</p>
 <p>The clock shows the time at Midway, and the light follows it. The minutes around 10:20 are slowed down and the long flights are sped up.</p>
-<p>The map is about 250 nautical miles across. At that scale even a carrier would be too small to see, so ships and aircraft are drawn many times larger than the sea around them, and the ships of each fleet are spread apart.</p>
+<p>You see the day from the ships, from the island and from the air beside the planes. The line by the clock says where you are standing. Ships, aircraft and people are at their true size next to each other.</p>
+<p>On a large screen a small chart by the title shows the whole sea, about 250 nautical miles across. The ring marks where you are. The ships of each fleet are spread apart on it so that you can tell them apart.</p>
 <ul class="key">
   <li><i class="k k--red"></i><span>Red discs: Japanese aircraft and the wooden decks of the Japanese carriers</span></li>
   <li><i class="k k--blue"></i><span>Blue discs with a white star: American aircraft</span></li>
@@ -98,17 +107,17 @@ page({
 <h2>What older accounts got wrong</h2>
 <ul class="points">
   <li><strong>The decks.</strong> For decades most books said the Japanese carriers were caught with their decks full of planes, five minutes from launching. That came from a memoir by Fuchida Mitsuo, who was aboard Akagi.</li>
-  <li><strong>The records.</strong> Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So the only strike you see lined up on the decks here is the one before sunrise.</li>
+  <li><strong>The records.</strong> Japanese air records and the official Japanese history show something else. Akagi was landing patrol fighters at 10:10, which needs an empty deck, and the attack planes were still below. So in the picture that strike is down in the hangar, being rearmed, and not up on the deck.</li>
   <li><strong>The odds.</strong> The battle is also often told as a few Americans beating a far larger fleet. Japan’s whole fleet was larger, but most of it was hundreds of miles away. The forces that met on 4 June were close to even.</li>
 </ul>
 <h2>What historians disagree about</h2>
 <ul class="points">
   <li><strong>Where the ships were.</strong> The early positions come from a US Naval War College study made in 1948 with Japanese records. After about 9:17 the tracks here are estimates between a few reported fixes, and the places of ships within a fleet are arranged for clarity.</li>
   <li><strong>How close Nagumo was to launching.</strong> Historians now agree the strike was not on deck. They still differ on how far the rearming had got, and on whether he should have sent a smaller strike at once.</li>
-  <li><strong>What the torpedo squadrons achieved.</strong> <p>They were long said to have drawn the Japanese fighters down to sea level and so cleared the way for the dive bombers. Jonathan Parshall argues that this holds poorly for the first two attacks, which ended well before 10:20.</p><p>All three did help to keep the decks busy. Of their 41 planes the usual count is 35 lost and six back. Some lists add two of Yorktown’s that came through the attack but never landed on a carrier, and the picture counts those as lost.</p></li>
-  <li><strong>Where Hornet’s bombers went.</strong> They never found the enemy. Their report says they flew south-west, but many historians think they flew nearly due west. The picture shows the western course.</li>
+  <li><strong>What the torpedo squadrons achieved.</strong> <p>They were long said to have drawn the Japanese fighters down to sea level and so cleared the way for the dive bombers. Jonathan Parshall argues that this holds poorly for the first two attacks, which ended well before 10:20.</p><p>All three did help to keep the decks busy. Of their 41 planes the usual count is 35 lost and six back. Some lists add two of Yorktown’s that came through the attack but never landed on a carrier, and this page counts those as lost.</p></li>
+  <li><strong>Where Hornet’s bombers went.</strong> They never found the enemy. Their report says they flew south-west, but many historians think they flew nearly due west. The small chart shows the western course.</li>
   <li><strong>Who hit Akagi.</strong> The bomb is usually credited to Lieutenant Richard Best, though some accounts give it to one of his two wingmen.</li>
-  <li><strong>Midway’s fighters.</strong> Sources give between 24 and 28 in the air and 14 to 16 lost. The picture shows 25, with 15 lost.</li>
+  <li><strong>Midway’s fighters.</strong> Sources give between 24 and 28 in the air and 14 to 16 lost. This page uses 25, with 15 lost.</li>
 </ul>
 <p>The picture leaves out Enterprise’s fighters, which followed the wrong squadron, Hornet’s afternoon strike, the later raids by B-17s and most scouting flights. It ends on the night of 4 June.</p>
 <h2>About the art</h2>
@@ -118,7 +127,8 @@ page({
   <li><strong>One day, one sheet.</strong> Many of these prints are studies of one hour: dawn, noon, dusk or night. This battle lasted one long day, so the sheet changes colour with it.</li>
   <li><strong>An older habit.</strong> The style belongs to the time, and there was an older habit of printing sea battles this way: Kobayashi Kiyochika made prints of the war with China in 1894.</li>
   <li><strong>Not a picture from 1942.</strong> But this is <em>not</em> a picture from 1942. In Japan the navy announced a victory at Midway and hid the loss of its carriers. It is an American victory shown in a Japanese art, and it follows both sides through the day.</li>
-  <li><strong>The glass chart.</strong> When the dive bombers arrive, the picture changes to a printed glass chart lit from below. That is our own design too. Ships and planes are drawn far too big for the sea they are on. How many planes stood in each hangar, and where, is not known exactly, so those are arranged.</li>
+  <li><strong>What is arranged.</strong> Nobody wrote down where each person stood, so the crews are arranged, and so is the spacing of ships and planes. Two sights that look invented are on record. A Marauder flown by Lieutenant James Muri really did fly the length of Akagi’s flight deck, level with her bridge. And a bomb really did throw Hiryū’s forward lift up against her bridge, where a photograph shows it standing.</li>
+  <li><strong>The glass chart.</strong> When the dive bombers arrive, the picture changes to a printed glass chart lit from below. That is our own design too. The ships and planes on it are drawn far too big for the sea. How many planes stood in each hangar, and where, is not known exactly, so those are arranged.</li>
   <li><strong>The lettering and the names.</strong> The headings are set in Zen Antique, a modern typeface based on old Japanese printing types. The carriers’ names mean Red Castle (Akagi), Blue Dragon (Sōryū) and Flying Dragon (Hiryū). Kaga is an old province.</li>
 </ul>
 <h2>Sources</h2>
@@ -136,7 +146,8 @@ page({
   <li><a href="https://www.history.navy.mil/content/dam/nhhc/about-us/leadership/hgram_pdfs/H-Gram_006.pdf">Samuel Cox, H-Gram 006</a><span class="note">US Naval History and Heritage Command, for the order of events and squadron losses.</span></li>
   <li><a href="http://midway1942.ru/docs/usn_doc_25.shtml">Richard Bates, The Battle of Midway: Strategical and Tactical Analysis</a><span class="note">US Naval War College, 1948, for positions and courses.</span></li>
   <li><a href="https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-068/h-068-2.html">Naval History and Heritage Command, Bruno Gaido</a><span class="note">On the captured airmen.</span></li>
-  <li><a href="https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/midway.html">Battle of Midway</a><span class="note">Naval History and Heritage Command, on the days after 4 June.</span></li>
+  <li><a href="https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1942/midway.html">Battle of Midway</a><span class="note">Naval History and Heritage Command, on the days after 4 June, with the photograph of Hiryū’s lift.</span></li>
+  <li><a href="https://www.history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-006/h-006-3.html">Samuel Cox, The Sacrifice</a><span class="note">US Naval History and Heritage Command, on the torpedo planes and Muri’s flight along Akagi’s deck.</span></li>
   <li><a href="https://www.nationalww2museum.org/war/articles/solomon-islands-campaign-guadalcanal">The Solomon Islands Campaign: Guadalcanal</a><span class="note">National WWII Museum.</span></li>
 </ul>
 <h3>The art</h3>

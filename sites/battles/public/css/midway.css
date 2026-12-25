@@ -21,3 +21,20 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .stage.is-flat { background: #14365a url(/midway/still.jpg) 60% 50% / cover; }
 .prose__side td { white-space: normal; }
 .k--red { background: #c22a22; } .k--blue { background: #1f3f73; } .k--foam { background: #f3ead6; }
+
+/* The clock, where the reader stands, and the small chart sit in the title band, never on the picture. A phone: the clock and
+   the place, to the right of the name. A laptop: under the title. Where there is height to spare the chart stands beside them. */
+.watch svg { display: none; width: 100%; height: auto; }
+.theatre .title .watch p { margin: 0; }
+.theatre .title .watch #where { display: block; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f0dcc6; }
+#chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 10px; fill: #f3ead6; }
+#chart #here { fill: none; stroke: #ffd98a; stroke-width: 1.6; }
+.mark--japan { fill: #ff8a7a; } .mark--america { fill: #cfe0ff; }
+@media (max-width: 899px) { .theatre .title .watch { text-align: right; } }
+@media (min-width: 900px) and (min-height: 560px) {
+  .theatre .title .watch { order: 4; flex: 1 0 100%; margin-top: var(--s2); text-align: left; }
+}
+@media (min-width: 900px) and (min-height: 900px) {
+  .theatre .title .watch { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
+  .watch svg { display: block; grid-row: 1 / span 3; }
+}

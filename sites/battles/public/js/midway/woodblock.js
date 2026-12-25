@@ -66,7 +66,7 @@ void main() {
       float r = length(at - vec2(0.0, -40.0)) + 60.0 * (noise(at * 0.006) - 0.5), in_ = smoothstep(900.0, 760.0, r) * uShoal; c = mix(c, mix(vec3(0.20, 0.66, 0.68), vec3(0.62, 0.88, 0.78), smoothstep(0.35, 0.75, noise(at * 0.011 + 6.0))) * uLight, in_ * 0.94); }
     // Two sizes of wave at once, one giving way to the next.
     float e = log2(max(s, 7.0) * mix(1.0, 0.45, smoothstep(0.02, 0.5, -d.y)) / 7.0), k = floor(e), u = smoothstep(0.25, 0.75, e - k), size = 0.62; vec2 drift = vec2(0.13, 0.31) * uClock; mat2 wind = mat2(0.96, 0.28, -0.28, 0.96);
-    vec3 a = rowsAt(wind * p + drift, size * exp2(k)), b = rowsAt(wind * p + drift, size * exp2(k + 1.0)), w = mix(a, b, u); float calm = 1.0 - smoothstep(900.0, 2600.0, s);
+    vec3 a = rowsAt(wind * p + drift, size * exp2(k)), b = rowsAt(wind * p + drift, size * exp2(k + 1.0)), w = mix(a, b, u); float calm = 1.0 - smoothstep(900.0 + uEye.y * 2.0, 2600.0 + uEye.y * 6.0, s);
     c = mix(c, c * mix(vec3(0.74, 0.80, 0.90), uShade * 1.3, 0.35), w.y * 0.55 * calm); c = mix(c, mix(c, uFar, 0.45), smoothstep(0.62, 0.70, w.z) * 0.34 * calm); c = mix(c, mix(uFoam, c, 0.32), w.x * 0.80 * calm);
     // The road of light under a low sun, in level strokes.
     float road = pow(near, mix(900.0, 90.0, smoothstep(0.0, 0.9, uSun.y))) * (1.0 - smoothstep(0.45, 0.9, uSun.y)), dash = noise(vec2(p.x * 0.05 + p.y * 0.05, 0.0) + vec2(dot(p, vec2(d.z, -d.x)) * 0.02, dot(p, d.xz)) * (0.9 / exp2(k)) * vec2(3.0, 3.0)); c = mix(c, uSunCol, smoothstep(0.78 - road * 0.62, 0.84 - road * 0.62, dash) * road * 0.92);
@@ -92,12 +92,14 @@ void main() {
   vC = ${is('dyed')} || ${is('smoke')} ? iTint.rgb : aC; vR = aP;
   if (${is('blade')} || ${is('disc')}) { float a = uClock * mix(2.0, 23.0, age) * step(0.01, age) + own * 6.28, c = cos(a), s = sin(a); if (${is('blade')} && age > 0.5 || ${is('disc')} && age <= 0.5) p = vec3(0.0); if (${is('blade')}) p.xy = mat2(c, s, -s, c) * p.xy; p += aN; n = vec3(0.0, 0.0, -1.0); vR = vec3(aP.xy, a); }
   if (${is('gear')} && plane && iHow.w < 10.5) p = vec3(0.0, 0.0, 0.0);
-  if (${is('smoke')}) { float r = aC.r; p += n * (0.05 * sin(iHow.z * 9.0 + p.x * 3.0) + 0.035 * sin(uClock * 0.8 + p.y * 4.0 + own * 20.0)); float less = smoothstep(r * 0.45, 0.55 + r * 0.45, age); p = less > 0.85 ? vec3(0.0) : p - n * r * 0.6 * less; }
+  if (${is('smoke')}) { float r = aC.r; p += n * (0.22 * (noise(p.xy * 1.6 + p.z * 1.3 + own * 40.0) - 0.45) + 0.035 * sin(uClock * 0.8 + p.y * 4.0 + own * 20.0)); float less = smoothstep(r * 0.45, 0.55 + r * 0.45, age); p = less > 0.85 ? vec3(0.0) : p - n * r * 0.6 * less; }
   if (${is('fire')}) { float f = uClock * 7.0 + aC.r * 40.0 + own * 30.0; p.x += (sin(f + p.y * 5.0) * 0.12 + sin(f * 1.7) * 0.06) * p.y; p.z += cos(f * 0.8 + p.y * 4.0) * 0.12 * p.y; p.y *= 0.82 + 0.26 * sin(f * 1.3); }
-  if (${is('spray')}) { float a = age, up = sin(min(a * 1.9, 1.0) * 1.5708) * (1.0 - smoothstep(0.45, 1.0, a)), out_ = 0.55 + a * 0.75; p.y *= up * (0.75 + 0.35 * aC.r); p.xz *= out_ * (0.7 + 0.5 * aC.g); p.xz += normalize(p.xz + 1e-3) * p.y * p.y * 0.10 * a; }
+  if (${is('spray')}) { float a = age, up = sin(min(a * 1.9, 1.0) * 1.5708) * (1.0 - 0.75 * smoothstep(0.50, 1.0, a)), gone = smoothstep(aC.r * 0.5 + 0.36, aC.r * 0.4 + 0.62, a); p.y = p.y * up - gone * 0.10; p.xz *= (0.62 + a * 0.70) * (1.0 + aC.g * p.y * p.y * a * 0.7); p -= n * vec3(1.0, 1.5, 1.0) * aC.b * 0.25 * gone; if (gone > 0.97) p = vec3(0.0); }
   if (${is('bird')}) { float b = sin(uClock * 2.4 + own * 30.0) * smoothstep(0.1, 0.8, sin(uClock * 0.35 + own * 9.0)); p.y += abs(p.x) * (0.10 + b * 0.42); n = normalize(vec3(-sign(p.x) * b * 0.5, 1.0, 0.0)); }
   if (${is('leaf')}) p.x += sin(uClock * 1.3 + own * 20.0) * 0.05 * p.y;
   if (${is('flag')}) { float a = p.x * 3.4 - uClock * 7.0 + own * 9.0, w = smoothstep(0.0, 0.5, p.x); p.z += 0.16 * sin(a + p.y) * w; p.y -= p.x * 0.10; n = normalize(vec3(-cos(a + p.y) * 0.5 * w, 0.1, 1.0)); }
+  if (uFlat < -0.5 ? !(${is('glass')} || ${is('disc')}) : ${is('disc')} || ${is('glass')}) p = vec3(0.0);
+  if (${is('cloud')}) { p += n * 0.10 * (noise(p.xy * 2.6 + p.z * 2.2 + own * 40.0) - 0.4); p.y = max(p.y, 0.02 + 0.05 * noise(p.xz * 3.0 + own * 9.0)); }
   if (!plane) p.y *= iHow.w; vec3 q = p * iAt.w; float c = cos(iHow.z), s = sin(iHow.z); q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; c = cos(iHow.y); s = sin(iHow.y); q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz;
   c = cos(iHow.x); s = sin(iHow.x); q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; vP = iAt.xyz + q; vN = n; vS = vec4(aS, iHow.z, age, own);
   // Shadows fall on the deck or the ground (uFloor), or else on the sea. The ship underfoot (spare number 2) throws only what stands above her deck.
@@ -111,17 +113,18 @@ void main() {
   int stuff = int(vS.x + 0.5); if (uFlat > 0.5) { if (vUp < 0.05 || ${is('glass')} || ${is('disc')} || ${is('fire')}) discard; ${SHADOW} }
   if (vP.y < 0.10 + 0.5 * noise(vP.xz * 0.5 + uClock * 0.6) * step(uIn, 0.5) && vP.y < 0.7 && !(${is('spray')} || ${is('sand')} || ${is('wake')})) discard; // the sea closes over what is under it
   vec3 n = normalize(vN), away = uEye - vP, toEye = normalize(away); if (dot(n, toEye) < 0.0 && !(${is('smoke')})) n = -n; float far = length(away), l = dot(n, uSun) * (1.0 - uIn) + uIn * (n.y * 0.6 + 0.1), rim = 1.0 - abs(dot(n, toEye)), weight = uWeight, lay = 0.5; vec3 c = vC; bool bright = false;
-  if (${is('disc')}) { // a turning propeller: three smears of light and one dark ring
-    float r = length(vR.xy), a = atan(vR.y, vR.x) - vR.z * 0.23, t = fract(a / 6.2831853 * 3.0), k = smoothstep(0.42, 0.0, t) * step(0.30, noise(vec2(r * 9.0, floor(a / 6.2831853 * 3.0)))); if (k < 0.24 + 0.5 * hash(floor(gl_FragCoord.xy))) discard; oColour = vec4(haze(uFoam * 0.92, far), 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0); return; }
-  if (${is('glass')}) { float g = fract((vR.y * 0.9 + vR.z * 0.55 + vR.x * 0.4) * 1.25); if (g > 0.20) discard; oColour = vec4(haze(mix(uFoam, uMid, 0.35), far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.0, 0.0); return; }
+  if (${is('disc')}) { // a turning propeller: three soft smears of light, washed over whatever is behind
+    if (uFlat > -0.5) discard; float r = length(vR.xy), a = atan(vR.y, vR.x) - vR.z * 0.23, t = fract(a / 6.2831853 * 3.0); oColour = vec4(haze(mix(uShade, uFoam, 0.75), far), 0.07 + 0.30 * smoothstep(0.55, 0.0, t) * smoothstep(0.0, 0.03, t) * (0.6 + 0.4 * noise(vec2(r * 7.0, 1.0)))); oForm = vec4(0.0); return; }
+  if (${is('glass')}) { if (uFlat > -0.5) discard; float g = fract((vR.y * 0.9 + vR.z * 0.55 + vR.x * 0.4) * 1.1), shine = smoothstep(0.30, 0.22, g) * smoothstep(0.0, 0.05, g) + 0.5 * smoothstep(0.03, 0.0, abs(g - 0.40)); oColour = vec4(haze(mix(mix(uMid, uFoam, 0.35), uFoam, shine), far), mix(0.22, 0.50, shine)); oForm = vec4(0.0); return; } // panes: a pale wash, and a slanting stroke of light
   if (${is('lamp')}) { oColour = vec4(mix(vC, vec3(1.0, 0.96, 0.80), 0.5), 1.0); oForm = vec4(0.5, 0.5, 0.3, 0.0); return; }
   if (${is('streak')}) { oColour = vec4(mix(vC, vec3(1.0, 0.95, 0.80), 0.35), 1.0); oForm = vec4(0.5, 0.5, 0.15, 0.0); return; }
-  if (${is('fire')}) { float h = vR.y + 0.25 * noise(vec2(vR.x * 5.0 + vS.w * 9.0, vR.y * 3.0 - uClock * 3.0)); c = h < 0.42 ? vec3(1.0, 0.90, 0.52) : h < 0.80 ? vec3(0.99, 0.62, 0.18) : vec3(0.86, 0.25, 0.12); oColour = vec4(c, 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.45, 1.0); return; }
+  if (${is('fire')}) { float big = 0.55 / max(0.25, length(vP - uEye) * 0.02), h = vR.y + 0.30 * (noise(vec2(vR.x * 5.0 + vR.z * 4.0 + vS.w * 9.0, vR.y * 3.0 - uClock * 3.0)) - 0.4) + 0.42 * (noise(vec2((vP.x + vP.z) * 1.7, vP.y * 0.8 - uClock * 5.0) * big) - 0.5); if (h > 1.02) discard; c = h < 0.42 ? vec3(1.0, 0.90, 0.52) : h < 0.80 ? vec3(0.99, 0.62, 0.18) : vec3(0.86, 0.25, 0.12); oColour = vec4(c, 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.45, 1.0); return; }
   if (${is('smoke')}) { // piled in rounds, dark below, lit along the top; fire shows through where it is young
-    if (vS.z > 0.98) discard; float top = smoothstep(-0.5, 0.75, n.y * 0.55 + l * 0.65 + (noise(vR.xy * 4.0 + vS.w * 7.0) - 0.5) * 0.4); vec3 pale = mix(c * 1.5 + 0.10, uHor, 0.22) * uLight; c = mix(c * uShade * 1.15, pale, floor(top * 3.0 + 0.5) / 3.0); c = mix(c, vec3(0.95, 0.42, 0.14), smoothstep(-0.1, -0.7, n.y) * vS.y * 0.0);
-    for (int i = 0; i < ${LAMPS}; i++) if (uLamp[i].w > 0.0) { vec3 q = uLamp[i].xyz - vP; float r = length(q); c = mix(c, vec3(0.93, 0.40, 0.14), smoothstep(0.1, 0.9, dot(n, q / r)) * exp(-r / (uLamp[i].w * 14.0)) * 0.85); }
+    if (vS.z > 0.98) discard; vec2 q = vR.xy * 3.0 + vR.z * vec2(2.1, -1.7) + vS.w * 30.0; float top = smoothstep(-0.55, 0.80, n.y * 0.55 + l * 0.65 + (noise(q) - 0.5) * 0.75 + (noise(q * 2.7) - 0.5) * 0.35); vec3 pale = mix(c * 1.5 + 0.10, uHor, 0.22) * uLight; float tier = top * 3.0; c = mix(c * uShade * 1.15, pale, (floor(tier) + smoothstep(0.42, 0.58, fract(tier))) / 3.0);
+    for (int i = 0; i < ${LAMPS}; i++) if (uLamp[i].w > 0.0) { vec3 b = uLamp[i].xyz - vP; float r = length(b); c = mix(c, vec3(0.93, 0.40, 0.14), smoothstep(0.0, 0.9, dot(n, b / r) + (noise(q * 1.6) - 0.5) * 0.5) * exp(-r / (uLamp[i].w * 14.0)) * 0.85); }
     oColour = vec4(haze(c, far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0); return; }
-  if (${is('spray')}) { float f = fract(vR.y * 1.4 + noise(vec2(atan(vR.x, vR.z) * 3.0, vR.y * 2.0)) * 1.3 - uClock * 0.4), a = atan(vR.x, vR.z); c = mix(uFoam, mix(uFoam, uSea, 0.55), step(0.55, noise(vec2(a * 5.0 + vS.w * 9.0, vR.y * 0.8 - uClock * 0.5)))); c = mix(c, c * uShade * 1.45, smoothstep(0.05, -0.05, l) * 0.55); oColour = vec4(haze(c, far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.55, 1.0); return; }
+  if (${is('spray')}) { // thrown water: rounds of white foam, blue on the side away from the sun, with the lines of the falling water cut down them
+    float a = atan(vR.x, vR.z), fall = noise(vec2(a * 9.0 + vS.w * 9.0, vR.y * 3.0 + uClock * 1.1)), side = l * 0.6 + n.y * 0.30 + (fall - 0.5) * 0.9; if (rim > 0.55 + 0.45 * noise(vec2(a * 30.0, vR.y * 40.0 + uClock * 2.0))) discard; vec3 shade = mix(uFoam, uSea, 0.40); c = mix(mix(shade, uShade, 0.18), mix(uFoam, vec3(1.0), 0.35), smoothstep(-0.04, 0.06, side)); c = mix(c, shade, smoothstep(0.62, 0.66, fall) * 0.8 * step(0.0, side)); oColour = vec4(haze(c, far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.30, 1.0); return; }
   float close = 1.0 - smoothstep(30.0, 110.0, far);
   if (${is('deck')} || ${is('planksAcross')}) { // planks with their caulking; every few metres a steel strip to tie an aircraft to
     vec2 q = ${is('deck')} ? vR.xz : vR.zx; float row = floor(q.x * 4.0), butt = q.y * 0.16 + hash(vec2(row, 3.0)) * 7.0; c *= 0.95 + 0.10 * hash(vec2(row, floor(butt))); c = mix(c, c * vec3(0.62, 0.60, 0.68), max(seam(q.x * 4.0, 0.055) * 0.62, seam(butt, 0.010) * 0.5)); c = mix(c, c * vec3(0.70, 0.72, 0.80), seam(q.y * 0.25, 0.018) * 0.55); c = mix(c, c * vec3(0.84, 0.83, 0.86), smoothstep(0.58, 0.66, noise(vR.xz * vec2(0.22, 0.05) + 5.0)) * 0.6); weight *= 0.8; lay = 0.5; }
@@ -132,8 +135,8 @@ void main() {
   else if (${is('rope')}) c = mix(c * 0.7, c, step(0.5, fract((vR.x + vR.y + vR.z) * 5.0)));
   else if (${is('sand')}) { c = mix(c, c * vec3(0.92, 0.90, 0.86), smoothstep(0.52, 0.60, noise(vR.xz * 0.35)) * 0.8); c = mix(c, c * vec3(0.80, 0.80, 0.84), smoothstep(0.70, 0.78, noise(vR.xz * 2.3)) * close * 0.7); }
   else if (${is('leaf')}) c = mix(c, c * vec3(0.66, 0.74, 0.72), step(0.52, noise(vR.xz * 7.0 + vR.y * 9.0)));
-  else if (${is('wake')}) { if (noise(vR.xz * 0.7 + vec2(0.0, uClock)) < 0.42) discard; oColour = vec4(haze(uFoam, far), 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0); return; }
-  else if (${is('cloud')}) { c = mix(mix(uMid, uShade, 0.35), mix(uFoam, vec3(1.0), 0.5), smoothstep(-0.35, 0.3, n.y * 0.7 + l * 0.6)); oColour = vec4(haze(c, far * 0.7), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.25, 1.0); return; }
+  else if (${is('wake')}) { float q = noise(vP.xz * 1.7 + vec2(0.0, uClock)) * 0.6 + noise(vP.xz * 4.3) * 0.4; if (q < 0.40 + 0.25 * vR.z + 0.5 * smoothstep(0.5, 1.0, abs(vR.x) / (0.010 + 0.024 * vR.z))) discard; oColour = vec4(haze(uFoam, far), 1.0); oForm = vec4(0.5, 0.5, 0.0, 0.0); return; }
+  else if (${is('cloud')}) { float u = n.y * 0.75 + l * 0.55 + (noise(vR.xy * 5.0 + vR.z * 4.0 + vS.w * 30.0) - 0.5) * 0.5; c = mix(mix(uMid, uShade, 0.30), mix(uMid, uFoam, 0.62), smoothstep(-0.34, -0.26, u)); c = mix(c, mix(uFoam, vec3(1.0), 0.4), smoothstep(0.14, 0.22, u)); oColour = vec4(haze(c, far * 0.7), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, 0.25, 1.0); return; }
   if (${is('mark')}) weight *= 0.35;
   float h = noise(vec2(dot(vP.xz, normalize(vec2(-n.z, n.x) + 1e-4)) * 2.0, vP.y * 2.0)); c = lit(hanga(c, l, mix(0.5, h, close)), vP, n); oColour = vec4(haze(c, far), 1.0); oForm = vec4(n.xz * 0.5 + 0.5, weight, 1.0);
 }`;
@@ -158,6 +161,7 @@ vec3 faceAt(vec3 skin, vec3 p, float luck) { // in head-heights, the face toward
   c = mix(c, hair, front * mark(max(abs(y - 0.9395 + 6.0 * (x - 0.022) * (x - 0.022)) - 0.0019, abs(x - 0.0245) - 0.0160), 0.0005)); return mix(c, vec3(0.62, 0.26, 0.24), front * mark(max(abs(y - 0.8835 - 0.0010 * sin(luck * 60.0)) - 0.0018, x - 0.0125), 0.0005) * 0.85);
 }
 void main() {
+  if (vP.y < 0.06 + 0.10 * noise(vP.xz * 1.7)) discard; // up to the neck in the sea
   if (vMore.w < 0.98 && hash(floor(gl_FragCoord.xy * 0.5)) > vMore.w) discard; if (uFlat > 0.5) { ${SHADOW} }
   vec3 n = normalize(vN), away = uEye - vP, toEye = normalize(away), r = vRaw, c = vDye.rgb * vMore.z; if (dot(n, toEye) < 0.0) n = -n;
   int kind = int(vWho.x + 0.5), bone = int(vWho.z + 0.5); float luck = vWho.y, l = dot(n, uSun) * (1.0 - uIn) + uIn * (n.y * 0.6 + 0.1), far = length(away), weight = uWeight, around = atan(r.x, r.z), near = 1.0 - smoothstep(14.0, 40.0, far), h = mix(0.5, noise(vec2(around * 3.0 + luck * 9.0, r.y * 0.16)), near);

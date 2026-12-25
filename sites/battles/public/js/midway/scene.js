@@ -39,7 +39,7 @@ export function create(canvas) {
   const k = {
     t: 0, clock: 0, eye: [0, 0, 0], hour: 0, share,
     /** A thing at a place. `room` is how far it reaches, so that what is off to one side is left out. */
-    put(name, x, y, z, { size = 1, turn = 0, lean = 0, roll = 0, tall = 1, tint = WHITE, spare = 0, room = 2, fine = 45 } = {}) { const w = near(x, y, z, room * size); if (w) put(name, x, y, z, size, turn, lean, roll, tall, tint, spare, w < fine * max(1, size * 0.5)); return w; },
+    put(name, x, y, z, { size = 1, turn = 0, lean = 0, roll = 0, tall = 1, tint = WHITE, spare = 0, room = 2, fine = 45 } = {}) { const w = GROUND.has(name) ? 1 : near(x, y, z, room * size); if (w) put(name, x, y, z, size, turn, lean, roll, tall, tint, spare, w < fine * max(1, size * 0.5)); return w; },
     /** A ship afloat, with the white water she throws. `own`: the one underfoot, whose island throws a shadow on her deck. */
     ship(name, x, z, turn = 0, { roll = 0, lean = 0, y = 0, own = false, speed = 0.8, glare = 0, foam = true } = {}) {
       const q = DECKS[name] ?? ESCORT[name], w = own || near(x, 12, z, q.long * 0.55); if (!w) return; put(name, x, y, z, 1, turn, lean, roll, 1, WHITE, own ? 2 : 0, own || w < 420);
@@ -84,6 +84,8 @@ export function create(canvas) {
     shop.everything(things, 0, WEIGHT, UNSHADED, first);
     shop.shadows(() => { shop.everything(things, 1, WEIGHT, UNSHADED); shop.everyone([men], 1); });
     shop.everything(things, 0, WEIGHT, UNSHADED, (name) => !first(name)); shop.everyone([men], 0, 0.85);
+    // The panes of the cockpits are a wash over whoever sits behind them.
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.NONE]); shop.everything(things, -1, WEIGHT, UNSHADED, (name, nearly) => nearly && FLYERS.has(name)); gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]); gl.depthMask(true); gl.disable(gl.BLEND);
     const u = wiped < 0 ? 1 : min(1, (now - wiped) / 620); if (u >= 1) wiped = -1; else scene.onchange?.();
     shop.finish(ink, (at) => { gl.uniform1f(at.uWipe, smooth(u)); if (u < 1) bind(3, sheet, at.uOld); else bind(3, clouds, at.uOld); });
   }

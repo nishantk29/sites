@@ -28,14 +28,14 @@ export const CHAPTERS = [
   { t: 81, title: 'Three carriers in minutes', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'mcclusky', 'leslie', 'best'], text: 'Just after 10:20, dive bombers from Enterprise and Yorktown arrive high overhead from two directions, at the same moment by luck. Kaga, Sōryū and Akagi are hit. Their attack planes are not on deck. They are in the hangars, fuelled and partly armed, and the fires there cannot be stopped.' },
   { t: 98, title: 'Hiryū strikes back', focus: ['hiryu', 'yorktown', 'hiryuVals', 'yorktownPatrol'], text: 'Only Hiryū is untouched. Rear Admiral Yamaguchi sends 18 dive bombers and 6 fighters after the Americans. Wildcats shoot down most of the bombers, but seven get through to Yorktown and three bombs hit. She stops, burning.' },
   { t: 114, title: 'Yorktown is hit again', focus: ['yorktown', 'hiryu', 'tomonaga'], text: 'Yorktown’s crew put out the fires and get her moving. Tomonaga leads ten torpedo planes from Hiryū in an aircraft with a damaged fuel tank, knowing he cannot return. They take her for a different, undamaged carrier. Two torpedoes hit. Listing badly, she is abandoned.' },
-  { t: 130, title: 'The fourth carrier', focus: ['hiryu', 'gallaher', 'yorktown'], text: 'One of Yorktown’s scouts has found Hiryū. Enterprise sends 24 dive bombers, more than half of them from the crippled Yorktown. They come out of the afternoon sun at about 5 pm. Four bombs hit Hiryū’s forward deck.' },
+  { t: 130, title: 'The fourth carrier', focus: ['hiryu', 'gallaher', 'yorktown', 'enterprise'], text: 'One of Yorktown’s scouts has found Hiryū. Enterprise sends 24 dive bombers, more than half of them from the crippled Yorktown. They come out of the afternoon sun at about 5 pm. Four bombs hit Hiryū’s forward deck.' },
   { t: 149, title: 'Nightfall', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'yorktown'], text: 'Sōryū and Kaga sink at about sunset. Akagi and Hiryū burn through the night and are sunk by their own destroyers’ torpedoes. Yorktown stays afloat until 7 June. In the whole battle about 3,057 Japanese and 307 Americans died. Most of the Japanese dead were ships’ crew, many of them trapped below decks.' },
 ];
 
 // The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
-  from: 64, to: 98, scale: '1',
+  from: 83.4, to: 98, scale: '1',
   says: 'You start above the plotting chart and fall with the dive bombers. Close to a deck you see through it, to the planes in the hangar below.',
 };
 

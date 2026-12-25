@@ -94,9 +94,10 @@ function flat(m, sections, top, low, near, stuff = S.skin) {
 /** A round mark laid on a surface: `lie(u, v)` gives the point there. A star goes inside it. */
 function mark(m, lie, r, colour, up, star, near, rim) {
   const n = near ? 20 : 8, ring = (q, lift, k) => { const a = (k / n) * PI * 2; return lie(cos(a) * q, sin(a) * q, lift); };
-  if (rim) for (let k = 0; k < n; k++) m.quad(ring(r * 1.16, 0.010, k), ring(r * 1.16, 0.010, k + 1), ring(r, 0.010, k + 1), ring(r, 0.010, k), up, WHITE, S.mark);
-  const steps = near ? 3 : 1; for (let j = 0; j < steps; j++) for (let k = 0; k < n; k++) m.quad(ring((r * (j + 1)) / steps, 0.014, k), ring((r * (j + 1)) / steps, 0.014, k + 1), ring((r * j) / steps, 0.014, k + 1), ring((r * j) / steps, 0.014, k), up, colour, S.mark);
-  if (star) for (let k = 0; k < 10; k++) { const p = (i) => { const a = (i / 10) * PI * 2 + PI / 2, q = r * (i % 2 ? 0.37 : 0.96); return lie(cos(a) * q, sin(a) * q, 0.024); }; m.tri(lie(0, 0, 0.024), p(k), p(k + 1), up, WHITE, S.mark); }
+  if (rim) for (let k = 0; k < n; k++) m.quad(ring(r * 1.16, 0.020, k), ring(r * 1.16, 0.020, k + 1), ring(r, 0.020, k + 1), ring(r, 0.020, k), up, WHITE, S.mark);
+  const steps = near ? 3 : 1; for (let j = 0; j < steps; j++) for (let k = 0; k < n; k++) m.quad(ring((r * (j + 1)) / steps, 0.026, k), ring((r * (j + 1)) / steps, 0.026, k + 1), ring((r * j) / steps, 0.026, k + 1), ring((r * j) / steps, 0.026, k), up, colour, S.mark);
+  // The star follows the curve of the wing, so it is laid on in rings.
+  if (star) { const S5 = near ? 4 : 1, p = (i, u) => { const a = (i / 10) * PI * 2 + PI / 2, q = r * (i % 2 ? 0.37 : 0.96) * u; return lie(cos(a) * q, sin(a) * q, 0.040); }; for (let k = 0; k < 10; k++) for (let j = 0; j < S5; j++) m.quad(p(k, (j + 1) / S5), p(k + 1, (j + 1) / S5), p(k + 1, j / S5), p(k, j / S5), up, WHITE, S.mark); }
 }
 function head(m, y, z, back, gun) { // a flyer from the shoulders up, in a leather helmet with goggles
   const f = back ? -1 : 1, at = (dz) => z + dz * f;
@@ -133,13 +134,13 @@ export function plane(name, near) {
   for (const s of [-1, 1]) { mark(m, (u, v, l) => [s * x + u, onWing(wing, x + u * s, zed(x) + v)[0] + l, zed(x) + v], r, q.sun ? RED : INSIGNIA, [0, 1, 0], q.star, near, q.rim); mark(m, (u, v, l) => [s * x + u, onWing(wing, x + u * s, zed(x) + v)[1] - l, zed(x) + v], r, q.sun ? RED : INSIGNIA, [0, -1, 0], q.star, near); }
   const side = (z0, rr) => { for (const s of [-1, 1]) mark(m, (u, v, l) => { const [, y, w, up, dn] = ringAt(body, z0 + u), t = min(0.98, abs(v) / (v > 0 ? up : dn)) ** (1 / E); return [s * (w * (1 - t * t) ** (E / 2) + l), y + v, z0 + u]; }, rr, q.sun ? RED : INSIGNIA, [s, 0, 0], q.star, near, q.rim); };
   const zs = body[body.length - 1][0] * (q.white ? 0.52 : 0.44); side(zs, min(0.62, ringAt(body, zs)[3] * 0.78));
-  if (q.band && near) for (const [a, b] of [q.band]) net(m, [a, b].map((z) => oval(ringAt(body, z).map((v, k) => (k > 1 ? v + 0.012 : v)))), '#ffffff', S.dyed, true);
-  // The glasshouse: bars, no panes, so the crew can be seen; a slanted screen in front.
+  if (q.band && near) net(m, q.band.map((z) => oval(ringAt(body, z).map((v, k) => (k > 1 ? v + 0.012 : v)))), '#ffffff', S.dyed, true);
+  // The glasshouse: thin bars, and panes that woodblock.js lays over the crew at the last.
   if (q.glass) {
     const [z0, z1, h, w, bars] = q.glass, at = (z) => ringAt(body, z), top = (z) => { const u = (z - z0) / (z1 - z0); return h * min(1, u / 0.17) * min(1, (1 - u) / 0.28 + 0.12); };
     const arch = (z, k) => { const [, y, bw, up] = at(z), a = (k / 6) * PI, t = top(z), wide = min(w, bw * 0.86); return [cos(a) * wide * (1 - 0.18 * sin(a)), y + up * 0.80 + sin(a) ** 0.8 * (t + up * 0.2), z]; };
-    if (near) { for (let b = 0; b <= bars; b++) { const z = z0 + ((z1 - z0) * b) / bars; m.pipe(Array.from({ length: 7 }, (_, k) => [...arch(z, k), 0.022]), 4, FRAME, S.plain); }
-      for (const k of [1, 2, 4, 5]) for (let b = 0; b < bars; b++) { const z = z0 + ((z1 - z0) * b) / bars, zz = z0 + ((z1 - z0) * (b + 1)) / bars; m.pipe([[...arch(z, k), 0.018], [...arch(zz, k), 0.018]], 4, FRAME, S.plain); } }
+    if (near) { for (let b = 0; b <= bars; b++) { const z = z0 + ((z1 - z0) * b) / bars; m.pipe(Array.from({ length: 7 }, (_, k) => [...arch(z, k), 0.014]), 4, q.top, S.mark); }
+      for (const k of [1, 3, 5]) for (let b = 0; b < bars; b++) { const z = z0 + ((z1 - z0) * b) / bars, zz = z0 + ((z1 - z0) * (b + 1)) / bars; m.pipe([[...arch(z, k), 0.011], [...arch(zz, k), 0.011]], 4, q.top, S.mark); } }
     net(m, Array.from({ length: (near ? bars : 5) + 1 }, (_, b) => Array.from({ length: 7 }, (_, k) => arch(z0 + ((z1 - z0) * b) / (near ? bars : 5), k))), '#9cc4cc', near ? S.glass : S.pane);
     for (const [i, z] of (q.crew ?? []).entries()) if (near) head(m, at(z)[1] + at(z)[3] + h * 0.42, z, q.gun && i === q.crew.length - 1 && i > 0, q.gun && i === q.crew.length - 1 && i > 0);
   }

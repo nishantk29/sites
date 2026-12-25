@@ -27,7 +27,7 @@ main.battle { padding: 0; }
    the name (lined up with it on the left) when the two do not fit side by side; never on the picture. */
 .theatre > .title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--s4); row-gap: var(--s1); }
 .theatre .title h1 { order: 1; margin: 0; }
-.theatre .title .hour, .theatre .title .siege { order: 2; margin: 0; text-align: left; font-family: var(--battle-font); font-size: 20px; line-height: 1.2; color: #f6e9d4; }
+.theatre .title .hour, .theatre .title .siege, .theatre .title .watch { order: 2; margin: 0; text-align: left; font-family: var(--battle-font); font-size: 20px; line-height: 1.2; color: #f6e9d4; }
 .theatre .title > p:not(.hour) { order: 3; flex: 1 0 100%; }
 .theatre .title .hour[hidden], .is-flat .hour { display: none; }
 
