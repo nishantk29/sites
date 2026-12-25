@@ -100,7 +100,9 @@ function frontPage(box) {
       put(street, { maxWidth: `${Math.min(190, r.w - bank - 12)}px`, left: `${bank + dx}px`, top: `${last + Math.min(100, room - street.offsetHeight / 2 - 2) + dy}px` });
     } else {
       const p = r.point(r.w * 0.9);
-      put(street, { maxWidth: '', left: `${r.w * 0.9 + dx}px`, top: `${p.y + p.half * 2.4 + dy}px` });
+      // Centred past the mouth, and never past the page's right edge.
+      street.style.maxWidth = '';
+      put(street, { left: `${Math.min(r.w * 0.9 + dx, outer.width - street.offsetWidth / 2)}px`, top: `${p.y + p.half * 2.4 + dy}px` });
     }
   }
 
