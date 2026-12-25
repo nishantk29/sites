@@ -57,12 +57,15 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
 ## Round three: one camera path
 
 - The camera is one path in `public/js/gettysburg/views.js` (`main.js` hands the player a single shot that reads it). Most rows give the
-  eye itself (place, height over the ground, the point looked toward, tip), because the ground is hilly; a repeated time is a cut.
+  eye itself (place, height over the ground, the point looked toward, tip), because the ground is hilly; a repeated time is a break, which
+  `engine/glide.js` flies over the heads, as it does for Next, Back and the slider.
   `test/gettysburg-views.test.mjs` keeps the eye out of the ground and keeps every frame that Next lands on clear of a cut.
 - Houses are lower than a man is tall (men are drawn far larger than life), so a view from inside a street does not work: the eye is at
   roof height. The retreat is watched from the open ground north of the town, then from behind the men climbing Cemetery Hill.
-- Culp's Hill is a steep cone here. Standing behind the line shows only the cone; the view is along the northern log wall from its south end, with
-  Johnson's men coming up the face through their smoke (Greene's own men are mostly left of the frame).
+- Dusk is seen from the foot of both hills, behind the attackers, with the defenders against the last light: the attacks came from the east,
+  so the sunset really was behind the Union men. Culp's Hill is a steep cone here, and a view from the top or along the wall shows only
+  bare slope. Johnson's men stop outside Greene's log wall (`test/gettysburg-views.test.mjs` holds them there), and what the firing
+  leaves lying is thinned with `bank` in `FIRES`, because the usual bank hid the wall and both lines.
   Between 109 s and 122 s the rule that clears trees from the artist's line of sight clears only a narrow way (`aim.w` of 2 in
   `strokes.js`), so the picture is among trunks and leaves.
 - The horse has a rump, belly, deep girth, arched neck, long head, mane, tail, jointed legs with black points, a blanket and a saddle.

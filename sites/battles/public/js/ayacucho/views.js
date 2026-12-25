@@ -1,9 +1,10 @@
 // Where the reader stands: one camera path across the pampa at the height of a man on horseback, near the men and
 // always gliding. A row is seconds, the unit ridden with (or none), where the eye is (from that unit's middle, or on
 // the field), the way it looks (0 north, 1.57 east), how far above the ground it rides, and how far it tips down.
-// A repeated time is a cut to another part of the field.
+// A repeated time is a break to another part of the field; engine/glide.js takes the eye there over the heads.
 import { poseAt } from '../engine/timeline.js';
 import { height } from './ground.js';
+import { legs } from '../engine/glide.js';
 
 export const VIEWS = [
   // Morning: beside Sucre and his staff, looking along the blue lines to the royal left on the face of Condorcunca
@@ -23,7 +24,7 @@ export const VIEWS = [
   // The end: across the fallen, then round behind Sucre as Canterac and his officers ride down to him.
   [84, null, 38, 23, 3.1, 3.5, 0.08], [90, null, 30.5, 15, 2.5, 3.3, 0.08], [95, null, 27, 6.4, 1.87, 3, 0.075], [100, null, 26.9, 5.9, 1.84, 3, 0.075],
 ];
-const smooth = (u) => u * u * (3 - 2 * u), a = [0, 0, 0, 0, 0], b = [0, 0, 0, 0, 0];
+const legAt = legs(VIEWS.map((v) => v[0])), smooth = (u) => u * u * (3 - 2 * u), a = [0, 0, 0, 0, 0], b = [0, 0, 0, 0, 0];
 function row(v, t, army, out) {
   for (let i = 0; i < 5; i++) out[i] = v[i + 2];
   if (v[1]) { const pose = poseAt(army.find((u) => u.id === v[1]).keys, t); out[0] += pose.x; out[1] += pose.z; }
@@ -36,7 +37,7 @@ export function eyeAt(t, army, out = {}) {
   const span = VIEWS[i + 1][0] - VIEWS[i][0], u = span > 0 ? smooth(Math.min(1, Math.max(0, (t - VIEWS[i][0]) / span))) : 1;
   const at = (k) => a[k] + (b[k] - a[k]) * u;
   out.x = at(0); out.z = at(1); out.look = at(2); out.up = at(3); out.tilt = at(4);
-  out.y = Math.max(0.8, height(out.x, out.z) + out.up);
+  out.y = Math.max(0.8, height(out.x, out.z) + out.up); out.leg = legAt(t);
   return out;
 }
 const eye = {};
@@ -48,8 +49,4 @@ export function viewAt(t, army, first, out = {}) {
   out.x = eye.x + Math.sin(eye.look) * reach; out.z = eye.z + Math.cos(eye.look) * reach;
   return out;
 }
-/** The view to steer for from where the camera is now, by the short way round. */
-export function steer(t, army, first, cam, still, out = {}) {
-  viewAt(t, army, first, out); if (!cam || still) return out;
-  out.yaw = cam.yaw + Math.atan2(Math.sin(out.yaw - cam.yaw), Math.cos(out.yaw - cam.yaw)); return out;
-}
+
