@@ -100,18 +100,27 @@ export function hint(game, rng = Math.random) {
 }
 
 // ---- what the answers leave open ----
+const made = {}; // by number of cars: the same list serves every train of that length
 export function orders(n) {
   if (n === 1) return [[0]];
-  return orders(n - 1).flatMap((p) => Array.from({ length: n }, (_, i) => [...p.slice(0, i), n - 1, ...p.slice(i)]));
+  return made[n] ??= orders(n - 1).flatMap((p) => Array.from({ length: n }, (_, i) => [...p.slice(0, i), n - 1, ...p.slice(i)]));
 }
 const fits = (order, sends) => sends.every((s) => { const r = score(order, s.order); return r.home === s.home && r.forward === s.forward && r.back === s.back; });
 
-// For each send, how many orders could still be the answer once it (and every send before it) is counted.
+// For each send, how many orders could still be the answer once it (and every send before it) is counted. The screen asks
+// after every tap and there are up to 5,040 orders, so what each send leaves is kept, and only a new send is worked out.
+const kept = new WeakMap(); // send -> { after: the send before it, left: orders }
 export function stillOpen(game) {
-  let left = orders(config(game.level).cars);
-  return game.sends.map((_, k) => {
-    left = left.filter((o) => fits(o, [game.sends[k]]));
-    return left.length;
+  let before = null;
+  return game.sends.map((s) => {
+    let k = kept.get(s);
+    if (!k || k.after !== before) {
+      const from = before ? kept.get(before).left : orders(config(game.level).cars);
+      k = { after: before, left: from.filter((o) => fits(o, [s])) };
+      kept.set(s, k);
+    }
+    before = s;
+    return k.left.length;
   });
 }
 

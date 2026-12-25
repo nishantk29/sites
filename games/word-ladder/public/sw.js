@@ -24,6 +24,7 @@ const PRECACHE = [
   '/js/egg.js',
   '/js/engine.js',
   '/js/home.js',
+  '/js/motion.js',
   '/js/play.js',
   '/js/prefetch.js',
   '/js/words.js',
