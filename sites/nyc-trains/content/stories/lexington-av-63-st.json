@@ -1,0 +1,60 @@
+{
+ "id": "sub:B08",
+ "story": [
+  [
+   "The subway to nowhere",
+   "Work on the tunnel under the East River began in 1969. Critics called the line the subway to nowhere. Trains finally started stopping here on October 29, 1989, and the line ended after just one stop in Queens.",
+   [
+    "col",
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The hidden half",
+   "The station was built with a second set of tracks for the Second Avenue subway. When that line stalled, builders put up a wall along each platform and hid nearly half its width. Trains were parked on the other side.",
+   [
+    "col",
+    "wiki"
+   ]
+  ],
+  [
+   "The wall comes down",
+   "The orange tiled walls were removed in 2012. On January 1, 2017, Q trains began using the hidden side on their way to Second Avenue. The wide platforms were at last used as planned, with trains on both sides.",
+   [
+    "wiki",
+    "col",
+    "nut"
+   ]
+  ],
+  [
+   "The old elevated trains",
+   "Elevated trains once ran above Second and Third Avenues. Jean Shin used old photographs of them for “Elevated,” made in 2017. By the Third Avenue escalator, her tiles show the cranes that took the El apart in the 1940s.",
+   [
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "col": [
+   "Joseph Brennan, Columbia University, Abandoned Stations: Lexington Ave (63 St)",
+   "http://www.columbia.edu/~brennan/abandoned/lex63.html"
+  ],
+  "nyt": [
+   "The New York Times, The “Subway to Nowhere” Now Goes Somewhere, 1989",
+   "https://www.nytimes.com/1989/10/29/nyregion/the-subway-to-nowhere-now-goes-somewhere.html"
+  ],
+  "wiki": [
+   "Wikipedia, Lexington Avenue–63rd Street station",
+   "https://en.wikipedia.org/wiki/Lexington_Avenue%E2%80%9363rd_Street_station"
+  ],
+  "nut": [
+   "The SubwayNut, Lexington Avenue/63 Street",
+   "http://subwaynut.com/ind/lexingtonf/index.php"
+  ],
+  "mta": [
+   "MTA Arts & Design, Elevated",
+   "https://www.mta.info/agency/arts-design/collection/elevated"
+  ]
+ }
+}

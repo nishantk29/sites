@@ -1,0 +1,53 @@
+{
+ "id": "sub:G12",
+ "story": [
+  [
+   "Three names",
+   "The Newtown in this station’s name goes back to the 1600s. English settlers started a village here in 1652. The Dutch ruled the area and made them call it Middleburgh. The settlers liked “new town” better. After England took over in 1664, Newtown became the name.",
+   [
+    "love",
+    "road"
+   ]
+  ],
+  [
+   "Why it became Elmhurst",
+   "In the 1890s, a developer named Cord Meyer was selling homes here. Newtown made buyers think of Newtown Creek, which was dirty and smelled bad. So the area got a new name, Elmhurst, meaning a grove of elms. The subway station kept the old one.",
+   [
+    "love",
+    "parks",
+    "road"
+   ]
+  ],
+  [
+   "New Year’s Eve",
+   "The station opened on December 31, 1936. Eight new Queens stops opened that day, stretching the line from Roosevelt Avenue to Union Turnpike. It was the Great Depression, and money from the federal Public Works Administration helped build them.",
+   [
+    "deal",
+    "wiki",
+    "road"
+   ]
+  ]
+ ],
+ "sources": {
+  "love": [
+   "We Love Elmhurst, Elmhurst history",
+   "https://weloveelmhurst.com/elmhurst-history/"
+  ],
+  "road": [
+   "We Love Elmhurst, Broadway and Queens Boulevard",
+   "https://weloveelmhurst.com/broadway-queens-boulevard-elmhurst/"
+  ],
+  "parks": [
+   "NYC Parks, Elmjack Mall",
+   "https://www.nycgovparks.org/parks/elmjack-mall/history"
+  ],
+  "deal": [
+   "Living New Deal, Grand Ave–Newtown station",
+   "https://livingnewdeal.org/sites/ind-subway-queens-branch-grand-ave-newtown-station-elmhurst-ny"
+  ],
+  "wiki": [
+   "Wikipedia, Grand Avenue–Newtown station",
+   "https://en.wikipedia.org/wiki/Grand_Avenue%E2%80%93Newtown_station"
+  ]
+ }
+}

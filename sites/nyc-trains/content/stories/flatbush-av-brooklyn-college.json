@@ -1,0 +1,63 @@
+{
+ "id": "sub:247",
+ "story": [
+  [
+   "An accidental last stop",
+   "When this station opened on August 23, 1920, it was not meant to be the end of the line. The plan was to keep going down Nostrand Avenue to Sheepshead Bay. The idea came back in 1929, 1939, 1951 and 1968, but the money never came.",
+   [
+    "nycs",
+    "wiki",
+    "tc"
+   ]
+  ],
+  [
+   "Tunnels without tracks",
+   "The tunnels continue south past the end of the tracks for several hundred feet, to Avenue H. No tracks were ever laid in them. The two platforms join behind the bumpers that stop the trains, so the station is shaped like a U.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Garrett Goble’s mural",
+   "A painted portrait here honors Garrett Goble, a train operator from Brooklyn. On March 27, 2020, someone set fire to his train at 110th Street in Manhattan. Goble died after helping riders get off. He had grown up using this station, and the mural was unveiled in May 2021.",
+   [
+    "mta1",
+    "amny"
+   ]
+  ],
+  [
+   "Robes with nobody inside",
+   "The bronze panels are “Flatbush Floogies,” made by Muriel Castanis in 1996. The flowing robes have no bodies in them. Castanis soaked cloth in a glue that hardens, shaped it, then cast it in bronze. Words on the panels mention the pirate Captain Kidd and the Brooklyn Dodgers.",
+   [
+    "mta2"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://www.nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Flatbush Avenue–Brooklyn College station",
+   "https://en.wikipedia.org/wiki/Flatbush_Avenue%E2%80%93Brooklyn_College_station"
+  ],
+  "tc": [
+   "Transit Central, Could the Nostrand Avenue Line Be Extended?",
+   "https://transit-central.com/2024/04/17/could-the-nostrand-avenue-line-be-extended"
+  ],
+  "mta1": [
+   "MTA, memorial mural for Garrett Goble, 2021",
+   "https://www.mta.info/press-release/mta-new-york-city-transit-unveils-memorial-mural-and-plaque-honor-garrett-goble"
+  ],
+  "amny": [
+   "amNewYork, MTA unveils memorial to Garrett Goble",
+   "https://www.amny.com/news/mta-unveils-memorial-to-slain-motorman-brooklyn"
+  ],
+  "mta2": [
+   "MTA Arts & Design, Flatbush Floogies",
+   "https://www.mta.info/agency/arts-design/collection/flatbush-floogies"
+  ]
+ }
+}

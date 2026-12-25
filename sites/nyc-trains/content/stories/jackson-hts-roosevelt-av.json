@@ -1,0 +1,45 @@
+{
+ "id": "sub:G14",
+ "story": [
+  [
+   "The name",
+   "In 1909 a real estate company bought 325 acres of open land here. It named the place Jackson Heights after John C. Jackson, a respected Queens businessman. The road he laid out across the meadow was called Jackson Avenue. Most of it is now Northern Boulevard.",
+   [
+    "parks",
+    "fny"
+   ]
+  ],
+  [
+   "The station never used",
+   "There is a second station here that has never had a passenger train. It is on the same level as the mezzanine, just to the east. It was finished right down to the wall tiles, for a planned line toward the Rockaways. The line was never built.",
+   [
+    "brennan"
+   ]
+  ],
+  [
+   "Windows that open",
+   "The colored glass in the curved wall of the station is Passage, a 2004 work by Tom Patti. The panels are set in steel and can be opened to send outside air down to the subway, 45 feet below. Patti made every part by hand in his studio.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Travers Park history",
+   "https://www.nycgovparks.org/parks/travers-park/history"
+  ],
+  "fny": [
+   "Forgotten New York, Jackson Heights and East Elmhurst, 2006",
+   "https://forgotten-ny.com/2006/04/jackson-heights-and-east-elmhurst-queens-4"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Roosevelt Ave upper level",
+   "http://www.columbia.edu/~brennan/abandoned/roosevelt.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Passage",
+   "https://mta.info/agency/arts-design/collection/passage"
+  ]
+ }
+}

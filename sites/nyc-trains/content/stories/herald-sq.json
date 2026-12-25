@@ -1,0 +1,57 @@
+{
+ "id": "sub:D17",
+ "story": [
+  [
+   "The name",
+   "The New York Herald was a newspaper known for its stories of scandal and crime. Its building stood just north of the square, and the square took its name in 1895. The bronze goddess and bell ringers from the roof now stand in the park upstairs.",
+   [
+    "parks",
+    "nyt"
+   ]
+  ],
+  [
+   "Threading the tunnels",
+   "When the Sixth Avenue line was built in the 1930s, other tunnels were already here. Its builders had to go under the Broadway subway and the Hudson and Manhattan railroad, but over the East River railroad tubes. They used small charges of dynamite to protect the buildings nearby.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The Gimbels passageway",
+   "A walkway 800 feet long once ran from here to Penn Station under 33rd Street. It opened on May 29, 1920, and passed the basement of the Gimbels department store, with shop windows along one wall. After years of high crime, it closed in 1986.",
+   [
+    "wiki",
+    "ourtown"
+   ]
+  ],
+  [
+   "Handmade gold tiles",
+   "One passage glows with golden tiles by the artist Michele Oka Doner. She made all 11,000 by hand, on an old foot press at Pewabic Pottery in Detroit. Fingerprints were left in the clay on purpose. The work, called Radiant Site, dates from 1991.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Herald Square historical sign",
+   "https://www.nycgovparks.org/parks/herald-square"
+  ],
+  "nyt": [
+   "The New York Times, Remember Them to Herald Square, 2007",
+   "https://www.nytimes.com/2007/10/14/realestate/14scap.html"
+  ],
+  "wiki": [
+   "Wikipedia, 34th Street-Herald Square station",
+   "https://en.wikipedia.org/wiki/34th_Street%E2%80%93Herald_Square_station"
+  ],
+  "ourtown": [
+   "Our Town, on the Gimbels passageway, 2026",
+   "https://www.ourtownny.com/news/new-gimbels-passage-under-lux-tower-to-help-fund-penn-station-rebuild-GN5942484"
+  ],
+  "art": [
+   "MTA Arts & Design, Radiant Site",
+   "https://mta.info/agency/arts-design/collection/radiant-site"
+  ]
+ }
+}

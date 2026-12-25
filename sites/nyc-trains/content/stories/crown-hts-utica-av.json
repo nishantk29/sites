@@ -1,0 +1,63 @@
+{
+ "id": "sub:250",
+ "story": [
+  [
+   "Not quite Utica Avenue",
+   "The station opened on August 23, 1920. It is named after Utica Avenue, but no exit reaches that corner. The platforms stop short of it. The space was left so that another subway could turn south there.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The missing line",
+   "Just past the station, short stubs of tunnel curve toward Utica Avenue. They were built for a line to Flatbush Avenue that never came. The New York Times wrote about a push to build it in 1910. Mayor Bill de Blasio brought the idea back in 2015.",
+   [
+    "wiki",
+    "nycs",
+    "nyt"
+   ]
+  ],
+  [
+   "The neighborhood’s old name",
+   "Part of this area used to be called Crow Hill. Its big landmark was a stone prison that looked like a castle. The prison came down in the early 1900s, and the name Crown Heights took over.",
+   [
+    "lpc",
+    "mec"
+   ]
+  ],
+  [
+   "Sun and moon",
+   "Hugo Consuegra was the architect working on the station when he was asked to make its art too. His tiles date from 2004. Riders heading into Manhattan see the sun coming up. Riders coming home see the moon.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Crown Heights-Utica Avenue station",
+   "https://en.wikipedia.org/wiki/Crown_Heights%E2%80%93Utica_Avenue_station"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "nyt": [
+   "The New York Times, Mayor de Blasio Revives Plan for a Utica Avenue Subway Line, 2015",
+   "https://www.nytimes.com/2015/04/23/nyregion/mayor-de-blasio-revives-plan-for-a-utica-avenue-subway-line.html"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Crown Heights North report, 2007",
+   "https://s-media.nyc.gov/agencies/lpc/lp/2204.pdf"
+  ],
+  "mec": [
+   "Medgar Evers College, Crown Heights historical overview",
+   "https://mec.cuny.libguides.com/c.php?g=1141507&p=8327938"
+  ],
+  "art": [
+   "MTA Arts & Design, Good Morning and Good Night",
+   "https://mta.info/agency/arts-design/collection/good-morning-and-good-night"
+  ]
+ }
+}

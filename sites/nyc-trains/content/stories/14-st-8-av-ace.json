@@ -1,0 +1,39 @@
+{
+ "id": "sub:A31",
+ "story": [
+  [
+   "One minute past midnight",
+   "The city’s own subway opened here at 12:01 a.m. on September 10, 1932. There was no speech and no official first train. Workers took the chains off the turnstiles, and anyone with a nickel could ride. The New York Herald Tribune called this station one of the line’s three “showplaces.”",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ],
+  [
+   "The tiny bronze people",
+   "About 130 small bronze figures by Tom Otterness hide around the station. Some carry giant subway tools. An alligator climbs out of a sewer to grab a man with a money bag for a head. Otterness says he made four or five times as many as he was asked for.",
+   [
+    "actipedia",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycsubway": [
+   "nycsubway.org, news report on the first trains, 1932",
+   "https://www.nycsubway.org/wiki/Gay_Midnight_Crowds_Rides_First_Trains_in_New_Subway_(1932)"
+  ],
+  "wiki": [
+   "Wikipedia, 14th Street/Eighth Avenue station",
+   "https://en.wikipedia.org/wiki/14th_Street/Eighth_Avenue_station"
+  ],
+  "actipedia": [
+   "Actipedia, reprinting the New York Daily News on the statues",
+   "https://actipedia.org/project/story-behind-strange-8th-ave-subway-statues-and-cartoons-inspired-them"
+  ],
+  "art": [
+   "MTA Arts & Design, Life Underground",
+   "https://www.mta.info/agency/arts-design/collection/life-underground"
+  ]
+ }
+}

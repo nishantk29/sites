@@ -1,0 +1,63 @@
+{
+ "id": "sub:D22",
+ "story": [
+  [
+   "The name",
+   "Grand Street was probably laid out between 1755 and 1766, running from the East River to the Bowery. The British called it the Road to Crown Point. It got the name Grand Street after the American Revolution.",
+   [
+    "nyt97"
+   ]
+  ],
+  [
+   "A 1967 newcomer",
+   "This station opened on November 26, 1967, with a new set of tunnels under Chrystie Street. The tunnels joined two parts of the subway that had been run separately. Trains from Brooklyn could now cross the Manhattan Bridge and go straight up Sixth Avenue.",
+   [
+    "wiki",
+    "annual",
+    "museum"
+   ]
+  ],
+  [
+   "Room to grow",
+   "The builders expected a Second Avenue subway to stop here too. They built two tracks but designed the station to be widened to four, so riders could change trains by crossing a platform. That widening has not happened.",
+   [
+    "routes",
+    "wiki"
+   ]
+  ],
+  [
+   "Cut off by repairs",
+   "In July 2001 the north tracks on the Manhattan Bridge closed for repairs. The B and D trains stopped coming here, and a short shuttle train took their place. Regular service came back in February 2004.",
+   [
+    "shuttle",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt97": [
+   "The New York Times, Grand Tour of Bites and Bargains, 1997",
+   "https://www.nytimes.com/1997/11/28/arts/grand-tour-of-bites-and-bargains.html"
+  ],
+  "wiki": [
+   "Wikipedia, Grand Street station (IND Sixth Avenue Line)",
+   "https://en.wikipedia.org/wiki/Grand_Street_station_(IND_Sixth_Avenue_Line)"
+  ],
+  "annual": [
+   "New York City Transit Authority, annual report",
+   "https://images.cf.nycsubway.org/images/pdf/nyct_annual_report_1967.pdf"
+  ],
+  "museum": [
+   "New York Transit Museum, The Chrystie Street Connection",
+   "https://www.nytransitmuseum.org/program/chrystie-street"
+  ],
+  "routes": [
+   "nycsubway.org, Second Avenue Subway: Route 132-C",
+   "https://www.nycsubway.org/wiki/Second_Avenue_Subway:_Route_132-C"
+  ],
+  "shuttle": [
+   "Wikipedia, Grand Street Shuttle",
+   "https://en.wikipedia.org/wiki/Grand_Street_Shuttle"
+  ]
+ }
+}

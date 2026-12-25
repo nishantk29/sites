@@ -1,0 +1,51 @@
+{
+ "id": "sub:D21",
+ "story": [
+  [
+   "The name",
+   "Lafayette Street honors the Marquis de Lafayette, a French officer who fought for the American side in the Revolutionary War. He came back for a visit in 1824 and 1825 and was greeted with huge celebrations. Soon after, John Jacob Astor named a short new street Lafayette Place. It later grew into Lafayette Street.",
+   [
+    "leshp"
+   ]
+  ],
+  [
+   "An old trail",
+   "Broadway is much older than the city around it. It follows a trail made by Native Americans, which Dutch settlers cut off with the wall that gave Wall Street its name. The artist Mel Chin used that history here in a work called Signal, made with the Seneca artist G. Peter Jemison.",
+   [
+    "artsy",
+    "vp"
+   ]
+  ],
+  [
+   "The campfires",
+   "On the lower mezzanine, steel cones wrap the bottoms of five columns. They stand for campfires, once used to send signals. The lights inside get brighter when a train is coming and dim when it leaves. Tiles nearby are laid out like rising smoke. The work dates from 1997.",
+   [
+    "art",
+    "vp",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "leshp": [
+   "Lower East Side History Project, Why Is Lafayette Street Called Lafayette Street",
+   "https://www.leshp.org/why-is-lafayette-street-called-lafayette-street"
+  ],
+  "artsy": [
+   "Artsy, Mel Chin: All Over the Place, Queens Museum",
+   "https://www.artsy.net/show/queens-museum-mel-chin-all-over-the-place/info"
+  ],
+  "vp": [
+   "Village Preservation, A Different Kind of Transit Signal at Broadway-Lafayette, 2022",
+   "https://villagepreservation.org/2022/09/29/a-different-kind-of-transit-signal-at-broadway-lafayette"
+  ],
+  "art": [
+   "MTA Arts & Design, Signal",
+   "https://www.mta.info/agency/arts-design/collection/signal"
+  ],
+  "wiki": [
+   "Wikipedia, Broadway-Lafayette Street/Bleecker Street station",
+   "https://en.wikipedia.org/wiki/Broadway%E2%80%93Lafayette_Street_station"
+  ]
+ }
+}

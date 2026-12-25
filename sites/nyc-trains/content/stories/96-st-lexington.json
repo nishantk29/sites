@@ -1,0 +1,41 @@
+{
+ "id": "sub:625",
+ "story": [
+  [
+   "Two layers of trains",
+   "The station opened on July 17, 1918. Only local trains stop here. The express tracks run on a lower level, out of sight of the platforms. Emergency exits on both platforms lead up from the tracks below.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The rounded ceiling",
+   "The level above the platforms has a window over the tracks, where trains can be seen coming in from the south. At the south end of the station, the ceiling is rounded like a tube. Builders ran into problems there during construction and changed the shape.",
+   [
+    "nycs"
+   ]
+  ],
+  [
+   "Railings that spread",
+   "In 1994, Laura Bradley made “City Suite” for this station, with two large mosaic circles and new name signs that look old. She turned the shapes into metal railings too. The MTA then used her railing design across the subway system.",
+   [
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 96th Street station (Lexington Avenue)",
+   "https://en.wikipedia.org/wiki/96th_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT East Side Line",
+   "https://www.nycsubway.org/wiki/IRT_East_Side_Line"
+  ],
+  "mta": [
+   "MTA Arts & Design, City Suite",
+   "https://www.mta.info/agency/arts-design/collection/city-suite"
+  ]
+ }
+}

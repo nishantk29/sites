@@ -1,0 +1,52 @@
+{
+ "id": "sub:707",
+ "story": [
+  [
+   "A puzzling name",
+   "Nobody is sure which junction gave the road its name. It was not the trolleys, which arrived in 1894. An 1873 map already shows a Junction Avenue here. One local historian guesses that the name came from the three railroads the road crossed.",
+   [
+    "fny",
+    "trolley"
+   ]
+  ],
+  [
+   "Trolleys below, trains above",
+   "The station opened on April 21, 1917, as Junction Avenue. Trolleys were already running along the road. They kept going below the trains until August 1949, when buses took over. The station got its present name in 1940.",
+   [
+    "wiki",
+    "fny",
+    "trolley"
+   ]
+  ],
+  [
+   "An express stop",
+   "Junction was seen as an important road when the line was built. The planners gave its station express platforms, which most stops on this line do not have.",
+   [
+    "cent",
+    "mta"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Junction Boulevard, 2024",
+   "https://forgotten-ny.com/2024/03/junction-boulevard"
+  ],
+  "trolley": [
+   "Forgotten New York, Jackson Mill Road tracks, 2010",
+   "https://forgotten-ny.com/2010/08/jackson-mill-road-tracks"
+  ],
+  "wiki": [
+   "Wikipedia, Junction Boulevard station",
+   "https://en.wikipedia.org/wiki/Junction_Boulevard_station"
+  ],
+  "cent": [
+   "Forgotten New York, Flushing Line Centennial, 2017",
+   "https://forgotten-ny.com/2017/04/flushing-line-centennial-part-3"
+  ],
+  "mta": [
+   "MTA, 7 train line map",
+   "https://www.mta.info/maps/subway-line-maps/7-line"
+  ]
+ }
+}

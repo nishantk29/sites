@@ -1,0 +1,71 @@
+{
+ "id": "sub:R27",
+ "story": [
+  [
+   "The name",
+   "Peter Stuyvesant, the last Dutch governor, built a large house near the water here in the 1650s. After the English took over the colony in 1664, the house came to be called Whitehall, like the royal palace in London. It burned around 1716, but the street kept the name.",
+   [
+    "arch",
+    "nyh",
+    "ny1"
+   ]
+  ],
+  [
+   "Tunnel to Brooklyn",
+   "This station opened in 1918 as the end of the line. Workers were already digging a tunnel from here to Montague Street in Brooklyn. In June 1917 the two halves of one tube had met exactly under the East River. Trains began running through on August 1, 1920.",
+   [
+    "wiki",
+    "nyt17"
+   ]
+  ],
+  [
+   "Fifteen feet of water",
+   "Superstorm Sandy filled that tunnel with salt water 15 feet deep in 2012. The water sat for ten days before crews could pump out 27 million gallons. The tunnel closed again in August 2013 so it could be rebuilt. Trains came back in September 2014.",
+   [
+    "metro",
+    "struct"
+   ]
+  ],
+  [
+   "Back in time",
+   "Frank Giorgini’s tile pictures from 2000 run backward through history. They start at the entrance with the modern city, then pass steamships and the Dutch town. They end with Native American canoes in a marsh. The railings are shaped like cattails.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "arch": [
+   "NYC Landmarks Preservation Commission archive, archaeology report on 17 State Street",
+   "http://s-media.nyc.gov/agencies/lpc/arch_reports/301.pdf"
+  ],
+  "nyh": [
+   "New York Heritage, New Netherland",
+   "http://nyheritage.org/exhibits/immigration/new-netherland"
+  ],
+  "ny1": [
+   "NY1, Dutch Influence Still Prevalent in Streets Downtown",
+   "https://ny1.com/nyc/all-boroughs/manhattan-week-2015/2015/11/8/manhattan-week--dutch-influence-still-prevalent-in-streets-downtown"
+  ],
+  "wiki": [
+   "Wikipedia, South Ferry/Whitehall Street station",
+   "https://en.wikipedia.org/wiki/South_Ferry/Whitehall_Street_station"
+  ],
+  "nyt17": [
+   "The New York Times, New River Tunnel Opened, 1917",
+   "https://www.nytimes.com/1917/06/03/archives/new-river-tunnel-opened-whitehall-streetmontague-street-tube-holed.html"
+  ],
+  "metro": [
+   "Metro Magazine, N.Y. MTA Works to Fix Impacts of Storms, 2013",
+   "https://www.metro-magazine.com/articles/n-y-mta-works-to-fix-impacts-of-storms-past-and-future"
+  ],
+  "struct": [
+   "Structurae, Montague Street Tunnel",
+   "https://structurae.net/en/structures/montague-street-tunnel"
+  ],
+  "art": [
+   "MTA Arts & Design, Passages",
+   "https://mta.info/arts-and-design/collections/passages"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "sub:627",
+ "story": [
+  [
+   "A rejected name",
+   "St. Ann’s Academy, a Catholic school for boys, stood at this corner from 1892. In 1917 someone asked to have the new station called 77th Street-St. Ann’s Academy. The state turned the idea down. The station opened as plain 77th Street on July 17, 1918, and the school’s land was sold in 1956.",
+   [
+    "wiki",
+    "nyt56"
+   ]
+  ],
+  [
+   "The hospital sign",
+   "The hospital across the street was called the German Hospital. In July 1918, the same month the subway opened, it became Lenox Hill Hospital, because the United States was at war with Germany. In 1932 it got permission to put its name on the station walls and paid for the signs itself.",
+   [
+    "hosp",
+    "nyt57",
+    "wiki"
+   ]
+  ],
+  [
+   "Flowers overhead",
+   "Two big bunches of mosaic flowers hang over the stairs. Robert Kushner made them in 2004, using blooms from every season. He knew the station well, since all three of his children were born at Lenox Hill Hospital.",
+   [
+    "art",
+    "artcat"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 77th Street station (IRT Lexington Avenue Line)",
+   "https://en.wikipedia.org/wiki/77th_Street_station_(IRT_Lexington_Avenue_Line)"
+  ],
+  "nyt56": [
+   "The New York Times, Lenox Hill Plot Sold to Builders, 1956",
+   "https://www.nytimes.com/1956/02/19/archives/lenox-hill-plot-sold-to-builders-old-st-anns-academy-on-east-77th.html"
+  ],
+  "hosp": [
+   "Wikipedia, Lenox Hill Hospital",
+   "https://en.wikipedia.org/wiki/Lenox_Hill_Hospital"
+  ],
+  "nyt57": [
+   "The New York Times, Lenox Hill Goes Into 2d Century, 1957",
+   "https://www.nytimes.com/1957/05/11/archives/lenox-hill-goes-into-2d-century-early-days-as-the-german-hospital.html"
+  ],
+  "art": [
+   "MTA Arts & Design, 4 Seasons Seasoned",
+   "https://www.mta.info/agency/arts-design/collection/4-seasons-seasoned"
+  ],
+  "artcat": [
+   "MTA Arts & Design catalogue, 4 Seasons Seasoned",
+   "https://mta.info/agency/arts-design/collection/4-seasons-seasoned"
+  ]
+ }
+}

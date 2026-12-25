@@ -1,0 +1,46 @@
+{
+ "id": "sub:708",
+ "story": [
+  [
+   "Tracks over a field",
+   "When the elevated line was being built, this was open land. In 1915, the bare steel frame stood at 90th Street, and Roosevelt Avenue was only a path cleared through the fields. The avenue and the elevated line were built together, between 1915 and 1917.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "Opening day",
+   "Trains first stopped here on April 21, 1917, when the line reached Corona. The new stations were decorated for the day, and 10,000 people went to a concert in a Corona park. The railroad company’s own band played.",
+   [
+    "dna",
+    "nycs"
+   ]
+  ],
+  [
+   "The old road",
+   "Elmhurst Avenue is much older than the subway. North of Roosevelt Avenue it follows the path of the Flushing Turnpike, a main road to Flushing in colonial times. South of the tracks, it helps form the small triangle where one of the station’s staircases comes down.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Flushing Line centennial, part 3",
+   "https://forgotten-ny.com/2017/04/flushing-line-centennial-part-3"
+  ],
+  "dna": [
+   "DNAinfo, Happy 100th birthday, 7 train",
+   "https://www.dnainfo.com/new-york/20170421/corona/7-train-100th-birthday-extension-corona-grand-central"
+  ],
+  "nycs": [
+   "nycsubway.org, IRT Flushing Line",
+   "https://www.nycsubway.org/wiki/IRT_Flushing_Line"
+  ],
+  "wiki": [
+   "Wikipedia, 90th Street–Elmhurst Avenue station",
+   "https://en.wikipedia.org/wiki/90th_Street%E2%80%93Elmhurst_Avenue_station"
+  ]
+ }
+}

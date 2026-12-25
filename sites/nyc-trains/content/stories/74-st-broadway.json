@@ -1,0 +1,64 @@
+{
+ "id": "sub:710",
+ "story": [
+  [
+   "Two railroads",
+   "The station opened on April 21, 1917, and was first called just Broadway. That is the Broadway in Queens. Trains from two different systems, the IRT and the BMT, both stopped here until 1949.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The actor’s bus station",
+   "The bus terminal downstairs is named for Victor Moore, a star of Broadway shows and movies. He paid for the first one himself. His daughter Ora cut the ribbon on December 11, 1941. It had shops and offices as well as places to catch the bus.",
+   [
+    "nyt",
+    "wiki",
+    "news"
+   ]
+  ],
+  [
+   "In the movies",
+   "Alfred Hitchcock filmed Moore’s terminal for The Wrong Man, released in the 1950s. By about 2000 the building was run-down, and the MTA tore it down. The new terminal, which kept the actor’s name, opened in 2005.",
+   [
+    "ua",
+    "nyt2000",
+    "wiki"
+   ]
+  ],
+  [
+   "Power from the roof",
+   "When the station was rebuilt in the 2000s, solar panels were put on the roof of the main building and above the 7 train platforms. They make some of the station’s electricity.",
+   [
+    "wiki",
+    "dhk"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Jackson Heights-Roosevelt Avenue/74th Street station",
+   "https://en.wikipedia.org/wiki/Jackson_Heights%E2%80%93Roosevelt_Avenue/74th_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, December 12, 1941",
+   "https://www.nytimes.com/1941/12/12/archives/bus-terminal-opened-at-jackson-heights-victor-moore-enterprise-in.html"
+  ],
+  "news": [
+   "New York Daily News, September 20, 1999",
+   "https://www.nydailynews.com/1999/09/20/rebirth-at-roosevelt-hub-station-upgrade-in-works"
+  ],
+  "ua": [
+   "Urban Archive, Victor Moore Building",
+   "https://urbanarchive.org/city/ny/post/c10ffa16-19ca-4305-8879-e24c085d6e6e"
+  ],
+  "nyt2000": [
+   "The New York Times, January 23, 2000",
+   "https://www.nytimes.com/2000/01/23/nyregion/neighborhood-report-jackson-heights-elmhurst-arcade-merchants-lose-their-berth.html"
+  ],
+  "dhk": [
+   "DHK Architects, Roosevelt Avenue/74th Street Station Complex",
+   "https://www.dhkinc.com/project/roosevelt-avenue-74th-street-station-complex-rehabilitation"
+  ]
+ }
+}
